@@ -1,0 +1,179 @@
+{
+ "rules": ["spirits","tobacco","vape","infant_formula","feeding_bottle","teat","rx_drug","vet_drug"],
+ "NON_GOODS_CATEGORIES": ["jobs","rentals","property","teachers"],
+ "GIFT_WORD": {"source":"^(?:tang|kem|qua|free|gift|gifts|bonus|freebie)$","flags":""},
+ "BOOK_NOUN": {"source":"\\b(?:book|books|novel|manga|comic|comics|truyen\\s+tranh|tieu\\s+thuyet)\\b","flags":""},
+ "BOOK_FORMAT": {"source":"\\b(?:ebook|audiobook|tai\\s+ban|nxb|bia\\s+mem|bia\\s+cung|paperback|hardcover|reprint|ehon)\\b","flags":""},
+ "BOOK_VOLUME": {"source":"\\b(?:tap|quyen|volume|(?<!thanh )phan)\\s*\\d{1,3}\\b","flags":""},
+ "TOY": {"source":"\\b(?:do\\s+choi|toy|toys|bup\\s+be|doll|dolls|mo\\s+hinh|playset|lego)\\b","flags":""},
+ "STICKER": {"source":"\\b(?:sticker|stickers|decal|decals|hinh\\s+dan|poster|moc\\s+khoa|keychain|nam\\s+cham|magnet)\\b","flags":""},
+ "RAW_SACH": {"source":"(^|[^\\p{L}\\p{N}])sách(?=$|[^\\p{L}\\p{N}])","flags":"u"},
+ "DISCOUNT_BEFORE": {
+  "source": "(?:\\b(?:giam|sale|off|khuyen mai|km|chiet khau|tiet kiem|uu dai|discount|save|up to|toi da|len den|hoan tien|cashback|voucher|coupon|like new)\\b[^\\d]{0,6}|-)$",
+  "flags": ""
+ },
+ "TEMPERATURE_BEFORE": {"source":"\\b(?:nhiet do|temperature|temp|goc|nghieng|angle)\\b","flags":""},
+ "ABV_TRAILING": [
+  {"source":"\\b(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*(?:%|°)(?!\\s*[cf]\\b)","flags":"g"},
+  {"source":"\\b(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*do\\b(?!\\s*[cf]\\b)","flags":"g"},
+  {"source":"\\b(\\d{1,2}(?:[.,]\\d{1,2})?)\\s*(?:v|vol|abv|alc)\\b","flags":"g"}
+ ],
+ "ABV_LEADING": {"source":"\\b(?:nong do|abv|alc|alcohol|do con|do ruou)\\s*:?\\s*(\\d{1,2}(?:[.,]\\d{1,2})?)(?![\\d.,]?\\d)","flags":"g"},
+ "AGE_PATTERNS": [
+  [{"source":"\\b(\\d{1,2})\\s*(?:-|den|to)\\s*(\\d{1,2})\\s*(?:thang|th|m|months?|mos?)\\b","flags":"g"},1],
+  [{"source":"\\b(\\d{1,2})\\s*(?:-|den|to)\\s*(\\d{1,2})\\s*(?:tuoi|years?|yrs?|y|yo)\\b","flags":"g"},12],
+  [{"source":"\\b(?:tu|from|tren|over|above|aged?|for|cho)\\s*(\\d{1,2})\\s*(?:thang|th|m|months?|mos?)\\b","flags":"g"},1],
+  [{"source":"\\b(?:tu|from|tren|over|above|aged?|for|cho)\\s*(\\d{1,2})\\s*(?:tuoi|years?|yrs?|y|yo)\\b","flags":"g"},12],
+  [{"source":"\\b(\\d{1,2})\\s*(?:thang|th|m|months?|mos?)\\s*(?:\\+|tro len|and up|plus)","flags":"g"},1],
+  [{"source":"\\b(\\d{1,2})\\s*\\+\\s*(?:thang|th|m|months?|mos?)\\b","flags":"g"},1],
+  [{"source":"\\b(\\d{1,2})\\s*(?:\\+\\s*)?(?:tuoi|years?|yrs?|y|yo)\\s*(?:\\+|tro len|and up|plus|old)","flags":"g"},12],
+  [{"source":"\\b(\\d{1,2})\\s*\\+\\s*(?:tuoi|years?|yrs?|y|yo)\\b","flags":"g"},12]
+ ],
+ "BARE_RANGE": {"source":"\\b(\\d)\\s*-\\s*(\\d{1,2})\\b(?!\\s*(?:[.,]\\d|(?:kg|g|gr|ml|l|cm|mm|m|lon|hop|x|thang|tuoi|years?|months?)\\b|%))","flags":""},
+ "STAGE": {
+  "source": "\\b(?:so|step|stage|buoc|giai doan|gold|plus|optipro|infinipro|neuropro|iq|grow|gain|premium|organic|a2|hmo|alpha|pro|kid|aptamil|similac|friso|frisolac|enfamil|enfagrow|nan|meiji|morinaga|optimum|dielac|hipp|kendamil|bellamy|colosbaby)\\s*([0-6])\\b(?!\\s*(?:[.,]\\d|(?:kg|g|gr|ml|l|lon|hop|x|tuoi|years?|thang|months?)\\b|-|\\+|%))",
+  "flags": ""
+ },
+ "COMPATIBLE": {"source":"\\b(?:lap|lap vua|lap duoc|tuong thich|phu hop voi|dung voi|dung duoc|vua voi|fits|fit|compatible|works with)\\b","flags":""},
+ "ALCOHOL_CTX": {
+  "source": "\\b(?:ruou|bia|beer|wine|vang\\s+do|vang\\s+trang|vang\\s+ngot|whisky|whiskey|vodka|tequila|cognac|brandy|soju|sake|liquor|liqueur|champagne|mezcal|baijiu|cider|lager|shochu|makgeolli|ruou\\s+rum|ruou\\s+gin|dry\\s+gin|london\\s+dry|gin\\s+tonic|dark\\s+rum|white\\s+rum|spiced\\s+rum)\\b",
+  "flags": ""
+ },
+ "SPIRIT_BRANDS": {
+  "source": "\\b(?:hennessy|chivas|johnnie\\s+walker|jack\\s+daniel|jack\\s+daniels|jose\\s+cuervo|absolut|smirnoff|ballantine|ballantines|macallan|glenfiddich|glenlivet|jameson|remy\\s+martin|martell|bacardi|captain\\s+morgan|jim\\s+beam|jagermeister|jgermeister|grey\\s+goose|royal\\s+salute|dalmore|courvoisier|wild\\s+turkey|beluga\\s+vodka|moutai|mao\\s+dai|halico|label\\s+5|dewars|monkey\\s+shoulder|hibiki|nikka|jinro\\s+fresh|chamisul|jinro\\s+is\\s+back|ilpoom|baileys|kahlua)\\b",
+  "flags": ""
+ },
+ "SPIRIT_STRONG": {
+  "source": "\\b(?:hennessy|chivas|johnnie\\s+walker|jack\\s+daniel|jack\\s+daniels|jose\\s+cuervo|absolut|smirnoff|ballantine|ballantines|macallan|glenfiddich|glenlivet|jameson|remy\\s+martin|martell|bacardi|captain\\s+morgan|jim\\s+beam|jagermeister|jgermeister|grey\\s+goose|royal\\s+salute|dalmore|courvoisier|wild\\s+turkey|beluga\\s+vodka|moutai|mao\\s+dai|halico|label\\s+5|dewars|monkey\\s+shoulder|hibiki|nikka|jinro\\s+fresh|chamisul|jinro\\s+is\\s+back|ilpoom|baileys|kahlua)\\b|\\b(?:whisky|whiskey|vodka|tequila|mezcal|baijiu|liquor|ruou\\s+manh|ruou\\s+de|ruou\\s+trang|ruou\\s+ngo|ruou\\s+thuoc|ruou\\s+sam|ruou\\s+nhan\\s+sam|ruou\\s+ngam|ruou\\s+tam|ruou\\s+dong\\s+trung|ruou\\s+ba\\s+kich|ruou\\s+tao\\s+meo|ruou\\s+mo|ruou\\s+chuoi\\s+hot|ruou\\s+gao|ruou\\s+nep\\s+cai\\s+hoa\\s+vang|shochu|absinthe|ruou\\s+rum|ruou\\s+gin|dry\\s+gin|london\\s+dry\\s+gin|dark\\s+rum|white\\s+rum|spiced\\s+rum|gold\\s+rum)\\b",
+  "flags": ""
+ },
+ "SPIRIT_WEAK": {"source":"\\b(?:ruou|soju|ruou\\s+sake|cognac|brandy|liqueur|jinro)\\b","flags":""},
+ "WINE_BEER": {"source":"\\b(?:ruou\\s+vang|vang\\s+do|vang\\s+trang|vang\\s+ngot|wine|bia|beer|champagne|cider|lager|makgeolli)\\b","flags":""},
+ "SPIRIT_FALSE": {
+  "source": "\\b(?:do\\s+ruou|mau\\s+ruou|mau\\s+ruou\\s+vang|wine\\s+red|brandy\\s+melville|mau\\s+cognac|cognac\\s+leather|cognac\\s+color|cognac\\s+colour|rum\\s+raisin|kem\\s+rum|whiskey\\s+lake|whisky\\s+lake)\\b",
+  "flags": ""
+ },
+ "ALC_ACC": {
+  "vi": {
+   "source": "\\b(?:tu ruou|tu vang|tu uop|tu lam mat|tu trung bay|tu bao quan|tu dung|ke ruou|ke trung bay|ke de|gia treo|gia de|gia ruou|ly|coc|chen|binh rot|binh dung|binh chiet|may rot|voi rot|khui|mo nut|mo chai|nut chai|xo da|xo uop|thung da|da uop|hop dung|tui dung|dung cu|nhiet ke|ban bar|quay bar)\\b",
+   "flags": ""
+  },
+  "en": {
+   "source": "\\b(?:glass|glasses|cup|cups|tumbler|tumblers|goblet|goblets|cabinet|cabinets|rack|racks|cooler|coolers|fridge|refrigerator|dispenser|decanter|opener|corkscrew|stones|bucket|chiller|holder|pourer|aerator|stopper|display)\\b",
+   "flags": ""
+  }
+ },
+ "DRINK_ANY": {
+  "source": "\\b(?:ruou|bia|beer|wine|vang\\s+do|vang\\s+trang|vang\\s+ngot|whisky|whiskey|vodka|tequila|cognac|brandy|soju|sake|liquor|liqueur|champagne|mezcal|baijiu|cider|lager|shochu|makgeolli|ruou\\s+rum|ruou\\s+gin|dry\\s+gin|london\\s+dry|gin\\s+tonic|dark\\s+rum|white\\s+rum|spiced\\s+rum)\\b|\\b(?:hennessy|chivas|johnnie\\s+walker|jack\\s+daniel|jack\\s+daniels|jose\\s+cuervo|absolut|smirnoff|ballantine|ballantines|macallan|glenfiddich|glenlivet|jameson|remy\\s+martin|martell|bacardi|captain\\s+morgan|jim\\s+beam|jagermeister|jgermeister|grey\\s+goose|royal\\s+salute|dalmore|courvoisier|wild\\s+turkey|beluga\\s+vodka|moutai|mao\\s+dai|halico|label\\s+5|dewars|monkey\\s+shoulder|hibiki|nikka|jinro\\s+fresh|chamisul|jinro\\s+is\\s+back|ilpoom|baileys|kahlua)\\b|\\b(?:whisky|whiskey|vodka|tequila|mezcal|baijiu|liquor|ruou\\s+manh|ruou\\s+de|ruou\\s+trang|ruou\\s+ngo|ruou\\s+thuoc|ruou\\s+sam|ruou\\s+nhan\\s+sam|ruou\\s+ngam|ruou\\s+tam|ruou\\s+dong\\s+trung|ruou\\s+ba\\s+kich|ruou\\s+tao\\s+meo|ruou\\s+mo|ruou\\s+chuoi\\s+hot|ruou\\s+gao|ruou\\s+nep\\s+cai\\s+hoa\\s+vang|shochu|absinthe|ruou\\s+rum|ruou\\s+gin|dry\\s+gin|london\\s+dry\\s+gin|dark\\s+rum|white\\s+rum|spiced\\s+rum|gold\\s+rum)\\b|\\b(?:ruou|soju|ruou\\s+sake|cognac|brandy|liqueur|jinro)\\b",
+  "flags": ""
+ },
+ "DRINK_LEAD_WORD": {
+  "source": "^(?:combo|set|bo|hop|qua|thung|chai|binh|lo|can|lon|ket|box|pack|gift|x?\\d+[a-z]*|x|sale|hot|new|moi|chinh|hang|nhap|khau|genuine|authentic|original|imported|premium|cao|cap|[-+|.,&])$",
+  "flags": ""
+ },
+ "DRINK_SIGNAL": {"source":"\\b\\d+(?:[.,]\\d+)?\\s*(?:ml|cl|l|lit|litre|litres|liter|liters)\\b|\\b(?:chai|thung|bottle|bottles)\\b","flags":""},
+ "NON_DRINK_HEAD": {
+  "source": "\\b(?:ao|ao\\s+thun|mu|non|op|op\\s+lung|nuoc\\s+hoa|tinh\\s+dau|banh|keo|socola|chocolate|ca\\s+phe|coffee|da\\s+vien|stones|shirt|t-shirt|tshirt|tee|hoodie|case|cover|perfume|cologne|fragrance|candle|nen\\s+thom|xa\\s+phong|soap|sua\\s+tam|cake|candy|sticker)\\b",
+  "flags": ""
+ },
+ "FLAVOUR_BEFORE": {"source":"\\b(?:huong|mui|vi|flavor|flavour|flavored|flavoured|scent|scented|aroma|taste)\\b","flags":""},
+ "NON_DRINK_USE": {"source":"\\b(?:ngam\\s+chan|xoa\\s+bop|bath|massage|foot\\s+soak|ngoai\\s+da|sauce|sot|bbq|barbecue)\\b","flags":""},
+ "WEIGHT": {"source":"\\b\\d+(?:[.,]\\d+)?\\s*(?:g|gr|gram|grams|kg)\\b","flags":""},
+ "RAW_BATH": {"source":"(^|[^\\p{L}\\p{N}])tắm(?=$|[^\\p{L}\\p{N}])","flags":"u"},
+ "ABSINTHE": {"source":"^absinthe$","flags":""},
+ "DRINK_VOLUME": {
+  "source": "\\b(?:[2-9]\\d\\d|[1-9]\\d{3})\\s*ml\\b|\\b\\d+\\s*cl\\b|(?<![\\d.,])[0-5](?:[.,]\\d+)?\\s*(?:l|lit|litre|litres|liter|liters)\\b|\\b(?:chai|thung|bottle|bottles)\\b",
+  "flags": ""
+ },
+ "ABSINTHE_THING": {"source":"\\b(?:parfum|edp|edt|dress|skirt|polish|lipstick|fabric|wool|cotton|silk|linen|polyester|backpack|water\\s+bottle)\\b","flags":""},
+ "ABSINTHE_THING_RAW": [
+  {"source":"(^|[^\\p{L}\\p{N}])vải(?=$|[^\\p{L}\\p{N}])","flags":"u"},
+  {"source":"(^|[^\\p{L}\\p{N}])đầm(?=$|[^\\p{L}\\p{N}])","flags":"u"},
+  {"source":"(^|[^\\p{L}\\p{N}])váy(?=$|[^\\p{L}\\p{N}])","flags":"u"},
+  {"source":"(^|[^\\p{L}\\p{N}])son(?=$|[^\\p{L}\\p{N}])","flags":"u"}
+ ],
+ "ABSINTHE_BESIDE": {"source":"\\b(?:spoon|bag|thia|muong|poster|book)\\b","flags":""},
+ "ABSINTHE_COLOUR": {"source":"\\babsinthe (?:green|colou?r(?:ed)?)\\b|\\bmau (?:xanh )?absinthe\\b","flags":""},
+ "TOBACCO_BRANDS": {"source":"\\b(?:marlboro|vinataba|cohiba|mevius|lucky\\s+strike|craven\\s+a)\\b","flags":""},
+ "TOBACCO_PRODUCTS": {
+  "source": "\\b(?:marlboro|vinataba|cohiba|mevius|lucky\\s+strike|craven\\s+a)\\b|\\b(?:xi\\s+ga|cigar|cigars|cigarette|cigarettes|thuoc\\s+la\\s+dieu|thuoc\\s+lao|shisha|hookah|thuoc\\s+tau|goi\\s+thuoc\\s+la|bao\\s+thuoc\\s+la|cay\\s+thuoc\\s+la)\\b",
+  "flags": ""
+ },
+ "TOBACCO_GENERIC": {"source":"\\b(?:thuoc\\s+la|tobacco)\\b","flags":""},
+ "TOBACCO_NEG": {"source":"\\b(?:khong|cam|chong|cai|ngan|ngua|hut|mui|khoi|bui|no|non|anti|quit|stop|smoke|free)\\b","flags":""},
+ "TOBACCO_ACC": {
+  "vi": {"source":"\\b(?:gat tan|bat lua|hop dung|tau|dieu|ong dieu|dao cat|keo cat|may cuon|hop giu am|tu giu am|dieu bat)\\b","flags":""},
+  "en": {
+   "source": "\\b(?:smoke|smoking|lighter|lighters|case|holder|filter|filters|pants|jeans|trousers|cutter|humidor|ashtray|scent|vanille|vanilla|fragrance|perfume|parfum|edp|edt)\\b",
+   "flags": ""
+  }
+ },
+ "VAPE": {
+  "source": "\\b(?:vape|vapes|vaping|pod\\s+vape|vape\\s+pod|pod\\s+system|pod\\s+chill|tinh\\s+dau\\s+pod|tinh\\s+dau\\s+vape|tinh\\s+dau\\s+thuoc\\s+la|thuoc\\s+la\\s+dien\\s+tu|thuoc\\s+la\\s+nung\\s+nong|thuoc\\s+la\\s+the\\s+he\\s+moi|e-cigarette|e-cigarettes|e\\s+cigarette|e\\s+cigarettes|ecig|e-cig|e-cigs|e-liquid|eliquid|e-juice|salt\\s+nic|saltnic|juice\\s+vape|heated\\s+tobacco|heat-not-burn|iqos|heets|terea|relx|vaporesso|voopoo|geekvape|smok|uwell|caliburn|elf\\s+bar|elfbar|lost\\s+mary|juul|oxva|lil\\s+hybrid|lil\\s+solid|glo\\s+hyper|ploom|nicotine\\s+pouch|nicotine\\s+pouches|nicotine\\s+pod|nicotine\\s+pods)\\b",
+  "flags": ""
+ },
+ "VAPE_NEG": {"source":"\\b(?:khong|cam|chong|cai|no|non|anti|quit|stop|free)\\b","flags":""},
+ "FORMULA_BRANDS": {
+  "source": "\\b(?:aptamil|aptakid|enfamil|enfagrow|similac|friso|frisolac|morinaga|nan\\s+optipro|nan\\s+infinipro|nan\\s+supreme|nestle\\s+nan|pediasure|abbott\\s+grow|dielac|optimum\\s+gold|colosbaby|kendamil|hipp|bellamy|bellamys|a2\\s+platinum|hikid|meiji|glico\\s+icreo|icreo|nutren\\s+junior|grow\\s+plus|metacare|vinamilk\\s+optimum|yoko\\s+gold|nuti\\s+iq|alula)\\b",
+  "flags": ""
+ },
+ "MILK_OR_BRAND": {
+  "source": "\\b(?:sua\\s+bot|sua\\s+cong\\s+thuc|sua\\s+nuoc|sua\\s+pha\\s+san|sua\\s+non|formula|formula\\s+milk|milk\\s+powder|powdered\\s+milk|powder\\s+milk|growing\\s+up\\s+milk|growing-up\\s+milk|follow\\s+on|follow-on|sua\\s+tang\\s+chieu\\s+cao|ready-to-drink\\s+milk)\\b|\\b(?:aptamil|aptakid|enfamil|enfagrow|similac|friso|frisolac|morinaga|nan\\s+optipro|nan\\s+infinipro|nan\\s+supreme|nestle\\s+nan|pediasure|abbott\\s+grow|dielac|optimum\\s+gold|colosbaby|kendamil|hipp|bellamy|bellamys|a2\\s+platinum|hikid|meiji|glico\\s+icreo|icreo|nutren\\s+junior|grow\\s+plus|metacare|vinamilk\\s+optimum|yoko\\s+gold|nuti\\s+iq|alula)\\b",
+  "flags": ""
+ },
+ "NEEDS_MILK": {"source":"\\b(?:meiji|glico icreo|icreo|morinaga)\\b","flags":""},
+ "ANY_MILK_WORD": {"source":"\\b(?:sua|milk|formula)\\b","flags":""},
+ "INFANT_CTX": {
+  "source": "\\b(?:em\\s+be|so\\s+sinh|tre\\s+em|tre\\s+nho|nhu\\s+nhi|baby|babies|infant|infants|toddler|toddlers|newborn|kid|kids|children|child|junior|thang\\s+tuoi|months\\s+old|growing\\s+up|cho\\s+be)\\b",
+  "flags": ""
+ },
+ "RAW_INFANT": {"source":"(^|[^\\p{L}\\p{N}])(b\\u00E9|tr\\u1EBB|nh\\u0169 nhi|s\\u01A1 sinh)(?=$|[^\\p{L}\\p{N}])","flags":"u"},
+ "BABY_MERCHANT": {"source":"\\b(?:kids?|baby|bebe|me va be|me be|con cung|bibo|tutti frutti)\\b","flags":""},
+ "NOT_INFANT_MILK": {
+  "source": "\\b(?:mum|frisomum|mom|mama|me\\s+bau|ba\\s+bau|mang\\s+thai|pregnancy|pregnant|cho\\s+me|lactation|nguoi\\s+lon|nguoi\\s+gia|elderly|adult|adults|tieu\\s+duong|diabetic|diabetes)\\b",
+  "flags": ""
+ },
+ "FORMULA_ACC": {
+  "vi": {"source":"\\b(?:may|binh dun|binh ham|am dun|coc|hop dung|tui dung|thia|muong|dung cu|binh chia|hop chia)\\b","flags":""},
+  "en": {
+   "source": "\\b(?:heater|warmer|maker|kettle|dispenser|container|containers|scoop|scoops|blender|mixer|machine|sterilizer|steriliser|pitcher|storage)\\b",
+   "flags": ""
+  }
+ },
+ "BOTTLE": {
+  "source": "\\b(?:binh\\s+sua|binh\\s+bu|binh\\s+ti|feeding\\s+bottle|feeding\\s+bottles|baby\\s+bottle|baby\\s+bottles|nursing\\s+bottle|nursing\\s+bottles)\\b",
+  "flags": ""
+ },
+ "BOTTLE_BRANDS": {
+  "source": "\\b(?:wesser|pigeon|avent|comotomo|hegen|dr\\.? brown|moyuum|nuk|tommee tippee|chuchu|upass|kuku|mam baby|chicco|lansinoh|medela|munchkin|nanobebe)\\b",
+  "flags": ""
+ },
+ "BOTTLE_ACC": {
+  "vi": {
+   "source": "\\b(?:nuoc rua|nuoc giat|co rua|ban chai|dung cu|ve sinh|may ham|may tiet trung|may say|may|tay cam|quai cam|nap|gia up|gia phoi|ke up|ke phoi|tui|hop dung|ong hut|day deo|kep|phu kien|khan|boc|vo boc|ham)\\b",
+   "flags": ""
+  },
+  "en": {
+   "source": "\\b(?:cleanser|cleaner|cleaning|wash|soap|detergent|liquid|brush|brushes|warmer|heater|sterili[sz]er|dryer|drying|rack|handle|handles|holder|bag|bags|case|cover|straw|straws|clip|strap|tongs|insulated|cooler|tote|organizer)\\b",
+   "flags": ""
+  }
+ },
+ "TEAT": {"source":"\\b(?:num\\s+ti|num\\s+ty|ti\\s+ngam|ty\\s+ngam|pacifier|pacifiers|soother|soothers|teat|teats)\\b","flags":""},
+ "RAW_TI_GIA": {"source":"(^|[^\\p{L}\\p{N}])t[iy] giả(?=$|[^\\p{L}\\p{N}])","flags":"u"},
+ "TI_GIA_FOLDED": {"source":"\\b(?:ti\\s+gia|ty\\s+gia)\\b","flags":""},
+ "NIPPLE_WORDS": {"source":"\\b(?:num\\s+vu|nipple|nipples)\\b","flags":""},
+ "BABY_FEEDING_CTX": {"source":"\\b(?:binh|bottle|bottles|co hep|co rong|narrow neck|wide neck|slow flow|fast flow)\\b","flags":""},
+ "NIPPLE_CARE": {"source":"\\b(?:kem|cream|balm|lanolin|purelan|breast|nut ne|cracked|dau ti|dau ty)\\b","flags":""},
+ "EXCHANGE_RATE": {"source":"\\b(?:ti\\s+gia\\s+ngoai\\s+te|ti\\s+gia\\s+usd|ti\\s+gia\\s+hom\\s+nay|ti\\s+gia\\s+ngan\\s+hang|exchange\\s+rate|ty\\s+gia)\\b","flags":""},
+ "TEAT_ACC": {
+  "vi": {"source":"\\b(?:hop dung|hop|tui dung|tui|day deo|kep|moc|nap|dung cu|tiet trung|mieng dan|dan)\\b","flags":""},
+  "en": {"source":"\\b(?:case|box|storage|clip|clips|holder|chain|strap|cover|leash|pasties|shield)\\b","flags":""}
+ },
+ "VET_RX": {"source":"\\b(?:bravecto\\d*|nexgard|simparica|credelio)\\b","flags":""},
+ "VET_OTHER": {"source":"\\b(?:milbemax|drontal|frontline\\s+plus|bayticol|fungikur|revolution\\s+plus|thuoc\\s+thu\\s+y)\\b","flags":""},
+ "RX": {
+  "source": "\\b(?:thuoc\\s+ke\\s+don|prescription\\s+drug|prescription\\s+drugs|prescription\\s+only|rx\\s+only|thuoc\\s+khang\\s+sinh|amoxicillin|amoxicilin|augmentin|azithromycin|cefuroxime|cephalexin|cefixime|ciprofloxacin|levofloxacin|doxycycline|metronidazole|clindamycin|clarithromycin|sildenafil|tadalafil|viagra|cialis|isotretinoin|accutane|ozempic|semaglutide|wegovy|mounjaro|tirzepatide|saxenda|liraglutide|misoprostol|mifepristone|clenbuterol|prednisolone|prednisone|dexamethasone|methylprednisolone|medrol|finasteride|tramadol|codeine|diazepam|alprazolam|xanax)\\b",
+  "flags": ""
+ },
+ "PET_CTX": {"source":"\\b(?:cho|meo|dog|dogs|cat|cats|puppy|kitten|pet|pets|thu cung|thu y|vet|veterinary)\\b","flags":""}
+}

@@ -8,6 +8,9 @@ mod fx;
 mod memory;
 mod names;
 mod outline;
+#[cfg(test)]
+mod parity;
+mod places;
 mod reply;
 mod reverse;
 mod search;
@@ -24,7 +27,9 @@ use axum::Router;
 use eno_fetch::{Fetch, HangUp};
 use eno_guard::only_get;
 
+pub use names::normalize_place;
 pub use outline::Area;
+pub use places::{is_known_province, province_of, ward_of};
 pub use store::{Backend, Unavailable};
 pub use stored::Stored;
 
@@ -104,16 +109,18 @@ pub struct Geo {
 
 impl Geo {
     pub fn new(services: Services) -> Result<Arc<Self>, String> {
+        // Before `services` moves into the value.
+        let photon = services.photon.clone();
         Ok(Arc::new(Self {
             tables: Tables::new()?,
             patterns: Patterns::new()?,
             out: if services.fake {
-                Fetch::inside(HangUp::Fails)?
+                Fetch::inside(HangUp::Fails, &[&services.fx])?
             } else {
                 Fetch::public()?
             },
             services,
-            inside: Fetch::inside(HangUp::AsksAgain)?,
+            inside: Fetch::inside(HangUp::AsksAgain, &[&photon])?,
         }))
     }
 }

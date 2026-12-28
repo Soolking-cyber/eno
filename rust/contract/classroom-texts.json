@@ -1,0 +1,76 @@
+{
+ "notices": {
+  "personaAi": {
+   "version": "2026-10-25",
+   "body": "Write with AI\nViết bằng AI\nWrite with AI sends your teacher profile’s headline, About text, subjects, age groups, nationality and experience, and the chips you picked, to Anthropic’s Claude AI, outside Vietnam.\nViết bằng AI gửi tiêu đề, phần giới thiệu, môn dạy, lứa tuổi học viên, quốc tịch, kinh nghiệm trong hồ sơ giáo viên và các lựa chọn của bạn đến AI Claude của Anthropic, ngoài Việt Nam.\nWhen Claude cannot answer, the same goes to Google’s Gemini AI on Google Cloud instead.\nKhi Claude không trả lời được, cùng nội dung đó được gửi đến AI Gemini của Google trên Google Cloud.\nNeither uses it to train its AI. Each may keep it for a while to answer and check for misuse: Anthropic up to 30 days (2 years if flagged), Google up to 90 days if flagged.\nCả hai đều không dùng dữ liệu này để huấn luyện AI. Mỗi bên có thể giữ dữ liệu một thời gian để trả kết quả và kiểm tra lạm dụng: Anthropic tối đa 30 ngày (2 năm nếu bị đánh dấu lạm dụng), Google tối đa 90 ngày nếu bị đánh dấu lạm dụng.\nWe keep a record that you asked, not the text. Read the result before you save it.\nChúng tôi chỉ lưu bản ghi rằng bạn đã yêu cầu, không lưu nội dung. Hãy đọc kết quả trước khi lưu."
+  },
+  "photo": {
+   "version": "2026-10-25",
+   "body": "Use my photo\nDùng ảnh của tôi\nYour profile photo goes to SpatialWalk Pte. Ltd. (Spatius, Singapore), which makes a 3D talking likeness of your face from it.\nẢnh hồ sơ của bạn được gửi đến SpatialWalk Pte. Ltd. (Spatius, Singapore) để tạo một hình ảnh 3D biết nói giống khuôn mặt bạn.\nYour students see it labelled as an AI avatar, never as you. It speaks only in your class.\nHọc viên luôn thấy đây là avatar AI, không phải chính bạn. Avatar chỉ nói chuyện trong lớp của bạn.\nSpatius keeps the photo and the likeness until you remove them. Remove them here any time and we ask Spatius to delete both.\nSpatius lưu ảnh và hình ảnh 3D cho đến khi bạn gỡ bỏ. Bạn có thể gỡ bất cứ lúc nào tại đây, và chúng tôi sẽ yêu cầu Spatius xoá cả hai.\nSpatius says it does not train its systems on customer content.\nSpatius cho biết họ không dùng nội dung của khách hàng để huấn luyện hệ thống."
+  },
+  "voice": {
+   "version": "2026-11-09",
+   "body": "Make my voice\nTạo giọng của tôi\nYou read a few sentences aloud. The recording goes to Soniox, Inc. (USA), first to check the words, then to make an AI copy of your voice.\nBạn đọc to vài câu. Bản ghi âm được gửi đến Soniox, Inc. (Mỹ), trước hết để kiểm tra lời đọc, sau đó để tạo bản sao giọng nói của bạn bằng AI.\nYour tutors then speak in it to your students, children included, saying lines the AI writes, not you. Students always see it is an AI avatar.\nSau đó các gia sư AI của bạn nói bằng giọng này với học viên, kể cả trẻ em, nói những câu do AI viết, không phải bạn. Học viên luôn thấy đây là avatar AI.\nSoniox doesn’t train its AI on it. We don’t keep the recording; we keep a short sample in your voice so you can hear it.\nSoniox không dùng giọng nói này để huấn luyện AI. Chúng tôi không lưu bản ghi âm, chỉ lưu một đoạn mẫu ngắn bằng giọng của bạn để bạn nghe lại.\nDelete your voice any time: it is deleted at Soniox, and your tutors go back to their usual voice from their next reply.\nBạn có thể xóa giọng nói bất cứ lúc nào: giọng sẽ bị xóa tại Soniox, và gia sư quay lại giọng thường từ câu trả lời tiếp theo.\nThis is my own voice, and I am the person reading.\nĐây là giọng nói của chính tôi, và tôi là người đang đọc."
+  },
+  "practice": {
+   "version": "2026-10-27c",
+   "body": "While the app is listening, the microphone streams to Soniox (United States), which writes down what the learner says as they talk. Soniox says it keeps none of it and does not train on it.\nKhi ứng dụng đang nghe, âm thanh từ micro được truyền trực tiếp đến Soniox (Hoa Kỳ) để chuyển lời học viên thành chữ ngay lúc nói. Soniox cho biết họ không lưu lại và không dùng để huấn luyện AI.\nIf Soniox is unavailable, the app cannot hear until it is back. We never store the recording.\nNếu Soniox không hoạt động, ứng dụng sẽ không nghe được cho đến khi Soniox hoạt động lại. Chúng tôi không bao giờ lưu bản ghi âm.\nWhen the learner repeats a practice sentence, that recording also goes to Microsoft Azure (Singapore) to score the pronunciation. It is not stored there either.\nKhi học viên nói lại một câu luyện tập, bản ghi âm đó cũng được gửi đến Microsoft Azure (Singapore) để chấm phát âm. Azure cũng không lưu lại.\nSoniox also turns the avatar’s replies into speech — for that it gets the avatar’s words only — and eno’s own server does it when Soniox is unavailable.\nSoniox cũng chuyển câu trả lời của avatar thành giọng nói — để làm việc này, Soniox chỉ nhận lời của avatar — và máy chủ của eno làm việc này khi Soniox không hoạt động.\nWhat was said — the words, never the recording — goes to OpenAI in the United States to write the avatar’s replies.\nNội dung đã nói — chỉ phần chữ, không bao giờ là bản ghi âm — được gửi đến OpenAI tại Hoa Kỳ để viết câu trả lời của avatar.\nIt also goes to Anthropic’s Claude AI (Google’s Gemini as a backup), outside Vietnam, to write the report after each session, and the replies when OpenAI cannot answer.\nNội dung này cũng được gửi đến AI Claude của Anthropic (dự phòng là AI Gemini của Google), ngoài Việt Nam, để viết bản nhận xét sau mỗi buổi, và viết câu trả lời khi OpenAI không trả lời được.\nWith it go the learner’s level and age group, the teacher’s notes for this practice and the mistakes being worked on.\nKèm theo là trình độ và nhóm tuổi của học viên, ghi chú của giáo viên cho buổi luyện và các lỗi đang luyện.\nWe don’t add the learner’s name, but what they say, and what the teacher writes in a note, goes as it is.\nChúng tôi không gửi kèm tên học viên, nhưng những gì học viên nói và những gì giáo viên ghi chú được gửi nguyên văn.\nNone of them uses it to train its AI. OpenAI keeps it up to 30 days only to check for misuse. Anthropic deletes it within 30 days (2 years if flagged); Google holds it briefly (90 days if flagged).\nKhông bên nào dùng dữ liệu này để huấn luyện AI. OpenAI chỉ giữ tối đa 30 ngày để kiểm tra lạm dụng. Anthropic xóa trong vòng 30 ngày (2 năm nếu bị đánh dấu lạm dụng); Google giữ trong thời gian ngắn (90 ngày nếu bị đánh dấu lạm dụng).\nIf the learner mentions harm or danger, that part of the session is flagged to the teacher and to eno’s safety team.\nNếu học viên nhắc đến việc bị tổn hại hoặc gặp nguy hiểm, phần đó của buổi luyện được báo cho giáo viên và bộ phận an toàn của eno.\nOnly the avatar’s voice — never the learner’s — goes to SpatialWalk (Spatius) to move the avatar’s face.\nChỉ giọng nói của avatar — không bao giờ là giọng học viên — được gửi đến SpatialWalk (Spatius) để tạo cử động khuôn mặt avatar.\nTranscripts and reports are kept while the learner is in the class and deleted 90 days after leaving. You can stop at any time.\nBản ghi chữ và nhận xét được lưu khi học viên còn trong lớp và bị xoá 90 ngày sau khi rời lớp. Bạn có thể dừng bất cứ lúc nào."
+  },
+  "teacherView": {
+   "version": "2026-10-25",
+   "body": "The teacher sees each session’s transcript and report, adds private notes, and uses them to plan the next session.\nGiáo viên xem bản ghi chữ và nhận xét của mỗi buổi, có thể ghi chú riêng và dùng chúng để lên kế hoạch cho buổi tiếp theo.\nThat includes any part of a session flagged for the learner’s safety.\nBao gồm cả những phần của buổi luyện được đánh dấu vì sự an toàn của học viên."
+  },
+  "adult": {"version":"2026-10-25","body":"I am 18 or older, and I am the one who will practise.\nTôi từ 18 tuổi trở lên và chính tôi là người sẽ luyện tập."},
+  "guardian": {
+   "version": "2026-10-25",
+   "body": "I am this child’s parent or legal guardian, and I give these agreements for them.\nTôi là cha, mẹ hoặc người giám hộ hợp pháp của trẻ và tôi đồng ý thay cho trẻ."
+  },
+  "assent": {
+   "version": "2026-10-25",
+   "body": "Hi! Your teacher’s AI will listen when you speak English and help you practise.\nChào em! AI của thầy cô sẽ lắng nghe khi em nói tiếng Anh và giúp em luyện tập.\nYour teacher will see how you did, so they can help you more.\nThầy cô sẽ xem em đã làm thế nào để giúp em nhiều hơn.\nIs that OK with you?\nEm có đồng ý không?\nYes, that’s OK\nDạ, em đồng ý"
+  }
+ },
+ "practiceStillCovered": [],
+ "sentences": [
+  "Good morning, everyone. Let us start with a short warm-up before we open our books.",
+  "Can you tell me what you did last weekend? Take your time and use full sentences.",
+  "That is a very good answer. Now try to say it again a little more slowly.",
+  "Listen carefully to the question, and then think about your answer before you speak.",
+  "We are going to practise the past tense today, with some useful everyday verbs.",
+  "Please repeat after me: the quick brown fox jumps over the lazy dog.",
+  "If you are not sure about a word, it is perfectly fine to ask me what it means.",
+  "Our topic this week is travel, so think about a place you would really like to visit.",
+  "Remember to look at the person you are talking to, and smile when you greet them.",
+  "Which do you prefer, coffee or tea? Tell me why in two or three sentences.",
+  "Mistakes are part of learning, so do not worry if your sentence is not perfect.",
+  "Let us read the story together. I will read one line, and then you read the next.",
+  "Excellent pronunciation. Your vowels were clear and your rhythm was natural.",
+  "How many people are there in your family, and what do they like to do together?",
+  "Before we finish, I would like you to tell me three new words you learned today.",
+  "Shall we play a quick game? I describe something, and you guess what it is.",
+  "This sound is a little tricky. Put the tip of your tongue behind your top teeth.",
+  "Imagine you are ordering food in a restaurant. What would you say to the waiter?",
+  "Thank you for your hard work today. I am really proud of the progress you made.",
+  "Next time, we will talk about hobbies, so think about what you enjoy doing.",
+  "Could you spell your name for me, please, one letter at a time?",
+  "When the weather is warm, many families in the city go to the park on Sunday.",
+  "Try to link the words together, so the sentence sounds smooth and relaxed.",
+  "What time do you usually wake up on a school day, and what do you eat for breakfast?",
+  "Let us check the homework. Who would like to read the first answer?",
+  "A question goes up at the end, like this: are you ready? A statement goes down.",
+  "Six thick thistle sticks, and a shy fish swimming in a shallow sea.",
+  "Please write down three things you can see in this picture, then describe them.",
+  "Well done for speaking so clearly. Your confidence is growing every week.",
+  "Is it better to live in a big city or a small village? Give me one reason.",
+  "Today is a good day to learn something new, so let us begin with a smile.",
+  "If you could meet anyone in the world, who would it be, and what would you ask?",
+  "Read the sentence once silently, and then read it to me out loud.",
+  "My favourite season is autumn, because the air is cool and the leaves change colour.",
+  "We will take a short break now. Drink some water and we will continue in a minute.",
+  "Can you describe your best friend? What do they look like, and why do you like them?",
+  "Put these words in the right order to make a question, and then ask your partner.",
+  "Good listening! You heard every detail in that conversation.",
+  "Tomorrow, we will practise telling the time, so bring a watch if you have one.",
+  "That was our lesson for today. See you next time, and keep practising at home."
+ ]
+}

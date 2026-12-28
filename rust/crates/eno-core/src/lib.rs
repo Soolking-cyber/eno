@@ -1,3 +1,47 @@
-//! What every area stands on. So far the context alone.
+//! Skeleton of the area core: types and signatures, bodies `todo!()`. One file for each file of the TypeScript app, and one unit owns each
+//! file (`fleet/assign.json`); this file belongs to nobody. The line below goes when the last `todo!()` of the crate is gone.
+#![allow(unused, clippy::all, clippy::todo)]
 
+pub mod accesstrade_removal;
+pub mod analytics;
+pub mod brand;
+pub mod catalogue_seller;
+pub mod category_id;
 pub mod cx;
+pub mod db_pool_config;
+pub mod district_slug;
+pub mod edition_scope;
+pub mod fb_import_area;
+pub mod fb_import_jobs;
+pub mod fb_import_known;
+pub mod fb_import_shared;
+pub mod handle;
+pub mod ios_hide_visa_server;
+pub mod job_listing;
+pub mod listing_index;
+pub mod listing_surfaces;
+pub mod meta_capi;
+pub mod onboarding_gate;
+pub mod outcome_beacon;
+pub mod outcome_store;
+pub mod phone_unique;
+pub mod ranking;
+pub mod review_seat_listings;
+pub mod rum_shared;
+pub mod rum_store;
+pub mod sign_in_record;
+pub mod storefront_gone;
+pub mod supabase_admin;
+pub mod supabase_cookie_options;
+pub mod supabase_server_fetch;
+pub mod syndicate;
+pub mod teachers_revalidate;
+pub mod thread_kind;
+pub mod tiktok_consent;
+pub mod tiktok_consent_record;
+pub mod tiktok_events;
+pub mod trips_dm_thread;
+pub mod trips_status;
+pub mod urgent;
+pub mod vertex_search;
+pub mod visa_shop;

@@ -278,6 +278,15 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b"
 
 [[package]]
+name = "core_maths"
+version = "0.1.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "77745e017f5edba1a9c1d854f6f3a52dac8a12dd5af5d2f54aecf61e43d80d30"
+dependencies = [
+ "libm",
+]
+
+[[package]]
 name = "cpufeatures"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -416,12 +425,99 @@ name = "eno-account"
 version = "0.0.0"
 dependencies = [
  "axum",
+ "eno-auth",
  "eno-base",
+ "eno-bridge",
+ "eno-calls",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
  "eno-guard",
+ "eno-listings",
+ "eno-messages",
+ "eno-metrics",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-teachers",
+ "eno-trust",
+ "indexmap",
+ "js-compat",
+ "regress",
  "serde",
  "serde_json",
+ "sqlx",
+ "time",
  "tokio",
  "tower",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "eno-admin"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-account",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-messages",
+ "eno-rules",
+ "eno-session",
+ "eno-teachers",
+ "eno-trust",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tower",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "eno-ads"
+version = "0.0.0"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-oauth",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-trust",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "rustls-pki-types",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
 ]
 
 [[package]]
@@ -429,12 +525,36 @@ name = "eno-agents"
 version = "0.0.0"
 dependencies = [
  "axum",
+ "eno-ads",
+ "eno-ai",
  "eno-base",
+ "eno-bridge",
+ "eno-browse",
+ "eno-chat",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
  "eno-guard",
+ "eno-imports",
+ "eno-listings",
+ "eno-oauth",
+ "eno-partner",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-trust",
+ "indexmap",
+ "js-compat",
+ "regress",
  "serde",
  "serde_json",
+ "sqlx",
+ "time",
  "tokio",
  "tower",
+ "tracing",
+ "url",
+ "uuid",
 ]
 
 [[package]]
@@ -444,11 +564,14 @@ dependencies = [
  "aws-lc-rs",
  "axum",
  "eno-base",
+ "eno-bridge",
  "eno-core",
  "eno-db",
  "eno-fetch",
  "eno-guard",
+ "eno-rules",
  "futures-util",
+ "indexmap",
  "js-compat",
  "regress",
  "serde",
@@ -459,6 +582,42 @@ dependencies = [
  "tokio",
  "tokio-util",
  "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "eno-auth"
+version = "0.0.0"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "eno-ads",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-teachers",
+ "eno-trust",
+ "futures-util",
+ "getrandom 0.4.4",
+ "hmac",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
 ]
 
 [[package]]
@@ -466,20 +625,228 @@ name = "eno-base"
 version = "0.0.0"
 dependencies = [
  "axum",
+ "eno-db",
+ "eno-fetch",
+ "eno-geo",
+ "eno-guard",
+ "eno-rules",
+ "hkdf",
+ "hmac",
+ "indexmap",
+ "js-compat",
+ "libm",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "eno-bridge"
+version = "0.0.0"
+dependencies = [
+ "eno-db",
+ "eno-fetch",
+ "js-compat",
+ "serde_json",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "eno-browse"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-ads",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-messages",
+ "eno-rules",
+ "eno-session",
+ "eno-teachers",
+ "eno-trust",
  "indexmap",
  "js-compat",
  "regress",
  "serde",
  "serde_json",
+ "sqlx",
+ "time",
  "tokio",
  "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "eno-calls"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-messages",
+ "eno-rules",
+ "eno-session",
+ "eno-trust",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "eno-chat"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-messages",
+ "eno-oauth",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-teachers",
+ "eno-trust",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "eno-classroom"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-teachers",
+ "eno-trust",
+ "futures-util",
+ "getrandom 0.4.4",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sqlx",
+ "thiserror",
+ "time",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "eno-concierge"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-browse",
+ "eno-classroom",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-oauth",
+ "eno-rules",
+ "eno-session",
+ "eno-trust",
+ "futures-util",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "uuid",
 ]
 
 [[package]]
 name = "eno-core"
 version = "0.0.0"
 dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "eno-base",
+ "eno-bridge",
  "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-rules",
+ "futures-util",
+ "getrandom 0.4.4",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "thiserror",
+ "time",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
 ]
 
 [[package]]
@@ -504,13 +871,18 @@ dependencies = [
 name = "eno-fetch"
 version = "0.0.0"
 dependencies = [
+ "bytes",
+ "getrandom 0.4.4",
  "hyper",
  "js-compat",
+ "percent-encoding",
  "reqwest",
  "serde",
  "serde_json",
+ "sha1",
  "thiserror",
  "tokio",
+ "url",
 ]
 
 [[package]]
@@ -553,8 +925,169 @@ dependencies = [
 ]
 
 [[package]]
+name = "eno-imports"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-ai",
+ "eno-auth",
+ "eno-base",
+ "eno-bridge",
+ "eno-classroom",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-oauth",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-teachers",
+ "eno-trust",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "sqlx",
+ "time",
+ "tokio",
+ "tower",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
 name = "eno-listings"
 version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-oauth",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-trust",
+ "futures-util",
+ "icu_provider",
+ "icu_segmenter",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sha2",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "eno-messages"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-trust",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "eno-metrics"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-ads",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-pages",
+ "eno-rules",
+ "eno-session",
+ "eno-trust",
+ "getrandom 0.4.4",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "time",
+ "tokio",
+ "tower",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "eno-oauth"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-rules",
+ "eno-session",
+ "eno-trust",
+ "getrandom 0.4.4",
+ "hkdf",
+ "hmac",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+]
 
 [[package]]
 name = "eno-pages"
@@ -562,16 +1095,32 @@ version = "0.0.0"
 dependencies = [
  "axum",
  "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
  "eno-guard",
+ "eno-imports",
  "eno-listings",
+ "eno-messages",
  "eno-partner",
+ "eno-rules",
+ "eno-schools",
+ "eno-session",
+ "eno-trust",
+ "flate2",
+ "indexmap",
  "js-compat",
+ "regress",
  "serde",
  "serde_json",
+ "sqlx",
+ "time",
  "tokio",
  "tower",
  "tracing",
  "url",
+ "uuid",
 ]
 
 [[package]]
@@ -579,11 +1128,97 @@ name = "eno-partner"
 version = "0.0.0"
 dependencies = [
  "axum",
+ "eno-ads",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
  "eno-guard",
+ "eno-listings",
+ "eno-messages",
+ "eno-oauth",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-trust",
+ "getrandom 0.4.4",
+ "indexmap",
+ "js-compat",
+ "memchr",
+ "regress",
  "serde",
  "serde_json",
+ "sqlx",
+ "time",
  "tokio",
  "tower",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "eno-rules"
+version = "0.0.0"
+
+[[package]]
+name = "eno-schools"
+version = "0.0.0"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-rules",
+ "eno-session",
+ "eno-trust",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
+name = "eno-send"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-rules",
+ "getrandom 0.4.4",
+ "hmac",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "rustls-platform-verifier",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "time",
+ "tokio",
+ "tokio-rustls",
+ "tracing",
+ "url",
+ "uuid",
 ]
 
 [[package]]
@@ -607,6 +1242,101 @@ dependencies = [
  "tower-http 0.7.1",
  "tracing",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "eno-session"
+version = "0.0.0"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-rules",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "eno-teachers"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-messages",
+ "eno-oauth",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "eno-trust",
+ "futures-util",
+ "getrandom 0.4.4",
+ "hmac",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
+name = "eno-trust"
+version = "0.0.0"
+dependencies = [
+ "aws-lc-rs",
+ "axum",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-rules",
+ "eno-send",
+ "eno-session",
+ "futures-util",
+ "getrandom 0.4.4",
+ "hkdf",
+ "hmac",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha2",
+ "sqlx",
+ "thiserror",
+ "time",
+ "tokio",
+ "tracing",
+ "url",
+ "uuid",
 ]
 
 [[package]]
@@ -1119,6 +1849,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "icu_segmenter"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "61b195dc605f81aa181bec9b3bd14e26cc71b903e4644f6af578ca9772c7a710"
+dependencies = [
+ "core_maths",
+ "icu_collections",
+ "icu_locale_fallback",
+ "icu_provider",
+ "icu_segmenter_data",
+ "potential_utf",
+ "smallvec",
+ "utf8_iter",
+ "zerotrie",
+ "zerovec",
+]
+
+[[package]]
+name = "icu_segmenter_data"
+version = "2.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "913a7d294ad056474749152107309fdee3ec17d2482d1ab70fdc61a81c64b9a3"
+
+[[package]]
 name = "idna"
 version = "1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1230,6 +1984,7 @@ dependencies = [
  "icu_collator",
  "icu_locale_core",
  "icu_normalizer",
+ "icu_segmenter",
  "percent-encoding",
  "ryu-js",
  "serde",
@@ -1259,6 +2014,12 @@ name = "libc"
 version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
+
+[[package]]
+name = "libm"
+version = "0.2.16"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981"
 
 [[package]]
 name = "libredox"
@@ -1555,7 +2316,7 @@ dependencies = [
  "once_cell",
  "socket2",
  "tracing",
- "windows-sys 0.52.0",
+ "windows-sys 0.61.2",
 ]
 
 [[package]]
@@ -2673,6 +3434,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
 dependencies = [
  "js-sys",
+ "serde_core",
  "wasm-bindgen",
 ]
 

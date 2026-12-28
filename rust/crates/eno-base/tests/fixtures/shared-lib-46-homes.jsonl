@@ -1,0 +1,181 @@
+{"subcats":["apartment-rental","house-rental","room-rental","homestay-serviced"],"key":"homes","value":"1"}
+{"in":["rentals",null,"1"],"out":true}
+{"in":["rentals",null,"0"],"out":false}
+{"in":["rentals",null,""],"out":false}
+{"in":["rentals",null,null],"out":false}
+{"in":["rentals",null,"1 "],"out":false}
+{"in":["rentals","","1"],"out":true}
+{"in":["rentals","","0"],"out":false}
+{"in":["rentals","",""],"out":false}
+{"in":["rentals","",null],"out":false}
+{"in":["rentals","","1 "],"out":false}
+{"in":["rentals","all","1"],"out":true}
+{"in":["rentals","all","0"],"out":false}
+{"in":["rentals","all",""],"out":false}
+{"in":["rentals","all",null],"out":false}
+{"in":["rentals","all","1 "],"out":false}
+{"in":["rentals","apartment-rental","1"],"out":false}
+{"in":["rentals","apartment-rental","0"],"out":false}
+{"in":["rentals","apartment-rental",""],"out":false}
+{"in":["rentals","apartment-rental",null],"out":false}
+{"in":["rentals","apartment-rental","1 "],"out":false}
+{"in":["rentals","car-rental","1"],"out":false}
+{"in":["rentals","car-rental","0"],"out":false}
+{"in":["rentals","car-rental",""],"out":false}
+{"in":["rentals","car-rental",null],"out":false}
+{"in":["rentals","car-rental","1 "],"out":false}
+{"in":["rentals","motorbike-rental","1"],"out":false}
+{"in":["rentals","motorbike-rental","0"],"out":false}
+{"in":["rentals","motorbike-rental",""],"out":false}
+{"in":["rentals","motorbike-rental",null],"out":false}
+{"in":["rentals","motorbike-rental","1 "],"out":false}
+{"in":["rentals","ebike-rental","1"],"out":false}
+{"in":["rentals","ebike-rental","0"],"out":false}
+{"in":["rentals","ebike-rental",""],"out":false}
+{"in":["rentals","ebike-rental",null],"out":false}
+{"in":["rentals","ebike-rental","1 "],"out":false}
+{"in":["rentals","bicycle-rental","1"],"out":false}
+{"in":["rentals","bicycle-rental","0"],"out":false}
+{"in":["rentals","bicycle-rental",""],"out":false}
+{"in":["rentals","bicycle-rental",null],"out":false}
+{"in":["rentals","bicycle-rental","1 "],"out":false}
+{"in":["rentals","office-rental","1"],"out":false}
+{"in":["rentals","office-rental","0"],"out":false}
+{"in":["rentals","office-rental",""],"out":false}
+{"in":["rentals","office-rental",null],"out":false}
+{"in":["rentals","office-rental","1 "],"out":false}
+{"in":["property",null,"1"],"out":false}
+{"in":["property",null,"0"],"out":false}
+{"in":["property",null,""],"out":false}
+{"in":["property",null,null],"out":false}
+{"in":["property",null,"1 "],"out":false}
+{"in":["property","","1"],"out":false}
+{"in":["property","","0"],"out":false}
+{"in":["property","",""],"out":false}
+{"in":["property","",null],"out":false}
+{"in":["property","","1 "],"out":false}
+{"in":["property","all","1"],"out":false}
+{"in":["property","all","0"],"out":false}
+{"in":["property","all",""],"out":false}
+{"in":["property","all",null],"out":false}
+{"in":["property","all","1 "],"out":false}
+{"in":["property","apartment-rental","1"],"out":false}
+{"in":["property","apartment-rental","0"],"out":false}
+{"in":["property","apartment-rental",""],"out":false}
+{"in":["property","apartment-rental",null],"out":false}
+{"in":["property","apartment-rental","1 "],"out":false}
+{"in":["property","car-rental","1"],"out":false}
+{"in":["property","car-rental","0"],"out":false}
+{"in":["property","car-rental",""],"out":false}
+{"in":["property","car-rental",null],"out":false}
+{"in":["property","car-rental","1 "],"out":false}
+{"in":["property","motorbike-rental","1"],"out":false}
+{"in":["property","motorbike-rental","0"],"out":false}
+{"in":["property","motorbike-rental",""],"out":false}
+{"in":["property","motorbike-rental",null],"out":false}
+{"in":["property","motorbike-rental","1 "],"out":false}
+{"in":["property","ebike-rental","1"],"out":false}
+{"in":["property","ebike-rental","0"],"out":false}
+{"in":["property","ebike-rental",""],"out":false}
+{"in":["property","ebike-rental",null],"out":false}
+{"in":["property","ebike-rental","1 "],"out":false}
+{"in":["property","bicycle-rental","1"],"out":false}
+{"in":["property","bicycle-rental","0"],"out":false}
+{"in":["property","bicycle-rental",""],"out":false}
+{"in":["property","bicycle-rental",null],"out":false}
+{"in":["property","bicycle-rental","1 "],"out":false}
+{"in":["property","office-rental","1"],"out":false}
+{"in":["property","office-rental","0"],"out":false}
+{"in":["property","office-rental",""],"out":false}
+{"in":["property","office-rental",null],"out":false}
+{"in":["property","office-rental","1 "],"out":false}
+{"in":["",null,"1"],"out":false}
+{"in":["",null,"0"],"out":false}
+{"in":["",null,""],"out":false}
+{"in":["",null,null],"out":false}
+{"in":["",null,"1 "],"out":false}
+{"in":["","","1"],"out":false}
+{"in":["","","0"],"out":false}
+{"in":["","",""],"out":false}
+{"in":["","",null],"out":false}
+{"in":["","","1 "],"out":false}
+{"in":["","all","1"],"out":false}
+{"in":["","all","0"],"out":false}
+{"in":["","all",""],"out":false}
+{"in":["","all",null],"out":false}
+{"in":["","all","1 "],"out":false}
+{"in":["","apartment-rental","1"],"out":false}
+{"in":["","apartment-rental","0"],"out":false}
+{"in":["","apartment-rental",""],"out":false}
+{"in":["","apartment-rental",null],"out":false}
+{"in":["","apartment-rental","1 "],"out":false}
+{"in":["","car-rental","1"],"out":false}
+{"in":["","car-rental","0"],"out":false}
+{"in":["","car-rental",""],"out":false}
+{"in":["","car-rental",null],"out":false}
+{"in":["","car-rental","1 "],"out":false}
+{"in":["","motorbike-rental","1"],"out":false}
+{"in":["","motorbike-rental","0"],"out":false}
+{"in":["","motorbike-rental",""],"out":false}
+{"in":["","motorbike-rental",null],"out":false}
+{"in":["","motorbike-rental","1 "],"out":false}
+{"in":["","ebike-rental","1"],"out":false}
+{"in":["","ebike-rental","0"],"out":false}
+{"in":["","ebike-rental",""],"out":false}
+{"in":["","ebike-rental",null],"out":false}
+{"in":["","ebike-rental","1 "],"out":false}
+{"in":["","bicycle-rental","1"],"out":false}
+{"in":["","bicycle-rental","0"],"out":false}
+{"in":["","bicycle-rental",""],"out":false}
+{"in":["","bicycle-rental",null],"out":false}
+{"in":["","bicycle-rental","1 "],"out":false}
+{"in":["","office-rental","1"],"out":false}
+{"in":["","office-rental","0"],"out":false}
+{"in":["","office-rental",""],"out":false}
+{"in":["","office-rental",null],"out":false}
+{"in":["","office-rental","1 "],"out":false}
+{"in":[null,null,"1"],"out":false}
+{"in":[null,null,"0"],"out":false}
+{"in":[null,null,""],"out":false}
+{"in":[null,null,null],"out":false}
+{"in":[null,null,"1 "],"out":false}
+{"in":[null,"","1"],"out":false}
+{"in":[null,"","0"],"out":false}
+{"in":[null,"",""],"out":false}
+{"in":[null,"",null],"out":false}
+{"in":[null,"","1 "],"out":false}
+{"in":[null,"all","1"],"out":false}
+{"in":[null,"all","0"],"out":false}
+{"in":[null,"all",""],"out":false}
+{"in":[null,"all",null],"out":false}
+{"in":[null,"all","1 "],"out":false}
+{"in":[null,"apartment-rental","1"],"out":false}
+{"in":[null,"apartment-rental","0"],"out":false}
+{"in":[null,"apartment-rental",""],"out":false}
+{"in":[null,"apartment-rental",null],"out":false}
+{"in":[null,"apartment-rental","1 "],"out":false}
+{"in":[null,"car-rental","1"],"out":false}
+{"in":[null,"car-rental","0"],"out":false}
+{"in":[null,"car-rental",""],"out":false}
+{"in":[null,"car-rental",null],"out":false}
+{"in":[null,"car-rental","1 "],"out":false}
+{"in":[null,"motorbike-rental","1"],"out":false}
+{"in":[null,"motorbike-rental","0"],"out":false}
+{"in":[null,"motorbike-rental",""],"out":false}
+{"in":[null,"motorbike-rental",null],"out":false}
+{"in":[null,"motorbike-rental","1 "],"out":false}
+{"in":[null,"ebike-rental","1"],"out":false}
+{"in":[null,"ebike-rental","0"],"out":false}
+{"in":[null,"ebike-rental",""],"out":false}
+{"in":[null,"ebike-rental",null],"out":false}
+{"in":[null,"ebike-rental","1 "],"out":false}
+{"in":[null,"bicycle-rental","1"],"out":false}
+{"in":[null,"bicycle-rental","0"],"out":false}
+{"in":[null,"bicycle-rental",""],"out":false}
+{"in":[null,"bicycle-rental",null],"out":false}
+{"in":[null,"bicycle-rental","1 "],"out":false}
+{"in":[null,"office-rental","1"],"out":false}
+{"in":[null,"office-rental","0"],"out":false}
+{"in":[null,"office-rental",""],"out":false}
+{"in":[null,"office-rental",null],"out":false}
+{"in":[null,"office-rental","1 "],"out":false}

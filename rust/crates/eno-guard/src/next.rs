@@ -1,18 +1,20 @@
 //! What Next adds to every route handler: the methods it answers itself, the `Vary` list, and compression.
 
-use std::io::Write;
+use std::{io::Write, sync::Arc};
 
 use axum::{
     Router,
     body::{Body, HttpBody, to_bytes},
-    extract::Request,
+    extract::{Request, State},
     handler::Handler,
     http::{HeaderMap, HeaderValue, Method, StatusCode, header},
-    middleware::{Next, from_fn},
+    middleware::{Next, from_fn, from_fn_with_state},
     response::{IntoResponse, Response},
     routing::{MethodFilter, MethodRouter},
 };
 use flate2::{Compression, write::GzEncoder};
+
+use crate::{ApiError, Secret, cron_allowed};
 
 const VARY: &str =
     "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch";
@@ -134,6 +136,43 @@ where
     exports().get(handler).done()
 }
 
+/// The routes under `/api/cron`, with `auth: 'cron'` in front of all of them.
+///
+/// A run changes things, so HEAD, which axum and Next would give to GET, is a 405 here and starts nothing.
+/// Without the secret GET and POST are a 401.
+pub fn cron_routes<S: Clone + Send + Sync + 'static>(
+    secret: Option<Secret>,
+    routes: Router<S>,
+) -> Router<S> {
+    without_head(routes.route_layer(from_fn_with_state(Arc::new(secret), run_allowed)))
+}
+
+async fn run_allowed(
+    State(secret): State<Arc<Option<Secret>>>,
+    request: Request,
+    next: Next,
+) -> Response {
+    let method = request.method();
+    if *method == Method::OPTIONS || cron_allowed(secret.as_ref().as_ref(), request.headers()) {
+        next.run(request).await
+    } else if matches!(*method, Method::GET | Method::POST) {
+        ApiError::not_cron().into_response()
+    } else {
+        StatusCode::METHOD_NOT_ALLOWED.into_response()
+    }
+}
+
+/// For a route where a GET acts: `/auth/callback`, `/auth/confirm`, and a job with a guard of its own.
+pub fn without_head<S: Clone + Send + Sync + 'static>(routes: Router<S>) -> Router<S> {
+    routes.route_layer(from_fn(async |request: Request, next: Next| {
+        if request.method() == Method::HEAD {
+            StatusCode::METHOD_NOT_ALLOWED.into_response()
+        } else {
+            next.run(request).await
+        }
+    }))
+}
+
 /// What Next answers when a handler throws: nothing but the status. The cause belongs in the log.
 #[must_use]
 pub fn bare_500() -> Response {
@@ -246,8 +285,11 @@ mod tests {
 
     use super::*;
 
-    async fn ask(routes: Router, method: Method) -> Response {
-        let request = Request::builder().method(method).uri("/x");
+    async fn ask(routes: Router, method: Method, key: Option<&str>) -> Response {
+        let mut request = Request::builder().method(method).uri("/x");
+        if let Some(key) = key {
+            request = request.header(header::AUTHORIZATION, format!("Bearer {key}"));
+        }
         routes
             .oneshot(request.body(Body::empty()).unwrap())
             .await
@@ -260,7 +302,7 @@ mod tests {
         let mut statuses = Vec::new();
         let mut allow = String::new();
         for method in METHODS {
-            let answer = ask(routes.clone(), method.clone()).await;
+            let answer = ask(routes.clone(), method.clone(), None).await;
             statuses.push(answer.status().as_u16());
             if method == Method::OPTIONS && answer.headers().contains_key(header::ALLOW) {
                 allow = answer.headers()[header::ALLOW].to_str().unwrap().to_owned();
@@ -272,7 +314,7 @@ mod tests {
     /// What `has_routes` of `eno-route.sh` reads.
     async fn probed(route: MethodRouter) -> (u16, String) {
         let probe = Method::from_bytes(b"PROBE").unwrap();
-        let answer = ask(Router::new().route("/x", route), probe).await;
+        let answer = ask(Router::new().route("/x", route), probe, None).await;
         let allow = answer.headers()[header::ALLOW].to_str().unwrap();
         (answer.status().as_u16(), allow.to_owned())
     }
@@ -324,6 +366,50 @@ mod tests {
     }
 
     #[tokio::test]
+    async fn a_run_needs_the_secret_and_is_never_started_by_head() {
+        use std::sync::atomic::{AtomicUsize, Ordering};
+        let runs = Arc::new(AtomicUsize::new(0));
+        let counted = runs.clone();
+        let run = async move || {
+            counted.fetch_add(1, Ordering::SeqCst);
+        };
+        let routes = Router::new().route("/x", only_get(run));
+        let cron = cron_routes(Secret::new("word"), routes.clone());
+        for (method, key, status, so_far) in [
+            (Method::GET, None, 401, 0),
+            (Method::GET, Some("wrong"), 401, 0),
+            (Method::HEAD, Some("word"), 405, 0),
+            (Method::HEAD, None, 405, 0),
+            (Method::OPTIONS, None, 204, 0),
+            (Method::PUT, None, 405, 0),
+            (Method::GET, Some("word"), 200, 1),
+        ] {
+            let answer = ask(cron.clone(), method.clone(), key).await;
+            assert_eq!(answer.status().as_u16(), status, "{method} {key:?}");
+            assert_eq!(runs.load(Ordering::SeqCst), so_far, "{method} {key:?}");
+        }
+        let every = Router::new().route(
+            "/x",
+            exports()
+                .post(async || ())
+                .put(async || ())
+                .delete(async || ())
+                .patch(async || ())
+                .done(),
+        );
+        let every = cron_routes(Secret::new("word"), every);
+        for method in [Method::POST, Method::PUT, Method::DELETE, Method::PATCH] {
+            let answer = ask(every.clone(), method.clone(), None).await;
+            assert!(answer.status().is_client_error(), "{method}");
+            let answer = ask(every.clone(), method, Some("word")).await;
+            assert_eq!(answer.status(), StatusCode::OK);
+        }
+        let closed = cron_routes(None, routes);
+        let answer = ask(closed, Method::GET, Some("")).await;
+        assert_eq!(answer.status(), StatusCode::UNAUTHORIZED);
+    }
+
+    #[tokio::test]
     async fn a_route_adds_to_vary_and_repeats_nothing() {
         let own = async || {
             let mut answer = "text".into_response();
@@ -334,8 +420,7 @@ mod tests {
             answer
         };
         let routes = as_next_sends(Router::new().route("/x", only_get(own)));
-        let request = Request::builder().uri("/x").body(Body::empty()).unwrap();
-        let answer = routes.oneshot(request).await.unwrap();
+        let answer = ask(routes, Method::GET, None).await;
         let vary: Vec<_> = answer.headers().get_all(header::VARY).iter().collect();
         assert_eq!(vary, [&format!("{VARY}, Accept, Origin, Accept-Encoding")]);
     }

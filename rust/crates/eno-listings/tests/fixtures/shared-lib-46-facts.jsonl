@@ -1,0 +1,350 @@
+{"fn":"labels","out":{"costs":{"label":"Costs","labelVi":"Chi phí"},"amenities":{"label":"Amenities","labelVi":"Tiện ích"},"maxTenants":{"label":"Max. occupants","labelVi":"Số người ở tối đa"},"floor":{"label":"Floor","labelVi":"Tầng"},"availableFrom":{"label":"Available from","labelVi":"Trống từ ngày"},"groundFloor":{"label":"Ground floor","labelVi":"Tầng trệt"},"mezzanineFloor":{"label":"Mezzanine","labelVi":"Tầng lửng"},"estimate":{"label":"estimate","labelVi":"ước tính"},"depositMonth":{"label":"Deposit 1 month","labelVi":"Cọc 1 tháng"},"depositMonths":{"label":"Deposit {n} months","labelVi":"Cọc {n} tháng"},"depositAmount":{"label":"Deposit","labelVi":"Cọc"},"studio":{"label":"Studio","labelVi":"Studio"},"bedroomOne":{"label":"1 bedroom","labelVi":"1 phòng ngủ"},"bedroomsN":{"label":"{n} bedrooms","labelVi":"{n} phòng ngủ"},"statBedroom":{"label":"Bedroom","labelVi":"Phòng ngủ"},"statBedrooms":{"label":"Bedrooms","labelVi":"Phòng ngủ"},"statMonth":{"label":"1 month","labelVi":"1 tháng"},"statMonths":{"label":"{n} months","labelVi":"{n} tháng"}},"keys":["deposit","electricityPrice","waterPrice","serviceFee","parkingFee","waterUnit","electricityEstimated","maxTenants","floor","availableFrom"],"min":{"deposit":100000,"electricityPrice":500,"waterPrice:person":10000,"waterPrice:m3":1000,"serviceFee":10000,"parkingFee":10000},"max":{"deposit":1000000000,"electricityPrice":10000,"waterPrice:person":500000,"waterPrice:m3":100000,"serviceFee":5000000,"parkingFee":3000000}}
+{"fn":"fee","key":"deposit","v":"1","out":null}
+{"fn":"fee","key":"deposit","v":"2","out":null}
+{"fn":"fee","key":"deposit","v":"100","out":null}
+{"fn":"fee","key":"deposit","v":"3500","out":null}
+{"fn":"fee","key":"deposit","v":"3800","out":null}
+{"fn":"fee","key":"deposit","v":"4000","out":null}
+{"fn":"fee","key":"deposit","v":"500001","out":500001}
+{"fn":"fee","key":"deposit","v":"3000001","out":3000001}
+{"fn":"fee","key":"deposit","v":"5000000","out":5000000}
+{"fn":"fee","key":"deposit","v":"5000001","out":5000001}
+{"fn":"fee","key":"deposit","v":"1000000000","out":1000000000}
+{"fn":"fee","key":"deposit","v":"1000000001","out":null}
+{"fn":"fee","key":"deposit","v":" 4000 ","out":null}
+{"fn":"fee","key":"deposit","v":"4000","out":null}
+{"fn":"fee","key":"deposit","v":"","out":null}
+{"fn":"fee","key":"deposit","v":1.5,"out":null}
+{"fn":"fee","key":"deposit","v":-1,"out":null}
+{"fn":"fee","key":"deposit","v":1e+21,"out":null}
+{"fn":"fee","key":"deposit","v":4000,"out":null}
+{"fn":"fee","key":"deposit","v":["4000"],"out":null}
+{"fn":"fee","key":"deposit","v":{"a":1},"out":null}
+{"fn":"fee","key":"electricityPrice","v":"0","out":null}
+{"fn":"fee","key":"electricityPrice","v":"1","out":null}
+{"fn":"fee","key":"electricityPrice","v":"2","out":null}
+{"fn":"fee","key":"electricityPrice","v":"6","out":null}
+{"fn":"fee","key":"electricityPrice","v":"8","out":null}
+{"fn":"fee","key":"electricityPrice","v":"99","out":null}
+{"fn":"fee","key":"electricityPrice","v":"100","out":null}
+{"fn":"fee","key":"electricityPrice","v":"101","out":null}
+{"fn":"fee","key":"electricityPrice","v":"400","out":null}
+{"fn":"fee","key":"electricityPrice","v":"499","out":null}
+{"fn":"fee","key":"electricityPrice","v":"500","out":500}
+{"fn":"fee","key":"electricityPrice","v":"999","out":999}
+{"fn":"fee","key":"electricityPrice","v":"1000","out":1000}
+{"fn":"fee","key":"electricityPrice","v":"3500","out":3500}
+{"fn":"fee","key":"electricityPrice","v":"3800","out":3800}
+{"fn":"fee","key":"electricityPrice","v":"4000","out":4000}
+{"fn":"fee","key":"electricityPrice","v":"9999","out":9999}
+{"fn":"fee","key":"electricityPrice","v":"10000","out":10000}
+{"fn":"fee","key":"electricityPrice","v":"10001","out":null}
+{"fn":"fee","key":"electricityPrice","v":"100000","out":null}
+{"fn":"fee","key":"electricityPrice","v":"100001","out":null}
+{"fn":"fee","key":"electricityPrice","v":"150000","out":null}
+{"fn":"fee","key":"electricityPrice","v":"500000","out":null}
+{"fn":"fee","key":"electricityPrice","v":"500001","out":null}
+{"fn":"fee","key":"electricityPrice","v":"1000000","out":null}
+{"fn":"fee","key":"electricityPrice","v":"3000000","out":null}
+{"fn":"fee","key":"electricityPrice","v":"3000001","out":null}
+{"fn":"fee","key":"electricityPrice","v":"5000000","out":null}
+{"fn":"fee","key":"electricityPrice","v":"5000001","out":null}
+{"fn":"fee","key":"electricityPrice","v":"1000000000","out":null}
+{"fn":"fee","key":"electricityPrice","v":"1000000001","out":null}
+{"fn":"fee","key":"electricityPrice","v":"999999999999","out":null}
+{"fn":"fee","key":"electricityPrice","v":"1000000000000","out":null}
+{"fn":"fee","key":"electricityPrice","v":" 4000 ","out":4000}
+{"fn":"fee","key":"electricityPrice","v":" 4000","out":4000}
+{"fn":"fee","key":"electricityPrice","v":"4000","out":null}
+{"fn":"fee","key":"electricityPrice","v":"-3800","out":null}
+{"fn":"fee","key":"electricityPrice","v":"1.5","out":null}
+{"fn":"fee","key":"electricityPrice","v":"free","out":null}
+{"fn":"fee","key":"electricityPrice","v":"","out":null}
+{"fn":"fee","key":"electricityPrice","v":"4e3","out":null}
+{"fn":"fee","key":"electricityPrice","v":"0004000","out":4000}
+{"fn":"fee","key":"electricityPrice","v":"４０００","out":null}
+{"fn":"fee","key":"electricityPrice","v":4000,"out":4000}
+{"fn":"fee","key":"electricityPrice","v":1.5,"out":null}
+{"fn":"fee","key":"electricityPrice","v":0,"out":null}
+{"fn":"fee","key":"electricityPrice","v":-1,"out":null}
+{"fn":"fee","key":"electricityPrice","v":1e+21,"out":null}
+{"fn":"fee","key":"electricityPrice","v":4000,"out":4000}
+{"fn":"fee","key":"electricityPrice","v":true,"out":null}
+{"fn":"fee","key":"electricityPrice","v":false,"out":null}
+{"fn":"fee","key":"electricityPrice","v":null,"out":null}
+{"fn":"fee","key":"electricityPrice","v":["4000"],"out":null}
+{"fn":"fee","key":"electricityPrice","v":{"a":1},"out":null}
+{"fn":"fee","key":"waterPrice","v":"0","unit":5,"out":null}
+{"fn":"fee","key":"waterPrice","v":"1","unit":"m3","out":null}
+{"fn":"fee","key":"waterPrice","v":"2","unit":"person","out":null}
+{"fn":"fee","key":"waterPrice","v":"6","out":null}
+{"fn":"fee","key":"waterPrice","v":"8","unit":"m3","out":null}
+{"fn":"fee","key":"waterPrice","v":"99","unit":5,"out":null}
+{"fn":"fee","key":"waterPrice","v":"100","unit":5,"out":null}
+{"fn":"fee","key":"waterPrice","v":"101","unit":"m3","out":null}
+{"fn":"fee","key":"waterPrice","v":"400","unit":"person","out":null}
+{"fn":"fee","key":"waterPrice","v":"499","unit":5,"out":null}
+{"fn":"fee","key":"waterPrice","v":"500","unit":null,"out":null}
+{"fn":"fee","key":"waterPrice","v":"999","unit":null,"out":null}
+{"fn":"fee","key":"waterPrice","v":"1000","unit":null,"out":1000}
+{"fn":"fee","key":"waterPrice","v":"3500","unit":null,"out":3500}
+{"fn":"fee","key":"waterPrice","v":"3800","unit":null,"out":3800}
+{"fn":"fee","key":"waterPrice","v":"4000","unit":"bucket","out":4000}
+{"fn":"fee","key":"waterPrice","v":"9999","unit":"m3","out":9999}
+{"fn":"fee","key":"waterPrice","v":"10000","unit":"m3","out":10000}
+{"fn":"fee","key":"waterPrice","v":"10001","out":10001}
+{"fn":"fee","key":"waterPrice","v":"100000","unit":null,"out":100000}
+{"fn":"fee","key":"waterPrice","v":"100001","out":null}
+{"fn":"fee","key":"waterPrice","v":"150000","unit":5,"out":null}
+{"fn":"fee","key":"waterPrice","v":"500000","unit":"bucket","out":null}
+{"fn":"fee","key":"waterPrice","v":"500001","unit":"m3","out":null}
+{"fn":"fee","key":"waterPrice","v":"1000000","unit":"bucket","out":null}
+{"fn":"fee","key":"waterPrice","v":"3000000","unit":"person","out":null}
+{"fn":"fee","key":"waterPrice","v":"3000001","unit":null,"out":null}
+{"fn":"fee","key":"waterPrice","v":"5000000","unit":"bucket","out":null}
+{"fn":"fee","key":"waterPrice","v":"5000001","unit":"bucket","out":null}
+{"fn":"fee","key":"waterPrice","v":"1000000000","out":null}
+{"fn":"fee","key":"waterPrice","v":"1000000001","unit":null,"out":null}
+{"fn":"fee","key":"waterPrice","v":"999999999999","unit":"person","out":null}
+{"fn":"fee","key":"waterPrice","v":"1000000000000","unit":"person","out":null}
+{"fn":"fee","key":"waterPrice","v":" 4000 ","out":4000}
+{"fn":"fee","key":"waterPrice","v":" 4000","unit":null,"out":4000}
+{"fn":"fee","key":"waterPrice","v":"4000","unit":5,"out":null}
+{"fn":"fee","key":"waterPrice","v":"-3800","unit":"person","out":null}
+{"fn":"fee","key":"waterPrice","v":"1.5","unit":"bucket","out":null}
+{"fn":"fee","key":"waterPrice","v":"free","unit":null,"out":null}
+{"fn":"fee","key":"waterPrice","v":"","unit":5,"out":null}
+{"fn":"fee","key":"waterPrice","v":"4e3","out":null}
+{"fn":"fee","key":"waterPrice","v":"0004000","unit":"person","out":null}
+{"fn":"fee","key":"waterPrice","v":"４０００","unit":"m3","out":null}
+{"fn":"fee","key":"waterPrice","v":4000,"unit":"bucket","out":4000}
+{"fn":"fee","key":"waterPrice","v":1.5,"unit":"m3","out":null}
+{"fn":"fee","key":"waterPrice","v":0,"unit":null,"out":null}
+{"fn":"fee","key":"waterPrice","v":-1,"unit":"person","out":null}
+{"fn":"fee","key":"waterPrice","v":1e+21,"unit":"person","out":null}
+{"fn":"fee","key":"waterPrice","v":4000,"unit":"bucket","out":4000}
+{"fn":"fee","key":"waterPrice","v":true,"unit":5,"out":null}
+{"fn":"fee","key":"waterPrice","v":false,"unit":"person","out":null}
+{"fn":"fee","key":"waterPrice","v":null,"unit":5,"out":null}
+{"fn":"fee","key":"waterPrice","v":["4000"],"unit":5,"out":null}
+{"fn":"fee","key":"waterPrice","v":{"a":1},"unit":null,"out":null}
+{"fn":"fee","key":"serviceFee","v":"0","out":null}
+{"fn":"fee","key":"serviceFee","v":"1","out":null}
+{"fn":"fee","key":"serviceFee","v":"2","out":null}
+{"fn":"fee","key":"serviceFee","v":"6","out":null}
+{"fn":"fee","key":"serviceFee","v":"400","out":null}
+{"fn":"fee","key":"serviceFee","v":"500","out":null}
+{"fn":"fee","key":"serviceFee","v":"999","out":null}
+{"fn":"fee","key":"serviceFee","v":"3500","out":null}
+{"fn":"fee","key":"serviceFee","v":"9999","out":null}
+{"fn":"fee","key":"serviceFee","v":"100000","out":100000}
+{"fn":"fee","key":"serviceFee","v":"150000","out":150000}
+{"fn":"fee","key":"serviceFee","v":"500000","out":500000}
+{"fn":"fee","key":"serviceFee","v":"500001","out":500001}
+{"fn":"fee","key":"serviceFee","v":"1000000","out":1000000}
+{"fn":"fee","key":"serviceFee","v":"3000000","out":3000000}
+{"fn":"fee","key":"serviceFee","v":"3000001","out":3000001}
+{"fn":"fee","key":"serviceFee","v":"5000000","out":5000000}
+{"fn":"fee","key":"serviceFee","v":"1000000000000","out":null}
+{"fn":"fee","key":"serviceFee","v":" 4000 ","out":null}
+{"fn":"fee","key":"serviceFee","v":" 4000","out":null}
+{"fn":"fee","key":"serviceFee","v":"-3800","out":null}
+{"fn":"fee","key":"serviceFee","v":"1.5","out":null}
+{"fn":"fee","key":"serviceFee","v":"free","out":null}
+{"fn":"fee","key":"serviceFee","v":"","out":null}
+{"fn":"fee","key":"serviceFee","v":"４０００","out":null}
+{"fn":"fee","key":"serviceFee","v":1.5,"out":null}
+{"fn":"fee","key":"serviceFee","v":0,"out":null}
+{"fn":"fee","key":"serviceFee","v":-1,"out":null}
+{"fn":"fee","key":"serviceFee","v":4000,"out":null}
+{"fn":"fee","key":"serviceFee","v":true,"out":null}
+{"fn":"fee","key":"serviceFee","v":false,"out":null}
+{"fn":"fee","key":"serviceFee","v":{"a":1},"out":null}
+{"fn":"fee","key":"parkingFee","v":"0","out":null}
+{"fn":"fee","key":"parkingFee","v":"2","out":null}
+{"fn":"fee","key":"parkingFee","v":"6","out":null}
+{"fn":"fee","key":"parkingFee","v":"8","out":null}
+{"fn":"fee","key":"parkingFee","v":"99","out":null}
+{"fn":"fee","key":"parkingFee","v":"100","out":null}
+{"fn":"fee","key":"parkingFee","v":"101","out":null}
+{"fn":"fee","key":"parkingFee","v":"499","out":null}
+{"fn":"fee","key":"parkingFee","v":"1000","out":null}
+{"fn":"fee","key":"parkingFee","v":"3500","out":null}
+{"fn":"fee","key":"parkingFee","v":"4000","out":null}
+{"fn":"fee","key":"parkingFee","v":"9999","out":null}
+{"fn":"fee","key":"parkingFee","v":"10000","out":10000}
+{"fn":"fee","key":"parkingFee","v":"100000","out":100000}
+{"fn":"fee","key":"parkingFee","v":"100001","out":100001}
+{"fn":"fee","key":"parkingFee","v":"150000","out":150000}
+{"fn":"fee","key":"parkingFee","v":"500000","out":500000}
+{"fn":"fee","key":"parkingFee","v":"500001","out":500001}
+{"fn":"fee","key":"parkingFee","v":"3000000","out":3000000}
+{"fn":"fee","key":"parkingFee","v":"1000000000","out":null}
+{"fn":"fee","key":"parkingFee","v":"999999999999","out":null}
+{"fn":"fee","key":"parkingFee","v":" 4000 ","out":null}
+{"fn":"fee","key":"parkingFee","v":"4000","out":null}
+{"fn":"fee","key":"parkingFee","v":"-3800","out":null}
+{"fn":"fee","key":"parkingFee","v":"","out":null}
+{"fn":"fee","key":"parkingFee","v":"4e3","out":null}
+{"fn":"fee","key":"parkingFee","v":"0004000","out":null}
+{"fn":"fee","key":"parkingFee","v":"４０００","out":null}
+{"fn":"fee","key":"parkingFee","v":1.5,"out":null}
+{"fn":"fee","key":"parkingFee","v":0,"out":null}
+{"fn":"fee","key":"parkingFee","v":4000,"out":null}
+{"fn":"fee","key":"parkingFee","v":true,"out":null}
+{"fn":"fee","key":"parkingFee","v":null,"out":null}
+{"fn":"fee","key":"parkingFee","v":["4000"],"out":null}
+{"fn":"fee","key":"parkingFee","v":{"a":1},"out":null}
+{"fn":"fee","key":"other","v":"0","out":null}
+{"fn":"fee","key":"other","v":"1","out":null}
+{"fn":"fee","key":"other","v":"2","out":null}
+{"fn":"fee","key":"other","v":"99","out":null}
+{"fn":"fee","key":"other","v":"101","out":101}
+{"fn":"fee","key":"other","v":"400","out":400}
+{"fn":"fee","key":"other","v":"3800","out":3800}
+{"fn":"fee","key":"other","v":"4000","out":4000}
+{"fn":"fee","key":"other","v":"100001","out":100001}
+{"fn":"fee","key":"other","v":"3000001","out":3000001}
+{"fn":"fee","key":"other","v":"5000000","out":5000000}
+{"fn":"fee","key":"other","v":"1000000000","out":1000000000}
+{"fn":"fee","key":"other","v":"1000000001","out":1000000001}
+{"fn":"fee","key":"other","v":" 4000 ","out":4000}
+{"fn":"fee","key":"other","v":"-3800","out":null}
+{"fn":"fee","key":"other","v":"1.5","out":null}
+{"fn":"fee","key":"other","v":"free","out":null}
+{"fn":"fee","key":"other","v":"","out":null}
+{"fn":"fee","key":"other","v":"0004000","out":4000}
+{"fn":"fee","key":"other","v":4000,"out":4000}
+{"fn":"fee","key":"other","v":-1,"out":null}
+{"fn":"fee","key":"other","v":1e+21,"out":null}
+{"fn":"fee","key":"other","v":4000,"out":4000}
+{"fn":"fee","key":"other","v":true,"out":null}
+{"fn":"fee","key":"other","v":null,"out":null}
+{"fn":"fee","key":"other","v":{"a":1},"out":null}
+{"fn":"attrs","a":{"bedrooms":1,"aptType":"duplex","deposit":"3500000","maxTenants":"2","floor":"0","electricityPrice":"3800","waterPrice":"100000","waterUnit":"person","serviceFee":"150000","parkingFee":"100000"},"now":1792404000000,"rent":3500000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":3500000,\"per\":null,\"estimated\":false},{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":3800,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":false},{\"key\":\"waterPrice\",\"name\":{\"label\":\"Water\",\"labelVi\":\"Tiền nước\"},\"amount\":100000,\"per\":{\"label\":\"person per month\",\"labelVi\":\"người / tháng\"},\"estimated\":false},{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":150000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false},{\"key\":\"parkingFee\",\"name\":{\"label\":\"Parking\",\"labelVi\":\"Phí giữ xe\"},\"amount\":100000,\"per\":{\"label\":\"vehicle per month\",\"labelVi\":\"xe / tháng\"},\"estimated\":false}]","[\"deposit\",\"electricityPrice\",\"waterPrice\",\"serviceFee\",\"parkingFee\",\"waterUnit\",\"maxTenants\",\"floor\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":2},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","{\"n\":\"1\"}","{\"months\":1}"]}
+{"fn":"attrs","a":null,"now":1792404000000,"rent":1,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{},"now":1792404000000,"rent":1,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"availableFrom":"2026-10-20"},"now":1792429199999,"rent":null,"out":["[]","[\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2026-10-20\"}]","null","null"]}
+{"fn":"attrs","a":{"availableFrom":"2026-10-20"},"now":1792429200000,"rent":null,"out":["[]","[\"availableFrom\"]","[]","null","null"]}
+{"fn":"attrs","a":{"availableFrom":"2026-10-20"},"now":1792452600000,"rent":null,"out":["[]","[\"availableFrom\"]","[]","null","null"]}
+{"fn":"attrs","a":{"deposit":"24000000"},"now":1792404000000,"rent":4000000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":24000000,\"per\":null,\"estimated\":false}]","[\"deposit\"]","[]","null","{\"months\":6}"]}
+{"fn":"attrs","a":{"deposit":"28000000"},"now":1792404000000,"rent":4000000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":28000000,\"per\":null,\"estimated\":false}]","[\"deposit\"]","[]","null","{\"amount\":28000000}"]}
+{"fn":"attrs","a":{"deposit":"2000000"},"now":1792404000000,"rent":4000000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":2000000,\"per\":null,\"estimated\":false}]","[\"deposit\"]","[]","null","{\"amount\":2000000}"]}
+{"fn":"attrs","a":{"parkingFee":"4000000","availableFrom":"2026-10-19"},"now":1792404000000,"rent":3500000,"out":["[]","[\"availableFrom\"]","[]","null","null"]}
+{"fn":"attrs","a":{"deposit":"3500","waterPrice":"3500","serviceFee":"24000000","electricityEstimated":"4000000","maxTenants":"400","floor":" 7 ","availableFrom":"2027-02-29"},"now":1792404000000,"rent":3500000,"out":["[]","[\"electricityEstimated\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":7}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"24000000","waterPrice":"4000000","waterUnit":"toString","availableFrom":"2027-13-01","bedrooms":10},"now":1792404000000,"rent":3500000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":24000000,\"per\":null,\"estimated\":false}]","[\"deposit\"]","[]","{\"n\":\"10\"}","{\"amount\":24000000}"]}
+{"fn":"attrs","a":{"deposit":"10000","serviceFee":"2000000","electricityEstimated":"4000000"},"now":1792404000000,"rent":0,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":2000000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"electricityEstimated\"]","[]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"150000","waterUnit":"bucket","maxTenants":" 3 ","availableFrom":"2027-02-31","bedrooms":["2"]},"now":1792404000000,"rent":3800000,"out":["[]","[\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":3}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"10000000","electricityPrice":"2 tháng","waterPrice":"","electricityEstimated":"1","maxTenants":"51","floor":"999"},"now":1792404000000,"rent":4000000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":10000000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"electricityEstimated\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":999}]","null","{\"amount\":10000000}"]}
+{"fn":"attrs","a":{"waterUnit":"person","parkingFee":"150"},"now":1792404000000,"rent":7000000,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"400","waterPrice":"10000000","serviceFee":"3500","parkingFee":"3500","floor":"Tầng Trệt","availableFrom":"2020-01-01","bedrooms":null},"now":1792404000000,"rent":null,"out":["[]","[\"availableFrom\"]","[]","null","null"]}
+{"fn":"attrs","a":{"deposit":"2000000","waterPrice":"3500","parkingFee":"150000","electricityEstimated":"1","floor":"00"},"now":1792404000000,"rent":3500000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":2000000,\"per\":null,\"estimated\":false},{\"key\":\"parkingFee\",\"name\":{\"label\":\"Parking\",\"labelVi\":\"Phí giữ xe\"},\"amount\":150000,\"per\":{\"label\":\"vehicle per month\",\"labelVi\":\"xe / tháng\"},\"estimated\":false}]","[\"deposit\",\"parkingFee\",\"electricityEstimated\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","{\"amount\":2000000}"]}
+{"fn":"attrs","a":{"deposit":"","serviceFee":"3500","electricityEstimated":4000,"floor":"999","availableFrom":"2028-02-29","bedrooms":"00"},"now":1792404000000,"rent":0,"out":["[]","[\"electricityEstimated\",\"floor\",\"availableFrom\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":999},{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2028-02-29\"}]","{\"studio\":true}","null"]}
+{"fn":"attrs","a":{"deposit":"150","waterPrice":"3500","maxTenants":5,"floor":"mezzanine","availableFrom":"2026-10-25"},"now":1792404000000,"rent":-1,"out":["[]","[\"maxTenants\",\"floor\",\"availableFrom\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Mezzanine\",\"labelVi\":\"Tầng lửng\"}},{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2026-10-25\"}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"3500","waterUnit":"","electricityEstimated":"3500","maxTenants":"many","floor":"1000","availableFrom":"2026-10-25"},"now":1792404000000,"rent":0.5,"out":["[{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":3500,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":true}]","[\"electricityPrice\",\"electricityEstimated\",\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2026-10-25\"}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"400","waterPrice":3500000,"floor":" mezzanine ","availableFrom":"2027-00-10"},"now":1792404000000,"rent":4000000,"out":["[]","[\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Mezzanine\",\"labelVi\":\"Tầng lửng\"}}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"18000","waterPrice":"2 tháng","waterUnit":"person","serviceFee":"10000000","floor":"00","availableFrom":20270102},"now":1792404000000,"rent":0,"out":["[]","[\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"4000","electricityPrice":"3800000","waterPrice":"150","waterUnit":null,"serviceFee":""},"now":1792404000000,"rent":-1,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"deposit":"400","electricityPrice":"150000","waterUnit":"","serviceFee":"10000000","floor":"0","bedrooms":2},"now":1792404000000,"rent":7000000,"out":["[]","[\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","{\"n\":\"2\"}","null"]}
+{"fn":"attrs","a":{"waterPrice":"2000000","waterUnit":"person","serviceFee":"28000000","parkingFee":"2 tháng","electricityEstimated":"yes"},"now":1792404000000,"rent":3500000,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"deposit":"3500000","waterPrice":"18000","serviceFee":"99","parkingFee":"28000000","electricityEstimated":"-4000","maxTenants":5,"availableFrom":"soon","bedrooms":" 3 "},"now":1792404000000,"rent":0,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":3500000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5}]","{\"n\":\"3\"}","{\"amount\":3500000}"]}
+{"fn":"attrs","a":{"deposit":"24000000","waterPrice":"","serviceFee":"2 tháng","electricityEstimated":"1","bedrooms":"0"},"now":1792404000000,"rent":0.5,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":24000000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"electricityEstimated\"]","[]","{\"studio\":true}","{\"amount\":24000000}"]}
+{"fn":"attrs","a":{"electricityPrice":"400","waterUnit":"","serviceFee":3500000,"parkingFee":"3500000","electricityEstimated":"yes","floor":"000","availableFrom":"2027-01-32"},"now":1792404000000,"rent":0.5,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":3500000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","null"]}
+{"fn":"attrs","a":{"maxTenants":"0","floor":"mezzanine","availableFrom":"soon"},"now":1792404000000,"rent":7000000,"out":["[]","[\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Mezzanine\",\"labelVi\":\"Tầng lửng\"}}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"3500000","electricityPrice":"28000000","waterPrice":"28000000","availableFrom":"2027-01-00","bedrooms":""},"now":1792404000000,"rent":-1,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":3500000,\"per\":null,\"estimated\":false}]","[\"deposit\"]","[]","null","{\"amount\":3500000}"]}
+{"fn":"attrs","a":{"deposit":"99","serviceFee":3500000,"parkingFee":"10000","maxTenants":"0"},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":3500000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false},{\"key\":\"parkingFee\",\"name\":{\"label\":\"Parking\",\"labelVi\":\"Phí giữ xe\"},\"amount\":10000,\"per\":{\"label\":\"vehicle per month\",\"labelVi\":\"xe / tháng\"},\"estimated\":false}]","[\"serviceFee\",\"parkingFee\"]","[]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"3800000","waterUnit":"toString","parkingFee":"4000000","electricityEstimated":"4000000","availableFrom":20270102,"bedrooms":0},"now":1792404000000,"rent":1,"out":["[]","[\"electricityEstimated\"]","[]","{\"studio\":true}","null"]}
+{"fn":"attrs","a":{"deposit":"100000","waterUnit":"","serviceFee":"5000","electricityEstimated":"true","maxTenants":"many","bedrooms":"2-3"},"now":1792404000000,"rent":4000000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":100000,\"per\":null,\"estimated\":false}]","[\"deposit\"]","[]","null","{\"amount\":100000}"]}
+{"fn":"attrs","a":{"deposit":"24000000","electricityPrice":"150","waterPrice":"3800000","waterUnit":"bucket","serviceFee":"3800000","electricityEstimated":"0","bedrooms":""},"now":1792404000000,"rent":4000000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":24000000,\"per\":null,\"estimated\":false},{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":3800000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"deposit\",\"serviceFee\"]","[]","null","{\"months\":6}"]}
+{"fn":"attrs","a":{"deposit":"28000000","waterPrice":"3800000","electricityEstimated":"1","floor":"00","availableFrom":20270102,"bedrooms":""},"now":1792404000000,"rent":4000000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":28000000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"electricityEstimated\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","{\"amount\":28000000}"]}
+{"fn":"attrs","a":{"deposit":"100000","parkingFee":"3500","maxTenants":"400","availableFrom":"2027-02-29"},"now":1792404000000,"rent":0.5,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":100000,\"per\":null,\"estimated\":false}]","[\"deposit\"]","[]","null","{\"amount\":100000}"]}
+{"fn":"attrs","a":{"serviceFee":"","electricityEstimated":"4000.5","maxTenants":5},"now":1792404000000,"rent":0,"out":["[]","[\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5}]","null","null"]}
+{"fn":"attrs","a":{"waterPrice":"5000","waterUnit":null,"serviceFee":"28000000","electricityEstimated":"true","maxTenants":"50","floor":"mezzanine","availableFrom":"9999-12-31"},"now":1792404000000,"rent":4000000,"out":["[]","[\"maxTenants\",\"floor\",\"availableFrom\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":50},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Mezzanine\",\"labelVi\":\"Tầng lửng\"}},{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"9999-12-31\"}]","null","null"]}
+{"fn":"attrs","a":{"serviceFee":"","parkingFee":"150","electricityEstimated":"-4000","floor":" 7 "},"now":1792404000000,"rent":3500000,"out":["[]","[\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":7}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":3500000,"serviceFee":"28000000","parkingFee":"2 tháng","floor":"1.5","availableFrom":null,"bedrooms":"8"},"now":1792404000000,"rent":0.5,"out":["[]","[]","[]","{\"n\":\"8\"}","null"]}
+{"fn":"attrs","a":{"electricityPrice":"10000","waterPrice":"99","serviceFee":"150","parkingFee":3500000,"electricityEstimated":"4000000","maxTenants":"51","floor":3,"bedrooms":"99"},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":10000,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":false}]","[\"electricityPrice\",\"electricityEstimated\"]","[]","{\"n\":\"99\"}","null"]}
+{"fn":"attrs","a":{"deposit":"28000000","electricityPrice":"150","waterUnit":"person","parkingFee":"3500","electricityEstimated":"-4000","maxTenants":"1","floor":"0"},"now":1792404000000,"rent":3500000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":28000000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"maxTenants\",\"floor\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":1},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","{\"amount\":28000000}"]}
+{"fn":"attrs","a":{"waterPrice":"18000","serviceFee":"2000000","maxTenants":5,"floor":"-1"},"now":1792404000000,"rent":3500000,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":2000000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"3500","electricityPrice":"4000","waterPrice":"150","waterUnit":null,"serviceFee":"28000000","electricityEstimated":4001,"maxTenants":"many"},"now":1792404000000,"rent":7000000,"out":["[{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":4000,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":false}]","[\"electricityPrice\",\"electricityEstimated\"]","[]","null","null"]}
+{"fn":"attrs","a":{"waterPrice":"","waterUnit":null,"serviceFee":"150000","parkingFee":"3800000","maxTenants":"1"},"now":1792404000000,"rent":3500000,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":150000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":1}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"4000","waterPrice":"2 tháng","waterUnit":"m3","electricityEstimated":4000,"availableFrom":"9999-12-31","bedrooms":1e-7},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":4000,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":true}]","[\"electricityPrice\",\"electricityEstimated\",\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"9999-12-31\"}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"150000","electricityPrice":"150000","serviceFee":"150000","parkingFee":"24000000","electricityEstimated":null,"maxTenants":2.5,"availableFrom":"soon"},"now":1792404000000,"rent":0,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":150000,\"per\":null,\"estimated\":false},{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":150000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"deposit\",\"serviceFee\"]","[]","null","{\"amount\":150000}"]}
+{"fn":"attrs","a":{"deposit":"10000","electricityPrice":"28000000","waterUnit":" person","serviceFee":"3500000","parkingFee":"99","electricityEstimated":"4000","availableFrom":"2026-10-20"},"now":1792404000000,"rent":1,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":3500000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"electricityEstimated\",\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2026-10-20\"}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"99","electricityPrice":"4000","waterPrice":"400","serviceFee":"3500","parkingFee":"150","electricityEstimated":"3500","floor":null,"availableFrom":"2028-02-29","bedrooms":"2-3"},"now":1792404000000,"rent":null,"out":["[{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":4000,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":false}]","[\"electricityPrice\",\"electricityEstimated\",\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2028-02-29\"}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"2000000","serviceFee":"2 tháng","electricityEstimated":"3500","maxTenants":"2","bedrooms":"8"},"now":1792404000000,"rent":4000000,"out":["[]","[\"electricityEstimated\",\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":2}]","{\"n\":\"8\"}","null"]}
+{"fn":"attrs","a":{"deposit":"150000","electricityPrice":"3500","waterPrice":"100000","parkingFee":"4000000"},"now":1792404000000,"rent":7000000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":150000,\"per\":null,\"estimated\":false},{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":3500,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":false}]","[\"deposit\",\"electricityPrice\"]","[]","null","{\"amount\":150000}"]}
+{"fn":"attrs","a":{"deposit":"10000","waterUnit":"person","electricityEstimated":null,"maxTenants":5},"now":1792404000000,"rent":7000000,"out":["[]","[\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"150000","waterPrice":"24000000","waterUnit":"toString","parkingFee":"18000","electricityEstimated":"4000","maxTenants":" 3 ","floor":"000"},"now":1792404000000,"rent":7000000,"out":["[{\"key\":\"parkingFee\",\"name\":{\"label\":\"Parking\",\"labelVi\":\"Phí giữ xe\"},\"amount\":18000,\"per\":{\"label\":\"vehicle per month\",\"labelVi\":\"xe / tháng\"},\"estimated\":false}]","[\"parkingFee\",\"electricityEstimated\",\"maxTenants\",\"floor\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":3},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","null"]}
+{"fn":"attrs","a":{"waterUnit":"person","serviceFee":"100000","electricityEstimated":"yes","floor":"-1","availableFrom":"2020-01-01"},"now":1792404000000,"rent":1,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":100000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"availableFrom\"]","[]","null","null"]}
+{"fn":"attrs","a":{"deposit":"10000","electricityPrice":"400","waterPrice":"24000000","parkingFee":"3500000","maxTenants":"1","availableFrom":"2027-02-31"},"now":1792404000000,"rent":-1,"out":["[]","[\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":1}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"150000","waterUnit":"bucket","serviceFee":3500000,"floor":"mezzanine","bedrooms":["2"]},"now":1792404000000,"rent":null,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":3500000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Mezzanine\",\"labelVi\":\"Tầng lửng\"}}]","null","null"]}
+{"fn":"attrs","a":{"waterPrice":"400","parkingFee":"28000000","floor":3,"availableFrom":"2027-02-31","bedrooms":2},"now":1792404000000,"rent":null,"out":["[]","[]","[]","{\"n\":\"2\"}","null"]}
+{"fn":"attrs","a":{"waterPrice":"150000","parkingFee":"99","electricityEstimated":true,"availableFrom":20270102,"bedrooms":6},"now":1792404000000,"rent":3800000,"out":["[]","[]","[]","{\"n\":\"6+\"}","null"]}
+{"fn":"attrs","a":{"electricityPrice":"2000000","waterPrice":"5000","waterUnit":5,"serviceFee":"4000000","parkingFee":"","maxTenants":2.5,"floor":"-1","availableFrom":"2027-1-2"},"now":1792404000000,"rent":null,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":4000000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\"]","[]","null","null"]}
+{"fn":"attrs","a":{"deposit":"24000000","parkingFee":"3500000","electricityEstimated":"4000.5","floor":"3","bedrooms":1e-7},"now":1792404000000,"rent":1,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":24000000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":3}]","null","{\"amount\":24000000}"]}
+{"fn":"attrs","a":{"electricityPrice":"4000000","waterPrice":"100000","waterUnit":null,"maxTenants":"50","floor":"999","availableFrom":"2026-10-19"},"now":1792404000000,"rent":0,"out":["[]","[\"maxTenants\",\"floor\",\"availableFrom\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":50},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":999}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"3800000","electricityPrice":"28000000","waterUnit":null,"electricityEstimated":4001,"floor":"1.5","availableFrom":"2026-10-20"},"now":1792404000000,"rent":7000000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":3800000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"electricityEstimated\",\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2026-10-20\"}]","null","{\"amount\":3800000}"]}
+{"fn":"attrs","a":{"deposit":"10000","waterPrice":"3500","serviceFee":"100000","electricityEstimated":4001,"maxTenants":"400"},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":100000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"electricityEstimated\"]","[]","null","null"]}
+{"fn":"attrs","a":{"waterUnit":"person","serviceFee":"24000000","parkingFee":"","maxTenants":2.5,"availableFrom":"2027-02-28"},"now":1792404000000,"rent":0.5,"out":["[]","[\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2027-02-28\"}]","null","null"]}
+{"fn":"attrs","a":{"parkingFee":"5000","electricityEstimated":"-4000","maxTenants":"many","floor":"999","availableFrom":"2026-10-21"},"now":1792404000000,"rent":0.5,"out":["[]","[\"floor\",\"availableFrom\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":999},{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2026-10-21\"}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"10000","electricityPrice":"","electricityEstimated":"4000.5","floor":"-1"},"now":1792404000000,"rent":-1,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"waterUnit":null,"parkingFee":"3500000","electricityEstimated":"3500","maxTenants":" 3 ","floor":"1000","bedrooms":"0"},"now":1792404000000,"rent":null,"out":["[]","[\"electricityEstimated\",\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":3}]","{\"studio\":true}","null"]}
+{"fn":"attrs","a":{"deposit":"10000","waterUnit":" person","serviceFee":"3500000"},"now":1792404000000,"rent":1,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":3500000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\"]","[]","null","null"]}
+{"fn":"attrs","a":{"parkingFee":"150","maxTenants":"51","availableFrom":"2027-00-10","bedrooms":"1.5"},"now":1792404000000,"rent":3800000,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"deposit":"10000","electricityPrice":"24000000","waterPrice":"24000000","waterUnit":"","availableFrom":"2027-02-31","bedrooms":2},"now":1792404000000,"rent":4000000,"out":["[]","[]","[]","{\"n\":\"2\"}","null"]}
+{"fn":"attrs","a":{"electricityPrice":"3800000","floor":"1000"},"now":1792404000000,"rent":0.5,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"waterUnit":"m3","parkingFee":"4000","electricityEstimated":"3500","maxTenants":"1","floor":"mezzanine","availableFrom":"2026-10-20","bedrooms":"6"},"now":1792404000000,"rent":3500000,"out":["[]","[\"electricityEstimated\",\"maxTenants\",\"floor\",\"availableFrom\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":1},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Mezzanine\",\"labelVi\":\"Tầng lửng\"}},{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2026-10-20\"}]","{\"n\":\"6+\"}","null"]}
+{"fn":"attrs","a":{"electricityPrice":"18000","waterPrice":"4000","waterUnit":"m3","serviceFee":"10000000","parkingFee":3500000,"electricityEstimated":"0","availableFrom":"2027-1-2"},"now":1792404000000,"rent":7000000,"out":["[{\"key\":\"waterPrice\",\"name\":{\"label\":\"Water\",\"labelVi\":\"Tiền nước\"},\"amount\":4000,\"per\":{\"label\":\"m³\",\"labelVi\":\"m³\"},\"estimated\":false}]","[\"waterPrice\",\"waterUnit\"]","[]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"18000","waterPrice":"400","parkingFee":3500000,"maxTenants":"0","availableFrom":"2027-01-02T00:00","bedrooms":"00"},"now":1792404000000,"rent":0.5,"out":["[]","[]","[]","{\"studio\":true}","null"]}
+{"fn":"attrs","a":{"deposit":"3800000","waterUnit":"bucket","serviceFee":"28000000","bedrooms":"2-3"},"now":1792404000000,"rent":7000000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":3800000,\"per\":null,\"estimated\":false}]","[\"deposit\"]","[]","null","{\"amount\":3800000}"]}
+{"fn":"attrs","a":{"deposit":3500000,"waterPrice":"24000000","waterUnit":"toString","serviceFee":"150000","electricityEstimated":"true","maxTenants":"1","floor":" mezzanine ","availableFrom":"2027-04-31","bedrooms":6},"now":1792404000000,"rent":null,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":3500000,\"per\":null,\"estimated\":false},{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":150000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"deposit\",\"serviceFee\",\"maxTenants\",\"floor\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":1},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Mezzanine\",\"labelVi\":\"Tầng lửng\"}}]","{\"n\":\"6+\"}","{\"amount\":3500000}"]}
+{"fn":"attrs","a":{"deposit":"100000","serviceFee":"24000000","electricityEstimated":"yes","floor":"00","availableFrom":"2026-10-19"},"now":1792404000000,"rent":-1,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":100000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"floor\",\"availableFrom\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","{\"amount\":100000}"]}
+{"fn":"attrs","a":{"electricityPrice":"28000000","waterPrice":"2000000","parkingFee":"4000","maxTenants":"1","floor":"000","bedrooms":" 3 "},"now":1792404000000,"rent":-1,"out":["[]","[\"maxTenants\",\"floor\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":1},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","{\"n\":\"3\"}","null"]}
+{"fn":"attrs","a":{"deposit":"28000000","electricityPrice":"3500000","serviceFee":"100000","parkingFee":"28000000","electricityEstimated":"4000","maxTenants":"51","floor":"3","bedrooms":" 3 "},"now":1792404000000,"rent":0,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":28000000,\"per\":null,\"estimated\":false},{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":100000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"deposit\",\"serviceFee\",\"electricityEstimated\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":3}]","{\"n\":\"3\"}","{\"amount\":28000000}"]}
+{"fn":"attrs","a":{"deposit":"2000000","electricityPrice":"2000000","serviceFee":"100000","parkingFee":"99","maxTenants":"50","floor":3,"availableFrom":"2027-02-28"},"now":1792404000000,"rent":0,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":2000000,\"per\":null,\"estimated\":false},{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":100000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"deposit\",\"serviceFee\",\"maxTenants\",\"availableFrom\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":50},{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2027-02-28\"}]","null","{\"amount\":2000000}"]}
+{"fn":"attrs","a":{"deposit":"10000000","electricityPrice":"4000000","waterPrice":"99","serviceFee":"24000000","parkingFee":"3500000","bedrooms":"8"},"now":1792404000000,"rent":1,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":10000000,\"per\":null,\"estimated\":false}]","[\"deposit\"]","[]","{\"n\":\"8\"}","{\"amount\":10000000}"]}
+{"fn":"attrs","a":{"deposit":3500000,"electricityPrice":"3800000","serviceFee":"150","bedrooms":"6"},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":3500000,\"per\":null,\"estimated\":false}]","[\"deposit\"]","[]","{\"n\":\"6+\"}","{\"amount\":3500000}"]}
+{"fn":"attrs","a":{"electricityPrice":"4000000","waterUnit":"person","serviceFee":"28000000","parkingFee":"28000000"},"now":1792404000000,"rent":null,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"deposit":"400","electricityPrice":"3500000","parkingFee":"18000","floor":null,"availableFrom":"2026-10-21"},"now":1792404000000,"rent":-1,"out":["[{\"key\":\"parkingFee\",\"name\":{\"label\":\"Parking\",\"labelVi\":\"Phí giữ xe\"},\"amount\":18000,\"per\":{\"label\":\"vehicle per month\",\"labelVi\":\"xe / tháng\"},\"estimated\":false}]","[\"parkingFee\",\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2026-10-21\"}]","null","null"]}
+{"fn":"attrs","a":{"waterPrice":"5000","waterUnit":5,"serviceFee":"150000","parkingFee":"4000","electricityEstimated":"4000000","maxTenants":"1"},"now":1792404000000,"rent":1,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":150000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"electricityEstimated\",\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":1}]","null","null"]}
+{"fn":"attrs","a":{"waterPrice":"10000000","electricityEstimated":"yes","maxTenants":5},"now":1792404000000,"rent":0.5,"out":["[]","[\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"10000","waterPrice":"28000000","waterUnit":"bucket","serviceFee":"24000000","electricityEstimated":4000,"floor":"0"},"now":1792404000000,"rent":7000000,"out":["[{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":10000,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":false}]","[\"electricityPrice\",\"electricityEstimated\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","null"]}
+{"fn":"attrs","a":{"maxTenants":5},"now":1792404000000,"rent":4000000,"out":["[]","[\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"5000","waterPrice":"2 tháng","serviceFee":"2 tháng","parkingFee":"99","electricityEstimated":"3500","maxTenants":"2","bedrooms":1e-7},"now":1792404000000,"rent":0,"out":["[{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":5000,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":false}]","[\"electricityPrice\",\"electricityEstimated\",\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":2}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"100000","serviceFee":"5000","parkingFee":3500000,"electricityEstimated":4000,"maxTenants":5,"availableFrom":"2028-02-29"},"now":1792404000000,"rent":-1,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":100000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"electricityEstimated\",\"maxTenants\",\"availableFrom\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5},{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2028-02-29\"}]","null","{\"amount\":100000}"]}
+{"fn":"attrs","a":{"deposit":"4000","waterPrice":"99","electricityEstimated":"4000000","maxTenants":2.5,"availableFrom":"soon","bedrooms":"6"},"now":1792404000000,"rent":null,"out":["[]","[\"electricityEstimated\"]","[]","{\"n\":\"6+\"}","null"]}
+{"fn":"attrs","a":{"deposit":"100000","electricityPrice":"10000","waterPrice":"4000000","maxTenants":2.5,"floor":"00"},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":100000,\"per\":null,\"estimated\":false},{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":10000,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":false}]","[\"deposit\",\"electricityPrice\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","{\"amount\":100000}"]}
+{"fn":"attrs","a":{"electricityPrice":"3500","waterPrice":"18000","serviceFee":"3500000","maxTenants":"2","floor":"12","availableFrom":"2028-02-29","bedrooms":0},"now":1792404000000,"rent":null,"out":["[{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":3500,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":false},{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":3500000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"electricityPrice\",\"serviceFee\",\"maxTenants\",\"floor\",\"availableFrom\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":2},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":12},{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2028-02-29\"}]","{\"studio\":true}","null"]}
+{"fn":"attrs","a":{"waterUnit":"person","parkingFee":"5000","maxTenants":"2","availableFrom":"0000-01-01"},"now":1792404000000,"rent":4000000,"out":["[]","[\"maxTenants\",\"availableFrom\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":2}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"3500000","serviceFee":"4000","maxTenants":5,"floor":null,"availableFrom":"soon"},"now":1792404000000,"rent":-1,"out":["[]","[\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"4000","electricityPrice":"10000000","waterPrice":"","waterUnit":"","serviceFee":"3500","maxTenants":5,"floor":"-1","availableFrom":"2020-01-01","bedrooms":"00"},"now":1792404000000,"rent":7000000,"out":["[]","[\"maxTenants\",\"availableFrom\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5}]","{\"studio\":true}","null"]}
+{"fn":"attrs","a":{"waterUnit":"","serviceFee":"150","electricityEstimated":"0","maxTenants":"0","floor":"mezzanine","bedrooms":1e-7},"now":1792404000000,"rent":null,"out":["[]","[\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Mezzanine\",\"labelVi\":\"Tầng lửng\"}}]","null","null"]}
+{"fn":"attrs","a":{"waterPrice":"","waterUnit":"","parkingFee":"100000","electricityEstimated":"3500","maxTenants":"400","bedrooms":"-1"},"now":1792404000000,"rent":null,"out":["[{\"key\":\"parkingFee\",\"name\":{\"label\":\"Parking\",\"labelVi\":\"Phí giữ xe\"},\"amount\":100000,\"per\":{\"label\":\"vehicle per month\",\"labelVi\":\"xe / tháng\"},\"estimated\":false}]","[\"parkingFee\",\"electricityEstimated\"]","[]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"3800000","waterUnit":"toString","electricityEstimated":null,"floor":null,"availableFrom":" 2027-01-02 ","bedrooms":10},"now":1792404000000,"rent":4000000,"out":["[]","[\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2027-01-02\"}]","{\"n\":\"10\"}","null"]}
+{"fn":"attrs","a":{"deposit":"28000000","waterPrice":"3800000","serviceFee":"28000000","parkingFee":"150","electricityEstimated":4000,"maxTenants":"many"},"now":1792404000000,"rent":null,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":28000000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"electricityEstimated\"]","[]","null","{\"amount\":28000000}"]}
+{"fn":"attrs","a":{"electricityPrice":"","parkingFee":"3500000","maxTenants":"51","floor":"mezzanine","availableFrom":"2027-04-31"},"now":1792404000000,"rent":-1,"out":["[]","[\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Mezzanine\",\"labelVi\":\"Tầng lửng\"}}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"10000000","serviceFee":"18000","maxTenants":"many","availableFrom":" 2027-01-02 ","bedrooms":10},"now":1792404000000,"rent":0.5,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":10000000,\"per\":null,\"estimated\":false},{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":18000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"deposit\",\"serviceFee\",\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2027-01-02\"}]","{\"n\":\"10\"}","{\"amount\":10000000}"]}
+{"fn":"attrs","a":{"electricityPrice":"3500000","waterUnit":"","maxTenants":2.5,"availableFrom":" 2027-01-02 ","bedrooms":6},"now":1792404000000,"rent":4000000,"out":["[]","[\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2027-01-02\"}]","{\"n\":\"6+\"}","null"]}
+{"fn":"attrs","a":{"deposit":"10000","waterPrice":"150","maxTenants":"0","availableFrom":"2027-04-31","bedrooms":["2"]},"now":1792404000000,"rent":7000000,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"waterUnit":null,"parkingFee":"100000","electricityEstimated":"yes","maxTenants":"2","availableFrom":"2027-02-29","bedrooms":6},"now":1792404000000,"rent":3500000,"out":["[{\"key\":\"parkingFee\",\"name\":{\"label\":\"Parking\",\"labelVi\":\"Phí giữ xe\"},\"amount\":100000,\"per\":{\"label\":\"vehicle per month\",\"labelVi\":\"xe / tháng\"},\"estimated\":false}]","[\"parkingFee\",\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":2}]","{\"n\":\"6+\"}","null"]}
+{"fn":"attrs","a":{"deposit":"3500","electricityPrice":"150000","serviceFee":"99","parkingFee":"400","electricityEstimated":"-4000","floor":"mezzanine","availableFrom":"2027-1-2"},"now":1792404000000,"rent":3500000,"out":["[]","[\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Mezzanine\",\"labelVi\":\"Tầng lửng\"}}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"3800000","waterPrice":"18000","waterUnit":5,"maxTenants":"2","availableFrom":"2027-02-29","bedrooms":2.5},"now":1792404000000,"rent":3800000,"out":["[]","[\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":2}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"","electricityPrice":"18000","waterUnit":"m3","serviceFee":"2 tháng","bedrooms":"8"},"now":1792404000000,"rent":1,"out":["[]","[]","[]","{\"n\":\"8\"}","null"]}
+{"fn":"attrs","a":{"deposit":"2 tháng","electricityPrice":"99","serviceFee":3500000,"maxTenants":5,"bedrooms":2},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":3500000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5}]","{\"n\":\"2\"}","null"]}
+{"fn":"attrs","a":{"deposit":"3500","electricityPrice":"18000","waterUnit":"","serviceFee":"3500000","floor":"999"},"now":1792404000000,"rent":1,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":3500000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":999}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"10000","waterPrice":3500000,"waterUnit":"person","parkingFee":"3500","maxTenants":"many"},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"electricityPrice\",\"name\":{\"label\":\"Electricity\",\"labelVi\":\"Tiền điện\"},\"amount\":10000,\"per\":{\"label\":\"kWh\",\"labelVi\":\"kWh\"},\"estimated\":false}]","[\"electricityPrice\"]","[]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"18000","waterUnit":"","electricityEstimated":"0","floor":"12"},"now":1792404000000,"rent":7000000,"out":["[]","[\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":12}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"3500000","waterPrice":"2 tháng","waterUnit":"person","serviceFee":"28000000","maxTenants":5,"bedrooms":2.5},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":3500000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":5}]","null","{\"amount\":3500000}"]}
+{"fn":"attrs","a":{"electricityPrice":"18000","waterPrice":"4000","availableFrom":"2026-10-20","bedrooms":null},"now":1792404000000,"rent":3500000,"out":["[]","[\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2026-10-20\"}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"2 tháng","waterUnit":"m3","serviceFee":3500000,"electricityEstimated":"4000","bedrooms":"100"},"now":1792404000000,"rent":-1,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":3500000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"electricityEstimated\"]","[]","null","null"]}
+{"fn":"attrs","a":{"waterPrice":"99","serviceFee":"4000","electricityEstimated":"0","maxTenants":"51","floor":"00","availableFrom":20270102,"bedrooms":"1.5"},"now":1792404000000,"rent":-1,"out":["[]","[\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","null"]}
+{"fn":"attrs","a":{"electricityPrice":"3500000","waterUnit":"","floor":"00","availableFrom":"2026-10-19"},"now":1792404000000,"rent":3800000,"out":["[]","[\"floor\",\"availableFrom\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"10000000","serviceFee":"18000","parkingFee":"28000000","electricityEstimated":"yes","availableFrom":"2028-02-29"},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":10000000,\"per\":null,\"estimated\":false},{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":18000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"deposit\",\"serviceFee\",\"availableFrom\"]","[{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"2028-02-29\"}]","null","{\"amount\":10000000}"]}
+{"fn":"attrs","a":{"waterUnit":"bucket","floor":"1.5","bedrooms":"100"},"now":1792404000000,"rent":4000000,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"deposit":"5000","electricityPrice":"3500000","waterUnit":"bucket","serviceFee":"10000","parkingFee":"2 tháng","floor":"999","bedrooms":2},"now":1792404000000,"rent":4000000,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":10000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":999}]","{\"n\":\"2\"}","null"]}
+{"fn":"attrs","a":{"deposit":"10000000","serviceFee":"24000000","floor":"3"},"now":1792404000000,"rent":3800000,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":10000000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"floor\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":3}]","null","{\"amount\":10000000}"]}
+{"fn":"attrs","a":{"serviceFee":"10000","bedrooms":"08"},"now":1792404000000,"rent":4000000,"out":["[{\"key\":\"serviceFee\",\"name\":{\"label\":\"Service / management fee\",\"labelVi\":\"Phí dịch vụ\"},\"amount\":10000,\"per\":{\"label\":\"month\",\"labelVi\":\"tháng\"},\"estimated\":false}]","[\"serviceFee\"]","[]","{\"n\":\"8\"}","null"]}
+{"fn":"attrs","a":{"deposit":"5000","electricityPrice":"3800000","waterPrice":"","waterUnit":null,"parkingFee":"3500000","electricityEstimated":"0","maxTenants":"51","floor":"1.5","availableFrom":"2027-00-10"},"now":1792404000000,"rent":-1,"out":["[]","[]","[]","null","null"]}
+{"fn":"attrs","a":{"waterPrice":"10000","serviceFee":"10000000","parkingFee":"99","maxTenants":"2","floor":0,"bedrooms":" 3 "},"now":1792404000000,"rent":4000000,"out":["[]","[\"maxTenants\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":2}]","{\"n\":\"3\"}","null"]}
+{"fn":"attrs","a":{"deposit":"10000","electricityPrice":"2000000","waterPrice":"","waterUnit":null,"parkingFee":"150000","floor":" 7 ","availableFrom":"9999-12-31","bedrooms":1e-7},"now":1792404000000,"rent":3500000,"out":["[{\"key\":\"parkingFee\",\"name\":{\"label\":\"Parking\",\"labelVi\":\"Phí giữ xe\"},\"amount\":150000,\"per\":{\"label\":\"vehicle per month\",\"labelVi\":\"xe / tháng\"},\"estimated\":false}]","[\"parkingFee\",\"floor\",\"availableFrom\"]","[{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":7},{\"key\":\"availableFrom\",\"name\":{\"label\":\"Available from\",\"labelVi\":\"Trống từ ngày\"},\"date\":\"9999-12-31\"}]","null","null"]}
+{"fn":"attrs","a":{"deposit":"2000000","electricityPrice":"18000","waterPrice":"2000000","waterUnit":"","serviceFee":"","parkingFee":"150","maxTenants":"50","floor":"000"},"now":1792404000000,"rent":0,"out":["[{\"key\":\"deposit\",\"name\":{\"label\":\"Deposit\",\"labelVi\":\"Tiền cọc\"},\"amount\":2000000,\"per\":null,\"estimated\":false}]","[\"deposit\",\"maxTenants\",\"floor\"]","[{\"key\":\"maxTenants\",\"name\":{\"label\":\"Max. occupants\",\"labelVi\":\"Số người ở tối đa\"},\"count\":50},{\"key\":\"floor\",\"name\":{\"label\":\"Floor\",\"labelVi\":\"Tầng\"},\"floor\":{\"label\":\"Ground floor\",\"labelVi\":\"Tầng trệt\"}}]","null","{\"amount\":2000000}"]}

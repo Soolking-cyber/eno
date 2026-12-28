@@ -1,7 +1,15 @@
-// Texts and lists that rust/crates read from the files of rust/contract: each is what the TypeScript itself answers or holds.
+// Texts and tables a Rust crate compiles in, each named by its file in rust/contract. Import after lib/stubs.
+import { readFileSync } from 'node:fs'
+import ts from 'typescript'
+import { ROOT } from './env'
+import { parse } from './source'
+import type { PublishBlockCode } from '../../../src/lib/publish-guard'
 import type { WithPrivate } from './stubs'
 
-/** `/robots.txt`, with the site's address left open, a line of the body each. */
+const priv = async <T>(m: Promise<T>) => (await m as T & WithPrivate)
+const re = (r: RegExp) => ({ source: r.source, flags: r.flags })
+
+/** The body of /robots.txt a line each, with a mark where the site's address stands: the Rust server puts its own there. */
 async function robotsTxt() {
   const had = process.env.NEXT_PUBLIC_APP_URL
   process.env.NEXT_PUBLIC_APP_URL = '{SITE_ORIGIN}' // the route reads it when it is loaded, so nothing may import it before this
@@ -9,6 +17,12 @@ async function robotsTxt() {
   if (had === undefined) delete process.env.NEXT_PUBLIC_APP_URL
   else process.env.NEXT_PUBLIC_APP_URL = had
   return { lines: (await GET().text()).split('\n') }
+}
+
+/** Article 17's change log, as the marketplace prints it: legal text, so it is exported and never retyped. */
+async function regulationsChangeLog() {
+  const { CHANGE_LOG, CHANGE_LOG_PER_PAGE } = await import('../../../src/app/[lang]/regulations/change-log')
+  return { perPage: CHANGE_LOG_PER_PAGE, entries: CHANGE_LOG.map(({ version, vi, en }) => ({ version, vi, en })) }
 }
 
 /** `GET /pricing.md` as the route gives it, with the site's address left open. */
@@ -19,7 +33,262 @@ async function pricing() {
   return { status: res.status, headers: Object.fromEntries(res.headers), body: (await res.text()).replaceAll(SITE_ORIGIN, '{SITE_ORIGIN}') }
 }
 
-/** `GET /auth.md`, with the site's and the MCP server's address left open. */
+/** The newest model year moves with the clock, so it is written as 0 and the server puts it back. */
+async function taxonomy() {
+  const t = await import('../../../src/lib/taxonomy')
+  return {
+    taxonomy: t.TAXONOMY.map((c) => ({ ...c, facets: c.facets.map((f) => (f.range?.column === 'year' ? { ...f, range: { ...f.range, max: 0 } } : f)) })),
+    listingTypes: t.LISTING_TYPES,
+    intentShortcuts: t.INTENT_SHORTCUTS,
+    conditionFacet: t.CONDITION_FACET,
+    jobTextAttributes: t.JOB_TEXT_ATTRIBUTES,
+    marketplaceCategoryDescriptions: t.MARKETPLACE_CATEGORY_DESCRIPTIONS,
+    teacherProfileRefusal: t.TEACHER_PROFILE_REFUSAL,
+  }
+}
+
+async function guidesEdition() {
+  const { GUIDE_BANNED, GUIDE_EXCEPTIONS } = await import('../../../src/lib/guides/edition')
+  return { banned: re(GUIDE_BANNED), exceptions: [...GUIDE_EXCEPTIONS].map(([slug, patterns]) => [slug, patterns.map(re)]) }
+}
+
+/** The guides without their bodies. It changes with every guide carry. */
+async function guides() {
+  const { GUIDES, GUIDE_BASE, UNLISTED_GUIDES } = await import('../../../src/lib/guides/registry')
+  const { GUIDE_CONTENT } = await import('../../../src/lib/guides/content.generated')
+  const doc = (d: unknown) => ({ h1: (d as { h1?: string }).h1, description: (d as { description?: string }).description })
+  return { base: GUIDE_BASE, unlisted: [...UNLISTED_GUIDES], guides: GUIDES, content: Object.fromEntries(Object.entries(GUIDE_CONTENT).map(([slug, d]) => [slug, doc(d)])) }
+}
+
+/** The same for the teaching guides. */
+async function teachGuides() {
+  const R = await import('../../../src/lib/teach-guides/registry')
+  const { TEACH_CONTENT } = await import('../../../src/lib/teach-guides/content.generated')
+  return {
+    base: R.TEACH_BASE,
+    hubUpdated: R.TEACH_HUB_UPDATED,
+    hubH1: R.TEACH_HUB_H1,
+    clusters: R.TEACH_CLUSTERS,
+    guides: R.TEACH_GUIDES,
+    contentSlugs: Object.keys(TEACH_CONTENT),
+    startPaths: R.TEACH_START_PATHS,
+  }
+}
+
+async function teacherPlaces() {
+  const { VN_PROVINCES } = await import('../../../src/lib/vn-areas')
+  const { COVER_CITIES, COVER_AREAS } = await import('../../../src/lib/teachers/cover')
+  return {
+    provinces: VN_PROVINCES.map((p) => ({ code: p.code, name: p.name, nameEn: p.nameEn })),
+    coverCities: COVER_CITIES.map((c) => ({ key: c.key, en: c.en, vi: c.vi })),
+    coverAreas: COVER_AREAS.map((a) => ({ key: a.key, city: a.city, en: a.en, vi: a.vi, cityWide: a.cityWide === true, parts: a.parts ?? [] })),
+  }
+}
+
+/** The language tables behind src/lib/i18n (languages.json keeps the code lists). */
+async function i18n() {
+  const L = await priv(import('../../../src/lib/i18n/langs'))
+  const places = await priv(import('../../../src/lib/i18n/place-names'))
+  const words = await priv(import('../../../src/lib/i18n/portable-words'))
+  const { translationInstruction } = await import('../../../src/lib/i18n/gemini-translate')
+  const P = places.__contract
+  const sets = ['SAFE_SINGLE_EN', 'ANY_CASE', 'FOLD_SAFE', 'RUN_TOGETHER_EN', 'NO_EN_TO_VI', 'AMBIGUOUS', 'AMBIGUOUS_UNMARKED', 'LOCATIVES', 'HONORIFICS', 'EN_PLACE_WORDS', 'ONE_READING_VI']
+  return {
+    languages: L.LANGUAGES,
+    intlLocale: L.__contract.INTL_LOCALE,
+    uiOnlyListingFallback: L.__contract.UI_ONLY_LISTING_FALLBACK,
+    everyLanguageFrom: L.EVERY_LANGUAGE_FROM,
+    everyLanguageSellers: [...L.EVERY_LANGUAGE_SELLERS],
+    matchLanguageTagJs: L.MATCH_LANGUAGE_TAG_JS,
+    geminiInstructions: Object.fromEntries(L.LANGS.map((l) => [l, translationInstruction(l)])),
+    places: {
+      terms: places.PLACE_TERMS,
+      toneSwaps: P.TONE_SWAPS,
+      samePlace: P.SAME_PLACE,
+      ...Object.fromEntries(sets.map((n) => [n, [...(P[n] as Iterable<string>)]])),
+    },
+    portable: words.__contract,
+  }
+}
+
+/** The pages a generated tool may link, in their order. */
+async function toolLinks() {
+  const { TOOL_LINKS } = await import('../../../src/lib/tools/spec')
+  return Object.entries(TOOL_LINKS).map(([path, c]) => ({ path, en: c.en, vi: c.vi }))
+}
+
+/** What the phones and the server must agree on in a call, and its fixed words (eno-base: calls_types.rs, calls_card_text.rs; eno-calls: protocol.rs). */
+async function callsProtocol() {
+  const { CALL_PROTOCOL_VERSION, RING_TIMEOUT_S } = await import('../../../src/lib/calls/types')
+  const p = await import('../../../src/lib/calls/protocol')
+  return {
+    version: CALL_PROTOCOL_VERSION,
+    ringTimeoutS: RING_TIMEOUT_S,
+    states: p.CALL_STATES,
+    endReasons: p.CALL_END_REASONS,
+    peerEndReasons: [...p.PEER_END_REASONS],
+    limits: {
+      sdpLength: p.MAX_SDP_LENGTH,
+      candidatesPerEvent: p.MAX_CANDIDATES_PER_EVENT,
+      idempotencyKeyLength: p.MAX_IDEMPOTENCY_KEY_LENGTH,
+      tabIdLength: p.MAX_TAB_ID_LENGTH,
+      negId: p.MAX_NEG_ID,
+      snapshotCandidatesPerNeg: p.MAX_SNAPSHOT_CANDIDATES_PER_NEG,
+      snapshotNegotiations: p.MAX_SNAPSHOT_NEGOTIATIONS,
+      opaqueJsonLength: p.MAX_OPAQUE_JSON_LENGTH,
+    },
+    cardText: { ...(await import('../../../src/lib/calls/card-text')) },
+  }
+}
+
+/** The consent texts of the classroom, whose hashes go into the records, and the sentences of a voice recording (eno-classroom: notices.rs, own_voice_script.rs). */
+async function classroomTexts() {
+  const n = await priv(import('../../../src/lib/classroom/notices'))
+  const { SENTENCES } = await import('../../../src/lib/classroom/own-voice-script')
+  return {
+    notices: {
+      personaAi: { version: n.PERSONA_AI_NOTICE_VERSION, body: n.personaAiNoticeBody() },
+      photo: { version: n.PHOTO_NOTICE_VERSION, body: n.photoNoticeBody() },
+      voice: { version: n.VOICE_NOTICE_VERSION, body: n.voiceNoticeBody() },
+      practice: { version: n.PRACTICE_NOTICE_VERSION, body: n.practiceNoticeBody() },
+      teacherView: { version: n.TEACHER_VIEW_NOTICE_VERSION, body: n.teacherViewNoticeBody() },
+      adult: { version: n.ADULT_NOTICE_VERSION, body: n.adultNoticeBody() },
+      guardian: { version: n.GUARDIAN_NOTICE_VERSION, body: n.guardianNoticeBody() },
+      assent: { version: n.ASSENT_VERSION, body: n.assentBody() },
+    },
+    practiceStillCovered: n.__contract.PRACTICE_NOTICE_STILL_COVERED,
+    sentences: SENTENCES,
+  }
+}
+
+/** Who every mail names as its sender (src/lib/emails/layout.ts). */
+async function emailSender() {
+  const { SITE_NAME } = await import('../../../src/lib/edition')
+  const { COMPANY } = await import('../../../src/lib/site-legal')
+  return { siteName: SITE_NAME, name: COMPANY.name, nameEn: COMPANY.nameEn, address: COMPANY.address, email: COMPANY.email }
+}
+
+/** Short lists that stand in the Rust source as constants: a test there compares them with this file. */
+async function smallLists() {
+  const { ENO_RUN_PARTNERS } = await import('../../../src/lib/eno-run-partners')
+  const { MASK_KEYS } = await import('../../../src/lib/explorer-url-keys')
+  const { REACTIONS } = await import('../../../src/lib/reactions')
+  const { BOT_TOKENS } = (await priv(import('../../../src/lib/bot-ua'))).__contract
+  const { SIGNUP_REQUIRES_PHONE, PHONE_OTP_ENABLED } = await import('../../../src/lib/auth-policy')
+  return {
+    enoRunPartners: ENO_RUN_PARTNERS, explorerMaskKeys: MASK_KEYS, reactionEmoji: REACTIONS.map((r) => r.emoji), botTokens: BOT_TOKENS,
+    authPolicy: { signupRequiresPhone: SIGNUP_REQUIRES_PHONE, phoneOtpEnabled: PHONE_OTP_ENABLED },
+  }
+}
+
+/** The tables of the trip planner (eno-base: itinerary_data.rs). */
+async function itineraryData() {
+  const { CITIES, BUDGETS, INTEREST_LABELS, ACCOMMODATION_LABELS, PACE_LABELS, CABIN_LABELS, STOPS_LABELS } = await import('../../../src/lib/itinerary-data')
+  return { CITIES, BUDGETS, INTEREST_LABELS, ACCOMMODATION_LABELS, PACE_LABELS, CABIN_LABELS, STOPS_LABELS }
+}
+
+/** The AccessTrade campaigns that may be imported, and why the others are refused; `{slug}` stands for the name asked (eno-base: retired_imports.rs). */
+async function retiredImports() {
+  const m = await import('../../../src/lib/retired-imports')
+  return { retired: Object.fromEntries(m.RETIRED_ACCESSTRADE_IMPORTS), importable: Object.fromEntries(m.IMPORTABLE_ACCESSTRADE_CAMPAIGNS), unlisted: m.retiredImportReason('{slug}') }
+}
+
+/** Constants of review_seat_accounts.rs and retired_categories.rs, which a test there compares. The addresses as hashes: this file holds no address. */
+async function seatsAndShelves() {
+  const { createHash } = await import('node:crypto')
+  const seats = await import('../../../src/lib/review-seat-accounts')
+  const shelves = await import('../../../src/lib/retired-categories')
+  return {
+    reviewSeatsSha256: seats.STORE_REVIEW_SEAT_EMAILS.map((e) => createHash('sha256').update(e).digest('hex')),
+    reviewSeatHeldNote: seats.REVIEW_SEAT_HELD_NOTE,
+    reviewSeatListing: seats.REVIEW_SEAT_LISTING_COPY,
+    retiredNavCategories: [...shelves.RETIRED_NAV_CATEGORIES],
+    unlinkedCategories: [...shelves.UNLINKED_CATEGORIES],
+  }
+}
+
+/** The words a sign-up beacon may count (eno-base: signup_prompt.rs): the browser sends them, the server knows no others. */
+async function signupPrompt() {
+  const P = await import('../../../src/lib/signup-prompt')
+  return {
+    promptEvents: P.SIGNUP_PROMPT_EVENTS,
+    gates: P.SIGNIN_GATES,
+    gateActions: P.GATE_ACTIONS,
+    teacherFormEvents: P.TEACHER_FORM_EVENTS,
+    contexts: P.CONTEXTS,
+    devices: P.DEVICES,
+    langs: P.LANGS,
+    unknownContext: P.UNKNOWN_CONTEXT,
+  }
+}
+
+/** What eno.vn says about itself to machines (eno-base: site_identity.rs). */
+async function siteIdentity() {
+  const { SITE_NAME } = await import('../../../src/lib/edition')
+  const I = await import('../../../src/lib/site-identity')
+  return {
+    siteName: SITE_NAME,
+    postingIsFree: I.POSTING_IS_FREE,
+    marketplaceDescription: I.MARKETPLACE_DESCRIPTION,
+    organizationType: I.ORGANIZATION_TYPE,
+    entityProfiles: I.ENTITY_PROFILES,
+    disambiguatingDescription: I.DISAMBIGUATING_DESCRIPTION,
+    knowsAbout: I.KNOWS_ABOUT,
+    shareCard: I.SHARE_CARD,
+    shareCardAlt: I.SHARE_CARD_ALT,
+    shareCardAltVi: I.SHARE_CARD_ALT_VI,
+  }
+}
+
+/** Why a listing is refused, as partners read it; `{window}` stands for the days an "Apply by" may have. A new code does not compile
+ *  until it is named here. The two sentences about a licence depend on more than their code (eno-trust: licence_check_copy.rs). */
+async function publishRefusals() {
+  const { publishBlockedApiMessage } = await import('../../../src/lib/api/publish-blocked-message')
+  const codes: Record<Exclude<PublishBlockCode, 'provider_licence_required' | 'provider_licence_invalid'>, true> = {
+    identity_unverified: true, identity_pending: true, identity_expired: true, identity_suspended: true, identity_sign_in_required: true,
+    account_restricted: true, released_charge_listing_cap: true, photo_required: true, photos_min: true, banned_words: true, contact_in_text: true,
+    contact_in_name: true, duplicate_listing: true, location_required: true, category_not_postable: true, teacher_profile_instead: true,
+    job_residence_wording: true, job_discrimination: true, job_candidate_fee: true, job_adult_venue: true, photo_not_allowed: true,
+    price_required: true, not_a_listing: true, price_placeholder: true, listing_check_limit: true, home_rental_category: true,
+    apply_by_required: true, apply_by_invalid: true,
+  }
+  const sentence = (code: keyof typeof codes) => publishBlockedApiMessage(code, '0000-00-00..0000-00-00').replace(' (0000-00-00 to 0000-00-00)', '{window}')
+  return Object.fromEntries((Object.keys(codes) as (keyof typeof codes)[]).map((code) => [code, sentence(code)]))
+}
+
+/** The sample data of the partner API's sandbox. */
+async function sandbox() {
+  const { SANDBOX_CATEGORIES, SANDBOX_LISTINGS } = await import('../../../src/lib/api/sandbox')
+  return { categories: SANDBOX_CATEGORIES, listings: SANDBOX_LISTINGS }
+}
+
+/**
+ * How Intl names the countries and the languages a teacher can pick (eno-base: teachers_countries.rs; eno-teachers: language_list.rs).
+ * The names are those of the live image, Bun on Linux: on another system the committed ones stay, and only the lists are taken anew.
+ */
+async function teacherNames() {
+  const { ALL_COUNTRY_CODES } = await import('../../../src/lib/teachers/countries')
+  const { LANGUAGES, languageLabel } = await import('../../../src/components/teachers/language-list')
+  type Names = { runtime: string; regions: { code: string; en: string; vi: string }[]; languages: { code: string; en: string; vi: string }[] }
+  const kept = JSON.parse(readFileSync(`${ROOT}/rust/contract/teacher-names.json`, 'utf8')) as Names
+  const live = process.platform === 'linux'
+  const A = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ']
+  const codes = [...A.flatMap((a) => A.map((b) => a + b)), ...Array.from({ length: 1000 }, (_, n) => String(n).padStart(3, '0'))]
+  const [en, vi] = ['en', 'vi'].map((l) => new Intl.DisplayNames([l], { type: 'region' }))
+  const label = (code: string, lang: 'en' | 'vi') => {
+    const name = live ? languageLabel(code, lang) : kept.languages.find((l) => l.code === code)?.[lang]
+    if (!name) throw new Error(`teacher-names.json: no name for ${code}, export on Linux`)
+    return name
+  }
+  return {
+    runtime: live ? `Bun ${process.versions.bun}, ICU ${process.versions.icu}, linux` : kept.runtime,
+    countryCodes: ALL_COUNTRY_CODES,
+    regions: live ? codes.map((code) => ({ code, en: en!.of(code) ?? code, vi: vi!.of(code) ?? code })).filter((r) => r.en !== r.code || r.vi !== r.code) : kept.regions,
+    languages: LANGUAGES.map((l) => ({ code: l.code, name: l.name, also: l.also ?? [], en: label(l.code, 'en'), vi: label(l.code, 'vi') })),
+  }
+}
+
+/** `GET /auth.md` as the route gives it, with the site's and the MCP server's address left open (rust/crates/eno-agents). */
 async function authDocument() {
   const { GET } = await import('../../../src/app/md/auth/route')
   const { SITE_ORIGIN } = await import('../../../src/app/md/markdown-response')
@@ -29,10 +298,317 @@ async function authDocument() {
   return { status: res.status, headers: Object.fromEntries(res.headers), body }
 }
 
+/** The guide cards' names and the company the chart credit names (eno-pages: guide_cards.rs, infographics.rs). It changes with a guide carry. */
+async function pagePictures() {
+  const { PHONE_GUIDES } = await import('../../../src/lib/phone-guides')
+  const { MARKETPLACE_GUIDES } = await import('../../../src/lib/expat-guides')
+  const { OPERATORS } = await import('../../../src/lib/site-legal')
+  const cards = new Map([...PHONE_GUIDES, ...MARKETPLACE_GUIDES].map((g) => [g.slug, { label: g.label, lang: g.lang ?? 'en' }] as const))
+  return { guideCards: [...cards].map(([slug, c]) => ({ slug, ...c })), operatorNameEn: OPERATORS.marketplace.nameEn }
+}
+
+/** The patterns `.replace(/…/, …)` of one function, in their order: they stand inside it, so they are read from its source. */
+function patternsOf(file: string, fn: string, count: number): { source: string; flags: string }[] {
+  const found: { source: string; flags: string }[] = []
+  const walk = (n: ts.Node): void => {
+    if (ts.isRegularExpressionLiteral(n)) found.push(re(new Function(`return ${n.text}`)() as RegExp))
+    ts.forEachChild(n, walk)
+  }
+  const declared = parse(`${ROOT}/${file}`).statements.find((s) => ts.isFunctionDeclaration(s) && s.name?.text === fn)
+  if (declared) walk(declared)
+  if (found.length !== count) throw new Error(`${file}: ${fn} has ${found.length} patterns, not ${count}`)
+  return found
+}
+
+/** The tables and patterns of the feed's four pure modules (eno-base: feed_model.rs, feed_taxonomy.rs, feed_text.rs; eno-listings: feed_diversity.rs). */
+async function feed() {
+  const D = await priv(import('../../../src/lib/feed-diversity'))
+  const M = await import('../../../src/lib/feed-model')
+  const T = await priv(import('../../../src/lib/feed-taxonomy'))
+  const X = await priv(import('../../../src/lib/feed-text'))
+  const rules = (rows: readonly (readonly [RegExp, string])[]) => rows.map(([r, to]) => [re(r), to])
+  type Rules = [RegExp, string][]
+  return {
+    diversity: {
+      window: D.FEED_DIVERSITY_WINDOW, defaultSort: D.DEFAULT_FEED_SORT, sharedSeatSubcategories: D.SHARED_SEAT_SUBCATEGORIES,
+      sharedSeatSellers: D.SHARED_SEAT_SELLERS, goodsCategorySlugs: D.GOODS_CATEGORY_SLUGS, goodsSeats: D.GOODS_SEATS,
+      neutralParams: [...D.__contract.NEUTRAL_FEED_PARAMS as Iterable<string>], allIsUnfiltered: [...D.__contract.ALL_IS_UNFILTERED as Iterable<string>],
+    },
+    model: { patterns: M.MODEL_RES.map(re), case: rules(M.MODEL_CASE) },
+    taxonomy: {
+      defaultCategory: T.__contract.DEFAULT_CATEGORY, rules: rules(T.__contract.RULES as Rules),
+      subcategories: Object.fromEntries(Object.entries(T.__contract.SUBCATS as Record<string, Rules>).map(([k, v]) => [k, rules(v)])),
+      leadNoise: patternsOf('src/lib/feed-taxonomy.ts', 'withoutLeadNoise', 3),
+      giftClauses: patternsOf('src/lib/feed-taxonomy.ts', 'withoutGiftClause', 4), accessoryShelves: [...T.ACCESSORY_SHELVES],
+    },
+    text: { named: X.__contract.NAMED, marked: X.__contract.MARKED },
+  }
+}
+
+/** The three tables of src/lib/geo.ts (eno-base: geo.rs). One is local to a function, so all are read from the source. */
+function geoPlaces() {
+  const source = readFileSync(`${ROOT}/src/lib/geo.ts`, 'utf8')
+  const table = (name: string) => {
+    const found = new RegExp(`const ${name}: Record<[^=]*= (\\{[\\s\\S]*?\\n {0,2}\\})`).exec(source)
+    if (!found) throw new Error(`src/lib/geo.ts has no table ${name}`)
+    return new Function(`return ${found[1]}`)() as Record<string, [number, number]>
+  }
+  return { placeCoords: table('PLACE_COORDS'), districts: table('DISTRICTS'), hcmcDistrictCentres: table('HCMC_DISTRICT_CENTRES') }
+}
+
+async function helpTopics() {
+  const { HELP_TOPICS, withheldHelpTopicSlugs } = await import('../../../src/lib/help-center')
+  return { topics: HELP_TOPICS, withheld: withheldHelpTopicSlugs() }
+}
+
+/** The preamble the AI search sends with every concierge question (eno-core: vertex_search.rs). */
+async function vertexSearch() {
+  return { conciergePreamble: (await priv(import('../../../src/lib/vertex-search'))).__contract.CONCIERGE_PREAMBLE }
+}
+
+/** What the listing moderation asks (eno-trust: ai_moderation.rs), in the three pieces between what a caller and a seller write. */
+async function moderationPrompt() {
+  const { PROHIBITED_CATEGORIES } = (await priv(import('../../../src/lib/ai-moderation'))).__contract
+  const written = /const prompt = (`[\s\S]*?`)\n {2}parts\.push\(\{ text: prompt \}\)/.exec(readFileSync(`${ROOT}/src/lib/ai-moderation.ts`, 'utf8'))?.[1]
+  if (!written) throw new Error('src/lib/ai-moderation.ts: the prompt is not one template any more')
+  const text = new Function('PROHIBITED_CATEGORIES', 'input', `return ${written}`)(PROHIBITED_CATEGORIES, { title: '{title}', description: '{description}', extraCategories: '{extra}' }) as string
+  const m = /^([\s\S]*)\n\{extra\}([\s\S]*)"\{title\}"([\s\S]*)"\{description\}"$/.exec(text)
+  if (!m) throw new Error('src/lib/ai-moderation.ts: the prompt has other parts now')
+  return { beforeExtra: m[1], beforeTitle: m[2], beforeDescription: m[3] }
+}
+
+/** The words by which a search is read as a district (eno-base: district_query.rs, eno-core: district_slug.rs). */
+async function districtWords() {
+  const q = (await priv(import('../../../src/lib/district-query'))).__contract as Record<string, string[] & Set<string>>
+  const { FORMER_QUAN } = (await priv(import('../../../src/lib/district-slug'))).__contract
+  return { surnames: q.SURNAMES, bareSurnames: [...q.SURNAME_BARE_OK], ambiguousNames: [...q.AMBIGUOUS_NAMES], placeWords: q.PLACE_WORDS, notPlaceCompounds: q.NOT_PLACE_COMPOUNDS, formerQuan: [...FORMER_QUAN as Set<string>] }
+}
+
+/** The job boards, the places and the screen of a hiring post's text (rust/contract/job-listing.json). */
+async function jobListing() {
+  const J = await priv(import('../../../src/lib/job-listing'))
+  const p = J.__contract as Record<string, RegExp & RegExp[] & [RegExp, string][]>
+  const pairs = (rows: [RegExp, string][]) => rows.map(([r, to]) => [re(r), to])
+  return {
+    boards: Object.entries(J.JOB_BOARDS).map(([key, b]) => ({ key, sellerId: b.sellerId, name: b.name })),
+    refusals: J.JOB_TEXT_REFUSAL,
+    places: pairs(p.PLACES),
+    deny: pairs(p.JOB_DENY),
+    residencePhrase: re(p.RESIDENCE_PHRASE),
+    foreignerStayPhrase: re(p.FOREIGNER_STAY_PHRASE),
+    visaWord: re(p.VISA_WORD),
+    visaHashtag: re(p.VISA_HASHTAG),
+    thiThucToned: re(p.THI_THUC_TONED),
+    thiThucUnmarked: re(p.THI_THUC_UNMARKED),
+    sentenceEnd: re(p.SENTENCE_END),
+    viFeeAnswer: re(p.VI_FEE_ANSWER),
+    freeWords: re(p.FREE_WORDS),
+    // In this order: fee, then age and looks.
+    negations: [...p.FEE_NEGATIONS, ...p.AGE_LOOKS_NEGATIONS].map(re),
+    harmlessNegations: p.HARMLESS_NEGATIONS.map(re),
+    viFiller: re(p.VI_FILLER),
+    viFillerAux: re(p.VI_FILLER_AUX_RE),
+    viFillerUnmarked: re(p.VI_FILLER_UNMARKED),
+    filler: [...p.FILLER],
+    auxiliaries: [...p.AUXILIARIES],
+    lead: re(p.LEAD),
+    opensWithConsequence: re(p.OPENS_WITH_CONSEQUENCE),
+  }
+}
+
+/** The long texts of `/llms.txt` and its section files, with the site's address left open. */
+async function llmsTxt() {
+  const stand = 'https://origin.invalid'
+  const was = process.env.NEXT_PUBLIC_APP_URL
+  process.env.NEXT_PUBLIC_APP_URL = stand // read once, as the module loads
+  const m = (await priv(import('../../../src/lib/llms-txt'))).__contract
+  if (was === undefined) delete process.env.NEXT_PUBLIC_APP_URL
+  else process.env.NEXT_PUBLIC_APP_URL = was
+  const open = (s: unknown) => (s as string).replaceAll(stand, '{origin}')
+  const body = open((m.marketplaceBody as (f: null) => string)(null))
+  const cut = (from: string, to: string) => {
+    const a = body.indexOf(from)
+    const b = to ? body.indexOf(to, a + from.length) : body.length
+    if (a < 0 || b < 0) throw new Error(`src/lib/llms-txt.ts: the body is not cut at ${from.trim()} any more`)
+    return body.slice(a + from.length, b)
+  }
+  const developerSection = open(m.DEVELOPER_SECTION)
+  // In the text only when the site's address is not https://eno.vn.
+  const cliPrefix = '`export ENO_BASE_URL={origin}` then '
+  if (developerSection.split(cliPrefix).length !== 2) throw new Error('src/lib/llms-txt.ts: the CLI line is not the one this export knows')
+  return {
+    developerSection,
+    cliPrefix,
+    keyPages: cut('\n## Key pages\n\n', '\n\n## Categories\n'),
+    dataFeeds: cut('\n## Data feeds\n\n', ''),
+    operatorLine: `- Operator: ${cut('\n- Operator: ', '\n')}`,
+    categoryCopy: m.CATEGORY_COPY,
+    summaryOrder: m.SUMMARY_ORDER,
+    summaryNoun: m.SUMMARY_NOUN,
+    languageNames: m.LANGUAGE_NAMES_EN,
+    everyLanguageDay: m.EVERY_LANGUAGE_DAY,
+    guidesSection: open(m.MARKETPLACE_GUIDES_SECTION),
+  }
+}
+
+/** The patterns and word lists of the daily listing translation. */
+async function mtJobRules() {
+  const { regexSourceText } = await import('../../../src/lib/regex-source')
+  const m = (await priv(import('../../../src/lib/mt-job'))).__contract as Record<string, never>
+  const letters = (r: RegExp) => ({ source: regexSourceText(r.source, r.flags), flags: r.flags })
+  const pairs = (xs: [string, RegExp][]) => xs.map(([k, r]) => [k, letters(r)])
+  return {
+    script: Object.fromEntries(Object.entries<RegExp>(m.SCRIPT).map(([k, r]) => [k, letters(r)])),
+    phone: letters(m.PHONE), contact: letters(m.CONTACT), visaFamilies: pairs(m.VISA_FAMILIES), foreignCurrencies: pairs(m.FOREIGN_CURRENCIES),
+    unitWords: m.UNIT_WORDS, unitSigns: m.UNIT_SIGNS, unitWord: letters(m.UNIT_WORD), amount: letters(m.AMOUNT), journey: letters(m.JOURNEY), hanhTrinh: letters(m.HANH_TRINH), card: letters(m.CARD),
+    digitZeros: m.DIGIT_ZEROS, lineThenAddress: letters(m.LINE_THEN_ADDRESS), scriptSeam: letters(m.SCRIPT_SEAM), messengerThenAddress: letters(m.MESSENGER_THEN_ADDRESS),
+    listingWords: [...m.LISTING_WORDS], enGlue: [...m.EN_GLUE], enOnly: [...m.EN_ONLY], viListingWords: [...m.VI_LISTING_WORDS], viUnmarked: [...m.VI_UNMARKED], titleWords: [...m.TITLE_WORDS],
+  }
+}
+
+/** What the model is told and must answer for a session's report, and the ready-made avatars (eno-classroom: feedback_ai.rs, library_avatars.rs). */
+async function classroomReport() {
+  const { feedbackAsk } = await import('../../../src/lib/classroom/feedback-ai')
+  const { LIBRARY_AVATARS } = await import('../../../src/lib/classroom/library-avatars')
+  const none = { goals: [], focusWords: [], recycle: [], drill: [] }
+  const ask = feedbackAsk({ level: 'B1', band: 'adult', plan: { brief: '', focus: none }, workingOn: [], turns: [], flaggedWords: [], heardAs: [] })
+  return {
+    note: 'The report after a practice session and the ready-made avatars (eno-classroom: feedback_ai.rs, library_avatars.rs).',
+    instruction: ask.system,
+    schema: ask.schema,
+    avatars: LIBRARY_AVATARS,
+  }
+}
+
+/** The word lists and patterns of the advertising screen, as the classifier holds them. */
+async function adBanned() {
+  const m = await priv(import('../../../src/lib/ad-banned'))
+  const walk = (v: unknown): unknown => v instanceof RegExp ? re(v) : v instanceof Set ? [...v] : Array.isArray(v) ? v.map(walk) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, walk(x)])) : v
+  return { rules: (m as unknown as { AD_BAN_RULES: string[] }).AD_BAN_RULES, ...walk(m.__contract) as Record<string, unknown> }
+}
+
+/** The moderation messages a person can be sent. */
+async function adminMacros() {
+  const { MOD_MACROS, APPEAL_NOTICE } = await import('../../../src/lib/admin-macros')
+  return { macros: MOD_MACROS, appealNotice: APPEAL_NOTICE }
+}
+
+/** The words beside "Read my CV", whose hash goes into the consent record (eno-teachers: import_notice.rs). */
+async function teacherImportNotice() {
+  const n = await import('../../../src/lib/teachers/import-notice')
+  return { version: n.TEACHER_IMPORT_NOTICE_VERSION, parts: n.IMPORT_NOTICE_PARTS }
+}
+
+/** What the concierge's model is told and must answer, and the shelves it may open (rust/crates/eno-concierge/src/brief.rs). The newest model year moves with the clock: the server puts it in. */
+async function conciergeBrief() {
+  const { conciergeInstructions, CONCIERGE_JSON_SCHEMA, GEMINI_CONCIERGE_SCHEMA } = await import('../../../src/lib/concierge/brief')
+  const { CONCIERGE_CATEGORIES, CONCIERGE_HIDDEN_SUBCATEGORIES } = await import('../../../src/lib/concierge/categories')
+  const { TAXONOMY } = await import('../../../src/lib/taxonomy')
+  const newest = TAXONOMY.flatMap((c) => c.facets).find((f) => f.range?.column === 'year')?.range?.max
+  const parts = conciergeInstructions().split(`range 1990-${newest}`)
+  if (parts.length !== 2 || conciergeInstructions().includes('{MAX_YEAR}')) throw new Error('concierge-brief.json: the newest model year is not in the instructions exactly once')
+  return {
+    instructions: parts.join('range 1990-{MAX_YEAR}'),
+    schema: CONCIERGE_JSON_SCHEMA,
+    geminiSchema: GEMINI_CONCIERGE_SCHEMA,
+    categories: CONCIERGE_CATEGORIES,
+    hiddenSubcategories: [...CONCIERGE_HIDDEN_SUBCATEGORIES],
+  }
+}
+
 /** The home banner's slides, with what the apps get of them (GET /api/native/promo-slides). */
 async function promoSlides() {
   const { PROMO_SLIDES } = await import('../../../src/lib/promo-slides')
   return PROMO_SLIDES.map(({ key, href, art }) => ({ key, href, art: art ? { mobile: art.mobile, alt: art.alt, altVi: art.altVi, partner: art.partner } : null }))
+}
+
+/** What a seller is told about a step of the enforcement ladder (eno-trust: enforcement.rs). */
+async function enforcementNotices() {
+  return (await priv(import('../../../src/lib/enforcement'))).__contract.NOTICE
+}
+
+/** The severe-abuse list of the filter on what people write (eno-base: severe_abuse_words.rs). The order of the source. */
+async function severeAbuseWords() {
+  const { SEVERE_ENTRIES } = await import('../../../src/lib/severe-abuse-words')
+  const terms: Record<string, string[]> = {}
+  for (const e of SEVERE_ENTRIES) (terms[e.category] ??= []).push(e.term)
+  return { terms, accentedOnly: SEVERE_ENTRIES.filter((e) => e.accentedOnly).map((e) => e.term) }
+}
+
+/** What the model is told before it reads a teacher's CV, and the shape of its answer (eno-teachers: import_ai.rs). */
+async function teacherImport() {
+  const { IMPORT_INSTRUCTION, IMPORT_RESPONSE_SCHEMA } = await import('../../../src/lib/teachers/import-ai')
+  return { instruction: IMPORT_INSTRUCTION, responseSchema: IMPORT_RESPONSE_SCHEMA }
+}
+
+/** The logos that the package simple-icons has, as src/lib/brand-icons.ts reads them, without the drawings (4.7 MB). It changes only with the package. */
+async function brandIcons() {
+  const icons = Object.values(await import('simple-icons') as unknown as Record<string, { slug: string; title: string; path: string }>)
+  return icons.filter((i) => i?.slug && i.path).map((i) => [i.slug, i.title])
+}
+
+/** The partner shops: whose unread chats eno's team counts, where each states its returns, and its own website. */
+async function partnerShops() {
+  const { PARTNER_INBOX_HANDLES } = await import('../../../src/lib/partner-inbox')
+  const { PARTNER_RETURN_POLICIES } = await import('../../../src/lib/partner-return-policies')
+  const { PARTNER_SOURCES } = await import('../../../src/lib/partner-source-link')
+  return {
+    inboxHandles: PARTNER_INBOX_HANDLES,
+    returnPolicies: Object.entries(PARTNER_RETURN_POLICIES).map(([sellerId, p]) => ({ sellerId, ...p })),
+    sources: Object.entries(PARTNER_SOURCES).map(([handle, s]) => ({ handle, ...s })),
+  }
+}
+
+/** What a price band without a model is keyed on, and the wording an ON of the price alerts counts under. */
+async function priceRules() {
+  const { FALLBACK_FACET, FALLBACK_MIN_SELLERS, FALLBACK_NEVER_CATEGORIES } = await import('../../../src/lib/price-fallback')
+  const { PRICE_ALERT_NOTICE_VERSION } = await import('../../../src/lib/price-drop-rules')
+  return {
+    alertNoticeVersion: PRICE_ALERT_NOTICE_VERSION,
+    fallbackMinSellers: FALLBACK_MIN_SELLERS,
+    fallbackNever: [...FALLBACK_NEVER_CATEGORIES],
+    fallbackFacet: Object.entries(FALLBACK_FACET).map(([shelf, facet]) => ({ shelf, facet })),
+  }
+}
+
+/** What the check of a teacher's profile photo asks (eno-teachers: photo_check.rs). */
+async function teacherPhotoCheck() {
+  const { PHOTO_CHECK_INSTRUCTION, PHOTO_CHECK_SCHEMA } = await import('../../../src/lib/teachers/photo-check')
+  return { instruction: PHOTO_CHECK_INSTRUCTION, schema: PHOTO_CHECK_SCHEMA }
+}
+
+/** Word lists and texts of the publish guard, the product feed, the compliance answers and the check of a listing's photo. */
+async function listingRules() {
+  const guard = import('../../../src/lib/publish-guard')
+  const { BANNED_ACCENTED } = await guard
+  const { PROVINCES } = await import('../../../src/components/marketplace/listings-explorer.constants')
+  const { slugify } = await import('../../../src/lib/slug')
+  const { GOOGLE_PRODUCT_CATEGORY, GPC_BY_SUBCATEGORY } = await import('../../../src/lib/product-feed')
+  const { FEED_EXCLUDE_RULES } = (await priv(import('../../../src/lib/product-feed'))).__contract
+  const { CURRENT_DECLARATION, DECLARATIONS } = await import('../../../src/lib/compliance/declaration-text')
+  const { LISTING_PHOTO_INSTRUCTION, LISTING_PHOTO_SCHEMA } = await import('../../../src/lib/listing-photo-check')
+  const { PHOTO_BELLS } = await import('../../../src/lib/listing-photo-pass')
+  const units = JSON.parse(readFileSync(`${ROOT}/src/data/vn-units.json`, 'utf8')) as { code: string; nameEn: string }[]
+  return {
+    'publish-words.json': { banned: (await priv(guard)).__contract.BANNED_WORDS, accented: BANNED_ACCENTED },
+    'picker-provinces.json': PROVINCES.map((p) => ({ ...p, code: units.find((u) => slugify(u.nameEn) === p.slug)?.code ?? null })),
+    'product-feed.json': {
+      categories: GOOGLE_PRODUCT_CATEGORY,
+      subcategories: GPC_BY_SUBCATEGORY,
+      exclude: (FEED_EXCLUDE_RULES as [RegExp, string][]).map(([rule, reason]) => {
+        if (rule.flags) throw new Error('product-feed.ts: a rule with flags')
+        return [rule.source, reason]
+      }),
+    },
+    'compliance-texts.json': {
+      declarations: Object.values(DECLARATIONS), current: CURRENT_DECLARATION,
+      publishBlocked: (await priv(import('../../../src/lib/compliance/publish-block-response'))).__contract.COPY,
+    },
+    'listing-photo.json': {
+      instruction: LISTING_PHOTO_INSTRUCTION, ask: (await priv(import('../../../src/lib/listing-photo-check'))).__contract.ASK,
+      schema: LISTING_PHOTO_SCHEMA, bells: PHOTO_BELLS,
+    },
+  }
 }
 
 /** The words of the page at `/app`, a row for each language. */
@@ -58,33 +634,77 @@ async function fixedAnswers() {
   return out
 }
 
-/** What POST /api/translate reads of src/lib/i18n (the code lists are in languages.json). */
-async function i18n() {
-  const L = await import('../../../src/lib/i18n/langs')
-  const places = await import('../../../src/lib/i18n/place-names') as typeof import('../../../src/lib/i18n/place-names') & WithPrivate
-  const { translationInstruction } = await import('../../../src/lib/i18n/gemini-translate')
-  const P = places.__contract
-  const sets = ['SAFE_SINGLE_EN', 'ANY_CASE', 'FOLD_SAFE', 'RUN_TOGETHER_EN', 'NO_EN_TO_VI', 'AMBIGUOUS', 'AMBIGUOUS_UNMARKED', 'LOCATIVES', 'HONORIFICS', 'EN_PLACE_WORDS', 'ONE_READING_VI']
-  return {
-    geminiInstructions: Object.fromEntries(L.LANGS.map((l) => [l, translationInstruction(l)])),
-    places: {
-      terms: places.PLACE_TERMS,
-      toneSwaps: P.TONE_SWAPS,
-      samePlace: P.SAME_PLACE,
-      ...Object.fromEntries(sets.map((n) => [n, [...(P[n] as Iterable<string>)]])),
-    },
-  }
-}
-
 export async function tables(): Promise<Record<string, unknown>> {
+  const { SPEC, SANDBOX_SPEC } = await import('../../../src/app/api/v1/openapi.json/route')
   return {
     'robots-txt.json': await robotsTxt(),
-    'openapi.json': (await import('../../../src/app/api/v1/openapi.json/route')).SPEC,
+    'regulations-change-log.json': await regulationsChangeLog(),
+    'openapi.json': SPEC,
+    'openapi-sandbox.json': SANDBOX_SPEC,
     'pricing-md.json': await pricing(),
+    'language-names.json': (await import('../../../src/lib/languages')).LANGUAGES,
+    'i18n.json': await i18n(),
+    'rental-journey.json': { nearbyDistricts: (await import('../../../src/lib/rental-journey')).NEARBY_DISTRICTS },
+    'listings-districts.json': (await import('../../../src/components/marketplace/listings-explorer.constants')).DISTRICTS,
+    'search-synonyms.json': JSON.parse(readFileSync(`${ROOT}/src/data/search-synonyms.json`, 'utf8')),
+    'taxonomy.json': await taxonomy(),
+    'guides-edition.json': await guidesEdition(),
+    'guides.json': await guides(),
+    'teach-guides.json': await teachGuides(),
+    'teacher-places.json': await teacherPlaces(),
+    'tools-registry.json': (await import('../../../src/lib/tools/registry')).TOOLS,
+    'tools-content.json': (await import('../../../src/lib/tools/content.generated')).TOOL_CONTENT,
+    'tools-links.json': await toolLinks(),
+    'calls-protocol.json': await callsProtocol(),
+    'classroom-texts.json': await classroomTexts(),
+    'email-sender.json': await emailSender(),
+    'marketplace-guides.json': (await import('../../../src/lib/expat-guides')).MARKETPLACE_GUIDES,
+    'phone-guides.json': (await import('../../../src/lib/phone-guides')).PHONE_GUIDES,
+    'small-lists.json': await smallLists(),
+    'brand-icons.json': await brandIcons(),
+    'partner-shops.json': await partnerShops(),
+    'price-rules.json': await priceRules(),
+    'teacher-photo-check.json': await teacherPhotoCheck(),
+    // The lines eno's server writes into a chat, longest first.
+    'chat-lines.json': (await import('../../../src/lib/chat-lines')).SYSTEM_LINES,
+    'dispute-copy.json': (await import('../../../src/lib/dispute')).DISPUTE_COPY,
+    ...await listingRules(),
+    'enforcement-notices.json': await enforcementNotices(),
+    'severe-abuse-words.json': await severeAbuseWords(),
+    'guide-tickets.json': (await import('../../../src/lib/guide-tickets')).GUIDE_TICKETS,
+    'itinerary-data.json': await itineraryData(),
+    'retired-imports.json': await retiredImports(),
+    'seats-and-shelves.json': await seatsAndShelves(),
+    'signup-prompt.json': await signupPrompt(),
+    'site-identity.json': await siteIdentity(),
+    'publish-refusals.json': await publishRefusals(),
+    'sandbox.json': await sandbox(),
+    'teacher-names.json': await teacherNames(),
     'auth-md.json': await authDocument(),
+    'page-pictures.json': await pagePictures(),
+    'feed.json': await feed(),
+    'geo-places.json': geoPlaces(),
+    'gone-listing-ids.json': JSON.parse(readFileSync(`${ROOT}/src/data/gone-listing-ids.json`, 'utf8')),
+    'help-topics.json': await helpTopics(),
+    'hcmc-old-wards.json': (await import('../../../src/lib/hcmc-old-wards')).HCMC_OLD_WARDS,
+    'vertex-search.json': await vertexSearch(),
+    'moderation-prompt.json': await moderationPrompt(),
+    'district-words.json': await districtWords(),
+    'job-listing.json': await jobListing(),
+    'llms-txt.json': await llmsTxt(),
+    'mt-job.json': await mtJobRules(),
+    'classroom-report.json': await classroomReport(),
+    'ad-banned.json': await adBanned(),
+    'admin-macros.json': await adminMacros(),
+    'teacher-import-notice.json': await teacherImportNotice(),
+    'teacher-import.json': await teacherImport(),
+    'concierge-brief.json': await conciergeBrief(),
     'promo-slides.json': await promoSlides(),
     'app-page.json': await appPage(),
     'fixed-answers.json': await fixedAnswers(),
-    'i18n.json': await i18n(),
+    // What the nightly translation of the interface reads.
+    'ui-strings.json': (await import('../../../src/generated/ui-strings')).UI_STRINGS,
+    'model-lineage.json': (await import('../../../src/generated/model-lineage')).MODEL_LINEAGE,
+    'school-logos.json': (await import('../../../src/generated/school-logos')).SCHOOL_LOGO_STAMPS,
   }
 }

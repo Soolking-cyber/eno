@@ -1,0 +1,25 @@
+[
+[null,null],
+["",null],
+[" ",null],
+["short",null],
+["1234567",null],
+["12345678","12345678"],
+["has_underscore1",null],
+["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
+["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",null],
+[" 0123456789abcdef0123456789abcdef\n","0123456789abcdef0123456789abcdef"],
+["﻿abcdefgh ","abcdefgh"],
+[" abcdefgh\t","abcdefgh"],
+["abcdefgh",null],
+["​abcdefgh",null],
+["abcd efgh",null],
+["abcdefgh\nabcdefgh",null],
+["ábcdefgh",null],
+["Key-With-Dashes-1","Key-With-Dashes-1"],
+["--------","--------"],
+["abcdefgh.",null],
+["　 Abc12345 　","Abc12345"],
+["１２３４５６７８",null],
+["abcdefg\u0000",null]
+]

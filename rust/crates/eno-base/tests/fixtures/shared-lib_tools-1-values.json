@@ -1,0 +1,1 @@
+[{"a":5,"b":2,"big":10000000000000000,"ok":true,"no":false},{"a":0,"b":"-0","big":"NaN","ok":false,"no":true},{"a":0.29,"b":2.1,"ok":true},{"a":1500000000.7,"b":1000000000000000,"big":-1000000000000000,"ok":true,"no":false},{"a":-2.5,"b":1.005,"big":"Infinity","ok":false,"no":false},{},{"a":true,"ok":1}]

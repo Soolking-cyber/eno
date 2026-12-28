@@ -1,0 +1,677 @@
+{"f":"title","t":["Quần lót nữ cotton co giãn"],"out":["underwear","underwear"]}
+{"f":"title","t":["Máy đo huyết áp Omron"],"out":["medical","medical"]}
+{"f":"title","t":["Sách Ly Rượu Trần Gian"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["Vang đỏ Chile Central Valley 750ml"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["Set of 4 Zippo Lighter Fluid 125ml Cans"],"out":["flammable","flammable"]}
+{"f":"title","t":["Passion Sweet Wine 2L Box 11"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["FOR RENT: MINI VILLA HOUSE WITH THAI-STYLE ROOF, DISTRICT 7"],"out":[null,"home_for_rent"]}
+{"f":"title","t":["Beer 330ml"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["Beer glass 330ml"],"out":[null,null]}
+{"f":"title","t":["Nhập cảnh gà"],"out":[null,null]}
+{"f":"title","t":["canh gà"],"out":["fresh_food","fresh_food"]}
+{"f":"title","t":["Thermometer"],"out":["medical","medical"]}
+{"f":"title","t":["Aquarium thermometer"],"out":[null,null]}
+{"f":"title","t":["panties"],"out":["underwear","underwear"]}
+{"f":"title","t":["panties organizer"],"out":[null,null]}
+{"f":"title","t":["briefs lined shorts"],"out":[null,null]}
+{"f":"title","t":["omega 3"],"out":["supplement","supplement"]}
+{"f":"title","t":["omega 3 for dogs"],"out":[null,null]}
+{"f":"title","t":["Iphone 12"],"out":[null,null]}
+{"f":"title","t":[""],"out":[null,null]}
+{"f":"title","t":["Whisky 40%"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["case of 24 cans lager"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["vang 375 ml"],"out":["alcohol","alcohol"]}
+{"f":"title","t":["xvang 375 ml"],"out":[null,null]}
+{"f":"title","t":["Vang x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x 750ml"],"out":[null,null]}
+{"f":"title","t":["İ"],"out":[null,null]}
+{"f":"title","t":["٣"],"out":[null,null]}
+{"f":"gpc","cat":"electronics","sub":null,"out":"222"}
+{"f":"ids","attrs":"{\"upc\":\"\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"Other\",\"shoeSize\":42,\"gender\":\"unisex\"}","sub":"kids-shoes","tokens":null,"out":[{"gender":"unisex","ageGroup":"kids"},true]}
+{"f":"title","t":["Quần lót nữ cotton co giãn"],"out":["underwear","underwear"]}
+{"f":"mock","images":[],"out":false}
+{"f":"auth","user":"u","pass":"secret","login":null,"path":"/feeds/x","out":401}
+{"f":"gpc","cat":"electronics","sub":"","out":"222"}
+{"f":"ids","attrs":"{\"gtin\":\"4006381333930\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"size\":\"free-size\"}","sub":"kids-shoes","tokens":null,"out":[{"color":"constructor","size":"One size","ageGroup":"kids"},true]}
+{"f":"title","t":["Máy đo huyết áp Omron"],"out":["medical","medical"]}
+{"f":"mock","images":["https://picsum.photos/1"],"out":true}
+{"f":"auth","user":"u","pass":"secret","login":null,"path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"storage","out":"2414"}
+{"f":"ids","attrs":"{\"gtin\":\"4006381333930\",\"mpn\":5}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"zz\",\"gender\":\"unisex\"}","sub":"womens","tokens":"|size:m|","out":[{"size":"M","gender":"unisex","ageGroup":"adult"},true]}
+{"f":"title","t":["Sách Ly Rượu Trần Gian"],"out":["alcohol","alcohol"]}
+{"f":"mock","images":["https://picsum.photos/1","https://a.example/picsum.photos"],"out":false}
+{"f":"auth","user":"u","pass":"secret","login":null,"path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"electronics","sub":"constructor","out":"222"}
+{"f":"ids","attrs":"{\"ean\":\"1234567\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"shoeSize\":42}","sub":"bags","tokens":"|size:m|shoeSize:eu-41|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["Vang đỏ Chile Central Valley 750ml"],"out":["alcohol","alcohol"]}
+{"f":"mock","images":["bad"],"out":false}
+{"f":"auth","user":"u","pass":"secret","login":null,"path":"/x?key=","out":401}
+{"f":"gpc","cat":"electronics","sub":"phones-tablets","out":"267"}
+{"f":"ids","attrs":"{\"gtin\":\"123456789\",\"barcode\":4006381333931,\"ean\":\" 4006381333931 \"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"Teal\",\"shoeSize\":\"EU-35\",\"gender\":\"\"}","sub":"mens","tokens":"","out":[{"color":"Teal","size":"35","gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["Set of 4 Zippo Lighter Fluid 125ml Cans"],"out":["flammable","flammable"]}
+{"f":"mock","images":["https://via.placehold.co/1","https://x.loremflickr.com/2"],"out":true}
+{"f":"auth","user":"u","pass":"secret","login":null,"path":"/x?key=wrong&key=secret","out":401}
+{"f":"gpc","cat":"electronics","sub":"laptops-pcs","out":"278"}
+{"f":"ids","attrs":"{\"barcode\":\"96385074\",\"upc\":\"０\"}","brand":null,"out":{"gtin":"96385074","identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":"mens","tokens":"","out":[{"gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["Passion Sweet Wine 2L Box 11"],"out":["alcohol","alcohol"]}
+{"f":"mock","images":["/x"],"out":false}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ=","path":"/feeds/x","out":null}
+{"f":"gpc","cat":"electronics","sub":"tv-monitors","out":"404"}
+{"f":"ids","attrs":"{\"gtin\":\"96385074\"}","brand":"","out":{"gtin":"96385074","identifierExists":false}}
+{"f":"apparel","attrs":"{\"gender\":\"men\"}","sub":null,"tokens":"|size:m|shoeSize:eu-41|","out":[{"gender":"male","ageGroup":"adult"},false]}
+{"f":"title","t":["FOR RENT: MINI VILLA HOUSE WITH THAI-STYLE ROOF, DISTRICT 7"],"out":[null,"home_for_rent"]}
+{"f":"mock","images":["https://PICSUM.photos"],"out":true}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ=","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"audio","out":"223"}
+{"f":"ids","attrs":"{\"gtin\":\"4006381333931\",\"barcode\":\"０\",\"mpn\":5}","brand":"apple","out":{"gtin":"4006381333931","mpn":"5","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"neutral\",\"gender\":\"constructor\"}","sub":"mens","tokens":null,"out":[{"color":"Beige","gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["Beer 330ml"],"out":["alcohol","alcohol"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ=","path":"/x?key=wrong","out":null}
+{"f":"gpc","cat":"electronics","sub":"cameras","out":"142"}
+{"f":"ids","attrs":"{\"gtin\":\"96385074\",\"ean\":\"4006381333930\",\"mpn\":\"AB-1\"}","brand":"apple","out":{"gtin":"96385074","mpn":"AB-1","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"neutral\",\"shoeSize\":\"eu-41\"}","sub":"constructor","tokens":null,"out":[{"color":"Beige","size":"41","ageGroup":"adult"},false]}
+{"f":"title","t":["Beer glass 330ml"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ=","path":"/x?key=","out":null}
+{"f":"gpc","cat":"electronics","sub":"pc-components","out":"285"}
+{"f":"ids","attrs":"{\"mpn\":\"  \"}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"zz\"}","sub":"womens","tokens":"|size:m|shoeSize:eu-41|","out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["Nhập cảnh gà"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ=","path":"/x?key=wrong&key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"security-cameras","out":"362"}
+{"f":"ids","attrs":"{}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"l\",\"shoeSize\":\"EU-35\"}","sub":"kids-clothing","tokens":"|size:m|shoeSize:eu-41|","out":[{"ageGroup":"kids"},true]}
+{"f":"title","t":["canh gà"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"u","pass":"secret","login":"basic   dTpzZWNyZXQ=","path":"/feeds/x","out":null}
+{"f":"gpc","cat":"electronics","sub":"gaming","out":"1294"}
+{"f":"ids","attrs":"{\"gtin\":\"123456789\",\"ean\":\"4006381333930\",\"mpn\":\"AB-1\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"RED\",\"size\":\"l\"}","sub":"","tokens":"|shoeSize:eu-41|","out":[{"color":"Red","size":"41","ageGroup":"adult"},false]}
+{"f":"title","t":["Thermometer"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"basic   dTpzZWNyZXQ=","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"phone-cases","out":"2353"}
+{"f":"ids","attrs":"{\"gtin\":\"036000291452\",\"barcode\":4006381333931,\"mpn\":5}","brand":"apple","out":{"gtin":"036000291452","mpn":"5","identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":"","tokens":"|size:m|shoeSize:eu-41|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["Aquarium thermometer"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"basic   dTpzZWNyZXQ=","path":"/x?key=wrong","out":null}
+{"f":"gpc","cat":"electronics","sub":"screen-protectors","out":"5468"}
+{"f":"ids","attrs":"{\"barcode\":4006381333931}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"Teal\",\"size\":\"XL\"}","sub":"kids-shoes","tokens":"|color:red|","out":[{"color":"Teal","size":"XL","ageGroup":"kids"},true]}
+{"f":"title","t":["panties"],"out":["underwear","underwear"]}
+{"f":"auth","user":"u","pass":"secret","login":"basic   dTpzZWNyZXQ=","path":"/x?key=","out":null}
+{"f":"gpc","cat":"electronics","sub":"keyboards-mice","out":"1928"}
+{"f":"ids","attrs":"{\"gtin\":4006381333931,\"barcode\":\"1234567\",\"mpn\":\"\"}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"size\":\"XL\",\"shoeSize\":\"EU-35\",\"gender\":\"constructor\"}","sub":"bags","tokens":"|shoeSize:eu-41|","out":[{"color":"constructor","size":"41","ageGroup":"adult"},false]}
+{"f":"title","t":["panties organizer"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"basic   dTpzZWNyZXQ=","path":"/x?key=wrong&key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"bags-sleeves","out":"279"}
+{"f":"ids","attrs":"{\"barcode\":\"1234567\",\"mpn\":\"\"}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":5,\"shoeSize\":42,\"gender\":\"constructor\"}","sub":"kids-clothing","tokens":null,"out":[{"color":"5","ageGroup":"kids"},true]}
+{"f":"title","t":["briefs lined shorts"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"BASIC\tdTpzZWNyZXQ=","path":"/feeds/x","out":null}
+{"f":"gpc","cat":"electronics","sub":"cables-chargers","out":"505295"}
+{"f":"ids","attrs":"[]","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"l\",\"gender\":\"men\"}","sub":null,"tokens":"|shoeSize:eu-41|","out":[{"size":"41","gender":"male","ageGroup":"adult"},false]}
+{"f":"title","t":["omega 3"],"out":["supplement","supplement"]}
+{"f":"auth","user":"u","pass":"secret","login":"BASIC\tdTpzZWNyZXQ=","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"power-banks","out":"276"}
+{"f":"ids","attrs":"{\"upc\":\"\",\"mpn\":\"  \"}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":5}","sub":"kids-shoes","tokens":"|size:m|shoeSize:eu-41|","out":[{"color":"5","ageGroup":"kids"},true]}
+{"f":"title","t":["omega 3 for dogs"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"BASIC\tdTpzZWNyZXQ=","path":"/x?key=wrong","out":null}
+{"f":"gpc","cat":"electronics","sub":"smartwatch","out":"2082"}
+{"f":"ids","attrs":"{\"upc\":\"4006381333930\",\"mpn\":\"  \"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"size\":\"l\",\"gender\":\"constructor\"}","sub":"bags","tokens":"|shoeSize:eu-41|","out":[{"color":"constructor","size":"41","ageGroup":"adult"},false]}
+{"f":"title","t":["Iphone 12"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"BASIC\tdTpzZWNyZXQ=","path":"/x?key=","out":null}
+{"f":"gpc","cat":"electronics","sub":"storage","out":"2414"}
+{"f":"ids","attrs":"{}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"Teal\",\"size\":\"\",\"shoeSize\":\"EU-35\",\"gender\":\"\"}","sub":"bags","tokens":"|size:|","out":[{"color":"Teal","ageGroup":"adult"},false]}
+{"f":"title","t":[""],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"BASIC\tdTpzZWNyZXQ=","path":"/x?key=wrong&key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"networking","out":"342"}
+{"f":"ids","attrs":"{\"upc\":\"\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"gender\":\"Women\"}","sub":"mens","tokens":null,"out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["Whisky 40%"],"out":["alcohol","alcohol"]}
+{"f":"auth","user":"u","pass":"secret","login":"BasicdTpzZWNyZXQ=","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"electronics","sub":"printers","out":"500106"}
+{"f":"ids","attrs":"{\"gtin\":\"4006 3813 33931\"}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":"shoes","tokens":null,"out":[{"ageGroup":"adult"},true]}
+{"f":"title","t":["case of 24 cans lager"],"out":["alcohol","alcohol"]}
+{"f":"auth","user":"u","pass":"secret","login":"BasicdTpzZWNyZXQ=","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"accessories","out":"2082"}
+{"f":"ids","attrs":"{}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"gender\":\"unisex\"}","sub":"mens","tokens":"|shoeSize:eu-41|","out":[{"size":"41","gender":"unisex","ageGroup":"adult"},true]}
+{"f":"title","t":["vang 375 ml"],"out":["alcohol","alcohol"]}
+{"f":"auth","user":"u","pass":"secret","login":"BasicdTpzZWNyZXQ=","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"electronics","sub":"womens","out":"1604"}
+{"f":"ids","attrs":"{\"ean\":\"4006381333931\",\"upc\":\"\",\"mpn\":\"\"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"zz\",\"gender\":\"Women\"}","sub":"kids-shoes","tokens":"|size:xs-s|","out":[{"gender":"female","ageGroup":"kids"},true]}
+{"f":"title","t":["xvang 375 ml"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"BasicdTpzZWNyZXQ=","path":"/x?key=","out":401}
+{"f":"gpc","cat":"electronics","sub":"mens","out":"1604"}
+{"f":"ids","attrs":"","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"RED\",\"size\":\"l\",\"shoeSize\":\"eu-41\"}","sub":"kids-clothing","tokens":"|color:red|","out":[{"color":"Red","size":"L","ageGroup":"kids"},true]}
+{"f":"title","t":["Vang x x x x x x x x x x x x x x x x x x x x x x x x x x x x x x 750ml"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"BasicdTpzZWNyZXQ=","path":"/x?key=wrong&key=secret","out":401}
+{"f":"gpc","cat":"electronics","sub":"shoes","out":"187"}
+{"f":"ids","attrs":"{\"gtin\":4006381333931,\"upc\":\"\",\"mpn\":\"  \"}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5}","sub":"womens","tokens":"|size:xs-s|","out":[{"color":"5","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["İ"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ= x","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"electronics","sub":"bags","out":"6551"}
+{"f":"ids","attrs":"{\"ean\":\"036000291452\"}","brand":"apple","out":{"gtin":"036000291452","identifierExists":false}}
+{"f":"apparel","attrs":"{\"shoeSize\":42}","sub":"bags","tokens":null,"out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["٣"],"out":[null,null]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ= x","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"watches-jewelry","out":"201"}
+{"f":"ids","attrs":"{\"barcode\":4006381333931}","brand":"apple","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5}","sub":"kids-shoes","tokens":"","out":[{"color":"5","ageGroup":"kids"},true]}
+{"f":"title","t":["may do duong huyet"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ= x","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"electronics","sub":"beauty","out":"469"}
+{"f":"ids","attrs":"{\"ean\":\"123456789\",\"upc\":\"1234567\"}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"l\",\"gender\":\"\"}","sub":"mens","tokens":null,"out":[{"size":"L","gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["que thu duong huyet"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ= x","path":"/x?key=","out":401}
+{"f":"gpc","cat":"electronics","sub":"sportswear","out":"5322"}
+{"f":"ids","attrs":"{\"barcode\":\"00000000\",\"ean\":\"\"}","brand":"apple","out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":"constructor","tokens":"|color:red|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["kim chich mau"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ= x","path":"/x?key=wrong&key=secret","out":401}
+{"f":"gpc","cat":"electronics","sub":"sports-shoes","out":"187"}
+{"f":"ids","attrs":"{\"mpn\":null}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"shoeSize\":42}","sub":"bags","tokens":"|size:xs|size:m|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["bom kim"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZVQ=","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"electronics","sub":"swimming","out":"211"}
+{"f":"ids","attrs":"{\"gtin\":\"\",\"mpn\":\"\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"free-size\",\"shoeSize\":42}","sub":"kids-clothing","tokens":null,"out":[{"size":"One size","ageGroup":"kids"},true]}
+{"f":"title","t":["kim tiem"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZVQ=","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"gym-yoga","out":"990"}
+{"f":"ids","attrs":"{\"ean\":\"036000291452\",\"mpn\":5}","brand":null,"out":{"gtin":"036000291452","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"XL\"}","sub":"mens","tokens":"|size:xs|size:m|","out":[{"gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["may do huyet ap"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZVQ=","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"electronics","sub":"racket-ball","out":"499713"}
+{"f":"ids","attrs":"{\"mpn\":5}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"zz\"}","sub":"kids-shoes","tokens":"|shoeSize:eu-41|","out":[{"size":"41","ageGroup":"kids"},true]}
+{"f":"title","t":["huyet ap"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZVQ=","path":"/x?key=","out":401}
+{"f":"gpc","cat":"electronics","sub":"outdoor-cycling","out":"1025"}
+{"f":"ids","attrs":"{\"gtin\":\"123456789\",\"barcode\":\"00000000\"}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"size\":\"free-size\",\"shoeSize\":\"EU-35\",\"gender\":\"\"}","sub":"bags","tokens":null,"out":[{"color":"constructor","size":"One size","ageGroup":"adult"},false]}
+{"f":"title","t":["nhiet ke"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZVQ=","path":"/x?key=wrong&key=secret","out":401}
+{"f":"gpc","cat":"electronics","sub":"sports-accessories","out":"988"}
+{"f":"ids","attrs":"{\"ean\":\"\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"free-size\",\"gender\":\"constructor\"}","sub":"","tokens":"|size:|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["do than nhiet"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic YWE6YmI=","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"electronics","sub":"sports-nutrition","out":"2890"}
+{"f":"ids","attrs":"{\"gtin\":\"4006381333930\",\"barcode\":\"4006381333931\",\"mpn\":\"AB-1\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{}","sub":"mens","tokens":null,"out":[{"gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["may xong mui"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic YWE6YmI=","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"sofa-seating","out":"460"}
+{"f":"ids","attrs":"{\"ean\":\"96385074\"}","brand":null,"out":{"gtin":"96385074","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"XL\",\"shoeSize\":\"EU-35\",\"gender\":\"constructor\"}","sub":"bags","tokens":null,"out":[{"size":"XL","ageGroup":"adult"},false]}
+{"f":"title","t":["ong nghe y te"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic YWE6YmI=","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"electronics","sub":"tables-desks","out":"6392"}
+{"f":"ids","attrs":"{\"barcode\":\"4006 3813 33931\",\"mpn\":null}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"gender\":\"Women\"}","sub":"constructor","tokens":null,"out":[{"gender":"female","ageGroup":"adult"},false]}
+{"f":"title","t":["spo2"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic YWE6YmI=","path":"/x?key=","out":401}
+{"f":"gpc","cat":"electronics","sub":"beds-mattresses","out":"505764"}
+{"f":"ids","attrs":"{\"gtin\":\" 4006381333931 \",\"barcode\":\"０\"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"free-size\"}","sub":"mens","tokens":"","out":[{"size":"One size","gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["nong do oxy"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic YWE6YmI=","path":"/x?key=wrong&key=secret","out":401}
+{"f":"gpc","cat":"electronics","sub":"storage","out":"2414"}
+{"f":"ids","attrs":"","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"l\",\"shoeSize\":42,\"gender\":\"\"}","sub":"kids-shoes","tokens":"|size:m|","out":[{"size":"M","ageGroup":"kids"},true]}
+{"f":"title","t":["may hut sua"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpwYQ==","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"electronics","sub":"lighting-decor","out":"696"}
+{"f":"ids","attrs":"{\"mpn\":null}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"\",\"gender\":\"\"}","sub":"bags","tokens":null,"out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["giac hoi"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpwYQ==","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"white-goods","out":"604"}
+{"f":"ids","attrs":"{}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"size\":\"\",\"gender\":\"men\"}","sub":"bags","tokens":null,"out":[{"color":"constructor","gender":"male","ageGroup":"adult"},false]}
+{"f":"title","t":["xung dien"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpwYQ==","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"electronics","sub":"kitchenware","out":"638"}
+{"f":"ids","attrs":"{}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"\"}","sub":"shoes","tokens":"|color:red|","out":[{"ageGroup":"adult"},true]}
+{"f":"title","t":["may duong khi"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpwYQ==","path":"/x?key=","out":401}
+{"f":"gpc","cat":"electronics","sub":"plants-garden","out":"985"}
+{"f":"ids","attrs":"{\"ean\":\"4006381333930\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5,\"gender\":\"constructor\"}","sub":null,"tokens":"|size:xs-s|","out":[{"color":"5","ageGroup":"adult"},false]}
+{"f":"title","t":["tri lieu"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpwYQ==","path":"/x?key=wrong&key=secret","out":401}
+{"f":"gpc","cat":"electronics","sub":"household-supplies","out":"630"}
+{"f":"ids","attrs":"{\"gtin\":1e400}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"\",\"gender\":\"unisex\"}","sub":"bags","tokens":"|size:m|","out":[{"size":"M","gender":"unisex","ageGroup":"adult"},false]}
+{"f":"title","t":["y te"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ","path":"/feeds/x","out":null}
+{"f":"gpc","cat":"electronics","sub":"strollers-seats","out":"2764"}
+{"f":"ids","attrs":"{\"ean\":\"1234567\",\"upc\":\"０\",\"mpn\":\"\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"shoeSize\":\"EU-35\",\"gender\":\"men\"}","sub":"kids-clothing","tokens":"|color:red|","out":[{"size":"35","gender":"male","ageGroup":"kids"},true]}
+{"f":"title","t":["glucose meter"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"baby-gear","out":"537"}
+{"f":"ids","attrs":"{\"mpn\":\"  \"}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"zz\",\"gender\":\"\"}","sub":"womens","tokens":"|color:red|","out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["blood pressure monitor"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ","path":"/x?key=wrong","out":null}
+{"f":"gpc","cat":"electronics","sub":"toys","out":"1239"}
+{"f":"ids","attrs":"{}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"gender\":\"unisex\"}","sub":null,"tokens":"|size:m|shoeSize:eu-41|","out":[{"gender":"unisex","ageGroup":"adult"},false]}
+{"f":"title","t":["breast pump"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ","path":"/x?key=","out":null}
+{"f":"gpc","cat":"electronics","sub":"kids-clothing","out":"182"}
+{"f":"ids","attrs":"{\"ean\":\"4006 3813 33931\"}","brand":"apple","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"free-size\",\"gender\":\"unisex\"}","sub":"constructor","tokens":"|size:xs|size:m|","out":[{"gender":"unisex","ageGroup":"adult"},false]}
+{"f":"title","t":["nebulizer"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ","path":"/x?key=wrong&key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"kids-shoes","out":"187"}
+{"f":"ids","attrs":"{\"ean\":\"00000000\",\"mpn\":\"  \"}","brand":null,"out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5,\"size\":\"\"}","sub":"constructor","tokens":null,"out":[{"color":"5","ageGroup":"adult"},false]}
+{"f":"title","t":["nebuliser"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic ","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"electronics","sub":"maternity","out":"1604"}
+{"f":"ids","attrs":"{\"gtin\":\" 4006381333931 \",\"barcode\":\"4006381333931\",\"mpn\":\" x \"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"neutral\",\"size\":\"free-size\",\"gender\":\"Women\"}","sub":"","tokens":"|size:xs|size:m|","out":[{"color":"Beige","gender":"female","ageGroup":"adult"},false]}
+{"f":"title","t":["knee brace"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic ","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"literature","out":"784"}
+{"f":"ids","attrs":"{\"ean\":4006381333931,\"mpn\":5}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"RED\",\"size\":\"XL\"}","sub":"shoes","tokens":"|color:red|","out":[{"color":"Red","size":"XL","ageGroup":"adult"},true]}
+{"f":"title","t":["back brace"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic ","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"electronics","sub":"self-help-business","out":"784"}
+{"f":"ids","attrs":"{}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"shoeSize\":\"eu-41\",\"gender\":\"unisex\"}","sub":"maternity","tokens":null,"out":[{"size":"41","gender":"unisex","ageGroup":"adult"},true]}
+{"f":"title","t":["posture corrector"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic ","path":"/x?key=","out":401}
+{"f":"gpc","cat":"electronics","sub":"childrens-books","out":"784"}
+{"f":"ids","attrs":"{\"barcode\":\"０\",\"mpn\":null}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"Other\",\"size\":\"zz\"}","sub":"shoes","tokens":"|size:m|shoeSize:eu-41|","out":[{"ageGroup":"adult"},true]}
+{"f":"title","t":["wrist splint"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic ","path":"/x?key=wrong&key=secret","out":401}
+{"f":"gpc","cat":"electronics","sub":"textbooks-exam","out":"784"}
+{"f":"ids","attrs":"{\"gtin\":\"\",\"barcode\":\" 4006381333931 \",\"upc\":\"00000000\"}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"\",\"shoeSize\":\"EU-35\"}","sub":"kids-clothing","tokens":null,"out":[{"size":"35","ageGroup":"kids"},true]}
+{"f":"title","t":["dai that lung"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Bearer x","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"electronics","sub":"languages-dictionaries","out":"784"}
+{"f":"ids","attrs":"{\"upc\":\"4006381333930\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"l\",\"shoeSize\":42,\"gender\":\"men\"}","sub":null,"tokens":"|size:m|shoeSize:eu-41|","out":[{"gender":"male","ageGroup":"adult"},false]}
+{"f":"title","t":["dai dieu chinh"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Bearer x","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"comics-manga","out":"784"}
+{"f":"ids","attrs":"{\"upc\":\"1234567\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"Teal\"}","sub":"kids-clothing","tokens":"|color:red|","out":[{"color":"Teal","ageGroup":"kids"},true]}
+{"f":"title","t":["ho tro cot song"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Bearer x","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"electronics","sub":"books-other","out":"784"}
+{"f":"ids","attrs":"{\"barcode\":\"4006381333931\",\"ean\":\"\",\"upc\":\"036000291452\"}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"\",\"shoeSize\":\"EU-35\",\"gender\":\"constructor\"}","sub":"womens","tokens":"|size:m|shoeSize:eu-41|","out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["keo gian cot song"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Bearer x","path":"/x?key=","out":401}
+{"f":"gpc","cat":"electronics","sub":"stationery-office","out":"922"}
+{"f":"ids","attrs":"{\"ean\":4006381333931}","brand":"apple","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"\"}","sub":"shoes","tokens":null,"out":[{"ageGroup":"adult"},true]}
+{"f":"title","t":["dieu chinh cot song"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Bearer x","path":"/x?key=wrong&key=secret","out":401}
+{"f":"gpc","cat":"electronics","sub":"motorbike","out":"919"}
+{"f":"ids","attrs":"{\"barcode\":\"00000000\",\"upc\":\"123456789\"}","brand":null,"out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"RED\",\"size\":\"zz\",\"gender\":\"constructor\"}","sub":"shoes","tokens":"|size:xs|size:m|","out":[{"color":"Red","ageGroup":"adult"},true]}
+{"f":"title","t":["bao ve cot song"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ===","path":"/feeds/x","out":null}
+{"f":"gpc","cat":"electronics","sub":"bicycle","out":"1025"}
+{"f":"ids","attrs":"{\"gtin\":\" 4006381333931 \",\"ean\":\"10012345678902\",\"upc\":\"4006381333930\",\"mpn\":\" x \"}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":"constructor","tokens":"|size:|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["dinh hinh cot song"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ===","path":"/x?key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"car","out":"916"}
+{"f":"ids","attrs":"{\"barcode\":\"00000000\"}","brand":null,"out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"zz\",\"gender\":\"\"}","sub":"kids-clothing","tokens":"|size:xs|size:m|","out":[{"ageGroup":"kids"},true]}
+{"f":"title","t":["thoat vi dia dem"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ===","path":"/x?key=wrong","out":null}
+{"f":"gpc","cat":"electronics","sub":"ebike-scooter","out":"919"}
+{"f":"ids","attrs":"{\"gtin\":\"00000000\",\"mpn\":\"\"}","brand":"","out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"\",\"gender\":\"unisex\"}","sub":"womens","tokens":"|color:red|","out":[{"gender":"unisex","ageGroup":"adult"},true]}
+{"f":"title","t":["dai chong gu"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ===","path":"/x?key=","out":null}
+{"f":"gpc","cat":"electronics","sub":"parts-gear","out":"899"}
+{"f":"ids","attrs":"{\"gtin\":\" 4006381333931 \",\"barcode\":\"123456789\",\"ean\":4006381333931,\"upc\":\"1234567\",\"mpn\":\"AB-1\"}","brand":"apple","out":{"gtin":"4006381333931","mpn":"AB-1","identifierExists":false}}
+{"f":"apparel","attrs":"{\"gender\":\"unisex\"}","sub":"mens","tokens":"|size:m|","out":[{"size":"M","gender":"unisex","ageGroup":"adult"},true]}
+{"f":"title","t":["nep ngon tay"],"out":["medical","medical"]}
+{"f":"auth","user":"u","pass":"secret","login":"Basic dTpzZWNyZXQ===","path":"/x?key=wrong&key=secret","out":null}
+{"f":"gpc","cat":"electronics","sub":"fitness","out":"990"}
+{"f":"ids","attrs":"{\"barcode\":\"00000000\",\"mpn\":\"  \"}","brand":"","out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5,\"size\":\"l\"}","sub":null,"tokens":"|size:xs-s|","out":[{"color":"5","ageGroup":"adult"},false]}
+{"f":"title","t":["nep co tay"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":null,"path":"/feeds/x","out":401}
+{"f":"gpc","cat":"electronics","sub":"instruments","out":"54"}
+{"f":"ids","attrs":"{\"barcode\":\" 4006381333931 \",\"mpn\":\"\"}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"zz\"}","sub":"maternity","tokens":null,"out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["nep cang chan"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":null,"path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"electronics","sub":"board-games","out":"3793"}
+{"f":"ids","attrs":"{\"gtin\":4006381333931,\"barcode\":\"4006 3813 33931\",\"mpn\":\"\"}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"Other\",\"size\":\"\",\"gender\":\"men\"}","sub":"maternity","tokens":"|size:xs|size:m|","out":[{"gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["nep co chan"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":null,"path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"electronics","sub":"camping-outdoor","out":"1013"}
+{"f":"ids","attrs":"{\"mpn\":null}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"XL\",\"shoeSize\":42,\"gender\":\"unisex\"}","sub":"shoes","tokens":"|size:xs-s|","out":[{"gender":"unisex","ageGroup":"adult"},true]}
+{"f":"title","t":["nep dau goi"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":null,"path":"/x?key=","out":401}
+{"f":"gpc","cat":"electronics","sub":"art-crafts","out":"16"}
+{"f":"ids","attrs":"{\"upc\":\"\",\"mpn\":\"  \"}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":5,\"size\":\"zz\"}","sub":"maternity","tokens":"|shoeSize:eu-41|","out":[{"color":"5","size":"41","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["bo goi the thao"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":null,"path":"/x?key=wrong&key=p%C3%A4","out":401}
+{"f":"gpc","cat":"electronics","sub":"dogs","out":"5"}
+{"f":"ids","attrs":"{\"gtin\":\"123456789\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":"womens","tokens":"","out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["dai bo goi"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk","path":"/feeds/x","out":null}
+{"f":"gpc","cat":"electronics","sub":"cats","out":"4"}
+{"f":"ids","attrs":"{\"barcode\":\"10012345678902\",\"ean\":\"1234567\",\"mpn\":\" x \"}","brand":null,"out":{"gtin":"10012345678902","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"zz\"}","sub":"bags","tokens":"|color:red|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["bao ve dau goi"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"electronics","sub":"supplies","out":"2"}
+{"f":"ids","attrs":"{\"gtin\":\"4006381333930\",\"barcode\":\" 4006381333931 \",\"ean\":\"4006381333930\",\"mpn\":5}","brand":"apple","out":{"mpn":"5","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"size\":\"XL\"}","sub":"maternity","tokens":"|size:xs-s|","out":[{"color":"constructor","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["dai dau goi"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk","path":"/x?key=wrong","out":null}
+{"f":"gpc","cat":"electronics","sub":"home-baking","out":"1876"}
+{"f":"ids","attrs":"{\"mpn\":null}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"size\":\"\",\"shoeSize\":\"eu-41\",\"gender\":\"\"}","sub":"shoes","tokens":null,"out":[{"color":"constructor","size":"41","ageGroup":"adult"},true]}
+{"f":"title","t":["bao ve khop"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk","path":"/x?key=","out":null}
+{"f":"gpc","cat":"electronics","sub":"groceries","out":"422"}
+{"f":"ids","attrs":"{\"ean\":\"00000000\",\"upc\":\"4006381333931\"}","brand":"","out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"RED\",\"size\":\"\"}","sub":"maternity","tokens":"","out":[{"color":"Red","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["tro luc khop"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk","path":"/x?key=wrong&key=p%C3%A4","out":null}
+{"f":"gpc","cat":"electronics","sub":"coffee-tea","out":"413"}
+{"f":"ids","attrs":"{\"gtin\":\"10012345678902\",\"barcode\":\"4006381333931\",\"ean\":\"96385074\",\"upc\":\"10012345678902\"}","brand":null,"out":{"gtin":"10012345678902","identifierExists":false}}
+{"f":"apparel","attrs":"{\"gender\":\"\"}","sub":"constructor","tokens":"|size:|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["khop goi"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"basic   w7w6cMOk","path":"/feeds/x","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"storage","out":"166"}
+{"f":"ids","attrs":"{\"gtin\":\" 4006381333931 \",\"barcode\":\"\",\"ean\":\"10012345678902\"}","brand":"apple","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"gender\":\"\"}","sub":"constructor","tokens":"|size:|","out":[{"color":"constructor","ageGroup":"adult"},false]}
+{"f":"title","t":["khop vai"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"basic   w7w6cMOk","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"storage","out":"166"}
+{"f":"ids","attrs":"{\"barcode\":\" 4006381333931 \"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"size\":\"free-size\",\"shoeSize\":\"EU-35\"}","sub":"shoes","tokens":"|size:m|","out":[{"color":"constructor","size":"M","ageGroup":"adult"},true]}
+{"f":"title","t":["khop dau goi"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"basic   w7w6cMOk","path":"/x?key=wrong","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"shoes","out":"187"}
+{"f":"ids","attrs":"{\"barcode\":\"96385074\",\"ean\":\"00000000\"}","brand":"","out":{"gtin":"96385074","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"\",\"shoeSize\":\"EU-35\",\"gender\":\"Women\"}","sub":"shoes","tokens":null,"out":[{"size":"35","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["xuong banh che"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"basic   w7w6cMOk","path":"/x?key=","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"bags","out":"6551"}
+{"f":"ids","attrs":"{\"ean\":4006381333931,\"mpn\":null}","brand":"apple","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"RED\"}","sub":"mens","tokens":null,"out":[{"color":"Red","gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["co dinh khop"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"basic   w7w6cMOk","path":"/x?key=wrong&key=p%C3%A4","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"watches-jewelry","out":"201"}
+{"f":"ids","attrs":"{\"upc\":\"10012345678902\",\"mpn\":5}","brand":null,"out":{"gtin":"10012345678902","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5,\"size\":\"XL\",\"shoeSize\":\"eu-41\"}","sub":"maternity","tokens":"|color:red|","out":[{"color":"5","size":"XL","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["massage"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"BASIC\tw7w6cMOk","path":"/feeds/x","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"sportswear","out":"5322"}
+{"f":"ids","attrs":"{\"gtin\":\"00000000\",\"ean\":\"96385074\"}","brand":null,"out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"RED\",\"size\":\"zz\"}","sub":"maternity","tokens":null,"out":[{"color":"Red","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["accu chek"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"BASIC\tw7w6cMOk","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"storage","out":"166"}
+{"f":"ids","attrs":"{\"barcode\":\"\",\"mpn\":\"\"}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"\",\"size\":\"XL\"}","sub":"maternity","tokens":"|size:|","out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["sinocare"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"BASIC\tw7w6cMOk","path":"/x?key=wrong","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"lighting-decor","out":"696"}
+{"f":"ids","attrs":"{\"gtin\":\"\",\"barcode\":\"10012345678902\",\"mpn\":\"  \"}","brand":null,"out":{"gtin":"10012345678902","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"free-size\",\"shoeSize\":42}","sub":null,"tokens":"|shoeSize:eu-41|","out":[{"size":"41","ageGroup":"adult"},false]}
+{"f":"title","t":["safe accu"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"BASIC\tw7w6cMOk","path":"/x?key=","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"kitchenware","out":"638"}
+{"f":"ids","attrs":"{\"ean\":\"4006381333931\",\"mpn\":\" x \"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"RED\",\"size\":\"free-size\",\"gender\":\"constructor\"}","sub":"maternity","tokens":null,"out":[{"color":"Red","size":"One size","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["medela"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"BASIC\tw7w6cMOk","path":"/x?key=wrong&key=p%C3%A4","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"plants-garden","out":"985"}
+{"f":"ids","attrs":"{\"barcode\":\"\",\"ean\":\"10012345678902\"}","brand":"apple","out":{"gtin":"10012345678902","identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":"maternity","tokens":null,"out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["aolikes"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basicw7w6cMOk","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"fashion-beauty","sub":"household-supplies","out":"630"}
+{"f":"ids","attrs":"{\"mpn\":\"  \"}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"Teal\",\"size\":\"\",\"shoeSize\":42}","sub":null,"tokens":"|size:m|shoeSize:eu-41|","out":[{"color":"Teal","ageGroup":"adult"},false]}
+{"f":"title","t":["actimove"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basicw7w6cMOk","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"fashion-beauty","sub":"toys","out":"1239"}
+{"f":"ids","attrs":"{}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5,\"size\":\"l\",\"gender\":\"constructor\"}","sub":"mens","tokens":"|color:red|","out":[{"color":"5","size":"L","gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["olumba"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basicw7w6cMOk","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"fashion-beauty","sub":"childrens-books","out":"784"}
+{"f":"ids","attrs":"{\"mpn\":null}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"gender\":\"\"}","sub":"womens","tokens":"|size:xs|size:m|","out":[{"color":"constructor","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["diskdr"],"out":["medical","medical"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basicw7w6cMOk","path":"/x?key=","out":401}
+{"f":"gpc","cat":"fashion-beauty","sub":"comics-manga","out":"784"}
+{"f":"ids","attrs":"{\"ean\":\"4006381333930\",\"upc\":\"\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5,\"size\":\"\",\"gender\":\"unisex\"}","sub":null,"tokens":"|size:m|shoeSize:eu-41|","out":[{"color":"5","gender":"unisex","ageGroup":"adult"},false]}
+{"f":"title","t":["nexgard"],"out":["vet_medicine","vet_medicine"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basicw7w6cMOk","path":"/x?key=wrong&key=p%C3%A4","out":401}
+{"f":"gpc","cat":"fashion-beauty","sub":"art-crafts","out":"16"}
+{"f":"ids","attrs":"{\"gtin\":\"1234567\",\"ean\":\"1234567\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"free-size\",\"gender\":\"unisex\"}","sub":"shoes","tokens":"|shoeSize:eu-41|","out":[{"size":"41","gender":"unisex","ageGroup":"adult"},true]}
+{"f":"title","t":["tri giun"],"out":["vet_medicine","vet_medicine"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk x","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"fashion-beauty","sub":"supplies","out":"2"}
+{"f":"ids","attrs":"{}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\"}","sub":"shoes","tokens":"|size:m|","out":[{"color":"constructor","size":"M","ageGroup":"adult"},true]}
+{"f":"title","t":["ve ran"],"out":["vet_medicine","vet_medicine"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk x","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"vehicles","sub":"storage","out":"888"}
+{"f":"ids","attrs":"{\"gtin\":4006381333931,\"mpn\":\"  \"}","brand":"apple","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"gender\":\"\"}","sub":"constructor","tokens":"|color:red|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["bo chet"],"out":["vet_medicine","vet_medicine"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk x","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"vehicles","sub":"laptops-pcs","out":"278"}
+{"f":"ids","attrs":"{\"gtin\":\"4006381333930\",\"mpn\":\"  \"}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"gender\":\"unisex\"}","sub":"kids-clothing","tokens":"|shoeSize:eu-41|","out":[{"size":"41","gender":"unisex","ageGroup":"kids"},true]}
+{"f":"title","t":["thit heo"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk x","path":"/x?key=","out":401}
+{"f":"gpc","cat":"vehicles","sub":"security-cameras","out":"362"}
+{"f":"ids","attrs":"{\"gtin\":\" 4006381333931 \",\"barcode\":\"０\",\"upc\":\"4006381333931\",\"mpn\":\"\"}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5,\"shoeSize\":42,\"gender\":\"Women\"}","sub":"kids-clothing","tokens":"|size:m|shoeSize:eu-41|","out":[{"color":"5","gender":"female","ageGroup":"kids"},true]}
+{"f":"title","t":["thit bo"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk x","path":"/x?key=wrong&key=p%C3%A4","out":401}
+{"f":"gpc","cat":"vehicles","sub":"storage","out":"888"}
+{"f":"ids","attrs":"{\"barcode\":\"96385074\",\"ean\":\"10012345678902\",\"mpn\":5}","brand":null,"out":{"gtin":"96385074","identifierExists":false}}
+{"f":"apparel","attrs":"{\"gender\":\"\"}","sub":"mens","tokens":null,"out":[{"gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["thit ga"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic dTpzZWNyZVQ=","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"vehicles","sub":"networking","out":"342"}
+{"f":"ids","attrs":"{\"upc\":\"4006 3813 33931\",\"mpn\":\"\"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"shoeSize\":42}","sub":"kids-clothing","tokens":"|size:m|","out":[{"size":"M","ageGroup":"kids"},true]}
+{"f":"title","t":["thit vit"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic dTpzZWNyZVQ=","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"vehicles","sub":"womens","out":"1604"}
+{"f":"ids","attrs":"{\"ean\":\"4006 3813 33931\"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"XL\",\"gender\":\"constructor\"}","sub":"constructor","tokens":null,"out":[{"size":"XL","ageGroup":"adult"},false]}
+{"f":"title","t":["ba chi heo"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic dTpzZWNyZVQ=","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"vehicles","sub":"beauty","out":"469"}
+{"f":"ids","attrs":"{\"gtin\":\"00000000\",\"upc\":\"96385074\"}","brand":"","out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5,\"size\":\"\"}","sub":null,"tokens":"|size:xs|size:m|","out":[{"color":"5","ageGroup":"adult"},false]}
+{"f":"title","t":["ba roi"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic dTpzZWNyZVQ=","path":"/x?key=","out":401}
+{"f":"gpc","cat":"vehicles","sub":"sports-nutrition","out":"2890"}
+{"f":"ids","attrs":"{\"gtin\":\"０\",\"barcode\":4006381333931,\"upc\":\"4006381333931\"}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"\",\"gender\":\"men\"}","sub":"bags","tokens":null,"out":[{"gender":"male","ageGroup":"adult"},false]}
+{"f":"title","t":["chan gio sau"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic dTpzZWNyZVQ=","path":"/x?key=wrong&key=p%C3%A4","out":401}
+{"f":"gpc","cat":"vehicles","sub":"storage","out":"888"}
+{"f":"ids","attrs":"{\"barcode\":\"\",\"upc\":\"96385074\",\"mpn\":null}","brand":null,"out":{"gtin":"96385074","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\",\"shoeSize\":\"eu-41\",\"gender\":\"constructor\"}","sub":null,"tokens":"|size:m|shoeSize:eu-41|","out":[{"color":"constructor","ageGroup":"adult"},false]}
+{"f":"title","t":["chan gio rut xuong"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic YWE6YmI=","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"vehicles","sub":"white-goods","out":"604"}
+{"f":"ids","attrs":"{\"ean\":\"00000000\",\"mpn\":\" x \"}","brand":"","out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"zz\",\"shoeSize\":\"eu-41\",\"gender\":\"\"}","sub":"womens","tokens":null,"out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["tim heo"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic YWE6YmI=","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"vehicles","sub":"strollers-seats","out":"2764"}
+{"f":"ids","attrs":"\"x\"","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"RED\"}","sub":"maternity","tokens":"|size:xs-s|","out":[{"color":"Red","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["nac dam"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic YWE6YmI=","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"vehicles","sub":"kids-clothing","out":"182"}
+{"f":"ids","attrs":"{\"gtin\":1e400}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{}","sub":"shoes","tokens":"|color:red|","out":[{"ageGroup":"adult"},true]}
+{"f":"title","t":["nac than"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic YWE6YmI=","path":"/x?key=","out":401}
+{"f":"gpc","cat":"vehicles","sub":"kids-shoes","out":"187"}
+{"f":"ids","attrs":"{\"barcode\":4006381333931,\"mpn\":5}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":"shoes","tokens":null,"out":[{"ageGroup":"adult"},true]}
+{"f":"title","t":["suon sun"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic YWE6YmI=","path":"/x?key=wrong&key=p%C3%A4","out":401}
+{"f":"gpc","cat":"vehicles","sub":"self-help-business","out":"784"}
+{"f":"ids","attrs":"{\"barcode\":\"123456789\",\"mpn\":\"\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":5,\"shoeSize\":\"eu-41\"}","sub":"shoes","tokens":null,"out":[{"color":"5","size":"41","ageGroup":"adult"},true]}
+{"f":"title","t":["xuong ong"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic dTpwYQ==","path":"/feeds/x","out":500}
+{"f":"gpc","cat":"vehicles","sub":"instruments","out":"54"}
+{"f":"ids","attrs":"{\"mpn\":5}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"RED\",\"gender\":\"\"}","sub":"mens","tokens":"|size:xs-s|","out":[{"color":"Red","gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["xuong uc"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic dTpwYQ==","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"vehicles","sub":"dogs","out":"5"}
+{"f":"ids","attrs":"{\"gtin\":\"10012345678902\"}","brand":null,"out":{"gtin":"10012345678902","identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":"maternity","tokens":null,"out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["dui ga"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic dTpwYQ==","path":"/x?key=wrong","out":500}
+{"f":"gpc","cat":"furniture-appliances","sub":"storage","out":"6356"}
+{"f":"ids","attrs":"{\"gtin\":\" 4006381333931 \",\"barcode\":\"96385074\",\"mpn\":\"  \"}","brand":null,"out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"l\"}","sub":"maternity","tokens":"|size:xs-s|","out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["uc ga"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic dTpwYQ==","path":"/x?key=","out":500}
+{"f":"gpc","cat":"furniture-appliances","sub":"laptops-pcs","out":"278"}
+{"f":"ids","attrs":"{\"barcode\":\" 4006381333931 \",\"ean\":\" 4006381333931 \"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5,\"gender\":\"constructor\"}","sub":"kids-shoes","tokens":"|size:m|","out":[{"color":"5","size":"M","ageGroup":"kids"},true]}
+{"f":"title","t":["dui toi ga"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic dTpwYQ==","path":"/x?key=wrong&key=p%C3%A4","out":500}
+{"f":"gpc","cat":"furniture-appliances","sub":"screen-protectors","out":"5468"}
+{"f":"ids","attrs":"{}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"RED\",\"size\":\"\",\"shoeSize\":42}","sub":"bags","tokens":"|size:xs|size:m|","out":[{"color":"Red","ageGroup":"adult"},false]}
+{"f":"title","t":["ga ta"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk","path":"/feeds/x","out":null}
+{"f":"gpc","cat":"furniture-appliances","sub":"storage","out":"6356"}
+{"f":"ids","attrs":"{\"gtin\":\"4006 3813 33931\",\"barcode\":\"\",\"mpn\":\"\"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"Other\",\"size\":\"free-size\",\"shoeSize\":42}","sub":"shoes","tokens":"","out":[{"size":"One size","ageGroup":"adult"},true]}
+{"f":"title","t":["bap bo uc"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"furniture-appliances","sub":"swimming","out":"211"}
+{"f":"ids","attrs":"{\"ean\":\"4006381333930\"}","brand":null,"out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"\",\"size\":\"l\",\"gender\":\"constructor\"}","sub":"shoes","tokens":"|color:red|","out":[{"size":"L","ageGroup":"adult"},true]}
+{"f":"title","t":["dui go bo"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk","path":"/x?key=wrong","out":null}
+{"f":"gpc","cat":"furniture-appliances","sub":"gym-yoga","out":"990"}
+{"f":"ids","attrs":"{\"upc\":\" 4006381333931 \",\"mpn\":\"  \"}","brand":"apple","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":null,"tokens":"|size:xs|size:m|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["ca ba sa"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk","path":"/x?key=","out":null}
+{"f":"gpc","cat":"furniture-appliances","sub":"storage","out":"6356"}
+{"f":"ids","attrs":"[]","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":null,"tokens":null,"out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["ca du 1 nang"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk","path":"/x?key=wrong&key=p%C3%A4","out":null}
+{"f":"gpc","cat":"furniture-appliances","sub":"white-goods","out":"604"}
+{"f":"ids","attrs":"{\"gtin\":\" 4006381333931 \",\"ean\":\"4006381333930\"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"XL\",\"gender\":\"\"}","sub":"bags","tokens":null,"out":[{"size":"XL","ageGroup":"adult"},false]}
+{"f":"title","t":["tom hum"],"out":["fresh_food","fresh_food"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic ","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"furniture-appliances","sub":"kitchenware","out":"638"}
+{"f":"ids","attrs":"{\"mpn\":\"  \"}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"Other\",\"size\":\"XL\"}","sub":"kids-shoes","tokens":null,"out":[{"size":"XL","ageGroup":"kids"},true]}
+{"f":"title","t":["quan lot"],"out":["underwear","underwear"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic ","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"furniture-appliances","sub":"textbooks-exam","out":"784"}
+{"f":"ids","attrs":"{}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"size\":\"\",\"gender\":\"\"}","sub":null,"tokens":"","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["ao nguc"],"out":["underwear","underwear"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic ","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"furniture-appliances","sub":"books-other","out":"784"}
+{"f":"ids","attrs":"{\"ean\":\"10012345678902\",\"upc\":\"10012345678902\"}","brand":"apple","out":{"gtin":"10012345678902","identifierExists":false}}
+{"f":"apparel","attrs":"{\"gender\":\"constructor\"}","sub":"bags","tokens":"|size:xs|size:m|","out":[{"ageGroup":"adult"},false]}
+{"f":"title","t":["noi y"],"out":["underwear","underwear"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic ","path":"/x?key=","out":401}
+{"f":"gpc","cat":"furniture-appliances","sub":"instruments","out":"54"}
+{"f":"ids","attrs":"{\"barcode\":\"036000291452\",\"upc\":\"1234567\",\"mpn\":null}","brand":"","out":{"gtin":"036000291452","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"Teal\",\"gender\":\"men\"}","sub":"shoes","tokens":"|size:m|shoeSize:eu-41|","out":[{"color":"Teal","gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["lingerie"],"out":["underwear","underwear"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic ","path":"/x?key=wrong&key=p%C3%A4","out":401}
+{"f":"gpc","cat":"baby-kids","sub":"storage","out":"537"}
+{"f":"ids","attrs":"{\"gtin\":1e400}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"Other\"}","sub":"womens","tokens":"|size:|","out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["sip nam"],"out":["underwear","underwear"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Bearer x","path":"/feeds/x","out":401}
+{"f":"gpc","cat":"baby-kids","sub":"cameras","out":"142"}
+{"f":"ids","attrs":"{\"gtin\":\"\",\"barcode\":\"1234567\",\"mpn\":\" x \"}","brand":"apple","out":{"mpn":"x","identifierExists":false}}
+{"f":"apparel","attrs":"{\"gender\":\"unisex\"}","sub":"womens","tokens":"|size:m|","out":[{"size":"M","gender":"unisex","ageGroup":"adult"},true]}
+{"f":"title","t":["quan boxer"],"out":["underwear","underwear"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Bearer x","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"baby-kids","sub":"keyboards-mice","out":"1928"}
+{"f":"ids","attrs":"{}","brand":"","out":{"identifierExists":true}}
+{"f":"apparel","attrs":"{\"color\":\"\",\"size\":\"free-size\",\"shoeSize\":\"EU-35\",\"gender\":\"unisex\"}","sub":"mens","tokens":"|size:|","out":[{"gender":"unisex","ageGroup":"adult"},true]}
+{"f":"title","t":["bra"],"out":["underwear","underwear"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Bearer x","path":"/x?key=wrong","out":401}
+{"f":"gpc","cat":"baby-kids","sub":"storage","out":"537"}
+{"f":"ids","attrs":"{\"barcode\":\"4006 3813 33931\"}","brand":"apple","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"free-size\",\"gender\":\"Women\"}","sub":"womens","tokens":"","out":[{"size":"One size","gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["lighter fluid"],"out":["flammable","flammable"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Bearer x","path":"/x?key=","out":401}
+{"f":"gpc","cat":"baby-kids","sub":"mens","out":"1604"}
+{"f":"ids","attrs":"{\"gtin\":\"00000000\"}","brand":"apple","out":{"gtin":"00000000","identifierExists":false}}
+{"f":"apparel","attrs":"{\"size\":\"l\"}","sub":"shoes","tokens":"|size:m|shoeSize:eu-41|","out":[{"ageGroup":"adult"},true]}
+{"f":"title","t":["lighter fluids"],"out":["flammable","flammable"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Bearer x","path":"/x?key=wrong&key=p%C3%A4","out":401}
+{"f":"gpc","cat":"baby-kids","sub":"watches-jewelry","out":"201"}
+{"f":"ids","attrs":"{\"gtin\":\"1234567\",\"barcode\":\"123456789\",\"upc\":\"4006 3813 33931\"}","brand":"apple","out":{"identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"constructor\"}","sub":"mens","tokens":null,"out":[{"color":"constructor","gender":"male","ageGroup":"adult"},true]}
+{"f":"title","t":["butane"],"out":["flammable","flammable"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk==","path":"/feeds/x","out":null}
+{"f":"gpc","cat":"baby-kids","sub":"sports-shoes","out":"187"}
+{"f":"ids","attrs":"{\"gtin\":\"10012345678902\",\"ean\":\"00000000\",\"mpn\":\"AB-1\"}","brand":null,"out":{"gtin":"10012345678902","identifierExists":false}}
+{"f":"apparel","attrs":"{}","sub":"maternity","tokens":"|color:red|","out":[{"gender":"female","ageGroup":"adult"},true]}
+{"f":"title","t":["lighter gas"],"out":["flammable","flammable"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk==","path":"/x?key=p%C3%A4","out":null}
+{"f":"gpc","cat":"baby-kids","sub":"gym-yoga","out":"990"}
+{"f":"ids","attrs":"{\"barcode\":\"96385074\",\"mpn\":\"  \"}","brand":"","out":{"gtin":"96385074","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":5}","sub":"kids-shoes","tokens":"|size:xs-s|","out":[{"color":"5","ageGroup":"kids"},true]}
+{"f":"title","t":["naphtha"],"out":["flammable","flammable"]}
+{"f":"auth","user":"ü","pass":"pä","login":"Basic w7w6cMOk==","path":"/x?key=wrong","out":null}
+{"f":"gpc","cat":"baby-kids","sub":"racket-ball","out":"499713"}
+{"f":"ids","attrs":"{\"gtin\":\"4006 3813 33931\",\"upc\":\"4006381333931\"}","brand":"","out":{"gtin":"4006381333931","identifierExists":false}}
+{"f":"apparel","attrs":"{\"color\":\"Teal\",\"shoeSize\":42}","sub":"","tokens":null,"out":[{"color":"Teal","ageGroup":"adult"},false]}

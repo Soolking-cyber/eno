@@ -1,0 +1,25 @@
+{"in":null,"goods":false,"scope":null}
+{"in":"","goods":false,"scope":false}
+{"in":"all","goods":false,"scope":true}
+{"in":"All","goods":true,"scope":true}
+{"in":" ","goods":true,"scope":true}
+{"in":"rentals","goods":false,"scope":false}
+{"in":"jobs","goods":false,"scope":false}
+{"in":"teachers","goods":false,"scope":false}
+{"in":"services","goods":false,"scope":false}
+{"in":"Services","goods":true,"scope":true}
+{"in":"rental","goods":true,"scope":true}
+{"in":"property","goods":true,"scope":true}
+{"in":"electronics","goods":true,"scope":true}
+{"in":"fashion","goods":true,"scope":true}
+{"in":"vehicles","goods":true,"scope":true}
+{"in":"furniture-appliances","goods":true,"scope":true}
+{"in":"kids","goods":true,"scope":true}
+{"in":"baby","goods":true,"scope":true}
+{"in":"books","goods":true,"scope":true}
+{"in":"pets","goods":true,"scope":true}
+{"in":"free","goods":true,"scope":true}
+{"in":"unknown-x","goods":true,"scope":true}
+{"in":"constructor","goods":true,"scope":true}
+{"in":"all ","goods":true,"scope":true}
+{"in":"jobs ","goods":true,"scope":true}

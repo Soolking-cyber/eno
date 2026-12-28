@@ -1,0 +1,361 @@
+{"f":"constants","in":null,"out":{"hubs":["ho-chi-minh-city","ha-noi","da-nang","hai-phong","can-tho","hue","khanh-hoa","lam-dong","dong-nai","binh-duong","vung-tau","phu-quoc"],"hubProvince":["79","01","48","31","92","46","56","68","75","79","79","91"],"provincePlaces":[["p-04","04","Cao Bằng","Cao Bang"],["p-08","08","Tuyên Quang","Tuyen Quang"],["p-11","11","Điện Biên","Dien Bien"],["p-12","12","Lai Châu","Lai Chau"],["p-14","14","Sơn La","Son La"],["p-15","15","Lào Cai","Lao Cai"],["p-19","19","Thái Nguyên","Thai Nguyen"],["p-20","20","Lạng Sơn","Lang Son"],["p-22","22","Quảng Ninh","Quang Ninh"],["p-24","24","Bắc Ninh","Bac Ninh"],["p-25","25","Phú Thọ","Phu Tho"],["p-33","33","Hưng Yên","Hung Yen"],["p-37","37","Ninh Bình","Ninh Binh"],["p-38","38","Thanh Hoá","Thanh Hoa"],["p-40","40","Nghệ An","Nghe An"],["p-42","42","Hà Tĩnh","Ha Tinh"],["p-44","44","Quảng Trị","Quang Tri"],["p-51","51","Quảng Ngãi","Quang Ngai"],["p-52","52","Gia Lai","Gia Lai"],["p-56","56","Khánh Hoà","Khanh Hoa"],["p-66","66","Đắk Lắk","Dak Lak"],["p-68","68","Lâm Đồng","Lam Dong"],["p-80","80","Tây Ninh","Tay Ninh"],["p-82","82","Đồng Tháp","Dong Thap"],["p-86","86","Vĩnh Long","Vinh Long"],["p-91","91","An Giang","An Giang"],["p-96","96","Cà Mau","Ca Mau"]],"hcmc":["thu-duc","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","binh-tan","binh-thanh","go-vap","phu-nhuan","tan-binh","tan-phu","binh-chanh","can-gio","cu-chi","hoc-mon","nha-be"],"hanoi":["hn-ba-dinh","hn-hoan-kiem","hn-tay-ho","hn-long-bien","hn-cau-giay","hn-dong-da","hn-hai-ba-trung","hn-hoang-mai","hn-thanh-xuan","hn-nam-tu-liem","hn-bac-tu-liem","hn-ha-dong"],"districtCities":["ho-chi-minh-city","ha-noi"],"placeKeys":["online","ho-chi-minh-city","thu-duc","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","binh-tan","binh-thanh","go-vap","phu-nhuan","tan-binh","tan-phu","binh-chanh","can-gio","cu-chi","hoc-mon","nha-be","ha-noi","hn-ba-dinh","hn-hoan-kiem","hn-tay-ho","hn-long-bien","hn-cau-giay","hn-dong-da","hn-hai-ba-trung","hn-hoang-mai","hn-thanh-xuan","hn-nam-tu-liem","hn-bac-tu-liem","hn-ha-dong","da-nang","hai-phong","can-tho","hue","khanh-hoa","lam-dong","dong-nai","binh-duong","vung-tau","phu-quoc","p-04","p-08","p-11","p-12","p-14","p-15","p-19","p-20","p-22","p-24","p-25","p-33","p-37","p-38","p-40","p-42","p-44","p-51","p-52","p-56","p-66","p-68","p-80","p-82","p-86","p-91","p-96","anywhere"],"cityProvince":[["ho-chi-minh-city","Hồ Chí Minh"],["ha-noi","Hà Nội"],["da-nang","Đà Nẵng"],["hai-phong","Hải Phòng"],["can-tho","Cần Thơ"],["hue","Huế"],["khanh-hoa","Khánh Hoà"],["lam-dong","Lâm Đồng"],["dong-nai","Đồng Nai"],["binh-duong","Hồ Chí Minh"],["vung-tau","Hồ Chí Minh"],["phu-quoc","An Giang"]],"towns":[["Hội An","Hoi An","da-nang"],["Quy Nhơn","Quy Nhon","p-52"],["Vinh","Vinh","p-40"],["Hạ Long","Ha Long","p-22"],["Phan Thiết","Phan Thiet","p-68"],["Biên Hòa","Bien Hoa","dong-nai"],["Thủ Dầu Một","Thu Dau Mot","binh-duong"]],"max":60}}
+{"f":"key","in":"online","out":[false,false,false,false,true,false,null,null,null,[],null,[]]}
+{"f":"filter","in":"online","out":{"cover":["online"],"out":["online"]}}
+{"f":"label","in":"online","out":["Online","Trực tuyến","Online","Online","Online","Online","","","","","",""]}
+{"f":"key","in":"d1","out":[false,true,false,true,true,false,"ho-chi-minh-city",null,null,[],"79",[]]}
+{"f":"filter","in":"d1","out":{"cover":["d1","ho-chi-minh-city"],"out":["d1","ho-chi-minh-city","anywhere"]}}
+{"f":"label","in":"d1","out":["District 1","Quận 1","District 1","District 1","District 1","District 1","","","","","",""]}
+{"f":"key","in":"d4","out":[false,true,false,true,true,false,"ho-chi-minh-city",null,null,[],"79",[]]}
+{"f":"filter","in":"d4","out":{"cover":["d4","ho-chi-minh-city"],"out":["d4","ho-chi-minh-city","anywhere"]}}
+{"f":"label","in":"d4","out":["District 4","Quận 4","District 4","District 4","District 4","District 4","","","","","",""]}
+{"f":"key","in":"d7","out":[false,true,false,true,true,false,"ho-chi-minh-city",null,null,[],"79",[]]}
+{"f":"filter","in":"d7","out":{"cover":["d7","ho-chi-minh-city"],"out":["d7","ho-chi-minh-city","anywhere"]}}
+{"f":"label","in":"d7","out":["District 7 (Phu My Hung)","Quận 7 (Phú Mỹ Hưng)","District 7 (Phu My Hung)","District 7 (Phu My Hung)","District 7 (Phu My Hung)","District 7 (Phu My Hung)","","","","","",""]}
+{"f":"key","in":"d10","out":[false,true,false,true,true,false,"ho-chi-minh-city",null,null,[],"79",[]]}
+{"f":"filter","in":"d10","out":{"cover":["d10","ho-chi-minh-city"],"out":["d10","ho-chi-minh-city","anywhere"]}}
+{"f":"label","in":"d10","out":["District 10","Quận 10","District 10","District 10","District 10","District 10","","","","","",""]}
+{"f":"key","in":"binh-tan","out":[false,true,false,true,true,false,"ho-chi-minh-city",null,null,[],"79",[]]}
+{"f":"filter","in":"binh-tan","out":{"cover":["binh-tan","ho-chi-minh-city"],"out":["binh-tan","ho-chi-minh-city","anywhere"]}}
+{"f":"label","in":"binh-tan","out":["Binh Tan District","Bình Tân","Binh Tan District","Binh Tan District","Binh Tan District","Binh Tan District","","","","","",""]}
+{"f":"key","in":"phu-nhuan","out":[false,true,false,true,true,false,"ho-chi-minh-city",null,null,[],"79",[]]}
+{"f":"filter","in":"phu-nhuan","out":{"cover":["phu-nhuan","ho-chi-minh-city"],"out":["phu-nhuan","ho-chi-minh-city","anywhere"]}}
+{"f":"label","in":"phu-nhuan","out":["Phu Nhuan District","Phú Nhuận","Phu Nhuan District","Phu Nhuan District","Phu Nhuan District","Phu Nhuan District","","","","","",""]}
+{"f":"key","in":"binh-chanh","out":[false,true,false,true,true,false,"ho-chi-minh-city",null,null,[],"79",[]]}
+{"f":"filter","in":"binh-chanh","out":{"cover":["binh-chanh","ho-chi-minh-city"],"out":["binh-chanh","ho-chi-minh-city","anywhere"]}}
+{"f":"label","in":"binh-chanh","out":["Binh Chanh District","Bình Chánh","Binh Chanh District","Binh Chanh District","Binh Chanh District","Binh Chanh District","","","","","",""]}
+{"f":"key","in":"hoc-mon","out":[false,true,false,true,true,false,"ho-chi-minh-city",null,null,[],"79",[]]}
+{"f":"filter","in":"hoc-mon","out":{"cover":["hoc-mon","ho-chi-minh-city"],"out":["hoc-mon","ho-chi-minh-city","anywhere"]}}
+{"f":"label","in":"hoc-mon","out":["Hoc Mon District","Hóc Môn","Hoc Mon District","Hoc Mon District","Hoc Mon District","Hoc Mon District","","","","","",""]}
+{"f":"key","in":"hn-ba-dinh","out":[false,false,true,true,true,false,"ha-noi",null,null,[],"01",[]]}
+{"f":"filter","in":"hn-ba-dinh","out":{"cover":["hn-ba-dinh","ha-noi"],"out":["hn-ba-dinh","ha-noi","anywhere"]}}
+{"f":"label","in":"hn-ba-dinh","out":["Ba Dinh","Ba Đình","Ba Dinh","Ba Dinh","Ba Dinh","Ba Dinh","","","","","",""]}
+{"f":"key","in":"hn-long-bien","out":[false,false,true,true,true,false,"ha-noi",null,null,[],"01",[]]}
+{"f":"filter","in":"hn-long-bien","out":{"cover":["hn-long-bien","ha-noi"],"out":["hn-long-bien","ha-noi","anywhere"]}}
+{"f":"label","in":"hn-long-bien","out":["Long Bien","Long Biên","Long Bien","Long Bien","Long Bien","Long Bien","","","","","",""]}
+{"f":"key","in":"hn-hai-ba-trung","out":[false,false,true,true,true,false,"ha-noi",null,null,[],"01",[]]}
+{"f":"filter","in":"hn-hai-ba-trung","out":{"cover":["hn-hai-ba-trung","ha-noi"],"out":["hn-hai-ba-trung","ha-noi","anywhere"]}}
+{"f":"label","in":"hn-hai-ba-trung","out":["Hai Ba Trung","Hai Bà Trưng","Hai Ba Trung","Hai Ba Trung","Hai Ba Trung","Hai Ba Trung","","","","","",""]}
+{"f":"key","in":"hn-nam-tu-liem","out":[false,false,true,true,true,false,"ha-noi",null,null,[],"01",[]]}
+{"f":"filter","in":"hn-nam-tu-liem","out":{"cover":["hn-nam-tu-liem","ha-noi"],"out":["hn-nam-tu-liem","ha-noi","anywhere"]}}
+{"f":"label","in":"hn-nam-tu-liem","out":["Nam Tu Liem","Nam Từ Liêm","Nam Tu Liem","Nam Tu Liem","Nam Tu Liem","Nam Tu Liem","","","","","",""]}
+{"f":"key","in":"da-nang","out":[true,false,false,false,true,false,null,null,null,[],"48",[]]}
+{"f":"filter","in":"da-nang","out":{"cover":["da-nang"],"out":["da-nang","anywhere"]}}
+{"f":"label","in":"da-nang","out":["Da Nang","Đà Nẵng","Da Nang","Da Nang","Da Nang","Da Nang","","","","","",""]}
+{"f":"key","in":"hue","out":[true,false,false,false,true,false,null,null,null,[],"46",[]]}
+{"f":"filter","in":"hue","out":{"cover":["hue"],"out":["hue","anywhere"]}}
+{"f":"label","in":"hue","out":["Hue","Huế","Hue","Hue","Hue","Hue","","","","","",""]}
+{"f":"key","in":"dong-nai","out":[true,false,false,false,true,false,null,null,null,[],"75",[]]}
+{"f":"filter","in":"dong-nai","out":{"cover":["dong-nai"],"out":["dong-nai","anywhere"]}}
+{"f":"label","in":"dong-nai","out":["Dong Nai / Bien Hoa","Đồng Nai / Biên Hòa","Dong Nai / Bien Hoa","Dong Nai / Bien Hoa","Dong Nai / Bien Hoa","Dong Nai / Bien Hoa","","","","","",""]}
+{"f":"key","in":"phu-quoc","out":[true,false,false,false,true,false,null,null,null,[],"91",[]]}
+{"f":"filter","in":"phu-quoc","out":{"cover":["phu-quoc"],"out":["phu-quoc","p-91","anywhere"]}}
+{"f":"label","in":"phu-quoc","out":["Phu Quoc","Phú Quốc","Phu Quoc","Phu Quoc","Phu Quoc","Phu Quoc","","","","","",""]}
+{"f":"key","in":"p-11","out":[false,false,false,false,true,false,null,"11",null,[],"11",[]]}
+{"f":"filter","in":"p-11","out":{"cover":["p-11"],"out":["p-11","anywhere"]}}
+{"f":"label","in":"p-11","out":["Dien Bien","Điện Biên","Dien Bien","Dien Bien","Dien Bien","Dien Bien","","","","","",""]}
+{"f":"key","in":"p-15","out":[false,false,false,false,true,false,null,"15",null,[],"15",[]]}
+{"f":"filter","in":"p-15","out":{"cover":["p-15"],"out":["p-15","anywhere"]}}
+{"f":"label","in":"p-15","out":["Lao Cai","Lào Cai","Lao Cai","Lao Cai","Lao Cai","Lao Cai","","","","","",""]}
+{"f":"key","in":"p-22","out":[false,false,false,false,true,false,null,"22",null,[],"22",[]]}
+{"f":"filter","in":"p-22","out":{"cover":["p-22"],"out":["p-22","anywhere"]}}
+{"f":"label","in":"p-22","out":["Quang Ninh","Quảng Ninh","Quang Ninh","Quang Ninh","Quang Ninh","Quang Ninh","","","","","",""]}
+{"f":"key","in":"p-33","out":[false,false,false,false,true,false,null,"33",null,[],"33",[]]}
+{"f":"filter","in":"p-33","out":{"cover":["p-33"],"out":["p-33","anywhere"]}}
+{"f":"label","in":"p-33","out":["Hung Yen","Hưng Yên","Hung Yen","Hung Yen","Hung Yen","Hung Yen","","","","","",""]}
+{"f":"key","in":"p-40","out":[false,false,false,false,true,false,null,"40",null,[],"40",[]]}
+{"f":"filter","in":"p-40","out":{"cover":["p-40"],"out":["p-40","anywhere"]}}
+{"f":"label","in":"p-40","out":["Nghe An","Nghệ An","Nghe An","Nghe An","Nghe An","Nghe An","","","","","",""]}
+{"f":"key","in":"p-51","out":[false,false,false,false,true,false,null,"51",null,[],"51",[]]}
+{"f":"filter","in":"p-51","out":{"cover":["p-51"],"out":["p-51","anywhere"]}}
+{"f":"label","in":"p-51","out":["Quang Ngai","Quảng Ngãi","Quang Ngai","Quang Ngai","Quang Ngai","Quang Ngai","","","","","",""]}
+{"f":"key","in":"p-66","out":[false,false,false,false,true,false,null,"66",null,[],"66",[]]}
+{"f":"filter","in":"p-66","out":{"cover":["p-66"],"out":["p-66","anywhere"]}}
+{"f":"label","in":"p-66","out":["Dak Lak","Đắk Lắk","Dak Lak","Dak Lak","Dak Lak","Dak Lak","","","","","",""]}
+{"f":"key","in":"p-82","out":[false,false,false,false,true,false,null,"82",null,[],"82",[]]}
+{"f":"filter","in":"p-82","out":{"cover":["p-82"],"out":["p-82","anywhere"]}}
+{"f":"label","in":"p-82","out":["Dong Thap","Đồng Tháp","Dong Thap","Dong Thap","Dong Thap","Dong Thap","","","","","",""]}
+{"f":"key","in":"p-96","out":[false,false,false,false,true,false,null,"96",null,[],"96",[]]}
+{"f":"filter","in":"p-96","out":{"cover":["p-96"],"out":["p-96","anywhere"]}}
+{"f":"label","in":"p-96","out":["Ca Mau","Cà Mau","Ca Mau","Ca Mau","Ca Mau","Ca Mau","","","","","",""]}
+{"f":"key","in":"04","out":[false,false,false,false,false,true,null,null,"p-04",[],null,[]]}
+{"f":"filter","in":"04","out":{"cover":["04"],"out":["04"]}}
+{"f":"label","in":"04","out":["04","04","04","04","04","04","Cao Bang","Cao Bằng","Cao Bang","Cao Bang","Cao Bang","Cao Bang"]}
+{"f":"key","in":"12","out":[false,false,false,false,false,true,null,null,"p-12",[],null,[]]}
+{"f":"filter","in":"12","out":{"cover":["12"],"out":["12"]}}
+{"f":"label","in":"12","out":["12","12","12","12","12","12","Lai Chau","Lai Châu","Lai Chau","Lai Chau","Lai Chau","Lai Chau"]}
+{"f":"key","in":"19","out":[false,false,false,false,false,true,null,null,"p-19",[],null,[]]}
+{"f":"filter","in":"19","out":{"cover":["19"],"out":["19"]}}
+{"f":"label","in":"19","out":["19","19","19","19","19","19","Thai Nguyen","Thái Nguyên","Thai Nguyen","Thai Nguyen","Thai Nguyen","Thai Nguyen"]}
+{"f":"key","in":"24","out":[false,false,false,false,false,true,null,null,"p-24",[],null,[]]}
+{"f":"filter","in":"24","out":{"cover":["24"],"out":["24"]}}
+{"f":"label","in":"24","out":["24","24","24","24","24","24","Bac Ninh","Bắc Ninh","Bac Ninh","Bac Ninh","Bac Ninh","Bac Ninh"]}
+{"f":"key","in":"33","out":[false,false,false,false,false,true,null,null,"p-33",[],null,[]]}
+{"f":"filter","in":"33","out":{"cover":["33"],"out":["33"]}}
+{"f":"label","in":"33","out":["33","33","33","33","33","33","Hung Yen","Hưng Yên","Hung Yen","Hung Yen","Hung Yen","Hung Yen"]}
+{"f":"key","in":"40","out":[false,false,false,false,false,true,null,null,"p-40",[],null,[]]}
+{"f":"filter","in":"40","out":{"cover":["40"],"out":["40"]}}
+{"f":"label","in":"40","out":["40","40","40","40","40","40","Nghe An","Nghệ An","Nghe An","Nghe An","Nghe An","Nghe An"]}
+{"f":"key","in":"46","out":[false,false,false,false,false,false,null,null,null,["hue"],null,[]]}
+{"f":"filter","in":"46","out":{"cover":["46"],"out":["46"]}}
+{"f":"label","in":"46","out":["46","46","46","46","46","46","Hue","Huế","Hue","Hue","Hue","Hue"]}
+{"f":"key","in":"52","out":[false,false,false,false,false,true,null,null,"p-52",[],null,[]]}
+{"f":"filter","in":"52","out":{"cover":["52"],"out":["52"]}}
+{"f":"label","in":"52","out":["52","52","52","52","52","52","Gia Lai","Gia Lai","Gia Lai","Gia Lai","Gia Lai","Gia Lai"]}
+{"f":"key","in":"68","out":[false,false,false,false,false,true,null,null,"p-68",["lam-dong"],null,[]]}
+{"f":"filter","in":"68","out":{"cover":["68"],"out":["68"]}}
+{"f":"label","in":"68","out":["68","68","68","68","68","68","Lam Dong","Lâm Đồng","Lam Dong","Lam Dong","Lam Dong","Lam Dong"]}
+{"f":"key","in":"80","out":[false,false,false,false,false,true,null,null,"p-80",[],null,[]]}
+{"f":"filter","in":"80","out":{"cover":["80"],"out":["80"]}}
+{"f":"label","in":"80","out":["80","80","80","80","80","80","Tay Ninh","Tây Ninh","Tay Ninh","Tay Ninh","Tay Ninh","Tay Ninh"]}
+{"f":"key","in":"91","out":[false,false,false,false,false,true,null,null,"p-91",["phu-quoc"],null,[]]}
+{"f":"filter","in":"91","out":{"cover":["91"],"out":["91"]}}
+{"f":"label","in":"91","out":["91","91","91","91","91","91","An Giang","An Giang","An Giang","An Giang","An Giang","An Giang"]}
+{"f":"key","in":"","out":[false,false,false,false,false,false,null,null,null,[],null,[]]}
+{"f":"filter","in":"","out":{"cover":[""],"out":[""]}}
+{"f":"label","in":"","out":["","","","","","","","","","","",""]}
+{"f":"key","in":"D7","out":[false,false,false,false,false,false,null,null,null,[],null,[]]}
+{"f":"filter","in":"D7","out":{"cover":["D7"],"out":["D7"]}}
+{"f":"label","in":"D7","out":["D7","D7","D7","D7","D7","D7","","","","","",""]}
+{"f":"key","in":"p-","out":[false,false,false,false,false,false,null,null,null,[],null,[]]}
+{"f":"filter","in":"p-","out":{"cover":["p-"],"out":["p-"]}}
+{"f":"label","in":"p-","out":["p-","p-","p-","p-","p-","p-","","","","","",""]}
+{"f":"key","in":"p-01","out":[false,false,false,false,false,false,null,null,null,[],null,[]]}
+{"f":"filter","in":"p-01","out":{"cover":["p-01"],"out":["p-01"]}}
+{"f":"label","in":"p-01","out":["p-01","p-01","p-01","p-01","p-01","p-01","","","","","",""]}
+{"f":"key","in":"79","out":[false,false,false,false,false,false,null,null,null,["ho-chi-minh-city","binh-duong","vung-tau"],null,[]]}
+{"f":"filter","in":"79","out":{"cover":["79"],"out":["79"]}}
+{"f":"label","in":"79","out":["79","79","79","79","79","79","Ho Chi Minh","Hồ Chí Minh","Ho Chi Minh","Ho Chi Minh","Ho Chi Minh","Ho Chi Minh"]}
+{"f":"key","in":"999","out":[false,false,false,false,false,false,null,null,null,[],null,[]]}
+{"f":"filter","in":"999","out":{"cover":["999"],"out":["999"]}}
+{"f":"label","in":"999","out":["999","999","999","999","999","999","","","","","",""]}
+{"f":"key","in":"toString","out":[false,false,false,false,false,false,null,null,null,[],null,[]]}
+{"f":"filter","in":"toString","out":{"cover":["toString"],"out":["toString"]}}
+{"f":"label","in":"toString","out":["toString","toString","toString","toString","toString","toString","","","","","",""]}
+{"f":"key","in":"Online","out":[false,false,false,false,false,false,null,null,null,[],null,[]]}
+{"f":"filter","in":"Online","out":{"cover":["Online"],"out":["Online"]}}
+{"f":"label","in":"Online","out":["Online","Online","Online","Online","Online","Online","","","","","",""]}
+{"f":"key","in":"all","out":[false,false,false,false,false,false,null,null,null,[],null,[]]}
+{"f":"filter","in":"all","out":{"cover":["all"],"out":["all"]}}
+{"f":"label","in":"all","out":["all","all","all","all","all","all","","","","","",""]}
+{"f":"sit","in":{"livesIn":null,"currentCity":"","currentProvince":"","jobTypes":["private","parttime"]},"out":[null,[],false,["ho-chi-minh-city","ha-noi","da-nang","hai-phong","can-tho","hue","khanh-hoa","lam-dong","dong-nai","binh-duong","vung-tau","phu-quoc"],false]}
+{"f":"sit","in":{"livesIn":"city","currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":["fulltime"]},"out":["79",["ho-chi-minh-city","thu-duc","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","binh-tan","binh-thanh","go-vap","phu-nhuan","tan-binh","tan-phu","binh-chanh","can-gio","cu-chi","hoc-mon","nha-be","binh-duong","vung-tau"],true,["ha-noi","da-nang","hai-phong","can-tho","hue","khanh-hoa","lam-dong","dong-nai","phu-quoc"],true]}
+{"f":"sit","in":{"livesIn":"elsewhere","currentCity":"ha-noi","currentProvince":"","jobTypes":["cover","private"]},"out":[null,[],false,["ho-chi-minh-city","ha-noi","da-nang","hai-phong","can-tho","hue","khanh-hoa","lam-dong","dong-nai","binh-duong","vung-tau","phu-quoc"],false]}
+{"f":"sit","in":{"livesIn":"abroad","currentCity":"da-nang","currentProvince":"","jobTypes":["private","parttime"]},"out":[null,[],true,["ho-chi-minh-city","ha-noi","da-nang","hai-phong","can-tho","hue","khanh-hoa","lam-dong","dong-nai","binh-duong","vung-tau","phu-quoc"],false]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":[]},"raw":["d2","thu-duc","d9","d7"]},"out":["thu-duc","d7"]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":[]},"raw":["d2","thu-duc","d9","d7"]},"out":["thu-duc","d7"]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":[]},"raw":["d2","d9","d7"]},"out":["d2","d7","d9"]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":[]},"raw":["d1","ho-chi-minh-city","d7","ha-noi","hn-ba-dinh","da-nang"]},"out":["ho-chi-minh-city","ha-noi","da-nang"]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":["fulltime"]},"raw":["d1","ho-chi-minh-city","d7","ha-noi","hn-ba-dinh","da-nang"]},"out":["ho-chi-minh-city","ha-noi","da-nang"]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":[]},"raw":["d1","ho-chi-minh-city","d7","ha-noi","hn-ba-dinh","da-nang"]},"out":["ho-chi-minh-city"]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":[]},"raw":["anywhere","da-nang","p-52","d7","online","d7"]},"out":["online","d7","da-nang","p-52","anywhere"]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":[]},"raw":["anywhere","da-nang","p-52","d7","online","d7"]},"out":["online","d7"]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":["fulltime"]},"raw":["anywhere","da-nang","p-52","d7","online","d7"]},"out":["online","d7","anywhere"]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":["fulltime"]},"raw":["da-nang","p-52","d7","online","d7"]},"out":["online","d7","da-nang"]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"","currentProvince":"52","jobTypes":["fulltime"]},"raw":["anywhere","da-nang","p-52","d7","online","d7"]},"out":["online","p-52","anywhere"]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"","currentProvince":"","jobTypes":[]},"raw":["anywhere","da-nang","p-52","d7","online","d7"]},"out":["online","anywhere"]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"ho-chi-minh-city","currentProvince":"","jobTypes":[]},"raw":["anywhere","p-96","p-91","p-86","p-82","p-80","p-68","p-66","p-56","p-52","p-51","p-44","p-42","p-40","p-38","p-37","p-33","p-25","p-24","p-22","p-20","p-19","p-15","p-14","p-12","p-11","p-08","p-04","hn-ha-dong","hn-bac-tu-liem","hn-nam-tu-liem","hn-thanh-xuan","hn-hoang-mai","hn-hai-ba-trung","hn-dong-da","hn-cau-giay","hn-long-bien","hn-tay-ho","hn-hoan-kiem","hn-ba-dinh","nha-be","hoc-mon","cu-chi","can-gio","binh-chanh","tan-phu","tan-binh","phu-nhuan","go-vap","binh-thanh","binh-tan","d12","d11","d10","d9","d8","d7","d6","d5","d4","d3","d2","d1","online"]},"out":["online","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","binh-tan","binh-thanh","go-vap","phu-nhuan","tan-binh","tan-phu","binh-chanh","can-gio","cu-chi","hoc-mon","nha-be","hn-ba-dinh","hn-hoan-kiem","hn-tay-ho","hn-long-bien","hn-cau-giay","hn-dong-da","hn-hai-ba-trung","hn-hoang-mai","hn-thanh-xuan","hn-nam-tu-liem","hn-bac-tu-liem","hn-ha-dong","p-04","p-08","p-11","p-12","p-14","p-15","p-19","p-20","p-22","p-24","p-25","p-33","p-37","p-38","p-40","p-42","p-44","p-51","p-52","p-56","p-66","p-68","p-80","p-82"]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"can-tho","currentProvince":"999","jobTypes":[]},"raw":"d7"},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"can-tho","currentProvince":"999","jobTypes":[]},"areas":["binh-tan","p-","p-40","ha-noi\n","hn-nam-tu-liem","p-38","d4","thu-duc","d11","nha-be","d7","can-gio","lam-dong","tan-binh","p-20","phu-quoc","p-14","p-12","hn-tay-ho","hn-cau-giay","p-","dong-nai","p-12","ho-chi-minh-city","hn-ha-dong","anywhere","d5","p-15","d8","tan-phu","p-51","p-91","p-","online","p-37","p-19","binh-chanh","dong-nai","p-38","p-04","d4","go-vap","ho-chi-minh-city","online","p-37","p-24","online","thu-duc","online","p-22","p-56","hn-hoang-mai","hoc-mon","nha-be","hn-nam-tu-liem","hn-bac-tu-liem","p-82","vung-tau","vung-tau","anywhere"]},"out":[[],["ho-chi-minh-city","ha-noi","lam-dong","dong-nai","vung-tau","phu-quoc","anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"ha-noi","currentProvince":"P-52","jobTypes":["Fulltime"]},"raw":["d3"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"ha-noi","currentProvince":"P-52","jobTypes":["Fulltime"]},"areas":["d12","online","p-80","online","d9","d5","p-20"]},"out":[[],["ho-chi-minh-city","online"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"binh-duong","currentProvince":"20","jobTypes":["parttime"]},"raw":["p-20","p-20","p-20","p-20","p-22","p-20"]},"out":["p-20","p-22"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"binh-duong","currentProvince":"20","jobTypes":["parttime"]},"areas":["hn-ha-dong","p-20","p-40","p-20"]},"out":[[],["ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"dong-nai","currentProvince":"44","jobTypes":["Fulltime"]},"raw":["dong-nai"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"dong-nai","currentProvince":"44","jobTypes":["Fulltime"]},"areas":["d2","p-44","p-20","hn-tay-ho","all","p-44","online","go-vap","hn-","p-44","p-44","p-44","p-44","p-25","p-44","p-44","p-12","p-44","p-44","p-44","p-44","p-20","anywhere","anywhere","p-44","p-44","p-33","p-44","p-11","binh-duong","p-44","p-14","hn-tay-ho","p-44","online","p-20","online","p-44","cu-chi","anywhere","p-44","p-44","p-80","d9","p-44","online","p-44","p-44","p-44","p-11","p-44","p-44","d1","tan-phu","p-15","p-44","hue","anywhere","hn-hoan-kiem","d10","p-44","p-52"]},"out":[[],["ho-chi-minh-city","ha-noi","hue","binh-duong","anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"hai-phong","currentProvince":"82","jobTypes":[""]},"raw":["online","ho-chi-minh-city","tan-binh","p-68","p-82","p-51"]},"out":["online","ho-chi-minh-city"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"hai-phong","currentProvince":"82","jobTypes":[""]},"areas":["thu-duc","d1","can-tho","d2","hn-ha-dong","d9","p-20","hai-phong","d10","d7","online","","can-gio","p-42","hai-phong","online","p-40","d8","hai-phong","phu-nhuan","hai-phong","hai-phong","hai-phong","nha-be","hai-phong","hai-phong","anywhere","p-22","hai-phong","hn-","d2","hn-hai-ba-trung","d4","online","hai-phong","online","d2","p-91","binh-duong","p-68","tan-binh","hai-phong","ha-noi","binh-chanh","online","p-19","hai-phong","hai-phong","hn-ba-dinh","hai-phong","p-04","hai-phong","anywhere","hai-phong","hai-phong","hai-phong","d9","nha-be","p-56","hai-phong","d10","hai-phong","khanh-hoa","online","p-42","hai-phong","nha-be","online","anywhere","hai-phong","hai-phong","online","p-37","hai-phong","binh-thanh","phu-nhuan","hai-phong","hn-ha-dong","hai-phong","hai-phong","hn-ha-dong","d12","p-22","d3","p-68","hai-phong","online","hai-phong","hai-phong","hai-phong"]},"out":[[],["ho-chi-minh-city","ha-noi","hai-phong","can-tho","khanh-hoa","binh-duong","anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"hai-phong","currentProvince":"56","jobTypes":["private","parttime"]},"raw":["hai-phong","hai-phong","anywhere","hai-phong","hai-phong","anywhere","hai-phong","p-40"]},"out":["anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"hai-phong","currentProvince":"56","jobTypes":["private","parttime"]},"areas":["hai-phong","d4","d2","p-08","hai-phong","p-19","d10"]},"out":[[],["ho-chi-minh-city","hai-phong"]]}
+{"f":"sit","in":{"livesIn":"city","currentCity":"hue","currentProvince":"25"},"out":["46",["hue"],false,["ho-chi-minh-city","ha-noi","da-nang","hai-phong","can-tho","khanh-hoa","lam-dong","dong-nai","binh-duong","vung-tau","phu-quoc"],true]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"ha-noi","currentProvince":"33","jobTypes":["fulltime"]},"raw":["p-82","hn-hoang-mai"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"ha-noi","currentProvince":"33","jobTypes":["fulltime"]},"areas":["nha-be","online","d7"]},"out":[[],["ho-chi-minh-city","online"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"22","jobTypes":["parttime"]},"raw":["d11"]},"out":["d11"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"22","jobTypes":["parttime"]},"areas":["ha-noi","p-22"]},"out":[[],["ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"ha-noi","currentProvince":"08","jobTypes":[""]},"raw":["p-08","p-08","thu-duc","p-08"]},"out":["thu-duc","p-08"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"ha-noi","currentProvince":"08","jobTypes":[""]},"areas":["p-08","p-08","d11","p-08","hn-long-bien","d11"]},"out":[[],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"phu-quoc","currentProvince":"82","jobTypes":["Fulltime"]},"raw":["ha-noi","p-68","p-82","p-91"]},"out":["ha-noi"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"phu-quoc","currentProvince":"82","jobTypes":["Fulltime"]},"areas":[" ","ho-chi-minh-city"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"phu-quoc","currentProvince":"04","jobTypes":[""]},"raw":["thu-duc","p-91","phu-quoc","hn-dong-da","p-91"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"phu-quoc","currentProvince":"04","jobTypes":[""]},"areas":["p-52","p-04","p-04"]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"hue","currentProvince":"20","jobTypes":["private"]},"raw":["anywhere","p-20"]},"out":["p-20"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"hue","currentProvince":"20","jobTypes":["private"]},"areas":["da-nang","ho-chi-minh-city","p-38","p-20","binh-duong","nha-be","online","p-20","p-20","p-20","p-20","d7","p-20","p-42","online","p-20","d11","binh-duong","p-20","p-20","p-20","ho-chi-minh-city","p-25","anywhere","p-11","hn-thanh-xuan","p-20","p-20","p-40","hn-thanh-xuan","online","p-20","p-68","p-20","tan-binh","p-20","p-20","p-40","01","nha-be","p-20","d2","d5","p-33","p-20","p-20","hn-ha-dong","anywhere","hn-ha-dong","999","p-20","p-25","d12","p-14","hn-nam-tu-liem","d7","d9","p-20","p-20","d12","p-38","d1","p-38","p-14","p-40","p-56","d11","p-20","p-20","d9","p-20","p-20","can-tho","anywhere","p-11","999"]},"out":[[],["ho-chi-minh-city","ha-noi","da-nang","can-tho","binh-duong","anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"can-tho","currentProvince":"66","jobTypes":["cover","private"]},"raw":[]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"can-tho","currentProvince":"66","jobTypes":["cover","private"]},"areas":["binh-duong","p-15","p-68","p-15"]},"out":[[],["binh-duong"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"vung-tau","currentProvince":"04","jobTypes":["Fulltime"]},"raw":["thu-duc","hai-phong","d11","d10","phu-quoc","tan-binh"]},"out":["hai-phong","phu-quoc"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"vung-tau","currentProvince":"04","jobTypes":["Fulltime"]},"areas":["binh-tan"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"phu-quoc","currentProvince":"40","jobTypes":["parttime"]},"raw":[]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"phu-quoc","currentProvince":"40","jobTypes":["parttime"]},"areas":["d2","binh-thanh"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"khanh-hoa","currentProvince":"19"},"raw":["hn-ha-dong","d10","p-19","d3","hai-phong","khanh-hoa"]},"out":["p-19"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"khanh-hoa","currentProvince":"19"},"areas":["p-00","phu-nhuan","hue","p-20","p-51","p-86","anywhere"]},"out":[[],["ho-chi-minh-city","hue","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"dong-nai","currentProvince":"24"},"raw":[]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"dong-nai","currentProvince":"24"},"areas":["p-56","khanh-hoa","da-nang","anywhere","p-08"]},"out":[[],["da-nang","khanh-hoa","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"toString","currentProvince":"82","jobTypes":["fulltime"]},"raw":["lam-dong","p-38"]},"out":["lam-dong"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"toString","currentProvince":"82","jobTypes":["fulltime"]},"areas":["khanh-hoa","d6","d7","p-80","p-82","d2","p-82","binh-chanh"]},"out":[[],["ho-chi-minh-city","khanh-hoa"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"hai-phong","currentProvince":"12","jobTypes":[]},"raw":["hai-phong","anywhere","anywhere","p-79","hai-phong","ho-chi-minh-city","p-52","online"]},"out":["online","anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"hai-phong","currentProvince":"12","jobTypes":[]},"areas":["hai-phong","p-91","anywhere","toString","online","p-86","anywhere","can-gio"]},"out":[[],["ho-chi-minh-city","hai-phong","anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"constructor","currentProvince":"14","jobTypes":["Fulltime"]},"raw":["d3","ho-chi-minh-city","ha-noi","p-42","online","hn-hoan-kiem","p-22","p-52","d2","phu-quoc","p-51","hn-hoan-kiem","online","52","hn-cau-giay","online","cu-chi","d9","p-56","d9","p-91","binh-chanh","cu-chi","anywhere","thu-duc","p-91","khanh-hoa","p-25","tan-phu","p-37","p-22","p-12","p-33","d8","p-24","hn-hoang-mai","p-08","d5"," d7","p-20","constructor","thu-duc","hue","binh-chanh","hn-hoang-mai","p-04","p-80","p-44","d10","can-gio","nha-be","p-04","d8","p-44","hn-bac-tu-liem","d3","thu-duc","p-15","d2","binh-thanh","p-14","hn-thanh-xuan","p-15","d11","d6","p-12","binh-tan","p-40","p-15","hn-hai-ba-trung","d12"]},"out":["online","ho-chi-minh-city","ha-noi","hue","khanh-hoa","phu-quoc","p-04","p-08","p-12","p-14","p-15","p-20","p-22","p-24","p-25","p-33","p-37","p-40","p-42","p-44","p-51","p-52","p-56","p-80","p-91","anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"constructor","currentProvince":"14","jobTypes":["Fulltime"]},"areas":["d1","d5","ha-noi\n"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"p-","jobTypes":[]},"raw":["online","hn-hoan-kiem","can-tho","d4"]},"out":["online","d4","hn-hoan-kiem","can-tho"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"p-","jobTypes":[]},"areas":["anywhere","anywhere","hn-ba-dinh","hue","dong-nai","hue","p-40","hue"]},"out":[[],["ha-noi","hue","dong-nai","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"hn-","currentProvince":"91","jobTypes":["parttime"]},"raw":["online","d9","hn-hoan-kiem","p-19","p-91"]},"out":["online"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"hn-","currentProvince":"91","jobTypes":["parttime"]},"areas":["cu-chi","hn-ha-dong","p-38","hn-long-bien","p-79"]},"out":[[],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"can-tho","currentProvince":"15","jobTypes":["private","parttime"]},"raw":["p-38"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"can-tho","currentProvince":"15","jobTypes":["private","parttime"]},"areas":["d1","p-15","online"]},"out":[[],["ho-chi-minh-city","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"phu-quoc","currentProvince":"22","jobTypes":[""]},"raw":["Online"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"phu-quoc","currentProvince":"22","jobTypes":[""]},"areas":["online","phu-quoc","online","p-51"]},"out":[[],["phu-quoc","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"khanh-hoa","currentProvince":"11","jobTypes":["private"]},"raw":["binh-duong","online","online","p-11","thu-duc"]},"out":["online"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"khanh-hoa","currentProvince":"11","jobTypes":["private"]},"areas":["anywhere","binh-thanh","dong-nai","p-56"]},"out":[[],["ho-chi-minh-city","dong-nai","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"binh-duong","currentProvince":"22","jobTypes":[""]},"raw":["p-22"]},"out":["p-22"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"binh-duong","currentProvince":"22","jobTypes":[""]},"areas":["00","p-19","hn-nam-tu-liem","hn-hoan-kiem","p-82","p-24"]},"out":[[],["ha-noi"]]}
+{"f":"sit","in":{"livesIn":null,"currentCity":"lam-dong","currentProvince":"68","jobTypes":["cover","private"]},"out":[null,[],false,["ho-chi-minh-city","ha-noi","da-nang","hai-phong","can-tho","hue","khanh-hoa","lam-dong","dong-nai","binh-duong","vung-tau","phu-quoc"],false]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"lam-dong","currentProvince":"33","jobTypes":["private"]},"raw":["ho-chi-minh-city","anywhere","p-68","d12"]},"out":["p-68"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"lam-dong","currentProvince":"33","jobTypes":["private"]},"areas":["anywhere","da-nang","hn-nam-tu-liem"]},"out":[[],["ha-noi","da-nang","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"vung-tau","currentProvince":"46","jobTypes":["cover","private"]},"raw":[]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"vung-tau","currentProvince":"46","jobTypes":["cover","private"]},"areas":["anywhere","d7 ","d3","tan-binh"]},"out":[[],["ho-chi-minh-city","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"D7","currentProvince":"11","jobTypes":["parttime"]},"raw":["p-38","p-11","p-11"]},"out":["p-11","p-38"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"D7","currentProvince":"11","jobTypes":["parttime"]},"areas":["p-25","79","go-vap","hn-hoang-mai","d2","d9"]},"out":[[],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"11","jobTypes":["fulltime"]},"raw":["p-11","thu-duc","p-11","p-68","p-11","p-04"]},"out":["thu-duc","p-04","p-11","p-68"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"11","jobTypes":["fulltime"]},"areas":["anywhere","p-11","p-11"]},"out":[[],["anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"ha-noi\n","currentProvince":"08","jobTypes":["parttime"]},"raw":["p-04","can-tho","d11"]},"out":["can-tho"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"ha-noi\n","currentProvince":"08","jobTypes":["parttime"]},"areas":["p-08","khanh-hoa"]},"out":[[],["khanh-hoa"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"phu-quoc","currentProvince":"04","jobTypes":["parttime"]},"raw":["anywhere","p-04","anywhere","d7 ","binh-chanh","binh-duong","d1","d8"]},"out":["anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"phu-quoc","currentProvince":"04","jobTypes":["parttime"]},"areas":["hn-hai-ba-trung","p-68","online","hn-dong-da"]},"out":[[],["ha-noi","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"d13","currentProvince":"52","jobTypes":["fulltime"]},"raw":["hn-ha-dong","p-04","d9","p-96","hn-hai-ba-trung","hn-hoang-mai","thu-duc"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"d13","currentProvince":"52","jobTypes":["fulltime"]},"areas":[]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"khanh-hoa","currentProvince":"44","jobTypes":[]},"raw":["ha-noi","p-44","ho-chi-minh-city","d2","p-44"]},"out":["ho-chi-minh-city","ha-noi","p-44"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"khanh-hoa","currentProvince":"44","jobTypes":[]},"areas":["cu-chi","khanh-hoa","online","binh-tan","online"]},"out":[[],["ho-chi-minh-city","khanh-hoa","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"01","currentProvince":"14","jobTypes":[]},"raw":["d2","p-44","p-","p-44"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"01","currentProvince":"14","jobTypes":[]},"areas":["D7","binh-tan","p-11","p-04","d7","hai-phong","p-08"]},"out":[[],["ho-chi-minh-city","hai-phong"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"ho-chi-minh-city","currentProvince":"d7 ","jobTypes":["fulltime"]},"raw":["d2","p-44","khanh-hoa","hoc-mon","online","phu-quoc","anywhere","p-51"]},"out":["online","anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"ho-chi-minh-city","currentProvince":"d7 ","jobTypes":["fulltime"]},"areas":[]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"binh-duong","currentProvince":"20","jobTypes":["fulltime"]},"raw":["online","phu-nhuan","hn-nam-tu-liem","binh-duong"]},"out":["online","binh-duong"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"binh-duong","currentProvince":"20","jobTypes":["fulltime"]},"areas":["hn-long-bien","p-20","lam-dong","d2","p-20","d5","online","p-20"]},"out":[[],["ho-chi-minh-city","ha-noi","lam-dong","online"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"khanh-hoa","currentProvince":"40","jobTypes":["private","parttime"]},"raw":["hn-thanh-xuan","p-40","can-gio","p-40","p-40"]},"out":["can-gio","hn-thanh-xuan","p-40"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"khanh-hoa","currentProvince":"40","jobTypes":["private","parttime"]},"areas":["d4","khanh-hoa","anywhere","tan-binh","khanh-hoa","p-56","khanh-hoa","p-56"]},"out":[[],["ho-chi-minh-city","khanh-hoa","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"lam-dong","currentProvince":"56","jobTypes":[""]},"raw":[]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"lam-dong","currentProvince":"56","jobTypes":[""]},"areas":["p-24","d12","p-33"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"phu-quoc","currentProvince":"15","jobTypes":["cover","private"]},"raw":["phu-quoc"]},"out":["phu-quoc"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"phu-quoc","currentProvince":"15","jobTypes":["cover","private"]},"areas":["p-91","thu-duc","nha-be","p-11","d2","hn-hoang-mai","p-22","nha-be"]},"out":[[],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"da-nang","currentProvince":"999","jobTypes":[]},"raw":["hai-phong","khanh-hoa"]},"out":["hai-phong","khanh-hoa"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"da-nang","currentProvince":"999","jobTypes":[]},"areas":["p-22","p-82","tan-binh","p-19","hn-ha-dong","hn-nam-tu-liem","binh-duong","binh-duong","anywhere","p-66","d9","thu-duc","p-19","hn-ha-dong","nha-be","p-91"," d7","p-51","tan-binh","p-56","d10","vung-tau","anywhere","p-11","hue","online","p-04","p-37","binh-thanh","p-24","anywhere","hn-dong-da","p-14","ha-noi","p-01","d9","online","tan-binh","vung-tau","vung-tau","phu-nhuan","vung-tau","hn-nam-tu-liem","anywhere","d6","hn-dong-da","d7"]},"out":[[],["ho-chi-minh-city","ha-noi","hue","binh-duong","vung-tau","anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"binh-duong","currentProvince":"68","jobTypes":["Fulltime"]},"raw":["d4","d5"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"binh-duong","currentProvince":"68","jobTypes":["Fulltime"]},"areas":["dong-nai","p-68"]},"out":[[],["dong-nai"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"lam-dong","currentProvince":"37","jobTypes":["private"]},"raw":["p-15","p-56","p-14"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"lam-dong","currentProvince":"37","jobTypes":["private"]},"areas":["p-68","d10"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"phu-quoc","currentProvince":"80","jobTypes":["cover","private"]},"raw":["p-80","p-80","online","p-42","p-80","d12","p-80","binh-tan"]},"out":["online","p-80"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"phu-quoc","currentProvince":"80","jobTypes":["cover","private"]},"areas":["p-44","p-80"]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"binh-duong","currentProvince":"20","jobTypes":[""]},"raw":["vung-tau","d11","hn-hoang-mai"]},"out":["d11","vung-tau"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"binh-duong","currentProvince":"20","jobTypes":[""]},"areas":["hn-hoan-kiem","thu-duc"]},"out":[["thu-duc"],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"p-01","currentProvince":"19","jobTypes":["parttime"]},"raw":["phu-quoc","anywhere","d5","hn-bac-tu-liem","d4","d4"]},"out":["anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"p-01","currentProvince":"19","jobTypes":["parttime"]},"areas":["p-24"," ","p-19","anywhere","binh-duong","online","tan-binh"]},"out":[[],["ho-chi-minh-city","binh-duong","anywhere","online"]]}
+{"f":"sit","in":{"livesIn":"city","currentCity":"vung-tau","currentProvince":"96","jobTypes":["fulltime"]},"out":["79",["ho-chi-minh-city","thu-duc","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","binh-tan","binh-thanh","go-vap","phu-nhuan","tan-binh","tan-phu","binh-chanh","can-gio","cu-chi","hoc-mon","nha-be","binh-duong","vung-tau"],true,["ha-noi","da-nang","hai-phong","can-tho","hue","khanh-hoa","lam-dong","dong-nai","phu-quoc"],true]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"lam-dong","currentProvince":"p-01","jobTypes":["private","parttime"]},"raw":["p-82","lam-dong","lam-dong","p-44"]},"out":["lam-dong","p-44","p-82"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"lam-dong","currentProvince":"p-01","jobTypes":["private","parttime"]},"areas":[]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"dong-nai","currentProvince":"68","jobTypes":["parttime"]},"raw":["dong-nai"]},"out":["dong-nai"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"dong-nai","currentProvince":"68","jobTypes":["parttime"]},"areas":["d12"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"binh-duong","currentProvince":"22","jobTypes":["fulltime"]},"raw":["d6","online","cu-chi","p-44"]},"out":["online","d6","cu-chi","p-44"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"binh-duong","currentProvince":"22","jobTypes":["fulltime"]},"areas":["dong-nai","p-04","hn-dong-da","hn-hai-ba-trung","phu-nhuan"]},"out":[[],["ho-chi-minh-city","ha-noi","dong-nai"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"ha-noi","currentProvince":"12","jobTypes":["Fulltime"]},"raw":["online","p-19","ha-noi","p-52","hn-cau-giay"]},"out":["online","ha-noi"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"ha-noi","currentProvince":"12","jobTypes":["Fulltime"]},"areas":["p-68","p-14","p-22","d9","go-vap","d13"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"binh-duong","currentProvince":"15","jobTypes":["parttime"]},"raw":["nha-be","d10","binh-duong"]},"out":["d10","nha-be","binh-duong"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"binh-duong","currentProvince":"15","jobTypes":["parttime"]},"areas":["online","p-51","p-15","p-91","d9"]},"out":[[],["ho-chi-minh-city","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"binh-duong","currentProvince":"11","jobTypes":[""]},"raw":["anywhere","p-11","p-11","d5","d8","hn-dong-da"]},"out":["d5","d8"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"binh-duong","currentProvince":"11","jobTypes":[""]},"areas":["anywhere"]},"out":[[],["anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"hue","currentProvince":"51","jobTypes":[""]},"raw":["constructor","hn-long-bien","thu-duc","p-51","p-51","d2","p-40","p-51"]},"out":["p-51"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"hue","currentProvince":"51","jobTypes":[""]},"areas":["anywhere","online","ho-chi-minh-city","online"]},"out":[[],["ho-chi-minh-city","anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"dong-nai","currentProvince":"52"},"raw":["dong-nai","ho-chi-minh-city","p-80","p-96","ho-chi-minh-city","dong-nai","dong-nai","binh-duong"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"dong-nai","currentProvince":"52"},"areas":["__proto__","p-51","dong-nai","d4","ho-chi-minh-city"]},"out":[[],["ho-chi-minh-city","dong-nai"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"binh-duong","currentProvince":"11"},"raw":["ha-noi","online","p-25"]},"out":["online"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"binh-duong","currentProvince":"11"},"areas":["p-38"]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"da-nang","currentProvince":"96","jobTypes":["cover","private"]},"raw":["p-14","p-52","p-96","hai-phong","p-96","hn-hoan-kiem"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"da-nang","currentProvince":"96","jobTypes":["cover","private"]},"areas":["p-44","p-96","p-96"]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"da-nang","currentProvince":"20","jobTypes":["parttime"]},"raw":["nha-be","online","tan-binh","da-nang","phu-quoc"]},"out":["online","da-nang","phu-quoc"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"da-nang","currentProvince":"20","jobTypes":["parttime"]},"areas":["online","p-68","d7","d5"]},"out":[[],["ho-chi-minh-city","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"p-79","currentProvince":"56","jobTypes":[""]},"raw":["hn-long-bien"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"p-79","currentProvince":"56","jobTypes":[""]},"areas":[]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"constructor","currentProvince":"96","jobTypes":["Fulltime"]},"raw":["p-40","p-96"]},"out":["p-40","p-96"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"constructor","currentProvince":"96","jobTypes":["Fulltime"]},"areas":[]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"can-tho","currentProvince":"33","jobTypes":[""]},"raw":["p-33"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"can-tho","currentProvince":"33","jobTypes":[""]},"areas":["52","p-51","p-33","p-33","binh-thanh","p-33","p-33","p-33"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"hue","currentProvince":"80","jobTypes":["parttime"]},"raw":[]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"hue","currentProvince":"80","jobTypes":["parttime"]},"areas":["p-38","tan-binh","d4","ha-noi","go-vap","p-19","can-gio"]},"out":[[],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"hue","currentProvince":"19","jobTypes":["fulltime"]},"raw":["hue"]},"out":["hue"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"hue","currentProvince":"19","jobTypes":["fulltime"]},"areas":["d2","p-19","hn-ba-dinh","p-19"]},"out":[[],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"15","jobTypes":["private","parttime"]},"raw":["p-15","online","p-15","cu-chi","00","p-33","p-15","p-42"]},"out":["online","cu-chi","p-15","p-33","p-42"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"15","jobTypes":["private","parttime"]},"areas":["p-15","p-96","online","p-15","p-15"]},"out":[[],["online"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"vung-tau","currentProvince":"24","jobTypes":["fulltime"]},"raw":["d2"]},"out":["d2"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"vung-tau","currentProvince":"24","jobTypes":["fulltime"]},"areas":["p-24","p-24","anywhere","p-56","p-20","p-24"]},"out":[[],["anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"hue","currentProvince":"24"},"raw":["d9","ho-chi-minh-city","hue","hue","hue","hn-long-bien"]},"out":["ho-chi-minh-city","hue"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"hue","currentProvince":"24"},"areas":["online","p-52","p-04","p-24","p-24","D7","anywhere","p-51","lam-dong","hn-bac-tu-liem","p-24","d5","p-24","p-22","p-24","p-24","hn-hoan-kiem","p-66","p-82","d10","hn-hoan-kiem","p-37","anywhere","p-24","p-42","p-24","p-24","p-15","p-24","hn-hoang-mai","constructor","d9","lam-dong","p-33","anywhere","thu-duc","p-24","ho-chi-minh-city","p-24","go-vap","d9","ha-noi","d5","p-24","ha-noi","can-tho","p-66","p-24","p-24","p-24","p-25","p-24","52","p-24","anywhere","online","hn-hoan-kiem","p-24","p-24","online","d9","p-38","p-24","phu-quoc","hn-nam-tu-liem","p-24","p-24","hn-hoang-mai","anywhere","d9","hn-tay-ho","p-24","anywhere","p-12","p-66","online","p-24","p-24","p-12","p-52","can-tho","d5","thu-duc ","d4","p-24","hn-bac-tu-liem","hn-ba-dinh","p-24"]},"out":[[],["ho-chi-minh-city","ha-noi","can-tho","lam-dong","phu-quoc","anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"hai-phong","currentProvince":"56","jobTypes":[]},"raw":["hai-phong","hai-phong"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"hai-phong","currentProvince":"56","jobTypes":[]},"areas":["da-nang","ha-noi","anywhere","d2","online"]},"out":[[],["ho-chi-minh-city","ha-noi","da-nang","anywhere","online"]]}
+{"f":"sit","in":{"livesIn":null,"currentCity":"ha-noi","currentProvince":"24","jobTypes":["parttime"]},"out":[null,[],false,["ho-chi-minh-city","ha-noi","da-nang","hai-phong","can-tho","hue","khanh-hoa","lam-dong","dong-nai","binh-duong","vung-tau","phu-quoc"],false]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"binh-duong","currentProvince":"15","jobTypes":["private"]},"raw":["d2","d1","d9","d9","anywhere","p-20"]},"out":["d1","d2","d9","p-20","anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"binh-duong","currentProvince":"15","jobTypes":["private"]},"areas":["atlantis","online","dong-nai"]},"out":[[],["dong-nai","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"ha-noi","currentProvince":"52","jobTypes":["private","parttime"]},"raw":["hn-thanh-xuan","ho-chi-minh-city","thu-duc","online","hn-hoang-mai","da-nang","thu-duc","p-52"]},"out":["online","ho-chi-minh-city","da-nang","p-52"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"ha-noi","currentProvince":"52","jobTypes":["private","parttime"]},"areas":["hn-bac-tu-liem","atlantis","p-80","ha-noi"]},"out":[[],["ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"dong-nai","currentProvince":"52","jobTypes":[]},"raw":["hn-hoang-mai","p-37","p-96","dong-nai","can-gio","dong-nai","hn-tay-ho"]},"out":["dong-nai"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"dong-nai","currentProvince":"52","jobTypes":[]},"areas":["p-91","can-gio","dong-nai","anywhere","hai-phong","hn-cau-giay","dong-nai"]},"out":[["dong-nai"],["ho-chi-minh-city","ha-noi","hai-phong","dong-nai","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"toString","currentProvince":"24"},"raw":["dong-nai"]},"out":["dong-nai"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"toString","currentProvince":"24"},"areas":["cu-chi","hn-cau-giay","binh-tan"]},"out":[[],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"ha-noi\n","currentProvince":"82","jobTypes":["cover","private"]},"raw":["go-vap"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"ha-noi\n","currentProvince":"82","jobTypes":["cover","private"]},"areas":["hoc-mon","anywhere","d9","p-25","p-82"]},"out":[[],["ho-chi-minh-city","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"ha-noi","currentProvince":"20","jobTypes":["Fulltime"]},"raw":["hn-hoan-kiem","d5","p-19","hn-thanh-xuan"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"ha-noi","currentProvince":"20","jobTypes":["Fulltime"]},"areas":["d1","p-20"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"khanh-hoa","currentProvince":"68"},"raw":["khanh-hoa","hn-tay-ho","ha-noi\n"]},"out":["khanh-hoa"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"khanh-hoa","currentProvince":"68"},"areas":["p-68","go-vap","d3","phu-nhuan","hn-hai-ba-trung","d5"]},"out":[[],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"da-nang","currentProvince":"D7","jobTypes":["fulltime"]},"raw":["anywhere","anywhere","da-nang","hn-cau-giay","D7","da-nang","da-nang","online","p-01","anywhere","Online","p-68","hn-ba-dinh","p-24","da-nang","hn-ha-dong","online","anywhere","p-79","khanh-hoa","online","online","da-nang","online","da-nang","khanh-hoa","da-nang","da-nang","anywhere","p-44","p-86","d7","p-96","khanh-hoa","d2","anywhere","p-15","d2","p-52","online","da-nang","p-44","online","da-nang","da-nang","da-nang","p-04","p-19","p-40","p-24","anywhere","go-vap","da-nang","da-nang","can-tho","online","da-nang","__proto__","d5","hn-bac-tu-liem","lam-dong","khanh-hoa","binh-tan","da-nang","hn-dong-da","d6","d8","d5","p-","da-nang","hn-ha-dong","da-nang","d11","d12","dong-nai"]},"out":["online","d2","d5","d6","d7","d8","d11","d12","binh-tan","go-vap","hn-ba-dinh","hn-cau-giay","hn-dong-da","hn-bac-tu-liem","hn-ha-dong","da-nang","can-tho","khanh-hoa","lam-dong","dong-nai","p-04","p-15","p-19","p-24","p-40","p-44","p-52","p-68","p-86","p-96","anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"da-nang","currentProvince":"D7","jobTypes":["fulltime"]},"areas":[]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"Online","currentProvince":"19","jobTypes":["private"]},"raw":["p-19","p-19","p-19","p-19","d3","p-79","p-19"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"Online","currentProvince":"19","jobTypes":["private"]},"areas":["p-19","anywhere","online","p-19","p-19","p-19"]},"out":[[],["anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"khanh-hoa","currentProvince":"96","jobTypes":["private","parttime"]},"raw":["d9","p-96","p-96","p-51"]},"out":["d9","p-51","p-96"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"khanh-hoa","currentProvince":"96","jobTypes":["private","parttime"]},"areas":["p-40","p-42"]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"ho-chi-minh-city","currentProvince":"52","jobTypes":["parttime"]},"raw":["p-52","p-52","tan-phu","p-52","p-52","p-52","p-52","p-52"]},"out":["tan-phu","p-52"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"ho-chi-minh-city","currentProvince":"52","jobTypes":["parttime"]},"areas":["nha-be","d9","anywhere"]},"out":[[],["ho-chi-minh-city","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"ha-noi","currentProvince":"14"},"raw":["anywhere","anywhere","hn-dong-da","hn-long-bien","hn-ha-dong","hn-ha-dong","p-44","online"]},"out":["online","hn-long-bien","hn-dong-da","hn-ha-dong","p-44","anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"ha-noi","currentProvince":"14"},"areas":["p-14","p-14","p-38","p-14","p-44","khanh-hoa","hn-tay-ho"]},"out":[[],["ha-noi","khanh-hoa"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"can-tho","currentProvince":"14","jobTypes":["cover","private"]},"raw":["ho-chi-minh-city","hai-phong","ho-chi-minh-city"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"can-tho","currentProvince":"14","jobTypes":["cover","private"]},"areas":["p-38","p-14","p-42","p-14","p-14","anywhere","online","anywhere","p-14","p-14","p-14","thu-duc","p-40","hn-tay-ho","p-14","p-14","atlantis","p-14","hn-long-bien","phu-quoc","p-80","p-14","hn-long-bien","thu-duc","p-14","p-14","p-14","p-14","p-14","p-33","d2","p-14","all","go-vap","p-14","p-14","d9","p-14","p-14","p-14","anywhere"," d7","binh-thanh","cu-chi","p-86","p-14","p-14","p-91","hn-long-bien"," d7","d7","p-22","p-42"]},"out":[[],["ho-chi-minh-city","ha-noi","phu-quoc","anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"11","jobTypes":["private","parttime"]},"raw":["p-11","p-11","binh-thanh","p-11","p-11","p-11","p-52","p-11"]},"out":["binh-thanh","p-11","p-52"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"11","jobTypes":["private","parttime"]},"areas":["p-40","hue","hn-nam-tu-liem","nha-be","hn-dong-da","ho-chi-minh-city","p-56"]},"out":[[],["ho-chi-minh-city","ha-noi","hue"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"ho-chi-minh-city","currentProvince":"20","jobTypes":["fulltime"]},"raw":["p-20","p-20","p-44","p-20","p-56","p-20","p-20"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"ho-chi-minh-city","currentProvince":"20","jobTypes":["fulltime"]},"areas":["d9","Online"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"p-","currentProvince":"11","jobTypes":[]},"raw":[]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"p-","currentProvince":"11","jobTypes":[]},"areas":["anywhere","p-00","p-19","hn-hai-ba-trung","p-52","p-11"]},"out":[[],["ha-noi","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"lam-dong","currentProvince":"52","jobTypes":["private","parttime"]},"raw":["p-68","p-52","p-68","p-68","anywhere","hn-hoan-kiem","hoc-mon","hn-dong-da","p-68","lam-dong","online","online","p-68","online","d2","tan-phu","hn-ha-dong","thu-duc","anywhere","da-nang","thu-duc","hn-tay-ho","d10","lam-dong","lam-dong","d10","p-91","lam-dong","p-68","lam-dong","p-68","p-68","p-68","hoc-mon","p-68","p-80","lam-dong","hn-ba-dinh","can-tho","hue","binh-thanh","d3","anywhere","d7 ","lam-dong","tan-phu"," d7","thu-duc","p-68","lam-dong","hn-bac-tu-liem","p-91","thu-duc","p-68","hue","lam-dong","thu-duc","p-08","d2","lam-dong","lam-dong","lam-dong","lam-dong","p-42","lam-dong","p-25","lam-dong","hn-ha-dong","p-68","lam-dong","p-68","ha-noi","lam-dong","p-68","lam-dong","can-tho","online","binh-chanh","lam-dong","online","hn-bac-tu-liem","lam-dong","anywhere","p-68","phu-quoc","hn-ba-dinh"]},"out":["online","p-52","anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"lam-dong","currentProvince":"52","jobTypes":["private","parttime"]},"areas":["p-24","p-68","p-42","lam-dong","p-38","lam-dong"]},"out":[[],["lam-dong"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"dong-nai","currentProvince":"33","jobTypes":["cover","private"]},"raw":["p-86","d9","ha-noi","binh-chanh","lam-dong","dong-nai","atlantis"]},"out":["dong-nai"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"dong-nai","currentProvince":"33","jobTypes":["cover","private"]},"areas":["p-82","p-33","hn-nam-tu-liem","hn-hoang-mai","hn-hoan-kiem"]},"out":[[],["ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"can-tho","currentProvince":"24","jobTypes":["parttime"]},"raw":["hn-ba-dinh"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"can-tho","currentProvince":"24","jobTypes":["parttime"]},"areas":["d7","go-vap","can-gio","online","p-52","can-tho","can-tho","d12","anywhere","anywhere","d9","anywhere","p-04","thu-duc ","p-37","hn-hai-ba-trung","anywhere","p-24","phu-nhuan","hn-thanh-xuan","p-19","p-20","p-33","ho-chi-minh-city","ho-chi-minh-city","p-15","can-tho","can-tho","can-tho","online","online","hn-hoang-mai","p-04","can-tho","hn-thanh-xuan","can-tho","p-96","can-tho","can-tho","hn-long-bien","can-tho","p-42","ho-chi-minh-city","da-nang","binh-thanh","can-tho","can-tho","hn-thanh-xuan","p-56","can-tho","can-tho","khanh-hoa","can-tho","online","can-tho","d2","online","hn-dong-da","can-tho","can-tho","online","d1","p-24","hn-hai-ba-trung","tan-binh","can-tho","p-96","p-11","hn-hai-ba-trung","can-tho","phu-quoc","can-tho","cu-chi","hn-hoang-mai","d12","can-tho","can-tho","anywhere","p-22","binh-thanh","p-24","online","p-80","tan-phu","cu-chi","can-tho","p-68","can-tho","cu-chi","can-tho","hai-phong","hn-hai-ba-trung","can-tho","anywhere","hn-thanh-xuan"]},"out":[[],["ho-chi-minh-city","ha-noi","da-nang","hai-phong","can-tho","khanh-hoa","phu-quoc","anywhere","online"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"86","jobTypes":["private"]},"raw":[]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"86","jobTypes":["private"]},"areas":["p-37","hue","p-96","online","hue"]},"out":[[],["hue","online"]]}
+{"f":"sit","in":{"livesIn":"abroad","currentCity":"d13","currentProvince":"15","jobTypes":["parttime"]},"out":[null,[],true,["ho-chi-minh-city","ha-noi","da-nang","hai-phong","can-tho","hue","khanh-hoa","lam-dong","dong-nai","binh-duong","vung-tau","phu-quoc"],false]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"ho-chi-minh-city","currentProvince":"92"},"raw":["d7","d1","d9"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"ho-chi-minh-city","currentProvince":"92"},"areas":[]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"all","currentProvince":"52","jobTypes":["private","parttime"]},"raw":["online","p-52","anywhere","p-52","p-51"]},"out":["online","anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"all","currentProvince":"52","jobTypes":["private","parttime"]},"areas":["anywhere"]},"out":[[],["anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"ho-chi-minh-city","currentProvince":"25","jobTypes":["private"]},"raw":["p-22","d1","hn-hoang-mai","p-15","online","hn-long-bien","d7","anywhere"]},"out":["online"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"ho-chi-minh-city","currentProvince":"25","jobTypes":["private"]},"areas":["can-gio"]},"out":[[],["ho-chi-minh-city"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"vung-tau","currentProvince":"04"},"raw":["d11","p-24","hue","tan-binh","d4","binh-duong"]},"out":["d4","d11","tan-binh","binh-duong"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"vung-tau","currentProvince":"04"},"areas":["__proto__","d11","hn-bac-tu-liem","hai-phong","thu-duc","online","cu-chi"]},"out":[["thu-duc","d11","cu-chi"],["ho-chi-minh-city","ha-noi","hai-phong","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"khanh-hoa","currentProvince":"20","jobTypes":["private"]},"raw":["p-68","p-20","p-33","p-20","p-20","online","online"]},"out":["online","p-20"]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"khanh-hoa","currentProvince":"20","jobTypes":["private"]},"areas":["anywhere","d9"]},"out":[[],["ho-chi-minh-city","anywhere"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"da-nang","currentProvince":"25"},"raw":["ho-chi-minh-city","da-nang","p-04","d2","da-nang","online","da-nang","da-nang"]},"out":["online","ho-chi-minh-city","da-nang"]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"da-nang","currentProvince":"25"},"areas":["p-38","hoc-mon","d9","p-44","ha-noi","ho-chi-minh-city"]},"out":[[],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"04","jobTypes":["cover","private"]},"raw":["anywhere","hn-tay-ho","p-04","d5","can-gio","p-14","binh-chanh"]},"out":["d5","binh-chanh","can-gio","hn-tay-ho","p-04","p-14","anywhere"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"hue","currentProvince":"04","jobTypes":["cover","private"]},"areas":["ha-noi","binh-chanh","p-04"]},"out":[[],["ho-chi-minh-city","ha-noi"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"vung-tau","currentProvince":"80"},"raw":[]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"vung-tau","currentProvince":"80"},"areas":["hn-thanh-xuan","d11","binh-duong","binh-chanh","d10","d8"]},"out":[["d8","d10","d11","binh-chanh","binh-duong"],["ho-chi-minh-city","ha-noi","binh-duong"]]}
+{"f":"norm","in":{"s":{"livesIn":"abroad","currentCity":"hai-phong","currentProvince":"96","jobTypes":["cover","private"]},"raw":[]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"abroad","currentCity":"hai-phong","currentProvince":"96","jobTypes":["cover","private"]},"areas":["hai-phong","p-66","hai-phong"]},"out":[[],["hai-phong"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"khanh-hoa","currentProvince":"40","jobTypes":["cover","private"]},"raw":["p-56","p-56","p-08","khanh-hoa","ha-noi","hn-cau-giay"]},"out":["ha-noi","khanh-hoa","p-08","p-56"]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"khanh-hoa","currentProvince":"40","jobTypes":["cover","private"]},"areas":["d6","p-40","online","00"]},"out":[[],["ho-chi-minh-city","online"]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"dong-nai","currentProvince":"80","jobTypes":["cover","private"]},"raw":["hn-bac-tu-liem","p-42","p-91","p-80"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"dong-nai","currentProvince":"80","jobTypes":["cover","private"]},"areas":["dong-nai","hai-phong"]},"out":[["dong-nai"],["hai-phong","dong-nai"]]}
+{"f":"norm","in":{"s":{"livesIn":null,"currentCity":"phu-quoc","currentProvince":"22","jobTypes":[""]},"raw":"d7"},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":null,"currentCity":"phu-quoc","currentProvince":"22","jobTypes":[""]},"areas":["p-38"]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"elsewhere","currentCity":"phu-quoc","currentProvince":"25","jobTypes":["parttime"]},"raw":["ha-noi\n"]},"out":[]}
+{"f":"reach","in":{"s":{"livesIn":"elsewhere","currentCity":"phu-quoc","currentProvince":"25","jobTypes":["parttime"]},"areas":["p-25","p-25","p-40","p-25"]},"out":[[],[]]}
+{"f":"norm","in":{"s":{"livesIn":"city","currentCity":"dong-nai","currentProvince":"24"},"raw":["d7","dong-nai"]},"out":["dong-nai"]}
+{"f":"reach","in":{"s":{"livesIn":"city","currentCity":"dong-nai","currentProvince":"24"},"areas":["online","p-24","anywhere","p-24","d2","hn-nam-tu-liem","p-24"]},"out":[[],["ho-chi-minh-city","ha-noi","anywhere","online"]]}

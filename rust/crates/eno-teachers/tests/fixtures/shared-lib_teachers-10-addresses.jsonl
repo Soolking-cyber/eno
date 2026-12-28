@@ -1,0 +1,36 @@
+{"statements":[]}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/1-a.mp4","p/n.mp4"],"answer":true,"calls":[["GET","/storage/v1/object/listing-videos/1-a.mp4",null],["POST","/storage/v1/object/teacher-videos/p/n.mp4",{"cache":"0","type":"video/mp4","upsert":"false","text":"bytes of 1-a.mp4"}]]}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/x/1-a.MOV","p/n.mp4"],"answer":true,"calls":[["GET","/storage/v1/object/listing-videos/x/1-a.MOV",null],["POST","/storage/v1/object/teacher-videos/p/n.mp4",{"cache":"0","type":"video/mp4","upsert":"false","text":"bytes of 1-a.MOV"}]]}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/a..b.webm","p/n.mp4"],"answer":true,"calls":[["GET","/storage/v1/object/listing-videos/a..b.webm",null],["POST","/storage/v1/object/teacher-videos/p/n.mp4",{"cache":"0","type":"video/mp4","upsert":"false","text":"bytes of a..b.webm"}]]}
+{"sql":[],"call":"copyIn","args":["","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["x","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["1-a.mp4","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listings/1-a.webp","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/teacher-videos/1-a.mp4","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/sign/listing-videos/1-a.mp4","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}//storage/v1/object/public/listing-videos/1-a.mp4","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["https://x.test/storage/v1/object/public/listing-videos/1-a.mp4","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/1-a.webp","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/1-a.mp4?x=1","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/1-a.mp4#x","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/../1-a.mp4","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/a%20b.mp4","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/ 1-a.mp4","p/n.mp4"],"answer":false}
+{"sql":[],"call":"copyIn","args":["{HOST}/storage/v1/object/public/listing-videos/1-a.mp4\n","p/n.mp4"],"answer":false}
+{"sql":[],"call":"ownsOther","args":[""],"answer":false}
+{"sql":[],"call":"ownsOther","args":["x"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["1-a.mp4"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/public/listings/1-a.webp"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/public/teacher-videos/1-a.mp4"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/sign/listing-videos/1-a.mp4"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}//storage/v1/object/public/listing-videos/1-a.mp4"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["https://x.test/storage/v1/object/public/listing-videos/1-a.mp4"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/public/listing-videos/"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/public/listing-videos/1-a.webp"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/public/listing-videos/1-a.mp4?x=1"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/public/listing-videos/1-a.mp4#x"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/public/listing-videos/../1-a.mp4"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/public/listing-videos/a%20b.mp4"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/public/listing-videos/ 1-a.mp4"],"answer":false}
+{"sql":[],"call":"ownsOther","args":["{HOST}/storage/v1/object/public/listing-videos/1-a.mp4\n"],"answer":false}

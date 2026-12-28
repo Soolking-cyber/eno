@@ -1,0 +1,14 @@
+[
+[{"conversationId":"c0","buyerProfileId":"00000000-0000-4000-8000-000000000003","sellerProfileId":"00000000-0000-4000-8000-000000000001","sellerId":"s1","listingId":"l00"},[1796410800123,1,true,true,false,false,1795824000123,true,true]],
+[{"conversationId":"c1","buyerProfileId":"00000000-0000-4000-8000-000000000004","sellerProfileId":"00000000-0000-4000-8000-000000000002","sellerId":"s2","listingId":"l10"},[1796302800123,6,true,false,false,false,1795737600123,false,false]],
+[{"conversationId":"c4","buyerProfileId":"00000000-0000-4000-8000-000000000003","sellerProfileId":"00000000-0000-4000-8000-000000000001","sellerId":"s1","listingId":"l01"},[1796331600123,3,false,false,false,false,1795824000123,true,true]],
+[{"conversationId":"c5","buyerProfileId":"00000000-0000-4000-8000-000000000004","sellerProfileId":"00000000-0000-4000-8000-000000000002","sellerId":"s2","listingId":"l11"},[1796202000123,2,true,true,false,false,1795737600123,false,false]],
+[{"conversationId":"c8","buyerProfileId":"00000000-0000-4000-8000-000000000003","sellerProfileId":"00000000-0000-4000-8000-000000000001","sellerId":"s1","listingId":"l02"},[1796486400123,5,true,false,false,false,1795824000123,true,true]],
+[{"conversationId":"c9","buyerProfileId":"00000000-0000-4000-8000-000000000004","sellerProfileId":"00000000-0000-4000-8000-000000000002","sellerId":"s2","listingId":"l12"},[1796151600123,3,true,false,false,false,1795737600123,false,false]],
+[{"conversationId":"c12","buyerProfileId":"00000000-0000-4000-8000-000000000003","sellerProfileId":"00000000-0000-4000-8000-000000000001","sellerId":"s1","listingId":"l03"},[1796497200123,2,false,false,false,false,1795824000123,true,true]],
+[{"conversationId":"c13","buyerProfileId":"00000000-0000-4000-8000-000000000004","sellerProfileId":"00000000-0000-4000-8000-000000000002","sellerId":"s2","listingId":"l13"},[1796799600123,7,false,false,false,false,1795737600123,false,false]],
+[{"conversationId":"c16","buyerProfileId":"00000000-0000-4000-8000-000000000003","sellerProfileId":"00000000-0000-4000-8000-000000000001","sellerId":"s1","listingId":"l04"},[1796788800123,3,true,false,false,false,1795824000123,true,true]],
+[{"conversationId":"c17","buyerProfileId":"00000000-0000-4000-8000-000000000004","sellerProfileId":"00000000-0000-4000-8000-000000000002","sellerId":"s2","listingId":"l14"},[1796202000123,1,false,false,false,false,1795737600123,false,false]],
+[{"conversationId":"c20","buyerProfileId":"00000000-0000-4000-8000-000000000003","sellerProfileId":"00000000-0000-4000-8000-000000000001","sellerId":"s1","listingId":"l05"},[1796551200123,5,true,true,false,false,1795824000123,true,true]],
+[{"conversationId":"c21","buyerProfileId":"00000000-0000-4000-8000-000000000004","sellerProfileId":"00000000-0000-4000-8000-000000000002","sellerId":"s2","listingId":"l15"},[1796122800123,3,false,false,false,false,1795737600123,false,false]]
+]

@@ -1,0 +1,11 @@
+[
+ "TRUNCATE \"Profile\", \"Seller\", \"ApiKey\", kv_store CASCADE",
+ "INSERT INTO \"Profile\"(id, \"unsubscribeToken\", \"accountType\", \"enforcementState\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001', 'business', 'good_standing', now())",
+ "INSERT INTO \"Profile\"(id, \"unsubscribeToken\", \"accountType\", \"enforcementState\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000002', 'personal', 'warned', now())",
+ "INSERT INTO \"Profile\"(id, \"unsubscribeToken\", \"accountType\", \"enforcementState\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000003', 'business', 'held', now())",
+ "INSERT INTO \"Profile\"(id, \"unsubscribeToken\", \"accountType\", \"enforcementState\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000004', '00000000-0000-4000-8000-000000000004', 'personal', 'suspended', now())",
+ "INSERT INTO \"Profile\"(id, \"unsubscribeToken\", \"accountType\", \"enforcementState\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000005', '00000000-0000-4000-8000-000000000005', 'business', 'good_standing', now())",
+ "INSERT INTO \"Seller\"(id, name, \"ownerId\") VALUES ('s1', 'Shop \"s1\" Đà', '00000000-0000-4000-8000-000000000001')",
+ "INSERT INTO \"Seller\"(id, name, \"ownerId\") VALUES ('s2', 'Shop \"s2\" Đà', '00000000-0000-4000-8000-000000000002')",
+ "INSERT INTO \"Seller\"(id, name, \"ownerId\") VALUES ('s3', 'Shop \"s3\" Đà', '00000000-0000-4000-8000-000000000003')"
+]

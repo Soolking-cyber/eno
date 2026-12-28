@@ -1,0 +1,318 @@
+{
+ "setup": [
+  "TRUNCATE \"Listing\", \"Conversation\", \"Seller\", \"Profile\", \"Category\", \"TrustEvent\", \"Report\", \"MessageReaction\" CASCADE",
+  "INSERT INTO \"Profile\" (id, \"unsubscribeToken\", \"updatedAt\", \"createdAt\") SELECT ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, 't' || n, now(), now() - interval '400 days' FROM generate_series(1, 40) n",
+  "INSERT INTO \"Category\" (id, slug, name, \"nameVi\", icon, color) VALUES ('c', 'c', 'n', 'n', 'i', 'c')",
+  "INSERT INTO \"Seller\" (id, name, \"ownerId\") VALUES ('g1', 'n', '00000000-0000-4000-8000-000000000001'), ('g2', 'n', '00000000-0000-4000-8000-000000000002'), ('g3', 'n', '00000000-0000-4000-8000-000000000003'), ('g4', 'n', '00000000-0000-4000-8000-000000000004'), ('g5', 'n', '00000000-0000-4000-8000-000000000005'), ('g6', 'n', '00000000-0000-4000-8000-000000000006'), ('g7', 'n', '00000000-0000-4000-8000-000000000007'), ('g8', 'n', '00000000-0000-4000-8000-000000000008'), ('g9', 'n', '00000000-0000-4000-8000-000000000009'), ('g10', 'n', '00000000-0000-4000-8000-000000000010'), ('g11', 'n', '00000000-0000-4000-8000-000000000011'), ('g12', 'n', '00000000-0000-4000-8000-000000000012')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000002', 'manual_adjust', 0, NULL, NULL, now() - interval '1 day')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000002', 'manual_adjust', 0, 'goodwill', NULL, now() - interval '1 day')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000002', 'engagement', 0, 'scam_release:x', NULL, now() - interval '1 day')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000002', 'manual_adjust', 0, ' scam_release:x', NULL, now() - interval '1 day')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000002', 'manual_adjust', 0, 'SCAM_RELEASE:x', NULL, now() - interval '1 day')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000002', 'manual_adjust', 0, 'scam_release', NULL, now() - interval '1 day')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000003', 'manual_adjust', 0, 'scamXrelease:x', NULL, now() - interval '1 day')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000004', 'manual_adjust', 0, 'scam_release:r4', 'r4', now() - interval '10 days')",
+  "UPDATE \"Profile\" SET phone = '+0000000005' WHERE id = '00000000-0000-4000-8000-000000000005'",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r5', 'scam', 'severe', 'confirmed', '00000000-0000-4000-8000-000000000005')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000005', 'report_confirmed', -40, 'scam', 'r5', now() - interval '40 days')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000005', 'manual_adjust', 0, 'scam_release:r5', 'r5', now() - interval '10 days')",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", verified, status) SELECT 'g5active' || n, 't', 'd', 1, 'x', 'x', '[]', 'c', 'g5', now(), n % 2 = 0, 'active' FROM generate_series(1, 9) n",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r6', 'scam', 'severe', 'confirmed', '00000000-0000-4000-8000-000000000006')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000006', 'report_confirmed', -40, 'scam', 'r6', now() - interval '40 days')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000006', 'manual_adjust', 0, 'scam_release:r6', 'r6', now() - interval '10 days')",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r6b', 'scam', 'moderate', 'confirmed', '00000000-0000-4000-8000-000000000006')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000006', 'report_confirmed', -40, 'scam', 'r6b', now() - interval '3 days')",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r6c', 'scam', 'moderate', 'confirmed', '00000000-0000-4000-8000-000000000006')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000006', 'report_confirmed', -40, 'scam', 'r6c', now() - interval '2 days')",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r6d', 'scam', 'moderate', 'confirmed', '00000000-0000-4000-8000-000000000006')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000006', 'report_confirmed', -40, 'scam', 'r6d', now() - interval '1 day')",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", verified, status) SELECT 'g6active' || n, 't', 'd', 1, 'x', 'x', '[]', 'c', 'g6', now(), n % 2 = 0, 'active' FROM generate_series(1, 10) n",
+  "UPDATE \"Profile\" SET phone = '+0000000007' WHERE id = '00000000-0000-4000-8000-000000000007'",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r7', 'scam', 'severe', 'confirmed', '00000000-0000-4000-8000-000000000007')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000007', 'report_confirmed', -40, 'scam', 'r7', now() - interval '40 days')",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r7b', 'scam', 'severe', 'confirmed', '00000000-0000-4000-8000-000000000007')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000007', 'report_confirmed', -40, 'scam', 'r7b', now() - interval '40 days')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000007', 'manual_adjust', 0, 'scam_release:r7', 'r7', now() - interval '10 days')",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", verified, status) SELECT 'g7active' || n, 't', 'd', 1, 'x', 'x', '[]', 'c', 'g7', now(), n % 2 = 0, 'active' FROM generate_series(1, 30) n",
+  "UPDATE \"Profile\" SET phone = '+0000000008' WHERE id = '00000000-0000-4000-8000-000000000008'",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r8', 'scam', 'severe', 'confirmed', '00000000-0000-4000-8000-000000000008')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000008', 'report_confirmed', -40, 'scam', 'r8', now() - interval '5 days')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000008', 'manual_adjust', 0, 'scam_release:r8', 'r8', now() - interval '10 days')",
+  "UPDATE \"Profile\" SET phone = '+0000000009' WHERE id = '00000000-0000-4000-8000-000000000009'",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r9', 'scam', 'severe', 'confirmed', '00000000-0000-4000-8000-000000000009')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000009', 'report_confirmed', -40, 'scam', 'r9', now() - interval '40 days')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000009', 'manual_adjust', 0, 'scam_release:r9', 'r9', now() - interval '10 days')",
+  "UPDATE \"Report\" SET status = 'overturned' WHERE id = 'r9'",
+  "UPDATE \"Profile\" SET phone = '+00000000010' WHERE id = '00000000-0000-4000-8000-000000000010'",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r10', 'scam', 'severe', 'confirmed', '00000000-0000-4000-8000-000000000010')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000010', 'report_confirmed', -40, 'scam', 'r10', now() - interval '40 days')",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r10b', 'scam', 'severe', 'confirmed', '00000000-0000-4000-8000-000000000010')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000010', 'report_confirmed', -40, 'scam', 'r10b', now() - interval '40 days')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000010', 'manual_adjust', 0, 'scam_release:r10', 'r10', now() - interval '10 days')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000010', 'manual_adjust', 0, 'scam_release:r10b', 'r10b', now() - interval '10 days')",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", verified, status) SELECT 'g10active' || n, 't', 'd', 1, 'x', 'x', '[]', 'c', 'g10', now(), n % 2 = 0, 'active' FROM generate_series(1, 3) n",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", verified, status) SELECT 'g10sold' || n, 't', 'd', 1, 'x', 'x', '[]', 'c', 'g10', now(), n % 2 = 0, 'sold' FROM generate_series(1, 20) n",
+  "UPDATE \"Profile\" SET phone = '+00000000011' WHERE id = '00000000-0000-4000-8000-000000000011'",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r11', 'scam', 'severe', 'confirmed', '00000000-0000-4000-8000-000000000011')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000011', 'report_confirmed', -40, 'scam', 'r11', now() - interval '40 days')",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", verified, status) SELECT 'g11active' || n, 't', 'd', 1, 'x', 'x', '[]', 'c', 'g11', now(), n % 2 = 0, 'active' FROM generate_series(1, 2) n",
+  "UPDATE \"Profile\" SET phone = '+00000000012' WHERE id = '00000000-0000-4000-8000-000000000012'",
+  "INSERT INTO \"Report\" (id, reason, severity, status, \"targetProfileId\") VALUES ('r12', 'scam', 'severe', 'confirmed', '00000000-0000-4000-8000-000000000012')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000012', 'report_confirmed', -40, 'scam', 'r12', now() - interval '40 days')",
+  "INSERT INTO \"TrustEvent\" (id, \"subjectProfileId\", type, delta, reason, \"reportId\", \"createdAt\") VALUES (gen_random_uuid()::text, '00000000-0000-4000-8000-000000000012', 'manual_adjust', 0, 'scam_release:', NULL, now() - interval '1 day')"
+ ],
+ "cases": [
+  {
+   "name": "nobody",
+   "owner": null,
+   "seller": "g5",
+   "asked": false,
+   "standing": null,
+   "gate": null
+  },
+  {
+   "name": "nothing",
+   "owner": "00000000-0000-4000-8000-000000000001",
+   "seller": "g1",
+   "asked": false,
+   "charges": [],
+   "score": 70,
+   "standing": null,
+   "gate": null
+  },
+  {
+   "name": "other events",
+   "owner": "00000000-0000-4000-8000-000000000002",
+   "seller": "g2",
+   "asked": false,
+   "charges": [],
+   "score": 70,
+   "standing": null,
+   "gate": null
+  },
+  {
+   "name": "an underscore is any character",
+   "owner": "00000000-0000-4000-8000-000000000003",
+   "seller": "g3",
+   "asked": true,
+   "charges": [],
+   "score": 70,
+   "standing": null,
+   "gate": null
+  },
+  {
+   "name": "a release without a charge",
+   "owner": "00000000-0000-4000-8000-000000000004",
+   "seller": "g4",
+   "asked": true,
+   "charges": [],
+   "score": 70,
+   "standing": null,
+   "gate": null
+  },
+  {
+   "name": "released, good",
+   "owner": "00000000-0000-4000-8000-000000000005",
+   "seller": "g5",
+   "asked": true,
+   "charges": [
+    "released"
+   ],
+   "score": 80,
+   "standing": {
+    "waivesRestricted": true,
+    "limit": 10
+   },
+   "gate": {
+    "waivesRestricted": true,
+    "limit": 10,
+    "active": 9,
+    "remaining": 1
+   }
+  },
+  {
+   "name": "released, low without it",
+   "owner": "00000000-0000-4000-8000-000000000006",
+   "seller": "g6",
+   "asked": true,
+   "charges": [
+    "released"
+   ],
+   "score": 38,
+   "standing": {
+    "waivesRestricted": false,
+    "limit": 10
+   },
+   "gate": {
+    "waivesRestricted": false,
+    "limit": 10,
+    "active": 10,
+    "remaining": 0
+   }
+  },
+  {
+   "name": "one released, one held",
+   "owner": "00000000-0000-4000-8000-000000000007",
+   "seller": "g7",
+   "asked": true,
+   "charges": [
+    "released",
+    "held"
+   ],
+   "score": 53,
+   "standing": {
+    "waivesRestricted": false,
+    "limit": 10
+   },
+   "gate": {
+    "waivesRestricted": false,
+    "limit": 10,
+    "active": 30,
+    "remaining": 0
+   }
+  },
+  {
+   "name": "released before the charge",
+   "owner": "00000000-0000-4000-8000-000000000008",
+   "seller": "g8",
+   "asked": true,
+   "charges": [
+    "held"
+   ],
+   "score": 53,
+   "standing": null,
+   "gate": null
+  },
+  {
+   "name": "overturned since",
+   "owner": "00000000-0000-4000-8000-000000000009",
+   "seller": "g9",
+   "asked": true,
+   "charges": [],
+   "score": 80,
+   "standing": null,
+   "gate": null
+  },
+  {
+   "name": "both released",
+   "owner": "00000000-0000-4000-8000-000000000010",
+   "seller": "g10",
+   "asked": true,
+   "charges": [
+    "released",
+    "released"
+   ],
+   "score": 96,
+   "standing": {
+    "waivesRestricted": true,
+    "limit": 10
+   },
+   "gate": {
+    "waivesRestricted": true,
+    "limit": 10,
+    "active": 3,
+    "remaining": 7
+   }
+  },
+  {
+   "name": "held",
+   "owner": "00000000-0000-4000-8000-000000000011",
+   "seller": "g11",
+   "asked": false,
+   "charges": [
+    "held"
+   ],
+   "score": 53,
+   "standing": null,
+   "gate": null
+  },
+  {
+   "name": "empty key",
+   "owner": "00000000-0000-4000-8000-000000000012",
+   "seller": "g12",
+   "asked": true,
+   "charges": [
+    "held"
+   ],
+   "score": 53,
+   "standing": null,
+   "gate": null
+  },
+  {
+   "name": "no such account",
+   "owner": "00000000-0000-4000-8000-000000000099",
+   "seller": "g99",
+   "asked": false,
+   "charges": null,
+   "score": null,
+   "standing": null,
+   "gate": null
+  }
+ ],
+ "counts": [
+  [
+   "g1",
+   {
+    "waivesRestricted": false,
+    "limit": 10,
+    "active": 0,
+    "remaining": 10
+   }
+  ],
+  [
+   "g5",
+   {
+    "waivesRestricted": true,
+    "limit": 10,
+    "active": 9,
+    "remaining": 1
+   }
+  ],
+  [
+   "g6",
+   {
+    "waivesRestricted": false,
+    "limit": 10,
+    "active": 10,
+    "remaining": 0
+   }
+  ],
+  [
+   "g7",
+   {
+    "waivesRestricted": false,
+    "limit": 10,
+    "active": 30,
+    "remaining": 0
+   }
+  ],
+  [
+   "g10",
+   {
+    "waivesRestricted": false,
+    "limit": 10,
+    "active": 3,
+    "remaining": 7
+   }
+  ],
+  [
+   "missing",
+   {
+    "waivesRestricted": false,
+    "limit": 10,
+    "active": 0,
+    "remaining": 10
+   }
+  ],
+  [
+   "",
+   {
+    "waivesRestricted": false,
+    "limit": 10,
+    "active": 0,
+    "remaining": 10
+   }
+  ]
+ ],
+ "down": "throws"
+}

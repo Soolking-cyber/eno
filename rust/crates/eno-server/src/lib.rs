@@ -13,7 +13,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::get,
 };
-use eno_core::cx::{Config, Cx};
+use eno_core::cx::Config;
 use eno_db::{Db, DbConfig};
 use eno_geo::{Geo, GoogleKey, Services};
 use eno_guard::{Guard, Secret, Settings, as_next_sends, guard, not_here};
@@ -151,10 +151,7 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
     if let Some(db) = &db {
         ported = ported
             .merge(eno_geo::counted_routes(&pilot.geo, db, pilot.google))
-            .merge(eno_ai::routes::translate::routes().with_state(Cx {
-                db: db.clone(),
-                config: pilot.config,
-            }));
+            .merge(eno_ai::routes::translate::routes(db.clone(), pilot.config));
     }
     let routes = guarded(
         as_next_sends(ported)

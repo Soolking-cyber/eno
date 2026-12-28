@@ -1,0 +1,115 @@
+{"AND":[{"searchText":{"contains":"penthouse"}}]}
+{"AND":[{"searchText":{"contains":"house"}},{"AND":[{"searchText":{"contains":"phu"}},{"OR":[{"searchText":{"startsWith":"phu"}},{"searchText":{"contains":" phu"}},{"searchText":{"contains":"-phu"}},{"searchText":{"contains":"/phu"}},{"searchText":{"contains":"(phu"}},{"searchText":{"contains":",phu"}},{"searchText":{"contains":".phu"}},{"searchText":{"contains":"&phu"}}]}]},{"searchText":{"contains":"nhuan"}}]}
+{"AND":[{"searchText":{"contains":"zzzz"}}]}
+{"listingType":"job"}
+{"AND":[{"OR":[{"searchText":{"contains":"teaching"}},{"AND":[{"searchText":{"contains":"teacher"}},{"OR":[{"searchText":{"startsWith":"teacher"}},{"searchText":{"contains":" teacher"}},{"searchText":{"contains":"-teacher"}},{"searchText":{"contains":"/teacher"}},{"searchText":{"contains":"(teacher"}},{"searchText":{"contains":",teacher"}},{"searchText":{"contains":".teacher"}},{"searchText":{"contains":"&teacher"}}]}]},{"AND":[{"searchText":{"contains":"giao vien"}},{"OR":[{"searchText":{"startsWith":"giao vien"}},{"searchText":{"contains":" giao vien"}},{"searchText":{"contains":"-giao vien"}},{"searchText":{"contains":"/giao vien"}},{"searchText":{"contains":"(giao vien"}},{"searchText":{"contains":",giao vien"}},{"searchText":{"contains":".giao vien"}},{"searchText":{"contains":"&giao vien"}}]}]}]}]}
+{"AND":[{"searchText":{"contains":"furniture"}}]}
+{"AND":[{"searchText":{"contains":"quan"}}]}
+{"AND":[{"searchText":{"contains":"iphone"}},{"AND":[{"searchText":{"contains":"13"}},{"OR":[{"searchText":{"startsWith":"13"}},{"searchText":{"contains":" 13"}},{"searchText":{"contains":"-13"}},{"searchText":{"contains":"/13"}},{"searchText":{"contains":"(13"}},{"searchText":{"contains":",13"}},{"searchText":{"contains":".13"}},{"searchText":{"contains":"&13"}}]}]},{"AND":[{"searchText":{"contains":"pro"}},{"OR":[{"searchText":{"startsWith":"pro"}},{"searchText":{"contains":" pro"}},{"searchText":{"contains":"-pro"}},{"searchText":{"contains":"/pro"}},{"searchText":{"contains":"(pro"}},{"searchText":{"contains":",pro"}},{"searchText":{"contains":".pro"}},{"searchText":{"contains":"&pro"}}]}]},{"AND":[{"searchText":{"contains":"max"}},{"OR":[{"searchText":{"startsWith":"max"}},{"searchText":{"contains":" max"}},{"searchText":{"contains":"-max"}},{"searchText":{"contains":"/max"}},{"searchText":{"contains":"(max"}},{"searchText":{"contains":",max"}},{"searchText":{"contains":".max"}},{"searchText":{"contains":"&max"}}]}]}]}
+{"AND":[{"AND":[{"searchText":{"contains":"cu"}},{"OR":[{"searchText":{"startsWith":"cu"}},{"searchText":{"contains":" cu"}},{"searchText":{"contains":"-cu"}},{"searchText":{"contains":"/cu"}},{"searchText":{"contains":"(cu"}},{"searchText":{"contains":",cu"}},{"searchText":{"contains":".cu"}},{"searchText":{"contains":"&cu"}}]}]},{"AND":[{"searchText":{"contains":"dau"}},{"OR":[{"searchText":{"startsWith":"dau"}},{"searchText":{"contains":" dau"}},{"searchText":{"contains":"-dau"}},{"searchText":{"contains":"/dau"}},{"searchText":{"contains":"(dau"}},{"searchText":{"contains":",dau"}},{"searchText":{"contains":".dau"}},{"searchText":{"contains":"&dau"}}]}]}]}
+{"AND":[{"OR":[{"AND":[{"searchText":{"contains":"xe may"}},{"OR":[{"searchText":{"startsWith":"xe may"}},{"searchText":{"contains":" xe may"}},{"searchText":{"contains":"-xe may"}},{"searchText":{"contains":"/xe may"}},{"searchText":{"contains":"(xe may"}},{"searchText":{"contains":",xe may"}},{"searchText":{"contains":".xe may"}},{"searchText":{"contains":"&xe may"}}]}]},{"AND":[{"searchText":{"contains":"motorbike"}},{"OR":[{"searchText":{"startsWith":"motorbike"}},{"searchText":{"contains":" motorbike"}},{"searchText":{"contains":"-motorbike"}},{"searchText":{"contains":"/motorbike"}},{"searchText":{"contains":"(motorbike"}},{"searchText":{"contains":",motorbike"}},{"searchText":{"contains":".motorbike"}},{"searchText":{"contains":"&motorbike"}}]}]},{"AND":[{"searchText":{"contains":"motorcycle"}},{"OR":[{"searchText":{"startsWith":"motorcycle"}},{"searchText":{"contains":" motorcycle"}},{"searchText":{"contains":"-motorcycle"}},{"searchText":{"contains":"/motorcycle"}},{"searchText":{"contains":"(motorcycle"}},{"searchText":{"contains":",motorcycle"}},{"searchText":{"contains":".motorcycle"}},{"searchText":{"contains":"&motorcycle"}}]}]},{"AND":[{"searchText":{"contains":"xe tay ga"}},{"OR":[{"searchText":{"startsWith":"xe tay ga"}},{"searchText":{"contains":" xe tay ga"}},{"searchText":{"contains":"-xe tay ga"}},{"searchText":{"contains":"/xe tay ga"}},{"searchText":{"contains":"(xe tay ga"}},{"searchText":{"contains":",xe tay ga"}},{"searchText":{"contains":".xe tay ga"}},{"searchText":{"contains":"&xe tay ga"}}]}]},{"AND":[{"searchText":{"contains":"xe ga"}},{"OR":[{"searchText":{"startsWith":"xe ga"}},{"searchText":{"contains":" xe ga"}},{"searchText":{"contains":"-xe ga"}},{"searchText":{"contains":"/xe ga"}},{"searchText":{"contains":"(xe ga"}},{"searchText":{"contains":",xe ga"}},{"searchText":{"contains":".xe ga"}},{"searchText":{"contains":"&xe ga"}}]}]},{"AND":[{"searchText":{"contains":"xe so"}},{"OR":[{"searchText":{"startsWith":"xe so"}},{"searchText":{"contains":" xe so"}},{"searchText":{"contains":"-xe so"}},{"searchText":{"contains":"/xe so"}},{"searchText":{"contains":"(xe so"}},{"searchText":{"contains":",xe so"}},{"searchText":{"contains":".xe so"}},{"searchText":{"contains":"&xe so"}}]}]}]}]}
+{"AND":[{"searchText":{"contains":"honda"}},{"searchText":{"contains":"wave"}}]}
+{"AND":[{"searchText":{"contains":"a_b%"}}]}
+{"AND":[{"searchText":{"contains":"100%"}}]}
+{"AND":[{"AND":[{"searchText":{"contains":"x\\y"}},{"OR":[{"searchText":{"startsWith":"x\\y"}},{"searchText":{"contains":" x\\y"}},{"searchText":{"contains":"-x\\y"}},{"searchText":{"contains":"/x\\y"}},{"searchText":{"contains":"(x\\y"}},{"searchText":{"contains":",x\\y"}},{"searchText":{"contains":".x\\y"}},{"searchText":{"contains":"&x\\y"}}]}]}]}
+{"AND":[{"OR":[{"AND":[{"searchText":{"contains":"tu lanh"}},{"OR":[{"searchText":{"startsWith":"tu lanh"}},{"searchText":{"contains":" tu lanh"}},{"searchText":{"contains":"-tu lanh"}},{"searchText":{"contains":"/tu lanh"}},{"searchText":{"contains":"(tu lanh"}},{"searchText":{"contains":",tu lanh"}},{"searchText":{"contains":".tu lanh"}},{"searchText":{"contains":"&tu lanh"}}]}]},{"AND":[{"searchText":{"contains":"fridge"}},{"OR":[{"searchText":{"startsWith":"fridge"}},{"searchText":{"contains":" fridge"}},{"searchText":{"contains":"-fridge"}},{"searchText":{"contains":"/fridge"}},{"searchText":{"contains":"(fridge"}},{"searchText":{"contains":",fridge"}},{"searchText":{"contains":".fridge"}},{"searchText":{"contains":"&fridge"}}]}]},{"AND":[{"searchText":{"contains":"refrigerator"}},{"OR":[{"searchText":{"startsWith":"refrigerator"}},{"searchText":{"contains":" refrigerator"}},{"searchText":{"contains":"-refrigerator"}},{"searchText":{"contains":"/refrigerator"}},{"searchText":{"contains":"(refrigerator"}},{"searchText":{"contains":",refrigerator"}},{"searchText":{"contains":".refrigerator"}},{"searchText":{"contains":"&refrigerator"}}]}]}]}]}
+{"AND":[{"OR":[{"searchText":{"contains":"sofa"}},{"AND":[{"searchText":{"contains":"couch"}},{"OR":[{"searchText":{"startsWith":"couch"}},{"searchText":{"contains":" couch"}},{"searchText":{"contains":"-couch"}},{"searchText":{"contains":"/couch"}},{"searchText":{"contains":"(couch"}},{"searchText":{"contains":",couch"}},{"searchText":{"contains":".couch"}},{"searchText":{"contains":"&couch"}}]}]},{"AND":[{"searchText":{"contains":"ghe sofa"}},{"OR":[{"searchText":{"startsWith":"ghe sofa"}},{"searchText":{"contains":" ghe sofa"}},{"searchText":{"contains":"-ghe sofa"}},{"searchText":{"contains":"/ghe sofa"}},{"searchText":{"contains":"(ghe sofa"}},{"searchText":{"contains":",ghe sofa"}},{"searchText":{"contains":".ghe sofa"}},{"searchText":{"contains":"&ghe sofa"}}]}]}]},{"OR":[{"city":{"contains":"Hà Nội"}},{"city":{"contains":"Ha Noi"}},{"city":{"contains":"Hanoi"}},{"AND":[{"searchText":{"contains":"ha noi"}},{"OR":[{"searchText":{"startsWith":"ha noi"}},{"searchText":{"contains":" ha noi"}},{"searchText":{"contains":"-ha noi"}},{"searchText":{"contains":"/ha noi"}},{"searchText":{"contains":"(ha noi"}},{"searchText":{"contains":",ha noi"}},{"searchText":{"contains":".ha noi"}},{"searchText":{"contains":"&ha noi"}}]}]},{"AND":[{"searchText":{"contains":"hanoi"}},{"OR":[{"searchText":{"startsWith":"hanoi"}},{"searchText":{"contains":" hanoi"}},{"searchText":{"contains":"-hanoi"}},{"searchText":{"contains":"/hanoi"}},{"searchText":{"contains":"(hanoi"}},{"searchText":{"contains":",hanoi"}},{"searchText":{"contains":".hanoi"}},{"searchText":{"contains":"&hanoi"}}]}]}]}]}
+{"AND":[{"OR":[{"searchText":{"contains":"apartment"}},{"AND":[{"searchText":{"contains":"can ho"}},{"OR":[{"searchText":{"startsWith":"can ho"}},{"searchText":{"contains":" can ho"}},{"searchText":{"contains":"-can ho"}},{"searchText":{"contains":"/can ho"}},{"searchText":{"contains":"(can ho"}},{"searchText":{"contains":",can ho"}},{"searchText":{"contains":".can ho"}},{"searchText":{"contains":"&can ho"}}]}]},{"AND":[{"searchText":{"contains":"chung cu"}},{"OR":[{"searchText":{"startsWith":"chung cu"}},{"searchText":{"contains":" chung cu"}},{"searchText":{"contains":"-chung cu"}},{"searchText":{"contains":"/chung cu"}},{"searchText":{"contains":"(chung cu"}},{"searchText":{"contains":",chung cu"}},{"searchText":{"contains":".chung cu"}},{"searchText":{"contains":"&chung cu"}}]}]},{"AND":[{"searchText":{"contains":"condo"}},{"OR":[{"searchText":{"startsWith":"condo"}},{"searchText":{"contains":" condo"}},{"searchText":{"contains":"-condo"}},{"searchText":{"contains":"/condo"}},{"searchText":{"contains":"(condo"}},{"searchText":{"contains":",condo"}},{"searchText":{"contains":".condo"}},{"searchText":{"contains":"&condo"}}]}]}]},{"searchText":{"contains":"thao"}},{"searchText":{"contains":"dien"}}]}
+{"AND":[{"OR":[{"searchText":{"contains":"teacher"}},{"AND":[{"searchText":{"contains":"teaching"}},{"OR":[{"searchText":{"startsWith":"teaching"}},{"searchText":{"contains":" teaching"}},{"searchText":{"contains":"-teaching"}},{"searchText":{"contains":"/teaching"}},{"searchText":{"contains":"(teaching"}},{"searchText":{"contains":",teaching"}},{"searchText":{"contains":".teaching"}},{"searchText":{"contains":"&teaching"}}]}]},{"AND":[{"searchText":{"contains":"giao vien"}},{"OR":[{"searchText":{"startsWith":"giao vien"}},{"searchText":{"contains":" giao vien"}},{"searchText":{"contains":"-giao vien"}},{"searchText":{"contains":"/giao vien"}},{"searchText":{"contains":"(giao vien"}},{"searchText":{"contains":",giao vien"}},{"searchText":{"contains":".giao vien"}},{"searchText":{"contains":"&giao vien"}}]}]}]}]}
+{"AND":[{"searchText":{"contains":"sale"}}]}
+{"searchText":{"contains":"e"}}
+{"AND":[{"AND":[{"searchText":{"contains":"🚲"}},{"OR":[{"searchText":{"startsWith":"🚲"}},{"searchText":{"contains":" 🚲"}},{"searchText":{"contains":"-🚲"}},{"searchText":{"contains":"/🚲"}},{"searchText":{"contains":"(🚲"}},{"searchText":{"contains":",🚲"}},{"searchText":{"contains":".🚲"}},{"searchText":{"contains":"&🚲"}}]}]}]}
+{"AND":[{"AND":[{"searchText":{"contains":"nha"}},{"OR":[{"searchText":{"startsWith":"nha"}},{"searchText":{"contains":" nha"}},{"searchText":{"contains":"-nha"}},{"searchText":{"contains":"/nha"}},{"searchText":{"contains":"(nha"}},{"searchText":{"contains":",nha"}},{"searchText":{"contains":".nha"}},{"searchText":{"contains":"&nha"}}]}]},{"AND":[{"searchText":{"contains":"phu"}},{"OR":[{"searchText":{"startsWith":"phu"}},{"searchText":{"contains":" phu"}},{"searchText":{"contains":"-phu"}},{"searchText":{"contains":"/phu"}},{"searchText":{"contains":"(phu"}},{"searchText":{"contains":",phu"}},{"searchText":{"contains":".phu"}},{"searchText":{"contains":"&phu"}}]}]},{"AND":[{"searchText":{"contains":"my"}},{"OR":[{"searchText":{"startsWith":"my"}},{"searchText":{"contains":" my"}},{"searchText":{"contains":"-my"}},{"searchText":{"contains":"/my"}},{"searchText":{"contains":"(my"}},{"searchText":{"contains":",my"}},{"searchText":{"contains":".my"}},{"searchText":{"contains":"&my"}}]}]},{"searchText":{"contains":"hung"}}]}
+{"AND":[{"AND":[{"searchText":{"contains":"nha"}},{"OR":[{"searchText":{"startsWith":"nha"}},{"searchText":{"contains":" nha"}},{"searchText":{"contains":"-nha"}},{"searchText":{"contains":"/nha"}},{"searchText":{"contains":"(nha"}},{"searchText":{"contains":",nha"}},{"searchText":{"contains":".nha"}},{"searchText":{"contains":"&nha"}}]}]}]}
+{"AND":[{"searchText":{"contains":"wave"}}]}
+{"AND":[{"searchText":{"contains":"watch"}},{"AND":[{"searchText":{"contains":"s8"}},{"OR":[{"searchText":{"startsWith":"s8"}},{"searchText":{"contains":" s8"}},{"searchText":{"contains":"-s8"}},{"searchText":{"contains":"/s8"}},{"searchText":{"contains":"(s8"}},{"searchText":{"contains":",s8"}},{"searchText":{"contains":".s8"}},{"searchText":{"contains":"&s8"}}]}]}]}
+{"AND":[{"AND":[{"searchText":{"contains":"but"}},{"OR":[{"searchText":{"startsWith":"but"}},{"searchText":{"contains":" but"}},{"searchText":{"contains":"-but"}},{"searchText":{"contains":"/but"}},{"searchText":{"contains":"(but"}},{"searchText":{"contains":",but"}},{"searchText":{"contains":".but"}},{"searchText":{"contains":"&but"}}]}]}]}
+{"AND":[{"NOT":{"AND":[{"searchText":{"contains":"xanh"}},{"OR":[{"searchText":{"startsWith":"xanh"}},{"searchText":{"contains":" xanh"}},{"searchText":{"contains":"-xanh"}},{"searchText":{"contains":"/xanh"}},{"searchText":{"contains":"(xanh"}},{"searchText":{"contains":",xanh"}},{"searchText":{"contains":".xanh"}},{"searchText":{"contains":"&xanh"}}]}]}}]}
+{"AND":[{"NOT":{"AND":[{"searchText":{"contains":"wave"}},{"OR":[{"searchText":{"startsWith":"wave"}},{"searchText":{"contains":" wave"}},{"searchText":{"contains":"-wave"}},{"searchText":{"contains":"/wave"}},{"searchText":{"contains":"(wave"}},{"searchText":{"contains":",wave"}},{"searchText":{"contains":".wave"}},{"searchText":{"contains":"&wave"}}]}]}}]}
+{"AND":[{"AND":[{"searchText":{"contains":"20"}},{"OR":[{"searchText":{"startsWith":"20"}},{"searchText":{"contains":" 20"}},{"searchText":{"contains":"-20"}},{"searchText":{"contains":"/20"}},{"searchText":{"contains":"(20"}},{"searchText":{"contains":",20"}},{"searchText":{"contains":".20"}},{"searchText":{"contains":"&20"}}]}]},{"searchText":{"contains":"-30%"}}]}
+{"price":{"lte":9000000}}
+{"subcategorySlug":"room-rental"}
+{"OR":[{"model":"iPhone"},{"model":{"startsWith":"iPhone "}}]}
+{"OR":[{"attributes":{"contains":"\"bathrooms\":\"4\""}},{"facetTokens":{"contains":"|bathrooms:4|"}}]}
+{"OR":[{"searchText":{"contains":"house"}}]}
+{"sellerId":{"notIn":["shop1","shop2"]}}
+{"mileageKm":{"gte":2012,"lte":2021}}
+{"year":{"lte":60}}
+{"subcategorySlug":"job-other"}
+{"OR":[{"attributes":{"contains":"\"experience\":\"over-5-years\""}},{"facetTokens":{"contains":"|experience:over-5-years|"}}]}
+{"sellerId":"shop2"}
+{"salaryM":{"gte":10}}
+{"OR":[{"attributes":{"contains":"\"warranty\":\"no\""}},{"facetTokens":{"contains":"|warranty:no|"}}]}
+{"OR":[{"attributes":{"contains":"\"color\":\"red\""}},{"facetTokens":{"contains":"|color:red|"}}]}
+{"price":{"gte":500001}}
+{"OR":[{"attributes":{"contains":"\"subject\":\"cambridge\""}},{"facetTokens":{"contains":"|subject:cambridge|"}}]}
+{"subcategorySlug":"cameras"}
+{"OR":[{"attributes":{"contains":"\"condition\":\"used\""}},{"facetTokens":{"contains":"|condition:used|"}}]}
+{"categoryId":"c5"}
+{"AND":[{"searchText":{"contains":"penthouse"}},{"searchText":{"contains":"quan"}}]}
+{"subcategorySlug":"visa-legal"}
+{"OR":[{"attributes":{"contains":"\"visaEntryType\":\"single\""}},{"facetTokens":{"contains":"|visaEntryType:single|"}}]}
+{"subcategorySlug":"fitness-pt"}
+{"OR":[{"attributes":{"contains":"\"serviceLocation\":\"online\""}},{"facetTokens":{"contains":"|serviceLocation:online|"}}]}
+{"OR":[{"attributes":{"contains":"\"video\":\"has-video\""}},{"facetTokens":{"contains":"|video:has-video|"}}]}
+{"OR":[{"facetTokens":{"contains":"|workIn:p-66|"}},{"facetTokens":{"contains":"|workIn:anywhere|"}}]}
+{"price":{"lte":600000}}
+{"subcategorySlug":"english"}
+{"OR":[{"attributes":{"contains":"\"color\":\"blue\""}},{"facetTokens":{"contains":"|color:blue|"}}]}
+{"subcategorySlug":"house-rental"}
+{"OR":[{"attributes":{"contains":"\"bedrooms\":\"5\""}},{"facetTokens":{"contains":"|bedrooms:5|"}}]}
+{"model":"iPhone 17"}
+{"price":{"gte":1,"lte":9000000}}
+{"OR":[{"attributes":{"contains":"\"condition\":\"new\""}},{"facetTokens":{"contains":"|condition:new|"}}]}
+{"OR":[{"attributes":{"contains":"\"warranty\":\"yes\""}},{"facetTokens":{"contains":"|warranty:yes|"}}]}
+{"subcategorySlug":"bicycle"}
+{"year":{"gte":10}}
+{"mileageKm":{"lte":60}}
+{"subcategorySlug":"ebike-scooter"}
+{"price":{"gte":1,"lte":600000}}
+{"subcategorySlug":"service-other"}
+{"OR":[{"attributes":{"contains":"\"serviceLocation\":\"at-customer\""}},{"facetTokens":{"contains":"|serviceLocation:at-customer|"}}]}
+{"subcategorySlug":"smartwatch"}
+{"subcategorySlug":"audio"}
+{"OR":[{"model":"Apple Watch"},{"model":{"startsWith":"Apple Watch "}}]}
+{"OR":[{"attributes":{"contains":"\"rentalPeriod\":\"long-term\""}},{"facetTokens":{"contains":"|rentalPeriod:long-term|"}}]}
+{"subcategorySlug":"beauty-wellness"}
+{"OR":[{"attributes":{"contains":"\"providerType\":\"individual\""}},{"facetTokens":{"contains":"|providerType:individual|"}}]}
+{"subcategorySlug":"trades-labor"}
+{"OR":[{"attributes":{"contains":"\"jobtype\":\"temporary\""}},{"facetTokens":{"contains":"|jobtype:temporary|"}}]}
+{"price":{"gte":1000000}}
+{"OR":[{"attributes":{"contains":"\"color\":\"black\""}},{"facetTokens":{"contains":"|color:black|"}}]}
+{"OR":[{"searchText":{"contains":"trieu"}}]}
+{"salaryM":{"gte":2012,"lte":2021}}
+{"OR":[{"attributes":{"contains":"\"coverSlot\":\"sat-pm\""}},{"facetTokens":{"contains":"|coverSlot:sat-pm|"}}]}
+{"OR":[{"attributes":{"contains":"\"cover\":\"open\""}},{"facetTokens":{"contains":"|cover:open|"}}]}
+{"OR":[{"attributes":{"contains":"\"furnishing\":\"partly\""}},{"facetTokens":{"contains":"|furnishing:partly|"}}]}
+{"OR":[{"attributes":{"contains":"\"jobtype\":\"remote\""}},{"facetTokens":{"contains":"|jobtype:remote|"}}]}
+{"OR":[{"attributes":{"contains":"\"english\":\"required\""}},{"facetTokens":{"contains":"|english:required|"}}]}
+{"OR":[{"attributes":{"contains":"\"jobtype\":\"freelance\""}},{"facetTokens":{"contains":"|jobtype:freelance|"}}]}
+{"OR":[{"attributes":{"contains":"\"color\":\"other\""}},{"facetTokens":{"contains":"|color:other|"}}]}
+{"OR":[{"attributes":{"contains":"\"jobtype\":\"fulltime\""}},{"facetTokens":{"contains":"|jobtype:fulltime|"}}]}
+{"subcategorySlug":"it-design"}
+{"OR":[{"attributes":{"contains":"\"workMode\":\"remote\""}},{"facetTokens":{"contains":"|workMode:remote|"}}]}
+{"OR":[{"facetTokens":{"contains":"|coverArea:hn-hoan-kiem|"}},{"facetTokens":{"contains":"|coverArea:ha-noi|"}}]}
+{"price":{"gte":500001,"lte":600000}}
+{"subcategorySlug":"subjects"}
+{"OR":[{"attributes":{"contains":"\"experience\":\"1-3-years\""}},{"facetTokens":{"contains":"|experience:1-3-years|"}}]}
+{"OR":[{"attributes":{"contains":"\"ageGroup\":\"adults\""}},{"facetTokens":{"contains":"|ageGroup:adults|"}}]}
+{"postedAt":{"gte":"2026-12-24T07:40:00.000Z"}}
+{"OR":[{"attributes":{"contains":"\"workMode\":\"on-site\""}},{"facetTokens":{"contains":"|workMode:on-site|"}}]}
+{"subcategorySlug":"marketing-media"}
+{"subcategorySlug":"motorbike"}
+{"OR":[{"attributes":{"contains":"\"origin\":\"domestic\""}},{"facetTokens":{"contains":"|origin:domestic|"}}]}
+{"OR":[{"AND":[{"searchText":{"contains":"cu"}},{"OR":[{"searchText":{"startsWith":"cu"}},{"searchText":{"contains":" cu"}},{"searchText":{"contains":"-cu"}},{"searchText":{"contains":"/cu"}},{"searchText":{"contains":"(cu"}},{"searchText":{"contains":",cu"}},{"searchText":{"contains":".cu"}},{"searchText":{"contains":"&cu"}}]}]},{"AND":[{"searchText":{"contains":"dau"}},{"OR":[{"searchText":{"startsWith":"dau"}},{"searchText":{"contains":" dau"}},{"searchText":{"contains":"-dau"}},{"searchText":{"contains":"/dau"}},{"searchText":{"contains":"(dau"}},{"searchText":{"contains":",dau"}},{"searchText":{"contains":".dau"}},{"searchText":{"contains":"&dau"}}]}]}]}
+{"OR":[{"attributes":{"contains":"\"serviceLocation\":\"at-provider\""}},{"facetTokens":{"contains":"|serviceLocation:at-provider|"}}]}
+{"OR":[{"attributes":{"contains":"\"providerType\":\"business\""}},{"facetTokens":{"contains":"|providerType:business|"}}]}
+{"mileageKm":{"gte":10}}
+{"OR":[{"model":"Wa"},{"model":{"startsWith":"Wa "}}]}
+{"price":{"gte":1000000,"lte":600000}}
+{"subcategorySlug":"hotel-short-stay"}
+{"subcategorySlug":"moving-delivery"}
+{"subcategorySlug":"photography"}
+{"OR":[{"attributes":{"contains":"\"rentalPeriod\":\"daily\""}},{"facetTokens":{"contains":"|rentalPeriod:daily|"}},{"listingType":"rent","priceUnit":{"in":["VND/day"]}}]}
+{"subcategorySlug":"legal-permits"}
+{"OR":[{"attributes":{"contains":"\"priceBasis\":\"hourly\""}},{"facetTokens":{"contains":"|priceBasis:hourly|"}}]}

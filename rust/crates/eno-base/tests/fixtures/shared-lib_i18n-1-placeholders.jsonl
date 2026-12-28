@@ -1,480 +1,800 @@
 {"f":"number","a":" ","out":{"text":" ","names":[]}}
 {"f":"restore","a":" ","names":["$&"],"out":" "}
 {"f":"intact","a":"Предложение {цена}, наличные","b":"Offer {price}, cash","out":false}
+{"f":"safe","a":"Предложение {цена}, наличные","b":"Offer {price}, cash","out":"Предложение {price}, наличные"}
+{"f":"fill","a":"Предложение {цена}, наличные","b":"Offer {price}, cash","values":{"0":"Combo {n} món","n":"Combo {n} món","v1":"","constructor":"3"},"out":"Предложение {price}, наличные"}
 {"f":"number","a":"{99999999999999999999999}","out":{"text":"{99999999999999999999999}","names":[]}}
 {"f":"restore","a":"{99999999999999999999999}","names":["title",""],"out":"{99999999999999999999999}"}
 {"f":"intact","a":"可用","b":"{n} available","out":false}
+{"f":"safe","a":"可用","b":"{n} available","out":"{n} available"}
+{"f":"fill","a":"可用","b":"{n} available","values":{"price":"Combo {n} món","title":"$&","v1":"3","constructor":"3","размер M":"Combo {n} món"},"out":"{n} available"}
 {"f":"number","a":"🏠","out":{"text":"🏠","names":[]}}
 {"f":"restore","a":"🏠","names":[""],"out":"🏠"}
 {"f":"intact","a":"{a} {b}","b":"{n}","out":false}
+{"f":"safe","a":"{a} {b}","b":"{n}","out":"{n}"}
+{"f":"fill","a":"{a} {b}","b":"{n}","values":{"0":"3","price":"Combo {n} món","n":"x","title":"Combo {n} món","v1":"3"},"out":"x"}
 {"f":"number","a":"{1a}{цена}🏠","out":{"text":"{1a}{цена}🏠","names":[]}}
 {"f":"restore","a":"{1a}{цена}🏠","names":[],"out":"{1a}{цена}🏠"}
 {"f":"intact","a":"{x} {y}","b":"{n} of {n}","out":false}
+{"f":"safe","a":"{x} {y}","b":"{n} of {n}","out":"{n} {n}"}
+{"f":"fill","a":"{x} {y}","b":"{n} of {n}","values":{"0":"$&","price":"","v1":"$&","p":"","constructor":"$&"},"out":"{n} {n}"}
 {"f":"number","a":" ","out":{"text":" ","names":[]}}
 {"f":"restore","a":" ","names":["$&","title"],"out":" "}
 {"f":"intact","a":"{{x}}","b":"{n}","out":false}
+{"f":"safe","a":"{{x}}","b":"{n}","out":"{{n}}"}
+{"f":"fill","a":"{{x}}","b":"{n}","values":{"0":"","title":"","v1":""},"out":"{{n}}"}
 {"f":"number","a":"{v1}ß{constructor}{ 2}","out":{"text":"{0}ß{1}{ 2}","names":["v1","constructor"]}}
 {"f":"restore","a":"{v1}ß{constructor}{ 2}","names":["title","$&"],"out":"{v1}ß{constructor}{ 2}"}
 {"f":"intact","a":"Футболка {размер M}","b":"T-shirt {size M}","out":true}
+{"f":"safe","a":"Футболка {размер M}","b":"T-shirt {size M}","out":"Футболка {размер M}"}
+{"f":"fill","a":"Футболка {размер M}","b":"T-shirt {size M}","values":{"0":"3","price":"3","n":"Combo {n} món","title":"Combo {n} món","v1":"3","p":"Combo {n} món","размер M":"3"},"out":"Футболка 3"}
 {"f":"number","a":"｛0｝{constructor}🏠ß","out":{"text":"｛0｝{0}🏠ß","names":["constructor"]}}
 {"f":"restore","a":"｛0｝{constructor}🏠ß","names":["","price",""],"out":"{}{constructor}🏠ß"}
 {"f":"intact","a":"{}","b":"{a}","out":false}
+{"f":"safe","a":"{}","b":"{a}","out":"{a}"}
+{"f":"fill","a":"{}","b":"{a}","values":{"title":"Combo {n} món","v1":"Combo {n} món","p":"Combo {n} món","constructor":"x","размер M":"3"},"out":"{a}"}
 {"f":"number","a":"$1{v1}$1","out":{"text":"$1{0}$1","names":["v1"]}}
 {"f":"restore","a":"$1{v1}$1","names":["title","title"],"out":"$1{v1}$1"}
 {"f":"intact","a":"{n} шт. {размер M}","b":"{n} items {size M}","out":true}
+{"f":"safe","a":"{n} шт. {размер M}","b":"{n} items {size M}","out":"{n} шт. {размер M}"}
+{"f":"fill","a":"{n} шт. {размер M}","b":"{n} items {size M}","values":{"0":"$&","n":"","p":"$&","x":"","constructor":"$&"},"out":" шт. {размер M}"}
 {"f":"number","a":"{title}}}ß","out":{"text":"{0}}}ß","names":["title"]}}
 {"f":"restore","a":"{title}}}ß","names":[],"out":"{title}}}ß"}
 {"f":"intact","a":"{title} — фото {n}","b":"{title} — photo {n}","out":true}
+{"f":"safe","a":"{title} — фото {n}","b":"{title} — photo {n}","out":"{title} — фото {n}"}
+{"f":"fill","a":"{title} — фото {n}","b":"{title} — photo {n}","values":{"price":"","n":"Combo {n} món","title":"Combo {n} món","p":"","x":"3","размер M":""},"out":"Combo {n} món — фото Combo {n} món"}
 {"f":"number","a":"}}Offer ","out":{"text":"}}Offer ","names":[]}}
 {"f":"restore","a":"}}Offer ","names":[""],"out":"}}Offer "}
 {"f":"intact","a":"Цена: $&","b":"Price: {p}","out":false}
+{"f":"safe","a":"Цена: $&","b":"Price: {p}","out":"Price: {p}"}
+{"f":"fill","a":"Цена: $&","b":"Price: {p}","values":{"price":"$&","title":"3","p":"","x":"3","constructor":"Combo {n} món","размер M":"Combo {n} món"},"out":"Price: "}
 {"f":"number","a":"{v1}$&{0｝","out":{"text":"{0}$&{0｝","names":["v1"]}}
 {"f":"restore","a":"{v1}$&{0｝","names":["price"],"out":"{v1}$&{price}"}
 {"f":"intact","a":"{y}{n}{{{n}","b":"","out":true}
+{"f":"safe","a":"{y}{n}{{{n}","b":"","out":"{y}{n}{{{n}"}
+{"f":"fill","a":"{y}{n}{{{n}","b":"","values":{"0":"","price":"Combo {n} món","n":"","v1":"Combo {n} món","p":"Combo {n} món","constructor":"","размер M":"Combo {n} món"},"out":"{y}{{"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["title","title",""],"out":""}
 {"f":"intact","a":"｛ 1 }{}","b":"}}","out":true}
+{"f":"safe","a":"｛ 1 }{}","b":"}}","out":"｛ 1 }{}"}
+{"f":"fill","a":"｛ 1 }{}","b":"}}","values":{"0":"Combo {n} món","price":"Combo {n} món","n":"3","title":"Combo {n} món","x":""},"out":"｛ 1 }{}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[""],"out":""}
 {"f":"intact","a":"{x}","b":" {price}{x}","out":false}
+{"f":"safe","a":"{x}","b":" {price}{x}","out":" {price}{x}"}
+{"f":"fill","a":"{x}","b":" {price}{x}","values":{"price":"","v1":"Combo {n} món"},"out":" {x}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[""],"out":""}
 {"f":"intact","a":"","b":"｛ 1 }","out":true}
+{"f":"safe","a":"","b":"｛ 1 }","out":""}
+{"f":"fill","a":"","b":"｛ 1 }","values":{"p":"Combo {n} món"},"out":""}
 {"f":"number","a":"{_a}\u0000{5}","out":{"text":"{_a}\u0000{5}","names":[]}}
 {"f":"restore","a":"{_a}\u0000{5}","names":["$&",""],"out":"{_a}\u0000{5}"}
 {"f":"intact","a":null,"b":"{y}{99999999999999999999999}{}","out":true}
+{"f":"safe","a":null,"b":"{y}{99999999999999999999999}{}","out":"{y}{99999999999999999999999}{}"}
+{"f":"fill","a":null,"b":"{y}{99999999999999999999999}{}","values":{"price":"Combo {n} món","p":"","constructor":"Combo {n} món"},"out":"{y}{99999999999999999999999}{}"}
 {"f":"number","a":", cash{99999999999999999999999}{__proto__}{}","out":{"text":", cash{99999999999999999999999}{__proto__}{}","names":[]}}
 {"f":"restore","a":", cash{99999999999999999999999}{__proto__}{}","names":[],"out":", cash{99999999999999999999999}{__proto__}{}"}
 {"f":"intact","a":"{١}","b":"{__proto__}{﻿0 }\n","out":true}
+{"f":"safe","a":"{١}","b":"{__proto__}{﻿0 }\n","out":"{١}"}
+{"f":"fill","a":"{١}","b":"{__proto__}{﻿0 }\n","values":{"title":"Combo {n} món","p":"","x":"Combo {n} món"},"out":"{١}"}
 {"f":"number","a":"\n{constructor}{title}","out":{"text":"\n{0}{1}","names":["constructor","title"]}}
 {"f":"restore","a":"\n{constructor}{title}","names":[""],"out":"\n{constructor}{title}"}
 {"f":"intact","a":"","b":"{ 1 }ß","out":true}
+{"f":"safe","a":"","b":"{ 1 }ß","out":""}
+{"f":"fill","a":"","b":"{ 1 }ß","values":{"0":"x","price":"3","v1":"","p":"Combo {n} món","x":"Combo {n} món","constructor":"","размер M":"Combo {n} món"},"out":""}
 {"f":"number","a":"\u0000{цена}","out":{"text":"\u0000{цена}","names":[]}}
 {"f":"restore","a":"\u0000{цена}","names":[],"out":"\u0000{цена}"}
 {"f":"intact","a":"$1{١}{ 1 }","b":"{price}{99999999999999999999999}","out":true}
+{"f":"safe","a":"$1{١}{ 1 }","b":"{price}{99999999999999999999999}","out":"$1{١}{ 1 }"}
+{"f":"fill","a":"$1{١}{ 1 }","b":"{price}{99999999999999999999999}","values":{"0":"$&","n":"x","v1":"3"},"out":"$1{١}{ 1 }"}
 {"f":"number","a":"{x}{ 2}{0}{constructor}","out":{"text":"{x}{ 2}{0}{constructor}","names":[]}}
 {"f":"restore","a":"{x}{ 2}{0}{constructor}","names":["price",""],"out":"{x}{ 2}{price}{constructor}"}
 {"f":"intact","a":"{x}{price}","b":"","out":true}
+{"f":"safe","a":"{x}{price}","b":"","out":"{x}{price}"}
+{"f":"fill","a":"{x}{price}","b":"","values":{"0":"3","price":"","n":"x","x":"","constructor":"","размер M":"Combo {n} món"},"out":""}
 {"f":"number","a":"{constructor} { 1 }{n}","out":{"text":"{constructor} { 1 }{n}","names":[]}}
 {"f":"restore","a":"{constructor} { 1 }{n}","names":["price","title"],"out":"{constructor} {title}{n}"}
 {"f":"intact","a":" {constructor}","b":"$1\u0000{ 1 }{ 2}","out":true}
+{"f":"safe","a":" {constructor}","b":"$1\u0000{ 1 }{ 2}","out":" {constructor}"}
+{"f":"fill","a":" {constructor}","b":"$1\u0000{ 1 }{ 2}","values":{"0":"Combo {n} món","price":"3","v1":"","x":"x","constructor":"Combo {n} món"},"out":" Combo {n} món"}
 {"f":"number","a":"｛ 1 }","out":{"text":"｛ 1 }","names":[]}}
 {"f":"restore","a":"｛ 1 }","names":["price","price"],"out":"{price}"}
 {"f":"intact","a":" {1a} ","b":"$1, cash","out":true}
+{"f":"safe","a":" {1a} ","b":"$1, cash","out":" {1a} "}
+{"f":"fill","a":" {1a} ","b":"$1, cash","values":{"0":"","n":"Combo {n} món","constructor":""},"out":" {1a} "}
 {"f":"number","a":"{ 2}{цена}","out":{"text":"{ 2}{цена}","names":[]}}
 {"f":"restore","a":"{ 2}{цена}","names":["title"],"out":"{ 2}{цена}"}
 {"f":"intact","a":"Offer {0}｛0｝","b":"{n}{5}","out":true}
+{"f":"safe","a":"Offer {0}｛0｝","b":"{n}{5}","out":"Offer {0}｛0｝"}
+{"f":"fill","a":"Offer {0}｛0｝","b":"{n}{5}","values":{"0":"3","price":"Combo {n} món","n":"$&","v1":"Combo {n} món","p":"","constructor":"Combo {n} món"},"out":"Offer 3｛0｝"}
 {"f":"number","a":"｛ 1 }","out":{"text":"｛ 1 }","names":[]}}
 {"f":"restore","a":"｛ 1 }","names":["title"],"out":"｛ 1 }"}
 {"f":"intact","a":"","b":"","out":true}
+{"f":"safe","a":"","b":"","out":""}
+{"f":"fill","a":"","b":"","values":{"title":"x"},"out":""}
 {"f":"number","a":"{x}","out":{"text":"{0}","names":["x"]}}
 {"f":"restore","a":"{x}","names":[],"out":"{x}"}
 {"f":"intact","a":null,"b":"{_a}{0｝{١}","out":true}
+{"f":"safe","a":null,"b":"{_a}{0｝{١}","out":"{_a}{0｝{١}"}
+{"f":"fill","a":null,"b":"{_a}{0｝{١}","values":{"0":"","n":"x","title":"Combo {n} món","v1":"$&","p":"Combo {n} món"},"out":"{_a}{0｝{١}"}
 {"f":"number","a":"{размер M}$1","out":{"text":"{размер M}$1","names":[]}}
 {"f":"restore","a":"{размер M}$1","names":[],"out":"{размер M}$1"}
 {"f":"intact","a":null,"b":"","out":true}
+{"f":"safe","a":null,"b":"","out":""}
+{"f":"fill","a":null,"b":"","values":{"0":"3","title":"3","x":"","constructor":"","размер M":"x"},"out":""}
 {"f":"number","a":"{99999999999999999999999}","out":{"text":"{99999999999999999999999}","names":[]}}
 {"f":"restore","a":"{99999999999999999999999}","names":["price","price"],"out":"{99999999999999999999999}"}
 {"f":"intact","a":"{0}｛0｝{constructor}","b":"{y}{цена}\n{﻿0 }","out":true}
+{"f":"safe","a":"{0}｛0｝{constructor}","b":"{y}{цена}\n{﻿0 }","out":"{0}｛0｝{constructor}"}
+{"f":"fill","a":"{0}｛0｝{constructor}","b":"{y}{цена}\n{﻿0 }","values":{"x":"","constructor":"$&","размер M":"Combo {n} món"},"out":"{0}｛0｝$&"}
 {"f":"number","a":"{00}","out":{"text":"{00}","names":[]}}
 {"f":"restore","a":"{00}","names":[],"out":"{00}"}
 {"f":"intact","a":"{99999999999999999999999}{0｝, cash","b":"{0}{99999999999999999999999}Offer }}","out":true}
+{"f":"safe","a":"{99999999999999999999999}{0｝, cash","b":"{0}{99999999999999999999999}Offer }}","out":"{99999999999999999999999}{0｝, cash"}
+{"f":"fill","a":"{99999999999999999999999}{0｝, cash","b":"{0}{99999999999999999999999}Offer }}","values":{"n":"","p":"","x":"$&","constructor":"Combo {n} món","размер M":"Combo {n} món"},"out":"{99999999999999999999999}{0｝, cash"}
 {"f":"number","a":"\u0000","out":{"text":"\u0000","names":[]}}
 {"f":"restore","a":"\u0000","names":[],"out":"\u0000"}
 {"f":"intact","a":"｛0｝","b":"Offer ","out":true}
+{"f":"safe","a":"｛0｝","b":"Offer ","out":"｛0｝"}
+{"f":"fill","a":"｛0｝","b":"Offer ","values":{"v1":"Combo {n} món"},"out":"｛0｝"}
 {"f":"number","a":"{y}ß, cash","out":{"text":"{0}ß, cash","names":["y"]}}
 {"f":"restore","a":"{y}ß, cash","names":["price","title"],"out":"{y}ß, cash"}
 {"f":"intact","a":"{размер M}{constructor}🏠{y}","b":"{0｝$1{x}","out":false}
+{"f":"safe","a":"{размер M}{constructor}🏠{y}","b":"{0｝$1{x}","out":"{0｝$1{x}"}
+{"f":"fill","a":"{размер M}{constructor}🏠{y}","b":"{0｝$1{x}","values":{"price":"$&","n":"$&","v1":"3","x":"","constructor":"3","размер M":"3"},"out":"{0｝$1"}
 {"f":"number","a":"{n}{﻿0 }{y}","out":{"text":"{n}{﻿0 }{y}","names":[]}}
 {"f":"restore","a":"{n}{﻿0 }{y}","names":[],"out":"{n}{﻿0 }{y}"}
 {"f":"intact","a":"{","b":"{_a}\u0000{ 2}{_a}","out":true}
+{"f":"safe","a":"{","b":"{_a}\u0000{ 2}{_a}","out":"{"}
+{"f":"fill","a":"{","b":"{_a}\u0000{ 2}{_a}","values":{"n":"$&","v1":"x","p":"$&","constructor":"$&","размер M":"$&"},"out":"{"}
 {"f":"number","a":"{0x}","out":{"text":"{0x}","names":[]}}
 {"f":"restore","a":"{0x}","names":[""],"out":"{0x}"}
 {"f":"intact","a":"{0x}｛0｝","b":"{размер M}","out":true}
+{"f":"safe","a":"{0x}｛0｝","b":"{размер M}","out":"{0x}｛0｝"}
+{"f":"fill","a":"{0x}｛0｝","b":"{размер M}","values":{"0":"Combo {n} món","price":"","title":"Combo {n} món","constructor":"$&"},"out":"{0x}｛0｝"}
 {"f":"number","a":"{title}","out":{"text":"{0}","names":["title"]}}
 {"f":"restore","a":"{title}","names":["","price"],"out":"{title}"}
 {"f":"intact","a":null,"b":"｛ 1 }{0｝\u0000{1a}","out":true}
+{"f":"safe","a":null,"b":"｛ 1 }{0｝\u0000{1a}","out":"｛ 1 }{0｝\u0000{1a}"}
+{"f":"fill","a":null,"b":"｛ 1 }{0｝\u0000{1a}","values":{"price":"3","n":"3","x":"$&","constructor":"x"},"out":"｛ 1 }{0｝\u0000{1a}"}
 {"f":"number","a":"｛0｝ {١}","out":{"text":"｛0｝ {١}","names":[]}}
 {"f":"restore","a":"｛0｝ {١}","names":["$&","price","title"],"out":"{$&} {١}"}
 {"f":"intact","a":null,"b":"}{0x}","out":true}
+{"f":"safe","a":null,"b":"}{0x}","out":"}{0x}"}
+{"f":"fill","a":null,"b":"}{0x}","values":{"title":"","v1":"","p":"3","x":"x","размер M":"Combo {n} món"},"out":"}{0x}"}
 {"f":"number","a":"{y}｛0｝{v1}\n","out":{"text":"{0}｛0｝{1}\n","names":["y","v1"]}}
 {"f":"restore","a":"{y}｛0｝{v1}\n","names":["$&","",""],"out":"{y}{$&}{v1}\n"}
 {"f":"intact","a":"{﻿0 }{n}{﻿0 }{}","b":"{_a}","out":false}
+{"f":"safe","a":"{﻿0 }{n}{﻿0 }{}","b":"{_a}","out":"{_a}"}
+{"f":"fill","a":"{﻿0 }{n}{﻿0 }{}","b":"{_a}","values":{"price":"$&","n":"x","v1":"x","размер M":"$&"},"out":"{_a}"}
 {"f":"number","a":"$1{x}","out":{"text":"$1{0}","names":["x"]}}
 {"f":"restore","a":"$1{x}","names":["","title","price"],"out":"$1{x}"}
 {"f":"intact","a":"$&","b":"ß","out":true}
+{"f":"safe","a":"$&","b":"ß","out":"$&"}
+{"f":"fill","a":"$&","b":"ß","values":{"0":"Combo {n} món","title":"Combo {n} món","v1":"","x":"Combo {n} món"},"out":"$&"}
 {"f":"number","a":"{v1}{﻿0 }","out":{"text":"{v1}{﻿0 }","names":[]}}
 {"f":"restore","a":"{v1}{﻿0 }","names":["","","title"],"out":"{v1}{}"}
 {"f":"intact","a":"{{","b":"","out":true}
+{"f":"safe","a":"{{","b":"","out":"{{"}
+{"f":"fill","a":"{{","b":"","values":{"0":"3","price":"3","n":"3","title":"Combo {n} món","v1":"3","constructor":"$&"},"out":"{{"}
 {"f":"number","a":"{_a}","out":{"text":"{0}","names":["_a"]}}
 {"f":"restore","a":"{_a}","names":[],"out":"{_a}"}
 {"f":"intact","a":"{5}","b":"{5}\u0000","out":true}
+{"f":"safe","a":"{5}","b":"{5}\u0000","out":"{5}"}
+{"f":"fill","a":"{5}","b":"{5}\u0000","values":{"0":"3","n":"Combo {n} món","constructor":"x"},"out":"{5}"}
 {"f":"number","a":"Offer ","out":{"text":"Offer ","names":[]}}
 {"f":"restore","a":"Offer ","names":["price","title"],"out":"Offer "}
 {"f":"intact","a":"","b":"{y}{1a}{0x}","out":true}
+{"f":"safe","a":"","b":"{y}{1a}{0x}","out":""}
+{"f":"fill","a":"","b":"{y}{1a}{0x}","values":{"title":"$&","p":"","constructor":"Combo {n} món","размер M":"3"},"out":""}
 {"f":"number","a":", cash{﻿0 }}}{ 1 }","out":{"text":", cash{﻿0 }}}{ 1 }","names":[]}}
 {"f":"restore","a":", cash{﻿0 }}}{ 1 }","names":["price","price"],"out":", cash{price}}}{price}"}
 {"f":"intact","a":"","b":"","out":true}
+{"f":"safe","a":"","b":"","out":""}
+{"f":"fill","a":"","b":"","values":{"v1":"Combo {n} món","x":"","constructor":""},"out":""}
 {"f":"number","a":" ","out":{"text":" ","names":[]}}
 {"f":"restore","a":" ","names":["$&","title","title"],"out":" "}
 {"f":"intact","a":null,"b":"","out":true}
+{"f":"safe","a":null,"b":"","out":""}
+{"f":"fill","a":null,"b":"","values":{"n":"","title":"x","v1":"3","p":"x","x":"3"},"out":""}
 {"f":"number","a":"$&{0｝","out":{"text":"$&{0｝","names":[]}}
 {"f":"restore","a":"$&{0｝","names":[],"out":"$&{0｝"}
 {"f":"intact","a":"{__proto__}","b":"$1｛ 1 }{x}{00}","out":true}
+{"f":"safe","a":"{__proto__}","b":"$1｛ 1 }{x}{00}","out":"{__proto__}"}
+{"f":"fill","a":"{__proto__}","b":"$1｛ 1 }{x}{00}","values":{"n":"$&","v1":"","x":"$&"},"out":"{__proto__}"}
 {"f":"number","a":"{x}{{$&{00}","out":{"text":"{x}{{$&{00}","names":[]}}
 {"f":"restore","a":"{x}{{$&{00}","names":["title"],"out":"{x}{{$&{title}"}
 {"f":"intact","a":", cash","b":"{x}{0｝{1a}","out":true}
+{"f":"safe","a":", cash","b":"{x}{0｝{1a}","out":", cash"}
+{"f":"fill","a":", cash","b":"{x}{0｝{1a}","values":{"0":"Combo {n} món","title":"x","v1":"x","размер M":"x"},"out":", cash"}
 {"f":"number","a":"{0}}}","out":{"text":"{0}}}","names":[]}}
 {"f":"restore","a":"{0}}}","names":[],"out":"{0}}}"}
 {"f":"intact","a":"{constructor}$&{v1}🏠","b":"{0x}｛ 1 }","out":true}
+{"f":"safe","a":"{constructor}$&{v1}🏠","b":"{0x}｛ 1 }","out":"{constructor}$&{v1}🏠"}
+{"f":"fill","a":"{constructor}$&{v1}🏠","b":"{0x}｛ 1 }","values":{"price":"x","n":"3","title":"x","constructor":"Combo {n} món","размер M":"3"},"out":"Combo {n} món$&{v1}🏠"}
 {"f":"number","a":"{constructor}{$&","out":{"text":"{0}{$&","names":["constructor"]}}
 {"f":"restore","a":"{constructor}{$&","names":["",""],"out":"{constructor}{$&"}
 {"f":"intact","a":"","b":"\u0000{00}ß{_a}","out":true}
+{"f":"safe","a":"","b":"\u0000{00}ß{_a}","out":""}
+{"f":"fill","a":"","b":"\u0000{00}ß{_a}","values":{"0":"3","price":"3","v1":"$&","размер M":"Combo {n} món"},"out":""}
 {"f":"number","a":"{title}, cashß","out":{"text":"{0}, cashß","names":["title"]}}
 {"f":"restore","a":"{title}, cashß","names":["title"],"out":"{title}, cashß"}
 {"f":"intact","a":"{0x}$1{}","b":"","out":true}
+{"f":"safe","a":"{0x}$1{}","b":"","out":"{0x}$1{}"}
+{"f":"fill","a":"{0x}$1{}","b":"","values":{"0":"","price":"Combo {n} món","n":"Combo {n} món","constructor":"x","размер M":"Combo {n} món"},"out":"{0x}$1{}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["price","$&"],"out":""}
 {"f":"intact","a":"}$&{цена}","b":"{цена} {цена}","out":true}
+{"f":"safe","a":"}$&{цена}","b":"{цена} {цена}","out":"}$&{цена}"}
+{"f":"fill","a":"}$&{цена}","b":"{цена} {цена}","values":{"v1":"$&","p":"3","x":"x","constructor":"3","размер M":"3"},"out":"}$&{цена}"}
 {"f":"number","a":"{{{0}{ 1 }","out":{"text":"{{{0}{ 1 }","names":[]}}
 {"f":"restore","a":"{{{0}{ 1 }","names":["$&"],"out":"{{{$&}{ 1 }"}
 {"f":"intact","a":"","b":"{размер M}{constructor}{0x}","out":true}
+{"f":"safe","a":"","b":"{размер M}{constructor}{0x}","out":""}
+{"f":"fill","a":"","b":"{размер M}{constructor}{0x}","values":{"title":"3","v1":"Combo {n} món","constructor":"3"},"out":""}
 {"f":"number","a":"{5}{﻿0 }}}","out":{"text":"{5}{﻿0 }}}","names":[]}}
 {"f":"restore","a":"{5}{﻿0 }}}","names":[],"out":"{5}{﻿0 }}}"}
 {"f":"intact","a":"{__proto__}$&{n}{99999999999999999999999}","b":" {constructor}{{","out":false}
+{"f":"safe","a":"{__proto__}$&{n}{99999999999999999999999}","b":" {constructor}{{","out":" {constructor}{{"}
+{"f":"fill","a":"{__proto__}$&{n}{99999999999999999999999}","b":" {constructor}{{","values":{"n":"3","title":"3","v1":"3","constructor":"3"},"out":" 3{{"}
 {"f":"number","a":"{n}{﻿0 }{{","out":{"text":"{n}{﻿0 }{{","names":[]}}
 {"f":"restore","a":"{n}{﻿0 }{{","names":[],"out":"{n}{﻿0 }{{"}
 {"f":"intact","a":"ß{1a}{1a}","b":"}{размер M}{﻿0 }{constructor}","out":true}
+{"f":"safe","a":"ß{1a}{1a}","b":"}{размер M}{﻿0 }{constructor}","out":"ß{1a}{1a}"}
+{"f":"fill","a":"ß{1a}{1a}","b":"}{размер M}{﻿0 }{constructor}","values":{"n":"x","v1":"x","x":"$&","constructor":"Combo {n} món","размер M":"3"},"out":"ß{1a}{1a}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["title"],"out":""}
 {"f":"intact","a":"$1{y}$&","b":"{1a}}}","out":true}
+{"f":"safe","a":"$1{y}$&","b":"{1a}}}","out":"$1{y}$&"}
+{"f":"fill","a":"$1{y}$&","b":"{1a}}}","values":{"0":"x","price":"x","n":"3","v1":"","размер M":"x"},"out":"$1{y}$&"}
 {"f":"number","a":"{ 1 }}}{}, cash","out":{"text":"{ 1 }}}{}, cash","names":[]}}
 {"f":"restore","a":"{ 1 }}}{}, cash","names":["price","title",""],"out":"{title}}}{}, cash"}
 {"f":"intact","a":"{١}{n}{n}","b":"","out":true}
+{"f":"safe","a":"{١}{n}{n}","b":"","out":"{١}{n}{n}"}
+{"f":"fill","a":"{١}{n}{n}","b":"","values":{"0":"","price":"Combo {n} món","p":"3","x":"$&","constructor":"$&","размер M":"$&"},"out":"{١}{n}{n}"}
 {"f":"number","a":"{0}, cash","out":{"text":"{0}, cash","names":[]}}
 {"f":"restore","a":"{0}, cash","names":[],"out":"{0}, cash"}
 {"f":"intact","a":"{00}{ 2}","b":"｛0｝","out":true}
+{"f":"safe","a":"{00}{ 2}","b":"｛0｝","out":"{00}{ 2}"}
+{"f":"fill","a":"{00}{ 2}","b":"｛0｝","values":{"price":"Combo {n} món","n":"$&","title":"","x":"3","constructor":"x"},"out":"{00}{ 2}"}
 {"f":"number","a":"{, cash{constructor}{{","out":{"text":"{, cash{0}{{","names":["constructor"]}}
 {"f":"restore","a":"{, cash{constructor}{{","names":["price","$&","title"],"out":"{, cash{constructor}{{"}
 {"f":"intact","a":", cash","b":"｛ 1 }｛0｝{0x}","out":true}
+{"f":"safe","a":", cash","b":"｛ 1 }｛0｝{0x}","out":", cash"}
+{"f":"fill","a":", cash","b":"｛ 1 }｛0｝{0x}","values":{"0":"$&","price":"Combo {n} món","p":"3","x":"$&"},"out":", cash"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["","$&"],"out":""}
 {"f":"intact","a":"{0x}{price}, cash","b":"","out":true}
+{"f":"safe","a":"{0x}{price}, cash","b":"","out":"{0x}{price}, cash"}
+{"f":"fill","a":"{0x}{price}, cash","b":"","values":{"price":"3","v1":"","p":"$&","x":"$&","размер M":"3"},"out":"{0x}3, cash"}
 {"f":"number","a":"🏠","out":{"text":"🏠","names":[]}}
 {"f":"restore","a":"🏠","names":["title","title"],"out":"🏠"}
 {"f":"intact","a":"{99999999999999999999999}{ 2} }","b":"｛ 1 }{0x}{0｝","out":true}
+{"f":"safe","a":"{99999999999999999999999}{ 2} }","b":"｛ 1 }{0x}{0｝","out":"{99999999999999999999999}{ 2} }"}
+{"f":"fill","a":"{99999999999999999999999}{ 2} }","b":"｛ 1 }{0x}{0｝","values":{"0":"x","n":"Combo {n} món","v1":"x","p":"Combo {n} món"},"out":"{99999999999999999999999}{ 2} }"}
 {"f":"number","a":"$1$1{99999999999999999999999}{99999999999999999999999}","out":{"text":"$1$1{99999999999999999999999}{99999999999999999999999}","names":[]}}
 {"f":"restore","a":"$1$1{99999999999999999999999}{99999999999999999999999}","names":[],"out":"$1$1{99999999999999999999999}{99999999999999999999999}"}
 {"f":"intact","a":"{ 1 }","b":"","out":true}
+{"f":"safe","a":"{ 1 }","b":"","out":"{ 1 }"}
+{"f":"fill","a":"{ 1 }","b":"","values":{"p":"x","constructor":"","размер M":"Combo {n} món"},"out":"{ 1 }"}
 {"f":"number","a":"{١}}{__proto__}\n","out":{"text":"{١}}{0}\n","names":["__proto__"]}}
 {"f":"restore","a":"{١}}{__proto__}\n","names":["price"],"out":"{١}}{__proto__}\n"}
 {"f":"intact","a":"{ß{title}{١}","b":"ß{١}{﻿0 }🏠","out":true}
+{"f":"safe","a":"{ß{title}{١}","b":"ß{١}{﻿0 }🏠","out":"{ß{title}{١}"}
+{"f":"fill","a":"{ß{title}{١}","b":"ß{١}{﻿0 }🏠","values":{"0":"x","n":"Combo {n} món","title":"$&","v1":"x","constructor":"Combo {n} món"},"out":"{ß$&{١}"}
 {"f":"number","a":"{0｝","out":{"text":"{0｝","names":[]}}
 {"f":"restore","a":"{0｝","names":["$&"],"out":"{$&}"}
 {"f":"intact","a":"","b":"｛ 1 }","out":true}
+{"f":"safe","a":"","b":"｛ 1 }","out":""}
+{"f":"fill","a":"","b":"｛ 1 }","values":{"0":"$&","price":"Combo {n} món","n":"3","title":"Combo {n} món","p":"$&","x":"","constructor":"$&"},"out":""}
 {"f":"number","a":"}}","out":{"text":"}}","names":[]}}
 {"f":"restore","a":"}}","names":["title","$&","price"],"out":"}}"}
 {"f":"intact","a":"｛0｝{n}ß{1a}","b":"$&{}, cash","out":true}
+{"f":"safe","a":"｛0｝{n}ß{1a}","b":"$&{}, cash","out":"｛0｝{n}ß{1a}"}
+{"f":"fill","a":"｛0｝{n}ß{1a}","b":"$&{}, cash","values":{"0":"Combo {n} món","price":"Combo {n} món","n":"x","title":"$&","constructor":"Combo {n} món","размер M":""},"out":"｛0｝xß{1a}"}
 {"f":"number","a":"{ß{ 2}","out":{"text":"{ß{ 2}","names":[]}}
 {"f":"restore","a":"{ß{ 2}","names":[],"out":"{ß{ 2}"}
 {"f":"intact","a":"{цена}{title}","b":"\u0000{__proto__}$1","out":false}
+{"f":"safe","a":"{цена}{title}","b":"\u0000{__proto__}$1","out":"\u0000{__proto__}$1"}
+{"f":"fill","a":"{цена}{title}","b":"\u0000{__proto__}$1","values":{"0":"Combo {n} món","price":"$&","title":"Combo {n} món","p":"x","constructor":"Combo {n} món","размер M":"Combo {n} món"},"out":"\u0000{__proto__}$1"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["price"],"out":""}
 {"f":"intact","a":"{x}{0｝{}{","b":"","out":true}
+{"f":"safe","a":"{x}{0｝{}{","b":"","out":"{x}{0｝{}{"}
+{"f":"fill","a":"{x}{0｝{}{","b":"","values":{"n":"3","title":"3","v1":"Combo {n} món","constructor":"3","размер M":""},"out":"{x}{0｝{}{"}
 {"f":"number","a":"\u0000Offer {price}{цена}","out":{"text":"\u0000Offer {0}{цена}","names":["price"]}}
 {"f":"restore","a":"\u0000Offer {price}{цена}","names":["price","price"],"out":"\u0000Offer {price}{цена}"}
 {"f":"intact","a":"{00}}{1a} ","b":"\u0000{title}｛0｝🏠","out":false}
+{"f":"safe","a":"{00}}{1a} ","b":"\u0000{title}｛0｝🏠","out":"\u0000{title}｛0｝🏠"}
+{"f":"fill","a":"{00}}{1a} ","b":"\u0000{title}｛0｝🏠","values":{"title":"$&","p":"$&","x":"","constructor":"Combo {n} món"},"out":"\u0000$&｛0｝🏠"}
 {"f":"number","a":"{{цена}｛ 1 }{00}","out":{"text":"{{цена}｛ 1 }{00}","names":[]}}
 {"f":"restore","a":"{{цена}｛ 1 }{00}","names":["$&"],"out":"{{цена}｛ 1 }{$&}"}
 {"f":"intact","a":"","b":"{00}}","out":true}
+{"f":"safe","a":"","b":"{00}}","out":""}
+{"f":"fill","a":"","b":"{00}}","values":{"price":"3","v1":"Combo {n} món","p":"","x":"$&"},"out":""}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[],"out":""}
 {"f":"intact","a":null,"b":"{١}{ 1 }","out":true}
+{"f":"safe","a":null,"b":"{١}{ 1 }","out":"{١}{ 1 }"}
+{"f":"fill","a":null,"b":"{١}{ 1 }","values":{"0":"x","price":"x","v1":"Combo {n} món","p":"Combo {n} món","размер M":"3"},"out":"{١}{ 1 }"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["title","title","$&"],"out":""}
 {"f":"intact","a":"","b":"{00}\n{00}","out":true}
+{"f":"safe","a":"","b":"{00}\n{00}","out":""}
+{"f":"fill","a":"","b":"{00}\n{00}","values":{"0":"x","n":"Combo {n} món","x":""},"out":""}
 {"f":"number","a":"}}{99999999999999999999999}","out":{"text":"}}{99999999999999999999999}","names":[]}}
 {"f":"restore","a":"}}{99999999999999999999999}","names":["title"],"out":"}}{99999999999999999999999}"}
 {"f":"intact","a":"","b":"$&","out":true}
+{"f":"safe","a":"","b":"$&","out":""}
+{"f":"fill","a":"","b":"$&","values":{"0":"","n":"$&","p":"","x":"","constructor":"$&","размер M":"3"},"out":""}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["price","$&"],"out":""}
 {"f":"intact","a":"","b":"","out":true}
+{"f":"safe","a":"","b":"","out":""}
+{"f":"fill","a":"","b":"","values":{"0":"x","price":"$&","n":"$&","v1":"$&","constructor":"$&"},"out":""}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["$&"],"out":""}
 {"f":"intact","a":"{_a}}}Offer \n","b":"🏠{цена}","out":true}
+{"f":"safe","a":"{_a}}}Offer \n","b":"🏠{цена}","out":"{_a}}}Offer \n"}
+{"f":"fill","a":"{_a}}}Offer \n","b":"🏠{цена}","values":{"n":"x","p":"3","размер M":"3"},"out":"{_a}}}Offer \n"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[""],"out":""}
 {"f":"intact","a":"{0}","b":"","out":true}
+{"f":"safe","a":"{0}","b":"","out":"{0}"}
+{"f":"fill","a":"{0}","b":"","values":{"price":"Combo {n} món","title":"Combo {n} món","p":"$&"},"out":"{0}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["title","","price"],"out":""}
 {"f":"intact","a":"ß","b":"$1🏠 ","out":true}
+{"f":"safe","a":"ß","b":"$1🏠 ","out":"ß"}
+{"f":"fill","a":"ß","b":"$1🏠 ","values":{"title":"$&","v1":"x","p":"Combo {n} món","constructor":"x","размер M":"$&"},"out":"ß"}
 {"f":"number","a":"{{x}{constructor}","out":{"text":"{{0}{1}","names":["x","constructor"]}}
 {"f":"restore","a":"{{x}{constructor}","names":[""],"out":"{{x}{constructor}"}
 {"f":"intact","a":"{__proto__}","b":"{0}ß","out":true}
+{"f":"safe","a":"{__proto__}","b":"{0}ß","out":"{__proto__}"}
+{"f":"fill","a":"{__proto__}","b":"{0}ß","values":{"n":"x","title":"x","p":"","x":"3","размер M":""},"out":"{__proto__}"}
 {"f":"number","a":"{1a}{00}","out":{"text":"{1a}{00}","names":[]}}
 {"f":"restore","a":"{1a}{00}","names":["$&","title"],"out":"{1a}{$&}"}
 {"f":"intact","a":"｛ 1 }","b":"{{v1}{١}","out":true}
+{"f":"safe","a":"｛ 1 }","b":"{{v1}{١}","out":"｛ 1 }"}
+{"f":"fill","a":"｛ 1 }","b":"{{v1}{١}","values":{"0":"Combo {n} món","price":"3","n":"3","title":"$&","x":"3","constructor":"x"},"out":"｛ 1 }"}
 {"f":"number","a":"{price}{1a}｛0｝, cash","out":{"text":"{0}{1a}｛0｝, cash","names":["price"]}}
 {"f":"restore","a":"{price}{1a}｛0｝, cash","names":[""],"out":"{price}{1a}{}, cash"}
 {"f":"intact","a":"{цена}{5}","b":"｛0｝","out":true}
+{"f":"safe","a":"{цена}{5}","b":"｛0｝","out":"{цена}{5}"}
+{"f":"fill","a":"{цена}{5}","b":"｛0｝","values":{"0":"$&","title":"x","v1":"Combo {n} món","p":"$&","размер M":""},"out":"{цена}{5}"}
 {"f":"number","a":"｛ 1 }{x}","out":{"text":"｛ 1 }{0}","names":["x"]}}
 {"f":"restore","a":"｛ 1 }{x}","names":["$&"],"out":"｛ 1 }{x}"}
 {"f":"intact","a":"","b":"$&","out":true}
+{"f":"safe","a":"","b":"$&","out":""}
+{"f":"fill","a":"","b":"$&","values":{"n":"","v1":"3","x":"","размер M":"$&"},"out":""}
 {"f":"number","a":"🏠Offer ｛ 1 }","out":{"text":"🏠Offer ｛ 1 }","names":[]}}
 {"f":"restore","a":"🏠Offer ｛ 1 }","names":["$&",""],"out":"🏠Offer {}"}
 {"f":"intact","a":"","b":"ß{x}{1a}｛ 1 }","out":true}
+{"f":"safe","a":"","b":"ß{x}{1a}｛ 1 }","out":""}
+{"f":"fill","a":"","b":"ß{x}{1a}｛ 1 }","values":{"0":"x","title":"Combo {n} món","x":"3"},"out":""}
 {"f":"number","a":"{__proto__}{ 1 }}}\n","out":{"text":"{__proto__}{ 1 }}}\n","names":[]}}
 {"f":"restore","a":"{__proto__}{ 1 }}}\n","names":[],"out":"{__proto__}{ 1 }}}\n"}
 {"f":"intact","a":"{цена}｛ 1 }","b":"{v1}{__proto__}","out":false}
+{"f":"safe","a":"{цена}｛ 1 }","b":"{v1}{__proto__}","out":"{v1}{__proto__}"}
+{"f":"fill","a":"{цена}｛ 1 }","b":"{v1}{__proto__}","values":{"price":"$&","n":"$&","title":"","v1":"$&","x":"$&","constructor":"x","размер M":""},"out":"$&{__proto__}"}
 {"f":"number","a":"{title}","out":{"text":"{0}","names":["title"]}}
 {"f":"restore","a":"{title}","names":["$&"],"out":"{title}"}
 {"f":"intact","a":null,"b":"{}{цена}","out":true}
+{"f":"safe","a":null,"b":"{}{цена}","out":"{}{цена}"}
+{"f":"fill","a":null,"b":"{}{цена}","values":{"price":"","n":"3","title":"Combo {n} món","p":"3","x":"x","constructor":"3"},"out":"{}{цена}"}
 {"f":"number","a":"🏠{__proto__} ","out":{"text":"🏠{0} ","names":["__proto__"]}}
 {"f":"restore","a":"🏠{__proto__} ","names":["title"],"out":"🏠{__proto__} "}
 {"f":"intact","a":null,"b":"","out":true}
+{"f":"safe","a":null,"b":"","out":""}
+{"f":"fill","a":null,"b":"","values":{"0":"Combo {n} món","price":"$&","v1":"","p":"3"},"out":""}
 {"f":"number","a":"{x}{5}","out":{"text":"{x}{5}","names":[]}}
 {"f":"restore","a":"{x}{5}","names":["price","price","title"],"out":"{x}{5}"}
 {"f":"intact","a":"","b":"{constructor}{размер M}, cash","out":true}
+{"f":"safe","a":"","b":"{constructor}{размер M}, cash","out":""}
+{"f":"fill","a":"","b":"{constructor}{размер M}, cash","values":{"0":"x","price":"x","n":"3","p":"","x":"3"},"out":""}
 {"f":"number","a":"{цена}","out":{"text":"{цена}","names":[]}}
 {"f":"restore","a":"{цена}","names":[],"out":"{цена}"}
 {"f":"intact","a":null,"b":"｛0｝{1a}$1{}","out":true}
+{"f":"safe","a":null,"b":"｛0｝{1a}$1{}","out":"｛0｝{1a}$1{}"}
+{"f":"fill","a":null,"b":"｛0｝{1a}$1{}","values":{"price":"3","n":"3","title":"3","v1":"x","p":"x","x":"$&","constructor":"Combo {n} món"},"out":"｛0｝{1a}$1{}"}
 {"f":"number","a":" ","out":{"text":" ","names":[]}}
 {"f":"restore","a":" ","names":[],"out":" "}
 {"f":"intact","a":"","b":"","out":true}
+{"f":"safe","a":"","b":"","out":""}
+{"f":"fill","a":"","b":"","values":{"price":"$&","n":"3","v1":"x","p":"","constructor":"","размер M":"3"},"out":""}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["$&",""],"out":""}
 {"f":"intact","a":"\n}} {n}","b":"{5}{0}{x}{y}","out":true}
+{"f":"safe","a":"\n}} {n}","b":"{5}{0}{x}{y}","out":"\n}} {n}"}
+{"f":"fill","a":"\n}} {n}","b":"{5}{0}{x}{y}","values":{"x":"","размер M":"$&"},"out":"\n}} {n}"}
 {"f":"number","a":"Offer {n}{﻿0 }{99999999999999999999999}","out":{"text":"Offer {n}{﻿0 }{99999999999999999999999}","names":[]}}
 {"f":"restore","a":"Offer {n}{﻿0 }{99999999999999999999999}","names":["price"],"out":"Offer {n}{price}{99999999999999999999999}"}
 {"f":"intact","a":"","b":", cash","out":true}
+{"f":"safe","a":"","b":", cash","out":""}
+{"f":"fill","a":"","b":", cash","values":{"0":"3","n":"Combo {n} món","v1":"Combo {n} món","размер M":""},"out":""}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["$&","price","price"],"out":""}
 {"f":"intact","a":null,"b":"","out":true}
+{"f":"safe","a":null,"b":"","out":""}
+{"f":"fill","a":null,"b":"","values":{"price":"3"},"out":""}
 {"f":"number","a":"{}{5}{price}{x}","out":{"text":"{}{5}{price}{x}","names":[]}}
 {"f":"restore","a":"{}{5}{price}{x}","names":["","$&","$&"],"out":"{}{5}{price}{x}"}
 {"f":"intact","a":"\n","b":"\n","out":true}
+{"f":"safe","a":"\n","b":"\n","out":"\n"}
+{"f":"fill","a":"\n","b":"\n","values":{"p":"3","x":"3","constructor":"Combo {n} món","размер M":"Combo {n} món"},"out":"\n"}
 {"f":"number","a":"\n{1a}{title}{0x}","out":{"text":"\n{1a}{0}{0x}","names":["title"]}}
 {"f":"restore","a":"\n{1a}{title}{0x}","names":[],"out":"\n{1a}{title}{0x}"}
 {"f":"intact","a":"ß\n","b":"}{{{constructor}","out":false}
+{"f":"safe","a":"ß\n","b":"}{{{constructor}","out":"}{{{constructor}"}
+{"f":"fill","a":"ß\n","b":"}{{{constructor}","values":{"title":"Combo {n} món","x":"","constructor":"3","размер M":""},"out":"}{{3"}
 {"f":"number","a":"\n","out":{"text":"\n","names":[]}}
 {"f":"restore","a":"\n","names":["","","title"],"out":"\n"}
 {"f":"intact","a":"{размер M}{_a}{price}{1a}","b":"{цена}","out":true}
+{"f":"safe","a":"{размер M}{_a}{price}{1a}","b":"{цена}","out":"{размер M}{_a}{price}{1a}"}
+{"f":"fill","a":"{размер M}{_a}{price}{1a}","b":"{цена}","values":{"0":"","n":"x","v1":"$&","constructor":"x","размер M":"3"},"out":"3{_a}{price}{1a}"}
 {"f":"number","a":"{١}{١}{00}","out":{"text":"{١}{١}{00}","names":[]}}
 {"f":"restore","a":"{١}{١}{00}","names":[],"out":"{١}{١}{00}"}
 {"f":"intact","a":null,"b":"","out":true}
+{"f":"safe","a":null,"b":"","out":""}
+{"f":"fill","a":null,"b":"","values":{"p":"x","размер M":"3"},"out":""}
 {"f":"number","a":"{price}{﻿0 }","out":{"text":"{price}{﻿0 }","names":[]}}
 {"f":"restore","a":"{price}{﻿0 }","names":["price"],"out":"{price}{price}"}
 {"f":"intact","a":"{0}{n}{размер M}","b":"","out":true}
+{"f":"safe","a":"{0}{n}{размер M}","b":"","out":"{0}{n}{размер M}"}
+{"f":"fill","a":"{0}{n}{размер M}","b":"","values":{"price":"$&","n":"","title":"Combo {n} món","v1":"","x":"x","размер M":"Combo {n} món"},"out":"{0}Combo {n} món"}
 {"f":"number","a":"{00}｛ 1 }{99999999999999999999999}","out":{"text":"{00}｛ 1 }{99999999999999999999999}","names":[]}}
 {"f":"restore","a":"{00}｛ 1 }{99999999999999999999999}","names":["title","","$&"],"out":"{title}{}{99999999999999999999999}"}
 {"f":"intact","a":"$1{0x}{n}{_a}","b":"{{","out":true}
+{"f":"safe","a":"$1{0x}{n}{_a}","b":"{{","out":"$1{0x}{n}{_a}"}
+{"f":"fill","a":"$1{0x}{n}{_a}","b":"{{","values":{"0":"","price":"3","p":"Combo {n} món","x":"","constructor":"Combo {n} món"},"out":"$1{0x}{n}{_a}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["","",""],"out":""}
 {"f":"intact","a":"","b":"{price}{0x}$1","out":true}
+{"f":"safe","a":"","b":"{price}{0x}$1","out":""}
+{"f":"fill","a":"","b":"{price}{0x}$1","values":{"n":"x","title":"","v1":"$&","размер M":"x"},"out":""}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[""],"out":""}
 {"f":"intact","a":"Offer {размер M}, cash{размер M}","b":" $1{0}}}","out":true}
+{"f":"safe","a":"Offer {размер M}, cash{размер M}","b":" $1{0}}}","out":"Offer {размер M}, cash{размер M}"}
+{"f":"fill","a":"Offer {размер M}, cash{размер M}","b":" $1{0}}}","values":{"title":"$&","p":"","constructor":"Combo {n} món","размер M":"3"},"out":"Offer 3, cash3"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[],"out":""}
 {"f":"intact","a":"","b":"{١}","out":true}
+{"f":"safe","a":"","b":"{١}","out":""}
+{"f":"fill","a":"","b":"{١}","values":{"0":"","n":"$&","title":"3","x":"x","constructor":"x","размер M":""},"out":""}
 {"f":"number","a":"\n$&｛ 1 }{99999999999999999999999}","out":{"text":"\n$&｛ 1 }{99999999999999999999999}","names":[]}}
 {"f":"restore","a":"\n$&｛ 1 }{99999999999999999999999}","names":["price"],"out":"\n$&｛ 1 }{99999999999999999999999}"}
 {"f":"intact","a":"{0｝{١}{_a}{00}","b":"{цена}}｛ 1 }","out":true}
+{"f":"safe","a":"{0｝{١}{_a}{00}","b":"{цена}}｛ 1 }","out":"{0｝{١}{_a}{00}"}
+{"f":"fill","a":"{0｝{١}{_a}{00}","b":"{цена}}｛ 1 }","values":{"0":"$&","title":"x","v1":"Combo {n} món","constructor":"3","размер M":"$&"},"out":"{0｝{١}{_a}{00}"}
 {"f":"number","a":"{1a}$1","out":{"text":"{1a}$1","names":[]}}
 {"f":"restore","a":"{1a}$1","names":["","title","$&"],"out":"{1a}$1"}
 {"f":"intact","a":"｛0｝","b":"{1a}","out":true}
+{"f":"safe","a":"｛0｝","b":"{1a}","out":"｛0｝"}
+{"f":"fill","a":"｛0｝","b":"{1a}","values":{"price":"Combo {n} món","n":"x","constructor":"Combo {n} món","размер M":"$&"},"out":"｛0｝"}
 {"f":"number","a":"Offer 🏠","out":{"text":"Offer 🏠","names":[]}}
 {"f":"restore","a":"Offer 🏠","names":["","price","price"],"out":"Offer 🏠"}
 {"f":"intact","a":"$&","b":"{00}🏠{v1}","out":true}
+{"f":"safe","a":"$&","b":"{00}🏠{v1}","out":"$&"}
+{"f":"fill","a":"$&","b":"{00}🏠{v1}","values":{"title":"3","p":""},"out":"$&"}
 {"f":"number","a":"｛ 1 }{constructor}🏠","out":{"text":"｛ 1 }{0}🏠","names":["constructor"]}}
 {"f":"restore","a":"｛ 1 }{constructor}🏠","names":[],"out":"｛ 1 }{constructor}🏠"}
 {"f":"intact","a":"{y}{5}{0｝🏠","b":"{99999999999999999999999}{constructor}","out":true}
+{"f":"safe","a":"{y}{5}{0｝🏠","b":"{99999999999999999999999}{constructor}","out":"{y}{5}{0｝🏠"}
+{"f":"fill","a":"{y}{5}{0｝🏠","b":"{99999999999999999999999}{constructor}","values":{"price":"Combo {n} món","n":"$&","p":"Combo {n} món","constructor":"$&","размер M":"x"},"out":"{y}{5}{0｝🏠"}
 {"f":"number","a":"\n{_a}","out":{"text":"\n{0}","names":["_a"]}}
 {"f":"restore","a":"\n{_a}","names":[""],"out":"\n{_a}"}
 {"f":"intact","a":"\u0000🏠{00}","b":"","out":true}
+{"f":"safe","a":"\u0000🏠{00}","b":"","out":"\u0000🏠{00}"}
+{"f":"fill","a":"\u0000🏠{00}","b":"","values":{"price":"3","n":"Combo {n} món","title":"3"},"out":"\u0000🏠{00}"}
 {"f":"number","a":"{ 1 }{{","out":{"text":"{ 1 }{{","names":[]}}
 {"f":"restore","a":"{ 1 }{{","names":["","price",""],"out":"{price}{{"}
 {"f":"intact","a":null,"b":"{price}","out":false}
+{"f":"safe","a":null,"b":"{price}","out":"{price}"}
+{"f":"fill","a":null,"b":"{price}","values":{"0":"$&","n":"$&","v1":"3","constructor":""},"out":"{price}"}
 {"f":"number","a":"{цена}{99999999999999999999999}🏠","out":{"text":"{цена}{99999999999999999999999}🏠","names":[]}}
 {"f":"restore","a":"{цена}{99999999999999999999999}🏠","names":["$&",""],"out":"{цена}{99999999999999999999999}🏠"}
 {"f":"intact","a":"{}{ 2}{5}{n}","b":"{price}}}}$1","out":false}
+{"f":"safe","a":"{}{ 2}{5}{n}","b":"{price}}}}$1","out":"{price}}}}$1"}
+{"f":"fill","a":"{}{ 2}{5}{n}","b":"{price}}}}$1","values":{"price":"3","title":"x","constructor":"3"},"out":"3}}}$1"}
 {"f":"number","a":"{﻿0 }{x}{0｝","out":{"text":"{﻿0 }{x}{0｝","names":[]}}
 {"f":"restore","a":"{﻿0 }{x}{0｝","names":["$&","$&","price"],"out":"{$&}{x}{$&}"}
 {"f":"intact","a":"{0｝{__proto__}","b":"","out":true}
+{"f":"safe","a":"{0｝{__proto__}","b":"","out":"{0｝{__proto__}"}
+{"f":"fill","a":"{0｝{__proto__}","b":"","values":{"0":"Combo {n} món","title":"x","p":"","x":"x"},"out":"{0｝{__proto__}"}
 {"f":"number","a":"{y}{}{99999999999999999999999}{_a}","out":{"text":"{y}{}{99999999999999999999999}{_a}","names":[]}}
 {"f":"restore","a":"{y}{}{99999999999999999999999}{_a}","names":[],"out":"{y}{}{99999999999999999999999}{_a}"}
 {"f":"intact","a":"Offer {n}","b":"{0}{ 2}{ 1 }","out":true}
+{"f":"safe","a":"Offer {n}","b":"{0}{ 2}{ 1 }","out":"Offer {n}"}
+{"f":"fill","a":"Offer {n}","b":"{0}{ 2}{ 1 }","values":{"0":"$&","price":"","n":"3","v1":"Combo {n} món","constructor":"","размер M":"$&"},"out":"Offer 3"}
 {"f":"number","a":" \u0000","out":{"text":" \u0000","names":[]}}
 {"f":"restore","a":" \u0000","names":["$&"],"out":" \u0000"}
 {"f":"intact","a":"","b":"Offer ","out":true}
+{"f":"safe","a":"","b":"Offer ","out":""}
+{"f":"fill","a":"","b":"Offer ","values":{"price":"3","title":"x","x":"Combo {n} món","constructor":""},"out":""}
 {"f":"number","a":"{title}{00}{{{0｝","out":{"text":"{title}{00}{{{0｝","names":[]}}
 {"f":"restore","a":"{title}{00}{{{0｝","names":["$&","","$&"],"out":"{title}{$&}{{{$&}"}
 {"f":"intact","a":", cash{99999999999999999999999}","b":"{1a}｛0｝","out":true}
+{"f":"safe","a":", cash{99999999999999999999999}","b":"{1a}｛0｝","out":", cash{99999999999999999999999}"}
+{"f":"fill","a":", cash{99999999999999999999999}","b":"{1a}｛0｝","values":{"title":"","v1":"$&","p":"","размер M":"$&"},"out":", cash{99999999999999999999999}"}
 {"f":"number","a":"{{цена}","out":{"text":"{{цена}","names":[]}}
 {"f":"restore","a":"{{цена}","names":[],"out":"{{цена}"}
 {"f":"intact","a":null,"b":"{﻿0 }{ 1 }｛ 1 }{v1}","out":true}
+{"f":"safe","a":null,"b":"{﻿0 }{ 1 }｛ 1 }{v1}","out":"{﻿0 }{ 1 }｛ 1 }{v1}"}
+{"f":"fill","a":null,"b":"{﻿0 }{ 1 }｛ 1 }{v1}","values":{"title":"Combo {n} món","v1":"$&","p":"3","размер M":"Combo {n} món"},"out":"{﻿0 }{ 1 }｛ 1 }$&"}
 {"f":"number","a":"{ 2}{x}{0}","out":{"text":"{ 2}{x}{0}","names":[]}}
 {"f":"restore","a":"{ 2}{x}{0}","names":["title"],"out":"{ 2}{x}{title}"}
 {"f":"intact","a":"{y}","b":"｛0｝{﻿0 }{﻿0 }","out":true}
+{"f":"safe","a":"{y}","b":"｛0｝{﻿0 }{﻿0 }","out":"{y}"}
+{"f":"fill","a":"{y}","b":"｛0｝{﻿0 }{﻿0 }","values":{"price":"3","n":"$&","v1":"x","p":"","x":"x"},"out":"{y}"}
 {"f":"number","a":"{v1}🏠 {١}","out":{"text":"{0}🏠 {١}","names":["v1"]}}
 {"f":"restore","a":"{v1}🏠 {١}","names":[],"out":"{v1}🏠 {١}"}
 {"f":"intact","a":"}}{1a}{0｝{١}","b":"｛ 1 }, cash{price}{__proto__}","out":false}
+{"f":"safe","a":"}}{1a}{0｝{١}","b":"｛ 1 }, cash{price}{__proto__}","out":"｛ 1 }, cash{price}{__proto__}"}
+{"f":"fill","a":"}}{1a}{0｝{١}","b":"｛ 1 }, cash{price}{__proto__}","values":{"price":"$&","v1":"Combo {n} món","p":"$&","x":"3","constructor":"","размер M":"x"},"out":"｛ 1 }, cash$&{__proto__}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["title"],"out":""}
 {"f":"intact","a":"}{__proto__}","b":"{title}Offer $&{__proto__}","out":false}
+{"f":"safe","a":"}{__proto__}","b":"{title}Offer $&{__proto__}","out":"{title}Offer $&{__proto__}"}
+{"f":"fill","a":"}{__proto__}","b":"{title}Offer $&{__proto__}","values":{"0":"","n":"","title":"$&","v1":"Combo {n} món","x":"","размер M":"$&"},"out":"$&Offer $&{__proto__}"}
 {"f":"number","a":"{1a}{constructor}","out":{"text":"{1a}{0}","names":["constructor"]}}
 {"f":"restore","a":"{1a}{constructor}","names":[],"out":"{1a}{constructor}"}
 {"f":"intact","a":"{price}｛ 1 }{5}{x}","b":"🏠{١}{\n","out":true}
+{"f":"safe","a":"{price}｛ 1 }{5}{x}","b":"🏠{١}{\n","out":"{price}｛ 1 }{5}{x}"}
+{"f":"fill","a":"{price}｛ 1 }{5}{x}","b":"🏠{١}{\n","values":{"0":"Combo {n} món","n":"$&","title":"Combo {n} món","x":"Combo {n} món","constructor":"x"},"out":"{price}｛ 1 }{5}Combo {n} món"}
 {"f":"number","a":"\n{0｝","out":{"text":"\n{0｝","names":[]}}
 {"f":"restore","a":"\n{0｝","names":["price","price"],"out":"\n{price}"}
 {"f":"intact","a":"｛0｝{title}","b":"{1a}{constructor}","out":true}
+{"f":"safe","a":"｛0｝{title}","b":"{1a}{constructor}","out":"｛0｝{title}"}
+{"f":"fill","a":"｛0｝{title}","b":"{1a}{constructor}","values":{"price":"","n":"3","title":"Combo {n} món"},"out":"｛0｝Combo {n} món"}
 {"f":"number","a":"{__proto__}\u0000Offer {99999999999999999999999}","out":{"text":"{__proto__}\u0000Offer {99999999999999999999999}","names":[]}}
 {"f":"restore","a":"{__proto__}\u0000Offer {99999999999999999999999}","names":[],"out":"{__proto__}\u0000Offer {99999999999999999999999}"}
 {"f":"intact","a":"{x}{١}{y}","b":"{_a}{00}","out":true}
+{"f":"safe","a":"{x}{١}{y}","b":"{_a}{00}","out":"{x}{١}{y}"}
+{"f":"fill","a":"{x}{١}{y}","b":"{_a}{00}","values":{"0":"3","title":"3","v1":"$&","x":"3","constructor":"Combo {n} món","размер M":""},"out":"3{١}{y}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["","price","title"],"out":""}
 {"f":"intact","a":"$1{}{y}","b":"{price}Offer {размер M}","out":true}
+{"f":"safe","a":"$1{}{y}","b":"{price}Offer {размер M}","out":"$1{}{y}"}
+{"f":"fill","a":"$1{}{y}","b":"{price}Offer {размер M}","values":{"price":"3","n":"","title":"$&","constructor":"3","размер M":"x"},"out":"$1{}{y}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[""],"out":""}
 {"f":"intact","a":"{x}{}｛0｝🏠","b":"}Offer {١}ß","out":true}
+{"f":"safe","a":"{x}{}｛0｝🏠","b":"}Offer {١}ß","out":"{x}{}｛0｝🏠"}
+{"f":"fill","a":"{x}{}｛0｝🏠","b":"}Offer {١}ß","values":{"0":"3","price":"","n":"","title":"","p":""},"out":"{x}{}｛0｝🏠"}
 {"f":"number","a":"{١}","out":{"text":"{١}","names":[]}}
 {"f":"restore","a":"{١}","names":["$&","","title"],"out":"{١}"}
 {"f":"intact","a":"","b":"{цена}","out":true}
+{"f":"safe","a":"","b":"{цена}","out":""}
+{"f":"fill","a":"","b":"{цена}","values":{"0":"$&","title":"x","v1":"x","размер M":""},"out":""}
 {"f":"number","a":"｛ 1 }","out":{"text":"｛ 1 }","names":[]}}
 {"f":"restore","a":"｛ 1 }","names":["$&","price"],"out":"{price}"}
 {"f":"intact","a":" 🏠{0x}","b":"{0｝{цена}","out":true}
+{"f":"safe","a":" 🏠{0x}","b":"{0｝{цена}","out":" 🏠{0x}"}
+{"f":"fill","a":" 🏠{0x}","b":"{0｝{цена}","values":{"0":"","price":"x","n":"x","p":"$&"},"out":" 🏠{0x}"}
 {"f":"number","a":"{﻿0 }{price}","out":{"text":"{﻿0 }{price}","names":[]}}
 {"f":"restore","a":"{﻿0 }{price}","names":["","price"],"out":"{}{price}"}
 {"f":"intact","a":"{n}$&\nOffer ","b":"{n}{5}{ 1 }}","out":true}
+{"f":"safe","a":"{n}$&\nOffer ","b":"{n}{5}{ 1 }}","out":"{n}$&\nOffer "}
+{"f":"fill","a":"{n}$&\nOffer ","b":"{n}{5}{ 1 }}","values":{"title":"3","constructor":"$&","размер M":""},"out":"{n}$&\nOffer "}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[],"out":""}
 {"f":"intact","a":"{x}}}","b":"{__proto__}{_a}{title}","out":false}
+{"f":"safe","a":"{x}}}","b":"{__proto__}{_a}{title}","out":"{__proto__}{_a}{title}"}
+{"f":"fill","a":"{x}}}","b":"{__proto__}{_a}{title}","values":{"0":"$&","v1":"3","p":"3","x":"Combo {n} món","размер M":"x"},"out":"{__proto__}{_a}{title}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["price","","price"],"out":""}
 {"f":"intact","a":null,"b":"","out":true}
+{"f":"safe","a":null,"b":"","out":""}
+{"f":"fill","a":null,"b":"","values":{"0":"x","price":"3","размер M":""},"out":""}
 {"f":"number","a":"🏠","out":{"text":"🏠","names":[]}}
 {"f":"restore","a":"🏠","names":["$&","price","price"],"out":"🏠"}
 {"f":"intact","a":"{١}｛0｝{{","b":"{price}ß{﻿0 }{","out":true}
+{"f":"safe","a":"{١}｛0｝{{","b":"{price}ß{﻿0 }{","out":"{١}｛0｝{{"}
+{"f":"fill","a":"{١}｛0｝{{","b":"{price}ß{﻿0 }{","values":{"0":"","price":"","n":"x","title":"$&","p":"Combo {n} món","x":"x","размер M":"Combo {n} món"},"out":"{١}｛0｝{{"}
 {"f":"number","a":"{y}{0}{99999999999999999999999}","out":{"text":"{y}{0}{99999999999999999999999}","names":[]}}
 {"f":"restore","a":"{y}{0}{99999999999999999999999}","names":["$&"],"out":"{y}{$&}{99999999999999999999999}"}
 {"f":"intact","a":"{y}{constructor}{x}","b":"}}{0x}\n","out":true}
+{"f":"safe","a":"{y}{constructor}{x}","b":"}}{0x}\n","out":"{y}{constructor}{x}"}
+{"f":"fill","a":"{y}{constructor}{x}","b":"}}{0x}\n","values":{"0":"x","price":"$&","n":"3","v1":"3","размер M":"Combo {n} món"},"out":"{y}{constructor}{x}"}
 {"f":"number","a":"}","out":{"text":"}","names":[]}}
 {"f":"restore","a":"}","names":["price","title","price"],"out":"}"}
 {"f":"intact","a":"}}{title}{1a}","b":"{١}","out":true}
+{"f":"safe","a":"}}{title}{1a}","b":"{١}","out":"}}{title}{1a}"}
+{"f":"fill","a":"}}{title}{1a}","b":"{١}","values":{"price":"Combo {n} món","title":"","v1":"3","x":"x"},"out":"}}{1a}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["title","price","title"],"out":""}
 {"f":"intact","a":"{00}{constructor}{1a}","b":"\u0000{constructor}}","out":false}
+{"f":"safe","a":"{00}{constructor}{1a}","b":"\u0000{constructor}}","out":"\u0000{constructor}}"}
+{"f":"fill","a":"{00}{constructor}{1a}","b":"\u0000{constructor}}","values":{"0":"x","title":"x","p":"$&","constructor":"Combo {n} món","размер M":"3"},"out":"\u0000Combo {n} món}"}
 {"f":"number","a":"{размер M}{title}","out":{"text":"{размер M}{0}","names":["title"]}}
 {"f":"restore","a":"{размер M}{title}","names":["","$&",""],"out":"{размер M}{title}"}
 {"f":"intact","a":"\u0000{__proto__}","b":"{﻿0 }{x}Offer ","out":true}
+{"f":"safe","a":"\u0000{__proto__}","b":"{﻿0 }{x}Offer ","out":"\u0000{__proto__}"}
+{"f":"fill","a":"\u0000{__proto__}","b":"{﻿0 }{x}Offer ","values":{"n":"Combo {n} món","v1":"3","p":"Combo {n} món"},"out":"\u0000{__proto__}"}
 {"f":"number","a":"｛ 1 }","out":{"text":"｛ 1 }","names":[]}}
 {"f":"restore","a":"｛ 1 }","names":["","$&","$&"],"out":"{$&}"}
 {"f":"intact","a":"{١}{v1}$1","b":"\n{v1}{x}","out":false}
+{"f":"safe","a":"{١}{v1}$1","b":"\n{v1}{x}","out":"\n{v1}{x}"}
+{"f":"fill","a":"{١}{v1}$1","b":"\n{v1}{x}","values":{"price":"x","n":"Combo {n} món","title":"","v1":"3"},"out":"\n3{x}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[],"out":""}
 {"f":"intact","a":"｛0｝\u0000","b":"{v1}{price}\u0000{1a}","out":true}
+{"f":"safe","a":"｛0｝\u0000","b":"{v1}{price}\u0000{1a}","out":"｛0｝\u0000"}
+{"f":"fill","a":"｛0｝\u0000","b":"{v1}{price}\u0000{1a}","values":{"0":"Combo {n} món","price":"3","v1":"Combo {n} món","p":"","x":"Combo {n} món","constructor":"","размер M":""},"out":"｛0｝\u0000"}
 {"f":"number","a":"{x}{{}","out":{"text":"{0}{{}","names":["x"]}}
 {"f":"restore","a":"{x}{{}","names":["title","price"],"out":"{x}{{}"}
 {"f":"intact","a":"{0}{0x}{0}{price}","b":"{_a}\u0000{constructor}","out":false}
+{"f":"safe","a":"{0}{0x}{0}{price}","b":"{_a}\u0000{constructor}","out":"{_a}\u0000{constructor}"}
+{"f":"fill","a":"{0}{0x}{0}{price}","b":"{_a}\u0000{constructor}","values":{"price":"","n":"x"},"out":"{_a}\u0000{constructor}"}
 {"f":"number","a":"{__proto__}{}","out":{"text":"{0}{}","names":["__proto__"]}}
 {"f":"restore","a":"{__proto__}{}","names":[],"out":"{__proto__}{}"}
 {"f":"intact","a":"{{﻿0 }","b":"{0｝{price}{00}, cash","out":true}
+{"f":"safe","a":"{{﻿0 }","b":"{0｝{price}{00}, cash","out":"{{﻿0 }"}
+{"f":"fill","a":"{{﻿0 }","b":"{0｝{price}{00}, cash","values":{"0":"","p":"Combo {n} món","constructor":"Combo {n} món","размер M":"$&"},"out":"{{﻿0 }"}
 {"f":"number","a":"{цена}{_a}","out":{"text":"{цена}{0}","names":["_a"]}}
 {"f":"restore","a":"{цена}{_a}","names":["price"],"out":"{цена}{_a}"}
 {"f":"intact","a":"{0x}","b":"{x}{n}\u0000\u0000","out":false}
+{"f":"safe","a":"{0x}","b":"{x}{n}\u0000\u0000","out":"{x}{n}\u0000\u0000"}
+{"f":"fill","a":"{0x}","b":"{x}{n}\u0000\u0000","values":{"0":"3","price":"x","n":"Combo {n} món","v1":"Combo {n} món","p":"Combo {n} món","x":"3","размер M":"3"},"out":"3Combo {n} món\u0000\u0000"}
 {"f":"number","a":"｛ 1 }","out":{"text":"｛ 1 }","names":[]}}
 {"f":"restore","a":"｛ 1 }","names":["","price"],"out":"{price}"}
 {"f":"intact","a":"{1a}{x}","b":"\u0000{1a}ß🏠","out":true}
+{"f":"safe","a":"{1a}{x}","b":"\u0000{1a}ß🏠","out":"{1a}{x}"}
+{"f":"fill","a":"{1a}{x}","b":"\u0000{1a}ß🏠","values":{"0":"Combo {n} món","n":"Combo {n} món","title":"x","p":"3","x":"Combo {n} món"},"out":"{1a}Combo {n} món"}
 {"f":"number","a":"{1a}","out":{"text":"{1a}","names":[]}}
 {"f":"restore","a":"{1a}","names":["$&","price","price"],"out":"{1a}"}
 {"f":"intact","a":"Offer {0｝","b":"{constructor}{ 2}{}}","out":true}
+{"f":"safe","a":"Offer {0｝","b":"{constructor}{ 2}{}}","out":"Offer {0｝"}
+{"f":"fill","a":"Offer {0｝","b":"{constructor}{ 2}{}}","values":{"n":"","v1":"","p":"$&","x":"$&","размер M":""},"out":"Offer {0｝"}
 {"f":"number","a":"{0}🏠｛ 1 }{00}","out":{"text":"{0}🏠｛ 1 }{00}","names":[]}}
 {"f":"restore","a":"{0}🏠｛ 1 }{00}","names":[],"out":"{0}🏠｛ 1 }{00}"}
 {"f":"intact","a":"{{ {цена}","b":"","out":true}
+{"f":"safe","a":"{{ {цена}","b":"","out":"{{ {цена}"}
+{"f":"fill","a":"{{ {цена}","b":"","values":{"0":"3","n":"Combo {n} món","v1":"","p":"3","размер M":"3"},"out":"{{ {цена}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["","$&",""],"out":""}
 {"f":"intact","a":null,"b":"{_a}{0｝}","out":true}
+{"f":"safe","a":null,"b":"{_a}{0｝}","out":"{_a}{0｝}"}
+{"f":"fill","a":null,"b":"{_a}{0｝}","values":{"price":"$&","p":"","размер M":"3"},"out":"{_a}{0｝}"}
 {"f":"number","a":"🏠{0x}{١}{v1}","out":{"text":"🏠{0x}{١}{0}","names":["v1"]}}
 {"f":"restore","a":"🏠{0x}{١}{v1}","names":["price","title","title"],"out":"🏠{0x}{١}{v1}"}
 {"f":"intact","a":"","b":"","out":true}
+{"f":"safe","a":"","b":"","out":""}
+{"f":"fill","a":"","b":"","values":{"price":"3","title":"$&","x":"x"},"out":""}
 {"f":"number","a":"{_a}{ 1 }","out":{"text":"{_a}{ 1 }","names":[]}}
 {"f":"restore","a":"{_a}{ 1 }","names":["","price","title"],"out":"{_a}{price}"}
 {"f":"intact","a":"","b":", cash","out":true}
+{"f":"safe","a":"","b":", cash","out":""}
+{"f":"fill","a":"","b":", cash","values":{"price":"x","title":"$&","v1":"x","p":"3","размер M":"3"},"out":""}
 {"f":"number","a":"ß｛ 1 }{0｝","out":{"text":"ß｛ 1 }{0｝","names":[]}}
 {"f":"restore","a":"ß｛ 1 }{0｝","names":[],"out":"ß｛ 1 }{0｝"}
 {"f":"intact","a":"{ 1 }{__proto__}$1","b":"{y}{ 2}{_a}{5}","out":true}
+{"f":"safe","a":"{ 1 }{__proto__}$1","b":"{y}{ 2}{_a}{5}","out":"{ 1 }{__proto__}$1"}
+{"f":"fill","a":"{ 1 }{__proto__}$1","b":"{y}{ 2}{_a}{5}","values":{"price":"Combo {n} món","title":"$&","v1":"3","constructor":"3"},"out":"{ 1 }{__proto__}$1"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["","$&"],"out":""}
 {"f":"intact","a":"{0}$1{title}{﻿0 }","b":"Offer ","out":true}
+{"f":"safe","a":"{0}$1{title}{﻿0 }","b":"Offer ","out":"{0}$1{title}{﻿0 }"}
+{"f":"fill","a":"{0}$1{title}{﻿0 }","b":"Offer ","values":{"n":"3","title":"3","v1":"3","constructor":"$&","размер M":"x"},"out":"{0}$13{﻿0 }"}
 {"f":"number","a":"{ 1 }{99999999999999999999999}{x}{00}","out":{"text":"{ 1 }{99999999999999999999999}{x}{00}","names":[]}}
 {"f":"restore","a":"{ 1 }{99999999999999999999999}{x}{00}","names":[],"out":"{ 1 }{99999999999999999999999}{x}{00}"}
 {"f":"intact","a":"$1{цена}{размер M}","b":"","out":true}
+{"f":"safe","a":"$1{цена}{размер M}","b":"","out":"$1{цена}{размер M}"}
+{"f":"fill","a":"$1{цена}{размер M}","b":"","values":{"n":"x","title":"x"},"out":"$1{цена}{размер M}"}
 {"f":"number","a":"{1a}","out":{"text":"{1a}","names":[]}}
 {"f":"restore","a":"{1a}","names":["$&",""],"out":"{1a}"}
 {"f":"intact","a":"{١}{__proto__}{0}","b":"{$1Offer ","out":true}
+{"f":"safe","a":"{١}{__proto__}{0}","b":"{$1Offer ","out":"{١}{__proto__}{0}"}
+{"f":"fill","a":"{١}{__proto__}{0}","b":"{$1Offer ","values":{"price":"","n":"x","v1":"$&","p":"","x":"x","размер M":"x"},"out":"{١}{__proto__}{0}"}
 {"f":"number","a":"｛0｝{{{n}","out":{"text":"｛0｝{{{0}","names":["n"]}}
 {"f":"restore","a":"｛0｝{{{n}","names":["",""],"out":"{}{{{n}"}
 {"f":"intact","a":"{5}{5}}}","b":"{﻿0 }","out":true}
+{"f":"safe","a":"{5}{5}}}","b":"{﻿0 }","out":"{5}{5}}}"}
+{"f":"fill","a":"{5}{5}}}","b":"{﻿0 }","values":{"0":"3","price":"$&","v1":"3"},"out":"{5}{5}}}"}
 {"f":"number","a":"｛ 1 }{{","out":{"text":"｛ 1 }{{","names":[]}}
 {"f":"restore","a":"｛ 1 }{{","names":["price","title"],"out":"{title}{{"}
 {"f":"intact","a":"ß","b":"{}{{, cash","out":true}
+{"f":"safe","a":"ß","b":"{}{{, cash","out":"ß"}
+{"f":"fill","a":"ß","b":"{}{{, cash","values":{"n":"","v1":"x","p":"3","x":"$&","constructor":"Combo {n} món","размер M":"Combo {n} món"},"out":"ß"}
 {"f":"number","a":"{00}｛ 1 }{цена}","out":{"text":"{00}｛ 1 }{цена}","names":[]}}
 {"f":"restore","a":"{00}｛ 1 }{цена}","names":[],"out":"{00}｛ 1 }{цена}"}
 {"f":"intact","a":"$&{x}{цена}{1a}","b":"{__proto__}","out":false}
+{"f":"safe","a":"$&{x}{цена}{1a}","b":"{__proto__}","out":"{__proto__}"}
+{"f":"fill","a":"$&{x}{цена}{1a}","b":"{__proto__}","values":{"0":"","n":"3","title":"Combo {n} món","v1":"x","x":"x"},"out":"{__proto__}"}
 {"f":"number","a":"🏠{__proto__}{n}","out":{"text":"🏠{0}{1}","names":["__proto__","n"]}}
 {"f":"restore","a":"🏠{__proto__}{n}","names":["$&"],"out":"🏠{__proto__}{n}"}
 {"f":"intact","a":"{price}$&","b":"{{__proto__}","out":false}
+{"f":"safe","a":"{price}$&","b":"{{__proto__}","out":"{__proto__}$&"}
+{"f":"fill","a":"{price}$&","b":"{{__proto__}","values":{"0":"$&","price":"$&","p":"3","x":"3","constructor":""},"out":"{__proto__}$&"}
 {"f":"number","a":"{price}","out":{"text":"{0}","names":["price"]}}
 {"f":"restore","a":"{price}","names":["price","","$&"],"out":"{price}"}
 {"f":"intact","a":"{00}","b":"{v1}{цена}","out":true}
+{"f":"safe","a":"{00}","b":"{v1}{цена}","out":"{00}"}
+{"f":"fill","a":"{00}","b":"{v1}{цена}","values":{"0":"3","price":"Combo {n} món","title":"","constructor":""},"out":"{00}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[""],"out":""}
 {"f":"intact","a":"{5}{__proto__}{99999999999999999999999}","b":"{١}{цена}","out":true}
+{"f":"safe","a":"{5}{__proto__}{99999999999999999999999}","b":"{١}{цена}","out":"{5}{__proto__}{99999999999999999999999}"}
+{"f":"fill","a":"{5}{__proto__}{99999999999999999999999}","b":"{١}{цена}","values":{"0":"Combo {n} món","n":"Combo {n} món","p":"$&","constructor":"$&"},"out":"{5}{__proto__}{99999999999999999999999}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["$&",""],"out":""}
 {"f":"intact","a":"ß","b":"{v1}{1a}","out":true}
+{"f":"safe","a":"ß","b":"{v1}{1a}","out":"ß"}
+{"f":"fill","a":"ß","b":"{v1}{1a}","values":{"price":"$&","размер M":"Combo {n} món"},"out":"ß"}
 {"f":"number","a":"｛0｝{","out":{"text":"｛0｝{","names":[]}}
 {"f":"restore","a":"｛0｝{","names":[],"out":"｛0｝{"}
 {"f":"intact","a":"ß\u0000","b":", cash{цена}{constructor}","out":true}
+{"f":"safe","a":"ß\u0000","b":", cash{цена}{constructor}","out":"ß\u0000"}
+{"f":"fill","a":"ß\u0000","b":", cash{цена}{constructor}","values":{"0":"","price":""},"out":"ß\u0000"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["$&"],"out":""}
 {"f":"intact","a":"\u0000","b":"{}{1a}\n","out":true}
+{"f":"safe","a":"\u0000","b":"{}{1a}\n","out":"\u0000"}
+{"f":"fill","a":"\u0000","b":"{}{1a}\n","values":{"v1":"Combo {n} món","p":"","x":"$&","размер M":"$&"},"out":"\u0000"}
 {"f":"number","a":"🏠","out":{"text":"🏠","names":[]}}
 {"f":"restore","a":"🏠","names":[],"out":"🏠"}
 {"f":"intact","a":null,"b":"","out":true}
+{"f":"safe","a":null,"b":"","out":""}
+{"f":"fill","a":null,"b":"","values":{"title":"","x":"$&","constructor":""},"out":""}
 {"f":"number","a":"\u0000","out":{"text":"\u0000","names":[]}}
 {"f":"restore","a":"\u0000","names":["","price"],"out":"\u0000"}
 {"f":"intact","a":"{{, cash","b":"$&{_a}{0x}","out":true}
+{"f":"safe","a":"{{, cash","b":"$&{_a}{0x}","out":"{{, cash"}
+{"f":"fill","a":"{{, cash","b":"$&{_a}{0x}","values":{"price":"3","constructor":"3"},"out":"{{, cash"}
 {"f":"number","a":"｛0｝","out":{"text":"｛0｝","names":[]}}
 {"f":"restore","a":"｛0｝","names":["title","price","title"],"out":"{title}"}
 {"f":"intact","a":"{_a}{размер M}\n{x}","b":"{｛0｝{v1}{00}","out":true}
+{"f":"safe","a":"{_a}{размер M}\n{x}","b":"{｛0｝{v1}{00}","out":"{_a}{размер M}\n{x}"}
+{"f":"fill","a":"{_a}{размер M}\n{x}","b":"{｛0｝{v1}{00}","values":{"v1":"3","x":"x","constructor":"3","размер M":"Combo {n} món"},"out":"{_a}Combo {n} món\nx"}
 {"f":"number","a":"{99999999999999999999999}Offer {v1}\u0000","out":{"text":"{99999999999999999999999}Offer {v1}\u0000","names":[]}}
 {"f":"restore","a":"{99999999999999999999999}Offer {v1}\u0000","names":[],"out":"{99999999999999999999999}Offer {v1}\u0000"}
 {"f":"intact","a":"","b":"{00}}{0}","out":true}
+{"f":"safe","a":"","b":"{00}}{0}","out":""}
+{"f":"fill","a":"","b":"{00}}{0}","values":{"price":"Combo {n} món","n":"Combo {n} món","title":"","v1":"$&","constructor":"Combo {n} món"},"out":""}
 {"f":"number","a":"{x}","out":{"text":"{0}","names":["x"]}}
 {"f":"restore","a":"{x}","names":[""],"out":"{x}"}
 {"f":"intact","a":"{__proto__}{﻿0 }{размер M}","b":"","out":true}
+{"f":"safe","a":"{__proto__}{﻿0 }{размер M}","b":"","out":"{__proto__}{﻿0 }{размер M}"}
+{"f":"fill","a":"{__proto__}{﻿0 }{размер M}","b":"","values":{"0":"Combo {n} món","title":"$&","v1":"$&","constructor":"3"},"out":"{__proto__}{﻿0 }{размер M}"}
 {"f":"number","a":"{﻿0 }}{constructor}","out":{"text":"{﻿0 }}{constructor}","names":[]}}
 {"f":"restore","a":"{﻿0 }}{constructor}","names":["price","price","$&"],"out":"{price}}{constructor}"}
 {"f":"intact","a":"{размер M}{5}{﻿0 }","b":"{١}{y}\n","out":true}
+{"f":"safe","a":"{размер M}{5}{﻿0 }","b":"{١}{y}\n","out":"{размер M}{5}{﻿0 }"}
+{"f":"fill","a":"{размер M}{5}{﻿0 }","b":"{١}{y}\n","values":{"price":"Combo {n} món","n":"","x":""},"out":"{размер M}{5}{﻿0 }"}
 {"f":"number","a":"{__proto__}{99999999999999999999999}","out":{"text":"{__proto__}{99999999999999999999999}","names":[]}}
 {"f":"restore","a":"{__proto__}{99999999999999999999999}","names":["$&","title","$&"],"out":"{__proto__}{99999999999999999999999}"}
 {"f":"intact","a":"{y}","b":"{_a}","out":false}
+{"f":"safe","a":"{y}","b":"{_a}","out":"{_a}"}
+{"f":"fill","a":"{y}","b":"{_a}","values":{"0":"x","price":"Combo {n} món","n":"3","v1":"3","p":"x","x":"Combo {n} món","размер M":"$&"},"out":"{_a}"}
 {"f":"number","a":"🏠","out":{"text":"🏠","names":[]}}
 {"f":"restore","a":"🏠","names":["$&"],"out":"🏠"}
 {"f":"intact","a":"","b":"{n}","out":false}
+{"f":"safe","a":"","b":"{n}","out":"{n}"}
+{"f":"fill","a":"","b":"{n}","values":{"p":"3","размер M":""},"out":"{n}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":["price"],"out":""}
 {"f":"intact","a":"{0x}","b":"{ 2}{n}$1$1","out":true}
+{"f":"safe","a":"{0x}","b":"{ 2}{n}$1$1","out":"{0x}"}
+{"f":"fill","a":"{0x}","b":"{ 2}{n}$1$1","values":{"0":"x"},"out":"{0x}"}
 {"f":"number","a":"{00}\u0000{y}","out":{"text":"{00}\u0000{y}","names":[]}}
 {"f":"restore","a":"{00}\u0000{y}","names":["$&",""],"out":"{$&}\u0000{y}"}
 {"f":"intact","a":"{x}\u0000{constructor}","b":"{0x}{__proto__}{0｝","out":true}
+{"f":"safe","a":"{x}\u0000{constructor}","b":"{0x}{__proto__}{0｝","out":"{x}\u0000{constructor}"}
+{"f":"fill","a":"{x}\u0000{constructor}","b":"{0x}{__proto__}{0｝","values":{"title":"Combo {n} món","v1":"","p":""},"out":"{x}\u0000{constructor}"}
 {"f":"number","a":"{{｛ 1 }{١}","out":{"text":"{{｛ 1 }{١}","names":[]}}
 {"f":"restore","a":"{{｛ 1 }{١}","names":["$&","$&","price"],"out":"{{{$&}{١}"}
 {"f":"intact","a":"{_a}\n","b":"🏠{__proto__}","out":false}
+{"f":"safe","a":"{_a}\n","b":"🏠{__proto__}","out":"{__proto__}\n"}
+{"f":"fill","a":"{_a}\n","b":"🏠{__proto__}","values":{"price":"","n":"Combo {n} món","v1":"","p":"$&","x":"3","constructor":"x"},"out":"{__proto__}\n"}
 {"f":"number","a":"Offer ","out":{"text":"Offer ","names":[]}}
 {"f":"restore","a":"Offer ","names":["price"],"out":"Offer "}
 {"f":"intact","a":"{١}{0x}","b":"{99999999999999999999999}{x}{x}{}","out":true}
+{"f":"safe","a":"{١}{0x}","b":"{99999999999999999999999}{x}{x}{}","out":"{١}{0x}"}
+{"f":"fill","a":"{١}{0x}","b":"{99999999999999999999999}{x}{x}{}","values":{"0":"x","price":"x","title":"$&","v1":"Combo {n} món","p":"Combo {n} món","x":"$&"},"out":"{١}{0x}"}
 {"f":"number","a":"","out":{"text":"","names":[]}}
 {"f":"restore","a":"","names":[],"out":""}
 {"f":"intact","a":"{﻿0 }","b":"{0｝{размер M}{{{","out":true}
+{"f":"safe","a":"{﻿0 }","b":"{0｝{размер M}{{{","out":"{﻿0 }"}
+{"f":"fill","a":"{﻿0 }","b":"{0｝{размер M}{{{","values":{"price":"x","n":"x","v1":"Combo {n} món","p":""},"out":"{﻿0 }"}

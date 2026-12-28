@@ -1,0 +1,204 @@
+{
+ "boards": [
+  {"key":"careerlink","sellerId":"careerlink-vn-import-seller-0001","name":"CareerLink.vn"},
+  {"key":"eslcafe","sellerId":"eslcafe-com-import-seller-0001","name":"Dave's ESL Cafe"},
+  {"key":"teast","sellerId":"teast-co-import-seller-0001","name":"TEAST"},
+  {"key":"vtj","sellerId":"vietnamteachingjobs-com-import-seller-0001","name":"Vietnam Teaching Jobs"},
+  {"key":"eslgorilla","sellerId":"eslgorilla-com-import-seller-0001","name":"ESLGorilla"},
+  {"key":"eslboards","sellerId":"eslboards-com-import-seller-0001","name":"ESL Boards"},
+  {"key":"teflorg","sellerId":"tefl-org-import-seller-0001","name":"The TEFL Org"},
+  {"key":"vas","sellerId":"vas-edu-vn-import-seller-0001","name":"Vietnam Australia International School"},
+  {"key":"eiv","sellerId":"eiv-edu-vn-import-seller-0001","name":"EIV Education"},
+  {"key":"nordanglia","sellerId":"nordanglia-com-import-seller-0001","name":"Nord Anglia Education"},
+  {"key":"inspired","sellerId":"inspirededu-com-import-seller-0001","name":"Inspired Education"},
+  {"key":"vieclam24h","sellerId":"vieclam24h-vn-import-seller-0001","name":"Việc Làm 24h"},
+  {"key":"rmit","sellerId":"rmit-edu-vn-import-seller-0001","name":"RMIT University Vietnam"},
+  {"key":"tta","sellerId":"theteflacademy-com-import-seller-0001","name":"The TEFL Academy"},
+  {"key":"fpt","sellerId":"fpt-edu-vn-import-seller-0001","name":"FPT Education"},
+  {"key":"wish","sellerId":"wishlistjobs-com-import-seller-0001","name":"WISHlistjobs"},
+  {"key":"tesljobs","sellerId":"tesljobs-com-import-seller-0001","name":"TeslJobs"},
+  {"key":"vietnamworks","sellerId":"vietnamworks-com-import-seller-0001","name":"VietnamWorks"},
+  {"key":"asq","sellerId":"asq-international-com-import-seller-0001","name":"ASQ International"},
+  {"key":"languagelink","sellerId":"teachatlanguagelink-com-import-seller-0001","name":"Language Link Vietnam"},
+  {"key":"eslbase","sellerId":"eslbase-com-import-seller-0001","name":"ESLbase"},
+  {"key":"linkedin","sellerId":"linkedin-com-import-seller-0001","name":"LinkedIn"},
+  {"key":"sna","sellerId":"sna-edu-vn-import-seller-0001","name":"International Schools of North America (SNA)"},
+  {"key":"pennschool","sellerId":"pennschool-edu-vn-import-seller-0001","name":"PennSchool"},
+  {"key":"wass","sellerId":"wass-edu-vn-import-seller-0001","name":"WASS (Western Australian International School System)"}
+ ],
+ "refusals": {
+  "job_residence_wording": {
+   "en": "Job ads on eno can’t mention visas or residence cards — remove that line. A work permit is fine to mention.",
+   "vi": "Tin tuyển dụng trên eno không được nhắc đến visa (thị thực) hay thẻ tạm trú — hãy xóa phần đó. Bạn vẫn có thể nhắc đến giấy phép lao động."
+  },
+  "job_discrimination": {
+   "en": "Job ads can’t set an age, gender, race, nationality or appearance requirement — remove that line.",
+   "vi": "Tin tuyển dụng không được nêu yêu cầu về tuổi, giới tính, chủng tộc, quốc tịch hay ngoại hình — hãy xóa phần đó."
+  },
+  "job_candidate_fee": {
+   "en": "Job ads can’t mention a fee or deposit for candidates — remove that line.",
+   "vi": "Tin tuyển dụng không được nhắc đến phí hay tiền đặt cọc mà ứng viên phải nộp — hãy xóa phần đó."
+  },
+  "job_adult_venue": {
+   "en": "Job ads can’t mention karaoke, massage, nightclub or hostess work — remove that line.",
+   "vi": "Tin tuyển dụng không được nhắc đến việc làm ở karaoke, massage, hộp đêm hay làm tiếp viên nhà hàng — hãy xóa phần đó."
+  }
+ },
+ "places": [
+  [{"source":"\\b(?:ho chi minh|hcmc|tp ?hcm|hcm|sai ?gon|thu duc|binh duong|thu dau mot|di an|vung tau|ba ria)\\b","flags":""},"Hồ Chí Minh"],
+  [{"source":"\\b(?:ha ?noi|gia lam)\\b","flags":""},"Hà Nội"],
+  [{"source":"\\b(?:da ?nang|hoi an|quang nam|tam ky)\\b","flags":""},"Đà Nẵng"],
+  [{"source":"\\b(?:hai ?phong|hai duong|thuy nguyen)\\b","flags":""},"Hải Phòng"],
+  [{"source":"\\b(?:bac ninh|bac giang)\\b","flags":""},"Bắc Ninh"],
+  [{"source":"\\b(?:can tho|soc trang|hau giang)\\b","flags":""},"Cần Thơ"],
+  [{"source":"\\b(?:nha trang|khanh hoa|cam ranh|ninh thuan|phan rang)\\b","flags":""},"Khánh Hoà"],
+  [{"source":"\\b(?:da ?lat|lam dong|dak nong|binh thuan|phan thiet|mui ne)\\b","flags":""},"Lâm Đồng"],
+  [{"source":"\\b(?:thua thien hue|hue)\\b","flags":""},"Huế"],
+  [{"source":"\\b(?:quy nhon|binh dinh|pleiku|gia lai)\\b","flags":""},"Gia Lai"],
+  [{"source":"\\b(?:vinh(?! long| phuc| yen)|nghe an)\\b","flags":""},"Nghệ An"],
+  [{"source":"\\b(?:thanh hoa)\\b","flags":""},"Thanh Hoá"],
+  [{"source":"\\b(?:hung yen|thai binh)\\b","flags":""},"Hưng Yên"],
+  [{"source":"\\b(?:bien hoa|dong nai|binh phuoc)\\b","flags":""},"Đồng Nai"],
+  [{"source":"\\b(?:tay ninh|long an|tan an)\\b","flags":""},"Tây Ninh"],
+  [{"source":"\\b(?:phu quoc|kien giang|rach gia|an giang|long xuyen)\\b","flags":""},"An Giang"],
+  [{"source":"\\b(?:phu tho|viet tri|vinh phuc|vinh yen|hoa binh)\\b","flags":""},"Phú Thọ"],
+  [{"source":"\\b(?:quang ninh|ha long)\\b","flags":""},"Quảng Ninh"],
+  [{"source":"\\b(?:thai nguyen)\\b","flags":""},"Thái Nguyên"],
+  [{"source":"\\b(?:ninh binh|nam dinh|ha nam)\\b","flags":""},"Ninh Bình"],
+  [{"source":"\\b(?:quang ngai|kon tum)\\b","flags":""},"Quảng Ngãi"],
+  [{"source":"\\b(?:dak lak|buon ma thuot|phu yen|tuy hoa)\\b","flags":""},"Đắk Lắk"],
+  [{"source":"\\b(?:dong thap|tien giang|my tho)\\b","flags":""},"Đồng Tháp"],
+  [{"source":"\\b(?:vinh long|ben tre|tra vinh)\\b","flags":""},"Vĩnh Long"],
+  [{"source":"\\b(?:ca mau|bac lieu)\\b","flags":""},"Cà Mau"],
+  [{"source":"\\b(?:quang tri|quang binh|dong hoi)\\b","flags":""},"Quảng Trị"],
+  [{"source":"\\b(?:ha tinh)\\b","flags":""},"Hà Tĩnh"],
+  [{"source":"\\b(?:lao cai|sa ?pa|yen bai)\\b","flags":""},"Lào Cai"]
+ ],
+ "deny": [
+  [{"source":"\\b(caucasian|white (only|skin|faces?|teachers? only)|no (asians?|africans?|filipinos?|indians?|blacks?)|(females?|males?|women|men|ladies) only|aged? (under|below) \\d{2}|under \\d{2} (years old|yo)|(maximum|max) age|age limit|young and (pretty|attractive)|ngoai hinh (dep|ua nhin)|(nu|nam) duoi \\d{2}|duoi \\d{2} tuoi|chi tuyen (nu|nam))\\b","flags":""},"discriminatory"],
+  [{"source":"\\b(karaoke|massage|hostess|bar girl|escort|nightclub|tiep vien nha hang|chan dai)\\b","flags":""},"adult-venue"],
+  [{"source":"\\b(fees? (is |are |will be )?required|deposits? (is |are |will be )?required|deposits? of ([a-z]+ ){0,2}([a-z]{0,3}[$\\u20AC\\u00A3\\u20AB] ?)?\\d+[a-z]*|pay (a |the )?(fees?|deposits?)|(training|registration|placement|application) fees?|phi dao tao|dat coc|nop phi|phi ho so|phi dang ky)\\b","flags":""},"fee"]
+ ],
+ "residencePhrase": {
+  "source": "\\b(temporary|permanent)[\\s_-]*residen(ce|cy|t(?!ial))|\\btemporary[\\s_-]*stay|\\bstay[\\s_-]*permits?\\b|\\bresidents?['’]?[\\s_-]*(card|permit|status)|\\bresiden(ce|cy)[\\s_-]*(card|permit|status|sponsor|authori|applic|renew|extens)",
+  "flags": ""
+ },
+ "foreignerStayPhrase": {
+  "source": "(?:^|[^\\p{L}\\p{N}])(?:giấy[^\\p{L}\\p{N}]*phép[^\\p{L}\\p{N}]*cư[^\\p{L}\\p{N}]*trú|thẻ[^\\p{L}\\p{N}]*cư[^\\p{L}\\p{N}]*trú|gia[^\\p{L}\\p{N}]*hạn[^\\p{L}\\p{N}]*(?:tạm|lưu)[^\\p{L}\\p{N}]*trú)(?![\\p{L}\\p{N}])",
+  "flags": "u"
+ },
+ "visaWord": {"source":"(?:^|[^a-z0-9])e?-?visas?(?![a-z0-9])","flags":""},
+ "visaHashtag": {"source":"#[a-z0-9_]*(?:visa|thithuc)","flags":""},
+ "thiThucToned": {"source":"(?:^|[^\\p{L}\\p{N}])th\\u1ECB(?:\\s+|[_-])?th\\u1EF1c(?![\\p{L}\\p{N}])","flags":"u"},
+ "thiThucUnmarked": {"source":"(?:^|[^a-z0-9])thi(?:\\s+|[_-])?thuc(?![a-z0-9])","flags":""},
+ "sentenceEnd": {"source":"(\\S\\S)[.!?\\u2026;\\u3002\\uFF01\\uFF1F]{1,8}(?=\\s|$)","flags":"gu"},
+ "viFeeAnswer": {
+  "source": "\\b(?:phi dao tao|phi ho so|phi dang ky|le phi|dat coc|tien coc)\\s*[:=–—-]+\\s*(?:khong(?:[\\s/&+-]+(?:co|thu|mat|can))?|mien phi|0(?![\\d]|[.,]\\d)(?:\\s?(?:d|dong|vnd))?)(?=\\s*$)",
+  "flags": "g"
+ },
+ "freeWords": {
+  "source": "(\\b(?:khong|ko|chang|chua)(?:[\\s/&+-]+(?:duoc|phai|con|hoan toan|la)){0,2}[\\s/&+-]+)?\\bmien[\\s/&+-]+phi(?:[\\s/&+-]+(?:dao tao|ho so|dang ky))?(?![a-z0-9])",
+  "flags": "g"
+ },
+ "negations": [
+  {"source":"\\b(?:no|zero|without)(?:[\\s/&+-]+(?:any|a|an|the|training|registration|application|recruitment|placement|agency|admin|joining|or|nor)){0,4}[\\s/&+-]+(?:fees?|deposits?)(?:[\\s/&+-]+(?:or|nor)(?:[\\s/&+-]+(?:any|a|an|the|training|registration|application|recruitment|placement|agency|admin|joining|or|nor)){0,4}[\\s/&+-]+(?:fees?|deposits?))*(?:[\\s/&+-]+(?:(?:(?:is|are|will[\\s/&+-]+be)[\\s/&+-]+)?(?:required|needed|charged|payable|necessary)|whatsoever|at[\\s/&+-]+all)){0,2}(?![a-z0-9])","flags":"g"},
+  {"source":"\\b(?:not|never|[a-z]+n['’]t)(?:[\\s/&+-]+be)?[\\s/&+-]+(?:charge[sd]?|charging|require[sd]?|ask(?:s|ed)?[\\s/&+-]+for|collect|take)(?:[\\s/&+-]+(?:you|candidates|applicants|teachers|staff))?(?:[\\s/&+-]+(?:any|a|an|the|training|registration|application|recruitment|placement|agency|admin|joining|or|nor)){0,4}[\\s/&+-]+(?:fees?|deposits?)(?:[\\s/&+-]+(?:or|nor)(?:[\\s/&+-]+(?:any|a|an|the|training|registration|application|recruitment|placement|agency|admin|joining|or|nor)){0,4}[\\s/&+-]+(?:fees?|deposits?))*(?:[\\s/&+-]+(?:(?:(?:is|are|will[\\s/&+-]+be)[\\s/&+-]+)?(?:required|needed|charged|payable|necessary)|whatsoever|at[\\s/&+-]+all)){0,2}(?![a-z0-9])","flags":"g"},
+  {"source":"\\b(?:(?:no[\\s/&+-]+need|not[\\s/&+-]+required|not[\\s/&+-]+have|never[\\s/&+-]+have|[a-z]+n['’]t[\\s/&+-]+have)[\\s/&+-]+to|never)[\\s/&+-]+pay(?:[\\s/&+-]+(?:any|a|an|the|training|registration|application|recruitment|placement|agency|admin|joining|or|nor)){0,4}[\\s/&+-]+(?:fees?|deposits?)(?:[\\s/&+-]+(?:or|nor)(?:[\\s/&+-]+(?:any|a|an|the|training|registration|application|recruitment|placement|agency|admin|joining|or|nor)){0,4}[\\s/&+-]+(?:fees?|deposits?))*(?:[\\s/&+-]+(?:(?:(?:is|are|will[\\s/&+-]+be)[\\s/&+-]+)?(?:required|needed|charged|payable|necessary)|whatsoever|at[\\s/&+-]+all)){0,2}(?![a-z0-9])","flags":"g"},
+  {"source":"\\b(?:(?:training|registration|application|placement|recruitment)[\\s/&+-]+)?(?:fees?|deposits?)(?:[\\s/&+-]+(?:is|are|will[\\s/&+-]+be))?[\\s/&+-]+(?:not|never)[\\s/&+-]+(?:required|needed|charged|payable|necessary)(?![a-z0-9])","flags":"g"},
+  {"source":"\\b(?:(?:training|registration|application|placement|recruitment)[\\s/&+-]+)?(?:fees?|deposits?)\\s*[:=–—-]+\\s*(?:none|nil|n\\/a|free(?:[\\s/&+-]+of[\\s/&+-]+charge)?)(?![a-z0-9])","flags":"g"},
+  {"source":"\\b(?:hoan toan[\\s/&+-]+)?(?:khong|ko|chang)(?:[\\s/&+-]+(?:thu|lay|tinh|yeu cau|doi hoi|mat|ton|nhan|co|(?:phai|can|bat buoc)(?:[\\s/&+-]+(?:nop|dong|dat|tra))?))?(?:[\\s/&+-]+(?:bat ky|bat cu|khoan|loai|chi|tien|cac|moi|mot)){0,3}[\\s/&+-]+(?:phi dao tao|phi ho so|phi dang ky|le phi|phi|dat coc|tien coc|coc)(?:[\\s/&+-]+(?:hay|hoac)(?:[\\s/&+-]+(?:bat ky|bat cu|khoan|loai|chi|tien|cac|moi|mot)){0,3}[\\s/&+-]+(?:phi dao tao|phi ho so|phi dang ky|le phi|phi|dat coc|tien coc|coc))*(?:[\\s/&+-]+(?:nao|gi|ca|het)){0,2}(?![a-z0-9])","flags":"g"},
+  {"source":"\\b(?:no|without(?:[\\s/&+-]+(?:an?|any))?)(?:[\\s/&+-]+(?:upper|maximum|max|strict))?[\\s/&+-]+age[\\s/&+-]+(?:limits?|caps?|restrictions?|requirements?)(?![a-z0-9])","flags":"g"},
+  {"source":"\\bno[\\s/&+-]+(?:maximum|max|upper)[\\s/&+-]+age(?![a-z0-9])","flags":"g"},
+  {"source":"\\bage[\\s/&+-]+limits?\\s*[:=–—-]+\\s*(?:none|nil|n\\/a)(?![a-z0-9])","flags":"g"},
+  {"source":"\\bkhong(?:[\\s/&+-]+(?:yeu cau|can|doi hoi|quan trong|phan biet|gioi han|bat buoc)){1,2}(?:[\\s/&+-]+ve)?[\\s/&+-]+(?:ngoai hinh(?:[\\s/&+-]+(?:dep|ua nhin))?|do tuoi|tuoi|gioi tinh)(?![a-z0-9])","flags":"g"}
+ ],
+ "harmlessNegations": [
+  {"source":"\\b(?:no|without)[\\s/&+-]+(?:(?:prior|previous|teaching|work)[\\s/&+-]+)?(?:experience|degree|certificates?|certification|overtime|uniform)(?:[\\s/&+-]+(?:needed|required|necessary))?(?![a-z0-9])","flags":"g"},
+  {"source":"\\bkhong[\\s/&+-]+(?:(?:can|yeu cau|doi hoi)[\\s/&+-]+)?(?:kinh nghiem|bang cap|chung chi|lam them gio|tang ca|dong phuc)(?![a-z0-9])","flags":"g"}
+ ],
+ "viFiller": {
+  "source": "(^|[^\\p{L}\\p{N}])(chúng\\s+mình|nhà\\s+trường|chúng\\s+tôi|trung\\s+tâm|tuyệt\\s+đối|giáo\\s+viên|hoàn\\s+toàn|bên\\s+mình|ứng\\s+viên|học\\s+viên|công\\s+ty|cam\\s+kết|bên\\s+em|tất\\s+cả|trường|nghen|mình|cũng|được|nhen|tôi|bên|bạn|cho|với|đều|nhé|tại|nha|là|và|nè|ở)(?![\\p{L}\\p{N}])",
+  "flags": "gu"
+ },
+ "viFillerAux": {"source":"(^|[^\\p{L}\\p{N}])(sẽ)(?![\\p{L}\\p{N}])","flags":"gu"},
+ "viFillerUnmarked": {
+  "source": "(^|[^\\p{L}\\p{N}])(chung\\s+minh|nha\\s+truong|chung\\s+toi|trung\\s+tam|tuyet\\s+doi|giao\\s+vien|hoan\\s+toan|ben\\s+minh|ung\\s+vien|hoc\\s+vien|cong\\s+ty|cam\\s+ket|ben\\s+em|tat\\s+ca)(?![\\p{L}\\p{N}])",
+  "flags": "gu"
+ },
+ "filler": [
+  "there",
+  "is",
+  "are",
+  "be",
+  "do",
+  "does",
+  "did",
+  "will",
+  "would",
+  "s",
+  "we",
+  "our",
+  "us",
+  "you",
+  "your",
+  "this",
+  "that",
+  "the",
+  "a",
+  "an",
+  "any",
+  "all",
+  "also",
+  "and",
+  "or",
+  "nor",
+  "of",
+  "for",
+  "to",
+  "at",
+  "candidates",
+  "candidate",
+  "applicants",
+  "applicant",
+  "teachers",
+  "teacher",
+  "staff",
+  "students",
+  "student",
+  "role",
+  "job",
+  "jobs",
+  "position",
+  "post",
+  "vacancy",
+  "school",
+  "centre",
+  "center",
+  "company",
+  "absolutely",
+  "completely",
+  "totally",
+  "entirely",
+  "strictly",
+  "whatsoever",
+  "ever",
+  "every",
+  "nationality",
+  "nationalities",
+  "welcome",
+  "welcomed",
+  "vifiller",
+  "vifilleraux",
+  "hay",
+  "hoac"
+ ],
+ "auxiliaries": ["is","are","be","do","does","did","will","would","vifilleraux"],
+ "lead": {
+  "source": "^\\s*(?:(?:\\d{1,3}|[a-z])\\s?[.)/:-]|\\d{1,3}\\uFE0F?\\u20E3|[^a-z0-9\\s|])*\\s*(?:(?:quyen loi|phuc loi|che do|luu y|chu y|notes?|benefits|perks|we offer|other)(?:\\s*(?:&|and|va|,)?\\s*(?:quyen loi|phuc loi|che do|luu y|chu y|notes?|benefits|perks|we offer|other))?\\s*:)?",
+  "flags": ""
+ },
+ "opensWithConsequence": {
+  "source": "^\\s*(?:thi[\\s/&+-]+)?(?:no|khong|ko|chang)[\\s/&+-]+(?:(?:duoc|the)[\\s/&+-]+)?(?:job|work|start|hire|place|class|contract|offer|interview|nhan(?:[\\s/&+-]+(?:viec|lop))?|lam(?:[\\s/&+-]+viec)?|di[\\s/&+-]+lam|vao[\\s/&+-]+lam|ky(?:[\\s/&+-]+hop[\\s/&+-]+dong)?|co[\\s/&+-]+viec|giu[\\s/&+-]+cho|hoc)(?=\\s*(?:$|[,;:.!?()|—–-]))",
+  "flags": ""
+ }
+}

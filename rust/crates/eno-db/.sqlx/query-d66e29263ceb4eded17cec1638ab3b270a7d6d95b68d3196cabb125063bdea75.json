@@ -1,0 +1,47 @@
+{
+  "db_name": "PostgreSQL",
+  "query": "SELECT set_config('transaction_timeout', $1, true) AS \"limit\",\n                      set_config('lock_timeout', coalesce($2, current_setting('lock_timeout')), true) AS \"lock\",\n                      set_config('statement_timeout', coalesce($4, current_setting('statement_timeout')), true) AS \"statement\",\n                      set_config('idle_in_transaction_session_timeout',\n                                 coalesce($3, current_setting('idle_in_transaction_session_timeout')), true) AS \"idle\"",
+  "describe": {
+    "columns": [
+      {
+        "ordinal": 0,
+        "name": "limit",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 1,
+        "name": "lock",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 2,
+        "name": "statement",
+        "type_info": "Text",
+        "origin": "Expression"
+      },
+      {
+        "ordinal": 3,
+        "name": "idle",
+        "type_info": "Text",
+        "origin": "Expression"
+      }
+    ],
+    "parameters": {
+      "Left": [
+        "Text",
+        "Text",
+        "Text",
+        "Text"
+      ]
+    },
+    "nullable": [
+      null,
+      null,
+      null,
+      null
+    ]
+  },
+  "hash": "d66e29263ceb4eded17cec1638ab3b270a7d6d95b68d3196cabb125063bdea75"
+}

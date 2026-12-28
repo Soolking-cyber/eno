@@ -1,4 +1,4 @@
-//! What `@anthropic-ai/sdk` 1.24.0 does on the wire: `messages.create` and its errors. No route here streams or counts tokens.
+//! What `@anthropic-ai/sdk` 1.24.0 does on the wire: the two calls, its errors and its stream of events.
 
 use super::error_names::BY_CODE;
 use super::{AiEnv, ClaudeError};
@@ -6,15 +6,20 @@ use eno_fetch::{Bounds, Call, Failure, Fetch, HangUp, Reply};
 use js_compat::value::truthy;
 use js_compat::{json as js_json, number, text};
 use serde_json::Value;
+use std::collections::VecDeque;
 use std::time::Duration;
 use tokio::time::{Instant, timeout};
 
 pub(super) const MESSAGES: &str = "/v1/messages";
+pub(super) const COUNT_TOKENS: &str = "/v1/messages/count_tokens";
 const DEFAULT_BASE: &str = "https://api.anthropic.com";
 /// Chosen: the largest answer read. 64,000 tokens are far below it.
 const MOST_BYTES: usize = 32 << 20;
-/// Chosen: the longest a whole answer may take when the limit of the call is shorter. The SDK sets no such limit.
-const REPLY_LIMIT: Duration = Duration::from_secs(3600);
+/// Chosen: how long a whole stream may run. The SDK sets no such limit.
+const STREAM_LIMIT: Duration = Duration::from_secs(3600);
+/// The SDK's `streamIdleTimeout`.
+const STREAM_IDLE: Duration = Duration::from_secs(300);
+
 /// The Anthropic client. Its `Debug` prints neither the key nor a header.
 pub struct ClaudeHttp {
     fetch: Fetch,
@@ -66,7 +71,7 @@ impl ClaudeHttp {
         let fetch = if base == DEFAULT_BASE {
             Fetch::public()
         } else {
-            Fetch::inside(HangUp::Fails)
+            Fetch::inside(HangUp::Fails, &[&base])
         };
         match fetch {
             Ok(fetch) => Some(Self {
@@ -174,7 +179,7 @@ impl ClaudeHttp {
         })
     }
 
-    /// `messages.create`: one limit for head and body. `Null` is an empty answer (`undefined`, or the `null` of a 204).
+    /// `messages.create` and `messages.countTokens`: one limit for head and body. `Null` is an empty answer (`undefined`, or the `null` of a 204).
     pub(super) async fn ask(
         &self,
         path: &str,
@@ -184,7 +189,9 @@ impl ClaudeHttp {
         let limit = limit.map_err(|why| error("AnthropicError", why))?;
         let call = self.call(path, body, limit)?;
         let started = Instant::now();
-        let reply = self.open(path, call, limit, limit.max(REPLY_LIMIT)).await?;
+        let reply = self
+            .open(path, call, limit, limit.max(STREAM_LIMIT))
+            .await?;
         if reply.status() == 204 {
             return Ok(Value::Null);
         }
@@ -204,6 +211,38 @@ impl ClaudeHttp {
         } else {
             Ok(Value::String(answer))
         }
+    }
+
+    /// `messages.stream`: the limit holds until the head of the answer.
+    pub(super) async fn stream(
+        &self,
+        body: &Value,
+        limit: Result<Duration, &'static str>,
+    ) -> Result<Events, ClaudeError> {
+        let limit = limit.map_err(|why| error("AnthropicError", why))?;
+        let mut body = body.clone();
+        if let Some(map) = body.as_object_mut() {
+            map.insert("stream".into(), true.into());
+        }
+        let call = self
+            .call(MESSAGES, &body, limit)?
+            .header("x-stainless-helper-method", "stream");
+        let reply = self.open(MESSAGES, call, limit, STREAM_LIMIT).await?;
+        if reply.status() == 204 {
+            return Err(error(
+                "AnthropicError",
+                "Attempted to iterate over a response with no body",
+            ));
+        }
+        Ok(Events {
+            request_id: reply.header("request-id").map(str::to_owned),
+            pathname: self.host_and_path(MESSAGES).1,
+            reply,
+            lines: Lines::default(),
+            message: None,
+            late: None,
+            done: false,
+        })
     }
 }
 
@@ -309,5 +348,308 @@ fn make_message(
         (Some(status), None) => format!("{status} status code (no body){suffix}"),
         (None, Some(msg)) => format!("{msg}{suffix}"),
         (None, None) => format!("(no status code or body){suffix}"),
+    }
+}
+
+#[derive(Debug, PartialEq, Eq)]
+struct Sse {
+    event: Option<String>,
+    data: String,
+}
+
+/// The SDK's reading of server-sent events, fed with the bytes as they arrive.
+#[derive(Default)]
+struct Lines {
+    held: Vec<u8>,
+    event: Option<String>,
+    data: Vec<String>,
+    ready: VecDeque<Sse>,
+}
+
+impl Lines {
+    fn feed(&mut self, bytes: &[u8]) {
+        self.held.extend_from_slice(bytes);
+        let held = std::mem::take(&mut self.held);
+        let mut start = 0;
+        let mut at = 0;
+        while at < held.len() {
+            match held[at] {
+                b'\n' => self.line(&held[start..at]),
+                // The `\n` of a pair may still be on its way.
+                b'\r' if at + 1 == held.len() => break,
+                b'\r' => {
+                    self.line(&held[start..at]);
+                    if held[at + 1] == b'\n' {
+                        at += 1;
+                    }
+                }
+                _ => {
+                    at += 1;
+                    continue;
+                }
+            }
+            at += 1;
+            start = at;
+        }
+        self.held = held[start..].to_vec();
+    }
+
+    fn end(&mut self) {
+        let held = std::mem::take(&mut self.held);
+        if !held.is_empty() {
+            self.line(held.strip_suffix(b"\r").unwrap_or(&held));
+        }
+    }
+
+    fn line(&mut self, line: &[u8]) {
+        let line = String::from_utf8_lossy(line);
+        let line = line.strip_prefix('\u{feff}').unwrap_or(&line);
+        if line.is_empty() {
+            if self.event.as_deref().is_none_or(str::is_empty) && self.data.is_empty() {
+                return;
+            }
+            self.ready.push_back(Sse {
+                event: self.event.take(),
+                data: std::mem::take(&mut self.data).join("\n"),
+            });
+            return;
+        }
+        let (field, value) = line.split_once(':').unwrap_or((line, ""));
+        let value = value.strip_prefix(' ').unwrap_or(value);
+        match field {
+            "event" => self.event = Some(value.to_owned()),
+            "data" => self.data.push(value.to_owned()),
+            _ => {}
+        }
+    }
+}
+
+/// The events of one streamed answer, checked as `MessageStream` checks their order.
+pub(super) struct Events {
+    reply: Reply,
+    lines: Lines,
+    request_id: Option<String>,
+    pathname: String,
+    message: Option<Message>,
+    /// The error the last event ends the stream with: the SDK hands that event on first.
+    late: Option<ClaudeError>,
+    done: bool,
+}
+
+/// What the order of the events is checked against: the parts of the SDK's message so far.
+struct Message {
+    usage: bool,
+    /// Whether there is a block a delta can belong to; `None` without a list of blocks.
+    open: Option<bool>,
+}
+
+fn lacks(what: &str) -> ClaudeError {
+    error(
+        "AnthropicError",
+        format!("a stream event without its {what}"),
+    )
+}
+
+fn has(value: &Value, name: &str) -> bool {
+    value.get(name).is_some_and(|v| !v.is_null())
+}
+
+impl Events {
+    pub(super) async fn next(&mut self) -> Result<Option<Value>, ClaudeError> {
+        if let Some(late) = self.late.take() {
+            self.stop();
+            return Err(late);
+        }
+        loop {
+            while let Some(sse) = self.lines.ready.pop_front() {
+                match sse.event.as_deref() {
+                    None | Some("ping") => continue,
+                    Some("error") => {
+                        let body = js_json::parse(&sse.data)
+                            .ok()
+                            .filter(|v| !v.is_null())
+                            .unwrap_or_else(|| Value::String(sse.data.clone()));
+                        self.stop();
+                        return Err(error(
+                            "APIError",
+                            make_message(
+                                None,
+                                Some(&body),
+                                None,
+                                self.request_id.as_deref(),
+                                &self.pathname,
+                            ),
+                        ));
+                    }
+                    Some(_) if sse.data.is_empty() => continue,
+                    Some(_) => {}
+                }
+                let event = match js_json::parse(&sse.data) {
+                    Ok(event) => event,
+                    Err(e) => {
+                        self.stop();
+                        return Err(error("AnthropicError", e.to_string()));
+                    }
+                };
+                match self.accept(&event) {
+                    Ok(late) => self.late = late,
+                    Err(e) => {
+                        self.stop();
+                        return Err(e);
+                    }
+                }
+                return Ok(Some(event));
+            }
+            if self.done {
+                return Ok(None);
+            }
+            match self.reply.chunk(STREAM_IDLE).await {
+                Ok(Some(bytes)) => self.lines.feed(&bytes),
+                Ok(None) => {
+                    self.lines.end();
+                    if self.lines.ready.is_empty() {
+                        self.done = true;
+                        match &self.message {
+                            None => {
+                                return Err(error(
+                                    "AnthropicError",
+                                    "request ended without sending any chunks",
+                                ));
+                            }
+                            Some(Message { open: None, .. }) => return Err(lacks("content")),
+                            Some(_) => {}
+                        }
+                    } else {
+                        // The end is seen again, with nothing left, after these.
+                        continue;
+                    }
+                }
+                Err(failure) => {
+                    self.stop();
+                    return Err(broke(failure));
+                }
+            }
+        }
+    }
+
+    /// `#accumulateMessage` and `#addStreamEvent`: `Err` where the event is not handed on, an error inside `Ok` where it still is.
+    fn accept(&mut self, event: &Value) -> Result<Option<ClaudeError>, ClaudeError> {
+        if event.is_null() {
+            return Err(lacks("data"));
+        }
+        let kind = event
+            .get("type")
+            .and_then(Value::as_str)
+            .unwrap_or_default();
+        if kind == "message_start" {
+            if self.message.is_some() {
+                return Err(error(
+                    "AnthropicError",
+                    "Unexpected event order, got message_start before receiving \"message_stop\"",
+                ));
+            }
+            self.message = event
+                .get("message")
+                .filter(|m| truthy(Some(m)))
+                .map(|message| Message {
+                    usage: message.get("usage").is_some_and(Value::is_object),
+                    open: message
+                        .get("content")
+                        .and_then(Value::as_array)
+                        .map(|blocks| blocks.last().is_some_and(|b| !b.is_null())),
+                });
+            return Ok(None);
+        }
+        let without_delta =
+            matches!(kind, "message_delta" | "content_block_delta") && !has(event, "delta");
+        let Some(message) = &mut self.message else {
+            // Not checked by the SDK: it is `claude-first.ts` that reads the delta.
+            return if without_delta {
+                Err(ClaudeError {
+                    name: "TypeError",
+                    ..lacks("delta")
+                })
+            } else {
+                Ok(None)
+            };
+        };
+        if without_delta {
+            return Err(lacks("delta"));
+        }
+        match (kind, message.open) {
+            ("message_delta", _) if !message.usage || !has(event, "usage") => Err(lacks("usage")),
+            (
+                "content_block_start"
+                | "content_block_delta"
+                | "content_block_stop"
+                | "message_stop",
+                None,
+            ) => Err(lacks("content")),
+            ("content_block_start", _) => {
+                message.open = Some(true);
+                Ok(None)
+            }
+            ("content_block_delta", Some(false)) => {
+                let delta = event.get("delta").and_then(|d| d.get("type")?.as_str());
+                let known = matches!(
+                    delta,
+                    Some(
+                        "text_delta"
+                            | "citations_delta"
+                            | "input_json_delta"
+                            | "thinking_delta"
+                            | "signature_delta"
+                    )
+                );
+                Ok(known.then(|| lacks("content block")))
+            }
+            _ => Ok(None),
+        }
+    }
+
+    fn stop(&mut self) {
+        self.done = true;
+        self.lines.ready.clear();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The pieces the network cuts a stream into must not show.
+    #[test]
+    fn a_stream_cut_anywhere_reads_the_same() {
+        let text = "event: a\r\ndata: {\"x\":\"é😀\"}\r\n\r\n\u{feff}event:b\rdata:1\rdata:  2\r\r:c\n\ndata\nevent: c\n\nevent: lost\ndata: 1";
+        let read = |step: usize| {
+            let mut lines = Lines::default();
+            for piece in text.as_bytes().chunks(step) {
+                lines.feed(piece);
+            }
+            lines.end();
+            Vec::from(lines.ready)
+        };
+        let whole = read(text.len());
+        let sse = |event: &str, data: &str| Sse {
+            event: Some(event.to_owned()),
+            data: data.to_owned(),
+        };
+        assert_eq!(
+            whole,
+            [sse("a", "{\"x\":\"é😀\"}"), sse("b", "1\n 2"), sse("c", "")]
+        );
+        for step in 1..12 {
+            assert_eq!(read(step), whole, "{step}");
+        }
+    }
+
+    /// `if (text)` at the end: a lone `\r` closes the event.
+    #[test]
+    fn a_last_lone_return_dispatches() {
+        let mut lines = Lines::default();
+        lines.feed(b"data: 1\n\r");
+        assert!(lines.ready.is_empty());
+        lines.end();
+        assert_eq!(lines.ready.len(), 1);
     }
 }

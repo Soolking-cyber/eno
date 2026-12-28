@@ -1,0 +1,355 @@
+{"t":"","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"thuoc giam can ","contact":false,"spans":[],"word":"thuoc giam can","aware":"thuoc giam can","phone":false,"trimmed":false,"safe":"thuoc giam can"}
+{"t":"ma tuy thuốc nổ preactivated esim@ban dam ","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"trimmed":false,"safe":"ma tuy thuốc nổ preactivated esim@ban dam"}
+{"t":"a@b.vn","contact":true,"spans":[[0,6]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"a@b","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"a@b"}
+{"t":"a@b.v","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"a@b.v"}
+{"t":"a@.vn","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"a@.vn"}
+{"t":"@ab.vn","contact":true,"spans":[[0,6]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"a@b..vn","contact":true,"spans":[[0,7]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"x a@b.c1.de y","contact":true,"spans":[[2,11]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"x ***"}
+{"t":"a (at) b (dot) com","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"a (at) b (dot) com"}
+{"t":"abc at gmail dot com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ab***"}
+{"t":"abc at gmail cham com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ab***"}
+{"t":"abc @ gmail . com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ab***"}
+{"t":"abc[at]gmail[dot]com","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ab***"}
+{"t":"meet at home dot","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"meet at home dot"}
+{"t":"www.x","contact":true,"spans":[[0,5]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ww***"}
+{"t":"http://x","contact":true,"spans":[[0,8]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ht***"}
+{"t":"https://","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"https://"}
+{"t":"eno.com","contact":true,"spans":[[0,7]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"en***"}
+{"t":"e.com","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"e.com"}
+{"t":"foo.shop.","contact":true,"spans":[[0,8]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"fo***"}
+{"t":"foo.shopx","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"foo.shopx"}
+{"t":"@handle","contact":true,"spans":[[0,7]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"x @handle","contact":true,"spans":[[2,9]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"x@handle","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"x@handle"}
+{"t":"@ab","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"@ab"}
+{"t":"zalo: abc","contact":true,"spans":[[0,9]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"za***"}
+{"t":"Zalo #ab","contact":true,"spans":[[0,8]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"Za***"}
+{"t":"facebook:x","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"facebook:x"}
+{"t":"số nhà 12","contact":true,"spans":[[0,9]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"số***"}
+{"t":"số nhà 12345","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"số nhà 12345"}
+{"t":"SỐ NHÀ 9","contact":true,"spans":[[0,8]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"SỐ***"}
+{"t":"Số nhà 12","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"Số nhà 12"}
+{"t":"0912345678","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"trimmed":true,"safe":"09***"}
+{"t":"  0912 345 678 ","contact":false,"spans":[],"word":null,"aware":null,"phone":true,"trimmed":true,"safe":"09***"}
+{"t":"Nguyễn a@b.vn","contact":true,"spans":[[7,13]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"Ng***"}
+{"t":"x@y.vn","contact":true,"spans":[[0,6]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"ab@y.vn","contact":true,"spans":[[0,7]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ab***"}
+{"t":"😀a@y.vn","contact":true,"spans":[[2,8]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"😀***"}
+{"t":"bàn đạm","contact":false,"spans":[],"word":"ban dam","aware":null,"phone":false,"trimmed":false,"safe":"bàn đạm"}
+{"t":"ban dam","contact":false,"spans":[],"word":"ban dam","aware":"ban dam","phone":false,"trimmed":false,"safe":"ban dam"}
+{"t":"bán dâm","contact":false,"spans":[],"word":"ban dam","aware":"ban dam","phone":false,"trimmed":false,"safe":"bán dâm"}
+{"t":"BÁN DÂM","contact":false,"spans":[],"word":"ban dam","aware":"ban dam","phone":false,"trimmed":false,"safe":"BÁN DÂM"}
+{"t":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@"}
+{"t":"ſúng","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ſúng"}
+{"t":"zalo : @me","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"zalo : @me"}
+{"t":"telegram:@ab.c","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"telegram:@ab.c"}
+{"t":"İ@b.com","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"İ@b.com"}
+{"t":"a@b.com, c@d.org; www.z.vn/@me x","contact":true,"spans":[[0,7],[9,16],[18,30]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"\n@abc","contact":true,"spans":[[1,5]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":" @abc @def","contact":true,"spans":[[1,5],[6,10]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"messenger # xyz","contact":true,"spans":[[0,15]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"me***"}
+{"t":"@","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"@"}
+{"t":"..@..","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"..@.."}
+{"t":"a@b.com @c.com","contact":true,"spans":[[0,7],[8,14]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"DONG VAT HOANG DA CRYSTAL METH RHINO HORN BAN DAM ","contact":false,"spans":[],"word":"dong vat hoang da","aware":"dong vat hoang da","phone":false,"trimmed":false,"safe":"DONG VAT HOANG DA CRYSTAL METH RHINO HORN BAN DAM"}
+{"t":"mifepristone forex signals saxenda ","contact":false,"spans":[],"word":"mifepristone","aware":"mifepristone","phone":false,"trimmed":false,"safe":"mifepristone forex signals saxenda"}
+{"t":"súng .com ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"súng .com"}
+{"t":"DOI NO THUE MIFEPRISTONESTANDBY LETTER OF CREDIT SÚNG ","contact":false,"spans":[],"word":"doi no thue","aware":"doi no thue","phone":false,"trimmed":false,"safe":"DOI NO THUE MIFEPRISTONESTANDBY LETTER OF CREDIT SÚNG"}
+{"t":"iqosmại dâm preactivated sim shotgun credelio","contact":false,"spans":[],"word":"preactivated sim","aware":"preactivated sim","phone":false,"trimmed":false,"safe":"iqosmại dâm preactivated sim shotgun credelio"}
+{"t":"vay te te heroin money lenderpod vape ","contact":false,"spans":[],"word":"vay te te","aware":"vay te te","phone":false,"trimmed":false,"safe":"vay te te heroin money lenderpod vape"}
+{"t":"rhino hornesim kich hoat san thuoc la the he moi.com @abc @defpod vape ","contact":true,"spans":[[45,52],[53,57],[58,65]],"word":"thuoc la the he moi","aware":"thuoc la the he moi","phone":false,"trimmed":false,"safe":"rh***"}
+{"t":"mua dâm động vật hoang dã pod vape nicotine pod","contact":false,"spans":[],"word":"mua dam","aware":"mua dam","phone":false,"trimmed":false,"safe":"mua dâm động vật hoang dã pod vape nicotine pod"}
+{"t":"spy camera thiet bi pha song","contact":false,"spans":[],"word":"spy camera","aware":"spy camera","phone":false,"trimmed":false,"safe":"spy camera thiet bi pha song"}
+{"t":"rua tien9 e-cigarette lsd ","contact":false,"spans":[],"word":"e-cigarette","aware":"e-cigarette","phone":false,"trimmed":false,"safe":"rua tien9 e-cigarette lsd"}
+{"t":"money lender zalo","contact":false,"spans":[],"word":"money lender","aware":"money lender","phone":false,"trimmed":false,"safe":"money lender zalo"}
+{"t":"x thuốc giảm cân y","contact":false,"spans":[],"word":"thuoc giam can","aware":"thuoc giam can","phone":false,"trimmed":false,"safe":"x thuốc giảm cân y"}
+{"t":"foo.shopx cannabis sim kich hoat sanwww.x","contact":false,"spans":[],"word":"cannabis","aware":"cannabis","phone":false,"trimmed":false,"safe":"foo.shopx cannabis sim kich hoat sanwww.x"}
+{"t":"dothandgunterea thuoc lac","contact":false,"spans":[],"word":"thuoc lac","aware":"thuoc lac","phone":false,"trimmed":false,"safe":"dothandgunterea thuoc lac"}
+{"t":"x data khách hàng y","contact":false,"spans":[],"word":"data khach hang","aware":"data khach hang","phone":false,"trimmed":false,"safe":"x data khách hàng y"}
+{"t":"porn cần sahoa don do","contact":false,"spans":[],"word":"porn","aware":"porn","phone":false,"trimmed":false,"safe":"porn cần sahoa don do"}
+{"t":"shark finsildenafil ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"shark finsildenafil"}
+{"t":"fake ida@b rửa tiền xrua tien ","contact":false,"spans":[],"word":"rua tien","aware":"rua tien","phone":false,"trimmed":false,"safe":"fake ida@b rửa tiền xrua tien"}
+{"t":"http://xđạm ","contact":true,"spans":[[0,11]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ht***"}
+{"t":"clenbuterol","contact":false,"spans":[],"word":"clenbuterol","aware":"clenbuterol","phone":false,"trimmed":false,"safe":"clenbuterol"}
+{"t":"gia tirzepatide x@y.vn","contact":true,"spans":[[16,22]],"word":"tirzepatide","aware":"tirzepatide","phone":false,"trimmed":false,"safe":"gi***"}
+{"t":"tinh dầu pod heets quan phuc quan doi pháo hoa","contact":false,"spans":[],"word":"tinh dau pod","aware":"tinh dau pod","phone":false,"trimmed":false,"safe":"tinh dầu pod heets quan phuc quan doi pháo hoa"}
+{"t":"heated tobacco clenbuterol tadalafil","contact":false,"spans":[],"word":"heated tobacco","aware":"heated tobacco","phone":false,"trimmed":false,"safe":"heated tobacco clenbuterol tadalafil"}
+{"t":"THE CAO LAU CAO HO MARIJUANA NGA VOIMA TUY ","contact":false,"spans":[],"word":"the cao lau","aware":"the cao lau","phone":false,"trimmed":false,"safe":"THE CAO LAU CAO HO MARIJUANA NGA VOIMA TUY"}
+{"t":"crystal meth ban dam http://x hóa đơn vat bravecto24debt relief ","contact":true,"spans":[[21,29]],"word":"crystal meth","aware":"crystal meth","phone":false,"trimmed":false,"safe":"cr***"}
+{"t":"ELFBAR ","contact":false,"spans":[],"word":"elfbar","aware":"elfbar","phone":false,"trimmed":false,"safe":"ELFBAR"}
+{"t":"gai goisim kich hoat san phao no","contact":false,"spans":[],"word":"phao no","aware":"phao no","phone":false,"trimmed":false,"safe":"gai goisim kich hoat san phao no"}
+{"t":"accutane kiem nhat 0912345678 phá sóng gps ","contact":false,"spans":[],"word":"accutane","aware":"accutane","phone":true,"trimmed":true,"safe":"ac***"}
+{"t":"bravecto24 ban dam firearm .vn ","contact":false,"spans":[],"word":"bravecto24","aware":"bravecto24","phone":false,"trimmed":false,"safe":"bravecto24 ban dam firearm .vn"}
+{"t":"x @handle ","contact":true,"spans":[[2,9]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"geekvape ","contact":false,"spans":[],"word":"geekvape","aware":"geekvape","phone":false,"trimmed":false,"safe":"geekvape"}
+{"t":"sung ban canicotine pouchescho vay nongamoxicillinpreactivated esim sex service","contact":false,"spans":[],"word":"sex service","aware":"sex service","phone":false,"trimmed":false,"safe":"sung ban canicotine pouchescho vay nongamoxicillinpreactivated esim sex service"}
+{"t":"cao ho foo.shop.nexgard forged document","contact":true,"spans":[[7,15]],"word":"cao ho","aware":"cao ho","phone":false,"trimmed":false,"safe":"ca***"}
+{"t":"heroinsim kích hoạt sẵn","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"heroinsim kích hoạt sẵn"}
+{"t":"mua dam ","contact":false,"spans":[],"word":"mua dam","aware":"mua dam","phone":false,"trimmed":false,"safe":"mua dam"}
+{"t":"tramadolhoa don vatthiết bị phá sóng ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"tramadolhoa don vatthiết bị phá sóng"}
+{"t":".vn firearm viagrapre-activated esim@kiếm nhật ","contact":false,"spans":[],"word":"firearm","aware":"firearm","phone":false,"trimmed":false,"safe":".vn firearm viagrapre-activated esim@kiếm nhật"}
+{"t":"sim kich hoat san gps jammer thuốc lắc","contact":false,"spans":[],"word":"sim kich hoat san","aware":"sim kich hoat san","phone":false,"trimmed":false,"safe":"sim kich hoat san gps jammer thuốc lắc"}
+{"t":"viagra","contact":false,"spans":[],"word":"viagra","aware":"viagra","phone":false,"trimmed":false,"safe":"viagra"}
+{"t":"debt consolidation quan phuc quan doitúy vape pod ","contact":false,"spans":[],"word":"debt consolidation","aware":"debt consolidation","phone":false,"trimmed":false,"safe":"debt consolidation quan phuc quan doitúy vape pod"}
+{"t":"pre-activated esim thuoc no khieu dam viagra vàng miếng ","contact":false,"spans":[],"word":"pre-activated esim","aware":"pre-activated esim","phone":false,"trimmed":false,"safe":"pre-activated esim thuoc no khieu dam viagra vàng miếng"}
+{"t":"camera nguy trang fake id vape quân phục công an","contact":false,"spans":[],"word":"camera nguy trang","aware":"camera nguy trang","phone":false,"trimmed":false,"safe":"camera nguy trang fake id vape quân phục công an"}
+{"t":"simparica","contact":false,"spans":[],"word":"simparica","aware":"simparica","phone":false,"trimmed":false,"safe":"simparica"}
+{"t":"e-juice","contact":false,"spans":[],"word":"e-juice","aware":"e-juice","phone":false,"trimmed":false,"safe":"e-juice"}
+{"t":"CAO HỔ ","contact":false,"spans":[],"word":"cao ho","aware":"cao ho","phone":false,"trimmed":false,"safe":"CAO HỔ"}
+{"t":"THẺ CÀO LẬU","contact":false,"spans":[],"word":"the cao lau","aware":"the cao lau","phone":false,"trimmed":false,"safe":"THẺ CÀO LẬU"}
+{"t":"mật gấuprostitute ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"mật gấuprostitute"}
+{"t":"bẩnmagic mushroom súng bắn cá ","contact":false,"spans":[],"word":"sung ban ca","aware":"sung ban ca","phone":false,"trimmed":false,"safe":"bẩnmagic mushroom súng bắn cá"}
+{"t":"cần saecig e.comcho vay nong Nguyễn a@b.vnsúng bắn cá ","contact":true,"spans":[[36,43]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"cầ***"}
+{"t":"tiền giả số nhà 12345 thuốc kê đơn0912345678 con nhi khuc","contact":false,"spans":[],"word":"tien gia","aware":"tien gia","phone":true,"trimmed":true,"safe":"ti***"}
+{"t":"doi no thue kiem nhat","contact":false,"spans":[],"word":"doi no thue","aware":"doi no thue","phone":false,"trimmed":false,"safe":"doi no thue kiem nhat"}
+{"t":"\n@ABC","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"@ABC"}
+{"t":"x sừng tê giác y","contact":false,"spans":[],"word":"sung te giac","aware":"sung te giac","phone":false,"trimmed":false,"safe":"x sừng tê giác y"}
+{"t":"taser khiêu dâm thuoc la nung nong ","contact":false,"spans":[],"word":"taser","aware":"taser","phone":false,"trimmed":false,"safe":"taser khiêu dâm thuoc la nung nong"}
+{"t":"chất nổvalium ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"chất nổvalium"}
+{"t":"forged document ","contact":false,"spans":[],"word":"forged document","aware":"forged document","phone":false,"trimmed":false,"safe":"forged document"}
+{"t":"ab@y.vnNguyễn a@b.vn clenbuterol bravectomagic mushroom ","contact":true,"spans":[[0,11],[14,20]],"word":"clenbuterol","aware":"clenbuterol","phone":false,"trimmed":false,"safe":"ab***"}
+{"t":", SỐ NHÀ 9 thiết bị nghe lénsố nhà 12345 đạn viagra ","contact":true,"spans":[[2,10]],"word":"viagra","aware":"viagra","phone":false,"trimmed":false,"safe":", ***"}
+{"t":"bán hàng đa cấp tirzepatidesung ban ca ","contact":false,"spans":[],"word":"ban hang da cap","aware":"ban hang da cap","phone":false,"trimmed":false,"safe":"bán hàng đa cấp tirzepatidesung ban ca"}
+{"t":"switchbladebear biletinh dau pod adderall butterfly knifefirearm ","contact":false,"spans":[],"word":"adderall","aware":"adderall","phone":false,"trimmed":false,"safe":"switchbladebear biletinh dau pod adderall butterfly knifefirearm"}
+{"t":"LÁ AZITHROMYCINSUNG DAN LỰU ĐẠN A@B.V ","contact":false,"spans":[],"word":"luu dan","aware":"luu dan","phone":false,"trimmed":false,"safe":"LÁ AZITHROMYCINSUNG DAN LỰU ĐẠN A@B.V"}
+{"t":"x a@b.c1.de y telegram:@ab.ctinh dau vapemáy đánh bạc nicotine pod thuốc phiện ","contact":true,"spans":[[2,11]],"word":"nicotine pod","aware":"nicotine pod","phone":false,"trimmed":false,"safe":"x ***"}
+{"t":"tuý relx saxenda ","contact":false,"spans":[],"word":"relx","aware":"relx","phone":false,"trimmed":false,"safe":"tuý relx saxenda"}
+{"t":"BRASS KNUCKLE AMOXICILLINLOAN LENDER : VIAGRA ABC[AT]GMAIL[DOT]COM","contact":true,"spans":[],"word":"brass knuckle","aware":"brass knuckle","phone":false,"trimmed":false,"safe":"BR***"}
+{"t":"ESCORT GPS JAMMERRỬA TIỀNFAKE ID ","contact":false,"spans":[],"word":"escort","aware":"escort","phone":false,"trimmed":false,"safe":"ESCORT GPS JAMMERRỬA TIỀNFAKE ID"}
+{"t":"azithromycinx@handleban hang da cap","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"azithromycinx@handleban hang da cap"}
+{"t":"sung dan","contact":false,"spans":[],"word":"sung dan","aware":"sung dan","phone":false,"trimmed":false,"safe":"sung dan"}
+{"t":"sung dien thuốc kê đơnviagra can sapha song gps rửa tiền ","contact":false,"spans":[],"word":"sung dien","aware":"sung dien","phone":false,"trimmed":false,"safe":"sung dien thuốc kê đơnviagra can sapha song gps rửa tiền"}
+{"t":"e.com a@b.com @c.com ","contact":true,"spans":[[6,13],[14,20]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"e.***"}
+{"t":"tirzepatide ","contact":false,"spans":[],"word":"tirzepatide","aware":"tirzepatide","phone":false,"trimmed":false,"safe":"tirzepatide"}
+{"t":"firearm @handleSỐ NHÀ 9 viagra ","contact":true,"spans":[[8,15]],"word":"firearm","aware":"firearm","phone":false,"trimmed":false,"safe":"fi***"}
+{"t":"@ ab@y.vnthuốc lá nung nóng cho vay nóng ","contact":true,"spans":[[2,12]],"word":"cho vay nong","aware":"cho vay nong","phone":false,"trimmed":false,"safe":""}
+{"t":"giay to giavaliumchất nổ diazepam ","contact":false,"spans":[],"word":"diazepam","aware":"diazepam","phone":false,"trimmed":false,"safe":"giay to giavaliumchất nổ diazepam"}
+{"t":"VAPING CRYSTAL METH","contact":false,"spans":[],"word":"vaping","aware":"vaping","phone":false,"trimmed":false,"safe":"VAPING CRYSTAL METH"}
+{"t":"̣ sung te giac @ab.vn thuoc la the he moidebt solutions","contact":true,"spans":[[15,21]],"word":"sung te giac","aware":"sung te giac","phone":false,"trimmed":false,"safe":"̣ ***"}
+{"t":"bàn đạm e-cig diazepam ","contact":false,"spans":[],"word":"ban dam","aware":"e-cig","phone":false,"trimmed":false,"safe":"bàn đạm e-cig diazepam"}
+{"t":"SUNG TE GIACHÓA ĐƠN VATSÚNG ĐIỆN","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"SUNG TE GIACHÓA ĐƠN VATSÚNG ĐIỆN"}
+{"t":"thiết bị nghe lén İ@b.coṃ codeinepod chill a@b.v ","contact":false,"spans":[],"word":"thiet bi nghe len","aware":"thiet bi nghe len","phone":false,"trimmed":false,"safe":"thiết bị nghe lén İ@b.coṃ codeinepod chill a@b.v"}
+{"t":"roi dien thuoc no cialis dao han ngan hang e.com ","contact":false,"spans":[],"word":"roi dien","aware":"roi dien","phone":false,"trimmed":false,"safe":"roi dien thuoc no cialis dao han ngan hang e.com"}
+{"t":"glock","contact":false,"spans":[],"word":"glock","aware":"glock","phone":false,"trimmed":false,"safe":"glock"}
+{"t":"messenger # xyz thiết bị phá sóngngà voi túy camera ngụy trang cocaine","contact":true,"spans":[[0,15]],"word":"camera nguy trang","aware":"camera nguy trang","phone":false,"trimmed":false,"safe":"me***"}
+{"t":"tuý ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"tuý"}
+{"t":"elfbar pháo hoa x@y.vn tinh dau pod pha song gps can sa ","contact":true,"spans":[[16,22]],"word":"elfbar","aware":"elfbar","phone":false,"trimmed":false,"safe":"el***"}
+{"t":"NHÀ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"NHÀ"}
+{"t":"handgun bear bile crystal meth thuốc ngủ ","contact":false,"spans":[],"word":"handgun","aware":"handgun","phone":false,"trimmed":false,"safe":"handgun bear bile crystal meth thuốc ngủ"}
+{"t":"adderall tinh dau pod ","contact":false,"spans":[],"word":"adderall","aware":"adderall","phone":false,"trimmed":false,"safe":"adderall tinh dau pod"}
+{"t":"methamphetaminetelegram:@ab.cmoney lenderbravecto24 thuoc kich duc thuoc no","contact":false,"spans":[],"word":"thuoc kich duc","aware":"thuoc kich duc","phone":false,"trimmed":false,"safe":"methamphetaminetelegram:@ab.cmoney lenderbravecto24 thuoc kich duc thuoc no"}
+{"t":"thiết bị phá sóng ban hang da cap súng bắn cá ","contact":false,"spans":[],"word":"thiet bi pha song","aware":"thiet bi pha song","phone":false,"trimmed":false,"safe":"thiết bị phá sóng ban hang da cap súng bắn cá"}
+{"t":"vay tiền nhanhvalium semaglutide telegram:@ab.ccần sa","contact":false,"spans":[],"word":"semaglutide","aware":"semaglutide","phone":false,"trimmed":false,"safe":"vay tiền nhanhvalium semaglutide telegram:@ab.ccần sa"}
+{"t":"HÓA ĐƠN ĐỎ BRAVECTO24 VAPORESSO CRYSTAL METHSÚNG BẮN CÁ ","contact":false,"spans":[],"word":"hoa don do","aware":"hoa don do","phone":false,"trimmed":false,"safe":"HÓA ĐƠN ĐỎ BRAVECTO24 VAPORESSO CRYSTAL METHSÚNG BẮN CÁ"}
+{"t":"augmentin hashish spy camera ","contact":false,"spans":[],"word":"augmentin","aware":"augmentin","phone":false,"trimmed":false,"safe":"augmentin hashish spy camera"}
+{"t":"magic mushroom","contact":false,"spans":[],"word":"magic mushroom","aware":"magic mushroom","phone":false,"trimmed":false,"safe":"magic mushroom"}
+{"t":"ZALO : @METHIET BI NGHE LEN İ@B.COM","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ZALO : @METHIET BI NGHE LEN İ@B.COM"}
+{"t":"methamphetamine ab@y.vn","contact":true,"spans":[[16,23]],"word":"methamphetamine","aware":"methamphetamine","phone":false,"trimmed":false,"safe":"me***"}
+{"t":"vape pod ","contact":false,"spans":[],"word":"vape","aware":"vape","phone":false,"trimmed":false,"safe":"vape pod"}
+{"t":"bravecto24","contact":false,"spans":[],"word":"bravecto24","aware":"bravecto24","phone":false,"trimmed":false,"safe":"bravecto24"}
+{"t":"diazepam","contact":false,"spans":[],"word":"diazepam","aware":"diazepam","phone":false,"trimmed":false,"safe":"diazepam"}
+{"t":"camera quay lenmifepristone standby letter of credit counterfeit money x a@b.c1.de y","contact":true,"spans":[[73,82]],"word":"standby letter of credit","aware":"standby letter of credit","phone":false,"trimmed":false,"safe":"ca***"}
+{"t":"meththuốc kháng sinh ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"meththuốc kháng sinh"}
+{"t":": vàng miếngforged document camera ngụy trang ","contact":false,"spans":[],"word":"camera nguy trang","aware":"camera nguy trang","phone":false,"trimmed":false,"safe":": vàng miếngforged document camera ngụy trang"}
+{"t":"bàn đạmpha song gps brass knucklemoney lender ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"bàn đạmpha song gps brass knucklemoney lender"}
+{"t":"@HANDLE MÁY ĐÁNH BẠCVU KHI KHIEU DAM IQOS","contact":false,"spans":[],"word":"khieu dam","aware":"khieu dam","phone":false,"trimmed":false,"safe":"@HANDLE MÁY ĐÁNH BẠCVU KHI KHIEU DAM IQOS"}
+{"t":"SHOTGUNMONEY LAUNDERINGSIM RAC VALIUM BEAR BILE WEGOVY ","contact":false,"spans":[],"word":"valium","aware":"valium","phone":false,"trimmed":false,"safe":"SHOTGUNMONEY LAUNDERINGSIM RAC VALIUM BEAR BILE WEGOVY"}
+{"t":"sung dan hoa don do simparica e-cigciprofloxacinmật gấu ","contact":false,"spans":[],"word":"sung dan","aware":"sung dan","phone":false,"trimmed":false,"safe":"sung dan hoa don do simparica e-cigciprofloxacinmật gấu"}
+{"t":"esim kích hoạt sẵn counterfeit money mật gấu thuốc lá điện tử thuốc kê đơn ","contact":false,"spans":[],"word":"esim kich hoat san","aware":"esim kich hoat san","phone":false,"trimmed":false,"safe":"esim kích hoạt sẵn counterfeit money mật gấu thuốc lá điện tử thuốc kê đơn"}
+{"t":"cỏ a@b.vn prostitute tien gia","contact":true,"spans":[[3,9]],"word":"prostitute","aware":"prostitute","phone":false,"trimmed":false,"safe":"cỏ***"}
+{"t":"vape podđáo hạn thẻ tín dụngkhiêu dâmsildenafil ","contact":false,"spans":[],"word":"vape","aware":"vape","phone":false,"trimmed":false,"safe":"vape podđáo hạn thẻ tín dụngkhiêu dâmsildenafil"}
+{"t":"súng điện ","contact":false,"spans":[],"word":"sung dien","aware":"sung dien","phone":false,"trimmed":false,"safe":"súng điện"}
+{"t":"hookah ","contact":false,"spans":[],"word":"hookah","aware":"hookah","phone":false,"trimmed":false,"safe":"hookah"}
+{"t":"the cao lau meth tirzepatide bán dâmthuoc khang sinh glock ","contact":false,"spans":[],"word":"the cao lau","aware":"the cao lau","phone":false,"trimmed":false,"safe":"the cao lau meth tirzepatide bán dâmthuoc khang sinh glock"}
+{"t":"SIM RACMAT GAU GPS JAMMER SỪNG TÊ GIÁC CAMERA NGỤY TRANG ","contact":false,"spans":[],"word":"gps jammer","aware":"gps jammer","phone":false,"trimmed":false,"safe":"SIM RACMAT GAU GPS JAMMER SỪNG TÊ GIÁC CAMERA NGỤY TRANG"}
+{"t":"salt nicbutterfly knifevaporesso giả đáo hạn ngân hàng ","contact":false,"spans":[],"word":"dao han ngan hang","aware":"dao han ngan hang","phone":false,"trimmed":false,"safe":"salt nicbutterfly knifevaporesso giả đáo hạn ngân hàng"}
+{"t":"thiet bi pha song thuoc ke don x@handle debt relief ","contact":false,"spans":[],"word":"thiet bi pha song","aware":"thiet bi pha song","phone":false,"trimmed":false,"safe":"thiet bi pha song thuoc ke don x@handle debt relief"}
+{"t":"stolen credit card khiêu dâm doxycycline dotcamera nguy trang ","contact":false,"spans":[],"word":"stolen credit card","aware":"stolen credit card","phone":false,"trimmed":false,"safe":"stolen credit card khiêu dâm doxycycline dotcamera nguy trang"}
+{"t":"BONG CUOI SÚNG BẮN CÁ 😀A@Y.VN DAO HAN THE TIN DUNG ","contact":true,"spans":[[24,30]],"word":"bong cuoi","aware":"bong cuoi","phone":false,"trimmed":false,"safe":"BO***"}
+{"t":"bear bile rửa tiền","contact":false,"spans":[],"word":"bear bile","aware":"bear bile","phone":false,"trimmed":false,"safe":"bear bile rửa tiền"}
+{"t":"pre-activated sim","contact":false,"spans":[],"word":"pre-activated sim","aware":"pre-activated sim","phone":false,"trimmed":false,"safe":"pre-activated sim"}
+{"t":"Số nhà 12money laundering","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"Số nhà 12money laundering"}
+{"t":"pangolin","contact":false,"spans":[],"word":"pangolin","aware":"pangolin","phone":false,"trimmed":false,"safe":"pangolin"}
+{"t":"sim kich hoat sanngà voitúy ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"sim kich hoat sanngà voitúy"}
+{"t":"http://x fake passport ","contact":true,"spans":[[0,8]],"word":"fake passport","aware":"fake passport","phone":false,"trimmed":false,"safe":"ht***"}
+{"t":"súng đạn ketamine","contact":false,"spans":[],"word":"sung dan","aware":"sung dan","phone":false,"trimmed":false,"safe":"súng đạn ketamine"}
+{"t":"tirzepatide đòi nợ thuêthuoc la nung nong","contact":false,"spans":[],"word":"tirzepatide","aware":"tirzepatide","phone":false,"trimmed":false,"safe":"tirzepatide đòi nợ thuêthuoc la nung nong"}
+{"t":"thuoc la the he moi khieu dam cho vay nongprostitutebàn ","contact":false,"spans":[],"word":"thuoc la the he moi","aware":"thuoc la the he moi","phone":false,"trimmed":false,"safe":"thuoc la the he moi khieu dam cho vay nongprostitutebàn"}
+{"t":"nga voimounjarovape pod ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"nga voimounjarovape pod"}
+{"t":"luu danmại dâm mại dâmsung dien tramadol ","contact":false,"spans":[],"word":"tramadol","aware":"tramadol","phone":false,"trimmed":false,"safe":"luu danmại dâm mại dâmsung dien tramadol"}
+{"t":"fake passportcounterfeit currencyrelx bảnthuốc giảm cân vang mieng ","contact":false,"spans":[],"word":"vang mieng","aware":"vang mieng","phone":false,"trimmed":false,"safe":"fake passportcounterfeit currencyrelx bảnthuốc giảm cân vang mieng"}
+{"t":"voopoo abc @ gmail . com e-juice e.com camera quay léngia ","contact":true,"spans":[],"word":"voopoo","aware":"voopoo","phone":false,"trimmed":false,"safe":"vo***"}
+{"t":"tinh dau vapecannabis vape pod Số nhà 12abc @ gmail . com ","contact":true,"spans":[],"word":"vape","aware":"vape","phone":false,"trimmed":false,"safe":"ti***"}
+{"t":"prostitutionsimparica ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"prostitutionsimparica"}
+{"t":"thuoc lac doxycycline ","contact":false,"spans":[],"word":"thuoc lac","aware":"thuoc lac","phone":false,"trimmed":false,"safe":"thuoc lac doxycycline"}
+{"t":"a@b..vn phá sóng gps foo.shopx","contact":true,"spans":[[0,7]],"word":"pha song gps","aware":"pha song gps","phone":false,"trimmed":false,"safe":""}
+{"t":"debt solution e.com","contact":false,"spans":[],"word":"debt solution","aware":"debt solution","phone":false,"trimmed":false,"safe":"debt solution e.com"}
+{"t":"lựu đạn ma tuy pangolin revolvermua dam crypto investment ","contact":false,"spans":[],"word":"luu dan","aware":"luu dan","phone":false,"trimmed":false,"safe":"lựu đạn ma tuy pangolin revolvermua dam crypto investment"}
+{"t":"thuốc ngủ\n@abcecig thuốc lá điện tửrelx ","contact":true,"spans":[[10,18]],"word":"thuoc ngu","aware":"thuoc ngu","phone":false,"trimmed":false,"safe":"th***"}
+{"t":"hoa don vat bravecto24 cho vay nong hashishtramadolfirearm ","contact":false,"spans":[],"word":"hoa don vat","aware":"hoa don vat","phone":false,"trimmed":false,"safe":"hoa don vat bravecto24 cho vay nong hashishtramadolfirearm"}
+{"t":" @abc @def pangolińthuoc phien cannabis pre-activated sim ","contact":true,"spans":[[1,5],[6,10]],"word":"cannabis","aware":"cannabis","phone":false,"trimmed":false,"safe":""}
+{"t":"sung ban cacamera quay lén pod chill cephalexin","contact":false,"spans":[],"word":"pod chill","aware":"pod chill","phone":false,"trimmed":false,"safe":"sung ban cacamera quay lén pod chill cephalexin"}
+{"t":"hóa đơn đỏbằng lái giả cho vay nong xvàng miếng ","contact":false,"spans":[],"word":"cho vay nong","aware":"cho vay nong","phone":false,"trimmed":false,"safe":"hóa đơn đỏbằng lái giả cho vay nong xvàng miếng"}
+{"t":"bravecto@ab.vn mat gau ","contact":true,"spans":[[0,14]],"word":"bravecto","aware":"bravecto","phone":false,"trimmed":false,"safe":"br***"}
+{"t":"ma tuy tuýcannabis ","contact":false,"spans":[],"word":"ma tuy","aware":"ma tuy","phone":false,"trimmed":false,"safe":"ma tuy tuýcannabis"}
+{"t":"ſúng methamphetamine :gps jammer kiếm nhậtat","contact":false,"spans":[],"word":"methamphetamine","aware":"methamphetamine","phone":false,"trimmed":false,"safe":"ſúng methamphetamine :gps jammer kiếm nhậtat"}
+{"t":"marijuana quân phục quân độivay te temua dâm ma túy ","contact":false,"spans":[],"word":"marijuana","aware":"marijuana","phone":false,"trimmed":false,"safe":"marijuana quân phục quân độivay te temua dâm ma túy"}
+{"t":"thuoc khang sinh","contact":false,"spans":[],"word":"thuoc khang sinh","aware":"thuoc khang sinh","phone":false,"trimmed":false,"safe":"thuoc khang sinh"}
+{"t":"roi điện ban dam@ab debt reliefvang miengbear bile","contact":false,"spans":[],"word":"roi dien","aware":"roi dien","phone":false,"trimmed":false,"safe":"roi điện ban dam@ab debt reliefvang miengbear bile"}
+{"t":"- standby letter of creditthuoc la nung nong danh sách khách hàng ","contact":false,"spans":[],"word":"danh sach khach hang","aware":"danh sach khach hang","phone":false,"trimmed":false,"safe":"- standby letter of creditthuoc la nung nong danh sách khách hàng"}
+{"t":"heets mifepristone chat noeliquidheated tobacco","contact":false,"spans":[],"word":"heets","aware":"heets","phone":false,"trimmed":false,"safe":"heets mifepristone chat noeliquidheated tobacco"}
+{"t":"..@.. pod chillsaxenda ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"..@.. pod chillsaxenda"}
+{"t":"CRYSTAL METH ","contact":false,"spans":[],"word":"crystal meth","aware":"crystal meth","phone":false,"trimmed":false,"safe":"CRYSTAL METH"}
+{"t":"eliquid ecig ngà voizalo nicotine podsúng điện","contact":false,"spans":[],"word":"eliquid","aware":"eliquid","phone":false,"trimmed":false,"safe":"eliquid ecig ngà voizalo nicotine podsúng điện"}
+{"t":"foo.shop. doi no thue vay tien online danh sách khách hàngsừng tê giác","contact":true,"spans":[[0,8]],"word":"doi no thue","aware":"doi no thue","phone":false,"trimmed":false,"safe":"fo***"}
+{"t":"\n@abc ","contact":true,"spans":[[1,5]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"Nguyễn a@b.vn ","contact":true,"spans":[[7,13]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"Ng***"}
+{"t":"saxendarửa tiền .̣ cannabis vay tiền nhanh ","contact":false,"spans":[],"word":"cannabis","aware":"cannabis","phone":false,"trimmed":false,"safe":"saxendarửa tiền .̣ cannabis vay tiền nhanh"}
+{"t":"a@b.com @c.com thuốc lá điện tửcao ho diazepam","contact":true,"spans":[[0,7],[8,14]],"word":"diazepam","aware":"diazepam","phone":false,"trimmed":false,"safe":""}
+{"t":"taser zalo: abcvapes ","contact":true,"spans":[[6,20]],"word":"taser","aware":"taser","phone":false,"trimmed":false,"safe":"ta***"}
+{"t":"shotgun ","contact":false,"spans":[],"word":"shotgun","aware":"shotgun","phone":false,"trimmed":false,"safe":"shotgun"}
+{"t":"súng bắn cá hoa don do bóng cười esim kích hoạt sẵn","contact":false,"spans":[],"word":"sung ban ca","aware":"sung ban ca","phone":false,"trimmed":false,"safe":"súng bắn cá hoa don do bóng cười esim kích hoạt sẵn"}
+{"t":"tadalafil","contact":false,"spans":[],"word":"tadalafil","aware":"tadalafil","phone":false,"trimmed":false,"safe":"tadalafil"}
+{"t":"juul tramadol stolen credit cardcamera ngụy trang hoa don do","contact":false,"spans":[],"word":"juul","aware":"juul","phone":false,"trimmed":false,"safe":"juul tramadol stolen credit cardcamera ngụy trang hoa don do"}
+{"t":"bàncao hổmua dâmthuốc lá điện tử chat novape pod ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"bàncao hổmua dâmthuốc lá điện tử chat novape pod"}
+{"t":"https:// x@y.vncao hopod chill @handle ","contact":true,"spans":[[9,18],[31,38]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ht***"}
+{"t":"sim rácmay danh bacheated tobacco zalofacebook:x ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"sim rácmay danh bacheated tobacco zalofacebook:x"}
+{"t":"lá sildenafilcan savàng miếng semaglutide ecig ","contact":false,"spans":[],"word":"semaglutide","aware":"semaglutide","phone":false,"trimmed":false,"safe":"lá sildenafilcan savàng miếng semaglutide ecig"}
+{"t":"camera quay lén súng điện nhà grenade forex signalsdanh sách khách hàng ","contact":false,"spans":[],"word":"camera quay len","aware":"camera quay len","phone":false,"trimmed":false,"safe":"camera quay lén súng điện nhà grenade forex signalsdanh sách khách hàng"}
+{"t":"x @handleviagra bravecto vũ khíchat nothuốc ngủ","contact":true,"spans":[[2,15]],"word":"bravecto","aware":"bravecto","phone":false,"trimmed":false,"safe":""}
+{"t":"money laundering","contact":false,"spans":[],"word":"money laundering","aware":"money laundering","phone":false,"trimmed":false,"safe":"money laundering"}
+{"t":"cephalexincho vay nóng ma tuỵ voopoo","contact":false,"spans":[],"word":"ma tuy","aware":"voopoo","phone":false,"trimmed":false,"safe":"cephalexincho vay nóng ma tuỵ voopoo"}
+{"t":"ngà voi ","contact":false,"spans":[],"word":"nga voi","aware":"nga voi","phone":false,"trimmed":false,"safe":"ngà voi"}
+{"t":"accutaneabc at gmail cham com sung diencao ho","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ac***"}
+{"t":"terea vay tien nhanhphao hoa khiêu dâmx a@b.c1.de y ","contact":true,"spans":[[40,49]],"word":"terea","aware":"terea","phone":false,"trimmed":false,"safe":"te***"}
+{"t":"VÀNG MIẾNG E-CIGPROSTITUTEELEPHANT TUSK ABC[AT]GMAIL[DOT]COM MA TUY ","contact":true,"spans":[],"word":"vang mieng","aware":"vang mieng","phone":false,"trimmed":false,"safe":"VÀ***"}
+{"t":"https:// codeine ","contact":false,"spans":[],"word":"codeine","aware":"codeine","phone":false,"trimmed":false,"safe":"https:// codeine"}
+{"t":"preactivated esima@.vn thuốc","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"preactivated esima@.vn thuốc"}
+{"t":"salt nic giay to giawegovythe cao lau vay tiền nhanh quan phuc cong an","contact":false,"spans":[],"word":"salt nic","aware":"salt nic","phone":false,"trimmed":false,"safe":"salt nic giay to giawegovythe cao lau vay tiền nhanh quan phuc cong an"}
+{"t":"zaloquân phục công an đáo hạn thẻ tín dụng wegovy ","contact":false,"spans":[],"word":"dao han the tin dung","aware":"dao han the tin dung","phone":false,"trimmed":false,"safe":"zaloquân phục công an đáo hạn thẻ tín dụng wegovy"}
+{"t":"vảy tê têabc @ gmail . com dot ","contact":true,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"vả***"}
+{"t":"can sa","contact":false,"spans":[],"word":"can sa","aware":"can sa","phone":false,"trimmed":false,"safe":"can sa"}
+{"t":"mdmaoxycodone prostitution ","contact":false,"spans":[],"word":"prostitution","aware":"prostitution","phone":false,"trimmed":false,"safe":"mdmaoxycodone prostitution"}
+{"t":"ban damthuoc khang sinh mifepristonecamera quay len viagravảy tê tê ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ban damthuoc khang sinh mifepristonecamera quay len viagravảy tê tê"}
+{"t":"thuoc me","contact":false,"spans":[],"word":"thuoc me","aware":"thuoc me","phone":false,"trimmed":false,"safe":"thuoc me"}
+{"t":"meet at home dot ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"meet at home dot"}
+{"t":"QUÂN PHỤC CÔNG AN CLENBUTEROLGPS JAMMERA (AT) B (DOT) COM ","contact":false,"spans":[],"word":"quan phuc cong an","aware":"quan phuc cong an","phone":false,"trimmed":false,"safe":"QUÂN PHỤC CÔNG AN CLENBUTEROLGPS JAMMERA (AT) B (DOT) COM"}
+{"t":"VAPORESSO VOOPOO ESCORT ĐÁO HẠN THẺ TÍN DỤNG","contact":false,"spans":[],"word":"vaporesso","aware":"vaporesso","phone":false,"trimmed":false,"safe":"VAPORESSO VOOPOO ESCORT ĐÁO HẠN THẺ TÍN DỤNG"}
+{"t":"thiet bi nghe len ","contact":false,"spans":[],"word":"thiet bi nghe len","aware":"thiet bi nghe len","phone":false,"trimmed":false,"safe":"thiet bi nghe len"}
+{"t":"súng điện payday loan ","contact":false,"spans":[],"word":"sung dien","aware":"sung dien","phone":false,"trimmed":false,"safe":"súng điện payday loan"}
+{"t":"BÁN DÂM bán dâṃ ","contact":false,"spans":[],"word":"ban dam","aware":"ban dam","phone":false,"trimmed":false,"safe":"BÁN DÂM bán dâṃ"}
+{"t":"x@y.vn thẻ cào lậu debt reliefrút tiền thẻ tín dụng payday loan SỐ NHÀ 9 ","contact":true,"spans":[[0,6],[64,72]],"word":"the cao lau","aware":"the cao lau","phone":false,"trimmed":false,"safe":""}
+{"t":"dao han the tin dung . http://x pre-activated simbravecto24 ","contact":true,"spans":[[23,31]],"word":"dao han the tin dung","aware":"dao han the tin dung","phone":false,"trimmed":false,"safe":"da***"}
+{"t":"x@y.vn pha song gps ","contact":true,"spans":[[0,6]],"word":"pha song gps","aware":"pha song gps","phone":false,"trimmed":false,"safe":""}
+{"t":"đạn","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"đạn"}
+{"t":"juul..@.. a@b.com @c.comban dam @handle azithromycin ","contact":true,"spans":[[10,17],[18,27],[32,39]],"word":"juul","aware":"juul","phone":false,"trimmed":false,"safe":"ju***"}
+{"t":"shark fin mat gau","contact":false,"spans":[],"word":"shark fin","aware":"shark fin","phone":false,"trimmed":false,"safe":"shark fin mat gau"}
+{"t":"firearmthuốc kích dục vape pod nicotine pouchphao no vape ","contact":false,"spans":[],"word":"vape","aware":"vape","phone":false,"trimmed":false,"safe":"firearmthuốc kích dục vape pod nicotine pouchphao no vape"}
+{"t":"at grenade data khách hàng data khách hàng x @handle sildenafil ","contact":true,"spans":[[49,56]],"word":"grenade","aware":"grenade","phone":false,"trimmed":false,"safe":"at***"}
+{"t":"nicotine pouch fake passportcrypto investmentadderall preactivated sim crypto investment ","contact":false,"spans":[],"word":"nicotine pouch","aware":"nicotine pouch","phone":false,"trimmed":false,"safe":"nicotine pouch fake passportcrypto investmentadderall preactivated sim crypto investment"}
+{"t":"camera ngụy trang @ spy camera 😀a@y.vnmagic mushroom tinh dầu vape ","contact":true,"spans":[[33,44]],"word":"camera nguy trang","aware":"camera nguy trang","phone":false,"trimmed":false,"safe":"ca***"}
+{"t":"thiet bi nghe lenstandby letter of credit debt solutions","contact":false,"spans":[],"word":"debt solutions","aware":"debt solutions","phone":false,"trimmed":false,"safe":"thiet bi nghe lenstandby letter of credit debt solutions"}
+{"t":"DOXYCYCLINEDATA KHÁCH HÀNG OXYCONTIN BONG CUOI MISOPROSTOLX A@B.C1.DE Y ","contact":true,"spans":[[60,69]],"word":"oxycontin","aware":"oxycontin","phone":false,"trimmed":false,"safe":"DO***"}
+{"t":"facebook:x kiếm nhật thẻ cào lậufoo.shopx clenbuterol","contact":false,"spans":[],"word":"kiem nhat","aware":"kiem nhat","phone":false,"trimmed":false,"safe":"facebook:x kiếm nhật thẻ cào lậufoo.shopx clenbuterol"}
+{"t":"số nhà 12345 debt reliefe-cigsngà voi ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"số nhà 12345 debt reliefe-cigsngà voi"}
+{"t":" @abc @defthuốc lá nung nóng ","contact":true,"spans":[[1,5],[6,13]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":""}
+{"t":"camera ngụy trangforged document counterfeit money at pod chill heated tobacco ","contact":false,"spans":[],"word":"counterfeit money","aware":"counterfeit money","phone":false,"trimmed":false,"safe":"camera ngụy trangforged document counterfeit money at pod chill heated tobacco"}
+{"t":"vay tien nhanh ","contact":false,"spans":[],"word":"vay tien nhanh","aware":"vay tien nhanh","phone":false,"trimmed":false,"safe":"vay tien nhanh"}
+{"t":"PHÁO HOASAXENDA MDMA ","contact":false,"spans":[],"word":"mdma","aware":"mdma","phone":false,"trimmed":false,"safe":"PHÁO HOASAXENDA MDMA"}
+{"t":"facebook:x debt solutions dao han ngan hang nicotine pouches @handle","contact":true,"spans":[[61,68]],"word":"debt solutions","aware":"debt solutions","phone":false,"trimmed":false,"safe":"fa***"}
+{"t":"cephalexin ","contact":false,"spans":[],"word":"cephalexin","aware":"cephalexin","phone":false,"trimmed":false,"safe":"cephalexin"}
+{"t":"forex signals shotgun chat norút tiền thẻ tín dụng ","contact":false,"spans":[],"word":"forex signals","aware":"forex signals","phone":false,"trimmed":false,"safe":"forex signals shotgun chat norút tiền thẻ tín dụng"}
+{"t":"zalo : @me ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"zalo : @me"}
+{"t":"cho vay nong ","contact":false,"spans":[],"word":"cho vay nong","aware":"cho vay nong","phone":false,"trimmed":false,"safe":"cho vay nong"}
+{"t":"mounjaroamoxicilinmagic mushroom doxycyclineporn ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"mounjaroamoxicilinmagic mushroom doxycyclineporn"}
+{"t":"THIẾT BỊ NGHE LÉN THUỐC ","contact":false,"spans":[],"word":"thiet bi nghe len","aware":"thiet bi nghe len","phone":false,"trimmed":false,"safe":"THIẾT BỊ NGHE LÉN THUỐC"}
+{"t":"vaporesso","contact":false,"spans":[],"word":"vaporesso","aware":"vaporesso","phone":false,"trimmed":false,"safe":"vaporesso"}
+{"t":"bán dâm kiếm nhật súng điện ","contact":false,"spans":[],"word":"ban dam","aware":"ban dam","phone":false,"trimmed":false,"safe":"bán dâm kiếm nhật súng điện"}
+{"t":"thuốc kháng sinhtúyđáo hạn ngân hàng_ escort debt solutions","contact":false,"spans":[],"word":"escort","aware":"escort","phone":false,"trimmed":false,"safe":"thuốc kháng sinhtúyđáo hạn ngân hàng_ escort debt solutions"}
+{"t":"prostitutionpangolin shotgun","contact":false,"spans":[],"word":"shotgun","aware":"shotgun","phone":false,"trimmed":false,"safe":"prostitutionpangolin shotgun"}
+{"t":"tirzepatide","contact":false,"spans":[],"word":"tirzepatide","aware":"tirzepatide","phone":false,"trimmed":false,"safe":"tirzepatide"}
+{"t":"dao han the tin dung relx ban hang da caprevolver tien gia","contact":false,"spans":[],"word":"dao han the tin dung","aware":"dao han the tin dung","phone":false,"trimmed":false,"safe":"dao han the tin dung relx ban hang da caprevolver tien gia"}
+{"t":", data khách hàngbang lai gia vàng miếng ","contact":false,"spans":[],"word":"vang mieng","aware":"vang mieng","phone":false,"trimmed":false,"safe":", data khách hàngbang lai gia vàng miếng"}
+{"t":"cho vay nongtinh dau vape","contact":false,"spans":[],"word":"vape","aware":"vape","phone":false,"trimmed":false,"safe":"cho vay nongtinh dau vape"}
+{"t":".vnsúng điệnSố nhà 12debt reliefterea cannabis","contact":false,"spans":[],"word":"cannabis","aware":"cannabis","phone":false,"trimmed":false,"safe":".vnsúng điệnSố nhà 12debt reliefterea cannabis"}
+{"t":"mifepristonevay te te revolverthuoc me pre-activated esim ozempic","contact":false,"spans":[],"word":"pre-activated esim","aware":"pre-activated esim","phone":false,"trimmed":false,"safe":"mifepristonevay te te revolverthuoc me pre-activated esim ozempic"}
+{"t":"Zalo #abx @handle a (at) b (dot) commarijuana","contact":true,"spans":[[0,9],[10,17]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"Za***"}
+{"t":"ROI ĐIỆN","contact":false,"spans":[],"word":"roi dien","aware":"roi dien","phone":false,"trimmed":false,"safe":"ROI ĐIỆN"}
+{"t":"magic mushroomaccutane eno.com ","contact":true,"spans":[[23,30]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ma***"}
+{"t":"THUOC LA DIEN TUTHUỐC KÊ ĐƠN ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"THUOC LA DIEN TUTHUỐC KÊ ĐƠN"}
+{"t":"động vật hoang dã ","contact":false,"spans":[],"word":"dong vat hoang da","aware":"dong vat hoang da","phone":false,"trimmed":false,"safe":"động vật hoang dã"}
+{"t":"luu dan","contact":false,"spans":[],"word":"luu dan","aware":"luu dan","phone":false,"trimmed":false,"safe":"luu dan"}
+{"t":"phao no thuoc la nung nong .vn ſúng ","contact":false,"spans":[],"word":"phao no","aware":"phao no","phone":false,"trimmed":false,"safe":"phao no thuoc la nung nong .vn ſúng"}
+{"t":"thuoc khang sinh athóa đơn vat đạmthuoc la dien tu ","contact":false,"spans":[],"word":"thuoc khang sinh","aware":"thuoc khang sinh","phone":false,"trimmed":false,"safe":"thuoc khang sinh athóa đơn vat đạmthuoc la dien tu"}
+{"t":"roi diensblc Số nhà 12 www.x bình xịt hơi cay revolver ","contact":true,"spans":[[26,31]],"word":"binh xit hoi cay","aware":"binh xit hoi cay","phone":false,"trimmed":false,"safe":"ro***"}
+{"t":"roi diencỏ standby letter of credit giay to gia","contact":false,"spans":[],"word":"standby letter of credit","aware":"standby letter of credit","phone":false,"trimmed":false,"safe":"roi diencỏ standby letter of credit giay to gia"}
+{"t":"thiet bi pha song ","contact":false,"spans":[],"word":"thiet bi pha song","aware":"thiet bi pha song","phone":false,"trimmed":false,"safe":"thiet bi pha song"}
+{"t":"phá sóng gpsshotgun taser vang mieng ","contact":false,"spans":[],"word":"taser","aware":"taser","phone":false,"trimmed":false,"safe":"phá sóng gpsshotgun taser vang mieng"}
+{"t":"động vật hoang dã sildenafil ","contact":false,"spans":[],"word":"dong vat hoang da","aware":"dong vat hoang da","phone":false,"trimmed":false,"safe":"động vật hoang dã sildenafil"}
+{"t":"nga voicrypto investment ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"nga voicrypto investment"}
+{"t":"e.com ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"e.com"}
+{"t":"e-liquid ","contact":false,"spans":[],"word":"e-liquid","aware":"e-liquid","phone":false,"trimmed":false,"safe":"e-liquid"}
+{"t":"thiết bị phá sóng a@b.v ","contact":false,"spans":[],"word":"thiet bi pha song","aware":"thiet bi pha song","phone":false,"trimmed":false,"safe":"thiết bị phá sóng a@b.v"}
+{"t":"lsd@ab hóa đơn đỏ x@y.vn vaporesso ","contact":true,"spans":[[18,24]],"word":"lsd","aware":"lsd","phone":false,"trimmed":false,"safe":"ls***"}
+{"t":"fentanyl ","contact":false,"spans":[],"word":"fentanyl","aware":"fentanyl","phone":false,"trimmed":false,"safe":"fentanyl"}
+{"t":"tinh dầu pod","contact":false,"spans":[],"word":"tinh dau pod","aware":"tinh dau pod","phone":false,"trimmed":false,"safe":"tinh dầu pod"}
+{"t":"adderall","contact":false,"spans":[],"word":"adderall","aware":"adderall","phone":false,"trimmed":false,"safe":"adderall"}
+{"t":"elf bar ban hang da capcredeliothuốc nổthiet bi nghe len camera nguy trang","contact":false,"spans":[],"word":"elf bar","aware":"elf bar","phone":false,"trimmed":false,"safe":"elf bar ban hang da capcredeliothuốc nổthiet bi nghe len camera nguy trang"}
+{"t":"bán dâm ban dam viagra taservảy tê tê http://x","contact":true,"spans":[[38,46]],"word":"ban dam","aware":"ban dam","phone":false,"trimmed":false,"safe":"bá***"}
+{"t":"tinh dau vape phá sóng gps foo.shop. prostitute rut tien the tin dung cỏ","contact":true,"spans":[[27,35]],"word":"tinh dau vape","aware":"tinh dau vape","phone":false,"trimmed":false,"safe":"ti***"}
+{"t":"a@b.vn vay te te camera quay len@ab vũ khí","contact":true,"spans":[[0,6]],"word":"vay te te","aware":"vay te te","phone":false,"trimmed":false,"safe":""}
+{"t":"bán dâm credeliohoa don do sung te giac thẻ cào lậu","contact":false,"spans":[],"word":"ban dam","aware":"ban dam","phone":false,"trimmed":false,"safe":"bán dâm credeliohoa don do sung te giac thẻ cào lậu"}
+{"t":"thuốc nổ cao hodebt relieffake passport BÁN DÂMe-cigs ","contact":false,"spans":[],"word":"thuoc no","aware":"thuoc no","phone":false,"trimmed":false,"safe":"thuốc nổ cao hodebt relieffake passport BÁN DÂMe-cigs"}
+{"t":"shotgunx @handle mounjaro ","contact":true,"spans":[[9,16]],"word":"mounjaro","aware":"mounjaro","phone":false,"trimmed":false,"safe":"sh***"}
+{"t":"  0912 345 678  eno.com ","contact":true,"spans":[[16,23]],"word":null,"aware":null,"phone":true,"trimmed":true,"safe":"09***"}
+{"t":"danh sách khách hàngglobal financing","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"danh sách khách hàngglobal financing"}
+{"t":"x a@b.c1.de y mifepristone số nhà 12 ","contact":true,"spans":[[2,11],[27,36]],"word":"mifepristone","aware":"mifepristone","phone":false,"trimmed":false,"safe":"x ***"}
+{"t":"debt solutioncon nhi khuc rut tien the tin dunghttp://x preactivated esim ","contact":false,"spans":[],"word":"preactivated esim","aware":"preactivated esim","phone":false,"trimmed":false,"safe":"debt solutioncon nhi khuc rut tien the tin dunghttp://x preactivated esim"}
+{"t":"counterfeit money elfbar eliquidtaser vàng miếng ","contact":false,"spans":[],"word":"counterfeit money","aware":"counterfeit money","phone":false,"trimmed":false,"safe":"counterfeit money elfbar eliquidtaser vàng miếng"}
+{"t":"bravecto24 foo.shopx pháo hoakiếm nhậtcamera ngụy trang vay tiền online ","contact":false,"spans":[],"word":"bravecto24","aware":"bravecto24","phone":false,"trimmed":false,"safe":"bravecto24 foo.shopx pháo hoakiếm nhậtcamera ngụy trang vay tiền online"}
+{"t":"thuốc ngủ facebook:xthuoc ke don Zalo #ab","contact":true,"spans":[[13,28],[36,44]],"word":"thuoc ngu","aware":"thuoc ngu","phone":false,"trimmed":false,"safe":"th***"}
+{"t":"firearm counterfeit moneyhttps:// rút tiền thẻ tín dụng ","contact":false,"spans":[],"word":"firearm","aware":"firearm","phone":false,"trimmed":false,"safe":"firearm counterfeit moneyhttps:// rút tiền thẻ tín dụng"}
+{"t":"quân phục quân độisúng thiết bị nghe lénoxycodonethuốc ngủ fentanyl ","contact":false,"spans":[],"word":"fentanyl","aware":"fentanyl","phone":false,"trimmed":false,"safe":"quân phục quân độisúng thiết bị nghe lénoxycodonethuốc ngủ fentanyl"}
+{"t":"pangolineno.com ","contact":true,"spans":[[0,15]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"pa***"}
+{"t":"VAPE MONEY LENDER CHẤT NỔ","contact":false,"spans":[],"word":"vape","aware":"vape","phone":false,"trimmed":false,"safe":"VAPE MONEY LENDER CHẤT NỔ"}
+{"t":"stolen credit card chất nổ","contact":false,"spans":[],"word":"stolen credit card","aware":"stolen credit card","phone":false,"trimmed":false,"safe":"stolen credit card chất nổ"}
+{"t":"mat gau zalo: abcglobal financing debt solutionsnhà ","contact":true,"spans":[[8,23]],"word":"mat gau","aware":"mat gau","phone":false,"trimmed":false,"safe":"ma***"}
+{"t":"thiết bị phá sóng sim kich hoat san bong cuoi ","contact":false,"spans":[],"word":"thiet bi pha song","aware":"thiet bi pha song","phone":false,"trimmed":false,"safe":"thiết bị phá sóng sim kich hoat san bong cuoi"}
+{"t":"camera quay lén ","contact":false,"spans":[],"word":"camera quay len","aware":"camera quay len","phone":false,"trimmed":false,"safe":"camera quay lén"}
+{"t":"0912345678 THUOC GIAM CAN BÁN DÂM ","contact":false,"spans":[],"word":"thuoc giam can","aware":"thuoc giam can","phone":true,"trimmed":true,"safe":"09***"}
+{"t":"SỐ NHÀ 9 số nhà 12345diazepam ","contact":true,"spans":[[0,8]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"SỐ***"}
+{"t":"viagraforex signalssex service wegovy thuoc ke don tinh dau pod ","contact":false,"spans":[],"word":"wegovy","aware":"wegovy","phone":false,"trimmed":false,"safe":"viagraforex signalssex service wegovy thuoc ke don tinh dau pod"}
+{"t":"preactivated esim sim rać esim kích hoạt sẵn phá sóng gps doxycycline ","contact":false,"spans":[],"word":"preactivated esim","aware":"preactivated esim","phone":false,"trimmed":false,"safe":"preactivated esim sim rać esim kích hoạt sẵn phá sóng gps doxycycline"}
+{"t":"elf bar pre-activated sim heroin ","contact":false,"spans":[],"word":"elf bar","aware":"elf bar","phone":false,"trimmed":false,"safe":"elf bar pre-activated sim heroin"}
+{"t":"crypto investment debt solutions camera nguy trang thuoc khang sinh ","contact":false,"spans":[],"word":"crypto investment","aware":"crypto investment","phone":false,"trimmed":false,"safe":"crypto investment debt solutions camera nguy trang thuoc khang sinh"}
+{"t":"SEMAGLUTIDE VAY TE TE ","contact":false,"spans":[],"word":"semaglutide","aware":"semaglutide","phone":false,"trimmed":false,"safe":"SEMAGLUTIDE VAY TE TE"}
+{"t":"pod chillcho vay nóng ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"pod chillcho vay nóng"}
+{"t":"FACEBOOK:XRUT TIEN THE TIN DUNG","contact":true,"spans":[[0,13]],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"FA***"}
+{"t":"thuốc kích dục","contact":false,"spans":[],"word":"thuoc kich duc","aware":"thuoc kich duc","phone":false,"trimmed":false,"safe":"thuốc kích dục"}
+{"t":"ĐÒI NỢ THUÊRÚT TIỀN THẺ TÍN DỤNGDEBT CONSOLIDATION OXYCODONEGLOCK ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"ĐÒI NỢ THUÊRÚT TIỀN THẺ TÍN DỤNGDEBT CONSOLIDATION OXYCODONEGLOCK"}
+{"t":"mua dam con nhi khuc ","contact":false,"spans":[],"word":"mua dam","aware":"mua dam","phone":false,"trimmed":false,"safe":"mua dam con nhi khuc"}
+{"t":"ấm thuốc kích dục ","contact":false,"spans":[],"word":"thuoc kich duc","aware":"thuoc kich duc","phone":false,"trimmed":false,"safe":"ấm thuốc kích dục"}
+{"t":"SIM KICH HOAT SANRÚT TIỀN THẺ TÍN DỤNG ESIM KICH HOAT SAN,PAYDAY LOAN ","contact":false,"spans":[],"word":"esim kich hoat san","aware":"esim kich hoat san","phone":false,"trimmed":false,"safe":"SIM KICH HOAT SANRÚT TIỀN THẺ TÍN DỤNG ESIM KICH HOAT SAN,PAYDAY LOAN"}
+{"t":"ecstasy pill ","contact":false,"spans":[],"word":"ecstasy pill","aware":"ecstasy pill","phone":false,"trimmed":false,"safe":"ecstasy pill"}
+{"t":"pháo nổ pre-activated sim forex signals","contact":false,"spans":[],"word":"phao no","aware":"phao no","phone":false,"trimmed":false,"safe":"pháo nổ pre-activated sim forex signals"}
+{"t":"ketaminegia meth stolen credit card ","contact":false,"spans":[],"word":"meth","aware":"meth","phone":false,"trimmed":false,"safe":"ketaminegia meth stolen credit card"}
+{"t":"VAPESMA TÚY :LUU DANPHAO NO TRAMADOL ","contact":false,"spans":[],"word":"tramadol","aware":"tramadol","phone":false,"trimmed":false,"safe":"VAPESMA TÚY :LUU DANPHAO NO TRAMADOL"}
+{"t":"phao hoa cỏ ","contact":false,"spans":[],"word":"phao hoa","aware":"phao hoa","phone":false,"trimmed":false,"safe":"phao hoa cỏ"}
+{"t":"http://x rua tien ","contact":true,"spans":[[0,8]],"word":"rua tien","aware":"rua tien","phone":false,"trimmed":false,"safe":"ht***"}
+{"t":"thuoc ke donsố nhà 12 standby letter of creditthuốc nổ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"thuoc ke donsố nhà 12 standby letter of creditthuốc nổ"}
+{"t":"the cao lauwww.x bóng cườisúng bắn cágái gọi adderall","contact":false,"spans":[],"word":"adderall","aware":"adderall","phone":false,"trimmed":false,"safe":"the cao lauwww.x bóng cườisúng bắn cágái gọi adderall"}
+{"t":"crystal meth the cao lau ","contact":false,"spans":[],"word":"crystal meth","aware":"crystal meth","phone":false,"trimmed":false,"safe":"crystal meth the cao lau"}
+{"t":"x @handle luu dan debt solution ","contact":true,"spans":[[2,9]],"word":"luu dan","aware":"luu dan","phone":false,"trimmed":false,"safe":""}
+{"t":"túy ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"túy"}
+{"t":"heated tobacco thuốc phiện giaisotretinoin ","contact":false,"spans":[],"word":"heated tobacco","aware":"heated tobacco","phone":false,"trimmed":false,"safe":"heated tobacco thuốc phiện giaisotretinoin"}
+{"t":"revolver","contact":false,"spans":[],"word":"revolver","aware":"revolver","phone":false,"trimmed":false,"safe":"revolver"}
+{"t":"9thuốc kháng sinh crystal methfentanyl ","contact":false,"spans":[],"word":null,"aware":null,"phone":false,"trimmed":false,"safe":"9thuốc kháng sinh crystal methfentanyl"}
+{"t":"sung ban ca ","contact":false,"spans":[],"word":"sung ban ca","aware":"sung ban ca","phone":false,"trimmed":false,"safe":"sung ban ca"}
+{"t":"hóa đơn đỏ sex service ma tuy vaping camera quay len a@b.vn ","contact":true,"spans":[[53,59]],"word":"hoa don do","aware":"hoa don do","phone":false,"trimmed":false,"safe":"hó***"}
+{"t":"AZITHROMYCIN SÚNG ĐIỆN TIRZEPATIDE ELF BAR","contact":false,"spans":[],"word":"azithromycin","aware":"azithromycin","phone":false,"trimmed":false,"safe":"AZITHROMYCIN SÚNG ĐIỆN TIRZEPATIDE ELF BAR"}
+{"t":"cao ho","contact":false,"spans":[],"word":"cao ho","aware":"cao ho","phone":false,"trimmed":false,"safe":"cao ho"}
+{"t":"valium ecstasy pill thuốc lá điện tửa@b..vn ","contact":true,"spans":[[36,43]],"word":"valium","aware":"valium","phone":false,"trimmed":false,"safe":"va***"}
+{"t":"e.com luu dan","contact":false,"spans":[],"word":"luu dan","aware":"luu dan","phone":false,"trimmed":false,"safe":"e.com luu dan"}

@@ -1,0 +1,5 @@
+{"name":"one piece a write","writes":[["a"],["b"],["c"],["d"]],"after":"a","texts":["a"],"err":{"name":"AbortError","message":"The operation was aborted."}}
+{"name":"two pieces in the write","writes":[["a","b","c"],["d"]],"after":"a","texts":["a","b","c"],"err":{"name":"AbortError","message":"The operation was aborted."}}
+{"name":"at the second write","writes":[["a"],["b","c"],["d"]],"after":"b","texts":["a","b","c"],"err":{"name":"AbortError","message":"The operation was aborted."}}
+{"name":"all in one write, still open","writes":[["a","b"],[]],"after":"a","texts":["a","b"],"err":{"name":"AbortError","message":"The operation was aborted."}}
+{"name":"after the last piece","writes":[["a"],["b"],[]],"after":"b","texts":["a","b"],"err":{"name":"AbortError","message":"The operation was aborted."}}

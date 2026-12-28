@@ -27,7 +27,8 @@ links Apple's ICU and prints two of the 55 functions differently ("5 Sep" for "5
 | JavaScript | Here |
 |---|---|
 | `slice` through an emoji keeps half of it; `JSON.stringify` then writes `\ud83d` | the half is U+FFFD, as it already is once sent or stored as UTF-8 |
-| `JSON.parse` takes a lone surrogate escape, a number beyond a double's range, any depth | an error (depth limit 128) |
+| `JSON.parse` takes a lone surrogate escape | `json::parse` reads U+FFFD |
+| `JSON.parse` takes a number beyond a double's range, any depth | an error (depth limit 128), which `json::only_javascript_reads` tells apart |
 | `Date.parse` guesses at loose text (`"12"` is December 2001) | `Err(UnknownDateFormat)`; ISO 8601, Postgres text and HTTP dates are read, and NaN is given where JavaScript gives it |
 | `localeCompare` puts Chinese characters in radical and stroke order | in code point order, so two Chinese names can swap; nothing else differed |
 | `parseInt` beyond 2^53 in a radix other than 10, and `Number('0x…')` beyond 2^53 | rounded step by step, not to the nearest double |

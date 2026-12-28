@@ -1,0 +1,27 @@
+{
+ "version": 2,
+ "ringTimeoutS": 45,
+ "states": ["ringing","accepted","ready","connected","ended"],
+ "endReasons": ["hangup","declined","missed","cancelled","unavailable","lost","blocked","kill_switch","cap_reached","media_failed","sas_mismatch","protocol_mismatch"],
+ "peerEndReasons": ["hangup","lost","media_failed","protocol_mismatch"],
+ "limits": {
+  "sdpLength": 65536,
+  "candidatesPerEvent": 20,
+  "idempotencyKeyLength": 64,
+  "tabIdLength": 64,
+  "negId": 100000,
+  "snapshotCandidatesPerNeg": 64,
+  "snapshotNegotiations": 16,
+  "opaqueJsonLength": 8192
+ },
+ "cardText": {
+  "ANSWERED_TEXT": "Đã trả lời · Answered",
+  "CALL_DONE_LINE": "📞 Cuộc gọi · Call",
+  "CALL_FAILED_LINE": "📞 Cuộc gọi không kết nối được · Call didn't connect",
+  "CALL_MISSED_LINE": "📞 Cuộc gọi nhỡ · Missed call",
+  "CALL_REQUEST_TEXT": "📞 Muốn gọi cho bạn · Would like to call you",
+  "MISSED_TEXT": "Cuộc gọi nhỡ · Missed call",
+  "RING_OVER_TEXT": "Cuộc gọi đã kết thúc · Call ended",
+  "RING_TEXT": "Cuộc gọi đến · Incoming call"
+ }
+}

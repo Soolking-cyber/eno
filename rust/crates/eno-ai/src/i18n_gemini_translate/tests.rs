@@ -7,6 +7,7 @@ use std::sync::Arc;
 use eno_base::gemini_model::CLAUDE_MODEL;
 use eno_base::i18n_langs::LANGS;
 use futures_util::future::BoxFuture;
+use futures_util::stream::BoxStream;
 
 use super::*;
 use crate::claude_first::{AiEnv, Candidate, GeminiApi, GeminiError, GenResponse, claude_first};
@@ -64,6 +65,23 @@ impl GeminiApi for Double {
                 ..GenResponse::default()
             })
         })
+    }
+
+    fn generate_content_stream<'a>(
+        &'a self,
+        _: &'a GenRequest,
+        _: &'a CallOpts,
+    ) -> BoxFuture<'a, Result<BoxStream<'static, Result<GenResponse, GeminiError>>, GeminiError>>
+    {
+        Box::pin(async { panic!("not a stream") })
+    }
+
+    fn count_tokens<'a>(
+        &'a self,
+        _: &'a GenRequest,
+        _: &'a CallOpts,
+    ) -> BoxFuture<'a, Result<Option<i64>, GeminiError>> {
+        Box::pin(async { panic!("nothing is counted") })
     }
 }
 

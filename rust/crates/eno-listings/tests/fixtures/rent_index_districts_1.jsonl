@@ -1,0 +1,567 @@
+{"f":"assignDistrict","args":[null],"got":null}
+{"f":"assignDistrict","args":[""],"got":null}
+{"f":"assignDistrict","args":["Hà Nội"],"got":null}
+{"f":"assignDistrict","args":["Quận 1 (P. Bến Thành mới)"],"got":"d1"}
+{"f":"assignDistrict","args":["TP. Thủ Đức (P. Long Phước mới)"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Phường Thảo Điền, TP. Thủ Đức"],"got":"d2"}
+{"f":"assignDistrict","args":["Quận 1, Quận 3"],"got":null}
+{"f":"assignDistrict","args":["Quận 1, TP. Thủ Đức"],"got":null}
+{"f":"assignDistrict","args":["Quận 2, TP. Thủ Đức"],"got":"d2"}
+{"f":"assignDistrict","args":["District 9, Thu Duc City"],"got":"d9"}
+{"f":"assignDistrict","args":["Quận 2, Quận 9"],"got":null}
+{"f":"assignDistrict","args":["quận 1"],"got":null}
+{"f":"assignDistrict","args":["Quận 1"],"got":null}
+{"f":"assignDistrict","args":["Quận 10 Quận 1"],"got":null}
+{"f":"assignDistrict","args":["Quận 10, Quận 1a"],"got":"d10"}
+{"f":"assignDistrict","args":["Quận 1\r\nHCM"],"got":"d1"}
+{"f":"assignDistrict","args":["gần Quận 10#Quận 1#"],"got":"d10"}
+{"f":"assignDistrict","args":["Quận 100"],"got":null}
+{"f":"assignDistrict","args":["Quận 13"],"got":null}
+{"f":"assignDistrict","args":["Thu Duc"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["x Thu Duc y"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Thu Duc0"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Thu Duc1, z"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Thu Duca"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Thu Duc–4"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Thủ Đức"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["x Thủ Đức y"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Thủ Đức0"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Thủ Đức1, z"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Thủ Đứca"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Thủ Đức–6"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Thao Dien"],"got":"d2"}
+{"f":"assignDistrict","args":["x Thao Dien y"],"got":"d2"}
+{"f":"assignDistrict","args":["Thao Dien0"],"got":"d2"}
+{"f":"assignDistrict","args":["Thao Dien1, z"],"got":"d2"}
+{"f":"assignDistrict","args":["Thao Diena"],"got":"d2"}
+{"f":"assignDistrict","args":["Thao Dien—0"],"got":"d2"}
+{"f":"assignDistrict","args":["Thảo Điền"],"got":"d2"}
+{"f":"assignDistrict","args":["x Thảo Điền y"],"got":"d2"}
+{"f":"assignDistrict","args":["Thảo Điền0"],"got":"d2"}
+{"f":"assignDistrict","args":["Thảo Điền1, z"],"got":"d2"}
+{"f":"assignDistrict","args":["Thảo Điềna"],"got":"d2"}
+{"f":"assignDistrict","args":["Thảo Điền.2"],"got":"d2"}
+{"f":"assignDistrict","args":["District 2"],"got":"d2"}
+{"f":"assignDistrict","args":["x District 2 y"],"got":"d2"}
+{"f":"assignDistrict","args":["District 20"],"got":null}
+{"f":"assignDistrict","args":["District 21, z"],"got":null}
+{"f":"assignDistrict","args":["District 2a"],"got":"d2"}
+{"f":"assignDistrict","args":["District 2\t4"],"got":"d2"}
+{"f":"assignDistrict","args":["Quận 2"],"got":"d2"}
+{"f":"assignDistrict","args":["x Quận 2 y"],"got":"d2"}
+{"f":"assignDistrict","args":["Quận 20"],"got":null}
+{"f":"assignDistrict","args":["Quận 21, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 2a"],"got":"d2"}
+{"f":"assignDistrict","args":["Quận 2\r4"],"got":"d2"}
+{"f":"assignDistrict","args":["District 9"],"got":"d9"}
+{"f":"assignDistrict","args":["x District 9 y"],"got":"d9"}
+{"f":"assignDistrict","args":["District 90"],"got":null}
+{"f":"assignDistrict","args":["District 91, z"],"got":null}
+{"f":"assignDistrict","args":["District 9a"],"got":"d9"}
+{"f":"assignDistrict","args":["District 9\t8"],"got":"d9"}
+{"f":"assignDistrict","args":["Quận 9"],"got":"d9"}
+{"f":"assignDistrict","args":["x Quận 9 y"],"got":"d9"}
+{"f":"assignDistrict","args":["Quận 90"],"got":null}
+{"f":"assignDistrict","args":["Quận 91, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 9a"],"got":"d9"}
+{"f":"assignDistrict","args":["Quận 9\r7"],"got":"d9"}
+{"f":"assignDistrict","args":["District 1"],"got":"d1"}
+{"f":"assignDistrict","args":["x District 1 y"],"got":"d1"}
+{"f":"assignDistrict","args":["District 10"],"got":"d10"}
+{"f":"assignDistrict","args":["District 11, z"],"got":"d11"}
+{"f":"assignDistrict","args":["District 1a"],"got":"d1"}
+{"f":"assignDistrict","args":["District 1-2"],"got":"d1"}
+{"f":"assignDistrict","args":["Quận 1"],"got":"d1"}
+{"f":"assignDistrict","args":["x Quận 1 y"],"got":"d1"}
+{"f":"assignDistrict","args":["Quận 10"],"got":"d10"}
+{"f":"assignDistrict","args":["Quận 11, z"],"got":"d11"}
+{"f":"assignDistrict","args":["Quận 1a"],"got":"d1"}
+{"f":"assignDistrict","args":["Quận 1\r1"],"got":"d1"}
+{"f":"assignDistrict","args":["District 2"],"got":"d2"}
+{"f":"assignDistrict","args":["x District 2 y"],"got":"d2"}
+{"f":"assignDistrict","args":["District 20"],"got":null}
+{"f":"assignDistrict","args":["District 21, z"],"got":null}
+{"f":"assignDistrict","args":["District 2a"],"got":"d2"}
+{"f":"assignDistrict","args":["District 2:1"],"got":"d2"}
+{"f":"assignDistrict","args":["Quận 2"],"got":"d2"}
+{"f":"assignDistrict","args":["x Quận 2 y"],"got":"d2"}
+{"f":"assignDistrict","args":["Quận 20"],"got":null}
+{"f":"assignDistrict","args":["Quận 21, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 2a"],"got":"d2"}
+{"f":"assignDistrict","args":["Quận 2 5"],"got":"d2"}
+{"f":"assignDistrict","args":["Thao Dien"],"got":"d2"}
+{"f":"assignDistrict","args":["x Thao Dien y"],"got":"d2"}
+{"f":"assignDistrict","args":["Thao Dien0"],"got":"d2"}
+{"f":"assignDistrict","args":["Thao Dien1, z"],"got":"d2"}
+{"f":"assignDistrict","args":["Thao Diena"],"got":"d2"}
+{"f":"assignDistrict","args":["Thao Dien—5"],"got":"d2"}
+{"f":"assignDistrict","args":["Thảo Điền"],"got":"d2"}
+{"f":"assignDistrict","args":["x Thảo Điền y"],"got":"d2"}
+{"f":"assignDistrict","args":["Thảo Điền0"],"got":"d2"}
+{"f":"assignDistrict","args":["Thảo Điền1, z"],"got":"d2"}
+{"f":"assignDistrict","args":["Thảo Điềna"],"got":"d2"}
+{"f":"assignDistrict","args":["Thảo Điền-4"],"got":"d2"}
+{"f":"assignDistrict","args":["District 3"],"got":"d3"}
+{"f":"assignDistrict","args":["x District 3 y"],"got":"d3"}
+{"f":"assignDistrict","args":["District 30"],"got":null}
+{"f":"assignDistrict","args":["District 31, z"],"got":null}
+{"f":"assignDistrict","args":["District 3a"],"got":"d3"}
+{"f":"assignDistrict","args":["District 3 7"],"got":"d3"}
+{"f":"assignDistrict","args":["Quận 3"],"got":"d3"}
+{"f":"assignDistrict","args":["x Quận 3 y"],"got":"d3"}
+{"f":"assignDistrict","args":["Quận 30"],"got":null}
+{"f":"assignDistrict","args":["Quận 31, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 3a"],"got":"d3"}
+{"f":"assignDistrict","args":["Quận 3\r6"],"got":"d3"}
+{"f":"assignDistrict","args":["District 4"],"got":"d4"}
+{"f":"assignDistrict","args":["x District 4 y"],"got":"d4"}
+{"f":"assignDistrict","args":["District 40"],"got":null}
+{"f":"assignDistrict","args":["District 41, z"],"got":null}
+{"f":"assignDistrict","args":["District 4a"],"got":"d4"}
+{"f":"assignDistrict","args":["District 4-9"],"got":"d4"}
+{"f":"assignDistrict","args":["Quận 4"],"got":"d4"}
+{"f":"assignDistrict","args":["x Quận 4 y"],"got":"d4"}
+{"f":"assignDistrict","args":["Quận 40"],"got":null}
+{"f":"assignDistrict","args":["Quận 41, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 4a"],"got":"d4"}
+{"f":"assignDistrict","args":["Quận 4\"0"],"got":"d4"}
+{"f":"assignDistrict","args":["District 5"],"got":"d5"}
+{"f":"assignDistrict","args":["x District 5 y"],"got":"d5"}
+{"f":"assignDistrict","args":["District 50"],"got":null}
+{"f":"assignDistrict","args":["District 51, z"],"got":null}
+{"f":"assignDistrict","args":["District 5a"],"got":"d5"}
+{"f":"assignDistrict","args":["District 5.3"],"got":"d5"}
+{"f":"assignDistrict","args":["Quận 5"],"got":"d5"}
+{"f":"assignDistrict","args":["x Quận 5 y"],"got":"d5"}
+{"f":"assignDistrict","args":["Quận 50"],"got":null}
+{"f":"assignDistrict","args":["Quận 51, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 5a"],"got":"d5"}
+{"f":"assignDistrict","args":["Quận 5|8"],"got":"d5"}
+{"f":"assignDistrict","args":["District 6"],"got":"d6"}
+{"f":"assignDistrict","args":["x District 6 y"],"got":"d6"}
+{"f":"assignDistrict","args":["District 60"],"got":null}
+{"f":"assignDistrict","args":["District 61, z"],"got":null}
+{"f":"assignDistrict","args":["District 6a"],"got":"d6"}
+{"f":"assignDistrict","args":["District 6(1"],"got":"d6"}
+{"f":"assignDistrict","args":["Quận 6"],"got":"d6"}
+{"f":"assignDistrict","args":["x Quận 6 y"],"got":"d6"}
+{"f":"assignDistrict","args":["Quận 60"],"got":null}
+{"f":"assignDistrict","args":["Quận 61, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 6a"],"got":"d6"}
+{"f":"assignDistrict","args":["Quận 6_8"],"got":"d6"}
+{"f":"assignDistrict","args":["District 7"],"got":"d7"}
+{"f":"assignDistrict","args":["x District 7 y"],"got":"d7"}
+{"f":"assignDistrict","args":["District 70"],"got":null}
+{"f":"assignDistrict","args":["District 71, z"],"got":null}
+{"f":"assignDistrict","args":["District 7a"],"got":"d7"}
+{"f":"assignDistrict","args":["District 7|3"],"got":"d7"}
+{"f":"assignDistrict","args":["Quận 7"],"got":"d7"}
+{"f":"assignDistrict","args":["x Quận 7 y"],"got":"d7"}
+{"f":"assignDistrict","args":["Quận 70"],"got":null}
+{"f":"assignDistrict","args":["Quận 71, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 7a"],"got":"d7"}
+{"f":"assignDistrict","args":["Quận 7 9"],"got":"d7"}
+{"f":"assignDistrict","args":["Phu My Hung"],"got":"d7"}
+{"f":"assignDistrict","args":["x Phu My Hung y"],"got":"d7"}
+{"f":"assignDistrict","args":["Phu My Hung0"],"got":"d7"}
+{"f":"assignDistrict","args":["Phu My Hung1, z"],"got":"d7"}
+{"f":"assignDistrict","args":["Phu My Hunga"],"got":"d7"}
+{"f":"assignDistrict","args":["Phu My Hung/7"],"got":"d7"}
+{"f":"assignDistrict","args":["Phú Mỹ Hưng"],"got":"d7"}
+{"f":"assignDistrict","args":["x Phú Mỹ Hưng y"],"got":"d7"}
+{"f":"assignDistrict","args":["Phú Mỹ Hưng0"],"got":"d7"}
+{"f":"assignDistrict","args":["Phú Mỹ Hưng1, z"],"got":"d7"}
+{"f":"assignDistrict","args":["Phú Mỹ Hưnga"],"got":"d7"}
+{"f":"assignDistrict","args":["Phú Mỹ Hưng 9"],"got":"d7"}
+{"f":"assignDistrict","args":["District 8"],"got":"d8"}
+{"f":"assignDistrict","args":["x District 8 y"],"got":"d8"}
+{"f":"assignDistrict","args":["District 80"],"got":null}
+{"f":"assignDistrict","args":["District 81, z"],"got":null}
+{"f":"assignDistrict","args":["District 8a"],"got":"d8"}
+{"f":"assignDistrict","args":["District 8_6"],"got":"d8"}
+{"f":"assignDistrict","args":["Quận 8"],"got":"d8"}
+{"f":"assignDistrict","args":["x Quận 8 y"],"got":"d8"}
+{"f":"assignDistrict","args":["Quận 80"],"got":null}
+{"f":"assignDistrict","args":["Quận 81, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 8a"],"got":"d8"}
+{"f":"assignDistrict","args":["Quận 8,3"],"got":"d8"}
+{"f":"assignDistrict","args":["District 9"],"got":"d9"}
+{"f":"assignDistrict","args":["x District 9 y"],"got":"d9"}
+{"f":"assignDistrict","args":["District 90"],"got":null}
+{"f":"assignDistrict","args":["District 91, z"],"got":null}
+{"f":"assignDistrict","args":["District 9a"],"got":"d9"}
+{"f":"assignDistrict","args":["District 9(2"],"got":"d9"}
+{"f":"assignDistrict","args":["Quận 9"],"got":"d9"}
+{"f":"assignDistrict","args":["x Quận 9 y"],"got":"d9"}
+{"f":"assignDistrict","args":["Quận 90"],"got":null}
+{"f":"assignDistrict","args":["Quận 91, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 9a"],"got":"d9"}
+{"f":"assignDistrict","args":["Quận 9 1"],"got":"d9"}
+{"f":"assignDistrict","args":["District 10"],"got":"d10"}
+{"f":"assignDistrict","args":["x District 10 y"],"got":"d10"}
+{"f":"assignDistrict","args":["District 100"],"got":null}
+{"f":"assignDistrict","args":["District 101, z"],"got":null}
+{"f":"assignDistrict","args":["District 10a"],"got":"d10"}
+{"f":"assignDistrict","args":["District 10\t7"],"got":"d10"}
+{"f":"assignDistrict","args":["Quận 10"],"got":"d10"}
+{"f":"assignDistrict","args":["x Quận 10 y"],"got":"d10"}
+{"f":"assignDistrict","args":["Quận 100"],"got":null}
+{"f":"assignDistrict","args":["Quận 101, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 10a"],"got":"d10"}
+{"f":"assignDistrict","args":["Quận 10:6"],"got":"d10"}
+{"f":"assignDistrict","args":["District 11"],"got":"d11"}
+{"f":"assignDistrict","args":["x District 11 y"],"got":"d11"}
+{"f":"assignDistrict","args":["District 110"],"got":null}
+{"f":"assignDistrict","args":["District 111, z"],"got":null}
+{"f":"assignDistrict","args":["District 11a"],"got":"d11"}
+{"f":"assignDistrict","args":["District 11 9"],"got":"d11"}
+{"f":"assignDistrict","args":["Quận 11"],"got":"d11"}
+{"f":"assignDistrict","args":["x Quận 11 y"],"got":"d11"}
+{"f":"assignDistrict","args":["Quận 110"],"got":null}
+{"f":"assignDistrict","args":["Quận 111, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 11a"],"got":"d11"}
+{"f":"assignDistrict","args":["Quận 11\n9"],"got":"d11"}
+{"f":"assignDistrict","args":["District 12"],"got":"d12"}
+{"f":"assignDistrict","args":["x District 12 y"],"got":"d12"}
+{"f":"assignDistrict","args":["District 120"],"got":null}
+{"f":"assignDistrict","args":["District 121, z"],"got":null}
+{"f":"assignDistrict","args":["District 12a"],"got":"d12"}
+{"f":"assignDistrict","args":["District 12_2"],"got":"d12"}
+{"f":"assignDistrict","args":["Quận 12"],"got":"d12"}
+{"f":"assignDistrict","args":["x Quận 12 y"],"got":"d12"}
+{"f":"assignDistrict","args":["Quận 120"],"got":null}
+{"f":"assignDistrict","args":["Quận 121, z"],"got":null}
+{"f":"assignDistrict","args":["Quận 12a"],"got":"d12"}
+{"f":"assignDistrict","args":["Quận 12–3"],"got":"d12"}
+{"f":"assignDistrict","args":["Binh Tan"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["x Binh Tan y"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["Binh Tan0"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["Binh Tan1, z"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["Binh Tana"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["Binh Tan\"0"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["Bình Tân"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["x Bình Tân y"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["Bình Tân0"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["Bình Tân1, z"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["Bình Tâna"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["Bình Tân#7"],"got":"binh-tan"}
+{"f":"assignDistrict","args":["Binh Thanh"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["x Binh Thanh y"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["Binh Thanh0"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["Binh Thanh1, z"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["Binh Thanha"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["Binh Thanh,6"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["Bình Thạnh"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["x Bình Thạnh y"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["Bình Thạnh0"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["Bình Thạnh1, z"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["Bình Thạnha"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["Bình Thạnh(2"],"got":"binh-thanh"}
+{"f":"assignDistrict","args":["Go Vap"],"got":"go-vap"}
+{"f":"assignDistrict","args":["x Go Vap y"],"got":"go-vap"}
+{"f":"assignDistrict","args":["Go Vap0"],"got":"go-vap"}
+{"f":"assignDistrict","args":["Go Vap1, z"],"got":"go-vap"}
+{"f":"assignDistrict","args":["Go Vapa"],"got":"go-vap"}
+{"f":"assignDistrict","args":["Go Vap,6"],"got":"go-vap"}
+{"f":"assignDistrict","args":["Gò Vấp"],"got":"go-vap"}
+{"f":"assignDistrict","args":["x Gò Vấp y"],"got":"go-vap"}
+{"f":"assignDistrict","args":["Gò Vấp0"],"got":"go-vap"}
+{"f":"assignDistrict","args":["Gò Vấp1, z"],"got":"go-vap"}
+{"f":"assignDistrict","args":["Gò Vấpa"],"got":"go-vap"}
+{"f":"assignDistrict","args":["Gò Vấp-6"],"got":"go-vap"}
+{"f":"assignDistrict","args":["Phu Nhuan"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["x Phu Nhuan y"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["Phu Nhuan0"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["Phu Nhuan1, z"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["Phu Nhuana"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["Phu Nhuan\t1"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["Phú Nhuận"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["x Phú Nhuận y"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["Phú Nhuận0"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["Phú Nhuận1, z"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["Phú Nhuậna"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["Phú Nhuận(3"],"got":"phu-nhuan"}
+{"f":"assignDistrict","args":["Tan Binh"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["x Tan Binh y"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["Tan Binh0"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["Tan Binh1, z"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["Tan Binha"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["Tan Binh/4"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["Tân Bình"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["x Tân Bình y"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["Tân Bình0"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["Tân Bình1, z"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["Tân Bìnha"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["Tân Bình:3"],"got":"tan-binh"}
+{"f":"assignDistrict","args":["Tan Phu"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["x Tan Phu y"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["Tan Phu0"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["Tan Phu1, z"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["Tan Phua"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["Tan Phu/1"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["Tân Phú"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["x Tân Phú y"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["Tân Phú0"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["Tân Phú1, z"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["Tân Phúa"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["Tân Phú\r0"],"got":"tan-phu"}
+{"f":"assignDistrict","args":["Binh Chanh"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["x Binh Chanh y"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["Binh Chanh0"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["Binh Chanh1, z"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["Binh Chanha"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["Binh Chanh.7"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["Bình Chánh"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["x Bình Chánh y"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["Bình Chánh0"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["Bình Chánh1, z"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["Bình Chánha"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["Bình Chánh\n5"],"got":"binh-chanh"}
+{"f":"assignDistrict","args":["Can Gio"],"got":"can-gio"}
+{"f":"assignDistrict","args":["x Can Gio y"],"got":"can-gio"}
+{"f":"assignDistrict","args":["Can Gio0"],"got":"can-gio"}
+{"f":"assignDistrict","args":["Can Gio1, z"],"got":"can-gio"}
+{"f":"assignDistrict","args":["Can Gioa"],"got":"can-gio"}
+{"f":"assignDistrict","args":["Can Gio|8"],"got":"can-gio"}
+{"f":"assignDistrict","args":["Cần Giờ"],"got":"can-gio"}
+{"f":"assignDistrict","args":["x Cần Giờ y"],"got":"can-gio"}
+{"f":"assignDistrict","args":["Cần Giờ0"],"got":"can-gio"}
+{"f":"assignDistrict","args":["Cần Giờ1, z"],"got":"can-gio"}
+{"f":"assignDistrict","args":["Cần Giờa"],"got":"can-gio"}
+{"f":"assignDistrict","args":["Cần Giờ\n5"],"got":"can-gio"}
+{"f":"assignDistrict","args":["Cu Chi"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["x Cu Chi y"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["Cu Chi0"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["Cu Chi1, z"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["Cu Chia"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["Cu Chi\n2"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["Củ Chi"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["x Củ Chi y"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["Củ Chi0"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["Củ Chi1, z"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["Củ Chia"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["Củ Chi;8"],"got":"cu-chi"}
+{"f":"assignDistrict","args":["Hoc Mon"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["x Hoc Mon y"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["Hoc Mon0"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["Hoc Mon1, z"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["Hoc Mona"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["Hoc Mon:8"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["Hóc Môn"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["x Hóc Môn y"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["Hóc Môn0"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["Hóc Môn1, z"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["Hóc Môna"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["Hóc Môn,1"],"got":"hoc-mon"}
+{"f":"assignDistrict","args":["Nha Be"],"got":"nha-be"}
+{"f":"assignDistrict","args":["x Nha Be y"],"got":"nha-be"}
+{"f":"assignDistrict","args":["Nha Be0"],"got":"nha-be"}
+{"f":"assignDistrict","args":["Nha Be1, z"],"got":"nha-be"}
+{"f":"assignDistrict","args":["Nha Bea"],"got":"nha-be"}
+{"f":"assignDistrict","args":["Nha Be—6"],"got":"nha-be"}
+{"f":"assignDistrict","args":["Nhà Bè"],"got":"nha-be"}
+{"f":"assignDistrict","args":["x Nhà Bè y"],"got":"nha-be"}
+{"f":"assignDistrict","args":["Nhà Bè0"],"got":"nha-be"}
+{"f":"assignDistrict","args":["Nhà Bè1, z"],"got":"nha-be"}
+{"f":"assignDistrict","args":["Nhà Bèa"],"got":"nha-be"}
+{"f":"assignDistrict","args":["Nhà Bè–5"],"got":"nha-be"}
+{"f":"assignDistrict","args":["Thu DucThủ Đức"],"got":"thu-duc"}
+{"f":"assignDistrict","args":["Quận 6 Quận 9"],"got":null}
+{"f":"assignDistrict","args":["District 5Tan Binh"],"got":null}
+{"f":"assignDistrict","args":["Tân Bình Nha Be"],"got":null}
+{"f":"assignDistrict","args":["Nhà Bè-Cần Giờ"],"got":null}
+{"f":"assignDistrict","args":["Bình TânCu Chi"],"got":null}
+{"f":"assignDistrict","args":["District 6-Quận 12"],"got":null}
+{"f":"assignDistrict","args":["District 7Phu Nhuan"],"got":null}
+{"f":"assignDistrict","args":["Binh Thanh-Tân Phú"],"got":null}
+{"f":"assignDistrict","args":["Nhà Bè#Quận 8"],"got":null}
+{"f":"assignDistrict","args":["Quận 2District 10"],"got":null}
+{"f":"assignDistrict","args":["Thủ Đức#Nha Be"],"got":null}
+{"f":"assignDistrict","args":["Quận 9District 2"],"got":null}
+{"f":"assignDistrict","args":["Quận 12 District 4"],"got":null}
+{"f":"assignDistrict","args":["Quận 2 District 9"],"got":null}
+{"f":"assignDistrict","args":["Can Gio-Hoc Mon"],"got":null}
+{"f":"assignDistrict","args":["Tan Binh-Phú Mỹ Hưng"],"got":null}
+{"f":"assignDistrict","args":["Gò Vấp, Quận 10"],"got":null}
+{"f":"assignDistrict","args":["Binh Tan-Quận 4"],"got":null}
+{"f":"assignDistrict","args":["Quận 12-District 1"],"got":null}
+{"f":"assignDistrict","args":["Quận 5Quận 1"],"got":null}
+{"f":"assignDistrict","args":["Phú Nhuận, District 5"],"got":null}
+{"f":"assignDistrict","args":["Phu My Hung#District 9"],"got":null}
+{"f":"assignDistrict","args":["District 5Quận 9"],"got":null}
+{"f":"assignDistrict","args":["Quận 9, District 8"],"got":null}
+{"f":"assignDistrict","args":["District 12#Quận 5"],"got":null}
+{"f":"assignDistrict","args":["Tan PhuDistrict 3"],"got":null}
+{"f":"assignDistrict","args":["Thao Dien-District 6"],"got":null}
+{"f":"assignDistrict","args":["Bình Tân#Phú Mỹ Hưng"],"got":null}
+{"f":"assignDistrict","args":["Quận 11 Binh Chanh"],"got":null}
+{"f":"assignDistrict","args":["Phu My Hung Tân Bình"],"got":null}
+{"f":"assignDistrict","args":["Go Vap District 2"],"got":null}
+{"f":"assignDistrict","args":["Go Vap-Cu Chi"],"got":null}
+{"f":"assignDistrict","args":["Tân Phú-Tan Binh"],"got":null}
+{"f":"assignDistrict","args":["Bình Tân Bình Thạnh"],"got":null}
+{"f":"assignDistrict","args":["District 1 District 7"],"got":null}
+{"f":"assignDistrict","args":["District 2Quận 11"],"got":null}
+{"f":"assignDistrict","args":["District 9Bình Tân"],"got":null}
+{"f":"assignDistrict","args":["District 6District 2"],"got":null}
+{"f":"assignDistrict","args":["Thủ ĐứcNha Be"],"got":null}
+{"f":"assignDistrict","args":["Tan Binh, Quận 6"],"got":null}
+{"f":"assignDistrict","args":["Quận 8, Binh Thanh"],"got":null}
+{"f":"assignDistrict","args":["Tan Binh, Phú Nhuận"],"got":null}
+{"f":"assignDistrict","args":["Quận 9District 3"],"got":null}
+{"f":"assignDistrict","args":["Quận 8-Go Vap"],"got":null}
+{"f":"assignDistrict","args":["Cần Giờ#Nha Be"],"got":null}
+{"f":"assignDistrict","args":["Hóc Môn-Quận 7"],"got":null}
+{"f":"assignDistrict","args":["District 10Binh Tan"],"got":null}
+{"f":"assignDistrict","args":["District 7District 9"],"got":null}
+{"f":"assignDistrict","args":["Thu DucQuận 2"],"got":"d2"}
+{"f":"assignDistrict","args":["Quận 9District 12"],"got":null}
+{"f":"assignDistrict","args":["Quận 2-Thu Duc"],"got":"d2"}
+{"f":"assignDistrict","args":["Phú NhuậnCần Giờ"],"got":null}
+{"f":"assignDistrict","args":["Quận 10 Binh Tan"],"got":null}
+{"f":"assignDistrict","args":["District 8District 8"],"got":"d8"}
+{"f":"assignDistrict","args":["Bình Thạnh Quận 9"],"got":null}
+{"f":"assignDistrict","args":["District 2District 2"],"got":"d2"}
+{"f":"assignDistrict","args":["Cần Giờ-District 7"],"got":null}
+{"f":"assignDistrict","args":["Tân Bình-Bình Thạnh"],"got":null}
+{"f":"assignDistrict","args":["Tan Binh-District 3"],"got":null}
+{"f":"assignDistrict","args":["Thao Dien#Quận 3"],"got":null}
+{"f":"assignDistrict","args":["Quận 1Can Gio"],"got":null}
+{"f":"assignDistrict","args":["Quận 9Quận 6"],"got":null}
+{"f":"assignDistrict","args":["Quận 12Thủ Đức"],"got":null}
+{"f":"assignDistrict","args":["Thảo Điền-Bình Chánh"],"got":null}
+{"f":"assignDistrict","args":["Can Gio#District 9"],"got":null}
+{"f":"assignDistrict","args":["Phú Mỹ Hưng#Quận 4"],"got":null}
+{"f":"assignDistrict","args":["Nhà Bè-Binh Chanh"],"got":null}
+{"f":"assignDistrict","args":["Go Vap#Phú Mỹ Hưng"],"got":null}
+{"f":"assignDistrict","args":["Bình TânDistrict 12"],"got":null}
+{"f":"assignDistrict","args":["District 4#Phu My Hung"],"got":null}
+{"f":"assignDistrict","args":["District 3-Quận 9"],"got":null}
+{"f":"assignDistrict","args":["District 9#Phu Nhuan"],"got":null}
+{"f":"assignDistrict","args":["Quận 4 Bình Tân"],"got":null}
+{"f":"assignDistrict","args":["Tan Binh Thao Dien"],"got":null}
+{"f":"assignDistrict","args":["District 6-Quận 9"],"got":null}
+{"f":"assignDistrict","args":["District 6 District 3"],"got":null}
+{"f":"assignDistrict","args":["Thảo Điền-Quận 3"],"got":null}
+{"f":"assignDistrict","args":["Thảo Điền District 5"],"got":null}
+{"f":"assignDistrict","args":["District 7, Quận 11"],"got":null}
+{"f":"assignDistrict","args":["District 8 Bình Chánh"],"got":null}
+{"f":"assignDistrict","args":["Binh Thanh#Tân Phú"],"got":null}
+{"f":"assignDistrict","args":["District 1-Quận 3"],"got":null}
+{"f":"assignDistrict","args":["Phú Mỹ Hưng#District 11"],"got":null}
+{"f":"assignDistrict","args":["District 8 District 5"],"got":null}
+{"f":"assignDistrict","args":["District 1-Nha Be"],"got":null}
+{"f":"assignDistrict","args":["Tan Binh-Tân Phú"],"got":null}
+{"f":"assignDistrict","args":["Binh Chanh District 6"],"got":null}
+{"f":"assignDistrict","args":["Quận 9#Quận 9"],"got":"d9"}
+{"f":"assignDistrict","args":["Nhà Bè#Quận 6"],"got":null}
+{"f":"assignDistrict","args":["Binh ThanhNha Be"],"got":null}
+{"f":"assignDistrict","args":["Binh Thanh-Quận 4"],"got":null}
+{"f":"assignDistrict","args":["Quận 9 District 8"],"got":null}
+{"f":"assignDistrict","args":["Tan Phu-Quận 9"],"got":null}
+{"f":"assignDistrict","args":["Hoc MonDistrict 10"],"got":null}
+{"f":"assignDistrict","args":["Cu Chi, Thảo Điền"],"got":null}
+{"f":"assignDistrict","args":["Bình Thạnh, Quận 10"],"got":null}
+{"f":"assignDistrict","args":["Thảo Điền, District 3"],"got":null}
+{"f":"assignDistrict","args":["Nhà Bè, Thảo Điền"],"got":null}
+{"f":"assignDistrict","args":["Quận 3Hóc Môn"],"got":null}
+{"f":"assignDistrict","args":["Tân Bình, Quận 9"],"got":null}
+{"f":"assignDistrict","args":["Quận 2-Quận 11"],"got":null}
+{"f":"assignDistrict","args":["Binh Chanh#Bình Tân"],"got":null}
+{"f":"assignDistrict","args":["Thu Duc-Thao Dien"],"got":"d2"}
+{"f":"assignDistrict","args":["Cu Chi District 8"],"got":null}
+{"f":"assignDistrict","args":["Quận 9, Bình Chánh"],"got":null}
+{"f":"assignDistrict","args":["Quận 7#District 3"],"got":null}
+{"f":"assignDistrict","args":["District 7Thao Dien"],"got":null}
+{"f":"assignDistrict","args":["Can Gio#Bình Chánh"],"got":null}
+{"f":"assignDistrict","args":["Quận 6-District 2"],"got":null}
+{"f":"assignDistrict","args":["Bình Thạnh, Quận 9"],"got":null}
+{"f":"assignDistrict","args":["Quận 9 District 6"],"got":null}
+{"f":"assignDistrict","args":["Tân BìnhThu Duc"],"got":null}
+{"f":"assignDistrict","args":["Quận 1, Binh Tan"],"got":null}
+{"f":"assignDistrict","args":["Tan BinhDistrict 11"],"got":null}
+{"f":"assignDistrict","args":["Thao Dien-Binh Tan"],"got":null}
+{"f":"assignDistrict","args":["Quận 2, District 6"],"got":null}
+{"f":"assignDistrict","args":["Cu Chi#Hóc Môn"],"got":null}
+{"f":"assignDistrict","args":["Hóc Môn Quận 7"],"got":null}
+{"f":"assignDistrict","args":["Quận 9 Phu My Hung"],"got":null}
+{"f":"assignDistrict","args":["District 8 Cu Chi"],"got":null}
+{"f":"assignDistrict","args":["Thảo Điền Quận 2"],"got":"d2"}
+{"f":"assignDistrict","args":["Phú Nhuận, Quận 7"],"got":null}
+{"f":"assignDistrict","args":["Nhà Bè#Cần Giờ"],"got":null}
+{"f":"assignDistrict","args":["Binh Thanh, Go Vap"],"got":null}
+{"f":"assignDistrict","args":["Quận 5District 4"],"got":null}
+{"f":"assignDistrict","args":["Hoc Mon, Thao Dien"],"got":null}
+{"f":"assignDistrict","args":["Binh Chanh District 9"],"got":null}
+{"f":"assignDistrict","args":["Nha Be, Quận 9"],"got":null}
+{"f":"assignDistrict","args":["District 2 Quận 5"],"got":null}
+{"f":"assignDistrict","args":["District 7, Bình Chánh"],"got":null}
+{"f":"assignDistrict","args":["Phu My Hung, District 10"],"got":null}
+{"f":"assignDistrict","args":["Nhà BèBình Tân"],"got":null}
+{"f":"assignDistrict","args":["Quận 9Go Vap"],"got":null}
+{"f":"assignDistrict","args":["Bình Tân Quận 8"],"got":null}
+{"f":"assignDistrict","args":["Quận 10-Thảo Điền"],"got":null}
+{"f":"assignDistrict","args":["Củ ChiGò Vấp"],"got":null}
+{"f":"assignDistrict","args":["Bình Chánh#Quận 2"],"got":null}
+{"f":"assignDistrict","args":["Cần Giờ-District 6"],"got":null}
+{"f":"assignDistrict","args":["Quận 6#District 4"],"got":null}
+{"f":"assignDistrict","args":["District 9Thảo Điền"],"got":null}
+{"f":"assignDistrict","args":["District 5-Bình Chánh"],"got":null}
+{"f":"assignDistrict","args":["Bình Tân#Thảo Điền"],"got":null}
+{"f":"assignDistrict","args":["Binh Chanh Bình Thạnh"],"got":null}
+{"f":"assignDistrict","args":["District 9, Quận 9"],"got":"d9"}
+{"f":"assignDistrict","args":["Cu Chi Thao Dien"],"got":null}
+{"f":"assignDistrict","args":["District 5, Quận 9"],"got":null}
+{"f":"assignDistrict","args":["Tan Binh District 12"],"got":null}
+{"f":"assignDistrict","args":["District 3District 12"],"got":null}
+{"f":"assignDistrict","args":["Quận 9-District 9"],"got":"d9"}
+{"f":"assignDistrict","args":["Quận 1Quận 2"],"got":null}
+{"f":"assignDistrict","args":["Tan BinhQuận 8"],"got":null}
+{"f":"assignDistrict","args":["Binh Tan Can Gio"],"got":null}
+{"f":"assignDistrict","args":["Củ Chi#Quận 9"],"got":null}
+{"f":"assignDistrict","args":["District 9District 2"],"got":null}
+{"f":"assignDistrict","args":["Quận 11-Binh Thanh"],"got":null}
+{"f":"assignDistrict","args":["Bình Thạnh, Quận 9"],"got":null}
+{"f":"assignDistrict","args":["District 8-Quận 2"],"got":null}
+{"f":"assignDistrict","args":["Bình Thạnh#Thủ Đức"],"got":null}
+{"f":"assignDistrict","args":["District 1, Tân Phú"],"got":null}
+{"f":"assignDistrict","args":["Hoc MonPhú Nhuận"],"got":null}
+{"f":"assignDistrict","args":["District 4#Tan Phu"],"got":null}
+{"f":"assignDistrict","args":["Thu Duc, Gò Vấp"],"got":null}
+{"f":"assignDistrict","args":["Quận 9 Bình Chánh"],"got":null}
+{"f":"assignDistrict","args":["District 1#Bình Chánh"],"got":null}
+{"f":"assignDistrict","args":["Tan Phu#Quận 6"],"got":null}
+{"f":"assignDistrict","args":["Thao Dien, District 12"],"got":null}
+{"f":"assignDistrict","args":["Quận 2, Can Gio"],"got":null}
+{"f":"assignDistrict","args":["Quận 2#Binh Thanh"],"got":null}
+{"f":"assignDistrict","args":["Quận 8, District 9"],"got":null}
+{"f":"assignDistrict","args":["District 10-Binh Chanh"],"got":null}
+{"f":"assignDistrict","args":["Go VapQuận 8"],"got":null}
+{"f":"assignDistrict","args":["District 2-Quận 11"],"got":null}
+{"f":"assignDistrict","args":["District 11 Quận 1"],"got":null}
+{"f":"assignDistrict","args":["Quận 6Quận 5"],"got":null}
+{"f":"assignDistrict","args":["Thao DienQuận 5"],"got":null}
+{"f":"assignDistrict","args":["District 7#District 5"],"got":null}
+{"f":"assignDistrict","args":["Tân Bình, Go Vap"],"got":null}
+{"f":"assignDistrict","args":["Quận 12#Hóc Môn"],"got":null}
+{"f":"assignDistrict","args":["Thao Dien-Quận 6"],"got":null}
+{"f":"assignDistrict","args":["Thảo Điền Quận 11"],"got":null}
+{"f":"assignDistrict","args":["Binh Chanh-District 5"],"got":null}
+{"f":"assignDistrict","args":["Quận 6 Cần Giờ"],"got":null}
+{"f":"assignDistrict","args":["Binh Thanh Quận 9"],"got":null}
+{"f":"assignDistrict","args":["Thảo Điền Can Gio"],"got":null}
+{"f":"assignDistrict","args":["District 6, Hoc Mon"],"got":null}
+{"f":"assignDistrict","args":["Củ Chi#Thao Dien"],"got":null}
+{"f":"assignDistrict","args":["Thủ Đức Củ Chi"],"got":null}
+{"f":"assignDistrict","args":["Quận 2-District 1"],"got":null}
+{"f":"assignDistrict","args":["District 9#District 3"],"got":null}
+{"f":"assignDistrict","args":["District 3District 10"],"got":null}
+{"f":"assignDistrict","args":["Binh Thanh-Quận 1"],"got":null}
+{"f":"assignDistrict","args":["Quận 8#Phu Nhuan"],"got":null}
+{"f":"assignDistrict","args":["District 2 District 2"],"got":"d2"}
+{"f":"assignDistrict","args":["District 9#Phu My Hung"],"got":null}
+{"f":"assignDistrict","args":["District 9 District 5"],"got":null}
+{"f":"assignDistrict","args":["Binh Thanh#Củ Chi"],"got":null}
+{"f":"assignDistrict","args":["Bình Tân District 6"],"got":null}
+{"f":"assignDistrict","args":["Cu Chi-Nha Be"],"got":null}
+{"f":"assignDistrict","args":["Quận 11 Cần Giờ"],"got":null}

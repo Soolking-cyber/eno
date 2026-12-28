@@ -1,0 +1,35 @@
+{"text":"iban 1234 56789 0123","phone":false,"out":null}
+{"text":"ıban 1234 56789 0123","phone":false,"out":null}
+{"text":"nói qua signal","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"nói qua ſignal","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"nóı qua signal","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"nói qua sıgnal","phone":false,"out":null}
+{"text":"viber","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"vıber","phone":false,"out":null}
+{"text":"bank transfer 123456789","phone":false,"out":"It looks like a bank account number. Payment is arranged between the people themselves, never by an agent."}
+{"text":"bank tranſfer 123456789","phone":false,"out":"It looks like a bank account number. Payment is arranged between the people themselves, never by an agent."}
+{"text":"banK transfer 123456789","phone":false,"out":"It looks like a bank account number. Payment is arranged between the people themselves, never by an agent."}
+{"text":"x.site","phone":false,"out":"It contains a link to another site."}
+{"text":"x.ſite","phone":false,"out":"It contains a link to another site."}
+{"text":"x.sıte","phone":false,"out":null}
+{"text":"a@b.ci","phone":false,"out":"It contains an email address."}
+{"text":"a@b.cı","phone":false,"out":null}
+{"text":"https://evil.example","phone":false,"out":"It contains a link to another site."}
+{"text":"httpſ://evil.example","phone":false,"out":"It contains a link to another site."}
+{"text":"https://evıl.example","phone":false,"out":"It contains a link to another site."}
+{"text":"www.evil.link","phone":false,"out":"It contains a link to another site."}
+{"text":"www.evıl.link","phone":false,"out":"It contains a link to another site."}
+{"text":"www.evil.lınk","phone":false,"out":"It contains a link to another site."}
+{"text":"www.evil.linK","phone":false,"out":"It contains a link to another site."}
+{"text":"x.online/abc","phone":false,"out":"It contains a link to another site."}
+{"text":"x.onlıne/abc","phone":false,"out":null}
+{"text":"kakao","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"Kakao","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"kaKao","phone":false,"out":"It moves the chat to another app or handle."}
+{"text":"https://eno.vn/listings/i","phone":false,"out":null}
+{"text":"httpſ://eno.vn/listings/i","phone":false,"out":null}
+{"text":"https://eno.vn/liſtings/i","phone":false,"out":null}
+{"text":"https://eno.vn/listingſ/i","phone":false,"out":null}
+{"text":"https://eno.vn/lıstings/i","phone":false,"out":null}
+{"text":"https://eno.vn/listıngs/i","phone":false,"out":null}
+{"text":"https://eno.vn/listings/ı","phone":false,"out":null}

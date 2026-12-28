@@ -1,0 +1,310 @@
+{"error":{"from":"aborted","name":"APIUserAbortError","status":null,"message":""},"status":null,"retryable":true}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"request timed out"},"status":null,"retryable":true}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"Request TIMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"socket hang up: ETIMEDOUT"},"status":null,"retryable":true}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"read ECONNRESET"},"status":null,"retryable":true}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"the operation was aborted"},"status":null,"retryable":true}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"time out"},"status":null,"retryable":false}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"invalid argument"},"status":null,"retryable":false}
+{"error":{"from":"no backup","name":"Error","status":null,"message":""},"status":null,"retryable":false}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"TİMEOUT"},"status":null,"retryable":false}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"abort"},"status":null,"retryable":false}
+{"error":{"from":"no backup","name":"Error","status":null,"message":"Unable to connect. Is the computer able to access the url?"},"status":null,"retryable":false}
+{"error":{"from":"claude","name":"APIConnectionTimeoutError","status":null,"message":"Request timed out."},"status":null,"retryable":true}
+{"error":{"from":"claude","name":"APIConnectionError","status":null,"message":"Connection error."},"status":null,"retryable":false}
+{"error":{"from":"claude","name":"BadRequestError","status":400,"message":"400 request aborted by timeout (type: x)"},"status":400,"retryable":false}
+{"error":{"from":"claude","name":"AuthenticationError","status":401,"message":"401 request aborted by timeout (type: x)"},"status":401,"retryable":false}
+{"error":{"from":"claude","name":"PermissionDeniedError","status":403,"message":"403 request aborted by timeout (type: x)"},"status":403,"retryable":false}
+{"error":{"from":"claude","name":"NotFoundError","status":404,"message":"404 request aborted by timeout (type: x)"},"status":404,"retryable":false}
+{"error":{"from":"claude","name":"ConflictError","status":409,"message":"409 request aborted by timeout (type: x)"},"status":409,"retryable":false}
+{"error":{"from":"claude","name":"UnprocessableEntityError","status":422,"message":"422 request aborted by timeout (type: x)"},"status":422,"retryable":false}
+{"error":{"from":"claude","name":"RateLimitError","status":429,"message":"429 request aborted by timeout (type: x)"},"status":429,"retryable":true}
+{"error":{"from":"claude","name":"InternalServerError","status":500,"message":"500 request aborted by timeout (type: x)"},"status":500,"retryable":true}
+{"error":{"from":"claude","name":"OverloadedError","status":529,"message":"529 request aborted by timeout (type: x)"},"status":529,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"the timeout aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":400,"message":"the timeout aborted"},"status":400,"retryable":false}
+{"error":{"from":"gemini","name":"AbortError","status":401,"message":"the timeout aborted"},"status":401,"retryable":false}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":403,"message":"the timeout aborted"},"status":403,"retryable":false}
+{"error":{"from":"gemini","name":"TypeError","status":404,"message":"the timeout aborted"},"status":404,"retryable":false}
+{"error":{"from":"gemini","name":"TypeError","status":408,"message":"the timeout aborted"},"status":408,"retryable":true}
+{"error":{"from":"gemini","name":"aborterror","status":409,"message":"the timeout aborted"},"status":409,"retryable":false}
+{"error":{"from":"gemini","name":"SyntaxError","status":413,"message":"the timeout aborted"},"status":413,"retryable":false}
+{"error":{"from":"gemini","name":"TypeError","status":422,"message":"the timeout aborted"},"status":422,"retryable":false}
+{"error":{"from":"gemini","name":"Error","status":429,"message":"the timeout aborted"},"status":429,"retryable":true}
+{"error":{"from":"gemini","name":"TypeError","status":499,"message":"the timeout aborted"},"status":499,"retryable":false}
+{"error":{"from":"gemini","name":"AbortError","status":500,"message":"the timeout aborted"},"status":500,"retryable":true}
+{"error":{"from":"gemini","name":"aborterror","status":501,"message":"the timeout aborted"},"status":501,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":502,"message":"the timeout aborted"},"status":502,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":503,"message":"the timeout aborted"},"status":503,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":504,"message":"the timeout aborted"},"status":504,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":529,"message":"the timeout aborted"},"status":529,"retryable":false}
+{"error":{"from":"gemini","name":"AbortError","status":599,"message":"the timeout aborted"},"status":599,"retryable":false}
+{"error":{"from":"gemini","name":"Error","status":600,"message":"the timeout aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":99,"message":"the timeout aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":100,"message":"the timeout aborted"},"status":100,"retryable":false}
+{"error":{"from":"gemini","name":"TimeoutError","status":0,"message":"the timeout aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":20,"message":"the timeout aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":23,"message":"the timeout aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":400,"message":"boom"},"status":400,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":401,"message":"boom"},"status":401,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":403,"message":"boom"},"status":403,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":404,"message":"boom"},"status":404,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":408,"message":"boom"},"status":408,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":409,"message":"boom"},"status":409,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":413,"message":"boom"},"status":413,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":422,"message":"boom"},"status":422,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":429,"message":"boom"},"status":429,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":499,"message":"boom"},"status":499,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":500,"message":"boom"},"status":500,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":501,"message":"boom"},"status":501,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":502,"message":"boom"},"status":502,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":503,"message":"boom"},"status":503,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":504,"message":"boom"},"status":504,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":529,"message":"boom"},"status":529,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":599,"message":"boom"},"status":599,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":600,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":99,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":100,"message":"boom"},"status":100,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":0,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":20,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":23,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"request timed out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"Request TIMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"socket hang up: ETIMEDOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"read ECONNRESET"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"the operation was aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"time out"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"invalid argument"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"Error","status":null,"message":""},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"TİMEOUT"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"abort"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"Error","status":null,"message":"Unable to connect. Is the computer able to access the url?"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"request timed out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"Request TIMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"socket hang up: ETIMEDOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"read ECONNRESET"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"the operation was aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"time out"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"invalid argument"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":""},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"TİMEOUT"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"abort"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"ApiError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"boom"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"request timed out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"Request TIMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"socket hang up: ETIMEDOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"read ECONNRESET"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"the operation was aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"time out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"invalid argument"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":""},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"TİMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"abort"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"AbortError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"boom"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"request timed out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"Request TIMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"socket hang up: ETIMEDOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"read ECONNRESET"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"the operation was aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"time out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"invalid argument"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":""},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"TİMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"abort"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TimeoutError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"boom"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"request timed out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"Request TIMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"socket hang up: ETIMEDOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"read ECONNRESET"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"the operation was aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"time out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"invalid argument"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":""},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"TİMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"abort"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"boom"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"request timed out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"Request TIMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"socket hang up: ETIMEDOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"read ECONNRESET"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"the operation was aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"time out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"invalid argument"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":""},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"TİMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"abort"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"boom"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"request timed out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"Request TIMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"socket hang up: ETIMEDOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"read ECONNRESET"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"the operation was aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"time out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"invalid argument"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":""},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"TİMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"abort"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"SyntaxError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"request timed out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"Request TIMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"socket hang up: ETIMEDOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"read ECONNRESET"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"the operation was aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"time out"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"invalid argument"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":""},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"TİMEOUT"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"abort"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"TypeError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"boom"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"request timed out"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"Request TIMEOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"socket hang up: ETIMEDOUT"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"read ECONNRESET"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"the operation was aborted"},"status":null,"retryable":true}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"time out"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"invalid argument"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":""},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"TİMEOUT"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"abort"},"status":null,"retryable":false}
+{"error":{"from":"gemini","name":"aborterror","status":null,"message":"Unable to connect. Is the computer able to access the url?"},"status":null,"retryable":false}
+{"delays":[1,2],"script":[{"from":"gemini","name":"ApiError","status":503,"message":"boom"},{"from":"gemini","name":"TimeoutError","status":null,"message":"invalid argument"}],"calls":[["m0",0],["m1",1]],"paused":[1,2],"ended":1,"ok":false}
+{"delays":[1,1],"script":[null,{"from":"gemini","name":"AbortError","status":null,"message":"TİMEOUT"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[0,0,0],"script":[{"from":"gemini","name":"AbortError","status":null,"message":"socket hang up: ETIMEDOUT"},{"from":"gemini","name":"TimeoutError","status":0,"message":"the timeout aborted"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"invalid argument"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[],"ended":2,"ok":false}
+{"delays":[0,2],"script":[{"from":"gemini","name":"ApiError","status":504,"message":"boom"},{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"read ECONNRESET"}],"calls":[["m0",0],["m1",1]],"paused":[2],"ended":1,"ok":false}
+{"delays":[2,2],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"Request TIMEOUT"},{"from":"gemini","name":"SyntaxError","status":null,"message":"Request TIMEOUT"}],"calls":[["m0",0],["m1",1]],"paused":[2,2],"ended":1,"ok":false}
+{"delays":[1,0,2,0],"script":[{"from":"gemini","name":"TypeError","status":null,"message":"socket hang up: ETIMEDOUT"},{"from":"gemini","name":"ApiError","status":502,"message":"boom"},{"from":"gemini","name":"ApiError","status":504,"message":"boom"},null],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[1,2],"ended":3,"ok":true}
+{"delays":[0,2,2,1],"script":[{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"boom"},{"from":"gemini","name":"TimeoutError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},{"from":"gemini","name":"aborterror","status":null,"message":"read ECONNRESET"},{"from":"gemini","name":"SyntaxError","status":null,"message":"boom"}],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[2,2,1],"ended":3,"ok":false}
+{"delays":[1,0],"script":[{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"invalid argument"},{"from":"gemini","name":"ApiError","status":null,"message":"boom"}],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":false}
+{"delays":[0],"script":[{"from":"gemini","name":"ApiError","status":null,"message":"the timeout aborted"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[0,0,1,2],"script":[{"from":"gemini","name":"AbortError","status":null,"message":"abort"},{"from":"no backup","name":"Error","status":null,"message":"the operation was aborted"},null,{"from":"gemini","name":"Error","status":null,"message":"time out"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[1],"ended":2,"ok":true}
+{"delays":[2],"script":[null],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":true}
+{"delays":[0,1,0,2],"script":[{"from":"gemini","name":"aborterror","status":null,"message":"the operation was aborted"},{"from":"gemini","name":"SyntaxError","status":null,"message":"invalid argument"},{"from":"gemini","name":"TypeError","status":null,"message":"request timed out"},{"from":"gemini","name":"TimeoutError","status":0,"message":"the timeout aborted"}],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[1,2],"ended":3,"ok":false}
+{"delays":[2,0,1,1],"script":[null,{"from":"gemini","name":"SyntaxError","status":null,"message":"socket hang up: ETIMEDOUT"},{"from":"gemini","name":"AbortError","status":null,"message":"time out"},null],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":true}
+{"delays":[1,0,0,0],"script":[null,{"from":"gemini","name":"AbortError","status":null,"message":"read ECONNRESET"},{"from":"gemini","name":"Error","status":null,"message":"Request TIMEOUT"},{"from":"gemini","name":"ApiError","status":23,"message":"the timeout aborted"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[0,0],"script":[{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},{"from":"gemini","name":"AbortError","status":null,"message":"abort"}],"calls":[["m0",0],["m1",1]],"paused":[],"ended":1,"ok":false}
+{"delays":[1],"script":[null],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[1,0,2,2],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"boom"},null,{"from":"gemini","name":"SyntaxError","status":null,"message":"socket hang up: ETIMEDOUT"},null],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":true}
+{"delays":[2],"script":[{"from":"gemini","name":"TypeError","status":null,"message":"the operation was aborted"}],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":false}
+{"delays":[0,2],"script":[null,null],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[0,0],"script":[{"from":"gemini","name":"Error","status":null,"message":"read ECONNRESET"},{"from":"gemini","name":"TimeoutError","status":null,"message":"boom"}],"calls":[["m0",0],["m1",1]],"paused":[],"ended":1,"ok":false}
+{"delays":[0,0,2],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},{"from":"gemini","name":"AbortError","status":null,"message":"boom"},{"from":"gemini","name":"SyntaxError","status":null,"message":"abort"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[2],"ended":2,"ok":false}
+{"delays":[0],"script":[{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":""}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[0,0,0],"script":[null,{"from":"gemini","name":"SyntaxError","status":null,"message":"invalid argument"},null],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[0],"script":[{"from":"gemini","name":"TypeError","status":null,"message":"read ECONNRESET"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[0,2,2],"script":[{"from":"gemini","name":"ApiError","status":400,"message":"boom"},{"from":"gemini","name":"ApiError","status":null,"message":"TİMEOUT"},{"from":"gemini","name":"SyntaxError","status":null,"message":"Unable to connect. Is the computer able to access the url?"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[1],"script":[{"from":"gemini","name":"AbortError","status":null,"message":"time out"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[2,1,0,0],"script":[{"from":"gemini","name":"TypeError","status":null,"message":"request timed out"},{"from":"no backup","name":"Error","status":null,"message":"socket hang up: ETIMEDOUT"},{"from":"gemini","name":"Error","status":null,"message":"request timed out"},{"from":"claude","name":"InternalServerError","status":500,"message":"500 request aborted by timeout (type: x)"}],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[2,1],"ended":3,"ok":false}
+{"delays":[2,0,2],"script":[{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"the operation was aborted"},{"from":"claude","name":"APIConnectionTimeoutError","status":null,"message":"Request timed out."},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"request timed out"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[2,2],"ended":2,"ok":false}
+{"delays":[2,0,0,2],"script":[{"from":"gemini","name":"Error","status":600,"message":"the timeout aborted"},{"from":"gemini","name":"ApiError","status":504,"message":"boom"},null,null],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[2],"ended":2,"ok":true}
+{"delays":[0],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"invalid argument"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[0,1,0,1],"script":[null,{"from":"no backup","name":"Error","status":null,"message":"the operation was aborted"},{"from":"gemini","name":"SyntaxError","status":null,"message":"invalid argument"},{"from":"gemini","name":"SyntaxError","status":null,"message":""}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[1,0,1,2],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"request timed out"},null,{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"socket hang up: ETIMEDOUT"},null],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":true}
+{"delays":[2],"script":[null],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":true}
+{"delays":[0,2,0],"script":[null,{"from":"gemini","name":"AbortError","status":null,"message":"invalid argument"},{"from":"no backup","name":"Error","status":null,"message":"the operation was aborted"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[0,1,0],"script":[{"from":"gemini","name":"Error","status":null,"message":"TİMEOUT"},null,{"from":"gemini","name":"TimeoutError","status":null,"message":"the operation was aborted"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[0,1,2],"script":[null,{"from":"gemini","name":"AbortError","status":503,"message":"the timeout aborted"},{"from":"gemini","name":"SyntaxError","status":null,"message":"invalid argument"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[1,1,0,0],"script":[{"from":"gemini","name":"TypeError","status":404,"message":"the timeout aborted"},{"from":"no backup","name":"Error","status":null,"message":"the operation was aborted"},{"from":"gemini","name":"ConnectTimeoutError","status":403,"message":"the timeout aborted"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"the operation was aborted"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[1],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"TİMEOUT"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[2,0,1],"script":[{"from":"no backup","name":"Error","status":null,"message":"request timed out"},{"from":"gemini","name":"AbortError","status":null,"message":"Request TIMEOUT"},{"from":"gemini","name":"TimeoutError","status":null,"message":"read ECONNRESET"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[2,1],"ended":2,"ok":false}
+{"delays":[1,0,0,0],"script":[{"from":"claude","name":"NotFoundError","status":404,"message":"404 request aborted by timeout (type: x)"},null,{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"socket hang up: ETIMEDOUT"},null],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[0,2,0],"script":[{"from":"claude","name":"RateLimitError","status":429,"message":"429 request aborted by timeout (type: x)"},null,{"from":"gemini","name":"AbortError","status":null,"message":"Request TIMEOUT"}],"calls":[["m0",0],["m1",1]],"paused":[2],"ended":1,"ok":true}
+{"delays":[1,0,2],"script":[null,{"from":"gemini","name":"Error","status":null,"message":"read ECONNRESET"},{"from":"gemini","name":"AbortError","status":null,"message":"Unable to connect. Is the computer able to access the url?"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[1],"script":[null],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[2],"script":[null],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":true}
+{"delays":[1,0,1,2],"script":[{"from":"gemini","name":"AbortError","status":503,"message":"the timeout aborted"},{"from":"gemini","name":"TimeoutError","status":null,"message":"request timed out"},{"from":"gemini","name":"ApiError","status":500,"message":"boom"},{"from":"gemini","name":"Error","status":429,"message":"the timeout aborted"}],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[1,1,2],"ended":3,"ok":false}
+{"delays":[0,0,2],"script":[{"from":"gemini","name":"Error","status":null,"message":"read ECONNRESET"},{"from":"gemini","name":"ApiError","status":408,"message":"boom"},{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"request timed out"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[2],"ended":2,"ok":false}
+{"delays":[1],"script":[{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"the operation was aborted"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[1,0,2],"script":[{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"the operation was aborted"},{"from":"gemini","name":"SyntaxError","status":null,"message":"the operation was aborted"},{"from":"no backup","name":"Error","status":null,"message":"request timed out"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[1,2],"ended":2,"ok":false}
+{"delays":[1,2],"script":[{"from":"no backup","name":"Error","status":null,"message":"request timed out"},null],"calls":[["m0",0],["m1",1]],"paused":[1,2],"ended":1,"ok":true}
+{"delays":[0,0,2,0],"script":[null,{"from":"claude","name":"PermissionDeniedError","status":403,"message":"403 request aborted by timeout (type: x)"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"boom"},{"from":"gemini","name":"ApiError","status":null,"message":"time out"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[2],"script":[{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"read ECONNRESET"}],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":false}
+{"delays":[1],"script":[{"from":"gemini","name":"ConnectTimeoutError","status":403,"message":"the timeout aborted"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[0,1],"script":[{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"socket hang up: ETIMEDOUT"},{"from":"gemini","name":"ApiError","status":500,"message":"boom"}],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":false}
+{"delays":[2,0,0,1],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"Request TIMEOUT"},null,{"from":"gemini","name":"SyntaxError","status":null,"message":"the operation was aborted"},null],"calls":[["m0",0],["m1",1]],"paused":[2],"ended":1,"ok":true}
+{"delays":[0,2,0,2],"script":[{"from":"claude","name":"RateLimitError","status":429,"message":"429 request aborted by timeout (type: x)"},null,{"from":"gemini","name":"TimeoutError","status":99,"message":"the timeout aborted"},{"from":"gemini","name":"TypeError","status":null,"message":"request timed out"}],"calls":[["m0",0],["m1",1]],"paused":[2],"ended":1,"ok":true}
+{"delays":[0,0,0],"script":[null,{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":""},{"from":"gemini","name":"SyntaxError","status":null,"message":"the operation was aborted"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[2,0],"script":[null,{"from":"gemini","name":"SyntaxError","status":null,"message":"request timed out"}],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":true}
+{"delays":[0,0,1,2],"script":[{"from":"gemini","name":"AbortError","status":500,"message":"the timeout aborted"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"Request TIMEOUT"},{"from":"gemini","name":"TimeoutError","status":null,"message":"socket hang up: ETIMEDOUT"},null],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[1,2],"ended":3,"ok":true}
+{"delays":[0,0,0],"script":[{"from":"gemini","name":"AbortError","status":503,"message":"the timeout aborted"},null,{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"the operation was aborted"}],"calls":[["m0",0],["m1",1]],"paused":[],"ended":1,"ok":true}
+{"delays":[0],"script":[{"from":"gemini","name":"Error","status":null,"message":"Unable to connect. Is the computer able to access the url?"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[0,0,0],"script":[{"from":"claude","name":"RateLimitError","status":429,"message":"429 request aborted by timeout (type: x)"},{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"boom"},{"from":"gemini","name":"SyntaxError","status":null,"message":"request timed out"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[],"ended":2,"ok":false}
+{"delays":[1],"script":[{"from":"gemini","name":"aborterror","status":null,"message":"request timed out"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[0],"script":[{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":""}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[2,0],"script":[{"from":"gemini","name":"aborterror","status":null,"message":"read ECONNRESET"},{"from":"gemini","name":"TimeoutError","status":null,"message":""}],"calls":[["m0",0],["m1",1]],"paused":[2],"ended":1,"ok":false}
+{"delays":[0,1,2,0],"script":[{"from":"gemini","name":"aborterror","status":null,"message":"Request TIMEOUT"},{"from":"gemini","name":"TypeError","status":null,"message":"Request TIMEOUT"},{"from":"gemini","name":"aborterror","status":null,"message":"socket hang up: ETIMEDOUT"},null],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[1,2],"ended":3,"ok":true}
+{"delays":[1],"script":[null],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[1,1],"script":[null,null],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[1,0],"script":[{"from":"gemini","name":"TypeError","status":null,"message":"request timed out"},null],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":true}
+{"delays":[0,0,0,2],"script":[{"from":"no backup","name":"Error","status":null,"message":"the operation was aborted"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"request timed out"},{"from":"gemini","name":"aborterror","status":null,"message":"request timed out"},null],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[2],"ended":3,"ok":true}
+{"delays":[2,1],"script":[{"from":"gemini","name":"AbortError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},{"from":"gemini","name":"ConnectTimeoutError","status":403,"message":"the timeout aborted"}],"calls":[["m0",0],["m1",1]],"paused":[2,1],"ended":1,"ok":false}
+{"delays":[0,2,0,0],"script":[{"from":"gemini","name":"AbortError","status":null,"message":""},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"read ECONNRESET"},null,null],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[2],"ended":2,"ok":true}
+{"delays":[1,0,0,0],"script":[{"from":"gemini","name":"AbortError","status":null,"message":"read ECONNRESET"},null,{"from":"gemini","name":"SyntaxError","status":null,"message":"boom"},{"from":"no backup","name":"Error","status":null,"message":"socket hang up: ETIMEDOUT"}],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":true}
+{"delays":[0,1],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"read ECONNRESET"},{"from":"gemini","name":"AbortError","status":null,"message":"Request TIMEOUT"}],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":false}
+{"delays":[0,0,2,0],"script":[null,{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"abort"},{"from":"gemini","name":"SyntaxError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},{"from":"gemini","name":"TimeoutError","status":null,"message":"TİMEOUT"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[0,0,0],"script":[{"from":"claude","name":"RateLimitError","status":429,"message":"429 request aborted by timeout (type: x)"},{"from":"gemini","name":"SyntaxError","status":null,"message":"Request TIMEOUT"},{"from":"gemini","name":"AbortError","status":null,"message":"Request TIMEOUT"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[],"ended":2,"ok":false}
+{"delays":[1,0,2,1],"script":[null,{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"Request TIMEOUT"},{"from":"gemini","name":"TimeoutError","status":null,"message":"invalid argument"},{"from":"gemini","name":"AbortError","status":null,"message":"TİMEOUT"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[1,0,1,2],"script":[{"from":"gemini","name":"ApiError","status":429,"message":"boom"},{"from":"gemini","name":"Error","status":600,"message":"the timeout aborted"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"read ECONNRESET"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":""}],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[1,1,2],"ended":3,"ok":false}
+{"delays":[0,0],"script":[{"from":"gemini","name":"ApiError","status":null,"message":"the operation was aborted"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"socket hang up: ETIMEDOUT"}],"calls":[["m0",0],["m1",1]],"paused":[],"ended":1,"ok":false}
+{"delays":[0,1,0],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"request timed out"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"time out"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[1],"ended":2,"ok":false}
+{"delays":[2],"script":[{"from":"gemini","name":"Error","status":null,"message":"Request TIMEOUT"}],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":false}
+{"delays":[2,0],"script":[{"from":"gemini","name":"ApiError","status":503,"message":"boom"},null],"calls":[["m0",0],["m1",1]],"paused":[2],"ended":1,"ok":true}
+{"delays":[2,0,1],"script":[null,null,{"from":"gemini","name":"TimeoutError","status":null,"message":"request timed out"}],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":true}
+{"delays":[2,1,1],"script":[{"from":"no backup","name":"Error","status":null,"message":"Unable to connect. Is the computer able to access the url?"},{"from":"gemini","name":"aborterror","status":null,"message":"request timed out"},{"from":"gemini","name":"TypeError","status":null,"message":"request timed out"}],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":false}
+{"delays":[1],"script":[{"from":"claude","name":"OverloadedError","status":529,"message":"529 request aborted by timeout (type: x)"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[1,0,0],"script":[{"from":"gemini","name":"TimeoutError","status":0,"message":"the timeout aborted"},null,{"from":"gemini","name":"TimeoutError","status":null,"message":"TİMEOUT"}],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":true}
+{"delays":[1,0,2],"script":[null,null,null],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[0,0],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"time out"},{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"boom"}],"calls":[["m0",0],["m1",1]],"paused":[],"ended":1,"ok":false}
+{"delays":[2,0],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"the operation was aborted"},null],"calls":[["m0",0],["m1",1]],"paused":[2],"ended":1,"ok":true}
+{"delays":[1,0],"script":[{"from":"no backup","name":"Error","status":null,"message":"socket hang up: ETIMEDOUT"},{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"Request TIMEOUT"}],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":false}
+{"delays":[1,0,0,0],"script":[{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"the operation was aborted"},{"from":"gemini","name":"TimeoutError","status":null,"message":""},{"from":"gemini","name":"ApiError","status":null,"message":"request timed out"},{"from":"gemini","name":"ApiError","status":422,"message":"boom"}],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[1],"ended":3,"ok":false}
+{"delays":[0,0,0],"script":[{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"socket hang up: ETIMEDOUT"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":""},{"from":"gemini","name":"SyntaxError","status":null,"message":"read ECONNRESET"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[],"ended":2,"ok":false}
+{"delays":[1],"script":[null],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[0,0,1,1],"script":[{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"read ECONNRESET"},null,{"from":"gemini","name":"ApiError","status":null,"message":"the operation was aborted"},{"from":"gemini","name":"TimeoutError","status":null,"message":"request timed out"}],"calls":[["m0",0],["m1",1]],"paused":[],"ended":1,"ok":true}
+{"delays":[0,2,1],"script":[null,{"from":"gemini","name":"SyntaxError","status":null,"message":"boom"},{"from":"gemini","name":"ApiError","status":529,"message":"boom"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[1],"script":[{"from":"gemini","name":"AbortError","status":null,"message":"boom"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[1,0],"script":[null,{"from":"claude","name":"RateLimitError","status":429,"message":"429 request aborted by timeout (type: x)"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[2],"script":[{"from":"gemini","name":"TypeError","status":null,"message":"socket hang up: ETIMEDOUT"}],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":false}
+{"delays":[1,0,2,0],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"TİMEOUT"},{"from":"gemini","name":"SyntaxError","status":null,"message":"invalid argument"},{"from":"gemini","name":"TypeError","status":null,"message":"socket hang up: ETIMEDOUT"},null],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[1,2],"ended":3,"ok":true}
+{"delays":[2,0],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"socket hang up: ETIMEDOUT"},{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"read ECONNRESET"}],"calls":[["m0",0],["m1",1]],"paused":[2],"ended":1,"ok":false}
+{"delays":[0,0],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"boom"},{"from":"gemini","name":"TypeError","status":null,"message":"the operation was aborted"}],"calls":[["m0",0],["m1",1]],"paused":[],"ended":1,"ok":false}
+{"delays":[1,0,2,0],"script":[null,{"from":"gemini","name":"ApiError","status":500,"message":"boom"},{"from":"gemini","name":"aborterror","status":409,"message":"the timeout aborted"},{"from":"gemini","name":"aborterror","status":null,"message":"socket hang up: ETIMEDOUT"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[1,1,0],"script":[{"from":"gemini","name":"ApiError","status":null,"message":"invalid argument"},{"from":"gemini","name":"aborterror","status":null,"message":"request timed out"},null],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[0,2],"script":[{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"read ECONNRESET"},null],"calls":[["m0",0],["m1",1]],"paused":[2],"ended":1,"ok":true}
+{"delays":[0],"script":[{"from":"gemini","name":"SyntaxError","status":504,"message":"the timeout aborted"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[0,0,0],"script":[{"from":"gemini","name":"ApiError","status":502,"message":"the timeout aborted"},{"from":"gemini","name":"Error","status":null,"message":"the operation was aborted"},null],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[],"ended":2,"ok":true}
+{"delays":[0,1,0],"script":[{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"request timed out"},{"from":"gemini","name":"SyntaxError","status":null,"message":""},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"boom"}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[1],"ended":2,"ok":false}
+{"delays":[1,0,0,1],"script":[null,null,{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"Unable to connect. Is the computer able to access the url?"},{"from":"gemini","name":"aborterror","status":null,"message":"request timed out"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[0],"script":[{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"read ECONNRESET"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[0,1],"script":[{"from":"gemini","name":"ApiError","status":null,"message":"the timeout aborted"},null],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":true}
+{"delays":[1],"script":[null],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":true}
+{"delays":[0,0,2,2],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"request timed out"},{"from":"gemini","name":"Error","status":null,"message":""},null,{"from":"claude","name":"RateLimitError","status":429,"message":"429 request aborted by timeout (type: x)"}],"calls":[["m0",0],["m1",1]],"paused":[],"ended":1,"ok":false}
+{"delays":[1,2,2],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"read ECONNRESET"},null,{"from":"gemini","name":"ApiError","status":null,"message":"read ECONNRESET"}],"calls":[["m0",0],["m1",1]],"paused":[1,2],"ended":1,"ok":true}
+{"delays":[1],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"boom"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[0,2,0,2],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"the operation was aborted"},{"from":"gemini","name":"ApiError","status":null,"message":"request timed out"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"TİMEOUT"},{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"abort"}],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[2,2],"ended":3,"ok":false}
+{"delays":[1,0,2],"script":[{"from":"claude","name":"RateLimitError","status":429,"message":"429 request aborted by timeout (type: x)"},{"from":"gemini","name":"SyntaxError","status":null,"message":"request timed out"},null],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[1,2],"ended":2,"ok":true}
+{"delays":[1,0,0,0],"script":[{"from":"gemini","name":"AbortError","status":null,"message":"TİMEOUT"},{"from":"gemini","name":"SyntaxError","status":null,"message":"TİMEOUT"},null,{"from":"aborted","name":"APIUserAbortError","status":null,"message":""}],"calls":[["m0",0],["m1",1],["m2",2]],"paused":[1],"ended":2,"ok":true}
+{"delays":[1,0],"script":[{"from":"gemini","name":"AbortError","status":null,"message":"request timed out"},null],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":true}
+{"delays":[2],"script":[{"from":"gemini","name":"AbortError","status":null,"message":"boom"}],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":false}
+{"delays":[0,1],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"time out"},{"from":"gemini","name":"SyntaxError","status":null,"message":"Request TIMEOUT"}],"calls":[["m0",0],["m1",1]],"paused":[1],"ended":1,"ok":false}
+{"delays":[2],"script":[{"from":"gemini","name":"SyntaxError","status":400,"message":"the timeout aborted"}],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":false}
+{"delays":[0],"script":[null],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[0],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"socket hang up: ETIMEDOUT"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[0],"script":[{"from":"gemini","name":"SyntaxError","status":null,"message":"the operation was aborted"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":false}
+{"delays":[0,0],"script":[{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"TİMEOUT"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"read ECONNRESET"}],"calls":[["m0",0],["m1",1]],"paused":[],"ended":1,"ok":false}
+{"delays":[0,2,0,1],"script":[{"from":"gemini","name":"TimeoutError","status":null,"message":"time out"},{"from":"claude","name":"RateLimitError","status":429,"message":"429 request aborted by timeout (type: x)"},{"from":"no backup","name":"Error","status":null,"message":"read ECONNRESET"},{"from":"gemini","name":"ConnectTimeoutError","status":null,"message":"time out"}],"calls":[["m0",0],["m1",1],["m2",2],["m3",3]],"paused":[2,1],"ended":3,"ok":false}
+{"delays":[1,0,2,2],"script":[{"from":"claude","name":"APIConnectionError","status":null,"message":"Connection error."},null,null,{"from":"no backup","name":"Error","status":null,"message":"request timed out"}],"calls":[["m0",0]],"paused":[1],"ended":0,"ok":false}
+{"delays":[0,0,2,0],"script":[{"from":"gemini","name":"ApiError","status":null,"message":"request timed out"},null,null,{"from":"gemini","name":"TypeError","status":null,"message":"request timed out"}],"calls":[["m0",0],["m1",1]],"paused":[],"ended":1,"ok":true}
+{"delays":[2,2],"script":[null,{"from":"gemini","name":"TimeoutError","status":0,"message":"the timeout aborted"}],"calls":[["m0",0]],"paused":[2],"ended":0,"ok":true}
+{"delays":[0,0],"script":[null,{"from":"gemini","name":"aborterror","status":null,"message":"request timed out"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}
+{"delays":[0,2,1,0],"script":[null,{"from":"gemini","name":"HeadersTimeoutError","status":null,"message":"read ECONNRESET"},{"from":"gemini","name":"SyntaxError","status":null,"message":"invalid argument"},{"from":"gemini","name":"TimeoutError","status":null,"message":"boom"}],"calls":[["m0",0]],"paused":[],"ended":0,"ok":true}

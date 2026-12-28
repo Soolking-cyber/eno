@@ -185,14 +185,15 @@ fn simplify_ring(ring: &[Value]) -> Result<Vec<Value>, WrongShape> {
     Ok(out)
 }
 
-/// How many corners an outline has, for the log.
+/// How many corners an outline has, for the log: every `[` that a number follows in the coordinates as JSON (`countPoints`).
 pub(crate) fn count_points(outline: &Value) -> usize {
-    match outline {
-        Value::Array(items) if items.first().is_some_and(Value::is_number) => 1,
-        Value::Array(items) => items.iter().map(count_points).sum(),
-        Value::Object(_) => field(outline, "coordinates").map_or(0, count_points),
-        _ => 0,
-    }
+    let text = field(outline, "coordinates").map(js_compat::json::stringify);
+    let Some(Ok(text)) = text else { return 0 };
+    let starts = |rest: &str| {
+        let rest = rest.strip_prefix('-').unwrap_or(rest);
+        rest.starts_with(|c: char| c.is_ascii_digit())
+    };
+    text.split('[').skip(1).filter(|rest| starts(rest)).count()
 }
 
 /// `{lat, lng, radiusM}`

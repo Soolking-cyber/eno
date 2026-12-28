@@ -1,24 +1,39 @@
 use std::fmt;
 
+use bytes::Bytes;
 use js_compat::{json, url::stringify_query};
 use reqwest::{
     Method,
     header::{CONTENT_TYPE, HeaderMap, HeaderName, HeaderValue, USER_AGENT},
 };
 use serde::Serialize;
+use url::Url;
 
 use crate::Failure;
 
-/// One question to a server: `fetch(url, init)`. So far a POST, which is all that asks for one.
-///
-/// Redirects are the client's own (see [`crate::Fetch`]). A public client follows them, and the library drops `Authorization`
-/// on the way to another host but not a key in a header of its own; a client for our own addresses follows none.
+/// What a 3xx with an address means for a call.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Redirects {
+    /// At most this many. A POST becomes a GET as in a browser, and a key stays with the server it was meant for.
+    Follow(usize),
+    /// `redirect: 'manual'`: the 3xx is the answer.
+    HandBack,
+    /// `redirect: 'error'`.
+    Fail,
+}
+
+/// As `fetch` counts them.
+const FETCH: Redirects = Redirects::Follow(20);
+
+/// One question to a server: `fetch(url, init)`.
 #[derive(Clone)]
 pub struct Call {
-    pub(crate) method: Method,
-    pub(crate) url: String,
-    pub(crate) headers: HeaderMap,
-    pub(crate) body: Option<Vec<u8>>,
+    method: Method,
+    url: String,
+    headers: HeaderMap,
+    own_secrets: Vec<HeaderName>,
+    body: Option<Bytes>,
+    redirects: Redirects,
     /// Something above could not be written. It shows when the call is sent, so that a chain needs no `?` in the middle.
     bad: bool,
 }
@@ -28,20 +43,71 @@ impl fmt::Debug for Call {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         f.debug_struct("Call")
             .field("method", &self.method)
-            .field("bytes", &self.body.as_ref().map(Vec::len))
+            .field("bytes", &self.body.as_ref().map(Bytes::len))
             .finish_non_exhaustive()
     }
 }
 
-impl Call {
-    pub fn post(url: impl Into<String>) -> Self {
+/// A call that can be sent.
+pub(crate) struct Question {
+    pub(crate) method: Method,
+    pub(crate) url: Url,
+    pub(crate) headers: HeaderMap,
+    pub(crate) own_secrets: Vec<HeaderName>,
+    pub(crate) body: Option<Bytes>,
+}
+
+/// One part of a `multipart/form-data` body.
+#[derive(Clone, Debug)]
+pub struct Part {
+    pub name: String,
+    /// With one the part is a file, and its type is written too.
+    pub file: Option<(String, String)>,
+    pub bytes: Bytes,
+}
+
+impl Part {
+    pub fn text(name: impl Into<String>, value: impl Into<String>) -> Self {
         Self {
-            method: Method::POST,
+            name: name.into(),
+            file: None,
+            bytes: Bytes::from(value.into()),
+        }
+    }
+
+    pub fn file(
+        name: impl Into<String>,
+        file_name: impl Into<String>,
+        kind: impl Into<String>,
+        bytes: impl Into<Bytes>,
+    ) -> Self {
+        Self {
+            name: name.into(),
+            file: Some((file_name.into(), kind.into())),
+            bytes: bytes.into(),
+        }
+    }
+}
+
+impl Call {
+    pub fn new(method: Method, url: impl Into<String>) -> Self {
+        Self {
+            method,
             url: url.into(),
             headers: HeaderMap::new(),
+            own_secrets: Vec::new(),
             body: None,
+            redirects: FETCH,
             bad: false,
         }
+    }
+
+    pub fn get(url: impl Into<String>) -> Self {
+        Self::new(Method::GET, url)
+    }
+
+    pub fn post(url: impl Into<String>) -> Self {
+        Self::new(Method::POST, url)
     }
 
     /// Replaces an earlier value of that name.
@@ -59,7 +125,7 @@ impl Call {
         self
     }
 
-    /// A header that holds a key: it is never printed.
+    /// A header that holds a key: it is never printed and never follows a redirect to another server.
     #[must_use]
     pub fn secret(mut self, name: &str, value: impl AsRef<[u8]>) -> Self {
         match (
@@ -68,6 +134,7 @@ impl Call {
         ) {
             (Ok(name), Ok(mut value)) => {
                 value.set_sensitive(true);
+                self.own_secrets.push(name.clone());
                 self.headers.insert(name, value);
             }
             _ => self.bad = true,
@@ -104,20 +171,77 @@ impl Call {
         )
     }
 
+    /// `body: FormData`. `boundary` separates the parts: random letters and digits, which none of the parts may contain.
+    #[must_use]
+    pub fn multipart(self, boundary: &str, parts: &[Part]) -> Self {
+        let plain = boundary.bytes().all(|b| b.is_ascii_alphanumeric());
+        let clash = |bytes: &[u8]| {
+            bytes
+                .windows(boundary.len().max(1))
+                .any(|w| w == boundary.as_bytes())
+        };
+        if !plain
+            || !(16..=70).contains(&boundary.len())
+            || parts.iter().any(|part| clash(&part.bytes))
+        {
+            return Self { bad: true, ..self };
+        }
+        let mut body = Vec::new();
+        for part in parts {
+            let name = quoted(&part.name);
+            let head = match &part.file {
+                None => format!(
+                    "--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n"
+                ),
+                Some((file, kind)) if !kind.contains(['\r', '\n']) => format!(
+                    "--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"; filename=\"{}\"\r\nContent-Type: {kind}\r\n\r\n",
+                    quoted(file)
+                ),
+                Some(_) => return Self { bad: true, ..self },
+            };
+            body.extend_from_slice(head.as_bytes());
+            body.extend_from_slice(&part.bytes);
+            body.extend_from_slice(b"\r\n");
+        }
+        body.extend_from_slice(format!("--{boundary}--\r\n").as_bytes());
+        self.body(&format!("multipart/form-data; boundary={boundary}"), body)
+    }
+
     /// Any other body. A content type set by hand afterwards wins.
     #[must_use]
-    pub fn body(mut self, kind: &str, bytes: impl Into<Vec<u8>>) -> Self {
+    pub fn body(mut self, kind: &str, bytes: impl Into<Bytes>) -> Self {
         self.body = Some(bytes.into());
         self.header(CONTENT_TYPE.as_str(), kind)
     }
 
-    pub(crate) fn checked(self) -> Result<Self, Failure> {
-        if self.bad {
-            Err(Failure::BadCall)
-        } else {
-            Ok(self)
-        }
+    /// As `fetch` does it unless this says otherwise: at most 20 are followed.
+    #[must_use]
+    pub fn redirects(mut self, redirects: Redirects) -> Self {
+        self.redirects = redirects;
+        self
     }
+
+    pub(crate) fn into_question(self) -> Result<(Question, Redirects), Failure> {
+        if self.bad {
+            return Err(Failure::BadCall);
+        }
+        let url = Url::parse(&self.url).map_err(|_| Failure::Refused)?;
+        let question = Question {
+            method: self.method,
+            url,
+            headers: self.headers,
+            own_secrets: self.own_secrets,
+            body: self.body,
+        };
+        Ok((question, self.redirects))
+    }
+}
+
+/// A name inside quotes, as browsers write it.
+fn quoted(name: &str) -> String {
+    name.replace('\r', "%0D")
+        .replace('\n', "%0A")
+        .replace('"', "%22")
 }
 
 #[cfg(test)]
@@ -128,9 +252,10 @@ mod tests {
     use super::*;
 
     fn text(call: Call) -> (String, String) {
-        let call = call.checked().unwrap();
-        let kind = call.headers[CONTENT_TYPE].to_str().unwrap().to_owned();
-        (kind, String::from_utf8(call.body.unwrap()).unwrap())
+        let (question, _) = call.into_question().unwrap();
+        let kind = question.headers[CONTENT_TYPE].to_str().unwrap().to_owned();
+        let body = question.body.unwrap();
+        (kind, String::from_utf8(body.to_vec()).unwrap())
     }
 
     #[test]
@@ -147,25 +272,37 @@ mod tests {
                 "a+b=c%26d&e=%C3%A9%7E*".into()
             )
         );
+        let boundary = "eno1234567890abcdef";
+        let parts = [
+            Part::text("k", "v"),
+            Part::file("f", "a\"b.png", "image/png", &b"\x01"[..]),
+        ];
+        assert_eq!(
+            text(Call::post(to).multipart(boundary, &parts)).1,
+            "--eno1234567890abcdef\r\nContent-Disposition: form-data; name=\"k\"\r\n\r\nv\r\n--eno1234567890abcdef\r\n\
+             Content-Disposition: form-data; name=\"f\"; filename=\"a%22b.png\"\r\nContent-Type: image/png\r\n\r\n\u{1}\r\n--eno1234567890abcdef--\r\n"
+        );
     }
 
     #[test]
     fn a_call_that_cannot_be_written_is_never_sent() {
         let to = "https://example.com/";
+        let boundary = "eno1234567890abcdef";
         for call in [
-            Call::post(to).header("x-a", "b\r\nx-c: d"),
-            Call::post(to).header("x a", "b"),
-            Call::post(to).bearer("a\nb"),
+            Call::get(to).header("x-a", "b\r\nx-c: d"),
+            Call::get(to).header("x a", "b"),
+            Call::get(to).bearer("a\nb"),
+            Call::post(to).multipart("short", &[]),
+            Call::post(to).multipart(boundary, &[Part::text("k", boundary)]),
+            Call::post(to).multipart(boundary, &[Part::file("k", "f", "a\r\nb: c", "")]),
         ] {
-            assert_eq!(call.checked().err(), Some(Failure::BadCall));
+            assert_eq!(call.into_question().err(), Some(Failure::BadCall));
         }
     }
 
     #[test]
     fn a_key_is_not_printed() {
-        let call = Call::post("https://example.com/?key=word")
-            .bearer("word")
-            .secret("x-key", "word");
+        let call = Call::get("https://example.com/?key=word").bearer("word");
         assert!(!format!("{call:?} {:?}", call.headers).contains("word"));
     }
 }

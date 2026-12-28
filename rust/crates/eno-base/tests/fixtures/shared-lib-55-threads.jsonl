@@ -1,0 +1,17 @@
+{"step":["support",1,null,null],"answer":{"thread":0,"created":true},"calls":2}
+{"step":["support",1,null,null],"answer":{"thread":0,"created":false},"calls":1}
+{"step":["support",2,null,null],"answer":{"thread":1,"created":true},"calls":2}
+{"step":["desk",1,"rentals",3],"answer":{"thread":2,"created":true},"calls":2}
+{"step":["desk",1,"rentals",3],"answer":{"thread":2,"created":false},"calls":1}
+{"step":["desk",1,"rentals",4],"answer":{"thread":2,"created":false},"calls":2}
+{"step":["desk",2,"rentals",3],"answer":{"thread":3,"created":true},"calls":2}
+{"step":["desk",1,"eno-support-desk",3],"answer":{"thread":0,"created":false},"calls":2}
+{"step":["support",1,null,null],"answer":{"thread":0,"created":false},"calls":1}
+{"step":["desk",1,"eno-support-desk-forum",4],"answer":{"thread":4,"created":true},"calls":2}
+{"step":["support",9,null,null],"answer":{"error":"P2003"},"calls":2}
+{"step":["desk",1,"nobody",3],"answer":{"error":"P2003"},"calls":2}
+{"step":["desk",1,"other",9],"answer":{"error":"P2003"},"calls":2}
+{"step":["desk",1,"rentals",9],"answer":{"error":"P2003"},"calls":2}
+{"step":["refused",2,"eno-support-desk-forum",3],"answer":{"error":"P2002"},"calls":3}
+{"left":[{"thread":0,"sellerId":"eno-support-desk","buyer":"00000000-0000-0000-0000-000000000001","sellerProfile":"00000000-0000-0000-0000-000000000003","listing":null,"unread":[0,0],"sameTime":true,"rest":[null,null,null]},{"thread":1,"sellerId":"eno-support-desk","buyer":"00000000-0000-0000-0000-000000000002","sellerProfile":null,"listing":null,"unread":[0,0],"sameTime":true,"rest":[null,null,null]},{"thread":4,"sellerId":"eno-support-desk-forum","buyer":"00000000-0000-0000-0000-000000000001","sellerProfile":"00000000-0000-0000-0000-000000000004","listing":null,"unread":[0,0],"sameTime":true,"rest":[null,null,null]},{"thread":-1,"sellerId":"rentals","buyer":"00000000-0000-0000-0000-000000000001","sellerProfile":"00000000-0000-0000-0000-000000000004","listing":"l1","unread":[2,3],"sameTime":true,"rest":[null,null,null]},{"thread":2,"sellerId":"rentals","buyer":"00000000-0000-0000-0000-000000000001","sellerProfile":"00000000-0000-0000-0000-000000000004","listing":null,"unread":[0,0],"sameTime":true,"rest":[null,null,null]},{"thread":3,"sellerId":"rentals","buyer":"00000000-0000-0000-0000-000000000002","sellerProfile":"00000000-0000-0000-0000-000000000003","listing":null,"unread":[0,0],"sameTime":true,"rest":[null,null,null]}]}
+{"race":{"created":1,"ids":1}}

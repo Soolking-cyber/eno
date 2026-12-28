@@ -1,7 +1,10 @@
 use std::{
     fmt,
     future::Future,
-    sync::{Arc, Mutex, PoisonError},
+    sync::{
+        Arc, Mutex, PoisonError,
+        atomic::{AtomicUsize, Ordering},
+    },
     time::{Duration, Instant},
 };
 
@@ -13,7 +16,7 @@ use tokio::{
     sync::{OwnedSemaphorePermit, Semaphore},
     time::timeout,
 };
-use tokio_util::task::TaskTracker;
+use tokio_util::{sync::CancellationToken, task::TaskTracker};
 
 use crate::{DbConfig, DbError, DbErrorKind, RoleCheck, read::Bounds};
 
@@ -37,7 +40,10 @@ pub struct Db {
     /// One place fewer than the pool has: with every place in slow pages, a rate limit could not count and would let
     /// the requests pass that fill it.
     long: Arc<Semaphore>,
+    /// How many wait at `long` now.
+    queued: Arc<AtomicUsize>,
     tasks: TaskTracker,
+    stopping: CancellationToken,
 }
 
 /// `sqlx` asks for it. Shows nothing of the target.
@@ -70,7 +76,9 @@ impl Db {
             long: Arc::new(Semaphore::new(
                 config.max_connections.saturating_sub(1).max(1),
             )),
+            queued: Arc::default(),
             tasks: TaskTracker::new(),
+            stopping: CancellationToken::new(),
         })
     }
 
@@ -95,8 +103,14 @@ impl Db {
             let long = if bounds.short {
                 None
             } else {
-                // Never closed, so never an error.
-                self.long.clone().acquire_owned().await.ok()
+                match self.long.clone().try_acquire_owned() {
+                    Ok(place) => Some(place),
+                    Err(_) => {
+                        let _waits = Queued::new(&self.queued);
+                        // Never closed, so never an error.
+                        self.long.clone().acquire_owned().await.ok()
+                    }
+                }
             };
             self.pool.get().await.map(|slot| (slot, long))
         };
@@ -110,6 +124,20 @@ impl Db {
             Ok(Err(PoolError::Backend(error))) => Err(error),
             Ok(Err(PoolError::Closed)) => Err(DbError::of(DbErrorKind::Connection)),
             Ok(Err(_)) | Err(_) => Err(DbError::of(DbErrorKind::PoolTimeout)),
+        }
+    }
+
+    /// The pool's counters now, for the runtime's log line.
+    #[must_use]
+    pub fn pool_status(&self) -> PoolStatus {
+        let status = self.pool.status();
+        // Everybody past `long`: with a connection, making one, or waiting for a place. deadpool calls the last two "waiting".
+        let users = status.size.saturating_sub(status.available) + status.waiting;
+        let busy = users.min(status.max_size);
+        PoolStatus {
+            total: busy + status.available,
+            idle: status.available,
+            waiting: users - busy + self.queued.load(Ordering::Relaxed),
         }
     }
 
@@ -127,13 +155,72 @@ impl Db {
         }
     }
 
+    /// Starts work that goes on after the answer: a push, a mail, a page refresh. Next calls it `after()`. The service waits for it before
+    /// it stops, so nothing outside this function may use `tokio::spawn` for such work.
+    ///
+    /// `what` names it in the log. `limit`: 15 seconds, unless the call it makes has a longer one of its own. What takes longer is dropped,
+    /// and whether it happened is then unknown. Start it from inside [`Db::run_to_end`]: a visitor who leaves would otherwise prevent it.
+    pub fn spawn_tracked<F>(&self, what: &'static str, limit: Duration, work: F)
+    where
+        F: Future<Output = ()> + Send + 'static,
+    {
+        self.tasks.spawn(async move {
+            if timeout(limit, work).await.is_err() {
+                tracing::warn!(what, ?limit, "work after an answer took too long");
+            }
+        });
+    }
+
+    /// Call when the stop signal comes, before the HTTP server drains: a job asks [`Db::is_stopping`] between two steps and ends there.
+    pub fn stop_jobs(&self) {
+        self.stopping.cancel();
+    }
+
+    /// A long job must end at its next safe point and release its lock.
+    #[must_use]
+    pub fn is_stopping(&self) -> bool {
+        self.stopping.is_cancelled()
+    }
+
+    /// Ends when [`Db::stop_jobs`] is called, for a job that sleeps between two steps.
+    pub async fn stopping(&self) {
+        self.stopping.cancelled().await;
+    }
+
     /// Call after the HTTP server has stopped: waits for work whose visitor has left, then closes the pool.
     /// `false` if `limit` ran out first.
     pub async fn shutdown(&self, limit: Duration) -> bool {
+        self.stop_jobs();
         self.tasks.close();
         let finished = timeout(limit, self.tasks.wait()).await.is_ok();
         self.pool.close();
         finished
+    }
+}
+
+/// `totalCount`, `idleCount` and `waitingCount` of node-postgres.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct PoolStatus {
+    /// Connections, those being made included.
+    pub total: usize,
+    pub idle: usize,
+    /// Callers without a place.
+    pub waiting: usize,
+}
+
+/// One caller in the queue, until it is dropped.
+struct Queued<'a>(&'a AtomicUsize);
+
+impl<'a> Queued<'a> {
+    fn new(queued: &'a AtomicUsize) -> Self {
+        queued.fetch_add(1, Ordering::Relaxed);
+        Self(queued)
+    }
+}
+
+impl Drop for Queued<'_> {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::Relaxed);
     }
 }
 

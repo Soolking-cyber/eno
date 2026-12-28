@@ -404,3 +404,101 @@ async fn a_transaction_ended_by_its_body_is_not_a_success() {
         Some(DbErrorKind::CommitUnknown)
     );
 }
+
+/// `lock_timeout`, `idle_in_transaction_session_timeout`, `transaction_timeout` and `statement_timeout` inside a transaction with these options.
+async fn limits(db: &eno_db::Db, options: TxOptions) -> [String; 4] {
+    db.transaction_with(options, |tx| {
+        Box::pin(async move {
+            let (lock, idle, limit, statement): (String, String, String, String) = sqlx::query_as(
+                "SELECT current_setting('lock_timeout'), current_setting('idle_in_transaction_session_timeout'),
+                        current_setting('transaction_timeout'), current_setting('statement_timeout')",
+            )
+            .fetch_one(&mut **tx)
+            .await?;
+            Ok::<_, DbError>([lock, idle, limit, statement])
+        })
+    })
+    .await
+    .expect("the settings")
+}
+
+#[tokio::test]
+async fn a_long_transaction_waits_long_for_a_lock_and_the_next_one_does_not() {
+    let config = eno_db::DbConfig::new(&common::url("eno_rust_bench"));
+    let config = config.and_then(|c| c.max_connections(1)).expect("config");
+    let db = eno_db::Db::connect(&config).await.expect("connect");
+    let long = TxOptions {
+        idle: Some(Duration::from_secs(30)),
+        ..TxOptions::limit(Duration::from_secs(120))
+    };
+    assert_eq!(limits(&db, long).await, ["2min", "30s", "2min", "2min"]);
+    let middle = TxOptions::limit(Duration::from_secs(8));
+    assert_eq!(limits(&db, middle).await, ["10s", "10s", "8s", "30s"]);
+    let idle = TxOptions {
+        idle: Some(Duration::from_secs(30)),
+        ..TxOptions::default()
+    };
+    assert_eq!(limits(&db, idle).await, ["10s", "30s", "5s", "30s"]);
+    // The same connection.
+    assert_eq!(
+        limits(&db, TxOptions::default()).await,
+        ["10s", "10s", "5s", "30s"]
+    );
+}
+
+#[tokio::test]
+async fn a_transaction_waits_for_a_place_as_long_as_it_was_told() {
+    let config = eno_db::DbConfig::new(&common::url("eno_rust_bench"));
+    let config = config.and_then(|c| c.max_connections(1)).expect("config");
+    let db = eno_db::Db::connect(&config).await.expect("connect");
+    let holder = db.clone();
+    let held = tokio::spawn(async move {
+        holder
+            .transaction(|_| {
+                Box::pin(async {
+                    tokio::time::sleep(Duration::from_secs(4)).await;
+                    Ok::<_, DbError>(())
+                })
+            })
+            .await
+    });
+    tokio::time::sleep(Duration::from_millis(200)).await;
+    let start = std::time::Instant::now();
+    let ask = async |wait| {
+        let options = TxOptions {
+            wait: Duration::from_secs(wait),
+            ..TxOptions::default()
+        };
+        db.transaction_with(options, |_| Box::pin(async { Ok::<_, DbError>(()) }))
+            .await
+    };
+    let refused = ask(1).await.expect_err("no place");
+    assert_eq!(refused.kind(), DbErrorKind::PoolTimeout);
+    assert!(start.elapsed() < Duration::from_secs(2));
+    ask(10).await.expect("a place once the first has ended");
+    held.await.expect("the task").expect("the holder");
+}
+
+#[tokio::test]
+async fn work_after_an_answer_is_waited_for_and_bounded() {
+    use std::sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    };
+    let db = common::service().await;
+    let done = Arc::new(AtomicUsize::new(0));
+    for (sleep, limit) in [(300, 5000), (60_000, 300)] {
+        let done = done.clone();
+        db.spawn_tracked("test", Duration::from_millis(limit), async move {
+            tokio::time::sleep(Duration::from_millis(sleep)).await;
+            done.fetch_add(1, Ordering::SeqCst);
+        });
+    }
+    let job = db.clone();
+    let stopped = tokio::spawn(async move { job.stopping().await });
+    assert!(!db.is_stopping());
+    assert!(db.shutdown(Duration::from_secs(3)).await);
+    assert!(db.is_stopping());
+    stopped.await.expect("told to stop");
+    assert_eq!(done.load(Ordering::SeqCst), 1);
+}

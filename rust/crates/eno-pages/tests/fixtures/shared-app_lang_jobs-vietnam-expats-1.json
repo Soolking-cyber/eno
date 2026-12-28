@@ -1,0 +1,10 @@
+{
+  "exports": [
+    "LANDING_TARGET"
+  ],
+  "target": {
+    "categorySlug": "jobs",
+    "subcategorySlug": "teaching",
+    "listingType": "job"
+  }
+}

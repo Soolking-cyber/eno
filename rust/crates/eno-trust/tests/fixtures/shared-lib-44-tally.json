@@ -1,0 +1,86 @@
+{
+ "setup": [
+  "TRUNCATE \"Listing\", \"Conversation\", \"Seller\", \"Profile\", \"Category\", \"TrustEvent\", \"Report\", \"MessageReaction\" CASCADE",
+  "INSERT INTO \"Profile\" (id, \"unsubscribeToken\", \"updatedAt\", \"createdAt\") SELECT ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, 't' || n, now(), now() - interval '400 days' FROM generate_series(1, 40) n",
+  "INSERT INTO \"Seller\" (id, name) VALUES ('s', 'n')",
+  "INSERT INTO \"Conversation\" (id, \"buyerProfileId\", \"sellerId\", \"lastMessageAt\") VALUES ('v', '00000000-0000-4000-8000-000000000009', 's', now())",
+  "INSERT INTO \"Message\" (id, \"conversationId\", \"senderProfileId\", body) VALUES ('m', 'v', '00000000-0000-4000-8000-000000000003', 'x')"
+ ],
+ "steps": [
+  {
+   "at": 0,
+   "sql": [],
+   "got": []
+  },
+  {
+   "at": 3599999,
+   "sql": [
+    "INSERT INTO \"MessageReaction\" (id, \"messageId\", \"profileId\", emoji) SELECT '🐢' || n, 'm', ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, '🐢' FROM generate_series(1, 1) n"
+   ],
+   "got": []
+  },
+  {
+   "at": 3600000,
+   "sql": [
+    "INSERT INTO \"MessageReaction\" (id, \"messageId\", \"profileId\", emoji) SELECT '❤️' || n, 'm', ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, '❤️' FROM generate_series(1, 3) n"
+   ],
+   "got": [
+    "❤️",
+    "🐢"
+   ]
+  },
+  {
+   "at": 7200000,
+   "sql": [
+    "INSERT INTO \"MessageReaction\" (id, \"messageId\", \"profileId\", emoji) SELECT '👍' || n, 'm', ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, '👍' FROM generate_series(1, 7) n",
+    "INSERT INTO \"MessageReaction\" (id, \"messageId\", \"profileId\", emoji) SELECT '❤' || n, 'm', ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, '❤' FROM generate_series(1, 5) n",
+    "INSERT INTO \"MessageReaction\" (id, \"messageId\", \"profileId\", emoji) SELECT 'not one' || n, 'm', ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, 'not one' FROM generate_series(1, 6) n",
+    "INSERT INTO \"MessageReaction\" (id, \"messageId\", \"profileId\", emoji) SELECT '😂' || n, 'm', ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, '😂' FROM generate_series(1, 4) n",
+    "INSERT INTO \"MessageReaction\" (id, \"messageId\", \"profileId\", emoji) SELECT '🔥' || n, 'm', ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, '🔥' FROM generate_series(1, 2) n"
+   ],
+   "got": [
+    "👍",
+    "not one",
+    "❤",
+    "😂",
+    "❤️"
+   ]
+  },
+  {
+   "at": 10799999,
+   "sql": [
+    "ALTER TABLE \"MessageReaction\" RENAME TO unit_44"
+   ],
+   "got": [
+    "👍",
+    "not one",
+    "❤",
+    "😂",
+    "❤️"
+   ]
+  },
+  {
+   "at": 10800000,
+   "sql": [],
+   "got": []
+  },
+  {
+   "at": 14399999,
+   "sql": [
+    "ALTER TABLE unit_44 RENAME TO \"MessageReaction\""
+   ],
+   "got": []
+  },
+  {
+   "at": 14400000,
+   "sql": [],
+   "got": [
+    "👍",
+    "not one",
+    "❤",
+    "😂",
+    "❤️"
+   ]
+  }
+ ]
+}

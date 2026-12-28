@@ -3,7 +3,7 @@
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 GATE_HOME="${ENO_DB_GATE_HOME:-$HOME/.eno-db-gate}"
 GATE_PORT="${ENO_DB_GATE_PORT:-5517}"
-CONTAINER=eno-rust-db
+CONTAINER="${ENO_DB_GATE_CONTAINER:-eno-rust-db}" # another name and port for a second worktree
 case "$GATE_PORT" in 5432 | 5433) echo "port $GATE_PORT belongs to another server" >&2; exit 1 ;; esac
 case "$GATE_HOME/" in "$REPO"/*) echo "ENO_DB_GATE_HOME must be outside the repo" >&2; exit 1 ;; esac
 mkdir -p "$GATE_HOME"

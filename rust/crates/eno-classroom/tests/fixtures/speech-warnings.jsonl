@@ -1,0 +1,19 @@
+{"region":"mars","said":[{"level":"WARNING","message":"[classroom] SONIOX_REGION is not a known region — live listening is off","rest":{"region":"mars"}}]}
+{"region":"mars","said":[]}
+{"region":" MARS ","said":[]}
+{"region":"us","said":[]}
+{"region":"mars","said":[]}
+{"region":"jp","said":[{"level":"WARNING","message":"[classroom] SONIOX_REGION is not a known region — live listening is off","rest":{"region":"jp"}}]}
+{"region":"mars","said":[{"level":"WARNING","message":"[classroom] SONIOX_REGION is not a known region — live listening is off","rest":{"region":"mars"}}]}
+{"region":"","said":[]}
+{"region":"A-region-with-a-very-long-name","said":[{"level":"WARNING","message":"[classroom] SONIOX_REGION is not a known region — live listening is off","rest":{"region":"a-region-with-a-very"}}]}
+{"address":"http://8.8.8.8","said":[{"level":"WARNING","message":"[classroom] CLASSROOM_SPEECH_URL ignored — speech is off","rest":{"why":"not internal","host":"8.8.8.8"}}]}
+{"address":"http://8.8.8.8","said":[]}
+{"address":" http://8.8.8.8 ","said":[]}
+{"address":"http://localhost","said":[]}
+{"address":"http://8.8.8.8","said":[]}
+{"address":"http://8.8.8.8/","said":[{"level":"WARNING","message":"[classroom] CLASSROOM_SPEECH_URL ignored — speech is off","rest":{"why":"not internal","host":"8.8.8.8"}}]}
+{"address":"nonsense","said":[{"level":"WARNING","message":"[classroom] CLASSROOM_SPEECH_URL ignored — speech is off","rest":{"why":"unparsable","host":""}}]}
+{"address":"nonsense","said":[]}
+{"address":"http://localhost/stt","said":[{"level":"WARNING","message":"[classroom] CLASSROOM_SPEECH_URL ignored — speech is off","rest":{"why":"not an origin","host":"localhost"}}]}
+{"address":"http://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com","said":[{"level":"WARNING","message":"[classroom] CLASSROOM_SPEECH_URL ignored — speech is off","rest":{"why":"not internal","host":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbb"}}]}

@@ -1,0 +1,856 @@
+["screen",["www.example.com"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ila.edu.vn"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["x.co."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["x.com_"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["see.me"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["WWW.a"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["e.g."],{"ok":true,"flags":[]}]
+["screen",["U.S."],{"ok":true,"flags":[]}]
+["screen",["late.Me"],{"ok":true,"flags":[]}]
+["screen",["a.comx"],{"ok":true,"flags":[]}]
+["screen",["_a.com"],{"ok":true,"flags":[]}]
+["screen",["Example.com"],{"ok":true,"flags":[]}]
+["screen",["a..com"],{"ok":true,"flags":[]}]
+["screen",["httpſ://a"],{"ok":true,"flags":[]}]
+["screen",["Trung tâm này lừa đảo giáo viên"],{"ok":true,"flags":["accusation"]}]
+["screen",["criminal."],{"ok":true,"flags":["accusation"]}]
+["screen",["lua, dao"],{"ok":true,"flags":[]}]
+["screen",["unstolen"],{"ok":true,"flags":[]}]
+["screen",[],{"ok":true,"flags":[]}]
+["screen",["www.","x"],{"ok":true,"flags":[]}]
+["screen",["http://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["stolenlatewww.vi pham phap luatLừascamphi pháp."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["LừaKđilajs.coanTham nhũng","criminalſ"],{"ok":true,"flags":["accusation"]}]
+["screen",["CoscamsTham nhũngxyzabcHTTPS://"],{"ok":true,"flags":[]}]
+["screen",[null,"x "],{"ok":true,"flags":[]}]
+["screen",["comilacriminalexamplemeKTham nhũng"],{"ok":true,"flags":[]}]
+["screen",[" scams😀HTTPS://1abc","lua","dao,eduđabcMeASPWWW.đ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["!workersEXAMPLE-ASP","WWW./KİMeMe,"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Nodelyedu","vi pham phap luathttpſ:// phi phápéexample","đảoİMe"],{"ok":true,"flags":[]}]
+["screen",["  Meco-Tham nhũngNETİ","đ﻿1.,phi phápcostolen\n"],{"ok":true,"flags":[]}]
+["screen",["example,NET ſK"],{"ok":true,"flags":[]}]
+["screen",[", scamMehttp://HTTPS://","đảoKNodeHTTPS://scamslatehttp://","abc﻿jscomdaolateilaCo"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["EXAMPLEunilahttp://đđảo","an","vn1lateCoexample"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["phi phápxyzhttps://www.un😀",null,"edu"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Co.\n_!www.","workers_"],{"ok":true,"flags":[]}]
+["screen",["😀 -stolenly"],{"ok":true,"flags":[]}]
+["screen",["js","lua","!example  ."],{"ok":true,"flags":[]}]
+["screen",["me đ,EXAMPLEilaxCo","workersNETworkers NET"],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["Lừa/đảoilax"],{"ok":true,"flags":[]}]
+["screen",["cắp1"],{"ok":true,"flags":[]}]
+["screen",[",Lừa/"],{"ok":true,"flags":[]}]
+["screen",["criminaldao ","phi pháp",".daoMeđảolua."],{"ok":true,"flags":["accusation"]}]
+["screen",["lyTham nhũngHTTPS://xyzphi phápdao"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"!ſCo anİhttp://"],{"ok":true,"flags":[]}]
+["screen",["_- daowww./","KTham nhũng"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["latephi pháphttpſ://,vnvi pham phap luatscamsexample\n"],{"ok":true,"flags":[]}]
+["screen",[".phi phápLừaCo","comASP"],{"ok":true,"flags":[]}]
+["screen",["écriminal.đảoly_đ"],{"ok":true,"flags":[]}]
+["screen",["WWW.httpſ://ASP"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đluaxyzMexwww.","vi pham phap luatWWW.é/Tham nhũngxyzđảo","lyworkers"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["meLừascamcomMenet"],{"ok":true,"flags":[]}]
+["screen",["đcắp ilascams",".WWW.,abcİK","NET "],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"anscams","workersnetCođảoluaLừa"],{"ok":true,"flags":[]}]
+["screen",["cắp😀xyzHTTPS://ſEXAMPLE","Tham nhũngİ_"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["LừaKworkersluacriminal phi pháp"],{"ok":true,"flags":["accusation"]}]
+["screen",[" Lừaworkers. EXAMPLE","!NET","EXAMPLEnetabchttpſ://ſxyzexample"],{"ok":true,"flags":[]}]
+["screen",["đwww.meASPvi pham phap luat,/.đảo","luavnme"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["jshttps://jsASP"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["examplewww.jsNET"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["dao","www.","đảostolenstolenluacophi pháp"],{"ok":true,"flags":[]}]
+["screen",["."],{"ok":true,"flags":[]}]
+["screen",["NEThttp://"],{"ok":true,"flags":[]}]
+["screen",[".com","uncắp"," ﻿scamabc"],{"ok":true,"flags":[]}]
+["screen",["EXAMPLE","﻿ ","comscamscriminalstolenK/WWW.EXAMPLE-"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["example!scams😀\n -ila"],{"ok":true,"flags":[]}]
+["screen",["đwww.﻿EXAMPLEécriminal","jslua😀cắp﻿,me1","ſlyHTTPS://www.. , Node"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["www..HTTPS://anxyzexamplemecom",".scamhttp://",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["MeeduHTTPS://",null],{"ok":true,"flags":[]}]
+["screen",["criminaleduTham nhũngHTTPS://an"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["HTTPS://www.EXAMPLEscam","ſ-un-cắpnetLừa ﻿","ila-HTTPS://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".Coan_😀Me"],{"ok":true,"flags":[]}]
+["screen",["meLừa\n đ exampleéedu"],{"ok":true,"flags":[]}]
+["screen",["x,net","/xyzstolen",null],{"ok":true,"flags":[]}]
+["screen",["phi phápme.www.","scamsMeNETMe criminal co","stolené/_Cocolua"],{"ok":true,"flags":["accusation"]}]
+["screen",["EXAMPLEworkers!daoMeK"],{"ok":true,"flags":[]}]
+["screen",[".vi pham phap luatNETxvnabc!xxyz","examplecriminalLừaun"],{"ok":true,"flags":[]}]
+["screen",[null,"_example","Node _Tham nhũngK\nvi pham phap luatcắpLừa"],{"ok":true,"flags":[]}]
+["screen",["ASPLừa","cắpcắpcriminallate"],{"ok":true,"flags":[]}]
+["screen",[null,"httpſ://Tham nhũngvi pham phap luat","Kan_WWW.đcomehttps://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" éWWW.https://","scamscriminaleduđstolen"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".scamhttps://http://js Tham nhũngſlua","latemecriminalASPxyzunx"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["https://coman","un"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["EXAMPLEcriminalscamcriminalHTTPS://js",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["vn-www.ilaxxwww.ASPMe","_daovnécriminal.scamsK","NodeCo"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["daounKhttpſ://daodao",null,"phi pháphttps://.httpſ://.édao"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[",example."],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",[null,"vnphi phápedu"],{"ok":true,"flags":[]}]
+["screen",[null,"coworkers",null],{"ok":true,"flags":[]}]
+["screen",[" vnASPjs.daoEXAMPLE﻿/"],{"ok":true,"flags":[]}]
+["screen",[null,"vnxcom.ilaTham nhũng.."],{"ok":true,"flags":[]}]
+["screen",["meNETvnworkerscomstolen.","NET\nilalyjsLừadaocắp","scamsNETđảo"],{"ok":true,"flags":[]}]
+["screen",[".anabc","!/workersvn ly"],{"ok":true,"flags":[]}]
+["screen",["jsexample",null,"vi pham phap luathttps:///İ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["jsMeLừa\nhttps://luaHTTPS://é"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ſworkersx😀"],{"ok":true,"flags":[]}]
+["screen",["!CoLừa.vi pham phap luatİ,net﻿"],{"ok":true,"flags":[]}]
+["screen",["Nodevn\nđảo","HTTPS://stolenunđđ",".http://jscođảo"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["xyzworkersxyzſworkersnetedu","netwww.xyzEXAMPLEMeASP\néMe"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["http://stolenhttpſ://",null,"đlyvn !net ASPđ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["unNodehttpſ://ASPx"],{"ok":true,"flags":[]}]
+["screen",["vi pham phap luatscamđảo_ſđ","js﻿ cắpKhttps://đảoMevn","workersſ.HTTPS://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["1 phi phápWWW.İASPxyz/"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["criminalhttps://"],{"ok":true,"flags":[]}]
+["screen",["ASP Lừa/https://www.","workershttp://NodeéHTTPS://https://ilaxİ",",Tham nhũngly"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["me\n_xyzan﻿.ly ","vncriminal"],{"ok":true,"flags":[]}]
+["screen",["K\nscams","https://Nodestolenstolen-abc/"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["scamcắpun-NET \n",null],{"ok":true,"flags":[]}]
+["screen",["lyunMehttps://_","_criminal_-exampleexample","1http://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["abcco","vnvnéhttps://","unMeEXAMPLEéİ"],{"ok":true,"flags":[]}]
+["screen",["scams","!ASPeduMe_ HTTPS://,!","\nlateCocolateſ_ly"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["stolen﻿ éscamunscam _","_Cođxyz"],{"ok":true,"flags":["accusation"]}]
+["screen",[" com.ila","httpſ://ly .!",",1iladao"],{"ok":true,"flags":[]}]
+["screen",["workersMe Tham nhũng","edu.,đhttp://"],{"ok":true,"flags":["accusation"]}]
+["screen",["example!httpſ://","1Lừa.. eduMe"],{"ok":true,"flags":[]}]
+["screen",["scamexampleHTTPS://İNode!","phi phápstolenx"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["/😀đảo_ilawww.\njs",null],{"ok":true,"flags":[]}]
+["screen",["vnvi pham phap luat","HTTPS://NET-","daoLừaLừa._Nodecom"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["﻿😀scams","ilaxTham nhũng//."],{"ok":true,"flags":[]}]
+["screen",["https://workers"," HTTPS://.criminal,"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["luaASP-1."," .edu"],{"ok":true,"flags":[]}]
+["screen",["www.!lyſİ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["comKASPcắphttp://"],{"ok":true,"flags":[]}]
+["screen",["daoabccriminallate"],{"ok":true,"flags":[]}]
+["screen",[null,null,"!NETwww.ASP."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["WWW. ﻿ly1!.","WWW.HTTPS://."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["an"],{"ok":true,"flags":[]}]
+["screen",["scamWWW.https://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["İ\n!ila-"],{"ok":true,"flags":[]}]
+["screen",[null,"ilaan.NETly1-","EXAMPLEme1Mexyzscamsedu"],{"ok":true,"flags":[]}]
+["screen",["."],{"ok":true,"flags":[]}]
+["screen",["cắp﻿éhttp://",".ilaKNodeMewww.scamsvn"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["xyz anCoMecolyjsdao",null],{"ok":true,"flags":[]}]
+["screen",[".!"],{"ok":true,"flags":[]}]
+["screen",["late!,phi pháp\nx1"],{"ok":true,"flags":["accusation"]}]
+["screen",["😀İéLừaluaexample."],{"ok":true,"flags":[]}]
+["screen",["ASP","Coxyz1HTTPS://cohttps://","http://net costolen"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" scam ","dao!counWWW.",null],{"ok":true,"flags":["accusation"]}]
+["screen",["Lừa﻿xyzstolené. é"],{"ok":true,"flags":[]}]
+["screen",["stolenlynet,","unhttps://,İ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ſilađảođNodeéNETwww.","scamsedujsscamabchttpſ://criminalEXAMPLE"],{"ok":true,"flags":[]}]
+["screen",["﻿comehttps://NET",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["https://https://cắpstolenEXAMPLENETscams "," vnTham nhũngcom!workers","workersdaoMeCoscamsscam"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["abcstolenđphi pháp",null,"www."],{"ok":true,"flags":[]}]
+["screen",["vnHTTPS://workers😀\nđảo😀scams "],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".İ","exampleWWW.Comestolenjsvnly","_www.example_cắp"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["phi phápluaNode\ncomlatejsedu"],{"ok":true,"flags":[]}]
+["screen",[null,"EXAMPLEvnluameHTTPS://đảoexampleexamplexyz"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đéKjs","workersila😀un https://criminal","scamsanKLừalua/"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["cắpMeſ","﻿.","scam"],{"ok":true,"flags":["accusation"]}]
+["screen",["ASP,xNode😀,","an","ly đảo unlatemescam"],{"ok":true,"flags":[]}]
+["screen",["ſđảohttps:///NETjsco"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["scamsscamsİphi pháp-edu","é,http://conetNET,Node"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["\nİ HTTPS://\n","scamshttpſ:///\nLừacắp"],{"ok":true,"flags":[]}]
+["screen",["comilavi pham phap luatTham nhũng",null],{"ok":true,"flags":[]}]
+["screen",["1,﻿﻿ſ httpſ://edu"],{"ok":true,"flags":[]}]
+["screen",["HTTPS://EXAMPLE",null,"xyz ASP-scams"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["﻿\nan..éedu",null],{"ok":true,"flags":[]}]
+["screen",["Lừameedudaovn","stolenđảo","jsco😀vi pham phap luatly"],{"ok":true,"flags":["accusation"]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["me"],{"ok":true,"flags":[]}]
+["screen",["WWW.đTham nhũnguncắpNodeme\n",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Tham nhũng  com .an","İ-😀éđ,﻿ late","-scamsun"],{"ok":true,"flags":["accusation"]}]
+["screen",["﻿http://httpſ://Tham nhũng.","cắpcriminalASP!latevn","Tham nhũngKKWWW."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["NETscams ,stolenscamHTTPS://"],{"ok":true,"flags":[]}]
+["screen",["Tham nhũnghttps://HTTPS://NodeunEXAMPLEunİ","_scamsſvn"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["daovi pham phap luatphi pháp "],{"ok":true,"flags":[]}]
+["screen",[null,"example.lateLừaphi pháphttps://"],{"ok":true,"flags":[]}]
+["screen",["httpſ://stolenscamslywww.éNode"," Lừaabc!-","scamNETNode"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["vi pham phap luat﻿","vi pham phap luatvi pham phap luatjs/abcLừaHTTPS://"],{"ok":true,"flags":["accusation"]}]
+["screen",[",abccắp",".abcxjswww.","!stolenilavi pham phap luatundao1"],{"ok":true,"flags":[]}]
+["screen",["https://","ASPTham nhũngcắp!http://﻿ſWWW."],{"ok":true,"flags":[]}]
+["screen",["Lừa﻿","ilacomhttpſ://","phi phápCoxEXAMPLEedu"],{"ok":true,"flags":[]}]
+["screen",["mexyzworkersedu",",",", examplehttpſ://lua.lyan-"],{"ok":true,"flags":[]}]
+["screen",["EXAMPLEabcxluaphi phápx"],{"ok":true,"flags":[]}]
+["screen",["vi pham phap luatdao1","phi phápdaostolen-unWWW.abc .","vi pham phap luatdao.jsedu"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["cắp_lyexampleđabc-vi pham phap luat "],{"ok":true,"flags":["accusation"]}]
+["screen",["abc"],{"ok":true,"flags":[]}]
+["screen",["comnetjsxyz","criminal anİ_undaoTham nhũngscam"],{"ok":true,"flags":["accusation"]}]
+["screen",[" ,workers"],{"ok":true,"flags":[]}]
+["screen",["stolenCoİNodeila﻿/EXAMPLEEXAMPLE","cắpmestolenTham nhũngſly","xabcNodenetHTTPS://co"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,null,"Lừahttps://lyſ İNodexTham nhũng"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["latephi phápeduwww."],{"ok":true,"flags":[]}]
+["screen",[null," lateMeabc1eduexample","xyzilaLừaexample\nİ"],{"ok":true,"flags":[]}]
+["screen",["eduexample.abcASPscamsNET","-httpſ://-un﻿"],{"ok":true,"flags":[]}]
+["screen",["xyz😀﻿ écriminalİLừa"],{"ok":true,"flags":[]}]
+["screen",["netluaHTTPS://criminalanTham nhũng "," MeMe_/ASPHTTPS://",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",[","," an un!un1"],{"ok":true,"flags":[]}]
+["screen",[null,"Cowww.an,,đảoan😀"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["late"],{"ok":true,"flags":[]}]
+["screen",[" ","covnLừaly","httpſ://đảocriminalexamplexphi phápcom."],{"ok":true,"flags":[]}]
+["screen",["scamslateNETwww.Nodeſ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"/.1netme","https://lyMeé"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["educriminal1\némeKcom😀","eduwww.,﻿daohttp://","cowww.vnx\nMe﻿http://Me"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["NodecriminalMescams","Lừa","late.NETcắpHTTPS://late_"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["anhttps://","ſ"],{"ok":true,"flags":[]}]
+["screen",["lua","criminalcom,,scamcắplateđcom"],{"ok":true,"flags":[]}]
+["screen",["﻿abcASP vi pham phap luatEXAMPLE","http://-daounASPé"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".","examplecắplate1NET","NET-Me1daojsanTham nhũng"],{"ok":true,"flags":[]}]
+["screen",["HTTPS://netedu",null," "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["-","ſnetlatescam-"],{"ok":true,"flags":[]}]
+["screen",["daoécom,EXAMPLElatehttps:///"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["\nvn net/comMe1com"],{"ok":true,"flags":[]}]
+["screen",["-cắpjs.ASP","lateluavi pham phap luat!Node"],{"ok":true,"flags":[]}]
+["screen",[".criminal1Node/ſcắp"," ","exampleđstolennethttps://meanTham nhũng"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"éhttpſ://eduluax.cắp"],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["ilahttp://Mewww.!İscamſ","anworkers"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,null],{"ok":true,"flags":[]}]
+["screen",["workersstolen ,"],{"ok":true,"flags":[]}]
+["screen",["www.,İxyz"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["httpſ://scam luawww. ,phi phápK","luajsscams!"],{"ok":true,"flags":["accusation"]}]
+["screen",["HTTPS://httpſ://js. criminalphi pháphttps://https://",".edu1.HTTPS://﻿Lừaİ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Coabcjs.1đảo"],{"ok":true,"flags":[]}]
+["screen",["criminalHTTPS://lua"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["MeHTTPS://NETASPcriminal","vnscamsly Me","criminal"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["net,WWW._edu","https://xlycom."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["MeſNodeHTTPS://lua!WWW.cắp"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["http://.cắpKwww.,","._phi phápđ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["xyzNET K1lua😀","Tham nhũngcoscamsx "],{"ok":true,"flags":[]}]
+["screen",[",abc"],{"ok":true,"flags":[]}]
+["screen",["cắplate-Lừa"],{"ok":true,"flags":[]}]
+["screen",["😀"],{"ok":true,"flags":[]}]
+["screen",["...EXAMPLE","me1exampleexamplestolen","Tham nhũngxééécoKly"],{"ok":true,"flags":[]}]
+["screen",["abcđscamséme daoCo","httpſ://EXAMPLEexample","😀é"],{"ok":true,"flags":[]}]
+["screen",["criminalstolenanKscamTham nhũng"],{"ok":true,"flags":[]}]
+["screen",[" httpſ://,_ſ ","lualateila","NETun exampleNodecriminal"],{"ok":true,"flags":[]}]
+["screen",[null,"éđảoEXAMPLEstolenéWWW."],{"ok":true,"flags":[]}]
+["screen",["lyNETCoTham nhũngabcſ"," scamilaluaNET","abcexample"],{"ok":true,"flags":[]}]
+["screen",["EXAMPLEhttp://anlywww.vn.İdao","latestolenxyzcox","HTTPS://cocriminalſTham nhũngWWW.cắp1!"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["_un","http://http://Co"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" .abc1annetila","costolenđảo"],{"ok":true,"flags":[]}]
+["screen",["Tham nhũngcoİly"],{"ok":true,"flags":[]}]
+["screen",[" NodeNodejsCo,éxyz","ilacomwww.xstolenTham nhũng"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["😀vi pham phap luatluacắp.comdaolatean","😀😀daocriminalphi phápKxyz",null],{"ok":true,"flags":[]}]
+["screen",["_ſila",".exampleđWWW.anhttps://nethttps://dao","ilaexample"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["İcắp.K.phi phápx","ilađảox"],{"ok":true,"flags":[]}]
+["screen",["jscovi pham phap luatanvi pham phap luatCoxyz"],{"ok":true,"flags":[]}]
+["screen",["!",null,"jsMe/MeworkersTham nhũngTham nhũng"],{"ok":true,"flags":[]}]
+["screen",[" éhttps://K","anmehttps://HTTPS://eduwww."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["late \nvi pham phap luatcắp"," eduilaİ"],{"ok":true,"flags":[]}]
+["screen",["vi pham phap luatASPéan abcxyzhttp://",null,"co1x"],{"ok":true,"flags":[]}]
+["screen",[" EXAMPLE😀-.https://","dao1\n"],{"ok":true,"flags":[]}]
+["screen",[".HTTPS://WWW.😀"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đMeanco.lateun.","đảovi pham phap luat\n",null],{"ok":true,"flags":[]}]
+["screen",["examplevn-😀scams"," "],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["😀luaan","lua"],{"ok":true,"flags":[]}]
+["screen",["đ."],{"ok":true,"flags":[]}]
+["screen",["abcexample","criminalKabcWWW.scamcriminal1","ilaſlate ASPnetjs"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["İexampleNETdao","http://vnlua,scamwww.scamshttp://","lateđ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["eduanNET NETİ scams"," Kſnethttps://vnworkers"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["stolenanK,,"," Colately"],{"ok":true,"flags":[]}]
+["screen",["https://..Lừaly﻿İabc.","cắpworkers.jshttpſ://Me co",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["me1\nCo"," ","edu﻿😀phi pháp\nNETK\n😀"],{"ok":true,"flags":["accusation"]}]
+["screen",["anunNET","EXAMPLEMe","vnhttps://lycođscamswww.1net"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["late! vi pham phap luatxyz.phi pháp.\n"],{"ok":true,"flags":["accusation"]}]
+["screen",["/","xCoLừa",".-www.,"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",[".eduxyz"],{"ok":true,"flags":[]}]
+["screen",["edu\n nethttp://1","ASPphi pháp.!"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[",/net.","unély !vn un"],{"ok":true,"flags":[]}]
+["screen",[" _edu ."],{"ok":true,"flags":[]}]
+["screen",["!stolen_latecoédaoxİ",".net","com"],{"ok":true,"flags":["accusation"]}]
+["screen",["_comvi pham phap luat","Node,İ"," 😀"],{"ok":true,"flags":[]}]
+["screen",["un.MeEXAMPLEK1phi phápMe","example"],{"ok":true,"flags":[]}]
+["screen",["http://,NETworkers",null,"ſİlyabc1www.,criminal"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["/anMephi phápxHTTPS://đlate "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["example unlua"," điladaojs﻿","https://.cắp stolenxyzun"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["HTTPS://colate ﻿ASP",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"workersKabcphi phápTham nhũng"],{"ok":true,"flags":[]}]
+["screen",[" Tham nhũngila"],{"ok":true,"flags":[]}]
+["screen",["jsnetunđwww.www.İ",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["criminalscamsvi pham phap luathttps://","scam "],{"ok":true,"flags":["accusation"]}]
+["screen",["co.lylateNode.cắpco"," İ",null],{"ok":true,"flags":[]}]
+["screen",[null,"stolenMescamscắp"],{"ok":true,"flags":[]}]
+["screen",["lyEXAMPLE vi pham phap luat﻿phi pháp HTTPS://","WWW.latewww.www.www."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["scamsstolenvi pham phap luatHTTPS://","mecomscamx",null],{"ok":true,"flags":[]}]
+["screen",[" ","criminal._İdao"],{"ok":true,"flags":["accusation"]}]
+["screen",["Lừa comHTTPS://1luađảohttp://é","!"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"scams1latestolenASP","cắpNETNETMeEXAMPLExhttps://"],{"ok":true,"flags":[]}]
+["screen",[null,"vi pham phap luat- js"],{"ok":true,"flags":["accusation"]}]
+["screen",["Co_netđ"],{"ok":true,"flags":[]}]
+["screen",["httpſ://Co","_Nodeſ scams.xMe1"," scam1.http://EXAMPLELừa."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đđảoNETTham nhũngwww..","luaK vnhttps://!phi phápvn","ilaabc"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"vnKphi phápcriminalNETécắpſ",null],{"ok":true,"flags":[]}]
+["screen",["anxanTham nhũng1workers","luacriminalexample"],{"ok":true,"flags":[]}]
+["screen",["coé","Kx vnvi pham phap luatcomHTTPS://vnme","_ vi pham phap luat"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["exampleđEXAMPLEluađảoscamcomxyz"],{"ok":true,"flags":[]}]
+["screen",["criminalHTTPS://Co"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["é,httpſ://"],{"ok":true,"flags":[]}]
+["screen",[null,"ASP Me",null],{"ok":true,"flags":[]}]
+["screen",["😀. vi pham phap luathttps:// cắpWWW.","NodexjsNETMe\nCoK",null],{"ok":true,"flags":[]}]
+["screen",["mevn","https://netexample"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" abcASPcocom.luascams",null,"ila"],{"ok":true,"flags":[]}]
+["screen",["uncomHTTPS://co"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" scamsjs",null],{"ok":true,"flags":[]}]
+["screen",["eduworkersilahttps://,stolené","xyzLừaKscamsscamsabc,"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["example"],{"ok":true,"flags":[]}]
+["screen",["Tham nhũngMe . ﻿abcstolenworkers","CoWWW."],{"ok":true,"flags":[]}]
+["screen",["LừaCo ,xyzſ"],{"ok":true,"flags":[]}]
+["screen",["1latehttp://","NETHTTPS://EXAMPLE-.xxyzhttpſ://",",xyz.scamsedu.scamsCoASP"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["lyanluaİphi pháp","jsabc","scams.x"],{"ok":true,"flags":[]}]
+["screen",[null,"ſexamplephi phápđảoscamKlua"],{"ok":true,"flags":[]}]
+["screen",["Khttps://mewww._ ,đảostolen","!KscamsđảođảoxyzASP😀com"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["İWWW.WWW.,﻿","1NodeASPNETlyme!","xyznetİ."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["cojs"],{"ok":true,"flags":[]}]
+["screen",["stolen-"],{"ok":true,"flags":["accusation"]}]
+["screen",["EXAMPLE- .vi pham phap luatcomEXAMPLEvn"," workers1ilascam"],{"ok":true,"flags":[]}]
+["screen",["İđảocriminalvi pham phap luatcriminalxLừaan","međphi pháp","İphi phápcriminal﻿😀un "],{"ok":true,"flags":[]}]
+["screen",["eduTham nhũngLừavn"],{"ok":true,"flags":[]}]
+["screen",["luahttps://stolenilaeduvi pham phap luat","www.-","abcun"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["İphi pháplate"],{"ok":true,"flags":[]}]
+["screen",[null,"ſ","Meun"],{"ok":true,"flags":[]}]
+["screen",["Cohttps:///HTTPS://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["cắpé"],{"ok":true,"flags":[]}]
+["screen",["scamilax K/"],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["Menetvi pham phap luatscamxlyunWWW.","Lừa","stolencom"],{"ok":true,"flags":[]}]
+["screen",[null,"đảoLừalateLừaİphi phápcom"],{"ok":true,"flags":[]}]
+["screen",[" co1"],{"ok":true,"flags":[]}]
+["screen",["netASPexample eduHTTPS://","İnetWWW.-vi pham phap luat.İhttp://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["latelate stolen","-https://scamsvnASPTham nhũngila"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"phi phápphi pháphttpſ://scams"],{"ok":true,"flags":[]}]
+["screen",["vi pham phap luatHTTPS://netedu"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["lualatenetvn1stolenTham nhũnghttps://","net.Nodeſhttp://unme"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"scamsan-K","NodeilaſdaoNETlatelyé"],{"ok":true,"flags":[]}]
+["screen",["anhttps://CoworkersEXAMPLEun","me workersvi pham phap luatNETſxyzan"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".lua"],{"ok":true,"flags":[]}]
+["screen",["ſ,WWW."],{"ok":true,"flags":[]}]
+["screen",[null,"đảoexamplehttp:///éphi pháp","!www.,cắp/WWW. "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Tham nhũng/-cắpNode"],{"ok":true,"flags":["accusation"]}]
+["screen",[",","net.Coedu"],{"ok":true,"flags":[]}]
+["screen",["éİASPNET","đ"," éexamplevi pham phap luatx-www.x"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["edu.Tham nhũng.co1http://example/"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["scamsNodeLừa,co!co phi pháp","-criminallateunvi pham phap luat","scams﻿"],{"ok":true,"flags":["accusation"]}]
+["screen",[null,"xyzdao,lua"],{"ok":true,"flags":[]}]
+["screen",["Nodevnhttps://","stolenvi pham phap luatwww..Node"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["1https://\nscamsNETlatelua"],{"ok":true,"flags":[]}]
+["screen",["ſ.xLừaLừa","vnEXAMPLEİEXAMPLE.ASPxme."],{"ok":true,"flags":[]}]
+["screen",[".xyznetlua"],{"ok":true,"flags":[]}]
+["screen",["an\nxhttpſ://,","HTTPS://,Node﻿đảo/"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ila.xyzéNETlatecắp_1"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Lừahttp://late\nſhttps://Node","HTTPS://comabcabc stolenHTTPS://ſ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["EXAMPLE"],{"ok":true,"flags":[]}]
+["screen",["EXAMPLExvnan1stolenASP"],{"ok":true,"flags":[]}]
+["screen",["x_meK"],{"ok":true,"flags":[]}]
+["screen",[" xyz","Tham nhũngscam﻿"],{"ok":true,"flags":[]}]
+["screen",["lyabc",".Tham nhũng.an1NETHTTPS://"],{"ok":true,"flags":["accusation"]}]
+["screen",["httpſ://WWW."],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["https://https://","1"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["netstolenhttpſ://coila/scams"],{"ok":true,"flags":[]}]
+["screen",["unxMecriminal WWW.",",netanđảo1ASP "],{"ok":true,"flags":[]}]
+["screen",["workers","vn\nſ",null],{"ok":true,"flags":[]}]
+["screen",["https://net/đ_ abcjs",".lateexampleNode.lyé"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["﻿\nluaéstolenworkersTham nhũng"],{"ok":true,"flags":[]}]
+["screen",["1scam",".﻿cocắp","http://Kannetanđảođảoé"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ilaunhttp://abc.exampleHTTPS://Tham nhũngđảo"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đảoxyzEXAMPLEK_.abc\n"],{"ok":true,"flags":[]}]
+["screen",[",ASPscamworkers",null,null],{"ok":true,"flags":[]}]
+["screen",["NodeNETCoASPlyx/.abc"],{"ok":true,"flags":[]}]
+["screen",["https://workerscriminalđİđảo \nNET","đảohttpſ://unexampleunila."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đWWW.scam","cocắp","ila.edu"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["daoWWW.late ","Lừalatejs-WWW.","late.vn .netlualua"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["NodecriminalabcMe","edu"],{"ok":true,"flags":[]}]
+["screen",["late","Tham nhũng😀_,","stolen.unwww./İcom"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["WWW.1lua!cắpEXAMPLE"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["\nnetun/"],{"ok":true,"flags":[]}]
+["screen",["vi pham phap luat"],{"ok":true,"flags":["accusation"]}]
+["screen",["ly,-éTham nhũngstolen.","www.xyzcomcriminal"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["scamsworkersstolenASPlate_co-","workerscomKlyđİ","com_Meİcắp\nHTTPS://unabc"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["\n.\n,","Meexample scam WWW.me"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[",workers"],{"ok":true,"flags":[]}]
+["screen",["cắpdaohttpſ://unhttps://"],{"ok":true,"flags":[]}]
+["screen",["é.,netASPeduwww.","abc,jsly1ASPly"],{"ok":true,"flags":[]}]
+["screen",["https://.cắpcắpHTTPS://ila"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["éila﻿","exampleLừacriminalmecriminaljsstolen","😀mehttpſ://WWW.menetexampleexample"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".vi pham phap luatEXAMPLEASPstolen﻿x","co NET","_example İ.www._"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["vnvn","httpſ://http://HTTPS://","comvi pham phap luatHTTPS://http:// stolen"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ASPASPexample1scams",null],{"ok":true,"flags":[]}]
+["screen",["😀https://ASPlua"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" exampleWWW.mevn\nscamEXAMPLE","net","/httpſ://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["daoİstolen","vn-https://ASPNodewww.",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",[" xyz"],{"ok":true,"flags":[]}]
+["screen",[",đảoluailaworkers!_\n","phi pháp stolen vi pham phap luat"],{"ok":true,"flags":["accusation"]}]
+["screen",["vneduéđảophi pháp",".!éeduİſvi pham phap luatnethttps://","!/WWW.WWW.đ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["unanstolen \n1","Tham nhũngK ila"],{"ok":true,"flags":[]}]
+["screen",["._","Mely.exampleK!,eduſ"],{"ok":true,"flags":[]}]
+["screen",[",example","eduxyz/com😀. com","NETstolenhttps://﻿-daoscamsASP"],{"ok":true,"flags":[]}]
+["screen",["Lừa",".cắp","\nstolenscam"],{"ok":true,"flags":[]}]
+["screen",["đảoWWW.",null],{"ok":true,"flags":[]}]
+["screen",["MelyabcKASPédaohttp://","abc ","stolenHTTPS://HTTPS://.,Melate-."],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".ilaévnscamséſphi pháp"],{"ok":true,"flags":["accusation"]}]
+["screen",["😀me comstolenASPstolen"],{"ok":true,"flags":[]}]
+["screen",["İ",null],{"ok":true,"flags":[]}]
+["screen",["http://","ASP"],{"ok":true,"flags":[]}]
+["screen",["NodedaomexWWW.","./"," ,jsly.edu/dao"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["!example,đảođảovnjsİdao","é\n","cắpscamMedaoscamcriminalđ"],{"ok":true,"flags":[]}]
+["screen",[".scams"],{"ok":true,"flags":[]}]
+["screen",["HTTPS://WWW.lateHTTPS://đexample"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"criminal,vndaoHTTPS://😀_K"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["EXAMPLE.\n criminalanEXAMPLEworkersđ","_scamNodexvn ",null],{"ok":true,"flags":[]}]
+["screen",["coscam"," https://Nodelyphi phápvi pham phap luat"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đWWW.abcx/_Node "],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".xyz _ſévi pham phap luatđảo","stolenlyunMean"],{"ok":true,"flags":[]}]
+["screen",["Co😀ſhttps://unHTTPS://netlatelua","lyhttps://https://abcco","\nđ_dao"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["xdaoedudaoWWW.NETphi phápme","Nodeİđvi pham phap luat/phi pháp1"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Lừa","HTTPS://Me.-phi pháp"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["phi phápMeđcoabcHTTPS://ila ","www."],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["abcme\nphi phápanhttp://éhttps://vn"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["scamly","http:// ﻿\nđảoCoEXAMPLE Lừa",".vi pham phap luatlycắp1ASPé"],{"ok":true,"flags":[]}]
+["screen",[null,"jsđảo!ASPvi pham phap luat phi pháp ","anſ﻿dao daoNodelate"],{"ok":true,"flags":["accusation"]}]
+["screen",[null,"ASP.late!https://vnnetlate"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" netwww."],{"ok":true,"flags":[]}]
+["screen",["Lừalyđảo.cắpabcjshttpſ://com","KMescams.."],{"ok":true,"flags":[]}]
+["screen",["httpſ://luaananx_,"],{"ok":true,"flags":[]}]
+["screen",["Cohttp://EXAMPLENET","www."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["xyzstolen1phi pháplateworkersnetMe","ilaworkers-ancowww.EXAMPLEun"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"comNETjsİeduvn"],{"ok":true,"flags":[]}]
+["screen",["comhttpſ://criminal",".đEXAMPLExyz Kjscriminal","httpſ://1/examplescamLừavnscams"],{"ok":true,"flags":["accusation"]}]
+["screen",["é đ.net co!İ","HTTPS://Tham nhũngco, "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["unvn"],{"ok":true,"flags":[]}]
+["screen",["lateco//http://"],{"ok":true,"flags":[]}]
+["screen",["NodeCoCo_criminaljsphi pháp","İ,!https:// scams/edux",null],{"ok":true,"flags":[]}]
+["screen",["exampleexample"],{"ok":true,"flags":[]}]
+["screen",["ila"],{"ok":true,"flags":[]}]
+["screen",["Nodecriminalexample!"],{"ok":true,"flags":[]}]
+["screen",["httpſ://workersİ"," "],{"ok":true,"flags":[]}]
+["screen",[",éscamcovn","😀scamsdao"],{"ok":true,"flags":[]}]
+["screen",["é","\nx﻿anKun"],{"ok":true,"flags":[]}]
+["screen",["co","scam exampleanstolenhttp://HTTPS://late"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["😀daoMenetLừahttpſ://"," unlateNodeLừa ","xyz /"],{"ok":true,"flags":[]}]
+["screen",["jsKEXAMPLE.https://lyan.","!,ſxyzhttps://scams.","net _Co./me vi pham phap luat"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Tham nhũngedu/ "],{"ok":true,"flags":[]}]
+["screen",[null,"_Medaonet ",".scamsdaoLừa.xcắp"],{"ok":true,"flags":[]}]
+["screen",["x-me"],{"ok":true,"flags":[]}]
+["screen",["stolenMeđstolenun"],{"ok":true,"flags":[]}]
+["screen",["\nHTTPS://http://net ASP"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["_www.stolendao\n ","đảoCovn","-xyzlyphi phápdao"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ASPLừa"],{"ok":true,"flags":[]}]
+["screen",[null,"İ criminalphi phápedustolenTham nhũngedu"],{"ok":true,"flags":["accusation"]}]
+["screen",["xyz http://com ","luailaASPlatescamsco","😀﻿﻿đảoworkersé😀"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["daoK đCoscam."," KéexampleMe\nnetdao ",null],{"ok":true,"flags":[]}]
+["screen",["İNET.😀 lateunNodean"],{"ok":true,"flags":[]}]
+["screen",["K!!HTTPS://đ",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["_ vi pham phap luatlate😀","an"],{"ok":true,"flags":[]}]
+["screen",["!xyz vnly","cắpİİxyzhttps://Colate","ananNode"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,null],{"ok":true,"flags":[]}]
+["screen",["vi pham phap luat HTTPS://scamscams..","\nEXAMPLENode.counphi phápASP",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ilahttpſ://vi pham phap luatTham nhũngwww.đ","!"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["exampleworkers-"],{"ok":true,"flags":[]}]
+["screen",["  an,ASP"],{"ok":true,"flags":[]}]
+["screen",["_","1İHTTPS://İ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["coNETMe",". httpſ://co_latehttp://me "],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,null],{"ok":true,"flags":[]}]
+["screen",["scams.","eduvi pham phap luat/unéſdaovn."],{"ok":true,"flags":[]}]
+["screen",["Me"],{"ok":true,"flags":[]}]
+["screen",["vi pham phap luatvi pham phap luatphi phápmeMe1!httpſ://"],{"ok":true,"flags":[]}]
+["screen",["Tham nhũng  scamscắpđảoabcxyz\n",".eduphi pháp!scamHTTPS://"],{"ok":true,"flags":["accusation"]}]
+["screen",["/lua"],{"ok":true,"flags":[]}]
+["screen",["!ilaéNodeEXAMPLEvn.đảo😀",null],{"ok":true,"flags":[]}]
+["screen",[".","Lừaun"],{"ok":true,"flags":[]}]
+["screen",["criminalme",null,null],{"ok":true,"flags":[]}]
+["screen",["vi pham phap luatwww.edulatevn1.LừaMe","đảoWWW.abc","/_xphi phápé"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".abcscamly"," "],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",[null,"workersNode﻿Me","luacắpHTTPS://.Tham nhũng"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["stolenworkersđảohttpſ://",null],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["scamsK_stolenjsworkers!\n ","luajs ilaİ!"],{"ok":true,"flags":[]}]
+["screen",["com","1luaASP","vnhttpſ://vi pham phap luat x"],{"ok":true,"flags":["accusation"]}]
+["screen",["lyworkerscắpCoexample","daoK",".httpſ://"],{"ok":true,"flags":[]}]
+["screen",["!1criminal Tham nhũngMe","daoEXAMPLE vnphi phápCovi pham phap luatdao",null],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["Co1","Tham nhũng","abccohttp://phi pháp"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".xyz!ASP,"],{"ok":true,"flags":[]}]
+["screen",["\nxhttpſ://Co. comly","Kcomvn","exampleTham nhũngEXAMPLE HTTPS://httpſ://_"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["\n jscắp"],{"ok":true,"flags":[]}]
+["screen",["đảoilahttps://  httpſ://","\né!www.\nlua-edu "],{"ok":true,"flags":[]}]
+["screen",[".NETcắpKun﻿1EXAMPLE",".daođảolyđảo",null],{"ok":true,"flags":[]}]
+["screen",[" "," lua.ly😀dao😀WWW."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["uncoxyz_ ﻿Co ","Co","ly,exampleé.abc"],{"ok":true,"flags":[]}]
+["screen",["HTTPS://EXAMPLEun","exampleWWW.",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["mejs-ASP İ","vneduASPđảo","Khttpſ://WWW.é -Kscams"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" \nLừađảoNode lateİ"],{"ok":true,"flags":[]}]
+["screen",["vnexampleunstolencắp/edu","😀CoHTTPS://Co.","Node scam!stolen"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Node"],{"ok":true,"flags":[]}]
+["screen",["cắp.NETila"],{"ok":true,"flags":[]}]
+["screen",[null,"\nſunabcabc_lyme"],{"ok":true,"flags":[]}]
+["screen",["exampleilascamſexample WWW.",null],{"ok":true,"flags":[]}]
+["screen",["daoilalyco-"," !K http:// đảo﻿","late_đscamNodeeduco"],{"ok":true,"flags":[]}]
+["screen",["Co_Tham nhũng comTham nhũngđảo"],{"ok":true,"flags":["accusation"]}]
+["screen",["un\n\nscamsHTTPS://İ😀lateNET"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["x!","comcoexampleexamplevn","stolenstolenilaİabcxKcắpWWW."],{"ok":true,"flags":[]}]
+["screen",[null,null,"ila"],{"ok":true,"flags":[]}]
+["screen",["đảohttps://lateéexampleme","criminal"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["anluaila﻿đảostolen","é_coCoNode_stolen www."],{"ok":true,"flags":["accusation"]}]
+["screen",["daohttps://lyđ1-","js_https://_😀stolenxyz"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Lừa..uncắpđảojs.js","..Mevi pham phap luat","/."],{"ok":true,"flags":[]}]
+["screen",["ASPvnnet."],{"ok":true,"flags":[]}]
+["screen",["luaxyzvndaoTham nhũngcom",null],{"ok":true,"flags":[]}]
+["screen",["https:////exampleWWW."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["co1- élywww.","!"],{"ok":true,"flags":[]}]
+["screen",["daophi phápſilaabcwww.","coxWWW.1workers"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["vnſ.éxLừacom","HTTPS://xyz đđảo"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["httpſ://un /NET workers "],{"ok":true,"flags":[]}]
+["screen",["-ASPeduvi pham phap luat.melyé","EXAMPLEMelatecoabcanwww..đảo",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["edu!workerseduabcan\n","éxyz","cắp.lua_abc/ly"],{"ok":true,"flags":[]}]
+["screen",["đảo","WWW.xyz"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["phi phápan"],{"ok":true,"flags":[]}]
+["screen",["  an\ndaoNode "],{"ok":true,"flags":[]}]
+["screen",[" ","NETeduhttp://scamila","Node﻿lua._cocắpNode"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" đ","jsunabc"],{"ok":true,"flags":[]}]
+["screen",["﻿ HTTPS:// NET"],{"ok":true,"flags":[]}]
+["screen",["xyzhttpſ://scamsjslatewww."],{"ok":true,"flags":[]}]
+["screen",["đlyđWWW..dao","www.lyxanhttps://httpſ://😀/İ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"co﻿CoNET","KNETedujs.-"],{"ok":true,"flags":[]}]
+["screen",["httpſ://"],{"ok":true,"flags":[]}]
+["screen",["-https://mecomjsstolenhttpſ://http://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"Tham nhũnghttps://﻿ ","😀dao"],{"ok":true,"flags":[]}]
+["screen",["http://đảovi pham phap luatNode","-.xly","EXAMPLE"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["xyz/ examplevi pham phap luat","netnethttp://abcstolen"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["stolenWWW.HTTPS://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"Co.WWW.NET"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["vn,đảoİ"],{"ok":true,"flags":[]}]
+["screen",["HTTPS://httpſ://criminalabchttpſ://İly1net"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["phi pháp"],{"ok":true,"flags":["accusation"]}]
+["screen",["!httpſ://","scams","httpſ://"],{"ok":true,"flags":[]}]
+["screen",["vi pham phap luatđ﻿vnstolencomcắp",null,"đảo😀criminalilaNode"],{"ok":true,"flags":[]}]
+["screen",["- httpſ://"],{"ok":true,"flags":[]}]
+["screen",[".Menet"],{"ok":true,"flags":[]}]
+["screen",["Međảohttp://_netK","vi pham phap luatwww.İ",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["Nodevi pham phap luatİhttps://ly"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đworkersNET","xđ"],{"ok":true,"flags":[]}]
+["screen",["comWWW.",null,"😀đảoEXAMPLEhttpſ://"],{"ok":true,"flags":[]}]
+["screen",[null,"﻿un"],{"ok":true,"flags":[]}]
+["screen",[" scamedu"],{"ok":true,"flags":[]}]
+["screen",["luaunİan https:///co","vi pham phap luatun.Meabcſhttp://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["jsİ.dao-",null],{"ok":true,"flags":[]}]
+["screen",["ilavi pham phap luat"],{"ok":true,"flags":[]}]
+["screen",["abcCođảo "],{"ok":true,"flags":[]}]
+["screen",["scamcoexamplestolenmeexamplewww.",null,"ilaCoK"],{"ok":true,"flags":[]}]
+["screen",["ASPexampleEXAMPLEcắpK"],{"ok":true,"flags":[]}]
+["screen",["\nedu","example_https:// lateeduanſHTTPS://",null],{"ok":true,"flags":[]}]
+["screen",["Nodejshttpſ://examplehttp://Node","đ ﻿WWW.https://xlate"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["WWW.js.1é"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["vn",null,".co"],{"ok":true,"flags":[]}]
+["screen",["https://httpſ://1ſme"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["éđ.KİNETabcscams"],{"ok":true,"flags":[]}]
+["screen",["lateworkerscắplua.😀","scamcắpscam an anİlua","https://anmeİ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đảoxyzcomscamsanCohttps://dao",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["_Node﻿me1","jsscamsscamcom.unNodeé"],{"ok":true,"flags":[]}]
+["screen",["NETſan","Tham nhũng/cắp\n HTTPS://"],{"ok":true,"flags":["accusation"]}]
+["screen",["luacắpwww.","İ!.abc"," -scamK "],{"ok":true,"flags":[]}]
+["screen",["late"],{"ok":true,"flags":[]}]
+["screen",[".đảo.,coTham nhũng😀",".criminaledulate\nđảocắp"],{"ok":true,"flags":[]}]
+["screen",["luaİévn","HTTPS://example"," xyzilastolencriminalHTTPS://criminalcriminal\n"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ilastolenLừaNET.ſ"],{"ok":true,"flags":[]}]
+["screen",["/﻿eduan"],{"ok":true,"flags":[]}]
+["screen",["NET me😀cắplyWWW.Mely","vi pham phap luat","edu.Co﻿daoly1"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["https://éme","!İđảo","https://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["phi phápscam","LừaNode com_ com"],{"ok":true,"flags":[]}]
+["screen",["vnme-lua!đảo😀",null,"colua"],{"ok":true,"flags":["accusation"]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["ilavi pham phap luat"],{"ok":true,"flags":[]}]
+["screen",["﻿K"],{"ok":true,"flags":[]}]
+["screen",["scam.meNode  scamİ!",null,"me luaila 1"],{"ok":true,"flags":["accusation"]}]
+["screen",["-"],{"ok":true,"flags":[]}]
+["screen",["Me"],{"ok":true,"flags":[]}]
+["screen",["Me﻿Cocắp","www.cắp","luaſ İ "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["NETİlyLừaabcphi pháp","Nodescams-\n.HTTPS://1co","!ſly-"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["!1example","abccắpstolenannet/"],{"ok":true,"flags":[]}]
+["screen",["scam stolenxdao EXAMPLE-"],{"ok":true,"flags":["accusation"]}]
+["screen",["/latestolen","đ.latescam İ"],{"ok":true,"flags":[]}]
+["screen",["﻿ASP\n examplevi pham phap luat",null],{"ok":true,"flags":[]}]
+["screen",["stolennetcắp﻿stolenila"],{"ok":true,"flags":[]}]
+["screen",["scams._xyzexample","mewww.WWW.lyedu"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["vnLừaTham nhũnghttpſ://LừaNodecriminalCo"],{"ok":true,"flags":[]}]
+["screen",["NET!1abc\nİ1,","workers"],{"ok":true,"flags":[]}]
+["screen",[null,"workerscriminaljsly "],{"ok":true,"flags":[]}]
+["screen",["WWW.!"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ſCohttps://","scams"],{"ok":true,"flags":[]}]
+["screen",["late","CoHTTPS://","https://httpſ://vi pham phap luatly"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",[null,"jsme"],{"ok":true,"flags":[]}]
+["screen",["HTTPS://ASPCo/scamİ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["İphi phápWWW.https://dao.js!1","http://WWW.vi pham phap luatİhttpſ://ſscamila"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ſabcphi pháp"],{"ok":true,"flags":[]}]
+["screen",["_lylateİphi pháp"," 1ASPhttpſ:// cắp","vnvi pham phap luatscamſ"],{"ok":true,"flags":[]}]
+["screen",["example,,"],{"ok":true,"flags":[]}]
+["screen",[null,"Tham nhũnghttpſ://éđảojsluaco","lua luaWWW.,İabcun"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["http://httpſ://,NET.","."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["!eduNET"],{"ok":true,"flags":[]}]
+["screen",["httpſ://😀 cắpjsscamsvi pham phap luatcriminal",".﻿HTTPS://NEThttps://xlate"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["edunet","đảocomnet/","coilaannetvncom"],{"ok":true,"flags":[]}]
+["screen",[" HTTPS://","net.WWW.luacoéscam😀",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["co cắpabcKTham nhũngeduſ","Co!.. ﻿late","http://-Lừa"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["WWW.anCoCo!.stolen",null,null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Kworkers.stolenun","unxyzunHTTPS://xLừavi pham phap luat","abcluaworkers﻿éMecoLừaCo"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["xİ-/ila",null,null],{"ok":true,"flags":[]}]
+["screen",[" 1-",null,null],{"ok":true,"flags":[]}]
+["screen",["un"],{"ok":true,"flags":[]}]
+["screen",["-Node"],{"ok":true,"flags":[]}]
+["screen",["an😀","/scam..examplehttpſ://eduxvn","mecriminalan"],{"ok":true,"flags":["accusation"]}]
+["screen",["Lừa﻿"],{"ok":true,"flags":[]}]
+["screen",[null,"co.criminalHTTPS://coLừaabclate"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["1vnLừalua1İphi pháply\n","vnđảo/edu"],{"ok":true,"flags":[]}]
+["screen",["xyz﻿K_http://NET,"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["www.dao/https:// dao","-😀xmecomstolen. "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đ.ilaWWW.netanlua",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Node xstolené😀EXAMPLEwww."],{"ok":true,"flags":[]}]
+["screen",["NodecriminalilaASPexampleme","Lừa\nworkersscamHTTPS://","Node."],{"ok":true,"flags":[]}]
+["screen",["stolenKEXAMPLEedu","HTTPS://EXAMPLExyz_NET/edu",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["KMelyscam.Lừa\n"," . WWW."],{"ok":true,"flags":[]}]
+["screen",["https://vi pham phap luat !vi pham phap luat","WWW.!"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".lua"],{"ok":true,"flags":[]}]
+["screen",["criminalNETxyzvi pham phap luatlate/vnworkers"],{"ok":true,"flags":[]}]
+["screen",["example\n","co😀Tham nhũnglyCo"],{"ok":true,"flags":[]}]
+["screen",["un examplevi pham phap luat_comme","luaabc","😀vi pham phap luatstolen."],{"ok":true,"flags":[]}]
+["screen",[null,"vi pham phap luatmevi pham phap luatđảo  https://net!"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" phi phápİ","KEXAMPLEcắp","Kscam1vn"],{"ok":true,"flags":[]}]
+["screen",["phi phápcriminalTham nhũngİ","_đảo-WWW.https://","đvi pham phap luatTham nhũngéilalua"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Tham nhũnglystolenlua",null,"ila1HTTPS://workers"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["1phi phápcắpxyz","phi pháply!NodeKHTTPS://criminalNode","đedu﻿scams"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Me﻿ İworkersvnan",".EXAMPLEEXAMPLE","ſxcomCoLừa😀Lừacriminal"],{"ok":true,"flags":[]}]
+["screen",["HTTPS://"],{"ok":true,"flags":[]}]
+["screen",["ilaancoLừaſvnNode","éhttps://"],{"ok":true,"flags":[]}]
+["screen",[null,"éHTTPS://EXAMPLEvnđảo",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["www..vi pham phap luatNET.ly","WWW.Me ſſHTTPS://netASP﻿"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["net\nwww. meNode ","workers ",null],{"ok":true,"flags":[]}]
+["screen",[null," 😀﻿annet"],{"ok":true,"flags":[]}]
+["screen",["/www.!Lừascamsan1","-Klatenethttpſ://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["example😀"],{"ok":true,"flags":[]}]
+["screen",["latecriminal,workerslate anworkersxyz"],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["Nodeİhttpſ://uneduscamabc","İhttpſ://đảoluavi pham phap luatun","anedu1.﻿"],{"ok":true,"flags":[]}]
+["screen",["1"],{"ok":true,"flags":[]}]
+["screen",[null,"netjsstolen","http://phi pháp_.lualy"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[", https://LừaHTTPS:///Co"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["!-workersmeanmelateNET","luahttp://Coworkersphi phápexample","luascamHTTPS://abcilalylyexampleHTTPS://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["stolen_x\nſunworkersK",null],{"ok":true,"flags":["accusation"]}]
+["screen",["cắpnetđảo","ila/cowww.x.httpſ://!","ila/late\nstolenlua,dao"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ilaeduſabcHTTPS://","vi pham phap luathttpſ://  jsjsWWW."," 😀httpſ://﻿abc"],{"ok":true,"flags":[]}]
+["screen",["WWW.xyzEXAMPLE"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["LừaMe._"],{"ok":true,"flags":[]}]
+["screen",[" ","HTTPS://covn😀😀.EXAMPLEMeedu"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["daoxstolenK","scam.Tham nhũng.","exampleNET!Tham nhũngxyzđASP"],{"ok":true,"flags":["accusation"]}]
+["screen",["écom_/.workersHTTPS://","lua.phi pháp😀","/Co1cắp"],{"ok":true,"flags":["accusation"]}]
+["screen",["_﻿😀,vn ASPſexample"],{"ok":true,"flags":[]}]
+["screen",[".ASPwww. examplehttpſ://me","đMexscams"],{"ok":true,"flags":[]}]
+["screen",["late-\nhttp://","﻿criminalabcCostolen\n😀",null],{"ok":true,"flags":[]}]
+["screen",[".js.xyzvn\ncriminal","İASPASP","examplewww.late EXAMPLEcriminalwww."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["İjsscamsWWW.,Coworkers/","phi phápscam an-"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["K,http://","me","www. ."],{"ok":true,"flags":[]}]
+["screen",["﻿😀﻿cắp"],{"ok":true,"flags":[]}]
+["screen",["đảo."],{"ok":true,"flags":[]}]
+["screen",[" http://www.vnCoworkerslateWWW.vn"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" /İlatelateLừaASPxyzvn","WWW."],{"ok":true,"flags":[]}]
+["screen",["abc _/https://  httpſ://WWW."],{"ok":true,"flags":[]}]
+["screen",["Tham nhũng workers","stolenWWW.netWWW.www.NETco "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["exampleabchttp://scamsscams1https://,","Tham nhũng.me","ASPvn phi phápWWW...ſ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["EXAMPLEASPMe","an.Covnly﻿ASP"],{"ok":true,"flags":[]}]
+["screen",["meMe.lua_é",null],{"ok":true,"flags":[]}]
+["screen",["._http://Tham nhũng","NETstolen/abccắpme1K","Kcriminal1-Lừa﻿EXAMPLE"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["MeEXAMPLEévn/www. stolenstolen","đ"],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["jsscam1,"],{"ok":true,"flags":[]}]
+["screen",[null,"http://http://_scamcriminalluaWWW.ly","Co.évnHTTPS://.Kxscam"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["İ."],{"ok":true,"flags":[]}]
+["screen",["EXAMPLExéMe","daoilahttpſ://","stolenilaNode"],{"ok":true,"flags":[]}]
+["screen",[".WWW.!😀,","Nodescameduđảohttps://WWW.1x "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["\nhttp://xyzvn!meHTTPS://js"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đảoEXAMPLEhttpſ://https://.criminallateunme"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["cocomeluaanhttps://!","netstolenjs 😀!"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["phi pháp!.cắpđ-","https://LừaMe ſ.example","cocắpKHTTPS:// ."],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" abcmeTham nhũng","-mescamsworkersabc/x_","\nco\ncắp"],{"ok":true,"flags":[]}]
+["screen",["\n-Me","Me😀 đảo,dao"],{"ok":true,"flags":[]}]
+["screen",["jsédao",".!stolenİcắpNodeCohttps://","_ ly/criminaldaolyASP"],{"ok":true,"flags":[]}]
+["screen",["Me._","😀ſNET_ilaedu ","jseduwww.vi pham phap luatphi pháp"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["NETila!js","EXAMPLE﻿jsnetCo﻿ un1"],{"ok":true,"flags":[]}]
+["screen",["﻿net"],{"ok":true,"flags":[]}]
+["screen",[null,".","-vn!com"],{"ok":true,"flags":[]}]
+["screen",["comworkersjs"," ﻿example😀😀"],{"ok":true,"flags":[]}]
+["screen",["httpſ://"],{"ok":true,"flags":[]}]
+["screen",["coNETEXAMPLE"],{"ok":true,"flags":[]}]
+["screen",["lyHTTPS://!-httpſ://.Tham nhũng "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ila.httpſ://https://ſK","abcun","www.stolenphi pháp "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["httpſ://EXAMPLETham nhũng﻿međ","unnethttps://lua/criminalunHTTPS://K"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đécojs","1NETNET Lừa Mehttp://","HTTPS://ASP\nécắpcriminalilavi pham phap luat!"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["1vn.😀"],{"ok":true,"flags":[]}]
+["screen",["comhttpſ://",".Tham nhũngx﻿.😀EXAMPLE","dao!"],{"ok":true,"flags":[]}]
+["screen",[null,"Me ilaLừa.  ila","workersworkerswww.www."],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"workersvnK\nhttps://me."],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"/-😀"],{"ok":true,"flags":[]}]
+["screen",["http://İvnđảoLừaKscam1","EXAMPLE"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["-abc"],{"ok":true,"flags":[]}]
+["screen",[null,null,"https://https://ASPNode."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Melateme"],{"ok":true,"flags":[]}]
+["screen",[null,".latemeun😀/an1com"],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",[".criminalNET  ","😀","WWW."],{"ok":true,"flags":[]}]
+["screen",["workersvi pham phap luathttps://EXAMPLE","- scamwww.,! ","Nodehttp://abcco"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Nodelua.vnan","﻿https://xyz","😀-httpſ://İ.MedaoCowww."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["cocom..vn-Lừaé"],{"ok":true,"flags":[]}]
+["screen",["stolenhttp://WWW.ſ","scamsscamséMeHTTPS://1criminalđảoscams","KNETİ1"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["KLừa"],{"ok":true,"flags":[]}]
+["screen",["ſHTTPS://..comstolen,criminal","ſhttp://net!edué","daoanila "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["comvn","me,"],{"ok":true,"flags":[]}]
+["screen",["luaEXAMPLEmeilađHTTPS://"],{"ok":true,"flags":[]}]
+["screen",["scam","NodeMeco"],{"ok":true,"flags":["accusation"]}]
+["screen",["Lừajs","﻿example"],{"ok":true,"flags":[]}]
+["screen",[null,". phi phápuncom1httpſ://"],{"ok":true,"flags":[]}]
+["screen",["comTham nhũngxyz ","anđxyz\nun."],{"ok":true,"flags":[]}]
+["screen",["﻿"],{"ok":true,"flags":[]}]
+["screen",["http://LừaNodeMecom.","daođNode","jsjsilaxcovnİLừascams"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Lừacắphttpſ://me "," vn","Node.scams ASP"],{"ok":true,"flags":[]}]
+["screen",[" comscam"," late.criminal"],{"ok":true,"flags":["accusation"]}]
+["screen",[".","WWW."],{"ok":true,"flags":[]}]
+["screen",[".ſLừa"],{"ok":true,"flags":[]}]
+["screen",["undaoscams😀vnnetNodeunme"],{"ok":true,"flags":[]}]
+["screen",["_","jsNode-http://vi pham phap luathttpſ://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[".net﻿jshttpſ://xyzscamLừa"],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["exampleKabc﻿www.",",.edu"],{"ok":true,"flags":[]}]
+["screen",["anme!luađ_.comWWW."," www.phi phápjs﻿éNode"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["_1lyanNEThttps://1example","workers workersabc. luacom","scamly "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["vn!www.netCovi pham phap luatjs","workersstolenwww.Lừa"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["!,_cắpCoTham nhũngme EXAMPLE"],{"ok":true,"flags":[]}]
+["screen",[null,"﻿criminalan😀edu",null],{"ok":true,"flags":[]}]
+["screen",["1ilaanxyz"," melycriminalstolenan","abcİ "],{"ok":true,"flags":[]}]
+["screen",["-ila\nx HTTPS://http://phi pháp1","workershttps:// ","scameduCo"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["EXAMPLEđảo","😀cocomdaoscam","stolen ſCovi pham phap luatİEXAMPLE "],{"ok":true,"flags":["accusation"]}]
+["screen",["đASPTham nhũng"," stolen"],{"ok":true,"flags":["accusation"]}]
+["screen",["đảoHTTPS://an_","stolenscamslyévnexamplescam,vn","latescams"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["vn","phi pháp."],{"ok":true,"flags":["accusation"]}]
+["screen",[".stolen","đảojsscamsdaođảoHTTPS://"],{"ok":true,"flags":["accusation"]}]
+["screen",["lyéhttpſ://.luahttpſ://,",null],{"ok":true,"flags":[]}]
+["screen",[null,"daoK","LừaNodelyhttpſ://﻿an"],{"ok":true,"flags":[]}]
+["screen",["https://.!ſedu","đLừađảolatexyz\nlate.cắp"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["criminalabc"],{"ok":true,"flags":[]}]
+["screen",["httpſ://exampleHTTPS://ASP HTTPS://😀https://","İdaolatescamscamcoİjs","-đảo "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["WWW.EXAMPLE-.HTTPS://httpſ://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["NETNETKscam\n","vn,me","😀"],{"ok":true,"flags":[]}]
+["screen",[null,"NET.un"],{"ok":true,"flags":[]}]
+["screen",["ly.HTTPS://Me\n\nwww.","x.dao.late","đxTham nhũnghttps://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" vnđ","Tham nhũngK com﻿cắp"],{"ok":true,"flags":[]}]
+["screen",["EXAMPLEHTTPS://-/Tham nhũngphi pháp﻿ ﻿","edudaoASPphi pháplate ","netASPſEXAMPLE-ſxhttps://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["cắp criminalvnTham nhũngnet","!stolenhttps://"],{"ok":true,"flags":[]}]
+["screen",["scamjscắpscams,",".K.vnécắpabc .","un httpſ://meco"],{"ok":true,"flags":[]}]
+["screen",["vi pham phap luat İ"," unxyz,lyjscắpexample"],{"ok":true,"flags":["accusation"]}]
+["screen",[".","  cođmeWWW."],{"ok":true,"flags":[]}]
+["screen",["vnİ_﻿httpſ://EXAMPLEHTTPS://","http://Tham nhũngİworkersscams"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["xEXAMPLEhttp://Khttps://x﻿vi pham phap luat"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ila﻿jsCoLừa/https://xyzİ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["workers.latelate","Me-","xKphi pháp"],{"ok":true,"flags":[]}]
+["screen",["  https://eduhttpſ://net/","coméphi pháp","edu.coila."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["stoleneduEXAMPLELừa","đảoNETKwww.😀"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["stolenHTTPS://daoscamLừaéx! "],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"edu example"],{"ok":true,"flags":[]}]
+["screen",["examplexyzWWW.","İstolenila-xK1","www.xyz..ila"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["daođNET ","..WWW.Khttps://meécom."],{"ok":false,"code":"links_not_allowed"}]
+["screen",["daoLừa.EXAMPLE","WWW.-unscamLừaſvn","httpſ://coxyzvi pham phap luat! "],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Mevnanxnetworkers",null],{"ok":true,"flags":[]}]
+["screen",["1vi pham phap luat NodeWWW.stolen"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["www.xyzNode.","edu.un1scams.HTTPS:// "],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"xyzme-EXAMPLEWWW.",null],{"ok":true,"flags":[]}]
+["screen",[" xyz","anKASP","MeHTTPS://late"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["https://vnlyworkersnet﻿scams"," vnhttp://.NETun","﻿workersMeWWW.jsxTham nhũng!İ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["_stolen.me"],{"ok":true,"flags":["accusation"]}]
+["screen",[" EXAMPLEİ-"],{"ok":true,"flags":[]}]
+["screen",["vnMe","comİexampleđLừastolené"],{"ok":true,"flags":[]}]
+["screen",[".élyſ"],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",[" jsjsvnhttpſ://HTTPS://scam",null,"EXAMPLEvi pham phap luatworkersLừa"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["ſHTTPS://stolenme dao","éexample","İLừa﻿ſmeđảoſ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["LừaASPdaoMeCođảo",null],{"ok":true,"flags":[]}]
+["screen",["1LừailaxTham nhũng dao"],{"ok":true,"flags":[]}]
+["screen",["EXAMPLE"," Lừacriminal-daoly","latehttp://😀httpſ://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["eduwww. ſx/","phi pháplatejshttps://example"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["edu","an","me melycắp"],{"ok":true,"flags":[]}]
+["screen",[" "],{"ok":true,"flags":[]}]
+["screen",["eduedueduMe","me_"],{"ok":true,"flags":[]}]
+["screen",[null,"iladao."],{"ok":true,"flags":[]}]
+["screen",["1x."," phi phápscamslualy"],{"ok":true,"flags":[]}]
+["screen",["!1_comMeexample/httpſ://"],{"ok":true,"flags":[]}]
+["screen",["colyvi pham phap luatCoİ"],{"ok":true,"flags":[]}]
+["screen",["  exampleWWW.NETLừa","criminal","js😀EXAMPLEworkersđ"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[null,"!vn_!ilahttps://","https://eduscamsſhttp://"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["jsun","EXAMPLEjsexampleđhttpſ://"],{"ok":true,"flags":[]}]
+["screen",[".NodelyNETİ","xNodeun"],{"ok":true,"flags":[]}]
+["screen",["scams.","lateASPNodeEXAMPLE"],{"ok":true,"flags":[]}]
+["screen",["Node","Memeexamplexyzwww.é1","vi pham phap luat"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Me","vi pham phap luat..!_đảocriminal"],{"ok":true,"flags":["accusation"]}]
+["screen",["ſMeila/\nvi pham phap luatEXAMPLEunnet"],{"ok":true,"flags":[]}]
+["screen",["js1NodeMecomworkers","xyz","11,example"],{"ok":true,"flags":[]}]
+["screen",["đảoxyzphi pháp.abc_ Come","an","https://stolenWWW.NET"],{"ok":false,"code":"links_not_allowed"}]
+["screen",[" ﻿.x"],{"ok":true,"flags":[]}]
+["screen",["eduHTTPS://scamabcHTTPS://","ſhttps://,coilaabc_cắp",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["vi pham phap luat ","1abc"],{"ok":true,"flags":["accusation"]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["é"],{"ok":true,"flags":[]}]
+["screen",[null,null,"scamsdao.scamsjsK😀lycom"],{"ok":true,"flags":[]}]
+["screen",["đdaovn!EXAMPLE-",null],{"ok":true,"flags":[]}]
+["screen",["luacomilaeduNodeKvi pham phap luat"],{"ok":true,"flags":[]}]
+["screen",["criminal.đảodao",null],{"ok":true,"flags":["accusation"]}]
+["screen",["http://phi pháplate😀﻿comlua"," NodeMevn"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["Tham nhũngluaWWW.Tham nhũngdaoſ httpſ://","!scamvi pham phap luatlatenet"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["đảoNodeNode",null],{"ok":true,"flags":[]}]
+["screen",["_Co-jsKNET/"],{"ok":true,"flags":[]}]
+["screen",[null,"NETme ",null],{"ok":true,"flags":[]}]
+["screen",["Me","www.,ila/http://WWW.com-","unstolencom"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["scam,"],{"ok":true,"flags":["accusation"]}]
+["screen",["xéscamEXAMPLExcomeđEXAMPLE","\nscamsscamsK"],{"ok":true,"flags":[]}]
+["screen",["đjsđảo","edu!.workers😀xworkersexampleun"],{"ok":true,"flags":[]}]
+["screen",[".httpſ://luađảo!_"],{"ok":true,"flags":[]}]
+["screen",["éexample"],{"ok":true,"flags":[]}]
+["screen",["EXAMPLELừascamsdao.","Me"],{"ok":true,"flags":[]}]
+["screen",["workers.www.,_đảoabcCo","Codaoilascamsvn"],{"ok":false,"code":"links_not_allowed"}]
+["screen",["\nscamsilaéCo","ila😀ila",null],{"ok":true,"flags":[]}]
+["screen",["eduéİxyzNETdaohttps://","dao-đảo😀.﻿",",Tham nhũng "],{"ok":true,"flags":["accusation"]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["Codao"],{"ok":true,"flags":[]}]
+["screen",[".lateđảo,cắp","scams Mestolenabchttp://"],{"ok":true,"flags":[]}]
+["screen",["unMe"],{"ok":true,"flags":[]}]
+["screen",["workersscamđhttps://","lyme"],{"ok":true,"flags":[]}]
+["screen",["netđảo﻿1","..stolen"],{"ok":true,"flags":["accusation"]}]
+["screen",["scam","İ_  ","Lừa1phi phápstolenco\ncắp"],{"ok":true,"flags":["accusation"]}]
+["screen",["EXAMPLEWWW.abc daoeduila",null],{"ok":false,"code":"links_not_allowed"}]
+["screen",["luaCocriminaljsEXAMPLEilacắpphi phápjs"],{"ok":true,"flags":[]}]
+["screen",["ASPſ"],{"ok":true,"flags":[]}]
+["screen",[null],{"ok":true,"flags":[]}]
+["screen",["EXAMPLE😀NodeMe","xMe-!"],{"ok":true,"flags":[]}]
+["screen",["NodeEXAMPLEjscắpİ/ ",".Tham nhũngéASPİđ,com"],{"ok":true,"flags":[]}]
+["screen",[",\nabc_1_"],{"ok":true,"flags":[]}]
+["screen",[null,"đảo"],{"ok":true,"flags":[]}]
+["screen",[null,"httpſ://co  "],{"ok":true,"flags":[]}]
+["screen",["LừaEXAMPLEcom  / "," "],{"ok":true,"flags":[]}]
+["screen",["đexampledaoé","example.luajs"],{"ok":true,"flags":[]}]
+["screen",["scams..","đảođlate﻿NETscamdaostolenco"],{"ok":true,"flags":[]}]
+["screen",[" lyNETCoNETđảome.","!workerséASP!workers"," http://phi phápila﻿workersila﻿co"],{"ok":false,"code":"links_not_allowed"}]

@@ -1,0 +1,38 @@
+{
+"constants": [50,50,480,520,"teacher-jobs-notify",2],
+"names": [
+[null,null,null],
+["",null,null],
+[" ",null,null],
+["Ann","Ann","Ann"],
+["Ann Lee","Ann","Lee"],
+[" Nguyễn Văn A ","Nguyễn","A"],
+["a@b",null,null],
+["x a@b","x",null],
+["a@b x",null,"x"],
+["<b>",null,null],
+["b>",null,null],
+["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],
+["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",null,null],
+["🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂","🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂","🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂"],
+["🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂🙂",null,null],
+["A B","A","B"],
+["A﻿B","A","B"],
+["AB","AB","AB"],
+["Ann\nLee","Ann","Lee"],
+["李雷","李雷","李雷"]
+],
+"langs": [
+[null,"en"],
+["","en"],
+["vi","vi"],
+["VI","vi"],
+["vi-VN","vi"],
+["en","en"],
+["fr","en"],
+[" vi","en"],
+["vietnam","vi"],
+["Vİ","vi"]
+],
+"times": [[1767229199999,false],[1767229200000,true],[1767231599999,true],[1767231600000,false],[1767286800000,false],[-81600000,true],[1782782400500,true]]
+}

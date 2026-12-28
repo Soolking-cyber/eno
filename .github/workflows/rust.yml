@@ -101,11 +101,16 @@ jobs:
       # A new Next route that a `{…}` in rust/routes.toml would take with it.
       - run: python3 infra/vn-node/rs/eno-route-map.py list
 
+  # Two jobs, because each compiles all the crates: the lints here, the tests below.
   check:
     needs: changes
     if: needs.changes.outputs.rust == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    env: &quick
+      # No debug information: with it the workspace does not fit on the runner's disk.
+      CARGO_PROFILE_DEV_DEBUG: 0
+      CARGO_INCREMENTAL: 0
     defaults:
       run:
         shell: bash
@@ -116,7 +121,7 @@ jobs:
           persist-credentials: false
       # Reads rust-toolchain.toml.
       - run: rustup toolchain install
-      # Only this job uses a cache; the published image is always compiled from scratch.
+      # Only this job and the tests use a cache; the published image is always compiled from scratch.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -126,7 +131,6 @@ jobs:
           key: rust-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/Cargo.lock') }}
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
-      - run: cargo test --workspace --locked
       - name: cargo-deny
         env:
           VERSION: 0.22.3
@@ -137,6 +141,30 @@ jobs:
           echo "$SHA256  $RUNNER_TEMP/deny.tar.gz" | sha256sum --check
           tar -xzf "$RUNNER_TEMP/deny.tar.gz" -C "$RUNNER_TEMP"
           "$RUNNER_TEMP/$name/cargo-deny" --locked check
+
+  test:
+    needs: changes
+    if: needs.changes.outputs.rust == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: *quick
+    defaults:
+      run:
+        shell: bash
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: |
+            ~/.cargo/registry/index
+            ~/.cargo/registry/cache
+            rust/target
+          key: rust-test-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/Cargo.lock') }}
+      - run: cargo test --workspace --locked --no-fail-fast
 
   # eno-db against a real Postgres, built from this repository alone: the structure, the login's rights, the behaviour the
   # two apps must share. No speed is measured here.
@@ -242,7 +270,7 @@ jobs:
 
   publish:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [check, contract, database, deploy-script, image]
+    needs: [check, test, contract, database, deploy-script, image]
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

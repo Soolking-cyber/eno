@@ -4,7 +4,7 @@
 //   bun scripts/contract/export.ts --check   exit 1 when a committed file no longer says what the code does; what only new
 //                                            content changes (lib/content.ts) is named and does not fail
 //   bun scripts/contract/export.ts --check --strict   exit 1 for that too
-import { existsSync, readFileSync, writeFileSync } from 'node:fs'
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { cleanRun, STAND_IN, OUT, PUBLIC_ENV, ROOT } from './lib/env'
@@ -12,6 +12,8 @@ import { cleanRun, STAND_IN, OUT, PUBLIC_ENV, ROOT } from './lib/env'
 cleanRun(fileURLToPath(import.meta.url))
 
 const { state } = await import('./lib/stubs')
+// First: it loads mt-job-words.ts with its own reader, which must happen before anything else imports that file.
+const mtWordsData = await (await import('./lib/mt-words')).mtWords()
 const { allLimitSites, edgeExemptions, parse } = await import('./lib/source')
 const { guardCases } = await import('./lib/guard-cases')
 const { matcherRegexes, withRegex } = await import('./lib/next-rules')
@@ -203,6 +205,30 @@ async function errors() {
   }
 }
 
+/** The tables that put the marks back on Vietnamese typed without them (api/messages/translate). */
+async function viRestore() {
+  const { UNI, BIG } = await import('../../src/lib/vi-restore-data')
+  const { PHRASES, WORDS, TAIL } = (await priv(import('../../src/lib/vi-restore'))).__contract
+  return { phrases: PHRASES, words: WORDS, tail: TAIL, uni: UNI, big: BIG }
+}
+
+/** Every sentence eno offers for one tap, in both languages; the first messages by name as well. */
+async function oneTap() {
+  const { ONE_TAP_PHRASES } = await import('../../src/lib/chat-phrases')
+  const { quickChatOpener, teacherOpener } = await import('../../src/lib/teachers/first-message')
+  const both = (f: (tr: (en: string, vi: string) => string) => string) => ({ en: f((en) => en), vi: f((_en, vi) => vi) })
+  return {
+    firstMessage: {
+      item: both((t) => quickChatOpener(null, t)),
+      job: both((t) => quickChatOpener('job', t)),
+      person: both((t) => teacherOpener(t, 'hire', 'person')),
+      schoolHire: both((t) => teacherOpener(t, 'hire', 'school')),
+      schoolCover: both((t) => teacherOpener(t, 'cover', 'school')),
+    },
+    phrases: ONE_TAP_PHRASES,
+  }
+}
+
 function rateLimits() {
   return {
     note: 'A limit is shared by the two servers only when bucket AND key are byte-equal. {"expr"} = decided at run time; read the file. key = the source of the argument.',
@@ -216,6 +242,31 @@ function refuseSecrets(name: string, text: string): void {
   if (bad) throw new Error(`${name}: refusing to write something that looks like a secret or a person's address near "${text.slice(Math.max(0, bad.index - 40), bad.index)}"`)
 }
 
+/** What each landing page's rail selects by: every src/app/[lang]/<page>/landing-target.ts, by its page. */
+async function landingTargets() {
+  const dir = `${ROOT}/src/app/[lang]`
+  const pages = readdirSync(dir).filter((page) => existsSync(`${dir}/${page}/landing-target.ts`)).sort()
+  return Object.fromEntries(await Promise.all(pages.map(async (page) => [page, (await import(`${dir}/${page}/landing-target`)).LANDING_TARGET])))
+}
+
+/** The fixed lines and word lists of the concierge in its nine languages besides English; each pattern is the source of a JavaScript expression. */
+async function conciergeLexicon() {
+  const { LEXICON, EN_SPEECH_BAN } = await import('../../src/lib/concierge/i18n/lexicon')
+  return { LEXICON, EN_SPEECH_BAN }
+}
+
+/** The skills of /api/mcp as built: text, digest and size. */
+async function mcpSkills() {
+  const { listSkills, readSkill } = await import('@/lib/mcp/skills')
+  const open = new Set(listSkills({ ads: false }).map((e) => e.uri))
+  return { skills: listSkills({ ads: true }).map((e) => ({ ...e.frontmatter, ads: !open.has(e.uri), uri: e.uri, digest: e.resources[0].digest, size: e.resources[0].size, text: readSkill(e.uri, { ads: true })!.contents[0].text })) }
+}
+
+async function electronicsSpecs() {
+  const { SPECS, COMPAT_DISPLAY_PREFIXES } = await import('../../src/lib/electronics-specs')
+  return { specs: SPECS, compatDisplayPrefixes: COMPAT_DISPLAY_PREFIXES }
+}
+
 const pageLists: string[][] = []
 const files: Record<string, unknown> = {
   'http.json': takePageLists(await http(), pageLists),
@@ -224,11 +275,21 @@ const files: Record<string, unknown> = {
   'content-lists.json': { ...await contentLists(), pageLists },
   'errors.json': await errors(),
   'rate-limits.json': rateLimits(),
+  'vi-restore.json': await viRestore(),
+  'one-tap.json': await oneTap(),
   'guard-cases.json': await guardCases(proxyMod.proxy, proxyMod.config, nextConfig),
   'documents.json': await documents(),
   'geo.json': await geoData(),
   'geo-cases.json': await geoCases(),
+  'concierge-lexicon.json': await conciergeLexicon(),
+  'partner-stores.json': (await import('../../src/lib/partner-stores')).PARTNER_STORES,
+  'iso-alpha3.json': [...(await import('../../src/lib/payments/eligibility')).ISO_ALPHA3],
+  'vn-banks.json': (await import('../../src/lib/payments/vn-banks')).VN_BANKS,
+  'landing-targets.json': await landingTargets(),
+  'electronics-specs.json': await electronicsSpecs(),
+  'mcp-skills.json': await mcpSkills(),
   ...await tables(),
+  'mt-words.json': mtWordsData,
   'sources.json': sources(),
 }
 
@@ -246,16 +307,23 @@ const check = process.argv.includes('--check')
 const strict = process.argv.includes('--strict')
 const dir = process.argv.find((a) => a.startsWith('--dir='))?.slice(6) ?? OUT // another folder, for the test of --check itself
 let stale = 0
+/** What a guide or tool carry changes, and what a script writes anew from the site's data. */
+const CONTENT = new Set(['content-lists.json', 'guides.json', 'teach-guides.json', 'marketplace-guides.json', 'phone-guides.json', 'page-pictures.json', 'tools-registry.json', 'tools-content.json', 'model-lineage.json', 'school-logos.json', 'ui-strings.json'])
 let otherSource = false
 for (const [name, value] of Object.entries(files)) {
   const text = `${layout(value)}\n`
   if (JSON.stringify(JSON.parse(text)) !== JSON.stringify(value)) throw new Error(`${name}: the layout changed the data`)
-  refuseSecrets(name, text)
+  // Every mail shows the company's own address, and so does the interface: that one address, in those two files.
+  const checked = name === 'email-sender.json' ? text.replace('"email": "support@eno.vn"', '') : name === 'ui-strings.json' ? text.replace(/\bsupport@eno\.vn\b/g, '') : text
+  refuseSecrets(name, checked)
   const path = `${dir}/${name}`
   if (!check) { writeFileSync(path, text); console.log(`wrote ${relative(ROOT, path)} (${text.length} bytes)`); continue }
   const had = existsSync(path) ? readFileSync(path, 'utf8') : ''
   if (had === text) continue
-  if (!strict && name === 'content-lists.json' && had) { console.log(`· ${name}: new content since the last export; not a rule`); continue }
+  if (!strict && CONTENT.has(name) && had) { console.log(`· ${name}: new content since the last export; not a rule`); continue }
+  // The list of guides with a page of their own grows with a carry; the rest of the file is a rule.
+  const rules = (s: string) => JSON.stringify({ ...JSON.parse(s), guidesSection: '' })
+  if (!strict && name === 'llms-txt.json' && had && rules(had) === rules(text)) { console.log(`· ${name}: new guides since the last export; not a rule`); continue }
   if (!strict && name === 'rate-limits.json' && had) {
     const { used, unused } = limitDrift(JSON.parse(had), JSON.parse(text), namedInRust())
     for (const line of unused) console.log(`· ${name}: ${line}; no Rust code names this limit yet`)

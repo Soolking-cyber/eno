@@ -15,6 +15,12 @@ all = { level = "warn", priority = -1 }
 unwrap_used = "warn"
 expect_used = "warn"
 panic = "warn"
+# Only a skeleton crate says otherwise, in its lib.rs, until its last body is written (rust/skeleton.sh).
+todo = "warn"
+
+# A skeleton crate lists what its units will need. Goes with the last skeleton crate.
+[workspace.lints.cargo]
+unused_dependencies = "allow"
 
 [profile.release]
 lto = "thin"
@@ -22,3 +28,7 @@ codegen-units = 4
 strip = "debuginfo"
 # A panic must fail one request, not the process.
 panic = "unwind"
+
+# The tests run its patterns over long texts, which takes minutes without optimisation.
+[profile.dev.package.regress]
+opt-level = 3

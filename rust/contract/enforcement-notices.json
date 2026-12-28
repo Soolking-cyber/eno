@@ -1,0 +1,85 @@
+{
+ "warned": {
+  "title": {"en":"A note about your account","vi":"Lưu ý về tài khoản của bạn"},
+  "body": {
+   "en": "A recent report about your account was reviewed and confirmed. Open your dashboard to see the details and reply.",
+   "vi": "Một báo cáo gần đây về tài khoản của bạn đã được xem xét và xác nhận. Mở trang quản lý để xem chi tiết và phản hồi."
+  }
+ },
+ "grace": {
+  "title": {"en":"Please review within 72 hours","vi":"Vui lòng xem lại trong 72 giờ"},
+  "body": {
+   "en": "We found an issue that would normally limit your account. Because of your long good record, nothing changes for 72 hours — open your dashboard to review it.",
+   "vi": "Chúng tôi phát hiện một vấn đề thường sẽ khiến tài khoản bị hạn chế. Vì bạn có quá trình bán hàng tốt, tài khoản chưa bị ảnh hưởng trong 72 giờ — hãy mở trang quản lý để xem lại."
+  }
+ },
+ "throttled": {
+  "title": {"en":"Your storefront is under review","vi":"Gian hàng của bạn đang được xem xét"},
+  "body": {
+   "en": "Buyers still see your listings, with a caution note. Reply to the report in your dashboard to speed up the review.",
+   "vi": "Người mua vẫn thấy tin đăng của bạn, kèm một lưu ý thận trọng. Hãy phản hồi báo cáo trong trang quản lý để được xem xét nhanh hơn."
+  }
+ },
+ "held": {
+  "title": {"en":"Your listings are paused","vi":"Tin đăng của bạn đã tạm dừng"},
+  "body": {
+   "en": "Your listings are hidden while we review a serious report. Open your dashboard to see the details — you can appeal if this is a mistake.",
+   "vi": "Tin đăng của bạn tạm thời bị ẩn trong khi chúng tôi xem xét một báo cáo nghiêm trọng. Mở trang quản lý để xem chi tiết — bạn có thể khiếu nại nếu có nhầm lẫn."
+  }
+ },
+ "suspended": {
+  "title": {"en":"Your account is suspended","vi":"Tài khoản của bạn đã bị tạm ngưng"},
+  "body": {
+   "en": "Posting and messaging are paused while we review your account. You can submit one appeal from your dashboard.",
+   "vi": "Đăng tin và nhắn tin tạm dừng trong khi chúng tôi xem xét tài khoản của bạn. Bạn có thể gửi một khiếu nại từ trang quản lý."
+  }
+ },
+ "scam_hold": {
+  "title": {"en":"Your listings are paused","vi":"Tin đăng của bạn đã tạm dừng"},
+  "body": {
+   "en": "A serious report against your account was confirmed, so your listings are hidden. Marking items as sold does not lift this. If the report is wrong, appeal it from the case page. To ask for your listings back: verify your identity, then message our support team with your plan — what happened and what you have changed. We review requests no sooner than 14 days after the report was confirmed.",
+   "vi": "Một báo cáo nghiêm trọng về tài khoản của bạn đã được xác nhận nên tin đăng của bạn đang bị ẩn. Việc đánh dấu đã bán không gỡ được hạn chế này. Nếu báo cáo không đúng, hãy khiếu nại trong trang hồ sơ vụ việc. Để yêu cầu khôi phục tin đăng: hãy xác minh danh tính, sau đó nhắn cho đội hỗ trợ kế hoạch của bạn — điều gì đã xảy ra và bạn đã thay đổi những gì. Chúng tôi chỉ xem xét yêu cầu sau ít nhất 14 ngày kể từ khi báo cáo được xác nhận."
+  },
+  "url": "/dashboard/verification"
+ },
+ "scam_released": {
+  "title": {"en":"Your listings are visible again","vi":"Tin đăng của bạn đã hiển thị trở lại"},
+  "body": {
+   "en": "Our team reviewed your plan and released the hold: the listings it paused are visible again, apart from any listing a confirmed report was about. You can post again, with a limit: the confirmed report stays on your record at full weight, so buyers may see a caution note, and while it stands you can keep at most 10 active listings, counting the ones now visible again. Message our support team if you have questions.",
+   "vi": "Đội ngũ của chúng tôi đã xem xét kế hoạch của bạn và gỡ tạm dừng: các tin đăng bị tạm dừng đã hiển thị trở lại, trừ tin đăng mà báo cáo đã xác nhận nhắc đến. Bạn có thể đăng tin trở lại, nhưng có giới hạn: báo cáo đã xác nhận vẫn được giữ nguyên trong hồ sơ của bạn, vì vậy người mua có thể thấy lưu ý thận trọng, và trong thời gian đó bạn chỉ được giữ tối đa 10 tin đang đăng, kể cả các tin vừa hiển thị trở lại. Nếu có câu hỏi, hãy nhắn cho đội hỗ trợ của chúng tôi."
+  }
+ },
+ "ban_evasion_review": {
+  "title": {"en":"Your account needs a quick review","vi":"Tài khoản của bạn cần được xem xét nhanh"},
+  "body": {
+   "en": "Posting is paused while a person double-checks your account details. This usually clears quickly — you can appeal from your dashboard if it takes too long.",
+   "vi": "Đăng tin tạm dừng trong khi nhân viên kiểm tra lại thông tin tài khoản của bạn. Việc này thường hoàn tất nhanh — bạn có thể khiếu nại từ trang quản lý nếu chờ quá lâu."
+  }
+ },
+ "good_standing": {
+  "title": {"en":"Your account is back in good standing","vi":"Tài khoản của bạn đã hoạt động bình thường trở lại"},
+  "body": {"en":"Thanks for your patience — everything is restored.","vi":"Cảm ơn bạn đã kiên nhẫn — mọi thứ đã được khôi phục."}
+ },
+ "appeal_upheld": {
+  "title": {"en":"Your appeal was reviewed","vi":"Khiếu nại của bạn đã được xem xét"},
+  "body": {
+   "en": "We looked at your appeal carefully and the decision stands. It lifts automatically as your record improves.",
+   "vi": "Chúng tôi đã xem xét kỹ khiếu nại của bạn và quyết định được giữ nguyên. Hạn chế sẽ tự gỡ khi hồ sơ của bạn cải thiện."
+  }
+ },
+ "appeal_upheld_scam": {
+  "title": {"en":"Your appeal was reviewed","vi":"Khiếu nại của bạn đã được xem xét"},
+  "body": {
+   "en": "We looked at your appeal carefully and the hold stays. It does not lift on its own or when items are marked sold. To ask for release: verify your identity and message our support team with your plan — we review it no sooner than 14 days after the report was confirmed.",
+   "vi": "Chúng tôi đã xem xét kỹ khiếu nại của bạn và việc tạm dừng vẫn được giữ nguyên. Hạn chế này không tự gỡ và cũng không được gỡ khi đánh dấu đã bán. Để yêu cầu gỡ: hãy xác minh danh tính và nhắn cho đội hỗ trợ kế hoạch của bạn — chúng tôi chỉ xem xét sau ít nhất 14 ngày kể từ khi báo cáo được xác nhận."
+  },
+  "url": "/dashboard/verification"
+ },
+ "appeal_upheld_manual": {
+  "title": {"en":"Your appeal was reviewed","vi":"Khiếu nại của bạn đã được xem xét"},
+  "body": {
+   "en": "We looked at your appeal carefully and the decision stands for now. Our team will review your account again — you do not need to do anything.",
+   "vi": "Chúng tôi đã xem xét kỹ khiếu nại của bạn và quyết định tạm thời được giữ nguyên. Đội ngũ của chúng tôi sẽ xem xét lại tài khoản của bạn — bạn không cần làm gì thêm."
+  }
+ }
+}

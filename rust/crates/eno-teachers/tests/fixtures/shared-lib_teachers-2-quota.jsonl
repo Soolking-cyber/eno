@@ -1,0 +1,207 @@
+{"window":1791826200000,"day":"2026-10-13","start":1791824400000,"reset":1791910800000}
+{"window":1791824399999,"day":"2026-10-12","start":1791738000000,"reset":1791824400000}
+{"window":1791824400000,"day":"2026-10-13","start":1791824400000,"reset":1791910800000}
+{"window":1798736400000,"day":"2027-01-01","start":1798736400000,"reset":1798822800000}
+{"window":1709139600000,"day":"2024-02-29","start":1709139600000,"reset":1709226000000}
+{"window":-25200001,"day":"1969-12-31","start":-111600000,"reset":-25200000}
+{"window":-25199999,"day":"1970-01-01","start":-25200000,"reset":61200000}
+{"window":3017848677475,"day":"2065-08-19","start":3017840400000,"reset":3017926800000}
+{"window":2573510437539,"day":"2051-07-21","start":2573485200000,"reset":2573571600000}
+{"window":1922330471650,"day":"2030-12-01","start":1922288400000,"reset":1922374800000}
+{"window":814197058237,"day":"1995-10-20","start":814122000000,"reset":814208400000}
+{"window":2106198170271,"day":"2036-09-28","start":2106147600000,"reset":2106234000000}
+{"window":291877189787,"day":"1979-04-02","start":291834000000,"reset":291920400000}
+{"window":1203828210571,"day":"2008-02-24","start":1203786000000,"reset":1203872400000}
+{"window":1991552506569,"day":"2033-02-09","start":1991494800000,"reset":1991581200000}
+{"window":2231044619451,"day":"2040-09-12","start":2230995600000,"reset":2231082000000}
+{"window":2754825556070,"day":"2057-04-18","start":2754752400000,"reset":2754838800000}
+{"window":2184417099777,"day":"2039-03-22","start":2184339600000,"reset":2184426000000}
+{"window":3997823374344,"day":"2096-09-07","start":3997789200000,"reset":3997875600000}
+{"window":2932103001946,"day":"2062-11-30","start":2932045200000,"reset":2932131600000}
+{"window":3544006965842,"day":"2082-04-21","start":3543930000000,"reset":3544016400000}
+{"window":760248164069,"day":"1994-02-03","start":760208400000,"reset":760294800000}
+{"window":1939127775812,"day":"2031-06-13","start":1939050000000,"reset":1939136400000}
+{"window":3636866226623,"day":"2085-03-31","start":3636810000000,"reset":3636896400000}
+{"window":3169625330329,"day":"2070-06-10","start":3169558800000,"reset":3169645200000}
+{"window":984320344861,"day":"2001-03-11","start":984243600000,"reset":984330000000}
+{"window":2127366821340,"day":"2037-05-31","start":2127315600000,"reset":2127402000000}
+{"window":2123832947632,"day":"2037-04-20","start":2123773200000,"reset":2123859600000}
+{"window":3540215154895,"day":"2082-03-09","start":3540214800000,"reset":3540301200000}
+{"window":1725741968362,"day":"2024-09-08","start":1725728400000,"reset":1725814800000}
+{"window":3290554824886,"day":"2074-04-10","start":3290518800000,"reset":3290605200000}
+{"window":2371952080341,"day":"2045-03-01","start":2371914000000,"reset":2372000400000}
+{"window":498870142036,"day":"1985-10-23","start":498848400000,"reset":498934800000}
+{"window":960626244992,"day":"2000-06-10","start":960570000000,"reset":960656400000}
+{"window":2389472023765,"day":"2045-09-20","start":2389453200000,"reset":2389539600000}
+{"window":2204059175310,"day":"2039-11-05","start":2204038800000,"reset":2204125200000}
+{"window":140451422026,"day":"1974-06-14","start":140374800000,"reset":140461200000}
+{"window":3730592645579,"day":"2088-03-20","start":3730554000000,"reset":3730640400000}
+{"window":3437594758084,"day":"2078-12-07","start":3437571600000,"reset":3437658000000}
+{"window":136567510728,"day":"1974-04-30","start":136486800000,"reset":136573200000}
+{"window":250310354051,"day":"1977-12-07","start":250275600000,"reset":250362000000}
+{"window":2731100411494,"day":"2056-07-18","start":2731078800000,"reset":2731165200000}
+{"window":947963264280,"day":"2000-01-16","start":947955600000,"reset":948042000000}
+{"window":3134730103954,"day":"2069-05-02","start":3134653200000,"reset":3134739600000}
+{"window":556847967466,"day":"1987-08-25","start":556822800000,"reset":556909200000}
+{"window":3608237586733,"day":"2084-05-04","start":3608211600000,"reset":3608298000000}
+{"window":1236549191752,"day":"2009-03-09","start":1236531600000,"reset":1236618000000}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"203.0.113.7","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:8a7866d416c563366fa04ec945197090"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"203.0.113.7","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:d87a3109fba4fae6b6147663f9f3a848"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"203.0.113.7","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:dd3310af3ff45b1fd2780ad1172c72d1"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"203.0.113.7","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:1dbd9c633b9cd381f2e726fa52703ed3"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"203.0.113.7","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:4cb07d2068039d0dde94f8147cbecd8c"}
+{"env":{},"ip":"203.0.113.7","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:b4d2a019d374d989bcbd2e8a3fc911be"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"  203.0.113.7 ","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:8a7866d416c563366fa04ec945197090"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"  203.0.113.7 ","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:d87a3109fba4fae6b6147663f9f3a848"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"  203.0.113.7 ","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:84b82b98e39637391c341ee4da97f101"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"  203.0.113.7 ","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:c07f33b80222a167cdc1b56ed574488e"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"  203.0.113.7 ","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:a3e93a1f7d2c5ffabecc6d99928366dd"}
+{"env":{},"ip":"  203.0.113.7 ","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:b4d2a019d374d989bcbd2e8a3fc911be"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"::ffff:203.0.113.7","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:b36127711dac24e9702b1ada3928811b"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"::ffff:203.0.113.7","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:4cb07d2068039d0dde94f8147cbecd8c"}
+{"env":{},"ip":"::FFFF:203.0.113.7","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:e469d2e2d962a9db06cbc3fc0d7acebe"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"999.1.1.1","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:f11e366eebdf55793563ac1b3187112d"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"1.2.3","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:bb59f425fa131dc4365d56ab6b18c7c3"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"1.2.3.4.5","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:9535c7a0fa5e29129544a7a049fa3df5"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"1234.1.1.1","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:b6a157f94932c637611afa778efce0a6"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"1..2.3","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:1faf8c1f1b23033e1b4ff3f37ffb080d"}
+{"env":{},"ip":"203.0.113.7\n","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:e469d2e2d962a9db06cbc3fc0d7acebe"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"٣.1.1.1","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:887e2d25a0174ca6623aa381a6415afb"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"::ffff:1.2.3","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:e9316b99e41e168ad64b7e52987abb55"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"::ffff:::ffff:1.2.3.4","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:4746fbc5c6adef29434227f6ccedc107"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"ffff:203.0.113.7","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:efdc4ceaa52f8aa6096eaed96d5b575b"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"2405:4803:c7fd:1::9","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:4ab3f1d49c31cdbbbee21b6d6e36a9c9"}
+{"env":{},"ip":"[2405:4803:c7fd:1::9]","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:a416d19a323d2fc7598e8fc915bcca1d"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"2405:4803:c7fd:1::9%en0","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:4be3020bc8b3643b9428d851979c524d"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"[2405:4803:c7fd:1::9%en0]","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:ad71db9535c60fa61bab985d1ea7e27a"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"::1","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:902e291240bd6e8d3fe3a72e9a763c90"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"::","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:5338e86ff38f781e7fe5c551019cd163"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"2001:0db8:0000:0042::","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:43df94ff3c777b479325bdd0976f1ab9"}
+{"env":{},"ip":"1:2:3:4:5:6:7:8","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:60ae3b6e701a519ae9b3cc504b19ef2e"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"[::1","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:75128521ca93a9025be2fa5e8726727a"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"::1]","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:de39e2c0cd403a258ccf7e942542fd43"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"[[::1]]","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:902e291240bd6e8d3fe3a72e9a763c90"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":null,"day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:222080d5fcb7465e1399c28fa4ae0a33"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:4972a209c666c532f6d733a1ab709726"}
+{"env":{},"ip":"   ","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:85f0a567ba8d8ad939f9fb39af54a3d0"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"unknown","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:50cbf48bdcf0333a97b67bab155ff583"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":" Unknown\t","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:f04759f7def8824c2a047011a8d8fd70"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"off-edge","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:e32684a253794b53ccaadbf17ae5ecf3"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"anon","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:5dfba109d78e2020ed71e601a78b46e6"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"[","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:4972a209c666c532f6d733a1ab709726"}
+{"env":{},"ip":"]","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:85f0a567ba8d8ad939f9fb39af54a3d0"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"[unknown]","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:50cbf48bdcf0333a97b67bab155ff583"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"﻿anon","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:927bf7d32f5e7d82542ecc9552b6cc4f"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"anon","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:f56a94a67bca8576aa470e36aa67e0f6"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"İ","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:5b2750fa6b6e651d78688ca657589a91"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"😀","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:28417506ca9f8d448514eccd99357234"}
+{"env":{},"ip":"[ unknown ]","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:854bc9ac5d936e598879d8b8edb09d20"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"ffff][255.unknown20","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:dbec0549214e04192298caa64e342786"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"A255ffff::ffff:::::ffff:255255::","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:584eed6e3c38fd14758632cd83c08183"}
+{"env":{},"ip":"255:0.:[1]","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:175fbc16bbecf3c8ea147535777c8974"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":".A0","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:50165fdeaa80e7db2fda8c963024348f"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"A::ffff:]..20A%0","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:80b26c4ef02f07d0f327da123bb0cfcb"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":":20:255","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:d65142ffc41c0dc6c9b8829ffac459da"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"20:unknown020%","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:5d0498ac7dc0a5d317694b853fbfdf8a"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"%::.unknown::ffff:ffff::","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:75dfa42e9f40680ae73b48b57c081604"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"20.unknown%%:]","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:eecdc4468ac90b2ab981ffb163fc4aa5"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"20","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:2d6e15f47898ddd1eb44dbf4d38618f0"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"1Affff0","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:d83e9ad34f87dcc37d882494e64b08a2"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"%[::ffff::","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:f6697efb5d1afa4a1db3c96a0575fb27"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"0255255 ]20ffff.%","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:eaa17c22538493b55e2ba7a7dc7d0b67"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"2551","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:c03f312d9be088e246884ba5224977d5"}
+{"env":{},"ip":":1 AA][","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:ecd3485db98ceec8bf95eb6aa06cae59"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":".","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:19af015d70e0f38201cbef8d9cebc6a7"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"::%20.::","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:7a62f8048c6c10b0c30e70f5c18195e3"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"[::]%.::%","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:902e291240bd6e8d3fe3a72e9a763c90"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:50cbf48bdcf0333a97b67bab155ff583"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"::ffff:]","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:cf243416d744410580f7453afe035dcd"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":":%%1 ","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:d4545b47d9027a014d9af8de1effaadf"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"1unknown201 255::ffff:","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:1920d9f801472d0e145accd8f30de570"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":" %1%:. ::ffff:","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:048222accd9060ade9a46d499f234bda"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"AA]20","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:2376afb23f23a7e0bbb4a18c2fff2d3e"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"ffff::ffff:::ffff:0:: 20[","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:38e3fba89e3dd544abc406788bf5b34a"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"[ 00]","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:97bf58e33e11f2bb20d4e2aa3e9cb8c2"}
+{"env":{},"ip":" ","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:85f0a567ba8d8ad939f9fb39af54a3d0"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"%%20::ffff::: %.","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:f6697efb5d1afa4a1db3c96a0575fb27"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"%A.","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:14edb82929352534fc491f1924520809"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"[.::ffff:A","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:6ddf05660ad4cc929eadd29be34857a5"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"02551%:].0","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:8b6d910aba9aea794268adf383d42203"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"%1","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:764288d2f98c2bd9b7f86596081a2345"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":":unknown::ffff:::ffff:[0:::::","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:d11783c56aa358e944257f4e0f5fb265"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"20","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:0e21061366700f8cb65992e7693582b1"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"ffff 00ffff255[]","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:52c6a2943f28d9a4164b5e66c8f9155b"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"0.","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:72704717d2eba3e19d04bc5ee66a4ffc"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"20[","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:097f02636befed3e9d1352aef61c18c4"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":" %]255[unknownA::ffff:","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:130d4dd1209de8daf548eebd3030e274"}
+{"env":{},"ip":"[unknown%255","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:8afde11d524bfe7611d4249498cf9106"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"%1::::ffff::[0ffff255","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:f6697efb5d1afa4a1db3c96a0575fb27"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"unknown]::ffff:A","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:8db3a288198e55ee674899d17301c9ad"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"0[.","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:fa89fec87c1bf9408a1a9c933a673406"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"20.%:A::ffff:unknown","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:6d96e4aa38c4eb761926f26b073d6ab9"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"::unknown255]255%","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:0e03c35fe30d5d50826155f83b0d328b"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"1unknown20","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:a8d6230bc033fd17e309c7d569021618"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":".]","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:f97ff732110774dc11e0793068da6ee8"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"0::ffff:[0:.::ffff:ffff20","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:de39e2c0cd403a258ccf7e942542fd43"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"]1]]A","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:8432705b31b1b83ff8395fd059299ffa"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"%1. ::]","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:741af8dc7a340bb46b786f4338bb51b9"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:50cbf48bdcf0333a97b67bab155ff583"}
+{"env":{},"ip":"0unknown::ffff::unknown","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:6ab134b0735e5f46b760dcfaf88dcab7"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":".20::A255","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:4c2f8043610f06d820f39e7a3623b248"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"%255:20unknownA","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:f6697efb5d1afa4a1db3c96a0575fb27"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:fdb94f8152fd8af3c70a3c509300a6a5"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":" .255 0255::ffff:unknownA","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:477eb419404249698ce1e41bafe90da6"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"A255::ffff:","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:584fc74f088bf37be408051546cb365e"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:cf7a3cc63f30847881d69c725aae8e29"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"[20255%","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:0ee3ce863280bc5885fcd4220016c379"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":":1A::ffff:ffff.","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:cd99b5df60b51a6cd0c1b97a885fb3c7"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"A.1::ffff:::ffff:::ffff:","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:904a3f7f5c1ff9e10561090dc8436540"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"A0.20unknownAffff%%","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:3352f2402a270ad4a50874f3defe5bd7"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"[%::ffff:::ffff:ffffunknown255","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:f6697efb5d1afa4a1db3c96a0575fb27"}
+{"env":{},"ip":"..A 20[:]","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:8f704df6e8b8e72a5d8007cc2648ed17"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"::ffff:1","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:7a62f8048c6c10b0c30e70f5c18195e3"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":".[.","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:3cf87dcb3116ee38d9df530b1f29235b"}
+{"env":{"IDENTITY_HASH_PEPPER":"","SUPABASE_SECRET_KEY":"pepper is empty"},"ip":"::ffff: :unknown","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:902e291240bd6e8d3fe3a72e9a763c90"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":". A:..]unknown","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:c83266888f7fa73ba3d8bed3e999c8d8"}
+{"env":{"IDENTITY_HASH_PEPPER":"éééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé"},"ip":"0]25520[","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:c9a074b83d85836fda6c1de61336d796"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":" ","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:cf7a3cc63f30847881d69c725aae8e29"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"unknown","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:50cbf48bdcf0333a97b67bab155ff583"}
+{"env":{"SUPABASE_SECRET_KEY":"only-this"},"ip":"255.::ffff:1unknownA ::ffff:","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:2cccd3f24be884c9cd2785b7aa3c3352"}
+{"env":{"IDENTITY_HASH_PEPPER":"test-pepper"},"ip":"ffff255]:ffff20[","day":"2026-12-31","key":"teacher-dm-ip:2026-12-31:71f2f925736423c08848d5bd7e8db2a1"}
+{"env":{"IDENTITY_HASH_PEPPER":" ","SUPABASE_SECRET_KEY":"x"},"ip":"::0[[:AA2551","day":"2026-10-13","key":"teacher-dm-ip:2026-10-13:5338e86ff38f781e7fe5c551019cd163"}
+{"revoked":1791824399999,"standing":{"tier":"revoked","limit":0,"next":"none","nextLimit":null,"needsPhone":false,"pooled":false,"used":0,"remaining":0,"resetAt":"2026-10-12T17:00:00.000Z","reason":"revoked","hasThread":false}}
+{"refusal":{"tier":"unverified","limit":3,"used":1,"remaining":0,"next":"verify_identity","nextLimit":10,"reason":"pool"},"reset":1791910800000,"now":1791910739500,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":3,\"used\":1,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"verify_identity\",\"nextLimit\":10,\"reason\":\"pool\"}","headers":["private, no-store","application/json;charset=utf-8","61"]}
+{"refusal":{"tier":"identity","limit":10,"used":3,"remaining":1,"next":"verify_identity","nextLimit":3,"reason":"revoked"},"reset":1791910800000,"now":1791910799001,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"identity\",\"limit\":10,\"used\":3,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"verify_identity\",\"nextLimit\":3,\"reason\":\"revoked\"}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"unverified","limit":0,"used":0,"remaining":2,"next":"verify_identity","nextLimit":null,"reason":"limit"},"reset":1791910800000,"now":1791860400000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":0,\"used\":0,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"verify_identity\",\"nextLimit\":null,\"reason\":\"limit\"}","headers":["private, no-store","application/json;charset=utf-8","50400"]}
+{"refusal":{"tier":"revoked","limit":0,"used":2,"remaining":0,"next":"identity_pending","nextLimit":30,"reason":"phone"},"reset":1791910800000,"now":1791910805000,"status":403,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"revoked\",\"limit\":0,\"used\":2,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"identity_pending\",\"nextLimit\":30,\"reason\":\"phone\"}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"unverified","limit":3,"used":4,"remaining":1,"next":"identity_pending","nextLimit":10,"reason":null},"reset":1791910800000,"now":1791910799000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":3,\"used\":4,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"identity_pending\",\"nextLimit\":10,\"reason\":null}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"business","limit":30,"used":1,"remaining":2,"next":"identity_pending","nextLimit":3,"reason":"pool"},"reset":1791910800000,"now":1791910800000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"business\",\"limit\":30,\"used\":1,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"identity_pending\",\"nextLimit\":3,\"reason\":\"pool\"}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"unverified","limit":0,"used":3,"remaining":0,"next":"identity_pending","nextLimit":null,"reason":"revoked"},"reset":1791910800000,"now":1791910800500,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":0,\"used\":3,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"identity_pending\",\"nextLimit\":null,\"reason\":\"revoked\"}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"unverified","limit":3,"used":0,"remaining":1,"next":"renew_identity","nextLimit":30,"reason":"limit"},"reset":1791910800000,"now":1791910798999,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":3,\"used\":0,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"renew_identity\",\"nextLimit\":30,\"reason\":\"limit\"}","headers":["private, no-store","application/json;charset=utf-8","2"]}
+{"refusal":{"tier":"identity","limit":10,"used":2,"remaining":2,"next":"renew_identity","nextLimit":10,"reason":"phone"},"reset":1791910800000,"now":1791910799999,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"identity\",\"limit\":10,\"used\":2,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"renew_identity\",\"nextLimit\":10,\"reason\":\"phone\"}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"business","limit":30,"used":4,"remaining":0,"next":"renew_identity","nextLimit":3,"reason":null},"reset":1791910800000,"now":1791824400000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"business\",\"limit\":30,\"used\":4,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"renew_identity\",\"nextLimit\":3,\"reason\":null}","headers":["private, no-store","application/json;charset=utf-8","86400"]}
+{"refusal":{"tier":"revoked","limit":0,"used":1,"remaining":1,"next":"add_phone","nextLimit":null,"reason":"pool"},"reset":1791910800000,"now":1791910739500,"status":403,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"revoked\",\"limit\":0,\"used\":1,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"add_phone\",\"nextLimit\":null,\"reason\":\"pool\"}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"unverified","limit":3,"used":3,"remaining":2,"next":"add_phone","nextLimit":30,"reason":"revoked"},"reset":1791910800000,"now":1791910799001,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":3,\"used\":3,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"add_phone\",\"nextLimit\":30,\"reason\":\"revoked\"}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"business","limit":30,"used":0,"remaining":0,"next":"add_phone","nextLimit":10,"reason":"limit"},"reset":1791910800000,"now":1791860400000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"business\",\"limit\":30,\"used\":0,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"add_phone\",\"nextLimit\":10,\"reason\":\"limit\"}","headers":["private, no-store","application/json;charset=utf-8","50400"]}
+{"refusal":{"tier":"unverified","limit":0,"used":2,"remaining":1,"next":"add_phone","nextLimit":3,"reason":"phone"},"reset":1791910800000,"now":1791910805000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":0,\"used\":2,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"add_phone\",\"nextLimit\":3,\"reason\":\"phone\"}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"revoked","limit":0,"used":4,"remaining":2,"next":"switch_to_business","nextLimit":null,"reason":null},"reset":1791910800000,"now":1791910799000,"status":403,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"revoked\",\"limit\":0,\"used\":4,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"switch_to_business\",\"nextLimit\":null,\"reason\":null}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"identity","limit":10,"used":1,"remaining":0,"next":"switch_to_business","nextLimit":30,"reason":"pool"},"reset":1791910800000,"now":1791910800000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"identity\",\"limit\":10,\"used\":1,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"switch_to_business\",\"nextLimit\":30,\"reason\":\"pool\"}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"business","limit":30,"used":3,"remaining":1,"next":"switch_to_business","nextLimit":10,"reason":"revoked"},"reset":1791910800000,"now":1791910800500,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"business\",\"limit\":30,\"used\":3,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"switch_to_business\",\"nextLimit\":10,\"reason\":\"revoked\"}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"revoked","limit":0,"used":0,"remaining":2,"next":"verify_business","nextLimit":3,"reason":"limit"},"reset":1791910800000,"now":1791910798999,"status":403,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"revoked\",\"limit\":0,\"used\":0,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"verify_business\",\"nextLimit\":3,\"reason\":\"limit\"}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"unverified","limit":3,"used":2,"remaining":0,"next":"verify_business","nextLimit":null,"reason":"phone"},"reset":1791910800000,"now":1791910799999,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":3,\"used\":2,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"verify_business\",\"nextLimit\":null,\"reason\":\"phone\"}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"identity","limit":10,"used":4,"remaining":1,"next":"verify_business","nextLimit":30,"reason":null},"reset":1791910800000,"now":1791824400000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"identity\",\"limit\":10,\"used\":4,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"verify_business\",\"nextLimit\":30,\"reason\":null}","headers":["private, no-store","application/json;charset=utf-8","86400"]}
+{"refusal":{"tier":"unverified","limit":0,"used":1,"remaining":2,"next":"verify_business","nextLimit":10,"reason":"pool"},"reset":1791910800000,"now":1791910739500,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":0,\"used\":1,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"verify_business\",\"nextLimit\":10,\"reason\":\"pool\"}","headers":["private, no-store","application/json;charset=utf-8","61"]}
+{"refusal":{"tier":"revoked","limit":0,"used":3,"remaining":0,"next":"business_pending","nextLimit":3,"reason":"revoked"},"reset":1791910800000,"now":1791910799001,"status":403,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"revoked\",\"limit\":0,\"used\":3,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"business_pending\",\"nextLimit\":3,\"reason\":\"revoked\"}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"identity","limit":10,"used":0,"remaining":1,"next":"business_pending","nextLimit":null,"reason":"limit"},"reset":1791910800000,"now":1791860400000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"identity\",\"limit\":10,\"used\":0,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"business_pending\",\"nextLimit\":null,\"reason\":\"limit\"}","headers":["private, no-store","application/json;charset=utf-8","50400"]}
+{"refusal":{"tier":"business","limit":30,"used":2,"remaining":2,"next":"business_pending","nextLimit":30,"reason":"phone"},"reset":1791910800000,"now":1791910805000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"business\",\"limit\":30,\"used\":2,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"business_pending\",\"nextLimit\":30,\"reason\":\"phone\"}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"unverified","limit":0,"used":4,"remaining":0,"next":"business_pending","nextLimit":10,"reason":null},"reset":1791910800000,"now":1791910799000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":0,\"used\":4,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"business_pending\",\"nextLimit\":10,\"reason\":null}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"unverified","limit":3,"used":1,"remaining":1,"next":"renew_business","nextLimit":3,"reason":"pool"},"reset":1791910800000,"now":1791910800000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":3,\"used\":1,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"renew_business\",\"nextLimit\":3,\"reason\":\"pool\"}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"identity","limit":10,"used":3,"remaining":2,"next":"renew_business","nextLimit":null,"reason":"revoked"},"reset":1791910800000,"now":1791910800500,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"identity\",\"limit\":10,\"used\":3,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"renew_business\",\"nextLimit\":null,\"reason\":\"revoked\"}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"unverified","limit":0,"used":0,"remaining":0,"next":"renew_business","nextLimit":30,"reason":"limit"},"reset":1791910800000,"now":1791910798999,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":0,\"used\":0,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"renew_business\",\"nextLimit\":30,\"reason\":\"limit\"}","headers":["private, no-store","application/json;charset=utf-8","2"]}
+{"refusal":{"tier":"revoked","limit":0,"used":2,"remaining":1,"next":"tomorrow","nextLimit":10,"reason":"phone"},"reset":1791910800000,"now":1791910799999,"status":403,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"revoked\",\"limit\":0,\"used\":2,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"tomorrow\",\"nextLimit\":10,\"reason\":\"phone\"}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"unverified","limit":3,"used":4,"remaining":2,"next":"tomorrow","nextLimit":3,"reason":null},"reset":1791910800000,"now":1791824400000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":3,\"used\":4,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"tomorrow\",\"nextLimit\":3,\"reason\":null}","headers":["private, no-store","application/json;charset=utf-8","86400"]}
+{"refusal":{"tier":"business","limit":30,"used":1,"remaining":0,"next":"tomorrow","nextLimit":null,"reason":"pool"},"reset":1791910800000,"now":1791910739500,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"business\",\"limit\":30,\"used\":1,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"tomorrow\",\"nextLimit\":null,\"reason\":\"pool\"}","headers":["private, no-store","application/json;charset=utf-8","61"]}
+{"refusal":{"tier":"unverified","limit":0,"used":3,"remaining":1,"next":"tomorrow","nextLimit":30,"reason":"revoked"},"reset":1791910800000,"now":1791910799001,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":0,\"used\":3,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"tomorrow\",\"nextLimit\":30,\"reason\":\"revoked\"}","headers":["private, no-store","application/json;charset=utf-8","1"]}
+{"refusal":{"tier":"unverified","limit":3,"used":0,"remaining":2,"next":"none","nextLimit":10,"reason":"limit"},"reset":1791910800000,"now":1791860400000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"unverified\",\"limit\":3,\"used\":0,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"none\",\"nextLimit\":10,\"reason\":\"limit\"}","headers":["private, no-store","application/json;charset=utf-8","50400"]}
+{"refusal":{"tier":"identity","limit":10,"used":2,"remaining":0,"next":"none","nextLimit":3,"reason":"phone"},"reset":1791910800000,"now":1791910805000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"identity\",\"limit\":10,\"used\":2,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"none\",\"nextLimit\":3,\"reason\":\"phone\"}","headers":["private, no-store","application/json;charset=utf-8"]}
+{"refusal":{"tier":"business","limit":30,"used":4,"remaining":1,"next":"none","nextLimit":null,"reason":null},"reset":1791910800000,"now":1791910799000,"status":429,"body":"{\"error\":\"teacher_thread_cap\",\"tier\":\"business\",\"limit\":30,\"used\":4,\"remaining\":0,\"resetAt\":\"2026-10-13T17:00:00.000Z\",\"next\":\"none\",\"nextLimit\":null,\"reason\":null}","headers":["private, no-store","application/json;charset=utf-8","1"]}

@@ -1,9 +1,9 @@
 //! `src/lib/translate.ts`; unit `shared:lib#60`, note `shared-lib-60.md`.
 //! Machine translation with the `Translation` table as its cache. The texts are never logged.
 //!
-//! [`Translator`] is made once for the process (a clone shares its bench). Work after an answer (`after()`, a race against a
-//! wall) is the caller's: run [`Translator::translate_batch`] in a task of its own where a late result must still reach the
-//! cache. What only other callers of the TypeScript use (warming, listing titles) is not here.
+//! [`Translator`] is made once for the process (a clone shares its bench). Reading what is cached needs no provider: see
+//! [`cached_translations`] and [`localize_listing_titles`]. Work after an answer (`after()`, a race against a wall) is the
+//! caller's: run [`Translator::translate_batch`] in a task of its own where a late result must still reach the cache.
 
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -20,8 +20,9 @@ use eno_base::detect_lang;
 use eno_base::i18n_langs::{self, Language};
 use eno_base::i18n_place_names::place_only_translation;
 use eno_base::i18n_placeholders::{number_placeholders, restore_placeholders, template_intact};
-use eno_core::cx::Cx;
-use eno_db::{Db, DbError, DbTime, cuid};
+use eno_base::types::SerializedListingCard;
+use eno_core::cx::{Config, Cx};
+use eno_db::{Db, DbError, DbTime, Window, cuid};
 use eno_fetch::{Bounds, Call, Fetch, HangUp};
 use js_compat::{json as js_json, number, text};
 use regress::Regex;
@@ -32,7 +33,50 @@ use crate::claude_first::Ai;
 use crate::i18n_gemini_translate::{GeminiBench, gemini_translate, gemini_translate_configured};
 use crate::mt_local::{INTERACTIVE_TIMEOUT_MS, LONG_TIMEOUT_MS, MtLocal};
 
+/// A card whose title can be shown in the reader's language.
+pub trait HasTitles: Send + Sync {
+    fn title(&self) -> &str;
+    fn title_vi(&self) -> Option<&str>;
+    /// `titleI18n: { [lang]: value }`, in place of any the card had.
+    fn set_title_i18n(&mut self, lang: &str, value: String);
+}
+
+impl HasTitles for SerializedListingCard {
+    fn title(&self) -> &str {
+        &self.title
+    }
+    fn title_vi(&self) -> Option<&str> {
+        self.title_vi.as_deref()
+    }
+    fn set_title_i18n(&mut self, lang: &str, value: String) {
+        self.title_i18n = Some([(lang.to_owned(), value)].into());
+    }
+}
+
+/// A card as JSON: `title`, `titleVi`, and `titleI18n` after its other keys.
+impl HasTitles for Value {
+    fn title(&self) -> &str {
+        self.get("title")
+            .and_then(Value::as_str)
+            .unwrap_or_default()
+    }
+    fn title_vi(&self) -> Option<&str> {
+        self.get("titleVi").and_then(Value::as_str)
+    }
+    fn set_title_i18n(&mut self, lang: &str, value: String) {
+        if let Some(card) = self.as_object_mut() {
+            let mut one = Map::new();
+            one.insert(lang.to_owned(), Value::String(value));
+            card.insert("titleI18n".to_owned(), Value::Object(one));
+        }
+    }
+}
+
 pub const PAGE_EMBED_LANGS: [&str; 2] = ["en", "vi"];
+/// The top visitor languages, warmed when a listing is written.
+const EAGER_WARM_LANGS: [&str; 5] = ["vi", "zh-Hans", "ko", "ja", "ru"];
+/// Global hourly ceiling on automatic warm batches, all accounts together.
+const WARM_GLOBAL_HOURLY: i32 = 500;
 /// Callers a person is waiting on.
 const LATENCY_CRITICAL: [&str; 3] = ["chat", "api", "concierge"];
 
@@ -170,7 +214,7 @@ impl Azure {
     fn new(key: Option<&str>, region: Option<&str>, endpoint: Option<&str>) -> Option<Self> {
         let key = key.filter(|k| !k.is_empty())?;
         let endpoint = endpoint.filter(|e| !e.is_empty()).unwrap_or(AZURE_ENDPOINT);
-        let fetch = Fetch::inside(HangUp::Fails)
+        let fetch = Fetch::inside(HangUp::Fails, &[endpoint])
             .inspect_err(|error| tracing::error!(%error, "[translate] azure endpoint"))
             .ok();
         Some(Self {
@@ -373,16 +417,20 @@ fn log_fields(event: &'static str, fields: Map<String, Value>) {
 impl Translator {
     /// `ai` and `gemini_bench` are the process's Gemini client and its bench, as `gemini_translate` takes them.
     pub fn new(cx: Cx, ai: Option<Ai>, gemini_bench: Arc<GeminiBench>) -> Self {
+        Self::of(cx.db, &cx.config, ai, gemini_bench)
+    }
+
+    /// The same for a caller without a whole [`Cx`].
+    pub fn of(db: Db, config: &Config, ai: Option<Ai>, gemini_bench: Arc<GeminiBench>) -> Self {
         let azure = Azure::new(
-            cx.config.get("AZURE_TRANSLATOR_KEY"),
-            cx.config.get("AZURE_TRANSLATOR_REGION"),
-            cx.config.get("AZURE_TRANSLATOR_ENDPOINT"),
+            config.get("AZURE_TRANSLATOR_KEY"),
+            config.get("AZURE_TRANSLATOR_REGION"),
+            config.get("AZURE_TRANSLATOR_ENDPOINT"),
         );
-        let db = cx.db.clone();
         let others = Arc::new(Real {
             ai,
             bench: gemini_bench,
-            mt: MtLocal::new(cx.config.get("MT_LOCAL_URL"), cx.config.get("MT_CHAT_URL")),
+            mt: MtLocal::new(config.get("MT_LOCAL_URL"), config.get("MT_CHAT_URL")),
         });
         Self::with(db, azure, others)
     }
@@ -907,6 +955,55 @@ impl Translator {
             }))
     }
 
+    /// Fills the cache for newly written content in the top languages, and in English where it is not. Never fails.
+    pub async fn warm_translations(&self, texts: &[String]) {
+        let clean: Vec<String> = unique(texts, not_blank)
+            .into_iter()
+            .map(str::to_owned)
+            .collect();
+        if clean.is_empty() || (!self.paid_usable(now_ms()) && !self.others.box_configured()) {
+            return;
+        }
+        let budget = self.db.rate_limit_strict(
+            "warm-translate-global",
+            "global",
+            WARM_GLOBAL_HOURLY,
+            Window::hours(1),
+        );
+        if !budget.await.success {
+            return;
+        }
+        let opts = || BatchOpts {
+            source: Some("warm"),
+            ..BatchOpts::default()
+        };
+        for lang in EAGER_WARM_LANGS {
+            if let Err(error) = self.translate_batch(&clean, lang, opts(), None).await {
+                tracing::debug!(%error, lang, "[translate] warm failed");
+            }
+        }
+        let not_english: Vec<String> = clean
+            .into_iter()
+            .filter(|t| self.others.detect(t).is_some())
+            .collect();
+        if !not_english.is_empty()
+            && let Err(error) = self.translate_batch(&not_english, "en", opts(), None).await
+        {
+            tracing::debug!(%error, "[translate] warm failed");
+        }
+    }
+
+    /// [`cached_translations`] on this database.
+    pub async fn cached_translations(
+        &self,
+        texts: &[String],
+        langs: Option<&[&str]>,
+        strict: bool,
+        checked: bool,
+    ) -> Result<HashMap<String, HashMap<String, String>>, DbError> {
+        cached_translations(&self.db, texts, langs, strict, checked).await
+    }
+
     /// [`saved_translations`] on this database.
     pub async fn saved_translations(
         &self,
@@ -914,6 +1011,15 @@ impl Translator {
         target: &str,
     ) -> Result<Vec<Option<String>>, DbError> {
         saved_translations(&self.db, texts, target).await
+    }
+
+    /// [`localize_listing_titles`] on this database.
+    pub async fn localize_listing_titles<T: HasTitles>(
+        &self,
+        cards: Vec<T>,
+        only_lang: Option<&str>,
+    ) -> Vec<T> {
+        localize_listing_titles(&self.db, cards, only_lang).await
     }
 }
 
@@ -1008,6 +1114,58 @@ pub async fn saved_translations(
         .iter()
         .map(|t| map.get(t).and_then(|langs| langs.get(target)).cloned())
         .collect())
+}
+
+/// Attaches `titleI18n` from the cache: for `only_lang`, or `en` for titles not written in English.
+pub async fn localize_listing_titles<T: HasTitles>(
+    db: &Db,
+    cards: Vec<T>,
+    only_lang: Option<&str>,
+) -> Vec<T> {
+    localize(
+        db,
+        cards,
+        only_lang,
+        detect_lang::title_shown_translated_in_english,
+    )
+    .await
+}
+
+async fn localize<T: HasTitles>(
+    db: &Db,
+    mut cards: Vec<T>,
+    only_lang: Option<&str>,
+    takes_english: impl Fn(&str, Option<&str>) -> bool + Send,
+) -> Vec<T> {
+    if cards.is_empty() || only_lang == Some("vi") {
+        return cards;
+    }
+    let lang = only_lang.unwrap_or("en");
+    let takes: Vec<bool> = cards
+        .iter()
+        .map(|c| lang != "en" || takes_english(c.title(), c.title_vi()))
+        .collect();
+    let asked: Vec<String> = cards
+        .iter()
+        .zip(&takes)
+        .filter(|(_, takes)| **takes)
+        .map(|(c, _)| c.title().to_owned())
+        .collect();
+    if asked.is_empty() {
+        return cards;
+    }
+    let checked = Language::from_code(lang).is_some_and(i18n_langs::is_ui_only);
+    // Not strict: a database error leaves the cards as they are.
+    let map = cached_translations(db, &asked, Some(&[lang]), false, checked)
+        .await
+        .unwrap_or_default();
+    for (card, takes) in cards.iter_mut().zip(takes) {
+        let value = map.get(card.title()).and_then(|langs| langs.get(lang));
+        if let Some(value) = value.filter(|v| takes && !v.is_empty()) {
+            card.set_title_i18n(lang, value.clone());
+        }
+    }
+    cards
 }
 
 #[cfg(test)]

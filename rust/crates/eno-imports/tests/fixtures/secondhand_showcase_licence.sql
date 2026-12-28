@@ -1,0 +1,1 @@
+("subcategorySlug" IS NULL OR "subcategorySlug" NOT IN ('visa-legal','legal-permits') OR ("sellerId" = 'b6b7b817-6af9-4d37-a762-cf54f6ec74e6' AND "subcategorySlug" IN ('visa-legal')) OR "verificationMethod" LIKE 'licence:v1:%')

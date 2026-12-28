@@ -1,0 +1,55 @@
+{
+ "days": 7,
+ "table": {
+  "honeycomb-import-seller-0001": 30
+ },
+ "windows": [
+  [
+   "bds-vn-import-seller-0001",
+   7
+  ],
+  [
+   "cmub0wead0000zrq418bqq27m",
+   7
+  ],
+  [
+   "nhatot-import-seller-0001",
+   7
+  ],
+  [
+   "muaban-net-import-seller-0001",
+   7
+  ],
+  [
+   "honeycomb-import-seller-0001",
+   30
+  ],
+  [
+   "",
+   7
+  ],
+  [
+   "x",
+   7
+  ],
+  [
+   "HONEYCOMB-import-seller-0001",
+   7
+  ],
+  [
+   "honeycomb-import-seller-0001 ",
+   7
+  ],
+  [
+   "honeycomb-import-seller-000",
+   7
+  ]
+ ],
+ "plans": [
+  "{\"expire\":[\"r0\",\"r2\"],\"keep\":1,\"noExternalId\":0,\"carry\":null,\"refusal\":null}",
+  "{\"expire\":[\"r0\",\"r1\"],\"keep\":1,\"noExternalId\":1,\"carry\":null,\"refusal\":null}",
+  "{\"expire\":[\"r0\",\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\",\"r9\",\"r10\",\"r11\",\"r12\",\"r13\",\"r14\",\"r15\",\"r16\",\"r17\",\"r18\",\"r19\",\"r20\",\"r21\",\"r22\",\"r23\"],\"keep\":0,\"noExternalId\":0,\"carry\":null,\"refusal\":\"this would mark ALL 24 live rows expired — pass --force only with independent evidence that none is fresh\"}",
+  "{\"expire\":[\"r0\",\"r1\",\"r2\",\"r3\",\"r4\",\"r5\",\"r6\",\"r7\",\"r8\",\"r9\",\"r10\",\"r11\",\"r12\",\"r13\",\"r14\",\"r15\",\"r16\",\"r17\",\"r18\",\"r19\",\"r21\",\"r22\",\"r23\"],\"keep\":1,\"noExternalId\":0,\"carry\":{\"dated\":6,\"missing\":6},\"refusal\":\"6 of the 6 live rows last seen dated inside the window (postedAt ≥ 2026-09-26T12:00:00.000Z) are missing from the set — 60% or more of them gone in one read reads as a source fault (pages answering 404, a changed id scheme), not the market; pass --force only with independent evidence that they are down at the source\"}",
+  "{\"expire\":[],\"keep\":0,\"noExternalId\":0,\"carry\":{\"dated\":0,\"missing\":0},\"refusal\":null}"
+ ]
+}

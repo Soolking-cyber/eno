@@ -1,0 +1,236 @@
+{"mst":"0100109106","status":200,"body":"","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"<html>","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"null","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"[]","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"\"00\"","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"5","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"true","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"﻿{\"code\":\"00\",\"data\":{\"name\":\"bom\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":"bom","active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"data\":{\"name\":\"a\\ud800b\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":"a\ud800b","active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"code\":\"00\",\"data\":{}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"data\":0.0}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"data\":-0.0}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"[{\"code\":\"00\"}]","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":null}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":false}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":true}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":1}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":\"\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":[]}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":[1]}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"name\":\"\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"name\":null}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"name\":5}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"name\":{\"a\":1}}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"name\":\"CÔNG TY A\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động \"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT ngừng hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"desc\":\"x\",\"data\":{\"status\":1}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":null}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":false}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":true}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":1}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":\"\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":[]}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":[1]}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"name\":\"\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"name\":null}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"name\":5}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"name\":{\"a\":1}}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"name\":\"CÔNG TY A\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động \"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT ngừng hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":null,\"desc\":\"x\",\"data\":{\"status\":1}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":null}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":false}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":true}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":1}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":\"\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":[]}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":[1]}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"name\":\"\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"name\":null}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"name\":5}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"name\":{\"a\":1}}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"name\":\"CÔNG TY A\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động \"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT ngừng hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":0,\"desc\":\"x\",\"data\":{\"status\":1}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":null}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":false}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":true}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":1}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":\"\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":[]}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":[1]}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"name\":\"\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":"","active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"name\":null}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"name\":5}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"name\":{\"a\":1}}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":true}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"name\":\"CÔNG TY A\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":"CÔNG TY A","active":true}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động \"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":"B","active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":"B","active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT ngừng hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":"B","active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"desc\":\"x\",\"data\":{\"status\":1}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":null,"active":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":null}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":false}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":true}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":1}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":\"\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":[]}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":[1]}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"name\":\"\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"name\":null}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"name\":5}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"name\":{\"a\":1}}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"name\":\"CÔNG TY A\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động \"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT ngừng hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"0\",\"desc\":\"x\",\"data\":{\"status\":1}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":null}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":false}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":true}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":1}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":\"\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":[]}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":[1]}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"name\":\"\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"name\":null}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"name\":5}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"name\":{\"a\":1}}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"name\":\"CÔNG TY A\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động \"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT ngừng hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"\",\"desc\":\"x\",\"data\":{\"status\":1}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":null}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":false}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":true}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":1}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":\"\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":[]}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":[1]}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"name\":\"\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"name\":null}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"name\":5}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"name\":{\"a\":1}}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"name\":\"CÔNG TY A\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động \"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT ngừng hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"51\",\"desc\":\"x\",\"data\":{\"status\":1}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":false}}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":null}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":false}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":true}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":1}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":\"\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":[]}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":[1]}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"name\":\"\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"name\":null}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"name\":5}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"name\":{\"a\":1}}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"name\":\"CÔNG TY A\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động \"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT ngừng hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":[\"00\"],\"desc\":\"x\",\"data\":{\"status\":1}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":null}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":false}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":true}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":0}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":1}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":\"\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":\"x\"}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":[]}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":[1]}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"name\":\"\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"name\":null}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"name\":5}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"name\":{\"a\":1}}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"name\":\"CÔNG TY A\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động \"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT đang hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"name\":\"B\",\"status\":\"NNT ngừng hoạt động\"}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":true,\"desc\":\"x\",\"data\":{\"status\":1}}","path":"/v2/business/0100109106","accept":"application/json","out":null}
+{"mst":"0100109106-001","status":200,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106-001","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}
+{"mst":"0100109106-001","status":201,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106-001","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}
+{"mst":"0100109106-001","status":299,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106-001","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}
+{"mst":"0100109106-001","status":400,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106-001","accept":"application/json","out":null}
+{"mst":"0100109106-001","status":404,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106-001","accept":"application/json","out":null}
+{"mst":"0100109106-001","status":429,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106-001","accept":"application/json","out":null}
+{"mst":"0100109106-001","status":500,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106-001","accept":"application/json","out":null}
+{"mst":"0100109106-001","status":503,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106-001","accept":"application/json","out":null}
+{"mst":"0100109106","status":200,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/0100109106","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}
+{"mst":"a b","status":200,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/a%20b","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}
+{"mst":"a/b?c#d","status":200,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/a%2Fb%3Fc%23d","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}
+{"mst":"é&=+%","status":200,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/%C3%A9%26%3D%2B%25","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}
+{"mst":"!'()*-._~","status":200,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/!'()*-._~","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}
+{"mst":"..","status":200,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}
+{"mst":"","status":200,"body":"{\"code\":\"00\",\"data\":{\"name\":\"A\"}}","path":"/v2/business/","accept":"application/json","out":{"found":true,"registeredName":"A","active":false}}

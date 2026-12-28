@@ -1,0 +1,224 @@
+{"kind":"address","url":"https://a.example/p/1","shop":"a.example","out":true}
+{"kind":"address","url":"https://a.example/p/1","shop":"b.example","out":false}
+{"kind":"address","url":"http://a.example/","shop":"a.example","out":true}
+{"kind":"address","url":"http://a.example/","shop":"b.example","out":false}
+{"kind":"address","url":"HTTPS://A.EXAMPLE/x","shop":"a.example","out":true}
+{"kind":"address","url":"HTTPS://A.EXAMPLE/x","shop":"b.example","out":false}
+{"kind":"address","url":"https://m.a.example/p","shop":"a.example","out":true}
+{"kind":"address","url":"https://m.a.example/p","shop":"b.example","out":false}
+{"kind":"address","url":"https://xa.example/","shop":"a.example","out":false}
+{"kind":"address","url":"https://xa.example/","shop":"b.example","out":false}
+{"kind":"address","url":"https://a.example.evil.com/","shop":"a.example","out":false}
+{"kind":"address","url":"https://a.example.evil.com/","shop":"b.example","out":false}
+{"kind":"address","url":"https://user:pw@a.example/","shop":"a.example","out":false}
+{"kind":"address","url":"https://user:pw@a.example/","shop":"b.example","out":false}
+{"kind":"address","url":"https://user@a.example/","shop":"a.example","out":false}
+{"kind":"address","url":"https://user@a.example/","shop":"b.example","out":false}
+{"kind":"address","url":"https://:@a.example/","shop":"a.example","out":true}
+{"kind":"address","url":"https://:@a.example/","shop":"b.example","out":false}
+{"kind":"address","url":"https://a.example:443/","shop":"a.example","out":true}
+{"kind":"address","url":"https://a.example:443/","shop":"b.example","out":false}
+{"kind":"address","url":"http://a.example:80/","shop":"a.example","out":true}
+{"kind":"address","url":"http://a.example:80/","shop":"b.example","out":false}
+{"kind":"address","url":"https://a.example:80/","shop":"a.example","out":false}
+{"kind":"address","url":"https://a.example:80/","shop":"b.example","out":false}
+{"kind":"address","url":"https://a.example:8443/","shop":"a.example","out":false}
+{"kind":"address","url":"https://a.example:8443/","shop":"b.example","out":false}
+{"kind":"address","url":"https://a.example./","shop":"a.example","out":false}
+{"kind":"address","url":"https://a.example./","shop":"b.example","out":false}
+{"kind":"address","url":"ftp://a.example/","shop":"a.example","out":false}
+{"kind":"address","url":"ftp://a.example/","shop":"b.example","out":false}
+{"kind":"address","url":"file:///etc/passwd","shop":"a.example","out":false}
+{"kind":"address","url":"file:///etc/passwd","shop":"b.example","out":false}
+{"kind":"address","url":"not a url","shop":"a.example","out":false}
+{"kind":"address","url":"not a url","shop":"b.example","out":false}
+{"kind":"address","url":"","shop":"a.example","out":false}
+{"kind":"address","url":"","shop":"b.example","out":false}
+{"kind":"address","url":"//a.example/x","shop":"a.example","out":false}
+{"kind":"address","url":"//a.example/x","shop":"b.example","out":false}
+{"kind":"address","url":"  https://a.example/  ","shop":"a.example","out":true}
+{"kind":"address","url":"  https://a.example/  ","shop":"b.example","out":false}
+{"kind":"address","url":"https:\\\\a.example\\x","shop":"a.example","out":true}
+{"kind":"address","url":"https:\\\\a.example\\x","shop":"b.example","out":false}
+{"kind":"address","url":"https://a%2eexample/","shop":"a.example","out":true}
+{"kind":"address","url":"https://a%2eexample/","shop":"b.example","out":false}
+{"kind":"address","url":"https://ａ.example/","shop":"a.example","out":true}
+{"kind":"address","url":"https://ａ.example/","shop":"b.example","out":false}
+{"kind":"address","url":"https://.a.example/","shop":"a.example","out":true}
+{"kind":"address","url":"https://.a.example/","shop":"b.example","out":false}
+{"kind":"address","url":"http://127.0.0.1:3001/x","shop":"a.example","out":false}
+{"kind":"address","url":"http://127.0.0.1:3001/x","shop":"b.example","out":false}
+{"kind":"address","url":"http://169.254.169.254/","shop":"a.example","out":false}
+{"kind":"address","url":"http://169.254.169.254/","shop":"b.example","out":false}
+{"kind":"address","url":"https://[::1]/","shop":"a.example","out":false}
+{"kind":"address","url":"https://[::1]/","shop":"b.example","out":false}
+{"kind":"address","url":"https://b.example/","shop":"a.example","out":false}
+{"kind":"address","url":"https://b.example/","shop":"b.example","out":true}
+{"kind":"transient","reason":"fetch-error","out":true}
+{"kind":"transient","reason":"fetch-error: x","out":true}
+{"kind":"transient","reason":"http-","out":false}
+{"kind":"transient","reason":"http-: x","out":false}
+{"kind":"transient","reason":"http-429","out":true}
+{"kind":"transient","reason":"http-429: x","out":true}
+{"kind":"transient","reason":"http-4290","out":true}
+{"kind":"transient","reason":"http-4290: x","out":true}
+{"kind":"transient","reason":"http-428","out":false}
+{"kind":"transient","reason":"http-428: x","out":false}
+{"kind":"transient","reason":"http-500","out":true}
+{"kind":"transient","reason":"http-500: x","out":true}
+{"kind":"transient","reason":"http-503","out":true}
+{"kind":"transient","reason":"http-503: x","out":true}
+{"kind":"transient","reason":"http-5","out":false}
+{"kind":"transient","reason":"http-5: x","out":false}
+{"kind":"transient","reason":"http-5a0","out":false}
+{"kind":"transient","reason":"http-5a0: x","out":false}
+{"kind":"transient","reason":"http-404","out":false}
+{"kind":"transient","reason":"http-404: x","out":false}
+{"kind":"transient","reason":"api-error","out":true}
+{"kind":"transient","reason":"api-error: x","out":true}
+{"kind":"transient","reason":"api-http-429","out":true}
+{"kind":"transient","reason":"api-http-429: x","out":true}
+{"kind":"transient","reason":"api-http-502","out":true}
+{"kind":"transient","reason":"api-http-502: x","out":true}
+{"kind":"transient","reason":"api-http-404","out":false}
+{"kind":"transient","reason":"api-http-404: x","out":false}
+{"kind":"transient","reason":"data-fetch-error","out":true}
+{"kind":"transient","reason":"data-fetch-error: x","out":true}
+{"kind":"transient","reason":"data-http-5","out":true}
+{"kind":"transient","reason":"data-http-5: x","out":true}
+{"kind":"transient","reason":"data-http-4","out":false}
+{"kind":"transient","reason":"data-http-4: x","out":false}
+{"kind":"transient","reason":"feed-incomplete","out":true}
+{"kind":"transient","reason":"feed-incomplete: x","out":true}
+{"kind":"transient","reason":"feed-failed","out":true}
+{"kind":"transient","reason":"feed-failed: x","out":true}
+{"kind":"transient","reason":"feed-unreadable","out":true}
+{"kind":"transient","reason":"feed-unreadable: x","out":true}
+{"kind":"transient","reason":"unconfirmed","out":true}
+{"kind":"transient","reason":"unconfirmed: x","out":true}
+{"kind":"transient","reason":"stale-build","out":true}
+{"kind":"transient","reason":"stale-build: x","out":true}
+{"kind":"transient","reason":"not-checked","out":true}
+{"kind":"transient","reason":"not-checked: x","out":true}
+{"kind":"transient","reason":"blocked","out":false}
+{"kind":"transient","reason":"blocked: x","out":false}
+{"kind":"transient","reason":"held","out":false}
+{"kind":"transient","reason":"held: x","out":false}
+{"kind":"transient","reason":"x fetch-error","out":false}
+{"kind":"transient","reason":"x fetch-error: x","out":false}
+{"kind":"transient","reason":"no-url","out":false}
+{"kind":"transient","reason":"no-url: x","out":false}
+{"kind":"transient","reason":"","out":false}
+{"kind":"transient","reason":": x","out":false}
+{"kind":"computer","key":"electronics/storage","title":"Laptop Dell","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"Laptop Dell","out":false}
+{"kind":"computer","key":"electronics/storage","title":"LAPTOP","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"LAPTOP","out":false}
+{"kind":"computer","key":"electronics/storage","title":"laptopx","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"laptopx","out":false}
+{"kind":"computer","key":"electronics/storage","title":"xlaptop","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"xlaptop","out":false}
+{"kind":"computer","key":"electronics/storage","title":"Màn hình Dell 24","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"Màn hình Dell 24","out":false}
+{"kind":"computer","key":"electronics/storage","title":"MSI | CORE I5 thế hệ 11","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"MSI | CORE I5 thế hệ 11","out":false}
+{"kind":"computer","key":"electronics/storage","title":"core i9","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"core i9","out":false}
+{"kind":"computer","key":"electronics/storage","title":"core ultra 7","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"core ultra 7","out":false}
+{"kind":"computer","key":"electronics/storage","title":"Ryzen 5 pro","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"Ryzen 5 pro","out":false}
+{"kind":"computer","key":"electronics/storage","title":"ryzen 55","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"ryzen 55","out":false}
+{"kind":"computer","key":"electronics/storage","title":"Mac mini M2","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"Mac mini M2","out":false}
+{"kind":"computer","key":"electronics/storage","title":"Mac  mini","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"Mac  mini","out":false}
+{"kind":"computer","key":"electronics/storage","title":"iMac","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"iMac","out":false}
+{"kind":"computer","key":"electronics/storage","title":"đlaptop","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"đlaptop","out":false}
+{"kind":"computer","key":"electronics/storage","title":"laptopđ","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"laptopđ","out":false}
+{"kind":"computer","key":"electronics/storage","title":"laptop_1","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"laptop_1","out":false}
+{"kind":"computer","key":"electronics/storage","title":"é-legion","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"é-legion","out":false}
+{"kind":"computer","key":"electronics/storage","title":"Tủ lạnh","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"Tủ lạnh","out":false}
+{"kind":"computer","key":"electronics/storage","title":"Surface Pro 7","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"Surface Pro 7","out":false}
+{"kind":"computer","key":"electronics/storage","title":"surface","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"surface","out":false}
+{"kind":"computer","key":"electronics/storage","title":"XPS13","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"XPS13","out":false}
+{"kind":"computer","key":"electronics/storage","title":"xps 13","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"xps 13","out":false}
+{"kind":"computer","key":"electronics/storage","title":"Ổ cứng cho laptop","out":true}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"Ổ cứng cho laptop","out":false}
+{"kind":"computer","key":"electronics/storage","title":"","out":false}
+{"kind":"computer","key":"electronics/laptops-pcs","title":"","out":false}
+{"kind":"model","title":"ThinkPad T460 (*********24582)","clean":{"ThinkPad T460 (*********24582)":"ThinkPad T460 (*********24582)"},"out":"thinkpad t460"}
+{"kind":"model","title":"A (b) (c) d","clean":{"A (b) (c) d":"A (b) (c) d"},"out":"a d"}
+{"kind":"model","title":"A (b (c) d) e","clean":{"A (b (c) d) e":"A (b (c) d) e"},"out":"a d e"}
+{"kind":"model","title":"no close (abc","clean":{"no close (abc":"no close (abc"},"out":"no close abc"}
+{"kind":"model","title":") ( )","clean":{") ( )":") ( )"},"out":""}
+{"kind":"model","title":"((","clean":{"((":"(("},"out":""}
+{"kind":"model","title":"iPhone 16 Plus 128GB Hồng cũ","clean":{"iPhone 16 Plus 128GB Hồng cũ":"iPhone 16 Plus 128GB Hồng cũ"},"out":"iphone 16 plus 128gb hong cu"}
+{"kind":"model","title":"Đèn &amp; quạt <b>mới</b>","clean":{"Đèn &amp; quạt <b>mới</b>":"Đèn & quạt mới"},"out":"den quat moi"}
+{"kind":"model","title":"  ---  ","clean":{"  ---  ":"---"},"out":""}
+{"kind":"model","title":"İstanbul ẞ","clean":{"İstanbul ẞ":"İstanbul ẞ"},"out":"istanbul"}
+{"kind":"model","title":"Ｆｕｌｌ １２","clean":{"Ｆｕｌｌ １２":"Ｆｕｌｌ １２"},"out":""}
+{"kind":"model","title":"😀 a1","clean":{"😀 a1":"😀 a1"},"out":"a1"}
+{"kind":"model","title":"&#65;&#x42; &nbsp;c","clean":{"&#65;&#x42; &nbsp;c":"AB c"},"out":"ab c"}
+{"kind":"model","title":"","clean":{"":""},"out":""}
+{"kind":"stamp","ms":0,"out":"1970-01-01 00:00:00.000"}
+{"kind":"stamp","ms":1,"out":"1970-01-01 00:00:00.001"}
+{"kind":"stamp","ms":1760000000000,"out":"2025-10-09 08:53:20.000"}
+{"kind":"stamp","ms":1798761599999,"out":"2026-12-31 23:59:59.999"}
+{"kind":"stamp","ms":1792368000050,"out":"2026-10-19 00:00:00.050"}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1753920000000,"only":null,"out":["a","d","e","f"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1753920000000,"only":[],"out":["a","d","e","f"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1753920000000,"only":["a","e"],"out":["a","e"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1753920000000,"only":["b"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1753920000000,"only":["zz"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1754524799999,"only":null,"out":["a","d","e","f"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1754524799999,"only":[],"out":["a","d","e","f"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1754524799999,"only":["a","e"],"out":["a","e"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1754524799999,"only":["b"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1754524799999,"only":["zz"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1755129600000,"only":null,"out":["e","f","a","d"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1755129600000,"only":[],"out":["e","f","a","d"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1755129600000,"only":["a","e"],"out":["a","e"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1755129600000,"only":["b"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1755129600000,"only":["zz"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1755734399999,"only":null,"out":["e","f","a","d"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1755734399999,"only":[],"out":["e","f","a","d"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1755734399999,"only":["a","e"],"out":["a","e"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1755734399999,"only":["b"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1755734399999,"only":["zz"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1756339200000,"only":null,"out":["a","d","e","f"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1756339200000,"only":[],"out":["a","d","e","f"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1756339200000,"only":["a","e"],"out":["a","e"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1756339200000,"only":["b"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1756339200000,"only":["zz"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1756943999999,"only":null,"out":["a","d","e","f"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1756943999999,"only":[],"out":["a","d","e","f"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1756943999999,"only":["a","e"],"out":["a","e"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1756943999999,"only":["b"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1756943999999,"only":["zz"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1757548800000,"only":null,"out":["e","f","a","d"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1757548800000,"only":[],"out":["e","f","a","d"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1757548800000,"only":["a","e"],"out":["a","e"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1757548800000,"only":["b"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1757548800000,"only":["zz"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1758153599999,"only":null,"out":["e","f","a","d"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1758153599999,"only":[],"out":["e","f","a","d"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1758153599999,"only":["a","e"],"out":["a","e"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1758153599999,"only":["b"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1758153599999,"only":["zz"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1758758400000,"only":null,"out":["a","d","e","f"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1758758400000,"only":[],"out":["a","d","e","f"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1758758400000,"only":["a","e"],"out":["a","e"]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1758758400000,"only":["b"],"out":[]}
+{"kind":"rotate","shops":[{"domain":"a","name":"a","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"b","name":"b","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":"x"},{"domain":"c","name":"c","city":"x","adapter":"haravan","endpoint":"","condition":"new"},{"domain":"d","name":"d","city":"x","adapter":"haravan","endpoint":"","condition":null},{"domain":"e","name":"e","city":"x","adapter":"haravan","endpoint":"","condition":"used"},{"domain":"f","name":"f","city":"x","adapter":"haravan","endpoint":"","condition":"used","retired":""}],"ms":1758758400000,"only":["zz"],"out":[]}

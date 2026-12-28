@@ -1,0 +1,443 @@
+{"f":"name","a":{"offers":"x","name":"a &amp; b"},"r":"a & b"}
+{"f":"name","a":{"offers":[{"availability":"InStock","price":"12,990,000 ₫"},{"availability":"https://schema.org/InStock","price":"1.2.3"}],"name":"a &amp; b"},"r":"a & b"}
+{"f":"name","a":{"offers":[{"availability":"https://schema.org/InStock","price":["1","2"],"offers":null},{"availability":"InStock","price":1001}],"name":"A  B"},"r":"A B"}
+{"f":"name","a":{"offers":{"availability":"","lowPrice":"12.990.000,00"},"name":"  "},"r":null}
+{"f":"name","a":{"offers":{"availability":["InStock"],"price":"9490000"},"name":5},"r":"5"}
+{"f":"name","a":{"offers":[{"availability":"OnlineOnly","price":true},{"availability":"","priceSpecification":{"price":"12.990.000,00","priceType":"StrikethroughPrice"}},{"availability":"ſoldOut","price":"１２３","priceSpecification":[],"offers":{"availability":"OnlineOnly","price":null,"lowPrice":["1","2"]}}],"name":"a &amp; b"},"r":"a & b"}
+{"f":"name","a":{"offers":{"availability":"instock","price":"0","priceSpecification":{"price":true}},"name":"  "},"r":null}
+{"f":"name","a":{"name":"&#8217;s"},"r":"’s"}
+{"f":"name","a":{"offers":[{"availability":"InStock/","price":["5000000"]},{"availability":"OnlineOnly","lowPrice":"12.990.000","priceSpecification":{"price":1001}},{"price":-5000,"priceSpecification":[[]],"offers":[{"availability":"ſoldOut","price":["1","2"],"priceSpecification":{"price":null}},{"availability":["InStock"]}]}]},"r":null}
+{"f":"name","a":{"offers":{"availability":null},"name":"a &amp; b"},"r":"a & b"}
+{"f":"name","a":{"offers":{"availability":"LimitedAvailability","price":null},"name":"a &amp; b"},"r":"a & b"}
+{"f":"name","a":{"offers":{"availability":"InStoreOnly","price":"12,990,000 ₫","lowPrice":0},"name":"a &amp; b"},"r":"a & b"}
+{"f":"name","a":{"offers":[{"availability":null,"price":""},{"availability":["InStock"],"price":null,"lowPrice":1e+21}]},"r":null}
+{"f":"name","a":{"offers":[{"availability":"InStoreOnly","priceSpecification":null},{"availability":"InStock","priceSpecification":5}]},"r":null}
+{"f":"name","a":{"offers":{"availability":"InStock","priceSpecification":["x",null,{"price":["1","2"]}]},"name":"  "},"r":null}
+{"f":"name","a":{"offers":{"availability":"http://schema.org/OutOfStock","price":-5000},"name":5},"r":"5"}
+{"f":"name","a":{"offers":[{"availability":null,"priceSpecification":"x","offers":[{"availability":"Discontinued","price":"12.990.000,00","priceSpecification":{"price":"999"}}]},{"availability":"SoldOut","price":0,"priceSpecification":[[],{"price":"1,000.000","priceType":null}]},{"availability":"x#InStock","priceSpecification":[]}],"name":"<b>x</b>"},"r":"x"}
+{"f":"name","a":{"offers":[{"availability":"InStock","price":null,"priceSpecification":[]},{"availability":null}],"name":5},"r":"5"}
+{"f":"name","a":{"offers":{"availability":"InStoreOnly","price":"１２３","priceSpecification":{"price":"12990000.0000"}}},"r":null}
+{"f":"name","a":{"offers":{"availability":"InStock/","price":null},"name":"<b>x</b>"},"r":"x"}
+{"f":"name","a":{"offers":[],"name":"  "},"r":null}
+{"f":"name","a":{"offers":[],"name":"A  B"},"r":"A B"}
+{"f":"name","a":{"offers":[{"availability":null,"price":1e+21}],"name":"<b>x</b>"},"r":"x"}
+{"f":"name","a":{"offers":[{"availability":"SoldOut"}],"name":"&#8217;s"},"r":"’s"}
+{"f":"name","a":{"offers":[{"availability":"SoldOut","price":""},{"availability":"https://schema.org/InStock","price":"Liên hệ"}],"name":"A  B"},"r":"A B"}
+{"f":"name","a":{"offers":{"availability":"PreOrder","price":"9490000"},"name":"  "},"r":null}
+{"f":"name","a":{"offers":[{"availability":"PreOrder"}],"name":null},"r":null}
+{"f":"name","a":{"offers":{"availability":"SoldOut","priceSpecification":"x"}},"r":null}
+{"f":"name","a":{"offers":{"availability":5,"price":"12.990.000,00","priceSpecification":[[],{"price":"0","priceType":null},5]}},"r":null}
+{"f":"name","a":{"offers":[{"availability":"Discontinued","price":"12990000.0000"},{"availability":"SoldOut","price":-5000,"lowPrice":1.5,"offers":null},{"availability":"InStoreOnly","offers":{"availability":"ſoldOut"}}],"name":"&#8217;s"},"r":"’s"}
+{"f":"name","a":{"offers":{"availability":"Discontinued","price":-5000}},"r":null}
+{"f":"name","a":{"offers":[{"availability":"LimitedAvailability","offers":{"availability":"PreOrder","price":"12,990,000 ₫"}}],"name":null},"r":null}
+{"f":"name","a":{"offers":{"availability":"instock","price":"0","lowPrice":{}}},"r":null}
+{"f":"name","a":{"offers":5,"name":""},"r":null}
+{"f":"name","a":{"offers":[{"availability":"https://schema.org/InStock","price":"12,990,000 ₫","priceSpecification":["x",null,5]}]},"r":null}
+{"f":"name","a":{"offers":{"availability":"instock","price":["5000000"]}},"r":null}
+{"f":"name","a":{"offers":true,"name":"A  B"},"r":"A B"}
+{"f":"name","a":{"offers":[{"availability":"OnlineOnly"}],"name":"A  B"},"r":"A B"}
+{"f":"name","a":{"offers":["x",{"availability":["InStock"]},{"availability":"InStock","priceSpecification":[[]]}],"name":5},"r":"5"}
+{"f":"name","a":{"offers":[{"availability":"ſoldOut","price":1001,"priceSpecification":[]}],"name":""},"r":null}
+{"f":"norm","a":"https://shop.vn/a/","r":"shop.vn/a"}
+{"f":"norm","a":"https://shop.vn/a?x\ny","r":"shop.vn/a?x\ny"}
+{"f":"norm","a":"https://shop.vn/a","r":"shop.vn/a"}
+{"f":"norm","a":"https://shop.vn/b","r":"shop.vn/b"}
+{"f":"norm","a":"httpſ://shop.vn/a","r":"httpſ://shop.vn/a"}
+{"f":"norm","a":"HTTPS://WWW.Shop.VN/A#f","r":"shop.vn/a"}
+{"f":"norm","a":"","r":""}
+{"f":"norm","a":"shop.vn/a","r":"shop.vn/a"}
+{"f":"norm","a":"http://www.shop.vn/a?x=1","r":"shop.vn/a"}
+{"f":"norm","a":"https://shop.vn/Đồ","r":"shop.vn/đồ"}
+{"f":"norm","a":"https://shop.vn/a//","r":"shop.vn/a"}
+{"f":"norm","a":"https://shop.vn/a?q# z","r":"shop.vn/a?q# z"}
+{"f":"norm","a":"https://shop.vn/","r":"shop.vn"}
+{"f":"same","a":["https://shop.vn/a/","https://shop.vn/a/"],"r":true}
+{"f":"same","a":["https://shop.vn/a//","HTTPS://WWW.Shop.VN/A#f"],"r":true}
+{"f":"same","a":["https://shop.vn/Đồ","https://shop.vn/"],"r":false}
+{"f":"same","a":["HTTPS://WWW.Shop.VN/A#f",""],"r":true}
+{"f":"same","a":["https://shop.vn/a?x\ny","http://www.shop.vn/a?x=1"],"r":false}
+{"f":"same","a":["https://shop.vn/a/","https://shop.vn/a"],"r":true}
+{"f":"same","a":["https://shop.vn/a//","https://shop.vn/a//"],"r":true}
+{"f":"same","a":["","https://shop.vn/a/"],"r":false}
+{"f":"same","a":["https://shop.vn/a","HTTPS://WWW.Shop.VN/A#f"],"r":true}
+{"f":"same","a":["https://shop.vn/a?x\ny","https://shop.vn/"],"r":false}
+{"f":"same","a":["https://shop.vn/a/",""],"r":true}
+{"f":"same","a":["shop.vn/a","http://www.shop.vn/a?x=1"],"r":true}
+{"f":"same","a":["","https://shop.vn/a"],"r":false}
+{"f":"same","a":["https://shop.vn/a","https://shop.vn/a//"],"r":true}
+{"f":"same","a":["https://shop.vn/a?q# z","https://shop.vn/a/"],"r":false}
+{"f":"same","a":["http://www.shop.vn/a?x=1","HTTPS://WWW.Shop.VN/A#f"],"r":true}
+{"f":"same","a":["shop.vn/a","https://shop.vn/"],"r":false}
+{"f":"same","a":["",""],"r":true}
+{"f":"same","a":["https://shop.vn/","http://www.shop.vn/a?x=1"],"r":false}
+{"f":"same","a":["https://shop.vn/a?q# z","https://shop.vn/a"],"r":false}
+{"f":"same","a":["http://www.shop.vn/a?x=1","https://shop.vn/a//"],"r":true}
+{"f":"same","a":["httpſ://shop.vn/a","https://shop.vn/a/"],"r":false}
+{"f":"same","a":["https://shop.vn/b","HTTPS://WWW.Shop.VN/A#f"],"r":false}
+{"f":"same","a":["https://shop.vn/","https://shop.vn/"],"r":true}
+{"f":"same","a":["https://shop.vn/a?q# z",""],"r":true}
+{"f":"same","a":["HTTPS://WWW.Shop.VN/A#f","http://www.shop.vn/a?x=1"],"r":true}
+{"f":"same","a":["httpſ://shop.vn/a","https://shop.vn/a"],"r":false}
+{"f":"same","a":["https://shop.vn/b","https://shop.vn/a//"],"r":false}
+{"f":"same","a":["https://shop.vn/a//","https://shop.vn/a/"],"r":true}
+{"f":"same","a":["https://shop.vn/Đồ","HTTPS://WWW.Shop.VN/A#f"],"r":false}
+{"f":"same","a":["HTTPS://WWW.Shop.VN/A#f","https://shop.vn/"],"r":false}
+{"f":"same","a":["httpſ://shop.vn/a",""],"r":true}
+{"f":"same","a":["https://shop.vn/a/","http://www.shop.vn/a?x=1"],"r":true}
+{"f":"same","a":["https://shop.vn/a//","https://shop.vn/a"],"r":true}
+{"f":"same","a":["https://shop.vn/Đồ","https://shop.vn/a//"],"r":false}
+{"f":"same","a":["https://shop.vn/a","https://shop.vn/a/"],"r":true}
+{"f":"same","a":["https://shop.vn/a?x\ny","HTTPS://WWW.Shop.VN/A#f"],"r":false}
+{"f":"same","a":["https://shop.vn/a/","https://shop.vn/"],"r":false}
+{"f":"same","a":["https://shop.vn/a//",""],"r":true}
+{"f":"same","a":["","http://www.shop.vn/a?x=1"],"r":false}
+{"f":"same","a":["https://shop.vn/a","https://shop.vn/a"],"r":true}
+{"f":"same","a":["https://shop.vn/a?x\ny","https://shop.vn/a//"],"r":false}
+{"f":"same","a":["http://www.shop.vn/a?x=1","https://shop.vn/a/"],"r":true}
+{"f":"same","a":["shop.vn/a","HTTPS://WWW.Shop.VN/A#f"],"r":true}
+{"f":"same","a":["","https://shop.vn/"],"r":false}
+{"f":"same","a":["https://shop.vn/a",""],"r":true}
+{"f":"same","a":["https://shop.vn/a?q# z","http://www.shop.vn/a?x=1"],"r":false}
+{"f":"same","a":["http://www.shop.vn/a?x=1","https://shop.vn/a"],"r":true}
+{"f":"same","a":["shop.vn/a","https://shop.vn/a//"],"r":true}
+{"f":"same","a":["https://shop.vn/b","https://shop.vn/a/"],"r":false}
+{"f":"same","a":["https://shop.vn/","HTTPS://WWW.Shop.VN/A#f"],"r":false}
+{"f":"same","a":["https://shop.vn/a?q# z","https://shop.vn/"],"r":false}
+{"f":"same","a":["http://www.shop.vn/a?x=1",""],"r":true}
+{"f":"same","a":["httpſ://shop.vn/a","http://www.shop.vn/a?x=1"],"r":false}
+{"f":"same","a":["https://shop.vn/b","https://shop.vn/a"],"r":false}
+{"f":"same","a":["https://shop.vn/","https://shop.vn/a//"],"r":false}
+{"f":"same","a":["https://shop.vn/Đồ","https://shop.vn/a/"],"r":false}
+{"f":"same","a":["HTTPS://WWW.Shop.VN/A#f","HTTPS://WWW.Shop.VN/A#f"],"r":true}
+{"f":"same","a":["httpſ://shop.vn/a","https://shop.vn/"],"r":false}
+{"f":"same","a":["https://shop.vn/b",""],"r":true}
+{"f":"same","a":["https://shop.vn/a//","http://www.shop.vn/a?x=1"],"r":true}
+{"f":"same","a":["https://shop.vn/Đồ","https://shop.vn/a"],"r":false}
+{"f":"same","a":["HTTPS://WWW.Shop.VN/A#f","https://shop.vn/a//"],"r":true}
+{"f":"same","a":["https://shop.vn/a?x\ny","https://shop.vn/a/"],"r":false}
+{"f":"same","a":["https://shop.vn/a/","HTTPS://WWW.Shop.VN/A#f"],"r":true}
+{"f":"same","a":["https://shop.vn/a//","https://shop.vn/"],"r":false}
+{"f":"same","a":["https://shop.vn/Đồ",""],"r":true}
+{"f":"same","a":["https://shop.vn/a","http://www.shop.vn/a?x=1"],"r":true}
+{"f":"same","a":["https://shop.vn/a?x\ny","https://shop.vn/a"],"r":false}
+{"f":"same","a":["https://shop.vn/a/","https://shop.vn/a//"],"r":true}
+{"f":"same","a":["shop.vn/a","https://shop.vn/a/"],"r":true}
+{"f":"same","a":["","HTTPS://WWW.Shop.VN/A#f"],"r":false}
+{"f":"same","a":["https://shop.vn/a","https://shop.vn/"],"r":false}
+{"f":"same","a":["https://shop.vn/a?x\ny",""],"r":true}
+{"f":"same","a":["http://www.shop.vn/a?x=1","http://www.shop.vn/a?x=1"],"r":true}
+{"f":"same","a":["shop.vn/a","https://shop.vn/a"],"r":true}
+{"f":"same","a":["","https://shop.vn/a//"],"r":false}
+{"f":"same","a":["https://shop.vn/","https://shop.vn/a/"],"r":false}
+{"f":"same","a":["https://shop.vn/a?q# z","HTTPS://WWW.Shop.VN/A#f"],"r":false}
+{"f":"same","a":["http://www.shop.vn/a?x=1","https://shop.vn/"],"r":false}
+{"f":"same","a":["shop.vn/a",""],"r":true}
+{"f":"same","a":["https://shop.vn/b","http://www.shop.vn/a?x=1"],"r":false}
+{"f":"same","a":["https://shop.vn/","https://shop.vn/a"],"r":false}
+{"f":"same","a":["https://shop.vn/a?q# z","https://shop.vn/a//"],"r":false}
+{"f":"same","a":["HTTPS://WWW.Shop.VN/A#f","https://shop.vn/a/"],"r":true}
+{"f":"same","a":["httpſ://shop.vn/a","HTTPS://WWW.Shop.VN/A#f"],"r":false}
+{"f":"same","a":["https://shop.vn/b","https://shop.vn/"],"r":false}
+{"f":"same","a":["https://shop.vn/",""],"r":true}
+{"f":"same","a":["https://shop.vn/Đồ","http://www.shop.vn/a?x=1"],"r":false}
+{"f":"same","a":["HTTPS://WWW.Shop.VN/A#f","https://shop.vn/a"],"r":true}
+{"f":"same","a":["httpſ://shop.vn/a","https://shop.vn/a//"],"r":false}
+{"f":"wall","a":[200,"Forbidden"],"r":false}
+{"f":"wall","a":[200,"cf_chl_opt"],"r":false}
+{"f":"wall","a":[403,"just a moment..."],"r":true}
+{"f":"wall","a":[403,""],"r":false}
+{"f":"wall","a":[429,"challenge-platform"],"r":true}
+{"f":"wall","a":[503,"<title>Attention Required! | Cloudflare</title>"],"r":true}
+{"f":"wall","a":[503,"juſt a moment..."],"r":false}
+{"f":"wall","a":[200,"CF-BROWSER-VERIFICATION"],"r":false}
+{"f":"wall","a":[403,"Forbidden"],"r":false}
+{"f":"wall","a":[403,"cf_chl_opt"],"r":true}
+{"f":"wall","a":[429,"just a moment..."],"r":true}
+{"f":"wall","a":[429,""],"r":false}
+{"f":"wall","a":[503,"challenge-platform"],"r":true}
+{"f":"wall","a":[200,"<title>Attention Required! | Cloudflare</title>"],"r":false}
+{"f":"wall","a":[200,"juſt a moment..."],"r":false}
+{"f":"wall","a":[403,"CF-BROWSER-VERIFICATION"],"r":true}
+{"f":"wall","a":[429,"Forbidden"],"r":false}
+{"f":"wall","a":[429,"cf_chl_opt"],"r":true}
+{"f":"wall","a":[503,"just a moment..."],"r":true}
+{"f":"wall","a":[503,""],"r":false}
+{"f":"wall","a":[200,"challenge-platform"],"r":false}
+{"f":"wall","a":[403,"<title>Attention Required! | Cloudflare</title>"],"r":true}
+{"f":"wall","a":[403,"juſt a moment..."],"r":false}
+{"f":"wall","a":[429,"CF-BROWSER-VERIFICATION"],"r":true}
+{"f":"wall","a":[503,"Forbidden"],"r":false}
+{"f":"wall","a":[503,"cf_chl_opt"],"r":true}
+{"f":"wall","a":[200,"just a moment..."],"r":false}
+{"f":"wall","a":[200,""],"r":false}
+{"f":"wall","a":[403,"challenge-platform"],"r":true}
+{"f":"wall","a":[429,"<title>Attention Required! | Cloudflare</title>"],"r":true}
+{"f":"wall","a":[429,"juſt a moment..."],"r":false}
+{"f":"wall","a":[503,"CF-BROWSER-VERIFICATION"],"r":true}
+{"f":"input","a":["<input type=\"hidden\" name=\"is_stocking\" id=\"is_stocking\" value=\"0\">","is_stocking"],"r":"0"}
+{"f":"input","a":["<input id=\"x\">","data_priceGg"],"r":null}
+{"f":"input","a":["<INPUT ID = \"is_stocking\" VALUE = ' 1 '>","x"],"r":null}
+{"f":"input","a":["<input id=\"is_ſtocking\" value=\"1\">","is_stocking"],"r":null}
+{"f":"input","a":["<input id=\"is_stocking\" value=\"a'b\">","data_priceGg"],"r":null}
+{"f":"input","a":["<input type='hidden' id='data_priceGg' value='8590000' />","x"],"r":null}
+{"f":"input","a":["<INPUT ID = \"is_stocking\" VALUE = ' 1 '>","is_stocking"],"r":"1"}
+{"f":"input","a":["<input id=\"is_stocking\" value=\"\">","data_priceGg"],"r":null}
+{"f":"input","a":["<inputx id=\"is_stocking\" value=\"1\">","x"],"r":null}
+{"f":"input","a":["<input type='hidden' id='data_priceGg' value='8590000' />","is_stocking"],"r":null}
+{"f":"input","a":["<input data-id=\"is_stocking\" data-value=\"3\">","data_priceGg"],"r":null}
+{"f":"input","a":["<input value=\"2\" id=\"is_stocking\">","x"],"r":null}
+{"f":"input","a":["<inputx id=\"is_stocking\" value=\"1\">","is_stocking"],"r":null}
+{"f":"input","a":["<input type=\"hidden\" name=\"is_stocking\" id=\"is_stocking\" value=\"0\">","data_priceGg"],"r":null}
+{"f":"input","a":["<input id=\"x\">","x"],"r":null}
+{"f":"input","a":["<input value=\"2\" id=\"is_stocking\">","is_stocking"],"r":"2"}
+{"f":"input","a":["<input id=\"is_ſtocking\" value=\"1\">","data_priceGg"],"r":null}
+{"f":"input","a":["<input id=\"is_stocking\" value=\"a'b\">","x"],"r":null}
+{"f":"input","a":["<input id=\"x\">","is_stocking"],"r":null}
+{"f":"input","a":["<INPUT ID = \"is_stocking\" VALUE = ' 1 '>","data_priceGg"],"r":null}
+{"f":"input","a":["<input id=\"is_stocking\" value=\"\">","x"],"r":null}
+{"f":"input","a":["<input id=\"is_stocking\" value=\"a'b\">","is_stocking"],"r":"a'b"}
+{"f":"input","a":["<input type='hidden' id='data_priceGg' value='8590000' />","data_priceGg"],"r":"8590000"}
+{"f":"input","a":["<input data-id=\"is_stocking\" data-value=\"3\">","x"],"r":null}
+{"f":"input","a":["<input id=\"is_stocking\" value=\"\">","is_stocking"],"r":""}
+{"f":"input","a":["<inputx id=\"is_stocking\" value=\"1\">","data_priceGg"],"r":null}
+{"f":"input","a":["<input type=\"hidden\" name=\"is_stocking\" id=\"is_stocking\" value=\"0\">","x"],"r":null}
+{"f":"input","a":["<input data-id=\"is_stocking\" data-value=\"3\">","is_stocking"],"r":"3"}
+{"f":"input","a":["<input value=\"2\" id=\"is_stocking\">","data_priceGg"],"r":null}
+{"f":"input","a":["<input id=\"is_ſtocking\" value=\"1\">","x"],"r":null}
+{"f":"dec","a":"&quot;a&quot; &amp; &#039;b&#39;","r":"\"a\" & 'b'"}
+{"f":"dec","a":"&QUOT;","r":"&QUOT;"}
+{"f":"dec","a":"&amp;quot;","r":"&quot;"}
+{"f":"dec","a":"","r":""}
+{"f":"dec","a":"&lt;&gt;","r":"<>"}
+{"f":"dec","a":"&amp;lt;","r":"&lt;"}
+{"f":"dec","a":"&#3&#39;9;","r":"&#3'9;"}
+{"f":"dec","a":"&#0039;","r":"&#0039;"}
+{"f":"vnd","a":[9490000],"r":9490000}
+{"f":"vnd","a":["١911e١"],"r":911}
+{"f":"vnd","a":[" --.١0000000000."],"r":"NaN"}
+{"f":"vnd","a":["2000"],"r":2000}
+{"f":"vnd","a":[",2đ,"],"r":"NaN"}
+{"f":"vnd","a":["02.2e1e"],"r":2.21}
+{"f":"vnd","a":["000"],"r":0}
+{"f":"vnd","a":["00-"],"r":0}
+{"f":"vnd","a":[" 9000 9đ1,000000"],"r":"NaN"}
+{"f":"vnd","a":["2"],"r":2}
+{"f":"vnd","a":["đe0002-.,đ-"],"r":"NaN"}
+{"f":"vnd","a":[",đ  "],"r":"NaN"}
+{"f":"vnd","a":[""],"r":"NaN"}
+{"f":"vnd","a":[",. 2"],"r":"NaN"}
+{"f":"vnd","a":["1"],"r":1}
+{"f":"vnd","a":["9"],"r":9}
+{"f":"vnd","a":["0-,22١0"],"r":220}
+{"f":"vnd","a":["000١000"],"r":0}
+{"f":"vnd","a":["١đ"],"r":"NaN"}
+{"f":"vnd","a":["000-129"],"r":129}
+{"f":"vnd","a":["9000.0000-,-"],"r":"NaN"}
+{"f":"vnd","a":["١ ,.19đ"],"r":"NaN"}
+{"f":"vnd","a":["đ0"],"r":0}
+{"f":"vnd","a":[",đ0-,"],"r":"NaN"}
+{"f":"vnd","a":["-.-..1110 "],"r":"NaN"}
+{"f":"vnd","a":[" ,-.2,"],"r":"NaN"}
+{"f":"vnd","a":["000 e9,02đe000"],"r":"NaN"}
+{"f":"vnd","a":["0١000000000e  "],"r":0}
+{"f":"vnd","a":[" 0đ202đ١- "],"r":202}
+{"f":"vnd","a":["1 2e1 -١đ"],"r":121}
+{"f":"vnd","a":["1.١- .00022."],"r":"NaN"}
+{"f":"vnd","a":["2١đ.,1"],"r":"NaN"}
+{"f":"vnd","a":["110.1đ  "],"r":110.1}
+{"f":"vnd","a":["9đ-02,0đ"],"r":"NaN"}
+{"f":"vnd","a":["-,"],"r":"NaN"}
+{"f":"vnd","a":[",000e2,0009000"],"r":"NaN"}
+{"f":"vnd","a":["9١e١"],"r":9}
+{"f":"vnd","a":[true],"r":"NaN"}
+{"f":"vnd","a":["١9e-1000"],"r":91000}
+{"f":"vnd","a":[".0"],"r":"NaN"}
+{"f":"vnd","a":[","],"r":"NaN"}
+{"f":"vnd","a":["090.e0,1"],"r":"NaN"}
+{"f":"vnd","a":["9000"],"r":9000}
+{"f":"vnd","a":["1,"],"r":"NaN"}
+{"f":"vnd","a":["000 ..e١000"],"r":"NaN"}
+{"f":"vnd","a":["2đ0009"],"r":20009}
+{"f":"vnd","a":["91000e2"],"r":910002}
+{"f":"vnd","a":["-"],"r":"NaN"}
+{"f":"vnd","a":[". 110002"],"r":"NaN"}
+{"f":"vnd","a":["0١.2000"],"r":0.2}
+{"f":"vnd","a":["000-...929đ,"],"r":"NaN"}
+{"f":"vnd","a":["đ 2-.22-"],"r":2.22}
+{"f":"vnd","a":[",١0"],"r":"NaN"}
+{"f":"vnd","a":["91000,"],"r":"NaN"}
+{"f":"vnd","a":["  ."],"r":"NaN"}
+{"f":"vnd","a":["١-2đ2 10"],"r":2210}
+{"f":"vnd","a":[".909,"],"r":"NaN"}
+{"f":"vnd","a":[".  0đ"],"r":"NaN"}
+{"f":"vnd","a":["đe,.2"],"r":"NaN"}
+{"f":"vnd","a":[".000eđe12 "],"r":"NaN"}
+{"f":"vnd","a":["1. đ"],"r":"NaN"}
+{"f":"vnd","a":["-đ9"],"r":9}
+{"f":"vnd","a":["9000,١đ1201"],"r":"NaN"}
+{"f":"vnd","a":["1 ..١-. 000"],"r":"NaN"}
+{"f":"vnd","a":["9.9.9"],"r":"NaN"}
+{"f":"vnd","a":["-0đ,e 99"],"r":"NaN"}
+{"f":"vnd","a":[" 0-"],"r":0}
+{"f":"vnd","a":["09"],"r":9}
+{"f":"vnd","a":["١"],"r":"NaN"}
+{"f":"vnd","a":["đ,e"],"r":"NaN"}
+{"f":"vnd","a":["121.١  đ- "],"r":"NaN"}
+{"f":"vnd","a":[".-22 "],"r":"NaN"}
+{"f":"vnd","a":["đđe91e9e-"],"r":919}
+{"f":"vnd","a":["١12 000,01١"],"r":"NaN"}
+{"f":"vnd","a":["١9 -0١"],"r":90}
+{"f":"vnd","a":["1234.567"],"r":1234.567}
+{"f":"vnd","a":["2 000"],"r":2000}
+{"f":"vnd","a":["-9.2"],"r":9.2}
+{"f":"vnd","a":["đ-"],"r":"NaN"}
+{"f":"vnd","a":["001"],"r":1}
+{"f":"vnd","a":["0 e"],"r":0}
+{"f":"vnd","a":["0,"],"r":"NaN"}
+{"f":"vnd","a":["-١9١9 "],"r":99}
+{"f":"vnd","a":["đ9١,99"],"r":"NaN"}
+{"f":"vnd","a":[".1.١,-"],"r":"NaN"}
+{"f":"vnd","a":[" 0000,đe0,0"],"r":"NaN"}
+{"f":"vnd","a":["000e000000.22"],"r":0.22}
+{"f":"vnd","a":["0đ,1,2,2١0"],"r":"NaN"}
+{"f":"vnd","a":["000đ9"],"r":9}
+{"f":"vnd","a":["2-2١-99."],"r":"NaN"}
+{"f":"vnd","a":["000191-000١000đ"],"r":191000000}
+{"f":"vnd","a":["9e"],"r":9}
+{"f":"vnd","a":["١đđ0219--"],"r":219}
+{"f":"vnd","a":["đ-.e2 "],"r":"NaN"}
+{"f":"vnd","a":["000."],"r":"NaN"}
+{"f":"vnd","a":[",92000"],"r":"NaN"}
+{"f":"vnd","a":["đ-2 2"],"r":22}
+{"f":"vnd","a":["0١đ119000."],"r":"NaN"}
+{"f":"vnd","a":["1١.0-2, 000"],"r":"NaN"}
+{"f":"vnd","a":[" ,2đ e. 9"],"r":"NaN"}
+{"f":"vnd","a":["0001- ,١2"],"r":"NaN"}
+{"f":"vnd","a":[", "],"r":"NaN"}
+{"f":"vnd","a":[",0.١11"],"r":"NaN"}
+{"f":"vnd","a":["-, 2đ-0. "],"r":"NaN"}
+{"f":"vnd","a":["211,"],"r":"NaN"}
+{"f":"vnd","a":[",2,1e1 ١."],"r":"NaN"}
+{"f":"vnd","a":["0e"],"r":0}
+{"f":"vnd","a":[".0000"],"r":"NaN"}
+{"f":"vnd","a":[",١"],"r":"NaN"}
+{"f":"vnd","a":["000١١21"],"r":21}
+{"f":"vnd","a":[1.5],"r":1.5}
+{"f":"vnd","a":["0 .đ9290 "],"r":0.929}
+{"f":"vnd","a":["-2"],"r":2}
+{"f":"vnd","a":["  2"],"r":2}
+{"f":"vnd","a":["000١đ,20009e-9"],"r":"NaN"}
+{"f":"vnd","a":["١- ١000,090000"],"r":"NaN"}
+{"f":"vnd","a":["2eđ١e.9"],"r":2.9}
+{"f":"vnd","a":["١10000-000.000000"],"r":10000000}
+{"f":"vnd","a":["2.   "],"r":"NaN"}
+{"f":"vnd","a":["0000e"],"r":0}
+{"f":"vnd","a":["đ"],"r":"NaN"}
+{"f":"vnd","a":[" 1"],"r":1}
+{"f":"vnd","a":["0đ22đ.2"],"r":22.2}
+{"f":"vnd","a":["e2 "],"r":2}
+{"f":"vnd","a":["đ.02-0,9 "],"r":"NaN"}
+{"f":"vnd","a":[",2,"],"r":"NaN"}
+{"f":"vnd","a":["9.-١"],"r":"NaN"}
+{"f":"vnd","a":["đ١,0đ"],"r":"NaN"}
+{"f":"vnd","a":[",0-١,.0,0đ"],"r":"NaN"}
+{"f":"vnd","a":[".0009-000đ1"],"r":"NaN"}
+{"f":"vnd","a":["đđe,eđ0 "],"r":"NaN"}
+{"f":"vnd","a":[" 29"],"r":29}
+{"f":"vnd","a":[".2"],"r":"NaN"}
+{"f":"vnd","a":["0000"],"r":0}
+{"f":"vnd","a":["1-000.2 1,2"],"r":"NaN"}
+{"f":"vnd","a":[",0000١"],"r":"NaN"}
+{"f":"vnd","a":["e١١-2١."],"r":"NaN"}
+{"f":"vnd","a":["000,"],"r":"NaN"}
+{"f":"vnd","a":["9 ١9١0đ."],"r":"NaN"}
+{"f":"vnd","a":["e"],"r":"NaN"}
+{"f":"vnd","a":["e000,9, "],"r":"NaN"}
+{"f":"vnd","a":[",029eđ9,"],"r":"NaN"}
+{"f":"vnd","a":["19."],"r":"NaN"}
+{"f":"vnd","a":["0١١90 đ"],"r":90}
+{"f":"vnd","a":[".5"],"r":"NaN"}
+{"f":"vnd","a":["đ-00000099,"],"r":"NaN"}
+{"f":"vnd","a":["2-0đ02đ1١1"],"r":200211}
+{"f":"vnd","a":[",e12đ2"],"r":"NaN"}
+{"f":"vnd","a":["đ,,đ9000e-0009"],"r":"NaN"}
+{"f":"vnd","a":[" 0,0đ20"],"r":20}
+{"f":"vnd","a":["đ."],"r":"NaN"}
+{"f":"vnd","a":["000e0,,,000"],"r":"NaN"}
+{"f":"vnd","a":["9090"],"r":9090}
+{"f":"vnd","a":["e,đ"],"r":"NaN"}
+{"f":"vnd","a":["000-,000eđ9"],"r":"NaN"}
+{"f":"vnd","a":[" 000đe.000"],"r":0}
+{"f":"vnd","a":[",0009-000ee,"],"r":"NaN"}
+{"f":"vnd","a":["0-,9000000 "],"r":"NaN"}
+{"f":"vnd","a":["0."],"r":"NaN"}
+{"f":"vnd","a":[" e đ10"],"r":10}
+{"f":"vnd","a":["12-"],"r":12}
+{"f":"vnd","a":[".e0009đ"],"r":"NaN"}
+{"f":"vnd","a":["-e.192"],"r":"NaN"}
+{"f":"vnd","a":["e2 .đ,,đ9"],"r":"NaN"}
+{"f":"vnd","a":["00021١đ000-0.-"],"r":"NaN"}
+{"f":"vnd","a":[" --0,."],"r":"NaN"}
+{"f":"nodes","a":"<script type=\"application/ld+json\">{\"@type\":\"BreadcrumbList\"}</script><script type=\"application/ld+json\">{\"@type\":\"http://schema.org/Product\",\"name\":\"A\"}</script><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Organization\"},{\"@type\":[\"Product\"],\"name\":\"B\"}]}</script><script type=\"application/ld+json\">[{\"@type\":\"IndividualProduct\",\"name\":\"C\"}]</script><script type=\"application/ld+json\">{oops</script>","r":[{"@type":"http://schema.org/Product","name":"A"},{"@type":["Product"],"name":"B"},{"@type":"IndividualProduct","name":"C"}]}
+{"f":"nodes","a":"<SCRIPT data-x TYPE=\"application/LD+json\" id=a>\n﻿{\"@type\":\"x#Product\",\"name\":\"\\ud83d\"}  </SCRIPT>","r":[{"@type":"x#Product","name":"\ud83d"}]}
+{"f":"nodes","a":"<script type=\"application/ld+json\">[[{\"@type\":[null,\"Product\"],\"@graph\":{\"@type\":\"Product\"}}]]</script>","r":[{"@type":[null,"Product"],"@graph":{"@type":"Product"}}]}
+{"f":"nodes","a":"<script type=\"application/ld+json\">{\"@type\":[\"a\",\"https://schema.org/Product/\"],\"@graph\":[{\"@type\":\"Product\",\"@graph\":[{\"@type\":\"Product\",\"n\":1}]}]}</script>","r":[{"@type":"Product","@graph":[{"@type":"Product","n":1}]},{"@type":"Product","n":1}]}
+{"f":"nodes","a":"<ſcript type=\"application/ld+json\">{\"@type\":\"Product\"}</script>","r":[]}
+{"f":"nodes","a":"<script type=\"application/ld+json\">{\"@type\":\"Product\",\"b\":1,\"2\":2,\"b\":3}</ſcript></script>","r":[]}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":0,"parseErrors":0,"sellable":0,"lpi":0}}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"[{\\\"NOTE\\\":\\\"KHO-TEST\\\",\\\"QUANTITY\\\":1}]\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":1,"parseErrors":0,"sellable":0,"lpi":0}}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"{\\\"LoadProductInfo\\\":[{\\\"QUANTITY\\\":0}]}\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":1,"parseErrors":0,"sellable":0,"lpi":0}}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"null\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":1,"parseErrors":1,"sellable":0,"lpi":0}}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"{\\\"LoadProductInfo\\\":[null]}\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","err":true}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input id='products_sub' value=\"response: &quot;[]&quot;\"><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":1,"parseErrors":0,"sellable":0,"lpi":0}}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"{oops\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":1,"parseErrors":1,"sellable":0,"lpi":0}}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"[{\\\"NOTE\\\":\\\" 1. KHO-ONL \\\",\\\"QUANTITY\\\":\\\"2\\\"}]\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":1,"parseErrors":0,"sellable":2,"lpi":0}}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"{\\\"LoadProductInfo\\\":[{\\\"QUANTITY\\\":2}]}\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":1,"parseErrors":0,"sellable":0,"lpi":2}}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"[null]\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","err":true}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"[]\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":1,"parseErrors":0,"sellable":0,"lpi":0}}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"[{\\\"NOTE\\\":\\\"KHO-ONL\\\",\\\"QUANTITY\\\":-1}]\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":1,"parseErrors":0,"sellable":-1,"lpi":0}}
+{"f":"inv","a":"<link rel=\"canonical\" href=\"https://24hstore.vn/airpods-cu/x-p5144\"/><input name=\"is_stocking\" id=\"is_stocking\" value=\"1\"><input id=\"data_price\" value=\"1190000\"><input id=\"data_priceGg\" value=\"1390000\"><input type=\"hidden\" id=\"products_sub\" data-sku=\"x\" value='[{id: 9, response: \"[{\\\"NOTE\\\":\\\"625A-1.KTB\\\",\\\"QUANTITY\\\":1},{\\\"NOTE\\\":\\\"KHO-TEST\\\",\\\"QUANTITY\\\":3}]\"}]'><script type=\"application/ld+json\">{\"@graph\":[{\"@type\":\"Product\",\"name\":\"AirPods Cũ\"}]}</script>","r":{"variants":1,"parseErrors":0,"sellable":1,"lpi":0}}
+{"f":"facts","a":{"offers":[],"name":"a &amp; b"},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":{"availability":["InStock"],"price":"1,000.000"},"name":"A  B"},"r":["in",["InStock"],null,null]}
+{"f":"facts","a":{"offers":5,"name":null},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":[{"availability":"InStock","price":"Liên hệ","lowPrice":["1","2"]},{"availability":null},{"availability":"LimitedAvailability","price":9490000}],"name":5},"r":["in",["InStock","LimitedAvailability"],9490000,9490000]}
+{"f":"facts","a":{"name":"&#8217;s"},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":[{"availability":"InStoreOnly","lowPrice":["1","2"]},{"availability":"instock"},{"availability":null,"price":true,"lowPrice":"12.990.000,00","priceSpecification":{"price":1e+21,"priceType":null}}],"name":""},"r":["in",["InStoreOnly","instock"],121,121]}
+{"f":"facts","a":{"offers":{"availability":"OnlineOnly","price":"12990000.0000"},"name":"A  B"},"r":["in",["OnlineOnly"],12990000,12990000]}
+{"f":"facts","a":{"offers":[{"availability":"http://schema.org/OutOfStock"},{"availability":"SoldOut","price":"12.990.000","lowPrice":"12.990.000,00","priceSpecification":[]}],"name":""},"r":["out",["OutOfStock","SoldOut"],null,null]}
+{"f":"facts","a":{"offers":[{"availability":"LimitedAvailability","price":1e+21,"lowPrice":1e+21}],"name":"<b>x</b>"},"r":["in",["LimitedAvailability"],121,121]}
+{"f":"facts","a":{"offers":[{"availability":["InStock"],"price":["1","2"],"priceSpecification":[{"price":"9490000"},{"price":{},"priceType":"https://schema.org/ListPrice"}]},{"price":1e+21,"lowPrice":"１２３"},{"availability":"InStock/","price":1.5}]},"r":["in",["InStock"],2,null]}
+{"f":"facts","a":{"offers":[],"name":"&#8217;s"},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":[{"availability":"InStoreOnly","offers":[]},{"availability":["InStock"]}],"name":5},"r":["in",["InStock"],null,null]}
+{"f":"facts","a":{"offers":null,"name":"A  B"},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":{"availability":"InStoreOnly","price":"12.990.000,00","priceSpecification":[]},"name":"A  B"},"r":["in",["InStoreOnly"],null,null]}
+{"f":"facts","a":{"offers":{"availability":"instock","price":"12.990.000,00"},"name":"A  B"},"r":["in",["instock"],null,null]}
+{"f":"facts","a":{"offers":[{"availability":"InStoreOnly"}],"name":null},"r":["in",["InStoreOnly"],null,null]}
+{"f":"facts","a":{"offers":{"availability":"x#InStock","price":"999"},"name":null},"r":["in",["InStock"],999,999]}
+{"f":"facts","a":{"offers":[{"availability":"Discontinued","price":"Liên hệ"}],"name":null},"r":["out",["Discontinued"],null,null]}
+{"f":"facts","a":{"offers":[{"availability":5,"price":"１２３"}],"name":null},"r":["other",["5"],null,null]}
+{"f":"facts","a":{"offers":{"availability":"InStoreOnly","price":-5000,"lowPrice":"","priceSpecification":[5,"x"],"offers":[{"availability":["InStock"],"price":"12990000.0000"},{"availability":"SoldOut","price":"12,990,000 ₫","priceSpecification":[]}]}},"r":["in",["InStock","SoldOut"],12990000,12990000]}
+{"f":"facts","a":{"offers":[],"name":""},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":{"availability":"x#InStock","price":1.5,"priceSpecification":[{"price":1001,"priceType":"SalePrice"}]},"name":"a &amp; b"},"r":["in",["InStock"],2,2]}
+{"f":"facts","a":{"offers":{"availability":null,"price":1e+21},"name":"&#8217;s"},"r":["none",[],121,121]}
+{"f":"facts","a":{"offers":[{"availability":"PreOrder","price":"1,000.000","lowPrice":["5000000"],"offers":0},{"availability":"Discontinued","price":0},{"availability":"http://schema.org/OutOfStock"}],"name":"<b>x</b>"},"r":["other",["PreOrder","Discontinued","OutOfStock"],5000000,5000000]}
+{"f":"facts","a":{"offers":{"availability":"SoldOut","price":true,"lowPrice":"Liên hệ","offers":null},"name":5},"r":["out",["SoldOut"],null,null]}
+{"f":"facts","a":{"offers":{"availability":"x#InStock","price":"１２３"},"name":""},"r":["in",["InStock"],null,null]}
+{"f":"facts","a":{"offers":{"price":"0"},"name":"&#8217;s"},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":[{"availability":"https://schema.org/InStock","price":"0","priceSpecification":[null,null]}],"name":""},"err":true}
+{"f":"facts","a":{"offers":[{"availability":"PreOrder","price":0.4},{"availability":"PreOrder","priceSpecification":[],"offers":"x"},{"availability":"Discontinued","price":1e+21}],"name":"a &amp; b"},"r":["other",["PreOrder","PreOrder","Discontinued"],0,0]}
+{"f":"facts","a":{"offers":[{"availability":"x#InStock","price":"0","offers":[]}],"name":"a &amp; b"},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":[],"name":"A  B"},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":{},"name":"<b>x</b>"},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":[],"name":null},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":[]},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":{"availability":5,"price":-5000},"name":5},"r":["other",["5"],5000,5000]}
+{"f":"facts","a":{"offers":{"availability":"LimitedAvailability"},"name":5},"r":["in",["LimitedAvailability"],null,null]}
+{"f":"facts","a":{"offers":{"availability":"LimitedAvailability"},"name":"a &amp; b"},"r":["in",["LimitedAvailability"],null,null]}
+{"f":"facts","a":{"offers":[{"availability":["InStock"]},{"availability":null,"price":-5000}],"name":"  "},"r":["in",["InStock"],5000,5000]}
+{"f":"facts","a":{"offers":[{"availability":null,"priceSpecification":{"price":null,"priceType":"StrikethroughPrice"}},{"availability":"LimitedAvailability","price":"9490000","priceSpecification":[]},{"availability":"x#InStock","price":"0"}],"name":"  "},"r":["in",["LimitedAvailability","InStock"],9490000,9490000]}
+{"f":"facts","a":{"offers":{"availability":"x#InStock"},"name":"<b>x</b>"},"r":["in",["InStock"],null,null]}
+{"f":"facts","a":{"offers":[{"availability":"ſoldOut"},{"availability":["InStock"],"price":"0"}],"name":"A  B"},"r":["in",["ſoldOut","InStock"],null,null]}
+{"f":"facts","a":{"offers":{"availability":"https://schema.org/InStock","price":["1","2"]},"name":"  "},"r":["in",["InStock"],null,null]}
+{"f":"facts","a":{"offers":[],"name":"  "},"r":["none",[],null,null]}
+{"f":"facts","a":{"offers":[{"availability":"x#InStock","price":1.5,"offers":null},{"availability":"LimitedAvailability","price":"12.990.000,00","lowPrice":"12,990,000 ₫","priceSpecification":{"price":["5000000"]}},{"availability":"SoldOut","price":{}}],"name":"&#8217;s"},"r":["in",["InStock","LimitedAvailability","SoldOut"],2,null]}

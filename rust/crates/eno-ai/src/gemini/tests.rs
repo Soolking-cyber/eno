@@ -11,6 +11,7 @@ use aws_lc_rs::encoding::{AsDer, Pkcs8V1Der};
 use aws_lc_rs::rsa::KeySize;
 use aws_lc_rs::signature::{KeyPair, RSA_PKCS1_2048_8192_SHA256, RsaKeyPair, UnparsedPublicKey};
 use eno_core::cx::Config;
+use futures_util::StreamExt;
 use serde_json::{Map, json};
 use std::io::{Read, Write};
 use std::net::TcpListener;
@@ -135,6 +136,7 @@ fn server(answer: Answer) -> (String, Arc<Mutex<Vec<Asked>>>) {
 
 fn client(mode: &str) -> GeminiHttp {
     let location = match mode {
+        "dev" => return GeminiHttp::developer("KEY").unwrap(),
         "regional" => "asia-southeast1",
         other => other,
     };
@@ -162,7 +164,7 @@ fn asked_config_is_empty(case: &Value) -> bool {
 async fn every_request_is_the_sdks() {
     let (address, seen) = server(Answer::json(
         200,
-        r#"{"candidates":[{"content":{"parts":[{"text":"hi"}]}}]}"#,
+        r#"{"totalTokens":5,"candidates":[{"content":{"parts":[{"text":"hi"}]}}]}"#,
     ));
     let mut clients = std::collections::HashMap::new();
     let mut n = 0;
@@ -180,12 +182,13 @@ async fn every_request_is_the_sdks() {
             asked["config"].clone(),
         );
         seen.lock().unwrap().clear();
-        assert_eq!(case["method"], "generateContent");
-        let failed = client
-            .1
-            .generate_content(&req, &CallOpts::default())
-            .await
-            .err();
+        let method = case["method"].as_str().unwrap();
+        let o = CallOpts::default();
+        let failed = match method {
+            "countTokens" => client.1.count_tokens(&req, &o).await.err(),
+            "generateContentStream" => client.1.generate_content_stream(&req, &o).await.err(),
+            _ => client.1.generate_content(&req, &o).await.err(),
+        };
         n += 1;
         let asked: Vec<Asked> = seen
             .lock()
@@ -214,7 +217,10 @@ async fn every_request_is_the_sdks() {
             theirs.as_object_mut().unwrap().remove("generationConfig");
         }
         assert_eq!(body, theirs, "{case}");
-        assert_eq!(call.header("x-goog-api-key"), None);
+        assert_eq!(
+            call.header("x-goog-api-key").as_deref(),
+            case["key"].as_str()
+        );
         assert_eq!(
             call.header("authorization").as_deref(),
             case["auth"].as_str()
@@ -233,7 +239,7 @@ async fn every_request_is_the_sdks() {
             Some("google-genai-sdk/3.12.0")
         );
     }
-    assert!(n > 40, "{n}");
+    assert!(n > 80, "{n}");
 }
 
 #[tokio::test]
@@ -246,7 +252,7 @@ async fn every_answer_is_read_as_the_sdk_reads_it() {
             body: case["body"].as_str().unwrap().to_owned(),
             delay: 0,
         });
-        let client = client("global").at(&address).unwrap();
+        let client = client("dev").at(&address).unwrap();
         let got = client
             .generate_content(&plain(json!({})), &CallOpts::default())
             .await;
@@ -295,7 +301,7 @@ async fn asked_as_often_as_the_sdk_asks() {
         } else {
             address
         };
-        let client = client("global").at(&address).unwrap();
+        let client = client("dev").at(&address).unwrap();
         let attempts = case["attempts"].as_u64().unwrap();
         let req = plain(json!({ "httpOptions": { "retryOptions": {
             "attempts": attempts, "initialDelay": 0.001, "maxDelay": 0.002 } } }));
@@ -307,18 +313,16 @@ async fn asked_as_often_as_the_sdk_asks() {
             assert_eq!(failed.name, "Error");
         } else {
             assert_eq!(failed.status, Some(status), "{case}");
-            let seen = seen.lock().unwrap();
-            let asked = seen.iter().filter(|a| a.path != "/token").count();
+            let asked = seen.lock().unwrap().len();
             assert_eq!(asked as u64, case["asked"].as_u64().unwrap(), "{case}");
         }
     }
     // Without `retryOptions` one question, whatever the answer.
     let (address, seen) = server(Answer::json(503, "{}"));
-    let client = client("global").at(&address).unwrap();
+    let client = client("dev").at(&address).unwrap();
     let (req, o) = (plain(json!({})), CallOpts::default());
     assert!(client.generate_content(&req, &o).await.is_err());
-    let seen = seen.lock().unwrap();
-    assert_eq!(seen.iter().filter(|a| a.path != "/token").count(), 1);
+    assert_eq!(seen.lock().unwrap().len(), 1);
 }
 
 #[tokio::test]
@@ -326,7 +330,7 @@ async fn a_time_limit_and_a_signal_abort() {
     let mut late = Answer::json(200, "{}");
     late.delay = 400;
     let (address, _) = server(late);
-    let client = client("global").at(&address).unwrap();
+    let client = client("dev").at(&address).unwrap();
     let req = plain(json!({ "httpOptions": { "timeout": 50 } }));
     let e = client
         .generate_content(&req, &CallOpts::default())
@@ -341,6 +345,102 @@ async fn a_time_limit_and_a_signal_abort() {
     };
     let e = client.generate_content(&plain(json!({})), &o).await;
     assert_eq!(e.unwrap_err().name, "AbortError");
+}
+
+#[tokio::test]
+async fn a_stream_is_read_to_its_end() {
+    let case = cases("stream")
+        .into_iter()
+        .find(|c| c["name"] == "two")
+        .unwrap();
+    let body: String = case["chunks"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|c| c.as_str().unwrap())
+        .collect();
+    let (address, seen) = server(Answer {
+        status: 200,
+        kind: "text/event-stream".to_owned(),
+        body,
+        delay: 0,
+    });
+    let client = client("global").at(&address).unwrap();
+    let chunks = client
+        .generate_content_stream(&plain(json!({})), &CallOpts::default())
+        .await
+        .unwrap();
+    let texts: Vec<String> = chunks.map(|c| c.unwrap().text).collect().await;
+    assert_eq!(json!(texts), case["texts"]);
+    // The token is asked for once and kept.
+    let (req, o) = (plain(json!({})), CallOpts::default());
+    assert!(client.generate_content_stream(&req, &o).await.is_ok());
+    let seen = seen.lock().unwrap();
+    assert_eq!(seen.iter().filter(|a| a.path == "/token").count(), 1);
+    assert!(
+        seen.iter()
+            .any(|a| a.path.ends_with(":streamGenerateContent?alt=sse"))
+    );
+}
+
+/// A signal that fires while a stream runs: what has arrived is still given, the next read is the abort.
+#[tokio::test]
+async fn a_signal_ends_a_running_stream_as_in_the_sdk() {
+    let piece = |t: &Value| {
+        let event = json!({ "candidates": [{ "content": { "parts": [{ "text": t }] } }] });
+        format!("data: {event}\n\n")
+    };
+    let mut n = 0;
+    for line in include_str!("../../tests/fixtures/gemini-abort.jsonl").lines() {
+        let case: Value = serde_json::from_str(line).unwrap();
+        let writes: Vec<String> = case["writes"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|w| w.as_array().unwrap().iter().map(piece).collect())
+            .collect();
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let address = format!("http://{}", listener.local_addr().unwrap());
+        std::thread::spawn(move || {
+            let (mut connection, _) = listener.accept().unwrap();
+            let _ = connection.read(&mut [0; 8192]);
+            let head =
+                "HTTP/1.1 200 OK\r\nconnection: close\r\ncontent-type: text/event-stream\r\n\r\n";
+            let _ = connection.write_all(head.as_bytes());
+            for write in writes {
+                let _ = connection.write_all(write.as_bytes());
+                std::thread::sleep(Duration::from_millis(150));
+            }
+        });
+        let client = client("dev").at(&address).unwrap();
+        let cancel = CancellationToken::new();
+        let o = CallOpts {
+            cancel: Some(cancel.clone()),
+        };
+        let mut chunks = client
+            .generate_content_stream(&plain(json!({})), &o)
+            .await
+            .unwrap();
+        let (mut texts, mut failed) = (Vec::new(), None);
+        while let Some(chunk) = chunks.next().await {
+            assert!(failed.is_none(), "a piece after the error: {line}");
+            match chunk {
+                Ok(chunk) => {
+                    if chunk.text == case["after"] {
+                        cancel.cancel();
+                    }
+                    texts.push(chunk.text);
+                }
+                Err(e) => failed = Some(e),
+            }
+        }
+        assert_eq!(json!(texts), case["texts"], "{line}");
+        let failed = failed.unwrap_or_else(|| panic!("no error: {line}"));
+        assert_eq!(failed.name, case["err"]["name"], "{line}");
+        assert_eq!(failed.message, case["err"]["message"], "{line}");
+        n += 1;
+    }
+    assert_eq!(n, 5);
 }
 
 #[test]
@@ -390,6 +490,18 @@ async fn a_refused_token_reads_as_in_the_sdk() {
     }
 }
 
+#[test]
+fn count_tokens_takes_more_on_vertex_only() {
+    let req = plain(json!({ "systemInstruction": "s", "httpOptions": { "timeout": 1 } }));
+    let vertex = body::count(true, &req).unwrap();
+    assert_eq!(vertex["systemInstruction"]["parts"][0]["text"], "s");
+    let e = body::count(false, &req).unwrap_err();
+    assert!(
+        e.message
+            .starts_with("systemInstruction parameter is only supported")
+    );
+}
+
 fn env(pairs: &[(&str, &str)]) -> AiEnv {
     let pairs = pairs
         .iter()
@@ -398,26 +510,57 @@ fn env(pairs: &[(&str, &str)]) -> AiEnv {
 }
 
 #[test]
-fn only_vertex_credentials_make_a_client_and_none_of_them_is_printed() {
-    let account = json!({ "client_email": "sa@p1.test", "private_key": "word" }).to_string();
-    // Base64 credentials are read as JSON text is.
+fn which_client_and_what_the_diagnosis_says() {
+    let account = json!({ "client_email": "sa@p1.test", "private_key": "k" }).to_string();
     let encoded = js_compat::base64::encode(account.as_bytes());
-    for credentials in [account.as_str(), encoded.as_str()] {
-        let cfg = env(&[("GEMINI_PROJECT", "p"), ("GEMINI_CREDENTIALS", credentials)]);
-        let client = gemini_vertex(&cfg).unwrap();
-        let clients = GeminiClients::new(cfg.clone());
-        assert!(clients.get_gemini_vertex().is_some());
-        let shown = format!("{client:?} {clients:?} {cfg:?}");
-        assert!(
-            !shown.contains("word") && !shown.contains(&encoded),
-            "{shown}"
+    let mut n = 0;
+    for line in include_str!("../../tests/fixtures/gemini-diag.jsonl").lines() {
+        let case: Value = serde_json::from_str(line).unwrap();
+        let pairs: Vec<(&str, &str)> = case["env"]
+            .as_object()
+            .unwrap()
+            .iter()
+            // The fixture holds no text that looks like a key: `{ENCODED}` stands for the account as base64.
+            .map(|(name, v)| match v.as_str().unwrap() {
+                "{ENCODED}" => (name.as_str(), encoded.as_str()),
+                text => (name.as_str(), text),
+            })
+            .collect();
+        let cfg = env(&pairs);
+        let diag = gemini_diag(&cfg);
+        let ours = js_compat::json::stringify(&serde_json::to_value(&diag).unwrap()).unwrap();
+        assert_eq!(
+            ours,
+            js_compat::json::stringify(&case["diag"]).unwrap(),
+            "{line}"
         );
+        let clients = GeminiClients::new(cfg.clone());
+        assert_eq!(
+            clients.get_gemini().is_some(),
+            case["primary"] == true,
+            "{line}"
+        );
+        assert_eq!(
+            clients.get_gemini_vertex().is_some(),
+            case["vertex"] == true,
+            "{line}"
+        );
+        n += 1;
     }
-    // The Developer API key is never a way in.
-    let cfg = env(&[("GEMINI_API_KEY", " k "), ("GEMINI_PROJECT", "p")]);
-    assert!(gemini_vertex(&cfg).is_none());
-    assert!(GeminiClients::new(cfg).get_gemini_vertex().is_none());
-    let cfg = env(&[("GEMINI_PROJECT", "p"), ("GEMINI_CREDENTIALS", "{broken")]);
+    assert!(n > 30, "{n}");
+    // Base64 credentials are read as JSON text is.
+    let cfg = env(&[("GEMINI_PROJECT", "p"), ("GEMINI_CREDENTIALS", &encoded)]);
+    assert!(gemini_vertex(&cfg).is_some());
+    assert_eq!(gemini_diag(&cfg).cred_service_account, "sa@p1.test");
+    assert_eq!(
+        format!("{:?}", gemini_primary(&cfg).unwrap()),
+        "GeminiHttp(vertex)"
+    );
+    let cfg = env(&[("GEMINI_API_KEY", " k ")]);
+    assert_eq!(
+        format!("{:?}", gemini_primary(&cfg).unwrap()),
+        "GeminiHttp(key)"
+    );
     assert!(gemini_vertex(&cfg).is_none());
 }
 

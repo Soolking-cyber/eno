@@ -1,3 +1,39 @@
-//! One file for each route file of the TypeScript app.
+//! One file for each route file of the TypeScript app. The server mounts a group when all of its files are ported.
 
+pub mod account;
+pub mod business_intake;
+pub mod consent;
+pub mod cron_daily_reminders;
+pub mod cron_digest_daily;
+pub mod cron_storage_tombstones;
+pub mod cron_trustpilot_invite;
+pub mod dashboard;
+pub mod delete;
+pub mod feedback;
+pub mod me;
 pub mod native_promo_slides;
+pub mod native_widget;
+pub mod notifications;
+pub mod notifications_id;
+pub mod profile;
+pub mod profile_account_type;
+pub mod profile_digest_prefs;
+pub mod profile_locale;
+pub mod profile_reminder_prefs;
+pub mod push_native_subscribe;
+pub mod push_native_unsubscribe;
+pub mod push_subscribe;
+pub mod push_subscription;
+pub mod push_unsubscribe;
+pub mod seller;
+pub mod seller_identity_challenge;
+pub mod seller_identity_documents;
+pub mod seller_identity_status;
+pub mod seller_identity_submit;
+pub mod seller_verification;
+pub mod seller_verification_documents;
+pub mod unsubscribe;
+pub mod upload;
+pub mod upload_video_complete;
+pub mod upload_video_sign;
+pub mod upload_video_transcode;

@@ -1,0 +1,18 @@
+[
+ {"path":"/tools","en":"All tools","vi":"Tất cả công cụ"},
+ {"path":"/rent-affordability-calculator","en":"Rent affordability calculator","vi":"Tính tiền thuê nhà so với thu nhập"},
+ {"path":"/move-in-cost-calculator","en":"Move-in cost calculator","vi":"Tính tiền cần có khi ký hợp đồng thuê"},
+ {"path":"/rental-cost-comparison","en":"Rental cost comparison","vi":"So sánh chi phí thuê nhà"},
+ {"path":"/vietnamese-price-converter","en":"Vietnamese price converter","vi":"Đổi giá viết tắt ra số tiền"},
+ {"path":"/hcmc-rent-check","en":"HCMC rent check","vi":"Kiểm tra giá thuê nhà TP.HCM"},
+ {"path":"/hcmc-rent-index","en":"HCMC rent index: median asking rent by district","vi":"Chỉ số giá thuê nhà TP.HCM: giá thuê trung vị theo quận"},
+ {"path":"/c/rentals","en":"Homes for rent on eno.vn","vi":"Nhà cho thuê trên eno.vn"},
+ {"path":"/c/vehicles","en":"Motorbikes and cars on eno.vn","vi":"Xe máy và ô tô trên eno.vn"},
+ {"path":"/c/electronics","en":"Phones and electronics on eno.vn","vi":"Điện thoại và đồ điện tử trên eno.vn"},
+ {"path":"/c/furniture-appliances","en":"Furniture and appliances on eno.vn","vi":"Nội thất và đồ gia dụng trên eno.vn"},
+ {"path":"/c/jobs","en":"Jobs on eno.vn","vi":"Việc làm trên eno.vn"},
+ {"path":"/rental-deposit-vietnam","en":"Rental deposits in Vietnam","vi":"Tiền cọc thuê nhà ở Việt Nam"},
+ {"path":"/renting-an-apartment-vietnam-foreigner","en":"Renting an apartment in Vietnam","vi":"Thuê căn hộ ở Việt Nam"},
+ {"path":"/furnishing-a-home-in-vietnam","en":"Furnishing a home in Vietnam","vi":"Sắm đồ cho nhà mới ở Việt Nam"},
+ {"path":"/selling-up-before-you-leave-vietnam","en":"Selling up before you leave Vietnam","vi":"Thanh lý đồ trước khi rời Việt Nam"}
+]

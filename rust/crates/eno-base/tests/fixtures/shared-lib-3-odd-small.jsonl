@@ -1,0 +1,66 @@
+{"f":"initials","a":"An Binh sr","out":"AB"}
+{"f":"initials","a":"An Binh ſr","out":"AS"}
+{"f":"initials","a":"An Bınh sr","out":"AB"}
+{"f":"initials","a":"An Binh jr","out":"AB"}
+{"f":"initials","a":"An Bınh jr","out":"AB"}
+{"f":"initials","a":"An Binh iii","out":"AB"}
+{"f":"initials","a":"An Bınh iii","out":"AB"}
+{"f":"initials","a":"An Binh ıii","out":"AI"}
+{"f":"initials","a":"An Binh iıi","out":"AI"}
+{"f":"initials","a":"An Binh iiı","out":"AI"}
+{"f":"initials","a":"An Binh iv","out":"AB"}
+{"f":"initials","a":"An Bınh iv","out":"AB"}
+{"f":"initials","a":"An Binh ıv","out":"AI"}
+{"f":"usedUrl","a":"x-cu-esim","out":true}
+{"f":"usedUrl","a":"x-cu-eſim","out":false}
+{"f":"usedUrl","a":"x-cu-esım","out":false}
+{"f":"usedUrl","a":"x-cu-ko","out":true}
+{"f":"usedUrl","a":"x-cu-Ko","out":true}
+{"f":"usedUrl","a":"like-new","out":true}
+{"f":"usedUrl","a":"lıke-new","out":false}
+{"f":"usedUrl","a":"liKe-new","out":true}
+{"f":"usedUrl","a":"likenew","out":true}
+{"f":"usedUrl","a":"lıkenew","out":false}
+{"f":"usedUrl","a":"liKenew","out":true}
+{"f":"usedUrl","a":"x-cu-doi-bao-hanh","out":true}
+{"f":"usedUrl","a":"x-cu-doı-bao-hanh","out":false}
+{"f":"usedUrl","a":"x-cu-da-kich","out":true}
+{"f":"usedUrl","a":"x-cu-da-kıch","out":false}
+{"f":"usedUrl","a":"x-cu-da-Kich","out":true}
+{"f":"usedUrl","a":"x-cu-pin","out":true}
+{"f":"usedUrl","a":"x-cu-pın","out":false}
+{"f":"used","a":"used","out":true}
+{"f":"used","a":"uſed","out":true}
+{"f":"used","a":"like new","out":true}
+{"f":"used","a":"lıke new","out":false}
+{"f":"used","a":"liKe new","out":true}
+{"f":"used","a":"second hand","out":true}
+{"f":"used","a":"ſecond hand","out":true}
+{"f":"used","a":"pin 90","out":true}
+{"f":"used","a":"pın 90","out":false}
+{"f":"used","a":"hàng used rồi","out":true}
+{"f":"used","a":"hàng uſed rồi","out":true}
+{"f":"used","a":"hàng used rồı","out":true}
+{"f":"photos","a":"iphone","out":3}
+{"f":"photos","a":"ıphone","out":1}
+{"f":"photos","a":"ipads","out":1}
+{"f":"photos","a":"ipadſ","out":3}
+{"f":"photos","a":"ıpads","out":1}
+{"f":"photos","a":"ıpadſ","out":1}
+{"f":"photos","a":"smartphone","out":3}
+{"f":"photos","a":"ſmartphone","out":1}
+{"f":"photos","a":"samsung galaxy s2","out":3}
+{"f":"photos","a":"ſamsung galaxy s2","out":3}
+{"f":"photos","a":"samſung galaxy s2","out":3}
+{"f":"photos","a":"samsung galaxy ſ2","out":1}
+{"f":"photos","a":"galaxy flip","out":3}
+{"f":"photos","a":"galaxy flıp","out":1}
+{"f":"photos","a":"pixel 7","out":3}
+{"f":"photos","a":"pıxel 7","out":1}
+{"f":"photos","a":"xiaomi 9","out":3}
+{"f":"photos","a":"xıaomi 9","out":1}
+{"f":"photos","a":"xiaomı 9","out":1}
+{"f":"photos","a":"redmi","out":3}
+{"f":"photos","a":"redmı","out":1}
+{"f":"photos","a":"oppo find","out":3}
+{"f":"photos","a":"oppo fınd","out":1}

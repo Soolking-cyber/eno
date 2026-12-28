@@ -1,0 +1,129 @@
+{
+ "kept": "SELECT json_agg(json_build_array(key, value, round(extract(epoch FROM expires_at - now()) / 60)) ORDER BY key)::text AS s FROM kv_store",
+ "writes": [
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/avatars/a-1.webp",
+   "image-owner:avatars/a-1.webp",
+   "first"
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/b.JPG",
+   "image-owner:b.JPG",
+   "first"
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/b.webp?x=1",
+   null,
+   "first"
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listing-videos/v.mp4",
+   null,
+   "first"
+  ],
+  [
+   "https://evil.test/b.webp",
+   null,
+   "first"
+  ],
+  [
+   "",
+   null,
+   "first"
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/b.JPG",
+   "image-owner:b.JPG",
+   "ả \"2\""
+  ]
+ ],
+ "stored": [
+  [
+   "image-owner:avatars/a-1.webp",
+   "first",
+   10080
+  ],
+  [
+   "image-owner:b.JPG",
+   "ả \"2\"",
+   10080
+  ]
+ ],
+ "more": [
+  "INSERT INTO kv_store (key, value, expires_at) VALUES ('image-owner:n.webp', '5', NULL), ('image-owner:null.webp', 'null', NULL), ('image-owner:o.webp', '{\"a\":\"b\"}', NULL), ('image-owner:old.webp', '\"x\"', now() - interval '1 second'), ('image-owner:empty.webp', '\"\"', NULL), ('image-owner:kept.webp', '\"y\"', NULL)"
+ ],
+ "answers": [
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/avatars/a-1.webp",
+   "image-owner:avatars/a-1.webp",
+   "first"
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/b.JPG",
+   "image-owner:b.JPG",
+   "ả \"2\""
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/b.webp?x=1",
+   null,
+   null
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listing-videos/v.mp4",
+   null,
+   null
+  ],
+  [
+   "https://evil.test/b.webp",
+   null,
+   null
+  ],
+  [
+   "",
+   null,
+   null
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/none.webp",
+   "image-owner:none.webp",
+   null
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/n.webp",
+   "image-owner:n.webp",
+   null
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/null.webp",
+   "image-owner:null.webp",
+   null
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/o.webp",
+   "image-owner:o.webp",
+   null
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/old.webp",
+   "image-owner:old.webp",
+   null
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/empty.webp",
+   "image-owner:empty.webp",
+   ""
+  ],
+  [
+   "https://sb.eno.vn/storage/v1/object/public/listings/kept.webp",
+   "image-owner:kept.webp",
+   "y"
+  ]
+ ],
+ "broken": [
+  null,
+  null,
+  [
+   "upload.imageOwner"
+  ]
+ ]
+}

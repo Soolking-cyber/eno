@@ -1,0 +1,1476 @@
+{
+ "threeLetters": [
+  "ABW",
+  "AFG",
+  "AGO",
+  "AIA",
+  "ALA",
+  "ALB",
+  "AND",
+  "ARE",
+  "ARG",
+  "ARM",
+  "ASM",
+  "ATA",
+  "ATF",
+  "ATG",
+  "AUS",
+  "AUT",
+  "AZE",
+  "BDI",
+  "BEL",
+  "BEN",
+  "BES",
+  "BFA",
+  "BGD",
+  "BGR",
+  "BHR",
+  "BHS",
+  "BIH",
+  "BLM",
+  "BLR",
+  "BLZ",
+  "BMU",
+  "BOL",
+  "BRA",
+  "BRB",
+  "BRN",
+  "BTN",
+  "BVT",
+  "BWA",
+  "CAF",
+  "CAN",
+  "CCK",
+  "CHE",
+  "CHL",
+  "CHN",
+  "CIV",
+  "CMR",
+  "COD",
+  "COG",
+  "COK",
+  "COL",
+  "COM",
+  "CPV",
+  "CRI",
+  "CUB",
+  "CUW",
+  "CXR",
+  "CYM",
+  "CYP",
+  "CZE",
+  "DEU",
+  "DJI",
+  "DMA",
+  "DNK",
+  "DOM",
+  "DZA",
+  "ECU",
+  "EGY",
+  "ERI",
+  "ESH",
+  "ESP",
+  "EST",
+  "ETH",
+  "FIN",
+  "FJI",
+  "FLK",
+  "FRA",
+  "FRO",
+  "FSM",
+  "GAB",
+  "GBR",
+  "GEO",
+  "GGY",
+  "GHA",
+  "GIB",
+  "GIN",
+  "GLP",
+  "GMB",
+  "GNB",
+  "GNQ",
+  "GRC",
+  "GRD",
+  "GRL",
+  "GTM",
+  "GUF",
+  "GUM",
+  "GUY",
+  "HKG",
+  "HMD",
+  "HND",
+  "HRV",
+  "HTI",
+  "HUN",
+  "IDN",
+  "IMN",
+  "IND",
+  "IOT",
+  "IRL",
+  "IRN",
+  "IRQ",
+  "ISL",
+  "ISR",
+  "ITA",
+  "JAM",
+  "JEY",
+  "JOR",
+  "JPN",
+  "KAZ",
+  "KEN",
+  "KGZ",
+  "KHM",
+  "KIR",
+  "KNA",
+  "KOR",
+  "KWT",
+  "LAO",
+  "LBN",
+  "LBR",
+  "LBY",
+  "LCA",
+  "LIE",
+  "LKA",
+  "LSO",
+  "LTU",
+  "LUX",
+  "LVA",
+  "MAC",
+  "MAF",
+  "MAR",
+  "MCO",
+  "MDA",
+  "MDG",
+  "MDV",
+  "MEX",
+  "MHL",
+  "MKD",
+  "MLI",
+  "MLT",
+  "MMR",
+  "MNE",
+  "MNG",
+  "MNP",
+  "MOZ",
+  "MRT",
+  "MSR",
+  "MTQ",
+  "MUS",
+  "MWI",
+  "MYS",
+  "MYT",
+  "NAM",
+  "NCL",
+  "NER",
+  "NFK",
+  "NGA",
+  "NIC",
+  "NIU",
+  "NLD",
+  "NOR",
+  "NPL",
+  "NRU",
+  "NZL",
+  "OMN",
+  "PAK",
+  "PAN",
+  "PCN",
+  "PER",
+  "PHL",
+  "PLW",
+  "PNG",
+  "POL",
+  "PRI",
+  "PRK",
+  "PRT",
+  "PRY",
+  "PSE",
+  "PYF",
+  "QAT",
+  "REU",
+  "ROU",
+  "RUS",
+  "RWA",
+  "SAU",
+  "SDN",
+  "SEN",
+  "SGP",
+  "SGS",
+  "SHN",
+  "SJM",
+  "SLB",
+  "SLE",
+  "SLV",
+  "SMR",
+  "SOM",
+  "SPM",
+  "SRB",
+  "SSD",
+  "STP",
+  "SUR",
+  "SVK",
+  "SVN",
+  "SWE",
+  "SWZ",
+  "SXM",
+  "SYC",
+  "SYR",
+  "TCA",
+  "TCD",
+  "TGO",
+  "THA",
+  "TJK",
+  "TKL",
+  "TKM",
+  "TLS",
+  "TON",
+  "TTO",
+  "TUN",
+  "TUR",
+  "TUV",
+  "TWN",
+  "TZA",
+  "UGA",
+  "UKR",
+  "UMI",
+  "URY",
+  "USA",
+  "UZB",
+  "VAT",
+  "VCT",
+  "VEN",
+  "VGB",
+  "VIR",
+  "VNM",
+  "VUT",
+  "WLF",
+  "WSM",
+  "YEM",
+  "ZAF",
+  "ZMB",
+  "ZWE"
+ ],
+ "codes": [
+  [
+   "",
+   false
+  ],
+  [
+   " ",
+   false
+  ],
+  [
+   "D",
+   false
+  ],
+  [
+   "VN",
+   false
+  ],
+  [
+   "VNM",
+   true
+  ],
+  [
+   "vnm",
+   false
+  ],
+  [
+   "Vnm",
+   false
+  ],
+  [
+   " VNM",
+   false
+  ],
+  [
+   "VNM ",
+   false
+  ],
+  [
+   "VNM\n",
+   false
+  ],
+  [
+   "VNMM",
+   false
+  ],
+  [
+   "GBN",
+   false
+  ],
+  [
+   "GBX",
+   false
+  ],
+  [
+   "ZZZ",
+   false
+  ],
+  [
+   "XXA",
+   false
+  ],
+  [
+   "XKX",
+   false
+  ],
+  [
+   "RKS",
+   false
+  ],
+  [
+   "UNO",
+   false
+  ],
+  [
+   "EUE",
+   false
+  ],
+  [
+   "ＶＮＭ",
+   false
+  ],
+  [
+   "VNḾ",
+   false
+  ],
+  [
+   "V\u0000M",
+   false
+  ],
+  [
+   "ıRN",
+   false
+  ],
+  [
+   "ABW AFG",
+   false
+  ],
+  [
+   "Vietnam",
+   false
+  ],
+  [
+   "😀",
+   false
+  ],
+  [
+   "ZWE",
+   true
+  ],
+  [
+   "ABW",
+   true
+  ]
+ ],
+ "banks": [
+  {
+   "bin": "970425",
+   "short": "ABBANK",
+   "name": "Ngân hàng TMCP An Bình",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d435020416e2042c3ac6e68"
+  },
+  {
+   "bin": "970416",
+   "short": "ACB",
+   "name": "Ngân hàng TMCP Á Châu",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d435020c381204368c3a275"
+  },
+  {
+   "bin": "970405",
+   "short": "Agribank",
+   "name": "Ngân hàng Nông nghiệp và Phát triển Nông thôn Việt Nam",
+   "nameUtf8": "4e67c3a26e2068c3a06e67204ec3b46e67206e676869e1bb87702076c3a0205068c3a17420747269e1bb836e204ec3b46e67207468c3b46e205669e1bb8774204e616d"
+  },
+  {
+   "bin": "970409",
+   "short": "BacABank",
+   "name": "Ngân hàng TMCP Bắc Á",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d43502042e1baaf6320c381"
+  },
+  {
+   "bin": "970438",
+   "short": "BaoVietBank",
+   "name": "Ngân hàng TMCP Bảo Việt",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d43502042e1baa36f205669e1bb8774"
+  },
+  {
+   "bin": "970418",
+   "short": "BIDV",
+   "name": "Ngân hàng TMCP Đầu tư và Phát triển Việt Nam",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d435020c490e1baa7752074c6b02076c3a0205068c3a17420747269e1bb836e205669e1bb8774204e616d"
+  },
+  {
+   "bin": "546034",
+   "short": "CAKE",
+   "name": "TMCP Việt Nam Thịnh Vượng - Ngân hàng số CAKE by VPBank",
+   "nameUtf8": "544d4350205669e1bb8774204e616d205468e1bb8b6e682056c6b0e1bba36e67202d204e67c3a26e2068c3a06e672073e1bb912043414b4520627920565042616e6b"
+  },
+  {
+   "bin": "422589",
+   "short": "CIMB",
+   "name": "Ngân hàng TNHH MTV CIMB Việt Nam",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544e4848204d54562043494d42205669e1bb8774204e616d"
+  },
+  {
+   "bin": "970446",
+   "short": "COOPBANK",
+   "name": "Ngân hàng Hợp tác xã Việt Nam",
+   "nameUtf8": "4e67c3a26e2068c3a06e672048e1bba3702074c3a1632078c3a3205669e1bb8774204e616d"
+  },
+  {
+   "bin": "970431",
+   "short": "Eximbank",
+   "name": "Ngân hàng TMCP Xuất Nhập khẩu Việt Nam",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350205875e1baa574204e68e1baad70206b68e1baa975205669e1bb8774204e616d"
+  },
+  {
+   "bin": "970437",
+   "short": "HDBank",
+   "name": "Ngân hàng TMCP Phát triển Thành phố Hồ Chí Minh",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350205068c3a17420747269e1bb836e205468c3a06e68207068e1bb912048e1bb93204368c3ad204d696e68"
+  },
+  {
+   "bin": "668888",
+   "short": "KBank",
+   "name": "Ngân hàng Đại chúng TNHH Kasikornbank",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720c490e1baa169206368c3ba6e6720544e4848204b6173696b6f726e62616e6b"
+  },
+  {
+   "bin": "970452",
+   "short": "KienLongBank",
+   "name": "Ngân hàng TMCP Kiên Long",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350204b69c3aa6e204c6f6e67"
+  },
+  {
+   "bin": "970449",
+   "short": "LPBank",
+   "name": "Ngân hàng TMCP Lộc Phát Việt Nam",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350204ce1bb9963205068c3a174205669e1bb8774204e616d"
+  },
+  {
+   "bin": "970422",
+   "short": "MBBank",
+   "name": "Ngân hàng TMCP Quân đội",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350205175c3a26e20c491e1bb9969"
+  },
+  {
+   "bin": "970414",
+   "short": "MBV",
+   "name": "Ngân hàng TNHH MTV Việt Nam Hiện Đại",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544e4848204d5456205669e1bb8774204e616d204869e1bb876e20c490e1baa169"
+  },
+  {
+   "bin": "971025",
+   "short": "MoMo",
+   "name": "CTCP Dịch Vụ Di Động Trực Tuyến",
+   "nameUtf8": "435443502044e1bb8b63682056e1bba520446920c490e1bb996e67205472e1bbb16320547579e1babf6e"
+  },
+  {
+   "bin": "970426",
+   "short": "MSB",
+   "name": "Ngân hàng TMCP Hàng Hải Việt Nam",
+   "nameUtf8": "4e67c3a26e206861cc806e6720544d4350204861cc806e67204861cc8969205669e1bb8774204e616d"
+  },
+  {
+   "bin": "970428",
+   "short": "NamABank",
+   "name": "Ngân hàng TMCP Nam Á",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350204e616d20c381"
+  },
+  {
+   "bin": "970419",
+   "short": "NCB",
+   "name": "Ngân hàng TMCP Quốc Dân",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350205175e1bb91632044c3a26e"
+  },
+  {
+   "bin": "970448",
+   "short": "OCB",
+   "name": "Ngân hàng TMCP Phương Đông",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350205068c6b0c6a16e6720c490c3b46e67"
+  },
+  {
+   "bin": "970430",
+   "short": "PGBank",
+   "name": "Ngân hàng TMCP Thịnh vượng và Phát triển",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350205468e1bb8b6e682076c6b0e1bba36e672076c3a0205068c3a17420747269e1bb836e"
+  },
+  {
+   "bin": "970412",
+   "short": "PVcomBank",
+   "name": "Ngân hàng TMCP Đại Chúng Việt Nam",
+   "nameUtf8": "4e67c3a26e206861cc806e6720544d435020c49061cca36920436875cc816e67205669c3aacca374204e616d"
+  },
+  {
+   "bin": "971133",
+   "short": "PVcomBank Pay",
+   "name": "Ngân hàng TMCP Đại Chúng Việt Nam Ngân hàng số",
+   "nameUtf8": "4e67c3a26e206861cc806e6720544d435020c49061cca36920436875cc816e67205669c3aacca374204e616d204e67c3a26e2068c3a06e672073e1bb91"
+  },
+  {
+   "bin": "970403",
+   "short": "Sacombank",
+   "name": "Ngân hàng TMCP Sài Gòn Thương Tín",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d43502053c3a0692047c3b26e205468c6b0c6a16e672054c3ad6e"
+  },
+  {
+   "bin": "970400",
+   "short": "SaigonBank",
+   "name": "Ngân hàng TMCP Sài Gòn Công Thương",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d43502053c3a0692047c3b26e2043c3b46e67205468c6b0c6a16e67"
+  },
+  {
+   "bin": "970429",
+   "short": "SCB",
+   "name": "Ngân hàng TMCP Sài Gòn",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d43502053c3a0692047c3b26e"
+  },
+  {
+   "bin": "970440",
+   "short": "SeABank",
+   "name": "Ngân hàng TMCP Đông Nam Á",
+   "nameUtf8": "4e67c3a26e206861cc806e6720544d435020c490c3b46e67204e616d2041cc81"
+  },
+  {
+   "bin": "970443",
+   "short": "SHB",
+   "name": "Ngân hàng TMCP Sài Gòn - Hà Nội",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d43502053c3a0692047c3b26e202d2048c3a0204ee1bb9969"
+  },
+  {
+   "bin": "970424",
+   "short": "ShinhanBank",
+   "name": "Ngân hàng TNHH MTV Shinhan Việt Nam",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544e4848204d5456205368696e68616e205669e1bb8774204e616d"
+  },
+  {
+   "bin": "970407",
+   "short": "Techcombank",
+   "name": "Ngân hàng TMCP Kỹ thương Việt Nam",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350204be1bbb9207468c6b0c6a16e67205669e1bb8774204e616d"
+  },
+  {
+   "bin": "963388",
+   "short": "Timo",
+   "name": "Ngân hàng số Timo by Ban Viet Bank (Timo by Ban Viet Bank)",
+   "nameUtf8": "4e67c3a26e2068c3a06e672073e1bb912054696d6f2062792042616e20566965742042616e6b202854696d6f2062792042616e20566965742042616e6b29"
+  },
+  {
+   "bin": "970423",
+   "short": "TPBank",
+   "name": "Ngân hàng TMCP Tiên Phong",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350205469c3aa6e2050686f6e67"
+  },
+  {
+   "bin": "546035",
+   "short": "Ubank",
+   "name": "TMCP Việt Nam Thịnh Vượng - Ngân hàng số Ubank by VPBank",
+   "nameUtf8": "544d4350205669e1bb8774204e616d205468e1bb8b6e682056c6b0e1bba36e67202d204e67c3a26e2068c3a06e672073e1bb91205562616e6b20627920565042616e6b"
+  },
+  {
+   "bin": "970441",
+   "short": "VIB",
+   "name": "Ngân hàng TMCP Quốc tế Việt Nam",
+   "nameUtf8": "4e67c3a26e206861cc806e6720544d4350205175e1bb91632074e1babf205669e1bb8774204e616d"
+  },
+  {
+   "bin": "970427",
+   "short": "VietABank",
+   "name": "Ngân hàng TMCP Việt Á",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350205669e1bb877420c381"
+  },
+  {
+   "bin": "970433",
+   "short": "VietBank",
+   "name": "Ngân hàng TMCP Việt Nam Thương Tín",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350205669e1bb8774204e616d205468c6b0c6a16e672054c3ad6e"
+  },
+  {
+   "bin": "970454",
+   "short": "VietCapitalBank",
+   "name": "Ngân hàng TMCP Bản Việt",
+   "nameUtf8": "4e67c3a26e206861cc806e6720544d4350204261cc896e205669c3aacca374"
+  },
+  {
+   "bin": "970436",
+   "short": "Vietcombank",
+   "name": "Ngân hàng TMCP Ngoại Thương Việt Nam",
+   "nameUtf8": "4e67c3a26e206861cc806e6720544d4350204e676f61cca369205468c6b0c6a16e67205669c3aacca374204e616d"
+  },
+  {
+   "bin": "970415",
+   "short": "VietinBank",
+   "name": "Ngân hàng TMCP Công thương Việt Nam",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d43502043c3b46e67207468c6b0c6a16e67205669e1bb8774204e616d"
+  },
+  {
+   "bin": "970432",
+   "short": "VPBank",
+   "name": "Ngân hàng TMCP Việt Nam Thịnh Vượng",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544d4350205669e1bb8774204e616d205468e1bb8b6e682056c6b0e1bba36e67"
+  },
+  {
+   "bin": "970457",
+   "short": "Woori",
+   "name": "Ngân hàng TNHH MTV Woori Việt Nam",
+   "nameUtf8": "4e67c3a26e2068c3a06e6720544e4848204d545620576f6f7269205669e1bb8774204e616d"
+  }
+ ],
+ "bins": [
+  [
+   null,
+   -1
+  ],
+  [
+   "970425",
+   0
+  ],
+  [
+   "970416",
+   1
+  ],
+  [
+   "970405",
+   2
+  ],
+  [
+   "970409",
+   3
+  ],
+  [
+   "970438",
+   4
+  ],
+  [
+   "970418",
+   5
+  ],
+  [
+   "546034",
+   6
+  ],
+  [
+   "422589",
+   7
+  ],
+  [
+   "970446",
+   8
+  ],
+  [
+   "970431",
+   9
+  ],
+  [
+   "970437",
+   10
+  ],
+  [
+   "668888",
+   11
+  ],
+  [
+   "970452",
+   12
+  ],
+  [
+   "970449",
+   13
+  ],
+  [
+   "970422",
+   14
+  ],
+  [
+   "970414",
+   15
+  ],
+  [
+   "971025",
+   16
+  ],
+  [
+   "970426",
+   17
+  ],
+  [
+   "970428",
+   18
+  ],
+  [
+   "970419",
+   19
+  ],
+  [
+   "970448",
+   20
+  ],
+  [
+   "970430",
+   21
+  ],
+  [
+   "970412",
+   22
+  ],
+  [
+   "971133",
+   23
+  ],
+  [
+   "970403",
+   24
+  ],
+  [
+   "970400",
+   25
+  ],
+  [
+   "970429",
+   26
+  ],
+  [
+   "970440",
+   27
+  ],
+  [
+   "970443",
+   28
+  ],
+  [
+   "970424",
+   29
+  ],
+  [
+   "970407",
+   30
+  ],
+  [
+   "963388",
+   31
+  ],
+  [
+   "970423",
+   32
+  ],
+  [
+   "546035",
+   33
+  ],
+  [
+   "970441",
+   34
+  ],
+  [
+   "970427",
+   35
+  ],
+  [
+   "970433",
+   36
+  ],
+  [
+   "970454",
+   37
+  ],
+  [
+   "970436",
+   38
+  ],
+  [
+   "970415",
+   39
+  ],
+  [
+   "970432",
+   40
+  ],
+  [
+   "970457",
+   41
+  ],
+  [
+   "ABBANK",
+   -1
+  ],
+  [
+   "ACB",
+   -1
+  ],
+  [
+   "Agribank",
+   -1
+  ],
+  [
+   "BacABank",
+   -1
+  ],
+  [
+   "BaoVietBank",
+   -1
+  ],
+  [
+   "BIDV",
+   -1
+  ],
+  [
+   "CAKE",
+   -1
+  ],
+  [
+   "CIMB",
+   -1
+  ],
+  [
+   "COOPBANK",
+   -1
+  ],
+  [
+   "Eximbank",
+   -1
+  ],
+  [
+   "HDBank",
+   -1
+  ],
+  [
+   "KBank",
+   -1
+  ],
+  [
+   "KienLongBank",
+   -1
+  ],
+  [
+   "LPBank",
+   -1
+  ],
+  [
+   "MBBank",
+   -1
+  ],
+  [
+   "MBV",
+   -1
+  ],
+  [
+   "MoMo",
+   -1
+  ],
+  [
+   "MSB",
+   -1
+  ],
+  [
+   "NamABank",
+   -1
+  ],
+  [
+   "NCB",
+   -1
+  ],
+  [
+   "OCB",
+   -1
+  ],
+  [
+   "PGBank",
+   -1
+  ],
+  [
+   "PVcomBank",
+   -1
+  ],
+  [
+   "PVcomBank Pay",
+   -1
+  ],
+  [
+   "Sacombank",
+   -1
+  ],
+  [
+   "SaigonBank",
+   -1
+  ],
+  [
+   "SCB",
+   -1
+  ],
+  [
+   "SeABank",
+   -1
+  ],
+  [
+   "SHB",
+   -1
+  ],
+  [
+   "ShinhanBank",
+   -1
+  ],
+  [
+   "Techcombank",
+   -1
+  ],
+  [
+   "Timo",
+   -1
+  ],
+  [
+   "TPBank",
+   -1
+  ],
+  [
+   "Ubank",
+   -1
+  ],
+  [
+   "VIB",
+   -1
+  ],
+  [
+   "VietABank",
+   -1
+  ],
+  [
+   "VietBank",
+   -1
+  ],
+  [
+   "VietCapitalBank",
+   -1
+  ],
+  [
+   "Vietcombank",
+   -1
+  ],
+  [
+   "VietinBank",
+   -1
+  ],
+  [
+   "VPBank",
+   -1
+  ],
+  [
+   "Woori",
+   -1
+  ],
+  [
+   "",
+   -1
+  ],
+  [
+   " ",
+   -1
+  ],
+  [
+   "\t",
+   -1
+  ],
+  [
+   "\n",
+   -1
+  ],
+  [
+   "\r\n",
+   -1
+  ],
+  [
+   "\u000b",
+   -1
+  ],
+  [
+   "\f",
+   -1
+  ],
+  [
+   " ",
+   -1
+  ],
+  [
+   " ",
+   -1
+  ],
+  [
+   " ",
+   -1
+  ],
+  [
+   " ",
+   -1
+  ],
+  [
+   " ",
+   -1
+  ],
+  [
+   " ",
+   -1
+  ],
+  [
+   "　",
+   -1
+  ],
+  [
+   "﻿",
+   -1
+  ],
+  [
+   "",
+   -1
+  ],
+  [
+   "​",
+   -1
+  ],
+  [
+   "᠎",
+   -1
+  ],
+  [
+   "\u0000",
+   -1
+  ],
+  [
+   "\u001f",
+   -1
+  ],
+  [
+   "\"",
+   -1
+  ],
+  [
+   "0",
+   -1
+  ],
+  [
+   "+",
+   -1
+  ],
+  [
+   "970416",
+   1
+  ],
+  [
+   "970416",
+   1
+  ],
+  [
+   "970416",
+   1
+  ],
+  [
+   "970416",
+   1
+  ],
+  [
+   " 970416",
+   1
+  ],
+  [
+   "970416 ",
+   1
+  ],
+  [
+   " 970416 ",
+   1
+  ],
+  [
+   "970 416",
+   -1
+  ],
+  [
+   "\t970416",
+   1
+  ],
+  [
+   "970416\t",
+   1
+  ],
+  [
+   "\t970416\t",
+   1
+  ],
+  [
+   "970\t416",
+   -1
+  ],
+  [
+   "\n970416",
+   1
+  ],
+  [
+   "970416\n",
+   1
+  ],
+  [
+   "\n970416\n",
+   1
+  ],
+  [
+   "970\n416",
+   -1
+  ],
+  [
+   "\r\n970416",
+   1
+  ],
+  [
+   "970416\r\n",
+   1
+  ],
+  [
+   "\r\n970416\r\n",
+   1
+  ],
+  [
+   "970\r\n416",
+   -1
+  ],
+  [
+   "\u000b970416",
+   1
+  ],
+  [
+   "970416\u000b",
+   1
+  ],
+  [
+   "\u000b970416\u000b",
+   1
+  ],
+  [
+   "970\u000b416",
+   -1
+  ],
+  [
+   "\f970416",
+   1
+  ],
+  [
+   "970416\f",
+   1
+  ],
+  [
+   "\f970416\f",
+   1
+  ],
+  [
+   "970\f416",
+   -1
+  ],
+  [
+   " 970416",
+   1
+  ],
+  [
+   "970416 ",
+   1
+  ],
+  [
+   " 970416 ",
+   1
+  ],
+  [
+   "970 416",
+   -1
+  ],
+  [
+   " 970416",
+   1
+  ],
+  [
+   "970416 ",
+   1
+  ],
+  [
+   " 970416 ",
+   1
+  ],
+  [
+   "970 416",
+   -1
+  ],
+  [
+   " 970416",
+   1
+  ],
+  [
+   "970416 ",
+   1
+  ],
+  [
+   " 970416 ",
+   1
+  ],
+  [
+   "970 416",
+   -1
+  ],
+  [
+   " 970416",
+   1
+  ],
+  [
+   "970416 ",
+   1
+  ],
+  [
+   " 970416 ",
+   1
+  ],
+  [
+   "970 416",
+   -1
+  ],
+  [
+   " 970416",
+   1
+  ],
+  [
+   "970416 ",
+   1
+  ],
+  [
+   " 970416 ",
+   1
+  ],
+  [
+   "970 416",
+   -1
+  ],
+  [
+   " 970416",
+   1
+  ],
+  [
+   "970416 ",
+   1
+  ],
+  [
+   " 970416 ",
+   1
+  ],
+  [
+   "970 416",
+   -1
+  ],
+  [
+   "　970416",
+   1
+  ],
+  [
+   "970416　",
+   1
+  ],
+  [
+   "　970416　",
+   1
+  ],
+  [
+   "970　416",
+   -1
+  ],
+  [
+   "﻿970416",
+   1
+  ],
+  [
+   "970416﻿",
+   1
+  ],
+  [
+   "﻿970416﻿",
+   1
+  ],
+  [
+   "970﻿416",
+   -1
+  ],
+  [
+   "970416",
+   -1
+  ],
+  [
+   "970416",
+   -1
+  ],
+  [
+   "970416",
+   -1
+  ],
+  [
+   "970416",
+   -1
+  ],
+  [
+   "​970416",
+   -1
+  ],
+  [
+   "970416​",
+   -1
+  ],
+  [
+   "​970416​",
+   -1
+  ],
+  [
+   "970​416",
+   -1
+  ],
+  [
+   "᠎970416",
+   -1
+  ],
+  [
+   "970416᠎",
+   -1
+  ],
+  [
+   "᠎970416᠎",
+   -1
+  ],
+  [
+   "970᠎416",
+   -1
+  ],
+  [
+   "\u0000970416",
+   -1
+  ],
+  [
+   "970416\u0000",
+   -1
+  ],
+  [
+   "\u0000970416\u0000",
+   -1
+  ],
+  [
+   "970\u0000416",
+   -1
+  ],
+  [
+   "\u001f970416",
+   -1
+  ],
+  [
+   "970416\u001f",
+   -1
+  ],
+  [
+   "\u001f970416\u001f",
+   -1
+  ],
+  [
+   "970\u001f416",
+   -1
+  ],
+  [
+   "\"970416",
+   -1
+  ],
+  [
+   "970416\"",
+   -1
+  ],
+  [
+   "\"970416\"",
+   -1
+  ],
+  [
+   "970\"416",
+   -1
+  ],
+  [
+   "0970416",
+   -1
+  ],
+  [
+   "9704160",
+   -1
+  ],
+  [
+   "09704160",
+   -1
+  ],
+  [
+   "9700416",
+   -1
+  ],
+  [
+   "+970416",
+   -1
+  ],
+  [
+   "970416+",
+   -1
+  ],
+  [
+   "+970416+",
+   -1
+  ],
+  [
+   "970+416",
+   -1
+  ],
+  [
+   "97041",
+   -1
+  ],
+  [
+   "9704166",
+   -1
+  ],
+  [
+   "970499",
+   -1
+  ],
+  [
+   "000000",
+   -1
+  ],
+  [
+   "-970416",
+   -1
+  ],
+  [
+   "970416.0",
+   -1
+  ],
+  [
+   "９７０４１６",
+   -1
+  ],
+  [
+   "٩٧٠٤١٦",
+   -1
+  ],
+  [
+   "970416,970422",
+   -1
+  ],
+  [
+   "0x97",
+   -1
+  ],
+  [
+   "null",
+   -1
+  ],
+  [
+   "undefined",
+   -1
+  ],
+  [
+   "😀970416",
+   -1
+  ]
+ ],
+ "absent": null
+}

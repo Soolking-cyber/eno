@@ -1,0 +1,33 @@
+//! One file for each route file of the TypeScript app. The server mounts a group when all of its files are ported.
+
+pub mod admin_teachers_photo_override;
+pub mod contact;
+pub mod cron_cover_zalo_invite;
+pub mod cron_job_dms_invite;
+pub mod cron_reply_reminders;
+pub mod cron_teacher_draft_retention;
+pub mod cron_teacher_job_dms;
+pub mod cron_teacher_match_emails;
+pub mod cron_teacher_message_emails;
+pub mod cron_teacher_schools_ask;
+pub mod cv;
+pub mod dm_quota;
+pub mod me;
+pub mod me_bio_rewrite;
+pub mod me_check_in;
+pub mod me_cover;
+pub mod me_cover_zalo;
+pub mod me_cv;
+pub mod me_draft;
+pub mod me_identity_mark;
+pub mod me_import;
+pub mod me_job_dms;
+pub mod me_photo_check;
+pub mod me_search;
+pub mod me_status;
+pub mod me_video;
+pub mod share;
+pub mod video;
+pub mod video_request;
+pub mod video_share;
+pub mod zalo;

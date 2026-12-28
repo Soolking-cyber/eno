@@ -3,7 +3,6 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use super::*;
-use eno_base::gemini_model::CLAUDE_MODEL;
 use futures_util::FutureExt;
 use std::io::{Read, Write};
 use std::net::TcpListener;
@@ -93,7 +92,7 @@ fn answers_as_typescript_shapes_them() {
 }
 
 #[test]
-fn a_key_is_not_printed() {
+fn who_receives_the_data() {
     let env = |pairs: &[(&str, &str)]| {
         AiEnv::new(Arc::new(Config::new(
             pairs
@@ -103,10 +102,21 @@ fn a_key_is_not_printed() {
     };
     let none = env(&[("ANTHROPIC_API_KEY", "  ")]);
     assert!(!claude_configured(&none));
+    assert_eq!(
+        js_json::stringify(&ai_recipient(&none)).unwrap(),
+        r#"{"recipient":"Google Cloud (Vertex AI, Gemini)","location":"global"}"#
+    );
     assert!(claude_first(&none, None, CLAUDE_MODEL).is_none());
-    let set = env(&[("ANTHROPIC_API_KEY", " sk-word ")]);
-    let ai = claude_first(&set, None, CLAUDE_MODEL).unwrap();
-    assert!(!format!("{ai:?} {:?} {set:?}", ai.claude).contains("sk-word"));
+    let both = env(&[("ANTHROPIC_API_KEY", " k "), ("GEMINI_LOCATION", " eu")]);
+    assert_eq!(
+        ai_recipient(&both),
+        AiRecipient {
+            recipient: "Anthropic (Claude); Google Cloud (Vertex AI, Gemini) as backup".into(),
+            location: "United States (Anthropic); Google  eu (backup)".into(),
+        }
+    );
+    let ai = claude_first(&both, None, CLAUDE_MODEL).unwrap();
+    assert!(!format!("{ai:?} {:?} {both:?}", ai.claude).contains(" k "));
 }
 
 // ---- behaviour
@@ -149,6 +159,27 @@ impl GeminiApi for Double {
         _: &'a CallOpts,
     ) -> BoxFuture<'a, Result<GenResponse, GeminiError>> {
         Box::pin(async move { self.record("generate", req).map(|()| said("from gemini")) })
+    }
+
+    fn generate_content_stream<'a>(
+        &'a self,
+        req: &'a GenRequest,
+        _: &'a CallOpts,
+    ) -> BoxFuture<'a, Result<BoxStream<'static, Result<GenResponse, GeminiError>>, GeminiError>>
+    {
+        Box::pin(async move {
+            self.record("stream", req)?;
+            let chunks = stream::iter([Ok(said("g1")), Ok(said("g2"))]);
+            Ok(Box::pin(chunks) as BoxStream<'static, _>)
+        })
+    }
+
+    fn count_tokens<'a>(
+        &'a self,
+        req: &'a GenRequest,
+        _: &'a CallOpts,
+    ) -> BoxFuture<'a, Result<Option<i64>, GeminiError>> {
+        Box::pin(async move { self.record("count", req).map(|()| Some(7)) })
     }
 }
 
@@ -296,7 +327,12 @@ async fn behaves(number: usize, case: &Value, log: &Log) {
         ..Double::default()
     });
     let gemini = (case["gemini"] == true).then(|| Arc::clone(&double) as Arc<dyn GeminiApi>);
-    let ai = claude_first(&env, gemini, CLAUDE_MODEL).unwrap();
+    let mut ai = claude_first(&env, gemini, CLAUDE_MODEL).unwrap();
+    match case["via"].as_str() {
+        Some("judge") => ai = ai.as_judge(),
+        Some("second") => ai = ai.as_second_reader(),
+        _ => {}
+    }
     let cancel = CancellationToken::new();
     match case["abort"].as_str() {
         Some("before") => cancel.cancel(),
@@ -317,11 +353,30 @@ async fn behaves(number: usize, case: &Value, log: &Log) {
         &case["contents"],
         &case["config"],
     );
-    assert_eq!(case["op"], "generate");
-    let outcome: Result<String, AiError> = ai
-        .generate_content(&req, &o)
-        .await
-        .map(|r| js_json::stringify(&r).unwrap());
+    let mut chunks = Vec::new();
+    let outcome: Result<String, AiError> = match case["op"].as_str().unwrap() {
+        "generate" => ai
+            .generate_content(&req, &o)
+            .await
+            .map(|r| js_json::stringify(&r).unwrap()),
+        "count" => ai
+            .count_tokens(&req, &o)
+            .await
+            .map(|n| js_json::stringify(&n).unwrap()),
+        _ => match ai.generate_content_stream(&req, &o).await {
+            Err(e) => Err(e),
+            Ok(mut stream) => {
+                let mut end = Ok("stream".to_owned());
+                while let Some(chunk) = stream.next().await {
+                    match chunk {
+                        Ok(c) => chunks.push(Value::from(js_json::stringify(&c).unwrap())),
+                        Err(e) => end = Err(e),
+                    }
+                }
+                end
+            }
+        },
+    };
     let context = format!("case {number}: {case}");
     let zero = case["config"]["httpOptions"]["timeout"] == 0;
     match outcome {
@@ -352,6 +407,22 @@ async fn behaves(number: usize, case: &Value, log: &Log) {
             }
         }
     }
+    // The double of the TypeScript yields `{ text }` alone.
+    let want_chunks = list(case, "chunks");
+    assert_eq!(chunks.len(), want_chunks.len(), "{chunks:?} {context}");
+    for (got, want) in chunks.iter().zip(want_chunks) {
+        let (got, want) = (got.as_str().unwrap(), want.as_str().unwrap());
+        if got.contains("\"candidates\":[]") {
+            let want: Value = serde_json::from_str(want).unwrap();
+            assert!(
+                got.starts_with(&format!("{{\"text\":{}", want["text"])),
+                "{context}"
+            );
+        } else {
+            assert_eq!(got, want, "{context}");
+        }
+    }
+
     let warns: Vec<String> = log
         .0
         .lock()
@@ -380,7 +451,7 @@ async fn behaves(number: usize, case: &Value, log: &Log) {
     let mut want_calls = list(case, "calls").clone();
     for (got, want) in calls.iter_mut().zip(&mut want_calls) {
         // Decision 50, and the time left differs by the milliseconds this run took.
-        if warns.is_empty() {
+        if case["op"] != "generate" || warns.is_empty() {
             continue;
         }
         let limit = case["config"]["httpOptions"]["timeout"]
@@ -416,10 +487,20 @@ async fn a_plain_gemini_client_passes_everything_through() {
         Some(Arc::clone(&double) as Arc<dyn GeminiApi>),
         CLAUDE_MODEL,
     )
-    .unwrap();
+    .unwrap()
+    .as_second_reader();
     let req = request("claude-x", &json!("hi"), &json!({ "a": 1 }));
     let o = CallOpts::default();
     ai.generate_content(&req, &o).await.unwrap();
+    assert_eq!(
+        ai.generate_content_stream(&req, &o)
+            .await
+            .unwrap()
+            .count()
+            .await,
+        2
+    );
+    assert_eq!(ai.count_tokens(&req, &o).await.unwrap(), Some(7));
     for call in double.calls.lock().unwrap().iter() {
         assert_eq!(call["params"]["model"], "claude-x");
         assert_eq!(call["params"]["config"], json!({ "a": 1 }));

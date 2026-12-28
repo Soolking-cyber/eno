@@ -17,10 +17,10 @@ mod secret;
 pub use decide::{Answer, By, Decision, Guard, Settings};
 pub use error::{
     ApiError, BodyFault, ErrorCode, JSON_BODY_CAP, JSON_CONTENT_TYPE, Json, cron_allowed,
-    error_text, read_json, read_json_within,
+    error_text, read_bytes, read_json, read_json_within,
 };
 pub use ip::{ClientIp, rate_key_for_ip};
 pub use layer::{guard, not_here};
 pub use limit::{Limit, RateLimiter, Verdict, enforce};
-pub use next::{Exports, as_next_sends, bare_500, exports, only_get};
+pub use next::{Exports, as_next_sends, bare_500, cron_routes, exports, only_get, without_head};
 pub use secret::Secret;

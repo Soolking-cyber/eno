@@ -1,0 +1,87 @@
+{"secret":"word","header":null,"query":"","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":null,"query":"dry=1","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"","query":"","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"","query":"dry=1","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Bearer word","query":"","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"dry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"dry=0","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"dry=false","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"dry=NO","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"DryRun=no","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"dry_run=%20false%20","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"dry-run=0","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"dry__run=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"dryrun=","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"dry","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"dryy=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"undry=no","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"x=dry","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"dry=0&dry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"a=1&b=2","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"DRY=yes","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"d%72y=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"dry=%EF%BB%BFno","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"dry=off","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"dry+run=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word","query":"%64ry=no","status":200,"body":""}
+{"secret":"word","header":"Bearer word","query":"dry=no&laundry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer word2","query":"","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Bearer word2","query":"dry=1","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Bearer wor","query":"","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Bearer wor","query":"dry=1","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"bearer word","query":"","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"bearer word","query":"dry=1","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"word","query":"","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"word","query":"dry=1","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Bearer  word","query":"","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Bearer  word","query":"dry=1","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Bearer x","query":"","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Bearer x","query":"dry=1","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Basic word","query":"","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Basic word","query":"dry=1","status":401,"body":"{\"error\":\"unauthorized\"}"}
+{"secret":"word","header":"Bearer woré","query":"","status":500,"body":""}
+{"secret":"word","header":"Bearer woré","query":"dry=1","status":500,"body":""}
+{"secret":"","header":null,"query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":null,"query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer word","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer word2","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer word2","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer wor","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer wor","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"bearer word","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"bearer word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"word","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer  word","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer  word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer x","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer x","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Basic word","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Basic word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer woré","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":"","header":"Bearer woré","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":null,"query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":null,"query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer word","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer word2","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer word2","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer wor","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer wor","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"bearer word","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"bearer word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"word","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer  word","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer  word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer x","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer x","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Basic word","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Basic word","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer woré","query":"","status":503,"body":"{\"error\":\"not_configured\"}"}
+{"secret":null,"header":"Bearer woré","query":"dry=1","status":503,"body":"{\"error\":\"not_configured\"}"}

@@ -1,0 +1,494 @@
+{"f":"config","env":{},"ok":null}
+{"f":"config","env":{"CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x123","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":" 0x209693Bc6afc0C5328bA36FaF03C514EF312287C\t","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693bc6afc0c5328ba36faf03c514ef312287c","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693bc6afc0c5328ba36faf03c514ef312287c","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C0","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0X209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0xgggggggggggggggggggggggggggggggggggggggg","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C\n1","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:8453","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:84532","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:84532","networkLabel":"Base Sepolia","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x036CbD53842c5426634e7929541eC2318f3dCF7e","extra":{"name":"USDC","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:84532\n","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:84532","networkLabel":"Base Sepolia","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x036CbD53842c5426634e7929541eC2318f3dCF7e","extra":{"name":"USDC","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:1","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"EIP155:8453","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:8453﻿","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"  ","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"  ","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://x402.org/facilitator","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://x402.org/facilitator","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://x402.org/facilitator","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://x402.org/facilitator","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://x402.org/facilitator///","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://x402.org/facilitator","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://x402.org/facilitator///","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://x402.org/facilitator","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":" https://x402.org/f/ ","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://x402.org/f","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":" https://x402.org/f/ ","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://x402.org/f","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://API.cdp.coinbase.com/platform/v2/x402","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://API.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://API.cdp.coinbase.com/platform/v2/x402","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com:443/a","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com:443/a","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com:443/a","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com:444/a","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com:444/a","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com:444/a","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com:444/a","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"http://api.cdp.coinbase.com/a","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"http://api.cdp.coinbase.com/a","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"http://api.cdp.coinbase.com/a","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"http://api.cdp.coinbase.com:443/a","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"http://api.cdp.coinbase.com:443/a","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"http://api.cdp.coinbase.com:443/a","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"http://api.cdp.coinbase.com:443/a","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com.evil.test/","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com.evil.test","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com.evil.test/","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com.evil.test","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://u:p@api.cdp.coinbase.com/","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://u:p@api.cdp.coinbase.com","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://u:p@api.cdp.coinbase.com/","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com?x=1/","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com?x=1","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com?x=1/","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"not a url","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"not a url","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"//api.cdp.coinbase.com","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"//api.cdp.coinbase.com","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https:","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https:","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"/","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"/","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"////","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"////","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"ftp://api.cdp.coinbase.com/","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"ftp://api.cdp.coinbase.com","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"ftp://api.cdp.coinbase.com/","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https:api.cdp.coinbase.com/x","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https:api.cdp.coinbase.com/x","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https:api.cdp.coinbase.com/x","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://ａpi.cdp.coinbase.com/","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://ａpi.cdp.coinbase.com","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://ａpi.cdp.coinbase.com/","CDP_API_KEY_SECRET":"s"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"x:y","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"x:y","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"x:y","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"x:y","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://a b/","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://a b/","CDP_API_KEY_SECRET":"s"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://127.1/","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://127.1","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://127.1/","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://127.1","cdp":null,"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":""},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":" "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":"3760000"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":"0"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":"01"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":"1"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"1","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":"9999999999999"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"9999999999999","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":"10000000000000"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":"1.5"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":" 42 "},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"s"},"adPriceAtomic":"42","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":"-5"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":"1e6"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"s","X402_AD_PRICE_ATOMIC":"٣"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_SECRET":""},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_SECRET":" "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_SECRET":"k"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_SECRET":" key "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":""},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":""},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":" "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":"k"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":" key "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":" "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":""},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":" "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":"k"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":" key "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":""},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":" "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"k"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"k"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":" key "},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"k","secret":"key"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":" key "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":""},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":" "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":"k"},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"key","secret":"k"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":" key "},"ok":{"network":"eip155:8453","networkLabel":"Base","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"https://api.cdp.coinbase.com/platform/v2/x402","cdp":{"keyId":"key","secret":"key"},"adPriceAtomic":"3760000","asset":"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913","extra":{"name":"USD Coin","version":"2"}}}
+{"f":"hours","ok":168}
+{"f":"hours","v":null,"ok":null}
+{"f":"hours","v":0,"ok":null}
+{"f":"hours","v":1,"ok":1}
+{"f":"hours","v":-1,"ok":null}
+{"f":"hours","v":0,"ok":null}
+{"f":"hours","v":24,"ok":24}
+{"f":"hours","v":24.5,"ok":null}
+{"f":"hours","v":2160,"ok":2160}
+{"f":"hours","v":2161,"ok":null}
+{"f":"hours","v":1e+21,"ok":null}
+{"f":"hours","v":0.1,"ok":null}
+{"f":"hours","v":true,"ok":null}
+{"f":"hours","v":false,"ok":null}
+{"f":"hours","v":[],"ok":null}
+{"f":"hours","v":[24],"ok":null}
+{"f":"hours","v":{},"ok":null}
+{"f":"hours","v":"","ok":null}
+{"f":"hours","v":" ","ok":null}
+{"f":"hours","v":"24","ok":24}
+{"f":"hours","v":" 24 ","ok":24}
+{"f":"hours","v":"﻿24 ","ok":24}
+{"f":"hours","v":"00001","ok":1}
+{"f":"hours","v":"000001","ok":null}
+{"f":"hours","v":"2160","ok":2160}
+{"f":"hours","v":"2161","ok":null}
+{"f":"hours","v":"0","ok":null}
+{"f":"hours","v":"-1","ok":null}
+{"f":"hours","v":"+1","ok":null}
+{"f":"hours","v":"1e3","ok":null}
+{"f":"hours","v":"24.0","ok":null}
+{"f":"hours","v":"٢٤","ok":null}
+{"f":"hours","v":"1_0","ok":null}
+{"f":"hours","v":"week","ok":null}
+{"f":"hours","v":"99999","ok":null}
+{"f":"hours","v":"0x18","ok":null}
+{"f":"hours","v":"24\n","ok":24}
+{"f":"hours","v":"2 4","ok":null}
+{"f":"usdc","a":"0","ok":"0"}
+{"f":"usdc","a":"","ok":"0"}
+{"f":"usdc","a":" ","ok":"0"}
+{"f":"usdc","a":"3760000","ok":"3.76"}
+{"f":"usdc","a":"3000000","ok":"3"}
+{"f":"usdc","a":"3500000","ok":"3.50"}
+{"f":"usdc","a":"22381","ok":"0.022381"}
+{"f":"usdc","a":"1","ok":"0.000001"}
+{"f":"usdc","a":"10","ok":"0.00001"}
+{"f":"usdc","a":"999999","ok":"0.999999"}
+{"f":"usdc","a":"1000000","ok":"1"}
+{"f":"usdc","a":"1000001","ok":"1.000001"}
+{"f":"usdc","a":"-1","ok":"0.0000-1"}
+{"f":"usdc","a":"-5","ok":"0.0000-5"}
+{"f":"usdc","a":"-1500000","ok":"-1.-5"}
+{"f":"usdc","a":"-1000000","ok":"-1"}
+{"f":"usdc","a":"-0","ok":"0"}
+{"f":"usdc","a":"+5","ok":"0.000005"}
+{"f":"usdc","a":" 42\n","ok":"0.000042"}
+{"f":"usdc","a":"3.5","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"abc","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"1e6","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"0x10","ok":"0.000016"}
+{"f":"usdc","a":"0XfF","ok":"0.000255"}
+{"f":"usdc","a":"0x","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"0b101","ok":"0.000005"}
+{"f":"usdc","a":"0o17","ok":"0.000015"}
+{"f":"usdc","a":"0b2","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"-0x1","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"--1","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"+","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"1_000","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"٣","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"00000003500000","ok":"3.50"}
+{"f":"usdc","a":"00000000000000000000000000000000000000000000000000","ok":"0"}
+{"f":"usdc","a":"999999999999999999999999999999999999999999999999999999999999999999999999999999","ok":"999999999999999999999999999999999999999999999999999999999999999999999999.999999"}
+{"f":"usdc","a":"100000000000000000000000000000000000000000000000000000000000000000000000000000","ok":"100000000000000000000000000000000000000000000000000000000000000000000000"}
+{"f":"usdc","a":"18446744073709551616","ok":"18446744073709.551616"}
+{"f":"usdc","a":"123456789012345678901234567890","ok":"123456789012345678901234.56789"}
+{"f":"usdc","a":"﻿7","ok":"0.000007"}
+{"f":"usdc","a":"1n","error":"Failed to parse String to BigInt"}
+{"f":"usdc","a":"Infinity","error":"Failed to parse String to BigInt"}
+{"f":"price","p":"3760000","h":1,"ok":"22381"}
+{"f":"price","p":"3760000","h":2,"ok":"44762"}
+{"f":"price","p":"3760000","h":24,"ok":"537143"}
+{"f":"price","p":"3760000","h":167,"ok":"3737620"}
+{"f":"price","p":"3760000","h":168,"ok":"3760000"}
+{"f":"price","p":"3760000","h":169,"ok":"3782381"}
+{"f":"price","p":"3760000","h":720,"ok":"16114286"}
+{"f":"price","p":"3760000","h":2160,"ok":"48342858"}
+{"f":"price","p":"1","h":1,"ok":"1"}
+{"f":"price","p":"1","h":2,"ok":"1"}
+{"f":"price","p":"1","h":24,"ok":"1"}
+{"f":"price","p":"1","h":167,"ok":"1"}
+{"f":"price","p":"1","h":168,"ok":"1"}
+{"f":"price","p":"1","h":169,"ok":"2"}
+{"f":"price","p":"1","h":720,"ok":"5"}
+{"f":"price","p":"1","h":2160,"ok":"13"}
+{"f":"price","p":"9999999999999","h":1,"ok":"59523809524"}
+{"f":"price","p":"9999999999999","h":2,"ok":"119047619048"}
+{"f":"price","p":"9999999999999","h":24,"ok":"1428571428572"}
+{"f":"price","p":"9999999999999","h":167,"ok":"9940476190476"}
+{"f":"price","p":"9999999999999","h":168,"ok":"9999999999999"}
+{"f":"price","p":"9999999999999","h":169,"ok":"10059523809523"}
+{"f":"price","p":"9999999999999","h":720,"ok":"42857142857139"}
+{"f":"price","p":"9999999999999","h":2160,"ok":"128571428571416"}
+{"f":"price","p":"168","h":1,"ok":"1"}
+{"f":"price","p":"168","h":2,"ok":"2"}
+{"f":"price","p":"168","h":24,"ok":"24"}
+{"f":"price","p":"168","h":167,"ok":"167"}
+{"f":"price","p":"168","h":168,"ok":"168"}
+{"f":"price","p":"168","h":169,"ok":"169"}
+{"f":"price","p":"168","h":720,"ok":"720"}
+{"f":"price","p":"168","h":2160,"ok":"2160"}
+{"f":"price","p":"167","h":1,"ok":"1"}
+{"f":"price","p":"167","h":2,"ok":"2"}
+{"f":"price","p":"167","h":24,"ok":"24"}
+{"f":"price","p":"167","h":167,"ok":"167"}
+{"f":"price","p":"167","h":168,"ok":"167"}
+{"f":"price","p":"167","h":169,"ok":"168"}
+{"f":"price","p":"167","h":720,"ok":"716"}
+{"f":"price","p":"167","h":2160,"ok":"2148"}
+{"f":"requirements","n":"eip155:8453","ok":"{\"scheme\":\"exact\",\"network\":\"eip155:8453\",\"amount\":\"3760000\",\"asset\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"payTo\":\"0x209693Bc6afc0C5328bA36FaF03C514EF312287C\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USD Coin\",\"version\":\"2\"}}"}
+{"f":"requirements","n":"eip155:8453","h":1,"ok":"{\"scheme\":\"exact\",\"network\":\"eip155:8453\",\"amount\":\"22381\",\"asset\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"payTo\":\"0x209693Bc6afc0C5328bA36FaF03C514EF312287C\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USD Coin\",\"version\":\"2\"}}"}
+{"f":"requirements","n":"eip155:8453","h":720,"ok":"{\"scheme\":\"exact\",\"network\":\"eip155:8453\",\"amount\":\"16114286\",\"asset\":\"0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913\",\"payTo\":\"0x209693Bc6afc0C5328bA36FaF03C514EF312287C\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USD Coin\",\"version\":\"2\"}}"}
+{"f":"requirements","n":"eip155:84532","ok":"{\"scheme\":\"exact\",\"network\":\"eip155:84532\",\"amount\":\"3760000\",\"asset\":\"0x036CbD53842c5426634e7929541eC2318f3dCF7e\",\"payTo\":\"0x209693Bc6afc0C5328bA36FaF03C514EF312287C\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USDC\",\"version\":\"2\"}}"}
+{"f":"requirements","n":"eip155:84532","h":1,"ok":"{\"scheme\":\"exact\",\"network\":\"eip155:84532\",\"amount\":\"22381\",\"asset\":\"0x036CbD53842c5426634e7929541eC2318f3dCF7e\",\"payTo\":\"0x209693Bc6afc0C5328bA36FaF03C514EF312287C\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USDC\",\"version\":\"2\"}}"}
+{"f":"requirements","n":"eip155:84532","h":720,"ok":"{\"scheme\":\"exact\",\"network\":\"eip155:84532\",\"amount\":\"16114286\",\"asset\":\"0x036CbD53842c5426634e7929541eC2318f3dCF7e\",\"payTo\":\"0x209693Bc6afc0C5328bA36FaF03C514EF312287C\",\"maxTimeoutSeconds\":300,\"extra\":{\"name\":\"USDC\",\"version\":\"2\"}}"}
+{"f":"price","p":"8086813765112","h":777,"ok":"37401513663643"}
+{"f":"hours","v":2530,"ok":null}
+{"f":"hours","v":1442,"ok":1442}
+{"f":"price","p":"1513496739790","h":1686,"ok":"15189020852893"}
+{"f":"usdc","a":"2023","ok":"0.002023"}
+{"f":"hours","v":"1673","ok":1673}
+{"f":"usdc","a":"-2008","ok":"0.0-2008"}
+{"f":"price","p":"4131337329745","h":1593,"ok":"39173930751690"}
+{"f":"hours","v":"2408","ok":null}
+{"f":"price","p":"5714368079789","h":331,"ok":"11258665681013"}
+{"f":"usdc","a":"-08080060097000003","ok":"-8080060097.0000-3"}
+{"f":"hours","v":834.9188177380711,"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com:443/a","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"0"},"ok":null}
+{"f":"hours","v":"1248","ok":1248}
+{"f":"hours","v":2455.5597079452127,"ok":null}
+{"f":"price","p":"9152121669612","h":1453,"ok":"79154957059204"}
+{"f":"price","p":"5150531162508","h":670,"ok":"20540808802860"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C0","X402_NETWORK":"eip155:84532","X402_FACILITATOR_URL":"http://api.cdp.coinbase.com/a","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"9999999999999"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"http://api.cdp.coinbase.com/a","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"1e6"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:8453","X402_FACILITATOR_URL":"http://api.cdp.coinbase.com/a","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"10000000000000"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"https://","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":""},"error":"Invalid URL"}
+{"f":"price","p":"7032086453400","h":704,"ok":"29467790852343"}
+{"f":"price","p":"4101809568238","h":463,"ok":"11304391845799"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"EIP155:8453","X402_FACILITATOR_URL":"https:","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"1"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C0","X402_NETWORK":"EIP155:8453","X402_FACILITATOR_URL":"https:api.cdp.coinbase.com/x","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":" 42 "},"ok":null}
+{"f":"usdc","a":"320300010332","ok":"320300.010332"}
+{"f":"config","env":{"X402_PAY_TO":"0X209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"////","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"1e6"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:84532","X402_FACILITATOR_URL":"not a url","CDP_API_KEY_ID":""},"error":"Invalid URL"}
+{"f":"hours","v":288,"ok":288}
+{"f":"price","p":"8438038688618","h":134,"ok":"6730340382589"}
+{"f":"usdc","a":"0060025407","ok":"60.025407"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"EIP155:8453","X402_FACILITATOR_URL":"https://x402.org/facilitator","CDP_API_KEY_ID":"k","X402_AD_PRICE_ATOMIC":"0"},"ok":null}
+{"f":"usdc","a":"33020445096320980300140","ok":"33020445096320980.30014"}
+{"f":"hours","v":"799","ok":799}
+{"f":"usdc","a":"34870513050003605000022180","ok":"34870513050003605000.02218"}
+{"f":"hours","v":1996,"ok":1996}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":" 42 "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0X209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com:444/a","CDP_API_KEY_ID":"k","X402_AD_PRICE_ATOMIC":"1.5"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:84532","X402_FACILITATOR_URL":"","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"-5"},"ok":null}
+{"f":"price","p":"3291624770500","h":1721,"ok":"33719560893039"}
+{"f":"hours","v":1989.6685034036636,"ok":null}
+{"f":"price","p":"374949623365","h":621,"ok":"1385974500653"}
+{"f":"hours","v":2242,"ok":null}
+{"f":"price","p":"9567617347929","h":484,"ok":"27563849978558"}
+{"f":"price","p":"1088953430299","h":2139,"ok":"13864710639343"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C\n1","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com?x=1/","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"9999999999999"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:8453","X402_FACILITATOR_URL":"https://a b/","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"01"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"ftp://api.cdp.coinbase.com/","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"","X402_AD_PRICE_ATOMIC":" "},"ok":null}
+{"f":"price","p":"7530687078833","h":280,"ok":"12551145131389"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"https://u:p@api.cdp.coinbase.com/","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":"01"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"","X402_NETWORK":"eip155:1","X402_FACILITATOR_URL":"https://a b/","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":"","X402_AD_PRICE_ATOMIC":"0"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:1","X402_FACILITATOR_URL":"//api.cdp.coinbase.com","CDP_API_KEY_ID":"","X402_AD_PRICE_ATOMIC":" "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:84532\n","X402_FACILITATOR_URL":"http://api.cdp.coinbase.com:443/a","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":"","X402_AD_PRICE_ATOMIC":"1"},"ok":{"network":"eip155:84532","networkLabel":"Base Sepolia","payTo":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","facilitatorUrl":"http://api.cdp.coinbase.com:443/a","cdp":null,"adPriceAtomic":"1","asset":"0x036CbD53842c5426634e7929541eC2318f3dCF7e","extra":{"name":"USDC","version":"2"}}}
+{"f":"hours","v":"2274","ok":null}
+{"f":"hours","v":1064,"ok":1064}
+{"f":"config","env":{"X402_PAY_TO":"0X209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://x402.org/facilitator","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":""},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x123","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"https://a b/","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"0"},"ok":null}
+{"f":"price","p":"4371954791714","h":1957,"ok":"50928068615383"}
+{"f":"hours","v":"1800","ok":1800}
+{"f":"hours","v":"824","ok":824}
+{"f":"price","p":"1059794584290","h":1786,"ok":"11266625759179"}
+{"f":"price","p":"2635708611924","h":307,"ok":"4816443713457"}
+{"f":"price","p":"7215723025147","h":1495,"ok":"64211344777350"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":" "},"ok":null}
+{"f":"hours","v":172,"ok":172}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:84532","X402_FACILITATOR_URL":"ftp://api.cdp.coinbase.com/","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":"1.5"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"1e6"},"ok":null}
+{"f":"usdc","a":"00040278536500050800000098060","ok":"40278536500050800000.09806"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"https:","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":" 42 "},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:84532","X402_FACILITATOR_URL":"https://a b/","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"1.5"},"error":"Invalid URL"}
+{"f":"hours","v":715.7798039261252,"ok":null}
+{"f":"price","p":"7283103049267","h":484,"ok":"20982273070508"}
+{"f":"price","p":"5256720772013","h":1782,"ok":"55758788188853"}
+{"f":"usdc","a":"2009001866000700405","ok":"2009001866000.700405"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com?x=1/","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":"","X402_AD_PRICE_ATOMIC":"9999999999999"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"EIP155:8453","X402_FACILITATOR_URL":"http://api.cdp.coinbase.com:443/a","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":"","X402_AD_PRICE_ATOMIC":" 42 "},"ok":null}
+{"f":"price","p":"6280792409088","h":1036,"ok":"38731553189376"}
+{"f":"usdc","a":"0207202","ok":"0.207202"}
+{"f":"price","p":"4649975914508","h":1945,"ok":"53834542581656"}
+{"f":"price","p":"8494150158949","h":1948,"ok":"98491693509719"}
+{"f":"usdc","a":"0701030056041","ok":"701030.056041"}
+{"f":"usdc","a":"-0334000000706080650","ok":"-334000000706.-8065"}
+{"f":"hours","v":1416,"ok":1416}
+{"f":"usdc","a":"6900830001","ok":"6900.830001"}
+{"f":"usdc","a":"-804260550005000022","ok":"-804260550005.000-22"}
+{"f":"hours","v":"1464","ok":1464}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://u:p@api.cdp.coinbase.com/","CDP_API_KEY_SECRET":"","X402_AD_PRICE_ATOMIC":"3760000"},"ok":null}
+{"f":"usdc","a":"1","ok":"0.000001"}
+{"f":"price","p":"8251425088383","h":845,"ok":"41502703569546"}
+{"f":"price","p":"5767724432517","h":242,"ok":"8308269718269"}
+{"f":"price","p":"3807665971108","h":1207,"ok":"27356266828140"}
+{"f":"usdc","a":"9560400240","ok":"9560.40024"}
+{"f":"price","p":"6465690641198","h":88,"ok":"3386790335866"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693bc6afc0c5328ba36faf03c514ef312287c","X402_NETWORK":"eip155:84532","X402_FACILITATOR_URL":"ftp://api.cdp.coinbase.com/","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"٣"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"https:","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"3760000"},"ok":null}
+{"f":"hours","v":"284","ok":284}
+{"f":"config","env":{"X402_PAY_TO":"0X209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"","X402_FACILITATOR_URL":"not a url","CDP_API_KEY_SECRET":"","X402_AD_PRICE_ATOMIC":"1.5"},"ok":null}
+{"f":"hours","v":"1397","ok":1397}
+{"f":"usdc","a":"-00450302030756","ok":"-450302.-30756"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"https://ａpi.cdp.coinbase.com/","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":"٣"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"  ","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"1e6"},"error":"Invalid URL"}
+{"f":"price","p":"9129285840317","h":178,"ok":"9672695711765"}
+{"f":"usdc","a":"07013760217000000","ok":"7013760217"}
+{"f":"usdc","a":"0913066678000","ok":"913066.678"}
+{"f":"hours","v":"298","ok":298}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:8453","X402_FACILITATOR_URL":"x:y","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":"٣"},"ok":null}
+{"f":"price","p":"4585250574164","h":557,"ok":"15202289106009"}
+{"f":"usdc","a":"0000","ok":"0"}
+{"f":"hours","v":2596,"ok":null}
+{"f":"price","p":"3495874244254","h":848,"ok":"17645841423378"}
+{"f":"price","p":"4297281943727","h":1982,"ok":"50697695312304"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:84532","X402_FACILITATOR_URL":"https://a b/","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"9999999999999"},"error":"Invalid URL"}
+{"f":"hours","v":"852","ok":852}
+{"f":"usdc","a":"260059","ok":"0.260059"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:8453","X402_FACILITATOR_URL":"https:","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":"1.5"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"https://ａpi.cdp.coinbase.com/","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":" 42 "},"ok":null}
+{"f":"usdc","a":"54250702711547","ok":"54250702.711547"}
+{"f":"usdc","a":"0407","ok":"0.000407"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:1","X402_FACILITATOR_URL":"/","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"-5"},"ok":null}
+{"f":"hours","v":677.8475542087108,"ok":null}
+{"f":"usdc","a":"2407030309000","ok":"2407030.309"}
+{"f":"price","p":"850594057702","h":226,"ok":"1144251530004"}
+{"f":"usdc","a":"81059755603","ok":"81059.755603"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:84532\n","X402_FACILITATOR_URL":"//api.cdp.coinbase.com","CDP_API_KEY_ID":" ","X402_AD_PRICE_ATOMIC":" "},"error":"Invalid URL"}
+{"f":"usdc","a":"2000030600010900766","ok":"2000030600010.900766"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:84532\n","X402_FACILITATOR_URL":"  ","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":""},"error":"Invalid URL"}
+{"f":"price","p":"1035955729895","h":1184,"ok":"7301021334499"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:1","X402_FACILITATOR_URL":"https:","CDP_API_KEY_ID":" key ","X402_AD_PRICE_ATOMIC":"0"},"ok":null}
+{"f":"usdc","a":"72785059097023036070","ok":"72785059097023.03607"}
+{"f":"usdc","a":"-502","ok":"0.00-502"}
+{"f":"usdc","a":"23500480007100805060006000346","ok":"23500480007100805060006.000346"}
+{"f":"hours","v":1670,"ok":1670}
+{"f":"hours","v":1980,"ok":1980}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:8453","X402_FACILITATOR_URL":"not a url","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":" "},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"not a url","CDP_API_KEY_ID":" ","X402_AD_PRICE_ATOMIC":"3760000"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"https://u:p@api.cdp.coinbase.com/","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":"","X402_AD_PRICE_ATOMIC":"1e6"},"ok":null}
+{"f":"hours","v":1036.78755951114,"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"EIP155:8453","X402_FACILITATOR_URL":" https://x402.org/f/ ","CDP_API_KEY_ID":"","X402_AD_PRICE_ATOMIC":"-5"},"ok":null}
+{"f":"usdc","a":"2078880130004010","ok":"2078880130.00401"}
+{"f":"usdc","a":"9","ok":"0.000009"}
+{"f":"usdc","a":"95193910500922","ok":"95193910.500922"}
+{"f":"hours","v":310.16131304204464,"ok":null}
+{"f":"usdc","a":"0100550021023","ok":"100550.021023"}
+{"f":"usdc","a":"-4057090070201","ok":"-4057090.-70201"}
+{"f":"price","p":"5465606723446","h":1901,"ok":"61845942745660"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com:443/a","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":" "},"ok":null}
+{"f":"usdc","a":"04108080021008802007590090710","ok":"4108080021008802007590.09071"}
+{"f":"price","p":"3132307915949","h":1550,"ok":"28899269462625"}
+{"f":"usdc","a":"-71","ok":"0.000-71"}
+{"f":"hours","v":2042,"ok":2042}
+{"f":"price","p":"7128890505992","h":1718,"ok":"72901392198181"}
+{"f":"hours","v":"1382","ok":1382}
+{"f":"config","env":{"X402_PAY_TO":"0xgggggggggggggggggggggggggggggggggggggggg","X402_NETWORK":"","X402_FACILITATOR_URL":"not a url","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"٣"},"ok":null}
+{"f":"price","p":"7558275791816","h":1496,"ok":"67304646336648"}
+{"f":"hours","v":"1994","ok":1994}
+{"f":"usdc","a":"0970073152003037","ok":"970073152.003037"}
+{"f":"usdc","a":"00050440434741170300980","ok":"50440434741170.30098"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com.evil.test/","X402_AD_PRICE_ATOMIC":"٣"},"ok":null}
+{"f":"hours","v":"1621","ok":1621}
+{"f":"price","p":"6880896654911","h":419,"ok":"17161283919094"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"/","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":"01"},"error":"Invalid URL"}
+{"f":"usdc","a":"0001670000054007","ok":"1670000.054007"}
+{"f":"usdc","a":"-7","ok":"0.0000-7"}
+{"f":"usdc","a":"190217810001070009","ok":"190217810001.070009"}
+{"f":"usdc","a":"7586300023900300072434683050","ok":"7586300023900300072434.68305"}
+{"f":"price","p":"9439576957374","h":663,"ok":"37252616206780"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C\n1","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"http://api.cdp.coinbase.com:443/a","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"9999999999999"},"ok":null}
+{"f":"hours","v":2801.4257582835853,"ok":null}
+{"f":"usdc","a":"0160120009600520067900100006","ok":"160120009600520067900.100006"}
+{"f":"usdc","a":"4001","ok":"0.004001"}
+{"f":"usdc","a":"01605609170000410","ok":"1605609170.00041"}
+{"f":"hours","v":162.36495436169207,"ok":null}
+{"f":"usdc","a":"-000198101900019710020190030","ok":"-198101900019710020.-19003"}
+{"f":"usdc","a":"02005160003","ok":"2005.160003"}
+{"f":"hours","v":2399.1703293286264,"ok":null}
+{"f":"usdc","a":"-017473155000805009002000","ok":"-17473155000805009.0-2"}
+{"f":"price","p":"3272324153222","h":92,"ok":"1791987036289"}
+{"f":"usdc","a":"91","ok":"0.000091"}
+{"f":"hours","v":446,"ok":446}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"  ","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"1e6"},"ok":null}
+{"f":"price","p":"1479681516067","h":766,"ok":"6746643103020"}
+{"f":"usdc","a":"07090401521217009411","ok":"7090401521217.009411"}
+{"f":"config","env":{"X402_PAY_TO":"0xgggggggggggggggggggggggggggggggggggggggg","X402_NETWORK":"eip155:84532","X402_FACILITATOR_URL":"","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":""},"ok":null}
+{"f":"price","p":"4843533674721","h":1016,"ok":"29291846509027"}
+{"f":"hours","v":1632,"ok":1632}
+{"f":"price","p":"7048176021781","h":1867,"ok":"78327051384912"}
+{"f":"usdc","a":"00356008060093000870236","ok":"356008060093000.870236"}
+{"f":"price","p":"453218698968","h":462,"ok":"1246351422162"}
+{"f":"price","p":"833122308832","h":1431,"ok":"7096416809159"}
+{"f":"hours","v":"2182","ok":null}
+{"f":"hours","v":1850.3738245926797,"ok":null}
+{"f":"price","p":"5891826828010","h":258,"ok":"9048162628730"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"","X402_FACILITATOR_URL":"https://x402.org/facilitator///","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"1.5"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:84532\n","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":"1.5"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C\n1","X402_NETWORK":"eip155:8453","X402_FACILITATOR_URL":"https://x402.org/facilitator///","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":" key "},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://API.cdp.coinbase.com/platform/v2/x402","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":" "},"ok":null}
+{"f":"hours","v":"2388","ok":null}
+{"f":"hours","v":1471.1036598309875,"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"https://a b/","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":"-5"},"ok":null}
+{"f":"price","p":"6026600489858","h":158,"ok":"5667874270224"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" ","X402_FACILITATOR_URL":"https://a b/","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"1"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:84532\n","X402_FACILITATOR_URL":"https:","CDP_API_KEY_ID":"k","CDP_API_KEY_SECRET":" key ","X402_AD_PRICE_ATOMIC":"1"},"error":"Invalid URL"}
+{"f":"hours","v":"2551","ok":null}
+{"f":"price","p":"2040209984407","h":1686,"ok":"20474964486371"}
+{"f":"hours","v":"1624","ok":1624}
+{"f":"hours","v":"1622","ok":1622}
+{"f":"hours","v":2239,"ok":null}
+{"f":"price","p":"2005131740589","h":825,"ok":"9846629083250"}
+{"f":"hours","v":1552.5903250090778,"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:84532\n","X402_FACILITATOR_URL":"//api.cdp.coinbase.com","CDP_API_KEY_SECRET":"","X402_AD_PRICE_ATOMIC":"10000000000000"},"error":"Invalid URL"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"https://x402.org/facilitator","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":" "},"ok":null}
+{"f":"hours","v":1683,"ok":1683}
+{"f":"hours","v":"1097","ok":1097}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"EIP155:8453","X402_FACILITATOR_URL":"  ","CDP_API_KEY_ID":" key ","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"01"},"ok":null}
+{"f":"usdc","a":"70081540","ok":"70.08154"}
+{"f":"usdc","a":"800004","ok":"0.800004"}
+{"f":"price","p":"4935692946892","h":674,"ok":"19801530036936"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://api.cdp.coinbase.com:443/a","CDP_API_KEY_ID":"k","X402_AD_PRICE_ATOMIC":"٣"},"ok":null}
+{"f":"usdc","a":"97500172403","ok":"97500.172403"}
+{"f":"price","p":"9162076506763","h":323,"ok":"17615182807646"}
+{"f":"price","p":"8630463515874","h":299,"ok":"15360170185991"}
+{"f":"hours","v":971.7079801484942,"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_FACILITATOR_URL":"https://127.1/","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":"","X402_AD_PRICE_ATOMIC":"10000000000000"},"ok":null}
+{"f":"hours","v":"938","ok":938}
+{"f":"usdc","a":"6411000","ok":"6.411"}
+{"f":"usdc","a":"00407100780708907000","ok":"407100780708.907"}
+{"f":"price","p":"6755758537911","h":1134,"ok":"45601370130900"}
+{"f":"usdc","a":"820450508","ok":"820.450508"}
+{"f":"price","p":"1503288573586","h":1034,"ok":"9252383244571"}
+{"f":"price","p":"5962724690325","h":33,"ok":"1171249492743"}
+{"f":"usdc","a":"-0","ok":"0"}
+{"f":"config","env":{"X402_NETWORK":"eip155:8453","X402_FACILITATOR_URL":"  ","CDP_API_KEY_ID":" ","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":"10000000000000"},"ok":null}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":"/","CDP_API_KEY_ID":"","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":"٣"},"error":"Invalid URL"}
+{"f":"hours","v":"1336","ok":1336}
+{"f":"hours","v":"431","ok":431}
+{"f":"hours","v":"73","ok":73}
+{"f":"price","p":"166707646568","h":686,"ok":"680722890153"}
+{"f":"hours","v":1849,"ok":1849}
+{"f":"price","p":"4442407372408","h":389,"ok":"10286288499207"}
+{"f":"usdc","a":"00066706039085728103900699","ok":"66706039085728103.900699"}
+{"f":"hours","v":"51","ok":51}
+{"f":"usdc","a":"902862400006570003061","ok":"902862400006570.003061"}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C0","X402_NETWORK":" eip155:8453﻿","X402_FACILITATOR_URL":" https://x402.org/f/ ","CDP_API_KEY_SECRET":" ","X402_AD_PRICE_ATOMIC":""},"ok":null}
+{"f":"price","p":"7753572301008","h":1323,"ok":"61059381870438"}
+{"f":"usdc","a":"6098008290070250000","ok":"6098008290070.25"}
+{"f":"price","p":"5985359703191","h":1197,"ok":"42645687885236"}
+{"f":"usdc","a":"50005949","ok":"50.005949"}
+{"f":"usdc","a":"-200","ok":"0.00-2"}
+{"f":"usdc","a":"266302002000001070","ok":"266302002000.00107"}
+{"f":"usdc","a":"-0006000056040090350","ok":"-6000056040.-9035"}
+{"f":"usdc","a":"-41000002000107001390064030","ok":"-41000002000107001390.-6403"}
+{"f":"price","p":"3960349303670","h":1068,"ok":"25176506287617"}
+{"f":"hours","v":1684,"ok":1684}
+{"f":"config","env":{"X402_PAY_TO":"0x209693Bc6afc0C5328bA36FaF03C514EF312287C","X402_NETWORK":"eip155:8453","X402_FACILITATOR_URL":"https:","CDP_API_KEY_SECRET":"k","X402_AD_PRICE_ATOMIC":"1e6"},"error":"Invalid URL"}
+{"f":"price","p":"3143218925689","h":1367,"ok":"25576073044148"}

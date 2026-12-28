@@ -1,0 +1,964 @@
+["strip",["**Like new** condition"],"Like new condition"]
+["snippet",["**Like new** condition"],"Like new condition"]
+["strip",["A *great* find"],"A great find"]
+["snippet",["A *great* find"],"A great find"]
+["strip",["***Rare*** colourway"],"Rare colourway"]
+["snippet",["***Rare*** colourway"],"Rare colourway"]
+["strip",["* Bluetooth 5.0\n* 40h battery"],"- Bluetooth 5.0\n- 40h battery"]
+["snippet",["* Bluetooth 5.0\n* 40h battery"],"Bluetooth 5.0. 40h battery"]
+["strip",["### Features"],"Features"]
+["snippet",["### Features"],"Features"]
+["strip",["See [our shop](https://eno.vn/x)"],"See our shop"]
+["snippet",["See [our shop](https://eno.vn/x)"],"See our shop"]
+["strip",["Size 10*20*30cm"],"Size 10*20*30cm"]
+["snippet",["Size 10*20*30cm"],"Size 10*20*30cm"]
+["strip",["Rated 5* by buyers"],"Rated 5* by buyers"]
+["snippet",["Rated 5* by buyers"],"Rated 5* by buyers"]
+["strip",["*a* *b*"],"a b"]
+["snippet",["*a* *b*"],"a b"]
+["strip",["*a*b"],"*a*b"]
+["snippet",["*a*b"],"*a*b"]
+["strip",["**a*b**"],"**a*b**"]
+["snippet",["**a*b**"],"**a*b**"]
+["strip",["[x](y(z))"],"x)"]
+["snippet",["[x](y(z))"],"x)"]
+["strip",["```js\ncode\n```"],"code"]
+["snippet",["```js\ncode\n```"],"code"]
+["strip",["#hash\n####### seven"],"#hash\n####### seven"]
+["snippet",["#hash\n####### seven"],"#hash. ####### seven"]
+["strip",["* *a*"],"- a"]
+["snippet",["* *a*"],"a"]
+["strip",["(*a*)"],"(*a*)"]
+["snippet",["(*a*)"],"(*a*)"]
+["strip",["`a\nb`"],"`a\nb`"]
+["snippet",["`a\nb`"],"`a. b`"]
+["strip",["* \n x"],"-\n x"]
+["snippet",["* \n x"],"-. x"]
+["strip",["a * b"],"a - b"]
+["snippet",["a * b"],"a - b"]
+["strip",["a # b"],"a b"]
+["snippet",["a # b"],"a b"]
+["strip",["a* b"],"a* b"]
+["snippet",["a* b"],"a* b"]
+["strip",["Màn hình ViewSonic 27 inch.\n\n**Thông số chính**\n- Tần số quét: 180Hz\n- Tấm nền: IPS"],"Màn hình ViewSonic 27 inch.\n\nThông số chính\n- Tần số quét: 180Hz\n- Tấm nền: IPS"]
+["snippet",["Màn hình ViewSonic 27 inch.\n\n**Thông số chính**\n- Tần số quét: 180Hz\n- Tấm nền: IPS"],"Màn hình ViewSonic 27 inch. Thông số chính: Tần số quét: 180Hz. Tấm nền: IPS"]
+["strip",["Màu: đen,\nSize M (EU 40)\nMã A_B_C 5*"],"Màu: đen,\nSize M (EU 40)\nMã A_B_C 5*"]
+["snippet",["Màu: đen,\nSize M (EU 40)\nMã A_B_C 5*"],"Màu: đen, Size M (EU 40) Mã A_B_C 5*"]
+["strip",["**Key specs:**\n- Size: 27 inch"],"Key specs:\n- Size: 27 inch"]
+["snippet",["**Key specs:**\n- Size: 27 inch"],"Key specs: Size: 27 inch"]
+["strip",["a…\nb"],"a…\nb"]
+["snippet",["a…\nb"],"a…. b"]
+["strip",["-  \n**A:**\n- b."],"-\nA:\n- b."]
+["snippet",["-  \n**A:**\n- b."],"-. A: b."]
+["strip",["**:**"],":"]
+["snippet",["**:**"],"::"]
+["strip",["**::**"],"::"]
+["snippet",["**::**"],"::"]
+["strip",["**a::** : "],"a:: :"]
+["snippet",["**a::** : "],"a:: :"]
+["strip",["**a:**:"],"a::"]
+["snippet",["**a:**:"],"a:"]
+["strip",["**a**::"],"a::"]
+["snippet",["**a**::"],"a::"]
+["strip",[" **a b **  "],"a b"]
+["snippet",[" **a b **  "],"a b :"]
+["strip",["** **"],""]
+["snippet",["** **"],":"]
+["strip",[" **a**"],"a"]
+["snippet",[" **a**"],"a:"]
+["strip",["**a**\n**b**"],"a\nb"]
+["snippet",["**a**\n**b**"],"a: b:"]
+["strip",["``a`"],"`a"]
+["snippet",["``a`"],"`a"]
+["strip",["````"],"`"]
+["snippet",["````"],"`"]
+["strip",["```ſ\n"],"ſ"]
+["snippet",["```ſ\n"],"ſ"]
+["strip",["```K"],"K"]
+["snippet",["```K"],"K"]
+["strip",["```Ab1"],"1"]
+["snippet",["```Ab1"],"1"]
+["strip",["__a__b__"],"ab__"]
+["snippet",["__a__b__"],"ab__"]
+["strip",["___a___"],"_a_"]
+["snippet",["___a___"],"_a_"]
+["strip",["_____"],"_____"]
+["snippet",["_____"],"_____"]
+["strip",["****x***"],"*x"]
+["snippet",["****x***"],"*x"]
+["strip",["***x****"],"x*"]
+["snippet",["***x****"],"x*"]
+["strip",["*****"],"*****"]
+["snippet",["*****"],"*****"]
+["strip",["******"],"******"]
+["snippet",["******"],"******"]
+["strip",["[[a](b)"],"[a"]
+["snippet",["[[a](b)"],"[a"]
+["strip",["[a]](b)"],"[a]](b)"]
+["snippet",["[a]](b)"],"[a]](b)"]
+["strip",["[a](b\n)"],"[a](b\n)"]
+["snippet",["[a](b\n)"],"[a](b. )"]
+["strip",["[](b)"],"[](b)"]
+["snippet",["[](b)"],"[](b)"]
+["strip",["[a]()"],"a"]
+["snippet",["[a]()"],"a"]
+["strip",["[a](b)(c)"],"a(c)"]
+["snippet",["[a](b)(c)"],"a(c)"]
+["strip",["[a] (b)"],"[a] (b)"]
+["snippet",["[a] (b)"],"[a] (b)"]
+["strip",["[[["],"[[["]
+["snippet",["[[["],"[[["]
+["strip",["[a]("],"[a]("]
+["snippet",["[a]("],"[a]("]
+["strip",["﻿* a"],"* a"]
+["snippet",["﻿* a"],"* a"]
+["strip",["•a"],"•a"]
+["snippet",["•a"],"•a"]
+["strip",["• a"],"- a"]
+["snippet",["• a"],"a"]
+["strip",["‣ b\n▪\tc\n– d\n— e"],"- b\n- c\n- d\n— e"]
+["snippet",["‣ b\n▪\tc\n– d\n— e"],"b. c. d. — e"]
+["strip",["\r\ra\r\n\r\nb"],"a\n\nb"]
+["snippet",["\r\ra\r\n\r\nb"],"a. b"]
+["strip",["a \t\n\n\n\nb"],"a\n\nb"]
+["snippet",["a \t\n\n\n\nb"],"a. b"]
+["strip",["   \n"],""]
+["snippet",["   \n"],""]
+["strip",["a  "],"a"]
+["snippet",["a  "],"a"]
+["strip",["*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",["*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",["*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*"],"*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*"]
+["snippet",["*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*"],"*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*"]
+["strip",["*😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀*"],"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"]
+["snippet",["*😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀*"],"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"]
+["strip",["*😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x*"],"*😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x*"]
+["snippet",["*😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x*"],"*😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x*"]
+["strip",["*😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀*"],"*😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀*"]
+["snippet",["*😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀*"],"*😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀*"]
+["strip",["*a*"],"*a*"]
+["snippet",["*a*"],"*a*"]
+["strip",["*a*﻿"],"a"]
+["snippet",["*a*﻿"],"a"]
+["strip",["*a* *b* *c*"],"a b c"]
+["snippet",["*a* *b* *c*"],"a b c"]
+["strip",["*a**b*"],"*a**b*"]
+["snippet",["*a**b*"],"*a**b*"]
+["strip",["\n*a*\n*b*"],"a\nb"]
+["snippet",["\n*a*\n*b*"],"a. b"]
+["strip",["*a\n*"],"*a\n*"]
+["snippet",["*a\n*"],"*a. *"]
+["strip",["a\n\n\n*x*"],"a\n\nx"]
+["snippet",["a\n\n\n*x*"],"a. x"]
+["strip",["- - a"],"- - a"]
+["snippet",["- - a"],"- a"]
+["strip",["-"],"-"]
+["snippet",["-"],"-"]
+["strip",["--- a"],"--- a"]
+["snippet",["--- a"],"--- a"]
+["strip",["a. \nb"],"a. \nb"]
+["snippet",["a. \nb"],"a. b"]
+["strip",["**a**\n:"],"a\n:"]
+["snippet",["**a**\n:"],"a: :"]
+["strip",["** a**"],"a"]
+["snippet",["** a**"],"a:"]
+["strip",["**a **"],"a"]
+["snippet",["**a **"],"a :"]
+["strip",["- **B:** c"],"- B: c"]
+["snippet",["- **B:** c"],"B: c"]
+["strip",["1. a\n2. b"],"1. a\n2. b"]
+["snippet",["1. a\n2. b"],"1. a. 2. b"]
+["strip",[" \n \n"],""]
+["snippet",[" \n \n"],""]
+["strip",["a "],"a"]
+["snippet",["a "],"a"]
+["strip",["a   b"],"a  b"]
+["snippet",["a   b"],"a b"]
+["snippet",[".đen– ***\rJs\t,ſ᠎**　*  \u0000"],".đen– ***. Js ,ſ᠎** * \u0000"]
+["strip",["\n\n– đen**b* "],"- đen**b*"]
+["snippet",["![\r ,##[᠎\n\n_ (• :"],"![. ,##[᠎. _ (• :"]
+["strip",["____* `"],"____* `"]
+["snippet",["Js 😀##"],"Js 😀##"]
+["snippet",["b  -`[đen– axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,*!​]"],"b -`[đen– axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,*!​]"]
+["snippet",["é\r\n– ﻿.- b**éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n**\n\n* "],"é. .- b**éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx. **. *"]
+["snippet",["a!᠎"],"a!᠎"]
+["strip",["\r\n᠎ ##**﻿\n\n\t)"],"᠎ ##**﻿\n\n\t)"]
+["strip",["\n##** * ﻿`– "],"##** - ﻿`–"]
+["snippet",["Js– • `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"Js– • `xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",["```-  \r][[ \tſé["],"- \n][[ \tſé["]
+["strip",["• ﻿ \r\n; Js***_\n:"],"- ﻿ \n; Js***_\n:"]
+["strip",["a- __"],"a- __"]
+["strip",["é \tđen\n\n:Jsſ**##"],"é \tđen\n\n:Jsſ**##"]
+["strip",["****! ;?#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*• ]!-"],"****! ;?#xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*• ]!-"]
+["strip",["?##[\n\t ?"],"?##[\n ?"]
+["snippet",[" ,#(`[\t\u0000éſ • - "],",#(`[ \u0000éſ • -"]
+["strip",[")đen\t;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],")đen\t;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",["﻿***[é]- "],"***[é]-"]
+["snippet",["-*\n __Js﻿**__]"],"-*. Js **]"]
+["strip",[")a﻿:\n55– *•  *"],")a﻿:\n55– •"]
+["snippet",["\t##?-\r\n-**5😀](\r  　"],"##?-. -**5😀]("]
+["strip",["](đen***a]"],"](đen***a]"]
+["strip",[";**\r"],";**"]
+["strip",[" \n\n\n***"],"***"]
+["snippet",[" đen– 　](Js__aa \n\nſ"],"đen– ](Js__aa. ſ"]
+["snippet",["\n\n](__"],"](__"]
+["strip",["᠎đen\t"],"᠎đen"]
+["strip",["\r**]\r:?​*\n\n"],"**]\n:?​*"]
+["snippet",["😀]﻿)]​```"],"😀] )]​"]
+["snippet",["\u0000éb]đen\r \r- • b😀"],"\u0000éb]đen. . • b😀"]
+["snippet",["\u0000[ \n(᠎,\r)##a–  – "],"\u0000[. (᠎, )##a– –"]
+["snippet",["-aſJs](\n`"],"-aſJs](. `"]
+["snippet",["é– **()](﻿"],"é– **()]("]
+["strip",["[ſ　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;\t*"],"[ſ　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;\t*"]
+["strip",["*#Js!᠎)xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx– ſ😀*"],"#Js!᠎)xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx– ſ😀"]
+["snippet",["*** * ᠎\t a  ᠎(](Js```"],"*** * ᠎ a ᠎(](Js"]
+["strip",["\nab_　 ſ5﻿`"],"ab_　 ſ5﻿`"]
+["snippet",["- )\u0000*,* a xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx**\r"],")\u0000*,* a xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx**"]
+["strip",["aJs\rſſ##:?"],"aJs\nſſ##:?"]
+["snippet",["\t  **"],"**"]
+["snippet",["– ]:😀﻿*"],"]:😀 *"]
+["strip",["(😀-](-a?😀– :-\n\n!"],"(😀-](-a?😀– :-\n\n!"]
+["snippet",["• ***5😀"],"***5😀"]
+["snippet",["• ####\u0000é– éa😀__a"],"####\u0000é– éa😀__a"]
+["strip",["• ** é\n-]! "],"- ** é\n-]!"]
+["strip",["?](  __"],"?](  __"]
+["strip",["#;55　• éb\n\n"],"#;55　• éb"]
+["strip",["  ﻿!bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?"],"!bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx?"]
+["snippet",["ſ  5](  "],"ſ 5]("]
+["snippet",[" ᠎  5"],"᠎ 5"]
+["snippet",["Js __!`• ᠎]"],"Js __!`• ᠎]"]
+["strip",["a ](,(\r᠎đen**​#"],"a ](,(\n᠎đen**​#"]
+["strip",["᠎\t##xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ﻿\né***(;__](_😀"],"᠎\t##xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ﻿\né***(;__](_😀"]
+["strip",["](;#é```"],"](;#é"]
+["strip",["᠎᠎)?(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿  `?``` ,"],"᠎᠎)?(xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿  `? ,"]
+["snippet",["Jsxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"Jsxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",["　*** xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb\u0000]"],"*** xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb\u0000]"]
+["strip",["*****:* _﻿"],"*****:* _"]
+["strip",["b#-;,"],"b#-;,"]
+["strip",["a* \t```##]( ](\u0000\r\t***\u0000   "],"a* \t##]( ](\u0000\n\t***\u0000"]
+["strip",["\n\nb\r\n• ﻿\n\n  "],"b\n-"]
+["strip",["\n*﻿- !- `** ,*\t#!\n"],"*﻿- !- `** ,*\t#!"]
+["strip",["]\r﻿_"],"]\n﻿_"]
+["strip",["😀_\n\n**?​   ```* *:"],"😀_\n\n**?​   * *:"]
+["strip",[" *ſJs(\n\n\n __ b"],"*ſJs(\n\n __ b"]
+["snippet",[" ?᠎* (;)\t• "],"?᠎* (;) •"]
+["snippet",["-_."],"-_."]
+["snippet",["\t5**– ```.😀*b* )ſ*é"],"5**– .😀*b* )ſ*é"]
+["snippet",["`?_```[#```](\n)﻿_• \r\n "],"`?_[#](. ) _•"]
+["snippet",["• - ](– ]("],"- ](– ]("]
+["strip",["***__(; [.,[***  ; "],"__(; [.,[  ;"]
+["strip",["!\u0000​:``````*é````-```\t"],"!\u0000​:*é`-"]
+["snippet",["##–  ​　-\r,*?**﻿  #**"],"##– ​ -. ,*? #"]
+["strip",["____\n*"],"____\n*"]
+["snippet",[";*;\n\u0000**** *xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t– \n\n"],";*; \u0000**** *xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx –"]
+["strip",["*__😀* ](.﻿:"],"__😀 ](.﻿:"]
+["snippet",["[5- 😀5* ?• ***﻿5]"],"[5- 😀5* ?• *** 5]"]
+["strip",[".• ].　"],".• ]."]
+["strip",["(5đen**​*#\n\n#[5"],"(5đen**​*#\n\n#[5"]
+["snippet",[")đenſ * ᠎5😀Js,)b*ſ"],")đenſ * ᠎5😀Js,)b*ſ"]
+["snippet",["Js "],"Js"]
+["snippet",[")　##᠎* "],") ##᠎*"]
+["strip",[";﻿᠎﻿ ﻿a"],";﻿᠎﻿ ﻿a"]
+["snippet",["(.**​(\r?"],"(.**​(. ?"]
+["strip",["é.*** é[ ```\r](``` "],"é.*** é[ ]("]
+["strip",["__##​.\r\n᠎b`."],"__##​.\n᠎b`."]
+["strip",["*   ]( •  \u0000᠎](- ##* "],"- ]( • \u0000᠎](- ##*"]
+["strip",["Js##\n \n"],"Js##"]
+["strip",["bJs[\n\n\n"],"bJs["]
+["strip",["[😀`](   #*?\n. 😀"],"[😀`](   #*?\n. 😀"]
+["strip",["\u0000é* ** • \r]__"],"\u0000é* ** •\n]__"]
+["snippet",["* :`](   [• "],":`]( [•"]
+["strip",["* ? a– .\n\n\nbJsé ***?."],"- ? a– .\n\nbJsé ***?."]
+["snippet",["***`_đen​5- Js​　__"],"***`_đen​5- Js​ __"]
+["snippet",["]__#\n;**b_,•  ;5***"],"]__#. ;b_,• ;5*"]
+["snippet",["😀!\n\n "],"😀!"]
+["snippet",["##:()"],"##:()"]
+["snippet",["\r5\n\n"],"5"]
+["snippet",["\n# #:　\n](​`__*:"],"# #: ](​`__*:"]
+["strip",["\n5* ​__"],"5* ​__"]
+["strip",["##?a 　\n"],"##?a"]
+["snippet",["**\r\n****﻿*aa!*"],"**. **** aa!"]
+["snippet",["**– é](• - \r\n`"],"**– é](• -. `"]
+["snippet",["bſ"],"bſ"]
+["strip",["• *\u0000  (- ?**["],"- *\u0000  (- ?**["]
+["strip",["ſ﻿ ** ᠎"],"ſ﻿ ** ᠎"]
+["snippet",["– _"],"_"]
+["strip",["##– \t__\u0000b \r\n*****"],"##– \t__\u0000b \n*****"]
+["snippet",["-\n?᠎ đen"],"-. ?᠎ đen"]
+["strip",["Js;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿b "],"Js;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿b"]
+["snippet",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)-đen```　\nJs  -]( \n\n\n\n"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)-đen. Js -]("]
+["strip",["\n\n Js##😀\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*`"],"Js##😀\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*`"]
+["strip",["_ſb*ſ\n\n"],"_ſb*ſ"]
+["strip",["• *; -   \n  Jsé"],"- *; -  \n  Jsé"]
+["strip",["\tJs###\n!:?ſ[*- (   "],"Js###\n!:?ſ[*- ("]
+["snippet",["\t`đen5[• -\r\t᠎᠎᠎- a\r"],"`đen5[• -. ᠎᠎᠎- a"]
+["strip",["\u0000***　– ] *"],"\u0000***　– ] *"]
+["snippet",[" `  ſ é**a\t##"],"` ſ é**a ##"]
+["strip",["-• Js\n\u0000é``` *"],"-• Js\n\u0000é *"]
+["snippet",["bđen#:##– 😀"],"bđen#:##– 😀"]
+["snippet",[":b\r\n **"],":b. **"]
+["snippet",["ſ\t ***__Js\r5:!* ſ\n*"],"ſ ***__Js. 5:!* ſ. *"]
+["snippet",["\r\nđenJs]– \t)#],;• "],"đenJs]– )#],;•"]
+["strip",["***,:é?[é﻿``` #"],"***,:é?[é﻿ #"]
+["snippet",["đen* b*Js Js é﻿᠎"],"đen* b*Js Js é ᠎"]
+["strip",["## ;᠎\r*?đen　  \n5)?"],";᠎\n*?đen　\n5)?"]
+["snippet",["_😀.*﻿Js.)😀- "],"_😀.* Js.)😀-"]
+["strip",["?b?"],"?b?"]
+["snippet",["\r\n- – "],"–"]
+["strip",[";– ﻿*:* é　!."],";– ﻿: é　!."]
+["snippet",["😀?.\n"],"😀?."]
+["strip",["# ﻿* ***• ,`\n\t– "],"# ﻿* ***• ,`\n-"]
+["snippet",[" __](;* ***!  ​é:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"__](;* ***! ​é:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",["đen](* [ \r\n\n​"],"đen](* [ \n\n​"]
+["snippet",[";​##😀) ſaa᠎_. 5"],";​##😀) ſaa᠎_. 5"]
+["strip",[": Js᠎."],": Js᠎."]
+["snippet",["##😀\n\n__ *)_é)• __`– #"],"##😀. __ *)_é)• __`– #"]
+["strip",[".](\r\n​; .xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*• ##:"],".](\n​; .xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*• ##:"]
+["strip",["##5\r\n\n](é#\n\n**b**__5"],"##5\n\n](é#\n\nb__5"]
+["snippet",["]　😀  "],"] 😀"]
+["snippet",["!*?;(\n"],"!*?;("]
+["strip",["　;##(Js\n᠎](;- _,!"],";##(Js\n᠎](;- _,!"]
+["snippet",["Js​(​᠎"],"Js​(​᠎"]
+["strip",["- 　# **_ ;__– xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé***a#"],"- 　# _ ;__– xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxé*a#"]
+["snippet",["](](******é﻿\u0000(᠎* ab***é\n"],"](](******é \u0000(᠎* ab***é"]
+["strip",["```béé##*\r\r?"],"́é##*\n\n?"]
+["strip",["**;- ​; - – đen\r:```*("],"**;- ​; - – đen\n:*("]
+["strip",["\n\n(😀\n\n*\r\n:_"],"(😀\n\n*\n:_"]
+["strip",["\n)5**\t]ſ__- ```("],")5**\t]ſ__- ("]
+["strip",["﻿ \u0000"],"\u0000"]
+["strip",["\r\n5]*​"],"5]*​"]
+["snippet",["-##*** \t\n\n- ᠎*\n\n-_\r5"],"-##***. ᠎*. -_. 5"]
+["strip",["](• ?]("],"](• ?]("]
+["snippet",["5__😀ſ_᠎"],"5__😀ſ_᠎"]
+["strip",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\rđen- ,\n\n]　"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nđen- ,\n\n]"]
+["snippet",["Js _"],"Js _"]
+["strip",["*) ᠎*;:đen)• # ##)"],") ᠎;:đen)• # ##)"]
+["strip",["*](*,– **? ("],"](,– **? ("]
+["snippet",["\t,﻿"],","]
+["strip",["\r\n \r\n​_  (\n\n"],"​_  ("]
+["snippet",["– ſ#　"],"ſ#"]
+["snippet",["5᠎**]\n##é)* ſ"],"5᠎**] ##é)* ſ"]
+["strip",[" \n\r• xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;!-.\r\nſ "],"\n- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;!-.\nſ"]
+["snippet",[")*"],")*"]
+["strip",[")__***"],")__***"]
+["strip",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎– ​*đen\r　"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎– ​*đen"]
+["snippet",["),*\r\n##("],"),*. ##("]
+["strip",[" \r\n_😀đen****Js ] "],"_😀đen****Js ] "]
+["snippet",["đen,5　﻿Js?* ​ ​😀)"],"đen,5 Js?* ​ ​😀)"]
+["snippet",["\r##– \n\n 　  "],"##–"]
+["snippet",["- ᠎-##"],"᠎-##"]
+["snippet",["([]("],"([]("]
+["strip",["\tb\n\n- đen*\né\rb* Js😀["],"b\n\n- đen*\né\nb* Js😀["]
+["strip",["\r****?_– [_\u0000\n,*"],"****?_– [_\u0000\n,*"]
+["strip",["**\n\n,\t? ;](!*– "],"**\n\n,\t? ;](!*–"]
+["strip",["Js[a:\n\n\t](5\n```　\t("],"Js[a:\n\n\t](5\n　\t("]
+["strip",["\r\nđenſ##᠎5__. .\u0000"],"đenſ##᠎5__. .\u0000"]
+["strip",["``````ſ* b;"],"ſ* b;"]
+["strip",["\ré  [é\r\n\n[　**xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb"],"é  [é\n\n[　**xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxb"]
+["snippet",["﻿᠎\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_***;"],"᠎\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx_***;"]
+["snippet",[")#-\r\n __ \r\n? \r\n"],")#-. __. ?"]
+["strip",["ſ*"],"ſ*"]
+["strip",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa!:#\nb;.***](:*"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxa!:#\nb;.***](:*"]
+["strip",[" * b-,• *** ſ`\n"],"- b-,• *** ſ`"]
+["snippet",["\r##\n\n\n\n  \u0000**a;"],"##. \u0000**a;"]
+["snippet",["• `-   ſ﻿**b:#("],"`- ſ **b:#("]
+["snippet",["]?"],"]?"]
+["snippet",["*   a"],"a"]
+["strip",["****:;  "],"****:;"]
+["strip",["bb• *. ](\n\nJs:"],"bb• *. ](\n\nJs:"]
+["snippet",[";******"],";******"]
+["strip",[",\r- • **"],",\n- - **"]
+["snippet",[";  – Js -***]\u0000a\n"],"; – Js -***]\u0000a"]
+["strip",["﻿Js\u0000é᠎　– ᠎[ đen\n"],"Js\u0000é᠎　– ᠎[ đen"]
+["snippet",[" #5"],"#5"]
+["strip",["😀_　**᠎:; *😀᠎"],"😀_　**᠎:; *😀᠎"]
+["strip",["\u0000\nſ`?b"],"\u0000\nſ`?b"]
+["snippet",["\n\n😀(__ ?```* "],"😀(__ ?*"]
+["snippet",[" ;😀"],";😀"]
+["strip",["\r\nđen;***   😀"],"đen;***   😀"]
+["strip",["\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;ſ```.`﻿- ]"],"\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;ſ.`﻿- ]"]
+["snippet",[" (\n\n  • `__﻿"],"(. • `__"]
+["snippet",["`****\r"],"`****"]
+["snippet",["😀?• "],"😀?•"]
+["strip",[" đen[`\r\nſ```　a \r** \n\n-"],"đen[`\nſ　a \n** \n\n-"]
+["snippet",["ſ• é😀\n\n \n*"],"ſ• é😀. *"]
+["snippet",[":**᠎Js"],":**᠎Js"]
+["snippet",["﻿*]a"],"*]a"]
+["strip",["Js "],"Js"]
+["snippet",["-[- [?-**\r\n_é\r\na"],"-[- [?-**. _é. a"]
+["strip",["ſ​?\u0000đen]##"],"ſ​?\u0000đen]##"]
+["strip",["\n\n!5]5#﻿"],"!5]5#"]
+["strip",["– :ſđen?**"],"- :ſđen?**"]
+["strip",["]! \r\n  ]:* \r\n\n*\r\n"],"]!\n  ]:*\n\n*"]
+["snippet",["]é　"],"]é"]
+["strip",["-  :\t\t."],"-  :\t\t."]
+["snippet",["#\n Js᠎\r\u0000"],"#. Js᠎. \u0000"]
+["strip",["```Js,`](\t﻿"],",`]("]
+["strip",["* (᠎Js](*  　"],"- (᠎Js](*"]
+["snippet",["b*Js•  __\nb "],"b*Js• __. b"]
+["snippet",["5[   ## \n]**\n\n!5\n"],"5[. ]**. !5"]
+["strip",["#*_**?᠎ "],"#*_**?᠎"]
+["snippet",["```　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",[" `5```﻿`"],"5 "]
+["snippet",["a᠎é]__](\t:;* :"],"a᠎é]__]( :;* :"]
+["strip",["](é– éđené᠎)• • a 　*\t"],"](é– éđené᠎)• • a 　*"]
+["strip",["  ##.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx](• `,đen)  ["],"  ##.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx](• `,đen)  ["]
+["strip",["ſ]​• ##　- "],"ſ]​• ##　-"]
+["snippet",["\n\nb\r\nſ* ​**##﻿;```xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx**﻿"],"b. ſ* ​## ;"]
+["strip",["_đen(\u0000– *`*\r\n**﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxđen,#"],"_đen(\u0000– `\n**﻿xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxđen,#"]
+["strip",["\r\n```_\r\t\u0000đen  *)a"],"_\n\t\u0000đen  *)a"]
+["strip",["é.*?]"],"é.*?]"]
+["snippet",["!]\r\n-- \n#– **"],"!] --. #– **"]
+["snippet",[" ##*​);\t\n\r\n"],"##*​);"]
+["strip",["(​  b\r\n"],"(​  b"]
+["snippet",["[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*Js](​`• ****!"],"[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*Js](​`• ****!"]
+["strip",["abb* []\u0000* `"],"abb* []\u0000* `"]
+["snippet",[" • (é- *\n *5Js"],"(é- *. *5Js"]
+["strip",["-  a- ** Js　;***!***"],"- a- ** Js　;!"]
+["snippet",["　;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx•  ***(Js"],";xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx• ***(Js"]
+["strip",["– xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx5\n\n:,é*##﻿"],"- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx5\n\n:,é*##"]
+["strip",["_?xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx##"],"_?xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx##"]
+["strip",["đenđen](```  #;;"],"đenđen](  #;;"]
+["snippet",["\tſ*#Js– 5#\u0000)\n"],"ſ*#Js– 5#\u0000)"]
+["snippet",["​;*]– – \u0000b ! "],"​;*]– – \u0000b !"]
+["snippet",["\u0000;. *a　* .```( )᠎"],"\u0000;. a .( )᠎"]
+["strip",["`? \u0000*```- \n\n(﻿;"],"`? \u0000*-\n\n(﻿;"]
+["snippet",["- ?)b﻿? \t"],"?)b ?"]
+["snippet",[",\n\n*-****"],", *-****"]
+["strip",["\n5\n`ſ(• !　"],"5\n`ſ(• !"]
+["snippet",["\u0000_*****xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ađen* "],"\u0000_*****xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx ađen*"]
+["strip",["[**\n]("],"[**\n]("]
+["strip",["?Js ,# \r\n- ("],"?Js ,# \n- ("]
+["snippet",["\n\n\n- [* ```\né_"],"[*. é_"]
+["strip",["é  **\n"],"é  **"]
+["strip",["᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿"],"᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",["\t) \r*​\t* )!é"],") ​ )!é"]
+["strip",["ađen;　"],"ađen;"]
+["strip",[".]\r᠎ 5​​:"],".]\n᠎ 5​​:"]
+["snippet",[".-5\n [,​\r\n] • "],".-5. [,​. ] •"]
+["snippet",["　᠎?*##.\t* \n]Js**"],"᠎?*##. *. ]Js**"]
+["strip",["😀* \r\n##\t"],"😀*"]
+["snippet",["​;"],"​;"]
+["strip",["*!?(\u0000"],"*!?(\u0000"]
+["strip",["```\u0000​᠎*😀"],"\u0000​᠎*😀"]
+["snippet",[")?# Js](•  \u0000#"],")?# Js](• \u0000#"]
+["strip",["éſđenb [é-- 😀**᠎***?"],"éſđenb [é-- 😀᠎*?"]
+["strip",["•  **– ,`é**b"],"-  – ,`éb"]
+["snippet",["*?😀\nđen"],"*?😀. đen"]
+["strip",["é.\r```é– __:• b"],"é.\n́– __:• b"]
+["snippet",["5 é(\r*** ```xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"5 é(. ***"]
+["snippet",["\t• ſ,#b "],"• ſ,#b"]
+["snippet",[" * **"],"**"]
+["snippet",["é﻿]`xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx– 　  .```***xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"é ]`xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx– .***xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",["᠎,*ſ##? "],"᠎,*ſ##?"]
+["strip",["a(`* "],"a(`*"]
+["snippet",[" ,5  *\r\n– \n ᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],",5 *. -. ᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",["\n)?😀　😀﻿*"],")?😀　😀﻿*"]
+["strip",["\r\n:#bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-;!?##!　"],":#bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-;!?##!"]
+["snippet",["```😀\t*[:a "],"😀 *[:a"]
+["snippet",["###;\nđen\n\n• ***\r\n5]( \u0000đen"],"###; đen. ***. 5]( \u0000đen"]
+["strip",[" 😀\n\n? * "],"😀\n\n? *"]
+["snippet",["\n\n;]```:- b"],";]:- b"]
+["strip",["** 　 __;"],"** 　 __;"]
+["snippet",[" 😀　᠎  \u0000​b*- (,• "],"😀 ᠎ \u0000​b*- (,•"]
+["strip",["-*é😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx## __😀"],"-*é😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx## __😀"]
+["strip",["\n](đen*a\n"],"](đen*a"]
+["snippet",["\t  a"],"a"]
+["snippet",["*```\n****#Jsſé?ſ\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)᠎"],"*. ****#Jsſé?ſ. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx)᠎"]
+["snippet",["\n\n__, ](\n　đen"],"__, ](. đen"]
+["snippet",["• ſ (*-**\nJs😀*##**"],"ſ (*-**. Js😀*##**"]
+["snippet",["ſ\t#***xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n] ](***:"],"ſ #***xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx. ] ](***:"]
+["strip",["#;\u0000   ."],"#;\u0000   ."]
+["snippet",["😀] ***]!##?,\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxJs\nb***"],"😀] ***]!##?, xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxJs. b***"]
+["strip",["(- ##   ; aJs-\r– ::"],"(- ##   ; aJs-\n- ::"]
+["strip",["#[  :("],"#[  :("]
+["strip",[" ?\r\n-\n\n   *\r\n﻿\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx!"]," ?\n-\n\n   *\n﻿\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx!"]
+["strip",["**```##​​đené"],"**##​​đené"]
+["snippet",[" * ([\u0000​#]\n\n **` "],"([\u0000​#] **`"]
+["snippet",["　!  \n"],"!"]
+["snippet",["  -;"],"-;"]
+["snippet",[":\n`– a***,\t"],": `– a***,"]
+["snippet",["** ſ):​"],"** ſ):​"]
+["strip",["- []😀đen]( b;]"],"- []😀đen]( b;]"]
+["strip",[" \n\n  [   ᠎("],"[   ᠎("]
+["strip",["😀***  • **\u0000"],"😀*  • \u0000"]
+["strip",[" 　*##"],"*##"]
+["strip",["\t﻿**Js-  • (– *\u00005]"],"**Js-  • (– *\u00005]"]
+["strip",["• \nb :)__\t##é_5 "],"-\nb :)__\t##é_5 "]
+["snippet",["đen***_##"],"đen***_##"]
+["strip",["*,* "],","]
+["snippet",["é\r\n,.?.\r\n\n\n["],"é. ,.?. ["]
+["snippet",["\n\r#"],"#"]
+["snippet",["﻿ ```*****xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*\r\n_(!"],"*****xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*. _(!"]
+["snippet",[",\n*éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx**   \n\n##a"],", *éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx**. ##a"]
+["strip",["## a*\u0000đen \u0000　"],"a*\u0000đen \u0000"]
+["strip",["\r\n**]😀*****,"],"]😀***,"]
+["strip",["*.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#:\n\t.!\r\n\t"],"*.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#:\n\t.!"]
+["snippet",["a--é– \r "],"a--é–"]
+["snippet",["** 　​*"],"** ​*"]
+["strip",["• [.* ᠎.\r"],"- [.* ᠎."]
+["snippet",[".`__* __:b*\r\n\t- * \n\n"],".`* :b*. *"]
+["strip",["é__ *- "],"é__ *-"]
+["snippet",["****:\n:,ſ﻿•  "],"****: :,ſ •"]
+["strip",["5?"],"5?"]
+["strip",["  \n\n*ſ– 5[– 　!- \r\n;_***"],"*ſ– 5[– 　!-\n;_***"]
+["snippet",["- *  )#* ](?a"],")# ](?a"]
+["strip",["\u0000[a\r\n!"],"\u0000[a\n!"]
+["strip",["(-`đen*"],"(-`đen*"]
+["strip",["a];)?"],"a];)?"]
+["strip",["]  "],"]"]
+["snippet",["**é,　5*  ſ)   "],"**é, 5* ſ)"]
+["snippet",["!!```.*__ Js"],"!!.*__ Js"]
+["snippet",[".a᠎](– *"],".a᠎](– *"]
+["snippet",["*\té"],"é"]
+["snippet",["(? ﻿ſ5᠎ "],"(? ſ5᠎"]
+["strip",["\t):5b( ##__\n\n**."],"):5b( ##__\n\n**."]
+["snippet",["- ﻿﻿](😀__(!  \t"],"](😀__(!"]
+["snippet",[" * !"],"!"]
+["strip",["]( \r\n\t"],"]("]
+["strip",["éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx](\nJsſ5****__*"],"éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx](\nJsſ5****__*"]
+["strip",["᠎᠎\n?]("],"᠎᠎\n?]("]
+["snippet",[":* \r? *!5\u0000]"],":*. ? *!5\u0000]"]
+["snippet",["😀!　-"],"😀! -"]
+["strip",["5a.\n\n5"],"5a.\n\n5"]
+["strip",[";.;`b```]a– `Js]("],";.;b]a– Js]("]
+["strip",["\n * ﻿\r\n• .᠎\n\nJs\r"],"- ﻿\n- .᠎\n\nJs"]
+["snippet",["]_;\r\u0000`​a​ſ"],"]_; \u0000`​a​ſ"]
+["snippet",["\u0000?😀```b \r😀– ᠎__#• – ."],"\u0000?😀. 😀– ᠎__#• – ."]
+["snippet",[" \u0000"],"\u0000"]
+["strip",["😀\r\n😀5"],"😀\n😀5"]
+["snippet",["***!　\r\n.\n\r\n﻿Js    \n😀"],"***! . Js. 😀"]
+["strip",["* __#\r*Js?\t\r.["],"- __#\n*Js?\n.["]
+["snippet",["\r\n***\t](```ſ`__﻿,\r\n;"],"*** ](ſ`__ , ;"]
+["snippet",["•  ]!Js\n\n• – 5* `?**• "],"]!Js. – 5* `?**•"]
+["strip",["* #– **​\n(-"],"- #– **​\n(-"]
+["snippet",[" đen :]_\r\n😀)"],"đen :]_. 😀)"]
+["snippet",["* 5]```!"],"5]!"]
+["snippet",["##\r__ "],"##. __"]
+["snippet",[" !\n* (*  5é"],"!. (* 5é"]
+["strip",["\n  !\r  ᠎__5: aſ- \n"],"!\n  ᠎__5: aſ-"]
+["snippet",["*  ## !!) ` ﻿]é](`"],"## !!) ]é]("]
+["snippet",["*Js᠎**"],"*Js᠎**"]
+["strip",["*```– "],"*–"]
+["strip",["᠎_-!\n\n5#\r\n"],"᠎_-!\n\n5#"]
+["snippet",["- _᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　**(ſ-"],"_᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx **(ſ-"]
+["strip",["b:]"],"b:]"]
+["snippet",["**!;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxJsa**`**.a* "],"!;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxJsa`**.a*"]
+["snippet",["?*é ) \r\n　***"],"?*é ) ***"]
+["strip",["(é\t:\r]( \r\nſ\n\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx([Js"],"(é\t:\n]( \nſ\n\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx([Js"]
+["strip",["😀***​!ſ"],"😀***​!ſ"]
+["strip",["• 5 ſ`– **; "],"- 5 ſ`– **;"]
+["snippet",["!😀\r\n\n • "],"!😀. -"]
+["snippet",["\r\n\n(?**__."],"(?**__."]
+["strip",["**!```] **#\n\n"],"!] #"]
+["strip",["\u0000#\n\n:__)\n,﻿đen"],"\u0000#\n\n:__)\n,﻿đen"]
+["snippet",["• \n)﻿　***"],"-. ) ***"]
+["strip",["•   ](Js- (5```é"],"-   ](Js- (5́"]
+["snippet",[" `(* "],"`(*"]
+["snippet",["__Js\n***?﻿\u0000"],"__Js. ***? \u0000"]
+["strip",["\r\n](,],\r\nđen ,"],"](,],\nđen ,"]
+["strip",["　\n​#!- `\r\n᠎"],"​#!- `\n᠎"]
+["snippet",["Js*\t ) ?"],"Js* ) ?"]
+["snippet",["**:😀é[  (_\n*Js**`é"],"**:😀é[ (_. *Js**`é"]
+["strip",["\n\na  Js* • **\r](* – "],"a  Js* • **\n](* –"]
+["strip",["😀​　᠎"],"😀​　᠎"]
+["snippet",["\u0000*﻿\n\n ](:- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`b;é"],"\u0000*. ](:- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`b;é"]
+["snippet",["*[ 5]("],"*[ 5]("]
+["strip",["　– \u0000Js\n​5– .**_)"],"– \u0000Js\n​5– .**_)"]
+["snippet",["?b**xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n,\r\n; **__😀　ſ"],"?b**xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx. , ; **__😀 ſ"]
+["snippet",["**##:đen "],"**##:đen"]
+["strip",["*.\u0000 * "],".\u0000  "]
+["snippet",["– bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx  *  !"],"bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx * !"]
+["snippet",[" ]\r   \r\r\n\r\n  ᠎!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx("],"] ᠎!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx("]
+["strip",["*_Js *?;• * )　\n\n;#\u0000"],"_Js ?;• * )　\n\n;#\u0000"]
+["snippet",["` 　 __!– "],"` __!–"]
+["snippet",["\r?* *\n\n;* \t* \n!**᠎"],"?* *. ;* *. !**᠎"]
+["snippet",["]a(ſ,**```b \t*)]*"],"]a(ſ,** )]"]
+["strip",["– ​ đen)\r\n• ;"],"- ​ đen)\n- ;"]
+["snippet",["__!!**  "],"__!!**"]
+["strip",["\t\t ***᠎– : "],"***᠎– :"]
+["strip",["-:!• :\n  \né:](,• "],"-:!• :\n\né:](,•"]
+["snippet",["5](\t\r("],"5](. ("]
+["snippet",["ſ\n\n– \u0000"],"ſ. \u0000"]
+["strip",["(đen?b[ é "],"(đen?b[ é"]
+["snippet",["\nſ"],"ſ"]
+["snippet",["• #**"],"#**"]
+["strip",["  _b\n._("],"_b\n._("]
+["strip",["　*- 5*****# ?﻿:]("],"*- 5*****# ?﻿:]("]
+["strip",["*`*[\n\n😀 ["],"*`*[\n\n😀 ["]
+["strip",["​b"],"​b"]
+["snippet",[" ##é##)]"],"##é##)]"]
+["strip",["😀\n• • *xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　"],"😀\n- • *xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",[")5**\t\n\n\u00005  "],")5**\n\n\u00005"]
+["snippet",["__😀b\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"],"__😀b. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",[" ](```**﻿ é[ a"],"](** é[ a"]
+["strip",["##b***a(﻿##• –  *   *"],"##b***a(﻿##• –"]
+["strip",[":é* – 😀 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n﻿- "],":é* - 😀 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n﻿-"]
+["snippet",["-   ]﻿._b-　;!đen "],"] ._b- ;!đen"]
+["strip",["\n　😀_ſ\r　5-​(!  _("],"😀_ſ\n　5-​(!  _("]
+["snippet",["[đen?`đen"],"[đen?`đen"]
+["snippet",["　​***😀."],"​***😀."]
+["snippet",["đen᠎*​](``` "],"đen᠎*​]("]
+["strip",["b***5["],"b***5["]
+["snippet",[" \n-\u0000***] 5?;(**"],"-\u0000*] 5?;("]
+["snippet",["#__\n[•  ]\n\n)* *​"],"#__. [• ] )* *​"]
+["strip",["– ſđen"],"- ſđen"]
+["snippet",["*-"],"*-"]
+["strip",[";b](　("],";b](　("]
+["strip",["*[](   !*5é\n--"],"*[](   !*5é\n--"]
+["strip",["-- 😀##***(**,"],"-- 😀##*(,"]
+["snippet",["  `;᠎;– a##​`😀*　"],";᠎;– a##​😀*"]
+["snippet",["!😀a]?_*__"],"!😀a]?_*__"]
+["strip",["😀](*é*a"],"😀](*é*a"]
+["strip",["é##é﻿"],"é##é"]
+["snippet",["\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxſ﻿"],"\u0000xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxſ"]
+["snippet",["( `(("],"( `(("]
+["snippet",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[- ﻿ \t Js"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[- Js"]
+["snippet",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`\u0000​_]("],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`\u0000​_]("]
+["strip",["  `**᠎"],"`**᠎"]
+["snippet",["- ᠎!\t_)é](__))- "],"᠎! _)é](__))-"]
+["snippet",["- ***a  "],"***a"]
+["snippet",["a　᠎đen\t"],"a ᠎đen"]
+["strip",["b`.•  ;b#– ] \n• ;"],"b`.•  ;b#– ] \n- ;"]
+["snippet",["• Js\r*\r  5é* `,"],"Js. *. 5é* `,"]
+["snippet",["******• 　__--:5:﻿\n﻿"],"******• __--:5:"]
+["snippet",["\r5?đenđen　:*é"],"5?đenđen :*é"]
+["strip",["   :"],":"]
+["snippet",["[😀\n* :(᠎"],"[😀. :(᠎"]
+["strip",["#-]](\n\n* é"],"#-]](\n\n- é"]
+["snippet",["**ſ*a5"],"**ſ*a5"]
+["snippet",["? # \n- é᠎é😀:"],"? #. é᠎é😀:"]
+["strip",["***#a"],"***#a"]
+["strip",["  `**xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"`**xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",[")​﻿\n)?a"],")​﻿\n)?a"]
+["snippet",["*.*ſ ﻿***😀(. * * :"],"*.*ſ ***😀(. * - :"]
+["snippet",["﻿-**](\t– \r\n;* ##,**"],"-**]( –. ;* ##,**"]
+["strip",["**　 • .ſ᠎﻿*đen\n\n"],"**　 - .ſ᠎﻿*đen\n\n"]
+["snippet",[")**__  ("],")**__ ("]
+["snippet",["ſ\n5﻿a`\r\r ᠎](```\r  "],"ſ. 5 a`. ᠎]("]
+["snippet",["a﻿\t:;-　#"],"a :;- #"]
+["strip",[";﻿*᠎đen• • `*a *"],";﻿*᠎đen• • `*a *"]
+["strip",["b– ​_"],"b– ​_"]
+["snippet",["]– *\u0000```*!\n\n"],"]– \u0000!"]
+["snippet",["* 😀﻿* "],"😀 *"]
+["strip",["Jsé*"],"Jsé*"]
+["snippet",[";`-*\r\n]("],";`-*. ]("]
+["strip",["ſ```, "],"ſ,"]
+["snippet",["ſb _.᠎```​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx```"],"ſb _.᠎​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",[" !*ſé!• \n- "],"!*ſé!•\n-"]
+["snippet",[";!\r*```"],";! *"]
+["strip",["]\u0000.᠎b##\n\n****`"],"]\u0000.᠎b##\n\n****`"]
+["snippet",["– \r ```;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]##"],"-. ;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]##"]
+["strip",[" \n?##](\n\n"],"?##]("]
+["snippet",["   b"],"b"]
+["snippet",[")**- \n*** ***"],")**-. "]
+["snippet",["-((b#ađenđen* ](- "],"-((b#ađenđen* ](-"]
+["strip",["😀******b​)xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿ [ ſ- -  "],"😀******b​)xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿ [ ſ- -"]
+["strip",["\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx• *\t"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx• *"]
+["strip",["* a\n"],"- a"]
+["strip",["\u0000\n  b😀"],"\u0000\n  b😀"]
+["strip",[";a*"],";a*"]
+["strip",["* ](*:ſ*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#](\u0000***#"],"- ](*:ſ*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx#](\u0000***#"]
+["strip",["]**   **]\r\n \r**é– **é,"],"]   ]\n \né– é,"]
+["strip",["\n\u0000- #*. )"],"\u0000- #*. )"]
+["strip",["é\n"],"é"]
+["snippet",["᠎ſ　***é***```  * "],"᠎ſ é *"]
+["snippet",["*?)😀- *\n"],"?)😀-"]
+["strip",[" \r　)– - `"],")– - `"]
+["snippet",["?(- \t[•  ]( 　• 😀đen"],"?(- [• ]( • 😀đen"]
+["snippet",["(#đen.```. "],"(#đen.."]
+["strip",["**đen#*  !**    **\n\n– "],"**đen#*  ! \n\n-"]
+["strip",["?**(`ſ.​! )##- "],"?**(`ſ.​! )##-"]
+["snippet",[")﻿Js**Js– 😀#ſ• **[\r\n*😀"],") JsJs– 😀#ſ• [. *😀"]
+["strip",["!!:##- ***[;**#"],"!!:##- *[;#"]
+["strip",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\t\n\nb• _]﻿]("],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\nb• _]﻿]("]
+["snippet",["`!;##**ſ:*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxđen"],"`!;##**ſ:*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxđen"]
+["snippet",["\r　#*é]\u0000:- b"],"#*é]\u0000:- b"]
+["snippet",["```;– \r\n5Js"],";–. 5Js"]
+["snippet",["\r\t\nb](᠎\txxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx \n_\r\n```"],". b](᠎ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx. _"]
+["strip",["*😀\u0000​5😀**b`– ["],"*😀\u0000​5😀**b`– ["]
+["strip",["\r\naa  `– é,\u0000-```"],"aa  `– é,\u0000-"]
+["snippet",["](᠎**đen"],"](᠎**đen"]
+["strip",[" ```​• • :(  \u0000\r"],"​• • :(  \u0000"]
+["snippet",["Js ᠎!)\n***## -"],"Js ᠎!) ***## -"]
+["strip",["\n!**`?　.\n\n"],"!**`?　."]
+["strip",["é  "],"é"]
+["snippet",["?a– **##****​*,😀"],"?a– ##**​*,😀"]
+["strip",["đen!\n\n]\n\n😀( a## *\r5\t"],"đen!\n\n]\n\n😀( a## *\n5"]
+["strip",["] *a?  "],"] *a?"]
+["strip",["****  é\t​-*• (ſ\r\n"],"****  é\t​-*• (ſ"]
+["strip",["): \r;  \r\n• *** "],"): \n;\n- ***"]
+["strip",[" ſ"],"ſ"]
+["strip",["\n_ -?) _:é \r"],"_ -?) _:é"]
+["strip",["\r\na​  \n\n   \n đen😀"],"a​\n\n \n đen😀"]
+["strip",["é__"],"é__"]
+["strip",["## ?b[!_(• \u0000,é- "],"## ?b[!_(• \u0000,é-"]
+["strip",["](\n\n#﻿[:a **"],"](\n\n#﻿[:a **"]
+["strip",[" .\rxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 5᠎-é.a"],".\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 5᠎-é.a"]
+["snippet",["``` 😀😀;"],"😀😀;"]
+["strip",["\n　[ ```\r\néJs!- ſ,` đen"],"[ éJs!- ſ,` đen"]
+["strip",["᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx***᠎\u0000`Js"],"᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx***᠎\u0000`Js"]
+["strip",["-__﻿　– \n\n```* .!"],"-__﻿　–\n\n* .!"]
+["snippet",["\n``` !a "],"!a"]
+["strip",["﻿﻿ſbb"],"ſbb"]
+["strip",[" \t\t? . \na\u0000##\t"],"? .\na\u0000##"]
+["strip",["!]([*** **( xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx__\r5  "],"!]([* ( xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx__\n5"]
+["snippet",["　#éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx```"],"#éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",["a,****  \u0000　"],"a,**** \u0000"]
+["snippet",["[```?\t**:"],"[? **:"]
+["strip",["[﻿[,　*đen?#😀["],"[﻿[,　*đen?#😀["]
+["snippet",["**_```\n\u0000– \n\n!_ bb"],"**_. \u0000–. !_ bb"]
+["snippet",["* ]__ ﻿\t ?"],"* ]__ ?"]
+["strip",["ſ-\n-"],"ſ-\n-"]
+["snippet",["​"],"​"]
+["snippet",["﻿\r\n"],""]
+["strip",["]##](– (__  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"]##](– (__  xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",["᠎​`é*****-Js**`"],"᠎​é***-Js"]
+["strip",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿᠎　"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿᠎"]
+["strip",["  \n\n\n*```xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx​##* (– ``` "],"​## (–"]
+["snippet",["đené﻿_😀\n\n\n\n"],"đené _😀"]
+["strip",["5```***– "],"5***–"]
+["snippet",["•  \r\nJs?* *(].é"],"-. Js?* *(].é"]
+["snippet",["]*\r\n– ? # **__-!##5#"],"]*. ? # **__-!##5#"]
+["strip",["[```,  - *_5  "],"[, - *_5"]
+["strip",["- *đen\t;　Js\r\n\n\n　]"],"- *đen\t;　Js\n\n　]"]
+["snippet",["\r• `**"],"`**"]
+["snippet",[".*[]("],".*[]("]
+["strip",["﻿?**éđenđen#?b#__\n["],"?**éđenđen#?b#__\n["]
+["strip",[" )​[᠎(\r\n– ***"],")​[᠎(\n- ***"]
+["strip",["\u0000 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿#*** `**"],"\u0000 xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx😀xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx﻿#* `"]
+["snippet",[". .  "],". ."]
+["snippet",["-   [\n \n*"],"[. *"]
+["strip",["#[᠎* ᠎\nſ*)​##"],"#[᠎* ᠎\nſ*)​##"]
+["strip",["\r\né[ `[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\u0000😀)```᠎\r\n"],"é[ `[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n\u0000😀)᠎"]
+["snippet",["- \r__:😀**• b!﻿đen,"],"-. __:😀**• b! đen,"]
+["strip",["***-ab  ſ]()- a"],"***-ab  ſ]()- a"]
+["snippet",["***\n\n`(?**,5*__"],"***. `(?**,5*__"]
+["strip",["ſ   ſ• ****?"],"ſ ſ• ****?"]
+["snippet",["_\n\t ​#ſ😀​"],"_. ​#ſ😀​"]
+["snippet",["__(5\r[##_"],"__(5. [##_"]
+["strip",["ſ),)*](\n:\ta– \n* :("],"ſ),)*](\n:\ta–\n- :("]
+["snippet",["\rJs5\n😀a##-`"],"Js5. 😀a##-`"]
+["strip",["　đen᠎ſ– \nb"],"đen᠎ſ–\nb"]
+["strip",["​ \u0000"],"​ \u0000"]
+["snippet",["\r\n##Js;__• (​"],"##Js;__• (​"]
+["snippet",["\t​ đen?_5– ,–   -\u0000***_"],"​ đen?_5– ,– -\u0000***_"]
+["snippet",["!! ##\t  *  * ᠎##"],"!! ᠎##"]
+["snippet",["; \n]*```• * # \n"],"; ]*• * #"]
+["strip",["**!.　__-.​#é"],"**!.　__-.​#é"]
+["strip",["\n##5﻿ſ\n#*)] * **;"],"##5﻿ſ\n#*)] - **;"]
+["strip",["?é Js• [ ​•   **?"],"?é Js• [ ​•   **?"]
+["snippet",[",:5\r\n[:\t!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],",:5. [: !xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",["a__[\n  \n__((###a"],"a__[. __((###a"]
+["strip",["    `"],"`"]
+["strip",["*\r!\n\n\n\n\n***\r\n\n\n-– ﻿• "],"*\n!\n\n***\n\n-– ﻿•"]
+["strip",[",[é\r\nJs) ,;a• \r\n"],",[é\nJs) ,;a•"]
+["strip",[" ` • \r\n,"],"` -\n,"]
+["strip",[" 5\r[:﻿*****"],"5\n[:﻿*****"]
+["strip",[" ?"],"?"]
+["strip",["```  ﻿5[*___﻿– 5"],"5[*___﻿– 5"]
+["snippet",["éa😀`"],"éa😀`"]
+["snippet",[". ﻿\u0000* \r*,"],". \u0000*. *,"]
+["strip",["?,\n\r\n**😀- \t```*"],"?,\n\n**😀- \t*"]
+["strip",["```-!- )##`᠎-"],"-!- )##`᠎-"]
+["strip",["?  [ \n\n)```\n\n😀. ,](ſ\t"],"?  [ \n\n)\n😀. ,](ſ"]
+["snippet",["　\n* ]é["],". ]é["]
+["snippet",["é\n.!᠎##_* ]([– *b﻿"],"é. .!᠎##_* ]([– *b"]
+["snippet",[":\r\n– ſ"],": ſ"]
+["strip",[":  - ᠎#– **```\nđen"],":  - ᠎#– **đen"]
+["strip",["a\néđen]__),\r\n(​Js"],"a\néđen]__),\n(​Js"]
+["snippet",[";#\nſ  * ﻿ \n😀"],";#. ſ *. 😀"]
+["snippet",["?__]**``` b**• "],"?__] b•"]
+["strip",["\t\r\n﻿)!#\n"],")!#"]
+["snippet",["\r\n( 　!"],"( !"]
+["strip",["?[đen```***[đen`- \u0000﻿* "],"?[đen***[đen`- \u0000﻿*"]
+["snippet",["– )😀`5b*5`5a#"],")😀5b*55a#"]
+["strip",["-:b _  \t  　é`;.᠎"],"-:b _  \t  　é`;.᠎"]
+["strip",[".ſ　****– .;](- :xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx "],".ſ　****– .;](- :xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",["`](　!- ađen`5*Js😀)"],"]( !- ađen5*Js😀)"]
+["snippet",["(　\tbJs.**\n\n**!* ***đen"],"( bJs.**. **!* ***đen"]
+["snippet",["ba\n\n ]- "],"ba. ]-"]
+["snippet",[";(᠎﻿!5]\n\n　᠎"],";(᠎ !5] ᠎"]
+["snippet",["​﻿᠎** ** 5    \r\n- _"],"​ ᠎ 5. _"]
+["snippet",["]```ſ *– • 5﻿﻿"],"]ſ *– • 5"]
+["snippet",["😀– !*.## xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxJs** "],"😀– !*.## xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxJs**"]
+["strip",["(.😀a_　"],"(.😀a_"]
+["snippet",["  **– \u0000!a"],"**– \u0000!a"]
+["snippet",["****;-##– đen"],"****;-##– đen"]
+["snippet",["\n\n`– ᠎. \nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx!(*"],"`– ᠎. xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx!(*"]
+["snippet",["```* ##  - Js )*** ##"],"* ## - Js )*** ##"]
+["snippet",["\n.\n[-\n\n"],". [-"]
+["snippet",[".,)\r\r"],".,) "]
+["strip",[" [`"],"[`"]
+["strip",["😀[ſ*,  "],"😀[ſ*,"]
+["strip",["﻿bđena"],"bđena"]
+["snippet",["é##*\r​__ſ```᠎ ſ"],"é##*. ​__ſ᠎ ſ"]
+["strip",["• \r\n\u0000```"],"-\n\u0000"]
+["snippet",["đenxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000 ````:* * .__đen"],"đenxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000 `:* * .__đen"]
+["snippet",["*đen\r\n\n\n"],"*đen"]
+["strip",["*`](.]```​**\r﻿​　__"],"*`](.]​**\n﻿​　__"]
+["strip",["5*  ,** é_"],"5*  ,** é_"]
+["snippet",["?\n\n) \n\n​]Js᠎"],"? ) ​]Js᠎"]
+["strip",["*,`* ## __5)​;"],",` ## __5)​;"]
+["strip",["b  \u0000**• :**_***"],"b  \u0000• :_***"]
+["snippet",[")\nb• *　bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx__axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],") b• * bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx__axxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",[" \r` "],"`"]
+["strip",["`Js*đen]😀\n a"],"`Js*đen]😀\n a"]
+["strip",[".]\n\n\n;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\nJs( *"],".]\n\n;xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\nJs( *"]
+["snippet",["😀ſ\n\n ##- \r\n᠎ ("],"😀ſ. ##-. ᠎ ("]
+["strip",["__　#[##](đen##``` *﻿?"],"__　#[##](đen## *﻿?"]
+["strip",["-;\n]```*)a"],"-;\n]*)a"]
+["snippet",["é)​ – \n](\t"],"é)​ –. ]("]
+["snippet",["[\r﻿.​..\t*```* ***?]("],"[. .​.. ***?]("]
+["strip",["* Js**\r\n?\r\n᠎ab*b\r"],"- Js**\n?\n᠎ab*b"]
+["strip",["**_᠎b( ]  a**#5​?"],"_᠎b( ]  a#5​?"]
+["snippet",[",é\r\n!;- #  ᠎,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]#"],",é. !;- # ᠎,xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]#"]
+["snippet",["　\r```ſ"],". ſ"]
+["snippet",[",– * 😀)"],",– * 😀)"]
+["strip",["!😀​b!\t\r\n` *)**\n!"],"!😀​b!\n` *)**\n!"]
+["strip",["```- , .** ***"],"- , . *"]
+["strip",["đen**b\r\n## xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎* .##```\u0000.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"đen**b\n## xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx᠎* .##\u0000.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",[":aſ​_**__﻿(﻿\r– ,\u0000,"],":aſ​_**__ (. ,\u0000,"]
+["snippet",["***```?\r\nxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx　é:"],"***? xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx é:"]
+["strip",[";##,"],";##,"]
+["strip",["- *``````  b"],"- *  b"]
+["snippet",[" #é  Js[;***? "],"#é Js[;***?"]
+["strip",["\n\r\n__- ```#   ​* ** **"],"__- # ​*"]
+["strip",["?– \r#[- ſ*;a`* *,"],"?–\n#[- ſ*;a`* *,"]
+["snippet",["​(**"],"​(**"]
+["snippet",["```,_\u0000– ? – * *﻿ !xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],",_\u0000– ? – !xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["strip",["?é` __  "],"?é` __"]
+["snippet",["\r\n __– **```\n:　"],"__– **. :"]
+["strip",["é\r\n-đen).##– • ﻿_"],"é\n-đen).##– • ﻿_"]
+["snippet",["*####.• __\r\n\n`- \u0000***"],"*####.• __. `- \u0000***"]
+["strip",["\r`– .a\n\n　] -***\r\n,;**"],"`– .a\n\n　] -***\n,;**"]
+["strip",["* ​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"- ​xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",["　﻿?\n\u0000.• "],"? \u0000.•"]
+["strip",["* \u0000﻿– ##"],"- \u0000﻿– ##"]
+["snippet",["[a```?](\n\n#\r\n\u0000"],"[a?](. #. \u0000"]
+["strip",[" •   * \t .\r\n\n)(\n\n\u0000﻿"],"- * .\n\n)(\n\n\u0000"]
+["snippet",["](᠎)ſ\r?]éſ\n "],"](᠎)ſ. ?]éſ"]
+["snippet",["#- ._ſxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx– a\t"],"#- ._ſxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx– a"]
+["strip",["*﻿• `😀᠎]**?"],"*﻿• `😀᠎]**?"]
+["strip",["##! *** đen"],"##! *** đen"]
+["snippet",["5**!😀é,##```__\n😀"],"5**!😀é,##__. 😀"]
+["strip",["#- * )```(  - a"],"#- * )(  - a"]
+["strip",["đen! #)\n\n\na😀• \t \n#"],"đen! #)\n\na😀• \t \n#"]
+["snippet",["\u0000​ſ**\n\n[***"],"\u0000​ſ**. [***"]
+["strip",["* xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a"],"- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx a"]
+["snippet",["-](;– **đen　 ᠎__*"],"-](;– **đen ᠎__*"]
+["snippet",["　  é\u00005xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-​- 😀(**\n\n"],"é\u00005xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-​- 😀(**"]
+["strip",["* 5᠎😀"],"- 5᠎😀"]
+["strip",["é,```(a ​ [᠎*\t;"],"é,(a ​ [᠎*\t;"]
+["strip",[" • :\r\n 😀!\n-"],"- :\n 😀!\n-"]
+["snippet",["\n]*** ("],"]*** ("]
+["strip",[" ***-__** "],"*-__ "]
+["snippet",["a**\nJs#\n#　-\r\n  "],"a**. Js#. # -"]
+["snippet",["-** *"],"-** *"]
+["snippet",["]  :"],"] :"]
+["strip",["᠎```-)ſ:ſ]?᠎"],"᠎-)ſ:ſ]?᠎"]
+["strip",["﻿• b:***), 　 "],"﻿• b:***),"]
+["snippet",["  ;\r\u0000\n\n.Jsxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`.**"],"; \u0000. .Jsxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx`.**"]
+["snippet",["﻿)Js\u0000 `\n\n* ;)"],")Js\u0000 `. ;)"]
+["snippet",["*##-- ```"],"*##--"]
+["snippet",["  ;***xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000(　,\n"],";***xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000( ,"]
+["snippet",["]],😀  ᠎ *- ***﻿](***\t"],"]],😀 ᠎ *- ]("]
+["strip",["):."],"):."]
+["snippet",["-• *\n"],"-• *"]
+["snippet",["```\n\n \n\néđen]-  "],"éđen]-"]
+["strip",["?. __)"],"?. __)"]
+["snippet",["(?-[.****\n\n*,*​\n- "],"(?-[.****. *,*​. -"]
+["snippet",["` *__Js \nb#᠎"],"` *__Js. b#᠎"]
+["snippet",[" **.\t##　**Js• "],". ## Js•"]
+["strip",[")* éé\r\n\u0000#\n\n )_5)"],")* éé\n\u0000#\n\n )_5)"]
+["strip",["b#é"],"b#é"]
+["snippet",["​a*"],"​a*"]
+["strip",["\t\u0000*55*****\r"],"\u0000*55*****"]
+["strip",["#!* !**"],"#!* !**"]
+["strip",["]!* 5\n \t"],"]!* 5"]
+["snippet",["\n#\u0000\t* \r* _ébJs "],"#\u0000 *. _ébJs"]
+["strip",["*​``` *5–  • !!a](]("],"*​ *5– - !!a](]("]
+["snippet",["- ,*"],",*"]
+["snippet",["*):\r\n!\r\n– ; ​é ​* "],"*): ! ; ​é ​*"]
+["strip",[" ſ\u0000_﻿ \r\n.b\n)xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"ſ\u0000_﻿ \n.b\n)xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",["**:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,"],"**:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx,"]
+["strip",["– **- ;\n\n* "],"- **- ;\n\n*"]
+["strip",["*(a-"],"*(a-"]
+["strip",["* \n\n.#- ​(.*5᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"],"-\n\n.#- ​(.*5᠎xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",["\t`\r\n\u0000​***:– "],"`. \u0000​***:– "]
+["snippet",["(.Js:😀\r\n**\t__᠎5##"],"(.Js:😀. ** __᠎5##"]
+["strip",["******;"],"******;"]
+["snippet",["  ​(.  　"],"​(."]
+["snippet",[") *é\n\r😀! \r• `"],") *é. 😀! `"]
+["strip",[" a_– ("],"a_– ("]
+["snippet",["* ?\r(Js*  é😀᠎"],"? (Js* é😀᠎"]
+["snippet",["᠎đen  [** *\t  __xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000*"],"᠎đen [** __xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\u0000"]
+["strip",["xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\r\n- 　– ?– #5"],"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n- 　– ?– #5"]
+["snippet",["5,!***\r\nJs .**["],"5,!***. Js .**["]
+["snippet",[")b- \n*　᠎__5\r\n\u0000\r\n"],")b-. * ᠎__5. \u0000"]
+["snippet",["ſxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;.\n)##– xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\n"],"ſxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx;. )##– xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"]
+["snippet",["\r\n -:; ____– **​﻿"],"-:; ____– **​"]
+["snippet",[":\u0000:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.```* "],":\u0000:xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.*"]
+["strip",["\rbxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx__**\n.***"],"bxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx__**\n.***"]
+["strip",["• Jsđen##​****\n\na\u0000• ]"],"- Jsđen##​****\n\na\u0000• ]"]
+["strip",["` **(5[ſ\nJs(?*_ſ5"],"` **(5[ſ\nJs(?*_ſ5"]
+["snippet",[" ;​]"],";​]"]
+["strip",["```5xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*​　\r\n\n#***\n"],"5xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*​　\n\n#***"]
+["strip",["\r\n-  )đen"],"- )đen"]
+["strip",["b"],"b"]
+["snippet",[" .– đen]*  _**😀##"],".– đen]* _**😀##"]
+["snippet",["**)*b– a"],"**)*b– a"]
+["strip",["\r\nđenbb– ,᠎đen"],"đenbb– ,᠎đen"]
+["snippet",[" * [* "],"[*"]
+["strip",["\r "],""]
+["snippet",["Js\u0000ba"],"Js\u0000ba"]
+["strip",[".__a]  a##?*᠎]( ﻿"],".__a]  a##?*᠎]("]
+["snippet",["   ##!Js"],"##!Js"]
+["strip",["- 　 ](　##* !　﻿!(đen᠎"],"- 　 ](　##* !　﻿!(đen᠎"]
+["strip",["é;😀``` é.😀"],"é;😀 é.😀"]
+["snippet",["😀-  "],"😀-"]
+["strip",["**ſ\r\n!***_​   \t* __"],"**ſ\n!***_​ - __"]
+["strip",["\t​(](("],"​(](("]
+["strip",["b_đen?**"],"b_đen?**"]
+["strip",["** ﻿- 😀*#](*\n\t\u0000?"],"** ﻿- 😀*#](*\n\t\u0000?"]
+["snippet",[") **   ***!(`\n😀"],") *!(`. 😀"]
+["strip",["\t)##```)5-"],")##)5-"]
+["snippet",["﻿ **  ]﻿ſ!\n\n;"],"** ] ſ! ;"]
+["strip",["``` ]!  ſ##"],"]!  ſ##"]
+["strip",["đen​\r– ﻿`"],"đen​\n- ﻿`"]
+["snippet",["\r\n-*** ?\n\n　`"],"-*** ? `"]
+["snippet",["\n\nđen   ,ſ   ᠎a##(﻿ b"],"đen ,ſ ᠎a##( b"]
+["snippet",["😀.*\n᠎ – 　﻿* `  "],"😀.*. ᠎ - * `"]
+["snippet",["`﻿__\r\n"],"` __"]
+["snippet",["*[　xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxſ`\t?• [`​  #"],"*[ xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxſ ?• [​ #"]
+["strip",[",😀\r](;:*-* \r``"],",😀\n](;:*-*\n``"]
+["strip",["**-\r```***\n\n\r"],"**-\n***"]
+["snippet",["\r\n😀! ?  é )  ***\r\n\r*"],"😀! ? é ) ***. *"]
+["snippet",["?😀 ]- \r\n"],"?😀 ]-"]
+["snippet",["*](?😀đen\r\n-*`b"],"*](?😀đen. -*`b"]
+["snippet",["?a﻿• "],"?a •"]
+["snippet",["(\u0000 a]((​\t]b"],"(\u0000 a]((​ ]b"]
+["snippet",["ſ5  – **​Js᠎#**é "],"ſ5 – ​Js᠎#é"]
+["snippet",["\u0000\n[;"],"\u0000. [;"]
+["snippet",["**😀**# \u0000.\n ]"],"😀# \u0000. ]"]
+["strip",["?– )😀– \n(!*᠎?😀bſ"],"?– )😀–\n(!*᠎?😀bſ"]
+["strip",["[ſ  ,"],"[ſ  ,"]
+["strip",["éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[,-﻿ )"],"éxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx[,-﻿ )"]
+["strip",[",　[# • *5éſ`"],",　[# • *5éſ`"]
+["strip",["• – \tJs😀**,"],"• – \tJs😀**,"]
+["strip",["\n\n\r\n–  ᠎](ſ  * "],"- ᠎](ſ  *"]
+["strip",["\u0000**  [5​*\n"],"\u0000**  [5​*"]
+["strip",["Js]đen!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxſ_đen\n\n* – \ra"],"Js]đen!xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxſ_đen\n\n* –\na"]
+["snippet",[" * đen  5* ```)```]("],"đen 5* )]("]
+["snippet",[",:#"],",:#"]
+["strip",["﻿ _ * \t;\n"],"_ * \t;"]
+["snippet",["-`__\n.#"],"-`__. .#"]
+["strip",["5Js᠎-;* * ﻿　)5\r\n "],"5Js᠎-;* * ﻿　)5"]
+["strip",["   .* \n\n\r\n　 ** ​```– __"],".*\n\n　 ** ​– __"]
+["snippet",["\r\n\n*😀 – ```\r\n.​__5"],"*😀 –. .​__5"]
+["strip",["- - b᠎__ 　\r\n"],"- - b᠎__"]
+["snippet",["##[😀_ ***? ​-- **xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*Js"],"##[😀_ *? ​-- xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*Js"]
+["snippet",["\n]　)?[;]đen**** **"],"] )?[;]đen**"]
+["strip",[")`\ta #• \n\n"],")`\ta #•"]
+["snippet",["• __a\r"],"__a"]
+["strip",["(b﻿\u0000 ]([*[  "],"(b﻿\u0000 ]([*["]

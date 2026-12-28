@@ -9,11 +9,11 @@ use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
 use axum::Router;
-use axum::extract::{Extension, Request, State};
+use axum::extract::{Extension, Request};
 use axum::http::{HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use eno_base::i18n_langs::Language;
-use eno_core::cx::Cx;
+use eno_core::cx::Config;
 use eno_db::{Db, DbError, Window};
 use eno_guard::{
     ApiError, BodyFault, ClientIp, JSON_CONTENT_TYPE, error_text, exports, read_json_within,
@@ -38,22 +38,22 @@ const MOST_NEW_TEXTS: usize = 250;
 const MOST_NEW_CHARS: usize = 30_000;
 
 /// The translator, and with it the provider's bench, is made at the first request and kept for the life of the router.
-pub fn routes() -> Router<Cx> {
+/// It takes what it reads and no whole context, whose other parts have settings this service need not have yet.
+pub fn routes(db: Db, config: Arc<Config>) -> Router {
     let kept: Arc<OnceLock<Translator>> = Arc::default();
-    let post = move |State(cx): State<Cx>,
-                     Extension(ClientIp(ip)): Extension<ClientIp>,
-                     request: Request| {
-        let translator = kept.get_or_init(|| translator(&cx)).clone();
-        async move { answer(cx.db, translator, ip, request).await }
+    let post = move |Extension(ClientIp(ip)): Extension<ClientIp>, request: Request| {
+        let translator = kept.get_or_init(|| translator(&db, &config)).clone();
+        let db = db.clone();
+        async move { answer(db, translator, ip, request).await }
     };
     Router::new().route("/api/translate", exports().post(post).done())
 }
 
 /// Chat and page text goes to Vertex or nowhere, never to the Developer API (`getGeminiVertex`).
-fn translator(cx: &Cx) -> Translator {
-    let clients = GeminiClients::new(AiEnv::new(cx.config.clone()));
+fn translator(db: &Db, config: &Arc<Config>) -> Translator {
+    let clients = GeminiClients::new(AiEnv::new(config.clone()));
     let ai = clients.get_gemini_vertex().cloned();
-    Translator::new(cx.clone(), ai, Arc::new(GeminiBench::default()))
+    Translator::of(db.clone(), config, ai, Arc::new(GeminiBench::default()))
 }
 
 fn bad(text: &str) -> Response {

@@ -1,0 +1,28 @@
+{
+ "nearbyDistricts": {
+  "d1": ["d3","d4","phu-nhuan","binh-thanh"],
+  "d3": ["d1","phu-nhuan","d10","tan-binh"],
+  "d4": ["d1","d7","d8"],
+  "d5": ["d6","d10","d11","d8"],
+  "d6": ["d5","d8","binh-tan","d11"],
+  "d7": ["d4","nha-be","d8","binh-chanh"],
+  "d8": ["d4","d5","d6","d7"],
+  "d10": ["d3","d5","d11","tan-binh"],
+  "d11": ["d5","d6","d10","tan-phu"],
+  "d12": ["go-vap","hoc-mon","tan-binh","thu-duc"],
+  "binh-thanh": ["d1","phu-nhuan","go-vap","thu-duc"],
+  "binh-tan": ["d6","tan-phu","binh-chanh"],
+  "go-vap": ["binh-thanh","phu-nhuan","tan-binh","d12"],
+  "phu-nhuan": ["d1","d3","binh-thanh","tan-binh","go-vap"],
+  "tan-binh": ["phu-nhuan","d3","d10","tan-phu","go-vap"],
+  "tan-phu": ["tan-binh","d11","binh-tan"],
+  "thu-duc": ["binh-thanh","d12"],
+  "d2": ["binh-thanh","d1","d4"],
+  "d9": ["thu-duc","d2"],
+  "binh-chanh": ["binh-tan","d7","nha-be"],
+  "nha-be": ["d7","binh-chanh"],
+  "hoc-mon": ["d12","cu-chi"],
+  "cu-chi": ["hoc-mon"],
+  "can-gio": ["nha-be"]
+ }
+}

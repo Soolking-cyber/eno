@@ -1,0 +1,854 @@
+{"f":"ago","lang":"km","unit":"second","n":0,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"second","n":0.5,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"second","n":1,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"second","n":1.5,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"second","n":2,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"second","n":4,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"second","n":11,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"second","n":1e+21,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"second","n":null,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"minute","n":0,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"minute","n":0.5,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"minute","n":1,"out":"1 នាទីមុន"}
+{"f":"ago","lang":"km","unit":"minute","n":1.5,"out":"1.5 នាទីមុន"}
+{"f":"ago","lang":"km","unit":"minute","n":2,"out":"2 នាទីមុន"}
+{"f":"ago","lang":"km","unit":"minute","n":4,"out":"4 នាទីមុន"}
+{"f":"ago","lang":"km","unit":"minute","n":11,"out":"11 នាទីមុន"}
+{"f":"ago","lang":"km","unit":"minute","n":1e+21,"out":"1e+21 នាទីមុន"}
+{"f":"ago","lang":"km","unit":"minute","n":null,"out":"NaN នាទីមុន"}
+{"f":"ago","lang":"km","unit":"hour","n":0,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"hour","n":0.5,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"hour","n":1,"out":"1 ម៉ោងមុន"}
+{"f":"ago","lang":"km","unit":"hour","n":1.5,"out":"1.5 ម៉ោងមុន"}
+{"f":"ago","lang":"km","unit":"hour","n":2,"out":"2 ម៉ោងមុន"}
+{"f":"ago","lang":"km","unit":"hour","n":4,"out":"4 ម៉ោងមុន"}
+{"f":"ago","lang":"km","unit":"hour","n":11,"out":"11 ម៉ោងមុន"}
+{"f":"ago","lang":"km","unit":"hour","n":1e+21,"out":"1e+21 ម៉ោងមុន"}
+{"f":"ago","lang":"km","unit":"hour","n":null,"out":"NaN ម៉ោងមុន"}
+{"f":"ago","lang":"km","unit":"day","n":0,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"day","n":0.5,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"day","n":1,"out":"ម្សិលមិញ"}
+{"f":"ago","lang":"km","unit":"day","n":1.5,"out":"1.5 ថ្ងៃមុន"}
+{"f":"ago","lang":"km","unit":"day","n":2,"out":"ម្សិលម៉្ងៃ"}
+{"f":"ago","lang":"km","unit":"day","n":4,"out":"4 ថ្ងៃមុន"}
+{"f":"ago","lang":"km","unit":"day","n":11,"out":"11 ថ្ងៃមុន"}
+{"f":"ago","lang":"km","unit":"day","n":1e+21,"out":"1e+21 ថ្ងៃមុន"}
+{"f":"ago","lang":"km","unit":"day","n":null,"out":"NaN ថ្ងៃមុន"}
+{"f":"ago","lang":"km","unit":"month","n":0,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"month","n":0.5,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"month","n":1,"out":"ខែមុន"}
+{"f":"ago","lang":"km","unit":"month","n":1.5,"out":"1.5 ខែមុន"}
+{"f":"ago","lang":"km","unit":"month","n":2,"out":"2 ខែមុន"}
+{"f":"ago","lang":"km","unit":"month","n":4,"out":"4 ខែមុន"}
+{"f":"ago","lang":"km","unit":"month","n":11,"out":"11 ខែមុន"}
+{"f":"ago","lang":"km","unit":"month","n":1e+21,"out":"1e+21 ខែមុន"}
+{"f":"ago","lang":"km","unit":"month","n":null,"out":"NaN ខែមុន"}
+{"f":"ago","lang":"km","unit":"year","n":0,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"year","n":0.5,"out":"ឥឡូវ"}
+{"f":"ago","lang":"km","unit":"year","n":1,"out":"ឆ្នាំមុន"}
+{"f":"ago","lang":"km","unit":"year","n":1.5,"out":"1.5 ឆ្នាំមុន"}
+{"f":"ago","lang":"km","unit":"year","n":2,"out":"2 ឆ្នាំមុន"}
+{"f":"ago","lang":"km","unit":"year","n":4,"out":"4 ឆ្នាំមុន"}
+{"f":"ago","lang":"km","unit":"year","n":11,"out":"11 ឆ្នាំមុន"}
+{"f":"ago","lang":"km","unit":"year","n":1e+21,"out":"1e+21 ឆ្នាំមុន"}
+{"f":"ago","lang":"km","unit":"year","n":null,"out":"NaN ឆ្នាំមុន"}
+{"f":"ago","lang":"lo","unit":"second","n":0,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"second","n":0.5,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"second","n":1,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"second","n":1.5,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"second","n":2,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"second","n":4,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"second","n":11,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"second","n":1e+21,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"second","n":null,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"minute","n":0,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"minute","n":0.5,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"minute","n":1,"out":"1 ນທ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"minute","n":1.5,"out":"1.5 ນທ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"minute","n":2,"out":"2 ນທ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"minute","n":4,"out":"4 ນທ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"minute","n":11,"out":"11 ນທ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"minute","n":1e+21,"out":"1e+21 ນທ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"minute","n":null,"out":"NaN ນທ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"hour","n":0,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"hour","n":0.5,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"hour","n":1,"out":"1 ຊມ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"hour","n":1.5,"out":"1.5 ຊມ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"hour","n":2,"out":"2 ຊມ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"hour","n":4,"out":"4 ຊມ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"hour","n":11,"out":"11 ຊມ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"hour","n":1e+21,"out":"1e+21 ຊມ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"hour","n":null,"out":"NaN ຊມ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"day","n":0,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"day","n":0.5,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"day","n":1,"out":"ມື້ວານ"}
+{"f":"ago","lang":"lo","unit":"day","n":1.5,"out":"1.5 ມື້ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"day","n":2,"out":"ມື້ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"day","n":4,"out":"4 ມື້ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"day","n":11,"out":"11 ມື້ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"day","n":1e+21,"out":"1e+21 ມື້ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"day","n":null,"out":"NaN ມື້ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"month","n":0,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"month","n":0.5,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"month","n":1,"out":"ເດືອນແລ້ວ"}
+{"f":"ago","lang":"lo","unit":"month","n":1.5,"out":"1.5 ດ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"month","n":2,"out":"2 ດ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"month","n":4,"out":"4 ດ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"month","n":11,"out":"11 ດ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"month","n":1e+21,"out":"1e+21 ດ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"month","n":null,"out":"NaN ດ. ກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"year","n":0,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"year","n":0.5,"out":"ຕອນນີ້"}
+{"f":"ago","lang":"lo","unit":"year","n":1,"out":"ປີກາຍ"}
+{"f":"ago","lang":"lo","unit":"year","n":1.5,"out":"1.5 ປີກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"year","n":2,"out":"2 ປີກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"year","n":4,"out":"4 ປີກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"year","n":11,"out":"11 ປີກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"year","n":1e+21,"out":"1e+21 ປີກ່ອນ"}
+{"f":"ago","lang":"lo","unit":"year","n":null,"out":"NaN ປີກ່ອນ"}
+{"f":"ago","lang":"my","unit":"second","n":0,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"second","n":0.5,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"second","n":1,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"second","n":1.5,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"second","n":2,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"second","n":4,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"second","n":11,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"second","n":1e+21,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"second","n":null,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"minute","n":0,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"minute","n":0.5,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"minute","n":1,"out":"ပြီးခဲ့သည့် 1 မိနစ်"}
+{"f":"ago","lang":"my","unit":"minute","n":1.5,"out":"ပြီးခဲ့သည့် 1.5 မိနစ်"}
+{"f":"ago","lang":"my","unit":"minute","n":2,"out":"ပြီးခဲ့သည့် 2 မိနစ်"}
+{"f":"ago","lang":"my","unit":"minute","n":4,"out":"ပြီးခဲ့သည့် 4 မိနစ်"}
+{"f":"ago","lang":"my","unit":"minute","n":11,"out":"ပြီးခဲ့သည့် 11 မိနစ်"}
+{"f":"ago","lang":"my","unit":"minute","n":1e+21,"out":"ပြီးခဲ့သည့် 1e+21 မိနစ်"}
+{"f":"ago","lang":"my","unit":"minute","n":null,"out":"ပြီးခဲ့သည့် NaN မိနစ်"}
+{"f":"ago","lang":"my","unit":"hour","n":0,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"hour","n":0.5,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"hour","n":1,"out":"ပြီးခဲ့သည့် 1 နာရီ"}
+{"f":"ago","lang":"my","unit":"hour","n":1.5,"out":"ပြီးခဲ့သည့် 1.5 နာရီ"}
+{"f":"ago","lang":"my","unit":"hour","n":2,"out":"ပြီးခဲ့သည့် 2 နာရီ"}
+{"f":"ago","lang":"my","unit":"hour","n":4,"out":"ပြီးခဲ့သည့် 4 နာရီ"}
+{"f":"ago","lang":"my","unit":"hour","n":11,"out":"ပြီးခဲ့သည့် 11 နာရီ"}
+{"f":"ago","lang":"my","unit":"hour","n":1e+21,"out":"ပြီးခဲ့သည့် 1e+21 နာရီ"}
+{"f":"ago","lang":"my","unit":"hour","n":null,"out":"ပြီးခဲ့သည့် NaN နာရီ"}
+{"f":"ago","lang":"my","unit":"day","n":0,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"day","n":0.5,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"day","n":1,"out":"မနေ့က"}
+{"f":"ago","lang":"my","unit":"day","n":1.5,"out":"ပြီးခဲ့သည့် 1.5 ရက်"}
+{"f":"ago","lang":"my","unit":"day","n":2,"out":"တစ်နေ့က"}
+{"f":"ago","lang":"my","unit":"day","n":4,"out":"ပြီးခဲ့သည့် 4 ရက်"}
+{"f":"ago","lang":"my","unit":"day","n":11,"out":"ပြီးခဲ့သည့် 11 ရက်"}
+{"f":"ago","lang":"my","unit":"day","n":1e+21,"out":"ပြီးခဲ့သည့် 1e+21 ရက်"}
+{"f":"ago","lang":"my","unit":"day","n":null,"out":"ပြီးခဲ့သည့် NaN ရက်"}
+{"f":"ago","lang":"my","unit":"month","n":0,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"month","n":0.5,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"month","n":1,"out":"ပြီးခဲ့သည့်လ"}
+{"f":"ago","lang":"my","unit":"month","n":1.5,"out":"ပြီးခဲ့သည့် 1.5 လ"}
+{"f":"ago","lang":"my","unit":"month","n":2,"out":"ပြီးခဲ့သည့် 2 လ"}
+{"f":"ago","lang":"my","unit":"month","n":4,"out":"ပြီးခဲ့သည့် 4 လ"}
+{"f":"ago","lang":"my","unit":"month","n":11,"out":"ပြီးခဲ့သည့် 11 လ"}
+{"f":"ago","lang":"my","unit":"month","n":1e+21,"out":"ပြီးခဲ့သည့် 1e+21 လ"}
+{"f":"ago","lang":"my","unit":"month","n":null,"out":"ပြီးခဲ့သည့် NaN လ"}
+{"f":"ago","lang":"my","unit":"year","n":0,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"year","n":0.5,"out":"ယခု"}
+{"f":"ago","lang":"my","unit":"year","n":1,"out":"ယမန်နှစ်"}
+{"f":"ago","lang":"my","unit":"year","n":1.5,"out":"ပြီးခဲ့သည့် 1.5 နှစ်"}
+{"f":"ago","lang":"my","unit":"year","n":2,"out":"ပြီးခဲ့သည့် 2 နှစ်"}
+{"f":"ago","lang":"my","unit":"year","n":4,"out":"ပြီးခဲ့သည့် 4 နှစ်"}
+{"f":"ago","lang":"my","unit":"year","n":11,"out":"ပြီးခဲ့သည့် 11 နှစ်"}
+{"f":"ago","lang":"my","unit":"year","n":1e+21,"out":"ပြီးခဲ့သည့် 1e+21 နှစ်"}
+{"f":"ago","lang":"my","unit":"year","n":null,"out":"ပြီးခဲ့သည့် NaN နှစ်"}
+{"f":"ago","lang":"ta","unit":"second","n":0,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"second","n":0.5,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"second","n":1,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"second","n":1.5,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"second","n":2,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"second","n":4,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"second","n":11,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"second","n":1e+21,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"second","n":null,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"minute","n":0,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"minute","n":0.5,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"minute","n":1,"out":"1 நிமி. முன்"}
+{"f":"ago","lang":"ta","unit":"minute","n":1.5,"out":"1.5 நிமி. முன்"}
+{"f":"ago","lang":"ta","unit":"minute","n":2,"out":"2 நிமி. முன்"}
+{"f":"ago","lang":"ta","unit":"minute","n":4,"out":"4 நிமி. முன்"}
+{"f":"ago","lang":"ta","unit":"minute","n":11,"out":"11 நிமி. முன்"}
+{"f":"ago","lang":"ta","unit":"minute","n":1e+21,"out":"1e+21 நிமி. முன்"}
+{"f":"ago","lang":"ta","unit":"minute","n":null,"out":"NaN நிமி. முன்"}
+{"f":"ago","lang":"ta","unit":"hour","n":0,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"hour","n":0.5,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"hour","n":1,"out":"1 ம. முன்"}
+{"f":"ago","lang":"ta","unit":"hour","n":1.5,"out":"1.5 ம. முன்"}
+{"f":"ago","lang":"ta","unit":"hour","n":2,"out":"2 ம. முன்"}
+{"f":"ago","lang":"ta","unit":"hour","n":4,"out":"4 ம. முன்"}
+{"f":"ago","lang":"ta","unit":"hour","n":11,"out":"11 ம. முன்"}
+{"f":"ago","lang":"ta","unit":"hour","n":1e+21,"out":"1e+21 ம. முன்"}
+{"f":"ago","lang":"ta","unit":"hour","n":null,"out":"NaN ம. முன்"}
+{"f":"ago","lang":"ta","unit":"day","n":0,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"day","n":0.5,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"day","n":1,"out":"நேற்று"}
+{"f":"ago","lang":"ta","unit":"day","n":1.5,"out":"1.5 நாட்களுக்கு முன்"}
+{"f":"ago","lang":"ta","unit":"day","n":2,"out":"நேற்று முன்தினம்"}
+{"f":"ago","lang":"ta","unit":"day","n":4,"out":"4 நாட்களுக்கு முன்"}
+{"f":"ago","lang":"ta","unit":"day","n":11,"out":"11 நாட்களுக்கு முன்"}
+{"f":"ago","lang":"ta","unit":"day","n":1e+21,"out":"1e+21 நாட்களுக்கு முன்"}
+{"f":"ago","lang":"ta","unit":"day","n":null,"out":"NaN நாட்களுக்கு முன்"}
+{"f":"ago","lang":"ta","unit":"month","n":0,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"month","n":0.5,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"month","n":1,"out":"கடந்த மாதம்"}
+{"f":"ago","lang":"ta","unit":"month","n":1.5,"out":"1.5 மாத. முன்"}
+{"f":"ago","lang":"ta","unit":"month","n":2,"out":"2 மாத. முன்"}
+{"f":"ago","lang":"ta","unit":"month","n":4,"out":"4 மாத. முன்"}
+{"f":"ago","lang":"ta","unit":"month","n":11,"out":"11 மாத. முன்"}
+{"f":"ago","lang":"ta","unit":"month","n":1e+21,"out":"1e+21 மாத. முன்"}
+{"f":"ago","lang":"ta","unit":"month","n":null,"out":"NaN மாத. முன்"}
+{"f":"ago","lang":"ta","unit":"year","n":0,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"year","n":0.5,"out":"இப்போது"}
+{"f":"ago","lang":"ta","unit":"year","n":1,"out":"கடந்த ஆண்டு"}
+{"f":"ago","lang":"ta","unit":"year","n":1.5,"out":"1.5 ஆண்டுகளுக்கு முன்"}
+{"f":"ago","lang":"ta","unit":"year","n":2,"out":"2 ஆண்டுகளுக்கு முன்"}
+{"f":"ago","lang":"ta","unit":"year","n":4,"out":"4 ஆண்டுகளுக்கு முன்"}
+{"f":"ago","lang":"ta","unit":"year","n":11,"out":"11 ஆண்டுகளுக்கு முன்"}
+{"f":"ago","lang":"ta","unit":"year","n":1e+21,"out":"1e+21 ஆண்டுகளுக்கு முன்"}
+{"f":"ago","lang":"ta","unit":"year","n":null,"out":"NaN ஆண்டுகளுக்கு முன்"}
+{"f":"ago","lang":"zh-Hant","unit":"second","n":0,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"second","n":0.5,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"second","n":1,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"second","n":1.5,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"second","n":2,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"second","n":4,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"second","n":11,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"second","n":1e+21,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"second","n":null,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"minute","n":0,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"minute","n":0.5,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"minute","n":1,"out":"1 分鐘前"}
+{"f":"ago","lang":"zh-Hant","unit":"minute","n":1.5,"out":"1.5 分鐘前"}
+{"f":"ago","lang":"zh-Hant","unit":"minute","n":2,"out":"2 分鐘前"}
+{"f":"ago","lang":"zh-Hant","unit":"minute","n":4,"out":"4 分鐘前"}
+{"f":"ago","lang":"zh-Hant","unit":"minute","n":11,"out":"11 分鐘前"}
+{"f":"ago","lang":"zh-Hant","unit":"minute","n":1e+21,"out":"1e+21 分鐘前"}
+{"f":"ago","lang":"zh-Hant","unit":"minute","n":null,"out":"NaN 分鐘前"}
+{"f":"ago","lang":"zh-Hant","unit":"hour","n":0,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"hour","n":0.5,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"hour","n":1,"out":"1 小時前"}
+{"f":"ago","lang":"zh-Hant","unit":"hour","n":1.5,"out":"1.5 小時前"}
+{"f":"ago","lang":"zh-Hant","unit":"hour","n":2,"out":"2 小時前"}
+{"f":"ago","lang":"zh-Hant","unit":"hour","n":4,"out":"4 小時前"}
+{"f":"ago","lang":"zh-Hant","unit":"hour","n":11,"out":"11 小時前"}
+{"f":"ago","lang":"zh-Hant","unit":"hour","n":1e+21,"out":"1e+21 小時前"}
+{"f":"ago","lang":"zh-Hant","unit":"hour","n":null,"out":"NaN 小時前"}
+{"f":"ago","lang":"zh-Hant","unit":"day","n":0,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"day","n":0.5,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"day","n":1,"out":"昨天"}
+{"f":"ago","lang":"zh-Hant","unit":"day","n":1.5,"out":"1.5 天前"}
+{"f":"ago","lang":"zh-Hant","unit":"day","n":2,"out":"前天"}
+{"f":"ago","lang":"zh-Hant","unit":"day","n":4,"out":"4 天前"}
+{"f":"ago","lang":"zh-Hant","unit":"day","n":11,"out":"11 天前"}
+{"f":"ago","lang":"zh-Hant","unit":"day","n":1e+21,"out":"1e+21 天前"}
+{"f":"ago","lang":"zh-Hant","unit":"day","n":null,"out":"NaN 天前"}
+{"f":"ago","lang":"zh-Hant","unit":"month","n":0,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"month","n":0.5,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"month","n":1,"out":"上個月"}
+{"f":"ago","lang":"zh-Hant","unit":"month","n":1.5,"out":"1.5 個月前"}
+{"f":"ago","lang":"zh-Hant","unit":"month","n":2,"out":"2 個月前"}
+{"f":"ago","lang":"zh-Hant","unit":"month","n":4,"out":"4 個月前"}
+{"f":"ago","lang":"zh-Hant","unit":"month","n":11,"out":"11 個月前"}
+{"f":"ago","lang":"zh-Hant","unit":"month","n":1e+21,"out":"1e+21 個月前"}
+{"f":"ago","lang":"zh-Hant","unit":"month","n":null,"out":"NaN 個月前"}
+{"f":"ago","lang":"zh-Hant","unit":"year","n":0,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"year","n":0.5,"out":"現在"}
+{"f":"ago","lang":"zh-Hant","unit":"year","n":1,"out":"去年"}
+{"f":"ago","lang":"zh-Hant","unit":"year","n":1.5,"out":"1.5 年前"}
+{"f":"ago","lang":"zh-Hant","unit":"year","n":2,"out":"2 年前"}
+{"f":"ago","lang":"zh-Hant","unit":"year","n":4,"out":"4 年前"}
+{"f":"ago","lang":"zh-Hant","unit":"year","n":11,"out":"11 年前"}
+{"f":"ago","lang":"zh-Hant","unit":"year","n":1e+21,"out":"1e+21 年前"}
+{"f":"ago","lang":"zh-Hant","unit":"year","n":null,"out":"NaN 年前"}
+{"f":"ago","lang":"ar","unit":"second","n":4,"out":null}
+{"f":"ago","lang":"ar","unit":"minute","n":4,"out":null}
+{"f":"ago","lang":"ar","unit":"hour","n":4,"out":null}
+{"f":"ago","lang":"ar","unit":"day","n":4,"out":null}
+{"f":"ago","lang":"ar","unit":"month","n":4,"out":null}
+{"f":"ago","lang":"ar","unit":"year","n":4,"out":null}
+{"f":"ago","lang":"ru","unit":"second","n":4,"out":null}
+{"f":"ago","lang":"ru","unit":"minute","n":4,"out":null}
+{"f":"ago","lang":"ru","unit":"hour","n":4,"out":null}
+{"f":"ago","lang":"ru","unit":"day","n":4,"out":null}
+{"f":"ago","lang":"ru","unit":"month","n":4,"out":null}
+{"f":"ago","lang":"ru","unit":"year","n":4,"out":null}
+{"f":"ago","lang":"hi","unit":"second","n":4,"out":null}
+{"f":"ago","lang":"hi","unit":"minute","n":4,"out":null}
+{"f":"ago","lang":"hi","unit":"hour","n":4,"out":null}
+{"f":"ago","lang":"hi","unit":"day","n":4,"out":null}
+{"f":"ago","lang":"hi","unit":"month","n":4,"out":null}
+{"f":"ago","lang":"hi","unit":"year","n":4,"out":null}
+{"f":"ago","lang":"de","unit":"second","n":4,"out":null}
+{"f":"ago","lang":"de","unit":"minute","n":4,"out":null}
+{"f":"ago","lang":"de","unit":"hour","n":4,"out":null}
+{"f":"ago","lang":"de","unit":"day","n":4,"out":null}
+{"f":"ago","lang":"de","unit":"month","n":4,"out":null}
+{"f":"ago","lang":"de","unit":"year","n":4,"out":null}
+{"f":"ago","lang":"en","unit":"second","n":4,"out":null}
+{"f":"ago","lang":"en","unit":"minute","n":4,"out":null}
+{"f":"ago","lang":"en","unit":"hour","n":4,"out":null}
+{"f":"ago","lang":"en","unit":"day","n":4,"out":null}
+{"f":"ago","lang":"en","unit":"month","n":4,"out":null}
+{"f":"ago","lang":"en","unit":"year","n":4,"out":null}
+{"f":"ago","lang":"constructor","unit":"second","n":4,"out":null}
+{"f":"ago","lang":"constructor","unit":"minute","n":4,"out":null}
+{"f":"ago","lang":"constructor","unit":"hour","n":4,"out":null}
+{"f":"ago","lang":"constructor","unit":"day","n":4,"out":null}
+{"f":"ago","lang":"constructor","unit":"month","n":4,"out":null}
+{"f":"ago","lang":"constructor","unit":"year","n":4,"out":null}
+{"f":"ago","lang":"","unit":"second","n":4,"out":null}
+{"f":"ago","lang":"","unit":"minute","n":4,"out":null}
+{"f":"ago","lang":"","unit":"hour","n":4,"out":null}
+{"f":"ago","lang":"","unit":"day","n":4,"out":null}
+{"f":"ago","lang":"","unit":"month","n":4,"out":null}
+{"f":"ago","lang":"","unit":"year","n":4,"out":null}
+{"f":"compact","lang":"km","n":0,"long":false,"out":null}
+{"f":"compact","lang":"km","n":0,"long":true,"out":null}
+{"f":"compact","lang":"km","n":999999,"long":false,"out":null}
+{"f":"compact","lang":"km","n":999999,"long":true,"out":null}
+{"f":"compact","lang":"km","n":999999.9,"long":false,"out":null}
+{"f":"compact","lang":"km","n":999999.9,"long":true,"out":null}
+{"f":"compact","lang":"km","n":1000000,"long":false,"out":"1 លាន"}
+{"f":"compact","lang":"km","n":1000000,"long":true,"out":null}
+{"f":"compact","lang":"km","n":1234567,"long":false,"out":"1.234567 លាន"}
+{"f":"compact","lang":"km","n":1234567,"long":true,"out":null}
+{"f":"compact","lang":"km","n":1500000,"long":false,"out":"1.5 លាន"}
+{"f":"compact","lang":"km","n":1500000,"long":true,"out":null}
+{"f":"compact","lang":"km","n":9999999,"long":false,"out":"9.999999 លាន"}
+{"f":"compact","lang":"km","n":9999999,"long":true,"out":null}
+{"f":"compact","lang":"km","n":10000000,"long":false,"out":"10 លាន"}
+{"f":"compact","lang":"km","n":10000000,"long":true,"out":null}
+{"f":"compact","lang":"km","n":12500000,"long":false,"out":"12.5 លាន"}
+{"f":"compact","lang":"km","n":12500000,"long":true,"out":null}
+{"f":"compact","lang":"km","n":27990000,"long":false,"out":"27.99 លាន"}
+{"f":"compact","lang":"km","n":27990000,"long":true,"out":null}
+{"f":"compact","lang":"km","n":123456789,"long":false,"out":"123.456789 លាន"}
+{"f":"compact","lang":"km","n":123456789,"long":true,"out":null}
+{"f":"compact","lang":"km","n":500000000,"long":false,"out":"500 លាន"}
+{"f":"compact","lang":"km","n":500000000,"long":true,"out":null}
+{"f":"compact","lang":"km","n":999999999,"long":false,"out":"999.999999 លាន"}
+{"f":"compact","lang":"km","n":999999999,"long":true,"out":null}
+{"f":"compact","lang":"km","n":1000000000,"long":false,"out":"1,000 លាន"}
+{"f":"compact","lang":"km","n":1000000000,"long":true,"out":"1 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":1250000000,"long":false,"out":"1,250 លាន"}
+{"f":"compact","lang":"km","n":1250000000,"long":true,"out":"1.25 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":2000000000,"long":false,"out":"2,000 លាន"}
+{"f":"compact","lang":"km","n":2000000000,"long":true,"out":"2 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":25000000000,"long":false,"out":"25,000 លាន"}
+{"f":"compact","lang":"km","n":25000000000,"long":true,"out":"25 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":1234567890123,"long":false,"out":"1,234,567.890123 លាន"}
+{"f":"compact","lang":"km","n":1234567890123,"long":true,"out":"1,234.56789 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":1234567800000000,"long":false,"out":"1,234,567,800 លាន"}
+{"f":"compact","lang":"km","n":1234567800000000,"long":true,"out":"1,234,567.8 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":1e+21,"long":false,"out":"1,000,000,000,000,000 លាន"}
+{"f":"compact","lang":"km","n":1e+21,"long":true,"out":"1,000,000,000,000 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":1e+300,"long":false,"out":"1,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000 លាន"}
+{"f":"compact","lang":"km","n":1e+300,"long":true,"out":"1,000,000,000,000,000,100,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":1223159931.2857144,"long":false,"out":"1,223.159931 លាន"}
+{"f":"compact","lang":"km","n":1223159931.2857144,"long":true,"out":"1.22316 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":1873649441.142857,"long":false,"out":"1,873.649441 លាន"}
+{"f":"compact","lang":"km","n":1873649441.142857,"long":true,"out":"1.873649 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":684026504.2857143,"long":false,"out":"684.026504 លាន"}
+{"f":"compact","lang":"km","n":684026504.2857143,"long":true,"out":null}
+{"f":"compact","lang":"km","n":1831241428.857143,"long":false,"out":"1,831.241429 លាន"}
+{"f":"compact","lang":"km","n":1831241428.857143,"long":true,"out":"1.831241 ប៊ីលាន"}
+{"f":"compact","lang":"km","n":699143997,"long":false,"out":"699.143997 លាន"}
+{"f":"compact","lang":"km","n":699143997,"long":true,"out":null}
+{"f":"compact","lang":"km","n":1790885477.857143,"long":false,"out":"1,790.885478 លាន"}
+{"f":"compact","lang":"km","n":1790885477.857143,"long":true,"out":"1.790885 ប៊ីលាន"}
+{"f":"compact","lang":"lo","n":0,"long":false,"out":null}
+{"f":"compact","lang":"lo","n":0,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":999999,"long":false,"out":null}
+{"f":"compact","lang":"lo","n":999999,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":999999.9,"long":false,"out":null}
+{"f":"compact","lang":"lo","n":999999.9,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":1000000,"long":false,"out":"1 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1000000,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":1234567,"long":false,"out":"1,234567 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1234567,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":1500000,"long":false,"out":"1,5 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1500000,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":9999999,"long":false,"out":"9,999999 ລ້ານ"}
+{"f":"compact","lang":"lo","n":9999999,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":10000000,"long":false,"out":"10 ລ້ານ"}
+{"f":"compact","lang":"lo","n":10000000,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":12500000,"long":false,"out":"12,5 ລ້ານ"}
+{"f":"compact","lang":"lo","n":12500000,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":27990000,"long":false,"out":"27,99 ລ້ານ"}
+{"f":"compact","lang":"lo","n":27990000,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":123456789,"long":false,"out":"123,456789 ລ້ານ"}
+{"f":"compact","lang":"lo","n":123456789,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":500000000,"long":false,"out":"500 ລ້ານ"}
+{"f":"compact","lang":"lo","n":500000000,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":999999999,"long":false,"out":"999,999999 ລ້ານ"}
+{"f":"compact","lang":"lo","n":999999999,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":1000000000,"long":false,"out":"1.000 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1000000000,"long":true,"out":"1 ຕື້"}
+{"f":"compact","lang":"lo","n":1250000000,"long":false,"out":"1.250 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1250000000,"long":true,"out":"1,25 ຕື້"}
+{"f":"compact","lang":"lo","n":2000000000,"long":false,"out":"2.000 ລ້ານ"}
+{"f":"compact","lang":"lo","n":2000000000,"long":true,"out":"2 ຕື້"}
+{"f":"compact","lang":"lo","n":25000000000,"long":false,"out":"25.000 ລ້ານ"}
+{"f":"compact","lang":"lo","n":25000000000,"long":true,"out":"25 ຕື້"}
+{"f":"compact","lang":"lo","n":1234567890123,"long":false,"out":"1.234.567,890123 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1234567890123,"long":true,"out":"1.234,56789 ຕື້"}
+{"f":"compact","lang":"lo","n":1234567800000000,"long":false,"out":"1.234.567.800 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1234567800000000,"long":true,"out":"1.234.567,8 ຕື້"}
+{"f":"compact","lang":"lo","n":1e+21,"long":false,"out":"1.000.000.000.000.000 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1e+21,"long":true,"out":"1.000.000.000.000 ຕື້"}
+{"f":"compact","lang":"lo","n":1e+300,"long":false,"out":"1.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1e+300,"long":true,"out":"1.000.000.000.000.000.100.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000.000 ຕື້"}
+{"f":"compact","lang":"lo","n":1223159931.2857144,"long":false,"out":"1.223,159931 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1223159931.2857144,"long":true,"out":"1,22316 ຕື້"}
+{"f":"compact","lang":"lo","n":1873649441.142857,"long":false,"out":"1.873,649441 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1873649441.142857,"long":true,"out":"1,873649 ຕື້"}
+{"f":"compact","lang":"lo","n":684026504.2857143,"long":false,"out":"684,026504 ລ້ານ"}
+{"f":"compact","lang":"lo","n":684026504.2857143,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":1831241428.857143,"long":false,"out":"1.831,241429 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1831241428.857143,"long":true,"out":"1,831241 ຕື້"}
+{"f":"compact","lang":"lo","n":699143997,"long":false,"out":"699,143997 ລ້ານ"}
+{"f":"compact","lang":"lo","n":699143997,"long":true,"out":null}
+{"f":"compact","lang":"lo","n":1790885477.857143,"long":false,"out":"1.790,885478 ລ້ານ"}
+{"f":"compact","lang":"lo","n":1790885477.857143,"long":true,"out":"1,790885 ຕື້"}
+{"f":"compact","lang":"my","n":0,"long":false,"out":null}
+{"f":"compact","lang":"my","n":0,"long":true,"out":null}
+{"f":"compact","lang":"my","n":999999,"long":false,"out":null}
+{"f":"compact","lang":"my","n":999999,"long":true,"out":null}
+{"f":"compact","lang":"my","n":999999.9,"long":false,"out":null}
+{"f":"compact","lang":"my","n":999999.9,"long":true,"out":null}
+{"f":"compact","lang":"my","n":1000000,"long":false,"out":"1 သန်း"}
+{"f":"compact","lang":"my","n":1000000,"long":true,"out":null}
+{"f":"compact","lang":"my","n":1234567,"long":false,"out":"1.234567 သန်း"}
+{"f":"compact","lang":"my","n":1234567,"long":true,"out":null}
+{"f":"compact","lang":"my","n":1500000,"long":false,"out":"1.5 သန်း"}
+{"f":"compact","lang":"my","n":1500000,"long":true,"out":null}
+{"f":"compact","lang":"my","n":9999999,"long":false,"out":"9.999999 သန်း"}
+{"f":"compact","lang":"my","n":9999999,"long":true,"out":null}
+{"f":"compact","lang":"my","n":10000000,"long":false,"out":"1 ကုဋေ"}
+{"f":"compact","lang":"my","n":10000000,"long":true,"out":"1 ကုဋေ"}
+{"f":"compact","lang":"my","n":12500000,"long":false,"out":"1.25 ကုဋေ"}
+{"f":"compact","lang":"my","n":12500000,"long":true,"out":"1.25 ကုဋေ"}
+{"f":"compact","lang":"my","n":27990000,"long":false,"out":"2.799 ကုဋေ"}
+{"f":"compact","lang":"my","n":27990000,"long":true,"out":"2.799 ကုဋေ"}
+{"f":"compact","lang":"my","n":123456789,"long":false,"out":"12.345679 ကုဋေ"}
+{"f":"compact","lang":"my","n":123456789,"long":true,"out":"12.345679 ကုဋေ"}
+{"f":"compact","lang":"my","n":500000000,"long":false,"out":"50 ကုဋေ"}
+{"f":"compact","lang":"my","n":500000000,"long":true,"out":"50 ကုဋေ"}
+{"f":"compact","lang":"my","n":999999999,"long":false,"out":"100 ကုဋေ"}
+{"f":"compact","lang":"my","n":999999999,"long":true,"out":"100 ကုဋေ"}
+{"f":"compact","lang":"my","n":1000000000,"long":false,"out":"100 ကုဋေ"}
+{"f":"compact","lang":"my","n":1000000000,"long":true,"out":"100 ကုဋေ"}
+{"f":"compact","lang":"my","n":1250000000,"long":false,"out":"125 ကုဋေ"}
+{"f":"compact","lang":"my","n":1250000000,"long":true,"out":"125 ကုဋေ"}
+{"f":"compact","lang":"my","n":2000000000,"long":false,"out":"200 ကုဋေ"}
+{"f":"compact","lang":"my","n":2000000000,"long":true,"out":"200 ကုဋေ"}
+{"f":"compact","lang":"my","n":25000000000,"long":false,"out":"2,500 ကုဋေ"}
+{"f":"compact","lang":"my","n":25000000000,"long":true,"out":"2,500 ကုဋေ"}
+{"f":"compact","lang":"my","n":1234567890123,"long":false,"out":"123,456.789012 ကုဋေ"}
+{"f":"compact","lang":"my","n":1234567890123,"long":true,"out":"123,456.789012 ကုဋေ"}
+{"f":"compact","lang":"my","n":1234567800000000,"long":false,"out":"123,456,780 ကုဋေ"}
+{"f":"compact","lang":"my","n":1234567800000000,"long":true,"out":"123,456,780 ကုဋေ"}
+{"f":"compact","lang":"my","n":1e+21,"long":false,"out":"100,000,000,000,000 ကုဋေ"}
+{"f":"compact","lang":"my","n":1e+21,"long":true,"out":"100,000,000,000,000 ကုဋေ"}
+{"f":"compact","lang":"my","n":1e+300,"long":false,"out":"100,000,000,000,000,010,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000 ကုဋေ"}
+{"f":"compact","lang":"my","n":1e+300,"long":true,"out":"100,000,000,000,000,010,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000 ကုဋေ"}
+{"f":"compact","lang":"my","n":1223159931.2857144,"long":false,"out":"122.315993 ကုဋေ"}
+{"f":"compact","lang":"my","n":1223159931.2857144,"long":true,"out":"122.315993 ကုဋေ"}
+{"f":"compact","lang":"my","n":1873649441.142857,"long":false,"out":"187.364944 ကုဋေ"}
+{"f":"compact","lang":"my","n":1873649441.142857,"long":true,"out":"187.364944 ကုဋေ"}
+{"f":"compact","lang":"my","n":684026504.2857143,"long":false,"out":"68.40265 ကုဋေ"}
+{"f":"compact","lang":"my","n":684026504.2857143,"long":true,"out":"68.40265 ကုဋေ"}
+{"f":"compact","lang":"my","n":1831241428.857143,"long":false,"out":"183.124143 ကုဋေ"}
+{"f":"compact","lang":"my","n":1831241428.857143,"long":true,"out":"183.124143 ကုဋေ"}
+{"f":"compact","lang":"my","n":699143997,"long":false,"out":"69.9144 ကုဋေ"}
+{"f":"compact","lang":"my","n":699143997,"long":true,"out":"69.9144 ကုဋေ"}
+{"f":"compact","lang":"my","n":1790885477.857143,"long":false,"out":"179.088548 ကုဋေ"}
+{"f":"compact","lang":"my","n":1790885477.857143,"long":true,"out":"179.088548 ကုဋေ"}
+{"f":"compact","lang":"ta","n":0,"long":false,"out":null}
+{"f":"compact","lang":"ta","n":0,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":999999,"long":false,"out":null}
+{"f":"compact","lang":"ta","n":999999,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":999999.9,"long":false,"out":null}
+{"f":"compact","lang":"ta","n":999999.9,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":1000000,"long":false,"out":"1மி"}
+{"f":"compact","lang":"ta","n":1000000,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":1234567,"long":false,"out":"1.234567மி"}
+{"f":"compact","lang":"ta","n":1234567,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":1500000,"long":false,"out":"1.5மி"}
+{"f":"compact","lang":"ta","n":1500000,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":9999999,"long":false,"out":"9.999999மி"}
+{"f":"compact","lang":"ta","n":9999999,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":10000000,"long":false,"out":"10மி"}
+{"f":"compact","lang":"ta","n":10000000,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":12500000,"long":false,"out":"12.5மி"}
+{"f":"compact","lang":"ta","n":12500000,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":27990000,"long":false,"out":"27.99மி"}
+{"f":"compact","lang":"ta","n":27990000,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":123456789,"long":false,"out":"123.456789மி"}
+{"f":"compact","lang":"ta","n":123456789,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":500000000,"long":false,"out":"500மி"}
+{"f":"compact","lang":"ta","n":500000000,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":999999999,"long":false,"out":"999.999999மி"}
+{"f":"compact","lang":"ta","n":999999999,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":1000000000,"long":false,"out":"1,000மி"}
+{"f":"compact","lang":"ta","n":1000000000,"long":true,"out":"1 பில்லியன்"}
+{"f":"compact","lang":"ta","n":1250000000,"long":false,"out":"1,250மி"}
+{"f":"compact","lang":"ta","n":1250000000,"long":true,"out":"1.25 பில்லியன்"}
+{"f":"compact","lang":"ta","n":2000000000,"long":false,"out":"2,000மி"}
+{"f":"compact","lang":"ta","n":2000000000,"long":true,"out":"2 பில்லியன்"}
+{"f":"compact","lang":"ta","n":25000000000,"long":false,"out":"25,000மி"}
+{"f":"compact","lang":"ta","n":25000000000,"long":true,"out":"25 பில்லியன்"}
+{"f":"compact","lang":"ta","n":1234567890123,"long":false,"out":"1,234,567.890123மி"}
+{"f":"compact","lang":"ta","n":1234567890123,"long":true,"out":"1,234.56789 பில்லியன்"}
+{"f":"compact","lang":"ta","n":1234567800000000,"long":false,"out":"1,234,567,800மி"}
+{"f":"compact","lang":"ta","n":1234567800000000,"long":true,"out":"1,234,567.8 பில்லியன்"}
+{"f":"compact","lang":"ta","n":1e+21,"long":false,"out":"1,000,000,000,000,000மி"}
+{"f":"compact","lang":"ta","n":1e+21,"long":true,"out":"1,000,000,000,000 பில்லியன்"}
+{"f":"compact","lang":"ta","n":1e+300,"long":false,"out":"1,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000மி"}
+{"f":"compact","lang":"ta","n":1e+300,"long":true,"out":"1,000,000,000,000,000,100,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000,000 பில்லியன்"}
+{"f":"compact","lang":"ta","n":1223159931.2857144,"long":false,"out":"1,223.159931மி"}
+{"f":"compact","lang":"ta","n":1223159931.2857144,"long":true,"out":"1.22316 பில்லியன்"}
+{"f":"compact","lang":"ta","n":1873649441.142857,"long":false,"out":"1,873.649441மி"}
+{"f":"compact","lang":"ta","n":1873649441.142857,"long":true,"out":"1.873649 பில்லியன்"}
+{"f":"compact","lang":"ta","n":684026504.2857143,"long":false,"out":"684.026504மி"}
+{"f":"compact","lang":"ta","n":684026504.2857143,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":1831241428.857143,"long":false,"out":"1,831.241429மி"}
+{"f":"compact","lang":"ta","n":1831241428.857143,"long":true,"out":"1.831241 பில்லியன்"}
+{"f":"compact","lang":"ta","n":699143997,"long":false,"out":"699.143997மி"}
+{"f":"compact","lang":"ta","n":699143997,"long":true,"out":null}
+{"f":"compact","lang":"ta","n":1790885477.857143,"long":false,"out":"1,790.885478மி"}
+{"f":"compact","lang":"ta","n":1790885477.857143,"long":true,"out":"1.790885 பில்லியன்"}
+{"f":"compact","lang":"zh-Hant","n":2000000000,"long":false,"out":null}
+{"f":"compact","lang":"zh-Hant","n":2000000000,"long":true,"out":null}
+{"f":"compact","lang":"de","n":2000000000,"long":false,"out":null}
+{"f":"compact","lang":"de","n":2000000000,"long":true,"out":null}
+{"f":"compact","lang":"constructor","n":2000000000,"long":false,"out":null}
+{"f":"compact","lang":"constructor","n":2000000000,"long":true,"out":null}
+{"f":"date","lang":"km","m":3,"long":true,"out":"មីនា"}
+{"f":"date","lang":"km","m":3,"long":false,"out":"មីនា"}
+{"f":"date","lang":"km","m":3,"d":4,"long":true,"out":"4 មីនា"}
+{"f":"date","lang":"km","m":3,"d":4,"long":false,"out":"4 មីនា"}
+{"f":"date","lang":"km","y":2026,"m":3,"long":true,"out":"មីនា 2026"}
+{"f":"date","lang":"km","y":2026,"m":3,"long":false,"out":"មីនា 2026"}
+{"f":"date","lang":"km","y":2026,"m":3,"d":4,"long":true,"out":"4 មីនា 2026"}
+{"f":"date","lang":"km","y":2026,"m":3,"d":4,"long":false,"out":"4 មីនា 2026"}
+{"f":"date","lang":"km","m":12,"long":true,"out":"ធ្នូ"}
+{"f":"date","lang":"km","m":12,"long":false,"out":"ធ្នូ"}
+{"f":"date","lang":"km","m":12,"d":4,"long":true,"out":"4 ធ្នូ"}
+{"f":"date","lang":"km","m":12,"d":4,"long":false,"out":"4 ធ្នូ"}
+{"f":"date","lang":"km","y":2026,"m":12,"long":true,"out":"ធ្នូ 2026"}
+{"f":"date","lang":"km","y":2026,"m":12,"long":false,"out":"ធ្នូ 2026"}
+{"f":"date","lang":"km","y":2026,"m":12,"d":4,"long":true,"out":"4 ធ្នូ 2026"}
+{"f":"date","lang":"km","y":2026,"m":12,"d":4,"long":false,"out":"4 ធ្នូ 2026"}
+{"f":"date","lang":"km","m":0,"long":true}
+{"f":"date","lang":"km","m":0,"long":false}
+{"f":"date","lang":"km","m":0,"d":4,"long":true,"out":"4 undefined"}
+{"f":"date","lang":"km","m":0,"d":4,"long":false,"out":"4 undefined"}
+{"f":"date","lang":"km","y":2026,"m":0,"long":true,"out":"undefined 2026"}
+{"f":"date","lang":"km","y":2026,"m":0,"long":false,"out":"undefined 2026"}
+{"f":"date","lang":"km","y":2026,"m":0,"d":4,"long":true,"out":"4 undefined 2026"}
+{"f":"date","lang":"km","y":2026,"m":0,"d":4,"long":false,"out":"4 undefined 2026"}
+{"f":"date","lang":"km","m":13,"long":true}
+{"f":"date","lang":"km","m":13,"long":false}
+{"f":"date","lang":"km","m":13,"d":4,"long":true,"out":"4 undefined"}
+{"f":"date","lang":"km","m":13,"d":4,"long":false,"out":"4 undefined"}
+{"f":"date","lang":"km","y":2026,"m":13,"long":true,"out":"undefined 2026"}
+{"f":"date","lang":"km","y":2026,"m":13,"long":false,"out":"undefined 2026"}
+{"f":"date","lang":"km","y":2026,"m":13,"d":4,"long":true,"out":"4 undefined 2026"}
+{"f":"date","lang":"km","y":2026,"m":13,"d":4,"long":false,"out":"4 undefined 2026"}
+{"f":"date","lang":"lo","m":3,"long":true,"out":"ມີນາ"}
+{"f":"date","lang":"lo","m":3,"long":false,"out":"ມ.ນ."}
+{"f":"date","lang":"lo","m":3,"d":4,"long":true,"out":"4 ມີນາ"}
+{"f":"date","lang":"lo","m":3,"d":4,"long":false,"out":"4 ມ.ນ."}
+{"f":"date","lang":"lo","y":2026,"m":3,"long":true,"out":"ມີນາ 2026"}
+{"f":"date","lang":"lo","y":2026,"m":3,"long":false,"out":"ມ.ນ. 2026"}
+{"f":"date","lang":"lo","y":2026,"m":3,"d":4,"long":true,"out":"4 ມີນາ 2026"}
+{"f":"date","lang":"lo","y":2026,"m":3,"d":4,"long":false,"out":"4 ມ.ນ. 2026"}
+{"f":"date","lang":"lo","m":12,"long":true,"out":"ທັນວາ"}
+{"f":"date","lang":"lo","m":12,"long":false,"out":"ທ.ວ."}
+{"f":"date","lang":"lo","m":12,"d":4,"long":true,"out":"4 ທັນວາ"}
+{"f":"date","lang":"lo","m":12,"d":4,"long":false,"out":"4 ທ.ວ."}
+{"f":"date","lang":"lo","y":2026,"m":12,"long":true,"out":"ທັນວາ 2026"}
+{"f":"date","lang":"lo","y":2026,"m":12,"long":false,"out":"ທ.ວ. 2026"}
+{"f":"date","lang":"lo","y":2026,"m":12,"d":4,"long":true,"out":"4 ທັນວາ 2026"}
+{"f":"date","lang":"lo","y":2026,"m":12,"d":4,"long":false,"out":"4 ທ.ວ. 2026"}
+{"f":"date","lang":"lo","m":0,"long":true}
+{"f":"date","lang":"lo","m":0,"long":false}
+{"f":"date","lang":"lo","m":0,"d":4,"long":true,"out":"4 undefined"}
+{"f":"date","lang":"lo","m":0,"d":4,"long":false,"out":"4 undefined"}
+{"f":"date","lang":"lo","y":2026,"m":0,"long":true,"out":"undefined 2026"}
+{"f":"date","lang":"lo","y":2026,"m":0,"long":false,"out":"undefined 2026"}
+{"f":"date","lang":"lo","y":2026,"m":0,"d":4,"long":true,"out":"4 undefined 2026"}
+{"f":"date","lang":"lo","y":2026,"m":0,"d":4,"long":false,"out":"4 undefined 2026"}
+{"f":"date","lang":"lo","m":13,"long":true}
+{"f":"date","lang":"lo","m":13,"long":false}
+{"f":"date","lang":"lo","m":13,"d":4,"long":true,"out":"4 undefined"}
+{"f":"date","lang":"lo","m":13,"d":4,"long":false,"out":"4 undefined"}
+{"f":"date","lang":"lo","y":2026,"m":13,"long":true,"out":"undefined 2026"}
+{"f":"date","lang":"lo","y":2026,"m":13,"long":false,"out":"undefined 2026"}
+{"f":"date","lang":"lo","y":2026,"m":13,"d":4,"long":true,"out":"4 undefined 2026"}
+{"f":"date","lang":"lo","y":2026,"m":13,"d":4,"long":false,"out":"4 undefined 2026"}
+{"f":"date","lang":"my","m":3,"long":true,"out":"မတ်"}
+{"f":"date","lang":"my","m":3,"long":false,"out":"မတ်"}
+{"f":"date","lang":"my","m":3,"d":4,"long":true,"out":"မတ် 4"}
+{"f":"date","lang":"my","m":3,"d":4,"long":false,"out":"မတ် 4"}
+{"f":"date","lang":"my","y":2026,"m":3,"long":true,"out":"2026 မတ်"}
+{"f":"date","lang":"my","y":2026,"m":3,"long":false,"out":"2026 မတ်"}
+{"f":"date","lang":"my","y":2026,"m":3,"d":4,"long":true,"out":"2026 မတ် 4"}
+{"f":"date","lang":"my","y":2026,"m":3,"d":4,"long":false,"out":"2026 မတ် 4"}
+{"f":"date","lang":"my","m":12,"long":true,"out":"ဒီဇင်ဘာ"}
+{"f":"date","lang":"my","m":12,"long":false,"out":"ဒီ"}
+{"f":"date","lang":"my","m":12,"d":4,"long":true,"out":"ဒီဇင်ဘာ 4"}
+{"f":"date","lang":"my","m":12,"d":4,"long":false,"out":"ဒီ 4"}
+{"f":"date","lang":"my","y":2026,"m":12,"long":true,"out":"2026 ဒီဇင်ဘာ"}
+{"f":"date","lang":"my","y":2026,"m":12,"long":false,"out":"2026 ဒီ"}
+{"f":"date","lang":"my","y":2026,"m":12,"d":4,"long":true,"out":"2026 ဒီဇင်ဘာ 4"}
+{"f":"date","lang":"my","y":2026,"m":12,"d":4,"long":false,"out":"2026 ဒီ 4"}
+{"f":"date","lang":"my","m":0,"long":true,"out":""}
+{"f":"date","lang":"my","m":0,"long":false,"out":""}
+{"f":"date","lang":"my","m":0,"d":4,"long":true,"out":"4"}
+{"f":"date","lang":"my","m":0,"d":4,"long":false,"out":"4"}
+{"f":"date","lang":"my","y":2026,"m":0,"long":true,"out":"2026"}
+{"f":"date","lang":"my","y":2026,"m":0,"long":false,"out":"2026"}
+{"f":"date","lang":"my","y":2026,"m":0,"d":4,"long":true,"out":"2026 4"}
+{"f":"date","lang":"my","y":2026,"m":0,"d":4,"long":false,"out":"2026 4"}
+{"f":"date","lang":"my","m":13,"long":true,"out":""}
+{"f":"date","lang":"my","m":13,"long":false,"out":""}
+{"f":"date","lang":"my","m":13,"d":4,"long":true,"out":"4"}
+{"f":"date","lang":"my","m":13,"d":4,"long":false,"out":"4"}
+{"f":"date","lang":"my","y":2026,"m":13,"long":true,"out":"2026"}
+{"f":"date","lang":"my","y":2026,"m":13,"long":false,"out":"2026"}
+{"f":"date","lang":"my","y":2026,"m":13,"d":4,"long":true,"out":"2026 4"}
+{"f":"date","lang":"my","y":2026,"m":13,"d":4,"long":false,"out":"2026 4"}
+{"f":"date","lang":"ar","m":3,"long":true,"out":"مارس"}
+{"f":"date","lang":"ar","m":3,"long":false,"out":"مارس"}
+{"f":"date","lang":"ar","m":3,"d":4,"long":true,"out":"4 مارس"}
+{"f":"date","lang":"ar","m":3,"d":4,"long":false,"out":"4 مارس"}
+{"f":"date","lang":"ar","y":2026,"m":3,"long":true,"out":"مارس 2026"}
+{"f":"date","lang":"ar","y":2026,"m":3,"long":false,"out":"مارس 2026"}
+{"f":"date","lang":"ar","y":2026,"m":3,"d":4,"long":true,"out":"4 مارس 2026"}
+{"f":"date","lang":"ar","y":2026,"m":3,"d":4,"long":false,"out":"4 مارس 2026"}
+{"f":"date","lang":"ar","m":12,"long":true,"out":"ديسمبر"}
+{"f":"date","lang":"ar","m":12,"long":false,"out":"ديسمبر"}
+{"f":"date","lang":"ar","m":12,"d":4,"long":true,"out":"4 ديسمبر"}
+{"f":"date","lang":"ar","m":12,"d":4,"long":false,"out":"4 ديسمبر"}
+{"f":"date","lang":"ar","y":2026,"m":12,"long":true,"out":"ديسمبر 2026"}
+{"f":"date","lang":"ar","y":2026,"m":12,"long":false,"out":"ديسمبر 2026"}
+{"f":"date","lang":"ar","y":2026,"m":12,"d":4,"long":true,"out":"4 ديسمبر 2026"}
+{"f":"date","lang":"ar","y":2026,"m":12,"d":4,"long":false,"out":"4 ديسمبر 2026"}
+{"f":"date","lang":"ar","m":0,"long":true}
+{"f":"date","lang":"ar","m":0,"long":false}
+{"f":"date","lang":"ar","m":0,"d":4,"long":true,"out":"4 undefined"}
+{"f":"date","lang":"ar","m":0,"d":4,"long":false,"out":"4 undefined"}
+{"f":"date","lang":"ar","y":2026,"m":0,"long":true,"out":"undefined 2026"}
+{"f":"date","lang":"ar","y":2026,"m":0,"long":false,"out":"undefined 2026"}
+{"f":"date","lang":"ar","y":2026,"m":0,"d":4,"long":true,"out":"4 undefined 2026"}
+{"f":"date","lang":"ar","y":2026,"m":0,"d":4,"long":false,"out":"4 undefined 2026"}
+{"f":"date","lang":"ar","m":13,"long":true}
+{"f":"date","lang":"ar","m":13,"long":false}
+{"f":"date","lang":"ar","m":13,"d":4,"long":true,"out":"4 undefined"}
+{"f":"date","lang":"ar","m":13,"d":4,"long":false,"out":"4 undefined"}
+{"f":"date","lang":"ar","y":2026,"m":13,"long":true,"out":"undefined 2026"}
+{"f":"date","lang":"ar","y":2026,"m":13,"long":false,"out":"undefined 2026"}
+{"f":"date","lang":"ar","y":2026,"m":13,"d":4,"long":true,"out":"4 undefined 2026"}
+{"f":"date","lang":"ar","y":2026,"m":13,"d":4,"long":false,"out":"4 undefined 2026"}
+{"f":"date","lang":"ta","m":3,"long":true,"out":null}
+{"f":"date","lang":"ta","m":3,"long":false,"out":"மார்."}
+{"f":"date","lang":"ta","m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ta","m":3,"d":4,"long":false,"out":"மார். 4"}
+{"f":"date","lang":"ta","y":2026,"m":3,"long":true,"out":null}
+{"f":"date","lang":"ta","y":2026,"m":3,"long":false,"out":"மார். 2026"}
+{"f":"date","lang":"ta","y":2026,"m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ta","y":2026,"m":3,"d":4,"long":false,"out":"4 மார்., 2026"}
+{"f":"date","lang":"ta","m":12,"long":true,"out":null}
+{"f":"date","lang":"ta","m":12,"long":false,"out":"டிச."}
+{"f":"date","lang":"ta","m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ta","m":12,"d":4,"long":false,"out":"டிச. 4"}
+{"f":"date","lang":"ta","y":2026,"m":12,"long":true,"out":null}
+{"f":"date","lang":"ta","y":2026,"m":12,"long":false,"out":"டிச. 2026"}
+{"f":"date","lang":"ta","y":2026,"m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ta","y":2026,"m":12,"d":4,"long":false,"out":"4 டிச., 2026"}
+{"f":"date","lang":"ta","m":0,"long":true,"out":null}
+{"f":"date","lang":"ta","m":0,"long":false}
+{"f":"date","lang":"ta","m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ta","m":0,"d":4,"long":false,"out":"undefined 4"}
+{"f":"date","lang":"ta","y":2026,"m":0,"long":true,"out":null}
+{"f":"date","lang":"ta","y":2026,"m":0,"long":false,"out":"undefined 2026"}
+{"f":"date","lang":"ta","y":2026,"m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ta","y":2026,"m":0,"d":4,"long":false,"out":"4 undefined, 2026"}
+{"f":"date","lang":"ta","m":13,"long":true,"out":null}
+{"f":"date","lang":"ta","m":13,"long":false}
+{"f":"date","lang":"ta","m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ta","m":13,"d":4,"long":false,"out":"undefined 4"}
+{"f":"date","lang":"ta","y":2026,"m":13,"long":true,"out":null}
+{"f":"date","lang":"ta","y":2026,"m":13,"long":false,"out":"undefined 2026"}
+{"f":"date","lang":"ta","y":2026,"m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ta","y":2026,"m":13,"d":4,"long":false,"out":"4 undefined, 2026"}
+{"f":"date","lang":"ru","m":3,"long":true,"out":null}
+{"f":"date","lang":"ru","m":3,"long":false,"out":null}
+{"f":"date","lang":"ru","m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ru","m":3,"d":4,"long":false,"out":"4 мар."}
+{"f":"date","lang":"ru","y":2026,"m":3,"long":true,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":3,"long":false,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":3,"d":4,"long":false,"out":"4 мар. 2026 г."}
+{"f":"date","lang":"ru","m":12,"long":true,"out":null}
+{"f":"date","lang":"ru","m":12,"long":false,"out":null}
+{"f":"date","lang":"ru","m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ru","m":12,"d":4,"long":false,"out":"4 дек."}
+{"f":"date","lang":"ru","y":2026,"m":12,"long":true,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":12,"long":false,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":12,"d":4,"long":false,"out":"4 дек. 2026 г."}
+{"f":"date","lang":"ru","m":0,"long":true,"out":null}
+{"f":"date","lang":"ru","m":0,"long":false,"out":null}
+{"f":"date","lang":"ru","m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ru","m":0,"d":4,"long":false,"out":"4 undefined"}
+{"f":"date","lang":"ru","y":2026,"m":0,"long":true,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":0,"long":false,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":0,"d":4,"long":false,"out":"4 undefined 2026 г."}
+{"f":"date","lang":"ru","m":13,"long":true,"out":null}
+{"f":"date","lang":"ru","m":13,"long":false,"out":null}
+{"f":"date","lang":"ru","m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ru","m":13,"d":4,"long":false,"out":"4 undefined"}
+{"f":"date","lang":"ru","y":2026,"m":13,"long":true,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":13,"long":false,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"ru","y":2026,"m":13,"d":4,"long":false,"out":"4 undefined 2026 г."}
+{"f":"date","lang":"hi","m":3,"long":true,"out":null}
+{"f":"date","lang":"hi","m":3,"long":false,"out":"मार्च"}
+{"f":"date","lang":"hi","m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"hi","m":3,"d":4,"long":false,"out":"4 मार्च"}
+{"f":"date","lang":"hi","y":2026,"m":3,"long":true,"out":null}
+{"f":"date","lang":"hi","y":2026,"m":3,"long":false,"out":"मार्च 2026"}
+{"f":"date","lang":"hi","y":2026,"m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"hi","y":2026,"m":3,"d":4,"long":false,"out":"4 मार्च 2026"}
+{"f":"date","lang":"hi","m":12,"long":true,"out":null}
+{"f":"date","lang":"hi","m":12,"long":false,"out":"दिस॰"}
+{"f":"date","lang":"hi","m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"hi","m":12,"d":4,"long":false,"out":"4 दिस॰"}
+{"f":"date","lang":"hi","y":2026,"m":12,"long":true,"out":null}
+{"f":"date","lang":"hi","y":2026,"m":12,"long":false,"out":"दिस॰ 2026"}
+{"f":"date","lang":"hi","y":2026,"m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"hi","y":2026,"m":12,"d":4,"long":false,"out":"4 दिस॰ 2026"}
+{"f":"date","lang":"hi","m":0,"long":true,"out":null}
+{"f":"date","lang":"hi","m":0,"long":false}
+{"f":"date","lang":"hi","m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"hi","m":0,"d":4,"long":false,"out":"4 undefined"}
+{"f":"date","lang":"hi","y":2026,"m":0,"long":true,"out":null}
+{"f":"date","lang":"hi","y":2026,"m":0,"long":false,"out":"undefined 2026"}
+{"f":"date","lang":"hi","y":2026,"m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"hi","y":2026,"m":0,"d":4,"long":false,"out":"4 undefined 2026"}
+{"f":"date","lang":"hi","m":13,"long":true,"out":null}
+{"f":"date","lang":"hi","m":13,"long":false}
+{"f":"date","lang":"hi","m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"hi","m":13,"d":4,"long":false,"out":"4 undefined"}
+{"f":"date","lang":"hi","y":2026,"m":13,"long":true,"out":null}
+{"f":"date","lang":"hi","y":2026,"m":13,"long":false,"out":"undefined 2026"}
+{"f":"date","lang":"hi","y":2026,"m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"hi","y":2026,"m":13,"d":4,"long":false,"out":"4 undefined 2026"}
+{"f":"date","lang":"de","m":3,"long":true,"out":null}
+{"f":"date","lang":"de","m":3,"long":false,"out":null}
+{"f":"date","lang":"de","m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"de","m":3,"d":4,"long":false,"out":null}
+{"f":"date","lang":"de","y":2026,"m":3,"long":true,"out":null}
+{"f":"date","lang":"de","y":2026,"m":3,"long":false,"out":null}
+{"f":"date","lang":"de","y":2026,"m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"de","y":2026,"m":3,"d":4,"long":false,"out":null}
+{"f":"date","lang":"de","m":12,"long":true,"out":null}
+{"f":"date","lang":"de","m":12,"long":false,"out":null}
+{"f":"date","lang":"de","m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"de","m":12,"d":4,"long":false,"out":null}
+{"f":"date","lang":"de","y":2026,"m":12,"long":true,"out":null}
+{"f":"date","lang":"de","y":2026,"m":12,"long":false,"out":null}
+{"f":"date","lang":"de","y":2026,"m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"de","y":2026,"m":12,"d":4,"long":false,"out":null}
+{"f":"date","lang":"de","m":0,"long":true,"out":null}
+{"f":"date","lang":"de","m":0,"long":false,"out":null}
+{"f":"date","lang":"de","m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"de","m":0,"d":4,"long":false,"out":null}
+{"f":"date","lang":"de","y":2026,"m":0,"long":true,"out":null}
+{"f":"date","lang":"de","y":2026,"m":0,"long":false,"out":null}
+{"f":"date","lang":"de","y":2026,"m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"de","y":2026,"m":0,"d":4,"long":false,"out":null}
+{"f":"date","lang":"de","m":13,"long":true,"out":null}
+{"f":"date","lang":"de","m":13,"long":false,"out":null}
+{"f":"date","lang":"de","m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"de","m":13,"d":4,"long":false,"out":null}
+{"f":"date","lang":"de","y":2026,"m":13,"long":true,"out":null}
+{"f":"date","lang":"de","y":2026,"m":13,"long":false,"out":null}
+{"f":"date","lang":"de","y":2026,"m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"de","y":2026,"m":13,"d":4,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","m":3,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","m":3,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","m":3,"d":4,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":3,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":3,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":3,"d":4,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","m":12,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","m":12,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","m":12,"d":4,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":12,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":12,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":12,"d":4,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","m":0,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","m":0,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","m":0,"d":4,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":0,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":0,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":0,"d":4,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","m":13,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","m":13,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","m":13,"d":4,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":13,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":13,"long":false,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"zh-Hant","y":2026,"m":13,"d":4,"long":false,"out":null}
+{"f":"date","lang":"constructor","m":3,"long":true,"out":null}
+{"f":"date","lang":"constructor","m":3,"long":false,"out":null}
+{"f":"date","lang":"constructor","m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"constructor","m":3,"d":4,"long":false,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":3,"long":true,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":3,"long":false,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":3,"d":4,"long":true,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":3,"d":4,"long":false,"out":null}
+{"f":"date","lang":"constructor","m":12,"long":true,"out":null}
+{"f":"date","lang":"constructor","m":12,"long":false,"out":null}
+{"f":"date","lang":"constructor","m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"constructor","m":12,"d":4,"long":false,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":12,"long":true,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":12,"long":false,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":12,"d":4,"long":true,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":12,"d":4,"long":false,"out":null}
+{"f":"date","lang":"constructor","m":0,"long":true,"out":null}
+{"f":"date","lang":"constructor","m":0,"long":false,"out":null}
+{"f":"date","lang":"constructor","m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"constructor","m":0,"d":4,"long":false,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":0,"long":true,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":0,"long":false,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":0,"d":4,"long":true,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":0,"d":4,"long":false,"out":null}
+{"f":"date","lang":"constructor","m":13,"long":true,"out":null}
+{"f":"date","lang":"constructor","m":13,"long":false,"out":null}
+{"f":"date","lang":"constructor","m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"constructor","m":13,"d":4,"long":false,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":13,"long":true,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":13,"long":false,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":13,"d":4,"long":true,"out":null}
+{"f":"date","lang":"constructor","y":2026,"m":13,"d":4,"long":false,"out":null}

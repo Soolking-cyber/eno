@@ -12,9 +12,10 @@ mod wire;
 #[cfg(test)]
 mod tests;
 
-use eno_base::gemini_model::GEMINI_MODEL;
+use eno_base::gemini_model::{CLAUDE_MODEL, CLAUDE_SECOND_READER_MODEL, GEMINI_MODEL};
 use eno_core::cx::Config;
 use futures_util::future::BoxFuture;
+use futures_util::stream::{self, BoxStream, StreamExt};
 use js_compat::value::{to_number, to_text, truthy};
 use js_compat::{base64, json as js_json, text};
 use serde::{Deserialize, Serialize};
@@ -44,6 +45,13 @@ const FORMATS: [&str; 10] = [
     "uuid",
 ];
 
+/// `aiRecipient()`: who receives what a consent record covers, and where.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize)]
+pub struct AiRecipient {
+    pub recipient: String,
+    pub location: String,
+}
+
 /// The settings the AI clients read, taken from the [`Config`] read at the start. Its `Debug` prints no value.
 #[derive(Clone, Debug, Default)]
 pub struct AiEnv {
@@ -66,7 +74,7 @@ impl AiEnv {
 /// `GoogleGenAI` as `getGemini()` hands it out: the Claude-first client, or the Gemini one alone without an Anthropic key.
 pub type GoogleGenAI = Ai;
 
-/// What these routes use of the Gemini client. The implementation is `src/lib/gemini.ts`'s unit; it reads the time limit
+/// The three methods of the Gemini client that the app uses. The implementation is `src/lib/gemini.ts`'s unit; it reads the time limit
 /// (`config.httpOptions.timeout`, ms) and the retry options from the request, and the abort signal from `o`.
 pub trait GeminiApi: Send + Sync {
     fn generate_content<'a>(
@@ -74,6 +82,19 @@ pub trait GeminiApi: Send + Sync {
         req: &'a GenRequest,
         o: &'a CallOpts,
     ) -> BoxFuture<'a, Result<GenResponse, GeminiError>>;
+
+    fn generate_content_stream<'a>(
+        &'a self,
+        req: &'a GenRequest,
+        o: &'a CallOpts,
+    ) -> BoxFuture<'a, Result<BoxStream<'static, Result<GenResponse, GeminiError>>, GeminiError>>;
+
+    /// `totalTokens`, `None` where the answer has none.
+    fn count_tokens<'a>(
+        &'a self,
+        req: &'a GenRequest,
+        o: &'a CallOpts,
+    ) -> BoxFuture<'a, Result<Option<i64>, GeminiError>>;
 }
 
 /// What a Gemini request asked for as its answer.
@@ -174,7 +195,9 @@ pub struct ClaudeError {
 pub enum AiError {
     Aborted,
     NeedsGemini,
+    NeedsGeminiStream,
     NoBackup { why: String },
+    NotConfigured,
     Claude(ClaudeError),
     Gemini(GeminiError),
 }
@@ -200,10 +223,14 @@ impl std::fmt::Display for AiError {
             Self::NeedsGemini => f.write_str(
                 "This request needs Gemini (tools, video or another input Claude cannot read), and Gemini is not configured.",
             ),
+            Self::NeedsGeminiStream => {
+                f.write_str("This request needs Gemini, and Gemini is not configured.")
+            }
             Self::NoBackup { why } => write!(
                 f,
                 "Claude could not answer ({why}) and no Gemini backup is configured."
             ),
+            Self::NotConfigured => f.write_str("Gemini is not configured."),
             Self::Claude(e) => f.write_str(&e.message),
             Self::Gemini(e) => f.write_str(&e.message),
         }
@@ -666,7 +693,7 @@ fn for_gemini(req: &GenRequest) -> GenRequest {
 }
 
 /// The backup of [`Ai::generate_content`] gets what is left of the caller's time limit, never a second full one. ⚠️ As in TypeScript, the
-/// backups of a stream and of a token count, which no route here asks for, get the whole limit again.
+/// backups of a stream and of a token count get the whole limit again.
 fn with_time_left(mut req: GenRequest, elapsed: Duration) -> GenRequest {
     let limit = req
         .config
@@ -715,6 +742,76 @@ fn aborted(o: &CallOpts) -> bool {
         .is_some_and(CancellationToken::is_cancelled)
 }
 
+/// What the stream of an answer is read with.
+struct Streaming {
+    events: wire::Events,
+    head: Option<String>,
+    ended: bool,
+    cancel: Option<CancellationToken>,
+}
+
+fn chunk(answer: &str, finish: Option<&str>) -> GenResponse {
+    GenResponse {
+        text: answer.to_owned(),
+        candidates: vec![Candidate {
+            content: Some(content_of(answer)),
+            finish_reason: finish.map(str::to_owned),
+            index: Some(0),
+        }],
+        usage_metadata: None,
+        model_version: None,
+    }
+}
+
+fn text_delta(event: &Value) -> Option<&str> {
+    let delta = prop(event, "delta")?;
+    if prop(event, "type")?.as_str()? != "content_block_delta"
+        || prop(delta, "type")?.as_str()? != "text_delta"
+    {
+        return None;
+    }
+    prop(delta, "text")?.as_str()
+}
+
+fn stop_of(event: &Value) -> Option<&str> {
+    if prop(event, "type")?.as_str()? != "message_delta" {
+        return None;
+    }
+    prop(prop(event, "delta")?, "stop_reason")?
+        .as_str()
+        .filter(|s| !s.is_empty())
+}
+
+async fn next_chunk(mut s: Streaming) -> Option<(Result<GenResponse, AiError>, Option<Streaming>)> {
+    if let Some(head) = s.head.take() {
+        return Some((Ok(chunk(&head, None)), Some(s)));
+    }
+    if s.ended {
+        return None;
+    }
+    loop {
+        let Some(next) = unless_aborted(s.cancel.as_ref(), s.events.next()).await else {
+            s.ended = true;
+            return Some((Err(AiError::Aborted), Some(s)));
+        };
+        match next {
+            Ok(None) => return None,
+            Err(e) => {
+                s.ended = true;
+                return Some((Err(AiError::Claude(e)), Some(s)));
+            }
+            Ok(Some(event)) => {
+                if let Some(t) = text_delta(&event) {
+                    return Some((Ok(chunk(t, None)), Some(s)));
+                }
+                if let Some(stop) = stop_of(&event) {
+                    return Some((Ok(chunk("", Some(finish_reason(stop)))), Some(s)));
+                }
+            }
+        }
+    }
+}
+
 /// The app's AI client. Without `claude` it is the Gemini client alone and passes every request through untouched.
 #[derive(Clone)]
 pub struct Ai {
@@ -749,6 +846,27 @@ impl Ai {
             model,
             unasked: Effort::Medium,
         })
+    }
+
+    fn reseat(&self, model: &'static str, unasked: Effort) -> Ai {
+        let mut next = self.clone();
+        if next.claude.is_some() {
+            next.model = model;
+            next.unasked = unasked;
+        }
+        next
+    }
+
+    /// The same model, thinking at `high` unless the call asks for less.
+    #[must_use]
+    pub fn as_judge(&self) -> Ai {
+        self.reseat(CLAUDE_MODEL, Effort::High)
+    }
+
+    /// The second of two reads that must agree: a different model from every other call's.
+    #[must_use]
+    pub fn as_second_reader(&self) -> Ai {
+        self.reseat(CLAUDE_SECOND_READER_MODEL, Effort::High)
     }
 
     async fn ask_gemini(&self, req: &GenRequest, o: &CallOpts) -> Result<GenResponse, AiError> {
@@ -809,6 +927,127 @@ impl Ai {
         }
         Ok(out)
     }
+
+    async fn stream_gemini(
+        &self,
+        req: &GenRequest,
+        o: &CallOpts,
+    ) -> Result<BoxStream<'static, Result<GenResponse, AiError>>, AiError> {
+        let gemini = self.gemini.as_ref().ok_or(AiError::NeedsGeminiStream)?;
+        match unless_aborted(o.cancel.as_ref(), gemini.generate_content_stream(req, o)).await {
+            None => Err(AiError::Aborted),
+            Some(Err(e)) => Err(AiError::Gemini(e)),
+            Some(Ok(chunks)) => Ok(Box::pin(chunks.map(|c| c.map_err(AiError::Gemini)))),
+        }
+    }
+
+    pub async fn generate_content_stream(
+        &self,
+        req: &GenRequest,
+        o: &CallOpts,
+    ) -> Result<BoxStream<'static, Result<GenResponse, AiError>>, AiError> {
+        let Some(claude) = &self.claude else {
+            return self.stream_gemini(req, o).await;
+        };
+        let Some(plan) = plan_for(req, self.model, self.unasked) else {
+            return self.stream_gemini(&for_gemini(req), o).await;
+        };
+        // Read up to the first word before answering: a Claude failure that early still falls back.
+        let head = async {
+            let mut events = claude.stream(&plan.body, plan.timeout).await?;
+            let (mut head, mut ended) = (None, false);
+            loop {
+                let Some(event) = events.next().await? else {
+                    ended = true;
+                    break;
+                };
+                if let Some(t) = text_delta(&event) {
+                    head = Some(t.to_owned());
+                    break;
+                }
+                if stop_of(&event) == Some("refusal") {
+                    return Err(ClaudeError {
+                        name: "Error",
+                        status: None,
+                        message: "refusal".to_owned(),
+                    });
+                }
+            }
+            Ok((events, head, ended))
+        };
+        let e = match unless_aborted(o.cancel.as_ref(), head).await {
+            None => return Err(AiError::Aborted),
+            Some(Ok((events, head, ended))) => {
+                let state = Streaming {
+                    events,
+                    head,
+                    ended,
+                    cancel: o.cancel.clone(),
+                };
+                let chunks =
+                    stream::unfold(Some(state), |state| async move { next_chunk(state?).await });
+                return Ok(Box::pin(chunks));
+            }
+            Some(Err(e)) => e,
+        };
+        if aborted(o) {
+            return Err(AiError::Aborted);
+        }
+        if self.gemini.is_none() {
+            return Err(AiError::Claude(e));
+        }
+        note_fallback(self.model, &e.message);
+        self.stream_gemini(&for_gemini(req), o).await
+    }
+
+    /// `totalTokens`, `None` where the answer has none.
+    pub async fn count_tokens(
+        &self,
+        req: &GenRequest,
+        o: &CallOpts,
+    ) -> Result<Option<i64>, AiError> {
+        let mut next = None;
+        if let Some(claude) = &self.claude {
+            if let Some(messages) = to_claude_messages(&req.contents) {
+                let mut body = Map::new();
+                body.insert("model".into(), self.model.into());
+                body.insert("messages".into(), messages.into());
+                if let Some(system) =
+                    system_text(req.config.get("systemInstruction")).filter(|s| !s.is_empty())
+                {
+                    body.insert("system".into(), system.into());
+                }
+                let body = Value::Object(body);
+                let asked = claude.ask(wire::COUNT_TOKENS, &body, claude_timeout(&req.config));
+                match unless_aborted(o.cancel.as_ref(), asked).await {
+                    None => return Err(AiError::Aborted),
+                    Some(Ok(answer)) if !answer.is_null() => {
+                        return Ok(prop(&answer, "input_tokens").and_then(Value::as_i64));
+                    }
+                    Some(answer) => {
+                        if aborted(o) {
+                            return Err(AiError::Aborted);
+                        }
+                        // An empty answer is a `TypeError` inside the `try`.
+                        if self.gemini.is_none() {
+                            return Err(AiError::Claude(answer.err().unwrap_or(ClaudeError {
+                                name: "TypeError",
+                                status: None,
+                                message: "the answer has no input_tokens".to_owned(),
+                            })));
+                        }
+                    }
+                }
+            }
+            next = Some(for_gemini(req));
+        }
+        let gemini = self.gemini.as_ref().ok_or(AiError::NotConfigured)?;
+        let req = next.as_ref().unwrap_or(req);
+        match unless_aborted(o.cancel.as_ref(), gemini.count_tokens(req, o)).await {
+            None => Err(AiError::Aborted),
+            Some(total) => total.map_err(AiError::Gemini),
+        }
+    }
 }
 
 /// Whether Claude answers first (the Anthropic key is set).
@@ -816,6 +1055,22 @@ impl Ai {
 pub fn claude_configured(k: &AiEnv) -> bool {
     k.get("ANTHROPIC_API_KEY")
         .is_some_and(|key| !text::trim(key).is_empty())
+}
+
+#[must_use]
+pub fn ai_recipient(k: &AiEnv) -> AiRecipient {
+    let google = k.get("GEMINI_LOCATION").unwrap_or("global");
+    if claude_configured(k) {
+        AiRecipient {
+            recipient: "Anthropic (Claude); Google Cloud (Vertex AI, Gemini) as backup".to_owned(),
+            location: format!("United States (Anthropic); Google {google} (backup)"),
+        }
+    } else {
+        AiRecipient {
+            recipient: "Google Cloud (Vertex AI, Gemini)".to_owned(),
+            location: google.to_owned(),
+        }
+    }
 }
 
 /// Claude first (`model`), the given Gemini client as backup, or that Gemini client alone without a key. The caller keeps the result

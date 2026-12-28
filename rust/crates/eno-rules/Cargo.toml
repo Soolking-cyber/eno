@@ -1,0 +1,9 @@
+[package]
+name = "eno-rules"
+description = "The critical rules: values in, values out, nothing but the standard library"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

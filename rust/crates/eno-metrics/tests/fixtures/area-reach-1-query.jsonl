@@ -1,0 +1,41 @@
+{"limit":null,"cursor":null,"since":null,"out":{"limit":100,"since":null}}
+{"limit":"","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"0","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"00","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"1","cursor":null,"since":null,"out":{"limit":1,"since":null}}
+{"limit":"01","cursor":null,"since":null,"out":{"limit":1,"since":null}}
+{"limit":"100","cursor":null,"since":null,"out":{"limit":100,"since":null}}
+{"limit":"200","cursor":null,"since":null,"out":{"limit":200,"since":null}}
+{"limit":"201","cursor":null,"since":null,"out":{"limit":200,"since":null}}
+{"limit":"9999","cursor":null,"since":null,"out":{"limit":200,"since":null}}
+{"limit":"10000","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"99999","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"x","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"-1","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"1.5","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":" 5","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"5 ","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"１","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"0x10","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":"1e3","cursor":null,"since":null,"out":"bad_limit"}
+{"limit":null,"cursor":null,"since":null,"out":{"limit":100,"since":null}}
+{"limit":null,"cursor":null,"since":"","out":{"limit":100,"since":null}}
+{"limit":null,"cursor":null,"since":"yesterday","out":"bad_since"}
+{"limit":null,"cursor":null,"since":"2026-12-10","out":{"limit":100,"since":1796860800000}}
+{"limit":null,"cursor":null,"since":"2026-12-10T10:00:00Z","out":{"limit":100,"since":1796896800000}}
+{"limit":null,"cursor":null,"since":"2026-12-10T10:00:00+07:00","out":{"limit":100,"since":1796871600000}}
+{"limit":null,"cursor":null,"since":"2026-12-10T10:00:00 07:00","out":"bad_since"}
+{"limit":null,"cursor":null,"since":"2026-12-10 10:00:00","out":{"limit":100,"since":1796896800000}}
+{"limit":null,"cursor":null,"since":"2026-12-10T10:00:00","out":{"limit":100,"since":1796896800000}}
+{"limit":null,"cursor":null,"since":"2026-13-10","out":"bad_since"}
+{"limit":null,"cursor":null,"since":"2026-12-10T25:00:00Z","out":"bad_since"}
+{"limit":null,"cursor":null,"since":"abc","out":"bad_since"}
+{"limit":null,"cursor":null,"since":"+010000-01-01T00:00:00Z","out":{"limit":100,"since":253402300800000}}
+{"limit":null,"cursor":null,"since":"-000001-01-01T00:00:00Z","out":{"limit":100,"since":-62198755200000}}
+{"limit":null,"cursor":null,"since":"1969-01-01T00:00:00.999Z","out":{"limit":100,"since":-31535999001}}
+{"limit":null,"cursor":null,"since":"Thu, 10 Dec 2026 10:00:00 GMT","out":{"limit":100,"since":1796896800000}}
+{"limit":null,"cursor":null,"since":"2026","out":{"limit":100,"since":1767225600000}}
+{"limit":null,"cursor":null,"since":"2026-12","out":{"limit":100,"since":1796083200000}}
+{"limit":"0","cursor":"!!","since":"x","out":"bad_cursor"}
+{"limit":"0","cursor":null,"since":"x","out":"bad_limit"}
+{"limit":null,"cursor":"!!","since":"x","out":"bad_cursor"}

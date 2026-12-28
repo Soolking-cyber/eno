@@ -1,0 +1,373 @@
+{"f":"contact","in":"0901 234 567","known":false,"out":true}
+{"f":"contact","in":"(+84) 901-234-567","known":false,"out":true}
+{"f":"contact","in":"0901.234.567","known":false,"out":true}
+{"f":"contact","in":"+8 +4 +9 +0 +1 +2 +3 +4 +5","known":false,"out":true}
+{"f":"contact","in":"++849012345","known":false,"out":true}
+{"f":"contact","in":"12345678","known":false,"out":false}
+{"f":"contact","in":"123456789","known":false,"out":true}
+{"f":"contact","in":"1 2 3 4 5 6 7 8 9","known":false,"out":true}
+{"f":"contact","in":"1,2,3,4,5,6,7,8,9","known":false,"out":false}
+{"f":"contact","in":"2016-2019","known":false,"out":false}
+{"f":"contact","in":"2016 – 2019","known":false,"out":false}
+{"f":"contact","in":"2016 -  2019","known":false,"out":false}
+{"f":"contact","in":"2016-2019-2020","known":false,"out":false}
+{"f":"contact","in":"12016-2019","known":false,"out":true}
+{"f":"contact","in":"1899-2019","known":false,"out":false}
+{"f":"contact","in":"2016—2019 12345","known":false,"out":false}
+{"f":"contact","in":"0912 2019 88","known":false,"out":true}
+{"f":"contact","in":"2016-2019 (3 years) 12","known":false,"out":false}
+{"f":"contact","in":"1234+5678+9","known":false,"out":true}
+{"f":"contact","in":"12345678+","known":false,"out":false}
+{"f":"contact","in":"12345678+x9","known":false,"out":false}
+{"f":"contact","in":"１２３４５６７８９","known":false,"out":false}
+{"f":"contact","in":"thomasenglish.vn","known":false,"out":true}
+{"f":"contact","in":"thomas-ielts.edu.vn","known":false,"out":true}
+{"f":"contact","in":"kids.Online","known":false,"out":false}
+{"f":"contact","in":"English.Me","known":false,"out":false}
+{"f":"contact","in":"a.b.c.vn","known":false,"out":true}
+{"f":"contact","in":"x.vnn","known":false,"out":false}
+{"f":"contact","in":"éx.vn","known":false,"out":false}
+{"f":"contact","in":"-x.vn","known":false,"out":true}
+{"f":"contact","in":"@x.vn","known":true,"out":true}
+{"f":"contact","in":"x..vn","known":false,"out":false}
+{"f":"contact","in":"x.vn2","known":false,"out":false}
+{"f":"contact","in":"x.vn_","known":false,"out":true}
+{"f":"contact","in":"X-Y.COM","known":true,"out":true}
+{"f":"contact","in":"x-.com","known":true,"out":true}
+{"f":"contact","in":"t.me/thomasreed","known":false,"out":true}
+{"f":"contact","in":"T.ME/x","known":false,"out":true}
+{"f":"contact","in":"at.me/x","known":false,"out":true}
+{"f":"contact","in":"m.me/","known":false,"out":true}
+{"f":"contact","in":"zalo.me/1","known":false,"out":true}
+{"f":"contact","in":"wa.me/","known":false,"out":true}
+{"f":"contact","in":"ſt.me/","known":false,"out":false}
+{"f":"contact","in":"zalo abc","known":false,"out":true}
+{"f":"contact","in":"zalo: ab","known":true,"out":true}
+{"f":"contact","in":"Zalo-abc","known":false,"out":true}
+{"f":"contact","in":"ZALO  thomas","known":false,"out":true}
+{"f":"contact","in":"xzalo abc","known":false,"out":false}
+{"f":"contact","in":"whats app thomas88","known":false,"out":true}
+{"f":"contact","in":"whatsapp: KKK","known":false,"out":false}
+{"f":"contact","in":"kakao:abc","known":false,"out":true}
+{"f":"contact","in":"kakaotalk abc","known":false,"out":true}
+{"f":"contact","in":"KAKAO abc","known":false,"out":false}
+{"f":"contact","in":"Facebook groups","known":false,"out":true}
+{"f":"contact","in":"I use Facebook.","known":false,"out":false}
+{"f":"contact","in":"facebook@me.","known":true,"out":true}
+{"f":"contact","in":"Skype: live:thomas.reed","known":false,"out":true}
+{"f":"contact","in":"sKype abcd","known":false,"out":false}
+{"f":"contact","in":"tiktok#abc","known":true,"out":true}
+{"f":"contact","in":"viber …abc","known":false,"out":false}
+{"f":"contact","in":"me@example.com","known":true,"out":true}
+{"f":"contact","in":"https://example.com","known":true,"out":true}
+{"f":"contact","in":"@tesol_vn","known":true,"out":true}
+{"f":"contact","in":"telegram ſſſ","known":false,"out":false}
+{"f":"contact","in":"telegram abc","known":false,"out":true}
+{"f":"contact","in":"telegram﻿abc","known":false,"out":true}
+{"f":"contact","in":"telegramabc","known":false,"out":false}
+{"f":"contact","in":"telegram ııı","known":false,"out":false}
+{"f":"contact","in":"e.g. phonics","known":false,"out":false}
+{"f":"contact","in":"B.Ed. and","known":false,"out":false}
+{"f":"contact","in":"s answers read field by field into English \"Label: value\" lines, the teacher","known":false,"out":false}
+{"f":"contact","in":"2026-12-01","known":false,"out":false}
+{"f":"contact","in":"2019-01","known":false,"out":false}
+{"f":"contact","in":"I have taught IELTS since 2019 and I love it.","known":false,"out":false}
+{"f":"contact","in":"https://sb.eno.vn/storage/v1/object/public/listings/thomas-photo.webp","known":true,"out":true}
+{"f":"contact","in":"https://sb.eno.vn/storage/v1/object/public/listings/thomas-intro.mp4","known":true,"out":true}
+{"f":"contact","in":"2021-03","known":false,"out":false}
+{"f":"contact","in":"from 2019-01 to now","known":false,"out":false}
+{"f":"contact","in":"2026-10-21T03:00:00Z","known":false,"out":false}
+{"f":"contact","in":"every answer as its ENGLISH label, field by field: subjects (a taught language named), ages, band, jobs, degree, certificates, nationality, levels, places, work, headline","known":false,"out":false}
+{"f":"contact","in":"Subjects: General English, IELTS, Korean (as a language)","known":false,"out":false}
+{"f":"contact","in":"Age groups: Teens, Adults","known":false,"out":false}
+{"f":"contact","in":"Teaching experience: 5–10 years","known":false,"out":false}
+{"f":"contact","in":"Teaching job: IELTS Teacher at ILA Vietnam, Ho Chi Minh City, from 2019-01 to now","known":false,"out":false}
+{"f":"contact","in":"Degree: Master's, Applied Linguistics, University of Leeds, 2015","known":false,"out":false}
+{"f":"contact","in":"Certificate: CELTA, 120 hours, International House, 2016","known":false,"out":false}
+{"f":"contact","in":"Certificate: another teaching certificate","known":false,"out":false}
+{"f":"contact","in":"Certificate: a teaching licence","known":false,"out":false}
+{"f":"contact","in":"Nationality: United Kingdom","known":false,"out":false}
+{"f":"contact","in":"English: native speaker","known":false,"out":false}
+{"f":"contact","in":"Other languages spoken: French, Vietnamese","known":false,"out":false}
+{"f":"contact","in":"Lives in: Ho Chi Minh City","known":false,"out":false}
+{"f":"contact","in":"Can teach in: Online, Ho Chi Minh City","known":false,"out":false}
+{"f":"contact","in":"Would move to: Hanoi","known":false,"out":false}
+{"f":"contact","in":"Looking for: Full-time, Private tutoring","known":false,"out":false}
+{"f":"contact","in":"Headline: IELTS & Business English teacher","known":false,"out":false}
+{"f":"contact","in":"350000","known":false,"out":false}
+{"f":"contact","in":"normalised as a save keeps it: an answer to a question the other answers hide is never sent (the English level of a Korean-only teacher; a part-timer’s salary)","known":false,"out":false}
+{"f":"contact","in":"2026-11-01","known":false,"out":false}
+{"f":"contact","in":"Subjects: Korean (as a language)","known":false,"out":false}
+{"f":"contact","in":"Lives in: Hanoi","known":false,"out":false}
+{"f":"contact","in":"Can teach in: Online, Hanoi","known":false,"out":false}
+{"f":"contact","in":"Looking for: Part-time","known":false,"out":false}
+{"f":"contact","in":"Subjects: General English","known":false,"out":false}
+{"f":"contact","in":"Can teach in: Online","known":false,"out":false}
+{"f":"contact","in":"Teacher, call 0901 234 567","known":false,"out":true}
+{"f":"contact","in":"2020-02","known":false,"out":false}
+{"f":"contact","in":"2022-06","known":false,"out":false}
+{"f":"contact","in":"mail tutor@example.com","known":true,"out":true}
+{"f":"contact","in":"zalo 0912345678","known":false,"out":true}
+{"f":"contact","in":"see https://x.example","known":true,"out":true}
+{"f":"contact","in":"2018-01","known":false,"out":false}
+{"f":"contact","in":"Hanoi University, www.hanu.vn","known":true,"out":true}
+{"f":"contact","in":"Teacher - book me at me@example.com","known":true,"out":true}
+{"f":"contact","in":"Teaching job: VUS, Ho Chi Minh City, from 2020-02 to 2022-06","known":false,"out":false}
+{"f":"contact","in":"Teaching job: Tutor","known":false,"out":false}
+{"f":"contact","in":"Degree: Bachelor's, English","known":false,"out":false}
+{"f":"contact","in":"Certificate: TESOL, 140 hours, 2021","known":false,"out":false}
+{"f":"contact","in":"Tôi dạy từ năm 2016, năm 2019 chuyển sang luyện thi IELTS. Email: co.lan@example.com cho tôi. Xem thêm tại https://example.com/lan nhé. ","known":true,"out":true}
+{"f":"contact","in":"Zalo: lan.ielts88. Gọi 0901234567 nhé. Tôi thích dạy học sinh cấp 3.","known":true,"out":true}
+{"f":"contact","in":"Tôi dạy từ năm 2016, năm 2019 chuyển sang luyện thi IELTS. Tôi thích dạy học sinh cấp 3.","known":false,"out":false}
+{"f":"contact","in":"Tôi dạy từ năm 2016, năm 2019 chuyển sang luyện thi IELTS.","known":false,"out":false}
+{"f":"contact","in":"Zalo me on 0901 234 567.","known":false,"out":true}
+{"f":"contact","in":"⛔ …and what publish-guard's reader does not know: a .vn / .edu.vn domain, a t.me link, a messenger with a handle after a space, Skype (gate review, 2026-10-21)","known":false,"out":true}
+{"f":"contact","in":"More about me at thomasenglish.vn.","known":false,"out":true}
+{"f":"contact","in":"Book a lesson at thomas-ielts.edu.vn.","known":false,"out":true}
+{"f":"contact","in":"Telegram t.me/thomasreed for lessons.","known":false,"out":true}
+{"f":"contact","in":"Skype: live:thomas.reed.","known":false,"out":true}
+{"f":"contact","in":", kids)).toEqual({ ok: true, bio: flat })\n    expect(acceptTeacherBio(","known":false,"out":false}
+{"f":"contact","in":", GOOD.replace('I have a', 'OWN ABOUT TEXT: I have a'), ","known":false,"out":false}
+{"f":"squashed","in":"٣","out":"٣"}
+{"f":"squashed","in":"doctorate","out":"doctorate"}
+{"f":"squashed","in":"ſnon-native speaker, tefl","out":"ſnonnativespeakertefl"}
+{"f":"squashed","in":"3.14.15","out":"31415"}
+{"f":"squashed","in":"native","out":"native"}
+{"f":"squashed","in":"doctorate [city] ſnon-native speaker","out":"doctoratecityſnonnativespeaker"}
+{"f":"squashed","in":"**bold**  natıve speaker","out":"boldnatıvespeaker"}
+{"f":"squashed","in":"cử nhân two 007 BA nonnative english nonnative english ,","out":"cửnhântwo007banonnativeenglishnonnativeenglish"}
+{"f":"squashed","in":"native  speaker CELTA2","out":"nativespeakercelta2"}
+{"f":"squashed","in":"MƯỜI TESOL","out":"mườitesol"}
+{"f":"squashed","in":"\n\n KHÔNG PHẢI LÀ NGƯỜI BẢN XỨ BAs 1.234.567 MA.","out":"khôngphảilàngườibảnxứbas1234567ma"}
+{"f":"squashed","in":"\n\n  • ","out":""}
+{"f":"squashed","in":"2000","out":"2000"}
+{"f":"squashed","in":"hundreds \n\n thạc sĩ CELTA Master of Arts","out":"hundredsthạcsĩceltamasterofarts"}
+{"f":"squashed","in":"bằng đại học ́ **bold** ! bản ngữ  ","out":"bằngđạihọcboldbảnngữ"}
+{"f":"squashed","in":"1.234.567Cambridge Delta.TKTPh.Din Hanoikhông phải người bản ngữ","out":"1234567cambridgedeltatktphdinhanoikhôngphảingườibảnngữ"}
+{"f":"squashed","in":"Mekong DeltaCambridge DeltaDelta😀\n-","out":"mekongdeltacambridgedeltadelta"}
+{"f":"squashed","in":"hundreds","out":"hundreds"}
+{"f":"squashed","in":"not  native English ﻿ two not an native speaker - hundred","out":"notnativeenglishtwonotannativespeakerhundred"}
+{"f":"squashed","in":"KHÔNG PHẢI LÀ NGƯỜI BẢN XỨ CHỨNG CHỈ    MƯỜI 99999999999999999999999 01","out":"khôngphảilàngườibảnxứchứngchỉmười9999999999999999999999901"}
+{"f":"squashed","in":"<> 😀 doctorate","out":"doctorate"}
+{"f":"squashed","in":"\n* Teacher Data<>not  native English","out":"teacherdatanotnativeenglish"}
+{"f":"squashed","in":"bản ngữ master’s","out":"bảnngữmasters"}
+{"f":"squashed","in":"1.234.567 Tefl TKT native English speaker native english speaker IELTS 8","out":"1234567tefltktnativeenglishspeakernativeenglishspeakerielts8"}
+{"f":"squashed","in":"nativePh.DI teachBSc","out":"nativephditeachbsc"}
+{"f":"squashed","in":"KHÔNG PHẢI LÀ NGƯỜI BẢN XỨ \n*  Tefl","out":"khôngphảilàngườibảnxứtefl"}
+{"f":"squashed","in":"non-nativeſ speaker MA. TEFL bản ngữ hai","out":"nonnativeſspeakermateflbảnngữhai"}
+{"f":"squashed","in":"Certified <b> 2,000 năm native english speaker","out":"certifiedb2000nămnativeenglishspeaker"}
+{"f":"squashed","in":"２nonnative english","out":"２nonnativeenglish"}
+{"f":"squashed","in":"a < b and c > d PhD","out":"abandcdphd"}
+{"f":"squashed","in":"😀 •","out":""}
+{"f":"squashed","in":"TKT\n\na < b and c > dnot a native speakerbản ngữcử nhânſcertified","out":"tktabandcdnotanativespeakerbảnngữcửnhânſcertified"}
+{"f":"squashed","in":"natıve speaker ́","out":"natıvespeaker"}
+{"f":"squashed","in":"uncertified, masters, native ſpeaker","out":"uncertifiedmastersnativeſpeaker"}
+{"f":"squashed","in":"certificate12.345,6﻿TWENTYhundredbằng đại họcXCELTA","out":"certificate123456twentyhundredbằngđạihọcxcelta"}
+{"f":"squashed","in":"ſnon-native speaker!TKT\n- teflBAsmười","out":"ſnonnativespeakertktteflbasmười"}
+{"f":"req","ownBio":"I love teaching. I hold a CELTA and I have two dogs.","grounds":{"text":"subjects: general english, ielts, korean (as a language)\nage groups: teens, adults\nteaching experience: 5–10 years\nteaching job: ielts teacher at ila vietnam, ho chi minh city, from 2019-01 to now\ndegree: master's, applied linguistics, university of leeds, 2015\ncertificate: celta, 120 hours, international house, 2016\ncertificate: another teaching certificate\ncertificate: a teaching licence\nnationality: united kingdom\nenglish: native speaker\nother languages spoken: french, vietnamese\nlives in: ho chi minh city\ncan teach in: online, ho chi minh city\nwould move to: hanoi\nlooking for: full-time, private tutoring\nheadline: ielts & business english teacher\ni love teaching. i hold a celta and i have two dogs.","numbers":["1","10","120","2","2015","2016","2019","5","8","9"],"native":true,"degree":true,"certified":true}}
+{"f":"req","ownBio":"I teach kids with games and songs, and I love phonics.","grounds":{"text":"subjects: general english\nage groups: kids\nteaching experience: 3–5 years\nteaching job: english teacher at apax english, hanoi, from 2021-03 to now\ndegree: bachelor's, education\ncertificate: tefl, 120 hours\nnationality: united kingdom\nenglish: native speaker\nlives in: hanoi\ncan teach in: hanoi\nlooking for: part-time\nheadline: tefl-certified teacher for kids\ni teach kids with games and songs, and i love phonics.","numbers":["120","2021","3","5","6"],"native":true,"degree":true,"certified":true}}
+{"f":"req","ownBio":"I teach kids.","grounds":{"text":"\ni teach kids.","numbers":[],"native":false,"degree":false,"certified":false}}
+{"f":"req","ownBio":"My IELTS score is 8.0 overall.","grounds":{"text":"\nmy ielts score is 8.0 overall.","numbers":["8"],"native":false,"degree":false,"certified":false}}
+{"f":"req","ownBio":"I have helped more than 2000 students.","grounds":{"text":"\ni have helped more than 2000 students.","numbers":["2000"],"native":false,"degree":false,"certified":false}}
+{"f":"req","ownBio":"I'm a non-native speaker with C2 English.","grounds":{"text":"\ni'm a non-native speaker with c2 english.","numbers":["2"],"native":false,"degree":false,"certified":false}}
+{"f":"req","ownBio":"Tôi là người bản ngữ, dạy hai năm.","grounds":{"text":"\ntôi là người bản ngữ, dạy hai năm.","numbers":["2","5"],"native":true,"degree":false,"certified":false}}
+{"f":"req","ownBio":"not an native speaker, TEFL, CỬ NHÂN, degrees","grounds":{"text":"age groups: teens, adults\nteaching experience: 3–5 years\nteaching job: teacher at teacher, ba\nteaching job: ab at hà nội, from 2019-01 to 2022-09\nteaching job: ila vietnam, nº 5\nnationality: russia\ncan teach in: online\nlooking for: private tutoring\nheadline: bản ngữ\nnot an native speaker, tefl, cử nhân, degrees","numbers":["1","2019","2022","3","4","5","9"],"native":false,"degree":true,"certified":false}}
+{"f":"req","ownBio":"","grounds":{"text":"subjects: general english, phonics, maths & science\nage groups: kids, adults\nteaching experience: over 10 years\nteaching job: ab, 2016-2019, from 2022-06 to now\ndegree: associate / college, nº 5, vus\ncertificate: pgce, ab, 1e+21\nnationality: russia\nenglish: fluent\nother languages spoken: yoruba\nheadline: ielts 2000\n","numbers":["1","10","2000","2016","2019","2022","21","5","6"],"native":false,"degree":true,"certified":true}}
+{"f":"req","ownBio":"chứng chỉ Two natıve speaker TEſOL bản ngữ","grounds":{"text":"subjects: business english, maths & science, bangla (as a language), persian (as a language)\nage groups: adults\nteaching experience: under 1 year\nteaching job: 2016-2019\nteaching job: teacher, from 2022-06 to 2019-01\nteaching job: vus at master\ndegree: bachelor's, 3000\ncertificate: delta, 120 hours, teacher, 3000\nnationality: british indian ocean territory\nenglish: working level\nlives outside vietnam\ncan teach in: online\nlooking for: private tutoring\nheadline: ielts 2000\nchứng chỉ two natıve speaker teſol bản ngữ","numbers":["1","120","2","2000","2016","2019","2022","3000","6"],"native":true,"degree":true,"certified":true}}
+{"f":"claims","in":"Improve with AI","req":2,"out":[]}
+{"f":"claims","in":"ILA Vietnam","req":2,"out":[]}
+{"f":"claims","in":"University of Leeds","req":2,"out":[]}
+{"f":"claims","in":"IELTS & Business English teacher","req":2,"out":["named"]}
+{"f":"claims","in":"English Teacher","req":2,"out":[]}
+{"f":"claims","in":"I teach kids with games and songs, and I love phonics.","req":2,"out":[]}
+{"f":"claims","in":"from 2019-01 to now","req":2,"out":["number"]}
+{"f":"claims","in":"Age groups: Teens, Adults","req":2,"out":[]}
+{"f":"claims","in":"Degree: Master's, Applied Linguistics, University of Leeds, 2015","req":2,"out":["number","degree"]}
+{"f":"claims","in":"Certificate: a teaching licence","req":2,"out":[]}
+{"f":"claims","in":"Other languages spoken: French, Vietnamese","req":2,"out":[]}
+{"f":"claims","in":"Would move to: Hanoi","req":2,"out":[]}
+{"f":"claims","in":"⛔ NEVER the name, the phone, the photo or video, the salary, the start month, the cover lessons or an opt-in — whatever the body carries","req":2,"out":[]}
+{"f":"claims","in":"Teaching job","req":2,"out":[]}
+{"f":"claims","in":"Lives outside Vietnam","req":2,"out":[]}
+{"f":"claims","in":"Looking for","req":2,"out":[]}
+{"f":"claims","in":"Subjects: Korean (as a language)","req":2,"out":[]}
+{"f":"claims","in":"Looking for: Part-time","req":2,"out":[]}
+{"f":"claims","in":"Hello there.","req":2,"out":[]}
+{"f":"claims","in":"Can teach in: Online","req":2,"out":[]}
+{"f":"claims","in":"mail tutor@example.com","req":2,"out":[]}
+{"f":"claims","in":"Hanoi University, www.hanu.vn","req":2,"out":[]}
+{"f":"claims","in":"Teaching job: VUS, Ho Chi Minh City, from 2020-02 to 2022-06","req":2,"out":["number"]}
+{"f":"claims","in":"Certificate: TESOL, 140 hours, 2021","req":2,"out":["number","named"]}
+{"f":"claims","in":"Zalo: lan.ielts88. Gọi 0901234567 nhé. Tôi thích dạy học sinh cấp 3.","req":2,"out":["number"]}
+{"f":"claims","in":"Zalo me on 0901 234 567.","req":2,"out":["number"]}
+{"f":"claims","in":"More about me at thomasenglish.vn.","req":2,"out":[]}
+{"f":"claims","in":"Add me on WhatsApp thomasreed88.","req":2,"out":["number"]}
+{"f":"claims","in":", GOOD.replace('I have a', 'OWN ABOUT TEXT: I have a'), ","req":2,"out":[]}
+{"f":"claims","in":"120 hours","req":2,"out":["number"]}
+{"f":"claims","in":"a CELTA certificate","req":2,"out":["named"]}
+{"f":"claims","in":"I teach","req":2,"out":[]}
+{"f":"claims","in":"kids","req":2,"out":[]}
+{"f":"claims","in":"TEFL","req":2,"out":["named"]}
+{"f":"claims","in":"tefl","req":2,"out":["named"]}
+{"f":"claims","in":"Tefl","req":2,"out":["named"]}
+{"f":"claims","in":"TEſOL","req":2,"out":["named"]}
+{"f":"claims","in":"TESOL","req":2,"out":["named"]}
+{"f":"claims","in":"TKT","req":2,"out":["named"]}
+{"f":"claims","in":"TKT","req":2,"out":["named"]}
+{"f":"claims","in":"CELTA","req":2,"out":["named"]}
+{"f":"claims","in":"XCELTA","req":2,"out":[]}
+{"f":"claims","in":"CELTAs","req":2,"out":[]}
+{"f":"claims","in":"CELTA2","req":2,"out":["number"]}
+{"f":"claims","in":"Montessori","req":2,"out":["named"]}
+{"f":"claims","in":"Cambridge Delta","req":2,"out":["named","delta"]}
+{"f":"claims","in":"DELTA","req":2,"out":["delta"]}
+{"f":"claims","in":"Delta","req":2,"out":[]}
+{"f":"claims","in":"delta","req":2,"out":[]}
+{"f":"claims","in":"Delta certificate","req":2,"out":["delta"]}
+{"f":"claims","in":"Delta-qualified","req":2,"out":["delta"]}
+{"f":"claims","in":"Mekong Delta","req":2,"out":[]}
+{"f":"claims","in":"IELTS 8.0","req":2,"out":["number","named"]}
+{"f":"claims","in":"IELTS 8","req":2,"out":["number","named"]}
+{"f":"claims","in":"8,5","req":2,"out":["number"]}
+{"f":"claims","in":"2,000","req":2,"out":["number"]}
+{"f":"claims","in":"2.000","req":2,"out":["number"]}
+{"f":"claims","in":"2000","req":2,"out":["number"]}
+{"f":"claims","in":"1.234.567","req":2,"out":["number"]}
+{"f":"claims","in":"1,23","req":2,"out":["number"]}
+{"f":"claims","in":"01","req":2,"out":["number"]}
+{"f":"claims","in":"007","req":2,"out":["number"]}
+{"f":"claims","in":"3.14.15","req":2,"out":["number"]}
+{"f":"claims","in":"12.345,6","req":2,"out":["number"]}
+{"f":"claims","in":"1,000,00","req":2,"out":["number"]}
+{"f":"claims","in":"99999999999999999999999","req":2,"out":["number"]}
+{"f":"claims","in":"٣","req":2,"out":[]}
+{"f":"claims","in":"２","req":2,"out":[]}
+{"f":"claims","in":"two","req":2,"out":["number"]}
+{"f":"claims","in":"Two","req":2,"out":["number"]}
+{"f":"claims","in":"TWENTY","req":2,"out":["number"]}
+{"f":"claims","in":"mười","req":2,"out":["number"]}
+{"f":"claims","in":"MƯỜI","req":2,"out":["number"]}
+{"f":"claims","in":"mười","req":2,"out":["number"]}
+{"f":"claims","in":"năm","req":2,"out":[]}
+{"f":"claims","in":"hai","req":2,"out":[]}
+{"f":"claims","in":"ten-year","req":2,"out":["number"]}
+{"f":"claims","in":"hundreds","req":2,"out":[]}
+{"f":"claims","in":"hundred","req":2,"out":["number"]}
+{"f":"claims","in":"native English speaker","req":2,"out":["native"]}
+{"f":"claims","in":"NATIVE SPEAKER","req":2,"out":["native"]}
+{"f":"claims","in":"native  speaker","req":2,"out":["native"]}
+{"f":"claims","in":"native english speaker","req":2,"out":["native"]}
+{"f":"claims","in":"non-native speaker","req":2,"out":[]}
+{"f":"claims","in":"nonnative english","req":2,"out":[]}
+{"f":"claims","in":"not a native speaker","req":2,"out":[]}
+{"f":"claims","in":"not an native speaker","req":2,"out":[]}
+{"f":"claims","in":"not  native English","req":2,"out":[]}
+{"f":"claims","in":"ſnon-native speaker","req":2,"out":["native"]}
+{"f":"claims","in":"non-nativeſ speaker","req":2,"out":[]}
+{"f":"claims","in":"english native","req":2,"out":["native"]}
+{"f":"claims","in":"bản ngữ","req":2,"out":["native"]}
+{"f":"claims","in":"BẢN NGỮ","req":2,"out":["native"]}
+{"f":"claims","in":"bản ngữ","req":2,"out":["native"]}
+{"f":"claims","in":"bản xứ","req":2,"out":["native"]}
+{"f":"claims","in":"không phải người bản ngữ","req":2,"out":[]}
+{"f":"claims","in":"KHÔNG PHẢI LÀ NGƯỜI BẢN XỨ","req":2,"out":[]}
+{"f":"claims","in":"không phải bản ngữ","req":2,"out":[]}
+{"f":"claims","in":"native","req":2,"out":[]}
+{"f":"claims","in":"natıve speaker","req":2,"out":[]}
+{"f":"claims","in":"native ſpeaker","req":2,"out":[]}
+{"f":"claims","in":"native speaKer","req":2,"out":["native"]}
+{"f":"claims","in":"BA","req":2,"out":["degree"]}
+{"f":"claims","in":"BSc","req":2,"out":["degree"]}
+{"f":"claims","in":"ba","req":2,"out":[]}
+{"f":"claims","in":"BAs","req":2,"out":[]}
+{"f":"claims","in":"MA.","req":2,"out":["degree"]}
+{"f":"claims","in":"PhD","req":2,"out":["degree"]}
+{"f":"claims","in":"Ph.D","req":2,"out":["degree"]}
+{"f":"claims","in":"ph d","req":2,"out":["degree"]}
+{"f":"claims","in":"ph. d","req":2,"out":["degree"]}
+{"f":"claims","in":"phd","req":2,"out":["degree"]}
+{"f":"claims","in":"master","req":2,"out":[]}
+{"f":"claims","in":"masters","req":2,"out":["degree"]}
+{"f":"claims","in":"master's","req":2,"out":["degree"]}
+{"f":"claims","in":"master’s","req":2,"out":["degree"]}
+{"f":"claims","in":"Master of Arts","req":2,"out":["degree"]}
+{"f":"claims","in":"bachelor","req":2,"out":["degree"]}
+{"f":"claims","in":"degree","req":2,"out":["degree"]}
+{"f":"claims","in":"DEGREE","req":2,"out":["degree"]}
+{"f":"claims","in":"degrees","req":2,"out":[]}
+{"f":"claims","in":"cử nhân","req":2,"out":["degree"]}
+{"f":"claims","in":"CỬ NHÂN","req":2,"out":["degree"]}
+{"f":"claims","in":"thạc sĩ","req":2,"out":["degree"]}
+{"f":"claims","in":"Tiến Sĩ","req":2,"out":["degree"]}
+{"f":"claims","in":"bằng đại học","req":2,"out":["degree"]}
+{"f":"claims","in":"doctorate","req":2,"out":["degree"]}
+{"f":"claims","in":"certified","req":2,"out":["certified"]}
+{"f":"claims","in":"Certified","req":2,"out":["certified"]}
+{"f":"claims","in":"uncertified","req":2,"out":[]}
+{"f":"claims","in":"certificate","req":2,"out":[]}
+{"f":"claims","in":"chứng chỉ","req":2,"out":[]}
+{"f":"claims","in":"CHỨNG CHỈ","req":2,"out":[]}
+{"f":"claims","in":"qualified","req":2,"out":[]}
+{"f":"claims","in":"ſcertified","req":2,"out":["certified"]}
+{"f":"claims","in":"certifiedı","req":2,"out":["certified"]}
+{"f":"claims","in":"[city]","req":2,"out":[]}
+{"f":"claims","in":"[]","req":2,"out":[]}
+{"f":"claims","in":"[a\nb]","req":2,"out":[]}
+{"f":"claims","in":"{name}","req":2,"out":[]}
+{"f":"claims","in":"<b>","req":2,"out":[]}
+{"f":"claims","in":"<>","req":2,"out":[]}
+{"f":"claims","in":"a < b and c > d","req":2,"out":[]}
+{"f":"claims","in":"PROFILE ANSWERS","req":2,"out":[]}
+{"f":"claims","in":"own about text","req":2,"out":[]}
+{"f":"claims","in":"Teacher Data","req":2,"out":[]}
+{"f":"claims","in":"**bold**","req":2,"out":[]}
+{"f":"claims","in":"*","req":2,"out":[]}
+{"f":"claims","in":"-","req":2,"out":[]}
+{"f":"claims","in":"•","req":2,"out":[]}
+{"f":"claims","in":"&amp;","req":2,"out":[]}
+{"f":"claims","in":"&#91;x&#93;","req":2,"out":["number"]}
+{"f":"claims","in":"&lt;b&gt;","req":2,"out":[]}
+{"f":"claims","in":"😀","req":2,"out":[]}
+{"f":"claims","in":" ","req":2,"out":[]}
+{"f":"claims","in":"\r","req":2,"out":[]}
+{"f":"claims","in":"\n","req":2,"out":[]}
+{"f":"claims","in":"\n\n","req":2,"out":[]}
+{"f":"claims","in":"\n- ","req":2,"out":[]}
+{"f":"claims","in":"\n  • ","req":2,"out":[]}
+{"f":"claims","in":"\n* ","req":2,"out":[]}
+{"f":"claims","in":"\n-","req":2,"out":[]}
+{"f":"claims","in":"  ","req":2,"out":[]}
+{"f":"claims","in":"\t","req":2,"out":[]}
+{"f":"claims","in":" \n","req":2,"out":[]}
+{"f":"claims","in":"﻿","req":2,"out":[]}
+{"f":"claims","in":"","req":2,"out":[]}
+{"f":"claims","in":".","req":2,"out":[]}
+{"f":"claims","in":",","req":2,"out":[]}
+{"f":"claims","in":"!","req":2,"out":[]}
+{"f":"claims","in":"and","req":2,"out":[]}
+{"f":"claims","in":"in Hanoi","req":2,"out":[]}
+{"f":"claims","in":"phonics","req":2,"out":[]}
+{"f":"claims","in":"́","req":2,"out":[]}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre.","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre.","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre.":64},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre.","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre."]],"out":{"ok":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre."}}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. I have taught 300 students.","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. I have taught 300 students.","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. I have taught 300 students.":69},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. I have taught 300 students.","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. I have taught 300 students."]],"out":{"no":"ungrounded"}}
+{"f":"accept","in":"I teach General English to young children in [city], and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre.","req":1,"plain":"I teach General English to young children in [city], and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre.","words":{"I teach General English to young children in [city], and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre.":64},"published":[["I teach General English to young children in [city], and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre.","I teach General English to young children in [city], and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre."]],"out":{"no":"placeholder"}}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre.","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre.","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre.":64},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre.","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre."]],"out":{"no":"placeholder"}}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre.","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre.","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre.":64},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre.","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre."]],"out":{"ok":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx] in small groups or at a centre."}}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre.","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre.","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre.":63},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre.","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre."]],"out":{"no":"placeholder"}}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre.","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre.","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre.":63},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre.","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre."]],"out":{"ok":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀] in small groups or at a centre."}}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for {ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀} in small groups or at a centre.","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for {ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀} in small groups or at a centre.","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for {ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀} in small groups or at a centre.":64},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for {ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀} in small groups or at a centre.","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for {ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀} in small groups or at a centre."]],"out":{"ok":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for {ééééééééééééééééééééééééééééééééééééééééééééééééééééééééééé😀} in small groups or at a centre."}}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for <a[> in small groups or at a centre.","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for <a[> in small groups or at a centre.","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for <a[> in small groups or at a centre.":64},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for <a[> in small groups or at a centre.","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for <a[> in small groups or at a centre."]],"out":{"no":"placeholder"}}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [a b] in small groups or at a centre.","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [a b] in small groups or at a centre.","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [a b] in small groups or at a centre.":65},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [a b] in small groups or at a centre.","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for [a b] in small groups or at a centre."]],"out":{"no":"placeholder"}}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. own about text","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. own about text","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. own about text":67},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. own about text","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. own about text"]],"out":{"no":"placeholder"}}
+{"f":"accept","in":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. PROFILE  ANSWERS","req":1,"plain":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. PROFILE  ANSWERS","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. PROFILE  ANSWERS":66},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. PROFILE  ANSWERS","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. PROFILE ANSWERS"]],"out":{"no":"placeholder"}}
+{"f":"accept","in":"","req":1,"plain":"","words":{"":0},"published":[["",""]],"out":{"no":"empty"}}
+{"f":"accept","in":"Call me on 0901 234 567.","req":1,"plain":"Call me on 0901 234 567.","words":{"Call me on 0901 234 567.":6},"published":[["Call me on 0901 234 567.",""]],"out":{"no":"empty"}}
+{"f":"accept","in":"I teach kids.","req":1,"plain":"I teach kids.","words":{"I teach kids.":3},"published":[["I teach kids.","I teach kids."]],"out":{"no":"thin"}}
+{"f":"accept","in":"  - I teach\n\t• kids \t\n* games  \r\n-\n- \n•x","req":1,"plain":"- I teach\n- kids\n- games\n-\n-\n•x","words":{"I teach\nkids\ngames\n-\n-\n•x":5,"I teach kids games - - •x":5},"published":[["I teach\nkids\ngames\n-\n-\n•x","I teach kids games - - •x"]],"out":{"no":"thin"}}
+{"f":"accept","in":"- I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre.   - more words   ","req":1,"plain":"- I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre.   - more words","words":{"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. more words":66,"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. more words":66},"published":[["I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. more words","I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. more words"]],"out":{"ok":"I teach General English to young children in Hanoi, and I hold a TEFL certificate with 120 hours of training. At Apax English I use games, songs and phonics to keep my lessons active and easy to follow.\n\nI have a Bachelor’s degree in Education. I am looking for part-time work in Hanoi, with classes for kids in small groups or at a centre. more words"}}
+{"f":"accept","in":"I love teaching. I hold a CELTA and I have two dogs.","req":0,"plain":"I love teaching. I hold a CELTA and I have two dogs.","words":{"I love teaching. I hold a CELTA and I have two dogs.":12},"published":[["I love teaching. I hold a CELTA and I have two dogs.","I love teaching. I hold a CELTA and I have two dogs."]],"out":{"no":"same"}}
+{"f":"accept","in":"I LOVE TEACHING. I HOLD A CELTA AND I HAVE TWO DOGS.!!  ","req":0,"plain":"I LOVE TEACHING. I HOLD A CELTA AND I HAVE TWO DOGS.!!","words":{"I LOVE TEACHING. I HOLD A CELTA AND I HAVE TWO DOGS.!!":12},"published":[["I LOVE TEACHING. I HOLD A CELTA AND I HAVE TWO DOGS.!!","I LOVE TEACHING. I HOLD A CELTA AND I HAVE TWO DOGS.!!"]],"out":{"no":"same"}}
+{"f":"accept","in":"I teach kids with games and songs, and I love phonics.","req":1,"plain":"I teach kids with games and songs, and I love phonics.","words":{"I teach kids with games and songs, and I love phonics.":11},"published":[["I teach kids with games and songs, and I love phonics.","I teach kids with games and songs, and I love phonics."]],"out":{"no":"same"}}
+{"f":"accept","in":"I TEACH KIDS WITH GAMES AND SONGS, AND I LOVE PHONICS.!!  ","req":1,"plain":"I TEACH KIDS WITH GAMES AND SONGS, AND I LOVE PHONICS.!!","words":{"I TEACH KIDS WITH GAMES AND SONGS, AND I LOVE PHONICS.!!":11},"published":[["I TEACH KIDS WITH GAMES AND SONGS, AND I LOVE PHONICS.!!","I TEACH KIDS WITH GAMES AND SONGS, AND I LOVE PHONICS.!!"]],"out":{"no":"same"}}
+{"f":"accept","in":"I teach kids.","req":2,"plain":"I teach kids.","words":{"I teach kids.":3},"published":[["I teach kids.","I teach kids."]],"out":{"no":"same"}}
+{"f":"accept","in":"I TEACH KIDS.!!  ","req":2,"plain":"I TEACH KIDS.!!","words":{"I TEACH KIDS.!!":3},"published":[["I TEACH KIDS.!!","I TEACH KIDS.!!"]],"out":{"no":"same"}}

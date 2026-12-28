@@ -1,0 +1,751 @@
+{"f":"day","v":"2026-10-08","out":{"y":2026,"m":10,"d":8}}
+{"f":"format","v":"2026-10-08","lang":"en","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08","lang":"en","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08","lang":"en","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"en","out":"October 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"vi","out":"8/10/2026"}
+{"f":"format","v":"2026-10-08","lang":"vi","year":false,"out":"8/10"}
+{"f":"month","v":"2026-10-08","lang":"vi","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"vi","out":"ngày 8 tháng 10, 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"zh-Hans","out":"2026年10月8日","intl":true}
+{"f":"format","v":"2026-10-08","lang":"zh-Hans","year":false,"out":"10月8日","intl":true}
+{"f":"month","v":"2026-10-08","lang":"zh-Hans","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"zh-Hans","out":"2026年10月8日","intl":true}
+{"f":"format","v":"2026-10-08","lang":"zh-Hant","out":"2026年10月8日","intl":true}
+{"f":"format","v":"2026-10-08","lang":"zh-Hant","year":false,"out":"10月8日","intl":true}
+{"f":"month","v":"2026-10-08","lang":"zh-Hant","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"zh-Hant","out":"2026年10月8日","intl":true}
+{"f":"format","v":"2026-10-08","lang":"ko","out":"2026년 10월 8일","intl":true}
+{"f":"format","v":"2026-10-08","lang":"ko","year":false,"out":"10월 8일","intl":true}
+{"f":"month","v":"2026-10-08","lang":"ko","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"ko","out":"2026년 10월 8일","intl":true}
+{"f":"format","v":"2026-10-08","lang":"ja","out":"2026年10月8日","intl":true}
+{"f":"format","v":"2026-10-08","lang":"ja","year":false,"out":"10月8日","intl":true}
+{"f":"month","v":"2026-10-08","lang":"ja","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"ja","out":"2026年10月8日","intl":true}
+{"f":"format","v":"2026-10-08","lang":"ru","out":"8 окт. 2026 г."}
+{"f":"format","v":"2026-10-08","lang":"ru","year":false,"out":"8 окт."}
+{"f":"month","v":"2026-10-08","lang":"ru","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"ru","out":"8 октября 2026 г.","intl":true}
+{"f":"format","v":"2026-10-08","lang":"km","out":"8 តុលា 2026"}
+{"f":"format","v":"2026-10-08","lang":"km","year":false,"out":"8 តុលា"}
+{"f":"month","v":"2026-10-08","lang":"km","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"km","out":"8 តុលា 2026"}
+{"f":"format","v":"2026-10-08","lang":"ms","out":"8 Okt 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"ms","year":false,"out":"8 Okt","intl":true}
+{"f":"month","v":"2026-10-08","lang":"ms","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"ms","out":"8 Oktober 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"th","out":"8 ต.ค. 2569","intl":true}
+{"f":"format","v":"2026-10-08","lang":"th","year":false,"out":"8 ต.ค.","intl":true}
+{"f":"month","v":"2026-10-08","lang":"th","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"th","out":"8 ตุลาคม 2569","intl":true}
+{"f":"format","v":"2026-10-08","lang":"fr","out":"8 oct. 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"fr","year":false,"out":"8 oct.","intl":true}
+{"f":"month","v":"2026-10-08","lang":"fr","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"fr","out":"8 octobre 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"hi","out":"8 अक्टू॰ 2026"}
+{"f":"format","v":"2026-10-08","lang":"hi","year":false,"out":"8 अक्टू॰"}
+{"f":"month","v":"2026-10-08","lang":"hi","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"hi","out":"8 अक्तूबर 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"fil","out":"Okt 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"fil","year":false,"out":"Okt 8","intl":true}
+{"f":"month","v":"2026-10-08","lang":"fil","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"fil","out":"Oktubre 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"id","out":"8 Okt 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"id","year":false,"out":"8 Okt","intl":true}
+{"f":"month","v":"2026-10-08","lang":"id","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"id","out":"8 Oktober 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"lo","out":"8 ຕ.ລ. 2026"}
+{"f":"format","v":"2026-10-08","lang":"lo","year":false,"out":"8 ຕ.ລ."}
+{"f":"month","v":"2026-10-08","lang":"lo","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"lo","out":"8 ຕຸລາ 2026"}
+{"f":"format","v":"2026-10-08","lang":"de","out":"8. Okt. 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"de","year":false,"out":"8. Okt.","intl":true}
+{"f":"month","v":"2026-10-08","lang":"de","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"de","out":"8. Oktober 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"pl","out":"8 paź 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"pl","year":false,"out":"8 paź","intl":true}
+{"f":"month","v":"2026-10-08","lang":"pl","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"pl","out":"8 października 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"ta","out":"8 அக்., 2026"}
+{"f":"format","v":"2026-10-08","lang":"ta","year":false,"out":"அக். 8"}
+{"f":"month","v":"2026-10-08","lang":"ta","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"ta","out":"8 அக்டோபர், 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"es","out":"8 oct 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"es","year":false,"out":"8 oct","intl":true}
+{"f":"month","v":"2026-10-08","lang":"es","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"es","out":"8 de octubre de 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"my","out":"2026 အောက် 8"}
+{"f":"format","v":"2026-10-08","lang":"my","year":false,"out":"အောက် 8"}
+{"f":"month","v":"2026-10-08","lang":"my","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"my","out":"2026 အောက်တိုဘာ 8"}
+{"f":"format","v":"2026-10-08","lang":"tr","out":"8 Eki 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"tr","year":false,"out":"8 Eki","intl":true}
+{"f":"month","v":"2026-10-08","lang":"tr","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"tr","out":"8 Ekim 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"ar","out":"8 أكتوبر 2026"}
+{"f":"format","v":"2026-10-08","lang":"ar","year":false,"out":"8 أكتوبر"}
+{"f":"month","v":"2026-10-08","lang":"ar","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"ar","out":"8 أكتوبر 2026"}
+{"f":"format","v":"2026-10-08","lang":"he","out":"8 באוק׳ 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"he","year":false,"out":"8 באוק׳","intl":true}
+{"f":"month","v":"2026-10-08","lang":"he","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"he","out":"8 באוקטובר 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08","lang":"","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08","lang":"","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"","out":"October 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"xx","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08","lang":"xx","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08","lang":"xx","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"xx","out":"October 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"EN","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08","lang":"EN","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08","lang":"EN","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"EN","out":"October 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"constructor","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08","lang":"constructor","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08","lang":"constructor","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"constructor","out":"October 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"zh","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08","lang":"zh","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08","lang":"zh","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"zh","out":"October 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08","lang":"zh-CN","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08","lang":"zh-CN","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08","lang":"zh-CN","out":"2026-10-08"}
+{"f":"long","v":"2026-10-08","lang":"zh-CN","out":"October 8, 2026","intl":true}
+{"f":"day","v":"2026-09-23T20:00:00Z","out":{"y":2026,"m":9,"d":24}}
+{"f":"format","v":"2026-09-23T20:00:00Z","lang":"vi","out":"24/9/2026"}
+{"f":"format","v":"2026-09-23T20:00:00Z","lang":"vi","year":false,"out":"24/9"}
+{"f":"month","v":"2026-09-23T20:00:00Z","lang":"vi","out":"2026-09-23T20:00:00Z"}
+{"f":"long","v":"2026-09-23T20:00:00Z","lang":"vi","out":"ngày 24 tháng 9, 2026","intl":true}
+{"f":"day","v":"2026-12-31T17:00:00Z","out":{"y":2027,"m":1,"d":1}}
+{"f":"format","v":"2026-12-31T17:00:00Z","lang":"en","out":"1 Jan 2027"}
+{"f":"format","v":"2026-12-31T17:00:00Z","lang":"en","year":false,"out":"1 Jan"}
+{"f":"month","v":"2026-12-31T17:00:00Z","lang":"en","out":"2026-12-31T17:00:00Z"}
+{"f":"long","v":"2026-12-31T17:00:00Z","lang":"en","out":"January 1, 2027","intl":true}
+{"f":"format","v":"2026-12-31T17:00:00Z","lang":"zh-Hans","out":"2027年1月1日","intl":true}
+{"f":"format","v":"2026-12-31T17:00:00Z","lang":"zh-Hans","year":false,"out":"1月1日","intl":true}
+{"f":"month","v":"2026-12-31T17:00:00Z","lang":"zh-Hans","out":"2026-12-31T17:00:00Z"}
+{"f":"long","v":"2026-12-31T17:00:00Z","lang":"zh-Hans","out":"2027年1月1日","intl":true}
+{"f":"day","v":"2026-12-31T16:59:59.999Z","out":{"y":2026,"m":12,"d":31}}
+{"f":"format","v":"2026-12-31T16:59:59.999Z","lang":"vi","out":"31/12/2026"}
+{"f":"format","v":"2026-12-31T16:59:59.999Z","lang":"vi","year":false,"out":"31/12"}
+{"f":"month","v":"2026-12-31T16:59:59.999Z","lang":"vi","out":"2026-12-31T16:59:59.999Z"}
+{"f":"long","v":"2026-12-31T16:59:59.999Z","lang":"vi","out":"ngày 31 tháng 12, 2026","intl":true}
+{"f":"format","v":"2026-12-31T16:59:59.999Z","lang":"zh-Hant","out":"2026年12月31日","intl":true}
+{"f":"format","v":"2026-12-31T16:59:59.999Z","lang":"zh-Hant","year":false,"out":"12月31日","intl":true}
+{"f":"month","v":"2026-12-31T16:59:59.999Z","lang":"zh-Hant","out":"2026-12-31T16:59:59.999Z"}
+{"f":"long","v":"2026-12-31T16:59:59.999Z","lang":"zh-Hant","out":"2026年12月31日","intl":true}
+{"f":"day","v":"2026-02-31","out":{"y":2026,"m":2,"d":31}}
+{"f":"format","v":"2026-02-31","lang":"en","out":"31 Feb 2026"}
+{"f":"format","v":"2026-02-31","lang":"en","year":false,"out":"31 Feb"}
+{"f":"month","v":"2026-02-31","lang":"en","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"en","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"vi","out":"31/2/2026"}
+{"f":"format","v":"2026-02-31","lang":"vi","year":false,"out":"31/2"}
+{"f":"month","v":"2026-02-31","lang":"vi","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"vi","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"zh-Hans","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"zh-Hans","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"zh-Hans","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"zh-Hans","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"zh-Hant","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"zh-Hant","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"zh-Hant","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"zh-Hant","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ko","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ko","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"ko","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"ko","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ja","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ja","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"ja","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"ja","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ru","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ru","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"ru","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"ru","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"km","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"km","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"km","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"km","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ms","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ms","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"ms","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"ms","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"th","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"th","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"th","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"th","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"fr","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"fr","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"fr","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"fr","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"hi","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"hi","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"hi","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"hi","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"fil","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"fil","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"fil","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"fil","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"id","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"id","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"id","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"id","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"lo","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"lo","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"lo","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"lo","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"de","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"de","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"de","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"de","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"pl","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"pl","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"pl","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"pl","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ta","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ta","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"ta","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"ta","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"es","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"es","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"es","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"es","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"my","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"my","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"my","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"my","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"tr","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"tr","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"tr","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"tr","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ar","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"ar","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"ar","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"ar","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"he","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"he","year":false,"out":"2026-02-31"}
+{"f":"month","v":"2026-02-31","lang":"he","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"he","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"","out":"31 Feb 2026"}
+{"f":"format","v":"2026-02-31","lang":"","year":false,"out":"31 Feb"}
+{"f":"month","v":"2026-02-31","lang":"","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"xx","out":"31 Feb 2026"}
+{"f":"format","v":"2026-02-31","lang":"xx","year":false,"out":"31 Feb"}
+{"f":"month","v":"2026-02-31","lang":"xx","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"xx","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"EN","out":"31 Feb 2026"}
+{"f":"format","v":"2026-02-31","lang":"EN","year":false,"out":"31 Feb"}
+{"f":"month","v":"2026-02-31","lang":"EN","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"EN","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"constructor","out":"31 Feb 2026"}
+{"f":"format","v":"2026-02-31","lang":"constructor","year":false,"out":"31 Feb"}
+{"f":"month","v":"2026-02-31","lang":"constructor","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"constructor","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"zh","out":"31 Feb 2026"}
+{"f":"format","v":"2026-02-31","lang":"zh","year":false,"out":"31 Feb"}
+{"f":"month","v":"2026-02-31","lang":"zh","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"zh","out":"2026-02-31"}
+{"f":"format","v":"2026-02-31","lang":"zh-CN","out":"31 Feb 2026"}
+{"f":"format","v":"2026-02-31","lang":"zh-CN","year":false,"out":"31 Feb"}
+{"f":"month","v":"2026-02-31","lang":"zh-CN","out":"2026-02-31"}
+{"f":"long","v":"2026-02-31","lang":"zh-CN","out":"2026-02-31"}
+{"f":"day","v":"2026-02-28","out":{"y":2026,"m":2,"d":28}}
+{"f":"format","v":"2026-02-28","lang":"ja","out":"2026年2月28日","intl":true}
+{"f":"format","v":"2026-02-28","lang":"ja","year":false,"out":"2月28日","intl":true}
+{"f":"month","v":"2026-02-28","lang":"ja","out":"2026-02-28"}
+{"f":"long","v":"2026-02-28","lang":"ja","out":"2026年2月28日","intl":true}
+{"f":"day","v":"2024-02-29","out":{"y":2024,"m":2,"d":29}}
+{"f":"format","v":"2024-02-29","lang":"en","out":"29 Feb 2024"}
+{"f":"format","v":"2024-02-29","lang":"en","year":false,"out":"29 Feb"}
+{"f":"month","v":"2024-02-29","lang":"en","out":"2024-02-29"}
+{"f":"long","v":"2024-02-29","lang":"en","out":"February 29, 2024","intl":true}
+{"f":"format","v":"2024-02-29","lang":"vi","out":"29/2/2024"}
+{"f":"format","v":"2024-02-29","lang":"vi","year":false,"out":"29/2"}
+{"f":"month","v":"2024-02-29","lang":"vi","out":"2024-02-29"}
+{"f":"long","v":"2024-02-29","lang":"vi","out":"ngày 29 tháng 2, 2024","intl":true}
+{"f":"format","v":"2024-02-29","lang":"ru","out":"29 февр. 2024 г."}
+{"f":"format","v":"2024-02-29","lang":"ru","year":false,"out":"29 февр."}
+{"f":"month","v":"2024-02-29","lang":"ru","out":"2024-02-29"}
+{"f":"long","v":"2024-02-29","lang":"ru","out":"29 февраля 2024 г.","intl":true}
+{"f":"day","v":"2023-02-29","out":{"y":2023,"m":2,"d":29}}
+{"f":"format","v":"2023-02-29","lang":"km","out":"2023-02-29"}
+{"f":"format","v":"2023-02-29","lang":"km","year":false,"out":"2023-02-29"}
+{"f":"month","v":"2023-02-29","lang":"km","out":"2023-02-29"}
+{"f":"long","v":"2023-02-29","lang":"km","out":"2023-02-29"}
+{"f":"day","v":"2026-04-31","out":{"y":2026,"m":4,"d":31}}
+{"f":"format","v":"2026-04-31","lang":"en","out":"31 Apr 2026"}
+{"f":"format","v":"2026-04-31","lang":"en","year":false,"out":"31 Apr"}
+{"f":"month","v":"2026-04-31","lang":"en","out":"2026-04-31"}
+{"f":"long","v":"2026-04-31","lang":"en","out":"2026-04-31"}
+{"f":"format","v":"2026-04-31","lang":"ms","out":"2026-04-31"}
+{"f":"format","v":"2026-04-31","lang":"ms","year":false,"out":"2026-04-31"}
+{"f":"month","v":"2026-04-31","lang":"ms","out":"2026-04-31"}
+{"f":"long","v":"2026-04-31","lang":"ms","out":"2026-04-31"}
+{"f":"day","v":"2026-13-40","out":null}
+{"f":"format","v":"2026-13-40","lang":"vi","out":"2026-13-40"}
+{"f":"format","v":"2026-13-40","lang":"vi","year":false,"out":"2026-13-40"}
+{"f":"month","v":"2026-13-40","lang":"vi","out":"2026-13-40"}
+{"f":"long","v":"2026-13-40","lang":"vi","out":"2026-13-40"}
+{"f":"format","v":"2026-13-40","lang":"th","out":"2026-13-40"}
+{"f":"format","v":"2026-13-40","lang":"th","year":false,"out":"2026-13-40"}
+{"f":"month","v":"2026-13-40","lang":"th","out":"2026-13-40"}
+{"f":"long","v":"2026-13-40","lang":"th","out":"2026-13-40"}
+{"f":"day","v":"2026-00-10","out":null}
+{"f":"format","v":"2026-00-10","lang":"en","out":"2026-00-10"}
+{"f":"format","v":"2026-00-10","lang":"en","year":false,"out":"2026-00-10"}
+{"f":"month","v":"2026-00-10","lang":"en","out":"2026-00-10"}
+{"f":"long","v":"2026-00-10","lang":"en","out":"2026-00-10"}
+{"f":"format","v":"2026-00-10","lang":"fr","out":"2026-00-10"}
+{"f":"format","v":"2026-00-10","lang":"fr","year":false,"out":"2026-00-10"}
+{"f":"month","v":"2026-00-10","lang":"fr","out":"2026-00-10"}
+{"f":"long","v":"2026-00-10","lang":"fr","out":"2026-00-10"}
+{"f":"day","v":"2026-01-00","out":null}
+{"f":"format","v":"2026-01-00","lang":"hi","out":"2026-01-00"}
+{"f":"format","v":"2026-01-00","lang":"hi","year":false,"out":"2026-01-00"}
+{"f":"month","v":"2026-01-00","lang":"hi","out":"2026-01-00"}
+{"f":"long","v":"2026-01-00","lang":"hi","out":"2026-01-00"}
+{"f":"day","v":"2026-01-32","out":null}
+{"f":"format","v":"2026-01-32","lang":"en","out":"2026-01-32"}
+{"f":"format","v":"2026-01-32","lang":"en","year":false,"out":"2026-01-32"}
+{"f":"month","v":"2026-01-32","lang":"en","out":"2026-01-32"}
+{"f":"long","v":"2026-01-32","lang":"en","out":"2026-01-32"}
+{"f":"format","v":"2026-01-32","lang":"vi","out":"2026-01-32"}
+{"f":"format","v":"2026-01-32","lang":"vi","year":false,"out":"2026-01-32"}
+{"f":"month","v":"2026-01-32","lang":"vi","out":"2026-01-32"}
+{"f":"long","v":"2026-01-32","lang":"vi","out":"2026-01-32"}
+{"f":"format","v":"2026-01-32","lang":"fil","out":"2026-01-32"}
+{"f":"format","v":"2026-01-32","lang":"fil","year":false,"out":"2026-01-32"}
+{"f":"month","v":"2026-01-32","lang":"fil","out":"2026-01-32"}
+{"f":"long","v":"2026-01-32","lang":"fil","out":"2026-01-32"}
+{"f":"day","v":"0000-01-01","out":{"y":0,"m":1,"d":1}}
+{"f":"format","v":"0000-01-01","lang":"id","out":"1 Jan 1","intl":true}
+{"f":"format","v":"0000-01-01","lang":"id","year":false,"out":"1 Jan","intl":true}
+{"f":"month","v":"0000-01-01","lang":"id","out":"0000-01-01"}
+{"f":"long","v":"0000-01-01","lang":"id","out":"1 Januari 1","intl":true}
+{"f":"day","v":"0000-02-29","out":{"y":0,"m":2,"d":29}}
+{"f":"format","v":"0000-02-29","lang":"en","out":"29 Feb 0"}
+{"f":"format","v":"0000-02-29","lang":"en","year":false,"out":"29 Feb"}
+{"f":"month","v":"0000-02-29","lang":"en","out":"0000-02-29"}
+{"f":"long","v":"0000-02-29","lang":"en","out":"February 29, 1","intl":true}
+{"f":"format","v":"0000-02-29","lang":"lo","out":"29 ກ.ພ. 0"}
+{"f":"format","v":"0000-02-29","lang":"lo","year":false,"out":"29 ກ.ພ."}
+{"f":"month","v":"0000-02-29","lang":"lo","out":"0000-02-29"}
+{"f":"long","v":"0000-02-29","lang":"lo","out":"29 ກຸມພາ 0"}
+{"f":"day","v":"0050-06-15","out":{"y":50,"m":6,"d":15}}
+{"f":"format","v":"0050-06-15","lang":"en","out":"15 Jun 50"}
+{"f":"format","v":"0050-06-15","lang":"en","year":false,"out":"15 Jun"}
+{"f":"month","v":"0050-06-15","lang":"en","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"en","out":"June 15, 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"vi","out":"15/6/50"}
+{"f":"format","v":"0050-06-15","lang":"vi","year":false,"out":"15/6"}
+{"f":"month","v":"0050-06-15","lang":"vi","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"vi","out":"ngày 15 tháng 6, 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"zh-Hans","out":"50年6月15日","intl":true}
+{"f":"format","v":"0050-06-15","lang":"zh-Hans","year":false,"out":"6月15日","intl":true}
+{"f":"month","v":"0050-06-15","lang":"zh-Hans","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"zh-Hans","out":"50年6月15日","intl":true}
+{"f":"format","v":"0050-06-15","lang":"zh-Hant","out":"50年6月15日","intl":true}
+{"f":"format","v":"0050-06-15","lang":"zh-Hant","year":false,"out":"6月15日","intl":true}
+{"f":"month","v":"0050-06-15","lang":"zh-Hant","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"zh-Hant","out":"50年6月15日","intl":true}
+{"f":"format","v":"0050-06-15","lang":"ko","out":"50년 6월 15일","intl":true}
+{"f":"format","v":"0050-06-15","lang":"ko","year":false,"out":"6월 15일","intl":true}
+{"f":"month","v":"0050-06-15","lang":"ko","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"ko","out":"50년 6월 15일","intl":true}
+{"f":"format","v":"0050-06-15","lang":"ja","out":"50年6月15日","intl":true}
+{"f":"format","v":"0050-06-15","lang":"ja","year":false,"out":"6月15日","intl":true}
+{"f":"month","v":"0050-06-15","lang":"ja","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"ja","out":"50年6月15日","intl":true}
+{"f":"format","v":"0050-06-15","lang":"ru","out":"15 июн. 50 г."}
+{"f":"format","v":"0050-06-15","lang":"ru","year":false,"out":"15 июн."}
+{"f":"month","v":"0050-06-15","lang":"ru","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"ru","out":"15 июня 50 г.","intl":true}
+{"f":"format","v":"0050-06-15","lang":"km","out":"15 មិថុនា 50"}
+{"f":"format","v":"0050-06-15","lang":"km","year":false,"out":"15 មិថុនា"}
+{"f":"month","v":"0050-06-15","lang":"km","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"km","out":"15 មិថុនា 50"}
+{"f":"format","v":"0050-06-15","lang":"ms","out":"15 Jun 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"ms","year":false,"out":"15 Jun","intl":true}
+{"f":"month","v":"0050-06-15","lang":"ms","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"ms","out":"15 Jun 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"th","out":"17 มิ.ย. 593","intl":true}
+{"f":"format","v":"0050-06-15","lang":"th","year":false,"out":"17 มิ.ย.","intl":true}
+{"f":"month","v":"0050-06-15","lang":"th","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"th","out":"17 มิถุนายน 593","intl":true}
+{"f":"format","v":"0050-06-15","lang":"fr","out":"15 juin 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"fr","year":false,"out":"15 juin","intl":true}
+{"f":"month","v":"0050-06-15","lang":"fr","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"fr","out":"15 juin 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"hi","out":"15 जून 50"}
+{"f":"format","v":"0050-06-15","lang":"hi","year":false,"out":"15 जून"}
+{"f":"month","v":"0050-06-15","lang":"hi","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"hi","out":"15 जून 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"fil","out":"Hun 15, 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"fil","year":false,"out":"Hun 15","intl":true}
+{"f":"month","v":"0050-06-15","lang":"fil","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"fil","out":"Hunyo 15, 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"id","out":"15 Jun 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"id","year":false,"out":"15 Jun","intl":true}
+{"f":"month","v":"0050-06-15","lang":"id","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"id","out":"15 Juni 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"lo","out":"15 ມິ.ຖ. 50"}
+{"f":"format","v":"0050-06-15","lang":"lo","year":false,"out":"15 ມິ.ຖ."}
+{"f":"month","v":"0050-06-15","lang":"lo","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"lo","out":"15 ມິຖຸນາ 50"}
+{"f":"format","v":"0050-06-15","lang":"de","out":"15. Juni 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"de","year":false,"out":"15. Juni","intl":true}
+{"f":"month","v":"0050-06-15","lang":"de","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"de","out":"15. Juni 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"pl","out":"15 cze 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"pl","year":false,"out":"15 cze","intl":true}
+{"f":"month","v":"0050-06-15","lang":"pl","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"pl","out":"15 czerwca 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"ta","out":"15 ஜூன், 50"}
+{"f":"format","v":"0050-06-15","lang":"ta","year":false,"out":"ஜூன் 15"}
+{"f":"month","v":"0050-06-15","lang":"ta","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"ta","out":"15 ஜூன், 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"es","out":"15 jun 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"es","year":false,"out":"15 jun","intl":true}
+{"f":"month","v":"0050-06-15","lang":"es","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"es","out":"15 de junio de 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"my","out":"50 ဇွန် 15"}
+{"f":"format","v":"0050-06-15","lang":"my","year":false,"out":"ဇွန် 15"}
+{"f":"month","v":"0050-06-15","lang":"my","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"my","out":"50 ဇွန် 15"}
+{"f":"format","v":"0050-06-15","lang":"tr","out":"15 Haz 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"tr","year":false,"out":"15 Haz","intl":true}
+{"f":"month","v":"0050-06-15","lang":"tr","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"tr","out":"15 Haziran 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"ar","out":"15 يونيو 50"}
+{"f":"format","v":"0050-06-15","lang":"ar","year":false,"out":"15 يونيو"}
+{"f":"month","v":"0050-06-15","lang":"ar","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"ar","out":"15 يونيو 50"}
+{"f":"format","v":"0050-06-15","lang":"he","out":"15 ביוני 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"he","year":false,"out":"15 ביוני","intl":true}
+{"f":"month","v":"0050-06-15","lang":"he","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"he","out":"15 ביוני 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"","out":"15 Jun 50"}
+{"f":"format","v":"0050-06-15","lang":"","year":false,"out":"15 Jun"}
+{"f":"month","v":"0050-06-15","lang":"","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"","out":"June 15, 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"xx","out":"15 Jun 50"}
+{"f":"format","v":"0050-06-15","lang":"xx","year":false,"out":"15 Jun"}
+{"f":"month","v":"0050-06-15","lang":"xx","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"xx","out":"June 15, 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"EN","out":"15 Jun 50"}
+{"f":"format","v":"0050-06-15","lang":"EN","year":false,"out":"15 Jun"}
+{"f":"month","v":"0050-06-15","lang":"EN","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"EN","out":"June 15, 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"constructor","out":"15 Jun 50"}
+{"f":"format","v":"0050-06-15","lang":"constructor","year":false,"out":"15 Jun"}
+{"f":"month","v":"0050-06-15","lang":"constructor","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"constructor","out":"June 15, 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"zh","out":"15 Jun 50"}
+{"f":"format","v":"0050-06-15","lang":"zh","year":false,"out":"15 Jun"}
+{"f":"month","v":"0050-06-15","lang":"zh","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"zh","out":"June 15, 50","intl":true}
+{"f":"format","v":"0050-06-15","lang":"zh-CN","out":"15 Jun 50"}
+{"f":"format","v":"0050-06-15","lang":"zh-CN","year":false,"out":"15 Jun"}
+{"f":"month","v":"0050-06-15","lang":"zh-CN","out":"0050-06-15"}
+{"f":"long","v":"0050-06-15","lang":"zh-CN","out":"June 15, 50","intl":true}
+{"f":"day","v":"0099-12-31","out":{"y":99,"m":12,"d":31}}
+{"f":"format","v":"0099-12-31","lang":"en","out":"31 Dec 99"}
+{"f":"format","v":"0099-12-31","lang":"en","year":false,"out":"31 Dec"}
+{"f":"month","v":"0099-12-31","lang":"en","out":"0099-12-31"}
+{"f":"long","v":"0099-12-31","lang":"en","out":"December 31, 99","intl":true}
+{"f":"format","v":"0099-12-31","lang":"pl","out":"31 gru 99","intl":true}
+{"f":"format","v":"0099-12-31","lang":"pl","year":false,"out":"31 gru","intl":true}
+{"f":"month","v":"0099-12-31","lang":"pl","out":"0099-12-31"}
+{"f":"long","v":"0099-12-31","lang":"pl","out":"31 grudnia 99","intl":true}
+{"f":"day","v":"0100-01-01","out":{"y":100,"m":1,"d":1}}
+{"f":"format","v":"0100-01-01","lang":"ta","out":"1 ஜன., 100"}
+{"f":"format","v":"0100-01-01","lang":"ta","year":false,"out":"ஜன. 1"}
+{"f":"month","v":"0100-01-01","lang":"ta","out":"0100-01-01"}
+{"f":"long","v":"0100-01-01","lang":"ta","out":"1 ஜனவரி, 100","intl":true}
+{"f":"day","v":"1899-12-31","out":{"y":1899,"m":12,"d":31}}
+{"f":"format","v":"1899-12-31","lang":"en","out":"31 Dec 1899"}
+{"f":"format","v":"1899-12-31","lang":"en","year":false,"out":"31 Dec"}
+{"f":"month","v":"1899-12-31","lang":"en","out":"1899-12-31"}
+{"f":"long","v":"1899-12-31","lang":"en","out":"December 31, 1899","intl":true}
+{"f":"format","v":"1899-12-31","lang":"vi","out":"31/12/1899"}
+{"f":"format","v":"1899-12-31","lang":"vi","year":false,"out":"31/12"}
+{"f":"month","v":"1899-12-31","lang":"vi","out":"1899-12-31"}
+{"f":"long","v":"1899-12-31","lang":"vi","out":"ngày 31 tháng 12, 1899","intl":true}
+{"f":"format","v":"1899-12-31","lang":"es","out":"31 dic 1899","intl":true}
+{"f":"format","v":"1899-12-31","lang":"es","year":false,"out":"31 dic","intl":true}
+{"f":"month","v":"1899-12-31","lang":"es","out":"1899-12-31"}
+{"f":"long","v":"1899-12-31","lang":"es","out":"31 de diciembre de 1899","intl":true}
+{"f":"day","v":"9999-12-31","out":{"y":9999,"m":12,"d":31}}
+{"f":"format","v":"9999-12-31","lang":"my","out":"9999 ဒီ 31"}
+{"f":"format","v":"9999-12-31","lang":"my","year":false,"out":"ဒီ 31"}
+{"f":"month","v":"9999-12-31","lang":"my","out":"9999-12-31"}
+{"f":"long","v":"9999-12-31","lang":"my","out":"9999 ဒီဇင်ဘာ 31"}
+{"f":"day","v":"9999-12-31T23:00:00Z","out":{"y":10000,"m":1,"d":1}}
+{"f":"format","v":"9999-12-31T23:00:00Z","lang":"en","out":"1 Jan 10000"}
+{"f":"format","v":"9999-12-31T23:00:00Z","lang":"en","year":false,"out":"1 Jan"}
+{"f":"month","v":"9999-12-31T23:00:00Z","lang":"en","out":"9999-12-31T23:00:00Z"}
+{"f":"long","v":"9999-12-31T23:00:00Z","lang":"en","out":"January 1, 10000","intl":true}
+{"f":"format","v":"9999-12-31T23:00:00Z","lang":"tr","out":"1 Oca 10000","intl":true}
+{"f":"format","v":"9999-12-31T23:00:00Z","lang":"tr","year":false,"out":"1 Oca","intl":true}
+{"f":"month","v":"9999-12-31T23:00:00Z","lang":"tr","out":"9999-12-31T23:00:00Z"}
+{"f":"long","v":"9999-12-31T23:00:00Z","lang":"tr","out":"1 Ocak 10000","intl":true}
+{"f":"day","v":"+010000-01-01T00:00:00Z","out":{"y":10000,"m":1,"d":1}}
+{"f":"format","v":"+010000-01-01T00:00:00Z","lang":"vi","out":"1/1/10000"}
+{"f":"format","v":"+010000-01-01T00:00:00Z","lang":"vi","year":false,"out":"1/1"}
+{"f":"month","v":"+010000-01-01T00:00:00Z","lang":"vi","out":"+010000-01-01T00:00:00Z"}
+{"f":"long","v":"+010000-01-01T00:00:00Z","lang":"vi","out":"ngày 1 tháng 1, 10000","intl":true}
+{"f":"format","v":"+010000-01-01T00:00:00Z","lang":"ar","out":"1 يناير 10000"}
+{"f":"format","v":"+010000-01-01T00:00:00Z","lang":"ar","year":false,"out":"1 يناير"}
+{"f":"month","v":"+010000-01-01T00:00:00Z","lang":"ar","out":"+010000-01-01T00:00:00Z"}
+{"f":"long","v":"+010000-01-01T00:00:00Z","lang":"ar","out":"1 يناير 10000"}
+{"f":"day","v":"-000001-06-01T00:00:00Z","out":{"y":-1,"m":6,"d":1}}
+{"f":"format","v":"-000001-06-01T00:00:00Z","lang":"en","out":"1 Jun -1"}
+{"f":"format","v":"-000001-06-01T00:00:00Z","lang":"en","year":false,"out":"1 Jun"}
+{"f":"month","v":"-000001-06-01T00:00:00Z","lang":"en","out":"-000001-06-01T00:00:00Z"}
+{"f":"long","v":"-000001-06-01T00:00:00Z","lang":"en","out":"June 1, 2","intl":true}
+{"f":"format","v":"-000001-06-01T00:00:00Z","lang":"he","out":"1 ביוני 2","intl":true}
+{"f":"format","v":"-000001-06-01T00:00:00Z","lang":"he","year":false,"out":"1 ביוני","intl":true}
+{"f":"month","v":"-000001-06-01T00:00:00Z","lang":"he","out":"-000001-06-01T00:00:00Z"}
+{"f":"long","v":"-000001-06-01T00:00:00Z","lang":"he","out":"1 ביוני 2","intl":true}
+{"f":"day","v":"2026-10-08T00:00:00+07:00","out":{"y":2026,"m":10,"d":8}}
+{"f":"format","v":"2026-10-08T00:00:00+07:00","lang":"","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08T00:00:00+07:00","lang":"","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08T00:00:00+07:00","lang":"","out":"2026-10-08T00:00:00+07:00"}
+{"f":"long","v":"2026-10-08T00:00:00+07:00","lang":"","out":"October 8, 2026","intl":true}
+{"f":"day","v":"2026-10-08T23:59:59-12:00","out":{"y":2026,"m":10,"d":9}}
+{"f":"format","v":"2026-10-08T23:59:59-12:00","lang":"en","out":"9 Oct 2026"}
+{"f":"format","v":"2026-10-08T23:59:59-12:00","lang":"en","year":false,"out":"9 Oct"}
+{"f":"month","v":"2026-10-08T23:59:59-12:00","lang":"en","out":"2026-10-08T23:59:59-12:00"}
+{"f":"long","v":"2026-10-08T23:59:59-12:00","lang":"en","out":"October 9, 2026","intl":true}
+{"f":"format","v":"2026-10-08T23:59:59-12:00","lang":"vi","out":"9/10/2026"}
+{"f":"format","v":"2026-10-08T23:59:59-12:00","lang":"vi","year":false,"out":"9/10"}
+{"f":"month","v":"2026-10-08T23:59:59-12:00","lang":"vi","out":"2026-10-08T23:59:59-12:00"}
+{"f":"long","v":"2026-10-08T23:59:59-12:00","lang":"vi","out":"ngày 9 tháng 10, 2026","intl":true}
+{"f":"format","v":"2026-10-08T23:59:59-12:00","lang":"xx","out":"9 Oct 2026"}
+{"f":"format","v":"2026-10-08T23:59:59-12:00","lang":"xx","year":false,"out":"9 Oct"}
+{"f":"month","v":"2026-10-08T23:59:59-12:00","lang":"xx","out":"2026-10-08T23:59:59-12:00"}
+{"f":"long","v":"2026-10-08T23:59:59-12:00","lang":"xx","out":"October 9, 2026","intl":true}
+{"f":"day","v":"2026-10-08 10:00:00","out":{"y":2026,"m":10,"d":8}}
+{"f":"format","v":"2026-10-08 10:00:00","lang":"EN","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08 10:00:00","lang":"EN","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08 10:00:00","lang":"EN","out":"2026-10-08 10:00:00"}
+{"f":"long","v":"2026-10-08 10:00:00","lang":"EN","out":"October 8, 2026","intl":true}
+{"f":"day","v":"2026-10-08T10:00","out":{"y":2026,"m":10,"d":8}}
+{"f":"format","v":"2026-10-08T10:00","lang":"en","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08T10:00","lang":"en","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08T10:00","lang":"en","out":"2026-10-08T10:00"}
+{"f":"long","v":"2026-10-08T10:00","lang":"en","out":"October 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08T10:00","lang":"constructor","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08T10:00","lang":"constructor","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08T10:00","lang":"constructor","out":"2026-10-08T10:00"}
+{"f":"long","v":"2026-10-08T10:00","lang":"constructor","out":"October 8, 2026","intl":true}
+{"f":"day","v":"2026-02-31T00:00:00Z","out":{"y":2026,"m":3,"d":3}}
+{"f":"format","v":"2026-02-31T00:00:00Z","lang":"vi","out":"3/3/2026"}
+{"f":"format","v":"2026-02-31T00:00:00Z","lang":"vi","year":false,"out":"3/3"}
+{"f":"month","v":"2026-02-31T00:00:00Z","lang":"vi","out":"2026-02-31T00:00:00Z"}
+{"f":"long","v":"2026-02-31T00:00:00Z","lang":"vi","out":"ngày 3 tháng 3, 2026","intl":true}
+{"f":"format","v":"2026-02-31T00:00:00Z","lang":"zh","out":"3 Mar 2026"}
+{"f":"format","v":"2026-02-31T00:00:00Z","lang":"zh","year":false,"out":"3 Mar"}
+{"f":"month","v":"2026-02-31T00:00:00Z","lang":"zh","out":"2026-02-31T00:00:00Z"}
+{"f":"long","v":"2026-02-31T00:00:00Z","lang":"zh","out":"March 3, 2026","intl":true}
+{"f":"day","v":"2026-10-08 ","out":{"y":2026,"m":10,"d":8}}
+{"f":"format","v":"2026-10-08 ","lang":"en","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08 ","lang":"en","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08 ","lang":"en","out":"2026-10-08 "}
+{"f":"long","v":"2026-10-08 ","lang":"en","out":"October 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08 ","lang":"zh-CN","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08 ","lang":"zh-CN","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08 ","lang":"zh-CN","out":"2026-10-08 "}
+{"f":"long","v":"2026-10-08 ","lang":"zh-CN","out":"October 8, 2026","intl":true}
+{"f":"day","v":" 2026-10-08","out":{"y":2026,"m":10,"d":8}}
+{"f":"format","v":" 2026-10-08","lang":"en","out":"8 Oct 2026"}
+{"f":"format","v":" 2026-10-08","lang":"en","year":false,"out":"8 Oct"}
+{"f":"month","v":" 2026-10-08","lang":"en","out":" 2026-10-08"}
+{"f":"long","v":" 2026-10-08","lang":"en","out":"October 8, 2026","intl":true}
+{"f":"day","v":"2026-10-08\n","out":{"y":2026,"m":10,"d":8}}
+{"f":"format","v":"2026-10-08\n","lang":"en","out":"8 Oct 2026"}
+{"f":"format","v":"2026-10-08\n","lang":"en","year":false,"out":"8 Oct"}
+{"f":"month","v":"2026-10-08\n","lang":"en","out":"2026-10-08\n"}
+{"f":"long","v":"2026-10-08\n","lang":"en","out":"October 8, 2026","intl":true}
+{"f":"format","v":"2026-10-08\n","lang":"vi","out":"8/10/2026"}
+{"f":"format","v":"2026-10-08\n","lang":"vi","year":false,"out":"8/10"}
+{"f":"month","v":"2026-10-08\n","lang":"vi","out":"2026-10-08\n"}
+{"f":"long","v":"2026-10-08\n","lang":"vi","out":"ngày 8 tháng 10, 2026","intl":true}
+{"f":"day","v":"2026-10-8","out":{"y":2026,"m":10,"d":8}}
+{"f":"format","v":"2026-10-8","lang":"zh-Hans","out":"2026年10月8日","intl":true}
+{"f":"format","v":"2026-10-8","lang":"zh-Hans","year":false,"out":"10月8日","intl":true}
+{"f":"month","v":"2026-10-8","lang":"zh-Hans","out":"2026-10-8"}
+{"f":"long","v":"2026-10-8","lang":"zh-Hans","out":"2026年10月8日","intl":true}
+{"f":"day","v":"２０２６-10-08","out":{"y":2001,"m":10,"d":8}}
+{"f":"format","v":"２０２６-10-08","lang":"en","out":"8 Oct 2001"}
+{"f":"format","v":"２０２６-10-08","lang":"en","year":false,"out":"8 Oct"}
+{"f":"month","v":"２０２６-10-08","lang":"en","out":"２０２６-10-08"}
+{"f":"long","v":"２０２６-10-08","lang":"en","out":"October 8, 2001","intl":true}
+{"f":"format","v":"２０２６-10-08","lang":"zh-Hant","out":"2001年10月8日","intl":true}
+{"f":"format","v":"２０２６-10-08","lang":"zh-Hant","year":false,"out":"10月8日","intl":true}
+{"f":"month","v":"２０２６-10-08","lang":"zh-Hant","out":"２０２６-10-08"}
+{"f":"long","v":"２０２６-10-08","lang":"zh-Hant","out":"2001年10月8日","intl":true}
+{"f":"day","v":"2026-1０-08","out":null}
+{"f":"format","v":"2026-1０-08","lang":"vi","out":"2026-1０-08"}
+{"f":"format","v":"2026-1０-08","lang":"vi","year":false,"out":"2026-1０-08"}
+{"f":"month","v":"2026-1０-08","lang":"vi","out":"2026-1０-08"}
+{"f":"long","v":"2026-1０-08","lang":"vi","out":"2026-1０-08"}
+{"f":"format","v":"2026-1０-08","lang":"ko","out":"2026-1０-08"}
+{"f":"format","v":"2026-1０-08","lang":"ko","year":false,"out":"2026-1０-08"}
+{"f":"month","v":"2026-1０-08","lang":"ko","out":"2026-1０-08"}
+{"f":"long","v":"2026-1０-08","lang":"ko","out":"2026-1０-08"}
+{"f":"day","v":"October 8, 2026","out":{"y":2026,"m":10,"d":8}}
+{"f":"format","v":"October 8, 2026","lang":"en","out":"8 Oct 2026"}
+{"f":"format","v":"October 8, 2026","lang":"en","year":false,"out":"8 Oct"}
+{"f":"month","v":"October 8, 2026","lang":"en","out":"October 8, 2026"}
+{"f":"long","v":"October 8, 2026","lang":"en","out":"October 8, 2026","intl":true}
+{"f":"format","v":"October 8, 2026","lang":"ja","out":"2026年10月8日","intl":true}
+{"f":"format","v":"October 8, 2026","lang":"ja","year":false,"out":"10月8日","intl":true}
+{"f":"month","v":"October 8, 2026","lang":"ja","out":"October 8, 2026"}
+{"f":"long","v":"October 8, 2026","lang":"ja","out":"2026年10月8日","intl":true}
+{"f":"day","v":"31/12/2026","out":null}
+{"f":"format","v":"31/12/2026","lang":"ru","out":"31/12/2026"}
+{"f":"format","v":"31/12/2026","lang":"ru","year":false,"out":"31/12/2026"}
+{"f":"month","v":"31/12/2026","lang":"ru","out":"31/12/2026"}
+{"f":"long","v":"31/12/2026","lang":"ru","out":"31/12/2026"}
+{"f":"day","v":"12","out":{"y":2001,"m":12,"d":1}}
+{"f":"format","v":"12","lang":"en","out":"1 Dec 2001"}
+{"f":"format","v":"12","lang":"en","year":false,"out":"1 Dec"}
+{"f":"month","v":"12","lang":"en","out":"12"}
+{"f":"long","v":"12","lang":"en","out":"December 1, 2001","intl":true}
+{"f":"format","v":"12","lang":"vi","out":"1/12/2001"}
+{"f":"format","v":"12","lang":"vi","year":false,"out":"1/12"}
+{"f":"month","v":"12","lang":"vi","out":"12"}
+{"f":"long","v":"12","lang":"vi","out":"ngày 1 tháng 12, 2001","intl":true}
+{"f":"format","v":"12","lang":"zh-Hans","out":"2001年12月1日","intl":true}
+{"f":"format","v":"12","lang":"zh-Hans","year":false,"out":"12月1日","intl":true}
+{"f":"month","v":"12","lang":"zh-Hans","out":"12"}
+{"f":"long","v":"12","lang":"zh-Hans","out":"2001年12月1日","intl":true}
+{"f":"format","v":"12","lang":"zh-Hant","out":"2001年12月1日","intl":true}
+{"f":"format","v":"12","lang":"zh-Hant","year":false,"out":"12月1日","intl":true}
+{"f":"month","v":"12","lang":"zh-Hant","out":"12"}
+{"f":"long","v":"12","lang":"zh-Hant","out":"2001年12月1日","intl":true}
+{"f":"format","v":"12","lang":"ko","out":"2001년 12월 1일","intl":true}
+{"f":"format","v":"12","lang":"ko","year":false,"out":"12월 1일","intl":true}
+{"f":"month","v":"12","lang":"ko","out":"12"}
+{"f":"long","v":"12","lang":"ko","out":"2001년 12월 1일","intl":true}
+{"f":"format","v":"12","lang":"ja","out":"2001年12月1日","intl":true}
+{"f":"format","v":"12","lang":"ja","year":false,"out":"12月1日","intl":true}
+{"f":"month","v":"12","lang":"ja","out":"12"}
+{"f":"long","v":"12","lang":"ja","out":"2001年12月1日","intl":true}
+{"f":"format","v":"12","lang":"ru","out":"1 дек. 2001 г."}
+{"f":"format","v":"12","lang":"ru","year":false,"out":"1 дек."}
+{"f":"month","v":"12","lang":"ru","out":"12"}
+{"f":"long","v":"12","lang":"ru","out":"1 декабря 2001 г.","intl":true}
+{"f":"format","v":"12","lang":"km","out":"1 ធ្នូ 2001"}
+{"f":"format","v":"12","lang":"km","year":false,"out":"1 ធ្នូ"}
+{"f":"month","v":"12","lang":"km","out":"12"}
+{"f":"long","v":"12","lang":"km","out":"1 ធ្នូ 2001"}
+{"f":"format","v":"12","lang":"ms","out":"1 Dis 2001","intl":true}
+{"f":"format","v":"12","lang":"ms","year":false,"out":"1 Dis","intl":true}
+{"f":"month","v":"12","lang":"ms","out":"12"}
+{"f":"long","v":"12","lang":"ms","out":"1 Disember 2001","intl":true}
+{"f":"format","v":"12","lang":"th","out":"1 ธ.ค. 2544","intl":true}
+{"f":"format","v":"12","lang":"th","year":false,"out":"1 ธ.ค.","intl":true}
+{"f":"month","v":"12","lang":"th","out":"12"}
+{"f":"long","v":"12","lang":"th","out":"1 ธันวาคม 2544","intl":true}
+{"f":"format","v":"12","lang":"fr","out":"1 déc. 2001","intl":true}
+{"f":"format","v":"12","lang":"fr","year":false,"out":"1 déc.","intl":true}
+{"f":"month","v":"12","lang":"fr","out":"12"}
+{"f":"long","v":"12","lang":"fr","out":"1 décembre 2001","intl":true}
+{"f":"format","v":"12","lang":"hi","out":"1 दिस॰ 2001"}
+{"f":"format","v":"12","lang":"hi","year":false,"out":"1 दिस॰"}
+{"f":"month","v":"12","lang":"hi","out":"12"}
+{"f":"long","v":"12","lang":"hi","out":"1 दिसंबर 2001","intl":true}
+{"f":"format","v":"12","lang":"fil","out":"Dis 1, 2001","intl":true}
+{"f":"format","v":"12","lang":"fil","year":false,"out":"Dis 1","intl":true}
+{"f":"month","v":"12","lang":"fil","out":"12"}
+{"f":"long","v":"12","lang":"fil","out":"Disyembre 1, 2001","intl":true}
+{"f":"format","v":"12","lang":"id","out":"1 Des 2001","intl":true}
+{"f":"format","v":"12","lang":"id","year":false,"out":"1 Des","intl":true}
+{"f":"month","v":"12","lang":"id","out":"12"}
+{"f":"long","v":"12","lang":"id","out":"1 Desember 2001","intl":true}
+{"f":"format","v":"12","lang":"lo","out":"1 ທ.ວ. 2001"}
+{"f":"format","v":"12","lang":"lo","year":false,"out":"1 ທ.ວ."}
+{"f":"month","v":"12","lang":"lo","out":"12"}
+{"f":"long","v":"12","lang":"lo","out":"1 ທັນວາ 2001"}
+{"f":"format","v":"12","lang":"de","out":"1. Dez. 2001","intl":true}
+{"f":"format","v":"12","lang":"de","year":false,"out":"1. Dez.","intl":true}
+{"f":"month","v":"12","lang":"de","out":"12"}
+{"f":"long","v":"12","lang":"de","out":"1. Dezember 2001","intl":true}
+{"f":"format","v":"12","lang":"pl","out":"1 gru 2001","intl":true}
+{"f":"format","v":"12","lang":"pl","year":false,"out":"1 gru","intl":true}
+{"f":"month","v":"12","lang":"pl","out":"12"}
+{"f":"long","v":"12","lang":"pl","out":"1 grudnia 2001","intl":true}
+{"f":"format","v":"12","lang":"ta","out":"1 டிச., 2001"}
+{"f":"format","v":"12","lang":"ta","year":false,"out":"டிச. 1"}
+{"f":"month","v":"12","lang":"ta","out":"12"}
+{"f":"long","v":"12","lang":"ta","out":"1 டிசம்பர், 2001","intl":true}
+{"f":"format","v":"12","lang":"es","out":"1 dic 2001","intl":true}
+{"f":"format","v":"12","lang":"es","year":false,"out":"1 dic","intl":true}
+{"f":"month","v":"12","lang":"es","out":"12"}
+{"f":"long","v":"12","lang":"es","out":"1 de diciembre de 2001","intl":true}
+{"f":"format","v":"12","lang":"my","out":"2001 ဒီ 1"}
+{"f":"format","v":"12","lang":"my","year":false,"out":"ဒီ 1"}
+{"f":"month","v":"12","lang":"my","out":"12"}
+{"f":"long","v":"12","lang":"my","out":"2001 ဒီဇင်ဘာ 1"}
+{"f":"format","v":"12","lang":"tr","out":"1 Ara 2001","intl":true}
+{"f":"format","v":"12","lang":"tr","year":false,"out":"1 Ara","intl":true}
+{"f":"month","v":"12","lang":"tr","out":"12"}
+{"f":"long","v":"12","lang":"tr","out":"1 Aralık 2001","intl":true}
+{"f":"format","v":"12","lang":"ar","out":"1 ديسمبر 2001"}
+{"f":"format","v":"12","lang":"ar","year":false,"out":"1 ديسمبر"}
+{"f":"month","v":"12","lang":"ar","out":"12"}
+{"f":"long","v":"12","lang":"ar","out":"1 ديسمبر 2001"}
+{"f":"format","v":"12","lang":"he","out":"1 בדצמ׳ 2001","intl":true}
+{"f":"format","v":"12","lang":"he","year":false,"out":"1 בדצמ׳","intl":true}
+{"f":"month","v":"12","lang":"he","out":"12"}
+{"f":"long","v":"12","lang":"he","out":"1 בדצמבר 2001","intl":true}
+{"f":"format","v":"12","lang":"","out":"1 Dec 2001"}
+{"f":"format","v":"12","lang":"","year":false,"out":"1 Dec"}
+{"f":"month","v":"12","lang":"","out":"12"}
+{"f":"long","v":"12","lang":"","out":"December 1, 2001","intl":true}
+{"f":"format","v":"12","lang":"xx","out":"1 Dec 2001"}
+{"f":"format","v":"12","lang":"xx","year":false,"out":"1 Dec"}
+{"f":"month","v":"12","lang":"xx","out":"12"}
+{"f":"long","v":"12","lang":"xx","out":"December 1, 2001","intl":true}
+{"f":"format","v":"12","lang":"EN","out":"1 Dec 2001"}
+{"f":"format","v":"12","lang":"EN","year":false,"out":"1 Dec"}
+{"f":"month","v":"12","lang":"EN","out":"12"}
+{"f":"long","v":"12","lang":"EN","out":"December 1, 2001","intl":true}
+{"f":"format","v":"12","lang":"constructor","out":"1 Dec 2001"}
+{"f":"format","v":"12","lang":"constructor","year":false,"out":"1 Dec"}
+{"f":"month","v":"12","lang":"constructor","out":"12"}
+{"f":"long","v":"12","lang":"constructor","out":"December 1, 2001","intl":true}
+{"f":"format","v":"12","lang":"zh","out":"1 Dec 2001"}
+{"f":"format","v":"12","lang":"zh","year":false,"out":"1 Dec"}
+{"f":"month","v":"12","lang":"zh","out":"12"}
+{"f":"long","v":"12","lang":"zh","out":"December 1, 2001","intl":true}
+{"f":"format","v":"12","lang":"zh-CN","out":"1 Dec 2001"}
+{"f":"format","v":"12","lang":"zh-CN","year":false,"out":"1 Dec"}
+{"f":"month","v":"12","lang":"zh-CN","out":"12"}
+{"f":"long","v":"12","lang":"zh-CN","out":"December 1, 2001","intl":true}
+{"f":"day","v":"2026","out":{"y":2026,"m":1,"d":1}}
+{"f":"format","v":"2026","lang":"ms","out":"1 Jan 2026","intl":true}
+{"f":"format","v":"2026","lang":"ms","year":false,"out":"1 Jan","intl":true}
+{"f":"month","v":"2026","lang":"ms","out":"2026"}
+{"f":"long","v":"2026","lang":"ms","out":"1 Januari 2026","intl":true}
+{"f":"day","v":"Online","out":null}
+{"f":"format","v":"Online","lang":"en","out":"Online"}
+{"f":"format","v":"Online","lang":"en","year":false,"out":"Online"}
+{"f":"month","v":"Online","lang":"en","out":"Online"}
+{"f":"long","v":"Online","lang":"en","out":"Online"}
+{"f":"format","v":"Online","lang":"th","out":"Online"}
+{"f":"format","v":"Online","lang":"th","year":false,"out":"Online"}
+{"f":"month","v":"Online","lang":"th","out":"Online"}
+{"f":"long","v":"Online","lang":"th","out":"Online"}
+{"f":"day","v":"ngày mai","out":null}
+{"f":"format","v":"ngày mai","lang":"vi","out":"ngày mai"}
+{"f":"format","v":"ngày mai","lang":"vi","year":false,"out":"ngày mai"}
+{"f":"month","v":"ngày mai","lang":"vi","out":"ngày mai"}

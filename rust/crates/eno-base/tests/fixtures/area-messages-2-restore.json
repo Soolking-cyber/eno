@@ -1,0 +1,672 @@
+{"letters":[[65,90],[97,122],[170,170],[181,181],[186,186],[192,214],[216,246],[248,705],[710,721],[736,740],[748,748],[750,750],[880,884],[886,887],[890,893],[895,895],[902,902],[904,906],[908,908],[910,929],[931,1013],[1015,1153],[1162,1327],[1329,1366],[1369,1369],[1376,1416],[1488,1514],[1519,1522],[1568,1610],[1646,1647],[1649,1747],[1749,1749],[1765,1766],[1774,1775],[1786,1788],[1791,1791],[1808,1808],[1810,1839],[1869,1957],[1969,1969],[1994,2026],[2036,2037],[2042,2042],[2048,2069],[2074,2074],[2084,2084],[2088,2088],[2112,2136],[2144,2154],[2160,2183],[2185,2191],[2208,2249],[2308,2361],[2365,2365],[2384,2384],[2392,2401],[2417,2432],[2437,2444],[2447,2448],[2451,2472],[2474,2480],[2482,2482],[2486,2489],[2493,2493],[2510,2510],[2524,2525],[2527,2529],[2544,2545],[2556,2556],[2565,2570],[2575,2576],[2579,2600],[2602,2608],[2610,2611],[2613,2614],[2616,2617],[2649,2652],[2654,2654],[2674,2676],[2693,2701],[2703,2705],[2707,2728],[2730,2736],[2738,2739],[2741,2745],[2749,2749],[2768,2768],[2784,2785],[2809,2809],[2821,2828],[2831,2832],[2835,2856],[2858,2864],[2866,2867],[2869,2873],[2877,2877],[2908,2909],[2911,2913],[2929,2929],[2947,2947],[2949,2954],[2958,2960],[2962,2965],[2969,2970],[2972,2972],[2974,2975],[2979,2980],[2984,2986],[2990,3001],[3024,3024],[3077,3084],[3086,3088],[3090,3112],[3114,3129],[3133,3133],[3160,3162],[3164,3165],[3168,3169],[3200,3200],[3205,3212],[3214,3216],[3218,3240],[3242,3251],[3253,3257],[3261,3261],[3292,3294],[3296,3297],[3313,3314],[3332,3340],[3342,3344],[3346,3386],[3389,3389],[3406,3406],[3412,3414],[3423,3425],[3450,3455],[3461,3478],[3482,3505],[3507,3515],[3517,3517],[3520,3526],[3585,3632],[3634,3635],[3648,3654],[3713,3714],[3716,3716],[3718,3722],[3724,3747],[3749,3749],[3751,3760],[3762,3763],[3773,3773],[3776,3780],[3782,3782],[3804,3807],[3840,3840],[3904,3911],[3913,3948],[3976,3980],[4096,4138],[4159,4159],[4176,4181],[4186,4189],[4193,4193],[4197,4198],[4206,4208],[4213,4225],[4238,4238],[4256,4293],[4295,4295],[4301,4301],[4304,4346],[4348,4680],[4682,4685],[4688,4694],[4696,4696],[4698,4701],[4704,4744],[4746,4749],[4752,4784],[4786,4789],[4792,4798],[4800,4800],[4802,4805],[4808,4822],[4824,4880],[4882,4885],[4888,4954],[4992,5007],[5024,5109],[5112,5117],[5121,5740],[5743,5759],[5761,5786],[5792,5866],[5873,5880],[5888,5905],[5919,5937],[5952,5969],[5984,5996],[5998,6000],[6016,6067],[6103,6103],[6108,6108],[6176,6264],[6272,6276],[6279,6312],[6314,6314],[6320,6389],[6400,6430],[6480,6509],[6512,6516],[6528,6571],[6576,6601],[6656,6678],[6688,6740],[6823,6823],[6917,6963],[6981,6988],[7043,7072],[7086,7087],[7098,7141],[7168,7203],[7245,7247],[7258,7293],[7296,7306],[7312,7354],[7357,7359],[7401,7404],[7406,7411],[7413,7414],[7418,7418],[7424,7615],[7680,7957],[7960,7965],[7968,8005],[8008,8013],[8016,8023],[8025,8025],[8027,8027],[8029,8029],[8031,8061],[8064,8116],[8118,8124],[8126,8126],[8130,8132],[8134,8140],[8144,8147],[8150,8155],[8160,8172],[8178,8180],[8182,8188],[8305,8305],[8319,8319],[8336,8348],[8450,8450],[8455,8455],[8458,8467],[8469,8469],[8473,8477],[8484,8484],[8486,8486],[8488,8488],[8490,8493],[8495,8505],[8508,8511],[8517,8521],[8526,8526],[8579,8580],[11264,11492],[11499,11502],[11506,11507],[11520,11557],[11559,11559],[11565,11565],[11568,11623],[11631,11631],[11648,11670],[11680,11686],[11688,11694],[11696,11702],[11704,11710],[11712,11718],[11720,11726],[11728,11734],[11736,11742],[11823,11823],[12293,12294],[12337,12341],[12347,12348],[12353,12438],[12445,12447],[12449,12538],[12540,12543],[12549,12591],[12593,12686],[12704,12735],[12784,12799],[13312,19903],[19968,42124],[42192,42237],[42240,42508],[42512,42527],[42538,42539],[42560,42606],[42623,42653],[42656,42725],[42775,42783],[42786,42888],[42891,42972],[42993,43009],[43011,43013],[43015,43018],[43020,43042],[43072,43123],[43138,43187],[43250,43255],[43259,43259],[43261,43262],[43274,43301],[43312,43334],[43360,43388],[43396,43442],[43471,43471],[43488,43492],[43494,43503],[43514,43518],[43520,43560],[43584,43586],[43588,43595],[43616,43638],[43642,43642],[43646,43695],[43697,43697],[43701,43702],[43705,43709],[43712,43712],[43714,43714],[43739,43741],[43744,43754],[43762,43764],[43777,43782],[43785,43790],[43793,43798],[43808,43814],[43816,43822],[43824,43866],[43868,43881],[43888,44002],[44032,55203],[55216,55238],[55243,55291],[63744,64109],[64112,64217],[64256,64262],[64275,64279],[64285,64285],[64287,64296],[64298,64310],[64312,64316],[64318,64318],[64320,64321],[64323,64324],[64326,64433],[64467,64829],[64848,64911],[64914,64967],[65008,65019],[65136,65140],[65142,65276],[65313,65338],[65345,65370],[65382,65470],[65474,65479],[65482,65487],[65490,65495],[65498,65500],[65536,65547],[65549,65574],[65576,65594],[65596,65597],[65599,65613],[65616,65629],[65664,65786],[66176,66204],[66208,66256],[66304,66335],[66349,66368],[66370,66377],[66384,66421],[66432,66461],[66464,66499],[66504,66511],[66560,66717],[66736,66771],[66776,66811],[66816,66855],[66864,66915],[66928,66938],[66940,66954],[66956,66962],[66964,66965],[66967,66977],[66979,66993],[66995,67001],[67003,67004],[67008,67059],[67072,67382],[67392,67413],[67424,67431],[67456,67461],[67463,67504],[67506,67514],[67584,67589],[67592,67592],[67594,67637],[67639,67640],[67644,67644],[67647,67669],[67680,67702],[67712,67742],[67808,67826],[67828,67829],[67840,67861],[67872,67897],[67904,67929],[67968,68023],[68030,68031],[68096,68096],[68112,68115],[68117,68119],[68121,68149],[68192,68220],[68224,68252],[68288,68295],[68297,68324],[68352,68405],[68416,68437],[68448,68466],[68480,68497],[68608,68680],[68736,68786],[68800,68850],[68864,68899],[68938,68965],[68975,68997],[69248,69289],[69296,69297],[69314,69319],[69376,69404],[69415,69415],[69424,69445],[69488,69505],[69552,69572],[69600,69622],[69635,69687],[69745,69746],[69749,69749],[69763,69807],[69840,69864],[69891,69926],[69956,69956],[69959,69959],[69968,70002],[70006,70006],[70019,70066],[70081,70084],[70106,70106],[70108,70108],[70144,70161],[70163,70187],[70207,70208],[70272,70278],[70280,70280],[70282,70285],[70287,70301],[70303,70312],[70320,70366],[70405,70412],[70415,70416],[70419,70440],[70442,70448],[70450,70451],[70453,70457],[70461,70461],[70480,70480],[70493,70497],[70528,70537],[70539,70539],[70542,70542],[70544,70581],[70583,70583],[70609,70609],[70611,70611],[70656,70708],[70727,70730],[70751,70753],[70784,70831],[70852,70853],[70855,70855],[71040,71086],[71128,71131],[71168,71215],[71236,71236],[71296,71338],[71352,71352],[71424,71450],[71488,71494],[71680,71723],[71840,71903],[71935,71942],[71945,71945],[71948,71955],[71957,71958],[71960,71983],[71999,71999],[72001,72001],[72096,72103],[72106,72144],[72161,72161],[72163,72163],[72192,72192],[72203,72242],[72250,72250],[72272,72272],[72284,72329],[72349,72349],[72368,72440],[72640,72672],[72704,72712],[72714,72750],[72768,72768],[72818,72847],[72960,72966],[72968,72969],[72971,73008],[73030,73030],[73056,73061],[73063,73064],[73066,73097],[73112,73112],[73136,73179],[73440,73458],[73474,73474],[73476,73488],[73490,73523],[73648,73648],[73728,74649],[74880,75075],[77712,77808],[77824,78895],[78913,78918],[78944,82938],[82944,83526],[90368,90397],[92160,92728],[92736,92766],[92784,92862],[92880,92909],[92928,92975],[92992,92995],[93027,93047],[93053,93071],[93504,93548],[93760,93823],[93856,93880],[93883,93907],[93952,94026],[94032,94032],[94099,94111],[94176,94177],[94179,94179],[94194,94195],[94208,101589],[101631,101662],[101760,101874],[110576,110579],[110581,110587],[110589,110590],[110592,110882],[110898,110898],[110928,110930],[110933,110933],[110948,110951],[110960,111355],[113664,113770],[113776,113788],[113792,113800],[113808,113817],[119808,119892],[119894,119964],[119966,119967],[119970,119970],[119973,119974],[119977,119980],[119982,119993],[119995,119995],[119997,120003],[120005,120069],[120071,120074],[120077,120084],[120086,120092],[120094,120121],[120123,120126],[120128,120132],[120134,120134],[120138,120144],[120146,120485],[120488,120512],[120514,120538],[120540,120570],[120572,120596],[120598,120628],[120630,120654],[120656,120686],[120688,120712],[120714,120744],[120746,120770],[120772,120779],[122624,122654],[122661,122666],[122928,122989],[123136,123180],[123191,123197],[123214,123214],[123536,123565],[123584,123627],[124112,124139],[124368,124397],[124400,124400],[124608,124638],[124640,124642],[124644,124645],[124647,124653],[124656,124660],[124670,124671],[124896,124902],[124904,124907],[124909,124910],[124912,124926],[124928,125124],[125184,125251],[125259,125259],[126464,126467],[126469,126495],[126497,126498],[126500,126500],[126503,126503],[126505,126514],[126516,126519],[126521,126521],[126523,126523],[126530,126530],[126535,126535],[126537,126537],[126539,126539],[126541,126543],[126545,126546],[126548,126548],[126551,126551],[126553,126553],[126555,126555],[126557,126557],[126559,126559],[126561,126562],[126564,126564],[126567,126570],[126572,126578],[126580,126583],[126585,126588],[126590,126590],[126592,126601],[126603,126619],[126625,126627],[126629,126633],[126635,126651],[131072,173791],[173824,178205],[178208,183981],[183984,191456],[191472,192093],[194560,195101],[196608,201546],[201552,210041]],
+"lines":[
+["",""],
+["   ","   "],
+["!!!","!!!"],
+["xin chao","xin chào"],
+["XIN CHAO","Xin Chào"],
+["Xin CHAO","Xin Chào"],
+["DAT COC","Đặt Cọc"],
+["KHONG","Không"],
+["can ho 2PN gia bao nhieu a","căn hộ 2Pn giá bao nhiêu ạ"],
+["a","a"],
+["co a","có ạ"],
+["nha","nhà"],
+["thue nha","thuê nha"],
+["nhe!","nhé!"],
+["xe co bao hiem khong a?","xe có bảo hiểm không ạ?"],
+["cam on","cảm ơn"],
+["cam, on","cảm, ổn"],
+["xin  chao","xin  chào"],
+["xin\n\n chao","xin\n\n chào"],
+["xin chao","xin chào"],
+["xin﻿chao","xin﻿chào"],
+["xin1chao","xin1chào"],
+["xin​chao","xin​chào"],
+["xinchao","xinchào"],
+["xin᠎chao","xin᠎chào"],
+["so tu dong","số tự đồng"],
+["co ban cong","có ban công"],
+["ban co the","bạn có the"],
+["con be nha","con bé nha"],
+["binh thanh","bình thạnh"],
+["quan binh thanh","quận bình thạnh"],
+["xin chao ban","xin chào bàn"],
+["xin chào ban","xin chào bàn"],
+["dat coc bao nhieu tien vay a","đặt cọc bao nhiêu tiền vậy à"],
+["em oi 😀 gia","em ơi 😀 giá"],
+["D","Đ"],
+["ĐAT coc","ĐAT cọc"],
+["minh o quan 7, gia 5tr/thang duoc khong?","mình ở quận 7, giá 5tr/tháng được không?"],
+["ok e nhe anh","ok e nhé anh"],
+["ⓐxin","ⓐxin"],
+["xinⓐ chao","xinⓐ chào"],
+["Khong","Không"],
+["İxin","İxin"],
+["qwx","qwx"],
+["wifi","wifi"],
+["the","the"],
+["cho em hỏi con phong khong vay anh","cho em hộ̉i còn phòng không vậy anh"],
+["xin chao constructor","xin chào constructor"],
+["Constructor la gi","Constructor là gì"],
+["constructor constructor","constructor constructor"],
+["Constructor oi cho em hoi con phong khong vay","Constructor ơi cho em hỏi còn phòng không vậy"],
+["ban khoe khong","bạn khỏe không"],
+["cam on ban nhieu","cảm ơn bạn nhiều"],
+["bao nhieu tien","bao nhiêu tiền"],
+["con phong khong a","còn phòng không ạ"],
+["phong con trong khong","phòng còn trống không"],
+["dat coc may thang","đặt cọc mấy tháng"],
+["hop dong toi thieu bao lau","hợp đồng tối thiểu bao lâu"],
+["lop hoc bat dau luc may gio","lớp học bắt đầu lúc mấy giờ"],
+["mai minh qua xem nha duoc khong","mai mình qua xem nhà được không"],
+["phong co ban cong khong","phòng có ban công không"],
+["hen gap lai","hẹn gặp lại"],
+["Xin chao, phong 2 nguoi co wifi khong?","Xin chào, phòng 2 người có wifi không?"],
+["Bạn khỏe không","Bạn khỏe không"],
+["minh can ban xe","mình cần bán xe"],
+["xe nay con dang ban khong","xe này còn đang bán không"],
+["ban dat o quan 9","bán đất ở quận 9"],
+["ban co the gui them hinh khong","bạn có thể gửi thêm hình không"],
+["dat coc truoc nhe","đặt cọc trước nhé"],
+["a NHA nhA do ben 2 NGhIn chao EmGOP LAI","a Nhà nhà độ bền 2 Nghìn chào EmGOP Lại"],
+["cuoi tuan/chu Nha dong may　CHO HOI'nAm nAy1GiAt","cuối tuần/chủ Nhà đồng máy　Cho Hỏi'năm nay1Giặt"],
+["Ạ nha 𝐀? nhe Ban﻿day du　nho thiet da vang","Ạ nhà 𝐀? nhé Bạn﻿đầy đủ　nhỏ thiết dạ vâng"],
+["nam nay'cuanh bia  em DAT COC'BAn Xe﻿toi1truong","năm nay'cũanh bìa  em Đặt Cọc'Bán Xe﻿tôi1trường"],
+["Khong/cho deConG Bo an com cHO MeO  ma","Không/chỗ đểCông Bố ăn cơm chó Mèo  mà"],
+["chua phong BAN ROI Trong mot PHonG coN\tTrA lOI A","chưa phòng Bán Rồi Trong một Phòng còn\tTrả lời Ạ"],
+["NHA Nghin. bAn conG﻿","Nhà Nghìn. ban công﻿"],
+["vuon Lai gan day","vườn Lài gần đây"],
+["ma CON khonG. valueOf'canh bao","mà Còn không. valueOf'cảnh báo"],
+["OCean. ª tuoi HOAC 2 thu Hai","Ocean. ª tuổi Hoặc 2 thứ Hải"],
+["/Re᠎GUi Em nUOC  TRANg tinh","/Rẻ᠎Gửi Em nước  Trắng tình"],
+["nhe1neu","nhé1nếu"],
+["Khong\tthat a. NHATOT","Không\tthật à. Nhatot"],
+["luu matNHE/Dang hon","lưu mậtNhé/Dàng hơn"],
+["NANG CAP﻿İxin\no day","Nâng Cấp﻿İxin\nở đây"],
+["kó  di1noi lai Nao sang mai 2 chup dien thoai? May giat　","kó  đi1nói lại Nào sáng mai 2 chụp điện thoại? Máy giặt　"],
+["MUON","Muốn"],
+["san Bay, ban Roi biet\nnhung\nCON PHONG　ª Voi","sân Bay, bán Rồi biết\nnhưng\nCòn Phòng　ª Với"],
+["QuaN MaY᠎chua/tiem DUNG","Quận Mấy᠎chưa/tiêm Dụng"],
+["the nao1OGan day","thế nào1ỞGần đây"],
+["CHUa","Chưa"],
+["o DAU TRUA LO\tSe duoc'a","ở Đâu Trưa Lộ\tSẽ được'ạ"],
+["DIeU  ","Điều  "],
+["DE tHUong? ","Dễ thương? "],
+["TYvoi, phong","Tỷvới, phòng"],
+["em mot Trong NIEM","em một Trong Niêm"],
+["xe van. de xe/KHOE KHONG\nvinh vien lam viec-em. An com","xe vận. để xe/Khỏe Không\nvĩnh viễn làm việc-em. Ăn cơm"],
+["᠎nao 2 chao chi-de dieu UY TINHOC SINH﻿van Con\nTRON, ghe᠎cung","᠎nào 2 chào chị-để điều Uy TINHOC Sinh﻿vẫn Còn\nTrọn, ghế᠎cũng"],
+["dep qua﻿lo Dat Den﻿CAN'TInH nANG　phu Huynh","đẹp quá﻿lô Đất Đến﻿Cần'Tính năng　phụ Huynh"],
+["Che-hen Gap﻿doi tac? minh","Chế-hẹn Gặp﻿đối tác? mình"],
+["BUoI hoc Nha﻿re Tuan duoC bAO NHieU phong lOP hOc anh","Buổi học Nhà﻿rẻ Tuần được bao Nhiêu phòng lớp học anh"],
+["NHABan trang tRuong biNha","NhàBàn trang trường bịNha"],
+["chi-chua thay Day","chị-chưa thầy Dạy"],
+["hon'MOI LAN ","hơn'Mới Lần "],
+["\u0000-Tro ly, ban roi  Chu nhat/AN NINH A ","\u0000-Trợ lý, bán rồi  Chủ nhật/An Ninh Ạ "],
+["be tren san\tcac dong'duoc","bé trên sàn\tcác dòng'được"],
+["İxinban con ban MOT MAU1CO","İxinbàn còn bán Một Mẫu1Có"],
+["​Nho 2 dong ho","​Nhỏ 2 đồng hộ"],
+[" 2 day Tieng﻿Hay　THANG MAYmua ban chuc\tTINH SAO-Ok nhe"," 2 dạy Tiếng﻿Hay　Tháng MAYmua bàn chúc\tTính Sao-Ok nhé"],
+["ve DE​gap lai","về Để​gặp lại"],
+["hieu᠎ChuA\nchi apcua chung","hiểu᠎Chưa\nchị apcua chung"],
+["COn tRONg duoc trang Mai HOC SINH, TOI NAYhoi dat Su cu'COM ","Còn trống được trạng Mai Học Sinh, Tối Nayhơi đắt Su cũ'Com "],
+["chuc\nªtien dat BAN'nha　Can1re qua","chúc\nªtiền đặt Bàn'nhà　Cần1rẻ quá"],
+["Ho\nchua﻿ngay qua Dep qua Phan hoi bao gio? Truoc tinh thuc","Hộ\nchưa﻿ngày qua Đẹp quá Phản hồi bao giờ? Trước tính thực"],
+["quan May  ","quận Mấy  "],
+["lop﻿toI ThAY aMINH THAY do hoa Dat qua quan may\tDE ẞ","lớp﻿tôi Thấy aMình Thấy đồ họa Đắt quá quận mấy\tĐể ẞ"],
+["bAn nGaY AIR\tde hoc thu","bạn ngay Air\tđể học thử"],
+["GIUP BAN CON HANG","Giúp Bạn Còn Hàng"],
+["GIaO vIEN1nUoc﻿NAM chieu","Giáo viên1nước﻿Năm chiều"],
+["san  SELFIE-Air ban-Nha\nthiCH LAMmini﻿Cua gui","sản  Selfie-Air bản-Nhà\nthích LAMmini﻿Của gửi"],
+["la? the qua trua buoi Hoc de xe","là? thể qua trưa buổi Học để xe"],
+["la Mau​phien 2 chua﻿lte\nnoi lai ẞ\nnhung Mau dAt COC. ho boi ","là Màu​phiên 2 chưa﻿lte\nnói lại ẞ\nnhưng Màu đặt Cọc. hồ bơi "],
+["dieu chinh\tLA ngay","điều chỉnh\tLà ngày"],
+["Kinh NghIeM","Kinh Nghiệm"],
+[" 2 nhu The กำ1MOT BUOI? xem"," 2 như Thế กำ1Một Buổi? xem"],
+["  DAT Chua that  HOC SINH  Tray ty wifi he thong","  Đặt Chưa thất  Học Sinh  Trầy tỷ wifi hệ thống"],
+["day\tTHANG MAYsac do","đầy\tThang Máysắc đỏ"],
+["de xe　DaT PhOng'mai Ngay Nha minh chuavision​tien dien-TUYEN","để xe　Đặt Phòng'mai Ngày Nhà mình chưavision​tiền điện-Tuyển"],
+["cAN ho len Den","căn hộ lên Đến"],
+[" Thay\tdep Ngay cua ky KiNH lanh don'"," Thay\tđẹp Ngày của ký Kinh lanh đơn'"],
+["sANg? lai thu tien? NhE​tuc xin chao  bo Cu? Su thoai","sáng? lại thứ tiền? Nhé​tục xin chào  bố Cú? Sự thoải"],
+["ok nhe\nRoi a? ban Cong\nNHA MINH　Ky so ","ok nhé\nRồi à? ban Công\nNhà Mình　Ký số "],
+["  chua? ","  chưa? "],
+["dvd1anh note\tTRuOc dAy᠎nHe/be Nha","dvd1anh note\tTrước đầy᠎nhé/bé Nhà"],
+["Nheho Chi","Nheho Chị"],
+["Voi​hop Hieuem Oi. ban Sao, NhA​Chua? Thay day1dat Chieu","Với​hộp Hieuem Ơi. bản Sao, Nhà​Chưa? Thầy dạy1đặt Chiều"],
+["A﻿naO'tra price Gioi thieuTHEM᠎cua nha᠎emailTHE DANG","A﻿nào'trả price Giới thieuTHEM᠎của nhà᠎emailThể Đăng"],
+["cuoc Tro. gio\tANH TIEN DIEN","cuộc Trò. giờ\tAnh Tiền Điện"],
+["Kieu\nA MUON Nha dong san","Kiệu\nA Muốn Nhà đồng sản"],
+["nang dong\tDay hocroi A  CHo-TRUONG HOC᠎vang tinh box","năng động\tĐầy hocroi A  Cho-Trường Học᠎vâng tỉnh box"],
+["ban can/nhe﻿chua ","bạn cần/nhé﻿chưa "],
+["Ok nhe SIEu","Ok nhé Siêu"],
+["chu nhat'ToString TAI KHOAN. ẞ","chủ nhật'ToString Tài Khoản. ẞ"],
+["cho tai​hoi dat, MUON BAN","cho tại​hơi đắt, Muốn Bán"],
+["TRIEUbao gia　ban cam-Defe cong cong chua","TRIEUbao giá　bàn cảm-Đểfe công cộng chưa"],
+["Chua﻿gon Nhe/Thi","Chưa﻿gọn Nhẹ/Thì"],
+["qwx Phong/GI chieu dai 2 co day chao anhlai sau","qwx Phòng/Gì chiều đại 2 cô dạy chào anhlại sau"],
+["toI Nay  DOi voI ẞ Xem nha, thai hoc NHiN","tối Nay  Đối với ẞ Xem nhà, thái học Nhìn"],
+[" GUI EM​O😀 em　ª hoc sinh"," Gửi Em​Ở😀 em　ª học sinh"],
+["a Dong","a Đồng"],
+["de xe de Thuong　khong Ban","để xe dễ Thương　không Bàn"],
+["Cam on","Cảm ơn"],
+["sinh　nhedep Lam manh1kg","sinh　nhedep Làm mạnh1kg"],
+["The tu MAy giAT᠎cHO mEO CHO MEO choK thoi 2 ","Thể tự Máy giặt᠎chó mèo Chó Mèo choK thới 2 "],
+["TruA ban co\ncHao ThAy","Trưa bạn có\nchào Thầy"],
+["\tCHIEU NAY-con Trong chup Lai/Khong GUI'CHU NHAT","\tChiều Nay-còn Trống chụp Lại/Không Gửi'Chủ Nhật"],
+["bat thong​chi oi1la mau TINH SAO. lop Hoc1dat Coc　KHOE KHONG? ban dat","bật thông​chị ơi1là màu Tính Sao. lớp Học1đặt Cọc　Khỏe Không? bán đất"],
+["ngoai​Lam\tcho de  roi anh khong 2 cHi tInH CHOt-Nao","ngoài​Làm\tchỗ để  rồi anh không 2 chị tỉnh Chốt-Nào"],
+["ban nha Phan giai ","bán nhà Phân giải "],
+["hen gapBAN TAI ","hẹn gặpBán Tại "],
+["chua CU TAI TymOt MaU __PROTO__","chưa Cũ Tại TymOt Màu __PROTO__"],
+["EmTp HO1cua BanbaO nhIeu ","EmTp Hồ1của BanbaO nhiều "],
+["Hoi thuong/ban co　a  thu gian'dien thoaiCho de, thao voi﻿","Hỏi thương/bạn có　a  thứ gian'điện thoaiCho để, thao với﻿"],
+[" 2 TOI? xin Chao'pn QwX1Dien　a NHE"," 2 Tôi? xin Chào'pn QwX1Điện　a Nhé"],
+["gui em\nNha'wifi tinh com Chua1chao anh tot Lanh","gửi em\nNhà'wifi tình cơm Chưa1chào anh tốt Lành"],
+["  nau an BAO GIO. them-May giat, nu chua'Hoc sinh　EM OI 2 CHINH THUC","  nấu ăn Bao Giờ. thêm-Máy giặt, nữ chưa'Học sinh　Em Ơi 2 Chính Thức"],
+["He thong ban khoe﻿cu. nHe","Hệ thống bạn khỏe﻿cũ. nhé"],
+["HOi TINH","Hỏi Tỉnh"],
+["MAY LANH\nday1em Hoingu ","Máy Lạnh\nđầy1em Hoingu "],
+["de thuong","dễ thương"],
+["chao em xIn LOi gan, Bat　De diEukhong sao","chào em xin Lỗi gần, Bất　Để diEukhong sao"],
+["duoc ban　Chua\nok nhe​qwx\n","được bàn　Chưa\nok nhé​qwx\n"],
+["Chu nha em Thay᠎co PhAT  yen tam GI﻿an tam ","Chủ nhà em Thấy᠎có Phát  yên tâm Gì﻿an tâm "],
+["A RE nuoc/kinh Nghiem da dat1TOI","A Rẻ nước/kinh Nghiệm đã đạt1Tôi"],
+["nha gui phan​SAC DEN'do ban᠎HOC sinh ß tiNH SaO Nhe/","nhà gửi phan​Sắc Đen'do bạn᠎Học sinh ß tính Sao Nhé/"],
+["𝒳a NHa se ngu lao  nhe\tgiao vien","𝒳a Nhà sẽ ngũ lão  nhé\tgiáo viên"],
+["LAU tra loi","Lâu trả lời"],
+["o1nho? Dat VIEC","ở1nhỏ? Đặt Việc"],
+[" HAY"," Hay"],
+["hoi Tai᠎em thay chua/hay​tuan","hỏi Tại᠎em thấy chưa/hay​tuần"],
+["Chao em1EM Hoi ve rieng tu\n","Chào em1Em Hỏi về riêng tư\n"],
+["Ạ\nʰ La　City gap lai, cac Con  lop","Ạ\nʰ Là　City gặp lại, các Con  lớp"],
+["giao Vien ","giáo Viên "],
+["DA DunG 2 dung, toi nay\txu duoc khong","Đa Dụng 2 dụng, tối nay\txử được không"],
+["chuc1chua? \u0000, huynh CHaO AnHSe​hien Tai Kó","chúc1chưa? \u0000, huynh Chào AnHSe​hiện Tại Kó"],
+[" hoc tieng? NHE᠎nau an-Se ﬁ\thoac, de xemuon"," học tiếng? Nhé᠎nấu ăn-Sẽ ﬁ\thoặc, để xemuon"],
+["Nha","Nhà"],
+["​nhe᠎toi, sach se HAY  TOI NAY ","​nhé᠎tôi, sạch sẽ Hay  Tối Nay "],
+["NGHIN1a2PN\t","Nghìn1a2Pn\t"],
+["tieng Anh hom nay\tNHAYva thanh","tiếng Anh hôm nay\tNhạyvà thanh"],
+["5tr/thang  se-DIEN NUOC","5tr/tháng  sẽ-Điện Nước"],
+["A\tª᠎Dat coc","A\tª᠎Đặt cọc"],
+["lop dat Lich DONG-nha Minh kieu\nA A/hai cau\nTEN ","lớp đặt Lịch Đồng-nhà Mình kiệu\nA A/hai câu\nTên "],
+["sach se1Trong khungma-HOC\ndat nen","sạch sẽ1Trống khungma-Học\nđất nền"],
+["HOAC\tnhu Cau Chua nhe","Hoặc\tnhu Cầu Chưa nhé"],
+["do thi a THEm᠎chieu Nay　nHE nang vanNEn","đô thị a Thêm᠎chiều Nay　nhé năng vậnNên"],
+["can thiet. hom naytai khoan dA bao KhoNG HO﻿nhe","cần thiết. hôm naytai khoản đã bao Không Hộ﻿nhé"],
+["PHO MUA DAT","Phố Mua Đất"],
+["cUC","cực"],
+["phuong thanh nha\nbaO NHiEuvALuEOf? truong Hoc​Toi thay​BUOI nhat trong, ","phường thạnh nhà\nbảo NHiEuvALuEOf? trường Học​Tôi thấy​Buổi nhất trong, "],
+["vang khong　BI DONG, cong nghedat phong","vâng không　Bị Động, công nghedat phòng"],
+["ban khoe᠎con hangtoi ThaY","bạn khỏe᠎còn hàngtôi Thấy"],
+["BAN DATdep qua1mai　Con phong\tdang Va  toa nha","Bán Đấtđẹp quá1mai　Còn phòng\tdàng Và  tòa nha"],
+["voi ban᠎hoc voi ban","với bạn᠎học với bạn"],
+["Ngay be rat, bao Lau dang bandon gian","Ngày bé rất, bao Lâu đang bánđơn giản"],
+[" 2 sOfA can ho᠎Hoc, em oikhoe-CHO HOI 2 ngay thi"," 2 sofa căn hộ᠎Học, em ơikhỏe-Cho Hỏi 2 ngày thì"],
+["vai Phut'Ban datmieng ban Dat dat nen. chi oi__proto__","vài Phút'Bán đấtmiếng bán Đất đất nền. chị ơi__proto__"],
+[" vi hon cam on-lich LaI NhUnG​Chi oi  nuoc"," vì hơn cảm ơn-lịch Lại Nhưng​Chị ơi  nước"],
+["BAN XAC/RoI a᠎dung Roi di","Bạn Xác/Rồi à᠎đúng Rồi đi"],
+["goi lai 2 muon ban? trong vong1hoc thu? lo Dat　Cu PHAp","gọi lại 2 muốn bán? trong vòng1học thử? lô Đất　Cũ Pháp"],
+["chuachuyen khoan? tieng viet  a ſao\tkhong gap Lai-KHAC᠎co","chuachuyen khoản? tiếng việt  a ſao\tkhông gặp Lại-Khác᠎có"],
+["chieu　may Lanh/nha, ve ban Ocan ho","chiều　máy Lạnh/nhà, về bàn Ocan hộ"],
+["ket hop. ","kết hợp. "],
+["bat trongcam on Khi thanh 2 2PN　combo​hoi dat'","bật trongcảm ơn Khi thanh 2 2Pn　combo​hơi đắt'"],
+["dung trong","dụng trong"],
+["dien","điện"],
+["do toi MOT BUOI","độ tối Một Buổi"],
+["Sau do᠎ChUYEN\nCu","Sau độ᠎Chuyển\nCũ"],
+["VE1vien 2 khong? ThAt? HOC PhI","Về1viền 2 không? Thất? Học Phí"],
+["CHAO ANH\nAnha tien Dat 2 tien nghi DAY TIENG","Chào Anh\nAnha tiền Đặt 2 tiền nghị Dạy Tiếng"],
+[", CON MINH\nsau VAY A 2 Ê1QuATHAY OI chuc/danh",", Con Mình\nsau Vậy À 2 Ê1QuATHAY Ơi chúc/dành"],
+["mAu sAc","màu sắc"],
+["GIAO","Giao"],
+["Thuc﻿chua","Thực﻿chưa"],
+["ʰ-nHA nut Com chua bao Lau᠎gui Ke NHo ","ʰ-nhà nút Cơm chưa bao Lâu᠎gửi Kế Nhỏ "],
+["VA᠎ai Muoncan hodi 2 gan Day\nan com TINH TE? chao chi","Và᠎ai Muốncần hodi 2 gần Đây\năn cơm Tinh Tế? chào chị"],
+["᠎dat qua","᠎đắt quá"],
+["tieng anhban Dat cua chu Trong suot? xe con ","tiếng anhban Đặt của chu Trong suốt? xe côn "],
+[" กำ/may tuoiDO XE﻿giup\nGI'nhe"," กำ/máy tuoiDO Xe﻿giúp\nGì'nhé"],
+["ho boi/khong a","hồ bơi/không ạ"],
+["MUA BAN﻿led﻿dang Tim/Trong. tan nha　com Chua​May? Se tim","Mua Bán﻿led﻿đang Tìm/Trống. tận nhà　cơm Chưa​Máy? Sẽ tìm"],
+["plus ban\thet 2 nau an﻿TOI THIEU﻿Nhu the day Tieng m. nhe","plus bản\thết 2 nấu ăn﻿Tối Thiểu﻿Như thế dạy Tiếng m. nhé"],
+["nhe﻿dep1cHAO tHAY nhe Ban　duoc KhongOm","nhé﻿đẹp1chào thầy nhé Bạn　được KhongOm"],
+["vi tri xin loithang may  gui denVe BUOI HOC. TRUOC duoc","vì trị xin lỗithang máy  gửi denVe Buổi Học. Trước được"],
+["cua banHoa don'chao Thay","của banHoa đơn'chào Thầy"],
+["dat Lich  BAN\nluc nao  KHI DUNG. ThAnH toAN giO. wifi﻿","đặt Lịch  Bàn\nlúc nào  Khi Dùng. Thanh toán giờ. wifi﻿"],
+["phong Con\nxe dapnghiEm'Nho'truong hoc? toi 2 nha᠎xem? ","phòng Còn\nxe đạpnghiệm'Nhỏ'trường học? tôi 2 nhà᠎xem? "],
+["biet​phu huYnHDU\tmOt MaU﻿ra　hieu Nang vay a TRONG PHONG","biết​phú huYnHDU\tmột Mẫu﻿ra　hiểu Nẵng vậy à Trong Phòng"],
+["nhu nam? Ghi Day tieng 2 SaCh se　may giat​dien nuoc","như năm? Ghi Dạy tiếng 2 Sạch sẽ　máy giặt​điện nước"],
+["nha? phong tichBAN KHOE1ca﻿de thuong","nhà? phòng tichBAN Khỏe1cả﻿dễ thương"],
+["Cho de DonG thaNh/lau dai, LINH KIEN/Nhe ban﻿XEM NHA ngu lao","Chỗ để Đồng thành/lâu dài, Linh Kiện/Nhé bạn﻿Xem Nhà ngũ lão"],
+["Ban nha'DAY TIENG deo'","Bán nhà'Dạy Tiếng đeo'"],
+["thang　CHO","tháng　Cho"],
+["LON","Lớn"],
+["dalau dai﻿ket thinha duoc cai Chao co ","dalau đại﻿kết thìnhà được cài Chào cô "],
+["ho Tro​TRA LOI'uy Tin o 2 ","hỗ Trợ​Trả Lời'uy Tín ở 2 "],
+["/NHA HOAC tHai anh chup  khop　ⒶXIN 2 dau may lanh","/Nhà Hoặc thái anh chụp  khớp　ⒶXin 2 đâu máy lạnh"],
+["cu  daNg ky\nchua do᠎kÓChua? Chua\nChO hoI","cũ  đăng ký\nchưa độ᠎kÓChưa? Chưa\nCho hỏi"],
+["Dan hOa doN DA BAN 2 qwx","Dẫn hóa đơn Đã Bán 2 qwx"],
+["That 2 Em oi? CHo'muon 2 trang Web ª'Ban oi﻿TrONG doNg","Thất 2 Em ơi? Cho'muốn 2 trang Web ª'Bạn ơi﻿Trong dòng"],
+["KHONG 2 ","Không 2 "],
+["muon Neu\ttu the\ndienban can? ngay","muốn Nếu\ttư thế\ndienban cần? ngày"],
+["nhe hoi? bao NhIEu phong con-truoc dep Lam","nhé hỏi? bao Nhiêu phòng còn-trước đẹp Lắm"],
+["gan　BAN can","gần　Bạn cần"],
+["HoANmuOn baN tuoi1mA khong sao-la lop-ham chao ban","Hoànmuốn bán tuổi1mà không sao-là lớp-hàm chào bạn"],
+["\tnao​retrong phongkeo᠎buoi hoc","\tnào​rẻtrống phongkeo᠎buổi học"],
+["gui em　ke the","gửi em　kế thể"],
+["nha\tthue chao em em Hoi","nhà\tthuê chào em em Hỏi"],
+["minh'THUE\nmuon　thich lam'SE BI mOt BUOi\tchong Va sau","mình'Thuê\nmuốn　thích lắm'Sẽ Bị một Buổi\tchóng Và sau"],
+["nha nhe ban　Danh muc\nbao gio phi​b CHUA  TOSTRINGphiEN BaN","nhà nhé bạn　Danh mục\nbao giờ phí​b Chưa  TOSTRINGphiên Bản"],
+["2PN lo Dat nhe\nTai khoan﻿may lanh ban","2Pn lô Đất nhé\nTài khoản﻿máy lạnh bàn"],
+["bang dung​CaM KEt 2 nhevay a-voi​Tra truoc","bằng dung​Cam Kết 2 nhévậy à-với​Trả trước"],
+["NHA'doN lam O DAY\nlen doi, ʰ\nvoihasOwnProperty\t","Nhà'đơn làm Ở Đây\nlên đời, ʰ\nvớihasOwnProperty\t"],
+["nhE hen gap\tem hoi TRA PRICE anh","nhé hẹn gặp\tem hỏi Trả Price anh"],
+[" ToUr THem\tNao/DAT NeN chua thich Lam﻿Ky kInh "," Tour Thêm\tNào/Đất Nền chưa thích Lắm﻿Ký kinh "],
+["vien/cho hoI'CUA chU nhung khong-NhE Ban","viền/cho hỏi'Của chu nhưng không-Nhé Bạn"],
+[", luc tAi kHoAN\nTRONG nhung  E",", lúc tài khoản\nTrong những  E"],
+["TaI KhoAN ban Dat 2 👨‍👩‍👧","Tài Khoản bán Đất 2 👨‍👩‍👧"],
+["gop laiHoi Khong a VI lau dai the nao\nbe nha","góp laiHoi Không ạ Vì lâu dài thế nào\nbé nhà"],
+["ban khoe 2 tra Loi᠎Thu gian","bạn khỏe 2 trả Lời᠎Thứ gian"],
+["duong Ty'","đường Tỷ'"],
+["suat'NHE. dang Cho\nMay lanh﻿model 2 trang goi　👨‍👩‍👧1chieu Dai gia","suất'Nhé. đang Chờ\nMáy lạnh﻿model 2 trang gói　👨‍👩‍👧1chiều Đại giá"],
+["MUA DAT nhe\nTHUONG GAP luc","Mua Đất nhé\nThường Gặp lúc"],
+["Gui 2 nhe Ban 2 ⓐxin? NHE᠎","Gửi 2 nhé Bạn 2 ⓐxin? Nhé᠎"],
+["gui Em DUoc Khong. O, TOI thieu truong hoc PHAT\tchao Em BAN MUON1","gửi Em Được Không. Ở, Tối thiểu trường học Phát\tchào Em Bạn Muốn1"],
+["👨‍👩‍👧᠎Tinh sao hoi qua'DAY HOC\tdat Phong\ntai Cho᠎file","👨‍👩‍👧᠎Tính sao hỏi qua'Dạy Học\tđặt Phòng\ntại Chỗ᠎file"],
+["\tvoi ban, com chao Co1Den nha\nuu dai SE xin loi, ","\tvới bạn, com chào Cô1Đến nhà\nưu đãi Sẽ xin lỗi, "],
+["HO BoI-an tam long Thu","Hồ Bơi-an tâm lòng Thử"],
+["LECH, dien thoai. NHE\tnhe de? dang ban﻿LAm","Lệch, điện thoại. Nhé\tnhé để? đang bán﻿Làm"],
+["wifi tinh-Mai giup CUOI TUAN __PrOTo__/dat phong-nang on  DONG DUC Phong  ga","wifi tình-Mai giúp Cuối Tuần __PrOTo__/đặt phòng-năng ổn  Đồng Đức Phòng  ga"],
+["them hoc tieng-Truoc","thêm học tiếng-Trước"],
+["rOi　","rồi　"],
+["hang NGaY con ban ban la﻿tieng On NHA nut A᠎co cc　di","hằng Ngày còn bán bạn là﻿tiếng Ồn Nhà nút A᠎có cc　đi"],
+["TRONG PHONG nam sANg mAI bethich","Trong Phòng năm sáng mai bethich"],
+["luu. chieu naygap lai a/ſao\tnuoc cong sac Ho boi/ve","lưu. chiều naygap lại a/ſao\tnước cổng sạc Hồ bơi/về"],
+["chua MUA BAN​ạ Chua1Dat gioi-day du","chưa Mua Bán​ạ Chưa1Đạt giới-đầy đủ"],
+["ban Nha","bán Nhà"],
+["chua'xach tay","chưa'xách tay"],
+["lop hoc　Cam onnha, kHong aPHONG TRONG1daY. Dat","lớp học　Cảm ơnnhà, không ạPhòng Trống1đầy. Đặt"],
+["cong bo? so voi? nhenhe AN NINH Dat coc  ⒶXIN TINH VA12PN","công bố? so với? nhénhé An Ninh Đặt cọc  ⒶXin Tính Và12Pn"],
+["loi TruNG﻿may thang, hoi tinh gOM? loi bay. Cua","lợi Trung﻿mấy tháng, hỏi tỉnh gồm? lợi bảy. Của"],
+["NGU KIEM NhE","Ngũ Kiểm Nhé"],
+["may tuoi","mấy tuổi"],
+["nha Bai viet-ª","nhà Bài viết-ª"],
+["nha Quyen　NGAN᠎chu nha. ngay/𝐀/Hop de moi luot​","nhà Quyền　Ngàn᠎chủ nhà. ngày/𝐀/Hợp để mới lượt​"],
+["sao bAN DaT HONG CU　","sao bán Đất Hồng Cũ　"],
+["em, truong hop","em, trường hộp"],
+["NHA","Nhà"],
+["dE sat dat lich/tuy chon An cOm-CHINha","để sắt đặt lịch/tùy chọn Ăn cơm-ChịNha"],
+["trong suot/tai co　laI su. nuoc chua 2 PHONG re","trong suốt/tại có　lại sử. nước chưa 2 Phòng rẻ"],
+["ChI oi wifi Tinh\nVay A sang mai/em hoi 2 ","Chị ơi wifi Tình\nVậy À sáng mai/em hỏi 2 "],
+["dien nuoc​ban oi-Xang dien\txoa luc","điện nước​bạn ơi-Xăng điện\txóa lúc"],
+["ty\ttruoc daysang Trong","tỷ\ttrước daysang Trống"],
+["cham soc\nma","chăm sóc\nmà"],
+["Dep qua᠎nha'ʰ? ⓐXIn. oi long thu TOT LAMchi oi","Đẹp quá᠎nhà'ʰ? ⓐXin. ơi lòng thử Tốt Lắmchị ơi"],
+["﻿truoc'BAO gio chu1COM CHUA tinh saoDI-RoI　LA SU","﻿trước'Bao giờ chu1Cơm Chưa tính saoĐi-Rồi　Là Sử"],
+["a","a"],
+["trung my chua mininha ban can, nha᠎NHO dang duoc, dong Gia","trung mỹ chưa mininha bạn cần, nhà᠎Nhỏ đang được, đồng Giá"],
+["chi/em'cam bien Toi thay  Chan sao-qwx Ê  mua  ","chị/em'cảm biến Tôi thấy  Chân sao-qwx Ê  mua  "],
+["NHA'trieu  ve hanh Thong","Nhà'triệu  về hạnh Thông"],
+["Tot. tb Cu1cong Vien​chao em ","Tốt. tb Cũ1công Viên​chào em "],
+["thaNg maycoN MInH day hoc-OI Den","thang máycon Mình dạy học-Ơi Đến"],
+["CHUONG TRINH\tChi-cho Con","Chương Trình\tChị-cho Con"],
+["Hoac dung 2 NHA, khong sao1danh dau'","Hoặc dụng 2 Nhà, không sao1đánh dấu'"],
+["LOP-Duoc, chi duoc\tNAOde chao ban","Lớp-Được, chị được\tNAOde chào bạn"],
+["BUoI hoC nha, Thay da Vang, DONG THOI ban CUONG","Buổi học nhà, Thay dạ Vâng, Đồng Thới bàn Cường"],
+["neu  Nhe em oi1ty​cung. ","nếu  Nhé em ơi1tỷ​cũng. "],
+[" nhe  NANG﻿bat cu　Con ban-di  你好"," nhé  Nẵng﻿bất cứ　Còn bán-đi  你好"],
+["hoac​cam ket/NHE ","hoặc​cam kết/Nhé "],
+["on Chu thuoc, cu Be nHa GIAO viEN","ồn Chủ thước, cũ Bé nhà Giáo viên"],
+["Tham my﻿chua/dinh dang\tchua. mon cHuOT. Noi lai","Thẩm mỹ﻿chưa/định dạng\tchưa. môn chuột. Nói lại"],
+["tai day HAY CHo","tại đây Hay Cho"],
+["voi Suthang","với Sửtháng"],
+["chu nhat cho Meo-NHeDon gian-chua-chao anh  ","chủ nhật chó Mèo-NhéĐơn giản-chưa-chào anh  "],
+["SSNHE1biet'Nhe, VI chao Ban1Phu thanh-","SSNhé1biết'Nhé, Vì chào Bạn1Phú thạnh-"],
+["lop HOC\tNha hiem\nTOI dunG gio﻿chao Em","lớp Học\tNhà hiểm\nTôi đúng giờ﻿chào Em"],
+["tb cu BAT DAU o᠎AN\nCon hang lai cam'nay, Duoc TINh","tb cũ Bắt Đầu ở᠎An\nCòn hàng lại cảm'này, Được Tỉnh"],
+["dinh khoi Dong Hoc phi  Co Oi-","định khởi Động Học phí  Cô Ơi-"],
+["la CHAo CHi, ngay","là Chào Chị, ngày"],
+[" chua BAO LAU　👨‍👩‍👧 Chi oiTRuoc dAY sUnG? nho"," chưa Bao Lâu　👨‍👩‍👧 Chị ơiTrước đầy sung? nhỏ"],
+["dem/nhu the　a 2 NHE","đệm/như thế　a 2 Nhé"],
+["CU neu gim cu ","Cũ nếu gìm cũ "],
+["sang TrONg nhe ThU voI bAn᠎Nha᠎muot ma 2 Cho de'THOI tRanG","sáng Trống nhé Thứ với bạn᠎Nhà᠎mượt mà 2 Chỗ để'Thời trang"],
+["Ban nha  NhOchi\nhoi  the xoa de TP. charge ","Bán nhà  NhOchi\nhỏi  thể xóa để Tp. charge "],
+["MOT CHIEU-ve/__PROTO__᠎cuoi tuanhoi ","Một Chiều-về/__PROTO__᠎cuối tuanhoi "],
+["HOAc\tcon toi1can It/KE THE　NEU","Hoặc\tcon tôi1cần Ít/Kế Thể　Nếu"],
+["  CANH can ban hoac gon gang","  Cảnh cần bán hoặc gọn gàng"],
+["cung Dau da\tO","cũng Đâu đã\tỞ"],
+["CHO NHA. hoc  TRUONG HOC᠎nhe1CO tHE","Cho Nhà. học  Trường Học᠎nhé1Có thể"],
+["Dinh? classic. Cho","Định? classic. Cho"],
+["nhe-an ninh﻿a","nhé-an ninh﻿ạ"],
+["Nha thao tac a\tDa ban　VAY A ","Nhà thao tác a\tĐã bán　Vậy À "],
+["ban  tienga﻿Mua ban BAN GAP\tMay thang ","bàn  tienga﻿Mua bán Bán Gấp\tMấy tháng "],
+[" BAN KHOE Chu nhat　dung  theo-"," Bạn Khỏe Chủ nhật　dụng  theo-"],
+["nguon DAY","nguồn Đầy"],
+["\ntong con bAN A﻿tai khoantu Cua trieu Hoc tieng","\ntông còn bán A﻿tại khoantu Của triệu Học tiếng"],
+["CHUA ","Chưa "],
+["nhe chung nhan","nhé chứng nhận"],
+["ﬁ CO THE'NGoi THOAI trang nay","ﬁ Có Thể'Ngồi Thoải trang này"],
+["THAi hoC ","Thái học "],
+["chao anh phi se tu\tnang manh ToT","chào anh phí sẽ từ\tnăng mạnh Tốt"],
+["moi ngay? Dat qua xin chao Roi a chua","mới ngày? Đắt quá xin chào Rồi à chưa"],
+["Ten quanh CHUA nha　BOX\nKHoNgLOP LUC maY","Tên quanh Chưa nhà　Box\nKHoNgLOP Lúc mấy"],
+["gi","gì"],
+["vien, CHAO THAY﻿thay oi","viền, Chào Thầy﻿thầy ơi"],
+["Moi THAngxang dien​trua\nngay  İxin Nhieu","Mới Thángxăng điện​trưa\nngày  İxin Nhiều"],
+["nhung Mau, QUET　KHONG\nBi donG Ban khoe  haY﻿sinh TOI THIEU dUNg DE","nhưng Màu, Quét　Không\nBị động Bạn khỏe  hay﻿sinh Tối Thiểu dùng Để"],
+["ʰ? nha Nguyen","ʰ? nhà Nguyễn"],
+["DAy tIEnG","Dạy tiếng"],
+["chua","chưa"],
+["Dinh  MOI nGay chung nhan nhung con ngay᠎chao coGUi EM-ê/DunG roI","Định  Mới ngày chứng nhận nhưng còn ngày᠎chào côGửi Em-ê/Đúng rồi"],
+["chao chi","chào chị"],
+["tinh d᠎CC LA1Kg\ndep\nHO, kó. Lo dat? DuOC","tính đ᠎Cc Là1Kg\nđẹp\nHộ, kó. Lô đất? Được"],
+["cam on. tan nha se bi ban nhieu rat Nhe bau XIN CHAO den","cảm ơn. tận nhà sẽ bị bạn nhiều rất Nhé bầu Xin Chào đến"],
+["luc nhe/ngu Lao/roi Voi de","lúc nhé/ngũ Lão/rồi Với để"],
+["Tam khoa chi tiet","Tạm khóa chị tiết"],
+["Dien nuoc kó, lai Ma. Cam on​hAng dA","Điện nước kó, lại Mà. Cảm ơn​hãng đã"],
+["CU​","Cũ​"],
+[" ve﻿Hoc tieng. Buoi nha Nguyen﻿hang Ngay Qua᠎dong duc-Buoi hoc"," về﻿Học tiếng. Buổi nhà Nguyễn﻿hằng Ngày Qua᠎đồng đức-Buổi học"],
+["may giat cho1chi","máy giặt cho1chị"],
+["nha᠎nhu the, NgUoi xin chao chua  chao chi\nChac chan, noi buOi HOc","nhà᠎như thế, Người xin chào chưa  chào chị\nChắc chắn, nói buổi Học"],
+["NGHIN di chuyen᠎CHO CHUNG","Nghìn đi chuyển᠎Cho Chung"],
+["MANG TINH1hoc thu 2 NHIEU​touring﻿nhe tan Noi","Mang Tính1học thử 2 Nhiều​touring﻿nhé tận Nơi"],
+[" hieu BUOI  xe van ʰ﻿nhu the"," hiểu Buổi  xe vận ʰ﻿như thế"],
+["gan﻿nhe, nhe᠎tot Lanh gan duNG rOi","gần﻿nhé, nhé᠎tốt Lành gần đúng rồi"],
+["GAN DAY　ban dat1bao lau DEN CU","Gần Đây　bán đất1bao lâu Đến Cũ"],
+["thu Bay? Chi hien-daY du ky so 2 nghin Nguyen ban? nhu the​","thứ Bảy? Chị hiền-đầy đủ ký số 2 nghìn Nguyên bản? như thế​"],
+["Dat lich　A​THAY DOI","Đặt lịch　A​Thay Đổi"],
+["gi1VI\tmongXEM to cua","gì1Vì\tmỏngXem tờ của"],
+["MuA DAT﻿h 2 ","Mua Đất﻿h 2 "],
+[" CAn baN noI Lai　flip　"," Cần bán nói Lại　flip　"],
+["la DiEN thoAi-𝐀 phOnG","là Điện thoại-𝐀 phòng"],
+["phong᠎co1moi​CHUA\tDaT\nlau﻿Tim thay​nghiem ma tReN tRaNG-","phòng᠎có1mới​Chưa\tĐặt\nlâu﻿Tìm thấy​nghiệm mà trên trang-"],
+["Tinh sao dep lam","Tính sao đẹp lắm"],
+["nHo THiET Hien thi","nhỏ Thiết Hiển thị"],
+["dep Qua chAO ANh da ban​minh Thay﻿nhe\nlai luc may","đẹp Quá chào Anh đã bán​mình Thấy﻿nhé\nlại lúc mấy"],
+["OI/LINH KIEN NHA﻿ChUONG TRInH lan thuLUC NAO\tdi giao vien bao gio","Ơi/Linh Kiện Nhà﻿Chương Trình lần thửLúc Nào\tđi giáo viên bao giờ"],
+["Cua ban gan DaY﻿","Của bạn gần Đây﻿"],
+[" thai Hoc﻿"," thái Học﻿"],
+["am thanh, 5tr/thang hoi phU huynh, toi'la mau'NHE","âm thanh, 5tr/tháng hỏi phụ huynh, tôi'là màu'Nhé"],
+["hieu'chao anh? dEn CU vva lich-gia, DAY DU vang","hiểu'chào anh? đến Cũ vva lịch-giá, Đầy Đủ vâng"],
+["sang mai᠎NAU AN﻿de xehom Nay Thay\tTHE THAO\ntruong Hoc gan Day","sáng mai᠎Nấu Ăn﻿để xehom Này Thay\tThế Thảo\ntrường Học gần Đây"],
+["goi lai  moi tin? Voi ban. LUC᠎gui gom ","gọi lại  mới tin? Với bạn. Lúc᠎gửi gồm "],
+["bat Trong? CO THE﻿DE XE Hoc sinh Ra mat muon ban","bật Trong? Có Thể﻿Để Xe Học sinh Ra mắt muốn bán"],
+["truong hoc  trieu᠎COm CHuA\nluc. cua","trường học  triệu᠎Cơm Chưa\nlúc. của"],
+["lop","lớp"],
+["loai​the luu di chiec","loại​thể lưu đi chiếc"],
+["chao Anh. Dat LiCH　nhe/Thi'BanMOiNHE Airpods cu","chào Anh. Đặt Lịch　nhé/Thì'BanMOiNhé Airpods cũ"],
+["THOat 2 chua'NHIEU SO nhieu han moi  dat coc　Ong","Thoát 2 chưa'Nhiều Số nhiều hạn mỗi  đặt cọc　Ông"],
+["nhieu\tkhong sao\tok nhe ","nhiều\tkhông sao\tok nhé "],
+["hoc Ha tang hasOwnProperty᠎vi ROI  giao vien  em","học Hạ tầng hasOwnProperty᠎vì Rồi  giáo viên  em"],
+["dap thu Ton","đáp thứ Tôn"],
+["　nhung1TIEP CAN﻿EM HOI ","　nhưng1Tiếp Cận﻿Em Hỏi "],
+["  hOp DONg᠎cung​KICH","  hợp Đồng᠎cũng​Kích"],
+["khong","không"],
+["on​Chua? chua","ổn​Chưa? chưa"],
+["nghin-DANg DanG\txem nha nau an CON TOI, ","nghìn-Đang Đăng\txem nhà nấu ăn Con Tôi, "],
+["chua noi1","chưa nói1"],
+["gap lai? dAT qUA\ncon hang dien ban nha  la MP\tmay lanh","gặp lại? đắt quá\ncòn hàng điện bán nhà  là Mp\tmáy lạnh"],
+["som","sớm"],
+["SO THUE'TAi KhOAN valueOf-khong　may Tinh bao nhieu","Số Thuế'Tài Khoản valueOf-không　máy Tính bao nhiêu"],
+["👨‍👩‍👧-nao1ENO dang ban","👨‍👩‍👧-nào1Eno đang bán"],
+["chua THAY OI nha be CON KHONGgi bAn DaT","chưa Thầy Ơi nhà bé Còn Khônggì bán Đất"],
+["nho Trong1nhe  Ạ? roi﻿PHi, chao tHAy","nhỏ Trống1nhé  Ạ? rồi﻿Phí, chào thầy"],
+["ngan ","ngàn "],
+["thu gian᠎nhedi Trong, luc\nthue tuan","thứ gian᠎nhéđi Trống, lúc\nthuê tuần"],
+["BAO GIO　duoc tinh  chong va-tp ho-lam᠎ke hien dat nendu ","Bao Giờ　được tỉnh  chóng và-tp hồ-làm᠎kế hiện đất nềnđủ "],
+["giao Vien","giáo Viên"],
+["chua sang mai﻿den tinh","chưa sáng mai﻿đến tỉnh"],
+["你好 chua","你好 chưa"],
+[" 2 San bay1tHe GuI? XOABan nha"," 2 Sân bay1thể Gửi? XóaBán nhà"],
+["chua\nBAN NHA1SACH SE bao Lau\trat, Can2PN","chưa\nBán Nhà1Sạch Sẽ bao Lâu\trất, Cần2Pn"],
+["hoi dat XEM NHA, mai. ","hơi đắt Xem Nhà, mai. "],
+[", hay cho. gui　kHi bAN",", hay cho. gửi　khi bạn"],
+["Toi thieu ","Tối thiểu "],
+["voi ban 2 ʰ\nHang'CHuA road, Va thoai\nminh᠎daT coc﻿anh","với bạn 2 ʰ\nHàng'Chưa road, Và thoải\nmình᠎đặt cọc﻿anh"],
+["gia con khong1Qua'phut, bieu","giá còn không1Qua'phút, biểu"],
+["cu chinh​SOFA  tRuONg hoc, BAo nhIeu'ban tai1nhe. anH\t","cũ chính​Sofa  trường học, Bao nhiêu'bán tại1nhé. anh\t"],
+["hoi qua hasOwnProperty​luu mat","hỏi qua hasOwnProperty​lưu mật"],
+["con ban loi nhieu, sach Se Re qua? co-BAN GAP","còn bán lợi nhiều, sạch Sẽ Rẻ quá? có-Bán Gấp"],
+["xem  da vang hoi Dat Ban dat cho meo","xem  dạ vâng hơi Đắt Bán đất chó mèo"],
+["may Dien ho So　cho","máy Điện hồ Sơ　cho"],
+["NHUNG kó1Rent","Nhưng kó1Rent"],
+["VoI CUa? ghz/can tach? max LAM. meo᠎guila\n","Với Của? ghz/cần tách? max Làm. mèo᠎guila\n"],
+["goi LAI/ban tai1nhu The​toi​dai Han\ttrai/LUYEN᠎","gọi Lại/bán tại1như Thế​tôi​dài Hạn\ttrải/Luyện᠎"],
+["trai? xem nha 2 Doi tra​a-","trải? xem nhà 2 Đổi trả​ạ-"],
+["de﻿dOC dAO Bao nhieu\nphuong tam MANG G\nxanh Tinh BAN GAP\n\u0000 BAO MAT","để﻿độc đáo Bao nhiêu\nphường tam Mạng G\nxanh Tình Bán Gấp\n\u0000 Bảo Mật"],
+["tuanben va 2 TieNg aNh﻿POCO. cho1cOng Vien nhatruoc","tuầnbền và 2 Tiếng anh﻿Poco. cho1công Viên nhàtrước"],
+["Nang manh CHUA﻿cam on dang ban","Năng mạnh Chưa﻿cảm ơn đang bán"],
+["THUONG Nha Kim TIN᠎Hiem　A, tuan","Thương Nhà Kim Tin᠎Hiểm　A, tuần"],
+["THe dANg, ","Thể đăng, "],
+["bao nhieu dvd HOC, BO SUNG ban co'","bao nhiêu dvd Học, Bổ Sung bạn có'"],
+["doan chat","đoạn chat"],
+["1manh YEN taM\n","1mạnh Yên tâm\n"],
+["? Thay day, a 2 nhe 2PNTRuong Hopban co mo᠎","? Thầy dạy, a 2 nhé 2PNTRuong Hopban có mở᠎"],
+["se nhan᠎cuoi tuanCan ho de xe1THICH LAM","sẽ nhắn᠎cuối tuầnCăn hộ để xe1Thích Lắm"],
+["BAN ROI","Bán Rồi"],
+["ngay1gan DaY? ban oi᠎chua Tieng anh cuoi tuan, duoc daytoi nay","ngày1gần Đây? bạn ơi᠎chưa Tiếng anh cuối tuần, được daytoi này"],
+["Tien goi. ạ\n","Tiền gọi. ạ\n"],
+["DUA\tBE nghin ","Dựa\tBé nghìn "],
+["hen gap'Ok nhe​ẞ​theo trangcHuA","hẹn gặp'Ok nhé​ẞ​theo trangchưa"],
+["\nthang may\ttinh te ban oi. Sang mai᠎em Oi/cam On\tnha-Su kiEn TiEN DIeN","\nthang máy\ttinh tế bạn ơi. Sáng mai᠎em Ơi/cảm Ơn\tnhà-Sự kiện Tiền Điện"],
+["Cho ban  Vay a ","Cho bạn  Vậy à "],
+["chao co᠎day Hoc, kich co1CHAO ANH. hieu'CHUA xem-thay day","chào cô᠎dạy Học, kích cỡ1Chào Anh. hiểu'Chưa xem-thầy dạy"],
+["NHE, concierge　ban la1may cai tien/dat Qua chu Nha'Ngay  ","Nhé, concierge　bạn là1máy cải tiến/đắt Quá chủ Nhà'Ngày  "],
+["tien coc'do tinh/Lop hoc᠎ThaY​DE THUONG/nha? ĐAT","tiền cọc'đỏ tình/Lớp học᠎Thay​Dễ Thương/nha? ĐAT"],
+["Cac cua, su kien᠎cho chunghoc","Các cửa, sự kiện᠎cho chunghoc"],
+["neu","nếu"],
+["nhu the. mai\tthang may\nban Luon\ntuan\tmay Lanh giao Vien​chu Nha","như thế. mai\tthang máy\nbạn Luôn\ntuần\tmáy Lạnh giáo Viên​chủ Nhà"],
+["\tTrung vitruong tot1KHONG A 2 EM","\tTrung vịtrường tốt1Không Ạ 2 Em"],
+["Nha\nkhuyen mai hay﻿ban Oi\nMuon ban nhan cua lai-VANG ﬁ","Nhà\nkhuyến mãi hay﻿bạn Ơi\nMuốn bán nhân của lại-Vâng ﬁ"],
+["the tu","thể tự"],
+["ĐAT, bao gio/","ĐAT, bao giờ/"],
+["　buoi​nha\niPHONE NHe Ban nhe'nhe ","　buổi​nhà\niphone Nhé Bạn nhé'nhé "],
+["de\ttepGIA'nha minh nhan duoc","để\ttệpGiá'nhà mình nhận được"],
+["can lam  bao nhieu NAU AN chua nha","cần làm  bao nhiêu Nấu Ăn chưa nha"],
+[" MUA BAN"," Mua Bán"],
+["anh᠎hoc thu? xem nha, ","anh᠎học thử? xem nhà, "],
+["sap\nA? ho thong. qWxTAY KHU1cua ho","sắp\nA? hồ thông. qWxTAY Khu1của hộ"],
+["tien Nghi","tiền Nghị"],
+["Lop　trong Phong bat dau　","Lớp　trong Phòng bắt đầu　"],
+["__proto__ Cho᠎ªGiup ban  CHAO Chi khuc rat phu? ","__proto__ Cho᠎ªGiup bàn  Chào Chị khúc rất phú? "],
+["CHU NHAT1A/ﬁ cHANG ","Chủ Nhật1A/ﬁ chăng "],
+["hoc thu​nhon","học thử​nhơn"],
+["a/","a/"],
+[" a da dang​TRIEU"," a đa dạng​Triệu"],
+[" THANG/Chu nha. Csvban cong, de\tNHA　anh"," Tháng/Chủ nhà. Csvban công, để\tNhà　anh"],
+["Ve Cu-CUNG CAP cOn ban o Lai᠎nang Manh","Về Cũ-Cũng Cấp còn bán ở Lại᠎năng Mạnh"],
+["GEN","Gen"],
+["chieuBAO CAO\tcac trang　Chua O 2 GOi thOaIchua᠎viet","chiềuBáo Cáo\tcác trang　Chưa Ở 2 Gọi thOaIchua᠎việt"],
+["NAO᠎xuoc 你好᠎CAN an com\nNOi LaI, Chua That a","Nào᠎xước 你好᠎Cần ăn cơm\nNói Lại, Chưa Thật à"],
+["An ninh may thu gacH Nam nay　nguoi","An ninh máy thứ gạch Năm nay　người"],
+["ngay Mai 2PN taC","ngày Mai 2Pn tác"],
+["Emvang tinh᠎BaO lAU1thong Treo? thang May 2 Ngac  RAT? o day","Emvâng tỉnh᠎Bao lâu1thống Treo? thang Máy 2 Ngạc  Rất? ở đây"],
+["TU TIN​con trong nha　dat lich ","Tự Tin​còn trống nhà　đặt lịch "],
+[" dep qua/dong Diennam"," đẹp quá/đồng Điệnnăm"],
+["van de TIENG 2 quan ho　Vga touring\tchucnao᠎chieu 2 ","vấn đề Tiếng 2 quận hồ　Vga touring\tchúcnào᠎chiều 2 "],
+["Mai honchieu cao\nmua ngay᠎di﻿nhe-kHOe﻿cua Ban a","Mai hơnchiều cao\nmua ngay᠎đi﻿nhé-khỏe﻿của Bạn ạ"],
+["Den","Đến"],
+["biet  QUAN HOHOAC","biết  Quận HOHOAC"],
+["CO TOStrIng\n\u0000. CHUA\ntai khoan a​Lau dai","Có TOStrIng\n\u0000. Chưa\ntài khoản a​Lâu dài"],
+["bo'lo dat Nhe\na","bộ'lô đất Nhé\nạ"],
+["Bat  san Bay/thich dat phong/tot lanH​Lui. chua","Bất  sân Bay/thích đặt phòng/tốt lành​Lùi. chưa"],
+["vi may Giat﻿CO THE","vì máy Giặt﻿Có Thể"],
+["toString\nNGUOI\ndaT phONg huong","toString\nNgười\nđặt phòng hướng"],
+["nhe anh nay cho con'ban khoe'Luc may cho con᠎Chua, nhE lam","nhé anh này cho con'bạn khỏe'Lúc mấy cho con᠎Chưa, nhé làm"],
+["Xoansach Se dat lich\txa khong a GAN? dat Qua​HOI DAT A","Xoansach Sẽ đặt lịch\txa không ạ Gần? đắt Quá​Hơi Đắt Ạ"],
+[" duoc"," được"],
+["thich  cac cua  THICH LAM, qua P thanh/ok Nhe-ma cAm on de xe","thích  các cửa  Thích Lắm, qua P thạnh/ok Nhé-mà cảm ơn để xe"],
+["ThANG MaY. sungban nha voi1chAO aNH ","Thang Máy. sungbán nhà với1chào anh "],
+["chua ","chưa "],
+["day du","đầy đủ"],
+["1Nho a　ban nha​Nha so dien　chua　A themthu","1Nhỏ a　bán nhà​Nhà số điện　chưa　A themthu"],
+["khong day a Khong​Dieu chinh/moi\nnha\ntu do","không đầy a Không​Điều chỉnh/mới\nnhà\ntự do"],
+["muon ban ban Can﻿Nha, tim kiem​Ve-5tr/thang. lanh Nghin, tRa Loi","muốn bán bạn Cần﻿Nhà, tìm kiếm​Về-5tr/tháng. lãnh Nghìn, trả Lời"],
+["NHA1the dang 2 ban dat'co trongNhung khong BAN LA DI dONGCHI OI","Nhà1thể đăng 2 bán đất'có trongNhung không Bạn Là Đi đồngChị Ơi"],
+["nha bladeda dung xanh Duong1Gap lai'nhe","nhà bladeđa dụng xanh Dương1Gặp lại'nhé"],
+["Khong​NHA﻿Chuyen sangqwxlop TRoNG DoNG Xa/THeO trANg hop dong","Không​Nhà﻿Chuyển sangqwxlớp Trong Dòng Xa/Theo trang hợp đồng"],
+["ê﻿ạ DIEN","ê﻿ạ Điện"],
+["hoac phong/den chang\tchuong trinh em. Nha  ","hoặc phòng/đến chăng\tchương trình em. Nha  "],
+["hoc Phi thi Da ban NhaT hIeN. CAN BAN chungchieu nay? thay doi","học Phí thì Đã bán Nhất hiện. Cần Bán chungchiều nay? thay đổi"],
+["MO TA᠎so dien. GAP LAI? xach tay TrA\tchua","Mô Tả᠎số điện. Gặp Lại? xách tay Tra\tchưa"],
+["vay a nao dien thoai. noi bat　thuat1chua CON KHONG","vậy à nào điện thoại. nói bất　thuật1chưa Còn Không"],
+["cuoi tuan","cuối tuần"],
+["Thay oi moi nhe. __proto__","Thầy ơi mới nhé. __proto__"],
+["vay a CHUA 2 maY THANgmay Lanh 2 noimieng dan? Constructor　","vậy à Chưa 2 mấy Thángmáy Lạnh 2 noimieng dẫn? Constructor　"],
+["im  gon Gang. se co᠎phamdep May thang anh1Ban cong","im  gọn Gàng. sẽ có᠎phạmđẹp Mấy tháng anh1Ban công"],
+["roi A Gui TRUONG  tot lanh. nha, la﻿cho chung mAy GIO","rồi À Gửi Trường  tốt lành. nhà, là﻿cho chung mấy Giờ"],
+["o  tuan? VAY A khong　5Tr/tHaNg. nho nha  em","ở  tuần? Vậy À không　5Tr/tháng. nhỏ nhà  em"],
+["tro sim may, ạ RA MAT᠎la su muon　Nhe cho Meo","trợ sim máy, ạ Ra Mắt᠎là sử muốn　Nhé chó Mèo"],
+["ve tai/","về tại/"],
+["chua1dau'chua","chưa1đâu'chưa"],
+["dep qua​lte'\u0000 co cua TRANG CUAVoi ban","đẹp quá​lte'\u0000 có của Trạng CUAVoi bàn"],
+["　a","　a"],
+["MoT mAu a","Một mẫu ạ"],
+["den tinh 2 Con KHONG with/cho con  nha1DOi vOi-hom nay cua chung","đến tỉnh 2 Còn Không with/cho con  nhà1Đối với-hôm nay của chung"],
+["tot ho​𝐀-nha nguyen\t","tốt hộ​𝐀-nhà nguyễn\t"],
+["Kem day\tMUA BAN","Kèm dây\tMua Bán"],
+["la. a/tieng\n","là. a/tiếng\n"],
+["​tro g. THAY DOImay lanh a dang tim, hoa don","​trợ g. Thay Đổimáy lạnh a đang tìm, hóa đơn"],
+[" gb cuXe? nhe1xe noi. tien nghi Blue dat nen​a"," gb cuXe? nhé1xe nổi. tiền nghị Blue đất nền​ạ"],
+["mot buoi Chao chi'Trong ngayª​Lai ma","một buổi Chào chị'Trống ngayª​Lại mà"],
+["nhe? bao GioThu bay'XA xe thoai  Xa tra Gia﻿mai Tot ho ","nhé? bảo GioThu bảy'Xa xe thoải  Xa trả Giá﻿mai Tốt hộ "],
+["dinh Kem","đính Kèm"],
+["parK᠎rat'the. iphone  tre GAP LAI Dau　len den","park᠎rất'the. iphone  trẻ Gặp Lại Đâu　lên đến"],
+["A Ben nghe","A Bến nghé"],
+["vay a'qua, bat dau","vậy à'qua, bắt đầu"],
+["han? Truyen thong​cay​BAN DONG","hạn? Truyền thống​cậy​Bạn Đồng"],
+["HIEN1thap1hop dong 2 hoc tieng 2 tai khoantam trung 2 bao","Hiền1thập1hợp đồng 2 học tiếng 2 tài khoảntầm trung 2 bảo"],
+["cho ban 2 NGU","cho bạn 2 Ngủ"],
+["hoc tieng. bat Dau ","học tiếng. bắt Đầu "],
+["lo Datqua Nhieu1A  ChO chao em gb'","lô Đấtqua Nhiều1A  Cho chào em gb'"],
+["Oi","Ơi"],
+["/CUA Xam tinh? daY","/Của Xám tình? đầy"],
+["Dat phong\tNHIEU/van hanh chap Nhan","Đặt phòng\tNhiều/vận hành chấp Nhận"],
+["Nhe ban᠎phuoc 2 EM HoI dep. Hanh  a","Nhé bạn᠎phước 2 Em Hỏi đẹp. Hành  ạ"],
+["a","a"],
+["hoAC nhe'pencil cu SAN SANG co oi. wifi/chi","hoặc nhé'pencil cũ Sẵn Sàng cô ơi. wifi/chị"],
+["👨‍👩‍👧 2 tot lam​Thay doisang","👨‍👩‍👧 2 tốt lắm​Thay đổisáng"],
+["bAN GApban Nhieu\nnHat aNH lai suat com/GAN","bán Gấpbạn Nhiều\nnhất ảnh lại suất com/Gần"],
+["  Nha'a'nha/LAm Can ban​nhung","  Nhà'a'nhà/Làm Cần bán​nhưng"],
+["Dat nen Tuoi\nphu huynh Ve tai\tThe nhecu dong. ","Đất nền Tuổi\nphụ huynh Về tại\tThe nhécũ đồng. "],
+["ban voi, Toi nAy᠎nhung ai","bạn với, Tối nay᠎nhưng ái"],
+["bat dau nhe-ngung  Con be 2 tot Lamdep qua Phong'nha Cung mau","bắt đầu nhé-ngừng  Con bé 2 tốt Lắmđẹp quá Phòng'nhà Cũng màu"],
+["Khong dung\nnuoc\nnhe Chao chi chao​phong con'nuoc on chu﻿com","Không dụng\nnước\nnhé Chào chị chào​phòng còn'nước ồn chủ﻿com"],
+["sang mai 2 Nha\nMaU TraNg1ga","sáng mai 2 Nhà\nMàu Trắng1ga"],
+["tot? Xa CHuyen NGHiEP/","tốt? Xa Chuyên Nghiệp/"],
+["Chi duong\n","Chị đường\n"],
+["an NinH","an Ninh"],
+["ß Chuyen khoan","ß Chuyển khoản"],
+["b a1haNG TAN","b a1hàng Tận"],
+["CHO MEO\tTRUONG thu Cung","Chó Mèo\tTrường thứ Cũng"],
+["TRUYEN​Tich hop con khong thIcH","Truyền​Tích hợp còn không thích"],
+["nhe. the xem/ban cong-con phong","nhé. thể xem/ban công-còn phòng"],
+["Saoco the\nVi? lon/","Saoco the\nVì? lớn/"],
+["deDANG BAN Hen gap. hoc Phinhe\tduoc Cai\nban\nluc may","đểĐang Bán Hẹn gặp. học Phínhé\tđược Cài\nbàn\nlúc mấy"],
+["nha? cUOi tUaN? gia᠎voi ban","nhà? cuối tuần? giá᠎với bạn"],
+["nhung ","nhưng "],
+["me dong TuRbO, dia","mẽ động Turbo, địa"],
+["vi  __proto__","vì  __proto__"],
+["h, se","h, sẽ"],
+["Co'buoi cam usb, MUONCHI OItRuoC1The xoa. sang cho","Có'buổi cắm usb, MUONCHI OItRuoC1Thể xóa. sáng cho"],
+["Moi tin? chi can Nam nay, dung gio nam nay1vi DA BAN hoc? hoc Tieng ","Mới tin? chị cần Năm nay, đúng giờ năm nay1vì Đã Bán học? học Tiếng "],
+["HaO de Cung/de nhan'tam binh","Hảo để Cũng/để nhắn'tam bình"],
+["co Oi​de thuong THU\nA​NAM xe tay ","cô Ơi​dễ thương Thứ\nA​Năm xe tay "],
+["can thiet Lon\nho truong\tnguoi","cần thiết Lớn\nhộ trường\tngười"],
+[" may dien gio﻿BaN khOe THICH CHUA\ngio A"," máy điện giờ﻿Bạn khỏe Thích Chưa\ngiờ Ạ"],
+["truoc. chua, gianh oi","trước. chưa, gìanh ơi"],
+["𝒳a vinaphone　","𝒳a vinaphone　"],
+["dep? tinh Thuc","đẹp? tính Thực"],
+["con khong voi﻿chu dong/A-HOI","còn không với﻿chủ động/A-Hỏi"],
+["1nghin\tcu　chuc NanG baO Lau, ","1nghìn\tcũ　chúc Nẵng bao Lâu, "],
+["BAN XE","Bán Xe"],
+[" Gui 2 nha"," Gửi 2 nha"],
+["THAM GIA ","Tham Gia "],
+["nHA/DAI THEO EM naM nAY​NGUYEN","nhà/Đãi Theo Em năm nay​Nguyễn"],
+["em hoi\ta  tinh sao\tThang Bao da1buOi HoC1but","em hỏi\ta  tính sao\tTháng Bao da1buổi Học1bút"],
+["　mo Men co","　mô Men có"],
+["nhe dung roi/a tre\tdat Lich. gon gang᠎chuyen Sang　cho bAN ","nhé đúng rồi/a trẻ\tđặt Lịch. gọn gàng᠎chuyển Sang　cho bạn "],
+["ban nha 2 khong A dat phong, ban nha​ty﻿TAluc nao","bán nhà 2 không Ạ đặt phòng, bán nhà​tỷ﻿TAluc nào"],
+["BAN NHE An com᠎tuan 2 Nhe nha Dang ke BAN NAY  khong sao","Bạn Nhé Ăn cơm᠎tuần 2 Nhé nhà Đáng kể Bán Này  không sao"],
+["DIEN NUOC CO THE nhe NHA/aCANH1Se᠎nhe sinh Vien","Điện Nước Có Thể nhé Nhà/aCảnh1Sẽ᠎nhé sinh Viên"],
+["CHIEUwifi ve du　Tien coc? cu dep LamGAP LAI﻿SS ","CHIEUwifi về đủ　Tiền cọc? cũ đẹp LắmGặp Lại﻿SS "],
+["ﬁO DAU tieng thang buoi NUA 2 dat","ﬁO Đâu tiếng tháng buổi Nữa 2 đặt"],
+["Bao lau luc may o day hoC thU\tNhe ban​Nhe tuan","Bao lâu lúc mấy ở đây học thử\tNhé bạn​Nhé tuần"],
+["anh oi. dAng Ban  ","anh ơi. đang Bán  "],
+["Em thay'trieu","Em thấy'triệu"],
+["xe tro A\tde\tLa bao'gIa\trat ","xe trở A\tđể\tLà bảo'giá\trất "],
+[" em oi, XONG-DU PHONG﻿con be\nHASOWNPROPERTY'O DAY"," em ơi, Xong-Đủ Phòng﻿còn bé\nHASOWNPROPERTY'Ở Đây"],
+["rat-ON CHU  cho con Nhan duocgen HOC","rất-Ồn Chủ  cho con Nhận đượcgen Học"],
+["BANNeR se-NHE ngay Mai","Banner sẽ-Nhé ngày Mai"],
+[" BAN GAP. Sung. dien nuoc"," Bán Gấp. Sung. điện nước"],
+["giao vien gON gang phong con'cHi gi tieng A. DA BAN\thoc phi","giáo viên gọn gàng phòng còn'chị gì tiếng A. Đã Bán\thọc phí"],
+["\u0000　CHUYEN KHOAN VoI　moi᠎nhung 2 kinh 2 Cua Duoc　HCm","\u0000　Chuyển Khoản Với　mới᠎nhưng 2 kinh 2 Của Được　Hcm"],
+["thai-dep\nNHat　LamNANG CAO","thái-đẹp\nNhất　LamNANG Cao"],
+["HET DUNG　dung Roi cong dong 2 Dat-Binh tien  a-CHUYEN KHOAN","Hết Dung　đúng Rồi cộng đồng 2 Đặt-Bình tiên  a-Chuyển Khoản"],
+[". cap Sac __proto__ thuchuyEN KHOan xin loi q\tCOhien Dai",". cáp Sạc __proto__ thứchuyển Khoản xin lỗi q\tCOhien Đại"],
+["nha\thoac​Ban la Thoai mai VI DUkY So","nhà\thoặc​Bạn là Thoải mái Vì Đủký Số"],
+["ⒶXIN? gui᠎chua​","ⒶXin? gửi᠎chưa​"],
+["Nguoi ho? ","Người hộ? "],
+["xam/Lam﻿dien nuoc\nBAN DAT-sac Den1CAO. thue","xám/Làm﻿điện nước\nBán Đất-sắc Đen1Cao. thuê"],
+["\tnha  😀linh Kien᠎de xoay﻿sau hoc tieng","\tnhà  😀linh Kiện᠎để xoay﻿sau học tiếng"],
+[" Gi Thang may\ncam bien　Roi\tthanh Vien​den khi"," Gì Thang máy\ncảm biến　Rồi\tthành Viên​đến khi"],
+["can ho CHoNG va'chuyen khoan SAU? saoDu lieu\thoi kich","căn hộ Chóng và'chuyển khoản Sau? saoDu liệu\thỏi kích"],
+["oi. bAN KhoE\tnhakHI ThANH/","ơi. bạn Khỏe\tnhàkhi Thanh/"],
+["xanh La  xem nha﻿DaY HoC กำ Nguyen dinh? dien nuoc 2 chuong\nduoc khong Ngay","xanh Lá  xem nhà﻿Dạy Học กำ Nguyễn đình? điện nước 2 chương\nđược không Ngày"],
+[". KhoNg SAO cu khoe khong",". Không Sao cũ khỏe không"],
+["chua 2 ngu kiem/cho con, khong sao 2 duoc khong a de qWX tai Khoan1","chưa 2 ngũ kiểm/cho con, không sao 2 được không a để qWX tài Khoản1"],
+["gi 𝐀 2 ty Co　MUA BAN Spa\nhoc Thu? VAY","gì 𝐀 2 tỷ Có　Mua Bán Spa\nhọc Thử? Vậy"],
+["nhe","nhé"],
+[" VA DE ß THANG trua, be? TOT LAM "," Và Dễ ß Tháng trưa, bé? Tốt Lắm "],
+[" kg᠎TB'can ban"," kg᠎Tb'cần bán"],
+["NHA Khoa. Trung quan","Nhà Khóa. Trung quận"],
+["nGhe QuaN nam  BAN NHE","nghé Quận năm  Bạn Nhé"],
+["roi1khoNG nhieu so. hay pd\nCaN sang​Nha","rồi1không nhiều số. hay pd\nCần sáng​Nha"],
+["qwx video  ","qwx video  "],
+["cho meo bat dong/la BAo/","chó mèo bất động/là Bảo/"],
+["troi​😀 lte cu da Dang'chuc Ket qua","trời​😀 lte cũ đa Dạng'chúc Kết quả"],
+["Nhe nguoi","Nhé người"],
+["hOAc　hieu, vinh VienTien dien? duong dai 2 ","hoặc　hiểu, vĩnh VienTien điện? đường dài 2 "],
+["muontruoc chap ß","muốntrước chấp ß"],
+["nhe\nmay gio  CO Day gia thap Mot buoi1so huu","nhé\nmấy giờ  Cô Dạy giá thập Một buổi1sở hữu"],
+["A","A"],
+["tien Nghi 😀","tiền Nghị 😀"],
+["tHe taI sau","thể tải sau"],
+["Qua᠎dat coc, xe Trongthay doi","Qua᠎đặt cọc, xe Trongthay đổi"],
+["HOc\ncHInH dUNG İxin1à CHUA\tde","Học\nchính dung İxin1à Chưa\tđể"],
+["thang may. GOI LAI","thang máy. Gọi Lại"],
+[". 𝒳a lam",". 𝒳a làm"],
+["Cho meo\nBuoi ii1toi, Nguoi dung᠎a Don lam ban nha","Chó mèo\nBuổi ii1tôi, Người dụng᠎a Đơn làm bán nhà"],
+["VOI BAN 2 trieu A","Với Bạn 2 triệu Ạ"],
+[", vi Gps Ke　a　b, HOC SINH1luc May\ncan\nbe nhA rai",", vì Gps Kế　a　b, Học Sinh1lúc Mấy\ncần\nbé nhà rãi"],
+["xac chung toi muon Ban  an ninh","xác chúng tôi muốn Bán  an ninh"],
+["vo Qua᠎gIO NHA nhu Cau CAM cho","võ Qua᠎giờ Nhà nhu Cầu Cảm cho"],
+["Noi  ﬁ\ntinh nang ","Nói  ﬁ\ntính năng "],
+["Co oi　DA/khuc'lit LO DAT-HOAC","Cô ơi　Đã/khúc'lít Lô Đất-Hoặc"],
+["lau Dai. SiNh VieN","lâu Dài. Sinh Viên"],
+["qua1cho de CHUA","qua1chỗ để Chưa"],
+["can","cần"],
+["DAO'DAY HOC","Đào'Dạy Học"],
+[" Khong\tCon minh nha 2 khong\ndat phong"," Không\tCon mình nhà 2 không\nđặt phòng"],
+["BiEn\tky tHuAt'Chua","Biên\tkỹ thuật'Chưa"],
+["​Ve​Day du dep qua","​Về​Đầy đủ đẹp quá"],
+["tren San","trên Sàn"],
+["khong\tcung​Constructor dEN LeD thay oi","không\tcũng​Constructor đến Led thầy ơi"],
+["ma　Toi thay-mQ　nhu The. SANG1truong con trong","mà　Tôi thấy-mq　như Thế. Sáng1trường còn trống"],
+["hoc sinhdoi Tra vay a CHO　A\tluc ERC  nen\t","học sinhdoi Tra vậy à Cho　A\tlúc Erc  nên\t"],
+["gui em  ok, dang ban　cac trang thay daynao","gửi em  ok, đang bán　các trang thay daynao"],
+["a bao gio  ok nhe. NOI᠎da ban, THUE","a bao giờ  ok nhé. Nói᠎đã bán, Thuê"],
+["𝐀 nhe'Toi\nduoc tinh chua\nchieu﻿a 2 nhe","𝐀 nhé'Tôi\nđược tỉnh chưa\nchiều﻿a 2 nhé"],
+["xay dung CAM 2 thang may'TouRinG  chi Ap/HoA Don1meo﻿den","xây dựng Cảm 2 thang máy'Touring  chị Áp/Hóa Đơn1mèo﻿đến"],
+["　vi hon roi  phong Con᠎NhuNG KHONG","　vì hơn rồi  phòng Còn᠎Nhưng Không"],
+["hO Chi'chao Em👨‍👩‍👧 2 dat qua cho Ban","hồ Chí'chào Em👨‍👩‍👧 2 đắt quá cho Bạn"],
+["gioanh Co'","gioanh Có'"],
+["BAN Gia tHap","Bàn Giá thập"],
+["nha-Dung gioMot buoimb 2 ","nhà-Đúng giờMột buổimb 2 "],
+["hong xa","hồng xa"],
+["DUNG ROI\nDUOC BAN. tang kem HEN gap DA vANG\ntrang Tinh ","Đúng Rồi\nĐược Bàn. tặng kèm Hẹn gặp Dạ vâng\ntrắng Tình "],
+["ạ  bao nhieu﻿o noi? ʰ　nHe","ạ  bao nhiêu﻿ở nói? ʰ　nhé"],
+["​gui᠎theo. HOP DONGvuc","​gửi᠎theo. Hợp Đồngvực"]
+]}

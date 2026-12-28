@@ -1,0 +1,528 @@
+["call","201","HTTP/1.1 201 Created\r\ncontent-length: 34\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":0.4}}}",0.4,"",null]
+["call","204","HTTP/1.1 204 No Content\r\nconnection: close\r\n\r\n",null,"error",null]
+["call","302","HTTP/1.1 302 Found\r\ncontent-length: 0\r\nconnection: close\r\nlocation: /other\r\n\r\n",null,"error",null]
+["call","304","HTTP/1.1 304 Not Modified\r\nconnection: close\r\n\r\n",null,"status 304",null]
+["call","404","HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\nconnection: close\r\n\r\n",null,"status 404",{"head":["POST /v1/systemone HTTP/1.1","Authorization: Bearer test-key","Content-Type: application/json","Connection: keep-alive","User-Agent: Bun/1.5.0","Accept: */*","Host","Accept-Encoding: gzip, deflate, br, zstd","Content-Length: 344"],"body":"{\"model\":\"jev-1.14.0\",\"state\":\"Post in a teaching-jobs group: Tutor \\\"wanted\\\", call #### ### ### – Quận #\",\"questions\":{\"offer\":{\"type\":\"noul\",\"instructions\":\"The author of this post offers paid work teaching or tutoring in Vietnam or online (a job, a private pupil, or a class that needs a cover teacher), and wants teachers to apply.\"}}}"}]
+["call","429","HTTP/1.1 429 Slow\r\ncontent-length: 0\r\nconnection: close\r\n\r\n",null,"status 429",null]
+["call","500","HTTP/1.1 500 Oops\r\ncontent-length: 34\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":0.4}}}",null,"status 500",null]
+["call","noul 0.9","HTTP/1.1 200 OK\r\ncontent-length: 34\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":0.9}}}",0.9,"",null]
+["call","noul 0","HTTP/1.1 200 OK\r\ncontent-length: 32\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":0}}}",0,"",null]
+["call","noul 1","HTTP/1.1 200 OK\r\ncontent-length: 32\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":1}}}",1,"",null]
+["call","noul 1.0000001","HTTP/1.1 200 OK\r\ncontent-length: 40\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":1.0000001}}}",null,"",null]
+["call","noul -0.1","HTTP/1.1 200 OK\r\ncontent-length: 35\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":-0.1}}}",null,"",null]
+["call","noul 7","HTTP/1.1 200 OK\r\ncontent-length: 32\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":7}}}",null,"",null]
+["call","noul \"0.5\"","HTTP/1.1 200 OK\r\ncontent-length: 36\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":\"0.5\"}}}",null,"",null]
+["call","noul null","HTTP/1.1 200 OK\r\ncontent-length: 35\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":null}}}",null,"",null]
+["call","noul true","HTTP/1.1 200 OK\r\ncontent-length: 35\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":true}}}",null,"",null]
+["call","noul 1e-3","HTTP/1.1 200 OK\r\ncontent-length: 35\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":1e-3}}}",0.001,"",null]
+["call","noul [0.5]","HTTP/1.1 200 OK\r\ncontent-length: 36\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":{\"noul\":[0.5]}}}",null,"",null]
+["call","null","HTTP/1.1 200 OK\r\ncontent-length: 4\r\nconnection: close\r\n\r\nnull",null,"error",null]
+["call","string","HTTP/1.1 200 OK\r\ncontent-length: 3\r\nconnection: close\r\n\r\n\"x\"",null,"",null]
+["call","number","HTTP/1.1 200 OK\r\ncontent-length: 1\r\nconnection: close\r\n\r\n7",null,"",null]
+["call","list","HTTP/1.1 200 OK\r\ncontent-length: 2\r\nconnection: close\r\n\r\n[]",null,"",null]
+["call","answers null","HTTP/1.1 200 OK\r\ncontent-length: 16\r\nconnection: close\r\n\r\n{\"answers\":null}",null,"",null]
+["call","offer text","HTTP/1.1 200 OK\r\ncontent-length: 25\r\nconnection: close\r\n\r\n{\"answers\":{\"offer\":\"x\"}}",null,"",null]
+["call","answers list","HTTP/1.1 200 OK\r\ncontent-length: 24\r\nconnection: close\r\n\r\n{\"answers\":[{\"noul\":1}]}",null,"",null]
+["call","not json","HTTP/1.1 200 OK\r\ncontent-length: 6\r\nconnection: close\r\n\r\n<html>",null,"error",null]
+["call","empty","HTTP/1.1 200 OK\r\ncontent-length: 0\r\nconnection: close\r\n\r\n",null,"error",null]
+["call","302 no address","HTTP/1.1 302 Found\r\ncontent-length: 0\r\nconnection: close\r\n\r\n",null,"error",null]
+["call","hang up","",null,"error",null]
+["call","silent","WAIT",null,"timeout",null]
+["call","half","HTTP/1.1 200 OK\r\ncontent-length: 40\r\n\r\n{\"answers\"WAIT",null,"timeout",null]
+["call","cut","HTTP/1.1 200 OK\r\ncontent-length: 40\r\n\r\n{\"answers\"",null,"error",null]
+["text","Teacher needed 18:00-19:30, 450.000 VND/hour, D7. Zalo 0901 234 567, hr@school.edu.vn https://fb.com/x www.school.vn","Teacher needed ##:##-##:##, ###.### VND/hour, D#. Zalo #### ### ###, [link] [link] [link]"]
+["text","Ph.D. teacher","Ph.D. teacher"]
+["text","e.g. this","e.g. this"]
+["text","8.30am class","#.##am class"]
+["text","Q.Tân Bình","[link] Bình"]
+["text","Node.js","[link]"]
+["text","",""]
+["text"," ",""]
+["text","a.b","a.b"]
+["text","a.bc","[link]"]
+["text","_.bc","_.bc"]
+["text","-.bc","[link]"]
+["text","..bc","..bc"]
+["text","a..bc","a..bc"]
+["text","x://","[link]"]
+["text","LH.0901 234 567","LH.#### ### ###"]
+["text","090–123–4567","###–###–####"]
+["text"," 😀é½一４ ​VND/hourjaneđQ.٣:-​","😀é½一# ​VND/hourjaneđQ.#:-​"]
+["text","-😀:Ệ@½a é://","[link] [link]"]
+["text","½½vn","½½vn"]
+["text","²😀://","[link]"]
+["text","😀-_","😀-_"]
+["text"," /0901½://[link].","[link]"]
+["text","vn٣VND/hour.:[link]一一\nQ.a\na","vn#VND/hour.:[link]一一 Q.a a"]
+["text","-́ -","-́ -"]
+["text","đcom@Ệ","[link]"]
+["text","VND/hour﻿\n_","VND/hour _"]
+["text","-Ⅷ ́","-Ⅷ ́"]
+["text","[link]a 😀","[link]a 😀"]
+["text","éjane","éjane"]
+["text","½_450.000½","½_###.###½"]
+["text",":-Q.8.30am://.","[link]"]
+["text","VND/hour/½éỆ:.","VND/hour/½éỆ:."]
+["text","Q.đVND/hour","[link]"]
+["text","-́Q.","-́Q."]
+["text","09010901","########"]
+["text","đ\n","đ"]
+["text","[link]vn​  \n0901-://½.","[link]vn​ [link]"]
+["text"," ٣vn​._½"," #vn​._½"]
+["text",".﻿﻿[link]Ệa４\n​đ一٣8.30am½VND/houré²://一vn@",". [link]Ệa# [link]"]
+["text","://.:@-Q.Ệ.450.000[link][link]４450.000/","[link]"]
+["text","Ⅷ.","Ⅷ."]
+["text"," @","[link]"]
+["text","0901😀@","[link]"]
+["text",".é😀Q.²450.000́VND/hour450.000@[link]acom٣@jane: com٣@","[link] [link]"]
+["text","²://é﻿8.30amỆ\n450.000_Q.﻿8.30am[link]com ⅧVND/hour:.４8.30am٣","[link] #.##amỆ ###.###_Q. #.##am[link]com ⅧVND/hour:.##.##am#"]
+["text"," 450.000 ","###.###"]
+["text","² 8.30am","² #.##am"]
+["text","://_٣_½½ /_一","[link] /_一"]
+["text","é²﻿VND/hourỆ450.000²² đVND/houré:-@Ⅷ","é² VND/hourỆ###.###²² [link]"]
+["text","vna４²com @Q.½","vna#²com [link]"]
+["text","́😀a","́😀a"]
+["text","8.30am😀8.30am","#.##am😀#.##am"]
+["text","đ٣一一","đ#一一"]
+["text","aéỆ٣VND/hour:\n@é²450.0000901 ","aéỆ#VND/hour: [link]"]
+["text","\né ","é"]
+["text","½😀://﻿jane４","[link] jane#"]
+["text","đ​đ²_​é﻿-://@com٣٣Q./-","đ​đ²_​é [link]"]
+["text","450.000٣@ 8.30am","[link] #.##am"]
+["text","com٣vnⅧ://½Ệ-a đvné٣","[link] đvné#"]
+["text","éá_450.000.jane.. ://é́com.́ jane","[link] [link] jane"]
+["text","４","#"]
+["text","½:com_450.000a²\n-@_４","½:com_###.###a² [link]"]
+["text",".４ a450.000一vn²½/.４Ⅷ٣",".# a###.###一vn²½/.#Ⅷ#"]
+["text","đ450.000com.Q.Q.é  Ệ@²_8.30am.٣đVND/hour_²com://jane","đ###.###com.Q.Q.é [link]"]
+["text","éⅧ évn@8.30amđ½Ⅷ\njane450.000","éⅧ [link] jane###.###"]
+["text","450.000com Q.½éjane0901４.450.000一0901-́﻿.[link]².:﻿٣","###.###com Q.½éjane#####.###.###一####-́ .[link]².: #"]
+["text","://:_/8.30am😀/vn:​½aé 8.30am一@janeé","[link] [link]"]
+["text","[link]４a²[link] \n😀450.000","[link]#a²[link] 😀###.###"]
+["text","½一a.ỆVND/hour:đ/450.000jane４comcom@ jane 一².́😀://４vnđ@","[link] jane [link]"]
+["text","..ⅧVND/hourVND/hour-½@ [link][link]","[link] [link][link]"]
+["text","٣jane","#jane"]
+["text","一٣8.30am/😀４٣450.000́.٣_ ​ 一com- ://jane_0901 ","一##.##am/😀#####.###́.#_ ​ 一com- [link]"]
+["text","://@_com","[link]"]
+["text","﻿VND/hour 0901_Ệ½đ😀٣\n\n²0901aⅧ²janeQ._一​VND/hour½４Ệ ","VND/hour ####_Ệ½đ😀# ²####aⅧ²janeQ._一​VND/hour½#Ệ"]
+["text",".😀0901vn@ @","[link] [link]"]
+["text",".́vn0901comVND/hour8.30am-_a450.000٣Ệ:-://0901vn [link]- ٣² ٣a😀́ ","[link] [link]- #² #a😀́"]
+["text","[link]VND/hour[link]","[link]VND/hour[link]"]
+["text","é½.com-// \njaneQ.﻿@8.30amđ ４a@ :đ.Ệ ","[link] janeQ. [link] [link] :đ.Ệ"]
+["text","[link].﻿\ń​Ệ/😀² [link]٣Q.-VND/hour0901½...½²[link]aỆ\n ⅧQ.","[link]. ́​Ệ/😀² [link]#Q.-VND/hour####½...½²[link]aỆ ⅧQ."]
+["text","[link]½0901 ٣Ⅷ́://://​-Ệ ﻿đ","[link]½#### [link] đ"]
+["text"," \n@8.30amỆa0901\n[link]VND/hourⅧ́-","[link] [link]VND/hourⅧ́-"]
+["text","_\n ４đ٣aVND/hour\n Q.://_:// jane [link]","_ #đ#aVND/hour [link] jane [link]"]
+["text","Q.jane😀½:///đ😀ajanea[link]jane Ⅷ450.0008.30amé@jane","[link] [link]"]
+["text",":.😀[link] [link]﻿/ :_..Q.٣://😀 ",":.😀[link] [link] / [link]"]
+["text","/đđ450.000 ​ Q.́/²４.-﻿é½.\n:// ://-450.000²","/đđ###.### ​ Q.́/²#.- é½. [link] [link]"]
+["text","Q.[link].:﻿comvn​://_́://janea đ://.﻿一😀\n²́@VND/hourđ́","Q.[link].: [link] [link] 一😀 [link]"]
+["text","\n450.000Ⅷ@VND/hour-:///​😀​é-a﻿:đ450.000٣vn.-½[link]com ","[link] :đ###.####vn.-½[link]com"]
+["text","Ⅷ﻿½Q.@8.30am​ 一一  Q..​４://éVND/houré ﻿0901\n jane​8.30amVND/hour","Ⅷ [link] 一一 [link] #### jane​#.##amVND/hour"]
+["text","²://@-½ [link][link]éjane一@VND/hour @0901.8.30am.-","[link] [link] [link]"]
+["text","Q.́_@﻿450.000- Ⅷ0901://","[link] ###.###- [link]"]
+["text",": comⅧ.\n٣.﻿@ ://@４",": comⅧ. #. [link] [link]"]
+["text","[link]½com﻿-²@-","[link]½com [link]"]
+["text","²VND/houré\n一é[link]0901[link]\n٣٣://://[link]²/0901́","²VND/houré 一é[link]####[link] [link]"]
+["text"," ٣½😀[link]//Q. comjaneđ [link]450.000.😀_́Ệ[link].-","#½😀[link]//Q. comjaneđ [link]###.###.😀_́Ệ[link].-"]
+["text","一²[link] ½@Q.٣://٣vn 0901[link]²４","一²[link] [link] ####[link]²#"]
+["text","Ệ½://Q.vn8.30am_ ４ é４[link] ://","[link] # é#[link] [link]"]
+["text",": 8.30am janeđ٣﻿/đ- Q.đ/://[link]_² ://8.30amⅧQ._",": #.##am janeđ# /đ- [link] [link]"]
+["text","Q.jane 0901://://","[link] [link]"]
+["text","a一 😀@450.000vnVND/hour. 0901@½_٣0901450.000\n@đé","a一 [link] [link] [link]"]
+["text","_ ²:// ://450.000janeỆ\n ٣\n_://8.30amⅧỆ ​٣  ½0901://:","_ [link] [link] # [link] ​# [link]"]
+["text","Q.٣é450.0008.30amVND/hour[link]jane@﻿[link]́４٣ [link]","[link] [link]́## [link]"]
+["text","́[link]Q.: ½@​8.30am8.30amVND/hourađ﻿​@﻿đjanejane450.000  ://8.30am½﻿","́[link]Q.: [link] [link] đjanejane###.### [link]"]
+["text","½一½8.30am²[link]Ệ[link]đ[link]:[link]","½一½#.##am²[link]Ệ[link]đ[link]:[link]"]
+["text","​jane-VND/hour@. đ-﻿_://  comVND/hour://450.000.﻿٣:VND/hour@","[link] đ- [link] [link] [link]"]
+["text","４٣́ ​٣- comjane://[link]\n0901²４[link].​vn://  a.vn\nvn²","##́ ​#- [link] [link] [link] vn²"]
+["text","[link]vń @VND/hour .😀@com://a😀 Ⅷéđ-½٣​Ệé ﻿﻿Ệ","[link]vń [link] [link] Ⅷéđ-½#​Ệé Ệ"]
+["text","-  ４４Q.đ@_VND/hour/½½Q.\n½.²janeVND/hour一@Q.Q. [link]","- [link] [link] [link]"]
+["text"," ４_.@​.Ệé0901://Ệ ½450.000_ [link]@Ⅷ  ́[link]́😀  @","[link] ½###.###_ [link] ́[link]́😀 [link]"]
+["text"," 一@450.000Q. -٣﻿²@½٣@\n450.000/450.000://Q. :ⅧVND/hour","[link] -# [link] [link] :ⅧVND/hour"]
+["text"," é 一@ [link]- coma-Ệ:.Q.٣_8.30am٣\ń ́ ​.@Q.0901","é [link] [link]- coma-Ệ:.Q.#_#.##am# ́ ́ [link]"]
+["text",".com\n://４٣² 一_://VND/hour.４vn﻿@-_​jane😀́0901:đ0901²",".com [link] [link] [link]"]
+["text",".́@😀:com.[link]Q.😀😀\n一a[link]://​450.000﻿@ 450.000Ⅷ😀/😀４0901² ","[link] [link] [link] ###.###Ⅷ😀/😀#####²"]
+["text","😀́\nⅧ[link]一 ://janeVND/hour² 一²450.000://_٣","😀́ Ⅷ[link]一 [link] [link]"]
+["text","://-﻿ vn :[link][link]-comQ.","[link] vn :[link][link]-comQ."]
+["text","com8.30am一com@４  Q.0901\n09018.30amQ.:Ⅷ[link] [link]. .@450.000janea","[link] Q.#### #####.##amQ.:Ⅷ[link] [link]. [link]"]
+["text","@ @  ﻿一_ .一-½一đ ​ỆỆ-٣VND/houravn@://_VND/hour","[link] [link] 一_ .一-½一đ [link]"]
+["text",".jane450.000ajane@450.000://_com_VND/hourđ  ²com \nⅧđcom.VND/hourcom [link]","[link] ²com [link] [link]"]
+["text","½٣ é. ½VND/hourⅧ.[link]́ ٣ ½.comcom² @½Ệ0901😀","½# é. ½VND/hourⅧ.[link]́ # [link] [link]"]
+["text","janeé@ éjane://_a  vn²:// Ệ.Q.comvn","[link] [link] [link] [link]"]
+["text","​﻿ jane\n450.0008.30am.a://450.000janejane﻿jane__://jane\ncom.vn 450.000janeđ[link]一²","​ jane [link] [link] [link] ###.###janeđ[link]一²"]
+["text","@ đ@😀- Q. Ⅷcom４٣://Q._ _@４Ⅷ","[link] [link] Q. [link] [link]"]
+["text"," .[link]Ⅷ½.﻿.09010901٣:vna４４４://一 😀４½comaỆ​://Ⅷ",".[link]Ⅷ½. [link] [link]"]
+["text","jane一com@écom450.000Q.一²@ [link]://.Ệ​٣ @\n đ @jane½","[link] [link] [link] đ [link]"]
+["text","://VND/hourvn²​ ٣é一:// [link]_[link].đvn​","[link] [link] [link]_[link].đvn​"]
+["text","\nỆ²/a@-. ٣Ệ [link].0901\n²://[link]ⅧⅧ一VND/hour ://é½４","[link] #Ệ [link].#### [link] [link]"]
+["text"," [link]﻿.\nⅧ@Ệ@ⅧỆ４ ://:\n đ ://:½@com","[link] . [link] [link] đ [link]"]
+["text","8.30am@½\nđa½@://VND/hour​ com [link]́ -一 0901﻿\n :-[link]","[link] [link] com [link]́ -一 #### :-[link]"]
+["text","[link]- 0901://²﻿:coḿ8.30amⅧⅧQ.:///jane４ vnỆⅧ½﻿a[link]４","[link]- [link] [link] vnỆⅧ½ a[link]#"]
+["text","0901://٣ ½Q.vn一-一Ệ:\n@²://Ⅷ. [link]vn","[link] [link] [link] [link]vn"]
+["text","́:é一Ⅷcomvn一vn[link]é[link]Ệcom/:½[link]Ệ\n://４٣8.30am_\n_ ","́:é一Ⅷcomvn一vn[link]é[link]Ệcom/:½[link]Ệ [link] _"]
+["text"," aa/\n[link]  ４450.000Ⅷ. :// ½４0901450.000.://0901com﻿[link]٣đ","aa/ [link] ####.###Ⅷ. [link] [link] [link]#đ"]
+["text","@Ⅷ.  ²@jane -Ⅷ٣8.30amécom٣[link].[link]450.000½é.４","[link] [link] -Ⅷ##.##amécom#[link].[link]###.###½é.#"]
+["text","[link]Ⅷ[link] /450.000﻿٣-\n[link][link]450.000-:8.30am[link].​/４٣","[link]Ⅷ[link] /###.### #- [link][link]###.###-:#.##am[link].​/##"]
+["text","@Ệ² đjanevn​vn@ ²vn一ⅧQ.đ://﻿[link][link] Q.Ⅷ8.30am0901Q.-","[link] [link] [link] [link][link] Q.Ⅷ#.##am####Q.-"]
+["text","vn ://﻿一:// -.[link]450.000_\nỆ٣@@đ..:VND/hour ²４[link]0901-8.30am","vn [link] [link] -.[link]###.###_ [link] ²#[link]####-#.##am"]
+["text","VND/hour[link]đvn é:[link]_[link]/²450.000 ​janeQ._ [link]\n_½đ﻿½Ⅷ://://٣","VND/hour[link]đvn é:[link]_[link]/²###.### ​janeQ._ [link] _½đ [link]"]
+["text","://VND/houracom ½@一Q.﻿a0901://\njane٣_Q._/450.000450.000Ⅷ://0901","[link] [link] [link] [link]"]
+["text","a٣.jane４一﻿一.４:đ４-[link]com [link]vn8.30am[link]é\n://² ","[link] 一.#:đ#-[link]com [link]vn#.##am[link]é [link]"]
+["text","Ⅷ½đ½0901.vn\nỆ[link][link]com\n a/ỆVND/hour450.000đ://ỆⅧ Q..@","[link] Ệ[link][link]com [link] [link]"]
+["text","²²﻿[link]٣[link]​://0901 \n:​@janeỆ́\n450.000:// 8.30am.VND/hour４é","²² [link] [link] [link] [link]"]
+["text",".đé.@/﻿[link]:jane jane[link]Ệ/450.000éjanevn​[link]450.0000901","[link] [link]:jane jane[link]Ệ/###.###éjanevn​[link]###.#######"]
+["text","đ́-:[link]\n[link]đcom[link]\nⅧ\nVND/hour😀/[link]","đ́-:[link] [link]đcom[link] Ⅷ VND/hour😀/[link]"]
+["text","@﻿﻿  VND/hour[link]﻿-/@\n[link]jane:😀[link]²vn/​４vnQ.","[link] VND/hour[link] [link] [link]jane:😀[link]²vn/​#vnQ."]
+["text","[link]Ệ一/.²  /@[link]đ４- [link]́[link]\nđ/[link]:﻿com-[link]com-","[link]Ệ一/.² [link] [link]́[link] đ/[link]: com-[link]com-"]
+["text","４..４@﻿-/½[link].[link]﻿VND/hour[link]😀\nđ[link]450.000đQ..://","[link] -/½[link].[link] VND/hour[link]😀 [link]"]
+["text","đ://-一４\n½@\n²vnjane-Ⅷ[link]- @😀đ﻿vnQ.com0901","[link] [link] ²vnjane-Ⅷ[link]- [link] [link]"]
+["text","8.30am8.30am450.000[link]vnⅧ:[link]đ. [link]Ⅷ0901450.0008.30am﻿ééỆ[link]\n://","#.##am#.##am###.###[link]vnⅧ:[link]đ. [link]Ⅷ#######.####.##am ééỆ[link] [link]"]
+["text",":// @ ﻿\n😀[link]４[link]-/[link]﻿./jane đjaneVND/hour","[link] [link] 😀[link]#[link]-/[link] ./jane đjaneVND/hour"]
+["text","_\n..éVND/hour一Q.@​","_ [link]"]
+["text","/-é","/-é"]
+["text","４0901́Ệa½@٣Ệ٣一 ỆVND/hour½ ","[link] ỆVND/hour½"]
+["text","Ⅷ😀8.30am一VND/hour@VND/hour ́ \n½ /Ệcom","[link] ́ ½ /Ệcom"]
+["text","_ \na","_ a"]
+["text","﻿đa","đa"]
+["text"," ",""]
+["text","VND/hourVND/hour","VND/hourVND/hour"]
+["text","vnQ.é４ ","vnQ.é#"]
+["text","\n ４一@４😀a\nvn[link]４jané/😀٣ ４","[link] vn[link]#jané/😀# #"]
+["text","://[link]٣Ệ[link].²janeQ..[link]://janejaneđ- com﻿\n_\njane","[link] com _ jane"]
+["text","é \n://","é [link]"]
+["text","٣-","#-"]
+["text",".é",".é"]
+["text","Ệjane","Ệjane"]
+["text","://一@一Ệ​一a４aQ.-@ỆVND/hour​_ⅧQ.vn一-.0901jane²jane😀","[link]"]
+["text","a\n","a"]
+["text","😀.","😀."]
+["text","com","com"]
+["text","com​","com​"]
+["text","Q.8.30amcom/","Q.#.##amcom/"]
+["text",".[link]﻿://²8.30am/0901一8.30am.VND/hour",".[link] [link]"]
+["text","Ⅷ﻿Ệ一\n. -😀 . 8.30am٣﻿  VND/hour@​450.000 Ệ8.30amđ","Ⅷ Ệ一 . -😀 . #.##am# [link] Ệ#.##amđ"]
+["text","½","½"]
+["text","Q.４á４ 😀﻿","Q.#á# 😀 "]
+["text","/​_@４_://\n \n450.000","[link] ###.###"]
+["text","½://​VND/hour","[link]"]
+["text","0901😀com","####😀com"]
+["text","VND/hour４Ệ","VND/hour#Ệ"]
+["text","đ😀.8.30am½đ一a\n４[link]/","đ😀.#.##am½đ一a #[link]/"]
+["text","½[link]VND/hour450.000.vn.","[link]"]
+["text","é Q.Q.. ４４é.jane@0901-\n450.000com² ​Ệ","é Q.Q.. [link] ###.###com² ​Ệ"]
+["text","@²/@Ệ[link]jane@450.000Ⅷ[link]²:﻿² -﻿٣é﻿½٣ /","[link] ² - #é ½# /"]
+["text","﻿一٣²-:","一#²-:"]
+["text","://_-","[link]"]
+["text","﻿8.30am½0901é[link]Ệ_:","#.##am½####é[link]Ệ_:"]
+["text","com0901\njane0901VND/hour 450.0008.30am.://://coma一４@\n² _","com#### jane####VND/hour [link] ² _"]
+["text","vn- đjane://0901Ⅷ½đ\n. ́@́².","vn- [link] . [link]"]
+["text","Q.đ一ⅧỆ_@Q.janeVND/hour","[link]"]
+["text","0901½[link]vn²​","####½[link]vn²​"]
+["text","8.30am","#.##am"]
+["text",".é:jane-́ Ⅷa vncom-Q.com",".é:jane-́ Ⅷa [link]"]
+["text","janevn   :VND/hourđⅧé@é","janevn [link]"]
+["text","٣ⅧⅧ_ ́Ệ[link]²一😀","#ⅧⅧ_ ́Ệ[link]²一😀"]
+["text","\n\n0901:avn:// _vn²@ⅧcoḿVND/hour.\n","[link] [link]"]
+["text"," ４","#"]
+["text","-½😀450.000﻿ :[link]Ệ½450.000一Ⅷđ_janecomQ.VND/hour8.30am一_.́Ⅷđ","-½😀###.### [link]"]
+["text","VND/hour450.000- 0901đ一😀8.30am@٣½[link]²½@٣vn. ..VND/hourỆ一é²://._","VND/hour###.###- [link] [link]"]
+["text","comQ.vn-- :8.30am²_0901@://","[link] [link]"]
+["text",". \n0901",". ####"]
+["text","﻿​٣́0901 一VND/hour450.000.","​#́#### 一VND/hour###.###."]
+["text","VND/hour٣VND/hourỆ一 Ⅷ ","VND/hour#VND/hourỆ一 Ⅷ"]
+["text","450.000[link]0901 ","###.###[link]####"]
+["text"," 一[link] ́@","一[link] [link]"]
+["text","\n\n٣Q.Q.一a. 一[link]４","[link] 一[link]#"]
+["text","VND/hourcoméỆéVND/hour8.30amⅧ²́8.30am_0901VND/hourQ.0901:0901@@/\n8.30am8.30am@8.30am","[link] [link]"]
+["text","́com://450.000/́٣Ⅷ://٣jane.Ⅷ\nVND/hourcomá[link]jane 450.000","[link] VND/hourcomá[link]jane ###.###"]
+["text","́á½́Ệ ́:﻿Q.😀:_Q.450.0000901[link].","́á½́Ệ ́: Q.😀:_Q.###.#######[link]."]
+["text","đđ一[link]. @😀 .​ ","đđ一[link]. [link] .​"]
+["text",":😀 @0901 ½8.30am_² ://",":😀 [link] ½#.##am_² [link]"]
+["text","0901ađ４/450.000 com\n 8.30am@-é Q.²[link]é","####ađ#/###.### com [link] Q.²[link]é"]
+["text",".com://.Ệ8.30am﻿0901é一VND/hour½😀jane. 一[link]0901/vn/","[link] ####é一VND/hour½😀jane. 一[link]####/vn/"]
+["text","đQ.aⅧ½450.000://４[link]一_đ[link] ４VND/hourVND/hour[link]﻿a ","[link] #VND/hourVND/hour[link] a"]
+["text"," @ jane_[link]  -@đQ.́a\n-đé́.-450.000Ệjanea","[link] jane_[link] [link] -đé́.-###.###Ệjanea"]
+["text",".́com0901_/://vnVND/hour é\n​đ0901Q.a\nQ..[link]Q.Ệ","[link] é ​đ####Q.a Q..[link]Q.Ệ"]
+["text","[link]²@一😀Q.VND/hour-VND/hour４:.VND/hour４.́.450.000 com\nvn8.30am[link]0901","[link] com vn#.##am[link]####"]
+["text","Q.://8.30am _vn:://４a8.30am½½½Ệ²/é Ⅷ_​janea","[link] [link] Ⅷ_​janea"]
+["text","jane comQ..com_ ​a/ jane²ỆVND/hour[link]450.000://Q.450.000a Ⅷ٣://Ệ","jane comQ..com_ ​a/ [link] [link]"]
+["text","8.30amỆ一４٣/​://a ://450.000Q.½VND/hour0901[link]😀đ://́一 a đ.VND/hourQ.","[link] [link] a [link]"]
+["text"," đ.janeé_/8.30amcom.Q.½Ệ:_Ệ.://comcomvn[link]450.000@﻿٣:４com[link]","[link] #:#com[link]"]
+["text","４VND/hour４VND/hourcom://@﻿.VND/hour0901٣@0901a_é-","[link] [link]"]
+["text","a @½﻿- ://VND/hour[link] jane².Q. com²","a [link] - [link] jane².Q. com²"]
+["text","đđ_VND/hour a[link] ﻿com 😀@450.000://","đđ_VND/hour a[link] com [link]"]
+["text","/:janejane ​.- [link] \n½/://:½ .450.000@éⅧ².jane ","/:janejane ​.- [link] [link] [link]"]
+["text","8.30amVND/hour.jane٣-::Q.  ４jane[link]﻿[link]́😀://:Q.²Ⅷ\ń́","[link] #jane[link] [link] ́́"]
+["text","[link]/8.30amVND/hourvn[link]Q.0901  Ệ","[link]/#.##amVND/hourvn[link]Q.#### Ệ"]
+["text"," _:٣VND/hour﻿/﻿://0901４@½ a²://  8.30am @ .","_:#VND/hour / [link] [link] #.##am [link] ."]
+["text","a² ://́ .VND/hour @Q. ...@8.30am.450.000٣ éé","a² [link] .VND/hour [link] [link] éé"]
+["text","450.000com  ٣://٣ a450.0008.30am 450.000a 8.30amVND/hour/[link]vn [link]://😀[link]aVND/hour450.000","###.###com [link] a###.####.##am ###.###a #.##amVND/hour/[link]vn [link]"]
+["text","jane😀0901😀@VND/hour½..\n一comvnvn://\n.8.30am450.000://:[link]vn:​Q.:","[link] [link] [link]"]
+["text","://٣½​450.000vn450.000Ⅷ @\n٣vn[link]","[link] [link] #vn[link]"]
+["text","jane/.﻿ Ệvn://com²/\ń.aa٣@0901-﻿@","jane/. [link] [link] [link]"]
+["text","._450.000[link]é一[link]😀-8.30am４jane​一Ⅷ ４Ệ²́_/:.com​-[link]8.30am\n","._###.###[link]é一[link]😀-#.##am#jane​一Ⅷ #Ệ²́_/:.com​-[link]#.##am"]
+["text","​0901 jane[link] [link]一/VND/hour​é​٣-://đⅧvn450.000一VND/hour450.000_一- @.","​#### jane[link] [link] [link]"]
+["text","一comQ.Ⅷcom[link]VND/hour@.😀Q.đⅧ:// vnjane-/://  ²Ệ450.000[link][link]","[link] [link] ²Ệ###.###[link][link]"]
+["text","Ệ一://.​.Q.0901://[link]́_½\nQ.:vnQ.vn½ vnQ.vn8.30am","[link] [link] [link]"]
+["text","..vn. @janevn一0901Q.一:-４\nđ   comvn​://é @/ ","..vn. [link] đ [link] [link]"]
+["text","٣ Ⅷ.://VND/hourỆ0901acom\n://Ệ²[link]-\nVND/houré́@","# [link] [link] [link]"]
+["text","[link]一_Ệ😀[link]\n://​đ://Q.\nvn.","[link]一_Ệ😀[link] [link] vn."]
+["text","://.-​[link].\njanea_-com²450.000.0901a٣://﻿jane﻿://😀́:://:","[link] [link] jane [link]"]
+["text","VND/hour４.jane​8.30améⅧ²​😀﻿/. ://_😀́\néVND/hour[link]٣","[link] /. [link] éVND/hour[link]#"]
+["text","@.４́vn/[link] ４一://​@VND/hour:///﻿😀\n½com[link]﻿Q.:\n8.30am٣","[link] [link] 😀 ½com[link] Q.: #.##am#"]
+["text","Q.́[link]/vnjane:-﻿\nQ.\n//.Q.đvn\n​@[link]   8.30am://²-","Q.́[link]/vnjane:- Q. [link] [link] [link]"]
+["text"," ://@﻿450.000-Q.Ⅷ[link]é[link]-đ 450.000. ²://VND/hour😀.@0901Q./@@450.000","[link] ###.###-Q.Ⅷ[link]é[link]-đ ###.###. [link]"]
+["text","﻿[link]:-４٣Ⅷ́janeđ[link]450.000[link]","[link]:-##Ⅷ́janeđ[link]###.###[link]"]
+["text",":acom@VND/hour_​@ ́Ệ @\n٣́一..0901/://é:","[link] ́Ệ [link] [link]"]
+["text","[link].４Ⅷvn0901Ệ com٣½\nđ\n４Q.://janeVND/hourⅧvnⅧ﻿́[link]½đ:","[link].#Ⅷvn####Ệ com#½ đ [link] ́[link]½đ:"]
+["text","４é450.000é-😀8.30aḿ😀²đ４aa[link][link]Ⅷ @VND/hour﻿ ::@","#é###.###é-😀#.##aḿ😀²đ#aa[link][link]Ⅷ [link] [link]"]
+["text","450.000²Ệđ://\n[link] đ一com:VND/hour½vnVND/hour😀jane://.","[link] [link] [link]"]
+["text","_janeQ.½450.000[link]jane[link]﻿8.30am@:đ: _jane½²đcom://- _Ệ09018.30am﻿","_janeQ.½###.###[link]jane[link] [link] [link] _Ệ#####.##am"]
+["text","́comé[link]/  ́.😀Ⅷ[link]-jane-:​[link]a0901/一½ ́[link] ½-đ","́comé[link]/ ́.😀Ⅷ[link]-jane-:​[link]a####/一½ ́[link] ½-đ"]
+["text","@ đQ.Ệvn@​._janeQ.½đ /8.30am４-@","[link] [link] [link]"]
+["text","://éỆ Ệcom@ .٣Ệcom0901janecom😀[link]/４Ⅷ́² ://0901","[link] [link] .#Ệcom####janecom😀[link]/#Ⅷ́² [link]"]
+["text","ajane\na​​ @đ@﻿\n@ .://\nVND/hour ²４_.４​Q.://.½-","ajane a​​ [link] [link] [link] VND/hour [link]"]
+["text"," janeđQ.@😀đ﻿8.30am.jane :comcom VND/hour[link]đ[link]--é","[link] [link] :comcom VND/hour[link]đ[link]--é"]
+["text"," @é _comⅧ​Ệ[link]jane﻿²comđ@0901٣[link] a@﻿́ ４jane\n","[link] _comⅧ​Ệ[link]jane [link] [link] ́ #jane"]
+["text","Ệ_[link]²vna﻿é450.000@vń[link]Ệ .一 0901​450.000\ncom[link] :@﻿:","Ệ_[link]²vna [link] .一 ####​###.### com[link] [link] :"]
+["text",":// :@450.000-VND/hour_450.000450.000a.½\n[link][link]\n_/:́４_com٣﻿²﻿","[link] [link] [link][link] _/:́#_com# ²"]
+["text",":[link]Ệ@ @vn  ﻿đ đ://vná😀Ⅷ​Q.avn450.000 Ⅷ​.@","[link] [link] đ [link] [link]"]
+["text","com:@-一 ://\né://@.\nđjane². 😀[link]đ﻿","[link] [link] [link] đjane². 😀[link]đ"]
+["text","é ﻿VND/hour\n:jane[link]0901vn. [link]́\n:Q.VND/hour½ ½a٣:😀\n٣://450.000","é  VND/hour :jane[link]####vn. [link]́ [link] ½a#:😀 [link]"]
+["text","éé﻿[link]﻿½ com ://@jane Q.vn Ệ-://-́com8.30am½","éé [link] ½ com [link] [link] [link]"]
+["text","[link]0901a½Ⅷ ⅧⅧ٣[link]​/@²½vnỆỆ.-﻿450.000Q.[link][link]​a","[link]####a½Ⅷ [link] ###.###Q.[link][link]​a"]
+["text","8.30am ://Ⅷ﻿[link]Ⅷ.\nⅧỆ[link]½/４Ⅷ450.000Q.[link]一Ⅷ﻿一vn😀com​[link]́ ","#.##am [link] [link]Ⅷ. ⅧỆ[link]½/#Ⅷ###.###Q.[link]一Ⅷ 一vn😀com​[link]́"]
+["text","aQ.:[link]一/ ﻿vn ​😀一[link]aQ.Q. ://é\n一com@","aQ.:[link]一/ vn ​😀一[link]aQ.Q. [link] [link]"]
+["text","[link]ééⅧ[link]/janeỆ.0901 Q.@Ệ😀 一[link][link]Q.:jane/Ⅷ/_0901","[link]ééⅧ[link]/janeỆ.#### [link] 一[link][link]Q.:jane/Ⅷ/_####"]
+["text","[link]@jané４ ://😀450.000-8.30am ́４ⅧQ.a.VND/hour :://​450.000½:","[link] [link] [link] [link]"]
+["text","com/com😀/²[link]😀é:[link] 8.30am[link]﻿@\nvn一٣一４","com/com😀/²[link]😀é:[link] #.##am[link] [link] vn一#一#"]
+["text","_@vn😀 [link]一://﻿VND/hour[link]́ ://﻿VND/hourjane²","[link] [link] VND/hour[link]́ [link] VND/hourjane²"]
+["text","Ⅷ://vnéđ/:comVND/hourđ:// ﻿​ [link]VND/hourỆ[link]﻿://﻿:","[link] ​ [link]VND/hourỆ[link] [link] :"]
+["text","½VND/hour__đⅧ@​﻿","[link]"]
+["text","@évn[link]- \nađ:","[link] ađ:"]
+["text","😀-½","😀-½"]
+["text","一","一"]
+["text","½_é:","½_é:"]
+["text","-://","[link]"]
+["text","½﻿jane ","½ jane"]
+["text"," :",":"]
+["text","com. ","com."]
+["text","²8.30am_Q.://Ệ一́Ⅷ/vn[link]","[link]"]
+["text","Q.é8.30amđ0901","Q.é#.##amđ####"]
+["text","đ一Q.- ","đ一Q.-"]
+["text","8.30am-４đ0901😀 / Q.vn４/é٣://﻿ ﻿́\n４٣","#.##am-#đ####😀 / [link] ́ ##"]
+["text"," ",""]
+["text","09010901","########"]
+["text","Q.é.vn\n450.000́450.000VND/hourVND/hour😀Q.","Q.é.vn ###.###́###.###VND/hourVND/hour😀Q."]
+["text","đ٣janeỆ","đ#janeỆ"]
+["text","com\n @[link]一_４﻿.đ_","com [link] .đ_"]
+["text","😀 ́@ _½½0901.٣½:","😀 [link] _½½####.#½:"]
+["text","_","_"]
+["text","-Ệvné","-Ệvné"]
+["text","_-​.0901","_-​.####"]
+["text","vn0901450.000/://đcom[link]４com450.000jane﻿/jane.0901@","[link] [link]"]
+["text","Q.jane²﻿comvńcom","[link] comvńcom"]
+["text","://450.000a٣:٣_ ４ .́","[link] # .́"]
+["text","0901a٣Q.a４Ệ . ","####a#Q.a#Ệ ."]
+["text","４@\n​-.​​é/²8.30am é½8.30am","[link] ​-.​​é/²#.##am é½#.##am"]
+["text","com@​","[link]"]
+["text","😀","😀"]
+["text","450.000\n.://","###.### [link]"]
+["text","[link]","[link]"]
+["text","com","com"]
+["text","- VND/hour_0901 [link]́Ệ@.vn","- VND/hour_#### [link]"]
+["text","[link]́coma","[link]́coma"]
+["text","/Q.8.30amđ.﻿４VND/hour0901","/Q.#.##amđ. #VND/hour####"]
+["text","@.ỆỆ\n","[link]"]
+["text","½٣8.30am8.30amjaneđ[link]é😀/","½##.##am#.##amjaneđ[link]é😀/"]
+["text","４450.000a","####.###a"]
+["text","½vn.².Ⅷé[link]comđ一:janejaneVND/hour一-450.000@Ⅷ-","[link]"]
+["text","://​.VND/houŕđ一​8.30am٣ :﻿﻿﻿﻿😀é ​﻿vnⅧjane450.000-","[link] : 😀é ​ vnⅧjane###.###-"]
+["text","[link]450.000.Ệ-Ệ://com😀comⅧ..- :// Ệ450.000a._com😀４一Ⅷ-","[link] [link] Ệ###.###a._com😀#一Ⅷ-"]
+["text"," é一.:// ỆéVND/hour0901","[link] ỆéVND/hour####"]
+["text"," ​٣﻿","​#"]
+["text"," /​0901\n​","/​#### ​"]
+["text","__́aVND/hourⅧ ﻿²VND/hour450.000VND/hour","__́aVND/hourⅧ ²VND/hour###.###VND/hour"]
+["text","8.30am","#.##am"]
+["text","://a_VND/hour","[link]"]
+["text","com​😀½450.000 a@[link]Q.½jane ","com​😀½###.### [link]"]
+["text","/janeⅧ​ com://[link]_²Q./é一8.30am/\nVND/hour😀一VND/hour​½ /a[link]","/janeⅧ​ [link] VND/hour😀一VND/hour​½ /a[link]"]
+["text","janeỆ://đ -8.30am:://","[link] [link]"]
+["text"," _٣一jane0901://- 450.000@​jane://janeé"," [link] [link]"]
+["text"," 0901Q.[link]½[link]٣Ⅷ"," ####Q.[link]½[link]#Ⅷ"]
+["text","_一8.30am:_vn-é-: \n://٣½​½Q.8.30am一VND/hour²","_一#.##am:_vn-é-: [link]"]
+["text","0901½__Ệ  @:-vn0901/a[link].-./jane/ \n.0901@","####½__Ệ [link] [link]"]
+["text","﻿VND/hourQ. ４:..://\nⅧjaneⅧ8.30am\nỆ\nⅧ://8.30am﻿VND/hour","VND/hourQ. [link] ⅧjaneⅧ#.##am Ệ [link] VND/hour"]
+["text","@://﻿４½comỆVND/hour://éé一Ⅷ://.đⅧ​","[link] [link]"]
+["text","@４４é-[link]\n​://8.30amé/Ệ:450.000","[link] [link]"]
+["text","́-@² 😀. ://đ٣ ́²² _","[link] 😀. [link] ́²² _"]
+["text"," com​½Q.0901😀://.é٣ ４²​Q.","[link] #²​Q."]
+["text","jane[link] ://450.000[link]﻿450.000","jane[link] [link] ###.###"]
+["text"," [link] ½comⅧé0901́½\nđ.janeQ.://","[link] ½comⅧé####́½ [link]"]
+["text","VND/hour@ ４.﻿a​\n8.30amaVND/hour[link]/","[link] #. a​ #.##amaVND/hour[link]/"]
+["text"," 😀​:[link]8.30am一Q.́450.000Ⅷ😀a.😀 janeđa.đ://","😀​:[link]#.##am一Q.́###.###Ⅷ😀a.😀 [link]"]
+["text","8.30am://Ệ﻿jane４😀://​@Q.一４","[link] [link]"]
+["text","﻿@½.a\na Ⅷ://٣","[link] a [link]"]
+["text",":\n﻿://@comⅧ_VND/hour://٣0901/:a-://://Ⅷ[link]﻿com.a@450.000\n",": [link] [link]"]
+["text"," Ệ​-@ /đ450.000đ² Ệ:Ⅷ8.30amVND/hour0901:// ","[link] /đ###.###đ² [link]"]
+["text","Ⅷ﻿0901[link]﻿-.jane 8.30am ","Ⅷ ####[link] [link] #.##am"]
+["text","450.000:一8.30amjane-450.000://đ[link]0901Ệ/_́²8.30am_@４  com﻿jane :// @","[link] com jane [link] [link]"]
+["text","😀jane﻿Q. ​ 一​Q.一 @﻿/ @[link] ²Q.﻿@\n","😀jane Q. ​ 一​Q.一 [link] / [link] ²Q. [link]"]
+["text","8.30amỆ.://٣com. ://","[link] [link]"]
+["text"," éaé４\nVND/hour[link]:\n@ vnỆỆ_\nđ450.000一\n²8.30am​-","éaé# VND/hour[link]: [link] vnỆỆ_ đ###.###一 ²#.##am​-"]
+["text","[link]٣ é-[link]😀一09010901½","[link]# é-[link]😀一########½"]
+["text","４½đVND/hour\njane[link]450.000VND/hour​jane Q.-VND/hour:://:// ://450.000vnđ","#½đVND/hour jane[link]###.###VND/hour​jane [link] [link]"]
+["text"," @450.000-450.000 . 0901٣[link]jane²Ⅷđ​-[link] ٣","[link] . #####[link]jane²Ⅷđ​-[link] #"]
+["text","/½Ⅷ:// jane://  ​\ń\ncomđcom/​. :😀٣@8.30am😀Ⅷ","[link] [link] ​ ́ comđcom/​. [link]"]
+["text","​​Ⅷ0901:com [link]²450.000đ ://vn一/vn .½. @","​​Ⅷ####:com [link]²###.###đ [link] .½. [link]"]
+["text",":VND/hour://janeđjaneđ. [link]​_com vn٣::đ @janea４:﻿²","[link] [link]​_com vn#::đ [link] ²"]
+["text","² éé\n  😀.[link]½ .comjanecom8.30amvn://_. ","² éé 😀.[link]½ [link]"]
+["text","４\n一²8.30am://٣４VND/hourỆ﻿::// /​.４com/é[link]450.000vné","# [link] [link] /​.#com/é[link]###.###vné"]
+["text","²😀VND/hour:// 0901://-​://  _٣@vń.._é","[link] [link] [link]"]
+["text","４[link]  ²́ @ a​đ́450.000VND/hour: 😀éá://vn​a","#[link] ²́ [link] a​đ́###.###VND/hour: [link]"]
+["text","://com0901com450.000jane ４-450.000://Ⅷ​:ⅧⅧđđ/٣Ⅷ. _://\n","[link] [link] [link]"]
+["text","٣[link]\n[link]٣\n://:vn/²a﻿[link]Ⅷ","#[link] [link]# [link] [link]Ⅷ"]
+["text","://٣450.000 😀４４://é@ỆⅧ ４Q./vn.://đ","[link] [link] [link]"]
+["text","\n::Q. Q.VND/hour[link]://é:Ⅷ\n½😀/😀@﻿Ⅷ-éⅧQ.đ@Ⅷ","::Q. [link] [link] [link]"]
+["text","一..Q.Ⅷ8.30am\n450.000450.000.janeⅧ²\na-0901[link]_Q.450.000[link]com٣éđ","一..Q.Ⅷ#.##am [link] a-####[link]_Q.###.###[link]com#éđ"]
+["text","com450.000́:///﻿  [link][link]😀４: ","[link] [link][link]😀#:"]
+["text","Ⅷ450.000 đ½0901٣[link]​ com:// ²_½４é[link]","Ⅷ###.### đ½#####[link]​ [link] ²_½#é[link]"]
+["text","_:// [link][link]Ⅷ٣é_\n","[link] [link][link]Ⅷ#é_"]
+["text","@a. đ://09018.30amⅧ8.30am﻿-._/²://٣½","[link] [link] [link]"]
+["text","đ😀Ⅷ一_450.000 450.000VND/hour://٣8.30am@ é [link]😀@8.30am﻿450.000_a@","đ😀Ⅷ一_###.### [link] é [link] [link]"]
+["text","VND/hour@ ² VND/hourcomjane ²_VND/hourỆ [link]0901٣\n@a٣a﻿.jane450.000com-:","[link] ² VND/hourcomjane ²_VND/hourỆ [link]##### [link] .jane###.###com-:"]
+["text","đ:// [link]ⅧcomⅧ [link]﻿VND/hour​_﻿½_Q.://٣éa\n","[link] [link]ⅧcomⅧ [link] VND/hour​_ [link]"]
+["text","½/vn[link] @_VND/hour[link]a450.000jane ² ://450.000com½vnỆjane_²Q.\ń","½/vn[link] [link] ² [link] ́"]
+["text","﻿Ệ 0901@²​vn４﻿@đcom\n @a","Ệ [link] [link] [link]"]
+["text","acom_450.000́VND/hour-​²٣:// \n²8.30am-ỆéjaneQ.٣://\n:0901://vnQ.","[link] [link] [link]"]
+["text","450.000::​450.000\n450.000Ệ😀0901[link]﻿://½ Q.jane一.﻿Q.VND/hour４đ:","###.###::​###.### ###.###Ệ😀####[link] [link] [link] [link]"]
+["text","com😀. ://½đ\n-Q. é ́４-​://²\n[link]\n😀Ệ ","com😀. [link] -Q. é [link] [link] 😀Ệ "]
+["text","0901４janeQ.ⅧⅧ😀://😀://４  @\nvnỆ[link] đéỆ450.000@","[link] [link] vnỆ[link] [link]"]
+["text","450.000[link]٣́[link] ﻿8.30am450.000:_́.́.é 一-janeⅧ½[link][link]8.30amVND/hour²😀","###.###[link]#́[link] #.##am###.###:_́.́.é 一-janeⅧ½[link][link]#.##amVND/hour²😀"]
+["text","-٣0901.://\n[link].-Ệ½é²½é:éVND/houŕđ_[link] ٣[link]²::\n","[link] [link].-Ệ½é²½é:éVND/houŕđ_[link] #[link]²::"]
+["text","[link]\nvn４ ²VND/hour8.30am_vn@450.000Ệ﻿ VND/hour[link]@﻿ ́@8.30am","[link] vn# [link] [link] [link]"]
+["text","[link]\n_\nỆ://đ/VND/houré４ jane-VND/hour@ ﻿VND/hour @Q.Ⅷ","[link] _ [link] [link] VND/hour [link]"]
+["text","[link]Ệ8.30am é​́[link] .comjane[link]́﻿[link].450.000://://​ỆVND/hourQ. Ⅷ٣0901","[link]Ệ#.##am é​́[link] .comjane[link]́ [link] Ⅷ#####"]
+["text","一://ⅧVND/hour --[link]﻿đé[link][link]٣_.٣４½:/４","[link] --[link] đé[link][link]#_.##½:/#"]
+["text","[link]vncom[link].évnQ.Q.8.30amađ́đ[link]\n \n[link]janeⅧ.²","[link]vncom[link].évnQ.Q.#.##amađ́đ[link] [link]janeⅧ.²"]
+["text"," :[link]: Ⅷvnjane--² [link]﻿8.30am[link]½﻿.\n09018.30am://vn",":[link]: Ⅷvnjane--² [link] #.##am[link]½ . [link]"]
+["text","é​@ ﻿Ệ .́:://://\n[link]²đ﻿[link]@. ","[link] Ệ [link] [link]²đ [link]"]
+["text","VND/hour 450.000Q.[link]:一450.000[link]@²com://janeVND/hourđ_﻿ ://\nⅧ:// janejane8.30am@8.30am","VND/hour [link] [link] [link] [link]"]
+["text","a²0901 ﻿😀 8.30aḿé[link].😀[link]_٣Ệ一_[link]😀﻿jane://́@8.30am","a²#### 😀 #.##aḿé[link].😀[link]_#Ệ一_[link]😀 [link]"]
+["text"," 一.²0901450.000́::// .[link]jane450.000½/﻿一[link]8.30am8.30amQ.a﻿vn-/[link]VND/hour","[link] .[link]jane###.###½/ 一[link]#.##am#.##amQ.a vn-/[link]VND/hour"]
+["text","\n[link].́[link] -  ٣́0901́8.30amcomđjanevn0901://VND/hour一 VND/hour@","[link].́[link] - [link] [link]"]
+["text","đ@://:﻿ - -com½jane½://vn8.30am jane@\n😀́://đ","[link] - [link] [link] [link]"]
+["text"," VND/hour\n_","VND/hour _"]
+["text","Ⅷ½","Ⅷ½"]
+["text","Ệ_Ệ","Ệ_Ệ"]
+["text","½Ⅷ[link]/一½VND/hour-﻿đ²","½Ⅷ[link]/一½VND/hour- đ²"]
+["text",".a",".a"]
+["text","0901_ a.","####_ a."]
+["text","đ","đ"]
+["text","４😀一/jane- Ệ","#😀一/jane- Ệ"]
+["text","​a²Ệjane._́.0901-/​a _一8.30am_vn\n_́jane@[link]","​a²Ệjane._́.####-/​a _一#.##am_vn [link]"]
+["text","0901́://.²\nQ.一ⅧVND/hourjane8.30am","[link] Q.一ⅧVND/hourjane#.##am"]
+["text","́..đ.@jane _²Ệ.","[link] _²Ệ."]
+["text","-é0901- jane","-é####- jane"]
+["text"," _Q./[link]","_Q./[link]"]
+["text","a","a"]
+["text","²​450.000﻿́_ ﻿0901\njane😀","²​###.### ́_ #### jane😀"]
+["text","450.000@","[link]"]
+["text","😀４é","😀#é"]
+["text","½đ_450.000:// jane/Q.8.30am","[link] jane/Q.#.##am"]
+["text","_.﻿/́-jane","_. /́-jane"]
+["text","đ450.000đ://","[link]"]
+["text","﻿一","一"]
+["text","é-@Ệ́","[link]"]
+["text","½一","½一"]
+["text","٣½Ⅷ","#½Ⅷ"]
+["text","   :½​́​@​/​Ệ@½ :@jane​½VND/hour","[link] [link]"]
+["text"," \n8.30am[link]VND/hour ​４","#.##am[link]VND/hour ​#"]
+["text","com:jane😀.","com:jane😀."]
+["text","  jane😀","jane😀"]
+["text"," vn½","vn½"]
+["text","đ[link]٣ 8.30am​com４ vnỆ́﻿","đ[link]# #.##am​com# vnỆ́"]
+["text",".:/ Ệ一[link]/½/一@",".:/ [link]"]
+["text","﻿.:Q.0901.\n0901_﻿ ４@-́8.30am😀VND/hour.\n",".:Q.####. ####_ [link]"]
+["text","[link]8.30am_Ệ_@VND/hour４jane_jane:VND/hour","[link]"]
+["text","Ệ.Ệ٣４ 450.000[link]a Ⅷ450.000４","Ệ.Ệ## ###.###[link]a Ⅷ###.####"]
+["text","/\n４jane\n-😀²[link]450.0000901-đ-́４đ４VND/hour ://é😀﻿ⅧaỆvn","/ #jane -😀²[link]###.#######-đ-́#đ#VND/hour [link] ⅧaỆvn"]
+["text","[link]﻿0901.:Q.½Q.٣Ệjane-- Q.😀٣com.Ⅷ  ４a\n-Q.450.000 ​","[link] ####.:Q.½Q.#Ệjane-- Q.😀#com.Ⅷ #a -Q.###.### ​"]
+["text","٣:😀_450.000com:đQ.450.000.","#:😀_###.###com:đQ.###.###."]
+["text","Q.:comvnjane_٣a@́Ⅷ ","[link] "]
+["text","﻿vn/一é450.000 0901jane :４😀́","vn/一é###.### ####jane :#😀́"]
+["text","²½Ⅷđ​​VND/hour-://é/","[link]"]
+["text","8.30am²đ﻿Ⅷ vn.","#.##am²đ Ⅷ vn."]
+["text","a.com","[link]"]
+["text","VND/hour_vn[link]a","VND/hour_vn[link]a"]
+["text","４́_½ @  ́VND/hourjane²Q.é/４_/","#́_½ [link] ́VND/hourjane²Q.é/#_/"]
+["text","0901_Q.","####_Q."]
+["text","VND/hour0901一😀﻿_8.30am","VND/hour####一😀 _#.##am"]
+["text","４vn","#vn"]
+["text",":đ450.000Ⅷ​ @đ½４",":đ###.###Ⅷ​ [link]"]
+["text","²[link]đđ😀 -a_﻿٣a½😀8.30am½ __４ -².@","²[link]đđ😀 -a_ #a½😀#.##am½ __# [link]"]
+["text","[link]٣４.","[link]##."]
+["text","﻿Ệ://́４一a​. . a:.vn.8.30am[link]́://://","[link] . [link]"]
+["text","Q.@450.000﻿  [link].vnjane﻿Q.-","[link] [link].vnjane Q.-"]
+["text","Ệ//一://一 a8.30aḿ ","[link] a#.##aḿ"]
+["text","½.com Q.½²😀é@４","[link] [link]"]
+["text","².VND/hour@[link]jane ́vn/ 😀-  ½-４ỆQ.ỆQ.a\nđ４a😀.","[link] ́vn/ 😀- [link] đ#a😀."]
+["text","a 8.30am²é😀.​​.😀://́8.30am\n一½一﻿://","a [link] 一½一 [link]"]
+["text","vn[link].́a450.000[link]VND/hour😀.","vn[link].́a###.###[link]VND/hour😀."]
+["text"," @​éỆ½½/ .²đ-[link]","[link] .²đ-[link]"]
+["text"," @́ a[link]Ⅷ-","[link] a[link]Ⅷ-"]
+["text","[link]٣ ٣évn٣́Q.́jane٣vnQ..janejane_@﻿½","[link]# [link] ½"]
+["text","com-²Ệ​jane[link]\né_ Ệjaneé@ đỆⅧ_😀 ́😀","com-²Ệ​jane[link] é_ [link] đỆⅧ_😀 ́😀"]
+["text","8.30am8.30amⅧVND/hour[link]一 [link]","#.##am#.##amⅧVND/hour[link]一 [link]"]
+["text"," @vn.VND/hour﻿ⅧⅧ.janecom-[link]450.000 vn:comỆ.-٣","[link] [link] vn:comỆ.-#"]
+["text","\ncom.  ½VND/hour[link] 8.30am²com  \n٣́ ://﻿jane一/４Ệ8.30am","com. ½VND/hour[link] #.##am²com #́ [link] jane一/#Ệ#.##am"]
+["text","[link]́[link]_450.000.éa","[link]́[link]_###.###.éa"]
+["text","  ²_.@comvnỆ½.一/://\n@0901Ⅷ8.30am-ỆQ.vnⅧ_","[link] [link]"]
+["text","VND/hour😀com.VND/hourQ.﻿一Ệ://٣́","[link] [link]"]
+["text","４8.30am.8.30am ²Ệđ一VND/hour[link]com[link]com","##.##am.#.##am ²Ệđ一VND/hour[link]com[link]com"]
+["text","一一8.30am_́@一 ://://janejane @","[link] [link] [link]"]
+["text","/﻿[link]đ@jane\n😀[link]đVND/hour","/ [link] 😀[link]đVND/hour"]
+["text","_comⅧ jane:8.30am٣  ４://一.²́﻿8.30am- ４\n_://_vn","_comⅧ jane:#.##am# [link] #.##am- # [link]"]
+["text","Ệ@jane _一Ệ[link] é\n​﻿0901","[link] _一Ệ[link] é ​ ####"]
+["text","a😀-é@Q.0901٣Q.:﻿@0901 一..0901/://Ệ","[link] [link] [link]"]
+["text",":đ[link]４8.30amVND/hour[link]٣8.30amvn٣﻿Q.٣0901½VND/hour_[link]jane-﻿😀:a450.000",":đ[link]##.##amVND/hour[link]##.##amvn# Q.#####½VND/hour_[link]jane- 😀:a###.###"]
+["text","8.30am４٣450.000 ²@ @450.000VND/hour４ @","#.##am#####.### [link] [link] [link]"]
+["text"," VND/hour0901vn:// .janeéⅧ４½janea.@Q.Q.Q.","[link] [link]"]
+["text",":éđỆ[link]½8.30aḿ .ỆỆ..vnjane½:// @一8.30am:😀一²４com",":éđỆ[link]½#.##aḿ [link] [link]"]
+["text","://@ [link]com [link]VND/hour/Q.","[link] [link]com [link]VND/hour/Q."]
+["text","com450.000:://: é8.30amVND/hour://0901😀٣ \n４½://² 450.000٣8.30am","[link] [link] [link] ###.#####.##am"]
+["text","vn.@４janeVND/hour﻿ ²://é²一:\nQ.-é²450.0000901[link]é8.30am²đ","[link] [link] Q.-é²###.#######[link]é#.##am²đ"]
+["text",". é﻿Ệcom[link][link]\n@٣́-0901一一 8.30am /Ⅷ",". é Ệcom[link][link] [link] #.##am /Ⅷ"]
+["text","４é😀４½.vn​_½jane \n 😀450.000:// ://é[link]0901:đ٣\n½😀一","[link]  [link] [link] ½😀一"]
+["text"," Ⅷ﻿@@ ://. 😀Q.://0901","Ⅷ [link] [link] [link]"]
+["text","一://.://@﻿450.000Ệ[link].😀 VND/hour:://.😀","[link] ###.###Ệ[link].😀 [link]"]
+["text",".Ⅷjane½/janecom://-avn٣ Q.\n @²²VND/hour0901😀://́\n[link]４ ４","[link] Q. [link] [link]# #"]
+["text",":[link].４٣/​ jane.½Ệ一.[link]com.[link]đ½​٣đ::",":[link].##/​ jane.½Ệ一.[link]com.[link]đ½​#đ::"]
+["text","  /Q.@_﻿@@-0901_²450.000Ệ.09010901450.000com一٣đ ://","[link] [link] [link]"]
+["text",".́Ệ[link]éQ.đvn -VND/houŕ４﻿Ⅷ@４.Ⅷ:😀 \nVND/hour½ [link]４²","[link] -VND/houŕ# [link] VND/hour½ [link]#²"]
+["text","  a:​.vnQ.vn/​://²﻿[link]VND/hour\n/-½@﻿đ-ỆQ._😀","[link] [link]VND/hour [link] đ-ỆQ._😀"]
+["text",":٣½́8.30am[link]Ⅷ４ỆVND/hourvn​²Ⅷ[link]一vn４４-４²[link]-\n -",":#½́#.##am[link]Ⅷ#ỆVND/hourvn​²Ⅷ[link]一vn##-#²[link]- -"]
+["text","://- 450.000@一Q.[link]VND/hour Ⅷ.a²²​a😀４://","[link] [link] [link]"]
+["text","﻿４ VND/hour٣@́​４. Q.jane-一. VND/hour_Ⅷ.\névn/\n​\n[link]","# [link] [link] VND/hour_Ⅷ. évn/ ​ [link]"]
+["text","Ệ_​[link] ://. ٣Q.://一Ệ.Q.:vn@://Ⅷ٣/","Ệ_​[link] [link] [link]"]
+["text","²comVND/hour/a@﻿é::://:²..² :²@://","[link] [link] [link]"]
+["text","²Ⅷ://Ệ²²a½  :VND/hour: [link]​[link]﻿😀","[link] :VND/hour: [link]​[link] 😀"]
+["text","²vncom😀@vn﻿½_​½đcom٣é:[link][link] com[link]½٣﻿Q.éVND/hour","[link] ½_​½đcom#é:[link][link] com[link]½# Q.éVND/hour"]
+["text","a [link].Ệ😀﻿  .VND/hour[link] 450.000 [link]jane ́４²Q.avń½0901[link]́450.000","a [link].Ệ😀 .VND/hour[link] ###.### [link]jane [link]"]
+["text","Q.[link]vn. ́  ́đ\n﻿́.@４ _ ://😀8.30am","Q.[link]vn. ́ ́đ [link] _ [link]"]
+["text","ⅧỆ450.000/Ệ8.30am_[link][link]:com:²a一é[link][link]8.30am","ⅧỆ###.###/Ệ#.##am_[link][link]:com:²a一é[link][link]#.##am"]
+["text","/com一.[link]VND/hour[link]a .😀[link]²一đQ.​com一\n_://﻿","/com一.[link]VND/hour[link]a .😀[link]²一đQ.​com一 [link]"]
+["text","[link][link] janeđ450.000đ[link]/﻿. 😀[link]́Q./@٣😀","[link][link] janeđ###.###đ[link]/ . [link]"]
+["text"," Ệ@ ٣Ệđ@ ４đ.- 😀@́  vn²²://8.30am","[link] [link] #đ.- [link] [link]"]
+["text","\n.450.000[link]..[link]:450.000﻿​Ệ_😀vn 8.30am[link][link]vn8.30amVND/hourⅧ",".###.###[link]..[link]:###.### ​Ệ_😀vn #.##am[link][link]vn#.##amVND/hourⅧ"]
+["text","aVND/hour/VND/hour[link]٣﻿٣[link]8.30am[link]com​ com/..  ://😀[link] ","aVND/hour/VND/hour[link]# #[link]#.##am[link]com​ com/.. [link]"]
+["text","[link]٣ jane²@[link]４Ệ://﻿Q. ://😀.٣[link]:́:​ Ệ́://-","[link]# [link] Q. [link] [link]"]
+["text","://Ệ﻿đ \nđ ﻿.[link]vn😀a[link] ://vn Ⅷđđ","[link] đ đ .[link]vn😀a[link] [link] Ⅷđđ"]
+["text","/_aỆđ́Q.a@VND/hourjane\n.com-jane[link]Ⅷ:٣一 ́[link][link]½ .²","[link] .com-jane[link]Ⅷ:#一 ́[link][link]½ .²"]
+["text","​ ²@:一450.000. ﻿.comé@Q.[link]４ [link][link]","​ [link] [link] [link][link]"]
+["text","450.000_://́Q.8.30am​đ [link]一á​́٣VND/hour²-_@/@一450.000 [link]́[link]","[link] [link] [link]́[link]"]
+["text","://Q. ﻿́comỆ́com[link]com:Q.:/8.30am²://450.000Ệ﻿²:@² ://","[link] [link] [link] [link]"]
+["text","a﻿​_-com​[link].Q.́ 8.30am一Q.½a.vn٣  Q.vn com://","a ​_-com​[link].Q.́ [link]  [link] [link]"]
+["text","a_４vn[link]😀́ é½.﻿/[link]jane[link]  8.30am_://","a_#vn[link]😀́ é½. /[link]jane[link] [link]"]
+["text","_ⅧVND/hourQ.́450.000://8.30am: ½\n/  450.000[link]\n[link][link]́ jane._","[link] ½ / ###.###[link] [link][link]́ jane._"]

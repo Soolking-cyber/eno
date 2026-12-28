@@ -4,6 +4,8 @@
 use axum::body::Body;
 use axum::http::{HeaderValue, header};
 use axum::response::Response;
+use js_compat::{json, text};
+use std::borrow::Cow;
 use std::sync::LazyLock;
 
 pub const MARKDOWN_CONTENT_TYPE: &str = "text/markdown; charset=utf-8";
@@ -28,6 +30,40 @@ pub fn site_origin() -> &'static str {
         site_origin_from(app_url.as_deref(), Some("marketplace"))
     });
     &ORIGIN
+}
+
+/// `withFrontmatter`: title and summary taken from the document itself; without a first `# ` heading with words, the document.
+#[must_use]
+pub fn with_frontmatter<'a>(body: &'a str, canonical: &str) -> Cow<'a, str> {
+    let mut lines = body.split('\n');
+    let title = lines
+        .find_map(|line| line.strip_prefix("# "))
+        .map(text::trim)
+        .filter(|title| !title.is_empty());
+    let Some(title) = title else {
+        return Cow::Borrowed(body);
+    };
+    let summary: Vec<&str> = lines
+        .skip_while(|line| text::trim(line).is_empty())
+        .map_while(|line| line.strip_prefix('>'))
+        .map(text::trim)
+        .collect();
+    let description = summary
+        .join(" ")
+        .split(text::is_space)
+        .filter(|word| !word.is_empty())
+        .collect::<Vec<_>>()
+        .join(" ");
+    // A string cannot fail to serialise.
+    let quoted = |value: &str| json::stringify(value).unwrap_or_default();
+    let mut fields = format!("title: {}\n", quoted(title));
+    if !description.is_empty() {
+        fields.push_str(&format!("description: {}\n", quoted(&description)));
+    }
+    Cow::Owned(format!(
+        "---\n{fields}canonical: {}\n---\n\n{body}",
+        quoted(canonical)
+    ))
 }
 
 /// `markdownResponse`: 200 and never stored, because the same address also answers with the HTML page. No `x-robots-tag`.
@@ -57,6 +93,19 @@ mod tests {
 
     fn rows<'a>(all: &'a Value, name: &str) -> &'a [Value] {
         all[name].as_array().map(Vec::as_slice).unwrap_or_default()
+    }
+
+    #[test]
+    fn frontmatter_as_typescript() {
+        let all = expected();
+        let docs = rows(&all, "docs");
+        assert!(docs.len() > 400);
+        for row in docs {
+            let body = row[0].as_str().unwrap_or("missing");
+            let canonical = row[1].as_str().unwrap_or("missing");
+            let got = with_frontmatter(body, canonical);
+            assert_eq!(Some(&*got), row[2].as_str(), "{body:?}");
+        }
     }
 
     #[test]

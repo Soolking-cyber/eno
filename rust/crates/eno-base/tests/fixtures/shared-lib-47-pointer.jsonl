@@ -1,0 +1,381 @@
+[["review","cmabc123def456","[[reported review cmabc123def456]]"],["help-comment","cmabc123def456","[[reported help-comment cmabc123def456]]"],["help-post","cmabc123def456","[[reported help-post cmabc123def456]]"]]
+{"in":null,"id":false,"pointer":null,"strip":""}
+{"in":"","id":false,"pointer":null,"strip":""}
+{"in":" ","id":false,"pointer":null,"strip":" "}
+{"in":"[[","id":false,"pointer":null,"strip":"[["}
+{"in":"[[reported","id":false,"pointer":null,"strip":"[[reported"}
+{"in":"[[reported ]]","id":false,"pointer":null,"strip":"[[reported ]]"}
+{"in":"[[reported review]]","id":false,"pointer":null,"strip":"[[reported review]]"}
+{"in":"[[reported  review cmabc123def456]]","id":false,"pointer":null,"strip":"[[reported  review cmabc123def456]]"}
+{"in":"[[reported review  cmabc123def456]]","id":false,"pointer":null,"strip":"[[reported review  cmabc123def456]]"}
+{"in":"[[reported review cmabc123def456]","id":false,"pointer":null,"strip":"[[reported review cmabc123def456]"}
+{"in":"[[reported review cmabc123def456 ]]","id":false,"pointer":null,"strip":"[[reported review cmabc123def456 ]]"}
+{"in":"[reported review cmabc123def456]]","id":false,"pointer":null,"strip":"[reported review cmabc123def456]]"}
+{"in":"[[Reported review cmabc123def456]]","id":false,"pointer":null,"strip":"[[Reported review cmabc123def456]]"}
+{"in":"[[reported review cmabc123 ]]","id":false,"pointer":null,"strip":"[[reported review cmabc123 ]]"}
+{"in":"[[reported review cmabc123def456]][[reported review cmabc123def456]] x","id":false,"pointer":["review","cmabc123def456"],"strip":"[[reported review cmabc123def456]] x"}
+{"in":"cmabc123def456","id":true,"pointer":null,"strip":"cmabc123def456"}
+{"in":"abcdefg","id":false,"pointer":null,"strip":"abcdefg"}
+{"in":"abcdefgh","id":true,"pointer":null,"strip":"abcdefgh"}
+{"in":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","id":true,"pointer":null,"strip":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+{"in":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","id":false,"pointer":null,"strip":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+{"in":"has_underscore123","id":false,"pointer":null,"strip":"has_underscore123"}
+{"in":"UPPERCASE12345","id":false,"pointer":null,"strip":"UPPERCASE12345"}
+{"in":"cmabc123 ","id":false,"pointer":null,"strip":"cmabc123 "}
+{"in":"cmabc12é","id":false,"pointer":null,"strip":"cmabc12é"}
+{"in":"12345678","id":true,"pointer":null,"strip":"12345678"}
+{"in":"","id":false,"pointer":null,"strip":""}
+{"in":"cmabc%123","id":false,"pointer":null,"strip":"cmabc%123"}
+{"in":"cmabc123\n","id":false,"pointer":null,"strip":"cmabc123\n"}
+{"in":"cmabc123def456\n","id":false,"pointer":null,"strip":"cmabc123def456\n"}
+{"in":"abcdefg\n","id":false,"pointer":null,"strip":"abcdefg\n"}
+{"in":"abcdefgh\n","id":false,"pointer":null,"strip":"abcdefgh\n"}
+{"in":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n","id":false,"pointer":null,"strip":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"}
+{"in":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n","id":false,"pointer":null,"strip":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\n"}
+{"in":"has_underscore123\n","id":false,"pointer":null,"strip":"has_underscore123\n"}
+{"in":"UPPERCASE12345\n","id":false,"pointer":null,"strip":"UPPERCASE12345\n"}
+{"in":"cmabc123 \n","id":false,"pointer":null,"strip":"cmabc123 \n"}
+{"in":"cmabc12é\n","id":false,"pointer":null,"strip":"cmabc12é\n"}
+{"in":"12345678\n","id":false,"pointer":null,"strip":"12345678\n"}
+{"in":"\n","id":false,"pointer":null,"strip":"\n"}
+{"in":"cmabc%123\n","id":false,"pointer":null,"strip":"cmabc%123\n"}
+{"in":"cmabc123\n\n","id":false,"pointer":null,"strip":"cmabc123\n\n"}
+{"in":"[[reported review cmabc123def456]]\t","id":false,"pointer":["review","cmabc123def456"],"strip":""}
+{"in":"[[reported review abcdefg]] ]] x","id":false,"pointer":null,"strip":"[[reported review abcdefg]] ]] x"}
+{"in":"[[reported review abcdefgh]] x","id":false,"pointer":["review","abcdefgh"],"strip":"x"}
+{"in":"[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]]","id":false,"pointer":["review","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"]"}
+{"in":"[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x","id":false,"pointer":null,"strip":"[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x"}
+{"in":"[[reported review has_underscore123]]😀","id":false,"pointer":null,"strip":"[[reported review has_underscore123]]😀"}
+{"in":"[[reported review UPPERCASE12345]]\nx","id":false,"pointer":null,"strip":"[[reported review UPPERCASE12345]]\nx"}
+{"in":"[[reported review cmabc123 ]]x","id":false,"pointer":null,"strip":"[[reported review cmabc123 ]]x"}
+{"in":"[[reported review cmabc12é]]😀","id":false,"pointer":null,"strip":"[[reported review cmabc12é]]😀"}
+{"in":"[[reported review 12345678]]  x","id":false,"pointer":["review","12345678"],"strip":" x"}
+{"in":"[[reported review ]] ]] x","id":false,"pointer":null,"strip":"[[reported review ]] ]] x"}
+{"in":"[[reported review cmabc%123]]\nx","id":false,"pointer":null,"strip":"[[reported review cmabc%123]]\nx"}
+{"in":"[[reported review cmabc123\n]] ","id":false,"pointer":null,"strip":"[[reported review cmabc123\n]] "}
+{"in":"[[reported help-comment cmabc123def456]]﻿x","id":false,"pointer":["help-comment","cmabc123def456"],"strip":"x"}
+{"in":"[[reported help-comment abcdefg]] ]] x","id":false,"pointer":null,"strip":"[[reported help-comment abcdefg]] ]] x"}
+{"in":"[[reported help-comment abcdefgh]]x","id":false,"pointer":["help-comment","abcdefgh"],"strip":"x"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\nx","id":false,"pointer":["help-comment","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"x"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x","id":false,"pointer":null,"strip":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x"}
+{"in":"[[reported help-comment has_underscore123]] x","id":false,"pointer":null,"strip":"[[reported help-comment has_underscore123]] x"}
+{"in":"[[reported help-comment UPPERCASE12345]]\n\nx","id":false,"pointer":null,"strip":"[[reported help-comment UPPERCASE12345]]\n\nx"}
+{"in":"[[reported help-comment cmabc123 ]]﻿x","id":false,"pointer":null,"strip":"[[reported help-comment cmabc123 ]]﻿x"}
+{"in":"[[reported help-comment cmabc12é]] ","id":false,"pointer":null,"strip":"[[reported help-comment cmabc12é]] "}
+{"in":"[[reported help-comment 12345678]] ","id":false,"pointer":["help-comment","12345678"],"strip":""}
+{"in":"[[reported help-comment ]]😀","id":false,"pointer":null,"strip":"[[reported help-comment ]]😀"}
+{"in":"[[reported help-comment cmabc%123]] ]] x","id":false,"pointer":null,"strip":"[[reported help-comment cmabc%123]] ]] x"}
+{"in":"[[reported help-comment cmabc123\n]]  x","id":false,"pointer":null,"strip":"[[reported help-comment cmabc123\n]]  x"}
+{"in":"[[reported help-post cmabc123def456]]x","id":false,"pointer":["help-post","cmabc123def456"],"strip":"x"}
+{"in":"[[reported help-post abcdefg]]","id":false,"pointer":null,"strip":"[[reported help-post abcdefg]]"}
+{"in":"[[reported help-post abcdefgh]]😀","id":false,"pointer":["help-post","abcdefgh"],"strip":"😀"}
+{"in":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] ","id":false,"pointer":["help-post","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":""}
+{"in":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x","id":false,"pointer":null,"strip":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x"}
+{"in":"[[reported help-post has_underscore123]]😀","id":false,"pointer":null,"strip":"[[reported help-post has_underscore123]]😀"}
+{"in":"[[reported help-post UPPERCASE12345]]x","id":false,"pointer":null,"strip":"[[reported help-post UPPERCASE12345]]x"}
+{"in":"[[reported help-post cmabc123 ]]  x","id":false,"pointer":null,"strip":"[[reported help-post cmabc123 ]]  x"}
+{"in":"[[reported help-post cmabc12é]] ","id":false,"pointer":null,"strip":"[[reported help-post cmabc12é]] "}
+{"in":"[[reported help-post 12345678]]  ","id":false,"pointer":["help-post","12345678"],"strip":" "}
+{"in":"[[reported help-post ]]\t","id":false,"pointer":null,"strip":"[[reported help-post ]]\t"}
+{"in":"[[reported help-post cmabc%123]]\t","id":false,"pointer":null,"strip":"[[reported help-post cmabc%123]]\t"}
+{"in":"[[reported help-post cmabc123\n]]]","id":false,"pointer":null,"strip":"[[reported help-post cmabc123\n]]]"}
+{"in":"[[reported listing cmabc123def456]]\n\nx","id":false,"pointer":null,"strip":"[[reported listing cmabc123def456]]\n\nx"}
+{"in":"[[reported listing abcdefg]]😀","id":false,"pointer":null,"strip":"[[reported listing abcdefg]]😀"}
+{"in":"[[reported listing abcdefgh]] x","id":false,"pointer":null,"strip":"[[reported listing abcdefgh]] x"}
+{"in":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\t","id":false,"pointer":null,"strip":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\t"}
+{"in":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]﻿x","id":false,"pointer":null,"strip":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]﻿x"}
+{"in":"[[reported listing has_underscore123]]x","id":false,"pointer":null,"strip":"[[reported listing has_underscore123]]x"}
+{"in":"[[reported listing UPPERCASE12345]]x","id":false,"pointer":null,"strip":"[[reported listing UPPERCASE12345]]x"}
+{"in":"[[reported listing cmabc123 ]]]","id":false,"pointer":null,"strip":"[[reported listing cmabc123 ]]]"}
+{"in":"[[reported listing cmabc12é]]\t","id":false,"pointer":null,"strip":"[[reported listing cmabc12é]]\t"}
+{"in":"[[reported listing 12345678]]﻿x","id":false,"pointer":null,"strip":"[[reported listing 12345678]]﻿x"}
+{"in":"[[reported listing ]]﻿x","id":false,"pointer":null,"strip":"[[reported listing ]]﻿x"}
+{"in":"[[reported listing cmabc%123]]","id":false,"pointer":null,"strip":"[[reported listing cmabc%123]]"}
+{"in":"[[reported listing cmabc123\n]]  ","id":false,"pointer":null,"strip":"[[reported listing cmabc123\n]]  "}
+{"in":"[[reported Review cmabc123def456]]x","id":false,"pointer":null,"strip":"[[reported Review cmabc123def456]]x"}
+{"in":"[[reported Review abcdefg]]\t","id":false,"pointer":null,"strip":"[[reported Review abcdefg]]\t"}
+{"in":"[[reported Review abcdefgh]]x","id":false,"pointer":null,"strip":"[[reported Review abcdefgh]]x"}
+{"in":"[[reported Review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]]","id":false,"pointer":null,"strip":"[[reported Review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]]"}
+{"in":"[[reported Review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x","id":false,"pointer":null,"strip":"[[reported Review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x"}
+{"in":"[[reported Review has_underscore123]]😀","id":false,"pointer":null,"strip":"[[reported Review has_underscore123]]😀"}
+{"in":"[[reported Review UPPERCASE12345]]]","id":false,"pointer":null,"strip":"[[reported Review UPPERCASE12345]]]"}
+{"in":"[[reported Review cmabc123 ]]]","id":false,"pointer":null,"strip":"[[reported Review cmabc123 ]]]"}
+{"in":"[[reported Review cmabc12é]]  ","id":false,"pointer":null,"strip":"[[reported Review cmabc12é]]  "}
+{"in":"[[reported Review 12345678]] ","id":false,"pointer":null,"strip":"[[reported Review 12345678]] "}
+{"in":"[[reported Review ]]\n\nx","id":false,"pointer":null,"strip":"[[reported Review ]]\n\nx"}
+{"in":"[[reported Review cmabc%123]]  x","id":false,"pointer":null,"strip":"[[reported Review cmabc%123]]  x"}
+{"in":"[[reported Review cmabc123\n]]]","id":false,"pointer":null,"strip":"[[reported Review cmabc123\n]]]"}
+{"in":"[[reported help_post cmabc123def456]] ","id":false,"pointer":null,"strip":"[[reported help_post cmabc123def456]] "}
+{"in":"[[reported help_post abcdefg]]  x","id":false,"pointer":null,"strip":"[[reported help_post abcdefg]]  x"}
+{"in":"[[reported help_post abcdefgh]]\nx","id":false,"pointer":null,"strip":"[[reported help_post abcdefgh]]\nx"}
+{"in":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]]","id":false,"pointer":null,"strip":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]]"}
+{"in":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]","id":false,"pointer":null,"strip":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]"}
+{"in":"[[reported help_post has_underscore123]]﻿x","id":false,"pointer":null,"strip":"[[reported help_post has_underscore123]]﻿x"}
+{"in":"[[reported help_post UPPERCASE12345]]x","id":false,"pointer":null,"strip":"[[reported help_post UPPERCASE12345]]x"}
+{"in":"[[reported help_post cmabc123 ]]😀","id":false,"pointer":null,"strip":"[[reported help_post cmabc123 ]]😀"}
+{"in":"[[reported help_post cmabc12é]]😀","id":false,"pointer":null,"strip":"[[reported help_post cmabc12é]]😀"}
+{"in":"[[reported help_post 12345678]] ","id":false,"pointer":null,"strip":"[[reported help_post 12345678]] "}
+{"in":"[[reported help_post ]]","id":false,"pointer":null,"strip":"[[reported help_post ]]"}
+{"in":"[[reported help_post cmabc%123]]\nx","id":false,"pointer":null,"strip":"[[reported help_post cmabc%123]]\nx"}
+{"in":"[[reported help_post cmabc123\n]] ]] x","id":false,"pointer":null,"strip":"[[reported help_post cmabc123\n]] ]] x"}
+{"in":"[[reported  cmabc123def456]] x","id":false,"pointer":null,"strip":"[[reported  cmabc123def456]] x"}
+{"in":"[[reported  abcdefg]] ]] x","id":false,"pointer":null,"strip":"[[reported  abcdefg]] ]] x"}
+{"in":"[[reported  abcdefgh]]﻿x","id":false,"pointer":null,"strip":"[[reported  abcdefgh]]﻿x"}
+{"in":"[[reported  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]😀","id":false,"pointer":null,"strip":"[[reported  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]😀"}
+{"in":"[[reported  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x","id":false,"pointer":null,"strip":"[[reported  aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x"}
+{"in":"[[reported  has_underscore123]]  x","id":false,"pointer":null,"strip":"[[reported  has_underscore123]]  x"}
+{"in":"[[reported  UPPERCASE12345]] ","id":false,"pointer":null,"strip":"[[reported  UPPERCASE12345]] "}
+{"in":"[[reported  cmabc123 ]]\nx","id":false,"pointer":null,"strip":"[[reported  cmabc123 ]]\nx"}
+{"in":"[[reported  cmabc12é]]]","id":false,"pointer":null,"strip":"[[reported  cmabc12é]]]"}
+{"in":"[[reported  12345678]]x","id":false,"pointer":null,"strip":"[[reported  12345678]]x"}
+{"in":"[[reported  ]]😀","id":false,"pointer":null,"strip":"[[reported  ]]😀"}
+{"in":"[[reported  cmabc%123]]\nx","id":false,"pointer":null,"strip":"[[reported  cmabc%123]]\nx"}
+{"in":"[[reported  cmabc123\n]]x","id":false,"pointer":null,"strip":"[[reported  cmabc123\n]]x"}
+{"in":"[[reported review abcdefg]]","id":false,"pointer":null,"strip":"[[reported review abcdefg]]"}
+{"in":"[[[reported review cmabc123def456]]","id":false,"pointer":null,"strip":"[[[reported review cmabc123def456]]"}
+{"in":"﻿[[reported review cmabc123def456]]","id":false,"pointer":null,"strip":"﻿[[reported review cmabc123def456]]"}
+{"in":"[[reported review cmabc123def456]] ","id":false,"pointer":["review","cmabc123def456"],"strip":""}
+{"in":"\n[[reported review abcdefg]] ","id":false,"pointer":null,"strip":"\n[[reported review abcdefg]] "}
+{"in":"﻿[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] ","id":false,"pointer":null,"strip":"﻿[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] "}
+{"in":"[[reported review cmabc123def456]]  x","id":false,"pointer":["review","cmabc123def456"],"strip":" x"}
+{"in":"\n[[reported review abcdefg]]  x","id":false,"pointer":null,"strip":"\n[[reported review abcdefg]]  x"}
+{"in":"[[[reported review abcdefg]]  x","id":false,"pointer":null,"strip":"[[[reported review abcdefg]]  x"}
+{"in":"﻿[[reported review abcdefgh]]  x","id":false,"pointer":null,"strip":"﻿[[reported review abcdefgh]]  x"}
+{"in":"[[reported review abcdefgh]]x","id":false,"pointer":["review","abcdefgh"],"strip":"x"}
+{"in":" [[reported review abcdefg]]x","id":false,"pointer":null,"strip":" [[reported review abcdefg]]x"}
+{"in":"\n[[reported review abcdefg]]x","id":false,"pointer":null,"strip":"\n[[reported review abcdefg]]x"}
+{"in":"[[reported review cmabc123def456]]\nx","id":false,"pointer":["review","cmabc123def456"],"strip":"x"}
+{"in":"[[reported review abcdefg]]\n\nx","id":false,"pointer":null,"strip":"[[reported review abcdefg]]\n\nx"}
+{"in":"[[reported review abcdefg]]﻿x","id":false,"pointer":null,"strip":"[[reported review abcdefg]]﻿x"}
+{"in":"\n[[reported review abcdefg]]﻿x","id":false,"pointer":null,"strip":"\n[[reported review abcdefg]]﻿x"}
+{"in":"[[[reported review abcdefgh]]﻿x","id":false,"pointer":null,"strip":"[[[reported review abcdefgh]]﻿x"}
+{"in":"[[reported review abcdefgh]] x","id":false,"pointer":["review","abcdefgh"],"strip":"x"}
+{"in":"see [[reported review abcdefg]] x","id":false,"pointer":null,"strip":"see [[reported review abcdefg]] x"}
+{"in":"[[[reported review abcdefgh]] x","id":false,"pointer":null,"strip":"[[[reported review abcdefgh]] x"}
+{"in":"﻿[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x","id":false,"pointer":null,"strip":"﻿[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x"}
+{"in":"[[reported review cmabc123def456]]x","id":false,"pointer":["review","cmabc123def456"],"strip":"x"}
+{"in":" [[reported review abcdefg]]x","id":false,"pointer":null,"strip":" [[reported review abcdefg]]x"}
+{"in":"﻿[[reported review abcdefg]]x","id":false,"pointer":null,"strip":"﻿[[reported review abcdefg]]x"}
+{"in":"[[reported review abcdefg]]  ","id":false,"pointer":null,"strip":"[[reported review abcdefg]]  "}
+{"in":"﻿[[reported review abcdefg]]  ","id":false,"pointer":null,"strip":"﻿[[reported review abcdefg]]  "}
+{"in":"[[reported review abcdefg]]\t","id":false,"pointer":null,"strip":"[[reported review abcdefg]]\t"}
+{"in":"see [[reported review abcdefgh]]\t","id":false,"pointer":null,"strip":"see [[reported review abcdefgh]]\t"}
+{"in":"\n[[reported review cmabc123def456]]\t","id":false,"pointer":null,"strip":"\n[[reported review cmabc123def456]]\t"}
+{"in":"[[reported review cmabc123def456]]]","id":false,"pointer":["review","cmabc123def456"],"strip":"]"}
+{"in":"[[reported review cmabc123def456]] ]] x","id":false,"pointer":["review","cmabc123def456"],"strip":"]] x"}
+{"in":" [[reported review abcdefgh]] ]] x","id":false,"pointer":null,"strip":" [[reported review abcdefgh]] ]] x"}
+{"in":"see [[reported review abcdefg]] ]] x","id":false,"pointer":null,"strip":"see [[reported review abcdefg]] ]] x"}
+{"in":"[[reported review cmabc123def456]]😀","id":false,"pointer":["review","cmabc123def456"],"strip":"😀"}
+{"in":" [[reported review cmabc123def456]]😀","id":false,"pointer":null,"strip":" [[reported review cmabc123def456]]😀"}
+{"in":"\n[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]😀","id":false,"pointer":null,"strip":"\n[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]😀"}
+{"in":"﻿[[reported review abcdefgh]]😀","id":false,"pointer":null,"strip":"﻿[[reported review abcdefgh]]😀"}
+{"in":"[[reported help-comment abcdefgh]]","id":false,"pointer":["help-comment","abcdefgh"],"strip":""}
+{"in":"[[[reported help-comment abcdefgh]]","id":false,"pointer":null,"strip":"[[[reported help-comment abcdefgh]]"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] ","id":false,"pointer":["help-comment","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":""}
+{"in":" [[reported help-comment abcdefg]] ","id":false,"pointer":null,"strip":" [[reported help-comment abcdefg]] "}
+{"in":"[[reported help-comment abcdefg]]  x","id":false,"pointer":null,"strip":"[[reported help-comment abcdefg]]  x"}
+{"in":"[[reported help-comment abcdefg]]x","id":false,"pointer":null,"strip":"[[reported help-comment abcdefg]]x"}
+{"in":" [[reported help-comment cmabc123def456]]x","id":false,"pointer":null,"strip":" [[reported help-comment cmabc123def456]]x"}
+{"in":"[[reported help-comment cmabc123def456]]\nx","id":false,"pointer":["help-comment","cmabc123def456"],"strip":"x"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\n\nx","id":false,"pointer":["help-comment","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"\nx"}
+{"in":" [[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\n\nx","id":false,"pointer":null,"strip":" [[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\n\nx"}
+{"in":"\n[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\n\nx","id":false,"pointer":null,"strip":"\n[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\n\nx"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]﻿x","id":false,"pointer":["help-comment","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"x"}
+{"in":"see [[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]﻿x","id":false,"pointer":null,"strip":"see [[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]﻿x"}
+{"in":"[[reported help-comment abcdefg]] x","id":false,"pointer":null,"strip":"[[reported help-comment abcdefg]] x"}
+{"in":"\n[[reported help-comment abcdefg]] x","id":false,"pointer":null,"strip":"\n[[reported help-comment abcdefg]] x"}
+{"in":"﻿[[reported help-comment abcdefgh]] x","id":false,"pointer":null,"strip":"﻿[[reported help-comment abcdefgh]] x"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x","id":false,"pointer":["help-comment","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"x"}
+{"in":" [[reported help-comment cmabc123def456]]x","id":false,"pointer":null,"strip":" [[reported help-comment cmabc123def456]]x"}
+{"in":"﻿[[reported help-comment cmabc123def456]]x","id":false,"pointer":null,"strip":"﻿[[reported help-comment cmabc123def456]]x"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]  ","id":false,"pointer":["help-comment","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":" "}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\t","id":false,"pointer":["help-comment","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":""}
+{"in":" [[reported help-comment cmabc123def456]]\t","id":false,"pointer":null,"strip":" [[reported help-comment cmabc123def456]]\t"}
+{"in":"[[reported help-comment abcdefg]]]","id":false,"pointer":null,"strip":"[[reported help-comment abcdefg]]]"}
+{"in":" [[reported help-comment cmabc123def456]]]","id":false,"pointer":null,"strip":" [[reported help-comment cmabc123def456]]]"}
+{"in":"\n[[reported help-comment cmabc123def456]]]","id":false,"pointer":null,"strip":"\n[[reported help-comment cmabc123def456]]]"}
+{"in":"[[reported help-comment abcdefg]] ]] x","id":false,"pointer":null,"strip":"[[reported help-comment abcdefg]] ]] x"}
+{"in":"[[reported help-comment abcdefgh]]😀","id":false,"pointer":["help-comment","abcdefgh"],"strip":"😀"}
+{"in":"\n[[reported help-comment abcdefgh]]😀","id":false,"pointer":null,"strip":"\n[[reported help-comment abcdefgh]]😀"}
+{"in":"[[reported help-post abcdefg]]","id":false,"pointer":null,"strip":"[[reported help-post abcdefg]]"}
+{"in":"\n[[reported help-post abcdefg]]","id":false,"pointer":null,"strip":"\n[[reported help-post abcdefg]]"}
+{"in":"[[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]","id":false,"pointer":null,"strip":"[[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]"}
+{"in":"[[reported help-post abcdefg]] ","id":false,"pointer":null,"strip":"[[reported help-post abcdefg]] "}
+{"in":" [[reported help-post abcdefgh]] ","id":false,"pointer":null,"strip":" [[reported help-post abcdefgh]] "}
+{"in":"\n[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] ","id":false,"pointer":null,"strip":"\n[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] "}
+{"in":"﻿[[reported help-post cmabc123def456]] ","id":false,"pointer":null,"strip":"﻿[[reported help-post cmabc123def456]] "}
+{"in":"[[reported help-post abcdefg]]  x","id":false,"pointer":null,"strip":"[[reported help-post abcdefg]]  x"}
+{"in":"﻿[[reported help-post abcdefgh]]  x","id":false,"pointer":null,"strip":"﻿[[reported help-post abcdefgh]]  x"}
+{"in":"[[reported help-post abcdefg]]x","id":false,"pointer":null,"strip":"[[reported help-post abcdefg]]x"}
+{"in":" [[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x","id":false,"pointer":null,"strip":" [[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x"}
+{"in":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\nx","id":false,"pointer":["help-post","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"x"}
+{"in":"[[[reported help-post cmabc123def456]]\nx","id":false,"pointer":null,"strip":"[[[reported help-post cmabc123def456]]\nx"}
+{"in":"﻿[[reported help-post abcdefgh]]\nx","id":false,"pointer":null,"strip":"﻿[[reported help-post abcdefgh]]\nx"}
+{"in":"[[reported help-post abcdefg]]\n\nx","id":false,"pointer":null,"strip":"[[reported help-post abcdefg]]\n\nx"}
+{"in":"[[reported help-post abcdefg]]﻿x","id":false,"pointer":null,"strip":"[[reported help-post abcdefg]]﻿x"}
+{"in":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x","id":false,"pointer":["help-post","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"x"}
+{"in":"[[[reported help-post abcdefg]] x","id":false,"pointer":null,"strip":"[[[reported help-post abcdefg]] x"}
+{"in":"[[reported help-post abcdefgh]]x","id":false,"pointer":["help-post","abcdefgh"],"strip":"x"}
+{"in":" [[reported help-post abcdefgh]]x","id":false,"pointer":null,"strip":" [[reported help-post abcdefgh]]x"}
+{"in":"see [[reported help-post cmabc123def456]]x","id":false,"pointer":null,"strip":"see [[reported help-post cmabc123def456]]x"}
+{"in":"﻿[[reported help-post cmabc123def456]]x","id":false,"pointer":null,"strip":"﻿[[reported help-post cmabc123def456]]x"}
+{"in":"[[reported help-post abcdefg]]  ","id":false,"pointer":null,"strip":"[[reported help-post abcdefg]]  "}
+{"in":" [[reported help-post abcdefgh]]  ","id":false,"pointer":null,"strip":" [[reported help-post abcdefgh]]  "}
+{"in":"﻿[[reported help-post cmabc123def456]]  ","id":false,"pointer":null,"strip":"﻿[[reported help-post cmabc123def456]]  "}
+{"in":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\t","id":false,"pointer":["help-post","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":""}
+{"in":"see [[reported help-post abcdefg]]\t","id":false,"pointer":null,"strip":"see [[reported help-post abcdefg]]\t"}
+{"in":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]]","id":false,"pointer":["help-post","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"]"}
+{"in":"[[reported help-post abcdefgh]] ]] x","id":false,"pointer":["help-post","abcdefgh"],"strip":"]] x"}
+{"in":"see [[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] ]] x","id":false,"pointer":null,"strip":"see [[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] ]] x"}
+{"in":"[[[reported help-post abcdefg]] ]] x","id":false,"pointer":null,"strip":"[[[reported help-post abcdefg]] ]] x"}
+{"in":"[[reported help-post abcdefg]]😀","id":false,"pointer":null,"strip":"[[reported help-post abcdefg]]😀"}
+{"in":"[[reported  12345678]]\nx]","id":false,"pointer":null,"strip":"[[reported  12345678]]\nx]"}
+{"in":"[[reported listing cmabc123def456]] ]] x]","id":false,"pointer":null,"strip":"[[reported listing cmabc123def456]] ]] x]"}
+{"in":"see [[reported help_post UPPERCASE12345]]\n\nx","id":false,"pointer":null,"strip":"see [[reported help_post UPPERCASE12345]]\n\nx"}
+{"in":"[[reported Review ]]]  ","id":false,"pointer":null,"strip":"[[reported Review ]]]  "}
+{"in":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] ]] x\t","id":false,"pointer":["help-post","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"]] x\t"}
+{"in":"[[reported help-comment abcdefgh]]   x","id":false,"pointer":["help-comment","abcdefgh"],"strip":"  x"}
+{"in":"[[[reported help_post cmabc123def456]]  x","id":false,"pointer":null,"strip":"[[[reported help_post cmabc123def456]]  x"}
+{"in":"[[reported help-post cmabc12é]] x","id":false,"pointer":null,"strip":"[[reported help-post cmabc12é]] x"}
+{"in":"[[reported listing 12345678]]\n\nx\t","id":false,"pointer":null,"strip":"[[reported listing 12345678]]\n\nx\t"}
+{"in":"[[reported Review cmabc12é]]  \nx","id":false,"pointer":null,"strip":"[[reported Review cmabc12é]]  \nx"}
+{"in":"[[[reported listing cmabc%123]]\n\nx\nx","id":false,"pointer":null,"strip":"[[[reported listing cmabc%123]]\n\nx\nx"}
+{"in":"[[reported Review UPPERCASE12345]]]\n\nx","id":false,"pointer":null,"strip":"[[reported Review UPPERCASE12345]]]\n\nx"}
+{"in":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\nx","id":false,"pointer":["help-post","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"x"}
+{"in":"[[reported Review UPPERCASE12345]]x x","id":false,"pointer":null,"strip":"[[reported Review UPPERCASE12345]]x x"}
+{"in":"﻿[[reported help-post cmabc123def456]] ]] xx","id":false,"pointer":null,"strip":"﻿[[reported help-post cmabc123def456]] ]] xx"}
+{"in":"[[reported listing ]] ]] x\t","id":false,"pointer":null,"strip":"[[reported listing ]] ]] x\t"}
+{"in":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x ]] x","id":false,"pointer":null,"strip":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x ]] x"}
+{"in":"[[reported listing UPPERCASE12345]]\nx x","id":false,"pointer":null,"strip":"[[reported listing UPPERCASE12345]]\nx x"}
+{"in":"[[reported  ]]😀  x","id":false,"pointer":null,"strip":"[[reported  ]]😀  x"}
+{"in":"[[reported listing cmabc123\n]]😀﻿x","id":false,"pointer":null,"strip":"[[reported listing cmabc123\n]]😀﻿x"}
+{"in":"[[reported Review abcdefg]]\nx\t","id":false,"pointer":null,"strip":"[[reported Review abcdefg]]\nx\t"}
+{"in":"\n[[reported  abcdefg]]x]","id":false,"pointer":null,"strip":"\n[[reported  abcdefg]]x]"}
+{"in":"[[reported  UPPERCASE12345]]\n\nx\nx","id":false,"pointer":null,"strip":"[[reported  UPPERCASE12345]]\n\nx\nx"}
+{"in":"\n[[reported help-post UPPERCASE12345]] ]] x  x","id":false,"pointer":null,"strip":"\n[[reported help-post UPPERCASE12345]] ]] x  x"}
+{"in":"[[reported Review cmabc123\n]]😀","id":false,"pointer":null,"strip":"[[reported Review cmabc123\n]]😀"}
+{"in":"[[reported  cmabc%123]]﻿x ","id":false,"pointer":null,"strip":"[[reported  cmabc%123]]﻿x "}
+{"in":"[[reported review cmabc123\n]]x x","id":false,"pointer":null,"strip":"[[reported review cmabc123\n]]x x"}
+{"in":"[[reported listing cmabc123def456]]\n\nx\n\nx","id":false,"pointer":null,"strip":"[[reported listing cmabc123def456]]\n\nx\n\nx"}
+{"in":"[[reported Review abcdefgh]]  x","id":false,"pointer":null,"strip":"[[reported Review abcdefgh]]  x"}
+{"in":"see [[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x]","id":false,"pointer":null,"strip":"see [[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x]"}
+{"in":"[[reported review abcdefgh]]x  ","id":false,"pointer":["review","abcdefgh"],"strip":"x  "}
+{"in":"[[reported Review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x😀","id":false,"pointer":null,"strip":"[[reported Review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x😀"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]  ﻿x","id":false,"pointer":null,"strip":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]  ﻿x"}
+{"in":"[[reported  UPPERCASE12345]] xx","id":false,"pointer":null,"strip":"[[reported  UPPERCASE12345]] xx"}
+{"in":"[[reported Review cmabc12é]]\nx  x","id":false,"pointer":null,"strip":"[[reported Review cmabc12é]]\nx  x"}
+{"in":"[[reported  cmabc12é]]\t]","id":false,"pointer":null,"strip":"[[reported  cmabc12é]]\t]"}
+{"in":"[[reported review cmabc123 ]]﻿xx","id":false,"pointer":null,"strip":"[[reported review cmabc123 ]]﻿xx"}
+{"in":"[[reported review abcdefgh]]\n\nxx","id":false,"pointer":["review","abcdefgh"],"strip":"\nxx"}
+{"in":"﻿[[reported review cmabc123\n]]\n\nxx","id":false,"pointer":null,"strip":"﻿[[reported review cmabc123\n]]\n\nxx"}
+{"in":"[[reported help-post cmabc123def456]]x x","id":false,"pointer":["help-post","cmabc123def456"],"strip":"x x"}
+{"in":"[[reported help_post cmabc123def456]] 😀","id":false,"pointer":null,"strip":"[[reported help_post cmabc123def456]] 😀"}
+{"in":"[[reported review ]]\nx ]] x","id":false,"pointer":null,"strip":"[[reported review ]]\nx ]] x"}
+{"in":"[[reported Review abcdefg]]😀x","id":false,"pointer":null,"strip":"[[reported Review abcdefg]]😀x"}
+{"in":"[[reported help_post cmabc123def456]]","id":false,"pointer":null,"strip":"[[reported help_post cmabc123def456]]"}
+{"in":"[[reported help-post has_underscore123]]x  x","id":false,"pointer":null,"strip":"[[reported help-post has_underscore123]]x  x"}
+{"in":"[[reported help-post abcdefg]]  x  ","id":false,"pointer":null,"strip":"[[reported help-post abcdefg]]  x  "}
+{"in":"[[reported help-comment cmabc123\n]]    x","id":false,"pointer":null,"strip":"[[reported help-comment cmabc123\n]]    x"}
+{"in":"[[reported help_post 12345678]]xx","id":false,"pointer":null,"strip":"[[reported help_post 12345678]]xx"}
+{"in":"[[reported review 12345678]]\n\nx😀","id":false,"pointer":["review","12345678"],"strip":"\nx😀"}
+{"in":"[[reported  abcdefgh]]xx","id":false,"pointer":null,"strip":"[[reported  abcdefgh]]xx"}
+{"in":"﻿[[reported  ]] x  ","id":false,"pointer":null,"strip":"﻿[[reported  ]] x  "}
+{"in":"[[reported Review abcdefg]]x ","id":false,"pointer":null,"strip":"[[reported Review abcdefg]]x "}
+{"in":"[[reported Review cmabc12é]]   ]] x","id":false,"pointer":null,"strip":"[[reported Review cmabc12é]]   ]] x"}
+{"in":"[[reported listing cmabc123\n]] x\nx","id":false,"pointer":null,"strip":"[[reported listing cmabc123\n]] x\nx"}
+{"in":"﻿[[reported help-post has_underscore123]]x  x","id":false,"pointer":null,"strip":"﻿[[reported help-post has_underscore123]]x  x"}
+{"in":"[[reported help_post cmabc123def456]]]x","id":false,"pointer":null,"strip":"[[reported help_post cmabc123def456]]]x"}
+{"in":"see [[reported review cmabc123def456]]\n\nx﻿x","id":false,"pointer":null,"strip":"see [[reported review cmabc123def456]]\n\nx﻿x"}
+{"in":"[[reported Review abcdefg]]\n\nx😀","id":false,"pointer":null,"strip":"[[reported Review abcdefg]]\n\nx😀"}
+{"in":"[[reported review abcdefgh]]😀\t","id":false,"pointer":["review","abcdefgh"],"strip":"😀\t"}
+{"in":"[[reported review cmabc%123]] x  x","id":false,"pointer":null,"strip":"[[reported review cmabc%123]] x  x"}
+{"in":"[[reported  abcdefgh]]\nx ","id":false,"pointer":null,"strip":"[[reported  abcdefgh]]\nx "}
+{"in":"[[reported help_post cmabc123\n]]x  x","id":false,"pointer":null,"strip":"[[reported help_post cmabc123\n]]x  x"}
+{"in":"[[reported listing cmabc123 ]]]\nx","id":false,"pointer":null,"strip":"[[reported listing cmabc123 ]]]\nx"}
+{"in":"[[reported help-comment 12345678]]  ","id":false,"pointer":["help-comment","12345678"],"strip":" "}
+{"in":"[[reported help-post ]]xx","id":false,"pointer":null,"strip":"[[reported help-post ]]xx"}
+{"in":"[[reported help-post cmabc%123]] x ","id":false,"pointer":null,"strip":"[[reported help-post cmabc%123]] x "}
+{"in":"[[reported help-post cmabc12é]] x","id":false,"pointer":null,"strip":"[[reported help-post cmabc12é]] x"}
+{"in":"[[reported help-comment abcdefg]]]","id":false,"pointer":null,"strip":"[[reported help-comment abcdefg]]]"}
+{"in":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\t]","id":false,"pointer":null,"strip":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\t]"}
+{"in":"[[reported help-comment UPPERCASE12345]]]\n\nx","id":false,"pointer":null,"strip":"[[reported help-comment UPPERCASE12345]]]\n\nx"}
+{"in":"[[reported review cmabc12é]]  x\t","id":false,"pointer":null,"strip":"[[reported review cmabc12é]]  x\t"}
+{"in":"[[reported review cmabc123\n]] ]] x","id":false,"pointer":null,"strip":"[[reported review cmabc123\n]] ]] x"}
+{"in":"[[reported help-post cmabc12é]]\n\nx  ","id":false,"pointer":null,"strip":"[[reported help-post cmabc12é]]\n\nx  "}
+{"in":"[[reported help-post cmabc123 ]]\t  ","id":false,"pointer":null,"strip":"[[reported help-post cmabc123 ]]\t  "}
+{"in":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\nx\t","id":false,"pointer":null,"strip":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\nx\t"}
+{"in":"[[reported help_post abcdefgh]]\nx  x","id":false,"pointer":null,"strip":"[[reported help_post abcdefgh]]\nx  x"}
+{"in":"\n[[reported Review cmabc123\n]] ]] x\nx","id":false,"pointer":null,"strip":"\n[[reported Review cmabc123\n]] ]] x\nx"}
+{"in":"[[reported  cmabc123def456]] x  ","id":false,"pointer":null,"strip":"[[reported  cmabc123def456]] x  "}
+{"in":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] ]] xx","id":false,"pointer":null,"strip":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] ]] xx"}
+{"in":"[[reported  cmabc123 ]]\nx  x","id":false,"pointer":null,"strip":"[[reported  cmabc123 ]]\nx  x"}
+{"in":"﻿[[reported help_post abcdefg]]  xx","id":false,"pointer":null,"strip":"﻿[[reported help_post abcdefg]]  xx"}
+{"in":"[[reported review UPPERCASE12345]]😀\t","id":false,"pointer":null,"strip":"[[reported review UPPERCASE12345]]😀\t"}
+{"in":"[[reported  cmabc123 ]]😀x","id":false,"pointer":null,"strip":"[[reported  cmabc123 ]]😀x"}
+{"in":"[[reported listing cmabc%123]]  \nx","id":false,"pointer":null,"strip":"[[reported listing cmabc%123]]  \nx"}
+{"in":"[[reported help_post ]]\t ","id":false,"pointer":null,"strip":"[[reported help_post ]]\t "}
+{"in":"[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] \nx","id":false,"pointer":null,"strip":"[[reported review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] \nx"}
+{"in":"[[reported help-post cmabc123\n]]\nx\t","id":false,"pointer":null,"strip":"[[reported help-post cmabc123\n]]\nx\t"}
+{"in":"[[reported  abcdefgh]]   x","id":false,"pointer":null,"strip":"[[reported  abcdefgh]]   x"}
+{"in":"[[reported help-post cmabc123 ]]x  ","id":false,"pointer":null,"strip":"[[reported help-post cmabc123 ]]x  "}
+{"in":"[[reported help-comment cmabc123 ]]﻿x x","id":false,"pointer":null,"strip":"[[reported help-comment cmabc123 ]]﻿x x"}
+{"in":"[[reported help-post cmabc123def456]] ","id":false,"pointer":["help-post","cmabc123def456"],"strip":""}
+{"in":"[[reported help_post cmabc123\n]]\nx😀","id":false,"pointer":null,"strip":"[[reported help_post cmabc123\n]]\nx😀"}
+{"in":"[[reported help-post ]]  \t","id":false,"pointer":null,"strip":"[[reported help-post ]]  \t"}
+{"in":"[[reported help_post UPPERCASE12345]]\tx","id":false,"pointer":null,"strip":"[[reported help_post UPPERCASE12345]]\tx"}
+{"in":"[[[reported help-post cmabc%123]] x ","id":false,"pointer":null,"strip":"[[[reported help-post cmabc%123]] x "}
+{"in":"[[reported review cmabc123\n]]😀\nx","id":false,"pointer":null,"strip":"[[reported review cmabc123\n]]😀\nx"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x","id":false,"pointer":null,"strip":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x"}
+{"in":"[[reported listing abcdefgh]]  x\nx","id":false,"pointer":null,"strip":"[[reported listing abcdefgh]]  x\nx"}
+{"in":"[[reported  cmabc12é]]x\n\nx","id":false,"pointer":null,"strip":"[[reported  cmabc12é]]x\n\nx"}
+{"in":"[[reported review cmabc123def456]]  x\t","id":false,"pointer":["review","cmabc123def456"],"strip":" x\t"}
+{"in":"[[reported help-comment cmabc123def456]]  x\t","id":false,"pointer":["help-comment","cmabc123def456"],"strip":" x\t"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]😀\t","id":false,"pointer":null,"strip":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]😀\t"}
+{"in":"[[reported  abcdefg]]  \n\nx","id":false,"pointer":null,"strip":"[[reported  abcdefg]]  \n\nx"}
+{"in":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]xx","id":false,"pointer":null,"strip":"[[reported help-post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]xx"}
+{"in":"[[reported help_post cmabc123def456]]\t  x","id":false,"pointer":null,"strip":"[[reported help_post cmabc123def456]]\t  x"}
+{"in":"[[reported help-comment has_underscore123]]😀\n\nx","id":false,"pointer":null,"strip":"[[reported help-comment has_underscore123]]😀\n\nx"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] ]] x","id":false,"pointer":["help-comment","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"]] x"}
+{"in":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x\t","id":false,"pointer":null,"strip":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x\t"}
+{"in":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]   ]] x","id":false,"pointer":null,"strip":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]   ]] x"}
+{"in":"[[reported help-comment has_underscore123]]  x ]] x","id":false,"pointer":null,"strip":"[[reported help-comment has_underscore123]]  x ]] x"}
+{"in":"[[reported help_post cmabc123def456]]x","id":false,"pointer":null,"strip":"[[reported help_post cmabc123def456]]x"}
+{"in":"[[reported listing 12345678]] ]] x﻿x","id":false,"pointer":null,"strip":"[[reported listing 12345678]] ]] x﻿x"}
+{"in":"[[reported help-comment aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]xx","id":false,"pointer":["help-comment","aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],"strip":"xx"}
+{"in":"[[reported review cmabc%123]]  x","id":false,"pointer":null,"strip":"[[reported review cmabc%123]]  x"}
+{"in":"[[reported help-comment cmabc123\n]]   x","id":false,"pointer":null,"strip":"[[reported help-comment cmabc123\n]]   x"}
+{"in":"[[reported Review cmabc123 ]] ]] x\nx","id":false,"pointer":null,"strip":"[[reported Review cmabc123 ]] ]] x\nx"}
+{"in":"[[reported help_post cmabc123def456]]\tx","id":false,"pointer":null,"strip":"[[reported help_post cmabc123def456]]\tx"}
+{"in":"[[reported help_post cmabc12é]] ","id":false,"pointer":null,"strip":"[[reported help_post cmabc12é]] "}
+{"in":"[[reported  cmabc12é]]   ","id":false,"pointer":null,"strip":"[[reported  cmabc12é]]   "}
+{"in":"[[reported review cmabc%123]]x\n\nx","id":false,"pointer":null,"strip":"[[reported review cmabc%123]]x\n\nx"}
+{"in":"[[reported help_post abcdefgh]]😀 ]] x","id":false,"pointer":null,"strip":"[[reported help_post abcdefgh]]😀 ]] x"}
+{"in":"[[reported help-post UPPERCASE12345]]  \n\nx","id":false,"pointer":null,"strip":"[[reported help-post UPPERCASE12345]]  \n\nx"}
+{"in":"[[reported help-comment 12345678]]﻿x","id":false,"pointer":["help-comment","12345678"],"strip":"x"}
+{"in":"[[reported  cmabc123def456]] x x","id":false,"pointer":null,"strip":"[[reported  cmabc123def456]] x x"}
+{"in":"[[reported help-comment abcdefg]]]\n\nx","id":false,"pointer":null,"strip":"[[reported help-comment abcdefg]]]\n\nx"}
+{"in":"[[reported help-comment abcdefgh]] ]] x﻿x","id":false,"pointer":["help-comment","abcdefgh"],"strip":"]] x﻿x"}
+{"in":"[[reported help-post cmabc123\n]]\t","id":false,"pointer":null,"strip":"[[reported help-post cmabc123\n]]\t"}
+{"in":"[[reported Review cmabc123def456]]\nx]","id":false,"pointer":null,"strip":"[[reported Review cmabc123def456]]\nx]"}
+{"in":"[[reported Review cmabc123\n]]  \t","id":false,"pointer":null,"strip":"[[reported Review cmabc123\n]]  \t"}
+{"in":"[[reported Review cmabc123\n]] ]] xx","id":false,"pointer":null,"strip":"[[reported Review cmabc123\n]] ]] xx"}
+{"in":"[[reported listing abcdefg]]\n\nx😀","id":false,"pointer":null,"strip":"[[reported listing abcdefg]]\n\nx😀"}
+{"in":"[[reported Review ]]]]","id":false,"pointer":null,"strip":"[[reported Review ]]]]"}
+{"in":"see [[reported review abcdefgh]]\t x","id":false,"pointer":null,"strip":"see [[reported review abcdefgh]]\t x"}
+{"in":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]😀😀","id":false,"pointer":null,"strip":"[[reported help_post aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]😀😀"}
+{"in":"[[reported listing abcdefgh]]  x]","id":false,"pointer":null,"strip":"[[reported listing abcdefgh]]  x]"}
+{"in":"[[reported help-comment 12345678]]\t]","id":false,"pointer":["help-comment","12345678"],"strip":"]"}
+{"in":"[[reported listing cmabc123 ]]\nx  ","id":false,"pointer":null,"strip":"[[reported listing cmabc123 ]]\nx  "}
+{"in":"[[reported help-comment abcdefg]]\t﻿x","id":false,"pointer":null,"strip":"[[reported help-comment abcdefg]]\t﻿x"}
+{"in":"[[reported help_post cmabc123def456]]x ]] x","id":false,"pointer":null,"strip":"[[reported help_post cmabc123def456]]x ]] x"}
+{"in":"[[reported help-post cmabc123\n]]  x\t","id":false,"pointer":null,"strip":"[[reported help-post cmabc123\n]]  x\t"}
+{"in":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x","id":false,"pointer":null,"strip":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]] x"}
+{"in":"[[reported listing UPPERCASE12345]]x\n\nx","id":false,"pointer":null,"strip":"[[reported listing UPPERCASE12345]]x\n\nx"}
+{"in":"[[reported  12345678]] ]] x","id":false,"pointer":null,"strip":"[[reported  12345678]] ]] x"}
+{"in":"[[reported review cmabc123def456]]\t😀","id":false,"pointer":["review","cmabc123def456"],"strip":"😀"}
+{"in":"[[reported Review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]xx","id":false,"pointer":null,"strip":"[[reported Review aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]xx"}
+{"in":"[[reported  cmabc123 ]] x ]] x","id":false,"pointer":null,"strip":"[[reported  cmabc123 ]] x ]] x"}
+{"in":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\n\nx  x","id":false,"pointer":null,"strip":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]\n\nx  x"}
+{"in":"[[reported listing cmabc123\n]]  ","id":false,"pointer":null,"strip":"[[reported listing cmabc123\n]]  "}
+{"in":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x  ","id":false,"pointer":null,"strip":"[[reported listing aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]]x  "}
+{"in":"see [[reported help-post UPPERCASE12345]]x]","id":false,"pointer":null,"strip":"see [[reported help-post UPPERCASE12345]]x]"}

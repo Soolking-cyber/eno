@@ -49,7 +49,16 @@ async fn run() -> Result<(), Box<dyn std::error::Error>> {
         .await
         .map_err(|error| format!("cannot listen on {addr}: {error}"))?;
     tracing::info!(%addr, sha = BUILD_SHA, database = db.is_some(), "listening");
-    match eno_server::serve(listener, app, stop_signal(), DRAIN_LIMIT).await? {
+    let stop = {
+        let db = db.clone();
+        async move {
+            stop_signal().await;
+            if let Some(db) = db {
+                db.stop_jobs();
+            }
+        }
+    };
+    match eno_server::serve(listener, app, stop, DRAIN_LIMIT).await? {
         Stopped::Drained => tracing::info!("stopped"),
         Stopped::LimitReached => {
             tracing::warn!(limit = ?DRAIN_LIMIT, "stopped with requests still running");

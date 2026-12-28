@@ -1,0 +1,63 @@
+{
+ "opened_reporter": {
+  "title": {"en":"Your report opened a dispute case","vi":"Báo cáo của bạn đã mở hồ sơ khiếu nại"},
+  "body": {
+   "en": "You can add evidence and follow progress. Our team will review and decide.",
+   "vi": "Bạn có thể bổ sung bằng chứng và theo dõi tiến trình. Đội ngũ eno.vn sẽ xem xét và quyết định."
+  }
+ },
+ "opened_respondent": {
+  "title": {"en":"A dispute case concerns you","vi":"Có hồ sơ khiếu nại liên quan đến bạn"},
+  "body": {
+   "en": "Someone filed a report about your listing or activity. You have 72 hours to respond with your side and evidence.",
+   "vi": "Có người báo cáo về tin đăng hoặc hoạt động của bạn. Bạn có 72 giờ để phản hồi kèm bằng chứng."
+  }
+ },
+ "new_message": {
+  "title": {"en":"New message in your dispute case","vi":"Tin nhắn mới trong hồ sơ khiếu nại"},
+  "body": {"en":"Open the case to read and reply.","vi":"Mở hồ sơ để xem và phản hồi."}
+ },
+ "window_extended": {
+  "title": {"en":"Evidence window extended","vi":"Đã gia hạn thời gian nộp bằng chứng"},
+  "body": {
+   "en": "The eno team extended the time to submit evidence in your dispute case.",
+   "vi": "Đội ngũ eno đã gia hạn thời gian nộp bằng chứng cho hồ sơ khiếu nại của bạn."
+  }
+ },
+ "window_closing": {
+  "title": {"en":"Evidence window closes soon","vi":"Sắp hết hạn nộp bằng chứng"},
+  "body": {
+   "en": "Your dispute case closes for evidence in less than 24 hours. Add your side now.",
+   "vi": "Hồ sơ khiếu nại sẽ đóng nhận bằng chứng trong chưa đầy 24 giờ. Hãy bổ sung phản hồi ngay."
+  }
+ },
+ "decided_upheld_reporter": {
+  "title": {"en":"Your report was upheld","vi":"Báo cáo của bạn đã được xác nhận"},
+  "body": {
+   "en": "We reviewed the case and took action. Thank you for keeping eno.vn safe.",
+   "vi": "Chúng tôi đã xem xét và xử lý. Cảm ơn bạn đã góp phần giữ eno.vn an toàn."
+  }
+ },
+ "decided_dismissed_reporter": {
+  "title": {"en":"Your dispute case was closed","vi":"Hồ sơ khiếu nại của bạn đã đóng"},
+  "body": {
+   "en": "After review we found no violation. Thanks for looking out — the case is closed.",
+   "vi": "Sau khi xem xét, chúng tôi không thấy vi phạm. Cảm ơn bạn — hồ sơ đã đóng."
+  }
+ },
+ "decided_abusive_reporter": {
+  "title": {"en":"Your report was found abusive","vi":"Báo cáo của bạn bị xác định là sai sự thật"},
+  "body": {
+   "en": "Our review found this report false or abusive. Repeated false reports restrict your account.",
+   "vi": "Kết quả xem xét cho thấy báo cáo sai sự thật. Báo cáo sai nhiều lần sẽ khiến tài khoản bị hạn chế."
+  }
+ },
+ "decided_closed_respondent": {
+  "title": {"en":"Dispute case closed — no action","vi":"Hồ sơ khiếu nại đã đóng — không xử lý"},
+  "body": {"en":"A case concerning you was closed with no action against you.","vi":"Hồ sơ liên quan đến bạn đã đóng và không có xử lý nào đối với bạn."}
+ },
+ "withdrawn_respondent": {
+  "title": {"en":"Dispute case withdrawn","vi":"Hồ sơ khiếu nại đã được rút lại"},
+  "body": {"en":"The reporter withdrew the case concerning you. No action was taken.","vi":"Người báo cáo đã rút hồ sơ liên quan đến bạn. Không có xử lý nào."}
+ }
+}

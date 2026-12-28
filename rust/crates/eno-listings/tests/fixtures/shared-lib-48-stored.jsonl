@@ -1,0 +1,24 @@
+{"in":"null","null":true}
+{"in":"{}","url":""}
+{"in":"[]","url":""}
+{"in":"5","url":""}
+{"in":"\"x\"","url":""}
+{"in":"true","url":""}
+{"in":"{"}
+{"in":""}
+{"in":"undefined"}
+{"in":"{\"category\":5,\"q\":0,\"brand\":false,\"model\":true}","url":"category=5&model=true"}
+{"in":"{\"category\":\"rentals\",\"homesOnly\":\"no\",\"priceMin\":\"5\",\"priceMax\":null}","url":"category=rentals&homes=1"}
+{"in":"{\"priceMin\":0,\"priceMax\":1e21,\"category\":\"\"}","url":"priceMin=0&priceMax=1e%2B21"}
+{"in":"{\"attrs\":null}","url":""}
+{"in":"{\"attrs\":[]}","url":""}
+{"in":"{\"attrs\":[\"a\",null,2]}","url":"attr_0=a&attr_1=null&attr_2=2"}
+{"in":"{\"attrs\":\"ab😀\"}","url":"attr_0=a&attr_1=b&attr_2=%EF%BF%BD&attr_3=%EF%BF%BD"}
+{"in":"{\"attrs\":5}","url":""}
+{"in":"{\"attrs\":{\"2\":1,\"b\":null,\"a\":\"\",\"1\":{},\"c\":[1,[2,null]]}}","url":"attr_1=%5Bobject+Object%5D&attr_2=1&attr_b=null&attr_a=&attr_c=1%2C2%2C"}
+{"in":"{\"category\":[\"vehicles\"],\"attrs\":{\"year\":\"2020-\"}}","url":"category=vehicles&range_year=2020-"}
+{"in":"{\"category\":\"vehicles\",\"subcategory\":\"all\",\"attrs\":{\"year\":\"2020-\",\"mileage\":\"-5000\"}}","url":"category=vehicles&subcategory=all&range_year=2020-&range_mileageKm=-5000"}
+{"in":"{\"listingType\":{},\"district\":[\"d1\",null],\"condition\":1.5}","url":"type=%5Bobject+Object%5D&district=d1%2C&condition=1.5"}
+{"in":"{\"q\":\"a b+c\",\"category\":\"rentals\",\"homesOnly\":true,\"subcategory\":\"apartment-rental\",\"district\":\"d1\",\"priceMax\":12000000,\"attrs\":{\"bedrooms\":\"1\"}}","url":"category=rentals&subcategory=apartment-rental&homes=1&q=a+b%2Bc&district=d1&priceMax=12000000&attr_bedrooms=1"}
+{"in":"{\"q\":\"\\ud83d\"}","url":"q=%EF%BF%BD"}
+{"in":"{\"priceMin\":-0,\"priceMax\":1.5e-7}","url":"priceMin=0&priceMax=1.5e-7"}

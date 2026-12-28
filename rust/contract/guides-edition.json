@@ -1,0 +1,12 @@
+{
+ "banned": {
+  "source": "\\bvisas?\\b|\\be-?visas?\\b|evisa|th\\u1ECB\\s+th\\u1EF1c|itinerar|paypal|residence\\s+card|residence\\s+permit|\\bTRCs?\\b|immigration|nh\\u1EADp\\s+c\\u1EA3nh|(?:th\\u1EBB|gi\\u1EA5y\\s+ph\\u00E9p|gia\\s+h\\u1EA1n)\\s+t\\u1EA1m\\s+tr\\u00FA|overstay|border\\s+run|entry\\s+permit|exit\\s+permit|extend\\s+your\\s+stay|extend(?:ing)?\\s+(?:your\\s+|a\\s+|the\\s+)?temporary\\s+residence|temporary\\s+residence\\s+extension|sponsorship\\s+letter",
+  "flags": "i"
+ },
+ "exceptions": [
+  [
+   "evisa-saigon-work-permit-and-trc-ho-chi-minh-city",
+   [{"source":"(^|[\\s[(*_~`\"'\\u201C\\u2018\\u00AB\\u00BB\\u201E\\u201A\\u00BF\\u00A1\\u300C\\u300E\\u3010\\p{sc=Han}\\p{sc=Hiragana}\\p{sc=Katakana}\\p{sc=Hangul}\\p{sc=Thai}\\p{sc=Lao}\\p{sc=Khmer}\\p{sc=Myanmar}])evisa[ \\t]+saigon(?=(?:['\\u2019]s)?(?:\\]\\(\\/evisasaigon\\/?\\))?(?:[)\\]*_`\"'\\u201D\\u2019\\u201C\\u00BB\\u00AB\\u2039\\u203A,;:!?\\u2026\\u2014\\u2013\\u300D\\u300F\\u3011\\u3001\\u3002.]*(?:\\s|$|[\\u2014\\u2013])|[)\\]*_`\"'\\u201D\\u2019\\u201C\\u00BB\\u00AB\\u2039\\u203A,;:!?\\u2026\\u2014\\u2013\\u300D\\u300F\\u3011\\u3001\\u3002]*[\\p{sc=Han}\\p{sc=Hiragana}\\p{sc=Katakana}\\p{sc=Hangul}\\p{sc=Thai}\\p{sc=Lao}\\p{sc=Khmer}\\p{sc=Myanmar}](?![\\p{L}\\p{N}\\p{M}\\p{DI}_-]{0,12}(?:[.@:/]|\\[\\.\\])[\\s\\p{DI}]*[\\p{L}\\p{N}])))(?![)\\]*_`\"'\\u201D\\u2019\\u201C\\u00BB\\u00AB\\u2039\\u203A,;:!?\\u2026\\u2014\\u2013\\u300D\\u300F\\u3011\\u3001\\u3002.]*[\\s\\p{DI}]+[.@\\u3002])","flags":"gimu"},{"source":"^([a-z0-9-]*?)evisa-saigon(?=[a-z0-9-]*$)","flags":"gimu"},{"source":"(\\])\\(\\/evisasaigon\\/?\\)","flags":"giu"},{"source":"\\bTRCs?\\b","flags":"giu"},{"source":"\\btemporary\\s+residence\\s+cards?\\b","flags":"giu"},{"source":"(permanent\\s+residence\\s+cards?)|\\bresidence\\s+cards?\\b","flags":"giu"},{"source":"th\\u1EBB\\s+t\\u1EA1m\\s+tr\\u00FA","flags":"giu"}]
+  ]
+ ]
+}

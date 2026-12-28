@@ -2,7 +2,7 @@
 //!
 //! `/auth.md`: how a machine signs in here. Nothing is read from the request. The text is the answer of the TypeScript `GET`,
 //! exported to `rust/contract/auth-md.json` with the two addresses left open; `export.ts --check` holds that file to the
-//! TypeScript. It opens with its heading, never with a frontmatter block. The public address is rewritten to `/md/auth`
+//! TypeScript, and the tests hold it to the limits, lifetimes and scopes this service enforces. It opens with its heading, never with a frontmatter block. The public address is rewritten to `/md/auth`
 //! in front of this route.
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -11,6 +11,7 @@ use std::sync::LazyLock;
 use axum::{Router, response::Response};
 use eno_base::md_markdown_response::{markdown_response, site_origin};
 use eno_guard::{bare_500, only_get};
+use eno_oauth::oauth::OAuth;
 use serde::Deserialize;
 
 /// Where the export left the site's address out.
@@ -35,11 +36,10 @@ pub fn auth_markdown(site_origin: &str) -> Option<String> {
 }
 
 fn filled(text: &str, site_origin: &str) -> String {
-    // `MCP_RESOURCE` of `src/lib/api/oauth-grant.ts`: the issuer, which has no slash at its end, and the path.
-    let mcp = format!("{}/api/mcp", site_origin.trim_end_matches('/'));
+    let oauth = OAuth::new(site_origin, None);
     // An address that looks like a mark stays as it is.
     let parts = text.split(ORIGIN_MARK);
-    let parts = parts.map(|part| part.replace(MCP_MARK, &mcp));
+    let parts = parts.map(|part| part.replace(MCP_MARK, oauth.mcp_resource()));
     parts.collect::<Vec<_>>().join(site_origin)
 }
 
@@ -69,6 +69,7 @@ mod tests {
         http::{Method, Request, header},
     };
     use eno_guard::as_next_sends;
+    use eno_oauth::{agent_auth, auth, oauth, oauth_grant};
     use tower::ServiceExt;
 
     use super::*;
@@ -144,6 +145,74 @@ mod tests {
         assert_eq!(auth_markdown("https://a.example/").as_deref(), Some(&*body));
         let got = read(auth_document("https://a.example/")).await;
         assert_eq!(got, (contract.status, contract.headers, body));
+    }
+
+    /// The TypeScript route builds its text from the constants it enforces; here a changed one fails until it is exported again.
+    #[test]
+    fn it_says_what_this_service_enforces() {
+        let text = auth_markdown("https://eno.vn").unwrap();
+        let ttl = oauth::TOKEN_TTL_SECONDS;
+        let window = oauth::TOKEN_RATE_WINDOW_SEC;
+        let days = oauth_grant::GRANT_MAX_AGE_SECONDS / 86_400;
+        let poll = agent_auth::POLL_INTERVAL_SECONDS;
+        let claim = agent_auth::CLAIM_GRANT;
+        let bearer = agent_auth::JWT_BEARER_GRANT;
+        let identity = agent_auth::IDENTITY_PATH;
+        let claim_path = agent_auth::CLAIM_PATH;
+        let page = agent_auth::VERIFICATION_PATH;
+        let scopes = oauth_grant::DEFAULT_SIGN_IN_SCOPES;
+        for said in [
+            format!("exchanged for a {ttl}-second token"),
+            format!("\"expires_in\": {ttl},"),
+            format!("until it expires, within {ttl} seconds"),
+            format!("| {} / {window}s | caller IP |", oauth::TOKEN_RATE_PER_IP),
+            format!(
+                "| {} / {window}s | `client_id`",
+                oauth::TOKEN_RATE_PER_CLIENT
+            ),
+            format!(
+                "authenticated | {} requests / {}s |",
+                auth::API_RATE_PER_MIN,
+                auth::API_RATE_WINDOW_SEC
+            ),
+            format!("limited to {} per minute per IP", auth::ANON_RATE_PER_MIN),
+            format!("valid for {} seconds;", oauth_grant::CONSENT_TTL_SECONDS),
+            format!("lives\n  {} seconds", oauth_grant::CODE_TTL_SECONDS),
+            format!("ends {days} days after"),
+            format!("past {days} days"),
+            format!(
+                "\"post_claim_scopes\": {},",
+                serde_json::to_string(&scopes).unwrap()
+            ),
+            format!("asks for `{}`", scopes.join(" ")),
+            format!("\"interval\": {poll} }}"),
+            format!("`interval` ({poll} s)"),
+            format!("Add {poll} seconds."),
+            format!("one per {poll}s"),
+            format!("at most\n  {} codes", agent_auth::MAX_ATTEMPTS),
+            format!("At most {} registrations", agent_auth::IDENTITY_RATE_PER_IP),
+            format!(
+                "| `POST {identity}` | {} / hour |",
+                agent_auth::IDENTITY_RATE_PER_IP
+            ),
+            format!("`{claim}`, `{bearer}`"),
+            format!("grant_type={claim}&"),
+            format!("grant_type={bearer}&"),
+            format!("\"identity_endpoint\": \"https://eno.vn{identity}\""),
+            format!("\"claim_endpoint\": \"https://eno.vn{claim_path}\""),
+            format!("\"claim_url\": \"{claim_path}\""),
+            format!("\"verification_uri\": \"https://eno.vn{page}\""),
+        ] {
+            assert!(text.contains(&said), "{said}");
+        }
+        let (_, table) = text.split_once("| Scope | What it permits |\n").unwrap();
+        let (table, _) = table.split_once("\n\n").unwrap();
+        let rows: Vec<&str> = table
+            .lines()
+            .skip(1)
+            .map(|row| row.split('`').nth(1).unwrap())
+            .collect();
+        assert_eq!(rows, oauth::SIGN_IN_SCOPES);
     }
 
     /// `agent-discovery.test.ts`: a check of the document looks for a heading first, and the steps come in this order.

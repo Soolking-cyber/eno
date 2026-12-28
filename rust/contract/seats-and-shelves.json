@@ -1,0 +1,12 @@
+{
+ "reviewSeatsSha256": [
+  "16bf01e95e9c835b142247c2af77b363ad2867c564330dd422d11538e8d153c5",
+  "5361f50c70e2171010343613ddbfe4a1bb4492446dc1a95ba58b9318beb0bf4c",
+  "88b47ad6105c5c0b685ec6050d2a58d9a89203b3adeab1c969316f7b62a46c5c",
+  "73255f118df2551e963b5dd5fcc33c7d24ede22c8fab9d5cc269ab18f895f477"
+ ],
+ "reviewSeatHeldNote": "review-seat:held",
+ "reviewSeatListing": {"en":"Listings from this account are not shown publicly.","vi":"Tin đăng của tài khoản này không hiển thị công khai."},
+ "retiredNavCategories": ["pets","books-stationery","hobbies-sports"],
+ "unlinkedCategories": ["property","moving-sale","community-events","sports","pets","books-stationery","hobbies-sports"]
+}

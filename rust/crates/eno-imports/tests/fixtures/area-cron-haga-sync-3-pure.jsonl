@@ -1,0 +1,317 @@
+{"fn":"haga_url","args":["/a.html"],"out":"https://hagasmartech.com/a.html"}
+{"fn":"haga_url","args":["/A-b.HTML"],"out":"https://hagasmartech.com/A-b.HTML"}
+{"fn":"haga_url","args":["/a"],"out":"https://hagasmartech.com/a"}
+{"fn":"haga_url","args":["/a.htm"],"out":"https://hagasmartech.com/a.htm"}
+{"fn":"haga_url","args":["/a/b.html"],"out":"https://hagasmartech.com/a/b.html"}
+{"fn":"haga_url","args":["/x.html\n"],"out":"https://hagasmartech.com/x.html\n"}
+{"fn":"haga_url","args":["/-a.html"],"out":"https://hagasmartech.com/-a.html"}
+{"fn":"haga_url","args":["/a--.html"],"out":"https://hagasmartech.com/a--.html"}
+{"fn":"haga_url","args":["/ſ.html"],"out":"https://hagasmartech.com/ſ.html"}
+{"fn":"haga_url","args":["/K.html"],"out":"https://hagasmartech.com/K.html"}
+{"fn":"haga_url","args":["/a.html?x"],"out":"https://hagasmartech.com/a.html?x"}
+{"fn":"haga_url","args":["//evil.example/x"],"out":null}
+{"fn":"haga_url","args":["@evil.example/x"],"out":null}
+{"fn":"haga_url","args":["/\\evil.example/x"],"out":null}
+{"fn":"haga_url","args":["/\t/evil.example/x"],"out":null}
+{"fn":"haga_url","args":["/\n\\evil"],"out":null}
+{"fn":"haga_url","args":["https://evil.example/x.jpg"],"out":null}
+{"fn":"haga_url","args":["x.jpg"],"out":null}
+{"fn":"haga_url","args":[""],"out":null}
+{"fn":"haga_url","args":["/"],"out":"https://hagasmartech.com/"}
+{"fn":"haga_url","args":["/UserFile/a b.jpg"],"out":"https://hagasmartech.com/UserFile/a b.jpg"}
+{"fn":"haga_url","args":["/a/../b"],"out":"https://hagasmartech.com/a/../b"}
+{"fn":"haga_url","args":["/%2F%2Fevil"],"out":"https://hagasmartech.com/%2F%2Fevil"}
+{"fn":"haga_url","args":["/..//evil"],"out":"https://hagasmartech.com/..//evil"}
+{"fn":"haga_url","args":["/service-iphone-screen.html"],"out":"https://hagasmartech.com/service-iphone-screen.html"}
+{"fn":"haga_url","args":["/service-iphone-screen-2.html"],"out":"https://hagasmartech.com/service-iphone-screen-2.html"}
+{"fn":"haga_url","args":["/service-laptop-other-3.html"],"out":"https://hagasmartech.com/service-laptop-other-3.html"}
+{"fn":"haga_url","args":["/service-unknown.html"],"out":"https://hagasmartech.com/service-unknown.html"}
+{"fn":"haga_url","args":["/service-watch.html"],"out":"https://hagasmartech.com/service-watch.html"}
+{"fn":"haga_url","args":["/service-watch-.html"],"out":"https://hagasmartech.com/service-watch-.html"}
+{"fn":"haga_url","args":["/sua-face-id-iphone-11"],"out":"https://hagasmartech.com/sua-face-id-iphone-11"}
+{"fn":"haga_url","args":["/ask.html"],"out":"https://hagasmartech.com/ask.html"}
+{"fn":"haga_url","args":["/weird"],"out":"https://hagasmartech.com/weird"}
+{"fn":"haga_url","args":["/é.html"],"out":"https://hagasmartech.com/é.html"}
+{"fn":"haga_url","args":["/a.html#f"],"out":"https://hagasmartech.com/a.html#f"}
+{"fn":"haga_url","args":["/:80/x"],"out":"https://hagasmartech.com/:80/x"}
+{"fn":"used_external_id","args":["/a.html"],"out":"hagasmartech:a"}
+{"fn":"used_external_id","args":["/A-b.HTML"],"out":"hagasmartech:A-b"}
+{"fn":"used_external_id","args":["/a"],"out":null}
+{"fn":"used_external_id","args":["/a.htm"],"out":null}
+{"fn":"used_external_id","args":["/a/b.html"],"out":null}
+{"fn":"used_external_id","args":["/x.html\n"],"out":null}
+{"fn":"used_external_id","args":["/-a.html"],"out":null}
+{"fn":"used_external_id","args":["/a--.html"],"out":"hagasmartech:a--"}
+{"fn":"used_external_id","args":["/ſ.html"],"out":null}
+{"fn":"used_external_id","args":["/K.html"],"out":"hagasmartech:K"}
+{"fn":"used_external_id","args":["/a.html?x"],"out":null}
+{"fn":"used_external_id","args":["//evil.example/x"],"out":null}
+{"fn":"used_external_id","args":["@evil.example/x"],"out":null}
+{"fn":"used_external_id","args":["/\\evil.example/x"],"out":null}
+{"fn":"used_external_id","args":["/\t/evil.example/x"],"out":null}
+{"fn":"used_external_id","args":["/\n\\evil"],"out":null}
+{"fn":"used_external_id","args":["https://evil.example/x.jpg"],"out":null}
+{"fn":"used_external_id","args":["x.jpg"],"out":null}
+{"fn":"used_external_id","args":[""],"out":null}
+{"fn":"used_external_id","args":["/"],"out":null}
+{"fn":"used_external_id","args":["/UserFile/a b.jpg"],"out":null}
+{"fn":"used_external_id","args":["/a/../b"],"out":null}
+{"fn":"used_external_id","args":["/%2F%2Fevil"],"out":null}
+{"fn":"used_external_id","args":["/..//evil"],"out":null}
+{"fn":"used_external_id","args":["/service-iphone-screen.html"],"out":null}
+{"fn":"used_external_id","args":["/service-iphone-screen-2.html"],"out":null}
+{"fn":"used_external_id","args":["/service-laptop-other-3.html"],"out":null}
+{"fn":"used_external_id","args":["/service-unknown.html"],"out":"hagasmartech:service-unknown"}
+{"fn":"used_external_id","args":["/service-watch.html"],"out":null}
+{"fn":"used_external_id","args":["/service-watch-.html"],"out":"hagasmartech:service-watch-"}
+{"fn":"used_external_id","args":["/sua-face-id-iphone-11"],"out":null}
+{"fn":"used_external_id","args":["/ask.html"],"out":"hagasmartech:ask"}
+{"fn":"used_external_id","args":["/weird"],"out":null}
+{"fn":"used_external_id","args":["/é.html"],"out":null}
+{"fn":"used_external_id","args":["/a.html#f"],"out":null}
+{"fn":"used_external_id","args":["/:80/x"],"out":null}
+{"fn":"repair_path","args":["/a.html"],"out":true}
+{"fn":"repair_path","args":["/A-b.HTML"],"out":true}
+{"fn":"repair_path","args":["/a"],"out":true}
+{"fn":"repair_path","args":["/a.htm"],"out":false}
+{"fn":"repair_path","args":["/a/b.html"],"out":false}
+{"fn":"repair_path","args":["/x.html\n"],"out":false}
+{"fn":"repair_path","args":["/-a.html"],"out":false}
+{"fn":"repair_path","args":["/a--.html"],"out":true}
+{"fn":"repair_path","args":["/ſ.html"],"out":false}
+{"fn":"repair_path","args":["/K.html"],"out":true}
+{"fn":"repair_path","args":["/a.html?x"],"out":false}
+{"fn":"repair_path","args":["//evil.example/x"],"out":false}
+{"fn":"repair_path","args":["@evil.example/x"],"out":false}
+{"fn":"repair_path","args":["/\\evil.example/x"],"out":false}
+{"fn":"repair_path","args":["/\t/evil.example/x"],"out":false}
+{"fn":"repair_path","args":["/\n\\evil"],"out":false}
+{"fn":"repair_path","args":["https://evil.example/x.jpg"],"out":false}
+{"fn":"repair_path","args":["x.jpg"],"out":false}
+{"fn":"repair_path","args":[""],"out":false}
+{"fn":"repair_path","args":["/"],"out":false}
+{"fn":"repair_path","args":["/UserFile/a b.jpg"],"out":false}
+{"fn":"repair_path","args":["/a/../b"],"out":false}
+{"fn":"repair_path","args":["/%2F%2Fevil"],"out":false}
+{"fn":"repair_path","args":["/..//evil"],"out":false}
+{"fn":"repair_path","args":["/service-iphone-screen.html"],"out":true}
+{"fn":"repair_path","args":["/service-iphone-screen-2.html"],"out":true}
+{"fn":"repair_path","args":["/service-laptop-other-3.html"],"out":true}
+{"fn":"repair_path","args":["/service-unknown.html"],"out":true}
+{"fn":"repair_path","args":["/service-watch.html"],"out":true}
+{"fn":"repair_path","args":["/service-watch-.html"],"out":true}
+{"fn":"repair_path","args":["/sua-face-id-iphone-11"],"out":true}
+{"fn":"repair_path","args":["/ask.html"],"out":true}
+{"fn":"repair_path","args":["/weird"],"out":true}
+{"fn":"repair_path","args":["/é.html"],"out":false}
+{"fn":"repair_path","args":["/a.html#f"],"out":false}
+{"fn":"repair_path","args":["/:80/x"],"out":false}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-screen"],"out":{"key":"iphone-screen","part":1}}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-screen-"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-screen-007"],"out":{"key":"iphone-screen","part":7}}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-housing-12"],"out":{"key":"iphone-housing","part":12}}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-housing-٢"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-camera-0"],"out":{"key":"iphone-camera","part":0}}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-camera-2-3"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-board-2"],"out":{"key":"iphone-board","part":2}}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-board-a"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-charging"],"out":{"key":"iphone-charging","part":1}}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-charging-"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-charging-007"],"out":{"key":"iphone-charging","part":7}}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-battery-12"],"out":{"key":"iphone-battery","part":12}}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-battery-٢"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-parts-0"],"out":{"key":"iphone-parts","part":0}}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-parts-2-3"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-care-2"],"out":{"key":"iphone-care","part":2}}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-care-a"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-samsung-screen"],"out":{"key":"samsung-screen","part":1}}
+{"fn":"group_part_of","args":["hagasmartech:service-samsung-screen-"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-samsung-screen-007"],"out":{"key":"samsung-screen","part":7}}
+{"fn":"group_part_of","args":["hagasmartech:service-samsung-other-12"],"out":{"key":"samsung-other","part":12}}
+{"fn":"group_part_of","args":["hagasmartech:service-samsung-other-٢"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-macbook-screen-0"],"out":{"key":"macbook-screen","part":0}}
+{"fn":"group_part_of","args":["hagasmartech:service-macbook-screen-2-3"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-macbook-other-2"],"out":{"key":"macbook-other","part":2}}
+{"fn":"group_part_of","args":["hagasmartech:service-macbook-other-a"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-ipad-screen"],"out":{"key":"ipad-screen","part":1}}
+{"fn":"group_part_of","args":["hagasmartech:service-ipad-screen-"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-ipad-screen-007"],"out":{"key":"ipad-screen","part":7}}
+{"fn":"group_part_of","args":["hagasmartech:service-ipad-other-12"],"out":{"key":"ipad-other","part":12}}
+{"fn":"group_part_of","args":["hagasmartech:service-ipad-other-٢"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-watch-0"],"out":{"key":"watch","part":0}}
+{"fn":"group_part_of","args":["hagasmartech:service-watch-2-3"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-laptop-screen-2"],"out":{"key":"laptop-screen","part":2}}
+{"fn":"group_part_of","args":["hagasmartech:service-laptop-screen-a"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-laptop-battery"],"out":{"key":"laptop-battery","part":1}}
+{"fn":"group_part_of","args":["hagasmartech:service-laptop-battery-"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-laptop-battery-007"],"out":{"key":"laptop-battery","part":7}}
+{"fn":"group_part_of","args":["hagasmartech:service-laptop-other-12"],"out":{"key":"laptop-other","part":12}}
+{"fn":"group_part_of","args":["hagasmartech:service-laptop-other-٢"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-unknown-0"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-unknown-2-3"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-screen-x-2"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-iphone-screen-x-a"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service-"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service--"],"out":null}
+{"fn":"group_part_of","args":["hagasmartech:service--007"],"out":null}
+{"fn":"group_part_of","args":[""],"out":null}
+{"fn":"used_path_of","args":["hagasmartech:x"],"out":"/x.html"}
+{"fn":"used_path_of","args":["service-iphone-screen"],"out":"/e-screen.html"}
+{"fn":"used_path_of","args":["hagasmartech:iphone-screen"],"out":"/iphone-screen.html"}
+{"fn":"used_path_of","args":[""],"out":"/.html"}
+{"fn":"stall_of","args":[null,39,"2026-12-17T21:00:00.000Z"],"out":{"nights":0,"waiting":39,"at":"2026-12-17T21:00:00.000Z"}}
+{"fn":"stall_of","args":[{"nights":2,"waiting":0,"at":"2026-12-18T19:40:00.000Z"},0,"x"],"out":{"nights":0,"waiting":0,"at":"x"}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":39},39,"x"],"out":{"nights":2,"waiting":39,"at":"x"}}
+{"fn":"stall_of","args":[null,40,"2026-12-17"],"out":{"nights":0,"waiting":40,"at":"2026-12-17"}}
+{"fn":"stall_of","args":[{"nights":2,"waiting":39,"at":""},0,"x"],"out":{"nights":0,"waiting":0,"at":"x"}}
+{"fn":"stall_of","args":[{"nights":3,"waiting":40},1,"2026-12-18T"],"out":{"nights":0,"waiting":1,"at":"2026-12-18T"}}
+{"fn":"stall_of","args":[{"nights":0,"waiting":39},39,"2026-12-18T"],"out":{"nights":1,"waiting":39,"at":"2026-12-18T"}}
+{"fn":"stall_of","args":[{"nights":0,"waiting":1},41,"N1"],"out":{"nights":1,"waiting":41,"at":"N1"}}
+{"fn":"stall_of","args":[null,1,""],"out":{"nights":0,"waiting":1,"at":""}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":40,"at":"2026-12-18T"},41,"N1"],"out":{"nights":2,"waiting":41,"at":"N1"}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":40,"at":""},0,"2026-12-17"],"out":{"nights":0,"waiting":0,"at":"2026-12-17"}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":1,"at":"2026-12-18T"},0,""],"out":{"nights":0,"waiting":0,"at":""}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":1},1,"x"],"out":{"nights":2,"waiting":1,"at":"x"}}
+{"fn":"stall_of","args":[null,0,"2026-12-17"],"out":{"nights":0,"waiting":0,"at":"2026-12-17"}}
+{"fn":"stall_of","args":[null,0,"2026-12-17"],"out":{"nights":0,"waiting":0,"at":"2026-12-17"}}
+{"fn":"stall_of","args":[{"nights":3,"waiting":1},40,"2026-12-17"],"out":{"nights":4,"waiting":40,"at":"2026-12-17"}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":0,"at":"2026-12-18T"},40,"2026-12-18T19:40:00.000Z"],"out":{"nights":0,"waiting":40,"at":"2026-12-18T19:40:00.000Z"}}
+{"fn":"stall_of","args":[null,0,"2026-12-17T19:40:00.000Z"],"out":{"nights":0,"waiting":0,"at":"2026-12-17T19:40:00.000Z"}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":39},0,""],"out":{"nights":0,"waiting":0,"at":""}}
+{"fn":"stall_of","args":[{"nights":0,"waiting":40,"at":"2026-12-18T"},1,""],"out":{"nights":0,"waiting":1,"at":""}}
+{"fn":"stall_of","args":[{"nights":2,"waiting":41,"at":"2026-12-17T21:00:00.000Z"},40,"2026-12-17"],"out":{"nights":0,"waiting":40,"at":"2026-12-17"}}
+{"fn":"stall_of","args":[null,1,""],"out":{"nights":0,"waiting":1,"at":""}}
+{"fn":"stall_of","args":[null,41,""],"out":{"nights":0,"waiting":41,"at":""}}
+{"fn":"stall_of","args":[null,39,"2026-12-17"],"out":{"nights":0,"waiting":39,"at":"2026-12-17"}}
+{"fn":"stall_of","args":[null,1,"2026-12-17"],"out":{"nights":0,"waiting":1,"at":"2026-12-17"}}
+{"fn":"stall_of","args":[{"nights":2,"waiting":40,"at":"2026-12-17"},40,"2026-12-17"],"out":{"nights":3,"waiting":40,"at":"2026-12-17"}}
+{"fn":"stall_of","args":[{"nights":2,"waiting":40,"at":"2026-12-17T21:00:00.000Z"},0,""],"out":{"nights":0,"waiting":0,"at":""}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":1,"at":""},1,"2026-12-17T19:40:00.000Z"],"out":{"nights":2,"waiting":1,"at":"2026-12-17T19:40:00.000Z"}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":1,"at":"2026-12-17T19:40:00.000Z"},1,""],"out":{"nights":2,"waiting":1,"at":""}}
+{"fn":"stall_of","args":[{"nights":0,"waiting":39,"at":"2026-12-17T19:40:00.000Z"},40,"x"],"out":{"nights":1,"waiting":40,"at":"x"}}
+{"fn":"stall_of","args":[{"nights":2,"waiting":1,"at":"2026-12-17"},39,"2026-12-18T19:40:00.000Z"],"out":{"nights":3,"waiting":39,"at":"2026-12-18T19:40:00.000Z"}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":39,"at":"2026-12-17"},41,""],"out":{"nights":2,"waiting":41,"at":""}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":39,"at":"2026-12-17T21:00:00.000Z"},41,"x"],"out":{"nights":2,"waiting":41,"at":"x"}}
+{"fn":"stall_of","args":[null,40,"2026-12-17"],"out":{"nights":0,"waiting":40,"at":"2026-12-17"}}
+{"fn":"stall_of","args":[{"nights":2,"waiting":1,"at":"2026-12-18T"},0,"2026-12-18T19:40:00.000Z"],"out":{"nights":0,"waiting":0,"at":"2026-12-18T19:40:00.000Z"}}
+{"fn":"stall_of","args":[{"nights":1,"waiting":40},1,"N1"],"out":{"nights":0,"waiting":1,"at":"N1"}}
+{"fn":"stall_of","args":[{"nights":2,"waiting":1},39,"2026-12-17T21:00:00.000Z"],"out":{"nights":3,"waiting":39,"at":"2026-12-17T21:00:00.000Z"}}
+{"fn":"stall_of","args":[{"nights":3,"waiting":1,"at":"2026-12-18T"},0,"2026-12-17T19:40:00.000Z"],"out":{"nights":0,"waiting":0,"at":"2026-12-17T19:40:00.000Z"}}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html"],{"v":1,"listed":0,"items":{"/p2.html":{"at":"2026-12-16T00:00:00.000Z","refused":"x"},"/p3.html":{"at":"2026-11-01T00:00:00Z","refused":"x"}}},1797465600000,3],"out":["/p0.html","/p1.html","/p3.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html","/p4.html","/p5.html","/p6.html"],{"v":1,"listed":0,"items":{"/p1.html":{"at":"2026-12-16T00:00:00.000Z","refused":"x"},"/p2.html":{"at":"2026-12-02T23:59:59.999Z","refused":"x"},"/p6.html":{"at":"2026-12-02T23:59:59.999Z","refused":"x"}}},1797465600000,120],"out":["/p0.html","/p3.html","/p4.html","/p5.html","/p2.html","/p6.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html","/p4.html","/p5.html"],{"v":1,"listed":0,"items":{"/p0.html":{"at":"junk","refused":"x"},"/p3.html":{"at":"2026-12-16T00:00:00.000Z","refused":"x"},"/p4.html":{"at":"2026-11-01T00:00:00Z","refused":"x"},"/p5.html":{"at":"","refused":"x"}}},1797465600000,0],"out":[]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html"],{"v":1,"listed":0,"items":{"/p0.html":{"at":"2026-12-03T00:00:00.000Z","refused":"x"},"/p1.html":{"at":"N3","refused":"x"},"/p3.html":{"at":"junk","refused":"x"}}},1797465600000,3],"out":["/p2.html","/p1.html","/p3.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html"],{"v":1,"listed":0,"items":{"/p1.html":{"at":"2026-11-01T00:00:00Z","refused":"x"}}},1797465600000,120],"out":["/p0.html","/p1.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html","/p4.html","/p5.html","/p6.html"],{"v":1,"listed":0,"items":{"/p1.html":{"at":"2026-11-01T00:00:00Z","refused":"x"},"/p3.html":{"at":"2026-11-01T00:00:00Z","refused":"x"},"/p5.html":{"at":"2026-12-03T00:00:00.000Z","refused":"x"},"/p6.html":{"at":"2026-10-01T00:00:00.000Z","refused":"x"}}},1797465600000,120],"out":["/p0.html","/p2.html","/p4.html","/p6.html","/p1.html","/p3.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html","/p4.html","/p5.html","/p6.html"],{"v":1,"listed":0,"items":{"/p0.html":{"at":"2026-12-03T00:00:00.000Z","refused":"x"},"/p1.html":{"at":"2026-12-16T00:00:00.000Z","refused":"x"},"/p2.html":{"at":"","refused":"x"},"/p5.html":{"at":"N3","refused":"x"},"/p6.html":{"at":"","refused":"x"}}},1797465600000,120],"out":["/p3.html","/p4.html","/p2.html","/p5.html","/p6.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html","/p4.html","/p5.html","/p6.html"],{"v":1,"listed":0,"items":{"/p0.html":{"at":"2026-12-17","refused":"x"},"/p1.html":{"at":"2026-10-01T00:00:00.000Z","refused":"x"},"/p2.html":{"at":"N3","refused":"x"},"/p4.html":{"at":"2026-10-01T00:00:00.000Z","refused":"x"},"/p5.html":{"at":"2026-10-01T00:00:00.000Z","refused":"x"}}},1797465600000,0],"out":[]}
+{"fn":"services_to_read","args":[["/p0.html"],{"v":1,"listed":0,"items":{"/p0.html":{"at":"N3","refused":"x"}}},1797465600000,0],"out":[]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html","/p4.html","/p5.html","/p6.html"],{"v":1,"listed":0,"items":{"/p2.html":{"at":"2026-11-01T00:00:00Z","refused":"x"},"/p5.html":{"at":"2026-12-03T00:00:00.000Z","refused":"x"}}},1797465600000,3],"out":["/p0.html","/p1.html","/p3.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html","/p4.html","/p5.html","/p6.html"],{"v":1,"listed":0,"items":{"/p0.html":{"at":"2026-12-16T00:00:00.000Z","refused":"x"},"/p2.html":{"at":"","refused":"x"},"/p3.html":{"at":"2026-12-02T23:59:59.999Z","refused":"x"},"/p6.html":{"at":"2026-12-16T00:00:00.000Z","refused":"x"}}},1797465600000,3],"out":["/p1.html","/p4.html","/p5.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html"],{"v":1,"listed":0,"items":{"/p0.html":{"at":"N3","refused":"x"},"/p1.html":{"at":"N3","refused":"x"}}},1797465600000,1],"out":["/p0.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html","/p4.html","/p5.html","/p6.html","/p7.html"],{"v":1,"listed":0,"items":{"/p0.html":{"at":"N3","refused":"x"},"/p2.html":{"at":"2026-11-01T00:00:00Z","refused":"x"},"/p3.html":{"at":"2026-11-01T00:00:00Z","refused":"x"},"/p6.html":{"at":"2026-10-01T00:00:00.000Z","refused":"x"},"/p7.html":{"at":"2026-12-03T00:00:00.000Z","refused":"x"}}},1797465600000,1],"out":["/p1.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html","/p4.html","/p5.html","/p6.html","/p7.html","/p8.html","/p9.html","/p10.html","/p11.html","/p12.html","/p13.html","/p14.html","/p15.html","/p16.html","/p17.html","/p18.html","/p19.html","/p20.html","/p21.html","/p22.html","/p23.html","/p24.html","/p25.html","/p26.html","/p27.html","/p28.html","/p29.html"],{"v":1,"listed":30,"items":{"/p0.html":{"at":"junk","refused":"x"},"/p1.html":{"at":"2026-11-09T04:00:00.000Z","refused":"x"},"/p2.html":{"at":"2026-11-06T19:00:00.000Z","refused":"x"},"/p3.html":{"at":"junk","refused":"x"},"/p4.html":{"at":"2026-11-02T01:00:00.000Z","refused":"x"},"/p5.html":{"at":"2026-10-30T16:00:00.000Z","refused":"x"},"/p6.html":{"at":"junk","refused":"x"},"/p7.html":{"at":"2026-10-25T22:00:00.000Z","refused":"x"},"/p8.html":{"at":"2026-10-23T13:00:00.000Z","refused":"x"},"/p9.html":{"at":"junk","refused":"x"},"/p10.html":{"at":"2026-10-18T19:00:00.000Z","refused":"x"},"/p11.html":{"at":"2026-10-16T10:00:00.000Z","refused":"x"},"/p12.html":{"at":"junk","refused":"x"},"/p13.html":{"at":"2026-10-11T16:00:00.000Z","refused":"x"},"/p14.html":{"at":"2026-10-09T07:00:00.000Z","refused":"x"},"/p15.html":{"at":"junk","refused":"x"},"/p16.html":{"at":"2026-10-04T13:00:00.000Z","refused":"x"},"/p17.html":{"at":"2026-10-02T04:00:00.000Z","refused":"x"},"/p18.html":{"at":"junk","refused":"x"},"/p19.html":{"at":"2026-11-07T23:00:00.000Z","refused":"x"},"/p20.html":{"at":"2026-11-05T14:00:00.000Z","refused":"x"},"/p21.html":{"at":"junk","refused":"x"},"/p22.html":{"at":"2026-10-31T20:00:00.000Z","refused":"x"},"/p23.html":{"at":"2026-10-29T11:00:00.000Z","refused":"x"},"/p24.html":{"at":"junk","refused":"x"},"/p25.html":{"at":"2026-10-24T17:00:00.000Z","refused":"x"},"/p26.html":{"at":"2026-10-22T08:00:00.000Z","refused":"x"},"/p27.html":{"at":"junk","refused":"x"},"/p28.html":{"at":"2026-10-17T14:00:00.000Z","refused":"x"},"/p29.html":{"at":"2026-10-15T05:00:00.000Z","refused":"x"}}},1797465600000,120],"out":["/p0.html","/p3.html","/p6.html","/p9.html","/p12.html","/p15.html","/p18.html","/p21.html","/p24.html","/p27.html","/p17.html","/p16.html","/p14.html","/p13.html","/p29.html","/p11.html","/p28.html","/p10.html","/p26.html","/p8.html","/p25.html","/p7.html","/p23.html","/p5.html","/p22.html","/p4.html","/p20.html","/p2.html","/p19.html","/p1.html"]}
+{"fn":"services_to_read","args":[["/p0.html","/p1.html","/p2.html","/p3.html","/p4.html","/p5.html","/p6.html","/p7.html","/p8.html","/p9.html","/p10.html","/p11.html","/p12.html","/p13.html","/p14.html","/p15.html","/p16.html","/p17.html","/p18.html","/p19.html","/p20.html","/p21.html","/p22.html","/p23.html","/p24.html","/p25.html","/p26.html","/p27.html","/p28.html","/p29.html","/p30.html","/p31.html","/p32.html","/p33.html","/p34.html","/p35.html","/p36.html","/p37.html","/p38.html","/p39.html","/p40.html","/p41.html","/p42.html","/p43.html","/p44.html","/p45.html","/p46.html","/p47.html","/p48.html","/p49.html","/p50.html","/p51.html","/p52.html","/p53.html","/p54.html","/p55.html","/p56.html","/p57.html","/p58.html","/p59.html"],{"v":1,"listed":60,"items":{"/p0.html":{"at":"junk","refused":"x"},"/p1.html":{"at":"2026-11-09T04:00:00.000Z","refused":"x"},"/p2.html":{"at":"2026-11-06T19:00:00.000Z","refused":"x"},"/p3.html":{"at":"junk","refused":"x"},"/p4.html":{"at":"2026-11-02T01:00:00.000Z","refused":"x"},"/p5.html":{"at":"2026-10-30T16:00:00.000Z","refused":"x"},"/p6.html":{"at":"junk","refused":"x"},"/p7.html":{"at":"2026-10-25T22:00:00.000Z","refused":"x"},"/p8.html":{"at":"2026-10-23T13:00:00.000Z","refused":"x"},"/p9.html":{"at":"junk","refused":"x"},"/p10.html":{"at":"2026-10-18T19:00:00.000Z","refused":"x"},"/p11.html":{"at":"2026-10-16T10:00:00.000Z","refused":"x"},"/p12.html":{"at":"junk","refused":"x"},"/p13.html":{"at":"2026-10-11T16:00:00.000Z","refused":"x"},"/p14.html":{"at":"2026-10-09T07:00:00.000Z","refused":"x"},"/p15.html":{"at":"junk","refused":"x"},"/p16.html":{"at":"2026-10-04T13:00:00.000Z","refused":"x"},"/p17.html":{"at":"2026-10-02T04:00:00.000Z","refused":"x"},"/p18.html":{"at":"junk","refused":"x"},"/p19.html":{"at":"2026-11-07T23:00:00.000Z","refused":"x"},"/p20.html":{"at":"2026-11-05T14:00:00.000Z","refused":"x"},"/p21.html":{"at":"junk","refused":"x"},"/p22.html":{"at":"2026-10-31T20:00:00.000Z","refused":"x"},"/p23.html":{"at":"2026-10-29T11:00:00.000Z","refused":"x"},"/p24.html":{"at":"junk","refused":"x"},"/p25.html":{"at":"2026-10-24T17:00:00.000Z","refused":"x"},"/p26.html":{"at":"2026-10-22T08:00:00.000Z","refused":"x"},"/p27.html":{"at":"junk","refused":"x"},"/p28.html":{"at":"2026-10-17T14:00:00.000Z","refused":"x"},"/p29.html":{"at":"2026-10-15T05:00:00.000Z","refused":"x"},"/p30.html":{"at":"junk","refused":"x"},"/p31.html":{"at":"2026-10-10T11:00:00.000Z","refused":"x"},"/p32.html":{"at":"2026-10-08T02:00:00.000Z","refused":"x"},"/p33.html":{"at":"junk","refused":"x"},"/p34.html":{"at":"2026-10-03T08:00:00.000Z","refused":"x"},"/p35.html":{"at":"2026-11-11T12:00:00.000Z","refused":"x"},"/p36.html":{"at":"junk","refused":"x"},"/p37.html":{"at":"2026-11-06T18:00:00.000Z","refused":"x"},"/p38.html":{"at":"2026-11-04T09:00:00.000Z","refused":"x"},"/p39.html":{"at":"junk","refused":"x"},"/p40.html":{"at":"2026-10-30T15:00:00.000Z","refused":"x"},"/p41.html":{"at":"2026-10-28T06:00:00.000Z","refused":"x"},"/p42.html":{"at":"junk","refused":"x"},"/p43.html":{"at":"2026-10-23T12:00:00.000Z","refused":"x"},"/p44.html":{"at":"2026-10-21T03:00:00.000Z","refused":"x"},"/p45.html":{"at":"junk","refused":"x"},"/p46.html":{"at":"2026-10-16T09:00:00.000Z","refused":"x"},"/p47.html":{"at":"2026-10-14T00:00:00.000Z","refused":"x"},"/p48.html":{"at":"junk","refused":"x"},"/p49.html":{"at":"2026-10-09T06:00:00.000Z","refused":"x"},"/p50.html":{"at":"2026-10-06T21:00:00.000Z","refused":"x"},"/p51.html":{"at":"junk","refused":"x"},"/p52.html":{"at":"2026-10-02T03:00:00.000Z","refused":"x"},"/p53.html":{"at":"2026-11-10T07:00:00.000Z","refused":"x"},"/p54.html":{"at":"junk","refused":"x"},"/p55.html":{"at":"2026-11-05T13:00:00.000Z","refused":"x"},"/p56.html":{"at":"2026-11-03T04:00:00.000Z","refused":"x"},"/p57.html":{"at":"junk","refused":"x"},"/p58.html":{"at":"2026-10-29T10:00:00.000Z","refused":"x"},"/p59.html":{"at":"2026-10-27T01:00:00.000Z","refused":"x"}}},1797465600000,120],"out":["/p0.html","/p3.html","/p6.html","/p9.html","/p12.html","/p15.html","/p18.html","/p21.html","/p24.html","/p27.html","/p30.html","/p33.html","/p36.html","/p39.html","/p42.html","/p45.html","/p48.html","/p51.html","/p54.html","/p57.html","/p52.html","/p17.html","/p34.html","/p16.html","/p50.html","/p32.html","/p49.html","/p14.html","/p31.html","/p13.html","/p47.html","/p29.html","/p46.html","/p11.html","/p28.html","/p10.html","/p44.html","/p26.html","/p43.html","/p8.html","/p25.html","/p7.html","/p59.html","/p41.html","/p58.html","/p23.html","/p40.html","/p5.html","/p22.html","/p4.html","/p56.html","/p38.html","/p55.html","/p20.html","/p37.html","/p2.html","/p19.html","/p1.html","/p53.html","/p35.html"]}
+{"fn":"service_failed","args":[{"v":1,"items":{"/b.html":{"at":"N0","refused":"r"}},"listed":2,"extra":1}],"out":[{"path":"/c.html","why":"answered 301","at":"2026-12-17T19:40:00.000Z","out":{"setAside":false,"nights":1},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"N0\",\"refused\":\"r\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"}}}"},{"path":"/b.html","why":"answered 301","at":"2026-12-17","out":{"setAside":false,"nights":0},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"2026-12-17\",\"refused\":\"r\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"}}}"},{"path":"/b.html","why":"answered 301","at":"2026-12-17T21:00:00.000Z","out":{"setAside":false,"nights":0},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"2026-12-17T21:00:00.000Z\",\"refused\":\"r\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"}}}"},{"path":"/b.html","why":"answered 301","at":"2026-12-17","out":{"setAside":false,"nights":0},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"2026-12-17\",\"refused\":\"r\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"}}}"},{"path":"/c.html","why":"answered 503","at":"2026-12-17T19:40:00.000Z","out":{"setAside":false,"nights":1},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"2026-12-17\",\"refused\":\"r\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"}}}"},{"path":"/c.html","why":"answered 301","at":"2026-12-17T19:40:00.000Z","out":{"setAside":false,"nights":1},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"2026-12-17\",\"refused\":\"r\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"}}}"}]}
+{"fn":"service_failed","args":[{"v":1,"items":{"/b.html":{"at":"N0","titleVi":"t"}},"listed":2,"extra":1}],"out":[{"path":"/c.html","why":"answered 301","at":"2026-12-17T19:40:00.000Z","out":{"setAside":false,"nights":1},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"N0\",\"titleVi\":\"t\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"}}}"},{"path":"/a.html","why":"answered 301","at":"N1","out":{"setAside":false,"nights":1},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"N0\",\"titleVi\":\"t\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"},\"/a.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"N1\"}}}"},{"path":"/c.html","why":"answered 301","at":"2026-12-17T19:40:00.000Z","out":{"setAside":false,"nights":1},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"N0\",\"titleVi\":\"t\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"},\"/a.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"N1\"}}}"},{"path":"/a.html","why":"answered 503","at":"2026-12-17T21:00:00.000Z","out":{"setAside":false,"nights":2},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"N0\",\"titleVi\":\"t\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"},\"/a.html\":{\"nights\":2,\"why\":\"answered 503\",\"at\":\"2026-12-17T21:00:00.000Z\"}}}"},{"path":"/b.html","why":"answered 301","at":"x","out":{"setAside":false,"nights":0},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"N0\",\"titleVi\":\"t\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"},\"/a.html\":{\"nights\":2,\"why\":\"answered 503\",\"at\":\"2026-12-17T21:00:00.000Z\"}}}"},{"path":"/a.html","why":"answered 503","at":"2026-12-17","out":{"setAside":false,"nights":2},"cache":"{\"v\":1,\"items\":{\"/b.html\":{\"at\":\"N0\",\"titleVi\":\"t\"}},\"listed\":2,\"extra\":1,\"fails\":{\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-17T19:40:00.000Z\"},\"/a.html\":{\"nights\":2,\"why\":\"answered 503\",\"at\":\"2026-12-17T21:00:00.000Z\"}}}"}]}
+{"fn":"service_failed","args":[{"v":1,"listed":3,"items":{}}],"out":[{"path":"/a.html","why":"answered 301","at":"2026-12-18T19:40:00.000Z","out":{"setAside":false,"nights":1},"cache":"{\"v\":1,\"listed\":3,\"items\":{},\"fails\":{\"/a.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-18T19:40:00.000Z\"}}}"},{"path":"/b.html","why":"answered 503","at":"2026-12-18T19:40:00.000Z","out":{"setAside":false,"nights":1},"cache":"{\"v\":1,\"listed\":3,\"items\":{},\"fails\":{\"/a.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-18T19:40:00.000Z\"},\"/b.html\":{\"nights\":1,\"why\":\"answered 503\",\"at\":\"2026-12-18T19:40:00.000Z\"}}}"},{"path":"/c.html","why":"answered 301","at":"x","out":{"setAside":false,"nights":1},"cache":"{\"v\":1,\"listed\":3,\"items\":{},\"fails\":{\"/a.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"2026-12-18T19:40:00.000Z\"},\"/b.html\":{\"nights\":1,\"why\":\"answered 503\",\"at\":\"2026-12-18T19:40:00.000Z\"},\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"x\"}}}"},{"path":"/a.html","why":"answered 301","at":"x","out":{"setAside":false,"nights":2},"cache":"{\"v\":1,\"listed\":3,\"items\":{},\"fails\":{\"/a.html\":{\"nights\":2,\"why\":\"answered 301\",\"at\":\"x\"},\"/b.html\":{\"nights\":1,\"why\":\"answered 503\",\"at\":\"2026-12-18T19:40:00.000Z\"},\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"x\"}}}"},{"path":"/a.html","why":"answered 301","at":"","out":{"setAside":true,"nights":3},"cache":"{\"v\":1,\"listed\":3,\"items\":{\"/a.html\":{\"at\":\"\",\"refused\":\"answered 301, 3 nights running\"}},\"fails\":{\"/b.html\":{\"nights\":1,\"why\":\"answered 503\",\"at\":\"2026-12-18T19:40:00.000Z\"},\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"x\"}}}"},{"path":"/b.html","why":"answered 301","at":"2026-12-18T","out":{"setAside":false,"nights":1},"cache":"{\"v\":1,\"listed\":3,\"items\":{\"/a.html\":{\"at\":\"\",\"refused\":\"answered 301, 3 nights running\"}},\"fails\":{\"/b.html\":{\"nights\":1,\"why\":\"answered 503\",\"at\":\"2026-12-18T19:40:00.000Z\"},\"/c.html\":{\"nights\":1,\"why\":\"answered 301\",\"at\":\"x\"}}}"}]}
+{"fn":"svc_cache_of","args":[null],"out":"{\"v\":1,\"listed\":0,\"items\":{}}"}
+{"fn":"svc_cache_of","args":[{}],"out":"{\"v\":1,\"listed\":0,\"items\":{}}"}
+{"fn":"svc_cache_of","args":[{"v":2,"items":{}}],"out":"{\"v\":1,\"listed\":0,\"items\":{}}"}
+{"fn":"svc_cache_of","args":[{"v":1}],"out":"{\"v\":1,\"listed\":0,\"items\":{}}"}
+{"fn":"svc_cache_of","args":[{"v":1,"items":{},"listed":4,"stall":{"nights":1}}],"out":"{\"v\":1,\"items\":{},\"listed\":4,\"stall\":{\"nights\":1}}"}
+{"fn":"svc_cache_of","args":[{"items":{},"v":1,"zz":2}],"out":"{\"items\":{},\"v\":1,\"zz\":2}"}
+{"fn":"svc_cache_of","args":[[]],"out":"{\"v\":1,\"listed\":0,\"items\":{}}"}
+{"fn":"svc_cache_of","args":["x"],"out":"{\"v\":1,\"listed\":0,\"items\":{}}"}
+{"fn":"eno_title","args":["Other","Other",""],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (phần 2/3)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X – iPhone 16)",""],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X – iPhone 16)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X – iPhone 16)",""],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X – staff)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (phần 02/3)",""],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X –  – iPhone 11)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (part 1 of 2)",""],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (phần 2/3)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X – iPhone 16)","x\n"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X – iPhone 16)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X – iPhone 16)","x\n"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model ( )","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X –  – iPhone 11)","x\n"],"out":false}
+{"fn":"eno_title","args":["Other","Thay màn hình, mặt kính iPhone – giá theo từng đời máy x","# Prices by model\n- iPhone X screen: 1 đ\n- iPhone 11 screen: 2 đ\n- iPhone 13 x\nafter"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (phần 3/3)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X)","# Prices by model\n- iPhone X screen: 1 đ\n- iPhone 11 screen: 2 đ\n- iPhone 13 x\nafter"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X)","# Prices by model\n- iPhone X screen: 1 đ\n- iPhone 11 screen: 2 đ\n- iPhone 13 x\nafter"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model ( )","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X –  – iPhone 11)","# Prices by model\n- iPhone X screen: 1 đ\n- iPhone 11 screen: 2 đ\n- iPhone 13 x\nafter"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X –  – iPhone 11)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X –  – iPhone 11)","# Prices by model\n- iPhone X screen: 1 đ\n- iPhone 11 screen: 2 đ\n- iPhone 13 x\nafter"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (part 2 of 3)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (part 2 of 3)","# Prices by model\n- a\r\n- b\n\n# Prices by model\n- c"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (phần 3/3)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (phần 3/3)","# Prices by model\n- a\r\n- b\n\n# Prices by model\n- c"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X – iPhone 16)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (call before visiting)","# Prices by model\n- a\r\n- b\n\n# Prices by model\n- c"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X –  – iPhone 11)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (part 1 of 2)","# Prices by model\n- a\r\n- b\n\n# Prices by model\n- c"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (part 2 of 3)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (phần 2/3)","# Prices by model\nno"],"out":true}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X – staff)","# Prices by model\nno"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model ( )","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X –  – iPhone 11)","# Prices by model\nno"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (part 2 of 3)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (part 2 of 3)","- z"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X – iPhone 13)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X – iPhone 13)","- z"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X – staff)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (phần 02/3)","- z"],"out":false}
+{"fn":"eno_title","args":["iPhone screen and glass repair – prices by model (iPhone X –  – iPhone 11)","Thay màn hình, mặt kính iPhone – giá theo từng đời máy (iPhone X –  – iPhone 11)","- z"],"out":false}
+{"fn":"table_lines","args":[""],"out":0}
+{"fn":"table_lines","args":["x\n"],"out":0}
+{"fn":"table_lines","args":["# Prices by model\n- iPhone X screen: 1 đ\n- iPhone 11 screen: 2 đ\n- iPhone 13 x\nafter"],"out":3}
+{"fn":"table_lines","args":["# Prices by model\n- a\r\n- b\n\n# Prices by model\n- c"],"out":2}
+{"fn":"table_lines","args":["# Prices by model\nno"],"out":0}
+{"fn":"table_lines","args":["- z"],"out":0}
+{"fn":"group_section","args":["Intro.\n\n# Prices by model\n- $& $1: 2\n\nstaff note","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17 December 2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\nx\n# Giá theo từng đời máy\n- a: 1\n\nstaff note"],"out":null}
+{"fn":"group_section","args":["Intro.\n\nPrices as HAGA publishes them (read 17 December 2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- a\r\n- b\r","Intro.\n\n# Giá theo từng đời máy\nnone\n\nstaff note"],"out":null}
+{"fn":"group_section","args":["Intro.\n\nPrices as HAGA publishes them (read x\ny). HAGA checks the device first, free, and confirms the price before any work.\n\n- a: 1\n- b: 2\n\nstaff note","Intro.\n\n# Giá theo từng đời máy\n- a: 1\n\nstaff note"],"out":null}
+{"fn":"group_section","args":["Intro.\n\nPrices as HAGA publishes them (read x\ny). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- a: 1\n\n- c","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật ). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1\n- b: 2"],"out":null}
+{"fn":"group_section","args":["Intro.\n\nPrices as HAGA publishes them (read 17/12/2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- a: 1\n- b: 2\n\nstaff note","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật a)b). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n- a: 1\n\n- c\n\nstaff note"],"out":null}
+{"fn":"group_section","args":["Intro.\n\nPrices as HAGA publishes them (read 17 December 2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\nnone","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17 December 2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\nnone\n\nstaff note"],"out":null}
+{"fn":"group_section","args":["Intro.\n\n# Prices by model\n- a: 1\n\n- c","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật x\ny). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n- a: 1\n\n- c"],"out":null}
+{"fn":"group_section","args":["Intro.\n\nPrices as HAGA publishes them (read x\ny). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- $& $1: 2\n\nstaff note","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật a)b). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1\n- b: 2"],"out":null}
+{"fn":"group_section","args":["Intro.\n\nPrices as HAGA publishes them (read ). HAGA checks the device first, free, and confirms the price before any work.\n\nPrices as HAGA publishes them (read 1). edited\n# Prices by model\n- $& $1: 2\n\nstaff note","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật x\ny). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- $& $1: 2\n\nstaff note"],"out":null}
+{"fn":"group_section","args":["Intro.\n\n- $& $1: 2\n\nstaff note","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17/12/2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\nPrices as HAGA publishes them (read 1). edited\n- a: 1\n- b: 2"],"out":null}
+{"fn":"group_section","args":["Intro.\n\nPrices as HAGA publishes them (read ). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- a\r\n- b\r","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17 December 2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1"],"out":null}
+{"fn":"swap_section","args":["Intro.\n\nPrices as HAGA publishes them (read 17/12/2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- $& $1: 2","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17 December 2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1","Intro.\n\nPrices as HAGA publishes them (read 17/12/2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- $& $1: 2","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17 December 2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1","Intro.\n\nPrices as HAGA publishes them (read 17/12/2026). HAGA checks the device first, free, and confirms the price before any work.\n\nPrices as HAGA publishes them (read 1). edited\n# Prices by model\n- a: 1","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật x\ny). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\nPrices as HAGA publishes them (read 1). edited\n# Giá theo từng đời máy\n- a: 1\n- b: 2"],"out":{"description":"Intro.\n\nPrices as HAGA publishes them (read 17/12/2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- a: 1","descriptionVi":"Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật x\ny). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1\n- b: 2"}}
+{"fn":"swap_section","args":["Intro.\n\nPrices as HAGA publishes them (read 17 December 2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- a: 1\n- b: 2","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17/12/2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a\r\n- b\r","Intro.\n\nPrices as HAGA publishes them (read 17 December 2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- a: 1\n- b: 2","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17/12/2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a\r\n- b\r","Intro.\n\nPrices as HAGA publishes them (read 17/12/2026). HAGA checks the device first, free, and confirms the price before any work.\n\nPrices as HAGA publishes them (read 1). edited\n# Prices by model\n- a: 1","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật x\ny). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\nPrices as HAGA publishes them (read 1). edited\n# Giá theo từng đời máy\n- a: 1\n- b: 2"],"out":{"description":"Intro.\n\nPrices as HAGA publishes them (read 17/12/2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- a: 1","descriptionVi":"Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật x\ny). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1\n- b: 2"}}
+{"fn":"swap_section","args":["Intro.\n\nPrices as HAGA publishes them (read 17/12/2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- $& $1: 2","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17 December 2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1","Intro.\n\nPrices as HAGA publishes them (read 17/12/2026). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- $& $1: 2","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17 December 2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1","Intro.\n\nPrices as HAGA publishes them (read x\ny). HAGA checks the device first, free, and confirms the price before any work.\n\nPrices as HAGA publishes them (read ). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- $& $1: 2","Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17 December 2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1\n- b: 2"],"out":{"description":"Intro.\n\nPrices as HAGA publishes them (read x\ny). HAGA checks the device first, free, and confirms the price before any work.\n\n# Prices by model\n- $& $1: 2","descriptionVi":"Intro.\n\nGiá theo bảng giá HAGA công bố (cập nhật 17 December 2026). HAGA kiểm tra máy miễn phí và báo giá trước khi sửa.\n\n# Giá theo từng đời máy\n- a: 1\n- b: 2"}}
+{"fn":"gone_verdict","args":[0,null,false],"out":"unknown"}
+{"fn":"gone_verdict","args":[0,null,true],"out":"unknown"}
+{"fn":"gone_verdict","args":[0,"used",false],"out":"unknown"}
+{"fn":"gone_verdict","args":[0,"used",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[0,"service",false],"out":"unknown"}
+{"fn":"gone_verdict","args":[0,"service",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[0,"discontinued",false],"out":"unknown"}
+{"fn":"gone_verdict","args":[0,"discontinued",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[200,null,false],"out":"unknown"}
+{"fn":"gone_verdict","args":[200,null,true],"out":"unknown"}
+{"fn":"gone_verdict","args":[200,"used",false],"out":"live"}
+{"fn":"gone_verdict","args":[200,"used",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[200,"service",false],"out":"unknown"}
+{"fn":"gone_verdict","args":[200,"service",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[200,"discontinued",false],"out":"gone"}
+{"fn":"gone_verdict","args":[200,"discontinued",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[301,null,false],"out":"unknown"}
+{"fn":"gone_verdict","args":[301,null,true],"out":"unknown"}
+{"fn":"gone_verdict","args":[301,"used",false],"out":"unknown"}
+{"fn":"gone_verdict","args":[301,"used",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[301,"service",false],"out":"unknown"}
+{"fn":"gone_verdict","args":[301,"service",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[301,"discontinued",false],"out":"unknown"}
+{"fn":"gone_verdict","args":[301,"discontinued",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[404,null,false],"out":"gone"}
+{"fn":"gone_verdict","args":[404,null,true],"out":"gone"}
+{"fn":"gone_verdict","args":[404,"used",false],"out":"gone"}
+{"fn":"gone_verdict","args":[404,"used",true],"out":"gone"}
+{"fn":"gone_verdict","args":[404,"service",false],"out":"gone"}
+{"fn":"gone_verdict","args":[404,"service",true],"out":"gone"}
+{"fn":"gone_verdict","args":[404,"discontinued",false],"out":"gone"}
+{"fn":"gone_verdict","args":[404,"discontinued",true],"out":"gone"}
+{"fn":"gone_verdict","args":[410,null,false],"out":"gone"}
+{"fn":"gone_verdict","args":[410,null,true],"out":"gone"}
+{"fn":"gone_verdict","args":[410,"used",false],"out":"gone"}
+{"fn":"gone_verdict","args":[410,"used",true],"out":"gone"}
+{"fn":"gone_verdict","args":[410,"service",false],"out":"gone"}
+{"fn":"gone_verdict","args":[410,"service",true],"out":"gone"}
+{"fn":"gone_verdict","args":[410,"discontinued",false],"out":"gone"}
+{"fn":"gone_verdict","args":[410,"discontinued",true],"out":"gone"}
+{"fn":"gone_verdict","args":[503,null,false],"out":"unknown"}
+{"fn":"gone_verdict","args":[503,null,true],"out":"unknown"}
+{"fn":"gone_verdict","args":[503,"used",false],"out":"unknown"}
+{"fn":"gone_verdict","args":[503,"used",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[503,"service",false],"out":"unknown"}
+{"fn":"gone_verdict","args":[503,"service",true],"out":"unknown"}
+{"fn":"gone_verdict","args":[503,"discontinued",false],"out":"unknown"}
+{"fn":"gone_verdict","args":[503,"discontinued",true],"out":"unknown"}

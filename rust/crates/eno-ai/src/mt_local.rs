@@ -43,7 +43,7 @@ struct Server {
 
 impl Server {
     fn new(base: &str) -> Self {
-        let fetch = Fetch::inside(HangUp::Fails)
+        let fetch = Fetch::inside(HangUp::Fails, &[base])
             .inspect_err(|error| tracing::error!(%error, "[mt-local] address"))
             .ok();
         Self {

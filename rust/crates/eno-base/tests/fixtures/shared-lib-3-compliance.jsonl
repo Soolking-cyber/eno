@@ -1,0 +1,427 @@
+{"f":"status","a":"verified","b":null,"out":["VERIFIED_SELLER",true,true]}
+{"f":"status","a":"revoked","b":null,"out":["ACCOUNT_SUSPENDED",false,false]}
+{"f":"status","a":"expired","b":null,"out":["VERIFICATION_EXPIRED",false,true]}
+{"f":"status","a":"pending","b":null,"out":["VERIFICATION_SUBMITTED",false,true]}
+{"f":"status","a":"rejected","b":null,"out":["VERIFICATION_REJECTED",false,true]}
+{"f":"status","a":"unverified","b":null,"out":["PENDING_VERIFICATION",false,true]}
+{"f":"step","a":"pending","b":"expired","out":null}
+{"f":"step","a":"pending","b":"pending","out":"illegal verification transition: pending → pending"}
+{"f":"step","a":"rejected","b":"verified","out":"illegal verification transition: rejected → verified"}
+{"f":"gate","a":"","b":null,"out":false}
+{"f":"gate","a":"1","b":null,"out":true}
+{"f":"gate","a":"0","b":null,"out":false}
+{"f":"gate","a":null,"b":null,"out":false}
+{"f":"gate","a":"1 ","b":null,"out":false}
+{"f":"gate","a":"true","b":null,"out":false}
+{"f":"date","a":"0000-01-01","b":null,"out":["01/01/0","1 January 0"]}
+{"f":"date","a":"0099-12-31","b":null,"out":["31/12/99","31 December 99"]}
+{"f":"date","a":"0100-01-01","b":null,"out":["01/01/100","1 January 100"]}
+{"f":"date","a":"2026-01-01","b":null,"out":["01/01/2026","1 January 2026"]}
+{"f":"date","a":"2026-12-09","b":null,"out":["09/12/2026","9 December 2026"]}
+{"f":"date","a":"2026-12-04","b":null,"out":["04/12/2026","4 December 2026"]}
+{"f":"date","a":"2026-12-05","b":null,"out":["05/12/2026","5 December 2026"]}
+{"f":"date","a":"2026-11-29","b":null,"out":["29/11/2026","29 November 2026"]}
+{"f":"date","a":"2024-02-29","b":null,"out":["29/02/2024","29 February 2024"]}
+{"f":"date","a":"2025-02-29","b":null,"out":["29/02/2025","29 February 2025"]}
+{"f":"date","a":"2026-00-00","b":null,"out":["00/00/2026","0 undefined 2026"]}
+{"f":"date","a":"9999-12-31","b":null,"out":["31/12/9999","31 December 9999"]}
+{"f":"date","a":"2026-13-40","b":null,"out":["40/13/2026","40 undefined 2026"]}
+{"f":"date","a":"","b":null,"out":["legal-amendment: not an ISO date: ","legal-amendment: not an ISO date: "]}
+{"f":"date","a":"2026-1-1","b":null,"out":["legal-amendment: not an ISO date: 2026-1-1","legal-amendment: not an ISO date: 2026-1-1"]}
+{"f":"date","a":"２026-01-01","b":null,"out":["legal-amendment: not an ISO date: ２026-01-01","legal-amendment: not an ISO date: ２026-01-01"]}
+{"f":"date","a":"2026-01-01 ","b":null,"out":["legal-amendment: not an ISO date: 2026-01-01 ","legal-amendment: not an ISO date: 2026-01-01 "]}
+{"f":"date","a":"-2026-01-01","b":null,"out":["legal-amendment: not an ISO date: -2026-01-01","legal-amendment: not an ISO date: -2026-01-01"]}
+{"f":"date","a":"2026-01-01\n","b":null,"out":["legal-amendment: not an ISO date: 2026-01-01\n","legal-amendment: not an ISO date: 2026-01-01\n"]}
+{"f":"between","a":"2026-11-29","b":"2026-11-29","out":0}
+{"f":"between","a":"2026-12-05","b":"2024-02-29","out":-1010}
+{"f":"between","a":"2026-1-1","b":"２026-01-01","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-11-29","b":"2026-11-29","now":true,"out":null}
+{"f":"problem","a":"2025-02-29","b":"２026-01-01","now":true,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"2024-02-29","b":"2026-12-05","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-05 must equal published 2024-02-29"}
+{"f":"amended","a":null,"b":null,"out":[{"publishedVi":"29/11/2026","publishedEn":"29 November 2026","inForceVi":"29/11/2026","inForceEn":"29 November 2026"},{"publishedVi":"09/12/2026","publishedEn":"9 December 2026","inForceVi":"09/12/2026","inForceEn":"9 December 2026"},{"publishedVi":"15/10/2026","publishedEn":"15 October 2026","inForceVi":"15/10/2026","inForceEn":"15 October 2026"}]}
+{"f":"key","a":"","b":null,"out":false}
+{"f":"key","a":"eidDecree","b":null,"out":true}
+{"f":"key","a":"toString","b":null,"out":false}
+{"f":"key","a":"__proto__","b":null,"out":false}
+{"f":"key","a":"ecommerceLaw","b":null,"out":true}
+{"f":"key","a":"EcommerceLaw","b":null,"out":false}
+{"f":"key","a":"currencyDecree","b":null,"out":true}
+{"f":"basis","a":null,"b":null,"out":[["ecommerceLaw",{"vi":"Luật Thương mại điện tử số 122/2025/QH15","en":"Law on E-commerce No. 122/2025/QH15","effective":"2026-07-01"}],["identityDecree",{"vi":"Nghị định 248/2026/NĐ-CP","en":"Decree No. 248/2026/ND-CP","effective":"2026-07-01"}],["eidDecree",{"vi":"Nghị định 320/2026/NĐ-CP","en":"Decree No. 320/2026/ND-CP","effective":"2026-09-28"}],["currencyDecree",{"vi":"Nghị định 340/2025/NĐ-CP","en":"Decree No. 340/2025/ND-CP","effective":"2025-01-01"}],{"vi":"Luật Quảng cáo (được sửa đổi, bổ sung bởi Luật số 75/2025/QH15)","en":"Law on Advertising (as amended by Law No. 75/2025/QH15)","effective":"2026-01-01"}]}
+{"f":"deadline","a":0,"b":null,"out":1798736399000}
+{"f":"deadline","a":1790528399999,"b":null,"out":1798736399000}
+{"f":"deadline","a":1790528400000,"b":null,"out":1790528400000}
+{"f":"deadline","a":1790528400001,"b":null,"out":1790528400000}
+{"f":"deadline","a":8640000000000000,"b":null,"out":1790528400000}
+{"f":"step","a":"unverified","b":"unverified","out":"illegal verification transition: unverified → unverified"}
+{"f":"step","a":"unverified","b":"pending","out":null}
+{"f":"step","a":"unverified","b":"verified","out":"illegal verification transition: unverified → verified"}
+{"f":"step","a":"unverified","b":"rejected","out":"illegal verification transition: unverified → rejected"}
+{"f":"step","a":"unverified","b":"expired","out":"illegal verification transition: unverified → expired"}
+{"f":"step","a":"unverified","b":"revoked","out":"illegal verification transition: unverified → revoked"}
+{"f":"step","a":"pending","b":"unverified","out":"illegal verification transition: pending → unverified"}
+{"f":"step","a":"pending","b":"verified","out":null}
+{"f":"step","a":"pending","b":"rejected","out":null}
+{"f":"step","a":"pending","b":"revoked","out":"illegal verification transition: pending → revoked"}
+{"f":"step","a":"verified","b":"unverified","out":"illegal verification transition: verified → unverified"}
+{"f":"step","a":"verified","b":"pending","out":"illegal verification transition: verified → pending"}
+{"f":"step","a":"verified","b":"verified","out":"illegal verification transition: verified → verified"}
+{"f":"step","a":"verified","b":"rejected","out":"illegal verification transition: verified → rejected"}
+{"f":"step","a":"verified","b":"expired","out":null}
+{"f":"step","a":"verified","b":"revoked","out":null}
+{"f":"step","a":"rejected","b":"unverified","out":"illegal verification transition: rejected → unverified"}
+{"f":"step","a":"rejected","b":"pending","out":null}
+{"f":"step","a":"rejected","b":"rejected","out":"illegal verification transition: rejected → rejected"}
+{"f":"step","a":"rejected","b":"expired","out":null}
+{"f":"step","a":"rejected","b":"revoked","out":null}
+{"f":"step","a":"expired","b":"unverified","out":"illegal verification transition: expired → unverified"}
+{"f":"step","a":"expired","b":"pending","out":null}
+{"f":"step","a":"expired","b":"verified","out":null}
+{"f":"step","a":"expired","b":"rejected","out":"illegal verification transition: expired → rejected"}
+{"f":"step","a":"expired","b":"expired","out":"illegal verification transition: expired → expired"}
+{"f":"step","a":"expired","b":"revoked","out":null}
+{"f":"step","a":"revoked","b":"unverified","out":"illegal verification transition: revoked → unverified"}
+{"f":"step","a":"revoked","b":"pending","out":"illegal verification transition: revoked → pending"}
+{"f":"step","a":"revoked","b":"verified","out":"illegal verification transition: revoked → verified"}
+{"f":"step","a":"revoked","b":"rejected","out":"illegal verification transition: revoked → rejected"}
+{"f":"step","a":"revoked","b":"expired","out":"illegal verification transition: revoked → expired"}
+{"f":"step","a":"revoked","b":"revoked","out":"illegal verification transition: revoked → revoked"}
+{"f":"problem","a":"2026-11-29","b":"2026-11-29","now":false,"out":"in force 2026-11-29 is only 0 day(s) after publication 2026-11-29; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-11-29","b":"2026-12-09","out":10}
+{"f":"problem","a":"2026-11-29","b":"2026-12-09","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-09 must equal published 2026-11-29"}
+{"f":"problem","a":"2026-11-29","b":"2026-12-09","now":false,"out":null}
+{"f":"between","a":"2026-11-29","b":"2024-02-29","out":-1004}
+{"f":"problem","a":"2026-11-29","b":"2024-02-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2024-02-29 must equal published 2026-11-29"}
+{"f":"problem","a":"2026-11-29","b":"2024-02-29","now":false,"out":"in force 2024-02-29 is only -1004 day(s) after publication 2026-11-29; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-11-29","b":"0099-12-31","out":-9830}
+{"f":"problem","a":"2026-11-29","b":"0099-12-31","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0099-12-31 must equal published 2026-11-29"}
+{"f":"problem","a":"2026-11-29","b":"0099-12-31","now":false,"out":"in force 0099-12-31 is only -9830 day(s) after publication 2026-11-29; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-11-29","b":"0100-01-01","out":-703789}
+{"f":"problem","a":"2026-11-29","b":"0100-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0100-01-01 must equal published 2026-11-29"}
+{"f":"problem","a":"2026-11-29","b":"0100-01-01","now":false,"out":"in force 0100-01-01 is only -703789 day(s) after publication 2026-11-29; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-11-29","b":"9999-12-31","out":2912110}
+{"f":"problem","a":"2026-11-29","b":"9999-12-31","now":true,"out":"an immediate amendment is in force on its publication day: inForce 9999-12-31 must equal published 2026-11-29"}
+{"f":"problem","a":"2026-11-29","b":"9999-12-31","now":false,"out":null}
+{"f":"between","a":"2026-12-09","b":"2026-11-29","out":-10}
+{"f":"problem","a":"2026-12-09","b":"2026-11-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-11-29 must equal published 2026-12-09"}
+{"f":"problem","a":"2026-12-09","b":"2026-11-29","now":false,"out":"in force 2026-11-29 is only -10 day(s) after publication 2026-12-09; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-12-09","b":"0100-01-01","out":-703799}
+{"f":"problem","a":"2026-12-09","b":"0100-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0100-01-01 must equal published 2026-12-09"}
+{"f":"problem","a":"2026-12-09","b":"0100-01-01","now":false,"out":"in force 0100-01-01 is only -703799 day(s) after publication 2026-12-09; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-12-09","b":"9999-12-31","out":2912100}
+{"f":"problem","a":"2026-12-09","b":"9999-12-31","now":true,"out":"an immediate amendment is in force on its publication day: inForce 9999-12-31 must equal published 2026-12-09"}
+{"f":"problem","a":"2026-12-09","b":"9999-12-31","now":false,"out":null}
+{"f":"between","a":"2026-01-01","b":"2026-13-40","out":404}
+{"f":"problem","a":"2026-01-01","b":"2026-13-40","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-13-40 must equal published 2026-01-01"}
+{"f":"problem","a":"2026-01-01","b":"2026-13-40","now":false,"out":null}
+{"f":"between","a":"2026-01-01","b":"2026-00-00","out":-32}
+{"f":"problem","a":"2026-01-01","b":"2026-00-00","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-00-00 must equal published 2026-01-01"}
+{"f":"problem","a":"2026-01-01","b":"2026-00-00","now":false,"out":"in force 2026-00-00 is only -32 day(s) after publication 2026-01-01; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-01-01","b":"0100-01-01","out":-703457}
+{"f":"problem","a":"2026-01-01","b":"0100-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0100-01-01 must equal published 2026-01-01"}
+{"f":"problem","a":"2026-01-01","b":"0100-01-01","now":false,"out":"in force 0100-01-01 is only -703457 day(s) after publication 2026-01-01; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-01-01","b":"2026-1-1","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-01-01","b":"2026-1-1","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-01-01","b":"2026-1-1","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-01-01","b":"2026-01-01\n","out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01","b":"2026-01-01\n","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01","b":"2026-01-01\n","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"between","a":"2024-02-29","b":"2026-11-29","out":1004}
+{"f":"problem","a":"2024-02-29","b":"2026-11-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-11-29 must equal published 2024-02-29"}
+{"f":"problem","a":"2024-02-29","b":"2026-11-29","now":false,"out":null}
+{"f":"between","a":"2024-02-29","b":"2026-12-09","out":1014}
+{"f":"problem","a":"2024-02-29","b":"2026-12-09","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-09 must equal published 2024-02-29"}
+{"f":"problem","a":"2024-02-29","b":"2026-12-09","now":false,"out":null}
+{"f":"between","a":"2024-02-29","b":"2026-00-00","out":640}
+{"f":"problem","a":"2024-02-29","b":"2026-00-00","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-00-00 must equal published 2024-02-29"}
+{"f":"problem","a":"2024-02-29","b":"2026-00-00","now":false,"out":null}
+{"f":"between","a":"2024-02-29","b":"2026-12-05","out":1010}
+{"f":"problem","a":"2024-02-29","b":"2026-12-05","now":false,"out":null}
+{"f":"between","a":"2025-02-29","b":"2026-12-09","out":648}
+{"f":"problem","a":"2025-02-29","b":"2026-12-09","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-09 must equal published 2025-02-29"}
+{"f":"problem","a":"2025-02-29","b":"2026-12-09","now":false,"out":null}
+{"f":"between","a":"2025-02-29","b":"2025-02-29","out":0}
+{"f":"problem","a":"2025-02-29","b":"2025-02-29","now":true,"out":null}
+{"f":"problem","a":"2025-02-29","b":"2025-02-29","now":false,"out":"in force 2025-02-29 is only 0 day(s) after publication 2025-02-29; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2025-02-29","b":"2026-13-40","out":710}
+{"f":"problem","a":"2025-02-29","b":"2026-13-40","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-13-40 must equal published 2025-02-29"}
+{"f":"problem","a":"2025-02-29","b":"2026-13-40","now":false,"out":null}
+{"f":"between","a":"2025-02-29","b":"0000-01-01","out":-45715}
+{"f":"problem","a":"2025-02-29","b":"0000-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0000-01-01 must equal published 2025-02-29"}
+{"f":"problem","a":"2025-02-29","b":"0000-01-01","now":false,"out":"in force 0000-01-01 is only -45715 day(s) after publication 2025-02-29; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2025-02-29","b":"0099-12-31","out":-9192}
+{"f":"problem","a":"2025-02-29","b":"0099-12-31","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0099-12-31 must equal published 2025-02-29"}
+{"f":"problem","a":"2025-02-29","b":"0099-12-31","now":false,"out":"in force 0099-12-31 is only -9192 day(s) after publication 2025-02-29; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2025-02-29","b":"2026-01-01 ","out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2025-02-29","b":"2026-01-01 ","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2025-02-29","b":"2026-01-01 ","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"between","a":"2025-02-29","b":"２026-01-01","out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"2025-02-29","b":"２026-01-01","now":false,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"between","a":"2026-13-40","b":"2026-12-09","out":-62}
+{"f":"problem","a":"2026-13-40","b":"2026-12-09","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-09 must equal published 2026-13-40"}
+{"f":"problem","a":"2026-13-40","b":"2026-12-09","now":false,"out":"in force 2026-12-09 is only -62 day(s) after publication 2026-13-40; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-13-40","b":"2024-02-29","out":-1076}
+{"f":"problem","a":"2026-13-40","b":"2024-02-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2024-02-29 must equal published 2026-13-40"}
+{"f":"problem","a":"2026-13-40","b":"2024-02-29","now":false,"out":"in force 2024-02-29 is only -1076 day(s) after publication 2026-13-40; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-13-40","b":"2025-02-29","out":-710}
+{"f":"problem","a":"2026-13-40","b":"2025-02-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2025-02-29 must equal published 2026-13-40"}
+{"f":"problem","a":"2026-13-40","b":"2025-02-29","now":false,"out":"in force 2025-02-29 is only -710 day(s) after publication 2026-13-40; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-13-40","b":"9999-12-31","out":2912038}
+{"f":"problem","a":"2026-13-40","b":"9999-12-31","now":true,"out":"an immediate amendment is in force on its publication day: inForce 9999-12-31 must equal published 2026-13-40"}
+{"f":"problem","a":"2026-13-40","b":"9999-12-31","now":false,"out":null}
+{"f":"between","a":"2026-13-40","b":"2026-12-05","out":-66}
+{"f":"problem","a":"2026-13-40","b":"2026-12-05","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-05 must equal published 2026-13-40"}
+{"f":"problem","a":"2026-13-40","b":"2026-12-05","now":false,"out":"in force 2026-12-05 is only -66 day(s) after publication 2026-13-40; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-00-00","b":"2025-02-29","out":-274}
+{"f":"problem","a":"2026-00-00","b":"2025-02-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2025-02-29 must equal published 2026-00-00"}
+{"f":"problem","a":"2026-00-00","b":"2025-02-29","now":false,"out":"in force 2025-02-29 is only -274 day(s) after publication 2026-00-00; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-00-00","b":"2026-00-00","out":0}
+{"f":"problem","a":"2026-00-00","b":"2026-00-00","now":true,"out":null}
+{"f":"problem","a":"2026-00-00","b":"2026-00-00","now":false,"out":"in force 2026-00-00 is only 0 day(s) after publication 2026-00-00; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-00-00","b":"0000-01-01","out":-45989}
+{"f":"problem","a":"2026-00-00","b":"0000-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0000-01-01 must equal published 2026-00-00"}
+{"f":"problem","a":"2026-00-00","b":"0000-01-01","now":false,"out":"in force 0000-01-01 is only -45989 day(s) after publication 2026-00-00; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-00-00","b":"2026-01-01 ","out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-00-00","b":"2026-01-01 ","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-00-00","b":"2026-01-01 ","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"between","a":"2026-00-00","b":"2026-01-01\n","out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-00-00","b":"2026-01-01\n","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-00-00","b":"2026-01-01\n","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"between","a":"2026-00-00","b":"2026-12-05","out":370}
+{"f":"problem","a":"2026-00-00","b":"2026-12-05","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-05 must equal published 2026-00-00"}
+{"f":"problem","a":"2026-00-00","b":"2026-12-05","now":false,"out":null}
+{"f":"between","a":"0000-01-01","b":"2026-12-09","out":46363}
+{"f":"problem","a":"0000-01-01","b":"2026-12-09","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-09 must equal published 0000-01-01"}
+{"f":"problem","a":"0000-01-01","b":"2026-12-09","now":false,"out":null}
+{"f":"between","a":"0000-01-01","b":"2026-01-01","out":46021}
+{"f":"problem","a":"0000-01-01","b":"2026-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-01-01 must equal published 0000-01-01"}
+{"f":"problem","a":"0000-01-01","b":"2026-01-01","now":false,"out":null}
+{"f":"between","a":"0000-01-01","b":"2026-13-40","out":46425}
+{"f":"problem","a":"0000-01-01","b":"2026-13-40","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-13-40 must equal published 0000-01-01"}
+{"f":"problem","a":"0000-01-01","b":"2026-13-40","now":false,"out":null}
+{"f":"between","a":"0000-01-01","b":"0000-01-01","out":0}
+{"f":"problem","a":"0000-01-01","b":"0000-01-01","now":true,"out":null}
+{"f":"problem","a":"0000-01-01","b":"0000-01-01","now":false,"out":"in force 0000-01-01 is only 0 day(s) after publication 0000-01-01; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"0000-01-01","b":"2026-01-01 ","out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"0000-01-01","b":"2026-01-01 ","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"0000-01-01","b":"2026-01-01 ","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"between","a":"0099-12-31","b":"2026-12-09","out":9840}
+{"f":"problem","a":"0099-12-31","b":"2026-12-09","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-09 must equal published 0099-12-31"}
+{"f":"problem","a":"0099-12-31","b":"2026-12-09","now":false,"out":null}
+{"f":"between","a":"0099-12-31","b":"2026-01-01","out":9498}
+{"f":"problem","a":"0099-12-31","b":"2026-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-01-01 must equal published 0099-12-31"}
+{"f":"problem","a":"0099-12-31","b":"2026-01-01","now":false,"out":null}
+{"f":"between","a":"0099-12-31","b":"2026-00-00","out":9466}
+{"f":"problem","a":"0099-12-31","b":"2026-00-00","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-00-00 must equal published 0099-12-31"}
+{"f":"problem","a":"0099-12-31","b":"2026-00-00","now":false,"out":null}
+{"f":"between","a":"0099-12-31","b":"0000-01-01","out":-36523}
+{"f":"problem","a":"0099-12-31","b":"0000-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0000-01-01 must equal published 0099-12-31"}
+{"f":"problem","a":"0099-12-31","b":"0000-01-01","now":false,"out":"in force 0000-01-01 is only -36523 day(s) after publication 0099-12-31; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"0099-12-31","b":"0099-12-31","out":0}
+{"f":"problem","a":"0099-12-31","b":"0099-12-31","now":true,"out":null}
+{"f":"problem","a":"0099-12-31","b":"0099-12-31","now":false,"out":"in force 0099-12-31 is only 0 day(s) after publication 0099-12-31; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"0099-12-31","b":"0100-01-01","out":-693959}
+{"f":"problem","a":"0099-12-31","b":"0100-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0100-01-01 must equal published 0099-12-31"}
+{"f":"problem","a":"0099-12-31","b":"0100-01-01","now":false,"out":"in force 0100-01-01 is only -693959 day(s) after publication 0099-12-31; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"0099-12-31","b":"9999-12-31","out":2921940}
+{"f":"problem","a":"0099-12-31","b":"9999-12-31","now":true,"out":"an immediate amendment is in force on its publication day: inForce 9999-12-31 must equal published 0099-12-31"}
+{"f":"problem","a":"0099-12-31","b":"9999-12-31","now":false,"out":null}
+{"f":"between","a":"0099-12-31","b":"","out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"0099-12-31","b":"","now":true,"out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"0099-12-31","b":"","now":false,"out":"legal-amendment: not an ISO date: "}
+{"f":"between","a":"0099-12-31","b":"2026-01-01\n","out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"0099-12-31","b":"2026-01-01\n","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"0099-12-31","b":"2026-01-01\n","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"between","a":"0099-12-31","b":"-2026-01-01","out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"0099-12-31","b":"-2026-01-01","now":true,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"0099-12-31","b":"-2026-01-01","now":false,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"between","a":"0099-12-31","b":"2026-12-04","out":9835}
+{"f":"problem","a":"0099-12-31","b":"2026-12-04","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-04 must equal published 0099-12-31"}
+{"f":"problem","a":"0099-12-31","b":"2026-12-04","now":false,"out":null}
+{"f":"between","a":"0100-01-01","b":"2026-11-29","out":703789}
+{"f":"problem","a":"0100-01-01","b":"2026-11-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-11-29 must equal published 0100-01-01"}
+{"f":"problem","a":"0100-01-01","b":"2026-11-29","now":false,"out":null}
+{"f":"between","a":"0100-01-01","b":"0000-01-01","out":657436}
+{"f":"problem","a":"0100-01-01","b":"0000-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0000-01-01 must equal published 0100-01-01"}
+{"f":"problem","a":"0100-01-01","b":"0000-01-01","now":false,"out":null}
+{"f":"between","a":"0100-01-01","b":"0100-01-01","out":0}
+{"f":"problem","a":"0100-01-01","b":"0100-01-01","now":true,"out":null}
+{"f":"problem","a":"0100-01-01","b":"0100-01-01","now":false,"out":"in force 0100-01-01 is only 0 day(s) after publication 0100-01-01; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"0100-01-01","b":"2026-1-1","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"0100-01-01","b":"2026-1-1","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"0100-01-01","b":"2026-1-1","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"0100-01-01","b":"2026-01-01\n","out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"0100-01-01","b":"2026-01-01\n","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"0100-01-01","b":"2026-01-01\n","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"between","a":"9999-12-31","b":"2026-11-29","out":-2912110}
+{"f":"problem","a":"9999-12-31","b":"2026-11-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-11-29 must equal published 9999-12-31"}
+{"f":"problem","a":"9999-12-31","b":"2026-11-29","now":false,"out":"in force 2026-11-29 is only -2912110 day(s) after publication 9999-12-31; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"9999-12-31","b":"2026-12-09","out":-2912100}
+{"f":"problem","a":"9999-12-31","b":"2026-12-09","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-09 must equal published 9999-12-31"}
+{"f":"problem","a":"9999-12-31","b":"2026-12-09","now":false,"out":"in force 2026-12-09 is only -2912100 day(s) after publication 9999-12-31; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"9999-12-31","b":"2024-02-29","out":-2913114}
+{"f":"problem","a":"9999-12-31","b":"2024-02-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2024-02-29 must equal published 9999-12-31"}
+{"f":"problem","a":"9999-12-31","b":"2024-02-29","now":false,"out":"in force 2024-02-29 is only -2913114 day(s) after publication 9999-12-31; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"9999-12-31","b":"2025-02-29","out":-2912748}
+{"f":"problem","a":"9999-12-31","b":"2025-02-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2025-02-29 must equal published 9999-12-31"}
+{"f":"problem","a":"9999-12-31","b":"2025-02-29","now":false,"out":"in force 2025-02-29 is only -2912748 day(s) after publication 9999-12-31; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"9999-12-31","b":"0000-01-01","out":-2958463}
+{"f":"problem","a":"9999-12-31","b":"0000-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0000-01-01 must equal published 9999-12-31"}
+{"f":"problem","a":"9999-12-31","b":"0000-01-01","now":false,"out":"in force 0000-01-01 is only -2958463 day(s) after publication 9999-12-31; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"9999-12-31","b":"２026-01-01","out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"9999-12-31","b":"２026-01-01","now":true,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"9999-12-31","b":"２026-01-01","now":false,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"between","a":"2026-1-1","b":"2026-12-09","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2026-12-09","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2026-12-09","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-1-1","b":"2024-02-29","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2024-02-29","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2024-02-29","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-1-1","b":"2025-02-29","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2025-02-29","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2025-02-29","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-1-1","b":"0000-01-01","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"0000-01-01","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"0000-01-01","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-1-1","b":"0099-12-31","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"0099-12-31","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"0099-12-31","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"２026-01-01","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"２026-01-01","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-1-1","b":"","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-1-1","b":"2026-01-01\n","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2026-01-01\n","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2026-01-01\n","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-1-1","b":"2026-12-04","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2026-12-04","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2026-12-04","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-1-1","b":"2026-12-05","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2026-12-05","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-1-1","b":"2026-12-05","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-01-01 ","b":"2025-02-29","out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"2025-02-29","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"2025-02-29","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"between","a":"2026-01-01 ","b":"2026-00-00","out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"2026-00-00","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"2026-00-00","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"between","a":"2026-01-01 ","b":"9999-12-31","out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"9999-12-31","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"9999-12-31","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"between","a":"2026-01-01 ","b":"2026-01-01 ","out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"2026-01-01 ","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"2026-01-01 ","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"between","a":"2026-01-01 ","b":"2026-12-04","out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"2026-12-04","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"2026-12-04","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"between","a":"2026-01-01 ","b":"2026-12-05","out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"2026-12-05","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-01-01 ","b":"2026-12-05","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"between","a":"２026-01-01","b":"2026-13-40","out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"２026-01-01","b":"2026-13-40","now":true,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"２026-01-01","b":"2026-13-40","now":false,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"between","a":"２026-01-01","b":"2026-00-00","out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"２026-01-01","b":"2026-00-00","now":true,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"２026-01-01","b":"2026-00-00","now":false,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"between","a":"２026-01-01","b":"2026-1-1","out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"２026-01-01","b":"2026-1-1","now":true,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"２026-01-01","b":"2026-1-1","now":false,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"between","a":"","b":"2026-11-29","out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"2026-11-29","now":true,"out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"2026-11-29","now":false,"out":"legal-amendment: not an ISO date: "}
+{"f":"between","a":"","b":"2024-02-29","out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"2024-02-29","now":true,"out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"2024-02-29","now":false,"out":"legal-amendment: not an ISO date: "}
+{"f":"between","a":"","b":"0100-01-01","out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"0100-01-01","now":true,"out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"0100-01-01","now":false,"out":"legal-amendment: not an ISO date: "}
+{"f":"between","a":"","b":"9999-12-31","out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"9999-12-31","now":true,"out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"9999-12-31","now":false,"out":"legal-amendment: not an ISO date: "}
+{"f":"between","a":"","b":"2026-1-1","out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"2026-1-1","now":true,"out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"2026-1-1","now":false,"out":"legal-amendment: not an ISO date: "}
+{"f":"between","a":"","b":"","out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"","now":true,"out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"","now":false,"out":"legal-amendment: not an ISO date: "}
+{"f":"between","a":"","b":"-2026-01-01","out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"-2026-01-01","now":true,"out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"-2026-01-01","now":false,"out":"legal-amendment: not an ISO date: "}
+{"f":"between","a":"","b":"2026-12-05","out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"2026-12-05","now":true,"out":"legal-amendment: not an ISO date: "}
+{"f":"problem","a":"","b":"2026-12-05","now":false,"out":"legal-amendment: not an ISO date: "}
+{"f":"between","a":"2026-01-01\n","b":"2026-11-29","out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01\n","b":"2026-11-29","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01\n","b":"2026-11-29","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"between","a":"2026-01-01\n","b":"0099-12-31","out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01\n","b":"0099-12-31","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01\n","b":"0099-12-31","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"between","a":"2026-01-01\n","b":"9999-12-31","out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01\n","b":"9999-12-31","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01\n","b":"9999-12-31","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"between","a":"2026-01-01\n","b":"2026-1-1","out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01\n","b":"2026-1-1","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01\n","b":"2026-1-1","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"between","a":"2026-01-01\n","b":"2026-01-01\n","out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01\n","b":"2026-01-01\n","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"problem","a":"2026-01-01\n","b":"2026-01-01\n","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01\n"}
+{"f":"between","a":"-2026-01-01","b":"2024-02-29","out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"-2026-01-01","b":"2024-02-29","now":true,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"-2026-01-01","b":"2024-02-29","now":false,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"between","a":"-2026-01-01","b":"2025-02-29","out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"-2026-01-01","b":"2025-02-29","now":true,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"-2026-01-01","b":"2025-02-29","now":false,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"between","a":"-2026-01-01","b":"2026-13-40","out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"-2026-01-01","b":"2026-13-40","now":true,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"-2026-01-01","b":"2026-13-40","now":false,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"between","a":"-2026-01-01","b":"2026-12-04","out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"-2026-01-01","b":"2026-12-04","now":true,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"-2026-01-01","b":"2026-12-04","now":false,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"between","a":"-2026-01-01","b":"2026-12-05","out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"-2026-01-01","b":"2026-12-05","now":true,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"-2026-01-01","b":"2026-12-05","now":false,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"between","a":"2026-12-04","b":"2025-02-29","out":-643}
+{"f":"problem","a":"2026-12-04","b":"2025-02-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2025-02-29 must equal published 2026-12-04"}
+{"f":"problem","a":"2026-12-04","b":"2025-02-29","now":false,"out":"in force 2025-02-29 is only -643 day(s) after publication 2026-12-04; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-12-04","b":"0100-01-01","out":-703794}
+{"f":"problem","a":"2026-12-04","b":"0100-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 0100-01-01 must equal published 2026-12-04"}
+{"f":"problem","a":"2026-12-04","b":"0100-01-01","now":false,"out":"in force 0100-01-01 is only -703794 day(s) after publication 2026-12-04; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-12-04","b":"2026-1-1","out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-12-04","b":"2026-1-1","now":true,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"problem","a":"2026-12-04","b":"2026-1-1","now":false,"out":"legal-amendment: not an ISO date: 2026-1-1"}
+{"f":"between","a":"2026-12-04","b":"2026-01-01 ","out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-12-04","b":"2026-01-01 ","now":true,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"problem","a":"2026-12-04","b":"2026-01-01 ","now":false,"out":"legal-amendment: not an ISO date: 2026-01-01 "}
+{"f":"between","a":"2026-12-04","b":"２026-01-01","out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"2026-12-04","b":"２026-01-01","now":true,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"2026-12-04","b":"２026-01-01","now":false,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"between","a":"2026-12-04","b":"-2026-01-01","out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"2026-12-04","b":"-2026-01-01","now":true,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"problem","a":"2026-12-04","b":"-2026-01-01","now":false,"out":"legal-amendment: not an ISO date: -2026-01-01"}
+{"f":"between","a":"2026-12-04","b":"2026-12-05","out":1}
+{"f":"problem","a":"2026-12-04","b":"2026-12-05","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-05 must equal published 2026-12-04"}
+{"f":"problem","a":"2026-12-04","b":"2026-12-05","now":false,"out":"in force 2026-12-05 is only 1 day(s) after publication 2026-12-04; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-12-05","b":"2026-11-29","out":-6}
+{"f":"problem","a":"2026-12-05","b":"2026-11-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-11-29 must equal published 2026-12-05"}
+{"f":"problem","a":"2026-12-05","b":"2026-11-29","now":false,"out":"in force 2026-11-29 is only -6 day(s) after publication 2026-12-05; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-12-05","b":"2026-01-01","out":-338}
+{"f":"problem","a":"2026-12-05","b":"2026-01-01","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-01-01 must equal published 2026-12-05"}
+{"f":"problem","a":"2026-12-05","b":"2026-01-01","now":false,"out":"in force 2026-01-01 is only -338 day(s) after publication 2026-12-05; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"problem","a":"2026-12-05","b":"2024-02-29","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2024-02-29 must equal published 2026-12-05"}
+{"f":"problem","a":"2026-12-05","b":"2024-02-29","now":false,"out":"in force 2024-02-29 is only -1010 day(s) after publication 2026-12-05; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-12-05","b":"9999-12-31","out":2912104}
+{"f":"problem","a":"2026-12-05","b":"9999-12-31","now":true,"out":"an immediate amendment is in force on its publication day: inForce 9999-12-31 must equal published 2026-12-05"}
+{"f":"problem","a":"2026-12-05","b":"9999-12-31","now":false,"out":null}
+{"f":"between","a":"2026-12-05","b":"２026-01-01","out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"2026-12-05","b":"２026-01-01","now":true,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"problem","a":"2026-12-05","b":"２026-01-01","now":false,"out":"legal-amendment: not an ISO date: ２026-01-01"}
+{"f":"between","a":"2026-12-05","b":"2026-12-04","out":-1}
+{"f":"problem","a":"2026-12-05","b":"2026-12-04","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-04 must equal published 2026-12-05"}
+{"f":"problem","a":"2026-12-05","b":"2026-12-04","now":false,"out":"in force 2026-12-04 is only -1 day(s) after publication 2026-12-05; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"between","a":"2026-12-05","b":"2026-12-05","out":0}
+{"f":"problem","a":"2026-12-05","b":"2026-12-05","now":true,"out":null}
+{"f":"problem","a":"2026-12-05","b":"2026-12-05","now":false,"out":"in force 2026-12-05 is only 0 day(s) after publication 2026-12-05; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"problem","a":"2026-12-04","b":"2026-12-08","now":false,"out":"in force 2026-12-08 is only 4 day(s) after publication 2026-12-04; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"problem","a":"2026-12-04","b":"2026-12-09","now":false,"out":"in force 2026-12-09 is only 5 day(s) after publication 2026-12-04; at least 6 are needed for 5 clear days' notice (or an owner-decided immediate: true with equal dates)"}
+{"f":"problem","a":"2026-12-04","b":"2026-12-10","now":false,"out":null}
+{"f":"problem","a":"2026-12-04","b":"2026-12-11","now":false,"out":null}

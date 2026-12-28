@@ -11,17 +11,25 @@ use axum::http::StatusCode;
 use eno_fetch::HangUp;
 use eno_fetch::{Bounds, Call, Failure, Fetch, Reply};
 use futures_util::future::BoxFuture;
-use js_compat::{base64, json as js_json};
+use futures_util::stream::{self, BoxStream};
+use js_compat::{base64, json as js_json, text};
 use serde_json::{Value, json};
+use std::collections::VecDeque;
 use std::sync::Mutex;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
-use tokio::time::{Instant, sleep, timeout};
+use tokio::time::{Instant, sleep, timeout, timeout_at};
+use tokio_util::sync::CancellationToken;
+
+const DEVELOPER: &str = "https://generativelanguage.googleapis.com";
 pub(super) const TOKEN_URL: &str = "https://oauth2.googleapis.com/token";
 const SCOPE: &str = "https://www.googleapis.com/auth/cloud-platform";
 const GRANT: &str = "urn:ietf:params:oauth:grant-type:jwt-bearer";
 const AGENT: &str = "google-genai-sdk/3.12.0";
 /// Decision 50's limit of the Gemini backup, for every call that names none (the SDK has none).
 const DEFAULT_LIMIT: Duration = Duration::from_secs(45);
+/// Chosen, as for Claude: how long a stream without a limit of its own may run, and how long it may be silent.
+const STREAM_LIMIT: Duration = Duration::from_secs(3600);
+const STREAM_IDLE: Duration = Duration::from_secs(300);
 /// Chosen: the largest answer read.
 const MOST_BYTES: usize = 32 << 20;
 /// `DEFAULT_RETRY_ATTEMPTS` and `DEFAULT_RETRY_HTTP_STATUS_CODES` of the SDK.
@@ -40,12 +48,15 @@ pub(super) fn vertex_host(location: &str) -> String {
     }
 }
 
-struct Account {
-    /// `client_email` and `private_key`; a missing one fails the first call, as in the SDK.
-    email: Option<String>,
-    key: Option<String>,
-    token_url: String,
-    held: Mutex<Option<(String, Instant)>>,
+enum Auth {
+    Key(String),
+    Account {
+        /// `client_email` and `private_key`; a missing one fails the first call, as in the SDK.
+        email: Option<String>,
+        key: Option<String>,
+        token_url: String,
+        held: Mutex<Option<(String, Instant)>>,
+    },
 }
 
 /// One Gemini client. Its `Debug` prints neither a key nor an account.
@@ -53,12 +64,17 @@ pub struct GeminiHttp {
     fetch: Fetch,
     /// Everything before the model's path, without a slash at the end.
     base: String,
-    auth: Account,
+    vertex: bool,
+    auth: Auth,
 }
 
 impl std::fmt::Debug for GeminiHttp {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str("GeminiHttp(vertex)")
+        f.write_str(if self.vertex {
+            "GeminiHttp(vertex)"
+        } else {
+            "GeminiHttp(key)"
+        })
     }
 }
 
@@ -217,6 +233,16 @@ pub(super) fn assertion(email: &str, pem: &str, now: u64) -> Result<String, Gemi
 }
 
 impl GeminiHttp {
+    /// The Developer API, `v1beta`.
+    pub(super) fn developer(key: &str) -> Option<Self> {
+        Some(Self {
+            fetch: public()?,
+            base: format!("{DEVELOPER}/v1beta"),
+            vertex: false,
+            auth: Auth::Key(key.to_owned()),
+        })
+    }
+
     /// Vertex AI, `v1beta1`, as this service account.
     pub(super) fn vertex(project: &str, location: &str, credentials: &Value) -> Option<Self> {
         let read = |name: &str| {
@@ -232,7 +258,8 @@ impl GeminiHttp {
                 "{}/v1beta1/projects/{project}/locations/{location}",
                 vertex_host(location)
             ),
-            auth: Account {
+            vertex: true,
+            auth: Auth::Account {
                 email: read("client_email"),
                 key: read("private_key"),
                 token_url: TOKEN_URL.to_owned(),
@@ -247,8 +274,10 @@ impl GeminiHttp {
         let path = self.base.split_once("://")?.1;
         let path = path.find('/').map(|at| &path[at..])?.to_owned();
         self.base = format!("{origin}{path}");
-        self.fetch = Fetch::inside(HangUp::Fails).ok()?;
-        self.auth.token_url = format!("{origin}/token");
+        self.fetch = Fetch::inside(HangUp::Fails, &[origin]).ok()?;
+        if let Auth::Account { token_url, .. } = &mut self.auth {
+            *token_url = format!("{origin}/token");
+        }
         Some(self)
     }
 
@@ -258,18 +287,21 @@ impl GeminiHttp {
     }
 
     /// The bearer token, asked for once and kept until shortly before its end. ⚠️ Two calls that find none may both ask.
-    async fn token(&self) -> Result<String, GeminiError> {
-        let Account {
+    async fn token(&self) -> Result<Option<String>, GeminiError> {
+        let Auth::Account {
             email,
             key,
             token_url,
             held,
-        } = &self.auth;
+        } = &self.auth
+        else {
+            return Ok(None);
+        };
         let kept = held.lock().ok().and_then(|held| held.clone());
         if let Some((token, until)) = kept
             && Instant::now() < until
         {
-            return Ok(token);
+            return Ok(Some(token));
         }
         let email = email.as_deref().ok_or_else(|| {
             error("The incoming JSON object does not contain a client_email field")
@@ -315,7 +347,7 @@ impl GeminiHttp {
         if let Ok(mut held) = held.lock() {
             *held = Some((token.clone(), until));
         }
-        Ok(token)
+        Ok(Some(token))
     }
 
     /// One `apiCall` of the SDK: the answer's head, asked again as `retryOptions` says. `whole` bounds each attempt with its body.
@@ -342,7 +374,11 @@ impl GeminiHttp {
                 let seconds = limit.as_millis().div_ceil(1000);
                 call = call.header("x-server-timeout", &seconds.to_string());
             }
-            call = call.bearer(&token);
+            call = match (&self.auth, &token) {
+                (Auth::Key(key), _) => call.secret("x-goog-api-key", key),
+                (Auth::Account { .. }, Some(token)) => call.bearer(token),
+                (Auth::Account { .. }, None) => call,
+            };
             let sent = self.fetch.send(call, Bounds::new(whole, MOST_BYTES));
             let (failed, again) = match timeout(limit.unwrap_or(DEFAULT_LIMIT), sent).await {
                 Err(_) => (aborted(), true),
@@ -350,7 +386,7 @@ impl GeminiHttp {
                 Ok(Ok(reply)) if reply.ok() => return Ok(reply),
                 Ok(Ok(reply)) => {
                     let again = RETRIED.contains(&reply.status());
-                    // The text of an error has the same limit as the head.
+                    // A stream may run for an hour; the text of an error may not.
                     let read = timeout(limit.unwrap_or(DEFAULT_LIMIT), status_error(reply)).await;
                     (read.unwrap_or_else(|_| aborted()), again)
                 }
@@ -371,7 +407,7 @@ impl GeminiHttp {
     }
 
     fn path(&self, req: &GenRequest, method: &str) -> Result<String, GeminiError> {
-        let model = body::model_path(true, &req.model)?;
+        let model = body::model_path(self.vertex, &req.model)?;
         Ok(format!("{model}:{method}"))
     }
 
@@ -379,6 +415,36 @@ impl GeminiHttp {
         let path = self.path(req, "generateContent")?;
         let answer = self.ask(&path, &body::generate(req)?, req).await?;
         Ok(response(&answer))
+    }
+
+    async fn stream(
+        &self,
+        req: &GenRequest,
+        o: &CallOpts,
+    ) -> Result<BoxStream<'static, Result<GenResponse, GeminiError>>, GeminiError> {
+        let path = self.path(req, "streamGenerateContent")?;
+        let path = format!("{path}?alt=sse");
+        let whole = limit_of(req).unwrap_or(STREAM_LIMIT);
+        let deadline = Instant::now() + whole;
+        let reply = self.open(&path, &body::generate(req)?, req, whole).await?;
+        let state = Streaming {
+            reply,
+            deadline,
+            events: Events::default(),
+            done: false,
+            cancel: o.cancel.clone(),
+        };
+        Ok(Box::pin(stream::unfold(state, |mut state| async move {
+            let chunk = state.next().await?;
+            Some((chunk, state))
+        })))
+    }
+
+    async fn count(&self, req: &GenRequest) -> Result<Option<i64>, GeminiError> {
+        let path = self.path(req, "countTokens")?;
+        let body = body::count(self.vertex, req)?;
+        let answer = self.ask(&path, &body, req).await?;
+        Ok(answer.get("totalTokens").and_then(Value::as_i64))
     }
 }
 
@@ -420,7 +486,153 @@ fn response(answer: &Value) -> GenResponse {
     }
 }
 
-/// `config.abortSignal`, until the answer is there.
+/// `throwIfStreamErrorChunk`: a piece that is, by itself, a JSON error.
+fn chunk_error(chunk: &str) -> Option<GeminiError> {
+    let value = js_json::parse(chunk).ok()?;
+    let inner = value.get("error")?;
+    if !inner.is_object() && !inner.is_array() {
+        return None;
+    }
+    let code = inner.get("code")?.as_f64()?;
+    if !(400.0..600.0).contains(&code) {
+        return None;
+    }
+    let status = inner.get("status").map_or_else(
+        || "undefined".to_owned(),
+        |s| js_compat::value::to_text(Some(s)),
+    );
+    let whole = js_json::stringify(&value).unwrap_or_default();
+    Some(api_error(
+        code as u16,
+        format!("got status: {status}. {whole}"),
+    ))
+}
+
+/// `processStreamResponse`, fed with the bytes as they arrive.
+#[derive(Default)]
+struct Events {
+    /// The bytes of a letter that is not whole yet.
+    held: Vec<u8>,
+    buffer: String,
+    ready: VecDeque<Result<GenResponse, GeminiError>>,
+}
+
+impl Events {
+    fn feed(&mut self, bytes: &[u8]) {
+        self.held.extend_from_slice(bytes);
+        let mut chunk = String::new();
+        loop {
+            match std::str::from_utf8(&self.held) {
+                Ok(all) => {
+                    chunk.push_str(all);
+                    self.held.clear();
+                    break;
+                }
+                Err(e) => {
+                    let (good, rest) = self.held.split_at(e.valid_up_to());
+                    chunk.push_str(&String::from_utf8_lossy(good));
+                    let Some(bad) = e.error_len() else {
+                        self.held = rest.to_vec();
+                        break;
+                    };
+                    chunk.push(char::REPLACEMENT_CHARACTER);
+                    self.held = rest.get(bad..).unwrap_or_default().to_vec();
+                }
+            }
+        }
+        if let Some(e) = chunk_error(&chunk) {
+            self.ready.push_back(Err(e));
+            return;
+        }
+        self.buffer.push_str(&chunk);
+        loop {
+            let first = ["\n\n", "\r\r", "\r\n\r\n"]
+                .iter()
+                .filter_map(|d| Some((self.buffer.find(d)?, d.len())))
+                .min_by_key(|(at, _)| *at);
+            let Some((at, length)) = first else {
+                return;
+            };
+            let event: String = self.buffer.drain(..at + length).collect();
+            let Some(data) = text::trim(&event).strip_prefix("data:") else {
+                continue;
+            };
+            let data = text::trim(data);
+            let next = match chunk_error(data) {
+                Some(e) => Err(e),
+                None => js_json::parse(data).map(|v| response(&v)).map_err(not_json),
+            };
+            let failed = next.is_err();
+            self.ready.push_back(next);
+            if failed {
+                return;
+            }
+        }
+    }
+
+    fn end(&mut self) {
+        if !text::trim(&self.buffer).is_empty() {
+            self.ready
+                .push_back(Err(error("Incomplete JSON segment at the end")));
+        }
+        self.buffer.clear();
+    }
+}
+
+struct Streaming {
+    reply: Reply,
+    deadline: Instant,
+    events: Events,
+    done: bool,
+    cancel: Option<CancellationToken>,
+}
+
+impl Streaming {
+    async fn next(&mut self) -> Option<Result<GenResponse, GeminiError>> {
+        loop {
+            if let Some(next) = self.events.ready.pop_front() {
+                if next.is_err() {
+                    // Nothing follows an error.
+                    self.events.ready.clear();
+                    self.done = true;
+                }
+                return Some(next);
+            }
+            if self.done {
+                return None;
+            }
+            // The signal ends the read only: the pieces that have arrived are still given, as in the SDK.
+            let read = timeout_at(self.deadline, self.reply.chunk(STREAM_IDLE));
+            let read = match &self.cancel {
+                None => read.await,
+                Some(cancel) => {
+                    let Some(read) = cancel.run_until_cancelled(read).await else {
+                        self.done = true;
+                        return Some(Err(aborted()));
+                    };
+                    read
+                }
+            };
+            match read {
+                Ok(Ok(Some(bytes))) => self.events.feed(&bytes),
+                Ok(Ok(None)) => {
+                    self.done = true;
+                    self.events.end();
+                }
+                Ok(Err(failure)) => {
+                    self.done = true;
+                    return Some(Err(broke(failure)));
+                }
+                Err(_) => {
+                    self.done = true;
+                    return Some(Err(aborted()));
+                }
+            }
+        }
+    }
+}
+
+/// `config.abortSignal`, until the answer is there; [`Streaming`] keeps the signal for the pieces after it.
 async fn abortable<T>(
     o: &CallOpts,
     work: impl Future<Output = Result<T, GeminiError>>,
@@ -441,5 +653,79 @@ impl GeminiApi for GeminiHttp {
         o: &'a CallOpts,
     ) -> BoxFuture<'a, Result<GenResponse, GeminiError>> {
         Box::pin(abortable(o, self.generate(req)))
+    }
+
+    fn generate_content_stream<'a>(
+        &'a self,
+        req: &'a GenRequest,
+        o: &'a CallOpts,
+    ) -> BoxFuture<'a, Result<BoxStream<'static, Result<GenResponse, GeminiError>>, GeminiError>>
+    {
+        Box::pin(abortable(o, self.stream(req, o)))
+    }
+
+    fn count_tokens<'a>(
+        &'a self,
+        req: &'a GenRequest,
+        o: &'a CallOpts,
+    ) -> BoxFuture<'a, Result<Option<i64>, GeminiError>> {
+        Box::pin(abortable(o, self.count(req)))
+    }
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+
+    /// The pieces the network cuts a stream into, as recorded; then every byte alone.
+    #[test]
+    fn events_as_the_sdk_reads_them() {
+        let mut n = 0;
+        for line in include_str!("../../tests/fixtures/gemini.jsonl").lines() {
+            let case: Value = serde_json::from_str(line).unwrap();
+            if case["kind"] != "stream" {
+                continue;
+            }
+            let chunks: Vec<&[u8]> = case["chunks"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|c| c.as_str().unwrap().as_bytes())
+                .collect();
+            let mut events = Events::default();
+            chunks.iter().for_each(|c| events.feed(c));
+            events.end();
+            let (mut texts, mut failed) = (Vec::new(), None);
+            for next in events.ready {
+                match next {
+                    Ok(r) => texts.push(r.text),
+                    Err(e) => {
+                        failed = Some(e);
+                        break;
+                    }
+                }
+            }
+            assert_eq!(json!(texts), case["texts"], "{}", case["name"]);
+            let err = &case["err"];
+            assert_eq!(failed.is_none(), err.is_null(), "{}", case["name"]);
+            if let Some(e) = failed {
+                assert_eq!(e.name, err["name"].as_str().unwrap());
+                assert_eq!(e.status.map(u64::from), err["status"].as_u64());
+                // The words of a parse error are the engine's.
+                if e.name != "SyntaxError" {
+                    assert_eq!(e.message, err["message"].as_str().unwrap());
+                }
+            }
+            n += 1;
+        }
+        assert_eq!(n, 9);
+        let mut events = Events::default();
+        for byte in
+            "data: {\"candidates\":[{\"content\":{\"parts\":[{\"text\":\"é😀\"}]}}]}\n\n".bytes()
+        {
+            events.feed(&[byte]);
+        }
+        assert_eq!(events.ready.pop_front().unwrap().unwrap().text, "é😀");
     }
 }

@@ -85,3 +85,7 @@
 {"fn":"saved","texts":["Sofa for sale"],"target":"vi","ret":[null],"read":true,"asked":0}
 {"fn":"batch","texts":["Sofa for sale"],"target":"vi","throws":true,"read":true,"asked":0}
 {"fn":"stats","texts":["Sofa for sale"],"target":"vi","throws":true,"read":true,"asked":0}
+{"fn":"localize","cards":[{"id":1,"title":"Thủ Đức"},{"id":2,"title":"Sofa for sale","titleI18n":{"zz":"old"}}],"lang":"ko","ret":[{"id":1,"title":"Thủ Đức"},{"id":2,"title":"Sofa for sale","titleI18n":{"zz":"old"}}],"read":true,"asked":0}
+{"fn":"localize","cards":[{"id":1,"title":"Thủ Đức"},{"id":2,"title":"Sofa for sale","titleI18n":{"zz":"old"}}],"lang":"de","ret":[{"id":1,"title":"Thủ Đức"},{"id":2,"title":"Sofa for sale","titleI18n":{"zz":"old"}}],"read":true,"asked":0}
+{"fn":"localize","cards":[{"id":1,"title":"Thủ Đức"},{"id":2,"title":"Sofa for sale","titleI18n":{"zz":"old"}}],"lang":"vi","ret":[{"id":1,"title":"Thủ Đức"},{"id":2,"title":"Sofa for sale","titleI18n":{"zz":"old"}}],"read":false,"asked":0}
+{"fn":"warm","texts":["Sofa for sale"],"budget":false,"ret":null,"read":false,"asked":0}

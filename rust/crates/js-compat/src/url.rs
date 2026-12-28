@@ -70,3 +70,111 @@ pub fn parse_query(query: &str) -> Vec<(String, String)> {
         .into_owned()
         .collect()
 }
+
+/// `new URLSearchParams(query)`: the names in their order, a name as often as it came.
+#[derive(Clone, Debug, Default, PartialEq, Eq, Hash)]
+pub struct Query(Vec<(String, String)>);
+
+impl Query {
+    /// As [`parse_query`].
+    #[must_use]
+    pub fn parse(query: &str) -> Self {
+        Self(parse_query(query))
+    }
+
+    /// The first value, `''` for a name without one.
+    #[must_use]
+    pub fn get(&self, name: &str) -> Option<&str> {
+        self.iter().find(|pair| pair.0 == name).map(|pair| pair.1)
+    }
+
+    /// `getAll(name)`
+    pub fn all<'a>(&'a self, name: &'a str) -> impl Iterator<Item = &'a str> {
+        let pairs = self.iter().filter(move |pair| pair.0 == name);
+        pairs.map(|pair| pair.1)
+    }
+
+    #[must_use]
+    pub fn has(&self, name: &str) -> bool {
+        self.get(name).is_some()
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = (&str, &str)> {
+        self.0.iter().map(|(name, value)| (&**name, &**value))
+    }
+
+    #[must_use]
+    pub fn is_empty(&self) -> bool {
+        self.0.is_empty()
+    }
+
+    pub fn append(&mut self, name: &str, value: &str) {
+        self.0.push((name.to_owned(), value.to_owned()));
+    }
+
+    /// The first of that name gets the value and keeps its place, the others go; a new name goes to the end.
+    pub fn set(&mut self, name: &str, value: &str) {
+        let mut found = false;
+        self.0.retain_mut(|pair| {
+            if pair.0 != name {
+                return true;
+            }
+            if found {
+                return false;
+            }
+            value.clone_into(&mut pair.1);
+            found = true;
+            true
+        });
+        if !found {
+            self.append(name, value);
+        }
+    }
+
+    pub fn delete(&mut self, name: &str) {
+        self.0.retain(|pair| pair.0 != name);
+    }
+
+    /// `sort()`: by name in UTF-16 order, equal names in their order.
+    pub fn sort(&mut self) {
+        self.0
+            .sort_by(|a, b| crate::order::compare_utf16(&a.0, &b.0));
+    }
+}
+
+impl From<Vec<(String, String)>> for Query {
+    fn from(pairs: Vec<(String, String)>) -> Self {
+        Self(pairs)
+    }
+}
+
+/// `toString()`, without a `?`.
+impl std::fmt::Display for Query {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(&stringify_query(&self.0))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// The expected texts are Bun's.
+    #[test]
+    fn a_query_is_changed_as_javascript_changes_it() {
+        let mut query = Query::parse("?b=1&a=2&b=3&c&%F0%9F%98%80=x&%EF%BD%9E=y&d=1+2%2");
+        assert_eq!(query.get("b"), Some("1"));
+        assert_eq!(query.all("b").collect::<Vec<_>>(), ["1", "3"]);
+        assert_eq!((query.get("c"), query.get("e")), (Some(""), None));
+        assert_eq!(query.get("d"), Some("1 2%2"));
+        query.set("b", "é");
+        query.set("new", "1");
+        query.delete("a");
+        let text = "b=%C3%A9&c=&%F0%9F%98%80=x&%EF%BD%9E=y&d=1+2%252&new=1";
+        assert_eq!(query.to_string(), text);
+        query.sort();
+        let text = "b=%C3%A9&c=&d=1+2%252&new=1&%F0%9F%98%80=x&%EF%BD%9E=y";
+        assert_eq!(query.to_string(), text);
+        assert!(!query.has("a") && !query.is_empty() && Query::default().is_empty());
+    }
+}

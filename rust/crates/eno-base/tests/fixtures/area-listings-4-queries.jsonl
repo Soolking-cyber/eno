@@ -1,0 +1,486 @@
+{"raw":"","drop":{"words":[],"droppable":[]},"model":null}
+{"raw":" ","drop":{"words":[],"droppable":[]},"model":null}
+{"raw":"iphone","drop":{"words":["iphone"],"droppable":[true]},"model":null}
+{"raw":"womens clothes for sale","drop":{"words":["womens","clothes","for","sale"],"droppable":[true,true,false,false]},"model":null}
+{"raw":"used sora lounge -spa","drop":{"words":["used","sora","lounge","-spa"],"droppable":[false,true,true,false]},"model":null}
+{"raw":"máy giặt sấy","drop":{"words":["máy","giặt","sấy"],"droppable":[false,false,false]},"model":null}
+{"raw":"womens clothes cũ","drop":{"words":["womens","clothes","cũ"],"droppable":[true,true,false]},"model":null}
+{"raw":"ban lam viec go","drop":{"words":["ban","lam","viec","go"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"aaaa bbbb cccc dddd eeee","drop":{"words":["aaaa","bbbb","cccc","dddd","eeee"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"aaaa bbbb cccc dddd for rent","drop":{"words":["aaaa","bbbb","cccc","dddd","for","rent"],"droppable":[true,true,true,true,false,false]},"model":null}
+{"raw":"nha trang looking for apartment","drop":{"words":["nha","trang","looking","for","apartment"],"droppable":[false,false,false,false,true]},"model":null}
+{"raw":"womens clothes","drop":{"words":["womens","clothes"],"droppable":[true,true]},"model":null}
+{"raw":"sora skin lounge","drop":{"words":["sora","skin","lounge"],"droppable":[true,true,true]},"model":null}
+{"raw":"galaxy s26 ultra cobalt violet","drop":{"words":["galaxy","s26","ultra","cobalt","violet"],"droppable":[false,false,false,false,false]},"model":{"q":"galaxy s26 ultra","device":"galaxy s26 ultra"}}
+{"raw":"samsung galaxy s26 ultra 512gb titanium grey","drop":{"words":["samsung","galaxy","s26","ultra","512gb","titanium","grey"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"galaxy s26 ultra","device":"galaxy s26 ultra"}}
+{"raw":"s25 ultra cũ giá bao nhiêu","drop":{"words":["s25","ultra","cũ","giá","bao","nhiêu"],"droppable":[false,false,false,false,false,false]},"model":{"q":"s25 ultra cũ","device":"s25 ultra"}}
+{"raw":"s25 ultra","drop":{"words":["s25","ultra"],"droppable":[true,true]},"model":null}
+{"raw":"S25 Ultra black","drop":{"words":["S25","Ultra","black"],"droppable":[true,true,true]},"model":{"q":"S25 Ultra","device":"S25 Ultra"}}
+{"raw":"iphone 13 giá bao nhiêu","drop":{"words":["iphone","13","giá","bao","nhiêu"],"droppable":[false,false,false,false,false]},"model":{"q":"iphone 13","device":"iphone 13"}}
+{"raw":"iphone 17 pro cosmic orange second hand","drop":{"words":["iphone","17","pro","cosmic","orange","second","hand"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"iphone 17 pro second hand","device":"iphone 17 pro"}}
+{"raw":"xiaomi 14t pro màu đen 512gb","drop":{"words":["xiaomi","14t","pro","màu","đen","512gb"],"droppable":[false,false,false,false,false,false]},"model":{"q":"xiaomi 14t pro","device":"xiaomi 14t pro"}}
+{"raw":"ipad pro m4 13 inch space black","drop":{"words":["ipad","pro","m4","13","inch","space","black"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"ipad pro m4","device":"ipad pro m4"}}
+{"raw":"redmi note 13 cũ xanh 8gb","drop":{"words":["redmi","note","13","cũ","xanh","8gb"],"droppable":[false,false,false,false,false,false]},"model":{"q":"redmi note 13 cũ","device":"redmi note 13"}}
+{"raw":"galaxy s26 ultra glitter case","drop":{"words":["galaxy","s26","ultra","glitter","case"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"ốp lưng iphone 15 pro max trong suốt","drop":{"words":["ốp","lưng","iphone","15","pro","max","trong","suốt"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"sạc iphone 15 pro max 20w","drop":{"words":["sạc","iphone","15","pro","max","20w"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"honda vision 2022 red","drop":{"words":["honda","vision","2022","red"],"droppable":[true,true,true,true]},"model":null}
+{"raw":"iphone 13","drop":{"words":["iphone","13"],"droppable":[true,true]},"model":null}
+{"raw":"giá đỡ iphone 15 pro max","drop":{"words":["giá","đỡ","iphone","15","pro","max"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"camera sau iphone 13 pro max","drop":{"words":["camera","sau","iphone","13","pro","max"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"iphone 13 5.000.000đ","drop":{"words":["iphone","13","5.000.000đ"],"droppable":[false,false,false]},"model":null}
+{"raw":"iphone 13 màu đen trả góp","drop":{"words":["iphone","13","màu","đen","trả","góp"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"iphone 13 black under 5 million","drop":{"words":["iphone","13","black","under","5","million"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"iphone 15 pro max đà nẵng","drop":{"words":["iphone","15","pro","max","đà","nẵng"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"iphone 13 5tr","drop":{"words":["iphone","13","5tr"],"droppable":[false,false,false]},"model":null}
+{"raw":"bao nhieu bao nhieu iphone 13","drop":{"words":["bao","nhieu","bao","nhieu","iphone","13"],"droppable":[false,false,false,false,false,false]},"model":{"q":"iphone 13","device":"iphone 13"}}
+{"raw":"iphone 13 bao nhieu bao nhieu","drop":{"words":["iphone","13","bao","nhieu","bao","nhieu"],"droppable":[false,false,false,false,false,false]},"model":{"q":"iphone 13","device":"iphone 13"}}
+{"raw":"iphone 13 used for rent","drop":{"words":["iphone","13","used","for","rent"],"droppable":[true,true,false,false,false]},"model":null}
+{"raw":"iphone 13 -case","drop":{"words":["iphone","13","-case"],"droppable":[true,true,false]},"model":null}
+{"raw":"iphone 13 45mm","drop":{"words":["iphone","13","45mm"],"droppable":[false,false,false]},"model":{"q":"iphone 13","device":"iphone 13"}}
+{"raw":"iphone 13 99g","drop":{"words":["iphone","13","99g"],"droppable":[false,false,false]},"model":{"q":"iphone 13","device":"iphone 13"}}
+{"raw":"iphone 13 25gb","drop":{"words":["iphone","13","25gb"],"droppable":[false,false,false]},"model":null}
+{"raw":"iphone 13 128","drop":{"words":["iphone","13","128"],"droppable":[false,false,false]},"model":{"q":"iphone 13","device":"iphone 13"}}
+{"raw":"macbook air m2 13-inch","drop":{"words":["macbook","air","m2","13-inch"],"droppable":[true,true,true,true]},"model":{"q":"macbook air m2","device":"macbook air m2"}}
+{"raw":"apple watch series 10 46mm","drop":{"words":["apple","watch","series","10","46mm"],"droppable":[false,false,false,false,false]},"model":{"q":"apple watch series 10","device":"apple watch series 10"}}
+{"raw":"galaxy z fold 6 256gb","drop":{"words":["galaxy","z","fold","6","256gb"],"droppable":[false,false,false,false,false]},"model":{"q":"galaxy z fold 6","device":"galaxy z fold 6"}}
+{"raw":"iPhone 16 Pro﻿Max blue","drop":{"words":["iPhone","16","Pro","Max","blue"],"droppable":[false,false,false,false,false]},"model":{"q":"iPhone 16 Pro Max","device":"iPhone 16 Pro Max"}}
+{"raw":"iphone 16 used used used used used used used used used used used used used used used used used used ","drop":{"words":["iphone","16","used","used","used","used","used","used","used","used","used","used","used","used","used","used","used","used","used","used"],"droppable":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"iphone 16 used used used used used used used used used used used used used used used used used used used ","drop":{"words":["iphone","16","used","used","used","used","used","used","used","used","used","used","used","used","used","used","used","used","used","used","used"],"droppable":[true,true,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"iphone 16 pro max plus ultra blue","drop":{"words":["iphone","16","pro","max","plus","ultra","blue"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"iphone 16 pro max plus ultra","device":"iphone 16 pro max plus ultra"}}
+{"raw":"xiaomi 14t quốc tế lock","drop":{"words":["xiaomi","14t","quốc","tế","lock"],"droppable":[false,false,false,false,false]},"model":{"q":"xiaomi 14t","device":"xiaomi 14t"}}
+{"raw":"iPhone 13 Pro 12gb/256gb chính hãng VN/A","drop":{"words":["iPhone","13","Pro","12gb/256gb","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"iPhone 13 Pro","device":"iPhone 13 Pro"}}
+{"raw":"pixel 9 used","drop":{"words":["pixel","9","used"],"droppable":[true,true,false]},"model":null}
+{"raw":"like new 99 iPhone 13 Pro for rent","drop":{"words":["like","new","99","iPhone","13","Pro","for","rent"],"droppable":[false,false,false,false,false,false,false,false]},"model":{"q":"iPhone 13 Pro for rent","device":"iPhone 13 Pro"}}
+{"raw":"galaxy s26 ultra 256gb","drop":{"words":["galaxy","s26","ultra","256gb"],"droppable":[true,true,true,true]},"model":{"q":"galaxy s26 ultra","device":"galaxy s26 ultra"}}
+{"raw":"galaxy s26 ultra đà nẵng -case","drop":{"words":["galaxy","s26","ultra","đà","nẵng","-case"],"droppable":[true,true,true,false,false,false]},"model":null}
+{"raw":"iphone 15 màu đen -case","drop":{"words":["iphone","15","màu","đen","-case"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"iPhone 13 Pro giá bao nhiêu dưới 5 triệu","drop":{"words":["iPhone","13","Pro","giá","bao","nhiêu","dưới","5","triệu"],"droppable":[false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"iPhone 13 Pro","drop":{"words":["iPhone","13","Pro"],"droppable":[false,false,false]},"model":null}
+{"raw":"ipad pro m4","drop":{"words":["ipad","pro","m4"],"droppable":[false,false,false]},"model":null}
+{"raw":"ipad pro m4 blue","drop":{"words":["ipad","pro","m4","blue"],"droppable":[true,true,true,true]},"model":{"q":"ipad pro m4","device":"ipad pro m4"}}
+{"raw":"iPhone 13 Pro giá rẻ","drop":{"words":["iPhone","13","Pro","giá","rẻ"],"droppable":[false,false,false,false,false]},"model":{"q":"iPhone 13 Pro","device":"iPhone 13 Pro"}}
+{"raw":"12gb/256gb redmi note 13 giá rẻ","drop":{"words":["12gb/256gb","redmi","note","13","giá","rẻ"],"droppable":[false,false,false,false,false,false]},"model":{"q":"redmi note 13","device":"redmi note 13"}}
+{"raw":"galaxy a56 chính hãng VN/A","drop":{"words":["galaxy","a56","chính","hãng","VN/A"],"droppable":[false,false,false,false,false]},"model":{"q":"galaxy a56","device":"galaxy a56"}}
+{"raw":"chính hãng VN/A s25 ultra for rent like new 99","drop":{"words":["chính","hãng","VN/A","s25","ultra","for","rent","like","new","99"],"droppable":[false,false,false,false,false,false,false,false,false,false]},"model":{"q":"s25 ultra for rent","device":"s25 ultra"}}
+{"raw":"pixel 9 sleeve","drop":{"words":["pixel","9","sleeve"],"droppable":[true,true,true]},"model":null}
+{"raw":"galaxy a56 blue","drop":{"words":["galaxy","a56","blue"],"droppable":[true,true,true]},"model":{"q":"galaxy a56","device":"galaxy a56"}}
+{"raw":"galaxy s26 ultra 256gb màu đen","drop":{"words":["galaxy","s26","ultra","256gb","màu","đen"],"droppable":[false,false,false,false,false,false]},"model":{"q":"galaxy s26 ultra","device":"galaxy s26 ultra"}}
+{"raw":"giá bao nhiêu pixel 9 cũ","drop":{"words":["giá","bao","nhiêu","pixel","9","cũ"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"galaxy s26 ultra quốc tế lock","drop":{"words":["galaxy","s26","ultra","quốc","tế","lock"],"droppable":[false,false,false,false,false,false]},"model":{"q":"galaxy s26 ultra","device":"galaxy s26 ultra"}}
+{"raw":"giá bao nhiêu galaxy s26 ultra chính hãng VN/A","drop":{"words":["giá","bao","nhiêu","galaxy","s26","ultra","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false,false,false,false]},"model":{"q":"galaxy s26 ultra","device":"galaxy s26 ultra"}}
+{"raw":"like new 99 ipad pro m4 blue","drop":{"words":["like","new","99","ipad","pro","m4","blue"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"ipad pro m4","device":"ipad pro m4"}}
+{"raw":"s25 ultra 256gb quốc tế lock","drop":{"words":["s25","ultra","256gb","quốc","tế","lock"],"droppable":[false,false,false,false,false,false]},"model":{"q":"s25 ultra","device":"s25 ultra"}}
+{"raw":"iphone 15 -case","drop":{"words":["iphone","15","-case"],"droppable":[true,true,false]},"model":null}
+{"raw":"galaxy s26 ultra giá rẻ","drop":{"words":["galaxy","s26","ultra","giá","rẻ"],"droppable":[false,false,false,false,false]},"model":{"q":"galaxy s26 ultra","device":"galaxy s26 ultra"}}
+{"raw":"galaxy a56 đà nẵng","drop":{"words":["galaxy","a56","đà","nẵng"],"droppable":[true,true,false,false]},"model":null}
+{"raw":"giá bao nhiêu galaxy a56 for rent","drop":{"words":["giá","bao","nhiêu","galaxy","a56","for","rent"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"galaxy a56 for rent","device":"galaxy a56"}}
+{"raw":"iPhone 13 Pro cũ","drop":{"words":["iPhone","13","Pro","cũ"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"macbook air m5 chính hãng VN/A","drop":{"words":["macbook","air","m5","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false]},"model":{"q":"macbook air m5","device":"macbook air m5"}}
+{"raw":"giá bao nhiêu s25 ultra","drop":{"words":["giá","bao","nhiêu","s25","ultra"],"droppable":[false,false,false,false,false]},"model":{"q":"s25 ultra","device":"s25 ultra"}}
+{"raw":"giá rẻ ipad pro m4 chính hãng VN/A sleeve","drop":{"words":["giá","rẻ","ipad","pro","m4","chính","hãng","VN/A","sleeve"],"droppable":[false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"màu đen pixel 9","drop":{"words":["màu","đen","pixel","9"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"đà nẵng iPhone 13 Pro -case","drop":{"words":["đà","nẵng","iPhone","13","Pro","-case"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"s25 ultra sleeve","drop":{"words":["s25","ultra","sleeve"],"droppable":[true,true,true]},"model":null}
+{"raw":"256gb galaxy s26 ultra 256gb 12gb/256gb","drop":{"words":["256gb","galaxy","s26","ultra","256gb","12gb/256gb"],"droppable":[false,false,false,false,false,false]},"model":{"q":"galaxy s26 ultra","device":"galaxy s26 ultra"}}
+{"raw":"chính hãng VN/A macbook air m5 case","drop":{"words":["chính","hãng","VN/A","macbook","air","m5","case"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"ipad pro m4 for rent","drop":{"words":["ipad","pro","m4","for","rent"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"pixel 9 case","drop":{"words":["pixel","9","case"],"droppable":[true,true,true]},"model":null}
+{"raw":"sleeve galaxy a56 quốc tế lock","drop":{"words":["sleeve","galaxy","a56","quốc","tế","lock"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"iPhone 13 Pro blue for rent","drop":{"words":["iPhone","13","Pro","blue","for","rent"],"droppable":[true,true,true,true,false,false]},"model":{"q":"iPhone 13 Pro for rent","device":"iPhone 13 Pro"}}
+{"raw":"s25 ultra -case like new 99","drop":{"words":["s25","ultra","-case","like","new","99"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"galaxy s26 ultra chính hãng VN/A -case","drop":{"words":["galaxy","s26","ultra","chính","hãng","VN/A","-case"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"xiaomi 14t giá bao nhiêu","drop":{"words":["xiaomi","14t","giá","bao","nhiêu"],"droppable":[false,false,false,false,false]},"model":{"q":"xiaomi 14t","device":"xiaomi 14t"}}
+{"raw":"pixel 9 like new 99","drop":{"words":["pixel","9","like","new","99"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"12gb/256gb iphone 15 màu đen dưới 5 triệu","drop":{"words":["12gb/256gb","iphone","15","màu","đen","dưới","5","triệu"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"iPhone 13 Pro 256gb","drop":{"words":["iPhone","13","Pro","256gb"],"droppable":[false,false,false,false]},"model":{"q":"iPhone 13 Pro","device":"iPhone 13 Pro"}}
+{"raw":"for sale macbook air m5 cũ","drop":{"words":["for","sale","macbook","air","m5","cũ"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"for sale xiaomi 14t for rent giá rẻ","drop":{"words":["for","sale","xiaomi","14t","for","rent","giá","rẻ"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"redmi note 13 đà nẵng","drop":{"words":["redmi","note","13","đà","nẵng"],"droppable":[true,true,true,false,false]},"model":null}
+{"raw":"galaxy s26 ultra dưới 5 triệu","drop":{"words":["galaxy","s26","ultra","dưới","5","triệu"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"ipad pro m4 used","drop":{"words":["ipad","pro","m4","used"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"galaxy s26 ultra dưới 5 triệu chính hãng VN/A","drop":{"words":["galaxy","s26","ultra","dưới","5","triệu","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"macbook air m5 chính hãng VN/A 256gb","drop":{"words":["macbook","air","m5","chính","hãng","VN/A","256gb"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"macbook air m5","device":"macbook air m5"}}
+{"raw":"dưới 5 triệu xiaomi 14t giá rẻ sleeve","drop":{"words":["dưới","5","triệu","xiaomi","14t","giá","rẻ","sleeve"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"redmi note 13 dưới 5 triệu quốc tế lock","drop":{"words":["redmi","note","13","dưới","5","triệu","quốc","tế","lock"],"droppable":[false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"giá rẻ pixel 9 dưới 5 triệu màu đen","drop":{"words":["giá","rẻ","pixel","9","dưới","5","triệu","màu","đen"],"droppable":[false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"case iPhone 13 Pro quốc tế lock","drop":{"words":["case","iPhone","13","Pro","quốc","tế","lock"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"-case iphone 15 quốc tế lock chính hãng VN/A","drop":{"words":["-case","iphone","15","quốc","tế","lock","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"iphone 15 sleeve chính hãng VN/A","drop":{"words":["iphone","15","sleeve","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"s25 ultra blue đà nẵng","drop":{"words":["s25","ultra","blue","đà","nẵng"],"droppable":[true,true,true,false,false]},"model":null}
+{"raw":"sleeve iPhone 13 Pro 256gb","drop":{"words":["sleeve","iPhone","13","Pro","256gb"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"256gb galaxy s26 ultra sleeve","drop":{"words":["256gb","galaxy","s26","ultra","sleeve"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"galaxy a56 giá bao nhiêu","drop":{"words":["galaxy","a56","giá","bao","nhiêu"],"droppable":[false,false,false,false,false]},"model":{"q":"galaxy a56","device":"galaxy a56"}}
+{"raw":"macbook air m5 256gb","drop":{"words":["macbook","air","m5","256gb"],"droppable":[false,false,false,false]},"model":{"q":"macbook air m5","device":"macbook air m5"}}
+{"raw":"iphone 15 like new 99","drop":{"words":["iphone","15","like","new","99"],"droppable":[false,false,false,false,false]},"model":{"q":"iphone 15","device":"iphone 15"}}
+{"raw":"like new 99 redmi note 13 for sale","drop":{"words":["like","new","99","redmi","note","13","for","sale"],"droppable":[false,false,false,false,false,false,false,false]},"model":{"q":"redmi note 13 for sale","device":"redmi note 13"}}
+{"raw":"12gb/256gb pixel 9 chính hãng VN/A","drop":{"words":["12gb/256gb","pixel","9","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"đà nẵng galaxy a56 sleeve","drop":{"words":["đà","nẵng","galaxy","a56","sleeve"],"droppable":[false,false,true,true,true]},"model":null}
+{"raw":"pixel 9 giá bao nhiêu","drop":{"words":["pixel","9","giá","bao","nhiêu"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"iphone 15 quốc tế lock for rent","drop":{"words":["iphone","15","quốc","tế","lock","for","rent"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"iphone 15 for rent","device":"iphone 15"}}
+{"raw":"galaxy s26 ultra like new 99","drop":{"words":["galaxy","s26","ultra","like","new","99"],"droppable":[false,false,false,false,false,false]},"model":{"q":"galaxy s26 ultra","device":"galaxy s26 ultra"}}
+{"raw":"for rent redmi note 13 sleeve","drop":{"words":["for","rent","redmi","note","13","sleeve"],"droppable":[false,false,true,true,true,true]},"model":null}
+{"raw":"iPhone 13 Pro màu đen quốc tế lock","drop":{"words":["iPhone","13","Pro","màu","đen","quốc","tế","lock"],"droppable":[false,false,false,false,false,false,false,false]},"model":{"q":"iPhone 13 Pro","device":"iPhone 13 Pro"}}
+{"raw":"macbook air m5 màu đen","drop":{"words":["macbook","air","m5","màu","đen"],"droppable":[false,false,false,false,false]},"model":{"q":"macbook air m5","device":"macbook air m5"}}
+{"raw":"ipad pro m4 case for rent","drop":{"words":["ipad","pro","m4","case","for","rent"],"droppable":[true,true,true,true,false,false]},"model":null}
+{"raw":"galaxy a56 for rent giá rẻ","drop":{"words":["galaxy","a56","for","rent","giá","rẻ"],"droppable":[false,false,false,false,false,false]},"model":{"q":"galaxy a56 for rent","device":"galaxy a56"}}
+{"raw":"macbook air m5 sleeve","drop":{"words":["macbook","air","m5","sleeve"],"droppable":[true,true,true,true]},"model":null}
+{"raw":"s25 ultra 256gb","drop":{"words":["s25","ultra","256gb"],"droppable":[false,false,false]},"model":{"q":"s25 ultra","device":"s25 ultra"}}
+{"raw":"macbook air m5 used for sale","drop":{"words":["macbook","air","m5","used","for","sale"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"redmi note 13 giá bao nhiêu","drop":{"words":["redmi","note","13","giá","bao","nhiêu"],"droppable":[false,false,false,false,false,false]},"model":{"q":"redmi note 13","device":"redmi note 13"}}
+{"raw":"iphone 15 sleeve","drop":{"words":["iphone","15","sleeve"],"droppable":[true,true,true]},"model":null}
+{"raw":"dưới 5 triệu ipad pro m4 for rent used","drop":{"words":["dưới","5","triệu","ipad","pro","m4","for","rent","used"],"droppable":[false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"pixel 9 -case 12gb/256gb","drop":{"words":["pixel","9","-case","12gb/256gb"],"droppable":[true,true,false,true]},"model":null}
+{"raw":"iPhone 13 Pro 12gb/256gb","drop":{"words":["iPhone","13","Pro","12gb/256gb"],"droppable":[true,true,true,true]},"model":{"q":"iPhone 13 Pro","device":"iPhone 13 Pro"}}
+{"raw":"12gb/256gb galaxy s26 ultra đà nẵng used","drop":{"words":["12gb/256gb","galaxy","s26","ultra","đà","nẵng","used"],"droppable":[true,true,true,true,false,false,false]},"model":null}
+{"raw":"12gb/256gb galaxy a56 chính hãng VN/A","drop":{"words":["12gb/256gb","galaxy","a56","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false]},"model":{"q":"galaxy a56","device":"galaxy a56"}}
+{"raw":"s25 ultra blue","drop":{"words":["s25","ultra","blue"],"droppable":[true,true,true]},"model":{"q":"s25 ultra","device":"s25 ultra"}}
+{"raw":"xiaomi 14t case","drop":{"words":["xiaomi","14t","case"],"droppable":[true,true,true]},"model":null}
+{"raw":"ipad pro m4 quốc tế lock","drop":{"words":["ipad","pro","m4","quốc","tế","lock"],"droppable":[false,false,false,false,false,false]},"model":{"q":"ipad pro m4","device":"ipad pro m4"}}
+{"raw":"galaxy a56 cũ","drop":{"words":["galaxy","a56","cũ"],"droppable":[true,true,false]},"model":null}
+{"raw":"redmi note 13 giá bao nhiêu -case","drop":{"words":["redmi","note","13","giá","bao","nhiêu","-case"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"iPhone 13 Pro -case for sale","drop":{"words":["iPhone","13","Pro","-case","for","sale"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"redmi note 13 quốc tế lock 12gb/256gb","drop":{"words":["redmi","note","13","quốc","tế","lock","12gb/256gb"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"redmi note 13","device":"redmi note 13"}}
+{"raw":"macbook air m5 -case","drop":{"words":["macbook","air","m5","-case"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"galaxy a56 12gb/256gb used","drop":{"words":["galaxy","a56","12gb/256gb","used"],"droppable":[true,true,true,false]},"model":{"q":"galaxy a56 used","device":"galaxy a56"}}
+{"raw":"iphone 15 cũ","drop":{"words":["iphone","15","cũ"],"droppable":[true,true,false]},"model":null}
+{"raw":"for sale galaxy s26 ultra for rent","drop":{"words":["for","sale","galaxy","s26","ultra","for","rent"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"xiaomi 14t màu đen chính hãng VN/A","drop":{"words":["xiaomi","14t","màu","đen","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"xiaomi 14t","device":"xiaomi 14t"}}
+{"raw":"12gb/256gb iphone 15 blue","drop":{"words":["12gb/256gb","iphone","15","blue"],"droppable":[true,true,true,true]},"model":{"q":"iphone 15","device":"iphone 15"}}
+{"raw":"redmi note 13 like new 99","drop":{"words":["redmi","note","13","like","new","99"],"droppable":[false,false,false,false,false,false]},"model":{"q":"redmi note 13","device":"redmi note 13"}}
+{"raw":"-case redmi note 13 blue quốc tế lock","drop":{"words":["-case","redmi","note","13","blue","quốc","tế","lock"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"giá bao nhiêu ipad pro m4 12gb/256gb","drop":{"words":["giá","bao","nhiêu","ipad","pro","m4","12gb/256gb"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"ipad pro m4","device":"ipad pro m4"}}
+{"raw":"giá bao nhiêu iphone 15 đà nẵng đà nẵng","drop":{"words":["giá","bao","nhiêu","iphone","15","đà","nẵng","đà","nẵng"],"droppable":[false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"macbook air m5 like new 99 cũ","drop":{"words":["macbook","air","m5","like","new","99","cũ"],"droppable":[false,false,false,false,false,false,false]},"model":{"q":"macbook air m5 cũ","device":"macbook air m5"}}
+{"raw":"giá bao nhiêu iPhone 13 Pro giá rẻ","drop":{"words":["giá","bao","nhiêu","iPhone","13","Pro","giá","rẻ"],"droppable":[false,false,false,false,false,false,false,false]},"model":{"q":"iPhone 13 Pro","device":"iPhone 13 Pro"}}
+{"raw":"iphone 15 giá rẻ","drop":{"words":["iphone","15","giá","rẻ"],"droppable":[false,false,false,false]},"model":{"q":"iphone 15","device":"iphone 15"}}
+{"raw":"redmi note 13 dưới 5 triệu 12gb/256gb","drop":{"words":["redmi","note","13","dưới","5","triệu","12gb/256gb"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"redmi note 13 màu đen","drop":{"words":["redmi","note","13","màu","đen"],"droppable":[false,false,false,false,false]},"model":{"q":"redmi note 13","device":"redmi note 13"}}
+{"raw":"giá bao nhiêu pixel 9 blue","drop":{"words":["giá","bao","nhiêu","pixel","9","blue"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"like new 99 ipad pro m4 256gb dưới 5 triệu","drop":{"words":["like","new","99","ipad","pro","m4","256gb","dưới","5","triệu"],"droppable":[false,false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"giá bao nhiêu iPhone 13 Pro for sale","drop":{"words":["giá","bao","nhiêu","iPhone","13","Pro","for","sale"],"droppable":[false,false,false,false,false,false,false,false]},"model":{"q":"iPhone 13 Pro for sale","device":"iPhone 13 Pro"}}
+{"raw":"blue galaxy a56 case 12gb/256gb","drop":{"words":["blue","galaxy","a56","case","12gb/256gb"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"iPhone 13 Pro for rent","drop":{"words":["iPhone","13","Pro","for","rent"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"iphone 15 quốc tế lock đà nẵng","drop":{"words":["iphone","15","quốc","tế","lock","đà","nẵng"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"for rent pixel 9 giá rẻ","drop":{"words":["for","rent","pixel","9","giá","rẻ"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"like new 99 iPhone 13 Pro -case 12gb/256gb","drop":{"words":["like","new","99","iPhone","13","Pro","-case","12gb/256gb"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"quốc tế lock iphone 15 chính hãng VN/A quốc tế lock","drop":{"words":["quốc","tế","lock","iphone","15","chính","hãng","VN/A","quốc","tế","lock"],"droppable":[false,false,false,false,false,false,false,false,false,false,false]},"model":{"q":"iphone 15","device":"iphone 15"}}
+{"raw":"dưới 5 triệu xiaomi 14t giá rẻ 12gb/256gb","drop":{"words":["dưới","5","triệu","xiaomi","14t","giá","rẻ","12gb/256gb"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"-case xiaomi 14t màu đen cũ","drop":{"words":["-case","xiaomi","14t","màu","đen","cũ"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"used galaxy s26 ultra dưới 5 triệu","drop":{"words":["used","galaxy","s26","ultra","dưới","5","triệu"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"s25 ultra like new 99","drop":{"words":["s25","ultra","like","new","99"],"droppable":[false,false,false,false,false]},"model":{"q":"s25 ultra","device":"s25 ultra"}}
+{"raw":"giá bao nhiêu ipad pro m4 case","drop":{"words":["giá","bao","nhiêu","ipad","pro","m4","case"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"blue xiaomi 14t 256gb","drop":{"words":["blue","xiaomi","14t","256gb"],"droppable":[true,true,true,true]},"model":{"q":"xiaomi 14t","device":"xiaomi 14t"}}
+{"raw":"màu đen galaxy a56 like new 99 màu đen","drop":{"words":["màu","đen","galaxy","a56","like","new","99","màu","đen"],"droppable":[false,false,false,false,false,false,false,false,false]},"model":{"q":"galaxy a56","device":"galaxy a56"}}
+{"raw":"redmi note 13 -case","drop":{"words":["redmi","note","13","-case"],"droppable":[true,true,true,false]},"model":null}
+{"raw":"galaxy a56 -case","drop":{"words":["galaxy","a56","-case"],"droppable":[true,true,false]},"model":null}
+{"raw":"redmi note 13 dưới 5 triệu","drop":{"words":["redmi","note","13","dưới","5","triệu"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"galaxy s26 ultra sleeve","drop":{"words":["galaxy","s26","ultra","sleeve"],"droppable":[true,true,true,true]},"model":null}
+{"raw":"chính hãng VN/A galaxy a56 đà nẵng","drop":{"words":["chính","hãng","VN/A","galaxy","a56","đà","nẵng"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"galaxy a56 giá rẻ","drop":{"words":["galaxy","a56","giá","rẻ"],"droppable":[false,false,false,false]},"model":{"q":"galaxy a56","device":"galaxy a56"}}
+{"raw":"galaxy s26 ultra dưới 5 triệu giá rẻ","drop":{"words":["galaxy","s26","ultra","dưới","5","triệu","giá","rẻ"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"iPhone 13 Pro case","drop":{"words":["iPhone","13","Pro","case"],"droppable":[true,true,true,true]},"model":null}
+{"raw":"iPhone 13 Pro -case","drop":{"words":["iPhone","13","Pro","-case"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"cũ macbook air m5 -case quốc tế lock","drop":{"words":["cũ","macbook","air","m5","-case","quốc","tế","lock"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"galaxy s26 ultra cũ 256gb","drop":{"words":["galaxy","s26","ultra","cũ","256gb"],"droppable":[true,true,true,false,true]},"model":{"q":"galaxy s26 ultra cũ","device":"galaxy s26 ultra"}}
+{"raw":"quốc tế lock galaxy s26 ultra 12gb/256gb used","drop":{"words":["quốc","tế","lock","galaxy","s26","ultra","12gb/256gb","used"],"droppable":[false,false,false,false,false,false,false,false]},"model":{"q":"galaxy s26 ultra used","device":"galaxy s26 ultra"}}
+{"raw":"redmi note 13 12gb/256gb","drop":{"words":["redmi","note","13","12gb/256gb"],"droppable":[true,true,true,true]},"model":{"q":"redmi note 13","device":"redmi note 13"}}
+{"raw":"xiaomi 14t blue","drop":{"words":["xiaomi","14t","blue"],"droppable":[true,true,true]},"model":{"q":"xiaomi 14t","device":"xiaomi 14t"}}
+{"raw":"-case galaxy a56 giá rẻ chính hãng VN/A","drop":{"words":["-case","galaxy","a56","giá","rẻ","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"iPhone 13 Pro for sale","drop":{"words":["iPhone","13","Pro","for","sale"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"dưới 5 triệu macbook air m5 for sale","drop":{"words":["dưới","5","triệu","macbook","air","m5","for","sale"],"droppable":[false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"for sale iPhone 13 Pro dưới 5 triệu quốc tế lock","drop":{"words":["for","sale","iPhone","13","Pro","dưới","5","triệu","quốc","tế","lock"],"droppable":[false,false,false,false,false,false,false,false,false,false,false]},"model":null}
+{"raw":"for sale xiaomi 14t for rent","drop":{"words":["for","sale","xiaomi","14t","for","rent"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"256gb s25 ultra chính hãng VN/A","drop":{"words":["256gb","s25","ultra","chính","hãng","VN/A"],"droppable":[false,false,false,false,false,false]},"model":{"q":"s25 ultra","device":"s25 ultra"}}
+{"raw":"iphone 15 giá rẻ case","drop":{"words":["iphone","15","giá","rẻ","case"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"dưới 5 triệu iphone 15 đà nẵng","drop":{"words":["dưới","5","triệu","iphone","15","đà","nẵng"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"iPhone 13 Pro sleeve dưới 5 triệu","drop":{"words":["iPhone","13","Pro","sleeve","dưới","5","triệu"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"12gb/256gb iPhone 13 Pro 256gb","drop":{"words":["12gb/256gb","iPhone","13","Pro","256gb"],"droppable":[false,false,false,false,false]},"model":{"q":"iPhone 13 Pro","device":"iPhone 13 Pro"}}
+{"raw":"ipad pro m4 đà nẵng","drop":{"words":["ipad","pro","m4","đà","nẵng"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"xiaomi 14t cũ 256gb","drop":{"words":["xiaomi","14t","cũ","256gb"],"droppable":[false,false,false,false]},"model":{"q":"xiaomi 14t cũ","device":"xiaomi 14t"}}
+{"raw":"pixel 9 dưới 5 triệu","drop":{"words":["pixel","9","dưới","5","triệu"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"violet góp hanoi saigon x y ipad","drop":{"words":["violet","góp","hanoi","saigon","x","y","ipad"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"sale\tđen\trent","drop":{"words":["sale","đen","rent"],"droppable":[false,false,false]},"model":null}
+{"raw":"đà second series nẵng nẵng","drop":{"words":["đà","second","series","nẵng","nẵng"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"clothes\tbbbb\tseries\tđà","drop":{"words":["clothes","bbbb","series","đà"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"đỡ for cobalt redmi \"iPhone\" s25","drop":{"words":["đỡ","for","cobalt","redmi","\"iPhone\"","s25"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"5.000.000đ  dddd  violet  S²","drop":{"words":["5.000.000đ","dddd","violet","S²"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"dddd  -spa","drop":{"words":["dddd","-spa"],"droppable":[true,false]},"model":null}
+{"raw":"million pro pro","drop":{"words":["million","pro","pro"],"droppable":[false,false,false]},"model":null}
+{"raw":"galaxy 13 trắng S24 sạc tiền","drop":{"words":["galaxy","13","trắng","S24","sạc","tiền"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"(used)\tmechanics\tsaigon\ttrả\tviec","drop":{"words":["(used)","mechanics","saigon","trả","viec"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"mini  aaaa  12/256  12/256  trắng","drop":{"words":["mini","aaaa","12/256","12/256","trắng"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"womens violet 5.000.000đ","drop":{"words":["womens","violet","5.000.000đ"],"droppable":[false,false,false]},"model":null}
+{"raw":"plus macbook fe","drop":{"words":["plus","macbook","fe"],"droppable":[true,true,true]},"model":null}
+{"raw":"Jobs\tsora","drop":{"words":["Jobs","sora"],"droppable":[false,true]},"model":null}
+{"raw":"lưng  Jobs","drop":{"words":["lưng","Jobs"],"droppable":[false,false]},"model":null}
+{"raw":"eeee  dddd  rent  bbbb  do  grey","drop":{"words":["eeee","dddd","rent","bbbb","do","grey"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"nha  s25  apartment  m4  thuê  lưng","drop":{"words":["nha","s25","apartment","m4","thuê","lưng"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"mechanics 14t black bbbb","drop":{"words":["mechanics","14t","black","bbbb"],"droppable":[true,true,true,true]},"model":null}
+{"raw":"air 12/256 giá nhieu","drop":{"words":["air","12/256","giá","nhieu"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"hand ốp","drop":{"words":["hand","ốp"],"droppable":[false,false]},"model":null}
+{"raw":"sora","drop":{"words":["sora"],"droppable":[true]},"model":null}
+{"raw":"bao cccc 10 camera Jobs 12/256","drop":{"words":["bao","cccc","10","camera","Jobs","12/256"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"rent saigon 14t","drop":{"words":["rent","saigon","14t"],"droppable":[false,false,false]},"model":null}
+{"raw":"15 nha 5tr nhiêu nha đà","drop":{"words":["15","nha","5tr","nhiêu","nha","đà"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"tiền\tseries\tốp\tair\ttrắng","drop":{"words":["tiền","series","ốp","air","trắng"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"air S24 nha ipad 5.000.000đ","drop":{"words":["air","S24","nha","ipad","5.000.000đ"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"mini under black mechanics womens sấy","drop":{"words":["mini","under","black","mechanics","womens","sấy"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"clothes fe 12/256 series like like","drop":{"words":["clothes","fe","12/256","series","like","like"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"like  black  m4  eeee  rent","drop":{"words":["like","black","m4","eeee","rent"],"droppable":[true,true,true,true,false]},"model":null}
+{"raw":"violet","drop":{"words":["violet"],"droppable":[true]},"model":null}
+{"raw":"for (used) eeee s26","drop":{"words":["for","(used)","eeee","s26"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"hanoi","drop":{"words":["hanoi"],"droppable":[false]},"model":null}
+{"raw":"max sale ipad S² motorcycle 10","drop":{"words":["max","sale","ipad","S²","motorcycle","10"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"sấy macbook aaaa hand bbbb","drop":{"words":["sấy","macbook","aaaa","hand","bbbb"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"saigon s25","drop":{"words":["saigon","s25"],"droppable":[false,false]},"model":null}
+{"raw":"dddd bao clothes trắng","drop":{"words":["dddd","bao","clothes","trắng"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"手机 nha for","drop":{"words":["手机","nha","for"],"droppable":[false,false,false]},"model":null}
+{"raw":"series\tnhiêu\ttrắng\tm4\tđen","drop":{"words":["series","nhiêu","trắng","m4","đen"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"5.000.000đ  cccc  skin","drop":{"words":["5.000.000đ","cccc","skin"],"droppable":[false,false,false]},"model":null}
+{"raw":"1 café used cho series","drop":{"words":["1","café","used","cho","series"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"quận rent m2 tiền","drop":{"words":["quận","rent","m2","tiền"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"lưng góp ipad đen","drop":{"words":["lưng","góp","ipad","đen"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"inch  trang  trang  16  plus  ultra","drop":{"words":["inch","trang","trang","16","plus","ultra"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"góp\tsale\tmillion\tsạc","drop":{"words":["góp","sale","million","sạc"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"45mm  grey  15  xiaomi  x y  hand","drop":{"words":["45mm","grey","15","xiaomi","x","y","hand"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"m4","drop":{"words":["m4"],"droppable":[false]},"model":null}
+{"raw":"new  xiaomi  do  under  case","drop":{"words":["new","xiaomi","do","under","case"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"saigon million go","drop":{"words":["saigon","million","go"],"droppable":[false,true,true]},"model":null}
+{"raw":"galaxy\ts25\t𝐀𝐛𝐜𝐝","drop":{"words":["galaxy","s25","𝐀𝐛𝐜𝐝"],"droppable":[false,false,false]},"model":{"q":"galaxy s25","device":"galaxy s25"}}
+{"raw":"looking mini 10 skin looking","drop":{"words":["looking","mini","10","skin","looking"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"ultra skin gia","drop":{"words":["ultra","skin","gia"],"droppable":[true,true,true]},"model":null}
+{"raw":"titanium\tfe","drop":{"words":["titanium","fe"],"droppable":[true,true]},"model":null}
+{"raw":"note  sale  ipad  cũ","drop":{"words":["note","sale","ipad","cũ"],"droppable":[true,true,true,false]},"model":null}
+{"raw":"tiền","drop":{"words":["tiền"],"droppable":[false]},"model":null}
+{"raw":"gia\tused\t手机\tноутбук\twomens\tđen","drop":{"words":["gia","used","手机","ноутбук","womens","đen"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"13 under đỡ max sale","drop":{"words":["13","under","đỡ","max","sale"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"gia  bao  violet  ipad  45mm  café","drop":{"words":["gia","bao","violet","ipad","45mm","café"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"macbook cho mini","drop":{"words":["macbook","cho","mini"],"droppable":[true,true,true]},"model":null}
+{"raw":"eeee\tđen\t-spa","drop":{"words":["eeee","đen","-spa"],"droppable":[false,false,false]},"model":null}
+{"raw":"looking","drop":{"words":["looking"],"droppable":[true]},"model":null}
+{"raw":"saigon\tsaigon\t16\tblack\tcho\tsora","drop":{"words":["saigon","saigon","16","black","cho","sora"],"droppable":[false,false,true,true,true,true]},"model":null}
+{"raw":"İstanbul clothes 5.000.000đ nhiêu bao","drop":{"words":["İstanbul","clothes","5.000.000đ","nhiêu","bao"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"like  \"iPhone\"","drop":{"words":["like","\"iPhone\""],"droppable":[true,true]},"model":null}
+{"raw":"m4  mini","drop":{"words":["m4","mini"],"droppable":[true,true]},"model":null}
+{"raw":"góp","drop":{"words":["góp"],"droppable":[false]},"model":null}
+{"raw":"iphone\tsora\tm2\ttitanium\t9\tS24","drop":{"words":["iphone","sora","m2","titanium","9","S24"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"m4 new motorcycle 14t","drop":{"words":["m4","new","motorcycle","14t"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"13-inch watch","drop":{"words":["13-inch","watch"],"droppable":[true,true]},"model":null}
+{"raw":"ban nhieu \"iPhone\" \"iPhone\" lam sau","drop":{"words":["ban","nhieu","\"iPhone\"","\"iPhone\"","lam","sau"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"note ноутбук case sau lounge fe","drop":{"words":["note","ноутбук","case","sau","lounge","fe"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"xiaomi violet 9 viec fe used","drop":{"words":["xiaomi","violet","9","viec","fe","used"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"sạc  air  womens  S24","drop":{"words":["sạc","air","womens","S24"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"plus  ipad  45mm  lounge  air  tiền","drop":{"words":["plus","ipad","45mm","lounge","air","tiền"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"million bao like","drop":{"words":["million","bao","like"],"droppable":[true,true,true]},"model":null}
+{"raw":"13-inch  sora  for  tiền  redmi","drop":{"words":["13-inch","sora","for","tiền","redmi"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"apartment ноутбук đà 1 xiaomi","drop":{"words":["apartment","ноутбук","đà","1","xiaomi"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"15\trent","drop":{"words":["15","rent"],"droppable":[false,false]},"model":null}
+{"raw":"x y  1tb  samsung  fe  \"iPhone\"","drop":{"words":["x","y","1tb","samsung","fe","\"iPhone\""],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"sale 1 16 quận","drop":{"words":["sale","1","16","quận"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"pro  13  clothes","drop":{"words":["pro","13","clothes"],"droppable":[false,false,false]},"model":null}
+{"raw":"million  1tb  go","drop":{"words":["million","1tb","go"],"droppable":[false,false,false]},"model":null}
+{"raw":"aaaa inch redmi","drop":{"words":["aaaa","inch","redmi"],"droppable":[true,true,true]},"model":null}
+{"raw":"series\tnote\tblack\tsamsung\ttrắng\tmacbook","drop":{"words":["series","note","black","samsung","trắng","macbook"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"đỡ","drop":{"words":["đỡ"],"droppable":[false]},"model":null}
+{"raw":"case million","drop":{"words":["case","million"],"droppable":[true,true]},"model":null}
+{"raw":"màu x y plus dddd","drop":{"words":["màu","x","y","plus","dddd"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"Jobs aaaa","drop":{"words":["Jobs","aaaa"],"droppable":[false,true]},"model":null}
+{"raw":"ultra  grey  tiền  (used)  for  45mm","drop":{"words":["ultra","grey","tiền","(used)","for","45mm"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"like used","drop":{"words":["like","used"],"droppable":[true,false]},"model":null}
+{"raw":"thuê\ttrang","drop":{"words":["thuê","trang"],"droppable":[false,true]},"model":null}
+{"raw":"million aaaa plus mini ноутбук cũ","drop":{"words":["million","aaaa","plus","mini","ноутбук","cũ"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"ốp m2 grey","drop":{"words":["ốp","m2","grey"],"droppable":[false,false,false]},"model":null}
+{"raw":"nẵng\t1","drop":{"words":["nẵng","1"],"droppable":[false,false]},"model":null}
+{"raw":"lam cobalt new camera inch hand","drop":{"words":["lam","cobalt","new","camera","inch","hand"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"gia\tsấy\tused","drop":{"words":["gia","sấy","used"],"droppable":[false,false,false]},"model":null}
+{"raw":"thuê","drop":{"words":["thuê"],"droppable":[false]},"model":null}
+{"raw":"apartment  million  ultra  quận  viec  s26","drop":{"words":["apartment","million","ultra","quận","viec","s26"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"15 S24 series","drop":{"words":["15","S24","series"],"droppable":[false,false,false]},"model":null}
+{"raw":"(used)","drop":{"words":["(used)"],"droppable":[false]},"model":null}
+{"raw":"do giá under quận motorcycle cũ","drop":{"words":["do","giá","under","quận","motorcycle","cũ"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"viec\tcamera\ts25","drop":{"words":["viec","camera","s25"],"droppable":[true,true,true]},"model":null}
+{"raw":"nha macbook","drop":{"words":["nha","macbook"],"droppable":[true,true]},"model":null}
+{"raw":"x y\tthuê","drop":{"words":["x","y","thuê"],"droppable":[false,false,false]},"model":null}
+{"raw":"lưng\t16\tfor\tclothes\tmacbook","drop":{"words":["lưng","16","for","clothes","macbook"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"sạc\t45mm\tlounge","drop":{"words":["sạc","45mm","lounge"],"droppable":[false,false,false]},"model":null}
+{"raw":"s26 máy 512gb","drop":{"words":["s26","máy","512gb"],"droppable":[false,false,false]},"model":{"q":"s26","device":"s26"}}
+{"raw":"inch góp 13 titanium million","drop":{"words":["inch","góp","13","titanium","million"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"S24 cũ used lam ultra","drop":{"words":["S24","cũ","used","lam","ultra"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"gia\t9\tsấy\ttrắng\tđỡ","drop":{"words":["gia","9","sấy","trắng","đỡ"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"inch","drop":{"words":["inch"],"droppable":[true]},"model":null}
+{"raw":"xiaomi  watch  İstanbul","drop":{"words":["xiaomi","watch","İstanbul"],"droppable":[false,false,false]},"model":null}
+{"raw":"cobalt\tviolet\tS²\t5tr\t\"iPhone\"","drop":{"words":["cobalt","violet","S²","5tr","\"iPhone\""],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"under  clothes  viec  giặt  galaxy  plus","drop":{"words":["under","clothes","viec","giặt","galaxy","plus"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"mini  galaxy  motorcycle  giặt  m2","drop":{"words":["mini","galaxy","motorcycle","giặt","m2"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"trả saigon 手机","drop":{"words":["trả","saigon","手机"],"droppable":[false,false,false]},"model":null}
+{"raw":"new 512gb lounge 512gb ốp nhieu","drop":{"words":["new","512gb","lounge","512gb","ốp","nhieu"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"sạc S24 macbook","drop":{"words":["sạc","S24","macbook"],"droppable":[false,false,false]},"model":null}
+{"raw":"14t  9  S²  9  clothes  note","drop":{"words":["14t","9","S²","9","clothes","note"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"m4 s26 14t pixel 14t max","drop":{"words":["m4","s26","14t","pixel","14t","max"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"cccc","drop":{"words":["cccc"],"droppable":[true]},"model":null}
+{"raw":"đà plus","drop":{"words":["đà","plus"],"droppable":[false,false]},"model":null}
+{"raw":"note eeee trả quận màu dddd","drop":{"words":["note","eeee","trả","quận","màu","dddd"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"İstanbul used","drop":{"words":["İstanbul","used"],"droppable":[false,false]},"model":null}
+{"raw":"S24","drop":{"words":["S24"],"droppable":[false]},"model":null}
+{"raw":"inch  trắng  watch  14t","drop":{"words":["inch","trắng","watch","14t"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"máy  iphone","drop":{"words":["máy","iphone"],"droppable":[false,false]},"model":null}
+{"raw":"do nhieu lam","drop":{"words":["do","nhieu","lam"],"droppable":[false,false,false]},"model":null}
+{"raw":"s26 second sấy gia under cccc","drop":{"words":["s26","second","sấy","gia","under","cccc"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"15  titanium  nhiêu  sale","drop":{"words":["15","titanium","nhiêu","sale"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"cũ million redmi 5.000.000đ cobalt","drop":{"words":["cũ","million","redmi","5.000.000đ","cobalt"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"9 đỡ","drop":{"words":["9","đỡ"],"droppable":[false,false]},"model":null}
+{"raw":"eeee m2 trang eeee s26","drop":{"words":["eeee","m2","trang","eeee","s26"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"手机 9 13 under góp","drop":{"words":["手机","9","13","under","góp"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"giá sạc lưng nha","drop":{"words":["giá","sạc","lưng","nha"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"pixel -spa 512gb million 13-inch","drop":{"words":["pixel","-spa","512gb","million","13-inch"],"droppable":[true,false,true,true,true]},"model":null}
+{"raw":"5tr","drop":{"words":["5tr"],"droppable":[false]},"model":null}
+{"raw":"màu","drop":{"words":["màu"],"droppable":[false]},"model":null}
+{"raw":"sạc ноутбук","drop":{"words":["sạc","ноутбук"],"droppable":[false,false]},"model":null}
+{"raw":"watch -spa màu plus titanium second","drop":{"words":["watch","-spa","màu","plus","titanium","second"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"5.000.000đ\tair\tnote","drop":{"words":["5.000.000đ","air","note"],"droppable":[false,false,false]},"model":null}
+{"raw":"do  fe  camera","drop":{"words":["do","fe","camera"],"droppable":[false,false,false]},"model":null}
+{"raw":"fe 8gb bbbb 16","drop":{"words":["fe","8gb","bbbb","16"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"series\tmacbook\tx y\tnha\ttrang\ts26","drop":{"words":["series","macbook","x","y","nha","trang","s26"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"do m2","drop":{"words":["do","m2"],"droppable":[false,false]},"model":null}
+{"raw":"S² giá nhiêu grey","drop":{"words":["S²","giá","nhiêu","grey"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"ban  mini  9","drop":{"words":["ban","mini","9"],"droppable":[false,false,false]},"model":null}
+{"raw":"ốp\t8gb\tunder","drop":{"words":["ốp","8gb","under"],"droppable":[false,false,false]},"model":null}
+{"raw":"cobalt nẵng (used) quận 5tr","drop":{"words":["cobalt","nẵng","(used)","quận","5tr"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"sạc\ttiền\tcafé\t1tb\t手机\tblack","drop":{"words":["sạc","tiền","café","1tb","手机","black"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"under","drop":{"words":["under"],"droppable":[true]},"model":null}
+{"raw":"café","drop":{"words":["café"],"droppable":[false]},"model":null}
+{"raw":"thuê 16 new bbbb","drop":{"words":["thuê","16","new","bbbb"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"手机\tsau\tgia\tunder\ts25\tlounge","drop":{"words":["手机","sau","gia","under","s25","lounge"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"aaaa macbook samsung watch pro nhiêu","drop":{"words":["aaaa","macbook","samsung","watch","pro","nhiêu"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"gia\tskin\tplus\tdo\tbao","drop":{"words":["gia","skin","plus","do","bao"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"hanoi  new","drop":{"words":["hanoi","new"],"droppable":[false,false]},"model":null}
+{"raw":"mechanics 1tb bao tiền iphone motorcycle","drop":{"words":["mechanics","1tb","bao","tiền","iphone","motorcycle"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"13-inch\tmacbook\tgrey\t\"iPhone\"\tused\t9","drop":{"words":["13-inch","macbook","grey","\"iPhone\"","used","9"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"plus\t1tb\t5tr\tgóp\tm2\ttrắng","drop":{"words":["plus","1tb","5tr","góp","m2","trắng"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"mechanics dddd do pixel viec","drop":{"words":["mechanics","dddd","do","pixel","viec"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"cho ноутбук like m2 14t","drop":{"words":["cho","ноутбук","like","m2","14t"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"case skin m4 s26 5.000.000đ nẵng","drop":{"words":["case","skin","m4","s26","5.000.000đ","nẵng"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"series trả","drop":{"words":["series","trả"],"droppable":[false,false]},"model":null}
+{"raw":"sale İstanbul đen macbook","drop":{"words":["sale","İstanbul","đen","macbook"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"13-inch used","drop":{"words":["13-inch","used"],"droppable":[true,false]},"model":null}
+{"raw":"under (used)","drop":{"words":["under","(used)"],"droppable":[true,false]},"model":null}
+{"raw":"apartment sạc","drop":{"words":["apartment","sạc"],"droppable":[false,false]},"model":null}
+{"raw":"đỡ nhieu","drop":{"words":["đỡ","nhieu"],"droppable":[false,false]},"model":null}
+{"raw":"sấy \"iPhone\" 15 lưng máy mini","drop":{"words":["sấy","\"iPhone\"","15","lưng","máy","mini"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"thuê samsung İstanbul 16","drop":{"words":["thuê","samsung","İstanbul","16"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"clothes\tmotorcycle\tnẵng","drop":{"words":["clothes","motorcycle","nẵng"],"droppable":[false,false,false]},"model":null}
+{"raw":"手机 bbbb (used)","drop":{"words":["手机","bbbb","(used)"],"droppable":[false,false,false]},"model":null}
+{"raw":"redmi cccc aaaa bao","drop":{"words":["redmi","cccc","aaaa","bao"],"droppable":[true,true,true,true]},"model":null}
+{"raw":"second  bbbb  m4","drop":{"words":["second","bbbb","m4"],"droppable":[true,true,true]},"model":null}
+{"raw":"ultra","drop":{"words":["ultra"],"droppable":[true]},"model":null}
+{"raw":"trắng\tS24\tquận","drop":{"words":["trắng","S24","quận"],"droppable":[false,false,false]},"model":null}
+{"raw":"rent ốp 1","drop":{"words":["rent","ốp","1"],"droppable":[false,false,false]},"model":null}
+{"raw":"clothes\tiphone","drop":{"words":["clothes","iphone"],"droppable":[true,true]},"model":null}
+{"raw":"512gb  ốp  motorcycle  used  ban  s25","drop":{"words":["512gb","ốp","motorcycle","used","ban","s25"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"16  sau","drop":{"words":["16","sau"],"droppable":[false,false]},"model":null}
+{"raw":"nhiêu\thand\t10\tsale","drop":{"words":["nhiêu","hand","10","sale"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"Jobs","drop":{"words":["Jobs"],"droppable":[false]},"model":null}
+{"raw":"apartment","drop":{"words":["apartment"],"droppable":[true]},"model":null}
+{"raw":"saigon  (used)  million  \"iPhone\"  16","drop":{"words":["saigon","(used)","million","\"iPhone\"","16"],"droppable":[false,false,true,true,true]},"model":null}
+{"raw":"samsung nhieu x y góp cobalt ốp","drop":{"words":["samsung","nhieu","x","y","góp","cobalt","ốp"],"droppable":[false,false,false,false,false,false,false]},"model":null}
+{"raw":"lounge","drop":{"words":["lounge"],"droppable":[true]},"model":null}
+{"raw":"giá  mechanics","drop":{"words":["giá","mechanics"],"droppable":[false,false]},"model":null}
+{"raw":"giá gia nẵng","drop":{"words":["giá","gia","nẵng"],"droppable":[false,false,false]},"model":null}
+{"raw":"máy trả hand note màu","drop":{"words":["máy","trả","hand","note","màu"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"giá  (used)  cho","drop":{"words":["giá","(used)","cho"],"droppable":[false,false,false]},"model":null}
+{"raw":"giặt\tgo\tcase\thand\tgóp","drop":{"words":["giặt","go","case","hand","góp"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"tiền hanoi bao İstanbul","drop":{"words":["tiền","hanoi","bao","İstanbul"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"cccc titanium sau nhiêu đỡ pixel","drop":{"words":["cccc","titanium","sau","nhiêu","đỡ","pixel"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"womens","drop":{"words":["womens"],"droppable":[true]},"model":null}
+{"raw":"13-inch","drop":{"words":["13-inch"],"droppable":[true]},"model":null}
+{"raw":"fe  bbbb  đà  samsung","drop":{"words":["fe","bbbb","đà","samsung"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"lam  8gb","drop":{"words":["lam","8gb"],"droppable":[false,false]},"model":null}
+{"raw":"cobalt\t12/256\tquận\t9","drop":{"words":["cobalt","12/256","quận","9"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"café\tipad\tcamera\trent\tdddd","drop":{"words":["café","ipad","camera","rent","dddd"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"𝐀𝐛𝐜𝐝 macbook motorcycle Jobs","drop":{"words":["𝐀𝐛𝐜𝐝","macbook","motorcycle","Jobs"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"máy new bao sau","drop":{"words":["máy","new","bao","sau"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"s26 13 violet black 𝐀𝐛𝐜𝐝","drop":{"words":["s26","13","violet","black","𝐀𝐛𝐜𝐝"],"droppable":[false,false,false,false,false]},"model":{"q":"s26","device":"s26"}}
+{"raw":"xiaomi  m4  cũ","drop":{"words":["xiaomi","m4","cũ"],"droppable":[true,true,false]},"model":null}
+{"raw":"10 thuê đỡ","drop":{"words":["10","thuê","đỡ"],"droppable":[false,false,false]},"model":null}
+{"raw":"aaaa\txiaomi\t-spa","drop":{"words":["aaaa","xiaomi","-spa"],"droppable":[true,true,false]},"model":null}
+{"raw":"1tb nhieu hand","drop":{"words":["1tb","nhieu","hand"],"droppable":[true,true,true]},"model":null}
+{"raw":"手机  lounge  air","drop":{"words":["手机","lounge","air"],"droppable":[false,false,false]},"model":null}
+{"raw":"45mm","drop":{"words":["45mm"],"droppable":[false]},"model":null}
+{"raw":"m4  12/256  looking  galaxy  13-inch  Jobs","drop":{"words":["m4","12/256","looking","galaxy","13-inch","Jobs"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"9 ốp 5tr","drop":{"words":["9","ốp","5tr"],"droppable":[false,false,false]},"model":null}
+{"raw":"pixel\tviolet\tmacbook\tban\ttitanium","drop":{"words":["pixel","violet","macbook","ban","titanium"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"go  ipad  sạc  plus","drop":{"words":["go","ipad","sạc","plus"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"giặt","drop":{"words":["giặt"],"droppable":[false]},"model":null}
+{"raw":"fe 9 lam cccc","drop":{"words":["fe","9","lam","cccc"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"sạc\tsạc\tcase","drop":{"words":["sạc","sạc","case"],"droppable":[false,false,false]},"model":null}
+{"raw":"gia\twomens","drop":{"words":["gia","womens"],"droppable":[true,true]},"model":null}
+{"raw":"màu  new  góp  air  sora","drop":{"words":["màu","new","góp","air","sora"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"tiền đà","drop":{"words":["tiền","đà"],"droppable":[false,false]},"model":null}
+{"raw":"16  \"iPhone\"  aaaa  trả  45mm","drop":{"words":["16","\"iPhone\"","aaaa","trả","45mm"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"lam  bbbb  sora  s26  new  đỡ","drop":{"words":["lam","bbbb","sora","s26","new","đỡ"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"ipad","drop":{"words":["ipad"],"droppable":[true]},"model":null}
+{"raw":"5tr  iphone","drop":{"words":["5tr","iphone"],"droppable":[true,true]},"model":null}
+{"raw":"x y 8gb titanium","drop":{"words":["x","y","8gb","titanium"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"go 13-inch","drop":{"words":["go","13-inch"],"droppable":[true,true]},"model":null}
+{"raw":"512gb 10 like","drop":{"words":["512gb","10","like"],"droppable":[false,false,false]},"model":null}
+{"raw":"giá\t8gb\tcase\twatch\ts26","drop":{"words":["giá","8gb","case","watch","s26"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"sạc\tmotorcycle\tgalaxy\tm2\tfor\tpro","drop":{"words":["sạc","motorcycle","galaxy","m2","for","pro"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"note 5.000.000đ dddd max","drop":{"words":["note","5.000.000đ","dddd","max"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"lounge (used) 5.000.000đ mechanics","drop":{"words":["lounge","(used)","5.000.000đ","mechanics"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"góp x y xiaomi","drop":{"words":["góp","x","y","xiaomi"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"trắng  1tb","drop":{"words":["trắng","1tb"],"droppable":[false,false]},"model":null}
+{"raw":"do lưng café 5tr 9","drop":{"words":["do","lưng","café","5tr","9"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"cho\tdo\tgóp\tsale\t13","drop":{"words":["cho","do","góp","sale","13"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"pixel","drop":{"words":["pixel"],"droppable":[true]},"model":null}
+{"raw":"galaxy  sạc","drop":{"words":["galaxy","sạc"],"droppable":[false,false]},"model":null}
+{"raw":"5.000.000đ eeee go nha iphone","drop":{"words":["5.000.000đ","eeee","go","nha","iphone"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"nhiêu  aaaa  dddd","drop":{"words":["nhiêu","aaaa","dddd"],"droppable":[false,false,false]},"model":null}
+{"raw":"eeee","drop":{"words":["eeee"],"droppable":[true]},"model":null}
+{"raw":"new quận 9 aaaa skin ipad","drop":{"words":["new","quận","9","aaaa","skin","ipad"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"s25\tunder\tS²\t15\tbbbb\tban","drop":{"words":["s25","under","S²","15","bbbb","ban"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"sấy S24 nhiêu macbook","drop":{"words":["sấy","S24","nhiêu","macbook"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"redmi black lam giá thuê màu","drop":{"words":["redmi","black","lam","giá","thuê","màu"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"dddd  giặt  mini  trắng","drop":{"words":["dddd","giặt","mini","trắng"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"pro đỡ ipad 1tb","drop":{"words":["pro","đỡ","ipad","1tb"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"rent trả","drop":{"words":["rent","trả"],"droppable":[false,false]},"model":null}
+{"raw":"9 saigon pixel apartment","drop":{"words":["9","saigon","pixel","apartment"],"droppable":[true,false,true,true]},"model":null}
+{"raw":"ipad  ноутбук","drop":{"words":["ipad","ноутбук"],"droppable":[false,false]},"model":{"q":"ipad","device":"ipad"}}
+{"raw":"looking ban 45mm galaxy gia 512gb","drop":{"words":["looking","ban","45mm","galaxy","gia","512gb"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"ultra redmi Jobs go lưng góp","drop":{"words":["ultra","redmi","Jobs","go","lưng","góp"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"cho\t8gb","drop":{"words":["cho","8gb"],"droppable":[false,false]},"model":null}
+{"raw":"9 series đen cũ café","drop":{"words":["9","series","đen","cũ","café"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"x y viec 𝐀𝐛𝐜𝐝","drop":{"words":["x","y","viec","𝐀𝐛𝐜𝐝"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"giá\tnẵng\ts26\tmillion\tapartment","drop":{"words":["giá","nẵng","s26","million","apartment"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"trang\tmàu","drop":{"words":["trang","màu"],"droppable":[false,false]},"model":null}
+{"raw":"for ultra skin","drop":{"words":["for","ultra","skin"],"droppable":[true,true,true]},"model":null}
+{"raw":"grey\tdddd","drop":{"words":["grey","dddd"],"droppable":[true,true]},"model":null}
+{"raw":"mechanics hanoi","drop":{"words":["mechanics","hanoi"],"droppable":[true,false]},"model":null}
+{"raw":"plus  thuê","drop":{"words":["plus","thuê"],"droppable":[true,false]},"model":null}
+{"raw":"new","drop":{"words":["new"],"droppable":[false]},"model":null}
+{"raw":"giá eeee màu","drop":{"words":["giá","eeee","màu"],"droppable":[false,false,false]},"model":null}
+{"raw":"womens\tmillion\t\"iPhone\"","drop":{"words":["womens","million","\"iPhone\""],"droppable":[true,true,true]},"model":null}
+{"raw":"máy quận trắng 1tb","drop":{"words":["máy","quận","trắng","1tb"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"rent","drop":{"words":["rent"],"droppable":[false]},"model":null}
+{"raw":"mechanics tiền","drop":{"words":["mechanics","tiền"],"droppable":[false,false]},"model":null}
+{"raw":"redmi S24 10 s26 nhiêu note","drop":{"words":["redmi","S24","10","s26","nhiêu","note"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"nẵng  x y  5tr  ốp","drop":{"words":["nẵng","x","y","5tr","ốp"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"m2 cobalt saigon m2 grey titanium","drop":{"words":["m2","cobalt","saigon","m2","grey","titanium"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"max","drop":{"words":["max"],"droppable":[false]},"model":null}
+{"raw":"\"iPhone\"  S²","drop":{"words":["\"iPhone\"","S²"],"droppable":[true,true]},"model":null}
+{"raw":"-spa pro sale","drop":{"words":["-spa","pro","sale"],"droppable":[false,true,true]},"model":null}
+{"raw":"apartment 512gb nẵng","drop":{"words":["apartment","512gb","nẵng"],"droppable":[false,false,false]},"model":null}
+{"raw":"İstanbul  second  -spa  màu  1tb  m4","drop":{"words":["İstanbul","second","-spa","màu","1tb","m4"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"sau","drop":{"words":["sau"],"droppable":[false]},"model":null}
+{"raw":"s26 ban under aaaa S²","drop":{"words":["s26","ban","under","aaaa","S²"],"droppable":[false,false,false,false,false]},"model":null}
+{"raw":"eeee cho apartment","drop":{"words":["eeee","cho","apartment"],"droppable":[true,true,true]},"model":null}
+{"raw":"ultra ốp sạc","drop":{"words":["ultra","ốp","sạc"],"droppable":[false,false,false]},"model":null}
+{"raw":"512gb plus inch 12/256 15 手机","drop":{"words":["512gb","plus","inch","12/256","15","手机"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"trang black million 13-inch trắng clothes","drop":{"words":["trang","black","million","13-inch","trắng","clothes"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"skin 9 trả dddd sạc pro","drop":{"words":["skin","9","trả","dddd","sạc","pro"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"inch ноутбук camera quận apartment iphone","drop":{"words":["inch","ноутбук","camera","quận","apartment","iphone"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"violet aaaa lam m4","drop":{"words":["violet","aaaa","lam","m4"],"droppable":[true,true,true,true]},"model":null}
+{"raw":"watch lounge used","drop":{"words":["watch","lounge","used"],"droppable":[true,true,false]},"model":null}
+{"raw":"max  12/256  14t  8gb","drop":{"words":["max","12/256","14t","8gb"],"droppable":[false,false,false,false]},"model":null}
+{"raw":"ban\tmotorcycle\tđỡ\ttrang\tsamsung\tcobalt","drop":{"words":["ban","motorcycle","đỡ","trang","samsung","cobalt"],"droppable":[false,false,false,false,false,false]},"model":null}
+{"raw":"eeee sạc màu lưng","drop":{"words":["eeee","sạc","màu","lưng"],"droppable":[false,false,false,false]},"model":null}

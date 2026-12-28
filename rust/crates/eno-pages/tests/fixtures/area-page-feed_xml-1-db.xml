@@ -1,0 +1,447 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <id>https://eno.vn/feed.xml</id>
+  <title>eno.vn — newest listings</title>
+  <link rel="self" type="application/atom+xml" href="https://eno.vn/feed.xml"/>
+  <link rel="alternate" type="text/html" href="https://eno.vn/"/>
+  <updated>2026-11-04T04:00:00.000Z</updated>
+  <author><name>eno.vn</name><uri>https://eno.vn/</uri></author>
+  <entry>
+    <id>https://eno.vn/listings/L8</id>
+    <title>Title 24</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L8"/>
+    <published>2026-11-04T04:00:00.000Z</published>
+    <updated>2026-11-04T04:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">Item 24 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l76</id>
+    <title>Title 28</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l76"/>
+    <published>2026-11-04T00:00:00.000Z</published>
+    <updated>2026-11-04T00:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-64</id>
+    <title>Title 32</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-64"/>
+    <published>2026-11-03T20:00:00.000Z</published>
+    <updated>2026-11-03T20:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+    <summary type="text">Item 32 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L52</id>
+    <title>Tom &amp; Jerry &lt;b&gt;&quot;rare&quot;&lt;/b&gt;
+36</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L52"/>
+    <published>2026-11-03T16:00:00.000Z</published>
+    <updated>2026-11-03T16:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;,…</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-28</id>
+    <title>Title 44</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-28"/>
+    <published>2026-11-03T08:00:00.000Z</published>
+    <updated>2026-11-03T08:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L16</id>
+    <title>Title 48</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L16"/>
+    <published>2026-11-03T04:00:00.000Z</published>
+    <updated>2026-11-03T04:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">Item 48 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l4</id>
+    <title>Title 52</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l4"/>
+    <published>2026-11-03T00:00:00.000Z</published>
+    <updated>2026-11-03T00:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">Item 52 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-72</id>
+    <title>Title 56</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-72"/>
+    <published>2026-11-02T20:00:00.000Z</published>
+    <updated>2026-11-02T20:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l48</id>
+    <title>Title 64</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l48"/>
+    <published>2026-11-02T12:00:00.000Z</published>
+    <updated>2026-11-02T12:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;,…</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-36</id>
+    <title>Title 68</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-36"/>
+    <published>2026-11-02T08:00:00.000Z</published>
+    <updated>2026-11-02T08:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+    <summary type="text">Item 68 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l12</id>
+    <title>Title 76</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l12"/>
+    <published>2026-11-02T00:00:00.000Z</published>
+    <updated>2026-11-02T00:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">Item 76 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L73</id>
+    <title>Title 69</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L73"/>
+    <published>2026-11-01T23:00:00.000Z</published>
+    <updated>2026-11-01T23:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">Item 69 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l79</id>
+    <title>Title 67</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l79"/>
+    <published>2026-11-01T22:00:00.000Z</published>
+    <updated>2026-11-01T22:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">Item 67 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L42</id>
+    <title>Title 66</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L42"/>
+    <published>2026-11-01T22:00:00.000Z</published>
+    <updated>2026-11-01T22:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">Item 66 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-5</id>
+    <title>Title 65</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-5"/>
+    <published>2026-11-01T21:00:00.000Z</published>
+    <updated>2026-11-01T21:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L11</id>
+    <title>Tom &amp; Jerry &lt;b&gt;&quot;rare&quot;&lt;/b&gt;
+63</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L11"/>
+    <published>2026-11-01T21:00:00.000Z</published>
+    <updated>2026-11-01T21:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l17</id>
+    <title>Title 61</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l17"/>
+    <published>2026-11-01T20:00:00.000Z</published>
+    <updated>2026-11-01T20:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">Item 61 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-54</id>
+    <title>Title 62</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-54"/>
+    <published>2026-11-01T20:00:00.000Z</published>
+    <updated>2026-11-01T20:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+    <summary type="text">Item 62 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l66</id>
+    <title>Title 58</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l66"/>
+    <published>2026-11-01T19:00:00.000Z</published>
+    <updated>2026-11-01T19:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L29</id>
+    <title>Title 57</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L29"/>
+    <published>2026-11-01T19:00:00.000Z</published>
+    <updated>2026-11-01T19:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;,…</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l35</id>
+    <title>Title 55</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l35"/>
+    <published>2026-11-01T18:00:00.000Z</published>
+    <updated>2026-11-01T18:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">Item 55 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L78</id>
+    <title>Tom &amp; Jerry &lt;b&gt;&quot;rare&quot;&lt;/b&gt;
+54</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L78"/>
+    <published>2026-11-01T18:00:00.000Z</published>
+    <updated>2026-11-01T18:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">Item 54 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-41</id>
+    <title>Title 53</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-41"/>
+    <published>2026-11-01T17:00:00.000Z</published>
+    <updated>2026-11-01T17:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+    <summary type="text">Item 53 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L47</id>
+    <title>Title 51</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L47"/>
+    <published>2026-11-01T17:00:00.000Z</published>
+    <updated>2026-11-01T17:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-10</id>
+    <title>Title 50</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-10"/>
+    <published>2026-11-01T16:00:00.000Z</published>
+    <updated>2026-11-01T16:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+    <summary type="text">A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;,…</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-59</id>
+    <title>Title 47</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-59"/>
+    <published>2026-11-01T15:00:00.000Z</published>
+    <updated>2026-11-01T15:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+    <summary type="text">Item 47 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L65</id>
+    <title>Tom &amp; Jerry &lt;b&gt;&quot;rare&quot;&lt;/b&gt;
+45</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L65"/>
+    <published>2026-11-01T15:00:00.000Z</published>
+    <updated>2026-11-01T15:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">Item 45 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l71</id>
+    <title>Title 43</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l71"/>
+    <published>2026-11-01T14:00:00.000Z</published>
+    <updated>2026-11-01T14:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;,…</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L34</id>
+    <title>Title 42</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L34"/>
+    <published>2026-11-01T14:00:00.000Z</published>
+    <updated>2026-11-01T14:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l40</id>
+    <title>Title 40</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l40"/>
+    <published>2026-11-01T13:00:00.000Z</published>
+    <updated>2026-11-01T13:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">Item 40 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-77</id>
+    <title>Title 41</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-77"/>
+    <published>2026-11-01T13:00:00.000Z</published>
+    <updated>2026-11-01T13:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+    <summary type="text">Item 41 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L3</id>
+    <title>Title 39</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L3"/>
+    <published>2026-11-01T13:00:00.000Z</published>
+    <updated>2026-11-01T13:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">Item 39 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l9</id>
+    <title>Title 37</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l9"/>
+    <published>2026-11-01T12:00:00.000Z</published>
+    <updated>2026-11-01T12:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l58</id>
+    <title>Title 34</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l58"/>
+    <published>2026-11-01T11:00:00.000Z</published>
+    <updated>2026-11-01T11:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">Item 34 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-15</id>
+    <title>Title 35</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-15"/>
+    <published>2026-11-01T11:00:00.000Z</published>
+    <updated>2026-11-01T11:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l61</id>
+    <title>Title 73</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l61"/>
+    <published>2026-11-01T10:00:00.000Z</published>
+    <updated>2026-11-01T10:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">Item 73 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l43</id>
+    <title>Title 79</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l43"/>
+    <published>2026-11-01T10:00:00.000Z</published>
+    <updated>2026-11-01T10:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l30</id>
+    <title>Title 70</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l30"/>
+    <published>2026-11-01T10:00:00.000Z</published>
+    <updated>2026-11-01T10:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l27</id>
+    <title>Title 31</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l27"/>
+    <published>2026-11-01T10:00:00.000Z</published>
+    <updated>2026-11-01T10:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">Item 31 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-49</id>
+    <title>Title 77</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-49"/>
+    <published>2026-11-01T10:00:00.000Z</published>
+    <updated>2026-11-01T10:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-18</id>
+    <title>Title 74</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-18"/>
+    <published>2026-11-01T10:00:00.000Z</published>
+    <updated>2026-11-01T10:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+    <summary type="text">Item 74 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L70</id>
+    <title>Title 30</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L70"/>
+    <published>2026-11-01T10:00:00.000Z</published>
+    <updated>2026-11-01T10:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L6</id>
+    <title>Title 78</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L6"/>
+    <published>2026-11-01T10:00:00.000Z</published>
+    <updated>2026-11-01T10:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;,…</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L55</id>
+    <title>Title 75</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L55"/>
+    <published>2026-11-01T10:00:00.000Z</published>
+    <updated>2026-11-01T10:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+    <summary type="text">Item 75 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-33</id>
+    <title>Title 29</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-33"/>
+    <published>2026-11-01T09:00:00.000Z</published>
+    <updated>2026-11-01T09:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+    <summary type="text">A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;,…</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l45</id>
+    <title>Title 25</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l45"/>
+    <published>2026-11-01T08:00:00.000Z</published>
+    <updated>2026-11-01T08:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">Item 25 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-2</id>
+    <title>Title 26</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-2"/>
+    <published>2026-11-01T08:00:00.000Z</published>
+    <updated>2026-11-01T08:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+    <summary type="text">Item 26 it&apos;s &lt;here&gt; &amp; there</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l14</id>
+    <title>Title 22</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l14"/>
+    <published>2026-11-01T07:00:00.000Z</published>
+    <updated>2026-11-01T07:00:00.000Z</updated>
+    <category term="a&amp;b" label="Books &amp; &quot;more&quot;"/>
+    <summary type="text">A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;, &quot;quotes&quot;, ệ 😀. Next line. A long description with many words &amp;amp; &lt;tags&gt;,…</summary>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/l-51</id>
+    <title>Title 23</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/l-51"/>
+    <published>2026-11-01T07:00:00.000Z</published>
+    <updated>2026-11-01T07:00:00.000Z</updated>
+    <category term="jobs" label="Jobs"/>
+  </entry>
+  <entry>
+    <id>https://eno.vn/listings/L57</id>
+    <title>Title 21</title>
+    <link rel="alternate" type="text/html" href="https://eno.vn/listings/L57"/>
+    <published>2026-11-01T07:00:00.000Z</published>
+    <updated>2026-11-01T07:00:00.000Z</updated>
+    <category term="vehicles" label="Vehicles"/>
+  </entry>
+</feed>

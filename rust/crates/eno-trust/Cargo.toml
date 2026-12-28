@@ -1,0 +1,43 @@
+[package]
+name = "eno-trust"
+description = "Trust, enforcement, the publish gate, identity effects and the audit chain"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+aws-lc-rs = { version = "1.20.0", default-features = false, features = ["alloc", "aws-lc-sys"] }
+axum = { version = "0.8.9", default-features = false }
+eno-ai = { path = "../eno-ai" }
+eno-base = { path = "../eno-base" }
+eno-bridge = { path = "../eno-bridge" }
+eno-core = { path = "../eno-core" }
+eno-db = { path = "../eno-db" }
+eno-fetch = { path = "../eno-fetch" }
+eno-guard = { path = "../eno-guard" }
+eno-rules = { path = "../eno-rules" }
+eno-send = { path = "../eno-send" }
+eno-session = { path = "../eno-session" }
+futures-util = { version = "0.3", default-features = false }
+getrandom = "0.4.4"
+hkdf = "0.13"
+hmac = "0.13"
+indexmap = { version = "2", features = ["serde"] }
+js-compat = { path = "../js-compat" }
+regress = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order", "raw_value"] }
+sha2 = { version = "0.11.3", default-features = false }
+sqlx = { version = "0.9.1", default-features = false, features = ["macros", "postgres"] }
+thiserror = "2"
+time = "0.3"
+tokio = { version = "1.55.0", features = ["rt", "time", "macros"] }
+tracing = "0.1.45"
+url = "2"
+uuid = { version = "1", features = ["serde"] }
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["io-util", "net", "test-util"] }

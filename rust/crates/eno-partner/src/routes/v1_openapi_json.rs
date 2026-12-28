@@ -1,7 +1,7 @@
 //! `src/app/api/v1/openapi.json/route.ts`; unit `shared:app/api/v1/openapi.json#1`, note `shared-app_api_v1_openapi_json-1.md`.
 //!
 //! The OpenAPI description of the partner API. The text stays in TypeScript, which builds it once from constants;
-//! `scripts/contract/export.ts` writes `SPEC` to `rust/contract/openapi.json`, one operation
+//! `scripts/contract/export.ts` writes `SPEC` and `SANDBOX_SPEC` to `rust/contract/openapi.json` and `openapi-sandbox.json`, one operation
 //! a line so that a change can be reviewed. Served is what `JSON.stringify` gives: the same text without those line breaks.
 
 use std::sync::LazyLock;
@@ -16,9 +16,17 @@ use eno_guard::{JSON_CONTENT_TYPE, only_get};
 
 static FULL: LazyLock<Bytes> =
     LazyLock::new(|| compact(include_str!("../../../../contract/openapi.json")));
+static SANDBOX: LazyLock<Bytes> =
+    LazyLock::new(|| compact(include_str!("../../../../contract/openapi-sandbox.json")));
+
 /// `SPEC` as JSON: the body of `/api/v1/openapi.json` and `/openapi.json`, which differ in `Cache-Control`.
 pub fn openapi_full() -> Bytes {
     FULL.clone()
+}
+
+/// `SANDBOX_SPEC` as JSON: the body of `/api/v1/sandbox/openapi.json`.
+pub fn openapi_sandbox() -> Bytes {
+    SANDBOX.clone()
 }
 
 /// JSON without the white space between its tokens.
@@ -105,13 +113,23 @@ mod tests {
     }
 
     #[test]
-    fn the_document_is_that_of_the_contract() {
-        let file = include_str!("../../../../contract/openapi.json");
-        let exported: Value = serde_json::from_str(file).unwrap();
-        let served: Value = serde_json::from_slice(&openapi_full()).unwrap();
-        assert!(served == exported);
-        assert!(openapi_full().starts_with(br#"{"openapi":""#));
-        assert!(!openapi_full().contains(&b'\n'));
+    fn the_documents_are_those_of_the_contract() {
+        for (file, document) in [
+            (
+                include_str!("../../../../contract/openapi.json"),
+                openapi_full(),
+            ),
+            (
+                include_str!("../../../../contract/openapi-sandbox.json"),
+                openapi_sandbox(),
+            ),
+        ] {
+            let exported: Value = serde_json::from_str(file).unwrap();
+            let served: Value = serde_json::from_slice(&document).unwrap();
+            assert!(served == exported);
+            assert!(document.starts_with(br#"{"openapi":""#));
+            assert!(!document.contains(&b'\n'));
+        }
     }
 
     #[test]
@@ -129,6 +147,20 @@ mod tests {
             ("", ""),
         ] {
             assert_eq!(compact(laid_out), wanted, "{laid_out}");
+        }
+    }
+
+    #[test]
+    fn the_sandbox_document_is_a_part_of_the_full_one() {
+        let full: Value = serde_json::from_slice(&openapi_full()).unwrap();
+        let sandbox: Value = serde_json::from_slice(&openapi_sandbox()).unwrap();
+        let paths = sandbox["paths"].as_object().unwrap();
+        let all = full["paths"].as_object().unwrap();
+        let wanted = all.keys().filter(|path| path.starts_with("/sandbox"));
+        assert!(!paths.is_empty());
+        assert!(paths.keys().eq(wanted));
+        for (path, item) in paths {
+            assert_eq!(item, &all[path], "{path}");
         }
     }
 

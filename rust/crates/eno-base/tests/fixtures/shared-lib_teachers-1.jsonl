@@ -1,0 +1,418 @@
+{"f":"alert","in":null,"out":[["Bạn có tin nhắn mới về hồ sơ giáo viên","New message about your teacher profile","Bạn có tin nhắn mới về hồ sơ giáo viên · New message about your teacher profile"],["Mở để trả lời — có thể là lời mời dạy thay.","Open to reply — it may be a cover-lesson request.","Mở để trả lời — có thể là lời mời dạy thay. · Open to reply — it may be a cover-lesson request."],["Việc làm phù hợp với bạn","Jobs that match your profile","Việc làm phù hợp với bạn · Jobs that match your profile"],["Alex · eno.vn đã gửi cho bạn việc làm mới.","Alex from eno.vn sent you new jobs.","Alex · eno.vn đã gửi cho bạn việc làm mới. · Alex from eno.vn sent you new jobs."]]}
+{"f":"constants","in":null,"out":["teachers","Teachers","teacher","teacher",6,["cmuzccru60000wvq4mojalida"],10485760,"2026-10-16-auto",{"revoked":0,"unverified":3,"identity":10,"business":30},6,2]}
+{"f":"coverConstants","in":null,"out":["2026-10-08",{"rateMin":50000,"rateMax":2000000,"slots":21,"areas":60},["mon-am","mon-pm","mon-eve","tue-am","tue-pm","tue-eve","wed-am","wed-pm","wed-eve","thu-am","thu-pm","thu-eve","fri-am","fri-pm","fri-eve","sat-am","sat-pm","sat-eve","sun-am","sun-pm","sun-eve"],[{"key":"ho-chi-minh-city","en":"Ho Chi Minh City","vi":"TP. Hồ Chí Minh"},{"key":"ha-noi","en":"Hanoi","vi":"Hà Nội"},{"key":"da-nang","en":"Da Nang","vi":"Đà Nẵng"},{"key":"hai-phong","en":"Hai Phong","vi":"Hải Phòng"},{"key":"can-tho","en":"Can Tho","vi":"Cần Thơ"},{"key":"hue","en":"Hue","vi":"Huế"},{"key":"khanh-hoa","en":"Nha Trang","vi":"Nha Trang"},{"key":"lam-dong","en":"Da Lat","vi":"Đà Lạt"},{"key":"dong-nai","en":"Dong Nai / Bien Hoa","vi":"Đồng Nai / Biên Hòa"},{"key":"binh-duong","en":"Binh Duong","vi":"Bình Dương"},{"key":"vung-tau","en":"Vung Tau","vi":"Vũng Tàu"},{"key":"phu-quoc","en":"Phu Quoc","vi":"Phú Quốc"}],[{"key":"ho-chi-minh-city","city":"ho-chi-minh-city","en":"All of Ho Chi Minh City","vi":"Toàn TP. Hồ Chí Minh","cityWide":true},{"key":"thu-duc","city":"ho-chi-minh-city","en":"Thu Duc City","vi":"TP Thủ Đức","parts":["d2","d9"]},{"key":"d1","city":"ho-chi-minh-city","en":"District 1","vi":"Quận 1"},{"key":"d2","city":"ho-chi-minh-city","en":"District 2 (Thu Duc)","vi":"Quận 2 (Thủ Đức)"},{"key":"d3","city":"ho-chi-minh-city","en":"District 3","vi":"Quận 3"},{"key":"d4","city":"ho-chi-minh-city","en":"District 4","vi":"Quận 4"},{"key":"d5","city":"ho-chi-minh-city","en":"District 5","vi":"Quận 5"},{"key":"d6","city":"ho-chi-minh-city","en":"District 6","vi":"Quận 6"},{"key":"d7","city":"ho-chi-minh-city","en":"District 7 (Phu My Hung)","vi":"Quận 7 (Phú Mỹ Hưng)"},{"key":"d8","city":"ho-chi-minh-city","en":"District 8","vi":"Quận 8"},{"key":"d9","city":"ho-chi-minh-city","en":"District 9 (Thu Duc)","vi":"Quận 9 (Thủ Đức)"},{"key":"d10","city":"ho-chi-minh-city","en":"District 10","vi":"Quận 10"},{"key":"d11","city":"ho-chi-minh-city","en":"District 11","vi":"Quận 11"},{"key":"d12","city":"ho-chi-minh-city","en":"District 12","vi":"Quận 12"},{"key":"binh-tan","city":"ho-chi-minh-city","en":"Binh Tan District","vi":"Bình Tân"},{"key":"binh-thanh","city":"ho-chi-minh-city","en":"Binh Thanh District","vi":"Bình Thạnh"},{"key":"go-vap","city":"ho-chi-minh-city","en":"Go Vap District","vi":"Gò Vấp"},{"key":"phu-nhuan","city":"ho-chi-minh-city","en":"Phu Nhuan District","vi":"Phú Nhuận"},{"key":"tan-binh","city":"ho-chi-minh-city","en":"Tan Binh District","vi":"Tân Bình"},{"key":"tan-phu","city":"ho-chi-minh-city","en":"Tan Phu District","vi":"Tân Phú"},{"key":"binh-chanh","city":"ho-chi-minh-city","en":"Binh Chanh District","vi":"Bình Chánh"},{"key":"can-gio","city":"ho-chi-minh-city","en":"Can Gio District","vi":"Cần Giờ"},{"key":"cu-chi","city":"ho-chi-minh-city","en":"Cu Chi District","vi":"Củ Chi"},{"key":"hoc-mon","city":"ho-chi-minh-city","en":"Hoc Mon District","vi":"Hóc Môn"},{"key":"nha-be","city":"ho-chi-minh-city","en":"Nha Be District","vi":"Nhà Bè"},{"key":"ha-noi","city":"ha-noi","en":"All of Hanoi","vi":"Toàn Hà Nội","cityWide":true},{"key":"hn-ba-dinh","city":"ha-noi","en":"Ba Dinh","vi":"Ba Đình"},{"key":"hn-hoan-kiem","city":"ha-noi","en":"Hoan Kiem","vi":"Hoàn Kiếm"},{"key":"hn-tay-ho","city":"ha-noi","en":"Tay Ho","vi":"Tây Hồ"},{"key":"hn-long-bien","city":"ha-noi","en":"Long Bien","vi":"Long Biên"},{"key":"hn-cau-giay","city":"ha-noi","en":"Cau Giay","vi":"Cầu Giấy"},{"key":"hn-dong-da","city":"ha-noi","en":"Dong Da","vi":"Đống Đa"},{"key":"hn-hai-ba-trung","city":"ha-noi","en":"Hai Ba Trung","vi":"Hai Bà Trưng"},{"key":"hn-hoang-mai","city":"ha-noi","en":"Hoang Mai","vi":"Hoàng Mai"},{"key":"hn-thanh-xuan","city":"ha-noi","en":"Thanh Xuan","vi":"Thanh Xuân"},{"key":"hn-nam-tu-liem","city":"ha-noi","en":"Nam Tu Liem","vi":"Nam Từ Liêm"},{"key":"hn-bac-tu-liem","city":"ha-noi","en":"Bac Tu Liem","vi":"Bắc Từ Liêm"},{"key":"hn-ha-dong","city":"ha-noi","en":"Ha Dong","vi":"Hà Đông"},{"key":"da-nang","city":"da-nang","en":"All of Da Nang","vi":"Toàn Đà Nẵng","cityWide":true},{"key":"hai-phong","city":"hai-phong","en":"All of Hai Phong","vi":"Toàn Hải Phòng","cityWide":true},{"key":"can-tho","city":"can-tho","en":"All of Can Tho","vi":"Toàn Cần Thơ","cityWide":true},{"key":"hue","city":"hue","en":"All of Hue","vi":"Toàn Huế","cityWide":true},{"key":"khanh-hoa","city":"khanh-hoa","en":"All of Nha Trang","vi":"Toàn Nha Trang","cityWide":true},{"key":"lam-dong","city":"lam-dong","en":"All of Da Lat","vi":"Toàn Đà Lạt","cityWide":true},{"key":"dong-nai","city":"dong-nai","en":"All of Dong Nai / Bien Hoa","vi":"Toàn Đồng Nai / Biên Hòa","cityWide":true},{"key":"binh-duong","city":"binh-duong","en":"All of Binh Duong","vi":"Toàn Bình Dương","cityWide":true},{"key":"vung-tau","city":"vung-tau","en":"All of Vung Tau","vi":"Toàn Vũng Tàu","cityWide":true},{"key":"phu-quoc","city":"phu-quoc","en":"All of Phu Quoc","vi":"Toàn Phú Quốc","cityWide":true}],[{"key":"hn-ba-dinh","en":"Ba Dinh","vi":"Ba Đình"},{"key":"hn-hoan-kiem","en":"Hoan Kiem","vi":"Hoàn Kiếm"},{"key":"hn-tay-ho","en":"Tay Ho","vi":"Tây Hồ"},{"key":"hn-long-bien","en":"Long Bien","vi":"Long Biên"},{"key":"hn-cau-giay","en":"Cau Giay","vi":"Cầu Giấy"},{"key":"hn-dong-da","en":"Dong Da","vi":"Đống Đa"},{"key":"hn-hai-ba-trung","en":"Hai Ba Trung","vi":"Hai Bà Trưng"},{"key":"hn-hoang-mai","en":"Hoang Mai","vi":"Hoàng Mai"},{"key":"hn-thanh-xuan","en":"Thanh Xuan","vi":"Thanh Xuân"},{"key":"hn-nam-tu-liem","en":"Nam Tu Liem","vi":"Nam Từ Liêm"},{"key":"hn-bac-tu-liem","en":"Bac Tu Liem","vi":"Bắc Từ Liêm"},{"key":"hn-ha-dong","en":"Ha Dong","vi":"Hà Đông"}]]}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3F2B8C1E-9D4A-4C7B-8E21-0A1B2C3D4E5F","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f\n","out":false}
+{"f":"token","in":" 3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f0","out":false}
+{"f":"token","in":"","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-5c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-7e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-9e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-ae21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-be21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-ce21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e9d4a4c7b8e210a1b2c3d4e5f","out":false}
+{"f":"token","in":"3g2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"３f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"../3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e_9d4a-4c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"00000000-0000-4000-8000-000000000000","out":true}
+{"f":"token","in":"3f2b8c1é-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3fAb8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f248c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-8d4b-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-bc7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-2c7b-8e21-0aBb2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"382b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2A3d4e1f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a102c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c6e-9d4a-4c7b-8e21-0a1b2c3B4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4cdb-8e21-0a3b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-5c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c1b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b0c1e-9d4a-4c7b-8e21-9a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9\n4a-4c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-974a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b44e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a34c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-8d4a-4c7b-8e21-0a1b2c3d4e50","out":true}
+{"f":"token","in":"3f2b8c1e-9d47-4c7b-8e21-0a1b2c3d4e5c","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e2180a1b2c0d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3dbe5f","out":true}
+{"f":"token","in":"3f2b8c1ed9d4a-4c7b-8e2/-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2f8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21b0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3dee5f","out":true}
+{"f":"token","in":"3f2B8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-487b-8e21-0a4b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d495f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d495f","out":true}
+{"f":"token","in":"3f2b8e1e-9d4a-4c7b-8e21-0a192c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a34c7b-8e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b98e21-0a1b2c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e61-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7e-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0B152c3d4e5f","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9dfa-4c7b-8e2c-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8A1e-9d4a-4c7b-8e21-0a1b2c3d4egf","out":false}
+{"f":"token","in":"3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"token","in":"3f2b8c1e-9d4a-6c7b-8e21-0a1b2c5d4e5f","out":false}
+{"f":"token","in":"3f2bbf1e-9d4a-4c7b-8e21-0a1b2c3d4e5f","out":true}
+{"f":"slot","in":["mon-am","en"],"out":[["mon","am"],"Monday morning"]}
+{"f":"slot","in":["mon-am","vi"],"out":[["mon","am"],"Sáng Thứ 2"]}
+{"f":"slot","in":["mon-am","ko"],"out":[["mon","am"],"Monday morning"]}
+{"f":"slot","in":["mon-pm","en"],"out":[["mon","pm"],"Monday afternoon"]}
+{"f":"slot","in":["mon-pm","vi"],"out":[["mon","pm"],"Chiều Thứ 2"]}
+{"f":"slot","in":["mon-pm","ko"],"out":[["mon","pm"],"Monday afternoon"]}
+{"f":"slot","in":["mon-eve","en"],"out":[["mon","eve"],"Monday evening"]}
+{"f":"slot","in":["mon-eve","vi"],"out":[["mon","eve"],"Tối Thứ 2"]}
+{"f":"slot","in":["mon-eve","ko"],"out":[["mon","eve"],"Monday evening"]}
+{"f":"slot","in":["tue-am","en"],"out":[["tue","am"],"Tuesday morning"]}
+{"f":"slot","in":["tue-am","vi"],"out":[["tue","am"],"Sáng Thứ 3"]}
+{"f":"slot","in":["tue-am","ko"],"out":[["tue","am"],"Tuesday morning"]}
+{"f":"slot","in":["tue-pm","en"],"out":[["tue","pm"],"Tuesday afternoon"]}
+{"f":"slot","in":["tue-pm","vi"],"out":[["tue","pm"],"Chiều Thứ 3"]}
+{"f":"slot","in":["tue-pm","ko"],"out":[["tue","pm"],"Tuesday afternoon"]}
+{"f":"slot","in":["tue-eve","en"],"out":[["tue","eve"],"Tuesday evening"]}
+{"f":"slot","in":["tue-eve","vi"],"out":[["tue","eve"],"Tối Thứ 3"]}
+{"f":"slot","in":["tue-eve","ko"],"out":[["tue","eve"],"Tuesday evening"]}
+{"f":"slot","in":["wed-am","en"],"out":[["wed","am"],"Wednesday morning"]}
+{"f":"slot","in":["wed-am","vi"],"out":[["wed","am"],"Sáng Thứ 4"]}
+{"f":"slot","in":["wed-am","ko"],"out":[["wed","am"],"Wednesday morning"]}
+{"f":"slot","in":["wed-pm","en"],"out":[["wed","pm"],"Wednesday afternoon"]}
+{"f":"slot","in":["wed-pm","vi"],"out":[["wed","pm"],"Chiều Thứ 4"]}
+{"f":"slot","in":["wed-pm","ko"],"out":[["wed","pm"],"Wednesday afternoon"]}
+{"f":"slot","in":["wed-eve","en"],"out":[["wed","eve"],"Wednesday evening"]}
+{"f":"slot","in":["wed-eve","vi"],"out":[["wed","eve"],"Tối Thứ 4"]}
+{"f":"slot","in":["wed-eve","ko"],"out":[["wed","eve"],"Wednesday evening"]}
+{"f":"slot","in":["thu-am","en"],"out":[["thu","am"],"Thursday morning"]}
+{"f":"slot","in":["thu-am","vi"],"out":[["thu","am"],"Sáng Thứ 5"]}
+{"f":"slot","in":["thu-am","ko"],"out":[["thu","am"],"Thursday morning"]}
+{"f":"slot","in":["thu-pm","en"],"out":[["thu","pm"],"Thursday afternoon"]}
+{"f":"slot","in":["thu-pm","vi"],"out":[["thu","pm"],"Chiều Thứ 5"]}
+{"f":"slot","in":["thu-pm","ko"],"out":[["thu","pm"],"Thursday afternoon"]}
+{"f":"slot","in":["thu-eve","en"],"out":[["thu","eve"],"Thursday evening"]}
+{"f":"slot","in":["thu-eve","vi"],"out":[["thu","eve"],"Tối Thứ 5"]}
+{"f":"slot","in":["thu-eve","ko"],"out":[["thu","eve"],"Thursday evening"]}
+{"f":"slot","in":["fri-am","en"],"out":[["fri","am"],"Friday morning"]}
+{"f":"slot","in":["fri-am","vi"],"out":[["fri","am"],"Sáng Thứ 6"]}
+{"f":"slot","in":["fri-am","ko"],"out":[["fri","am"],"Friday morning"]}
+{"f":"slot","in":["fri-pm","en"],"out":[["fri","pm"],"Friday afternoon"]}
+{"f":"slot","in":["fri-pm","vi"],"out":[["fri","pm"],"Chiều Thứ 6"]}
+{"f":"slot","in":["fri-pm","ko"],"out":[["fri","pm"],"Friday afternoon"]}
+{"f":"slot","in":["fri-eve","en"],"out":[["fri","eve"],"Friday evening"]}
+{"f":"slot","in":["fri-eve","vi"],"out":[["fri","eve"],"Tối Thứ 6"]}
+{"f":"slot","in":["fri-eve","ko"],"out":[["fri","eve"],"Friday evening"]}
+{"f":"slot","in":["sat-am","en"],"out":[["sat","am"],"Saturday morning"]}
+{"f":"slot","in":["sat-am","vi"],"out":[["sat","am"],"Sáng Thứ 7"]}
+{"f":"slot","in":["sat-am","ko"],"out":[["sat","am"],"Saturday morning"]}
+{"f":"slot","in":["sat-pm","en"],"out":[["sat","pm"],"Saturday afternoon"]}
+{"f":"slot","in":["sat-pm","vi"],"out":[["sat","pm"],"Chiều Thứ 7"]}
+{"f":"slot","in":["sat-pm","ko"],"out":[["sat","pm"],"Saturday afternoon"]}
+{"f":"slot","in":["sat-eve","en"],"out":[["sat","eve"],"Saturday evening"]}
+{"f":"slot","in":["sat-eve","vi"],"out":[["sat","eve"],"Tối Thứ 7"]}
+{"f":"slot","in":["sat-eve","ko"],"out":[["sat","eve"],"Saturday evening"]}
+{"f":"slot","in":["sun-am","en"],"out":[["sun","am"],"Sunday morning"]}
+{"f":"slot","in":["sun-am","vi"],"out":[["sun","am"],"Sáng Chủ nhật"]}
+{"f":"slot","in":["sun-am","ko"],"out":[["sun","am"],"Sunday morning"]}
+{"f":"slot","in":["sun-pm","en"],"out":[["sun","pm"],"Sunday afternoon"]}
+{"f":"slot","in":["sun-pm","vi"],"out":[["sun","pm"],"Chiều Chủ nhật"]}
+{"f":"slot","in":["sun-pm","ko"],"out":[["sun","pm"],"Sunday afternoon"]}
+{"f":"slot","in":["sun-eve","en"],"out":[["sun","eve"],"Sunday evening"]}
+{"f":"slot","in":["sun-eve","vi"],"out":[["sun","eve"],"Tối Chủ nhật"]}
+{"f":"slot","in":["sun-eve","ko"],"out":[["sun","eve"],"Sunday evening"]}
+{"f":"slot","in":["mon","en"],"out":[null,"mon"]}
+{"f":"slot","in":["mon","vi"],"out":[null,"mon"]}
+{"f":"slot","in":["mon","ko"],"out":[null,"mon"]}
+{"f":"slot","in":["mon",""],"out":[null,"mon"]}
+{"f":"slot","in":["mon-","en"],"out":[null,"mon-"]}
+{"f":"slot","in":["mon-","vi"],"out":[null,"mon-"]}
+{"f":"slot","in":["mon-","ko"],"out":[null,"mon-"]}
+{"f":"slot","in":["mon-",""],"out":[null,"mon-"]}
+{"f":"slot","in":["-am","en"],"out":[null,"-am"]}
+{"f":"slot","in":["-am","vi"],"out":[null,"-am"]}
+{"f":"slot","in":["-am","ko"],"out":[null,"-am"]}
+{"f":"slot","in":["-am",""],"out":[null,"-am"]}
+{"f":"slot","in":["","en"],"out":[null,""]}
+{"f":"slot","in":["","vi"],"out":[null,""]}
+{"f":"slot","in":["","ko"],"out":[null,""]}
+{"f":"slot","in":["",""],"out":[null,""]}
+{"f":"slot","in":["-","en"],"out":[null,"-"]}
+{"f":"slot","in":["-","vi"],"out":[null,"-"]}
+{"f":"slot","in":["-","ko"],"out":[null,"-"]}
+{"f":"slot","in":["-",""],"out":[null,"-"]}
+{"f":"slot","in":["mon-am-x","en"],"out":[["mon","am"],"Monday morning"]}
+{"f":"slot","in":["mon-am-x","vi"],"out":[["mon","am"],"Sáng Thứ 2"]}
+{"f":"slot","in":["mon-am-x","ko"],"out":[["mon","am"],"Monday morning"]}
+{"f":"slot","in":["mon-am-","en"],"out":[["mon","am"],"Monday morning"]}
+{"f":"slot","in":["mon-am-","vi"],"out":[["mon","am"],"Sáng Thứ 2"]}
+{"f":"slot","in":["mon-am-","ko"],"out":[["mon","am"],"Monday morning"]}
+{"f":"slot","in":["mon--am","en"],"out":[null,"mon--am"]}
+{"f":"slot","in":["mon--am","vi"],"out":[null,"mon--am"]}
+{"f":"slot","in":["mon--am","ko"],"out":[null,"mon--am"]}
+{"f":"slot","in":["MON-am","en"],"out":[null,"MON-am"]}
+{"f":"slot","in":["MON-am","vi"],"out":[null,"MON-am"]}
+{"f":"slot","in":["MON-am","ko"],"out":[null,"MON-am"]}
+{"f":"slot","in":["mon-AM","en"],"out":[null,"mon-AM"]}
+{"f":"slot","in":["mon-AM","vi"],"out":[null,"mon-AM"]}
+{"f":"slot","in":["mon-AM","ko"],"out":[null,"mon-AM"]}
+{"f":"slot","in":["mon_am","en"],"out":[null,"mon_am"]}
+{"f":"slot","in":["mon_am","vi"],"out":[null,"mon_am"]}
+{"f":"slot","in":["mon_am","ko"],"out":[null,"mon_am"]}
+{"f":"slot","in":["am-mon","en"],"out":[null,"am-mon"]}
+{"f":"slot","in":["am-mon","vi"],"out":[null,"am-mon"]}
+{"f":"slot","in":["am-mon","ko"],"out":[null,"am-mon"]}
+{"f":"slot","in":["xyz-am","en"],"out":[null,"xyz-am"]}
+{"f":"slot","in":["xyz-am","vi"],"out":[null,"xyz-am"]}
+{"f":"slot","in":["xyz-am","ko"],"out":[null,"xyz-am"]}
+{"f":"slot","in":["mon-noon","en"],"out":[null,"mon-noon"]}
+{"f":"slot","in":["mon-noon","vi"],"out":[null,"mon-noon"]}
+{"f":"slot","in":["mon-noon","ko"],"out":[null,"mon-noon"]}
+{"f":"slot","in":[" mon-am","en"],"out":[null," mon-am"]}
+{"f":"slot","in":[" mon-am","vi"],"out":[null," mon-am"]}
+{"f":"slot","in":[" mon-am","ko"],"out":[null," mon-am"]}
+{"f":"slot","in":["mon-am ","en"],"out":[null,"mon-am "]}
+{"f":"slot","in":["mon-am ","vi"],"out":[null,"mon-am "]}
+{"f":"slot","in":["mon-am ","ko"],"out":[null,"mon-am "]}
+{"f":"slot","in":["constructor-am","en"],"out":[null,"constructor-am"]}
+{"f":"slot","in":["constructor-am","vi"],"out":[null,"constructor-am"]}
+{"f":"slot","in":["constructor-am","ko"],"out":[null,"constructor-am"]}
+{"f":"slot","in":["mon-constructor","en"],"out":[null,"mon-constructor"]}
+{"f":"slot","in":["mon-constructor","vi"],"out":[null,"mon-constructor"]}
+{"f":"slot","in":["mon-constructor","ko"],"out":[null,"mon-constructor"]}
+{"f":"slot","in":["mön-am","en"],"out":[null,"mön-am"]}
+{"f":"slot","in":["mön-am","vi"],"out":[null,"mön-am"]}
+{"f":"slot","in":["mön-am","ko"],"out":[null,"mön-am"]}
+{"f":"area","in":"ho-chi-minh-city","out":["All of Ho Chi Minh City","Toàn TP. Hồ Chí Minh","All of Ho Chi Minh City",["ho-chi-minh-city","thu-duc","d1","d2","d3","d4","d5","d6","d7","d8","d9","d10","d11","d12","binh-tan","binh-thanh","go-vap","phu-nhuan","tan-binh","tan-phu","binh-chanh","can-gio","cu-chi","hoc-mon","nha-be"]]}
+{"f":"area","in":"thu-duc","out":["Thu Duc City","TP Thủ Đức","Thu Duc City",["thu-duc","d2","d9","ho-chi-minh-city"]]}
+{"f":"area","in":"d1","out":["District 1","Quận 1","District 1",["d1","ho-chi-minh-city"]]}
+{"f":"area","in":"d2","out":["District 2 (Thu Duc)","Quận 2 (Thủ Đức)","District 2 (Thu Duc)",["d2","thu-duc","ho-chi-minh-city"]]}
+{"f":"area","in":"d3","out":["District 3","Quận 3","District 3",["d3","ho-chi-minh-city"]]}
+{"f":"area","in":"d4","out":["District 4","Quận 4","District 4",["d4","ho-chi-minh-city"]]}
+{"f":"area","in":"d5","out":["District 5","Quận 5","District 5",["d5","ho-chi-minh-city"]]}
+{"f":"area","in":"d6","out":["District 6","Quận 6","District 6",["d6","ho-chi-minh-city"]]}
+{"f":"area","in":"d7","out":["District 7 (Phu My Hung)","Quận 7 (Phú Mỹ Hưng)","District 7 (Phu My Hung)",["d7","ho-chi-minh-city"]]}
+{"f":"area","in":"d8","out":["District 8","Quận 8","District 8",["d8","ho-chi-minh-city"]]}
+{"f":"area","in":"d9","out":["District 9 (Thu Duc)","Quận 9 (Thủ Đức)","District 9 (Thu Duc)",["d9","thu-duc","ho-chi-minh-city"]]}
+{"f":"area","in":"d10","out":["District 10","Quận 10","District 10",["d10","ho-chi-minh-city"]]}
+{"f":"area","in":"d11","out":["District 11","Quận 11","District 11",["d11","ho-chi-minh-city"]]}
+{"f":"area","in":"d12","out":["District 12","Quận 12","District 12",["d12","ho-chi-minh-city"]]}
+{"f":"area","in":"binh-tan","out":["Binh Tan District","Bình Tân","Binh Tan District",["binh-tan","ho-chi-minh-city"]]}
+{"f":"area","in":"binh-thanh","out":["Binh Thanh District","Bình Thạnh","Binh Thanh District",["binh-thanh","ho-chi-minh-city"]]}
+{"f":"area","in":"go-vap","out":["Go Vap District","Gò Vấp","Go Vap District",["go-vap","ho-chi-minh-city"]]}
+{"f":"area","in":"phu-nhuan","out":["Phu Nhuan District","Phú Nhuận","Phu Nhuan District",["phu-nhuan","ho-chi-minh-city"]]}
+{"f":"area","in":"tan-binh","out":["Tan Binh District","Tân Bình","Tan Binh District",["tan-binh","ho-chi-minh-city"]]}
+{"f":"area","in":"tan-phu","out":["Tan Phu District","Tân Phú","Tan Phu District",["tan-phu","ho-chi-minh-city"]]}
+{"f":"area","in":"binh-chanh","out":["Binh Chanh District","Bình Chánh","Binh Chanh District",["binh-chanh","ho-chi-minh-city"]]}
+{"f":"area","in":"can-gio","out":["Can Gio District","Cần Giờ","Can Gio District",["can-gio","ho-chi-minh-city"]]}
+{"f":"area","in":"cu-chi","out":["Cu Chi District","Củ Chi","Cu Chi District",["cu-chi","ho-chi-minh-city"]]}
+{"f":"area","in":"hoc-mon","out":["Hoc Mon District","Hóc Môn","Hoc Mon District",["hoc-mon","ho-chi-minh-city"]]}
+{"f":"area","in":"nha-be","out":["Nha Be District","Nhà Bè","Nha Be District",["nha-be","ho-chi-minh-city"]]}
+{"f":"area","in":"ha-noi","out":["All of Hanoi","Toàn Hà Nội","All of Hanoi",["ha-noi","hn-ba-dinh","hn-hoan-kiem","hn-tay-ho","hn-long-bien","hn-cau-giay","hn-dong-da","hn-hai-ba-trung","hn-hoang-mai","hn-thanh-xuan","hn-nam-tu-liem","hn-bac-tu-liem","hn-ha-dong"]]}
+{"f":"area","in":"hn-ba-dinh","out":["Ba Dinh","Ba Đình","Ba Dinh",["hn-ba-dinh","ha-noi"]]}
+{"f":"area","in":"hn-hoan-kiem","out":["Hoan Kiem","Hoàn Kiếm","Hoan Kiem",["hn-hoan-kiem","ha-noi"]]}
+{"f":"area","in":"hn-tay-ho","out":["Tay Ho","Tây Hồ","Tay Ho",["hn-tay-ho","ha-noi"]]}
+{"f":"area","in":"hn-long-bien","out":["Long Bien","Long Biên","Long Bien",["hn-long-bien","ha-noi"]]}
+{"f":"area","in":"hn-cau-giay","out":["Cau Giay","Cầu Giấy","Cau Giay",["hn-cau-giay","ha-noi"]]}
+{"f":"area","in":"hn-dong-da","out":["Dong Da","Đống Đa","Dong Da",["hn-dong-da","ha-noi"]]}
+{"f":"area","in":"hn-hai-ba-trung","out":["Hai Ba Trung","Hai Bà Trưng","Hai Ba Trung",["hn-hai-ba-trung","ha-noi"]]}
+{"f":"area","in":"hn-hoang-mai","out":["Hoang Mai","Hoàng Mai","Hoang Mai",["hn-hoang-mai","ha-noi"]]}
+{"f":"area","in":"hn-thanh-xuan","out":["Thanh Xuan","Thanh Xuân","Thanh Xuan",["hn-thanh-xuan","ha-noi"]]}
+{"f":"area","in":"hn-nam-tu-liem","out":["Nam Tu Liem","Nam Từ Liêm","Nam Tu Liem",["hn-nam-tu-liem","ha-noi"]]}
+{"f":"area","in":"hn-bac-tu-liem","out":["Bac Tu Liem","Bắc Từ Liêm","Bac Tu Liem",["hn-bac-tu-liem","ha-noi"]]}
+{"f":"area","in":"hn-ha-dong","out":["Ha Dong","Hà Đông","Ha Dong",["hn-ha-dong","ha-noi"]]}
+{"f":"area","in":"da-nang","out":["All of Da Nang","Toàn Đà Nẵng","All of Da Nang",["da-nang"]]}
+{"f":"area","in":"hai-phong","out":["All of Hai Phong","Toàn Hải Phòng","All of Hai Phong",["hai-phong"]]}
+{"f":"area","in":"can-tho","out":["All of Can Tho","Toàn Cần Thơ","All of Can Tho",["can-tho"]]}
+{"f":"area","in":"hue","out":["All of Hue","Toàn Huế","All of Hue",["hue"]]}
+{"f":"area","in":"khanh-hoa","out":["All of Nha Trang","Toàn Nha Trang","All of Nha Trang",["khanh-hoa"]]}
+{"f":"area","in":"lam-dong","out":["All of Da Lat","Toàn Đà Lạt","All of Da Lat",["lam-dong"]]}
+{"f":"area","in":"dong-nai","out":["All of Dong Nai / Bien Hoa","Toàn Đồng Nai / Biên Hòa","All of Dong Nai / Bien Hoa",["dong-nai"]]}
+{"f":"area","in":"binh-duong","out":["All of Binh Duong","Toàn Bình Dương","All of Binh Duong",["binh-duong"]]}
+{"f":"area","in":"vung-tau","out":["All of Vung Tau","Toàn Vũng Tàu","All of Vung Tau",["vung-tau"]]}
+{"f":"area","in":"phu-quoc","out":["All of Phu Quoc","Toàn Phú Quốc","All of Phu Quoc",["phu-quoc"]]}
+{"f":"area","in":"atlantis","out":["atlantis","atlantis","atlantis",["atlantis"]]}
+{"f":"area","in":"","out":["","","",[""]]}
+{"f":"area","in":"D7","out":["D7","D7","D7",["D7"]]}
+{"f":"area","in":"d13","out":["d13","d13","d13",["d13"]]}
+{"f":"area","in":"anywhere","out":["anywhere","anywhere","anywhere",["anywhere"]]}
+{"f":"area","in":"online","out":["online","online","online",["online"]]}
+{"f":"area","in":"hn","out":["hn","hn","hn",["hn"]]}
+{"f":"area","in":"__proto__","out":["__proto__","__proto__","__proto__",["__proto__"]]}
+{"f":"area","in":"constructor","out":["constructor","constructor","constructor",["constructor"]]}
+{"f":"area","in":"thu-duc ","out":["thu-duc ","thu-duc ","thu-duc ",["thu-duc "]]}
+{"f":"area","in":"p-52","out":["p-52","p-52","p-52",["p-52"]]}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["d7","hn-hai-ba-trung","hn-long-bien","thu-eve","hn-hoang-mai","d2"],"coverAreas":["hn-cau-giay"],"coverRateVnd":100000000},"out":"1|d2,d7,hn-hai-ba-trung,hn-hoang-mai,hn-long-bien,thu-eve|hn-cau-giay|100000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":[],"coverAreas":["d3","can-gio","can-tho","d2"],"coverRateVnd":2000000},"out":"0||can-gio,can-tho,d2,d3|2000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["wed-eve"],"coverAreas":["d5","d2","da-nang","hoc-mon","hn-hoan-kiem"],"coverRateVnd":0},"out":"0|wed-eve|d2,d5,da-nang,hn-hoan-kiem,hoc-mon|0"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["tue-am","é"],"coverAreas":["hn-long-bien","phu-nhuan","d8"],"coverRateVnd":100000000},"out":"1|tue-am,é|d8,hn-long-bien,phu-nhuan|100000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["fri-pm","thu-eve","mon-pm","fri-am","mon-pm"],"coverAreas":["phu-quoc","hn-hoan-kiem","d3","hn-thanh-xuan","d3","d12"],"coverRateVnd":0},"out":"0|fri-am,fri-pm,mon-pm,mon-pm,thu-eve|d12,d3,d3,hn-hoan-kiem,hn-thanh-xuan,phu-quoc|0"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["tue-eve","sat-eve","mon-pm","fri-am","fri-eve"],"coverAreas":["hn-cau-giay","d7","d12"],"coverRateVnd":-1},"out":"1|fri-am,fri-eve,mon-pm,sat-eve,tue-eve|d12,d7,hn-cau-giay|-1"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["d11","go-vap"],"coverAreas":["hn-cau-giay","tue-eve","wed-am","fri-pm","9"],"coverRateVnd":50000},"out":"1|d11,go-vap|9,fri-pm,hn-cau-giay,tue-eve,wed-am|50000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["thu-eve","sat-am"],"coverAreas":["tan-binh","hn-bac-tu-liem","hn-hai-ba-trung"],"coverRateVnd":-1},"out":"1|sat-am,thu-eve|hn-bac-tu-liem,hn-hai-ba-trung,tan-binh|-1"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["sat-am","mon-am"],"coverAreas":["d7","hue","d8","binh-thanh","hn-nam-tu-liem"],"coverRateVnd":100000000},"out":"0|mon-am,sat-am|binh-thanh,d7,d8,hn-nam-tu-liem,hue|100000000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["hn-long-bien","da-nang","hn-dong-da","binh-chanh","hn-hai-ba-trung"],"coverAreas":["d11","d5","d10","hn-tay-ho"],"coverRateVnd":0},"out":"1|binh-chanh,da-nang,hn-dong-da,hn-hai-ba-trung,hn-long-bien|d10,d11,d5,hn-tay-ho|0"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["sun-pm","sun-am","sun-pm","sun-eve","thu-am"],"coverAreas":[],"coverRateVnd":0},"out":"0|sun-am,sun-eve,sun-pm,sun-pm,thu-am||0"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["sun-eve"],"coverAreas":["hn-long-bien","d5","binh-duong","hn-bac-tu-liem","d7"],"coverRateVnd":-1},"out":"1|sun-eve|binh-duong,d5,d7,hn-bac-tu-liem,hn-long-bien|-1"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["phu-nhuan","da-nang","","sat-am"],"coverAreas":["hn-ba-dinh","9","hn-ha-dong","hn-bac-tu-liem","mon-eve","vung-tau"],"coverRateVnd":0},"out":"1|,da-nang,phu-nhuan,sat-am|9,hn-ba-dinh,hn-bac-tu-liem,hn-ha-dong,mon-eve,vung-tau|0"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":[],"coverAreas":["ha-noi","d4","hn-nam-tu-liem","hn-cau-giay","hn-dong-da","hn-ha-dong"],"coverRateVnd":50000},"out":"0||d4,ha-noi,hn-cau-giay,hn-dong-da,hn-ha-dong,hn-nam-tu-liem|50000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":[],"coverAreas":["d6","dong-nai","hai-phong","can-gio","tan-phu","can-gio"],"coverRateVnd":null},"out":"0||can-gio,can-gio,d6,dong-nai,hai-phong,tan-phu|"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["phu-nhuan","binh-tan","sun-eve","tue-am","hoc-mon"],"coverAreas":["10","hn-hai-ba-trung","ho-chi-minh-city","binh-duong","d8","hn-tay-ho"],"coverRateVnd":300000},"out":"0|binh-tan,hoc-mon,phu-nhuan,sun-eve,tue-am|10,binh-duong,d8,hn-hai-ba-trung,hn-tay-ho,ho-chi-minh-city|300000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["thu-pm","wed-eve","wed-pm","tue-pm"],"coverAreas":["hn-bac-tu-liem","cu-chi"],"coverRateVnd":2000000},"out":"1|thu-pm,tue-pm,wed-eve,wed-pm|cu-chi,hn-bac-tu-liem|2000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["thu-eve","thu-am","mon-pm","tue-pm","tue-am","sat-eve"],"coverAreas":[],"coverRateVnd":2000000},"out":"0|mon-pm,sat-eve,thu-am,thu-eve,tue-am,tue-pm||2000000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["binh-thanh"],"coverAreas":["d1","da-nang"],"coverRateVnd":0},"out":"1|binh-thanh|d1,da-nang|0"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":[],"coverAreas":["phu-quoc","phu-quoc","hn-hoang-mai","d8","lam-dong","hn-thanh-xuan"],"coverRateVnd":100000000},"out":"1||d8,hn-hoang-mai,hn-thanh-xuan,lam-dong,phu-quoc,phu-quoc|100000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["fri-am","thu-am","sat-eve","thu-am"],"coverAreas":["ho-chi-minh-city","hn-nam-tu-liem","tan-phu","ha-noi","d11"],"coverRateVnd":-1},"out":"0|fri-am,sat-eve,thu-am,thu-am|d11,ha-noi,hn-nam-tu-liem,ho-chi-minh-city,tan-phu|-1"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":[],"coverAreas":["d3","ha-noi","wed-pm","ho-chi-minh-city","sat-eve"],"coverRateVnd":100000000},"out":"0||d3,ha-noi,ho-chi-minh-city,sat-eve,wed-pm|100000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["thu-pm","wed-am","tue-pm","fri-pm","wed-am"],"coverAreas":["phu-quoc","d2","hue","hn-long-bien","d2","hn-hai-ba-trung"],"coverRateVnd":50000},"out":"0|fri-pm,thu-pm,tue-pm,wed-am,wed-am|d2,d2,hn-hai-ba-trung,hn-long-bien,hue,phu-quoc|50000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["fri-am","sun-am","fri-am"],"coverAreas":["d10","can-tho","phu-quoc","can-gio"],"coverRateVnd":2000000},"out":"1|fri-am,fri-am,sun-am|can-gio,can-tho,d10,phu-quoc|2000000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["Z","tue-am"],"coverAreas":[],"coverRateVnd":null},"out":"1|Z,tue-am||"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["tue-am"],"coverAreas":["hn-hai-ba-trung","binh-chanh"],"coverRateVnd":2000000},"out":"1|tue-am|binh-chanh,hn-hai-ba-trung|2000000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["sun-am","thu-eve","wed-am","sun-am","thu-eve"],"coverAreas":["ho-chi-minh-city","d11"],"coverRateVnd":2000000},"out":"1|sun-am,sun-am,thu-eve,thu-eve,wed-am|d11,ho-chi-minh-city|2000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["","d1","tue-am","d4"],"coverAreas":["sun-am","hn-hoan-kiem","sat-pm","d3","hai-phong"],"coverRateVnd":100000000},"out":"0|,d1,d4,tue-am|d3,hai-phong,hn-hoan-kiem,sat-pm,sun-am|100000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["fri-am","sun-pm","sun-am"],"coverAreas":["d6","d8","hn-nam-tu-liem","d6","ha-noi","hn-thanh-xuan"],"coverRateVnd":100000000},"out":"0|fri-am,sun-am,sun-pm|d6,d6,d8,ha-noi,hn-nam-tu-liem,hn-thanh-xuan|100000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["sat-am","mon-am"],"coverAreas":["da-nang","hn-ha-dong","cu-chi","hn-hoan-kiem"],"coverRateVnd":null},"out":"0|mon-am,sat-am|cu-chi,da-nang,hn-ha-dong,hn-hoan-kiem|"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["d9","hn-dong-da","hn-ha-dong"],"coverAreas":["binh-tan","d12","thu-am"],"coverRateVnd":-1},"out":"0|d9,hn-dong-da,hn-ha-dong|binh-tan,d12,thu-am|-1"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["fri-pm"],"coverAreas":["phu-nhuan"],"coverRateVnd":50000},"out":"0|fri-pm|phu-nhuan|50000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["sun-pm","mon-pm","sun-pm","thu-eve"],"coverAreas":[],"coverRateVnd":50000},"out":"1|mon-pm,sun-pm,sun-pm,thu-eve||50000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["sun-am"],"coverAreas":["hn-ba-dinh","d11","khanh-hoa","phu-nhuan","hn-nam-tu-liem"],"coverRateVnd":2000000},"out":"1|sun-am|d11,hn-ba-dinh,hn-nam-tu-liem,khanh-hoa,phu-nhuan|2000000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["mon-pm","mon-pm","sat-pm"],"coverAreas":["hn-long-bien","cu-chi","hn-hai-ba-trung","hn-hai-ba-trung","lam-dong","hn-long-bien"],"coverRateVnd":300000},"out":"1|mon-pm,mon-pm,sat-pm|cu-chi,hn-hai-ba-trung,hn-hai-ba-trung,hn-long-bien,hn-long-bien,lam-dong|300000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["sat-eve","wed-eve","mon-eve","mon-pm","tue-am","mon-am"],"coverAreas":["d2","ho-chi-minh-city","vung-tau","go-vap"],"coverRateVnd":300000},"out":"0|mon-am,mon-eve,mon-pm,sat-eve,tue-am,wed-eve|d2,go-vap,ho-chi-minh-city,vung-tau|300000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["mon-pm","nha-be","binh-chanh","phu-quoc","hue"],"coverAreas":["9","sun-am","fri-am","d3","hoc-mon",""],"coverRateVnd":2000000},"out":"1|binh-chanh,hue,mon-pm,nha-be,phu-quoc|,9,d3,fri-am,hoc-mon,sun-am|2000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["fri-am","fri-am","mon-eve","wed-eve","mon-eve","sun-eve"],"coverAreas":["hn-hai-ba-trung","d10"],"coverRateVnd":null},"out":"0|fri-am,fri-am,mon-eve,mon-eve,sun-eve,wed-eve|d10,hn-hai-ba-trung|"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["sat-am","fri-am","mon-pm","sun-pm","thu-pm","wed-eve"],"coverAreas":["phu-nhuan","d6","hn-ba-dinh"],"coverRateVnd":-1},"out":"1|fri-am,mon-pm,sat-am,sun-pm,thu-pm,wed-eve|d6,hn-ba-dinh,phu-nhuan|-1"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["hn-hoang-mai"],"coverAreas":["d12","hn-dong-da","😀","hn-ha-dong","a","wed-eve"],"coverRateVnd":2000000},"out":"1|hn-hoang-mai|a,d12,hn-dong-da,hn-ha-dong,wed-eve,😀|2000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["fri-am","thu-am","thu-am","tue-pm"],"coverAreas":["hn-bac-tu-liem","can-tho","binh-chanh","thu-duc"],"coverRateVnd":2000000},"out":"0|fri-am,thu-am,thu-am,tue-pm|binh-chanh,can-tho,hn-bac-tu-liem,thu-duc|2000000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["tue-am","sat-pm"],"coverAreas":["hn-dong-da","binh-chanh"],"coverRateVnd":0},"out":"1|sat-pm,tue-am|binh-chanh,hn-dong-da|0"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["hn-dong-da","fri-am"],"coverAreas":["Z","","phu-nhuan"],"coverRateVnd":100000000},"out":"0|fri-am,hn-dong-da|,Z,phu-nhuan|100000000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["tue-eve"],"coverAreas":["hn-hoan-kiem","hn-ha-dong","d9","d5"],"coverRateVnd":50000},"out":"1|tue-eve|d5,d9,hn-ha-dong,hn-hoan-kiem|50000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["thu-am","mon-eve"],"coverAreas":[],"coverRateVnd":2000000},"out":"0|mon-eve,thu-am||2000000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["hn-hoang-mai","hue","thu-pm","phu-quoc","phu-quoc","lam-dong"],"coverAreas":["d8","hue","mon-pm","mon-am","thu-eve"],"coverRateVnd":2000000},"out":"1|hn-hoang-mai,hue,lam-dong,phu-quoc,phu-quoc,thu-pm|d8,hue,mon-am,mon-pm,thu-eve|2000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":[],"coverAreas":["d11","d1"],"coverRateVnd":300000},"out":"0||d1,d11|300000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["wed-eve","fri-eve","fri-pm","fri-pm"],"coverAreas":["hn-ha-dong","tan-binh","hai-phong"],"coverRateVnd":0},"out":"1|fri-eve,fri-pm,fri-pm,wed-eve|hai-phong,hn-ha-dong,tan-binh|0"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["tue-eve","d2","phu-quoc","go-vap","😀"],"coverAreas":["d11"],"coverRateVnd":2000000},"out":"0|d2,go-vap,phu-quoc,tue-eve,😀|d11|2000000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["sat-am","mon-am","tue-am","sun-eve"],"coverAreas":["d9","go-vap","khanh-hoa"],"coverRateVnd":null},"out":"0|mon-am,sat-am,sun-eve,tue-am|d9,go-vap,khanh-hoa|"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["sun-am","fri-am","tue-eve","wed-pm"],"coverAreas":["hn-bac-tu-liem","vung-tau","can-tho","hue","hn-hoan-kiem","d6"],"coverRateVnd":0},"out":"1|fri-am,sun-am,tue-eve,wed-pm|can-tho,d6,hn-bac-tu-liem,hn-hoan-kiem,hue,vung-tau|0"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["|","fri-pm","dong-nai","thu-pm"],"coverAreas":["hn-thanh-xuan","sun-eve"],"coverRateVnd":2000000},"out":"1|dong-nai,fri-pm,thu-pm,||hn-thanh-xuan,sun-eve|2000000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["thu-pm","sat-pm","mon-eve","fri-pm","mon-am"],"coverAreas":["hn-hoang-mai","ho-chi-minh-city","d3","hn-nam-tu-liem","binh-chanh"],"coverRateVnd":0},"out":"1|fri-pm,mon-am,mon-eve,sat-pm,thu-pm|binh-chanh,d3,hn-hoang-mai,hn-nam-tu-liem,ho-chi-minh-city|0"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["tue-pm","thu-pm","tue-pm","sun-am","sun-pm","mon-am"],"coverAreas":["hn-nam-tu-liem","hue","can-gio","hn-dong-da","d6"],"coverRateVnd":300000},"out":"1|mon-am,sun-am,sun-pm,thu-pm,tue-pm,tue-pm|can-gio,d6,hn-dong-da,hn-nam-tu-liem,hue|300000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":[],"coverAreas":["binh-thanh","hoc-mon"],"coverRateVnd":300000},"out":"0||binh-thanh,hoc-mon|300000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["tue-eve","tue-am","mon-pm","tue-eve"],"coverAreas":["d6","phu-nhuan","hn-dong-da"],"coverRateVnd":300000},"out":"0|mon-pm,tue-am,tue-eve,tue-eve|d6,hn-dong-da,phu-nhuan|300000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["sun-eve"],"coverAreas":["d3","thu-duc","hai-phong","d12","cu-chi"],"coverRateVnd":50000},"out":"1|sun-eve|cu-chi,d12,d3,hai-phong,thu-duc|50000"}
+{"f":"stamp","in":{"coverOpen":true,"coverSlots":["d8","wed-pm","hue","tan-phu","10"],"coverAreas":["fri-pm","9","can-tho","mon-pm","sat-pm"],"coverRateVnd":0},"out":"1|10,d8,hue,tan-phu,wed-pm|9,can-tho,fri-pm,mon-pm,sat-pm|0"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["sun-pm","mon-am","sat-eve","sun-eve"],"coverAreas":["da-nang","hn-dong-da","go-vap","hn-hoan-kiem","ha-noi"],"coverRateVnd":300000},"out":"0|mon-am,sat-eve,sun-eve,sun-pm|da-nang,go-vap,ha-noi,hn-dong-da,hn-hoan-kiem|300000"}
+{"f":"stamp","in":{"coverOpen":false,"coverSlots":["sat-pm"],"coverAreas":["hue","phu-quoc","go-vap"],"coverRateVnd":50000},"out":"0|sat-pm|go-vap,hue,phu-quoc|50000"}
+{"f":"proof","in":null,"out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|cert:constructor|experience:__proto__|","out":{"pairs":[["cert","constructor"],["experience","__proto__"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|cert:tkt|cert:tefl|cert:delta|cert:celta|","out":{"pairs":[["cert","tkt"],["cert","tefl"],["cert","delta"],["cert","celta"]],"proof":["delta","celta"],"subjects":null}}
+{"f":"proof","in":"|experience:5-10-years|degree:master|cert:celta|cert:tefl|","out":{"pairs":[["experience","5-10-years"],["degree","master"],["cert","celta"],["cert","tefl"]],"proof":["celta","5-10-years"],"subjects":null}}
+{"f":"proof","in":"|degree:master|cert:tefl|cert:tesol|","out":{"pairs":[["degree","master"],["cert","tefl"],["cert","tesol"]],"proof":["tefl","master"],"subjects":null}}
+{"f":"proof","in":"|experience:under-1-year|degree:associate|cert:other-cert|","out":{"pairs":[["experience","under-1-year"],["degree","associate"],["cert","other-cert"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|subject:phonics|subject:stem|subject:ielts|","out":{"pairs":[["subject","phonics"],["subject","stem"],["subject","ielts"]],"proof":null,"subjects":["ielts","stem"]}}
+{"f":"proof","in":"cert:celta","out":{"pairs":[["cert","celta"]],"proof":["celta"],"subjects":null}}
+{"f":"proof","in":":celta","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"cert","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|cert:celta:x|","out":{"pairs":[["cert","celta:x"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"| cert:celta|","out":{"pairs":[[" cert","celta"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|subject:business-english|degree:toString|cert:celta|degree:toString|cover:open|subject:phonics|degree:no-degree|cover:open|","out":{"pairs":[["subject","business-english"],["degree","toString"],["cert","celta"],["degree","toString"],["cover","open"],["subject","phonics"],["degree","no-degree"],["cover","open"]],"proof":["celta"],"subjects":["business-english","phonics"]}}
+{"f":"proof","in":"|:a|degree:associate|experience:over-10-years|cert:CELTA|degree:phd|subject:toefl-toeic|","out":{"pairs":[["degree","associate"],["experience","over-10-years"],["cert","CELTA"],["degree","phd"],["subject","toefl-toeic"]],"proof":["over-10-years","phd"],"subjects":["toefl-toeic"]}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|subject:stem|subject:toefl-toeic|cert:constructor|degree:master|degree:master|cover:open|:a|","out":{"pairs":[["subject","stem"],["subject","toefl-toeic"],["cert","constructor"],["degree","master"],["degree","master"],["cover","open"]],"proof":["master"],"subjects":["toefl-toeic","stem"]}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|degree:bachelor|degree:associate|experience:1-3-years|subject:general-english|cert:tesol|:a|","out":{"pairs":[["degree","bachelor"],["degree","associate"],["experience","1-3-years"],["subject","general-english"],["cert","tesol"]],"proof":["tesol","1-3-years"],"subjects":null}}
+{"f":"proof","in":"|:a|subject:ielts|experience:under-1-year|cert:other-cert|subject:phonics|cert:|","out":{"pairs":[["subject","ielts"],["experience","under-1-year"],["cert","other-cert"],["subject","phonics"],["cert",""]],"proof":null,"subjects":["ielts","phonics"]}}
+{"f":"proof","in":"|cover:open|cert:teaching-license|subject:toefl-toeic|experience:under-1-year|degree:phd|subject:cambridge|","out":{"pairs":[["cover","open"],["cert","teaching-license"],["subject","toefl-toeic"],["experience","under-1-year"],["degree","phd"],["subject","cambridge"]],"proof":["teaching-license","phd"],"subjects":["cambridge","toefl-toeic"]}}
+{"f":"proof","in":"|experience:x|subject:other-language|cert:pgce|degree:phd|","out":{"pairs":[["experience","x"],["subject","other-language"],["cert","pgce"],["degree","phd"]],"proof":["pgce","phd"],"subjects":null}}
+{"f":"proof","in":"|degree:phd|cover:open|:a|","out":{"pairs":[["degree","phd"],["cover","open"]],"proof":["phd"],"subjects":null}}
+{"f":"proof","in":"|:a|","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|experience:3-5-years|cert:constructor|subject:cambridge|experience:x|subject:x:y|degree:toString|experience:3-5-years|","out":{"pairs":[["experience","3-5-years"],["cert","constructor"],["subject","cambridge"],["experience","x"],["subject","x:y"],["degree","toString"],["experience","3-5-years"]],"proof":["3-5-years"],"subjects":["cambridge"]}}
+{"f":"proof","in":"|:a|","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|cover:open|","out":{"pairs":[["cover","open"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|:a|cert:other-cert|experience:under-1-year|","out":{"pairs":[["cert","other-cert"],["experience","under-1-year"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|cert:other-cert|:a|:a|cover:open|cert:|degree:no-degree|","out":{"pairs":[["cert","other-cert"],["cover","open"],["cert",""],["degree","no-degree"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|degree:toString|:a|cover:open|cover:open|:a|experience:__proto__|cert:other-cert|","out":{"pairs":[["degree","toString"],["cover","open"],["cover","open"],["experience","__proto__"],["cert","other-cert"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|cert:CELTA|experience:x|subject:toefl-toeic|cert:tkt|","out":{"pairs":[["cert","CELTA"],["experience","x"],["subject","toefl-toeic"],["cert","tkt"]],"proof":["tkt"],"subjects":["toefl-toeic"]}}
+{"f":"proof","in":"|:a|:a|","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|experience:5-10-years|subject:general-english|cert:delta|cover:open|degree:toString|:a|degree:associate|:a|","out":{"pairs":[["experience","5-10-years"],["subject","general-english"],["cert","delta"],["cover","open"],["degree","toString"],["degree","associate"]],"proof":["delta","5-10-years"],"subjects":null}}
+{"f":"proof","in":"|subject:business-english|cover:open|cert:celta|cover:open|:a|experience:__proto__|experience:3-5-years|experience:over-10-years|","out":{"pairs":[["subject","business-english"],["cover","open"],["cert","celta"],["cover","open"],["experience","__proto__"],["experience","3-5-years"],["experience","over-10-years"]],"proof":["celta","3-5-years"],"subjects":["business-english"]}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|cover:open|","out":{"pairs":[["cover","open"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|subject:other-language|degree:phd|experience:under-1-year|subject:stem|subject:other-language|cert:other-cert|cert:constructor|","out":{"pairs":[["subject","other-language"],["degree","phd"],["experience","under-1-year"],["subject","stem"],["subject","other-language"],["cert","other-cert"],["cert","constructor"]],"proof":["phd"],"subjects":["stem"]}}
+{"f":"proof","in":"|experience:__proto__|degree:master|:a|cert:CELTA|","out":{"pairs":[["experience","__proto__"],["degree","master"],["cert","CELTA"]],"proof":["master"],"subjects":null}}
+{"f":"proof","in":"|experience:under-1-year|cert:|cover:open|","out":{"pairs":[["experience","under-1-year"],["cert",""],["cover","open"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|:a|subject:phonics|degree:master|experience:1-3-years|","out":{"pairs":[["subject","phonics"],["degree","master"],["experience","1-3-years"]],"proof":["1-3-years","master"],"subjects":["phonics"]}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|cover:open|experience:5-10-years|","out":{"pairs":[["cover","open"],["experience","5-10-years"]],"proof":["5-10-years"],"subjects":null}}
+{"f":"proof","in":"|cover:open|subject:cambridge|experience:over-10-years|experience:5-10-years|degree:toString|experience:x|","out":{"pairs":[["cover","open"],["subject","cambridge"],["experience","over-10-years"],["experience","5-10-years"],["degree","toString"],["experience","x"]],"proof":["over-10-years"],"subjects":["cambridge"]}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|subject:cambridge|degree:master|subject:stem|","out":{"pairs":[["subject","cambridge"],["degree","master"],["subject","stem"]],"proof":["master"],"subjects":["cambridge","stem"]}}
+{"f":"proof","in":"|cert:other-cert|cover:open|cover:open|degree:toString|cover:open|:a|cover:open|experience:1-3-years|","out":{"pairs":[["cert","other-cert"],["cover","open"],["cover","open"],["degree","toString"],["cover","open"],["cover","open"],["experience","1-3-years"]],"proof":["1-3-years"],"subjects":null}}
+{"f":"proof","in":"|experience:3-5-years|experience:3-5-years|subject:stem|cert:other-cert|experience:5-10-years|experience:over-10-years|","out":{"pairs":[["experience","3-5-years"],["experience","3-5-years"],["subject","stem"],["cert","other-cert"],["experience","5-10-years"],["experience","over-10-years"]],"proof":["3-5-years"],"subjects":["stem"]}}
+{"f":"proof","in":"|degree:toString|degree:associate|cover:open|degree:associate|","out":{"pairs":[["degree","toString"],["degree","associate"],["cover","open"],["degree","associate"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|experience:over-10-years|subject:general-english|cert:other-cert|","out":{"pairs":[["experience","over-10-years"],["subject","general-english"],["cert","other-cert"]],"proof":["over-10-years"],"subjects":null}}
+{"f":"proof","in":"|cert:delta|","out":{"pairs":[["cert","delta"]],"proof":["delta"],"subjects":null}}
+{"f":"proof","in":"|:a|subject:phonics|","out":{"pairs":[["subject","phonics"]],"proof":null,"subjects":["phonics"]}}
+{"f":"proof","in":"|degree:master|degree:toString|cover:open|cert:teaching-license|degree:bachelor|","out":{"pairs":[["degree","master"],["degree","toString"],["cover","open"],["cert","teaching-license"],["degree","bachelor"]],"proof":["teaching-license","master"],"subjects":null}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|:a|experience:under-1-year|cover:open|:a|:a|degree:phd|:a|experience:__proto__|","out":{"pairs":[["experience","under-1-year"],["cover","open"],["degree","phd"],["experience","__proto__"]],"proof":["phd"],"subjects":null}}
+{"f":"proof","in":"|degree:phd|subject:general-english|cert:pgce|subject:phonics|cert:pgce|cover:open|","out":{"pairs":[["degree","phd"],["subject","general-english"],["cert","pgce"],["subject","phonics"],["cert","pgce"],["cover","open"]],"proof":["pgce","phd"],"subjects":["phonics"]}}
+{"f":"proof","in":"|experience:5-10-years|:a|cover:open|degree:bachelor|degree:no-degree|experience:__proto__|subject:other-language|:a|","out":{"pairs":[["experience","5-10-years"],["cover","open"],["degree","bachelor"],["degree","no-degree"],["experience","__proto__"],["subject","other-language"]],"proof":["5-10-years","bachelor"],"subjects":null}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|degree:master|:a|cert:CELTA|cert:pgce|experience:over-10-years|experience:1-3-years|","out":{"pairs":[["degree","master"],["cert","CELTA"],["cert","pgce"],["experience","over-10-years"],["experience","1-3-years"]],"proof":["pgce","over-10-years"],"subjects":null}}
+{"f":"proof","in":"|:a|experience:1-3-years|","out":{"pairs":[["experience","1-3-years"]],"proof":["1-3-years"],"subjects":null}}
+{"f":"proof","in":"|experience:1-3-years|","out":{"pairs":[["experience","1-3-years"]],"proof":["1-3-years"],"subjects":null}}
+{"f":"proof","in":"|:a|cert:celta|degree:no-degree|:a|","out":{"pairs":[["cert","celta"],["degree","no-degree"]],"proof":["celta"],"subjects":null}}
+{"f":"proof","in":"||","out":{"pairs":[],"proof":null,"subjects":null}}
+{"f":"proof","in":"|degree:associate|degree:toString|cert:delta|experience:5-10-years|","out":{"pairs":[["degree","associate"],["degree","toString"],["cert","delta"],["experience","5-10-years"]],"proof":["delta","5-10-years"],"subjects":null}}
+{"f":"proof","in":"|:a|experience:5-10-years|experience:5-10-years|","out":{"pairs":[["experience","5-10-years"],["experience","5-10-years"]],"proof":["5-10-years"],"subjects":null}}
+{"f":"proof","in":"|subject:toefl-toeic|subject:x:y|:a|","out":{"pairs":[["subject","toefl-toeic"],["subject","x:y"]],"proof":null,"subjects":["toefl-toeic"]}}
+{"f":"proof","in":"|subject:cambridge|cert:celta|:a|cert:pgce|experience:5-10-years|degree:master|","out":{"pairs":[["subject","cambridge"],["cert","celta"],["cert","pgce"],["experience","5-10-years"],["degree","master"]],"proof":["celta","5-10-years"],"subjects":["cambridge"]}}
+{"f":"proof","in":"|:a|cert:CELTA|degree:toString|subject:other-language|","out":{"pairs":[["cert","CELTA"],["degree","toString"],["subject","other-language"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|:a|cover:open|subject:general-english|degree:phd|","out":{"pairs":[["cover","open"],["subject","general-english"],["degree","phd"]],"proof":["phd"],"subjects":null}}
+{"f":"proof","in":"|cover:open|cover:open|cover:open|degree:no-degree|cover:open|experience:__proto__|degree:phd|degree:master|","out":{"pairs":[["cover","open"],["cover","open"],["cover","open"],["degree","no-degree"],["cover","open"],["experience","__proto__"],["degree","phd"],["degree","master"]],"proof":["phd"],"subjects":null}}
+{"f":"proof","in":"|subject:business-english|cert:delta|:a|:a|","out":{"pairs":[["subject","business-english"],["cert","delta"]],"proof":["delta"],"subjects":["business-english"]}}
+{"f":"proof","in":"|cert:CELTA|subject:x:y|cert:delta|","out":{"pairs":[["cert","CELTA"],["subject","x:y"],["cert","delta"]],"proof":["delta"],"subjects":null}}
+{"f":"proof","in":"|degree:phd|subject:ielts|:a|","out":{"pairs":[["degree","phd"],["subject","ielts"]],"proof":["phd"],"subjects":["ielts"]}}
+{"f":"proof","in":"|experience:under-1-year|cert:pgce|cert:constructor|degree:bachelor|experience:1-3-years|:a|","out":{"pairs":[["experience","under-1-year"],["cert","pgce"],["cert","constructor"],["degree","bachelor"],["experience","1-3-years"]],"proof":["pgce","1-3-years"],"subjects":null}}
+{"f":"proof","in":"|subject:general-english|experience:over-10-years|","out":{"pairs":[["subject","general-english"],["experience","over-10-years"]],"proof":["over-10-years"],"subjects":null}}
+{"f":"proof","in":"|cert:constructor|cert:tefl|degree:associate|experience:5-10-years|subject:toefl-toeic|","out":{"pairs":[["cert","constructor"],["cert","tefl"],["degree","associate"],["experience","5-10-years"],["subject","toefl-toeic"]],"proof":["tefl","5-10-years"],"subjects":["toefl-toeic"]}}
+{"f":"proof","in":"|degree:phd|","out":{"pairs":[["degree","phd"]],"proof":["phd"],"subjects":null}}
+{"f":"proof","in":"|cover:open|","out":{"pairs":[["cover","open"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|cover:open|cert:teaching-license|degree:master|","out":{"pairs":[["cover","open"],["cert","teaching-license"],["degree","master"]],"proof":["teaching-license","master"],"subjects":null}}
+{"f":"proof","in":"|degree:no-degree|cert:constructor|degree:toString|:a|","out":{"pairs":[["degree","no-degree"],["cert","constructor"],["degree","toString"]],"proof":null,"subjects":null}}
+{"f":"proof","in":"|degree:bachelor|cover:open|cert:delta|degree:phd|","out":{"pairs":[["degree","bachelor"],["cover","open"],["cert","delta"],["degree","phd"]],"proof":["delta","phd"],"subjects":null}}
+{"f":"proof","in":"|experience:under-1-year|degree:master|subject:general-english|subject:toefl-toeic|subject:general-english|cert:constructor|","out":{"pairs":[["experience","under-1-year"],["degree","master"],["subject","general-english"],["subject","toefl-toeic"],["subject","general-english"],["cert","constructor"]],"proof":["master"],"subjects":["toefl-toeic"]}}
+{"f":"proof","in":"|cover:open|cover:open|experience:3-5-years|cert:other-cert|:a|","out":{"pairs":[["cover","open"],["cover","open"],["experience","3-5-years"],["cert","other-cert"]],"proof":["3-5-years"],"subjects":null}}
+{"f":"proof","in":"|cover:open|cert:pgce|degree:toString|:a|cert:CELTA|cover:open|","out":{"pairs":[["cover","open"],["cert","pgce"],["degree","toString"],["cert","CELTA"],["cover","open"]],"proof":["pgce"],"subjects":null}}
+{"f":"proof","in":"|subject:business-english|experience:1-3-years|degree:associate|:a|cert:teaching-license|experience:5-10-years|","out":{"pairs":[["subject","business-english"],["experience","1-3-years"],["degree","associate"],["cert","teaching-license"],["experience","5-10-years"]],"proof":["teaching-license","1-3-years"],"subjects":["business-english"]}}
+{"f":"proof","in":"|degree:no-degree|cert:delta|","out":{"pairs":[["degree","no-degree"],["cert","delta"]],"proof":["delta"],"subjects":null}}
+{"f":"proof","in":"|degree:toString|subject:business-english|cert:tesol|:a|:a|subject:business-english|subject:cambridge|subject:business-english|","out":{"pairs":[["degree","toString"],["subject","business-english"],["cert","tesol"],["subject","business-english"],["subject","cambridge"],["subject","business-english"]],"proof":["tesol"],"subjects":["cambridge","business-english"]}}

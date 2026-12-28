@@ -1,0 +1,77 @@
+{
+ "constants": {
+  "seller": "eno-jobs-desk",
+  "name": "Alex · eno.vn",
+  "notice": "2026-10-20",
+  "defaultOn": "default-on-2026-10-21",
+  "onVersions": [
+   "2026-10-20",
+   "default-on-2026-10-21"
+  ],
+  "rules": {
+   "jobsPerDm": 5,
+   "perDayPerKind": 1,
+   "unansweredMax": 5,
+   "maxDmsPerRun": 60,
+   "jobFreshDays": 5,
+   "coverUndatedHours": 30,
+   "quietFromHour": 21,
+   "quietToHour": 8,
+   "retentionDays": 30,
+   "shellDays": 180,
+   "pauseToWithdrawDays": 14
+  },
+  "modeKey": "job-dms:mode",
+  "sources": [
+   "fb",
+   "linkedin",
+   "intake"
+  ],
+  "broadcasts": [
+   [
+    "cmx5kf8qi00dv01mrj6fvsfs1",
+    {
+     "audience": "in-vietnam",
+     "title": "Preschool English Teacher – La Mia Casa Montessori (Gia Dinh Ward, HCMC)"
+    }
+   ]
+  ]
+ },
+ "broadcastOf": [
+  [
+   "cmx5kf8qi00dv01mrj6fvsfs1",
+   "Preschool English Teacher – La Mia Casa Montessori (Gia Dinh Ward, HCMC)",
+   "in-vietnam"
+  ],
+  [
+   "cmx5kf8qi00dv01mrj6fvsfs1",
+   "Preschool English Teacher – La Mia Casa Montessori (Gia Dinh Ward, HCMC) ",
+   null
+  ],
+  [
+   "cmx5kf8qi00dv01mrj6fvsfs1",
+   "Preschool English Teacher - La Mia Casa Montessori (Gia Dinh Ward, HCMC)",
+   null
+  ],
+  [
+   "cmx5kf8qi00dv01mrj6fvsfs1",
+   "",
+   null
+  ],
+  [
+   "x",
+   "Preschool English Teacher – La Mia Casa Montessori (Gia Dinh Ward, HCMC)",
+   null
+  ],
+  [
+   "",
+   "",
+   null
+  ],
+  [
+   "CMX5KF8QI00DV01MRJ6FVSFS1",
+   "Preschool English Teacher – La Mia Casa Montessori (Gia Dinh Ward, HCMC)",
+   null
+  ]
+ ]
+}

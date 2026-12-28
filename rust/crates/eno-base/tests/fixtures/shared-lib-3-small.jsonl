@@ -1,0 +1,1158 @@
+{"f":"prefixes","a":null,"out":["https://go.isclix.com/","https://www.go.isclix.com/","https://shorten.asia/","https://www.shorten.asia/","https://click.accesstrade.vn/","https://www.click.accesstrade.vn/"]}
+{"f":"commission","a":"","out":false}
+{"f":"commission","a":null,"out":false}
+{"f":"commission","a":"go.isclix.com","out":false}
+{"f":"commission","a":"ftp://shorten.asia/","out":true}
+{"f":"commission","a":"mailto:shorten.asia","out":false}
+{"f":"commission","a":"http://shorten.asia/a","out":true}
+{"f":"commission","a":" https://shorten.asia ","out":true}
+{"f":"commission","a":"https://shorten.asia./","out":false}
+{"f":"commission","a":"https://a.go.isclix.com","out":false}
+{"f":"commission","a":"https://WWW.GO.ISCLIX.COM","out":true}
+{"f":"commission","a":"https://www.go.isclix.com/x","out":true}
+{"f":"commission","a":"https://www.www.shorten.asia","out":false}
+{"f":"commission","a":"https://click.accesstrade.vn?x","out":true}
+{"f":"commission","a":"https://user@shorten.asia:81/x","out":true}
+{"f":"commission","a":"https://go.isclix.com/deep_link/1","out":true}
+{"f":"commission","a":"https://evil.example/go.isclix.com","out":false}
+{"f":"commission","a":"https://go.isclix.com.evil.example","out":false}
+{"f":"affiliate","a":"","out":null}
+{"f":"affiliate","a":null,"out":null}
+{"f":"affiliate","a":"https://","out":null}
+{"f":"affiliate","a":"http://a.vn","out":null}
+{"f":"affiliate","a":"javascript:1","out":null}
+{"f":"affiliate","a":"https:a.vn","out":"https://a.vn/"}
+{"f":"affiliate","a":"https://a.vn","out":"https://a.vn/"}
+{"f":"affiliate","a":" https://a.vn﻿","out":"https://a.vn/"}
+{"f":"affiliate","a":"https://đ.vn/","out":"https://xn--fea.vn/"}
+{"f":"affiliate","a":" https://a.vn/x y ","out":"https://a.vn/x%20y"}
+{"f":"affiliate","a":"https://a.vn/\"<>","out":"https://a.vn/%22%3C%3E"}
+{"f":"affiliate","a":"https://xn--nxasmq6b/","out":"https://xn--nxasmq6b/"}
+{"f":"affiliate","a":"HTTPS://A.VN/B?é#ü","out":"https://a.vn/B?%C3%A9#%C3%BC"}
+{"f":"ads","a":"","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":".2026-12-01","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.２026-12-01","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"initials","a":"","out":"?"}
+{"f":"initials","a":"ດ ß ","out":"ດS"}
+{"f":"initials","a":"李 ດ 😀 ŉ ","out":"李ʼ"}
+{"f":"mask","a":"","out":null}
+{"f":"mask","a":"@x","out":null}
+{"f":"mask","a":null,"out":null}
+{"f":"mask","a":"a@x","out":"a***"}
+{"f":"mask","a":"abc","out":"ab***"}
+{"f":"mask","a":"a@b@c","out":"a***"}
+{"f":"mask","a":"đỗ@x","out":"đỗ***"}
+{"f":"mask","a":"😀@x","out":"😀***"}
+{"f":"mask","a":"a😀@x","out":"a�***"}
+{"f":"mask","a":"ab@x.vn","out":"ab***"}
+{"f":"used","a":"","out":false}
+{"f":"used","a":"like newcpocũ","out":true}
+{"f":"used","a":"Used iPhone 2nd 99 batterygiờ","out":true}
+{"f":"usedUrl","a":"","out":false}
+{"f":"usedUrl","a":"-dep-cux","out":false}
+{"f":"usedUrl","a":"-ch.html/-12345","out":false}
+{"f":"usedTitle","a":["x","cũ",null],"out":true}
+{"f":"usedTitle","a":["x",null,"y"],"out":false}
+{"f":"usedTitle","a":[null,null,"x-cu"],"out":true}
+{"f":"mint","a":"","s":"đ","c":"x","out":null}
+{"f":"mint","a":"a.b","s":"made-up secret","out":"bc578c0472399e6357ec123260126a224e4a74465931f50e4bc4fd51e6679445"}
+{"f":"mint","a":"00000000-0000-4000-8000-000000000001","s":"đ","c":"x","out":"a4acad4f107aa83f918ac14de730f9bf0818e937502b483d95592b98c11e2922"}
+{"f":"ads","a":"1795971600.2026-11-29e","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29e","t":1795971600,"now":"2026-12-20a","out":[true,false]}
+{"f":"ads","a":"1795971600.2026-11-29e","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29e","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-11-29e","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29e","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-11-29d","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29d","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-11-29d","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29d","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-11-29d","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29d","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-11-29","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-11-29","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-11-29","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-20a","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-20a","t":1795971600,"now":"2026-12-20a","out":[true,false]}
+{"f":"ads","a":"1795971600.2026-12-20a","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-20a","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-20a","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-20a","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-20b","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-20b","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-20b","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-20b","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-20b","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-20b","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-20","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-20","t":1795971600,"now":"2026-12-20a","out":[true,false]}
+{"f":"ads","a":"1795971600.2026-12-20","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-20","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-20","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-20","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":" 1795971600.2026-11-29e ","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":" 1795971600.2026-11-29e ","t":1795971600,"now":"2026-12-20a","out":[true,false]}
+{"f":"ads","a":" 1795971600.2026-11-29e ","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":" 1795971600.2026-11-29e ","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":" 1795971600.2026-11-29e ","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":" 1795971600.2026-11-29e ","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-11-29ee","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29ee","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-11-29ee","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29ee","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-11-29ee","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-11-29ee","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"01795971600.2026-12-01","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"01795971600.2026-12-01","t":1795971600,"now":"2026-12-20a","out":[true,false]}
+{"f":"ads","a":"01795971600.2026-12-01","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"01795971600.2026-12-01","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"01795971600.2026-12-01","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"01795971600.2026-12-01","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971601.2026-12-01","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971601.2026-12-01","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971601.2026-12-01","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971601.2026-12-01","t":1795971601,"now":"2026-12-20a","out":[true,false]}
+{"f":"ads","a":"1795971601.2026-12-01","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971601.2026-12-01","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":".2026-12-01","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":".2026-12-01","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":".2026-12-01","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":".2026-12-01","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":".2026-12-01","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"x.2026-12-01","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"x.2026-12-01","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"x.2026-12-01","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"x.2026-12-01","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"x.2026-12-01","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"x.2026-12-01","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":null,"t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":null,"t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":null,"t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":null,"t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":null,"t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":null,"t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-01A","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-01A","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-01A","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-01A","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-01A","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-01A","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1234567890123.2026-12-01","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1234567890123.2026-12-01","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1234567890123.2026-12-01","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1234567890123.2026-12-01","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1234567890123.2026-12-01","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1234567890123.2026-12-01","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-01\n","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-01\n","t":1795971600,"now":"2026-12-20a","out":[true,false]}
+{"f":"ads","a":"1795971600.2026-12-01\n","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-01\n","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-12-01\n","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-12-01\n","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.２026-12-01","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.２026-12-01","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.２026-12-01","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.２026-12-01","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.２026-12-01","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-99-99","t":null,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-99-99","t":1795971600,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-99-99","t":1795971599,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-99-99","t":1795971601,"now":"2026-12-20a","out":[false,false]}
+{"f":"ads","a":"1795971600.2026-99-99","t":0,"now":"2026-12-20a","out":[false,true]}
+{"f":"ads","a":"1795971600.2026-99-99","t":1795971600.5,"now":"2026-12-20a","out":[false,false]}
+{"f":"initials","a":"An","out":"A"}
+{"f":"initials","a":"an bình","out":"AB"}
+{"f":"initials","a":"Nguyễn Văn An","out":"NA"}
+{"f":"initials","a":"john smith jr","out":"JS"}
+{"f":"initials","a":"John Smith Jr.","out":"JS"}
+{"f":"initials","a":"Smith III","out":"SI"}
+{"f":"initials","a":"iv ii","out":"II"}
+{"f":"initials","a":"a b iv","out":"AB"}
+{"f":"initials","a":"  ","out":"?"}
+{"f":"initials","a":null,"out":"?"}
+{"f":"initials","a":"---","out":"?"}
+{"f":"initials","a":"- An -","out":"A"}
+{"f":"initials","a":"ñandu óscar","out":"ÑÓ"}
+{"f":"initials","a":"élan z","out":"ÉZ"}
+{"f":"initials","a":"李 小龙","out":"李小"}
+{"f":"initials","a":"ไก่ เอก","out":"ก่อ"}
+{"f":"initials","a":"เอก","out":"อ"}
+{"f":"initials","a":"ເອກ","out":"ອ"}
+{"f":"initials","a":"क्या है","out":"कहै"}
+{"f":"initials","a":"ß x","out":"SX"}
+{"f":"initials","a":"ŉ a","out":"ʼA"}
+{"f":"initials","a":"😀 An","out":"A"}
+{"f":"initials","a":"1st 2nd","out":"12"}
+{"f":"initials","a":"ǆ ǆ","out":"ǄǄ"}
+{"f":"initials","a":"İ ı","out":"İI"}
+{"f":"initials","a":"(An) [Binh]","out":"AB"}
+{"f":"initials","a":"O’Neil d’Arcy","out":"OD"}
+{"f":"initials","a":"a b　c","out":"AC"}
+{"f":"initials","a":"ﬁ x","out":"FX"}
+{"f":"initials","a":"μ ω","out":"ΜΩ"}
+{"f":"initials","a":"န်မာ x","out":"နX"}
+{"f":"initials","a":"ខ្មែរ a","out":"ខA"}
+{"f":"initials","a":"𝒜b 𝒞","out":"𝒜𝒞"}
+{"f":"initials","a":"x.y","out":"X"}
+{"f":"initials","a":"́a","out":"A"}
+{"f":"initials","a":"a sr","out":"AS"}
+{"f":"initials","a":"a b SR.","out":"AB"}
+{"f":"initials","a":"a b sr..","out":"AS"}
+{"f":"initials","a":"Đặng ơ","out":"ĐƠ"}
+{"f":"initials","a":"ა ბ","out":"ᲐᲑ"}
+{"f":"initials","a":"ᾳ x","out":"ΑX"}
+{"f":"initials","a":"์ก a","out":"กA"}
+{"f":"initials","a":"III 9ﬃßक์ ","out":"I9"}
+{"f":"initials","a":"III","out":"I"}
+{"f":"initials","a":"jr 😀 ","out":"J"}
+{"f":"initials","a":"เ ก္ ","out":"ก"}
+{"f":"initials","a":"9😀 -","out":"9"}
+{"f":"initials","a":"Bình ","out":"B"}
+{"f":"initials","a":"III ","out":"I"}
+{"f":"initials","a":"an an. . 李 ດ ","out":"Aດ"}
+{"f":"initials","a":"III ﬃjr ﬃ ","out":"IF"}
+{"f":"initials","a":"กเIII 李 9","out":"ก9"}
+{"f":"initials","a":". ́ เ \t ດ\t ","out":"ດ"}
+{"f":"initials","a":"क เ ","out":"क"}
+{"f":"initials","a":"् ","out":"?"}
+{"f":"initials","a":"क 李- ์ 9 李 ","out":"क李"}
+{"f":"initials","a":"เ ् ","out":"?"}
+{"f":"initials","a":"္  ß.Bình李 ","out":"S"}
+{"f":"initials","a":". FFI李 ດFFIเ ","out":"Fດ"}
+{"f":"initials","a":"ŉ์\t ","out":"ʼ"}
+{"f":"initials","a":".- ์ ् III ","out":"I"}
+{"f":"initials","a":"์क","out":"क"}
+{"f":"initials","a":"ก -ດ 李 ","out":"ก李"}
+{"f":"initials","a":"ດIIIक เก ŉ","out":"ດʼ"}
+{"f":"initials","a":"เ - Bình ","out":"B"}
+{"f":"initials","a":"jr","out":"J"}
+{"f":"initials","a":"an   an ß an ","out":"AA"}
+{"f":"initials","a":"ŉ 😀 - ္ ","out":"ʼ"}
+{"f":"initials","a":"李","out":"李"}
+{"f":"initials","a":"ŉ jr \t ","out":"ʼJ"}
+{"f":"initials","a":"- ŉ 李 李 BìnhBình ","out":"ʼB"}
+{"f":"initials","a":"  เﬃ","out":"F"}
+{"f":"initials","a":"्ß .","out":"S"}
+{"f":"initials","a":"an เ ́ an ","out":"AA"}
+{"f":"initials","a":"ก 李 9 ","out":"ก9"}
+{"f":"initials","a":"ก ก . ß् ","out":"กS"}
+{"f":"initials","a":"9 \t 😀","out":"9"}
+{"f":"initials","a":"์ 9jr 9 ्9 ","out":"99"}
+{"f":"initials","a":"-","out":"?"}
+{"f":"initials","a":"क   เ ","out":"क"}
+{"f":"initials","a":"an ﬃ","out":"AF"}
+{"f":"initials","a":"์jrjr - ","out":"J"}
+{"f":"initials","a":". เ ์ ß","out":"S"}
+{"f":"initials","a":"ﬃ 😀 IIIBình ् ŉ ","out":"Fʼ"}
+{"f":"initials","a":" an","out":"A"}
+{"f":"initials","a":"เ .an","out":"A"}
+{"f":"initials","a":"์ก ","out":"ก"}
+{"f":"initials","a":"\t क 😀BÌNH 😀.","out":"कB"}
+{"f":"initials","a":"ßเ","out":"S"}
+{"f":"initials","a":"\t ","out":"?"}
+{"f":"initials","a":"😀 ","out":"?"}
+{"f":"initials","a":"BÌNH ດ  9","out":"B9"}
+{"f":"initials","a":"😀ŉ क ","out":"ʼक"}
+{"f":"initials","a":"ก  क . ","out":"กक"}
+{"f":"initials","a":"्jr","out":"J"}
+{"f":"initials","a":"์ ດก ","out":"ດ"}
+{"f":"initials","a":"FFI ","out":"F"}
+{"f":"initials","a":"ﬃ 😀 ္ . ","out":"F"}
+{"f":"initials","a":"́ anก -","out":"A"}
+{"f":"initials","a":"् क ์ŉ","out":"कʼ"}
+{"f":"initials","a":". ","out":"?"}
+{"f":"initials","a":"\tß ","out":"S"}
+{"f":"initials","a":"ก   ŉ -","out":"กʼ"}
+{"f":"initials","a":"😀","out":"?"}
+{"f":"initials","a":"́ .. ́","out":"?"}
+{"f":"initials","a":"-् Bình \t ","out":"B"}
+{"f":"initials","a":"္ ","out":"?"}
+{"f":"initials","a":"ŉ 李 ́ 李 Bình Bình ","out":"ʼB"}
+{"f":"initials","a":"ก .ŉ III ŉ ","out":"กʼ"}
+{"f":"initials","a":"😀 an ก","out":"Aก"}
+{"f":"initials","a":"ﬃ ्Bình́ jr ","out":"FB"}
+{"f":"initials","a":"\t\t","out":"?"}
+{"f":"initials","a":"ດ क ก्Bình","out":"ດก"}
+{"f":"initials","a":"李 - Bình - \t ","out":"李B"}
+{"f":"initials","a":"jr ก ္😀क ","out":"Jक"}
+{"f":"initials","a":"jr IIIan jrjr ß ","out":"JS"}
+{"f":"initials","a":"เ Bìnhດ กBình.","out":"ก"}
+{"f":"initials","a":"jr ດ ß ß क ́","out":"Jक"}
+{"f":"initials","a":"เ an ","out":"A"}
+{"f":"initials","a":"क ् ́ ß - 😀","out":"कS"}
+{"f":"initials","a":"9ŉ ्jr III III","out":"9I"}
+{"f":"initials","a":"์ ","out":"?"}
+{"f":"initials","a":"李 ́ .9 ","out":"李9"}
+{"f":"initials","a":"́ßIII ก्\t","out":"Sก"}
+{"f":"initials","a":"ß ﬃ์ ္ ","out":"SF"}
+{"f":"initials","a":"ก - an् ","out":"กA"}
+{"f":"initials","a":"\t 9 -เ ດIII ","out":"9ດ"}
+{"f":"initials","a":"เດ jr .😀္ ","out":"ດJ"}
+{"f":"initials","a":"ß ์ ก","out":"Sก"}
+{"f":"initials","a":"ß","out":"S"}
+{"f":"initials","a":"္္","out":"?"}
+{"f":"initials","a":"\t ŉ ﬃ","out":"ʼF"}
+{"f":"initials","a":"ﬃ ","out":"F"}
+{"f":"initials","a":"III ก jr ","out":"Iก"}
+{"f":"initials","a":"ก เ III ก ","out":"กก"}
+{"f":"initials","a":"Bình III ŉ 😀 ","out":"Bʼ"}
+{"f":"initials","a":"เ์😀 ","out":"?"}
+{"f":"initials","a":"क \t III😀 ","out":"कI"}
+{"f":"initials","a":"ﬃ . ","out":"F"}
+{"f":"initials","a":"ﬃ an","out":"FA"}
+{"f":"initials","a":"္ เ ्9 ","out":"9"}
+{"f":"initials","a":"😀 ﬃก ŉ  ","out":"Fʼ"}
+{"f":"initials","a":"कIII SS कJR ","out":"कक"}
+{"f":"initials","a":"् ດ FFI 😀 क .","out":"ດक"}
+{"f":"initials","a":"္😀 ","out":"?"}
+{"f":"initials","a":"\t  III jr ์ - ","out":"IJ"}
+{"f":"initials","a":"์.́ ္","out":"?"}
+{"f":"initials","a":"an - 李 李เ 李 ","out":"A李"}
+{"f":"initials","a":"JR \t JR ʼNBÌNH FFI","out":"JF"}
+{"f":"initials","a":"์ SS ","out":"S"}
+{"f":"initials","a":"III \t ","out":"I"}
+{"f":"initials","a":"ດBình ์ เ ","out":"ດ"}
+{"f":"initials","a":"ก","out":"ก"}
+{"f":"initials","a":"IIIBình😀jr   ","out":"I"}
+{"f":"initials","a":"ŉ ß","out":"ʼS"}
+{"f":"initials","a":"္ ʼN BÌNH ","out":"ʼB"}
+{"f":"initials","a":"- ์ ","out":"?"}
+{"f":"initials","a":"् ﬃ ္ 李III ","out":"F李"}
+{"f":"initials","a":"-ก 😀 ດ ","out":"กດ"}
+{"f":"initials","a":"ก ","out":"ก"}
+{"f":"initials","a":"ß क ","out":"Sक"}
+{"f":"initials","a":"्.ŉ . 😀 ","out":"ʼ"}
+{"f":"initials","a":"- FFI ","out":"F"}
+{"f":"initials","a":"เ ","out":"?"}
+{"f":"initials","a":"Bìnhﬃเ ","out":"B"}
+{"f":"initials","a":"-   -","out":"?"}
+{"f":"initials","a":"्क ","out":"क"}
+{"f":"initials","a":"์́ 9JR 😀 III ","out":"9I"}
+{"f":"initials","a":"\t jr์","out":"J"}
+{"f":"initials","a":"์","out":"?"}
+{"f":"initials","a":"\t ์. AN ","out":"A"}
+{"f":"initials","a":"ﬃ ก ","out":"Fก"}
+{"f":"initials","a":"ﬃ ́ ् III Bình ","out":"FB"}
+{"f":"initials","a":"李 an ﬃ เ เ- ","out":"李"}
+{"f":"initials","a":"กBình Bình ् ","out":"กB"}
+{"f":"initials","a":"- an์ ","out":"A"}
+{"f":"initials","a":"李्😀","out":"李"}
+{"f":"initials","a":"9 - 9","out":"99"}
+{"f":"initials","a":".- ์ . ດ ","out":"ດ"}
+{"f":"initials","a":"္ . ก李 ດ ","out":"กດ"}
+{"f":"initials","a":"์ ດ","out":"ດ"}
+{"f":"initials","a":"III 李 ္์😀ﬃ","out":"IF"}
+{"f":"initials","a":"์ ์ ् ","out":"?"}
+{"f":"initials","a":"กBình","out":"ก"}
+{"f":"initials","a":"ﬃß क ् ß္ ","out":"FS"}
+{"f":"initials","a":"क \t ŉ","out":"कʼ"}
+{"f":"initials","a":"् ß क ","out":"Sक"}
+{"f":"initials","a":"เ์ ","out":"?"}
+{"f":"initials","a":"III ́ ﬃ IIIß ","out":"II"}
+{"f":"initials","a":"ﬃ 9 ŉक 😀 ","out":"Fʼ"}
+{"f":"initials","a":"李 ","out":"李"}
+{"f":"initials","a":"् ์ ","out":"?"}
+{"f":"initials","a":"\t ္ ","out":"?"}
+{"f":"initials","a":"์ ŉ an ္ ","out":"ʼA"}
+{"f":"initials","a":". ก jr ก. ́ ","out":"กก"}
+{"f":"initials","a":"\t कก ္ ﬃ-","out":"कF"}
+{"f":"initials","a":"jr ","out":"J"}
+{"f":"initials","a":"jr an\t  - ","out":"JA"}
+{"f":"initials","a":"9 jr เ😀 ္","out":"9"}
+{"f":"initials","a":"ß李","out":"S"}
+{"f":"initials","a":"ດ Bình เ 😀 . 😀","out":"ດ"}
+{"f":"initials","a":" ์ jr","out":"J"}
+{"f":"initials","a":"ʼN","out":"ʼ"}
+{"f":"initials","a":"์ ́क ์ ","out":"क"}
+{"f":"initials","a":"\t an क्ßດ ","out":"Aक"}
+{"f":"initials","a":"9 ्์ AN เ ","out":"9"}
+{"f":"initials","a":".\t ŉ .ﬃ्","out":"ʼF"}
+{"f":"initials","a":"क ္  ","out":"क"}
+{"f":"initials","a":"李ﬃ 9","out":"李9"}
+{"f":"initials","a":"เ ́","out":"?"}
+{"f":"initials","a":"jr . เ  क","out":"Jक"}
+{"f":"initials","a":" ","out":"?"}
+{"f":"initials","a":"😀😀 ္ก क ","out":"กक"}
+{"f":"initials","a":"ß ́ III 😀","out":"SI"}
+{"f":"initials","a":".jr\t an","out":"JA"}
+{"f":"initials","a":"ŉ ္ . jr ","out":"ʼJ"}
+{"f":"initials","a":"เ \t  李ﬃ- ","out":"李"}
+{"f":"initials","a":"JŔ 😀","out":"J"}
+{"f":"initials","a":"Bình์     BìnhIII ","out":"BB"}
+{"f":"initials","a":"\t กก ","out":"ก"}
+{"f":"initials","a":"BÌNH李 - เ JR BÌNH ","out":"BB"}
+{"f":"initials","a":"BÌNH","out":"B"}
+{"f":"initials","a":"์์ เ क   ŉ","out":"ʼ"}
+{"f":"initials","a":"् 😀 李 ","out":"李"}
+{"f":"initials","a":"BÌNH ","out":"B"}
+{"f":"initials","a":"  Bình เ   ์ ္","out":"B"}
+{"f":"initials","a":"เ an्jr္ﬃ ","out":"A"}
+{"f":"initials","a":".","out":"?"}
+{"f":"initials","a":"FFIก \t ́ ","out":"F"}
+{"f":"initials","a":"เ","out":"?"}
+{"f":"initials","a":"9ʼN ","out":"9"}
+{"f":"initials","a":"ŉ III","out":"ʼI"}
+{"f":"initials","a":"्.क 😀 ","out":"क"}
+{"f":"initials","a":"ﬃ क Bình\t ດ","out":"Fດ"}
+{"f":"initials","a":"́ ﬃ","out":"F"}
+{"f":"initials","a":"ﬃ李 jr ́","out":"FJ"}
+{"f":"initials","a":"္ jr ","out":"J"}
+{"f":"initials","a":"ก ์😀","out":"ก"}
+{"f":"initials","a":"an เŉ ດ","out":"Aດ"}
+{"f":"initials","a":"ດ - ß 9 ","out":"ດ9"}
+{"f":"initials","a":"ﬃ ก ﬃ 9 李 เ ","out":"F"}
+{"f":"initials","a":"ŉ ्- 😀 . ß","out":"ʼS"}
+{"f":"initials","a":"์ß 😀","out":"S"}
+{"f":"initials","a":"́ 😀 . ","out":"?"}
+{"f":"initials","a":"์ ์ ﬃ ","out":"F"}
+{"f":"initials","a":"jr\t ","out":"J"}
+{"f":"initials","a":"ß ก","out":"Sก"}
+{"f":"initials","a":"JR เ","out":"J"}
+{"f":"initials","a":"् Bình","out":"B"}
+{"f":"initials","a":"ก \tﬃ ","out":"กF"}
+{"f":"initials","a":"- ດ   ŉ III李 ","out":"ດI"}
+{"f":"initials","a":"李李 -् ","out":"李"}
+{"f":"initials","a":"李 ŉ 李 ","out":"李李"}
+{"f":"initials","a":"์BÌNH \t ","out":"B"}
+{"f":"initials","a":"BÌNH 李AN","out":"B李"}
+{"f":"initials","a":"-ก ","out":"ก"}
+{"f":"initials","a":"์ 99","out":"9"}
+{"f":"initials","a":"ŉ .9ก","out":"ʼ9"}
+{"f":"initials","a":"9Bình ္ 李 \t ","out":"9李"}
+{"f":"initials","a":"เ III\t์ ﬃ ","out":"F"}
+{"f":"initials","a":"́ क 李 😀","out":"क李"}
+{"f":"initials","a":"ŉ 李 李 ","out":"ʼ李"}
+{"f":"initials","a":"ດFFI FFI李 ʼNJR","out":"ດʼ"}
+{"f":"initials","a":"9 ् ","out":"9"}
+{"f":"initials","a":"- ŉ ์\t́ ","out":"ʼ"}
+{"f":"initials","a":"\t ŉ9 ŉ ","out":"ʼʼ"}
+{"f":"initials","a":"ŉ an ﬃ ","out":"ʼF"}
+{"f":"initials","a":"ß ß 李 Bình Bình ","out":"SB"}
+{"f":"initials","a":"क李 ","out":"क"}
+{"f":"initials","a":"III III 李Bình ्","out":"I李"}
+{"f":"initials","a":". ္ เ","out":"?"}
+{"f":"initials","a":"\t III ् III .ß ","out":"IS"}
+{"f":"initials","a":"́jr क ","out":"Jक"}
+{"f":"initials","a":"😀 ດ","out":"ດ"}
+{"f":"initials","a":"9ŉ . . jr ္ ","out":"9J"}
+{"f":"initials","a":"์ ß क   ດ. ","out":"Sດ"}
+{"f":"initials","a":"္ เ an -Bình","out":"B"}
+{"f":"initials","a":"\tŉ - क😀 क ","out":"ʼक"}
+{"f":"initials","a":"́","out":"?"}
+{"f":"initials","a":"္ก ","out":"ก"}
+{"f":"initials","a":"์ jr ์ ﬃ","out":"JF"}
+{"f":"initials","a":"\t an III\t","out":"AI"}
+{"f":"initials","a":"ດ ","out":"ດ"}
+{"f":"initials","a":"III  ","out":"I"}
+{"f":"initials","a":"\t์  ् ","out":"?"}
+{"f":"initials","a":"- .ß ","out":"S"}
+{"f":"initials","a":"9 9 ","out":"99"}
+{"f":"initials","a":"္ Bình 😀 ﬃ","out":"BF"}
+{"f":"initials","a":"李9 ","out":"李"}
+{"f":"initials","a":"् jr ् 9   ","out":"J9"}
+{"f":"initials","a":"ß์","out":"S"}
+{"f":"initials","a":"  Bình ດ - ","out":"Bດ"}
+{"f":"initials","a":"😀 ́ BÌNH 李 ์ ์ ","out":"B李"}
+{"f":"initials","a":"္   Bìnhŉ ﬃ ","out":"BF"}
+{"f":"initials","a":"္ ß ก\t ก ","out":"Sก"}
+{"f":"initials","a":"ດ BÌNH \tANIII ္ ","out":"ດA"}
+{"f":"initials","a":"III \t","out":"I"}
+{"f":"initials","a":"jrດan ","out":"J"}
+{"f":"initials","a":"́ŉ9李 ","out":"ʼ"}
+{"f":"initials","a":"ß္ 李 an.an ","out":"SA"}
+{"f":"initials","a":"SS क 李 ","out":"S李"}
+{"f":"initials","a":"😀 ŉ ्  jr","out":"ʼJ"}
+{"f":"initials","a":"ß an ์ ์ ́\t ","out":"SA"}
+{"f":"initials","a":"  ດ क ","out":"ດक"}
+{"f":"initials","a":"- ດ ก- ́क","out":"ດक"}
+{"f":"initials","a":"Bình.jr ก ́ ","out":"Bก"}
+{"f":"initials","a":"् 9 9  AN ","out":"9A"}
+{"f":"initials","a":"李 ß 李 क ŉ jr ","out":"李ʼ"}
+{"f":"initials","a":".   AN \t́","out":"A"}
+{"f":"initials","a":"्เ ","out":"?"}
+{"f":"initials","a":"😀 9 ","out":"9"}
+{"f":"initials","a":"9 ﬃ","out":"9F"}
+{"f":"initials","a":"ŉ李","out":"ʼ"}
+{"f":"initials","a":"\t္ an ္","out":"A"}
+{"f":"initials","a":"ດ","out":"ດ"}
+{"f":"initials","a":"jr ŉ","out":"Jʼ"}
+{"f":"initials","a":"\t 李 ","out":"李"}
+{"f":"initials","a":"AN 李ก SS BÌNH- ","out":"AB"}
+{"f":"initials","a":"9์ ","out":"9์"}
+{"f":"initials","a":". ́ ก","out":"ก"}
+{"f":"initials","a":"an္ ß \t ŉ","out":"Aʼ"}
+{"f":"initials","a":"李 ् ์ - 9 ﬃ ","out":"李F"}
+{"f":"initials","a":"an ् ္ .- \t ","out":"A"}
+{"f":"initials","a":"李 ́ Bình क","out":"李क"}
+{"f":"initials","a":"์ क ","out":"क"}
+{"f":"initials","a":"an","out":"A"}
+{"f":"initials","a":"์ jr ์ \t ","out":"J"}
+{"f":"initials","a":"9 ","out":"9"}
+{"f":"initials","a":"- \tเ ","out":"?"}
+{"f":"initials","a":"IIIan ์ ္ III","out":"II"}
+{"f":"initials","a":"\t  - III ","out":"I"}
+{"f":"initials","a":"्anjrIII ","out":"A"}
+{"f":"initials","a":"เ ﬃ - an III ","out":"A"}
+{"f":"initials","a":"\t ß क กBình 9 ","out":"S9"}
+{"f":"initials","a":"์III\tIII ŉ ","out":"Iʼ"}
+{"f":"initials","a":"AN SS-","out":"AS"}
+{"f":"initials","a":" \tﬃ ́ Bình ","out":"FB"}
+{"f":"initials","a":"́9์ ္ ","out":"9์"}
+{"f":"initials","a":"ŉ ","out":"ʼ"}
+{"f":"initials","a":"\t ດก์ ","out":"ດ"}
+{"f":"initials","a":"jrjrก कBình ","out":"Jक"}
+{"f":"initials","a":"jrﬃ - jr III李 ","out":"JI"}
+{"f":"initials","a":"เ์ ก","out":"ก"}
+{"f":"initials","a":"္္ ","out":"?"}
+{"f":"initials","a":"jr -","out":"J"}
+{"f":"initials","a":"् 李  jr IIIŉ ","out":"李I"}
+{"f":"initials","a":"ก เ ္ 😀 ","out":"ก"}
+{"f":"initials","a":"ດ  😀SS","out":"ດS"}
+{"f":"initials","a":"ß ","out":"S"}
+{"f":"initials","a":"\t  ","out":"?"}
+{"f":"initials","a":"Bình ์ ์् เ","out":"B"}
+{"f":"initials","a":"́ﬃ ","out":"F"}
+{"f":"initials","a":"an \t ດ 😀 ","out":"Aດ"}
+{"f":"initials","a":"an ","out":"A"}
+{"f":"initials","a":"ß ́์ 😀","out":"S"}
+{"f":"initials","a":"an an- ्Bìnhक ","out":"AB"}
+{"f":"initials","a":"เ李 \t ","out":"李"}
+{"f":"initials","a":"क ก an ŉ . ","out":"कʼ"}
+{"f":"initials","a":"😀. เ ","out":"?"}
+{"f":"initials","a":"ŉ Bình \tเ \t . ","out":"ʼ"}
+{"f":"initials","a":"\t SS ् क ","out":"Sक"}
+{"f":"initials","a":"\t ດ ŉan ","out":"ດʼ"}
+{"f":"initials","a":"́ - ດ ́ ् ","out":"ດ"}
+{"f":"initials","a":"́ ्́ ์ ","out":"?"}
+{"f":"initials","a":"III เเ ","out":"I"}
+{"f":"initials","a":"ŉเ ﬃ ́ ດ เ ","out":"ʼ"}
+{"f":"initials","a":"् क् \tjrक","out":"कJ"}
+{"f":"initials","a":"- ์李 ","out":"李"}
+{"f":"initials","a":"् ์","out":"?"}
+{"f":"initials","a":"ŉ 9́ 9् ","out":"ʼ9"}
+{"f":"initials","a":"jr 9 ́ŉ","out":"Jʼ"}
+{"f":"initials","a":"क ","out":"क"}
+{"f":"initials","a":".ß เ","out":"S"}
+{"f":"initials","a":"9 jr ດ 9 9Bình","out":"99"}
+{"f":"initials","a":"ก์","out":"ก์"}
+{"f":"initials","a":"III \t ́\t jr ","out":"IJ"}
+{"f":"initials","a":"́ŉ \t ﬃ ์ ","out":"ʼF"}
+{"f":"initials","a":"เ ŉ ","out":"ʼ"}
+{"f":"initials","a":"ດ ́ Bình . ","out":"ດB"}
+{"f":"initials","a":".jr Bình BìnhIII ດ","out":"Jດ"}
+{"f":"initials","a":"เß ์ Bình Bình9","out":"SB"}
+{"f":"initials","a":"क क ္ 😀 -์","out":"कक"}
+{"f":"initials","a":"jr क李9 ","out":"Jक"}
+{"f":"initials","a":"Bình ् ","out":"B"}
+{"f":"initials","a":"์. ","out":"?"}
+{"f":"initials","a":"္เ -an ດ ŉ ","out":"ʼ"}
+{"f":"initials","a":"9AN เSS - ","out":"9S"}
+{"f":"initials","a":"9 ์.","out":"9"}
+{"f":"initials","a":"́ ດßBình ŉ","out":"ດʼ"}
+{"f":"initials","a":"ŉ. ् ก","out":"ʼก"}
+{"f":"initials","a":"\t ŉ ","out":"ʼ"}
+{"f":"initials","a":"李 jrक ","out":"李J"}
+{"f":"initials","a":"III  ္́😀 ́ ","out":"I"}
+{"f":"initials","a":"क ์ ्","out":"क"}
+{"f":"initials","a":"ດ . jr ","out":"ດJ"}
+{"f":"initials","a":"Bình ก ດ 9","out":"B9"}
+{"f":"initials","a":"李😀9 ก jr ","out":"李ก"}
+{"f":"initials","a":"IIÍ္😀 BìnhIII ","out":"IB"}
+{"f":"initials","a":"李 an","out":"李A"}
+{"f":"initials","a":"Bìnhเ ","out":"B"}
+{"f":"initials","a":"FFI","out":"F"}
+{"f":"initials","a":"FFIAN AN JŔ ","out":"FJ"}
+{"f":"initials","a":"ŉ ﬃ 9 ດ ","out":"ʼດ"}
+{"f":"initials","a":". jr ္ क","out":"Jक"}
+{"f":"initials","a":"्कเ","out":"क"}
+{"f":"used","a":"iPhone 12 cũ","out":true}
+{"f":"used","a":"iphone 12 CŨ","out":true}
+{"f":"used","a":"iPhone củ","out":false}
+{"f":"used","a":"củ khoai","out":false}
+{"f":"used","a":"cũng","out":false}
+{"f":"used","a":"like new","out":true}
+{"f":"used","a":"likenew","out":true}
+{"f":"used","a":"like  new","out":false}
+{"f":"used","a":"2nd edition","out":false}
+{"f":"used","a":"2nd hand","out":true}
+{"f":"used","a":"2nd gen","out":false}
+{"f":"used","a":"2nd generation used","out":true}
+{"f":"used","a":"second-hand","out":true}
+{"f":"used","a":"second hand","out":true}
+{"f":"used","a":"secondhand","out":true}
+{"f":"used","a":"second   hand","out":false}
+{"f":"used","a":"used","out":true}
+{"f":"used","a":"be used","out":false}
+{"f":"used","a":"is used for","out":false}
+{"f":"used","a":"used for","out":false}
+{"f":"used","a":"Used iPhone","out":true}
+{"f":"used","a":"widely used","out":false}
+{"f":"used","a":"used, for","out":true}
+{"f":"used","a":"used to","out":false}
+{"f":"used","a":"pin 90","out":true}
+{"f":"used","a":"pin 90%","out":true}
+{"f":"used","a":"pin 90 giờ","out":false}
+{"f":"used","a":"pin 100h","out":false}
+{"f":"used","a":"pin 100 h","out":false}
+{"f":"used","a":"pin 85 phút","out":false}
+{"f":"used","a":"pin 79","out":false}
+{"f":"used","a":"pin 1000","out":false}
+{"f":"used","a":"battery 95","out":true}
+{"f":"used","a":"battery 95 hours","out":false}
+{"f":"used","a":"sạc 12 lần","out":true}
+{"f":"used","a":"charge cycles","out":true}
+{"f":"used","a":"refurbished","out":true}
+{"f":"used","a":"máy đẹp","out":true}
+{"f":"used","a":"cpo","out":true}
+{"f":"used","a":"CPO.","out":true}
+{"f":"used","a":"kệ trưng bày","out":false}
+{"f":"used","a":"hàng trưng bày","out":true}
+{"f":"used","a":"mô hình trưng bày","out":false}
+{"f":"used","a":"qua sử dụng","out":true}
+{"f":"used","a":"QUA SỬ DỤNG","out":true}
+{"f":"used","a":"unused","out":false}
+{"f":"used","a":"cũ","out":true}
+{"f":"used","a":"ſecond hand","out":true}
+{"f":"used","a":"úsed","out":false}
+{"f":"used","a":"9cũ","out":false}
+{"f":"used","a":"cũ9","out":false}
+{"f":"used","a":null,"out":false}
+{"f":"used","a":"pin 90 mah","out":false}
+{"f":"used","a":"pin 90 hrs","out":false}
+{"f":"used","a":"pin 90 hrsx","out":true}
+{"f":"used","a":"2ND Reprint","out":false}
+{"f":"used","a":"được sử dụng qua","out":false}
+{"f":"used","a":"cpocũ trưng bày ","out":true}
+{"f":"used","a":"pin 792nd kệ trưng bàyhàng trưng bàyfor ","out":true}
+{"f":"used","a":"tủ cũ ","out":true}
+{"f":"used","a":"pin 90 hrsx trưng bày trưng bày 2nd gencũ ","out":true}
+{"f":"used","a":"pin 90 mahcũng sạc 12 lần ","out":true}
+{"f":"used","a":"cũiPhone","out":false}
+{"f":"used","a":"secondhandcũ ","out":true}
+{"f":"used","a":"used tosạc 12 lần","out":true}
+{"f":"used","a":"pin 1000 cũ9","out":false}
+{"f":"used","a":"likenew QUA SỬ DỤNG ","out":true}
+{"f":"used","a":"x","out":false}
+{"f":"used","a":"pin 90% cũng được sử dụng qua second   hand sạc 12 lần ","out":true}
+{"f":"used","a":"widely used unusedwidely used ","out":false}
+{"f":"used","a":"PIN 90 MAH CPOCPO. ","out":false}
+{"f":"used","a":"ĐƯỢC SỬ DỤNG QUAPIN 100H IPHONE 12 CŨPIN 90 HRSXSECOND   HAND ","out":false}
+{"f":"used","a":"CŨ9","out":false}
+{"f":"used","a":"WITH","out":false}
+{"f":"used","a":"likenewpin 100hiPhone củ ","out":true}
+{"f":"used","a":"sạc 12 lầncũng pin 79 mô hình trưng bày unused ","out":true}
+{"f":"used","a":"được sử dụng qua isis used for pin 100 hiPhone ","out":true}
+{"f":"used","a":"IS PIN PIN 100 H QUA SỬ DỤNGPIN 1000 ","out":true}
+{"f":"used","a":"- pin 100h battery 95 pin 90 mah Used iPhone ","out":true}
+{"f":"used","a":"pinpin 1000máy ","out":false}
+{"f":"used","a":"cũng hiPhone củ Used iPhone","out":true}
+{"f":"used","a":"2nd ſecond hand ","out":true}
+{"f":"used","a":"2nd edition ","out":false}
+{"f":"used","a":"2nd gen giờ cpocũ được sử dụng qua ","out":false}
+{"f":"used","a":"h - used to 99 ","out":false}
+{"f":"used","a":"qua sử dụng tủ2nd used, for ","out":true}
+{"f":"used","a":"trưng bày ","out":true}
+{"f":"used","a":"99 pin 90%","out":true}
+{"f":"used","a":"second hand2nd handúsed likenew Used iPhone","out":true}
+{"f":"used","a":"sạc 12 lần editionunused","out":true}
+{"f":"used","a":"with Used iPhone ","out":true}
+{"f":"used","a":"2nd generation used pin 90 hrsx ","out":true}
+{"f":"used","a":"USEDEDITIONIS USED","out":false}
+{"f":"used","a":"99 ","out":false}
+{"f":"used","a":"2nd QUA SỬ DỤNG pin 90 hrsx 2nd generation usedſecond hand ","out":true}
+{"f":"used","a":"90 be used ","out":false}
+{"f":"used","a":"iPhone củ ","out":false}
+{"f":"used","a":"- trưng bàyiPhone 12 cũ pin 79","out":true}
+{"f":"used","a":"iphone 12 CŨ cũng battery 95","out":true}
+{"f":"used","a":"iphone 12 CŨfor ","out":false}
+{"f":"used","a":"9cũ2nd hand được sử dụng qua pin 90cũ9 ","out":false}
+{"f":"used","a":"pin 79kệ trưng bày widely used pin 100hwidely used ","out":false}
+{"f":"used","a":"ſecond hand ","out":true}
+{"f":"used","a":"widely used refurbished refurbished ","out":true}
+{"f":"used","a":"battery pin 90 mahunused2nd generation used","out":true}
+{"f":"used","a":"KỆ ","out":false}
+{"f":"used","a":"củ khoai ","out":false}
+{"f":"used","a":"pin 79 pin 90 giờused 2ND Reprint ","out":true}
+{"f":"used","a":"củ khoai secondhand like new iPhone 12 cũ ","out":true}
+{"f":"used","a":"cũ ","out":true}
+{"f":"used","a":"iPhone củ battery pin 100h","out":false}
+{"f":"used","a":"battery 95 hourspin90 pin 100 h ","out":true}
+{"f":"used","a":"h ","out":false}
+{"f":"used","a":"is used for cũ battery ","out":true}
+{"f":"used","a":"ÚSED","out":false}
+{"f":"used","a":"tủ 90 kệ, ","out":false}
+{"f":"used","a":"- 9cũcũng pin 90 hrsx tủ","out":true}
+{"f":"used","a":"iPhone 12 cũcũ is used for can","out":false}
+{"f":"used","a":"giờpin 85 phút 2ND Reprint iPhone củ pin","out":false}
+{"f":"used","a":"iPhone 12 cũ Used iPhone battery 95 ","out":true}
+{"f":"used","a":"used, for x% used for 90 ","out":true}
+{"f":"used","a":"cũ ","out":true}
+{"f":"used","a":"TRƯNG BÀYUSED ","out":true}
+{"f":"used","a":". pin 90% can ","out":true}
+{"f":"used","a":"hàng trưng bàyCPO. máy pin 90 giờ trưng bày ","out":true}
+{"f":"used","a":"pin 90 hrsxx kệ 90 2nd generation used","out":true}
+{"f":"used","a":"pin","out":false}
+{"f":"used","a":"củ khoai QUA SỬ DỤNGcũng ","out":true}
+{"f":"used","a":"can is used for ","out":false}
+{"f":"used","a":"pin 90 iphone 12 CŨ pin 90 hrs sạc 12 lầnused to ","out":true}
+{"f":"used","a":",CŨ9 ","out":false}
+{"f":"used","a":"- CPO.is used for ","out":true}
+{"f":"used","a":"editioniPhoneQUA SỬ DỤNG","out":true}
+{"f":"used","a":"pin 90 second-hand 2ndgiờ ","out":true}
+{"f":"used","a":"iphone 12 CŨ pin 100 h - ","out":true}
+{"f":"used","a":"IPHONE 12 CŨ USED, FOR USED","out":true}
+{"f":"used","a":"2ND ","out":true}
+{"f":"used","a":"widely used pin 79 ","out":false}
+{"f":"used","a":"LIKE  NEWÚSED SECONDHANDPIN 100HPIN 90 GIỜ","out":true}
+{"f":"used","a":"pin giờ likenew 2nd edition","out":true}
+{"f":"used","a":"úsedwithsạc 12 lần ","out":true}
+{"f":"used","a":"like new x is","out":true}
+{"f":"used","a":"secondhandbattery 95 forbe used","out":true}
+{"f":"used","a":"CPO. pin 90 hrs kệ 2nd generation used củ khoai","out":true}
+{"f":"used","a":"be usedused, for second hand second hand ","out":true}
+{"f":"used","a":"pin 100 hsecond-handhàng trưng bày is used for ","out":true}
+{"f":"used","a":"ſecond hand like newedition used, for ","out":true}
+{"f":"used","a":"iPhone củ úsed ","out":false}
+{"f":"used","a":"cũ9 xtủ second   handpin 100 h ","out":false}
+{"f":"used","a":"trưng bày2nd generation usedsecond handúsed được sử dụng qua ","out":true}
+{"f":"used","a":"tủ","out":false}
+{"f":"used","a":"2nd ","out":true}
+{"f":"used","a":"99cũ9ſecond hand","out":true}
+{"f":"used","a":"2ND Reprint battery 95 hours is ","out":false}
+{"f":"used","a":"like  new used for used for second hand ","out":true}
+{"f":"used","a":"x . ſecond hand ","out":true}
+{"f":"used","a":"CPO. mô hình trưng bày ","out":true}
+{"f":"used","a":"pin 100hiPhone củ pin 1000second hand","out":true}
+{"f":"used","a":", . is pin 85 phút tủ ","out":false}
+{"f":"used","a":"pin 90% cũng máy đẹp ","out":true}
+{"f":"used","a":"WITHLIKE  NEWTỦ ","out":false}
+{"f":"used","a":"used, forſecond hand ","out":true}
+{"f":"used","a":"được sử dụng qua90iPhone 12 cũ ","out":true}
+{"f":"used","a":"like new ","out":true}
+{"f":"used","a":"LIKENEW UNUSED IPHONE 12 CŨCỦ KHOAI IPHONE CỦ ","out":true}
+{"f":"used","a":"pin 90 hrs second handúsediphone 12 CŨ ","out":true}
+{"f":"used","a":"qua sử dụng ſecond hand be used hàng trưng bày ","out":true}
+{"f":"used","a":"kệiPhone củsecondhand ","out":true}
+{"f":"used","a":"battery 95 hours kệ -","out":false}
+{"f":"used","a":"kệ pin 1000 pin 85 phút battery 95 hours second hand ","out":true}
+{"f":"used","a":"h hàng trưng bày be used99 ","out":true}
+{"f":"used","a":"pin 90 giờ ","out":false}
+{"f":"used","a":"QUA SỬ DỤNGQUA SỬ DỤNGused iPhoneused","out":true}
+{"f":"used","a":"EDITIONCANPIN 79 GIỜ","out":false}
+{"f":"used","a":"second-handpin 90 tủ charge cycles iPhone","out":true}
+{"f":"used","a":"second-handiPhone 12 cũcũ cũ ","out":true}
+{"f":"used","a":"charge cycles ","out":true}
+{"f":"used","a":"used used for pin 90%máy ","out":true}
+{"f":"used","a":"for ","out":false}
+{"f":"used","a":"% second   handrefurbished pin 100 h qua sử dụng ","out":true}
+{"f":"used","a":"used2nd hand with","out":false}
+{"f":"used","a":"Used iPhone cũ ","out":true}
+{"f":"used","a":"QUA SỬ DỤNGpin 100h","out":true}
+{"f":"used","a":"PIN 85 PHÚT SẠC 12 LẦN UNUSED","out":true}
+{"f":"used","a":"tủtrưng bày edition 2nd edition2nd","out":true}
+{"f":"used","a":"Used iPhone refurbishedpin 90 mah cpo ","out":true}
+{"f":"used","a":"iPhoneUsed iPhone second   hand","out":false}
+{"f":"used","a":"unused2nd gen2nd editionkệ trưng bàytủ ","out":false}
+{"f":"used","a":"máy","out":false}
+{"f":"used","a":", pin 79 pin 90 mah ","out":false}
+{"f":"used","a":"likenew pin 85 phút unused máy đẹp QUA SỬ DỤNG ","out":true}
+{"f":"used","a":"batterycan 2nd edition like new","out":true}
+{"f":"used","a":"pin 90 hrsx ","out":true}
+{"f":"used","a":"with ","out":false}
+{"f":"used","a":", ","out":false}
+{"f":"used","a":"second   hand battery 95 được sử dụng qua likenewrefurbished ","out":true}
+{"f":"used","a":"-","out":false}
+{"f":"used","a":"can, % pin90","out":false}
+{"f":"used","a":"iPhone củ ","out":false}
+{"f":"used","a":"cũ9 used forbattery be used cũ ","out":true}
+{"f":"used","a":"widely used iPhone củ2nd hand 2nd edition, ","out":false}
+{"f":"used","a":"battery ","out":false}
+{"f":"used","a":"ſecond hand kệ","out":true}
+{"f":"used","a":"CPO","out":true}
+{"f":"used","a":"IS SECOND-HAND","out":true}
+{"f":"used","a":"giờ ","out":false}
+{"f":"used","a":"unused 99 used 2ND Reprint ","out":true}
+{"f":"used","a":"2nd gen trưng bày","out":true}
+{"f":"used","a":"cũ widely used 90 ","out":true}
+{"f":"used","a":"PIN 90 HRSXPIN 79REFURBISHED","out":true}
+{"f":"used","a":"-likenew","out":true}
+{"f":"used","a":"second   hand ","out":false}
+{"f":"used","a":"withwidely used ","out":false}
+{"f":"used","a":"pin 90 hrs pin 90 mah used, for pin 90 giờ ","out":true}
+{"f":"used","a":"pin 90 qua sử dụng ","out":true}
+{"f":"used","a":"iPhone củ được sử dụng qua ","out":false}
+{"f":"used","a":"pin 100 h ","out":false}
+{"f":"used","a":"củ khoai h editionbattery 95 iPhone củ ","out":false}
+{"f":"used","a":"like  new Used iPhone pin 90 hrsx ","out":true}
+{"f":"used","a":"cũfor ","out":false}
+{"f":"used","a":"sạc 12 lần ","out":true}
+{"f":"used","a":"2nd second handused for pin 1000h ","out":true}
+{"f":"used","a":"likenew90cũ ","out":true}
+{"f":"used","a":"pin pin 90iPhone refurbishedcũ9","out":true}
+{"f":"used","a":"pin 90 2nd hand second   handpin 100 h ","out":true}
+{"f":"used","a":"qua sử dụng cũ pin 90","out":true}
+{"f":"used","a":"iPhone 12 cũ .QUA SỬ DỤNG second   hand ","out":true}
+{"f":"used","a":"pin h second-hand kệ ","out":true}
+{"f":"used","a":"qua sử dụng like newpin 90 ","out":true}
+{"f":"used","a":"pin 100h pin 90%with second   hand tủ ","out":true}
+{"f":"used","a":"2nd edition secondhand ","out":true}
+{"f":"used","a":"used củ khoai widely used pin 90 giờ ","out":true}
+{"f":"used","a":". ","out":false}
+{"f":"used","a":"pin 90 mah.edition ","out":false}
+{"f":"used","a":"-9cũ second hand qua sử dụng máy ","out":true}
+{"f":"used","a":"pin ","out":false}
+{"f":"used","a":"%.h 90","out":false}
+{"f":"used","a":"-kệ trưng bày refurbished 2ND Reprint ","out":true}
+{"f":"used","a":"máy cũ used toiphone 12 CŨ ","out":true}
+{"f":"used","a":"cũ giờ pin 90 ","out":true}
+{"f":"used","a":"hàng trưng bày kệ battery used for sạc 12 lần","out":true}
+{"f":"used","a":"pin 90 h ","out":false}
+{"f":"used","a":"used mô hình trưng bàypin 100hđược sử dụng qua cũng ","out":true}
+{"f":"used","a":"pin 90%edition pin 1000 x","out":true}
+{"f":"used","a":"QUA SỬ DỤNG . ſecond hand","out":true}
+{"f":"used","a":"formáypin 90 mah secondhand ","out":true}
+{"f":"used","a":"with used ispin 90 mah used ","out":true}
+{"f":"used","a":"TRƯNG BÀY ","out":true}
+{"f":"used","a":"pin 100 h pin 90 giờ second-handedition ","out":true}
+{"f":"used","a":"battery 2nd used 2nd genpin 90","out":true}
+{"f":"used","a":"cũ iphone 12 CŨ máy đẹppin ","out":true}
+{"f":"used","a":"second hand iPhone củ like newcan h ","out":true}
+{"f":"used","a":"be used ","out":false}
+{"f":"used","a":"pin 90%battery 95 ","out":true}
+{"f":"used","a":"pin 100hCPO. được sử dụng qua","out":false}
+{"f":"used","a":"like  newpin 90 hrs 99 like new ","out":true}
+{"f":"used","a":"CŨNG ","out":false}
+{"f":"used","a":"Used iPhone sạc 12 lần used ","out":true}
+{"f":"used","a":"úsed be used like  newused","out":false}
+{"f":"used","a":"batteryx2nd edition sạc 12 lần ","out":true}
+{"f":"used","a":"H ","out":false}
+{"f":"used","a":"pin CPO.","out":true}
+{"f":"used","a":"pin 90 hrssecond   hand","out":true}
+{"f":"used","a":"KỆ","out":false}
+{"f":"used","a":"XUSED ","out":false}
+{"f":"used","a":"2ND REPRINT FOR ","out":false}
+{"f":"used","a":"like  newđược sử dụng quarefurbishedis used for","out":true}
+{"f":"used","a":"giờ battery 95 hourssecond hand ","out":true}
+{"f":"used","a":"battery 95 hours 2nd is used for2nd hand qua sử dụng ","out":true}
+{"f":"used","a":"ſecond handkệ trưng bày2nd generation used sạc 12 lầnis ","out":true}
+{"f":"used","a":". iPhonerefurbishedused ","out":true}
+{"f":"used","a":"like  newunused qua sử dụngis used for ","out":true}
+{"f":"used","a":"củ khoai kệ trưng bày ","out":false}
+{"f":"used","a":"máy đẹp trưng bàyCPO. x 90 ","out":true}
+{"f":"used","a":"used to ","out":false}
+{"f":"used","a":"pin 90 mah ","out":false}
+{"f":"used","a":"hused charge cycles cũng pin 100h ","out":true}
+{"f":"used","a":"iPhonehàng trưng bày ","out":true}
+{"f":"used","a":"2nd edition is ","out":false}
+{"f":"used","a":"CŨNGSECOND HAND SECONDHAND PIN 90 ","out":true}
+{"f":"used","a":"used, for hàng trưng bày","out":true}
+{"f":"used","a":"iPhone ","out":false}
+{"f":"used","a":"qua sử dụng iscủ khoailikenew kệ ","out":true}
+{"f":"used","a":"CỦ KHOAI LIKE  NEW IS SECOND HAND IS","out":true}
+{"f":"used","a":"QUA SỬ DỤNG pin 90 giờ iphone 12 CŨ. pin 90% ","out":true}
+{"f":"used","a":"Used iPhone ","out":true}
+{"f":"used","a":"pin 85 phútmô hình trưng bày ","out":true}
+{"f":"used","a":"2nd úsedtrưng bày","out":true}
+{"f":"used","a":"second   hand cũng Used iPhone2nd unused ","out":true}
+{"f":"used","a":"2nd edition is used fortủ pin 90 hrs","out":false}
+{"f":"used","a":"unusedused for like  new99 kệ trưng bày","out":false}
+{"f":"used","a":"cpo ","out":true}
+{"f":"used","a":"used forpin 90 giờ củ khoai","out":true}
+{"f":"used","a":"SECOND HAND FOR","out":true}
+{"f":"used","a":"pin 85 phút be used usedlike new ","out":true}
+{"f":"used","a":"%pin 90 mah ","out":false}
+{"f":"used","a":"PIN 90 MAH. -","out":false}
+{"f":"used","a":"EDITION QUA SỬ DỤNGBATTERY 95","out":true}
+{"f":"used","a":"usedused to trưng bày","out":true}
+{"f":"used","a":"battery máy đẹp ","out":true}
+{"f":"used","a":"cũ9 2nd hand battery 95 is used for2nd hand ","out":true}
+{"f":"used","a":"pin 90 hrs ","out":false}
+{"f":"used","a":"máy đẹp Used iPhone pin 90%. tủ","out":true}
+{"f":"used","a":"pin 90 hrspin 100h ","out":true}
+{"f":"used","a":"used kệ trưng bày giờúsed ","out":true}
+{"f":"used","a":"2nd handúsedpin 10009cũ ","out":true}
+{"f":"used","a":"cũrefurbished","out":true}
+{"f":"used","a":"iPhone 12 cũ 99 kệmáy ","out":true}
+{"f":"used","a":"90hàng trưng bàyxcharge cycles ","out":true}
+{"f":"used","a":"second handmô hình trưng bày ","out":true}
+{"f":"used","a":"pin 90 hrsxCPO.9cũ unused ","out":true}
+{"f":"used","a":"pin % ","out":false}
+{"f":"used","a":"can used to battery 95 hours is used for","out":false}
+{"f":"used","a":"SECOND   HAND2ND GENERATION USED ","out":true}
+{"f":"used","a":"củ khoai ","out":false}
+{"f":"used","a":"MÁY ĐẸP2ND EDITION ","out":true}
+{"f":"used","a":"pin 85 phút","out":false}
+{"f":"used","a":"cũ batterycũ9","out":true}
+{"f":"used","a":"iphone 12 CŨ used 2nd hand pin 1000be used ","out":true}
+{"f":"used","a":"pin 90 mah pin 90 hrsx","out":true}
+{"f":"used","a":"2nd edition 2nd hand ","out":true}
+{"f":"used","a":"USED USED IPHONE","out":true}
+{"f":"used","a":"hcũ can","out":false}
+{"f":"used","a":".second-hand ","out":true}
+{"f":"used","a":"pin 1000 ","out":false}
+{"f":"used","a":"%","out":false}
+{"f":"used","a":"2nd used for úsed 2nd","out":true}
+{"f":"used","a":"battery 95 ","out":true}
+{"f":"used","a":"pin 85 phút iPhone","out":false}
+{"f":"used","a":"like newQUA SỬ DỤNG be used . likenew","out":true}
+{"f":"used","a":"used to -","out":false}
+{"f":"used","a":"iPhoneiphone 12 CŨpin 85 phútpin 100h ","out":false}
+{"f":"used","a":"2ND Reprint ","out":false}
+{"f":"used","a":"kệ trưng bàycpo widely used ","out":false}
+{"f":"used","a":". .charge cycles ","out":true}
+{"f":"used","a":"% cũ9 pin 100 h","out":false}
+{"f":"used","a":"iPhone 12 cũ used, for can pin 90 hrsx CPO. ","out":true}
+{"f":"used","a":"PIN 90 GIỜ 2ND GENUNUSED LIKENEW ĐƯỢC SỬ DỤNG QUA","out":true}
+{"f":"used","a":"90 QUA SỬ DỤNG pin 79hàng trưng bày ","out":true}
+{"f":"used","a":"cpo pin 90%","out":true}
+{"f":"used","a":"2nd edition pin 100 h widely used ","out":false}
+{"f":"used","a":"9cũusedusedis used for9cũ ","out":false}
+{"f":"used","a":"LIKE NEW CHARGE CYCLESIS USED FOR BATTERY ","out":true}
+{"f":"used","a":"tủpin ","out":false}
+{"f":"used","a":"pin 90 hrs pin 79 ","out":false}
+{"f":"used","a":"MÁY ĐẸPIPHONE BATTERY ","out":true}
+{"f":"used","a":"IPHONE 12 CŨ ","out":true}
+{"f":"used","a":"IS USED FORIPHONELIKENEW PIN","out":true}
+{"f":"used","a":"battery 95unused ","out":false}
+{"f":"used","a":"h cũngpin 90cũng ","out":false}
+{"f":"used","a":"is used for cũ pin 90 pin 90 hrs ","out":true}
+{"f":"used","a":"máy đẹp qua sử dụng 2nd","out":true}
+{"f":"used","a":"tủ kệ like  newcủ khoai iphone 12 CŨ","out":true}
+{"f":"used","a":"máy đẹp ","out":true}
+{"f":"used","a":"máy đẹp pin 90 hrs ","out":true}
+{"f":"used","a":"refurbished iPhone củbe used pin ","out":true}
+{"f":"used","a":"kệ trưng bày","out":false}
+{"f":"used","a":"be usedsạc 12 lần","out":true}
+{"f":"used","a":"tủ second   hand99 second   hand pin","out":false}
+{"f":"used","a":"pin 90 mah xiphone 12 CŨ","out":true}
+{"f":"used","a":"cpo máy đẹp ","out":true}
+{"f":"used","a":"like  new ","out":false}
+{"f":"used","a":"qua sử dụngh kệ ","out":true}
+{"f":"used","a":"cũngúsed ","out":false}
+{"f":"used","a":"is used for ","out":false}
+{"f":"used","a":"iPhone củ pin 90 mahmô hình trưng bày pin 90 hrsx 2nd generation used","out":true}
+{"f":"used","a":"pin 1000widely used pin 100 h pin 85 phút iPhone","out":false}
+{"f":"used","a":"charge cycles kệ pin 90 giờ úsed ","out":true}
+{"f":"used","a":"second   handlike  new , ","out":false}
+{"f":"used","a":"battery 2nd hand like  new ","out":true}
+{"f":"used","a":"mô hình trưng bày battery 95 hours giờ second-hand","out":true}
+{"f":"used","a":"SECOND HAND90 ","out":true}
+{"f":"used","a":"2nd ,máy used cũ","out":true}
+{"f":"used","a":"CPO. charge cycleswidely usedusedqua sử dụng ","out":true}
+{"f":"used","a":"cũ9CPO. 2ND Reprint2nd hand ","out":true}
+{"f":"used","a":"is Used iPhone 2nd edition ","out":false}
+{"f":"used","a":"PIN 90%PIN ","out":true}
+{"f":"used","a":"QUA SỬ DỤNG 2nd edition pin 90 giờpin 1000 pin 90% ","out":true}
+{"f":"used","a":"PIN 90% BATTERY - MÁY ĐẸP ","out":true}
+{"f":"used","a":", used, for 2ND Reprint","out":true}
+{"f":"used","a":"cũng 90 unused used ","out":true}
+{"f":"used","a":"củ khoaiused, for iPhone củ","out":false}
+{"f":"used","a":"kệused for used, for ","out":true}
+{"f":"used","a":"usedQUA SỬ DỤNG 99likenew ","out":true}
+{"f":"used","a":"qua sử dụngusedused for 99used","out":true}
+{"f":"used","a":"refurbished ","out":true}
+{"f":"used","a":"second handpin 90 giờ used ","out":true}
+{"f":"used","a":"h Used iPhone ","out":true}
+{"f":"used","a":"pin 85 phútúsed ","out":true}
+{"f":"used","a":"widely used- pin 90 hrsx","out":true}
+{"f":"used","a":"used to pin 90 hrsxcanbe used used","out":true}
+{"f":"used","a":"2ndpin 90 mah ","out":false}
+{"f":"used","a":"máy can used topin","out":false}
+{"f":"used","a":"pin 90%kệ battery 95 hours 2nd hand ","out":true}
+{"f":"used","a":"pin 90 hrsx pin 90 giờ h second   hand battery","out":true}
+{"f":"used","a":"used for be used 9cũ batterywidely used ","out":false}
+{"f":"used","a":"pin 90%-99 ","out":true}
+{"f":"used","a":"second-hand for like  new pin 90%","out":true}
+{"f":"used","a":"sạc 12 lần ","out":true}
+{"f":"used","a":"pin 100 h 2nd hand","out":true}
+{"f":"used","a":"like new used ","out":true}
+{"f":"used","a":"IS 90 PIN 79 ","out":false}
+{"f":"used","a":"secondhand ","out":true}
+{"f":"used","a":"widely used ","out":false}
+{"f":"used","a":"2ND GENERATION USED . . ","out":true}
+{"f":"used","a":"pin 1000 editionpin 90máy đẹp ","out":true}
+{"f":"used","a":"QUA SỬ DỤNG QUA SỬ DỤNGBATTERY 95 HOURS USEDTRƯNG BÀY","out":true}
+{"f":"used","a":"hàng trưng bàypin 90 mah used ","out":true}
+{"f":"used","a":"IPHONE 12 CŨIPHONE IPHONE 12 CŨ BATTERY 95 HOURS BATTERY 95 ","out":true}
+{"f":"used","a":"pin 90 giờ sạc 12 lầnsecond-hand ","out":true}
+{"f":"used","a":"refurbishedsecond-hand","out":true}
+{"f":"used","a":"99 PIN 90 MAH WITH CPO,","out":true}
+{"f":"used","a":"- used 2nd edition charge cycles ","out":true}
+{"f":"used","a":"forſecond hand, 2ND Reprint iphone 12 CŨ ","out":true}
+{"f":"used","a":"edition % with2nd handcharge cycles ","out":true}
+{"f":"used","a":"used likenew máy pin 85 phútwidely used ","out":true}
+{"f":"used","a":"used to sạc 12 lầnused, forispin 1000 ","out":true}
+{"f":"used","a":"- CPO. ","out":true}
+{"f":"used","a":"for can used, for ","out":false}
+{"f":"used","a":"pin 90 mah 2nd generation used used, for","out":true}
+{"f":"used","a":"99 % 2nd hand pin 100 hpin 90 giờ ","out":true}
+{"f":"used","a":"pin 90 giờ iPhone 12 cũ","out":true}
+{"f":"used","a":"úsedmáy đẹp úsed ","out":true}
+{"f":"used","a":"pin 79pin 100h ","out":false}
+{"f":"used","a":"pin 90 mah second hand secondhand can for","out":true}
+{"f":"used","a":"PIN 90% PIN 90 GIỜ","out":true}
+{"f":"used","a":"cpo be used ","out":true}
+{"f":"used","a":"trưng bàylikenew battery 95 hours ","out":true}
+{"f":"used","a":"IPHONE CỦ 2ND SECOND-HANDPIN 90 HRSXWITH","out":true}
+{"f":"used","a":"kệ","out":false}
+{"f":"used","a":"máy đẹp 2nd pin 90 giờ cũ9 second hand","out":true}
+{"f":"used","a":"is used for unused second handpin 90 giờ ","out":true}
+{"f":"used","a":"cũsecondhand pin 85 phút","out":true}
+{"f":"used","a":"second-hand ſecond hand ","out":true}
+{"f":"used","a":"được sử dụng quacũng củ khoai 2nd edition","out":false}
+{"f":"used","a":"can máy pin 90 hrsx2nd handbattery 95 hours ","out":true}
+{"f":"used","a":"refurbished CPO.charge cycles9cũ99 ","out":true}
+{"f":"used","a":"PIN 100 H ","out":false}
+{"f":"used","a":"cũng secondhandbattery 95kệ trưng bày","out":true}
+{"f":"used","a":"sạc 12 lầnpin 100 h cũng máy đẹp iPhone 12 cũ ","out":true}
+{"f":"used","a":"pin 1000pin 90 mah hàng trưng bàyđược sử dụng quapin 100 h","out":true}
+{"f":"used","a":"CPO. second hand sạc 12 lần cpo battery 95 hours ","out":true}
+{"f":"used","a":"SECOND HAND PIN 79 BE USED CŨ ","out":true}
+{"f":"used","a":"battery pin 90 hrsxcharge cycles99 pin 90 hrsx","out":true}
+{"f":"used","a":"x ","out":false}
+{"f":"used","a":"được sử dụng qua tủ iPhone củ kệ trưng bày","out":false}
+{"f":"used","a":"usedtủ widely usedlikenew","out":true}
+{"f":"used","a":"hused for cũQUA SỬ DỤNG ","out":true}
+{"f":"used","a":"sạc 12 lầnpin 79Used iPhone 2nd","out":true}
+{"f":"used","a":"KỆ BATTERY 95 USED TO90 KỆ ","out":true}
+{"f":"used","a":"pin 1000 like new pin 90 hrs giờ ","out":true}
+{"f":"used","a":"likenew pin 85 phútsecond   hand máy Used iPhone ","out":true}
+{"f":"used","a":"pin 79 used ","out":true}
+{"f":"used","a":"likenew 99 ","out":true}
+{"f":"used","a":"secondhand widely used kệ pin 90%- ","out":true}
+{"f":"used","a":"2ND Reprint pin 85 phútUsed iPhonebattery ","out":true}
+{"f":"used","a":"được sử dụng quaunused pin 90mô hình trưng bày","out":false}
+{"f":"used","a":"refurbished kệ trưng bày battery ","out":true}
+{"f":"used","a":"tủcharge cycles charge cycles second   hand 2nd","out":true}
+{"f":"used","a":"charge cyclessecond-hand ","out":true}
+{"f":"used","a":"ſecond hand like new cũ9cũ9","out":true}
+{"f":"used","a":"be used like  newpin 99 used for","out":false}
+{"f":"used","a":"second hand pin 100 h","out":true}
+{"f":"used","a":"QUA SỬ DỤNG ","out":true}
+{"f":"used","a":"used cpo battery ","out":true}
+{"f":"used","a":"like new used to ","out":true}
+{"f":"used","a":"cũ ſecond hand 9cũ","out":true}
+{"f":"used","a":".used pin 100hkệ trưng bày ","out":true}
+{"f":"used","a":"ĐƯỢC SỬ DỤNG QUA KỆ TRƯNG BÀY ","out":false}
+{"f":"used","a":"úsed2nd hand iphone 12 CŨ pin 79 ","out":true}
+{"f":"used","a":"battery 95likenew ","out":true}
+{"f":"used","a":"IS USED FOR USED FORIS PIN 100H %","out":true}
+{"f":"used","a":"pin 90 hrsxpin 90 mahcũ ","out":true}
+{"f":"used","a":"with used ","out":true}
+{"f":"used","a":"edition 2nd","out":true}
+{"f":"used","a":"usedbattery 95 hours ","out":false}
+{"f":"used","a":"x pin 1000pin 100 h iPhone củ 99 ","out":false}
+{"f":"used","a":"ſecond handtrưng bày được sử dụng qua ","out":true}
+{"f":"used","a":"used for x pin ","out":false}
+{"f":"used","a":"pin 100 h widely used hàng trưng bày ","out":true}
+{"f":"used","a":"second-hand Used iPhone Used iPhone qua sử dụngused ","out":true}
+{"f":"used","a":"tủ likenewpin 90 mahUsed iPhone like  new","out":true}
+{"f":"used","a":"widely used pin 90% pin ","out":true}
+{"f":"used","a":"2nd is2nd gen 2nd hand","out":true}
+{"f":"used","a":"pin 1000 like  new%","out":false}
+{"f":"used","a":"be used like new pin 90%pin 90","out":true}
+{"f":"used","a":"battery 95 giờbattery 95 hours % be used ","out":true}
+{"f":"used","a":"charge cycles second hand","out":true}
+{"f":"used","a":"second hand trưng bày second hand 90% ","out":true}
+{"f":"used","a":"HÀNG TRƯNG BÀY USED TO REFURBISHED ","out":true}
+{"f":"used","a":"được sử dụng quamô hình trưng bày ","out":false}
+{"f":"used","a":"- iPhone ","out":false}
+{"f":"used","a":"second hand - ","out":true}
+{"f":"used","a":"be usedtủ ","out":false}
+{"f":"used","a":"cpoCPO.máy ","out":false}
+{"f":"used","a":"ſecond hand cũbe used cũused ","out":true}
+{"f":"used","a":"like newpin 1000pin 90 2nd hand ","out":true}
+{"f":"used","a":"iPhone 12 cũ 9cũ được sử dụng qua","out":true}
+{"f":"used","a":"used tohàng trưng bày ","out":true}
+{"f":"used","a":"used to refurbishedis used for ","out":true}
+{"f":"used","a":"pin 90 cũng","out":true}
+{"f":"used","a":"h 9cũ iphone 12 CŨ cũngused to","out":true}
+{"f":"used","a":"kệ trưng bày likenew pin 100 h used, forsecond hand","out":true}
+{"f":"used","a":"- Used iPhone được sử dụng qua iphone 12 CŨ90 ","out":true}
+{"f":"used","a":"máy đẹp second hand ","out":true}
+{"f":"used","a":". sạc 12 lần. is like  new","out":true}
+{"f":"used","a":"90 for is used for ","out":false}
+{"f":"used","a":"MÁY WITH ","out":false}
+{"f":"used","a":"pin 100 h second   hand","out":false}
+{"f":"used","a":"used tủsecondhand for ","out":true}
+{"f":"used","a":"is used for pin 1000ſecond hand with ","out":true}
+{"f":"used","a":"pin 90 hrsx kệCPO. 2nd ","out":true}
+{"f":"used","a":"BATTERY 2ND GENERATION USED ","out":true}
+{"f":"used","a":"edition","out":false}
+{"f":"used","a":"sạc 12 lần cũng ","out":true}
+{"f":"used","a":"cũng pin 90 mah ","out":false}
+{"f":"used","a":"% - with","out":false}
+{"f":"used","a":"2nd generation used máy đẹp","out":true}
+{"f":"used","a":"2nd gen x second   handpin 100h ","out":false}
+{"f":"used","a":"UNUSEDXIS . , ","out":false}
+{"f":"used","a":"qua sử dụng mô hình trưng bày","out":true}
+{"f":"used","a":"secondhandcũ9 máy sạc 12 lần ","out":true}
+{"f":"used","a":"máy đẹpsecond hand ","out":true}
+{"f":"used","a":"pin 90% úsed2nd generation used 2nd generation used máy đẹp","out":true}
+{"f":"used","a":"pin 100 hpin 90used, for second-hand pin 100 h ","out":true}
+{"f":"used","a":"pin 100h99","out":false}
+{"f":"used","a":"2nd gen 2nd gen for 9cũúsed ","out":false}
+{"f":"used","a":"used like  new ","out":true}
+{"f":"used","a":"- pin 90 hrsx ","out":true}
+{"f":"used","a":"tủ ","out":false}
+{"f":"used","a":"second   handused, forsecond   hand ","out":false}
+{"f":"used","a":"máy đẹp qua sử dụng used","out":true}
+{"f":"used","a":"% sạc 12 lần pin 90 mahúsed 2nd ","out":true}
+{"f":"used","a":"2ND REPRINTĐƯỢC SỬ DỤNG QUA HÀNG TRƯNG BÀY SECOND   HAND MÁY ","out":true}
+{"f":"used","a":"sạc 12 lầnpin 90% 9cũ kệ trưng bày ","out":true}
+{"f":"used","a":"% ","out":false}
+{"f":"used","a":"2ND Reprint 2nd used withwidely used","out":true}
+{"f":"used","a":"pin 90 mah refurbished","out":true}
+{"f":"used","a":"tủwith ","out":false}
+{"f":"used","a":"be used 9cũ giờ","out":false}
+{"f":"used","a":"2nd editionused for edition . ","out":true}
+{"f":"used","a":"úsed ","out":false}
+{"f":"used","a":"pin 85 phút 2nd 99","out":true}
+{"f":"used","a":"giờ2nd generation used mô hình trưng bày ","out":true}
+{"f":"used","a":"úsed pin 1000battery 95 cũ9","out":false}
+{"f":"used","a":"iPhonepin 90 can90 be used ","out":false}
+{"f":"used","a":"iPhone 12 cũ pin 90 hrsx ","out":true}
+{"f":"used","a":"like  newbe used QUA SỬ DỤNGtủ ","out":true}
+{"f":"used","a":"90 x secondhand máy đẹp ","out":true}
+{"f":"used","a":"hàng trưng bàypin 90 mahusedsecond hand ","out":true}
+{"f":"used","a":"PIN 90 HRSCŨNG TỦMÁY ĐẸP","out":true}
+{"f":"used","a":". like newpin ","out":true}
+{"f":"used","a":"cũng used for ","out":false}
+{"f":"used","a":"used second-hand ","out":true}
+{"f":"used","a":"used to tủ ","out":false}
+{"f":"used","a":"2nd gen ","out":false}
+{"f":"used","a":"QUA SỬ DỤNG qua sử dụng ","out":true}
+{"f":"used","a":"9cũ pin 2nd edition batteryqua sử dụng","out":true}
+{"f":"used","a":"CPO.pin 100 htủgiờ ","out":true}
+{"f":"used","a":"trưng bày cũ battery is ","out":true}
+{"f":"used","a":"used, for pin 85 phút with ","out":true}
+{"f":"used","a":"máy đẹpwith ","out":true}
+{"f":"used","a":"batterytrưng bày ","out":true}
+{"f":"used","a":"used to pin 90%","out":true}
+{"f":"used","a":"used, for like  new like new kệ trưng bày ","out":true}
+{"f":"used","a":"refurbishedwidely usedſecond hand ","out":true}
+{"f":"used","a":"UNUSED","out":false}
+{"f":"used","a":"USED TO2ND EDITION2NDTRƯNG BÀY","out":true}
+{"f":"used","a":"with","out":false}
+{"f":"used","a":"HPIN 90% - H","out":false}
+{"f":"used","a":"charge cycles iPhone 12 cũ batterybattery 95 hourspin 85 phút ","out":true}
+{"f":"used","a":"charge cycles , used to 2nd genpin 100 h","out":true}
+{"f":"used","a":"x -used for pin 1000 ","out":false}
+{"f":"used","a":"is used forwith ","out":false}
+{"f":"used","a":"battery pin 79 pin 100h pin 90% ","out":true}
+{"f":"used","a":"CPO. battery 95 hoursforcũ9 - ","out":true}
+{"f":"used","a":"battery 95 hours ","out":false}

@@ -1,0 +1,21 @@
+[
+[null,false,null],
+["",false,"/c/"],
+["property",false,"/c/property"],
+["moving-sale",false,"/c/moving-sale"],
+["community-events",false,"/c/community-events"],
+["sports",false,"/c/sports"],
+["pets",true,"/?category=pets"],
+["books-stationery",true,"/?category=books-stationery"],
+["hobbies-sports",true,"/?category=hobbies-sports"],
+["vehicles",false,"/c/vehicles"],
+["rentals",false,"/c/rentals"],
+["Pets",false,"/c/Pets"],
+[" pets",false,"/c/ pets"],
+["pets ",false,"/c/pets "],
+["a b",false,"/c/a b"],
+["é/x?y",false,"/c/é/x?y"],
+["constructor",false,"/c/constructor"],
+["__proto__",false,"/c/__proto__"],
+["jobs",false,"/c/jobs"]
+]

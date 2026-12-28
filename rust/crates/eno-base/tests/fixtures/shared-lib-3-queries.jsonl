@@ -1,0 +1,583 @@
+{"in":"","now":2026,"out":{"text":"","facets":[]}}
+{"in":"or newerkhoảng","now":2026,"out":{"text":"or newerkhoảng","facets":[]}}
+{"in":"khoảng trước300k 2020 trở lên ","now":2026,"out":{"text":"khoảng trước300k 2020 trở lên","facets":[]}}
+{"in":"iphone dưới 10 triệu","now":2026,"out":{"text":"iphone","facets":[{"kind":"priceMax","value":10000000,"source":"dưới 10 triệu","explicit":true}],"priceMax":10000000}}
+{"in":"xe máy 2020 dưới 20tr","now":2026,"out":{"text":"xe máy","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false},{"kind":"priceMax","value":20000000,"source":"dưới 20tr","explicit":true}],"year":2020,"priceMax":20000000}}
+{"in":"honda 2019","now":2026,"out":{"text":"honda","facets":[{"kind":"year","value":2019,"source":"2019","explicit":false}],"year":2019}}
+{"in":"căn hộ 5-10 triệu","now":2026,"out":{"text":"căn hộ 5-10 triệu","facets":[]}}
+{"in":"từ 5 triệu","now":2026,"out":{"text":"từ 5 triệu","facets":[]}}
+{"in":"trên 5tr dưới 3tr","now":2026,"out":{"text":"trên 5tr dưới 3tr","facets":[]}}
+{"in":"5tr dưới 3tr trên 9tr","now":2026,"out":{"text":"5tr dưới 3tr trên 9tr","facets":[]}}
+{"in":"đời 2018","now":2026,"out":{"text":"","facets":[{"kind":"year","value":2018,"source":"đời 2018","explicit":true}],"year":2018}}
+{"in":"đời 2018 trở lên","now":2026,"out":{"text":"đời 2018 trở lên","facets":[]}}
+{"in":"year 2030","now":2026,"out":{"text":"year 2030","facets":[]}}
+{"in":"2027 2028","now":2026,"out":{"text":"2028","facets":[{"kind":"year","value":2027,"source":"2027","explicit":false}],"year":2027}}
+{"in":"1989","now":2026,"out":{"text":"1989","facets":[]}}
+{"in":"1990","now":2026,"out":{"text":"","facets":[{"kind":"year","value":1990,"source":"1990","explicit":false}],"year":1990}}
+{"in":"tv 55 inch 5tr","now":2026,"out":{"text":"tv 55 inch","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"500k","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":500000,"source":"500k","explicit":false}],"priceMax":500000}}
+{"in":"1000k","now":2026,"out":{"text":"1000k","facets":[]}}
+{"in":"999k","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":999000,"source":"999k","explicit":false}],"priceMax":999000}}
+{"in":"2.500.000","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":2500000,"source":"2.500.000","explicit":false}],"priceMax":2500000}}
+{"in":"2.500.000đ","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":2500000,"source":"2.500.000đ","explicit":false}],"priceMax":2500000}}
+{"in":"2.500 triệu","now":2026,"out":{"text":"2.500 triệu","facets":[]}}
+{"in":"2,5 triệu","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":2500000,"source":"2,5 triệu","explicit":false}],"priceMax":2500000}}
+{"in":"1.5 tỷ","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":1500000000,"source":"1.5 tỷ","explicit":false}],"priceMax":1500000000}}
+{"in":"1.234","now":2026,"out":{"text":"1.234","facets":[]}}
+{"in":"1.000","now":2026,"out":{"text":"1.000","facets":[]}}
+{"in":"under 5m","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"under 5m","explicit":true}],"priceMax":5000000}}
+{"in":"phòng 5m","now":2026,"out":{"text":"phòng 5m","facets":[]}}
+{"in":"<5tr","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"< 5tr","explicit":true}],"priceMax":5000000}}
+{"in":">=5 triệu","now":2026,"out":{"text":"","facets":[{"kind":"priceMin","value":5000000,"source":">= 5 triệu","explicit":true}],"priceMin":5000000}}
+{"in":"<= 5tr >2tr","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"<= 5tr","explicit":true},{"kind":"priceMin","value":2000000,"source":"> 2tr","explicit":true}],"priceMax":5000000,"priceMin":2000000}}
+{"in":"≤5tr","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"≤ 5tr","explicit":true}],"priceMax":5000000}}
+{"in":"5 tr đồng","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"5 tr đồng","explicit":false}],"priceMax":5000000}}
+{"in":"5tr/tháng","now":2026,"out":{"text":"5tr/tháng","facets":[]}}
+{"in":"\"5tr\"","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"\"5tr\"","explicit":false}],"priceMax":5000000}}
+{"in":"(2020)","now":2026,"out":{"text":"","facets":[{"kind":"year","value":2020,"source":"(2020)","explicit":false}],"year":2020}}
+{"in":"50000 mah","now":2026,"out":{"text":"50000 mah","facets":[]}}
+{"in":"2020 mm","now":2026,"out":{"text":"2020 mm","facets":[]}}
+{"in":"2020 or newer","now":2026,"out":{"text":"2020 or newer","facets":[]}}
+{"in":"ít nhất 5 triệu","now":2026,"out":{"text":"ít nhất 5 triệu","facets":[]}}
+{"in":"tối thiểu 5tr","now":2026,"out":{"text":"tối thiểu 5tr","facets":[]}}
+{"in":"5 triệu trở lên","now":2026,"out":{"text":"5 triệu trở lên","facets":[]}}
+{"in":"5 triệu trở xuống","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"5 triệu trở xuống","explicit":false}],"priceMax":5000000}}
+{"in":"5tr or less","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"5tr or less","explicit":false}],"priceMax":5000000}}
+{"in":"about 5tr","now":2026,"out":{"text":"about 5tr","facets":[]}}
+{"in":"2020 triệu","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":2020000000,"source":"2020 triệu","explicit":false}],"priceMax":2020000000}}
+{"in":"5 constructor","now":2026,"out":{"text":"5 constructor","facets":[]}}
+{"in":"under 5 constructor","now":2026,"out":{"text":"under 5 constructor","facets":[]}}
+{"in":"5 __proto__","now":2026,"out":{"text":"5 __proto__","facets":[]}}
+{"in":"5 toString","now":2026,"out":{"text":"5 toString","facets":[]}}
+{"in":"300 nghìn","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":300000,"source":"300 nghìn","explicit":false}],"priceMax":300000}}
+{"in":"3 ngàn","now":2026,"out":{"text":"3 ngàn","facets":[]}}
+{"in":"10b","now":2026,"out":{"text":"10b","facets":[]}}
+{"in":"under 1b","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":1000000000,"source":"under 1b","explicit":true}],"priceMax":1000000000}}
+{"in":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx 5tr","now":2026,"out":{"text":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","facets":[]}}
+{"in":"100000000000","now":2026,"out":{"text":"100000000000","facets":[]}}
+{"in":"100 tỷ","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":100000000000,"source":"100 tỷ","explicit":false}],"priceMax":100000000000}}
+{"in":"101 tỷ","now":2026,"out":{"text":"101 tỷ","facets":[]}}
+{"in":"50000d","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":50000,"source":"50000d","explicit":false}],"priceMax":50000}}
+{"in":"49999d","now":2026,"out":{"text":"49999d","facets":[]}}
+{"in":"50.000","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":50000,"source":"50.000","explicit":false}],"priceMax":50000}}
+{"in":"1.000.000 vnd","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":1000000,"source":"1.000.000 vnd","explicit":false}],"priceMax":1000000}}
+{"in":"000.000","now":2026,"out":{"text":"000.000","facets":[]}}
+{"in":"0123.000","now":2026,"out":{"text":"0123.000","facets":[]}}
+{"in":"5₫","now":2026,"out":{"text":"5₫","facets":[]}}
+{"in":"50000₫","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":50000,"source":"50000₫","explicit":false}],"priceMax":50000}}
+{"in":"50000 ₫ x","now":2026,"out":{"text":"x","facets":[{"kind":"priceMax","value":50000,"source":"50000 ₫","explicit":false}],"priceMax":50000}}
+{"in":"min 5tr","now":2026,"out":{"text":"min 5tr","facets":[]}}
+{"in":"5tr min","now":2026,"out":{"text":"5tr min","facets":[]}}
+{"in":"dưới dưới 5tr","now":2026,"out":{"text":"dưới","facets":[{"kind":"priceMax","value":5000000,"source":"dưới 5tr","explicit":true}],"priceMax":5000000}}
+{"in":"dưới 5tr dưới 6tr","now":2026,"out":{"text":"dưới 6tr","facets":[{"kind":"priceMax","value":5000000,"source":"dưới 5tr","explicit":true}],"priceMax":5000000}}
+{"in":"đời 2020 đời 2021","now":2026,"out":{"text":"đời 2021","facets":[{"kind":"year","value":2020,"source":"đời 2020","explicit":true}],"year":2020}}
+{"in":"2020 2021 5tr 6tr","now":2026,"out":{"text":"2021 6tr","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false},{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"year":2020,"priceMax":5000000}}
+{"in":"20,5","now":2026,"out":{"text":"20,5","facets":[]}}
+{"in":"20,55tr","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":20550000,"source":"20,55tr","explicit":false}],"priceMax":20550000}}
+{"in":"20,555tr","now":2026,"out":{"text":"20,555tr","facets":[]}}
+{"in":"1.5.5","now":2026,"out":{"text":"1.5.5","facets":[]}}
+{"in":"1e6","now":2026,"out":{"text":"1e6","facets":[]}}
+{"in":"٥tr","now":2026,"out":{"text":"٥tr","facets":[]}}
+{"in":"５tr","now":2026,"out":{"text":"５tr","facets":[]}}
+{"in":"DƯỚI 5TR","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"DƯỚI 5TR","explicit":true}],"priceMax":5000000}}
+{"in":"5 tr 5 tr","now":2026,"out":{"text":"5 tr","facets":[{"kind":"priceMax","value":5000000,"source":"5 tr","explicit":false}],"priceMax":5000000}}
+{"in":"k 5","now":2026,"out":{"text":"k 5","facets":[]}}
+{"in":"2000 k","now":2026,"out":{"text":"2000 k","facets":[]}}
+{"in":"5tr 　x","now":2026,"out":{"text":"x","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"<=","now":2026,"out":{"text":"<=","facets":[]}}
+{"in":"<","now":2026,"out":{"text":"<","facets":[]}}
+{"in":"5>4","now":2026,"out":{"text":"5 > 4","facets":[]}}
+{"in":"dưới 5 tr đ","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"dưới 5 tr đ","explicit":true}],"priceMax":5000000}}
+{"in":"2.5tr","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":2500000,"source":"2.5tr","explicit":false}],"priceMax":2500000}}
+{"in":"2.55tr","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":2550000,"source":"2.55tr","explicit":false}],"priceMax":2550000}}
+{"in":"2.555tr","now":2026,"out":{"text":"2.555tr","facets":[]}}
+{"in":"2.000tr","now":2026,"out":{"text":"2.000tr","facets":[]}}
+{"in":"2000000","now":2026,"out":{"text":"2000000","facets":[]}}
+{"in":"2000.000","now":2026,"out":{"text":"2000.000","facets":[]}}
+{"in":"before 2020","now":2026,"out":{"text":"before 2020","facets":[]}}
+{"in":"trước 2020","now":2026,"out":{"text":"trước 2020","facets":[]}}
+{"in":"2020 km","now":2026,"out":{"text":"2020 km","facets":[]}}
+{"in":"2020 doi","now":2026,"out":{"text":"doi","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"doi 2020 tr","now":2026,"out":{"text":"tr","facets":[{"kind":"year","value":2020,"source":"doi 2020","explicit":true}],"year":2020}}
+{"in":"1.5 million","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":1500000,"source":"1.5 million","explicit":false}],"priceMax":1500000}}
+{"in":"3 billion","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":3000000000,"source":"3 billion","explicit":false}],"priceMax":3000000000}}
+{"in":"😀 5tr","now":2026,"out":{"text":"😀","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀","now":2026,"out":{"text":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀","facets":[]}}
+{"in":"xe 1990 x","now":2025,"out":{"text":"xe x","facets":[{"kind":"year","value":1990,"source":"1990","explicit":false}],"year":1990}}
+{"in":"xe 2000 x","now":2025,"out":{"text":"xe x","facets":[{"kind":"year","value":2000,"source":"2000","explicit":false}],"year":2000}}
+{"in":"xe 2026 x","now":2025,"out":{"text":"xe x","facets":[{"kind":"year","value":2026,"source":"2026","explicit":false}],"year":2026}}
+{"in":"xe 2027 x","now":2025,"out":{"text":"xe 2027 x","facets":[]}}
+{"in":"xe 2028 x","now":2025,"out":{"text":"xe 2028 x","facets":[]}}
+{"in":"or less minbelow tybelowinch minimum ","now":2026,"out":{"text":"or less minbelow tybelowinch minimum","facets":[]}}
+{"in":"duoi /10","now":2026,"out":{"text":"duoi /10","facets":[]}}
+{"in":"2.500.000 ppm~ 1000k 2020 ","now":2031,"out":{"text":"ppm~ 1000k","facets":[{"kind":"priceMax","value":2500000,"source":"2.500.000","explicit":false},{"kind":"year","value":2020,"source":"2020","explicit":false}],"priceMax":2500000,"year":2020}}
+{"in":"vndor older2028year ","now":2026,"out":{"text":"vndor older2028year","facets":[]}}
+{"in":"2.500.000triệu ","now":2024,"out":{"text":"2.500.000triệu","facets":[]}}
+{"in":"5m or morehonda tr","now":2026,"out":{"text":"5m or morehonda tr","facets":[]}}
+{"in":"15.000.000đ ₫ ","now":2024,"out":{"text":"","facets":[{"kind":"priceMax","value":15000000,"source":"15.000.000đ ₫","explicit":false}],"priceMax":15000000}}
+{"in":"2028 1980 >= ","now":2026,"out":{"text":"2028 1980 >=","facets":[]}}
+{"in":"AT LEAST ~ M² TẦM TY","now":2026,"out":{"text":"AT LEAST ~ M² TẦM TY","facets":[]}}
+{"in":"1.5tỷ year nhà ","now":2026,"out":{"text":"year nhà","facets":[{"kind":"priceMax","value":1500000000,"source":"1.5tỷ","explicit":false}],"priceMax":1500000000}}
+{"in":"( iphone iphone12.000","now":2026,"out":{"text":"( iphone iphone12.000","facets":[]}}
+{"in":"hơnppm m or less2027 min","now":2031,"out":{"text":"hơnppm m or less2027 min","facets":[]}}
+{"in":"STARTING AT 1995 OR LESS 2027HƠN 20TR. 2028 ","now":2031,"out":{"text":"STARTING AT 1995 OR LESS 2027HƠN","facets":[{"kind":"priceMax","value":20000000,"source":"20TR.","explicit":false},{"kind":"year","value":2028,"source":"2028","explicit":false}],"priceMax":20000000,"year":2028}}
+{"in":"nhà3 m2 ít nhất khoảng, ","now":2031,"out":{"text":"nhà3 m2 ít nhất khoảng,","facets":[]}}
+{"in":"over iphone","now":2024,"out":{"text":"over iphone","facets":[]}}
+{"in":"vnd ppm or less ","now":2031,"out":{"text":"vnd ppm or less","facets":[]}}
+{"in":"> 2.500 2018triệu d","now":2024,"out":{"text":"> 2.500","facets":[{"kind":"priceMax","value":2018000000,"source":"2018triệu d","explicit":false}],"priceMax":2018000000}}
+{"in":"50000 3 min 1980 duoi 2,5 ","now":2024,"out":{"text":"50000 3 min 1980 duoi 2,5","facets":[]}}
+{"in":"tr constructor","now":2024,"out":{"text":"tr constructor","facets":[]}}
+{"in":"trở lênít nhất ","now":2031,"out":{"text":"trở lênít nhất","facets":[]}}
+{"in":"PPM3 W2027 2018","now":2026,"out":{"text":"PPM3 W2027","facets":[{"kind":"year","value":2018,"source":"2018","explicit":false}],"year":2018}}
+{"in":"<5miphone kinch ","now":2026,"out":{"text":"< 5miphone kinch","facets":[]}}
+{"in":"nhà trhơn 50000 ","now":2031,"out":{"text":"nhà trhơn 50000","facets":[]}}
+{"in":"tầm700000gb/ ty or less","now":2024,"out":{"text":"tầm700000gb/ ty or less","facets":[]}}
+{"in":"under ","now":2031,"out":{"text":"under","facets":[]}}
+{"in":"2028 million 2027nhà 300k 15.000.000đ 1995 ","now":2026,"out":{"text":"2027nhà 300k 15.000.000đ","facets":[{"kind":"priceMax","value":2028000000,"source":"2028 million","explicit":false},{"kind":"year","value":1995,"source":"1995","explicit":false}],"priceMax":2028000000,"year":1995}}
+{"in":"trở lênfrom","now":2031,"out":{"text":"trở lênfrom","facets":[]}}
+{"in":"2018ít nhất belowor newer ","now":2031,"out":{"text":"2018ít nhất belowor newer","facets":[]}}
+{"in":"d ","now":2026,"out":{"text":"d","facets":[]}}
+{"in":"triệu m2 tầm tr 2020","now":2031,"out":{"text":"triệu m2 tầm tr","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"over ≤từdướior olderkm","now":2026,"out":{"text":"over ≤ từdướior olderkm","facets":[]}}
+{"in":"tầm 5m 700000 1000k ","now":2024,"out":{"text":"tầm 5m 700000 1000k","facets":[]}}
+{"in":"\" 1980 .~","now":2026,"out":{"text":"\" 1980 .~","facets":[]}}
+{"in":"/ từminimum ","now":2031,"out":{"text":"/ từminimum","facets":[]}}
+{"in":"above above","now":2031,"out":{"text":"above above","facets":[]}}
+{"in":"under k từduoi ","now":2024,"out":{"text":"under k từduoi","facets":[]}}
+{"in":"2020 49999YEARFROM DUOI","now":2031,"out":{"text":"49999YEARFROM DUOI","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"or newer 202015.000.000đ10 ","now":2031,"out":{"text":"or newer 202015.000.000đ10","facets":[]}}
+{"in":"minimumstarting at trướcnhà) \"","now":2024,"out":{"text":"minimumstarting at trướcnhà) \"","facets":[]}}
+{"in":"≤","now":2026,"out":{"text":"≤","facets":[]}}
+{"in":"or more≤ tối thiểu","now":2026,"out":{"text":"or more ≤ tối thiểu","facets":[]}}
+{"in":", > > 20275mor more","now":2026,"out":{"text":", > > 20275mor more","facets":[]}}
+{"in":"fromkm trước ","now":2026,"out":{"text":"fromkm trước","facets":[]}}
+{"in":"TỐI THIỂU TR TRÊN OVER ","now":2026,"out":{"text":"TỐI THIỂU TR TRÊN OVER","facets":[]}}
+{"in":"or older ","now":2026,"out":{"text":"or older","facets":[]}}
+{"in":"or more2.500.000 từ ty trêntrở lên )","now":2024,"out":{"text":"or more2.500.000 từ ty trêntrở lên )","facets":[]}}
+{"in":"700000 trở lên ","now":2026,"out":{"text":"700000 trở lên","facets":[]}}
+{"in":"1995 2018 m2","now":2024,"out":{"text":"2018 m2","facets":[{"kind":"year","value":1995,"source":"1995","explicit":false}],"year":1995}}
+{"in":"under 2.500.000 2.500.000 . m² or newer nghìn ","now":2024,"out":{"text":"2.500.000 . m² or newer nghìn","facets":[{"kind":"priceMax","value":2500000,"source":"under 2.500.000","explicit":true}],"priceMax":2500000}}
+{"in":"12.000 ","now":2031,"out":{"text":"12.000","facets":[]}}
+{"in":"NGHÌNGB YEAR B","now":2026,"out":{"text":"NGHÌNGB YEAR B","facets":[]}}
+{"in":"from at least tr 2,5 nghìn ","now":2031,"out":{"text":"from at least tr 2,5 nghìn","facets":[]}}
+{"in":") or older2.500","now":2026,"out":{"text":") or older2.500","facets":[]}}
+{"in":"dưới ty ","now":2031,"out":{"text":"dưới ty","facets":[]}}
+{"in":"million trước","now":2031,"out":{"text":"million trước","facets":[]}}
+{"in":"IPHONE GB 10 2.500.000 ","now":2024,"out":{"text":"IPHONE GB 10","facets":[{"kind":"priceMax","value":2500000,"source":"2.500.000","explicit":false}],"priceMax":2500000}}
+{"in":"50000 1.5tỷ12.000trước minimum đồng ","now":2024,"out":{"text":"50000 1.5tỷ12.000trước minimum đồng","facets":[]}}
+{"in":"kconstructor ít nhất ≥d ","now":2026,"out":{"text":"kconstructor ít nhất ≥ d","facets":[]}}
+{"in":"từ<=iphone700000million ","now":2026,"out":{"text":"từ <= iphone700000million","facets":[]}}
+{"in":"2027inch 2028 <=","now":2026,"out":{"text":"2027inch 2028 <=","facets":[]}}
+{"in":"d starting at tối thiểu /or newer ","now":2026,"out":{"text":"d starting at tối thiểu /or newer","facets":[]}}
+{"in":"2027 20tr.>","now":2026,"out":{"text":">","facets":[{"kind":"year","value":2027,"source":"2027","explicit":false},{"kind":"priceMax","value":20000000,"source":"20tr.","explicit":false}],"year":2027,"priceMax":20000000}}
+{"in":"≤duoi ít nhất> > ","now":2026,"out":{"text":"≤ duoi ít nhất > >","facets":[]}}
+{"in":"millionat least 2.500.000","now":2031,"out":{"text":"millionat least","facets":[{"kind":"priceMax","value":2500000,"source":"2.500.000","explicit":false}],"priceMax":2500000}}
+{"in":"ppm above 2020 2.500.000 ","now":2026,"out":{"text":"ppm above 2020","facets":[{"kind":"priceMax","value":2500000,"source":"2.500.000","explicit":false}],"priceMax":2500000}}
+{"in":"<= ","now":2026,"out":{"text":"<=","facets":[]}}
+{"in":"under ","now":2026,"out":{"text":"under","facets":[]}}
+{"in":"đồng honda 5m m²10 700000 ","now":2026,"out":{"text":"đồng honda 5m m²10 700000","facets":[]}}
+{"in":"dưới or less","now":2026,"out":{"text":"dưới or less","facets":[]}}
+{"in":"about , 2020 minimum ","now":2026,"out":{"text":"about , 2020 minimum","facets":[]}}
+{"in":"> 5tr below","now":2026,"out":{"text":"below","facets":[{"kind":"priceMin","value":5000000,"source":"> 5tr","explicit":true}],"priceMin":5000000}}
+{"in":"7b k 1000km210 ( ","now":2031,"out":{"text":"7b k 1000km210 (","facets":[]}}
+{"in":", 300k nghìnat least million","now":2031,"out":{"text":", nghìnat least million","facets":[{"kind":"priceMax","value":300000,"source":"300k","explicit":false}],"priceMax":300000}}
+{"in":"TRỞ LÊN ","now":2031,"out":{"text":"TRỞ LÊN","facets":[]}}
+{"in":"about","now":2026,"out":{"text":"about","facets":[]}}
+{"in":"or more d or lessyear gb","now":2026,"out":{"text":"or more d or lessyear gb","facets":[]}}
+{"in":"km","now":2026,"out":{"text":"km","facets":[]}}
+{"in":"đồngtrở xuống 2020 km 5tr 2027 ","now":2026,"out":{"text":"đồngtrở xuống 2020 km","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false},{"kind":"year","value":2027,"source":"2027","explicit":false}],"priceMax":5000000,"year":2027}}
+{"in":"50000 ","now":2031,"out":{"text":"50000","facets":[]}}
+{"in":"iphone2020honda3","now":2026,"out":{"text":"iphone2020honda3","facets":[]}}
+{"in":"2.500under m2","now":2031,"out":{"text":"2.500under m2","facets":[]}}
+{"in":"tyat least ","now":2031,"out":{"text":"tyat least","facets":[]}}
+{"in":"or older","now":2026,"out":{"text":"or older","facets":[]}}
+{"in":"m²minimum min nghìn","now":2031,"out":{"text":"m²minimum min nghìn","facets":[]}}
+{"in":"k trở xuống trở xuốngty 10","now":2026,"out":{"text":"k trở xuống trở xuốngty 10","facets":[]}}
+{"in":"300K / ","now":2024,"out":{"text":"/","facets":[{"kind":"priceMax","value":300000,"source":"300K","explicit":false}],"priceMax":300000}}
+{"in":"from m²10d","now":2026,"out":{"text":"from m²10d","facets":[]}}
+{"in":"từ ","now":2026,"out":{"text":"từ","facets":[]}}
+{"in":"2027constructorminimum từ, 700000m ","now":2026,"out":{"text":"2027constructorminimum từ, 700000m","facets":[]}}
+{"in":"trở xuống ) trước vndgb 2.500.000ít nhất ","now":2031,"out":{"text":"trở xuống ) trước vndgb 2.500.000ít nhất","facets":[]}}
+{"in":"gb1995 ","now":2026,"out":{"text":"gb1995","facets":[]}}
+{"in":"OR OLDERTẦM IPHONE ","now":2026,"out":{"text":"OR OLDERTẦM IPHONE","facets":[]}}
+{"in":"MIN2027(","now":2026,"out":{"text":"MIN2027(","facets":[]}}
+{"in":"2.500.000 ","now":2024,"out":{"text":"","facets":[{"kind":"priceMax","value":2500000,"source":"2.500.000","explicit":false}],"priceMax":2500000}}
+{"in":"~ 5tr vnd3~or more","now":2031,"out":{"text":"~ 5tr vnd3~or more","facets":[]}}
+{"in":"hondamin12.000minimum 7b ","now":2026,"out":{"text":"hondamin12.000minimum 7b","facets":[]}}
+{"in":"duoi 700000tr gb","now":2026,"out":{"text":"duoi 700000tr gb","facets":[]}}
+{"in":"min ty yeartrở lên","now":2031,"out":{"text":"min ty yeartrở lên","facets":[]}}
+{"in":"₫ million gb< or less ","now":2031,"out":{"text":"₫ million gb < or less","facets":[]}}
+{"in":"M TẦM 50000","now":2031,"out":{"text":"M TẦM 50000","facets":[]}}
+{"in":"\" 50000 duoi 1995 khoảng starting atvnd","now":2024,"out":{"text":"\" 50000 duoi 1995 khoảng starting atvnd","facets":[]}}
+{"in":"khoảngfrom","now":2024,"out":{"text":"khoảngfrom","facets":[]}}
+{"in":"nghìn aboutabout","now":2031,"out":{"text":"nghìn aboutabout","facets":[]}}
+{"in":"1.5tỷ vnd 102028 ","now":2026,"out":{"text":"102028","facets":[{"kind":"priceMax","value":1500000000,"source":"1.5tỷ vnd","explicit":false}],"priceMax":1500000000}}
+{"in":"12.000 ) k starting at ,trở lên12.000","now":2024,"out":{"text":"12.000 ) k starting at ,trở lên12.000","facets":[]}}
+{"in":"MIN2.5001000K ","now":2031,"out":{"text":"MIN2.5001000K","facets":[]}}
+{"in":"starting at","now":2024,"out":{"text":"starting at","facets":[]}}
+{"in":"below min above (","now":2026,"out":{"text":"below min above (","facets":[]}}
+{"in":"trở xuống k ít nhất or neweriphone ","now":2024,"out":{"text":"trở xuống k ít nhất or neweriphone","facets":[]}}
+{"in":"minimum trướciphone 5m . ","now":2024,"out":{"text":"minimum trướciphone 5m .","facets":[]}}
+{"in":"B ","now":2026,"out":{"text":"B","facets":[]}}
+{"in":"12.000 15.000.000đ2027 ","now":2026,"out":{"text":"12.000 15.000.000đ2027","facets":[]}}
+{"in":"2020gb km ","now":2024,"out":{"text":"2020gb km","facets":[]}}
+{"in":"( tầmđồng ","now":2026,"out":{"text":"( tầmđồng","facets":[]}}
+{"in":". vnd từ nghìn tr2027","now":2024,"out":{"text":". vnd từ nghìn tr2027","facets":[]}}
+{"in":")above under constructor ","now":2026,"out":{"text":")above under constructor","facets":[]}}
+{"in":"abouttrước 1980 2028 about trướcconstructor","now":2031,"out":{"text":"abouttrước 1980 about trướcconstructor","facets":[{"kind":"year","value":2028,"source":"2028","explicit":false}],"year":2028}}
+{"in":"700000","now":2026,"out":{"text":"700000","facets":[]}}
+{"in":"or newer ","now":2031,"out":{"text":"or newer","facets":[]}}
+{"in":"1.5TỶ ~ <= STARTING AT 3W","now":2026,"out":{"text":"~ <= STARTING AT 3W","facets":[{"kind":"priceMax","value":1500000000,"source":"1.5TỶ","explicit":false}],"priceMax":1500000000}}
+{"in":"700000 ","now":2031,"out":{"text":"700000","facets":[]}}
+{"in":"~ 3tầm hơn","now":2024,"out":{"text":"~ 3tầm hơn","facets":[]}}
+{"in":"≥trên từ duoib2.500.000 ","now":2031,"out":{"text":"≥ trên từ duoib2.500.000","facets":[]}}
+{"in":"10 ","now":2024,"out":{"text":"10","facets":[]}}
+{"in":"₫ tầm ppmyear/ ₫ 300k ","now":2024,"out":{"text":"₫ tầm ppmyear/ ₫","facets":[{"kind":"priceMax","value":300000,"source":"300k","explicit":false}],"priceMax":300000}}
+{"in":"d year bor less or less2018tỷ ","now":2026,"out":{"text":"d year bor less or less2018tỷ","facets":[]}}
+{"in":"tỷđời inch>=₫ tối thiểu ","now":2026,"out":{"text":"tỷđời inch >= ₫ tối thiểu","facets":[]}}
+{"in":"3 dưới tối thiểumillion ","now":2026,"out":{"text":"3 dưới tối thiểumillion","facets":[]}}
+{"in":"20tr. 49999 ","now":2031,"out":{"text":"49999","facets":[{"kind":"priceMax","value":20000000,"source":"20tr.","explicit":false}],"priceMax":20000000}}
+{"in":"trtrước ","now":2026,"out":{"text":"trtrước","facets":[]}}
+{"in":"w trở xuống","now":2031,"out":{"text":"w trở xuống","facets":[]}}
+{"in":"constructor constructorhơn ","now":2026,"out":{"text":"constructor constructorhơn","facets":[]}}
+{"in":"/ dưới or more or more300k . ","now":2031,"out":{"text":"/ dưới or more or more300k .","facets":[]}}
+{"in":"499992,5","now":2031,"out":{"text":"499992,5","facets":[]}}
+{"in":"ĐỜI 49999 ","now":2026,"out":{"text":"ĐỜI 49999","facets":[]}}
+{"in":"50000 700000m iphone >= ","now":2026,"out":{"text":"50000 700000m iphone >=","facets":[]}}
+{"in":"KM ","now":2026,"out":{"text":"KM","facets":[]}}
+{"in":"> ","now":2031,"out":{"text":">","facets":[]}}
+{"in":"GB ","now":2031,"out":{"text":"GB","facets":[]}}
+{"in":"trước ₫ ","now":2031,"out":{"text":"trước ₫","facets":[]}}
+{"in":"m2 2018iphone ","now":2031,"out":{"text":"m2 2018iphone","facets":[]}}
+{"in":"<= / 5tr constructormillionor older ","now":2024,"out":{"text":"<= / constructormillionor older","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"1995 >= k","now":2026,"out":{"text":">= k","facets":[{"kind":"year","value":1995,"source":"1995","explicit":false}],"year":1995}}
+{"in":"ít nhất ","now":2026,"out":{"text":"ít nhất","facets":[]}}
+{"in":"ABOVEOVER UNDER UNDER ","now":2024,"out":{"text":"ABOVEOVER UNDER UNDER","facets":[]}}
+{"in":".202020tr. w <= ","now":2026,"out":{"text":".202020tr. w <=","facets":[]}}
+{"in":"m² vnd5m 10 ","now":2024,"out":{"text":"m² vnd5m 10","facets":[]}}
+{"in":"2,5 ","now":2024,"out":{"text":"2,5","facets":[]}}
+{"in":"50000 tối thiểunghìn1980 1000k. minimum ","now":2024,"out":{"text":"50000 tối thiểunghìn1980 1000k. minimum","facets":[]}}
+{"in":"1995vnd 1.5tỷ honda ","now":2024,"out":{"text":"1995vnd honda","facets":[{"kind":"priceMax","value":1500000000,"source":"1.5tỷ","explicit":false}],"priceMax":1500000000}}
+{"in":"honda ty tối thiểu 2020 . trước","now":2026,"out":{"text":"honda ty tối thiểu 2020 . trước","facets":[]}}
+{"in":"1980 m²m²","now":2026,"out":{"text":"1980 m²m²","facets":[]}}
+{"in":"or newerít nhất12.000tỷ > ","now":2024,"out":{"text":"or newerít nhất12.000tỷ >","facets":[]}}
+{"in":"> constructor trở xuống ","now":2026,"out":{"text":"> constructor trở xuống","facets":[]}}
+{"in":"1000KGB ) ","now":2024,"out":{"text":"1000KGB )","facets":[]}}
+{"in":"20tr. trở xuống triệu nghìn49999 trêngb ","now":2026,"out":{"text":"triệu nghìn49999 trêngb","facets":[{"kind":"priceMax","value":20000000,"source":"20tr. trở xuống","explicit":false}],"priceMax":20000000}}
+{"in":"tr ","now":2026,"out":{"text":"tr","facets":[]}}
+{"in":"từ ","now":2031,"out":{"text":"từ","facets":[]}}
+{"in":"7b 10trở xuống m² ","now":2026,"out":{"text":"7b 10trở xuống m²","facets":[]}}
+{"in":"hơn ( from từ2.500.000 ","now":2031,"out":{"text":"hơn ( from từ2.500.000","facets":[]}}
+{"in":"300k 300k2028(min tỷ ","now":2026,"out":{"text":"300k2028(min tỷ","facets":[{"kind":"priceMax","value":300000,"source":"300k","explicit":false}],"priceMax":300000}}
+{"in":"từ ","now":2026,"out":{"text":"từ","facets":[]}}
+{"in":"5000012.000 >nghìn ","now":2024,"out":{"text":"5000012.000 > nghìn","facets":[]}}
+{"in":"50000dưới < 1000ktriệu triệu ","now":2024,"out":{"text":"50000dưới < 1000ktriệu triệu","facets":[]}}
+{"in":"2.500 ","now":2026,"out":{"text":"2.500","facets":[]}}
+{"in":"2.500.000m² 5trtrở lên 15.000.000đabove nhà ","now":2026,"out":{"text":"2.500.000m² 5trtrở lên 15.000.000đabove nhà","facets":[]}}
+{"in":"700000 ","now":2024,"out":{"text":"700000","facets":[]}}
+{"in":"constructor duoibelow/ ( ","now":2026,"out":{"text":"constructor duoibelow/ (","facets":[]}}
+{"in":"2.500 > m 10","now":2026,"out":{"text":"2.500 > m 10","facets":[]}}
+{"in":"7B2,5AT LEAST 2.500 OR OLDER B","now":2024,"out":{"text":"7B2,5AT LEAST 2.500 OR OLDER B","facets":[]}}
+{"in":"iphone k≤ or older \" ","now":2026,"out":{"text":"iphone k ≤ or older \"","facets":[]}}
+{"in":"TỶ ","now":2024,"out":{"text":"TỶ","facets":[]}}
+{"in":"TY2.500.000 TỐI THIỂUOVER","now":2031,"out":{"text":"TY2.500.000 TỐI THIỂUOVER","facets":[]}}
+{"in":"1980tytầm5tr 5tr m at least","now":2031,"out":{"text":"1980tytầm5tr m at least","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"/ .honda 2027or less ","now":2026,"out":{"text":"/ .honda 2027or less","facets":[]}}
+{"in":"ppm ","now":2026,"out":{"text":"ppm","facets":[]}}
+{"in":"trở lên trover","now":2026,"out":{"text":"trở lên trover","facets":[]}}
+{"in":"dưới từ iphone minimum20tr.","now":2026,"out":{"text":"dưới từ iphone minimum20tr.","facets":[]}}
+{"in":"2028 49999 ","now":2024,"out":{"text":"2028 49999","facets":[]}}
+{"in":"triệu > ~ ","now":2031,"out":{"text":"triệu > ~","facets":[]}}
+{"in":") year /. đời duoi m2 ","now":2026,"out":{"text":") year /. đời duoi m2","facets":[]}}
+{"in":"(5tr) 3 ~ tầm ","now":2026,"out":{"text":"3 ~ tầm","facets":[{"kind":"priceMax","value":5000000,"source":"(5tr)","explicit":false}],"priceMax":5000000}}
+{"in":"7b 20tr. w ","now":2026,"out":{"text":"7b 20tr. w","facets":[]}}
+{"in":"2.500 ₫ trở xuốngvnd ","now":2024,"out":{"text":"2.500 ₫ trở xuốngvnd","facets":[]}}
+{"in":"5tr ","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"2,5tỷ 15.000.000đtầm(5tr) ","now":2031,"out":{"text":"15.000.000đtầm(5tr)","facets":[{"kind":"priceMax","value":2500000000,"source":"2,5tỷ","explicit":false}],"priceMax":2500000000}}
+{"in":"2027 5mtối thiểuunder(5tr) < ","now":2026,"out":{"text":"5mtối thiểuunder(5tr) <","facets":[{"kind":"year","value":2027,"source":"2027","explicit":false}],"year":2027}}
+{"in":") M² ","now":2031,"out":{"text":") M²","facets":[]}}
+{"in":"≥dkm ","now":2024,"out":{"text":"≥ dkm","facets":[]}}
+{"in":"m2 constructor ","now":2031,"out":{"text":"m2 constructor","facets":[]}}
+{"in":"từ 2020or newer 12.000 gb","now":2026,"out":{"text":"từ 2020or newer 12.000 gb","facets":[]}}
+{"in":"trở lêntối thiểu m2 <= trở lên ","now":2026,"out":{"text":"trở lêntối thiểu m2 <= trở lên","facets":[]}}
+{"in":"GB","now":2026,"out":{"text":"GB","facets":[]}}
+{"in":"TY 1.5TỶ TR)","now":2026,"out":{"text":"TY TR)","facets":[{"kind":"priceMax","value":1500000000,"source":"1.5TỶ","explicit":false}],"priceMax":1500000000}}
+{"in":"honda iphone5m<honda2027 ","now":2024,"out":{"text":"honda iphone5m < honda2027","facets":[]}}
+{"in":"> ≥700000 ","now":2031,"out":{"text":">","facets":[{"kind":"priceMin","value":700000,"source":"≥ 700000","explicit":true}],"priceMin":700000}}
+{"in":"below 2.500.000₫ 2027 constructor starting at >= ","now":2031,"out":{"text":"2027 constructor starting at >=","facets":[{"kind":"priceMax","value":2500000,"source":"below 2.500.000₫","explicit":true}],"priceMax":2500000}}
+{"in":"ppm tối thiểu duoi minimum ","now":2026,"out":{"text":"ppm tối thiểu duoi minimum","facets":[]}}
+{"in":"km ) ","now":2026,"out":{"text":"km )","facets":[]}}
+{"in":"under duoi 12.000 ","now":2024,"out":{"text":"under duoi 12.000","facets":[]}}
+{"in":"or more overty 1995 trở lên ","now":2026,"out":{"text":"or more overty 1995 trở lên","facets":[]}}
+{"in":"tối thiểu ","now":2026,"out":{"text":"tối thiểu","facets":[]}}
+{"in":"starting at ","now":2024,"out":{"text":"starting at","facets":[]}}
+{"in":"2020 ","now":2026,"out":{"text":"","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"inch ₫ 5tr 700000 trước honda , ","now":2024,"out":{"text":"inch ₫ 700000 trước honda ,","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"million k từ","now":2026,"out":{"text":"million k từ","facets":[]}}
+{"in":"or older1980 duoi 2.500.000trở xuống ","now":2031,"out":{"text":"or older1980 duoi 2.500.000trở xuống","facets":[]}}
+{"in":"trênđồng 49999 or more( tỷ","now":2031,"out":{"text":"trênđồng 49999 or more( tỷ","facets":[]}}
+{"in":"ít nhất 2018","now":2026,"out":{"text":"ít nhất 2018","facets":[]}}
+{"in":"m > 1.5tỷ over15.000.000đ 2020 ","now":2026,"out":{"text":"m over15.000.000đ","facets":[{"kind":"priceMin","value":1500000000,"source":"> 1.5tỷ","explicit":true},{"kind":"year","value":2020,"source":"2020","explicit":false}],"priceMin":1500000000,"year":2020}}
+{"in":"inch\" w above tầm k","now":2026,"out":{"text":"inch\" w above tầm k","facets":[]}}
+{"in":"5tr constructor 20tr.>5m 2,5 ","now":2031,"out":{"text":"constructor 20tr. 2,5","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false},{"kind":"priceMin","value":5000000,"source":"> 5m","explicit":true}],"priceMax":5000000,"priceMin":5000000}}
+{"in":"year ","now":2031,"out":{"text":"year","facets":[]}}
+{"in":"duoim km ","now":2024,"out":{"text":"duoim km","facets":[]}}
+{"in":"w \" 50000 <= 3 trở lên iphone ","now":2024,"out":{"text":"w \" 50000 <= 3 trở lên iphone","facets":[]}}
+{"in":"iphone 15.000.000đ min ","now":2026,"out":{"text":"iphone 15.000.000đ min","facets":[]}}
+{"in":". over 5tr2,5 5tr 700000 ","now":2026,"out":{"text":". over 5tr2,5 700000","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"12.000 >=2028trướcor more nghìn (5tr) ","now":2024,"out":{"text":"12.000 >= 2028trướcor more nghìn","facets":[{"kind":"priceMax","value":5000000,"source":"(5tr)","explicit":false}],"priceMax":5000000}}
+{"in":"trở xuống đời or newer 10 or older ","now":2024,"out":{"text":"trở xuống đời or newer 10 or older","facets":[]}}
+{"in":")or less vnd ₫2020","now":2026,"out":{"text":")or less vnd ₫2020","facets":[]}}
+{"in":"b ","now":2031,"out":{"text":"b","facets":[]}}
+{"in":"trở lên","now":2026,"out":{"text":"trở lên","facets":[]}}
+{"in":",or oldertối thiểu2028 k ","now":2026,"out":{"text":",or oldertối thiểu2028 k","facets":[]}}
+{"in":"49999 \" ","now":2024,"out":{"text":"49999 \"","facets":[]}}
+{"in":"yearfrom km vnd ","now":2024,"out":{"text":"yearfrom km vnd","facets":[]}}
+{"in":"d2028 ","now":2031,"out":{"text":"d2028","facets":[]}}
+{"in":"/m² or newerty ","now":2024,"out":{"text":"/m² or newerty","facets":[]}}
+{"in":"from or more trở lên ","now":2024,"out":{"text":"from or more trở lên","facets":[]}}
+{"in":"tỷ vnd ~ iphoneabove . ","now":2026,"out":{"text":"tỷ vnd ~ iphoneabove .","facets":[]}}
+{"in":"2,5 W ","now":2031,"out":{"text":"2,5 W","facets":[]}}
+{"in":"TR 15.000.000Đ","now":2031,"out":{"text":"TR","facets":[{"kind":"priceMax","value":15000000,"source":"15.000.000Đ","explicit":false}],"priceMax":15000000}}
+{"in":"≥ 50000 tầm 300k \" > 12.000 ","now":2024,"out":{"text":"tầm 300k \" > 12.000","facets":[{"kind":"priceMin","value":50000,"source":"≥ 50000","explicit":true}],"priceMin":50000}}
+{"in":"đồng or less","now":2031,"out":{"text":"đồng or less","facets":[]}}
+{"in":"duoi1980 under2028 <=d ","now":2031,"out":{"text":"duoi1980 under2028 <= d","facets":[]}}
+{"in":"trên (5tr) 300kor less> 1995","now":2024,"out":{"text":"300kor less > 1995","facets":[{"kind":"priceMin","value":5000000,"source":"trên (5tr)","explicit":true}],"priceMin":5000000}}
+{"in":",20tr.hơn ","now":2031,"out":{"text":",20tr.hơn","facets":[]}}
+{"in":"tr honda 1995 million ","now":2026,"out":{"text":"tr honda","facets":[{"kind":"priceMax","value":1995000000,"source":"1995 million","explicit":false}],"priceMax":1995000000}}
+{"in":"trước 12.000tr tr or more ","now":2026,"out":{"text":"trước 12.000tr tr or more","facets":[]}}
+{"in":"about 20tr.) 300k <= m²đời ","now":2031,"out":{"text":"about 20tr.) <= m²đời","facets":[{"kind":"priceMax","value":300000,"source":"300k","explicit":false}],"priceMax":300000}}
+{"in":"at least ≥ triệu inch> trở lên","now":2026,"out":{"text":"at least ≥ triệu inch > trở lên","facets":[]}}
+{"in":"TỶ7BTRIỆU ≥50000 1980 ₫","now":2026,"out":{"text":"TỶ7BTRIỆU 1980 ₫","facets":[{"kind":"priceMin","value":50000,"source":"≥ 50000","explicit":true}],"priceMin":50000}}
+{"in":"m² aboutinch ","now":2031,"out":{"text":"m² aboutinch","facets":[]}}
+{"in":"((5tr) 2018 20tr.ppmít nhất ","now":2026,"out":{"text":"20tr.ppmít nhất","facets":[{"kind":"priceMax","value":5000000,"source":"((5tr)","explicit":false},{"kind":"year","value":2018,"source":"2018","explicit":false}],"priceMax":5000000,"year":2018}}
+{"in":"m2 triệu ","now":2026,"out":{"text":"m2 triệu","facets":[]}}
+{"in":"below tỷ 2,5ít nhất","now":2024,"out":{"text":"below tỷ 2,5ít nhất","facets":[]}}
+{"in":")2018m2ty >trở xuống ","now":2031,"out":{"text":")2018m2ty > trở xuống","facets":[]}}
+{"in":"1995UNDER HƠN . /","now":2026,"out":{"text":"1995UNDER HƠN . /","facets":[]}}
+{"in":"trên km 5m or more gb","now":2031,"out":{"text":"trên km 5m or more gb","facets":[]}}
+{"in":"below 20tr. 1995 dưới20tr. above ","now":2026,"out":{"text":"dưới20tr. above","facets":[{"kind":"priceMax","value":20000000,"source":"below 20tr.","explicit":true},{"kind":"year","value":1995,"source":"1995","explicit":false}],"priceMax":20000000,"year":1995}}
+{"in":"1000k / ","now":2024,"out":{"text":"1000k /","facets":[]}}
+{"in":"5tr k( 1000k","now":2026,"out":{"text":"k( 1000k","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"≤ or less ","now":2031,"out":{"text":"≤ or less","facets":[]}}
+{"in":"NGHÌN 700000\" 5M DUOI5M TY","now":2026,"out":{"text":"NGHÌN 700000\" 5M DUOI5M TY","facets":[]}}
+{"in":">=12.000. b ","now":2026,"out":{"text":">= 12.000. b","facets":[]}}
+{"in":"m2or newer 1980trước 50000 đời ","now":2026,"out":{"text":"m2or newer 1980trước 50000 đời","facets":[]}}
+{"in":"about or more50000 nhà từ ","now":2026,"out":{"text":"about or more50000 nhà từ","facets":[]}}
+{"in":"≥ ĐỜI KM ≤>=","now":2026,"out":{"text":"≥ ĐỜI KM ≤ >=","facets":[]}}
+{"in":"2020 nhà 12.000","now":2026,"out":{"text":"nhà 12.000","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"w trở xuống","now":2026,"out":{"text":"w trở xuống","facets":[]}}
+{"in":"nhàover ppm khoảng 1995 ít nhất 15.000.000đ ","now":2031,"out":{"text":"nhàover ppm khoảng 1995 ít nhất 15.000.000đ","facets":[]}}
+{"in":"ít nhất nghìn.year ","now":2031,"out":{"text":"ít nhất nghìn.year","facets":[]}}
+{"in":"<= tr 5tr2020 trở lên ","now":2026,"out":{"text":"<= tr 5tr2020 trở lên","facets":[]}}
+{"in":"ppm million 1995 nghìn đời ppmgb ","now":2026,"out":{"text":"ppm million đời ppmgb","facets":[{"kind":"priceMax","value":1995000,"source":"1995 nghìn","explicit":false}],"priceMax":1995000}}
+{"in":"m /","now":2026,"out":{"text":"m /","facets":[]}}
+{"in":"20tr. tối thiểu m² m² 50000 2020","now":2026,"out":{"text":"20tr. tối thiểu m² m² 50000","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"33 under triệu >= \" ( ","now":2026,"out":{"text":"33 under triệu >= \" (","facets":[]}}
+{"in":"đời k₫ ","now":2024,"out":{"text":"đời k₫","facets":[]}}
+{"in":"trở xuống ","now":2026,"out":{"text":"trở xuống","facets":[]}}
+{"in":"or older tỷ at least 5tr ","now":2024,"out":{"text":"or older tỷ at least 5tr","facets":[]}}
+{"in":"\" 300kw 5m ","now":2026,"out":{"text":"\" 300kw 5m","facets":[]}}
+{"in":"≥ <= k","now":2024,"out":{"text":"≥ <= k","facets":[]}}
+{"in":") 15.000.000đ overdướim2","now":2026,"out":{"text":") overdướim2","facets":[{"kind":"priceMax","value":15000000,"source":"15.000.000đ","explicit":false}],"priceMax":15000000}}
+{"in":"w khoảngnghìn vnd2027 ","now":2031,"out":{"text":"w khoảngnghìn vnd2027","facets":[]}}
+{"in":"15.000.000đ nghìn 2.500 ≤ ","now":2026,"out":{"text":"nghìn 2.500 ≤","facets":[{"kind":"priceMax","value":15000000,"source":"15.000.000đ","explicit":false}],"priceMax":15000000}}
+{"in":"ppm / year","now":2026,"out":{"text":"ppm / year","facets":[]}}
+{"in":"7b dưới 50000 d ","now":2026,"out":{"text":"7b","facets":[{"kind":"priceMax","value":50000,"source":"dưới 50000 d","explicit":true}],"priceMax":50000}}
+{"in":"1980m2 triệu ít nhất 3 constructor","now":2024,"out":{"text":"1980m2 triệu ít nhất 3 constructor","facets":[]}}
+{"in":"5M<=7B NGHÌN 3M2D ","now":2031,"out":{"text":"5M NGHÌN 3M2D","facets":[{"kind":"priceMax","value":7000000000,"source":"<= 7B","explicit":true}],"priceMax":7000000000}}
+{"in":"1000k","now":2031,"out":{"text":"1000k","facets":[]}}
+{"in":")1.5tỷ đồng about 2.500.000 km ","now":2024,"out":{"text":"about 2.500.000 km","facets":[{"kind":"priceMax","value":1500000000,"source":")1.5tỷ đồng","explicit":false}],"priceMax":1500000000}}
+{"in":"duoi 700000 ","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":700000,"source":"duoi 700000","explicit":true}],"priceMax":700000}}
+{"in":"w underunder3 minimum m2.500.000 ","now":2031,"out":{"text":"w underunder3 minimum m2.500.000","facets":[]}}
+{"in":"KM 700000< TỶ ( 2020 KHOẢNG","now":2024,"out":{"text":"KM 700000 < TỶ ( KHOẢNG","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"MINIMUM 12.000","now":2024,"out":{"text":"MINIMUM 12.000","facets":[]}}
+{"in":"from₫ hondainch duoi ","now":2026,"out":{"text":"from₫ hondainch duoi","facets":[]}}
+{"in":"constructor or older ","now":2031,"out":{"text":"constructor or older","facets":[]}}
+{"in":"m or newer2027 2.500 ","now":2026,"out":{"text":"m or newer2027 2.500","facets":[]}}
+{"in":"over>₫aboveđồngor older duoi","now":2026,"out":{"text":"over > ₫aboveđồngor older duoi","facets":[]}}
+{"in":"3starting at vnd 198050000( ","now":2024,"out":{"text":"3starting at vnd 198050000(","facets":[]}}
+{"in":"m2 minimum12.000","now":2024,"out":{"text":"m2 minimum12.000","facets":[]}}
+{"in":"underty trở xuống49999 inch tr ( ","now":2026,"out":{"text":"underty trở xuống49999 inch tr (","facets":[]}}
+{"in":"10 12.000 or newer million )or newer","now":2026,"out":{"text":"10 12.000 or newer million )or newer","facets":[]}}
+{"in":"( \"2027tỷ ","now":2031,"out":{"text":"( \"2027tỷ","facets":[]}}
+{"in":"constructor 5tr trở xuống ( \" >","now":2026,"out":{"text":"constructor ( \" >","facets":[{"kind":"priceMax","value":5000000,"source":"5tr trở xuống","explicit":false}],"priceMax":5000000}}
+{"in":"7b ","now":2024,"out":{"text":"7b","facets":[]}}
+{"in":"constructorít nhất ktrước >ppm ","now":2026,"out":{"text":"constructorít nhất ktrước > ppm","facets":[]}}
+{"in":"starting at year at least ","now":2024,"out":{"text":"starting at year at least","facets":[]}}
+{"in":"year tr>iphone duoi 2027","now":2026,"out":{"text":"year tr > iphone duoi 2027","facets":[]}}
+{"in":"dưới 7000005trat least ","now":2024,"out":{"text":"dưới 7000005trat least","facets":[]}}
+{"in":"≤ <3₫ at least","now":2024,"out":{"text":"≤ < 3₫ at least","facets":[]}}
+{"in":"or more . ","now":2024,"out":{"text":"or more .","facets":[]}}
+{"in":"≥ ","now":2026,"out":{"text":"≥","facets":[]}}
+{"in":"tối thiểu million ","now":2024,"out":{"text":"tối thiểu million","facets":[]}}
+{"in":"minimum","now":2024,"out":{"text":"minimum","facets":[]}}
+{"in":"2020","now":2024,"out":{"text":"","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"duoi gb5m 5mtrở lên","now":2026,"out":{"text":"duoi gb5m 5mtrở lên","facets":[]}}
+{"in":"hơn","now":2026,"out":{"text":"hơn","facets":[]}}
+{"in":"đồngw from ","now":2031,"out":{"text":"đồngw from","facets":[]}}
+{"in":"2.500.000under >= 5m1980","now":2026,"out":{"text":"2.500.000under >= 5m1980","facets":[]}}
+{"in":"ppm vnd inch ","now":2026,"out":{"text":"ppm vnd inch","facets":[]}}
+{"in":"từ","now":2026,"out":{"text":"từ","facets":[]}}
+{"in":"( 5m5trtriệu inch ~ppm ","now":2031,"out":{"text":"( 5m5trtriệu inch ~ppm","facets":[]}}
+{"in":"15.000.000Đ OR NEWER 1980 ĐỜI NHÀ>=","now":2031,"out":{"text":"15.000.000Đ OR NEWER 1980 ĐỜI NHÀ >=","facets":[]}}
+{"in":"iphonehonda > or less từ","now":2026,"out":{"text":"iphonehonda > or less từ","facets":[]}}
+{"in":"ÍT NHẤTDƯỚI ","now":2031,"out":{"text":"ÍT NHẤTDƯỚI","facets":[]}}
+{"in":"k m2 starting at tối thiểu đồng","now":2026,"out":{"text":"k m2 starting at tối thiểu đồng","facets":[]}}
+{"in":"≥ 7b trở xuốngor more ","now":2031,"out":{"text":"trở xuốngor more","facets":[{"kind":"priceMin","value":7000000000,"source":"≥ 7b","explicit":true}],"priceMin":7000000000}}
+{"in":"trở xuống gb . 12.000 2020","now":2026,"out":{"text":"trở xuống gb . 12.000","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"tầm đời 20tr. minimum b 15.000.000đhonda ","now":2031,"out":{"text":"tầm đời 20tr. minimum b 15.000.000đhonda","facets":[]}}
+{"in":"m ","now":2026,"out":{"text":"m","facets":[]}}
+{"in":"or older1995 honda 2028≤ ","now":2026,"out":{"text":"or older1995 honda 2028 ≤","facets":[]}}
+{"in":"or less 2028bkm≥ w m²","now":2024,"out":{"text":"or less 2028bkm ≥ w m²","facets":[]}}
+{"in":"or more dưới m²km at least khoảng49999 ","now":2031,"out":{"text":"or more dưới m²km at least khoảng49999","facets":[]}}
+{"in":"k . tối thiểufrom ","now":2026,"out":{"text":"k . tối thiểufrom","facets":[]}}
+{"in":"vnd 15.000.000đ 2018 ","now":2026,"out":{"text":"vnd","facets":[{"kind":"priceMax","value":15000000,"source":"15.000.000đ","explicit":false},{"kind":"year","value":2018,"source":"2018","explicit":false}],"priceMax":15000000,"year":2018}}
+{"in":"nhà trước 300k 7b≤ from over","now":2026,"out":{"text":"nhà trước 300k 7b ≤ from over","facets":[]}}
+{"in":"from ktrở xuống7b 12.000 2028 ","now":2024,"out":{"text":"from ktrở xuống7b 12.000 2028","facets":[]}}
+{"in":"2,5 khoảng min ","now":2024,"out":{"text":"2,5 khoảng min","facets":[]}}
+{"in":"2.500.000 50000 MINIMUM M<=1.5TỶ OR OLDER","now":2026,"out":{"text":"2.500.000 50000 MINIMUM M OR OLDER","facets":[{"kind":"priceMax","value":1500000000,"source":"<= 1.5TỶ","explicit":true}],"priceMax":1500000000}}
+{"in":"min over 300k starting at 1000k ","now":2031,"out":{"text":"min starting at 1000k","facets":[{"kind":"priceMin","value":300000,"source":"over 300k","explicit":true}],"priceMin":300000}}
+{"in":"(5TR) TRÊN1995 M ( ","now":2031,"out":{"text":"TRÊN1995 M (","facets":[{"kind":"priceMax","value":5000000,"source":"(5TR)","explicit":false}],"priceMax":5000000}}
+{"in":"5tr 1.5tỷ","now":2024,"out":{"text":"1.5tỷ","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"INCH BELOW > ABOUT","now":2026,"out":{"text":"INCH BELOW > ABOUT","facets":[]}}
+{"in":"1995","now":2026,"out":{"text":"","facets":[{"kind":"year","value":1995,"source":"1995","explicit":false}],"year":1995}}
+{"in":"1000kduoi","now":2024,"out":{"text":"1000kduoi","facets":[]}}
+{"in":"5tr","now":2031,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"d ( 2027 1000k70000020tr.","now":2031,"out":{"text":"d ( 1000k70000020tr.","facets":[{"kind":"year","value":2027,"source":"2027","explicit":false}],"year":2027}}
+{"in":"nhàkhoảng underconstructor ","now":2024,"out":{"text":"nhàkhoảng underconstructor","facets":[]}}
+{"in":"about btrên honda ","now":2026,"out":{"text":"about btrên honda","facets":[]}}
+{"in":"đồng(about or older 1980","now":2026,"out":{"text":"đồng(about or older 1980","facets":[]}}
+{"in":"hơn15.000.000đ","now":2026,"out":{"text":"hơn15.000.000đ","facets":[]}}
+{"in":"over khoảngtrở lên ","now":2026,"out":{"text":"over khoảngtrở lên","facets":[]}}
+{"in":"~ tr","now":2024,"out":{"text":"~ tr","facets":[]}}
+{"in":"trở xuống3 starting at or older 5mvnd ","now":2031,"out":{"text":"trở xuống3 starting at or older 5mvnd","facets":[]}}
+{"in":"at least~ ) 2.500.000từ ","now":2026,"out":{"text":"at least~ ) 2.500.000từ","facets":[]}}
+{"in":"year dưới2.500.000khoảng starting at 5tr 700000","now":2026,"out":{"text":"year dưới2.500.000khoảng starting at 5tr 700000","facets":[]}}
+{"in":"iphone10constructor2.500.000","now":2026,"out":{"text":"iphone10constructor2.500.000","facets":[]}}
+{"in":"yearor newer ","now":2024,"out":{"text":"yearor newer","facets":[]}}
+{"in":"7b trên trước 1995tối thiểu ","now":2026,"out":{"text":"7b trên trước 1995tối thiểu","facets":[]}}
+{"in":"trở xuống 2027","now":2031,"out":{"text":"trở xuống","facets":[{"kind":"year","value":2027,"source":"2027","explicit":false}],"year":2027}}
+{"in":"2020 ~ b under 1995 < ","now":2031,"out":{"text":"~ b under 1995 <","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"PPM 7B 1000K 2.500 ₫STARTING AT YEAR","now":2026,"out":{"text":"PPM 7B 1000K 2.500 ₫STARTING AT YEAR","facets":[]}}
+{"in":"or newer ≤ ","now":2024,"out":{"text":"or newer ≤","facets":[]}}
+{"in":"2018 inch or newer 1000kd ","now":2024,"out":{"text":"2018 inch or newer 1000kd","facets":[]}}
+{"in":"tầm <= ppm","now":2026,"out":{"text":"tầm <= ppm","facets":[]}}
+{"in":"constructor \"constructornhà 1995 ","now":2026,"out":{"text":"constructor \"constructornhà","facets":[{"kind":"year","value":1995,"source":"1995","explicit":false}],"year":1995}}
+{"in":"inchhonda 2.500.000trở lên 300k","now":2024,"out":{"text":"inchhonda 2.500.000trở lên","facets":[{"kind":"priceMax","value":300000,"source":"300k","explicit":false}],"priceMax":300000}}
+{"in":"from 700000 trước1.5tỷ 5tr ≥m","now":2026,"out":{"text":"from 700000 trước1.5tỷ ≥ m","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"tầm~above khoảng15.000.000đdưới or newer ","now":2026,"out":{"text":"tầm~above khoảng15.000.000đdưới or newer","facets":[]}}
+{"in":"nhà gb iphone ( ≤ 300kvnd ","now":2026,"out":{"text":"nhà gb iphone ( ≤ 300kvnd","facets":[]}}
+{"in":"49999below ","now":2031,"out":{"text":"49999below","facets":[]}}
+{"in":"20tr.19951.5tỷ","now":2026,"out":{"text":"20tr.19951.5tỷ","facets":[]}}
+{"in":", below ","now":2031,"out":{"text":", below","facets":[]}}
+{"in":"2018 TỐI THIỂU ","now":2024,"out":{"text":"2018 TỐI THIỂU","facets":[]}}
+{"in":"vndmin <=gb ","now":2026,"out":{"text":"vndmin <= gb","facets":[]}}
+{"in":"1000k ","now":2026,"out":{"text":"1000k","facets":[]}}
+{"in":"million 50000 inch","now":2026,"out":{"text":"million 50000 inch","facets":[]}}
+{"in":"trở lên under 3 3","now":2026,"out":{"text":"trở lên under 3 3","facets":[]}}
+{"in":"~ đời","now":2031,"out":{"text":"~ đời","facets":[]}}
+{"in":"or more ","now":2026,"out":{"text":"or more","facets":[]}}
+{"in":"300k 5tr overđời7b 2018 2.500.000 ","now":2026,"out":{"text":"5tr overđời7b 2.500.000","facets":[{"kind":"priceMax","value":300000,"source":"300k","explicit":false},{"kind":"year","value":2018,"source":"2018","explicit":false}],"priceMax":300000,"year":2018}}
+{"in":"<= đồng 202820207b 3at least","now":2031,"out":{"text":"<= đồng 202820207b 3at least","facets":[]}}
+{"in":"ppm ","now":2024,"out":{"text":"ppm","facets":[]}}
+{"in":"dưới >= dưới w under nghìn k ","now":2031,"out":{"text":"dưới >= dưới w under nghìn k","facets":[]}}
+{"in":"b 2028 3 ","now":2026,"out":{"text":"b 2028 3","facets":[]}}
+{"in":"km \"1.5tỷ 10 khoảng< ","now":2026,"out":{"text":"km 10 khoảng <","facets":[{"kind":"priceMax","value":1500000000,"source":"\"1.5tỷ","explicit":false}],"priceMax":1500000000}}
+{"in":"or older từ min k ","now":2026,"out":{"text":"or older từ min k","facets":[]}}
+{"in":"or oldertỷor less starting at","now":2026,"out":{"text":"or oldertỷor less starting at","facets":[]}}
+{"in":"49999 ","now":2031,"out":{"text":"49999","facets":[]}}
+{"in":"15.000.000đ k1.5tỷ >≤","now":2026,"out":{"text":"k1.5tỷ > ≤","facets":[{"kind":"priceMax","value":15000000,"source":"15.000.000đ","explicit":false}],"priceMax":15000000}}
+{"in":"/ from trên inch2020 20tr. ","now":2024,"out":{"text":"/ from trên inch2020","facets":[{"kind":"priceMax","value":20000000,"source":"20tr.","explicit":false}],"priceMax":20000000}}
+{"in":"5tr ít nhất vnd m2 ","now":2026,"out":{"text":"ít nhất vnd m2","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"min ≤ nhà . / 20tr. gb ","now":2026,"out":{"text":"min ≤ nhà . / 20tr. gb","facets":[]}}
+{"in":"tối thiểu ~≥ over 50000 ","now":2024,"out":{"text":"tối thiểu ~ ≥","facets":[{"kind":"priceMin","value":50000,"source":"over 50000","explicit":true}],"priceMin":50000}}
+{"in":"< ","now":2031,"out":{"text":"<","facets":[]}}
+{"in":"from hondađồng from min > ","now":2026,"out":{"text":"from hondađồng from min >","facets":[]}}
+{"in":"trở lên ","now":2031,"out":{"text":"trở lên","facets":[]}}
+{"in":"at least5trm2 ","now":2024,"out":{"text":"at least5trm2","facets":[]}}
+{"in":"7b ","now":2026,"out":{"text":"7b","facets":[]}}
+{"in":"DUOI2.500 ","now":2026,"out":{"text":"DUOI2.500","facets":[]}}
+{"in":"khoảng ít nhất ","now":2031,"out":{"text":"khoảng ít nhất","facets":[]}}
+{"in":"constructor 50000 from từtầm or more / ","now":2031,"out":{"text":"constructor 50000 from từtầm or more /","facets":[]}}
+{"in":") đồng 300kđời <= abouttrên","now":2024,"out":{"text":") đồng 300kđời <= abouttrên","facets":[]}}
+{"in":"honda dưới < 2027 at least ","now":2026,"out":{"text":"honda dưới < 2027 at least","facets":[]}}
+{"in":"honda minimum fromtầm₫gb ","now":2026,"out":{"text":"honda minimum fromtầm₫gb","facets":[]}}
+{"in":"1000k","now":2024,"out":{"text":"1000k","facets":[]}}
+{"in":"15.000.000đtỷ ","now":2024,"out":{"text":"15.000.000đtỷ","facets":[]}}
+{"in":"triệu(5tr) 2020starting at ","now":2024,"out":{"text":"triệu(5tr) 2020starting at","facets":[]}}
+{"in":"b 2020300k ( m² ","now":2026,"out":{"text":"b 2020300k ( m²","facets":[]}}
+{"in":"million 1.5tỷtrở xuống > ","now":2024,"out":{"text":"million 1.5tỷtrở xuống >","facets":[]}}
+{"in":"aboutppm <=b ","now":2026,"out":{"text":"aboutppm <= b","facets":[]}}
+{"in":", 1000k 3 ","now":2026,"out":{"text":", 1000k 3","facets":[]}}
+{"in":"2020 over ","now":2026,"out":{"text":"over","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false}],"year":2020}}
+{"in":"đồng / ","now":2024,"out":{"text":"đồng /","facets":[]}}
+{"in":">= trở xuống k1.5tỷ ít nhất ","now":2026,"out":{"text":">= trở xuống k1.5tỷ ít nhất","facets":[]}}
+{"in":"vnd>","now":2031,"out":{"text":"vnd >","facets":[]}}
+{"in":"WKHOẢNG TY BELOW ","now":2026,"out":{"text":"WKHOẢNG TY BELOW","facets":[]}}
+{"in":"2,5","now":2024,"out":{"text":"2,5","facets":[]}}
+{"in":"w ","now":2024,"out":{"text":"w","facets":[]}}
+{"in":"w 49999 1980 km 500002.500.000or less","now":2026,"out":{"text":"w 49999 1980 km 500002.500.000or less","facets":[]}}
+{"in":">=ppm tỷ (5tr) minimum ","now":2026,"out":{"text":">= ppm tỷ (5tr) minimum","facets":[]}}
+{"in":"trở xuống15.000.000đtriệu","now":2031,"out":{"text":"trở xuống15.000.000đtriệu","facets":[]}}
+{"in":"tầmtr m2 ","now":2024,"out":{"text":"tầmtr m2","facets":[]}}
+{"in":"5trtrở lêniphonemin 15.000.000đ ","now":2026,"out":{"text":"5trtrở lêniphonemin","facets":[{"kind":"priceMax","value":15000000,"source":"15.000.000đ","explicit":false}],"priceMax":15000000}}
+{"in":"trở xuống 1995<= 7b>=or less","now":2026,"out":{"text":"trở xuống >= or less","facets":[{"kind":"year","value":1995,"source":"1995","explicit":false},{"kind":"priceMax","value":7000000000,"source":"<= 7b","explicit":true}],"year":1995,"priceMax":7000000000}}
+{"in":". ","now":2026,"out":{"text":".","facets":[]}}
+{"in":"20tr. m ) 1000k or less 300k đời","now":2031,"out":{"text":"m ) 1000k or less 300k đời","facets":[{"kind":"priceMax","value":20000000,"source":"20tr.","explicit":false}],"priceMax":20000000}}
+{"in":"m 2.500.000đời1.5tỷ ≥ ","now":2024,"out":{"text":"m 2.500.000đời1.5tỷ ≥","facets":[]}}
+{"in":"year above w kkhoảng5tr ","now":2024,"out":{"text":"year above w kkhoảng5tr","facets":[]}}
+{"in":"2020 1995 (5tr)","now":2024,"out":{"text":"1995","facets":[{"kind":"year","value":2020,"source":"2020","explicit":false},{"kind":"priceMax","value":5000000,"source":"(5tr)","explicit":false}],"year":2020,"priceMax":5000000}}
+{"in":"2020iphone≤ nhà <= million1980 ","now":2026,"out":{"text":"2020iphone ≤ nhà <= million1980","facets":[]}}
+{"in":"<= trên 49999kmmillion 20tr.2,5 ","now":2026,"out":{"text":"<= trên 49999kmmillion 20tr.2,5","facets":[]}}
+{"in":"ít nhất 300k>","now":2026,"out":{"text":"ít nhất 300k >","facets":[]}}
+{"in":"5000012.000 tỷ ","now":2031,"out":{"text":"5000012.000 tỷ","facets":[]}}
+{"in":"d 10 700000 ) or more 49999 below ","now":2026,"out":{"text":"d 10 700000 ) or more 49999 below","facets":[]}}
+{"in":"50000 nhà iphone over \" ít nhất ","now":2026,"out":{"text":"50000 nhà iphone over \" ít nhất","facets":[]}}
+{"in":"TYBELOW 7B ","now":2024,"out":{"text":"TYBELOW 7B","facets":[]}}
+{"in":"từ below over tyor less","now":2026,"out":{"text":"từ below over tyor less","facets":[]}}
+{"in":"\" PPM","now":2026,"out":{"text":"\" PPM","facets":[]}}
+{"in":"m>=, tầm 49999 trở lên ","now":2031,"out":{"text":"m >= , tầm 49999 trở lên","facets":[]}}
+{"in":"vnd ","now":2024,"out":{"text":"vnd","facets":[]}}
+{"in":"hơn triệu 49999 5mmin triệu ","now":2031,"out":{"text":"hơn triệu 49999 5mmin triệu","facets":[]}}
+{"in":"HƠN","now":2031,"out":{"text":"HƠN","facets":[]}}
+{"in":"(5tr)từ49999 at least tầm tối thiểu hơn ","now":2026,"out":{"text":"(5tr)từ49999 at least tầm tối thiểu hơn","facets":[]}}
+{"in":"OVER ","now":2031,"out":{"text":"OVER","facets":[]}}
+{"in":"TỶ2020","now":2026,"out":{"text":"TỶ2020","facets":[]}}
+{"in":"5tr1000k duoi ","now":2024,"out":{"text":"5tr1000k duoi","facets":[]}}
+{"in":"trở xuống< . minimum minimum ","now":2026,"out":{"text":"trở xuống < . minimum minimum","facets":[]}}
+{"in":"5m","now":2026,"out":{"text":"5m","facets":[]}}
+{"in":"<= ≤ tỷ vndhơn ","now":2031,"out":{"text":"<= ≤ tỷ vndhơn","facets":[]}}
+{"in":"trở xuống minimum 5tr over>= m2 gb","now":2026,"out":{"text":"trở xuống minimum 5tr over >= m2 gb","facets":[]}}
+{"in":"(5tr) ","now":2026,"out":{"text":"","facets":[{"kind":"priceMax","value":5000000,"source":"(5tr)","explicit":false}],"priceMax":5000000}}
+{"in":"\"(ty vnd .2028 ","now":2031,"out":{"text":"\"(ty vnd","facets":[{"kind":"year","value":2028,"source":".2028","explicit":false}],"year":2028}}
+{"in":", 2,5 triệu ","now":2026,"out":{"text":",","facets":[{"kind":"priceMax","value":2500000,"source":"2,5 triệu","explicit":false}],"priceMax":2500000}}
+{"in":"1980dưới 5tr inch ","now":2031,"out":{"text":"1980dưới 5tr inch","facets":[]}}
+{"in":"tối thiểu ~ tầm constructor khoảng inch","now":2026,"out":{"text":"tối thiểu ~ tầm constructor khoảng inch","facets":[]}}
+{"in":"about over ","now":2026,"out":{"text":"about over","facets":[]}}
+{"in":"(5tr) trên undertrước m starting at or older ","now":2026,"out":{"text":"trên undertrước m starting at or older","facets":[{"kind":"priceMax","value":5000000,"source":"(5tr)","explicit":false}],"priceMax":5000000}}
+{"in":"kmfromduoiat least .","now":2026,"out":{"text":"kmfromduoiat least .","facets":[]}}
+{"in":"₫ ","now":2026,"out":{"text":"₫","facets":[]}}
+{"in":"or newer trước. above duoi 1000k","now":2031,"out":{"text":"or newer trước. above duoi 1000k","facets":[]}}
+{"in":"trên 2.500 m m2 or older 5m","now":2031,"out":{"text":"trên 2.500 m m2 or older 5m","facets":[]}}
+{"in":"ít nhất \" starting at1.5tỷ 1995minimum2028 ","now":2026,"out":{"text":"ít nhất \" starting at1.5tỷ 1995minimum2028","facets":[]}}
+{"in":"from m2 trở lênđờim²\"( ","now":2031,"out":{"text":"from m2 trở lênđờim²\"(","facets":[]}}
+{"in":"k","now":2031,"out":{"text":"k","facets":[]}}
+{"in":"(PPM .TRỞ LÊN <1980","now":2031,"out":{"text":"(PPM .TRỞ LÊN < 1980","facets":[]}}
+{"in":"or newer20tr. under .","now":2026,"out":{"text":"or newer20tr. under .","facets":[]}}
+{"in":"2,5 millionabout 2,5 or newer 12.000 ","now":2024,"out":{"text":"2,5 millionabout 2,5 or newer 12.000","facets":[]}}
+{"in":"below <=","now":2026,"out":{"text":"below <=","facets":[]}}
+{"in":") tối thiểu 300k5tr đời trở lên ","now":2026,"out":{"text":") tối thiểu 300k5tr đời trở lên","facets":[]}}
+{"in":"5m over 12.000 trên20tr. >= . ","now":2026,"out":{"text":"5m over 12.000 trên20tr. >= .","facets":[]}}
+{"in":"or newer iphone or newer from","now":2024,"out":{"text":"or newer iphone or newer from","facets":[]}}
+{"in":"700000 d1000k dưới /","now":2026,"out":{"text":"700000 d1000k dưới /","facets":[]}}
+{"in":",","now":2026,"out":{"text":",","facets":[]}}
+{"in":"km 2.500.000 hơn>= ≤ ","now":2024,"out":{"text":"km hơn >= ≤","facets":[{"kind":"priceMax","value":2500000,"source":"2.500.000","explicit":false}],"priceMax":2500000}}
+{"in":". 5tr at leastđời ","now":2024,"out":{"text":". at leastđời","facets":[{"kind":"priceMax","value":5000000,"source":"5tr","explicit":false}],"priceMax":5000000}}
+{"in":"1980 M2300KKM K HONDA","now":2024,"out":{"text":"1980 M2300KKM K HONDA","facets":[]}}
+{"in":"VND ","now":2026,"out":{"text":"VND","facets":[]}}
+{"in":"year honda/ ","now":2026,"out":{"text":"year honda/","facets":[]}}
+{"in":"FROMTẦM 300K HƠN ","now":2024,"out":{"text":"FROMTẦM HƠN","facets":[{"kind":"priceMax","value":300000,"source":"300K","explicit":false}],"priceMax":300000}}
+{"in":"trở lên","now":2031,"out":{"text":"trở lên","facets":[]}}
+{"in":"ty trên ,w or less","now":2031,"out":{"text":"ty trên ,w or less","facets":[]}}
+{"in":"nghìn (5m vnd từ>= )","now":2026,"out":{"text":"nghìn (5m vnd từ >= )","facets":[]}}

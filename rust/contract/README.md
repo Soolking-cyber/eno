@@ -12,6 +12,58 @@ What a server answering for eno.vn must do, taken from the TypeScript app. Both 
 | `errors.json` | error codes; the exact answers of the shared `route()` wrapper | export |
 | `rate-limits.json` | every limiter call: bucket, key expression, limit, window, strict | export |
 | `geo.json` | provinces, wards, curated districts and the numbers of the geo routes | export |
+| `concierge-lexicon.json` | what the concierge says in fixed words and the word lists that screen it, in its nine languages besides English (`src/lib/concierge/i18n/lexicon.ts`, itself generated) | export |
+| `vi-restore.json` | the tables that put the marks back on Vietnamese typed without them | export |
+| `one-tap.json` | the sentences eno offers for one tap, in both languages | export |
+| `partner-stores.json` | the shops whose offers are imported, and how each is read | export |
+| `iso-alpha3.json`, `vn-banks.json` | country codes; Vietnamese banks | export |
+| `electronics-specs.json` | the device facts a listing can have, and their values | export |
+| `landing-targets.json` | what the rail of each landing page selects by, from every `landing-target.ts` | export |
+| `robots-txt.json`, `pricing-md.json` | the answers of `/robots.txt` and `/pricing.md`, with the site's address left open | export |
+| `regulations-change-log.json` | Article 17's change log, both languages | export |
+| `openapi.json`, `openapi-sandbox.json` | the partner API's OpenAPI documents, `SPEC` and `SANDBOX_SPEC` of `src/app/api/v1/openapi.json/route.ts`; served without the line breaks | export |
+| `language-names.json`, `i18n.json` | each language's names and locale; translation instructions, place names and portable words of `src/lib/i18n` | export |
+| `taxonomy.json` | categories, facets and their words; the newest model year is 0, the server puts it in | export |
+| `rental-journey.json` | the districts a renter reads as near, by district | export |
+| `listings-districts.json`, `teacher-places.json`, `search-synonyms.json` | districts and their spellings; provinces, cities and cover areas; the words a search also means | export |
+| `guides-edition.json`, `guides.json`, `teach-guides.json` | the words no guide may have; the registries of the guides, without their bodies. They change with every guide carry | export |
+| `tools-registry.json`, `tools-content.json`, `tools-links.json` | the generated tools, their reviews and the pages they may link. They change with every tool carry | export |
+| `calls-protocol.json` | what phones and server agree on in a call: states, end reasons, limits, the fixed words of a call card | export |
+| `classroom-texts.json` | the consent texts of the classroom, whose hashes go into the records; the sentences of a voice recording | export |
+| `email-sender.json` | who every mail names as its sender | export |
+| `small-lists.json`, `retired-imports.json`, `seats-and-shelves.json`, `signup-prompt.json`, `site-identity.json`, `itinerary-data.json` | short lists and texts of one module each: eno's own shops, the emoji a message can be answered with, campaigns that may be imported, the app stores' review logins (as hashes) and the shelves no list offers, the words a sign-up beacon may count, what the site says about itself to machines, the trip planner's tables. Where Rust holds one as constants, a test compares them | export |
+| `feed.json`, `geo-places.json`, `gone-listing-ids.json`, `help-topics.json`, `hcmc-old-wards.json` | the patterns that file a partner's product and the feed's seats; places and their coordinates; listings hidden for good; help topics; the wards before 2025 | export |
+| `marketplace-guides.json`, `page-pictures.json` | the guides with a page of their own at the top of the site; the names on guide cards and charts. They change with a guide carry | export |
+| `phone-guides.json` | the buying guides for phones, each with its twin in the other language. They change with a guide carry | export |
+| `mcp-skills.json` | the skills the MCP server at `/api/mcp` offers: text, digest and size | export |
+| `teacher-names.json` | countries and languages as Intl names them on the live image, in English and Vietnamese; written anew only on Linux | export |
+| `publish-refusals.json`, `sandbox.json` | why a listing is refused, as partners read it; the sample data of the partner API's sandbox | export |
+| `auth-md.json`, `vertex-search.json` | the answer of `GET /auth.md`, with the site's and the MCP server's address left open; the preamble the AI search sends with every concierge question | export |
+| `district-words.json`, `job-listing.json` | the words by which a search is read as a district; the job boards, their places and the screen of a hiring post's text | export |
+| `llms-txt.json` | the long texts of `/llms.txt` and its section files, with the site's address left open. Its guides section changes with a guide carry | export |
+| `mt-job.json` | the patterns and word lists by which the daily listing translation judges a text and its translation | export |
+| `classroom-report.json` | what the model is told before it writes the report of a practice session, the shape of its answer, and the ready-made avatars | export |
+| `concierge-brief.json` | what the concierge's model is told and the shape of its answer, for both brains (the order of the keys counts); the shelves it may open. The newest model year is `{MAX_YEAR}`, the server puts it in | export |
+| `promo-slides.json` | the slides of the home banner: where each leads, its picture for phones, the texts for it and the advertiser | export |
+| `mt-words.json` | the units, currencies, forbidden words and word lists by which that translation judges the newer listing languages | export |
+| `ad-banned.json`, `admin-macros.json` | the word lists and patterns of the advertising screen; the moderation messages a person can be sent | export |
+| `brand-icons.json` | slug and title of every logo of the npm package `simple-icons`, without its drawing; changes only when that package is updated | export |
+| `partner-shops.json` | the partner shops: whose unread chats eno's team counts, the page with each one's return policy, its own website | export |
+| `price-rules.json` | the shelves that get a price band without a model and what it is keyed on; the version of the price-alert notice. Rust holds them as constants, tests compare them | export |
+| `teacher-photo-check.json`, `listing-photo.json` | what the AI is told before it looks at a teacher's profile photo or a listing's photo, the shape of its answer, and what the seller is told | export |
+| `chat-lines.json`, `dispute-copy.json` | the lines the server writes into a chat; what a dispute case tells the people in it | export |
+| `publish-words.json`, `product-feed.json` | the words that keep a listing from being published; Google's category of each shelf and what stays out of the product feed | export |
+| `picker-provinces.json`, `compliance-texts.json` | the provinces of the picker with their official codes; the seller's declaration and the answers to a refused publishing | export |
+| `teacher-import.json` | what the model is told before it reads a teacher's CV, and the shape its answer must have | export |
+| `enforcement-notices.json` | what a seller is told about each step of the enforcement ladder | export |
+| `severe-abuse-words.json` | the words of severe abuse no text on the site may have, by kind, and those that count only with their accents | export |
+| `guide-tickets.json` | the tour or ticket under a travel guide, by guide; constants in Rust, and a test compares them | export |
+| `teacher-import-notice.json` | the words beside "Read my CV", whose hash goes into the consent record | export |
+| `ui-strings.json` | every English text of the interface, as the nightly translation job reads it. It changes with the site's wording | export |
+| `model-lineage.json`, `school-logos.json` | the lines and spellings of each brand's models; the logo tiles of the schools. Both from generated files | export |
+| `moderation-prompt.json` | what the AI is told before it judges a listing, in the three pieces around the words of the caller and the seller; the server writes the title and the description as JSON text, quotes included | export |
+| `call-telemetry-cases.json` | judged call measurements; `src/lib/calls/telemetry.contract.test.ts` holds the TypeScript to them too | recorded |
+| `job-reply-cases.json` | replies of teachers to the jobs desk, and whether each is a stop, a wish to go on, or perhaps a stop; `src/lib/teachers/job-dms/replies.contract.test.ts` holds the TypeScript to them too | recorded |
 | `sources.json` | a fingerprint, without comments, of each ported route file and the library files it runs. When one changes, `--check` names the Rust file that must follow; then export again | export |
 | `geo-cases.json` | made-up requests, outside answers and rows in; the answer, calls and stored row of the TypeScript handlers out. `rust/crates/eno-geo/tests/cases.rs` replays them | export |
 | `documents.json` | answers that depend on nothing in the request, as the route gives them | export |
@@ -32,7 +84,8 @@ What a server answering for eno.vn must do, taken from the TypeScript app. Both 
     bun scripts/contract/local.ts --serve      # keep one TypeScript server up and print what a second server needs
     bun scripts/contract/run.ts <A> <B> rust/contract/cases/geo-fx.json --upstream-a=<url> --upstream-b=<url>
 
-A plain `--check` names, but passes, a change in `content-lists.json` and in a limit whose bucket no Rust source writes as a string. Once a
+A plain `--check` names, but passes, a change in `content-lists.json`, `guides.json`, `teach-guides.json`, `marketplace-guides.json`,
+`phone-guides.json`, `page-pictures.json`, `tools-registry.json`, `tools-content.json`, `model-lineage.json`, `school-logos.json` and `ui-strings.json`, in the guides section of `llms-txt.json`, and in a limit whose bucket no Rust source writes as a string. Once a
 route with a limit is ported, that limit is a rule. The crate `eno-guard` compiles `guard.json`, `http.json`, `errors.json` and
 `content-lists.json` in, so export again when you build for a release.
 

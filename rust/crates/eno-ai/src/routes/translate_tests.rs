@@ -12,7 +12,6 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use axum::body::Body;
 use axum::handler::Handler;
 use axum::routing::{MethodRouter, any_service};
-use eno_core::cx::Config;
 use eno_db::{DbConfig, RoleCheck};
 use js_compat::json::stringify;
 use sha1::{Digest, Sha1};
@@ -242,21 +241,18 @@ async fn left(db: &Db, seeds: &HashSet<String>) -> (String, Value, Value) {
     (stringify(&rows).unwrap(), json!(kv), json!(rl))
 }
 
-fn cx(db: &Db, azure: Option<&str>) -> Cx {
+fn config(azure: Option<&str>) -> Arc<Config> {
     let mut values = Vec::new();
     if let Some(endpoint) = azure {
         values.push(("AZURE_TRANSLATOR_KEY".to_owned(), "k".to_owned()));
         values.push(("AZURE_TRANSLATOR_ENDPOINT".to_owned(), endpoint.to_owned()));
     }
-    Cx {
-        db: db.clone(),
-        config: Arc::new(Config::new(values)),
-    }
+    Arc::new(Config::new(values))
 }
 
 /// The router as the service mounts it.
-fn site(cx: Cx) -> MethodRouter {
-    any_service(routes().with_state(cx))
+fn site(db: &Db, config: Arc<Config>) -> MethodRouter {
+    any_service(routes(db.clone(), config))
 }
 
 /// A request as the guard hands it on.
@@ -309,9 +305,8 @@ async fn replay(db: &Db, admin: &mut PgConnection, case: &Value, keyed: bool) ->
 
     let world = Arc::new(Mutex::new(World::default()));
     let endpoint = azure_server(world.clone());
-    let cx = cx(db, keyed.then_some(endpoint.as_str()));
     // One router a case, and with it one translator.
-    let site = site(cx);
+    let site = site(db, config(keyed.then_some(endpoint.as_str())));
     let (steps, got) = (runs(&case["steps"]), runs(&case["got"]));
     for (n, (step, want)) in steps.iter().zip(&got).enumerate() {
         let at = format!("{name} step {n}");
@@ -415,9 +410,9 @@ async fn numbers_only_javascript_reads_fail_like_broken_json() {
                 .role_check(RoleCheck::Off),
         )
         .unwrap();
-        let cx = cx(&db, None);
+        let translator = translator(&db, &config(None));
         let request = Request::new(Body::from(body));
-        let response = answer(db, translator(&cx), "1".into(), request).await;
+        let response = answer(db, translator, "1".into(), request).await;
         assert_eq!(response.status(), StatusCode::INTERNAL_SERVER_ERROR);
     }
 }
@@ -440,8 +435,8 @@ fn only_falsy_values_that_are_no_string_are_echoed() {
 
 #[tokio::test]
 async fn other_methods_are_answered_as_next_does() {
-    let config = DbConfig::new("postgresql://postgres@127.0.0.1:1/none").unwrap();
-    let site = site(cx(&Db::open(&config).unwrap(), None));
+    let away = DbConfig::new("postgresql://postgres@127.0.0.1:1/none").unwrap();
+    let site = site(&Db::open(&away).unwrap(), config(None));
     for (method, status, allow) in [
         ("OPTIONS", 204, Some("OPTIONS, POST")),
         ("GET", 405, None),

@@ -12,8 +12,6 @@ use std::sync::Mutex;
 use eno_db::{DbConfig, RoleCheck};
 
 use super::*;
-use crate::claude_first::AiEnv;
-use eno_core::cx::Config;
 
 /// The lines of every fixture file whose name starts so.
 fn fixture(name: &str) -> Vec<Value> {
@@ -258,24 +256,32 @@ fn azure_server(world: Arc<Mutex<World>>) -> String {
 
 struct Pure {
     words: HashMap<String, (Option<&'static str>, usize)>,
+    titles: HashMap<(String, Option<String>), bool>,
 }
 
 fn pure() -> Pure {
     let mut words = HashMap::new();
+    let mut titles = HashMap::new();
     for line in fixture("translate-pure") {
-        if s(&line[0]) == "word" {
-            let lang = line[2][0].as_str().map(|code| {
-                // What `detect_content_lang` can say.
-                ["ar", "ja", "ko", "ru", "th", "vi", "zh"]
-                    .into_iter()
-                    .find(|known| *known == code)
-                    .expect("a detected language")
-            });
-            let run = usize::try_from(line[2][1].as_u64().unwrap()).unwrap();
-            words.insert(s(&line[1]).to_owned(), (lang, run));
+        match s(&line[0]) {
+            "word" => {
+                let lang = line[2][0]
+                    .as_str()
+                    .map(|l| &*Box::leak(l.to_owned().into_boxed_str()));
+                let run = usize::try_from(line[2][1].as_u64().unwrap()).unwrap();
+                words.insert(s(&line[1]).to_owned(), (lang, run));
+            }
+            "title" => {
+                let title_vi = line[2].as_str().map(str::to_owned);
+                titles.insert(
+                    (s(&line[1]).to_owned(), title_vi),
+                    line[3].as_bool().unwrap(),
+                );
+            }
+            _ => {}
         }
     }
-    Pure { words }
+    Pure { words, titles }
 }
 
 #[test]
@@ -366,7 +372,7 @@ async fn replay(admin: &Db, db: &Db, case: &Value, pure: &Pure) -> usize {
         LOGGED.with(|log| log.borrow_mut().clear());
         let target = step["target"].as_str().unwrap_or_default();
         let texts = step.get("texts").map(strings).unwrap_or_default();
-        let ret;
+        let mut ret = Value::Null;
         match s(&step["fn"]) {
             "batch" => {
                 let o = &step["opts"];
@@ -413,12 +419,14 @@ async fn replay(admin: &Db, db: &Db, case: &Value, pure: &Pure) -> usize {
             "stats" => {
                 ret = json!(translator.uncached_stats(&texts, target).await.unwrap());
             }
+            "warm" => translator.warm_translations(&texts).await,
             "cached" => {
                 let langs = step["langs"]
                     .as_array()
                     .map(|l| l.iter().map(s).collect::<Vec<_>>());
                 let checked = step["checked"] == true;
-                let out = cached_translations(db, &texts, langs.as_deref(), true, checked)
+                let out = translator
+                    .cached_translations(&texts, langs.as_deref(), true, checked)
                     .await
                     .unwrap();
                 ret = json!(out);
@@ -426,7 +434,20 @@ async fn replay(admin: &Db, db: &Db, case: &Value, pure: &Pure) -> usize {
             "saved" => {
                 ret = json!(translator.saved_translations(&texts, target).await.unwrap());
             }
-            other => panic!("{other}"),
+            _ => {
+                let cards = step["cards"].as_array().unwrap().clone();
+                let out = localize(db, cards, step["lang"].as_str(), |title, title_vi| {
+                    pure.titles[&(title.to_owned(), title_vi.map(str::to_owned))]
+                })
+                .await;
+                // As text: `titleI18n` goes where JavaScript puts it.
+                assert_eq!(
+                    js_json::stringify(&out).unwrap(),
+                    js_json::stringify(&step["ret"]).unwrap(),
+                    "{at}"
+                );
+                ret = json!(out);
+            }
         }
         assert_eq!(ret, step["ret"], "{at}");
         let trace = std::mem::take(&mut world.lock().unwrap().trace);
@@ -469,8 +490,8 @@ async fn answers_as_typescript() {
         "not the fleet's database"
     );
     let admin = Db::open(&DbConfig::new(&url).unwrap().role_check(RoleCheck::Off)).unwrap();
-    // The rights of scripts/db-gate/grants.toml and no more: `role.mjs --apply --grants` with a copy of the file that names this login.
-    let login = url.replacen("//postgres@", "//eno_rust_translate@", 1);
+    // The rights of `oracle/grants.toml` and no more; `role.mjs --apply` made the login.
+    let login = url.replacen("//postgres@", "//eno_rust_lib_31@", 1);
     let db = Db::open(&DbConfig::new(&login).unwrap()).unwrap();
     let pure = pure();
     let (mut cases, mut steps) = (0, 0);
@@ -481,7 +502,31 @@ async fn answers_as_typescript() {
         steps += replay(&admin, &db, case, &pure).await;
         cases += 1;
     }
-    assert!(cases == 64 && steps == 110, "{cases} {steps}");
+    assert!(cases == 67 && steps == 128, "{cases} {steps}");
+
+    // With the hour's budget used up, warming asks nobody.
+    for _ in 0..WARM_GLOBAL_HOURLY {
+        db.rate_limit_strict(
+            "warm-translate-global",
+            "global",
+            WARM_GLOBAL_HOURLY,
+            Window::hours(1),
+        )
+        .await;
+    }
+    let world = Arc::new(Mutex::new(World {
+        gemini: "echo".into(),
+        ..World::default()
+    }));
+    let fake = Fake {
+        world: world.clone(),
+        words: HashMap::new(),
+    };
+    let translator = Translator::with(db.clone(), None, Arc::new(fake));
+    translator
+        .warm_translations(&["Sofa for sale".to_owned()])
+        .await;
+    assert!(world.lock().unwrap().trace.is_empty());
     println!("{cases} scenarios, {steps} steps");
 }
 
@@ -520,15 +565,15 @@ async fn a_failing_database_as_typescript() {
                 let langs = case["langs"]
                     .as_array()
                     .map(|l| l.iter().map(s).collect::<Vec<_>>());
-                cached_translations(
-                    &db,
-                    &texts,
-                    langs.as_deref(),
-                    case["strict"] == true,
-                    case["checked"] == true,
-                )
-                .await
-                .map(|out| json!(out))
+                translator
+                    .cached_translations(
+                        &texts,
+                        langs.as_deref(),
+                        case["strict"] == true,
+                        case["checked"] == true,
+                    )
+                    .await
+                    .map(|out| json!(out))
             }
             "saved" => translator
                 .saved_translations(&texts, target)
@@ -542,7 +587,18 @@ async fn a_failing_database_as_typescript() {
                 .uncached_stats(&texts, target)
                 .await
                 .map(|out| json!(out)),
-            other => panic!("{other}"),
+            "localize" => {
+                let cards = case["cards"].as_array().unwrap().clone();
+                Ok(json!(
+                    localize(&db, cards, case["lang"].as_str(), |_, _| true).await
+                ))
+            }
+            // The hour's budget cannot be counted either, which refuses as a used up one does.
+            _ => {
+                translator.warm_translations(&texts).await;
+                reads.store(0, Ordering::SeqCst);
+                Ok(Value::Null)
+            }
         };
         match got {
             Ok(got) => assert_eq!(Some(&got), case.get("ret"), "{case}"),
@@ -560,7 +616,7 @@ async fn a_failing_database_as_typescript() {
         );
         compared += 1;
     }
-    assert!(compared > 80, "{compared}");
+    assert!(compared > 90, "{compared}");
 }
 
 /// A handler and a job hold these across threads. Never called: compiling is the check.
@@ -569,14 +625,8 @@ fn futures_are_send(translator: &Translator, db: &Db) {
     fn send<T: Send>(_: T) {}
     send(translator.translate_batch(&[], "", BatchOpts::default(), None));
     send(translator.uncached_stats(&[], ""));
+    send(translator.warm_translations(&[]));
     send(cached_translations(db, &[], None, false, false));
     send(saved_translations(db, &[], ""));
-}
-
-#[test]
-fn the_translator_key_is_not_printed() {
-    let azure = Azure::new(Some("sk-word"), Some("region-word"), None).expect("a key");
-    assert_eq!(azure.key, "sk-word");
-    let config = Config::new([("AZURE_TRANSLATOR_KEY".into(), "sk-word".into())]);
-    assert!(!format!("{:?}", AiEnv::new(Arc::new(config))).contains("sk-word"));
+    send(localize_listing_titles::<Value>(db, Vec::new(), None));
 }

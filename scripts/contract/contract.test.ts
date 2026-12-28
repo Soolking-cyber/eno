@@ -22,6 +22,15 @@ const script = (file: string, ...args: string[]) => spawnSync(process.execPath, 
 const tmp = mkdtempSync(join(tmpdir(), 'eno-contract-test-'))
 afterAll(() => rmSync(tmp, { recursive: true, force: true }))
 
+/** A limit of a bucket no Rust file names today, and the same with another number: which ones are left changes with every ported route. */
+function unusedLimit(): [string, string] {
+  const rust = namedInRust()
+  for (const [site, head, bucket, limit] of readFileSync(`${OUT}/rate-limits.json`, 'utf8').matchAll(/("bucket":"([^"]+)","key":"[^"]*","limit":)(\d+)/g)) {
+    if (!rust.has(bucket)) return [site, `${head}${Number(limit) + 1}`]
+  }
+  throw new Error('Rust names every limit: this case can go')
+}
+
 describe('the committed contract', () => {
   it('says what the code does', () => {
     const r = script('export.ts', '--check')
@@ -117,7 +126,7 @@ describe('the committed contract', () => {
 
   it.each([
     ['content-lists.json', /"pageLists": ?\[\s*\[\s*"/, '$&a-page-that-is-gone","'],
-    ['rate-limits.json', '"bucket":"track-view","key":"clientIp(req)","limit":240', '"bucket":"track-view","key":"clientIp(req)","limit":241'],
+    ['rate-limits.json', ...unusedLimit()],
   ])('--check names a change of content, or of a limit Rust does not have, and passes; --strict does not: %s', (file, from, to) => {
     const plain = checkWith(file, from, to)
     expect(plain.stdout + plain.stderr).toContain(file)

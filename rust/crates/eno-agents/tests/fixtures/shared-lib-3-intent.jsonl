@@ -1,0 +1,752 @@
+{"q":"phòng trọ quận 7 giá rẻ","out":[{"category":"rentals","sort":"price-low"},"quận 7",["rentals","cheapest first"]]}
+{"q":"phòng trọ quận 7, giá dưới 6.000.000 đồng/tháng","out":[{"category":"rentals","price_max":6000000},"quận 7",["rentals","up to 6,000,000 đ"]]}
+{"q":"room district 7 under 6 million","out":[{"price_max":6000000},"room district 7",["up to 6,000,000 đ"]]}
+{"q":"looking for a cheap room for rent in district 7","out":[{"type":"rent","category":"rentals","sort":"price-low"},"a in district 7",["for rent","rentals","cheapest first"]]}
+{"q":"apartment for rent with car parking district 2","out":[{"type":"rent"},"apartment with car parking district 2",["for rent"]]}
+{"q":"thuê xe 7 chỗ có tài xế","out":[{},"thuê xe 7 chỗ có tài xế",[]]}
+{"q":"sim thuê bao trả sau","out":[{},"sim thuê bao trả sau",[]]}
+{"q":"khai thue","out":[{},"khai thue",[]]}
+{"q":"laptop max 20tr","out":[{},"laptop max 20tr",[]]}
+{"q":"iphone 8 - 10 triệu","out":[{},"iphone 8 - 10 triệu",[]]}
+{"q":"phòng trọ 3.000.000 - 5.000.000 đ","out":[{"category":"rentals","price_min":3000000,"price_max":5000000},"",["rentals","3,000,000 đ to 5,000,000 đ"]]}
+{"q":"căn hộ từ 1.5 đến 2.250 tỷ","out":[{"price_min":1500000000,"price_max":2250000000},"căn hộ",["1,500,000,000 đ to 2,250,000,000 đ"]]}
+{"q":"thuê nhà dưới 5 triệu đồng tháp","out":[{"type":"rent","price_max":5000000},"nhà đồng tháp",["for rent","up to 5,000,000 đ"]]}
+{"q":"căn hộ dưới 3 tỷ đồng phú nhuận","out":[{"price_max":3000000000},"căn hộ phú nhuận",["up to 3,000,000,000 đ"]]}
+{"q":"2 cho thuê phòng","out":[{"type":"rent","category":"rentals"},"2",["for rent","rentals"]]}
+{"q":"thuê xe máy điện quận 1","out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"quận 1",["for rent","electric scooter rentals"]]}
+{"q":"bicycle rental hanoi","out":[{"type":"rent","category":"rentals","subcategory":"bicycle-rental"},"hanoi",["for rent","bicycle rentals"]]}
+{"q":"for rent for rent rent","out":[{"type":"rent"},"",["for rent"]]}
+{"q":"Tôi cần tìm nhà","out":[{},"nhà",[]]}
+{"q":"xe từ 2,01 triệu đến 2,02 triệu","out":[{"price_min":2009999.9999999998,"price_max":2020000},"xe",["2,010,000 đ to 2,020,000 đ"]]}
+{"q":"from 5 to 3 million","out":[{},"from 5 to 3 million",[]]}
+{"q":"tu 10k den 20k","out":[{},"tu 10k den 20k",[]]}
+{"q":"từ 100k đến 200k","out":[{"price_min":100000,"price_max":200000},"",["100,000 đ to 200,000 đ"]]}
+{"q":"honda 2020 dưới 20tr","out":[{"price_max":20000000},"honda 2020",["up to 20,000,000 đ"]]}
+{"q":"price under 5 million","out":[{"price_max":5000000},"",["up to 5,000,000 đ"]]}
+{"q":"giá dưới   5   triệu 2019","out":[{"price_max":5000000},"2019",["up to 5,000,000 đ"]]}
+{"q":"văn phòng cho thuê","out":[{"type":"rent"},"văn phòng",["for rent"]]}
+{"q":"cho thuê văn phòng phòng","out":[{"type":"rent"},"văn phòng phòng",["for rent"]]}
+{"q":"rooms nha trang for rent","out":[{"type":"rent"},"rooms nha trang",["for rent"]]}
+{"q":"phòng ngủ cho thuê","out":[{"type":"rent"},"phòng ngủ",["for rent"]]}
+{"q":"","out":[{},"",[]]}
+{"q":" ","out":[{},"",[]]}
+{"q":"⁠a","out":[{},"a",[]]}
+{"q":"a ,,; ; b","out":[{},"a, b",[]]}
+{"q":"- x -","out":[{},"x",[]]}
+{"q":"a , b","out":[{},"a, b",[]]}
+{"q":"rẻ rẻ","out":[{"sort":"price-low"},"rẻ",["cheapest first"]]}
+{"q":"I'm looking for sofa","out":[{},"sofa",[]]}
+{"q":"ＦＯＲ rent","out":[{"type":"rent"},"ＦＯＲ",["for rent"]]}
+{"q":"KTX for Rent","out":[{"type":"rent"},"KTX",["for rent"]]}
+{"q":"min 5tr max 9tr","out":[{},"min 5tr max 9tr",[]]}
+{"q":"dưới 5tr trên 9tr","out":[{},"dưới 5tr trên 9tr",[]]}
+{"q":"under 5m rent","out":[{"type":"rent","price_max":5000000},"",["for rent","up to 5,000,000 đ"]]}
+{"q":"under 6 million per month","out":[{"price_max":6000000},"",["up to 6,000,000 đ"]]}
+{"q":"6 million a month","out":[{},"6 million a month",[]]}
+{"q":"đồng xoài đồng nai 5tr","out":[{},"đồng xoài đồng nai 5tr",[]]}
+{"q":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx under 5 million","out":[{},"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx under 5 million",[]]}
+{"q":"5.000.000 to 9.000.000","out":[{"price_min":5000000,"price_max":9000000},"",["5,000,000 đ to 9,000,000 đ"]]}
+{"q":"low cost flat","out":[{"sort":"price-low"},"flat",["cheapest first"]]}
+{"q":"phong tro 2 trieu","out":[{"category":"rentals"},"2 trieu",["rentals"]]}
+{"q":"5 vnd vnd giá ; đồng ","out":[{},"5 vnd vnd giá; đồng",[]]}
+{"q":"rooms5 thuêcarsmillion ","out":[{},"rooms5 thuêcarsmillion",[]]}
+{"q":"cần thuêmaxcần thuê iphone 15 3,5 2.250 tỷ","out":[{},"cần thuêmaxcần thuê iphone 15 3,5 2.250 tỷ",[]]}
+{"q":"rental ","out":[{"type":"rent"},"",["for rent"]]}
+{"q":"9.000.000 đxe điện tìm trên căn hộ 6tr ","out":[{},"9.000.000 đxe điện tìm trên căn hộ 6tr",[]]}
+{"q":"1.5 tỷthuê apartmentxe máy ô tô","out":[{},"1.5 tỷthuê apartmentxe máy ô tô",[]]}
+{"q":"quận 7 ⁠ ; ","out":[{},"quận 7",[]]}
+{"q":"apartment vnd rental mincăn hộ thuê","out":[{"type":"rent"},"apartment vnd mincăn hộ thuê",["for rent"]]}
+{"q":"xe điện 5 triệu thuêfor rent ","out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"5 triệu thuêfor",["for rent","electric scooter rentals"]]}
+{"q":"dưới ⁠ 500k 2020xe đạp ","out":[{},"dưới 500k 2020xe đạp",[]]}
+{"q":"VĂN ⁠ VND RENTALFOR RENT ","out":[{"type":"rent"},"VĂN VND RENTALFOR",["for rent"]]}
+{"q":"carsk 500k nhà","out":[{},"carsk 500k nhà",[]]}
+{"q":". .đồng cheap 5 xe máy honda ","out":[{"sort":"price-low"},"đồng 5 xe máy honda",["cheapest first"]]}
+{"q":"10 PHÒNG ","out":[{},"10 PHÒNG",[]]}
+{"q":"2.250 tỷroomcheap văn nhà a month ","out":[{},"2.250 tỷroomcheap văn nhà a month",[]]}
+{"q":"rental ","out":[{"type":"rent"},"",["for rent"]]}
+{"q":"million apartmentbetweengiá rẻ cheap ô tô cần thuê ","out":[{"sort":"price-low"},"million apartmentbetweengiá cheap ô tô cần thuê",["cheapest first"]]}
+{"q":"a month 5 rẻ rental xe điện million ","out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental","sort":"price-low"},"a month 5 million",["for rent","electric scooter rentals","cheapest first"]]}
+{"q":"iphone 15millionvăn thuê cho thuêcho thuê and ","out":[{},"iphone 15millionvăn thuê cho thuêcho thuê and",[]]}
+{"q":"THUÊ","out":[{},"THUÊ",[]]}
+{"q":"vnd căn hộ 9.000.000 đcheap ","out":[{},"vnd căn hộ 9.000.000 đcheap",[]]}
+{"q":"– ","out":[{},"",[]]}
+{"q":"min for rent phòng mỗi tháng min 2020","out":[{"type":"rent","category":"rentals"},"min mỗi tháng min 2020",["for rent","rentals"]]}
+{"q":"rental văn thuê xe đạp per month ","out":[{"type":"rent","category":"rentals","subcategory":"bicycle-rental"},"văn thuê per month",["for rent","bicycle rentals"]]}
+{"q":"xe máy find me 6tr quận 7 - ","out":[{},"xe máy find me 6tr quận 7",[]]}
+{"q":", millionmaxper month 5 ","out":[{},"millionmaxper month 5",[]]}
+{"q":"2.250 tỷ xe điện ","out":[{},"2.250 tỷ xe điện",[]]}
+{"q":"PHÒNG . PER MONTH2020","out":[{},"PHÒNG. PER MONTH2020",[]]}
+{"q":"đồng tháp ","out":[{},"đồng tháp",[]]}
+{"q":"đồng⁠ rental to ","out":[{"type":"rent"},"đồng to",["for rent"]]}
+{"q":"– DƯỚI ","out":[{},"DƯỚI",[]]}
+{"q":"-giá hondacho thuê honda ","out":[{},"giá hondacho thuê honda",[]]}
+{"q":"3,5 a monthquận 7cần thuê rẻ cho thuê ","out":[{"type":"rent","sort":"price-low"},"3,5 a monthquận 7cần thuê",["for rent","cheapest first"]]}
+{"q":"1.5 tỷ -thue quận 7 văn carsmax ","out":[{},"1.5 tỷ -thue quận 7 văn carsmax",[]]}
+{"q":"i need giárentunder nhàquận 7500k ","out":[{},"giárentunder nhàquận 7500k",[]]}
+{"q":"thue ô tô 2.250 tỷ","out":[{},"thue ô tô 2.250 tỷ",[]]}
+{"q":"i need 6.000.000 cars","out":[{},"6.000.000 cars",[]]}
+{"q":"district 2 /tháng phòng từ văn i need","out":[{},"district 2 /tháng phòng từ văn i need",[]]}
+{"q":"dưới tìm⁠ 3,5 ","out":[{},"dưới tìm 3,5",[]]}
+{"q":"5 triệu 5 and ","out":[{},"5 triệu 5 and",[]]}
+{"q":"AND","out":[{},"AND",[]]}
+{"q":"; max đếnô tô","out":[{},"max đếnô tô",[]]}
+{"q":"HONDA I NEED ","out":[{},"HONDA I NEED",[]]}
+{"q":"VND THUE THUEFIND ME FIND ME , ","out":[{},"VND THUE THUEFIND ME FIND ME",[]]}
+{"q":"thuê i need 6.000.000 ô tô ","out":[{},"thuê i need 6.000.000 ô tô",[]]}
+{"q":"rooms","out":[{},"rooms",[]]}
+{"q":"million ","out":[{},"million",[]]}
+{"q":"cần thuê apartment 500krẻ per monthscooter – ","out":[{},"cần thuê apartment 500krẻ per monthscooter",[]]}
+{"q":"6.000.000 phòng ","out":[{},"6.000.000 phòng",[]]}
+{"q":"dưới ","out":[{},"dưới",[]]}
+{"q":"phòng trọ ; max . phòng trọ2 ","out":[{"category":"rentals"},"max. phòng trọ2",["rentals"]]}
+{"q":". cần thuê price a month apartmentrẻ quận 7","out":[{},"cần thuê price a month apartmentrẻ quận 7",[]]}
+{"q":"cần thuê 6tr 6.000.000 ","out":[{},"cần thuê 6tr 6.000.000",[]]}
+{"q":"phòng rẻ for rentphòng 10 ","out":[{"sort":"price-low"},"phòng for rentphòng 10",["cheapest first"]]}
+{"q":"cheap mỗi tháng ","out":[{"sort":"price-low"},"mỗi tháng",["cheapest first"]]}
+{"q":"6tr rẻ ","out":[{"sort":"price-low"},"6tr",["cheapest first"]]}
+{"q":"⁠ ","out":[{},"",[]]}
+{"q":"rẻ ","out":[{"sort":"price-low"},"",["cheapest first"]]}
+{"q":"10 vnd đến ô tô văn scooter cho thuê","out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental"},"10 vnd đến ô tô văn",["for rent","motorbike rentals"]]}
+{"q":"2020 cheap under ","out":[{"sort":"price-low"},"2020 under",["cheapest first"]]}
+{"q":"3 5 k to căn hộ over từ ","out":[{},"3 5 k to căn hộ over từ",[]]}
+{"q":"XE ĐIỆN 6.000.000 BETWEEN CĂN HỘ NHÀ 1.5 TỶ ĐỒNG","out":[{},"XE ĐIỆN 6.000.000 BETWEEN CĂN HỘ NHÀ 1.5 TỶ ĐỒNG",[]]}
+{"q":"over dưới from room ","out":[{},"over dưới from room",[]]}
+{"q":"and ","out":[{},"and",[]]}
+{"q":"văn for rent đồng tháp quận 7 nhà iphone 15min ","out":[{"type":"rent"},"văn đồng tháp quận 7 nhà iphone 15min",["for rent"]]}
+{"q":"3  i needroom ","out":[{},"3 i needroom",[]]}
+{"q":"thue đồng tháp đồng 10 mỗi thángđồng tháp – ","out":[{},"thue đồng tháp đồng 10 mỗi thángđồng tháp",[]]}
+{"q":"500k – xe đạp ","out":[{},"500k – xe đạp",[]]}
+{"q":"căn hộ rentfor rent mỗi tháng 6tr max 500k ","out":[{"type":"rent"},"căn hộ rentfor mỗi tháng 6tr max 500k",["for rent"]]}
+{"q":"3 3  giá rẻ 3  i need ","out":[{"sort":"price-low"},"3 3 3 i need",["cheapest first"]]}
+{"q":"xe máy","out":[{},"xe máy",[]]}
+{"q":"thuê 10district 2 xe đạp tìm ","out":[{},"thuê 10district 2 xe đạp tìm",[]]}
+{"q":"TO XE ĐẠP MỖI THÁNG XE ĐẠP","out":[{},"TO XE ĐẠP MỖI THÁNG XE ĐẠP",[]]}
+{"q":"10 9.000.000 đ đến ","out":[{},"10 9.000.000 đ đến",[]]}
+{"q":"from cars giá rẻ ","out":[{"sort":"price-low"},"from cars",["cheapest first"]]}
+{"q":"đếngiá apartment vnd k 2020 ","out":[{},"đếngiá apartment vnd k 2020",[]]}
+{"q":"từ xe đạp 5ô tô apartment","out":[{},"từ xe đạp 5ô tô apartment",[]]}
+{"q":"min price đến 3  9.000.000 đdưới giá rẻ","out":[{"sort":"price-low"},"min price đến 3 9.000.000 đdưới",["cheapest first"]]}
+{"q":"xe máy find mevăn - ","out":[{},"xe máy find mevăn",[]]}
+{"q":"for rent 3,5 price 6tr 2 ; ","out":[{"type":"rent"},"3,5 price 6tr 2",["for rent"]]}
+{"q":"văn price ","out":[{},"văn price",[]]}
+{"q":"đồng tháp ⁠ to 6trnhà 6tr 2 ","out":[{},"đồng tháp to 6trnhà 6tr 2",[]]}
+{"q":"ô tôbetween ","out":[{},"ô tôbetween",[]]}
+{"q":"between. giá xe máynhà rẻ iphone 15","out":[{"sort":"price-low"},"between. giá xe máynhà iphone 15",["cheapest first"]]}
+{"q":"from under ","out":[{},"from under",[]]}
+{"q":"; ","out":[{},"",[]]}
+{"q":"rooms","out":[{},"rooms",[]]}
+{"q":"i need thuê đồng 10 rẻ , ","out":[{"sort":"price-low"},"thuê đồng 10",["cheapest first"]]}
+{"q":"đồng tháp ; 2020 rental 2.250 tỷ from đồng ","out":[{"type":"rent"},"đồng tháp; 2020 2.250 tỷ from đồng",["for rent"]]}
+{"q":"3  QUẬN 7 THUE 1.5 TỶ ","out":[{},"3 QUẬN 7 THUE 1.5 TỶ",[]]}
+{"q":";over nhà 3 honda price⁠ ","out":[{},"over nhà 3 honda price",[]]}
+{"q":"district 2 cheapbetween ","out":[{},"district 2 cheapbetween",[]]}
+{"q":"TÌM ","out":[{},"TÌM",[]]}
+{"q":", district 2 price 10 đồng tháp district 2 ","out":[{},"district 2 price 10 đồng tháp district 2",[]]}
+{"q":"price 2.250 tỷ xe điện ","out":[{},"price 2.250 tỷ xe điện",[]]}
+{"q":"1.5 tỷdưới cheap cho thuê ","out":[{"type":"rent","sort":"price-low"},"1.5 tỷdưới",["for rent","cheapest first"]]}
+{"q":"đồng over5phòng ","out":[{},"đồng over5phòng",[]]}
+{"q":"cars between find me 2.250 tỷ /tháng rent văn ","out":[{"type":"rent","category":"rentals","subcategory":"car-rental"},"between find me 2.250 tỷ /tháng văn",["for rent","car rentals"]]}
+{"q":"cần thuêrenti need vnd ","out":[{},"cần thuêrenti need vnd",[]]}
+{"q":"5 ","out":[{},"5",[]]}
+{"q":"– rental giá rẻ apartment from9.000.000 đ between","out":[{"type":"rent","sort":"price-low"},"apartment from9.000.000 đ between",["for rent","cheapest first"]]}
+{"q":"cars for rent giá rẻ ⁠ ","out":[{"type":"rent","category":"rentals","subcategory":"car-rental","sort":"price-low"},"",["for rent","car rentals","cheapest first"]]}
+{"q":"i need nhà 6.000.000 –- ","out":[{},"nhà 6.000.000",[]]}
+{"q":"⁠ – nhà 3,5room phòng ","out":[{},"nhà 3,5room phòng",[]]}
+{"q":"ngủ 1.5 tỷ for rent mỗi tháng","out":[{"type":"rent"},"ngủ 1.5 tỷ mỗi tháng",["for rent"]]}
+{"q":"/tháng","out":[{},"/tháng",[]]}
+{"q":"vnd ","out":[{},"vnd",[]]}
+{"q":"20206.000.000scooter under5","out":[{},"20206.000.000scooter under5",[]]}
+{"q":"2020 rẻ 10find me ","out":[{"sort":"price-low"},"2020 10find me",["cheapest first"]]}
+{"q":"to văn","out":[{},"to văn",[]]}
+{"q":"overiphone 15 min apartment ","out":[{},"overiphone 15 min apartment",[]]}
+{"q":"3,5 2ngủrooms ","out":[{},"3,5 2ngủrooms",[]]}
+{"q":"find me đến xe đạp 10 cho thuê ","out":[{"type":"rent","category":"rentals","subcategory":"bicycle-rental"},"đến 10",["for rent","bicycle rentals"]]}
+{"q":"I NEED FIND ME GIÁ ĐỒNG THÁP 6.000.000 APARTMENT PHÒNG ","out":[{},"FIND ME GIÁ ĐỒNG THÁP 6.000.000 APARTMENT PHÒNG",[]]}
+{"q":"nhà ô tô max ","out":[{},"nhà ô tô max",[]]}
+{"q":"cars district 2 2.250 tỷ price ","out":[{},"cars district 2 2.250 tỷ price",[]]}
+{"q":"per month1.5 tỷa month ⁠ ","out":[{},"per month1.5 tỷa month",[]]}
+{"q":"a monthprice 6.000.000 từ3,5 đồng million","out":[{},"a monthprice 6.000.000 từ3,5 đồng million",[]]}
+{"q":"and find merooms văn2020 under trên ","out":[{},"and find merooms văn2020 under trên",[]]}
+{"q":"per month 500k honda2020 ngủ ","out":[{},"per month 500k honda2020 ngủ",[]]}
+{"q":"overi need trênquận 7 ","out":[{},"overi need trênquận 7",[]]}
+{"q":"xe điện 6.000.000từ ","out":[{},"xe điện 6.000.000từ",[]]}
+{"q":"a month 10 , min","out":[{},"a month 10, min",[]]}
+{"q":"district 2 find me cars tìm 10","out":[{},"district 2 find me cars tìm 10",[]]}
+{"q":"vnd 1.5 tỷscooter6tr apartment under ","out":[{},"vnd 1.5 tỷscooter6tr apartment under",[]]}
+{"q":"từ . rent apartment ","out":[{"type":"rent"},"từ. apartment",["for rent"]]}
+{"q":"xe đạp k ","out":[{},"xe đạp k",[]]}
+{"q":"VĂN 10 - HONDA THUE XE ĐIỆNVND ","out":[{},"VĂN 10 - HONDA THUE XE ĐIỆNVND",[]]}
+{"q":"6.000.000find me","out":[{},"6.000.000find me",[]]}
+{"q":"2020giá rẻ thue văn roomshonda giá rẻ","out":[{"sort":"price-low"},"2020giá thue văn roomshonda giá rẻ",["cheapest first"]]}
+{"q":"phòng trọ","out":[{"category":"rentals"},"",["rentals"]]}
+{"q":"over max , thue phòng trọ","out":[{"category":"rentals"},"over max, thue",["rentals"]]}
+{"q":"cars apartment /tháng 9.000.000 đ honda 2 ","out":[{},"cars apartment /tháng 9.000.000 đ honda 2",[]]}
+{"q":"nhà rental ","out":[{"type":"rent"},"nhà",["for rent"]]}
+{"q":"10 đến cheap cho thuê 3  iphone 15 ","out":[{"type":"rent","sort":"price-low"},"10 đến 3 iphone 15",["for rent","cheapest first"]]}
+{"q":"VĂN ","out":[{},"VĂN",[]]}
+{"q":"2.250 tỷ 5 find me rooms","out":[{},"2.250 tỷ 5 find me rooms",[]]}
+{"q":"3  apartment rent scooter 2020 ","out":[{"type":"rent"},"3 apartment scooter 2020",["for rent"]]}
+{"q":"k vănmỗi tháng ","out":[{},"k vănmỗi tháng",[]]}
+{"q":"apartment k thuê","out":[{},"apartment k thuê",[]]}
+{"q":"1.5 tỷ rooms ","out":[{},"1.5 tỷ rooms",[]]}
+{"q":"ngủ dưới 5min ","out":[{},"ngủ dưới 5min",[]]}
+{"q":"đồng tháp 3,5 6.000.000overmỗi tháng ","out":[{},"đồng tháp 3,5 6.000.000overmỗi tháng",[]]}
+{"q":"and from k 3  5 triệu ","out":[{},"and from k 3 5 triệu",[]]}
+{"q":"vnd2.250 tỷ tìm","out":[{},"vnd2.250 tỷ tìm",[]]}
+{"q":"and xe máy phòng trọ 2 ,","out":[{"category":"rentals"},"and xe máy 2",["rentals"]]}
+{"q":"district 2 phòng6.000.000 xe máyxe đạp ","out":[{},"district 2 phòng6.000.000 xe máyxe đạp",[]]}
+{"q":"max ô tô từ million for rent","out":[{"type":"rent","category":"rentals","subcategory":"car-rental"},"max từ million",["for rent","car rentals"]]}
+{"q":"QUẬN 7 PRICERENTCĂN HỘ MAX ","out":[{},"QUẬN 7 PRICERENTCĂN HỘ MAX",[]]}
+{"q":"đồng vnd 500ka month ","out":[{},"đồng vnd 500ka month",[]]}
+{"q":"apartment under ; quận 7 . đồng ","out":[{},"apartment under; quận 7. đồng",[]]}
+{"q":"- ","out":[{},"",[]]}
+{"q":"to 3,5rooms cần thuê per month 1.5 tỷ từ ","out":[{},"to 3,5rooms cần thuê per month 1.5 tỷ từ",[]]}
+{"q":"6tr ","out":[{},"6tr",[]]}
+{"q":"andfrom , văn 5 triệu ","out":[{},"andfrom, văn 5 triệu",[]]}
+{"q":". xe máy room fromphòng trọ ","out":[{},"xe máy room fromphòng trọ",[]]}
+{"q":"/tháng 3 min ","out":[{},"/tháng 3 min",[]]}
+{"q":"nhà từ xe đạp ","out":[{},"nhà từ xe đạp",[]]}
+{"q":"5 5ngủ ","out":[{},"5 5ngủ",[]]}
+{"q":"105 phòng trọ district 2 ","out":[{"category":"rentals"},"105 district 2",["rentals"]]}
+{"q":"for rent 6.000.000 ","out":[{"type":"rent"},"6.000.000",["for rent"]]}
+{"q":"giá dưới6tr 5 triệu pricecars min ","out":[{},"giá dưới6tr 5 triệu pricecars min",[]]}
+{"q":"for rent mỗi tháng đồng 10căn hộ ","out":[{"type":"rent"},"mỗi tháng đồng 10căn hộ",["for rent"]]}
+{"q":"2020 5 ","out":[{},"2020 5",[]]}
+{"q":"cheap ; 3  phòng trọ rooms","out":[{"category":"rentals","sort":"price-low"},"3 rooms",["rentals","cheapest first"]]}
+{"q":"quận 7rẻ2020 ","out":[{},"quận 7rẻ2020",[]]}
+{"q":"per monthper monthbetween 6.000.000 per monthrental ","out":[{},"per monthper monthbetween 6.000.000 per monthrental",[]]}
+{"q":"between 6tr3,52 từ","out":[{},"between 6tr3,52 từ",[]]}
+{"q":"a month i need mỗi tháng giá rẻtìm","out":[{},"a month i need mỗi tháng giá rẻtìm",[]]}
+{"q":"undernhà6trđồng tháp i need từ tìm ","out":[{},"undernhà6trđồng tháp i need từ tìm",[]]}
+{"q":"– under rental ","out":[{"type":"rent"},"under",["for rent"]]}
+{"q":"kô tô cheap6trunder apartment over ","out":[{},"kô tô cheap6trunder apartment over",[]]}
+{"q":"đến /tháng thuê ","out":[{},"đến /tháng thuê",[]]}
+{"q":"10rooms 9.000.000 đtìm ","out":[{},"10rooms 9.000.000 đtìm",[]]}
+{"q":"fromfrom quận 7 k -giá find me ","out":[{},"fromfrom quận 7 k -giá find me",[]]}
+{"q":"500kmax","out":[{},"500kmax",[]]}
+{"q":"find me cheap /tháng ","out":[{"sort":"price-low"},"/tháng",["cheapest first"]]}
+{"q":"đồng tháp , nhà500k over - cars","out":[{},"đồng tháp, nhà500k over - cars",[]]}
+{"q":"MILLION ROOMSVĂN . MIN RẺ ","out":[{"sort":"price-low"},"MILLION ROOMSVĂN. MIN",["cheapest first"]]}
+{"q":"văn ","out":[{},"văn",[]]}
+{"q":"hondađến ","out":[{},"hondađến",[]]}
+{"q":"ô tô phòng dưới room mỗi tháng ","out":[{},"ô tô phòng dưới room mỗi tháng",[]]}
+{"q":"between ","out":[{},"between",[]]}
+{"q":"xe đạp xe đạp to - vnd cho thuê xe điện ","out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"xe đạp xe đạp to - vnd",["for rent","electric scooter rentals"]]}
+{"q":"văn price phòng trọ rooms trên","out":[{"category":"rentals"},"văn price rooms trên",["rentals"]]}
+{"q":"a month , phòng max – ","out":[{},"a month, phòng max",[]]}
+{"q":"đồngtrên ","out":[{},"đồngtrên",[]]}
+{"q":"a month between ","out":[{},"a month between",[]]}
+{"q":"CẦN THUÊ TỪ PHÒNG APARTMENT ","out":[{},"CẦN THUÊ TỪ PHÒNG APARTMENT",[]]}
+{"q":"price rent max mỗi tháng apartment ","out":[{"type":"rent"},"price max mỗi tháng apartment",["for rent"]]}
+{"q":"for rent ; between rental thue find međồng tháp ","out":[{"type":"rent"},"between thue find međồng tháp",["for rent"]]}
+{"q":"-9.000.000 đ - to3 ","out":[{},"9.000.000 đ - to3",[]]}
+{"q":"; xe điện trênrent","out":[{},"xe điện trênrent",[]]}
+{"q":"scooter a month 10 thue ; rent2020","out":[{},"scooter a month 10 thue; rent2020",[]]}
+{"q":"giá rẻ 2020 từ ","out":[{"sort":"price-low"},"2020 từ",["cheapest first"]]}
+{"q":"apartment . find meiphone 15 ","out":[{},"apartment. find meiphone 15",[]]}
+{"q":"over 5 triệu price ","out":[{"price_min":5000000},"price",["from 5,000,000 đ"]]}
+{"q":"to price price xe điện ô tôthue ","out":[{},"to price price xe điện ô tôthue",[]]}
+{"q":"find me 5 từ ","out":[{},"5 từ",[]]}
+{"q":"from ô tôcho thuê5 triệu ;vnd","out":[{},"from ô tôcho thuê5 triệu;vnd",[]]}
+{"q":"2020dưới ","out":[{},"2020dưới",[]]}
+{"q":"price 9.000.000 đ","out":[{},"price 9.000.000 đ",[]]}
+{"q":"UNDERI NEED ĐỒNG THÁP ⁠RẺTỪ PRICE","out":[{},"UNDERI NEED ĐỒNG THÁP RẺTỪ PRICE",[]]}
+{"q":"6tr trên –đến pricethuê to ","out":[{},"6tr trên –đến pricethuê to",[]]}
+{"q":"20203,5đến from đồng cần thuê ","out":[{},"20203,5đến from đồng cần thuê",[]]}
+{"q":"500kthuê ","out":[{},"500kthuê",[]]}
+{"q":"; 6tr","out":[{},"6tr",[]]}
+{"q":"2.250 tỷ ","out":[{},"2.250 tỷ",[]]}
+{"q":"từ rental /tháng i need cho thuê","out":[{"type":"rent"},"từ /tháng i need",["for rent"]]}
+{"q":"underand 6.000.000 6.000.000 đến under ","out":[{},"underand 6.000.000 6.000.000 đến under",[]]}
+{"q":"ngủ giá rẻđến apartment ","out":[{},"ngủ giá rẻđến apartment",[]]}
+{"q":"cheap honda . 5 i need giáthue","out":[{"sort":"price-low"},"honda. 5 i need giáthue",["cheapest first"]]}
+{"q":"5 ","out":[{},"5",[]]}
+{"q":"cần thuê andapartment rooms","out":[{},"cần thuê andapartment rooms",[]]}
+{"q":"xe máy ⁠ 500k overbetween ô tô ","out":[{},"xe máy 500k overbetween ô tô",[]]}
+{"q":"apartment ","out":[{},"apartment",[]]}
+{"q":"2","out":[{},"2",[]]}
+{"q":"a month 500k from ","out":[{},"a month 500k from",[]]}
+{"q":"5trên3,52 rẻ ","out":[{"sort":"price-low"},"5trên3,52",["cheapest first"]]}
+{"q":"5 triệu 9.000.000 đ from ","out":[{},"5 triệu 9.000.000 đ from",[]]}
+{"q":"– giá xe điện , ","out":[{},"giá xe điện",[]]}
+{"q":"500k roomsprice kđến ⁠","out":[{},"500k roomsprice kđến",[]]}
+{"q":"5 triệu","out":[{},"5 triệu",[]]}
+{"q":"nhà ","out":[{},"nhà",[]]}
+{"q":"500k mỗi tháng cho thuê500k mỗi thángcars between ","out":[{},"500k mỗi tháng cho thuê500k mỗi thángcars between",[]]}
+{"q":"from giá xe đạp ","out":[{},"from giá xe đạp",[]]}
+{"q":"thuê k ","out":[{},"thuê k",[]]}
+{"q":"xe đạp over ","out":[{},"xe đạp over",[]]}
+{"q":"million;xe máy đồng tháp 3,5 ","out":[{},"million;xe máy đồng tháp 3,5",[]]}
+{"q":"phòng trọ giá rẻ 10văn vndhonda ","out":[{"category":"rentals","sort":"price-low"},"10văn vndhonda",["rentals","cheapest first"]]}
+{"q":"xe điện căn hộ cheapquận 7 2020 500k","out":[{},"xe điện căn hộ cheapquận 7 2020 500k",[]]}
+{"q":"and quận 7 6tr iphone 15 xe đạp find me ","out":[{},"and quận 7 6tr iphone 15 xe đạp find me",[]]}
+{"q":"2.250 tỷ i need phònggiá 5 triệu ","out":[{},"2.250 tỷ i need phònggiá 5 triệu",[]]}
+{"q":"văn từ cần thuêfrom ","out":[{},"văn từ cần thuêfrom",[]]}
+{"q":"maxper month – , district 2over ","out":[{},"maxper month –, district 2over",[]]}
+{"q":"and 500k i need văn","out":[{},"and 500k i need văn",[]]}
+{"q":"under per month ","out":[{},"under per month",[]]}
+{"q":"thuê a month đồng thápô tô căn hộ cheap ","out":[{"sort":"price-low"},"thuê a month đồng thápô tô căn hộ",["cheapest first"]]}
+{"q":"xe máy ⁠ phòng rentquận 7 thuê ","out":[{},"xe máy phòng rentquận 7 thuê",[]]}
+{"q":"đến 3,5 5 triệu scooter a month tìm 9.000.000 đ","out":[{},"đến 3,5 5 triệu scooter a month tìm 9.000.000 đ",[]]}
+{"q":"6.000.000 căn hộ per month3,5đến ","out":[{},"6.000.000 căn hộ per month3,5đến",[]]}
+{"q":"đồng tháp quận 7 a monthđồng million","out":[{},"đồng tháp quận 7 a monthđồng million",[]]}
+{"q":"honda , đồng tháp honda mỗi tháng","out":[{},"honda, đồng tháp honda mỗi tháng",[]]}
+{"q":"xe máy. per month đến ","out":[{},"xe máy. per month đến",[]]}
+{"q":"from xe máyphòng trọ ","out":[{},"from xe máyphòng trọ",[]]}
+{"q":"tìm đồng ","out":[{},"đồng",[]]}
+{"q":"thuê ","out":[{},"thuê",[]]}
+{"q":"district 2 per month under 5 triệumillion max; ","out":[{},"district 2 per month under 5 triệumillion max",[]]}
+{"q":"trên thuê quận 7 ô tôscooter","out":[{},"trên thuê quận 7 ô tôscooter",[]]}
+{"q":"–từ to apartmentmax nhàdưới","out":[{},"từ to apartmentmax nhàdưới",[]]}
+{"q":"đếncho thuê ","out":[{},"đếncho thuê",[]]}
+{"q":"thue honda giá rẻ- ; min","out":[{"sort":"price-low"},"thue honda -; min",["cheapest first"]]}
+{"q":"under to 5 triệu thue thuê đồng ","out":[{},"under to 5 triệu thue thuê đồng",[]]}
+{"q":"ô tô","out":[{},"ô tô",[]]}
+{"q":"500k 1.5 tỷ trên nhà tìm a month500k ","out":[{},"500k 1.5 tỷ trên nhà tìm a month500k",[]]}
+{"q":"overcăn hộ xe đạp . xe điện . ","out":[{},"overcăn hộ xe đạp. xe điện",[]]}
+{"q":"for rent thuê ","out":[{"type":"rent"},"thuê",["for rent"]]}
+{"q":"XE MÁYCHEAP VNDRẺ ","out":[{},"XE MÁYCHEAP VNDRẺ",[]]}
+{"q":"dưới cars phòng ngủ 2.250 tỷ quận 7 ","out":[{},"dưới cars phòng ngủ 2.250 tỷ quận 7",[]]}
+{"q":"– MỖI THÁNG K TỪ . SCOOTER RẺ ","out":[{"sort":"price-low"},"MỖI THÁNG K TỪ. SCOOTER",["cheapest first"]]}
+{"q":"room rentalrẻ for rent rent ","out":[{"type":"rent","category":"rentals"},"rentalrẻ",["for rent","rentals"]]}
+{"q":"xe đạp room under đồng ","out":[{},"xe đạp room under đồng",[]]}
+{"q":"thuê ","out":[{},"thuê",[]]}
+{"q":"500k,⁠ 500k per month i need a month ","out":[{},"500k, 500k per month i need a month",[]]}
+{"q":"scooter price 5 cho thuê 3  ","out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental"},"price 5 3",["for rent","motorbike rentals"]]}
+{"q":"10 văn fromprice dưới ","out":[{},"10 văn fromprice dưới",[]]}
+{"q":"rentali need từ 2 ","out":[{},"rentali need từ 2",[]]}
+{"q":"vnd xe máy rental ngủ- xe điện ","out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"vnd xe máy ngủ",["for rent","electric scooter rentals"]]}
+{"q":"nhà 5 triệu per month ","out":[{},"nhà 5 triệu per month",[]]}
+{"q":"over 6.000.000 3,5 ","out":[{"price_min":6000000},"3,5",["from 6,000,000 đ"]]}
+{"q":"room ","out":[{},"room",[]]}
+{"q":"rooms cheap- find me for rent phòng6.000.000 ","out":[{"type":"rent","category":"rentals","sort":"price-low"},"find me phòng6.000.000",["for rent","rentals","cheapest first"]]}
+{"q":"đồngmin ","out":[{},"đồngmin",[]]}
+{"q":"ĐỒNG THÁP Ô TÔ-","out":[{},"ĐỒNG THÁP Ô TÔ",[]]}
+{"q":"9.000.000 đ and căn hộ - ","out":[{},"9.000.000 đ and căn hộ",[]]}
+{"q":"over, k","out":[{},"over, k",[]]}
+{"q":"SCOOTERIPHONE 15 MAXXE ĐẠP RẺ 3,5 ","out":[{"sort":"price-low"},"SCOOTERIPHONE 15 MAXXE ĐẠP 3,5",["cheapest first"]]}
+{"q":"vnd ","out":[{},"vnd",[]]}
+{"q":"từfor rent find me 3,5 ","out":[{"type":"rent"},"từfor find me 3,5",["for rent"]]}
+{"q":"APARTMENT I NEED1.5 TỶVĂN MIN 6TR VND ","out":[{},"APARTMENT I NEED1.5 TỶVĂN MIN 6TR VND",[]]}
+{"q":"mỗi tháng betweenbetweenngủ ","out":[{},"mỗi tháng betweenbetweenngủ",[]]}
+{"q":"cần thuêprice 6.000.000 per month 5for rent phòng ","out":[{"type":"rent","category":"rentals"},"cần thuêprice 6.000.000 per month 5for",["for rent","rentals"]]}
+{"q":"CHEAP ","out":[{"sort":"price-low"},"",["cheapest first"]]}
+{"q":"ô tô k . iphone 15 văn and","out":[{},"ô tô k. iphone 15 văn and",[]]}
+{"q":"– scooter đồng2020 ","out":[{},"scooter đồng2020",[]]}
+{"q":"trên.1.5 tỷ ","out":[{},"trên.1.5 tỷ",[]]}
+{"q":"xe máy ","out":[{},"xe máy",[]]}
+{"q":"to ; 3  xe đạpxe điện ","out":[{},"to; 3 xe đạpxe điện",[]]}
+{"q":"9.000.000 Đ TO ","out":[{},"9.000.000 Đ TO",[]]}
+{"q":"cần thuê xe điện thuexe máy ","out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"thuexe máy",["for rent","electric scooter rentals"]]}
+{"q":"2 room ","out":[{},"2 room",[]]}
+{"q":"tìmdướiunder for rent 3  ","out":[{"type":"rent"},"tìmdướiunder 3",["for rent"]]}
+{"q":"1.5 tỷvăn nhànhà ⁠ 3  quận 7","out":[{},"1.5 tỷvăn nhànhà 3 quận 7",[]]}
+{"q":"500k cần thuê ngủ ","out":[{},"500k cần thuê ngủ",[]]}
+{"q":"nhà quận 7 for rent over mỗi tháng ⁠ ","out":[{"type":"rent"},"nhà quận 7 over mỗi tháng",["for rent"]]}
+{"q":"PRICEOVER ; A MONTH DISTRICT 2 ","out":[{},"PRICEOVER; A MONTH DISTRICT 2",[]]}
+{"q":"FROM6TRQUẬN 7 CHEAP RENTALI NEED ","out":[{"sort":"price-low"},"FROM6TRQUẬN 7 RENTALI NEED",["cheapest first"]]}
+{"q":"and 6.000.000 xe đạpfor rent 9.000.000 đ ","out":[{"type":"rent"},"and 6.000.000 xe đạpfor 9.000.000 đ",["for rent"]]}
+{"q":"iphone 15 – xe điện văn 10 ","out":[{},"iphone 15 – xe điện văn 10",[]]}
+{"q":"million ngủ iphone 15 rental đến room ","out":[{"type":"rent","category":"rentals"},"million ngủ iphone 15 đến",["for rent","rentals"]]}
+{"q":"3  find me ô tôphòng trọ ","out":[{},"3 find me ô tôphòng trọ",[]]}
+{"q":"dưới , giá rẻ scooter 10 for rent ","out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental","sort":"price-low"},"dưới, 10",["for rent","motorbike rentals","cheapest first"]]}
+{"q":"price xe máy min ,1.5 tỷ mỗi tháng, ","out":[{},"price xe máy min,1.5 tỷ mỗi tháng",[]]}
+{"q":"under rent undercăn hộ căn hộquận 7 tìm","out":[{"type":"rent"},"under undercăn hộ căn hộquận 7 tìm",["for rent"]]}
+{"q":"– district 2 ","out":[{},"district 2",[]]}
+{"q":"mỗi tháng⁠ nhà ","out":[{},"mỗi tháng nhà",[]]}
+{"q":"– tìm ⁠ ","out":[{},"tìm",[]]}
+{"q":"PRICECHO THUÊ TO ","out":[{},"PRICECHO THUÊ TO",[]]}
+{"q":"rooms under","out":[{},"rooms under",[]]}
+{"q":"a month","out":[{},"a month",[]]}
+{"q":"roommillion ","out":[{},"roommillion",[]]}
+{"q":"rental tìm500kfind me min10over ","out":[{"type":"rent"},"tìm500kfind me min10over",["for rent"]]}
+{"q":"between","out":[{},"between",[]]}
+{"q":"find menhà ô tô ngủ 6.000.000 9.000.000 đ ","out":[{},"menhà ô tô ngủ 6.000.000 9.000.000 đ",[]]}
+{"q":"từ","out":[{},"từ",[]]}
+{"q":"honda văn cheap ","out":[{"sort":"price-low"},"honda văn",["cheapest first"]]}
+{"q":"– giánhà ","out":[{},"giánhà",[]]}
+{"q":"xe điện đồng tháp 6tr under iphone 15 nhà ","out":[{},"xe điện đồng tháp 6tr under iphone 15 nhà",[]]}
+{"q":"500k ","out":[{},"500k",[]]}
+{"q":"phòng ","out":[{},"phòng",[]]}
+{"q":"a month ","out":[{},"a month",[]]}
+{"q":"per month rental 5 triệuthuêquận 7 nhà 2","out":[{"type":"rent"},"per month 5 triệuthuêquận 7 nhà 2",["for rent"]]}
+{"q":"rẻ xe máy 6tr ","out":[{"sort":"price-low"},"xe máy 6tr",["cheapest first"]]}
+{"q":"giá rẻ2020 2020 andcần thuê rẻ 6tr","out":[{"sort":"price-low"},"giá rẻ2020 2020 andcần thuê 6tr",["cheapest first"]]}
+{"q":"6.000.000 cars rentmin ","out":[{},"6.000.000 cars rentmin",[]]}
+{"q":"per monthcần thuê2020 price9.000.000 đ– 3  ","out":[{},"per monthcần thuê2020 price9.000.000 đ– 3",[]]}
+{"q":"500k ","out":[{},"500k",[]]}
+{"q":"3,5 phòng cars","out":[{},"3,5 phòng cars",[]]}
+{"q":"phòng ngủa month","out":[{},"phòng ngủa month",[]]}
+{"q":"apartment ","out":[{},"apartment",[]]}
+{"q":"⁠ 6.000.000 AND TỪ PER MONTH ","out":[{},"6.000.000 AND TỪ PER MONTH",[]]}
+{"q":"xe điện ","out":[{},"xe điện",[]]}
+{"q":"CHO THUÊ 1.5 TỶROOMS ; . 9.000.000 Đ ","out":[{"type":"rent"},"1.5 TỶROOMS;. 9.000.000 Đ",["for rent"]]}
+{"q":"nhà 9.000.000 đrooms 2.250 tỷ thuê from phòng trọ ","out":[{"category":"rentals"},"nhà 9.000.000 đrooms 2.250 tỷ thuê from",["rentals"]]}
+{"q":"nhà ô tô ; quận 7 ngủ đến","out":[{},"nhà ô tô; quận 7 ngủ đến",[]]}
+{"q":"3  dưới dưới from ⁠ô tôunder","out":[{},"3 dưới dưới from ô tôunder",[]]}
+{"q":"CARS ROOMS5 ","out":[{},"CARS ROOMS5",[]]}
+{"q":"scooter find me 3  xe điện mỗi tháng 9.000.000 đ ","out":[{},"scooter find me 3 xe điện mỗi tháng 9.000.000 đ",[]]}
+{"q":"to giá rẻxe máyundermillion đến ","out":[{},"to giá rẻxe máyundermillion đến",[]]}
+{"q":"1.5 tỷ iphone 15 ","out":[{},"1.5 tỷ iphone 15",[]]}
+{"q":"nhàmin and ","out":[{},"nhàmin and",[]]}
+{"q":"đồng tháp 6tr tìm xe đạp ","out":[{},"đồng tháp 6tr tìm xe đạp",[]]}
+{"q":"between .6tr. ","out":[{},"between.6tr",[]]}
+{"q":"a month ","out":[{},"a month",[]]}
+{"q":"iphone 15 min vndngủdistrict 2 rental ","out":[{"type":"rent"},"iphone 15 min vndngủdistrict 2",["for rent"]]}
+{"q":"rooms 6.000.000 10 max district 2 ","out":[{},"rooms 6.000.000 10 max district 2",[]]}
+{"q":"rent ô tô per month ","out":[{"type":"rent","category":"rentals","subcategory":"car-rental"},"per month",["for rent","car rentals"]]}
+{"q":"androomsper month k 5to tìm","out":[{},"androomsper month k 5to tìm",[]]}
+{"q":"scooter đồng thápfor rent thue ","out":[{"type":"rent","category":"rentals","subcategory":"motorbike-rental"},"đồng thápfor thue",["for rent","motorbike rentals"]]}
+{"q":", under betweencần thuêa month","out":[{},"under betweencần thuêa month",[]]}
+{"q":"giá ô tô trêna month văn - honda ","out":[{},"giá ô tô trêna month văn - honda",[]]}
+{"q":"per month xe đạp văn ","out":[{},"per month xe đạp văn",[]]}
+{"q":". ","out":[{},"",[]]}
+{"q":"-","out":[{},"",[]]}
+{"q":"rent cheap ngủ rooms","out":[{"type":"rent","category":"rentals","sort":"price-low"},"ngủ",["for rent","rentals","cheapest first"]]}
+{"q":"rental giá carsmỗi thángiphone 15 ","out":[{"type":"rent"},"giá carsmỗi thángiphone 15",["for rent"]]}
+{"q":"mỗi tháng 2020 cheap quận 7 ","out":[{"sort":"price-low"},"mỗi tháng 2020 quận 7",["cheapest first"]]}
+{"q":"9.000.000 ĐTÌM 9.000.000 Đ 6TR PER MONTH CHO THUÊ ","out":[{"type":"rent"},"9.000.000 ĐTÌM 9.000.000 Đ 6TR PER MONTH",["for rent"]]}
+{"q":"per month đồng ","out":[{},"per month đồng",[]]}
+{"q":"mỗi tháng⁠ ⁠ ","out":[{},"mỗi tháng",[]]}
+{"q":"cheap tìm rẻ đồng tháp 6tr quận 7 phòng trọ ","out":[{"category":"rentals","sort":"price-low"},"tìm rẻ đồng tháp 6tr quận 7",["rentals","cheapest first"]]}
+{"q":"3,5 cần thuê dưới a month per monthcho thuê ","out":[{},"3,5 cần thuê dưới a month per monthcho thuê",[]]}
+{"q":"i need căn hộper month vnd văn","out":[{},"căn hộper month vnd văn",[]]}
+{"q":"500k honda 6.000.000 vnd","out":[{},"500k honda 6.000.000 vnd",[]]}
+{"q":"fromđến500k10 to 5 ","out":[{},"fromđến500k10 to 5",[]]}
+{"q":"giá rẻ 5 /tháng a month ","out":[{"sort":"price-low"},"5 /tháng a month",["cheapest first"]]}
+{"q":"văn5 3  for rentprice undercho thuê ","out":[{},"văn5 3 for rentprice undercho thuê",[]]}
+{"q":"cho thuê mỗi tháng đến min min ","out":[{"type":"rent"},"mỗi tháng đến min min",["for rent"]]}
+{"q":"price to honda xe điện cho thuê 6.000.000 ","out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"price to honda 6.000.000",["for rent","electric scooter rentals"]]}
+{"q":"/tháng ","out":[{},"/tháng",[]]}
+{"q":"rentdistrict 2 room rẻ tìm – a month ","out":[{"sort":"price-low"},"rentdistrict 2 room tìm – a month",["cheapest first"]]}
+{"q":"tìmgiá rẻ a month iphone 15 under 5 triệu ","out":[{"price_max":5000000,"sort":"price-low"},"tìmgiá a month iphone 15",["up to 5,000,000 đ","cheapest first"]]}
+{"q":"dưới 5 triệu 5 9.000.000 đ find me 5 to","out":[{"price_max":5000000},"5 9.000.000 đ find me 5 to",["up to 5,000,000 đ"]]}
+{"q":"500k đến min⁠","out":[{},"500k đến min",[]]}
+{"q":"rental ngủ10 i need nhà căn hộ 500k","out":[{"type":"rent"},"ngủ10 i need nhà căn hộ 500k",["for rent"]]}
+{"q":"i need kper month cars ","out":[{},"kper month cars",[]]}
+{"q":"apartment cheap /thángcần thuê honda 6.000.000 min","out":[{"sort":"price-low"},"apartment /thángcần thuê honda 6.000.000 min",["cheapest first"]]}
+{"q":"6.000.000 ","out":[{},"6.000.000",[]]}
+{"q":"rental thue thue ","out":[{"type":"rent"},"thue thue",["for rent"]]}
+{"q":"thuê ⁠ ô tô ","out":[{},"thuê ô tô",[]]}
+{"q":"9.000.000 đ nhà a month rooms i need ","out":[{},"9.000.000 đ nhà a month rooms i need",[]]}
+{"q":".dưới ","out":[{},"dưới",[]]}
+{"q":"between k ","out":[{},"between k",[]]}
+{"q":"6.000.000 from /tháng từ ","out":[{},"6.000.000 from /tháng từ",[]]}
+{"q":"rooms ","out":[{},"rooms",[]]}
+{"q":"giá rẻ between2 ","out":[{"sort":"price-low"},"between2",["cheapest first"]]}
+{"q":"giá rẻ nhà 10","out":[{"sort":"price-low"},"nhà 10",["cheapest first"]]}
+{"q":"per monthđồng tháp 500k thue ","out":[{},"per monthđồng tháp 500k thue",[]]}
+{"q":"a month k giá","out":[{},"a month k giá",[]]}
+{"q":"iphone 15apartment cheap3,5honda ","out":[{},"iphone 15apartment cheap3,5honda",[]]}
+{"q":"1.5 tỷ đến - /tháng ","out":[{},"1.5 tỷ đến - /tháng",[]]}
+{"q":"APARTMENTTỪ500K TÌM ","out":[{},"APARTMENTTỪ500K TÌM",[]]}
+{"q":"đồng","out":[{},"đồng",[]]}
+{"q":"DISTRICT 2","out":[{},"DISTRICT 2",[]]}
+{"q":"honda ","out":[{},"honda",[]]}
+{"q":"iphone 15 rẻ for rent","out":[{"type":"rent","sort":"price-low"},"iphone 15",["for rent","cheapest first"]]}
+{"q":"dướinhà2.250 tỷ kxe điện đến9.000.000 đ","out":[{},"dướinhà2.250 tỷ kxe điện đến9.000.000 đ",[]]}
+{"q":"dưới đồngbetween thue from /tháng ","out":[{},"dưới đồngbetween thue from /tháng",[]]}
+{"q":"mỗi tháng6.000.000 ngủ giá 5 triệuđồng room","out":[{},"mỗi tháng6.000.000 ngủ giá 5 triệuđồng room",[]]}
+{"q":"thue price to 1.5 tỷ ","out":[{},"thue price to 1.5 tỷ",[]]}
+{"q":"– price vnd đồng thápi need 5 triệu rent ","out":[{"type":"rent"},"price vnd đồng thápi need 5 triệu",["for rent"]]}
+{"q":"/tháng rooms room from – ","out":[{},"/tháng rooms room from",[]]}
+{"q":"tìm 5 triệu ô tô ","out":[{},"5 triệu ô tô",[]]}
+{"q":"2.250 tỷ ","out":[{},"2.250 tỷ",[]]}
+{"q":"million thue i need.over","out":[{},"million thue i need.over",[]]}
+{"q":"price million apartment xe đạp giá rẻvăn","out":[{},"price million apartment xe đạp giá rẻvăn",[]]}
+{"q":"between đồng 5 ngủ xe điện ","out":[{},"between đồng 5 ngủ xe điện",[]]}
+{"q":"million ","out":[{},"million",[]]}
+{"q":"giá rent ","out":[{"type":"rent"},"giá",["for rent"]]}
+{"q":"1.5 tỷ – ","out":[{},"1.5 tỷ",[]]}
+{"q":"3,5from cần thuê đồng","out":[{},"3,5from cần thuê đồng",[]]}
+{"q":"hondaover 2.250 tỷ phòng trọ 6tr mỗi tháng k ","out":[{"category":"rentals"},"hondaover 2.250 tỷ 6tr mỗi tháng k",["rentals"]]}
+{"q":"500k ; over 500k ","out":[{},"500k; over 500k",[]]}
+{"q":"ô tô đồng tháp 3,5 6trfrom giáprice ","out":[{},"ô tô đồng tháp 3,5 6trfrom giáprice",[]]}
+{"q":"5to 6tr phòng trọ for rent thue 6.000.000 ","out":[{"type":"rent","category":"rentals"},"5to 6tr thue 6.000.000",["for rent","rentals"]]}
+{"q":"THUÊK 1.5 TỶ 5 K","out":[{},"THUÊK 1.5 TỶ 5 K",[]]}
+{"q":"for rent 6.000.000 dưới 2 ; xe điện from ","out":[{"type":"rent","category":"rentals","subcategory":"ebike-rental"},"6.000.000 dưới 2; from",["for rent","electric scooter rentals"]]}
+{"q":"k rẻ ","out":[{"sort":"price-low"},"k",["cheapest first"]]}
+{"q":"fromrent xe đạp ","out":[{},"fromrent xe đạp",[]]}
+{"q":"for rent k dưới⁠ ","out":[{"type":"rent"},"k dưới",["for rent"]]}
+{"q":"9.000.000 đ ","out":[{},"9.000.000 đ",[]]}
+{"q":"xe điện /tháng 5 triệu dưới ","out":[{},"xe điện /tháng 5 triệu dưới",[]]}
+{"q":", tìm giá ","out":[{},"tìm giá",[]]}
+{"q":"rooms ","out":[{},"rooms",[]]}
+{"q":"AND 3  TỪ CHO THUÊ A MONTH I NEED 2020 ","out":[{"type":"rent"},"AND 3 TỪ A MONTH I NEED 2020",["for rent"]]}
+{"q":"from thuê3 tìm","out":[{},"from thuê3 tìm",[]]}
+{"q":"MAX ROOM GIÁ RENTAL MILLION ","out":[{"type":"rent","category":"rentals"},"MAX GIÁ MILLION",["for rent","rentals"]]}
+{"q":"1.5 tỷscooter district 2 room from vnd ","out":[{},"1.5 tỷscooter district 2 room from vnd",[]]}
+{"q":"ô tô 1.5 tỷ 2 3  ; rooms ","out":[{},"ô tô 1.5 tỷ 2 3; rooms",[]]}
+{"q":"scooter i needa month to ","out":[{},"scooter i needa month to",[]]}
+{"q":"phòng6.000.000 under ","out":[{},"phòng6.000.000 under",[]]}
+{"q":"apartmentgiá min ","out":[{},"apartmentgiá min",[]]}
+{"q":"; 10 ","out":[{},"10",[]]}
+{"q":"đến 2district 2 price cho thuê ⁠ find me ","out":[{"type":"rent"},"đến 2district 2 price find me",["for rent"]]}
+{"q":"cần thuê mỗi thángrentalô tô room 2","out":[{},"cần thuê mỗi thángrentalô tô room 2",[]]}
+{"q":"10 quận 7 under2020for rent 9.000.000 đ ","out":[{"type":"rent"},"10 quận 7 under2020for 9.000.000 đ",["for rent"]]}
+{"q":". trên to1.5 tỷ 5 triệu ","out":[{},"trên to1.5 tỷ 5 triệu",[]]}
+{"q":"quận 7 5 triệu rooms ","out":[{},"quận 7 5 triệu rooms",[]]}
+{"q":"room district 2 2.250 tỷđồng tháp","out":[{},"room district 2 2.250 tỷđồng tháp",[]]}
+{"q":"between3 đồng tháp thue3,5under ","out":[{},"between3 đồng tháp thue3,5under",[]]}
+{"q":";","out":[{},"",[]]}
+{"q":"min xe đạp 5 mỗi tháng . giá rẻ xe máy","out":[{"sort":"price-low"},"min xe đạp 5 mỗi tháng. xe máy",["cheapest first"]]}
+{"q":"NGỦNHÀ CHO THUÊ MỖI THÁNG BETWEEN 3  CARS ","out":[{"type":"rent","category":"rentals","subcategory":"car-rental"},"NGỦNHÀ MỖI THÁNG BETWEEN 3",["for rent","car rentals"]]}
+{"q":"for rent pricek vnd ","out":[{"type":"rent"},"pricek vnd",["for rent"]]}
+{"q":"from xe máy 5million6.000.000phòng trọ a month ","out":[{},"from xe máy 5million6.000.000phòng trọ a month",[]]}
+{"q":"thuê between between millioncars rental and","out":[{"type":"rent"},"thuê between between millioncars and",["for rent"]]}
+{"q":"rentalroom- rent 9.000.000 đ phòng trọ","out":[{"type":"rent","category":"rentals"},"rentalroom- 9.000.000 đ",["for rent","rentals"]]}
+{"q":"cheap room ","out":[{"sort":"price-low"},"room",["cheapest first"]]}
+{"q":"price","out":[{},"price",[]]}
+{"q":"dưới – under rent ","out":[{"type":"rent"},"dưới – under",["for rent"]]}
+{"q":"max , ","out":[{},"max",[]]}
+{"q":"a month đồng thápđến rẻand căn hộ find me ","out":[{},"a month đồng thápđến rẻand căn hộ find me",[]]}
+{"q":", ","out":[{},"",[]]}
+{"q":"district 2 , cần thuê căn hộ k thuê ","out":[{"type":"rent"},"district 2, căn hộ k thuê",["for rent"]]}
+{"q":"CẦN THUÊ FROM THUÊPHÒNG TRỌFIND ME XE ĐẠP ","out":[{},"CẦN THUÊ FROM THUÊPHÒNG TRỌFIND ME XE ĐẠP",[]]}
+{"q":"RENTALNGỦ 6TRMIN K PHÒNG TRỌRENT ","out":[{},"RENTALNGỦ 6TRMIN K PHÒNG TRỌRENT",[]]}
+{"q":"9.000.000 đ 10ô tôscooter find me ","out":[{},"9.000.000 đ 10ô tôscooter find me",[]]}
+{"q":"xe điện 2.250 tỷ giá rẻ ","out":[{"sort":"price-low"},"xe điện 2.250 tỷ",["cheapest first"]]}
+{"q":"per month 2.250 tỷ rooms max-","out":[{},"per month 2.250 tỷ rooms max",[]]}
+{"q":"2 a month find me 6.000.000 ngủ giá thue ","out":[{},"2 a month find me 6.000.000 ngủ giá thue",[]]}
+{"q":"3  rẻ ","out":[{"sort":"price-low"},"3",["cheapest first"]]}
+{"q":"xe máyper monthtừ 9.000.000 đ ","out":[{},"xe máyper monthtừ 9.000.000 đ",[]]}
+{"q":"xe điện ⁠ xe điện under ","out":[{},"xe điện xe điện under",[]]}
+{"q":"3  ngủ,iphone 15 tìm 5 triệu ","out":[{},"3 ngủ,iphone 15 tìm 5 triệu",[]]}
+{"q":"ô tô ","out":[{},"ô tô",[]]}
+{"q":"⁠ nhà dưới–cars","out":[{},"nhà dưới–cars",[]]}
+{"q":"– đồng rent ngủ between","out":[{"type":"rent"},"đồng ngủ between",["for rent"]]}
+{"q":"đến district 2 cần thuê to ","out":[{},"đến district 2 cần thuê to",[]]}
+{"q":"tìm ","out":[{},"tìm",[]]}
+{"q":"RENT GIÁ RẺ OVER – FOR RENT DISTRICT 2","out":[{"type":"rent","sort":"price-low"},"OVER – DISTRICT 2",["for rent","cheapest first"]]}
+{"q":";trên i need – ","out":[{},"trên i need",[]]}
+{"q":"6.000.000find me 3,5 cheap roomsđồngcho thuê","out":[{"sort":"price-low"},"6.000.000find me 3,5 roomsđồngcho thuê",["cheapest first"]]}
+{"q":"to ","out":[{},"to",[]]}
+{"q":"2.250 TỶ ","out":[{},"2.250 TỶ",[]]}
+{"q":"quận 7 500ka month ","out":[{},"quận 7 500ka month",[]]}
+{"q":"trênđồng , đồng ","out":[{},"trênđồng, đồng",[]]}
+{"q":"between find me căn hộ tìmđến and ","out":[{},"between find me căn hộ tìmđến and",[]]}
+{"q":"max rẻ rentgiá rẻ đồng nhà .","out":[{"sort":"price-low"},"max rentgiá rẻ đồng nhà",["cheapest first"]]}
+{"q":"cần thuêcars honda","out":[{},"cần thuêcars honda",[]]}
+{"q":"10 between ","out":[{},"10 between",[]]}
+{"q":"10","out":[{},"10",[]]}
+{"q":"đến","out":[{},"đến",[]]}
+{"q":"to ngủmillionxe đạp căn hộ","out":[{},"to ngủmillionxe đạp căn hộ",[]]}
+{"q":"6tr k honda ","out":[{},"6tr k honda",[]]}
+{"q":"NHÀ 3  DISTRICT 2 APARTMENTTO XE ĐẠP ","out":[{},"NHÀ 3 DISTRICT 2 APARTMENTTO XE ĐẠP",[]]}
+{"q":"/tháng văn 5 triệu ","out":[{},"/tháng văn 5 triệu",[]]}
+{"q":"rẻ từ 3 phòng 9.000.000 đ ","out":[{"sort":"price-low"},"từ 3 phòng 9.000.000 đ",["cheapest first"]]}
+{"q":"price ","out":[{},"price",[]]}
+{"q":"nhà xe máy văn","out":[{},"nhà xe máy văn",[]]}
+{"q":"thuêfor rent from","out":[{"type":"rent"},"thuêfor from",["for rent"]]}
+{"q":"2.250 tỷ căn hộ trên 2020 rental ","out":[{"type":"rent"},"2.250 tỷ căn hộ trên 2020",["for rent"]]}
+{"q":"đồng 1.5 tỷ","out":[{},"đồng 1.5 tỷ",[]]}
+{"q":"trên – đến ô tôi need tìm ","out":[{},"trên – đến ô tôi need tìm",[]]}
+{"q":"căn hộ rental 2.250 tỷtìm văn a month ","out":[{"type":"rent"},"căn hộ 2.250 tỷtìm văn a month",["for rent"]]}
+{"q":"iphone 15 , to ","out":[{},"iphone 15, to",[]]}
+{"q":"cho thuê ","out":[{"type":"rent"},"",["for rent"]]}
+{"q":"5 TRIỆU THUE DƯỚI ","out":[{},"5 TRIỆU THUE DƯỚI",[]]}
+{"q":",scooterphòng 1.5 tỷ xe điện dưới ","out":[{},"scooterphòng 1.5 tỷ xe điện dưới",[]]}
+{"q":"i need ","out":[{},"i need",[]]}
+{"q":"500k 109.000.000 đ ","out":[{},"500k 109.000.000 đ",[]]}
+{"q":"xe máy xe đạpmax ","out":[{},"xe máy xe đạpmax",[]]}
+{"q":"giá rẻ ô tô","out":[{"sort":"price-low"},"ô tô",["cheapest first"]]}
+{"q":"max xe máy district 2 xe máy room to room ","out":[{},"max xe máy district 2 xe máy room to room",[]]}
+{"q":"room 5 ","out":[{},"room 5",[]]}
+{"q":"PER MONTHTHUÊ GIÁ ","out":[{},"PER MONTHTHUÊ GIÁ",[]]}
+{"q":"scooter đếnngủroom , , ","out":[{},"scooter đếnngủroom",[]]}
+{"q":"2.250 tỷ 1.5 tỷ2.250 tỷ6.000.000từ3,5căn hộ","out":[{},"2.250 tỷ 1.5 tỷ2.250 tỷ6.000.000từ3,5căn hộ",[]]}
+{"q":"2 2.250 tỷ , –đồng ","out":[{},"2 2.250 tỷ, –đồng",[]]}
+{"q":";to đồng nhà ","out":[{},"to đồng nhà",[]]}
+{"q":"from đồng xe đạp cần thuê từ 2020 5 ","out":[{},"from đồng xe đạp cần thuê từ 2020 5",[]]}
+{"q":"6tr k","out":[{},"6tr k",[]]}
+{"q":"FIND ME ROOM 9.000.000 Đ 5 TRIỆU HONDA ","out":[{},"ROOM 9.000.000 Đ 5 TRIỆU HONDA",[]]}
+{"q":"giá rẻ thue .cần thuêprice ","out":[{"sort":"price-low"},"thue.cần thuêprice",["cheapest first"]]}
+{"q":"6tr 2.250 tỷ 2 per month 2.250 tỷ and k ","out":[{},"6tr 2.250 tỷ 2 per month 2.250 tỷ and k",[]]}
+{"q":"under2020tìm ","out":[{},"under2020tìm",[]]}
+{"q":"xe đạp cars ngủ từunder ","out":[{},"xe đạp cars ngủ từunder",[]]}
+{"q":"MAX NHÀĐỒNG TO NHÀ FOR RENT ","out":[{"type":"rent"},"MAX NHÀĐỒNG TO NHÀ",["for rent"]]}
+{"q":"/tháng","out":[{},"/tháng",[]]}
+{"q":"over ","out":[{},"over",[]]}
+{"q":"1.5 tỷ from million 10 xe điện 2020trên ","out":[{},"1.5 tỷ from million 10 xe điện 2020trên",[]]}
+{"q":"trên 6tr . cần thuê","out":[{"price_min":6000000},"cần thuê",["from 6,000,000 đ"]]}
+{"q":"apartment . min 2 under ","out":[{},"apartment. min 2 under",[]]}
+{"q":"SCOOTER AND","out":[{},"SCOOTER AND",[]]}
+{"q":"quận 7 /tháng thue 6.000.000, xe máy cheap","out":[{"sort":"price-low"},"quận 7 /tháng thue 6.000.000, xe máy",["cheapest first"]]}
+{"q":"– between honda3,5ô tô cheap ","out":[{"sort":"price-low"},"between honda3,5ô tô",["cheapest first"]]}
+{"q":"quận 7 cần thuê , ","out":[{},"quận 7 cần thuê",[]]}
+{"q":"room; ","out":[{},"room",[]]}
+{"q":"Ô TÔ PRICE NHÀ HONDA Ô TÔ FOR RENT ","out":[{"type":"rent"},"Ô TÔ PRICE NHÀ HONDA Ô TÔ",["for rent"]]}
+{"q":"million ; cần thuê6.000.000 ","out":[{},"million; cần thuê6.000.000",[]]}
+{"q":"roomscooter .million max ","out":[{},"roomscooter.million max",[]]}
+{"q":"giároom – scooter trên ","out":[{},"giároom – scooter trên",[]]}
+{"q":"6tr k ","out":[{},"6tr k",[]]}
+{"q":"từ2 honda , giá rẻđến ","out":[{},"từ2 honda, giá rẻđến",[]]}
+{"q":"iphone 15millioncăn hộ ngủ ; k iphone 15 ","out":[{},"iphone 15millioncăn hộ ngủ; k iphone 15",[]]}
+{"q":"xe đạp quận 7 ô tômillion ","out":[{},"xe đạp quận 7 ô tômillion",[]]}
+{"q":"dưới","out":[{},"dưới",[]]}
+{"q":"apartment tìm2020 đến đồng2.250 tỷ","out":[{},"apartment tìm2020 đến đồng2.250 tỷ",[]]}
+{"q":"5 triệu/tháng room ","out":[{},"5 triệu/tháng room",[]]}
+{"q":"thuê ","out":[{},"thuê",[]]}
+{"q":"nhà rent 3 ","out":[{"type":"rent"},"nhà 3",["for rent"]]}
+{"q":"2020 trênô tô văn ","out":[{},"2020 trênô tô văn",[]]}
+{"q":"mỗi thángmilliongiá cần thuê honda rẻ ","out":[{"sort":"price-low"},"mỗi thángmilliongiá cần thuê honda",["cheapest first"]]}
+{"q":"between and ,rent ","out":[{"type":"rent"},"between and",["for rent"]]}
+{"q":"văn xe máy từ 3,5","out":[{},"văn xe máy từ 3,5",[]]}
+{"q":"ngủrooms nhà 2 find me 3  ","out":[{},"ngủrooms nhà 2 find me 3",[]]}
+{"q":"phòng trọ3  cars căn hộ quận 7","out":[{},"phòng trọ3 cars căn hộ quận 7",[]]}
+{"q":"k 5 triệu cho thuê 6.000.000 . nhà ","out":[{"type":"rent"},"k 5 triệu 6.000.000. nhà",["for rent"]]}
+{"q":"5 triệu 5 triệu ","out":[{},"5 triệu 5 triệu",[]]}
+{"q":"đến ","out":[{},"đến",[]]}
+{"q":"- room1.5 tỷphòng 9.000.000 đ roomsô tô ","out":[{},"room1.5 tỷphòng 9.000.000 đ roomsô tô",[]]}
+{"q":"3,5 . phòng trọcarsand 9.000.000 đ từ ","out":[{},"3,5. phòng trọcarsand 9.000.000 đ từ",[]]}
+{"q":"6.000.000 vnd giá rẻ trên , iphone 15 2020 ","out":[{"sort":"price-low"},"6.000.000 vnd trên, iphone 15 2020",["cheapest first"]]}
+{"q":"3,5 from ","out":[{},"3,5 from",[]]}
+{"q":"/tháng rooms quận 7 thuêfind me vnd1.5 tỷ ","out":[{},"/tháng rooms quận 7 thuêfind me vnd1.5 tỷ",[]]}
+{"q":"find me phòng trọ ","out":[{"category":"rentals"},"",["rentals"]]}
+{"q":"/thángroom price ","out":[{},"/thángroom price",[]]}
+{"q":"cần thuêtìm phòng trọ giá rẻ ","out":[{"category":"rentals","sort":"price-low"},"cần thuêtìm",["rentals","cheapest first"]]}
+{"q":"5 triệu, 2 rent rentcăn hộ room ","out":[{"type":"rent","category":"rentals"},"5 triệu, 2 rentcăn hộ",["for rent","rentals"]]}
+{"q":"5 triệu xe máyk find me and ","out":[{},"5 triệu xe máyk find me and",[]]}
+{"q":"rent ","out":[{"type":"rent"},"",["for rent"]]}
+{"q":"rooms million 500k 5 ","out":[{},"rooms million 500k 5",[]]}
+{"q":"phòng overgiá tìm rental ","out":[{"type":"rent","category":"rentals"},"overgiá tìm",["for rent","rentals"]]}
+{"q":"carsthuê","out":[{},"carsthuê",[]]}
+{"q":"6.000.000đến ô tô /tháng and","out":[{},"6.000.000đến ô tô /tháng and",[]]}
+{"q":"under find me","out":[{},"under find me",[]]}
+{"q":"5 triệu room min từ ","out":[{},"5 triệu room min từ",[]]}
+{"q":"thuefor rent and giá rẻ cheap honda apartment","out":[{"type":"rent","sort":"price-low"},"thuefor and cheap honda apartment",["for rent","cheapest first"]]}
+{"q":"GIÁMỖI THÁNG 3,5 500K ","out":[{},"GIÁMỖI THÁNG 3,5 500K",[]]}
+{"q":"min ","out":[{},"min",[]]}
+{"q":"k1.5 tỷ cho thuê for rent đến ","out":[{"type":"rent"},"k1.5 tỷ đến",["for rent"]]}
+{"q":"PHÒNG CẦN THUÊ6.000.000 ⁠ ","out":[{},"PHÒNG CẦN THUÊ6.000.000",[]]}
+{"q":"phòng trọ xe máy 5room đồng tháp thuê ","out":[{"category":"rentals"},"xe máy 5room đồng tháp thuê",["rentals"]]}
+{"q":"PER MONTH3,5 ĐẾNTHUE - ","out":[{},"PER MONTH3,5 ĐẾNTHUE",[]]}
+{"q":", k apartment apartment/tháng ","out":[{},"k apartment apartment/tháng",[]]}
+{"q":"i need","out":[{},"i need",[]]}
+{"q":"k – đồng tháp500k room 500k","out":[{},"k – đồng tháp500k room 500k",[]]}
+{"q":"văn and","out":[{},"văn and",[]]}
+{"q":"apartment ","out":[{},"apartment",[]]}
+{"q":"rental /tháng apartment đến ","out":[{"type":"rent"},"/tháng apartment đến",["for rent"]]}
+{"q":"cheapdưới apartment","out":[{},"cheapdưới apartment",[]]}
+{"q":"xe đạp– rẻ đồng rental","out":[{"type":"rent","category":"rentals","subcategory":"bicycle-rental","sort":"price-low"},"đồng",["for rent","bicycle rentals","cheapest first"]]}
+{"q":"xe điệnhondafrom rent ","out":[{"type":"rent"},"xe điệnhondafrom",["for rent"]]}
+{"q":"2 ","out":[{},"2",[]]}
+{"q":"3 rentalvnd giá rẻ ","out":[{"sort":"price-low"},"3 rentalvnd",["cheapest first"]]}
+{"q":"2.250 tỷ ; 6tr đồng thápscooter;giá rẻ ","out":[{"sort":"price-low"},"2.250 tỷ; 6tr đồng thápscooter",["cheapest first"]]}
+{"q":"3,5 ","out":[{},"3,5",[]]}
+{"q":"3,5 a month nhà ","out":[{},"3,5 a month nhà",[]]}
+{"q":"giá between - ngủ apartmentfor rent million ","out":[{"type":"rent"},"giá between - ngủ apartmentfor million",["for rent"]]}
+{"q":"2.250 tỷ/tháng ","out":[{},"2.250 tỷ/tháng",[]]}
+{"q":"for rent ⁠ 500k cho thuê ","out":[{"type":"rent"},"500k",["for rent"]]}
+{"q":"500K THUÊ SCOOTER ","out":[{},"500K THUÊ SCOOTER",[]]}
+{"q":"giá rẻđồng vănbetween district 2","out":[{},"giá rẻđồng vănbetween district 2",[]]}
+{"q":"mỗi tháng nhà 5 ","out":[{},"mỗi tháng nhà 5",[]]}
+{"q":"GIÁ RẺ FROM DISTRICT 2 /THÁNG 2020 DƯỚI ","out":[{"sort":"price-low"},"FROM DISTRICT 2 /THÁNG 2020 DƯỚI",["cheapest first"]]}
+{"q":"rent k max 5 xe đạp ","out":[{"type":"rent","category":"rentals","subcategory":"bicycle-rental"},"k max 5",["for rent","bicycle rentals"]]}
+{"q":"max 5 triệu ⁠ ","out":[{},"max 5 triệu",[]]}
+{"q":"cho thuê","out":[{"type":"rent"},"",["for rent"]]}
+{"q":"2.250 tỷ ","out":[{},"2.250 tỷ",[]]}
+{"q":"đồngxe đạp vndfor rent ","out":[{"type":"rent"},"đồngxe đạp vndfor",["for rent"]]}
+{"q":"priceroomvăn knhàmỗi tháng ","out":[{},"priceroomvăn knhàmỗi tháng",[]]}
+{"q":"mỗi tháng-đồng tháp k ","out":[{},"mỗi tháng-đồng tháp k",[]]}
+{"q":"500k room","out":[{},"500k room",[]]}
+{"q":"scooter giá rẻ k xe đạp room ","out":[{"sort":"price-low"},"scooter k xe đạp room",["cheapest first"]]}
+{"q":"đồng a monthapartmentthue xe máy - million ","out":[{},"đồng a monthapartmentthue xe máy - million",[]]}
+{"q":"mỗi tháng","out":[{},"mỗi tháng",[]]}
+{"q":"phòng trọgiá rẻ rẻ phòng văn ","out":[{"sort":"price-low"},"phòng trọgiá rẻ phòng văn",["cheapest first"]]}
+{"q":"district 2 and find me rẻ overmax giá ","out":[{"sort":"price-low"},"district 2 and find me overmax giá",["cheapest first"]]}
+{"q":"-phòng trọxe điện cars ","out":[{},"phòng trọxe điện cars",[]]}
+{"q":"dưới cần thuêvndapartment ","out":[{},"dưới cần thuêvndapartment",[]]}
+{"q":"xe điện to min rẻunder phòng5 ","out":[{},"xe điện to min rẻunder phòng5",[]]}
+{"q":"rooms cars ngủ ; ","out":[{},"rooms cars ngủ",[]]}
+{"q":";vnd , 5 honda2.250 tỷ ","out":[{},"vnd, 5 honda2.250 tỷ",[]]}
+{"q":"/tháng /tháng ","out":[{},"/tháng /tháng",[]]}
+{"q":"vnd under giá rẻ cần thuê, ","out":[{"sort":"price-low"},"vnd under cần thuê",["cheapest first"]]}
+{"q":"k honda honda 10","out":[{},"k honda honda 10",[]]}
+{"q":"min 3,5nhà 2 phòng trọ mỗi tháng","out":[{"category":"rentals"},"min 3,5nhà 2 mỗi tháng",["rentals"]]}
+{"q":".giá đồng tháp ","out":[{},"giá đồng tháp",[]]}
+{"q":"for rent","out":[{"type":"rent"},"",["for rent"]]}
+{"q":"betweendistrict 2 i need scooter","out":[{},"betweendistrict 2 i need scooter",[]]}
+{"q":"vnd 6tr . ","out":[{},"vnd 6tr",[]]}
+{"q":"9.000.000 đ /tháng","out":[{},"9.000.000 đ /tháng",[]]}
+{"q":"6.000.000 district 2 xe đạpphòng. rẻ nhà ","out":[{"sort":"price-low"},"6.000.000 district 2 xe đạpphòng. nhà",["cheapest first"]]}
+{"q":"2.250 tỷ over k 6tr a month district 2 ","out":[{},"2.250 tỷ over k 6tr a month district 2",[]]}
+{"q":"max i need mỗi thángrẻ quận 7 phòng trọ","out":[{"category":"rentals"},"max i need mỗi thángrẻ quận 7",["rentals"]]}
+{"q":"ĐẾN ","out":[{},"ĐẾN",[]]}
+{"q":"10 quận 7 between xe máy 2020tìm 5 triệu","out":[{},"10 quận 7 between xe máy 2020tìm 5 triệu",[]]}
+{"q":",","out":[{},"",[]]}
+{"q":"9.000.000 đ cần thuê rooms ","out":[{},"9.000.000 đ cần thuê rooms",[]]}
+{"q":"- ngủcheap từ xe điện;","out":[{},"ngủcheap từ xe điện",[]]}
+{"q":"5 triệu vnd ô tô giácheap ","out":[{},"5 triệu vnd ô tô giácheap",[]]}
+{"q":"find mephòng 2.250 tỷ","out":[{},"mephòng 2.250 tỷ",[]]}
+{"q":"/tháng rẻ phòng tìm honda ","out":[{"sort":"price-low"},"/tháng phòng tìm honda",["cheapest first"]]}
+{"q":"pricegiá rẻ k500kminrooms 6tr ","out":[{"sort":"price-low"},"pricegiá k500kminrooms 6tr",["cheapest first"]]}
+{"q":"500k over knhà 2.250 tỷ ","out":[{},"500k over knhà 2.250 tỷ",[]]}
+{"q":"price district 2min cheap over 2 dưới ","out":[{"sort":"price-low"},"price district 2min over 2 dưới",["cheapest first"]]}
+{"q":"RẺ 3,5 ","out":[{"sort":"price-low"},"3,5",["cheapest first"]]}
+{"q":"xe máydistrict 2 ","out":[{},"xe máydistrict 2",[]]}
+{"q":"6tr thuê cần thuê ","out":[{},"6tr thuê cần thuê",[]]}
+{"q":"5 honda6tr honda per month under rental ","out":[{"type":"rent"},"5 honda6tr honda per month under",["for rent"]]}
+{"q":"500K THUÊ SCOOTER AND2.250 TỶ ","out":[{},"500K THUÊ SCOOTER AND2.250 TỶ",[]]}
+{"q":"to 1.5 tỷ ngủ mỗi tháng district 2 a month ","out":[{},"to 1.5 tỷ ngủ mỗi tháng district 2 a month",[]]}
+{"q":"undercho thuê 10 trênnhà fromrental ","out":[{},"undercho thuê 10 trênnhà fromrental",[]]}
+{"q":"scooter quận 7 2cheap. vnd","out":[{},"scooter quận 7 2cheap. vnd",[]]}
+{"q":"mỗi tháng ⁠ô tô 6.000.000căn hộ ","out":[{},"mỗi tháng ô tô 6.000.000căn hộ",[]]}
+{"q":"mincheapfor rent find me , xe đạp- ","out":[{"type":"rent","category":"rentals","subcategory":"bicycle-rental"},"mincheapfor find me",["for rent","bicycle rentals"]]}
+{"q":"room cho thuê thuequận 7 per month rẻ ","out":[{"type":"rent","category":"rentals","sort":"price-low"},"thuequận 7 per month",["for rent","rentals","cheapest first"]]}
+{"q":"min rẻnhà minunder 5 triệu ","out":[{},"min rẻnhà minunder 5 triệu",[]]}
+{"q":"-căn hộ . ","out":[{},"căn hộ",[]]}
+{"q":"– nhà apartment scooter - between cho thuê","out":[{"type":"rent"},"nhà apartment scooter - between",["for rent"]]}
+{"q":"1.5 tỷ xe máy apartment","out":[{},"1.5 tỷ xe máy apartment",[]]}
+{"q":"văni need , rooms for rent 3  đồng tháp ","out":[{"type":"rent","category":"rentals"},"văni need, 3 đồng tháp",["for rent","rentals"]]}
+{"q":"đến from xe đạpmin ","out":[{},"đến from xe đạpmin",[]]}
+{"q":"apartment 2.250 tỷ over ","out":[{},"apartment 2.250 tỷ over",[]]}
+{"q":"2 đồng ","out":[{},"2 đồng",[]]}
+{"q":"room xe đạp ngủmax","out":[{},"room xe đạp ngủmax",[]]}
+{"q":"cần thuê- ","out":[{},"cần thuê",[]]}
+{"q":"ô tôthuê đồng ","out":[{},"ô tôthuê đồng",[]]}
+{"q":"over ","out":[{},"over",[]]}
+{"q":"dướiunder dưới 6.000.000 3 nhà ","out":[{"price_max":6000000},"dướiunder 3 nhà",["up to 6,000,000 đ"]]}
+{"q":"từ ","out":[{},"từ",[]]}
+{"q":"tìm from k million tìm k nhà ","out":[{},"from k million tìm k nhà",[]]}
+{"q":"từ 5 triệu rent ","out":[{"type":"rent"},"từ 5 triệu",["for rent"]]}
+{"q":"văn mỗi tháng scooter 1.5 tỷmỗi thángvnd","out":[{},"văn mỗi tháng scooter 1.5 tỷmỗi thángvnd",[]]}
+{"q":"9.000.000 đ 6tr ô tô xe máy trên ","out":[{},"9.000.000 đ 6tr ô tô xe máy trên",[]]}
+{"q":"từ mỗi tháng quận 7 thuêiphone 15 underdưới ","out":[{},"từ mỗi tháng quận 7 thuêiphone 15 underdưới",[]]}
+{"q":"xe máyapartment 2.250 tỷ iphone 15 căn hộ 5 triệu ","out":[{},"xe máyapartment 2.250 tỷ iphone 15 căn hộ 5 triệu",[]]}
+{"q":"apartment district 2 for rent 5 triệu cần thuê honda price ","out":[{"type":"rent"},"apartment district 2 5 triệu cần thuê honda price",["for rent"]]}
+{"q":"thuê apartment .rental thue ","out":[{"type":"rent"},"thuê apartment. thue",["for rent"]]}
+{"q":"million k ","out":[{},"million k",[]]}
+{"q":"rẻ 1.5 tỷ ","out":[{"sort":"price-low"},"1.5 tỷ",["cheapest first"]]}
+{"q":"k .honda to","out":[{},"k.honda to",[]]}
+{"q":"price thuê dưới rẻ iphone 15 ","out":[{"sort":"price-low"},"price thuê dưới iphone 15",["cheapest first"]]}
+{"q":"9.000.000 đ500k cần thuê 3  honda vnd ","out":[{},"9.000.000 đ500k cần thuê 3 honda vnd",[]]}
+{"q":", - undermin roomsnhà3,5 ","out":[{},"undermin roomsnhà3,5",[]]}
+{"q":"and for rentmin dưới maxmỗi tháng ","out":[{},"and for rentmin dưới maxmỗi tháng",[]]}
+{"q":"i need million quận 73 ;cho thuê over","out":[{"type":"rent"},"million quận 73; over",["for rent"]]}
+{"q":"phòngfrom rẻ .","out":[{"sort":"price-low"},"phòngfrom",["cheapest first"]]}
+{"q":"5 triệu million 10 between ","out":[{},"5 triệu million 10 between",[]]}
+{"q":"phòng rental","out":[{"type":"rent","category":"rentals"},"",["for rent","rentals"]]}
+{"q":"2.250 TỶ /THÁNG PHÒNGTHUE GIÁ RẺ NHÀ ","out":[{"sort":"price-low"},"2.250 TỶ /THÁNG PHÒNGTHUE NHÀ",["cheapest first"]]}
+{"q":"thuê fromcheap giá rẻ3,5xe máy ","out":[{},"thuê fromcheap giá rẻ3,5xe máy",[]]}
+{"q":"6.000.000 – 10 ","out":[{},"6.000.000 – 10",[]]}
+{"q":"millionphòng đồng tháp ","out":[{},"millionphòng đồng tháp",[]]}
+{"q":"dưới giá – ","out":[{},"dưới giá",[]]}
+{"q":"FIND ME CARS DISTRICT 2 ","out":[{},"CARS DISTRICT 2",[]]}
+{"q":"văn xe máytrên /tháng minhonda 3  ","out":[{},"văn xe máytrên /tháng minhonda 3",[]]}
+{"q":"rental - thuê ","out":[{"type":"rent"},"thuê",["for rent"]]}
+{"q":"rooms 1.5 tỷquận 7xe điện 500k","out":[{},"rooms 1.5 tỷquận 7xe điện 500k",[]]}
+{"q":"6.000.000 GIÁ MILLIONPHÒNG TỪ 5 MILLION ","out":[{},"6.000.000 GIÁ MILLIONPHÒNG TỪ 5 MILLION",[]]}
+{"q":"6tr ","out":[{},"6tr",[]]}
+{"q":"/tháng 2020 ","out":[{},"/tháng 2020",[]]}
+{"q":"max dướigiá max phòng","out":[{},"max dướigiá max phòng",[]]}
+{"q":"iphone 15 giá ⁠ quận 7 thuê xe đạpmin ","out":[{},"iphone 15 giá quận 7 thuê xe đạpmin",[]]}
+{"q":"; to and /tháng a month giá rẻ","out":[{"sort":"price-low"},"to and /tháng a month",["cheapest first"]]}
+{"q":"cho thuê phòng trọ","out":[{"type":"rent","category":"rentals"},"",["for rent","rentals"]]}
+{"q":"honda","out":[{},"honda",[]]}
+{"q":"thuêroomunder mỗi tháng ","out":[{},"thuêroomunder mỗi tháng",[]]}
+{"q":"– ô tô tìmcần thuê dưới ","out":[{},"ô tô tìmcần thuê dưới",[]]}
+{"q":"Ô TÔ XE MÁY ; MIN ","out":[{},"Ô TÔ XE MÁY; MIN",[]]}
+{"q":"- max ; , ","out":[{},"max",[]]}
+{"q":"cheap ","out":[{"sort":"price-low"},"",["cheapest first"]]}
+{"q":"3 ","out":[{},"3",[]]}

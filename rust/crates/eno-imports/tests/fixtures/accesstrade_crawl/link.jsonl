@@ -1,0 +1,200 @@
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/iphone-13?x=1"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2Fiphone-13%3Fx%3D1"}}
+{"group":"link","in":["abc","https://shopdunk.com/iphone-13?x=1"],"out":{"err":"trackingLink: not a campaign id: abc"}}
+{"group":"link","in":["","https://shopdunk.com/iphone-13?x=1"],"out":{"err":"trackingLink: not a campaign id: "}}
+{"group":"link","in":["123456789","https://shopdunk.com/iphone-13?x=1"],"out":{"err":"trackingLink: not a campaign id: 123456789"}}
+{"group":"link","in":["1234567890","https://shopdunk.com/iphone-13?x=1"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/1234567890?url=https%3A%2F%2Fshopdunk.com%2Fiphone-13%3Fx%3D1"}}
+{"group":"link","in":["1111111111111111111111111","https://shopdunk.com/iphone-13?x=1"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/1111111111111111111111111?url=https%3A%2F%2Fshopdunk.com%2Fiphone-13%3Fx%3D1"}}
+{"group":"link","in":["11111111111111111111111111","https://shopdunk.com/iphone-13?x=1"],"out":{"err":"trackingLink: not a campaign id: 11111111111111111111111111"}}
+{"group":"link","in":["1234567890\n","https://shopdunk.com/iphone-13?x=1"],"out":{"err":"trackingLink: not a campaign id: 1234567890\n"}}
+{"group":"link","in":["１２３４５６７８９０","https://shopdunk.com/iphone-13?x=1"],"out":{"err":"trackingLink: not a campaign id: １２３４５６７８９０"}}
+{"group":"link","in":[" 1234567890","https://shopdunk.com/iphone-13?x=1"],"out":{"err":"trackingLink: not a campaign id:  1234567890"}}
+{"group":"link","in":["6800497735607325103","HTTPS://ShopDunk.com:443"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F"}}
+{"group":"link","in":["6800497735607325103","http://a.b"],"out":{"err":"trackingLink: not an https product url: http://a.b"}}
+{"group":"link","in":["6800497735607325103","not a url"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103",""],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","* @ & <(HTTPS:// "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","%41   )"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://https:// "],"out":{"err":"trackingLink: not an https product url: http://https:// "}}
+{"group":"link","in":["6800497735607325103","https://a.vn?= ? \n\\ "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%3D%2520%3F%2520%5C"}}
+{"group":"link","in":["6800497735607325103","https://>{|.. {%41 "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/#"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%23"}}
+{"group":"link","in":["6800497735607325103","https://http://"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fhttp%2F%2F"}}
+{"group":"link","in":["6800497735607325103","https://http://a"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fhttp%2F%2Fa"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/:443> > đ.vn < "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%3A443%253E%2520%253E%2520%25C4%2591.vn%2520%253C"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#\"~"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%2522~"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#\t}[) "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%7D%5B)"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?`https:// )"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%60https%3A%2F%2F%2520)"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?https: , shopdunk.com shopdunk.com %41"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3Fhttps%3A%2520%2C%2520shopdunk.com%2520shopdunk.com%2520%2541"}}
+{"group":"link","in":["6800497735607325103","http://.:443 "],"out":{"err":"trackingLink: not an https product url: http://.:443 "}}
+{"group":"link","in":["6800497735607325103","https://a.vn?,?"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%2C%3F"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/' (} .."],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F'%2520(%257D%2520.."}}
+{"group":"link","in":["6800497735607325103","http://:8ShopDunk.com %zz;^https:"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","Mới "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://%zz\"https://]😀"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?😀MớiHTTPS://%41.."],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%25F0%259F%2598%2580M%25E1%25BB%259BiHTTPS%3A%2F%2F%2541.."}}
+{"group":"link","in":["6800497735607325103","https://a.vn?/"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%2F"}}
+{"group":"link","in":["6800497735607325103","http://< &Mới #"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://~*#%)"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2F~*%2F%23%25)"}}
+{"group":"link","in":["6800497735607325103","http://!*>"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://;"],"out":{"err":"trackingLink: not an https product url: http://;"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?`% a"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%60%25%2520a"}}
+{"group":"link","in":["6800497735607325103","https://+a ~ { ? #"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://+ ] \n /, "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://HTTPS://\t:8"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fhttps%2F%2F%3A8"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#|(http:// "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%7C(http%3A%2F%2F"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?:443.,` ~"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%3A443.%2C%60%2520~"}}
+{"group":"link","in":["6800497735607325103","https://, "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2F%2C%2F"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/\\$ /#HTTPS:// "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%2F%24%2520%2F%23HTTPS%3A%2F%2F"}}
+{"group":"link","in":["6800497735607325103","http://https:#"],"out":{"err":"trackingLink: not an https product url: http://https:#"}}
+{"group":"link","in":["6800497735607325103","http://\nđ.vn %zz%"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#[} /😀 "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%5B%7D%2520%2F%25F0%259F%2598%2580"}}
+{"group":"link","in":["6800497735607325103","https://HTTPS:// ]"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fhttps%2F%2F%2520%5D"}}
+{"group":"link","in":["6800497735607325103","https://=[ ~' https:// \t"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?* @>Mới a"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F*%2520%40%253EM%25E1%25BB%259Bi%2520a"}}
+{"group":"link","in":["6800497735607325103","http://.. [ $"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://https:// $HTTPS:// (\""],"out":{"err":"trackingLink: not an https product url: http://https:// $HTTPS:// (\""}}
+{"group":"link","in":["6800497735607325103","http://[+ "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://&;; HTTPS://:443& "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https::443 , { }:443"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/;}https://"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%3B%257Dhttps%3A%2F%2F"}}
+{"group":"link","in":["6800497735607325103","http://@ |ShopDunk.com #\\ https:"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?}>*[%"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%7D%253E*%5B%25"}}
+{"group":"link","in":["6800497735607325103","http://https:/:8 https://a "],"out":{"err":"trackingLink: not an https product url: http://https:/:8 https://a "}}
+{"group":"link","in":["6800497735607325103","https://a.vn?https://* (| "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3Fhttps%3A%2F%2F*%2520(%7C"}}
+{"group":"link","in":["6800497735607325103","https://\" HTTPS:// `@> "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","("],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/< http://#"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%253C%2520http%3A%2F%2F%23"}}
+{"group":"link","in":["6800497735607325103","/  %41 + "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://:8"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://|^ "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://^"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://.\t|"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","\";#[> "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/^"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%255E"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#%"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%25"}}
+{"group":"link","in":["6800497735607325103","https://https://#shopdunk.com[ } http:// "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fhttps%2F%2F%23shopdunk.com%5B%2520%7D%2520http%3A%2F%2F"}}
+{"group":"link","in":["6800497735607325103","https://|"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?Mới Mới/"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3FM%25E1%25BB%259Bi%2520M%25E1%25BB%259Bi%2F"}}
+{"group":"link","in":["6800497735607325103","đ.vn{%zz`."],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://@ + ?"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://https:."],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/https://\\ shopdunk.com https:]:8 "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2Fhttps%3A%2F%2F%2F%2520shopdunk.com%2520https%3A%5D%3A8"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?\t ^ ."],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%2520%5E%2520."}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com https://?*;"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://<Mới\"=)$"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","^/%zz"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#HTTPS://  "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23HTTPS%3A%2F%2F"}}
+{"group":"link","in":["6800497735607325103","https://+"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2F%2B%2F"}}
+{"group":"link","in":["6800497735607325103","http://+{ 😀 "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#Mới "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23M%25E1%25BB%259Bi"}}
+{"group":"link","in":["6800497735607325103","shopdunk.com]%? "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/%zz % ,http://+ "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%25zz%2520%25%2520%2Chttp%3A%2F%2F%2B"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#😀\n  "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%25F0%259F%2598%2580"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/+https:// đ.vn a "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%2Bhttps%3A%2F%2F%2520%25C4%2591.vn%2520a"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#< "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%253C"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/$shopdunk.com:8 Mới, https:// "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%24shopdunk.com%3A8%2520M%25E1%25BB%259Bi%2C%2520https%3A%2F%2F"}}
+{"group":"link","in":["6800497735607325103","...Mới+ "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","( :443"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/."],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/! "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F!"}}
+{"group":"link","in":["6800497735607325103","\t}$`Mới \t"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","..\n "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/😀#"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%25F0%259F%2598%2580%23"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#]/"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%5D%2F"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#' "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23'"}}
+{"group":"link","in":["6800497735607325103","\n | ..{"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?%41 đ.vnhttps:\t` "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%2541%2520%25C4%2591.vnhttps%3A%60"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com//= $ /%<"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%2F%3D%2520%24%2520%2F%25%253C"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?\\ shopdunk.com+ ..~ \n "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%5C%2520shopdunk.com%2B%2520..~"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?~ ."],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F~%2520."}}
+{"group":"link","in":["6800497735607325103","https://a.vn?{ + & ) "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%7B%2520%2B%2520%26%2520)"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?,https:&"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%2Chttps%3A%26"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/!` ?"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F!%2560%2520%3F"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/......@ `"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F......%40%2520%2560"}}
+{"group":"link","in":["6800497735607325103","http://:8đ.vn 😀 |"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://http://https://:8 , "],"out":{"err":"trackingLink: not an https product url: http://http://https://:8 , "}}
+{"group":"link","in":["6800497735607325103","https://+ @< \t"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","]^ :8;."],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/|%41"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%7C%2541"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/a shopdunk.com;`ShopDunk.com #"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2Fa%2520shopdunk.com%3B%2560ShopDunk.com%2520%23"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?\" } \n.. "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%2522%2520%7D%2520.."}}
+{"group":"link","in":["6800497735607325103","https://a.vn?* ShopDunk.com"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F*%2520ShopDunk.com"}}
+{"group":"link","in":["6800497735607325103","https://#"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?':8 . \t?/ "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%2527%3A8%2520.%2520%3F%2F"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#;a"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%3Ba"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?|"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%7C"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#? &.."],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%3F%2520%26.."}}
+{"group":"link","in":["6800497735607325103","https://a.vn?@:8 "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%40%3A8"}}
+{"group":"link","in":["6800497735607325103","~ + |😀"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/\" $ :8 % +"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%2522%2520%24%2520%3A8%2520%25%2520%2B"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#.>'.."],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23.%253E'.."}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/> "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%253E"}}
+{"group":"link","in":["6800497735607325103","https: { "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/* :8]"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F*%2520%3A8%5D"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/( ] ' (|& "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F(%2520%5D%2520'%2520(%7C%26"}}
+{"group":"link","in":["6800497735607325103","https://= ;\\"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103",":443[ ! { $ "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://\n"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://# :8 <"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#\"\\){"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%2522%5C)%7B"}}
+{"group":"link","in":["6800497735607325103",".. #?.."],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","HTTPS://HTTPS:// & %41"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fhttps%2F%2F%2520%26%2520%2541"}}
+{"group":"link","in":["6800497735607325103","http://\\ ' "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#😀)"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%25F0%259F%2598%2580)"}}
+{"group":"link","in":["6800497735607325103",":8 %}:8 shopdunk.com="],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://)} = shopdunk.com"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#\n HTTPS://%41"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%2520HTTPS%3A%2F%2F%2541"}}
+{"group":"link","in":["6800497735607325103","https://:8..\n (%zz"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?#/=😀{"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%23%2F%3D%25F0%259F%2598%2580%7B"}}
+{"group":"link","in":["6800497735607325103","https://! "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2F!%2F"}}
+{"group":"link","in":["6800497735607325103","http://[ @😀|"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?~ 😀\" "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F~%2520%25F0%259F%2598%2580%2522"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/;"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%3B"}}
+{"group":"link","in":["6800497735607325103","http://đ.vn\"!"],"out":{"err":"trackingLink: not an https product url: http://đ.vn\"!"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#đ.vn😀[ "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%25C4%2591.vn%25F0%259F%2598%2580%5B"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/! HTTPS:// http:// %zz "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F!%2520HTTPS%3A%2F%2F%2520http%3A%2F%2F%2520%25zz"}}
+{"group":"link","in":["6800497735607325103","https://+*.. .."],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/đ.vn http://"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%25C4%2591.vn%2520http%3A%2F%2F"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#}https://( 😀:8"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%7Dhttps%3A%2F%2F(%2520%25F0%259F%2598%2580%3A8"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#% = %41 "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%25%2520%3D%2520%2541"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?@ =|#ShopDunk.com "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%40%2520%3D%7C%23ShopDunk.com"}}
+{"group":"link","in":["6800497735607325103","https://~ . | /"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","^"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://`'http://"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2F%60'http%2F%2F"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/&` shopdunk.com :8^http://"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F%26%2560%2520shopdunk.com%2520%3A8%255Ehttp%3A%2F%2F"}}
+{"group":"link","in":["6800497735607325103","https://#; đ.vn} HTTPS://( "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://(:443"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2F(%2F"}}
+{"group":"link","in":["6800497735607325103","|"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://shopdunk.com/~>:8 {| ]"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fshopdunk.com%2F~%253E%3A8%2520%257B%7C%2520%5D"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#.. https:~"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23..%2520https%3A~"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?😀 "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%25F0%259F%2598%2580"}}
+{"group":"link","in":["6800497735607325103","%zz"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://> \t {"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://%41@ ?https://`"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http:// HTTPS:// ! Mới"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#\t {"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%2520%7B"}}
+{"group":"link","in":["6800497735607325103","https://@:8~?^ "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#~=!] ` Mới "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23~%3D!%5D%2520%2560%2520M%25E1%25BB%259Bi"}}
+{"group":"link","in":["6800497735607325103","https://\\"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#Mới %+)':8"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23M%25E1%25BB%259Bi%2520%25%2B)'%3A8"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#'shopdunk.com"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23'shopdunk.com"}}
+{"group":"link","in":["6800497735607325103","đ.vnshopdunk.com"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","=:443\":8 }http://"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","HTTPS://(`"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2F(%60%2F"}}
+{"group":"link","in":["6800497735607325103","https://a.vn# "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23"}}
+{"group":"link","in":["6800497735607325103","http://\t[http://"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","` { 'Mới&shopdunk.com "],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","&"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","http://http://@`"],"out":{"err":"trackingLink: not an https product url: http://http://@`"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?&< =\n\t"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3F%26%253C%2520%3D"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#😀 %41["],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%25F0%259F%2598%2580%2520%2541%5B"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?a! "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3Fa!"}}
+{"group":"link","in":["6800497735607325103","%%zz"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://%41 "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa%2F"}}
+{"group":"link","in":["6800497735607325103","https://a.vn?shopdunk.coma] ( ~"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%3Fshopdunk.coma%5D%2520(%2520~"}}
+{"group":"link","in":["6800497735607325103","&\\ ;"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103",".<\t`"],"out":{"err":"Invalid URL"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#.] "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23.%5D"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#.. / :443% "],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23..%2520%2F%2520%3A443%25"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#:443ShopDunk.com& $"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%3A443ShopDunk.com%26%2520%24"}}
+{"group":"link","in":["6800497735607325103","https://a.vn#/ 😀https:"],"out":{"ok":"https://go.isclix.com/deep_link/7053736680188167797/6800497735607325103?url=https%3A%2F%2Fa.vn%2F%23%2F%2520%25F0%259F%2598%2580https%3A"}}

@@ -42,6 +42,11 @@ impl Bounds {
     pub(crate) const BATCH: Self = Self::secs(3, 35, STATEMENT_TIMEOUT, false);
     pub(crate) const PROBE: Self = Self::secs(2, 4, Duration::from_secs(1), true);
 
+    /// A transaction has limits of its own once it has begun.
+    pub(crate) const fn transaction(wait: Duration) -> Self {
+        Self { wait, ..Self::READ }
+    }
+
     const fn secs(wait: u64, total: u64, server: Duration, short: bool) -> Self {
         Self {
             wait: Duration::from_secs(wait),

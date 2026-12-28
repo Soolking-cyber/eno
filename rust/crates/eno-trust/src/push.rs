@@ -1,0 +1,398 @@
+//! `src/lib/push.ts`; unit `shared:lib#43`, note `shared-lib-43.md`.
+//!
+//! A notice to the browsers and the apps of one person. The writing for the browsers' push services is RFC 8291 (the secret text) and RFC
+//! 8292 (who sends it), as the package `web-push` does it.
+#![warn(unused, clippy::all, clippy::todo)]
+
+use std::time::Duration;
+
+use aws_lc_rs::aead::{AES_128_GCM, Aad, LessSafeKey, Nonce, UnboundKey};
+use aws_lc_rs::agreement::{ECDH_P256, PrivateKey, UnparsedPublicKey, agree};
+use aws_lc_rs::rand::{self, SystemRandom};
+use aws_lc_rs::signature::{ECDSA_P256_SHA256_FIXED_SIGNING, EcdsaKeyPair};
+use eno_core::cx::{Config, Cx};
+use eno_db::{DbError, DbTime, sqlx};
+use eno_fetch::{Bounds, Call, Redirects};
+use futures_util::{StreamExt, stream};
+use hkdf::Hkdf;
+use js_compat::base64;
+use serde::Serialize;
+use serde_json::json;
+use sha2::Sha256;
+use url::Url;
+use uuid::Uuid;
+
+use crate::native_push::send_native_push_to_profile;
+use crate::unread::badge_count_for;
+
+/// What a device gets.
+#[derive(Clone, Debug, Default, PartialEq, Serialize)]
+pub struct PushPayload {
+    pub title: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub body: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tag: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub badge: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub silent: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ring: Option<bool>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum PushText {
+    Plain(String),
+    Pair { vi: String, en: String },
+}
+
+/// What the caller says: a [`PushPayload`] whose texts may be in two languages.
+#[derive(Clone, Debug, PartialEq)]
+pub struct PushInput {
+    pub title: PushText,
+    pub body: Option<PushText>,
+    pub url: Option<String>,
+    pub tag: Option<String>,
+    pub badge: Option<i64>,
+    pub silent: Option<bool>,
+    pub ring: Option<bool>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Urgency {
+    VeryLow,
+    Low,
+    Normal,
+    High,
+}
+
+impl Urgency {
+    const fn as_str(self) -> &'static str {
+        match self {
+            Self::VeryLow => "very-low",
+            Self::Low => "low",
+            Self::Normal => "normal",
+            Self::High => "high",
+        }
+    }
+}
+
+/// How the push services treat it.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct PushDelivery {
+    pub urgency: Option<Urgency>,
+    /// None: four weeks.
+    pub ttl_sec: Option<u32>,
+    /// A newer one of the same topic takes the place of one that still waits.
+    pub topic: Option<String>,
+    /// The number on the icon stays as it is.
+    pub skip_badge: bool,
+}
+
+/// The stored language of the receiver decides; for somebody without one both stand in the text.
+fn in_language(input: PushInput, locale: Option<&str>) -> PushPayload {
+    let locale = locale.filter(|locale| !locale.is_empty());
+    let pick = |text: PushText| match (text, locale) {
+        (PushText::Plain(text), _) => text,
+        (PushText::Pair { vi, en }, None) => format!("{vi} · {en}"),
+        (PushText::Pair { vi, .. }, Some("vi")) => vi,
+        (PushText::Pair { en, .. }, Some(_)) => en,
+    };
+    PushPayload {
+        title: pick(input.title),
+        body: input.body.map(pick),
+        url: input.url,
+        tag: input.tag,
+        badge: input.badge,
+        silent: input.silent,
+        ring: input.ring,
+    }
+}
+
+async fn payload_for(ctx: &Cx, id: Uuid, input: PushInput) -> PushPayload {
+    let pair = |text: &PushText| matches!(text, PushText::Pair { .. });
+    if !pair(&input.title) && !input.body.as_ref().is_some_and(pair) {
+        return in_language(input, None);
+    }
+    let locale: Option<Option<String>> =
+        sqlx::query_scalar(r#"SELECT locale FROM "Profile" WHERE id = $1"#)
+            .bind(id)
+            .fetch_optional(&ctx.db)
+            .await
+            .unwrap_or_default();
+    in_language(input, locale.flatten().as_deref())
+}
+
+const NATIVE: Duration = Duration::from_secs(15);
+const SERVICE: Bounds = Bounds::new(Duration::from_secs(30), 64 * 1024);
+const AT_ONCE: usize = 4;
+
+/// To every device of the person; answers how many browsers' services took it. An address the service no longer knows is deleted. Without
+/// keys for the browsers only the apps are asked.
+pub async fn send_push_to_profile(
+    ctx: &Cx,
+    id: Uuid,
+    input: PushInput,
+    d: &PushDelivery,
+) -> Result<u32, DbError> {
+    let mut payload = payload_for(ctx, id, input).await;
+    let (cx, native) = (ctx.clone(), json!(payload));
+    ctx.db
+        .spawn_tracked("push.sendNativePushToProfile", NATIVE, async move {
+            let sent = send_native_push_to_profile(&cx, &id.to_string(), &native).await;
+            if let Err(error) = sent {
+                tracing::error!(op = "push.sendNativePushToProfile", %error, "native push");
+            }
+        });
+    let Some(sender) = Sender::from_config(&ctx.config) else {
+        return Ok(0);
+    };
+    let subscriptions: Vec<(String, String, String)> = sqlx::query_as(
+        r#"SELECT endpoint, p256dh, auth FROM "PushSubscription" WHERE "profileId" = $1 ORDER BY id"#,
+    )
+    .bind(id)
+    .fetch_all(&ctx.db)
+    .await?;
+    if subscriptions.is_empty() {
+        return Ok(0);
+    }
+    if payload.badge.is_none() && !d.skip_badge {
+        payload.badge = badge_count_for(ctx, id).await;
+    }
+    let body = json!(payload).to_string();
+    let (body, sender) = (body.as_str(), &sender);
+    let sends = subscriptions
+        .into_iter()
+        .map(|(endpoint, key, auth)| async move {
+            let end = match sender.call(&endpoint, &key, &auth, body, d) {
+                Some(call) => match ctx.fetch.send(call, SERVICE).await {
+                    Ok(reply) if reply.ok() => End::Taken,
+                    Ok(reply) if matches!(reply.status(), 404 | 410) => End::Gone,
+                    _ => End::Failed,
+                },
+                None => End::Failed,
+            };
+            (endpoint, end)
+        });
+    let ends: Vec<(String, End)> = stream::iter(sends)
+        .buffer_unordered(AT_ONCE)
+        .collect()
+        .await;
+    let sent = ends.iter().filter(|(_, end)| *end == End::Taken).count();
+    let gone: Vec<String> = ends
+        .into_iter()
+        .filter(|(_, end)| *end == End::Gone)
+        .map(|(endpoint, _)| endpoint)
+        .collect();
+    if !gone.is_empty() {
+        sqlx::query(
+            r#"DELETE FROM "PushSubscription" WHERE "profileId" = $1 AND endpoint = ANY($2)"#,
+        )
+        .bind(id)
+        .bind(gone)
+        .execute(ctx.db.one_write())
+        .await?;
+    }
+    Ok(u32::try_from(sent).unwrap_or(u32::MAX))
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum End {
+    Taken,
+    Gone,
+    Failed,
+}
+
+const FOUR_WEEKS: u32 = 4 * 7 * 24 * 60 * 60;
+const TOKEN_LIVES_SEC: i64 = 12 * 60 * 60;
+
+fn is_base64_url(text: &str) -> bool {
+    let known = |b: u8| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_');
+    !text.is_empty() && text.bytes().all(known)
+}
+
+/// The site, as the push services know it.
+struct Sender {
+    subject: String,
+    public_key: String,
+    key: EcdsaKeyPair,
+}
+
+impl Sender {
+    /// None without keys, and with a pair nobody can sign with: the TypeScript stops at its start there.
+    fn from_config(config: &Config) -> Option<Self> {
+        let public_key = config.get("NEXT_PUBLIC_VAPID_PUBLIC_KEY")?;
+        let secret = config.get("VAPID_PRIVATE_KEY")?;
+        let subject = config.get("VAPID_SUBJECT");
+        let sender = Self::new(
+            public_key,
+            secret,
+            subject.unwrap_or("mailto:support@eno.vn"),
+        );
+        if sender.is_none() {
+            tracing::error!(
+                "[push] the VAPID keys or their subject cannot be used — web push disabled"
+            );
+        }
+        sender
+    }
+
+    fn new(public_key: &str, secret: &str, subject: &str) -> Option<Self> {
+        let known = Url::parse(subject).is_ok_and(|url| matches!(url.scheme(), "https" | "mailto"));
+        if !known || !is_base64_url(public_key) || !is_base64_url(secret) {
+            return None;
+        }
+        let key = EcdsaKeyPair::from_private_key_and_public_key(
+            &ECDSA_P256_SHA256_FIXED_SIGNING,
+            &base64::decode_lenient(secret),
+            &base64::decode_lenient(public_key),
+        )
+        .ok()?;
+        Some(Self {
+            subject: subject.to_owned(),
+            public_key: public_key.to_owned(),
+            key,
+        })
+    }
+
+    /// `Authorization`, for one push service and twelve hours.
+    fn authorization(&self, endpoint: &Url, now_ms: i64) -> Option<String> {
+        #[derive(Serialize)]
+        struct Claims<'a> {
+            aud: String,
+            exp: i64,
+            sub: &'a str,
+        }
+        let claims = Claims {
+            aud: endpoint.origin().ascii_serialization(),
+            exp: now_ms.div_euclid(1000) + TOKEN_LIVES_SEC,
+            sub: &self.subject,
+        };
+        let head = base64::encode_url(br#"{"typ":"JWT","alg":"ES256"}"#);
+        let claims = base64::encode_url(serde_json::to_string(&claims).ok()?.as_bytes());
+        let text = format!("{head}.{claims}");
+        let signature = self.key.sign(&SystemRandom::new(), text.as_bytes()).ok()?;
+        let signature = base64::encode_url(signature.as_ref());
+        Some(format!("vapid t={text}.{signature}, k={}", self.public_key))
+    }
+
+    /// None where `web-push` refuses to send: a broken key of the browser, or a topic no service takes.
+    fn call(
+        &self,
+        endpoint: &str,
+        key: &str,
+        auth: &str,
+        body: &str,
+        d: &PushDelivery,
+    ) -> Option<Call> {
+        let topic = d.topic.as_deref().filter(|topic| !topic.is_empty());
+        if topic.is_some_and(|topic| !is_base64_url(topic) || topic.len() > 32) {
+            return None;
+        }
+        let url = Url::parse(endpoint).ok()?;
+        let authorization = self.authorization(&url, DbTime::now().millis())?;
+        let mut call = Call::post(endpoint)
+            .redirects(Redirects::HandBack)
+            .header("TTL", &d.ttl_sec.unwrap_or(FOUR_WEEKS).to_string())
+            .header("Urgency", d.urgency.unwrap_or(Urgency::Normal).as_str())
+            .header("Content-Encoding", "aes128gcm")
+            .secret("Authorization", authorization);
+        if let Some(topic) = topic {
+            call = call.header("Topic", topic);
+        }
+        let mut salt = [0; 16];
+        rand::fill(&mut salt).ok()?;
+        let ours = PrivateKey::generate(&ECDH_P256).ok()?;
+        let sealed = seal(body.as_bytes(), key, auth, &ours, &salt)?;
+        Some(call.body("application/octet-stream", sealed))
+    }
+}
+
+const RECORD: usize = 4096;
+/// The byte that ends the text of a record, and the seal.
+const OVERHEAD: usize = 1 + 16;
+
+/// `aes128gcm`: only the browser that made `their_key` and `auth` can read it, not the push service that carries it.
+fn seal(
+    text: &[u8],
+    their_key: &str,
+    auth: &str,
+    ours: &PrivateKey,
+    salt: &[u8; 16],
+) -> Option<Vec<u8>> {
+    let (their_key, auth) = (
+        base64::decode_lenient(their_key),
+        base64::decode_lenient(auth),
+    );
+    if their_key.len() != 65 || auth.len() < 16 {
+        return None;
+    }
+    let our_key = ours.compute_public_key().ok()?;
+    let their_public = UnparsedPublicKey::new(&ECDH_P256, &their_key);
+    let expand = |salt: &[u8], secret: &[u8], info: &[u8], out: &mut [u8]| {
+        Hkdf::<Sha256>::new(Some(salt), secret)
+            .expand(info, out)
+            .ok()
+    };
+    let mut secret = [0; 32];
+    let info = [b"WebPush: info\0", &their_key[..], our_key.as_ref()].concat();
+    agree(ours, their_public, (), |shared| {
+        expand(&auth, shared, &info, &mut secret).ok_or(())
+    })
+    .ok()?;
+    let (mut key, mut base) = ([0; 16], [0; 12]);
+    expand(salt, &secret, b"Content-Encoding: aes128gcm\0", &mut key)?;
+    expand(salt, &secret, b"Content-Encoding: nonce\0", &mut base)?;
+    let key = LessSafeKey::new(UnboundKey::new(&AES_128_GCM, &key).ok()?);
+
+    let mut out = salt.to_vec();
+    out.extend(u32::try_from(RECORD).ok()?.to_be_bytes());
+    out.push(u8::try_from(our_key.as_ref().len()).ok()?);
+    out.extend(our_key.as_ref());
+    let records: Vec<&[u8]> = text.chunks(RECORD - OVERHEAD).collect();
+    for (at, record) in records.iter().enumerate() {
+        let mut nonce = base;
+        for (byte, count) in nonce[4..].iter_mut().zip((at as u64).to_be_bytes()) {
+            *byte ^= count;
+        }
+        let mut sealed = record.to_vec();
+        sealed.push(if at + 1 == records.len() { 2 } else { 1 });
+        key.seal_in_place_append_tag(
+            Nonce::assume_unique_for_key(nonce),
+            Aad::empty(),
+            &mut sealed,
+        )
+        .ok()?;
+        out.extend(sealed);
+    }
+    Some(out)
+}
+
+const PUSH_HOSTS: [&str; 5] = [
+    "googleapis.com",
+    "push.services.mozilla.com",
+    "notify.windows.com",
+    "wns.windows.com",
+    "push.apple.com",
+];
+
+/// `isAllowedPushEndpoint` of `src/lib/ssrf.ts`: only the push services of the browsers, because this server calls the address later.
+#[must_use]
+pub fn is_allowed_push_endpoint(raw: &str) -> bool {
+    let Ok(url) = Url::parse(raw) else {
+        return false;
+    };
+    let host = url.host_str().unwrap_or_default();
+    let known = |known: &str| {
+        host.strip_suffix(known)
+            .is_some_and(|before| before.is_empty() || before.ends_with('.'))
+    };
+    url.scheme() == "https" && PUSH_HOSTS.into_iter().any(known)
+}
+
+#[cfg(test)]
+#[path = "push_tests.rs"]
+mod tests;

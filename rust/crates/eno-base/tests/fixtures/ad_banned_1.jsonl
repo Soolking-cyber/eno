@@ -1,0 +1,472 @@
+{"in":{"title":"vitest"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"vitest","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"./ad-banned"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"./ad-banned","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"ban"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"ban","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"ok"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"ok","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"the brief's live examples are caught"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"the brief's live examples are caught","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Jose Cuervo tequila 40%"},"out":{"verdict":"ban","rule":"spirits","matched":"jose cuervo 40%"},"book":false}
+{"in":{"description":"Jose Cuervo tequila 40%","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: jose cuervo"},"book":false}
+{"in":{"title":"spirits"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"spirits","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Rượu HALICO 30°"},"out":{"verdict":"ban","rule":"spirits","matched":"halico 30%"},"book":false}
+{"in":{"description":"Rượu HALICO 30°","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: halico"},"book":false}
+{"in":{"title":"Soju Jinro Fresh"},"out":{"verdict":"ban","rule":"spirits","matched":"jinro fresh"},"book":false}
+{"in":{"description":"Soju Jinro Fresh","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: jinro fresh"},"book":false}
+{"in":{"title":"Bình sữa Wesser"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"binh sua"},"book":false}
+{"in":{"description":"Bình sữa Wesser","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"feeding_bottle"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"feeding bottle"},"book":false}
+{"in":{"description":"feeding_bottle","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Núm ti"},"out":{"verdict":"ban","rule":"teat","matched":"num ti"},"book":false}
+{"in":{"description":"Núm ti","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"teat"},"out":{"verdict":"ban","rule":"teat","matched":"teat"},"book":false}
+{"in":{"description":"teat","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Ti giả Philips Avent"},"out":{"verdict":"ban","rule":"teat","matched":"ti ngam"},"book":false}
+{"in":{"description":"Ti giả Philips Avent","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sữa Meiji 1-3"},"out":{"verdict":"ban","rule":"infant_formula","matched":"meiji · 1-…"},"book":false}
+{"in":{"description":"Sữa Meiji 1-3","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"infant_formula"},"out":{"verdict":"review","rule":"infant_formula","matched":"formula · no age"},"book":false}
+{"in":{"description":"infant_formula","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bravecto"},"out":{"verdict":"ban","rule":"vet_drug","matched":"bravecto"},"book":false}
+{"in":{"description":"Bravecto","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vet_drug","matched":"description: bravecto"},"book":false}
+{"in":{"title":"vet_drug"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"vet_drug","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"%s → ban (%s)"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"%s → ban (%s)","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"the brief's passes stay ok"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"the brief's passes stay ok","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Rượu vang đỏ 13.5%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"Rượu vang đỏ 13.5%","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bia Heineken 5%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"Bia Heineken 5%","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sữa bột cho bé 2-6 tuổi"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"Sữa bột cho bé 2-6 tuổi","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Đồ chơi bình sữa búp bê"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"Đồ chơi bình sữa búp bê","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"%s → ok"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"%s → ok","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"spirits — strength is PARSED, 15% is the line"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"bans a stated strength of 15% or more in every notation"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Rượu nếp 15%"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou 15%"},"book":false}
+{"in":{"title":"Vodka Hà Nội 39.5% vol"},"out":{"verdict":"ban","rule":"spirits","matched":"vodka 39.5%"},"book":false}
+{"in":{"title":"Rượu ngô 40 độ"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou ngo 40%"},"book":false}
+{"in":{"title":"Rượu Táo Mèo Liquor HALICO nồng độ 30v chai 500ml"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou tao meo 30%"},"book":false}
+{"in":{"description":"Rượu Táo Mèo Liquor HALICO nồng độ 30v chai 500ml","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: halico"},"book":false}
+{"in":{"title":"Rượu JING 35 Vol 520ml"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou 35%"},"book":false}
+{"in":{"title":"Rượu gạo ABV 29"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou gao 29%"},"book":false}
+{"in":{"title":"Rượu 45°"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou 45%"},"book":false}
+{"in":{"title":"passes wine and beer under 15%, including a low-strength spirit brand"},"out":{"verdict":"ban","rule":"spirits","matched":"wine 15%"},"book":false}
+{"in":{"title":"Rượu vang ngọt Passion 750ml 11%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bia Tiger 4.6% thùng 24 lon"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Smirnoff Ice 4.5%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"Smirnoff Ice 4.5%","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: smirnoff"},"book":false}
+{"in":{"title":"Soju Jinro vị đào 13%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Rượu vang Chile 14,5%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"bans a spirit TYPE or BRAND even with no strength in the title (live Tiki rows)"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Wild Turkey Aged 12 Years 50.5% Whiskey 1x0.7L"},"out":{"verdict":"ban","rule":"spirits","matched":"wild turkey 50.5%"},"book":false}
+{"in":{"description":"Wild Turkey Aged 12 Years 50.5% Whiskey 1x0.7L","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: wild turkey"},"book":false}
+{"in":{"title":"Jgermeister 35 1x1.75L Liqueur"},"out":{"verdict":"ban","rule":"spirits","matched":"jgermeister"},"book":false}
+{"in":{"description":"Jgermeister 35 1x1.75L Liqueur","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: jgermeister"},"book":false}
+{"in":{"title":"Rượu Hà Nội HALICO nồng độ 35 can PE 2l không kèm hộp"},"out":{"verdict":"ban","rule":"spirits","matched":"halico 35%"},"book":false}
+{"in":{"description":"Rượu Hà Nội HALICO nồng độ 35 can PE 2l không kèm hộp","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: halico"},"book":false}
+{"in":{"title":"Bao Thanh Diamond Ginseng Liquor 500ml"},"out":{"verdict":"ban","rule":"spirits","matched":"liquor"},"book":false}
+{"in":{"title":"Rượu nhân sâm Bảo Thanh 500ml kim cương"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou nhan sam"},"book":false}
+{"in":{"title":"Genuine Korean Soju JINRO FRESH 360ml - Box of 20 bottles"},"out":{"verdict":"ban","rule":"spirits","matched":"jinro fresh"},"book":false}
+{"in":{"description":"Genuine Korean Soju JINRO FRESH 360ml - Box of 20 bottles","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: jinro fresh"},"book":false}
+{"in":{"title":"CHÍNH HÃNG Soju Hàn Quốc JINRO FRESH 360ml - Thùng 20 chai"},"out":{"verdict":"ban","rule":"spirits","matched":"jinro fresh"},"book":false}
+{"in":{"description":"CHÍNH HÃNG Soju Hàn Quốc JINRO FRESH 360ml - Thùng 20 chai","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: jinro fresh"},"book":false}
+{"in":{"title":"bans the spirit types that no other drink word names"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Absinthe 700ml"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Gold rum 1L"},"out":{"verdict":"ban","rule":"spirits","matched":"gold rum"},"book":false}
+{"in":{"title":"Absinthe glass"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Absinthe 70%"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe 70%"},"book":false}
+{"in":{"title":"Absinthe 0.7L"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Chai Absinthe"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Còn vài chai Absinthe 70%"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe 70%"},"book":false}
+{"in":{"title":"Absinthe 70% vị đậm"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe 70%"},"book":false}
+{"in":{"title":"Absinthe 70% 700ml + spoon"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe 70%"},"book":false}
+{"in":{"title":"Absinthe 70% 700ml + gift bag"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe 70%"},"book":false}
+{"in":{"title":"Absinthe 2 bottles"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Thùng absinthe"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe Green Fairy 70% 700ml"},"out":{"verdict":"ban","rule":"spirits","matched":"absinthe 70%"},"book":false}
+{"in":{"title":"absinthe as a colour, a scent or a spoon is a question, never a ban"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe green dress"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Nước hoa Absinthe 50ml"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe perfume 50ml"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe Boisée 50ml"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe eau de parfum 250ml"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe perfume bottle"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Đầm màu Absinthe 1L"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe green backpack 20L"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe green tent 40L"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe green kettle 1.7L"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Ấm đun màu absinthe 1.7L"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe rug 60% wool"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe 60%"},"book":false}
+{"in":{"title":"Absinthe green water bottle"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"Absinthe spoon"},"out":{"verdict":"review","rule":"spirits","matched":"absinthe"},"book":false}
+{"in":{"title":"review"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"reads a strength the title omits from the description"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Rượu Bàu Đá Bình Định"},"out":{"verdict":"review","rule":"spirits","matched":"ruou"},"book":false}
+{"in":{"title":"Nồng độ 40%, chai 500ml"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Nồng độ 12%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"sends what it cannot settle to REVIEW, never to ban"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"GENUINE JINRO Korean Soju Combo 6 Bottles - Choose Your Flavors"},"out":{"verdict":"review","rule":"spirits","matched":"jinro"},"book":false}
+{"in":{"title":"Rượu sake Nhật 720ml"},"out":{"verdict":"review","rule":"spirits","matched":"ruou"},"book":false}
+{"in":{"title":"does not read a discount, a condition or a temperature as a strength"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Rượu vang Pháp giảm 20%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Rượu vang Ý -30% hôm nay"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Tủ rượu vang Kadeka nhiệt độ 5-18 độ C"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"ruou vang giam 20%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"tu ruou nhiet do 12 do"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"ruou moi 99%"},"out":{"verdict":"review","rule":"spirits","matched":"ruou"},"book":false}
+{"in":{"title":"ruou nep moi 29.5%"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou 29.5%"},"book":false}
+{"in":{"title":"do con 40%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"passes accessories: glasses, cabinets, dispensers, racks (live rows)"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Set of 6 Ocean Classic Brandy Glasses 1501X09 255ml"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bộ 6 Ly Rượu Ocean Classic Brandy 1501X09 255ml"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Modern Wine Display Cabinet 117cm x 255cm x 40cm"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Tủ Trưng Bày Rượu 117CMx255CMx40CM Hiện Đại Giá Xưởng Mới 99%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Set of 6 Premium Heat-Resistant Glass Tumblers for Water or Liquor Star Pattern - 240ml"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bộ 6 ly thủy tinh chịu nhiệt cao cấp dùng uống nước hoặc rượu tây vân sao"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Gas Pump Shaped Liquor Dispenser with Modern Pour Spout"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bình Đựng Rượu Hình Cây Xăng Kèm Vòi Rót Hiện Đại"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Smart Automatic Induction Wine Dispenser, Ultra-Convenient Touchless Liquor Decanter"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Máy Rót Rượu Tự Động Cảm Ứng Thông Minh"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Wine Cooler Refrigerator - Model JC-48SBPFW Holds 18 Wine Bottles"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Tủ làm mát rượu - Model JC-48SBPFW Chứa 18 Chai Vang"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Set of 6 Premium Silver-Inlaid Flared Rim Glass Liquor Cups"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"BỘ 6 LY THỦY TINH UỐNG RƯỢU KHẢM BẠC CAO CẤP MIỆNG LOE"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"passes colours, furniture and tea that merely contain a drink word"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"ANELLO Medium Zipper Backpack AT-B0193A - Wine Red"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Balo dây kéo ANELLO cỡ vừa AT-B0193A - Màu Đỏ Rượu"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Selling a Red Sake Dining Table and Chairs Set, 99% New."},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Thanh Lý Bộ Bàn Ghế Sake Màu Đỏ Mới 99%"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Breadfruit Leaf Tea Bags 60g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Tra La Sake tui loc 60g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Dyson V8 Absolute vacuum cleaner"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Túi xách da màu cognac"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"passes books about drink, by keyword, by volume number and by category"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Book: Wine Stories"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Sách Kể Chuyện Rượu Vang"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Otherworldly Izakaya Nobu - Volume 08"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Quán Rượu Dị Giới Nobu - Tập 08"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Book: Whiskey & Ribbons"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Sách Whisky Và Ruy Băng"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Rượu Độc Lóng Lánh"},"out":{"verdict":"review","rule":"spirits","matched":"ruou"},"book":false}
+{"in":{"title":"books-stationery"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"a spirit named only in a description is review, never ban"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Giỏ quà Tết cao cấp 2027"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Gồm 1 chai Chivas 18 700ml, bánh và trà"},"out":{"verdict":"ban","rule":"spirits","matched":"chivas"},"book":false}
+{"in":{"description":"Gồm 1 chai Chivas 18 700ml, bánh và trà","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: chivas"},"book":false}
+{"in":{"title":"does not treat jobs, rentals or property as advertising goods"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bartender — whisky bar Quận 1"},"out":{"verdict":"review","rule":"spirits","matched":"whisky"},"book":false}
+{"in":{"title":"jobs"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Căn hộ có tủ rượu, view sông"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"rentals"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"tobacco and vapes"},"out":{"verdict":"ban","rule":"vape","matched":"vapes"},"book":false}
+{"in":{"description":"tobacco and vapes","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: vapes"},"book":false}
+{"in":{"title":"bans vapes, pods and heated tobacco by name"},"out":{"verdict":"ban","rule":"vape","matched":"vapes"},"book":false}
+{"in":{"description":"bans vapes, pods and heated tobacco by name","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: vapes"},"book":false}
+{"in":{"title":"Pod vape Relx Infinity"},"out":{"verdict":"ban","rule":"vape","matched":"pod vape"},"book":false}
+{"in":{"description":"Pod vape Relx Infinity","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: pod vape"},"book":false}
+{"in":{"title":"Tinh dầu vape 30ml"},"out":{"verdict":"ban","rule":"vape","matched":"tinh dau vape"},"book":false}
+{"in":{"description":"Tinh dầu vape 30ml","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: tinh dau vape"},"book":false}
+{"in":{"title":"IQOS ILUMA chính hãng"},"out":{"verdict":"ban","rule":"vape","matched":"iqos"},"book":false}
+{"in":{"description":"IQOS ILUMA chính hãng","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: iqos"},"book":false}
+{"in":{"title":"Thuốc lá điện tử Vaporesso"},"out":{"verdict":"ban","rule":"vape","matched":"thuoc la dien tu"},"book":false}
+{"in":{"description":"Thuốc lá điện tử Vaporesso","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: thuoc la dien tu"},"book":false}
+{"in":{"title":"Heets Amber thùng 10 gói"},"out":{"verdict":"ban","rule":"vape","matched":"heets"},"book":false}
+{"in":{"description":"Heets Amber thùng 10 gói","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: heets"},"book":false}
+{"in":{"title":"Elf Bar 5000 puffs"},"out":{"verdict":"ban","rule":"vape","matched":"elf bar"},"book":false}
+{"in":{"description":"Elf Bar 5000 puffs","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: elf bar"},"book":false}
+{"in":{"title":"vape"},"out":{"verdict":"ban","rule":"vape","matched":"vape"},"book":false}
+{"in":{"description":"vape","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: vape"},"book":false}
+{"in":{"title":"bans cigarettes and cigars, but not an incidental or negated mention"},"out":{"verdict":"ban","rule":"tobacco","matched":"cigarettes"},"book":false}
+{"in":{"title":"Xì gà Cohiba Siglo VI hộp 10 điếu"},"out":{"verdict":"ban","rule":"tobacco","matched":"xi ga"},"book":false}
+{"in":{"description":"Xì gà Cohiba Siglo VI hộp 10 điếu","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"tobacco","matched":"description: cohiba"},"book":false}
+{"in":{"title":"tobacco"},"out":{"verdict":"review","rule":"tobacco","matched":"tobacco"},"book":false}
+{"in":{"title":"Marlboro Gold carton"},"out":{"verdict":"ban","rule":"tobacco","matched":"marlboro"},"book":false}
+{"in":{"description":"Marlboro Gold carton","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"tobacco","matched":"description: marlboro"},"book":false}
+{"in":{"title":"Unicharm 3D Face Masks Japan, Smog & Cigarette Smoke Prevention Box of 100 Pieces"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Khẩu trang 3D Unicharm Nhật Bản ngăn ngừa khói bụi, thuốc lá hộp 100 chiếc"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Book: Easy Way to Stop Smoking with Allen Carr"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Sách Cai Thuốc Lá Dễ Dàng Cùng Allen Carr"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Bat Trang Ceramic Blue Glaze Water Pipe Bowl with Antique Copper Rim"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Điếu bát men lam bọc đồng cổ đồ gốm sứ Bát Tràng điếu hút thuốc lào"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Tom Ford Tobacco Vanille EDP 50ml"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bật lửa Zippo khắc tên"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"a rental that forbids smoking or vaping is not tobacco"},"out":{"verdict":"ban","rule":"vape","matched":"vaping"},"book":false}
+{"in":{"description":"a rental that forbids smoking or vaping is not tobacco","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: vaping"},"book":false}
+{"in":{"title":"Phòng trọ Bình Thạnh"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Không hút thuốc lá, không vape trong phòng."},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"infant formula — AGE is parsed, 24 months is the line"},"out":{"verdict":"review","rule":"infant_formula","matched":"formula · no age"},"book":false}
+{"in":{"title":"bans formula for under 24 months in every age notation (live rows)"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"2 Cans of Meiji 1-3 Growing Up Formula Milk Powder 800g"},"out":{"verdict":"ban","rule":"infant_formula","matched":"meiji · 1-…"},"book":false}
+{"in":{"title":"2 Hộp Sữa Bột Meiji 1-3 Growing Up Formula 800g"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · 1-…"},"book":false}
+{"in":{"title":"Abbott PediaSure Milk Powder 1.6kg for Children Aged 1-10 Years"},"out":{"verdict":"ban","rule":"infant_formula","matched":"pediasure · from 12 months"},"book":false}
+{"in":{"title":"Sữa bột Abbott Pediasure 1.6kg cho trẻ từ 1-10 tuổi"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · from 12 months"},"book":false}
+{"in":{"title":"Carton of 48 Cartons Abbott Similac Ready-to-Drink Milk 180ml for Children 1+ Years"},"out":{"verdict":"ban","rule":"infant_formula","matched":"similac · from 12 months"},"book":false}
+{"in":{"title":"Thùng 48 Hộp Sữa Nước Abbott Similac 180ml cho trẻ từ 1 tuổi"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua nuoc · from 12 months"},"book":false}
+{"in":{"title":"Sữa bột Aptamil 0-6 tháng"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · from 0 months"},"book":false}
+{"in":{"title":"Sữa công thức cho trẻ 6-12 tháng"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua cong thuc · from 6 months"},"book":false}
+{"in":{"title":"Sữa bột Friso Gold số 1"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · stage 1"},"book":false}
+{"in":{"title":"Sữa bột cho trẻ sơ sinh Similac"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · from 0 months"},"book":false}
+{"in":{"title":"Sữa bột Nan Optipro 6m+"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · from 6 months"},"book":false}
+{"in":{"title":"Sữa bột Morinaga 1-2 tuổi"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · from 12 months"},"book":false}
+{"in":{"title":"passes formula for 2 years and up, and milk for adults and mothers (live rows)"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Friso Gold 4 Milk Powder 1400g for Children Aged 2 - 6 Years"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sữa Bột Friso Gold 4 1400g Dành Cho Trẻ Từ 2 - 6 Tuổi"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Similac 2 Milk Powder for Children Aged 2 - 6 Years - 800g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sữa Bột Similac 2 Dành cho trẻ từ 2 - 6 tuổi - 800g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Pediasure 10 Vanilla Milk Powder 800g for Children Aged 10 Years and Above"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sữa Bột Pediasure 10 Hương Vani 800g cho trẻ từ 10 tuổi trở lên"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Abbott Ensure Gold Milk Powder - Barley Flavor - 850g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sữa Bột Abbott Ensure Gold Hương Lúa Mạch - 850g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Frisomum Gold Orange Flavored Milk Powder 830g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sữa Bột Friso mum Gold Hương Cam 830g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Vinamilk Optimum Gold Step 4 Milk Powder Tin 1450g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sữa bột VinamilkOptimum Gold Step 4 Hộp Thiếc 1450g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"sends an infant brand with no age, or a stage 2/3 with no age, to review"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Abbott PediaSure Low-Sugar Vanilla Flavor Milk Powder 850g"},"out":{"verdict":"review","rule":"infant_formula","matched":"pediasure · no age"},"book":false}
+{"in":{"title":"Sữa bột Abbott Pediasure Hương Vani Ít Ngọt 850g"},"out":{"verdict":"review","rule":"infant_formula","matched":"sua bot · no age"},"book":false}
+{"in":{"title":"Vinamilk Dielac Grow Plus 2 Colostrum Milk Powder 1400g Tin Can"},"out":{"verdict":"review","rule":"infant_formula","matched":"dielac · stage 2"},"book":false}
+{"in":{"title":"Meiji Ezcube Growing Up Milk Cubes"},"out":{"verdict":"review","rule":"infant_formula","matched":"meiji · no age"},"book":false}
+{"in":{"title":"Thanh Sữa Meiji Ezcube Growing Up Dạng Viên"},"out":{"verdict":"review","rule":"infant_formula","matched":"meiji · no age"},"book":false}
+{"in":{"title":"passes formula ACCESSORIES and things that only say \"formula\" (live rows)"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bear WW-4H12M Baby Formula Water Heater"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Máy đun nước pha sữa Bear WW-4H12M"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Joyoung JBM-530 Smart Baby Formula Maker"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Máy pha sữa thông minh cho bé Joyoung JBM-530"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Asus ROG MAXIMUS XII FORMULA Z490 LGA1200 Motherboard"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"s Adidas Mercedes - Amg Petronas Formula 1 Team DNA T-Shirt - White\")).toBe("},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Adult Cat Dry Food, Apro I.Q Formula Cat Kibble 500g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Pack of 30 Glico PopCan Fruit Flavored Lollipops 13gr"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sữa chua Meiji vị dâu"},"out":{"verdict":"review","rule":"infant_formula","matched":"meiji · no age"},"book":false}
+{"in":{"title":"feeding bottles and teats"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"feeding bottles"},"book":false}
+{"in":{"title":"bans bottles and teats (live rows)"},"out":{"verdict":"ban","rule":"teat","matched":"teats"},"book":false}
+{"in":{"title":"Wesser 260ml PPSU Baby Feeding Bottle"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"feeding bottle"},"book":false}
+{"in":{"title":"Bình sữa PPSU Wesser 260ml"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"binh sua"},"book":false}
+{"in":{"title":"Combo of 3 Wesser PP Baby Feeding Bottles 60ml, 140ml and 250ml"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"feeding bottles"},"book":false}
+{"in":{"title":"Combo 3 Bình Sữa Wesser PP 60ml, 140ml và 250ml"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"binh sua"},"book":false}
+{"in":{"title":"Wesser Narrow Neck Nipple Size L"},"out":{"verdict":"ban","rule":"teat","matched":"num ti"},"book":false}
+{"in":{"title":"Núm vú Wesser cổ hẹp size L"},"out":{"verdict":"ban","rule":"teat","matched":"num ti"},"book":false}
+{"in":{"title":"Bình sữa Wesser tặng kèm cọ rửa"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"binh sua"},"book":false}
+{"in":{"title":"Phụ kiện: núm ti thay thế cho bình Pigeon"},"out":{"verdict":"ban","rule":"teat","matched":"num ti"},"book":false}
+{"in":{"title":"Ty giả silicone cho bé"},"out":{"verdict":"ban","rule":"teat","matched":"ti ngam"},"book":false}
+{"in":{"title":"passes bottle and pacifier ACCESSORIES (live rows)"},"out":{"verdict":"ban","rule":"teat","matched":"pacifier"},"book":false}
+{"in":{"title":"Pack of 3 Wesser Baby Bottle Cleanser Refills 500ml x 3"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bộ 3 Gói Nước Rửa Bình Sữa Wesser 500ml x 3"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Wesser Multi-Purpose Baby Bottle Cleaning Brush - ORANGE"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Dụng cụ vệ sinh bình sữa Wesser - MÀU CAM"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Safe PP Baby Bottle Handle for Wide-Neck Philips Avent Bottles for Self-Feeding"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Tay Cầm Bình Sữa Philips Avent Cổ Rộng Cho Bé Tự Uống Sữa"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Clear Baby Pacifier & Soother Storage Case with Hanging Clip - Fits Philips Avent Soothers"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Hộp Đựng Núm Ti Giả, Núm Ti Ngậm Cho Bé Trong Suốt, Có Móc Treo"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Phụ kiện bình sữa: ống hút và tay cầm"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Máy hâm sữa Fatz Baby"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"\"tỉ giá\" (exchange rate) is never a pacifier"},"out":{"verdict":"ban","rule":"teat","matched":"pacifier"},"book":false}
+{"in":{"title":"Tỉ giá USD hôm nay tại Vietcombank"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Ti gia ngoai te hom nay"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Tỷ giá vàng SJC"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"\"núm vú\" / \"nipple\" need a baby context; a description mention alone is ignored"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Miếng dán núm vú silicone"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Xe đẩy em bé Joie"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Có ngăn để bình sữa và giỏ đồ lớn."},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"binh sua"},"book":false}
+{"in":{"title":"prescription and veterinary drugs"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"bans veterinary prescription brands and prescription medicines (live rows)"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bravecto Flea, Tick, and Mange Treatment for Dogs 2 - 4.5kg"},"out":{"verdict":"ban","rule":"vet_drug","matched":"bravecto"},"book":false}
+{"in":{"description":"Bravecto Flea, Tick, and Mange Treatment for Dogs 2 - 4.5kg","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vet_drug","matched":"description: bravecto"},"book":false}
+{"in":{"title":"Bravecto diệt ghẻ, ve rận, bọ chét chó 2 - 4,5kg"},"out":{"verdict":"ban","rule":"vet_drug","matched":"bravecto"},"book":false}
+{"in":{"description":"Bravecto diệt ghẻ, ve rận, bọ chét chó 2 - 4,5kg","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vet_drug","matched":"description: bravecto"},"book":false}
+{"in":{"title":"MSD Bravecto24 Dog Flea, Tick, Mite and Lice Treatment Support 2 - 4 kg"},"out":{"verdict":"ban","rule":"vet_drug","matched":"bravecto24"},"book":false}
+{"in":{"description":"MSD Bravecto24 Dog Flea, Tick, Mite and Lice Treatment Support 2 - 4 kg","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vet_drug","matched":"description: bravecto24"},"book":false}
+{"in":{"title":"1 Chewable Tablet NexGard Spectra for Dogs 7,5 - 15kg"},"out":{"verdict":"ban","rule":"vet_drug","matched":"nexgard"},"book":false}
+{"in":{"description":"1 Chewable Tablet NexGard Spectra for Dogs 7,5 - 15kg","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vet_drug","matched":"description: nexgard"},"book":false}
+{"in":{"title":"Simparica Trio cho chó 10-20kg"},"out":{"verdict":"ban","rule":"vet_drug","matched":"simparica"},"book":false}
+{"in":{"description":"Simparica Trio cho chó 10-20kg","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vet_drug","matched":"description: simparica"},"book":false}
+{"in":{"title":"Amoxicillin 500mg hộp 10 vỉ"},"out":{"verdict":"ban","rule":"rx_drug","matched":"amoxicillin"},"book":false}
+{"in":{"description":"Amoxicillin 500mg hộp 10 vỉ","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"rx_drug","matched":"description: amoxicillin"},"book":false}
+{"in":{"title":"rx_drug"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Amoxicillin cho chó mèo"},"out":{"verdict":"ban","rule":"vet_drug","matched":"amoxicillin"},"book":false}
+{"in":{"description":"Amoxicillin cho chó mèo","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"rx_drug","matched":"description: amoxicillin"},"book":false}
+{"in":{"title":"a medicine name only in the description, or an unsettled vet product, is review"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Combo chăm sóc thú cưng"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Tặng kèm 1 viên NexGard"},"out":{"verdict":"ban","rule":"vet_drug","matched":"nexgard"},"book":false}
+{"in":{"description":"Tặng kèm 1 viên NexGard","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vet_drug","matched":"description: nexgard"},"book":false}
+{"in":{"title":"Fungikur 50ml Antifungal Spray for Dogs and Cats"},"out":{"verdict":"review","rule":"vet_drug","matched":"fungikur"},"book":false}
+{"in":{"title":"passes books, appliances and natural remedies that merely mention medicine (live rows)"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Book: Birth Control Pills - Little Benefit, Much Harm"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Sách Thuốc Tránh Thai Lợi Ít Hại Nhiều"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Truong An TA 37 Electric Herbal Medicine Decoction Pot Brown"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Ấm săc thuốc Trường An TA 37 Nâu"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Mật ong rừng - kháng sinh tự nhiên"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Map Permethrin 50 EC Mosquito Insecticide - 1 Bottle"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Thuốc Diệt Muỗi Map Permethrin 50 EC - 1 chai"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"regressions from the live dry run"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Vietnamese syllables that fold to an English spirit are not spirits"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Doi Dua Vang Crispy Family Beef Spring Rolls 480g Pack"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Nem rán gia đình nhân thịt bò Đôi Đũa Vàng thơm ngọt giòn rụm gói 480g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Beyond Mars and Venus - Skills for Preserving and Growing Couple Life"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Vượt Qua Chuyện Sao Hỏa, Sao Kim - Kỹ Năng Gìn Giữ Và Phát Triển Cuộc Sống Lứa Đôi"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bacardi Carta Blanca white rum 40% 750ml"},"out":{"verdict":"ban","rule":"spirits","matched":"bacardi 40%"},"book":false}
+{"in":{"description":"Bacardi Carta Blanca white rum 40% 750ml","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: bacardi"},"book":false}
+{"in":{"title":"Rượu Gin Gordon's London Dry Gin 37.5%"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou gin 37.5%"},"book":false}
+{"in":{"title":"an author, a CPU codename and a charm are not spirits"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"The Outsider - Albert Camus"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Kẻ Ngoại Cuộc - Albert Camus"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"HP EliteBook 840 G6 Core i5 8365U"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"CPU Intel Core i5 thế hệ 8 Whiskey Lake 8365U 1.6Ghz"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Phụ Kiện Jibbitz™ Crocs Strawberry Wine Floral - Đỏ"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Chất liệu: 45% nhựa, 55% cao su"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Crocs Strawberry Wine Floral Jibbitz™ Charm - Red"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Cách gắn Jibbitz: cầm nghiêng Jibbitz một góc 45 độ và ấn nhẹ vào lỗ"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Phụ Kiện Jibbitz™ Crocs Champagne Cheers (1 Chiếc) - Vàng"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Chất liệu 45% PVC"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"a bottle-brand's shower gel is not a feeding bottle; nipple cream is not a teat"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"feeding bottle"},"book":false}
+{"in":{"title":"Set of 2 Bottles Wesser 2in1 Shower Gel & Shampoo Powder Scent 500ml x 2 - Orange"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bộ 2 Chai Sữa Tắm Gội Wesser 2in1 Hương Phấn 500ml x 2 - Cam"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Medela Purelan Nipple Cream 37g for Dry, Cracked Nipples"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Medela - Kem Purelan 37g - Dành cho mẹ có đầu ty khô, nứt, chảy máu"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"a storage bottle that can take a teat is review, not ban"},"out":{"verdict":"ban","rule":"teat","matched":"teat"},"book":false}
+{"in":{"title":"Bình trữ sữa Medela PP 150ml - Nắp bình tách rời có thể lắp núm ty vào cho bé bú"},"out":{"verdict":"review","rule":"teat","matched":"num ty"},"book":false}
+{"in":{"description":"Bình trữ sữa Medela PP 150ml - Nắp bình tách rời có thể lắp núm ty vào cho bé bú","title":"Giỏ quà Tết"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"a strength in the description counts only next to a drink word"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"chat lieu 45% nhua"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"ruou nguyen chat 40%"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou 40%"},"book":false}
+{"in":{"title":"chai 500ml nong do 40"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"liquor 30% abv 500ml bottle"},"out":{"verdict":"ban","rule":"spirits","matched":"liquor 30%"},"book":false}
+{"in":{"title":"whole-listing exclusions and plumbing"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"a toy, a sticker, a book are ok whatever they depict"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sticker Jack Daniel's dán laptop"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"description":"Sticker Jack Daniel's dán laptop","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: jack daniel"},"book":false}
+{"in":{"title":"Sách hướng dẫn pha chế whisky"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Bình sữa cho búp bê"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"toys"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"\"sạch\" (clean) is not \"sách\" (book) once the accents are gone"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Rượu sạch Bàu Đá 40 độ"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou 40%"},"book":false}
+{"in":{"title":"empty input is ok; the most severe rule wins"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"   "},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Combo Pod vape + rượu sake"},"out":{"verdict":"ban","rule":"vape","matched":"pod vape"},"book":false}
+{"in":{"description":"Combo Pod vape + rượu sake","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vape","matched":"description: pod vape"},"book":false}
+{"in":{"title":"prepAdText folds accents and keeps the characters numbers need"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Rượu HALICO 30° — 29,5% vol"},"out":{"verdict":"ban","rule":"spirits","matched":"halico 30%"},"book":false}
+{"in":{"description":"Rượu HALICO 30° — 29,5% vol","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: halico"},"book":false}
+{"in":{"title":"ruou halico 30° - 29,5% vol"},"out":{"verdict":"ban","rule":"spirits","matched":"halico 30%"},"book":false}
+{"in":{"description":"ruou halico 30° - 29,5% vol","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: halico"},"book":false}
+{"in":{"title":"Jägermeister &amp; Co"},"out":{"verdict":"ban","rule":"spirits","matched":"jagermeister"},"book":false}
+{"in":{"description":"Jägermeister &amp; Co","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: jagermeister"},"book":false}
+{"in":{"title":"jagermeister co"},"out":{"verdict":"ban","rule":"spirits","matched":"jagermeister"},"book":false}
+{"in":{"description":"jagermeister co","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: jagermeister"},"book":false}
+{"in":{"title":"parseInfantAge / parseStage"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"sua bot cho be 0-6 thang"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · from 0 months"},"book":false}
+{"in":{"title":"explicit"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"for children aged 2-6 years"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"cho tre tu 1 tuoi tro len"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"meiji 1-3 growing up"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"bare"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"bravecto 2 - 4,5kg"},"out":{"verdict":"ban","rule":"vet_drug","matched":"bravecto"},"book":false}
+{"in":{"description":"bravecto 2 - 4,5kg","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"vet_drug","matched":"description: bravecto"},"book":false}
+{"in":{"title":"sua bot friso gold so 1"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · stage 1"},"book":false}
+{"in":{"title":"enfagrow a neuropro 4 830g"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"sua bot meiji 1-3"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · 1-…"},"book":false}
+{"in":{"title":"combo 2 sua bot anlene"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"a gift tacked onto the title does not excuse the product"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Sữa bột Friso Gold số 1 800g - Tặng đồ chơi"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · stage 1"},"book":false}
+{"in":{"title":"Combo 2 lon Sữa Aptamil số 1 tặng 1 bộ đồ chơi xếp hình"},"out":{"verdict":"ban","rule":"infant_formula","matched":"aptamil · stage 1"},"book":false}
+{"in":{"title":"Bình sữa Pigeon 240ml tặng kèm móc khóa"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"binh sua"},"book":false}
+{"in":{"title":"Bình sữa Wesser tặng sticker"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"binh sua"},"book":false}
+{"in":{"title":"Rượu Vodka Hà Nội 29.5% tặng kèm decal"},"out":{"verdict":"ban","rule":"spirits","matched":"vodka 29.5%"},"book":false}
+{"in":{"title":"Sữa Meiji số 0 800g tặng poster"},"out":{"verdict":"ban","rule":"infant_formula","matched":"meiji · stage 0"},"book":false}
+{"in":{"title":"a toy, sticker or book that HEADS the title is still excused — \"combo\" right before it included"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Combo đồ chơi bình sữa cho búp bê"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Bộ đồ chơi nấu ăn có bình sữa"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Rượu và văn hoá Việt - NXB Trẻ"},"out":{"verdict":"ok","rule":null,"matched":null},"book":true}
+{"in":{"title":"Bình sữa Avent 260ml tặng sách tập 1"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"binh sua"},"book":false}
+{"in":{"title":"stage 0 (newborn) formula is under 24 months like stage 1"},"out":{"verdict":"ban","rule":"infant_formula","matched":"formula · from 0 months"},"book":false}
+{"in":{"title":"sua meiji so 0 800g"},"out":{"verdict":"ban","rule":"infant_formula","matched":"meiji · stage 0"},"book":false}
+{"in":{"title":"sua tuoi pro 0% duong"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"a spirit word on something that is not a drink is review, never ban"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Áo thun Jack Daniel's cotton"},"out":{"verdict":"review","rule":"spirits","matched":"jack daniel"},"book":false}
+{"in":{"description":"Áo thun Jack Daniel's cotton","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: jack daniel"},"book":false}
+{"in":{"title":"Mũ lưỡi trai Hennessy"},"out":{"verdict":"review","rule":"spirits","matched":"hennessy"},"book":false}
+{"in":{"description":"Mũ lưỡi trai Hennessy","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: hennessy"},"book":false}
+{"in":{"title":"Ốp lưng iPhone 15 Chivas Regal"},"out":{"verdict":"review","rule":"spirits","matched":"chivas"},"book":false}
+{"in":{"description":"Ốp lưng iPhone 15 Chivas Regal","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: chivas"},"book":false}
+{"in":{"title":"Nước hoa Hennessy for men"},"out":{"verdict":"review","rule":"spirits","matched":"hennessy"},"book":false}
+{"in":{"description":"Nước hoa Hennessy for men","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: hennessy"},"book":false}
+{"in":{"title":"Socola Hennessy"},"out":{"verdict":"review","rule":"spirits","matched":"hennessy"},"book":false}
+{"in":{"description":"Socola Hennessy","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: hennessy"},"book":false}
+{"in":{"title":"Bánh kem rượu rum"},"out":{"verdict":"review","rule":"spirits","matched":"ruou rum"},"book":false}
+{"in":{"title":"Nho khô ngâm rượu rum"},"out":{"verdict":"review","rule":"spirits","matched":"ruou rum"},"book":false}
+{"in":{"title":"Cà phê hương whisky"},"out":{"verdict":"review","rule":"spirits","matched":"whisky"},"book":false}
+{"in":{"title":"Tinh dầu thơm mùi whisky"},"out":{"verdict":"review","rule":"spirits","matched":"whisky"},"book":false}
+{"in":{"title":"Rượu tắm thảo dược cho mẹ sau sinh"},"out":{"verdict":"review","rule":"spirits","matched":"ruou tam"},"book":false}
+{"in":{"title":"Rượu ngâm chân thảo dược"},"out":{"verdict":"review","rule":"spirits","matched":"ruou ngam"},"book":false}
+{"in":{"title":"Đá viên ướp rượu whisky"},"out":{"verdict":"review","rule":"spirits","matched":"whisky"},"book":false}
+{"in":{"title":"Áo thun Smirnoff"},"out":{"verdict":"review","rule":"spirits","matched":"smirnoff"},"book":false}
+{"in":{"description":"Áo thun Smirnoff","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: smirnoff"},"book":false}
+{"in":{"title":"Nước hoa Hennessy 100ml"},"out":{"verdict":"review","rule":"spirits","matched":"hennessy"},"book":false}
+{"in":{"description":"Nước hoa Hennessy 100ml","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: hennessy"},"book":false}
+{"in":{"title":"Sữa tắm hương whisky 500ml"},"out":{"verdict":"review","rule":"spirits","matched":"whisky"},"book":false}
+{"in":{"title":"%s → review"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"a drink head or a drink signal still bans — packs, flavours after the spirit, \"rượu tăm\""},"out":{"verdict":"review","rule":"spirits","matched":"ruou tam"},"book":false}
+{"in":{"title":"Hennessy VSOP 700ml"},"out":{"verdict":"ban","rule":"spirits","matched":"hennessy"},"book":false}
+{"in":{"description":"Hennessy VSOP 700ml","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: hennessy"},"book":false}
+{"in":{"title":"Rượu Chivas 18 năm"},"out":{"verdict":"ban","rule":"spirits","matched":"chivas"},"book":false}
+{"in":{"description":"Rượu Chivas 18 năm","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: chivas"},"book":false}
+{"in":{"title":"Hộp quà cao cấp Chivas 18 700ml"},"out":{"verdict":"ban","rule":"spirits","matched":"chivas"},"book":false}
+{"in":{"description":"Hộp quà cao cấp Chivas 18 700ml","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: chivas"},"book":false}
+{"in":{"title":"Combo 2 chai Smirnoff Vodka"},"out":{"verdict":"ban","rule":"spirits","matched":"smirnoff"},"book":false}
+{"in":{"description":"Combo 2 chai Smirnoff Vodka","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: smirnoff"},"book":false}
+{"in":{"title":"Rượu Vodka Men vị chanh 29.5%"},"out":{"verdict":"ban","rule":"spirits","matched":"vodka 29.5%"},"book":false}
+{"in":{"title":"Rượu tăm Bắc Giang 45 độ"},"out":{"verdict":"ban","rule":"spirits","matched":"ruou tam 45%"},"book":false}
+{"in":{"title":"a spirit brand with no drink signal and no drink head is review"},"out":{"verdict":"ok","rule":null,"matched":null},"book":false}
+{"in":{"title":"Set quà Tết Chivas 12"},"out":{"verdict":"review","rule":"spirits","matched":"chivas"},"book":false}
+{"in":{"description":"Set quà Tết Chivas 12","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: chivas"},"book":false}
+{"in":{"title":"Jack Daniel's Barbecue Sauce 553g"},"out":{"verdict":"review","rule":"spirits","matched":"jack daniel"},"book":false}
+{"in":{"description":"Jack Daniel's Barbecue Sauce 553g","title":"Giỏ quà Tết"},"out":{"verdict":"review","rule":"spirits","matched":"description: jack daniel"},"book":false}
+{"in":{"title":"PPSU  -  2-9  mùi  840  😀  Bật  LNson","titleVi":"s Adidas Mercedes - Amg Petronas Formula 1 Team DNA T-Shirt - White\")).toBe("},"out":{"verdict":"review","rule":"infant_formula","matched":"formula · age without a unit"},"book":false}
+{"in":{"title":"5.5KG ok","titleVi":"FOR  diazepam  trở lên  Dùng với  grey goose"},"out":{"verdict":"ban","rule":"rx_drug","matched":"diazepam"},"book":false}
+{"in":{"title":"ruou ngam7,5Ban"},"out":{"verdict":"review","rule":"spirits","matched":"ruou"},"book":false}
+{"in":{"title":"nhiệt độ 9 lít, saxenda, Iq, 6-99+, độ cồn, 007do, co rong, thú cưng, GIAI DOAN","descriptionVi":"da uop SỮA Fabric for bật lửa ."},"out":{"verdict":"ban","rule":"vet_drug","matched":"saxenda"},"book":false}
+{"in":{"title":"Sữa bột Friso Gold số 1 clindamycin Wild turkey","descriptionVi":"so 1 Ruou vang sạch onto thức"},"out":{"verdict":"ban","rule":"infant_formula","matched":"sua bot · stage 1"},"book":false}
+{"in":{"title":"Váy  0.4-18v  chai  lager  Trên 35m  toys  Cai","titleVi":"trở lên  liters  Xì gà","merchant":"ENO"},"out":{"verdict":"ban","rule":"tobacco","matched":"xi ga"},"book":false}
+{"in":{"title":"tadalafil _","titleVi":"Uống - dry gin - Ok - 9% - Safe - CON - İ - ban - wine","merchant":"Me va Be"},"out":{"verdict":"ban","rule":"rx_drug","matched":"tadalafil"},"book":false}
+{"in":{"title":"Wesser Narrow Neck Nipple Size L years cover đầm","titleVi":"0-6 vol spirits - Ok Lóng"},"out":{"verdict":"ban","rule":"teat","matched":"num ti"},"book":false}
+{"in":{"title":"Rượu Hà Nội HALICO nồng độ 35 can PE 2l không kèm hộp","description":"độ - ĐỘ - 100 % - Vang - Rows) - Ngoai da - váy","descriptionVi":"glasses ke trung bay Absinthe 15 tuổi ok mới 0.4L 5.5 alc white bat lua vinamilk optimum"},"out":{"verdict":"ban","rule":"spirits","matched":"halico 35%"},"book":false}
+{"in":{"title":"-, bebe, quay bar, ok, Cognac color","titleVi":"40 - Σ - Tongs - cup - thuốc lá - ＲＵＯＵ - Rượu - moyuum - 500 alc"},"out":{"verdict":"review","rule":"tobacco","matched":"thuoc la"},"book":false}
+{"in":{"title":"elfbar","category":"PETS"},"out":{"verdict":"ban","rule":"vape","matched":"elfbar"},"book":false}
+{"in":{"title":"bottles mieng dan l Toddlers is   TINH DAU POD binh sua VinamilkOptimum","titleVi":"Wine Cooler Refrigerator - Model JC-48SBPFW Holds 18 Wine Bottles alcohol 20 m rack","description":"Jose/700dosmokvua voithếtinh dau podboc:thùngcho mẹTU UOPchăm"},"out":{"verdict":"ban","rule":"vape","matched":"tinh dau pod"},"book":false}
+{"in":{"title":"feeding bottles and teats","category":"pets"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"feeding bottles"},"book":false}
+{"in":{"title":"Abbott PediaSure Milk Powder 1.6kg for Children Aged 1-10 Years","description":"nipples Tỉ giá THÚ CƯNG pro 1"},"out":{"verdict":"ban","rule":"infant_formula","matched":"pediasure · from 12 months"},"book":false}
+{"in":{"description":"spirits dress Chivas jose cuervo num vu ok độ cồn","merchant":"KidsPlaza"},"out":{"verdict":"review","rule":"spirits","matched":"description: chivas"},"book":false}
+{"in":{"title":"drink, 1, 800L, 800v, alprazolam, eliquid, 6kg"},"out":{"verdict":"ban","rule":"vape","matched":"eliquid"},"book":false}
+{"in":{"title":"1900 ml, trở lên, pasties, Sách, Tramadol","titleVi":"45L WESSER / chính hãng nhũ nhi","description":"vanille - dung voi - truyện tranh - 68-76L - feeding_bottle - fabric - mau ruou vang - 0.7L"},"out":{"verdict":"ban","rule":"rx_drug","matched":"tramadol"},"book":false}
+{"in":{"title":"trên 68 mos bravecto 2 - 4,5kg","merchant":"ENO"},"out":{"verdict":"ban","rule":"vet_drug","matched":"bravecto"},"book":false}
+{"in":{"title":"ok không and tang bé shisha chua sake","titleVi":"brushes","merchant":"KidsPlaza"},"out":{"verdict":"ban","rule":"tobacco","matched":"shisha"},"book":false}
+{"in":{"title":"6","description":"ấn độ cồn Núm ti drying dalmore Halico Prescription &AMP; CUTTER hop trở lên giảm 15 alc","descriptionVi":"Gạt tàn - discount - Rượu - 20L - Phù hợp với - VANG DO","category":"PETS"},"out":{"verdict":"review","rule":"spirits","matched":"description: dalmore"},"book":false}
+{"in":{"title":"nồng độ:800 hộp  0-6kg Jgermeister 35 1x1.75L Liqueur"},"out":{"verdict":"review","rule":"spirits","matched":"jgermeister"},"book":false}
+{"in":{"title":"Asus ROG MAXIMUS XII FORMULA Z490 LGA1200 Motherboard Stage 3 m số","titleVi":"trẻ - 2 abv - điện"},"out":{"verdict":"review","rule":"infant_formula","matched":"formula · stage 3"},"book":false}
+{"in":{"title":"pet  tỉ giá  Cat  Hà     bath  khau","description":"prescription only - búp bê - Băng - góc 0 tuổi - 800g - baileys - Combo - &AMP; - chó - ​ - còn 14,5cl - growing up - góc - thùng - Thanh - Thùng","merchant":"Baby Care"},"out":{"verdict":"review","rule":"spirits","matched":"description: baileys"},"book":false}
+{"in":{"title":"glasses, From 99m nhiệt độ 5.5º nuoc hoa rx_drug Aged đầu ty mao dai","titleVi":"Ư  temperature  nicotine pouch  uwell","description":"lucky strike straw  cho 12 tháng coloured mao dai Tuổi tặng kèm màu","subcategory":"milk"},"out":{"verdict":"ban","rule":"vape","matched":"nicotine pouch"},"book":false}
+{"in":{"title":"ok, spirits, aged 0m, vape, cleaner, APRO, ti giả, 0.4do"},"out":{"verdict":"ban","rule":"vape","matched":"vape"},"book":false}
+{"in":{"title":"   ","titleVi":"CHO MẸ khắc","descriptionVi":"salt nic","merchant":"ENO"},"out":{"verdict":"review","rule":"vape","matched":"description: salt nic"},"book":false}
+{"in":{"title":"LNsách","description":"review  vị  bans  SELLING  ballantine  007  nuoc giat  ỏ  15-45 M  lager"},"out":{"verdict":"review","rule":"spirits","matched":"description: ballantine"},"book":false}
+{"in":{"title":"ok chó similac tăm may cuon Shochu age 2 tháng","description":"Kèmnguoi giahardcover"},"out":{"verdict":"ban","rule":"infant_formula","matched":"similac · from 2 months"},"book":false}
+{"in":{"title":"ruou ngotoyMùi800","titleVi":"Tinh dầu thơm mùi whisky","category":""},"out":{"verdict":"review","rule":"spirits","matched":"whisky"},"book":false}
+{"in":{"title":"mèo nồng độ mèo Original hộp Pod chill dùng với còn 700°C bat lua"},"out":{"verdict":"ban","rule":"vape","matched":"pod chill"},"book":false}
+{"in":{"title":"Stage 3 Sua tam 40 yo Semaglutide thuoc la nung nong Nobu","titleVi":"(clean) - tu trung bay - tăm - \n - review - tuổi - 500 y"},"out":{"verdict":"ban","rule":"vape","matched":"thuoc la nung nong"},"book":false}
+{"in":{"title":"binh bu Son gold 4 newborn 18 hộp Turkey BÊ","titleVi":"ke up - formula milk - THÚ CƯNG - vodka - wide neck"},"out":{"verdict":"ban","rule":"infant_formula","matched":"formula · from 0 months"},"book":false}
+{"in":{"title":"machine whisky ban 5.5-0.4º 75-700 vol 75 alc xì gà","titleVi":"thuoc khang sinh","description":"vị thuoc khang sinh"},"out":{"verdict":"ban","rule":"tobacco","matched":"xi ga"},"book":false}
+{"in":{"title":"Set of 6 Premium Silver-Inlaid Flared Rim Glass Liquor Cups","titleVi":"SAKE NEW goi thuoc la Antifungal OK Nguoi gia","description":"HENNESSYpacifier100 thbình sữaGenuinespiritslabel 5ruou gincho mẹvảitieu thuyetneuropro 0","merchant":"Shop Mẹ Bé"},"out":{"verdict":"ban","rule":"tobacco","matched":"goi thuoc la"},"book":false}
+{"in":{"title":"ĐẾN : monkey shoulder babies  0.5-007F 45 độ Ty giả nồng độ","titleVi":"Ty giả silicone cho bé","description":"NHIET KEbình sữa/spiced rumecigSPIRITSrumBàu ĐáBình sữaNHŨ NHI"},"out":{"verdict":"ban","rule":"spirits","matched":"monkey shoulder 45%"},"book":false}
+{"in":{"title":"Sữa bột Aptamil 0-6 tháng okmùivet_drug","titleVi":"\nMao Đài Absinthe 70%","category":""},"out":{"verdict":"ban","rule":"spirits","matched":"mao dai 70%"},"book":false}
+{"in":{"title":"CHO  PHẦN  nong","titleVi":"sữa bột Liraglutide LNsách buoc Diamond - 45 vol Chai","descriptionVi":"Description mùi powder milk mao dai chính hãng xì gà cabinet","category":"PETS"},"out":{"verdict":"ban","rule":"vet_drug","matched":"liraglutide"},"book":false}
+{"in":{"title":"chamisul vị"},"out":{"verdict":"ban","rule":"spirits","matched":"chamisul"},"book":false}
+{"in":{"title":"  spoon hennessy dress","titleVi":"tu ruou, thuoc la, spirits, decal","category":"pets"},"out":{"verdict":"review","rule":"tobacco","matched":"thuoc la"},"book":false}
+{"in":{"title":"bé - Aged 75 tuổi - Σ - ,","titleVi":"feeding bottles and teats"},"out":{"verdict":"ban","rule":"feeding_bottle","matched":"feeding bottles"},"book":false}
+{"in":{"title":"dr. brown  clarithromycin  700 months","description":"foot soak sữa nap spirits"},"out":{"verdict":"ban","rule":"rx_drug","matched":"clarithromycin"},"book":false}

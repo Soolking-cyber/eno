@@ -58,12 +58,13 @@ macro_rules! code {
     };
 }
 
-/// `axum::Json` with the content type spelled as Next spells it.
+/// `NextResponse.json(value)`: written by [`js_compat::json::stringify`], with the content type as Next spells it. `(status, Json(value))`
+/// for another status.
 pub struct Json<T>(pub T);
 
 impl<T: Serialize> IntoResponse for Json<T> {
     fn into_response(self) -> Response {
-        match serde_json::to_vec(&self.0) {
+        match js_compat::json::stringify(&self.0) {
             Ok(body) => {
                 let kind = HeaderValue::from_static(JSON_CONTENT_TYPE);
                 ([(header::CONTENT_TYPE, kind)], body).into_response()
@@ -142,26 +143,6 @@ impl IntoResponse for ApiError {
     }
 }
 
-/// The JSON body of a request, of at most [`JSON_BODY_CAP`] bytes unless the route's `DefaultBodyLimit` says otherwise.
-///
-/// Three bodies that `JSON.parse` takes are a 400 here: half a surrogate pair (`"\ud83d"`), a number beyond f64, and more than 128
-/// levels. A route whose clients send cut-off text must settle the first one before it moves.
-pub async fn read_json(request: Request) -> Result<Value, ApiError> {
-    let bytes = Bytes::from_request(request, &())
-        .await
-        .map_err(|rejection| {
-            if rejection.status() == StatusCode::PAYLOAD_TOO_LARGE {
-                ApiError::too_large()
-            } else {
-                ApiError::bad_request()
-            }
-        })?;
-    // As TextDecoder reads it: a byte-order mark is dropped and a broken byte becomes U+FFFD.
-    let text = String::from_utf8_lossy(&bytes);
-    let text = text.strip_prefix('\u{feff}').unwrap_or(&text);
-    serde_json::from_str(text).map_err(|_| ApiError::bad_request())
-}
-
 /// `NextResponse.json({ error: text }, { status })` for a text that is not one of the shared codes. A client may compare it, so it is copied
 /// from the TypeScript route letter by letter.
 pub fn error_text(status: StatusCode, text: impl Into<String>) -> Response {
@@ -179,8 +160,19 @@ pub enum BodyFault {
     OnlyJavaScript,
 }
 
+impl BodyFault {
+    /// What `route()` answers: 413 for too much, `bad` with 400 for the rest.
+    #[must_use]
+    pub const fn or(self, bad: ErrorCode) -> ApiError {
+        match self {
+            Self::TooLarge => ApiError::too_large(),
+            _ => ApiError::new(bad, StatusCode::BAD_REQUEST),
+        }
+    }
+}
+
 /// The body of a request, of at most `most` bytes, whatever the layers around the route allow. A length named above it is refused unread.
-async fn read_bytes(request: Request, most: usize) -> Result<Bytes, BodyFault> {
+pub async fn read_bytes(request: Request, most: usize) -> Result<Bytes, BodyFault> {
     let named = request.headers().get(header::CONTENT_LENGTH);
     let named = named.and_then(|length| length.to_str().ok()?.parse::<u64>().ok());
     if named.is_some_and(|length| usize::try_from(length).map_or(true, |length| length > most)) {
@@ -206,6 +198,20 @@ pub async fn read_json_within(request: Request, most: usize) -> Result<Value, Bo
     })
 }
 
+/// The JSON body of a request, of at most [`JSON_BODY_CAP`] bytes unless the route's `DefaultBodyLimit` says otherwise.
+pub async fn read_json(request: Request) -> Result<Value, ApiError> {
+    let bytes = Bytes::from_request(request, &())
+        .await
+        .map_err(|rejection| {
+            if rejection.status() == StatusCode::PAYLOAD_TOO_LARGE {
+                ApiError::too_large()
+            } else {
+                ApiError::bad_request()
+            }
+        })?;
+    js_compat::json::parse_bytes(&bytes).map_err(|_| ApiError::bad_request())
+}
+
 /// `Authorization: Bearer <CRON_SECRET>`. An unset secret refuses everyone.
 #[must_use]
 pub fn cron_allowed(secret: Option<&Secret>, headers: &HeaderMap) -> bool {
@@ -218,23 +224,38 @@ pub fn cron_allowed(secret: Option<&Secret>, headers: &HeaderMap) -> bool {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
+    use axum::body::{Body, to_bytes};
+
     use super::*;
 
-    /// The cap holds whether the length is named or the body just keeps coming, and what only JavaScript reads is told apart.
+    async fn read(body: impl Into<Body>, most: usize) -> Result<Value, BodyFault> {
+        read_json_within(Request::new(body.into()), most).await
+    }
+
     #[tokio::test]
-    async fn a_body_is_read_up_to_its_cap() {
-        let ask = |body: &'static str, length: Option<&'static str>| {
-            let mut request = Request::builder();
-            if let Some(length) = length {
-                request = request.header(header::CONTENT_LENGTH, length);
-            }
-            read_json_within(request.body(axum::body::Body::from(body)).unwrap(), 8)
-        };
-        assert_eq!(ask("[1]", None).await, Ok(json!([1])));
-        assert_eq!(ask("[1]", Some("9")).await, Err(BodyFault::TooLarge));
-        assert_eq!(ask("[1,2,3,4]", None).await, Err(BodyFault::TooLarge));
-        assert_eq!(ask("[1", None).await, Err(BodyFault::Broken));
-        assert_eq!(ask("", None).await, Err(BodyFault::Broken));
-        assert_eq!(ask("1e999", None).await, Err(BodyFault::OnlyJavaScript));
+    async fn a_body_that_cannot_be_read_says_why() {
+        assert_eq!(read("\u{feff}[1]", 6).await, Ok(json!([1])));
+        assert_eq!(read(r#""\ud83d""#, 99).await, Ok(json!("\u{fffd}")));
+        assert_eq!(read("[12345]", 6).await, Err(BodyFault::TooLarge));
+        assert_eq!(read("", 6).await, Err(BodyFault::Broken));
+        assert_eq!(read("{", 6).await, Err(BodyFault::Broken));
+        assert_eq!(read("1e999", 6).await, Err(BodyFault::OnlyJavaScript));
+        let deep = "[".repeat(200) + &"]".repeat(200);
+        assert_eq!(read(deep, 999).await, Err(BodyFault::OnlyJavaScript));
+        let named = Request::builder().header("content-length", "7");
+        let named = named.body(Body::from("[1]")).unwrap();
+        assert_eq!(read_bytes(named, 6).await, Err(BodyFault::TooLarge));
+        assert_eq!(read("[1,2,3,4]", 8).await, Err(BodyFault::TooLarge));
+    }
+
+    #[tokio::test]
+    async fn an_answer_is_written_as_javascript_writes_it() {
+        let answer = error_text(StatusCode::CONFLICT, "Already \"there\"");
+        assert_eq!(answer.status(), StatusCode::CONFLICT);
+        let body = to_bytes(answer.into_body(), 99).await.unwrap();
+        assert_eq!(body, r#"{"error":"Already \"there\""}"#);
+        let price = Json(json!({ "price": 12_000_000.0 })).into_response();
+        let body = to_bytes(price.into_body(), 99).await.unwrap();
+        assert_eq!(body, r#"{"price":12000000}"#);
     }
 }

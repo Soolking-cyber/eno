@@ -1,0 +1,25 @@
+{
+ "retired": {
+  "tiki_creator": "Tiki — every row is new goods (second-hand focus, owner 2026-10-03: new-goods catalogues are hidden and not re-imported)",
+  "ben": "BỀN COMPUTER — every row is new goods (second-hand focus, owner 2026-10-03: new-goods catalogues are hidden and not re-imported)"
+ },
+ "importable": {
+  "cellphones_cps": {"why":"CellphoneS used shelf (\"Hàng cũ\") — owner 2026-11-14: \"import all 2nd hand one with comission\"","usedOnly":true},
+  "dienthoaivui": {"why":"Điện Thoại Vui used phones (campaign /may-cu) — owner 2026-11-14: \"import all 2nd hand one with comission\"","usedOnly":true},
+  "hoanghamobile": {
+   "why": "Hoàng Hà Mobile used units (/kho-san-pham-cu, crawled) — owner 2026-11-14 \"All of them\", chat only",
+   "usedOnly": true,
+   "source": "crawl",
+   "chatOnly": true,
+   "campaignId": "5229340396064683522"
+  },
+  "shopdunk_web": {
+   "why": "ShopDunk used Apple (/may-cu, crawled) — owner 2026-11-14 \"All of them\", chat only",
+   "usedOnly": true,
+   "source": "crawl",
+   "chatOnly": true,
+   "campaignId": "6800497735607325103"
+  }
+ },
+ "unlisted": "\"{slug}\" is not on IMPORTABLE_ACCESSTRADE_CAMPAIGNS (src/lib/retired-imports.ts) — only a used-only campaign the owner named may be imported (second-hand focus, owner 2026-10-03: new-goods catalogues are hidden and not re-imported)"
+}

@@ -1,0 +1,358 @@
+//! Against `oracle/night.ts`, which ran the TypeScript on the same rows. The shops, the restock screen and the page refresh are answered by
+//! the test on both sides. `ENO_LIB32_FULL=<folder>` has the full recordings, unpacked.
+#![allow(clippy::unwrap_used)]
+
+use std::sync::Mutex;
+
+use eno_bridge::{Bridge, BridgeError};
+use eno_core::cx::Config;
+use eno_db::{DbConfig, RoleCheck};
+use eno_fetch::Fetch;
+use eno_listings::import_screen::SkipReason;
+use eno_listings::restock_screen::RestockFlag;
+use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::net::TcpListener;
+
+use super::*;
+use crate::new_apple_read::tests::{cases, page_read};
+
+/// The routes run both inside `Db::run_to_end`: this compiles only while they can.
+#[allow(dead_code)]
+fn both_can_be_spawned(cx: Cx) {
+    fn task<T>(_: impl Future<Output = T> + Send + 'static) {}
+    let other = cx.clone();
+    task(async move { new_apple_night(&cx, DbTime::now()).await });
+    task(async move { sell_stale_new_apple(&other, DbTime::now()).await });
+}
+
+#[test]
+fn verdicts_as_typescript() {
+    let committed = include_str!("../tests/fixtures/shared-lib-32-verdicts.jsonl");
+    let cases = cases("verdicts", committed);
+    for case in &cases {
+        let price = case["price"].as_f64().unwrap();
+        let status = case["status"].as_str().unwrap();
+        let page = page_read(&case["page"]);
+        let got = match verdict_for(price, status, case["model"].as_str(), &page) {
+            RowVerdict::Price { to, restore } => {
+                json!({ "act": "price", "to": to, "restore": restore })
+            }
+            RowVerdict::Restore => json!({ "act": "restore" }),
+            RowVerdict::Retire => json!({ "act": "retire" }),
+            RowVerdict::None => json!({ "act": "none" }),
+            RowVerdict::Unknown { why } => json!({ "act": "unknown", "why": why }),
+        };
+        let mut out = case["out"].clone();
+        if let Some(to) = out.get_mut("to") {
+            *to = json!(to.as_f64());
+        }
+        assert_eq!(got, out, "{case}");
+    }
+    assert!(cases.len() > 280);
+}
+
+#[test]
+fn caps_as_typescript() {
+    let recorded = include_str!("../tests/fixtures/shared-lib-32-caps.jsonl");
+    let caps: Vec<usize> = serde_json::from_str(recorded).unwrap();
+    assert_eq!((0..400).map(retire_cap).collect::<Vec<_>>(), caps);
+}
+
+struct Recorded<'a> {
+    case: &'a Value,
+    db: &'a Db,
+    /// With the real writes of `affiliate_price_refresh.rs`, not with those below.
+    real_writes: bool,
+    /// Next refuses every refresh.
+    refused: bool,
+    passed: Mutex<i64>,
+    asked: Mutex<Vec<Value>>,
+    pages: Mutex<Vec<Purge>>,
+    warned: Mutex<Vec<String>>,
+}
+
+impl World for Recorded<'_> {
+    fn now_ms(&self) -> i64 {
+        *self.passed.lock().unwrap()
+    }
+    fn pause(&self) -> BoxFuture<'_, Result<(), Error>> {
+        Box::pin(async { Ok(()) })
+    }
+    fn read<'a>(
+        &'a self,
+        shop: &'a NewAppleShop,
+        url: &'a str,
+        sku: &'a str,
+        model: &'a str,
+    ) -> BoxFuture<'a, PageRead> {
+        let question = json!([shop.campaign, url, sku, model]);
+        self.asked.lock().unwrap().push(question);
+        let page = &self.case["pages"][format!("{} {sku}", shop.campaign)];
+        *self.passed.lock().unwrap() += page["takes"].as_i64().unwrap();
+        Box::pin(async { page_read(&page["read"]) })
+    }
+    fn write_prices<'a>(
+        &'a self,
+        changes: &'a [PriceChange],
+    ) -> BoxFuture<'a, Result<u64, DbError>> {
+        if self.real_writes {
+            return Box::pin(apply_price_changes(self.db, changes));
+        }
+        Box::pin(async move {
+            let mut written = 0;
+            for change in changes {
+                assert!(change.external_id.starts_with("new:") && change.affiliate_url.is_none());
+                let done = sqlx::query(
+                    r#"UPDATE "Listing" SET price = $2, "updatedAt" = $3 WHERE id = $1 AND status IN ('active', 'sold')"#,
+                );
+                let done = done.bind(&change.id).bind(change.to).bind(DbTime::now());
+                written += done.execute(self.db.one_write()).await?.rows_affected();
+            }
+            Ok(written)
+        })
+    }
+    fn move_stock<'a>(
+        &'a self,
+        retire: &'a [String],
+        restore: &'a [String],
+    ) -> BoxFuture<'a, Result<Stock, DbError>> {
+        if self.real_writes {
+            return Box::pin(apply_stock_reconcile(self.db, retire, restore));
+        }
+        Box::pin(async move {
+            let sold = r#"UPDATE "Listing" SET status = 'sold', "updatedAt" = $2 WHERE id = ANY($1) AND status = 'active'"#;
+            let back = r#"UPDATE "Listing" SET status = 'active', "updatedAt" = $2 WHERE id = ANY($1) AND status = 'sold' AND "soldChannel" IS NULL AND "soldAt" IS NULL"#;
+            let run = async |sql: &'static str, ids: &[String]| {
+                let query = sqlx::query(sql).bind(ids.to_vec()).bind(DbTime::now());
+                let done = query.execute(self.db.one_write()).await?;
+                Ok::<_, DbError>(done.rows_affected())
+            };
+            Ok(Stock {
+                retired: run(sold, retire).await?,
+                restored: run(back, restore).await?,
+            })
+        })
+    }
+    fn screen<'a>(
+        &'a self,
+        ids: &'a [String],
+        shop: &'a str,
+    ) -> BoxFuture<'a, Result<(RestockDecision, u64), DbError>> {
+        let mut ids = ids.to_vec();
+        ids.sort();
+        self.asked.lock().unwrap().push(json!([ids, shop]));
+        let mut decision = RestockDecision::default();
+        for (at, id) in ids.into_iter().enumerate() {
+            let flag = |reason| RestockFlag {
+                id: id.clone(),
+                reason,
+                rule: "r".to_owned(),
+                matched: "m".to_owned(),
+            };
+            let some = self.case["screen"] == true;
+            if some && at % 3 == 0 {
+                decision.hide.push(flag(SkipReason::BannedWord));
+                continue;
+            }
+            if some && at % 3 == 1 {
+                decision.review.push(flag(SkipReason::AdReview));
+            }
+            decision.restock.push(id);
+        }
+        let hidden = u64::try_from(decision.hide.len()).unwrap();
+        Box::pin(async move { Ok((decision, hidden)) })
+    }
+    fn refresh(&self, pages: Purge) -> BoxFuture<'_, Result<(), Error>> {
+        self.pages.lock().unwrap().push(pages);
+        let refused = self.refused;
+        Box::pin(async move {
+            if refused {
+                return Err(BridgeError::Refused(503).into());
+            }
+            Ok(())
+        })
+    }
+    fn warn(&self, text: String) {
+        self.warned.lock().unwrap().push(text);
+    }
+}
+
+async fn insert(db: &Db, table: &str, rows: Vec<Value>) {
+    let Some(first) = rows.first() else { return };
+    let names: Vec<String> = first.as_object().unwrap().keys().cloned().collect();
+    let names = format!("\"{}\"", names.join("\", \""));
+    let sql = format!(
+        r#"INSERT INTO "{table}" ({names}) SELECT {names} FROM jsonb_populate_recordset(NULL::"{table}", $1::jsonb)"#
+    );
+    let query = sqlx::query(sqlx::AssertSqlSafe(sql)).bind(json!(rows).to_string());
+    query.execute(db.one_write()).await.unwrap();
+}
+
+async fn seed(db: &Db, case: &Value, now: DbTime) {
+    for table in [
+        "PartnerPurchaseLink",
+        "Conversation",
+        "Listing",
+        "Seller",
+        "Category",
+        "Profile",
+    ] {
+        let sql = sqlx::AssertSqlSafe(format!(r#"DELETE FROM "{table}""#));
+        sqlx::query(sql).execute(db.one_write()).await.unwrap();
+    }
+    let ago = |hours: i64| {
+        let at = DbTime::from_millis(now.millis() - hours * 3_600_000).unwrap();
+        at.to_string().trim_end_matches('Z').to_owned()
+    };
+    let sellers = case["sellers"].as_array().unwrap();
+    let rows = case["rows"].as_array().unwrap();
+    let owners = sellers.iter().filter(|s| !s[1].is_null()).enumerate();
+    let owners = owners.map(
+        |(at, s)| json!({ "id": s[1], "unsubscribeToken": format!("u{at}"), "updatedAt": ago(1) }),
+    );
+    insert(db, "Profile", owners.collect()).await;
+    let category =
+        json!({ "id": "c1", "name": "x", "nameVi": "x", "slug": "x", "icon": "i", "color": "c" });
+    insert(db, "Category", vec![category]).await;
+    let other = json!(["other", null, false]);
+    let shops = sellers.iter().chain([&other]);
+    let shops = shops
+        .map(|s| json!({ "id": s[0], "name": s[0], "ownerId": s[1], "officialPartner": s[2] }));
+    insert(db, "Seller", shops.collect()).await;
+    let listings = rows.iter().map(|r| {
+        json!({
+            "id": r[0], "sellerId": r[1], "externalId": r[2], "price": r[3], "status": r[4], "model": r[5], "soldChannel": r[8],
+            "title": r[0], "description": "d", "location": "l", "city": "c", "images": "[]", "categoryId": "c1",
+            "updatedAt": ago(500),
+        })
+    });
+    insert(db, "Listing", listings.collect()).await;
+    let links = rows.iter().filter(|r| !r[6].is_null()).map(
+        |r| json!({ "listingId": r[0], "url": r[6], "updatedAt": ago(r[7].as_i64().unwrap()) }),
+    );
+    insert(db, "PartnerPurchaseLink", links.collect()).await;
+}
+
+/// The rows as the night leaves them: id, status, price, whether the listing was written, whether its link was stamped.
+type Left = (String, String, f64, bool, Option<bool>);
+
+/// `ENO_LIB32_DB="$(fleetdb shared-lib-32)"`, which is emptied. `ENO_LIB32_REAL_WRITES=1` once `affiliate_price_refresh.rs` is written.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn nights_as_typescript() {
+    let url = std::env::var("ENO_LIB32_DB").unwrap();
+    assert!(url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"));
+    let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
+    let db = Db::connect(&config).await.unwrap();
+    let committed = include_str!("../tests/fixtures/shared-lib-32-nights.jsonl");
+    let cases = cases("nights", committed);
+    // Each night once more with Next down: every shop is still done, and then the job has failed.
+    for (case, refused) in cases.iter().flat_map(|case| [(case, false), (case, true)]) {
+        let now = DbTime::now();
+        seed(&db, case, now).await;
+        let world = Recorded {
+            case,
+            db: &db,
+            real_writes: std::env::var("ENO_LIB32_REAL_WRITES").is_ok(),
+            refused,
+            passed: Mutex::new(0),
+            asked: Mutex::default(),
+            pages: Mutex::default(),
+            warned: Mutex::default(),
+        };
+        let start = DbTime::now();
+        let backstop = case["backstop"] == true;
+        let answer = if backstop {
+            sell_stale(&db, &world, now).await
+        } else {
+            night(&db, &world, now).await
+        };
+        if refused && !case["refreshed"].as_array().unwrap().is_empty() {
+            let error = answer.unwrap_err();
+            assert!(
+                matches!(error, Error::Bridge(BridgeError::Refused(503))),
+                "{error}"
+            );
+        } else {
+            let body = answer.unwrap();
+            let status = if backstop || body["ok"] == true {
+                200
+            } else {
+                502
+            };
+            // As text: the order of the keys counts.
+            let body = js_compat::json::stringify(&body).unwrap();
+            assert_eq!(json!([status, body]), case["out"], "{case}");
+        }
+        assert_eq!(json!(*world.asked.lock().unwrap()), case["asked"], "{case}");
+        assert_eq!(
+            json!(*world.warned.lock().unwrap()),
+            case["warned"],
+            "{case}"
+        );
+
+        let mut expected = Purge::default();
+        for page in case["refreshed"].as_array().unwrap() {
+            expected.path(page.as_str().unwrap());
+        }
+        let paths = |pages: &Purge| -> Vec<String> {
+            let text = format!("{pages:?}");
+            let paths = text.split("paths: [").nth(1).unwrap();
+            let paths = paths.split(']').next().unwrap().split(", ");
+            paths.map(str::to_owned).collect()
+        };
+        let mut got: Vec<String> = world.pages.lock().unwrap().iter().flat_map(paths).collect();
+        got.sort();
+        got.dedup();
+        let mut expected = paths(&expected);
+        expected.sort();
+        got.retain(|path| !path.is_empty());
+        expected.retain(|path| !path.is_empty());
+        assert_eq!(got, expected, "{case}");
+
+        let left: Vec<Left> = sqlx::query_as(
+            r#"SELECT l.id, l.status, l.price, l."updatedAt" >= $1, p."updatedAt" >= $1
+                 FROM "Listing" l LEFT JOIN "PartnerPurchaseLink" p ON p."listingId" = l.id ORDER BY l.id"#,
+        )
+        .bind(start)
+        .fetch_all(&db)
+        .await
+        .unwrap();
+        let recorded: Vec<Left> = case["left"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|row| serde_json::from_value(row.clone()).unwrap())
+            .collect();
+        assert_eq!(left, recorded, "{case}");
+    }
+    assert!(cases.len() > 10);
+}
+
+/// `Bridge::refresh` would only log it: these rows do not change again, so no later night refreshes their pages (decision 47).
+#[tokio::test]
+async fn a_refresh_that_next_refuses_is_an_error() {
+    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let base = format!("http://{}", listener.local_addr().unwrap());
+    tokio::spawn(async move {
+        while let Ok((mut stream, _)) = listener.accept().await {
+            let mut got = [0; 4096];
+            let _ = stream.read(&mut got).await;
+            let answer = "HTTP/1.1 400 X\r\ncontent-length: 0\r\n\r\n";
+            let _ = stream.write_all(answer.as_bytes()).await;
+        }
+    });
+    let nowhere = DbConfig::new("postgres://nobody@127.0.0.1:1/none").unwrap();
+    let cx = Cx {
+        db: Db::open(&nowhere).unwrap(),
+        fetch: Fetch::public().unwrap(),
+        bridge: Bridge::new(&base, &"b".repeat(40)).unwrap(),
+        storage: None,
+        config: Config::default().into(),
+    };
+    let done = Live(&cx).refresh(pages_of(&["a".to_owned()])).await;
+    assert!(matches!(
+        done,
+        Err(Error::Bridge(BridgeError::Refused(400)))
+    ));
+}

@@ -21,7 +21,7 @@ pub use futures_util::future::BoxFuture;
 pub use id::cuid;
 pub use limiter::{Cooldown, Kv, RateLimit, Window};
 pub use lock::LockKey;
-pub use pool::Db;
+pub use pool::{Db, PoolStatus};
 pub use sqlx;
 pub use time::DbTime;
 pub use tx::{Isolation, Tx, TxOptions};

@@ -1,0 +1,7 @@
+{
+ "housing-vietnam-expats": {"categorySlug":"rentals"},
+ "jobs-vietnam-expats": {"categorySlug":"jobs","subcategorySlug":"teaching","listingType":"job"},
+ "motorbikes-for-sale-vietnam": {"categorySlug":"vehicles","subcategorySlug":"motorbike"},
+ "moving-sales-vietnam": {"categorySlug":"furniture-appliances","condition":"used"},
+ "wholesale-green-coffee-vietnam": {"categorySlug":"food-drink","subcategorySlug":"coffee-tea","listingType":"wholesale"}
+}

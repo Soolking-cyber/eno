@@ -1,0 +1,33 @@
+{
+ "alertNoticeVersion": "2026-11-18",
+ "fallbackMinSellers": 3,
+ "fallbackNever": ["rentals","jobs","services","teachers","property","tickets-travel"],
+ "fallbackFacet": [
+  {"shelf":"furniture-appliances/sofa-seating","facet":"material"},
+  {"shelf":"furniture-appliances/tables-desks","facet":"material"},
+  {"shelf":"furniture-appliances/beds-mattresses","facet":"material"},
+  {"shelf":"furniture-appliances/storage","facet":"material"},
+  {"shelf":"baby-kids/toys","facet":"ageRange"},
+  {"shelf":"baby-kids/kids-clothing","facet":"ageRange"},
+  {"shelf":"baby-kids/strollers-seats","facet":null},
+  {"shelf":"baby-kids/kids-shoes","facet":null},
+  {"shelf":"baby-kids/maternity","facet":null},
+  {"shelf":"fashion-beauty/womens","facet":null},
+  {"shelf":"fashion-beauty/mens","facet":null},
+  {"shelf":"fashion-beauty/shoes","facet":null},
+  {"shelf":"fashion-beauty/bags","facet":null},
+  {"shelf":"sports/sports-shoes","facet":"sport"},
+  {"shelf":"sports/racket-ball","facet":"sport"},
+  {"shelf":"sports/sportswear","facet":null},
+  {"shelf":"books-stationery/literature","facet":"bookLanguage"},
+  {"shelf":"books-stationery/self-help-business","facet":"bookLanguage"},
+  {"shelf":"books-stationery/childrens-books","facet":"bookLanguage"},
+  {"shelf":"books-stationery/textbooks-exam","facet":"bookLanguage"},
+  {"shelf":"books-stationery/languages-dictionaries","facet":"bookLanguage"},
+  {"shelf":"books-stationery/comics-manga","facet":"bookLanguage"},
+  {"shelf":"books-stationery/books-other","facet":"bookLanguage"},
+  {"shelf":"electronics/tv-monitors","facet":"screenSize"},
+  {"shelf":"electronics/keyboards-mice","facet":"deviceKind"},
+  {"shelf":"electronics/power-banks","facet":"capacity"}
+ ]
+}

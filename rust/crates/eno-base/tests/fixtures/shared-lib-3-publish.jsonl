@@ -1,0 +1,435 @@
+{"f":"min","c":"x","s":null,"t":"","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"pets","s":"phones-tablets","t":"ốp ipad","out":[3,true]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"odd","images":[],"texts":["",null],"categorySlug":"rentals","subcategorySlug":"","lat":null,"lng":0,"district":"","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["a@b.vn"],"categorySlug":"jobs","subcategorySlug":null,"lat":0,"lng":106.6,"district":null,"imported":false},"phones":[],"out":["contact_in_text","contact"]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"pending","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12","ghế gỗ","www.x.vn"],"categorySlug":"vehicles","subcategorySlug":"phones-tablets","lat":10.7,"lng":0,"district":"Quận 1","imported":true},"phones":[],"out":["identity_pending",null]}
+{"f":"name","n":"","phones":[],"out":null}
+{"f":"name","n":null,"phones":[],"out":null}
+{"f":"name","n":"An","phones":[],"out":null}
+{"f":"name","n":"súng","phones":[],"out":null}
+{"f":"name","n":"a@b.vn","phones":[],"out":["contact_in_name","contact"]}
+{"f":"name","n":"0912345678","phones":["0912345678"],"out":["contact_in_name","phone"]}
+{"f":"import","id":"","out":false}
+{"f":"import","id":"x","out":false}
+{"f":"import","id":"fb","out":false}
+{"f":"import","id":null,"out":false}
+{"f":"import","id":"fb:1","out":true}
+{"f":"import","id":"karplus:9","out":true}
+{"f":"job","c":"","out":false}
+{"f":"job","c":"x","out":false}
+{"f":"job","c":"job_x","out":false}
+{"f":"job","c":"job_adult_venue","out":true}
+{"f":"job","c":"identity_expired","out":false}
+{"f":"min","c":null,"s":null,"t":"iPhone 12","out":[3,true]}
+{"f":"min","c":null,"s":null,"t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":null,"s":null,"t":"ghế","out":[3,true]}
+{"f":"min","c":null,"s":"","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":null,"s":"","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":null,"s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":null,"s":"","t":"ghế","out":[3,true]}
+{"f":"min","c":null,"s":"phones-tablets","t":null,"out":[3,true]}
+{"f":"min","c":null,"s":"phones-tablets","t":"","out":[3,true]}
+{"f":"min","c":null,"s":"phones-tablets","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":null,"s":"phones-tablets","t":"oppo x","out":[3,true]}
+{"f":"min","c":null,"s":"accessories","t":"","out":[3,true]}
+{"f":"min","c":null,"s":"accessories","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":null,"s":"accessories","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":null,"s":"accessories","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":null,"s":"accessories","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":null,"s":"accessories","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":null,"s":"laptops","t":null,"out":[3,true]}
+{"f":"min","c":null,"s":"laptops","t":"","out":[3,true]}
+{"f":"min","c":null,"s":"laptops","t":"ipads","out":[3,true]}
+{"f":"min","c":null,"s":"laptops","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":null,"s":"laptops","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":null,"s":"laptops","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"jobs","s":null,"t":"iPhone 12","out":[0,false]}
+{"f":"min","c":"jobs","s":null,"t":"ipads","out":[0,false]}
+{"f":"min","c":"jobs","s":null,"t":"xiaomi 12","out":[0,false]}
+{"f":"min","c":"jobs","s":null,"t":"SMARTPHONE","out":[0,false]}
+{"f":"min","c":"jobs","s":"","t":"","out":[0,false]}
+{"f":"min","c":"jobs","s":"","t":"iPhone 12","out":[0,false]}
+{"f":"min","c":"jobs","s":"","t":"Điện thoại","out":[0,false]}
+{"f":"min","c":"jobs","s":"","t":"Galaxy S21","out":[0,false]}
+{"f":"min","c":"jobs","s":"","t":"pixel 7","out":[0,false]}
+{"f":"min","c":"jobs","s":"","t":"ghế","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"ốp ipad","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"Galaxy S21","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"samsung galaxy note","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"xiaomi 12","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"oppo a5","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"ghế","out":[0,false]}
+{"f":"min","c":"jobs","s":"phones-tablets","t":"SMARTPHONE","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"ốp ipad","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"Điện thoại","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"samsung galaxy note","out":[0,false]}
+{"f":"min","c":"jobs","s":"accessories","t":"pixel 7","out":[0,false]}
+{"f":"min","c":"jobs","s":"laptops","t":"ipads","out":[0,false]}
+{"f":"min","c":"jobs","s":"laptops","t":"Điện thoại","out":[0,false]}
+{"f":"min","c":"jobs","s":"laptops","t":"oppo a5","out":[0,false]}
+{"f":"min","c":"jobs","s":"laptops","t":"oppo x","out":[0,false]}
+{"f":"min","c":"jobs","s":"laptops","t":"SMARTPHONE","out":[0,false]}
+{"f":"min","c":"services","s":null,"t":"ipads","out":[1,false]}
+{"f":"min","c":"services","s":null,"t":"oppo a5","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"iPhone 12","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"ipads","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"Galaxy S21","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"samsung galaxy note","out":[1,false]}
+{"f":"min","c":"services","s":"","t":"oppo a5","out":[1,false]}
+{"f":"min","c":"services","s":"phones-tablets","t":null,"out":[1,false]}
+{"f":"min","c":"services","s":"phones-tablets","t":"","out":[1,false]}
+{"f":"min","c":"services","s":"phones-tablets","t":"ipads","out":[1,false]}
+{"f":"min","c":"services","s":"phones-tablets","t":"oppo x","out":[1,false]}
+{"f":"min","c":"services","s":"phones-tablets","t":"SMARTPHONE","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"ipads","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"Điện thoại","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"Galaxy S21","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"samsung galaxy note","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"pixel 7","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"oppo a5","out":[1,false]}
+{"f":"min","c":"services","s":"accessories","t":"oppo x","out":[1,false]}
+{"f":"min","c":"services","s":"laptops","t":null,"out":[1,false]}
+{"f":"min","c":"services","s":"laptops","t":"","out":[1,false]}
+{"f":"min","c":"services","s":"laptops","t":"ốp ipad","out":[1,false]}
+{"f":"min","c":"services","s":"laptops","t":"samsung galaxy note","out":[1,false]}
+{"f":"min","c":"services","s":"laptops","t":"xiaomi 12","out":[1,false]}
+{"f":"min","c":"services","s":"laptops","t":"SMARTPHONE","out":[1,false]}
+{"f":"min","c":"electronics","s":null,"t":null,"out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"ipads","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"pixel 7","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"oppo a5","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"oppo x","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"ghế","out":[3,true]}
+{"f":"min","c":"electronics","s":null,"t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":null,"out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"ipads","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"pixel 7","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"oppo x","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"ghế","out":[3,true]}
+{"f":"min","c":"electronics","s":"","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":null,"out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"ipads","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"pixel 7","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"oppo x","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"ghế","out":[3,true]}
+{"f":"min","c":"electronics","s":"phones-tablets","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"electronics","s":"accessories","t":null,"out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"iPhone 12","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"ốp ipad","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"ipads","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"Điện thoại","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"Galaxy S21","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"samsung galaxy note","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"pixel 7","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"xiaomi 12","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"oppo a5","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"oppo x","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"ghế","out":[1,true]}
+{"f":"min","c":"electronics","s":"accessories","t":"SMARTPHONE","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops","t":null,"out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"ipads","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"pixel 7","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"oppo x","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"ghế","out":[1,true]}
+{"f":"min","c":"electronics","s":"laptops","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":"","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":"pixel 7","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":"oppo x","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":"ghế","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":null,"t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"ipads","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":null,"out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"ipads","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"phones-tablets","t":"oppo x","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"accessories","t":"xiaomi 12","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"accessories","t":"SMARTPHONE","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"laptops","t":null,"out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"laptops","t":"","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"laptops","t":"ipads","out":[1,true]}
+{"f":"min","c":"fashion-beauty","s":"laptops","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"laptops","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"fashion-beauty","s":"laptops","t":"ghế","out":[1,true]}
+{"f":"min","c":"rentals","s":null,"t":null,"out":[3,true]}
+{"f":"min","c":"rentals","s":null,"t":"","out":[3,true]}
+{"f":"min","c":"rentals","s":null,"t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"rentals","s":null,"t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"rentals","s":null,"t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"rentals","s":null,"t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"rentals","s":null,"t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"rentals","s":"","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"rentals","s":"","t":"pixel 7","out":[3,true]}
+{"f":"min","c":"rentals","s":"phones-tablets","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"rentals","s":"phones-tablets","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"rentals","s":"phones-tablets","t":"oppo x","out":[3,true]}
+{"f":"min","c":"rentals","s":"phones-tablets","t":"ghế","out":[3,true]}
+{"f":"min","c":"rentals","s":"accessories","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"rentals","s":"accessories","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"rentals","s":"accessories","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"rentals","s":"accessories","t":"ghế","out":[3,true]}
+{"f":"min","c":"rentals","s":"laptops","t":null,"out":[3,true]}
+{"f":"min","c":"rentals","s":"laptops","t":"","out":[3,true]}
+{"f":"min","c":"rentals","s":"laptops","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"rentals","s":"laptops","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"vehicles","s":null,"t":null,"out":[3,true]}
+{"f":"min","c":"vehicles","s":null,"t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"vehicles","s":null,"t":"pixel 7","out":[3,true]}
+{"f":"min","c":"vehicles","s":null,"t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"ipads","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"ghế","out":[3,true]}
+{"f":"min","c":"vehicles","s":"","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"vehicles","s":"phones-tablets","t":null,"out":[3,true]}
+{"f":"min","c":"vehicles","s":"phones-tablets","t":"ipads","out":[3,true]}
+{"f":"min","c":"vehicles","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"vehicles","s":"phones-tablets","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"vehicles","s":"accessories","t":null,"out":[3,true]}
+{"f":"min","c":"vehicles","s":"accessories","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops","t":null,"out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops","t":"oppo x","out":[3,true]}
+{"f":"min","c":"vehicles","s":"laptops","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"moving-sale","s":null,"t":"ipads","out":[1,true]}
+{"f":"min","c":"moving-sale","s":null,"t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"moving-sale","s":null,"t":"pixel 7","out":[3,true]}
+{"f":"min","c":"moving-sale","s":null,"t":"ghế","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"phones-tablets","t":null,"out":[1,true]}
+{"f":"min","c":"moving-sale","s":"phones-tablets","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"phones-tablets","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"phones-tablets","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"iPhone 12","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"ốp ipad","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"Điện thoại","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"Galaxy S21","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"samsung galaxy note","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"oppo x","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"accessories","t":"SMARTPHONE","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"laptops","t":"","out":[1,true]}
+{"f":"min","c":"moving-sale","s":"laptops","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"laptops","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"moving-sale","s":"laptops","t":"ghế","out":[1,true]}
+{"f":"min","c":"pets","s":null,"t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"pets","s":null,"t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"pets","s":null,"t":"oppo a5","out":[3,true]}
+{"f":"min","c":"pets","s":null,"t":"oppo x","out":[1,true]}
+{"f":"min","c":"pets","s":"","t":null,"out":[1,true]}
+{"f":"min","c":"pets","s":"","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"pets","s":"","t":"ipads","out":[1,true]}
+{"f":"min","c":"pets","s":"","t":"pixel 7","out":[3,true]}
+{"f":"min","c":"pets","s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"pets","s":"","t":"oppo x","out":[1,true]}
+{"f":"min","c":"pets","s":"phones-tablets","t":"","out":[1,true]}
+{"f":"min","c":"pets","s":"phones-tablets","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"pets","s":"phones-tablets","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"pets","s":"accessories","t":null,"out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"","out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"ốp ipad","out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"ipads","out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"Galaxy S21","out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"pixel 7","out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"xiaomi 12","out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"oppo a5","out":[1,true]}
+{"f":"min","c":"pets","s":"accessories","t":"oppo x","out":[1,true]}
+{"f":"min","c":"pets","s":"laptops","t":"ipads","out":[1,true]}
+{"f":"min","c":"pets","s":"laptops","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"pets","s":"laptops","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"pets","s":"laptops","t":"oppo x","out":[1,true]}
+{"f":"min","c":"pets","s":"laptops","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"x","s":null,"t":null,"out":[3,true]}
+{"f":"min","c":"x","s":null,"t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"x","s":null,"t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"x","s":null,"t":"oppo a5","out":[3,true]}
+{"f":"min","c":"x","s":null,"t":"ghế","out":[3,true]}
+{"f":"min","c":"x","s":null,"t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"x","s":"","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"x","s":"","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"x","s":"","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"x","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"x","s":"phones-tablets","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"x","s":"phones-tablets","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"x","s":"phones-tablets","t":"oppo x","out":[3,true]}
+{"f":"min","c":"x","s":"phones-tablets","t":"ghế","out":[3,true]}
+{"f":"min","c":"x","s":"accessories","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"x","s":"accessories","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"x","s":"laptops","t":null,"out":[3,true]}
+{"f":"min","c":"x","s":"laptops","t":"","out":[3,true]}
+{"f":"min","c":"x","s":"laptops","t":"ghế","out":[3,true]}
+{"f":"min","c":"x","s":"laptops","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"","s":null,"t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"","s":null,"t":"ipads","out":[3,true]}
+{"f":"min","c":"","s":null,"t":"pixel 7","out":[3,true]}
+{"f":"min","c":"","s":null,"t":"oppo a5","out":[3,true]}
+{"f":"min","c":"","s":null,"t":"oppo x","out":[3,true]}
+{"f":"min","c":"","s":"","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"","s":"","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"","s":"","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"","s":"","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"","s":"","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"","s":"","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"ốp ipad","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"oppo x","out":[3,true]}
+{"f":"min","c":"","s":"phones-tablets","t":"ghế","out":[3,true]}
+{"f":"min","c":"","s":"accessories","t":"","out":[3,true]}
+{"f":"min","c":"","s":"accessories","t":"ipads","out":[3,true]}
+{"f":"min","c":"","s":"accessories","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"","s":"accessories","t":"samsung galaxy note","out":[3,true]}
+{"f":"min","c":"","s":"accessories","t":"SMARTPHONE","out":[3,true]}
+{"f":"min","c":"","s":"laptops","t":"iPhone 12","out":[3,true]}
+{"f":"min","c":"","s":"laptops","t":"Điện thoại","out":[3,true]}
+{"f":"min","c":"","s":"laptops","t":"Galaxy S21","out":[3,true]}
+{"f":"min","c":"","s":"laptops","t":"xiaomi 12","out":[3,true]}
+{"f":"min","c":"","s":"laptops","t":"oppo a5","out":[3,true]}
+{"f":"min","c":"","s":"laptops","t":"oppo x","out":[3,true]}
+{"f":"min","c":"","s":"laptops","t":"SMARTPHONE","out":[3,true]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"verified","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12","iPhone 12"],"categorySlug":"electronics","subcategorySlug":"","lat":null,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"rejected","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["ghế gỗ"],"categorySlug":"moving-sale","subcategorySlug":null,"lat":0,"lng":106.6,"district":"Quận 1","imported":true},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"unverified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12",null],"categorySlug":null,"subcategorySlug":"laptops","lat":null,"lng":null,"district":" ","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"pending","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12","0912345678",""],"categorySlug":"moving-sale","subcategorySlug":"","lat":10.7,"lng":106.6,"district":"Quận 1","imported":false},"phones":["0912345678"],"out":["identity_pending",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"rejected","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["ghế gỗ","Bán xe"],"categorySlug":"pets","subcategorySlug":"accessories","lat":0,"lng":0,"district":"","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"unverified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["ghế gỗ","Bán xe","Bán xe"],"categorySlug":"","subcategorySlug":null,"lat":null,"lng":null,"district":"","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"expired","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"fashion-beauty","subcategorySlug":"phones-tablets","lat":0,"lng":0,"district":" ","imported":false},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"expired","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12","a@b.vn"],"categorySlug":"rentals","subcategorySlug":"","lat":0,"lng":null,"district":" ","imported":true},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"unverified","images":["https://a.example/1.jpg"],"texts":[],"categorySlug":"electronics","subcategorySlug":null,"lat":0,"lng":0,"district":null,"imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"expired","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":[],"texts":[],"categorySlug":"services","subcategorySlug":"laptops","lat":10.7,"lng":106.6,"district":" ","imported":true},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"odd","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["ghế gỗ",null],"categorySlug":null,"subcategorySlug":"","lat":null,"lng":0,"district":null,"imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"unverified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["ghế gỗ","www.x.vn",null],"categorySlug":null,"subcategorySlug":"laptops","lat":0,"lng":null,"district":"Quận 1","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["ghế gỗ"],"categorySlug":"moving-sale","subcategorySlug":null,"lat":10.7,"lng":0,"district":"","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"verified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":null,"subcategorySlug":null,"lat":0,"lng":106.6,"district":"Quận 1","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"rejected","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe"],"categorySlug":null,"subcategorySlug":"laptops","lat":null,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"expired","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["bán dâm"],"categorySlug":null,"subcategorySlug":"laptops","lat":null,"lng":106.6,"district":"Quận 1","imported":false},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"rejected","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":null,"subcategorySlug":"laptops","lat":10.7,"lng":0,"district":null,"imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"expired","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[null,"ghế gỗ","a@b.vn"],"categorySlug":null,"subcategorySlug":"phones-tablets","lat":10.7,"lng":106.6,"district":null,"imported":true},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"rejected","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[""],"categorySlug":"","subcategorySlug":"accessories","lat":10.7,"lng":106.6,"district":"","imported":true},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"verified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["bán dâm","Bán xe","bán dâm"],"categorySlug":"vehicles","subcategorySlug":"laptops","lat":10.7,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["banned_words","ban dam"]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"verified","images":["https://a.example/1.jpg","https://a.example/2.jpg","https://a.example/3.jpg"],"texts":["iPhone 12","a@b.vn",null],"categorySlug":"services","subcategorySlug":"laptops","lat":null,"lng":0,"district":" ","imported":false},"phones":[],"out":["account_restricted",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"revoked","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[null,"0912345678",null],"categorySlug":"x","subcategorySlug":"phones-tablets","lat":0,"lng":106.6,"district":null,"imported":false},"phones":["0912345678"],"out":["identity_suspended",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"odd","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://a.example/1.jpg"],"texts":["bán dâm"],"categorySlug":null,"subcategorySlug":null,"lat":10.7,"lng":0,"district":null,"imported":true},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"odd","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe"],"categorySlug":"pets","subcategorySlug":"laptops","lat":null,"lng":106.6,"district":"","imported":true},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"expired","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"x","subcategorySlug":"accessories","lat":10.7,"lng":0,"district":null,"imported":false},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe"],"categorySlug":null,"subcategorySlug":"laptops","lat":10.7,"lng":null,"district":" ","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":null,"releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12","Bán xe","Bán xe"],"categorySlug":"jobs","subcategorySlug":"accessories","lat":10.7,"lng":null,"district":" ","imported":false},"phones":[],"out":["location_required",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":null,"releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["ghế gỗ","Bán xe"],"categorySlug":"services","subcategorySlug":"laptops","lat":10.7,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["ghế gỗ"],"categorySlug":"electronics","subcategorySlug":"accessories","lat":0,"lng":106.6,"district":" ","imported":false},"phones":[],"out":["account_restricted",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["súng","iPhone 12"],"categorySlug":"rentals","subcategorySlug":"laptops","lat":null,"lng":106.6,"district":"Quận 1","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"verified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["ghế gỗ","ghế gỗ"],"categorySlug":"electronics","subcategorySlug":null,"lat":0,"lng":106.6,"district":null,"imported":true},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":null,"images":["https://a.example/1.jpg","https://a.example/2.jpg","https://a.example/3.jpg"],"texts":["Bán xe","ghế gỗ","súng"],"categorySlug":"electronics","subcategorySlug":"","lat":10.7,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["account_restricted",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"odd","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe"],"categorySlug":"fashion-beauty","subcategorySlug":"laptops","lat":null,"lng":106.6,"district":" ","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"verified","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe",null,"Bán xe"],"categorySlug":"rentals","subcategorySlug":"","lat":10.7,"lng":0,"district":null,"imported":true},"phones":[],"out":["released_charge_listing_cap",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12",null],"categorySlug":"services","subcategorySlug":"laptops","lat":0,"lng":106.6,"district":"","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"expired","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12"],"categorySlug":null,"subcategorySlug":"accessories","lat":null,"lng":null,"district":"Quận 1","imported":false},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"expired","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-1__h6b86b273ff34fce1.webp"],"texts":["ghế gỗ"],"categorySlug":"vehicles","subcategorySlug":"","lat":null,"lng":106.6,"district":null,"imported":true},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"pending","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["bán dâm"],"categorySlug":"vehicles","subcategorySlug":"laptops","lat":10.7,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["identity_pending",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"expired","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["a@b.vn","www.x.vn"],"categorySlug":"electronics","subcategorySlug":"phones-tablets","lat":10.7,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"services","subcategorySlug":"","lat":null,"lng":null,"district":"Quận 1","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"odd","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe",null],"categorySlug":"electronics","subcategorySlug":"accessories","lat":0,"lng":null,"district":"","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":null,"releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://a.example/1.jpg","https://a.example/2.jpg"],"texts":[],"categorySlug":"vehicles","subcategorySlug":"laptops","lat":null,"lng":106.6,"district":"","imported":false},"phones":[],"out":["photos_min",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"revoked","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12"],"categorySlug":"electronics","subcategorySlug":"accessories","lat":null,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["identity_suspended",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"rejected","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12"],"categorySlug":"fashion-beauty","subcategorySlug":"phones-tablets","lat":0,"lng":106.6,"district":" ","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"pending","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[null,""],"categorySlug":"rentals","subcategorySlug":"accessories","lat":0,"lng":106.6,"district":"Quận 1","imported":true},"phones":[],"out":["identity_pending",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":null,"releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[""],"categorySlug":"moving-sale","subcategorySlug":"phones-tablets","lat":0,"lng":0,"district":" ","imported":false},"phones":[],"out":["released_charge_listing_cap",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":null,"releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["ghế gỗ","bán dâm"],"categorySlug":"fashion-beauty","subcategorySlug":null,"lat":0,"lng":106.6,"district":"Quận 1","imported":false},"phones":[],"out":["banned_words","ban dam"]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"pending","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":null,"subcategorySlug":"accessories","lat":10.7,"lng":null,"district":"Quận 1","imported":true},"phones":[],"out":["identity_pending",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"pending","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["súng"],"categorySlug":"rentals","subcategorySlug":"laptops","lat":0,"lng":null,"district":"Quận 1","imported":false},"phones":[],"out":["identity_pending",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12"],"categorySlug":"fashion-beauty","subcategorySlug":"laptops","lat":0,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"expired","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe"],"categorySlug":"pets","subcategorySlug":null,"lat":0,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"odd","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[null,"iPhone 12"],"categorySlug":"fashion-beauty","subcategorySlug":"accessories","lat":10.7,"lng":null,"district":" ","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"pending","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["bán dâm"],"categorySlug":"vehicles","subcategorySlug":"laptops","lat":0,"lng":null,"district":" ","imported":false},"phones":[],"out":["identity_pending",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"verified","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe","Bán xe","a@b.vn"],"categorySlug":"","subcategorySlug":"phones-tablets","lat":0,"lng":106.6,"district":"","imported":false},"phones":[],"out":["released_charge_listing_cap",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"verified","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["0912345678","Bán xe"],"categorySlug":"services","subcategorySlug":"","lat":null,"lng":106.6,"district":" ","imported":false},"phones":["0912345678"],"out":["released_charge_listing_cap",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12","ghế gỗ"],"categorySlug":"x","subcategorySlug":"phones-tablets","lat":0,"lng":106.6,"district":"","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":null,"subcategorySlug":null,"lat":0,"lng":null,"district":null,"imported":false},"phones":[],"out":["location_required",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"pending","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"jobs","subcategorySlug":"laptops","lat":null,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["identity_pending",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"pending","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"fashion-beauty","subcategorySlug":"","lat":0,"lng":null,"district":null,"imported":false},"phones":[],"out":["identity_pending",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"unverified","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12","súng"],"categorySlug":"fashion-beauty","subcategorySlug":"","lat":null,"lng":null,"district":"","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"pending","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["","a@b.vn"],"categorySlug":"fashion-beauty","subcategorySlug":"","lat":10.7,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["identity_pending",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"verified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12",""],"categorySlug":"fashion-beauty","subcategorySlug":"","lat":10.7,"lng":null,"district":"Quận 1","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"verified","images":[],"texts":["www.x.vn","ghế gỗ","iPhone 12"],"categorySlug":"services","subcategorySlug":"","lat":10.7,"lng":106.6,"district":null,"imported":false},"phones":[],"out":["photo_required",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"unverified","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["www.x.vn"],"categorySlug":"services","subcategorySlug":"accessories","lat":0,"lng":106.6,"district":null,"imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"fashion-beauty","subcategorySlug":"accessories","lat":10.7,"lng":106.6,"district":" ","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"jobs","subcategorySlug":"laptops","lat":0,"lng":null,"district":"Quận 1","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"unverified","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12",null],"categorySlug":null,"subcategorySlug":"laptops","lat":0,"lng":null,"district":" ","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"unverified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"jobs","subcategorySlug":"laptops","lat":10.7,"lng":106.6,"district":"Quận 1","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"unverified","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":[],"texts":[""],"categorySlug":"rentals","subcategorySlug":"phones-tablets","lat":null,"lng":106.6,"district":"Quận 1","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":null,"releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe",null,null],"categorySlug":null,"subcategorySlug":"","lat":0,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["released_charge_listing_cap",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["","iPhone 12",""],"categorySlug":"fashion-beauty","subcategorySlug":"accessories","lat":null,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"revoked","images":["https://a.example/1.jpg","https://a.example/2.jpg"],"texts":["súng","ghế gỗ","ghế gỗ"],"categorySlug":"services","subcategorySlug":"","lat":0,"lng":106.6,"district":"Quận 1","imported":false},"phones":[],"out":["identity_suspended",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"odd","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-1__h6b86b273ff34fce1.webp"],"texts":[],"categorySlug":"fashion-beauty","subcategorySlug":"","lat":0,"lng":106.6,"district":null,"imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["","ghế gỗ","Bán xe"],"categorySlug":"jobs","subcategorySlug":"","lat":0,"lng":null,"district":"Quận 1","imported":true},"phones":[],"out":["account_restricted",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"revoked","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"pets","subcategorySlug":"laptops","lat":0,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["identity_suspended",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["0912345678",null],"categorySlug":"vehicles","subcategorySlug":"accessories","lat":10.7,"lng":106.6,"district":null,"imported":false},"phones":["0912345678"],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":null,"releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://a.example/1.jpg","https://a.example/2.jpg","https://a.example/3.jpg"],"texts":["a@b.vn",null],"categorySlug":"pets","subcategorySlug":"laptops","lat":null,"lng":106.6,"district":"","imported":false},"phones":[],"out":["contact_in_text","contact"]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"revoked","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://a.example/1.jpg","https://a.example/2.jpg","https://a.example/3.jpg"],"texts":[],"categorySlug":"rentals","subcategorySlug":"accessories","lat":10.7,"lng":106.6,"district":"Quận 1","imported":true},"phones":[],"out":["identity_suspended",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"verified","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[""],"categorySlug":"services","subcategorySlug":"laptops","lat":10.7,"lng":106.6,"district":" ","imported":false},"phones":[],"out":["account_restricted",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"verified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"x","subcategorySlug":"accessories","lat":null,"lng":0,"district":"","imported":false},"phones":[],"out":["location_required",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"verified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"moving-sale","subcategorySlug":"phones-tablets","lat":0,"lng":106.6,"district":null,"imported":true},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"rejected","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[null,"www.x.vn","0912345678"],"categorySlug":"","subcategorySlug":null,"lat":0,"lng":null,"district":null,"imported":false},"phones":["0912345678"],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":null,"releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://a.example/1.jpg","https://a.example/2.jpg","https://a.example/3.jpg"],"texts":["iPhone 12","súng","iPhone 12"],"categorySlug":"jobs","subcategorySlug":"","lat":null,"lng":0,"district":"","imported":false},"phones":[],"out":["released_charge_listing_cap",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"rejected","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe","a@b.vn"],"categorySlug":"fashion-beauty","subcategorySlug":"laptops","lat":null,"lng":0,"district":"Quận 1","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"verified","releasedCharge":{"waivesRestricted":true,"remaining":2},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["Bán xe","iPhone 12"],"categorySlug":null,"subcategorySlug":"","lat":10.7,"lng":106.6,"district":" ","imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"verified","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12"],"categorySlug":"rentals","subcategorySlug":null,"lat":10.7,"lng":106.6,"district":"","imported":false},"phones":[],"out":["released_charge_listing_cap",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"verified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"moving-sale","subcategorySlug":"laptops","lat":0,"lng":null,"district":"Quận 1","imported":false},"phones":[],"out":["account_restricted",null]}
+{"f":"publish","input":{"trustTier":"restricted","verificationStatus":"unverified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":["iPhone 12","iPhone 12",""],"categorySlug":"vehicles","subcategorySlug":null,"lat":10.7,"lng":null,"district":"","imported":false},"phones":[],"out":["identity_unverified",null]}
+{"f":"publish","input":{"trustTier":null,"verificationStatus":"expired","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":["https://a.example/1.jpg"],"texts":["bán dâm"],"categorySlug":"vehicles","subcategorySlug":"accessories","lat":10.7,"lng":106.6,"district":"Quận 1","imported":false},"phones":[],"out":["identity_expired",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"pending","releasedCharge":{"waivesRestricted":true,"remaining":0},"images":["https://a.example/1.jpg","https://a.example/2.jpg","https://a.example/3.jpg"],"texts":["ghế gỗ","Bán xe"],"categorySlug":"jobs","subcategorySlug":"laptops","lat":10.7,"lng":null,"district":" ","imported":false},"phones":[],"out":["identity_pending",null]}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":"verified","images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[],"categorySlug":"fashion-beauty","subcategorySlug":null,"lat":10.7,"lng":0,"district":null,"imported":false},"phones":[],"out":null}
+{"f":"publish","input":{"trustTier":"trusted","verificationStatus":null,"images":["https://img.example/a-1__h6b86b273ff34fce1.webp","https://img.example/a-2__hd4735e3a265e16ee.webp","https://img.example/a-3__h4e07408562bedb8b.webp","https://img.example/a-4__h4b227777d4dd1fc6.webp"],"texts":[null,""],"categorySlug":"services","subcategorySlug":"accessories","lat":null,"lng":106.6,"district":null,"imported":false},"phones":[],"out":["location_required",null]}
+{"f":"publish","input":{"trustTier":"new","verificationStatus":"expired","releasedCharge":{"waivesRestricted":false,"remaining":1},"images":[],"texts":["iPhone 12"],"categorySlug":"moving-sale","subcategorySlug":"laptops","lat":0,"lng":null,"district":"","imported":false},"phones":[],"out":["identity_expired",null]}

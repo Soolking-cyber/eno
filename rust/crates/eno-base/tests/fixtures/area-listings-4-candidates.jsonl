@@ -1,0 +1,207 @@
+{"words":["womens","clothes"],"droppable":[true,true],"counts":[0,1],"out":["clothes"]}
+{"words":["sora","skin","lounge"],"droppable":[true,true,true],"counts":[1,17,3],"out":["skin lounge","skin"]}
+{"words":["womens","clothes","for","sale"],"droppable":[true,true,false,false],"counts":[0,1,0,0],"out":["clothes for sale"]}
+{"words":["iphone","15"],"droppable":[true,true],"counts":[0,900],"out":[]}
+{"words":["red","car","zzzz"],"droppable":[false,false,false],"counts":[40,295,0],"out":[]}
+{"words":["qqqq","wwww"],"droppable":[true,true],"counts":[0,0],"out":[]}
+{"words":["danang","area","school"],"droppable":[false,true,true],"counts":[0,1100,900],"out":["danang area"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["for","15"],"droppable":[false,true],"counts":[5,1],"out":[]}
+{"words":["𝐀𝐛","for","room","a1b2c3","cc","15"],"droppable":[false,true,true,true,false,true],"counts":[0,1,1,1,1,900],"out":["𝐀𝐛 for room cc 15"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["a1b2c3","cc"],"droppable":[true,true],"counts":[5,0],"out":[]}
+{"words":["xe","cc"],"droppable":[false,true],"counts":[1,2],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["𝐀𝐛","éééé","aaaa","éééé","xe","xe"],"droppable":[false,true,true,true,true,true],"counts":[5,0,5,0,900,1],"out":["𝐀𝐛 aaaa xe xe","𝐀𝐛 aaaa xe"]}
+{"words":["dddd","cc","15","a1b2c3","for","room"],"droppable":[true,true,false,true,true,false],"counts":[5,1,5,1,2,2],"out":["dddd cc 15 for room","dddd 15 for room"]}
+{"words":["aaaa","dddd","a1b2c3"],"droppable":[true,false,true],"counts":[0,0,0],"out":[]}
+{"words":["room","dddd","15"],"droppable":[true,true,true],"counts":[0,2,1],"out":["dddd 15","dddd"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["15","15","𝐀𝐛","bbbb"],"droppable":[false,true,true,true],"counts":[2,2,1,1],"out":[]}
+{"words":["a1b2c3","15","dddd","15","a1b2c3"],"droppable":[true,false,true,true,true],"counts":[0,1,5,0,0],"out":["15 dddd"]}
+{"words":["𝐀𝐛","dddd","a1b2c3","dddd","a1b2c3","dddd"],"droppable":[false,false,true,true,true,true],"counts":[0,0,5,900,900,0],"out":["𝐀𝐛 dddd a1b2c3 dddd a1b2c3","𝐀𝐛 dddd dddd a1b2c3"]}
+{"words":["xe","dddd","for","dddd","𝐀𝐛","15"],"droppable":[true,true,false,true,true,true],"counts":[5,2,0,900,5,0],"out":["xe dddd for dddd 𝐀𝐛","xe for dddd 𝐀𝐛"]}
+{"words":["xe","for","aaaa","room","15","bbbb"],"droppable":[false,false,false,true,true,true],"counts":[0,2,1,1,5,900],"out":["xe for aaaa 15 bbbb","xe for aaaa bbbb"]}
+{"words":["for","a1b2c3"],"droppable":[false,true],"counts":[900,5],"out":[]}
+{"words":["aaaa","a1b2c3","cc","a1b2c3","bbbb","éééé"],"droppable":[true,true,false,true,false,true],"counts":[1,0,5,1,5,1],"out":["aaaa cc a1b2c3 bbbb éééé","aaaa cc a1b2c3 bbbb"]}
+{"words":["room"],"droppable":[true],"counts":[5],"out":[]}
+{"words":["dddd","room","15"],"droppable":[true,true,true],"counts":[0,1,1],"out":["room 15","room"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["room","a1b2c3"],"droppable":[true,true],"counts":[1,0],"out":["room"]}
+{"words":["𝐀𝐛","éééé","a1b2c3"],"droppable":[true,true,true],"counts":[5,5,1],"out":["𝐀𝐛 éééé"]}
+{"words":["15","xe","room","bbbb","a1b2c3","éééé"],"droppable":[false,false,true,true,false,true],"counts":[5,1,2,2,2,900],"out":["15 xe room a1b2c3 éééé","15 xe a1b2c3 éééé"]}
+{"words":["𝐀𝐛"],"droppable":[false],"counts":[1],"out":[]}
+{"words":["xe","a1b2c3","room","a1b2c3","xe","aaaa"],"droppable":[true,true,true,true,false,true],"counts":[0,900,900,900,0,0],"out":["a1b2c3 room a1b2c3 xe","a1b2c3 room xe"]}
+{"words":["𝐀𝐛","éééé","𝐀𝐛","𝐀𝐛","bbbb","𝐀𝐛"],"droppable":[true,true,true,true,false,true],"counts":[1,900,1,2,1,5],"out":["𝐀𝐛 éééé 𝐀𝐛 bbbb 𝐀𝐛","éééé 𝐀𝐛 bbbb 𝐀𝐛"]}
+{"words":["aaaa","for","for"],"droppable":[true,false,false],"counts":[0,1,1],"out":[]}
+{"words":["for","a1b2c3"],"droppable":[true,true],"counts":[5,0],"out":[]}
+{"words":["xe","a1b2c3","dddd","xe","dddd"],"droppable":[false,true,false,true,true],"counts":[900,1,5,900,900],"out":["xe dddd xe dddd"]}
+{"words":["éééé","a1b2c3","éééé"],"droppable":[true,true,true],"counts":[5,900,1],"out":["éééé a1b2c3"]}
+{"words":["15","dddd","room","𝐀𝐛"],"droppable":[true,true,true,true],"counts":[1,5,0,1],"out":["15 dddd 𝐀𝐛","15 dddd"]}
+{"words":["dddd","a1b2c3","éééé","a1b2c3","a1b2c3","cc"],"droppable":[true,true,false,true,true,true],"counts":[0,5,1,1,0,1],"out":[]}
+{"words":["cc","dddd","cc","xe"],"droppable":[true,true,true,true],"counts":[0,1,900,5],"out":["dddd cc xe"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["xe","dddd","a1b2c3"],"droppable":[false,false,true],"counts":[1,0,0],"out":[]}
+{"words":["a1b2c3"],"droppable":[true],"counts":[5],"out":[]}
+{"words":["15","aaaa","15","cc","aaaa","15"],"droppable":[false,true,false,true,true,true],"counts":[0,5,1,0,1,5],"out":["15 aaaa 15 aaaa 15","15 aaaa 15 15"]}
+{"words":["aaaa","15","𝐀𝐛","xe","éééé","for"],"droppable":[true,true,true,true,true,true],"counts":[1,1,1,1,900,0],"out":["aaaa 15 𝐀𝐛 xe éééé","aaaa 15 𝐀𝐛 éééé"]}
+{"words":["for","dddd","xe","aaaa"],"droppable":[true,true,true,true],"counts":[0,1,0,1],"out":["dddd aaaa","dddd"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["for","bbbb","cc","aaaa"],"droppable":[true,true,true,true],"counts":[0,0,0,1],"out":["aaaa"]}
+{"words":["room","xe","xe","15","bbbb","bbbb"],"droppable":[true,true,true,true,false,true],"counts":[1,0,1,900,2,2],"out":["room xe 15 bbbb bbbb","room 15 bbbb bbbb"]}
+{"words":["15","xe","𝐀𝐛","15"],"droppable":[true,false,true,false],"counts":[1,5,900,900],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["cc","15","éééé","15"],"droppable":[true,false,false,true],"counts":[5,900,0,5],"out":[]}
+{"words":["bbbb","aaaa","𝐀𝐛","𝐀𝐛"],"droppable":[true,true,false,true],"counts":[0,900,2,0],"out":["aaaa 𝐀𝐛"]}
+{"words":["bbbb","aaaa","dddd"],"droppable":[true,true,false],"counts":[900,900,1],"out":["bbbb dddd"]}
+{"words":["for","15","a1b2c3"],"droppable":[true,false,true],"counts":[1,2,900],"out":[]}
+{"words":["xe","cc","aaaa","xe","cc"],"droppable":[false,true,true,true,true],"counts":[0,5,5,900,5],"out":["xe cc aaaa xe"]}
+{"words":["xe","aaaa","15","a1b2c3","éééé"],"droppable":[false,true,true,true,true],"counts":[1,1,1,1,5],"out":["xe aaaa 15 éééé","xe aaaa éééé"]}
+{"words":["for"],"droppable":[true],"counts":[1],"out":[]}
+{"words":["𝐀𝐛","dddd","room","bbbb"],"droppable":[false,true,true,true],"counts":[1,1,1,900],"out":["𝐀𝐛 dddd bbbb","𝐀𝐛 bbbb"]}
+{"words":["room","room","xe","cc","𝐀𝐛"],"droppable":[true,true,false,false,true],"counts":[1,1,1,1,0],"out":["room room xe cc","room xe cc"]}
+{"words":["room","a1b2c3","𝐀𝐛"],"droppable":[false,true,true],"counts":[2,1,0],"out":[]}
+{"words":["éééé","dddd","15","room","bbbb","éééé"],"droppable":[true,true,true,true,true,false],"counts":[2,1,1,1,5,900],"out":["éééé dddd 15 bbbb éééé","éééé dddd bbbb éééé"]}
+{"words":["a1b2c3","for","𝐀𝐛","bbbb","dddd","xe"],"droppable":[true,true,true,false,true,true],"counts":[0,0,1,5,2,0],"out":["𝐀𝐛 bbbb dddd","bbbb dddd"]}
+{"words":["a1b2c3","15","a1b2c3"],"droppable":[false,false,true],"counts":[5,1,2],"out":[]}
+{"words":["aaaa"],"droppable":[true],"counts":[1],"out":[]}
+{"words":["for","xe","cc","𝐀𝐛"],"droppable":[true,false,false,true],"counts":[0,5,2,0],"out":[]}
+{"words":["𝐀𝐛","𝐀𝐛","xe","room","aaaa"],"droppable":[true,false,true,true,false],"counts":[1,1,0,0,2],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["15","for"],"droppable":[true,true],"counts":[2,1],"out":[]}
+{"words":["xe","éééé","a1b2c3"],"droppable":[true,false,false],"counts":[2,2,2],"out":[]}
+{"words":["room","dddd"],"droppable":[true,true],"counts":[5,1],"out":["room"]}
+{"words":["room","𝐀𝐛","aaaa","aaaa"],"droppable":[true,false,false,false],"counts":[0,1,0,1],"out":[]}
+{"words":["cc","xe","aaaa"],"droppable":[true,true,true],"counts":[5,900,5],"out":[]}
+{"words":["bbbb","dddd","15"],"droppable":[true,true,false],"counts":[1,0,2],"out":["bbbb 15"]}
+{"words":["cc","éééé","dddd","a1b2c3","aaaa"],"droppable":[true,true,true,false,true],"counts":[2,0,1,2,0],"out":["cc dddd a1b2c3"]}
+{"words":["for"],"droppable":[true],"counts":[1],"out":[]}
+{"words":["15","cc","éééé","xe","𝐀𝐛","bbbb"],"droppable":[true,true,false,true,false,false],"counts":[0,1,0,1,1,0],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["bbbb","for","𝐀𝐛","15"],"droppable":[true,true,true,true],"counts":[0,1,0,5],"out":[]}
+{"words":["éééé","a1b2c3","éééé","a1b2c3"],"droppable":[true,true,true,true],"counts":[5,1,2,1],"out":["éééé a1b2c3 éééé","éééé éééé"]}
+{"words":["dddd","for","éééé","bbbb"],"droppable":[true,true,false,true],"counts":[2,2,0,0],"out":["dddd for éééé","dddd éééé"]}
+{"words":["for"],"droppable":[false],"counts":[2],"out":[]}
+{"words":["cc","xe","dddd","éééé"],"droppable":[false,true,true,true],"counts":[2,0,5,900],"out":["cc dddd éééé","cc éééé"]}
+{"words":["éééé","a1b2c3"],"droppable":[false,true],"counts":[1,0],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["aaaa","éééé","bbbb"],"droppable":[true,true,true],"counts":[5,5,2],"out":["aaaa éééé","aaaa"]}
+{"words":["𝐀𝐛","15"],"droppable":[true,false],"counts":[5,2],"out":[]}
+{"words":["for","for"],"droppable":[true,true],"counts":[0,900],"out":[]}
+{"words":["a1b2c3","𝐀𝐛"],"droppable":[true,false],"counts":[5,0],"out":[]}
+{"words":["𝐀𝐛","a1b2c3","éééé"],"droppable":[false,true,true],"counts":[900,900,1],"out":[]}
+{"words":["for","for","éééé","𝐀𝐛","éééé","xe"],"droppable":[true,true,true,true,false,true],"counts":[5,900,1,1,5,1],"out":["for for éééé 𝐀𝐛 éééé","for for éééé éééé"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["aaaa","dddd","15","xe","room"],"droppable":[false,true,false,true,false],"counts":[1,5,1,0,0],"out":["aaaa dddd 15 room"]}
+{"words":["a1b2c3","a1b2c3"],"droppable":[true,true],"counts":[1,0],"out":[]}
+{"words":["a1b2c3","cc","éééé","aaaa","xe","for"],"droppable":[true,false,true,true,true,false],"counts":[5,1,0,2,0,900],"out":["a1b2c3 cc aaaa for"]}
+{"words":["cc"],"droppable":[false],"counts":[5],"out":[]}
+{"words":["dddd","for","bbbb","xe","for"],"droppable":[true,true,true,true,true],"counts":[900,5,0,1,0],"out":["dddd for xe","dddd for"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["xe","aaaa","xe","dddd","15"],"droppable":[false,false,false,true,true],"counts":[5,0,5,900,5],"out":["xe aaaa xe dddd"]}
+{"words":["15"],"droppable":[true],"counts":[1],"out":[]}
+{"words":["éééé","𝐀𝐛","bbbb","dddd","room"],"droppable":[false,true,true,true,false],"counts":[0,900,5,900,0],"out":["éééé 𝐀𝐛 dddd room"]}
+{"words":["room","15","xe","bbbb","a1b2c3","bbbb"],"droppable":[true,false,true,true,false,true],"counts":[1,5,1,5,900,1],"out":["room 15 xe bbbb a1b2c3","room 15 bbbb a1b2c3"]}
+{"words":["éééé","15","dddd","15","aaaa"],"droppable":[true,true,true,false,true],"counts":[1,1,900,5,1],"out":["éééé 15 dddd 15","éééé dddd 15"]}
+{"words":["dddd","bbbb","𝐀𝐛","bbbb","éééé"],"droppable":[false,true,true,true,true],"counts":[1,0,0,1,900],"out":["dddd bbbb éééé","dddd éééé"]}
+{"words":["aaaa","15","15","cc","a1b2c3","𝐀𝐛"],"droppable":[true,true,true,true,true,true],"counts":[900,1,0,2,5,2],"out":["aaaa 15 cc a1b2c3 𝐀𝐛","aaaa cc a1b2c3 𝐀𝐛"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["dddd","cc","a1b2c3","cc","𝐀𝐛"],"droppable":[true,false,true,true,true],"counts":[5,900,1,0,900],"out":["dddd cc a1b2c3 𝐀𝐛","dddd cc 𝐀𝐛"]}
+{"words":["for"],"droppable":[true],"counts":[1],"out":[]}
+{"words":["𝐀𝐛","éééé"],"droppable":[true,true],"counts":[0,900],"out":["éééé"]}
+{"words":["𝐀𝐛"],"droppable":[false],"counts":[0],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["a1b2c3"],"droppable":[true],"counts":[0],"out":[]}
+{"words":["for","a1b2c3","aaaa","a1b2c3"],"droppable":[true,false,true,true],"counts":[0,1,1,5],"out":["a1b2c3 aaaa a1b2c3"]}
+{"words":["éééé","bbbb","a1b2c3","cc","bbbb"],"droppable":[false,true,true,true,true],"counts":[2,1,2,1,1],"out":["éééé bbbb a1b2c3 cc","éééé bbbb a1b2c3"]}
+{"words":["dddd","dddd","aaaa"],"droppable":[true,false,true],"counts":[5,5,1],"out":["dddd dddd"]}
+{"words":["room","𝐀𝐛","room","for"],"droppable":[true,true,true,true],"counts":[0,1,2,2],"out":["𝐀𝐛 room for","room for"]}
+{"words":["éééé","room"],"droppable":[true,true],"counts":[1,2],"out":["room"]}
+{"words":["éééé","𝐀𝐛","𝐀𝐛","bbbb"],"droppable":[false,true,false,true],"counts":[5,0,900,0],"out":[]}
+{"words":["𝐀𝐛","aaaa","cc"],"droppable":[true,false,true],"counts":[0,5,1],"out":[]}
+{"words":["aaaa"],"droppable":[true],"counts":[900],"out":[]}
+{"words":["xe"],"droppable":[true],"counts":[5],"out":[]}
+{"words":["éééé","a1b2c3","xe","𝐀𝐛"],"droppable":[false,true,true,true],"counts":[0,0,900,1],"out":[]}
+{"words":["room","aaaa","dddd","𝐀𝐛","aaaa","room"],"droppable":[true,true,true,true,true,true],"counts":[0,1,1,2,1,1],"out":["aaaa dddd 𝐀𝐛 aaaa room","aaaa dddd 𝐀𝐛 aaaa"]}
+{"words":["for"],"droppable":[true],"counts":[1],"out":[]}
+{"words":["dddd","for","cc","room","bbbb","for"],"droppable":[false,true,true,true,true,true],"counts":[5,2,5,1,1,1],"out":["dddd for cc room bbbb","dddd for cc room"]}
+{"words":["𝐀𝐛","xe"],"droppable":[true,true],"counts":[0,0],"out":[]}
+{"words":["room"],"droppable":[true],"counts":[1],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["for","for","bbbb","15","éééé"],"droppable":[true,true,true,true,true],"counts":[900,2,5,0,5],"out":["for for bbbb éééé","for bbbb éééé"]}
+{"words":["𝐀𝐛","𝐀𝐛","room","cc"],"droppable":[true,true,true,true],"counts":[5,2,5,900],"out":["𝐀𝐛 room cc"]}
+{"words":["aaaa"],"droppable":[true],"counts":[1],"out":[]}
+{"words":["𝐀𝐛","éééé"],"droppable":[true,true],"counts":[0,1],"out":["éééé"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["aaaa","room","cc","xe","15"],"droppable":[false,true,false,true,true],"counts":[1,2,0,900,1],"out":["aaaa room cc xe"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["éééé"],"droppable":[true],"counts":[1],"out":[]}
+{"words":["bbbb","xe","𝐀𝐛","for","xe"],"droppable":[false,false,true,true,true],"counts":[5,1,2,1,1],"out":[]}
+{"words":["bbbb","éééé","xe","dddd","𝐀𝐛"],"droppable":[true,true,true,true,true],"counts":[2,1,5,0,0],"out":["bbbb éééé xe","bbbb xe"]}
+{"words":["dddd","room","dddd","bbbb"],"droppable":[false,true,true,true],"counts":[0,1,2,0],"out":["dddd room dddd","dddd dddd"]}
+{"words":["a1b2c3","a1b2c3","xe","room"],"droppable":[true,true,false,true],"counts":[1,900,1,900],"out":["a1b2c3 xe room"]}
+{"words":["15","cc","15"],"droppable":[false,false,true],"counts":[1,0,1],"out":[]}
+{"words":["bbbb","xe","aaaa"],"droppable":[true,false,true],"counts":[0,5,2],"out":["xe aaaa"]}
+{"words":["bbbb","aaaa","𝐀𝐛","15","éééé","aaaa"],"droppable":[true,true,true,true,true,true],"counts":[1,900,900,0,0,5],"out":["bbbb aaaa 𝐀𝐛 aaaa","aaaa 𝐀𝐛 aaaa"]}
+{"words":["for","a1b2c3"],"droppable":[true,true],"counts":[1,2],"out":[]}
+{"words":["bbbb","room","éééé","xe"],"droppable":[true,true,true,true],"counts":[900,5,1,900],"out":["bbbb room xe","bbbb xe"]}
+{"words":["𝐀𝐛","𝐀𝐛","bbbb","cc","dddd"],"droppable":[true,true,true,true,true],"counts":[900,0,0,900,1],"out":["𝐀𝐛 cc dddd"]}
+{"words":["xe","bbbb","dddd","éééé","for"],"droppable":[true,false,false,true,true],"counts":[0,900,1,1,1],"out":["bbbb dddd éééé for","bbbb dddd éééé"]}
+{"words":["room","cc","a1b2c3","aaaa"],"droppable":[false,true,false,true],"counts":[1,2,900,1],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["15","for"],"droppable":[true,true],"counts":[5,0],"out":[]}
+{"words":["bbbb"],"droppable":[false],"counts":[1],"out":[]}
+{"words":["a1b2c3","a1b2c3","15","aaaa","for","15"],"droppable":[true,true,true,true,false,false],"counts":[1,5,0,1,900,1],"out":["a1b2c3 a1b2c3 aaaa for 15"]}
+{"words":["a1b2c3","bbbb","bbbb"],"droppable":[true,true,false],"counts":[0,1,1],"out":["bbbb bbbb"]}
+{"words":["éééé","éééé","𝐀𝐛","cc"],"droppable":[true,false,true,true],"counts":[2,1,2,1],"out":["éééé éééé 𝐀𝐛","éééé éééé"]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["dddd","15"],"droppable":[true,false],"counts":[0,0],"out":[]}
+{"words":["a1b2c3","dddd","cc","éééé","𝐀𝐛"],"droppable":[true,true,false,true,true],"counts":[0,2,1,1,0],"out":["dddd cc éééé","dddd cc"]}
+{"words":["𝐀𝐛","bbbb","xe","room","xe","𝐀𝐛"],"droppable":[true,true,true,false,true,true],"counts":[0,1,900,1,1,1],"out":["bbbb xe room xe 𝐀𝐛","bbbb xe room xe"]}
+{"words":["éééé"],"droppable":[true],"counts":[1],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["éééé","for","xe","𝐀𝐛"],"droppable":[true,true,true,true],"counts":[900,5,900,900],"out":["éééé xe 𝐀𝐛","éééé xe"]}
+{"words":["bbbb","dddd","𝐀𝐛","éééé","for"],"droppable":[true,false,false,true,true],"counts":[1,1,1,1,0],"out":["bbbb dddd 𝐀𝐛 éééé","bbbb dddd 𝐀𝐛"]}
+{"words":["éééé"],"droppable":[true],"counts":[1],"out":[]}
+{"words":["aaaa"],"droppable":[false],"counts":[1],"out":[]}
+{"words":["dddd"],"droppable":[true],"counts":[1],"out":[]}
+{"words":["room","room","room","xe"],"droppable":[true,true,true,true],"counts":[0,1,0,0],"out":["room"]}
+{"words":["a1b2c3"],"droppable":[true],"counts":[2],"out":[]}
+{"words":["aaaa","for","room"],"droppable":[false,true,false],"counts":[900,2,5],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["bbbb","room","cc"],"droppable":[true,true,true],"counts":[5,900,2],"out":["bbbb room","room"]}
+{"words":["aaaa","room","cc","aaaa","for"],"droppable":[true,true,true,true,false],"counts":[0,900,5,1,1],"out":["room cc aaaa for","room cc for"]}
+{"words":["aaaa","bbbb","for","room"],"droppable":[false,true,true,true],"counts":[5,900,0,900],"out":["aaaa bbbb room","aaaa bbbb"]}
+{"words":["bbbb","a1b2c3","bbbb","xe"],"droppable":[true,true,true,true],"counts":[1,2,900,0],"out":["bbbb a1b2c3 bbbb","a1b2c3 bbbb"]}
+{"words":["15","𝐀𝐛","bbbb"],"droppable":[true,true,true],"counts":[1,900,1],"out":[]}
+{"words":["éééé"],"droppable":[true],"counts":[2],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["dddd","𝐀𝐛","xe","cc"],"droppable":[true,true,true,false],"counts":[2,1,0,2],"out":["dddd 𝐀𝐛 cc","dddd cc"]}
+{"words":["dddd","for","aaaa"],"droppable":[true,true,false],"counts":[1,5,0],"out":[]}
+{"words":["15","𝐀𝐛","𝐀𝐛","for","dddd","dddd"],"droppable":[true,true,true,false,true,true],"counts":[0,0,900,900,900,2],"out":["𝐀𝐛 for dddd dddd","𝐀𝐛 for dddd"]}
+{"words":["for","dddd","éééé","15","aaaa","bbbb"],"droppable":[true,true,true,false,true,true],"counts":[900,5,5,1,900,0],"out":["for dddd éééé 15 aaaa","for dddd 15 aaaa"]}
+{"words":["xe","xe","cc","aaaa"],"droppable":[true,true,false,true],"counts":[1,900,0,900],"out":["xe cc aaaa"]}
+{"words":["dddd","a1b2c3","aaaa"],"droppable":[true,false,false],"counts":[1,1,0],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":[],"droppable":[],"counts":[],"out":[]}
+{"words":["15"],"droppable":[false],"counts":[5],"out":[]}
+{"words":["xe"],"droppable":[false],"counts":[1],"out":[]}
+{"words":["15","dddd"],"droppable":[true,true],"counts":[1,0],"out":[]}
+{"words":["a1b2c3","room","dddd","15","a1b2c3","éééé"],"droppable":[true,true,true,false,true,true],"counts":[5,0,1,1,2,1],"out":["a1b2c3 dddd 15 a1b2c3 éééé","a1b2c3 dddd 15 a1b2c3"]}
+{"words":["a1b2c3"],"droppable":[true],"counts":[0],"out":[]}
+{"words":["dddd","éééé"],"droppable":[false,false],"counts":[1,0],"out":[]}
+{"words":["for","éééé","éééé","cc"],"droppable":[false,true,false,true],"counts":[0,2,1,1],"out":["for éééé éééé"]}
+{"words":["xe","xe"],"droppable":[true,true],"counts":[5,900],"out":[]}
+{"words":["éééé","xe","room"],"droppable":[true,true,true],"counts":[0,5,1],"out":["xe room"]}
+{"words":["aaaa","éééé","bbbb","xe","room"],"droppable":[true,true,false,true,true],"counts":[0,0,1,0,5],"out":["bbbb room"]}
+{"words":["bbbb","room","for","15"],"droppable":[true,true,true,true],"counts":[0,1,0,2],"out":["room 15"]}
+{"words":["15","15","éééé","a1b2c3"],"droppable":[true,true,true,true],"counts":[0,0,0,0],"out":[]}
+{"words":["cc","for","cc","for"],"droppable":[true,true,true,true],"counts":[5,1,2,1],"out":[]}
+{"words":["dddd","for","xe","a1b2c3","for"],"droppable":[false,true,true,true,false],"counts":[5,0,0,5,0],"out":[]}
+{"words":["room","bbbb","xe","15"],"droppable":[true,false,true,true],"counts":[5,0,1,1],"out":["room bbbb xe","room bbbb"]}
+{"words":["𝐀𝐛","dddd"],"droppable":[false,true],"counts":[2,1],"out":[]}
+{"words":["cc","bbbb"],"droppable":[false,true],"counts":[1,1],"out":[]}

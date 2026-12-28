@@ -10,10 +10,33 @@ workspace = true
 
 [dependencies]
 axum = { version = "0.8.9", default-features = false }
+eno-ads = { path = "../eno-ads" }
+eno-base = { path = "../eno-base" }
+eno-bridge = { path = "../eno-bridge" }
+eno-core = { path = "../eno-core" }
+eno-db = { path = "../eno-db" }
+eno-fetch = { path = "../eno-fetch" }
 eno-guard = { path = "../eno-guard" }
+eno-listings = { path = "../eno-listings" }
+eno-messages = { path = "../eno-messages" }
+eno-oauth = { path = "../eno-oauth" }
+eno-rules = { path = "../eno-rules" }
+eno-send = { path = "../eno-send" }
+eno-session = { path = "../eno-session" }
+eno-trust = { path = "../eno-trust" }
+getrandom = "0.4.4"
+indexmap = { version = "2", features = ["serde"] }
+js-compat = { path = "../js-compat" }
+memchr = "2"
+regress = "0.12"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1.0.157", features = ["preserve_order", "raw_value"] }
+sqlx = { version = "0.9.1", default-features = false, features = ["macros", "postgres"] }
+time = "0.3"
+tokio = { version = "1.55.0", features = ["rt", "time", "macros"] }
+tracing = "0.1.45"
+url = "2"
+uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
-serde = { version = "1", features = ["derive"] }
-serde_json = "1.0.157"
-tokio = { version = "1.55.0", features = ["macros", "rt"] }
 tower = { version = "0.5.3", features = ["util"] }

@@ -1,0 +1,290 @@
+{"f":"consent","i":{"c":null,"at":5},"o":false}
+{"f":"consent","i":{"c":{"state":"revoked","grantedAt":100,"revokedAt":200},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"revoked","grantedAt":100,"revokedAt":200},"at":100},"o":true}
+{"f":"consent","i":{"c":{"state":"revoked","grantedAt":100,"revokedAt":200},"at":199},"o":true}
+{"f":"consent","i":{"c":{"state":"revoked","grantedAt":100,"revokedAt":200},"at":200},"o":false}
+{"f":"consent","i":{"c":{"state":"declined"},"at":5},"o":false}
+{"f":"consent","i":{"c":{"state":"declined","grantedAt":1},"at":5},"o":false}
+{"f":"consent","i":{"c":{"state":"revoked","grantedAt":100},"at":150},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":300,"revokedAt":200},"at":250},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":300,"revokedAt":200},"at":300},"o":true}
+{"f":"excl","i":{"isStaff":true,"isSpam":true,"userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1"},"o":"staff","ua":true}
+{"f":"excl","i":{"isStaff":true,"isSpam":true,"userAgent":"Mozilla/5.0 (compatible; Googlebot/2.1)"},"o":"staff","ua":true}
+{"f":"excl","i":{"isStaff":true,"isSpam":true,"userAgent":"Android 12; CUBOT_NOTE_40"},"o":"staff","ua":true}
+{"f":"excl","i":{"isStaff":true,"isSpam":true,"userAgent":"CURL/8"},"o":"staff","ua":true}
+{"f":"excl","i":{"isStaff":true,"userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1"},"o":"staff","ua":true}
+{"f":"excl","i":{"isStaff":true,"userAgent":"Mozilla/5.0 (compatible; Googlebot/2.1)"},"o":"staff","ua":true}
+{"f":"excl","i":{"isStaff":true,"userAgent":"Android 12; CUBOT_NOTE_40"},"o":"staff","ua":true}
+{"f":"excl","i":{"isStaff":true,"userAgent":"CURL/8"},"o":"staff","ua":true}
+{"f":"excl","i":{"isStaff":false,"isSpam":true,"userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1"},"o":"spam","ua":true}
+{"f":"excl","i":{"isStaff":false,"isSpam":true,"userAgent":"Mozilla/5.0 (compatible; Googlebot/2.1)"},"o":"bot","ua":true}
+{"f":"excl","i":{"isStaff":false,"isSpam":true,"userAgent":"Android 12; CUBOT_NOTE_40"},"o":"spam","ua":true}
+{"f":"excl","i":{"isStaff":false,"isSpam":true,"userAgent":"CURL/8"},"o":"bot","ua":true}
+{"f":"excl","i":{"isStaff":false,"userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1"},"o":null,"ua":true}
+{"f":"excl","i":{"isStaff":false,"userAgent":"Mozilla/5.0 (compatible; Googlebot/2.1)"},"o":"bot","ua":true}
+{"f":"excl","i":{"isStaff":false,"userAgent":"Android 12; CUBOT_NOTE_40"},"o":null,"ua":true}
+{"f":"excl","i":{"isStaff":false,"userAgent":"CURL/8"},"o":"bot","ua":true}
+{"f":"excl","i":{"isSpam":true,"userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1"},"o":"spam","ua":true}
+{"f":"excl","i":{"isSpam":true,"userAgent":"Mozilla/5.0 (compatible; Googlebot/2.1)"},"o":"bot","ua":true}
+{"f":"excl","i":{"isSpam":true,"userAgent":"Android 12; CUBOT_NOTE_40"},"o":"spam","ua":true}
+{"f":"excl","i":{"isSpam":true,"userAgent":"CURL/8"},"o":"bot","ua":true}
+{"f":"excl","i":{"userAgent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Safari/604.1"},"o":null,"ua":true}
+{"f":"excl","i":{"userAgent":"Mozilla/5.0 (compatible; Googlebot/2.1)"},"o":"bot","ua":true}
+{"f":"excl","i":{"userAgent":"Android 12; CUBOT_NOTE_40"},"o":null,"ua":true}
+{"f":"excl","i":{"userAgent":"CURL/8"},"o":"bot","ua":true}
+{"f":"excl","i":{},"o":null}
+{"f":"excl","i":{"isStaff":true,"isTest":true,"isSpam":true},"o":"staff"}
+{"f":"excl","i":{"isTest":true,"isSpam":true},"o":"test"}
+{"f":"excl","i":{"isSpam":true,"userAgent":""},"o":"spam"}
+{"f":"first","i":[],"o":{"firsts":[],"dropped":[]}}
+{"f":"first","i":[{"sellerId":"s1","listingId":"c","publicAt":1796083200050,"state":"public"},{"sellerId":"s1","listingId":"b","publicAt":1796083200010,"state":"public"},{"sellerId":"s1","listingId":"h","publicAt":1796083199995,"state":"held"},{"sellerId":"s2","listingId":"z","publicAt":1796083200000,"state":"public"}],"o":{"firsts":[3,1],"dropped":[[2,false,"not_public"],[0,false,null]]}}
+{"f":"first","i":[{"sellerId":"s2","listingId":"z","publicAt":1796083200000,"state":"public"},{"sellerId":"s1","listingId":"h","publicAt":1796083199995,"state":"held"},{"sellerId":"s1","listingId":"b","publicAt":1796083200010,"state":"public"},{"sellerId":"s1","listingId":"c","publicAt":1796083200050,"state":"public"}],"o":{"firsts":[0,2],"dropped":[[1,false,"not_public"],[3,false,null]]}}
+{"f":"first","i":[{"sellerId":"s","listingId":"x","publicAt":1796083200000,"state":"public"}],"o":{"firsts":[0],"dropped":[]}}
+{"f":"first","i":[{"sellerId":"s","listingId":"x","publicAt":1796083200000,"state":"held"}],"o":{"firsts":[],"dropped":[[0,false,"not_public"]]}}
+{"f":"first","i":[{"sellerId":"s","listingId":"x","publicAt":1796083200000,"state":"draft"}],"o":{"firsts":[],"dropped":[[0,false,"not_public"]]}}
+{"f":"first","i":[{"sellerId":"s","listingId":"x","publicAt":1796083200000,"state":"rejected"}],"o":{"firsts":[],"dropped":[[0,false,"rejected_item"]]}}
+{"f":"first","i":[{"sellerId":"s","listingId":"x","publicAt":1796083200000,"state":"removed"}],"o":{"firsts":[],"dropped":[[0,false,"rejected_item"]]}}
+{"f":"first","i":[{"sellerId":"s","listingId":"a","publicAt":1796083200000,"state":"public","attemptKey":"k"},{"sellerId":"s","listingId":"a2","publicAt":1796083200001,"state":"public","attemptKey":"k"}],"o":{"firsts":[0],"dropped":[[1,false,"retry"]]}}
+{"f":"first","i":[{"sellerId":"s","listingId":"a","publicAt":1796083200000,"state":"held","attemptKey":"k"},{"sellerId":"s","listingId":"a2","publicAt":1796083200001,"state":"public","attemptKey":"k"}],"o":{"firsts":[1],"dropped":[[0,false,"not_public"]]}}
+{"f":"first","i":[{"sellerId":"s","listingId":"a","publicAt":1796083200000,"state":"public","attemptKey":""},{"sellerId":"s","listingId":"a2","publicAt":1796083200001,"state":"public","attemptKey":""}],"o":{"firsts":[0],"dropped":[[1,false,null]]}}
+{"f":"first","i":[{"sellerId":"s","listingId":"b","publicAt":1796083200000,"state":"public"},{"sellerId":"s","listingId":"a","publicAt":1796083200000,"state":"public"}],"o":{"firsts":[1],"dropped":[[0,false,null]]}}
+{"f":"first","i":[{"sellerId":"s","listingId":"B","publicAt":1796083200000,"state":"public"},{"sellerId":"s","listingId":"a","publicAt":1796083200000,"state":"public"},{"sellerId":"s","listingId":"A","publicAt":1796083200000,"state":"public"},{"sellerId":"s","listingId":"b","publicAt":1796083200000,"state":"public"}],"o":{"firsts":[1],"dropped":[[2,false,null],[3,false,null],[0,false,null]]}}
+{"f":"first","i":[{"sellerId":"a|b","listingId":"x","publicAt":1,"state":"public","attemptKey":"c"},{"sellerId":"a","listingId":"y","publicAt":2,"state":"public","attemptKey":"b|c"}],"o":{"firsts":[0],"dropped":[[1,false,"retry"]]}}
+{"f":"first","i":[{"sellerId":"s0","listingId":"x_1","publicAt":1796083200000,"state":"public"},{"sellerId":"s1","listingId":"x-1","publicAt":1796083200000,"state":"public"},{"sellerId":"s2","listingId":"x1","publicAt":1796083200000,"state":"public"},{"sellerId":"s3","listingId":"X1","publicAt":1796083200000,"state":"public"},{"sellerId":"s4","listingId":"é","publicAt":1796083200000,"state":"public"},{"sellerId":"s5","listingId":"e","publicAt":1796083200000,"state":"public"},{"sellerId":"s6","listingId":"z","publicAt":1796083200000,"state":"public"},{"sellerId":"s7","listingId":"10","publicAt":1796083200000,"state":"public"},{"sellerId":"s8","listingId":"9","publicAt":1796083200000,"state":"public"},{"sellerId":"s9","listingId":"","publicAt":1796083200000,"state":"public"},{"sellerId":"s10","listingId":"đ","publicAt":1796083200000,"state":"public"},{"sellerId":"s11","listingId":"d","publicAt":1796083200000,"state":"public"}],"o":{"firsts":[9,7,8,11,10,5,4,0,1,2,3,6],"dropped":[]}}
+{"f":"reply","i":{"at":0,"body":"Is still available, thanks"},"o":true}
+{"f":"reply","i":{"at":0,"body":"Is still available, thanks","kind":"text"},"o":true}
+{"f":"reply","i":{"at":0,"body":"Is still available, thanks","kind":"offer"},"o":true}
+{"f":"reply","i":{"at":0,"body":"Is still available, thanks","kind":"offer_accept"},"o":true}
+{"f":"reply","i":{"at":0,"body":"Is still available, thanks","kind":"offer_decline"},"o":true}
+{"f":"reply","i":{"at":0,"body":"Is still available, thanks","kind":"system"},"o":false}
+{"f":"reply","i":{"at":0,"body":"Is still available, thanks","kind":"visa_step"},"o":true}
+{"f":"reply","i":{"at":0,"body":"Is still available, thanks","kind":"OFFER"},"o":true}
+{"f":"reply","i":{"at":0,"body":"Is still available, thanks","kind":""},"o":true}
+{"f":"reply","i":{"at":0,"body":"ok!!!!!!!!!!!!"},"o":false}
+{"f":"reply","i":{"at":0,"body":"Còn hàng bạn nhé, mai xem"},"o":true}
+{"f":"reply","i":{"at":0,"body":"Còn hàng bạn nhé"},"o":true}
+{"f":"reply","i":{"at":0,"body":"123456789"},"o":false}
+{"f":"reply","i":{"at":0,"body":"1234567890"},"o":true}
+{"f":"reply","i":{"at":0,"body":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"},"o":false}
+{"f":"reply","i":{"at":0,"body":"ok"},"o":false}
+{"f":"reply","i":{"at":0,"body":""},"o":false}
+{"f":"reply","i":{"at":0,"body":null},"o":false}
+{"f":"reply","i":{"at":0,"body":null,"kind":"text"},"o":false}
+{"f":"reply","i":{"at":0,"body":null,"kind":"offer"},"o":true}
+{"f":"reply","i":{"at":0,"body":null,"kind":"offer_accept"},"o":true}
+{"f":"reply","i":{"at":0,"body":null,"kind":"offer_decline"},"o":true}
+{"f":"reply","i":{"at":0,"body":null,"kind":"system"},"o":false}
+{"f":"reply","i":{"at":0,"body":null,"kind":"visa_step"},"o":false}
+{"f":"reply","i":{"at":0,"body":null,"kind":"OFFER"},"o":false}
+{"f":"reply","i":{"at":0,"body":null,"kind":""},"o":false}
+{"f":"reply","i":{"at":0},"o":false}
+{"f":"reply","i":{"at":0,"kind":"text"},"o":false}
+{"f":"reply","i":{"at":0,"kind":"offer"},"o":true}
+{"f":"reply","i":{"at":0,"kind":"offer_accept"},"o":true}
+{"f":"reply","i":{"at":0,"kind":"offer_decline"},"o":true}
+{"f":"reply","i":{"at":0,"kind":"system"},"o":false}
+{"f":"reply","i":{"at":0,"kind":"visa_step"},"o":false}
+{"f":"reply","i":{"at":0,"kind":"OFFER"},"o":false}
+{"f":"reply","i":{"at":0,"kind":""},"o":false}
+{"f":"reply","i":{"at":0,"body":"còn hàng"},"o":false}
+{"f":"reply","i":{"at":0,"body":"cò̀̀̀̀̀̀̀̀n"},"o":false}
+{"f":"reply","i":{"at":0,"body":"가나다라마바사아자차"},"o":true}
+{"f":"reply","i":{"at":0,"body":"ٱلسَّلَامُ"},"o":false}
+{"f":"reply","i":{"at":0,"body":"१२३४५६७८९०"},"o":true}
+{"f":"reply","i":{"at":0,"body":"½⅓Ⅷ²³①⑳㊿一二"},"o":true}
+{"f":"reply","i":{"at":0,"body":"𝒜𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿"},"o":true}
+{"f":"reply","i":{"at":0,"body":"__________"},"o":false}
+{"f":"reply","i":{"at":0,"body":"a\u0000b c d e f g h i j"},"o":true}
+{"f":"reply","i":{"at":0,"body":"a b c d e f g h i"},"o":false}
+{"f":"conv","i":{"messages":[],"replies":[{"at":1796083200000,"body":"Is still available, thanks"}],"now":1796083200000},"o":{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":null}],"replies":[{"at":1796083200000,"body":"Is still available, thanks"}],"now":1796083200000},"o":{"status":"no_contact","reason":"not_delivered","pairKey":"b|l","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[],"now":1796083200005},"o":{"status":"pending","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[],"now":1796688000000},"o":{"status":"pending","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[],"now":1796688000001},"o":{"status":"expired","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[{"at":1796688000000,"body":"Is still available, thanks"}],"now":1796688000000},"o":{"status":"qualified","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":1796688000000}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[{"at":1796688000001,"body":"Is still available, thanks"}],"now":1796688000001},"o":{"status":"expired","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[{"at":1796083200000,"body":"Is still available, thanks"}],"now":1796083200000},"o":{"status":"qualified","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":1796083200000}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[{"at":1796083199999,"body":"Is still available, thanks"}],"now":1796083200000},"o":{"status":"pending","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[{"at":1796083200001,"body":"ok"}],"now":1796083200002},"o":{"status":"pending","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[],"qualification":{"at":1796083200005},"now":1796688000002},"o":{"status":"qualified","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":1796083200005}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[],"qualification":{"at":1796688000000},"now":1796688000002},"o":{"status":"qualified","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":1796688000000}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[],"qualification":{"at":1796688000001},"now":1796688000002},"o":{"status":"expired","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[],"qualification":{"at":1796083199999},"now":1796688000002},"o":{"status":"expired","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[{"at":1796083200009,"body":"Is still available, thanks"}],"qualification":{"at":1796083200005},"now":1796083200010},"o":{"status":"qualified","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":1796083200005}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"b","listingId":"l","deliveredAt":1796083200000}],"replies":[],"now":1796083200000},"o":{"status":"excluded","reason":"self_contact","pairKey":"b|l","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000,"listingState":"public"}],"replies":[{"at":1796083200001,"body":"Is still available, thanks"}],"now":1796083200002},"o":{"status":"qualified","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":1796083200001}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000,"listingState":"held"}],"replies":[{"at":1796083200001,"body":"Is still available, thanks"}],"now":1796083200002},"o":{"status":"qualified","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":1796083200001}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000,"listingState":"draft"}],"replies":[{"at":1796083200001,"body":"Is still available, thanks"}],"now":1796083200002},"o":{"status":"qualified","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":1796083200001}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000,"listingState":"rejected"}],"replies":[{"at":1796083200001,"body":"Is still available, thanks"}],"now":1796083200002},"o":{"status":"excluded","reason":"rejected_item","pairKey":"b|l","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000,"listingState":"removed"}],"replies":[{"at":1796083200001,"body":"Is still available, thanks"}],"now":1796083200002},"o":{"status":"excluded","reason":"rejected_item","pairKey":"b|l","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000},{"messageId":"m2","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":null,"isStaff":true}],"replies":[{"at":1796083200001,"body":"Is still available, thanks"}],"now":1796083200002},"o":{"status":"excluded","reason":"staff","pairKey":"b|l","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000},{"messageId":"m2","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000,"userAgent":"Mozilla/5.0 (compatible; Googlebot/2.1)"}],"replies":[{"at":1796083200001,"body":"Is still available, thanks"}],"now":1796083200002},"o":{"status":"excluded","reason":"bot","pairKey":"b|l","anchorAt":null,"windowEnd":null,"qualifiedAt":null},"ua":true}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000},{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796342400000}],"replies":[],"now":1796688000001},"o":{"status":"expired","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":null},{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200007}],"replies":[],"now":1796688000007},"o":{"status":"pending","reason":null,"pairKey":"b|l","anchorAt":1796083200007,"windowEnd":1796688000007,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200050},{"messageId":"m2","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000},{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083199950}],"replies":[],"now":1796083200000},"o":{"status":"pending","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"b","listingId":"l","deliveredAt":1796083200000,"isStaff":true,"listingState":"rejected"}],"replies":[],"now":1796083200000},"o":{"status":"excluded","reason":"self_contact","pairKey":"b|l","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000,"isTest":true,"listingState":"rejected"}],"replies":[],"now":1796083200000},"o":{"status":"excluded","reason":"test","pairKey":"b|l","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"sum","i":[],"o":[[],[],[],[]]}
+{"f":"sum","i":[{"status":"qualified","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":1000},{"status":"qualified","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":500},{"status":"pending","reason":null,"pairKey":"p2","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"p2","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"p3","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"excluded","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[1],[2],[4],[5]]}
+{"f":"sum","i":[{"status":"qualified","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":5},{"status":"qualified","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":1},{"status":"qualified","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":5},{"status":"qualified","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":4}],"o":[[3,1],[],[],[]]}
+{"f":"sum","i":[{"status":"expired","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"excluded","reason":null,"pairKey":"e","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"excluded","reason":null,"pairKey":"e","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[],[0],[3,4]]}
+{"f":"sum","i":[{"status":"pending","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":1}],"o":[[2],[],[],[]]}
+{"f":"sid","i":"","o":false}
+{"f":"sid","i":"aaaaaaaaaaaaaaa","o":false}
+{"f":"sid","i":"aaaaaaaaaaaaaaaa","o":true}
+{"f":"sid","i":"aaaaaaaaaaaaaaaaa","o":true}
+{"f":"sid","i":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","o":true}
+{"f":"sid","i":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","o":false}
+{"f":"sid","i":"AZaz09_-AZaz09_-","o":true}
+{"f":"sid","i":"aaaaaaaaaaaaaaaa\n","o":false}
+{"f":"sid","i":"\naaaaaaaaaaaaaaaa","o":false}
+{"f":"sid","i":"aaaaaaaaaaaaaaa ","o":false}
+{"f":"sid","i":"aaaaaaaaaaaaaaaé","o":false}
+{"f":"sid","i":"aaaaaaaaaaaaaaa.","o":false}
+{"f":"sid","i":"ａaaaaaaaaaaaaaaaa","o":false}
+{"f":"sid","i":"-a---ZZ0ZaZ_Z0_0","o":true}
+{"f":"sid","i":"a-a-000-00a-0ZZZ0a0_-","o":true}
+{"f":"sid","i":"Z-0Z0ZaZ-Za_aaZ0_","o":true}
+{"f":"sid","i":"00-Z_-0Z-a-0_-0Z_a_Z0a0Za-","o":true}
+{"f":"sid","i":"0__aZ__-00a-Z_0-0-a-_ZZZaZ-a0-_aaZ00_aa-0","o":false}
+{"f":"consent","i":{"c":{"state":"granted"},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted"},"at":0},"o":false}
+{"f":"consent","i":{"c":{"state":"granted"},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"granted"},"at":100},"o":false}
+{"f":"consent","i":{"c":{"state":"granted"},"at":101},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":null},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":null},"at":0},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":null},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":null},"at":100},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":null},"at":101},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":100},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":100},"at":0},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":100},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":100},"at":100},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":100},"at":101},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":99},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":99},"at":0},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":99},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":99},"at":100},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":99},"at":101},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":101},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":101},"at":0},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":101},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":101},"at":100},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","revokedAt":101},"at":101},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null},"at":0},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null},"at":100},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null},"at":101},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":null},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":null},"at":0},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":null},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":null},"at":100},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":null},"at":101},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":100},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":100},"at":0},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":100},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":100},"at":100},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":100},"at":101},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":99},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":99},"at":0},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":99},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":99},"at":100},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":99},"at":101},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":101},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":101},"at":0},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":101},"at":99},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":101},"at":100},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":null,"revokedAt":101},"at":101},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":0},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":0},"at":0},"o":true}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":0},"at":99},"o":true}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":0},"at":100},"o":true}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":0},"at":101},"o":true}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":0,"revokedAt":null},"at":-1},"o":false}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":0,"revokedAt":null},"at":0},"o":true}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":0,"revokedAt":null},"at":99},"o":true}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":0,"revokedAt":null},"at":100},"o":true}
+{"f":"consent","i":{"c":{"state":"granted","grantedAt":0,"revokedAt":null},"at":101},"o":true}
+{"f":"first","i":[{"sellerId":"s2","listingId":"cma-0","publicAt":1796083200001,"state":"draft"},{"sellerId":"s3","listingId":"cma00","publicAt":1796083200002,"state":"removed"},{"sellerId":"S1","listingId":"cma_0","publicAt":1796083200002,"state":"removed","attemptKey":"k2"},{"sellerId":"S1","listingId":"10","publicAt":1796083200000,"state":"rejected","attemptKey":"k1"},{"sellerId":"S1","listingId":"b","publicAt":1796083200002,"state":"rejected","attemptKey":null},{"sellerId":"s2","listingId":"cmb","publicAt":1796083200000,"state":"public","attemptKey":""},{"sellerId":"s3","listingId":"cmb","publicAt":1796083200001,"state":"rejected","isStaff":true},{"sellerId":"s3","listingId":"B","publicAt":1796083200001,"state":"public","attemptKey":null},{"sellerId":"S1","listingId":"cmA0","publicAt":1796083200000,"state":"public","attemptKey":"k1"}],"o":{"firsts":[8,5,7],"dropped":[[3,false,"rejected_item"],[0,false,"not_public"],[6,false,"staff"],[4,false,"rejected_item"],[2,false,"rejected_item"],[1,false,"rejected_item"]]}}
+{"f":"first","i":[{"sellerId":"S1","listingId":"ă","publicAt":1796083200003,"state":"draft"},{"sellerId":"s3","listingId":"10","publicAt":1796083200001,"state":"public","attemptKey":"k1"},{"sellerId":"s2","listingId":"cma00","publicAt":1796083200002,"state":"held","attemptKey":"k2"},{"sellerId":"s3","listingId":"b","publicAt":1796083200001,"state":"draft"},{"sellerId":"s3","listingId":"ă","publicAt":1796083200001,"state":"public"},{"sellerId":"s2","listingId":"B","publicAt":1796083200000,"state":"held","attemptKey":"k2"},{"sellerId":"s1","listingId":"cma_0","publicAt":1796083200002,"state":"removed"},{"sellerId":"S1","listingId":"2","publicAt":1796083200002,"state":"public"},{"sellerId":"S1","listingId":"2","publicAt":1796083200002,"state":"public","attemptKey":"","isStaff":true}],"o":{"firsts":[1,7],"dropped":[[5,false,"not_public"],[3,false,"not_public"],[8,false,"staff"],[6,false,"rejected_item"],[2,false,"not_public"],[0,false,"not_public"],[4,false,null]]}}
+{"f":"first","i":[{"sellerId":"s3","listingId":"B","publicAt":1796083200000,"state":"public","attemptKey":""},{"sellerId":"s2","listingId":"cma00","publicAt":1796083200002,"state":"public","attemptKey":""}],"o":{"firsts":[0,1],"dropped":[]}}
+{"f":"first","i":[{"sellerId":"s3","listingId":"cma_0","publicAt":1796083200001,"state":"public","attemptKey":null,"isSpam":true}],"o":{"firsts":[],"dropped":[[0,false,"spam"]]}}
+{"f":"first","i":[{"sellerId":"S1","listingId":"1","publicAt":1796083200000,"state":"public","attemptKey":"k2"},{"sellerId":"s1","listingId":"1","publicAt":1796083200000,"state":"removed","attemptKey":"k1"},{"sellerId":"s3","listingId":"cma00","publicAt":1796083200003,"state":"public","attemptKey":"k2"},{"sellerId":"s2","listingId":"cmb","publicAt":1796083200001,"state":"draft","attemptKey":"k1"},{"sellerId":"s1","listingId":"cma-0","publicAt":1796083200003,"state":"public","attemptKey":"k1"},{"sellerId":"S1","listingId":"ă","publicAt":1796083200002,"state":"held","attemptKey":"k2"},{"sellerId":"s2","listingId":"cma-0","publicAt":1796083200001,"state":"public"},{"sellerId":"S1","listingId":"cma00","publicAt":1796083200000,"state":"removed","attemptKey":"k2","isStaff":true},{"sellerId":"S1","listingId":"ă","publicAt":1796083200000,"state":"public","attemptKey":null}],"o":{"firsts":[0,6,4,2],"dropped":[[1,false,"rejected_item"],[7,false,"staff"],[3,false,"not_public"],[5,false,"not_public"],[8,false,null]]}}
+{"f":"first","i":[{"sellerId":"s3","listingId":"cma_0","publicAt":1796083200002,"state":"public"},{"sellerId":"s2","listingId":"10","publicAt":1796083200002,"state":"rejected","attemptKey":"k2"},{"sellerId":"s3","listingId":"cma_0","publicAt":1796083200003,"state":"public"},{"sellerId":"s2","listingId":"B","publicAt":1796083200003,"state":"public","attemptKey":null},{"sellerId":"s3","listingId":"b","publicAt":1796083200000,"state":"rejected","attemptKey":"k2"},{"sellerId":"s2","listingId":"cma00","publicAt":1796083200002,"state":"public","attemptKey":"k2"},{"sellerId":"s1","listingId":"cma-0","publicAt":1796083200000,"state":"public","attemptKey":""}],"o":{"firsts":[6,0,5],"dropped":[[4,false,"rejected_item"],[1,false,"rejected_item"],[3,false,null],[2,false,null]]}}
+{"f":"first","i":[{"sellerId":"s2","listingId":"cmb","publicAt":1796083200003,"state":"public","attemptKey":"k2"},{"sellerId":"s2","listingId":"ă","publicAt":1796083200002,"state":"public"},{"sellerId":"s1","listingId":"cmb","publicAt":1796083200001,"state":"rejected","attemptKey":"k2"},{"sellerId":"s1","listingId":"cmb","publicAt":1796083200003,"state":"public","attemptKey":null},{"sellerId":"s2","listingId":"b","publicAt":1796083200001,"state":"public","attemptKey":null},{"sellerId":"s1","listingId":"cmA0","publicAt":1796083200002,"state":"removed","attemptKey":"","isTest":true}],"o":{"firsts":[4,3],"dropped":[[2,false,"rejected_item"],[5,false,"test"],[1,false,null],[0,false,null]]}}
+{"f":"first","i":[{"sellerId":"s3","listingId":"cma-0","publicAt":1796083200003,"state":"draft","attemptKey":""}],"o":{"firsts":[],"dropped":[[0,false,"not_public"]]}}
+{"f":"first","i":[{"sellerId":"s3","listingId":"cma0","publicAt":1796083200003,"state":"public"},{"sellerId":"s1","listingId":"a","publicAt":1796083200002,"state":"removed"},{"sellerId":"s3","listingId":"2","publicAt":1796083200001,"state":"draft","attemptKey":null},{"sellerId":"S1","listingId":"ă","publicAt":1796083200002,"state":"held","attemptKey":""},{"sellerId":"s1","listingId":"B","publicAt":1796083200003,"state":"removed","attemptKey":"k2"},{"sellerId":"S1","listingId":"10","publicAt":1796083200002,"state":"rejected","attemptKey":""}],"o":{"firsts":[0],"dropped":[[2,false,"not_public"],[5,false,"rejected_item"],[1,false,"rejected_item"],[3,false,"not_public"],[4,false,"rejected_item"]]}}
+{"f":"first","i":[{"sellerId":"s3","listingId":"1","publicAt":1796083200002,"state":"draft","attemptKey":"k2","isSpam":true},{"sellerId":"S1","listingId":"B","publicAt":1796083200002,"state":"held","attemptKey":"k2"},{"sellerId":"S1","listingId":"b","publicAt":1796083200002,"state":"held"},{"sellerId":"s3","listingId":"cmA0","publicAt":1796083200000,"state":"public","attemptKey":""},{"sellerId":"s3","listingId":"cma0","publicAt":1796083200003,"state":"public"},{"sellerId":"S1","listingId":"b","publicAt":1796083200002,"state":"public","attemptKey":"k1","isStaff":true}],"o":{"firsts":[3],"dropped":[[0,false,"spam"],[2,false,"not_public"],[5,false,"staff"],[1,false,"not_public"],[4,false,null]]}}
+{"f":"first","i":[{"sellerId":"S1","listingId":"1","publicAt":1796083200003,"state":"draft","attemptKey":"k1"},{"sellerId":"S1","listingId":"cma_0","publicAt":1796083200000,"state":"public","attemptKey":"k1"},{"sellerId":"s3","listingId":"a","publicAt":1796083200002,"state":"public","attemptKey":""},{"sellerId":"S1","listingId":"10","publicAt":1796083200003,"state":"public","attemptKey":"k2"}],"o":{"firsts":[1,2],"dropped":[[0,false,"not_public"],[3,false,null]]}}
+{"f":"first","i":[{"sellerId":"S1","listingId":"cma0","publicAt":1796083200001,"state":"removed","attemptKey":null,"isSpam":true},{"sellerId":"s1","listingId":"B","publicAt":1796083200000,"state":"public","attemptKey":"k2"}],"o":{"firsts":[1],"dropped":[[0,false,"spam"]]}}
+{"f":"conv","i":{"messages":[{"messageId":"m2","buyerId":"b","sellerId":"s","listingId":"l2","deliveredAt":1796256000001,"listingState":"held"},{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l2","deliveredAt":1796169600000}],"replies":[{"at":1796083200005,"body":"còn hàng","kind":"offer_accept","automated":true},{"at":1796169600000,"body":"½⅓Ⅷ²³①⑳㊿一二","kind":"offer_accept"}],"qualification":null,"now":1796774399999},"o":{"status":"qualified","reason":null,"pairKey":"b|l2","anchorAt":1796169600000,"windowEnd":1796774400000,"qualifiedAt":1796169600000}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"s","sellerId":"s","listingId":"l2","deliveredAt":1796083200914}],"replies":[{"at":1796687999999,"body":"cò̀̀̀̀̀̀̀̀n","kind":"offer_accept","automated":false}],"qualification":null,"now":1796774400005},"o":{"status":"excluded","reason":"self_contact","pairKey":"s|l2","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[],"replies":[],"now":1796860800000},"o":{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[],"replies":[{"at":1796083200001,"body":"a b c d e f g h i","kind":"offer_accept","automated":false},{"at":1796169600000,"body":"𝒜𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿","kind":"text"}],"now":1796947200000},"o":{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m3","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796169600169,"listingState":"draft"}],"replies":[{"at":1796774400001,"body":"a\u0000b c d e f g h i j","kind":"system","automated":true},{"at":1796083200000,"body":"ok!!!!!!!!!!!!","kind":""}],"qualification":{"at":1796774400000},"now":1796083200000},"o":{"status":"qualified","reason":null,"pairKey":"b|l","anchorAt":1796169600169,"windowEnd":1796774400169,"qualifiedAt":1796774400000}}
+{"f":"conv","i":{"messages":[{"messageId":"m2","buyerId":"b","sellerId":"s","listingId":"l2","deliveredAt":1796169600005,"listingState":"draft"},{"messageId":"m1","buyerId":"b2","sellerId":"s","listingId":"l","deliveredAt":1796169600000,"listingState":"public"}],"replies":[{"at":1796688000000,"body":"ok!!!!!!!!!!!!","kind":"OFFER","automated":false}],"qualification":null,"now":1796688000001},"o":{"status":"pending","reason":null,"pairKey":"b|l2","anchorAt":1796169600000,"windowEnd":1796774400000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m2","buyerId":"b2","sellerId":"s","listingId":"l2","deliveredAt":1796083200000,"listingState":"held","userAgent":"Mozilla/5.0 (compatible; Googlebot/2.1)"},{"messageId":"m2","buyerId":"b","sellerId":"s","listingId":"l2","deliveredAt":1796169600001},{"messageId":"m3","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796169599999},{"messageId":"m3","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":null,"listingState":"draft"}],"replies":[{"at":1796688000000,"kind":"offer"}],"now":1796860800000},"o":{"status":"excluded","reason":"bot","pairKey":"b2|l2","anchorAt":null,"windowEnd":null,"qualifiedAt":null},"ua":true}
+{"f":"conv","i":{"messages":[{"messageId":"m2","buyerId":"b2","sellerId":"s","listingId":"l2","deliveredAt":1796256000000}],"replies":[],"now":1796947200000},"o":{"status":"expired","reason":null,"pairKey":"b2|l2","anchorAt":1796256000000,"windowEnd":1796860800000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[],"replies":[{"at":1796083199999,"body":"123456789","kind":"offer_decline"}],"qualification":null,"now":1796083200001},"o":{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m2","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":null,"listingState":"public","isTest":true},{"messageId":"m3","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796256000000,"listingState":"rejected"},{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796255999999,"listingState":"draft","isTest":true},{"messageId":"m2","buyerId":"b2","sellerId":"s","listingId":"l","deliveredAt":1796083200005,"listingState":"draft"}],"replies":[{"at":1796169600639,"kind":"text"},{"at":1796687999999,"body":"Is still available, thanks","kind":"system","automated":false}],"now":1796601600001},"o":{"status":"excluded","reason":"test","pairKey":"b|l","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m3","buyerId":"s","sellerId":"s","listingId":"l2","deliveredAt":1796169600694},{"messageId":"m3","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796169600167}],"replies":[{"at":1796169600501,"body":"a b c d e f g h i","kind":"offer_accept"},{"at":1796083200912,"body":"cò̀̀̀̀̀̀̀̀n","kind":"offer_accept","automated":false}],"qualification":null,"now":1796083200744},"o":{"status":"excluded","reason":"self_contact","pairKey":"s|l2","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m1","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796083200000}],"replies":[{"at":1796860800855,"body":"ok"},{"at":1796169600000,"body":"Còn hàng bạn nhé, mai xem","kind":"offer","automated":true}],"qualification":{"at":1796774400001},"now":1796688000005},"o":{"status":"expired","reason":null,"pairKey":"b|l","anchorAt":1796083200000,"windowEnd":1796688000000,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m3","buyerId":"s","sellerId":"s","listingId":"l","deliveredAt":1796083200000},{"messageId":"m1","buyerId":"b2","sellerId":"s","listingId":"l2","deliveredAt":1796083200813,"listingState":"draft"}],"replies":[{"at":1796860800001,"body":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀","kind":"visa_step","automated":false},{"at":1796860800005,"body":"ٱلسَّلَامُ","kind":"text"},{"at":1796688000289,"body":"𝒜𝒷𝒸𝒹𝑒𝒻𝑔𝒽𝒾𝒿","kind":"","automated":false}],"qualification":null,"now":1796774399999},"o":{"status":"excluded","reason":"self_contact","pairKey":"s|l","anchorAt":null,"windowEnd":null,"qualifiedAt":null}}
+{"f":"conv","i":{"messages":[{"messageId":"m3","buyerId":"b2","sellerId":"s","listingId":"l","deliveredAt":1796169600000,"listingState":"public"},{"messageId":"m3","buyerId":"b","sellerId":"s","listingId":"l","deliveredAt":1796256000005,"listingState":"held"}],"replies":[],"now":1796947199999},"o":{"status":"expired","reason":null,"pairKey":"b2|l","anchorAt":1796169600000,"windowEnd":1796774400000,"qualifiedAt":null}}
+{"f":"sum","i":[{"status":"pending","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"excluded","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":2}],"o":[[2],[0],[],[1]]}
+{"f":"sum","i":[],"o":[[],[],[],[]]}
+{"f":"sum","i":[{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":3},{"status":"excluded","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"excluded","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[2],[1],[],[3,4]]}
+{"f":"sum","i":[],"o":[[],[],[],[]]}
+{"f":"sum","i":[{"status":"excluded","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":2}],"o":[[1],[],[],[0]]}
+{"f":"sum","i":[{"status":"excluded","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":3},{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":1},{"status":"qualified","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":3},{"status":"expired","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[3],[],[5],[0]]}
+{"f":"sum","i":[{"status":"qualified","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":1},{"status":"qualified","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":3},{"status":"expired","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":3}],"o":[[0],[],[2],[]]}
+{"f":"sum","i":[],"o":[[],[],[],[]]}
+{"f":"sum","i":[],"o":[[],[],[],[]]}
+{"f":"sum","i":[],"o":[[],[],[],[]]}
+{"f":"sum","i":[{"status":"pending","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[0],[2,3],[]]}
+{"f":"sum","i":[{"status":"expired","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":2},{"status":"qualified","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":3}],"o":[[2],[],[0],[]]}
+{"f":"sum","i":[{"status":"excluded","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":0},{"status":"pending","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[4],[],[2,3],[0]]}
+{"f":"sum","i":[{"status":"pending","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[0],[],[]]}
+{"f":"sum","i":[{"status":"qualified","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":2},{"status":"qualified","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":2},{"status":"qualified","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":3},{"status":"no_contact","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[0,2],[],[],[]]}
+{"f":"sum","i":[{"status":"expired","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[],[0],[]]}
+{"f":"sum","i":[{"status":"pending","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":3},{"status":"qualified","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":3},{"status":"excluded","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[4,5],[3],[],[6]]}
+{"f":"sum","i":[{"status":"expired","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"excluded","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"excluded","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":3},{"status":"qualified","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":1},{"status":"expired","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[4,5],[2],[6],[1,3]]}
+{"f":"sum","i":[{"status":"expired","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[1,2],[0],[]]}
+{"f":"sum","i":[{"status":"expired","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[],[0],[]]}
+{"f":"sum","i":[{"status":"qualified","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":1},{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"excluded","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"excluded","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[0],[2],[],[4,5]]}
+{"f":"sum","i":[{"status":"pending","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[0],[1],[]]}
+{"f":"sum","i":[{"status":"expired","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[],[0],[]]}
+{"f":"sum","i":[{"status":"pending","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"excluded","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":0}],"o":[[4],[0],[],[2]]}
+{"f":"sum","i":[{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":0},{"status":"qualified","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":1},{"status":"no_contact","reason":null,"pairKey":"q","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":1},{"status":"no_contact","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[3,4],[],[],[]]}
+{"f":"sum","i":[{"status":"pending","reason":null,"pairKey":"p","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"no_contact","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"pending","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[0,2],[],[]]}
+{"f":"sum","i":[],"o":[[],[],[],[]]}
+{"f":"sum","i":[{"status":"no_contact","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[],[],[]]}
+{"f":"sum","i":[{"status":"pending","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"expired","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null},{"status":"qualified","reason":null,"pairKey":"r","anchorAt":null,"windowEnd":null,"qualifiedAt":2}],"o":[[2],[0],[],[]]}
+{"f":"sum","i":[{"status":"expired","reason":null,"pairKey":"","anchorAt":null,"windowEnd":null,"qualifiedAt":null}],"o":[[],[],[0],[]]}
+{"f":"sid","i":"aZ0a_0___Za_aZ_00__a0__a-__-a-_00","o":true}
+{"f":"sid","i":"--aaa0-aa-00a00Za-a_a00__aaaa_0Z_---","o":true}
+{"f":"sid","i":"a0-a-_0aZ_a-0ZaZ0_00aa0Za0Za_-Za--a0_a","o":true}
+{"f":"sid","i":"a0_a-ZaZZ-.-a0ZZ_a_a---0aa-0a","o":false}
+{"f":"sid","i":"-ZZa_---0--_-_a0a.-_aaZ_ZZ0","o":false}
+{"f":"sid","i":"-Zaa_aZZa_Z0.Z_00a.aa_0a-_0aa___Z0Z_","o":false}
+{"f":"sid","i":"ZZ-a.0a--ZZ0--Z0---00aa-Za.","o":false}
+{"f":"sid","i":"Z-aZ__-_00-_a0-Z_-00-_-_-aa_ZZ---","o":true}
+{"f":"sid","i":"_Za---___0ZZ--_a-00-00a-a.Z","o":false}
+{"f":"sid","i":"_Z00-0-a0_aZ._a__aZZ000-_ZZZ_0_","o":false}
+{"f":"sid","i":"__0-a--_ZZZa0Z","o":false}
+{"f":"sid","i":"_0---.aaa__-a0-Z.-ZZ_aZ__","o":false}
+{"f":"sid","i":"Zaa_Z-a0Z-0.ZZ0-0_a-_a0__0Za_-_-","o":false}
+{"f":"sid","i":"0Z-ZZaa___aaZa0_-__Z--","o":true}
+{"f":"sid","i":"00Z-aa00-0ZZ__0a_","o":true}
+{"f":"sid","i":"Z_0-Z_aa-__-aZ--00ZZ__a0Za-","o":true}
+{"f":"sid","i":"-0Z00-0-_00-_Z-0a-0-_-0a-___a__Z","o":true}
+{"f":"sid","i":"a0-a0a00a-0aZ_a_0Zaa00","o":true}
+{"f":"sid","i":"a_aa_0-aZ_-0ZaaZ_0__Z._-","o":false}
+{"f":"sid","i":"-Z-_-.0-0_-a00_0a0Zaa-aZaZa_Za_-__Z-a_a-","o":false}
+{"f":"sid","i":"ZZaZ_a-_Z0__-_0-Z-_Z0aZ0-00_","o":true}
+{"f":"sid","i":"Z_aaZ---Zaa__-Z.__.00Z-0---_","o":false}
+{"f":"sid","i":"_Z00Z_-ZaZ_0__00__0a-_-_0Z.0-a","o":false}
+{"f":"sid","i":"a0aZ0aZ-00__a_Z-a_a0a00_","o":true}
+{"f":"sid","i":"0Za0a-__aZZa-_0--ZaZ0__0__Z0aZZaZ-","o":true}

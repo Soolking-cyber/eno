@@ -7,10 +7,17 @@ use futures_util::future::BoxFuture;
 use sqlx::PgConnection;
 use tokio::time::timeout;
 
-use crate::{Db, DbError, DbErrorKind, pool::End, read::Bounds};
+use crate::{
+    Db, DbError, DbErrorKind,
+    config::{LOCK_TIMEOUT, STATEMENT_TIMEOUT},
+    pool::End,
+    read::Bounds,
+};
 
 /// Prisma's default, which the TypeScript code is written against.
 const DEFAULT_LIMIT: Duration = Duration::from_secs(5);
+/// Prisma's `maxWait`.
+const DEFAULT_WAIT: Duration = Duration::from_secs(2);
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
 pub enum Isolation {
@@ -22,8 +29,25 @@ pub enum Isolation {
 #[derive(Clone, Copy, Debug)]
 pub struct TxOptions {
     pub isolation: Isolation,
-    /// From BEGIN to COMMIT, enforced by Postgres and by this process.
+    /// From BEGIN to COMMIT, enforced by Postgres and by this process. Above [`LOCK_TIMEOUT`] it is also how long a statement in it may
+    /// wait for a lock, and above [`STATEMENT_TIMEOUT`] how long one may run: a job that has two minutes must not give up after ten seconds.
     pub limit: Duration,
+    /// For a free connection. The value TypeScript names as `maxWait`.
+    pub wait: Duration,
+    /// The longest time between two statements, for a transaction that waits for another server in between. `None`: what the connection
+    /// is set to, `IDLE_TIMEOUT` in `config.rs`.
+    pub idle: Option<Duration>,
+}
+
+impl TxOptions {
+    /// The default with another limit: `{ timeout }` in TypeScript.
+    #[must_use]
+    pub fn limit(limit: Duration) -> Self {
+        Self {
+            limit,
+            ..Self::default()
+        }
+    }
 }
 
 impl Default for TxOptions {
@@ -31,6 +55,8 @@ impl Default for TxOptions {
         Self {
             isolation: Isolation::default(),
             limit: DEFAULT_LIMIT,
+            wait: DEFAULT_WAIT,
+            idle: None,
         }
     }
 }
@@ -85,7 +111,7 @@ impl Db {
     {
         let limit = options.limit;
         // A panic, a timeout or an early return below drops the lease, which closes the connection and so rolls back.
-        let mut lease = self.lease(Bounds::READ).await?;
+        let mut lease = self.lease(Bounds::transaction(options.wait)).await?;
         let conn = lease.conn()?;
         if let Err(error) = begin(conn, options).await {
             if error.kind() == DbErrorKind::Connection {
@@ -118,7 +144,7 @@ impl Db {
 }
 
 async fn begin(conn: &mut PgConnection, options: TxOptions) -> Result<(), DbError> {
-    let default = options.limit == DEFAULT_LIMIT;
+    let default = options.limit == DEFAULT_LIMIT && options.idle.is_none();
     // One round trip for BEGIN and the server's own limit. Postgres starts that clock at the first value it gets
     // and does not move it afterwards, so any other limit has to be the first.
     let begin = sqlx::raw_sql(match (options.isolation, default) {
@@ -135,8 +161,21 @@ async fn begin(conn: &mut PgConnection, options: TxOptions) -> Result<(), DbErro
         .await
         .map_err(silent)??;
     if !default {
-        let limit = options.limit.as_millis().to_string();
-        let set = sqlx::query!("SELECT set_config('transaction_timeout', $1, true)", limit);
+        let ms = |time: Duration| time.as_millis().to_string();
+        let lock = (options.limit > LOCK_TIMEOUT).then(|| ms(options.limit));
+        let statement = (options.limit > STATEMENT_TIMEOUT).then(|| ms(options.limit));
+        // NULL leaves the connection's own value.
+        let set = sqlx::query!(
+            r#"SELECT set_config('transaction_timeout', $1, true) AS "limit",
+                      set_config('lock_timeout', coalesce($2, current_setting('lock_timeout')), true) AS "lock",
+                      set_config('statement_timeout', coalesce($4, current_setting('statement_timeout')), true) AS "statement",
+                      set_config('idle_in_transaction_session_timeout',
+                                 coalesce($3, current_setting('idle_in_transaction_session_timeout')), true) AS "idle""#,
+            ms(options.limit),
+            lock,
+            options.idle.map(ms),
+            statement,
+        );
         timeout(options.limit, set.fetch_one(conn))
             .await
             .map_err(silent)??;

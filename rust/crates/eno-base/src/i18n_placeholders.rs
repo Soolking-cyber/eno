@@ -3,6 +3,7 @@
 
 #![warn(unused, clippy::all, clippy::todo)]
 
+use std::collections::{HashMap, HashSet};
 use std::sync::LazyLock;
 
 use regress::{Match, Regex};
@@ -12,6 +13,7 @@ struct Patterns {
     numbered: Regex,
     braces: Regex,
     own_number: Regex,
+    filled: Regex,
 }
 
 /// `None` only if a pattern does not compile, which a test rules out.
@@ -22,6 +24,7 @@ static PATTERNS: LazyLock<Option<Patterns>> = LazyLock::new(|| {
         numbered: re(r"[{｛]\s*([0-9]+)\s*[}｝]")?,
         braces: re(r"\{[^{}]*\}")?,
         own_number: re(r"\{\s*[0-9]+\s*\}")?,
+        filled: re(r"\{([^{}]+)\}")?,
     })
 });
 
@@ -97,6 +100,42 @@ pub fn template_intact(translated: Option<&str>, src: &str) -> bool {
     })
 }
 
+/// A translated template the caller can fill safely, or the English.
+#[must_use]
+pub fn safe_template(translated: Option<&str>, en: &str) -> String {
+    let Some(translated) = translated else {
+        return en.to_owned();
+    };
+    if template_intact(Some(translated), en) {
+        return translated.to_owned();
+    }
+    let Some(p) = PATTERNS.as_ref() else {
+        return en.to_owned();
+    };
+    let want = matches(&p.placeholder, en);
+    let got = matches(&p.braces, translated);
+    let names: HashSet<&str> = want.iter().copied().collect();
+    match want.first() {
+        Some(&only) if names.len() == 1 && got.len() == want.len() => {
+            replace_all(&p.braces, translated, |_| only.to_owned())
+        }
+        _ => en.to_owned(),
+    }
+}
+
+/// Fill a `{key}` template in one pass; a key with no value stays as is.
+#[must_use]
+pub fn fill_template(translated: Option<&str>, en: &str, v: &HashMap<&str, String>) -> String {
+    let template = safe_template(translated, en);
+    let Some(p) = PATTERNS.as_ref() else {
+        return template;
+    };
+    replace_all(&p.filled, &template, |m| {
+        v.get(first_group(m, &template))
+            .map_or_else(|| template[m.range()].to_owned(), Clone::clone)
+    })
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, clippy::panic)]
@@ -116,6 +155,12 @@ mod tests {
             let a = c["a"].as_str();
             let b = c["b"].as_str().unwrap_or_default();
             let names: Vec<String> = serde_json::from_value(c["names"].clone()).unwrap_or_default();
+            let values: HashMap<&str, String> = c["values"]
+                .as_object()
+                .into_iter()
+                .flatten()
+                .map(|(k, v)| (k.as_str(), v.as_str().unwrap().to_owned()))
+                .collect();
             let got = match c["f"].as_str().unwrap() {
                 "number" => {
                     let (text, names) = number_placeholders(a.unwrap());
@@ -123,11 +168,13 @@ mod tests {
                 }
                 "restore" => json!(restore_placeholders(a.unwrap(), &names)),
                 "intact" => json!(template_intact(a, b)),
+                "safe" => json!(safe_template(a, b)),
+                "fill" => json!(fill_template(a, b, &values)),
                 other => panic!("{other}"),
             };
             assert_eq!(got, c["out"], "{line}");
             seen += 1;
         }
-        assert!(seen == 480, "{seen}");
+        assert!(seen > 500, "{seen}");
     }
 }

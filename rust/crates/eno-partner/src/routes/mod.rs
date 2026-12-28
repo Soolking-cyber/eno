@@ -1,3 +1,37 @@
-//! One file for each route file of the TypeScript app.
+//! One file for each route file of the TypeScript app. The server mounts a group when all of its files are ported.
 
+pub mod agent_identity;
+pub mod agent_identity_claim;
+pub mod agent_identity_claim_complete;
+pub mod agent_identity_claim_lookup;
+pub mod connected_apps;
+pub mod connected_apps_app;
+pub mod keys;
+pub mod keys_id;
+pub mod oauth_authorize;
+pub mod path;
+pub mod v1;
+pub mod v1_ads;
+pub mod v1_ads_id_stats;
+pub mod v1_ads_offer;
+pub mod v1_analytics_listings;
+pub mod v1_analytics_summary;
+pub mod v1_listings;
+pub mod v1_listings_bulk;
+pub mod v1_listings_id;
+pub mod v1_listings_id_confirm;
+pub mod v1_listings_id_status;
+pub mod v1_listings_sync;
+pub mod v1_media;
+pub mod v1_oauth_revoke;
+pub mod v1_oauth_token;
 pub mod v1_openapi_json;
+pub mod v1_sandbox_openapi_json;
+pub mod v1_sandbox_path;
+pub mod v1_shop;
+pub mod v1_status;
+pub mod v1_webhooks;
+pub mod v1_webhooks_id;
+pub mod webhooks;
+pub mod webhooks_id;
+pub mod webhooks_whatsapp;

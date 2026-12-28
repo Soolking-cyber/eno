@@ -1,0 +1,144 @@
+{"f":"constants","in":null,"out":[10485760,"teacher_checkin","/teachers/check-in",7,"Hồ sơ giáo viên: kiểm tra hằng tuần · Your teacher profile: weekly check-in"]}
+{"f":"question","in":{"jobTypes":[],"coverOpen":true},"out":["Still free for cover lessons?","Bạn vẫn rảnh để dạy thay?","Bạn vẫn rảnh để dạy thay? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still free for cover lessons? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":[],"coverOpen":false},"out":["Still available to teach?","Bạn vẫn sẵn sàng đi dạy?","Bạn vẫn sẵn sàng đi dạy? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still available to teach? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["fulltime"],"coverOpen":true},"out":["Still looking for a teaching job — and free for cover lessons?","Bạn vẫn đang tìm việc dạy — và vẫn rảnh để dạy thay?","Bạn vẫn đang tìm việc dạy — và vẫn rảnh để dạy thay? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still looking for a teaching job — and free for cover lessons? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["fulltime"],"coverOpen":false},"out":["Still looking for a teaching job?","Bạn vẫn đang tìm việc dạy?","Bạn vẫn đang tìm việc dạy? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still looking for a teaching job? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["parttime"],"coverOpen":true},"out":["Still looking for a teaching job — and free for cover lessons?","Bạn vẫn đang tìm việc dạy — và vẫn rảnh để dạy thay?","Bạn vẫn đang tìm việc dạy — và vẫn rảnh để dạy thay? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still looking for a teaching job — and free for cover lessons? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["parttime"],"coverOpen":false},"out":["Still looking for a teaching job?","Bạn vẫn đang tìm việc dạy?","Bạn vẫn đang tìm việc dạy? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still looking for a teaching job? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["private"],"coverOpen":true},"out":["Still taking private students — and free for cover lessons?","Bạn vẫn nhận học viên dạy kèm — và vẫn rảnh để dạy thay?","Bạn vẫn nhận học viên dạy kèm — và vẫn rảnh để dạy thay? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still taking private students — and free for cover lessons? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["private"],"coverOpen":false},"out":["Still taking private students?","Bạn vẫn nhận học viên dạy kèm?","Bạn vẫn nhận học viên dạy kèm? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still taking private students? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["parttime","private"],"coverOpen":true},"out":["Still looking for a teaching job — and free for cover lessons?","Bạn vẫn đang tìm việc dạy — và vẫn rảnh để dạy thay?","Bạn vẫn đang tìm việc dạy — và vẫn rảnh để dạy thay? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still looking for a teaching job — and free for cover lessons? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["parttime","private"],"coverOpen":false},"out":["Still looking for a teaching job?","Bạn vẫn đang tìm việc dạy?","Bạn vẫn đang tìm việc dạy? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still looking for a teaching job? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["private","fulltime"],"coverOpen":true},"out":["Still looking for a teaching job — and free for cover lessons?","Bạn vẫn đang tìm việc dạy — và vẫn rảnh để dạy thay?","Bạn vẫn đang tìm việc dạy — và vẫn rảnh để dạy thay? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still looking for a teaching job — and free for cover lessons? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["private","fulltime"],"coverOpen":false},"out":["Still looking for a teaching job?","Bạn vẫn đang tìm việc dạy?","Bạn vẫn đang tìm việc dạy? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still looking for a teaching job? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["Fulltime"],"coverOpen":true},"out":["Still free for cover lessons?","Bạn vẫn rảnh để dạy thay?","Bạn vẫn rảnh để dạy thay? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still free for cover lessons? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["Fulltime"],"coverOpen":false},"out":["Still available to teach?","Bạn vẫn sẵn sàng đi dạy?","Bạn vẫn sẵn sàng đi dạy? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still available to teach? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["online",""],"coverOpen":true},"out":["Still free for cover lessons?","Bạn vẫn rảnh để dạy thay?","Bạn vẫn rảnh để dạy thay? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still free for cover lessons? Tap to answer — your profile stays up."]}
+{"f":"question","in":{"jobTypes":["online",""],"coverOpen":false},"out":["Still available to teach?","Bạn vẫn sẵn sàng đi dạy?","Bạn vẫn sẵn sàng đi dạy? Nhấn để trả lời — hồ sơ của bạn vẫn hiển thị. · Still available to teach? Tap to answer — your profile stays up."]}
+{"f":"path","in":["00000000-0000-4000-8000-000000000001","tok"],"out":"00000000-0000-4000-8000-000000000001/tok.pdf"}
+{"f":"pdf","in":"%PDF-","out":true}
+{"f":"pdf","in":"%PDF-1.7\n","out":true}
+{"f":"pdf","in":"%PDF","out":false}
+{"f":"pdf","in":"","out":false}
+{"f":"pdf","in":"%pdf-1","out":false}
+{"f":"pdf","in":" %PDF-1","out":false}
+{"f":"pdf","in":"%PDF_1","out":false}
+{"f":"pdf","in":"﻿%PDF-1","out":false}
+{"f":"name","in":null,"out":"cv.pdf"}
+{"f":"name","in":5,"out":"cv.pdf"}
+{"f":"name","in":"","out":"cv.pdf"}
+{"f":"name","in":"C:\\Users\\a\\cv.PDF","out":"cv.PDF"}
+{"f":"name","in":"../../etc/passwd","out":"passwd.pdf"}
+{"f":"name","in":"a\tb\r\n\"c\".pdf","out":"abc.pdf"}
+{"f":"name","in":"Hồ sơ.pdf","out":"Ho so.pdf"}
+{"f":"name","in":"Hồ sơ.pdf","out":"Hồ sơ.pdf"}
+{"f":"name","in":"dir/","out":"cv.pdf"}
+{"f":"name","in":"@@@","out":"cv.pdf"}
+{"f":"name","in":".pdf","out":".pdf"}
+{"f":"name","in":"a  - b","out":"a - b.pdf"}
+{"f":"name","in":"a <script>.pdf","out":"a script.pdf"}
+{"f":"name","in":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.pdf","out":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.pdf"}
+{"f":"name","in":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.pdf","out":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.pdf"}
+{"f":"name","in":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.pdf","out":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.pd.pdf"}
+{"f":"name","in":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx","out":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.pdf"}
+{"f":"name","in":"𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀","out":"𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀.pdf"}
+{"f":"name","in":"x𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀","out":"x𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀𠀀\ud840.pdf"}
+{"f":"name","in":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx y","out":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx .pdf"}
+{"f":"name","in":"CV.PDF ","out":"CV.PDF"}
+{"f":"name","in":"cv.pdf.exe","out":"cv.pdf.exe.pdf"}
+{"f":"name","in":"cv.pdıf","out":"cv.pdıf.pdf"}
+{"f":"name","in":"İ.PDF","out":"İ.PDF"}
+{"f":"name","in":"cv.pdf\u0000","out":"cv.pdf"}
+{"f":"name","in":" cv ","out":"cv.pdf"}
+{"f":"name","in":"cv","out":"cv.pdf"}
+{"f":"name","in":"﻿cv","out":"cv.pdf"}
+{"f":"name","in":"ⅷ ² ½.pdf","out":"ⅷ ² ½.pdf"}
+{"f":"name","in":"(1)_-.pdf","out":"(1)_-.pdf"}
+{"f":"name","in":"한국어 이력서.pdf","out":"한국어 이력서.pdf"}
+{"f":"name","in":"履歴書.pdf","out":"履歴書.pdf"}
+{"f":"name","in":"😀.pdf","out":".pdf"}
+{"f":"name","in":"a\\b/c\\d.pdf","out":"d.pdf"}
+{"f":"name","in":"a%2Fb","out":"a2Fb.pdf"}
+{"f":"name","in":"ß.PDF","out":"ß.PDF"}
+{"f":"name","in":"٣.pdf","out":"٣.pdf"}
+{"f":"name","in":"น้ำ.pdf","out":"นำ.pdf"}
+{"f":"name","in":" -ß /\".PDFBß .pdf\"ồ.ß\n\\İ  /​éé\n \t\"","out":"ee.pdf"}
+{"f":"name","in":"_9","out":"_9.pdf"}
+{"f":"name","in":"\\ ","out":"cv.pdf"}
+{"f":"name","in":"İ_","out":"İ_.pdf"}
+{"f":"name","in":"(İ<\\é","out":"e.pdf"}
+{"f":"name","in":". .9_  \n./a😀-","out":"a-.pdf"}
+{"f":"name","in":"é \\","out":"cv.pdf"}
+{"f":"name","in":".- é%한 ","out":".- é한.pdf"}
+{"f":"name","in":".\n ồ9","out":". ồ9.pdf"}
+{"f":"name","in":"_é%B𠀀İBé ","out":"_éB𠀀İBé.pdf"}
+{"f":"name","in":" _.PDF .PDF   ồé½.pdf ½\\))ồ_  <é.PDF.(😀\té-.PDF__İ.ồ\\_.pdf%ồ","out":"_.pdfồ.pdf"}
+{"f":"name","in":"  ","out":"cv.pdf"}
+{"f":"name","in":"\"","out":"cv.pdf"}
+{"f":"name","in":"\t/​_-Bß","out":"_-Bß.pdf"}
+{"f":"name","in":"<\\/)%.pdf😀 a9 ","out":").pdf a9.pdf"}
+{"f":"name","in":".\nB-_(İ<a 한😀\\ é😀\\é\\​İ𠀀_. \n aİ9a\n9( .ồ( %_\"-(/  한%İ\n_.pdf_)😀𠀀.pdf\"\t).pdf(\n½.-(ồ한ß   \"\"İ<İ\\)\"é½_ồİ\na","out":")é½_ồİa.pdf"}
+{"f":"name","in":" 𠀀   .pdf ","out":"𠀀 .pdf"}
+{"f":"name","in":"\"\"  \"","out":"cv.pdf"}
+{"f":"name","in":"9\"B","out":"9B.pdf"}
+{"f":"name","in":"-","out":"-.pdf"}
+{"f":"name","in":" </.ß<\"<İ- _😀 é/-.pdfß-.-İ<ß(9İ(. ồ\t​","out":"-.pdfß-.-İß(9İ(. ồ.pdf"}
+{"f":"name","in":"½\n İ\"İ\t.","out":"½ İİ..pdf"}
+{"f":"name","in":"","out":"cv.pdf"}
+{"f":"name","in":")​​))한 ","out":")))한.pdf"}
+{"f":"name","in":"   éB%<","out":"éB.pdf"}
+{"f":"name","in":"ồ\\<%9Bồ ½9  한한\\<\\한 a​İ<)\n%한\\9ồ\"İé(.PDFa- ồ_\t(ß  <𠀀é\t😀)\".PDFồİồ\né  <İ)B\t.  İồ<.pdfồ\n​é<)\t ( \t½  .pdf%\né ​½_İé\t\" aồ\n.PDF.PDF𠀀 )\\   \t 한a//\\","out":"cv.pdf"}
+{"f":"name","in":"é","out":"e.pdf"}
+{"f":"name","in":"é.PDF<","out":"e.PDF"}
+{"f":"name","in":"𠀀.é_​a\n-","out":"𠀀.e_a-.pdf"}
+{"f":"name","in":" .é<)","out":".e).pdf"}
+{"f":"name","in":"İ _\" ồB9< 한한._é​( İ.PDF😀éồ\\\t 😀é İß9​._한 ß /é.PDFBé​\t)\\)é/é é)İ½ ½<\"%a\\ồ😀 é/½. ồ%  ồ 한))😀é ß𠀀B한é한\n%9< ","out":"½.ồ ồ 한))e ß𠀀B한é한9.pdf"}
+{"f":"name","in":"​ é-\"a-/","out":"cv.pdf"}
+{"f":"name","in":"/","out":"cv.pdf"}
+{"f":"name","in":"İ ß𠀀%\"  (","out":"İ ß𠀀 (.pdf"}
+{"f":"name","in":"éB","out":"éB.pdf"}
+{"f":"name","in":"-𠀀Bééa.\t  B  한 -.pdf)(한 )9é\t½ßé.\t<é.pdf½  9\né😀\"  é.pdf_  ​.PDFß😀  a<)<İ.\nİß(한_\n","out":"-𠀀Béea. B한 -.pdf)(한)9é½ßé.é.pdf½ 9éé.pdf_ .PDFß a)İ.İß(한_.pdf"}
+{"f":"name","in":"-\\","out":"cv.pdf"}
+{"f":"name","in":"​ </)😀    é\t","out":") e.pdf"}
+{"f":"name","in":"😀.B ","out":".B.pdf"}
+{"f":"name","in":"-​9/\"a(9","out":"a(9.pdf"}
+{"f":"name","in":"\n\n​a<é.pdf/ß<ồ9  ½.pdfa\n.(-\n𠀀.​B9\\.pdfßồ","out":".pdfßồ.pdf"}
+{"f":"name","in":"_😀éßB\"é","out":"_eßBé.pdf"}
+{"f":"name","in":"","out":"cv.pdf"}
+{"f":"name","in":" )𠀀\n한​","out":")𠀀한.pdf"}
+{"f":"name","in":"","out":"cv.pdf"}
+{"f":"name","in":"(\t)Bé.PDF\\","out":"cv.pdf"}
+{"f":"name","in":"","out":"cv.pdf"}
+{"f":"name","in":"\n<½(   .PDF​​ồ\t","out":"½( .PDFồ.pdf"}
+{"f":"name","in":"​é_Bồ _-한.pdf9","out":"e_Bồ_-한.pdf9.pdf"}
+{"f":"name","in":"😀  (.PDF).B","out":"(.PDF).B.pdf"}
+{"f":"name","in":"\\\\9/.pdf(\n9(.pdf한_½/( .pdf\\İ ​éồ\\é%.PDFé​B<% Bé한😀9ß  B\"½.pdfB%a​𠀀😀B.𠀀%-%éİé<İ..İ한   /½é/_\\한한\n 𠀀ồİ%😀.PDFéé𠀀ồ(  %(İ\\_\t\"a½ \"( \t😀😀9\\½","out":"½.pdf"}
+{"f":"name","in":"\n%\t <","out":"cv.pdf"}
+{"f":"name","in":"/</( <.","out":"(..pdf"}
+{"f":"name","in":"éB-한a/éİ)","out":"eİ).pdf"}
+{"f":"name","in":"%\"\\%/ß<).PDF𠀀","out":"ß).PDF𠀀.pdf"}
+{"f":"name","in":"a -.PDF\\한a( ß.PDF\t\t ồß𠀀9é/<\"%.𠀀(.PDF​½​𠀀9é-½\n\\\nB(.pdf.pdf\"​a​/( (%)_.\\%\t9​_.pdfồé𠀀😀(   \t_ é​½ \n\naİéồaİ.pdf\"ồ%_\té\\😀½-é éB ​  é  .PDF","out":"½-ééB e .PDF"}
+{"f":"name","in":"é","out":"e.pdf"}
+{"f":"name","in":"\n\t","out":"cv.pdf"}
+{"f":"name","in":"ß\t éa) ","out":"ßéa).pdf"}
+{"f":"name","in":".pdfİ <.\\İß","out":"İß.pdf"}
+{"f":"name","in":"Bß-é\"İB/한 𠀀_ \\","out":"cv.pdf"}
+{"f":"name","in":"(é_ .pdf<İ. 한","out":"(e_ .pdfİ. 한.pdf"}
+{"f":"upload","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","%PDF-1.7 abc"],"reply":{"status":200,"body":"{\"Id\":\"1\",\"Key\":\"teacher-cvs/x\"}"}},"out":{"result":true,"asked":[{"method":"POST","path":"/storage/v1/object/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/pdf","cache-control":"max-age=0","x-upsert":"false"},"body":"%PDF-1.7 abc"}]}}
+{"f":"upload","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","%PDF-1.7 abc"],"reply":{"status":200,"body":"not json"}},"out":{"result":false,"asked":[{"method":"POST","path":"/storage/v1/object/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/pdf","cache-control":"max-age=0","x-upsert":"false"},"body":"%PDF-1.7 abc"}]}}
+{"f":"upload","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","%PDF-1.7 abc"],"reply":{"status":400,"body":"{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\"}"}},"out":{"result":false,"asked":[{"method":"POST","path":"/storage/v1/object/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/pdf","cache-control":"max-age=0","x-upsert":"false"},"body":"%PDF-1.7 abc"}]}}
+{"f":"upload","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","%PDF-1.7 abc"],"reply":{"status":404,"body":"{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\"}"}},"out":{"result":false,"asked":[{"method":"POST","path":"/storage/v1/object/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/pdf","cache-control":"max-age=0","x-upsert":"false"},"body":"%PDF-1.7 abc"}]}}
+{"f":"upload","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","%PDF-1.7 abc"],"reply":{"status":500,"body":"no"}},"out":{"result":false,"asked":[{"method":"POST","path":"/storage/v1/object/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/pdf","cache-control":"max-age=0","x-upsert":"false"},"body":"%PDF-1.7 abc"}]}}
+{"f":"upload","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","%PDF-1.7 abc"],"reply":{"status":503,"body":"{}"}},"out":{"result":false,"asked":[{"method":"POST","path":"/storage/v1/object/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/pdf","cache-control":"max-age=0","x-upsert":"false"},"body":"%PDF-1.7 abc"}]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","cv.pdf"],"reply":{"status":200,"body":"{\"signedURL\":\"/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf?token=t.k-n_1\"}"}},"out":{"result":"https://files.example/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf?token=t.k-n_1&download=cv.pdf","asked":[{"method":"POST","path":"/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/json","cache-control":null,"x-upsert":null},"body":"{\"expiresIn\":600}"}]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","Hồ sơ (1) & co.pdf"],"reply":{"status":200,"body":"{\"signedURL\":\"/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf?token=t.k-n_1\"}"}},"out":{"result":"https://files.example/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf?token=t.k-n_1&download=H%E1%BB%93+s%C6%A1+%281%29+%26+co.pdf","asked":[{"method":"POST","path":"/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/json","cache-control":null,"x-upsert":null},"body":"{\"expiresIn\":600}"}]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf",""],"reply":{"status":200,"body":"{\"signedURL\":\"/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf?token=t.k-n_1\"}"}},"out":{"result":"https://files.example/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf?token=t.k-n_1","asked":[{"method":"POST","path":"/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/json","cache-control":null,"x-upsert":null},"body":"{\"expiresIn\":600}"}]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","a+b_c-d.pdf"],"reply":{"status":200,"body":"{\"signedURL\":\"/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf?token=t.k-n_1\"}"}},"out":{"result":"https://files.example/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf?token=t.k-n_1&download=a%2Bb_c-d.pdf","asked":[{"method":"POST","path":"/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/json","cache-control":null,"x-upsert":null},"body":"{\"expiresIn\":600}"}]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","한국어.pdf"],"reply":{"status":200,"body":"{\"signedURL\":\"/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf?token=t.k-n_1\"}"}},"out":{"result":"https://files.example/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf?token=t.k-n_1&download=%ED%95%9C%EA%B5%AD%EC%96%B4.pdf","asked":[{"method":"POST","path":"/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/json","cache-control":null,"x-upsert":null},"body":"{\"expiresIn\":600}"}]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","cv.pdf"],"reply":{"status":400,"body":"{\"statusCode\":\"409\",\"error\":\"Duplicate\",\"message\":\"The resource already exists\"}"}},"out":{"result":null,"asked":[{"method":"POST","path":"/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/json","cache-control":null,"x-upsert":null},"body":"{\"expiresIn\":600}"}]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","cv.pdf"],"reply":{"status":404,"body":"{\"statusCode\":\"404\",\"error\":\"not_found\",\"message\":\"Object not found\"}"}},"out":{"result":null,"asked":[{"method":"POST","path":"/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/json","cache-control":null,"x-upsert":null},"body":"{\"expiresIn\":600}"}]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","cv.pdf"],"reply":{"status":500,"body":"no"}},"out":{"result":null,"asked":[{"method":"POST","path":"/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/json","cache-control":null,"x-upsert":null},"body":"{\"expiresIn\":600}"}]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","cv.pdf"],"reply":{"status":503,"body":"{}"}},"out":{"result":null,"asked":[{"method":"POST","path":"/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/json","cache-control":null,"x-upsert":null},"body":"{\"expiresIn\":600}"}]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","cv.pdf"],"reply":{"status":200,"body":"not json"}},"out":{"result":null,"asked":[{"method":"POST","path":"/storage/v1/object/sign/teacher-cvs/00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","headers":{"apikey":"a-login-for-files","authorization":"Bearer a-login-for-files","content-type":"application/json","cache-control":null,"x-upsert":null},"body":"{\"expiresIn\":600}"}]}}
+{"f":"upload","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","x"],"reply":{"status":0,"body":""}},"out":{"result":false,"asked":[]}}
+{"f":"sign","in":{"args":["00000000-0000-4000-8000-000000000001/3f2b8c1e-9d4a-4c7b-8e21-0a1b2c3d4e5f.pdf","cv.pdf"],"reply":{"status":0,"body":""}},"out":{"result":null,"asked":[]}}

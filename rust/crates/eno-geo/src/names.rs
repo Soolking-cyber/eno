@@ -36,7 +36,8 @@ pub(crate) fn bare(s: &str) -> String {
 }
 
 /// `normalizePlace`: `bare`, letters and digits of ASCII only.
-pub(crate) fn normalize_place(s: &str) -> String {
+#[must_use]
+pub fn normalize_place(s: &str) -> String {
     bare(s)
         .chars()
         .filter(|c| c.is_ascii_lowercase() || c.is_ascii_digit())

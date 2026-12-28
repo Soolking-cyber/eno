@@ -1,0 +1,32 @@
+//! One file for each route file of the TypeScript app. The server mounts a group when all of its files are ported.
+
+pub mod admin_classroom;
+pub mod admin_classroom_voice_sample;
+pub mod avatar_persona_ai;
+pub mod avatar_photo;
+pub mod backgrounds;
+pub mod backgrounds_id;
+pub mod backgrounds_id_image;
+pub mod cron_classroom_sweep;
+pub mod face;
+pub mod join_code;
+pub mod learners_id;
+pub mod me;
+pub mod own_voice;
+pub mod own_voice_recording;
+pub mod own_voice_sample;
+pub mod own_voice_tutors;
+pub mod plans;
+pub mod seats;
+pub mod seats_id;
+pub mod seats_id_detail;
+pub mod seats_id_qr;
+pub mod sessions;
+pub mod sessions_id;
+pub mod sessions_id_end;
+pub mod sessions_id_stt_token;
+pub mod sessions_id_token;
+pub mod sessions_id_turns;
+pub mod tutors;
+pub mod tutors_id;
+pub mod voices_id_sample;

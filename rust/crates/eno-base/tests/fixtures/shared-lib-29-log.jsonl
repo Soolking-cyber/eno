@@ -1,0 +1,375 @@
+{"mask":"","out":""}
+{"mask":"a@b@c.d","out":"a@b@***@***"}
+{"mask":"..@-.-","out":"..***@***"}
+{"mask":"a@a.a@a.a","out":"a@***@***@a.a"}
+{"mask":"call 0901 234 567","out":"call 0901 234 567"}
+{"mask":"0901234567_","out":"0901234567_"}
+{"mask":"8400000000","out":"8400***"}
+{"mask":"012345678","out":"0123***"}
+{"mask":"+84@0901234567.com","out":"+8***@***"}
+{"mask":"0092187_","out":"0092187_"}
+{"mask":"84450357","out":"84450357"}
+{"mask":"84165765.","out":"84165765."}
+{"mask":"+84076390 ","out":"+84076390 "}
+{"mask":"+84435798đ","out":"+84435798đ"}
+{"mask":"+493330a","out":"+493330a"}
+{"mask":"+4991169","out":"+4991169"}
+{"mask":"1556647_","out":"1556647_"}
+{"mask":"03310700","out":"03310700"}
+{"mask":"01076444.","out":"01076444."}
+{"mask":"845726187 ","out":"845726187 "}
+{"mask":"846152928đ","out":"846152928đ"}
+{"mask":"+842194498a","out":"+842194498a"}
+{"mask":"+8495322749","out":"+849***"}
+{"mask":"+8352832_","out":"+8352832_"}
+{"mask":"13470859","out":"13470859"}
+{"mask":"11654894.","out":"11654894."}
+{"mask":"053967541 ","out":"0539*** "}
+{"mask":"027630772đ","out":"0276***đ"}
+{"mask":"8465333085a","out":"8465333085a"}
+{"mask":"84733087209","out":"8473***"}
+{"mask":"+8464588315_","out":"+8464588315_"}
+{"mask":"+71226661","out":"+71226661"}
+{"mask":"+06059973.","out":"+06059973."}
+{"mask":"137250988 ","out":"137250988 "}
+{"mask":"137043476đ","out":"137043476đ"}
+{"mask":"0030987081a","out":"0030987081a"}
+{"mask":"07017623239","out":"0701***"}
+{"mask":"84225698064_","out":"84225698064_"}
+{"mask":"+84498588964","out":"+844***"}
+{"mask":"+84813124225.","out":"+848***."}
+{"mask":"+981959929 ","out":"+981959929 "}
+{"mask":"+511883572đ","out":"+511883572đ"}
+{"mask":"1885437423a","out":"1885437423a"}
+{"mask":"11469175169","out":"11469175169"}
+{"mask":"00397394916_","out":"00397394916_"}
+{"mask":"842117126560","out":"8421***"}
+{"mask":"842609251624.","out":"8426***."}
+{"mask":"+843157430846 ","out":"+843*** "}
+{"mask":"+841796634117đ","out":"+841***đ"}
+{"mask":"+3744685783a","out":"+3744685783a"}
+{"mask":"+36791715409","out":"+36791715409"}
+{"mask":"19591108066_","out":"19591108066_"}
+{"mask":"000250534885","out":"00025***"}
+{"mask":"079798679942.","out":"079798679942."}
+{"mask":"8497528272198 ","out":"8497528272198 "}
+{"mask":"8454567002849đ","out":"8454567002849đ"}
+{"mask":"+8465497442840a","out":"+8465497442840a"}
+{"mask":"+84865755476379","out":"+84865755476379"}
+{"mask":"+77836286371_","out":"+77836286371_"}
+{"mask":"176710501817","out":"176710501817"}
+{"mask":"177892134712.","out":"177892134712."}
+{"mask":"0611924062564 ","out":"0611924062564 "}
+{"mask":"0506408796245đ","out":"050640***đ"}
+{"mask":"84228622986095a","out":"84228622986095a"}
+{"mask":"843345773992839","out":"843345773992839"}
+{"mask":"+84398754401793_","out":"+84398754401793_"}
+{"mask":"+395817919416","out":"+395817919416"}
+{"mask":"+120285909349.","out":"+120285***."}
+{"mask":"1600437596849 ","out":"160043*** "}
+{"mask":"1158132903430đ","out":"1158132903430đ"}
+{"mask":"02472496987800a","out":"02472496987800a"}
+{"mask":"004252283811929","out":"004252283811929"}
+{"mask":"847699052165158_","out":"847699052165158_"}
+{"mask":"+849574277942779","out":"+849574277942779"}
+{"mask":"+840288191883706.","out":"+840288191883706."}
+{"mask":"+8828167168704 ","out":"+8828167168704 "}
+{"mask":"+3097629908415đ","out":"+3097629908415đ"}
+{"mask":"13456648544999a","out":"13456648544999a"}
+{"mask":"110100057313649","out":"11010005***"}
+{"mask":"0Z:12345678.vn@","out":"0Z:12345678.vn@"}
+{"mask":"8405470574a\u0000-Z_ 4090","out":"8405470574a\u0000-Z_ 4090"}
+{"mask":"x@y.0908*a090*😀-*.*4+84*\nb","out":"x@***@****a090*😀-*.*4+84*\nb"}
+{"mask":"@ +84631864121947 Đ\\-12345678_\n","out":"@ +84631864121947 Đ\\-12345678_\n"}
+{"mask":"é1@\u00004884","out":"é1@\u00004884"}
+{"mask":"+@090b .Zx@y.84/+849675148159.vnb@+84.vnéb@\n\"*","out":"+@090b .Z***@***/+849***.vnb@+84.vnéb@\n\"*"}
+{"mask":"-\nZ+84 -/840+\"84😀:","out":"-\nZ+84 -/840+\"84😀:"}
+{"mask":"Đ_ 😀\".\u0000+840840900\"\n084Đ\\","out":"Đ_ 😀\".\u0000+840840900\"\n084Đ\\"}
+{"mask":"0é/-++84925340\u0000","out":"0é/-++84925340\u0000"}
+{"mask":"x@y.Đ084\n090412345678b844","out":"x@y.Đ084\n090412345678b844"}
+{"mask":"4b\n_+84Đé-é_4Đ","out":"4b\n_+84Đé-é_4Đ"}
+{"mask":"a*+84_0957623930495ax@y..😀090/1 . _","out":"a*+8***@***😀090/1 . _"}
+{"mask":"*8Zé","out":"*8Zé"}
+{"mask":"+b.","out":"+b."}
+{"mask":"090+84-","out":"090+84-"}
+{"mask":"+4-078254203113Đ-","out":"+4-078254203113Đ-"}
+{"mask":"😀+84 Z\" /..*","out":"😀+84 Z\" /..*"}
+{"mask":"/Đ.😀10908844__","out":"/Đ.😀10908844__"}
+{"mask":"ax@y.12345678a8+84896625.-4* a84:/:@","out":"ax***@***+84896625.-4* a84:/:@"}
+{"mask":" \\.vn\u000012345678+8416518361120é😀/b+_0900+Đ","out":" \\.vn\u000012345678+8416518361120é😀/b+_0900+Đ"}
+{"mask":".vnbĐ*a\\84x@y.@b846905423711 4Đb.vn","out":".vnbĐ*a\\84x@y.@b8469*** 4Đb.vn"}
+{"mask":"-0Đ.vn\n\u0000.Z.Đ090","out":"-0Đ.vn\n\u0000.Z.Đ090"}
+{"mask":"09048\u0000+12345678","out":"09048\u0000+12345678"}
+{"mask":"_Đb*a@1090223561101\\: /x@y. 8 84","out":"_Đb*a@1090223***\\: /x@y. 8 84"}
+{"mask":"-Đ8.vnb.vn:0+","out":"-Đ8.vnb.vn:0+"}
+{"mask":"a+8477462660a8+/0/.","out":"a+8477462660a8+/0/."}
+{"mask":" a+*+840+Z0901/\"4+84_44Z ","out":" a+*+840+Z0901/\"4+84_44Z "}
+{"mask":"@ 090a@1\"84023548-😀4@0Z\"_ Z","out":"@ 090a@1\"84023548-😀4@0Z\"_ Z"}
+{"mask":".a8_09084679943476940900901é\\\u0000Z","out":".a8_09084679943476940900901é\\\u0000Z"}
+{"mask":"84.vn@*@0-b+@0691149410397* *Đ12345678","out":"84.vn@*@0-b+@0691149410397* *Đ12345678"}
+{"mask":"a😀Z:090a","out":"a😀Z:090a"}
+{"mask":"😀Z:Đ a112345678x@y.090b84-.vnZ.\\\"84","out":"😀Z:Đ a1***@***\\\"84"}
+{"mask":"_0541875871\\*+84/-Z/84 ","out":"_0541***\\*+84/-Z/84 "}
+{"mask":"12345678.090_.05669066 b@\u0000@/","out":"12345678.090_.05669066 b@\u0000@/"}
+{"mask":".vn\"090Đ@4Đ12345678é4Z.vn8.vn841","out":".vn\"090Đ@4Đ12345678é4Z.vn8.vn841"}
+{"mask":"08 b\"8461069769538:4\n0_: 12345678 4b","out":"08 b\"84610697***:4\n0_: 12345678 4b"}
+{"mask":"_@ x@y._\\+@b\\+84366049607+84éx@y.a@😀","out":"_@ x@***@***\\+@b\\+843***+84éx@***@***@😀"}
+{"mask":"😀:__é840+8480603493x@y.a:Z\\","out":"😀:__é84***@***:Z\\"}
+{"mask":":_a-.-é😀0174211048907","out":":_a-.-é😀0174211048907"}
+{"mask":"\"😀84090abĐ848498071548128+a+84@","out":"\"😀84090abĐ8484980715***+a+84@"}
+{"mask":"_-bb\\*😀Đ@4842821986-12345678a\n","out":"_-bb\\*😀Đ@4842821986-12345678a\n"}
+{"mask":" a+12345678+8481999083090x@y.é","out":" a+12345678+8481999083090x@y.é"}
+{"mask":"*0901a__é+.vn\u00008\n.vn","out":"*0901a__é+.vn\u00008\n.vn"}
+{"mask":"x@y.+844453067\n.vn😀é/","out":"x@y.+844453067\n.vn😀é/"}
+{"mask":"\" :1.vn/:b84022221\"","out":"\" :1.vn/:b84022221\""}
+{"mask":".vné.vn1/*b+Đ8@x@y.😀Đ.vn0","out":".vné.vn1/*b+Đ8@x@y.😀Đ.vn0"}
+{"mask":"484\n\\bĐ\n\\ \\12345678","out":"484\n\\bĐ\n\\ \\12345678"}
+{"mask":"*88a402765441666😀8:😀0é_😀","out":"*88a40276***😀8:😀0é_😀"}
+{"mask":"\u0000+8435586698110*b\\*Z090_","out":"\u0000+8435586698110*b\\*Z090_"}
+{"mask":"-84@123456788a\"\u0000+8415673631\"\nx@y. ","out":"-84@123456788a\"\u0000+841***\"\nx@y. "}
+{"mask":"\"1Z1 *+84.vn","out":"\"1Z1 *+84.vn"}
+{"mask":"010387854\"14b .vn","out":"0103***\"14b .vn"}
+{"mask":"_/😀/*843160586090*+84 *Z\u00008_","out":"_/😀/*8431****+84 *Z\u00008_"}
+{"mask":"090b--b0","out":"090b--b0"}
+{"mask":"_é+84\"@@//:81090+84:\u0000","out":"_é+84\"@@//:81090+84:\u0000"}
+{"mask":"😀 \u0000 é8412345678Đ484 84-","out":"😀 \u0000 é8412***Đ484 84-"}
+{"mask":"Z4+84*+84.vn.vn😀éb1 0","out":"Z4+84*+84.vn.vn😀éb1 0"}
+{"mask":"\u0000-\"é/a.vné.a_+845127772280Z.1\\😀12345678-","out":"\u0000-\"é/a.vné.a_+845127772280Z.1\\😀12345678-"}
+{"mask":"090b_😀090/84533740792416 +848@+8😀84","out":"090b_😀090/84533740792416 +848@+8😀84"}
+{"mask":"*x@y.@4 é:😀0908\"\"090a+841","out":"*x@y.@4 é:😀0908\"\"090a+841"}
+{"mask":"+éa\"*:aéa84","out":"+éa\"*:aéa84"}
+{"mask":"/+é a1\n+é. x@y.+","out":"/+é a1\n+é. x@y.+"}
+{"mask":"😀\"_:bĐ-a a+8484@x@y..vna/+84b","out":"😀\"_:bĐ-a a+8484@x@***@***/+84b"}
+{"mask":"090\\84\u0000é\"Đ._\".+84969887811286\".😀@+84","out":"090\\84\u0000é\"Đ._\".+84969887811286\".😀@+84"}
+{"mask":"090.vn0900080716328Zx@y.\"é","out":"090.vn0900080716328Zx@y.\"é"}
+{"mask":" 840\\_0+84/ 😀0.vn","out":" 840\\_0+84/ 😀0.vn"}
+{"mask":"+84+84301726174.vn😀+84x@y. Đ-","out":"+84+843***.vn😀+84x@y. Đ-"}
+{"mask":"0é\n\"ĐĐb1x@y.845237557330😀_😀","out":"0é\n\"ĐĐb1***@***😀_😀"}
+{"mask":"aaĐ0@/a./b+84\"\"x@y.","out":"aaĐ0@/a./b+84\"\"x@y."}
+{"mask":"a090*x@y.é.\u0000:12345678@+84./1 4.😀 ","out":"a090*x@y.é.\u0000:12345678@+84./1 4.😀 "}
+{"mask":"*Đ.vn+Z\"084+*😀_.112345678","out":"*Đ.vn+Z\"084+*😀_.112345678"}
+{"mask":"\u0000 @\"","out":"\u0000 @\""}
+{"mask":" 090 😀*101+031058727-b*+84:.4.","out":" 090 😀*101+0310***-b*+84:.4."}
+{"mask":"8ĐZ01747019183😀a.vn84\"+8484","out":"8ĐZ0174***😀a.vn84\"+8484"}
+{"mask":"@*090b84*\u0000😀","out":"@*090b84*\u0000😀"}
+{"mask":"\n44*_12345678+84755425733😀\n0 0\u0000*","out":"\n44*_12345678+847***😀\n0 0\u0000*"}
+{"mask":":-0Z44Đ.vn12345678_","out":":-0Z44Đ.vn12345678_"}
+{"mask":"\u0000\u000084+0900904184961417550@b/\"40","out":"\u0000\u000084+090090418496***@b/\"40"}
+{"mask":"+Đ+@_ Za:090+840975145:é:ba_","out":"+Đ+@_ Za:090+840975145:é:ba_"}
+{"mask":"*\"Z\\/Z@/090\"+848.vn\u0000\u0000a","out":"*\"Z\\/Z@/090\"+848.vn\u0000\u0000a"}
+{"mask":"+\n4\naZ090a+","out":"+\n4\naZ090a+"}
+{"mask":" .vn/b09012345678*\\08Đ","out":" .vn/b0901****\\08Đ"}
+{"mask":" 12345678090123456781aĐ\"\n04123245218:4:Z+84\"b","out":" 12345678090123456781aĐ\"\n0412***:4:Z+84\"b"}
+{"mask":"😀 *a_é*\n.vn","out":"😀 *a_é*\n.vn"}
+{"mask":"*x@y.44😀Đ8 Z84😀a","out":"*x@***@***😀Đ8 Z84😀a"}
+{"mask":"08090\n84\n*1+84\\","out":"08090\n84\n*1+84\\"}
+{"mask":"14-\"b8\u0000-090+841406438\n.vn .0😀4","out":"14-\"b8\u0000-090+841406438\n.vn .0😀4"}
+{"mask":"é*+b12345678\\\n _014799043x@y.x@y.","out":"é*+b12345678\\\n _0***@***@y."}
+{"mask":"09012345678184117231397-+\"0","out":"0901234567818411***-+\"0"}
+{"mask":"/\n84+84.0.4Đ","out":"/\n84+84.0.4Đ"}
+{"mask":"Z\\84\\-é090@\"84 \"","out":"Z\\84\\-é090@\"84 \""}
+{"mask":"*\u00001a090\u0000  00963999 -@😀@+.vn","out":"*\u00001a090\u0000  00963999 -@😀@+.vn"}
+{"mask":"Zé/.vn +849725866090 1Đ","out":"Zé/.vn +849*** 1Đ"}
+{"mask":"é1aZ12345678Z100900","out":"é1aZ12345678Z100900"}
+{"mask":"84:+8406516040+84x@y.+84Z\n\n8","out":"84:+840***+84x@y.+84Z\n\n8"}
+{"mask":"@8x@y.+8484090\n/ 84-Z😀.vnx@y.é/","out":"@8x@y.+8484090\n/ 84-Z😀.vnx@y.é/"}
+{"mask":".vnZx@y.\\Z.vn123456784 \u0000 0827366513006:.vn.vn","out":".vnZx@y.\\Z.vn123456784 \u0000 0827366513006:.vn.vn"}
+{"mask":"@é84 \néx@y.\"@","out":"@é84 \néx@y.\"@"}
+{"mask":"\" \"84925389116\n","out":"\" \"8492***\n"}
+{"mask":"é84Đ\\@\u0000@😀Z-+84","out":"é84Đ\\@\u0000@😀Z-+84"}
+{"mask":"090Z@-12345678_Z.**..\u0000","out":"090Z@-12345678_Z.**..\u0000"}
+{"mask":"Đ.884657195096\n/0\n0","out":"Đ.88465***\n/0\n0"}
+{"mask":"/1+84\".vn :x@y.aZ-090a","out":"/1+84\".vn :x@***@***"}
+{"mask":"Z4😀a8469558866926.","out":"Z4😀a8469558866926."}
+{"mask":"8433548032\".Đ+😀","out":"8433***\".Đ+😀"}
+{"mask":"😀x@y.\"-","out":"😀x@y.\"-"}
+{"mask":"a4 *\n😀/ _84\u00004/ /\\*+","out":"a4 *\n😀/ _84\u00004/ /\\*+"}
+{"mask":"++4+.vn@ -+8420433854","out":"++4+.vn@ -+842***"}
+{"mask":"4\n  :06336909753a -","out":"4\n  :06336909753a -"}
+{"mask":"8\n aĐ\n-090842809165😀1-\"😀","out":"8\n aĐ\n-090842***😀1-\"😀"}
+{"mask":":b_\u0000*1\n4Đ.vn+84463220\n8.vn+x@y.\u00004😀1b","out":":b_\u0000*1\n4Đ.vn+84463220\n8.vn+x@y.\u00004😀1b"}
+{"mask":"0786514092_","out":"0786514092_"}
+{"mask":"+84\u00000657750853@bZ\u000012345678-x@y.😀+","out":"+84\u00000657***@bZ\u000012345678-x@y.😀+"}
+{"mask":"884\".vn+é\\\n😀\"a+8482935109:12345678-Đx@y.","out":"884\".vn+é\\\n😀\"a+848***:12345678-Đx@y."}
+{"mask":"84.vn0900😀+848.. *x@y.\nx@y. Đ0a/ ","out":"84.vn0900😀+848.. *x@y.\nx@y. Đ0a/ "}
+{"mask":"@\u0000\n😀_","out":"@\u0000\n😀_"}
+{"mask":" 12345678\n\\@84+84127131549\" +84\"4/","out":" 12345678\n\\@84+841***\" +84\"4/"}
+{"mask":"x@y.é@.😀14 Đ.vn:.x@y.","out":"x@y.é@.😀14 Đ.vn:.x@y."}
+{"mask":"48x@y.\\ \\*1*","out":"48x@y.\\ \\*1*"}
+{"mask":"","out":""}
+{"mask":"1234567812345678b","out":"1234567812345678b"}
+{"mask":"\"8041039871284:+é+84-484.x@y.4","out":"\"80410398***:+é+8***@***"}
+{"mask":"b8*._ĐĐ@","out":"b8*._ĐĐ@"}
+{"mask":"b*-😀-😀-12345678 :0.😀8.\"_+1:*","out":"b*-😀-😀-12345678 :0.😀8.\"_+1:*"}
+{"mask":"8 +84_ 0Đ😀é12345678","out":"8 +84_ 0Đ😀é12345678"}
+{"mask":"-12345678/\n84:4","out":"-12345678/\n84:4"}
+{"mask":"0\"😀+812345678\\ .\".x@y. + ","out":"0\"😀+812345678\\ .\".x@y. + "}
+{"mask":"011825748535@\"*","out":"011825748535@\"*"}
+{"mask":"b\\.vn_Đ84","out":"b\\.vn_Đ84"}
+{"mask":"08897483581é08 ","out":"0889***é08 "}
+{"mask":".*\"😀é. x@y.1\u00008Z","out":".*\"😀é. x@***@***\u00008Z"}
+{"mask":" é.vn8.:.vnZ0@+.Đ\u0000","out":" é.vn8.:.vnZ0@+.Đ\u0000"}
+{"mask":"@\\12345678.vn@😀Đba","out":"@\\12345678.vn@😀Đba"}
+{"mask":"\n 090\u000084x@y.\"-12345678","out":"\n 090\u000084x@y.\"-12345678"}
+{"mask":"\\\\112345678 ","out":"\\\\112345678 "}
+{"mask":"b  \u000012345678\\\u0000","out":"b  \u000012345678\\\u0000"}
+{"mask":".vn\\x@y.a4","out":".vn\\x@***@***"}
+{"mask":"03150633212345678Đ\"+ZéĐ841Đ8","out":"03150633212345678Đ\"+ZéĐ841Đ8"}
+{"mask":"\n4\\b+845831972404\u0000a\\84.","out":"\n4\\b+845***\u0000a\\84."}
+{"mask":"12345678é/😀/x@y.12345678.é-8a 0\\\n_112345678","out":"12345678é/😀/x@***@***é-8a 0\\\n_112345678"}
+{"mask":" Đx@y.+  *b/.vn 4090","out":" Đx@y.+  *b/.vn 4090"}
+{"mask":" 841+x@y.Za+8457336587290 Đ.vnĐ_/\n:x@y.","out":" 84***@***+8457336587290 Đ.vnĐ_/\n:x@y."}
+{"mask":"Z","out":"Z"}
+{"mask":".12345678/\n/-:😀:/84é4Za123456784","out":".12345678/\n/-:😀:/84é4Za123456784"}
+{"mask":"00+84166262.vn😀 0 \"x@y.x@y.+84:","out":"00+84166262.vn😀 0 \"x@***@***@y.+84:"}
+{"mask":"b1 _+\u00004Z+\"","out":"b1 _+\u00004Z+\""}
+{"mask":"a/8\"8b\n-Z\u0000\\\"","out":"a/8\"8b\n-Z\u0000\\\""}
+{"mask":"a\u0000+844-😀é\u0000Zb+8424974612.0bZ\u00001090\n","out":"a\u0000+844-😀é\u0000Zb+842***.0bZ\u00001090\n"}
+{"mask":".vn.vn0 8484Đ8465223873753418409012345678x@y.é","out":".vn.vn0 8484Đ8465223873753418409012345678x@y.é"}
+{"mask":"\u00001234567812345678b+84 a\n\n12345678éx@y.😀.vn","out":"\u00001234567812345678b+84 a\n\n12345678éx@y.😀.vn"}
+{"mask":"Z😀01.vn+84\nx@y.0971927@:Đ_","out":"Z😀01.vn+84\nx@***@***@:Đ_"}
+{"mask":". \u0000\"_","out":". \u0000\"_"}
+{"mask":"\"  \nb\":/\n.123456781","out":"\"  \nb\":/\n.123456781"}
+{"mask":"1+éZ18é:+8412228747690Đ Đ/x@y.","out":"1+éZ18é:+8412228747690Đ Đ/x@y."}
+{"mask":"Z+84563271656755","out":"Z+84563271656755"}
+{"mask":"84b\"x@y.+8461561484 -_\n\"1b\n+8412345678","out":"84b\"x@y.+846*** -_\n\"1b\n+841***"}
+{"mask":"4\"Z09084324865@ 090+ 884","out":"4\"Z0908***@ 090+ 884"}
+{"mask":"84740901264\"\u0000","out":"8474***\"\u0000"}
+{"mask":"8\\+@4😀a x@y.b\n","out":"8\\+@4😀a x@***@***\n"}
+{"mask":"x@y.é01😀81234567818b884Z.090@","out":"x@y.é01😀81234567818b884Z.090@"}
+{"mask":"84051522818","out":"8405***"}
+{"mask":"0😀+84+-\"-é+84902240603140 . @:\"a4é","out":"0😀+84+-\"-é+8490224*** . @:\"a4é"}
+{"mask":"_8+84Z8485973581920/Đ","out":"_8+84Z8485973581920/Đ"}
+{"mask":"8447506469aZ\n40@.","out":"8447506469aZ\n40@."}
+{"mask":"+840@_848082629","out":"+840@_848082629"}
+{"mask":"14 \\08718734294Đ\u0000x@y.\n/a\nĐ\".\\","out":"14 \\0871***Đ\u0000x@y.\n/a\nĐ\".\\"}
+{"mask":"090/015258422881a@*1\u0000\n\\\n4\\","out":"090/015258422881a@*1\u0000\n\\\n4\\"}
+{"mask":"x@y.:+4+84920116_","out":"x@y.:+4+84920116_"}
+{"mask":"+84763572655x@y.😀_:\na+84@😀\n","out":"+84763572655x@y.😀_:\na+84@😀\n"}
+{"mask":"é4\\:*\"1-+84*a-","out":"é4\\:*\"1-+84*a-"}
+{"mask":"_bZ07809704840908412345678.vn0é\u0000Z:","out":"_bZ0780970484090841***.vn0é\u0000Z:"}
+{"mask":"0@8.vné1.4+09012345678123456781","out":"0@***@***é1.4+09012345678123456781"}
+{"mask":"é\" 12345678/_+é\\: +848101542@_ *1","out":"é\" 12345678/_+é\\: +848101542@_ *1"}
+{"mask":"/bx@y. -844:Z8485941734326","out":"/bx@y. -844:Z8485941734326"}
+{"mask":"4++.vn\u0000","out":"4++.vn\u0000"}
+{"mask":"1- b+Z+x@y.","out":"1- b+Z+x@y."}
+{"mask":"4066124516+.\nx@y._é4","out":"40661***+.\nx@***@***é4"}
+{"mask":"-412345678/_48 *\u0000\\\"\u0000","out":"-412345678/_48 *\u0000\\\"\u0000"}
+{"mask":"😀 é@x@y./\\:","out":"😀 é@x@y./\\:"}
+{"mask":"+84090x@y. 012345678+841*.\n_*_.Z8","out":"+84090x@y. 0123***+841*.\n_*_.Z8"}
+{"mask":"\u00008 840046915887","out":"\u00008 8400***"}
+{"mask":".4.1\n 0429790_a1 😀.vn:@+844","out":".4.1\n 0429790_a1 😀.vn:@+844"}
+{"mask":"\\b@b*090+84x@y.8:Đ123456780.vn090/+8812345678","out":"\\b@b*09***@***:Đ123456780.vn090/+8812345678"}
+{"mask":"40:0\n\"","out":"40:0\n\""}
+{"mask":"\" é","out":"\" é"}
+{"mask":".😀é\u0000.vnx@y.1234567848+84344231:12345678@Zb","out":".😀é\u0000.v***@***+84344231:12345678@Zb"}
+{"mask":"_+84424174020406@090","out":"_+84424174020406@090"}
+{"mask":"a1\u0000\n8/8+84*.vn 84636081189294a14é/12345678","out":"a1\u0000\n8/8+84*.vn 84636081189294a14é/12345678"}
+{"mask":"a0348413774","out":"a0348***"}
+{"mask":" +840:a+8471830793.vn123456780090","out":" +840:a+847***.vn123456780090"}
+{"mask":"0611832","out":"0611832"}
+{"mask":"a4:_.vn4\"+84Zx@y.:/","out":"a4:_.vn4\"+84Zx@y.:/"}
+{"mask":"+84é/","out":"+84é/"}
+{"mask":"\"01\u0000😀841413368@+84","out":"\"01\u0000😀841413368@+84"}
+{"mask":"b040512604125+841_\u0000😀84Z","out":"b040512***+841_\u0000😀84Z"}
+{"mask":"+84.vn- \n__","out":"+84.vn- \n__"}
+{"mask":"Đ\u000012345678@:8+8464182841693Đ@090/1090\"\\","out":"Đ\u000012345678@:8+8464182841693Đ@090/1090\"\\"}
+{"mask":"/😀\\x@y.123456788463024424\u0000:\u0000 😀 090090. ","out":"/😀\\x@***@***\u0000:\u0000 😀 090090. "}
+{"mask":"4Đ ĐĐ 0","out":"4Đ ĐĐ 0"}
+{"mask":"Đ+84Đ:","out":"Đ+84Đ:"}
+{"mask":" \n090-4+84@Za.\":1","out":" \n090-4+84@Za.\":1"}
+{"mask":"090090841718715758a.é.\"8 \n090_","out":"090090841718715758a.é.\"8 \n090_"}
+{"mask":"_+84@.vn090/4 ","out":"_+84@.vn090/4 "}
+{"mask":"48 x@y.1.vn+8407981697279\n+8090Z1","out":"48 x@***@***+840798***\n+8090Z1"}
+{"mask":"1/:\n.vn4\"0904@@@é\n","out":"1/:\n.vn4\"0904@@@é\n"}
+{"mask":"Z0\\04138877357471\"","out":"Z0\\04138877357471\""}
+{"mask":"-1aa\n8Z \\+841695533432064b","out":"-1aa\n8Z \\+841695533432064b"}
+{"mask":"_*aé+8424760792460Z8+844a\" \\a8","out":"_*aé+8424760792460Z8+844a\" \\a8"}
+{"mask":"09084343616329/12345678_:😀/ -","out":"0908434***/12345678_:😀/ -"}
+{"mask":".\"81:ax@y. ĐZ++846067635759","out":".\"81:ax@y. ĐZ++846***"}
+{"mask":"\\a+840891936371éĐ090.vn*a ","out":"\\a+840***éĐ090.vn*a "}
+{"mask":"+84b4😀069591279*-","out":"+84b4😀0695****-"}
+{"mask":" _x@y. Đ","out":" _x@y. Đ"}
+{"mask":"184_0*_12345678 😀-*@*84x@y.😀/","out":"184_0*_12345678 😀-*@*84x@y.😀/"}
+{"mask":"-b:/*_","out":"-b:/*_"}
+{"mask":"84\\4  Zé_\n+84090_\u0000\\ *\\4a","out":"84\\4  Zé_\n+84090_\u0000\\ *\\4a"}
+{"mask":"😀4_090x@y.\n 1","out":"😀4_090x@y.\n 1"}
+{"mask":" b*84893292012339","out":" b*84893292012339"}
+{"mask":"@+84\n.x@y.é12345678\u000012345678\u0000/84","out":"@+84\n.x@y.é12345678\u000012345678\u0000/84"}
+{"mask":"\\.1 aé\"::\"090","out":"\\.1 aé\"::\"090"}
+{"mask":" é4+84x@y.\\14😀048837040*_+\"__é","out":" é4+84x@y.\\14😀0488****_+\"__é"}
+{"mask":": Z1a.844b090090843366201964\n-/12345678:\\/.vn/","out":": Z1a.844b0900908433***\n-/12345678:\\/.vn/"}
+{"mask":"  \"b@-\n1/Đ.vné\"4","out":"  \"b@-\n1/Đ.vné\"4"}
+{"mask":"\u0000+842867158611ba+84Z","out":"\u0000+842867158611ba+84Z"}
+{"mask":"0a.8\n045685440344+_+012345678","out":"0a.8\n045685440344+_+0123***"}
+{"level":"info","message":"delivery failed for +84901234567","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"INFO\",\"message\":\"delivery failed for +849***\"}"}
+{"level":"warn","message":"😀","name":null,"stack":null,"ctx":"{\"phone\":\"0901234567\",\"sellerEmail\":\"a@b.test\",\"refreshToken\":\"abc\",\"op\":\"y\"}","err":false,"out":"{\"phone\":\"[redacted]\",\"sellerEmail\":\"[redacted]\",\"refreshToken\":\"[redacted]\",\"op\":\"y\",\"severity\":\"WARNING\",\"message\":\"😀\"}"}
+{"level":"warn","message":"boom","name":null,"stack":null,"ctx":"{\"note\":\"ring +84901234567 or mail bob@example.test\"}","err":false,"out":"{\"note\":\"ring +849*** or mail bo***@***\",\"severity\":\"WARNING\",\"message\":\"boom\"}"}
+{"level":"warn","message":"x@y.vn0901234567","name":null,"stack":null,"ctx":"{\"seller\":{\"id\":\"s1\",\"phone\":\"0901234567\"}}","err":false,"out":"{\"seller\":{\"id\":\"s1\",\"phone\":\"[redacted]\"},\"severity\":\"WARNING\",\"message\":\"x@***@***\"}"}
+{"level":"info","message":"0\"4Đ\u0000éZ\\","name":null,"stack":null,"ctx":"{\"message\":\"context message\",\"severity\":\"low\",\"@type\":\"nonsense\",\"op\":\"kept\"}","err":false,"out":"{\"message\":\"0\\\"4Đ\\u0000éZ\\\\\",\"severity\":\"INFO\",\"@type\":\"nonsense\",\"op\":\"kept\"}"}
+{"level":"error","message":"","name":null,"stack":null,"ctx":"{\"stack_trace\":\"mine\",\"errorName\":\"mine\",\"digest\":\"mine\"}","err":true,"out":"{\"stack_trace\":\"mine\",\"errorName\":\"mine\",\"digest\":\"mine\",\"severity\":\"ERROR\",\"message\":\"\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":"line one\nline two","name":null,"stack":null,"ctx":"{\"b\":1,\"2\":{\"b\":1,\"1\":2},\"1\":0,\"__proto__\":{\"x\":1},\"a\":{\"__proto__\":5}}","err":false,"out":"{\"1\":0,\"2\":{\"1\":2,\"b\":1},\"b\":1,\"a\":{},\"severity\":\"INFO\",\"message\":\"line one\\nline two\"}"}
+{"level":"error","message":"@+840","name":"Error","stack":"at 0901234567 bob@example.test","ctx":"{\"a\":{\"b\":{\"c\":{\"d\":1},\"e\":[],\"f\":null,\"g\":\"x@y.zz\",\"h\":7}}}","err":true,"out":"{\"a\":{\"b\":{\"c\":\"[depth]\",\"e\":\"[depth]\",\"f\":null,\"g\":\"x@***@***\",\"h\":7}},\"severity\":\"ERROR\",\"message\":\"@+840\",\"stack_trace\":\"at 0901*** bo***@***\",\"errorName\":\"Error\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":"bob@example.test","name":null,"stack":null,"ctx":"{\"l\":[[0],[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19],[20],[21],[22],[23],[24],[25],[26],[27],[28],[29]]}","err":false,"out":"{\"l\":[[0],[1],[2],[3],[4],[5],[6],[7],[8],[9],[10],[11],[12],[13],[14],[15],[16],[17],[18],[19]],\"severity\":\"INFO\",\"message\":\"bo***@***\"}"}
+{"level":"error","message":"bob@example.test","name":"","stack":"at 0901234567 bob@example.test","ctx":"{\"10\":-1.5,\"SSN\":\"12345678@Z a_/0\",\"phone\":{\"apiKey\":{\"-1\":[{\"stack_trace\":[\"\",0,\"0901234567\",false,1e+21,1e-7,0,\"bob@example.test\",\"bob@example.test\",\"Z 090123456788:x@y.1\",\"bob@example.test\",null,null,null,1e+21,\"0901234567\",true,\"\",\"0901234567\",9007199254740992,9007199254740992,true,1e+21],\"seller\":-1.5}],\"id\":\"0901234567\"}},\"@type\":[]}","err":true,"out":"{\"10\":-1.5,\"SSN\":\"[redacted]\",\"phone\":\"[redacted]\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\",\"severity\":\"ERROR\",\"message\":\"bo***@***\",\"stack_trace\":\"at 0901*** bo***@***\"}"}
+{"level":"info","message":"bob@example.test","name":null,"stack":null,"ctx":"{\"4294967295\":{\"secret\":{\"é\":[{},\"bob@example.test\",{\"apiKey\":{\"0\":true,\"jwt\":1e-7,\"password\":9007199254740992,\"seller\":\"\"},\"SSN\":{},\"paſsword\":\"bob@example.test\",\"-1\":9007199254740992}],\"severity\":\"0901234567\",\"seller\":true}},\"errorName\":1e-7,\"007\":{\"message\":{}},\"op\":{\"10\":null,\"seller\":false}}","err":false,"out":"{\"4294967295\":{\"secret\":\"[redacted]\"},\"errorName\":1e-7,\"007\":{\"message\":{}},\"op\":{\"10\":null,\"seller\":false},\"severity\":\"INFO\",\"message\":\"bo***@***\"}"}
+{"level":"info","message":"bob@example.test","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"INFO\",\"message\":\"bo***@***\"}"}
+{"level":"error","message":"boom","name":"Error","stack":"Error: boom\n    at f (/x.ts:1:2)","ctx":"{\"api-key\":null,\"Set-Cookie\":12000000,\"credentials\":{\"toKen\":{\"refreshToken\":{},\"é\":{\"API_KEY\":[{\"stack_trace\":0,\"TOKENS\":-1.5,\"toJSON\":-1.5,\"seller\":true}]}}}}","err":true,"out":"{\"api-key\":null,\"Set-Cookie\":\"[redacted]\",\"credentials\":\"[redacted]\",\"severity\":\"ERROR\",\"message\":\"boom\",\"stack_trace\":\"Error: boom\\n    at f (/x.ts:1:2)\",\"errorName\":\"Error\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"x@y.vn0901234567","name":"Error","stack":null,"ctx":"{\"credentials\":{}}","err":true,"out":"{\"credentials\":\"[redacted]\",\"severity\":\"ERROR\",\"message\":\"x@***@***\",\"errorName\":\"Error\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":"line one\nline two","name":null,"stack":null,"ctx":"{\"10\":{},\"é\":0}","err":false,"out":"{\"10\":{},\"é\":0,\"severity\":\"INFO\",\"message\":\"line one\\nline two\"}"}
+{"level":"error","message":"line one\nline two","name":"Error","stack":"","ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"line one\\nline two\",\"errorName\":\"Error\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"boom","name":null,"stack":null,"ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"boom\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"","name":null,"stack":null,"ctx":"{\"SSN\":9007199254740992,\"paſsword\":[{\"1\":[[9007199254740992,{\"SSN\":false,\"note\":true}],{}]},{\"errorName\":\"\",\"é\":false,\"salted\":[\"0901234567\",[{\"severity\":\"0901234567\"},-1.5,[9007199254740992,false,1e+21]]]}],\"007\":[1e+21,1e+21,[]],\"phone\":{\"jwt\":1e+21}}","err":true,"out":"{\"SSN\":\"[redacted]\",\"paſsword\":[{\"1\":\"[depth]\"},{\"errorName\":\"\",\"é\":false,\"salted\":\"[redacted]\"}],\"007\":[1e+21,1e+21,[]],\"phone\":\"[redacted]\",\"severity\":\"ERROR\",\"message\":\"\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"warn","message":"line one\nline two","name":null,"stack":null,"ctx":"{\"é\":{\"API_KEY\":[[12000000,9007199254740992]],\"message\":true},\"errorName\":null,\"api-key\":-1.5}","err":false,"out":"{\"é\":{\"API_KEY\":\"[redacted]\",\"message\":true},\"errorName\":null,\"api-key\":-1.5,\"severity\":\"WARNING\",\"message\":\"line one\\nline two\"}"}
+{"level":"error","message":"line one\nline two","name":"","stack":": line one\nline two\n    at f (/x.ts:1:2)","ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"line one\\nline two\",\"stack_trace\":\": line one\\nline two\\n    at f (/x.ts:1:2)\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":" *\"","name":"a@b.test","stack":"","ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\" *\\\"\",\"errorName\":\"a@b.test\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"\\ 0901234567","name":null,"stack":null,"ctx":"{\"constructor\":{\"Set-Cookie\":-1.5},\"id\":1e-7}","err":true,"out":"{\"constructor\":{\"Set-Cookie\":\"[redacted]\"},\"id\":1e-7,\"severity\":\"ERROR\",\"message\":\"\\\\ 0901***\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"8😀  0901234567","name":null,"stack":null,"ctx":"{\"\":{\"stack_trace\":\"\\u0000 ax@y.\\\\\"}}","err":true,"out":"{\"\":{\"stack_trace\":\"\\u0000 ax@y.\\\\\"},\"severity\":\"ERROR\",\"message\":\"8😀  0901***\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"warn","message":"","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"WARNING\",\"message\":\"\"}"}
+{"level":"info","message":"b@","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"INFO\",\"message\":\"b@\"}"}
+{"level":"warn","message":"boom","name":null,"stack":null,"ctx":"{\"password\":0}","err":false,"out":"{\"password\":\"[redacted]\",\"severity\":\"WARNING\",\"message\":\"boom\"}"}
+{"level":"error","message":"","name":"Error","stack":"","ctx":"{\"paſsword\":1e+21}","err":true,"out":"{\"paſsword\":1e+21,\"severity\":\"ERROR\",\"message\":\"Error\",\"errorName\":\"Error\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":"delivery failed for +84901234567","name":null,"stack":null,"ctx":"{\"é\":-1.5}","err":false,"out":"{\"é\":-1.5,\"severity\":\"INFO\",\"message\":\"delivery failed for +849***\"}"}
+{"level":"info","message":"x@y. 12345678é 0901234567","name":null,"stack":null,"ctx":"{\"SSN\":[],\"seller\":[{}]}","err":false,"out":"{\"SSN\":\"[redacted]\",\"seller\":[{}],\"severity\":\"INFO\",\"message\":\"x@y. 12345678é 0901***\"}"}
+{"level":"error","message":"","name":null,"stack":null,"ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"warn","message":"delivery failed for +84901234567","name":null,"stack":null,"ctx":"{\"4294967294\":true}","err":false,"out":"{\"4294967294\":true,\"severity\":\"WARNING\",\"message\":\"delivery failed for +849***\"}"}
+{"level":"error","message":"-1 0901234567","name":"DbError","stack":"DbError: -1 0901234567\n    at f (/x.ts:1:2)","ctx":"{\"0\":1e-7,\"note\":{\"api-key\":false,\"SSN\":\".x@y.\\\"\"}}","err":true,"out":"{\"0\":1e-7,\"note\":{\"api-key\":false,\"SSN\":\"[redacted]\"},\"severity\":\"ERROR\",\"message\":\"-1 0901***\",\"stack_trace\":\"DbError: -1 0901***\\n    at f (/x.ts:1:2)\",\"errorName\":\"DbError\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"delivery failed for +84901234567","name":"Error","stack":null,"ctx":"{\"password\":[{},[]]}","err":true,"out":"{\"password\":\"[redacted]\",\"severity\":\"ERROR\",\"message\":\"delivery failed for +849***\",\"errorName\":\"Error\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"x@y.vn0901234567","name":"a@b.test","stack":null,"ctx":"{\"api-key\":{}}","err":true,"out":"{\"api-key\":{},\"severity\":\"ERROR\",\"message\":\"x@***@***\",\"errorName\":\"a@b.test\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":"","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"INFO\",\"message\":\"\"}"}
+{"level":"error","message":"boom","name":"TypeError","stack":"TypeError: boom\n    at f (/x.ts:1:2)","ctx":"{\"password\":{\"credentials\":false,\"hotpot\":[{}]},\"credentials\":9007199254740992}","err":true,"out":"{\"password\":\"[redacted]\",\"credentials\":\"[redacted]\",\"severity\":\"ERROR\",\"message\":\"boom\",\"stack_trace\":\"TypeError: boom\\n    at f (/x.ts:1:2)\",\"errorName\":\"TypeError\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":"boom","name":null,"stack":null,"ctx":"{\"api-key\":12000000}","err":false,"out":"{\"api-key\":12000000,\"severity\":\"INFO\",\"message\":\"boom\"}"}
+{"level":"warn","message":"","name":null,"stack":null,"ctx":"{\"jwt\":{\"007\":\"bob@example.test\",\"-1\":{\"message\":[[12000000,[null,\"\",-1.5],{\"jwt\":true,\"PassPort\":true}]],\"@type\":{\"\":0,\"-1\":{\"digest\":[1e+21],\"note\":{\"sellerEmail\":null,\"PassPort\":0,\"refreshToken\":1e+21},\"message\":{\"Authorization\":\"bob@example.test\",\"credentials\":9007199254740992},\"toKen\":[12000000]},\"toJSON\":\"\",\"severity\":{\"0\":[9007199254740992,\"0901234567\",9007199254740992,\"0901234567\",1e+21,null,true,1e+21,12000000,-1.5,true,\"\",1e+21,12000000,\"0901234567\",\"\",1e+21,12000000,1e+21,null,0,1e+21,1e+21],\"SSN\":{\"api-key\":9007199254740992},\"4294967295\":[],\"phone\":9007199254740992}}},\"Set-Cookie\":{\"severity\":[]}},\"\":9007199254740992}","err":false,"out":"{\"jwt\":\"[redacted]\",\"\":9007199254740992,\"severity\":\"WARNING\",\"message\":\"\"}"}
+{"level":"error","message":"@\\__ 0901234567","name":"a@b.test","stack":"at 0901234567 bob@example.test","ctx":"{\"errorName\":\"\"}","err":true,"out":"{\"errorName\":\"a@b.test\",\"severity\":\"ERROR\",\"message\":\"@\\\\__ 0901***\",\"stack_trace\":\"at 0901*** bo***@***\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":"delivery failed for +84901234567","name":null,"stack":null,"ctx":"{\"toKen\":{\"PassPort\":[[{}],{\"Authorization\":[{\"secret\":\"bob@example.test\"},{\"hotpot\":-1.5,\"SSN\":1e-7,\"seller\":0},true],\"-1\":null}],\"severity\":\"0901234567\"}}","err":false,"out":"{\"toKen\":{\"PassPort\":\"[redacted]\",\"severity\":\"0901***\"},\"severity\":\"INFO\",\"message\":\"delivery failed for +849***\"}"}
+{"level":"info","message":"delivery failed for +84901234567","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"INFO\",\"message\":\"delivery failed for +849***\"}"}
+{"level":"info","message":"bob@example.test","name":null,"stack":null,"ctx":"{\"1\":{},\"severity\":{}}","err":false,"out":"{\"1\":{},\"severity\":\"INFO\",\"message\":\"bo***@***\"}"}
+{"level":"error","message":"//4","name":null,"stack":null,"ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"//4\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"x@y.vn0901234567","name":"a@b.test","stack":"","ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"x@***@***\",\"errorName\":\"a@b.test\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"warn","message":"line one\nline two","name":null,"stack":null,"ctx":"{\"op\":9007199254740992,\"toKen\":{\"secret\":true,\"peppers\":{\"id\":[[-1.5,1e+21]]},\"jwt\":{}},\"stack_trace\":{\"passwd\":{\"4294967294\":{},\"TOKENS\":\"Đ\\n_ x@y.*  .\",\"é\":1e+21},\"secret\":{\"toJSON\":[{\"TOKENS\":[null,null,\"0901234567\"],\"jwt\":{\"stack_trace\":\"\",\"Authorization\":true},\"salted\":{\"apiKey\":1e-7}}]},\"toJSON\":\"bob@example.test\",\"API_KEY\":{\"0\":\"bob@example.test\",\"stack_trace\":1e-7,\"hotpot\":1e-7}},\"@type\":\"\"}","err":false,"out":"{\"op\":9007199254740992,\"toKen\":{\"secret\":\"[redacted]\",\"peppers\":\"[redacted]\",\"jwt\":\"[redacted]\"},\"stack_trace\":{\"passwd\":\"[redacted]\",\"secret\":\"[redacted]\",\"toJSON\":\"bo***@***\",\"API_KEY\":\"[redacted]\"},\"@type\":\"\",\"severity\":\"WARNING\",\"message\":\"line one\\nline two\"}"}
+{"level":"warn","message":"bob@example.test","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"WARNING\",\"message\":\"bo***@***\"}"}
+{"level":"error","message":"boom","name":"Error","stack":"at 0901234567 bob@example.test","ctx":"{\"__proto__\":[null]}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"boom\",\"stack_trace\":\"at 0901*** bo***@***\",\"errorName\":\"Error\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"\u00004@\u0000Đ:_8 b","name":null,"stack":null,"ctx":"{\"@type\":12000000,\"-1\":{},\"é\":-1.5,\"digest\":[[{\"phone\":{\"refreshToken\":\"\",\"peppers\":{\"digest\":9007199254740992,\"password\":1e+21,\"hotpot\":\"\",\"sellerEmail\":1e+21},\"salted\":false,\"seller\":{\"-1\":null,\"é\":null,\"@type\":9007199254740992,\"toKen\":9007199254740992}}}],[[]],\"090x@y.x@y.\\u00000Đx@y.. \"]}","err":true,"out":"{\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\",\"-1\":{},\"é\":-1.5,\"digest\":[[\"[depth]\"],[\"[depth]\"],\"09***@***@y.\\u00000Đx@***@*** \"],\"severity\":\"ERROR\",\"message\":\"\\u00004@\\u0000Đ:_8 b\"}"}
+{"level":"warn","message":"x@y.vn0901234567","name":null,"stack":null,"ctx":"{\"007\":{\"API_KEY\":[]},\"passwd\":1e-7}","err":false,"out":"{\"007\":{\"API_KEY\":\"[redacted]\"},\"passwd\":\"[redacted]\",\"severity\":\"WARNING\",\"message\":\"x@***@***\"}"}
+{"level":"error","message":"x@y.vn0901234567","name":"DbError","stack":"at 0901234567 bob@example.test","ctx":"{\"hotpot\":\"\",\"id\":\"0901234567\"}","err":true,"out":"{\"hotpot\":\"[redacted]\",\"id\":\"0901***\",\"severity\":\"ERROR\",\"message\":\"x@***@***\",\"stack_trace\":\"at 0901*** bo***@***\",\"errorName\":\"DbError\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"delivery failed for +84901234567","name":"Error","stack":"","ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"delivery failed for +849***\",\"errorName\":\"Error\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":"x@y.vn0901234567","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"INFO\",\"message\":\"x@***@***\"}"}
+{"level":"info","message":"line one\nline two","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"INFO\",\"message\":\"line one\\nline two\"}"}
+{"level":"error","message":"x@y.vn0901234567","name":"DbError","stack":"DbError: x@y.vn0901234567\n    at f (/x.ts:1:2)","ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"x@***@***\",\"stack_trace\":\"DbError: x@***@***\\n    at f (/x.ts:1:2)\",\"errorName\":\"DbError\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"delivery failed for +84901234567","name":"Error","stack":null,"ctx":"{\"api-key\":null,\"é\":\"\",\"-1\":{\"password\":12000000,\"api-key\":false,\"jwt\":\"\"}}","err":true,"out":"{\"api-key\":null,\"é\":\"\",\"-1\":{\"password\":\"[redacted]\",\"api-key\":false,\"jwt\":\"[redacted]\"},\"severity\":\"ERROR\",\"message\":\"delivery failed for +849***\",\"errorName\":\"Error\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":": /Z  0901234567","name":null,"stack":null,"ctx":"{\"seller\":{}}","err":false,"out":"{\"seller\":{},\"severity\":\"INFO\",\"message\":\": /Z  0901***\"}"}
+{"level":"warn","message":"x@y.vn0901234567","name":null,"stack":null,"ctx":"{\"4294967294\":{\"seller\":\" 84\\\\ +\\u0000.\\n.a.vn\"},\"peppers\":false}","err":false,"out":"{\"4294967294\":{\"seller\":\" 84\\\\ +\\u0000.\\n.a.vn\"},\"peppers\":\"[redacted]\",\"severity\":\"WARNING\",\"message\":\"x@***@***\"}"}
+{"level":"info","message":"line one\nline two","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"INFO\",\"message\":\"line one\\nline two\"}"}
+{"level":"error","message":"x@y.vn0901234567","name":"","stack":"","ctx":"{\"refreshToken\":{}}","err":true,"out":"{\"refreshToken\":\"[redacted]\",\"severity\":\"ERROR\",\"message\":\"x@***@***\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"boom","name":null,"stack":null,"ctx":"{\"1\":{},\"errorName\":[false],\"__proto__\":{\"__proto__\":[0]},\"seller\":{\"phone\":{},\"Set-Cookie\":[12000000,\"841\\\"b4Z/+84\"],\"toJSON\":{\"__proto__\":{\"é\":{\"phone\":{\"peppers\":0,\"jwt\":false},\"toJSON\":{\"seller\":12000000,\"digest\":\"\"}},\"salted\":null,\"constructor\":{\"note\":{},\"seller\":[true]},\"Authorization\":\"\"},\"phone\":12000000,\"toJSON\":{\"é\":false,\"message\":{}}}}}","err":true,"out":"{\"1\":{},\"errorName\":[false],\"seller\":{\"phone\":\"[redacted]\",\"Set-Cookie\":\"[redacted]\",\"toJSON\":{\"phone\":\"[redacted]\",\"toJSON\":\"[depth]\"}},\"severity\":\"ERROR\",\"message\":\"boom\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"boom","name":"DbError","stack":null,"ctx":"{\"severity\":[{\"007\":0,\"paſsword\":{},\"-1\":[],\"4294967295\":12000000},[\":\\\\12345678\\u000040*/\",{\"passwd\":{\"jwt\":[\"0901234567\",\"\",true],\"salted\":[9007199254740992,\"0901234567\",12000000,-1.5,12000000,false,-1.5,1e-7,1e-7,\"\",null,1e-7,\"\",null,0,0,1e+21,\"\",0,\"é:1234567818\\\"x@y.\",false,9007199254740992,1e-7]},\"message\":false,\"op\":{\"\":[null,12000000,\"\\\"Đé+-\"],\"password\":\"0901234567\",\"SSN\":\"\"}},[{\"digest\":{\"@type\":0,\"API_KEY\":1e-7,\"id\":\"0901234567\",\"4294967295\":false}},\"0901234567\",\"0901234567\"]]]}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"boom\",\"errorName\":\"DbError\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"warn","message":"x@y.vn0901234567","name":null,"stack":null,"ctx":"{\"4294967295\":true}","err":false,"out":"{\"4294967295\":true,\"severity\":\"WARNING\",\"message\":\"x@***@***\"}"}
+{"level":"error","message":"+84\\.4. 0901234567","name":null,"stack":null,"ctx":"{\"apiKey\":9007199254740992,\"phone\":\"bob@example.test\",\"stack_trace\":{\"message\":0,\"007\":{}},\"note\":\"0901234567\"}","err":true,"out":"{\"apiKey\":\"[redacted]\",\"phone\":\"[redacted]\",\"stack_trace\":{\"message\":0,\"007\":{}},\"note\":\"0901***\",\"severity\":\"ERROR\",\"message\":\"+84\\\\.4. 0901***\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":"boom","name":null,"stack":null,"ctx":"{\"TOKENS\":{\"id\":true},\"toKen\":1e+21,\"credentials\":{\"\":12000000}}","err":false,"out":"{\"TOKENS\":\"[redacted]\",\"toKen\":1e+21,\"credentials\":\"[redacted]\",\"severity\":\"INFO\",\"message\":\"boom\"}"}
+{"level":"info","message":"\u0000","name":null,"stack":null,"ctx":"{}","err":false,"out":"{\"severity\":\"INFO\",\"message\":\"\\u0000\"}"}
+{"level":"error","message":"","name":"a@b.test","stack":"","ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"a@***@***\",\"errorName\":\"a@b.test\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"info","message":"x@y.vn0901234567","name":null,"stack":null,"ctx":"{\"refreshToken\":\"/\"}","err":false,"out":"{\"refreshToken\":\"[redacted]\",\"severity\":\"INFO\",\"message\":\"x@***@***\"}"}
+{"level":"error","message":" 0901234567","name":"DbError","stack":"at 0901234567 bob@example.test","ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\" 0901***\",\"stack_trace\":\"at 0901*** bo***@***\",\"errorName\":\"DbError\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"line one\nline two","name":"Error","stack":"","ctx":"{\"1\":false,\"salted\":{},\"credentials\":{\"Authorization\":1e+21}}","err":true,"out":"{\"1\":false,\"salted\":\"[redacted]\",\"credentials\":\"[redacted]\",\"severity\":\"ERROR\",\"message\":\"line one\\nline two\",\"errorName\":\"Error\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"error","message":"x@y.vn0901234567","name":"","stack":": x@y.vn0901234567\n    at f (/x.ts:1:2)","ctx":"{}","err":true,"out":"{\"severity\":\"ERROR\",\"message\":\"x@***@***\",\"stack_trace\":\": x@***@***\\n    at f (/x.ts:1:2)\",\"@type\":\"type.googleapis.com/google.devtools.clouderrorreporting.v1beta1.ReportedErrorEvent\"}"}
+{"level":"warn","message":"x@y.vn0901234567","name":null,"stack":null,"ctx":"{\"__proto__\":[],\"API_KEY\":{\"10\":1e+21,\"SSN\":[[],{\"-1\":9007199254740992},\"\"]},\"SSN\":{\"007\":1e-7,\"severity\":{},\"toKen\":{}}}","err":false,"out":"{\"API_KEY\":\"[redacted]\",\"SSN\":\"[redacted]\",\"severity\":\"WARNING\",\"message\":\"x@***@***\"}"}

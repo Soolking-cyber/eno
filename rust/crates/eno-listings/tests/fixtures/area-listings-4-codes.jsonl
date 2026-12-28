@@ -1,0 +1,56 @@
+{"v":"client_missing_fields","is":true,"missing":[]}
+{"v":"client_contact_in_name","is":true,"missing":[]}
+{"v":"client_contact_in_text","is":true,"missing":[]}
+{"v":"client_banned_words","is":true,"missing":[]}
+{"v":"client_signin_required","is":true,"missing":[]}
+{"v":"published","is":false,"missing":[]}
+{"v":"CLIENT_MISSING_FIELDS","is":false,"missing":[]}
+{"v":" client_missing_fields","is":false,"missing":[]}
+{"v":"client_missing_fields ","is":false,"missing":[]}
+{"v":"signin","is":false,"missing":[]}
+{"v":"DROP TABLE","is":false,"missing":[]}
+{"v":"","is":false,"missing":[]}
+{"v":"Photo","is":false,"missing":[]}
+{"v":"__proto__","is":false,"missing":[]}
+{"v":7,"is":false,"missing":[]}
+{"v":null,"is":false,"missing":[]}
+{"v":true,"is":false,"missing":[]}
+{"v":{},"is":false,"missing":[]}
+{"v":[],"is":false,"missing":[]}
+{"v":["client_missing_fields"],"is":false,"missing":[]}
+{"v":["photo","category","subcategory","provider","teacher","title","description","condition","details","price","location","contact"],"is":false,"missing":["photo","category","subcategory","provider","teacher","title","description","condition","details","price","location","contact"]}
+{"v":["contact","location","price","details","condition","description","title","teacher","provider","subcategory","category","photo"],"is":false,"missing":["contact","location","price","details","condition","description","title","teacher","provider","subcategory","category","photo"]}
+{"v":["photo","price","photo","DROP TABLE",7,null,"signin"],"is":false,"missing":["photo","price"]}
+{"v":"photo","is":false,"missing":[]}
+{"v":{"0":"photo"},"is":false,"missing":[]}
+{"v":[["photo"]],"is":false,"missing":[]}
+{"v":["location"],"is":false,"missing":["location"]}
+{"v":["DROP TABLE","client_missing_fields ","photo",null,"price","description"],"is":false,"missing":["photo","price","description"]}
+{"v":["condition","description",7,"teacher","provider"," client_missing_fields"],"is":false,"missing":["condition","description","teacher","provider"]}
+{"v":["published","photo",true,"description","price"],"is":false,"missing":["photo","description","price"]}
+{"v":["CLIENT_MISSING_FIELDS","Photo"],"is":false,"missing":[]}
+{"v":["title","photo"],"is":false,"missing":["title","photo"]}
+{"v":["category","client_missing_fields "," client_missing_fields"],"is":false,"missing":["category"]}
+{"v":["Photo","location","details","subcategory","published",true,"provider"],"is":false,"missing":["location","details","subcategory","provider"]}
+{"v":["category","price","published","price","photo","provider"],"is":false,"missing":["category","price","photo","provider"]}
+{"v":["description"],"is":false,"missing":["description"]}
+{"v":["condition"],"is":false,"missing":["condition"]}
+{"v":["contact","condition","Photo","DROP TABLE","Photo"],"is":false,"missing":["contact","condition"]}
+{"v":["title","condition","__proto__","photo","title",[],"category"],"is":false,"missing":["title","condition","photo","category"]}
+{"v":[null,"description","subcategory"],"is":false,"missing":["description","subcategory"]}
+{"v":["title","category","photo","Photo"],"is":false,"missing":["title","category","photo"]}
+{"v":["subcategory","","teacher"],"is":false,"missing":["subcategory","teacher"]}
+{"v":["category","price"],"is":false,"missing":["category","price"]}
+{"v":["price",null],"is":false,"missing":["price"]}
+{"v":["subcategory","DROP TABLE","price",7],"is":false,"missing":["subcategory","price"]}
+{"v":["",null,"published","title",[],"details","price"],"is":false,"missing":["title","details","price"]}
+{"v":["",[]],"is":false,"missing":[]}
+{"v":["signin","condition","provider","signin","location"],"is":false,"missing":["condition","provider","location"]}
+{"v":["teacher","price","published","client_missing_fields ","published"," client_missing_fields",[]],"is":false,"missing":["teacher","price"]}
+{"v":["published"],"is":false,"missing":[]}
+{"v":["CLIENT_MISSING_FIELDS","condition"],"is":false,"missing":["condition"]}
+{"v":[" client_missing_fields"],"is":false,"missing":[]}
+{"v":["__proto__","","photo","client_missing_fields ",null,"CLIENT_MISSING_FIELDS"," client_missing_fields"],"is":false,"missing":["photo"]}
+{"v":[true,"__proto__","published",[]," client_missing_fields","condition"],"is":false,"missing":["condition"]}
+{"v":[{},"condition","Photo","Photo"],"is":false,"missing":["condition"]}
+{"v":["signin","contact","provider","location",{}],"is":false,"missing":["contact","provider","location"]}

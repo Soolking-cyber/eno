@@ -1,0 +1,400 @@
+{"c":"furniture-appliances","s":"phones-tablets","k":" ","y":"100000000000000000000","out":"furniture-appliances/phones-tablets|any:100000000000000000000"}
+{"c":"   ","s":"  ","k":"used","y":"NaN","out":null}
+{"c":" x﻿","s":"z","k":" ","y":"0","out":"x/z|any:0"}
+{"c":"electronics","s":"  ","k":" new ","y":"-1","out":null}
+{"c":"   ","s":" motorbikes","k":"a|b:c","y":"1e+21","out":null}
+{"c":"","s":"a b","k":" ","y":"2020","out":null}
+{"c":" x﻿","s":"","k":" ","y":"2015","out":null}
+{"c":"furniture-appliances","s":null,"k":"","y":"0","out":null}
+{"c":" vehicles ","s":"z","k":"","y":"2020","out":"vehicles/z|any:2020"}
+{"c":" x﻿","s":"z","k":" ","y":"2015","out":"x/z|any:2014"}
+{"c":"electronics","s":"z","k":" new ","y":"2015.7","out":"electronics/z|new:2014"}
+{"c":"   ","s":"phones-tablets","k":"  ","y":"NaN","out":null}
+{"c":" x﻿","s":"z","k":"a|b:c","y":"1","out":"x/z|a|b:c:0"}
+{"c":"\tfashion-beauty\n","s":null,"k":null,"y":"0","out":null}
+{"c":"   ","s":"  ","k":"  ","y":"1e+21","out":null}
+{"c":null,"s":"  ","k":" new ","y":"1e+21","out":null}
+{"c":" vehicles ","s":null,"k":"used","y":"2019","out":null}
+{"c":"   ","s":"z","k":" ","y":"-3","out":null}
+{"c":"   ","s":"z","k":"used","y":"2015","out":null}
+{"c":"   ","s":"z","k":"used","y":"NaN","out":null}
+{"c":"   ","s":null,"k":"used","y":"0","out":null}
+{"c":"\tfashion-beauty\n","s":"","k":" ","y":"-1","out":null}
+{"c":null,"s":"a b","k":" ","y":"100000000000000000000","out":null}
+{"c":" x﻿","s":"  ","k":"used","y":"2020","out":null}
+{"c":"\tfashion-beauty\n","s":"phones-tablets","k":" new ","y":"0","out":"fashion-beauty/phones-tablets|new:0"}
+{"c":"electronics","s":" y ","k":"a|b:c","y":"0","out":"electronics/y|a|b:c:0"}
+{"c":" vehicles ","s":"z","k":"","y":"2147483647","out":"vehicles/z|any:2147483646"}
+{"c":"furniture-appliances","s":"z","k":"","y":"2015","out":"furniture-appliances/z|any:2014"}
+{"c":" vehicles ","s":" y ","k":"  ","y":"0","out":"vehicles/y|any:0"}
+{"c":"","s":" motorbikes","k":"a|b:c","y":"2015","out":null}
+{"c":"\tfashion-beauty\n","s":"z","k":"  ","y":"0","out":"fashion-beauty/z|any:0"}
+{"c":" vehicles ","s":null,"k":"","y":"NaN","out":null}
+{"c":"","s":"z","k":" new ","y":"0","out":null}
+{"c":"\tfashion-beauty\n","s":"z","k":"a|b:c","y":"0","out":"fashion-beauty/z|a|b:c:0"}
+{"c":"furniture-appliances","s":null,"k":null,"y":"2014","out":null}
+{"c":"","s":"","k":" new ","y":"2014","out":null}
+{"c":"   ","s":"  ","k":"used","y":"-1","out":null}
+{"c":null,"s":"z","k":null,"y":"0","out":null}
+{"c":" x﻿","s":"  ","k":" new ","y":"0","out":null}
+{"c":"\tfashion-beauty\n","s":" motorbikes","k":null,"y":"-1","out":"fashion-beauty/motorbikes|any:-2"}
+{"c":null,"s":" y ","k":"used","y":"100000000000000000000","out":null}
+{"c":"furniture-appliances","s":"","k":"a|b:c","y":"-1","out":null}
+{"c":null,"s":"  ","k":" new ","y":null,"out":null}
+{"c":"electronics","s":"a b","k":"a|b:c","y":"2019","out":"electronics/a b|a|b:c:2018"}
+{"c":"","s":"phones-tablets","k":null,"y":"1","out":null}
+{"c":"electronics","s":"z","k":"","y":"2014","out":"electronics/z|any:2014"}
+{"c":null,"s":"  ","k":" new ","y":"1","out":null}
+{"c":"","s":null,"k":"used","y":"NaN","out":null}
+{"c":"   ","s":null,"k":null,"y":"2015.7","out":null}
+{"c":" vehicles ","s":" y ","k":" new ","y":"1e+21","out":"vehicles/y|new:1e+21"}
+{"c":"electronics","s":" y ","k":null,"y":"2015","out":"electronics/y|any:2014"}
+{"c":null,"s":null,"k":" ","y":"2015.7","out":null}
+{"c":" vehicles ","s":null,"k":" ","y":"2147483647","out":null}
+{"c":"","s":null,"k":"a|b:c","y":"NaN","out":null}
+{"c":"","s":null,"k":"used","y":"2015","out":null}
+{"c":"furniture-appliances","s":"a b","k":" new ","y":"0","out":"furniture-appliances/a b|new:0"}
+{"c":" vehicles ","s":null,"k":"a|b:c","y":"100000000000000000000","out":null}
+{"c":"electronics","s":"a b","k":" ","y":"2015","out":"electronics/a b|any:2014"}
+{"c":"electronics","s":"phones-tablets","k":"  ","y":"-1","out":"electronics/phones-tablets|any:-2"}
+{"c":"furniture-appliances","s":"a b","k":"  ","y":null,"out":"furniture-appliances/a b|any"}
+{"c":"electronics","s":"a b","k":"used","y":null,"out":"electronics/a b|used"}
+{"c":"electronics","s":" y ","k":"","y":"1e+21","out":"electronics/y|any:1e+21"}
+{"c":"","s":" motorbikes","k":"used","y":"-3","out":null}
+{"c":"   ","s":"z","k":"used","y":"0","out":null}
+{"c":"   ","s":"a b","k":" new ","y":"1e+21","out":null}
+{"c":"   ","s":"phones-tablets","k":"a|b:c","y":null,"out":null}
+{"c":"electronics","s":" motorbikes","k":" ","y":"2020","out":"electronics/motorbikes|any:2020"}
+{"c":"furniture-appliances","s":null,"k":"","y":"2147483647","out":null}
+{"c":"\tfashion-beauty\n","s":"z","k":"a|b:c","y":"0","out":"fashion-beauty/z|a|b:c:0"}
+{"c":" x﻿","s":" y ","k":"used","y":"NaN","out":"x/y|used:NaN"}
+{"c":"\tfashion-beauty\n","s":"z","k":" new ","y":"1","out":"fashion-beauty/z|new:0"}
+{"c":"electronics","s":"phones-tablets","k":"  ","y":"2014","out":"electronics/phones-tablets|any:2014"}
+{"c":" x﻿","s":" y ","k":"","y":"2015","out":"x/y|any:2014"}
+{"c":" x﻿","s":"","k":" new ","y":"2020","out":null}
+{"c":null,"s":"z","k":" new ","y":null,"out":null}
+{"c":null,"s":null,"k":null,"y":"NaN","out":null}
+{"c":" vehicles ","s":"z","k":" new ","y":"2015","out":"vehicles/z|new:2014"}
+{"c":"","s":" motorbikes","k":"a|b:c","y":null,"out":null}
+{"c":" vehicles ","s":"phones-tablets","k":null,"y":"2147483647","out":"vehicles/phones-tablets|any:2147483646"}
+{"c":null,"s":"z","k":" new ","y":null,"out":null}
+{"c":"electronics","s":"z","k":" new ","y":"-1","out":"electronics/z|new:-2"}
+{"c":" vehicles ","s":"phones-tablets","k":"a|b:c","y":"2015.7","out":"vehicles/phones-tablets|a|b:c:2014"}
+{"c":" x﻿","s":" y ","k":" ","y":"0","out":"x/y|any:0"}
+{"c":"","s":"phones-tablets","k":"used","y":"2015.7","out":null}
+{"c":"electronics","s":"","k":"used","y":"2014","out":null}
+{"c":"furniture-appliances","s":"phones-tablets","k":"  ","y":"0","out":"furniture-appliances/phones-tablets|any:0"}
+{"c":"furniture-appliances","s":"z","k":"","y":"-3","out":"furniture-appliances/z|any:-4"}
+{"c":null,"s":"z","k":"a|b:c","y":"100000000000000000000","out":null}
+{"c":"\tfashion-beauty\n","s":"phones-tablets","k":"used","y":"2147483647","out":"fashion-beauty/phones-tablets|used:2147483646"}
+{"c":"","s":null,"k":"  ","y":"2015","out":null}
+{"c":"electronics","s":"  ","k":" new ","y":"2147483647","out":null}
+{"c":"   ","s":"phones-tablets","k":" new ","y":"2015.7","out":null}
+{"c":"furniture-appliances","s":" motorbikes","k":null,"y":"2147483647","out":"furniture-appliances/motorbikes|any:2147483646"}
+{"c":"electronics","s":" y ","k":"a|b:c","y":"2015","out":"electronics/y|a|b:c:2014"}
+{"c":"","s":"phones-tablets","k":null,"y":"NaN","out":null}
+{"c":"   ","s":"phones-tablets","k":"","y":"2014","out":null}
+{"c":null,"s":"  ","k":"  ","y":"0","out":null}
+{"c":" vehicles ","s":"a b","k":" new ","y":"2015.7","out":"vehicles/a b|new:2014"}
+{"c":"","s":null,"k":null,"y":"-3","out":null}
+{"c":"   ","s":"z","k":"  ","y":"1","out":null}
+{"c":"","s":"","k":"  ","y":"NaN","out":null}
+{"c":"furniture-appliances","s":"","k":"  ","y":"1","out":null}
+{"c":null,"s":"  ","k":" ","y":"2147483647","out":null}
+{"c":"","s":"z","k":" new ","y":"2015","out":null}
+{"c":"electronics","s":"","k":null,"y":null,"out":null}
+{"c":"\tfashion-beauty\n","s":"","k":"used","y":"1","out":null}
+{"c":"furniture-appliances","s":"phones-tablets","k":null,"y":"2014","out":"furniture-appliances/phones-tablets|any:2014"}
+{"c":" vehicles ","s":"z","k":" new ","y":"2147483647","out":"vehicles/z|new:2147483646"}
+{"c":"","s":"z","k":" ","y":"0","out":null}
+{"c":null,"s":" y ","k":null,"y":"2014","out":null}
+{"c":"   ","s":"phones-tablets","k":"used","y":"2147483647","out":null}
+{"c":"electronics","s":"phones-tablets","k":"used","y":null,"out":"electronics/phones-tablets|used"}
+{"c":"   ","s":" motorbikes","k":" ","y":"2019","out":null}
+{"c":"electronics","s":"z","k":"a|b:c","y":"2020","out":"electronics/z|a|b:c:2020"}
+{"c":"   ","s":"","k":null,"y":"2014","out":null}
+{"c":"   ","s":"","k":" new ","y":"-3","out":null}
+{"c":" vehicles ","s":"z","k":"  ","y":"-3","out":"vehicles/z|any:-4"}
+{"c":" vehicles ","s":"z","k":"","y":"1e+21","out":"vehicles/z|any:1e+21"}
+{"c":"electronics","s":"","k":" ","y":"-1","out":null}
+{"c":"\tfashion-beauty\n","s":"phones-tablets","k":"a|b:c","y":"0","out":"fashion-beauty/phones-tablets|a|b:c:0"}
+{"c":"furniture-appliances","s":"","k":"used","y":"2015.7","out":null}
+{"c":" vehicles ","s":" y ","k":"","y":"2015.7","out":"vehicles/y|any:2014"}
+{"c":"furniture-appliances","s":"  ","k":null,"y":"1e+21","out":null}
+{"c":" x﻿","s":"z","k":"","y":null,"out":"x/z|any"}
+{"c":null,"s":" motorbikes","k":"used","y":"2019","out":null}
+{"c":" x﻿","s":"phones-tablets","k":"","y":"2019","out":"x/phones-tablets|any:2018"}
+{"c":" vehicles ","s":" motorbikes","k":null,"y":"2147483647","out":"vehicles/motorbikes|any:2147483646"}
+{"c":" vehicles ","s":"phones-tablets","k":"a|b:c","y":null,"out":"vehicles/phones-tablets|a|b:c"}
+{"c":"\tfashion-beauty\n","s":"  ","k":" ","y":"2015","out":null}
+{"c":"   ","s":"  ","k":"a|b:c","y":null,"out":null}
+{"c":" x﻿","s":" y ","k":null,"y":"2147483647","out":"x/y|any:2147483646"}
+{"c":"furniture-appliances","s":" motorbikes","k":"used","y":"0","out":"furniture-appliances/motorbikes|used:0"}
+{"c":" vehicles ","s":null,"k":"","y":"2015","out":null}
+{"c":"\tfashion-beauty\n","s":" motorbikes","k":"a|b:c","y":"2019","out":"fashion-beauty/motorbikes|a|b:c:2018"}
+{"c":"","s":"z","k":" new ","y":"100000000000000000000","out":null}
+{"c":"\tfashion-beauty\n","s":"  ","k":"used","y":"2014","out":null}
+{"c":"electronics","s":"a b","k":null,"y":"2020","out":"electronics/a b|any:2020"}
+{"c":"\tfashion-beauty\n","s":"z","k":"a|b:c","y":"2015","out":"fashion-beauty/z|a|b:c:2014"}
+{"c":"   ","s":"z","k":"","y":"-3","out":null}
+{"c":"\tfashion-beauty\n","s":"a b","k":" ","y":"2015.7","out":"fashion-beauty/a b|any:2014"}
+{"c":null,"s":" y ","k":" new ","y":"100000000000000000000","out":null}
+{"c":"electronics","s":"phones-tablets","k":"a|b:c","y":"-3","out":"electronics/phones-tablets|a|b:c:-4"}
+{"c":" vehicles ","s":" motorbikes","k":" ","y":"1","out":"vehicles/motorbikes|any:0"}
+{"c":" x﻿","s":" y ","k":"used","y":"2019","out":"x/y|used:2018"}
+{"c":"furniture-appliances","s":"z","k":" new ","y":"2147483647","out":"furniture-appliances/z|new:2147483646"}
+{"c":"electronics","s":"","k":"","y":"2015.7","out":null}
+{"c":"\tfashion-beauty\n","s":null,"k":"a|b:c","y":"2015","out":null}
+{"c":" vehicles ","s":"a b","k":"used","y":"100000000000000000000","out":"vehicles/a b|used:100000000000000000000"}
+{"c":" vehicles ","s":"z","k":" new ","y":"0","out":"vehicles/z|new:0"}
+{"c":" x﻿","s":null,"k":"a|b:c","y":"2020","out":null}
+{"c":"   ","s":"a b","k":"used","y":"NaN","out":null}
+{"c":"furniture-appliances","s":null,"k":"used","y":"2014","out":null}
+{"c":null,"s":"z","k":"used","y":"2015","out":null}
+{"c":"   ","s":"phones-tablets","k":"used","y":"2019","out":null}
+{"c":null,"s":" motorbikes","k":" ","y":"-1","out":null}
+{"c":"\tfashion-beauty\n","s":"z","k":" new ","y":"0","out":"fashion-beauty/z|new:0"}
+{"c":"","s":" y ","k":null,"y":"1e+21","out":null}
+{"c":"furniture-appliances","s":" y ","k":"  ","y":"2015","out":"furniture-appliances/y|any:2014"}
+{"c":"furniture-appliances","s":"","k":" new ","y":"2015","out":null}
+{"c":" vehicles ","s":null,"k":" new ","y":"-1","out":null}
+{"c":"   ","s":"phones-tablets","k":"","y":"0","out":null}
+{"c":" vehicles ","s":null,"k":"used","y":"2147483647","out":null}
+{"c":null,"s":"  ","k":"a|b:c","y":"0","out":null}
+{"c":"   ","s":"","k":" new ","y":"-3","out":null}
+{"c":"","s":null,"k":" ","y":"2014","out":null}
+{"c":"electronics","s":" motorbikes","k":" new ","y":"-3","out":"electronics/motorbikes|new:-4"}
+{"c":"electronics","s":" y ","k":"  ","y":"-3","out":"electronics/y|any:-4"}
+{"c":"","s":"","k":"  ","y":"100000000000000000000","out":null}
+{"c":" x﻿","s":null,"k":"a|b:c","y":"2147483647","out":null}
+{"c":"furniture-appliances","s":" motorbikes","k":" new ","y":"2015.7","out":"furniture-appliances/motorbikes|new:2014"}
+{"c":"\tfashion-beauty\n","s":"","k":" new ","y":"1","out":null}
+{"c":" vehicles ","s":"a b","k":" ","y":"100000000000000000000","out":"vehicles/a b|any:100000000000000000000"}
+{"c":null,"s":"  ","k":"  ","y":"0","out":null}
+{"c":"electronics","s":"","k":"used","y":"100000000000000000000","out":null}
+{"c":"electronics","s":null,"k":" new ","y":"-3","out":null}
+{"c":" x﻿","s":"z","k":"  ","y":"-3","out":"x/z|any:-4"}
+{"c":"electronics","s":" y ","k":" ","y":"2020","out":"electronics/y|any:2020"}
+{"c":"","s":"phones-tablets","k":"","y":"2019","out":null}
+{"c":null,"s":" motorbikes","k":"used","y":"2015.7","out":null}
+{"c":"","s":" y ","k":"","y":"100000000000000000000","out":null}
+{"c":"\tfashion-beauty\n","s":"z","k":"used","y":"0","out":"fashion-beauty/z|used:0"}
+{"c":"\tfashion-beauty\n","s":"  ","k":"used","y":"1","out":null}
+{"c":"\tfashion-beauty\n","s":"a b","k":"a|b:c","y":null,"out":"fashion-beauty/a b|a|b:c"}
+{"c":" vehicles ","s":"a b","k":" new ","y":"-3","out":"vehicles/a b|new:-4"}
+{"c":"furniture-appliances","s":" motorbikes","k":" new ","y":"1","out":"furniture-appliances/motorbikes|new:0"}
+{"c":"electronics","s":" y ","k":" ","y":"2015","out":"electronics/y|any:2014"}
+{"c":"","s":"phones-tablets","k":"used","y":"2015.7","out":null}
+{"c":" vehicles ","s":"phones-tablets","k":null,"y":"1","out":"vehicles/phones-tablets|any:0"}
+{"c":"","s":null,"k":"a|b:c","y":"1e+21","out":null}
+{"c":" x﻿","s":" motorbikes","k":"used","y":"2015","out":"x/motorbikes|used:2014"}
+{"c":"\tfashion-beauty\n","s":" y ","k":"a|b:c","y":"NaN","out":"fashion-beauty/y|a|b:c:NaN"}
+{"c":" vehicles ","s":"a b","k":" new ","y":"0","out":"vehicles/a b|new:0"}
+{"c":"furniture-appliances","s":" y ","k":"used","y":"2014","out":"furniture-appliances/y|used:2014"}
+{"c":null,"s":"","k":" new ","y":"2015","out":null}
+{"c":"   ","s":null,"k":" new ","y":"2147483647","out":null}
+{"c":"furniture-appliances","s":"z","k":"  ","y":null,"out":"furniture-appliances/z|any"}
+{"c":"\tfashion-beauty\n","s":"phones-tablets","k":null,"y":"-1","out":"fashion-beauty/phones-tablets|any:-2"}
+{"c":"electronics","s":"","k":"used","y":"2015","out":null}
+{"c":"\tfashion-beauty\n","s":"","k":" new ","y":"1e+21","out":null}
+{"c":" x﻿","s":"phones-tablets","k":" ","y":"2147483647","out":"x/phones-tablets|any:2147483646"}
+{"c":"","s":"","k":"used","y":"2015.7","out":null}
+{"c":" x﻿","s":"z","k":"a|b:c","y":"0","out":"x/z|a|b:c:0"}
+{"c":"","s":"","k":"used","y":"2015","out":null}
+{"c":"","s":null,"k":"a|b:c","y":"NaN","out":null}
+{"c":"\tfashion-beauty\n","s":"  ","k":"a|b:c","y":"1","out":null}
+{"c":"\tfashion-beauty\n","s":"phones-tablets","k":"used","y":"2019","out":"fashion-beauty/phones-tablets|used:2018"}
+{"c":" x﻿","s":null,"k":" ","y":"2147483647","out":null}
+{"c":null,"s":"z","k":"","y":"2015.7","out":null}
+{"c":"electronics","s":" motorbikes","k":"","y":"NaN","out":"electronics/motorbikes|any:NaN"}
+{"c":null,"s":"","k":"a|b:c","y":"NaN","out":null}
+{"c":null,"s":" motorbikes","k":"used","y":"1e+21","out":null}
+{"c":"","s":"z","k":"used","y":"2020","out":null}
+{"c":null,"s":null,"k":"a|b:c","y":"0","out":null}
+{"c":"\tfashion-beauty\n","s":" motorbikes","k":"a|b:c","y":"1","out":"fashion-beauty/motorbikes|a|b:c:0"}
+{"c":"   ","s":" motorbikes","k":"used","y":"0","out":null}
+{"c":"","s":"phones-tablets","k":"used","y":"2147483647","out":null}
+{"c":null,"s":" motorbikes","k":"","y":"-1","out":null}
+{"c":"furniture-appliances","s":"","k":" new ","y":"2147483647","out":null}
+{"c":" x﻿","s":" motorbikes","k":"","y":"2014","out":"x/motorbikes|any:2014"}
+{"c":"\tfashion-beauty\n","s":"a b","k":" ","y":"0","out":"fashion-beauty/a b|any:0"}
+{"c":"\tfashion-beauty\n","s":null,"k":"  ","y":"0","out":null}
+{"c":"","s":" motorbikes","k":"  ","y":"2019","out":null}
+{"c":" vehicles ","s":" y ","k":"  ","y":"2015.7","out":"vehicles/y|any:2014"}
+{"c":"furniture-appliances","s":"phones-tablets","k":" new ","y":"2020","out":"furniture-appliances/phones-tablets|new:2020"}
+{"c":" x﻿","s":"a b","k":"used","y":null,"out":"x/a b|used"}
+{"c":"electronics","s":"  ","k":"used","y":"2015.7","out":null}
+{"c":" vehicles ","s":"  ","k":null,"y":"NaN","out":null}
+{"c":" x﻿","s":"phones-tablets","k":"  ","y":"100000000000000000000","out":"x/phones-tablets|any:100000000000000000000"}
+{"c":" vehicles ","s":"a b","k":null,"y":"2015","out":"vehicles/a b|any:2014"}
+{"c":" vehicles ","s":"  ","k":"  ","y":"-3","out":null}
+{"c":"","s":" y ","k":" ","y":"2015","out":null}
+{"c":"furniture-appliances","s":"a b","k":"a|b:c","y":"2015","out":"furniture-appliances/a b|a|b:c:2014"}
+{"c":null,"s":"z","k":" ","y":"2014","out":null}
+{"c":"electronics","s":"z","k":"  ","y":"2015.7","out":"electronics/z|any:2014"}
+{"c":"   ","s":"a b","k":" new ","y":"2014","out":null}
+{"c":"","s":"","k":"a|b:c","y":"1","out":null}
+{"c":"\tfashion-beauty\n","s":"","k":" ","y":"1e+21","out":null}
+{"c":null,"s":"a b","k":"","y":"2015","out":null}
+{"c":"electronics","s":"","k":"used","y":"2015.7","out":null}
+{"c":"","s":" motorbikes","k":"  ","y":"2147483647","out":null}
+{"c":"\tfashion-beauty\n","s":"z","k":"a|b:c","y":"2015","out":"fashion-beauty/z|a|b:c:2014"}
+{"c":"furniture-appliances","s":"a b","k":"","y":"0","out":"furniture-appliances/a b|any:0"}
+{"c":null,"s":null,"k":"  ","y":"1e+21","out":null}
+{"c":"furniture-appliances","s":"phones-tablets","k":"  ","y":"-1","out":"furniture-appliances/phones-tablets|any:-2"}
+{"c":"","s":"","k":"","y":"100000000000000000000","out":null}
+{"c":" vehicles ","s":"z","k":"  ","y":"0","out":"vehicles/z|any:0"}
+{"c":"","s":" motorbikes","k":"a|b:c","y":"1","out":null}
+{"c":"electronics","s":"phones-tablets","k":null,"y":"2147483647","out":"electronics/phones-tablets|any:2147483646"}
+{"c":" vehicles ","s":"phones-tablets","k":"  ","y":"NaN","out":"vehicles/phones-tablets|any:NaN"}
+{"c":"furniture-appliances","s":" y ","k":" new ","y":"NaN","out":"furniture-appliances/y|new:NaN"}
+{"c":" vehicles ","s":null,"k":"  ","y":"NaN","out":null}
+{"c":null,"s":"","k":"","y":"1e+21","out":null}
+{"c":null,"s":"a b","k":"","y":"NaN","out":null}
+{"c":"   ","s":" motorbikes","k":" ","y":"2015","out":null}
+{"c":"furniture-appliances","s":"  ","k":" new ","y":"2015.7","out":null}
+{"c":"furniture-appliances","s":" y ","k":" ","y":"0","out":"furniture-appliances/y|any:0"}
+{"c":"   ","s":"z","k":" ","y":"2015","out":null}
+{"c":"   ","s":"phones-tablets","k":"used","y":"100000000000000000000","out":null}
+{"c":"   ","s":"a b","k":"used","y":"1e+21","out":null}
+{"c":"\tfashion-beauty\n","s":" motorbikes","k":"used","y":"2019","out":"fashion-beauty/motorbikes|used:2018"}
+{"c":"   ","s":"  ","k":"","y":"2019","out":null}
+{"c":"","s":"a b","k":"","y":"NaN","out":null}
+{"c":"\tfashion-beauty\n","s":"","k":"a|b:c","y":null,"out":null}
+{"c":"   ","s":" motorbikes","k":"a|b:c","y":"0","out":null}
+{"c":"\tfashion-beauty\n","s":"  ","k":" new ","y":"-3","out":null}
+{"c":" vehicles ","s":"","k":" new ","y":"2015.7","out":null}
+{"c":"   ","s":"phones-tablets","k":"used","y":null,"out":null}
+{"c":null,"s":"  ","k":null,"y":"2147483647","out":null}
+{"c":null,"s":"a b","k":" ","y":"100000000000000000000","out":null}
+{"c":" x﻿","s":"a b","k":" new ","y":"2015.7","out":"x/a b|new:2014"}
+{"c":"furniture-appliances","s":"phones-tablets","k":"","y":"NaN","out":"furniture-appliances/phones-tablets|any:NaN"}
+{"c":"","s":"z","k":" ","y":"0","out":null}
+{"c":"   ","s":"","k":"a|b:c","y":"2015.7","out":null}
+{"c":"furniture-appliances","s":"z","k":"  ","y":"1","out":"furniture-appliances/z|any:0"}
+{"c":"electronics","s":"phones-tablets","k":" ","y":"2015","out":"electronics/phones-tablets|any:2014"}
+{"c":" vehicles ","s":"a b","k":" new ","y":"0","out":"vehicles/a b|new:0"}
+{"c":"electronics","s":" y ","k":" new ","y":"1e+21","out":"electronics/y|new:1e+21"}
+{"c":"","s":" motorbikes","k":"a|b:c","y":"100000000000000000000","out":null}
+{"c":" vehicles ","s":" motorbikes","k":"","y":"2015","out":"vehicles/motorbikes|any:2014"}
+{"c":" x﻿","s":null,"k":"used","y":"2015","out":null}
+{"c":"furniture-appliances","s":"z","k":"a|b:c","y":"2015","out":"furniture-appliances/z|a|b:c:2014"}
+{"c":"furniture-appliances","s":"  ","k":null,"y":"-3","out":null}
+{"c":" x﻿","s":" motorbikes","k":"","y":"1","out":"x/motorbikes|any:0"}
+{"c":" vehicles ","s":"phones-tablets","k":" new ","y":"2014","out":"vehicles/phones-tablets|new:2014"}
+{"c":null,"s":"phones-tablets","k":"a|b:c","y":"NaN","out":null}
+{"c":" vehicles ","s":" y ","k":" new ","y":"-3","out":"vehicles/y|new:-4"}
+{"c":null,"s":"  ","k":"a|b:c","y":null,"out":null}
+{"c":"","s":"","k":" ","y":"2015","out":null}
+{"c":" x﻿","s":"z","k":" new ","y":"2014","out":"x/z|new:2014"}
+{"c":"furniture-appliances","s":null,"k":" ","y":"2015.7","out":null}
+{"c":null,"s":"","k":"  ","y":"2014","out":null}
+{"c":" x﻿","s":null,"k":"  ","y":"2147483647","out":null}
+{"c":"","s":"a b","k":"used","y":"2019","out":null}
+{"c":"electronics","s":" motorbikes","k":null,"y":"100000000000000000000","out":"electronics/motorbikes|any:100000000000000000000"}
+{"c":null,"s":"z","k":"","y":"0","out":null}
+{"c":"","s":"a b","k":"  ","y":"2020","out":null}
+{"c":"\tfashion-beauty\n","s":" y ","k":"","y":"NaN","out":"fashion-beauty/y|any:NaN"}
+{"c":"electronics","s":" motorbikes","k":"a|b:c","y":"2015.7","out":"electronics/motorbikes|a|b:c:2014"}
+{"c":"","s":"a b","k":" ","y":"1e+21","out":null}
+{"c":"","s":"","k":"a|b:c","y":"NaN","out":null}
+{"c":null,"s":"z","k":"a|b:c","y":"2019","out":null}
+{"c":"   ","s":"a b","k":"","y":"1e+21","out":null}
+{"c":"","s":"a b","k":"","y":"0","out":null}
+{"c":"   ","s":"  ","k":"  ","y":"NaN","out":null}
+{"c":"\tfashion-beauty\n","s":" motorbikes","k":null,"y":"NaN","out":"fashion-beauty/motorbikes|any:NaN"}
+{"c":" x﻿","s":"a b","k":null,"y":"2015.7","out":"x/a b|any:2014"}
+{"c":"","s":null,"k":" new ","y":"100000000000000000000","out":null}
+{"c":"\tfashion-beauty\n","s":" y ","k":"","y":"-3","out":"fashion-beauty/y|any:-4"}
+{"c":"\tfashion-beauty\n","s":"  ","k":" new ","y":"-1","out":null}
+{"c":" x﻿","s":"a b","k":" ","y":"1e+21","out":"x/a b|any:1e+21"}
+{"c":" vehicles ","s":null,"k":"a|b:c","y":"2015","out":null}
+{"c":" vehicles ","s":"phones-tablets","k":" new ","y":"-1","out":"vehicles/phones-tablets|new:-2"}
+{"c":null,"s":"phones-tablets","k":null,"y":"2015","out":null}
+{"c":" vehicles ","s":"  ","k":" new ","y":"NaN","out":null}
+{"c":" vehicles ","s":"  ","k":"  ","y":"2015.7","out":null}
+{"c":"electronics","s":" y ","k":"a|b:c","y":"2019","out":"electronics/y|a|b:c:2018"}
+{"c":"furniture-appliances","s":"phones-tablets","k":null,"y":"100000000000000000000","out":"furniture-appliances/phones-tablets|any:100000000000000000000"}
+{"c":"   ","s":"phones-tablets","k":null,"y":"1","out":null}
+{"c":"furniture-appliances","s":"","k":null,"y":"-1","out":null}
+{"c":"furniture-appliances","s":null,"k":" ","y":"1e+21","out":null}
+{"c":" x﻿","s":"","k":"used","y":"NaN","out":null}
+{"c":"","s":"z","k":"  ","y":"-3","out":null}
+{"c":"electronics","s":" motorbikes","k":"","y":null,"out":"electronics/motorbikes|any"}
+{"c":"\tfashion-beauty\n","s":" motorbikes","k":"","y":null,"out":"fashion-beauty/motorbikes|any"}
+{"c":"   ","s":"  ","k":" ","y":"0","out":null}
+{"c":"furniture-appliances","s":null,"k":null,"y":"2020","out":null}
+{"c":"   ","s":"phones-tablets","k":"","y":"100000000000000000000","out":null}
+{"c":"   ","s":null,"k":" new ","y":null,"out":null}
+{"c":"electronics","s":" y ","k":" ","y":"2020","out":"electronics/y|any:2020"}
+{"c":" x﻿","s":"a b","k":"  ","y":"2014","out":"x/a b|any:2014"}
+{"c":" x﻿","s":"  ","k":" ","y":"2020","out":null}
+{"c":" vehicles ","s":"","k":"","y":"1e+21","out":null}
+{"c":null,"s":"a b","k":null,"y":"2014","out":null}
+{"c":null,"s":"z","k":" new ","y":"0","out":null}
+{"c":"electronics","s":null,"k":" ","y":"100000000000000000000","out":null}
+{"c":"furniture-appliances","s":"a b","k":null,"y":"2015.7","out":"furniture-appliances/a b|any:2014"}
+{"c":"electronics","s":" y ","k":"  ","y":"2015.7","out":"electronics/y|any:2014"}
+{"c":" vehicles ","s":"a b","k":null,"y":"2014","out":"vehicles/a b|any:2014"}
+{"c":" vehicles ","s":"phones-tablets","k":"a|b:c","y":"2014","out":"vehicles/phones-tablets|a|b:c:2014"}
+{"c":"\tfashion-beauty\n","s":"z","k":"a|b:c","y":"1","out":"fashion-beauty/z|a|b:c:0"}
+{"c":"   ","s":null,"k":"used","y":"2015.7","out":null}
+{"c":" vehicles ","s":" y ","k":"used","y":"2014","out":"vehicles/y|used:2014"}
+{"c":"electronics","s":"  ","k":"used","y":"0","out":null}
+{"c":"furniture-appliances","s":" y ","k":"used","y":"2020","out":"furniture-appliances/y|used:2020"}
+{"c":" vehicles ","s":" motorbikes","k":"used","y":"1","out":"vehicles/motorbikes|used:0"}
+{"c":"   ","s":" y ","k":" new ","y":"1e+21","out":null}
+{"c":"furniture-appliances","s":"  ","k":"","y":"2147483647","out":null}
+{"c":"\tfashion-beauty\n","s":" y ","k":" new ","y":"0","out":"fashion-beauty/y|new:0"}
+{"c":null,"s":null,"k":"","y":"-1","out":null}
+{"c":"furniture-appliances","s":"","k":" ","y":"0","out":null}
+{"c":null,"s":"z","k":"a|b:c","y":"-3","out":null}
+{"c":" x﻿","s":" y ","k":"a|b:c","y":"2019","out":"x/y|a|b:c:2018"}
+{"c":null,"s":"","k":"used","y":"-3","out":null}
+{"c":null,"s":"phones-tablets","k":"a|b:c","y":"100000000000000000000","out":null}
+{"c":"\tfashion-beauty\n","s":"  ","k":"used","y":"2019","out":null}
+{"c":"electronics","s":"z","k":"  ","y":"2020","out":"electronics/z|any:2020"}
+{"c":"electronics","s":"a b","k":"","y":"100000000000000000000","out":"electronics/a b|any:100000000000000000000"}
+{"c":"electronics","s":"  ","k":" ","y":"2014","out":null}
+{"c":" vehicles ","s":"z","k":"  ","y":"2019","out":"vehicles/z|any:2018"}
+{"c":null,"s":"a b","k":"a|b:c","y":"1","out":null}
+{"c":"furniture-appliances","s":" motorbikes","k":" new ","y":"2014","out":"furniture-appliances/motorbikes|new:2014"}
+{"c":"furniture-appliances","s":"  ","k":"","y":"2020","out":null}
+{"c":"furniture-appliances","s":"","k":"","y":"0","out":null}
+{"c":"\tfashion-beauty\n","s":"phones-tablets","k":"used","y":"1e+21","out":"fashion-beauty/phones-tablets|used:1e+21"}
+{"c":" vehicles ","s":"phones-tablets","k":" ","y":"2015","out":"vehicles/phones-tablets|any:2014"}
+{"c":" x﻿","s":"z","k":"","y":"0","out":"x/z|any:0"}
+{"c":"","s":" motorbikes","k":"a|b:c","y":"2014","out":null}
+{"c":"furniture-appliances","s":"z","k":"  ","y":"0","out":"furniture-appliances/z|any:0"}
+{"c":" vehicles ","s":null,"k":null,"y":"2020","out":null}
+{"c":"electronics","s":"z","k":" ","y":"2020","out":"electronics/z|any:2020"}
+{"c":" x﻿","s":"","k":" ","y":null,"out":null}
+{"c":"furniture-appliances","s":"  ","k":"used","y":"2020","out":null}
+{"c":null,"s":null,"k":" new ","y":"2147483647","out":null}
+{"c":"\tfashion-beauty\n","s":"  ","k":"  ","y":"-3","out":null}
+{"c":" vehicles ","s":"phones-tablets","k":"  ","y":"2015","out":"vehicles/phones-tablets|any:2014"}
+{"c":null,"s":"","k":null,"y":"0","out":null}
+{"c":"\tfashion-beauty\n","s":" y ","k":null,"y":"2020","out":"fashion-beauty/y|any:2020"}
+{"c":"furniture-appliances","s":"","k":"a|b:c","y":"2015","out":null}
+{"c":"electronics","s":"a b","k":"a|b:c","y":"0","out":"electronics/a b|a|b:c:0"}
+{"c":" vehicles ","s":"phones-tablets","k":"a|b:c","y":"1e+21","out":"vehicles/phones-tablets|a|b:c:1e+21"}
+{"c":"furniture-appliances","s":"a b","k":"  ","y":"100000000000000000000","out":"furniture-appliances/a b|any:100000000000000000000"}
+{"c":null,"s":"a b","k":" new ","y":"100000000000000000000","out":null}
+{"c":"furniture-appliances","s":null,"k":"","y":"1","out":null}
+{"c":"","s":" motorbikes","k":"a|b:c","y":"2015.7","out":null}
+{"c":" x﻿","s":"  ","k":"a|b:c","y":"2015.7","out":null}
+{"c":" x﻿","s":null,"k":" new ","y":"0","out":null}
+{"c":" x﻿","s":"phones-tablets","k":"  ","y":"0","out":"x/phones-tablets|any:0"}
+{"c":"","s":null,"k":"","y":"2019","out":null}
+{"c":"\tfashion-beauty\n","s":" y ","k":"  ","y":"2020","out":"fashion-beauty/y|any:2020"}
+{"c":"electronics","s":"  ","k":"","y":"2014","out":null}
+{"c":"electronics","s":"  ","k":"a|b:c","y":"-3","out":null}
+{"c":"   ","s":" y ","k":" ","y":"0","out":null}
+{"c":"   ","s":"","k":"","y":"2147483647","out":null}
+{"c":null,"s":"phones-tablets","k":"used","y":"2147483647","out":null}
+{"c":" vehicles ","s":"","k":null,"y":"0","out":null}
+{"c":"electronics","s":null,"k":" new ","y":"-1","out":null}
+{"c":"","s":"phones-tablets","k":" ","y":"0","out":null}
+{"c":" x﻿","s":null,"k":"  ","y":"-3","out":null}
+{"c":"furniture-appliances","s":"z","k":"a|b:c","y":"0","out":"furniture-appliances/z|a|b:c:0"}
+{"c":"furniture-appliances","s":"z","k":null,"y":"2014","out":"furniture-appliances/z|any:2014"}

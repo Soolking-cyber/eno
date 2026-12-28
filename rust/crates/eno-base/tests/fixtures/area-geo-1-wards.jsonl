@@ -1,0 +1,754 @@
+{"f":"known","a":[""],"o":false}
+{"f":"of","a":[""],"o":null}
+{"f":"known","a":[" "],"o":false}
+{"f":"of","a":[" "],"o":null}
+{"f":"known","a":["|"],"o":false}
+{"f":"of","a":["|"],"o":null}
+{"f":"known","a":["constructor"],"o":false}
+{"f":"of","a":["constructor"],"o":null}
+{"f":"known","a":["__proto__"],"o":false}
+{"f":"of","a":["__proto__"],"o":null}
+{"f":"known","a":["toString"],"o":false}
+{"f":"of","a":["toString"],"o":null}
+{"f":"known","a":["Atlantis"],"o":false}
+{"f":"of","a":["Atlantis"],"o":null}
+{"f":"known","a":["İstanbul"],"o":false}
+{"f":"of","a":["İstanbul"],"o":null}
+{"f":"known","a":["Saigon"],"o":false}
+{"f":"of","a":["Saigon"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["sai gon"],"o":false}
+{"f":"of","a":["sai gon"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["TP.HCM"],"o":false}
+{"f":"of","a":["TP.HCM"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["Phu Quoc"],"o":false}
+{"f":"of","a":["Phu Quoc"],"o":"An Giang"}
+{"f":"known","a":["Quảng Nam"],"o":false}
+{"f":"of","a":["Quảng Nam"],"o":"Đà Nẵng"}
+{"f":"known","a":["Đà Lạt"],"o":false}
+{"f":"of","a":["Đà Lạt"],"o":"Lâm Đồng"}
+{"f":"known","a":["Vinh"],"o":false}
+{"f":"of","a":["Vinh"],"o":"Nghệ An"}
+{"f":"known","a":["79"],"o":false}
+{"f":"of","a":["79"],"o":null}
+{"f":"known","a":["Ho Chi Minh City"],"o":false}
+{"f":"of","a":["Ho Chi Minh City"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["Hà Nội|Ba Đình"],"o":false}
+{"f":"of","a":["Hà Nội|Ba Đình"],"o":null}
+{"f":"known","a":["hochiminhcity"],"o":false}
+{"f":"of","a":["hochiminhcity"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["tphochiminh"],"o":false}
+{"f":"of","a":["tphochiminh"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["thanhphohochiminh"],"o":false}
+{"f":"of","a":["thanhphohochiminh"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["tphcm"],"o":false}
+{"f":"of","a":["tphcm"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["hcm"],"o":false}
+{"f":"of","a":["hcm"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["hcmc"],"o":false}
+{"f":"of","a":["hcmc"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["saigon"],"o":false}
+{"f":"of","a":["saigon"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["binhduong"],"o":false}
+{"f":"of","a":["binhduong"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["thudaumot"],"o":false}
+{"f":"of","a":["thudaumot"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["bariavungtau"],"o":false}
+{"f":"of","a":["bariavungtau"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["vungtau"],"o":false}
+{"f":"of","a":["vungtau"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["hanoi"],"o":false}
+{"f":"of","a":["hanoi"],"o":"Hà Nội"}
+{"f":"known","a":["tphanoi"],"o":false}
+{"f":"of","a":["tphanoi"],"o":"Hà Nội"}
+{"f":"known","a":["thanhphohanoi"],"o":false}
+{"f":"of","a":["thanhphohanoi"],"o":"Hà Nội"}
+{"f":"known","a":["quangnam"],"o":false}
+{"f":"of","a":["quangnam"],"o":"Đà Nẵng"}
+{"f":"known","a":["hoian"],"o":false}
+{"f":"of","a":["hoian"],"o":"Đà Nẵng"}
+{"f":"known","a":["tamky"],"o":false}
+{"f":"of","a":["tamky"],"o":"Đà Nẵng"}
+{"f":"known","a":["haiduong"],"o":false}
+{"f":"of","a":["haiduong"],"o":"Hải Phòng"}
+{"f":"known","a":["thuathienhue"],"o":false}
+{"f":"of","a":["thuathienhue"],"o":"Huế"}
+{"f":"known","a":["soctrang"],"o":false}
+{"f":"of","a":["soctrang"],"o":"Cần Thơ"}
+{"f":"known","a":["haugiang"],"o":false}
+{"f":"of","a":["haugiang"],"o":"Cần Thơ"}
+{"f":"known","a":["nhatrang"],"o":false}
+{"f":"of","a":["nhatrang"],"o":"Khánh Hoà"}
+{"f":"known","a":["camranh"],"o":false}
+{"f":"of","a":["camranh"],"o":"Khánh Hoà"}
+{"f":"known","a":["ninhthuan"],"o":false}
+{"f":"of","a":["ninhthuan"],"o":"Khánh Hoà"}
+{"f":"known","a":["phanrangthapcham"],"o":false}
+{"f":"of","a":["phanrangthapcham"],"o":"Khánh Hoà"}
+{"f":"known","a":["dalat"],"o":false}
+{"f":"of","a":["dalat"],"o":"Lâm Đồng"}
+{"f":"known","a":["daknong"],"o":false}
+{"f":"of","a":["daknong"],"o":"Lâm Đồng"}
+{"f":"known","a":["binhthuan"],"o":false}
+{"f":"of","a":["binhthuan"],"o":"Lâm Đồng"}
+{"f":"known","a":["phanthiet"],"o":false}
+{"f":"of","a":["phanthiet"],"o":"Lâm Đồng"}
+{"f":"known","a":["buonmathuot"],"o":false}
+{"f":"of","a":["buonmathuot"],"o":"Đắk Lắk"}
+{"f":"known","a":["phuyen"],"o":false}
+{"f":"of","a":["phuyen"],"o":"Đắk Lắk"}
+{"f":"known","a":["tuyhoa"],"o":false}
+{"f":"of","a":["tuyhoa"],"o":"Đắk Lắk"}
+{"f":"known","a":["binhdinh"],"o":false}
+{"f":"of","a":["binhdinh"],"o":"Gia Lai"}
+{"f":"known","a":["quynhon"],"o":false}
+{"f":"of","a":["quynhon"],"o":"Gia Lai"}
+{"f":"known","a":["pleiku"],"o":false}
+{"f":"of","a":["pleiku"],"o":"Gia Lai"}
+{"f":"known","a":["kontum"],"o":false}
+{"f":"of","a":["kontum"],"o":"Quảng Ngãi"}
+{"f":"known","a":["quangbinh"],"o":false}
+{"f":"of","a":["quangbinh"],"o":"Quảng Trị"}
+{"f":"known","a":["donghoi"],"o":false}
+{"f":"of","a":["donghoi"],"o":"Quảng Trị"}
+{"f":"known","a":["kiengiang"],"o":false}
+{"f":"of","a":["kiengiang"],"o":"An Giang"}
+{"f":"known","a":["phuquoc"],"o":false}
+{"f":"of","a":["phuquoc"],"o":"An Giang"}
+{"f":"known","a":["rachgia"],"o":false}
+{"f":"of","a":["rachgia"],"o":"An Giang"}
+{"f":"known","a":["bienhoa"],"o":false}
+{"f":"of","a":["bienhoa"],"o":"Đồng Nai"}
+{"f":"known","a":["binhphuoc"],"o":false}
+{"f":"of","a":["binhphuoc"],"o":"Đồng Nai"}
+{"f":"known","a":["longan"],"o":false}
+{"f":"of","a":["longan"],"o":"Tây Ninh"}
+{"f":"known","a":["bentre"],"o":false}
+{"f":"of","a":["bentre"],"o":"Vĩnh Long"}
+{"f":"known","a":["travinh"],"o":false}
+{"f":"of","a":["travinh"],"o":"Vĩnh Long"}
+{"f":"known","a":["tiengiang"],"o":false}
+{"f":"of","a":["tiengiang"],"o":"Đồng Tháp"}
+{"f":"known","a":["mytho"],"o":false}
+{"f":"of","a":["mytho"],"o":"Đồng Tháp"}
+{"f":"known","a":["baclieu"],"o":false}
+{"f":"of","a":["baclieu"],"o":"Cà Mau"}
+{"f":"known","a":["hanam"],"o":false}
+{"f":"of","a":["hanam"],"o":"Ninh Bình"}
+{"f":"known","a":["namdinh"],"o":false}
+{"f":"of","a":["namdinh"],"o":"Ninh Bình"}
+{"f":"known","a":["thaibinh"],"o":false}
+{"f":"of","a":["thaibinh"],"o":"Hưng Yên"}
+{"f":"known","a":["bacgiang"],"o":false}
+{"f":"of","a":["bacgiang"],"o":"Bắc Ninh"}
+{"f":"known","a":["vinhphuc"],"o":false}
+{"f":"of","a":["vinhphuc"],"o":"Phú Thọ"}
+{"f":"known","a":["hoabinh"],"o":false}
+{"f":"of","a":["hoabinh"],"o":"Phú Thọ"}
+{"f":"known","a":["backan"],"o":false}
+{"f":"of","a":["backan"],"o":"Thái Nguyên"}
+{"f":"known","a":["yenbai"],"o":false}
+{"f":"of","a":["yenbai"],"o":"Lào Cai"}
+{"f":"known","a":["sapa"],"o":false}
+{"f":"of","a":["sapa"],"o":"Lào Cai"}
+{"f":"known","a":["hagiang"],"o":false}
+{"f":"of","a":["hagiang"],"o":"Tuyên Quang"}
+{"f":"known","a":["halong"],"o":false}
+{"f":"of","a":["halong"],"o":"Quảng Ninh"}
+{"f":"known","a":["vinh"],"o":false}
+{"f":"of","a":["vinh"],"o":"Nghệ An"}
+{"f":"known","a":["Hà Nội"],"o":true}
+{"f":"of","a":["Hà Nội"],"o":"Hà Nội"}
+{"f":"known","a":["Hà Nội"],"o":true}
+{"f":"of","a":["Hà Nội"],"o":"Hà Nội"}
+{"f":"known","a":["Ha Noi"],"o":true}
+{"f":"of","a":["Ha Noi"],"o":"Hà Nội"}
+{"f":"known","a":["Ha Noi"],"o":true}
+{"f":"of","a":["Ha Noi"],"o":"Hà Nội"}
+{"f":"ward","a":["Thuận-An","Hà Nội"],"o":null}
+{"f":"ward","a":["Thuan An","Ha Noi"],"o":"Thuận An"}
+{"f":"ward","a":["Thuận An","Đắk Lắk"],"o":null}
+{"f":"ward","a":["Ô Chợ Dừa","Hà Nội City"],"o":null}
+{"f":"ward","a":["O Cho Dua.","HA NOI"],"o":null}
+{"f":"ward","a":["Ô Chợ Dừa","Cao Bằng"],"o":null}
+{"f":"ward","a":["Thường-Tín","　Hà Nội\n"],"o":null}
+{"f":"ward","a":["Thuong　Tin","Ha Noi"],"o":null}
+{"f":"ward","a":["Thường Tín","Lai Châu"],"o":null}
+{"f":"known","a":["Cao Bằng"],"o":true}
+{"f":"of","a":["Cao Bằng"],"o":"Cao Bằng"}
+{"f":"known","a":["Cao Bằng 1"],"o":false}
+{"f":"of","a":["Cao Bằng 1"],"o":null}
+{"f":"known","a":["Cao Bang"],"o":true}
+{"f":"of","a":["Cao Bang"],"o":"Cao Bằng"}
+{"f":"known","a":[" Cao Bang"],"o":false}
+{"f":"of","a":[" Cao Bang"],"o":"Cao Bằng"}
+{"f":"ward","a":["Trùng-Khánh","cao bằng"],"o":null}
+{"f":"ward","a":["Trung Khanh","Cao᠎Bang"],"o":null}
+{"f":"ward","a":["Trùng Khánh","Vĩnh Long"],"o":null}
+{"f":"ward","a":["Đức Long","Cao  Bằng"],"o":null}
+{"f":"ward","a":["Duc᠎​Long","CAO BANG"],"o":null}
+{"f":"ward","a":["Đức Long","Cao Bằng"],"o":"Đức Long"}
+{"f":"ward","a":["Tam Kim","CAO BẰNG"],"o":"Tam Kim"}
+{"f":"ward","a":["Tam Kim","Cao​Bang"],"o":null}
+{"f":"ward","a":["Tam Kim","Lào Cai"],"o":null}
+{"f":"known","a":["Tuyên Quang"],"o":true}
+{"f":"of","a":["Tuyên Quang"],"o":"Tuyên Quang"}
+{"f":"known","a":["tuyên quang"],"o":true}
+{"f":"of","a":["tuyên quang"],"o":"Tuyên Quang"}
+{"f":"known","a":["Tuyen Quang"],"o":true}
+{"f":"of","a":["Tuyen Quang"],"o":"Tuyên Quang"}
+{"f":"known","a":["　Tuyen Quang᠎"],"o":false}
+{"f":"of","a":["　Tuyen Quang᠎"],"o":"Tuyên Quang"}
+{"f":"ward","a":["tùng bá","Tuyen Quang"],"o":"Tùng Bá"}
+{"f":"ward","a":["TUNG BA","Tuyen Quang"],"o":"Tùng Bá"}
+{"f":"ward","a":["Tùng Bá","Đà Nẵng"],"o":null}
+{"f":"ward","a":["Hoà An","Tuyên-Quang"],"o":null}
+{"f":"ward","a":["Hoa An","Tuyen Quang"],"o":"Hoà An"}
+{"f":"ward","a":["Hoà An","Lai Châu"],"o":null}
+{"f":"ward","a":[" Lũng Phìn ","Tuyen Quang"],"o":"Lũng Phìn"}
+{"f":"ward","a":["Lung Phin","Tuyen Quang,"],"o":null}
+{"f":"ward","a":["Lũng Phìn","Hồ Chí Minh"],"o":null}
+{"f":"known","a":["Điện Biên"],"o":true}
+{"f":"of","a":["Điện Biên"],"o":"Điện Biên"}
+{"f":"known","a":["　Điện Biên\t"],"o":true}
+{"f":"of","a":["　Điện Biên\t"],"o":"Điện Biên"}
+{"f":"known","a":["Dien Bien"],"o":true}
+{"f":"of","a":["Dien Bien"],"o":"Điện Biên"}
+{"f":"known","a":["Dien Bien İ"],"o":false}
+{"f":"of","a":["Dien Bien İ"],"o":null}
+{"f":"ward","a":["﻿Mường Lay\t","  Điện Biên "],"o":"Mường Lay"}
+{"f":"ward","a":["Muong Lay","Dien Bien"],"o":"Mường Lay"}
+{"f":"ward","a":["Mường Lay","Điện Biên"],"o":"Mường Lay"}
+{"f":"ward","a":["Muong Luan","\nĐiện Biên﻿"],"o":"Mường Luân"}
+{"f":"ward","a":["Muong Luan","Dien Bien"],"o":"Mường Luân"}
+{"f":"ward","a":["Mường Luân","Hải Phòng"],"o":null}
+{"f":"ward","a":["Quảng Lâm City","Điện Biên"],"o":null}
+{"f":"ward","a":["Quang Lam","Dien Bien"],"o":"Quảng Lâm"}
+{"f":"ward","a":["Quảng Lâm","Quảng Trị"],"o":null}
+{"f":"known","a":["Lai Châu"],"o":true}
+{"f":"of","a":["Lai Châu"],"o":"Lai Châu"}
+{"f":"known","a":["Lai Châu"],"o":true}
+{"f":"of","a":["Lai Châu"],"o":"Lai Châu"}
+{"f":"known","a":["Lai Chau"],"o":true}
+{"f":"of","a":["Lai Chau"],"o":"Lai Châu"}
+{"f":"known","a":["LAI CHAU"],"o":true}
+{"f":"of","a":["LAI CHAU"],"o":"Lai Châu"}
+{"f":"ward","a":["Mường ᠎Kim","Lai Châu"],"o":null}
+{"f":"ward","a":["Muong Kim","Lai Chau"],"o":"Mường Kim"}
+{"f":"ward","a":["Mường Kim","Khánh Hoà"],"o":null}
+{"f":"ward","a":["Sìn ᠎Hồ","\tLai Châu\n"],"o":null}
+{"f":"ward","a":["Sin Ho","Lai-Chau"],"o":null}
+{"f":"ward","a":["Sìn Hồ","Đà Nẵng"],"o":null}
+{"f":"ward","a":["Tủa Sín Chải 1","Lai Chau"],"o":null}
+{"f":"ward","a":["Tua Sin Chai","\tLai Chau﻿"],"o":"Tủa Sín Chải"}
+{"f":"ward","a":["Tủa Sín Chải","Thái Nguyên"],"o":null}
+{"f":"known","a":["Sơn La"],"o":true}
+{"f":"of","a":["Sơn La"],"o":"Sơn La"}
+{"f":"known","a":["Sơn La"],"o":true}
+{"f":"of","a":["Sơn La"],"o":"Sơn La"}
+{"f":"known","a":["Son La"],"o":true}
+{"f":"of","a":["Son La"],"o":"Sơn La"}
+{"f":"known","a":["Son La"],"o":true}
+{"f":"of","a":["Son La"],"o":"Sơn La"}
+{"f":"ward","a":["Long　Hẹ","Sơn-La"],"o":null}
+{"f":"ward","a":["Long He","son la"],"o":"Long Hẹ"}
+{"f":"ward","a":["Long Hẹ","Ninh Bình"],"o":null}
+{"f":"ward","a":["Tà-Hộc","Sơn La"],"o":null}
+{"f":"ward","a":["Ta Hoc","Son La"],"o":"Tà Hộc"}
+{"f":"ward","a":["Tà Hộc","Tuyên Quang"],"o":null}
+{"f":"ward","a":["Vân Hồ","Sơn La"],"o":"Vân Hồ"}
+{"f":"ward","a":["Van Ho","Son La"],"o":"Vân Hồ"}
+{"f":"ward","a":["Vân Hồ","Lạng Sơn"],"o":null}
+{"f":"known","a":["Lào Cai"],"o":true}
+{"f":"of","a":["Lào Cai"],"o":"Lào Cai"}
+{"f":"known","a":["Lào    Cai"],"o":false}
+{"f":"of","a":["Lào    Cai"],"o":"Lào Cai"}
+{"f":"known","a":["Lao Cai"],"o":true}
+{"f":"of","a":["Lao Cai"],"o":"Lào Cai"}
+{"f":"known","a":["​Lao Cai "],"o":false}
+{"f":"of","a":["​Lao Cai "],"o":"Lào Cai"}
+{"f":"ward","a":["Dương Quỳ","Lào Cai"],"o":"Dương Quỳ"}
+{"f":"ward","a":["DUONG QUY","Lao\tCai"],"o":null}
+{"f":"ward","a":["Dương Quỳ","Nghệ An"],"o":null}
+{"f":"ward","a":["CAM ĐƯỜNG","Lao Cai"],"o":"Cam Đường"}
+{"f":"ward","a":["Cam Duong","Lao Cai"],"o":"Cam Đường"}
+{"f":"ward","a":["Cam Đường","Quảng Ngãi"],"o":null}
+{"f":"ward","a":["Chiềng-Ken","Lào Cai"],"o":null}
+{"f":"ward","a":["Chieng Ken","Lao Cai"],"o":"Chiềng Ken"}
+{"f":"ward","a":["Chiềng Ken","Lai Châu"],"o":null}
+{"f":"known","a":["Thái Nguyên"],"o":true}
+{"f":"of","a":["Thái Nguyên"],"o":"Thái Nguyên"}
+{"f":"known","a":["Thái Nguyên"],"o":true}
+{"f":"of","a":["Thái Nguyên"],"o":"Thái Nguyên"}
+{"f":"known","a":["Thai Nguyen"],"o":true}
+{"f":"of","a":["Thai Nguyen"],"o":"Thái Nguyên"}
+{"f":"known","a":["Thai Nguyen"],"o":false}
+{"f":"of","a":["Thai Nguyen"],"o":"Thái Nguyên"}
+{"f":"ward","a":["　Hợp Thành　","Thái Nguyên"],"o":"Hợp Thành"}
+{"f":"ward","a":["hop thanh","Thai Nguyen"],"o":"Hợp Thành"}
+{"f":"ward","a":["Hợp Thành","Thái Nguyên"],"o":"Hợp Thành"}
+{"f":"ward","a":["Phan Đình Phùng","Thái Nguyên"],"o":"Phan Đình Phùng"}
+{"f":"ward","a":["Phan Dinh Phung","Thai Nguyen"],"o":"Phan Đình Phùng"}
+{"f":"ward","a":["Phan Đình Phùng","Cà Mau"],"o":null}
+{"f":"ward","a":["Đức\tXuân","Thái Nguyên"],"o":null}
+{"f":"ward","a":["Duc  Xuan"," Thai Nguyen​"],"o":null}
+{"f":"ward","a":["Đức Xuân","Lạng Sơn"],"o":null}
+{"f":"known","a":["Lạng Sơn"],"o":true}
+{"f":"of","a":["Lạng Sơn"],"o":"Lạng Sơn"}
+{"f":"known","a":["Lạng Sơn"],"o":true}
+{"f":"of","a":["Lạng Sơn"],"o":"Lạng Sơn"}
+{"f":"known","a":["Lang Son"],"o":true}
+{"f":"of","a":["Lang Son"],"o":"Lạng Sơn"}
+{"f":"known","a":["﻿Lang Son "],"o":true}
+{"f":"of","a":["﻿Lang Son "],"o":"Lạng Sơn"}
+{"f":"ward","a":["Khánh Khê","lạng sơn"],"o":"Khánh Khê"}
+{"f":"ward","a":["Khanh-Khe","lang son"],"o":null}
+{"f":"ward","a":["Khánh Khê","Quảng Ninh"],"o":null}
+{"f":"ward","a":["Mẫu Sơn","Lang Son"],"o":"Mẫu Sơn"}
+{"f":"ward","a":["Mau Son","Lang Son"],"o":"Mẫu Sơn"}
+{"f":"ward","a":["Mẫu Sơn","Vĩnh Long"],"o":null}
+{"f":"ward","a":["Văn Lãng","Lạng Sơn"],"o":"Văn Lãng"}
+{"f":"ward","a":["Van Lang","Lang Son"],"o":"Văn Lãng"}
+{"f":"ward","a":["Văn Lãng","Đắk Lắk"],"o":null}
+{"f":"known","a":["Quảng Ninh"],"o":true}
+{"f":"of","a":["Quảng Ninh"],"o":"Quảng Ninh"}
+{"f":"known","a":["᠎Quảng Ninh "],"o":false}
+{"f":"of","a":["᠎Quảng Ninh "],"o":"Quảng Ninh"}
+{"f":"known","a":["Quang Ninh"],"o":true}
+{"f":"of","a":["Quang Ninh"],"o":"Quảng Ninh"}
+{"f":"known","a":["Quang Ninh"],"o":true}
+{"f":"of","a":["Quang Ninh"],"o":"Quảng Ninh"}
+{"f":"ward","a":["\nCẩm Phả  ","quảng ninh"],"o":"Cẩm Phả"}
+{"f":"ward","a":["Cam Pha,","Quang Ninh"],"o":null}
+{"f":"ward","a":["Cẩm Phả","Lai Châu"],"o":null}
+{"f":"ward","a":["Đông-Ngũ","QUẢNG NINH"],"o":null}
+{"f":"ward","a":["Dong Ngu","Quang Ninh"],"o":"Đông Ngũ"}
+{"f":"ward","a":["Đông Ngũ","Phú Thọ"],"o":null}
+{"f":"ward","a":["Hoàng Quế","Quảng Ninh"],"o":"Hoàng Quế"}
+{"f":"ward","a":["Hoang Que","QUANG NINH"],"o":"Hoàng Quế"}
+{"f":"ward","a":["Hoàng Quế","Huế"],"o":null}
+{"f":"known","a":["Bắc Ninh"],"o":true}
+{"f":"of","a":["Bắc Ninh"],"o":"Bắc Ninh"}
+{"f":"known","a":["Bắc-Ninh"],"o":false}
+{"f":"of","a":["Bắc-Ninh"],"o":"Bắc Ninh"}
+{"f":"known","a":["Bac Ninh"],"o":true}
+{"f":"of","a":["Bac Ninh"],"o":"Bắc Ninh"}
+{"f":"known","a":["BAC NINH"],"o":true}
+{"f":"of","a":["BAC NINH"],"o":"Bắc Ninh"}
+{"f":"ward","a":["Vân Hà","bắc ninh"],"o":"Vân Hà"}
+{"f":"ward","a":["VAN HA","Bac-Ninh"],"o":null}
+{"f":"ward","a":["Vân Hà","Thanh Hoá"],"o":null}
+{"f":"ward","a":["kép","bắc ninh"],"o":"Kép"}
+{"f":"ward","a":["kep","Bac Ninh"],"o":"Kép"}
+{"f":"ward","a":["Kép","Hải Phòng"],"o":null}
+{"f":"ward","a":["Nhân HoàΟΔΟΣ","Bắc NinhΟΔΟΣ"],"o":null}
+{"f":"ward","a":["Nhan Hoa","Bac Ninh"],"o":"Nhân Hoà"}
+{"f":"ward","a":["Nhân Hoà","Đắk Lắk"],"o":null}
+{"f":"known","a":["Phú Thọ"],"o":true}
+{"f":"of","a":["Phú Thọ"],"o":"Phú Thọ"}
+{"f":"known","a":["Phú Thọ İ"],"o":false}
+{"f":"of","a":["Phú Thọ İ"],"o":null}
+{"f":"known","a":["Phu Tho"],"o":true}
+{"f":"of","a":["Phu Tho"],"o":"Phú Thọ"}
+{"f":"known","a":["Phu᠎ Tho"],"o":false}
+{"f":"of","a":["Phu᠎ Tho"],"o":"Phú Thọ"}
+{"f":"ward","a":["Cự Đồng","Phú Thọ İ"],"o":null}
+{"f":"ward","a":["Cu Dong","\tPhu Tho　"],"o":"Cự Đồng"}
+{"f":"ward","a":["Cự Đồng","Hà Nội"],"o":null}
+{"f":"ward","a":["Yên Lập","Phú Thọ City"],"o":null}
+{"f":"ward","a":["yen lap","phu tho"],"o":"Yên Lập"}
+{"f":"ward","a":["Yên Lập","Lâm Đồng"],"o":null}
+{"f":"ward","a":["Vân Bán","Phú  Thọ"],"o":null}
+{"f":"ward","a":["Van-Ban","Phu \tTho"],"o":null}
+{"f":"ward","a":["Vân Bán","Cao Bằng"],"o":null}
+{"f":"known","a":["Hải Phòng"],"o":true}
+{"f":"of","a":["Hải Phòng"],"o":"Hải Phòng"}
+{"f":"known","a":["Hải Phòng"],"o":true}
+{"f":"of","a":["Hải Phòng"],"o":"Hải Phòng"}
+{"f":"known","a":["Hai Phong"],"o":true}
+{"f":"of","a":["Hai Phong"],"o":"Hải Phòng"}
+{"f":"known","a":["Hai Phong"],"o":true}
+{"f":"of","a":["Hai Phong"],"o":"Hải Phòng"}
+{"f":"ward","a":["Vĩnh Hoà","Hải﻿ Phòng"],"o":null}
+{"f":"ward","a":["Vinh Hoa","Hai᠎​Phong"],"o":null}
+{"f":"ward","a":["Vĩnh Hoà","Lai Châu"],"o":null}
+{"f":"ward","a":["Nam Đong","Hải Phòng"],"o":null}
+{"f":"ward","a":["Nam\t  Dong","Hai\t　Phong"],"o":null}
+{"f":"ward","a":["Nam Đồng","Lạng Sơn"],"o":null}
+{"f":"ward","a":["᠎Phù Liễn　","Hai Phong"],"o":null}
+{"f":"ward","a":["Phu Lien","HAI PHONG"],"o":"Phù Liễn"}
+{"f":"ward","a":["Phù Liễn","Quảng Ninh"],"o":null}
+{"f":"known","a":["Hưng Yên"],"o":true}
+{"f":"of","a":["Hưng Yên"],"o":"Hưng Yên"}
+{"f":"known","a":["Hưng Yên"],"o":true}
+{"f":"of","a":["Hưng Yên"],"o":"Hưng Yên"}
+{"f":"known","a":["Hung Yen"],"o":true}
+{"f":"of","a":["Hung Yen"],"o":"Hưng Yên"}
+{"f":"known","a":["Hung\nYen"],"o":false}
+{"f":"of","a":["Hung\nYen"],"o":"Hưng Yên"}
+{"f":"ward","a":["Trà Giang","Hưng﻿Yên"],"o":null}
+{"f":"ward","a":["TRA GIANG","Hung Yen"],"o":"Trà Giang"}
+{"f":"ward","a":["Trà Giang","Tuyên Quang"],"o":null}
+{"f":"ward","a":["Như Quỳnh 1","Hưng Yên"],"o":null}
+{"f":"ward","a":["Nhu　Quynh","Hung Yen"],"o":null}
+{"f":"ward","a":["Như Quỳnh","Vĩnh Long"],"o":null}
+{"f":"ward","a":["Nghĩa  ​Dân","Hung Yen"],"o":null}
+{"f":"ward","a":["Nghia-Dan","Hung Yen."],"o":null}
+{"f":"ward","a":["Nghĩa Dân","Hà Nội"],"o":null}
+{"f":"known","a":["Ninh Bình"],"o":true}
+{"f":"of","a":["Ninh Bình"],"o":"Ninh Bình"}
+{"f":"known","a":["Ninh Binh"],"o":true}
+{"f":"of","a":["Ninh Binh"],"o":"Ninh Bình"}
+{"f":"known","a":["Ninh Binh"],"o":true}
+{"f":"of","a":["Ninh Binh"],"o":"Ninh Bình"}
+{"f":"known","a":["NINH BINH"],"o":true}
+{"f":"of","a":["NINH BINH"],"o":"Ninh Bình"}
+{"f":"ward","a":["Kim Bảng","Ninh-Bình"],"o":null}
+{"f":"ward","a":["Kim Bang","Ninh Binh"],"o":null}
+{"f":"ward","a":["Kim Bảng","Hải Phòng"],"o":null}
+{"f":"ward","a":["Kim Thanh|x","Ninh\tBình"],"o":null}
+{"f":"ward","a":["Kim Thanh","Ninh Binh"],"o":"Kim Thanh"}
+{"f":"ward","a":["Kim Thanh","Bắc Ninh"],"o":null}
+{"f":"ward","a":["TAM ĐIỆP","Ninh Binh"],"o":"Tam Điệp"}
+{"f":"ward","a":["Tam ᠎Diep","Ninh  Binh"],"o":null}
+{"f":"ward","a":["Tam Điệp","Thanh Hoá"],"o":null}
+{"f":"known","a":["Thanh Hoá"],"o":true}
+{"f":"of","a":["Thanh Hoá"],"o":"Thanh Hoá"}
+{"f":"known","a":["Thanh Hoá"],"o":true}
+{"f":"of","a":["Thanh Hoá"],"o":"Thanh Hoá"}
+{"f":"known","a":["Thanh Hoa"],"o":true}
+{"f":"of","a":["Thanh Hoa"],"o":"Thanh Hoá"}
+{"f":"known","a":["Thanh Hoa"],"o":true}
+{"f":"of","a":["Thanh Hoa"],"o":"Thanh Hoá"}
+{"f":"ward","a":["Trung  ​Sơn","Thanh Hoá"],"o":null}
+{"f":"ward","a":["trung son","thanh hoa"],"o":"Trung Sơn"}
+{"f":"ward","a":["Trung Sơn","Phú Thọ"],"o":"Trung Sơn"}
+{"f":"ward","a":["tượng lĩnh","Thanh Hoa"],"o":"Tượng Lĩnh"}
+{"f":"ward","a":["Tuong Linh","Thanh\t​Hoa"],"o":null}
+{"f":"ward","a":["Tượng Lĩnh","Phú Thọ"],"o":null}
+{"f":"ward","a":["Quảng Ninh","Thanh \tHoá"],"o":null}
+{"f":"ward","a":["Quang​Ninh","Thanh   Hoa"],"o":null}
+{"f":"ward","a":["Quảng Ninh","Cà Mau"],"o":null}
+{"f":"known","a":["Nghệ An"],"o":true}
+{"f":"of","a":["Nghệ An"],"o":"Nghệ An"}
+{"f":"known","a":["Nghệ An"],"o":true}
+{"f":"of","a":["Nghệ An"],"o":"Nghệ An"}
+{"f":"known","a":["Nghe An"],"o":true}
+{"f":"of","a":["Nghe An"],"o":"Nghệ An"}
+{"f":"known","a":["​Nghe An  "],"o":false}
+{"f":"of","a":["​Nghe An  "],"o":"Nghệ An"}
+{"f":"ward","a":["NẬM CẮN","NGHỆ AN"],"o":"Nậm Cắn"}
+{"f":"ward","a":["\nNam Can　","Nghe An"],"o":"Nậm Cắn"}
+{"f":"ward","a":["Nậm Cắn","Lào Cai"],"o":null}
+{"f":"ward","a":[" Lượng Minh ","Nghệ\nAn"],"o":null}
+{"f":"ward","a":["Luong Minh","Nghe-An"],"o":null}
+{"f":"ward","a":["Lượng Minh","Hà Nội"],"o":null}
+{"f":"ward","a":["Anh Son","NGHỆ AN"],"o":"Anh Sơn"}
+{"f":"ward","a":["Anh Son","Nghe An"],"o":"Anh Sơn"}
+{"f":"ward","a":["Anh Sơn","Khánh Hoà"],"o":null}
+{"f":"known","a":["Hà Tĩnh"],"o":true}
+{"f":"of","a":["Hà Tĩnh"],"o":"Hà Tĩnh"}
+{"f":"known","a":["﻿Hà Tĩnh  "],"o":true}
+{"f":"of","a":["﻿Hà Tĩnh  "],"o":"Hà Tĩnh"}
+{"f":"known","a":["Ha Tinh"],"o":true}
+{"f":"of","a":["Ha Tinh"],"o":"Hà Tĩnh"}
+{"f":"known","a":["Ha Tinh"],"o":true}
+{"f":"of","a":["Ha Tinh"],"o":"Hà Tĩnh"}
+{"f":"ward","a":["ĐỨC QUANG","Hà Tĩnh"],"o":"Đức Quang"}
+{"f":"ward","a":["Duc Quang","Ha Tinh İ"],"o":null}
+{"f":"ward","a":["Đức Quang","Sơn La"],"o":null}
+{"f":"ward","a":["Thiên Cầm|x","hà tĩnh"],"o":null}
+{"f":"ward","a":["Thien​\tCam","Ha-Tinh"],"o":null}
+{"f":"ward","a":["Thiên Cầm","Sơn La"],"o":null}
+{"f":"ward","a":["Cẩm᠎ Lạc","HÀ TĨNH"],"o":null}
+{"f":"ward","a":["Cam Lac","Ha Tinh"],"o":"Cẩm Lạc"}
+{"f":"ward","a":["Cẩm Lạc","Quảng Trị"],"o":null}
+{"f":"known","a":["Quảng Trị"],"o":true}
+{"f":"of","a":["Quảng Trị"],"o":"Quảng Trị"}
+{"f":"known","a":["Quảng Trị"],"o":true}
+{"f":"of","a":["Quảng Trị"],"o":"Quảng Trị"}
+{"f":"known","a":["Quang Tri"],"o":true}
+{"f":"of","a":["Quang Tri"],"o":"Quảng Trị"}
+{"f":"known","a":["Quang Tri"],"o":true}
+{"f":"of","a":["Quang Tri"],"o":"Quảng Trị"}
+{"f":"ward","a":["Nam Trạch","QUẢNG TRỊ"],"o":"Nam Trạch"}
+{"f":"ward","a":["NamTrach","Quang Tri"],"o":null}
+{"f":"ward","a":["Nam Trạch","Huế"],"o":null}
+{"f":"ward","a":["Đồng Thuận ","Quảng Trị"],"o":null}
+{"f":"ward","a":["Dong Thuan","Quang Tri"],"o":"Đồng Thuận"}
+{"f":"ward","a":["Đồng Thuận","Thái Nguyên"],"o":null}
+{"f":"ward","a":["Quảng-Ninh","Quảng Trị"],"o":null}
+{"f":"ward","a":["Quang Ninh İ","Quang Tri 1"],"o":null}
+{"f":"ward","a":["Quảng Ninh","Gia Lai"],"o":null}
+{"f":"known","a":["Huế"],"o":true}
+{"f":"of","a":["Huế"],"o":"Huế"}
+{"f":"known","a":["Huế"],"o":true}
+{"f":"of","a":["Huế"],"o":"Huế"}
+{"f":"known","a":["Hue"],"o":true}
+{"f":"of","a":["Hue"],"o":"Huế"}
+{"f":"known","a":["Hue"],"o":true}
+{"f":"of","a":["Hue"],"o":"Huế"}
+{"f":"ward","a":["Thuận An","Huế"],"o":null}
+{"f":"ward","a":["Thuan An","HUE"],"o":"Thuận An"}
+{"f":"ward","a":["Thuận An","Hải Phòng"],"o":null}
+{"f":"ward","a":["Phú Lộc","Huế"],"o":"Phú Lộc"}
+{"f":"ward","a":["Phu Loc","hue"],"o":"Phú Lộc"}
+{"f":"ward","a":["Phú Lộc","Tây Ninh"],"o":null}
+{"f":"ward","a":["Nam Đông","Huế"],"o":"Nam Đông"}
+{"f":"ward","a":["Nam Dong","Hue"],"o":"Nam Đông"}
+{"f":"ward","a":["Nam Đông","Sơn La"],"o":null}
+{"f":"known","a":["Đà Nẵng"],"o":true}
+{"f":"of","a":["Đà Nẵng"],"o":"Đà Nẵng"}
+{"f":"known","a":["Đà Nẵng"],"o":true}
+{"f":"of","a":["Đà Nẵng"],"o":"Đà Nẵng"}
+{"f":"known","a":["Da Nang"],"o":true}
+{"f":"of","a":["Da Nang"],"o":"Đà Nẵng"}
+{"f":"known","a":["Da Nang"],"o":true}
+{"f":"of","a":["Da Nang"],"o":"Đà Nẵng"}
+{"f":"ward","a":["phước hiệp","  Đà Nẵng "],"o":"Phước Hiệp"}
+{"f":"ward","a":["Phuoc Hiep","DA NANG"],"o":"Phước Hiệp"}
+{"f":"ward","a":["Phước Hiệp","Đồng Nai"],"o":null}
+{"f":"ward","a":["Tam Xuân","Đà Nẵng"],"o":"Tam Xuân"}
+{"f":"ward","a":["Tam Xuan","Da Nang,"],"o":null}
+{"f":"ward","a":["Tam Xuân","Hà Tĩnh"],"o":null}
+{"f":"ward","a":["Núi Thành İ","Đà Nẵng\n"],"o":null}
+{"f":"ward","a":["Nui-Thanh","Da Nang"],"o":null}
+{"f":"ward","a":["Núi Thành","Đà Nẵng"],"o":"Núi Thành"}
+{"f":"known","a":["Quảng Ngãi"],"o":true}
+{"f":"of","a":["Quảng Ngãi"],"o":"Quảng Ngãi"}
+{"f":"known","a":["QUẢNG NGÃI"],"o":true}
+{"f":"of","a":["QUẢNG NGÃI"],"o":"Quảng Ngãi"}
+{"f":"known","a":["Quang Ngai"],"o":true}
+{"f":"of","a":["Quang Ngai"],"o":"Quảng Ngãi"}
+{"f":"known","a":["Quang  \tNgai"],"o":false}
+{"f":"of","a":["Quang  \tNgai"],"o":"Quảng Ngãi"}
+{"f":"ward","a":["Măng Đen","Quảng-Ngãi"],"o":null}
+{"f":"ward","a":["Mang Den","Quang Ngai"],"o":null}
+{"f":"ward","a":["Măng Đen","Khánh Hoà"],"o":null}
+{"f":"ward","a":["Ngọk Réo","Quảng-Ngãi"],"o":null}
+{"f":"ward","a":["Ngok-Reo","Quang Ngai"],"o":null}
+{"f":"ward","a":["Ngọk Réo","Cần Thơ"],"o":null}
+{"f":"ward","a":["đăk kôi","Quang Ngai"],"o":"Đăk Kôi"}
+{"f":"ward","a":["DAK KOI","Quang Ngai"],"o":"Đăk Kôi"}
+{"f":"ward","a":["Đăk Kôi","Đồng Tháp"],"o":null}
+{"f":"known","a":["Gia Lai"],"o":true}
+{"f":"of","a":["Gia Lai"],"o":"Gia Lai"}
+{"f":"known","a":["Gia Lai"],"o":true}
+{"f":"of","a":["Gia Lai"],"o":"Gia Lai"}
+{"f":"known","a":["Gia Lai"],"o":true}
+{"f":"of","a":["Gia Lai"],"o":"Gia Lai"}
+{"f":"known","a":["Gia-Lai"],"o":false}
+{"f":"of","a":["Gia-Lai"],"o":"Gia Lai"}
+{"f":"ward","a":["​Đức Cơ᠎"," Gia Lai　"],"o":null}
+{"f":"ward","a":["Duc Co.","Gia​\nLai"],"o":null}
+{"f":"ward","a":["Đức Cơ","Huế"],"o":null}
+{"f":"ward","a":["Chư Păh","Gia Lai"],"o":"Chư Păh"}
+{"f":"ward","a":["Chu Pah","GIA LAI"],"o":"Chư Păh"}
+{"f":"ward","a":["Chư Păh","Nghệ An"],"o":null}
+{"f":"ward","a":[" Bình Phú​","Gia Lai"],"o":null}
+{"f":"ward","a":["Binh Phu 1","Gia Lai"],"o":null}
+{"f":"ward","a":["Bình Phú","Hưng Yên"],"o":null}
+{"f":"known","a":["Khánh Hoà"],"o":true}
+{"f":"of","a":["Khánh Hoà"],"o":"Khánh Hoà"}
+{"f":"known","a":["KhánhHoà"],"o":false}
+{"f":"of","a":["KhánhHoà"],"o":"Khánh Hoà"}
+{"f":"known","a":["Khanh Hoa"],"o":true}
+{"f":"of","a":["Khanh Hoa"],"o":"Khánh Hoà"}
+{"f":"known","a":["khanh hoa"],"o":true}
+{"f":"of","a":["khanh hoa"],"o":"Khánh Hoà"}
+{"f":"ward","a":["Tu Bông","Khánh﻿　Hoà"],"o":null}
+{"f":"ward","a":["Tu　 Bong","Khanh Hoa"],"o":null}
+{"f":"ward","a":["Tu Bông","Ninh Bình"],"o":null}
+{"f":"ward","a":["Bác Ái Đông","Khánh Hoà"],"o":"Bác Ái Đông"}
+{"f":"ward","a":["Bac Ai Dong İ","Khanh Hoa"],"o":null}
+{"f":"ward","a":["Bác Ái Đông","Ninh Bình"],"o":null}
+{"f":"ward","a":["Vạn Ninh","khánh hoà"],"o":"Vạn Ninh"}
+{"f":"ward","a":["Van Ninh","Khanh   Hoa"],"o":null}
+{"f":"ward","a":["Vạn Ninh","Cao Bằng"],"o":null}
+{"f":"known","a":["Đắk Lắk"],"o":true}
+{"f":"of","a":["Đắk Lắk"],"o":"Đắk Lắk"}
+{"f":"known","a":["ĐẮK LẮK"],"o":true}
+{"f":"of","a":["ĐẮK LẮK"],"o":"Đắk Lắk"}
+{"f":"known","a":["Dak Lak"],"o":true}
+{"f":"of","a":["Dak Lak"],"o":"Đắk Lắk"}
+{"f":"known","a":["Dak Lak"],"o":true}
+{"f":"of","a":["Dak Lak"],"o":"Đắk Lắk"}
+{"f":"ward","a":["Tân Lập","Đắk Lắk."],"o":null}
+{"f":"ward","a":["Tan Lap","Dak Lak"],"o":"Tân Lập"}
+{"f":"ward","a":["Tân Lập","Đồng Nai"],"o":null}
+{"f":"ward","a":["Ea Rốk,","Đắk Lắk"],"o":null}
+{"f":"ward","a":[" Ea Rok ","᠎Dak Lak᠎"],"o":null}
+{"f":"ward","a":["Ea Rốk","Lai Châu"],"o":null}
+{"f":"ward","a":["Tân Lập","Đắk Lắk  "],"o":null}
+{"f":"ward","a":["tan lap","Dak Lak"],"o":"Tân Lập"}
+{"f":"ward","a":["Tân Lập","Thái Nguyên"],"o":null}
+{"f":"known","a":["Lâm Đồng"],"o":true}
+{"f":"of","a":["Lâm Đồng"],"o":"Lâm Đồng"}
+{"f":"known","a":["​Lâm Đồng\t"],"o":false}
+{"f":"of","a":["​Lâm Đồng\t"],"o":"Lâm Đồng"}
+{"f":"known","a":["Lam Dong"],"o":true}
+{"f":"of","a":["Lam Dong"],"o":"Lâm Đồng"}
+{"f":"known","a":["LAM DONG"],"o":true}
+{"f":"of","a":["LAM DONG"],"o":"Lâm Đồng"}
+{"f":"ward","a":["﻿3 Bảo Lộc ","lâm đồng"],"o":"3 Bảo Lộc"}
+{"f":"ward","a":["3 Bao Loc Σ","LAM DONG"],"o":null}
+{"f":"ward","a":["3 Bảo Lộc","Lạng Sơn"],"o":null}
+{"f":"ward","a":["Hoà　Bắc","Lâm Đồng Σ"],"o":null}
+{"f":"ward","a":["Hoa-Bac","Lam  Dong"],"o":null}
+{"f":"ward","a":["Hoà Bắc","Hải Phòng"],"o":null}
+{"f":"ward","a":["Cát-Tiên-3","Lâm Đồng"],"o":null}
+{"f":"ward","a":["Cat Tien 3","Lam-Dong"],"o":null}
+{"f":"ward","a":["Cát Tiên 3","Thái Nguyên"],"o":null}
+{"f":"known","a":["Đồng Nai"],"o":true}
+{"f":"of","a":["Đồng Nai"],"o":"Đồng Nai"}
+{"f":"known","a":["đồng nai"],"o":true}
+{"f":"of","a":["đồng nai"],"o":"Đồng Nai"}
+{"f":"known","a":["Dong Nai"],"o":true}
+{"f":"of","a":["Dong Nai"],"o":"Đồng Nai"}
+{"f":"known","a":["﻿Dong Nai "],"o":true}
+{"f":"of","a":["﻿Dong Nai "],"o":"Đồng Nai"}
+{"f":"ward","a":["Gia-Kiệm","Đồng᠎\nNai"],"o":null}
+{"f":"ward","a":["Gia Kiem İ","Dong Nai"],"o":null}
+{"f":"ward","a":["Gia Kiệm","Đồng Nai"],"o":"Gia Kiệm"}
+{"f":"ward","a":["Minh-Đức","đồng nai"],"o":null}
+{"f":"ward","a":["Minh Duc","Dong Nai"],"o":"Minh Đức"}
+{"f":"ward","a":["Minh Đức","Cao Bằng"],"o":null}
+{"f":"ward","a":["Xuân\t  Phú","Đồng Nai"],"o":null}
+{"f":"ward","a":["Xuan Phu,","Dong Nai"],"o":null}
+{"f":"ward","a":["Xuân Phú","Gia Lai"],"o":null}
+{"f":"known","a":["Hồ Chí Minh"],"o":true}
+{"f":"of","a":["Hồ Chí Minh"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["Hồ-Chí-Minh"],"o":false}
+{"f":"of","a":["Hồ-Chí-Minh"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["Ho Chi Minh"],"o":true}
+{"f":"of","a":["Ho Chi Minh"],"o":"Hồ Chí Minh"}
+{"f":"known","a":["Ho Chi Minh"],"o":true}
+{"f":"of","a":["Ho Chi Minh"],"o":"Hồ Chí Minh"}
+{"f":"ward","a":["bình lợi trung","Hồ Chí Minh"],"o":"Bình Lợi Trung"}
+{"f":"ward","a":["Binh-Loi-Trung","Ho Chi Minh"],"o":null}
+{"f":"ward","a":["Bình Lợi Trung","Lào Cai"],"o":null}
+{"f":"ward","a":["tam thắng","Hồ Chí Minh"],"o":"Tam Thắng"}
+{"f":"ward","a":["Tam Thang","Ho-Chi-Minh"],"o":null}
+{"f":"ward","a":["Tam Thắng","Cần Thơ"],"o":null}
+{"f":"ward","a":["NHUẬN ĐỨC","Hồ Chí Minh"],"o":"Nhuận Đức"}
+{"f":"ward","a":["Nhuan​ Duc","Ho Chi Minh"],"o":null}
+{"f":"ward","a":["Nhuận Đức","Gia Lai"],"o":null}
+{"f":"known","a":["Tây Ninh"],"o":true}
+{"f":"of","a":["Tây Ninh"],"o":"Tây Ninh"}
+{"f":"known","a":["Tây-Ninh"],"o":false}
+{"f":"of","a":["Tây-Ninh"],"o":"Tây Ninh"}
+{"f":"known","a":["Tay Ninh"],"o":true}
+{"f":"of","a":["Tay Ninh"],"o":"Tây Ninh"}
+{"f":"known","a":["Tay Ninh Σ"],"o":false}
+{"f":"of","a":["Tay Ninh Σ"],"o":"Tây Ninh"}
+{"f":"ward","a":["Nhơn Hoà Lập","Tây Ninh"],"o":"Nhơn Hoà Lập"}
+{"f":"ward","a":["Nhon Hoa Lap Σ","Tay Ninh"],"o":null}
+{"f":"ward","a":["Nhơn Hoà Lập","An Giang"],"o":null}
+{"f":"ward","a":["Phước Vĩnh TâyΟΔΟΣ","TÂY NINH"],"o":null}
+{"f":"ward","a":["᠎Phuoc Vinh Tay　","Tay Ninh"],"o":null}
+{"f":"ward","a":["Phước Vĩnh Tây","Đồng Tháp"],"o":null}
+{"f":"ward","a":["Hiệp​Hoà"," Tây Ninh "],"o":null}
+{"f":"ward","a":["᠎Hiep Hoa","Tay Ninh"],"o":null}
+{"f":"ward","a":["Hiệp Hoà","Thái Nguyên"],"o":null}
+{"f":"known","a":["Đồng Tháp"],"o":true}
+{"f":"of","a":["Đồng Tháp"],"o":"Đồng Tháp"}
+{"f":"known","a":["Đồng Tháp."],"o":false}
+{"f":"of","a":["Đồng Tháp."],"o":"Đồng Tháp"}
+{"f":"known","a":["Dong Thap"],"o":true}
+{"f":"of","a":["Dong Thap"],"o":"Đồng Tháp"}
+{"f":"known","a":["Dong Thap İ"],"o":false}
+{"f":"of","a":["Dong Thap İ"],"o":null}
+{"f":"ward","a":["Vĩnh-Kim","Đồng-Tháp"],"o":null}
+{"f":"ward","a":["Vinh Kim","Dong Thap,"],"o":null}
+{"f":"ward","a":["Vĩnh Kim","Lai Châu"],"o":null}
+{"f":"ward","a":["An Bình","ĐỒNG THÁP"],"o":"An Bình"}
+{"f":"ward","a":["An Binh","Dong-Thap"],"o":null}
+{"f":"ward","a":["An Bình","Vĩnh Long"],"o":"An Bình"}
+{"f":"ward","a":["Vĩnh Bình","Đồng Tháp"],"o":"Vĩnh Bình"}
+{"f":"ward","a":["Vinh Binh","DONG THAP"],"o":"Vĩnh Bình"}
+{"f":"ward","a":["Vĩnh Bình","Quảng Ngãi"],"o":null}
+{"f":"known","a":["Vĩnh Long"],"o":true}
+{"f":"of","a":["Vĩnh Long"],"o":"Vĩnh Long"}
+{"f":"known","a":["Vĩnh​Long"],"o":false}
+{"f":"of","a":["Vĩnh​Long"],"o":"Vĩnh Long"}
+{"f":"known","a":["Vinh Long"],"o":true}
+{"f":"of","a":["Vinh Long"],"o":"Vĩnh Long"}
+{"f":"known","a":["Vinh Long"],"o":true}
+{"f":"of","a":["Vinh Long"],"o":"Vĩnh Long"}
+{"f":"ward","a":["Trung Thành","vĩnh long"],"o":"Trung Thành"}
+{"f":"ward","a":["Trung-Thanh","Vinh-Long"],"o":null}
+{"f":"ward","a":["Trung Thành","Sơn La"],"o":null}
+{"f":"ward","a":["Chau Hung","Vinh Long"],"o":"Châu Hưng"}
+{"f":"ward","a":["Chau Hung","Vinh Long."],"o":null}
+{"f":"ward","a":["Châu Hưng","Sơn La"],"o":null}
+{"f":"ward","a":["\nHoà Thuận\t","Vĩnh Long"],"o":"Hoà Thuận"}
+{"f":"ward","a":["Hoa-Thuan","Vinh Long"],"o":null}
+{"f":"ward","a":["Hoà Thuận","Hà Nội"],"o":null}
+{"f":"known","a":["An Giang"],"o":true}
+{"f":"of","a":["An Giang"],"o":"An Giang"}
+{"f":"known","a":["  An Giang\n"],"o":true}
+{"f":"of","a":["  An Giang\n"],"o":"An Giang"}
+{"f":"known","a":["An Giang"],"o":true}
+{"f":"of","a":["An Giang"],"o":"An Giang"}
+{"f":"known","a":["an giang"],"o":true}
+{"f":"of","a":["an giang"],"o":"An Giang"}
+{"f":"ward","a":["Hoà Hưng.","An﻿Giang"],"o":null}
+{"f":"ward","a":["Hoa Hung","AN GIANG"],"o":"Hoà Hưng"}
+{"f":"ward","a":["Hoà Hưng","Quảng Ngãi"],"o":null}
+{"f":"ward","a":["cù lao giêng","AN GIANG"],"o":"Cù Lao Giêng"}
+{"f":"ward","a":["Cu﻿　Lao﻿　Gieng","᠎An Giang\n"],"o":null}
+{"f":"ward","a":["Cù Lao Giêng","Cao Bằng"],"o":null}
+{"f":"ward","a":["Phú An","An\tGiang"],"o":null}
+{"f":"ward","a":["Phu-An","An Giang"],"o":null}
+{"f":"ward","a":["Phú An","Phú Thọ"],"o":null}
+{"f":"known","a":["Cần Thơ"],"o":true}
+{"f":"of","a":["Cần Thơ"],"o":"Cần Thơ"}
+{"f":"known","a":["Cần-Thơ"],"o":false}
+{"f":"of","a":["Cần-Thơ"],"o":"Cần Thơ"}
+{"f":"known","a":["Can Tho"],"o":true}
+{"f":"of","a":["Can Tho"],"o":"Cần Thơ"}
+{"f":"known","a":["Can Tho"],"o":true}
+{"f":"of","a":["Can Tho"],"o":"Cần Thơ"}
+{"f":"ward","a":["Thuận Hưng","cần thơ"],"o":"Thuận Hưng"}
+{"f":"ward","a":["Thuan HungΟΔΟΣ","Can Tho"],"o":null}
+{"f":"ward","a":["Thuận Hưng","Cao Bằng"],"o":null}
+{"f":"ward","a":["Long My","CẦN THƠ"],"o":"Long Mỹ"}
+{"f":"ward","a":["long my","Can Tho"],"o":"Long Mỹ"}
+{"f":"ward","a":["Long Mỹ","Sơn La"],"o":null}
+{"f":"ward","a":["SÓC TRĂNG","CẦN THƠ"],"o":"Sóc Trăng"}
+{"f":"ward","a":["Soc  Trang","​Can Tho\n"],"o":null}
+{"f":"ward","a":["Sóc Trăng","Lai Châu"],"o":null}
+{"f":"known","a":["Cà Mau"],"o":true}
+{"f":"of","a":["Cà Mau"],"o":"Cà Mau"}
+{"f":"known","a":["Cà Mau City"],"o":false}
+{"f":"of","a":["Cà Mau City"],"o":null}
+{"f":"known","a":["Ca Mau"],"o":true}
+{"f":"of","a":["Ca Mau"],"o":"Cà Mau"}
+{"f":"known","a":["Ca Mau"],"o":true}
+{"f":"of","a":["Ca Mau"],"o":"Cà Mau"}
+{"f":"ward","a":["Phan Ngọc Hiển","Cà Mau 1"],"o":null}
+{"f":"ward","a":["Phan᠎　Ngoc᠎　Hien","Ca-Mau"],"o":null}
+{"f":"ward","a":["Phan Ngọc Hiển","Quảng Trị"],"o":null}
+{"f":"ward","a":["Vĩnh Mỹ","Cà Mau City"],"o":null}
+{"f":"ward","a":["Vinh My","CA MAU"],"o":"Vĩnh Mỹ"}
+{"f":"ward","a":["Vĩnh Mỹ","Đắk Lắk"],"o":null}
+{"f":"ward","a":["Gành Hào","Cà Mau İ"],"o":null}
+{"f":"ward","a":["Ganh Hao","Ca᠎ Mau"],"o":null}
+{"f":"ward","a":["Gành Hào","Đà Nẵng"],"o":null}
+{"f":"ward","a":["","sai gon"],"o":null}
+{"f":"ward","a":[" ","sai gon"],"o":null}
+{"f":"ward","a":["|","toString"],"o":null}
+{"f":"ward","a":["constructor","TP.HCM"],"o":null}
+{"f":"ward","a":["__proto__","sai gon"],"o":null}
+{"f":"ward","a":["toString",""],"o":null}
+{"f":"ward","a":["Atlantis","Atlantis"],"o":null}
+{"f":"ward","a":["İstanbul","TP.HCM"],"o":null}
+{"f":"ward","a":["Saigon","Vinh"],"o":null}
+{"f":"ward","a":["sai gon","Phu Quoc"],"o":null}
+{"f":"ward","a":["TP.HCM"," "],"o":null}
+{"f":"ward","a":["Phu Quoc","79"],"o":null}
+{"f":"ward","a":["Quảng Nam","Saigon"],"o":null}
+{"f":"ward","a":["Đà Lạt","Vinh"],"o":null}
+{"f":"ward","a":["Vinh","Ho Chi Minh City"],"o":null}
+{"f":"ward","a":["79","toString"],"o":null}
+{"f":"ward","a":["Ho Chi Minh City","constructor"],"o":null}
+{"f":"ward","a":["Hà Nội|Ba Đình","Vinh"],"o":null}

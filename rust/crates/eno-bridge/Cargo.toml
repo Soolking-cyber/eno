@@ -1,0 +1,22 @@
+[package]
+name = "eno-bridge"
+description = "The two internal endpoints of the Next app: page refresh and session"
+edition.workspace = true
+version.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+eno-db = { path = "../eno-db" }
+eno-fetch = { path = "../eno-fetch" }
+js-compat = { path = "../js-compat" }
+serde_json = "1.0.157"
+thiserror = "2"
+tokio = { version = "1.55.0", features = ["time"] }
+tracing = "0.1.45"
+uuid = "1"
+
+[dev-dependencies]
+tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt", "test-util", "time"] }

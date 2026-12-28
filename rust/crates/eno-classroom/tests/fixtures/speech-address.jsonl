@@ -1,0 +1,319 @@
+{"local":["http://eno-classroom-speech","ssssssssssssssssssssssss"],"is":{"url":"http://eno-classroom-speech","key":"ssssssssssssssssssssssss"}}
+{"local":["https://eno-classroom-speech:8443","ssssssssssssssssssssssss"],"is":{"url":"https://eno-classroom-speech:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://eno-classroom-speech:443","ssssssssssssssssssssssss"],"is":{"url":"https://eno-classroom-speech","key":"ssssssssssssssssssssssss"}}
+{"local":["http://eno-classroom-speech:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://eno-classroom-speech:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://eno-classroom-speech:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"eno-classroom-speech"}
+{"local":["http://eno-classroom-speech/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"eno-classroom-speech"}
+{"local":["eno-classroom-speechTTP://H","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"H"}
+{"local":["http:eno-classroom-speech","ssssssssssssssssssssssss"],"is":{"url":"http://eno-classroom-speech","key":"ssssssssssssssssssssssss"}}
+{"local":["eno-classroom-speech","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["eno-classroom-speech:8090","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":""}
+{"local":["http://eno-classroom-speech/.","ssssssssssssssssssssssss"],"is":{"url":"http://eno-classroom-speech","key":"ssssssssssssssssssssssss"}}
+{"local":["http://eno-classroom-speech:0","ssssssssssssssssssssssss"],"is":{"url":"http://eno-classroom-speech:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://ENO-classroom-speech","ssssssssssssssssssssssss"],"is":{"url":"http://eno-classroom-speech","key":"ssssssssssssssssssssssss"}}
+{"local":["http://ENO-classroom-speech/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"eno-classroom-speech"}
+{"local":["http:ENO-classroom-speech","ssssssssssssssssssssssss"],"is":{"url":"http://eno-classroom-speech","key":"ssssssssssssssssssssssss"}}
+{"local":["http://ENO-classroom-speech/.","ssssssssssssssssssssssss"],"is":{"url":"http://eno-classroom-speech","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://ENO-classroom-speech/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"ENO-classroom-speech"}
+{"local":["http://eno-classroom-speech.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"eno-classroom-speech."}
+{"local":["http://eno-classroom-speech.:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"eno-classroom-speech."}
+{"local":["http://eno-classroom-speech./?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"eno-classroom-speech."}
+{"local":["http:eno-classroom-speech.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"eno-classroom-speech."}
+{"local":["http://eno-classroom-speech./.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"eno-classroom-speech."}
+{"local":["http://localhost","ssssssssssssssssssssssss"],"is":{"url":"http://localhost","key":"ssssssssssssssssssssssss"}}
+{"local":["https://localhost:8443","ssssssssssssssssssssssss"],"is":{"url":"https://localhost:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://localhost:443","ssssssssssssssssssssssss"],"is":{"url":"https://localhost","key":"ssssssssssssssssssssssss"}}
+{"local":["http://localhost:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://localhost:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://localhost:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"localhost"}
+{"local":["http://localhost/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"localhost"}
+{"local":["http:localhost","ssssssssssssssssssssssss"],"is":{"url":"http://localhost","key":"ssssssssssssssssssssssss"}}
+{"local":["http://localhost/.","ssssssssssssssssssssssss"],"is":{"url":"http://localhost","key":"ssssssssssssssssssssssss"}}
+{"local":["http://localhost:0","ssssssssssssssssssssssss"],"is":{"url":"http://localhost:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://LocalHost","ssssssssssssssssssssssss"],"is":{"url":"http://localhost","key":"ssssssssssssssssssssssss"}}
+{"local":["http://LocalHost/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"localhost"}
+{"local":["http:LocalHost","ssssssssssssssssssssssss"],"is":{"url":"http://localhost","key":"ssssssssssssssssssssssss"}}
+{"local":["http://LocalHost/.","ssssssssssssssssssssssss"],"is":{"url":"http://localhost","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://LocalHost/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"LocalHost"}
+{"local":["http://localhost.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"localhost."}
+{"local":["http://localhost.:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"localhost."}
+{"local":["http://localhost./?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"localhost."}
+{"local":["http:localhost.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"localhost."}
+{"local":["http://localhost./.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"localhost."}
+{"local":["http://127.0.0.1","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["https://127.0.0.1:8443","ssssssssssssssssssssssss"],"is":{"url":"https://127.0.0.1:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://127.0.0.1:443","ssssssssssssssssssssssss"],"is":{"url":"https://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.0.0.1:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.0.0.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.0.0.1"}
+{"local":["http://127.0.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.0.0.1"}
+{"local":["http:127.0.0.1","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.0.0.1/.","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.0.0.1:0","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.1","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.0.0.1"}
+{"local":["http:127.1","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.1/.","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://127.1/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.1"}
+{"local":["http://127.255.255.255","ssssssssssssssssssssssss"],"is":{"url":"http://127.255.255.255","key":"ssssssssssssssssssssssss"}}
+{"local":["https://127.255.255.255:8443","ssssssssssssssssssssssss"],"is":{"url":"https://127.255.255.255:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://127.255.255.255:443","ssssssssssssssssssssssss"],"is":{"url":"https://127.255.255.255","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.255.255.255:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://127.255.255.255:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.255.255.255:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.255.255.255"}
+{"local":["http://127.255.255.255/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.255.255.255"}
+{"local":["http:127.255.255.255","ssssssssssssssssssssssss"],"is":{"url":"http://127.255.255.255","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.255.255.255/.","ssssssssssssssssssssssss"],"is":{"url":"http://127.255.255.255","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.255.255.255:0","ssssssssssssssssssssssss"],"is":{"url":"http://127.255.255.255:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://126.0.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"126.0.0.1"}
+{"local":["http://126.0.0.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"126.0.0.1"}
+{"local":["http://126.0.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"126.0.0.1"}
+{"local":["http:126.0.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"126.0.0.1"}
+{"local":["http://126.0.0.1/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"126.0.0.1"}
+{"local":["http://10.0.4.2","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.4.2","key":"ssssssssssssssssssssssss"}}
+{"local":["https://10.0.4.2:8443","ssssssssssssssssssssssss"],"is":{"url":"https://10.0.4.2:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://10.0.4.2:443","ssssssssssssssssssssssss"],"is":{"url":"https://10.0.4.2","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.0.4.2:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.4.2:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.0.4.2:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"10.0.4.2"}
+{"local":["http://10.0.4.2/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"10.0.4.2"}
+{"local":["http:10.0.4.2","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.4.2","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.0.4.2/.","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.4.2","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.0.4.2:0","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.4.2:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.1","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["https://10.1:8443","ssssssssssssssssssssssss"],"is":{"url":"https://10.0.0.1:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://10.1:443","ssssssssssssssssssssssss"],"is":{"url":"https://10.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.1:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.0.1:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"10.0.0.1"}
+{"local":["http://10.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"10.0.0.1"}
+{"local":["http:10.1","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.1/.","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://10.1/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"10.1"}
+{"local":["http://10.1:0","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.0.1:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://11.0.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"11.0.0.1"}
+{"local":["http://11.0.0.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"11.0.0.1"}
+{"local":["http://11.0.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"11.0.0.1"}
+{"local":["http:11.0.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"11.0.0.1"}
+{"local":["http://11.0.0.1/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"11.0.0.1"}
+{"local":["http://172.15.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"172.15.0.1"}
+{"local":["http://172.15.0.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"172.15.0.1"}
+{"local":["http://172.15.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"172.15.0.1"}
+{"local":["http:172.15.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"172.15.0.1"}
+{"local":["http://172.15.0.1/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"172.15.0.1"}
+{"local":["http://172.16.0.1","ssssssssssssssssssssssss"],"is":{"url":"http://172.16.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["https://172.16.0.1:8443","ssssssssssssssssssssssss"],"is":{"url":"https://172.16.0.1:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://172.16.0.1:443","ssssssssssssssssssssssss"],"is":{"url":"https://172.16.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.16.0.1:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://172.16.0.1:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.16.0.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"172.16.0.1"}
+{"local":["http://172.16.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"172.16.0.1"}
+{"local":["http:172.16.0.1","ssssssssssssssssssssssss"],"is":{"url":"http://172.16.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.16.0.1/.","ssssssssssssssssssssssss"],"is":{"url":"http://172.16.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.16.0.1:0","ssssssssssssssssssssssss"],"is":{"url":"http://172.16.0.1:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.20.0.5","ssssssssssssssssssssssss"],"is":{"url":"http://172.20.0.5","key":"ssssssssssssssssssssssss"}}
+{"local":["https://172.20.0.5:8443","ssssssssssssssssssssssss"],"is":{"url":"https://172.20.0.5:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://172.20.0.5:443","ssssssssssssssssssssssss"],"is":{"url":"https://172.20.0.5","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.20.0.5:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://172.20.0.5:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.20.0.5:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"172.20.0.5"}
+{"local":["http://172.20.0.5/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"172.20.0.5"}
+{"local":["http:172.20.0.5","ssssssssssssssssssssssss"],"is":{"url":"http://172.20.0.5","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.20.0.5/.","ssssssssssssssssssssssss"],"is":{"url":"http://172.20.0.5","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.20.0.5:0","ssssssssssssssssssssssss"],"is":{"url":"http://172.20.0.5:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.31.255.255","ssssssssssssssssssssssss"],"is":{"url":"http://172.31.255.255","key":"ssssssssssssssssssssssss"}}
+{"local":["https://172.31.255.255:8443","ssssssssssssssssssssssss"],"is":{"url":"https://172.31.255.255:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://172.31.255.255:443","ssssssssssssssssssssssss"],"is":{"url":"https://172.31.255.255","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.31.255.255:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://172.31.255.255:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.31.255.255:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"172.31.255.255"}
+{"local":["http://172.31.255.255/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"172.31.255.255"}
+{"local":["http:172.31.255.255","ssssssssssssssssssssssss"],"is":{"url":"http://172.31.255.255","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.31.255.255/.","ssssssssssssssssssssssss"],"is":{"url":"http://172.31.255.255","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.31.255.255:0","ssssssssssssssssssssssss"],"is":{"url":"http://172.31.255.255:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://172.32.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"172.32.0.1"}
+{"local":["http://172.32.0.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"172.32.0.1"}
+{"local":["http://172.32.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"172.32.0.1"}
+{"local":["http:172.32.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"172.32.0.1"}
+{"local":["http://172.32.0.1/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"172.32.0.1"}
+{"local":["http://192.168.1.9","ssssssssssssssssssssssss"],"is":{"url":"http://192.168.1.9","key":"ssssssssssssssssssssssss"}}
+{"local":["https://192.168.1.9:8443","ssssssssssssssssssssssss"],"is":{"url":"https://192.168.1.9:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://192.168.1.9:443","ssssssssssssssssssssssss"],"is":{"url":"https://192.168.1.9","key":"ssssssssssssssssssssssss"}}
+{"local":["http://192.168.1.9:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://192.168.1.9:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://192.168.1.9:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"192.168.1.9"}
+{"local":["http://192.168.1.9/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"192.168.1.9"}
+{"local":["http:192.168.1.9","ssssssssssssssssssssssss"],"is":{"url":"http://192.168.1.9","key":"ssssssssssssssssssssssss"}}
+{"local":["http://192.168.1.9/.","ssssssssssssssssssssssss"],"is":{"url":"http://192.168.1.9","key":"ssssssssssssssssssssssss"}}
+{"local":["http://192.168.1.9:0","ssssssssssssssssssssssss"],"is":{"url":"http://192.168.1.9:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://192.169.1.9","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"192.169.1.9"}
+{"local":["http://192.169.1.9:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"192.169.1.9"}
+{"local":["http://192.169.1.9/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"192.169.1.9"}
+{"local":["http:192.169.1.9","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"192.169.1.9"}
+{"local":["http://192.169.1.9/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"192.169.1.9"}
+{"local":["http://192.168.1","ssssssssssssssssssssssss"],"is":{"url":"http://192.168.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["https://192.168.1:8443","ssssssssssssssssssssssss"],"is":{"url":"https://192.168.0.1:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://192.168.1:443","ssssssssssssssssssssssss"],"is":{"url":"https://192.168.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://192.168.1:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://192.168.0.1:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://192.168.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"192.168.0.1"}
+{"local":["http://192.168.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"192.168.0.1"}
+{"local":["http:192.168.1","ssssssssssssssssssssssss"],"is":{"url":"http://192.168.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://192.168.1/.","ssssssssssssssssssssssss"],"is":{"url":"http://192.168.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://192.168.1/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"192.168.1"}
+{"local":["http://192.168.1:0","ssssssssssssssssssssssss"],"is":{"url":"http://192.168.0.1:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.63.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"100.63.0.1"}
+{"local":["http://100.63.0.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"100.63.0.1"}
+{"local":["http://100.63.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"100.63.0.1"}
+{"local":["http:100.63.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"100.63.0.1"}
+{"local":["http://100.63.0.1/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"100.63.0.1"}
+{"local":["http://100.64.0.1","ssssssssssssssssssssssss"],"is":{"url":"http://100.64.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["https://100.64.0.1:8443","ssssssssssssssssssssssss"],"is":{"url":"https://100.64.0.1:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://100.64.0.1:443","ssssssssssssssssssssssss"],"is":{"url":"https://100.64.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.64.0.1:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://100.64.0.1:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.64.0.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"100.64.0.1"}
+{"local":["http://100.64.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"100.64.0.1"}
+{"local":["http:100.64.0.1","ssssssssssssssssssssssss"],"is":{"url":"http://100.64.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.64.0.1/.","ssssssssssssssssssssssss"],"is":{"url":"http://100.64.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.64.0.1:0","ssssssssssssssssssssssss"],"is":{"url":"http://100.64.0.1:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.101.2.3","ssssssssssssssssssssssss"],"is":{"url":"http://100.101.2.3","key":"ssssssssssssssssssssssss"}}
+{"local":["https://100.101.2.3:8443","ssssssssssssssssssssssss"],"is":{"url":"https://100.101.2.3:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://100.101.2.3:443","ssssssssssssssssssssssss"],"is":{"url":"https://100.101.2.3","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.101.2.3:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://100.101.2.3:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.101.2.3:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"100.101.2.3"}
+{"local":["http://100.101.2.3/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"100.101.2.3"}
+{"local":["http:100.101.2.3","ssssssssssssssssssssssss"],"is":{"url":"http://100.101.2.3","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.101.2.3/.","ssssssssssssssssssssssss"],"is":{"url":"http://100.101.2.3","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.101.2.3:0","ssssssssssssssssssssssss"],"is":{"url":"http://100.101.2.3:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.127.9.9","ssssssssssssssssssssssss"],"is":{"url":"http://100.127.9.9","key":"ssssssssssssssssssssssss"}}
+{"local":["https://100.127.9.9:8443","ssssssssssssssssssssssss"],"is":{"url":"https://100.127.9.9:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://100.127.9.9:443","ssssssssssssssssssssssss"],"is":{"url":"https://100.127.9.9","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.127.9.9:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://100.127.9.9:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.127.9.9:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"100.127.9.9"}
+{"local":["http://100.127.9.9/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"100.127.9.9"}
+{"local":["http:100.127.9.9","ssssssssssssssssssssssss"],"is":{"url":"http://100.127.9.9","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.127.9.9/.","ssssssssssssssssssssssss"],"is":{"url":"http://100.127.9.9","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.127.9.9:0","ssssssssssssssssssssssss"],"is":{"url":"http://100.127.9.9:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://100.128.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"100.128.0.1"}
+{"local":["http://100.128.0.1:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"100.128.0.1"}
+{"local":["http://100.128.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"100.128.0.1"}
+{"local":["http:100.128.0.1","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"100.128.0.1"}
+{"local":["http://100.128.0.1/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"100.128.0.1"}
+{"local":["http://134744072","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["http://134744072:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"8.8.8.8"}
+{"local":["http://134744072/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"8.8.8.8"}
+{"local":["http:134744072","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["http://134744072/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["foo://134744072/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"134744072"}
+{"local":["http://0x08080808","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["http://0x08080808/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"8.8.8.8"}
+{"local":["http:0x08080808","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["http://0x08080808/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["foo://0x08080808/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"0x08080808"}
+{"local":["http://0x7f.0.0.1","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://0x7f.0.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.0.0.1"}
+{"local":["http:0x7f.0.0.1","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://0x7f.0.0.1/.","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://0x7f.0.0.1/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"0x7f.0.0.1"}
+{"local":["http://017700000001","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://017700000001/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.0.0.1"}
+{"local":["http:017700000001","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://017700000001/.","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://017700000001/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"017700000001"}
+{"local":["http://2130706433","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://2130706433/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.0.0.1"}
+{"local":["http:2130706433","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://2130706433/.","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://2130706433/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"2130706433"}
+{"local":["http://0x8.8.8.8","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["http://0x8.8.8.8/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"8.8.8.8"}
+{"local":["http:0x8.8.8.8","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["http://0x8.8.8.8/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["foo://0x8.8.8.8/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"0x8.8.8.8"}
+{"local":["http://8.8.8.8","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["http://8.8.8.8/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"8.8.8.8"}
+{"local":["http:8.8.8.8","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["http://8.8.8.8/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"8.8.8.8"}
+{"local":["http://example.com","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"example.com"}
+{"local":["http://example.com:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"example.com"}
+{"local":["http://example.com/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"example.com"}
+{"local":["http:example.com","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"example.com"}
+{"local":["http://example.com/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"example.com"}
+{"local":["http://speech","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"speech"}
+{"local":["http://speech:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"speech"}
+{"local":["http://speech/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"speech"}
+{"local":["http:speech","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"speech"}
+{"local":["http://speech/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"speech"}
+{"local":["http://[::1]","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"[::1]"}
+{"local":["http://[::1]:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"[::1]"}
+{"local":["http://[::1]/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"[::1]"}
+{"local":["http:[::1]","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"[::1]"}
+{"local":["http://[::1]/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"[::1]"}
+{"local":["http://[::ffff:127.0.0.1]","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"[::ffff:7f00:1]"}
+{"local":["http://[::ffff:127.0.0.1]:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"[::ffff:7f00:1]"}
+{"local":["http://[::ffff:127.0.0.1]/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"[::ffff:7f00:1]"}
+{"local":["http:[::ffff:127.0.0.1]","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"[::ffff:7f00:1]"}
+{"local":["http://[::ffff:127.0.0.1]/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"[::ffff:7f00:1]"}
+{"local":["http://169.254.169.254","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"169.254.169.254"}
+{"local":["http://169.254.169.254:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"169.254.169.254"}
+{"local":["http://169.254.169.254/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"169.254.169.254"}
+{"local":["http:169.254.169.254","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"169.254.169.254"}
+{"local":["http://169.254.169.254/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"169.254.169.254"}
+{"local":["http://0.0.0.0","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"0.0.0.0"}
+{"local":["http://0.0.0.0:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"0.0.0.0"}
+{"local":["http://0.0.0.0/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"0.0.0.0"}
+{"local":["http:0.0.0.0","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"0.0.0.0"}
+{"local":["http://0.0.0.0/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"0.0.0.0"}
+{"local":["http://256.1.1.1","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http://256.1.1.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http:256.1.1.1","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http://256.1.1.1/.","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["foo://256.1.1.1/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"256.1.1.1"}
+{"local":["http://127.0.0.1.5","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http://127.0.0.1.5/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http:127.0.0.1.5","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http://127.0.0.1.5/.","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["foo://127.0.0.1.5/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.0.0.1.5"}
+{"local":["http://10.0.0.0x","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.0.0","key":"ssssssssssssssssssssssss"}}
+{"local":["https://10.0.0.0x:8443","ssssssssssssssssssssssss"],"is":{"url":"https://10.0.0.0:8443","key":"ssssssssssssssssssssssss"}}
+{"local":["https://10.0.0.0x:443","ssssssssssssssssssssssss"],"is":{"url":"https://10.0.0.0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.0.0.0x:8090/","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.0.0:8090","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.0.0.0x:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"10.0.0.0"}
+{"local":["http://10.0.0.0x/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"10.0.0.0"}
+{"local":["http:10.0.0.0x","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.0.0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://10.0.0.0x/.","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.0.0","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://10.0.0.0x/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"10.0.0.0x"}
+{"local":["http://10.0.0.0x:0","ssssssssssssssssssssssss"],"is":{"url":"http://10.0.0.0:0","key":"ssssssssssssssssssssssss"}}
+{"local":["http://eno-classroom-speech.evil.com","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"eno-classroom-speech.evil.com"}
+{"local":["http://eno-classroom-speech.evil.com:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"eno-classroom-speech.evil.com"}
+{"local":["http://eno-classroom-speech.evil.com/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"eno-classroom-speech.evil.com"}
+{"local":["http:eno-classroom-speech.evil.com","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"eno-classroom-speech.evil.com"}
+{"local":["http://eno-classroom-speech.evil.com/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"eno-classroom-speech.evil.com"}
+{"local":["http://１２７.0.0.1","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://１２７.0.0.1/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.0.0.1"}
+{"local":["http:１２７.0.0.1","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://１２７.0.0.1/.","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://１２７.0.0.1/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"%EF%BC%91%EF%BC%92%EF%BC%97.0.0.1"}
+{"local":["http://loc%61lhost","ssssssssssssssssssssssss"],"is":{"url":"http://localhost","key":"ssssssssssssssssssssssss"}}
+{"local":["http://loc%61lhost/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"localhost"}
+{"local":["http:loc%61lhost","ssssssssssssssssssssssss"],"is":{"url":"http://localhost","key":"ssssssssssssssssssssssss"}}
+{"local":["http://loc%61lhost/.","ssssssssssssssssssssssss"],"is":{"url":"http://localhost","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://loc%61lhost/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"loc%61lhost"}
+{"local":["http://a b","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http://a b/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http:a b","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http://a b/.","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http://","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http:///?x=1","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http:","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["","ssssssssssssssssssssssss"],"is":null}
+{"local":["http:///.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"."}
+{"local":["http:///a/..","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"a"}
+{"local":["http://xn--a","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http://xn--a/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http:xn--a","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["http://xn--a/.","ssssssssssssssssssssssss"],"is":null,"why":"unparsable","host":""}
+{"local":["foo://xn--a/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"xn--a"}
+{"local":["http://bücher.de","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"xn--bcher-kva.de"}
+{"local":["http://bücher.de:8090/stt","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"xn--bcher-kva.de"}
+{"local":["http://bücher.de/?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"xn--bcher-kva.de"}
+{"local":["http:bücher.de","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"xn--bcher-kva.de"}
+{"local":["http://bücher.de/.","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"xn--bcher-kva.de"}
+{"local":["foo://bücher.de/","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"b%C3%BCcher.de"}
+{"local":["http://127.0.0.1.","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.0.0.1./?x=1","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.0.0.1"}
+{"local":["http:127.0.0.1.","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["http://127.0.0.1./.","ssssssssssssssssssssssss"],"is":{"url":"http://127.0.0.1","key":"ssssssssssssssssssssssss"}}
+{"local":["foo://127.0.0.1./","ssssssssssssssssssssssss"],"is":null,"why":"not an origin","host":"127.0.0.1."}
+{"local":["http://localhost","short"],"is":null}
+{"local":["http://aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb.com","ssssssssssssssssssssssss"],"is":null,"why":"not internal","host":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.bbbbbbbbbbbbbbbb"}

@@ -1,0 +1,449 @@
+{"raw":"////ENO.vn/c/x","origin":"https://eno.vn","out":"/c/x","framework":[]}
+{"raw":"///eno.vn:443/%73ignin","origin":"https://eno.vn","out":"/%73ignin","framework":[]}
+{"raw":"///evil.example/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///evil.example/x","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"///","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\\/eno.vn/a","origin":"https://eno.vn","out":"/a","framework":[]}
+{"raw":"\\\\\\eno.vn\\a","origin":"https://eno.vn","out":"/a","framework":[]}
+{"raw":"/\t//eno.vn/a","origin":"https://eno.vn","out":"/a","framework":[]}
+{"raw":" ///eno.vn/a ","origin":"https://eno.vn","out":"/a","framework":[]}
+{"raw":"///eno.vn//evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///eno.vn/..//evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///eno.vn/..//evil.example","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"https:////eno.vn/a","origin":"https://eno.vn","out":"/a","framework":[]}
+{"raw":"https:/eno.vn/a","origin":"https://eno.vn","out":"/eno.vn/a","framework":[]}
+{"raw":"https:eno.vn/a","origin":"https://eno.vn","out":"/eno.vn/a","framework":[]}
+{"raw":"///eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///@eno.vn/a","origin":"https://eno.vn","out":"/a","framework":[]}
+{"raw":"///@eno.vn/a","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"///eno.vn:444/a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/a///b","origin":"https://eno.vn","out":"/a///b","framework":[]}
+{"raw":" ///eno.vn/a","origin":"https://eno.vn","out":"/%C2%A0///eno.vn/a","framework":[]}
+{"raw":"///\tu@eno.vnevil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////../%73ignin?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////../%73ignin?a","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"https:u@eno.vneno.vn:443eno.vn:443//evil.example#b","origin":"https://eno.vn","out":"/u@eno.vneno.vn:443eno.vn:443//evil.example#b","framework":[]}
+{"raw":"////..\\eno.vn:443eno.vn#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\ /u@eno.vn/eno.vn:443\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//evil.example\n\u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//evil.example\n\u0001","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//https://evil.example  evil.example","origin":"https://eno.vn","out":"/","framework":["//evil.example%C2%A0%C2%A0evil.example"]}
+{"raw":"\\\\\\\\/%73ignin \u0001..","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\t///signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/https:\\\u0001","origin":"https://eno.vn","out":"/https:/","framework":[]}
+{"raw":"\\\\\\\\eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\//evil.example/signin/signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\//evil.example/signin/signin","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"// evil.examplehttp:/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\ ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///\\","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/_next/x/c/x\t/\t/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///?a //%73ignin/ ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///?a //%73ignin/ ","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//\\//%73ignin/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/#b\\/","origin":"https://eno.vn","out":"/#b\\/","framework":[]}
+{"raw":"/?a","origin":"https://eno.vn","out":"/?a","framework":[]}
+{"raw":"///http:/%73ignin/eno.vn:443","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/ localhost:3000","origin":"https://eno.vn","out":"/%20localhost:3000","framework":[]}
+{"raw":"////\n\\","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////signin\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\localhost:3000//evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//#b/evil.example/c/x?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////\n/c/x\u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n///evil.exampleevil.example//evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//evil.example/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////evil.example..u@eno.vnENO.vn?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////evil.example..u@eno.vnENO.vn?a","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/\t/\n/\u0001/%73igninENO.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///https:\tlocalhost:3000 \t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//http:?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/// ..///c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///eno.vn","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"////ENO.vn\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////http:\n//_next/x/_next/x..","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/%73ignin..https://evil.example/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////\t/c/x/\u0001../_next/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t..","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t..","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"////\\ \n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n///%73ignin//evil.example../","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/#b/signin/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/#b/signin/","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"///u@eno.vneno.vn/u@eno.vn/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////\\ENO.vn/%73ignineno.vn","origin":"https://eno.vn","out":"/%73ignineno.vn","framework":[]}
+{"raw":"//\\#bENO.vn/_next/x\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/\nhttp://evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/\nhttp://evil.example","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//\\//evil.example/%73ignineno.vn?a/signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////#bhttps:/signin?a#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"..","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/%73igninENO.vnhttps:../http:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//ENO.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n//signin #b/%73ignin/c/x/%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\\t/c/xu@eno.vn#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/localhost:3000/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/\n/%73ignin/c/x/?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/ /\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//#b?a\u0001/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\ENO.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////signinevil.example?au@eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////localhost:3000/_next/xhttp: \t","origin":"https://eno.vn","out":"/","framework":["/_next/xhttp:"]}
+{"raw":"//evil.example/eno.vn:443?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////\\/%73ignin\nlocalhost:3000/\u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\ ..localhost:3000 ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\ ..localhost:3000 ","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"///eno.vn:443/%73igninhttps:","origin":"https://eno.vn","out":"/%73igninhttps:","framework":[]}
+{"raw":"///\nENO.vn/eno.vn:443 /c/x","origin":"https://eno.vn","out":"/eno.vn:443%C2%A0/c/x","framework":[]}
+{"raw":"evil.examplehttp:\tu@eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/c/x/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/https://evil.example//evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"eno.vn:443?a\\ ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"....\n/_next/x?a","origin":"https://eno.vn","out":"/..../_next/x?a","framework":[]}
+{"raw":"\\\\\\\\//evil.example\n/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\ENO.vnevil.example//_next/xlocalhost:3000","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//signin\u0001/c/x/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//signinevil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//signinevil.example","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\t/ ","origin":"https://eno.vn","out":"/%C2%A0","framework":[]}
+{"raw":"\t/ ","origin":"http://localhost:3000","out":"/%C2%A0","framework":[]}
+{"raw":"////http: ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/\u0001 eno.vnhttps:#b\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/eno.vn","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\?a\nlocalhost:3000/%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\?a\nlocalhost:3000/%73ignin","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//\\ localhost:3000/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\ localhost:3000/","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"////c/x#b#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\ENO.vn#beno.vn/%73ignin","origin":"https://eno.vn","out":"/#beno.vn/%73ignin","framework":[]}
+{"raw":"/\nlocalhost:3000\n\\..","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//eno.vn/signin\u0001evil.example","origin":"https://eno.vn","out":"/signin%01evil.example","framework":[]}
+{"raw":"\\\\\\\\evil.examplehttps:evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/%73ignin\u0001?a ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/%73ignin\u0001?a ","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//\\ENO.vn?a","origin":"https://eno.vn","out":"/?a","framework":[]}
+{"raw":"////\u0001 /signin?a//evil.example ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\\u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/c/xevil.example/c/x//evil.example//","origin":"https://eno.vn","out":"/c/xevil.example/c/x//evil.example//","framework":[]}
+{"raw":"/eno.vn","origin":"https://eno.vn","out":"/eno.vn","framework":[]}
+{"raw":"\\\\\\\\eno.vn//evil.example//evil.example http:u@eno.vn","origin":"https://eno.vn","out":"/","framework":["//evil.example//evil.example%20http:u@eno.vn"]}
+{"raw":"/localhost:3000 \u0001..\n\n","origin":"https://eno.vn","out":"/localhost:3000%20%01..","framework":[]}
+{"raw":"\\\\\\\\?ahttps:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\?ahttps:","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/////\n\\/signin?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////eno.vn:443/%73igninlocalhost:3000\t//evil.example","origin":"https://eno.vn","out":"/%73igninlocalhost:3000//evil.example","framework":[]}
+{"raw":"////eno.vn:443/%73igninlocalhost:3000\t//evil.example","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"///_next/x/_next/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"// /c/x//evil.example\n/c/xlocalhost:3000","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"// /c/x//evil.example\n/c/xlocalhost:3000","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\/_next/x\u0001#b/signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/http:ENO.vneno.vn:443 ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/http:ENO.vneno.vn:443 ","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/%73igninlocalhost:3000","origin":"https://eno.vn","out":"/%73igninlocalhost:3000","framework":[]}
+{"raw":"///#b\n ?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"// /c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"localhost:3000eno.vn/signin../","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\eno.vn:443../c/xhttp:\t/signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n//c/x//signineno.vn:443","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\//signinENO.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\//signinENO.vn","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/////_next/x ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\u@eno.vneno.vn\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n//%73ignin?a/%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\\nlocalhost:3000//c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////u@eno.vn/c/x","origin":"https://eno.vn","out":"/c/x","framework":[]}
+{"raw":"\\\\\\\\/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/https:eno.vn/signin//#b","origin":"https://eno.vn","out":"/https:eno.vn/signin//#b","framework":[]}
+{"raw":"evil.examplehttp:\thttps:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"evil.examplehttp:\thttps:","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//\\ ENO.vn//evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/%73ignin?au@eno.vn/_next/x/\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////%73igninhttp:?ahttp:/%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/%73ignin//evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/%73ignin//evil.example","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\ENO.vn/c/xhttps:","origin":"https://eno.vn","out":"/c/xhttps:","framework":[]}
+{"raw":"/\t/\n/eno.vn:443\u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///#b/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/// ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"eno.vn\\/eno.vn:443","origin":"https://eno.vn","out":"/eno.vn//eno.vn:443","framework":[]}
+{"raw":"////\teno.vn:443\u0001\\","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"#b?a","origin":"https://eno.vn","out":"/#b?a","framework":[]}
+{"raw":"#b?a","origin":"http://localhost:3000","out":"/#b?a","framework":[]}
+{"raw":"/\t/\n/evil.example/signin#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/\teno.vn:443https:..?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/\teno.vn:443https:..?a","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\//evil.example#b/_next/x/signin/?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//signin ?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////\nENO.vn/\u0001http:eno.vn","origin":"https://eno.vn","out":"/%01http:eno.vn","framework":[]}
+{"raw":"//%73ignin#bhttps:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\..eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\..eno.vn","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/\t/\n/localhost:3000//evil.exampleu@eno.vn/c/xENO.vn\u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////c/xeno.vn:443u@eno.vnhttps:u@eno.vn ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\localhost:3000\u0001/https:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/c/xevil.example//c/x//evil.example\\","origin":"https://eno.vn","out":"/c/xevil.example//c/x//evil.example/","framework":[]}
+{"raw":"/c/xevil.example//c/x//evil.example\\","origin":"http://localhost:3000","out":"/c/xevil.example//c/x//evil.example/","framework":[]}
+{"raw":"////?a/signin#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///////evil.examplehttp:evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///_next/x....","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\t\teno.vn:443 ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/ eno.vn:443","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///eno.vn/signin/%73ignineno.vn/signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n//c/x/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n//c/x/","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/c/x?a\t\u0001eno.vn","origin":"https://eno.vn","out":"/c/x?a%01eno.vn","framework":[]}
+{"raw":"/c/x?a\t\u0001eno.vn","origin":"http://localhost:3000","out":"/c/x?a%01eno.vn","framework":[]}
+{"raw":"//\\evil.example#b eno.vn:443/evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//?a/%73ignin\n\t/eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/eno.vn eno.vn:443 ","origin":"https://eno.vn","out":"/eno.vn%C2%A0eno.vn:443%C2%A0","framework":[]}
+{"raw":"///http:eno.vnevil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///http:eno.vnevil.example","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/////signin\u0001\n\u0001u@eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////signin\u0001\n\u0001u@eno.vn","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\eno.vn:443","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\\\","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/\u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/\u0001","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/\t/\n//%73igninhttp:https:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////evil.example/eno.vn:443/http:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/c/xeno.vn:443\u0001evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/c/xeno.vn:443\u0001evil.example","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/\\#b\\https:?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\n/%73ignin\t?a","origin":"https://eno.vn","out":"/%73ignin?a","framework":[]}
+{"raw":"////u@eno.vn\n\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////evil.exampleevil.exampleeno.vn?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/http:ENO.vnhttps: https:","origin":"https://eno.vn","out":"/http:ENO.vnhttps:%C2%A0https:","framework":[]}
+{"raw":"/\t/\n/#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\ENO.vn/_next/x  \t//evil.example","origin":"https://eno.vn","out":"/","framework":["/_next/x%C2%A0%20//evil.example"]}
+{"raw":"/\t/\n/eno.vn:443 u@eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/ u@eno.vn/","origin":"https://eno.vn","out":"/%20u@eno.vn/","framework":[]}
+{"raw":"/////signinu@eno.vn..\neno.vn:443","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////signinu@eno.vn..\neno.vn:443","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\n\\/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////#bhttps:?a?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\u0001/_next/x..eno.vn:443eno.vn:443","origin":"https://eno.vn","out":"/%01/_next/x..eno.vn:443eno.vn:443","framework":[]}
+{"raw":"//localhost:3000.. \n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//localhost:3000.. \n","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//\\\n.... ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/%73ignin/?ahttps:/c/xu@eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////ENO.vn/eno.vn:443","origin":"https://eno.vn","out":"/eno.vn:443","framework":[]}
+{"raw":"//\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////signin#b/signinENO.vn ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\\u@eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"eno.vneno.vn:443eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////%73ignin//%73ignin","origin":"https://eno.vn","out":"/","framework":["//%73ignin"]}
+{"raw":"//// eno.vn:443#b..ENO.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//localhost:3000","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///_next/xhttps:\\localhost:3000","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//https:ENO.vnlocalhost:3000","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//https:\t#b\\?ahttp:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\evil.example?aevil.example ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////signinhttp:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////#beno.vnhttps:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\ ..u@eno.vn/signin\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////#blocalhost:3000\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////#blocalhost:3000\t","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//\\localhost:3000\tevil.examplelocalhost:3000 u@eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\https:\\/signin ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\//evil.example..","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\//evil.example..","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/////signinu@eno.vnhttps:\u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////signinu@eno.vnhttps:\u0001","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\\t/\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/c/x?aeno.vnhttp://%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\localhost:3000\u0001..\tlocalhost:3000..","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\localhost:3000\u0001..\tlocalhost:3000..","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\//evil.example/%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\//evil.example/%73ignin","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"////\\\u0001/#bevil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/localhost:3000ENO.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\https:/_next/xevil.example/_next/xlocalhost:3000..","origin":"https://eno.vn","out":"/","framework":["/_next/xevil.example/_next/xlocalhost:3000.."]}
+{"raw":"/\t/\n/https:../_next/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/https:../_next/x","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/\t localhost:3000//evil.example\u0001","origin":"https://eno.vn","out":"/%20localhost:3000//evil.example","framework":[]}
+{"raw":"////../\n#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////c/x","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/ localhost:3000u@eno.vnhttp:?a/","origin":"https://eno.vn","out":"/%20localhost:3000u@eno.vnhttp:?a/","framework":[]}
+{"raw":"///_next/x/_next/x//evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\?a///..","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////..\nu@eno.vn/_next/x","origin":"https://eno.vn","out":"/","framework":["/_next/x"]}
+{"raw":"/\t/\n///evil.exampleu@eno.vn/signin\\u@eno.vn?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////_next/x//evil.exampleeno.vn:443evil.example\\http:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////c/x\\u@eno.vn\\http:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////c/x\\u@eno.vn\\http:","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/signin","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/\t/\n///evil.example\\/_next/xeno.vn?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////u@eno.vnu@eno.vn\u0001?a/signin/signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///c/x\nlocalhost:3000","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/https:/c/x  /_next/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/  \\","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///http:/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///http:/c/x","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"////\n/c/x?aeno.vn/%73ignin//evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"eno.vn:443/%73igninlocalhost:3000#b https:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/ evil.example/signin/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"evil.example?a\n/%73ignin /c/x","origin":"https://eno.vn","out":"/evil.example?a/%73ignin%20/c/x","framework":[]}
+{"raw":"\\\\\\\\#blocalhost:3000/c/x\u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/eno.vn:443//_next/x\n/c/xeno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/eno.vn:443//_next/x\n/c/xeno.vn","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\\neno.vn:443/https:","origin":"https://eno.vn","out":"/https:","framework":[]}
+{"raw":"\\\\\\\\///evil.example#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\eno.vn:443\nevil.example/_next/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\eno.vn:443\nevil.example/_next/x","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/http:....","origin":"https://eno.vn","out":"/http:....","framework":[]}
+{"raw":"//\u0001/_next/x///","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///c/xhttps:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\eno.vn\u0001 /_next/x http:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/http://evil.example","origin":"https://eno.vn","out":"/http://evil.example","framework":[]}
+{"raw":"/http://evil.example","origin":"http://localhost:3000","out":"/http://evil.example","framework":[]}
+{"raw":"//\\/signinENO.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//localhost:3000\n//","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n//ENO.vn\t\t\n/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n//ENO.vn\t\t\n/","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/http: //","origin":"https://eno.vn","out":"/http:%C2%A0//","framework":[]}
+{"raw":"/http: //","origin":"http://localhost:3000","out":"/http:%C2%A0//","framework":[]}
+{"raw":"///..eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/signin/eno.vn:443\\","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/signin/eno.vn:443\\","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\\n?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\\n?a","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/\t/\n/?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/c/x#bhttps:\u0001/","origin":"https://eno.vn","out":"/c/x#bhttps:%01/","framework":[]}
+{"raw":"////evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\u@eno.vnlocalhost:3000","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/..//%73ignin","origin":"https://eno.vn","out":"/","framework":["//%73ignin"]}
+{"raw":"/\t/\n/..ENO.vn/?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/..ENO.vn/?a","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/_next/x\\/_next/x/%73ignin","origin":"https://eno.vn","out":"/","framework":["/_next/x//_next/x/%73ignin"]}
+{"raw":"/_next/x\\/_next/x/%73ignin","origin":"http://localhost:3000","out":"/","framework":["/_next/x//_next/x/%73ignin"]}
+{"raw":"///evil.example/c/xhttp:/signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/ENO.vnENO.vn?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/..","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\\","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"http:ENO.vn\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\\t//evil.example/\t\\","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":" ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"#b\u0001?a/signin","origin":"https://eno.vn","out":"/#b%01?a/signin","framework":[]}
+{"raw":"#b\u0001?a/signin","origin":"http://localhost:3000","out":"/#b%01?a/signin","framework":[]}
+{"raw":"//\\\thttps://evil.examplehttps:eno.vn:443","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"localhost:3000\n?a\u0001//signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////_next/xhttps://evil.example/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"#b","origin":"https://eno.vn","out":"/#b","framework":[]}
+{"raw":"//https:\t/signin#b\n/%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//https:\t/signin#b\n/%73ignin","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/\thttps:/%73ignin\\\u0001","origin":"https://eno.vn","out":"/https:/%73ignin/","framework":[]}
+{"raw":"///evil.example \n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///evil.example \n","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\/signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//%73ignineno.vn/_next/x","origin":"https://eno.vn","out":"/","framework":["/_next/x"]}
+{"raw":"//\\//evil.examplelocalhost:3000/evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////  /signineno.vn:443../","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/ /signineno.vn/?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///ENO.vnevil.exampleeno.vn:443","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\\n/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////\\//_next/xevil.example?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//http:?a?aeno.vnu@eno.vnevil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//http:?a?aeno.vnu@eno.vnevil.example","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"// /c/x\\ ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n///%73ignin//evil.example..","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\\n\n#b/_next/xeno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/\u0001\n/c/x/%73ignin?aeno.vn:443","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///%73ignin/#b//signin\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///%73ignin/#b//signin\n","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//u@eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\/%73ignin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/..https:ENO.vnlocalhost:3000","origin":"https://eno.vn","out":"/..https:ENO.vnlocalhost:3000","framework":[]}
+{"raw":"/\t/\n/?a\\","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///?a /c/x\\http:/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/c/x//%73ignin#b","origin":"https://eno.vn","out":"/c/x//%73ignin#b","framework":[]}
+{"raw":"/evil.example#b\n","origin":"https://eno.vn","out":"/evil.example#b","framework":[]}
+{"raw":"/http:/c/x\n","origin":"https://eno.vn","out":"/http:/c/x","framework":[]}
+{"raw":"/http:/c/x\n","origin":"http://localhost:3000","out":"/http:/c/x","framework":[]}
+{"raw":"//\\ENO.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////signin?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////signin?a","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"///_next/x/%73ignin?a\nhttp:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////_next/x\\/%73ignin\\ENO.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//https: ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/\n\t/ localhost:3000","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\t \t\\?a","origin":"https://eno.vn","out":"/?a","framework":[]}
+{"raw":"//http:?a\n ENO.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/ \\","origin":"https://eno.vn","out":"/%C2%A0/","framework":[]}
+{"raw":"/////%73ignin/c/x//evil.example/_next/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//evil.exampleeno.vn:443 ENO.vnhttp:https:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/u@eno.vn\u0001/c/x/signineno.vn:443","origin":"https://eno.vn","out":"/u@eno.vn%01/c/x/signineno.vn:443","framework":[]}
+{"raw":"//// ?a ENO.vn#b","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////https:\t..\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///?aeno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///ENO.vnhttps:/_next/x/%73ignin","origin":"https://eno.vn","out":"/","framework":["/_next/x/%73ignin"]}
+{"raw":"/////eno.vn:443","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/////eno.vn:443","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/\t/\n//eno.vn:443//evil.example?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////eno.vn:443 \u0001","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\eno.vnhttps://_next/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/evil.example?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\/evil.example?a","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/ENO.vnhttps:/evil.example","origin":"https://eno.vn","out":"/ENO.vnhttps:/evil.example","framework":[]}
+{"raw":"////#bevil.example\t \\\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\..localhost:3000\n\\u@eno.vn\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"// /_next/x\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n//%73ignin ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n//%73ignin ","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//.. /signin//","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///c/x....","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"#b/\t","origin":"https://eno.vn","out":"/#b/","framework":[]}
+{"raw":"#b/\t","origin":"http://localhost:3000","out":"/#b/","framework":[]}
+{"raw":"///////evil.example","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/https:","origin":"https://eno.vn","out":"/https:","framework":[]}
+{"raw":"/signin ..u@eno.vn /","origin":"https://eno.vn","out":"/signin%20..u@eno.vn%C2%A0/","framework":[]}
+{"raw":"////eno.vn?a?a?a/signin ","origin":"https://eno.vn","out":"/?a?a?a/signin%C2%A0","framework":[]}
+{"raw":"//\\\n#bhttps:eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/u@eno.vneno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/localhost:3000/signin//evil.example","origin":"https://eno.vn","out":"/localhost:3000/signin//evil.example","framework":[]}
+{"raw":"//\\\neno.vneno.vn:443?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/signinhttps:\\ENO.vn/_next/xu@eno.vn","origin":"https://eno.vn","out":"/signinhttps:/ENO.vn/_next/xu@eno.vn","framework":[]}
+{"raw":"/signinhttps:\\ENO.vn/_next/xu@eno.vn","origin":"http://localhost:3000","out":"/signinhttps:/ENO.vn/_next/xu@eno.vn","framework":[]}
+{"raw":"/c/xevil.example","origin":"https://eno.vn","out":"/c/xevil.example","framework":[]}
+{"raw":"//eno.vn:443/%73ignin","origin":"https://eno.vn","out":"/%73ignin","framework":[]}
+{"raw":"///http:","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/\u0001\t\\/_next/x\\","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\t/\n/\u0001\t\\/_next/x\\","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"\\\\\\\\/eno.vn?a https:","origin":"https://eno.vn","out":"/?a%C2%A0https:","framework":[]}
+{"raw":"/\t/\n/eno.vn/\t\t","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////\\u@eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\//evil.example/c/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"/\nhttps:\\u@eno.vn","origin":"https://eno.vn","out":"/https:/u@eno.vn","framework":[]}
+{"raw":"///ENO.vnENO.vn?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"///eno.vn/%73ignin","origin":"https://eno.vn","out":"/%73ignin","framework":[]}
+{"raw":"///eno.vn/%73ignin","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//\n?a","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\eno.vn:443eno.vn:443 /eno.vn","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//\\ENO.vnENO.vnevil.example  /signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////\n","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"////\n","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"/////?a/","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"\\\\\\\\http:///evil.example/signin","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//c/xENO.vneno.vn:443localhost:3000//evil.example/_next/x","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//c/xENO.vneno.vn:443localhost:3000//evil.example/_next/x","origin":"http://localhost:3000","out":"/","framework":[]}
+{"raw":"//signinlocalhost:3000/signin ","origin":"https://eno.vn","out":"/","framework":[]}
+{"raw":"//signinlocalhost:3000/signin ","origin":"http://localhost:3000","out":"/","framework":[]}

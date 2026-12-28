@@ -1,0 +1,462 @@
+{"f":"fold","a":"꭭","r":"ꭌ"}
+{"f":"units","a":["ꭌ","꭭"],"r":[]}
+{"f":"units","a":["ꭌ",null],"r":[]}
+{"f":"clauses","a":["ꭌ","꭭"],"r":["t~\"ꭌ\""]}
+{"f":"pred","a":["ꭌ",false,"꭭"],"r":"t~\"ꭌ\""}
+{"f":"pred","a":["ꭌ",true,"꭭"],"r":"t~\"ꭌ\""}
+{"f":"excl","a":"꭭","r":{"rest":"꭭","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"꭭","r":["꭭",null,false]}
+{"f":"cond","a":"꭭","r":["꭭",false]}
+{"f":"city","a":["꭭"],"r":[false]}
+{"f":"imask","a":["꭭"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["꭭"],"r":[false]}
+{"f":"fold","a":"A꟝","r":"aɷ"}
+{"f":"units","a":["aɷ","A꟝"],"r":[[["aɷ"],false,null,null]]}
+{"f":"units","a":["aɷ",null],"r":[[["aɷ"],false,null,null]]}
+{"f":"clauses","a":["aɷ","A꟝"],"r":["&(t~\"aɷ\" |(t^\"aɷ\" t~\" aɷ\" t~\"-aɷ\" t~\"/aɷ\" t~\"(aɷ\" t~\",aɷ\" t~\".aɷ\" t~\"&aɷ\"))"]}
+{"f":"pred","a":["aɷ",false,"A꟝"],"r":"&(&(t~\"aɷ\" |(t^\"aɷ\" t~\" aɷ\" t~\"-aɷ\" t~\"/aɷ\" t~\"(aɷ\" t~\",aɷ\" t~\".aɷ\" t~\"&aɷ\")))"}
+{"f":"pred","a":["aɷ",true,"A꟝"],"r":"|(&(t~\"aɷ\" |(t^\"aɷ\" t~\" aɷ\" t~\"-aɷ\" t~\"/aɷ\" t~\"(aɷ\" t~\",aɷ\" t~\".aɷ\" t~\"&aɷ\")))"}
+{"f":"excl","a":"A꟝","r":{"rest":"A꟝","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"A꟝","r":["A꟝",null,false]}
+{"f":"cond","a":"A꟝","r":["A꟝",false]}
+{"f":"city","a":["A꟝"],"r":[false]}
+{"f":"imask","a":["A꟝"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["A꟝"],"r":[false]}
+{"f":"fold","a":"𝽀x","r":"𝽁x"}
+{"f":"units","a":["𝽁x","𝽀x"],"r":[[["𝽁x"],false,null,null]]}
+{"f":"units","a":["𝽁x",null],"r":[[["𝽁x"],false,null,null]]}
+{"f":"clauses","a":["𝽁x","𝽀x"],"r":["&(t~\"𝽁x\" |(t^\"𝽁x\" t~\" 𝽁x\" t~\"-𝽁x\" t~\"/𝽁x\" t~\"(𝽁x\" t~\",𝽁x\" t~\".𝽁x\" t~\"&𝽁x\"))"]}
+{"f":"pred","a":["𝽁x",false,"𝽀x"],"r":"&(&(t~\"𝽁x\" |(t^\"𝽁x\" t~\" 𝽁x\" t~\"-𝽁x\" t~\"/𝽁x\" t~\"(𝽁x\" t~\",𝽁x\" t~\".𝽁x\" t~\"&𝽁x\")))"}
+{"f":"pred","a":["𝽁x",true,"𝽀x"],"r":"|(&(t~\"𝽁x\" |(t^\"𝽁x\" t~\" 𝽁x\" t~\"-𝽁x\" t~\"/𝽁x\" t~\"(𝽁x\" t~\",𝽁x\" t~\".𝽁x\" t~\"&𝽁x\")))"}
+{"f":"excl","a":"𝽀x","r":{"rest":"𝽀x","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"𝽀x","r":["𝽀x",null,false]}
+{"f":"cond","a":"𝽀x","r":["𝽀x",false]}
+{"f":"city","a":["𝽀x"],"r":[false]}
+{"f":"imask","a":["𝽀x"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["𝽀x"],"r":[false]}
+{"f":"fold","a":"","r":""}
+{"f":"units","a":["",""],"r":[]}
+{"f":"units","a":["",null],"r":[]}
+{"f":"clauses","a":["",""],"r":[]}
+{"f":"pred","a":["",false,""],"r":"-"}
+{"f":"pred","a":["",true,""],"r":"-"}
+{"f":"excl","a":"","r":{"rest":"","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"","r":["",null,false]}
+{"f":"cond","a":"","r":["",false]}
+{"f":"city","a":[""],"r":[false]}
+{"f":"imask","a":[""],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":[""],"r":[false]}
+{"f":"fold","a":" ","r":""}
+{"f":"units","a":[""," "],"r":[]}
+{"f":"units","a":["",null],"r":[]}
+{"f":"clauses","a":[""," "],"r":[]}
+{"f":"pred","a":["",false," "],"r":"-"}
+{"f":"pred","a":["",true," "],"r":"-"}
+{"f":"excl","a":" ","r":{"rest":" ","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":" ","r":[" ",null,false]}
+{"f":"cond","a":" ","r":[" ",false]}
+{"f":"city","a":["",""],"r":[false,false]}
+{"f":"imask","a":["",""],"r":{"mask":[false,false],"type":null}}
+{"f":"cmask","a":["",""],"r":[false,false]}
+{"f":"fold","a":"7","r":"7"}
+{"f":"units","a":["7","7"],"r":[]}
+{"f":"units","a":["7",null],"r":[]}
+{"f":"clauses","a":["7","7"],"r":["t~\"7\""]}
+{"f":"pred","a":["7",false,"7"],"r":"t~\"7\""}
+{"f":"pred","a":["7",true,"7"],"r":"t~\"7\""}
+{"f":"excl","a":"7","r":{"rest":"7","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"7","r":["7",null,false]}
+{"f":"cond","a":"7","r":["7",false]}
+{"f":"city","a":["7"],"r":[false]}
+{"f":"imask","a":["7"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["7"],"r":[false]}
+{"f":"fold","a":"a b iphone 7","r":"a b iphone 7"}
+{"f":"units","a":["a b iphone 7","a b iphone 7"],"r":[[["iphone"],false,null,null]]}
+{"f":"units","a":["a b iphone 7",null],"r":[[["iphone"],false,null,null]]}
+{"f":"clauses","a":["a b iphone 7","a b iphone 7"],"r":["t~\"iphone\""]}
+{"f":"pred","a":["a b iphone 7",false,"a b iphone 7"],"r":"&(t~\"iphone\")"}
+{"f":"pred","a":["a b iphone 7",true,"a b iphone 7"],"r":"|(t~\"iphone\")"}
+{"f":"excl","a":"a b iphone 7","r":{"rest":"a b iphone 7","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"a b iphone 7","r":["a b iphone 7",null,false]}
+{"f":"cond","a":"a b iphone 7","r":["a b iphone 7",false]}
+{"f":"city","a":["a","b","iphone","7"],"r":[false,false,false,false]}
+{"f":"imask","a":["a","b","iphone","7"],"r":{"mask":[false,false,false,false],"type":null}}
+{"f":"cmask","a":["a","b","iphone","7"],"r":[false,false,false,false]}
+{"f":"fold","a":"honda red","r":"honda red"}
+{"f":"units","a":["honda red","honda red"],"r":[[["honda"],false,null,null],[["red"],false,null,null]]}
+{"f":"units","a":["honda red",null],"r":[[["honda"],false,null,null],[["red"],false,null,null]]}
+{"f":"clauses","a":["honda red","honda red"],"r":["t~\"honda\"","&(t~\"red\" |(t^\"red\" t~\" red\" t~\"-red\" t~\"/red\" t~\"(red\" t~\",red\" t~\".red\" t~\"&red\"))"]}
+{"f":"pred","a":["honda red",false,"honda red"],"r":"&(t~\"honda\" &(t~\"red\" |(t^\"red\" t~\" red\" t~\"-red\" t~\"/red\" t~\"(red\" t~\",red\" t~\".red\" t~\"&red\")))"}
+{"f":"pred","a":["honda red",true,"honda red"],"r":"|(t~\"honda\" &(t~\"red\" |(t^\"red\" t~\" red\" t~\"-red\" t~\"/red\" t~\"(red\" t~\",red\" t~\".red\" t~\"&red\")))"}
+{"f":"excl","a":"honda red","r":{"rest":"honda red","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"honda red","r":["honda red",null,false]}
+{"f":"cond","a":"honda red","r":["honda red",false]}
+{"f":"city","a":["honda","red"],"r":[false,false]}
+{"f":"imask","a":["honda","red"],"r":{"mask":[false,false],"type":null}}
+{"f":"cmask","a":["honda","red"],"r":[false,false]}
+{"f":"fold","a":"blue pen","r":"blue pen"}
+{"f":"units","a":["blue pen","blue pen"],"r":[[["blue"],false,null,null],[["pen"],false,null,null]]}
+{"f":"units","a":["blue pen",null],"r":[[["blue"],false,null,null],[["pen"],false,null,null]]}
+{"f":"clauses","a":["blue pen","blue pen"],"r":["t~\"blue\"","&(t~\"pen\" |(t^\"pen\" t~\" pen\" t~\"-pen\" t~\"/pen\" t~\"(pen\" t~\",pen\" t~\".pen\" t~\"&pen\"))"]}
+{"f":"pred","a":["blue pen",false,"blue pen"],"r":"&(t~\"blue\" &(t~\"pen\" |(t^\"pen\" t~\" pen\" t~\"-pen\" t~\"/pen\" t~\"(pen\" t~\",pen\" t~\".pen\" t~\"&pen\")))"}
+{"f":"pred","a":["blue pen",true,"blue pen"],"r":"|(t~\"blue\" &(t~\"pen\" |(t^\"pen\" t~\" pen\" t~\"-pen\" t~\"/pen\" t~\"(pen\" t~\",pen\" t~\".pen\" t~\"&pen\")))"}
+{"f":"excl","a":"blue pen","r":{"rest":"blue pen","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"blue pen","r":["blue pen",null,false]}
+{"f":"cond","a":"blue pen","r":["blue pen",false]}
+{"f":"city","a":["blue","pen"],"r":[false,false]}
+{"f":"imask","a":["blue","pen"],"r":{"mask":[false,false],"type":null}}
+{"f":"cmask","a":["blue","pen"],"r":[false,false]}
+{"f":"fold","a":"xe may","r":"xe may"}
+{"f":"units","a":["xe may","xe may"],"r":[[["xe may","motorbike","motorcycle","xe tay ga","xe ga","xe so"],true,null,null]]}
+{"f":"units","a":["xe may",null],"r":[[["xe may","motorbike","motorcycle","xe tay ga","xe ga","xe so"],true,null,null]]}
+{"f":"clauses","a":["xe may","xe may"],"r":["|(&(t~\"xe may\" |(t^\"xe may\" t~\" xe may\" t~\"-xe may\" t~\"/xe may\" t~\"(xe may\" t~\",xe may\" t~\".xe may\" t~\"&xe may\")) &(t~\"motorbike\" |(t^\"motorbike\" t~\" motorbike\" t~\"-motorbike\" t~\"/motorbike\" t~\"(motorbike\" t~\",motorbike\" t~\".motorbike\" t~\"&motorbike\")) &(t~\"motorcycle\" |(t^\"motorcycle\" t~\" motorcycle\" t~\"-motorcycle\" t~\"/motorcycle\" t~\"(motorcycle\" t~\",motorcycle\" t~\".motorcycle\" t~\"&motorcycle\")) &(t~\"xe tay ga\" |(t^\"xe tay ga\" t~\" xe tay ga\" t~\"-xe tay ga\" t~\"/xe tay ga\" t~\"(xe tay ga\" t~\",xe tay ga\" t~\".xe tay ga\" t~\"&xe tay ga\")) &(t~\"xe ga\" |(t^\"xe ga\" t~\" xe ga\" t~\"-xe ga\" t~\"/xe ga\" t~\"(xe ga\" t~\",xe ga\" t~\".xe ga\" t~\"&xe ga\")) &(t~\"xe so\" |(t^\"xe so\" t~\" xe so\" t~\"-xe so\" t~\"/xe so\" t~\"(xe so\" t~\",xe so\" t~\".xe so\" t~\"&xe so\")))"]}
+{"f":"pred","a":["xe may",false,"xe may"],"r":"&(|(&(t~\"xe may\" |(t^\"xe may\" t~\" xe may\" t~\"-xe may\" t~\"/xe may\" t~\"(xe may\" t~\",xe may\" t~\".xe may\" t~\"&xe may\")) &(t~\"motorbike\" |(t^\"motorbike\" t~\" motorbike\" t~\"-motorbike\" t~\"/motorbike\" t~\"(motorbike\" t~\",motorbike\" t~\".motorbike\" t~\"&motorbike\")) &(t~\"motorcycle\" |(t^\"motorcycle\" t~\" motorcycle\" t~\"-motorcycle\" t~\"/motorcycle\" t~\"(motorcycle\" t~\",motorcycle\" t~\".motorcycle\" t~\"&motorcycle\")) &(t~\"xe tay ga\" |(t^\"xe tay ga\" t~\" xe tay ga\" t~\"-xe tay ga\" t~\"/xe tay ga\" t~\"(xe tay ga\" t~\",xe tay ga\" t~\".xe tay ga\" t~\"&xe tay ga\")) &(t~\"xe ga\" |(t^\"xe ga\" t~\" xe ga\" t~\"-xe ga\" t~\"/xe ga\" t~\"(xe ga\" t~\",xe ga\" t~\".xe ga\" t~\"&xe ga\")) &(t~\"xe so\" |(t^\"xe so\" t~\" xe so\" t~\"-xe so\" t~\"/xe so\" t~\"(xe so\" t~\",xe so\" t~\".xe so\" t~\"&xe so\"))))"}
+{"f":"pred","a":["xe may",true,"xe may"],"r":"|(|(&(t~\"xe may\" |(t^\"xe may\" t~\" xe may\" t~\"-xe may\" t~\"/xe may\" t~\"(xe may\" t~\",xe may\" t~\".xe may\" t~\"&xe may\")) &(t~\"motorbike\" |(t^\"motorbike\" t~\" motorbike\" t~\"-motorbike\" t~\"/motorbike\" t~\"(motorbike\" t~\",motorbike\" t~\".motorbike\" t~\"&motorbike\")) &(t~\"motorcycle\" |(t^\"motorcycle\" t~\" motorcycle\" t~\"-motorcycle\" t~\"/motorcycle\" t~\"(motorcycle\" t~\",motorcycle\" t~\".motorcycle\" t~\"&motorcycle\")) &(t~\"xe tay ga\" |(t^\"xe tay ga\" t~\" xe tay ga\" t~\"-xe tay ga\" t~\"/xe tay ga\" t~\"(xe tay ga\" t~\",xe tay ga\" t~\".xe tay ga\" t~\"&xe tay ga\")) &(t~\"xe ga\" |(t^\"xe ga\" t~\" xe ga\" t~\"-xe ga\" t~\"/xe ga\" t~\"(xe ga\" t~\",xe ga\" t~\".xe ga\" t~\"&xe ga\")) &(t~\"xe so\" |(t^\"xe so\" t~\" xe so\" t~\"-xe so\" t~\"/xe so\" t~\"(xe so\" t~\",xe so\" t~\".xe so\" t~\"&xe so\"))))"}
+{"f":"excl","a":"xe may","r":{"rest":"xe may","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"xe may","r":["xe may",null,false]}
+{"f":"cond","a":"xe may","r":["xe may",false]}
+{"f":"city","a":["xe","may"],"r":[false,false]}
+{"f":"imask","a":["xe","may"],"r":{"mask":[false,false],"type":null}}
+{"f":"cmask","a":["xe","may"],"r":[false,false]}
+{"f":"fold","a":"xe máy","r":"xe may"}
+{"f":"units","a":["xe may","xe máy"],"r":[[["xe may","motorbike","motorcycle","xe tay ga","xe ga","xe so"],true,null,null]]}
+{"f":"units","a":["xe may",null],"r":[[["xe may","motorbike","motorcycle","xe tay ga","xe ga","xe so"],true,null,null]]}
+{"f":"clauses","a":["xe may","xe máy"],"r":["|(&(t~\"xe may\" |(t^\"xe may\" t~\" xe may\" t~\"-xe may\" t~\"/xe may\" t~\"(xe may\" t~\",xe may\" t~\".xe may\" t~\"&xe may\")) &(t~\"motorbike\" |(t^\"motorbike\" t~\" motorbike\" t~\"-motorbike\" t~\"/motorbike\" t~\"(motorbike\" t~\",motorbike\" t~\".motorbike\" t~\"&motorbike\")) &(t~\"motorcycle\" |(t^\"motorcycle\" t~\" motorcycle\" t~\"-motorcycle\" t~\"/motorcycle\" t~\"(motorcycle\" t~\",motorcycle\" t~\".motorcycle\" t~\"&motorcycle\")) &(t~\"xe tay ga\" |(t^\"xe tay ga\" t~\" xe tay ga\" t~\"-xe tay ga\" t~\"/xe tay ga\" t~\"(xe tay ga\" t~\",xe tay ga\" t~\".xe tay ga\" t~\"&xe tay ga\")) &(t~\"xe ga\" |(t^\"xe ga\" t~\" xe ga\" t~\"-xe ga\" t~\"/xe ga\" t~\"(xe ga\" t~\",xe ga\" t~\".xe ga\" t~\"&xe ga\")) &(t~\"xe so\" |(t^\"xe so\" t~\" xe so\" t~\"-xe so\" t~\"/xe so\" t~\"(xe so\" t~\",xe so\" t~\".xe so\" t~\"&xe so\")))"]}
+{"f":"pred","a":["xe may",false,"xe máy"],"r":"&(|(&(t~\"xe may\" |(t^\"xe may\" t~\" xe may\" t~\"-xe may\" t~\"/xe may\" t~\"(xe may\" t~\",xe may\" t~\".xe may\" t~\"&xe may\")) &(t~\"motorbike\" |(t^\"motorbike\" t~\" motorbike\" t~\"-motorbike\" t~\"/motorbike\" t~\"(motorbike\" t~\",motorbike\" t~\".motorbike\" t~\"&motorbike\")) &(t~\"motorcycle\" |(t^\"motorcycle\" t~\" motorcycle\" t~\"-motorcycle\" t~\"/motorcycle\" t~\"(motorcycle\" t~\",motorcycle\" t~\".motorcycle\" t~\"&motorcycle\")) &(t~\"xe tay ga\" |(t^\"xe tay ga\" t~\" xe tay ga\" t~\"-xe tay ga\" t~\"/xe tay ga\" t~\"(xe tay ga\" t~\",xe tay ga\" t~\".xe tay ga\" t~\"&xe tay ga\")) &(t~\"xe ga\" |(t^\"xe ga\" t~\" xe ga\" t~\"-xe ga\" t~\"/xe ga\" t~\"(xe ga\" t~\",xe ga\" t~\".xe ga\" t~\"&xe ga\")) &(t~\"xe so\" |(t^\"xe so\" t~\" xe so\" t~\"-xe so\" t~\"/xe so\" t~\"(xe so\" t~\",xe so\" t~\".xe so\" t~\"&xe so\"))))"}
+{"f":"pred","a":["xe may",true,"xe máy"],"r":"|(|(&(t~\"xe may\" |(t^\"xe may\" t~\" xe may\" t~\"-xe may\" t~\"/xe may\" t~\"(xe may\" t~\",xe may\" t~\".xe may\" t~\"&xe may\")) &(t~\"motorbike\" |(t^\"motorbike\" t~\" motorbike\" t~\"-motorbike\" t~\"/motorbike\" t~\"(motorbike\" t~\",motorbike\" t~\".motorbike\" t~\"&motorbike\")) &(t~\"motorcycle\" |(t^\"motorcycle\" t~\" motorcycle\" t~\"-motorcycle\" t~\"/motorcycle\" t~\"(motorcycle\" t~\",motorcycle\" t~\".motorcycle\" t~\"&motorcycle\")) &(t~\"xe tay ga\" |(t^\"xe tay ga\" t~\" xe tay ga\" t~\"-xe tay ga\" t~\"/xe tay ga\" t~\"(xe tay ga\" t~\",xe tay ga\" t~\".xe tay ga\" t~\"&xe tay ga\")) &(t~\"xe ga\" |(t^\"xe ga\" t~\" xe ga\" t~\"-xe ga\" t~\"/xe ga\" t~\"(xe ga\" t~\",xe ga\" t~\".xe ga\" t~\"&xe ga\")) &(t~\"xe so\" |(t^\"xe so\" t~\" xe so\" t~\"-xe so\" t~\"/xe so\" t~\"(xe so\" t~\",xe so\" t~\".xe so\" t~\"&xe so\"))))"}
+{"f":"excl","a":"xe máy","r":{"rest":"xe máy","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"xe máy","r":["xe máy",null,false]}
+{"f":"cond","a":"xe máy","r":["xe máy",false]}
+{"f":"city","a":["xe","máy"],"r":[false,false]}
+{"f":"imask","a":["xe","máy"],"r":{"mask":[false,false],"type":null}}
+{"f":"cmask","a":["xe","máy"],"r":[false,false]}
+{"f":"fold","a":"tv","r":"tv"}
+{"f":"units","a":["tv","tv"],"r":[[["tv","television","tivi"],true,null,null]]}
+{"f":"units","a":["tv",null],"r":[[["tv","television","tivi"],true,null,null]]}
+{"f":"clauses","a":["tv","tv"],"r":["|(&(t~\"tv\" |(t^\"tv\" t~\" tv\" t~\"-tv\" t~\"/tv\" t~\"(tv\" t~\",tv\" t~\".tv\" t~\"&tv\")) &(t~\"television\" |(t^\"television\" t~\" television\" t~\"-television\" t~\"/television\" t~\"(television\" t~\",television\" t~\".television\" t~\"&television\")) &(t~\"tivi\" |(t^\"tivi\" t~\" tivi\" t~\"-tivi\" t~\"/tivi\" t~\"(tivi\" t~\",tivi\" t~\".tivi\" t~\"&tivi\")))"]}
+{"f":"pred","a":["tv",false,"tv"],"r":"&(|(&(t~\"tv\" |(t^\"tv\" t~\" tv\" t~\"-tv\" t~\"/tv\" t~\"(tv\" t~\",tv\" t~\".tv\" t~\"&tv\")) &(t~\"television\" |(t^\"television\" t~\" television\" t~\"-television\" t~\"/television\" t~\"(television\" t~\",television\" t~\".television\" t~\"&television\")) &(t~\"tivi\" |(t^\"tivi\" t~\" tivi\" t~\"-tivi\" t~\"/tivi\" t~\"(tivi\" t~\",tivi\" t~\".tivi\" t~\"&tivi\"))))"}
+{"f":"pred","a":["tv",true,"tv"],"r":"|(|(&(t~\"tv\" |(t^\"tv\" t~\" tv\" t~\"-tv\" t~\"/tv\" t~\"(tv\" t~\",tv\" t~\".tv\" t~\"&tv\")) &(t~\"television\" |(t^\"television\" t~\" television\" t~\"-television\" t~\"/television\" t~\"(television\" t~\",television\" t~\".television\" t~\"&television\")) &(t~\"tivi\" |(t^\"tivi\" t~\" tivi\" t~\"-tivi\" t~\"/tivi\" t~\"(tivi\" t~\",tivi\" t~\".tivi\" t~\"&tivi\"))))"}
+{"f":"excl","a":"tv","r":{"rest":"tv","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"tv","r":["tv",null,false]}
+{"f":"cond","a":"tv","r":["tv",false]}
+{"f":"city","a":["tv"],"r":[false]}
+{"f":"imask","a":["tv"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["tv"],"r":[false]}
+{"f":"fold","a":"cars","r":"cars"}
+{"f":"units","a":["cars","cars"],"r":[[["cars","car"],true,2,null]]}
+{"f":"units","a":["cars",null],"r":[[["cars","car"],true,2,null]]}
+{"f":"clauses","a":["cars","cars"],"r":["|(t~\"cars\" &(&(t~\"car\" |(t^\"car\" t~\" car\" t~\"-car\" t~\"/car\" t~\"(car\" t~\",car\" t~\".car\" t~\"&car\")) |(t$\"car\" t~\"car \" t~\"car-\" t~\"car/\" t~\"car)\" t~\"car,\" t~\"car.\" t~\"car&\" t~\"car:\" t~\"car;\" t~\"car!\" t~\"car?\")))"]}
+{"f":"pred","a":["cars",false,"cars"],"r":"&(|(t~\"cars\" &(&(t~\"car\" |(t^\"car\" t~\" car\" t~\"-car\" t~\"/car\" t~\"(car\" t~\",car\" t~\".car\" t~\"&car\")) |(t$\"car\" t~\"car \" t~\"car-\" t~\"car/\" t~\"car)\" t~\"car,\" t~\"car.\" t~\"car&\" t~\"car:\" t~\"car;\" t~\"car!\" t~\"car?\"))))"}
+{"f":"pred","a":["cars",true,"cars"],"r":"|(|(t~\"cars\" &(&(t~\"car\" |(t^\"car\" t~\" car\" t~\"-car\" t~\"/car\" t~\"(car\" t~\",car\" t~\".car\" t~\"&car\")) |(t$\"car\" t~\"car \" t~\"car-\" t~\"car/\" t~\"car)\" t~\"car,\" t~\"car.\" t~\"car&\" t~\"car:\" t~\"car;\" t~\"car!\" t~\"car?\"))))"}
+{"f":"excl","a":"cars","r":{"rest":"cars","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"cars","r":["cars",null,false]}
+{"f":"cond","a":"cars","r":["cars",false]}
+{"f":"city","a":["cars"],"r":[false]}
+{"f":"imask","a":["cars"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["cars"],"r":[false]}
+{"f":"fold","a":"parts","r":"parts"}
+{"f":"units","a":["parts","parts"],"r":[[["parts","part"],true,2,null]]}
+{"f":"units","a":["parts",null],"r":[[["parts","part"],true,2,null]]}
+{"f":"clauses","a":["parts","parts"],"r":["|(t~\"parts\" &(&(t~\"part\" |(t^\"part\" t~\" part\" t~\"-part\" t~\"/part\" t~\"(part\" t~\",part\" t~\".part\" t~\"&part\")) |(t$\"part\" t~\"part \" t~\"part-\" t~\"part/\" t~\"part)\" t~\"part,\" t~\"part.\" t~\"part&\" t~\"part:\" t~\"part;\" t~\"part!\" t~\"part?\")))"]}
+{"f":"pred","a":["parts",false,"parts"],"r":"&(|(t~\"parts\" &(&(t~\"part\" |(t^\"part\" t~\" part\" t~\"-part\" t~\"/part\" t~\"(part\" t~\",part\" t~\".part\" t~\"&part\")) |(t$\"part\" t~\"part \" t~\"part-\" t~\"part/\" t~\"part)\" t~\"part,\" t~\"part.\" t~\"part&\" t~\"part:\" t~\"part;\" t~\"part!\" t~\"part?\"))))"}
+{"f":"pred","a":["parts",true,"parts"],"r":"|(|(t~\"parts\" &(&(t~\"part\" |(t^\"part\" t~\" part\" t~\"-part\" t~\"/part\" t~\"(part\" t~\",part\" t~\".part\" t~\"&part\")) |(t$\"part\" t~\"part \" t~\"part-\" t~\"part/\" t~\"part)\" t~\"part,\" t~\"part.\" t~\"part&\" t~\"part:\" t~\"part;\" t~\"part!\" t~\"part?\"))))"}
+{"f":"excl","a":"parts","r":{"rest":"parts","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"parts","r":["parts",null,false]}
+{"f":"cond","a":"parts","r":["parts",false]}
+{"f":"city","a":["parts"],"r":[false]}
+{"f":"imask","a":["parts"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["parts"],"r":[false]}
+{"f":"fold","a":"da nang","r":"da nang"}
+{"f":"units","a":["da nang","da nang"],"r":[[["da nang","danang"],true,null,["Đà Nẵng","Da Nang"]]]}
+{"f":"units","a":["da nang",null],"r":[[["da nang","danang"],true,null,["Đà Nẵng","Da Nang"]]]}
+{"f":"clauses","a":["da nang","da nang"],"r":["|(c~\"Đà Nẵng\" c~\"Da Nang\" &(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\")) &(t~\"danang\" |(t^\"danang\" t~\" danang\" t~\"-danang\" t~\"/danang\" t~\"(danang\" t~\",danang\" t~\".danang\" t~\"&danang\")))"]}
+{"f":"pred","a":["da nang",false,"da nang"],"r":"&(|(c~\"Đà Nẵng\" c~\"Da Nang\" &(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\")) &(t~\"danang\" |(t^\"danang\" t~\" danang\" t~\"-danang\" t~\"/danang\" t~\"(danang\" t~\",danang\" t~\".danang\" t~\"&danang\"))))"}
+{"f":"pred","a":["da nang",true,"da nang"],"r":"|(|(&(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\")) &(t~\"danang\" |(t^\"danang\" t~\" danang\" t~\"-danang\" t~\"/danang\" t~\"(danang\" t~\",danang\" t~\".danang\" t~\"&danang\"))))"}
+{"f":"excl","a":"da nang","r":{"rest":"da nang","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"da nang","r":["da nang",null,false]}
+{"f":"cond","a":"da nang","r":["da nang",false]}
+{"f":"city","a":["da","nang"],"r":[true,true]}
+{"f":"imask","a":["da","nang"],"r":{"mask":[false,false],"type":null}}
+{"f":"cmask","a":["da","nang"],"r":[false,false]}
+{"f":"fold","a":"máy đa năng","r":"may da nang"}
+{"f":"units","a":["may da nang","máy đa năng"],"r":[[["may"],false,null,null],[["da nang"],false,null,null]]}
+{"f":"units","a":["may da nang",null],"r":[[["may"],false,null,null],[["da nang","danang"],true,null,["Đà Nẵng","Da Nang"]]]}
+{"f":"clauses","a":["may da nang","máy đa năng"],"r":["&(t~\"may\" |(t^\"may\" t~\" may\" t~\"-may\" t~\"/may\" t~\"(may\" t~\",may\" t~\".may\" t~\"&may\"))","&(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\"))"]}
+{"f":"pred","a":["may da nang",false,"máy đa năng"],"r":"&(&(t~\"may\" |(t^\"may\" t~\" may\" t~\"-may\" t~\"/may\" t~\"(may\" t~\",may\" t~\".may\" t~\"&may\")) &(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\")))"}
+{"f":"pred","a":["may da nang",true,"máy đa năng"],"r":"|(&(t~\"may\" |(t^\"may\" t~\" may\" t~\"-may\" t~\"/may\" t~\"(may\" t~\",may\" t~\".may\" t~\"&may\")) &(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\")))"}
+{"f":"excl","a":"máy đa năng","r":{"rest":"máy đa năng","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"máy đa năng","r":["máy đa năng",null,false]}
+{"f":"cond","a":"máy đa năng","r":["máy đa năng",false]}
+{"f":"city","a":["máy","đa","năng"],"r":[false,false,false]}
+{"f":"imask","a":["máy","đa","năng"],"r":{"mask":[false,false,false],"type":null}}
+{"f":"cmask","a":["máy","đa","năng"],"r":[false,false,false]}
+{"f":"fold","a":"квартиру","r":"квартиру"}
+{"f":"units","a":["квартиру","квартиру"],"r":[[["квартиру","apartment","can ho","chung cu","condo"],true,null,null]]}
+{"f":"units","a":["квартиру",null],"r":[[["квартиру","apartment","can ho","chung cu","condo"],true,null,null]]}
+{"f":"clauses","a":["квартиру","квартиру"],"r":["|(t~\"квартиру\" &(t~\"apartment\" |(t^\"apartment\" t~\" apartment\" t~\"-apartment\" t~\"/apartment\" t~\"(apartment\" t~\",apartment\" t~\".apartment\" t~\"&apartment\")) &(t~\"can ho\" |(t^\"can ho\" t~\" can ho\" t~\"-can ho\" t~\"/can ho\" t~\"(can ho\" t~\",can ho\" t~\".can ho\" t~\"&can ho\")) &(t~\"chung cu\" |(t^\"chung cu\" t~\" chung cu\" t~\"-chung cu\" t~\"/chung cu\" t~\"(chung cu\" t~\",chung cu\" t~\".chung cu\" t~\"&chung cu\")) &(t~\"condo\" |(t^\"condo\" t~\" condo\" t~\"-condo\" t~\"/condo\" t~\"(condo\" t~\",condo\" t~\".condo\" t~\"&condo\")))"]}
+{"f":"pred","a":["квартиру",false,"квартиру"],"r":"&(|(t~\"квартиру\" &(t~\"apartment\" |(t^\"apartment\" t~\" apartment\" t~\"-apartment\" t~\"/apartment\" t~\"(apartment\" t~\",apartment\" t~\".apartment\" t~\"&apartment\")) &(t~\"can ho\" |(t^\"can ho\" t~\" can ho\" t~\"-can ho\" t~\"/can ho\" t~\"(can ho\" t~\",can ho\" t~\".can ho\" t~\"&can ho\")) &(t~\"chung cu\" |(t^\"chung cu\" t~\" chung cu\" t~\"-chung cu\" t~\"/chung cu\" t~\"(chung cu\" t~\",chung cu\" t~\".chung cu\" t~\"&chung cu\")) &(t~\"condo\" |(t^\"condo\" t~\" condo\" t~\"-condo\" t~\"/condo\" t~\"(condo\" t~\",condo\" t~\".condo\" t~\"&condo\"))))"}
+{"f":"pred","a":["квартиру",true,"квартиру"],"r":"|(|(t~\"квартиру\" &(t~\"apartment\" |(t^\"apartment\" t~\" apartment\" t~\"-apartment\" t~\"/apartment\" t~\"(apartment\" t~\",apartment\" t~\".apartment\" t~\"&apartment\")) &(t~\"can ho\" |(t^\"can ho\" t~\" can ho\" t~\"-can ho\" t~\"/can ho\" t~\"(can ho\" t~\",can ho\" t~\".can ho\" t~\"&can ho\")) &(t~\"chung cu\" |(t^\"chung cu\" t~\" chung cu\" t~\"-chung cu\" t~\"/chung cu\" t~\"(chung cu\" t~\",chung cu\" t~\".chung cu\" t~\"&chung cu\")) &(t~\"condo\" |(t^\"condo\" t~\" condo\" t~\"-condo\" t~\"/condo\" t~\"(condo\" t~\",condo\" t~\".condo\" t~\"&condo\"))))"}
+{"f":"excl","a":"квартиру","r":{"rest":"квартиру","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"квартиру","r":["квартиру",null,false]}
+{"f":"cond","a":"квартиру","r":["квартиру",false]}
+{"f":"city","a":["квартиру"],"r":[false]}
+{"f":"imask","a":["квартиру"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["квартиру"],"r":[false]}
+{"f":"fold","a":"жильё","r":"жилье"}
+{"f":"units","a":["жилье","жильё"],"r":[[["жилье","apartment","can ho","chung cu","condo"],true,null,null]]}
+{"f":"units","a":["жилье",null],"r":[[["жилье","apartment","can ho","chung cu","condo"],true,null,null]]}
+{"f":"clauses","a":["жилье","жильё"],"r":["|(t~\"жилье\" &(t~\"apartment\" |(t^\"apartment\" t~\" apartment\" t~\"-apartment\" t~\"/apartment\" t~\"(apartment\" t~\",apartment\" t~\".apartment\" t~\"&apartment\")) &(t~\"can ho\" |(t^\"can ho\" t~\" can ho\" t~\"-can ho\" t~\"/can ho\" t~\"(can ho\" t~\",can ho\" t~\".can ho\" t~\"&can ho\")) &(t~\"chung cu\" |(t^\"chung cu\" t~\" chung cu\" t~\"-chung cu\" t~\"/chung cu\" t~\"(chung cu\" t~\",chung cu\" t~\".chung cu\" t~\"&chung cu\")) &(t~\"condo\" |(t^\"condo\" t~\" condo\" t~\"-condo\" t~\"/condo\" t~\"(condo\" t~\",condo\" t~\".condo\" t~\"&condo\")))"]}
+{"f":"pred","a":["жилье",false,"жильё"],"r":"&(|(t~\"жилье\" &(t~\"apartment\" |(t^\"apartment\" t~\" apartment\" t~\"-apartment\" t~\"/apartment\" t~\"(apartment\" t~\",apartment\" t~\".apartment\" t~\"&apartment\")) &(t~\"can ho\" |(t^\"can ho\" t~\" can ho\" t~\"-can ho\" t~\"/can ho\" t~\"(can ho\" t~\",can ho\" t~\".can ho\" t~\"&can ho\")) &(t~\"chung cu\" |(t^\"chung cu\" t~\" chung cu\" t~\"-chung cu\" t~\"/chung cu\" t~\"(chung cu\" t~\",chung cu\" t~\".chung cu\" t~\"&chung cu\")) &(t~\"condo\" |(t^\"condo\" t~\" condo\" t~\"-condo\" t~\"/condo\" t~\"(condo\" t~\",condo\" t~\".condo\" t~\"&condo\"))))"}
+{"f":"pred","a":["жилье",true,"жильё"],"r":"|(|(t~\"жилье\" &(t~\"apartment\" |(t^\"apartment\" t~\" apartment\" t~\"-apartment\" t~\"/apartment\" t~\"(apartment\" t~\",apartment\" t~\".apartment\" t~\"&apartment\")) &(t~\"can ho\" |(t^\"can ho\" t~\" can ho\" t~\"-can ho\" t~\"/can ho\" t~\"(can ho\" t~\",can ho\" t~\".can ho\" t~\"&can ho\")) &(t~\"chung cu\" |(t^\"chung cu\" t~\" chung cu\" t~\"-chung cu\" t~\"/chung cu\" t~\"(chung cu\" t~\",chung cu\" t~\".chung cu\" t~\"&chung cu\")) &(t~\"condo\" |(t^\"condo\" t~\" condo\" t~\"-condo\" t~\"/condo\" t~\"(condo\" t~\",condo\" t~\".condo\" t~\"&condo\"))))"}
+{"f":"excl","a":"жильё","r":{"rest":"жильё","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"жильё","r":["жильё",null,false]}
+{"f":"cond","a":"жильё","r":["жильё",false]}
+{"f":"city","a":["жильё"],"r":[false]}
+{"f":"imask","a":["жильё"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["жильё"],"r":[false]}
+{"f":"fold","a":"saigon beer","r":"saigon beer"}
+{"f":"units","a":["saigon beer","saigon beer"],"r":[[["saigon","sai gon","ho chi minh","hcm","hcmc","tphcm"],true,null,["Hồ Chí Minh","Ho Chi Minh"]],[["beer"],false,null,null]]}
+{"f":"units","a":["saigon beer",null],"r":[[["saigon","sai gon","ho chi minh","hcm","hcmc","tphcm"],true,null,["Hồ Chí Minh","Ho Chi Minh"]],[["beer"],false,null,null]]}
+{"f":"clauses","a":["saigon beer","saigon beer"],"r":["|(c~\"Hồ Chí Minh\" c~\"Ho Chi Minh\" t~\"saigon\" &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\")))","t~\"beer\""]}
+{"f":"pred","a":["saigon beer",false,"saigon beer"],"r":"&(|(c~\"Hồ Chí Minh\" c~\"Ho Chi Minh\" t~\"saigon\" &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\"))) t~\"beer\")"}
+{"f":"pred","a":["saigon beer",true,"saigon beer"],"r":"|(|(t~\"saigon\" &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\"))) t~\"beer\")"}
+{"f":"excl","a":"saigon beer","r":{"rest":"saigon beer","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"saigon beer","r":["saigon beer",null,false]}
+{"f":"cond","a":"saigon beer","r":["saigon beer",false]}
+{"f":"city","a":["saigon","beer"],"r":[true,false]}
+{"f":"imask","a":["saigon","beer"],"r":{"mask":[false,false],"type":null}}
+{"f":"cmask","a":["saigon","beer"],"r":[false,false]}
+{"f":"fold","a":"Ho Chi Minh City","r":"ho chi minh city"}
+{"f":"units","a":["ho chi minh city","Ho Chi Minh City"],"r":[[["ho chi minh city","sai gon","saigon","ho chi minh","hcm","hcmc","tphcm"],true,null,["Hồ Chí Minh","Ho Chi Minh"]]]}
+{"f":"units","a":["ho chi minh city",null],"r":[[["ho chi minh city","sai gon","saigon","ho chi minh","hcm","hcmc","tphcm"],true,null,["Hồ Chí Minh","Ho Chi Minh"]]]}
+{"f":"clauses","a":["ho chi minh city","Ho Chi Minh City"],"r":["|(c~\"Hồ Chí Minh\" c~\"Ho Chi Minh\" &(t~\"ho chi minh city\" |(t^\"ho chi minh city\" t~\" ho chi minh city\" t~\"-ho chi minh city\" t~\"/ho chi minh city\" t~\"(ho chi minh city\" t~\",ho chi minh city\" t~\".ho chi minh city\" t~\"&ho chi minh city\")) &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"saigon\" |(t^\"saigon\" t~\" saigon\" t~\"-saigon\" t~\"/saigon\" t~\"(saigon\" t~\",saigon\" t~\".saigon\" t~\"&saigon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\")))"]}
+{"f":"pred","a":["ho chi minh city",false,"Ho Chi Minh City"],"r":"&(|(c~\"Hồ Chí Minh\" c~\"Ho Chi Minh\" &(t~\"ho chi minh city\" |(t^\"ho chi minh city\" t~\" ho chi minh city\" t~\"-ho chi minh city\" t~\"/ho chi minh city\" t~\"(ho chi minh city\" t~\",ho chi minh city\" t~\".ho chi minh city\" t~\"&ho chi minh city\")) &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"saigon\" |(t^\"saigon\" t~\" saigon\" t~\"-saigon\" t~\"/saigon\" t~\"(saigon\" t~\",saigon\" t~\".saigon\" t~\"&saigon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\"))))"}
+{"f":"pred","a":["ho chi minh city",true,"Ho Chi Minh City"],"r":"|(|(&(t~\"ho chi minh city\" |(t^\"ho chi minh city\" t~\" ho chi minh city\" t~\"-ho chi minh city\" t~\"/ho chi minh city\" t~\"(ho chi minh city\" t~\",ho chi minh city\" t~\".ho chi minh city\" t~\"&ho chi minh city\")) &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"saigon\" |(t^\"saigon\" t~\" saigon\" t~\"-saigon\" t~\"/saigon\" t~\"(saigon\" t~\",saigon\" t~\".saigon\" t~\"&saigon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\"))))"}
+{"f":"excl","a":"Ho Chi Minh City","r":{"rest":"Ho Chi Minh City","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"Ho Chi Minh City","r":["Ho Chi Minh City",null,false]}
+{"f":"cond","a":"Ho Chi Minh City","r":["Ho Chi Minh City",false]}
+{"f":"city","a":["Ho","Chi","Minh","City"],"r":[true,true,true,true]}
+{"f":"imask","a":["Ho","Chi","Minh","City"],"r":{"mask":[false,false,false,false],"type":null}}
+{"f":"cmask","a":["Ho","Chi","Minh","City"],"r":[false,false,false,false]}
+{"f":"fold","a":"TP Hồ Chí Minh","r":"tp ho chi minh"}
+{"f":"units","a":["tp ho chi minh","TP Hồ Chí Minh"],"r":[[["tp ho chi minh","sai gon","saigon","ho chi minh","hcm","hcmc","tphcm"],true,null,["Hồ Chí Minh","Ho Chi Minh"]]]}
+{"f":"units","a":["tp ho chi minh",null],"r":[[["tp ho chi minh","sai gon","saigon","ho chi minh","hcm","hcmc","tphcm"],true,null,["Hồ Chí Minh","Ho Chi Minh"]]]}
+{"f":"clauses","a":["tp ho chi minh","TP Hồ Chí Minh"],"r":["|(c~\"Hồ Chí Minh\" c~\"Ho Chi Minh\" &(t~\"tp ho chi minh\" |(t^\"tp ho chi minh\" t~\" tp ho chi minh\" t~\"-tp ho chi minh\" t~\"/tp ho chi minh\" t~\"(tp ho chi minh\" t~\",tp ho chi minh\" t~\".tp ho chi minh\" t~\"&tp ho chi minh\")) &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"saigon\" |(t^\"saigon\" t~\" saigon\" t~\"-saigon\" t~\"/saigon\" t~\"(saigon\" t~\",saigon\" t~\".saigon\" t~\"&saigon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\")))"]}
+{"f":"pred","a":["tp ho chi minh",false,"TP Hồ Chí Minh"],"r":"&(|(c~\"Hồ Chí Minh\" c~\"Ho Chi Minh\" &(t~\"tp ho chi minh\" |(t^\"tp ho chi minh\" t~\" tp ho chi minh\" t~\"-tp ho chi minh\" t~\"/tp ho chi minh\" t~\"(tp ho chi minh\" t~\",tp ho chi minh\" t~\".tp ho chi minh\" t~\"&tp ho chi minh\")) &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"saigon\" |(t^\"saigon\" t~\" saigon\" t~\"-saigon\" t~\"/saigon\" t~\"(saigon\" t~\",saigon\" t~\".saigon\" t~\"&saigon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\"))))"}
+{"f":"pred","a":["tp ho chi minh",true,"TP Hồ Chí Minh"],"r":"|(|(&(t~\"tp ho chi minh\" |(t^\"tp ho chi minh\" t~\" tp ho chi minh\" t~\"-tp ho chi minh\" t~\"/tp ho chi minh\" t~\"(tp ho chi minh\" t~\",tp ho chi minh\" t~\".tp ho chi minh\" t~\"&tp ho chi minh\")) &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"saigon\" |(t^\"saigon\" t~\" saigon\" t~\"-saigon\" t~\"/saigon\" t~\"(saigon\" t~\",saigon\" t~\".saigon\" t~\"&saigon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\"))))"}
+{"f":"excl","a":"TP Hồ Chí Minh","r":{"rest":"TP Hồ Chí Minh","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"TP Hồ Chí Minh","r":["TP Hồ Chí Minh",null,false]}
+{"f":"cond","a":"TP Hồ Chí Minh","r":["TP Hồ Chí Minh",false]}
+{"f":"city","a":["TP","Hồ","Chí","Minh"],"r":[true,true,true,true]}
+{"f":"imask","a":["TP","Hồ","Chí","Minh"],"r":{"mask":[false,false,false,false],"type":null}}
+{"f":"cmask","a":["TP","Hồ","Chí","Minh"],"r":[false,false,false,false]}
+{"f":"fold","a":"TP.HCM","r":"tp.hcm"}
+{"f":"units","a":["tp.hcm","TP.HCM"],"r":[[["tp.hcm","sai gon","saigon","ho chi minh","hcm","hcmc","tphcm"],true,null,["Hồ Chí Minh","Ho Chi Minh"]]]}
+{"f":"units","a":["tp.hcm",null],"r":[[["tp.hcm","sai gon","saigon","ho chi minh","hcm","hcmc","tphcm"],true,null,["Hồ Chí Minh","Ho Chi Minh"]]]}
+{"f":"clauses","a":["tp.hcm","TP.HCM"],"r":["|(c~\"Hồ Chí Minh\" c~\"Ho Chi Minh\" t~\"tp.hcm\" &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"saigon\" |(t^\"saigon\" t~\" saigon\" t~\"-saigon\" t~\"/saigon\" t~\"(saigon\" t~\",saigon\" t~\".saigon\" t~\"&saigon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\")))"]}
+{"f":"pred","a":["tp.hcm",false,"TP.HCM"],"r":"&(|(c~\"Hồ Chí Minh\" c~\"Ho Chi Minh\" t~\"tp.hcm\" &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"saigon\" |(t^\"saigon\" t~\" saigon\" t~\"-saigon\" t~\"/saigon\" t~\"(saigon\" t~\",saigon\" t~\".saigon\" t~\"&saigon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\"))))"}
+{"f":"pred","a":["tp.hcm",true,"TP.HCM"],"r":"|(|(t~\"tp.hcm\" &(t~\"sai gon\" |(t^\"sai gon\" t~\" sai gon\" t~\"-sai gon\" t~\"/sai gon\" t~\"(sai gon\" t~\",sai gon\" t~\".sai gon\" t~\"&sai gon\")) &(t~\"saigon\" |(t^\"saigon\" t~\" saigon\" t~\"-saigon\" t~\"/saigon\" t~\"(saigon\" t~\",saigon\" t~\".saigon\" t~\"&saigon\")) &(t~\"ho chi minh\" |(t^\"ho chi minh\" t~\" ho chi minh\" t~\"-ho chi minh\" t~\"/ho chi minh\" t~\"(ho chi minh\" t~\",ho chi minh\" t~\".ho chi minh\" t~\"&ho chi minh\")) &(t~\"hcm\" |(t^\"hcm\" t~\" hcm\" t~\"-hcm\" t~\"/hcm\" t~\"(hcm\" t~\",hcm\" t~\".hcm\" t~\"&hcm\")) &(t~\"hcmc\" |(t^\"hcmc\" t~\" hcmc\" t~\"-hcmc\" t~\"/hcmc\" t~\"(hcmc\" t~\",hcmc\" t~\".hcmc\" t~\"&hcmc\")) &(t~\"tphcm\" |(t^\"tphcm\" t~\" tphcm\" t~\"-tphcm\" t~\"/tphcm\" t~\"(tphcm\" t~\",tphcm\" t~\".tphcm\" t~\"&tphcm\"))))"}
+{"f":"excl","a":"TP.HCM","r":{"rest":"TP.HCM","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"TP.HCM","r":["TP.HCM",null,false]}
+{"f":"cond","a":"TP.HCM","r":["TP.HCM",false]}
+{"f":"city","a":["TP.HCM"],"r":[true]}
+{"f":"imask","a":["TP.HCM"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["TP.HCM"],"r":[false]}
+{"f":"fold","a":"ghế đa năng","r":"ghe da nang"}
+{"f":"units","a":["ghe da nang","ghế đa năng"],"r":[[["ghe"],false,null,null],[["da nang"],false,null,null]]}
+{"f":"units","a":["ghe da nang",null],"r":[[["ghe"],false,null,null],[["da nang","danang"],true,null,["Đà Nẵng","Da Nang"]]]}
+{"f":"clauses","a":["ghe da nang","ghế đa năng"],"r":["&(t~\"ghe\" |(t^\"ghe\" t~\" ghe\" t~\"-ghe\" t~\"/ghe\" t~\"(ghe\" t~\",ghe\" t~\".ghe\" t~\"&ghe\"))","&(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\"))"]}
+{"f":"pred","a":["ghe da nang",false,"ghế đa năng"],"r":"&(&(t~\"ghe\" |(t^\"ghe\" t~\" ghe\" t~\"-ghe\" t~\"/ghe\" t~\"(ghe\" t~\",ghe\" t~\".ghe\" t~\"&ghe\")) &(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\")))"}
+{"f":"pred","a":["ghe da nang",true,"ghế đa năng"],"r":"|(&(t~\"ghe\" |(t^\"ghe\" t~\" ghe\" t~\"-ghe\" t~\"/ghe\" t~\"(ghe\" t~\",ghe\" t~\".ghe\" t~\"&ghe\")) &(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\")))"}
+{"f":"excl","a":"ghế đa năng","r":{"rest":"ghế đa năng","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"ghế đa năng","r":["ghế đa năng",null,false]}
+{"f":"cond","a":"ghế đa năng","r":["ghế đa năng",false]}
+{"f":"city","a":["ghế","đa","năng"],"r":[false,false,false]}
+{"f":"imask","a":["ghế","đa","năng"],"r":{"mask":[false,false,false],"type":null}}
+{"f":"cmask","a":["ghế","đa","năng"],"r":[false,false,false]}
+{"f":"fold","a":"nhà trang trí","r":"nha trang tri"}
+{"f":"units","a":["nha trang tri","nhà trang trí"],"r":[[["nha trang"],false,null,null],[["tri"],false,null,null]]}
+{"f":"units","a":["nha trang tri",null],"r":[[["nha trang","nhatrang"],true,null,["Nha Trang"]],[["tri"],false,null,null]]}
+{"f":"clauses","a":["nha trang tri","nhà trang trí"],"r":["&(t~\"nha trang\" |(t^\"nha trang\" t~\" nha trang\" t~\"-nha trang\" t~\"/nha trang\" t~\"(nha trang\" t~\",nha trang\" t~\".nha trang\" t~\"&nha trang\"))","&(t~\"tri\" |(t^\"tri\" t~\" tri\" t~\"-tri\" t~\"/tri\" t~\"(tri\" t~\",tri\" t~\".tri\" t~\"&tri\"))"]}
+{"f":"pred","a":["nha trang tri",false,"nhà trang trí"],"r":"&(&(t~\"nha trang\" |(t^\"nha trang\" t~\" nha trang\" t~\"-nha trang\" t~\"/nha trang\" t~\"(nha trang\" t~\",nha trang\" t~\".nha trang\" t~\"&nha trang\")) &(t~\"tri\" |(t^\"tri\" t~\" tri\" t~\"-tri\" t~\"/tri\" t~\"(tri\" t~\",tri\" t~\".tri\" t~\"&tri\")))"}
+{"f":"pred","a":["nha trang tri",true,"nhà trang trí"],"r":"|(&(t~\"nha trang\" |(t^\"nha trang\" t~\" nha trang\" t~\"-nha trang\" t~\"/nha trang\" t~\"(nha trang\" t~\",nha trang\" t~\".nha trang\" t~\"&nha trang\")) &(t~\"tri\" |(t^\"tri\" t~\" tri\" t~\"-tri\" t~\"/tri\" t~\"(tri\" t~\",tri\" t~\".tri\" t~\"&tri\")))"}
+{"f":"excl","a":"nhà trang trí","r":{"rest":"nhà trang trí","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"nhà trang trí","r":["nhà trang trí",null,false]}
+{"f":"cond","a":"nhà trang trí","r":["nhà trang trí",false]}
+{"f":"city","a":["nhà","trang","trí"],"r":[false,false,false]}
+{"f":"imask","a":["nhà","trang","trí"],"r":{"mask":[false,false,false],"type":null}}
+{"f":"cmask","a":["nhà","trang","trí"],"r":[false,false,false]}
+{"f":"fold","a":"Đà Nẳng","r":"da nang"}
+{"f":"units","a":["da nang","Đà Nẳng"],"r":[[["da nang","danang"],true,null,["Đà Nẵng","Da Nang"]]]}
+{"f":"units","a":["da nang",null],"r":[[["da nang","danang"],true,null,["Đà Nẵng","Da Nang"]]]}
+{"f":"clauses","a":["da nang","Đà Nẳng"],"r":["|(c~\"Đà Nẵng\" c~\"Da Nang\" &(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\")) &(t~\"danang\" |(t^\"danang\" t~\" danang\" t~\"-danang\" t~\"/danang\" t~\"(danang\" t~\",danang\" t~\".danang\" t~\"&danang\")))"]}
+{"f":"pred","a":["da nang",false,"Đà Nẳng"],"r":"&(|(c~\"Đà Nẵng\" c~\"Da Nang\" &(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\")) &(t~\"danang\" |(t^\"danang\" t~\" danang\" t~\"-danang\" t~\"/danang\" t~\"(danang\" t~\",danang\" t~\".danang\" t~\"&danang\"))))"}
+{"f":"pred","a":["da nang",true,"Đà Nẳng"],"r":"|(|(&(t~\"da nang\" |(t^\"da nang\" t~\" da nang\" t~\"-da nang\" t~\"/da nang\" t~\"(da nang\" t~\",da nang\" t~\".da nang\" t~\"&da nang\")) &(t~\"danang\" |(t^\"danang\" t~\" danang\" t~\"-danang\" t~\"/danang\" t~\"(danang\" t~\",danang\" t~\".danang\" t~\"&danang\"))))"}
+{"f":"excl","a":"Đà Nẳng","r":{"rest":"Đà Nẳng","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"Đà Nẳng","r":["Đà Nẳng",null,false]}
+{"f":"cond","a":"Đà Nẳng","r":["Đà Nẳng",false]}
+{"f":"city","a":["Đà","Nẳng"],"r":[true,true]}
+{"f":"imask","a":["Đà","Nẳng"],"r":{"mask":[false,false],"type":null}}
+{"f":"cmask","a":["Đà","Nẳng"],"r":[false,false]}
+{"f":"fold","a":"iPhone 15 Pro 128GB used -Max","r":"iphone 15 pro 128gb used -max"}
+{"f":"units","a":["iphone 15 pro 128gb used -max","iPhone 15 Pro 128GB used -Max"],"r":[[["iphone"],false,null,null],[["15"],false,null,null],[["pro"],false,null,null],[["128gb"],false,null,null],[["used"],false,null,null],[["-max"],false,null,null]]}
+{"f":"units","a":["iphone 15 pro 128gb used -max",null],"r":[[["iphone"],false,null,null],[["15"],false,null,null],[["pro"],false,null,null],[["128gb"],false,null,null],[["used"],false,null,null],[["-max"],false,null,null]]}
+{"f":"clauses","a":["iphone 15 pro 128gb used -max","iPhone 15 Pro 128GB used -Max"],"r":["t~\"iphone\"","&(t~\"15\" |(t^\"15\" t~\" 15\" t~\"-15\" t~\"/15\" t~\"(15\" t~\",15\" t~\".15\" t~\"&15\"))","&(t~\"pro\" |(t^\"pro\" t~\" pro\" t~\"-pro\" t~\"/pro\" t~\"(pro\" t~\",pro\" t~\".pro\" t~\"&pro\"))","t~\"128gb\"","t~\"used\"","t~\"-max\""]}
+{"f":"pred","a":["iphone 15 pro 128gb used -max",false,"iPhone 15 Pro 128GB used -Max"],"r":"&(t~\"iphone\" &(t~\"15\" |(t^\"15\" t~\" 15\" t~\"-15\" t~\"/15\" t~\"(15\" t~\",15\" t~\".15\" t~\"&15\")) &(t~\"pro\" |(t^\"pro\" t~\" pro\" t~\"-pro\" t~\"/pro\" t~\"(pro\" t~\",pro\" t~\".pro\" t~\"&pro\")) t~\"128gb\" t~\"used\" t~\"-max\")"}
+{"f":"pred","a":["iphone 15 pro 128gb used -max",true,"iPhone 15 Pro 128GB used -Max"],"r":"|(t~\"iphone\" &(t~\"15\" |(t^\"15\" t~\" 15\" t~\"-15\" t~\"/15\" t~\"(15\" t~\",15\" t~\".15\" t~\"&15\")) &(t~\"pro\" |(t^\"pro\" t~\" pro\" t~\"-pro\" t~\"/pro\" t~\"(pro\" t~\",pro\" t~\".pro\" t~\"&pro\")) t~\"128gb\" t~\"used\" t~\"-max\")"}
+{"f":"excl","a":"iPhone 15 Pro 128GB used -Max","r":{"rest":"iPhone 15 Pro 128GB used","excluded":["max"]}}
+{"f":"exclp","a":["max"],"r":"&(!(&(t~\"max\" |(t^\"max\" t~\" max\" t~\"-max\" t~\"/max\" t~\"(max\" t~\",max\" t~\".max\" t~\"&max\"))))"}
+{"f":"intent","a":"iPhone 15 Pro 128GB used -Max","r":["iPhone 15 Pro 128GB used -Max",null,false]}
+{"f":"cond","a":"iPhone 15 Pro 128GB used -Max","r":["iPhone 15 Pro 128GB -Max",true]}
+{"f":"city","a":["iPhone","15","Pro","128GB","used","-Max"],"r":[false,false,false,false,false,false]}
+{"f":"imask","a":["iPhone","15","Pro","128GB","used","-Max"],"r":{"mask":[false,false,false,false,false,false],"type":null}}
+{"f":"cmask","a":["iPhone","15","Pro","128GB","used","-Max"],"r":[false,false,false,false,true,false]}
+{"f":"fold","a":"sofa -x - --","r":"sofa -x - --"}
+{"f":"units","a":["sofa -x - --","sofa -x - --"],"r":[[["sofa","couch","ghe sofa"],true,null,null],[["-x"],false,null,null],[["--"],false,null,null]]}
+{"f":"units","a":["sofa -x - --",null],"r":[[["sofa","couch","ghe sofa"],true,null,null],[["-x"],false,null,null],[["--"],false,null,null]]}
+{"f":"clauses","a":["sofa -x - --","sofa -x - --"],"r":["|(t~\"sofa\" &(t~\"couch\" |(t^\"couch\" t~\" couch\" t~\"-couch\" t~\"/couch\" t~\"(couch\" t~\",couch\" t~\".couch\" t~\"&couch\")) &(t~\"ghe sofa\" |(t^\"ghe sofa\" t~\" ghe sofa\" t~\"-ghe sofa\" t~\"/ghe sofa\" t~\"(ghe sofa\" t~\",ghe sofa\" t~\".ghe sofa\" t~\"&ghe sofa\")))","&(t~\"-x\" |(t^\"-x\" t~\" -x\" t~\"--x\" t~\"/-x\" t~\"(-x\" t~\",-x\" t~\".-x\" t~\"&-x\"))","&(t~\"--\" |(t^\"--\" t~\" --\" t~\"---\" t~\"/--\" t~\"(--\" t~\",--\" t~\".--\" t~\"&--\"))"]}
+{"f":"pred","a":["sofa -x - --",false,"sofa -x - --"],"r":"&(|(t~\"sofa\" &(t~\"couch\" |(t^\"couch\" t~\" couch\" t~\"-couch\" t~\"/couch\" t~\"(couch\" t~\",couch\" t~\".couch\" t~\"&couch\")) &(t~\"ghe sofa\" |(t^\"ghe sofa\" t~\" ghe sofa\" t~\"-ghe sofa\" t~\"/ghe sofa\" t~\"(ghe sofa\" t~\",ghe sofa\" t~\".ghe sofa\" t~\"&ghe sofa\"))) &(t~\"-x\" |(t^\"-x\" t~\" -x\" t~\"--x\" t~\"/-x\" t~\"(-x\" t~\",-x\" t~\".-x\" t~\"&-x\")) &(t~\"--\" |(t^\"--\" t~\" --\" t~\"---\" t~\"/--\" t~\"(--\" t~\",--\" t~\".--\" t~\"&--\")))"}
+{"f":"pred","a":["sofa -x - --",true,"sofa -x - --"],"r":"|(|(t~\"sofa\" &(t~\"couch\" |(t^\"couch\" t~\" couch\" t~\"-couch\" t~\"/couch\" t~\"(couch\" t~\",couch\" t~\".couch\" t~\"&couch\")) &(t~\"ghe sofa\" |(t^\"ghe sofa\" t~\" ghe sofa\" t~\"-ghe sofa\" t~\"/ghe sofa\" t~\"(ghe sofa\" t~\",ghe sofa\" t~\".ghe sofa\" t~\"&ghe sofa\"))) &(t~\"-x\" |(t^\"-x\" t~\" -x\" t~\"--x\" t~\"/-x\" t~\"(-x\" t~\",-x\" t~\".-x\" t~\"&-x\")) &(t~\"--\" |(t^\"--\" t~\" --\" t~\"---\" t~\"/--\" t~\"(--\" t~\",--\" t~\".--\" t~\"&--\")))"}
+{"f":"excl","a":"sofa -x - --","r":{"rest":"sofa -","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"sofa -x - --","r":["sofa -x - --",null,false]}
+{"f":"cond","a":"sofa -x - --","r":["sofa -x - --",false]}
+{"f":"city","a":["sofa","-x","-","--"],"r":[false,false,false,false]}
+{"f":"imask","a":["sofa","-x","-","--"],"r":{"mask":[false,false,false,false],"type":null}}
+{"f":"cmask","a":["sofa","-x","-","--"],"r":[false,false,false,false]}
+{"f":"fold","a":"sofa -red -Red --red","r":"sofa -red -red --red"}
+{"f":"units","a":["sofa -red -red --red","sofa -red -Red --red"],"r":[[["sofa","couch","ghe sofa"],true,null,null],[["-red"],false,null,null],[["-red"],false,null,null],[["--red"],false,null,null]]}
+{"f":"units","a":["sofa -red -red --red",null],"r":[[["sofa","couch","ghe sofa"],true,null,null],[["-red"],false,null,null],[["-red"],false,null,null],[["--red"],false,null,null]]}
+{"f":"clauses","a":["sofa -red -red --red","sofa -red -Red --red"],"r":["|(t~\"sofa\" &(t~\"couch\" |(t^\"couch\" t~\" couch\" t~\"-couch\" t~\"/couch\" t~\"(couch\" t~\",couch\" t~\".couch\" t~\"&couch\")) &(t~\"ghe sofa\" |(t^\"ghe sofa\" t~\" ghe sofa\" t~\"-ghe sofa\" t~\"/ghe sofa\" t~\"(ghe sofa\" t~\",ghe sofa\" t~\".ghe sofa\" t~\"&ghe sofa\")))","t~\"-red\"","t~\"-red\"","t~\"--red\""]}
+{"f":"pred","a":["sofa -red -red --red",false,"sofa -red -Red --red"],"r":"&(|(t~\"sofa\" &(t~\"couch\" |(t^\"couch\" t~\" couch\" t~\"-couch\" t~\"/couch\" t~\"(couch\" t~\",couch\" t~\".couch\" t~\"&couch\")) &(t~\"ghe sofa\" |(t^\"ghe sofa\" t~\" ghe sofa\" t~\"-ghe sofa\" t~\"/ghe sofa\" t~\"(ghe sofa\" t~\",ghe sofa\" t~\".ghe sofa\" t~\"&ghe sofa\"))) t~\"-red\" t~\"-red\" t~\"--red\")"}
+{"f":"pred","a":["sofa -red -red --red",true,"sofa -red -Red --red"],"r":"|(|(t~\"sofa\" &(t~\"couch\" |(t^\"couch\" t~\" couch\" t~\"-couch\" t~\"/couch\" t~\"(couch\" t~\",couch\" t~\".couch\" t~\"&couch\")) &(t~\"ghe sofa\" |(t^\"ghe sofa\" t~\" ghe sofa\" t~\"-ghe sofa\" t~\"/ghe sofa\" t~\"(ghe sofa\" t~\",ghe sofa\" t~\".ghe sofa\" t~\"&ghe sofa\"))) t~\"-red\" t~\"-red\" t~\"--red\")"}
+{"f":"excl","a":"sofa -red -Red --red","r":{"rest":"sofa","excluded":["red"]}}
+{"f":"exclp","a":["red"],"r":"&(!(&(t~\"red\" |(t^\"red\" t~\" red\" t~\"-red\" t~\"/red\" t~\"(red\" t~\",red\" t~\".red\" t~\"&red\"))))"}
+{"f":"intent","a":"sofa -red -Red --red","r":["sofa -red -Red --red",null,false]}
+{"f":"cond","a":"sofa -red -Red --red","r":["sofa -red -Red --red",false]}
+{"f":"city","a":["sofa","-red","-Red","--red"],"r":[false,false,false,false]}
+{"f":"imask","a":["sofa","-red","-Red","--red"],"r":{"mask":[false,false,false,false],"type":null}}
+{"f":"cmask","a":["sofa","-red","-Red","--red"],"r":[false,false,false,false]}
+{"f":"fold","a":"giảm -50% sofa","r":"giam -50% sofa"}
+{"f":"units","a":["giam -50% sofa","giảm -50% sofa"],"r":[[["giam"],false,null,null],[["-50%"],false,null,null],[["sofa","couch","ghe sofa"],true,null,null]]}
+{"f":"units","a":["giam -50% sofa",null],"r":[[["giam"],false,null,null],[["-50%"],false,null,null],[["sofa","couch","ghe sofa"],true,null,null]]}
+{"f":"clauses","a":["giam -50% sofa","giảm -50% sofa"],"r":["t~\"giam\"","t~\"-50%\"","|(t~\"sofa\" &(t~\"couch\" |(t^\"couch\" t~\" couch\" t~\"-couch\" t~\"/couch\" t~\"(couch\" t~\",couch\" t~\".couch\" t~\"&couch\")) &(t~\"ghe sofa\" |(t^\"ghe sofa\" t~\" ghe sofa\" t~\"-ghe sofa\" t~\"/ghe sofa\" t~\"(ghe sofa\" t~\",ghe sofa\" t~\".ghe sofa\" t~\"&ghe sofa\")))"]}
+{"f":"pred","a":["giam -50% sofa",false,"giảm -50% sofa"],"r":"&(t~\"giam\" t~\"-50%\" |(t~\"sofa\" &(t~\"couch\" |(t^\"couch\" t~\" couch\" t~\"-couch\" t~\"/couch\" t~\"(couch\" t~\",couch\" t~\".couch\" t~\"&couch\")) &(t~\"ghe sofa\" |(t^\"ghe sofa\" t~\" ghe sofa\" t~\"-ghe sofa\" t~\"/ghe sofa\" t~\"(ghe sofa\" t~\",ghe sofa\" t~\".ghe sofa\" t~\"&ghe sofa\"))))"}
+{"f":"pred","a":["giam -50% sofa",true,"giảm -50% sofa"],"r":"|(t~\"giam\" t~\"-50%\" |(t~\"sofa\" &(t~\"couch\" |(t^\"couch\" t~\" couch\" t~\"-couch\" t~\"/couch\" t~\"(couch\" t~\",couch\" t~\".couch\" t~\"&couch\")) &(t~\"ghe sofa\" |(t^\"ghe sofa\" t~\" ghe sofa\" t~\"-ghe sofa\" t~\"/ghe sofa\" t~\"(ghe sofa\" t~\",ghe sofa\" t~\".ghe sofa\" t~\"&ghe sofa\"))))"}
+{"f":"excl","a":"giảm -50% sofa","r":{"rest":"giảm -50% sofa","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"giảm -50% sofa","r":["giảm -50% sofa",null,false]}
+{"f":"cond","a":"giảm -50% sofa","r":["giảm -50% sofa",false]}
+{"f":"city","a":["giảm","-50%","sofa"],"r":[false,false,false]}
+{"f":"imask","a":["giảm","-50%","sofa"],"r":{"mask":[false,false,false],"type":null}}
+{"f":"cmask","a":["giảm","-50%","sofa"],"r":[false,false,false]}
+{"f":"fold","a":"  honda   vision ","r":"honda vision"}
+{"f":"units","a":["honda vision","  honda   vision "],"r":[[["honda"],false,null,null],[["vision"],false,null,null]]}
+{"f":"units","a":["honda vision",null],"r":[[["honda"],false,null,null],[["vision"],false,null,null]]}
+{"f":"clauses","a":["honda vision","  honda   vision "],"r":["t~\"honda\"","t~\"vision\""]}
+{"f":"pred","a":["honda vision",false,"  honda   vision "],"r":"&(t~\"honda\" t~\"vision\")"}
+{"f":"pred","a":["honda vision",true,"  honda   vision "],"r":"|(t~\"honda\" t~\"vision\")"}
+{"f":"excl","a":"  honda   vision ","r":{"rest":"  honda   vision ","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"  honda   vision ","r":["  honda   vision ",null,false]}
+{"f":"cond","a":"  honda   vision ","r":["  honda   vision ",false]}
+{"f":"city","a":["","honda","vision",""],"r":[false,false,false,false]}
+{"f":"imask","a":["","honda","vision",""],"r":{"mask":[false,false,false,false],"type":null}}
+{"f":"cmask","a":["","honda","vision",""],"r":[false,false,false,false]}
+{"f":"fold","a":"-max","r":"-max"}
+{"f":"units","a":["-max","-max"],"r":[[["-max"],false,null,null]]}
+{"f":"units","a":["-max",null],"r":[[["-max"],false,null,null]]}
+{"f":"clauses","a":["-max","-max"],"r":["t~\"-max\""]}
+{"f":"pred","a":["-max",false,"-max"],"r":"&(t~\"-max\")"}
+{"f":"pred","a":["-max",true,"-max"],"r":"|(t~\"-max\")"}
+{"f":"excl","a":"-max","r":{"rest":"","excluded":["max"]}}
+{"f":"exclp","a":["max"],"r":"&(!(&(t~\"max\" |(t^\"max\" t~\" max\" t~\"-max\" t~\"/max\" t~\"(max\" t~\",max\" t~\".max\" t~\"&max\"))))"}
+{"f":"intent","a":"-max","r":["-max",null,false]}
+{"f":"cond","a":"-max","r":["-max",false]}
+{"f":"city","a":["-max"],"r":[false]}
+{"f":"imask","a":["-max"],"r":{"mask":[false],"type":null}}
+{"f":"cmask","a":["-max"],"r":[false]}
+{"f":"fold","a":"phone -aa -bb -cc -dd -ee -ff -gg","r":"phone -aa -bb -cc -dd -ee -ff -gg"}
+{"f":"units","a":["phone -aa -bb -cc -dd -ee -ff -gg","phone -aa -bb -cc -dd -ee -ff -gg"],"r":[[["phone","smartphone","dien thoai"],true,null,null],[["-aa"],false,null,null],[["-bb"],false,null,null],[["-cc"],false,null,null],[["-dd"],false,null,null],[["-ee"],false,null,null]]}
+{"f":"units","a":["phone -aa -bb -cc -dd -ee -ff -gg",null],"r":[[["phone","smartphone","dien thoai"],true,null,null],[["-aa"],false,null,null],[["-bb"],false,null,null],[["-cc"],false,null,null],[["-dd"],false,null,null],[["-ee"],false,null,null]]}
+{"f":"clauses","a":["phone -aa -bb -cc -dd -ee -ff -gg","phone -aa -bb -cc -dd -ee -ff -gg"],"r":["|(t~\"phone\" &(t~\"smartphone\" |(t^\"smartphone\" t~\" smartphone\" t~\"-smartphone\" t~\"/smartphone\" t~\"(smartphone\" t~\",smartphone\" t~\".smartphone\" t~\"&smartphone\")) &(t~\"dien thoai\" |(t^\"dien thoai\" t~\" dien thoai\" t~\"-dien thoai\" t~\"/dien thoai\" t~\"(dien thoai\" t~\",dien thoai\" t~\".dien thoai\" t~\"&dien thoai\")))","&(t~\"-aa\" |(t^\"-aa\" t~\" -aa\" t~\"--aa\" t~\"/-aa\" t~\"(-aa\" t~\",-aa\" t~\".-aa\" t~\"&-aa\"))","&(t~\"-bb\" |(t^\"-bb\" t~\" -bb\" t~\"--bb\" t~\"/-bb\" t~\"(-bb\" t~\",-bb\" t~\".-bb\" t~\"&-bb\"))","&(t~\"-cc\" |(t^\"-cc\" t~\" -cc\" t~\"--cc\" t~\"/-cc\" t~\"(-cc\" t~\",-cc\" t~\".-cc\" t~\"&-cc\"))","&(t~\"-dd\" |(t^\"-dd\" t~\" -dd\" t~\"--dd\" t~\"/-dd\" t~\"(-dd\" t~\",-dd\" t~\".-dd\" t~\"&-dd\"))","&(t~\"-ee\" |(t^\"-ee\" t~\" -ee\" t~\"--ee\" t~\"/-ee\" t~\"(-ee\" t~\",-ee\" t~\".-ee\" t~\"&-ee\"))"]}
+{"f":"pred","a":["phone -aa -bb -cc -dd -ee -ff -gg",false,"phone -aa -bb -cc -dd -ee -ff -gg"],"r":"&(|(t~\"phone\" &(t~\"smartphone\" |(t^\"smartphone\" t~\" smartphone\" t~\"-smartphone\" t~\"/smartphone\" t~\"(smartphone\" t~\",smartphone\" t~\".smartphone\" t~\"&smartphone\")) &(t~\"dien thoai\" |(t^\"dien thoai\" t~\" dien thoai\" t~\"-dien thoai\" t~\"/dien thoai\" t~\"(dien thoai\" t~\",dien thoai\" t~\".dien thoai\" t~\"&dien thoai\"))) &(t~\"-aa\" |(t^\"-aa\" t~\" -aa\" t~\"--aa\" t~\"/-aa\" t~\"(-aa\" t~\",-aa\" t~\".-aa\" t~\"&-aa\")) &(t~\"-bb\" |(t^\"-bb\" t~\" -bb\" t~\"--bb\" t~\"/-bb\" t~\"(-bb\" t~\",-bb\" t~\".-bb\" t~\"&-bb\")) &(t~\"-cc\" |(t^\"-cc\" t~\" -cc\" t~\"--cc\" t~\"/-cc\" t~\"(-cc\" t~\",-cc\" t~\".-cc\" t~\"&-cc\")) &(t~\"-dd\" |(t^\"-dd\" t~\" -dd\" t~\"--dd\" t~\"/-dd\" t~\"(-dd\" t~\",-dd\" t~\".-dd\" t~\"&-dd\")) &(t~\"-ee\" |(t^\"-ee\" t~\" -ee\" t~\"--ee\" t~\"/-ee\" t~\"(-ee\" t~\",-ee\" t~\".-ee\" t~\"&-ee\")))"}
+{"f":"pred","a":["phone -aa -bb -cc -dd -ee -ff -gg",true,"phone -aa -bb -cc -dd -ee -ff -gg"],"r":"|(|(t~\"phone\" &(t~\"smartphone\" |(t^\"smartphone\" t~\" smartphone\" t~\"-smartphone\" t~\"/smartphone\" t~\"(smartphone\" t~\",smartphone\" t~\".smartphone\" t~\"&smartphone\")) &(t~\"dien thoai\" |(t^\"dien thoai\" t~\" dien thoai\" t~\"-dien thoai\" t~\"/dien thoai\" t~\"(dien thoai\" t~\",dien thoai\" t~\".dien thoai\" t~\"&dien thoai\"))) &(t~\"-aa\" |(t^\"-aa\" t~\" -aa\" t~\"--aa\" t~\"/-aa\" t~\"(-aa\" t~\",-aa\" t~\".-aa\" t~\"&-aa\")) &(t~\"-bb\" |(t^\"-bb\" t~\" -bb\" t~\"--bb\" t~\"/-bb\" t~\"(-bb\" t~\",-bb\" t~\".-bb\" t~\"&-bb\")) &(t~\"-cc\" |(t^\"-cc\" t~\" -cc\" t~\"--cc\" t~\"/-cc\" t~\"(-cc\" t~\",-cc\" t~\".-cc\" t~\"&-cc\")) &(t~\"-dd\" |(t^\"-dd\" t~\" -dd\" t~\"--dd\" t~\"/-dd\" t~\"(-dd\" t~\",-dd\" t~\".-dd\" t~\"&-dd\")) &(t~\"-ee\" |(t^\"-ee\" t~\" -ee\" t~\"--ee\" t~\"/-ee\" t~\"(-ee\" t~\",-ee\" t~\".-ee\" t~\"&-ee\")))"}
+{"f":"excl","a":"phone -aa -bb -cc -dd -ee -ff -gg","r":{"rest":"phone","excluded":["aa","bb","cc","dd","ee"]}}
+{"f":"exclp","a":["aa","bb","cc","dd","ee"],"r":"&(!(&(t~\"aa\" |(t^\"aa\" t~\" aa\" t~\"-aa\" t~\"/aa\" t~\"(aa\" t~\",aa\" t~\".aa\" t~\"&aa\"))) !(&(t~\"bb\" |(t^\"bb\" t~\" bb\" t~\"-bb\" t~\"/bb\" t~\"(bb\" t~\",bb\" t~\".bb\" t~\"&bb\"))) !(&(t~\"cc\" |(t^\"cc\" t~\" cc\" t~\"-cc\" t~\"/cc\" t~\"(cc\" t~\",cc\" t~\".cc\" t~\"&cc\"))) !(&(t~\"dd\" |(t^\"dd\" t~\" dd\" t~\"-dd\" t~\"/dd\" t~\"(dd\" t~\",dd\" t~\".dd\" t~\"&dd\"))) !(&(t~\"ee\" |(t^\"ee\" t~\" ee\" t~\"-ee\" t~\"/ee\" t~\"(ee\" t~\",ee\" t~\".ee\" t~\"&ee\"))))"}
+{"f":"intent","a":"phone -aa -bb -cc -dd -ee -ff -gg","r":["phone -aa -bb -cc -dd -ee -ff -gg",null,false]}
+{"f":"cond","a":"phone -aa -bb -cc -dd -ee -ff -gg","r":["phone -aa -bb -cc -dd -ee -ff -gg",false]}
+{"f":"city","a":["phone","-aa","-bb","-cc","-dd","-ee","-ff","-gg"],"r":[false,false,false,false,false,false,false,false]}
+{"f":"imask","a":["phone","-aa","-bb","-cc","-dd","-ee","-ff","-gg"],"r":{"mask":[false,false,false,false,false,false,false,false],"type":null}}
+{"f":"cmask","a":["phone","-aa","-bb","-cc","-dd","-ee","-ff","-gg"],"r":[false,false,false,false,false,false,false,false]}
+{"f":"fold","a":"looking for sale","r":"looking for sale"}
+{"f":"units","a":["looking for sale","looking for sale"],"r":[[["looking"],false,null,null],[["for"],false,null,null],[["sale"],false,null,null]]}
+{"f":"units","a":["looking for sale",null],"r":[[["looking"],false,null,null],[["for"],false,null,null],[["sale"],false,null,null]]}
+{"f":"clauses","a":["looking for sale","looking for sale"],"r":["t~\"looking\"","&(t~\"for\" |(t^\"for\" t~\" for\" t~\"-for\" t~\"/for\" t~\"(for\" t~\",for\" t~\".for\" t~\"&for\"))","t~\"sale\""]}
+{"f":"pred","a":["looking for sale",false,"looking for sale"],"r":"&(t~\"looking\" &(t~\"for\" |(t^\"for\" t~\" for\" t~\"-for\" t~\"/for\" t~\"(for\" t~\",for\" t~\".for\" t~\"&for\")) t~\"sale\")"}
+{"f":"pred","a":["looking for sale",true,"looking for sale"],"r":"|(t~\"looking\" &(t~\"for\" |(t^\"for\" t~\" for\" t~\"-for\" t~\"/for\" t~\"(for\" t~\",for\" t~\".for\" t~\"&for\")) t~\"sale\")"}
+{"f":"excl","a":"looking for sale","r":{"rest":"looking for sale","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"looking for sale","r":["","sell",true]}
+{"f":"cond","a":"looking for sale","r":["looking for sale",false]}
+{"f":"city","a":["looking","for","sale"],"r":[false,false,false]}
+{"f":"imask","a":["looking","for","sale"],"r":{"mask":[true,true,true],"type":"sell"}}
+{"f":"cmask","a":["looking","for","sale"],"r":[false,false,false]}
+{"f":"fold","a":"rent or for sale","r":"rent or for sale"}
+{"f":"units","a":["rent or for sale","rent or for sale"],"r":[[["rent"],false,null,null],[["or"],false,null,null],[["for"],false,null,null],[["sale"],false,null,null]]}
+{"f":"units","a":["rent or for sale",null],"r":[[["rent"],false,null,null],[["or"],false,null,null],[["for"],false,null,null],[["sale"],false,null,null]]}
+{"f":"clauses","a":["rent or for sale","rent or for sale"],"r":["t~\"rent\"","&(t~\"or\" |(t^\"or\" t~\" or\" t~\"-or\" t~\"/or\" t~\"(or\" t~\",or\" t~\".or\" t~\"&or\"))","&(t~\"for\" |(t^\"for\" t~\" for\" t~\"-for\" t~\"/for\" t~\"(for\" t~\",for\" t~\".for\" t~\"&for\"))","t~\"sale\""]}
+{"f":"pred","a":["rent or for sale",false,"rent or for sale"],"r":"&(t~\"rent\" &(t~\"or\" |(t^\"or\" t~\" or\" t~\"-or\" t~\"/or\" t~\"(or\" t~\",or\" t~\".or\" t~\"&or\")) &(t~\"for\" |(t^\"for\" t~\" for\" t~\"-for\" t~\"/for\" t~\"(for\" t~\",for\" t~\".for\" t~\"&for\")) t~\"sale\")"}
+{"f":"pred","a":["rent or for sale",true,"rent or for sale"],"r":"|(t~\"rent\" &(t~\"or\" |(t^\"or\" t~\" or\" t~\"-or\" t~\"/or\" t~\"(or\" t~\",or\" t~\".or\" t~\"&or\")) &(t~\"for\" |(t^\"for\" t~\" for\" t~\"-for\" t~\"/for\" t~\"(for\" t~\",for\" t~\".for\" t~\"&for\")) t~\"sale\")"}
+{"f":"excl","a":"rent or for sale","r":{"rest":"rent or for sale","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"rent or for sale","r":["rent or for sale",null,false]}
+{"f":"cond","a":"rent or for sale","r":["rent or for sale",false]}
+{"f":"city","a":["rent","or","for","sale"],"r":[false,false,false,false]}
+{"f":"imask","a":["rent","or","for","sale"],"r":{"mask":[false,false,false,false],"type":null}}
+{"f":"cmask","a":["rent","or","for","sale"],"r":[false,false,false,false]}
+{"f":"fold","a":"looking for","r":"looking for"}
+{"f":"units","a":["looking for","looking for"],"r":[[["looking"],false,null,null],[["for"],false,null,null]]}
+{"f":"units","a":["looking for",null],"r":[[["looking"],false,null,null],[["for"],false,null,null]]}
+{"f":"clauses","a":["looking for","looking for"],"r":["t~\"looking\"","&(t~\"for\" |(t^\"for\" t~\" for\" t~\"-for\" t~\"/for\" t~\"(for\" t~\",for\" t~\".for\" t~\"&for\"))"]}
+{"f":"pred","a":["looking for",false,"looking for"],"r":"&(t~\"looking\" &(t~\"for\" |(t^\"for\" t~\" for\" t~\"-for\" t~\"/for\" t~\"(for\" t~\",for\" t~\".for\" t~\"&for\")))"}
+{"f":"pred","a":["looking for",true,"looking for"],"r":"|(t~\"looking\" &(t~\"for\" |(t^\"for\" t~\" for\" t~\"-for\" t~\"/for\" t~\"(for\" t~\",for\" t~\".for\" t~\"&for\")))"}
+{"f":"excl","a":"looking for","r":{"rest":"looking for","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"looking for","r":["looking for",null,false]}
+{"f":"cond","a":"looking for","r":["looking for",false]}
+{"f":"city","a":["looking","for"],"r":[false,false]}
+{"f":"imask","a":["looking","for"],"r":{"mask":[false,false],"type":null}}
+{"f":"cmask","a":["looking","for"],"r":[false,false]}
+{"f":"fold","a":"I’m looking for a scooter","r":"i’m looking for a scooter"}
+{"f":"units","a":["i’m looking for a scooter","I’m looking for a scooter"],"r":[[["i’m"],false,null,null],[["looking"],false,null,null],[["for"],false,null,null],[["scooter"],false,null,null]]}
+{"f":"units","a":["i’m looking for a scooter",null],"r":[[["i’m"],false,null,null],[["looking"],false,null,null],[["for"],false,null,null],[["scooter"],false,null,null]]}
+{"f":"clauses","a":["i’m looking for a scooter","I’m looking for a scooter"],"r":["&(t~\"i’m\" |(t^\"i’m\" t~\" i’m\" t~\"-i’m\" t~\"/i’m\" t~\"(i’m\" t~\",i’m\" t~\".i’m\" t~\"&i’m\"))","t~\"looking\"","&(t~\"for\" |(t^\"for\" t~\" for\" t~\"-for\" t~\"/for\" t~\"(for\" t~\",for\" t~\".for\" t~\"&for\"))","t~\"scooter\""]}
+{"f":"excl","a":"I’m looking for a scooter","r":{"rest":"I’m looking for a scooter","excluded":[]}}
+{"f":"exclp","a":[],"r":"-"}
+{"f":"intent","a":"I’m looking for a scooter","r":["a scooter",null,true]}

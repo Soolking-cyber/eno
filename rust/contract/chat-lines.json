@@ -1,0 +1,26 @@
+[
+ {
+  "mark": "👋",
+  "vi": "Cảm ơn bạn đã nhắn tin! Muốn mua ngay, hãy bấm Mua ngay để đặt hàng tại cửa hàng chính hãng. Cần hỏi thêm về sản phẩm? Chúng tôi luôn sẵn lòng hỗ trợ — để lại số điện thoại để được liên hệ nhanh hơn.",
+  "en": "Thanks for your message! To buy right away, tap Buy now to order from the official store. Have a question about this product? We’re happy to help — leave your phone number and we’ll reach you faster.",
+  "stored": "👋 Cảm ơn bạn đã nhắn tin! Muốn mua ngay, hãy bấm Mua ngay để đặt hàng tại cửa hàng chính hãng. Cần hỏi thêm về sản phẩm? Chúng tôi luôn sẵn lòng hỗ trợ — để lại số điện thoại để được liên hệ nhanh hơn. · Thanks for your message! To buy right away, tap Buy now to order from the official store. Have a question about this product? We’re happy to help — leave your phone number and we’ll reach you faster."
+ },
+ {"mark":"👋","vi":"Cảm ơn bạn đã nhắn tin! Đội ngũ của chúng tôi sẽ hỗ trợ bạn sớm nhất có thể. Hãy để lại số điện thoại để chúng tôi liên hệ với bạn nhanh hơn.","en":"Thanks for your message! Our team will help you as soon as possible. Share your phone number so we can reach you faster.","stored":"👋 Cảm ơn bạn đã nhắn tin! Đội ngũ của chúng tôi sẽ hỗ trợ bạn sớm nhất có thể. Hãy để lại số điện thoại để chúng tôi liên hệ với bạn nhanh hơn. · Thanks for your message! Our team will help you as soon as possible. Share your phone number so we can reach you faster."},
+ {"mark":"🛒","vi":"Sẵn sàng mua? Bấm Mua ngay để đặt hàng tại cửa hàng chính hãng.","en":"Ready to buy? Tap Buy now to order from the official store.","stored":"🛒 Sẵn sàng mua? Bấm Mua ngay để đặt hàng tại cửa hàng chính hãng. · Ready to buy? Tap Buy now to order from the official store."},
+ {"mark":"","vi":"Mở để trả lời — có thể là lời mời dạy thay.","en":"Open to reply — it may be a cover-lesson request.","stored":"Mở để trả lời — có thể là lời mời dạy thay. · Open to reply — it may be a cover-lesson request."},
+ {"mark":"","vi":"Alex · eno.vn đã gửi cho bạn việc làm mới.","en":"Alex from eno.vn sent you new jobs.","stored":"Alex · eno.vn đã gửi cho bạn việc làm mới. · Alex from eno.vn sent you new jobs."},
+ {"mark":"🎬","vi":"Bạn có thể gửi video giới thiệu không?","en":"Could you send your intro video?","stored":"🎬 Bạn có thể gửi video giới thiệu không? · Could you send your intro video?"},
+ {"mark":"📇","vi":"Đã chia sẻ số điện thoại, email và CV","en":"Shared my phone, email and CV","stored":"📇 Đã chia sẻ số điện thoại, email và CV · Shared my phone, email and CV"},
+ {"mark":"🎬","vi":"Đã ngừng chia sẻ video giới thiệu","en":"Stopped sharing my intro video","stored":"🎬 Đã ngừng chia sẻ video giới thiệu · Stopped sharing my intro video"},
+ {"mark":"🔒","vi":"Đã ngừng chia sẻ liên hệ","en":"Stopped sharing my contact details","stored":"🔒 Đã ngừng chia sẻ liên hệ · Stopped sharing my contact details"},
+ {"mark":"📞","vi":"Cuộc gọi không kết nối được","en":"Call didn't connect","stored":"📞 Cuộc gọi không kết nối được · Call didn't connect"},
+ {"mark":"📇","vi":"Đã chia sẻ email và CV","en":"Shared my email and CV","stored":"📇 Đã chia sẻ email và CV · Shared my email and CV"},
+ {"mark":"🎬","vi":"Đã gửi video giới thiệu","en":"Sent my intro video","stored":"🎬 Đã gửi video giới thiệu · Sent my intro video"},
+ {"mark":"📞","vi":"Muốn gọi cho bạn","en":"Would like to call you","stored":"📞 Muốn gọi cho bạn · Would like to call you"},
+ {"mark":"✅","vi":"Đã chấp nhận","en":"Offer accepted","stored":"✅ Đã chấp nhận · Offer accepted"},
+ {"mark":"❌","vi":"Đã từ chối","en":"Offer declined","stored":"❌ Đã từ chối · Offer declined"},
+ {"mark":"📞","vi":"Cuộc gọi nhỡ","en":"Missed call","stored":"📞 Cuộc gọi nhỡ · Missed call"},
+ {"mark":"","vi":"Cuộc gọi nhỡ","en":"Missed call","stored":"Cuộc gọi nhỡ · Missed call"},
+ {"mark":"📞","vi":"Cuộc gọi","en":"Call","stored":"📞 Cuộc gọi · Call"},
+ {"mark":"","vi":"Trả giá","en":"Offered","stored":"Trả giá · Offered"}
+]

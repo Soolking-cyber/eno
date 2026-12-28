@@ -260,7 +260,7 @@ fn contents_of(req: &GenRequest) -> Result<Map<String, Value>, GeminiError> {
     Ok(body)
 }
 
-/// The body of `generateContent`.
+/// The body of `generateContent` and `streamGenerateContent`.
 pub(super) fn generate(req: &GenRequest) -> Result<Value, GeminiError> {
     let mut body = contents_of(req)?;
     let config = &req.config;
@@ -290,5 +290,28 @@ pub(super) fn generate(req: &GenRequest) -> Result<Value, GeminiError> {
         }
     }
     body.insert("generationConfig".into(), Value::Object(generation));
+    Ok(Value::Object(body))
+}
+
+/// The body of `countTokens`.
+pub(super) fn count(vertex: bool, req: &GenRequest) -> Result<Value, GeminiError> {
+    let mut body = contents_of(req)?;
+    let config = &req.config;
+    for name in ["systemInstruction", "tools", "generationConfig"] {
+        if !vertex && config.contains_key(name) {
+            return Err(error(format!(
+                "{name} parameter is only supported in Gemini Enterprise Agent Platform mode, not in Gemini Developer API mode."
+            )));
+        }
+        let Some(value) = given(config, name) else {
+            continue;
+        };
+        let value = if name == "systemInstruction" {
+            content(value)?
+        } else {
+            value.clone()
+        };
+        body.insert(name.into(), value);
+    }
     Ok(Value::Object(body))
 }

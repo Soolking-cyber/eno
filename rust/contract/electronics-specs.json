@@ -1,0 +1,57 @@
+{
+ "specs": [
+  {"key":"storage","label":"Storage","labelVi":"Bộ nhớ","subcats":["phones-tablets","laptops-pcs","gaming","storage"],"valuesBySubcat":{"laptops-pcs":["128","256","512","1024","2048"]},"values":[{"value":"32","label":"32 GB"},{"value":"64","label":"64 GB"},{"value":"128","label":"128 GB"},{"value":"256","label":"256 GB"},{"value":"512","label":"512 GB"},{"value":"1024","label":"1 TB"},{"value":"2048","label":"2 TB"}]},
+  {"key":"ram","label":"RAM","labelVi":"RAM","subcats":["phones-tablets","laptops-pcs","gaming"],"valuesBySubcat":{"phones-tablets":["3","4","6","8","12","16","24"]},"values":[{"value":"3","label":"3 GB"},{"value":"4","label":"4 GB"},{"value":"6","label":"6 GB"},{"value":"8","label":"8 GB"},{"value":"12","label":"12 GB"},{"value":"16","label":"16 GB"},{"value":"24","label":"24 GB"},{"value":"32","label":"32 GB"},{"value":"64","label":"64 GB"},{"value":"128","label":"128 GB"}]},
+  {"key":"caseSize","label":"Case size","labelVi":"Kích thước mặt","subcats":["smartwatch"],"values":[{"value":"38","label":"38mm"},{"value":"40","label":"40mm"},{"value":"41","label":"41mm"},{"value":"42","label":"42mm"},{"value":"43","label":"43mm"},{"value":"44","label":"44mm"},{"value":"45","label":"45mm"},{"value":"46","label":"46mm"},{"value":"47","label":"47mm"},{"value":"49","label":"49mm"}]},
+  {"key":"connectivity","label":"Connectivity","labelVi":"Kết nối","subcats":["smartwatch","phones-tablets"],"values":[{"value":"lte","label":"LTE / eSIM","labelVi":"LTE / eSIM"},{"value":"gps","label":"GPS only","labelVi":"Chỉ GPS"},{"value":"5g","label":"5G","labelVi":"5G"}]},
+  {
+   "key": "cpu",
+   "label": "Processor",
+   "labelVi": "Bộ xử lý",
+   "subcats": ["laptops-pcs"],
+   "values": [{"value":"celeron","label":"Celeron"},{"value":"i3","label":"Core i3"},{"value":"i5","label":"Core i5"},{"value":"i7","label":"Core i7"},{"value":"i9","label":"Core i9"},{"value":"ultra5","label":"Core Ultra 5"},{"value":"ultra7","label":"Core Ultra 7"},{"value":"ultra9","label":"Core Ultra 9"},{"value":"ryzen3","label":"Ryzen 3"},{"value":"ryzen5","label":"Ryzen 5"},{"value":"ryzen7","label":"Ryzen 7"},{"value":"ryzen9","label":"Ryzen 9"},{"value":"m1","label":"Apple M1"},{"value":"m2","label":"Apple M2"},{"value":"m3","label":"Apple M3"},{"value":"m4","label":"Apple M4"},{"value":"m5","label":"Apple M5"},{"value":"snapdragon","label":"Snapdragon"}]
+  },
+  {"key":"laptopSize","label":"Screen","labelVi":"Màn hình","subcats":["laptops-pcs"],"values":[{"value":"13","label":"13\""},{"value":"14","label":"14\""},{"value":"15","label":"15\""},{"value":"16","label":"16\""},{"value":"17","label":"17\""}]},
+  {"key":"screenSize","label":"Screen","labelVi":"Màn hình","subcats":["tv-monitors"],"values":[{"value":"22","label":"22\""},{"value":"24","label":"24\""},{"value":"27","label":"27\""},{"value":"32","label":"32\""},{"value":"34","label":"34\""},{"value":"43","label":"43\""},{"value":"50","label":"50\""},{"value":"55","label":"55\""},{"value":"65","label":"65\""},{"value":"75","label":"75\""},{"value":"85","label":"85\""},{"value":"98","label":"98\""}]},
+  {"key":"resolution","label":"Resolution","labelVi":"Độ phân giải","subcats":["tv-monitors"],"values":[{"value":"hd","label":"HD"},{"value":"fhd","label":"Full HD"},{"value":"2k","label":"2K / QHD"},{"value":"4k","label":"4K UHD"},{"value":"8k","label":"8K"}]},
+  {"key":"refreshRate","label":"Refresh rate","labelVi":"Tần số quét","subcats":["tv-monitors"],"values":[{"value":"60","label":"60Hz"},{"value":"75","label":"75Hz"},{"value":"100","label":"100Hz"},{"value":"120","label":"120Hz"},{"value":"144","label":"144Hz"},{"value":"165","label":"165Hz"},{"value":"180","label":"180Hz"},{"value":"240","label":"240Hz"},{"value":"360","label":"360Hz"}]},
+  {"key":"audioType","label":"Type","labelVi":"Loại","subcats":["audio"],"values":[{"value":"tws","label":"True wireless","labelVi":"Tai nghe không dây"},{"value":"earphone","label":"Earphones","labelVi":"Tai nghe nhét tai"},{"value":"headphone","label":"Headphones","labelVi":"Tai nghe chụp tai"},{"value":"speaker","label":"Speaker","labelVi":"Loa"},{"value":"soundbar","label":"Soundbar","labelVi":"Loa thanh"},{"value":"microphone","label":"Microphone","labelVi":"Micro"}]},
+  {"key":"wattage","label":"Power","labelVi":"Công suất","subcats":["cables-chargers","power-banks"],"values":[{"value":"20","label":"20W"},{"value":"25","label":"25W"},{"value":"30","label":"30W"},{"value":"33","label":"33W"},{"value":"45","label":"45W"},{"value":"65","label":"65W"},{"value":"67","label":"67W"},{"value":"100","label":"100W"},{"value":"120","label":"120W"},{"value":"140","label":"140W"},{"value":"240","label":"240W"}]},
+  {"key":"capacity","label":"Capacity","labelVi":"Dung lượng","subcats":["power-banks"],"values":[{"value":"5000","label":"5,000mAh"},{"value":"10000","label":"10,000mAh"},{"value":"20000","label":"20,000mAh"},{"value":"25000","label":"25,000mAh"},{"value":"30000","label":"30,000mAh"},{"value":"50000","label":"50,000mAh"}]},
+  {"key":"storageType","label":"Type","labelVi":"Loại","subcats":["storage"],"values":[{"value":"ssd","label":"SSD"},{"value":"hdd","label":"HDD"},{"value":"microsd","label":"microSD"},{"value":"usb","label":"USB drive","labelVi":"USB"}]},
+  {"key":"deviceKind","label":"Device","labelVi":"Thiết bị","subcats":["keyboards-mice"],"values":[{"value":"keyboard","label":"Keyboard","labelVi":"Bàn phím"},{"value":"mouse","label":"Mouse","labelVi":"Chuột"},{"value":"combo","label":"Keyboard + mouse","labelVi":"Bộ phím chuột"},{"value":"mousepad","label":"Mouse pad","labelVi":"Lót chuột"}]},
+  {"key":"wifiStandard","label":"Wi-Fi","labelVi":"Wi-Fi","subcats":["networking"],"values":[{"value":"wifi5","label":"Wi-Fi 5"},{"value":"wifi6","label":"Wi-Fi 6"},{"value":"wifi6e","label":"Wi-Fi 6E"},{"value":"wifi7","label":"Wi-Fi 7"}]},
+  {"key":"cameraKind","label":"Type","labelVi":"Loại","subcats":["cameras"],"values":[{"value":"action","label":"Action camera","labelVi":"Camera hành trình"},{"value":"security","label":"Security camera","labelVi":"Camera an ninh"},{"value":"mirrorless","label":"Mirrorless"},{"value":"dslr","label":"DSLR"},{"value":"webcam","label":"Webcam"},{"value":"drone","label":"Drone","labelVi":"Flycam"}]},
+  {
+   "key": "compatibleWith",
+   "label": "Fits",
+   "labelVi": "Dành cho",
+   "subcats": ["phone-cases","screen-protectors","bags-sleeves","cables-chargers","accessories"],
+   "values": [{"value":"iphone17","label":"iPhone 17"},{"value":"iphone16","label":"iPhone 16"},{"value":"iphone15","label":"iPhone 15"},{"value":"iphone14","label":"iPhone 14"},{"value":"iphone13","label":"iPhone 13"},{"value":"iphone12","label":"iPhone 12"},{"value":"iphone11","label":"iPhone 11"},{"value":"ipad","label":"iPad"},{"value":"macbook","label":"MacBook"},{"value":"applewatch","label":"Apple Watch"},{"value":"airpods","label":"AirPods"},{"value":"galaxys26","label":"Galaxy S26"},{"value":"galaxys25","label":"Galaxy S25"},{"value":"galaxys24","label":"Galaxy S24"},{"value":"galaxys23","label":"Galaxy S23"},{"value":"galaxya","label":"Galaxy A"},{"value":"galaxyz","label":"Galaxy Z Fold / Flip"},{"value":"galaxytab","label":"Galaxy Tab"},{"value":"xiaomi","label":"Xiaomi / Redmi / POCO"},{"value":"oppo","label":"OPPO"},{"value":"vivo","label":"vivo"}]
+  },
+  {"key":"printerKind","label":"Type","labelVi":"Loại","subcats":["printers"],"values":[{"value":"laser","label":"Laser"},{"value":"inkjet","label":"Inkjet","labelVi":"Phun mực"},{"value":"inktank","label":"Ink tank","labelVi":"Bơm mực ngoài"},{"value":"scanner","label":"Scanner","labelVi":"Máy quét"}]}
+ ],
+ "compatDisplayPrefixes": {
+  "iphone17": ["iPhone 17","iPhone17"],
+  "iphone16": ["iPhone 16","iPhone16"],
+  "iphone15": ["iPhone 15","iPhone15"],
+  "iphone14": ["iPhone 14","iPhone14"],
+  "iphone13": ["iPhone 13","iPhone13"],
+  "iphone12": ["iPhone 12","iPhone12"],
+  "iphone11": ["iPhone 11","iPhone11"],
+  "ipad": ["iPad"],
+  "macbook": ["MacBook","Macbook"],
+  "applewatch": ["Apple Watch"],
+  "airpods": ["AirPods","Airpods"],
+  "galaxys26": ["Galaxy S26"],
+  "galaxys25": ["Galaxy S25"],
+  "galaxys24": ["Galaxy S24"],
+  "galaxys23": ["Galaxy S23"],
+  "galaxya": ["Galaxy A"],
+  "galaxyz": ["Galaxy Z","Galaxy Fold","Galaxy Flip"],
+  "galaxytab": ["Galaxy Tab"],
+  "xiaomi": ["Xiaomi","Redmi","POCO","Poco"],
+  "oppo": ["OPPO","Oppo"],
+  "vivo": ["vivo","Vivo"]
+ }
+}

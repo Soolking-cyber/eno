@@ -1,0 +1,208 @@
+{"f":"candidates","a":["TP Thủ Đức","Hồ Chí Minh"],"o":[["TP Thủ Đức, Hồ Chí Minh","TP Thủ Đức"],["Thành phố Thủ Đức, Hồ Chí Minh","Thành phố Thủ Đức"],["TP Thủ Đức, Việt Nam","TP Thủ Đức"],["Thành phố Thủ Đức, Việt Nam","Thành phố Thủ Đức"]]}
+{"f":"key","a":["district","Thu Duc City","Hồ Chí Minh"],"o":"district|hồ chí minh|thu duc city"}
+{"f":"candidates","a":["District 1","Hồ Chí Minh"],"o":[["Quận District 1, Hồ Chí Minh","Quận District 1"],["Huyện District 1, Hồ Chí Minh","Huyện District 1"],["Thành phố District 1, Hồ Chí Minh","Thành phố District 1"],["Quận District 1, Việt Nam","Quận District 1"],["Huyện District 1, Việt Nam","Huyện District 1"],["Thành phố District 1, Việt Nam","Thành phố District 1"]]}
+{"f":"key","a":["ward","Quận 2 (Thủ Đức)","Hồ Chí Minh"],"o":"ward|hồ chí minh|quận 2 (thủ đức)"}
+{"f":"candidates","a":["Quận 3","Hồ Chí Minh"],"o":[["Quận 3, Hồ Chí Minh","Quận 3"],["Quận 3, Việt Nam","Quận 3"]]}
+{"f":"key","a":["district","District 3","Hồ Chí Minh"],"o":"district|hồ chí minh|district 3"}
+{"f":"candidates","a":["District 4","Hồ Chí Minh"],"o":[["Quận District 4, Hồ Chí Minh","Quận District 4"],["Huyện District 4, Hồ Chí Minh","Huyện District 4"],["Thành phố District 4, Hồ Chí Minh","Thành phố District 4"],["Quận District 4, Việt Nam","Quận District 4"],["Huyện District 4, Việt Nam","Huyện District 4"],["Thành phố District 4, Việt Nam","Thành phố District 4"]]}
+{"f":"key","a":["district","Quận 5","Hồ Chí Minh"],"o":"district|hồ chí minh|quận 5"}
+{"f":"candidates","a":["Quận 6","Hồ Chí Minh"],"o":[["Quận 6, Hồ Chí Minh","Quận 6"],["Quận 6, Việt Nam","Quận 6"]]}
+{"f":"key","a":["district","District 6","Hồ Chí Minh"],"o":"district|hồ chí minh|district 6"}
+{"f":"candidates","a":["District 7 (Phu My Hung)","Hồ Chí Minh"],"o":[["Quận District 7, Hồ Chí Minh","Quận District 7"],["Huyện District 7, Hồ Chí Minh","Huyện District 7"],["Thành phố District 7, Hồ Chí Minh","Thành phố District 7"],["Quận District 7, Việt Nam","Quận District 7"],["Huyện District 7, Việt Nam","Huyện District 7"],["Thành phố District 7, Việt Nam","Thành phố District 7"]]}
+{"f":"key","a":["district","Quận 8","Hồ Chí Minh"],"o":"district|hồ chí minh|quận 8"}
+{"f":"candidates","a":["Quận 9 (Thủ Đức)","Hồ Chí Minh"],"o":[["Quận 9 (Thủ Đức), Hồ Chí Minh","Quận 9 (Thủ Đức)"],["Quận 9, Hồ Chí Minh","Quận 9"],["Quận 9 (Thủ Đức), Việt Nam","Quận 9 (Thủ Đức)"],["Quận 9, Việt Nam","Quận 9"]]}
+{"f":"key","a":["ward","District 9 (Thu Duc)","Hồ Chí Minh"],"o":"ward|hồ chí minh|district 9 (thu duc)"}
+{"f":"candidates","a":["District 10","Hồ Chí Minh"],"o":[["Quận District 10, Hồ Chí Minh","Quận District 10"],["Huyện District 10, Hồ Chí Minh","Huyện District 10"],["Thành phố District 10, Hồ Chí Minh","Thành phố District 10"],["Quận District 10, Việt Nam","Quận District 10"],["Huyện District 10, Việt Nam","Huyện District 10"],["Thành phố District 10, Việt Nam","Thành phố District 10"]]}
+{"f":"key","a":["district","Quận 11","Hồ Chí Minh"],"o":"district|hồ chí minh|quận 11"}
+{"f":"candidates","a":["Quận 12","Hồ Chí Minh"],"o":[["Quận 12, Hồ Chí Minh","Quận 12"],["Quận 12, Việt Nam","Quận 12"]]}
+{"f":"key","a":["district","District 12","Hồ Chí Minh"],"o":"district|hồ chí minh|district 12"}
+{"f":"candidates","a":["Binh Tan District","Hồ Chí Minh"],"o":[["Quận Binh Tan District, Hồ Chí Minh","Quận Binh Tan District"],["Huyện Binh Tan District, Hồ Chí Minh","Huyện Binh Tan District"],["Thành phố Binh Tan District, Hồ Chí Minh","Thành phố Binh Tan District"],["Quận Binh Tan District, Việt Nam","Quận Binh Tan District"],["Huyện Binh Tan District, Việt Nam","Huyện Binh Tan District"],["Thành phố Binh Tan District, Việt Nam","Thành phố Binh Tan District"]]}
+{"f":"key","a":["district","Bình Thạnh","Hồ Chí Minh"],"o":"district|hồ chí minh|bình thạnh"}
+{"f":"candidates","a":["Gò Vấp","Hồ Chí Minh"],"o":[["Quận Gò Vấp, Hồ Chí Minh","Quận Gò Vấp"],["Huyện Gò Vấp, Hồ Chí Minh","Huyện Gò Vấp"],["Thành phố Gò Vấp, Hồ Chí Minh","Thành phố Gò Vấp"],["Quận Gò Vấp, Việt Nam","Quận Gò Vấp"],["Huyện Gò Vấp, Việt Nam","Huyện Gò Vấp"],["Thành phố Gò Vấp, Việt Nam","Thành phố Gò Vấp"]]}
+{"f":"key","a":["district","Go Vap District","Hồ Chí Minh"],"o":"district|hồ chí minh|go vap district"}
+{"f":"candidates","a":["Phu Nhuan District","Hồ Chí Minh"],"o":[["Quận Phu Nhuan District, Hồ Chí Minh","Quận Phu Nhuan District"],["Huyện Phu Nhuan District, Hồ Chí Minh","Huyện Phu Nhuan District"],["Thành phố Phu Nhuan District, Hồ Chí Minh","Thành phố Phu Nhuan District"],["Quận Phu Nhuan District, Việt Nam","Quận Phu Nhuan District"],["Huyện Phu Nhuan District, Việt Nam","Huyện Phu Nhuan District"],["Thành phố Phu Nhuan District, Việt Nam","Thành phố Phu Nhuan District"]]}
+{"f":"key","a":["district","Tân Bình","Hồ Chí Minh"],"o":"district|hồ chí minh|tân bình"}
+{"f":"candidates","a":["Tân Phú","Hồ Chí Minh"],"o":[["Quận Tân Phú, Hồ Chí Minh","Quận Tân Phú"],["Huyện Tân Phú, Hồ Chí Minh","Huyện Tân Phú"],["Thành phố Tân Phú, Hồ Chí Minh","Thành phố Tân Phú"],["Quận Tân Phú, Việt Nam","Quận Tân Phú"],["Huyện Tân Phú, Việt Nam","Huyện Tân Phú"],["Thành phố Tân Phú, Việt Nam","Thành phố Tân Phú"]]}
+{"f":"key","a":["ward","Tan Phu District","Hồ Chí Minh"],"o":"ward|hồ chí minh|tan phu district"}
+{"f":"candidates","a":["Binh Chanh District","Hồ Chí Minh"],"o":[["Quận Binh Chanh District, Hồ Chí Minh","Quận Binh Chanh District"],["Huyện Binh Chanh District, Hồ Chí Minh","Huyện Binh Chanh District"],["Thành phố Binh Chanh District, Hồ Chí Minh","Thành phố Binh Chanh District"],["Quận Binh Chanh District, Việt Nam","Quận Binh Chanh District"],["Huyện Binh Chanh District, Việt Nam","Huyện Binh Chanh District"],["Thành phố Binh Chanh District, Việt Nam","Thành phố Binh Chanh District"]]}
+{"f":"key","a":["district","Cần Giờ","Hồ Chí Minh"],"o":"district|hồ chí minh|cần giờ"}
+{"f":"candidates","a":["Củ Chi","Hồ Chí Minh"],"o":[["Quận Củ Chi, Hồ Chí Minh","Quận Củ Chi"],["Huyện Củ Chi, Hồ Chí Minh","Huyện Củ Chi"],["Thành phố Củ Chi, Hồ Chí Minh","Thành phố Củ Chi"],["Quận Củ Chi, Việt Nam","Quận Củ Chi"],["Huyện Củ Chi, Việt Nam","Huyện Củ Chi"],["Thành phố Củ Chi, Việt Nam","Thành phố Củ Chi"]]}
+{"f":"key","a":["district","Cu Chi District","Hồ Chí Minh"],"o":"district|hồ chí minh|cu chi district"}
+{"f":"candidates","a":["Hoc Mon District","Hồ Chí Minh"],"o":[["Quận Hoc Mon District, Hồ Chí Minh","Quận Hoc Mon District"],["Huyện Hoc Mon District, Hồ Chí Minh","Huyện Hoc Mon District"],["Thành phố Hoc Mon District, Hồ Chí Minh","Thành phố Hoc Mon District"],["Quận Hoc Mon District, Việt Nam","Quận Hoc Mon District"],["Huyện Hoc Mon District, Việt Nam","Huyện Hoc Mon District"],["Thành phố Hoc Mon District, Việt Nam","Thành phố Hoc Mon District"]]}
+{"f":"key","a":["ward","Nhà Bè","Hồ Chí Minh"],"o":"ward|hồ chí minh|nhà bè"}
+{"f":"candidates","a":["","Hồ Chí Minh"],"o":[["Quận, Hồ Chí Minh","Quận"],["Huyện, Hồ Chí Minh","Huyện"],["Thành phố, Hồ Chí Minh","Thành phố"],["Quận, Việt Nam","Quận"],["Huyện, Việt Nam","Huyện"],["Thành phố, Việt Nam","Thành phố"]]}
+{"f":"key","a":["ward","   ","Hà Nội"],"o":"ward|hà nội|"}
+{"f":"candidates","a":["Việt Nam","Việt Nam"],"o":[["Quận Việt Nam, Việt Nam","Quận Việt Nam"],["Huyện Việt Nam, Việt Nam","Huyện Việt Nam"],["Thành phố Việt Nam, Việt Nam","Thành phố Việt Nam"]]}
+{"f":"key","a":["ward","THỊ XÃ Bình Tân (Phú Mỹ Hưng)","Hồ Chí Minh"],"o":"ward|hồ chí minh|thị xã bình tân (phú mỹ hưng)"}
+{"f":"candidates","a":["QUẬ N X (A)) ","Đà　 Nẵng"],"o":[["Quận QUẬ N X (A)), Đà　 Nẵng","Quận QUẬ N X (A))"],["Huyện QUẬ N X (A)), Đà　 Nẵng","Huyện QUẬ N X (A))"],["Thành phố QUẬ N X (A)), Đà　 Nẵng","Thành phố QUẬ N X (A))"],["Quận QUẬ N X (A)), Việt Nam","Quận QUẬ N X (A))"],["Huyện QUẬ N X (A)), Việt Nam","Huyện QUẬ N X (A))"],["Thành phố QUẬ N X (A)), Việt Nam","Thành phố QUẬ N X (A))"]]}
+{"f":"key","a":["district","Thị﻿​xã﻿​Tân﻿​Bình﻿​(a)﻿​(b)","Đa Nang"],"o":"district|đa nang|thị ​xã ​tân ​bình ​(a) ​(b)"}
+{"f":"candidates","a":["QUẬN Quận 1 (Phú Mỹ Hưng)","Hồ Chí Minh"],"o":[["Quận QUẬN Quận 1, Hồ Chí Minh","Quận QUẬN Quận 1"],["Huyện QUẬN Quận 1, Hồ Chí Minh","Huyện QUẬN Quận 1"],["Thành phố QUẬN Quận 1, Hồ Chí Minh","Thành phố QUẬN Quận 1"],["Quận QUẬN Quận 1, Việt Nam","Quận QUẬN Quận 1"],["Huyện QUẬN Quận 1, Việt Nam","Huyện QUẬN Quận 1"],["Thành phố QUẬN Quận 1, Việt Nam","Thành phố QUẬN Quận 1"]]}
+{"f":"key","a":["ward","TP. X (Phu My Hung)","Việt Nam"],"o":"ward|việt nam|tp. x (phu my hung)"}
+{"f":"candidates","a":["Huyện-X(a)","Ho Chi Minh"],"o":[["Quận Huyện-X, Ho Chi Minh","Quận Huyện-X"],["Huyện Huyện-X, Ho Chi Minh","Huyện Huyện-X"],["Thành phố Huyện-X, Ho Chi Minh","Thành phố Huyện-X"],["Quận Huyện-X, Việt Nam","Quận Huyện-X"],["Huyện Huyện-X, Việt Nam","Huyện Huyện-X"],["Thành phố Huyện-X, Việt Nam","Thành phố Huyện-X"]]}
+{"f":"key","a":["ward","TP X (a) (b)","Đà Nẵng"],"o":"ward|đà nẵng|tp x (a) (b)"}
+{"f":"candidates","a":["Huyện᠎　Quận᠎　12(a)","đà nẵng"],"o":[["Quận Huyện᠎　Quận᠎　12, đà nẵng","Quận Huyện᠎　Quận᠎　12"],["Huyện Huyện᠎　Quận᠎　12, đà nẵng","Huyện Huyện᠎　Quận᠎　12"],["Thành phố Huyện᠎　Quận᠎　12, đà nẵng","Thành phố Huyện᠎　Quận᠎　12"],["Quận Huyện᠎　Quận᠎　12, Việt Nam","Quận Huyện᠎　Quận᠎　12"],["Huyện Huyện᠎　Quận᠎　12, Việt Nam","Huyện Huyện᠎　Quận᠎　12"],["Thành phố Huyện᠎　Quận᠎　12, Việt Nam","Thành phố Huyện᠎　Quận᠎　12"]]}
+{"f":"key","a":["district","\tTX Can Gio District)  ","Việt Nam"],"o":"district|việt nam|tx can gio district)"}
+{"f":"candidates","a":["Huyện X İ","Ho Chi Minh"],"o":[["Huyện X İ, Ho Chi Minh","Huyện X İ"],["Huyện X İ, Việt Nam","Huyện X İ"]]}
+{"f":"key","a":["district","District 12 (Phú Mỹ Hưng)","Đà Nẵng"],"o":"district|đà nẵng|district 12 (phú mỹ hưng)"}
+{"f":"candidates","a":["Tân Bình) ","ĐÀ NẴNG"],"o":[["Quận Tân Bình), ĐÀ NẴNG","Quận Tân Bình)"],["Huyện Tân Bình), ĐÀ NẴNG","Huyện Tân Bình)"],["Thành phố Tân Bình), ĐÀ NẴNG","Thành phố Tân Bình)"],["Quận Tân Bình), Việt Nam","Quận Tân Bình)"],["Huyện Tân Bình), Việt Nam","Huyện Tân Bình)"],["Thành phố Tân Bình), Việt Nam","Thành phố Tân Bình)"]]}
+{"f":"key","a":["ward","Huyện District 11(a)","Hồ Chí Minh"],"o":"ward|hồ chí minh|huyện district 11(a)"}
+{"f":"candidates","a":["Thị xã Thủ Đức (a) (b)","Ho Chi Minh"],"o":[["Thị xã Thủ Đức (a) (b), Ho Chi Minh","Thị xã Thủ Đức (a) (b)"],["Thị xã Thủ Đức (a), Ho Chi Minh","Thị xã Thủ Đức (a)"],["Thị xã Thủ Đức (a) (b), Việt Nam","Thị xã Thủ Đức (a) (b)"],["Thị xã Thủ Đức (a), Việt Nam","Thị xã Thủ Đức (a)"]]}
+{"f":"key","a":["ward","Quậ n Thủ Đức ( )","Hồ Chí Minh"],"o":"ward|hồ chí minh|quậ n thủ đức ( )"}
+{"f":"candidates","a":["QUẬN Quận 2 (Thủ Đức) (a)) ","Ho Chi Minh"],"o":[["QUẬN Quận 2 (Thủ Đức) (a)) , Ho Chi Minh","QUẬN Quận 2 (Thủ Đức) (a)) "],["QUẬN Quận 2 (Thủ Đức) (a)), Ho Chi Minh","QUẬN Quận 2 (Thủ Đức) (a))"],["QUẬN Quận 2 (Thủ Đức) (a)) , Việt Nam","QUẬN Quận 2 (Thủ Đức) (a)) "],["QUẬN Quận 2 (Thủ Đức) (a)), Việt Nam","QUẬN Quận 2 (Thủ Đức) (a))"]]}
+{"f":"key","a":["district","QUẬN THỦ ĐỨC(A)","Hồ Chí Minh"],"o":"district|hồ chí minh|quận thủ đức(a)"}
+{"f":"candidates","a":["thị xã x (x)﻿","Hồ Chí Minh"],"o":[["thị xã x (x)﻿, Hồ Chí Minh","thị xã x (x)﻿"],["thị xã x, Hồ Chí Minh","thị xã x"],["thị xã x (x)﻿, Việt Nam","thị xã x (x)﻿"],["thị xã x, Việt Nam","thị xã x"]]}
+{"f":"key","a":["ward"," Thị xã X (a))  ","Hồ Chí Minh"],"o":"ward|hồ chí minh|thị xã x (a))"}
+{"f":"candidates","a":["tp.Thủ \tĐức (x)﻿","Ho Chi Minh"],"o":[["Quận tp.Thủ \tĐức, Ho Chi Minh","Quận tp.Thủ \tĐức"],["Huyện tp.Thủ \tĐức, Ho Chi Minh","Huyện tp.Thủ \tĐức"],["Thành phố tp.Thủ \tĐức, Ho Chi Minh","Thành phố tp.Thủ \tĐức"],["Quận tp.Thủ \tĐức, Việt Nam","Quận tp.Thủ \tĐức"],["Huyện tp.Thủ \tĐức, Việt Nam","Huyện tp.Thủ \tĐức"],["Thành phố tp.Thủ \tĐức, Việt Nam","Thành phố tp.Thủ \tĐức"]]}
+{"f":"key","a":["ward","TP Củ Chi(a)","Việt Nam"],"o":"ward|việt nam|tp củ chi(a)"}
+{"f":"candidates","a":["TP. X","Hồ Chí Minh"],"o":[["Quận TP. X, Hồ Chí Minh","Quận TP. X"],["Huyện TP. X, Hồ Chí Minh","Huyện TP. X"],["Thành phố TP. X, Hồ Chí Minh","Thành phố TP. X"],["Quận TP. X, Việt Nam","Quận TP. X"],["Huyện TP. X, Việt Nam","Huyện TP. X"],["Thành phố TP. X, Việt Nam","Thành phố TP. X"]]}
+{"f":"key","a":["district","TP.GòVấp)","Ho Chi Minh"],"o":"district|ho chi minh|tp.gòvấp)"}
+{"f":"candidates","a":["QUẬN-Hoc-Mon-District-(-)","Ho Chi Minh"],"o":[["Quận QUẬN-Hoc-Mon-District-, Ho Chi Minh","Quận QUẬN-Hoc-Mon-District-"],["Huyện QUẬN-Hoc-Mon-District-, Ho Chi Minh","Huyện QUẬN-Hoc-Mon-District-"],["Thành phố QUẬN-Hoc-Mon-District-, Ho Chi Minh","Thành phố QUẬN-Hoc-Mon-District-"],["Quận QUẬN-Hoc-Mon-District-, Việt Nam","Quận QUẬN-Hoc-Mon-District-"],["Huyện QUẬN-Hoc-Mon-District-, Việt Nam","Huyện QUẬN-Hoc-Mon-District-"],["Thành phố QUẬN-Hoc-Mon-District-, Việt Nam","Thành phố QUẬN-Hoc-Mon-District-"]]}
+{"f":"key","a":["ward","QuậnCần﻿Giờ (x)﻿","Ho Chi Minh"],"o":"ward|ho chi minh|quậncần giờ (x)"}
+{"f":"candidates","a":["THỊ XÃ Thủ Đức) ","Đà-Nẵng"],"o":[["THỊ XÃ Thủ Đức) , Đà-Nẵng","THỊ XÃ Thủ Đức) "],["THỊ XÃ Thủ Đức), Đà-Nẵng","THỊ XÃ Thủ Đức)"],["THỊ XÃ Thủ Đức) , Việt Nam","THỊ XÃ Thủ Đức) "],["THỊ XÃ Thủ Đức), Việt Nam","THỊ XÃ Thủ Đức)"]]}
+{"f":"key","a":["district","TX TÂN PHÚ (A)) ","Đà Nẵng"],"o":"district|đà nẵng|tx tân phú (a))"}
+{"f":"candidates","a":["Thành﻿᠎phố﻿᠎Bình﻿᠎Tân","Việt Nam"],"o":[["Quận Thành﻿᠎phố﻿᠎Bình﻿᠎Tân, Việt Nam","Quận Thành﻿᠎phố﻿᠎Bình﻿᠎Tân"],["Huyện Thành﻿᠎phố﻿᠎Bình﻿᠎Tân, Việt Nam","Huyện Thành﻿᠎phố﻿᠎Bình﻿᠎Tân"],["Thành phố Thành﻿᠎phố﻿᠎Bình﻿᠎Tân, Việt Nam","Thành phố Thành﻿᠎phố﻿᠎Bình﻿᠎Tân"]]}
+{"f":"key","a":["district","TP Thủ Đức (","đà nẵng"],"o":"district|đà nẵng|tp thủ đức ("}
+{"f":"candidates","a":["\nTX Thủ Đức)  ","Hồ Chí Minh"],"o":[["\nTX Thủ Đức)  , Hồ Chí Minh","\nTX Thủ Đức)  "],["TX Thủ Đức), Hồ Chí Minh","TX Thủ Đức)"],["\nTX Thủ Đức)  , Việt Nam","\nTX Thủ Đức)  "],["TX Thủ Đức), Việt Nam","TX Thủ Đức)"]]}
+{"f":"key","a":["district","\nThành phố X ( )\t","Việt Nam"],"o":"district|việt nam|thành phố x ( )"}
+{"f":"candidates","a":["quận thủ đức (a)) ","Việt Nam"],"o":[["quận thủ đức (a)) , Việt Nam","quận thủ đức (a)) "],["quận thủ đức (a)), Việt Nam","quận thủ đức (a))"]]}
+{"f":"key","a":["district","HUYỆN X (A)) ","Đà Nẵng"],"o":"district|đà nẵng|huyện x (a))"}
+{"f":"candidates","a":["tx can gio district(a)","Đà Nẵng"],"o":[["tx can gio district(a), Đà Nẵng","tx can gio district(a)"],["tx can gio district, Đà Nẵng","tx can gio district"],["tx can gio district(a), Việt Nam","tx can gio district(a)"],["tx can gio district, Việt Nam","tx can gio district"]]}
+{"f":"key","a":["ward","Thành\n﻿phố\n﻿Thủ\n﻿Đức (x)﻿","Đa Nang"],"o":"ward|đa nang|thành phố thủ đức (x)"}
+{"f":"candidates","a":["TP. X ( )","Hồ Chí Minh"],"o":[["Quận TP. X, Hồ Chí Minh","Quận TP. X"],["Huyện TP. X, Hồ Chí Minh","Huyện TP. X"],["Thành phố TP. X, Hồ Chí Minh","Thành phố TP. X"],["Quận TP. X, Việt Nam","Quận TP. X"],["Huyện TP. X, Việt Nam","Huyện TP. X"],["Thành phố TP. X, Việt Nam","Thành phố TP. X"]]}
+{"f":"key","a":["ward","THỊ XÃ Bình Chánh) ","Việt Nam"],"o":"ward|việt nam|thị xã bình chánh)"}
+{"f":"candidates","a":["QUẬN 10 (A)) ","Ho Chi Minh"],"o":[["QUẬN 10 (A)) , Ho Chi Minh","QUẬN 10 (A)) "],["QUẬN 10 (A)), Ho Chi Minh","QUẬN 10 (A))"],["QUẬN 10 (A)) , Việt Nam","QUẬN 10 (A)) "],["QUẬN 10 (A)), Việt Nam","QUẬN 10 (A))"]]}
+{"f":"key","a":["district","TP-Thủ-Đức)-","Ho Chi Minh"],"o":"district|ho chi minh|tp-thủ-đức)-"}
+{"f":"candidates","a":["quậncu chi district ( )","Ho Chi Minh"],"o":[["Quận quậncu chi district, Ho Chi Minh","Quận quậncu chi district"],["Huyện quậncu chi district, Ho Chi Minh","Huyện quậncu chi district"],["Thành phố quậncu chi district, Ho Chi Minh","Thành phố quậncu chi district"],["Quận quậncu chi district, Việt Nam","Quận quậncu chi district"],["Huyện quậncu chi district, Việt Nam","Huyện quậncu chi district"],["Thành phố quậncu chi district, Việt Nam","Thành phố quậncu chi district"]]}
+{"f":"key","a":["district","QUẬN District 10 (Phú Mỹ Hưng)","Việt Nam"],"o":"district|việt nam|quận district 10 (phú mỹ hưng)"}
+{"f":"candidates","a":["TX﻿X (x)﻿","Ho Chi Minh"],"o":[["TX﻿X (x)﻿, Ho Chi Minh","TX﻿X (x)﻿"],["TX﻿X, Ho Chi Minh","TX﻿X"],["TX﻿X (x)﻿, Việt Nam","TX﻿X (x)﻿"],["TX﻿X, Việt Nam","TX﻿X"]]}
+{"f":"key","a":["ward","Thị xã Quận 10 (a)) ","Việt Nam"],"o":"ward|việt nam|thị xã quận 10 (a))"}
+{"f":"candidates","a":["quậnbình chánh (a)) ","Đà \nNẵng"],"o":[["Quận quậnbình chánh (a)), Đà \nNẵng","Quận quậnbình chánh (a))"],["Huyện quậnbình chánh (a)), Đà \nNẵng","Huyện quậnbình chánh (a))"],["Thành phố quậnbình chánh (a)), Đà \nNẵng","Thành phố quậnbình chánh (a))"],["Quận quậnbình chánh (a)), Việt Nam","Quận quậnbình chánh (a))"],["Huyện quậnbình chánh (a)), Việt Nam","Huyện quậnbình chánh (a))"],["Thành phố quậnbình chánh (a)), Việt Nam","Thành phố quậnbình chánh (a))"]]}
+{"f":"key","a":["ward","tp.Tân-Phú)-","Đà-Nẵng"],"o":"ward|đà-nẵng|tp.tân-phú)-"}
+{"f":"candidates","a":["Thanh pho District 8","Việt Nam"],"o":[["Quận Thanh pho District 8, Việt Nam","Quận Thanh pho District 8"],["Huyện Thanh pho District 8, Việt Nam","Huyện Thanh pho District 8"],["Thành phố Thanh pho District 8, Việt Nam","Thành phố Thanh pho District 8"]]}
+{"f":"key","a":["district","tp.Thủ Đức (Phú Mỹ Hưng)","Việt Nam"],"o":"district|việt nam|tp.thủ đức (phú mỹ hưng)"}
+{"f":"candidates","a":["TP. Go Vap District (a)) ","Việt Nam"],"o":[["Quận TP. Go Vap District (a)), Việt Nam","Quận TP. Go Vap District (a))"],["Huyện TP. Go Vap District (a)), Việt Nam","Huyện TP. Go Vap District (a))"],["Thành phố TP. Go Vap District (a)), Việt Nam","Thành phố TP. Go Vap District (a))"]]}
+{"f":"key","a":["ward","TP. X ( ) Σ","Việt Nam"],"o":"ward|việt nam|tp. x ( ) σ"}
+{"f":"candidates","a":["TP.-Thủ-Đức-(a))-","Đà Nẵng"],"o":[["Quận TP.-Thủ-Đức-(a))-, Đà Nẵng","Quận TP.-Thủ-Đức-(a))-"],["Huyện TP.-Thủ-Đức-(a))-, Đà Nẵng","Huyện TP.-Thủ-Đức-(a))-"],["Thành phố TP.-Thủ-Đức-(a))-, Đà Nẵng","Thành phố TP.-Thủ-Đức-(a))-"],["Quận TP.-Thủ-Đức-(a))-, Việt Nam","Quận TP.-Thủ-Đức-(a))-"],["Huyện TP.-Thủ-Đức-(a))-, Việt Nam","Huyện TP.-Thủ-Đức-(a))-"],["Thành phố TP.-Thủ-Đức-(a))-, Việt Nam","Thành phố TP.-Thủ-Đức-(a))-"]]}
+{"f":"key","a":["ward","Quận Quận 4 (x)﻿ Σ","Việt Nam"],"o":"ward|việt nam|quận quận 4 (x) σ"}
+{"f":"candidates","a":["huyện District　11)　","Đà　Nẵng"],"o":[["huyện District　11)　, Đà　Nẵng","huyện District　11)　"],["huyện District　11), Đà　Nẵng","huyện District　11)"],["huyện District　11)　, Việt Nam","huyện District　11)　"],["huyện District　11), Việt Nam","huyện District　11)"]]}
+{"f":"key","a":["ward","thị xã quận 11 ( )","Đà Nẵng᠎"],"o":"ward|đà nẵng᠎|thị xã quận 11 ( )"}
+{"f":"candidates","a":["TX Hoc Mon District ( )","Hồ Chí Minh"],"o":[["TX Hoc Mon District ( ), Hồ Chí Minh","TX Hoc Mon District ( )"],["TX Hoc Mon District, Hồ Chí Minh","TX Hoc Mon District"],["TX Hoc Mon District ( ), Việt Nam","TX Hoc Mon District ( )"],["TX Hoc Mon District, Việt Nam","TX Hoc Mon District"]]}
+{"f":"key","a":["ward","tx x (phú mỹ hưng)","Việt Nam"],"o":"ward|việt nam|tx x (phú mỹ hưng)"}
+{"f":"candidates","a":["TX-X)-","Đà-Nẵng"],"o":[["Quận TX-X)-, Đà-Nẵng","Quận TX-X)-"],["Huyện TX-X)-, Đà-Nẵng","Huyện TX-X)-"],["Thành phố TX-X)-, Đà-Nẵng","Thành phố TX-X)-"],["Quận TX-X)-, Việt Nam","Quận TX-X)-"],["Huyện TX-X)-, Việt Nam","Huyện TX-X)-"],["Thành phố TX-X)-, Việt Nam","Thành phố TX-X)-"]]}
+{"f":"key","a":["district","tp.Thủ Đức (a) (b)","Việt Nam"],"o":"district|việt nam|tp.thủ đức (a) (b)"}
+{"f":"candidates","a":["TX X (x)﻿","Ho Chi Minh"],"o":[["TX X (x)﻿, Ho Chi Minh","TX X (x)﻿"],["TX X, Ho Chi Minh","TX X"],["TX X (x)﻿, Việt Nam","TX X (x)﻿"],["TX X, Việt Nam","TX X"]]}
+{"f":"key","a":["ward","thị xã x","Việt Nam"],"o":"ward|việt nam|thị xã x"}
+{"f":"candidates","a":["X(A)","Việt Nam"],"o":[["Quận X, Việt Nam","Quận X"],["Huyện X, Việt Nam","Huyện X"],["Thành phố X, Việt Nam","Thành phố X"]]}
+{"f":"key","a":["district","Huyện Cu Chi District(a) City","Đà﻿Nẵng"],"o":"district|đà nẵng|huyện cu chi district(a) city"}
+{"f":"candidates","a":["TP. District 12","Hồ Chí Minh"],"o":[["Quận TP. District 12, Hồ Chí Minh","Quận TP. District 12"],["Huyện TP. District 12, Hồ Chí Minh","Huyện TP. District 12"],["Thành phố TP. District 12, Hồ Chí Minh","Thành phố TP. District 12"],["Quận TP. District 12, Việt Nam","Quận TP. District 12"],["Huyện TP. District 12, Việt Nam","Huyện TP. District 12"],["Thành phố TP. District 12, Việt Nam","Thành phố TP. District 12"]]}
+{"f":"key","a":["district","QuậnNha Be District","Việt Nam"],"o":"district|việt nam|quậnnha be district"}
+{"f":"candidates","a":["QUẬN  ﻿X  ﻿(","Ho Chi Minh"],"o":[["QUẬN  ﻿X  ﻿(, Ho Chi Minh","QUẬN  ﻿X  ﻿("],["QUẬN  ﻿X  ﻿(, Việt Nam","QUẬN  ﻿X  ﻿("]]}
+{"f":"key","a":["ward","QuậnX","Đà Nẵng İ"],"o":"ward|đà nẵng i̇|quậnx"}
+{"f":"candidates","a":["TP. Tân Phú (","Việt Nam"],"o":[["Quận TP. Tân Phú (, Việt Nam","Quận TP. Tân Phú ("],["Huyện TP. Tân Phú (, Việt Nam","Huyện TP. Tân Phú ("],["Thành phố TP. Tân Phú (, Việt Nam","Thành phố TP. Tân Phú ("]]}
+{"f":"key","a":["ward","Huyện X (x)﻿","Hồ Chí Minh"],"o":"ward|hồ chí minh|huyện x (x)"}
+{"f":"candidates","a":["TP Thủ Đức) ","Hồ Chí Minh"],"o":[["TP Thủ Đức) , Hồ Chí Minh","TP Thủ Đức) "],["TP Thủ Đức), Hồ Chí Minh","TP Thủ Đức)"],["Thành phố Thủ Đức), Hồ Chí Minh","Thành phố Thủ Đức)"],["TP Thủ Đức) , Việt Nam","TP Thủ Đức) "],["TP Thủ Đức), Việt Nam","TP Thủ Đức)"],["Thành phố Thủ Đức), Việt Nam","Thành phố Thủ Đức)"]]}
+{"f":"key","a":["ward","Quận​Bình​Tân","Hồ Chí Minh"],"o":"ward|hồ chí minh|quận​bình​tân"}
+{"f":"candidates","a":["QuậnX ( )","Hồ Chí Minh"],"o":[["Quận QuậnX, Hồ Chí Minh","Quận QuậnX"],["Huyện QuậnX, Hồ Chí Minh","Huyện QuậnX"],["Thành phố QuậnX, Hồ Chí Minh","Thành phố QuậnX"],["Quận QuậnX, Việt Nam","Quận QuậnX"],["Huyện QuậnX, Việt Nam","Huyện QuậnX"],["Thành phố QuậnX, Việt Nam","Thành phố QuậnX"]]}
+{"f":"key","a":["ward","TX Quan 3 (x)﻿","Việt Nam"],"o":"ward|việt nam|tx quan 3 (x)"}
+{"f":"candidates","a":["\nQuận X(a)","Hồ Chí Minh"],"o":[["\nQuận X(a), Hồ Chí Minh","\nQuận X(a)"],["Quận X(a), Hồ Chí Minh","Quận X(a)"],["\nQuận X(a), Việt Nam","\nQuận X(a)"],["Quận X(a), Việt Nam","Quận X(a)"]]}
+{"f":"key","a":["ward","TP-District-2-(Thu-Duc)-(a))-","Việt Nam"],"o":"ward|việt nam|tp-district-2-(thu-duc)-(a))-"}
+{"f":"candidates","a":["TX　 Thủ　 Đức　 (a)　 (b)","Việt Nam"],"o":[["TX　 Thủ　 Đức　 (a)　 (b), Việt Nam","TX　 Thủ　 Đức　 (a)　 (b)"],["TX　 Thủ　 Đức　 (a), Việt Nam","TX　 Thủ　 Đức　 (a)"]]}
+{"f":"key","a":["ward"," Quận Bình Chánh ( )\n","Việt Nam"],"o":"ward|việt nam|quận bình chánh ( )"}
+{"f":"candidates","a":["Quan Thu Đuc","Việt Nam"],"o":[["Quận Quan Thu Đuc, Việt Nam","Quận Quan Thu Đuc"],["Huyện Quan Thu Đuc, Việt Nam","Huyện Quan Thu Đuc"],["Thành phố Quan Thu Đuc, Việt Nam","Thành phố Quan Thu Đuc"]]}
+{"f":"key","a":["district","TX District 3 (","Đà\nNẵng"],"o":"district|đà nẵng|tx district 3 ("}
+{"f":"candidates","a":["THỊ XÃ Thủ Đức(a) Σ","Đà Nẵng"],"o":[["THỊ XÃ Thủ Đức(a) Σ, Đà Nẵng","THỊ XÃ Thủ Đức(a) Σ"],["THỊ XÃ Thủ Đức(a) Σ, Việt Nam","THỊ XÃ Thủ Đức(a) Σ"]]}
+{"f":"key","a":["ward","Quậ n Gò Vấp (x)﻿","Hồ Chí Minh"],"o":"ward|hồ chí minh|quậ n gò vấp (x)"}
+{"f":"candidates","a":["TX X (x)﻿","Đà᠎Nẵng"],"o":[["TX X (x)﻿, Đà᠎Nẵng","TX X (x)﻿"],["TX X, Đà᠎Nẵng","TX X"],["TX X (x)﻿, Việt Nam","TX X (x)﻿"],["TX X, Việt Nam","TX X"]]}
+{"f":"key","a":["district","huyện Thủ Đức","Hồ Chí Minh"],"o":"district|hồ chí minh|huyện thủ đức"}
+{"f":"candidates","a":["tp.Thủ Đức ( )","Việt Nam"],"o":[["Quận tp.Thủ Đức, Việt Nam","Quận tp.Thủ Đức"],["Huyện tp.Thủ Đức, Việt Nam","Huyện tp.Thủ Đức"],["Thành phố tp.Thủ Đức, Việt Nam","Thành phố tp.Thủ Đức"]]}
+{"f":"key","a":["district","Huyện Thủ Đức(a)","  Đà Nẵng "],"o":"district|đà nẵng|huyện thủ đức(a)"}
+{"f":"candidates","a":["QUẬN Thủ Đức (x)﻿","Ho Chi Minh"],"o":[["QUẬN Thủ Đức (x)﻿, Ho Chi Minh","QUẬN Thủ Đức (x)﻿"],["QUẬN Thủ Đức, Ho Chi Minh","QUẬN Thủ Đức"],["QUẬN Thủ Đức (x)﻿, Việt Nam","QUẬN Thủ Đức (x)﻿"],["QUẬN Thủ Đức, Việt Nam","QUẬN Thủ Đức"]]}
+{"f":"key","a":["district","tp.X","Việt Nam"],"o":"district|việt nam|tp.x"}
+{"f":"candidates","a":["QuanBinh Tan District ( )","Hồ Chí Minh"],"o":[["Quận QuanBinh Tan District, Hồ Chí Minh","Quận QuanBinh Tan District"],["Huyện QuanBinh Tan District, Hồ Chí Minh","Huyện QuanBinh Tan District"],["Thành phố QuanBinh Tan District, Hồ Chí Minh","Thành phố QuanBinh Tan District"],["Quận QuanBinh Tan District, Việt Nam","Quận QuanBinh Tan District"],["Huyện QuanBinh Tan District, Việt Nam","Huyện QuanBinh Tan District"],["Thành phố QuanBinh Tan District, Việt Nam","Thành phố QuanBinh Tan District"]]}
+{"f":"key","a":["district","thị xã district 7 (phu my hung) (x)﻿","Hồ Chí Minh"],"o":"district|hồ chí minh|thị xã district 7 (phu my hung) (x)"}
+{"f":"candidates","a":["TP    Binh    Thanh    District    (Phú    Mỹ    Hưng)","Việt Nam"],"o":[["TP    Binh    Thanh    District    (Phú    Mỹ    Hưng), Việt Nam","TP    Binh    Thanh    District    (Phú    Mỹ    Hưng)"],["TP    Binh    Thanh    District, Việt Nam","TP    Binh    Thanh    District"],["Thành phố Binh    Thanh    District, Việt Nam","Thành phố Binh    Thanh    District"]]}
+{"f":"key","a":["ward","Thủ Đức (a) (b)","Đà᠎ Nẵng"],"o":"ward|đà᠎ nẵng|thủ đức (a) (b)"}
+{"f":"candidates","a":["Huyện Thủ Đức (","Hồ Chí Minh"],"o":[["Quận Huyện Thủ Đức (, Hồ Chí Minh","Quận Huyện Thủ Đức ("],["Huyện Huyện Thủ Đức (, Hồ Chí Minh","Huyện Huyện Thủ Đức ("],["Thành phố Huyện Thủ Đức (, Hồ Chí Minh","Thành phố Huyện Thủ Đức ("],["Quận Huyện Thủ Đức (, Việt Nam","Quận Huyện Thủ Đức ("],["Huyện Huyện Thủ Đức (, Việt Nam","Huyện Huyện Thủ Đức ("],["Thành phố Huyện Thủ Đức (, Việt Nam","Thành phố Huyện Thủ Đức ("]]}
+{"f":"key","a":["ward","Quậ  n  X","Việt Nam"],"o":"ward|việt nam|quậ n x"}
+{"f":"candidates","a":["TP THỦ ĐỨC(A)","Việt Nam"],"o":[["TP THỦ ĐỨC(A), Việt Nam","TP THỦ ĐỨC(A)"],["TP THỦ ĐỨC, Việt Nam","TP THỦ ĐỨC"],["Thành phố THỦ ĐỨC, Việt Nam","Thành phố THỦ ĐỨC"]]}
+{"f":"key","a":["ward","TP Thu Đuc (","Hồ Chí Minh"],"o":"ward|hồ chí minh|tp thu đuc ("}
+{"f":"candidates","a":["TP. X (X)﻿","Việt Nam"],"o":[["Quận TP. X, Việt Nam","Quận TP. X"],["Huyện TP. X, Việt Nam","Huyện TP. X"],["Thành phố TP. X, Việt Nam","Thành phố TP. X"]]}
+{"f":"key","a":["district","QUẬ N THỦ ĐỨC ( )","Hồ Chí Minh"],"o":"district|hồ chí minh|quậ n thủ đức ( )"}
+{"f":"candidates","a":["THỊ XÃ THỦ ĐỨC (A) (B)","Hồ Chí Minh"],"o":[["THỊ XÃ THỦ ĐỨC (A) (B), Hồ Chí Minh","THỊ XÃ THỦ ĐỨC (A) (B)"],["THỊ XÃ THỦ ĐỨC (A), Hồ Chí Minh","THỊ XÃ THỦ ĐỨC (A)"],["THỊ XÃ THỦ ĐỨC (A) (B), Việt Nam","THỊ XÃ THỦ ĐỨC (A) (B)"],["THỊ XÃ THỦ ĐỨC (A), Việt Nam","THỊ XÃ THỦ ĐỨC (A)"]]}
+{"f":"key","a":["district","QUẬN X (a)) ","Việt Nam"],"o":"district|việt nam|quận x (a))"}
+{"f":"candidates","a":["Thành phố Thủ Đức (a) (b)","Hồ Chí Minh"],"o":[["Thành phố Thủ Đức (a) (b), Hồ Chí Minh","Thành phố Thủ Đức (a) (b)"],["Thành phố Thủ Đức (a), Hồ Chí Minh","Thành phố Thủ Đức (a)"],["Thành phố Thủ Đức (a) (b), Việt Nam","Thành phố Thủ Đức (a) (b)"],["Thành phố Thủ Đức (a), Việt Nam","Thành phố Thủ Đức (a)"]]}
+{"f":"key","a":["district","District 8 (Phú Mỹ Hưng)","Ho Chi Minh"],"o":"district|ho chi minh|district 8 (phú mỹ hưng)"}
+{"f":"candidates","a":["Thị​᠎xã​᠎Nhà​᠎Bè​᠎(a)​᠎(b)","Việt Nam"],"o":[["Quận Thị​᠎xã​᠎Nhà​᠎Bè​᠎(a)​᠎, Việt Nam","Quận Thị​᠎xã​᠎Nhà​᠎Bè​᠎(a)​᠎"],["Huyện Thị​᠎xã​᠎Nhà​᠎Bè​᠎(a)​᠎, Việt Nam","Huyện Thị​᠎xã​᠎Nhà​᠎Bè​᠎(a)​᠎"],["Thành phố Thị​᠎xã​᠎Nhà​᠎Bè​᠎(a)​᠎, Việt Nam","Thành phố Thị​᠎xã​᠎Nhà​᠎Bè​᠎(a)​᠎"]]}
+{"f":"key","a":["district","QuậnTân Phú (Phú Mỹ Hưng)","Đà᠎ Nẵng"],"o":"district|đà᠎ nẵng|quậntân phú (phú mỹ hưng)"}
+{"f":"candidates","a":["TX Thủ Đức (x)﻿","Hồ Chí Minh"],"o":[["TX Thủ Đức (x)﻿, Hồ Chí Minh","TX Thủ Đức (x)﻿"],["TX Thủ Đức, Hồ Chí Minh","TX Thủ Đức"],["TX Thủ Đức (x)﻿, Việt Nam","TX Thủ Đức (x)﻿"],["TX Thủ Đức, Việt Nam","TX Thủ Đức"]]}
+{"f":"key","a":["ward"," QUẬN Quận 3 (a)) ᠎","Việt Nam"],"o":"ward|việt nam|quận quận 3 (a)) ᠎"}
+{"f":"candidates","a":["Thủ Đức","Ho Chi Minh"],"o":[["Quận Thủ Đức, Ho Chi Minh","Quận Thủ Đức"],["Huyện Thủ Đức, Ho Chi Minh","Huyện Thủ Đức"],["Thành phố Thủ Đức, Ho Chi Minh","Thành phố Thủ Đức"],["Quận Thủ Đức, Việt Nam","Quận Thủ Đức"],["Huyện Thủ Đức, Việt Nam","Huyện Thủ Đức"],["Thành phố Thủ Đức, Việt Nam","Thành phố Thủ Đức"]]}
+{"f":"key","a":["district","QUẬN X ( )","Đà Nẵng,"],"o":"district|đà nẵng,|quận x ( )"}
+{"f":"candidates","a":["QUẬN\tThủ\tĐức(a)","Ho Chi Minh"],"o":[["QUẬN\tThủ\tĐức(a), Ho Chi Minh","QUẬN\tThủ\tĐức(a)"],["QUẬN\tThủ\tĐức, Ho Chi Minh","QUẬN\tThủ\tĐức"],["QUẬN\tThủ\tĐức(a), Việt Nam","QUẬN\tThủ\tĐức(a)"],["QUẬN\tThủ\tĐức, Việt Nam","QUẬN\tThủ\tĐức"]]}
+{"f":"key","a":["district","Huyện X (","Đà Nẵng"],"o":"district|đà nẵng|huyện x ("}
+{"f":"candidates","a":["TPX(a)","Hồ Chí Minh"],"o":[["Quận TPX, Hồ Chí Minh","Quận TPX"],["Huyện TPX, Hồ Chí Minh","Huyện TPX"],["Thành phố TPX, Hồ Chí Minh","Thành phố TPX"],["Quận TPX, Việt Nam","Quận TPX"],["Huyện TPX, Việt Nam","Huyện TPX"],["Thành phố TPX, Việt Nam","Thành phố TPX"]]}
+{"f":"key","a":["ward","Quan Thu Đuc (a) (b)","Hồ Chí Minh"],"o":"ward|hồ chí minh|quan thu đuc (a) (b)"}
+{"f":"candidates","a":["THỊ XÃ Bình Tân) ","Hồ Chí Minh"],"o":[["THỊ XÃ Bình Tân) , Hồ Chí Minh","THỊ XÃ Bình Tân) "],["THỊ XÃ Bình Tân), Hồ Chí Minh","THỊ XÃ Bình Tân)"],["THỊ XÃ Bình Tân) , Việt Nam","THỊ XÃ Bình Tân) "],["THỊ XÃ Bình Tân), Việt Nam","THỊ XÃ Bình Tân)"]]}
+{"f":"key","a":["ward","tp.District4(PhúMỹHưng)","Ho Chi Minh"],"o":"ward|ho chi minh|tp.district4(phúmỹhưng)"}
+{"f":"candidates","a":["Thị xã Thủ Đức) ","Việt Nam"],"o":[["Thị xã Thủ Đức) , Việt Nam","Thị xã Thủ Đức) "],["Thị xã Thủ Đức), Việt Nam","Thị xã Thủ Đức)"]]}
+{"f":"key","a":["district","THỊ-XÃ-X (x)﻿","Việt Nam"],"o":"district|việt nam|thị-xã-x (x)"}
+{"f":"candidates","a":["Huyen Tan Binh (","ĐÀ NẴNG"],"o":[["Quận Huyen Tan Binh (, ĐÀ NẴNG","Quận Huyen Tan Binh ("],["Huyện Huyen Tan Binh (, ĐÀ NẴNG","Huyện Huyen Tan Binh ("],["Thành phố Huyen Tan Binh (, ĐÀ NẴNG","Thành phố Huyen Tan Binh ("],["Quận Huyen Tan Binh (, Việt Nam","Quận Huyen Tan Binh ("],["Huyện Huyen Tan Binh (, Việt Nam","Huyện Huyen Tan Binh ("],["Thành phố Huyen Tan Binh (, Việt Nam","Thành phố Huyen Tan Binh ("]]}
+{"f":"key","a":["ward","TX District 4 (x)﻿","Hồ Chí Minh"],"o":"ward|hồ chí minh|tx district 4 (x)"}
+{"f":"candidates","a":["huyện Bình᠎​Chánh᠎​(a))᠎​","Hồ Chí Minh"],"o":[["huyện Bình᠎​Chánh᠎​(a))᠎​, Hồ Chí Minh","huyện Bình᠎​Chánh᠎​(a))᠎​"],["huyện Bình᠎​Chánh᠎​(a))᠎​, Việt Nam","huyện Bình᠎​Chánh᠎​(a))᠎​"]]}
+{"f":"key","a":["district","X (x)﻿","Ho Chi Minh"],"o":"district|ho chi minh|x (x)"}
+{"f":"candidates","a":["Quận-Thủ-Đức","Đa Nang"],"o":[["Quận Quận-Thủ-Đức, Đa Nang","Quận Quận-Thủ-Đức"],["Huyện Quận-Thủ-Đức, Đa Nang","Huyện Quận-Thủ-Đức"],["Thành phố Quận-Thủ-Đức, Đa Nang","Thành phố Quận-Thủ-Đức"],["Quận Quận-Thủ-Đức, Việt Nam","Quận Quận-Thủ-Đức"],["Huyện Quận-Thủ-Đức, Việt Nam","Huyện Quận-Thủ-Đức"],["Thành phố Quận-Thủ-Đức, Việt Nam","Thành phố Quận-Thủ-Đức"]]}
+{"f":"key","a":["ward","Quậ n X (Phú Mỹ Hưng)","Việt Nam"],"o":"ward|việt nam|quậ n x (phú mỹ hưng)"}
+{"f":"candidates","a":["QUẬN-X (x)﻿","Ho Chi Minh"],"o":[["Quận QUẬN-X, Ho Chi Minh","Quận QUẬN-X"],["Huyện QUẬN-X, Ho Chi Minh","Huyện QUẬN-X"],["Thành phố QUẬN-X, Ho Chi Minh","Thành phố QUẬN-X"],["Quận QUẬN-X, Việt Nam","Quận QUẬN-X"],["Huyện QUẬN-X, Việt Nam","Huyện QUẬN-X"],["Thành phố QUẬN-X, Việt Nam","Thành phố QUẬN-X"]]}
+{"f":"key","a":["ward","quậ n district 4 ( )","Việt Nam"],"o":"ward|việt nam|quậ n district 4 ( )"}
+{"f":"candidates","a":["QuậnThủ Đức (a) (b)","Đà　Nẵng"],"o":[["Quận QuậnThủ Đức (a), Đà　Nẵng","Quận QuậnThủ Đức (a)"],["Huyện QuậnThủ Đức (a), Đà　Nẵng","Huyện QuậnThủ Đức (a)"],["Thành phố QuậnThủ Đức (a), Đà　Nẵng","Thành phố QuậnThủ Đức (a)"],["Quận QuậnThủ Đức (a), Việt Nam","Quận QuậnThủ Đức (a)"],["Huyện QuậnThủ Đức (a), Việt Nam","Huyện QuậnThủ Đức (a)"],["Thành phố QuậnThủ Đức (a), Việt Nam","Thành phố QuậnThủ Đức (a)"]]}
+{"f":"key","a":["ward","quậ n tân phú (a)) ","Đà Nẵng"],"o":"ward|đà nẵng|quậ n tân phú (a))"}
+{"f":"candidates","a":["QUẬN Tân Phú (","Việt Nam"],"o":[["QUẬN Tân Phú (, Việt Nam","QUẬN Tân Phú ("]]}
+{"f":"key","a":["district","Qua n Tan Phu District) ","Việt Nam"],"o":"district|việt nam|qua n tan phu district)"}
+{"f":"candidates","a":["QuậnPhu Nhuan District","Việt Nam"],"o":[["Quận QuậnPhu Nhuan District, Việt Nam","Quận QuậnPhu Nhuan District"],["Huyện QuậnPhu Nhuan District, Việt Nam","Huyện QuậnPhu Nhuan District"],["Thành phố QuậnPhu Nhuan District, Việt Nam","Thành phố QuậnPhu Nhuan District"]]}
+{"f":"key","a":["ward"," QuậnThủ Đức ( ) ","Ho Chi Minh"],"o":"ward|ho chi minh|quậnthủ đức ( )"}
+{"f":"candidates","a":["Huyện X ( ) İ","Đà Nẵng"],"o":[["Huyện X ( ) İ, Đà Nẵng","Huyện X ( ) İ"],["Huyện X ( ) İ, Việt Nam","Huyện X ( ) İ"]]}
+{"f":"key","a":["district","Quan X(a)","Hồ Chí Minh"],"o":"district|hồ chí minh|quan x(a)"}
+{"f":"candidates","a":["Quận 12 ( ) İ","Đà Nẵng"],"o":[["Quận 12 ( ) İ, Đà Nẵng","Quận 12 ( ) İ"],["Quận 12 ( ) İ, Việt Nam","Quận 12 ( ) İ"]]}
+{"f":"key","a":["ward","Quậ n Nha Be District(a)ΟΔΟΣ","Hồ Chí Minh"],"o":"ward|hồ chí minh|quậ n nha be district(a)οδος"}
+{"f":"candidates","a":["huyện District10(a))","Đà-Nẵng"],"o":[["huyện District10(a)), Đà-Nẵng","huyện District10(a))"],["huyện District10(a)), Việt Nam","huyện District10(a))"]]}
+{"f":"key","a":["district","quậnx (","Ho Chi Minh"],"o":"district|ho chi minh|quậnx ("}
+{"f":"candidates","a":["TX  Thủ  Đức  (a))  ","Hồ Chí Minh"],"o":[["TX  Thủ  Đức  (a))  , Hồ Chí Minh","TX  Thủ  Đức  (a))  "],["TX  Thủ  Đức  (a)), Hồ Chí Minh","TX  Thủ  Đức  (a))"],["TX  Thủ  Đức  (a))  , Việt Nam","TX  Thủ  Đức  (a))  "],["TX  Thủ  Đức  (a)), Việt Nam","TX  Thủ  Đức  (a))"]]}
+{"f":"key","a":["ward","huyện Thủ Đức)  City","Ho Chi Minh"],"o":"ward|ho chi minh|huyện thủ đức) city"}
+{"f":"candidates","a":["Huyện-Thủ-Đức(a)","Đà Nẵng"],"o":[["Quận Huyện-Thủ-Đức, Đà Nẵng","Quận Huyện-Thủ-Đức"],["Huyện Huyện-Thủ-Đức, Đà Nẵng","Huyện Huyện-Thủ-Đức"],["Thành phố Huyện-Thủ-Đức, Đà Nẵng","Thành phố Huyện-Thủ-Đức"],["Quận Huyện-Thủ-Đức, Việt Nam","Quận Huyện-Thủ-Đức"],["Huyện Huyện-Thủ-Đức, Việt Nam","Huyện Huyện-Thủ-Đức"],["Thành phố Huyện-Thủ-Đức, Việt Nam","Thành phố Huyện-Thủ-Đức"]]}
+{"f":"key","a":["ward","TXThủĐức (x)﻿","Đà Nẵng"],"o":"ward|đà nẵng|txthủđức (x)"}
+{"f":"candidates","a":["TX District 12.","Ho Chi Minh"],"o":[["TX District 12., Ho Chi Minh","TX District 12."],["TX District 12., Việt Nam","TX District 12."]]}
+{"f":"key","a":["ward","Huyện Thủ Đức(a)","Việt Nam"],"o":"ward|việt nam|huyện thủ đức(a)"}
+{"f":"candidates","a":["Thành phố Thủ Đức","Đà-Nẵng"],"o":[["Thành phố Thủ Đức, Đà-Nẵng","Thành phố Thủ Đức"],["Thành phố Thủ Đức, Việt Nam","Thành phố Thủ Đức"]]}
+{"f":"key","a":["district","Quậ n District 12 (x)﻿","Hồ Chí Minh"],"o":"district|hồ chí minh|quậ n district 12 (x)"}
+{"f":"candidates","a":["Thành phố Hoc Mon District (a))  Σ","Ho Chi Minh"],"o":[["Thành phố Hoc Mon District (a))  Σ, Ho Chi Minh","Thành phố Hoc Mon District (a))  Σ"],["Thành phố Hoc Mon District (a))  Σ, Việt Nam","Thành phố Hoc Mon District (a))  Σ"]]}
+{"f":"key","a":["district","QuậnThủ Đức (x)﻿","Việt Nam"],"o":"district|việt nam|quậnthủ đức (x)"}
+{"f":"candidates","a":["Thành\nphố\nX\n(\n)","Việt Nam"],"o":[["Quận Thành\nphố\nX, Việt Nam","Quận Thành\nphố\nX"],["Huyện Thành\nphố\nX, Việt Nam","Huyện Thành\nphố\nX"],["Thành phố Thành\nphố\nX, Việt Nam","Thành phố Thành\nphố\nX"]]}
+{"f":"key","a":["ward","QuậnThủ-Đức-(a)-(b)","Ho Chi Minh"],"o":"ward|ho chi minh|quậnthủ-đức-(a)-(b)"}
+{"f":"candidates","a":["\tQuận X (\n","Hồ Chí Minh"],"o":[["\tQuận X (\n, Hồ Chí Minh","\tQuận X (\n"],["Quận X (, Hồ Chí Minh","Quận X ("],["\tQuận X (\n, Việt Nam","\tQuận X (\n"],["Quận X (, Việt Nam","Quận X ("]]}
+{"f":"key","a":["ward","Quận-10-(a))-","Ho Chi Minh"],"o":"ward|ho chi minh|quận-10-(a))-"}
+{"f":"candidates","a":["X ( )","Việt Nam"],"o":[["Quận X, Việt Nam","Quận X"],["Huyện X, Việt Nam","Huyện X"],["Thành phố X, Việt Nam","Thành phố X"]]}
+{"f":"key","a":["ward","\nThủ Đức (a) (b)​","Đà Nẵng"],"o":"ward|đà nẵng|thủ đức (a) (b)​"}
+{"f":"candidates","a":["QUẬN　Thủ　Đức　(　)","Ho Chi Minh"],"o":[["QUẬN　Thủ　Đức　(　), Ho Chi Minh","QUẬN　Thủ　Đức　(　)"],["QUẬN　Thủ　Đức, Ho Chi Minh","QUẬN　Thủ　Đức"],["QUẬN　Thủ　Đức　(　), Việt Nam","QUẬN　Thủ　Đức　(　)"],["QUẬN　Thủ　Đức, Việt Nam","QUẬN　Thủ　Đức"]]}
+{"f":"key","a":["ward","TP.\nX(a)","Ho Chi Minh"],"o":"ward|ho chi minh|tp. x(a)"}
+{"f":"candidates","a":["THỊ᠎XÃ᠎Thủ᠎Đức(a)","Việt Nam"],"o":[["Quận THỊ᠎XÃ᠎Thủ᠎Đức, Việt Nam","Quận THỊ᠎XÃ᠎Thủ᠎Đức"],["Huyện THỊ᠎XÃ᠎Thủ᠎Đức, Việt Nam","Huyện THỊ᠎XÃ᠎Thủ᠎Đức"],["Thành phố THỊ᠎XÃ᠎Thủ᠎Đức, Việt Nam","Thành phố THỊ᠎XÃ᠎Thủ᠎Đức"]]}
+{"f":"key","a":["district","TP. Quan 5 (a) (b)","Việt Nam"],"o":"district|việt nam|tp. quan 5 (a) (b)"}
+{"f":"candidates","a":["Quậ n Thủ Đức ( ) 1","Hồ Chí Minh"],"o":[["Quận Quậ n Thủ Đức ( ) 1, Hồ Chí Minh","Quận Quậ n Thủ Đức ( ) 1"],["Huyện Quậ n Thủ Đức ( ) 1, Hồ Chí Minh","Huyện Quậ n Thủ Đức ( ) 1"],["Thành phố Quậ n Thủ Đức ( ) 1, Hồ Chí Minh","Thành phố Quậ n Thủ Đức ( ) 1"],["Quận Quậ n Thủ Đức ( ) 1, Việt Nam","Quận Quậ n Thủ Đức ( ) 1"],["Huyện Quậ n Thủ Đức ( ) 1, Việt Nam","Huyện Quậ n Thủ Đức ( ) 1"],["Thành phố Quậ n Thủ Đức ( ) 1, Việt Nam","Thành phố Quậ n Thủ Đức ( ) 1"]]}
+{"f":"key","a":["district","Phú Nhuận(a)","　Đà Nẵng"],"o":"district|đà nẵng|phú nhuận(a)"}
+{"f":"candidates","a":["QuậnThủ Đức (a)) ","Việt Nam"],"o":[["Quận QuậnThủ Đức (a)), Việt Nam","Quận QuậnThủ Đức (a))"],["Huyện QuậnThủ Đức (a)), Việt Nam","Huyện QuậnThủ Đức (a))"],["Thành phố QuậnThủ Đức (a)), Việt Nam","Thành phố QuậnThủ Đức (a))"]]}
+{"f":"key","a":["ward","Quậ-n-X(a)","Việt Nam"],"o":"ward|việt nam|quậ-n-x(a)"}
+{"f":"candidates","a":["quậ n thủ đức) ","Đà   Nẵng"],"o":[["Quận quậ n thủ đức), Đà   Nẵng","Quận quậ n thủ đức)"],["Huyện quậ n thủ đức), Đà   Nẵng","Huyện quậ n thủ đức)"],["Thành phố quậ n thủ đức), Đà   Nẵng","Thành phố quậ n thủ đức)"],["Quận quậ n thủ đức), Việt Nam","Quận quậ n thủ đức)"],["Huyện quậ n thủ đức), Việt Nam","Huyện quậ n thủ đức)"],["Thành phố quậ n thủ đức), Việt Nam","Thành phố quậ n thủ đức)"]]}
+{"f":"key","a":["district","huyện X ( )","Đà Nẵng"],"o":"district|đà nẵng|huyện x ( )"}
+{"f":"candidates","a":["Huyện Quận 6 (","Hồ Chí Minh"],"o":[["Huyện Quận 6 (, Hồ Chí Minh","Huyện Quận 6 ("],["Huyện Quận 6 (, Việt Nam","Huyện Quận 6 ("]]}
+{"f":"key","a":["ward","thành phố tân bình ( )","đà nẵng"],"o":"ward|đà nẵng|thành phố tân bình ( )"}
+{"f":"candidates","a":["Thủ Đức (Phú Mỹ Hưng)","Việt Nam"],"o":[["Quận Thủ Đức, Việt Nam","Quận Thủ Đức"],["Huyện Thủ Đức, Việt Nam","Huyện Thủ Đức"],["Thành phố Thủ Đức, Việt Nam","Thành phố Thủ Đức"]]}
+{"f":"key","a":["district","TP X) ","Hồ Chí Minh"],"o":"district|hồ chí minh|tp x)"}
+{"f":"candidates","a":["Thành phố Thu Duc City ( )","Đà-Nẵng"],"o":[["Quận Thành phố Thu Duc City, Đà-Nẵng","Quận Thành phố Thu Duc City"],["Huyện Thành phố Thu Duc City, Đà-Nẵng","Huyện Thành phố Thu Duc City"],["Thành phố Thành phố Thu Duc City, Đà-Nẵng","Thành phố Thành phố Thu Duc City"],["Quận Thành phố Thu Duc City, Việt Nam","Quận Thành phố Thu Duc City"],["Huyện Thành phố Thu Duc City, Việt Nam","Huyện Thành phố Thu Duc City"],["Thành phố Thành phố Thu Duc City, Việt Nam","Thành phố Thành phố Thu Duc City"]]}
+{"f":"key","a":["district","huyện Phu Nhuan District) ","Ho Chi Minh"],"o":"district|ho chi minh|huyện phu nhuan district)"}
+{"f":"candidates","a":["Huyện Bình Thạnh (x)﻿ Σ","đà nẵng"],"o":[["Huyện Bình Thạnh (x)﻿ Σ, đà nẵng","Huyện Bình Thạnh (x)﻿ Σ"],["Huyện Bình Thạnh (x)﻿ Σ, Việt Nam","Huyện Bình Thạnh (x)﻿ Σ"]]}
+{"f":"key","a":["district","TP.  ﻿X (x)﻿","Việt Nam"],"o":"district|việt nam|tp. x (x)"}
+{"f":"candidates","a":["Thủ Đức (","Hồ Chí Minh"],"o":[["Quận Thủ Đức (, Hồ Chí Minh","Quận Thủ Đức ("],["Huyện Thủ Đức (, Hồ Chí Minh","Huyện Thủ Đức ("],["Thành phố Thủ Đức (, Hồ Chí Minh","Thành phố Thủ Đức ("],["Quận Thủ Đức (, Việt Nam","Quận Thủ Đức ("],["Huyện Thủ Đức (, Việt Nam","Huyện Thủ Đức ("],["Thành phố Thủ Đức (, Việt Nam","Thành phố Thủ Đức ("]]}
+{"f":"key","a":["district","TP Binh Tan District (","Việt Nam"],"o":"district|việt nam|tp binh tan district ("}
+{"f":"candidates","a":["Thành phố Thủ Đức ( ).","Việt Nam"],"o":[["Thành phố Thủ Đức ( )., Việt Nam","Thành phố Thủ Đức ( )."]]}
+{"f":"key","a":["ward","X (","Việt Nam"],"o":"ward|việt nam|x ("}
+{"f":"candidates","a":["TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ","Hồ Chí Minh"],"o":[["Quận TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ, Hồ Chí Minh","Quận TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ"],["Huyện TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ, Hồ Chí Minh","Huyện TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ"],["Thành phố TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ, Hồ Chí Minh","Thành phố TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ"],["Quận TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ, Việt Nam","Quận TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ"],["Huyện TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ, Việt Nam","Huyện TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ"],["Thành phố TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ, Việt Nam","Thành phố TP. Binh Tan District (Phú Mỹ Hưng)ΟΔΟΣ"]]}
+{"f":"key","a":["district","᠎THỊ XÃ X (a) (b)​","Ho Chi Minh"],"o":"district|ho chi minh|᠎thị xã x (a) (b)​"}

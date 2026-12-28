@@ -1,0 +1,362 @@
+{"f":"intent","a":"looking for sale","r":["","sell",true]}
+{"f":"imask","a":["looking","for","sale"],"r":{"mask":[true,true,true],"type":"sell"}}
+{"f":"groups","a":null,"r":[["motorbike","motorcycle","xe may","xe tay ga","xe ga","xe so"],["phone","smartphone","dien thoai"],["apartment","can ho","chung cu","condo"],["sofa","couch","ghe sofa"],["fridge","refrigerator","tu lanh"],["washing machine","may giat"],["air conditioner","aircon","may lanh","dieu hoa"],["laptop","may tinh xach tay"],["tv","television","tivi"],["bicycle","xe dap"],["helmet","mu bao hiem","non bao hiem"],["stroller","xe day"],["sai gon","saigon","ho chi minh","hcm","hcmc","tphcm"],["da nang","danang"],["ha noi","hanoi"],["nha trang","nhatrang"],["vung tau","vungtau"],["da lat","dalat"],["teacher","teaching","giao vien"]]}
+{"f":"sing","a":"cars","r":["car"]}
+{"f":"sing","a":"houses","r":["house"]}
+{"f":"sing","a":"boxes","r":["box"]}
+{"f":"sing","a":"watches","r":["watch"]}
+{"f":"sing","a":"movies","r":["movie","movy"]}
+{"f":"sing","a":"batteries","r":["batterie","battery"]}
+{"f":"sing","a":"glasses","r":["glass"]}
+{"f":"sing","a":"buses","r":["buse"]}
+{"f":"sing","a":"series","r":[]}
+{"f":"sing","a":"lens","r":[]}
+{"f":"sing","a":"plus","r":[]}
+{"f":"sing","a":"tennis","r":[]}
+{"f":"sing","a":"ties","r":["tie"]}
+{"f":"sing","a":"pies","r":["pie"]}
+{"f":"sing","a":"zzes","r":[]}
+{"f":"sing","a":"ashes","r":["ash"]}
+{"f":"sing","a":"motorbikes","r":["motorbike"]}
+{"f":"sing","a":"phones","r":["phone"]}
+{"f":"sing","a":"machines","r":["machine"]}
+{"f":"sing","a":"washing","r":[]}
+{"f":"sing","a":"apartments","r":["apartment"]}
+{"f":"sing","a":"iphone","r":[]}
+{"f":"sing","a":"tv","r":[]}
+{"f":"sing","a":"xe","r":[]}
+{"f":"sing","a":"pro","r":[]}
+{"f":"sing","a":"max","r":[]}
+{"f":"sing","a":"7","r":[]}
+{"f":"sing","a":"a","r":[]}
+{"f":"sing","a":"1.5","r":[]}
+{"f":"sing","a":"-max","r":[]}
+{"f":"sing","a":"-Cũ","r":[]}
+{"f":"sing","a":"--red","r":[]}
+{"f":"sing","a":"-","r":[]}
+{"f":"sing","a":"--","r":[]}
+{"f":"sing","a":"-x","r":[]}
+{"f":"sing","a":"-50%","r":[]}
+{"f":"sing","a":"-30","r":[]}
+{"f":"sing","a":"-1.000","r":[]}
+{"f":"sing","a":"-%","r":[]}
+{"f":"sing","a":"-💥","r":[]}
+{"f":"sing","a":"-ab!","r":[]}
+{"f":"sing","a":"!-ab","r":[]}
+{"f":"sing","a":"-(cũ)","r":[]}
+{"f":"sing","a":"t-shirt","r":[]}
+{"f":"sing","a":"%","r":[]}
+{"f":"sing","a":"_","r":[]}
+{"f":"sing","a":"a_b","r":[]}
+{"f":"sing","a":"50%","r":[]}
+{"f":"sing","a":"\\","r":[]}
+{"f":"sing","a":"a\\b","r":[]}
+{"f":"sing","a":"\"","r":[]}
+{"f":"sing","a":"'","r":[]}
+{"f":"sing","a":"’","r":[]}
+{"f":"sing","a":"“cũ”","r":[]}
+{"f":"sing","a":"(cũ)","r":[]}
+{"f":"sing","a":"used,","r":[]}
+{"f":"sing","a":"[used]","r":[]}
+{"f":"sing","a":"‘rent’","r":[]}
+{"f":"sing","a":"rent.","r":[]}
+{"f":"sing","a":"tv.","r":[]}
+{"f":"sing","a":"tv...","r":[]}
+{"f":"sing","a":".","r":[]}
+{"f":"sing","a":"...","r":[]}
+{"f":"sing","a":"?!","r":[]}
+{"f":"sing","a":"💥","r":[]}
+{"f":"sing","a":"💥💥","r":[]}
+{"f":"sing","a":"中","r":[]}
+{"f":"sing","a":"中文","r":[]}
+{"f":"sing","a":"İstanbul","r":[]}
+{"f":"sing","a":"ΟΔΟΣ","r":[]}
+{"f":"sing","a":"ſofa","r":[]}
+{"f":"sing","a":"K","r":[]}
+{"f":"sing","a":"Ａ","r":[]}
+{"f":"sing","a":"ệ","r":[]}
+{"f":"sing","a":"đ","r":[]}
+{"f":"sing","a":"Đ","r":[]}
+{"f":"sing","a":"và","r":[]}
+{"f":"sing","a":"củ","r":[]}
+{"f":"sing","a":"cũ","r":[]}
+{"f":"sing","a":"chi","r":[]}
+{"f":"sing","a":"nhà","r":[]}
+{"f":"sing","a":"trang","r":[]}
+{"f":"sing","a":"trí","r":[]}
+{"f":"sing","a":"đa","r":[]}
+{"f":"sing","a":"năng","r":[]}
+{"f":"sing","a":"hai","r":[]}
+{"f":"sing","a":"phòng","r":[]}
+{"f":"sing","a":"city","r":[]}
+{"f":"sing","a":"TP","r":[]}
+{"f":"sing","a":"TP.HCM","r":[]}
+{"f":"sing","a":"thanh","r":[]}
+{"f":"sing","a":"lý","r":[]}
+{"f":"sing","a":"motorbike","r":[]}
+{"f":"sing","a":"motorcycle","r":[]}
+{"f":"sing","a":"xe máy","r":[]}
+{"f":"sing","a":"xe tay ga","r":[]}
+{"f":"sing","a":"xe ga","r":[]}
+{"f":"sing","a":"xe số","r":[]}
+{"f":"sing","a":"мотоцикл","r":[]}
+{"f":"sing","a":"мотоциклы","r":[]}
+{"f":"sing","a":"мотобайк","r":[]}
+{"f":"sing","a":"байк","r":[]}
+{"f":"sing","a":"байки","r":[]}
+{"f":"sing","a":"байка","r":[]}
+{"f":"sing","a":"скутер","r":[]}
+{"f":"sing","a":"скутера","r":[]}
+{"f":"sing","a":"мотоцикла","r":[]}
+{"f":"sing","a":"phone","r":[]}
+{"f":"sing","a":"smartphone","r":[]}
+{"f":"sing","a":"điện thoại","r":[]}
+{"f":"sing","a":"телефон","r":[]}
+{"f":"sing","a":"телефоны","r":[]}
+{"f":"sing","a":"смартфон","r":[]}
+{"f":"sing","a":"apartment","r":[]}
+{"f":"sing","a":"căn hộ","r":[]}
+{"f":"sing","a":"chung cư","r":[]}
+{"f":"sing","a":"condo","r":[]}
+{"f":"sing","a":"квартира","r":[]}
+{"f":"sing","a":"квартиру","r":[]}
+{"f":"sing","a":"квартиры","r":[]}
+{"f":"sing","a":"квартир","r":[]}
+{"f":"sing","a":"апартаменты","r":[]}
+{"f":"sing","a":"жильё","r":[]}
+{"f":"sing","a":"sofa","r":[]}
+{"f":"sing","a":"couch","r":[]}
+{"f":"sing","a":"ghế sofa","r":[]}
+{"f":"sing","a":"диван","r":[]}
+{"f":"sing","a":"fridge","r":[]}
+{"f":"sing","a":"refrigerator","r":[]}
+{"f":"sing","a":"tủ lạnh","r":[]}
+{"f":"sing","a":"холодильник","r":[]}
+{"f":"sing","a":"washing machine","r":[]}
+{"f":"sing","a":"máy giặt","r":[]}
+{"f":"sing","a":"стиральная машина","r":[]}
+{"f":"sing","a":"стиральную машину","r":[]}
+{"f":"sing","a":"air conditioner","r":[]}
+{"f":"sing","a":"aircon","r":[]}
+{"f":"sing","a":"máy lạnh","r":[]}
+{"f":"sing","a":"điều hòa","r":[]}
+{"f":"sing","a":"кондиционер","r":[]}
+{"f":"sing","a":"laptop","r":[]}
+{"f":"sing","a":"máy tính xách tay","r":[]}
+{"f":"sing","a":"ноутбук","r":[]}
+{"f":"sing","a":"ноутбуки","r":[]}
+{"f":"sing","a":"tv","r":[]}
+{"f":"sing","a":"television","r":[]}
+{"f":"sing","a":"tivi","r":[]}
+{"f":"sing","a":"телевизор","r":[]}
+{"f":"sing","a":"bicycle","r":[]}
+{"f":"sing","a":"xe đạp","r":[]}
+{"f":"sing","a":"велосипед","r":[]}
+{"f":"sing","a":"helmet","r":[]}
+{"f":"sing","a":"mũ bảo hiểm","r":[]}
+{"f":"sing","a":"nón bảo hiểm","r":[]}
+{"f":"sing","a":"stroller","r":[]}
+{"f":"sing","a":"xe đẩy","r":[]}
+{"f":"sing","a":"sai gon","r":[]}
+{"f":"sing","a":"saigon","r":[]}
+{"f":"sing","a":"ho chi minh","r":[]}
+{"f":"sing","a":"hcm","r":[]}
+{"f":"sing","a":"hcmc","r":[]}
+{"f":"sing","a":"tphcm","r":[]}
+{"f":"sing","a":"ho chi minh city","r":[]}
+{"f":"sing","a":"tp ho chi minh","r":[]}
+{"f":"sing","a":"tp hcm","r":[]}
+{"f":"sing","a":"tp.hcm","r":[]}
+{"f":"sing","a":"сайгон","r":[]}
+{"f":"sing","a":"хошимин","r":[]}
+{"f":"sing","a":"хошимине","r":[]}
+{"f":"sing","a":"сайгоне","r":[]}
+{"f":"sing","a":"Hồ Chí Minh","r":[]}
+{"f":"sing","a":"Ho Chi Minh","r":[]}
+{"f":"sing","a":"da nang","r":[]}
+{"f":"sing","a":"danang","r":[]}
+{"f":"sing","a":"da nang city","r":[]}
+{"f":"sing","a":"tp da nang","r":[]}
+{"f":"sing","a":"дананг","r":[]}
+{"f":"sing","a":"дананге","r":[]}
+{"f":"sing","a":"đa năng","r":[]}
+{"f":"sing","a":"Đà Nẵng","r":[]}
+{"f":"sing","a":"Da Nang","r":[]}
+{"f":"sing","a":"ha noi","r":[]}
+{"f":"sing","a":"hanoi","r":[]}
+{"f":"sing","a":"hanoi city","r":[]}
+{"f":"sing","a":"ha noi city","r":[]}
+{"f":"sing","a":"tp ha noi","r":[]}
+{"f":"sing","a":"ханой","r":[]}
+{"f":"sing","a":"ханое","r":[]}
+{"f":"sing","a":"Hà Nội","r":[]}
+{"f":"sing","a":"Ha Noi","r":[]}
+{"f":"sing","a":"Hanoi","r":[]}
+{"f":"sing","a":"nha trang","r":[]}
+{"f":"sing","a":"nhatrang","r":[]}
+{"f":"sing","a":"нячанг","r":[]}
+{"f":"sing","a":"нячанге","r":[]}
+{"f":"sing","a":"nhà trang","r":[]}
+{"f":"sing","a":"nhà trắng","r":[]}
+{"f":"sing","a":"Nha Trang","r":[]}
+{"f":"sing","a":"vung tau","r":[]}
+{"f":"sing","a":"vungtau","r":[]}
+{"f":"sing","a":"вунгтау","r":[]}
+{"f":"sing","a":"Vũng Tàu","r":[]}
+{"f":"sing","a":"Vung Tau","r":[]}
+{"f":"sing","a":"da lat","r":[]}
+{"f":"sing","a":"dalat","r":[]}
+{"f":"sing","a":"далат","r":[]}
+{"f":"sing","a":"đá lát","r":[]}
+{"f":"sing","a":"Đà Lạt","r":[]}
+{"f":"sing","a":"Da Lat","r":[]}
+{"f":"sing","a":"teacher","r":[]}
+{"f":"sing","a":"teaching","r":[]}
+{"f":"sing","a":"giáo viên","r":[]}
+{"f":"sing","a":"учитель","r":[]}
+{"f":"sing","a":"преподаватель","r":[]}
+{"f":"sing","a":"bedss","r":[]}
+{"f":"sing","a":"ches","r":[]}
+{"f":"sing","a":"shes","r":[]}
+{"f":"sing","a":"xes","r":[]}
+{"f":"sing","a":"sses","r":[]}
+{"f":"sing","a":"ies","r":[]}
+{"f":"sing","a":"aies","r":["aie"]}
+{"f":"sing","a":"cases","r":["case"]}
+{"f":"sing","a":"phones","r":["phone"]}
+{"f":"sing","a":"14s","r":[]}
+{"f":"sing","a":"nhà","r":[]}
+{"f":"sing","a":"NEWS","r":[]}
+{"f":"sing","a":"cars\n","r":[]}
+{"f":"sing","a":"lens","r":[]}
+{"f":"sing","a":"news","r":[]}
+{"f":"sing","a":"series","r":[]}
+{"f":"sing","a":"species","r":[]}
+{"f":"sing","a":"canvas","r":[]}
+{"f":"sing","a":"atlas","r":[]}
+{"f":"sing","a":"gas","r":[]}
+{"f":"sing","a":"yes","r":[]}
+{"f":"sing","a":"ios","r":[]}
+{"f":"sing","a":"macos","r":[]}
+{"f":"sing","a":"chaos","r":[]}
+{"f":"sing","a":"physics","r":[]}
+{"f":"sing","a":"maths","r":[]}
+{"f":"sing","a":"mathematics","r":[]}
+{"f":"sing","a":"thanks","r":[]}
+{"f":"sing","a":"always","r":[]}
+{"f":"sing","a":"perhaps","r":[]}
+{"f":"sing","a":"whereas","r":[]}
+{"f":"ws","a":"","r":"&(t~\"\" |(t^\"\" t~\" \" t~\"-\" t~\"/\" t~\"(\" t~\",\" t~\".\" t~\"&\"))"}
+{"f":"ww","a":"","r":"&(&(t~\"\" |(t^\"\" t~\" \" t~\"-\" t~\"/\" t~\"(\" t~\",\" t~\".\" t~\"&\")) |(t$\"\" t~\" \" t~\"-\" t~\"/\" t~\")\" t~\",\" t~\".\" t~\"&\" t~\":\" t~\";\" t~\"!\" t~\"?\"))"}
+{"f":"tok","a":"","r":"&(t~\"\" |(t^\"\" t~\" \" t~\"-\" t~\"/\" t~\"(\" t~\",\" t~\".\" t~\"&\"))"}
+{"f":"end","a":".,!?;:","r":""}
+{"f":"ws","a":"xe","r":"&(t~\"xe\" |(t^\"xe\" t~\" xe\" t~\"-xe\" t~\"/xe\" t~\"(xe\" t~\",xe\" t~\".xe\" t~\"&xe\"))"}
+{"f":"ww","a":"xe","r":"&(&(t~\"xe\" |(t^\"xe\" t~\" xe\" t~\"-xe\" t~\"/xe\" t~\"(xe\" t~\",xe\" t~\".xe\" t~\"&xe\")) |(t$\"xe\" t~\"xe \" t~\"xe-\" t~\"xe/\" t~\"xe)\" t~\"xe,\" t~\"xe.\" t~\"xe&\" t~\"xe:\" t~\"xe;\" t~\"xe!\" t~\"xe?\"))"}
+{"f":"tok","a":"xe","r":"&(t~\"xe\" |(t^\"xe\" t~\" xe\" t~\"-xe\" t~\"/xe\" t~\"(xe\" t~\",xe\" t~\".xe\" t~\"&xe\"))"}
+{"f":"end","a":"xe.,!?;:","r":"xe"}
+{"f":"ws","a":"pen","r":"&(t~\"pen\" |(t^\"pen\" t~\" pen\" t~\"-pen\" t~\"/pen\" t~\"(pen\" t~\",pen\" t~\".pen\" t~\"&pen\"))"}
+{"f":"ww","a":"pen","r":"&(&(t~\"pen\" |(t^\"pen\" t~\" pen\" t~\"-pen\" t~\"/pen\" t~\"(pen\" t~\",pen\" t~\".pen\" t~\"&pen\")) |(t$\"pen\" t~\"pen \" t~\"pen-\" t~\"pen/\" t~\"pen)\" t~\"pen,\" t~\"pen.\" t~\"pen&\" t~\"pen:\" t~\"pen;\" t~\"pen!\" t~\"pen?\"))"}
+{"f":"tok","a":"pen","r":"&(t~\"pen\" |(t^\"pen\" t~\" pen\" t~\"-pen\" t~\"/pen\" t~\"(pen\" t~\",pen\" t~\".pen\" t~\"&pen\"))"}
+{"f":"end","a":"pen.,!?;:","r":"pen"}
+{"f":"ws","a":"bed","r":"&(t~\"bed\" |(t^\"bed\" t~\" bed\" t~\"-bed\" t~\"/bed\" t~\"(bed\" t~\",bed\" t~\".bed\" t~\"&bed\"))"}
+{"f":"ww","a":"bed","r":"&(&(t~\"bed\" |(t^\"bed\" t~\" bed\" t~\"-bed\" t~\"/bed\" t~\"(bed\" t~\",bed\" t~\".bed\" t~\"&bed\")) |(t$\"bed\" t~\"bed \" t~\"bed-\" t~\"bed/\" t~\"bed)\" t~\"bed,\" t~\"bed.\" t~\"bed&\" t~\"bed:\" t~\"bed;\" t~\"bed!\" t~\"bed?\"))"}
+{"f":"tok","a":"bed","r":"&(t~\"bed\" |(t^\"bed\" t~\" bed\" t~\"-bed\" t~\"/bed\" t~\"(bed\" t~\",bed\" t~\".bed\" t~\"&bed\"))"}
+{"f":"end","a":"bed.,!?;:","r":"bed"}
+{"f":"ws","a":"iphone","r":"&(t~\"iphone\" |(t^\"iphone\" t~\" iphone\" t~\"-iphone\" t~\"/iphone\" t~\"(iphone\" t~\",iphone\" t~\".iphone\" t~\"&iphone\"))"}
+{"f":"ww","a":"iphone","r":"&(&(t~\"iphone\" |(t^\"iphone\" t~\" iphone\" t~\"-iphone\" t~\"/iphone\" t~\"(iphone\" t~\",iphone\" t~\".iphone\" t~\"&iphone\")) |(t$\"iphone\" t~\"iphone \" t~\"iphone-\" t~\"iphone/\" t~\"iphone)\" t~\"iphone,\" t~\"iphone.\" t~\"iphone&\" t~\"iphone:\" t~\"iphone;\" t~\"iphone!\" t~\"iphone?\"))"}
+{"f":"tok","a":"iphone","r":"t~\"iphone\""}
+{"f":"end","a":"iphone.,!?;:","r":"iphone"}
+{"f":"ws","a":"xe may","r":"&(t~\"xe may\" |(t^\"xe may\" t~\" xe may\" t~\"-xe may\" t~\"/xe may\" t~\"(xe may\" t~\",xe may\" t~\".xe may\" t~\"&xe may\"))"}
+{"f":"ww","a":"xe may","r":"&(&(t~\"xe may\" |(t^\"xe may\" t~\" xe may\" t~\"-xe may\" t~\"/xe may\" t~\"(xe may\" t~\",xe may\" t~\".xe may\" t~\"&xe may\")) |(t$\"xe may\" t~\"xe may \" t~\"xe may-\" t~\"xe may/\" t~\"xe may)\" t~\"xe may,\" t~\"xe may.\" t~\"xe may&\" t~\"xe may:\" t~\"xe may;\" t~\"xe may!\" t~\"xe may?\"))"}
+{"f":"tok","a":"xe may","r":"&(t~\"xe may\" |(t^\"xe may\" t~\" xe may\" t~\"-xe may\" t~\"/xe may\" t~\"(xe may\" t~\",xe may\" t~\".xe may\" t~\"&xe may\"))"}
+{"f":"end","a":"xe may.,!?;:","r":"xe may"}
+{"f":"ws","a":"💥","r":"&(t~\"💥\" |(t^\"💥\" t~\" 💥\" t~\"-💥\" t~\"/💥\" t~\"(💥\" t~\",💥\" t~\".💥\" t~\"&💥\"))"}
+{"f":"ww","a":"💥","r":"&(&(t~\"💥\" |(t^\"💥\" t~\" 💥\" t~\"-💥\" t~\"/💥\" t~\"(💥\" t~\",💥\" t~\".💥\" t~\"&💥\")) |(t$\"💥\" t~\"💥 \" t~\"💥-\" t~\"💥/\" t~\"💥)\" t~\"💥,\" t~\"💥.\" t~\"💥&\" t~\"💥:\" t~\"💥;\" t~\"💥!\" t~\"💥?\"))"}
+{"f":"tok","a":"💥","r":"&(t~\"💥\" |(t^\"💥\" t~\" 💥\" t~\"-💥\" t~\"/💥\" t~\"(💥\" t~\",💥\" t~\".💥\" t~\"&💥\"))"}
+{"f":"end","a":"💥.,!?;:","r":"💥"}
+{"f":"ws","a":"💥💥","r":"&(t~\"💥💥\" |(t^\"💥💥\" t~\" 💥💥\" t~\"-💥💥\" t~\"/💥💥\" t~\"(💥💥\" t~\",💥💥\" t~\".💥💥\" t~\"&💥💥\"))"}
+{"f":"ww","a":"💥💥","r":"&(&(t~\"💥💥\" |(t^\"💥💥\" t~\" 💥💥\" t~\"-💥💥\" t~\"/💥💥\" t~\"(💥💥\" t~\",💥💥\" t~\".💥💥\" t~\"&💥💥\")) |(t$\"💥💥\" t~\"💥💥 \" t~\"💥💥-\" t~\"💥💥/\" t~\"💥💥)\" t~\"💥💥,\" t~\"💥💥.\" t~\"💥💥&\" t~\"💥💥:\" t~\"💥💥;\" t~\"💥💥!\" t~\"💥💥?\"))"}
+{"f":"tok","a":"💥💥","r":"t~\"💥💥\""}
+{"f":"end","a":"💥💥.,!?;:","r":"💥💥"}
+{"f":"ws","a":"abc","r":"&(t~\"abc\" |(t^\"abc\" t~\" abc\" t~\"-abc\" t~\"/abc\" t~\"(abc\" t~\",abc\" t~\".abc\" t~\"&abc\"))"}
+{"f":"ww","a":"abc","r":"&(&(t~\"abc\" |(t^\"abc\" t~\" abc\" t~\"-abc\" t~\"/abc\" t~\"(abc\" t~\",abc\" t~\".abc\" t~\"&abc\")) |(t$\"abc\" t~\"abc \" t~\"abc-\" t~\"abc/\" t~\"abc)\" t~\"abc,\" t~\"abc.\" t~\"abc&\" t~\"abc:\" t~\"abc;\" t~\"abc!\" t~\"abc?\"))"}
+{"f":"tok","a":"abc","r":"&(t~\"abc\" |(t^\"abc\" t~\" abc\" t~\"-abc\" t~\"/abc\" t~\"(abc\" t~\",abc\" t~\".abc\" t~\"&abc\"))"}
+{"f":"end","a":"abc.,!?;:","r":"abc"}
+{"f":"ws","a":"abcd","r":"&(t~\"abcd\" |(t^\"abcd\" t~\" abcd\" t~\"-abcd\" t~\"/abcd\" t~\"(abcd\" t~\",abcd\" t~\".abcd\" t~\"&abcd\"))"}
+{"f":"ww","a":"abcd","r":"&(&(t~\"abcd\" |(t^\"abcd\" t~\" abcd\" t~\"-abcd\" t~\"/abcd\" t~\"(abcd\" t~\",abcd\" t~\".abcd\" t~\"&abcd\")) |(t$\"abcd\" t~\"abcd \" t~\"abcd-\" t~\"abcd/\" t~\"abcd)\" t~\"abcd,\" t~\"abcd.\" t~\"abcd&\" t~\"abcd:\" t~\"abcd;\" t~\"abcd!\" t~\"abcd?\"))"}
+{"f":"tok","a":"abcd","r":"t~\"abcd\""}
+{"f":"end","a":"abcd.,!?;:","r":"abcd"}
+{"f":"ws","a":"%_\\","r":"&(t~\"%_\\\\\" |(t^\"%_\\\\\" t~\" %_\\\\\" t~\"-%_\\\\\" t~\"/%_\\\\\" t~\"(%_\\\\\" t~\",%_\\\\\" t~\".%_\\\\\" t~\"&%_\\\\\"))"}
+{"f":"ww","a":"%_\\","r":"&(&(t~\"%_\\\\\" |(t^\"%_\\\\\" t~\" %_\\\\\" t~\"-%_\\\\\" t~\"/%_\\\\\" t~\"(%_\\\\\" t~\",%_\\\\\" t~\".%_\\\\\" t~\"&%_\\\\\")) |(t$\"%_\\\\\" t~\"%_\\\\ \" t~\"%_\\\\-\" t~\"%_\\\\/\" t~\"%_\\\\)\" t~\"%_\\\\,\" t~\"%_\\\\.\" t~\"%_\\\\&\" t~\"%_\\\\:\" t~\"%_\\\\;\" t~\"%_\\\\!\" t~\"%_\\\\?\"))"}
+{"f":"tok","a":"%_\\","r":"&(t~\"%_\\\\\" |(t^\"%_\\\\\" t~\" %_\\\\\" t~\"-%_\\\\\" t~\"/%_\\\\\" t~\"(%_\\\\\" t~\",%_\\\\\" t~\".%_\\\\\" t~\"&%_\\\\\"))"}
+{"f":"end","a":"%_\\.,!?;:","r":"%_\\"}
+{"f":"intent","a":"Đà Lạt нужна телевизор мотоциклы Hanoi tp ho chi minh (работу căn hộ ‘ſofa","r":["Đà Lạt телевизор мотоциклы Hanoi tp ho chi minh căn hộ ‘ſofa","job",true]}
+{"f":"imask","a":["Đà","Lạt","нужна","телевизор","мотоциклы","Hanoi","tp","ho","chi","minh","(работу","căn","hộ","‘ſofa"],"r":{"mask":[false,false,true,false,false,false,false,false,false,false,true,false,false,false],"type":"job"}}
+{"f":"intent","a":"thuê Vung Tau used tv","r":["Vung Tau used tv","rent",true]}
+{"f":"imask","a":["thuê","Vung","Tau","used","tv"],"r":{"mask":[true,false,false,false,false],"type":"rent"}}
+{"f":"intent","a":" RENT -50% Đà Nẵng vungtau searching for đá lát 中文 квартиры tp ho chi minh ","r":["-50% Đà Nẵng vungtau đá lát 中文 квартиры tp ho chi minh","rent",true]}
+{"f":"imask","a":["","RENT","-50%","Đà","Nẵng","vungtau","searching","for","đá","lát","中文","квартиры","tp","ho","chi","minh",""],"r":{"mask":[false,true,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false],"type":"rent"}}
+{"f":"intent","a":"-\"  việc làm","r":["-\"","job",true]}
+{"f":"imask","a":["-\"","việc","làm"],"r":{"mask":[false,true,true],"type":"job"}}
+{"f":"intent","a":"жильё﻿pre owned﻿аренда﻿аренды﻿smartphone","r":["жильё pre owned smartphone","rent",true]}
+{"f":"imask","a":["жильё","pre","owned","аренда","аренды","smartphone"],"r":{"mask":[false,false,false,true,true,false],"type":"rent"}}
+{"f":"intent","a":"работу  đã qua sử dụng  looking  -max  a\\b","r":["đã qua sử dụng looking -max a\\b","job",true]}
+{"f":"imask","a":["работу","đã","qua","sử","dụng","looking","-max","a\\b"],"r":{"mask":[true,false,false,false,false,false,false,false],"type":"job"}}
+{"f":"intent","a":"used\tcủ\tthuê\tđã qua sử dụng\tснять\tsai gon","r":["used củ đã qua sử dụng sai gon","rent",true]}
+{"f":"imask","a":["used","củ","thuê","đã","qua","sử","dụng","снять","sai","gon"],"r":{"mask":[false,false,true,false,false,false,false,true,false,false],"type":"rent"}}
+{"f":"intent","a":"boxes hiring","r":["boxes","job",true]}
+{"f":"imask","a":["boxes","hiring"],"r":{"mask":[false,true],"type":"job"}}
+{"f":"intent","a":"квартир\nsearching for\nđã qua sử dụng\nработа\nfor\ntivi\na_b","r":["квартир đã qua sử dụng for tivi a_b","job",true]}
+{"f":"imask","a":["квартир","searching","for","đã","qua","sử","dụng","работа","for","tivi","a_b"],"r":{"mask":[false,true,true,false,false,false,false,true,false,false,false],"type":"job"}}
+{"f":"intent","a":"to rent снимать ДАНАНГ batteries a","r":["ДАНАНГ batteries a","rent",true]}
+{"f":"imask","a":["to","rent","снимать","ДАНАНГ","batteries","a"],"r":{"mask":[true,true,true,false,false,false],"type":"rent"}}
+{"f":"intent","a":"máy tính xách tay saigon máy lạnh LOOKING FOR rent. -sai gon 💥💥 condo đá lát","r":["máy tính xách tay saigon máy lạnh -sai gon 💥💥 condo đá lát","rent",true]}
+{"f":"imask","a":["máy","tính","xách","tay","saigon","máy","lạnh","LOOKING","FOR","rent.","-sai","gon","💥💥","condo","đá","lát"],"r":{"mask":[false,false,false,false,false,false,false,true,true,true,false,false,false,false,false,false],"type":"rent"}}
+{"f":"intent","a":"xe số\nĐà Lạt\nаренду\nfor lease","r":["xe số Đà Lạt","rent",true]}
+{"f":"imask","a":["xe","số","Đà","Lạt","аренду","for","lease"],"r":{"mask":[false,false,false,false,true,true,true],"type":"rent"}}
+{"f":"intent","a":" İSTANBUL ноутбук DA NANG 中文 аренда rental TP.HCM i am looking for нячанг﻿","r":["İSTANBUL ноутбук DA NANG 中文 TP.HCM нячанг","rent",true]}
+{"f":"imask","a":["","İSTANBUL","ноутбук","DA","NANG","中文","аренда","rental","TP.HCM","i","am","looking","for","нячанг",""],"r":{"mask":[false,false,false,false,false,false,true,true,false,true,true,true,true,false,false],"type":"rent"}}
+{"f":"intent","a":"  -50% cho thuê квартира 50% used, [rental condo　","r":["-50% квартира 50% used, condo","rent",true]}
+{"f":"imask","a":["","-50%","cho","thuê","квартира","50%","used,","[rental","condo",""],"r":{"mask":[false,false,true,true,false,false,false,true,false,false],"type":"rent"}}
+{"f":"intent","a":"helmet i need снять далат I","r":["helmet далат I","rent",true]}
+{"f":"imask","a":["helmet","i","need","снять","далат","I"],"r":{"mask":[false,true,true,true,false,false],"type":"rent"}}
+{"f":"intent","a":" телефоны lens ΟΔΟΣ sale for rent MÁY LẠNH mũ bảo hiểm đã qua sử dụng\t","r":["телефоны lens ΟΔΟΣ sale MÁY LẠNH mũ bảo hiểm đã qua sử dụng","rent",true]}
+{"f":"imask","a":["","телефоны","lens","ΟΔΟΣ","sale","for","rent","MÁY","LẠNH","mũ","bảo","hiểm","đã","qua","sử","dụng",""],"r":{"mask":[false,false,false,false,false,true,true,false,false,false,false,false,false,false,false,false,false],"type":"rent"}}
+{"f":"intent","a":"for sale　nhà　đã","r":["nhà đã","sell",true]}
+{"f":"imask","a":["for","sale","nhà","đã"],"r":{"mask":[true,true,false,false],"type":"sell"}}
+{"f":"intent","a":"i\nаренды","r":["i","rent",true]}
+{"f":"imask","a":["i","аренды"],"r":{"mask":[false,true],"type":"rent"}}
+{"f":"intent","a":"Da nang city\tvung tau\tmax\twatches\tработа\ttv.\thcm","r":["Da nang city vung tau max watches tv. hcm","job",true]}
+{"f":"imask","a":["Da","nang","city","vung","tau","max","watches","работа","tv.","hcm"],"r":{"mask":[false,false,false,false,false,false,false,true,false,false],"type":"job"}}
+{"f":"intent","a":"работа","r":["","job",true]}
+{"f":"imask","a":["работа"],"r":{"mask":[true],"type":"job"}}
+{"f":"intent","a":"jobs","r":["","job",true]}
+{"f":"imask","a":["jobs"],"r":{"mask":[true],"type":"job"}}
+{"f":"intent","a":"tuyển dụng","r":["","job",true]}
+{"f":"imask","a":["tuyển","dụng"],"r":{"mask":[true,true],"type":"job"}}
+{"f":"intent","a":"(việc làm  ищем  da nang city  -pies  i'm looking for  pre owned","r":["da nang city -pies pre owned","job",true]}
+{"f":"imask","a":["(việc","làm","ищем","da","nang","city","-pies","i'm","looking","for","pre","owned"],"r":{"mask":[true,true,true,false,false,false,false,true,true,true,false,false],"type":"job"}}
+{"f":"intent","a":"đồ cũ\njob\nдиван\nнячанге","r":["đồ cũ диван нячанге","job",true]}
+{"f":"imask","a":["đồ","cũ","job","диван","нячанге"],"r":{"mask":[false,false,true,false,false],"type":"job"}}
+{"f":"intent","a":"вакансии\t-ab!\t-купить\tđồ cũ\tI NEED\tстиральная машина","r":["-ab! -купить đồ cũ стиральная машина","job",true]}
+{"f":"imask","a":["вакансии","-ab!","-купить","đồ","cũ","I","NEED","стиральная","машина"],"r":{"mask":[true,false,false,false,false,true,true,false,false],"type":"job"}}
+{"f":"intent","a":" cần bán купить tp hcm\n","r":["tp hcm","sell",true]}
+{"f":"imask","a":["","cần","bán","купить","tp","hcm",""],"r":{"mask":[false,true,true,true,false,false,false],"type":"sell"}}
+{"f":"intent","a":"1.5﻿hand﻿hanoi city﻿купить﻿-1.000","r":["1.5 hand hanoi city -1.000","sell",true]}
+{"f":"imask","a":["1.5","hand","hanoi","city","купить","-1.000"],"r":{"mask":[false,false,false,false,true,false],"type":"sell"}}
+{"f":"intent","a":"secondhand куплю велосипед: Hanoi nhà trang","r":["secondhand велосипед: Hanoi nhà trang","sell",true]}
+{"f":"imask","a":["secondhand","куплю","велосипед:","Hanoi","nhà","trang"],"r":{"mask":[false,true,false,false,false,false],"type":"sell"}}
+{"f":"intent","a":"вунгтау 中 - vungtau for sale secondhand","r":["вунгтау 中 - vungtau secondhand","sell",true]}
+{"f":"imask","a":["вунгтау","中","-","vungtau","for","sale","secondhand"],"r":{"mask":[false,false,false,false,true,true,false],"type":"sell"}}
+{"f":"intent","a":"купить  tp hcm","r":["tp hcm","sell",true]}
+{"f":"imask","a":["купить","tp","hcm"],"r":{"mask":[true,false,false],"type":"sell"}}
+{"f":"intent","a":"cần bán --red zzes chi","r":["--red zzes chi","sell",true]}
+{"f":"imask","a":["cần","bán","--red","zzes","chi"],"r":{"mask":[true,true,false,false,false],"type":"sell"}}
+{"f":"intent","a":"куплю","r":["","sell",true]}
+{"f":"imask","a":["куплю"],"r":{"mask":[true],"type":"sell"}}
+{"f":"intent","a":"купить phone","r":["phone","sell",true]}
+{"f":"imask","a":["купить","phone"],"r":{"mask":[true,false],"type":"sell"}}
+{"f":"intent","a":"“pre owned -x xe số tivi ha noi куплю","r":["“pre owned -x xe số tivi ha noi","sell",true]}
+{"f":"imask","a":["“pre","owned","-x","xe","số","tivi","ha","noi","куплю"],"r":{"mask":[false,false,false,false,false,false,false,false,true],"type":"sell"}}
+{"f":"intent","a":" qua searching for bicycle сайгон mũ bảo hiểm tennis for sale phones вунгтау\n","r":["qua bicycle сайгон mũ bảo hiểm tennis phones вунгтау","sell",true]}
+{"f":"imask","a":["","qua","searching","for","bicycle","сайгон","mũ","bảo","hiểm","tennis","for","sale","phones","вунгтау",""],"r":{"mask":[false,false,true,true,false,false,false,false,false,false,true,true,false,false,false],"type":"sell"}}

@@ -570,6 +570,14 @@ pub fn place_only_translation(text: &str, target: &str) -> Option<String> {
     PLACES.as_ref()?.place_only(text, target)
 }
 
+/// Does this text name a place? No cap: no request's text is to be given to it uncapped.
+#[must_use]
+pub fn has_place_name(text: &str) -> bool {
+    PLACES
+        .as_ref()
+        .is_some_and(|p| !p.find(&text::nfc(text)).is_empty())
+}
+
 #[cfg(test)]
 mod tests {
     #![allow(clippy::unwrap_used, clippy::panic)]
@@ -632,6 +640,7 @@ mod tests {
                     json!([at(f.start), at(f.end), f.vi, f.en, f.id])
                 })
                 .collect();
+            assert_eq!(has_place_name(s), !spans.is_empty(), "{s}");
             let got = json!([
                 s,
                 spans,
@@ -655,10 +664,11 @@ mod tests {
     #[test]
     fn long_hostile_texts_end() {
         let started = std::time::Instant::now();
-        let places = PLACES.as_ref().unwrap();
-        let found = |s: String| !places.find(&text::nfc(&s)).is_empty();
-        assert!(found(format!("{}! Hòa Bình", "a".repeat(200_000))));
-        assert!(found(format!(
+        assert!(has_place_name(&format!(
+            "{}! Hòa Bình",
+            "a".repeat(200_000)
+        )));
+        assert!(has_place_name(&format!(
             "{}{}",
             "Thái Bình Dương ".repeat(5000),
             "Thủ Đức ".repeat(5000)

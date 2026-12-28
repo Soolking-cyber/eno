@@ -1,0 +1,14 @@
+[
+ "TRUNCATE \"Profile\", \"Seller\", \"ApiKey\", \"Notification\", \"Listing\", \"Category\", kv_store, rl_window CASCADE",
+ "INSERT INTO \"Profile\"(id, \"unsubscribeToken\", \"accountType\", \"enforcementState\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000001', '00000000-0000-4000-8000-000000000001', 'business', 'good_standing', now())",
+ "INSERT INTO \"Profile\"(id, \"unsubscribeToken\", \"accountType\", \"enforcementState\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000002', 'personal', 'good_standing', now())",
+ "INSERT INTO \"Profile\"(id, \"unsubscribeToken\", \"accountType\", \"enforcementState\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000003', 'business', 'held', now())",
+ "INSERT INTO \"Seller\"(id, name, \"ownerId\") VALUES ('s1', 'Shop s1', '00000000-0000-4000-8000-000000000001')",
+ "INSERT INTO \"Seller\"(id, name, \"ownerId\") VALUES ('s2', 'Shop s2', '00000000-0000-4000-8000-000000000002')",
+ "INSERT INTO \"Seller\"(id, name, \"ownerId\") VALUES ('s3', 'Shop s3', '00000000-0000-4000-8000-000000000003')",
+ "INSERT INTO \"Category\"(id, name, \"nameVi\", slug, icon, color) VALUES ('c1', 'c', 'c', 'c', 'c', 'c')",
+ "INSERT INTO \"Listing\"(id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", status, \"updatedAt\") VALUES ('l1', 't', 'd', 1, 'l', 'c', '[]', 'c1', 's1', 'active', now())",
+ "INSERT INTO \"Listing\"(id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", status, \"updatedAt\") VALUES ('l2', 't', 'd', 1, 'l', 'c', '[]', 'c1', 's1', 'removed', now())",
+ "INSERT INTO \"Listing\"(id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", status, \"updatedAt\") VALUES ('l3', 't', 'd', 1, 'l', 'c', '[]', 'c1', 's2', 'active', now())",
+ "INSERT INTO \"Listing\"(id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", status, \"updatedAt\") VALUES ('l4', 't', 'd', 1, 'l', 'c', '[]', 'c1', 's1', 'hidden', now())"
+]

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { asRust, lint, tokens, updatedAtTables } from './sql-lint.mjs'
+import { asRust, CONSTANT_SQL, lint, testFiles, tokens, updatedAtTables } from './sql-lint.mjs'
 
 const TABLES = new Set(['Listing'])
 const rules = (src) => lint(src, TABLES).map((f) => f.rule)
@@ -25,11 +25,73 @@ test('comments and strings are not code', () => {
   assert.deepEqual(tokens('r#"a "quoted" b"# x').map((t) => t.text), ['a "quoted" b', 'x'])
 })
 
+test('a push is free on what the file makes or types as a list, and nowhere else', () => {
+  for (const src of ['fn f(out: &mut Vec<String>) { out.push(name); }', 'let mut out: Vec<u8> = read(); out.push(b);', 'row.names.push(name);', 'push(name);'])
+    assert.deepEqual(rules(`use sqlx::QueryBuilder; ${src}`), [], src)
+  for (const src of ['fn f(q: &mut QueryBuilder<Postgres>) { q.push(name); }', 'let q = start(); q.push(name);', 'struct S { q: QueryBuilder<Postgres> } self.q.push(name);', 'let mut q = Vec::new(); fn f(q: &mut QueryBuilder<Postgres>) { q.push(name); }', 'q.push_bind(a).push(name);'])
+    assert.deepEqual(rules(`use sqlx::QueryBuilder; ${src}`), ['built-sql'], src)
+})
+
+test('a constant of the source is as good as a literal, a variable is not', () => {
+  for (const arg of ['COLUMNS', 'feed::COLUMNS', 'format!("SELECT {COLUMNS} FROM t WHERE a = \'{{}}\'")', 'if up { " ASC" } else { " DESC" }'])
+    assert.deepEqual(rules(`use sqlx::QueryBuilder; q.push(${arg});`), [], arg)
+  for (const arg of ['columns', 'format!("SELECT {columns}")', 'format!("{COLUMNS} {}", x)', 'COLUMNS.to_owned() + x', 'if up { " ASC" } else { x }'])
+    assert.deepEqual(rules(`use sqlx::QueryBuilder; q.push(${arg});`), ['built-sql'], arg)
+  assert.deepEqual(rules('use sqlx::AssertSqlSafe; sqlx::query(AssertSqlSafe(format!("SELECT {COLUMNS} FROM t")))'), [])
+})
+
+test('what is built for tests only may do all of it, and nothing else may', () => {
+  const bad = 'sqlx::raw_sql(AssertSqlSafe(x));'
+  assert.deepEqual(rules(`#[cfg(test)]\n#[allow(clippy::unwrap_used)]\nmod tests { fn a() { ${bad} } }`), [])
+  assert.deepEqual(rules(`#[cfg(test)]\npub(crate) async fn a(x: [u8; 2]) { ${bad} }`), [])
+  assert.deepEqual(rules(`#[cfg(test)]\nmod tests { fn a() {} }\nfn b() { ${bad} }`), ['session', 'built-sql'])
+  assert.deepEqual(rules(`#[cfg(test)]\nuse a::b;\nfn b() { ${bad} }`), ['session', 'built-sql'])
+  for (const cfg of ['not(test)', 'any(test, feature = "x")', 'feature = "test"']) assert.deepEqual(rules(`#[cfg(${cfg})]\nfn b() { ${bad} }`), ['session', 'built-sql'], cfg)
+  const src = (name) => `/r/crates/a/src/${name}`
+  const files = testFiles({
+    [src('lib.rs')]: 'mod x;\n#[cfg(test)]\nmod seed;\nmod y_tests;',
+    [src('x.rs')]: '#[cfg(test)]\n#[path = "x_tests.rs"]\nmod tests;\n#[cfg(test)]\nmod inner;',
+    [src('x_tests.rs')]: '#[path = "x_more.rs"]\nmod more;', [src('x_more.rs')]: '', [src('x/inner.rs')]: '', [src('seed.rs')]: '', [src('y_tests.rs')]: bad,
+    '/r/crates/a/tests/all.rs': '',
+  })
+  assert.deepEqual([...files].map((f) => f.replace('/r/crates/a/', '')).sort(), ['src/seed.rs', 'src/x/inner.rs', 'src/x_more.rs', 'src/x_tests.rs', 'tests/all.rs'])
+})
+
+test('every exception says why', () => {
+  for (const [file, { count, seal, why }] of Object.entries(CONSTANT_SQL)) assert.ok(/^rust\/crates\/.*\.rs$/.test(file) && count > 0 && /^[0-9a-f]{12}$/.test(seal) && why.length > 10, file)
+})
+
+test('a test-only field, variant or arm frees only itself', () => {
+  const after = 'fn b() { sqlx::query(AssertSqlSafe(user)) }'
+  for (const before of ['struct S { #[cfg(test)] seen: u32 }', 'struct S { #[cfg(test)] pub seen: u32, a: u8 }', 'enum E { A, #[cfg(test)] B }', 'fn m() { match x { #[cfg(test)] 1 => 2, _ => 3 } }'])
+    assert.deepEqual(rules(`${before} ${after}`), ['built-sql'], before)
+  assert.deepEqual(rules('#[cfg(test)] fn a<A, B>() { sqlx::query(AssertSqlSafe(user)) }'), [])
+})
+
+test('a file the service names too is no test', () => {
+  const sources = { '/r/crates/a/src/lib.rs': 'mod queries; #[cfg(test)] mod only;', '/r/crates/a/src/queries.rs': '', '/r/crates/a/src/only.rs': '', '/r/crates/a/tests/a.rs': '#[path = "../src/queries.rs"] mod queries;' }
+  assert.deepEqual([...testFiles(sources)].sort(), ['/r/crates/a/src/only.rs', '/r/crates/a/tests/a.rs'])
+})
+
+test('a list in one function says nothing about a pattern in another', () => {
+  assert.deepEqual(rules('fn a() { let mut q = Vec::new(); } fn b() -> QueryBuilder<Postgres> { if let Some(mut q) = c() { q.push(user) } }'), ['built-sql'])
+})
+
+test('another name for a banned word or a builder is no way around', () => {
+  assert.deepEqual(rules('use sqlx::AssertSqlSafe as Raw; fn a() { sqlx::query(Raw(user)) }'), ['built-sql'])
+  assert.deepEqual(rules('use sqlx::QueryBuilder as Q;'), ['built-sql'])
+  for (const type of ['struct Q(QueryBuilder<Postgres>); impl Q { fn a(&mut self) { self.0.push(user); } }', 'struct Q { q: Option<QueryBuilder<Postgres>> } impl Q { fn a(&mut self) { self.q.push(user); } }', 'type B = QueryBuilder<Postgres>; struct Q { q: B } impl Q { fn a(&mut self) { self.q.push(user); } }'])
+    assert.deepEqual(rules(type), ['built-sql'], type)
+})
+
 test('refuses a star, also after RETURNING and an alias', () => {
   assert.deepEqual(rules('sqlx::query("SELECT * FROM t")'), ['star'])
   assert.deepEqual(rules('sqlx::query(r#"SELECT l.* FROM "Listing" l"#)'), ['star'])
   assert.deepEqual(rules('sqlx::query("DELETE FROM t RETURNING *")'), ['star'])
   assert.deepEqual(rules('sqlx::query(r#"SELECT l.id, s.* FROM "Listing" l JOIN "Seller" s ON true"#)'), ['star'])
+  assert.deepEqual(rules('sqlx::query("SELECT * FROM (SELECT a FROM t) x JOIN unnest($1::text[]) u ON true")'), [])
+  assert.deepEqual(rules('sqlx::query("SELECT * FROM unnest($1::text[])")'), [])
+  assert.deepEqual(rules(`sqlx::query(r#"SELECT u.* FROM (SELECT 1) x JOIN "Listing" u ON true"#)`), ['star'])
   assert.deepEqual(rules('sqlx::query("SELECT a, 2 * b FROM t")'), [])
   assert.deepEqual(rules('sqlx::query("SELECT count(*) FROM t")'), [])
   assert.deepEqual(rules(asRust('SELECT\n  l.*\nFROM "Listing" l')), ['star'])

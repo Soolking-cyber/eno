@@ -276,8 +276,8 @@ fn begins_with_code(text: &str, code: &str) -> bool {
 }
 
 /// Whether a code of [`codes_in`] stands in a translation, and not as a part of a longer one.
-#[cfg(test)]
-fn keeps_code(hypothesis: &str, code: &str) -> bool {
+#[must_use]
+pub fn keeps_code(hypothesis: &str, code: &str) -> bool {
     keeps_codes(hypothesis, &[code])
 }
 

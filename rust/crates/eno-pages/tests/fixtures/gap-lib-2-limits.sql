@@ -1,0 +1,4 @@
+INSERT INTO "ForumPost" (id, "communitySlug", "authorName", kind, flair, "flairVi", title, body, location, status, pinned, official, score, "createdAt", "updatedAt")
+SELECT 'n' || i, (ARRAY['help-buying', 'help-account', 'vietnam-travel'])[i % 3 + 1], 'n', 'guide', 'F', 'Fv', 't', 'B', 'all', CASE WHEN i % 17 = 9 THEN 'hidden' ELSE 'published' END, i % 23 = 4, true, i * 5 % 7, timestamp '2026-03-01' + (i * 37 % 150) * interval '1 hour', '2026-04-01' FROM generate_series(0, 149) i;
+INSERT INTO "ForumComment" (id, "postId", "authorName", body, status, helpful, score, "createdAt", "updatedAt")
+SELECT 'k' || i, 'n0', 'n', 'b', CASE WHEN i % 19 = 9 THEN 'hidden' ELSE 'published' END, i % 29 = 4, i * 5 % 7, timestamp '2026-03-01' + (i * 37 % 250) * interval '1 hour', '2026-04-01' FROM generate_series(0, 249) i;

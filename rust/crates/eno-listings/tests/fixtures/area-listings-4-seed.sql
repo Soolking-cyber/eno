@@ -1,0 +1,17 @@
+TRUNCATE "Listing", "TeacherProfile", "TeacherPrivate", "Seller", "Profile", "Category", publish_funnel CASCADE;
+INSERT INTO "Category" (id, slug, name, "nameVi", icon, color) VALUES ('c', 'teachers', 'n', 'n', 'i', 'c');
+INSERT INTO "Profile" (id, "unsubscribeToken", "updatedAt") VALUES ('00000000-0000-0000-0000-000000000090', 't90', '2026-01-02 03:04:05.006');
+INSERT INTO "Profile" (id, "unsubscribeToken", "updatedAt") VALUES ('00000000-0000-0000-0000-000000000091', 't91', '2026-01-02 03:04:05.006');
+INSERT INTO "Profile" (id, "unsubscribeToken", "updatedAt") VALUES ('00000000-0000-0000-0000-000000000092', 't92', '2026-01-02 03:04:05.006');
+INSERT INTO "Profile" (id, "unsubscribeToken", "updatedAt") VALUES ('00000000-0000-0000-0000-000000000093', 't93', '2026-01-02 03:04:05.006');
+INSERT INTO "Seller" (id, name, "ownerId") VALUES ('mine', 'n', '00000000-0000-0000-0000-000000000091');
+INSERT INTO "Seller" (id, name, "ownerId") VALUES ('theirs', 'n', '00000000-0000-0000-0000-000000000092');
+INSERT INTO "Listing" (id, title, description, price, location, city, images, "categoryId", "sellerId", "updatedAt", status, "identityMarkNotice", "savedCount") VALUES ('own-active', 't', 'd', 1, 'x', 'x', '[]', 'c', 'mine', '2026-01-02 03:04:05.006', 'active', NULL, 0);
+INSERT INTO "Listing" (id, title, description, price, location, city, images, "categoryId", "sellerId", "updatedAt", status, "identityMarkNotice", "savedCount") VALUES ('own-sold', 't', 'd', 1, 'x', 'x', '[]', 'c', 'mine', '2026-01-02 03:04:05.006', 'sold', NULL, 0);
+INSERT INTO "Listing" (id, title, description, price, location, city, images, "categoryId", "sellerId", "updatedAt", status, "identityMarkNotice", "savedCount") VALUES ('own-hidden', 't', 'd', 1, 'x', 'x', '[]', 'c', 'mine', '2026-01-02 03:04:05.006', 'hidden', NULL, 0);
+INSERT INTO "Listing" (id, title, description, price, location, city, images, "categoryId", "sellerId", "updatedAt", status, "identityMarkNotice", "savedCount") VALUES ('own-removed', 't', 'd', 1, 'x', 'x', '[]', 'c', 'mine', '2026-01-02 03:04:05.006', 'removed', NULL, 0);
+INSERT INTO "Listing" (id, title, description, price, location, city, images, "categoryId", "sellerId", "updatedAt", status, "identityMarkNotice", "savedCount") VALUES ('their-active', 't', 'd', 1, 'x', 'x', '[]', 'c', 'theirs', '2026-01-02 03:04:05.006', 'active', NULL, 0);
+INSERT INTO "Listing" (id, title, description, price, location, city, images, "categoryId", "sellerId", "updatedAt", status, "identityMarkNotice", "savedCount") VALUES ('their-removed', 't', 'd', 1, 'x', 'x', '[]', 'c', 'theirs', '2026-01-02 03:04:05.006', 'removed', NULL, 0);
+INSERT INTO "Listing" (id, title, description, price, location, city, images, "categoryId", "sellerId", "updatedAt", status, "identityMarkNotice", "savedCount") VALUES ('own-Removed', 't', 'd', 1, 'x', 'x', '[]', 'c', 'mine', '2026-01-02 03:04:05.006', 'Removed', NULL, 0);
+INSERT INTO "Listing" (id, title, description, price, location, city, images, "categoryId", "sellerId", "updatedAt", status, "identityMarkNotice", "savedCount") VALUES ('count', 't', 'd', 1, 'x', 'x', '[]', 'c', 'mine', '2026-01-02 03:04:05.006', 'active', NULL, 1);
+INSERT INTO "Listing" (id, title, description, price, location, city, images, "categoryId", "sellerId", "updatedAt", status, "identityMarkNotice", "savedCount") VALUES ('zero', 't', 'd', 1, 'x', 'x', '[]', 'c', 'mine', '2026-01-02 03:04:05.006', 'active', NULL, 0)

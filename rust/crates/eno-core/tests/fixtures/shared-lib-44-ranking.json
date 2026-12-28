@@ -1,0 +1,507 @@
+{
+ "setup": [
+  "TRUNCATE \"Listing\", \"Conversation\", \"Seller\", \"Profile\", \"Category\", \"TrustEvent\", \"Report\", \"MessageReaction\" CASCADE",
+  "INSERT INTO \"Profile\" (id, \"unsubscribeToken\", \"updatedAt\", \"createdAt\") SELECT ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid, 't' || n, now(), now() - interval '400 days' FROM generate_series(1, 40) n",
+  "INSERT INTO \"Category\" (id, slug, name, \"nameVi\", icon, color) VALUES ('c', 'c', 'n', 'n', 'i', 'c')",
+  "UPDATE \"Profile\" SET \"lastSeenAt\" = now() - interval '29 days 23 hours' WHERE id = '00000000-0000-4000-8000-000000000001'",
+  "UPDATE \"Profile\" SET \"lastSeenAt\" = now() - interval '30 days 1 hour' WHERE id IN ('00000000-0000-4000-8000-000000000002', '00000000-0000-4000-8000-000000000003', '00000000-0000-4000-8000-000000000004')",
+  "UPDATE \"Profile\" SET \"lastSeenAt\" = NULL WHERE id IN ('00000000-0000-4000-8000-000000000005', '00000000-0000-4000-8000-000000000006')",
+  "INSERT INTO \"Seller\" (id, name, \"ownerId\") VALUES ('s0', 'n', NULL), ('s1', 'n', '00000000-0000-4000-8000-000000000001'), ('s2', 'n', '00000000-0000-4000-8000-000000000002'), ('s3', 'n', '00000000-0000-4000-8000-000000000003'), ('s4', 'n', '00000000-0000-4000-8000-000000000004'), ('s5', 'n', '00000000-0000-4000-8000-000000000005'), ('s6', 'n', '00000000-0000-4000-8000-000000000006'), ('big', 'n', NULL)",
+  "INSERT INTO \"Conversation\" (id, \"buyerProfileId\", \"sellerId\", \"lastMessageAt\") VALUES ('v', '00000000-0000-4000-8000-000000000009', 's1', now())",
+  "INSERT INTO \"Message\" (id, \"conversationId\", \"senderProfileId\", body, \"createdAt\") VALUES ('m3', 'v', '00000000-0000-4000-8000-000000000003', 'x', now() - interval '29 days 23 hours'), ('m4', 'v', '00000000-0000-4000-8000-000000000004', 'x', now() - interval '30 days 1 hour'), ('m5', 'v', '00000000-0000-4000-8000-000000000005', 'x', now())",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('t0', 't', 'd', 1, 'x', 'x', '[]', 'c', 's0', '2026-01-01', 60, now() - interval '0 days', false, 0, 0, 'teacher', 'active', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('t1', 't', 'd', 1, 'x', 'x', '[]', 'c', 's1', '2026-01-01', 70, now() - interval '1 days', false, 0, 0, 'teacher', 'active', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('t2', 't', 'd', 1, 'x', 'x', '[]', 'c', 's2', '2026-01-01', 80, now() - interval '2 days', false, 0, 0, 'teacher', 'active', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('t3', 't', 'd', 1, 'x', 'x', '[]', 'c', 's3', '2026-01-01', 90, now() - interval '3 days', false, 0, 0, 'teacher', 'active', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('t4', 't', 'd', 1, 'x', 'x', '[]', 'c', 's4', '2026-01-01', 100, now() - interval '4 days', false, 0, 0, 'teacher', 'active', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('t5', 't', 'd', 1, 'x', 'x', '[]', 'c', 's5', '2026-01-01', 110, now() - interval '5 days', false, 0, 0, 'teacher', 'active', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('t6', 't', 'd', 1, 'x', 'x', '[]', 'c', 's6', '2026-01-01', 120, now() - interval '6 days', false, 0, 0, 'teacher', 'active', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('a', 't', 'd', 1, 'x', 'x', '[]', 'c', 's1', '2026-01-01', 75, now() - interval '14 days', false, 500, 3, 'sell', 'active', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('b', 't', 'd', 1, 'x', 'x', '[]', 'c', 's1', '2026-01-01', 85, now() - interval '30 days', true, 2500, 40, 'sell', 'active', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('c', 't', 'd', 1, 'x', 'x', '[]', 'c', 's1', '2026-01-01', 0, now() - interval '0 days', false, 0, 0, 'sell', 'sold', false, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('d', 't', 'd', 1, 'x', 'x', '[]', 'c', 's1', '2026-01-01', 150, now() - interval '-3 days', false, 0, 0, 'sell', 'active', false, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('e', 't', 'd', 1, 'x', 'x', '[]', 'c', 's2', '2026-01-01', 49, now() - interval '400 days', false, -5, -2, 'sell', 'active', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('o''k', 't', 'd', 1, 'x', 'x', '[]', 'c', 's2', '2026-01-01', 120, now() - interval '0 days', true, 0, 0, 'sell', 'reserved', true, -9)",
+  "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", \"sellerTrustScore\", \"postedAt\", featured, views, \"contactCount\", \"listingType\", status, verified, \"rankScore\") VALUES ('é', 't', 'd', 1, 'x', 'x', '[]', 'c', 's2', '2026-01-01', 51, now() - interval '1 hour', false, 0, 0, 'rent', 'active', true, -9)"
+ ],
+ "steps": [
+  {
+   "call": "one",
+   "args": [
+    "a"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "a": 0.333334731663586
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "b"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "b": 0.678288582459852
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "c"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "c": 0.14999999093812
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "d"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "d": 0.75
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "e"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "e": 5.85703009976492e-14
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "o'k"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "o'k": 0.899999986295387
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "é"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "é": 0.158125648782368
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "t0"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "t0": -1.76428573887091
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "t1"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "t1": 0.311087964556405
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "t2"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "t2": -1.61282548135278
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "t3"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "t3": 0.463924782263016
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "t4"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "t4": -1.45870699933094
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "t5"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "t5": 0.619236573737911
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "t6"
+   ],
+   "logged": [],
+   "changed": 1,
+   "rows": {
+    "t6": -1.30228416172321
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    ""
+   ],
+   "logged": [],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "one",
+   "args": [
+    "missing"
+   ],
+   "logged": [],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "one",
+   "args": [
+    "nul\u0000"
+   ],
+   "logged": [
+    "ranking.recompute"
+   ],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "many",
+   "args": [
+    [],
+    null
+   ],
+   "logged": [],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "many",
+   "args": [
+    [
+     "a",
+     "b",
+     "c",
+     "d",
+     "e",
+     "a",
+     "none"
+    ],
+    null
+   ],
+   "logged": [],
+   "changed": 4,
+   "rows": {
+    "a": 0.33333471825629,
+    "b": 0.678288578531421,
+    "d": 0.75,
+    "e": 5.85702902390858e-14
+   }
+  },
+  {
+   "call": "many",
+   "args": [
+    [
+     "a",
+     "e",
+     "o'k",
+     "t1"
+    ],
+    ""
+   ],
+   "logged": [],
+   "changed": 3,
+   "rows": {
+    "a": 0.333334717341838,
+    "e": 5.85702892684827e-14,
+    "t1": 0.311087943900995
+   }
+  },
+  {
+   "call": "many",
+   "args": [
+    [
+     "a",
+     "e",
+     "c",
+     "t1"
+    ],
+    "s1"
+   ],
+   "logged": [],
+   "changed": 2,
+   "rows": {
+    "a": 0.333334716591481,
+    "t1": 0.311087942001923
+   }
+  },
+  {
+   "call": "many",
+   "args": [
+    [
+     "a",
+     "e"
+    ],
+    "nobody"
+   ],
+   "logged": [],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "seller",
+   "args": [
+    "s1"
+   ],
+   "logged": [],
+   "changed": 4,
+   "rows": {
+    "a": 0.333334715335518,
+    "b": 0.678288577599968,
+    "d": 0.75,
+    "t1": 0.311087938823218
+   }
+  },
+  {
+   "call": "seller",
+   "args": [
+    "s2"
+   ],
+   "logged": [],
+   "changed": 3,
+   "rows": {
+    "e": 5.8570286393038e-14,
+    "é": 0.158125615740113,
+    "t2": -1.61282550515751
+   }
+  },
+  {
+   "call": "seller",
+   "args": [
+    ""
+   ],
+   "logged": [],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "sweep",
+   "args": [],
+   "touched": 11,
+   "logged": [],
+   "changed": 11,
+   "rows": {
+    "a": 0.333334713183351,
+    "b": 0.678288576913628,
+    "e": 5.8570284854648e-14,
+    "é": 0.158125611811966,
+    "t0": -1.76428577423449,
+    "t1": 0.311087933376318,
+    "t2": -1.61282550857289,
+    "t3": 0.463924758223745,
+    "t4": -1.45870702046726,
+    "t5": 0.619236555290127,
+    "t6": -1.30228417783824
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "a"
+   ],
+   "before": [
+    "ALTER TABLE \"Listing\" ADD CONSTRAINT unit_44 CHECK (id NOT IN ('L00700', 'a') OR \"rankScore\" = -9) NOT VALID"
+   ],
+   "after": [
+    "ALTER TABLE \"Listing\" DROP CONSTRAINT unit_44"
+   ],
+   "logged": [
+    "ranking.recompute"
+   ],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "many",
+   "args": [
+    [
+     "a",
+     "b"
+    ],
+    null
+   ],
+   "before": [
+    "ALTER TABLE \"Listing\" ADD CONSTRAINT unit_44 CHECK (id NOT IN ('L00700', 'a') OR \"rankScore\" = -9) NOT VALID"
+   ],
+   "after": [
+    "ALTER TABLE \"Listing\" DROP CONSTRAINT unit_44"
+   ],
+   "logged": [
+    "ranking.recomputeForListings"
+   ],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "seller",
+   "args": [
+    "s1"
+   ],
+   "before": [
+    "ALTER TABLE \"Listing\" ADD CONSTRAINT unit_44 CHECK (id NOT IN ('L00700', 'a') OR \"rankScore\" = -9) NOT VALID"
+   ],
+   "after": [
+    "ALTER TABLE \"Listing\" DROP CONSTRAINT unit_44"
+   ],
+   "logged": [
+    "ranking.recomputeForSeller"
+   ],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "sweep",
+   "args": [],
+   "before": [
+    "ALTER TABLE \"Listing\" ADD CONSTRAINT unit_44 CHECK (id NOT IN ('L00700', 'a') OR \"rankScore\" = -9) NOT VALID"
+   ],
+   "after": [
+    "ALTER TABLE \"Listing\" DROP CONSTRAINT unit_44"
+   ],
+   "error": "rank sweep: 1 of 1 batches failed (0 rows re-scored)",
+   "logged": [],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "sweep",
+   "args": [],
+   "before": [
+    "INSERT INTO \"Listing\" (id, title, description, price, location, city, images, \"categoryId\", \"sellerId\", \"updatedAt\", verified, \"rankScore\") SELECT 'L' || lpad(n::text, 5, '0'), 't', 'd', 1, 'x', 'x', '[]', 'c', 'big', '2026-01-01', n <> 5, -9 FROM generate_series(1, 1230) n"
+   ],
+   "touched": 1240,
+   "logged": [],
+   "changed": 1240,
+   "rows": {
+    "a": 0.333334684383299,
+    "b": 0.678288567729102,
+    "e": 5.8570254286158e-14,
+    "é": 0.158125533757957,
+    "t0": -1.7642858962365,
+    "t1": 0.311087819784787,
+    "t2": -1.61282561433373,
+    "t3": 0.463924659753757,
+    "t4": -1.458707112149,
+    "t5": 0.619236469928669,
+    "t6": -1.30228425731512
+   }
+  },
+  {
+   "call": "sweep",
+   "args": [],
+   "before": [
+    "ALTER TABLE \"Listing\" ADD CONSTRAINT unit_44 CHECK (id NOT IN ('L00700', 'a') OR \"rankScore\" = -9) NOT VALID"
+   ],
+   "after": [
+    "ALTER TABLE \"Listing\" DROP CONSTRAINT unit_44"
+   ],
+   "error": "rank sweep: 2 of 3 batches failed (240 rows re-scored)",
+   "logged": [],
+   "changed": 240,
+   "rows": {
+    "t0": -1.76428597605285,
+    "t1": 0.311087745470753,
+    "t2": -1.61282568352476,
+    "t3": 0.463924595332563,
+    "t4": -1.45870717212918,
+    "t5": 0.619236414083359,
+    "t6": -1.3022843093106
+   }
+  },
+  {
+   "call": "one",
+   "args": [
+    "a"
+   ],
+   "before": [
+    "ALTER TABLE \"Listing\" RENAME COLUMN \"rankScore\" TO unit_44"
+   ],
+   "after": [
+    "ALTER TABLE \"Listing\" RENAME COLUMN unit_44 TO \"rankScore\""
+   ],
+   "logged": [
+    "ranking.recompute"
+   ],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "sweep",
+   "args": [],
+   "before": [
+    "ALTER TABLE \"Listing\" RENAME COLUMN \"rankScore\" TO unit_44"
+   ],
+   "after": [
+    "ALTER TABLE \"Listing\" RENAME COLUMN unit_44 TO \"rankScore\""
+   ],
+   "error": "rank sweep: 3 of 3 batches failed (0 rows re-scored)",
+   "logged": [],
+   "changed": 0,
+   "rows": {}
+  },
+  {
+   "call": "sweep",
+   "args": [],
+   "before": [
+    "UPDATE \"Listing\" SET status = 'expired'"
+   ],
+   "touched": 0,
+   "logged": [],
+   "changed": 0,
+   "rows": {}
+  }
+ ]
+}

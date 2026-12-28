@@ -1,0 +1,8 @@
+{
+  "status": 200,
+  "headers": {
+    "cache-control": "public, max-age=86400",
+    "content-type": "text/plain; charset=utf-8"
+  },
+  "body": "google.com, pub-8024177228787683, DIRECT, f08c47fec0942fa0\n"
+}

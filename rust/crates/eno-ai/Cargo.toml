@@ -12,11 +12,14 @@ workspace = true
 axum = { version = "0.8.9", default-features = false }
 aws-lc-rs = "1"
 eno-base = { path = "../eno-base" }
+eno-bridge = { path = "../eno-bridge" }
 eno-core = { path = "../eno-core" }
 eno-db = { path = "../eno-db" }
 eno-fetch = { path = "../eno-fetch" }
 eno-guard = { path = "../eno-guard" }
+eno-rules = { path = "../eno-rules" }
 futures-util = { version = "0.3", default-features = false }
+indexmap = { version = "2", features = ["serde"] }
 js-compat = { path = "../js-compat" }
 regress = "0.12"
 serde = { version = "1", features = ["derive"] }
@@ -27,6 +30,4 @@ time = "0.3"
 tokio = { version = "1.55.0", features = ["rt", "time", "macros"] }
 tokio-util = "0.7"
 tracing = "0.1.45"
-
-[dev-dependencies]
-tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt", "test-util", "time"] }
+uuid = { version = "1", features = ["serde"] }

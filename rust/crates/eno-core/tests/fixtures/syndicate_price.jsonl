@@ -1,0 +1,656 @@
+{"price":"1000000000000000","currency":"đ","type":null,"unit":null,"out":"đ1.000.000.000.000.000"}
+{"price":"1e+21","currency":"$","type":null,"unit":"VND/month","out":"$1.000.000.000.000.000.000.000"}
+{"price":"45000000","currency":"$","type":null,"unit":"service","out":"$45.000.000"}
+{"price":"-1","currency":"VND","type":null,"unit":"vnd/day","out":"VND-1"}
+{"price":"150000","currency":"VND","type":null,"unit":"USD/day","out":"VND150.000"}
+{"price":"-0.5","currency":"A$","type":null,"unit":"VND","out":"A$-0"}
+{"price":"-2.5","currency":"","type":null,"unit":"VND/day","out":"-2"}
+{"price":"0.5","currency":"A$","type":null,"unit":"VNDmonth","out":"A$1"}
+{"price":"-Infinity","currency":"","type":null,"unit":"VND/VND","out":"-∞"}
+{"price":"45000000","currency":"","type":"","unit":null,"out":"45.000.000"}
+{"price":"-0","currency":"","type":"","unit":"VND/hour","out":"-0"}
+{"price":"-2.5","currency":"VND","type":"","unit":"month","out":"VND-2"}
+{"price":"1234567.89","currency":"₫","type":"","unit":"VND/ day ","out":"1.234.568 đ"}
+{"price":"-0","currency":"₫","type":"","unit":"year","out":"-0 đ"}
+{"price":"150000","currency":"₫","type":"sell","unit":"VND/","out":"150.000 đ"}
+{"price":"0.4","currency":"A$","type":"sell","unit":"VND/service","out":"A$0"}
+{"price":"1000000000000000","currency":"A$","type":"sell","unit":"VND//day","out":"A$1.000.000.000.000.000"}
+{"price":"-1","currency":"$","type":"sell","unit":"/month","out":"$-1"}
+{"price":"-0.5","currency":"A$","type":"rent","unit":"","out":"A$-0"}
+{"price":"-Infinity","currency":"đ","type":"rent","unit":"VND/week","out":"đ-∞ / tuần"}
+{"price":"-0.5","currency":"","type":"rent","unit":"VND/kg","out":"-0 / kg"}
+{"price":"NaN","currency":"VND","type":"rent","unit":"  ","out":"VNDNaN"}
+{"price":"0.5","currency":"","type":"service","unit":null,"out":"1"}
+{"price":"1e+21","currency":"$","type":"service","unit":"VND/month","out":"$1.000.000.000.000.000.000.000 / tháng"}
+{"price":"0.5","currency":"$","type":"service","unit":"service","out":"$1"}
+{"price":"-Infinity","currency":"₫","type":"service","unit":"vnd/day","out":"-∞ đ / vnd/day"}
+{"price":"0.5","currency":"đ","type":"service","unit":"USD/day","out":"đ1 / USD/day"}
+{"price":"-0","currency":"$","type":"wanted","unit":"VND","out":"$-0"}
+{"price":"Infinity","currency":"đ","type":"wanted","unit":"VND/day","out":"đ∞ / ngày"}
+{"price":"0.4","currency":"đ","type":"wanted","unit":"VNDmonth","out":"đ0 / tháng"}
+{"price":"0.5","currency":"","type":"wanted","unit":"VND/VND","out":"1 / VND"}
+{"price":"1234567.89","currency":"$","type":"job","unit":null,"out":"Lương: $1.234.568 / tháng"}
+{"price":"45000000","currency":"A$","type":"job","unit":"VND/hour","out":"Lương: A$45.000.000 / giờ"}
+{"price":"0.5","currency":"A$","type":"job","unit":"month","out":"Lương: A$1 / tháng"}
+{"price":"999.5","currency":"A$","type":"job","unit":"VND/ day ","out":"Lương: A$1.000 / ngày"}
+{"price":"0","currency":"VND","type":"job","unit":"year","out":"Lương: thỏa thuận"}
+{"price":"Infinity","currency":"VND","type":"Job","unit":"VND/","out":"VND∞"}
+{"price":"45000000","currency":"$","type":"Job","unit":"VND/service","out":"$45.000.000"}
+{"price":"1e+21","currency":"","type":"Job","unit":"VND//day","out":"1.000.000.000.000.000.000.000"}
+{"price":"45000000","currency":"₫","type":"Job","unit":"/month","out":"45.000.000 đ"}
+{"price":"150000","currency":"","type":"free","unit":"","out":"150.000"}
+{"price":"-Infinity","currency":"A$","type":"free","unit":"VND/week","out":"A$-∞"}
+{"price":"1000000000000000","currency":"đ","type":"free","unit":"VND/kg","out":"đ1.000.000.000.000.000"}
+{"price":"45000000","currency":"A$","type":"free","unit":"  ","out":"A$45.000.000"}
+{"price":"0","currency":"₫","type":"sell","unit":"VND/month","out":"0 đ"}
+{"price":"-0","currency":"₫","type":"job","unit":"VND/month","out":"Lương: thỏa thuận"}
+{"price":"-1","currency":"₫","type":"rent","unit":"VND/month","out":"-1 đ / tháng"}
+{"price":"0.5","currency":"₫","type":"sell","unit":"VND/month","out":"1 đ"}
+{"price":"-0.5","currency":"₫","type":"job","unit":"VND/month","out":"Lương: thỏa thuận"}
+{"price":"-2.5","currency":"₫","type":"rent","unit":"VND/month","out":"-2 đ / tháng"}
+{"price":"1000","currency":"₫","type":"sell","unit":"VND/month","out":"1.000 đ"}
+{"price":"150000","currency":"₫","type":"job","unit":"VND/month","out":"Lương: 150.000 đ / tháng"}
+{"price":"1234567.89","currency":"₫","type":"rent","unit":"VND/month","out":"1.234.568 đ / tháng"}
+{"price":"1e+21","currency":"₫","type":"sell","unit":"VND/month","out":"1.000.000.000.000.000.000.000 đ"}
+{"price":"NaN","currency":"₫","type":"job","unit":"VND/month","out":"Lương: thỏa thuận"}
+{"price":"-Infinity","currency":"₫","type":"rent","unit":"VND/month","out":"-∞ đ / tháng"}
+{"price":"468558505","currency":"","type":"job","unit":"","out":"Lương: 468.558.505 / tháng"}
+{"price":"618207.156","currency":"đ","type":"free","unit":"VND/kg","out":"đ618.207"}
+{"price":"17169177.5","currency":"₫","type":"rent","unit":"vnd/day","out":"17.169.178 đ / vnd/day"}
+{"price":"Infinity","currency":"A$","type":"job","unit":"USD/day","out":"Lương: A$∞ / USD/day"}
+{"price":"1234567.89","currency":"","type":null,"unit":"VND/VND","out":"1.234.568"}
+{"price":"1234567.89","currency":"$","type":null,"unit":"USD/day","out":"$1.234.568"}
+{"price":"888938695","currency":"₫","type":"sell","unit":"VNDmonth","out":"888.938.695 đ"}
+{"price":"6799939.2","currency":"VND","type":"rent","unit":"  ","out":"VND6.799.939"}
+{"price":"1000000000000000","currency":"₫","type":"free","unit":null,"out":"1.000.000.000.000.000 đ"}
+{"price":"314352154","currency":"$","type":null,"unit":"  ","out":"$314.352.154"}
+{"price":"999.5","currency":"VND","type":"sell","unit":"service","out":"VND1.000"}
+{"price":"454503506","currency":"₫","type":"wanted","unit":"USD/day","out":"454.503.506 đ / USD/day"}
+{"price":"1e+21","currency":"$","type":"free","unit":"VND","out":"$1.000.000.000.000.000.000.000"}
+{"price":"0.4","currency":"A$","type":"sell","unit":null,"out":"A$0"}
+{"price":"40344405.1","currency":"đ","type":"free","unit":"  ","out":"đ40.344.405"}
+{"price":"892237812","currency":"đ","type":null,"unit":"VND/ day ","out":"đ892.237.812"}
+{"price":"1234567.89","currency":"","type":"free","unit":"year","out":"1.234.568"}
+{"price":"465556651","currency":"VND","type":"service","unit":"/month","out":"VND465.556.651 / /month"}
+{"price":"-Infinity","currency":"đ","type":"sell","unit":"VND/ day ","out":"đ-∞"}
+{"price":"589212507","currency":"$","type":"service","unit":"vnd/day","out":"$589.212.507 / vnd/day"}
+{"price":"12624064","currency":"₫","type":"job","unit":"VND/hour","out":"Lương: 12.624.064 đ / giờ"}
+{"price":"-1","currency":"A$","type":"wanted","unit":"vnd/day","out":"A$-1 / vnd/day"}
+{"price":"190253570.5","currency":"A$","type":"rent","unit":"VND/month","out":"A$190.253.571 / tháng"}
+{"price":"375629931","currency":"","type":"wanted","unit":"VND/month","out":"375.629.931 / tháng"}
+{"price":"45000000","currency":"A$","type":"Job","unit":"VND/VND","out":"A$45.000.000"}
+{"price":"45000000","currency":"₫","type":"rent","unit":"VND/day","out":"45.000.000 đ / ngày"}
+{"price":"0","currency":"VND","type":"rent","unit":"/month","out":"VND0 / /month"}
+{"price":"1","currency":"$","type":"wanted","unit":"VNDmonth","out":"$1 / tháng"}
+{"price":"45000000","currency":"đ","type":null,"unit":null,"out":"đ45.000.000"}
+{"price":"79718685.1","currency":"VND","type":"sell","unit":"vnd/day","out":"VND79.718.685"}
+{"price":"41924381.2","currency":"đ","type":"free","unit":"VND/service","out":"đ41.924.381"}
+{"price":"174527883","currency":"$","type":"","unit":"VND/service","out":"$174.527.883"}
+{"price":"20545512","currency":"","type":"rent","unit":"  ","out":"20.545.512"}
+{"price":"-Infinity","currency":"$","type":"","unit":"month","out":"$-∞"}
+{"price":"2.5","currency":"VND","type":null,"unit":"VND/day","out":"VND3"}
+{"price":"143935918.5","currency":"","type":"","unit":"service","out":"143.935.919"}
+{"price":"2.5","currency":"đ","type":null,"unit":"  ","out":"đ3"}
+{"price":"581127882","currency":"A$","type":"service","unit":"VND/","out":"A$581.127.882"}
+{"price":"447688.251","currency":"₫","type":"service","unit":"VND","out":"447.688 đ"}
+{"price":"1000000000000000","currency":"đ","type":null,"unit":"VND/kg","out":"đ1.000.000.000.000.000"}
+{"price":"-0.5","currency":"VND","type":"free","unit":"year","out":"VND-0"}
+{"price":"725248.098","currency":"A$","type":"job","unit":"VND/month","out":"Lương: A$725.248 / tháng"}
+{"price":"223608911","currency":"","type":null,"unit":"VND/service","out":"223.608.911"}
+{"price":"541566997","currency":"A$","type":"sell","unit":"","out":"A$541.566.997"}
+{"price":"195990.443","currency":"VND","type":"service","unit":"VND/month","out":"VND195.990 / tháng"}
+{"price":"57280114.2","currency":"VND","type":"rent","unit":"VND/week","out":"VND57.280.114 / tuần"}
+{"price":"999.5","currency":"","type":"","unit":"VND//day","out":"1.000"}
+{"price":"1234567.89","currency":"","type":"","unit":"year","out":"1.234.568"}
+{"price":"1000000000000000","currency":"₫","type":"Job","unit":"service","out":"1.000.000.000.000.000 đ"}
+{"price":"Infinity","currency":"VND","type":"Job","unit":"","out":"VND∞"}
+{"price":"400506973","currency":"₫","type":"job","unit":null,"out":"Lương: 400.506.973 đ / tháng"}
+{"price":"1000000000000000","currency":"$","type":"job","unit":"VND/day","out":"Lương: $1.000.000.000.000.000 / ngày"}
+{"price":"978028.7","currency":"$","type":"wanted","unit":"VND/service","out":"$978.029"}
+{"price":"238457.709","currency":"đ","type":"wanted","unit":"VND/kg","out":"đ238.458 / kg"}
+{"price":"Infinity","currency":"","type":"sell","unit":"year","out":"∞"}
+{"price":"1e+21","currency":"","type":"job","unit":"VND/kg","out":"Lương: 1.000.000.000.000.000.000.000 / kg"}
+{"price":"29855757","currency":"A$","type":null,"unit":"VND/kg","out":"A$29.855.757"}
+{"price":"-1","currency":"A$","type":"","unit":"VND/hour","out":"A$-1"}
+{"price":"-0.5","currency":"VND","type":"rent","unit":"VND/VND","out":"VND-0 / VND"}
+{"price":"1803016.6","currency":"₫","type":null,"unit":"VND//day","out":"1.803.017 đ"}
+{"price":"-0.5","currency":"$","type":"sell","unit":"VND/","out":"$-0"}
+{"price":"1e+21","currency":"đ","type":"","unit":"VND/month","out":"đ1.000.000.000.000.000.000.000"}
+{"price":"-0.5","currency":"","type":"wanted","unit":"VND/VND","out":"-0 / VND"}
+{"price":"1000","currency":"đ","type":"free","unit":"VND/hour","out":"đ1.000"}
+{"price":"0.4","currency":"","type":"free","unit":"month","out":"0"}
+{"price":"1e+21","currency":"đ","type":"rent","unit":"/month","out":"đ1.000.000.000.000.000.000.000 / /month"}
+{"price":"187833070","currency":"VND","type":null,"unit":null,"out":"VND187.833.070"}
+{"price":"267785.817","currency":"đ","type":"free","unit":"vnd/day","out":"đ267.786"}
+{"price":"999.5","currency":"$","type":"sell","unit":"VND/","out":"$1.000"}
+{"price":"75842213.6","currency":"$","type":null,"unit":"USD/day","out":"$75.842.214"}
+{"price":"46686065.1","currency":"₫","type":"sell","unit":"VND/VND","out":"46.686.065 đ"}
+{"price":"-0","currency":"₫","type":"wanted","unit":"month","out":"-0 đ / tháng"}
+{"price":"1","currency":"","type":"job","unit":"VND/VND","out":"Lương: 1 / VND"}
+{"price":"299861.073","currency":"VND","type":"wanted","unit":"service","out":"VND299.861"}
+{"price":"68982934.9","currency":"A$","type":"sell","unit":"/month","out":"A$68.982.935"}
+{"price":"1000","currency":"$","type":"wanted","unit":"/month","out":"$1.000 / /month"}
+{"price":"-1","currency":"VND","type":"free","unit":"/month","out":"VND-1"}
+{"price":"Infinity","currency":"đ","type":null,"unit":"VND/day","out":"đ∞"}
+{"price":"725174546","currency":"₫","type":"service","unit":"","out":"725.174.546 đ"}
+{"price":"14124324.9","currency":"VND","type":"rent","unit":"year","out":"VND14.124.325 / year"}
+{"price":"799881.1","currency":"₫","type":"job","unit":"VND/ day ","out":"Lương: 799.881 đ / ngày"}
+{"price":"449233.025","currency":"","type":null,"unit":"VND/","out":"449.233"}
+{"price":"76541068.7","currency":"$","type":"job","unit":"month","out":"Lương: $76.541.069 / tháng"}
+{"price":"415287569","currency":"A$","type":"Job","unit":"service","out":"A$415.287.569"}
+{"price":"703978061","currency":"đ","type":"free","unit":null,"out":"đ703.978.061"}
+{"price":"572615.887","currency":"$","type":null,"unit":"","out":"$572.616"}
+{"price":"999.5","currency":"VND","type":null,"unit":"vnd/day","out":"VND1.000"}
+{"price":"410462796.5","currency":"A$","type":"Job","unit":"service","out":"A$410.462.797"}
+{"price":"868393.182","currency":"","type":"service","unit":"VND/kg","out":"868.393 / kg"}
+{"price":"13574.153","currency":"VND","type":"sell","unit":"VND/month","out":"VND13.574"}
+{"price":"-0.5","currency":"$","type":"","unit":"","out":"$-0"}
+{"price":"45000000","currency":"đ","type":"job","unit":"VND","out":"Lương: đ45.000.000 / tháng"}
+{"price":"150000","currency":"VND","type":"Job","unit":"  ","out":"VND150.000"}
+{"price":"2303147.3","currency":"A$","type":"service","unit":null,"out":"A$2.303.147"}
+{"price":"601673990","currency":"đ","type":"sell","unit":"VND//day","out":"đ601.673.990"}
+{"price":"873803.615","currency":"₫","type":null,"unit":"/month","out":"873.804 đ"}
+{"price":"55432087.1","currency":"A$","type":"free","unit":"VND/week","out":"A$55.432.087"}
+{"price":"1000000000000000","currency":"VND","type":"sell","unit":"year","out":"VND1.000.000.000.000.000"}
+{"price":"86280435","currency":"VND","type":"rent","unit":"/month","out":"VND86.280.435 / /month"}
+{"price":"706725.031","currency":"","type":"wanted","unit":"/month","out":"706.725 / /month"}
+{"price":"-1","currency":"$","type":"rent","unit":"year","out":"$-1 / year"}
+{"price":"928431570","currency":"","type":"service","unit":"  ","out":"928.431.570"}
+{"price":"658157825","currency":"đ","type":"free","unit":"VNDmonth","out":"đ658.157.825"}
+{"price":"-1","currency":"A$","type":"wanted","unit":"service","out":"A$-1"}
+{"price":"999.5","currency":"đ","type":"free","unit":"service","out":"đ1.000"}
+{"price":"-0","currency":"VND","type":"service","unit":"VND/hour","out":"VND-0 / giờ"}
+{"price":"8554601.6","currency":"$","type":"sell","unit":"VND/","out":"$8.554.602"}
+{"price":"33357253.6","currency":"A$","type":"job","unit":null,"out":"Lương: A$33.357.254 / tháng"}
+{"price":"-0","currency":"A$","type":"job","unit":"VND/week","out":"Lương: thỏa thuận"}
+{"price":"45000000","currency":"₫","type":"rent","unit":"VND/kg","out":"45.000.000 đ / kg"}
+{"price":"82878983","currency":"A$","type":"wanted","unit":null,"out":"A$82.878.983"}
+{"price":"631685495","currency":"₫","type":"free","unit":"VND//day","out":"631.685.495 đ"}
+{"price":"81794857.5","currency":"VND","type":"service","unit":"USD/day","out":"VND81.794.858 / USD/day"}
+{"price":"-2.5","currency":"₫","type":"wanted","unit":"VNDmonth","out":"-2 đ / tháng"}
+{"price":"1234567.89","currency":"$","type":"Job","unit":"","out":"$1.234.568"}
+{"price":"-0.5","currency":"đ","type":null,"unit":"service","out":"đ-0"}
+{"price":"NaN","currency":"₫","type":"service","unit":"VNDmonth","out":"NaN đ / tháng"}
+{"price":"948264360","currency":"đ","type":"rent","unit":null,"out":"đ948.264.360"}
+{"price":"64234614","currency":"đ","type":"free","unit":"VND/kg","out":"đ64.234.614"}
+{"price":"NaN","currency":"","type":null,"unit":"  ","out":"NaN"}
+{"price":"1","currency":"A$","type":"job","unit":"VND","out":"Lương: A$1 / tháng"}
+{"price":"150000","currency":"VND","type":"wanted","unit":"VND","out":"VND150.000"}
+{"price":"58903062.3","currency":"VND","type":"wanted","unit":"VND/week","out":"VND58.903.062 / tuần"}
+{"price":"1","currency":"","type":null,"unit":"USD/day","out":"1"}
+{"price":"49519407.7","currency":"VND","type":"service","unit":"  ","out":"VND49.519.408"}
+{"price":"NaN","currency":"A$","type":"rent","unit":null,"out":"A$NaN"}
+{"price":"1e+21","currency":"","type":"wanted","unit":"VND/kg","out":"1.000.000.000.000.000.000.000 / kg"}
+{"price":"89188029.9","currency":"VND","type":"rent","unit":"VND/month","out":"VND89.188.030 / tháng"}
+{"price":"0","currency":"A$","type":"Job","unit":"VND/kg","out":"A$0"}
+{"price":"74495482.4","currency":"A$","type":"","unit":"VND/hour","out":"A$74.495.482"}
+{"price":"1000000000000000","currency":"$","type":null,"unit":"USD/day","out":"$1.000.000.000.000.000"}
+{"price":"1000","currency":"VND","type":"Job","unit":"VND/week","out":"VND1.000"}
+{"price":"24977.236","currency":"","type":"sell","unit":"VND","out":"24.977"}
+{"price":"1","currency":"","type":"job","unit":null,"out":"Lương: 1 / tháng"}
+{"price":"383016.407","currency":"$","type":null,"unit":"VND","out":"$383.016"}
+{"price":"1e+21","currency":"","type":"free","unit":"","out":"1.000.000.000.000.000.000.000"}
+{"price":"949001938","currency":"đ","type":null,"unit":"month","out":"đ949.001.938"}
+{"price":"-1","currency":"VND","type":"service","unit":"VND/","out":"VND-1"}
+{"price":"999.5","currency":"đ","type":"rent","unit":"VND/VND","out":"đ1.000 / VND"}
+{"price":"0","currency":"","type":"rent","unit":"service","out":"0"}
+{"price":"518061399","currency":"","type":"","unit":"year","out":"518.061.399"}
+{"price":"370012879","currency":"VND","type":"wanted","unit":"VND/VND","out":"VND370.012.879 / VND"}
+{"price":"956661.105","currency":"$","type":"rent","unit":"VND","out":"$956.661"}
+{"price":"1000000000000000","currency":"₫","type":"free","unit":"VND/day","out":"1.000.000.000.000.000 đ"}
+{"price":"353212893","currency":"","type":null,"unit":"VND/ day ","out":"353.212.893"}
+{"price":"343518257","currency":"$","type":"service","unit":"VND/VND","out":"$343.518.257 / VND"}
+{"price":"45000000","currency":"$","type":"free","unit":"VND/VND","out":"$45.000.000"}
+{"price":"2.5","currency":"VND","type":"wanted","unit":"  ","out":"VND3"}
+{"price":"711952149","currency":"VND","type":"service","unit":"service","out":"VND711.952.149"}
+{"price":"55340209.6","currency":"A$","type":"","unit":"VND/service","out":"A$55.340.210"}
+{"price":"-1","currency":"VND","type":"sell","unit":"VND/day","out":"VND-1"}
+{"price":"1000","currency":"VND","type":"","unit":"  ","out":"VND1.000"}
+{"price":"206472113.5","currency":"VND","type":null,"unit":null,"out":"VND206.472.114"}
+{"price":"255588591","currency":"A$","type":"","unit":"VNDmonth","out":"A$255.588.591"}
+{"price":"Infinity","currency":"₫","type":"job","unit":"  ","out":"Lương: ∞ đ / tháng"}
+{"price":"-1","currency":"A$","type":"wanted","unit":"VND/kg","out":"A$-1 / kg"}
+{"price":"-0.5","currency":"$","type":"free","unit":"/month","out":"$-0"}
+{"price":"0.4","currency":"","type":"service","unit":"service","out":"0"}
+{"price":"0.5","currency":"$","type":"service","unit":"service","out":"$1"}
+{"price":"0","currency":"$","type":"rent","unit":"/month","out":"$0 / /month"}
+{"price":"0","currency":"đ","type":null,"unit":"VND/hour","out":"đ0"}
+{"price":"-Infinity","currency":"","type":"rent","unit":"VNDmonth","out":"-∞ / tháng"}
+{"price":"-0","currency":"A$","type":"job","unit":null,"out":"Lương: thỏa thuận"}
+{"price":"2.5","currency":"đ","type":null,"unit":"month","out":"đ3"}
+{"price":"0.5","currency":"đ","type":"Job","unit":null,"out":"đ1"}
+{"price":"1000","currency":"$","type":null,"unit":"VND/week","out":"$1.000"}
+{"price":"1000","currency":"","type":null,"unit":"VND/","out":"1.000"}
+{"price":"-1","currency":"$","type":"sell","unit":"VND/","out":"$-1"}
+{"price":"150000","currency":"$","type":"","unit":"service","out":"$150.000"}
+{"price":"-1","currency":"","type":"","unit":"  ","out":"-1"}
+{"price":"0","currency":"đ","type":null,"unit":"month","out":"đ0"}
+{"price":"166908100","currency":"$","type":"wanted","unit":"VND/VND","out":"$166.908.100 / VND"}
+{"price":"341047313","currency":"₫","type":"","unit":"VND","out":"341.047.313 đ"}
+{"price":"569653.511","currency":"đ","type":"","unit":"VNDmonth","out":"đ569.654"}
+{"price":"NaN","currency":"VND","type":"service","unit":"","out":"VNDNaN"}
+{"price":"-Infinity","currency":"A$","type":null,"unit":"  ","out":"A$-∞"}
+{"price":"0.4","currency":"đ","type":null,"unit":"VND/hour","out":"đ0"}
+{"price":"95997801.4","currency":"đ","type":"rent","unit":null,"out":"đ95.997.801"}
+{"price":"-Infinity","currency":"A$","type":"rent","unit":"service","out":"A$-∞"}
+{"price":"44636.249","currency":"VND","type":"","unit":"year","out":"VND44.636"}
+{"price":"621747404","currency":"VND","type":"wanted","unit":"month","out":"VND621.747.404 / tháng"}
+{"price":"0","currency":"đ","type":"Job","unit":"month","out":"đ0"}
+{"price":"Infinity","currency":"₫","type":"","unit":"month","out":"∞ đ"}
+{"price":"2.5","currency":"","type":null,"unit":"VND/hour","out":"3"}
+{"price":"2.5","currency":"","type":null,"unit":null,"out":"3"}
+{"price":"1","currency":"","type":"Job","unit":"VND/week","out":"1"}
+{"price":"1","currency":"đ","type":"rent","unit":"VND/kg","out":"đ1 / kg"}
+{"price":"696596.264","currency":"","type":"Job","unit":"/month","out":"696.596"}
+{"price":"133463203.5","currency":"","type":"rent","unit":null,"out":"133.463.204"}
+{"price":"86303725.8","currency":"₫","type":"job","unit":"USD/day","out":"Lương: 86.303.726 đ / USD/day"}
+{"price":"565577.894","currency":"đ","type":"wanted","unit":"VND/","out":"đ565.578"}
+{"price":"-1","currency":"A$","type":"rent","unit":"VNDmonth","out":"A$-1 / tháng"}
+{"price":"162083042.5","currency":"","type":"Job","unit":"VND/VND","out":"162.083.043"}
+{"price":"47672259.8","currency":"$","type":"Job","unit":"VND/ day ","out":"$47.672.260"}
+{"price":"479649558.5","currency":"VND","type":null,"unit":"USD/day","out":"VND479.649.559"}
+{"price":"223755.24","currency":"A$","type":null,"unit":"","out":"A$223.755"}
+{"price":"185268640","currency":"đ","type":"sell","unit":null,"out":"đ185.268.640"}
+{"price":"333989322","currency":"A$","type":"job","unit":null,"out":"Lương: A$333.989.322 / tháng"}
+{"price":"15509060","currency":"đ","type":"free","unit":"VND/service","out":"đ15.509.060"}
+{"price":"1","currency":"đ","type":"Job","unit":"VND/day","out":"đ1"}
+{"price":"0.5","currency":"₫","type":null,"unit":"service","out":"1 đ"}
+{"price":"67846253.5","currency":"VND","type":"free","unit":"VND","out":"VND67.846.254"}
+{"price":"0","currency":"đ","type":"Job","unit":"VND/service","out":"đ0"}
+{"price":"2.5","currency":"đ","type":"service","unit":null,"out":"đ3"}
+{"price":"86781564.3","currency":"VND","type":null,"unit":"VND/service","out":"VND86.781.564"}
+{"price":"1000","currency":"A$","type":"wanted","unit":"VND/week","out":"A$1.000 / tuần"}
+{"price":"1","currency":"A$","type":"wanted","unit":null,"out":"A$1"}
+{"price":"-2.5","currency":"₫","type":"","unit":"VND/hour","out":"-2 đ"}
+{"price":"637340.426","currency":"₫","type":"sell","unit":"VND/ day ","out":"637.340 đ"}
+{"price":"709355.026","currency":"đ","type":"wanted","unit":"VNDmonth","out":"đ709.355 / tháng"}
+{"price":"1000","currency":"đ","type":"wanted","unit":"VND","out":"đ1.000"}
+{"price":"1","currency":"","type":"service","unit":"VND/service","out":"1"}
+{"price":"-0.5","currency":"A$","type":"rent","unit":"VND/","out":"A$-0"}
+{"price":"Infinity","currency":"A$","type":"sell","unit":"VND/hour","out":"A$∞"}
+{"price":"999.5","currency":"$","type":"service","unit":"VND/kg","out":"$1.000 / kg"}
+{"price":"97967.982","currency":"$","type":"","unit":"  ","out":"$97.968"}
+{"price":"145605.2","currency":"A$","type":"service","unit":"VND//day","out":"A$145.605 / /day"}
+{"price":"150000","currency":"A$","type":null,"unit":"VNDmonth","out":"A$150.000"}
+{"price":"999.5","currency":"VND","type":"Job","unit":"VND/hour","out":"VND1.000"}
+{"price":"-1","currency":"VND","type":"","unit":"VND/service","out":"VND-1"}
+{"price":"883661.031","currency":"VND","type":"","unit":"VND/ day ","out":"VND883.661"}
+{"price":"377080053","currency":"$","type":"","unit":"/month","out":"$377.080.053"}
+{"price":"1","currency":"$","type":"","unit":"VND//day","out":"$1"}
+{"price":"-1","currency":"₫","type":null,"unit":"month","out":"-1 đ"}
+{"price":"892365.47","currency":"đ","type":"service","unit":"service","out":"đ892.365"}
+{"price":"-2.5","currency":"đ","type":null,"unit":"/month","out":"đ-2"}
+{"price":"812947064","currency":"A$","type":"free","unit":"VND/VND","out":"A$812.947.064"}
+{"price":"173664","currency":"A$","type":null,"unit":"VND","out":"A$173.664"}
+{"price":"999.5","currency":"₫","type":"free","unit":"/month","out":"1.000 đ"}
+{"price":"45000000","currency":"VND","type":"wanted","unit":null,"out":"VND45.000.000"}
+{"price":"85391139.9","currency":"","type":null,"unit":null,"out":"85.391.140"}
+{"price":"128441005","currency":"A$","type":null,"unit":null,"out":"A$128.441.005"}
+{"price":"7025456.4","currency":"VND","type":null,"unit":"USD/day","out":"VND7.025.456"}
+{"price":"999.5","currency":"đ","type":"rent","unit":"VND/month","out":"đ1.000 / tháng"}
+{"price":"45000000","currency":"A$","type":"","unit":"VND/ day ","out":"A$45.000.000"}
+{"price":"1e+21","currency":"$","type":"rent","unit":"VND/month","out":"$1.000.000.000.000.000.000.000 / tháng"}
+{"price":"344481498","currency":"A$","type":"wanted","unit":"VND/kg","out":"A$344.481.498 / kg"}
+{"price":"130500376","currency":"","type":null,"unit":"VND/month","out":"130.500.376"}
+{"price":"NaN","currency":"đ","type":"job","unit":null,"out":"Lương: thỏa thuận"}
+{"price":"-2.5","currency":"₫","type":"rent","unit":"VND/ day ","out":"-2 đ / ngày"}
+{"price":"70671132.2","currency":"$","type":"wanted","unit":null,"out":"$70.671.132"}
+{"price":"1","currency":"đ","type":"wanted","unit":"VND//day","out":"đ1 / /day"}
+{"price":"39635121.8","currency":"₫","type":"Job","unit":"VND/VND","out":"39.635.122 đ"}
+{"price":"2490.069","currency":"","type":"wanted","unit":"VND/","out":"2.490"}
+{"price":"1234567.89","currency":"$","type":"sell","unit":"month","out":"$1.234.568"}
+{"price":"435086369.5","currency":"VND","type":"service","unit":null,"out":"VND435.086.370"}
+{"price":"-1","currency":"₫","type":"rent","unit":"VND/service","out":"-1 đ"}
+{"price":"954934.597","currency":"₫","type":"rent","unit":null,"out":"954.935 đ"}
+{"price":"0","currency":"A$","type":"sell","unit":"VND/","out":"A$0"}
+{"price":"45038333.5","currency":"A$","type":"Job","unit":"vnd/day","out":"A$45.038.334"}
+{"price":"224567174","currency":"₫","type":"rent","unit":"VND/hour","out":"224.567.174 đ / giờ"}
+{"price":"3449562.1","currency":"₫","type":null,"unit":"VNDmonth","out":"3.449.562 đ"}
+{"price":"97862616.1","currency":"₫","type":"free","unit":"VND/week","out":"97.862.616 đ"}
+{"price":"663164377","currency":"$","type":"wanted","unit":"VND/VND","out":"$663.164.377 / VND"}
+{"price":"6153479","currency":"","type":"sell","unit":"VND/VND","out":"6.153.479"}
+{"price":"NaN","currency":"A$","type":null,"unit":"USD/day","out":"A$NaN"}
+{"price":"467337131.5","currency":"đ","type":null,"unit":"VND/day","out":"đ467.337.132"}
+{"price":"0.5","currency":"₫","type":null,"unit":"VND/ day ","out":"1 đ"}
+{"price":"858324110","currency":"VND","type":"rent","unit":"VND/day","out":"VND858.324.110 / ngày"}
+{"price":"-2.5","currency":"₫","type":"Job","unit":"","out":"-2 đ"}
+{"price":"91804.862","currency":"₫","type":"","unit":"VND","out":"91.805 đ"}
+{"price":"82952189.4","currency":"₫","type":null,"unit":"VND","out":"82.952.189 đ"}
+{"price":"150000","currency":"đ","type":"","unit":"vnd/day","out":"đ150.000"}
+{"price":"478999495.5","currency":"$","type":null,"unit":"  ","out":"$478.999.496"}
+{"price":"289611101","currency":"VND","type":"","unit":"VND/service","out":"VND289.611.101"}
+{"price":"56749105","currency":"VND","type":"service","unit":"","out":"VND56.749.105"}
+{"price":"903865.933","currency":"₫","type":"free","unit":"  ","out":"903.866 đ"}
+{"price":"0","currency":"","type":"rent","unit":"VND/hour","out":"0 / giờ"}
+{"price":"1e+21","currency":"A$","type":"sell","unit":"","out":"A$1.000.000.000.000.000.000.000"}
+{"price":"16316235","currency":"","type":"rent","unit":"month","out":"16.316.235 / tháng"}
+{"price":"996826197","currency":"","type":"free","unit":"year","out":"996.826.197"}
+{"price":"-1","currency":"","type":"rent","unit":"USD/day","out":"-1 / USD/day"}
+{"price":"285304337","currency":"$","type":"Job","unit":"VND/kg","out":"$285.304.337"}
+{"price":"69090604.5","currency":"₫","type":"wanted","unit":"VND/month","out":"69.090.605 đ / tháng"}
+{"price":"1e+21","currency":"đ","type":"free","unit":null,"out":"đ1.000.000.000.000.000.000.000"}
+{"price":"45000000","currency":"đ","type":"free","unit":"VND/","out":"đ45.000.000"}
+{"price":"759871363","currency":"A$","type":"free","unit":"VNDmonth","out":"A$759.871.363"}
+{"price":"784430384","currency":"đ","type":"free","unit":"VND/month","out":"đ784.430.384"}
+{"price":"108221292","currency":"$","type":"rent","unit":"VND/ day ","out":"$108.221.292 / ngày"}
+{"price":"1000","currency":"VND","type":"service","unit":"VND//day","out":"VND1.000 / /day"}
+{"price":"155599609","currency":"đ","type":"job","unit":"VND/ day ","out":"Lương: đ155.599.609 / ngày"}
+{"price":"83968.549","currency":"$","type":"wanted","unit":"VND/hour","out":"$83.969 / giờ"}
+{"price":"-1","currency":"₫","type":"free","unit":"year","out":"-1 đ"}
+{"price":"93754112.5","currency":"","type":"rent","unit":"","out":"93.754.113"}
+{"price":"678137.451","currency":"A$","type":null,"unit":"/month","out":"A$678.137"}
+{"price":"357723057","currency":"$","type":"sell","unit":"","out":"$357.723.057"}
+{"price":"735463023","currency":"A$","type":"job","unit":"VNDmonth","out":"Lương: A$735.463.023 / tháng"}
+{"price":"-Infinity","currency":"A$","type":"Job","unit":"VND/kg","out":"A$-∞"}
+{"price":"117104.947","currency":"A$","type":"rent","unit":"/month","out":"A$117.105 / /month"}
+{"price":"529123.067","currency":"đ","type":"free","unit":"year","out":"đ529.123"}
+{"price":"Infinity","currency":"VND","type":"Job","unit":"year","out":"VND∞"}
+{"price":"295065.82","currency":"VND","type":"wanted","unit":"USD/day","out":"VND295.066 / USD/day"}
+{"price":"1e+21","currency":"đ","type":"","unit":"/month","out":"đ1.000.000.000.000.000.000.000"}
+{"price":"NaN","currency":"đ","type":"","unit":"VND/service","out":"đNaN"}
+{"price":"0","currency":"đ","type":"rent","unit":"","out":"đ0"}
+{"price":"99929264.1","currency":"₫","type":"rent","unit":"year","out":"99.929.264 đ / year"}
+{"price":"751558750","currency":"","type":"Job","unit":"VND/kg","out":"751.558.750"}
+{"price":"786998417","currency":"₫","type":null,"unit":"VNDmonth","out":"786.998.417 đ"}
+{"price":"810809850","currency":"A$","type":"free","unit":"VND","out":"A$810.809.850"}
+{"price":"229377746.5","currency":"","type":"sell","unit":"VND/week","out":"229.377.747"}
+{"price":"-0","currency":"VND","type":"rent","unit":"VND/hour","out":"VND-0 / giờ"}
+{"price":"51686435","currency":"","type":"wanted","unit":"USD/day","out":"51.686.435 / USD/day"}
+{"price":"202028974.5","currency":"","type":null,"unit":"VND/day","out":"202.028.975"}
+{"price":"919254899","currency":"$","type":"wanted","unit":"","out":"$919.254.899"}
+{"price":"-0","currency":"$","type":"sell","unit":null,"out":"$-0"}
+{"price":"15841221.8","currency":"₫","type":"sell","unit":"month","out":"15.841.222 đ"}
+{"price":"1234567.89","currency":"đ","type":"","unit":"/month","out":"đ1.234.568"}
+{"price":"0.4","currency":"","type":"job","unit":"USD/day","out":"Lương: 0 / USD/day"}
+{"price":"1e+21","currency":"","type":null,"unit":"VND/ day ","out":"1.000.000.000.000.000.000.000"}
+{"price":"189320206.5","currency":"VND","type":"sell","unit":"VND/ day ","out":"VND189.320.207"}
+{"price":"48819971","currency":"đ","type":"Job","unit":null,"out":"đ48.819.971"}
+{"price":"98065447.8","currency":"$","type":"","unit":"VND/month","out":"$98.065.448"}
+{"price":"175315.29","currency":"VND","type":null,"unit":"vnd/day","out":"VND175.315"}
+{"price":"457316786","currency":"VND","type":"service","unit":"  ","out":"VND457.316.786"}
+{"price":"184445619","currency":"$","type":"rent","unit":"VND/VND","out":"$184.445.619 / VND"}
+{"price":"-2.5","currency":"A$","type":null,"unit":"VND/day","out":"A$-2"}
+{"price":"45000000","currency":"","type":"","unit":"VND/","out":"45.000.000"}
+{"price":"2.5","currency":"VND","type":"rent","unit":"service","out":"VND3"}
+{"price":"-1","currency":"₫","type":"free","unit":"VND/kg","out":"-1 đ"}
+{"price":"219571381.5","currency":"VND","type":"rent","unit":"VND/","out":"VND219.571.382"}
+{"price":"43059051","currency":"VND","type":null,"unit":"VND/month","out":"VND43.059.051"}
+{"price":"150000","currency":"$","type":"job","unit":"VND","out":"Lương: $150.000 / tháng"}
+{"price":"17529869","currency":"$","type":null,"unit":"year","out":"$17.529.869"}
+{"price":"-0","currency":"","type":null,"unit":"VND/week","out":"-0"}
+{"price":"-2.5","currency":"$","type":"free","unit":null,"out":"$-2"}
+{"price":"32770717.1","currency":"VND","type":"wanted","unit":"VND/","out":"VND32.770.717"}
+{"price":"33457171.9","currency":"$","type":"wanted","unit":"VND/ day ","out":"$33.457.172 / ngày"}
+{"price":"-1","currency":"A$","type":null,"unit":"","out":"A$-1"}
+{"price":"439328.312","currency":"$","type":"sell","unit":"VND/week","out":"$439.328"}
+{"price":"177450.954","currency":"đ","type":"","unit":"USD/day","out":"đ177.451"}
+{"price":"63581919.6","currency":"VND","type":"free","unit":"VND/week","out":"VND63.581.920"}
+{"price":"61564952","currency":"","type":"job","unit":"USD/day","out":"Lương: 61.564.952 / USD/day"}
+{"price":"999.5","currency":"đ","type":null,"unit":"vnd/day","out":"đ1.000"}
+{"price":"157359480","currency":"đ","type":"","unit":"VND/hour","out":"đ157.359.480"}
+{"price":"201562.821","currency":"$","type":"rent","unit":"VND/service","out":"$201.563"}
+{"price":"-2.5","currency":"","type":null,"unit":"  ","out":"-2"}
+{"price":"503818.75","currency":"A$","type":"service","unit":"  ","out":"A$503.819"}
+{"price":"199714375.5","currency":"đ","type":"rent","unit":"VND/kg","out":"đ199.714.376 / kg"}
+{"price":"1000000000000000","currency":"đ","type":null,"unit":"VND/week","out":"đ1.000.000.000.000.000"}
+{"price":"45000000","currency":"đ","type":"free","unit":"/month","out":"đ45.000.000"}
+{"price":"44309532.6","currency":"₫","type":"job","unit":"year","out":"Lương: 44.309.533 đ / year"}
+{"price":"-Infinity","currency":"VND","type":"sell","unit":"VND/week","out":"VND-∞"}
+{"price":"10885113.4","currency":"VND","type":"service","unit":"VND/ day ","out":"VND10.885.113 / ngày"}
+{"price":"852471709","currency":"","type":"service","unit":"service","out":"852.471.709"}
+{"price":"661977.704","currency":"VND","type":"wanted","unit":"VND/","out":"VND661.978"}
+{"price":"142079.472","currency":"$","type":"service","unit":null,"out":"$142.079"}
+{"price":"1","currency":"A$","type":"free","unit":"VND/week","out":"A$1"}
+{"price":"-2.5","currency":"","type":"","unit":"VNDmonth","out":"-2"}
+{"price":"2483811.6","currency":"A$","type":"free","unit":"month","out":"A$2.483.812"}
+{"price":"5953842.4","currency":"VND","type":"service","unit":"","out":"VND5.953.842"}
+{"price":"482914950","currency":"A$","type":"rent","unit":"VND/VND","out":"A$482.914.950 / VND"}
+{"price":"1000000000000000","currency":"$","type":"rent","unit":"VND","out":"$1.000.000.000.000.000"}
+{"price":"271837.89","currency":"₫","type":"sell","unit":"VND//day","out":"271.838 đ"}
+{"price":"150000","currency":"A$","type":null,"unit":"","out":"A$150.000"}
+{"price":"833685427","currency":"$","type":"rent","unit":null,"out":"$833.685.427"}
+{"price":"303921714","currency":"$","type":"job","unit":"VND/kg","out":"Lương: $303.921.714 / kg"}
+{"price":"0.4","currency":"","type":"","unit":"VND/","out":"0"}
+{"price":"-0","currency":"","type":"rent","unit":"VNDmonth","out":"-0 / tháng"}
+{"price":"54531300","currency":"","type":"free","unit":"  ","out":"54.531.300"}
+{"price":"33690178.3","currency":"$","type":null,"unit":"VND/ day ","out":"$33.690.178"}
+{"price":"1234567.89","currency":"VND","type":null,"unit":"VND/hour","out":"VND1.234.568"}
+{"price":"556886225","currency":"₫","type":"rent","unit":"year","out":"556.886.225 đ / year"}
+{"price":"111996.561","currency":"₫","type":null,"unit":"year","out":"111.997 đ"}
+{"price":"8826804.1","currency":"$","type":"job","unit":"","out":"Lương: $8.826.804 / tháng"}
+{"price":"1","currency":"A$","type":null,"unit":null,"out":"A$1"}
+{"price":"1","currency":"","type":"service","unit":"service","out":"1"}
+{"price":"150000","currency":"VND","type":null,"unit":"VND/service","out":"VND150.000"}
+{"price":"0","currency":"₫","type":"","unit":"VND/day","out":"0 đ"}
+{"price":"83330789.2","currency":"VND","type":"service","unit":"  ","out":"VND83.330.789"}
+{"price":"405706524","currency":"","type":"sell","unit":"VND/service","out":"405.706.524"}
+{"price":"227481305.5","currency":"VND","type":"Job","unit":"VND/service","out":"VND227.481.306"}
+{"price":"1000","currency":"₫","type":"service","unit":"VND/ day ","out":"1.000 đ / ngày"}
+{"price":"276026.99","currency":"₫","type":"Job","unit":"VND/ day ","out":"276.027 đ"}
+{"price":"28903657.1","currency":"$","type":"","unit":"VND/ day ","out":"$28.903.657"}
+{"price":"31268948.3","currency":"$","type":null,"unit":"","out":"$31.268.948"}
+{"price":"1","currency":"VND","type":"free","unit":null,"out":"VND1"}
+{"price":"-0.5","currency":"A$","type":"","unit":"/month","out":"A$-0"}
+{"price":"55496516.8","currency":"","type":"rent","unit":"/month","out":"55.496.517 / /month"}
+{"price":"760695993","currency":"đ","type":"wanted","unit":"USD/day","out":"đ760.695.993 / USD/day"}
+{"price":"NaN","currency":"$","type":null,"unit":"USD/day","out":"$NaN"}
+{"price":"Infinity","currency":"₫","type":"free","unit":null,"out":"∞ đ"}
+{"price":"-Infinity","currency":"₫","type":"service","unit":"VND/VND","out":"-∞ đ / VND"}
+{"price":"-1","currency":"A$","type":"wanted","unit":"VND/month","out":"A$-1 / tháng"}
+{"price":"863572.478","currency":"$","type":"rent","unit":"VND","out":"$863.572"}
+{"price":"75674897","currency":"₫","type":"","unit":"month","out":"75.674.897 đ"}
+{"price":"336382344","currency":"A$","type":"free","unit":"VND/service","out":"A$336.382.344"}
+{"price":"98774254.3","currency":"A$","type":"Job","unit":"year","out":"A$98.774.254"}
+{"price":"45000000","currency":"A$","type":"wanted","unit":"/month","out":"A$45.000.000 / /month"}
+{"price":"28249.859","currency":"A$","type":"wanted","unit":"VND/ day ","out":"A$28.250 / ngày"}
+{"price":"150000","currency":"A$","type":"rent","unit":"year","out":"A$150.000 / year"}
+{"price":"44600167.8","currency":"$","type":"wanted","unit":"VND/month","out":"$44.600.168 / tháng"}
+{"price":"-0.5","currency":"","type":"job","unit":"VND/hour","out":"Lương: thỏa thuận"}
+{"price":"-0.5","currency":"","type":null,"unit":null,"out":"-0"}
+{"price":"999.5","currency":"$","type":"","unit":"/month","out":"$1.000"}
+{"price":"28032.213","currency":"","type":"","unit":"  ","out":"28.032"}
+{"price":"92045.009","currency":"₫","type":"Job","unit":"VND//day","out":"92.045 đ"}
+{"price":"643352.031","currency":"A$","type":"Job","unit":"VND/day","out":"A$643.352"}
+{"price":"-0.5","currency":"đ","type":"rent","unit":"VND/month","out":"đ-0 / tháng"}
+{"price":"0","currency":"₫","type":"","unit":"VND/month","out":"0 đ"}
+{"price":"988923.072","currency":"","type":null,"unit":"VND/kg","out":"988.923"}
+{"price":"13454058.7","currency":"VND","type":"rent","unit":"VND/week","out":"VND13.454.059 / tuần"}
+{"price":"45000000","currency":"đ","type":null,"unit":"VNDmonth","out":"đ45.000.000"}
+{"price":"491141.945","currency":"$","type":"rent","unit":"service","out":"$491.142"}
+{"price":"90994119","currency":"$","type":"","unit":"VND/week","out":"$90.994.119"}
+{"price":"28024196.5","currency":"₫","type":"Job","unit":"VNDmonth","out":"28.024.197 đ"}
+{"price":"1234567.89","currency":"đ","type":"sell","unit":"VND","out":"đ1.234.568"}
+{"price":"92744517.3","currency":"A$","type":null,"unit":"VND//day","out":"A$92.744.517"}
+{"price":"1e+21","currency":"A$","type":null,"unit":"USD/day","out":"A$1.000.000.000.000.000.000.000"}
+{"price":"508636.504","currency":"đ","type":"free","unit":"vnd/day","out":"đ508.637"}
+{"price":"519569754","currency":"VND","type":"service","unit":"USD/day","out":"VND519.569.754 / USD/day"}
+{"price":"48527717.5","currency":"₫","type":"","unit":"vnd/day","out":"48.527.718 đ"}
+{"price":"507148.265","currency":"$","type":"job","unit":"VND/week","out":"Lương: $507.148 / tuần"}
+{"price":"27797654.2","currency":"A$","type":"wanted","unit":"VND/day","out":"A$27.797.654 / ngày"}
+{"price":"761846.542","currency":"₫","type":"","unit":"VND/ day ","out":"761.847 đ"}
+{"price":"27034866.8","currency":"$","type":"free","unit":null,"out":"$27.034.867"}
+{"price":"1000","currency":"₫","type":"service","unit":"VND//day","out":"1.000 đ / /day"}
+{"price":"0","currency":"A$","type":"wanted","unit":"","out":"A$0"}
+{"price":"31412005.4","currency":"₫","type":"wanted","unit":"VND/service","out":"31.412.005 đ"}
+{"price":"89979910.8","currency":"$","type":null,"unit":"service","out":"$89.979.911"}
+{"price":"1","currency":"₫","type":null,"unit":"VND/kg","out":"1 đ"}
+{"price":"460054412","currency":"VND","type":null,"unit":"year","out":"VND460.054.412"}
+{"price":"488247.99","currency":"VND","type":null,"unit":"VND/month","out":"VND488.248"}
+{"price":"487556.695","currency":"","type":null,"unit":"VND/hour","out":"487.557"}
+{"price":"28866863.2","currency":"","type":null,"unit":"vnd/day","out":"28.866.863"}
+{"price":"76863244","currency":"VND","type":"rent","unit":"USD/day","out":"VND76.863.244 / USD/day"}
+{"price":"1640632.5","currency":"₫","type":"Job","unit":"month","out":"1.640.633 đ"}
+{"price":"759293198","currency":"đ","type":"Job","unit":"VND/","out":"đ759.293.198"}
+{"price":"-Infinity","currency":"VND","type":"sell","unit":"  ","out":"VND-∞"}
+{"price":"-1","currency":"$","type":"sell","unit":"VND","out":"$-1"}
+{"price":"0.4","currency":"$","type":null,"unit":"VNDmonth","out":"$0"}
+{"price":"0.4","currency":"₫","type":"free","unit":"VND//day","out":"0 đ"}
+{"price":"-2.5","currency":"A$","type":"rent","unit":"month","out":"A$-2 / tháng"}
+{"price":"260958194.5","currency":"đ","type":"wanted","unit":"  ","out":"đ260.958.195"}
+{"price":"253836810.5","currency":"đ","type":"Job","unit":"year","out":"đ253.836.811"}
+{"price":"45000000","currency":"$","type":"rent","unit":"VND/kg","out":"$45.000.000 / kg"}
+{"price":"901494.052","currency":"A$","type":"job","unit":"VND/week","out":"Lương: A$901.494 / tuần"}
+{"price":"77636599.5","currency":"đ","type":null,"unit":"VND/service","out":"đ77.636.600"}
+{"price":"458985.95","currency":"đ","type":"","unit":"VND/ day ","out":"đ458.986"}
+{"price":"554243.087","currency":"đ","type":"wanted","unit":"vnd/day","out":"đ554.243 / vnd/day"}
+{"price":"0.4","currency":"A$","type":"job","unit":"month","out":"Lương: A$0 / tháng"}
+{"price":"-Infinity","currency":"VND","type":null,"unit":"VND","out":"VND-∞"}
+{"price":"873838.543","currency":"$","type":"free","unit":"/month","out":"$873.839"}
+{"price":"185245782","currency":"VND","type":"sell","unit":"VND/hour","out":"VND185.245.782"}
+{"price":"-Infinity","currency":"","type":"job","unit":"service","out":"Lương: thỏa thuận"}
+{"price":"276733472.5","currency":"₫","type":"wanted","unit":"USD/day","out":"276.733.473 đ / USD/day"}
+{"price":"558690.011","currency":"","type":"sell","unit":"service","out":"558.690"}
+{"price":"-Infinity","currency":"đ","type":"free","unit":"/month","out":"đ-∞"}
+{"price":"-1","currency":"$","type":"","unit":"month","out":"$-1"}
+{"price":"165063738","currency":"₫","type":"job","unit":null,"out":"Lương: 165.063.738 đ / tháng"}
+{"price":"NaN","currency":"$","type":"free","unit":null,"out":"$NaN"}
+{"price":"NaN","currency":"A$","type":"Job","unit":"year","out":"A$NaN"}
+{"price":"1000000000000000","currency":"","type":"free","unit":"VND/kg","out":"1.000.000.000.000.000"}
+{"price":"-0.5","currency":"₫","type":null,"unit":null,"out":"-0 đ"}
+{"price":"45000000","currency":"$","type":null,"unit":"VND/week","out":"$45.000.000"}
+{"price":"45000000","currency":"$","type":"sell","unit":"","out":"$45.000.000"}
+{"price":"-Infinity","currency":"","type":"wanted","unit":"VND//day","out":"-∞ / /day"}
+{"price":"371283173.5","currency":"$","type":"rent","unit":"VND/day","out":"$371.283.174 / ngày"}
+{"price":"456240609","currency":"đ","type":"","unit":"VND/kg","out":"đ456.240.609"}
+{"price":"173562.049","currency":"₫","type":"","unit":"VND/ day ","out":"173.562 đ"}
+{"price":"0.4","currency":"A$","type":"service","unit":"VND//day","out":"A$0 / /day"}
+{"price":"2.5","currency":"₫","type":null,"unit":"VND/service","out":"3 đ"}
+{"price":"0","currency":"$","type":"","unit":"  ","out":"$0"}
+{"price":"999.5","currency":"₫","type":"service","unit":"VND/VND","out":"1.000 đ / VND"}
+{"price":"2.5","currency":"","type":null,"unit":"","out":"3"}
+{"price":"977982550","currency":"₫","type":"service","unit":"VNDmonth","out":"977.982.550 đ / tháng"}
+{"price":"309768676","currency":"VND","type":"Job","unit":"VND","out":"VND309.768.676"}
+{"price":"167124688.5","currency":"$","type":"rent","unit":"service","out":"$167.124.689"}
+{"price":"-2.5","currency":"VND","type":"sell","unit":"VND//day","out":"VND-2"}
+{"price":"524367153","currency":"VND","type":"Job","unit":"VND/day","out":"VND524.367.153"}
+{"price":"999.5","currency":"₫","type":null,"unit":"","out":"1.000 đ"}
+{"price":"0","currency":"A$","type":"rent","unit":"VND/","out":"A$0"}
+{"price":"53311806.9","currency":"VND","type":"sell","unit":"VND/month","out":"VND53.311.807"}
+{"price":"0","currency":"đ","type":"rent","unit":"VND/month","out":"đ0 / tháng"}
+{"price":"554384261","currency":"VND","type":"rent","unit":"VND/hour","out":"VND554.384.261 / giờ"}
+{"price":"1234567.89","currency":"A$","type":"wanted","unit":"VND//day","out":"A$1.234.568 / /day"}
+{"price":"298939615","currency":"A$","type":"wanted","unit":null,"out":"A$298.939.615"}
+{"price":"-0.5","currency":"₫","type":null,"unit":"VND","out":"-0 đ"}
+{"price":"488277167","currency":"","type":"rent","unit":"","out":"488.277.167"}
+{"price":"88221707.9","currency":"₫","type":"sell","unit":"VND//day","out":"88.221.708 đ"}
+{"price":"156046032.5","currency":"₫","type":"sell","unit":null,"out":"156.046.033 đ"}
+{"price":"1e+21","currency":"$","type":"free","unit":"VND/","out":"$1.000.000.000.000.000.000.000"}
+{"price":"NaN","currency":"$","type":"job","unit":"month","out":"Lương: thỏa thuận"}
+{"price":"46659564.9","currency":"₫","type":"wanted","unit":"VND","out":"46.659.565 đ"}
+{"price":"1000000000000000","currency":"₫","type":null,"unit":"VND/month","out":"1.000.000.000.000.000 đ"}
+{"price":"0.4","currency":"$","type":"free","unit":"VND/hour","out":"$0"}
+{"price":"0","currency":"đ","type":"free","unit":"VND","out":"đ0"}
+{"price":"-Infinity","currency":"đ","type":"free","unit":"VND/kg","out":"đ-∞"}
+{"price":"446710109.5","currency":"đ","type":null,"unit":"vnd/day","out":"đ446.710.110"}
+{"price":"51417922.9","currency":"A$","type":null,"unit":"VND/ day ","out":"A$51.417.923"}
+{"price":"22079634.6","currency":"đ","type":"Job","unit":"VND/week","out":"đ22.079.635"}
+{"price":"526339.918","currency":"","type":"service","unit":"VND/VND","out":"526.340 / VND"}
+{"price":"204628.616","currency":"","type":"free","unit":"vnd/day","out":"204.629"}
+{"price":"0","currency":"đ","type":"sell","unit":"VND","out":"đ0"}
+{"price":"-2.5","currency":"VND","type":"Job","unit":"  ","out":"VND-2"}
+{"price":"180190099","currency":"VND","type":"sell","unit":"VND/VND","out":"VND180.190.099"}
+{"price":"249880611.5","currency":"$","type":"","unit":"VND/week","out":"$249.880.612"}
+{"price":"0","currency":"VND","type":null,"unit":"month","out":"VND0"}
+{"price":"1","currency":"₫","type":null,"unit":"VND/","out":"1 đ"}
+{"price":"496430426","currency":"VND","type":null,"unit":"VND/service","out":"VND496.430.426"}
+{"price":"1234567.89","currency":"","type":null,"unit":"/month","out":"1.234.568"}
+{"price":"1","currency":"VND","type":"rent","unit":"VND/VND","out":"VND1 / VND"}
+{"price":"0.4","currency":"","type":null,"unit":"month","out":"0"}
+{"price":"-0","currency":"","type":null,"unit":null,"out":"-0"}
+{"price":"417999029","currency":"A$","type":"sell","unit":"USD/day","out":"A$417.999.029"}
+{"price":"442388236.5","currency":"A$","type":"Job","unit":"VND//day","out":"A$442.388.237"}
+{"price":"-1","currency":"$","type":"Job","unit":"USD/day","out":"$-1"}
+{"price":"1000","currency":"","type":"service","unit":"VND//day","out":"1.000 / /day"}
+{"price":"114666104","currency":"₫","type":null,"unit":"VND/week","out":"114.666.104 đ"}
+{"price":"-2.5","currency":"đ","type":"free","unit":"VND/kg","out":"đ-2"}
+{"price":"47166705","currency":"đ","type":"job","unit":"VND/month","out":"Lương: đ47.166.705 / tháng"}
+{"price":"81180229.5","currency":"A$","type":null,"unit":"VND//day","out":"A$81.180.230"}
+{"price":"275821.745","currency":"$","type":"free","unit":"VND/kg","out":"$275.822"}
+{"price":"855538811","currency":"$","type":"service","unit":null,"out":"$855.538.811"}
+{"price":"189035205","currency":"đ","type":"Job","unit":"","out":"đ189.035.205"}
+{"price":"548575.282","currency":"","type":null,"unit":"VND//day","out":"548.575"}
+{"price":"546437144","currency":"A$","type":null,"unit":"  ","out":"A$546.437.144"}
+{"price":"1e+21","currency":"$","type":"rent","unit":"","out":"$1.000.000.000.000.000.000.000"}
+{"price":"999.5","currency":"đ","type":"job","unit":"VND/hour","out":"Lương: đ1.000 / giờ"}
+{"price":"282872706.5","currency":"A$","type":"job","unit":"VND/hour","out":"Lương: A$282.872.707 / giờ"}
+{"price":"1000000000000000","currency":"","type":"sell","unit":"service","out":"1.000.000.000.000.000"}
+{"price":"-0.5","currency":"đ","type":"wanted","unit":"VND/","out":"đ-0"}
+{"price":"66172838.2","currency":"A$","type":"wanted","unit":null,"out":"A$66.172.838"}
+{"price":"202794432","currency":"A$","type":"","unit":"VND/hour","out":"A$202.794.432"}
+{"price":"158030167","currency":"$","type":"Job","unit":"VND/week","out":"$158.030.167"}
+{"price":"66853880.5","currency":"$","type":null,"unit":"VND/VND","out":"$66.853.881"}
+{"price":"0","currency":"VND","type":"free","unit":"VND/day","out":"VND0"}
+{"price":"355579.793","currency":"₫","type":"rent","unit":"VND/","out":"355.580 đ"}
+{"price":"-2.5","currency":"₫","type":null,"unit":null,"out":"-2 đ"}
+{"price":"2.5","currency":"$","type":null,"unit":"VND/VND","out":"$3"}
+{"price":"1234567.89","currency":"A$","type":"sell","unit":"VND/","out":"A$1.234.568"}
+{"price":"341435.939","currency":"₫","type":"wanted","unit":"  ","out":"341.436 đ"}
+{"price":"999.5","currency":"$","type":null,"unit":"VND//day","out":"$1.000"}
+{"price":"-Infinity","currency":"$","type":"wanted","unit":"VND//day","out":"$-∞ / /day"}
+{"price":"536423113","currency":"₫","type":"","unit":"VND/service","out":"536.423.113 đ"}
+{"price":"45000000","currency":"$","type":"wanted","unit":"VND/hour","out":"$45.000.000 / giờ"}
+{"price":"82259306.3","currency":"A$","type":"wanted","unit":"VNDmonth","out":"A$82.259.306 / tháng"}
+{"price":"-0.5","currency":"$","type":"sell","unit":"VND/service","out":"$-0"}
+{"price":"NaN","currency":"đ","type":"","unit":"year","out":"đNaN"}
+{"price":"Infinity","currency":"","type":"sell","unit":"VND","out":"∞"}
+{"price":"1000","currency":"đ","type":"wanted","unit":null,"out":"đ1.000"}
+{"price":"999.5","currency":"₫","type":"rent","unit":"USD/day","out":"1.000 đ / USD/day"}
+{"price":"5422449.1","currency":"₫","type":"sell","unit":null,"out":"5.422.449 đ"}
+{"price":"2.5","currency":"$","type":"rent","unit":"VND/ day ","out":"$3 / ngày"}
+{"price":"238345.533","currency":"VND","type":"job","unit":"month","out":"Lương: VND238.346 / tháng"}
+{"price":"0.5","currency":"A$","type":"sell","unit":"VND/hour","out":"A$1"}
+{"price":"565369.725","currency":"VND","type":"service","unit":"VND/VND","out":"VND565.370 / VND"}
+{"price":"963536977","currency":"VND","type":"wanted","unit":"VND/ day ","out":"VND963.536.977 / ngày"}
+{"price":"1234567.89","currency":"$","type":"wanted","unit":"VND","out":"$1.234.568"}
+{"price":"-2.5","currency":"₫","type":null,"unit":"USD/day","out":"-2 đ"}
+{"price":"2.5","currency":"","type":"sell","unit":"VND//day","out":"3"}
+{"price":"57299101.3","currency":"$","type":"sell","unit":"VND/kg","out":"$57.299.101"}
+{"price":"0","currency":"","type":"free","unit":"year","out":"0"}
+{"price":"91991519.9","currency":"đ","type":"Job","unit":"  ","out":"đ91.991.520"}
+{"price":"347933888","currency":"$","type":"free","unit":null,"out":"$347.933.888"}
+{"price":"219965.483","currency":"$","type":"job","unit":"year","out":"Lương: $219.965 / year"}
+{"price":"NaN","currency":"đ","type":null,"unit":"VND/day","out":"đNaN"}
+{"price":"-0.5","currency":"$","type":"sell","unit":"USD/day","out":"$-0"}
+{"price":"NaN","currency":"VND","type":"sell","unit":"VND/kg","out":"VNDNaN"}
+{"price":"485756531","currency":"$","type":"Job","unit":null,"out":"$485.756.531"}
+{"price":"618181705","currency":"đ","type":"rent","unit":"vnd/day","out":"đ618.181.705 / vnd/day"}
+{"price":"416884079.5","currency":"A$","type":"","unit":"/month","out":"A$416.884.080"}
+{"price":"45000000","currency":"$","type":"sell","unit":"VND/service","out":"$45.000.000"}
+{"price":"80938866.7","currency":"VND","type":"job","unit":"VND/service","out":"Lương: VND80.938.867 / tháng"}
+{"price":"49639037.2","currency":"$","type":null,"unit":"year","out":"$49.639.037"}
+{"price":"1e+21","currency":"","type":"","unit":"VND/service","out":"1.000.000.000.000.000.000.000"}
+{"price":"-0.5","currency":"$","type":"wanted","unit":"VNDmonth","out":"$-0 / tháng"}
+{"price":"104490.578","currency":"","type":null,"unit":"VND/day","out":"104.491"}
+{"price":"128236562","currency":"$","type":"rent","unit":null,"out":"$128.236.562"}
+{"price":"89289832.1","currency":"VND","type":"rent","unit":"VND/day","out":"VND89.289.832 / ngày"}
+{"price":"0.5","currency":"VND","type":null,"unit":"VND/VND","out":"VND1"}
+{"price":"553490.877","currency":"A$","type":null,"unit":"service","out":"A$553.491"}
+{"price":"1234567.89","currency":"","type":"service","unit":"year","out":"1.234.568 / year"}
+{"price":"0.5","currency":"đ","type":"Job","unit":"","out":"đ1"}
+{"price":"1000","currency":"đ","type":"service","unit":"VND/ day ","out":"đ1.000 / ngày"}
+{"price":"150000","currency":"$","type":"sell","unit":"VND/kg","out":"$150.000"}
+{"price":"150000","currency":"đ","type":null,"unit":"VND/ day ","out":"đ150.000"}
+{"price":"1234567.89","currency":"$","type":null,"unit":"VND/hour","out":"$1.234.568"}
+{"price":"40453433","currency":"","type":"sell","unit":"VND//day","out":"40.453.433"}
+{"price":"1000000000000000","currency":"VND","type":"Job","unit":"service","out":"VND1.000.000.000.000.000"}
+{"price":"254490.971","currency":"₫","type":"service","unit":"month","out":"254.491 đ / tháng"}
+{"price":"-0","currency":"₫","type":"Job","unit":"vnd/day","out":"-0 đ"}
+{"price":"Infinity","currency":"đ","type":null,"unit":"VND/day","out":"đ∞"}
+{"price":"4556.7","currency":"VND","type":"job","unit":null,"out":"Lương: VND4.557 / tháng"}
+{"price":"870478.298","currency":"đ","type":"sell","unit":"VND/kg","out":"đ870.478"}
+{"price":"683683.305","currency":"","type":"job","unit":"year","out":"Lương: 683.683 / year"}
+{"price":"73480990.5","currency":"₫","type":"wanted","unit":"  ","out":"73.480.991 đ"}
+{"price":"48126792.9","currency":"₫","type":"job","unit":"  ","out":"Lương: 48.126.793 đ / tháng"}
+{"price":"1234567.89","currency":"₫","type":"service","unit":"VND/ day ","out":"1.234.568 đ / ngày"}
+{"price":"29064085","currency":"$","type":"","unit":"vnd/day","out":"$29.064.085"}
+{"price":"147917255.5","currency":"","type":"rent","unit":"  ","out":"147.917.256"}
+{"price":"NaN","currency":"VND","type":"","unit":"VND/week","out":"VNDNaN"}
+{"price":"98755136","currency":"₫","type":null,"unit":"VND","out":"98.755.136 đ"}
+{"price":"31446993.3","currency":"","type":"job","unit":"service","out":"Lương: 31.446.993 / tháng"}
+{"price":"862990.14","currency":"A$","type":"job","unit":"VND/month","out":"Lương: A$862.990 / tháng"}
+{"price":"0.4","currency":"VND","type":null,"unit":"service","out":"VND0"}
+{"price":"210909.992","currency":"VND","type":"sell","unit":"year","out":"VND210.910"}
+{"price":"51873040.1","currency":"đ","type":null,"unit":"VND/day","out":"đ51.873.040"}
+{"price":"-2.5","currency":"VND","type":null,"unit":"service","out":"VND-2"}
+{"price":"45000000","currency":"VND","type":"Job","unit":"VNDmonth","out":"VND45.000.000"}
+{"price":"624568.7","currency":"A$","type":"rent","unit":"service","out":"A$624.569"}

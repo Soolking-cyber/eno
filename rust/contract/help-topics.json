@@ -1,0 +1,11 @@
+{
+ "topics": [
+  {"slug":"help-getting-started","name":"Getting started","nameVi":"Bắt đầu","description":"What eno.vn is and how to find your way around.","descriptionVi":"eno.vn là gì và cách sử dụng cơ bản.","icon":"rocket","editions":["marketplace","services"]},
+  {"slug":"help-buying","name":"Buying & offers","nameVi":"Mua hàng & trả giá","description":"Messaging sellers, making offers, saving listings.","descriptionVi":"Nhắn tin cho người bán, trả giá, lưu tin đăng.","icon":"shopping-bag","editions":["marketplace","services"]},
+  {"slug":"help-selling","name":"Selling & listings","nameVi":"Bán hàng & tin đăng","description":"Posting, pricing, photos and managing what you sell.","descriptionVi":"Đăng tin, định giá, hình ảnh và quản lý tin đăng.","icon":"tag","editions":["marketplace","services"]},
+  {"slug":"help-trust-safety","name":"Trust & safety","nameVi":"Uy tín & an toàn","description":"Trust scores, safe meet-ups, scams and reporting.","descriptionVi":"Điểm uy tín, gặp mặt an toàn, lừa đảo và báo cáo.","icon":"shield-check","editions":["marketplace","services"]},
+  {"slug":"help-account","name":"Account & app","nameVi":"Tài khoản & ứng dụng","description":"Signing in, notifications, language and settings.","descriptionVi":"Đăng nhập, thông báo, ngôn ngữ và cài đặt.","icon":"user-round-cog","editions":["marketplace","services"]},
+  {"slug":"vietnam-travel","name":"Vietnam travel","nameVi":"Du lịch Việt Nam","description":"Arriving, getting around, eating well and staying safe.","descriptionVi":"Nhập cảnh, đi lại, ăn uống và giữ an toàn.","icon":"plane","editions":["marketplace","services"]}
+ ],
+ "withheld": ["eno-service-help"]
+}

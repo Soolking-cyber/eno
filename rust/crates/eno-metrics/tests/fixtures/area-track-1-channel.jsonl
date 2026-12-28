@@ -1,0 +1,516 @@
+{"s":{"refHost":null},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"refHost":""},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"refHost":" "},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"refHost":"www.google.com"},"p":null,"l":null,"o":["www.google.com","google_organic","home","en","national"]}
+{"s":{"refHost":"google.com"},"p":null,"l":null,"o":["google.com","google_organic","home","en","national"]}
+{"s":{"refHost":"google.com.vn"},"p":null,"l":null,"o":["google.com.vn","google_organic","home","en","national"]}
+{"s":{"refHost":"www.google.co.uk"},"p":null,"l":null,"o":["www.google.co.uk","google_organic","home","en","national"]}
+{"s":{"refHost":"google.de"},"p":null,"l":null,"o":["google.de","google_organic","home","en","national"]}
+{"s":{"refHost":"google.evil.example"},"p":null,"l":null,"o":["google.evil.example","publisher_referral","home","en","national"]}
+{"s":{"refHost":"notgoogle.com"},"p":null,"l":null,"o":["notgoogle.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"x.google.com.abc"},"p":null,"l":null,"o":["x.google.com.abc","publisher_referral","home","en","national"]}
+{"s":{"refHost":"gemini.google.com"},"p":null,"l":null,"o":["gemini.google.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"x.bard.google.com"},"p":null,"l":null,"o":["x.bard.google.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"notebooklm.google.com"},"p":null,"l":null,"o":["notebooklm.google.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"aistudio.google.com"},"p":null,"l":null,"o":["aistudio.google.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"mail.google.com"},"p":null,"l":null,"o":["mail.google.com","google_organic","home","en","national"]}
+{"s":{"refHost":"news.google.com."},"p":null,"l":null,"o":["news.google.com","google_organic","home","en","national"]}
+{"s":{"refHost":"google.com.."},"p":null,"l":null,"o":["google.com.","publisher_referral","home","en","national"]}
+{"s":{"refHost":"GOOGLE.COM"},"p":null,"l":null,"o":["google.com","google_organic","home","en","national"]}
+{"s":{"refHost":" HTTPS://WWW.Google.com:443/a?b "},"p":null,"l":null,"o":["www.google.com","google_organic","home","en","national"]}
+{"s":{"refHost":"http://bing.com/x"},"p":null,"l":null,"o":["bing.com","bing_organic","home","en","national"]}
+{"s":{"refHost":"www.bing.com"},"p":null,"l":null,"o":["www.bing.com","bing_organic","home","en","national"]}
+{"s":{"refHost":"fakebing.com"},"p":null,"l":null,"o":["fakebing.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"bing.com.evil.io"},"p":null,"l":null,"o":["bing.com.evil.io","publisher_referral","home","en","national"]}
+{"s":{"refHost":"chatgpt.com"},"p":null,"l":null,"o":["chatgpt.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"xchatgpt.com"},"p":null,"l":null,"o":["xchatgpt.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"chat.openai.com"},"p":null,"l":null,"o":["chat.openai.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"www.perplexity.ai"},"p":null,"l":null,"o":["www.perplexity.ai","ai_referral","home","en","national"]}
+{"s":{"refHost":"perplexity.ai"},"p":null,"l":null,"o":["perplexity.ai","ai_referral","home","en","national"]}
+{"s":{"refHost":"copilot.microsoft.com"},"p":null,"l":null,"o":["copilot.microsoft.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"copilot.cloud.microsoft"},"p":null,"l":null,"o":["copilot.cloud.microsoft","ai_referral","home","en","national"]}
+{"s":{"refHost":"claude.ai"},"p":null,"l":null,"o":["claude.ai","ai_referral","home","en","national"]}
+{"s":{"refHost":"chat.mistral.ai"},"p":null,"l":null,"o":["chat.mistral.ai","ai_referral","home","en","national"]}
+{"s":{"refHost":"grok.com"},"p":null,"l":null,"o":["grok.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"l.meta.ai"},"p":null,"l":null,"o":["l.meta.ai","ai_referral","home","en","national"]}
+{"s":{"refHost":"chat.deepseek.com"},"p":null,"l":null,"o":["chat.deepseek.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"kimi.com"},"p":null,"l":null,"o":["kimi.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"poe.com"},"p":null,"l":null,"o":["poe.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"you.com"},"p":null,"l":null,"o":["you.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"phind.com"},"p":null,"l":null,"o":["phind.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"duck.ai"},"p":null,"l":null,"o":["duck.ai","ai_referral","home","en","national"]}
+{"s":{"refHost":"duckduckgo.com"},"p":null,"l":null,"o":["duckduckgo.com","other_search","home","en","national"]}
+{"s":{"refHost":"r.search.yahoo.com"},"p":null,"l":null,"o":["r.search.yahoo.com","other_search","home","en","national"]}
+{"s":{"refHost":"ecosia.org"},"p":null,"l":null,"o":["ecosia.org","other_search","home","en","national"]}
+{"s":{"refHost":"search.brave.com"},"p":null,"l":null,"o":["search.brave.com","other_search","home","en","national"]}
+{"s":{"refHost":"brave.com"},"p":null,"l":null,"o":["brave.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"m.baidu.com"},"p":null,"l":null,"o":["m.baidu.com","other_search","home","en","national"]}
+{"s":{"refHost":"yandex.com"},"p":null,"l":null,"o":["yandex.com","other_search","home","en","national"]}
+{"s":{"refHost":"yandex.ru"},"p":null,"l":null,"o":["yandex.ru","other_search","home","en","national"]}
+{"s":{"refHost":"naver.com"},"p":null,"l":null,"o":["naver.com","other_search","home","en","national"]}
+{"s":{"refHost":"coccoc.com"},"p":null,"l":null,"o":["coccoc.com","other_search","home","en","national"]}
+{"s":{"refHost":"search.seznam.cz"},"p":null,"l":null,"o":["search.seznam.cz","other_search","home","en","national"]}
+{"s":{"refHost":"startpage.com"},"p":null,"l":null,"o":["startpage.com","other_search","home","en","national"]}
+{"s":{"refHost":"www.qwant.com"},"p":null,"l":null,"o":["www.qwant.com","other_search","home","en","national"]}
+{"s":{"refHost":"eno.vn"},"p":null,"l":null,"o":["eno.vn","unknown","home","en","national"]}
+{"s":{"refHost":"www.eno.vn"},"p":null,"l":null,"o":["www.eno.vn","unknown","home","en","national"]}
+{"s":{"refHost":"xeno.vn"},"p":null,"l":null,"o":["xeno.vn","publisher_referral","home","en","national"]}
+{"s":{"refHost":"localhost"},"p":null,"l":null,"o":["localhost","unknown","home","en","national"]}
+{"s":{"refHost":"localhost:3000"},"p":null,"l":null,"o":["localhost","unknown","home","en","national"]}
+{"s":{"refHost":"eno.forum"},"p":null,"l":null,"o":["eno.forum","outreach","home","en","national"]}
+{"s":{"refHost":"blog.eno.forum"},"p":null,"l":null,"o":["blog.eno.forum","outreach","home","en","national"]}
+{"s":{"refHost":"noteno.forum"},"p":null,"l":null,"o":["noteno.forum","publisher_referral","home","en","national"]}
+{"s":{"refHost":"someblog.example.com"},"p":null,"l":null,"o":["someblog.example.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"android-app://com.google.android.googlequicksearchbox"},"p":null,"l":null,"o":["android-app://com.google.android.googlequicksearchbox","google_organic","home","en","national"]}
+{"s":{"refHost":"android-app://com.google.android.googlequicksearchbox/https/www.google.com"},"p":null,"l":null,"o":["android-app://com.google.android.googlequicksearchbox","google_organic","home","en","national"]}
+{"s":{"refHost":"ANDROID-APP://com.X/y?z#w"},"p":null,"l":null,"o":["android-app://com.x","unknown","home","en","national"]}
+{"s":{"refHost":"android-app://"},"p":null,"l":null,"o":["android-app://","unknown","home","en","national"]}
+{"s":{"refHost":"android-appliance.com"},"p":null,"l":null,"o":["android-appliance.com","unknown","home","en","national"]}
+{"s":{"refHost":"https://https://google.com"},"p":null,"l":null,"o":["https:","publisher_referral","home","en","national"]}
+{"s":{"refHost":"ftp://google.com"},"p":null,"l":null,"o":["ftp:","publisher_referral","home","en","national"]}
+{"s":{"refHost":"//google.com"},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"refHost":"google.com:abc"},"p":null,"l":null,"o":["google.com:abc","publisher_referral","home","en","national"]}
+{"s":{"refHost":"google.com:80:90"},"p":null,"l":null,"o":["google.com:80","publisher_referral","home","en","national"]}
+{"s":{"refHost":"google.com:"},"p":null,"l":null,"o":["google.com:","publisher_referral","home","en","national"]}
+{"s":{"refHost":":80"},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"refHost":"."},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"refHost":".."},"p":null,"l":null,"o":[".","publisher_referral","home","en","national"]}
+{"s":{"refHost":"a."},"p":null,"l":null,"o":["a","publisher_referral","home","en","national"]}
+{"s":{"refHost":"/path"},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"refHost":"?q"},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"refHost":"#h"},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"refHost":"google.com\n/x"},"p":null,"l":null,"o":["google.com\n","publisher_referral","home","en","national"]}
+{"s":{"refHost":"google.com/x\ny"},"p":null,"l":null,"o":["google.com/x\ny","publisher_referral","home","en","national"]}
+{"s":{"refHost":"a\r/b c"},"p":null,"l":null,"o":["a\r/b c","publisher_referral","home","en","national"]}
+{"s":{"refHost":"x/ google.com"},"p":null,"l":null,"o":["x/ google.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"google.com"},"p":null,"l":null,"o":["google.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"﻿google.com﻿"},"p":null,"l":null,"o":["google.com","google_organic","home","en","national"]}
+{"s":{"refHost":"google.com"},"p":null,"l":null,"o":["google.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"google.com "},"p":null,"l":null,"o":["google.com","google_organic","home","en","national"]}
+{"s":{"refHost":"İ.google.com"},"p":null,"l":null,"o":["i̇.google.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"ΟΔΟΣ.com"},"p":null,"l":null,"o":["οδοσ.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"google.com:١"},"p":null,"l":null,"o":["google.com:١","publisher_referral","home","en","national"]}
+{"s":{"refHost":"gоogle.com"},"p":null,"l":null,"o":["gоogle.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"https://"},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"refHost":"http://a@google.com"},"p":null,"l":null,"o":["a@google.com","publisher_referral","home","en","national"]}
+{"s":{"utmSource":null,"refHost":"a."},"p":null,"l":null,"o":["a","publisher_referral","home","en","national"]}
+{"s":{"utmSource":"","refHost":"google.com:"},"p":null,"l":null,"o":["google.com:","publisher_referral","home","en","national"]}
+{"s":{"utmSource":" ","refHost":"eno.vn"},"p":null,"l":null,"o":["eno.vn","unknown","home","en","national"]}
+{"s":{"utmSource":"chatgpt.com","refHost":"poe.com"},"p":null,"l":null,"o":["poe.com","ai_referral","home","en","national"]}
+{"s":{"utmSource":"ChatGPT","refHost":"x.google.com.abc"},"p":null,"l":null,"o":["x.google.com.abc","ai_referral","home","en","national"]}
+{"s":{"utmSource":"openai","refHost":"x/ google.com"},"p":null,"l":null,"o":["x/ google.com","ai_referral","home","en","national"]}
+{"s":{"utmSource":"perplexity","refHost":"xeno.vn"},"p":null,"l":null,"o":["xeno.vn","ai_referral","home","en","national"]}
+{"s":{"utmSource":"perplexity.ai","refHost":"google.com\n/x"},"p":null,"l":null,"o":["google.com\n","ai_referral","home","en","national"]}
+{"s":{"utmSource":"copilot","refHost":"www.eno.vn"},"p":null,"l":null,"o":["www.eno.vn","ai_referral","home","en","national"]}
+{"s":{"utmSource":"gemini","refHost":"poe.com"},"p":null,"l":null,"o":["poe.com","ai_referral","home","en","national"]}
+{"s":{"utmSource":"claude","refHost":"poe.com"},"p":null,"l":null,"o":["poe.com","ai_referral","home","en","national"]}
+{"s":{"utmSource":"claude.ai","refHost":"perplexity.ai"},"p":null,"l":null,"o":["perplexity.ai","ai_referral","home","en","national"]}
+{"s":{"utmSource":"newsletter","refHost":"search.seznam.cz"},"p":null,"l":null,"o":["search.seznam.cz","other_search","home","en","national"]}
+{"s":{"utmSource":"x","refHost":"google.evil.example"},"p":null,"l":null,"o":["google.evil.example","outreach","home","en","national"]}
+{"s":{"utmSource":"﻿","refHost":"notebooklm.google.com"},"p":null,"l":null,"o":["notebooklm.google.com","ai_referral","home","en","national"]}
+{"s":{"utmSource":"","refHost":"google.com:80:90"},"p":null,"l":null,"o":["google.com:80","outreach","home","en","national"]}
+{"s":{"utmSource":" Claude ","refHost":"﻿google.com﻿"},"p":null,"l":null,"o":["google.com","ai_referral","home","en","national"]}
+{"s":{"utmSource":"chatgpt.com.evil","refHost":"claude.ai"},"p":null,"l":null,"o":["claude.ai","ai_referral","home","en","national"]}
+{"s":{"utmSource":null},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"utmSource":""},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"utmSource":" "},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"utmSource":"chatgpt.com"},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"utmSource":"ChatGPT"},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"utmSource":"openai"},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"utmSource":"perplexity"},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"utmSource":"perplexity.ai"},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"utmSource":"copilot"},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"utmSource":"gemini"},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"utmSource":"claude"},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"utmSource":"claude.ai"},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"utmSource":"newsletter"},"p":null,"l":null,"o":["","outreach","home","en","national"]}
+{"s":{"utmSource":"x"},"p":null,"l":null,"o":["","outreach","home","en","national"]}
+{"s":{"utmSource":"﻿"},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"utmSource":""},"p":null,"l":null,"o":["","outreach","home","en","national"]}
+{"s":{"utmSource":" Claude "},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"utmSource":"chatgpt.com.evil"},"p":null,"l":null,"o":["","outreach","home","en","national"]}
+{"s":{"utmMedium":null,"refHost":"claude.ai"},"p":null,"l":null,"o":["claude.ai","ai_referral","home","en","national"]}
+{"s":{"utmMedium":"","refHost":"google.com:"},"p":null,"l":null,"o":["google.com:","publisher_referral","home","en","national"]}
+{"s":{"utmMedium":"cpc","refHost":"//google.com"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"CPC","refHost":"gemini.google.com"},"p":null,"l":null,"o":["gemini.google.com","paid","home","en","national"]}
+{"s":{"utmMedium":" ppc ","refHost":"https://"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"paid","refHost":"m.baidu.com"},"p":null,"l":null,"o":["m.baidu.com","paid","home","en","national"]}
+{"s":{"utmMedium":"paidsearch","refHost":"google.de"},"p":null,"l":null,"o":["google.de","paid","home","en","national"]}
+{"s":{"utmMedium":"paid-search","refHost":"google.com"},"p":null,"l":null,"o":["google.com","paid","home","en","national"]}
+{"s":{"utmMedium":"paid_search","refHost":"a\r/b c"},"p":null,"l":null,"o":["a\r/b c","paid","home","en","national"]}
+{"s":{"utmMedium":"paidsocial","refHost":"notebooklm.google.com"},"p":null,"l":null,"o":["notebooklm.google.com","paid","home","en","national"]}
+{"s":{"utmMedium":"paid-social","refHost":"yandex.ru"},"p":null,"l":null,"o":["yandex.ru","paid","home","en","national"]}
+{"s":{"utmMedium":"paid_social","refHost":null},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"display","refHost":"x/ google.com"},"p":null,"l":null,"o":["x/ google.com","paid","home","en","national"]}
+{"s":{"utmMedium":"cpm","refHost":"google.com.vn"},"p":null,"l":null,"o":["google.com.vn","paid","home","en","national"]}
+{"s":{"utmMedium":"cpv","refHost":"duck.ai"},"p":null,"l":null,"o":["duck.ai","paid","home","en","national"]}
+{"s":{"utmMedium":"cpa","refHost":"google.com/x\ny"},"p":null,"l":null,"o":["google.com/x\ny","paid","home","en","national"]}
+{"s":{"utmMedium":"ads","refHost":"ecosia.org"},"p":null,"l":null,"o":["ecosia.org","paid","home","en","national"]}
+{"s":{"utmMedium":"ad","refHost":"naver.com"},"p":null,"l":null,"o":["naver.com","paid","home","en","national"]}
+{"s":{"utmMedium":"retargeting","refHost":"eno.forum"},"p":null,"l":null,"o":["eno.forum","paid","home","en","national"]}
+{"s":{"utmMedium":"sem","refHost":"m.baidu.com"},"p":null,"l":null,"o":["m.baidu.com","paid","home","en","national"]}
+{"s":{"utmMedium":"email","refHost":"chat.openai.com"},"p":null,"l":null,"o":["chat.openai.com","ai_referral","home","en","national"]}
+{"s":{"utmMedium":"social","refHost":"."},"p":null,"l":null,"o":["","outreach","home","en","national"]}
+{"s":{"utmMedium":"cpcx","refHost":"noteno.forum"},"p":null,"l":null,"o":["noteno.forum","outreach","home","en","national"]}
+{"s":{"utmMedium":"　","refHost":"grok.com"},"p":null,"l":null,"o":["grok.com","ai_referral","home","en","national"]}
+{"s":{"utmMedium":"ＣＰＣ","refHost":"xeno.vn"},"p":null,"l":null,"o":["xeno.vn","outreach","home","en","national"]}
+{"s":{"utmMedium":null},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"utmMedium":""},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"utmMedium":"cpc"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"CPC"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":" ppc "},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"paid"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"paidsearch"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"paid-search"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"paid_search"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"paidsocial"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"paid-social"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"paid_social"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"display"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"cpm"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"cpv"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"cpa"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"ads"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"ad"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"retargeting"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"sem"},"p":null,"l":null,"o":["","paid","home","en","national"]}
+{"s":{"utmMedium":"email"},"p":null,"l":null,"o":["","outreach","home","en","national"]}
+{"s":{"utmMedium":"social"},"p":null,"l":null,"o":["","outreach","home","en","national"]}
+{"s":{"utmMedium":"cpcx"},"p":null,"l":null,"o":["","outreach","home","en","national"]}
+{"s":{"utmMedium":"　"},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{"utmMedium":"ＣＰＣ"},"p":null,"l":null,"o":["","outreach","home","en","national"]}
+{"s":{},"p":null,"l":"vi","o":["","unknown","home","vi","national"]}
+{"s":{},"p":"","l":"en","o":["","unknown","home","en","national"]}
+{"s":{},"p":"/","l":"zz","o":["","unknown","home","en","national"]}
+{"s":{},"p":"/vi","l":"ZH-HANS","o":["","unknown","home","vi","national"]}
+{"s":{},"p":"/en/","l":"zh-Hans-CN","o":["","unknown","home","en","national"]}
+{"s":{},"p":"/vi/listings/abc?utm_source=x","l":"KO-kr","o":["","unknown","listing","vi","national"]}
+{"s":{},"p":"/listings/x#top","l":"zh-Hans-CN","o":["","unknown","listing","en","national"]}
+{"s":{},"p":"/c/phones","l":"zh-Hant","o":["","unknown","category","zh-Hant","national"]}
+{"s":{},"p":"/zh-hans/c/x","l":"vi-","o":["","unknown","category","zh-Hans","national"]}
+{"s":{},"p":"/zh-Hant","l":"zh-Hant","o":["","unknown","home","zh-Hant","national"]}
+{"s":{},"p":"/ZH-HANT/guides","l":"ru","o":["","unknown","guide","zh-Hant","national"]}
+{"s":{},"p":"/zh","l":"vi-","o":["","unknown","other","vi","national"]}
+{"s":{},"p":"/all-listings","l":"fil","o":["","unknown","search","fil","national"]}
+{"s":{},"p":"/search","l":"İd","o":["","unknown","search","en","national"]}
+{"s":{},"p":"/gia/iphone","l":" ja ","o":["","unknown","search","ja","national"]}
+{"s":{},"p":"/s/shop","l":"en","o":["","unknown","seller_page","en","national"]}
+{"s":{},"p":"/sellers","l":"zh-Hans-CN","o":["","unknown","seller_page","en","national"]}
+{"s":{},"p":"/brands/apple","l":"constructor","o":["","unknown","seller_page","en","national"]}
+{"s":{},"p":"/tools","l":"﻿ru","o":["","unknown","tool","ru","national"]}
+{"s":{},"p":"/tools/x","l":"vi-","o":["","unknown","tool","vi","national"]}
+{"s":{},"p":"/hcmc-rent-index","l":"fil","o":["","unknown","tool","fil","hcmc"]}
+{"s":{},"p":"/hanoi-index","l":"zh-Hant","o":["","unknown","tool","zh-Hant","hanoi"]}
+{"s":{},"p":"/-index","l":"KO","o":["","unknown","tool","ko","national"]}
+{"s":{},"p":"/hcmc-rent-check","l":"constructor","o":["","unknown","tool","en","hcmc"]}
+{"s":{},"p":"/teachers","l":" ","o":["","unknown","teachers","en","national"]}
+{"s":{},"p":"/classroom/1","l":"th_TH","o":["","unknown","teachers","en","national"]}
+{"s":{},"p":"/schools","l":"-vi","o":["","unknown","teachers","en","national"]}
+{"s":{},"p":"/help","l":"İd","o":["","unknown","help_legal","en","national"]}
+{"s":{},"p":"/legal","l":"İd","o":["","unknown","help_legal","en","national"]}
+{"s":{},"p":"/terms","l":"zh-hans","o":["","unknown","help_legal","en","national"]}
+{"s":{},"p":"/privacy","l":"ZH-HANS","o":["","unknown","help_legal","en","national"]}
+{"s":{},"p":"/safety","l":"en","o":["","unknown","help_legal","en","national"]}
+{"s":{},"p":"/about","l":null,"o":["","unknown","help_legal","en","national"]}
+{"s":{},"p":"/contact","l":"ko-KR","o":["","unknown","help_legal","ko","national"]}
+{"s":{},"p":"/regulations","l":"th_TH","o":["","unknown","help_legal","en","national"]}
+{"s":{},"p":"/returns","l":" ","o":["","unknown","help_legal","en","national"]}
+{"s":{},"p":"/prohibited","l":"KO","o":["","unknown","help_legal","ko","national"]}
+{"s":{},"p":"/guide","l":"vi-","o":["","unknown","guide","vi","national"]}
+{"s":{},"p":"/guides/housing","l":"th_TH","o":["","unknown","guide","en","national"]}
+{"s":{},"p":"/en/guides/housing","l":"ru","o":["","unknown","guide","en","national"]}
+{"s":{},"p":"/how-we-make-guides","l":"-vi","o":["","unknown","guide","en","national"]}
+{"s":{},"p":"/moving-to-vietnam","l":"-vi","o":["","unknown","guide","en","national"]}
+{"s":{},"p":"/how-to-x","l":"zh-CN","o":["","unknown","guide","en","national"]}
+{"s":{},"p":"/best","l":"KO","o":["","unknown","guide","ko","national"]}
+{"s":{},"p":"/bestx","l":"vi-VN","o":["","unknown","other","vi","national"]}
+{"s":{},"p":"/a-vs-b","l":"zh-Hant","o":["","unknown","guide","zh-Hant","national"]}
+{"s":{},"p":"/iphone-price","l":"zh-Hant","o":["","unknown","guide","zh-Hant","national"]}
+{"s":{},"p":"/hcmc-rent","l":"th_TH","o":["","unknown","guide","en","hcmc"]}
+{"s":{},"p":"/first-month","l":"ko-KR","o":["","unknown","guide","ko","national"]}
+{"s":{},"p":"/housing-x","l":"zh-hans","o":["","unknown","guide","en","national"]}
+{"s":{},"p":"/esim","l":" ja ","o":["","unknown","guide","ja","national"]}
+{"s":{},"p":"/visa","l":" ja ","o":["","unknown","guide","ja","national"]}
+{"s":{},"p":"/tax","l":null,"o":["","unknown","guide","en","national"]}
+{"s":{},"p":"/warranty","l":"KO","o":["","unknown","guide","ko","national"]}
+{"s":{},"p":"/taxi","l":" ","o":["","unknown","other","en","national"]}
+{"s":{},"p":"/review-","l":"KO-kr","o":["","unknown","guide","ko","national"]}
+{"s":{},"p":"/x","l":"","o":["","unknown","other","en","national"]}
+{"s":{},"p":"/c/rentals/district-7","l":"vi-VN","o":["","unknown","category","vi","hcmc"]}
+{"s":{},"p":"/c/rentals/district-","l":"zh-hans","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/rentals/d1","l":"vi-","o":["","unknown","category","vi","national"]}
+{"s":{},"p":"/quan-12","l":"ru","o":["","unknown","other","en","hcmc"]}
+{"s":{},"p":"/quan-x","l":"constructor","o":["","unknown","other","en","national"]}
+{"s":{},"p":"/thu-duc","l":"vi","o":["","unknown","other","vi","hcmc"]}
+{"s":{},"p":"/binh-thanh-flat","l":" ja ","o":["","unknown","other","ja","hcmc"]}
+{"s":{},"p":"/saigon","l":"constructor","o":["","unknown","other","en","hcmc"]}
+{"s":{},"p":"/sai-gon","l":"zh-Hant","o":["","unknown","other","zh-Hant","hcmc"]}
+{"s":{},"p":"/tphcm","l":"th_TH","o":["","unknown","other","en","hcmc"]}
+{"s":{},"p":"/ho-chi-minh","l":"en","o":["","unknown","other","en","hcmc"]}
+{"s":{},"p":"/hcmcx","l":null,"o":["","unknown","other","en","national"]}
+{"s":{},"p":"/xhcmc","l":"vi","o":["","unknown","other","vi","national"]}
+{"s":{},"p":"/x/tay-honey","l":"zh-Hans-CN","o":["","unknown","other","en","hanoi"]}
+{"s":{},"p":"/x/hn-2","l":"zh-Hans-CN","o":["","unknown","other","en","hanoi"]}
+{"s":{},"p":"/hn","l":"vi","o":["","unknown","other","vi","hanoi"]}
+{"s":{},"p":"/john","l":" ","o":["","unknown","other","en","national"]}
+{"s":{},"p":"/cau-giayx","l":"zh-Hant","o":["","unknown","other","zh-Hant","hanoi"]}
+{"s":{},"p":"/xba-dinh","l":"","o":["","unknown","other","en","hanoi"]}
+{"s":{},"p":"/ha-noi","l":"zh-Hans-CN","o":["","unknown","other","en","hanoi"]}
+{"s":{},"p":"/hanoi","l":"constructor","o":["","unknown","other","en","hanoi"]}
+{"s":{},"p":"/da-nang","l":"İd","o":["","unknown","other","en","danang"]}
+{"s":{},"p":"/danang","l":"constructor","o":["","unknown","other","en","danang"]}
+{"s":{},"p":"/danangx","l":"zz","o":["","unknown","other","en","national"]}
+{"s":{},"p":"/x/1hcmc1","l":"constructor","o":["","unknown","other","en","hcmc"]}
+{"s":{},"p":"/x/éhcmc","l":"vi-","o":["","unknown","other","vi","hcmc"]}
+{"s":{},"p":"/x/hcmc\n","l":"zh-CN","o":["","unknown","other","en","hcmc"]}
+{"s":{},"p":"/x/😀hn","l":"ru","o":["","unknown","other","en","hanoi"]}
+{"s":{},"p":"/a/b/c/d/e/hcmc","l":"zh-CN","o":["","unknown","other","en","hcmc"]}
+{"s":{},"p":"/vi/a/b/c/d/e/hcmc","l":"constructor","o":["","unknown","other","vi","national"]}
+{"s":{},"p":"/a/b/c/d/e/f/hcmc","l":"zh-Hans-CN","o":["","unknown","other","en","national"]}
+{"s":{},"p":"//vi//c///x","l":"th_TH","o":["","unknown","category","vi","national"]}
+{"s":{},"p":"vi/c","l":"-vi","o":["","unknown","category","vi","national"]}
+{"s":{},"p":"/C/PHONES","l":"en","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/İ/hanoi","l":null,"o":["","unknown","other","en","hanoi"]}
+{"s":{},"p":"/?x=/hcmc","l":"KO","o":["","unknown","home","ko","national"]}
+{"s":{},"p":"/#/hcmc","l":"KO-kr","o":["","unknown","home","ko","national"]}
+{"s":{},"p":"https://eno.vn/vi/c/x","l":"ko-KR","o":["","unknown","other","ko","national"]}
+{"s":{},"p":"/ko/x?y","l":"zh-Hans-CN","o":["","unknown","other","ko","national"]}
+{"s":{},"p":"/he","l":"zh-Hant","o":["","unknown","home","he","national"]}
+{"s":{},"p":"/ar/teachers","l":"zh-Hans-CN","o":["","unknown","teachers","ar","national"]}
+{"s":{},"p":"/fil/search","l":"vi-VN","o":["","unknown","search","fil","national"]}
+{"s":{},"p":"/id/listings","l":"zz","o":["","unknown","listing","id","national"]}
+{"s":{},"p":"/a/vi/x","l":"zh-Hans-CN","o":["","unknown","other","en","national"]}
+{"s":{},"p":"/constructor","l":"KO","o":["","unknown","other","ko","national"]}
+{"s":{},"p":"/__proto__","l":"﻿ru","o":["","unknown","other","ru","national"]}
+{"s":{},"p":"/toString","l":" ","o":["","unknown","other","en","national"]}
+{"s":{},"p":null,"l":null,"o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":" ","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"en","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"vi","o":["","unknown","home","vi","national"]}
+{"s":{},"p":null,"l":"vi-VN","o":["","unknown","home","vi","national"]}
+{"s":{},"p":null,"l":"zz","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"zh-Hant","o":["","unknown","home","zh-Hant","national"]}
+{"s":{},"p":null,"l":"zh-CN","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"zh-Hans-CN","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"ko-KR","o":["","unknown","home","ko","national"]}
+{"s":{},"p":null,"l":"KO","o":["","unknown","home","ko","national"]}
+{"s":{},"p":null,"l":"KO-kr","o":["","unknown","home","ko","national"]}
+{"s":{},"p":null,"l":"ZH-HANS","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"zh-hans","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":" ja ","o":["","unknown","home","ja","national"]}
+{"s":{},"p":null,"l":"﻿ru","o":["","unknown","home","ru","national"]}
+{"s":{},"p":null,"l":"ru","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"th_TH","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"fil","o":["","unknown","home","fil","national"]}
+{"s":{},"p":null,"l":"-vi","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"vi-","o":["","unknown","home","vi","national"]}
+{"s":{},"p":null,"l":"constructor","o":["","unknown","home","en","national"]}
+{"s":{},"p":null,"l":"İd","o":["","unknown","home","en","national"]}
+{"s":{},"p":"/c/x","l":null,"o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":" ","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"en","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"vi","o":["","unknown","category","vi","national"]}
+{"s":{},"p":"/c/x","l":"vi-VN","o":["","unknown","category","vi","national"]}
+{"s":{},"p":"/c/x","l":"zz","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"zh-Hant","o":["","unknown","category","zh-Hant","national"]}
+{"s":{},"p":"/c/x","l":"zh-CN","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"zh-Hans-CN","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"ko-KR","o":["","unknown","category","ko","national"]}
+{"s":{},"p":"/c/x","l":"KO","o":["","unknown","category","ko","national"]}
+{"s":{},"p":"/c/x","l":"KO-kr","o":["","unknown","category","ko","national"]}
+{"s":{},"p":"/c/x","l":"ZH-HANS","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"zh-hans","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":" ja ","o":["","unknown","category","ja","national"]}
+{"s":{},"p":"/c/x","l":"﻿ru","o":["","unknown","category","ru","national"]}
+{"s":{},"p":"/c/x","l":"ru","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"th_TH","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"fil","o":["","unknown","category","fil","national"]}
+{"s":{},"p":"/c/x","l":"-vi","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"vi-","o":["","unknown","category","vi","national"]}
+{"s":{},"p":"/c/x","l":"constructor","o":["","unknown","category","en","national"]}
+{"s":{},"p":"/c/x","l":"İd","o":["","unknown","category","en","national"]}
+{"s":{"adClickId":true,"refHost":"chatgpt.com"},"p":null,"l":null,"o":["chatgpt.com","paid","home","en","national"]}
+{"s":{"refHost":"google.com","utmSource":"newsletter"},"p":null,"l":null,"o":["google.com","google_organic","home","en","national"]}
+{"s":{"refHost":"eno.vn","utmSource":"x"},"p":null,"l":null,"o":["eno.vn","outreach","home","en","national"]}
+{"s":{"refHost":"www.google.co.uk","utmSource":"","utmMedium":null,"adClickId":true},"p":"/x/hcmc\n","l":"en","o":["www.google.co.uk","paid","other","en","hcmc"]}
+{"s":{"refHost":"r.search.yahoo.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/danang","l":"KO","o":["r.search.yahoo.com","other_search","other","ko","danang"]}
+{"s":{"refHost":"google.com","utmSource":"","utmMedium":null,"adClickId":true},"p":"/xba-dinh","l":"zh-hans","o":["google.com","paid","other","en","hanoi"]}
+{"s":{"refHost":"chatgpt.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/guide","l":"KO-kr","o":["chatgpt.com","ai_referral","guide","ko","national"]}
+{"s":{"refHost":"claude.ai","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/vi/listings/abc?utm_source=x","l":"﻿ru","o":["claude.ai","ai_referral","listing","vi","national"]}
+{"s":{"refHost":"grok.com","utmSource":"","utmMedium":"social","adClickId":false},"p":"/İ/hanoi","l":"KO","o":["grok.com","ai_referral","other","ko","hanoi"]}
+{"s":{"refHost":"android-app://","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/en/","l":"KO","o":["android-app://","unknown","home","en","national"]}
+{"s":{"refHost":"gemini.google.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/x/hcmc\n","l":" ja ","o":["gemini.google.com","ai_referral","other","ja","hcmc"]}
+{"s":{"refHost":" HTTPS://WWW.Google.com:443/a?b ","utmSource":"ChatGPT","utmMedium":null,"adClickId":false},"p":"/?x=/hcmc","l":"﻿ru","o":["www.google.com","ai_referral","home","ru","national"]}
+{"s":{"refHost":"naver.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"","l":"ZH-HANS","o":["naver.com","other_search","home","en","national"]}
+{"s":{"refHost":"notgoogle.com","utmSource":"perplexity","utmMedium":null,"adClickId":true},"p":"/x","l":"vi-VN","o":["notgoogle.com","paid","other","vi","national"]}
+{"s":{"refHost":"chat.openai.com","utmSource":"chatgpt.com","utmMedium":null,"adClickId":false},"p":"/how-to-x","l":"","o":["chat.openai.com","ai_referral","guide","en","national"]}
+{"s":{"refHost":"search.brave.com","utmSource":"chatgpt.com","utmMedium":null,"adClickId":true},"p":"","l":"vi-VN","o":["search.brave.com","paid","home","vi","national"]}
+{"s":{"refHost":"www.perplexity.ai","utmSource":"","utmMedium":null,"adClickId":false},"p":"/brands/apple","l":"zz","o":["www.perplexity.ai","ai_referral","seller_page","en","national"]}
+{"s":{"refHost":"chat.deepseek.com","utmSource":null,"utmMedium":"cpm","adClickId":false},"p":"/vi/listings/abc?utm_source=x","l":"-vi","o":["chat.deepseek.com","paid","listing","vi","national"]}
+{"s":{"refHost":"google.com/x\ny","utmSource":"x","utmMedium":"paid-social","adClickId":true},"p":"/schools","l":"zz","o":["google.com/x\ny","paid","teachers","en","national"]}
+{"s":{"refHost":".","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/en/guides/housing","l":"İd","o":["","unknown","guide","en","national"]}
+{"s":{"refHost":"blog.eno.forum","utmSource":null,"utmMedium":"paid","adClickId":false},"p":"/cau-giayx","l":"ZH-HANS","o":["blog.eno.forum","paid","other","en","hanoi"]}
+{"s":{"refHost":"notgoogle.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/review-","l":"constructor","o":["notgoogle.com","publisher_referral","guide","en","national"]}
+{"s":{"refHost":"x.google.com.abc","utmSource":null,"utmMedium":null,"adClickId":true},"p":"/all-listings","l":"ZH-HANS","o":["x.google.com.abc","paid","search","en","national"]}
+{"s":{"refHost":"/path","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/help","l":"th_TH","o":["","unknown","help_legal","en","national"]}
+{"s":{"refHost":"eno.vn","utmSource":"","utmMedium":"paid-search","adClickId":false},"p":"/İ/hanoi","l":"","o":["eno.vn","paid","other","en","hanoi"]}
+{"s":{"refHost":"google.com:١","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/ko/x?y","l":" ja ","o":["google.com:١","publisher_referral","other","ko","national"]}
+{"s":{"refHost":"localhost","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/vi","l":"-vi","o":["localhost","unknown","home","vi","national"]}
+{"s":{"refHost":"google.com.vn","utmSource":"x","utmMedium":"sem","adClickId":false},"p":"/regulations","l":"fil","o":["google.com.vn","paid","help_legal","fil","national"]}
+{"s":{"refHost":"coccoc.com","utmSource":"claude","utmMedium":null,"adClickId":false},"p":"/en/","l":"zh-hans","o":["coccoc.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"www.google.co.uk","utmSource":null,"utmMedium":"paid_social","adClickId":false},"p":"/gia/iphone","l":"zh-Hans-CN","o":["www.google.co.uk","paid","search","en","national"]}
+{"s":{"refHost":"?q","utmSource":"chatgpt.com","utmMedium":null,"adClickId":false},"p":null,"l":null,"o":["","ai_referral","home","en","national"]}
+{"s":{"refHost":"android-appliance.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/a-vs-b","l":"vi-VN","o":["android-appliance.com","unknown","guide","vi","national"]}
+{"s":{"refHost":"eno.vn","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/vi/a/b/c/d/e/hcmc","l":"vi","o":["eno.vn","unknown","other","vi","national"]}
+{"s":{"refHost":" ","utmSource":"perplexity","utmMedium":null,"adClickId":false},"p":"/x/hcmc\n","l":"vi","o":["","ai_referral","other","vi","hcmc"]}
+{"s":{"refHost":"..","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/x/éhcmc","l":"en","o":[".","publisher_referral","other","en","hcmc"]}
+{"s":{"refHost":"gоogle.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/quan-x","l":"th_TH","o":["gоogle.com","publisher_referral","other","en","national"]}
+{"s":{"refHost":"google.com","utmSource":"newsletter","utmMedium":null,"adClickId":false},"p":"/terms","l":" ","o":["google.com","outreach","help_legal","en","national"]}
+{"s":{"refHost":"http://a@google.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/s/shop","l":"-vi","o":["a@google.com","publisher_referral","seller_page","en","national"]}
+{"s":{"refHost":"/path","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/danang","l":"th_TH","o":["","unknown","other","en","danang"]}
+{"s":{"refHost":"google.com:","utmSource":null,"utmMedium":"paid_search","adClickId":true},"p":"/prohibited","l":"vi-","o":["google.com:","paid","help_legal","vi","national"]}
+{"s":{"refHost":"aistudio.google.com","utmSource":null,"utmMedium":"email","adClickId":false},"p":"/contact","l":"zh-Hans-CN","o":["aistudio.google.com","ai_referral","help_legal","en","national"]}
+{"s":{"refHost":"google.com:","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/C/PHONES","l":"vi-","o":["google.com:","publisher_referral","category","vi","national"]}
+{"s":{"refHost":"GOOGLE.COM","utmSource":" ","utmMedium":null,"adClickId":false},"p":"/ho-chi-minh","l":"vi","o":["google.com","google_organic","other","vi","hcmc"]}
+{"s":{"refHost":"localhost","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/best","l":null,"o":["localhost","unknown","guide","en","national"]}
+{"s":{"refHost":"x.bard.google.com","utmSource":"perplexity.ai","utmMedium":"ad","adClickId":false},"p":"/da-nang","l":"zz","o":["x.bard.google.com","paid","other","en","danang"]}
+{"s":{"refHost":"www.eno.vn","utmSource":null,"utmMedium":null,"adClickId":false},"p":null,"l":"zz","o":["www.eno.vn","unknown","home","en","national"]}
+{"s":{"refHost":"İ.google.com","utmSource":"chatgpt.com.evil","utmMedium":"retargeting","adClickId":false},"p":"/x","l":"İd","o":["i̇.google.com","paid","other","en","national"]}
+{"s":{"refHost":"localhost","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/hanoi","l":" ja ","o":["localhost","unknown","other","ja","hanoi"]}
+{"s":{"refHost":"#h","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/returns","l":"İd","o":["","unknown","help_legal","en","national"]}
+{"s":{"refHost":"http://bing.com/x","utmSource":" ","utmMedium":"","adClickId":false},"p":null,"l":"İd","o":["bing.com","bing_organic","home","en","national"]}
+{"s":{"refHost":"chatgpt.com","utmSource":"copilot","utmMedium":"paidsearch","adClickId":false},"p":null,"l":"vi-VN","o":["chatgpt.com","paid","home","vi","national"]}
+{"s":{"refHost":":80","utmSource":" ","utmMedium":null,"adClickId":false},"p":"/x/tay-honey","l":"zh-Hant","o":["","unknown","other","zh-Hant","hanoi"]}
+{"s":{"refHost":"#h","utmSource":"﻿","utmMedium":"paidsocial","adClickId":false},"p":"/gia/iphone","l":"vi-VN","o":["","paid","search","vi","national"]}
+{"s":{"refHost":"perplexity.ai","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/brands/apple","l":"vi","o":["perplexity.ai","ai_referral","seller_page","vi","national"]}
+{"s":{"refHost":"google.com/x\ny","utmSource":"chatgpt.com.evil","utmMedium":"","adClickId":false},"p":"/search","l":"en","o":["google.com/x\ny","outreach","search","en","national"]}
+{"s":{"refHost":"chatgpt.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/thu-duc","l":"ko-KR","o":["chatgpt.com","ai_referral","other","ko","hcmc"]}
+{"s":{"refHost":"noteno.forum","utmSource":null,"utmMedium":" ppc ","adClickId":false},"p":"/id/listings","l":"ru","o":["noteno.forum","paid","listing","id","national"]}
+{"s":{"refHost":"search.seznam.cz","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/saigon","l":"","o":["search.seznam.cz","other_search","other","en","hcmc"]}
+{"s":{"refHost":"www.google.com","utmSource":"copilot","utmMedium":null,"adClickId":false},"p":"/moving-to-vietnam","l":"ko-KR","o":["www.google.com","ai_referral","guide","ko","national"]}
+{"s":{"refHost":"someblog.example.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/__proto__","l":"﻿ru","o":["someblog.example.com","publisher_referral","other","ru","national"]}
+{"s":{"refHost":"google.com:","utmSource":null,"utmMedium":"paid-search","adClickId":false},"p":"/schools","l":"zz","o":["google.com:","paid","teachers","en","national"]}
+{"s":{"refHost":"google.com","utmSource":"","utmMedium":null,"adClickId":false},"p":"/tphcm","l":"KO-kr","o":["google.com","outreach","other","ko","hcmc"]}
+{"s":{"refHost":"mail.google.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/xba-dinh","l":" ja ","o":["mail.google.com","google_organic","other","ja","hanoi"]}
+{"s":{"refHost":"www.qwant.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/how-to-x","l":" ja ","o":["www.qwant.com","other_search","guide","ja","national"]}
+{"s":{"refHost":"l.meta.ai","utmSource":null,"utmMedium":"display","adClickId":true},"p":"/tools/x","l":"ru","o":["l.meta.ai","paid","tool","en","national"]}
+{"s":{"refHost":"localhost","utmSource":"","utmMedium":null,"adClickId":false},"p":"/brands/apple","l":"-vi","o":["localhost","outreach","seller_page","en","national"]}
+{"s":{"refHost":"http://a@google.com","utmSource":null,"utmMedium":"display","adClickId":false},"p":"/review-","l":"ko-KR","o":["a@google.com","paid","guide","ko","national"]}
+{"s":{"refHost":"copilot.cloud.microsoft","utmSource":null,"utmMedium":"　","adClickId":false},"p":"/iphone-price","l":"ZH-HANS","o":["copilot.cloud.microsoft","ai_referral","guide","en","national"]}
+{"s":{"refHost":"gemini.google.com","utmSource":"","utmMedium":null,"adClickId":false},"p":"/he","l":"vi","o":["gemini.google.com","ai_referral","home","he","national"]}
+{"s":{"refHost":"copilot.microsoft.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/hanoi-index","l":null,"o":["copilot.microsoft.com","ai_referral","tool","en","hanoi"]}
+{"s":{"refHost":"a\r/b c","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/zh-hans/c/x","l":"en","o":["a\r/b c","publisher_referral","category","zh-Hans","national"]}
+{"s":{"refHost":"google.com:80:90","utmSource":" ","utmMedium":null,"adClickId":false},"p":"/?x=/hcmc","l":"ko-KR","o":["google.com:80","publisher_referral","home","ko","national"]}
+{"s":{"refHost":"xeno.vn","utmSource":"newsletter","utmMedium":null,"adClickId":false},"p":"/john","l":"﻿ru","o":["xeno.vn","outreach","other","ru","national"]}
+{"s":{"refHost":"google.com","utmSource":"","utmMedium":"cpv","adClickId":false},"p":"/danangx","l":"İd","o":["google.com","paid","other","en","national"]}
+{"s":{"refHost":"google.de","utmSource":"x","utmMedium":"ads","adClickId":false},"p":"/danang","l":"","o":["google.de","paid","other","en","danang"]}
+{"s":{"refHost":"blog.eno.forum","utmSource":"perplexity.ai","utmMedium":"paid","adClickId":false},"p":"/x/éhcmc","l":"","o":["blog.eno.forum","paid","other","en","hcmc"]}
+{"s":{"refHost":"xchatgpt.com","utmSource":null,"utmMedium":null,"adClickId":true},"p":"/guides/housing","l":"vi-VN","o":["xchatgpt.com","paid","guide","vi","national"]}
+{"s":{"refHost":"notgoogle.com","utmSource":"","utmMedium":"paid_search","adClickId":false},"p":"/#/hcmc","l":"zh-Hant","o":["notgoogle.com","paid","home","zh-Hant","national"]}
+{"s":{"refHost":"android-app://com.google.android.googlequicksearchbox/https/www.google.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/-index","l":"KO","o":["android-app://com.google.android.googlequicksearchbox","google_organic","tool","ko","national"]}
+{"s":{"refHost":"google.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/x/hn-2","l":"İd","o":["google.com","publisher_referral","other","en","hanoi"]}
+{"s":{"refHost":"brave.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/teachers","l":"KO-kr","o":["brave.com","publisher_referral","teachers","ko","national"]}
+{"s":{"refHost":"duckduckgo.com","utmSource":null,"utmMedium":"CPC","adClickId":false},"p":"/a/vi/x","l":"KO-kr","o":["duckduckgo.com","paid","other","ko","national"]}
+{"s":{"refHost":"startpage.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/legal","l":"zz","o":["startpage.com","other_search","help_legal","en","national"]}
+{"s":{"refHost":"android-app://com.google.android.googlequicksearchbox","utmSource":null,"utmMedium":null,"adClickId":true},"p":"/a-vs-b","l":"zh-Hant","o":["android-app://com.google.android.googlequicksearchbox","paid","guide","zh-Hant","national"]}
+{"s":{"refHost":"ftp://google.com","utmSource":null,"utmMedium":"paid-search","adClickId":false},"p":"/x/1hcmc1","l":" ja ","o":["ftp:","paid","other","ja","hcmc"]}
+{"s":{"refHost":"coccoc.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/binh-thanh-flat","l":"th_TH","o":["coccoc.com","other_search","other","en","hcmc"]}
+{"s":{"refHost":" HTTPS://WWW.Google.com:443/a?b ","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/bestx","l":" ja ","o":["www.google.com","google_organic","other","ja","national"]}
+{"s":{"refHost":"yandex.com","utmSource":"","utmMedium":null,"adClickId":false},"p":"/x/1hcmc1","l":"","o":["yandex.com","other_search","other","en","hcmc"]}
+{"s":{"refHost":"x.bard.google.com","utmSource":"claude.ai","utmMedium":"ad","adClickId":false},"p":"/c/phones","l":"zz","o":["x.bard.google.com","paid","category","en","national"]}
+{"s":{"refHost":"http://a@google.com","utmSource":"copilot","utmMedium":"cpm","adClickId":false},"p":"/?x=/hcmc","l":"en","o":["a@google.com","paid","home","en","national"]}
+{"s":{"refHost":"claude.ai","utmSource":"openai","utmMedium":"ad","adClickId":false},"p":"/quan-12","l":"zz","o":["claude.ai","paid","other","en","hcmc"]}
+{"s":{"refHost":"google.com:abc","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/hanoi","l":"constructor","o":["google.com:abc","publisher_referral","other","en","hanoi"]}
+{"s":{"refHost":"duck.ai","utmSource":"claude","utmMedium":null,"adClickId":false},"p":"/prohibited","l":" ja ","o":["duck.ai","ai_referral","help_legal","ja","national"]}
+{"s":{"refHost":"?q","utmSource":"﻿","utmMedium":"paidsocial","adClickId":false},"p":"/schools","l":"th_TH","o":["","paid","teachers","en","national"]}
+{"s":{"refHost":"bing.com.evil.io","utmSource":null,"utmMedium":"ads","adClickId":false},"p":"/constructor","l":"fil","o":["bing.com.evil.io","paid","other","fil","national"]}
+{"s":{"refHost":"ftp://google.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"","l":"constructor","o":["ftp:","publisher_referral","home","en","national"]}
+{"s":{"refHost":"you.com","utmSource":null,"utmMedium":"retargeting","adClickId":false},"p":"//vi//c///x","l":"İd","o":["you.com","paid","category","vi","national"]}
+{"s":{"refHost":"notebooklm.google.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/moving-to-vietnam","l":"fil","o":["notebooklm.google.com","ai_referral","guide","fil","national"]}
+{"s":{"refHost":"noteno.forum","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/guide","l":"constructor","o":["noteno.forum","publisher_referral","guide","en","national"]}
+{"s":{"refHost":"m.baidu.com","utmSource":"claude.ai","utmMedium":null,"adClickId":false},"p":"/guide","l":"fil","o":["m.baidu.com","ai_referral","guide","fil","national"]}
+{"s":{"refHost":"coccoc.com","utmSource":null,"utmMedium":"paid-social","adClickId":false},"p":"/vi/a/b/c/d/e/hcmc","l":"ru","o":["coccoc.com","paid","other","vi","national"]}
+{"s":{"refHost":"ftp://google.com","utmSource":" ","utmMedium":null,"adClickId":true},"p":"/tools/x","l":"vi-","o":["ftp:","paid","tool","vi","national"]}
+{"s":{"refHost":"google.com\n/x","utmSource":"","utmMedium":null,"adClickId":false},"p":"/hcmc-rent-check","l":" ","o":["google.com\n","publisher_referral","tool","en","hcmc"]}
+{"s":{"refHost":"/path","utmSource":"perplexity.ai","utmMedium":null,"adClickId":false},"p":"/first-month","l":"fil","o":["","ai_referral","guide","fil","national"]}
+{"s":{"refHost":"gоogle.com","utmSource":"chatgpt.com","utmMedium":"paid_search","adClickId":false},"p":"/c/rentals/d1","l":"-vi","o":["gоogle.com","paid","category","en","national"]}
+{"s":{"refHost":"kimi.com","utmSource":"﻿","utmMedium":"cpm","adClickId":false},"p":"/legal","l":" ","o":["kimi.com","paid","help_legal","en","national"]}
+{"s":{"refHost":"..","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/x/tay-honey","l":"th_TH","o":[".","publisher_referral","other","en","hanoi"]}
+{"s":{"refHost":"copilot.microsoft.com","utmSource":"perplexity","utmMedium":null,"adClickId":false},"p":"/tax","l":"fil","o":["copilot.microsoft.com","ai_referral","guide","fil","national"]}
+{"s":{"refHost":"https://","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/teachers","l":null,"o":["","unknown","teachers","en","national"]}
+{"s":{"refHost":"google.com\n/x","utmSource":null,"utmMedium":"cpm","adClickId":false},"p":"/guides/housing","l":"-vi","o":["google.com\n","paid","guide","en","national"]}
+{"s":{"refHost":"kimi.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/en/","l":"zh-Hant","o":["kimi.com","ai_referral","home","en","national"]}
+{"s":{"refHost":"www.eno.vn","utmSource":"copilot","utmMedium":"　","adClickId":false},"p":"/hn","l":"vi","o":["www.eno.vn","ai_referral","other","vi","hanoi"]}
+{"s":{"refHost":"news.google.com.","utmSource":null,"utmMedium":null,"adClickId":true},"p":"/da-nang","l":"KO-kr","o":["news.google.com","paid","other","ko","danang"]}
+{"s":{"refHost":"chat.mistral.ai","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/classroom/1","l":"KO","o":["chat.mistral.ai","ai_referral","teachers","ko","national"]}
+{"s":{"refHost":"google.com:١","utmSource":"chatgpt.com","utmMedium":"cpa","adClickId":false},"p":"/schools","l":"﻿ru","o":["google.com:١","paid","teachers","ru","national"]}
+{"s":{"refHost":"chat.openai.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/zh-Hant","l":"ko-KR","o":["chat.openai.com","ai_referral","home","zh-Hant","national"]}
+{"s":{"refHost":"ΟΔΟΣ.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/#/hcmc","l":"constructor","o":["οδοσ.com","publisher_referral","home","en","national"]}
+{"s":{"refHost":"www.perplexity.ai","utmSource":null,"utmMedium":null,"adClickId":true},"p":"/saigon","l":"en","o":["www.perplexity.ai","paid","other","en","hcmc"]}
+{"s":{"refHost":"bing.com.evil.io","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/hcmc-rent-index","l":" ","o":["bing.com.evil.io","publisher_referral","tool","en","hcmc"]}
+{"s":{"refHost":"someblog.example.com","utmSource":"claude","utmMedium":null,"adClickId":true},"p":"/housing-x","l":"vi-VN","o":["someblog.example.com","paid","guide","vi","national"]}
+{"s":{"refHost":"eno.forum","utmSource":"perplexity.ai","utmMedium":null,"adClickId":false},"p":"/legal","l":"th_TH","o":["eno.forum","ai_referral","help_legal","en","national"]}
+{"s":{"refHost":"#h","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/-index","l":"th_TH","o":["","unknown","tool","en","national"]}
+{"s":{"refHost":"you.com","utmSource":null,"utmMedium":"cpcx","adClickId":false},"p":"https://eno.vn/vi/c/x","l":"ru","o":["you.com","ai_referral","other","en","national"]}
+{"s":{"refHost":"you.com","utmSource":null,"utmMedium":"paid_social","adClickId":false},"p":"/binh-thanh-flat","l":"constructor","o":["you.com","paid","other","en","hcmc"]}
+{"s":{"refHost":"google.com/x\ny","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/brands/apple","l":" ja ","o":["google.com/x\ny","publisher_referral","seller_page","ja","national"]}
+{"s":{"refHost":"l.meta.ai","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/C/PHONES","l":"zh-Hant","o":["l.meta.ai","ai_referral","category","zh-Hant","national"]}
+{"s":{"refHost":"xchatgpt.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/da-nang","l":"KO","o":["xchatgpt.com","publisher_referral","other","ko","danang"]}
+{"s":{"refHost":"x.google.com.abc","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/a/b/c/d/e/hcmc","l":"ru","o":["x.google.com.abc","publisher_referral","other","en","hcmc"]}
+{"s":{"refHost":"brave.com","utmSource":null,"utmMedium":"email","adClickId":false},"p":"/a/b/c/d/e/f/hcmc","l":"en","o":["brave.com","outreach","other","en","national"]}
+{"s":{"refHost":" HTTPS://WWW.Google.com:443/a?b ","utmSource":"chatgpt.com","utmMedium":"cpm","adClickId":true},"p":"/teachers","l":"vi-","o":["www.google.com","paid","teachers","vi","national"]}
+{"s":{"refHost":"www.eno.vn","utmSource":"perplexity.ai","utmMedium":null,"adClickId":false},"p":"/x/hn-2","l":"zh-hans","o":["www.eno.vn","ai_referral","other","en","hanoi"]}
+{"s":{"refHost":"you.com","utmSource":"gemini","utmMedium":null,"adClickId":false},"p":"/best","l":"zh-CN","o":["you.com","ai_referral","guide","en","national"]}
+{"s":{"refHost":"yandex.ru","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/fil/search","l":"","o":["yandex.ru","other_search","search","fil","national"]}
+{"s":{"refHost":"www.qwant.com","utmSource":null,"utmMedium":"","adClickId":false},"p":"/danang","l":"fil","o":["www.qwant.com","other_search","other","fil","danang"]}
+{"s":{"refHost":"google.com","utmSource":"openai","utmMedium":null,"adClickId":false},"p":"/c/rentals/district-","l":"th_TH","o":["google.com","ai_referral","category","en","national"]}
+{"s":{"refHost":"ΟΔΟΣ.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/visa","l":"ko-KR","o":["οδοσ.com","publisher_referral","guide","ko","national"]}
+{"s":{"refHost":"xeno.vn","utmSource":null,"utmMedium":"cpcx","adClickId":false},"p":"/toString","l":" ja ","o":["xeno.vn","outreach","other","ja","national"]}
+{"s":{"refHost":"brave.com","utmSource":null,"utmMedium":null,"adClickId":true},"p":"/how-we-make-guides","l":"vi-","o":["brave.com","paid","guide","vi","national"]}
+{"s":{"refHost":"http://bing.com/x","utmSource":"claude","utmMedium":null,"adClickId":false},"p":"/a-vs-b","l":"ru","o":["bing.com","ai_referral","guide","en","national"]}
+{"s":{"refHost":"yandex.ru","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/da-nang","l":"vi","o":["yandex.ru","other_search","other","vi","danang"]}
+{"s":{"refHost":"google.com/x\ny","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/c/rentals/district-7","l":"ko-KR","o":["google.com/x\ny","publisher_referral","category","ko","hcmc"]}
+{"s":{"refHost":"search.seznam.cz","utmSource":"claude.ai","utmMedium":null,"adClickId":false},"p":"/id/listings","l":"ko-KR","o":["search.seznam.cz","ai_referral","listing","id","national"]}
+{"s":{"refHost":"android-app://com.google.android.googlequicksearchbox","utmSource":null,"utmMedium":"social","adClickId":false},"p":"/first-month","l":"KO-kr","o":["android-app://com.google.android.googlequicksearchbox","google_organic","guide","ko","national"]}
+{"s":{"refHost":"chat.deepseek.com","utmSource":null,"utmMedium":"paid-search","adClickId":false},"p":"/x/éhcmc","l":"-vi","o":["chat.deepseek.com","paid","other","en","hcmc"]}
+{"s":{"refHost":"a.","utmSource":"chatgpt.com","utmMedium":null,"adClickId":false},"p":"/a-vs-b","l":"zz","o":["a","ai_referral","guide","en","national"]}
+{"s":{"refHost":"startpage.com","utmSource":"copilot","utmMedium":"email","adClickId":false},"p":"/saigon","l":"fil","o":["startpage.com","ai_referral","other","fil","hcmc"]}
+{"s":{"refHost":"yandex.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/classroom/1","l":"fil","o":["yandex.com","other_search","teachers","fil","national"]}
+{"s":{"refHost":"google.com.vn","utmSource":null,"utmMedium":"cpa","adClickId":true},"p":"/safety","l":" ","o":["google.com.vn","paid","help_legal","en","national"]}
+{"s":{"refHost":"chat.openai.com","utmSource":null,"utmMedium":"retargeting","adClickId":false},"p":"/danang","l":"﻿ru","o":["chat.openai.com","paid","other","ru","danang"]}
+{"s":{"refHost":"r.search.yahoo.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/da-nang","l":"﻿ru","o":["r.search.yahoo.com","other_search","other","ru","danang"]}
+{"s":{"refHost":"yandex.ru","utmSource":"﻿","utmMedium":null,"adClickId":false},"p":"/tax","l":"KO","o":["yandex.ru","other_search","guide","ko","national"]}
+{"s":{"refHost":"..","utmSource":null,"utmMedium":"cpc","adClickId":false},"p":"/best","l":" ja ","o":[".","paid","guide","ja","national"]}
+{"s":{"refHost":"r.search.yahoo.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/classroom/1","l":"-vi","o":["r.search.yahoo.com","other_search","teachers","en","national"]}
+{"s":{"refHost":"ANDROID-APP://com.X/y?z#w","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/en/guides/housing","l":"zh-Hans-CN","o":["android-app://com.x","unknown","guide","en","national"]}
+{"s":{"refHost":"aistudio.google.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/sellers","l":"vi","o":["aistudio.google.com","ai_referral","seller_page","vi","national"]}
+{"s":{"refHost":"search.brave.com","utmSource":null,"utmMedium":"ads","adClickId":false},"p":"/constructor","l":"KO","o":["search.brave.com","paid","other","ko","national"]}
+{"s":{"refHost":"GOOGLE.COM","utmSource":null,"utmMedium":"paid_search","adClickId":false},"p":"/xhcmc","l":"","o":["google.com","paid","other","en","national"]}
+{"s":{"refHost":"m.baidu.com","utmSource":"claude","utmMedium":null,"adClickId":false},"p":"/visa","l":"vi-","o":["m.baidu.com","ai_referral","guide","vi","national"]}
+{"s":{"refHost":"google.com","utmSource":null,"utmMedium":"email","adClickId":false},"p":"/hcmcx","l":"vi-","o":["google.com","outreach","other","vi","national"]}
+{"s":{"refHost":"﻿google.com﻿","utmSource":null,"utmMedium":"paid-social","adClickId":false},"p":"/ZH-HANT/guides","l":"ko-KR","o":["google.com","paid","guide","zh-Hant","national"]}
+{"s":{"refHost":"x.google.com.abc","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/x/tay-honey","l":"ZH-HANS","o":["x.google.com.abc","publisher_referral","other","en","hanoi"]}
+{"s":{"refHost":"x.google.com.abc","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/sai-gon","l":"zh-Hant","o":["x.google.com.abc","publisher_referral","other","zh-Hant","hcmc"]}
+{"s":{"refHost":"news.google.com.","utmSource":null,"utmMedium":"paidsearch","adClickId":false},"p":"/sai-gon","l":" ja ","o":["news.google.com","paid","other","ja","hcmc"]}
+{"s":{"refHost":"//google.com","utmSource":"newsletter","utmMedium":null,"adClickId":false},"p":"/xhcmc","l":"KO","o":["","outreach","other","ko","national"]}
+{"s":{"refHost":"phind.com","utmSource":null,"utmMedium":null,"adClickId":true},"p":"/toString","l":null,"o":["phind.com","paid","other","en","national"]}
+{"s":{"refHost":"duck.ai","utmSource":"claude","utmMedium":"　","adClickId":false},"p":"/tools/x","l":"KO","o":["duck.ai","ai_referral","tool","ko","national"]}
+{"s":{"refHost":"www.qwant.com","utmSource":null,"utmMedium":"cpcx","adClickId":false},"p":"/hcmc-rent-check","l":"zz","o":["www.qwant.com","other_search","tool","en","hcmc"]}
+{"s":{"refHost":"xeno.vn","utmSource":"openai","utmMedium":"paid-social","adClickId":false},"p":"/sellers","l":"zh-CN","o":["xeno.vn","paid","seller_page","en","national"]}
+{"s":{"refHost":"www.qwant.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/warranty","l":" ja ","o":["www.qwant.com","other_search","guide","ja","national"]}
+{"s":{"refHost":"coccoc.com","utmSource":null,"utmMedium":"display","adClickId":false},"p":"/how-we-make-guides","l":"constructor","o":["coccoc.com","paid","guide","en","national"]}
+{"s":{"refHost":"http://a@google.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/hcmc-rent","l":"-vi","o":["a@google.com","publisher_referral","guide","en","hcmc"]}
+{"s":{"refHost":"www.bing.com","utmSource":"","utmMedium":null,"adClickId":false},"p":"/search","l":"-vi","o":["www.bing.com","bing_organic","search","en","national"]}
+{"s":{"refHost":"ecosia.org","utmSource":"","utmMedium":null,"adClickId":false},"p":"/a/b/c/d/e/f/hcmc","l":"zz","o":["ecosia.org","other_search","other","en","national"]}
+{"s":{"refHost":"google.com\n/x","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/esim","l":" ja ","o":["google.com\n","publisher_referral","guide","ja","national"]}
+{"s":{"refHost":"android-app://com.google.android.googlequicksearchbox","utmSource":" Claude ","utmMedium":null,"adClickId":false},"p":"/c/rentals/district-7","l":" ja ","o":["android-app://com.google.android.googlequicksearchbox","ai_referral","category","ja","hcmc"]}
+{"s":{"refHost":"news.google.com.","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/he","l":"en","o":["news.google.com","google_organic","home","he","national"]}
+{"s":{"refHost":"noteno.forum","utmSource":"chatgpt.com","utmMedium":null,"adClickId":false},"p":"/da-nang","l":"ko-KR","o":["noteno.forum","ai_referral","other","ko","danang"]}
+{"s":{"refHost":"ΟΔΟΣ.com","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/first-month","l":"İd","o":["οδοσ.com","publisher_referral","guide","en","national"]}
+{"s":{"refHost":"localhost:3000","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/?x=/hcmc","l":"vi-","o":["localhost","unknown","home","vi","national"]}
+{"s":{"refHost":"kimi.com","utmSource":"claude","utmMedium":null,"adClickId":true},"p":"/bestx","l":"vi-VN","o":["kimi.com","paid","other","vi","national"]}
+{"s":{"refHost":"google.com:","utmSource":null,"utmMedium":"retargeting","adClickId":false},"p":"/review-","l":"zz","o":["google.com:","paid","guide","en","national"]}
+{"s":{"refHost":"bing.com.evil.io","utmSource":null,"utmMedium":null,"adClickId":true},"p":"/a/b/c/d/e/f/hcmc","l":"ko-KR","o":["bing.com.evil.io","paid","other","ko","national"]}
+{"s":{"refHost":"perplexity.ai","utmSource":null,"utmMedium":null,"adClickId":false},"p":"/ZH-HANT/guides","l":"-vi","o":["perplexity.ai","ai_referral","guide","zh-Hant","national"]}
