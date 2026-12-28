@@ -3,7 +3,7 @@
 //! It keeps the affiliate rows that the Google feed leaves out: Meta's catalogue takes a page that sends the buyer on.
 #![warn(clippy::all, clippy::todo)]
 
-use std::collections::HashMap;
+use std::{collections::HashMap, sync::Arc};
 
 use axum::{
     Extension, Router,
@@ -14,7 +14,7 @@ use axum::{
 use eno_core::cx::Cx;
 use eno_guard::only_get;
 use eno_listings::{
-    product_feed::{FeedStock, feed_stock, goods_feed_excluded, gpc_for},
+    product_feed::{FeedStock, feed_stock, goods_feed_excluded, gpc_for, row_loop},
     serialize::{FeedRow, SerializedFeedListing},
 };
 use js_compat::{
@@ -111,7 +111,9 @@ fn document(
 async fn build(st: &FeedState, exclude_mock: bool) -> Result<Response, FeedError> {
     let (rows, brands) = read(st, Goods::Meta).await?;
     let eligible = rows.len();
-    let (csv, excluded) = document(rows, &brands, &st.host, exclude_mock)?;
+    let host = Arc::clone(&st.host);
+    let made = row_loop(move || document(rows, &brands, &host, exclude_mock));
+    let (csv, excluded) = made.await??;
     let excluded = tally("facebook-catalog", &excluded, eligible);
     Ok(send(
         "text/csv; charset=utf-8",

@@ -20,7 +20,7 @@ use eno_core::{
 };
 use eno_db::{Db, DbError};
 use eno_listings::{
-    product_feed::{FEED_EXCLUDED_PRICE_UNITS, feed_categories, feed_listing_types},
+    product_feed::{FEED_EXCLUDED_PRICE_UNITS, feed_categories, feed_listing_types, row_loop},
     serialize::{FEED_COLUMNS, FEED_FROM, FeedRow, serialize_feed_listing},
 };
 use indexmap::IndexMap;
@@ -361,7 +361,8 @@ async fn build_body(st: &FeedState, exclude_mock: bool) -> Result<Arc<str>, Feed
         .collect::<Result<Vec<(FeedRow, String, String)>, sqlx::Error>>()?;
     let brands = brand_names(st, rows.iter().map(|r| r.0.brand_slug.as_deref())).await?;
     let eligible = rows.len();
-    let (body, excluded) = lines(rows, &brands, &st.host, exclude_mock);
+    let host = Arc::clone(&st.host);
+    let (body, excluded) = row_loop(move || lines(rows, &brands, &host, exclude_mock)).await?;
     tally("chatgpt-feed", &excluded, eligible);
     Ok(body.into())
 }

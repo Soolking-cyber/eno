@@ -3,7 +3,7 @@
 //! No affiliate rows and none of the shops with a Buy button: Merchant Center wants the sale to end on the site itself.
 #![warn(clippy::all, clippy::todo)]
 
-use std::collections::HashMap;
+use std::{collections::HashMap, sync::Arc};
 
 use axum::{
     Extension, Router,
@@ -18,6 +18,7 @@ use eno_listings::{
     product_feed::{
         AttrSource, FeedCreds, FeedStock, feed_apparel, feed_auth_error, feed_cache_headers,
         feed_identifiers, feed_stock, goods_feed_excluded, gpc_for, is_apparel, is_mock_images,
+        row_loop,
     },
     serialize::{FeedRow, SerializedFeedListing, serialize_feed_listing},
 };
@@ -302,7 +303,9 @@ fn document(
 async fn build(st: &FeedState, exclude_mock: bool) -> Result<Response, FeedError> {
     let (rows, brands) = read(st, Goods::Google).await?;
     let eligible = rows.len();
-    let (xml, excluded) = document(rows, &brands, &st.host, exclude_mock)?;
+    let host = Arc::clone(&st.host);
+    let made = row_loop(move || document(rows, &brands, &host, exclude_mock));
+    let (xml, excluded) = made.await??;
     let excluded = tally("google-shopping", &excluded, eligible);
     Ok(send("application/xml; charset=utf-8", None, &excluded, xml))
 }

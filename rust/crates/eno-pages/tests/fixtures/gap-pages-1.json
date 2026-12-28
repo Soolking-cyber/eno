@@ -1,0 +1,3433 @@
+{
+ "partners": [
+  {
+   "id": "f7",
+   "status": "open",
+   "createdAt": "2026-01-09T09:09:09.009Z",
+   "website": null,
+   "business": null,
+   "email": null,
+   "phone": null,
+   "lang": null
+  },
+  {
+   "id": "f4",
+   "status": "open",
+   "createdAt": "2026-01-04T00:00:00.000Z",
+   "website": null,
+   "business": "Yes",
+   "email": "",
+   "phone": null,
+   "lang": null
+  },
+  {
+   "id": "f1",
+   "status": "open",
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "website": "https://a.example",
+   "business": "Acme",
+   "email": "m@example.com",
+   "phone": "+84000000000",
+   "lang": "vi"
+  },
+  {
+   "id": "f2",
+   "status": "contacted",
+   "createdAt": "2026-01-02T00:00:00.000Z",
+   "website": "",
+   "business": null,
+   "email": "z@example.com",
+   "phone": null,
+   "lang": null
+  },
+  {
+   "id": "f3",
+   "status": "imported",
+   "createdAt": "2026-01-03T00:00:00.000Z",
+   "website": null,
+   "business": null,
+   "email": null,
+   "phone": null,
+   "lang": null
+  },
+  {
+   "id": "f6",
+   "status": "imported",
+   "createdAt": "2026-01-02T00:00:00.000Z",
+   "website": null,
+   "business": null,
+   "email": "col@example.com",
+   "phone": null,
+   "lang": null
+  },
+  {
+   "id": "f5",
+   "status": "declined",
+   "createdAt": "2026-01-05T00:00:00.000Z",
+   "website": "u",
+   "business": null,
+   "email": null,
+   "phone": null,
+   "lang": null
+  }
+ ],
+ "schools": {
+  "reviews": {
+   "counts": {
+    "reviews": 3,
+    "proofs": 2,
+    "reports": 2,
+    "suggestions": 3
+   },
+   "data": [
+    {
+     "id": "v2",
+     "school": {
+      "name": "Alpha School",
+      "slug": "alpha"
+     },
+     "current": false,
+     "tenure": "lt1",
+     "role": "teacher",
+     "employment": "full_time",
+     "leftYear": 2024,
+     "district": "d1",
+     "pros": "pros of twenty letters",
+     "cons": "cons of twenty letters",
+     "advice": "adv",
+     "goodTags": [],
+     "badTags": [
+      "z"
+     ],
+     "pay": {
+      "amount": 130,
+      "currency": "USD",
+      "period": "month",
+      "vnd": 3250000
+     },
+     "flags": [],
+     "status": "pending",
+     "replyText": "reply",
+     "createdAt": "2026-01-01T00:00:00.000Z",
+     "updatedAt": "2026-01-05T00:00:00.000Z",
+     "author": {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "createdAt": "2020-01-03T00:00:00.000Z",
+      "trustTier": "standard",
+      "enforcementState": "warned",
+      "accountType": null
+     },
+     "proof": {
+      "id": "e1",
+      "status": "verified",
+      "method": "linkedin",
+      "revocable": true
+     }
+    },
+    {
+     "id": "v3",
+     "school": {
+      "name": "beta centre",
+      "slug": "beta"
+     },
+     "current": true,
+     "tenure": "lt1",
+     "role": "teacher",
+     "employment": "full_time",
+     "leftYear": null,
+     "district": null,
+     "pros": "pros of twenty letters",
+     "cons": "cons of twenty letters",
+     "advice": null,
+     "goodTags": [],
+     "badTags": [],
+     "pay": null,
+     "flags": [],
+     "status": "pending",
+     "replyText": null,
+     "createdAt": "2026-01-01T00:00:00.000Z",
+     "updatedAt": "2025-12-01T00:00:00.000Z",
+     "author": {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "createdAt": "2020-01-02T00:00:00.000Z",
+      "trustTier": "standard",
+      "enforcementState": "good_standing",
+      "accountType": null
+     },
+     "proof": {
+      "id": "e3",
+      "status": "pending",
+      "method": "linkedin",
+      "revocable": true
+     }
+    },
+    {
+     "id": "v1",
+     "school": {
+      "name": "Alpha School",
+      "slug": "alpha"
+     },
+     "current": true,
+     "tenure": "lt1",
+     "role": "teacher",
+     "employment": "full_time",
+     "leftYear": null,
+     "district": null,
+     "pros": "pros of twenty letters",
+     "cons": "cons of twenty letters",
+     "advice": null,
+     "goodTags": [
+      "a",
+      "b"
+     ],
+     "badTags": [],
+     "pay": null,
+     "flags": [
+      "f"
+     ],
+     "status": "pending",
+     "replyText": null,
+     "createdAt": "2026-01-01T00:00:00.000Z",
+     "updatedAt": "2026-01-01T00:00:00.000Z",
+     "author": {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "createdAt": "2020-01-02T00:00:00.000Z",
+      "trustTier": "standard",
+      "enforcementState": "good_standing",
+      "accountType": null
+     },
+     "proof": {
+      "id": "e2",
+      "status": "pending",
+      "method": "linkedin",
+      "revocable": true
+     }
+    }
+   ],
+   "awards": null
+  },
+  "proofs": {
+   "counts": {
+    "reviews": 3,
+    "proofs": 2,
+    "reports": 2,
+    "suggestions": 3
+   },
+   "data": [
+    {
+     "id": "e5",
+     "method": "linkedin",
+     "linkedinUrl": null,
+     "challenge": null,
+     "flags": [],
+     "createdAt": "2026-01-01T00:00:00.000Z",
+     "updatedAt": "2026-01-02T00:00:00.000Z",
+     "school": {
+      "name": "beta centre",
+      "slug": "beta",
+      "website": null
+     },
+     "author": {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "createdAt": "2020-01-03T00:00:00.000Z",
+      "trustTier": "standard",
+      "enforcementState": "warned",
+      "accountType": null
+     }
+    },
+    {
+     "id": "e2",
+     "method": "linkedin",
+     "linkedinUrl": "https://l.example/a",
+     "challenge": "code",
+     "flags": [
+      "x"
+     ],
+     "createdAt": "2026-01-01T00:00:00.000Z",
+     "updatedAt": "2026-01-03T00:00:00.000Z",
+     "school": {
+      "name": "Alpha School",
+      "slug": "alpha",
+      "website": "https://alpha.example"
+     },
+     "author": {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "createdAt": "2020-01-02T00:00:00.000Z",
+      "trustTier": "standard",
+      "enforcementState": "good_standing",
+      "accountType": null
+     }
+    }
+   ],
+   "awards": null
+  },
+  "reports": {
+   "counts": {
+    "reviews": 3,
+    "proofs": 2,
+    "reports": 2,
+    "suggestions": 3
+   },
+   "data": [
+    {
+     "id": "p2",
+     "kind": "school_complaint",
+     "reason": "r",
+     "detail": "d",
+     "contactEmail": "s@example.com",
+     "createdAt": "2026-01-01T23:59:59.999Z",
+     "dueBy": "2026-01-02T23:59:59.999Z",
+     "school": {
+      "name": "beta centre",
+      "slug": "beta",
+      "website": null
+     },
+     "reporter": null,
+     "review": null
+    },
+    {
+     "id": "p1",
+     "kind": "review_report",
+     "reason": "r",
+     "detail": null,
+     "contactEmail": null,
+     "createdAt": "2026-01-02T00:00:00.000Z",
+     "dueBy": null,
+     "school": {
+      "name": "Alpha School",
+      "slug": "alpha",
+      "website": "https://alpha.example"
+     },
+     "reporter": {
+      "id": "00000000-0000-0000-0000-000000000005",
+      "createdAt": "2023-03-03T03:03:03.003Z",
+      "trustTier": "standard",
+      "enforcementState": "good_standing",
+      "accountType": null
+     },
+     "review": {
+      "id": "v2",
+      "school": {
+       "name": "Alpha School",
+       "slug": "alpha"
+      },
+      "current": false,
+      "tenure": "lt1",
+      "role": "teacher",
+      "employment": "full_time",
+      "leftYear": 2024,
+      "district": "d1",
+      "pros": "pros of twenty letters",
+      "cons": "cons of twenty letters",
+      "advice": "adv",
+      "goodTags": [],
+      "badTags": [
+       "z"
+      ],
+      "pay": {
+       "amount": 130,
+       "currency": "USD",
+       "period": "month",
+       "vnd": 3250000
+      },
+      "flags": [],
+      "status": "pending",
+      "replyText": "reply",
+      "createdAt": "2026-01-01T00:00:00.000Z",
+      "updatedAt": "2026-01-05T00:00:00.000Z",
+      "author": {
+       "id": "00000000-0000-0000-0000-000000000002",
+       "createdAt": "2020-01-03T00:00:00.000Z",
+       "trustTier": "standard",
+       "enforcementState": "warned",
+       "accountType": null
+      },
+      "proof": {
+       "id": "e1",
+       "status": "verified",
+       "method": "linkedin",
+       "revocable": true
+      }
+     }
+    }
+   ],
+   "awards": null
+  },
+  "suggestions": {
+   "counts": {
+    "reviews": 3,
+    "proofs": 2,
+    "reports": 2,
+    "suggestions": 3
+   },
+   "data": [
+    {
+     "id": "g1",
+     "name": "Alpha",
+     "kind": "language_centre",
+     "website": null,
+     "districts": [
+      "x"
+     ],
+     "note": "n",
+     "createdAt": "2026-01-01T00:00:00.000Z",
+     "author": {
+      "id": "00000000-0000-0000-0000-000000000001",
+      "createdAt": "2020-01-02T00:00:00.000Z",
+      "trustTier": "standard",
+      "enforcementState": "good_standing",
+      "accountType": null
+     },
+     "matches": [
+      {
+       "slug": "alpha",
+       "name": "Alpha School",
+       "status": "active",
+       "why": "name"
+      }
+     ]
+    },
+    {
+     "id": "g2",
+     "name": "Gam",
+     "kind": "language_centre",
+     "website": "w",
+     "districts": [],
+     "note": "",
+     "createdAt": "2026-01-02T00:00:00.000Z",
+     "author": {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "createdAt": "2020-01-03T00:00:00.000Z",
+      "trustTier": "standard",
+      "enforcementState": "warned",
+      "accountType": null
+     },
+     "matches": [
+      {
+       "slug": "gamma",
+       "name": "Gamma",
+       "status": "hidden",
+       "why": "name"
+      }
+     ]
+    },
+    {
+     "id": "g3",
+     "name": "Gamma",
+     "kind": "language_centre",
+     "website": null,
+     "districts": [],
+     "note": "",
+     "createdAt": "2026-01-03T00:00:00.000Z",
+     "author": {
+      "id": "00000000-0000-0000-0000-000000000002",
+      "createdAt": "2020-01-03T00:00:00.000Z",
+      "trustTier": "standard",
+      "enforcementState": "warned",
+      "accountType": null
+     },
+     "matches": [
+      {
+       "slug": "gamma",
+       "name": "Gamma",
+       "status": "hidden",
+       "why": "similar"
+      }
+     ]
+    }
+   ],
+   "awards": null
+  },
+  "directory": {
+   "counts": {
+    "reviews": 3,
+    "proofs": 2,
+    "reports": 2,
+    "suggestions": 3
+   },
+   "data": [
+    {
+     "id": "h1",
+     "slug": "alpha",
+     "name": "Alpha School",
+     "kind": "international_school",
+     "status": "active",
+     "reviews": 2,
+     "published": 0,
+     "aliases": 2
+    },
+    {
+     "id": "h2",
+     "slug": "beta",
+     "name": "beta centre",
+     "kind": "language_centre",
+     "status": "active",
+     "reviews": 2,
+     "published": 1,
+     "aliases": 1
+    },
+    {
+     "id": "h3",
+     "slug": "gamma",
+     "name": "Gamma",
+     "kind": "language_centre",
+     "status": "hidden",
+     "reviews": 1,
+     "published": 0,
+     "aliases": 2
+    }
+   ],
+   "awards": {
+    "open": 2026,
+    "ended": []
+   }
+  }
+ },
+ "awardsLater": {
+  "open": 2029,
+  "ended": [
+   {
+    "year": 2028,
+    "finalisedAt": null,
+    "finalisedBy": null
+   },
+   {
+    "year": 2027,
+    "finalisedAt": null,
+    "finalisedBy": null
+   },
+   {
+    "year": 2026,
+    "finalisedAt": "2027-01-02T00:00:00.000Z",
+    "finalisedBy": "a@example.com"
+   }
+  ]
+ },
+ "support": [
+  {
+   "tab": "inbox",
+   "t": null,
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d1",
+     "who": "Buyer A",
+     "waId": "84000000002",
+     "lastInboundAt": "2026-01-10T03:00:00.000Z",
+     "preview": "hi",
+     "answered": true,
+     "lastAt": "2026-01-10T00:00:00.000Z",
+     "unread": 3
+    },
+    {
+     "id": "d4",
+     "who": "Person Four",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "Message removed",
+     "answered": false,
+     "lastAt": "2026-01-07T00:00:00.000Z",
+     "unread": 1
+    },
+    {
+     "id": "d5",
+     "who": "Owner Five",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "fallback text",
+     "answered": false,
+     "lastAt": "2026-01-06T00:00:00.000Z",
+     "unread": 0
+    },
+    {
+     "id": "d6",
+     "who": "Buyer Six",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "n250",
+     "answered": false,
+     "lastAt": "2026-01-05T00:00:00.000Z",
+     "unread": 7
+    }
+   ],
+   "open": null,
+   "messages": [],
+   "left": {
+    "d1": 3,
+    "d2": 0,
+    "d3": 0,
+    "d4": 1,
+    "d5": 0,
+    "d6": 7,
+    "o1": 2,
+    "o2": 0
+   }
+  },
+  {
+   "tab": "sent",
+   "t": null,
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d2",
+     "who": "Someone",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "we wrote",
+     "answered": true,
+     "lastAt": "2026-01-09T00:00:00.000Z",
+     "unread": 0
+    }
+   ],
+   "open": null,
+   "messages": [],
+   "left": {
+    "d1": 3,
+    "d2": 0,
+    "d3": 0,
+    "d4": 1,
+    "d5": 0,
+    "d6": 7,
+    "o1": 2,
+    "o2": 0
+   }
+  },
+  {
+   "tab": "inbox",
+   "t": "d3",
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d1",
+     "who": "Buyer A",
+     "waId": "84000000002",
+     "lastInboundAt": "2026-01-10T03:00:00.000Z",
+     "preview": "hi",
+     "answered": true,
+     "lastAt": "2026-01-10T00:00:00.000Z",
+     "unread": 3
+    },
+    {
+     "id": "d4",
+     "who": "Person Four",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "Message removed",
+     "answered": false,
+     "lastAt": "2026-01-07T00:00:00.000Z",
+     "unread": 1
+    },
+    {
+     "id": "d5",
+     "who": "Owner Five",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "fallback text",
+     "answered": false,
+     "lastAt": "2026-01-06T00:00:00.000Z",
+     "unread": 0
+    },
+    {
+     "id": "d6",
+     "who": "Buyer Six",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "n250",
+     "answered": false,
+     "lastAt": "2026-01-05T00:00:00.000Z",
+     "unread": 7
+    }
+   ],
+   "open": {
+    "id": "d3",
+    "who": "Someone",
+    "waId": "84000000003",
+    "lastInboundAt": "2026-01-08T00:00:00.000Z",
+    "preview": "",
+    "answered": false,
+    "lastAt": "2026-01-08T00:00:00.000Z",
+    "unread": 0
+   },
+   "messages": [],
+   "left": {
+    "d1": 3,
+    "d2": 0,
+    "d3": 0,
+    "d4": 1,
+    "d5": 0,
+    "d6": 7,
+    "o1": 2,
+    "o2": 0
+   }
+  },
+  {
+   "tab": "inbox",
+   "t": "o1",
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d1",
+     "who": "Buyer A",
+     "waId": "84000000002",
+     "lastInboundAt": "2026-01-10T03:00:00.000Z",
+     "preview": "hi",
+     "answered": true,
+     "lastAt": "2026-01-10T00:00:00.000Z",
+     "unread": 3
+    },
+    {
+     "id": "d4",
+     "who": "Person Four",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "Message removed",
+     "answered": false,
+     "lastAt": "2026-01-07T00:00:00.000Z",
+     "unread": 1
+    },
+    {
+     "id": "d5",
+     "who": "Owner Five",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "fallback text",
+     "answered": false,
+     "lastAt": "2026-01-06T00:00:00.000Z",
+     "unread": 0
+    },
+    {
+     "id": "d6",
+     "who": "Buyer Six",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "n250",
+     "answered": false,
+     "lastAt": "2026-01-05T00:00:00.000Z",
+     "unread": 7
+    }
+   ],
+   "open": null,
+   "messages": [],
+   "left": {
+    "d1": 3,
+    "d2": 0,
+    "d3": 0,
+    "d4": 1,
+    "d5": 0,
+    "d6": 7,
+    "o1": 2,
+    "o2": 0
+   }
+  },
+  {
+   "tab": "inbox",
+   "t": "nope",
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d1",
+     "who": "Buyer A",
+     "waId": "84000000002",
+     "lastInboundAt": "2026-01-10T03:00:00.000Z",
+     "preview": "hi",
+     "answered": true,
+     "lastAt": "2026-01-10T00:00:00.000Z",
+     "unread": 3
+    },
+    {
+     "id": "d4",
+     "who": "Person Four",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "Message removed",
+     "answered": false,
+     "lastAt": "2026-01-07T00:00:00.000Z",
+     "unread": 1
+    },
+    {
+     "id": "d5",
+     "who": "Owner Five",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "fallback text",
+     "answered": false,
+     "lastAt": "2026-01-06T00:00:00.000Z",
+     "unread": 0
+    },
+    {
+     "id": "d6",
+     "who": "Buyer Six",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "n250",
+     "answered": false,
+     "lastAt": "2026-01-05T00:00:00.000Z",
+     "unread": 7
+    }
+   ],
+   "open": null,
+   "messages": [],
+   "left": {
+    "d1": 3,
+    "d2": 0,
+    "d3": 0,
+    "d4": 1,
+    "d5": 0,
+    "d6": 7,
+    "o1": 2,
+    "o2": 0
+   }
+  },
+  {
+   "tab": "inbox",
+   "t": "",
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d1",
+     "who": "Buyer A",
+     "waId": "84000000002",
+     "lastInboundAt": "2026-01-10T03:00:00.000Z",
+     "preview": "hi",
+     "answered": true,
+     "lastAt": "2026-01-10T00:00:00.000Z",
+     "unread": 3
+    },
+    {
+     "id": "d4",
+     "who": "Person Four",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "Message removed",
+     "answered": false,
+     "lastAt": "2026-01-07T00:00:00.000Z",
+     "unread": 1
+    },
+    {
+     "id": "d5",
+     "who": "Owner Five",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "fallback text",
+     "answered": false,
+     "lastAt": "2026-01-06T00:00:00.000Z",
+     "unread": 0
+    },
+    {
+     "id": "d6",
+     "who": "Buyer Six",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "n250",
+     "answered": false,
+     "lastAt": "2026-01-05T00:00:00.000Z",
+     "unread": 7
+    }
+   ],
+   "open": null,
+   "messages": [],
+   "left": {
+    "d1": 3,
+    "d2": 0,
+    "d3": 0,
+    "d4": 1,
+    "d5": 0,
+    "d6": 7,
+    "o1": 2,
+    "o2": 0
+   }
+  },
+  {
+   "tab": "sent",
+   "t": "d1",
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d2",
+     "who": "Someone",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "we wrote",
+     "answered": true,
+     "lastAt": "2026-01-09T00:00:00.000Z",
+     "unread": 0
+    }
+   ],
+   "open": {
+    "id": "d1",
+    "who": "Buyer A",
+    "waId": "84000000002",
+    "lastInboundAt": "2026-01-10T03:00:00.000Z",
+    "preview": "last one",
+    "answered": false,
+    "lastAt": "2026-01-10T00:00:00.000Z",
+    "unread": 3
+   },
+   "messages": [
+    {
+     "id": "m1",
+     "fromCustomer": true,
+     "body": "hello",
+     "deleted": false,
+     "createdAt": "2026-01-10T01:00:00.000Z"
+    },
+    {
+     "id": "m2",
+     "fromCustomer": false,
+     "body": "hi",
+     "deleted": false,
+     "createdAt": "2026-01-10T02:00:00.000Z"
+    },
+    {
+     "id": "m3",
+     "fromCustomer": true,
+     "body": "",
+     "deleted": true,
+     "createdAt": "2026-01-10T03:00:00.000Z"
+    }
+   ],
+   "left": {
+    "d1": 0,
+    "d2": 0,
+    "d3": 0,
+    "d4": 1,
+    "d5": 0,
+    "d6": 7,
+    "o1": 2,
+    "o2": 0
+   }
+  },
+  {
+   "tab": "inbox",
+   "t": "d4",
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d1",
+     "who": "Buyer A",
+     "waId": "84000000002",
+     "lastInboundAt": "2026-01-10T03:00:00.000Z",
+     "preview": "hi",
+     "answered": true,
+     "lastAt": "2026-01-10T00:00:00.000Z",
+     "unread": 3
+    },
+    {
+     "id": "d4",
+     "who": "Person Four",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "Message removed",
+     "answered": false,
+     "lastAt": "2026-01-07T00:00:00.000Z",
+     "unread": 1
+    },
+    {
+     "id": "d5",
+     "who": "Owner Five",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "fallback text",
+     "answered": false,
+     "lastAt": "2026-01-06T00:00:00.000Z",
+     "unread": 0
+    },
+    {
+     "id": "d6",
+     "who": "Buyer Six",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "n250",
+     "answered": false,
+     "lastAt": "2026-01-05T00:00:00.000Z",
+     "unread": 7
+    }
+   ],
+   "open": {
+    "id": "d4",
+    "who": "Person Four",
+    "waId": null,
+    "lastInboundAt": null,
+    "preview": "Message removed",
+    "answered": false,
+    "lastAt": "2026-01-07T00:00:00.000Z",
+    "unread": 1
+   },
+   "messages": [
+    {
+     "id": "m5",
+     "fromCustomer": true,
+     "body": "",
+     "deleted": true,
+     "createdAt": "2026-01-07T00:00:00.000Z"
+    }
+   ],
+   "left": {
+    "d1": 3,
+    "d2": 0,
+    "d3": 0,
+    "d4": 0,
+    "d5": 0,
+    "d6": 7,
+    "o1": 2,
+    "o2": 0
+   }
+  },
+  {
+   "tab": "inbox",
+   "t": "d1",
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d1",
+     "who": "Buyer A",
+     "waId": "84000000002",
+     "lastInboundAt": "2026-01-10T03:00:00.000Z",
+     "preview": "hi",
+     "answered": true,
+     "lastAt": "2026-01-10T00:00:00.000Z",
+     "unread": 3
+    },
+    {
+     "id": "d4",
+     "who": "Person Four",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "Message removed",
+     "answered": false,
+     "lastAt": "2026-01-07T00:00:00.000Z",
+     "unread": 1
+    },
+    {
+     "id": "d5",
+     "who": "Owner Five",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "fallback text",
+     "answered": false,
+     "lastAt": "2026-01-06T00:00:00.000Z",
+     "unread": 0
+    },
+    {
+     "id": "d6",
+     "who": "Buyer Six",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "n250",
+     "answered": false,
+     "lastAt": "2026-01-05T00:00:00.000Z",
+     "unread": 7
+    }
+   ],
+   "open": {
+    "id": "d1",
+    "who": "Buyer A",
+    "waId": "84000000002",
+    "lastInboundAt": "2026-01-10T03:00:00.000Z",
+    "preview": "hi",
+    "answered": true,
+    "lastAt": "2026-01-10T00:00:00.000Z",
+    "unread": 3
+   },
+   "messages": [
+    {
+     "id": "m1",
+     "fromCustomer": true,
+     "body": "hello",
+     "deleted": false,
+     "createdAt": "2026-01-10T01:00:00.000Z"
+    },
+    {
+     "id": "m2",
+     "fromCustomer": false,
+     "body": "hi",
+     "deleted": false,
+     "createdAt": "2026-01-10T02:00:00.000Z"
+    },
+    {
+     "id": "m3",
+     "fromCustomer": true,
+     "body": "",
+     "deleted": true,
+     "createdAt": "2026-01-10T03:00:00.000Z"
+    }
+   ],
+   "left": {
+    "d1": 0,
+    "d2": 0,
+    "d3": 0,
+    "d4": 1,
+    "d5": 0,
+    "d6": 7,
+    "o1": 2,
+    "o2": 0
+   }
+  },
+  {
+   "tab": "inbox",
+   "t": "d6",
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d1",
+     "who": "Buyer A",
+     "waId": "84000000002",
+     "lastInboundAt": "2026-01-10T03:00:00.000Z",
+     "preview": "hi",
+     "answered": true,
+     "lastAt": "2026-01-10T00:00:00.000Z",
+     "unread": 3
+    },
+    {
+     "id": "d4",
+     "who": "Person Four",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "Message removed",
+     "answered": false,
+     "lastAt": "2026-01-07T00:00:00.000Z",
+     "unread": 1
+    },
+    {
+     "id": "d5",
+     "who": "Owner Five",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "fallback text",
+     "answered": false,
+     "lastAt": "2026-01-06T00:00:00.000Z",
+     "unread": 0
+    },
+    {
+     "id": "d6",
+     "who": "Buyer Six",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "n250",
+     "answered": false,
+     "lastAt": "2026-01-05T00:00:00.000Z",
+     "unread": 7
+    }
+   ],
+   "open": {
+    "id": "d6",
+    "who": "Buyer Six",
+    "waId": null,
+    "lastInboundAt": null,
+    "preview": "n250",
+    "answered": false,
+    "lastAt": "2026-01-05T00:00:00.000Z",
+    "unread": 7
+   },
+   "messages": [
+    {
+     "id": "x051",
+     "fromCustomer": true,
+     "body": "n51",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:55:51.000Z"
+    },
+    {
+     "id": "x052",
+     "fromCustomer": true,
+     "body": "n52",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:55:52.000Z"
+    },
+    {
+     "id": "x053",
+     "fromCustomer": true,
+     "body": "n53",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:55:53.000Z"
+    },
+    {
+     "id": "x054",
+     "fromCustomer": true,
+     "body": "n54",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:55:54.000Z"
+    },
+    {
+     "id": "x055",
+     "fromCustomer": true,
+     "body": "n55",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:55:55.000Z"
+    },
+    {
+     "id": "x056",
+     "fromCustomer": true,
+     "body": "n56",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:55:56.000Z"
+    },
+    {
+     "id": "x057",
+     "fromCustomer": true,
+     "body": "n57",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:55:57.000Z"
+    },
+    {
+     "id": "x058",
+     "fromCustomer": true,
+     "body": "n58",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:55:58.000Z"
+    },
+    {
+     "id": "x059",
+     "fromCustomer": true,
+     "body": "n59",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:55:59.000Z"
+    },
+    {
+     "id": "x060",
+     "fromCustomer": true,
+     "body": "n60",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:00.000Z"
+    },
+    {
+     "id": "x061",
+     "fromCustomer": true,
+     "body": "n61",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:01.000Z"
+    },
+    {
+     "id": "x062",
+     "fromCustomer": true,
+     "body": "n62",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:02.000Z"
+    },
+    {
+     "id": "x063",
+     "fromCustomer": true,
+     "body": "n63",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:03.000Z"
+    },
+    {
+     "id": "x064",
+     "fromCustomer": true,
+     "body": "n64",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:04.000Z"
+    },
+    {
+     "id": "x065",
+     "fromCustomer": true,
+     "body": "n65",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:05.000Z"
+    },
+    {
+     "id": "x066",
+     "fromCustomer": true,
+     "body": "n66",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:06.000Z"
+    },
+    {
+     "id": "x067",
+     "fromCustomer": true,
+     "body": "n67",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:07.000Z"
+    },
+    {
+     "id": "x068",
+     "fromCustomer": true,
+     "body": "n68",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:08.000Z"
+    },
+    {
+     "id": "x069",
+     "fromCustomer": true,
+     "body": "n69",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:09.000Z"
+    },
+    {
+     "id": "x070",
+     "fromCustomer": true,
+     "body": "n70",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:10.000Z"
+    },
+    {
+     "id": "x071",
+     "fromCustomer": true,
+     "body": "n71",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:11.000Z"
+    },
+    {
+     "id": "x072",
+     "fromCustomer": true,
+     "body": "n72",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:12.000Z"
+    },
+    {
+     "id": "x073",
+     "fromCustomer": true,
+     "body": "n73",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:13.000Z"
+    },
+    {
+     "id": "x074",
+     "fromCustomer": true,
+     "body": "n74",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:14.000Z"
+    },
+    {
+     "id": "x075",
+     "fromCustomer": true,
+     "body": "n75",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:15.000Z"
+    },
+    {
+     "id": "x076",
+     "fromCustomer": true,
+     "body": "n76",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:16.000Z"
+    },
+    {
+     "id": "x077",
+     "fromCustomer": true,
+     "body": "n77",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:17.000Z"
+    },
+    {
+     "id": "x078",
+     "fromCustomer": true,
+     "body": "n78",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:18.000Z"
+    },
+    {
+     "id": "x079",
+     "fromCustomer": true,
+     "body": "n79",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:19.000Z"
+    },
+    {
+     "id": "x080",
+     "fromCustomer": true,
+     "body": "n80",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:20.000Z"
+    },
+    {
+     "id": "x081",
+     "fromCustomer": true,
+     "body": "n81",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:21.000Z"
+    },
+    {
+     "id": "x082",
+     "fromCustomer": true,
+     "body": "n82",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:22.000Z"
+    },
+    {
+     "id": "x083",
+     "fromCustomer": true,
+     "body": "n83",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:23.000Z"
+    },
+    {
+     "id": "x084",
+     "fromCustomer": true,
+     "body": "n84",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:24.000Z"
+    },
+    {
+     "id": "x085",
+     "fromCustomer": true,
+     "body": "n85",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:25.000Z"
+    },
+    {
+     "id": "x086",
+     "fromCustomer": true,
+     "body": "n86",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:26.000Z"
+    },
+    {
+     "id": "x087",
+     "fromCustomer": true,
+     "body": "n87",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:27.000Z"
+    },
+    {
+     "id": "x088",
+     "fromCustomer": true,
+     "body": "n88",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:28.000Z"
+    },
+    {
+     "id": "x089",
+     "fromCustomer": true,
+     "body": "n89",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:29.000Z"
+    },
+    {
+     "id": "x090",
+     "fromCustomer": true,
+     "body": "n90",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:30.000Z"
+    },
+    {
+     "id": "x091",
+     "fromCustomer": true,
+     "body": "n91",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:31.000Z"
+    },
+    {
+     "id": "x092",
+     "fromCustomer": true,
+     "body": "n92",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:32.000Z"
+    },
+    {
+     "id": "x093",
+     "fromCustomer": true,
+     "body": "n93",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:33.000Z"
+    },
+    {
+     "id": "x094",
+     "fromCustomer": true,
+     "body": "n94",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:34.000Z"
+    },
+    {
+     "id": "x095",
+     "fromCustomer": true,
+     "body": "n95",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:35.000Z"
+    },
+    {
+     "id": "x096",
+     "fromCustomer": true,
+     "body": "n96",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:36.000Z"
+    },
+    {
+     "id": "x097",
+     "fromCustomer": true,
+     "body": "n97",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:37.000Z"
+    },
+    {
+     "id": "x098",
+     "fromCustomer": true,
+     "body": "n98",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:38.000Z"
+    },
+    {
+     "id": "x099",
+     "fromCustomer": true,
+     "body": "n99",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:39.000Z"
+    },
+    {
+     "id": "x100",
+     "fromCustomer": true,
+     "body": "n100",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:40.000Z"
+    },
+    {
+     "id": "x101",
+     "fromCustomer": true,
+     "body": "n101",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:41.000Z"
+    },
+    {
+     "id": "x102",
+     "fromCustomer": true,
+     "body": "n102",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:42.000Z"
+    },
+    {
+     "id": "x103",
+     "fromCustomer": true,
+     "body": "n103",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:43.000Z"
+    },
+    {
+     "id": "x104",
+     "fromCustomer": true,
+     "body": "n104",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:44.000Z"
+    },
+    {
+     "id": "x105",
+     "fromCustomer": true,
+     "body": "n105",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:45.000Z"
+    },
+    {
+     "id": "x106",
+     "fromCustomer": true,
+     "body": "n106",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:46.000Z"
+    },
+    {
+     "id": "x107",
+     "fromCustomer": true,
+     "body": "n107",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:47.000Z"
+    },
+    {
+     "id": "x108",
+     "fromCustomer": true,
+     "body": "n108",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:48.000Z"
+    },
+    {
+     "id": "x109",
+     "fromCustomer": true,
+     "body": "n109",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:49.000Z"
+    },
+    {
+     "id": "x110",
+     "fromCustomer": true,
+     "body": "n110",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:50.000Z"
+    },
+    {
+     "id": "x111",
+     "fromCustomer": true,
+     "body": "n111",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:51.000Z"
+    },
+    {
+     "id": "x112",
+     "fromCustomer": true,
+     "body": "n112",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:52.000Z"
+    },
+    {
+     "id": "x113",
+     "fromCustomer": true,
+     "body": "n113",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:53.000Z"
+    },
+    {
+     "id": "x114",
+     "fromCustomer": true,
+     "body": "n114",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:54.000Z"
+    },
+    {
+     "id": "x115",
+     "fromCustomer": true,
+     "body": "n115",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:55.000Z"
+    },
+    {
+     "id": "x116",
+     "fromCustomer": true,
+     "body": "n116",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:56.000Z"
+    },
+    {
+     "id": "x117",
+     "fromCustomer": true,
+     "body": "n117",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:57.000Z"
+    },
+    {
+     "id": "x118",
+     "fromCustomer": true,
+     "body": "n118",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:58.000Z"
+    },
+    {
+     "id": "x119",
+     "fromCustomer": true,
+     "body": "n119",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:56:59.000Z"
+    },
+    {
+     "id": "x120",
+     "fromCustomer": true,
+     "body": "n120",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:00.000Z"
+    },
+    {
+     "id": "x121",
+     "fromCustomer": true,
+     "body": "n121",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:01.000Z"
+    },
+    {
+     "id": "x122",
+     "fromCustomer": true,
+     "body": "n122",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:02.000Z"
+    },
+    {
+     "id": "x123",
+     "fromCustomer": true,
+     "body": "n123",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:03.000Z"
+    },
+    {
+     "id": "x124",
+     "fromCustomer": true,
+     "body": "n124",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:04.000Z"
+    },
+    {
+     "id": "x125",
+     "fromCustomer": true,
+     "body": "n125",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:05.000Z"
+    },
+    {
+     "id": "x126",
+     "fromCustomer": true,
+     "body": "n126",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:06.000Z"
+    },
+    {
+     "id": "x127",
+     "fromCustomer": true,
+     "body": "n127",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:07.000Z"
+    },
+    {
+     "id": "x128",
+     "fromCustomer": true,
+     "body": "n128",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:08.000Z"
+    },
+    {
+     "id": "x129",
+     "fromCustomer": true,
+     "body": "n129",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:09.000Z"
+    },
+    {
+     "id": "x130",
+     "fromCustomer": true,
+     "body": "n130",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:10.000Z"
+    },
+    {
+     "id": "x131",
+     "fromCustomer": true,
+     "body": "n131",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:11.000Z"
+    },
+    {
+     "id": "x132",
+     "fromCustomer": true,
+     "body": "n132",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:12.000Z"
+    },
+    {
+     "id": "x133",
+     "fromCustomer": true,
+     "body": "n133",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:13.000Z"
+    },
+    {
+     "id": "x134",
+     "fromCustomer": true,
+     "body": "n134",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:14.000Z"
+    },
+    {
+     "id": "x135",
+     "fromCustomer": true,
+     "body": "n135",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:15.000Z"
+    },
+    {
+     "id": "x136",
+     "fromCustomer": true,
+     "body": "n136",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:16.000Z"
+    },
+    {
+     "id": "x137",
+     "fromCustomer": true,
+     "body": "n137",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:17.000Z"
+    },
+    {
+     "id": "x138",
+     "fromCustomer": true,
+     "body": "n138",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:18.000Z"
+    },
+    {
+     "id": "x139",
+     "fromCustomer": true,
+     "body": "n139",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:19.000Z"
+    },
+    {
+     "id": "x140",
+     "fromCustomer": true,
+     "body": "n140",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:20.000Z"
+    },
+    {
+     "id": "x141",
+     "fromCustomer": true,
+     "body": "n141",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:21.000Z"
+    },
+    {
+     "id": "x142",
+     "fromCustomer": true,
+     "body": "n142",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:22.000Z"
+    },
+    {
+     "id": "x143",
+     "fromCustomer": true,
+     "body": "n143",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:23.000Z"
+    },
+    {
+     "id": "x144",
+     "fromCustomer": true,
+     "body": "n144",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:24.000Z"
+    },
+    {
+     "id": "x145",
+     "fromCustomer": true,
+     "body": "n145",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:25.000Z"
+    },
+    {
+     "id": "x146",
+     "fromCustomer": true,
+     "body": "n146",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:26.000Z"
+    },
+    {
+     "id": "x147",
+     "fromCustomer": true,
+     "body": "n147",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:27.000Z"
+    },
+    {
+     "id": "x148",
+     "fromCustomer": true,
+     "body": "n148",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:28.000Z"
+    },
+    {
+     "id": "x149",
+     "fromCustomer": true,
+     "body": "n149",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:29.000Z"
+    },
+    {
+     "id": "x150",
+     "fromCustomer": true,
+     "body": "n150",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:30.000Z"
+    },
+    {
+     "id": "x151",
+     "fromCustomer": true,
+     "body": "n151",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:31.000Z"
+    },
+    {
+     "id": "x152",
+     "fromCustomer": true,
+     "body": "n152",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:32.000Z"
+    },
+    {
+     "id": "x153",
+     "fromCustomer": true,
+     "body": "n153",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:33.000Z"
+    },
+    {
+     "id": "x154",
+     "fromCustomer": true,
+     "body": "n154",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:34.000Z"
+    },
+    {
+     "id": "x155",
+     "fromCustomer": true,
+     "body": "n155",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:35.000Z"
+    },
+    {
+     "id": "x156",
+     "fromCustomer": true,
+     "body": "n156",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:36.000Z"
+    },
+    {
+     "id": "x157",
+     "fromCustomer": true,
+     "body": "n157",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:37.000Z"
+    },
+    {
+     "id": "x158",
+     "fromCustomer": true,
+     "body": "n158",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:38.000Z"
+    },
+    {
+     "id": "x159",
+     "fromCustomer": true,
+     "body": "n159",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:39.000Z"
+    },
+    {
+     "id": "x160",
+     "fromCustomer": true,
+     "body": "n160",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:40.000Z"
+    },
+    {
+     "id": "x161",
+     "fromCustomer": true,
+     "body": "n161",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:41.000Z"
+    },
+    {
+     "id": "x162",
+     "fromCustomer": true,
+     "body": "n162",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:42.000Z"
+    },
+    {
+     "id": "x163",
+     "fromCustomer": true,
+     "body": "n163",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:43.000Z"
+    },
+    {
+     "id": "x164",
+     "fromCustomer": true,
+     "body": "n164",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:44.000Z"
+    },
+    {
+     "id": "x165",
+     "fromCustomer": true,
+     "body": "n165",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:45.000Z"
+    },
+    {
+     "id": "x166",
+     "fromCustomer": true,
+     "body": "n166",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:46.000Z"
+    },
+    {
+     "id": "x167",
+     "fromCustomer": true,
+     "body": "n167",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:47.000Z"
+    },
+    {
+     "id": "x168",
+     "fromCustomer": true,
+     "body": "n168",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:48.000Z"
+    },
+    {
+     "id": "x169",
+     "fromCustomer": true,
+     "body": "n169",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:49.000Z"
+    },
+    {
+     "id": "x170",
+     "fromCustomer": true,
+     "body": "n170",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:50.000Z"
+    },
+    {
+     "id": "x171",
+     "fromCustomer": true,
+     "body": "n171",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:51.000Z"
+    },
+    {
+     "id": "x172",
+     "fromCustomer": true,
+     "body": "n172",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:52.000Z"
+    },
+    {
+     "id": "x173",
+     "fromCustomer": true,
+     "body": "n173",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:53.000Z"
+    },
+    {
+     "id": "x174",
+     "fromCustomer": true,
+     "body": "n174",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:54.000Z"
+    },
+    {
+     "id": "x175",
+     "fromCustomer": true,
+     "body": "n175",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:55.000Z"
+    },
+    {
+     "id": "x176",
+     "fromCustomer": true,
+     "body": "n176",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:56.000Z"
+    },
+    {
+     "id": "x177",
+     "fromCustomer": true,
+     "body": "n177",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:57.000Z"
+    },
+    {
+     "id": "x178",
+     "fromCustomer": true,
+     "body": "n178",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:58.000Z"
+    },
+    {
+     "id": "x179",
+     "fromCustomer": true,
+     "body": "n179",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:57:59.000Z"
+    },
+    {
+     "id": "x180",
+     "fromCustomer": true,
+     "body": "n180",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:00.000Z"
+    },
+    {
+     "id": "x181",
+     "fromCustomer": true,
+     "body": "n181",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:01.000Z"
+    },
+    {
+     "id": "x182",
+     "fromCustomer": true,
+     "body": "n182",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:02.000Z"
+    },
+    {
+     "id": "x183",
+     "fromCustomer": true,
+     "body": "n183",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:03.000Z"
+    },
+    {
+     "id": "x184",
+     "fromCustomer": true,
+     "body": "n184",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:04.000Z"
+    },
+    {
+     "id": "x185",
+     "fromCustomer": true,
+     "body": "n185",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:05.000Z"
+    },
+    {
+     "id": "x186",
+     "fromCustomer": true,
+     "body": "n186",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:06.000Z"
+    },
+    {
+     "id": "x187",
+     "fromCustomer": true,
+     "body": "n187",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:07.000Z"
+    },
+    {
+     "id": "x188",
+     "fromCustomer": true,
+     "body": "n188",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:08.000Z"
+    },
+    {
+     "id": "x189",
+     "fromCustomer": true,
+     "body": "n189",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:09.000Z"
+    },
+    {
+     "id": "x190",
+     "fromCustomer": true,
+     "body": "n190",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:10.000Z"
+    },
+    {
+     "id": "x191",
+     "fromCustomer": true,
+     "body": "n191",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:11.000Z"
+    },
+    {
+     "id": "x192",
+     "fromCustomer": true,
+     "body": "n192",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:12.000Z"
+    },
+    {
+     "id": "x193",
+     "fromCustomer": true,
+     "body": "n193",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:13.000Z"
+    },
+    {
+     "id": "x194",
+     "fromCustomer": true,
+     "body": "n194",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:14.000Z"
+    },
+    {
+     "id": "x195",
+     "fromCustomer": true,
+     "body": "n195",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:15.000Z"
+    },
+    {
+     "id": "x196",
+     "fromCustomer": true,
+     "body": "n196",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:16.000Z"
+    },
+    {
+     "id": "x197",
+     "fromCustomer": true,
+     "body": "n197",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:17.000Z"
+    },
+    {
+     "id": "x198",
+     "fromCustomer": true,
+     "body": "n198",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:18.000Z"
+    },
+    {
+     "id": "x199",
+     "fromCustomer": true,
+     "body": "n199",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:19.000Z"
+    },
+    {
+     "id": "x200",
+     "fromCustomer": true,
+     "body": "n200",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:20.000Z"
+    },
+    {
+     "id": "x201",
+     "fromCustomer": true,
+     "body": "n201",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:21.000Z"
+    },
+    {
+     "id": "x202",
+     "fromCustomer": true,
+     "body": "n202",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:22.000Z"
+    },
+    {
+     "id": "x203",
+     "fromCustomer": true,
+     "body": "n203",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:23.000Z"
+    },
+    {
+     "id": "x204",
+     "fromCustomer": true,
+     "body": "n204",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:24.000Z"
+    },
+    {
+     "id": "x205",
+     "fromCustomer": true,
+     "body": "n205",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:25.000Z"
+    },
+    {
+     "id": "x206",
+     "fromCustomer": true,
+     "body": "n206",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:26.000Z"
+    },
+    {
+     "id": "x207",
+     "fromCustomer": true,
+     "body": "n207",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:27.000Z"
+    },
+    {
+     "id": "x208",
+     "fromCustomer": true,
+     "body": "n208",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:28.000Z"
+    },
+    {
+     "id": "x209",
+     "fromCustomer": true,
+     "body": "n209",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:29.000Z"
+    },
+    {
+     "id": "x210",
+     "fromCustomer": true,
+     "body": "n210",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:30.000Z"
+    },
+    {
+     "id": "x211",
+     "fromCustomer": true,
+     "body": "n211",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:31.000Z"
+    },
+    {
+     "id": "x212",
+     "fromCustomer": true,
+     "body": "n212",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:32.000Z"
+    },
+    {
+     "id": "x213",
+     "fromCustomer": true,
+     "body": "n213",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:33.000Z"
+    },
+    {
+     "id": "x214",
+     "fromCustomer": true,
+     "body": "n214",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:34.000Z"
+    },
+    {
+     "id": "x215",
+     "fromCustomer": true,
+     "body": "n215",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:35.000Z"
+    },
+    {
+     "id": "x216",
+     "fromCustomer": true,
+     "body": "n216",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:36.000Z"
+    },
+    {
+     "id": "x217",
+     "fromCustomer": true,
+     "body": "n217",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:37.000Z"
+    },
+    {
+     "id": "x218",
+     "fromCustomer": true,
+     "body": "n218",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:38.000Z"
+    },
+    {
+     "id": "x219",
+     "fromCustomer": true,
+     "body": "n219",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:39.000Z"
+    },
+    {
+     "id": "x220",
+     "fromCustomer": true,
+     "body": "n220",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:40.000Z"
+    },
+    {
+     "id": "x221",
+     "fromCustomer": true,
+     "body": "n221",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:41.000Z"
+    },
+    {
+     "id": "x222",
+     "fromCustomer": true,
+     "body": "n222",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:42.000Z"
+    },
+    {
+     "id": "x223",
+     "fromCustomer": true,
+     "body": "n223",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:43.000Z"
+    },
+    {
+     "id": "x224",
+     "fromCustomer": true,
+     "body": "n224",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:44.000Z"
+    },
+    {
+     "id": "x225",
+     "fromCustomer": true,
+     "body": "n225",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:45.000Z"
+    },
+    {
+     "id": "x226",
+     "fromCustomer": true,
+     "body": "n226",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:46.000Z"
+    },
+    {
+     "id": "x227",
+     "fromCustomer": true,
+     "body": "n227",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:47.000Z"
+    },
+    {
+     "id": "x228",
+     "fromCustomer": true,
+     "body": "n228",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:48.000Z"
+    },
+    {
+     "id": "x229",
+     "fromCustomer": true,
+     "body": "n229",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:49.000Z"
+    },
+    {
+     "id": "x230",
+     "fromCustomer": true,
+     "body": "n230",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:50.000Z"
+    },
+    {
+     "id": "x231",
+     "fromCustomer": true,
+     "body": "n231",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:51.000Z"
+    },
+    {
+     "id": "x232",
+     "fromCustomer": true,
+     "body": "n232",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:52.000Z"
+    },
+    {
+     "id": "x233",
+     "fromCustomer": true,
+     "body": "n233",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:53.000Z"
+    },
+    {
+     "id": "x234",
+     "fromCustomer": true,
+     "body": "n234",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:54.000Z"
+    },
+    {
+     "id": "x235",
+     "fromCustomer": true,
+     "body": "n235",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:55.000Z"
+    },
+    {
+     "id": "x236",
+     "fromCustomer": true,
+     "body": "n236",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:56.000Z"
+    },
+    {
+     "id": "x237",
+     "fromCustomer": true,
+     "body": "n237",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:57.000Z"
+    },
+    {
+     "id": "x238",
+     "fromCustomer": true,
+     "body": "n238",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:58.000Z"
+    },
+    {
+     "id": "x239",
+     "fromCustomer": true,
+     "body": "n239",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:58:59.000Z"
+    },
+    {
+     "id": "x240",
+     "fromCustomer": true,
+     "body": "n240",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:00.000Z"
+    },
+    {
+     "id": "x241",
+     "fromCustomer": true,
+     "body": "n241",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:01.000Z"
+    },
+    {
+     "id": "x242",
+     "fromCustomer": true,
+     "body": "n242",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:02.000Z"
+    },
+    {
+     "id": "x243",
+     "fromCustomer": true,
+     "body": "n243",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:03.000Z"
+    },
+    {
+     "id": "x244",
+     "fromCustomer": true,
+     "body": "n244",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:04.000Z"
+    },
+    {
+     "id": "x245",
+     "fromCustomer": true,
+     "body": "n245",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:05.000Z"
+    },
+    {
+     "id": "x246",
+     "fromCustomer": true,
+     "body": "n246",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:06.000Z"
+    },
+    {
+     "id": "x247",
+     "fromCustomer": true,
+     "body": "n247",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:07.000Z"
+    },
+    {
+     "id": "x248",
+     "fromCustomer": true,
+     "body": "n248",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:08.000Z"
+    },
+    {
+     "id": "x249",
+     "fromCustomer": true,
+     "body": "n249",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:09.000Z"
+    },
+    {
+     "id": "x250",
+     "fromCustomer": true,
+     "body": "n250",
+     "deleted": false,
+     "createdAt": "2026-01-04T23:59:10.000Z"
+    }
+   ],
+   "left": {
+    "d1": 3,
+    "d2": 0,
+    "d3": 0,
+    "d4": 1,
+    "d5": 0,
+    "d6": 0,
+    "o1": 2,
+    "o2": 0
+   }
+  },
+  {
+   "tab": "inbox",
+   "t": "d5",
+   "counts": {
+    "inbox": 4,
+    "sent": 1
+   },
+   "rows": [
+    {
+     "id": "d1",
+     "who": "Buyer A",
+     "waId": "84000000002",
+     "lastInboundAt": "2026-01-10T03:00:00.000Z",
+     "preview": "hi",
+     "answered": true,
+     "lastAt": "2026-01-10T00:00:00.000Z",
+     "unread": 3
+    },
+    {
+     "id": "d4",
+     "who": "Person Four",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "Message removed",
+     "answered": false,
+     "lastAt": "2026-01-07T00:00:00.000Z",
+     "unread": 1
+    },
+    {
+     "id": "d5",
+     "who": "Owner Five",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "fallback text",
+     "answered": false,
+     "lastAt": "2026-01-06T00:00:00.000Z",
+     "unread": 0
+    },
+    {
+     "id": "d6",
+     "who": "Buyer Six",
+     "waId": null,
+     "lastInboundAt": null,
+     "preview": "n250",
+     "answered": false,
+     "lastAt": "2026-01-05T00:00:00.000Z",
+     "unread": 7
+    }
+   ],
+   "open": {
+    "id": "d5",
+    "who": "Owner Five",
+    "waId": null,
+    "lastInboundAt": null,
+    "preview": "fallback text",
+    "answered": false,
+    "lastAt": "2026-01-06T00:00:00.000Z",
+    "unread": 0
+   },
+   "messages": [
+    {
+     "id": "m6",
+     "fromCustomer": true,
+     "body": "",
+     "deleted": false,
+     "createdAt": "2026-01-06T00:00:00.000Z"
+    }
+   ],
+   "left": {
+    "d1": 3,
+    "d2": 0,
+    "d3": 0,
+    "d4": 1,
+    "d5": 0,
+    "d6": 7,
+    "o1": 2,
+    "o2": 0
+   }
+  }
+ ],
+ "deskIds": {
+  "inbox": [
+   "d1",
+   "d4",
+   "d5",
+   "d6"
+  ],
+  "sent": [
+   "d2"
+  ]
+ },
+ "disputes": {
+  "r1": {
+   "id": "r1",
+   "reason": "scam",
+   "detail": "d",
+   "severity": null,
+   "status": "open",
+   "stage": "evidence",
+   "withdrawn": false,
+   "appealed": true,
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "evidenceUntil": "2099-01-01T00:00:00.000Z",
+   "resolvedBy": null,
+   "resolvedAt": null,
+   "decisionNote": null,
+   "internalNote": null,
+   "listingId": null,
+   "conversationId": null,
+   "reporter": null,
+   "target": {
+    "kind": "account",
+    "name": "Shop One",
+    "trustScore": 100,
+    "trustTier": "standard",
+    "sellerId": "s1",
+    "profileId": "00000000-0000-0000-0000-000000000005",
+    "isGuest": false,
+    "listing": null
+   },
+   "priorConfirmed": 2,
+   "timeline": [
+    {
+     "id": "open-r1",
+     "kind": "message",
+     "role": "reporter",
+     "body": "d",
+     "images": [],
+     "at": "2026-01-01T00:00:00.000Z"
+    }
+   ],
+   "ai": {
+    "verdict": "x",
+    "n": 1,
+    "analyzedAt": "2026-01-02T00:00:00.000Z"
+   }
+  },
+  "r2": {
+   "id": "r2",
+   "reason": "spam",
+   "detail": null,
+   "severity": null,
+   "status": "confirmed",
+   "stage": "decided",
+   "withdrawn": false,
+   "appealed": false,
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "evidenceUntil": null,
+   "resolvedBy": "a",
+   "resolvedAt": "2026-01-04T00:00:00.000Z",
+   "decisionNote": null,
+   "internalNote": null,
+   "listingId": null,
+   "conversationId": null,
+   "reporter": null,
+   "target": {
+    "kind": "account",
+    "name": "b@example.com",
+    "trustScore": 100,
+    "trustTier": "standard",
+    "sellerId": null,
+    "profileId": "00000000-0000-0000-0000-000000000002",
+    "isGuest": false,
+    "listing": null
+   },
+   "priorConfirmed": 0,
+   "timeline": [
+    {
+     "id": "decision-r2",
+     "kind": "decision",
+     "role": "system",
+     "body": "",
+     "images": [],
+     "at": "2026-01-04T00:00:00.000Z"
+    }
+   ],
+   "ai": null
+  },
+  "r3": {
+   "id": "r3",
+   "reason": "spam",
+   "detail": null,
+   "severity": null,
+   "status": "confirmed",
+   "stage": "decided",
+   "withdrawn": false,
+   "appealed": false,
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "evidenceUntil": null,
+   "resolvedBy": null,
+   "resolvedAt": null,
+   "decisionNote": null,
+   "internalNote": null,
+   "listingId": null,
+   "conversationId": null,
+   "reporter": null,
+   "target": {
+    "kind": "account",
+    "name": "Shop One",
+    "trustScore": 100,
+    "trustTier": "standard",
+    "sellerId": "s1",
+    "profileId": "00000000-0000-0000-0000-000000000005",
+    "isGuest": false,
+    "listing": null
+   },
+   "priorConfirmed": 0,
+   "timeline": [],
+   "ai": {
+    "analyzedAt": "2026-01-02T00:00:00.000Z"
+   }
+  },
+  "r4": {
+   "id": "r4",
+   "reason": "other",
+   "detail": null,
+   "severity": null,
+   "status": "dismissed",
+   "stage": "decided",
+   "withdrawn": true,
+   "appealed": false,
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "evidenceUntil": null,
+   "resolvedBy": "withdrawn-by-reporter",
+   "resolvedAt": null,
+   "decisionNote": null,
+   "internalNote": null,
+   "listingId": null,
+   "conversationId": null,
+   "reporter": null,
+   "target": {
+    "kind": "account",
+    "name": "Unknown",
+    "trustScore": null,
+    "trustTier": null,
+    "sellerId": null,
+    "profileId": null,
+    "isGuest": true,
+    "listing": null
+   },
+   "priorConfirmed": 0,
+   "timeline": [],
+   "ai": null
+  },
+  "r5": {
+   "id": "r5",
+   "reason": "other",
+   "detail": null,
+   "severity": null,
+   "status": "open",
+   "stage": "review",
+   "withdrawn": false,
+   "appealed": false,
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "evidenceUntil": null,
+   "resolvedBy": null,
+   "resolvedAt": null,
+   "decisionNote": null,
+   "internalNote": null,
+   "listingId": null,
+   "conversationId": null,
+   "reporter": null,
+   "target": {
+    "kind": "account",
+    "name": "Unknown",
+    "trustScore": null,
+    "trustTier": null,
+    "sellerId": null,
+    "profileId": null,
+    "isGuest": true,
+    "listing": null
+   },
+   "priorConfirmed": 0,
+   "timeline": [],
+   "ai": null
+  },
+  "r6": {
+   "id": "r6",
+   "reason": "scam",
+   "detail": null,
+   "severity": null,
+   "status": "dismissed",
+   "stage": "decided",
+   "withdrawn": false,
+   "appealed": false,
+   "createdAt": "2026-01-01T00:00:00.000Z",
+   "evidenceUntil": null,
+   "resolvedBy": null,
+   "resolvedAt": null,
+   "decisionNote": null,
+   "internalNote": null,
+   "listingId": "l1",
+   "conversationId": "o1",
+   "reporter": {
+    "name": "Owner Five",
+    "email": null,
+    "trustScore": 100,
+    "strikes": 0,
+    "sellerId": "s1"
+   },
+   "target": {
+    "kind": "listing",
+    "name": "Shop One",
+    "trustScore": 100,
+    "trustTier": "standard",
+    "sellerId": "s1",
+    "profileId": "00000000-0000-0000-0000-000000000005",
+    "isGuest": false,
+    "listing": {
+     "id": "l1",
+     "title": "Phone",
+     "price": 1,
+     "currency": "₫",
+     "image": null,
+     "category": "Electronics",
+     "location": "x"
+    }
+   },
+   "priorConfirmed": 0,
+   "timeline": [],
+   "ai": null
+  }
+ },
+ "counts": {
+  "Identity checks waiting": 1,
+  "Business verifications waiting": 1,
+  "Open reports": 2,
+  "Accounts under enforcement": 2,
+  "Listings awaiting review": 1,
+  "Support messages waiting": 11,
+  "New partner shops": 2,
+  "Licence checks waiting": 0,
+  "New accounts": 1,
+  "New listings": 4,
+  "Accounts in total": 8,
+  "Pages opened on phones": 0,
+  "Find any account: identity, storefront, reports, enforcement, erasure.": "Users",
+  "Identity (the person) and business (the storefront) queues.": "Verification",
+  "Reports, disputes and the enforcement ladder.": "Moderation",
+  "Listings, licence checks and the brand taxonomy.": "Catalogue",
+  "Publish funnel and feedback.": "Insights"
+ },
+ "conversations": {
+  "o1": {
+   "id": "o1",
+   "kind": "listing",
+   "buyer": {
+    "profileId": "00000000-0000-0000-0000-000000000002",
+    "name": "b@example.com"
+   },
+   "seller": {
+    "id": "s1",
+    "name": "Shop One"
+   },
+   "listing": {
+    "id": "l1",
+    "title": "Phone"
+   },
+   "messages": [
+    {
+     "id": "o1a",
+     "fromBuyer": true,
+     "body": "💰 Offered 5₫",
+     "kind": "offer",
+     "offerAmount": 5,
+     "offerStatus": "pending",
+     "deleted": false,
+     "createdAt": "2026-01-11T01:00:00.000Z"
+    },
+    {
+     "id": "o1b",
+     "fromBuyer": false,
+     "body": "no",
+     "kind": "text",
+     "offerAmount": null,
+     "offerStatus": null,
+     "deleted": true,
+     "createdAt": "2026-01-11T02:00:00.000Z"
+    }
+   ]
+  },
+  "o2": {
+   "id": "o2",
+   "kind": "listing",
+   "buyer": {
+    "profileId": "00000000-0000-0000-0000-000000000003",
+    "name": "Buyer"
+   },
+   "seller": {
+    "id": "s3",
+    "name": "Seller"
+   },
+   "listing": null,
+   "messages": []
+  },
+  "d1": {
+   "id": "d1",
+   "kind": "listing",
+   "buyer": {
+    "profileId": "00000000-0000-0000-0000-000000000001",
+    "name": "Buyer A"
+   },
+   "seller": {
+    "id": "eno-support-desk",
+    "name": "eno support"
+   },
+   "listing": null,
+   "messages": [
+    {
+     "id": "m1",
+     "fromBuyer": true,
+     "body": "hello",
+     "kind": "text",
+     "offerAmount": null,
+     "offerStatus": null,
+     "deleted": false,
+     "createdAt": "2026-01-10T01:00:00.000Z"
+    },
+    {
+     "id": "m2",
+     "fromBuyer": false,
+     "body": "hi",
+     "kind": "text",
+     "offerAmount": null,
+     "offerStatus": null,
+     "deleted": false,
+     "createdAt": "2026-01-10T02:00:00.000Z"
+    },
+    {
+     "id": "m3",
+     "fromBuyer": true,
+     "body": "removed words",
+     "kind": "text",
+     "offerAmount": null,
+     "offerStatus": null,
+     "deleted": true,
+     "createdAt": "2026-01-10T03:00:00.000Z"
+    }
+   ]
+  },
+  "d3": {
+   "id": "d3",
+   "kind": "listing",
+   "buyer": {
+    "profileId": "00000000-0000-0000-0000-000000000003",
+    "name": "Buyer"
+   },
+   "seller": {
+    "id": "eno-support-desk",
+    "name": "eno support"
+   },
+   "listing": null,
+   "messages": []
+  },
+  "nope": null
+ },
+ "live": {
+  "apple": 3,
+  "zed": 1,
+  "anh": 2,
+  "teach": 1,
+  "off": 9,
+  "zulu": 1,
+  "bare": 1,
+  "nobrand": 4
+ },
+ "brands": [
+  {
+   "slug": "apple",
+   "name": "Apple",
+   "iconSlug": "apple",
+   "logoPath": null,
+   "count": 3,
+   "category": "electronics"
+  },
+  {
+   "slug": "anh",
+   "name": "Ánh",
+   "iconSlug": null,
+   "logoPath": null,
+   "count": 2,
+   "category": "home"
+  },
+  {
+   "slug": "bare",
+   "name": "bare",
+   "iconSlug": null,
+   "logoPath": null,
+   "count": 1,
+   "category": null
+  },
+  {
+   "slug": "teach",
+   "name": "Teach",
+   "iconSlug": null,
+   "logoPath": null,
+   "count": 1,
+   "category": null
+  },
+  {
+   "slug": "zed",
+   "name": "zed",
+   "iconSlug": null,
+   "logoPath": "<svg/>",
+   "count": 1,
+   "category": "rentals"
+  },
+  {
+   "slug": "zulu",
+   "name": "Zulu",
+   "iconSlug": null,
+   "logoPath": null,
+   "count": 1,
+   "category": null
+  }
+ ],
+ "handles": [
+  {
+   "raw": "person_a",
+   "candidate": "person_a",
+   "shape": true,
+   "row": {
+    "handle": "person_a",
+    "seller": null,
+    "profile": {
+     "displayName": "Person Four",
+     "avatarUrl": null,
+     "avatarColor": "#0a66c2",
+     "createdAt": "2021-12-31T23:30:00.000Z",
+     "seller": null
+    }
+   },
+   "page": {
+    "person": "Person Four"
+   },
+   "brand": false
+  },
+  {
+   "raw": "@Person_A",
+   "candidate": "person_a",
+   "shape": true,
+   "row": {
+    "handle": "person_a",
+    "seller": null,
+    "profile": {
+     "displayName": "Person Four",
+     "avatarUrl": null,
+     "avatarColor": "#0a66c2",
+     "createdAt": "2021-12-31T23:30:00.000Z",
+     "seller": null
+    }
+   },
+   "page": {
+    "person": "Person Four"
+   },
+   "brand": false
+  },
+  {
+   "raw": "%40person_a",
+   "candidate": "person_a",
+   "shape": true,
+   "row": {
+    "handle": "person_a",
+    "seller": null,
+    "profile": {
+     "displayName": "Person Four",
+     "avatarUrl": null,
+     "avatarColor": "#0a66c2",
+     "createdAt": "2021-12-31T23:30:00.000Z",
+     "seller": null
+    }
+   },
+   "page": {
+    "person": "Person Four"
+   },
+   "brand": false
+  },
+  {
+   "raw": "PERSON_A",
+   "candidate": "person_a",
+   "shape": true,
+   "row": {
+    "handle": "person_a",
+    "seller": null,
+    "profile": {
+     "displayName": "Person Four",
+     "avatarUrl": null,
+     "avatarColor": "#0a66c2",
+     "createdAt": "2021-12-31T23:30:00.000Z",
+     "seller": null
+    }
+   },
+   "page": {
+    "person": "Person Four"
+   },
+   "brand": false
+  },
+  {
+   "raw": "SHOP_B",
+   "candidate": "shop_b",
+   "shape": true,
+   "row": {
+    "handle": "shop_b",
+    "seller": {
+     "id": "s1",
+     "name": "Shop One"
+    },
+    "profile": null
+   },
+   "page": {
+    "shop": "s1",
+    "whole": true
+   },
+   "brand": false
+  },
+  {
+   "raw": "profile_shop",
+   "candidate": "profile_shop",
+   "shape": true,
+   "row": {
+    "handle": "profile_shop",
+    "seller": null,
+    "profile": {
+     "displayName": "Owner Five",
+     "avatarUrl": null,
+     "avatarColor": "#0a66c2",
+     "createdAt": "2023-03-03T03:03:03.003Z",
+     "seller": {
+      "id": "s1",
+      "name": "Shop One"
+     }
+    }
+   },
+   "page": {
+    "shop": "s1",
+    "whole": false
+   },
+   "brand": false
+  },
+  {
+   "raw": "apple",
+   "candidate": "apple",
+   "shape": true,
+   "row": {
+    "handle": "apple",
+    "seller": {
+     "id": "s3",
+     "name": ""
+    },
+    "profile": null
+   },
+   "page": {
+    "shop": "s3",
+    "whole": false
+   },
+   "brand": true
+  },
+  {
+   "raw": "ab",
+   "candidate": "ab",
+   "shape": false,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "_abc",
+   "candidate": "_abc",
+   "shape": false,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "abc_",
+   "candidate": "abc_",
+   "shape": false,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "@@abc",
+   "candidate": "@abc",
+   "shape": false,
+   "row": null,
+   "page": "redirect",
+   "brand": false
+  },
+  {
+   "raw": "ab%2Fc",
+   "candidate": "ab/c",
+   "shape": false,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "Kelvin",
+   "candidate": "kelvin",
+   "shape": true,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "%E2%84%AAelvin",
+   "candidate": "kelvin",
+   "shape": true,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "%",
+   "candidate": null,
+   "shape": false,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "%E0%A4%A",
+   "candidate": null,
+   "shape": false,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "İstanbul",
+   "candidate": "i̇stanbul",
+   "shape": false,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "a b",
+   "candidate": "a b",
+   "shape": false,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "nobody",
+   "candidate": "nobody",
+   "shape": true,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "abc%00",
+   "candidate": "abc\u0000",
+   "shape": false,
+   "row": null,
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "hidden_shop",
+   "candidate": "hidden_shop",
+   "shape": true,
+   "row": {
+    "handle": "hidden_shop",
+    "seller": {
+     "id": "sdesk",
+     "name": "Hidden desk"
+    },
+    "profile": null
+   },
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "@Hidden_Shop",
+   "candidate": "hidden_shop",
+   "shape": true,
+   "row": {
+    "handle": "hidden_shop",
+    "seller": {
+     "id": "sdesk",
+     "name": "Hidden desk"
+    },
+    "profile": null
+   },
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "hidden_owner",
+   "candidate": "hidden_owner",
+   "shape": true,
+   "row": {
+    "handle": "hidden_owner",
+    "seller": null,
+    "profile": {
+     "displayName": "Hidden Desk",
+     "avatarUrl": null,
+     "avatarColor": "#0a66c2",
+     "createdAt": "2020-01-07T00:00:00.000Z",
+     "seller": {
+      "id": "sdesk",
+      "name": "Hidden desk"
+     }
+    }
+   },
+   "page": null,
+   "brand": false
+  },
+  {
+   "raw": "Gone_Shop",
+   "candidate": "gone_shop",
+   "shape": true,
+   "row": {
+    "handle": "gone_shop",
+    "seller": {
+     "id": "s2",
+     "name": "Gone Shop"
+    },
+    "profile": null
+   },
+   "page": null,
+   "brand": false
+  }
+ ],
+ "phonesSql": "INSERT INTO \"Listing\"(\"id\",\"title\",\"description\",\"price\",\"location\",\"images\",\"categoryId\",\"sellerId\",\"updatedAt\",\"verified\",\"status\",\"brandSlug\",\"model\",\"subcategorySlug\",\"listingType\",\"currency\",\"city\") SELECT 'pm'||i,'iPhone 15','d',1000+i,'x','[]','c1',(ARRAY['s1','s2','s3','eno-support-desk'])[1+i%4],now(),true,'active','apple','iPhone 15','phones-tablets','sell','₫','c' FROM generate_series(1,8) i",
+ "brandsLive": {
+  "anh": 3,
+  "apple": 11,
+  "zed": 1
+ },
+ "brandsPage": {
+  "links": [
+   "/?category=electronics&brand=apple",
+   "/?category=home&brand=anh",
+   "/?category=rentals&brand=zed"
+  ],
+  "pages": [
+   {
+    "slug": "apple-iphone-15",
+    "name": "Apple iPhone 15"
+   }
+  ]
+ },
+ "brandsBare": {
+  "links": [
+   "/?brand=apple",
+   "/?brand=anh",
+   "/?brand=zed"
+  ],
+  "pages": []
+ },
+ "brandsWithoutModels": {
+  "links": [
+   "/?category=electronics&brand=apple",
+   "/?category=home&brand=anh",
+   "/?category=rentals&brand=zed"
+  ],
+  "pages": []
+ },
+ "countsFailing": {
+  "supportUnread": 0,
+  "newPartners": "—",
+  "reports": "fails"
+ }
+}

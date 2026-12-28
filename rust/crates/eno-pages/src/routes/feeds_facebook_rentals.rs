@@ -2,6 +2,8 @@
 //! their own.
 #![warn(clippy::all, clippy::todo)]
 
+use std::sync::Arc;
+
 use axum::{
     Extension, Router,
     extract::State,
@@ -11,7 +13,10 @@ use axum::{
 use eno_base::edition::Edition;
 use eno_core::cx::Cx;
 use eno_guard::only_get;
-use eno_listings::serialize::{RENTAL_FEED_COLUMNS, RentalFeedRow, serialize_rental_feed_listing};
+use eno_listings::{
+    product_feed::row_loop,
+    serialize::{RENTAL_FEED_COLUMNS, RentalFeedRow, serialize_rental_feed_listing},
+};
 use sqlx::{Postgres, QueryBuilder};
 
 use crate::{
@@ -44,15 +49,13 @@ async fn rows(st: &FeedState) -> Result<Vec<RentalFeedRow>, FeedError> {
     Ok(q.build_query_as().fetch_all(&st.db).await?)
 }
 
-async fn build(st: &FeedState, storage: &str) -> Result<Response, FeedError> {
-    let rows = rows(st).await?;
-    let eligible = rows.len();
+fn document(rows: Vec<RentalFeedRow>, host: &str, storage: &str) -> (String, Excluded) {
     let mut csv = RENTAL_FEED_HEADERS.join(",");
     csv.push('\n');
     let mut excluded = Excluded::new();
     for row in rows {
         let l = serialize_rental_feed_listing(row);
-        match rental_feed_row(&l, &st.host, storage, Edition::Marketplace.site_name()) {
+        match rental_feed_row(&l, host, storage, Edition::Marketplace.site_name()) {
             Ok(cells) => {
                 csv.push_str(&cells.join(","));
                 csv.push('\n');
@@ -60,6 +63,14 @@ async fn build(st: &FeedState, storage: &str) -> Result<Response, FeedError> {
             Err(reason) => *excluded.entry(reason).or_insert(0) += 1,
         }
     }
+    (csv, excluded)
+}
+
+async fn build(st: &FeedState, storage: &str) -> Result<Response, FeedError> {
+    let rows = rows(st).await?;
+    let eligible = rows.len();
+    let (host, storage) = (Arc::clone(&st.host), storage.to_owned());
+    let (csv, excluded) = row_loop(move || document(rows, &host, &storage)).await?;
     let excluded = tally("facebook-rentals", &excluded, eligible);
     Ok(send(
         "text/csv; charset=utf-8",

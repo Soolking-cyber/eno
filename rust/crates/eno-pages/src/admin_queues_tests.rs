@@ -238,7 +238,7 @@ async fn database_photos_feedback_and_content_match() {
 }
 
 #[tokio::test]
-#[ignore = "needs a throwaway database; waits for eno_messages::admin_reports (area:admin-ai-review#1)"]
+#[ignore = "needs a throwaway database"]
 async fn database_reports_and_disputes_match() {
     let _turn = TURN.lock().await;
     let db = seeded().await;
