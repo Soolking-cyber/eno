@@ -1153,7 +1153,7 @@
    "src/app/api/listings/feed-query.ts": "25dc76f80a716503",
    "src/app/api/listings/keyword-rank.ts": "f934cec007d8422c",
    "src/app/api/search/suggest/aisle-db.ts": "bc5057e0bf1c6589",
-   "src/app/api/search/suggest/route.ts": "aeab95173b15017f",
+   "src/app/api/search/suggest/route.ts": "f469f57bbd0e0504",
    "src/app/api/search/suggest/suggest-entities.ts": "6ef1c284c623f54c",
    "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
    "src/lib/brand-normalize.ts": "e60108e27eb90bd3",

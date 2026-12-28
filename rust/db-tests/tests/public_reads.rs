@@ -260,6 +260,15 @@ async fn shelves(app: &Router) {
         assert_eq!((status, body.contains("l1-")), (200, false), "{body}");
     }
 
+    // The shelves by name, as the lists of the site have them; their ids stand in another order.
+    let (_, shelves) = ask(app, "/api/search/suggest?q=es", false).await;
+    let at = |slug: &str| shelves.find(&format!(r#""slug":"{slug}""#));
+    let order = [at("hobbies"), at("services"), at("vehicles")];
+    assert!(
+        order.is_sorted() && order[0].is_some(),
+        "{order:?}: {shelves}"
+    );
+
     // These two say nothing about a listing.
     for target in ["/api/v1/status", "/api/v1"] {
         let (status, body) = ask(app, target, false).await;

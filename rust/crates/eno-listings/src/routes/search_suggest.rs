@@ -490,9 +490,10 @@ struct Category {
     name_vi: String,
 }
 
+/// By name, as every other list of categories.
 async fn categories(db: &Db) -> Result<Vec<Category>, DbError> {
     Ok(
-        sqlx::query_as(r#"SELECT id, slug, name, "nameVi" FROM "Category" ORDER BY id"#)
+        sqlx::query_as(r#"SELECT id, slug, name, "nameVi" FROM "Category" ORDER BY name, id"#)
             .fetch_all(db)
             .await?,
     )
