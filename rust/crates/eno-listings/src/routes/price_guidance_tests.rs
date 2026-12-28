@@ -35,7 +35,10 @@ fn cases(text: &str) -> Vec<Case> {
 /// Cache header and body; the status and the content type are the same for every answer.
 async fn shown(response: Response) -> (u8, String) {
     assert_eq!(response.status(), 200);
-    assert_eq!(response.headers()["content-type"], "application/json");
+    assert_eq!(
+        response.headers()["content-type"],
+        "application/json;charset=utf-8"
+    );
     let cache = response.headers().get("cache-control");
     let cached = u8::from(cache.is_some());
     assert!(cache.is_none_or(|value| value == CACHE));
