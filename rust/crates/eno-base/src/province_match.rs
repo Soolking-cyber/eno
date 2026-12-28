@@ -284,7 +284,7 @@ pub fn ward_where(ward: &str, province: Option<&str>) -> ListingWhere {
 }
 
 #[cfg(test)]
-#[allow(clippy::unwrap_used)]
+#[allow(clippy::unwrap_used, clippy::panic)]
 mod tests {
     use super::*;
     use serde_json::{Value, json};
@@ -302,15 +302,21 @@ mod tests {
                     Column::City => "city",
                     Column::District => "district",
                     Column::Location => "location",
-                    other => unreachable!("{other:?}"),
+                    other => panic!("{other:?}"),
                 };
                 match test {
-                    Test::Contains { text, .. } => json!({ column: { "contains": text } }),
-                    Test::StartsWith { text, .. } => json!({ column: { "startsWith": text } }),
-                    other => unreachable!("{other:?}"),
+                    Test::Contains {
+                        text,
+                        any_case: false,
+                    } => json!({ column: { "contains": text } }),
+                    Test::StartsWith {
+                        text,
+                        any_case: false,
+                    } => json!({ column: { "startsWith": text } }),
+                    other => panic!("{other:?}"),
                 }
             }
-            other @ ListingWhere::CategorySlug(_) => unreachable!("{other:?}"),
+            ListingWhere::CategorySlug(_) => panic!("{clause:?}"),
         }
     }
 
@@ -319,51 +325,59 @@ mod tests {
         hash.iter().take(8).map(|b| format!("{b:02x}")).collect()
     }
 
+    /// `SHARED_LIB_42_FULL`: the folder of the whole recording, unpacked.
     #[test]
     fn as_typescript() {
-        let mut kinds = [0; 3];
-        let kept = include_str!("../tests/fixtures/shared-lib-3-places.jsonl");
-        for line in crate::affiliate_commission::tests::cases("places", kept) {
-            let case: Value = serde_json::from_value(line.clone()).unwrap();
+        let full = std::env::var("SHARED_LIB_42_FULL")
+            .ok()
+            .map(|dir| std::fs::read_to_string(format!("{dir}/province.jsonl")).unwrap());
+        let kept = include_str!("../tests/fixtures/shared-lib-42-province.jsonl");
+        let mut n = 0;
+        for line in full.as_deref().unwrap_or(kept).lines() {
+            let case: Value = serde_json::from_str(line).unwrap();
             let text = |key: &str| case[key].as_str();
-            if let Some(ward) = text("ward") {
-                let province = text("province");
-                let aliases = ward_aliases(ward, province);
-                assert_eq!(json!(aliases), case["aliases"], "{line}");
-                let mut spellings = aliases;
-                spellings.insert(0, trim(ward).to_owned());
-                let longer = longer_place_names(&spellings, province);
-                assert_eq!(json!(longer), case["longer"], "{line}");
-                assert_eq!(
-                    sha(&prisma(&ward_where(ward, province))),
-                    case["where"],
-                    "{line}"
-                );
-                kinds[0] += 1;
-            } else if case.get("row").is_some() {
-                let row = &case["row"];
-                let got =
-                    matches_province_row(row[0].as_str(), row[1].as_str(), text("sent").unwrap());
-                assert_eq!(got, case["out"], "{line}");
-                kinds[1] += 1;
-            } else {
-                let sent = text("sent").unwrap();
-                assert_eq!(
-                    json!(province_city_aliases(sent)),
-                    case["aliases"],
-                    "{line}"
-                );
-                assert_eq!(prisma(&province_where(sent)), case["where"], "{line}");
-                kinds[2] += 1;
+            match text("f").unwrap() {
+                "province" => {
+                    let sent = text("sent").unwrap();
+                    assert_eq!(
+                        json!(province_city_aliases(sent)),
+                        case["aliases"],
+                        "{line}"
+                    );
+                    assert_eq!(prisma(&province_where(sent)), case["where"], "{line}");
+                }
+                "row" => {
+                    let got =
+                        matches_province_row(text("city"), text("location"), text("sent").unwrap());
+                    assert_eq!(json!(got), case["out"], "{line}");
+                }
+                "ward" => {
+                    let (ward, province) = (text("ward").unwrap(), text("province"));
+                    let mut spellings = ward_aliases(ward, province);
+                    assert_eq!(json!(spellings), case["aliases"], "{line}");
+                    spellings.insert(0, trim(ward).to_owned());
+                    let longer = longer_place_names(&spellings, province);
+                    assert_eq!(json!(longer), case["longer"], "{line}");
+                    assert_eq!(
+                        sha(&prisma(&ward_where(ward, province))),
+                        text("where").unwrap(),
+                        "{line}"
+                    );
+                }
+                "longer" => {
+                    let list: Vec<String> = serde_json::from_value(case["list"].clone()).unwrap();
+                    assert_eq!(
+                        json!(longer_place_names(&list, text("p"))),
+                        case["out"],
+                        "{line}"
+                    );
+                }
+                "names" => assert_eq!(json!(*PROVINCE_NAMES_EN), case["out"]),
+                other => panic!("{other}"),
             }
+            n += 1;
         }
-        assert!(kinds.iter().all(|n| *n > 80), "{kinds:?}");
-    }
-
-    #[test]
-    fn the_provinces() {
-        assert_eq!(PROVINCE_NAMES_EN.len(), 34);
+        assert!(n > 300, "{n}");
         assert_eq!(LEGACY.len(), 63);
-        assert!(LEGACY.iter().filter(|p| p.code.is_some()).count() > 30);
     }
 }

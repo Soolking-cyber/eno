@@ -66,3 +66,97 @@ impl UnsubscribeKey {
             .then_some(profile_id)
     }
 }
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+    use serde_json::Value;
+    use sha2::Digest;
+
+    fn sha(text: &str) -> String {
+        let hash = Sha256::digest(text);
+        hash.iter().map(|b| format!("{b:02x}")).collect()
+    }
+
+    /// The changes `oracle/pure.ts` made to a token before it asked `verifyUnsubscribeToken`.
+    fn edited(edit: &str, id: &str, token: &str) -> String {
+        let (_, sig) = token.rsplit_once('.').unwrap();
+        let short = &sig[..sig.len() - 1];
+        match edit {
+            "whole" => token.to_owned(),
+            "pad" => format!("{token}="),
+            "cut" => token[..token.len() - 1].to_owned(),
+            "upper" => js_compat::text::to_upper_case(token),
+            "before" => format!(" {token}"),
+            "after" => format!("{token} "),
+            "space" => format!("{id}. {sig}"),
+            "dot" => format!(".{token}"),
+            "flip" => format!("{id}.{short}{}", if sig.ends_with('A') { 'B' } else { 'A' }),
+            "last" => format!("{id}.{short}{}", char::from(sig.as_bytes()[42] + 1)),
+            "zeros" => format!("{id}.{}", "A".repeat(43)),
+            "other" => format!("x{token}"),
+            "nosig" => format!("{id}."),
+            "noid" => format!(".{sig}"),
+            "short" => format!("{id}.short"),
+            "wide" => format!("{id}.{}a", "é".repeat(21)),
+            "bare" => id.to_owned(),
+            other => format!("unknown edit {other}"),
+        }
+    }
+
+    #[test]
+    fn as_typescript() {
+        let lines = include_str!("../tests/fixtures/shared-lib-63-tokens.jsonl");
+        let (mut minted, mut good) = (0, 0);
+        for line in lines.lines() {
+            let case: Value = serde_json::from_str(line).unwrap();
+            let key = UnsubscribeKey::from_env(|name| match name {
+                "SUPABASE_SECRET_KEY" => case["env"][0].as_str(),
+                "CRON_SECRET" => case["env"][1].as_str(),
+                _ => None,
+            });
+            let id = case["id"].as_str().unwrap();
+            let token = key.as_ref().and_then(|key| key.mint(id));
+            let Some(edit) = case["edit"].as_str() else {
+                assert_eq!(
+                    token.as_deref().map(sha).as_deref(),
+                    case["sha"].as_str(),
+                    "{line}"
+                );
+                minted += usize::from(token.is_some());
+                continue;
+            };
+            let text = edited(edit, id, &token.unwrap());
+            let got = key.as_ref().unwrap().verify(&text);
+            assert_eq!(got, case["out"].as_str(), "{line}");
+            good += usize::from(got.is_some());
+        }
+        assert!(minted > 80 && good >= minted, "{minted} {good}");
+    }
+
+    #[test]
+    fn no_secret_no_token() {
+        assert!(UnsubscribeKey::from_env(|_| None).is_none());
+        assert!(UnsubscribeKey::from_env(|_| Some("")).is_none());
+        let key = UnsubscribeKey::from_env(|_| Some("made up")).unwrap();
+        for bad in ["", ".", "x", "x.", ".x"] {
+            assert_eq!(key.verify(bad), None, "{bad:?}");
+        }
+        assert_eq!(format!("{key:?}"), "UnsubscribeKey");
+    }
+
+    /// Another purpose under the same secret signs otherwise.
+    #[test]
+    fn a_key_for_one_purpose() {
+        let sign = |salt: &[u8], info: &[u8]| {
+            let mac = derived_key(b"one", salt, info).unwrap();
+            encode_url(&mac.chain_update("p1").finalize().into_bytes())
+        };
+        let ours = UnsubscribeKey::from_env(|_| Some("one")).unwrap();
+        let theirs = sign(b"eno-oauth-v1", b"partner-api-access-token");
+        assert_eq!(ours.verify(&format!("p1.{theirs}")), None);
+        let same = sign(b"eno-unsub-v1", b"email-unsubscribe");
+        assert_eq!(ours.verify(&format!("p1.{same}")), Some("p1"));
+    }
+}

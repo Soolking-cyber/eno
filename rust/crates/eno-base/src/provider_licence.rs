@@ -8,7 +8,7 @@ use std::sync::LazyLock;
 
 use indexmap::IndexMap;
 use js_compat::{
-    json::stringify,
+    json::{as_javascript, stringify},
     text::{is_space, nfc, nfkc, trim, utf16_len, utf16_truncate},
 };
 use regress::Regex;
@@ -157,7 +157,7 @@ pub fn with_provider_licence(json: &Value, v: Option<&ProviderLicence>) -> Optio
         return match json {
             Value::Null => None,
             Value::String(text) => Some(text.clone()),
-            other => stringify(other).ok(),
+            other => stringify(&as_javascript(other.clone())).ok(),
         };
     }
     if bag.is_empty() {
@@ -227,14 +227,21 @@ pub struct Problem {
 /// What is wrong, the name first. `checkProviderLicence` is the first of them.
 #[must_use]
 pub fn provider_licence_problems(v: Option<&ProviderLicence>, sub: Option<&str>) -> Vec<Problem> {
-    problems(v, sub, &contains_phone_number)
+    problems(v, sub, &GUARD)
 }
 
-fn problems(
-    v: Option<&ProviderLicence>,
-    sub: Option<&str>,
-    phone: &dyn Fn(&str) -> bool,
-) -> Vec<Problem> {
+/// The rules for every public text; a test puts recorded answers in their place.
+struct Guard<'a> {
+    contact: &'a dyn Fn(&str) -> bool,
+    banned: &'a dyn Fn(&str) -> bool,
+}
+
+const GUARD: Guard<'static> = Guard {
+    contact: &|text| contains_phone_number(text) || contains_contact_info(text),
+    banned: &|text| find_banned_word(text).is_some(),
+};
+
+fn problems(v: Option<&ProviderLicence>, sub: Option<&str>, guard: &Guard<'_>) -> Vec<Problem> {
     let stated = v.and_then(ProviderLicence::normalised).unwrap_or_default();
     // Without the rules nothing can be let through.
     let Some(rules) = rules() else {
@@ -243,8 +250,8 @@ fn problems(
             .map(|field| Problem { field, reason })
             .into();
     };
-    let name = name_problem(rules, &stated.legal_name, phone);
-    let number = number_problem(rules, &stated.licence_no, sub, phone);
+    let name = name_problem(rules, &stated.legal_name, guard);
+    let number = number_problem(rules, &stated.licence_no, sub, guard);
     [(PROVIDER_LEGAL_NAME, name), (PROVIDER_LICENCE_NO, number)]
         .into_iter()
         .filter_map(|(field, reason)| {
@@ -256,11 +263,7 @@ fn problems(
         .collect()
 }
 
-fn name_problem(
-    rules: &Rules,
-    name: &str,
-    phone: &dyn Fn(&str) -> bool,
-) -> Option<ProviderLicenceReason> {
+fn name_problem(rules: &Rules, name: &str, guard: &Guard<'_>) -> Option<ProviderLicenceReason> {
     use ProviderLicenceReason as Reason;
     if name.is_empty() {
         Some(Reason::Missing)
@@ -270,10 +273,10 @@ fn name_problem(
         Some(Reason::NoLetter)
     } else if rules.name_digit_run.find(name).is_some() {
         Some(Reason::PersonalId)
-    } else if phone(name) || contains_contact_info(name) || phone_in_digits(rules, name) {
+    } else if (guard.contact)(name) || phone_in_digits(rules, name) {
         Some(Reason::Contact)
     } else {
-        find_banned_word(name).map(|_| Reason::Banned)
+        (guard.banned)(name).then_some(Reason::Banned)
     }
 }
 
@@ -281,7 +284,7 @@ fn number_problem(
     rules: &Rules,
     number: &str,
     sub: Option<&str>,
-    phone: &dyn Fn(&str) -> bool,
+    guard: &Guard<'_>,
 ) -> Option<ProviderLicenceReason> {
     use ProviderLicenceReason as Reason;
     let length = utf16_len(number);
@@ -318,13 +321,10 @@ fn number_problem(
         return Some(Reason::Format);
     }
     let travel = || rules.travel_licence_form.find(number).is_some();
-    if phone(number)
-        || contains_contact_info(number)
-        || (phone_in_digits(rules, number) && !travel())
-    {
+    if (guard.contact)(number) || (phone_in_digits(rules, number) && !travel()) {
         return Some(Reason::Contact);
     }
-    find_banned_word(number).map(|_| Reason::Banned)
+    (guard.banned)(number).then_some(Reason::Banned)
 }
 
 fn names_an_id_card(number: &str) -> bool {
@@ -352,69 +352,109 @@ fn phone_in_digits(rules: &Rules, text: &str) -> bool {
 #[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
+    use serde_json::json;
 
-    #[derive(Deserialize)]
-    struct Case {
-        json: Value,
-        sub: Option<String>,
-        from_input: Option<ProviderLicence>,
-        of: Option<ProviderLicence>,
-        with: Option<String>,
-        without: Option<String>,
-        code: bool,
-        problems: Vec<(String, ProviderLicenceReason)>,
-        /// The texts in which TypeScript saw a telephone number.
-        phones: Vec<String>,
+    /// `SHARED_LIB_42_FULL`: the folder of the whole recording, unpacked.
+    fn cases() -> Vec<Value> {
+        let full = std::env::var("SHARED_LIB_42_FULL")
+            .ok()
+            .map(|dir| std::fs::read_to_string(format!("{dir}/licence.jsonl")).unwrap());
+        let kept = include_str!("../tests/fixtures/shared-lib-42-licence.jsonl");
+        let lines = full.as_deref().unwrap_or(kept).lines();
+        lines.map(|l| serde_json::from_str(l).unwrap()).collect()
     }
 
-    fn check(real_phone: bool) {
-        let mut n = 0;
-        let mut previous = None;
-        let kept = include_str!("../tests/fixtures/shared-lib-3-licence.jsonl");
-        for line in crate::affiliate_commission::tests::cases("licence", kept) {
-            let case: Case = serde_json::from_value(line.clone()).unwrap();
-            let stated = provider_licence_from_input(&case.json);
-            assert_eq!(stated, case.from_input, "{line}");
-            assert_eq!(provider_licence_of(&case.json), case.of, "{line}");
-            assert_eq!(without_provider_licence(&case.json), case.without, "{line}");
-            let other = ProviderLicence {
-                legal_name: " Công ty  A ".to_owned(),
-                licence_no: "Số: 12/GP".to_owned(),
-            };
+    fn check(real_guard: bool) {
+        let pair = |name: &str, number: &str| ProviderLicence {
+            legal_name: name.to_owned(),
+            licence_no: number.to_owned(),
+        };
+        let others = [
+            None,
+            Some(pair(" Cty  C ", "Số: 12/GP")),
+            Some(pair("", "12/GP")),
+            Some(pair(" ", "số:")),
+        ];
+        let mut stated_cases = 0;
+        for case in cases() {
+            let sub = case["sub"].as_str();
+            match case["f"].as_str().unwrap() {
+                "keys" => {
+                    let got =
+                        provider_licence_keys_for(case["c"].as_str().unwrap(), case["s"].as_str());
+                    assert_eq!(json!(got), case["out"], "{case}");
+                    continue;
+                }
+                "texts" => {
+                    let got = json!([
+                        LEGAL_NAME_LIMIT,
+                        LICENCE_NO_LIMIT,
+                        PROVIDER_LICENCE_REFUSAL_EN,
+                        PROVIDER_LICENCE_REFUSAL_VI
+                    ]);
+                    assert_eq!(got, case["out"]);
+                    continue;
+                }
+                _ => {}
+            }
+            let value = js_compat::json::parse(case["text"].as_str().unwrap()).unwrap();
+            let stated = provider_licence_from_input(&value);
+            assert_eq!(json!(stated), case["input"], "{case}");
+            assert_eq!(json!(provider_licence_of(&value)), case["of"], "{case}");
+            let own = json!([
+                normalize_legal_name(&value),
+                normalize_licence_no(&value),
+                is_enterprise_code_form(&value)
+            ]);
+            assert_eq!(own, case["own"], "{case}");
+            let number = value.get(PROVIDER_LICENCE_NO).unwrap_or(&Value::Null);
             assert_eq!(
-                with_provider_licence(&case.json, Some(&other)),
-                case.with,
-                "{line}"
+                json!(is_enterprise_code_form(number)),
+                case["code"],
+                "{case}"
             );
-            let number = case.json.get(PROVIDER_LICENCE_NO).unwrap_or(&Value::Null);
-            assert_eq!(is_enterprise_code_form(number), case.code, "{line}");
-            let recorded = |text: &str| case.phones.iter().any(|phone| phone == text);
-            let got = if real_phone {
-                provider_licence_problems(stated.as_ref(), case.sub.as_deref())
+            let with = others
+                .each_ref()
+                .map(|o| with_provider_licence(&value, o.as_ref()));
+            assert_eq!(json!(with), case["with"], "{case}");
+            assert_eq!(without_provider_licence(&value), with[0], "{case}");
+            let same = others
+                .each_ref()
+                .map(|o| same_provider_licence(stated.as_ref(), o.as_ref()));
+            assert_eq!(json!(same), case["same"], "{case}");
+            let recorded = |key: &str, text: &str| {
+                let texts = case[key].as_array().unwrap();
+                texts.iter().any(|t| t.as_str() == Some(text))
+            };
+            let got = if real_guard {
+                provider_licence_problems(stated.as_ref(), sub)
             } else {
-                problems(stated.as_ref(), case.sub.as_deref(), &recorded)
+                let guard = Guard {
+                    contact: &|text| recorded("contact", text),
+                    banned: &|text| recorded("banned", text),
+                };
+                problems(stated.as_ref(), sub, &guard)
             };
-            let got: Vec<_> = got.iter().map(|p| (p.field.to_owned(), p.reason)).collect();
-            assert_eq!(got, case.problems, "{line}");
-            assert!(same_provider_licence(stated.as_ref(), stated.as_ref()));
-            assert_eq!(
-                same_provider_licence(stated.as_ref(), previous.as_ref()),
-                stated.as_ref().and_then(ProviderLicence::normalised)
-                    == previous.as_ref().and_then(ProviderLicence::normalised)
-            );
-            previous = stated;
-            n += 1;
+            let got: Vec<_> = got.iter().map(|p| json!([p.field, p.reason])).collect();
+            assert_eq!(json!(got), case["problems"], "{case}");
+            stated_cases += 1;
         }
-        assert!(n > 140, "{n}");
+        assert!(stated_cases > 100, "{stated_cases}");
     }
 
+    /// With what TypeScript's rules for public texts answered.
     #[test]
-    fn as_typescript_with_its_telephone_numbers() {
+    fn as_typescript_with_its_recorded_guard() {
         check(false);
     }
 
     #[test]
     fn as_typescript() {
         check(true);
+    }
+
+    #[test]
+    fn the_rules_compile() {
+        assert!(rules().is_some());
     }
 }

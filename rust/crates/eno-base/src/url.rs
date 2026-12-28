@@ -108,4 +108,20 @@ mod tests {
             );
         }
     }
+
+    /// `[address, origin, answer, whether TypeScript called the path the framework's own]`.
+    #[test]
+    fn as_typescript_once_more() {
+        let kept = include_str!("../tests/fixtures/shared-lib-63-next-path.jsonl");
+        let mut n = 0;
+        for line in kept.lines() {
+            let (raw, origin, want, framework): (Option<String>, String, String, bool) =
+                serde_json::from_str(line).unwrap();
+            let got = next_path(raw.as_deref(), &origin, |_| framework);
+            assert_eq!(got.as_deref().unwrap_or("/"), want, "{line}");
+            assert_eq!(safe_next_path(raw.as_deref(), &origin), want, "{line}");
+            n += 1;
+        }
+        assert!(n > 500, "{n}");
+    }
 }

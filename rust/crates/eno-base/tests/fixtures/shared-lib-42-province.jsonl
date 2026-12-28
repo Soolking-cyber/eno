@@ -1,0 +1,581 @@
+{"f":"names","out":["Ha Noi","Cao Bang","Tuyen Quang","Dien Bien","Lai Chau","Son La","Lao Cai","Thai Nguyen","Lang Son","Quang Ninh","Bac Ninh","Phu Tho","Hai Phong","Hung Yen","Ninh Binh","Thanh Hoa","Nghe An","Ha Tinh","Quang Tri","Hue","Da Nang","Quang Ngai","Gia Lai","Khanh Hoa","Dak Lak","Lam Dong","Dong Nai","Ho Chi Minh","Tay Ninh","Dong Thap","Vinh Long","An Giang","Can Tho","Ca Mau"]}
+{"f":"longer","list":["","Phú Mỹ","TÂN"],"p":"Ho Chi Minh","out":["Quận 7 (Phú Mỹ Hưng)","Phú Mỹ Hưng","Bình Tân","Tân Bình","Tân Phú","Tân Uyên","Tân Khánh","Bắc Tân Uyên","Thường Tân","Vĩnh Tân","Tân Hiệp","Tân Đông Hiệp","Tân Hải","Tân Phước","Tân Thành","Tân Định","Tân Thới Hiệp","Tân Sơn Nhất","Tân Sơn Hoà","Tân Hoà","Tân Sơn","Tân Sơn Nhì","Tân Tạo","Tân Hưng","Tân Thuận","Tân Mỹ","Tân An Hội","Tân Nhựt","Tân Vĩnh Lộc"]}
+{"f":"longer","list":[""],"p":"Hanoi","out":[]}
+{"f":"longer","list":[],"p":null,"out":[]}
+{"f":"province","sent":"TP. Hồ Chí Minh","aliases":["Hồ Chí Minh","Ho Chi Minh","Ho Chi Minh City"],"where":{"OR":[{"city":{"contains":"TP. Hồ Chí Minh"}},{"location":{"contains":"TP. Hồ Chí Minh"}},{"city":{"contains":"Hồ Chí Minh"}},{"city":{"contains":"Ho Chi Minh"}},{"city":{"contains":"Ho Chi Minh City"}}]}}
+{"f":"province","sent":"Ho Chi Minh City","aliases":["Hồ Chí Minh","Ho Chi Minh","TP. Hồ Chí Minh"],"where":{"OR":[{"city":{"contains":"Ho Chi Minh City"}},{"location":{"contains":"Ho Chi Minh City"}},{"city":{"contains":"Hồ Chí Minh"}},{"city":{"contains":"Ho Chi Minh"}},{"city":{"contains":"TP. Hồ Chí Minh"}}]}}
+{"f":"province","sent":"Hà Nội","aliases":["Ha Noi","Hanoi"],"where":{"OR":[{"city":{"contains":"Hà Nội"}},{"location":{"contains":"Hà Nội"}},{"city":{"contains":"Ha Noi"}},{"city":{"contains":"Hanoi"}}]}}
+{"f":"province","sent":"Hanoi","aliases":["Hà Nội","Ha Noi"],"where":{"OR":[{"city":{"contains":"Hanoi"}},{"location":{"contains":"Hanoi"}},{"city":{"contains":"Hà Nội"}},{"city":{"contains":"Ha Noi"}}]}}
+{"f":"province","sent":"Đà Nẵng","aliases":["Da Nang"],"where":{"OR":[{"city":{"contains":"Đà Nẵng"}},{"location":{"contains":"Đà Nẵng"}},{"city":{"contains":"Da Nang"}}]}}
+{"f":"province","sent":"da-nang","aliases":[],"where":{"OR":[{"city":{"contains":"da-nang"}},{"location":{"contains":"da-nang"}}]}}
+{"f":"province","sent":"Hải Phòng","aliases":["Hai Phong"],"where":{"OR":[{"city":{"contains":"Hải Phòng"}},{"location":{"contains":"Hải Phòng"}},{"city":{"contains":"Hai Phong"}}]}}
+{"f":"province","sent":"hai-phong","aliases":[],"where":{"OR":[{"city":{"contains":"hai-phong"}},{"location":{"contains":"hai-phong"}}]}}
+{"f":"province","sent":"Cần Thơ","aliases":["Can Tho"],"where":{"OR":[{"city":{"contains":"Cần Thơ"}},{"location":{"contains":"Cần Thơ"}},{"city":{"contains":"Can Tho"}}]}}
+{"f":"province","sent":"can-tho","aliases":[],"where":{"OR":[{"city":{"contains":"can-tho"}},{"location":{"contains":"can-tho"}}]}}
+{"f":"province","sent":"an-giang","aliases":[],"where":{"OR":[{"city":{"contains":"an-giang"}},{"location":{"contains":"an-giang"}}]}}
+{"f":"province","sent":"Bà Rịa - Vũng Tàu","aliases":[],"where":{"OR":[{"city":{"contains":"Bà Rịa - Vũng Tàu"}},{"location":{"contains":"Bà Rịa - Vũng Tàu"}}]}}
+{"f":"province","sent":"ba-ria-vung-tau","aliases":[],"where":{"OR":[{"city":{"contains":"ba-ria-vung-tau"}},{"location":{"contains":"ba-ria-vung-tau"}}]}}
+{"f":"province","sent":"Bắc Giang","aliases":[],"where":{"OR":[{"city":{"contains":"Bắc Giang"}},{"location":{"contains":"Bắc Giang"}}]}}
+{"f":"province","sent":"bac-giang","aliases":[],"where":{"OR":[{"city":{"contains":"bac-giang"}},{"location":{"contains":"bac-giang"}}]}}
+{"f":"province","sent":"Bac Kan","aliases":[],"where":{"OR":[{"city":{"contains":"Bac Kan"}},{"location":{"contains":"Bac Kan"}}]}}
+{"f":"province","sent":"bac-kan","aliases":[],"where":{"OR":[{"city":{"contains":"bac-kan"}},{"location":{"contains":"bac-kan"}}]}}
+{"f":"province","sent":"Bac Lieu","aliases":[],"where":{"OR":[{"city":{"contains":"Bac Lieu"}},{"location":{"contains":"Bac Lieu"}}]}}
+{"f":"province","sent":"bac-lieu","aliases":[],"where":{"OR":[{"city":{"contains":"bac-lieu"}},{"location":{"contains":"bac-lieu"}}]}}
+{"f":"province","sent":"Bac Ninh","aliases":["Bắc Ninh"],"where":{"OR":[{"city":{"contains":"Bac Ninh"}},{"location":{"contains":"Bac Ninh"}},{"city":{"contains":"Bắc Ninh"}}]}}
+{"f":"province","sent":"Bến Tre","aliases":[],"where":{"OR":[{"city":{"contains":"Bến Tre"}},{"location":{"contains":"Bến Tre"}}]}}
+{"f":"province","sent":"Ben Tre","aliases":[],"where":{"OR":[{"city":{"contains":"Ben Tre"}},{"location":{"contains":"Ben Tre"}}]}}
+{"f":"province","sent":"Bình Định","aliases":[],"where":{"OR":[{"city":{"contains":"Bình Định"}},{"location":{"contains":"Bình Định"}}]}}
+{"f":"province","sent":"Binh Dinh","aliases":[],"where":{"OR":[{"city":{"contains":"Binh Dinh"}},{"location":{"contains":"Binh Dinh"}}]}}
+{"f":"province","sent":"Bình Dương","aliases":[],"where":{"OR":[{"city":{"contains":"Bình Dương"}},{"location":{"contains":"Bình Dương"}}]}}
+{"f":"province","sent":"binh-duong","aliases":[],"where":{"OR":[{"city":{"contains":"binh-duong"}},{"location":{"contains":"binh-duong"}}]}}
+{"f":"province","sent":"Bình Phước","aliases":[],"where":{"OR":[{"city":{"contains":"Bình Phước"}},{"location":{"contains":"Bình Phước"}}]}}
+{"f":"province","sent":"binh-phuoc","aliases":[],"where":{"OR":[{"city":{"contains":"binh-phuoc"}},{"location":{"contains":"binh-phuoc"}}]}}
+{"f":"province","sent":"Bình Thuận","aliases":[],"where":{"OR":[{"city":{"contains":"Bình Thuận"}},{"location":{"contains":"Bình Thuận"}}]}}
+{"f":"province","sent":"binh-thuan","aliases":[],"where":{"OR":[{"city":{"contains":"binh-thuan"}},{"location":{"contains":"binh-thuan"}}]}}
+{"f":"province","sent":"Ca Mau","aliases":["Cà Mau"],"where":{"OR":[{"city":{"contains":"Ca Mau"}},{"location":{"contains":"Ca Mau"}},{"city":{"contains":"Cà Mau"}}]}}
+{"f":"province","sent":"ca-mau","aliases":[],"where":{"OR":[{"city":{"contains":"ca-mau"}},{"location":{"contains":"ca-mau"}}]}}
+{"f":"province","sent":"Cao Bang","aliases":["Cao Bằng"],"where":{"OR":[{"city":{"contains":"Cao Bang"}},{"location":{"contains":"Cao Bang"}},{"city":{"contains":"Cao Bằng"}}]}}
+{"f":"province","sent":"cao-bang","aliases":[],"where":{"OR":[{"city":{"contains":"cao-bang"}},{"location":{"contains":"cao-bang"}}]}}
+{"f":"province","sent":"Dak Lak","aliases":["Đắk Lắk"],"where":{"OR":[{"city":{"contains":"Dak Lak"}},{"location":{"contains":"Dak Lak"}},{"city":{"contains":"Đắk Lắk"}}]}}
+{"f":"province","sent":"Đắk Nông","aliases":[],"where":{"OR":[{"city":{"contains":"Đắk Nông"}},{"location":{"contains":"Đắk Nông"}}]}}
+{"f":"province","sent":"Dak Nong","aliases":[],"where":{"OR":[{"city":{"contains":"Dak Nong"}},{"location":{"contains":"Dak Nong"}}]}}
+{"f":"province","sent":"Điện Biên","aliases":["Dien Bien"],"where":{"OR":[{"city":{"contains":"Điện Biên"}},{"location":{"contains":"Điện Biên"}},{"city":{"contains":"Dien Bien"}}]}}
+{"f":"province","sent":"Dien Bien","aliases":["Điện Biên"],"where":{"OR":[{"city":{"contains":"Dien Bien"}},{"location":{"contains":"Dien Bien"}},{"city":{"contains":"Điện Biên"}}]}}
+{"f":"province","sent":"Đồng Nai","aliases":["Dong Nai"],"where":{"OR":[{"city":{"contains":"Đồng Nai"}},{"location":{"contains":"Đồng Nai"}},{"city":{"contains":"Dong Nai"}}]}}
+{"f":"province","sent":"dong-nai","aliases":[],"where":{"OR":[{"city":{"contains":"dong-nai"}},{"location":{"contains":"dong-nai"}}]}}
+{"f":"province","sent":"Đồng Tháp","aliases":["Dong Thap"],"where":{"OR":[{"city":{"contains":"Đồng Tháp"}},{"location":{"contains":"Đồng Tháp"}},{"city":{"contains":"Dong Thap"}}]}}
+{"f":"province","sent":"dong-thap","aliases":[],"where":{"OR":[{"city":{"contains":"dong-thap"}},{"location":{"contains":"dong-thap"}}]}}
+{"f":"province","sent":"Gia Lai","aliases":[],"where":{"OR":[{"city":{"contains":"Gia Lai"}},{"location":{"contains":"Gia Lai"}}]}}
+{"f":"province","sent":"Hà Giang","aliases":[],"where":{"OR":[{"city":{"contains":"Hà Giang"}},{"location":{"contains":"Hà Giang"}}]}}
+{"f":"province","sent":"ha-giang","aliases":[],"where":{"OR":[{"city":{"contains":"ha-giang"}},{"location":{"contains":"ha-giang"}}]}}
+{"f":"province","sent":"Hà Nam","aliases":[],"where":{"OR":[{"city":{"contains":"Hà Nam"}},{"location":{"contains":"Hà Nam"}}]}}
+{"f":"province","sent":"ha-nam","aliases":[],"where":{"OR":[{"city":{"contains":"ha-nam"}},{"location":{"contains":"ha-nam"}}]}}
+{"f":"province","sent":"Hà Tĩnh","aliases":["Ha Tinh"],"where":{"OR":[{"city":{"contains":"Hà Tĩnh"}},{"location":{"contains":"Hà Tĩnh"}},{"city":{"contains":"Ha Tinh"}}]}}
+{"f":"province","sent":"ha-tinh","aliases":[],"where":{"OR":[{"city":{"contains":"ha-tinh"}},{"location":{"contains":"ha-tinh"}}]}}
+{"f":"province","sent":"Hai Duong","aliases":[],"where":{"OR":[{"city":{"contains":"Hai Duong"}},{"location":{"contains":"Hai Duong"}}]}}
+{"f":"province","sent":"hai-duong","aliases":[],"where":{"OR":[{"city":{"contains":"hai-duong"}},{"location":{"contains":"hai-duong"}}]}}
+{"f":"province","sent":"Hau Giang","aliases":[],"where":{"OR":[{"city":{"contains":"Hau Giang"}},{"location":{"contains":"Hau Giang"}}]}}
+{"f":"province","sent":"hau-giang","aliases":[],"where":{"OR":[{"city":{"contains":"hau-giang"}},{"location":{"contains":"hau-giang"}}]}}
+{"f":"province","sent":"Hoa Binh","aliases":[],"where":{"OR":[{"city":{"contains":"Hoa Binh"}},{"location":{"contains":"Hoa Binh"}}]}}
+{"f":"province","sent":"Hưng Yên","aliases":["Hung Yen"],"where":{"OR":[{"city":{"contains":"Hưng Yên"}},{"location":{"contains":"Hưng Yên"}},{"city":{"contains":"Hung Yen"}}]}}
+{"f":"province","sent":"Hung Yen","aliases":["Hưng Yên"],"where":{"OR":[{"city":{"contains":"Hung Yen"}},{"location":{"contains":"Hung Yen"}},{"city":{"contains":"Hưng Yên"}}]}}
+{"f":"province","sent":"Khánh Hòa","aliases":["Khánh Hoà","Khanh Hoa"],"where":{"OR":[{"city":{"contains":"Khánh Hòa"}},{"location":{"contains":"Khánh Hòa"}},{"city":{"contains":"Khánh Hoà"}},{"city":{"contains":"Khanh Hoa"}}]}}
+{"f":"province","sent":"Khanh Hoa","aliases":["Khánh Hoà","Khánh Hòa"],"where":{"OR":[{"city":{"contains":"Khanh Hoa"}},{"location":{"contains":"Khanh Hoa"}},{"city":{"contains":"Khánh Hoà"}},{"city":{"contains":"Khánh Hòa"}}]}}
+{"f":"province","sent":"Kiên Giang","aliases":[],"where":{"OR":[{"city":{"contains":"Kiên Giang"}},{"location":{"contains":"Kiên Giang"}}]}}
+{"f":"province","sent":"kien-giang","aliases":[],"where":{"OR":[{"city":{"contains":"kien-giang"}},{"location":{"contains":"kien-giang"}}]}}
+{"f":"province","sent":"Kon Tum","aliases":[],"where":{"OR":[{"city":{"contains":"Kon Tum"}},{"location":{"contains":"Kon Tum"}}]}}
+{"f":"province","sent":"Lai Châu","aliases":["Lai Chau"],"where":{"OR":[{"city":{"contains":"Lai Châu"}},{"location":{"contains":"Lai Châu"}},{"city":{"contains":"Lai Chau"}}]}}
+{"f":"province","sent":"lai-chau","aliases":[],"where":{"OR":[{"city":{"contains":"lai-chau"}},{"location":{"contains":"lai-chau"}}]}}
+{"f":"province","sent":"Lâm Đồng","aliases":["Lam Dong"],"where":{"OR":[{"city":{"contains":"Lâm Đồng"}},{"location":{"contains":"Lâm Đồng"}},{"city":{"contains":"Lam Dong"}}]}}
+{"f":"province","sent":"lam-dong","aliases":[],"where":{"OR":[{"city":{"contains":"lam-dong"}},{"location":{"contains":"lam-dong"}}]}}
+{"f":"province","sent":"Lạng Sơn","aliases":["Lang Son"],"where":{"OR":[{"city":{"contains":"Lạng Sơn"}},{"location":{"contains":"Lạng Sơn"}},{"city":{"contains":"Lang Son"}}]}}
+{"f":"province","sent":"lang-son","aliases":[],"where":{"OR":[{"city":{"contains":"lang-son"}},{"location":{"contains":"lang-son"}}]}}
+{"f":"province","sent":"Lao Cai","aliases":["Lào Cai"],"where":{"OR":[{"city":{"contains":"Lao Cai"}},{"location":{"contains":"Lao Cai"}},{"city":{"contains":"Lào Cai"}}]}}
+{"f":"province","sent":"lao-cai","aliases":[],"where":{"OR":[{"city":{"contains":"lao-cai"}},{"location":{"contains":"lao-cai"}}]}}
+{"f":"province","sent":"long-an","aliases":[],"where":{"OR":[{"city":{"contains":"long-an"}},{"location":{"contains":"long-an"}}]}}
+{"f":"province","sent":"Nam Định","aliases":[],"where":{"OR":[{"city":{"contains":"Nam Định"}},{"location":{"contains":"Nam Định"}}]}}
+{"f":"province","sent":"nam-dinh","aliases":[],"where":{"OR":[{"city":{"contains":"nam-dinh"}},{"location":{"contains":"nam-dinh"}}]}}
+{"f":"province","sent":"Nghe An","aliases":["Nghệ An"],"where":{"OR":[{"city":{"contains":"Nghe An"}},{"location":{"contains":"Nghe An"}},{"city":{"contains":"Nghệ An"}}]}}
+{"f":"province","sent":"nghe-an","aliases":[],"where":{"OR":[{"city":{"contains":"nghe-an"}},{"location":{"contains":"nghe-an"}}]}}
+{"f":"province","sent":"Ninh Binh","aliases":["Ninh Bình"],"where":{"OR":[{"city":{"contains":"Ninh Binh"}},{"location":{"contains":"Ninh Binh"}},{"city":{"contains":"Ninh Bình"}}]}}
+{"f":"province","sent":"ninh-binh","aliases":[],"where":{"OR":[{"city":{"contains":"ninh-binh"}},{"location":{"contains":"ninh-binh"}}]}}
+{"f":"province","sent":"Ninh Thuan","aliases":[],"where":{"OR":[{"city":{"contains":"Ninh Thuan"}},{"location":{"contains":"Ninh Thuan"}}]}}
+{"f":"province","sent":"Phú Thọ","aliases":["Phu Tho"],"where":{"OR":[{"city":{"contains":"Phú Thọ"}},{"location":{"contains":"Phú Thọ"}},{"city":{"contains":"Phu Tho"}}]}}
+{"f":"province","sent":"Phu Tho","aliases":["Phú Thọ"],"where":{"OR":[{"city":{"contains":"Phu Tho"}},{"location":{"contains":"Phu Tho"}},{"city":{"contains":"Phú Thọ"}}]}}
+{"f":"province","sent":"Phú Yên","aliases":[],"where":{"OR":[{"city":{"contains":"Phú Yên"}},{"location":{"contains":"Phú Yên"}}]}}
+{"f":"province","sent":"Phu Yen","aliases":[],"where":{"OR":[{"city":{"contains":"Phu Yen"}},{"location":{"contains":"Phu Yen"}}]}}
+{"f":"province","sent":"Quảng Bình","aliases":[],"where":{"OR":[{"city":{"contains":"Quảng Bình"}},{"location":{"contains":"Quảng Bình"}}]}}
+{"f":"province","sent":"quang-binh","aliases":[],"where":{"OR":[{"city":{"contains":"quang-binh"}},{"location":{"contains":"quang-binh"}}]}}
+{"f":"province","sent":"Quảng Nam","aliases":[],"where":{"OR":[{"city":{"contains":"Quảng Nam"}},{"location":{"contains":"Quảng Nam"}}]}}
+{"f":"province","sent":"quang-nam","aliases":[],"where":{"OR":[{"city":{"contains":"quang-nam"}},{"location":{"contains":"quang-nam"}}]}}
+{"f":"province","sent":"Quảng Ngãi","aliases":["Quang Ngai"],"where":{"OR":[{"city":{"contains":"Quảng Ngãi"}},{"location":{"contains":"Quảng Ngãi"}},{"city":{"contains":"Quang Ngai"}}]}}
+{"f":"province","sent":"quang-ngai","aliases":[],"where":{"OR":[{"city":{"contains":"quang-ngai"}},{"location":{"contains":"quang-ngai"}}]}}
+{"f":"province","sent":"Quang Ninh","aliases":["Quảng Ninh"],"where":{"OR":[{"city":{"contains":"Quang Ninh"}},{"location":{"contains":"Quang Ninh"}},{"city":{"contains":"Quảng Ninh"}}]}}
+{"f":"province","sent":"quang-ninh","aliases":[],"where":{"OR":[{"city":{"contains":"quang-ninh"}},{"location":{"contains":"quang-ninh"}}]}}
+{"f":"province","sent":"Quang Tri","aliases":["Quảng Trị"],"where":{"OR":[{"city":{"contains":"Quang Tri"}},{"location":{"contains":"Quang Tri"}},{"city":{"contains":"Quảng Trị"}}]}}
+{"f":"province","sent":"quang-tri","aliases":[],"where":{"OR":[{"city":{"contains":"quang-tri"}},{"location":{"contains":"quang-tri"}}]}}
+{"f":"province","sent":"Soc Trang","aliases":[],"where":{"OR":[{"city":{"contains":"Soc Trang"}},{"location":{"contains":"Soc Trang"}}]}}
+{"f":"province","sent":"Sơn La","aliases":["Son La"],"where":{"OR":[{"city":{"contains":"Sơn La"}},{"location":{"contains":"Sơn La"}},{"city":{"contains":"Son La"}}]}}
+{"f":"province","sent":"Son La","aliases":["Sơn La"],"where":{"OR":[{"city":{"contains":"Son La"}},{"location":{"contains":"Son La"}},{"city":{"contains":"Sơn La"}}]}}
+{"f":"province","sent":"Tây Ninh","aliases":["Tay Ninh"],"where":{"OR":[{"city":{"contains":"Tây Ninh"}},{"location":{"contains":"Tây Ninh"}},{"city":{"contains":"Tay Ninh"}}]}}
+{"f":"province","sent":"Tay Ninh","aliases":["Tây Ninh"],"where":{"OR":[{"city":{"contains":"Tay Ninh"}},{"location":{"contains":"Tay Ninh"}},{"city":{"contains":"Tây Ninh"}}]}}
+{"f":"province","sent":"Thái Bình","aliases":[],"where":{"OR":[{"city":{"contains":"Thái Bình"}},{"location":{"contains":"Thái Bình"}}]}}
+{"f":"province","sent":"thai-binh","aliases":[],"where":{"OR":[{"city":{"contains":"thai-binh"}},{"location":{"contains":"thai-binh"}}]}}
+{"f":"province","sent":"Thái Nguyên","aliases":["Thai Nguyen"],"where":{"OR":[{"city":{"contains":"Thái Nguyên"}},{"location":{"contains":"Thái Nguyên"}},{"city":{"contains":"Thai Nguyen"}}]}}
+{"f":"province","sent":"thai-nguyen","aliases":[],"where":{"OR":[{"city":{"contains":"thai-nguyen"}},{"location":{"contains":"thai-nguyen"}}]}}
+{"f":"province","sent":"Thanh Hóa","aliases":["Thanh Hoá","Thanh Hoa"],"where":{"OR":[{"city":{"contains":"Thanh Hóa"}},{"location":{"contains":"Thanh Hóa"}},{"city":{"contains":"Thanh Hoá"}},{"city":{"contains":"Thanh Hoa"}}]}}
+{"f":"province","sent":"thanh-hoa","aliases":[],"where":{"OR":[{"city":{"contains":"thanh-hoa"}},{"location":{"contains":"thanh-hoa"}}]}}
+{"f":"province","sent":"Thua Thien Hue","aliases":[],"where":{"OR":[{"city":{"contains":"Thua Thien Hue"}},{"location":{"contains":"Thua Thien Hue"}}]}}
+{"f":"province","sent":"thua-thien-hue","aliases":[],"where":{"OR":[{"city":{"contains":"thua-thien-hue"}},{"location":{"contains":"thua-thien-hue"}}]}}
+{"f":"province","sent":"Tien Giang","aliases":[],"where":{"OR":[{"city":{"contains":"Tien Giang"}},{"location":{"contains":"Tien Giang"}}]}}
+{"f":"province","sent":"tien-giang","aliases":[],"where":{"OR":[{"city":{"contains":"tien-giang"}},{"location":{"contains":"tien-giang"}}]}}
+{"f":"province","sent":"Tra Vinh","aliases":[],"where":{"OR":[{"city":{"contains":"Tra Vinh"}},{"location":{"contains":"Tra Vinh"}}]}}
+{"f":"province","sent":"Tuyên Quang","aliases":["Tuyen Quang"],"where":{"OR":[{"city":{"contains":"Tuyên Quang"}},{"location":{"contains":"Tuyên Quang"}},{"city":{"contains":"Tuyen Quang"}}]}}
+{"f":"province","sent":"Tuyen Quang","aliases":["Tuyên Quang"],"where":{"OR":[{"city":{"contains":"Tuyen Quang"}},{"location":{"contains":"Tuyen Quang"}},{"city":{"contains":"Tuyên Quang"}}]}}
+{"f":"province","sent":"Vĩnh Long","aliases":["Vinh Long"],"where":{"OR":[{"city":{"contains":"Vĩnh Long"}},{"location":{"contains":"Vĩnh Long"}},{"city":{"contains":"Vinh Long"}}]}}
+{"f":"province","sent":"Vinh Long","aliases":["Vĩnh Long"],"where":{"OR":[{"city":{"contains":"Vinh Long"}},{"location":{"contains":"Vinh Long"}},{"city":{"contains":"Vĩnh Long"}}]}}
+{"f":"province","sent":"Vĩnh Phúc","aliases":[],"where":{"OR":[{"city":{"contains":"Vĩnh Phúc"}},{"location":{"contains":"Vĩnh Phúc"}}]}}
+{"f":"province","sent":"vinh-phuc","aliases":[],"where":{"OR":[{"city":{"contains":"vinh-phuc"}},{"location":{"contains":"vinh-phuc"}}]}}
+{"f":"province","sent":"Yên Bái","aliases":[],"where":{"OR":[{"city":{"contains":"Yên Bái"}},{"location":{"contains":"Yên Bái"}}]}}
+{"f":"province","sent":"yen-bai","aliases":[],"where":{"OR":[{"city":{"contains":"yen-bai"}},{"location":{"contains":"yen-bai"}}]}}
+{"f":"province","sent":"Ha Noi","aliases":["Hà Nội","Hanoi"],"where":{"OR":[{"city":{"contains":"Ha Noi"}},{"location":{"contains":"Ha Noi"}},{"city":{"contains":"Hà Nội"}},{"city":{"contains":"Hanoi"}}]}}
+{"f":"province","sent":"04","aliases":[],"where":{"OR":[{"city":{"contains":"04"}},{"location":{"contains":"04"}}]}}
+{"f":"province","sent":"11","aliases":[],"where":{"OR":[{"city":{"contains":"11"}},{"location":{"contains":"11"}}]}}
+{"f":"province","sent":"12","aliases":[],"where":{"OR":[{"city":{"contains":"12"}},{"location":{"contains":"12"}}]}}
+{"f":"province","sent":"15","aliases":[],"where":{"OR":[{"city":{"contains":"15"}},{"location":{"contains":"15"}}]}}
+{"f":"province","sent":"19","aliases":[],"where":{"OR":[{"city":{"contains":"19"}},{"location":{"contains":"19"}}]}}
+{"f":"province","sent":"22","aliases":[],"where":{"OR":[{"city":{"contains":"22"}},{"location":{"contains":"22"}}]}}
+{"f":"province","sent":"25","aliases":[],"where":{"OR":[{"city":{"contains":"25"}},{"location":{"contains":"25"}}]}}
+{"f":"province","sent":"31","aliases":[],"where":{"OR":[{"city":{"contains":"31"}},{"location":{"contains":"31"}}]}}
+{"f":"province","sent":"37","aliases":[],"where":{"OR":[{"city":{"contains":"37"}},{"location":{"contains":"37"}}]}}
+{"f":"province","sent":"38","aliases":[],"where":{"OR":[{"city":{"contains":"38"}},{"location":{"contains":"38"}}]}}
+{"f":"province","sent":"40","aliases":[],"where":{"OR":[{"city":{"contains":"40"}},{"location":{"contains":"40"}}]}}
+{"f":"province","sent":"44","aliases":[],"where":{"OR":[{"city":{"contains":"44"}},{"location":{"contains":"44"}}]}}
+{"f":"province","sent":"Huế","aliases":["Hue"],"where":{"OR":[{"city":{"contains":"Huế"}},{"location":{"contains":"Huế"}},{"city":{"contains":"Hue"}}]}}
+{"f":"province","sent":"46","aliases":[],"where":{"OR":[{"city":{"contains":"46"}},{"location":{"contains":"46"}}]}}
+{"f":"province","sent":"51","aliases":[],"where":{"OR":[{"city":{"contains":"51"}},{"location":{"contains":"51"}}]}}
+{"f":"province","sent":"52","aliases":[],"where":{"OR":[{"city":{"contains":"52"}},{"location":{"contains":"52"}}]}}
+{"f":"province","sent":"56","aliases":[],"where":{"OR":[{"city":{"contains":"56"}},{"location":{"contains":"56"}}]}}
+{"f":"province","sent":"66","aliases":[],"where":{"OR":[{"city":{"contains":"66"}},{"location":{"contains":"66"}}]}}
+{"f":"province","sent":"75","aliases":[],"where":{"OR":[{"city":{"contains":"75"}},{"location":{"contains":"75"}}]}}
+{"f":"province","sent":"Ho Chi Minh","aliases":["Hồ Chí Minh","TP. Hồ Chí Minh","Ho Chi Minh City"],"where":{"OR":[{"city":{"contains":"Ho Chi Minh"}},{"location":{"contains":"Ho Chi Minh"}},{"city":{"contains":"Hồ Chí Minh"}},{"city":{"contains":"TP. Hồ Chí Minh"}},{"city":{"contains":"Ho Chi Minh City"}}]}}
+{"f":"province","sent":"79","aliases":[],"where":{"OR":[{"city":{"contains":"79"}},{"location":{"contains":"79"}}]}}
+{"f":"province","sent":"82","aliases":[],"where":{"OR":[{"city":{"contains":"82"}},{"location":{"contains":"82"}}]}}
+{"f":"province","sent":"86","aliases":[],"where":{"OR":[{"city":{"contains":"86"}},{"location":{"contains":"86"}}]}}
+{"f":"province","sent":"92","aliases":[],"where":{"OR":[{"city":{"contains":"92"}},{"location":{"contains":"92"}}]}}
+{"f":"province","sent":"","aliases":[],"where":{"OR":[{"city":{"contains":""}},{"location":{"contains":""}}]}}
+{"f":"province","sent":" ","aliases":[],"where":{"OR":[{"city":{"contains":""}},{"location":{"contains":""}}]}}
+{"f":"province","sent":"hanoi","aliases":[],"where":{"OR":[{"city":{"contains":"hanoi"}},{"location":{"contains":"hanoi"}}]}}
+{"f":"province","sent":"%","aliases":[],"where":{"OR":[{"city":{"contains":"%"}},{"location":{"contains":"%"}}]}}
+{"f":"row","sent":"TP. Hồ Chí Minh","city":null,"location":null,"out":false}
+{"f":"row","sent":"TP. Hồ Chí Minh","city":"100%","location":"Hanoi","out":false}
+{"f":"row","sent":"Ho Chi Minh City","city":"Bà Rịa - Vũng Tàu","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"ho-chi-minh","city":"Đà Nẵng","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Hà Nội","city":"Ho Chi Minh City","location":"12 Xa lộ Hà Nội","out":true}
+{"f":"row","sent":"Hanoi","city":"TP. Hồ Chí Minh","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"ha-noi","city":"Hà Nội","location":"","out":false}
+{"f":"row","sent":"Đà Nẵng","city":"Hanoi","location":null,"out":false}
+{"f":"row","sent":"Da Nang","city":"","location":null,"out":false}
+{"f":"row","sent":"Da Nang","city":"Đồng Tháp","location":"Hanoi","out":false}
+{"f":"row","sent":"da-nang","city":"100%","location":"Hanoi","out":false}
+{"f":"row","sent":"Hải Phòng","city":"Bà Rịa - Vũng Tàu","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Hai Phong","city":"Đà Nẵng","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"hai-phong","city":"Ho Chi Minh City","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Cần Thơ","city":"Ho Chi Minh City","location":"","out":false}
+{"f":"row","sent":"Can Tho","city":"TP. Hồ Chí Minh","location":"","out":false}
+{"f":"row","sent":"can-tho","city":"Hà Nội","location":null,"out":false}
+{"f":"row","sent":"An Giang","city":"Hanoi","location":null,"out":false}
+{"f":"row","sent":"an-giang","city":null,"location":"Hanoi","out":false}
+{"f":"row","sent":"an-giang","city":"37","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Bà Rịa - Vũng Tàu","city":"100%","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Ba Ria - Vung Tau","city":"Bà Rịa - Vũng Tàu","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"ba-ria-vung-tau","city":"Đà Nẵng","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Bắc Giang","city":"Đà Nẵng","location":"","out":false}
+{"f":"row","sent":"Bac Giang","city":"Ho Chi Minh City","location":null,"out":false}
+{"f":"row","sent":"bac-giang","city":"TP. Hồ Chí Minh","location":null,"out":false}
+{"f":"row","sent":"Bắc Kạn","city":"Hanoi","location":"Hanoi","out":false}
+{"f":"row","sent":"Bac Kan","city":"","location":"Hanoi","out":false}
+{"f":"row","sent":"bac-kan","city":null,"location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"bac-kan","city":"Hoa Binh","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Bạc Liêu","city":"100%","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Bac Lieu","city":"Bà Rịa - Vũng Tàu","location":"","out":false}
+{"f":"row","sent":"bac-lieu","city":"Đà Nẵng","location":"","out":false}
+{"f":"row","sent":"Bắc Ninh","city":"Đà Nẵng","location":null,"out":false}
+{"f":"row","sent":"Bac Ninh","city":"Ho Chi Minh City","location":null,"out":false}
+{"f":"row","sent":"bac-ninh","city":"Hà Nội","location":"Hanoi","out":false}
+{"f":"row","sent":"Bến Tre","city":"Hanoi","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Ben Tre","city":"","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"ben-tre","city":null,"location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"ben-tre","city":"a","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Bình Định","city":"100%","location":"","out":false}
+{"f":"row","sent":"Binh Dinh","city":"Bà Rịa - Vũng Tàu","location":null,"out":false}
+{"f":"row","sent":"binh-dinh","city":"Đà Nẵng","location":null,"out":false}
+{"f":"row","sent":"Bình Dương","city":"TP. Hồ Chí Minh","location":"Hanoi","out":false}
+{"f":"row","sent":"Binh Duong","city":"Hà Nội","location":"Hanoi","out":false}
+{"f":"row","sent":"binh-duong","city":"Hanoi","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Bình Phước","city":"","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Binh Phuoc","city":null,"location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Binh Phuoc","city":"Ha Noi","location":"","out":false}
+{"f":"row","sent":"binh-phuoc","city":"100%","location":"","out":false}
+{"f":"row","sent":"Bình Thuận","city":"Bà Rịa - Vũng Tàu","location":null,"out":false}
+{"f":"row","sent":"Binh Thuan","city":"Đà Nẵng","location":null,"out":false}
+{"f":"row","sent":"binh-thuan","city":"TP. Hồ Chí Minh","location":"Hanoi","out":false}
+{"f":"row","sent":"Cà Mau","city":"Hà Nội","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Ca Mau","city":"Hanoi","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"ca-mau","city":"","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Cao Bằng","city":null,"location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Cao Bằng","city":"91","location":"","out":false}
+{"f":"row","sent":"Cao Bang","city":"100%","location":null,"out":false}
+{"f":"row","sent":"cao-bang","city":"Bà Rịa - Vũng Tàu","location":null,"out":false}
+{"f":"row","sent":"Đắk Lắk","city":"Ho Chi Minh City","location":"Hanoi","out":false}
+{"f":"row","sent":"Dak Lak","city":"TP. Hồ Chí Minh","location":"Hanoi","out":false}
+{"f":"row","sent":"dak-lak","city":"TP. Hồ Chí Minh","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Đắk Nông","city":"Hà Nội","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Dak Nong","city":"Hanoi","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"dak-nong","city":"","location":"","out":false}
+{"f":"row","sent":"Điện Biên","city":null,"location":"","out":false}
+{"f":"row","sent":"Dien Bien","city":null,"location":null,"out":false}
+{"f":"row","sent":"Dien Bien","city":"Bình Dương","location":null,"out":false}
+{"f":"row","sent":"dien-bien","city":"Bà Rịa - Vũng Tàu","location":"Hanoi","out":false}
+{"f":"row","sent":"Đồng Nai","city":"Đà Nẵng","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Dong Nai","city":"Ho Chi Minh City","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"dong-nai","city":"TP. Hồ Chí Minh","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Đồng Tháp","city":"Hà Nội","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Dong Thap","city":"Hanoi","location":"","out":false}
+{"f":"row","sent":"dong-thap","city":"","location":null,"out":false}
+{"f":"row","sent":"Gia Lai","city":null,"location":null,"out":false}
+{"f":"row","sent":"Gia Lai","city":"100%","location":"Hanoi","out":false}
+{"f":"row","sent":"gia-lai","city":"Bà Rịa - Vũng Tàu","location":"Hanoi","out":false}
+{"f":"row","sent":"Hà Giang","city":"Đà Nẵng","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Ha Giang","city":"Ho Chi Minh City","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"ha-giang","city":"TP. Hồ Chí Minh","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Hà Nam","city":"Hà Nội","location":"","out":false}
+{"f":"row","sent":"Ha Nam","city":"Hanoi","location":"","out":false}
+{"f":"row","sent":"ha-nam","city":"","location":null,"out":false}
+{"f":"row","sent":"Hà Tĩnh","city":null,"location":null,"out":false}
+{"f":"row","sent":"Hà Tĩnh","city":"100%","location":"Hanoi","out":false}
+{"f":"row","sent":"Ha Tinh","city":"Bà Rịa - Vũng Tàu","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"ha-tinh","city":"Đà Nẵng","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Hải Dương","city":"Ho Chi Minh City","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Hai Duong","city":"TP. Hồ Chí Minh","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"hai-duong","city":"Hà Nội","location":"","out":false}
+{"f":"row","sent":"Hậu Giang","city":"Hanoi","location":"","out":false}
+{"f":"row","sent":"Hau Giang","city":"","location":null,"out":false}
+{"f":"row","sent":"Hau Giang","city":"Son La","location":"Hanoi","out":false}
+{"f":"row","sent":"hau-giang","city":"100%","location":"Hanoi","out":false}
+{"f":"row","sent":"Hòa Bình","city":"Bà Rịa - Vũng Tàu","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Hoa Binh","city":"Đà Nẵng","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"hoa-binh","city":"Ho Chi Minh City","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Hưng Yên","city":"TP. Hồ Chí Minh","location":"","out":false}
+{"f":"row","sent":"Hung Yen","city":"Hà Nội","location":"","out":false}
+{"f":"row","sent":"hung-yen","city":"Hanoi","location":null,"out":false}
+{"f":"row","sent":"Khánh Hòa","city":"","location":null,"out":false}
+{"f":"row","sent":"Khánh Hòa","city":"binh-dinh","location":"Hanoi","out":false}
+{"f":"row","sent":"Khanh Hoa","city":"100%","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"khanh-hoa","city":"Bà Rịa - Vũng Tàu","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Kiên Giang","city":"Đà Nẵng","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Kien Giang","city":"Ho Chi Minh City","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"kien-giang","city":"TP. Hồ Chí Minh","location":"","out":false}
+{"f":"row","sent":"Kon Tum","city":"Hà Nội","location":"","out":false}
+{"f":"row","sent":"kon-tum","city":"Hanoi","location":null,"out":false}
+{"f":"row","sent":"Lai Châu","city":null,"location":"Hanoi","out":false}
+{"f":"row","sent":"Lai Châu","city":"14","location":"Hanoi","out":false}
+{"f":"row","sent":"Lai Chau","city":"100%","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"lai-chau","city":"Bà Rịa - Vũng Tàu","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Lâm Đồng","city":"Đà Nẵng","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Lam Dong","city":"Ho Chi Minh City","location":"","out":false}
+{"f":"row","sent":"lam-dong","city":"TP. Hồ Chí Minh","location":"","out":false}
+{"f":"row","sent":"Lạng Sơn","city":"Hà Nội","location":null,"out":false}
+{"f":"row","sent":"Lang Son","city":"Hanoi","location":null,"out":false}
+{"f":"row","sent":"lang-son","city":null,"location":"Hanoi","out":false}
+{"f":"row","sent":"lang-son","city":"Kiên Giang","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Lào Cai","city":"100%","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Lao Cai","city":"Bà Rịa - Vũng Tàu","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"lao-cai","city":"Đà Nẵng","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Long An","city":"Ho Chi Minh City","location":"","out":false}
+{"f":"row","sent":"long-an","city":"TP. Hồ Chí Minh","location":"","out":false}
+{"f":"row","sent":"Nam Định","city":"Hà Nội","location":null,"out":false}
+{"f":"row","sent":"Nam Dinh","city":"","location":"Hanoi","out":false}
+{"f":"row","sent":"nam-dinh","city":null,"location":"Hanoi","out":false}
+{"f":"row","sent":"nam-dinh","city":"Quảng Trị","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Nghệ An","city":"100%","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Nghe An","city":"Bà Rịa - Vũng Tàu","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"nghe-an","city":"Đà Nẵng","location":"","out":false}
+{"f":"row","sent":"Ninh Bình","city":"Ho Chi Minh City","location":"","out":false}
+{"f":"row","sent":"Ninh Binh","city":"TP. Hồ Chí Minh","location":null,"out":false}
+{"f":"row","sent":"ninh-binh","city":"Hà Nội","location":null,"out":false}
+{"f":"row","sent":"Ninh Thuận","city":"","location":"Hanoi","out":false}
+{"f":"row","sent":"Ninh Thuan","city":null,"location":"Hanoi","out":false}
+{"f":"row","sent":"Ninh Thuan","city":"33","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"ninh-thuan","city":"100%","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Phú Thọ","city":"Bà Rịa - Vũng Tàu","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Phu Tho","city":"Đà Nẵng","location":"","out":false}
+{"f":"row","sent":"phu-tho","city":"Ho Chi Minh City","location":"","out":false}
+{"f":"row","sent":"Phú Yên","city":"TP. Hồ Chí Minh","location":null,"out":false}
+{"f":"row","sent":"Phu Yen","city":"Hanoi","location":"Hanoi","out":false}
+{"f":"row","sent":"phu-yen","city":"","location":"Hanoi","out":false}
+{"f":"row","sent":"Quảng Bình","city":null,"location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Quảng Bình","city":"khanh-hoa","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Quang Binh","city":"100%","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"quang-binh","city":"Bà Rịa - Vũng Tàu","location":"","out":false}
+{"f":"row","sent":"Quảng Nam","city":"Đà Nẵng","location":"","out":false}
+{"f":"row","sent":"Quang Nam","city":"Ho Chi Minh City","location":null,"out":false}
+{"f":"row","sent":"quang-nam","city":"TP. Hồ Chí Minh","location":null,"out":false}
+{"f":"row","sent":"Quảng Ngãi","city":"Hanoi","location":"Hanoi","out":false}
+{"f":"row","sent":"Quang Ngai","city":"","location":"Hanoi","out":false}
+{"f":"row","sent":"quang-ngai","city":null,"location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"quang-ngai","city":"20","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Quảng Ninh","city":"100%","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Quang Ninh","city":"Bà Rịa - Vũng Tàu","location":"","out":false}
+{"f":"row","sent":"quang-ninh","city":"Đà Nẵng","location":"","out":false}
+{"f":"row","sent":"Quảng Trị","city":"Ho Chi Minh City","location":null,"out":false}
+{"f":"row","sent":"Quang Tri","city":"Hà Nội","location":"Hanoi","out":false}
+{"f":"row","sent":"quang-tri","city":"Hanoi","location":"Hanoi","out":false}
+{"f":"row","sent":"Sóc Trăng","city":"","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Soc Trang","city":null,"location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Soc Trang","city":"Yen Bai","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"soc-trang","city":"100%","location":"","out":false}
+{"f":"row","sent":"Sơn La","city":"Bà Rịa - Vũng Tàu","location":"","out":false}
+{"f":"row","sent":"Son La","city":"Đà Nẵng","location":null,"out":false}
+{"f":"row","sent":"son-la","city":"Ho Chi Minh City","location":null,"out":false}
+{"f":"row","sent":"Tây Ninh","city":"TP. Hồ Chí Minh","location":"Hanoi","out":false}
+{"f":"row","sent":"Tay Ninh","city":"Hà Nội","location":"Hanoi","out":false}
+{"f":"row","sent":"tay-ninh","city":"Hanoi","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Thái Bình","city":"","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Thai Binh","city":null,"location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Thai Binh","city":"Tra Vinh","location":"","out":false}
+{"f":"row","sent":"thai-binh","city":"100%","location":"","out":false}
+{"f":"row","sent":"Thái Nguyên","city":"Bà Rịa - Vũng Tàu","location":null,"out":false}
+{"f":"row","sent":"Thai Nguyen","city":"Ho Chi Minh City","location":"Hanoi","out":false}
+{"f":"row","sent":"thai-nguyen","city":"TP. Hồ Chí Minh","location":"Hanoi","out":false}
+{"f":"row","sent":"Thanh Hóa","city":"Hà Nội","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Thanh Hoa","city":"Hanoi","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"thanh-hoa","city":"","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Thừa Thiên Huế","city":null,"location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Thừa Thiên Huế","city":"%","location":"","out":false}
+{"f":"row","sent":"Thua Thien Hue","city":"100%","location":null,"out":false}
+{"f":"row","sent":"thua-thien-hue","city":"Bà Rịa - Vũng Tàu","location":null,"out":false}
+{"f":"row","sent":"Tiền Giang","city":"Ho Chi Minh City","location":"Hanoi","out":false}
+{"f":"row","sent":"Tien Giang","city":"TP. Hồ Chí Minh","location":"Hanoi","out":false}
+{"f":"row","sent":"tien-giang","city":"Hà Nội","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Trà Vinh","city":"Hanoi","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Tra Vinh","city":"","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"tra-vinh","city":null,"location":"","out":false}
+{"f":"row","sent":"tra-vinh","city":"Cà Mau","location":"","out":false}
+{"f":"row","sent":"Tuyên Quang","city":"100%","location":null,"out":false}
+{"f":"row","sent":"Tuyen Quang","city":"Đà Nẵng","location":"Hanoi","out":false}
+{"f":"row","sent":"tuyen-quang","city":"Ho Chi Minh City","location":"Hanoi","out":false}
+{"f":"row","sent":"Vĩnh Long","city":"TP. Hồ Chí Minh","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Vinh Long","city":"Hà Nội","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"vinh-long","city":"Hanoi","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Vĩnh Phúc","city":"","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Vinh Phuc","city":null,"location":"","out":false}
+{"f":"row","sent":"Vinh Phuc","city":"kon-tum","location":null,"out":false}
+{"f":"row","sent":"vinh-phuc","city":"100%","location":null,"out":false}
+{"f":"row","sent":"Yên Bái","city":"Đà Nẵng","location":"Hanoi","out":false}
+{"f":"row","sent":"Yen Bai","city":"Ho Chi Minh City","location":"Hanoi","out":false}
+{"f":"row","sent":"yen-bai","city":"TP. Hồ Chí Minh","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Ha Noi","city":"Hà Nội","location":"12 Xa lộ Hà Nội","out":true}
+{"f":"row","sent":"01","city":"Hanoi","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"04","city":"","location":"","out":false}
+{"f":"row","sent":"08","city":null,"location":"","out":false}
+{"f":"row","sent":"08","city":"08","location":null,"out":true}
+{"f":"row","sent":"11","city":"Bà Rịa - Vũng Tàu","location":"Hanoi","out":false}
+{"f":"row","sent":"12","city":"Đà Nẵng","location":"Hanoi","out":false}
+{"f":"row","sent":"14","city":"Ho Chi Minh City","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"15","city":"TP. Hồ Chí Minh","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"19","city":"Hà Nội","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"20","city":"Hanoi","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"22","city":"","location":"","out":false}
+{"f":"row","sent":"24","city":null,"location":null,"out":false}
+{"f":"row","sent":"24","city":"51","location":null,"out":false}
+{"f":"row","sent":"25","city":"Bà Rịa - Vũng Tàu","location":"Hanoi","out":false}
+{"f":"row","sent":"31","city":"Đà Nẵng","location":"Hanoi","out":false}
+{"f":"row","sent":"33","city":"Ho Chi Minh City","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"37","city":"TP. Hồ Chí Minh","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Thanh Hoá","city":"Hà Nội","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"38","city":"Hanoi","location":"","out":false}
+{"f":"row","sent":"40","city":"","location":"","out":false}
+{"f":"row","sent":"42","city":null,"location":null,"out":false}
+{"f":"row","sent":"42","city":"92","location":null,"out":false}
+{"f":"row","sent":"44","city":"Bà Rịa - Vũng Tàu","location":"Hanoi","out":false}
+{"f":"row","sent":"Huế","city":"Đà Nẵng","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"Hue","city":"Ho Chi Minh City","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"46","city":"TP. Hồ Chí Minh","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"48","city":"Hà Nội","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"51","city":"Hanoi","location":"","out":false}
+{"f":"row","sent":"52","city":"","location":null,"out":false}
+{"f":"row","sent":"Khánh Hoà","city":null,"location":null,"out":false}
+{"f":"row","sent":"Khánh Hoà","city":"100%","location":"Hanoi","out":false}
+{"f":"row","sent":"56","city":"Bà Rịa - Vũng Tàu","location":"Hanoi","out":false}
+{"f":"row","sent":"66","city":"Đà Nẵng","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"68","city":"Ho Chi Minh City","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"75","city":"TP. Hồ Chí Minh","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"Hồ Chí Minh","city":"Hà Nội","location":"","out":false}
+{"f":"row","sent":"Ho Chi Minh","city":"Hanoi","location":"","out":false}
+{"f":"row","sent":"79","city":"","location":null,"out":false}
+{"f":"row","sent":"80","city":null,"location":null,"out":false}
+{"f":"row","sent":"80","city":"100%","location":"Hanoi","out":false}
+{"f":"row","sent":"82","city":"Bà Rịa - Vũng Tàu","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"86","city":"Đà Nẵng","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"91","city":"Ho Chi Minh City","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"92","city":"TP. Hồ Chí Minh","location":"12 Xa lộ Hà Nội","out":false}
+{"f":"row","sent":"96","city":"TP. Hồ Chí Minh","location":"","out":false}
+{"f":"row","sent":"","city":"TP. Hồ Chí Minh","location":null,"out":true}
+{"f":"row","sent":" ","city":"Hà Nội","location":null,"out":true}
+{"f":"row","sent":" Hanoi ","city":"","location":"Hanoi","out":true}
+{"f":"row","sent":"hanoi","city":null,"location":"Hanoi","out":false}
+{"f":"row","sent":"hanoi","city":"Yên Bái","location":"Quận 1, Ho Chi Minh","out":false}
+{"f":"row","sent":"%","city":"100%","location":"12 Xa lộ Hà Nội","out":true}
+{"f":"row","sent":"a","city":"Bà Rịa - Vũng Tàu","location":"12 Xa lộ Hà Nội","out":true}
+{"f":"ward","ward":"Ba Dinh","province":"Ha Noi","aliases":["Ba Đình"],"longer":[],"where":"d7b40e853cef5b40","n":152}
+{"f":"ward","ward":"Dinh Cong","province":"Ha Noi","aliases":["Định Công"],"longer":[],"where":"a8bee0f455c9f843","n":160}
+{"f":"ward","ward":"Thượng Cát","province":"Hà Nội","aliases":["Thuong Cat"],"longer":[],"where":"da36b819a07fb484","n":164}
+{"f":"ward","ward":"Đoài Phương","province":"Hà Nội","aliases":["Doai Phuong"],"longer":[],"where":"a870f54ee06f4038","n":168}
+{"f":"ward","ward":"Ha Bang","province":"Ha Noi","aliases":["Hạ Bằng"],"longer":[],"where":"50a4e2c109435bfd","n":152}
+{"f":"ward","ward":"Hoa Xa","province":"Ha Noi","aliases":["Hoà Xá"],"longer":[],"where":"4cec2dc558a9e756","n":148}
+{"f":"ward","ward":"Trường Hà","province":"Cao Bằng","aliases":["Truong Ha"],"longer":[],"where":"2baa63578533b926","n":160}
+{"f":"ward","ward":"Nguyên Bình","province":"Cao Bằng","aliases":["Nguyen Binh"],"longer":[],"where":"e70e0b38131a4b72","n":168}
+{"f":"ward","ward":"Khau Vai","province":"Tuyen Quang","aliases":["Khâu Vai"],"longer":[],"where":"3f646f01d5fbc3a9","n":156}
+{"f":"ward","ward":"Linh Ho","province":"Tuyen Quang","aliases":["Linh Hồ"],"longer":[],"where":"9cdb50a51103bfbc","n":152}
+{"f":"ward","ward":"Đồng Tâm","province":"Tuyên Quang","aliases":["Dong Tam"],"longer":[],"where":"dc5edb7b493127b6","n":156}
+{"f":"ward","ward":"Minh Quang","province":"Tuyên Quang","aliases":[],"longer":[],"where":"bb819dd882836f6a","n":86}
+{"f":"ward","ward":"Thai Binh","province":"Tuyen Quang","aliases":["Thái Bình"],"longer":[],"where":"8483e860790fc425","n":160}
+{"f":"ward","ward":"Na Sang","province":"Dien Bien","aliases":[],"longer":[],"where":"988b957744db906f","n":80}
+{"f":"ward","ward":"Nà Tấu","province":"Điện Biên","aliases":["Na Tau"],"longer":[],"where":"b31fec4d5b1a4b50","n":148}
+{"f":"ward","ward":"Mù Cả","province":"Lai Châu","aliases":["Mu Ca"],"longer":[],"where":"c937436ba6b29f0f","n":144}
+{"f":"ward","ward":"Khoen On","province":"Lai Chau","aliases":[],"longer":[],"where":"722962a10617783a","n":82}
+{"f":"ward","ward":"Bắc Yên","province":"Sơn La","aliases":["Bac Yen"],"longer":[],"where":"f84b52340d6ecb8c","n":152}
+{"f":"ward","ward":"Vân Hồ","province":"Sơn La","aliases":["Van Ho"],"longer":[],"where":"ce1ea90da9723d2c","n":148}
+{"f":"ward","ward":"Sop Cop","province":"Son La","aliases":["Sốp Cộp"],"longer":[],"where":"7d6d4429013d35d3","n":152}
+{"f":"ward","ward":"Bao Nhai","province":"Lao Cai","aliases":["Bảo Nhai"],"longer":[],"where":"3705273e25d741dc","n":156}
+{"f":"ward","ward":"Khánh Yên","province":"Lào Cai","aliases":["Khanh Yen"],"longer":[],"where":"0a3281a6e530f381","n":160}
+{"f":"ward","ward":"Khao Mang","province":"Lào Cai","aliases":[],"longer":[],"where":"5018f82eeb8d6f1e","n":84}
+{"f":"ward","ward":"Yen Binh","province":"Lao Cai","aliases":["Yên Bình"],"longer":[],"where":"741bd7dd9fc9aa97","n":156}
+{"f":"ward","ward":"Bach Thong","province":"Thai Nguyen","aliases":["Bạch Thông"],"longer":[],"where":"4fcda3f1d9cb7ec1","n":164}
+{"f":"ward","ward":"Tân Cương","province":"Thái Nguyên","aliases":["Tan Cuong"],"longer":[],"where":"bff7bbd7d033111f","n":160}
+{"f":"ward","ward":"Nghinh Tuong","province":"Thai Nguyen","aliases":["Nghinh Tường"],"longer":[],"where":"d3dbb7e2fc28eed8","n":172}
+{"f":"ward","ward":"Đông Kinh","province":"Lạng Sơn","aliases":["Dong Kinh"],"longer":[],"where":"6612a3f3388ec19d","n":160}
+{"f":"ward","ward":"Kỳ Lừa","province":"Lạng Sơn","aliases":["Ky Lua"],"longer":[],"where":"2402ff6c511bfd0b","n":148}
+{"f":"ward","ward":"Bang Mac","province":"Lang Son","aliases":["Bằng Mạc"],"longer":[],"where":"4be95e561c76372f","n":156}
+{"f":"ward","ward":"Mong Cai 2","province":"Quang Ninh","aliases":["Móng Cái 2"],"longer":[],"where":"cd2b79e0cd32ced5","n":164}
+{"f":"ward","ward":"Quảng Đức","province":"Quảng Ninh","aliases":["Quang Duc"],"longer":[],"where":"245121f3916eba84","n":160}
+{"f":"ward","ward":"Tam Tien","province":"Bac Ninh","aliases":["Tam Tiến"],"longer":[],"where":"efbeca22887b9ccc","n":156}
+{"f":"ward","ward":"Sa Ly","province":"Bac Ninh","aliases":["Sa Lý"],"longer":[],"where":"a3c2b5843924e9f3","n":144}
+{"f":"ward","ward":"Việt Yên","province":"Bắc Ninh","aliases":["Viet Yen"],"longer":[],"where":"d31e271b3c99e827","n":156}
+{"f":"ward","ward":"Hạp Lĩnh","province":"Bắc Ninh","aliases":["Hap Linh"],"longer":[],"where":"024837e349551ce2","n":156}
+{"f":"ward","ward":"Tan Hoa","province":"Phu Tho","aliases":["Tân Hoà"],"longer":[],"where":"268c54b218dc2bca","n":152}
+{"f":"ward","ward":"Muong Bi","province":"Phu Tho","aliases":["Mường Bi"],"longer":[],"where":"bff1f67da36162ee","n":156}
+{"f":"ward","ward":"Vân Phú","province":"Phú Thọ","aliases":["Van Phu"],"longer":[],"where":"26ad5e5c7264d35a","n":152}
+{"f":"ward","ward":"Dân Chủ","province":"Phú Thọ","aliases":["Dan Chu"],"longer":[],"where":"76d80051ba579ed0","n":152}
+{"f":"ward","ward":"Lai Dong","province":"Phu Tho","aliases":["Lai Đồng"],"longer":[],"where":"047b6fd0094abba8","n":156}
+{"f":"ward","ward":"Tam Son","province":"Phu Tho","aliases":["Tam Sơn"],"longer":[],"where":"7c32d1406e5d74ff","n":152}
+{"f":"ward","ward":"Thổ Tang","province":"Phú Thọ","aliases":["Tho Tang"],"longer":[],"where":"af961741d2a6e233","n":156}
+{"f":"ward","ward":"Trần Liễu","province":"Hải Phòng","aliases":["Tran Lieu"],"longer":[],"where":"8ba8a56bd07769eb","n":160}
+{"f":"ward","ward":"Trường Tân","province":"Hải Phòng","aliases":["Truong Tan"],"longer":[],"where":"b2c614ad62cd4623","n":164}
+{"f":"ward","ward":"Kiến An","province":"Hải Phòng","aliases":["Kien An"],"longer":[],"where":"c62ba74d55fc25f2","n":152}
+{"f":"ward","ward":"Kien Hung","province":"Hai Phong","aliases":["Kiến Hưng"],"longer":[],"where":"10da984209ecb690","n":160}
+{"f":"ward","ward":"Đại Đồng","province":"Hưng Yên","aliases":["Dai Dong"],"longer":[],"where":"76978339483b123d","n":156}
+{"f":"ward","ward":"Nghĩa Dân","province":"Hưng Yên","aliases":["Nghia Dan"],"longer":[],"where":"bf7c5f7c67e81edc","n":160}
+{"f":"ward","ward":"Than Khe","province":"Hung Yen","aliases":["Thần Khê"],"longer":[],"where":"e39c59f456c39e10","n":156}
+{"f":"ward","ward":"Nam Thai Ninh","province":"Hung Yen","aliases":["Nam Thái Ninh"],"longer":[],"where":"6e76c34239837a4e","n":176}
+{"f":"ward","ward":"Vũ Tiên","province":"Hưng Yên","aliases":["Vu Tien"],"longer":[],"where":"c33df11ccdd590a1","n":152}
+{"f":"ward","ward":"Bình Giang","province":"Ninh Bình","aliases":["Binh Giang"],"longer":[],"where":"db3e87465207c746","n":164}
+{"f":"ward","ward":"Yen Cuong","province":"Ninh Binh","aliases":["Yên Cường"],"longer":[],"where":"f0b60b18ea250927","n":160}
+{"f":"ward","ward":"Xuan Hong","province":"Ninh Binh","aliases":["Xuân Hồng"],"longer":[],"where":"5fdaba6f28d7d957","n":160}
+{"f":"ward","ward":"Gia Tường","province":"Ninh Bình","aliases":["Gia Tuong"],"longer":[],"where":"3b086e4cfdf0c349","n":160}
+{"f":"ward","ward":"Chất Bình","province":"Ninh Bình","aliases":["Chat Binh"],"longer":[],"where":"63aeb95dd6ee9829","n":160}
+{"f":"ward","ward":"Phu Xuan","province":"Thanh Hoa","aliases":["Phú Xuân"],"longer":[],"where":"fc1d7f445aa8f26b","n":156}
+{"f":"ward","ward":"Linh Son","province":"Thanh Hoa","aliases":["Linh Sơn"],"longer":[],"where":"794064ac2508c60f","n":156}
+{"f":"ward","ward":"Vĩnh Lộc","province":"Thanh Hoá","aliases":["Vinh Loc"],"longer":[],"where":"2638282d6214b031","n":156}
+{"f":"ward","ward":"Thường Xuân","province":"Thanh Hoá","aliases":["Thuong Xuan"],"longer":[],"where":"5db3d97c85dcd621","n":168}
+{"f":"ward","ward":"Hoằng Thanh","province":"Thanh Hoá","aliases":["Hoang Thanh"],"longer":[],"where":"68d76b45403b909f","n":168}
+{"f":"ward","ward":"Trung Chinh","province":"Thanh Hoa","aliases":["Trung Chính"],"longer":[],"where":"dd3b8c16d24944f6","n":168}
+{"f":"ward","ward":"Truc Lam","province":"Thanh Hoa","aliases":["Trúc Lâm"],"longer":[],"where":"171459df16089846","n":156}
+{"f":"ward","ward":"Mường Lống","province":"Nghệ An","aliases":["Muong Long"],"longer":[],"where":"468631fb666fbe1a","n":164}
+{"f":"ward","ward":"Nghĩa Lộc","province":"Nghệ An","aliases":["Nghia Loc"],"longer":[],"where":"a4ef5c4f54f73fcd","n":160}
+{"f":"ward","ward":"Tan Ky","province":"Nghe An","aliases":["Tân Kỳ"],"longer":[],"where":"4c6fba4231c56a98","n":148}
+{"f":"ward","ward":"Giai Lac","province":"Nghe An","aliases":["Giai Lạc"],"longer":[],"where":"7801256b7dbe599c","n":156}
+{"f":"ward","ward":"Phúc Lộc","province":"Nghệ An","aliases":["Phuc Loc"],"longer":[],"where":"b378c12b0ea7967c","n":156}
+{"f":"ward","ward":"Tứ Mỹ","province":"Hà Tĩnh","aliases":["Tu My"],"longer":[],"where":"652beaa78d4fe9ee","n":144}
+{"f":"ward","ward":"Huong Xuan","province":"Ha Tinh","aliases":["Hương Xuân"],"longer":[],"where":"5e3c871e9f45d479","n":164}
+{"f":"ward","ward":"Ky Anh","province":"Ha Tinh","aliases":["Kỳ Anh"],"longer":[],"where":"8627ecf8da3344ff","n":148}
+{"f":"ward","ward":"Phú Trạch","province":"Quảng Trị","aliases":["Phu Trach"],"longer":[],"where":"a5436ff675af2409","n":160}
+{"f":"ward","ward":"Trường Phú","province":"Quảng Trị","aliases":["Truong Phu"],"longer":[],"where":"03dae73de344b659","n":164}
+{"f":"ward","ward":"La Lay","province":"Quang Tri","aliases":[],"longer":[],"where":"3299c1fcc7703a78","n":78}
+{"f":"ward","ward":"Phong Thai","province":"Hue","aliases":["Phong Thái"],"longer":[],"where":"316242f7258a70eb","n":164}
+{"f":"ward","ward":"Hưng Lộc","province":"Huế","aliases":["Hung Loc"],"longer":[],"where":"f20ff043b71b6dd4","n":156}
+{"f":"ward","ward":"Hương Trà","province":"Đà Nẵng","aliases":["Huong Tra"],"longer":[],"where":"6ce5e021a130ee7b","n":160}
+{"f":"ward","ward":"Dien Ban Dong","province":"Da Nang","aliases":["Điện Bàn Đông"],"longer":[],"where":"772bf648986d8067","n":176}
+{"f":"ward","ward":"Hiệp Đức","province":"Đà Nẵng","aliases":["Hiep Duc"],"longer":[],"where":"ebbf51d2e7fa8d66","n":156}
+{"f":"ward","ward":"Tam Anh","province":"Đà Nẵng","aliases":[],"longer":[],"where":"5babe44caf5e60a6","n":80}
+{"f":"ward","ward":"Ve Giang","province":"Quang Ngai","aliases":["Vệ Giang"],"longer":[],"where":"1a41f3ddbd3eca62","n":156}
+{"f":"ward","ward":"Khánh Cường","province":"Quảng Ngãi","aliases":["Khanh Cuong"],"longer":[],"where":"79ffbcad232e8c37","n":168}
+{"f":"ward","ward":"Đăk Tô","province":"Quảng Ngãi","aliases":["Dak To"],"longer":["Dak To Kan"],"where":"2057564bb17427c3","n":376}
+{"f":"ward","ward":"Ya Ly","province":"Quảng Ngãi","aliases":[],"longer":[],"where":"e13ddec876074f35","n":76}
+{"f":"ward","ward":"Phu My Dong","province":"Gia Lai","aliases":["Phù Mỹ Đông"],"longer":[],"where":"7c1491456dbe6020","n":168}
+{"f":"ward","ward":"An Nhon Tay","province":"Gia Lai","aliases":["An Nhơn Tây"],"longer":[],"where":"24401797983f17a9","n":168}
+{"f":"ward","ward":"Đak Sơmei","province":"Gia Lai","aliases":["Dak Somei"],"longer":[],"where":"c98fd3a57df78894","n":160}
+{"f":"ward","ward":"Bau Can","province":"Gia Lai","aliases":["Bàu Cạn"],"longer":[],"where":"feb1a9d1ca473bc3","n":152}
+{"f":"ward","ward":"Nha Trang","province":"Khánh Hoà","aliases":[],"longer":["Bắc Nha Trang","Bac Nha Trang","Tây Nha Trang","Tay Nha Trang","Nam Nha Trang"],"where":"0fd67fdc92e39c9e","n":604}
+{"f":"ward","ward":"Khánh Vĩnh","province":"Khánh Hoà","aliases":["Khanh Vinh"],"longer":["Trung Khánh Vĩnh","Trung Khanh Vinh","Bắc Khánh Vĩnh","Bac Khanh Vinh","Tây Khánh Vĩnh","Tay Khanh Vinh","Nam Khánh Vĩnh","Nam Khanh Vinh"],"where":"613983340cc62b42","n":1852}
+{"f":"ward","ward":"My Son","province":"Khanh Hoa","aliases":["Mỹ Sơn"],"longer":[],"where":"0c2643ad209a020e","n":148}
+{"f":"ward","ward":"Phu Mo","province":"Dak Lak","aliases":["Phú Mỡ"],"longer":[],"where":"c6c14510fe16de46","n":148}
+{"f":"ward","ward":"Phú Hoà 1","province":"Đắk Lắk","aliases":["Phu Hoa 1"],"longer":[],"where":"fd568870e1eaf7d1","n":160}
+{"f":"ward","ward":"Cuor Dang","province":"Dak Lak","aliases":["Cuôr Đăng"],"longer":[],"where":"af3400ac518319fe","n":160}
+{"f":"ward","ward":"Hoa Son","province":"Dak Lak","aliases":["Hoà Sơn"],"longer":[],"where":"f6a2c543a738295f","n":152}
+{"f":"ward","ward":"Tiến Thành","province":"Lâm Đồng","aliases":["Tien Thanh"],"longer":[],"where":"dbbb1d6dc5989852","n":164}
+{"f":"ward","ward":"Tân Thành","province":"Lâm Đồng","aliases":["Tan Thanh"],"longer":[],"where":"c894b975aefed21d","n":160}
+{"f":"ward","ward":"Dak Wil","province":"Lam Dong","aliases":["Đắk Wil"],"longer":[],"where":"2761c470c7b8e7c8","n":152}
+{"f":"ward","ward":"2 Bao Loc","province":"Lam Dong","aliases":["2 Bảo Lộc"],"longer":[],"where":"e136bc1b9f12c4c3","n":160}
+{"f":"ward","ward":"Tà Năng","province":"Lâm Đồng","aliases":["Ta Nang"],"longer":[],"where":"6f389fa482bc9cdd","n":152}
+{"f":"ward","ward":"Đồng Xoài","province":"Đồng Nai","aliases":["Dong Xoai"],"longer":[],"where":"7b539bed87dd7acb","n":160}
+{"f":"ward","ward":"Tân Khai","province":"Đồng Nai","aliases":["Tan Khai"],"longer":[],"where":"9a0743a6eaab75a0","n":156}
+{"f":"ward","ward":"Hàng Gòn","province":"Đồng Nai","aliases":["Hang Gon"],"longer":[],"where":"fb51ddb54d475bee","n":156}
+{"f":"ward","ward":"Xuan Duong","province":"Dong Nai","aliases":["Xuân Đường"],"longer":[],"where":"69be00a709a5c63a","n":164}
+{"f":"ward","ward":"Chanh Hiep","province":"Ho Chi Minh","aliases":["Chánh Hiệp"],"longer":[],"where":"453a34d12ac2b008","n":164}
+{"f":"ward","ward":"Dĩ An","province":"Hồ Chí Minh","aliases":["Di An"],"longer":[],"where":"4138d58dde82d1b8","n":5376}
+{"f":"ward","ward":"Bàu Lâm","province":"Hồ Chí Minh","aliases":["Bau Lam"],"longer":[],"where":"18fe0b2ee786420a","n":152}
+{"f":"ward","ward":"Hiep Binh","province":"Ho Chi Minh","aliases":["Hiệp Bình"],"longer":[],"where":"2f02551b5b348915","n":160}
+{"f":"ward","ward":"Tây Thạnh","province":"Hồ Chí Minh","aliases":["Tay Thanh"],"longer":[],"where":"251f9e402a254e90","n":160}
+{"f":"ward","ward":"Chợ Quán","province":"Hồ Chí Minh","aliases":["Cho Quan"],"longer":[],"where":"6e7c7d9679552c21","n":156}
+{"f":"ward","ward":"Cu Chi","province":"Ho Chi Minh","aliases":["Củ Chi"],"longer":["Cu Chi District"],"where":"87ea76509c2d3d37","n":396}
+{"f":"ward","ward":"Tân Châu","province":"Tây Ninh","aliases":["Tan Chau"],"longer":[],"where":"64eaa7c1d5d4604a","n":156}
+{"f":"ward","ward":"Long Thuan","province":"Tay Ninh","aliases":["Long Thuận"],"longer":[],"where":"dca5cd048d17b29e","n":164}
+{"f":"ward","ward":"Thạnh Hoá","province":"Tây Ninh","aliases":["Thanh Hoa"],"longer":[],"where":"7d668d436a7f932f","n":160}
+{"f":"ward","ward":"Vam Co","province":"Tay Ninh","aliases":["Vàm Cỏ"],"longer":[],"where":"bf05923ba9133566","n":148}
+{"f":"ward","ward":"Tan Phuoc 1","province":"Dong Thap","aliases":["Tân Phước 1"],"longer":[],"where":"9ca17e9d9a89aa96","n":168}
+{"f":"ward","ward":"Tân Hương","province":"Đồng Tháp","aliases":["Tan Huong"],"longer":[],"where":"73296670f5472d4f","n":160}
+{"f":"ward","ward":"Gò Công Đông","province":"Đồng Tháp","aliases":["Go Cong Dong"],"longer":[],"where":"7606cbfc6d448e54","n":172}
+{"f":"ward","ward":"Doc Binh Kieu","province":"Dong Thap","aliases":["Đốc Binh Kiều"],"longer":[],"where":"351ba3105a0968a3","n":176}
+{"f":"ward","ward":"Giao Long","province":"Vinh Long","aliases":[],"longer":[],"where":"c47f97f34422a7c3","n":84}
+{"f":"ward","ward":"Bình Đại","province":"Vĩnh Long","aliases":["Binh Dai"],"longer":[],"where":"dbd62ef8113d8350","n":156}
+{"f":"ward","ward":"An Trường","province":"Vĩnh Long","aliases":["An Truong"],"longer":[],"where":"cab7097840697194","n":160}
+{"f":"ward","ward":"Luu Nghiep Anh","province":"Vinh Long","aliases":["Lưu Nghiệp Anh"],"longer":[],"where":"45125b64aa67a9c4","n":180}
+{"f":"ward","ward":"Trung Thành","province":"Vĩnh Long","aliases":["Trung Thanh"],"longer":[],"where":"df5433e986289187","n":168}
+{"f":"ward","ward":"Mỹ Thới","province":"An Giang","aliases":["My Thoi"],"longer":[],"where":"51eab9a1b9d65478","n":152}
+{"f":"ward","ward":"Binh My","province":"An Giang","aliases":["Bình Mỹ"],"longer":[],"where":"aaabf60a306c2484","n":152}
+{"f":"ward","ward":"Oc Eo","province":"An Giang","aliases":["Óc Eo"],"longer":[],"where":"67d80aa5d44e659f","n":144}
+{"f":"ward","ward":"Thạnh Lộc","province":"An Giang","aliases":["Thanh Loc"],"longer":[],"where":"52c8ef50e8617028","n":160}
+{"f":"ward","ward":"Phu Quoc","province":"An Giang","aliases":["Phú Quốc"],"longer":[],"where":"4853383a5da680fe","n":156}
+{"f":"ward","ward":"Trung Hưng","province":"Cần Thơ","aliases":["Trung Hung"],"longer":[],"where":"8f85060c740cae1d","n":164}
+{"f":"ward","ward":"Thạnh Hoà","province":"Cần Thơ","aliases":["Thanh Hoa"],"longer":[],"where":"b96850bb7e3debd9","n":160}
+{"f":"ward","ward":"Ho Dac Kien","province":"Can Tho","aliases":["Hồ Đắc Kiện"],"longer":[],"where":"7e48586b9665c77c","n":168}
+{"f":"ward","ward":"My Quoi","province":"Can Tho","aliases":["Mỹ Quới"],"longer":[],"where":"35d731327a1706ed","n":152}
+{"f":"ward","ward":"Vĩnh Mỹ","province":"Cà Mau","aliases":["Vinh My"],"longer":[],"where":"557b031ca69960c1","n":152}
+{"f":"ward","ward":"Sông Đốc","province":"Cà Mau","aliases":["Song Doc"],"longer":[],"where":"c3d4d5a49573f402","n":156}
+{"f":"ward","ward":"vitest","province":null,"aliases":[],"longer":[],"where":"63ae921ca9dc691a","n":78}
+{"f":"ward","ward":"@/lib/serialize","province":"Ho Chi Minh","aliases":[],"longer":[],"where":"a0bd2ac9a55a9421","n":96}
+{"f":"ward","ward":"@/lib/teachers/projection","province":"Binh Duong","aliases":[],"longer":[],"where":"dace08503dd575a2","n":116}
+{"f":"ward","ward":"is the vn-units English name — exactly these three strings","province":"","aliases":[],"longer":[],"where":"c3470fe840611922","n":182}
+{"f":"ward","ward":"Da Nang","province":" Hồ Chí Minh ","aliases":[],"longer":[],"where":"d4781f6f3a34c4e8","n":80}
+{"f":"ward","ward":"Quận 1, Ho Chi Minh","province":null,"aliases":[],"longer":[],"where":"bcb55206ad3765c1","n":104}
+{"f":"ward","ward":"leaves an unknown value exactly as before — no aliases, the two original clauses","province":"Ho Chi Minh","aliases":[],"longer":[],"where":"de5beb6b867bf858","n":226}
+{"f":"ward","ward":"province=Ho Chi Minh","province":"Binh Duong","aliases":[],"longer":[],"where":"ce021f1b2b54cade","n":106}
+{"f":"ward","ward":"Long Phước","province":" ","aliases":[],"longer":[],"where":"f63879156045d18a","n":86}
+{"f":"ward","ward":"the in-memory mirror trims like the query does","province":"Binh Duong","aliases":[],"longer":[],"where":"577e621e83b105c3","n":158}
+{"f":"ward","ward":"OR","province":"","aliases":[],"longer":[],"where":"fd692f409ea937ce","n":70}
+{"f":"ward","ward":"startsWith","province":" Hồ Chí Minh ","aliases":[],"longer":[],"where":"1765a59181fafc8c","n":86}
+{"f":"ward","ward":"d7","province":"nowhere","aliases":[],"longer":[],"where":"5db37575adf775e8","n":70}
+{"f":"ward","ward":"Phú Mỹ Hưng Midtown, Quận 7","province":"TP. Hồ Chí Minh","aliases":[],"longer":[],"where":"653387b007839bd6","n":120}
+{"f":"ward","ward":"Phú Mỹ, Quận 7","province":"Binh Duong","aliases":[],"longer":[],"where":"bbbcb150daa3f825","n":94}
+{"f":"ward","ward":"TP. Thủ Đức (P. Long Phước mới)","province":" ","aliases":[],"longer":[],"where":"e8f29f9b2a1ad54f","n":128}
+{"f":"ward","ward":"Thu Duc","province":"Hanoi","aliases":[],"longer":[],"where":"963405a58af14292","n":80}
+{"f":"ward","ward":"TP. Thủ Đức | P.Thủ Đức","province":"","aliases":[],"longer":[],"where":"5fef4341f9555198","n":112}
+{"f":"ward","ward":"Linh Xuan","province":" Hồ Chí Minh ","aliases":["Linh Xuân"],"longer":[],"where":"ec49ad33c3490ac9","n":160}
+{"f":"ward","ward":"Quận 12","province":null,"aliases":[],"longer":[],"where":"f24779370dab4333","n":80}
+{"f":"ward","ward":"An Phu Dong","province":"Hanoi","aliases":[],"longer":[],"where":"3b03fda99768243f","n":88}
+{"f":"ward","ward":"Vĩnh Lộc","province":" ","aliases":[],"longer":[],"where":"a4662ddeb944ac49","n":82}
+{"f":"ward","ward":"Tan Vinh Loc","province":"nowhere","aliases":[],"longer":[],"where":"f40343546b0ef13d","n":90}
+{"f":"ward","ward":"2","province":" ","aliases":[],"longer":[],"where":"40fb5b36c3d0f562","n":68}
+{"f":"ward","ward":"Lives in","province":"Hanoi","aliases":[],"longer":[],"where":"6e2a01603b107bf1","n":82}
+{"f":"ward","ward":"binh-chanh:Bình Chánh","province":null,"aliases":[],"longer":[],"where":"de1724dd7d15e050","n":108}
+{"f":"ward","ward":"go-vap:Gò Vấp","province":"TP. Hồ Chí Minh","aliases":[],"longer":[],"where":"dc8b8a1c6b0cfdcb","n":92}
+{"f":"ward","ward":"tan-phu:Tân Phú","province":"Binh Duong","aliases":[],"longer":[],"where":"7e47e4851044ac41","n":96}
+{"f":"ward","ward":"căn hộ thị xã Phú Mỹ","province":" ","aliases":[],"longer":[],"where":"479a7270cd5dd6eb","n":106}
+{"f":"ward","ward":"phường Phú Mỹ","province":" Hồ Chí Minh ","aliases":[],"longer":[],"where":"32be812348c0c67c","n":92}
+{"f":"ward","ward":"the curated names are HCMC’s (commit gate, 2026-10-09)","province":null,"aliases":[],"longer":[],"where":"55aee623f716df63","n":174}
+{"f":"ward","ward":" Thủ Đức ","province":"Ho Chi Minh","aliases":["Thu Duc"],"longer":["TP Thủ Đức","Thu Duc City","Quận 2 (Thủ Đức)","District 2 (Thu Duc)","Quận 9 (Thủ Đức)","District 9 (Thu Duc)"],"where":"b5a2ba834122912e","n":6676}
+{"f":"ward","ward":"Bau Bang","province":"TP. Hồ Chí Minh","aliases":["Bàu Bàng"],"longer":[],"where":"537c9bfb90b132e6","n":156}
+{"f":"ward","ward":"Chau Pha","province":"TP. Hồ Chí Minh","aliases":["Châu Pha"],"longer":[],"where":"6ee12459e1ddebb3","n":156}
+{"f":"ward","ward":"Phu Tho","province":"TP. Hồ Chí Minh","aliases":["Phú Thọ"],"longer":["Phú Thọ Hoà","Phu Tho Hoa"],"where":"03a2306dc792009b","n":576}

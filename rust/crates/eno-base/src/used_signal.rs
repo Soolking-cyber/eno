@@ -82,3 +82,32 @@ pub fn url_says_used(u: Option<&str>) -> bool {
 pub fn is_used_title(title: Option<&str>, title_vi: Option<&str>, url: Option<&str>) -> bool {
     text_says_used(title) || text_says_used(title_vi) || url_says_used(url)
 }
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+    use serde_json::Value;
+
+    /// `oracle/pure.ts` asked the TypeScript the same.
+    #[test]
+    fn as_typescript() {
+        assert!(RULES.is_some());
+        let kept = include_str!("../tests/fixtures/shared-lib-63-used.jsonl").to_owned();
+        let full = std::env::var("SHARED_LIB_63_FULL")
+            .map(|dir| std::fs::read_to_string(format!("{dir}/used.jsonl")).unwrap());
+        let (mut yes, mut no) = (0, 0);
+        for line in full.unwrap_or(kept).lines() {
+            let case: Value = serde_json::from_str(line).unwrap();
+            let (a, b, c) = (case[1].as_str(), case[2].as_str(), case[3].as_str());
+            let (got, want) = match case[0].as_str() {
+                Some("t") => (text_says_used(a), &case[2]),
+                Some("u") => (url_says_used(a), &case[2]),
+                _ => (is_used_title(a, b, c), &case[4]),
+            };
+            assert_eq!(Some(got), want.as_bool(), "{line}");
+            if got { yes += 1 } else { no += 1 }
+        }
+        assert!(yes > 200 && no > 200, "{yes} {no}");
+    }
+}
