@@ -72,8 +72,10 @@ const FILES_OF_GUEST: usize = 3;
 const MIB: usize = 1024 * 1024;
 /// How many MiB of forms are in work at a time; the next one waits, and nginx holds it. A form is there twice
 /// while it is put together. At least the largest form.
-const ROOM: usize = 128;
-/// Of these, how many requests of one person or one address; its next one waits. The site's own pages send one after the other.
+const ROOM: usize = 98;
+/// The same for whoever is not signed in, beside the other: a full one keeps no signed-in person waiting.
+const ROOM_OF_GUESTS: usize = 38;
+/// How many requests of one person or one address; its next one waits. The site's own pages send one after the other.
 const OF_ONE: usize = 2;
 /// For the whole request. Later nobody would hear the answer: the proxy in front gives up after 100 s.
 const ANSWER_WITHIN: Duration = Duration::from_secs(95);
@@ -121,6 +123,7 @@ async fn in_time<T>(
 /// Who is in work, and with how much.
 struct Hall {
     room: Arc<Semaphore>,
+    of_guests: Arc<Semaphore>,
     turns: Mutex<HashMap<String, Weak<Semaphore>>>,
 }
 
@@ -130,14 +133,21 @@ impl Hall {
     fn new() -> Self {
         Self {
             room: Arc::new(Semaphore::new(ROOM)),
+            of_guests: Arc::new(Semaphore::new(ROOM_OF_GUESTS)),
             turns: Mutex::default(),
         }
     }
 
     /// Of one person or address first: whoever waits for a turn takes no room from the others.
-    async fn enter(&self, who: &str, mib: u32) -> Result<(Permit, Permit), AcquireError> {
+    async fn enter(
+        &self,
+        who: &str,
+        guest: bool,
+        mib: u32,
+    ) -> Result<(Permit, Permit), AcquireError> {
         let turn = self.turns_of(who).acquire_owned().await?;
-        Ok((turn, self.room.clone().acquire_many_owned(mib).await?))
+        let room = if guest { &self.of_guests } else { &self.room };
+        Ok((turn, room.clone().acquire_many_owned(mib).await?))
     }
 
     fn turns_of(&self, who: &str) -> Arc<Semaphore> {
@@ -187,7 +197,7 @@ async fn take(
     };
     let who = me.as_deref().unwrap_or(ip);
     let taken = hall
-        .enter(who, weight(request.headers(), max_body(most)))
+        .enter(who, me.is_none(), weight(request.headers(), max_body(most)))
         .await
         .map_err(|error| Error::Other(error.to_string()))?;
     let body = read_bytes(request, max_body(most)).await;
@@ -221,7 +231,7 @@ async fn take(
     Ok(Json(answer?).into_response())
 }
 
-/// The MiB of [`ROOM`] a form takes: what it says of its size, else the most it may have.
+/// The MiB of its room a form takes: what it says of its size, else the most it may have.
 fn weight(headers: &HeaderMap, limit: usize) -> u32 {
     let said = headers.get(header::CONTENT_LENGTH);
     let said = said.and_then(|size| size.to_str().ok()?.parse().ok());

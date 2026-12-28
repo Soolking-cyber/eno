@@ -183,6 +183,7 @@ fn a_form_takes_room_by_its_size_and_the_largest_fits() {
         assert_eq!(weight(&headers, person), 97);
     }
     assert!(weight(&HeaderMap::new(), person) as usize <= ROOM);
+    assert!(weight(&HeaderMap::new(), guest) as usize <= ROOM_OF_GUESTS);
 }
 
 // ── A server on this machine: the storage, and the auth server ──
@@ -440,21 +441,33 @@ async fn an_answer_comes_before_the_proxy_gives_up() {
 #[tokio::test]
 async fn two_uploads_of_one_visitor_at_a_time() {
     let hall = Hall::new();
-    let first = hall.enter("a", 40).await.unwrap();
-    let second = hall.enter("a", 1).await.unwrap();
+    let first = hall.enter("a", false, 40).await.unwrap();
+    let second = hall.enter("a", false, 1).await.unwrap();
     let soon = Duration::from_millis(50);
     assert!(
-        tokio::time::timeout(soon, hall.enter("a", 1))
+        tokio::time::timeout(soon, hall.enter("a", false, 1))
             .await
             .is_err()
     );
     assert_eq!(hall.room.available_permits(), ROOM - 41);
-    drop(hall.enter("b", 80).await.unwrap());
+    drop(hall.enter("b", false, 50).await.unwrap());
     drop(first);
-    drop(hall.enter("a", 1).await.unwrap());
+    drop(hall.enter("a", false, 1).await.unwrap());
     drop(second);
-    drop(hall.enter("c", 1).await.unwrap());
+    drop(hall.enter("c", false, 1).await.unwrap());
     assert_eq!(hall.turns.lock().unwrap().len(), 1);
+}
+
+/// Two guests with the largest form: the second waits, and a person's form of any size does not.
+#[tokio::test]
+async fn guests_have_a_room_of_their_own() {
+    let hall = Hall::new();
+    let _first = hall.enter("a", true, 37).await.unwrap();
+    let soon = Duration::from_millis(50);
+    let second = hall.enter("b", true, 37);
+    assert!(tokio::time::timeout(soon, second).await.is_err());
+    let person = tokio::time::timeout(soon, hall.enter("c", false, 97)).await;
+    drop(person.unwrap().unwrap());
 }
 
 /// Made here, so that no file holds text in the shape of a token.

@@ -177,7 +177,7 @@ impl Site {
             .header("x-eno-edge", "edge")
             .header("cf-connecting-ip", ip)
             .header("content-type", "multipart/form-data; boundary=b");
-        let request = request.body(form("", false, photos).into());
+        let request = request.body(Body::from(form("", false, photos)));
         let answer = self.app.clone().oneshot(request.expect("request")).await;
         answer.expect("answer").status().as_u16()
     }
@@ -268,6 +268,7 @@ async fn without<T>(right: &str, work: impl Future<Output = T>) -> T {
 async fn seed() {
     let mut rows = vec![
         r#"DELETE FROM "StorageTombstone""#.to_owned(),
+        "DELETE FROM rl_window WHERE name = 'upload-ip'".to_owned(),
         r#"DELETE FROM "Handle" WHERE "sellerId" LIKE 'up-%'"#.to_owned(),
         r#"DELETE FROM "Seller" WHERE id LIKE 'up-%'"#.to_owned(),
     ];
@@ -407,7 +408,7 @@ async fn uploads_need_exactly_their_rights() {
             .header("cf-connecting-ip", "203.0.113.9")
             .header("authorization", format!("Bearer {}", token("c1")))
             .header("content-type", "multipart/form-data; boundary=b");
-        let request = request.body(form("c1", false, &["one", "SLOW"]).into());
+        let request = request.body(Body::from(form("c1", false, &["one", "SLOW"])));
         app.oneshot(request.expect("request")).await
     });
     for _ in 0..40 {
