@@ -470,7 +470,7 @@ impl Form {
 
 /// The value of the parameter, which may be empty; None if the header ends at its `=`. Quotes count until it is found, and in it a `;`
 /// ends it all the same.
-fn boundary(kind: &[u8]) -> Option<&[u8]> {
+pub(super) fn boundary(kind: &[u8]) -> Option<&[u8]> {
     let (mut quoted, mut escaped) = (false, false);
     let mut parameters = kind.split(|byte| {
         if escaped {
@@ -524,7 +524,10 @@ fn multipart(boundary: &[u8], body: &[u8]) -> Option<Vec<(String, Option<String>
 }
 
 /// `text.split(mark)`
-fn pieces<'a>(text: &'a [u8], mark: &'a [u8]) -> impl Iterator<Item = &'a [u8]> {
+pub(super) fn pieces<'a, 'm>(
+    text: &'a [u8],
+    mark: &'m [u8],
+) -> impl Iterator<Item = &'a [u8]> + use<'a, 'm> {
     let mut rest = Some(text);
     std::iter::from_fn(move || {
         let text = rest?;
@@ -576,7 +579,7 @@ impl<'a> Disposition<'a> {
     }
 }
 
-fn trim<'a>(text: &'a [u8], what: &[u8]) -> &'a [u8] {
+pub(super) fn trim<'a>(text: &'a [u8], what: &[u8]) -> &'a [u8] {
     let kept = |byte: &u8| !what.contains(byte);
     let start = text.iter().position(kept).unwrap_or(text.len());
     let end = text.iter().rposition(kept).map_or(start, |last| last + 1);
