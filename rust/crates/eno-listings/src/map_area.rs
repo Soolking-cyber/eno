@@ -26,6 +26,8 @@ use crate::feed_query::FeedError;
 const TTL: Duration = Duration::from_mins(5);
 /// How long names stand that were placed without the centres of wards.
 const RETRY: Duration = Duration::from_secs(10);
+/// A read that failed is the answer of all who waited for it.
+const SHARED: Duration = Duration::from_secs(1);
 /// Past this many wards a row stands on its city.
 const MAX_WARDS: usize = 400;
 
@@ -140,7 +142,7 @@ struct Unplaced {
 pub struct MapAreas {
     centres: WardCentres<Db>,
     /// Until when they stand. Held while it is read, so that one reads for all who wait.
-    unplaced: Mutex<Option<(Instant, Vec<Unplaced>)>>,
+    unplaced: Mutex<Option<(Instant, Result<Vec<Unplaced>, FeedError>)>>,
 }
 
 impl MapAreas {
@@ -187,32 +189,47 @@ impl MapAreas {
         memo: Option<&RequestMemo>,
         area: &BBox,
     ) -> Result<Vec<ListingWhere>, FeedError> {
-        let inside = |rows: &[Unplaced]| -> Vec<ListingWhere> {
-            let inside = rows.iter().filter(|row| within(area, row.lat, row.lng));
-            let named = inside.map(|row| named(&row.city, row.district.as_deref()));
-            named.collect()
-        };
         let mut kept = self.unplaced.lock().await;
-        if let Some((until, rows)) = &*kept
-            && Instant::now() <= *until
-        {
-            return Ok(inside(rows));
+        let stands = kept.as_ref().filter(|(until, _)| Instant::now() <= *until);
+        if stands.is_none() {
+            let read = self.read_unplaced(db, edition, memo).await;
+            let life = match &read {
+                Ok((_, true)) => TTL,
+                Ok((_, false)) => RETRY,
+                Err(_) => SHARED,
+            };
+            *kept = Some((Instant::now() + life, read.map(|(rows, _)| rows)));
         }
-        *kept = None;
-        let at = Instant::now();
+        let rows = match &*kept {
+            Some((_, Ok(rows))) => rows.as_slice(),
+            Some((_, Err(error))) => return Err(error.clone()),
+            None => &[],
+        };
+        let inside = rows.iter().filter(|row| within(area, row.lat, row.lng));
+        let named = inside.map(|row| named(&row.city, row.district.as_deref()));
+        Ok(named.collect())
+    }
+
+    /// `true`: with the centres of the wards.
+    async fn read_unplaced(
+        &self,
+        db: &Db,
+        edition: &EditionScope,
+        memo: Option<&RequestMemo>,
+    ) -> Result<(Vec<Unplaced>, bool), FeedError> {
         let scope = edition.scoped_listing(memo, false).await?;
         let mut sql = QueryBuilder::new(r#"SELECT l.city, l.district FROM "Listing" l WHERE "#);
         scope.and_onto(no_point()).push_sql(&mut sql, "l");
         sql.push(" GROUP BY 1, 2");
         let names: Vec<(String, Option<String>)> = sql.build_query_as().fetch_all(db).await?;
-        let as_named = names.iter().map(|(city, district)| Named {
+        let names = names.iter().map(|(city, district)| Named {
             lat: None,
             lng: None,
             city,
             district: district.as_deref(),
         });
-        let wards = self.wards_of(as_named.clone()).await;
-        let placed = as_named.filter_map(|name| {
+        let wards = self.wards_of(names.clone()).await;
+        let placed = names.filter_map(|name| {
             let place = row_place(&name, &wards)?;
             Some(Unplaced {
                 city: name.city.to_owned(),
@@ -221,11 +238,7 @@ impl MapAreas {
                 lng: place.lng,
             })
         });
-        let rows: Vec<Unplaced> = placed.collect();
-        let answer = inside(&rows);
-        let life = if wards.failed { RETRY } else { TTL };
-        *kept = Some((at + life, rows));
-        Ok(answer)
+        Ok((placed.collect(), !wards.failed))
     }
 
     /// `mapAreaWhere`: a stored point in the box, a listing without one whose area's centre is in it, and the units of a building whose

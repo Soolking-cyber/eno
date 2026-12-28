@@ -1214,14 +1214,17 @@
    "src/app/sitemaps/[file]/folder.ts": "a51f7cfaa4364a2c",
    "src/app/sitemaps/[file]/route.ts": "10eda5ad6f9f9f77",
    "src/app/sitemaps/pages.xml/build.ts": "d1e718f05727bef6",
+   "src/lib/detect-lang.ts": "ceb5498076f42a7b",
    "src/lib/edition-scope.ts": "99e7af32e51b7a84",
    "src/lib/edition.ts": "a5a4253092b68304",
    "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6",
+   "src/lib/i18n/langs.ts": "e21609049055f5e8",
    "src/lib/import-sellers.ts": "03e842cdc64e293b",
    "src/lib/lang-pinned.ts": "134816e48b41265e",
    "src/lib/listing-langs-server.ts": "1a7b07a5ced14b96",
    "src/lib/listing-langs.ts": "e9807735313f9cde",
-   "src/lib/sitemap.ts": "16ba1705184d02f1"
+   "src/lib/sitemap.ts": "16ba1705184d02f1",
+   "src/lib/translate.ts": "f3b9962fb727620b"
   }
  },
  "/api/listings/map": {
