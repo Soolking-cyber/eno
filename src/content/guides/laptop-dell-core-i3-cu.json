@@ -1,0 +1,494 @@
+{
+  "slug": "laptop-dell-core-i3-cu",
+  "title": "Laptop Dell Core i3 cũ: giá và những điều cần kiểm tra (2026)",
+  "description": "Giá laptop Dell Core i3 cũ theo đời chip, so với Dell i5, Dell i7 và HP i3, chip nào được Windows 11 hỗ trợ và những điều cần kiểm tra trước khi trả tiền.",
+  "h1": "Laptop Dell Core i3 cũ ở Việt Nam: nên mua máy nào và giá bao nhiêu",
+  "eyebrow": "Laptop cũ",
+  "intro": "Laptop Dell Core i3 cũ đáng mua nếu chip từ thế hệ 8 trở lên, đời Core i3 cũ nhất có trong danh sách bộ xử lý Windows 11 của Microsoft, kèm 8 GB RAM và ổ SSD. Trong các đời cũ hơn, i3 thế hệ 11 là lựa chọn trung dung hợp lý. Nếu cố thêm được lên i3 thế hệ 12, điểm PassMark cao hơn hẳn. Cùng số tiền đó cũng có thể mua được Core i5 đời cũ hơn, nên hãy so sánh con chip chứ đừng chỉ nhìn tem máy.",
+  "keyPoints": [
+    "**Hỏi tên chip đầy đủ.** \"Core i3\" bao gồm những máy cách nhau hơn tám thế hệ, và người bán thường không ghi mã số.",
+    "Dell i3 thế hệ 11 được rao giá {{vnd:3600000-5500000}}, theo [tin đăng trên Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3), tại thời điểm tháng 12 năm 2026.",
+    "Chip Core i3 thế hệ 6 và 7 không có trong [danh sách bộ xử lý Windows 11 của Microsoft](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-24h2-supported-intel-processors), nên chỉ coi những laptop đó là máy dùng ngắn hạn.",
+    "i3-1215U đạt 10.047 điểm còn i5-8250U đạt 5.783 điểm, theo [PassMark](https://www.cpubenchmark.net/compare/3877vs4754/Intel-i3-1115G4-vs-Intel-i3-1215U), tại thời điểm tháng 12 năm 2026. Một con i3 đời mới có thể vượt i5 đời cũ.",
+    "Kiểm tra tình trạng pin trong menu khởi động của Dell trước khi trả tiền. [Dell](https://dell.com/support/contents/en-tv/article/product-support/self-support-knowledgebase/battery-and-power/Battery) khuyên nên thay pin bị xếp mức Poor (kém) hoặc Unknown (không xác định)."
+  ],
+  "sections": [
+    {
+      "id": "used-dell-core-i3-price",
+      "title": "Laptop Dell Core i3 cũ giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn laptop Dell Core i3 cũ còn hoạt động mà chúng tôi thấy được rao từ {{vnd:1800000}} đến {{vnd:6500000}}, và mức chênh lệch chủ yếu do thế hệ chip. Máy thế hệ 13 có giá cao hơn. Đây là giá rao trên [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3), một trang rao vặt lớn của Việt Nam, tại thời điểm tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao theo thế hệ chip trên Chợ Tốt, xem ngày 27 tháng 12 năm 2026: hai trang đầu của mục [Dell i3](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3) và trang đầu của mỗi mục [Dell i5](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i5), [Dell i7](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i7) và [HP i3](https://www.chotot.com/tags/mua-ban-laptop/laptop-hp-core-i3)",
+          "headers": [
+            "Thế hệ chip",
+            "Dell Core i3",
+            "Dell Core i5",
+            "Dell Core i7",
+            "HP Core i3"
+          ],
+          "rows": [
+            [
+              "Thế hệ 4 và 5",
+              "{{vnd:1890000-2800000}}",
+              "{{vnd:1500000-2500000}}",
+              "Không thấy tin nào",
+              "{{vnd:1189000-1800000}}"
+            ],
+            [
+              "Thế hệ 6 và 7",
+              "{{vnd:1800000-3200000}}",
+              "{{vnd:1750000-4900000}}",
+              "Không thấy tin nào",
+              "{{vnd:700000-2500000}}"
+            ],
+            [
+              "Thế hệ 8",
+              "{{vnd:1950000-4500000}}",
+              "{{vnd:3650000-5500000}}",
+              "{{vnd:5500000}} (một tin đăng)",
+              "{{vnd:1900000-3700000}}"
+            ],
+            [
+              "Thế hệ 10",
+              "{{vnd:3500000-4800000}}",
+              "{{vnd:5000000-7900000}}",
+              "{{vnd:5300000-7900000}}",
+              "{{vnd:2500000-5900000}}"
+            ],
+            [
+              "Thế hệ 11",
+              "{{vnd:3600000-5500000}}",
+              "{{vnd:5900000-8500000}}",
+              "{{vnd:7500000-13500000}}",
+              "{{vnd:5000000-6600000}}"
+            ],
+            [
+              "Thế hệ 12",
+              "{{vnd:6500000}} (một tin đăng)",
+              "{{vnd:8000000-9500000}}",
+              "{{vnd:11600000}} (một tin đăng)",
+              "{{vnd:6200000}} (một tin đăng)"
+            ],
+            [
+              "Thế hệ 13",
+              "{{vnd:7800000-9500000}}",
+              "{{vnd:8600000-10500000}}",
+              "{{vnd:15900000-16600000}}",
+              "{{vnd:7900000}} (một tin đăng)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Đây là một mẫu nhỏ về giá người bán đưa ra, không phải giá người mua trả sau cùng. Chúng tôi đã bỏ qua các tin không cho biết thế hệ chip, một máy Dell i3 hỏng pin, cùng các dòng gaming, XPS và Precision. RAM và ổ cứng khác nhau trong cùng một hàng, và những máy rẻ nhất thường chỉ có 4 GB RAM."
+        },
+        {
+          "type": "h3",
+          "text": "Khi nào thì máy cũ bị coi là quá đắt?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy so i3 thế hệ 13 với một laptop mới trước khi trả tiền. Một chiếc Dell Pro 15 Essential mới với Core i3-100U, 8 GB RAM và SSD 512 GB được rao ở Quận 6 với giá {{vnd:12900000}}, theo [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3?page=2), tại thời điểm tháng 12 năm 2026. Giá máy cũ càng gần mức đó thì pin mới và bảo hành đầy đủ càng đáng giá."
+        }
+      ]
+    },
+    {
+      "id": "which-generation",
+      "title": "Nên mua Core i3 thế hệ nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mua thế hệ 11 nếu ngân sách eo hẹp, thế hệ 12 nếu cố thêm được, và coi thế hệ 8 là mức tối thiểu. Các chữ số sau \"i3-\" cho biết thế hệ: i3-8130U là thế hệ 8, i3-1005G1 là thế hệ 10, i3-1115G4 là thế hệ 11 và i3-1215U là thế hệ 12."
+        },
+        {
+          "type": "table",
+          "caption": "Các mẫu Dell thấy ở từng thế hệ trên [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3) vào tháng 12 năm 2026, đối chiếu với [danh sách bộ xử lý của Microsoft](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-24h2-supported-intel-processors)",
+          "headers": [
+            "Thế hệ",
+            "Tên chip cần tìm",
+            "Mẫu Dell đã thấy",
+            "Có trong danh sách Windows 11?"
+          ],
+          "rows": [
+            [
+              "Thế hệ 4 và 5",
+              "i3-4005U, i3-5005U",
+              "Dell 3558",
+              "Không"
+            ],
+            [
+              "Thế hệ 6 và 7",
+              "i3-6006U, i3-7020U",
+              "Inspiron 3467, Vostro 3468",
+              "Không"
+            ],
+            [
+              "Thế hệ 8",
+              "i3-8130U",
+              "Inspiron 5570, Inspiron 5370",
+              "Có"
+            ],
+            [
+              "Thế hệ 10",
+              "i3-1005G1, i3-10110U",
+              "Inspiron 5593, Inspiron 3501, Inspiron 5391",
+              "Có"
+            ],
+            [
+              "Thế hệ 11",
+              "i3-1115G4",
+              "Inspiron 3511, Vostro 3500, Latitude 3520",
+              "Có"
+            ],
+            [
+              "Thế hệ 12",
+              "i3-1215U",
+              "Vostro 3520",
+              "Có"
+            ],
+            [
+              "Thế hệ 13",
+              "i3-1305U",
+              "Vostro 3530",
+              "Có"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bước nhảy ở thế hệ 12 rất lớn. i3-1115G4 có 2 nhân và đạt 5.794 điểm, còn i3-1215U có 6 nhân và đạt 10.047 điểm, theo [PassMark](https://www.cpubenchmark.net/compare/3877vs4754/Intel-i3-1115G4-vs-Intel-i3-1215U), tại thời điểm tháng 12 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Dell i3 đời cũ có chạy được Windows 11 không?"
+        },
+        {
+          "type": "p",
+          "text": "Nếu chip cũ hơn thế hệ 8 thì không được Microsoft hỗ trợ. Windows 11 còn cần ít nhất 4 GB RAM, 64 GB bộ nhớ lưu trữ và chip bảo mật TPM 2.0, theo [Microsoft](https://www.microsoft.com/en-us/windows/windows-11-specifications). Nếu người bán cho bạn xem Windows 11 chạy trên i3-6006U hoặc i3-7020U, chiếc laptop đó nằm ngoài danh sách được hỗ trợ."
+        },
+        {
+          "type": "p",
+          "text": "Windows 10 chỉ là giải pháp tạm. Hệ điều hành này đã hết hỗ trợ vào ngày 14 tháng 10 năm 2025, và [các bản cập nhật mở rộng của Microsoft cho người dùng cá nhân](https://www.microsoft.com/en-us/windows/extended-security-updates) kéo dài đến ngày 12 tháng 10 năm 2027. Laptop phải chạy Windows 10 phiên bản 22H2 và bạn phải đăng ký tham gia cho máy."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Tên mẫu máy không cho biết chip bên trong",
+          "text": "Một chiếc Inspiron 3511 được rao {{vnd:2590000}} mà phần cấu hình chỉ ghi \"Core i3\", còn một chiếc khác giá {{vnd:5500000}} thì ghi rõ i3-1115G4, theo [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3), tại thời điểm tháng 12 năm 2026. Hãy xin ảnh chụp màn hình \"Giới thiệu\" (About) của Windows trước khi đi xem máy."
+        }
+      ]
+    },
+    {
+      "id": "i3-i5-i7-or-hp",
+      "title": "Nên mua Dell i3, i5, i7 hay chuyển sang HP i3?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chọn theo thế hệ trước, rồi mới đến i3, i5 hay i7. Để soạn văn bản, làm bảng tính, lướt web và gọi video, một chiếc i3 đời gần đây với 8 GB RAM là lựa chọn hợp lý. Hãy chi thêm cho i5 hoặc i7 nếu bạn dựng video, viết phần mềm hoặc mở nhiều chương trình cùng lúc."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Dell Core i5 cũ:** i5 thế hệ 8 có giá gần bằng i3 thế hệ 11. i5-8250U đạt 5.783 điểm và i3-1115G4 đạt 5.794 điểm, theo [PassMark](https://www.cpubenchmark.net/compare/3877vs3042vs4754vs3223/Intel-i3-1115G4-vs-Intel-i5-8250U-vs-Intel-i3-1215U-vs-Intel-i3-8130U), tại thời điểm tháng 12 năm 2026. Con i5 có 4 nhân so với 2 nhân, còn con i3 nhanh hơn khi chạy một tác vụ đơn lẻ. Ở mức giá đó, hãy để pin và tình trạng máy quyết định.",
+            "**Dell Core i7 cũ:** một chiếc Latitude 7490 thế hệ 8 được rao {{vnd:5500000}} ở Gò Vấp, theo [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i7), tại thời điểm tháng 12 năm 2026. Tem i7 không biến laptop cũ thành mới, nên hãy kiểm tra pin, màn hình và bản lề kỹ như với máy i3.",
+            "**HP Core i3 cũ:** khoảng giá trùng với Dell ở hầu hết các thế hệ, nên riêng thương hiệu không phải lý do để trả thêm tiền. Một chiếc HP 240 G9 với i3-1215U, 8 GB và 512 GB được rao {{vnd:6200000}} ở Thủ Đức, theo [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-hp-core-i3), tại thời điểm tháng 12 năm 2026."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Inspiron, Vostro hay Latitude?"
+        },
+        {
+          "type": "p",
+          "text": "Inspiron là dòng gia đình của Dell, Vostro từng là dòng cho doanh nghiệp nhỏ và Latitude là dòng doanh nghiệp chính. Hai laptop cùng chip vẫn có thể khác nhau về cổng kết nối, màn hình và vỏ máy, nên hãy so sánh từng máy cụ thể. Bài hướng dẫn [Dell Inspiron hay Vostro](/huong-dan/nen-mua-dell-inspiron-hay-vostro) nói về hai dòng đầu, còn bài [14 hay 15,6 inch](/huong-dan/nen-mua-laptop-14-inch-hay-15-6-inch) nói về kích thước và trọng lượng."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy",
+      "title": "Mua laptop Dell Core i3 cũ ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Mua ở cửa hàng nếu bạn muốn có bảo hành bằng văn bản, hoặc mua của cá nhân nếu bạn tự kiểm tra được máy và chấp nhận rủi ro. Giá và điều kiện dưới đây lấy từ từng trang, tại thời điểm tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Những nơi có thể tìm mua, xem ngày 27 tháng 12 năm 2026. eno.vn là đơn vị xuất bản bài hướng dẫn này.",
+          "headers": [
+            "Nơi mua",
+            "Giá Dell i3 đã thấy",
+            "Quyền lợi được nêu",
+            "Phù hợp với",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3)",
+              "{{vnd:3600000-5500000}} cho thế hệ 11",
+              "Tùy từng người bán",
+              "Người mua có thể gặp người bán và thử máy",
+              "Một chế độ bảo hành chung cho mọi người bán"
+            ],
+            [
+              "[CellphoneS](https://cellphones.com.vn/laptop-dell-inspiron-15-3511-p112f001cbl-cu-xuoc-can.html)",
+              "{{vnd:5090000}} cho một chiếc Inspiron 3511 xước cấn, i3-1115G4, 4 GB, 256 GB",
+              "6 tháng, và đổi máy trong vòng 30 ngày nếu có lỗi phần cứng do nhà sản xuất",
+              "Người mua muốn mua ở chuỗi cửa hàng và có hóa đơn",
+              "Máy này đã hết hàng khi chúng tôi xem"
+            ],
+            [
+              "[2Handland](https://2handland.com/category/laptop-core-i3-cu)",
+              "{{vnd:2300000}} cho một chiếc Inspiron 3493, i3-1005G1, 4 GB, 240 GB",
+              "3 đến 6 tháng",
+              "So sánh laptop i3 của nhiều hãng",
+              "Ít mẫu Dell trên trang chúng tôi xem"
+            ],
+            [
+              "[Hiền Laptop](https://hienlaptop.com/laptop-dell-cu)",
+              "{{vnd:4200000}} cho một chiếc Vostro 3580, i3-8145U, 8 GB",
+              "Trang danh sách không ghi thời hạn",
+              "Người mua muốn thấy ngay chip và RAM",
+              "Thời hạn bảo hành cụ thể, nên hãy hỏi trước"
+            ],
+            [
+              "[Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/laptop-cu/laptop-dell-cu)",
+              "Trang chúng tôi xem không ghi máy i3 nào",
+              "6 đến 12 tháng, và đổi máy trong vòng 30 ngày nếu có lỗi phần cứng",
+              "Người đang xem cả máy i5 cũ",
+              "Tên chip trên hầu hết tiêu đề tin"
+            ],
+            [
+              "[eno.vn](/c/electronics) (trang của chúng tôi)",
+              "Tùy từng tin đăng",
+              "Tùy người bán hoặc cửa hàng",
+              "Nhắn tin với người bán qua chat, có dịch hai chiều",
+              "Thanh toán và giao hàng ngay trong chat: bạn tự thỏa thuận cả hai với người bán"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[CellphoneS](/sellers/cmt78nvif0000gpq48kvzmxjw) cũng là đối tác chính thức của eno.vn. Khi đã biết mình cần thế hệ chip và mức RAM nào, hãy xem thêm mục [điện thoại và đồ điện tử trên eno.vn](/c/electronics) bên cạnh các trang ở trên, rồi gửi cho người bán những câu hỏi ở phần tiếp theo."
+        },
+        {
+          "type": "h3",
+          "text": "Đổi ý thì có trả lại laptop cũ được không?"
+        },
+        {
+          "type": "p",
+          "text": "Thường chỉ được khi chịu mất phí, nên hãy hỏi trước khi trả tiền. CellphoneS ghi mức trừ 15% với hàng cũ không lỗi được trả lại trong vòng 30 ngày, theo [trang bảo hành và đổi trả](https://cellphones.com.vn/chinh-sach-bao-hanh) của họ, tại thời điểm tháng 12 năm 2026. Hãy xác nhận với cửa hàng xem laptop của bạn áp dụng quy định nào."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-paying",
+      "title": "Cần kiểm tra gì trước khi mua laptop Dell cũ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kiểm tra trực tiếp chip, pin, RAM và menu khởi động trước khi chuyển bất kỳ khoản tiền nào. Hãy dành đủ thời gian để khởi động lại máy ít nhất một lần."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Đối chiếu chip và RAM",
+              "text": "Mở Cài đặt (Settings), chọn Hệ thống (System), rồi Giới thiệu (About). Tên bộ xử lý và dung lượng RAM đã lắp phải khớp với tin đăng. Nếu người bán không giải thích được điểm khác biệt, đừng mua."
+            },
+            {
+              "title": "Xem tình trạng pin",
+              "text": "Khởi động lại máy và nhấn F2 liên tục, rồi tìm mục Battery Health trong Overview hoặc General. [Dell](https://dell.com/support/contents/en-tv/article/product-support/self-support-knowledgebase/battery-and-power/Battery) cho biết mức Fair nghĩa là pin sắp hết tuổi thọ sử dụng."
+            },
+            {
+              "title": "Bảo đảm menu khởi động không bị khóa",
+              "text": "Nếu nhấn F2 mà máy đòi mật khẩu người bán không biết, đừng mua. Đó là dấu hiệu thường gặp của laptop công ty cũ chưa được gỡ quyền quản lý đúng cách."
+            },
+            {
+              "title": "Chạy báo cáo pin",
+              "text": "Trong Command Prompt, gõ powercfg /batteryreport rồi mở tệp vừa được tạo. So sánh dung lượng khi sạc đầy với dung lượng thiết kế."
+            },
+            {
+              "title": "Đối chiếu Service Tag",
+              "text": "Đọc mã Service Tag ở mặt đáy và so với mã trong menu khởi động. Nhập mã này vào trang hỗ trợ của Dell để xem mẫu máy và thời hạn bảo hành còn lại, nếu có."
+            },
+            {
+              "title": "Thử mọi bộ phận bạn sẽ dùng đến",
+              "text": "Thử từng phím, bàn di chuột, từng cổng USB, camera, loa, Wi-Fi và bộ sạc. Mở và gập nắp máy từ từ để kiểm tra bản lề, và tìm điểm chết trên nền màn hình trắng."
+            },
+            {
+              "title": "Yêu cầu ghi điều kiện bằng văn bản",
+              "text": "Hỏi thời hạn bảo hành, phạm vi bảo hành và pin có được bảo hành không. Giữ biên nhận có ghi mã Service Tag."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Pin phồng",
+          "text": "Bàn di chuột bị đội lên hoặc đáy máy không còn nằm phẳng có thể là dấu hiệu pin phồng. [Dell](https://dell.com/support/contents/en-tv/article/product-support/self-support-knowledgebase/battery-and-power/Battery) khuyên ngừng dùng laptop có pin phồng."
+        },
+        {
+          "type": "p",
+          "text": "Nếu người bán đòi đặt cọc khi bạn chưa xem máy, hãy đọc [cách kiểm tra người bán trước khi trả tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien) trước đã."
+        }
+      ]
+    },
+    {
+      "id": "ram-and-ssd",
+      "title": "4 GB RAM có đủ không, hay nên nâng cấp?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy nhắm đến 8 GB. Windows 11 cần tối thiểu 4 GB, theo [Microsoft](https://www.microsoft.com/en-us/windows/windows-11-specifications), nên mức đó còn lại rất ít để vừa mở trình duyệt vừa gọi video."
+        },
+        {
+          "type": "p",
+          "text": "Laptop 4 GB vẫn có thể đáng mua nếu còn khe RAM trống. Chiếc Inspiron 3511 do CellphoneS bán có 4 GB, một khe trống và hỗ trợ tối đa 16 GB, theo [trang sản phẩm](https://cellphones.com.vn/laptop-dell-inspiron-15-3511-p112f001cbl-cu-xuoc-can.html), tại thời điểm tháng 12 năm 2026. Hãy hỏi giá thanh RAM lắp thêm trước, rồi cộng vào giá rao khi so sánh."
+        },
+        {
+          "type": "p",
+          "text": "Tránh laptop vẫn chạy bằng ổ cứng HDD, trừ khi giá đủ thấp để bạn lắp thêm SSD. Một số tin rất rẻ có giá thấp chính vì lý do này."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá bán thực tế.** Chúng tôi chỉ xem giá rao, còn số tiền bạn trả tùy vào tình trạng máy và việc mặc cả.",
+            "**Chi phí sửa chữa.** Giá pin, màn hình và bản lề khác nhau theo mẫu máy, nên hãy cầm sẵn mã Service Tag khi hỏi tiệm sửa chữa.",
+            "**Đồ điện tử cũ khác.** Xem [nơi mua đồ điện tử cũ ở Việt Nam](/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin).",
+            "**Laptop bán không kèm Windows.** Xem [laptop dùng DOS, không có Windows](/huong-dan/laptop-free-dos-co-nen-mua)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "\"Xước cấn\" trong tin bán laptop Dell cũ nghĩa là gì?",
+      "a": "Cụm từ này mô tả ngoại hình của laptop, và mỗi cửa hàng tự đặt cách phân loại riêng. CellphoneS mô tả chiếc Inspiron 3511 xước cấn của họ là máy khách trả lại, có vết cấn nhẹ trên thân máy và mặt kính màn hình, đồng thời cho biết một số máy có thể đã từng sửa chữa hoặc có thời lượng pin ngắn hơn máy mới, tại thời điểm tháng 12 năm 2026. Hãy xin ảnh của đúng chiếc máy bạn sẽ nhận."
+    },
+    {
+      "q": "Laptop Dell Core i3 cũ có đủ dùng cho sinh viên không?",
+      "a": "Có, nếu dùng để soạn văn bản, làm bảng tính, tra cứu trên mạng và học trực tuyến, với điều kiện máy có chip từ thế hệ 8 trở lên, 8 GB RAM và ổ SSD. Máy không hợp với thiết kế 3D, dựng video nặng hoặc game mới. Hãy xem danh sách phần mềm của ngành học trước khi mua, vì một số chương trình cần nhiều RAM hơn hoặc cần card đồ họa rời."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Windows 11, version 24H2 supported Intel processors",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-24h2-supported-intel-processors"
+    },
+    {
+      "title": "Windows 11 specifications and system requirements",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/windows/windows-11-specifications"
+    },
+    {
+      "title": "Windows 10 Extended Security Updates",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/windows/extended-security-updates"
+    },
+    {
+      "title": "Windows 10 support has ended on October 14, 2025",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/windows-10-support-has-ended-on-october-14-2025-2ca8b313-1946-43d3-b55c-2b95b107f281"
+    },
+    {
+      "title": "Check laptop battery health: test battery condition on Windows",
+      "publisher": "Dell",
+      "url": "https://dell.com/support/contents/en-tv/article/product-support/self-support-knowledgebase/battery-and-power/Battery"
+    },
+    {
+      "title": "Intel i3-1115G4 vs Intel i3-1215U",
+      "publisher": "PassMark",
+      "url": "https://www.cpubenchmark.net/compare/3877vs4754/Intel-i3-1115G4-vs-Intel-i3-1215U"
+    },
+    {
+      "title": "Intel i3-1115G4 vs i5-8250U vs i3-1215U",
+      "publisher": "PassMark",
+      "url": "https://www.cpubenchmark.net/compare/3877vs3042vs4754vs3223/Intel-i3-1115G4-vs-Intel-i5-8250U-vs-Intel-i3-1215U-vs-Intel-i3-8130U"
+    },
+    {
+      "title": "Dell Core i3 laptop listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3"
+    },
+    {
+      "title": "Dell Core i3 laptop listings, page 2",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3?page=2"
+    },
+    {
+      "title": "Dell Core i5 laptop listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i5"
+    },
+    {
+      "title": "Dell Core i7 laptop listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i7"
+    },
+    {
+      "title": "HP Core i3 laptop listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-hp-core-i3"
+    },
+    {
+      "title": "Used Dell Inspiron 15 3511 P112F001CBL, dented",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/laptop-dell-inspiron-15-3511-p112f001cbl-cu-xuoc-can.html"
+    },
+    {
+      "title": "Warranty and returns policy",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/chinh-sach-bao-hanh"
+    },
+    {
+      "title": "Used Core i3 laptops",
+      "publisher": "2Handland",
+      "url": "https://2handland.com/category/laptop-core-i3-cu"
+    },
+    {
+      "title": "Used Dell laptops",
+      "publisher": "Hiền Laptop",
+      "url": "https://hienlaptop.com/laptop-dell-cu"
+    },
+    {
+      "title": "Used Dell laptops",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/may-cu/laptop-cu/laptop-dell-cu"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-27",
+  "images": {
+    "hero": {
+      "id": "bde35094c52a700c24d83d73c4784da36d0f4098610ab8271ce3f6e6394e4190",
+      "w": 1672,
+      "h": 941,
+      "alt": "Một chiếc laptop được bao quanh bởi hình minh họa bộ xử lý, các thanh RAM, ổ SSD, kính lúp và những đồng xu.",
+      "caption": "Cân nhắc giá, linh kiện và tình trạng máy khi chọn laptop cũ."
+    },
+    "figures": [
+      {
+        "id": "1ddc89bbe811c7036edf2bcc0381f95027d5bb000efc54ee5dad59b55d4ea1cc",
+        "w": 1448,
+        "h": 1086,
+        "after": "checks-before-paying",
+        "alt": "Một chiếc laptop màn hình trống được bao quanh bởi hình minh họa cận cảnh bản lề, pin, bàn phím và các cổng kết nối.",
+        "caption": "Các bộ phận cần kiểm tra trước khi mua laptop cũ."
+      }
+    ]
+  }
+}

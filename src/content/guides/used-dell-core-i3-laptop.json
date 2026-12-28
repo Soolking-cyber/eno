@@ -1,0 +1,494 @@
+{
+  "slug": "used-dell-core-i3-laptop",
+  "title": "Used Dell Core i3 laptop: prices and what to check (2026)",
+  "description": "Used Dell Core i3 prices by chip generation, set beside Dell i5, Dell i7 and HP i3, plus which chips Windows 11 supports and the checks to make before paying.",
+  "h1": "Used Dell Core i3 laptops in Vietnam: which one to buy and what to pay",
+  "eyebrow": "Used laptops",
+  "intro": "A used Dell Core i3 laptop is worth buying if its chip is 8th generation or newer, the oldest Core i3 on Microsoft's Windows 11 processor list, and it has 8 GB of RAM and an SSD. Of the older ones, an 11th-generation i3 is the sensible middle choice. If you can stretch to a 12th-generation i3, it scores far higher in PassMark's test. The same money can also buy an older Core i5, so compare the chip and not only the badge.",
+  "keyPoints": [
+    "**Ask for the full chip name.** \"Core i3\" covers machines more than eight generations apart, and sellers often leave the number out.",
+    "An 11th-generation Dell i3 was advertised at {{vnd:3600000-5500000}}, according to [Chợ Tốt listings](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3), as of December 2026.",
+    "6th and 7th-generation Core i3 chips are not on [Microsoft's Windows 11 processor list](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-24h2-supported-intel-processors), so treat those laptops as short-term buys.",
+    "An i3-1215U scores 10,047 and an i5-8250U scores 5,783, according to [PassMark](https://www.cpubenchmark.net/compare/3877vs4754/Intel-i3-1115G4-vs-Intel-i3-1215U), as of December 2026. A newer i3 can beat an older i5.",
+    "Check battery health in the Dell start-up menu before you pay. [Dell](https://dell.com/support/contents/en-tv/article/product-support/self-support-knowledgebase/battery-and-power/Battery) recommends replacing a battery rated Poor or Unknown."
+  ],
+  "sections": [
+    {
+      "id": "used-dell-core-i3-price",
+      "title": "How much does a used Dell Core i3 laptop cost?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most working used (cũ) Dell Core i3 laptops we saw were advertised between {{vnd:1800000}} and {{vnd:6500000}}, and the chip's generation explains most of the gap. 13th-generation machines cost more. These are asking prices on [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3), a large Vietnamese classifieds site, as of December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Asking prices by chip generation on Chợ Tốt, read on 27 December 2026: the first two pages of [Dell i3](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3) and the first page each of [Dell i5](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i5), [Dell i7](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i7) and [HP i3](https://www.chotot.com/tags/mua-ban-laptop/laptop-hp-core-i3)",
+          "headers": [
+            "Chip generation",
+            "Dell Core i3",
+            "Dell Core i5",
+            "Dell Core i7",
+            "HP Core i3"
+          ],
+          "rows": [
+            [
+              "4th and 5th",
+              "{{vnd:1890000-2800000}}",
+              "{{vnd:1500000-2500000}}",
+              "None seen",
+              "{{vnd:1189000-1800000}}"
+            ],
+            [
+              "6th and 7th",
+              "{{vnd:1800000-3200000}}",
+              "{{vnd:1750000-4900000}}",
+              "None seen",
+              "{{vnd:700000-2500000}}"
+            ],
+            [
+              "8th",
+              "{{vnd:1950000-4500000}}",
+              "{{vnd:3650000-5500000}}",
+              "{{vnd:5500000}} (one listing)",
+              "{{vnd:1900000-3700000}}"
+            ],
+            [
+              "10th",
+              "{{vnd:3500000-4800000}}",
+              "{{vnd:5000000-7900000}}",
+              "{{vnd:5300000-7900000}}",
+              "{{vnd:2500000-5900000}}"
+            ],
+            [
+              "11th",
+              "{{vnd:3600000-5500000}}",
+              "{{vnd:5900000-8500000}}",
+              "{{vnd:7500000-13500000}}",
+              "{{vnd:5000000-6600000}}"
+            ],
+            [
+              "12th",
+              "{{vnd:6500000}} (one listing)",
+              "{{vnd:8000000-9500000}}",
+              "{{vnd:11600000}} (one listing)",
+              "{{vnd:6200000}} (one listing)"
+            ],
+            [
+              "13th",
+              "{{vnd:7800000-9500000}}",
+              "{{vnd:8600000-10500000}}",
+              "{{vnd:15900000-16600000}}",
+              "{{vnd:7900000}} (one listing)"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "This is a small sample of what sellers ask, not what buyers finally pay. We left out listings that did not reveal the generation, one Dell i3 with a dead battery, and gaming, XPS and Precision models. RAM and storage differ within each row, and the cheapest machines often have only 4 GB of RAM."
+        },
+        {
+          "type": "h3",
+          "text": "When is a used one too expensive?"
+        },
+        {
+          "type": "p",
+          "text": "Compare a 13th-generation i3 with a new laptop before you pay. A new Dell Pro 15 Essential with a Core i3-100U, 8 GB of RAM and a 512 GB SSD was advertised in District 6 at {{vnd:12900000}}, according to [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3?page=2), as of December 2026. The closer a used price gets to that, the more a new battery and a full warranty are worth."
+        }
+      ]
+    },
+    {
+      "id": "which-generation",
+      "title": "Which Core i3 generation should you buy?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Buy 11th generation if the budget is tight, 12th if you can stretch, and treat 8th as the minimum. The digits after \"i3-\" tell you the generation: i3-8130U is 8th, i3-1005G1 is 10th, i3-1115G4 is 11th and i3-1215U is 12th."
+        },
+        {
+          "type": "table",
+          "caption": "Dell models seen with each generation on [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3) in December 2026, checked against [Microsoft's processor list](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-24h2-supported-intel-processors)",
+          "headers": [
+            "Generation",
+            "Chip names to look for",
+            "Dell models seen",
+            "On the Windows 11 list?"
+          ],
+          "rows": [
+            [
+              "4th and 5th",
+              "i3-4005U, i3-5005U",
+              "Dell 3558",
+              "No"
+            ],
+            [
+              "6th and 7th",
+              "i3-6006U, i3-7020U",
+              "Inspiron 3467, Vostro 3468",
+              "No"
+            ],
+            [
+              "8th",
+              "i3-8130U",
+              "Inspiron 5570, Inspiron 5370",
+              "Yes"
+            ],
+            [
+              "10th",
+              "i3-1005G1, i3-10110U",
+              "Inspiron 5593, Inspiron 3501, Inspiron 5391",
+              "Yes"
+            ],
+            [
+              "11th",
+              "i3-1115G4",
+              "Inspiron 3511, Vostro 3500, Latitude 3520",
+              "Yes"
+            ],
+            [
+              "12th",
+              "i3-1215U",
+              "Vostro 3520",
+              "Yes"
+            ],
+            [
+              "13th",
+              "i3-1305U",
+              "Vostro 3530",
+              "Yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The jump at the 12th generation is large. The i3-1115G4 has 2 cores and scores 5,794, while the i3-1215U has 6 cores and scores 10,047, according to [PassMark](https://www.cpubenchmark.net/compare/3877vs4754/Intel-i3-1115G4-vs-Intel-i3-1215U), as of December 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Can an older Dell i3 run Windows 11?"
+        },
+        {
+          "type": "p",
+          "text": "Not with Microsoft's support if the chip is older than the 8th generation. Windows 11 also needs at least 4 GB of RAM, 64 GB of storage and a TPM 2.0 security chip, according to [Microsoft](https://www.microsoft.com/en-us/windows/windows-11-specifications). If a seller shows you Windows 11 on an i3-6006U or i3-7020U, that laptop is outside the supported list."
+        },
+        {
+          "type": "p",
+          "text": "Windows 10 is only a stopgap. Its support ended on 14 October 2025, and [Microsoft's extended updates for consumers](https://www.microsoft.com/en-us/windows/extended-security-updates) run until 12 October 2027. The laptop needs Windows 10 version 22H2 and you have to enrol it."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "The model name does not tell you the chip",
+          "text": "One Inspiron 3511 was listed at {{vnd:2590000}} with only \"Core i3\" in the specification, and another at {{vnd:5500000}} with the i3-1115G4 named, according to [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3), as of December 2026. Ask for a photo of the Windows \"About\" screen before you travel to see a laptop."
+        }
+      ]
+    },
+    {
+      "id": "i3-i5-i7-or-hp",
+      "title": "Should you buy a Dell i3, i5 or i7, or an HP i3 instead?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Choose by generation first and by i3, i5 or i7 second. For documents, spreadsheets, browsing and video calls, a recent i3 with 8 GB of RAM is a reasonable choice. Pay for an i5 or i7 if you edit video, write software or keep many programs open."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Used Dell Core i5:** an 8th-generation i5 costs about the same as an 11th-generation i3. The i5-8250U scores 5,783 and the i3-1115G4 scores 5,794, according to [PassMark](https://www.cpubenchmark.net/compare/3877vs3042vs4754vs3223/Intel-i3-1115G4-vs-Intel-i5-8250U-vs-Intel-i3-1215U-vs-Intel-i3-8130U), as of December 2026. The i5 has 4 cores against 2, while the i3 is faster on a single task. At that price, let battery and condition decide.",
+            "**Used Dell Core i7:** an 8th-generation Latitude 7490 was advertised at {{vnd:5500000}} in Go Vap, according to [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i7), as of December 2026. The i7 badge does not make an old laptop new, so check the battery, screen and hinges as strictly as on an i3.",
+            "**Used HP Core i3:** the price ranges overlap with Dell's in most generations, so the brand alone is no reason to pay more. An HP 240 G9 with an i3-1215U, 8 GB and 512 GB was advertised at {{vnd:6200000}} in Thu Duc, according to [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-hp-core-i3), as of December 2026."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Inspiron, Vostro or Latitude?"
+        },
+        {
+          "type": "p",
+          "text": "Inspiron is Dell's home line, Vostro was its small-business line and Latitude its main business line. Two laptops with the same chip can differ in ports, screen and case, so compare the actual machines. Our guide to [Dell Inspiron or Vostro](/guides/dell-inspiron-vs-vostro) covers the first two, and [14 or 15.6 inches](/guides/14-inch-vs-15-6-inch-laptop) covers size and weight."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy",
+      "title": "Where can you buy a used Dell Core i3 laptop?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Buy from a shop if you want a written warranty, or from a private seller if you can test the laptop yourself and accept the risk. The prices and terms below come from each site, as of December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Places to look, read on 27 December 2026. eno.vn is the publisher of this guide.",
+          "headers": [
+            "Where",
+            "Dell i3 price seen",
+            "Protection stated",
+            "Suits",
+            "What it lacks"
+          ],
+          "rows": [
+            [
+              "[Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3)",
+              "{{vnd:3600000-5500000}} for 11th generation",
+              "Depends on each seller",
+              "Buyers who can meet the seller and test the laptop",
+              "One standard warranty across sellers"
+            ],
+            [
+              "[CellphoneS](https://cellphones.com.vn/laptop-dell-inspiron-15-3511-p112f001cbl-cu-xuoc-can.html)",
+              "{{vnd:5090000}} for a dented Inspiron 3511, i3-1115G4, 4 GB, 256 GB",
+              "6 months, and exchange within 30 days for a manufacturer's hardware fault",
+              "Buyers who want a chain shop and an invoice",
+              "That unit was out of stock when we looked"
+            ],
+            [
+              "[2Handland](https://2handland.com/category/laptop-core-i3-cu)",
+              "{{vnd:2300000}} for an Inspiron 3493, i3-1005G1, 4 GB, 240 GB",
+              "3 to 6 months",
+              "Comparing i3 laptops from several brands",
+              "Few Dell models on the page we read"
+            ],
+            [
+              "[Hiền Laptop](https://hienlaptop.com/laptop-dell-cu)",
+              "{{vnd:4200000}} for a Vostro 3580, i3-8145U, 8 GB",
+              "Length not shown on the listing page",
+              "Buyers who want the chip and RAM shown up front",
+              "A stated warranty length, so ask first"
+            ],
+            [
+              "[Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/laptop-cu/laptop-dell-cu)",
+              "No i3 named on the page we read",
+              "6 to 12 months, and exchange within 30 days for a hardware fault",
+              "Looking at a used i5 as well",
+              "Chip names on most listing titles"
+            ],
+            [
+              "[eno.vn](/c/electronics) (our own site)",
+              "Varies by listing",
+              "Depends on the seller or shop",
+              "Messaging a seller in chat, with translation both ways",
+              "Payment and delivery in the chat: you arrange both with the seller"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "[CellphoneS](/sellers/cmt78nvif0000gpq48kvzmxjw) is also an official eno.vn partner. When you know the generation and RAM you want, look through [phones and electronics on eno.vn](/c/electronics) alongside the sites above, and send the seller the questions in the next section."
+        },
+        {
+          "type": "h3",
+          "text": "Can you return a used laptop if you change your mind?"
+        },
+        {
+          "type": "p",
+          "text": "Often only at a cost, so ask before paying. CellphoneS lists a 15% deduction for used goods returned within 30 days without a fault, according to its [warranty and returns page](https://cellphones.com.vn/chinh-sach-bao-hanh), as of December 2026. Confirm with the shop which rule covers your laptop."
+        }
+      ]
+    },
+    {
+      "id": "checks-before-paying",
+      "title": "What should you check before buying a used Dell laptop?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check the chip, the battery, the RAM and the start-up menu in person, before any money moves. Allow enough time to restart the laptop at least once."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Match the chip and RAM",
+              "text": "Open Settings, then System, then About. The processor name and installed RAM must match the listing. Walk away if the seller cannot explain a difference."
+            },
+            {
+              "title": "Read the battery health",
+              "text": "Restart and press F2 repeatedly, then look for Battery Health under Overview or General. [Dell](https://dell.com/support/contents/en-tv/article/product-support/self-support-knowledgebase/battery-and-power/Battery) says Fair means the battery is near the end of its usable life."
+            },
+            {
+              "title": "Make sure the start-up menu is not locked",
+              "text": "If F2 asks for a password the seller does not know, do not buy. It is a common sign of a former company laptop that was never properly released."
+            },
+            {
+              "title": "Run the battery report",
+              "text": "In Command Prompt, type powercfg /batteryreport and open the file it creates. Compare the full charge capacity with the design capacity."
+            },
+            {
+              "title": "Compare the Service Tag",
+              "text": "Read the Service Tag on the underside and compare it with the one in the start-up menu. Enter it on Dell's support site to see the model and any warranty left."
+            },
+            {
+              "title": "Test what you touch",
+              "text": "Try every key, the touchpad, each USB port, the camera, speakers, Wi-Fi and charger. Open and close the lid slowly to check the hinges, and look for dead pixels on a white screen."
+            },
+            {
+              "title": "Get the terms in writing",
+              "text": "Ask for the warranty length, what it covers and whether the battery is included. Keep the receipt with the Service Tag written on it."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Swollen battery",
+          "text": "A lifted touchpad or a base that no longer sits flat can mean a swollen battery. [Dell](https://dell.com/support/contents/en-tv/article/product-support/self-support-knowledgebase/battery-and-power/Battery) says to stop using a laptop with one."
+        },
+        {
+          "type": "p",
+          "text": "If a seller wants a deposit before you have seen the laptop, read [how to check a seller before you pay](/guides/check-seller-before-paying-vietnam) first."
+        }
+      ]
+    },
+    {
+      "id": "ram-and-ssd",
+      "title": "Is 4 GB of RAM enough, or should you upgrade?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Aim for 8 GB. Windows 11 needs 4 GB as a bare minimum, according to [Microsoft](https://www.microsoft.com/en-us/windows/windows-11-specifications), which leaves little room for a browser and a video call together."
+        },
+        {
+          "type": "p",
+          "text": "A 4 GB laptop can still be a fair buy if it has a free memory slot. The Inspiron 3511 sold by CellphoneS has 4 GB, one free slot and a 16 GB limit, according to [its product page](https://cellphones.com.vn/laptop-dell-inspiron-15-3511-p112f001cbl-cu-xuoc-can.html), as of December 2026. Get a price for the extra memory first, then add it to the asking price before you compare."
+        },
+        {
+          "type": "p",
+          "text": "Avoid a laptop that still runs from a hard drive unless the price leaves room for an SSD. Some very cheap listings are priced low for exactly this reason."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Final sale prices.** We read asking prices only, and what you pay depends on condition and bargaining.",
+            "**Repair costs.** Battery, screen and hinge prices vary by model, so ask a repair shop with the Service Tag in hand.",
+            "**Other used electronics.** See [where to buy used electronics in Vietnam](/guides/where-to-buy-used-electronics-vietnam).",
+            "**Laptops sold without Windows.** See [laptops with DOS and no Windows](/guides/freedos-laptop)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does \"dented\" mean on a used Dell laptop listing?",
+      "a": "It describes the outside of the laptop, and each shop sets its own grades. CellphoneS describes its dented Inspiron 3511 as a customer return with light dents on the body and screen glass, and says some units may have had earlier repairs or shorter battery life than new, as of December 2026. Ask for photos of the exact unit you would receive."
+    },
+    {
+      "q": "Is a used Dell Core i3 laptop good enough for a student?",
+      "a": "Yes, for documents, spreadsheets, web research and online classes, if it has an 8th-generation chip or newer, 8 GB of RAM and an SSD. It is a poor fit for 3D design, heavy video editing or recent games. Check the software list for the course before buying, because some programs need more memory or a separate graphics card."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Windows 11, version 24H2 supported Intel processors",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-24h2-supported-intel-processors"
+    },
+    {
+      "title": "Windows 11 specifications and system requirements",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/windows/windows-11-specifications"
+    },
+    {
+      "title": "Windows 10 Extended Security Updates",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/windows/extended-security-updates"
+    },
+    {
+      "title": "Windows 10 support has ended on October 14, 2025",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/windows-10-support-has-ended-on-october-14-2025-2ca8b313-1946-43d3-b55c-2b95b107f281"
+    },
+    {
+      "title": "Check laptop battery health: test battery condition on Windows",
+      "publisher": "Dell",
+      "url": "https://dell.com/support/contents/en-tv/article/product-support/self-support-knowledgebase/battery-and-power/Battery"
+    },
+    {
+      "title": "Intel i3-1115G4 vs Intel i3-1215U",
+      "publisher": "PassMark",
+      "url": "https://www.cpubenchmark.net/compare/3877vs4754/Intel-i3-1115G4-vs-Intel-i3-1215U"
+    },
+    {
+      "title": "Intel i3-1115G4 vs i5-8250U vs i3-1215U",
+      "publisher": "PassMark",
+      "url": "https://www.cpubenchmark.net/compare/3877vs3042vs4754vs3223/Intel-i3-1115G4-vs-Intel-i5-8250U-vs-Intel-i3-1215U-vs-Intel-i3-8130U"
+    },
+    {
+      "title": "Dell Core i3 laptop listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3"
+    },
+    {
+      "title": "Dell Core i3 laptop listings, page 2",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i3?page=2"
+    },
+    {
+      "title": "Dell Core i5 laptop listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i5"
+    },
+    {
+      "title": "Dell Core i7 laptop listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-dell-core-i7"
+    },
+    {
+      "title": "HP Core i3 laptop listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-hp-core-i3"
+    },
+    {
+      "title": "Used Dell Inspiron 15 3511 P112F001CBL, dented",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/laptop-dell-inspiron-15-3511-p112f001cbl-cu-xuoc-can.html"
+    },
+    {
+      "title": "Warranty and returns policy",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/chinh-sach-bao-hanh"
+    },
+    {
+      "title": "Used Core i3 laptops",
+      "publisher": "2Handland",
+      "url": "https://2handland.com/category/laptop-core-i3-cu"
+    },
+    {
+      "title": "Used Dell laptops",
+      "publisher": "Hiền Laptop",
+      "url": "https://hienlaptop.com/laptop-dell-cu"
+    },
+    {
+      "title": "Used Dell laptops",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/may-cu/laptop-cu/laptop-dell-cu"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-27",
+  "images": {
+    "hero": {
+      "id": "bde35094c52a700c24d83d73c4784da36d0f4098610ab8271ce3f6e6394e4190",
+      "w": 1672,
+      "h": 941,
+      "alt": "A laptop is surrounded by illustrations of a processor, memory modules, an SSD, a magnifying glass and coins.",
+      "caption": "Balancing price, components and condition when choosing a used laptop."
+    },
+    "figures": [
+      {
+        "id": "1ddc89bbe811c7036edf2bcc0381f95027d5bb000efc54ee5dad59b55d4ea1cc",
+        "w": 1448,
+        "h": 1086,
+        "after": "checks-before-paying",
+        "alt": "A laptop with a blank screen is surrounded by close-up illustrations of a hinge, battery, keyboard and ports.",
+        "caption": "Parts to inspect before buying a used laptop."
+      }
+    ]
+  }
+}

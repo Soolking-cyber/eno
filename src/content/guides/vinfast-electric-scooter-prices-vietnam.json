@@ -1,0 +1,560 @@
+{
+  "slug": "vinfast-electric-scooter-prices-vietnam",
+  "title": "VinFast electric scooter price in Vietnam by model (2026)",
+  "description": "VinFast electric scooter prices by model from 2 December 2026, with or without the battery, plus range, top speed, licence rules and the cost of renting monthly.",
+  "h1": "VinFast electric scooter prices in Vietnam: buying with or without the battery, or renting by the month",
+  "eyebrow": "Electric scooters",
+  "intro": "VinFast's electric scooter price list has 20 entries, in force since 2 December 2026 according to Báo Quốc tế; seven can be bought without the battery, which cuts the purchase price by 16% to 31%. You then pay a monthly battery fee. On the rates we checked, buying a new Evo Grand overtakes renting one in Hanoi in about the sixth month, before resale. Models limited to 50 km/h and 4 kW need no driving licence.",
+  "keyPoints": [
+    "The list runs from {{vnd:9600000}} for an Amio or Amio S to {{vnd:65900000}} for a Rasad, battery and 8% VAT included, according to [Báo Quốc tế](https://baoquocte.vn/vinfast-cap-nhat-gia-ban-moi-cho-loat-xe-may-dien-trong-thang-12-2026-476417.html), as of December 2026.",
+    "A rented battery costs {{vnd:175000}} a month for one or {{vnd:300000}} for two, according to the dealer [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien), read on 26 December 2026.",
+    "At that fee, buying the battery takes about 26 to 33 months to pay for itself, but [V-Green](https://vgreen.net/vi/san-pham-dich-vu) requires a battery rental contract to use its swap cabinets.",
+    "Evo Lite, Evo Grand Lite, Flazz, Flazz Max, ZGoo and the Amio models are sold below the 50 km/h line. Evo, Feliz II, Kyo, Viper, Kinet, Sadie and Rasad need a licence.",
+    "Some December articles still print older, higher prices. Ask the dealer for a dated quote before you pay a deposit."
+  ],
+  "sections": [
+    {
+      "id": "vinfast-price-in-vietnam-by-model",
+      "title": "How much is a VinFast electric scooter in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A new VinFast electric scooter (xe máy điện, or 電動機車 in Chinese) costs {{vnd:9600000-65900000}} with its battery, according to [Báo Quốc tế](https://baoquocte.vn/vinfast-cap-nhat-gia-ban-moi-cho-loat-xe-may-dien-trong-thang-12-2026-476417.html), as of December 2026. VinFast is the Vietnamese maker, and it sets the list price."
+        },
+        {
+          "type": "p",
+          "text": "VinFast publishes the figures in [its December 2026 price notice](https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026). That page refused our reader on 26 December 2026, so the prices below come from Báo Quốc tế's copy of the list. They include 8% VAT and leave out accessories."
+        },
+        {
+          "type": "table",
+          "caption": "VinFast list prices from 2 December 2026, as reported by Báo Quốc tế. Range and speed are the maker's claims, as reported by the publications linked below the table. The licence column applies the 50 km/h and 4 kW rule to those claims.",
+          "headers": [
+            "Model",
+            "With battery",
+            "Without battery (you rent it)",
+            "Claimed range and top speed",
+            "Licence needed?"
+          ],
+          "rows": [
+            [
+              "Amio / Amio S",
+              "{{vnd:9600000}}",
+              "Not offered",
+              "65 km; Amio 30 km/h, Amio S under 25 km/h",
+              "No"
+            ],
+            [
+              "ZGoo",
+              "{{vnd:11300000}}",
+              "Not offered",
+              "70 km; 39 km/h",
+              "No"
+            ],
+            [
+              "Flazz",
+              "{{vnd:12200000}}",
+              "Not offered",
+              "70 km, or 135 km with a second battery; 39 km/h",
+              "No"
+            ],
+            [
+              "Amio S2",
+              "{{vnd:12500000}}",
+              "Not offered",
+              "65 km; under 25 km/h",
+              "No"
+            ],
+            [
+              "Evo Grand Lite",
+              "{{vnd:14500000}}",
+              "Not offered",
+              "70 km, or 198 km with a second battery; 48 km/h",
+              "No"
+            ],
+            [
+              "Flazz Max",
+              "{{vnd:15300000}}",
+              "{{vnd:10500000}}",
+              "87 km; 49 km/h",
+              "No"
+            ],
+            [
+              "Evo Lite",
+              "{{vnd:17800000}}",
+              "{{vnd:13200000}}",
+              "85 km, or 165 km with two batteries; 49 km/h",
+              "No"
+            ],
+            [
+              "Evo Grand",
+              "{{vnd:19500000}}",
+              "Not offered",
+              "134 km, or 262 km with a second battery; 70 km/h",
+              "Yes"
+            ],
+            [
+              "Evo",
+              "{{vnd:21100000}}",
+              "{{vnd:15800000}}",
+              "165 km with two batteries; 70 km/h",
+              "Yes"
+            ],
+            [
+              "Evo Grand II",
+              "{{vnd:22900000}}",
+              "Not offered",
+              "Not confirmed",
+              "Ask for the design speed"
+            ],
+            [
+              "Feliz 2025",
+              "{{vnd:23000000}}",
+              "Not offered",
+              "134 km, or 262 km with a second battery; 70 km/h",
+              "Yes"
+            ],
+            [
+              "Feliz 2027",
+              "{{vnd:23900000}}",
+              "Not offered",
+              "Not confirmed",
+              "Ask for the design speed"
+            ],
+            [
+              "Feliz II",
+              "{{vnd:24700000}}",
+              "{{vnd:19000000}}",
+              "82 km, or 156 km with two batteries; 70 km/h",
+              "Yes"
+            ],
+            [
+              "Evo Premia / Premia Limited",
+              "{{vnd:24900000}} / {{vnd:26900000}}",
+              "Not offered",
+              "Not confirmed",
+              "Ask for the design speed"
+            ],
+            [
+              "Kyo",
+              "{{vnd:30300000}}",
+              "{{vnd:25000000}}",
+              "160 km with two batteries; 64 km/h",
+              "Yes"
+            ],
+            [
+              "Viper",
+              "{{vnd:34600000}}",
+              "{{vnd:29000000}}",
+              "82 km, or 156 km with two batteries; 70 km/h",
+              "Yes"
+            ],
+            [
+              "Kinet (two batteries)",
+              "{{vnd:43900000}}",
+              "{{vnd:34000000}}",
+              "145 km; 90 km/h",
+              "Yes"
+            ],
+            [
+              "Sadie (two batteries)",
+              "{{vnd:51900000}}",
+              "Not offered",
+              "160 km; 100 km/h",
+              "Yes"
+            ],
+            [
+              "Rasad (two batteries)",
+              "{{vnd:65900000}}",
+              "Not offered",
+              "160 km; 100 km/h",
+              "Yes"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Specifications come from [Báo Nghệ An](https://baonghean.vn/9-xe-may-dien-vinfast-evo-lite-den-amio-s2-cho-hoc-sinh-cap-3-gia-va-thong-so-10346053.html) and [Báo Hà Tĩnh](https://baohatinh.vn/tv/vinfast-evo-lite-grand-lite-va-7-xe-may-dien-cho-hoc-sinh-cap-3-dang-can-nhac-48276.html) (slower models, July 2026), [Sức khỏe & Đời sống](https://phapluat.suckhoedoisong.vn/top-7-xe-may-dien-vinfast-ho-tro-doi-pin-linh-hoat-nam-2026-voi-muc-gia-tu-125-trieu-dong-284508.html) (Evo, Feliz II, Viper, August 2026), [Sài Gòn Giải Phóng](https://www.sggp.org.vn/vinfast-ra-mat-bo-doi-kinet-va-kyo-post863152.html) (Kinet and Kyo, July 2026), [Báo Quốc tế](https://baoquocte.vn/vinfast-sadie-va-rasad-ra-mat-xe-may-dien-gia-tu-59-9-trieu-dong-472289.html) (Sadie and Rasad, November 2026), [VietTimes](https://viettimes.vn/vinfast-ra-mat-xe-may-dien-evo-grand-voi-2-pin-co-the-thao-roi-di-duoc-toi-262-kmlan-sac-post187875.html) (Evo Grand and Evo Grand Lite) and [Người Quan Sát](https://nguoiquansat.vn/vinfast-ra-mat-3-mau-xe-may-dien-ho-tro-pin-thao-roi-pham-vi-di-chuyen-len-toi-262km-khi-sac-day-242539.html) (Feliz)."
+        },
+        {
+          "type": "h3",
+          "text": "Why do other pages show a higher price?"
+        },
+        {
+          "type": "p",
+          "text": "They may be printing the list from before 2 December. [Dân trí](https://dantri.com.vn/o-to-xe-may/vinfast-cong-bo-gia-xe-may-dien-moi-giam-cao-nhat-13-trieu-dong-20261202080455571.htm) reported in December 2026 that the Amio had been {{vnd:11600000}}, the Viper with battery {{vnd:40600000}} and the Rasad {{vnd:78900000}}."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Check that the December price still applies",
+          "text": "Dân trí tied the cuts to a promotion ending on 19 December 2026. After that date, [Ngôi Sao](https://ngoisao.vn/cong-nghe/di-gi/bang-gia-xe-may-dien-vinfast-cuoi-thang-12-2026-giam-gia-loat-xe-may-dien-muc-cao-nhat-len-den-13-trieu-dong-d497991.html) (22 December) still printed the lower prices, and [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien) still showed most of them on 26 December. We found no VinFast statement on an extension, so get a dated quote."
+        }
+      ]
+    },
+    {
+      "id": "with-or-without-the-battery",
+      "title": "Should you buy a VinFast scooter with or without the battery?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Buy the battery if you will keep the scooter for about three years and can charge at home. Rent it if you want swap cabinets or a lower price on day one."
+        },
+        {
+          "type": "p",
+          "text": "The fee is {{vnd:175000}} a month for one battery and {{vnd:300000}} for two, with unlimited distance, according to [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien), read on 26 December 2026. A battery deposit of {{vnd:500000}} was quoted by [another VinFast scooter seller](https://xemaydienvinfast.vn/chinh-sach-thue-va-doi-pin-vinfast-2026) in February 2026. Confirm both in the contract."
+        },
+        {
+          "type": "table",
+          "caption": "Our calculation: the December 2026 price gap divided by the monthly battery fee. It assumes one battery, except for the Kinet, which has two.",
+          "headers": [
+            "Model",
+            "Extra to buy the battery",
+            "Battery fee a month",
+            "Months to break even"
+          ],
+          "rows": [
+            [
+              "Evo Lite",
+              "{{vnd:4600000}}",
+              "{{vnd:175000}}",
+              "About 26"
+            ],
+            [
+              "Flazz Max",
+              "{{vnd:4800000}}",
+              "{{vnd:175000}}",
+              "About 27"
+            ],
+            [
+              "Evo",
+              "{{vnd:5300000}}",
+              "{{vnd:175000}}",
+              "About 30"
+            ],
+            [
+              "Kyo",
+              "{{vnd:5300000}}",
+              "{{vnd:175000}}",
+              "About 30"
+            ],
+            [
+              "Viper",
+              "{{vnd:5600000}}",
+              "{{vnd:175000}}",
+              "About 32"
+            ],
+            [
+              "Feliz II",
+              "{{vnd:5700000}}",
+              "{{vnd:175000}}",
+              "About 33"
+            ],
+            [
+              "Kinet",
+              "{{vnd:9900000}}",
+              "{{vnd:300000}}",
+              "About 33"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Can you swap a battery you own?"
+        },
+        {
+          "type": "p",
+          "text": "Not at the cabinets: [V-Green](https://vgreen.net/vi/san-pham-dich-vu), the charging network for VinFast vehicles, requires a valid battery rental contract. The rider must also be the scooter's owner, which matters if you borrow or rent one."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Swapping:** {{vnd:9000}} a time. Supported MAX models get 20 swaps a month at no charge until 30 June 2028, according to V-Green, as read in December 2026.",
+            "**Public charging:** {{vnd:3858}} per kWh including VAT, according to V-Green, as read in December 2026. Filling a 1.5 kWh battery therefore costs roughly {{vnd:5800}}, before charging losses."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "which-models-need-a-licence",
+      "title": "Which VinFast scooters need a driving licence?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A scooter needs no licence if its design speed is 50 km/h or less and its motor is 4 kW or less; the rider must be at least 16. This is how [Law 36/2024/QH15](https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html) defines a moped (xe gắn máy)."
+        },
+        {
+          "type": "p",
+          "text": "Go over either limit and it is a motorcycle. Class A1 covers two-wheelers with an electric motor up to 11 kW, from age 18. Even the Sadie and Rasad, with a 7.5 kW peak, fall within A1."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "One word changes the rule",
+          "text": "An Evo Lite is capped at 49 km/h, while an Evo reaches 70 km/h. The Evo Grand Lite and Evo Grand differ in the same way. Check the model name and design speed on the papers, not the badge on the bodywork."
+        },
+        {
+          "type": "p",
+          "text": "If your licence is from abroad, read [motorbike licences for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) and [international driving permits in Vietnam](/guides/international-driving-permit-vietnam) before choosing a 70 km/h model."
+        }
+      ]
+    },
+    {
+      "id": "rent-a-vinfast-by-the-month",
+      "title": "How much does it cost to rent a VinFast scooter by the month?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The monthly rentals we checked on 26 December 2026 cost {{vnd:1950000-4800000}}, depending on the city, model and year. Rent-to-own works out lower per month but ties you to a plan of 6 to 24 months."
+        },
+        {
+          "type": "table",
+          "caption": "Monthly VinFast rental, read on 26 December 2026. HIMOTO and The Extra Mile are official eno.vn partners, with prices from their eno.vn listings; Izigo is a separate company, with prices from its own site.",
+          "headers": [
+            "Where",
+            "Model",
+            "Cost for a month",
+            "Deposit",
+            "Best for, and the limit"
+          ],
+          "rows": [
+            [
+              "[Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), Ho Chi Minh City",
+              "Evo Max Lite or Evo Max; Feliz II",
+              "{{vnd:1950000}}; {{vnd:2250000}}",
+              "{{vnd:2000000}}",
+              "Current swap-type models. Its page is unclear on which Evo needs a licence, so confirm the exact one."
+            ],
+            [
+              "[The Extra Mile](/theextramile), Ho Chi Minh City",
+              "Klara S V1 (2021–2023)",
+              "{{vnd:3000000}}",
+              "{{vnd:4000000}}",
+              "A fixed rate with 1,500 km a month. Riders must be 21 or older."
+            ],
+            [
+              "[HIMOTO](/himoto), Hanoi",
+              "Evo 200 Lite, Evo Grand or Feliz 2025",
+              "{{vnd:3900000}} (2023–2025 bikes) or {{vnd:4800000}} (2026 bikes) for 30 days",
+              "{{vnd:2000000}}",
+              "A choice of models with or without a licence. Five charges a month are included, against a further {{vnd:2000000}} battery deposit."
+            ],
+            [
+              "[HIMOTO](/himoto) rent-to-own, Hanoi",
+              "Evo or Feliz",
+              "{{vnd:1500000-2100000}} for 30 days",
+              "From {{vnd:2000000}}",
+              "Keeping the scooter. You apply first, and handing it back midway loses the deposit."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The HIMOTO monthly figures are ours: its 26–30 day rate of {{vnd:130000}} or {{vnd:160000}} a day, and its rent-to-own rate of {{vnd:50000-70000}} a day, each multiplied by 30. The shop confirms the final price when you book."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Ask which Klara S you are getting",
+          "text": "The Extra Mile says it rents its Klara S without asking for a licence. The 2022 Klara S reaches about 78 km/h, against 48 km/h for the earlier Klara, according to [VietNamNet](https://vietnamnet.vn/vinfast-klara-s-2022-di-gan-200km-lan-sac-xung-tam-doi-thu-xe-may-xang-2017518.html) in May 2022. A shop's policy does not change the law, so check the design speed on the registration."
+        },
+        {
+          "type": "p",
+          "text": "For day rates, charging and paperwork, see [VinFast rental in Ho Chi Minh City](/guides/vinfast-electric-scooter-and-car-rental-ho-chi-minh-city) or [motorbike rental in Hanoi](/guides/rent-car-motorbike-hanoi). Other bikes are in [vehicle listings on eno.vn](/c/vehicles)."
+        }
+      ]
+    },
+    {
+      "id": "buy-or-rent",
+      "title": "Is it cheaper to buy a VinFast scooter or rent one?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Renting costs less for up to about nine or ten months at Izigo's Ho Chi Minh City rates, but only up to about five months at HIMOTO's Hanoi rate; after that, buying usually does. At [Izigo](https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/), as of December 2026, a new Evo Grand overtakes the Feliz II rate of {{vnd:2250000}} a month in the tenth month and the Evo Max and Evo Max Lite rate of {{vnd:1950000}} in the eleventh. It overtakes the HIMOTO rate of {{vnd:3900000}} for 30 days (2023–2025 bikes) in the sixth month and The Extra Mile's Klara S rate of {{vnd:3000000}} in the eighth, even if you sell it for nothing."
+        },
+        {
+          "type": "table",
+          "caption": "Our calculation from the prices above. Buying includes the 2% registration fee and a plate, but not insurance, electricity or resale value.",
+          "headers": [
+            "Length of use",
+            "Rent an Evo Grand (2023–2025 bike, Hanoi)",
+            "Rent a Klara S (Ho Chi Minh City)",
+            "Buy a new Evo Grand"
+          ],
+          "rows": [
+            [
+              "3 months",
+              "{{vnd:11700000}}",
+              "{{vnd:9000000}}",
+              "{{vnd:21290000}}"
+            ],
+            [
+              "6 months",
+              "{{vnd:23400000}}",
+              "{{vnd:18000000}}",
+              "{{vnd:21290000}}"
+            ],
+            [
+              "12 months",
+              "{{vnd:46800000}}",
+              "{{vnd:36000000}}",
+              "{{vnd:21290000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The purchase figure is {{vnd:19500000}} for the scooter, {{vnd:390000}} for registration and {{vnd:1400000}} for the plate. [Dân trí](https://dantri.com.vn/o-to-xe-may/vinfast-cong-bo-gia-xe-may-dien-moi-giam-cao-nhat-13-trieu-dong-20261202080455571.htm) gives that plate fee, as of December 2026, for scooters worth {{vnd:15000000-40000000}} in Region I, the higher-fee area. In Region II the plate is {{vnd:105000}}."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Rent** if you are staying up to about nine or ten months at Izigo's Ho Chi Minh City rates, or up to about five months at HIMOTO's Hanoi rate, have nowhere to charge, or want to test the range on your own commute.",
+            "**Buy with the battery** if you will keep the scooter for about three years and have a socket where you park.",
+            "**Buy without the battery** if you live near a swap cabinet and will register the scooter in your own name.",
+            "**Consider rent-to-own** only if you are sure you will finish the plan."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Resale shifts the sums further towards buying. Before relying on it, read [selling a used motorbike as a foreigner](/guides/sell-used-motorbike-ho-chi-minh-city) and [buying a used motorbike](/guides/buy-used-motorbike-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Prices outside Vietnam.** VinFast prices in India or the Philippines are separate.",
+            "**Models outside the December list.** Older stock, such as the Vero X or Klara Neo, was not in the price update; ask a dealer.",
+            "**Confirmed specifications for the Evo Grand II, Evo Premia and Feliz 2027.** We could not verify them, so ask for the design speed and motor power in writing.",
+            "**Dealer discounts and instalment plans.** These vary by showroom."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Is VinFast cheap in Vietnam?",
+      "a": "It depends on the model. On the list in force since 2 December 2026, as reported by Báo Quốc tế, the dearest VinFast scooter costs almost seven times as much as the cheapest. The lowest-priced models are slow: the Amio reaches 30 km/h and the Amio S stays under 25 km/h."
+    },
+    {
+      "q": "Is the VinFast electric scooter price the same in Hanoi and Ho Chi Minh City?",
+      "a": "The published VinFast figures are suggested retail prices, and Ngôi Sao noted in December 2026 that dealers may charge something different. The plate fee also depends on where you register the scooter. Ask two showrooms for a full on-the-road quote."
+    },
+    {
+      "q": "Will a VinFast scooter reach its claimed range?",
+      "a": "Do not plan on it. The published VinFast ranges are for standard test conditions, and several need a second battery. Check whether the quote covers one battery or two, and rent the same model for a few days if your commute is long."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Law 36/2024/QH15 on road traffic order and safety (full text)",
+      "publisher": "Nghe An Province Public Administration Centre",
+      "url": "https://hcc.nghean.gov.vn/tin-tong-hop/toan-van-luat-trat-tu-an-toan-giao-thong-duong-bo-1545.html"
+    },
+    {
+      "title": "V-Green products and services: charging and battery swap prices",
+      "publisher": "V-Green",
+      "url": "https://vgreen.net/vi/san-pham-dich-vu"
+    },
+    {
+      "title": "VinFast cập nhật giá bán mới cho loạt xe máy điện trong tháng 12/2026",
+      "publisher": "Báo Quốc tế",
+      "url": "https://baoquocte.vn/vinfast-cap-nhat-gia-ban-moi-cho-loat-xe-may-dien-trong-thang-12-2026-476417.html"
+    },
+    {
+      "title": "VinFast công bố giá xe máy điện mới, giảm cao nhất 13 triệu đồng",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/o-to-xe-may/vinfast-cong-bo-gia-xe-may-dien-moi-giam-cao-nhat-13-trieu-dong-20261202080455571.htm"
+    },
+    {
+      "title": "Bảng giá xe máy điện VinFast cuối tháng 12/2026",
+      "publisher": "Ngôi Sao",
+      "url": "https://ngoisao.vn/cong-nghe/di-gi/bang-gia-xe-may-dien-vinfast-cuoi-thang-12-2026-giam-gia-loat-xe-may-dien-muc-cao-nhat-len-den-13-trieu-dong-d497991.html"
+    },
+    {
+      "title": "Bảng giá xe máy điện VinFast 2027",
+      "publisher": "VinFast Hùng Sơn (dealer)",
+      "url": "https://www.vinfasthungson.com/collections/xe-may-dien"
+    },
+    {
+      "title": "Chính sách thuê và đổi pin các dòng xe máy điện VinFast 2026",
+      "publisher": "xemaydienvinfast.vn (seller)",
+      "url": "https://xemaydienvinfast.vn/chinh-sach-thue-va-doi-pin-vinfast-2026"
+    },
+    {
+      "title": "9 xe máy điện VinFast Evo Lite đến Amio S2 cho học sinh cấp 3: giá và thông số",
+      "publisher": "Báo Nghệ An",
+      "url": "https://baonghean.vn/9-xe-may-dien-vinfast-evo-lite-den-amio-s2-cho-hoc-sinh-cap-3-gia-va-thong-so-10346053.html"
+    },
+    {
+      "title": "VinFast Evo Lite, Grand Lite và 7 xe máy điện cho học sinh cấp 3 đáng cân nhắc",
+      "publisher": "Báo Hà Tĩnh",
+      "url": "https://baohatinh.vn/tv/vinfast-evo-lite-grand-lite-va-7-xe-may-dien-cho-hoc-sinh-cap-3-dang-can-nhac-48276.html"
+    },
+    {
+      "title": "Top 7 xe máy điện VinFast hỗ trợ đổi pin linh hoạt năm 2026",
+      "publisher": "Sức khỏe & Đời sống",
+      "url": "https://phapluat.suckhoedoisong.vn/top-7-xe-may-dien-vinfast-ho-tro-doi-pin-linh-hoat-nam-2026-voi-muc-gia-tu-125-trieu-dong-284508.html"
+    },
+    {
+      "title": "VinFast ra mắt bộ đôi Kinet và Kyo",
+      "publisher": "Sài Gòn Giải Phóng",
+      "url": "https://www.sggp.org.vn/vinfast-ra-mat-bo-doi-kinet-va-kyo-post863152.html"
+    },
+    {
+      "title": "VinFast Sadie và Rasad ra mắt, xe máy điện giá từ 59,9 triệu đồng",
+      "publisher": "Báo Quốc tế",
+      "url": "https://baoquocte.vn/vinfast-sadie-va-rasad-ra-mat-xe-may-dien-gia-tu-59-9-trieu-dong-472289.html"
+    },
+    {
+      "title": "VinFast ra mắt xe máy điện Evo Grand với 2 pin có thể tháo rời",
+      "publisher": "VietTimes",
+      "url": "https://viettimes.vn/vinfast-ra-mat-xe-may-dien-evo-grand-voi-2-pin-co-the-thao-roi-di-duoc-toi-262-kmlan-sac-post187875.html"
+    },
+    {
+      "title": "VinFast ra mắt 3 mẫu xe máy điện hỗ trợ pin tháo rời",
+      "publisher": "Người Quan Sát",
+      "url": "https://nguoiquansat.vn/vinfast-ra-mat-3-mau-xe-may-dien-ho-tro-pin-thao-roi-pham-vi-di-chuyen-len-toi-262km-khi-sac-day-242539.html"
+    },
+    {
+      "title": "VinFast Klara S 2022: tầm cao mới của xe máy điện Việt Nam",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/vinfast-klara-s-2022-di-gan-200km-lan-sac-xung-tam-doi-thu-xe-may-xang-2017518.html"
+    },
+    {
+      "title": "Thuê xe máy điện tại Hồ Chí Minh",
+      "publisher": "Izigo",
+      "url": "https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-27",
+  "images": {
+    "hero": {
+      "id": "1c943122cb286d7d13073fff42413a8727284060bb07ccee951d6672c402e5cc",
+      "w": 1672,
+      "h": 941,
+      "alt": "Four illustrated electric scooters stand on a leafy Vietnamese street beside blank price tags and stacks of coins.",
+      "caption": "Comparing VinFast electric scooter prices in Vietnam."
+    },
+    "figures": [
+      {
+        "id": "b6f8d24807b7d6ccf2075689b25f0a4cd77afdf66b215568030b84077503253e",
+        "w": 1448,
+        "h": 1086,
+        "after": "with-or-without-the-battery",
+        "alt": "Two illustrated scooters sit beside battery packs, with grouped coins on one side and repeated coin stacks on the other.",
+        "caption": "Buying the battery upfront or paying a monthly battery fee."
+      }
+    ]
+  }
+}
