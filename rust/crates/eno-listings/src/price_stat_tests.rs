@@ -240,7 +240,9 @@ async fn the_database_answers_as_it_does_to_the_typescript() {
             .await
             .unwrap();
         for run in ["written", "again"] {
-            let written = upsert_fallback_rows(&asking, &map, &scope).await.unwrap();
+            let written = upsert_fallback_rows(asking.one_write(), &map, &scope)
+                .await
+                .unwrap();
             assert_eq!(Some(written), case[run].as_u64(), "{scope:?}");
             assert_eq!(stats(&db).await, expected(&case["rows"]), "{scope:?}");
         }

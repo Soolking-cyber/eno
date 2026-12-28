@@ -101,7 +101,7 @@ async fn the_band_is_written_and_read_under_these_keys() {
         allow: None,
         deny: Vec::new(),
     };
-    let written = crate::price_stat::upsert_fallback_stats(&db, &scope)
+    let written = crate::price_stat::upsert_fallback_stats(db.one_write(), &scope)
         .await
         .unwrap();
     assert_eq!(written, 1);

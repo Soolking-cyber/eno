@@ -241,7 +241,9 @@ async fn reads_and_the_retention_as_the_typescript_has_them() {
     same_reads(&t, &recorded["read"]).await;
     for case in recorded["purged"].as_array().unwrap() {
         let now = DbTime::from_millis(case[0].as_i64().unwrap()).unwrap();
-        let gone = purge_stale_teacher_drafts(&t.db, now).await.unwrap();
+        let gone = purge_stale_teacher_drafts(t.db.one_write(), now)
+            .await
+            .unwrap();
         assert_eq!(json!(gone), case[1], "{case}");
     }
     let kept =

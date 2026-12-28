@@ -33,7 +33,7 @@ const MOST: u32 = 10_000;
 const A_DELETE: usize = 100;
 
 #[derive(Debug, PartialEq, Serialize)]
-struct Done {
+pub struct Done {
     ok: bool,
     referenced: usize,
     removed: usize,
@@ -84,7 +84,18 @@ fn is_orphan(
     born != 0.0 && born < cutoff_ms
 }
 
-async fn sweep(cx: &Cx) -> Result<Outcome, Error> {
+/// The answer of a run now, which deletes nothing.
+///
+/// # Errors
+/// The database or the storage did not answer as it should.
+pub async fn rehearse(cx: &Cx) -> Result<Done, Error> {
+    match sweep(cx, true).await? {
+        Outcome::Done(done) => Ok(done),
+        Outcome::Fail(fail) => Err(Error::Other(fail.error)),
+    }
+}
+
+async fn sweep(cx: &Cx, rehearsal: bool) -> Result<Outcome, Error> {
     let rows: Vec<String> = sqlx::query_scalar(VIDEOS_SQL)
         .fetch_all(&cx.db)
         .await
@@ -118,7 +129,8 @@ async fn sweep(cx: &Cx) -> Result<Outcome, Error> {
     }
 
     // One delete at a time here, so that an accepted one with an odd answer does not end the others.
-    for some in orphans.chunks(A_DELETE) {
+    let doomed = if rehearsal { &[][..] } else { &orphans };
+    for some in doomed.chunks(A_DELETE) {
         match bucket.remove(some, &mut Vec::new()).await {
             Ok(()) | Err(StorageError::BadAnswer) => {}
             Err(error) => return Ok(Outcome::Fail(Fail::new(&error, Some(orphans.len())))),
@@ -170,7 +182,7 @@ async fn video_gc(
     }
     let db = cx.db.clone();
     // A caller that hangs up must not stop the run: in Next the handler runs on.
-    let run = db.run_to_end(async move { sweep(&cx).await });
+    let run = db.run_to_end(async move { sweep(&cx, false).await });
     Ok(match run.await.map_err(|error| unhandled(&error))? {
         Outcome::Done(done) => Json(done).into_response(),
         Outcome::Fail(fail) => (StatusCode::INTERNAL_SERVER_ERROR, Json(fail)).into_response(),

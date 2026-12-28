@@ -108,6 +108,14 @@ async fn world(files: &[&str]) -> World {
     for sql in std::iter::once(empty).chain(seed) {
         run(&mut admin, sql).await;
     }
+    // The recordings also sweep at hours that are still to come.
+    let functions = include_str!("../../../../scripts/rust-login-timers.sql")
+        .lines()
+        .filter(|line| !line.ends_with("-- the clock"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let functions = sqlx::raw_sql(AssertSqlSafe(functions));
+    functions.execute(&mut admin).await.unwrap();
     World {
         _turn: turn,
         cx,

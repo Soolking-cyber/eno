@@ -28,6 +28,7 @@ eno-partner = { path = "../eno-partner" }
 eno-photos = { path = "../eno-photos" }
 eno-schools = { path = "../eno-schools" }
 eno-session = { path = "../eno-session" }
+eno-teachers = { path = "../eno-teachers" }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"
 tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt-multi-thread", "signal", "sync", "time"] }

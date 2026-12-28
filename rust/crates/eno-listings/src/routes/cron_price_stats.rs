@@ -4,6 +4,8 @@
 // Done: the skeleton's exceptions of the crate end here.
 #![warn(unused, clippy::all, clippy::todo)]
 
+use std::time::Duration;
+
 use axum::Router;
 use axum::extract::{RawQuery, State};
 use axum::http::HeaderMap;
@@ -12,11 +14,12 @@ use eno_base::edition::EditionConfig;
 use eno_base::log::{ErrorInfo, log_error};
 use eno_core::cx::{Cx, Error};
 use eno_core::edition_scope::EditionScope;
-use eno_db::{Db, DbError};
+use eno_db::{Db, DbError, Tx, TxOptions};
 use eno_guard::{ApiError, Json, as_next_sends, cron_allowed, only_get, without_head};
 use js_compat::text;
 use serde::Serialize;
 use serde_json::Map;
+use sqlx::PgExecutor;
 
 use crate::price_stat::{
     ListingSellerScope, PRICE_STAT_MAX_DONG, PRICE_STAT_MAX_SPREAD, PRICE_STAT_MIN_SAMPLE,
@@ -24,6 +27,7 @@ use crate::price_stat::{
 };
 
 const PATH: &str = "/api/cron/price-stats";
+const LIMIT: Duration = Duration::from_secs(60);
 
 /// The bands of every brand, model and segment with enough live listings, in one statement.
 const UPSERT_MODEL_BANDS: &str = concat!(
@@ -91,8 +95,8 @@ pub fn routes() -> Router<Cx> {
     ))
 }
 
-/// The fallback bands, over the listings the marketplace shows. Anything that keeps the scope from being read refuses.
-async fn fallback_bands(cx: &Cx) -> Result<u64, Error> {
+/// Whose listings the marketplace shows, for the fallback bands. Anything that keeps the scope from being read refuses.
+async fn shown_sellers(cx: &Cx) -> Result<ListingSellerScope, Error> {
     let edition = EditionConfig::from_env(|name| cx.config.get(name).map(str::to_owned))
         .map_err(Error::Other)?;
     let seller = EditionScope::new(cx.db.clone(), &edition)
@@ -100,36 +104,100 @@ async fn fallback_bands(cx: &Cx) -> Result<u64, Error> {
         .await
         .map_err(|error| Error::Other(error.to_string()))?
         .ok_or_else(|| Error::Other("[price-stats] no edition scope".to_owned()))?;
-    let scope = ListingSellerScope {
+    Ok(ListingSellerScope {
         allow: seller.r#in,
         deny: seller.not_in.unwrap_or_default(),
-    };
-    Ok(upsert_fallback_stats(&cx.db, &scope).await?)
+    })
+}
+
+async fn fallback_bands(cx: &Cx) -> Result<u64, Error> {
+    let scope = shown_sellers(cx).await?;
+    Ok(upsert_fallback_stats(cx.db.one_write(), &scope).await?)
 }
 
 /// The badges are cleared and set again as one: no reader sees them half done.
 async fn position(db: &Db) -> Result<u64, DbError> {
-    db.transaction(|tx| {
-        Box::pin(async move {
-            sqlx::query(CLEAR_POSITIONS).execute(&mut **tx).await?;
-            let set = sqlx::query(SET_POSITIONS)
-                .bind(PRICE_STAT_MAX_SPREAD)
-                .execute(&mut **tx)
-                .await?;
-            Ok::<_, DbError>(set.rows_affected())
-        })
+    // One transaction of Next's kind has no limit but the statement's; every live listing with a band is written here.
+    db.transaction_with(TxOptions::limit(LIMIT), |tx| {
+        Box::pin(async move { position_in(tx).await })
     })
     .await
 }
 
-async fn run(cx: Cx) -> Result<Reply, Error> {
-    let segments = sqlx::query(UPSERT_MODEL_BANDS)
+async fn position_in(tx: &mut Tx<'_>) -> Result<u64, DbError> {
+    sqlx::query(CLEAR_POSITIONS).execute(&mut **tx).await?;
+    let set = sqlx::query(SET_POSITIONS)
+        .bind(PRICE_STAT_MAX_SPREAD)
+        .execute(&mut **tx)
+        .await?;
+    Ok(set.rows_affected())
+}
+
+async fn model_bands(e: impl PgExecutor<'_>) -> Result<u64, DbError> {
+    let done = sqlx::query(UPSERT_MODEL_BANDS)
         .bind(PRICE_STAT_MIN_SAMPLE)
         .bind(PRICE_STAT_MAX_DONG)
-        .execute(cx.db.one_write())
-        .await
-        .map_err(DbError::from)?
-        .rows_affected();
+        .execute(e)
+        .await?;
+    Ok(done.rows_affected())
+}
+
+/// What the job leaves, as one word each: the bands without their time, and the badges.
+#[derive(Debug, PartialEq, Serialize, sqlx::FromRow)]
+pub struct Left {
+    bands: String,
+    badges: String,
+}
+
+async fn left(tx: &mut Tx<'_>) -> Result<Left, DbError> {
+    let left = sqlx::query_as(
+        r#"SELECT (SELECT md5(coalesce(string_agg(concat_ws(chr(31), "brandSlug", model, segment, n, p25, median, p75), chr(30)
+                     ORDER BY "brandSlug", model, segment), '')) FROM "PriceStat") AS bands,
+                  (SELECT md5(coalesce(string_agg(id || '=' || "marketPosition", ',' ORDER BY id), ''))
+                     FROM "Listing" WHERE "marketPosition" IS NOT NULL) AS badges"#,
+    );
+    Ok(left.fetch_one(&mut **tx).await?)
+}
+
+/// What a run now would write, with the state before and after it, and nothing of it stays. Equal states: whoever ran last made the
+/// same bands and badges.
+#[derive(Debug, Serialize)]
+pub struct Rehearsal {
+    segments: u64,
+    fallback: u64,
+    pruned: u64,
+    positioned: u64,
+    before: Left,
+    after: Left,
+}
+
+/// # Errors
+/// Whose listings are shown cannot be told, or a statement failed.
+pub async fn rehearse(cx: &Cx) -> Result<Rehearsal, Error> {
+    let scope = shown_sellers(cx).await?;
+    let run = cx.db.rehearse(TxOptions::limit(LIMIT), move |tx| {
+        Box::pin(async move {
+            let before = left(tx).await?;
+            let segments = model_bands(&mut **tx).await?;
+            let fallback = upsert_fallback_stats(&mut **tx, &scope).await?;
+            let pruned = sqlx::query(PRUNE).execute(&mut **tx).await;
+            let pruned = pruned.map_err(DbError::from)?.rows_affected();
+            let positioned = position_in(tx).await?;
+            Ok(Rehearsal {
+                segments,
+                fallback,
+                pruned,
+                positioned,
+                before,
+                after: left(tx).await?,
+            })
+        })
+    });
+    run.await
+}
+
+async fn run(cx: Cx) -> Result<Reply, Error> {
+    let segments = model_bands(cx.db.one_write()).await?;
 
     // A failure here costs neither the model bands nor the badges; it fails the run at the end.
     let fallback = fallback_bands(&cx).await;
