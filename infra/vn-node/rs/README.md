@@ -54,7 +54,7 @@ asks for the flag, then `on = false`. `health` needs no flag: it is Rust's own a
 method nobody uses must have an `Allow` with the methods the route really has (`exports()` in eno-guard writes it); a method that is missing
 there cannot be switched on.
 A group's `probe_has` in `routes.toml` is an expression for `grep -E` that a line of the probe's answer must match (header lines with
-lower-case names, then the body). `on` asks the container for it before the switch and nginx after it. Everything else looks only
+lower-case names, then the body). A route that refuses a guest has `probe_status = 401` beside it: a probe has no session. `on` asks the container for it before the switch and nginx after it. Everything else looks only
 at who answers: a release and its rollback (is the new slot asked first?), `off` and `all-off`. A fault of an outside service or of the
 database stops none of them, and none of them needs python3 or `routes.toml`. A slot whose release is older than the live rules is moved to all
 the same, with a warning.

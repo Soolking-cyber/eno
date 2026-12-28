@@ -10,6 +10,7 @@
 #            digits and `.`, `_`, `~`, `-`; a route of Next's that it would also take (`/api/x/search` beside `/api/x/{id}`) must be in the
 #            same group. Any other spelling of an address (`%2e`, `//`, a trailing slash) stays with Next.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
+#   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
 #   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
 #            also answers 200 when something behind it is broken.
 #
@@ -368,6 +369,69 @@ methods = ["GET", "HEAD"]
 paths = ["/api/auth/providers"]
 probe = "/api/auth/providers"
 probe_has = '"facebook":true'
+
+# --- What a signed-in person reads ---
+# Only the reading: DELETE, POST and every address below these stay with Next, and so does `/api/conversations/{id}`, whose GET marks the
+# thread as read. They need the settings of crates/eno-server/src/own_reads.rs, and in Next the form of /api/internal/session that takes the
+# app's token. Without a session the probe gets the answer of a guest: `probe_status` where that is a refusal. So a probe reads no row: before
+# `on`, `role.mjs --check` must say that the login has its rights, and the answers to an account must have been compared with Next's.
+[[group]]
+name = "conversations-unread"
+owner = "group-4"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/conversations/unread"]
+probe = "/api/conversations/unread"
+probe_has = '^\{"unread":0\}$'
+
+[[group]]
+name = "me"
+owner = "group-4"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/me"]
+probe = "/api/me"
+probe_has = '^\{"user":null\}$'
+
+[[group]]
+name = "saved-listings"
+owner = "group-4"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/saved-listings"]
+probe = "/api/saved-listings"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+[[group]]
+name = "notifications"
+owner = "group-4"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/notifications"]
+probe = "/api/notifications"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+[[group]]
+name = "dashboard"
+owner = "group-4"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/dashboard"]
+probe = "/api/dashboard?view=summary"
+probe_status = 401
+probe_has = '^\{"dashboard":null\}$'
+
+[[group]]
+name = "conversations"
+owner = "group-4"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/conversations"]
+probe = "/api/conversations"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
 
 # --- The counters (launch wave L2) ---
 # Beacons: a page sends them and reads no answer, except the footer, which shows the four numbers of `site-stats`. No probe: there is no

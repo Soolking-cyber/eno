@@ -44,7 +44,7 @@ use eno_core::{
 };
 use eno_db::{BoxFuture, Db, DbError, DbErrorKind, DbTime, TxOptions, Window, cuid, float15};
 use eno_guard::{
-    ApiError, ClientIp, ErrorCode, Json, Limit, code, enforce, error_text, exports,
+    ApiError, ClientIp, ErrorCode, Json, Limit, code, enforce, error_text, exports, only_get,
     read_json_within,
 };
 use eno_listings::service_deal_server::{thread_holds_deal, thread_holds_deal_tx};
@@ -120,20 +120,33 @@ pub fn routes() -> Router<Cx> {
     mount(Arc::default())
 }
 
+/// Only the inbox: opening a thread stays with Next.
+pub fn reads() -> Router<Cx> {
+    let state: Arc<Conversations> = Arc::default();
+    let get = async move |State(cx): State<Cx>, request: Request| read(&state, &cx, request).await;
+    Router::new().route(PATH, only_get(get))
+}
+
+async fn read(state: &Conversations, cx: &Cx, request: Request) -> Response {
+    // As `getCurrentProfileId()`, which never throws.
+    let session = state.session(cx, &request);
+    // A body cannot be held over the questions below.
+    drop(request);
+    let Some(session) = session else {
+        return ApiError::auth_required().into_response();
+    };
+    let session = session.asking_each_time();
+    let done = match signed_in(&session).await {
+        Ok(me) => state.inbox(cx, me, Some(&session)).await,
+        Err(refusal) => Err(refusal),
+    };
+    let answer = done.map(|inbox| Json(inbox).into_response());
+    finish(answer, &session, "GET")
+}
+
 fn mount(state: Arc<Conversations>) -> Router<Cx> {
     let for_post = state.clone();
-    let get = async move |State(cx): State<Cx>, request: Request| {
-        // As `getCurrentProfileId()`, which never throws.
-        let Some(session) = state.session(&cx, &request) else {
-            return ApiError::auth_required().into_response();
-        };
-        let done = match signed_in(&session).await {
-            Ok(me) => state.inbox(&cx, me, Some(&session)).await,
-            Err(refusal) => Err(refusal),
-        };
-        let answer = done.map(|inbox| Json(inbox).into_response());
-        finish(answer, &session, "GET")
-    };
+    let get = async move |State(cx): State<Cx>, request: Request| read(&state, &cx, request).await;
     let post = async move |State(cx): State<Cx>, request: Request| {
         let Some(session) = for_post.session(&cx, &request) else {
             return ApiError::internal().into_response();
@@ -1294,28 +1307,10 @@ impl Conversations {
         // The scope is not for the desk, which has no owner an allow-list could name. "Message support" opens a thread on the tap: until
         // something is written the desk does not see it.
         let rows: Vec<Row> = sqlx::query_as(
-            r#"SELECT c.id, c."lastMessageAt" AS last_message_at, c."lastMessageText" AS last_message_text, c."buyerProfileId" AS buyer,
-                      c."buyerUnread" AS buyer_unread, c."sellerUnread" AS seller_unread, c."buyerDeletedAt" AS buyer_deleted_at,
-                      c."sellerDeletedAt" AS seller_deleted_at, l.id AS listing_id, l.title AS listing_title, l.images,
-                      s.name AS shop_name, s."avatarColor" AS shop_color, s."avatarUrl" AS shop_picture, o."avatarUrl" AS owner_picture,
-                      o."accountType" AS owner_type, b."displayName" AS buyer_name, b.email AS buyer_email, b."avatarColor" AS buyer_color,
-                      b."avatarUrl" AS buyer_picture, m."senderProfileId" AS sender, m.kind AS message_kind,
-                      m."offerStatus" AS offer_status, m."offerAmount" AS offer_amount
-               FROM (SELECT c.id, c."lastMessageAt", c."lastMessageText", c."buyerProfileId", c."sellerId", c."listingId", c."buyerUnread",
-                            c."sellerUnread", c."buyerDeletedAt", c."sellerDeletedAt"
-                     FROM "Conversation" c
-                     WHERE (((c."buyerProfileId" = $1 OR c."sellerProfileId" = $1)
-                              AND c."sellerId" <> ALL($2) AND ($3::text[] IS NULL OR c."sellerId" = ANY($3)))
-                            OR (c."sellerId" = $4 AND EXISTS (SELECT 1 FROM "Message" WHERE "conversationId" = c.id)))
-                       AND c.id <> ALL($5)
-                     ORDER BY c."lastMessageAt" DESC, c.id DESC LIMIT 100) c
-               JOIN "Seller" s ON s.id = c."sellerId"
-               LEFT JOIN "Profile" o ON o.id = s."ownerId"
-               JOIN "Profile" b ON b.id = c."buyerProfileId"
-               LEFT JOIN "Listing" l ON l.id = c."listingId"
-               LEFT JOIN LATERAL (SELECT "senderProfileId", kind, "offerStatus", "offerAmount" FROM "Message"
-                                  WHERE "conversationId" = c.id ORDER BY "createdAt" DESC, id DESC LIMIT 1) m ON true
-               ORDER BY c."lastMessageAt" DESC, c.id DESC"#,
+            r#"SELECT id, last_message_at, last_message_text, buyer, buyer_unread, seller_unread, buyer_deleted_at, seller_deleted_at, listing_id,
+                      listing_title, images, shop_name, shop_color, shop_picture, owner_picture, owner_type, buyer_name, buyer_email, buyer_color,
+                      buyer_picture, sender, message_kind, offer_status, offer_amount
+               FROM public.own_inbox($1, $2, $3, $4, $5)"#,
         )
         .bind(me)
         .bind(never)

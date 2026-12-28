@@ -54,7 +54,8 @@ pub struct Profile {
     pub daily_reminder_opt_in: bool,
     pub availability_skips: i32,
     pub weekly_digest_opt_in: bool,
-    pub unsubscribe_token: String,
+    /// New accounts have none.
+    pub unsubscribe_token: Option<String>,
     pub attr_source: Option<String>,
     pub attr_medium: Option<String>,
     pub attr_campaign: Option<String>,
@@ -82,6 +83,31 @@ pub struct Profile {
 impl std::fmt::Debug for Profile {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.debug_struct("Profile").finish_non_exhaustive()
+    }
+}
+
+/// Of the row only what an account is shown of itself. The service's login reads it through a function that takes one person.
+#[derive(Clone, PartialEq, sqlx::FromRow)]
+#[sqlx(rename_all = "camelCase")]
+pub struct Account {
+    pub id: Uuid,
+    pub email: Option<String>,
+    pub display_name: Option<String>,
+    pub avatar_url: Option<String>,
+    pub avatar_color: String,
+    pub phone: Option<String>,
+    pub account_type: Option<String>,
+    pub business_name: Option<String>,
+    pub trust_score: i32,
+    pub trust_tier: String,
+    pub availability_skips: i32,
+    pub last_seen_at: Option<DbTime>,
+}
+
+/// It names a person.
+impl std::fmt::Debug for Account {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Account").finish_non_exhaustive()
     }
 }
 
@@ -278,6 +304,21 @@ fn note_over(claims: &Value) {
     told().remove(id);
 }
 
+/// When Next may be asked to note a person's visit again: it writes one down every five minutes.
+static VISITS: LazyLock<Mutex<HashMap<Uuid, i64>>> = LazyLock::new(Mutex::default);
+
+fn may_note_visit(person: Uuid, now: i64) -> bool {
+    let mut visits = VISITS.lock().unwrap_or_else(PoisonError::into_inner);
+    if visits.get(&person).is_some_and(|again| now < *again) {
+        return false;
+    }
+    if visits.len() >= TOLD_MAX {
+        visits.retain(|_, again| now < *again);
+    }
+    visits.insert(person, now + HEARTBEAT_MS);
+    true
+}
+
 /// One for each request.
 pub struct Caller {
     cx: Cx,
@@ -287,6 +328,7 @@ pub struct Caller {
     visitor: Option<IpAddr>,
     record: Option<Arc<SignInRecord>>,
     credit: Option<Arc<dyn PhoneCredit>>,
+    asks_each_time: bool,
     claims: OnceCell<Option<Claims>>,
     /// The session of the cookies, after Next has refreshed it if it had to be. None: nobody could say.
     session: OnceCell<Option<SupabaseServer>>,
@@ -326,6 +368,7 @@ impl Caller {
             visitor,
             record: None,
             credit: None,
+            asks_each_time: false,
             claims: OnceCell::new(),
             session: OnceCell::new(),
             renewed: OnceCell::new(),
@@ -345,6 +388,14 @@ impl Caller {
     #[must_use]
     pub fn with_credit(mut self, credit: Arc<dyn PhoneCredit>) -> Self {
         self.credit = Some(credit);
+        self
+    }
+
+    /// For answers with private rows: [`Caller::claims`] also asks the auth server whether the session is still on, so that one that was
+    /// ended is refused by the next request and not when its token runs out. TypeScript waits for the token.
+    #[must_use]
+    pub const fn asking_each_time(mut self) -> Self {
+        self.asks_each_time = true;
         self
     }
 
@@ -485,7 +536,8 @@ impl Caller {
             return Ok(None);
         };
         let Some(profile) = profile_of(&self.cx.db, user.id).await? else {
-            return self.made_by_next(user.id).await;
+            self.made_by_next(user.id).await?;
+            return Ok(profile_of(&self.cx.db, user.id).await?);
         };
         if phone_confirmation_trusted(user.phone_confirmed_at.as_deref())
             && profile.trust_score < BASE + V_PHONE
@@ -516,8 +568,60 @@ impl Caller {
         Ok(Some(profile))
     }
 
+    /// `getCurrentProfile()` for a route that only reads: of the row what [`Account`] names, and nothing is written here. That the person was
+    /// here, and the credit for a phone confirmed later, are written by Next, which is shown the session after the answer.
+    pub async fn account(&self) -> Result<Option<Account>, Error> {
+        let Ok(user) = self.user(self.bearer.as_deref()).await else {
+            return Ok(None);
+        };
+        let Some(account) = account_of(&self.cx.db, user.id).await? else {
+            self.made_by_next(user.id).await?;
+            return Ok(account_of(&self.cx.db, user.id).await?);
+        };
+        let now = DbTime::now().millis();
+        let seen = account.last_seen_at.map(DbTime::millis);
+        let credit = phone_confirmation_trusted(user.phone_confirmed_at.as_deref())
+            && account.trust_score < BASE + V_PHONE;
+        if credit || seen.is_none_or(|seen| now - seen > HEARTBEAT_MS) {
+            self.note_visit(account.id, now).await;
+        }
+        Ok(Some(account))
+    }
+
+    async fn note_visit(&self, person: Uuid, now: i64) {
+        // Next has looked within this request, and noted it.
+        if self.seen_by_next.load(Ordering::Relaxed) {
+            return;
+        }
+        let Some(visitor) = self.visitor else {
+            return;
+        };
+        let bridge = self.cx.bridge.clone();
+        let show: BoxFuture<'static, Who> = if self.bearer.is_some() {
+            let Some(token) = self.headers.get(AUTHORIZATION).cloned() else {
+                return;
+            };
+            Box::pin(async move { bridge.session_of_token(&token, visitor).await.who })
+        } else {
+            // Next would refresh it, and the new cookies could not reach the browser: a later request notes the visit.
+            if self.refresh_is_near(now).await {
+                return;
+            }
+            let Some(cookies) = one_cookie_header(&self.cookies()) else {
+                return;
+            };
+            Box::pin(async move { bridge.session(&cookies, visitor).await.who })
+        };
+        if may_note_visit(person, now) {
+            let db = &self.cx.db;
+            db.spawn_tracked("admin.noteVisit", AFTER_ANSWER, async move {
+                show.await;
+            });
+        }
+    }
+
     /// `ensureProfile`, which stays in Next until sign-in moves: asked about a session or the app's token, Next makes the row that is missing.
-    async fn made_by_next(&self, id: Uuid) -> Result<Option<Profile>, Error> {
+    async fn made_by_next(&self, id: Uuid) -> Result<(), Error> {
         let who = match self.headers.get(AUTHORIZATION) {
             Some(token) if self.bearer.is_some() => {
                 let reply = self.cx.bridge.session_of_token(token, self.address()).await;
@@ -526,7 +630,7 @@ impl Caller {
             _ => self.ask_next().await.map(|(who, _)| who),
         };
         match who {
-            Some(Who::SignedIn(made)) if made == id => Ok(profile_of(&self.cx.db, id).await?),
+            Some(Who::SignedIn(made)) if made == id => Ok(()),
             _ => Err(Error::Other("Next made no profile".to_owned())),
         }
     }
@@ -544,7 +648,7 @@ impl Caller {
     pub async fn claims(&self) -> Option<&Claims> {
         let claims = self.claims.get_or_init(|| async {
             let claims = Claims::new(self.verified().await?);
-            if is_over(&claims.raw) {
+            if is_over(&claims.raw) || self.asks_each_time && !self.is_on(&claims).await {
                 return None;
             }
             match &self.record {
@@ -555,6 +659,17 @@ impl Caller {
             Some(claims)
         });
         claims.await.as_ref()
+    }
+
+    /// Whether the auth server still knows the session of this token. When it cannot be asked the token counts, as in TypeScript.
+    async fn is_on(&self, claims: &Claims) -> bool {
+        match self.user(self.bearer.as_deref()).await {
+            Ok(user) => {
+                let sub = claims.sub.as_deref();
+                sub.and_then(|sub| Uuid::try_parse(sub).ok()) == Some(user.id)
+            }
+            Err(error) => !session_refused(Some(&error)),
+        }
     }
 
     /// `noteSession()`, which stays in Next until sign-in moves: a session this process has not seen is shown to Next, once. After the answer
@@ -696,6 +811,16 @@ async fn profile_of(db: &Db, id: Uuid) -> Result<Option<Profile>, DbError> {
                "verificationTier", "verificationMethod", "verifiedAt", "documentExpiresAt", "complianceFlag", "complianceFlaggedAt",
                "sellingIntentAt", "verificationPromptCount", "lastVerificationPromptAt", "verificationNudgeOptOut"
              FROM "Profile" WHERE id = $1"#,
+    )
+    .bind(id)
+    .fetch_optional(db)
+    .await?)
+}
+
+async fn account_of(db: &Db, id: Uuid) -> Result<Option<Account>, DbError> {
+    Ok(sqlx::query_as(
+        r#"SELECT id, email, "displayName", "avatarUrl", "avatarColor", phone, "accountType", "businessName", "trustScore", "trustTier",
+               "availabilitySkips", "lastSeenAt" FROM public.own_account($1)"#,
     )
     .bind(id)
     .fetch_optional(db)

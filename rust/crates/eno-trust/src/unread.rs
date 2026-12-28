@@ -8,7 +8,7 @@ use eno_base::support_thread::SUPPORT_SELLER_ID;
 use eno_core::cx::{Cx, Error};
 use eno_core::edition_scope::{RequestMemo, ScopeError, SellerFilter};
 use eno_db::DbError;
-use eno_db::sqlx::{self, Postgres, QueryBuilder};
+use eno_db::sqlx;
 use serde::Serialize;
 use uuid::Uuid;
 
@@ -16,8 +16,6 @@ use crate::compliance_identity_holds::edition_scope;
 
 use crate::user_blocks::blocked_conversation_ids;
 
-const LIVE_FOR_BUYER_SQL: &str =
-    r#"("buyerDeletedAt" IS NULL OR "lastMessageAt" > "buyerDeletedAt")"#;
 /// `liveForSeller()`: a thread the seller deleted counts again once somebody writes in it.
 pub const LIVE_FOR_SELLER_SQL: &str =
     r#"("sellerDeletedAt" IS NULL OR "lastMessageAt" > "sellerDeletedAt")"#;
@@ -45,23 +43,6 @@ impl From<sqlx::Error> for UnreadError {
     }
 }
 
-type Query = QueryBuilder<Postgres>;
-
-fn push_scope(q: &mut Query, scope: &SellerFilter, blocked: &[String]) {
-    if let Some(ids) = &scope.r#in {
-        q.push(r#" AND "sellerId" = ANY("#).push_bind(ids.clone());
-        q.push(")");
-    }
-    if let Some(ids) = &scope.not_in {
-        q.push(r#" AND "sellerId" <> ALL("#).push_bind(ids.clone());
-        q.push(")");
-    }
-    if !blocked.is_empty() {
-        q.push(" AND id <> ALL(").push_bind(blocked.to_vec());
-        q.push(")");
-    }
-}
-
 /// Messages waiting for `me` as a buyer and as a seller, without those of blocked people and of shops this site does not show; for the
 /// people at the support desk its threads too.
 pub async fn conversation_unread(
@@ -76,27 +57,17 @@ pub async fn conversation_unread(
         not_in: None,
     });
     let blocked = blocked_conversation_ids(ctx, me).await?;
-    let mut q = Query::new(
-        r#"SELECT (coalesce((SELECT sum("buyerUnread") FROM "Conversation" WHERE "buyerProfileId" = "#,
-    );
-    q.push_bind(me);
-    push_scope(&mut q, &scope, &blocked);
-    q.push(" AND ").push(LIVE_FOR_BUYER_SQL);
-    q.push(r#"), 0) + coalesce((SELECT sum("sellerUnread") FROM "Conversation" WHERE "sellerProfileId" = "#);
-    q.push_bind(me);
-    q.push(r#" AND "sellerId" <> "#)
-        .push_bind(SUPPORT_SELLER_ID);
-    push_scope(&mut q, &scope, &blocked);
-    q.push(" AND ").push(LIVE_FOR_SELLER_SQL).push("), 0)");
-    if include_support_desk {
-        q.push(
-            r#" + coalesce((SELECT sum("sellerUnread") FROM "Conversation" WHERE "sellerId" = "#,
-        );
-        q.push_bind(SUPPORT_SELLER_ID);
-        q.push(" AND ").push(LIVE_FOR_SELLER_SQL).push("), 0)");
-    }
-    q.push(")::bigint");
-    Ok(q.build_query_scalar().fetch_one(&ctx.db).await?)
+    Ok(
+        sqlx::query_scalar("SELECT public.own_unread_messages($1, $2, $3, $4, $5, $6)")
+            .bind(me)
+            .bind(scope.not_in)
+            .bind(scope.r#in)
+            .bind(blocked)
+            .bind(SUPPORT_SELLER_ID)
+            .bind(include_support_desk)
+            .fetch_one(&ctx.db)
+            .await?,
+    )
 }
 
 pub async fn unread_totals(

@@ -344,6 +344,9 @@ const READS: Record<string, string[]> = {
   'home-cards': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
   'recommendations': ['feed.json', 'i18n.json', 'small-lists.json', 'taxonomy.json'],
   'search-suggest': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
+  // What a signed-in person reads.
+  'notifications': [], 'conversations': [], 'conversations-unread': [], 'me': [], 'saved-listings': [],
+  'dashboard': ['dispute-copy.json', 'i18n.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   // Launch wave L2.
   'csp-report': [], 'signup-prompt': [], 'site-stats': [],
   'track-view': ['i18n.json', 'languages.json', 'language-names.json'],

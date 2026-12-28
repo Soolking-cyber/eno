@@ -104,7 +104,7 @@ fn stored(data: &str) -> Value {
 
 pub async fn read_teacher_draft(db: &Db, profile: Uuid) -> Result<Option<TeacherDraft>, DbError> {
     let row: Option<(String, String, i32, Uuid, DbTime)> = sqlx::query_as(
-        r#"SELECT "data"::text, "step", "rev", "gen", "updatedAt" FROM "TeacherDraft" WHERE "profileId" = $1"#,
+        r#"SELECT data, step, rev, gen, "updatedAt" FROM public.own_teacher_draft($1)"#,
     )
     .bind(profile)
     .fetch_optional(db)

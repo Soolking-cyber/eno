@@ -18,7 +18,7 @@ use axum::{
 };
 use eno_bridge::Bridge;
 use eno_core::cx::Config;
-use eno_db::{DbConfig, RoleCheck};
+use eno_db::{Db, DbConfig, RoleCheck};
 use eno_fetch::Fetch;
 use js_compat::base64;
 use serde::Deserialize;
@@ -392,6 +392,7 @@ async fn answers_and_rows_as_typescript() {
     for case in cases {
         let name = &case.name;
         bench.start(&case).await;
+        let before = bench.after().await;
         if let Some(table) = &case.broken {
             let sql = format!(r#"ALTER TABLE "{table}" RENAME TO "x_broken""#);
             bench.run(sql).await;
@@ -431,8 +432,11 @@ async fn answers_and_rows_as_typescript() {
             forgotten.push(cookie.to_owned());
         }
         let asked = says.lock().unwrap().1.clone();
+        // What TypeScript writes here, the visit and the credit for a phone, is written by Next when it is shown the session.
         let (mut after, mut then) = (bench.after().await, case.after);
-        if case.made.is_some() {
+        if case.made.is_none() {
+            then = before;
+        } else {
             // The ledger of a new account is written by Next, whose stand-in here leaves it out.
             for row in [&mut after, &mut then].into_iter().flatten() {
                 row["events"].take();

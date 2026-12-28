@@ -44,8 +44,7 @@ pub struct TripDesk {
 pub async fn get_trip_desk(db: &Db, emails: &[String]) -> Option<TripDesk> {
     let desk = sqlx::query_as::<_, (String, Uuid, String)>(
         r#"SELECT s.id, s."ownerId", s.name
-             FROM "Seller" s JOIN "Profile" p ON p.id = s."ownerId"
-            WHERE p.email = ANY($1)
+             FROM "Seller" s WHERE s.id IN (SELECT public.desk_seller_ids($1))
             ORDER BY s."memberSince", s.id
             LIMIT 1"#,
     )

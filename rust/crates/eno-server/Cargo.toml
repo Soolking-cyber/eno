@@ -15,6 +15,7 @@ eno-ai = { path = "../eno-ai" }
 eno-auth = { path = "../eno-auth" }
 eno-base = { path = "../eno-base" }
 eno-bridge = { path = "../eno-bridge" }
+eno-chat = { path = "../eno-chat" }
 eno-core = { path = "../eno-core" }
 eno-db = { path = "../eno-db" }
 eno-fetch = { path = "../eno-fetch" }

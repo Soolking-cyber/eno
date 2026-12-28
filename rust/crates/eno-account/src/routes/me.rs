@@ -18,11 +18,10 @@ use eno_core::{
     cx::{Cx, Error},
     supabase_server_fetch::SupabaseHttp,
 };
-use eno_db::{BoxFuture, Db, DbError};
+use eno_db::DbError;
 use eno_guard::{ClientIp, Json, bare_500, only_get};
 use eno_listings::storefront::shop_share_url;
-use eno_session::admin::{Caller, PhoneCredit, Profile, put_set_cookies};
-use eno_trust::trust::record_phone_verified;
+use eno_session::admin::{Account, Caller, put_set_cookies};
 use serde::Serialize;
 use uuid::Uuid;
 
@@ -74,15 +73,6 @@ struct SellerRow {
     official_partner: bool,
 }
 
-/// What a phone confirmed after the account was made adds to its trust.
-struct Credit(Db);
-
-impl PhoneCredit for Credit {
-    fn record_phone_verified(&self, profile: Uuid) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move { record_phone_verified(&self.0, profile).await.map(drop) })
-    }
-}
-
 pub fn routes() -> Router<Cx> {
     let auth = Auth::default();
     let get = async move |State(cx): State<Cx>, request: Request| me(&cx, &auth, request).await;
@@ -101,8 +91,7 @@ async fn me(cx: &Cx, auth: &Auth, request: Request) -> Response {
     };
     let visitor = request.extensions().get::<ClientIp>();
     let visitor: Option<IpAddr> = visitor.and_then(|ClientIp(ip)| ip.parse().ok());
-    let credit = Arc::new(Credit(cx.db.clone()));
-    let caller = Caller::new(cx, http, request.headers(), visitor).with_credit(credit);
+    let caller = Caller::new(cx, http, request.headers(), visitor);
     let mut answer = match who(cx, &caller).await {
         Ok(user) => Json(Me { user }).into_response(),
         Err(error) => {
@@ -115,20 +104,19 @@ async fn me(cx: &Cx, auth: &Auth, request: Request) -> Response {
 }
 
 async fn who(cx: &Cx, caller: &Caller) -> Result<Option<User>, Error> {
-    match caller.profile().await? {
-        Some(profile) => Ok(Some(user_of(cx, profile).await?)),
+    match caller.account().await? {
+        Some(account) => Ok(Some(user_of(cx, account).await?)),
         None => Ok(None),
     }
 }
 
-async fn user_of(cx: &Cx, profile: Profile) -> Result<User, Error> {
-    let seller: Option<SellerRow> = sqlx::query_as(
-        r#"SELECT "id", "name", "phone", "officialPartner" FROM "Seller" WHERE "ownerId" = $1"#,
-    )
-    .bind(profile.id)
-    .fetch_optional(&cx.db)
-    .await
-    .map_err(DbError::from)?;
+async fn user_of(cx: &Cx, profile: Account) -> Result<User, Error> {
+    let seller: Option<SellerRow> =
+        sqlx::query_as(r#"SELECT id, name, phone, "officialPartner" FROM public.own_shop($1)"#)
+            .bind(profile.id)
+            .fetch_optional(&cx.db)
+            .await
+            .map_err(DbError::from)?;
     // Two rows at most: a handle has one owner, and an owner one handle. Without a shop `$2` is NULL and equals nothing.
     let handles: Vec<(String, Option<Uuid>)> = sqlx::query_as(
         r#"SELECT "handle", "profileId" FROM "Handle" WHERE "profileId" = $1 OR "sellerId" = $2"#,

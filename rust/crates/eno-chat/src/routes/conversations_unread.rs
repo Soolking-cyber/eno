@@ -11,7 +11,7 @@ use axum::{
 };
 use eno_core::cx::Cx;
 use eno_guard::{Json, bare_500, only_get};
-use eno_session::admin::put_set_cookies;
+use eno_session::admin::{Caller, put_set_cookies};
 use eno_trust::unread::conversation_unread;
 use serde_json::json;
 use uuid::Uuid;
@@ -30,7 +30,7 @@ fn number(unread: i64) -> Response {
 
 async fn unread(cx: &Cx, auth: &Auth, request: &Parts) -> Response {
     // A guest has none; this is no 401.
-    let Some(caller) = caller(cx, auth, request) else {
+    let Some(caller) = caller(cx, auth, request).map(Caller::asking_each_time) else {
         return number(0);
     };
     let mut answer = match person(&caller).await.map(Uuid::try_parse) {

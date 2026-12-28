@@ -1178,6 +1178,116 @@
   "rust": "rust/crates/eno-auth/src/routes/providers.rs",
   "files": {"src/app/api/auth/providers/route.ts":"95a619da32a0688d","src/lib/auth/facebook.ts":"94e8c4d811d879ae","src/lib/facebook-signin.ts":"64c250a77a30f7fa"}
  },
+ "/api/conversations/unread": {
+  "rust": "rust/crates/eno-chat/src/routes/conversations_unread.rs",
+  "files": {
+   "src/app/api/conversations/unread/route.ts": "e979826efff49096",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/unread.ts": "0588b56d9ffcb69c",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/me": {
+  "rust": "rust/crates/eno-account/src/routes/me.rs",
+  "files": {
+   "src/app/api/me/route.ts": "51b05ffc9b887cfe",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/storefront.ts": "683d35dbeb3676ed",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/saved-listings": {
+  "rust": "rust/crates/eno-listings/src/routes/saved_listings.rs",
+  "files": {
+   "src/app/api/saved-listings/route.ts": "94ee6094ad0dcebb",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/listing-ids.ts": "5939e8f2974a0575",
+   "src/lib/saved-listings.ts": "41979f9562e9c7f5",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/notifications": {
+  "rust": "rust/crates/eno-account/src/routes/notifications.rs",
+  "files": {
+   "src/app/api/notifications/route.ts": "cd34df506203fc21",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/notification-scope.ts": "886e9baedff32ba2",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/unread.ts": "0588b56d9ffcb69c",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/dashboard": {
+  "rust": "rust/crates/eno-account/src/routes/dashboard.rs",
+  "files": {
+   "src/app/api/dashboard/route.ts": "d9138977734a5f09",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/core/dashboard.ts": "0ee596e067d7e001",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/enforcement-machine.ts": "12a85b2c7eb2b36b",
+   "src/lib/kyc/identity.ts": "d21b411c89274f9c",
+   "src/lib/price-unit.ts": "ceb0a3ad89cdbef9",
+   "src/lib/rental-facts.ts": "804d95c9c8817860",
+   "src/lib/report-detail.ts": "552c734004444291",
+   "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
+   "src/lib/stale.ts": "f030b7814034affd",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/tax-lookup.ts": "e34be9093c60f68d",
+   "src/lib/teachers/draft.ts": "75c2012c7abdea9d",
+   "src/lib/trust-math.ts": "3b0e6fde1d504188",
+   "src/lib/trust.ts": "42b1ad32cfde1a01",
+   "src/lib/unread.ts": "0588b56d9ffcb69c",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4",
+   "src/lib/visa/records.ts": "2bd2cf90c7a4e1fa"
+  }
+ },
+ "/api/conversations": {
+  "rust": "rust/crates/eno-chat/src/routes/conversations.rs",
+  "files": {
+   "src/app/api/conversations/route.ts": "06fb1e3ee0956268",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/storefront-avatar.ts": "e36ba53aaaab1f6b",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/thread-kind.ts": "ca2d7c32cab467e1",
+   "src/lib/trips/dm-thread.ts": "ec02478dd6de40a6",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4",
+   "src/lib/utils.ts": "0f8790309af6e9b5",
+   "src/lib/visa-shop.ts": "a456a1e1975a1e7b"
+  }
+ },
  "/api/csp-report": {
   "rust": "rust/crates/eno-metrics/src/routes/csp_report.rs",
   "files": {
