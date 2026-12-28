@@ -289,3 +289,11 @@ fn a_hostile_text_takes_no_time() {
     }
     assert!(start.elapsed().as_secs() < 20, "{:?}", start.elapsed());
 }
+
+#[test]
+fn the_imports_that_need_one_photo() {
+    assert!(is_one_photo_import(Some("dungmotorbikes:1")));
+    for other in [None, Some("dungmotorbikes"), Some("x:dungmotorbikes:1")] {
+        assert!(!is_one_photo_import(other), "{other:?}");
+    }
+}

@@ -336,7 +336,7 @@ pub fn assert_has_location(district: Option<&str>, lat: Option<f64>, lng: Option
 }
 
 /// `externalId` prefixes of the partners whose goods come with one photo.
-pub const ONE_PHOTO_IMPORT_PREFIXES: [&str; 7] = [
+pub const ONE_PHOTO_IMPORT_PREFIXES: [&str; 8] = [
     "fb:",
     "hagasmartech:",
     "fpt-internet:",
@@ -344,6 +344,7 @@ pub const ONE_PHOTO_IMPORT_PREFIXES: [&str; 7] = [
     "carbi:",
     "ankhanhtravel:",
     "quehuong:",
+    "dungmotorbikes:",
 ];
 
 #[must_use]

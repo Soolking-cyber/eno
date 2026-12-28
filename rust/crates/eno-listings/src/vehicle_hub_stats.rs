@@ -136,6 +136,8 @@ static MODEL_TITLE: Pattern = LazyLock::new(|| {
 static MAKES: Pattern = LazyLock::new(|| {
     Regex::with_flags("^(?:Honda|Yamaha|Suzuki|SYM|Kymco|Kawasaki|Vespa|Piaggio|VinFast|Royal Enfield|KTM|Triumph|BMW|Ducati|Dat Bike) ", "i").ok()
 });
+/// "50cc" and "50" are one model.
+static CC: Pattern = LazyLock::new(|| Regex::with_flags(r"(\d)\s?cc$", "i").ok());
 static ABS: Pattern = LazyLock::new(|| Regex::with_flags(r"\s+ABS$", "i").ok());
 
 /// The value at this share of a sorted list, between two of them where needed; `NaN` for an empty list.
@@ -341,6 +343,10 @@ fn model_name(title: &str) -> Option<String> {
     let name = title.get(name).filter(|n| utf16_len(n) <= NAME_UNITS)?;
     let end = ABS.as_ref()?.find(&no_odd_letters(name));
     let end = end.map_or(name.len(), |abs| abs.start());
+    let name = name.get(..end)?;
+    let digit = CC.as_ref()?.find(&no_odd_letters(name));
+    let digit = digit.and_then(|cc| cc.group(1));
+    let end = digit.map_or(name.len(), |digit| digit.end);
     Some(trim(name.get(..end)?).to_owned())
 }
 
@@ -537,5 +543,24 @@ mod tests {
             linked_count,
         };
         assert_eq!(reference_sources(&[source("a", 0), source("b", 1)]), ["b"]);
+    }
+
+    #[test]
+    fn with_and_without_cc_is_one_model() {
+        for (title, name) in [
+            (
+                "Kymco Candy 50cc (2025-2026) motorbike rental",
+                "Kymco Candy 50",
+            ),
+            (
+                "Kymco Candy 50 (2023-2026) motorbike rental",
+                "Kymco Candy 50",
+            ),
+            ("Honda Wave 110 CC motorbike rental", "Honda Wave 110"),
+            ("Yamaha NVX 155cc ABS motorbike rental", "Yamaha NVX 155"),
+            ("Honda Wave cc motorbike rental", "Honda Wave cc"),
+        ] {
+            assert_eq!(model_name(title).as_deref(), Some(name), "{title}");
+        }
     }
 }

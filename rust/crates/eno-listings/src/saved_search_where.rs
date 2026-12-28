@@ -32,8 +32,8 @@ use serde_json::Value;
 
 use crate::saved_search::{SavedSearchParams, to_url_params};
 
-/// `ALERT_AREA_WIDENED_AT`, `2026-12-26T00:00:00+07:00`: an alert for District 2 or 9 counts the wider area's homes from then only.
-const ALERT_AREA_WIDENED_AT_MS: i64 = 1_798_218_000_000;
+/// `ALERT_AREA_WIDENED_AT`, `2026-12-26T07:15:00+07:00`: an alert for District 2 or 9 counts the wider area's homes from then only.
+const ALERT_AREA_WIDENED_AT_MS: i64 = 1_798_244_100_000;
 
 /// Why a search has no filter, or its count no answer.
 #[derive(Debug)]

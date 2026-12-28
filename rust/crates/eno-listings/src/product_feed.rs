@@ -655,6 +655,21 @@ mod tests {
         }
     }
 
+    /// Among the goods a home for rent has a reason of its own; the title alone has none.
+    #[test]
+    fn a_home_for_rent_is_no_goods() {
+        let title = "FOR RENT: MINI VILLA HOUSE IN DISTRICT 2";
+        assert_eq!(feed_excluded(title), None);
+        assert_eq!(
+            goods_feed_excluded(&[Some(title), None]),
+            Some("home_for_rent")
+        );
+        assert_eq!(
+            goods_feed_excluded(&[Some("Honda Vision 2022"), None]),
+            None
+        );
+    }
+
     #[test]
     fn open_without_a_whole_login() {
         let ask = |creds: Option<&FeedCreds>| {
