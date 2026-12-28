@@ -1,0 +1,133 @@
+{"usual":{"who":1,"account":"Anna Maria Eriksson","pepper":true,"people":[{"id":"00000000-0000-4000-8000-000000000001","name":"Anna","status":"unverified"},{"id":"00000000-0000-4000-8000-000000000002","name":"B","status":"unverified"}],"rows":[],"kv":[{"k":"idv:challenge:00000000-0000-4000-8000-000000000001","v":{"h":"a2b9c8417d5ff02c96f93585ff2f40a8b2a73771f0273068e3597f24bf4f1947","exp":1787195100000,"issuedAt":1787194740000,"decl":{"v":"identity-v2","h":"abababababababababababababababababababababababababababababababab","at":1787194739877,"ip":"2001:db8::7"}}}]},"sql":["DROP TRIGGER IF EXISTS t_p ON \"Profile\"","CREATE OR REPLACE FUNCTION t_p() RETURNS trigger LANGUAGE plpgsql AS $f$ BEGIN\n     IF NEW.\"displayName\" LIKE 'Boom%' AND NEW.\"verificationStatus\" <> OLD.\"verificationStatus\" THEN RAISE EXCEPTION 'x'; END IF; RETURN NEW; END $f$","CREATE TRIGGER t_p BEFORE UPDATE ON \"Profile\" FOR EACH ROW EXECUTE FUNCTION t_p()"],"clear":["DELETE FROM identity_verifications","DELETE FROM kv_store","DELETE FROM \"Profile\""],"fill":["INSERT INTO \"Profile\" (id, email, \"displayName\", \"verificationStatus\", \"unsubscribeToken\", \"updatedAt\") SELECT id::uuid, id, name, status, id, now() FROM jsonb_to_recordset($1::text::jsonb) t(id text, name text, status text)","INSERT INTO identity_verifications (id, \"profileId\", tier, method, status, \"submittedAt\", \"decidedAt\", \"subjectHash\", \"documentExpiresAt\")\n   SELECT id, p::uuid, 'B', 'passport_mrz', status, '2026-07-01', CASE WHEN status <> 'pending' THEN timestamp '2026-07-02' END, hash, ends::timestamp FROM jsonb_to_recordset($1::text::jsonb) t(id text, p text, status text, hash text, ends text)","SELECT kv_set(k, v, 600, false) FROM jsonb_to_recordset($1::text::jsonb) t(k text, v jsonb)"],"left":["SELECT coalesce(jsonb_agg(jsonb_strip_nulls(to_jsonb(v) - 'evidence' - 'id' - 'submittedAt') || jsonb_build_object('evidence', v.evidence, 'id', CASE WHEN id LIKE 'iv%' THEN id ELSE left(id, 1) || length(id) END,\n     'at', CASE WHEN abs(extract(epoch FROM \"submittedAt\" - (clock_timestamp() AT TIME ZONE 'utc'))) < 60 THEN 'now' ELSE \"submittedAt\"::text END) ORDER BY id LIKE 'iv%', id), '[]')::text AS j FROM identity_verifications v","SELECT coalesce(jsonb_agg(jsonb_build_array(id, \"verificationStatus\", \"verificationTier\", \"verificationMethod\", \"verifiedAt\") ORDER BY id), '[]')::text AS j FROM \"Profile\"","SELECT coalesce(jsonb_agg(key ORDER BY key), '[]')::text AS j FROM kv_store"],"now":"2026-08-20T03:00:00.000Z","names":[["~0~","{\"challengeCode\":\"ACD349\",\"documentPath\":\"00000000-0000-4000-8000-000000000001/identity/document-a1111111-2222-4333-8444-555555555555.jpg\",\"selfiePath\":\"00000000-0000-4000-8000-000000000001/identity/selfie-a1111111-2222-4333-8444-555555555555.jpg\",\"consentVersion\":\"v1\""],["~1~",",\"answer\":\"ok\",\"left\":[[{\"at\":\"now\",\"id\":\"c25\",\"tier\":\"B\",\"method\":\"passport_manual\",\"status\":\"pending\",\"evidence\":{\"consentAt\":\"2026-08-20T03:00:00.000Z\",\"selfiePath\":\"00000000-0000-4000-8000-000000000001/identity/selfie-a1111111-2222-4333-8444-555555555555.jpg\",\"limitations\":[\"not_checked_against_stolen_document_registry\",\"issuing_authority_not_contacted\",\"epassport_chip_signature_not_verified\",\"holder_not_biometrically_bound_to_document\"],\"checksPassed\":[\"document_unexpired\",\"document_valid_6_months\",\"name_matches_account\"],\"documentPath\":\"00000000-0000-4000-8000-000000000001/identity/document-a1111111-2222-4333-8444-555555555555.jpg\",\"challengeCode\":\"ACD349\",\"decisionInput\":{\"surname\":\"ERIKSSON\",\"mrzValid\":false,\"givenNames\":\"ANNA MARIA\",\"accountName\":\"Anna Maria Eriksson\",\"documentExpiry\":"],["~2~","[[{\"at\":\"now\",\"id\":\"c25\",\"tier\":\"B\",\"method\":\"passport_mrz\",\"status\":\"pending\",\"evidence\":{\"consentAt\":\"2026-08-20T03:00:00.000Z\",\"selfiePath\":\"00000000-0000-4000-8000-000000000001/identity/selfie-a1111111-2222-4333-8444-555555555555.jpg\",\"limitations\":[\"not_checked_against_stolen_document_registry\",\"issuing_authority_not_contacted\",\"epassport_chip_signature_not_verified\",\"holder_not_biometrically_bound_to_document\"],\"checksPassed\":[\"mrz_checksums\",\"document_unexpired\",\"document_valid_6_months\",\"name_matches_account\"],\"documentPath\":\"00000000-0000-4000-8000-000000000001/identity/document-a1111111-2222-4333-8444-555555555555.jpg\",\"anyIssuerHash\":\"0177259dd5e99ebe155f370cd037f43c9c84f01b8baa569ce2a463fb01dd6f30\",\"challengeCode\":\"ACD349\",\"decisionInput\":{\"surname\":\"ERIKSSON\",\"mrzValid\":true,\"givenNames\":\"ANNA MARIA\",\"accountName\":\"Anna Maria Eriksson\",\"documentExpiry\":"],["~3~",",\"documentType\":\"passport\",\"declarationIp\":\"2001:db8::7\",\"declarationHash\":\"abababababababababababababababababababababababababababababababab\",\"documentExpiresAt\":\"2030-12-30T17:00:00\",\"declarationVersion\":\"identity-v2\"}],[[\"00000000-0000-4000-8000-000000000001\",\"pending\""],["~4~",",null],[\"00000000-0000-4000-8000-000000000002\",\"unverified\",null,null,null]]"],["~5~",",\"fullName\":\"ANNA MARIA ERIKSSON\",\"profileId\":\"00000000-0000-4000-8000-000000000001\",\"declaredAt\":\"2026-08-20T02:58:59.877\""],["~6~",",\"tier\":\"B\",\"mrzLine1\":\"P<SWEERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<\",\"mrzLine2\":"],["~7~",",\"left\":[[],[[\"00000000-0000-4000-8000-000000000001\",\"unverified\",null,null~4~,[\"idv:challenge:00000000-0000-4000-8000-000000000001\"]"],["~8~","\"2026-08-20T03:00:00.000Z\",\"selfiePath\":\"00000000-0000-4000-8000-000000000001/identity/selfie-a1111111-2222-4333-8444-555555555555.jpg\",\"limitations\":[\"not_checked_against_stolen_document_registry\",\"issuing_authority_not_contacted\""],["~9~",",\"challengeSatisfied\":true,\"nationalityFromMrz\":false}~5~,\"subjectHash\":\"0177259dd5e99ebe155f370cd037f43c9c84f01b8baa569ce2a463fb01dd6f30\",\"documentType\":\"passport\",\"declarationIp\":\"2001:db8::7\",\"declarationHash\":\"abababababababababababababababababababababababababababababababab\",\"documentExpiresAt\":\"2030-04-30T17:00:00\",\"declarationVersion\":\"identity-v2\"}],[[\"00000000-0000-4000-8000-000000000001\",\"pending\",\"B\",\"passport_manual\"~4~,"],["~10~",",\"surname\":\"ERIKSSON\",\"givenNames\":\"ANNA MARIA\",\"passportNumber\":"],["~11~",",\"tierClaimedBy\":\"applicant\",\"consentVersion\":\"v1\",\"challengeSatisfied\":"],["~12~","~8~,\"epassport_chip_signature_not_verified\",\"holder_not_biometrically_bound_to_document\"],\"checksPassed\":[\"document_unexpired\",\"name_matches_account\"],\"documentPath\":\"00000000-0000-4000-8000-000000000001/identity/document-a1111111-2222-4333-8444-555555555555.jpg\",\"challengeCode\":\"ACD349\",\"decisionInput\":{\"surname\":\"NGUYEN\",\"mrzValid\":false,\"givenNames\":\"VAN A\",\"accountName\":\"Nguyen Van A\",\"documentExpiry\":\"2035-01-01\"}~11~true},\"fullName\":\"VAN A NGUYEN\",\"profileId\":\"00000000-0000-4000-8000-000000000001\",\"declaredAt\":\"2026-08-20T02:58:59.877\",\"nationality\":\"VNM\",\"subjectHash\":\"de5e6de89b01d77352c3b8fbf268e4285490cc268186607b220e7cff1276da93\",\"documentType\":\"cccd\",\"declarationIp\":\"2001:db8::7\",\"declarationHash\":\"abababababababababababababababababababababababababababababababab\",\"documentExpiresAt\":\"2034-12-31T17:"],["~13~",",\"subjectHash\":\"0177259dd5e99ebe155f370cd037f43c9c84f01b8baa569ce2a463fb01dd6f30\"~3~,\"B\",\"passport_manual\"~4~,[]]}"],["~14~",",\"documentPath\":\"00000000-0000-4000-8000-000000000001/identity/document-a1111111-2222-4333-8444-555555555555.jpg\""],["~15~",",\"left\":[[],[[\"00000000-0000-4000-8000-000000000001\",\"unverified\",null,null~4~,[]]}"],["~16~","\"ok\",\"left\":~2~\"2030-12-31\"}~11~true,\"nationalityFromMrz\":true}~5~,\"nationality\":\"SWE\",\"subjectHash\":\"1df932b59748a2304c9c0975eae7cab6ed1e0e46a717329974a636a84977c572\"~3~,\"B\",\"passport_mrz\"~4~"],["~17~",",\"tierClaimedBy\":\"applicant\",\"consentVersion\":\"v1\",\"readDisagreement\":"],["~18~",",\"declarationIp\":\"2001:db8::7\",\"declarationHash\":\"abababababababababababababababababababababababababababababababab\",\"documentExpiresAt\":"],["~19~","00\",\"declarationVersion\":\"identity-v2\"}],[[\"00000000-0000-4000-8000-000000000001\",\"pending\""],["~20~",",\"documentExpiry\":"],["~21~",",\"surname\":\"ERIKSSON\",\"givenNames\":"],["~22~",",\"id\":\"c25\",\"tier\":\"B\",\"method\":\"passport_manual\",\"status\":\"pending\",\"evidence\":{\"consentAt\":~8~,\"epassport_chip_signature_not_verified\"],\"checksPassed\":[\"document_unexpired\",\"document_valid_6_months\"]~14~,\"challengeCode\":\"ACD349\",\"decisionInput\":{\"surname\":"],["~23~",",\"id\":\"c25\",\"tier\":\"B\",\"method\":\"passport_mrz\",\"status\":\"pending\",\"evidence\":{\"consentAt\":~8~,\"epassport_chip_signature_not_verified\",\"holder_not_biometrically_bound_to_document\"],\"checksPassed\":[\"mrz_checksums\",\"document_unexpired\",\"document_valid_6_months\",\"name_matches_account\"]~14~,\"anyIssuerHash\":"],["~24~","~11~true,\"nationalityFromMrz\":"],["~25~",",\"profileId\":\"00000000-0000-4000-8000-000000000001\",\"declaredAt\":\"2026-08-20T02:58:"],["~26~",",\"answer\":\"document_details_missing\"~7~]}"],["~27~","[{\"at\":\"now\",\"id\":\"c25\",\"tier\":\"A\",\"method\":\"cccd_manual\",\"status\":\"pending\",\"evidence\":{\"consentAt\":"],["~28~","\"Nguyen Van A\",\"body\":~0~,\"tier\":\"A\",\"surname\":\"NGUYEN\",\"givenNames\":"],["~29~",",\"answer\":\"document_number_invalid\"~7~]}"],["~30~",",\"answer\":\"ok\",\"left\":"],["~31~","~5~,\"subjectHash\":\"0177259dd5e99ebe155f370cd037f43c9c84f01b8baa569ce2a463fb01dd6f30\""],["~32~","{\"body\":~0~,\"tier\":"],["~33~",",\"challengeCode\":\"ACD349\",\"decisionInput\":{\"surname\":\"ERIKSSON\",\"mrzValid\":true,\"givenNames\":\"ANNA MARIA\",\"accountName\":\"Anna Maria Eriksson\"~20~\"2030-12-31\"}~24~true}~5~"],["~34~",",\"challengeSatisfied\":true,\"nationalityFromMrz\":"],["~35~",",\"B\",\"passport_mrz\"~4~,[]]"],["~36~",",\"nationality\":"],["~37~","\"B\",\"method\":\"passport_mrz\",\"status\":\"pending\",\"evidence\":{\"consentAt\":~8~,\"epassport_chip_signature_not_verified\"],\"checksPassed\":[\"mrz_checksums\",\"document_unexpired\",\"document_valid_6_months\"]~14~,\"anyIssuerHash\":\"0177259dd5e99ebe155f370cd037f43c9c84f01b8baa569ce2a463fb01dd6f30\",\"challengeCode\":\"ACD349\",\"decisionInput\":{\"surname\":"],["~38~","{\"account\":~28~\"VAN A\",\"passportNumber\":"],["~39~",",\"passportNumber\":\"x123 4567\"~20~\"2030-12-31\"}"],["~40~","~5~~36~\"SWE\",\"subjectHash\":\"1df932b59748a2304c9c0975eae7cab6ed1e0e46a717329974a636a84977c572\""],["~41~","\"X1234567<7SWE9001011F3012316<<<<<<<<<<<<<<04\"~21~\"ANNA MARIA\"}"],["~42~","~1~\"2030-05-01\"}~17~{\"expiry\":"],["~43~","~30~~2~\"2030-12-31\"}~24~true}~5~~36~\"D  \",\"subjectHash\":\"aa740ee8e8f14ba386149bd4ec21775314a332d537a11052544d45a6e99c0007\"~3~~35~}"],["~44~","~30~~2~\"2030-12-31\"}~24~true}~5~~36~\"XXA\",\"subjectHash\":\"28d0a025cbdb18d6eb6786707e94dc7e81528e7fea9ac1f4b192e21738627442\"~3~~35~}"],["~45~",",\"accountName\":\"Anna Maria Eriksson\"~20~\"2030-12-31\"}"],["~46~",",\"B\",\"passport_manual\"~4~,[]]"],["~47~",",\"answer\":\"rejected\"~15~"],["~48~",",\"mrzValid\":false,\"givenNames\":"],["~49~",",\"subjectHash\":\"de5e6de89b01d77352c3b8fbf268e4285490cc268186607b220e7cff1276da93\",\"documentType\":"],["~50~","~30~[[{\"at\":\"now\"~23~\"f320ab2e68b592ca22acb705ef73a7413e1ebd22851f3d3e0f2d2fa70023926c\"~33~~36~\"SWE\",\"subjectHash\":\"406e6e6665bcd674c25ce78182589b9fa6cef7ead5cb5211b37bdea363827713\"~3~~35~}"],["~51~","~30~[[{\"at\":\"now\"~23~\"2e0b1eeb2e0de9162f448386723d022767b0e72a0bafdfc8e32c057b84293668\"~33~~36~\"SWE\",\"subjectHash\":\"bb043d608400cbc281296b250d45eab80b6af04a81f0f4ced387bc2b6c2efeae\"~3~~35~}"],["~52~","~1~\"2030-12-31\"}"],["~53~","~30~[~27~~12~00:~19~,\"A\",\"cccd_manual\"~4~,[]]"],["~54~","~30~~2~\"2030-12-31\"}~24~false,\"nationalitySuggested\":\"SWE\",\"nationalitySuggestedFrom\":"],["~55~","~14~,\"challengeCode\":\"ACD349\",\"decisionInput\":{\"surname\":"],["~56~",",\"answer\":\"document_unreadable\"~15~"],["~57~",",\"answer\":~16~,[]]"],["~58~",",\"givenNames\":"],["~59~","{\"expiry\":\"2030-12-31\"}~34~false}~31~,\"documentType\":"],["~60~",",\"epassport_chip_signature_not_verified\",\"holder_not_biometrically_bound_to_document\"],\"checksPassed\":"],["~61~","{\"body\":~0~~6~\"X1234567<7SWE9001011F3012316<<<<<<<<<<<<<<04\""],["~62~",",\"passportNumber\":\"079123456789\"~20~\"2035-01-01\"}~30~[~27~~8~,\"epassport_chip_signature_not_verified\"]"],["~63~",",\"documentType\":\"passport\"~18~\"2027-02-19T17:00:"],["~64~",",\"subjectHash\":\"1df932b59748a2304c9c0975eae7cab6ed1e0e46a717329974a636a84977c572\"~3~~35~}"],["~65~","{\"account\":\"Nguyen Van A\",\"body\":~0~,\"tier\":"],["~66~","~34~false}~5~~13~"],["~67~",",\"mrzLine1\":\"P<SWE<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<\",\"mrzLine2\":"],["~68~","~52~~24~false}"],["~69~","~42~\"2030-12-31\"}~9~[]]}"]]}
+{"body":~0~~6~~41~~57~}
+{"account":"Someone Else","body":~0~~6~~41~~30~[[{"at":"now","id":"c25","tier":~37~"ERIKSSON","mrzValid":true~58~"ANNA MARIA","accountName":"Someone Else"~20~"2030-12-31"}~24~true}~40~~3~~35~}
+~32~"B"~10~"x123 4567"~20~"2030-12-31"}~68~~5~~13~
+~32~"B"~10~"x123 4567"~20~"2030-12-31"~36~"FRA"}~68~~5~~13~
+~38~"079123456789"~20~"2035-01-01"}~53~}
+~61~~10~"x123 4567"~20~"2030-12-31"}~57~}
+~61~~10~"X1234568"~20~"2030-12-31"}~52~~17~{"number":true}~34~false}~5~,"subjectHash":"b2e256e1983fa43bac6f4c73bec9a4c2ee98fc901cadd93776495dddece495fa"~3~~46~}
+~61~~10~"X1234568"}~26~
+~61~~10~"X1234567"~20~"2024-01-01"}~1~"2024-01-01"}~17~~59~"passport"~18~"2023-12-31T17:00:~19~~46~}
+~61~~10~"X1234567"~20~"2027-02-30"}~26~
+~61~~21~"ANNA MARIA"~20~"2031-01-31"}~29~
+~61~~21~"ANNA MARIA"~20~"2031-01-31","passportNumber":"  "}~29~
+~61~~10~"  ﻿ "}~57~}
+~61~~10~"X123/4567"}~29~
+~61~~10~"<-"}~29~
+~61~~10~""}~57~}
+~61~,"surname":"OTHER"}~57~}
+~61~,"surname":"Eriksón"~58~" ","passportNumber":"X1234568"~20~"2031-05-05"}~30~[[{"at":"now"~22~"Eriksón"~48~" ","accountName":"Anna Maria Eriksson"~20~"2031-05-05"}~17~{"expiry":"2030-12-31","number":true}~34~false},"fullName":"Eriksón"~25~59.877","subjectHash":"b2e256e1983fa43bac6f4c73bec9a4c2ee98fc901cadd93776495dddece495fa","documentType":"passport"~18~"2031-05-04T17:00:~19~~46~}
+~61~~10~"X1234567"~20~"0000-06-01"},"answer":"throws"~15~
+~61~~10~"X1234567"~20~"0001-01-01"},"answer":"throws"~15~
+~61~~10~"X1234567"~20~"0001-01-02"}~1~"0001-01-02"}~17~~59~"passport"~18~"0001-01-01T17:00:~19~~46~}
+~61~~10~"X1234567"~20~"9999-12-31"}~1~"9999-12-31"}~17~~59~"passport"~18~"9999-12-30T17:00:~19~~46~}
+~32~"B","mrzLine1":"p<sweeriksson<<anna<maria<<<<<<<<<<<<<<<<<<<","mrzLine2":" X1234567<7SWE9001011F3012316<<<<<<<<<<<<<<04 "~21~"ANNA MARIA"}~57~}
+~32~"B","mrzLine1":"","mrzLine2":~41~~29~
+{"body":~0~~6~""~21~"ANNA MARIA"}~29~
+~32~"B","mrzLine2":"X1234567<7SWE9001011F3012316<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-12-31"}~68~~5~~13~
+~32~"B","mrzLine1":" ","mrzLine2":~41~~29~
+{"body":~0~~6~"AB<CD<<<<6SWE9001011F3012316<<<<<<<<<<<<<<06"~21~"ANNA MARIA"}~50~
+{"body":~0~~6~"AB<CD<<<<6SWE9001011F3012316<<<<<<<<<<<<<<06"~10~"X1234567"~20~"2030-12-31"}~52~~17~{"number":true}~66~
+{"body":~0~~6~"AB<CD<<<<6SWE9001011F3012316<<<<<<<<<<<<<<06"~10~"abcd"}~26~
+{"body":~0~~6~"AB<CD<<<<6SWE9001011F3012316<<<<<<<<<<<<<<06"~21~"ANNA MARIA"~36~"swe"}~50~
+{"body":~0~~6~"AB<CD<<<<6SWE9001011F3012316<<<<<<<<<<<<<<06"~10~"X1234567"~20~"2030-05-01"}~42~"2030-12-31","number":true}~9~[]]}
+{"body":~0~~6~"<<<<<<<<<0SWE9001011F3012316<<<<<<<<<<<<<<08"~21~"ANNA MARIA"}~56~
+{"body":~0~~6~"<<<<<<<<<0SWE9001011F3012316<<<<<<<<<<<<<<08"~10~"X1234567"~20~"2030-12-31"}~56~
+{"body":~0~~6~"<<<<<<<<<0SWE9001011F3012316<<<<<<<<<<<<<<08"~10~"abcd"}~56~
+{"body":~0~~6~"<<<<<<<<<0SWE9001011F3012316<<<<<<<<<<<<<<08"~21~"ANNA MARIA"~36~"swe"}~56~
+{"body":~0~~6~"<<<<<<<<<0SWE9001011F3012316<<<<<<<<<<<<<<08"~10~"X1234567"~20~"2030-05-01"}~69~
+{"body":~0~~6~"X1234567<7<<<9001011F3012316<<<<<<<<<<<<<<04"~21~"ANNA MARIA"}~54~"mrz_issuing_state"}~31~~3~~35~}
+{"body":~0~~6~"X1234567<7<<<9001011F3012316<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-12-31"}~54~"mrz_issuing_state"}~31~~3~~35~}
+{"body":~0~~6~"X1234567<7<<<9001011F3012316<<<<<<<<<<<<<<04"~10~"abcd"}~26~
+{"body":~0~~6~"X1234567<7<<<9001011F3012316<<<<<<<<<<<<<<04"~21~"ANNA MARIA"~36~"swe"}~54~"mrz_issuing_state"}~5~~36~"swe"~64~
+{"body":~0~~6~"X1234567<7<<<9001011F3012316<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-05-01"}~69~
+{"body":~0~~6~"X1234567<7D<<9001011F3012316<<<<<<<<<<<<<<04"~21~"ANNA MARIA"}~43~
+{"body":~0~~6~"X1234567<7D<<9001011F3012316<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-12-31"}~43~
+{"body":~0~~6~"X1234567<7D<<9001011F3012316<<<<<<<<<<<<<<04"~10~"abcd"}~26~
+{"body":~0~~6~"X1234567<7D<<9001011F3012316<<<<<<<<<<<<<<04"~21~"ANNA MARIA"~36~"swe"}~43~
+{"body":~0~~6~"X1234567<7D<<9001011F3012316<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-05-01"}~69~
+{"body":~0~~6~"X1234567<7XXA9001011F3012316<<<<<<<<<<<<<<04"~21~"ANNA MARIA"}~44~
+{"body":~0~~6~"X1234567<7XXA9001011F3012316<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-12-31"}~44~
+{"body":~0~~6~"X1234567<7XXA9001011F3012316<<<<<<<<<<<<<<04"~10~"abcd"}~26~
+{"body":~0~~6~"X1234567<7XXA9001011F3012316<<<<<<<<<<<<<<04"~21~"ANNA MARIA"~36~"swe"}~44~
+{"body":~0~~6~"X1234567<7XXA9001011F3012316<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-05-01"}~69~
+{"body":~0~~6~"X1234567<7SWE9001011F2405012<<<<<<<<<<<<<<06"~21~"ANNA MARIA"}~47~
+{"body":~0~~6~"X1234567<7SWE9001011F2405012<<<<<<<<<<<<<<06"~10~"X1234567"~20~"2030-12-31"}~52~~17~{"expiry":"2024-05-01"}~66~
+{"body":~0~~6~"X1234567<7SWE9001011F2405012<<<<<<<<<<<<<<06"~10~"abcd"}~26~
+{"body":~0~~6~"X1234567<7SWE9001011F2405012<<<<<<<<<<<<<<06"~21~"ANNA MARIA"~36~"swe"}~47~
+{"body":~0~~6~"X1234567<7SWE9001011F2405012<<<<<<<<<<<<<<06"~10~"X1234567"~20~"2030-05-01"}~42~"2024-05-01"}~9~[]]}
+{"body":~0~~6~"X1234567<7SWE9001011F2609016<<<<<<<<<<<<<<08"~21~"ANNA MARIA"}~47~
+{"body":~0~~6~"X1234567<7SWE9001011F2609016<<<<<<<<<<<<<<08"~10~"X1234567"~20~"2030-12-31"}~52~~17~{"expiry":"2026-09-01"}~66~
+{"body":~0~~6~"X1234567<7SWE9001011F2609016<<<<<<<<<<<<<<08"~10~"abcd"}~26~
+{"body":~0~~6~"X1234567<7SWE9001011F2609016<<<<<<<<<<<<<<08"~21~"ANNA MARIA"~36~"swe"}~47~
+{"body":~0~~6~"X1234567<7SWE9001011F2609016<<<<<<<<<<<<<<08"~10~"X1234567"~20~"2030-05-01"}~42~"2026-09-01"}~9~[]]}
+{"body":~0~~6~"X1234567<7SWE9001011F2702191<<<<<<<<<<<<<<04"~21~"ANNA MARIA"}~47~
+{"body":~0~~6~"X1234567<7SWE9001011F2702191<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-12-31"}~52~~17~{"expiry":"2027-02-19"}~66~
+{"body":~0~~6~"X1234567<7SWE9001011F2702191<<<<<<<<<<<<<<04"~10~"abcd"}~26~
+{"body":~0~~6~"X1234567<7SWE9001011F2702191<<<<<<<<<<<<<<04"~21~"ANNA MARIA"~36~"swe"}~47~
+{"body":~0~~6~"X1234567<7SWE9001011F2702191<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-05-01"}~42~"2027-02-19"}~9~[]]}
+{"body":~0~~6~"X1234567<7SWE9001011F2702205<<<<<<<<<<<<<<08"~21~"ANNA MARIA"}~30~~2~"2027-02-20"}~24~true}~40~~63~~19~~35~}
+{"body":~0~~6~"X1234567<7SWE9001011F2702205<<<<<<<<<<<<<<08"~10~"X1234567"~20~"2030-12-31"}~52~~17~{"expiry":"2027-02-20"}~66~
+{"body":~0~~6~"X1234567<7SWE9001011F2702205<<<<<<<<<<<<<<08"~10~"abcd"}~26~
+{"body":~0~~6~"X1234567<7SWE9001011F2702205<<<<<<<<<<<<<<08"~21~"ANNA MARIA"~36~"swe"}~30~~2~"2027-02-20"}~24~true}~40~~63~~19~~35~}
+{"body":~0~~6~"X1234567<7SWE9001011F2702205<<<<<<<<<<<<<<08"~10~"X1234567"~20~"2030-05-01"}~42~"2027-02-20"}~9~[]]}
+{"body":~0~~6~"X1234567<7SWE9001011F3013313<<<<<<<<<<<<<<02"~21~"ANNA MARIA"}~26~
+{"body":~0~~6~"X1234567<7SWE9001011F3013313<<<<<<<<<<<<<<02"~10~"X1234567"~20~"2030-12-31"}~57~}
+{"body":~0~~6~"X1234567<7SWE9001011F3013313<<<<<<<<<<<<<<02"~10~"abcd"}~26~
+{"body":~0~~6~"X1234567<7SWE9001011F3013313<<<<<<<<<<<<<<02"~21~"ANNA MARIA"~36~"swe"}~26~
+{"body":~0~~6~"X1234567<7SWE9001011F3013313<<<<<<<<<<<<<<02"~10~"X1234567"~20~"2030-05-01"}~30~~2~"2030-05-01"}~24~true}~40~,"documentType":"passport"~18~"2030-04-30T17:00:~19~~35~}
+{"body":~0~~6~"X1234567<7SWE9001011F2608190<<<<<<<<<<<<<<02"~21~"ANNA MARIA"}~47~
+{"body":~0~~6~"X1234567<7SWE9001011F2608190<<<<<<<<<<<<<<02"~10~"X1234567"~20~"2030-12-31"}~52~~17~{"expiry":"2026-08-19"}~66~
+{"body":~0~~6~"X1234567<7SWE9001011F2608190<<<<<<<<<<<<<<02"~10~"abcd"}~26~
+{"body":~0~~6~"X1234567<7SWE9001011F2608190<<<<<<<<<<<<<<02"~21~"ANNA MARIA"~36~"swe"}~47~
+{"body":~0~~6~"X1234567<7SWE9001011F2608190<<<<<<<<<<<<<<02"~10~"X1234567"~20~"2030-05-01"}~42~"2026-08-19"}~9~[]]}
+{"body":~0~~6~"X<<<<<<<12SWE9001011F3012316<<<<<<<<<<<<<<04"~21~"ANNA MARIA"}~51~
+{"body":~0~~6~"X<<<<<<<12SWE9001011F3012316<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-12-31"}~52~~17~{"number":true}~66~
+{"body":~0~~6~"X<<<<<<<12SWE9001011F3012316<<<<<<<<<<<<<<04"~10~"abcd"}~26~
+{"body":~0~~6~"X<<<<<<<12SWE9001011F3012316<<<<<<<<<<<<<<04"~21~"ANNA MARIA"~36~"swe"}~51~
+{"body":~0~~6~"X<<<<<<<12SWE9001011F3012316<<<<<<<<<<<<<<04"~10~"X1234567"~20~"2030-05-01"}~42~"2030-12-31","number":true}~9~[]]}
+~32~"B","mrzLine1":"P<<<<ERIKSSON<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<","mrzLine2":"X1234567<7<<<9001011F3012316<<<<<<<<<<<<<<04"~21~"ANNA MARIA"}~30~~2~"2030-12-31"}~24~false}~31~~3~~35~}
+~32~"B"~67~~41~~57~}
+~32~"B"~67~"X1234567<7SWE9001011F3012316<<<<<<<<<<<<<<04"~58~""}~26~
+~32~"B","mrzLine1":"P<SWE<<ANNA<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<","mrzLine2":"X1234567<7SWE9001011F3012316<<<<<<<<<<<<<<04"~58~"ANNA MARIA"}~30~[[{"at":"now","id":"c25","tier":~37~"","mrzValid":true~58~"ANNA"~45~~24~true},"fullName":"ANNA"~25~59.877"~36~"SWE"~64~
+~32~"B","mrzLine1":"P<GBRERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<","mrzLine2":~41~~57~}
+~32~"B"~21~"ANNA MARIA"~20~"2030-12-31"}~29~
+~32~"B"~10~""~20~"2030-12-31"}~29~
+~32~"B"~10~"X12"~20~"2030-12-31"}~29~
+~32~"B"~10~"XXXXXXXXXXXXXXXXXXXXXX"~20~"2030-12-31"}~68~~5~,"subjectHash":"8443cd9ee5713249c3d2ed03ad998806ae2c8fe4fc2b7ccc798b1ecbfa4d2730"~3~~46~}
+~32~"B"~10~"XXXXXXXXXXXXXXXXXXXXXXX"~20~"2030-12-31"}~29~
+~32~"B"~10~"X123/4567"~20~"2030-12-31"}~29~
+~32~"B"~10~"ß12"~20~"2030-12-31"}~68~~5~,"subjectHash":"2ced16b180b91da5e461536584590d85552869d8a94ce679eff60fab1e2b1914"~3~~46~}
+~32~"B"~10~"ｘ123456"~20~"2030-12-31"}~29~
+~32~"B"~10~"x-1<2 3\t4"~20~"2030-12-31"}~68~~5~,"subjectHash":"0d9ff43b416447dc3ad5cc777834f1e27fe975d0d74cf8e97ab314483b0b1f01"~3~~46~}
+~32~"B"~39~~26~
+~32~"B","surname":""~58~""~39~~26~
+~32~"B","surname":" "~39~~30~[[{"at":"now"~22~" "~48~""~45~~24~false}~25~59.877"~13~
+~32~"B"~58~"ANNA MARIA"~39~~30~[[{"at":"now"~22~""~48~"ANNA MARIA"~45~~24~false},"fullName":"ANNA MARIA"~25~59.877"~13~
+~32~"B","surname":"ERIKSSON"~39~~30~[[{"at":"now","id":"c25","tier":"B","method":"passport_manual","status":"pending","evidence":{"consentAt":~8~~60~["document_unexpired","document_valid_6_months","name_matches_account"]~55~"ERIKSSON"~48~""~45~~24~false},"fullName":"ERIKSSON"~25~59.877"~13~
+~32~"B"~10~"x123 4567"}~26~
+~32~"B"~10~"x123 4567"~20~"2027-02-30"}~26~
+~32~"B"~10~"x123 4567"~20~"2026-08-19"}~47~
+~32~"B"~10~"x123 4567"~20~"2026-12-01"}~47~
+~32~"B"~10~"x123 4567"~20~"2027-02-19"}~47~
+~32~"B"~10~"x123 4567"~20~"2027-02-20"}~1~"2027-02-20"}~24~false}~31~~63~~19~~46~}
+~32~"B"~10~"x123 4567"~20~"0000-06-01"}~47~
+~32~"B"~10~"x123 4567"~20~"2028-02-29"}~1~"2028-02-29"}~24~false}~31~,"documentType":"passport"~18~"2028-02-28T17:00:~19~~46~}
+~32~"B","surname":"a\u0000b"~58~"ANNA MARIA"~39~,"answer":"throws"~15~
+{"body":{"challengeCode":"ACD349"~14~,"selfiePath":"00000000-0000-4000-8000-000000000001/identity/selfie-a1111111-2222-4333-8444-555555555555.jpg","consentVersion":"v\u0000","tier":"B"~10~"x123 4567"~20~"2030-12-31"},"answer":"throws"~15~
+~32~"B","surname":"﻿ A"~58~"B "~39~~30~[[{"at":"now"~22~"﻿ A"~48~"B "~45~~24~false},"fullName":"B  ﻿ A"~25~59.877"~13~
+~32~"B","surname":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"~58~"ANNA MARIA"~39~~30~[[{"at":"now"~22~"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"~48~"ANNA MARIA"~45~~24~false},"fullName":"ANNA MARIA 😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"~25~59.877"~13~
+~32~"B"~10~"x123 4567"~20~"2030-12-31","mrzLine1":"P<SWEERIKSSON<<ANNA<MARIA<<<<<<<<<<<<<<<<<<<","mrzLine2":"Y1234567<7SWE9001011F3012316<<<<<<<<<<<<<<04"}~68~~5~~13~
+~38~"079 123 456 789"~20~"2035-01-01"}~53~}
+~38~"079-123-456.789"~20~"2035-01-01"}~53~}
+~38~" 079123456789\n"~20~"2035-01-01"}~53~}
+~38~"079123456789"~20~"2035-01-01"~36~"USA"}~53~}
+~38~"079123456789"}~30~[~27~~8~~60~["name_matches_account"]~55~"NGUYEN"~48~"VAN A","accountName":"Nguyen Van A"~20~null}~11~true},"fullName":"VAN A NGUYEN"~25~59.877"~36~"VNM"~49~"cccd","declarationIp":"2001:db8::7","declarationHash":"abababababababababababababababababababababababababababababababab","declarationVersion":"identity-v2"}],[["00000000-0000-4000-8000-000000000001","pending","A","cccd_manual"~4~,[]]}
+~65~"A","passportNumber":"079123456789"~20~"2035-01-01"}~56~
+~65~"A"~58~"VAN A"~62~,"checksPassed":["document_unexpired"]~55~""~48~"VAN A","accountName":"Nguyen Van A"~20~"2035-01-01"}~11~true},"fullName":"VAN A"~25~59.877"~36~"VNM"~49~"cccd"~18~"2034-12-31T17:00:~19~,"A","cccd_manual"~4~,[]]}
+~65~"A","surname":" "~58~""~62~,"checksPassed":["document_unexpired"]~55~" "~48~"","accountName":"Nguyen Van A"~20~"2035-01-01"}~11~true}~25~59.877"~36~"VNM"~49~"cccd"~18~"2034-12-31T17:00:~19~,"A","cccd_manual"~4~,[]]}
+{"account":~28~"VAN A"~20~"2035-01-01"}~29~
+~38~"0912345678"~20~"2035-01-01"}~29~
+~38~"ABC123456789"~20~"2035-01-01"}~29~
+~38~"079123456789012"~20~"2035-01-01"}~29~
+~38~"٠٧٩١٢٣٤٥٦٧٨٩"~20~"2035-01-01"}~29~

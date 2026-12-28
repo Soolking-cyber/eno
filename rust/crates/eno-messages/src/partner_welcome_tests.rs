@@ -138,7 +138,7 @@ async fn answers_and_writes_as_typescript() {
 }
 
 #[tokio::test]
-#[ignore = "needs a throwaway database and messages::insert_message (gap-lib#4)"]
+#[ignore = "needs a throwaway database"]
 async fn answers_and_writes_as_typescript_with_the_real_message() {
     let (cx, scope, mut admin) = site().await;
     check(&cx, &Site(&cx, &scope), &mut admin).await;

@@ -127,7 +127,7 @@ impl Steps for Site<'_> {
             offer_amount: None,
             reply_to_id: None,
         };
-        match insert_message(&self.0.db, convo, shop, line, opts).await {
+        match insert_message(self.0, convo, shop, line, opts).await {
             Ok(_) => Ok(()),
             Err(SendError::Db(error)) => Err(error.into()),
             Err(error) => Err(Error::Other(format!("{error:?}"))),

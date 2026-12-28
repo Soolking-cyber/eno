@@ -467,7 +467,7 @@ async fn rows_as_the_typescript() {
 }
 
 #[tokio::test]
-#[ignore = "needs a throwaway database and insert_text_message (gap-lib#4)"]
+#[ignore = "needs a throwaway database"]
 async fn messages_as_the_typescript() {
     let fixture = include_str!("../tests/fixtures/shared-lib_teachers-10-send.jsonl");
     replay(Some(&database()), fixture).await;
