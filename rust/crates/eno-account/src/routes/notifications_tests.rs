@@ -42,10 +42,11 @@ const FAILED: &str = r#"{"error":"internal_error"}"#;
 
 /// A server on this machine that gives every request the same answer.
 fn server(more: &str, body: &str) -> String {
-    let size = body.len();
-    let answer = format!(
-        "HTTP/1.1 200 OK\r\n{more}Connection: close\r\nContent-Length: {size}\r\n\r\n{body}"
-    );
+    let (more, body) = (more.to_owned(), body.to_owned());
+    answers(move |_| (more.clone(), body.clone()))
+}
+
+fn answers(answer: impl Fn(&str) -> (String, String) + Send + 'static) -> String {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
     thread::spawn(move || {
@@ -56,14 +57,28 @@ fn server(more: &str, body: &str) -> String {
             while !got.ends_with(b"\r\n\r\n") && stream.read(&mut one).unwrap() == 1 {
                 got.push(one[0]);
             }
+            let (more, body) = answer(&String::from_utf8_lossy(&got));
+            let size = body.len();
+            let answer = format!(
+                "HTTP/1.1 200 OK\r\n{more}Connection: close\r\nContent-Length: {size}\r\n\r\n{body}"
+            );
             stream.write_all(answer.as_bytes()).unwrap();
         }
     });
     base
 }
 
+/// It knows the person of every token.
 fn auth_server() -> String {
-    server("", &json!({ "id": P }).to_string())
+    answers(|head| {
+        let mut parts = head.split("Bearer ").nth(1).unwrap_or_default().split('.');
+        let claims = parts.nth(1).map(base64::decode_lenient);
+        let claims = claims.and_then(|part| serde_json::from_slice::<Value>(&part).ok());
+        let id = claims.and_then(|claims| claims["sub"].as_str().map(str::to_owned));
+        let id = id.filter(|id| Uuid::try_parse(id).is_ok());
+        let id = id.unwrap_or(P.to_owned());
+        (String::new(), json!({ "id": id }).to_string())
+    })
 }
 
 /// The settings of the recording, and an auth server where there is one.
@@ -323,7 +338,15 @@ async fn answers_and_rows_as_typescript() {
             let (status, head, body) = send(&cx, method, &path, &headers).await;
             let kind = head.get(header::CONTENT_TYPE);
             let kind = kind.map(|kind| kind.to_str().unwrap().to_owned());
-            assert_eq!(&(status, kind, body), expected, "{}: {step:?}", case.name);
+            let got = (status, kind, body);
+            // TypeScript asks the database for whatever the token names. Here the auth server is asked whose it is, and nobody's is refused.
+            let nobodys = step.sub.as_ref().and_then(Value::as_str);
+            let nobodys = nobodys.is_some_and(|id| !id.is_empty() && Uuid::try_parse(id).is_err());
+            if nobodys && step.del.is_none() {
+                assert_eq!((got.0, got.2.as_str()), (401, SIGNED_OUT), "{step:?}");
+            } else {
+                assert_eq!(&got, expected, "{}: {step:?}", case.name);
+            }
             steps += 1;
         }
         if let Some(table) = &case.away {

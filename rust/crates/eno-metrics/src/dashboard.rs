@@ -15,8 +15,8 @@ use eno_core::{
     edition_scope::RequestMemo,
 };
 use eno_db::{Db, DbError, DbTime};
-use eno_listings::serialize::{LISTING_COLUMNS, LISTING_FROM, ListingRow, serialize_listing};
-use eno_session::admin::Profile;
+use eno_listings::serialize::{LISTING_FROM, ListingRow, RAIL_COLUMNS, serialize_listing};
+use eno_session::admin::Account;
 use eno_trust::unread::conversation_unread;
 use serde::Serialize;
 use sqlx::QueryBuilder;
@@ -134,7 +134,7 @@ struct SellerRow {
     banner_url: Option<String>,
     legal_name: Option<String>,
     legal_address: Option<String>,
-    id_number: Option<String>,
+    has_id_number: bool,
     tax_code: Option<String>,
     tax_checked_at: Option<DbTime>,
     tax_registered_name: Option<String>,
@@ -145,7 +145,7 @@ struct SellerRow {
 ///
 /// # Errors
 /// The database's.
-pub async fn dashboard_summary_core(db: &Db, p: &Profile) -> Result<DashSummary, DbError> {
+pub async fn dashboard_summary_core(db: &Db, p: &Account) -> Result<DashSummary, DbError> {
     let seller = seller_of(db, p).await?;
     Ok(summary(p, seller, DbTime::now()))
 }
@@ -157,7 +157,7 @@ pub async fn dashboard_summary_core(db: &Db, p: &Profile) -> Result<DashSummary,
 pub async fn dashboard_stats_core(
     ctx: &Cx,
     memo: Option<&RequestMemo>,
-    p: &Profile,
+    p: &Account,
     include_support_desk: bool,
 ) -> Result<DashFull, Error> {
     let seller = seller_of(&ctx.db, p).await?;
@@ -181,12 +181,11 @@ fn other(error: impl std::fmt::Display) -> Error {
     Error::Other(error.to_string())
 }
 
-async fn seller_of(db: &Db, p: &Profile) -> Result<Option<SellerRow>, DbError> {
+async fn seller_of(db: &Db, p: &Account) -> Result<Option<SellerRow>, DbError> {
     Ok(sqlx::query_as(
-        r#"SELECT s.id, s.name, h.handle, s."verifiedSeller", s."officialPartner", s."trustScore", s."trustTier", s."responseRate", s.bio,
-             s.location, s.phone, s."avatarUrl", s."bannerUrl", s."legalName", s."legalAddress", s."idNumber", s."taxCode", s."taxCheckedAt",
-             s."taxRegisteredName", s."taxActive"
-           FROM "Seller" s LEFT JOIN "Handle" h ON h."sellerId" = s.id WHERE s."ownerId" = $1"#,
+        r#"SELECT id, name, handle, "verifiedSeller", "officialPartner", "trustScore", "trustTier", "responseRate", bio, location, phone,
+             "avatarUrl", "bannerUrl", "legalName", "legalAddress", "hasIdNumber", "taxCode", "taxCheckedAt", "taxRegisteredName", "taxActive"
+           FROM public.own_shop($1)"#,
     )
     .bind(p.id)
     .fetch_optional(db)
@@ -196,7 +195,7 @@ async fn seller_of(db: &Db, p: &Profile) -> Result<Option<SellerRow>, DbError> {
 /// Every listing but the removed ones, the newest first.
 async fn listings_of(db: &Db, seller: &str) -> Result<Vec<ListingRow>, DbError> {
     let mut q = QueryBuilder::new(format!(
-        r#"SELECT {LISTING_COLUMNS} FROM {LISTING_FROM} WHERE l."sellerId" = "#
+        r#"SELECT {RAIL_COLUMNS} FROM {LISTING_FROM} WHERE l."sellerId" = "#
     ));
     q.push_bind(seller).push(" AND l.status <> ");
     q.push_bind(LISTING_REMOVED)
@@ -232,7 +231,7 @@ fn stats(rows: &[ListingRow], unread_messages: i64, now: DbTime) -> Stats {
     }
 }
 
-fn summary(p: &Profile, seller: Option<SellerRow>, now: DbTime) -> DashSummary {
+fn summary(p: &Account, seller: Option<SellerRow>, now: DbTime) -> DashSummary {
     let business = p.account_type.as_deref() == Some("business");
     DashSummary {
         tier: if business {
@@ -282,7 +281,7 @@ fn seller_fields(s: SellerRow, now: DbTime) -> SellerFields {
         banner_url: s.banner_url,
         legal_name: s.legal_name,
         legal_address: s.legal_address,
-        has_id_number: s.id_number.is_some_and(|number| !number.is_empty()),
+        has_id_number: s.has_id_number,
         tax_code: s.tax_code,
         tax_verdict,
         tax_registered_name: s.tax_registered_name,

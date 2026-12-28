@@ -822,6 +822,7 @@ dependencies = [
 name = "eno-db-tests"
 version = "0.0.0"
 dependencies = [
+ "aws-lc-rs",
  "axum",
  "cpu-time",
  "eno-db",
@@ -830,6 +831,7 @@ dependencies = [
  "eno-server",
  "flate2",
  "futures-util",
+ "js-compat",
  "serde",
  "serde_json",
  "sqlx",
@@ -1217,6 +1219,7 @@ dependencies = [
  "eno-auth",
  "eno-base",
  "eno-bridge",
+ "eno-chat",
  "eno-core",
  "eno-db",
  "eno-fetch",

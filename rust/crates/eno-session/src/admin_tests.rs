@@ -602,6 +602,108 @@ async fn a_next_that_cannot_say_is_told_again_later() {
     }
 }
 
+/// Next was told of the session and said yes; then it ended. A route with private rows refuses the next request, whatever the token says.
+#[tokio::test]
+async fn a_session_that_was_ended_is_refused_where_it_is_asked_about() {
+    let server = Server::start(&[]).await;
+    *server.next.lock().unwrap() = (200, json!({ "userId": ME }), Vec::new());
+    let visitor = Some("203.0.113.9".parse().unwrap());
+    let ask = |headers: &HeaderMap| {
+        Caller::new(&server.cx, &server.http, headers, visitor).asking_each_time()
+    };
+    let me = json!({ "id": ME, "email": "a@example.test" });
+    for by_cookie in [true, false] {
+        let token = new_session(&server);
+        let headers = if by_cookie {
+            cookies(&server.cookie(&token, 3600))
+        } else {
+            bearer(&token)
+        };
+        server.answers(200, me.clone());
+        assert_eq!(ask(&headers).profile_id().await, Some(ME));
+        assert_eq!(next_asked(&server).await.len(), 1);
+        // It cannot be asked, or asks for patience: the token counts, as in TypeScript.
+        for status in [500, 503, 429] {
+            server.answers(status, json!({}));
+            assert_eq!(ask(&headers).profile_id().await, Some(ME), "{status}");
+        }
+        for (status, answer) in [
+            (403, json!({ "error_code": "session_not_found" })),
+            (403, json!({ "error_code": "user_not_found" })),
+            (401, json!({})),
+            // Somebody else.
+            (200, json!({ "id": Uuid::from_u128(9) })),
+        ] {
+            server.answers(status, answer.clone());
+            let caller = ask(&headers);
+            assert_eq!(caller.profile_id().await, None, "{answer}");
+            assert!(!caller.admin_by_claims().await, "{answer}");
+            let ended = answer["error_code"] == "session_not_found";
+            let forgotten = caller.take_set_cookies();
+            assert_eq!(forgotten.len(), usize::from(ended && by_cookie), "{answer}");
+        }
+        // Where only a number depends on it the token is enough.
+        let caller = Caller::new(&server.cx, &server.http, &headers, visitor);
+        assert_eq!(caller.profile_id().await, Some(ME));
+        server.answers(200, me.clone());
+        assert_eq!(ask(&headers).profile_id().await, Some(ME), "nothing sticks");
+    }
+}
+
+/// `@supabase/ssr` cuts a long session into numbered cookies, and HTTP/2 may send each on a line of its own.
+#[tokio::test]
+async fn a_session_in_pieces_is_whole_or_nobodys() {
+    let server = Server::start(&[]).await;
+    let name = server.http.cookie_name();
+    let session = |id: Uuid| {
+        let mut claims = payload(3600);
+        claims["sub"] = json!(id);
+        let token = server.token(&json!({ "alg": "ES256", "kid": "k1" }), &claims);
+        let at = DbTime::now().millis() / 1000 + 3600;
+        let session = json!({ "access_token": token, "refresh_token": "r", "expires_at": at });
+        let whole = format!("base64-{}", part(&session));
+        let third = whole.len() / 3;
+        [
+            &whole[..third],
+            &whole[third..2 * third],
+            &whole[2 * third..],
+        ]
+        .map(str::to_owned)
+    };
+    let (mine, other) = (session(ME.parse().unwrap()), session(Uuid::from_u128(9)));
+    let lines = |pieces: &[(usize, &str)]| {
+        let mut headers = HeaderMap::new();
+        for (n, piece) in pieces {
+            headers.append(COOKIE, format!("{name}.{n}={piece}").parse().unwrap());
+        }
+        headers
+    };
+    let [a, b, c] = mine.each_ref().map(String::as_str);
+    for (pieces, who, why) in [
+        (vec![(0, a), (1, b), (2, c)], Some(ME), "in order"),
+        (vec![(2, c), (0, a), (1, b)], Some(ME), "in another order"),
+        (vec![(0, a), (1, b)], None, "without the last"),
+        (vec![(0, a), (2, c)], None, "without the middle"),
+        (vec![(1, b), (2, c)], None, "without the first"),
+        (
+            vec![(0, a), (1, &other[1]), (2, c)],
+            None,
+            "one is somebody else's",
+        ),
+        (
+            vec![(0, a), (1, b), (2, &other[2])],
+            None,
+            "with the end of another token",
+        ),
+    ] {
+        let caller = server.caller(&lines(&pieces));
+        assert_eq!(caller.profile_id().await, who, "{why}");
+    }
+    let joined = format!("lang=vi; {name}.0={a}; {name}.1={b}; {name}.2={c}");
+    let caller = server.caller(&cookies(&joined));
+    assert_eq!(caller.profile_id().await, Some(ME));
+}
+
 #[test]
 fn the_cookies_after_next_has_answered() {
     let set = ["b=2; Path=/", "c=; Max-Age=0", "d=4=4; Secure"].map(HeaderValue::from_static);
@@ -652,7 +754,7 @@ async fn next_makes_the_profile_of_a_new_account_by_cookie_and_by_token() {
 async fn a_profile_is_read_and_its_visit_noted_every_five_minutes() {
     let (_, mut admin) = emptied().await;
     let server = Server::start(&[]).await;
-    for (seen, noted) in [(None, true), (Some(299), false), (Some(301), true)] {
+    for (seen, noted) in [(None, true), (Some(200), false), (Some(301), true)] {
         no_people(&mut admin).await;
         let start = DbTime::now();
         let before = seen.map(|ago: i64| DbTime::from_millis(start.millis() - ago * 1000).unwrap());
@@ -688,4 +790,90 @@ async fn a_profile_is_read_and_its_visit_noted_every_five_minutes() {
             "{seen:?}"
         );
     }
+}
+
+/// The same for a route that only reads: Next is shown the session, and this login writes nothing. `scripts/rust-login-own-rows.sql` must be
+/// in the database.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn the_visit_of_an_account_is_noted_by_next() {
+    let (_, mut admin) = emptied().await;
+    let server = Server::start(&[]).await;
+    *server.next.lock().unwrap() = (200, json!({ "userId": ME }), Vec::new());
+    let visitor = Some("203.0.113.9".parse().unwrap());
+    let confirmed =
+        json!({ "id": ME, "phone": "84901234567", "phone_confirmed_at": "2026-01-01T00:00:00Z" });
+    let known = json!({ "id": ME });
+    for (seen, score, user, left, times, why) in [
+        (None, 100, &known, 3600, 1, "never here"),
+        (Some(301), 100, &known, 3600, 1, "five minutes ago"),
+        (Some(200), 100, &known, 3600, 0, "just here"),
+        (Some(200), 60, &known, 3600, 0, "a number nobody confirmed"),
+        (
+            Some(299),
+            60,
+            &confirmed,
+            3600,
+            1,
+            "a number confirmed later",
+        ),
+        (Some(200), 70, &confirmed, 3600, 0, "credited already"),
+        (Some(301), 100, &known, 100, 0, "Next would refresh it"),
+    ] {
+        no_people(&mut admin).await;
+        VISITS.lock().unwrap().clear();
+        server.answers(200, user.clone());
+        let before =
+            seen.map(|ago: i64| DbTime::from_millis(DbTime::now().millis() - ago * 1000).unwrap());
+        sqlx::query(
+            r#"INSERT INTO "Profile" (id, email, "displayName", "trustScore", "lastSeenAt", "updatedAt", "unsubscribeToken") VALUES ($1::uuid, 'a@example.test', 'Ä', $2, $3, '2026-01-01', 'u')"#,
+        )
+        .bind(ME)
+        .bind(score)
+        .bind(before)
+        .execute(&mut admin)
+        .await
+        .unwrap();
+        for headers in [
+            cookies(&server.cookie(&server.good(), left)),
+            bearer(&server.good()),
+        ] {
+            VISITS.lock().unwrap().clear();
+            let times = if headers.contains_key(AUTHORIZATION) && left < 150 {
+                1
+            } else {
+                times
+            };
+            for expected in [times, 0] {
+                let caller = Caller::new(&server.cx, &server.http, &headers, visitor);
+                let account = caller.account().await.unwrap().unwrap();
+                assert_eq!(
+                    (
+                        account.id.to_string().as_str(),
+                        account.display_name.as_deref()
+                    ),
+                    (ME, Some("Ä"))
+                );
+                assert_eq!(next_asked(&server).await.len(), expected, "{why}");
+            }
+        }
+        let same: bool = sqlx::query_scalar(r#"SELECT "updatedAt" = '2026-01-01' AND "lastSeenAt" IS NOT DISTINCT FROM $1 FROM "Profile""#)
+            .bind(before)
+            .fetch_one(&mut admin)
+            .await
+            .unwrap();
+        assert!(same, "{why}");
+    }
+    // An account Next has just made.
+    no_people(&mut admin).await;
+    *server.makes.lock().unwrap() = Some(std::env::var("ENO_SHARED_LIB_3_DB").unwrap());
+    let account = server.caller(&bearer(&server.good())).account().await;
+    assert_eq!(
+        account.unwrap().unwrap().display_name.as_deref(),
+        Some("new")
+    );
+    *server.makes.lock().unwrap() = None;
+    server.answers(403, json!({ "error_code": "session_not_found" }));
+    let account = server.caller(&bearer(&server.good())).account().await;
+    assert!(account.unwrap().is_none());
 }

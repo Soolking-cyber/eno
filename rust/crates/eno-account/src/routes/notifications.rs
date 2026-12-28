@@ -1,6 +1,6 @@
 //! `src/app/api/notifications/route.ts`; unit `area:notifications#1`, note `area-notifications-1.md`.
 //!
-//! The bell. Every signed-in tab asks for it every 45 seconds, so the caller is read from the token alone, without the auth server.
+//! The bell. Every signed-in tab asks for it every 45 seconds, so of the caller only the token and whether its session is still on are read.
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::{
@@ -21,11 +21,13 @@ use eno_base::{
 };
 use eno_core::{cx::Cx, supabase_server_fetch::SupabaseHttp};
 use eno_db::{Db, DbError, DbTime, sqlx};
-use eno_guard::{ApiError, ClientIp, Json, code, exports};
+use eno_guard::{ApiError, ClientIp, Json, code, exports, only_get};
 use eno_session::admin::{Caller, put_set_cookies};
 use eno_trust::unread::{UnreadError, conversation_unread};
 use serde::Serialize;
 use uuid::Uuid;
+
+const PATH: &str = "/api/notifications";
 
 pub(super) type Auth = Arc<OnceLock<Result<Option<SupabaseHttp>, String>>>;
 
@@ -37,7 +39,14 @@ pub fn routes() -> Router<Cx> {
         remove(cx, &for_delete, request, Target::All).await
     };
     let route = exports().get(get).delete(delete).done();
-    Router::new().route("/api/notifications", route)
+    Router::new().route(PATH, route)
+}
+
+/// Only the bell: deleting stays with Next.
+pub fn reads() -> Router<Cx> {
+    let auth = Auth::default();
+    let get = async move |State(cx): State<Cx>, request: Parts| list(cx, &auth, request).await;
+    Router::new().route(PATH, only_get(get))
 }
 
 #[derive(Serialize, sqlx::FromRow)]
@@ -68,7 +77,7 @@ struct Bell<'a> {
 
 /// `GET /api/notifications`
 async fn list(cx: Cx, auth: &Auth, request: Parts) -> Response {
-    let Some(caller) = caller(&cx, auth, &request) else {
+    let Some(caller) = caller(&cx, auth, &request).map(Caller::asking_each_time) else {
         return ApiError::auth_required().into_response();
     };
     let mut answer = match bell(&cx, &caller, &request).await {
@@ -101,8 +110,7 @@ async fn bell<'a>(cx: &Cx, caller: &'a Caller, request: &Parts) -> Result<Bell<'
 
 async fn newest(db: &Db, me: Uuid, hidden: &[&str]) -> Result<Vec<Notice>, DbError> {
     Ok(sqlx::query_as(
-        r#"SELECT id, type, title, body, "actorName", "conversationId", "listingId", url, read, "createdAt" FROM "Notification"
-        WHERE "recipientId" = $1 AND type <> ALL($2) ORDER BY "createdAt" DESC, id DESC LIMIT 30"#,
+        r#"SELECT id, type, title, body, "actorName", "conversationId", "listingId", url, read, "createdAt" FROM public.own_notices($1, $2)"#,
     )
     .bind(me)
     .bind(hidden)
@@ -112,13 +120,13 @@ async fn newest(db: &Db, me: Uuid, hidden: &[&str]) -> Result<Vec<Notice>, DbErr
 
 /// With the filter of the list: a number for rows nobody can open could never be cleared.
 async fn unread(db: &Db, me: Uuid, hidden: &[&str]) -> Result<i64, DbError> {
-    Ok(sqlx::query_scalar(
-        r#"SELECT count(*) FROM "Notification" WHERE "recipientId" = $1 AND type <> ALL($2) AND NOT read"#,
+    Ok(
+        sqlx::query_scalar("SELECT public.own_unread_notices($1, $2)")
+            .bind(me)
+            .bind(hidden)
+            .fetch_one(db)
+            .await?,
     )
-    .bind(me)
-    .bind(hidden)
-    .fetch_one(db)
-    .await?)
 }
 
 /// What a DELETE is about.

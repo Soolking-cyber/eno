@@ -236,7 +236,7 @@ async fn compute_at(db: &Db, id: Uuid, now: DbTime) -> Result<Option<TrustBreakd
     let age_days = |at: DbTime| (now_ms - at.millis()) as f64 / DAY_MS as f64;
 
     let profile: Option<(DbTime, Option<String>, i32, String)> = sqlx::query_as(
-        r#"SELECT "createdAt", "phone", "trustScore", "trustTier" FROM "Profile" WHERE "id" = $1"#,
+        r#"SELECT "createdAt", phone, "trustScore", "trustTier" FROM public.own_account($1)"#,
     )
     .bind(id)
     .fetch_optional(db)
@@ -248,9 +248,7 @@ async fn compute_at(db: &Db, id: Uuid, now: DbTime) -> Result<Option<TrustBreakd
     let account_age_days = age_days(created_at);
 
     let events: Vec<EventRow> = sqlx::query_as(
-        r#"SELECT "id", "type", "delta", "reason", "reportId", "createdAt" FROM "TrustEvent"
-           WHERE "subjectProfileId" = $1 AND "type" IN ('report_confirmed', 'manual_adjust', 'report_dismissed', 'identity_gate')
-           ORDER BY "createdAt", "id""#,
+        r#"SELECT id, type, delta, reason, "reportId", "createdAt" FROM public.trust_ledger_of($1)"#,
     )
     .bind(id)
     .fetch_all(db)
@@ -269,7 +267,7 @@ async fn compute_at(db: &Db, id: Uuid, now: DbTime) -> Result<Option<TrustBreakd
         .iter()
         .filter(|e| e.r#type == "report_confirmed")
         .collect();
-    let reports = reports_of(db, &conduct).await?;
+    let reports = reports_of(db, id, &conduct).await?;
     let shop = read_shop(db, id, now).await?;
 
     let mut raters: HashSet<Uuid> = shop.reviews.iter().map(|r| r.author_profile_id).collect();
@@ -390,19 +388,18 @@ fn ledger(events: &[EventRow]) -> Vec<LedgerRow<'_>> {
         .collect()
 }
 
-async fn reports_of(db: &Db, conduct: &[&EventRow]) -> Result<HashMap<String, ReportRow>, DbError> {
-    let ids: Vec<&str> = conduct
-        .iter()
-        .filter_map(|e| e.report_id.as_deref())
-        .collect();
-    if ids.is_empty() {
+async fn reports_of(
+    db: &Db,
+    id: Uuid,
+    conduct: &[&EventRow],
+) -> Result<HashMap<String, ReportRow>, DbError> {
+    if conduct.iter().all(|e| e.report_id.is_none()) {
         return Ok(HashMap::new());
     }
     let rows: Vec<ReportRow> = sqlx::query_as(
-        r#"SELECT "id", "severity", "reporterProfileId", "status", "resolvedBy", "remediatedAt" IS NOT NULL AS "remediated"
-           FROM "Report" WHERE "id" = ANY($1)"#,
+        r#"SELECT id, severity, "reporterProfileId", status, "resolvedBy", remediated FROM public.charged_reports_of($1)"#,
     )
-    .bind(ids)
+    .bind(id)
     .fetch_all(db)
     .await?;
     Ok(rows.into_iter().map(|r| (r.id.clone(), r)).collect())
@@ -423,15 +420,13 @@ async fn read_shop(db: &Db, owner: Uuid, now: DbTime) -> Result<Shop, DbError> {
 
     // ⛔ `basis` is null for a sale of goods only. A review after a rental or a lesson rests on the seller's own word.
     let reviews = sqlx::query_as(
-        r#"SELECT "rating", "authorProfileId", "authorProfileId"::text AS "author", "createdAt" FROM "Review"
-           WHERE "sellerId" = $1 AND "conversationId" IS NOT NULL AND "authorProfileId" IS NOT NULL AND "basis" IS NULL
-           ORDER BY "createdAt" DESC, "id" LIMIT 2000"#,
+        r#"SELECT rating, "authorProfileId", "authorProfileId"::text AS author, "createdAt" FROM public.reviews_of_sales($1)"#,
     )
     .bind(&seller)
     .fetch_all(db)
     .await?;
     let (conversations90, active, fresh) = sqlx::query_as(
-        r#"SELECT (SELECT count(*) FROM "Conversation" WHERE "sellerId" = $1 AND "createdAt" >= $2),
+        r#"SELECT public.threads_begun_with($1, $2),
              count(*),
              count(*) FILTER (WHERE "availabilityConfirmedAt" >= $3 OR ("availabilityConfirmedAt" IS NULL AND "postedAt" >= $3))
            FROM "Listing" WHERE "sellerId" = $1 AND "status" = 'active' AND "verified""#,
@@ -443,25 +438,15 @@ async fn read_shop(db: &Db, owner: Uuid, now: DbTime) -> Result<Shop, DbError> {
     .await?;
 
     // ⛔ An imported listing is `sold` when the shop has run out, which is no sale made here; nor is one its named buyer denies.
-    let sold: Vec<(String, Option<DbTime>, DbTime)> = sqlx::query_as(
-        r#"SELECT l."id", l."soldAt", l."updatedAt" FROM "Listing" l
-           WHERE l."sellerId" = $1 AND l."status" = 'sold' AND l."affiliateUrl" IS NULL AND l."saleDeclinedAt" IS NULL
-             AND NOT EXISTS (SELECT 1 FROM "PartnerPurchaseLink" p WHERE p."listingId" = l."id")
-             AND (l."soldAt" >= $2 OR (l."soldAt" IS NULL AND l."updatedAt" >= $2))
-           ORDER BY l."id" LIMIT 5000"#,
-    )
-    .bind(&seller)
-    .bind(year)
-    .fetch_all(db)
-    .await?;
+    let sold: Vec<(String, Option<DbTime>, DbTime)> =
+        sqlx::query_as(r#"SELECT id, "soldAt", "updatedAt" FROM public.sales_of($1, $2)"#)
+            .bind(&seller)
+            .bind(year)
+            .fetch_all(db)
+            .await?;
     // The accepted offer of the buyer who denied the sale is that same deal; another buyer's is not.
     let offers: Vec<(DbTime, Option<String>, bool)> = sqlx::query_as(
-        r#"SELECT m."createdAt", c."listingId",
-             EXISTS (SELECT 1 FROM "Listing" l WHERE l."id" = c."listingId" AND l."sellerId" = $1
-                     AND l."saleDeclinedAt" IS NOT NULL AND l."soldToProfileId" = c."buyerProfileId")
-           FROM "Message" m JOIN "Conversation" c ON c."id" = m."conversationId"
-           WHERE c."sellerId" = $1 AND m."kind" = 'offer' AND m."offerStatus" = 'accepted' AND m."createdAt" >= $2
-           ORDER BY m."id" LIMIT 5000"#,
+        r#"SELECT "createdAt", "listingId", denied FROM public.accepted_offers_of($1, $2)"#,
     )
     .bind(&seller)
     .bind(year)
@@ -502,7 +487,7 @@ async fn credibility_of(
     }
     let verified = verified_profile_ids(db, &people, now, None).await?;
     let rows: Vec<(Uuid, i32, DbTime, i32)> = sqlx::query_as(
-        r#"SELECT "id", "trustScore", "createdAt", "falseReportStrikes" FROM "Profile" WHERE "id" = ANY($1)"#,
+        r#"SELECT "id", "trustScore", "createdAt", "falseReportStrikes" FROM public.standing_of($1)"#,
     )
     .bind(people)
     .fetch_all(db)
