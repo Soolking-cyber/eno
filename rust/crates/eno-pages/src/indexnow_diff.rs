@@ -4,7 +4,7 @@
 
 use std::collections::{HashMap, HashSet};
 
-use eno_base::lang_pinned::{VI_PILOT, folder_indexed, folder_prefixed};
+use eno_base::lang_pinned::{VI_PILOT, folder_prefixed, strip_vi_prefix};
 use eno_db::DbTime;
 use indexmap::IndexMap;
 use js_compat::order::compare_utf16;
@@ -237,25 +237,36 @@ pub fn diff_snapshots(
     }
 }
 
-/// Each removed URL, except that a page's copies in the folders only Bing may index count once between them.
-pub fn guarded_removals(removed: &[String]) -> Result<usize, BadUrl> {
-    let mut n = 0;
-    let mut copied = HashSet::new();
+/// Pages, not addresses: a page's own URL, its `/vi` one and its copies in the language folders count once between them. A listing whose
+/// own page stays (`next`) is not counted for a language it lost.
+pub fn guarded_removals(
+    removed: &[String],
+    next: &HashMap<String, String>,
+) -> Result<usize, BadUrl> {
+    let mut pages = HashSet::new();
     for loc in removed {
         let url = Url::parse(loc).map_err(|_| BadUrl(loc.clone()))?;
-        match folder_prefixed(url.path(), &VI_PILOT) {
-            Some((lang, plain)) if !folder_indexed(lang, &VI_PILOT) => {
-                copied.insert(plain.to_owned());
-            }
-            _ => n += 1,
+        let path = folder_prefixed(url.path(), &VI_PILOT).map_or(url.path(), |(_, plain)| plain);
+        let plain = plain_of_listing(path).unwrap_or_else(|| strip_vi_prefix(path, &VI_PILOT));
+        let stays = plain.starts_with("/listings/")
+            && next.contains_key(&format!("{}{plain}", url.origin().ascii_serialization()));
+        if !stays {
+            pages.insert(plain.to_owned());
         }
     }
-    Ok(n + copied.len())
+    Ok(pages.len())
+}
+
+/// `/vi/listings/<id>`, which each listing decides for itself, so that no list of families has it.
+fn plain_of_listing(path: &str) -> Option<&str> {
+    let plain = path.strip_prefix("/vi")?;
+    let id = plain.strip_prefix("/listings/")?;
+    (!id.is_empty() && !id.contains('/')).then_some(plain)
 }
 
 /// Why the guard trips, `None` when it does not.
 pub fn guard_trip(d: &Diff) -> Result<Option<String>, BadUrl> {
-    let counted = guarded_removals(&d.removed)?;
+    let counted = guarded_removals(&d.removed, &d.next)?;
     let max = GUARD_MAX_REMOVALS;
     if counted > max {
         let all = d.removed.len();
@@ -263,7 +274,7 @@ pub fn guard_trip(d: &Diff) -> Result<Option<String>, BadUrl> {
             format!("removed {counted} URLs (more than {max})")
         } else {
             format!(
-                "removed {all} URLs, {counted} with a page's Bing-only copies as one (more than {max})"
+                "removed {all} URLs, {counted} with a page's languages as one (more than {max})"
             )
         }));
     }

@@ -362,11 +362,26 @@ mod tests {
             let others = headers
                 .keys()
                 .filter(|name| !recorded[status].contains_key(name.as_str()))
-                .filter(|name| **name != header::VARY && **name != header::CONTENT_LENGTH)
+                .filter(|name| {
+                    ![
+                        header::VARY,
+                        header::CONTENT_LENGTH,
+                        header::CONTENT_ENCODING,
+                    ]
+                    .contains(name)
+                })
                 .count();
             assert_eq!(others, 0, "{headers:?}");
             let sent = to_bytes(response.into_body(), usize::MAX).await.unwrap();
-            assert_eq!(sent, body.unwrap_or_else(|| REBUILDING.to_owned()));
+            match body {
+                Some(feed) => assert_eq!(sent, feed),
+                None => {
+                    let mut text = String::new();
+                    let mut packed = flate2::read::GzDecoder::new(&sent[..]);
+                    std::io::Read::read_to_string(&mut packed, &mut text).unwrap();
+                    assert_eq!(text, REBUILDING);
+                }
+            }
             let options = ask(&routes, Method::OPTIONS).await;
             assert_eq!(options.status(), StatusCode::NO_CONTENT);
             assert_eq!(options.headers()[header::ALLOW], "GET, HEAD, OPTIONS");

@@ -54,14 +54,18 @@ async fn as_typescript() {
                 Ok(entries("p", pages))
             },
             async {
-                if submitted == 0 {
-                    return Ok(Vec::new());
+                let mut all = Vec::new();
+                for call in ["listings:0", "listings:1", "listings:2"]
+                    .iter()
+                    .take(usize::try_from(listing_sitemap_count(submitted)).unwrap())
+                {
+                    calls.borrow_mut().push(call);
+                    if fail == "listings" {
+                        return Err("listings");
+                    }
+                    all.extend(entries("l", listings));
                 }
-                calls.borrow_mut().push("listings:0");
-                if fail == "listings" {
-                    return Err("listings");
-                }
-                Ok(entries("l", listings))
+                Ok(all)
             },
         )
         .await;

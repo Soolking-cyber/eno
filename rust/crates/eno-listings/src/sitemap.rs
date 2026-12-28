@@ -31,8 +31,8 @@ use crate::{
 
 pub use eno_base::thin_import::MIN_IMPORT_DESCRIPTION_CHARS;
 
-/// The protocol allows 50,000 URLs in a file; a listing child keeps headroom.
-pub const LISTINGS_PER_SITEMAP: i64 = 45_000;
+/// The protocol allows 50,000 URLs in a file, and a listing has one for each language: English, Vietnamese and the folders.
+pub const LISTINGS_PER_SITEMAP: i64 = 50_000 / (2 + 21);
 pub const MAX_URLS_PER_SITEMAP: i64 = 50_000;
 /// A bound, so that no crawler can ask for child 999999.
 pub const MAX_LISTING_SITEMAPS: u64 = 200;

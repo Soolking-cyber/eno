@@ -21,6 +21,9 @@ pub const LISTINGS_PER_SITEMAP: u64 = sitemap::LISTINGS_PER_SITEMAP.unsigned_abs
 
 pub const MAX_URLS_PER_SITEMAP: u64 = sitemap::MAX_URLS_PER_SITEMAP.unsigned_abs();
 
+/// How many listing children are read to see whether everything fits in one flat file.
+const FLAT_CHILDREN: u64 = 3;
+
 #[derive(Clone, Debug)]
 pub struct IndexChildren {
     pub submitted: u64,
@@ -46,7 +49,7 @@ pub enum RootSitemapError {
     Count(ScopeError),
     /// The pages child, an unknown rent snapshot included.
     Pages(PagesSitemapError),
-    /// The first listing child.
+    /// A listing child.
     Listings(SitemapError),
 }
 
@@ -95,13 +98,13 @@ pub async fn build_root_sitemap(
             .map_err(RootSitemapError::Pages)
     };
     let listings = async {
-        if submitted > 0 {
-            listing_sitemap_entries(deps.cx, 0)
-                .await
-                .map_err(RootSitemapError::Listings)
-        } else {
-            Ok(Vec::new())
+        let mut entries = Vec::new();
+        for k in 0..listing_sitemap_count(submitted) {
+            let k = u32::try_from(k).unwrap_or(u32::MAX);
+            let slice = listing_sitemap_entries(deps.cx, k).await;
+            entries.extend(slice.map_err(RootSitemapError::Listings)?);
         }
+        Ok(entries)
     };
     root(children, pages, listings).await
 }
@@ -112,7 +115,7 @@ async fn root<E>(
     pages: impl Future<Output = Result<Vec<String>, E>>,
     listings: impl Future<Output = Result<Vec<String>, E>>,
 ) -> Result<RootSitemap, E> {
-    if children.submitted <= LISTINGS_PER_SITEMAP {
+    if children.submitted <= FLAT_CHILDREN * LISTINGS_PER_SITEMAP {
         // Both at once; the first failure is the answer.
         let (mut entries, listings) = tokio::try_join!(pages, listings)?;
         entries.extend(listings);
