@@ -245,6 +245,15 @@ fn recorded(recording: &str) -> Vec<Case> {
     recording.lines().map(whole).collect()
 }
 
+const SESSION: &str = "00000000-0000-4000-9000-000000000001";
+
+/// The recording's `t-1` with a session of P in it, as every token of the auth server has one.
+fn whole(name: &str) -> String {
+    let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
+    let claims = part(json!({ "session_id": SESSION, "name": name }));
+    format!("{}.{claims}.{}", part(json!({})), part(json!({})))
+}
+
 /// The owner's connection to the throwaway database: it is emptied.
 struct Bench(PgConnection);
 
@@ -260,6 +269,14 @@ impl Bench {
     async fn run(&mut self, sql: String) {
         let sql = sqlx::raw_sql(AssertSqlSafe(sql));
         sql.execute(&mut self.0).await.unwrap();
+    }
+
+    async fn sign_in(&mut self) {
+        self.run(format!(
+            "INSERT INTO auth.users (id) VALUES ('{P}') ON CONFLICT DO NOTHING;
+             INSERT INTO auth.sessions (id, user_id) VALUES ('{SESSION}', '{P}') ON CONFLICT DO NOTHING"
+        ))
+        .await;
     }
 
     async fn insert(&mut self, table: &str, row: &Map<String, Value>) {
@@ -279,6 +296,7 @@ impl Bench {
     async fn start(&mut self, case: &Case) {
         let empty = r#"DELETE FROM "Handle"; DELETE FROM "Brand"; DELETE FROM "Seller"; DELETE FROM "Profile""#;
         self.run(empty.to_owned()).await;
+        self.sign_in().await;
         if let Some(own) = &case.profile {
             let mut row = json!({ "id": P, "unsubscribeToken": "t1", "updatedAt": "2020-01-01" });
             row.as_object_mut().unwrap().extend(own.clone());
@@ -370,7 +388,12 @@ async fn answers_and_rows_as_typescript() {
         let line = line.strip_suffix(" HTTP/1.1").unwrap();
         let mut token = head.lines();
         let token = token.find_map(|line| line.strip_prefix("authorization: "));
-        says.1.push(format!("{line} {}", token.unwrap()));
+        let asked = ["t-1", "t-2"]
+            .into_iter()
+            .fold(token.unwrap().to_owned(), |line, name| {
+                line.replace(&whole(name), name)
+            });
+        says.1.push(format!("{line} {asked}"));
         let AuthAnswer { status, body } = says.0.clone().unwrap();
         reply(status, "", &body.to_string())
     });
@@ -405,9 +428,17 @@ async fn answers_and_rows_as_typescript() {
         }
         let cx = cx(&url, &settings, &next);
         let cookie = case.cookie.as_ref();
-        let cookie = cookie.map(|token| format!("lang=vi; {}", session(token, 4_102_444_800)));
+        let cookie =
+            cookie.map(|token| format!("lang=vi; {}", session(&whole(token), 4_102_444_800)));
         let authorization = case.authorization.as_deref();
-        let (status, head, body) = ask(&cx, Method::GET, authorization, cookie.as_deref()).await;
+        let authorization = authorization.map(|line| line.replace("t-1", &whole("t-1")));
+        let asked = ask(
+            &cx,
+            Method::GET,
+            authorization.as_deref(),
+            cookie.as_deref(),
+        );
+        let (status, head, body) = asked.await;
         assert!(cx.db.shutdown(Duration::from_secs(10)).await, "{name}");
         if let Some(table) = &case.broken {
             let sql = format!(r#"ALTER TABLE "x_broken" RENAME TO "{table}""#);
@@ -474,7 +505,8 @@ async fn a_refreshed_session_is_answered_in_the_same_request() {
     bench.run(r#"DELETE FROM "Profile""#.to_owned()).await;
     let row = json!({ "id": P, "unsubscribeToken": "t1", "updatedAt": "2020-01-01", "displayName": "Back again" });
     bench.put("Profile", row).await;
-    let fresh = session("new", 4_102_444_800);
+    bench.sign_in().await;
+    let fresh = session(&whole("new"), 4_102_444_800);
     let set = format!("{fresh}; Path=/; Secure; SameSite=lax");
     let sent = set.clone();
     let next = server(move |_| {
@@ -482,7 +514,8 @@ async fn a_refreshed_session_is_answered_in_the_same_request() {
         reply(200, &format!("Set-Cookie: {sent}\r\n"), &body)
     });
     let auth = server(|head| {
-        assert!(head.contains("authorization: Bearer new\r\n"), "{head}");
+        let bearer = format!("authorization: Bearer {}\r\n", whole("new"));
+        assert!(head.contains(&bearer), "{head}");
         reply(200, "", &json!({ "id": P }).to_string())
     });
     let cx = cx(&url, &signs_in(&auth), &next);

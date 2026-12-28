@@ -4,7 +4,6 @@
 #![warn(unused, clippy::all, clippy::todo)]
 
 use eno_base::notification_scope::hidden_notification_types;
-use eno_base::support_thread::SUPPORT_SELLER_ID;
 use eno_core::cx::{Cx, Error};
 use eno_core::edition_scope::{RequestMemo, ScopeError, SellerFilter};
 use eno_db::DbError;
@@ -58,12 +57,11 @@ pub async fn conversation_unread(
     });
     let blocked = blocked_conversation_ids(ctx, me).await?;
     Ok(
-        sqlx::query_scalar("SELECT public.own_unread_messages($1, $2, $3, $4, $5, $6)")
+        sqlx::query_scalar("SELECT public.own_unread_messages($1, $2, $3, $4, $5)")
             .bind(me)
             .bind(scope.not_in)
             .bind(scope.r#in)
             .bind(blocked)
-            .bind(SUPPORT_SELLER_ID)
             .bind(include_support_desk)
             .fetch_one(&ctx.db)
             .await?,

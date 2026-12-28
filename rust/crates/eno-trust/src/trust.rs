@@ -235,14 +235,14 @@ async fn compute_at(db: &Db, id: Uuid, now: DbTime) -> Result<Option<TrustBreakd
     let now_ms = now.millis();
     let age_days = |at: DbTime| (now_ms - at.millis()) as f64 / DAY_MS as f64;
 
-    let profile: Option<(DbTime, Option<String>, i32, String)> = sqlx::query_as(
-        r#"SELECT "createdAt", phone, "trustScore", "trustTier" FROM public.own_account($1)"#,
+    let profile: Option<(DbTime, bool, i32, String)> = sqlx::query_as(
+        r#"SELECT "createdAt", "hasPhone", "trustScore", "trustTier" FROM public.trust_basis_of($1)"#,
     )
     .bind(id)
     .fetch_optional(db)
     .await
     .map_err(DbError::from)?;
-    let Some((created_at, phone, cached_score, cached_tier)) = profile else {
+    let Some((created_at, has_phone, cached_score, cached_tier)) = profile else {
         return Ok(None);
     };
     let account_age_days = age_days(created_at);
@@ -257,7 +257,7 @@ async fn compute_at(db: &Db, id: Uuid, now: DbTime) -> Result<Option<TrustBreakd
     // ⛔ Read now, never from `Profile.verificationStatus`, which lags a document's end until the night.
     let kyc_verified = !verified_profile_ids(db, &[id], now, None).await?.is_empty();
     // The event covers a number that was released later.
-    let phone_verified = phone.is_some_and(|phone| !phone.is_empty())
+    let phone_verified = has_phone
         || events
             .iter()
             .any(|e| e.reason.as_deref() == Some("phone_verified"));
