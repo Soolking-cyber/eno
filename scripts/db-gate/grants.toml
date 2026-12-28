@@ -68,21 +68,26 @@ update = ["id", "value"]
 # /api/price-guidance. Only columns that a public page shows, or that decide which rows it shows. No
 # column of a phone or an email; `location` is the area a listing names. As for every table here, the routes choose the rows.
 [tables.Listing]
-select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "priceUnit", "currency", "condition", "images", "status", "verified", "listingType", "categoryId", "subcategorySlug", "sellerId", "brandSlug", "model", "attributes", "facetTokens", "areaM2", "year", "mileageKm", "district", "city", "location", "affiliateUrl", "externalId", "postedAt", "createdAt"]
+select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "priceUnit", "currency", "condition", "images", "status", "verified", "listingType", "categoryId", "subcategorySlug", "sellerId", "brandSlug", "model", "attributes", "facetTokens", "areaM2", "year", "mileageKm", "district", "city", "location", "affiliateUrl", "externalId", "postedAt", "createdAt",
+  # /api/category-rails, /api/home/cards, /api/recommendations, /api/search/suggest: what a card shows beside that, its place on the map
+  # included, and what the listings are ranked and searched by.
+  "negotiable", "previousPrice", "priceDropAt", "urgentUntil", "affiliateDiscountCode", "affiliateDiscountPercent", "lat", "lng", "video", "buildingKey", "marketPosition", "availabilityConfirmedAt", "engineL", "featured", "views", "savedCount", "contactCount", "sellerTrustScore", "rankScore", "searchText"]
 
 [tables.Category]
-select = ["id", "slug", "name"]
+select = ["id", "slug", "name", "nameVi", "icon", "color"]
 
-# The shop's name, and whether it has an owner or is an official partner: "seller" of an offer in the feeds.
+# The shop's name, and whether it has an owner or is an official partner: "seller" of an offer in the feeds. The others are what a card of the
+# home page says about the shop; none is a phone, an address or a paper of its owner.
 [tables.Seller]
-select = ["id", "name", "ownerId", "officialPartner"]
+select = ["id", "name", "ownerId", "officialPartner", "avatarColor", "avatarUrl", "rating", "reviewCount", "verifiedSeller", "affiliateDiscountCode", "affiliateDiscountPercent", "trustTier", "trustScore", "responseRate", "responseTime", "memberSince"]
 
 # Whether the shop is a person or a company, by the account of its owner.
 [tables.Profile]
 select = ["id", "accountType"]
 
+# `id` orders the brands of the typeahead; a brand that is not `active` is not suggested.
 [tables.Brand]
-select = ["slug", "name", "normalized"]
+select = ["id", "slug", "name", "normalized", "status"]
 
 # Price bands, worked out by the nightly job.
 [tables.PriceStat]
