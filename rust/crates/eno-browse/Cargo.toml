@@ -18,6 +18,7 @@ eno-core = { path = "../eno-core" }
 eno-db = { path = "../eno-db" }
 eno-fetch = { path = "../eno-fetch" }
 eno-guard = { path = "../eno-guard" }
+eno-imports = { path = "../eno-imports" }
 eno-listings = { path = "../eno-listings" }
 eno-messages = { path = "../eno-messages" }
 eno-rules = { path = "../eno-rules" }

@@ -471,6 +471,11 @@ impl Caller {
         self.admin_of(self.bearer.as_deref()).await
     }
 
+    /// `createSupabaseServer().auth.getUser()`: whom the auth server knows by the cookies. A token in a header does not count.
+    pub async fn session_user(&self) -> Option<AuthUser> {
+        self.user(None).await.ok()
+    }
+
     /// `getVerifiedPhone()`: the number the auth server confirmed, as `+84…`.
     pub async fn verified_phone(&self) -> Option<String> {
         let user = self.user(self.bearer.as_deref()).await.ok()?;

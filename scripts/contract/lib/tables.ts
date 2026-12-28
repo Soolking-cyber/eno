@@ -730,6 +730,19 @@ async function conciergeGuards() {
   }
 }
 
+/** The words that name the language of a chat line (eno-base: chat_lang_data.rs). */
+async function chatLang() {
+  const { EN_WORDS, VI_WEIGHT } = await import('../../../src/lib/chat-lang-data')
+  const { RHYMES, NEUTRAL, LOAN, VI_TEEN, VI_BIGRAMS, EN_BIGRAMS } = (await priv(import('../../../src/lib/chat-lang'))).__contract as Record<string, Set<string>>
+  return { rhymes: [...RHYMES], neutral: [...NEUTRAL], loan: [...LOAN], viTeen: VI_TEEN, viBigrams: [...VI_BIGRAMS], enBigrams: [...EN_BIGRAMS], viWeight: VI_WEIGHT, enWords: EN_WORDS.split(' ') }
+}
+
+/** Fixed translations of short chat lines (eno-messages: chat_phrasebook.rs). */
+async function chatPhrasebook() {
+  const p = await priv(import('../../../src/lib/chat-phrasebook'))
+  return { viEn: p.VI_EN_PHRASES, enVi: p.EN_VI_PHRASES, markedOnly: [...p.__contract.MARKED_ONLY as Set<string>] }
+}
+
 export async function tables(): Promise<Record<string, unknown>> {
   const { SPEC, SANDBOX_SPEC } = await import('../../../src/app/api/v1/openapi.json/route')
   return {
@@ -764,6 +777,8 @@ export async function tables(): Promise<Record<string, unknown>> {
     'teacher-photo-check.json': await teacherPhotoCheck(),
     // The lines eno's server writes into a chat, longest first.
     'chat-lines.json': (await import('../../../src/lib/chat-lines')).SYSTEM_LINES,
+    'chat-lang.json': await chatLang(),
+    'chat-phrasebook.json': await chatPhrasebook(),
     'dispute-copy.json': (await import('../../../src/lib/dispute')).DISPUTE_COPY,
     ...await listingRules(),
     'enforcement-notices.json': await enforcementNotices(),

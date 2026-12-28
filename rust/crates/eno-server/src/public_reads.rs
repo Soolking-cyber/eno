@@ -6,6 +6,7 @@
 use std::sync::Arc;
 
 use axum::Router;
+use eno_agents::mcp_docs_tools::share_site_facts;
 use eno_base::edition::EditionConfig;
 use eno_bridge::Bridge;
 use eno_core::{
@@ -65,6 +66,8 @@ impl Settings {
             }
         };
         let facts = SiteFactsCache::new(db.clone(), EditionScope::new(db.clone(), &edition));
+        // The documentation tools read the same counts as /llms.txt.
+        share_site_facts(facts.clone());
         let cx = Cx {
             db: db.clone(),
             fetch: Fetch::public()?,
@@ -137,4 +140,25 @@ fn well_known() -> Router<Cx> {
         .merge(well_known_oauth_protected_resource_mcp_pilot::routes())
         .merge(well_known_oauth_protected_resource_origin::routes())
         .merge(well_known_poppy::routes())
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use eno_db::{DbConfig, RoleCheck};
+
+    use super::*;
+
+    #[tokio::test]
+    async fn the_documentation_tools_get_the_site_facts() {
+        assert!(!eno_agents::mcp_docs_tools::site_facts_shared());
+        let nobody = "postgres://nobody@127.0.0.1:9/none";
+        let nobody = DbConfig::new(nobody).unwrap().role_check(RoleCheck::Off);
+        let db = Db::open(&nobody).unwrap();
+        let settings = Settings::new(|name| {
+            (name == "NEXT_PUBLIC_ENO_EDITION").then(|| "marketplace".to_owned())
+        });
+        assert!(settings.routes(&db).unwrap().is_some());
+        assert!(eno_agents::mcp_docs_tools::site_facts_shared());
+    }
 }
