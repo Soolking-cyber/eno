@@ -21,7 +21,7 @@ use time::OffsetDateTime;
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::TcpListener,
-    sync::Mutex as AsyncMutex,
+    sync::{Mutex as AsyncMutex, Notify},
 };
 
 use super::*;
@@ -300,6 +300,84 @@ async fn each_method_asks_its_own_question_about_the_visitor() {
         asked,
         ["id 2001:db8::7 Bearer x", "admin 2001:db8::7 Bearer x"]
     );
+}
+
+/// Who asks is known only when the test says so.
+#[derive(Clone, Default)]
+struct Slow {
+    asked: Arc<Notify>,
+    go: Arc<Notify>,
+}
+
+impl Slow {
+    async fn told<T>(&self, who: T) -> Told<T> {
+        self.asked.notify_one();
+        self.go.notified().await;
+        let cookies = Vec::new();
+        Told { who, cookies }
+    }
+}
+
+impl Who for Slow {
+    async fn profile_id(&self, _: &Cx, _: &HeaderMap, _: &str) -> Told<Option<String>> {
+        self.told(None).await
+    }
+
+    async fn admin(&self, _: &Cx, _: &HeaderMap, _: &str) -> Told<bool> {
+        self.told(true).await
+    }
+}
+
+/// The visitor leaves while the session is looked up, which is before anything else has begun.
+async fn leave(cx: &Cx, request: Request) {
+    let who = Slow::default();
+    let service = any_service(routes_for(who.clone()).with_state(cx.clone()));
+    let asked = who.asked.clone();
+    let left = tokio::select! {
+        _ = Handler::call(service, request, ()) => false,
+        () = asked.notified() => true,
+    };
+    assert!(left, "answered too early");
+    who.go.notify_one();
+}
+
+#[tokio::test]
+async fn a_visitor_who_leaves_stops_neither_question() {
+    let cx = cx(NOWHERE);
+    let read = Arc::new(Notify::new());
+    let seen = read.clone();
+    // The body is asked for only after the gate.
+    let body = futures_util::stream::once(async move {
+        seen.notify_one();
+        Ok::<_, std::io::Error>(r#"{"id":"x"}"#)
+    });
+    leave(&cx, request("PATCH", "ip", Body::from_stream(body))).await;
+    let read = tokio::time::timeout(Duration::from_secs(5), read.notified()).await;
+    assert!(read.is_ok());
+}
+
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_report_is_kept_when_its_visitor_leaves() {
+    let _alone = DATABASE.lock().await;
+    let url = std::env::var("FEEDBACK_DB").unwrap();
+    let mut owner = PgConnection::connect(&url).await.unwrap();
+    let message = format!(
+        "left at {}",
+        OffsetDateTime::now_utc().unix_timestamp_nanos()
+    );
+    let body = json!({ "message": message }).to_string();
+    leave(&cx(&url), request("POST", &message, body)).await;
+    let mut kept = 0_i64;
+    for _ in 0..50 {
+        let count = sqlx::query_scalar(r#"SELECT count(*) FROM "Feedback" WHERE message = $1"#);
+        kept = count.bind(&message).fetch_one(&mut owner).await.unwrap();
+        if kept > 0 {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    assert_eq!(kept, 1);
 }
 
 #[tokio::test]

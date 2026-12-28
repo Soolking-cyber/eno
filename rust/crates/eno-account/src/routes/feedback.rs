@@ -21,7 +21,9 @@ use axum::{
 };
 use eno_core::{cx::Cx, supabase_server_fetch::SupabaseHttp};
 use eno_db::{Db, DbError, DbTime, cuid};
-use eno_guard::{ClientIp, Json, Limit, RateLimiter, error_text, exports, read_json_within};
+use eno_guard::{
+    ClientIp, Json, Limit, RateLimiter, bare_500, error_text, exports, read_json_within,
+};
 use eno_session::admin::Caller;
 use js_compat::{
     text::{trim, utf16_len, utf16_truncate},
@@ -132,9 +134,13 @@ fn routes_for<W: Who>(who: W) -> Router<Cx> {
                      request: Request| {
         let who = of_post.clone();
         async move {
-            let told = who.profile_id(&cx, &request.headers().clone(), &ip).await;
-            let sender = told.who.filter(|id| !id.is_empty());
-            with_cookies(told.cookies, submit(&cx.db, sender, &ip, request).await)
+            let db = cx.db.clone();
+            to_end(&db, async move {
+                let told = who.profile_id(&cx, &request.headers().clone(), &ip).await;
+                let sender = told.who.filter(|id| !id.is_empty());
+                with_cookies(told.cookies, submit(&cx.db, sender, &ip, request).await)
+            })
+            .await
         }
     };
     let patch = move |State(cx): State<Cx>,
@@ -142,17 +148,30 @@ fn routes_for<W: Who>(who: W) -> Router<Cx> {
                       request: Request| {
         let who = who.clone();
         async move {
-            let told = who.admin(&cx, &request.headers().clone(), &ip).await;
-            // Before the body is read.
-            let answer = if told.who {
-                change(&cx.db, request).await
-            } else {
-                error_text(StatusCode::FORBIDDEN, "forbidden")
-            };
-            with_cookies(told.cookies, answer)
+            let db = cx.db.clone();
+            to_end(&db, async move {
+                let told = who.admin(&cx, &request.headers().clone(), &ip).await;
+                // Before the body is read.
+                let answer = if told.who {
+                    change(&cx.db, request).await
+                } else {
+                    error_text(StatusCode::FORBIDDEN, "forbidden")
+                };
+                with_cookies(told.cookies, answer)
+            })
+            .await
         }
     };
     Router::new().route("/api/feedback", exports().post(post).patch(patch).done())
+}
+
+/// The whole answer as in Next: a visitor who leaves changes nothing of it.
+async fn to_end(db: &Db, work: impl Future<Output = Response> + Send + 'static) -> Response {
+    let done = db.run_to_end(async move { Ok::<_, DbError>(work.await) });
+    done.await.unwrap_or_else(|error| {
+        tracing::error!(%error, "[feedback] the request was lost");
+        bare_500()
+    })
 }
 
 fn with_cookies(cookies: Vec<HeaderValue>, mut answer: Response) -> Response {
@@ -183,11 +202,7 @@ async fn submit(db: &Db, sender: Option<String>, ip: &str, request: Request) -> 
         Ok(report) => report,
         Err(refused) => return refused.into_response(),
     };
-    // A visitor who leaves now has still sent it.
-    let own = db.clone();
-    let saved =
-        db.run_to_end(async move { save(&own, &report, user_agent.as_deref(), sender).await });
-    match saved.await {
+    match save(db, &report, user_agent.as_deref(), sender).await {
         Ok(()) => done(StatusCode::CREATED),
         Err(error) => {
             tracing::error!(%error, "[feedback] create failed");
@@ -312,9 +327,7 @@ async fn change(db: &Db, request: Request) -> Response {
         Err(refused) => return refused.into_response(),
     };
     let status = if resolved { "resolved" } else { "open" };
-    let own = db.clone();
-    let moved = db.run_to_end(async move { set_status(&own, &id, status).await });
-    match moved.await {
+    match set_status(db, &id, status).await {
         Ok(true) => done(StatusCode::OK),
         // No such row: the answer of a failure, as in TypeScript.
         Ok(false) => save_failed(),

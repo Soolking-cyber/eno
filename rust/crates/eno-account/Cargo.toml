@@ -40,4 +40,5 @@ url = "2"
 uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
+futures-util = { version = "0.3", default-features = false }
 tower = { version = "0.5.3", features = ["util"] }

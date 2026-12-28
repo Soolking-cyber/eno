@@ -441,6 +441,7 @@ dependencies = [
  "eno-session",
  "eno-teachers",
  "eno-trust",
+ "futures-util",
  "indexmap",
  "js-compat",
  "memchr",
