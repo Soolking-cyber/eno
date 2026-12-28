@@ -21,7 +21,7 @@ import { guidePromo } from '@/lib/guides/promo'
 import { guideTicket } from '@/lib/guide-tickets'
 import { GuideTicket } from './guide-ticket'
 import { guideRelated } from '@/lib/guides/related'
-import { GUIDE_SEARCH } from '@/lib/guides/search-titles'
+import { GUIDE_SEARCH, withoutPastYear } from '@/lib/guides/search-titles'
 import { openWithLine } from '@/lib/guides/live-line'
 import { keepReading, type RelatedLink } from './seo-article-related'
 import { HereLink, P, SeoArticle, type ArticleContent, type ArticleSection } from './seo-article'
@@ -306,7 +306,7 @@ export async function libraryGuideMetadata(slug: string, lang: Lang, seg?: strin
   const guide = folder ? swapStrings(hit.guide, await articleStrings(folder, 'guides', slug)) : hit.guide
   // The words people search for, where the guide's own title does not say them (guides/search-titles.ts); a folder copy keeps its translation.
   const search = folder ? undefined : GUIDE_SEARCH[slug]
-  const { title, description: fitted } = withinResult(`${search?.title ?? guide.title} | ${SITE_NAME}`, search?.description ?? guide.description, { keepTail: !!folder && sharesTitleHead(folder, guidePath(hit.entry)) })
+  const { title, description: fitted } = withinResult(`${search?.title ?? withoutPastYear(guide.title, now)} | ${SITE_NAME}`, search?.description ?? guide.description, { keepTail: !!folder && sharesTitleHead(folder, guidePath(hit.entry)) })
   // ⛔ THE LIVE SENTENCE (src/lib/guides/live-line.ts, owner 2026-12-20): what eno.vn lists of the guide's product, ahead of the guide's own
   // description, in the description and the share text only — never the <title>, which keeps withinResult's fit. Only the page in the
   // guide's own language (a folder copy keeps its translated words), never under a hand-set description (search-titles.ts), and only in the

@@ -14,6 +14,16 @@ export type SearchTitle = { title: string; description?: string; says: readonly 
 
 const vi = (n: number) => formatMoneyFull(n, '₫', 'vi')
 
+/**
+ * A title without the year in brackets that closes it, once that year is over in Vietnam: "Rents by district (December 2026)" is
+ * "Rents by district" from 1 January 2027 (owner, 2026-12-29). A span ("2026-2027") and a year in the title's own words stay.
+ */
+export function withoutPastYear(title: string, now: Date): string {
+  const m = title.match(/^(.*\S)\s*[(（]([^()（）]*)[)）]$/)
+  const year = m?.[2].match(/^(?:\D|\d{1,2}(?!\d))*(20\d\d)(?!\d|\s*[-–/]\s*\d)(?:\D|\d{1,2}(?!\d))*$/)?.[1]
+  return m && year && Number(year) < new Date(now.getTime() + 7 * 3_600_000).getUTCFullYear() ? m[1] : title
+}
+
 export const GUIDE_SEARCH: Readonly<Record<string, SearchTitle>> = {
   // "văn miếu quốc tử giám mở cửa đến mấy giờ" and "… giờ mở cửa": 445 views; "giá vé …", "vé … 2026": 200; 5 clicks. Hours and prices read again on vanmieu.gov.vn, 2026-12-20.
   'van-mieu-quoc-tu-giam-gia-ve-gio-mo-cua': {
