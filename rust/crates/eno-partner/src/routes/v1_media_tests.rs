@@ -5,6 +5,7 @@ use std::sync::Mutex;
 use axum::body::{Body, to_bytes};
 use eno_base::image_hash::Grey;
 use eno_fetch::storage::Storage;
+use eno_photos::PhotoError;
 use eno_trust::media::{Normalized, Region};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
@@ -18,27 +19,27 @@ const PNG: &[u8] = b"\x89PNG\r\n\x1a\nabc";
 struct Fake;
 
 impl Grey for Fake {
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
-        Err("no hash here".to_owned())
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::refused("no hash here"))
     }
 }
 
 impl Pixels for Fake {
-    async fn on_white(&self, photo: &[u8], _: u32) -> Result<Normalized, String> {
+    async fn on_white(&self, photo: &[u8], _: u32) -> Result<Normalized, PhotoError> {
         Ok(Normalized {
             png: photo.to_vec(),
             width: 100,
             height: 50,
         })
     }
-    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, String> {
-        Err("no ink here".to_owned())
+    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::refused("no ink here"))
     }
-    async fn webp(&self, png: &[u8], _: u8) -> Result<Vec<u8>, String> {
+    async fn webp(&self, png: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
         Ok([b"W:", png].concat())
     }
-    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, String> {
-        Err("not asked".to_owned())
+    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::refused("not asked"))
     }
 }
 
