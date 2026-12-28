@@ -119,7 +119,7 @@ async fn cron_fb_import(
     Ok(Json(body).into_response())
 }
 
-/// `pixels`: the photo process (package P1). ⚠️ Nothing in the workspace implements it yet, so the server hands it in.
+/// `pixels`: the photo process, `eno_photos::Photos`, `for_timers`: a night must not keep people waiting.
 ///
 /// HEAD is a 405 and starts nothing: Next would run the whole job for it (decisions 4 and 19).
 pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {

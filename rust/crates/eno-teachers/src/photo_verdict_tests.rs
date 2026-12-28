@@ -15,9 +15,10 @@ use crate::photo_check::{Jpeg, PHOTO_MODEL};
 struct Replay(HashMap<String, Option<(u32, u32)>>);
 
 impl Pixels for Replay {
-    async fn for_check(&self, photo: &[u8]) -> Result<Jpeg, String> {
+    async fn for_check(&self, photo: &[u8]) -> Result<Jpeg, PhotoError> {
         let name = String::from_utf8(photo.to_vec()).unwrap();
-        let (width, height) = self.0[&name].ok_or("no picture")?;
+        let size = self.0[&name];
+        let (width, height) = size.ok_or_else(|| PhotoError::refused("no picture"))?;
         Ok(Jpeg {
             bytes: photo.to_vec(),
             width,
@@ -201,5 +202,8 @@ async fn as_the_typescript_step_by_step() {
 fn the_words_of_the_error_and_of_the_cache() {
     let error = PhotoCheckUnavailable { why: "budget" };
     assert_eq!(error.to_string(), "photo_check_unavailable:budget");
+    let gone = PhotoError::Unavailable("no free place".to_owned());
+    assert_eq!(not_drawn(&gone), "photo_process");
+    assert_eq!(not_drawn(&PhotoError::refused("no picture")), "decode");
     assert_eq!(cache_key("a/x.webp"), "teacher-photo:v1:a/x.webp");
 }

@@ -14,6 +14,7 @@ eno-db = { path = "../eno-db" }
 eno-fetch = { path = "../eno-fetch" }
 eno-geo = { path = "../eno-geo" }
 eno-guard = { path = "../eno-guard" }
+eno-photos = { path = "../eno-photos" }
 eno-rules = { path = "../eno-rules" }
 hkdf = "0.13"
 hmac = "0.13"
@@ -30,6 +31,9 @@ tokio = { version = "1.55.0", features = ["rt", "time", "macros"] }
 tracing = "0.1.45"
 url = "2"
 uuid = { version = "1", features = ["serde"] }
+
+[build-dependencies]
+serde_json = "1.0.157"
 
 [dev-dependencies]
 tokio = { version = "1.55.0", features = ["io-util", "net", "test-util"] }

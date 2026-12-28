@@ -49,7 +49,7 @@ const COUNTED_FOR: Duration = Duration::from_secs(8 * 24 * 3600);
 /// The pictures of one statement, and a frame around them.
 const MAX_BODY: usize = IMAGES_MAX * IMG_MAX_BYTES + 1024 * 1024;
 
-/// `pixels`: the photo process (package P1). ⚠️ Nothing in the workspace implements it yet, so the server hands it in.
+/// `pixels`: the photo process, `eno_photos::Photos`.
 pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
     let door = Arc::new(Door::default());
     let pixels = Arc::new(pixels);
@@ -138,12 +138,13 @@ impl Batch {
         let done = self.put(pixels, &files[..allowed], &mut results).await;
         let paths: Vec<String> = results.iter().flatten().cloned().collect();
         self.give_back(want - paths.len()).await;
-        done?;
+        // Also before an error: nobody learns the names of the files that went in before it.
         if !paths.is_empty()
             && let Err(error) = self.until_attached(&paths).await
         {
             log_failure(&error, "dispute.evidence.tombstone");
         }
+        done?;
         Ok(Stored {
             previews: sign_evidence_urls(&self.cx, paths.clone(), SIGNED_FOR_S).await,
             failed: want - paths.len(),

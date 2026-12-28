@@ -104,6 +104,20 @@ pub struct Region {
     pub height: f64,
 }
 
+impl Region {
+    /// Left and top, width and height, as whole pixels. `None` for what no picture has: sharp refuses that too.
+    #[must_use]
+    pub fn whole(self) -> Option<((u32, u32), (u32, u32))> {
+        let pixels = |side: f64| {
+            let fits = side.fract() == 0.0 && (0.0..=f64::from(u32::MAX)).contains(&side);
+            fits.then_some(side as u32)
+        };
+        let size = (pixels(self.width)?, pixels(self.height)?);
+        let at = (pixels(self.left)?, pixels(self.top)?);
+        (size.0 > 0 && size.1 > 0).then_some((at, size))
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Placement {

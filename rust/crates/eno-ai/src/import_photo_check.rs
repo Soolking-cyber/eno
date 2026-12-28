@@ -3,7 +3,7 @@
 //! Is a partner's picture a real photo, or a text card, a logo, a thumbnail? The two limits for cards are measured, not reasoned
 //! (2026-09-24). A picture that cannot be measured is refused.
 //!
-//! The pixels are the work of the photo process (package P1, libvips), behind [`Pixels`]: ⚠️ nothing in the workspace implements it yet.
+//! The pixels are the work of the photo process (crate `eno-photos`), behind [`Pixels`].
 //! The centre window for `--cover-by-mark` stays with the importers.
 
 // Done: the skeleton's exceptions of the crate end here.
@@ -13,6 +13,7 @@ use std::collections::HashMap;
 use std::future::Future;
 
 use eno_base::{image_hash::d_hash_of_grey, image_hash_url::hamming_hex};
+use eno_photos::{PhotoError, Photos};
 use js_compat::number::round;
 
 /// The floor for the long edge: portals serve photos fitted into about 672 by 504, so a phone portrait is 232 wide.
@@ -186,14 +187,14 @@ pub struct Raw {
 /// is the text of the library.
 pub trait Pixels: Sync {
     /// `metadata()`
-    fn header(&self, photo: &[u8]) -> impl Future<Output = Result<Header, String>> + Send;
+    fn header(&self, photo: &[u8]) -> impl Future<Output = Result<Header, PhotoError>> + Send;
 
     /// `stats().entropy`, of the photo as it came.
-    fn entropy(&self, photo: &[u8]) -> impl Future<Output = Result<f64, String>> + Send;
+    fn entropy(&self, photo: &[u8]) -> impl Future<Output = Result<f64, PhotoError>> + Send;
 
     /// `resize(64, 64, { fit: 'fill' }).removeAlpha().raw()`. ⚠️ What is transparent must come out black: that is how a logo without a
     /// ground is found.
-    fn thumbnail(&self, photo: &[u8]) -> impl Future<Output = Result<Raw, String>> + Send;
+    fn thumbnail(&self, photo: &[u8]) -> impl Future<Output = Result<Raw, PhotoError>> + Send;
 
     /// `rotate().resize({ width, height, fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).png()`
     fn on_white(
@@ -201,21 +202,64 @@ pub trait Pixels: Sync {
         photo: &[u8],
         width: u32,
         height: u32,
-    ) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    ) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
 
     /// `greyscale().resize(9, 8, { fit: 'fill' }).raw()`, one byte a pixel, row after row.
-    fn grey_9_by_8(&self, png: &[u8]) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    fn grey_9_by_8(&self, png: &[u8]) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn header(&self, photo: &[u8]) -> Result<Header, PhotoError> {
+        let probe = self.probe(photo).await?;
+        Ok(Header {
+            width: Some(probe.width),
+            height: Some(probe.height),
+            orientation: probe.orientation,
+        })
+    }
+
+    async fn entropy(&self, photo: &[u8]) -> Result<f64, PhotoError> {
+        self.entropy(photo).await
+    }
+
+    async fn thumbnail(&self, photo: &[u8]) -> Result<Raw, PhotoError> {
+        let picture = self.thumbnail_64(photo).await?;
+        Ok(Raw {
+            data: picture.bytes,
+            channels: picture.channels as usize,
+        })
+    }
+
+    async fn on_white(&self, photo: &[u8], width: u32, height: u32) -> Result<Vec<u8>, PhotoError> {
+        Ok(self.on_white(photo, width, height).await?.bytes)
+    }
+
+    async fn grey_9_by_8(&self, png: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        self.grey_9_by_8(png).await
+    }
 }
 
 /// `None` for a picture that cannot be read. `host_edge` is the longest edge at which the photo will be stored, [`HOST_EDGE`].
+///
+/// # Errors
+/// [`PhotoError::Unavailable`] alone: the picture was not measured. ⛔ That is [`PhotoOutcome::FetchFailed`], never
+/// [`ImageVerdict::Undecodable`].
 pub async fn measure_image(
     pixels: &impl Pixels,
     photo: &[u8],
     host_edge: u32,
-) -> Option<ImageMeasure> {
-    let header = pixels.header(photo).await.ok()?;
-    let entropy = pixels.entropy(photo).await.ok()?;
-    let thumbnail = pixels.thumbnail(photo).await.ok()?;
+) -> Result<Option<ImageMeasure>, PhotoError> {
+    PhotoError::or_refused(measured(pixels, photo, host_edge).await)
+}
+
+async fn measured(
+    pixels: &impl Pixels,
+    photo: &[u8],
+    host_edge: u32,
+) -> Result<ImageMeasure, PhotoError> {
+    let header = pixels.header(photo).await?;
+    let entropy = pixels.entropy(photo).await?;
+    let thumbnail = pixels.thumbnail(photo).await?;
     let turned = header.orientation.is_some_and(|o| o >= 5);
     let (width, height) = if turned {
         (header.height, header.width)
@@ -229,9 +273,9 @@ pub async fn measure_image(
         height.unwrap_or(host_edge),
         host_edge,
     );
-    let png = pixels.on_white(photo, w, h).await.ok()?;
-    let grey = pixels.grey_9_by_8(&png).await.ok()?;
-    Some(ImageMeasure {
+    let png = pixels.on_white(photo, w, h).await?;
+    let grey = pixels.grey_9_by_8(&png).await?;
+    Ok(ImageMeasure {
         width: width.map(f64::from),
         height: height.map(f64::from),
         entropy: Some(entropy),
@@ -372,9 +416,10 @@ mod tests {
     }
 
     impl Pixels for Picture {
-        async fn header(&self, photo: &[u8]) -> Result<Header, String> {
+        async fn header(&self, photo: &[u8]) -> Result<Header, PhotoError> {
             assert_eq!(photo, b"photo");
-            let sides = self.header.as_ref().ok_or("no picture")?;
+            let sides = self.header.as_ref();
+            let sides = sides.ok_or_else(|| PhotoError::refused("no picture"))?;
             Ok(Header {
                 width: Some(sides.width),
                 height: Some(sides.height),
@@ -382,14 +427,15 @@ mod tests {
             })
         }
 
-        async fn entropy(&self, photo: &[u8]) -> Result<f64, String> {
+        async fn entropy(&self, photo: &[u8]) -> Result<f64, PhotoError> {
             assert_eq!(photo, b"photo");
-            self.entropy.ok_or_else(|| "broken".to_owned())
+            self.entropy.ok_or_else(|| PhotoError::refused("broken"))
         }
 
-        async fn thumbnail(&self, photo: &[u8]) -> Result<Raw, String> {
+        async fn thumbnail(&self, photo: &[u8]) -> Result<Raw, PhotoError> {
             assert_eq!(photo, b"photo");
-            let (channels, runs) = self.thumbnail.as_ref().ok_or("broken")?;
+            let made = self.thumbnail.as_ref();
+            let (channels, runs) = made.ok_or_else(|| PhotoError::refused("broken"))?;
             let mut data = Vec::new();
             for (hex, times) in runs {
                 let colour = u32::from_str_radix(hex, 16).unwrap().to_be_bytes();
@@ -401,17 +447,45 @@ mod tests {
             })
         }
 
-        async fn on_white(&self, photo: &[u8], w: u32, h: u32) -> Result<Vec<u8>, String> {
+        async fn on_white(&self, photo: &[u8], w: u32, h: u32) -> Result<Vec<u8>, PhotoError> {
             assert_eq!(photo, b"photo");
-            let asked = self.asked.ok_or("broken")?;
+            let asked = self.asked.ok_or_else(|| PhotoError::refused("broken"))?;
             assert_eq!((w, h), asked, "{}", self.name);
             Ok(b"png".to_vec())
         }
 
-        async fn grey_9_by_8(&self, png: &[u8]) -> Result<Vec<u8>, String> {
+        async fn grey_9_by_8(&self, png: &[u8]) -> Result<Vec<u8>, PhotoError> {
             assert_eq!(png, b"png");
-            self.grey.clone().ok_or_else(|| "broken".to_owned())
+            self.grey
+                .clone()
+                .ok_or_else(|| PhotoError::refused("broken"))
         }
+    }
+
+    struct Gone;
+
+    impl Pixels for Gone {
+        async fn header(&self, _: &[u8]) -> Result<Header, PhotoError> {
+            Ok(Header::default())
+        }
+        async fn entropy(&self, _: &[u8]) -> Result<f64, PhotoError> {
+            Err(PhotoError::Unavailable("no free place".to_owned()))
+        }
+        async fn thumbnail(&self, _: &[u8]) -> Result<Raw, PhotoError> {
+            Err(PhotoError::refused("not asked"))
+        }
+        async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, PhotoError> {
+            Err(PhotoError::refused("not asked"))
+        }
+        async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+            Err(PhotoError::refused("not asked"))
+        }
+    }
+
+    #[tokio::test]
+    async fn without_the_photo_process_a_picture_is_not_called_unreadable() {
+        let got = measure_image(&Gone, b"photo", HOST_EDGE).await;
+        assert!(matches!(got, Err(PhotoError::Unavailable(_))));
     }
 
     /// Recorded by `oracle/photos.ts`; `ENO_SL21_PHOTOS` names the full recording.
@@ -423,7 +497,7 @@ mod tests {
         let pictures: Vec<Picture> = lines.map(|l| serde_json::from_str(l).unwrap()).collect();
         assert!(pictures.len() > 12, "{}", pictures.len());
         for p in &pictures {
-            let got = measure_image(p, b"photo", p.edge).await;
+            let got = measure_image(p, b"photo", p.edge).await.unwrap();
             let want = p.measure.as_ref().map(|m| ImageMeasure {
                 width: Some(m.width),
                 height: Some(m.height),

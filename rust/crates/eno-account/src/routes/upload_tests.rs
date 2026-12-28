@@ -24,6 +24,7 @@ use eno_bridge::Bridge;
 use eno_core::cx::Config;
 use eno_db::{Db, DbConfig, RoleCheck, sqlx};
 use eno_fetch::{Fetch, HangUp, storage::Storage};
+use eno_photos::PhotoError;
 use eno_trust::media::{Normalized, Region};
 use eno_trust::video_transcode::WorkDir;
 use js_compat::base64;
@@ -45,15 +46,18 @@ const FFMPEG: &str = include_str!("../../../eno-trust/tests/fixtures/area-upload
 struct Fake;
 
 impl Grey for Fake {
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
-        Err("no hash here".to_owned())
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Refused("no hash here".to_owned()))
     }
 }
 
 impl Pixels for Fake {
-    async fn on_white(&self, photo: &[u8], _: u32) -> Result<Normalized, String> {
+    async fn on_white(&self, photo: &[u8], _: u32) -> Result<Normalized, PhotoError> {
+        if memmem::find(photo, b"GONE").is_some() {
+            return Err(PhotoError::Unavailable("no free place".to_owned()));
+        }
         if memmem::find(photo, b"BROKEN").is_some() {
-            return Err("broken".to_owned());
+            return Err(PhotoError::Refused("broken".to_owned()));
         }
         Ok(Normalized {
             png: photo.to_vec(),
@@ -61,14 +65,14 @@ impl Pixels for Fake {
             height: 50,
         })
     }
-    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, String> {
-        Err("no ink here".to_owned())
+    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Refused("no ink here".to_owned()))
     }
-    async fn webp(&self, png: &[u8], _: u8) -> Result<Vec<u8>, String> {
+    async fn webp(&self, png: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
         Ok([b"W:", png].concat())
     }
-    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, String> {
-        Err("not asked".to_owned())
+    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Refused("not asked".to_owned()))
     }
 }
 
@@ -374,6 +378,32 @@ fn cx(database: &str, base: &str, ffmpeg: Option<&Path>) -> Cx {
         storage: Some(Storage::new(base, Some(base), "k").unwrap()),
         config: Arc::new(Config::new(settings)),
     }
+}
+
+/// Our fault is told as our fault, checked or not: "Upload failed" and not a list of bad photos. No database and no storage is asked.
+#[tokio::test]
+async fn without_the_photo_process_no_photo_is_called_bad() {
+    let form = |kind: &str| {
+        let head = "--b\r\ncontent-disposition: form-data; name=";
+        let file = "content-type: image/jpeg\r\n\r\n\u{0}GONE\r\n--b--\r\n";
+        let body =
+            format!("{head}\"kind\"\r\n\r\n{kind}\r\n{head}\"files\"; filename=\"1\"\r\n{file}");
+        let body = body.replace('\u{0}', "JPEG");
+        let mut bytes = body.into_bytes();
+        let at = memmem::find(&bytes, b"JPEG").unwrap();
+        bytes.splice(at..at + 4, *b"\xff\xd8\xff\xe0");
+        Form::read(b"b", &bytes.into(), FILES_OF_GUEST).unwrap()
+    };
+    let batch = |kind| Batch {
+        cx: cx(NOWHERE, "http://127.0.0.1:1", None),
+        me: None,
+        form: form(kind),
+    };
+    let said = "the photo process: no free place";
+    let plain = batch("avatar").store(&Fake).await;
+    assert_eq!(plain.unwrap_err().to_string(), said);
+    let checked = batch("").checked(&Fake, Vec::new(), true).await;
+    assert_eq!(checked.unwrap_err().to_string(), said);
 }
 
 /// Made here, so that no file holds text in the shape of a token.

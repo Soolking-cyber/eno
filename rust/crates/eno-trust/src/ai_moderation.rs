@@ -19,6 +19,7 @@ use eno_core::cx::Cx;
 use eno_core::listing_surfaces::refresh_listing_surfaces;
 use eno_db::{Db, DbError, DbTime, cuid};
 use eno_fetch::{Bounds, Call, Fetch, Redirects};
+use eno_photos::{PhotoError, Photos};
 use js_compat::{base64, json as js_json, number, text, value};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -52,11 +53,17 @@ static PROMPT: LazyLock<Option<Prompt>> = LazyLock::new(|| {
         .ok()
 });
 
-/// The photo process (package P1): ⚠️ nothing in the workspace implements it yet.
+/// The photo process.
 pub trait Pixels: Sync {
     /// `sharp(photo, { limitInputPixels: 50_000_000 }).rotate().resize({ width: 512, height: 512, fit: 'inside', withoutEnlargement: true })
     /// .jpeg({ quality: 80 })`. An error is the text of the library.
-    fn thumbnail(&self, photo: &[u8]) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    fn thumbnail(&self, photo: &[u8]) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn thumbnail(&self, photo: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        self.small_jpeg(photo, 512).await
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -93,13 +100,24 @@ fn roll() -> f64 {
     getrandom::u64().map_or(0.0, |bits| (bits >> 11) as f64 / (1_u64 << 53) as f64)
 }
 
+/// Left out where there is none, as a photo that does not load: the words are judged all the same. Who needs the photo to be seen asks
+/// [`ModerationResult::images`].
+async fn small(pixels: &impl Pixels, photo: &[u8]) -> Option<Vec<u8>> {
+    let made = pixels.thumbnail(photo).await;
+    if let Err(PhotoError::Unavailable(error)) = &made {
+        tracing::error!(
+            error,
+            "[ai-moderation] a photo was not looked at (fail-open)"
+        );
+    }
+    made.ok()
+}
+
 async fn photos(fetch: &Fetch, pixels: &impl Pixels, i: &ModerationInput<'_>) -> Vec<Value> {
     let part = |jpeg: Vec<u8>| json!({ "inlineData": { "mimeType": "image/jpeg", "data": base64::encode(&jpeg) } });
     let mut parts = Vec::new();
     for raw in i.image_buffers.iter().take(MOST_PHOTOS) {
-        if let Ok(jpeg) = pixels.thumbnail(raw).await {
-            parts.push(part(jpeg));
-        }
+        parts.extend(small(pixels, raw).await.map(part));
     }
     // Counted once: an address that fails is not replaced by the next one.
     let room = MOST_PHOTOS - parts.len();
@@ -114,9 +132,7 @@ async fn photos(fetch: &Fetch, pixels: &impl Pixels, i: &ModerationInput<'_>) ->
         let Ok(raw) = reply.bytes().await else {
             continue;
         };
-        if let Ok(jpeg) = pixels.thumbnail(&raw).await {
-            parts.push(part(jpeg));
-        }
+        parts.extend(small(pixels, &raw).await.map(part));
     }
     parts
 }
@@ -397,7 +413,7 @@ async fn check(
 }
 
 /// Reads the listing as it is now and holds it on a sure hit. For every way a listing is published or changed, after the answer: run it
-/// with `Db::spawn_tracked`. It never fails, it logs.
+/// with `Db::spawn_tracked` and `Photos::for_timers`. It never fails, it logs.
 pub async fn moderate_listing_by_id(
     ctx: &Cx,
     ai: Option<&Ai>,

@@ -1,12 +1,14 @@
 //! `src/lib/image-hash.ts`; unit `shared:lib#21`, note `shared-lib-21.md`.
 //!
 //! The dHash of a photo: shrunk to 9 by 8 grey pixels, one bit for each neighbour to the right that is darker. The pixels are the work of
-//! the photo process (package P1, libvips), behind [`Grey`]: ⚠️ nothing in the workspace implements it yet.
+//! the photo process (crate `eno-photos`), behind [`Grey`].
 
 // Done: the skeleton's exceptions of the crate end here.
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::future::Future;
+
+use eno_photos::{PhotoError, Photos};
 
 use crate::image_hash_url::{hamming_hex, hash_from_url};
 
@@ -14,12 +16,23 @@ use crate::image_hash_url::{hamming_hex, hash_from_url};
 pub trait Grey: Sync {
     /// `sharp(photo, { limitInputPixels: 50_000_000 }).greyscale().resize(9, 8, { fit: 'fill' }).raw()`, one byte a pixel, row after row.
     /// ⚠️ No turn by EXIF. The stored hashes were made by libvips, and another way of shrinking does not meet them.
-    fn grey_9_by_8(&self, photo: &[u8]) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    fn grey_9_by_8(&self, photo: &[u8])
+    -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
+}
+
+impl Grey for Photos {
+    async fn grey_9_by_8(&self, photo: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        self.grey_9_by_8(photo).await
+    }
 }
 
 /// 16 hex digits, or `None` for a photo that cannot be read.
-pub async fn d_hash(pixels: &impl Grey, photo: &[u8]) -> Option<String> {
-    d_hash_of_grey(&pixels.grey_9_by_8(photo).await.ok()?)
+///
+/// # Errors
+/// [`PhotoError::Unavailable`]: a photo stored without its hash would never be found again as a copy.
+pub async fn d_hash(pixels: &impl Grey, photo: &[u8]) -> Result<Option<String>, PhotoError> {
+    let grey = PhotoError::or_refused(pixels.grey_9_by_8(photo).await)?;
+    Ok(grey.and_then(|grey| d_hash_of_grey(&grey)))
 }
 
 /// The hash of 9 by 8 grey pixels; what follows them is ignored.
@@ -60,9 +73,11 @@ mod tests {
     struct Recorded(Option<Vec<u8>>);
 
     impl Grey for Recorded {
-        async fn grey_9_by_8(&self, photo: &[u8]) -> Result<Vec<u8>, String> {
+        async fn grey_9_by_8(&self, photo: &[u8]) -> Result<Vec<u8>, PhotoError> {
             assert_eq!(photo, b"photo");
-            self.0.clone().ok_or_else(|| "no picture".to_owned())
+            self.0
+                .clone()
+                .ok_or_else(|| PhotoError::Refused("no picture".to_owned()))
         }
     }
 
@@ -73,7 +88,8 @@ mod tests {
         let mut n = 0;
         for line in cases.lines() {
             let (px, want): (Option<Vec<u8>>, Option<String>) = serde_json::from_str(line).unwrap();
-            assert_eq!(d_hash(&Recorded(px), b"photo").await, want, "{line}");
+            let got = d_hash(&Recorded(px), b"photo").await.unwrap();
+            assert_eq!(got, want, "{line}");
             n += 1;
         }
         assert!(n > 40, "{n}");
