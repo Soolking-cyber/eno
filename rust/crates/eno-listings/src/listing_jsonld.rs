@@ -697,3 +697,7 @@ pub(crate) mod tests {
         compare(true);
     }
 }
+
+#[cfg(test)]
+#[path = "listing_jsonld_tests.rs"]
+mod recorded_again;

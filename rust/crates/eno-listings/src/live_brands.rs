@@ -4,10 +4,12 @@
 use std::{
     cmp::Reverse,
     collections::HashMap,
-    sync::{Arc, Mutex, MutexGuard, PoisonError},
+    sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError},
     time::{Duration, Instant},
 };
 
+use eno_base::edition::EditionConfig;
+use eno_core::cx::{Cx, Error};
 use eno_core::edition_scope::{EditionScope, ScopeError};
 use eno_db::sqlx::QueryBuilder;
 use eno_db::{Db, DbError};
@@ -102,6 +104,31 @@ impl LiveBrands {
     }
 }
 
+/// [`LiveBrands`] of this process, for everybody who has a [`Cx`]: one minute of memory for all of them. It keeps the database and the
+/// settings of the first caller, so a test with a database of its own takes a [`LiveBrands`] of its own.
+///
+/// # Errors
+/// As [`LiveBrands::live_brand_counts`].
+pub async fn live_brand_counts(ctx: &Cx) -> Result<Arc<LiveBrandCounts>, Error> {
+    static KEPT: OnceLock<LiveBrands> = OnceLock::new();
+    let kept = match KEPT.get() {
+        Some(kept) => kept,
+        None => {
+            let config = EditionConfig::from_env(|name| ctx.config.get(name).map(str::to_owned));
+            let scope = EditionScope::new(ctx.db.clone(), &config.map_err(Error::Other)?);
+            KEPT.get_or_init(|| LiveBrands::new(ctx.db.clone(), scope))
+        }
+    };
+    kept.live_brand_counts().await.map_err(|error| match error {
+        // Shared only with callers who waited for the same read.
+        ScopeError::Db(error) => match Arc::try_unwrap(error) {
+            Ok(error) => Error::Db(error),
+            Err(shared) => Error::Other(shared.to_string()),
+        },
+        desk @ ScopeError::Desk(_) => Error::Other(desk.to_string()),
+    })
+}
+
 /// A brand as a list has it.
 pub trait HasSlugName {
     fn slug(&self) -> &str;
@@ -127,35 +154,5 @@ pub fn listed_brands<'b, B: HasSlugName>(
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    struct Brand(&'static str, &'static str);
-
-    impl HasSlugName for Brand {
-        fn slug(&self) -> &str {
-            self.0
-        }
-        fn name(&self) -> &str {
-            self.1
-        }
-    }
-
-    #[test]
-    fn the_fullest_first_then_by_name() {
-        let brands = [
-            Brand("a", "zeta"),
-            Brand("b", "Émile"),
-            Brand("c", "eno"),
-            Brand("d", "x"),
-            Brand("e", "y"),
-        ];
-        let live = [("a", 5), ("b", 2), ("c", 2), ("d", 0)];
-        let live = live.map(|(slug, n)| (slug.to_owned(), n)).into();
-        let got: Vec<_> = listed_brands(&brands, &live)
-            .iter()
-            .map(|(b, n)| (b.0, *n))
-            .collect();
-        assert_eq!(got, [("a", 5), ("b", 2), ("c", 2)]);
-    }
-}
+#[path = "live_brands_tests.rs"]
+mod tests;
