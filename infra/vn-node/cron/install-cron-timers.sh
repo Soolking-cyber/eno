@@ -329,6 +329,28 @@ JOB="${1:?job name}"; HOST="${2:-eno.vn}"; PORT="${3:-3001}"; MAXT="${4:-900}"
 # ⛔ The services edition is retired (2026-11-26): a unit still calling eno.forum / :3002 was installed before that and must be
 # re-installed (ENO_CRON_ONLY=<job> bash install-cron-timers.sh). Refused out loud — never a silent 401 or connection refused.
 if [ "$HOST" = eno.forum ] || [ "$PORT" = 3002 ]; then echo "$JOB: $HOST:$PORT is the retired services edition — re-run install-cron-timers.sh for this job"; exit 1; fi
+# ⛔ ONE SERVER DOES A JOB, never both and never the other one instead: Next, on the port of the unit, or the live container of the Rust service
+# for a job that eno-cron-target.sh sent there. A run that Rust cannot do FAILS; the way back is `eno-cron-target.sh off <job>`.
+RUN_DIR=${ENO_CRON_RUN_DIR:-/run/eno-cron}; RS_DIR=${ENO_RS_STATE_DIR:-/opt/eno/rs}
+OPEN="${RUN_DIR:?}/${JOB:?}.open"
+WHO=next
+if [ -e "$RS_DIR/timers/$JOB" ]; then
+  WHO=rust-$(awk '$1 == "active" { print $2 }' "$RS_DIR/state" 2>/dev/null)
+  case $WHO in
+    rust-a) PORT=3003;; rust-b) PORT=3013;;
+    *) echo "$JOB: sent to the Rust service, but $RS_DIR/state names no live container"; exit 1;;
+  esac
+  echo "$JOB: by the Rust service, port $PORT"
+fi
+mkdir -p "$RUN_DIR"
+exec 8>"$RUN_DIR/$JOB.lock"
+flock -n 8 || { echo "$JOB: another call of it is still waiting for its answer"; exit 1; }
+# The mark of a call that got no whole answer: that server may still be at work, so every other one waits an hour. The two containers of the
+# Rust service are two servers here. Only the call that made a mark takes it away.
+MARKED=; [ -z "$(find "$OPEN" -mmin -60 2>/dev/null)" ] || MARKED=$(cat "$OPEN")
+if [ -n "$MARKED" ] && [ "$MARKED" != "$WHO" ]; then
+  echo "$JOB: another server ($MARKED) began it within the hour and did not say how it ended"; exit 1
+fi
 # eno-vn-app always: the services container (eno-forum-app, eno.forum :3002) is not built or run since 2026-11-26 (owner —
 # eno.forum is Reach), so every job calls eno.vn and validates against eno.vn's CRON_SECRET.
 S=$(docker exec eno-vn-app printenv CRON_SECRET)
@@ -344,8 +366,11 @@ rc=0
 # eno-edge-nightly-purge.sh already does. A here-string, not a pipe: no writer process, so `pipefail` can never turn a
 # SIGPIPE into the run's exit code. `\` and `"` are escaped for curl's config quoting.
 S_ESC=${S//\\/\\\\}; S_ESC=${S_ESC//\"/\\\"}
+[ -n "$MARKED" ] || echo "$WHO" > "$OPEN"
 code=$(curl -s --config - -o /tmp/eno-cron-$JOB.out -w '%{http_code}' --max-time "$MAXT" \
         -H "Host: $HOST" "http://127.0.0.1:$PORT/api/cron/$JOB" <<<"header = \"Authorization: Bearer ${S_ESC}\"") || rc=$?
+# 7: nobody took the call, so nothing began.
+case $MARKED$rc in 0|7) rm -f "${RUN_DIR:?}/${JOB:?}.open";; esac
 echo "$JOB -> ${code:-000} (curl $rc) $(head -c 200 /tmp/eno-cron-$JOB.out 2>/dev/null)"
 # A job whose answer is its journal (secondhand-showcase: every write with its prior state, what a rollback replays) sets
 # ENO_CRON_KEEP_DIR in its unit, and every run's answer is kept there for 180 days — /tmp is overwritten by the next run.

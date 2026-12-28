@@ -197,8 +197,8 @@ describe('install-cron-timers.sh — the teacher job-match emails are never on a
     const dir = `/tmp/eno-cron-keep-test-${process.pid}-b`
     // docker and curl stubbed: curl writes what it got (or nothing), prints its status and exits as told — 28 at --max-time.
     const go = (partial: boolean, status = '000', exit = 28) => spawnSync('bash', ['-c',
-      `docker() { echo s3cret; }\ncurl() { local o=''; while [ $# -gt 0 ]; do [ "$1" = -o ] && o=$2; shift; done; ${partial ? `printf '{"ok":tr' > "$o";` : ''} printf ${status}; return ${exit}; }\n${body}`,
-      'eno-cron.sh', job, 'eno.vn', '3001', '1800'], { encoding: 'utf8', env: { ...process.env, ENO_CRON_KEEP_DIR: dir } })
+      `flock() { :; }\ndocker() { echo s3cret; }\ncurl() { local o=''; while [ $# -gt 0 ]; do [ "$1" = -o ] && o=$2; shift; done; ${partial ? `printf '{"ok":tr' > "$o";` : ''} printf ${status}; return ${exit}; }\n${body}`,
+      'eno-cron.sh', job, 'eno.vn', '3001', '1800'], { encoding: 'utf8', env: { ...process.env, ENO_CRON_KEEP_DIR: dir, ENO_CRON_RUN_DIR: `${dir}-run` } })
     try {
       writeFileSync(`/tmp/eno-cron-${job}.out`, '{"stale":"last week"}')
       const cut = go(false)
@@ -213,7 +213,7 @@ describe('install-cron-timers.sh — the teacher job-match emails are never on a
       expect(reset.status).toBe(1)
       expect(reset.stdout).toContain(`${job} -> 200 (curl 56)`)
     } finally {
-      rmSync(dir, { recursive: true, force: true }); rmSync(`/tmp/eno-cron-${job}.out`, { force: true })
+      rmSync(dir, { recursive: true, force: true }); rmSync(`${dir}-run`, { recursive: true, force: true }); rmSync(`/tmp/eno-cron-${job}.out`, { force: true })
     }
   })
 

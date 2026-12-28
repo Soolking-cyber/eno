@@ -1,0 +1,97 @@
+#!/usr/bin/env bash
+# Which server does one timer's job: Next, or the live container of the Rust service (a = 3003, b = 3013).
+#   bash eno-cron-target.sh status           which jobs are with Rust
+#   bash eno-cron-target.sh compare <job>    Rust says what it would do, Next does it, Rust says what is left; only numbers are shown
+#   bash eno-cron-target.sh on <job>         from the next run on Rust does it; needs a comparison that fitted, with this release and not older than three days
+#   bash eno-cron-target.sh off <job>        back to Next from the next run on
+#
+# The timers call past nginx, so eno-route.sh moves none of them. `on` is one empty file, /opt/eno/rs/timers/<job>, that eno-cron.sh (written
+# by install-cron-timers.sh) looks for at each start; `off` takes it away. eno-cron.sh also keeps the two servers from doing one job at once.
+# ⚠️ `compare` is a real run in Next, out of turn. That is what the timer does every night, and for these jobs a second run finds little left.
+set -euo pipefail
+RS=${ENO_RS_STATE_DIR:-/opt/eno/rs}
+CRON=${ENO_CRON_SH:-/opt/eno/bin/eno-cron.sh}
+SENT=$RS/timers; FITTED=$RS/timers-compared
+USAGE="usage: eno-cron-target.sh status | compare <job> | on <job> | off <job>"
+die(){ echo "✗ $1" >&2; exit 1; }
+
+COMMAND=${1:-}; JOB=${2:-}
+[ "$COMMAND" = status ] || [[ $JOB =~ ^[a-z]+(-[a-z]+)*$ ]] || die "$USAGE"
+
+port(){
+  case $(awk '$1 == "active" { print $2 }' "$RS/state" 2>/dev/null) in
+    a) echo 3003;; b) echo 3013;; *) die "$RS/state names no live container";;
+  esac
+}
+
+# The release a comparison holds for: slot, commit and digest of the live container.
+release(){ awk '$1 == "active" { print $2, $3, $4 }' "$RS/state" 2>/dev/null; }
+
+# What Rust would do now. The secret goes in on stdin, as in eno-cron.sh.
+rehearse(){   # $1 = file for the answer
+  local secret port code
+  port=$(port) || exit 1
+  secret=$(docker exec eno-vn-app printenv CRON_SECRET) || die "the container of Next does not answer"
+  [ -n "$secret" ] || die "no CRON_SECRET in the container of Next"
+  secret=${secret//\\/\\\\}; secret=${secret//\"/\\\"}
+  code=$(curl -s --config - -o "$1" -w '%{http_code}' --max-time 120 -H "Host: eno.vn" \
+    "http://127.0.0.1:$port/api/cron/$JOB/rehearsal" <<<"header = \"Authorization: Bearer ${secret}\"") || die "Rust did not answer (port $port)"
+  case $code in
+    200) ;;
+    401) die "Rust has another CRON_SECRET than Next";;
+    404) die "Rust does not have $JOB: name it in ENO_RS_TIMERS (its log says what else is missing)";;
+    *) die "Rust answers the rehearsal of $JOB with $code; its log says why";;
+  esac
+}
+
+case $COMMAND in
+status)
+  [ -n "$(ls -A "$SENT" 2>/dev/null)" ] || { echo "every job is with Next"; exit 0; }
+  for f in "$SENT"/*; do echo "${f##*/}: Rust, since $(date -u -r "$f" +%Y-%m-%dT%H:%MZ)"; done;;
+compare)
+  [ ! -e "$SENT/$JOB" ] || die "$JOB is with Rust already"
+  DIR=$(mktemp -d); trap 'rm -rf "${DIR:?}"' EXIT
+  mkdir -p "$FITTED"; rm -f "${FITTED:?}/${JOB:?}"
+  RELEASE=$(release)
+  rehearse "$DIR/would"
+  "$CRON" "$JOB" eno.vn 3001 900 >/dev/null || die "the run in Next failed; its answer is in /tmp/eno-cron-$JOB.out"
+  cp "/tmp/eno-cron-$JOB.out" "$DIR/did"
+  rehearse "$DIR/left"
+  python3 - "$JOB" "$DIR" <<'PY' || die "$JOB: not the same. Rows may have changed in between; once more, then look for the reason"
+import json, sys
+job, folder = sys.argv[1:]
+would, did, left = (json.load(open(f"{folder}/{name}")) for name in ("would", "did", "left"))
+some = lambda *names: lambda a: {name: a[name] for name in names}
+missing = lambda a: {"totalMissing": a["totalMissing"], **{lang: n["missing"] for lang, n in a["report"].items()}}
+numbers = lambda a: [n for v in a.values() for n in (numbers(v) if isinstance(v, dict) else [v])]
+nothing = lambda pick: not any(numbers(pick(left)))
+sweep = some("expired", "erased", "reviews", "voteEvents")
+drafts = some("deleted", "outcomeSessionsPurged", "signInRecordsPurged", "zalo")
+# What both must say, and what Rust must find once Next is through: nothing, or for the translations less than before, as some never succeed.
+jobs = {
+    "price-stats": (some("segments", "fallback", "pruned", "positioned"), lambda: left["before"] == left["after"]),
+    "school-proof-retention": (sweep, lambda: nothing(sweep)),
+    "teacher-draft-retention": (drafts, lambda: nothing(drafts)),
+    "video-gc": (some("referenced", "removed"), lambda: left["removed"] == 0),
+    "warm-translations": (missing, lambda: left["totalMissing"] < max(1, did["totalMissing"])),
+}
+if job not in jobs:
+    sys.exit(f"{job}: nobody has said yet what to compare")
+pick, through = jobs[job]
+print("Rust would:", json.dumps(pick(would)))
+print("Next did:  ", json.dumps(pick(did)))
+print("Rust after:", json.dumps(pick(left)), "as it should be" if through() else "not done")
+sys.exit(0 if pick(would) == pick(did) and through() else 1)
+PY
+  [ "$(release)" = "$RELEASE" ] || die "the Rust service was deployed meanwhile; once more"
+  echo "$RELEASE" > "$FITTED/$JOB"; echo "✓ $JOB: the same";;
+on)
+  [ -n "$(find "$FITTED/$JOB" -mtime -3 2>/dev/null)" ] || die "first: eno-cron-target.sh compare $JOB"
+  [ "$(cat "$FITTED/$JOB")" = "$(release)" ] || die "the comparison was with another release of the Rust service: eno-cron-target.sh compare $JOB"
+  grep -q 'RS_DIR/timers' "$CRON" || die "$CRON is of an earlier time: ENO_CRON_ONLY=$JOB bash install-cron-timers.sh"
+  rehearse /dev/null
+  mkdir -p "$SENT"; touch "$SENT/$JOB"; echo "✓ $JOB: Rust, from the next run on";;
+off)
+  rm -f "${SENT:?}/${JOB:?}"; echo "✓ $JOB: Next, from the next run on";;
+*) die "$USAGE";;
+esac

@@ -14,6 +14,7 @@ on:
     paths: &paths
       - 'rust/**'
       - 'infra/vn-node/rs/**'
+      - 'infra/vn-node/cron/**'
       - 'infra/vn-node/nginx/**'
       - '.github/workflows/rust.yml'
       # Its contract step is tested by contract.test.ts.
@@ -66,7 +67,7 @@ jobs:
         run: |
           rust=true database=true photo=true
           if git fetch --quiet --depth=1 origin "$BASE" && files=$(git diff --name-only "$BASE" HEAD); then
-            grep -qE '^(rust/|infra/vn-node/(rs|nginx)/|\.github/workflows/rust\.yml$)' <<<"$files" || rust=false
+            grep -qE '^(rust/|infra/vn-node/(rs|nginx|cron)/|\.github/workflows/rust\.yml$)' <<<"$files" || rust=false
             $rust || grep -qE '^(scripts/db-gate/|scripts/[^/]*ddl|scripts/rate-limit-pg\.mjs$|src/lib/ratelimit\.ts$|prisma/schema\.prisma$)' <<<"$files" || database=false
             # Another sharp is another libvips: the photo process has to be read against it again. And the image takes both packages by version.
             lock=$(git diff "$BASE" HEAD -- bun.lock)
@@ -315,8 +316,9 @@ jobs:
         with:
           persist-credentials: false
       # The runner's own version; style hints differ between versions and must not block an image.
-      - run: shellcheck --severity=warning rust/*.sh infra/vn-node/rs/*.sh
+      - run: shellcheck --severity=warning rust/*.sh infra/vn-node/rs/*.sh infra/vn-node/cron/eno-cron-target*.sh
       - run: bash infra/vn-node/rs/eno-rs-deploy.test.sh
+      - run: bash infra/vn-node/cron/eno-cron-target.test.sh
       # Ubuntu's nginx, the version family of the server.
       - run: sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends nginx lsof
       # The test's ports lie in the range from which Linux takes one for any outgoing connection.
