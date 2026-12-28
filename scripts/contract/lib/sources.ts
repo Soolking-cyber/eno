@@ -84,7 +84,7 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/home/cards': { route: 'api/home/cards', rust: `${LISTINGS}/home_cards.rs`, only: [...CARDS, 'src/lib/core/business-rail.ts', 'src/lib/core/rail-listing.ts'] },
   '/api/recommendations': { route: 'api/recommendations', rust: `${LISTINGS}/recommendations.rs`, only: [...CARDS, 'src/lib/core/rail-listing.ts', 'src/lib/core/trending-rail.ts', 'src/lib/feed-diversity.ts', 'src/lib/fold.ts'] },
   '/api/search/suggest': { route: 'api/search/suggest', rust: `${LISTINGS}/search_suggest.rs`, only: ['src/app/api/search/suggest/aisle-db.ts', 'src/app/api/search/suggest/suggest-entities.ts', 'src/app/api/listings/feed-query.ts', 'src/app/api/listings/keyword-rank.ts',
-    ...['brand-normalize', 'client-ip', 'district-query', 'district-slug', 'edition-scope', 'feed-diversity', 'fold', 'live-brands', 'price-unit', 'retired-categories', 'search-match', 'search-synonyms', 'spell-correct', 'text-relevance'].map((name) => `src/lib/${name}.ts`)] },
+    ...['app-review-gates', 'brand-normalize', 'client-ip', 'district-query', 'district-slug', 'edition', 'edition-scope', 'eno-run-sellers', 'feed-diversity', 'fold', 'live-brands', 'price-unit', 'retired-categories', 'search-match', 'search-synonyms', 'spell-correct', 'text-relevance'].map((name) => `src/lib/${name}.ts`)] },
   '/api/auth/providers': { route: 'api/auth/providers', rust: `${CRATES}/eno-auth/src/routes/providers.rs`, only: ['src/lib/auth/facebook.ts', 'src/lib/facebook-signin.ts'] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
