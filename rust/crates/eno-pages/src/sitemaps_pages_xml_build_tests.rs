@@ -115,6 +115,18 @@ impl Others for Recorded<'_> {
             .collect()
     }
 
+    /// The list of the day of the recording: `[lang, path, day, live from]`. A new guide changes the site, not this comparison.
+    fn library(&self, now_ms: i64) -> Vec<(Lang, String, String)> {
+        list(&self.fixed["library"])
+            .iter()
+            .filter(|g| g[3].as_i64().unwrap() <= now_ms)
+            .map(|g| {
+                let lang = if g[0] == "en" { Lang::En } else { Lang::Vi };
+                (lang, text(&g[1]), text(&g[2]))
+            })
+            .collect()
+    }
+
     fn urlset(&self, entries: &[String]) -> String {
         format!(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n{}</urlset>",
@@ -275,6 +287,40 @@ fn documents_as_typescript() {
     }
     println!("compared {compared}, refused {refused}");
     assert!(compared > 50 && refused > 3, "{compared} {refused}");
+}
+
+/// The recording has a list of its own, so what the site itself hands over is held against the registry here.
+#[test]
+fn the_site_lists_its_live_guides_in_order_with_their_last_day() {
+    let now = parse("2026-12-26T03:00:00Z").unwrap();
+    #[allow(clippy::cast_possible_truncation)]
+    let now = now as i64;
+    let (listed, live) = (Site { origin: "" }.library(now), live_guides(now));
+    assert_eq!(listed.len(), live.len());
+    let (mut edited, mut as_published) = (0, 0);
+    for ((lang, path, day), guide) in listed.iter().zip(live) {
+        let folder = if guide.lang == Lang::En {
+            "guides"
+        } else {
+            "huong-dan"
+        };
+        assert_eq!(
+            (*lang, path),
+            (guide.lang, &format!("/{folder}/{}", guide.slug))
+        );
+        let published = guide_dates(guide).published;
+        match guide.updated.filter(|updated| *updated > published) {
+            Some(updated) => {
+                assert_eq!(day, updated);
+                edited += 1;
+            }
+            None => {
+                assert_eq!(day, published);
+                as_published += 1;
+            }
+        }
+    }
+    assert!(edited > 0 && as_published > 0, "{edited} {as_published}");
 }
 
 #[test]
