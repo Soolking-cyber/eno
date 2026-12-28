@@ -16,14 +16,19 @@ use eno_core::{
     cx::{Config, Cx},
     supabase_server_fetch::SupabaseHttp,
 };
-use eno_db::Db;
+use eno_db::{Db, DbTime};
 use eno_fetch::{Fetch, HangUp, storage::Storage};
 use eno_photos::Photos;
+use js_compat::base64;
+use serde_json::Value;
 
 const NEXT: &str = "ENO_NEXT_URL";
 const NEXT_SECRET: &str = "ENO_INTERNAL_SECRET";
 /// A login for the storage alone: it writes to the two buckets and is not the service key, which [`Storage`] refuses.
 const FILES_KEY: &str = "ENO_RS_FILES_KEY";
+
+/// Days before its end from which the log asks for a new one.
+const RENEW: i64 = 30;
 
 const NEEDED: [&str; 5] = [
     "ADMIN_EMAILS",
@@ -88,8 +93,15 @@ pub fn uploads(var: impl Fn(&str) -> Option<String>) -> Result<Uploads, String> 
     let public = needed("NEXT_PUBLIC_SUPABASE_URL")?;
     // On a developer's machine the storage is a stand-in at an address the client for the outside refuses.
     let here = var("ENO_RS_FAKE_SERVICES").map(|_| public.as_str());
-    let storage = Storage::new(&public, here, &needed(FILES_KEY)?);
+    let key = needed(FILES_KEY)?;
+    let storage = Storage::new(&public, here, &key);
     let storage = storage.map_err(|error| format!("{FILES_KEY}: {error}"))?;
+    if let Some(days) = days_left(&key, DbTime::now().millis())?.filter(|days| *days < RENEW) {
+        tracing::error!(
+            days,
+            "{FILES_KEY} ends soon: scripts/rust-files-role.sql says how to renew it"
+        );
+    }
     let fetch = match here {
         Some(address) => Fetch::inside(HangUp::Fails, &[address])?,
         None => Fetch::public()?,
@@ -123,6 +135,18 @@ pub fn uploads(var: impl Fn(&str) -> Option<String>) -> Result<Uploads, String> 
         bridge,
         config: Arc::new(config),
     })
+}
+
+/// How long the token is still good for. An error for one without an end; `None` for a key that is no token.
+fn days_left(key: &str, now: i64) -> Result<Option<i64>, String> {
+    let claims = key.split('.').nth(1).map(base64::decode_lenient);
+    let claims = claims.and_then(|claims| serde_json::from_slice::<Value>(&claims).ok());
+    let Some(claims) = claims else {
+        return Ok(None);
+    };
+    let end = claims.get("exp").and_then(Value::as_i64);
+    let end = end.ok_or_else(|| format!("{FILES_KEY} has no end"))?;
+    Ok(Some((end - now / 1000).div_euclid(86_400)))
 }
 
 /// `limit`: what the container may use, by the kernel's word. No file or `max` is no limit.
@@ -160,7 +184,7 @@ impl Uploads {
         };
         let clips = upload_video_sign::routes().merge(upload_video_complete::routes());
         let all = match self.photos {
-            Some(photos) => clips.merge(upload::routes(photos)),
+            Some(photos) => clips.merge(upload::routes(photos.clone(), photos.for_guests())),
             None => clips,
         };
         all.with_state(cx)
@@ -170,7 +194,20 @@ impl Uploads {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use super::photo_process;
+    use super::{days_left, photo_process};
+
+    #[test]
+    fn the_key_of_the_storage_has_an_end() {
+        let key =
+            |claims: &str| format!("h.{}.s", js_compat::base64::encode_url(claims.as_bytes()));
+        let now = 1_800_000_000;
+        let left = |end: i64| days_left(&key(&format!(r#"{{"exp":{end}}}"#)), now * 1000);
+        assert_eq!(left(now + 30 * 86_400), Ok(Some(30)));
+        assert_eq!(left(now + 30 * 86_400 - 1), Ok(Some(29)));
+        assert_eq!(left(now - 1), Ok(Some(-1)));
+        assert!(days_left(&key(r#"{"role":"eno_rust_files"}"#), 0).is_err());
+        assert_eq!(days_left("files", 0), Ok(None));
+    }
 
     #[test]
     fn photos_need_their_program_and_two_gigabytes() {

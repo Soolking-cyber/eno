@@ -6,8 +6,10 @@
 
 use std::{
     collections::HashMap,
-    future::ready,
-    sync::{Arc, Mutex, MutexGuard, PoisonError, Weak},
+    sync::{
+        Arc, Mutex, PoisonError, Weak,
+        atomic::{AtomicBool, Ordering::Relaxed},
+    },
     time::Duration,
 };
 
@@ -20,7 +22,9 @@ use axum::{
 };
 use eno_core::cx::{Cx, Error};
 use eno_db::{BoxFuture, sqlx};
-use eno_guard::{ClientIp, Json, Limit, RateLimiter, error_text, exports, read_bytes};
+use eno_guard::{
+    ClientIp, Json, Limit, RateLimiter, error_text, exports, rate_key_for_ip, read_bytes,
+};
 use eno_photos::ONE_REQUEST;
 use eno_trust::{
     ai_guard::PhotoCheckLane,
@@ -81,10 +85,10 @@ const fn max_body(files: usize) -> usize {
     files * IMG_MAX_BYTES + MIB
 }
 
-/// `pixels`: the photo process, `eno_photos::Photos`.
-pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
+/// `pixels`: the photo process, `eno_photos::Photos`, and the same as whoever is not signed in gets it.
+pub fn routes<P: Pixels + Send + 'static>(pixels: P, for_guests: P) -> Router<Cx> {
     let door = Arc::new(Door::default());
-    let pixels = Arc::new(pixels);
+    let (pixels, for_guests) = (Arc::new(pixels), Arc::new(for_guests));
     let hall = Arc::new(Hall::new());
     let post = async move |State(cx): State<Cx>,
                            Extension(ClientIp(ip)): Extension<ClientIp>,
@@ -93,7 +97,8 @@ pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
         let caller = door.caller(&cx, &request);
         let answer = async {
             let me = profile_id(caller.as_ref()).await;
-            take(cx, pixels, &hall, me, &ip, request, began).await
+            let pixels = if me.is_some() { pixels } else { for_guests };
+            take(cx, pixels, &hall, me, &rate_key_for_ip(&ip), request, began).await
         };
         let answer = in_time(began, answer).await.unwrap_or_else(|error| {
             tracing::error!(%error, "[POST /api/upload]");
@@ -152,6 +157,7 @@ async fn take(
     pixels: Arc<impl Pixels + Send + 'static>,
     hall: &Hall,
     me: Option<String>,
+    // The key of an address: a visitor holds a whole /64.
     ip: &str,
     request: Request,
     began: Instant,
@@ -193,7 +199,7 @@ async fn take(
     if form.sent == 0 {
         return Ok(Json(nothing).into_response());
     }
-    // It outlives the visitor, but not for long: it stops before the next photo, and what nobody was told of is noted for deletion.
+    // It outlives the visitor, but not for long: it stops before the next photo, and what nobody was told of stays noted for deletion.
     let (db, there) = (cx.db.clone(), Arc::new(()));
     let visitor = Arc::downgrade(&there);
     let done = db.run_to_end(async move {
@@ -203,11 +209,12 @@ async fn take(
             me,
             form,
             visitor,
-            begun: Mutex::default(),
+            unnoted: AtomicBool::new(false),
         };
-        let answer = eno_photos::until(began + ONE_REQUEST, batch.store(&*pixels)).await;
-        batch.clear_up(answer.as_ref().ok()).await;
-        answer
+        let answer = eno_photos::until(began + ONE_REQUEST, batch.store(&*pixels)).await?;
+        batch.still_there()?;
+        batch.keep(&answer.urls).await?;
+        Ok::<_, Error>(answer)
     });
     let answer = done.await;
     drop(there);
@@ -246,25 +253,32 @@ struct Batch {
     form: Form,
     /// Gone when nobody waits for the answer any more.
     visitor: Weak<()>,
-    /// The names of all files that may be in the storage by now.
-    begun: Mutex<Vec<String>>,
+    /// A photo could not be noted, so it was not stored: our fault, and not the photo's.
+    unnoted: AtomicBool,
 }
 
 impl Batch {
-    /// ⚠️ An error after some photos were stored takes them along: see [`Batch::clear_up`].
+    /// ⚠️ An error after some photos were stored takes them along: their notes stay, see [`Batch::noted`].
     fn still_there(&self) -> Result<(), Error> {
+        if self.unnoted.load(Relaxed) {
+            return Err(Error::Other("a photo without a note".to_owned()));
+        }
         let left = || Error::Other("the visitor has left".to_owned());
         self.visitor.upgrade().map(drop).ok_or_else(left)
     }
 
-    /// Each name is written down before a byte is stored: a storage that does not answer may hold the file all the same.
+    /// ⛔ Each name is on the list of files to delete before a byte is stored, so that no file is ever without a note, whatever ends the
+    /// request: an error, a visitor who leaves, a service that is stopped. After an hour the sweep looks whether anything shows the file.
     fn noted(&self) -> PutOptions<'_> {
-        let before = |name| -> BoxFuture<'_, Result<(), Error>> {
-            let there = self.still_there();
-            if there.is_ok() {
-                self.names().push(name);
-            }
-            Box::pin(ready(there))
+        let before = move |name| -> BoxFuture<'_, Result<(), Error>> {
+            Box::pin(async move {
+                self.still_there()?;
+                let noted = self
+                    .change("SELECT public.note_untold_photos($1)", vec![name])
+                    .await;
+                self.unnoted.store(noted.is_err(), Relaxed);
+                noted
+            })
         };
         PutOptions {
             before_upload: Some(Box::new(before)),
@@ -272,43 +286,30 @@ impl Batch {
         }
     }
 
-    fn names(&self) -> MutexGuard<'_, Vec<String>> {
-        self.begun.lock().unwrap_or_else(PoisonError::into_inner)
+    /// Takes the photos the visitor is told of off the list again. ⛔ Before the answer: one that stayed there would be deleted while its
+    /// address lies in a form nobody has sent yet.
+    async fn keep(&self, urls: &[String]) -> Result<(), Error> {
+        let name = |url: &String| url.rsplit('/').next().unwrap_or_default().to_owned();
+        let names: Vec<_> = urls.iter().map(name).collect();
+        if names.is_empty() {
+            return Ok(());
+        }
+        self.change("SELECT public.keep_told_photos($1)", names)
+            .await
     }
 
-    /// Puts the files whose address no visitor has on the list of files to delete. The sweep looks after an hour whether anything shows one.
-    async fn clear_up(&self, answer: Option<&Answer>) {
-        let told = answer.filter(|_| self.still_there().is_ok());
-        let told = told.map_or(&[][..], |answer| &answer.urls);
-        let known = |name: &String| {
-            let ends = |url: &String| url.rsplit('/').next() == Some(name);
-            told.iter().any(ends)
-        };
-        let mut names = std::mem::take(&mut *self.names());
-        names.retain(|name| !known(name));
-        if names.is_empty() {
-            return;
-        }
+    /// The two functions know the names of this route by their form, and say how many they changed.
+    async fn change(&self, sql: &'static str, names: Vec<String>) -> Result<(), Error> {
         let count = names.len();
-        let written = sqlx::query_scalar::<_, i64>("SELECT public.note_untold_photos($1)")
+        let changed: i64 = sqlx::query_scalar(sql)
             .bind(names)
             .fetch_one(&self.cx.db)
-            .await;
-        match written {
-            Ok(noted) if usize::try_from(noted) == Ok(count) => {}
-            // The function knows the names of this route by their form.
-            Ok(noted) => {
-                tracing::error!(
-                    op = "upload.clearUp",
-                    count,
-                    noted,
-                    "photos nobody was told of stay"
-                );
-            }
-            Err(error) => {
-                tracing::error!(op = "upload.clearUp", count, %error, "photos nobody was told of stay");
-            }
+            .await
+            .map_err(eno_db::DbError::from)?;
+        if usize::try_from(changed) == Ok(count) {
+            return Ok(());
         }
+        Err(Error::Other(format!("{changed} of {count} notes: {sql}")))
     }
 
     async fn store(&self, pixels: &impl Pixels) -> Result<Answer, Error> {
@@ -538,6 +539,8 @@ impl Shape {
 
 /// The texts the route asks for.
 const TEXTS: [&str; 5] = ["kind", "check", "category", "subcategory", "seller"];
+/// Bytes of a text that are kept. What is longer is a value nobody knows, and its beginning is one too: the answer is the same.
+const LONGEST_TEXT: usize = 1024;
 
 /// What the route asks of a form. ⛔ Never a list of all its fields.
 #[derive(Debug, Default)]
@@ -572,7 +575,10 @@ impl Form {
         let known = |asked: &&str| self.texts.iter().any(|(known, _)| known == asked);
         if let Some(name) = asked.filter(|asked| !known(asked)) {
             let text = match field {
-                Field::Text(text) => String::from_utf8_lossy(text).into_owned(),
+                Field::Text(text) => {
+                    let kept = &text[..text.len().min(LONGEST_TEXT)];
+                    String::from_utf8_lossy(kept).into_owned()
+                }
                 // It is no text, but it is something.
                 Field::File { .. } => "[object File]".to_owned(),
             };

@@ -40,6 +40,10 @@ mod linux {
     /// Address space. The program and libvips take about 100 MB of it before a photo comes.
     const MEMORY: u64 = 1024 * 1024 * 1024;
     const CPU_SECONDS: u64 = 40;
+    /// Threads, of this user on the whole machine: the kernel counts them so, and only here is the count a limit. The service, its photo
+    /// processes and the other slot of a deploy stay far below it, and it is half of what the container may have (`pids_limit`), so the
+    /// service can always start its own.
+    const THREADS: u64 = 128;
     /// The most a decoder of photos asks for in one piece: 50 million pixels, four channels of 16 bits. A drawing is painted tile by tile.
     const ONE_PIECE: u64 = 400_000_000;
 
@@ -90,6 +94,7 @@ mod linux {
         most(Resource::Core, 0)?;
         most(Resource::Fsize, 0)?;
         most(Resource::Nofile, 32)?;
+        most(Resource::Nproc, THREADS)?;
         // When the container is out of memory the kernel ends this process, never the service. (`Fsize` counts for files only.)
         std::fs::write("/proc/self/oom_score_adj", "1000")
             .map_err(|error| format!("oom_score_adj: {error}"))
@@ -223,5 +228,19 @@ mod tests {
         assert!(!roomy.unwrap().may_have_run_out());
         drop(std::hint::black_box(Vec::<u8>::with_capacity(700_000_000)));
         assert!(tight.unwrap().may_have_run_out());
+        // Threads, but not many of them at once.
+        let (hold, held) = std::sync::mpsc::channel::<()>();
+        let held = std::sync::Arc::new(std::sync::Mutex::new(held));
+        let more = || {
+            let held = held.clone();
+            let wait = move || drop(held.lock().map(|held| held.recv()));
+            thread::Builder::new().stack_size(64 * 1024).spawn(wait)
+        };
+        let many: Vec<_> = (0..1000).map_while(|_| more().ok()).collect();
+        assert!(many.len() < 128, "{}", many.len());
+        drop(hold);
+        for one in many {
+            one.join().unwrap();
+        }
     }
 }

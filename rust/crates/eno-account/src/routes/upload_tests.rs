@@ -156,6 +156,20 @@ fn of_a_million_fields_only_what_is_asked_for_stays() {
     assert_eq!((form.text("kind"), form.text("seller")), ("avatar", ""));
 }
 
+/// A text of any length is cut, and what is left is still a value nobody knows.
+#[test]
+fn a_long_text_is_not_kept() {
+    let text = |text: String| {
+        let body =
+            format!("--b\r\ncontent-disposition: form-data; name=\"kind\"\r\n\r\n{text}\r\n--b--");
+        let form = Form::read(b"b", &body.into(), FILES_OF_GUEST).unwrap();
+        form.text("kind").to_owned()
+    };
+    assert_eq!(text("x".repeat(1024)), "x".repeat(1024));
+    assert_eq!(text("x".repeat(5_000_000)).len(), 1024);
+    assert_eq!(text(format!("avatar{}", " ".repeat(2000))).len(), 1024);
+}
+
 #[test]
 fn a_form_takes_room_by_its_size_and_the_largest_fits() {
     let sized =
@@ -403,7 +417,7 @@ async fn without_the_photo_process_no_photo_is_called_bad() {
         me: None,
         form: form(kind),
         visitor: Arc::downgrade(&there),
-        begun: Mutex::default(),
+        unnoted: AtomicBool::new(false),
     };
     let said = "the photo process: no free place";
     let plain = batch("avatar").store(&Fake).await;
@@ -492,7 +506,7 @@ async fn ask(cx: &Cx, request: Request) -> (u16, HeaderMap, String) {
 }
 
 fn service(cx: &Cx) -> Router {
-    let all = routes(Fake)
+    let all = routes(Fake, Fake)
         .merge(upload_video_sign::routes())
         .merge(upload_video_complete::routes())
         .merge(upload_video_transcode::routes());

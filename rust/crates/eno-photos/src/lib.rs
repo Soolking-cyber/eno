@@ -6,6 +6,8 @@
 //! Each step is one chain of calls on sharp, named beside it, and gives the same bytes: the process draws with the same build of libvips. The
 //! crates that need photos implement their own trait for [`Photos`], in a few lines each.
 
+mod bytes;
+
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::{Arc, OnceLock};
@@ -21,8 +23,8 @@ use tokio::time::{Instant, timeout};
 /// Processes at once, whoever asks. ⚠️ The container's memory is counted by it: see `rust/photo-helper/README.md`.
 const AT_ONCE: usize = 2;
 static PLACES: Semaphore = Semaphore::const_new(AT_ONCE);
-/// Of these, how many the timers and the logos may have together: an upload always finds a place that none of them holds. A logo is drawn for
-/// anybody who asks, in any size and colour.
+/// Of these, how many the timers, the logos and whoever is not signed in may have together: the upload of a signed-in person always finds a
+/// place that none of them holds. A logo is drawn for anybody who asks, in any size and colour.
 static BEHIND: Semaphore = Semaphore::const_new(AT_ONCE - 1);
 /// For a free place. After it the answer is [`PhotoError::Unavailable`].
 const PATIENCE: Duration = Duration::from_secs(30);
@@ -31,6 +33,8 @@ const PATIENCE_OF_TIMERS: Duration = Duration::from_secs(120);
 /// For one step, from the start of the process to its end. It has 40 s of processor time; the slowest step
 /// measured, on a busy machine, took 17.
 const ONE_STEP: Duration = Duration::from_secs(60);
+/// The same for whoever is not signed in. A 12 MP photo of a phone takes a second.
+const ONE_STEP_OF_GUESTS: Duration = Duration::from_secs(8);
 /// For all steps of one request together, and their waits. The proxy in front gives up after 100 s; what is left is for the files and the
 /// database.
 pub const ONE_REQUEST: Duration = Duration::from_secs(75);
@@ -121,6 +125,7 @@ pub struct Photos {
     /// Takes one of [`BEHIND`] first.
     behind: bool,
     patience: Duration,
+    one_step: Duration,
 }
 
 impl Photos {
@@ -130,6 +135,7 @@ impl Photos {
             program: program.into(),
             behind: false,
             patience: PATIENCE,
+            one_step: ONE_STEP,
         }
     }
 
@@ -139,6 +145,16 @@ impl Photos {
         Self {
             behind: true,
             patience: PATIENCE_OF_TIMERS,
+            ..self
+        }
+    }
+
+    /// The same process for whoever is not signed in: never the last free place, and little time for each step.
+    #[must_use]
+    pub fn for_guests(self) -> Self {
+        Self {
+            behind: true,
+            one_step: ONE_STEP_OF_GUESTS,
             ..self
         }
     }
@@ -330,15 +346,21 @@ impl Photos {
         how: Draw,
         photo: &[u8],
     ) -> Result<Picture, PhotoError> {
-        match self.ask(limits, Task::Draw(how), photo).await? {
-            (Answer::Drawn(drawn), bytes) => Ok(Picture {
+        let made = match self.ask(limits, Task::Draw(how), photo).await? {
+            (Answer::Drawn(drawn), bytes) => Picture {
                 bytes,
                 width: drawn.width,
                 height: drawn.height,
                 channels: drawn.channels,
-            }),
-            other => Err(unasked(&other.0)),
+            },
+            other => return Err(unasked(&other.0)),
+        };
+        // ⛔ A WebP is stored and shown to everybody, and the process has read a stranger's bytes: its word is not enough.
+        if matches!(how.to, Format::Webp(_)) && !bytes::is_our_webp(&made) {
+            let what = "what came back is no WebP of the size it names";
+            return Err(PhotoError::Unavailable(what.to_owned()));
         }
+        Ok(made)
     }
 
     async fn ask(
@@ -349,6 +371,9 @@ impl Photos {
     ) -> Result<(Answer, Vec<u8>), PhotoError> {
         if photo.is_empty() {
             return Err(PhotoError::Refused("Input Buffer is empty".to_owned()));
+        }
+        if bytes::has_too_many_scans(photo) {
+            return Err(PhotoError::Refused("a JPEG with too many scans".to_owned()));
         }
         let job = Job {
             most_pixels,
@@ -372,10 +397,10 @@ impl Photos {
             .map_err(|_| "no free place for a photo")?
             .map_err(|error| error.to_string())?;
         // `timeout` polls once even with no time left, which would start a process only to end it.
-        if left_of(ONE_STEP).is_zero() {
+        if left_of(self.one_step).is_zero() {
             return Err("no time left for a photo".to_owned());
         }
-        let done = timeout(left_of(ONE_STEP), self.step(job, photo)).await;
+        let done = timeout(left_of(self.one_step), self.step(job, photo)).await;
         done.map_err(|_| "a photo took too long")?
     }
 
