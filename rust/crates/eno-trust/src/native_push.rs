@@ -75,6 +75,15 @@ pub async fn send_native_push_to_profile(
 /// The number on the icon of the person's iPhones, without a sound or a line: for the routes that mark something read. Runs after the
 /// answer ([`Db::spawn_tracked`]). A failure is nobody's business: the next push carries the number too.
 pub async fn sync_badge_to_profile(cx: &Cx, profile_id: &str) {
+    if crate::push::by_next(&cx.config) {
+        let Ok(profile) = profile_uuid(profile_id) else {
+            return;
+        };
+        if let Err(error) = cx.bridge.sync_badge(profile).await {
+            tracing::error!(%error, "[push] Next did not take a badge");
+        }
+        return;
+    }
     let Some(apns) = Apns::from_config(&cx.config) else {
         return;
     };

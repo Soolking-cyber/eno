@@ -1235,6 +1235,7 @@ dependencies = [
  "eno-partner",
  "eno-schools",
  "eno-session",
+ "eno-trust",
  "serde",
  "serde_json",
  "tokio",

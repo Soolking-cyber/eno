@@ -1012,21 +1012,17 @@ impl Draft {
         case: Option<Uuid>,
     ) -> Result<bool, DbError> {
         let (at, line) = self.preview.as_ref().map(|(at, line)| (at, line)).unzip();
-        let touched = sqlx::query(
-            r#"UPDATE "Conversation"
-                  SET "lastMessageAt" = coalesce($2, "lastMessageAt"), "lastMessageText" = coalesce($3, "lastMessageText"),
-                      "buyerUnread" = "buyerUnread" + $4, "sellerUnread" = "sellerUnread" + $5
-                WHERE "id" = $1 AND ($6::uuid IS NULL OR "visaApplicationId" = $6)"#,
+        Ok(
+            sqlx::query_scalar("SELECT public.touch_thread($1, $2, $3, $4, $5, $6)")
+                .bind(&self.conversation_id)
+                .bind(at)
+                .bind(line)
+                .bind(self.buyer_unread)
+                .bind(self.seller_unread)
+                .bind(case)
+                .fetch_one(conn)
+                .await?,
         )
-        .bind(&self.conversation_id)
-        .bind(at)
-        .bind(line)
-        .bind(self.buyer_unread)
-        .bind(self.seller_unread)
-        .bind(case)
-        .execute(conn)
-        .await?;
-        Ok(touched.rows_affected() == 1)
     }
 
     async fn insert(&self, conn: &mut PgConnection) -> Result<SerializedMessage, DbError> {
@@ -1273,15 +1269,13 @@ async fn ring(
     fit: impl Fn(&str) -> String,
 ) -> Result<PushInput, DbError> {
     let sender = sqlx::query_as::<_, (Option<String>, Option<String>)>(
-        r#"SELECT "displayName", "email" FROM "Profile" WHERE "id" = $1"#,
+        "SELECT name, email FROM public.called_in_a_notice($1)",
     )
     .bind(from)
     .fetch_optional(db);
-    let locale = sqlx::query_scalar::<_, Option<String>>(
-        r#"SELECT "locale" FROM "Profile" WHERE "id" = $1"#,
-    )
-    .bind(to)
-    .fetch_optional(db);
+    let locale = sqlx::query_scalar::<_, Option<String>>("SELECT public.language_of($1)")
+        .bind(to)
+        .fetch_optional(db);
     let (sender, locale) = tokio::try_join!(sender, locale)?;
     let (name, email) = sender.unwrap_or_default();
     let name = name

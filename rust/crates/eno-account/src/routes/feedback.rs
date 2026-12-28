@@ -31,6 +31,7 @@ use js_compat::{
 };
 use serde_json::{Value, json};
 
+const PATH: &str = "/api/feedback";
 /// For each account, or for each address as it is (not its /64) where nobody is signed in: one office must not lock itself out.
 const PER_SENDER: Limit = Limit {
     bucket: "feedback",
@@ -127,22 +128,31 @@ pub fn routes() -> Router<Cx> {
     routes_for(Session::default())
 }
 
+/// Only what a visitor sends: the admin's side stays with Next.
+pub fn posts() -> Router<Cx> {
+    let who = Session::default();
+    let post = async move |State(cx): State<Cx>,
+                           Extension(ip): Extension<ClientIp>,
+                           request: Request| { sent(who, cx, ip, request).await };
+    Router::new().route(PATH, exports().post(post).done())
+}
+
+async fn sent<W: Who>(who: W, cx: Cx, ClientIp(ip): ClientIp, request: Request) -> Response {
+    let db = cx.db.clone();
+    to_end(&db, async move {
+        let told = who.profile_id(&cx, &request.headers().clone(), &ip).await;
+        let sender = told.who.filter(|id| !id.is_empty());
+        with_cookies(told.cookies, submit(&cx.db, sender, &ip, request).await)
+    })
+    .await
+}
+
 fn routes_for<W: Who>(who: W) -> Router<Cx> {
     let of_post = who.clone();
-    let post = move |State(cx): State<Cx>,
-                     Extension(ClientIp(ip)): Extension<ClientIp>,
-                     request: Request| {
-        let who = of_post.clone();
-        async move {
-            let db = cx.db.clone();
-            to_end(&db, async move {
-                let told = who.profile_id(&cx, &request.headers().clone(), &ip).await;
-                let sender = told.who.filter(|id| !id.is_empty());
-                with_cookies(told.cookies, submit(&cx.db, sender, &ip, request).await)
-            })
-            .await
-        }
-    };
+    let post =
+        async move |State(cx): State<Cx>, Extension(ip): Extension<ClientIp>, request: Request| {
+            sent(of_post, cx, ip, request).await
+        };
     let patch = move |State(cx): State<Cx>,
                       Extension(ClientIp(ip)): Extension<ClientIp>,
                       request: Request| {
@@ -162,7 +172,7 @@ fn routes_for<W: Who>(who: W) -> Router<Cx> {
             .await
         }
     };
-    Router::new().route("/api/feedback", exports().post(post).patch(patch).done())
+    Router::new().route(PATH, exports().post(post).patch(patch).done())
 }
 
 /// The whole answer as in Next: a visitor who leaves changes nothing of it.

@@ -75,20 +75,14 @@ async fn appeal(cx: &Cx, caller: &Caller, request: Request) -> Result<Response, 
     let appeal = Appeal::read(&body, host.unwrap_or_default())?;
 
     let case = sqlx::query_as::<_, Decided>(
-        r#"SELECT "targetProfileId", "reporterProfileId", status, "appealedAt" FROM "Report" WHERE id = $1"#,
+        r#"SELECT "targetProfileId", "reporterProfileId", status, "appealedAt" FROM public.report_to_appeal($1)"#,
     );
     let case = case.bind(storable(&appeal.report));
     let case = case.fetch_optional(&cx.db).await?;
     let case = case.ok_or(ApiError::new(code!("not_found"), StatusCode::NOT_FOUND))?;
     // As texts: a session may name something that is no account.
-    if case
-        .target_profile_id
-        .map(|target| target.to_string())
-        .as_deref()
-        != Some(me)
-    {
-        return Err(ApiError::new(code!("forbidden"), StatusCode::FORBIDDEN).into());
-    }
+    let me = case.target_profile_id.filter(|own| own.to_string() == me);
+    let me = me.ok_or(ApiError::new(code!("forbidden"), StatusCode::FORBIDDEN))?;
     if case.status == "open" {
         // Sent before, and nobody has looked at it yet.
         if case.appealed_at.is_some() {
@@ -99,7 +93,7 @@ async fn appeal(cx: &Cx, caller: &Caller, request: Request) -> Result<Response, 
     }
     // To its end, also when the visitor leaves: the reporter must hear that the case is open again.
     let own = cx.clone();
-    let work = async move { reopen(&own, &appeal, case.reporter_profile_id).await };
+    let work = async move { reopen(&own, &appeal, me, case.reporter_profile_id).await };
     cx.db.run_to_end(work).await
 }
 
@@ -140,23 +134,27 @@ impl Appeal {
     }
 }
 
-async fn reopen(cx: &Cx, appeal: &Appeal, reporter: Option<Uuid>) -> Result<Response, Stop> {
+async fn reopen(
+    cx: &Cx,
+    appeal: &Appeal,
+    me: Uuid,
+    reporter: Option<Uuid>,
+) -> Result<Response, Stop> {
     let now = DbTime::now();
-    let opened = sqlx::query(
-        r#"UPDATE "Report" SET status = 'open', "appealNote" = $2, "appealImages" = $3, "appealedAt" = $4, "resolvedBy" = NULL,
-             "resolvedAt" = NULL, "decisionNote" = NULL, "evidenceUntil" = $5, "lastMessageAt" = $4 WHERE id = $1"#,
-    )
-    .bind(&appeal.report)
-    .bind(&appeal.note)
-    .bind(&appeal.images)
-    .bind(now)
-    .bind(DbTime::from_millis(now.millis() + WINDOW_MS))
-    .execute(cx.db.one_write())
-    .await
-    .map_err(DbError::from);
+    let opened =
+        sqlx::query_scalar::<_, bool>("SELECT public.appeal_report($1, $2, $3, $4, $5, $6)")
+            .bind(&appeal.report)
+            .bind(me)
+            .bind(&appeal.note)
+            .bind(&appeal.images)
+            .bind(now)
+            .bind(DbTime::from_millis(now.millis() + WINDOW_MS))
+            .fetch_one(cx.db.one_write())
+            .await
+            .map_err(DbError::from);
     match opened {
-        Ok(done) if done.rows_affected() > 0 => {}
-        Ok(_) => return Err(Error::Other("the case has gone".to_owned()).into()),
+        Ok(true) => {}
+        Ok(false) => return Err(Error::Other("the case has gone".to_owned()).into()),
         // Nothing is written and nothing lapses: an appeal has no last day.
         Err(error) if error.kind() == DbErrorKind::UniqueViolation => {
             return Err(NEWER_REPORT_OPEN);

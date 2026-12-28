@@ -28,15 +28,15 @@ use eno_core::{
     cx::{Cx, Error},
     supabase_server_fetch::SupabaseHttp,
 };
-use eno_db::{BoxFuture, Db, DbError, DbErrorKind, DbTime, cuid};
+use eno_db::{Db, DbError, DbErrorKind, DbTime, cuid};
 use eno_guard::{
     ApiError, ClientIp, Json, Limit, RateLimiter, code, error_text, exports, read_json_within,
 };
 use eno_messages::reported_content::{ContentReport, file_content_report};
-use eno_session::admin::{Caller, PhoneCredit, Profile, put_set_cookies};
+use eno_session::admin::{Caller, put_set_cookies};
 use eno_trust::{
     dispute::{Notice, ReportRef, WINDOW_MS, notify, respondent},
-    trust::{record_phone_verified, severity_for_reason},
+    trust::severity_for_reason,
 };
 use js_compat::{
     text::{trim, utf16_truncate},
@@ -82,9 +82,31 @@ pub fn routes() -> Router<Cx> {
     Router::new().route("/api/report", exports().post(post).done())
 }
 
+struct Reporter {
+    id: Uuid,
+    false_report_strikes: i32,
+    report_cooldown_until: Option<DbTime>,
+}
+
+impl Reporter {
+    async fn of(db: &Db, id: Uuid) -> Result<Self, Stop> {
+        let (false_report_strikes, report_cooldown_until) = sqlx::query_as(
+            r#"SELECT "falseReportStrikes", "reportCooldownUntil" FROM public.own_reporting($1)"#,
+        )
+        .bind(id)
+        .fetch_one(db)
+        .await?;
+        Ok(Self {
+            id,
+            false_report_strikes,
+            report_cooldown_until,
+        })
+    }
+}
+
 async fn file(cx: &Cx, caller: &Caller, request: Request) -> Result<Response, Stop> {
-    let me = caller.profile().await?;
-    let me = me.ok_or(ApiError::auth_required())?;
+    let account = caller.account().await?;
+    let me = Reporter::of(&cx.db, account.ok_or(ApiError::auth_required())?.id).await?;
     // ⛔ Before the limit: who may not report at all must not read "try later".
     if reporter_standing(me.false_report_strikes) == ReporterStanding::Blocked {
         return Err(ApiError::new(code!("reporting_blocked"), StatusCode::FORBIDDEN).into());
@@ -118,10 +140,12 @@ async fn file(cx: &Cx, caller: &Caller, request: Request) -> Result<Response, St
     if case.person == Some(me.id) {
         return Err(cannot_report_self().into());
     }
-    if let Some(open) = case.own_open(&cx.db).await? {
-        return Ok(accepted_as(&open));
+    let own = case.own(&cx.db).await?;
+    if let Some(open) = open_of(&own) {
+        return Ok(accepted_as(open));
     }
-    if refile_suppressed(&case.own_rejected(&cx.db).await?, DbTime::now().millis()) {
+    let rejected: Vec<_> = own.iter().map(|(.., done, made)| (*done, *made)).collect();
+    if refile_suppressed(&rejected, DbTime::now().millis()) {
         return Ok(accepted());
     }
     // To its end, also when the visitor leaves: both sides must hear of a case that was saved.
@@ -198,7 +222,7 @@ struct Case {
 }
 
 /// ⛔ Only the id of the most exact target is taken from the body. Whose it is, the tables say.
-async fn target(db: &Db, said: Said, me: &Profile) -> Result<Target, Stop> {
+async fn target(db: &Db, said: Said, me: &Reporter) -> Result<Target, Stop> {
     let mut case = Case {
         reporter: me.id,
         strikes: me.false_report_strikes,
@@ -231,9 +255,7 @@ async fn target(db: &Db, said: Said, me: &Profile) -> Result<Target, Stop> {
         let listing = listing.bind(storable(id)).fetch_optional(db).await?;
         let (shop, owner) = listing.ok_or(NO_LISTING)?;
         (case.person, case.seller) = (owner, Some(shop));
-        let open = sqlx::query_scalar::<_, i64>(
-            r#"SELECT count(*) FROM "Report" WHERE "listingId" = $1 AND status = 'open'"#,
-        );
+        let open = sqlx::query_scalar::<_, i64>("SELECT public.open_reports_on($1)");
         if open.bind(id).fetch_one(db).await? >= MAX_OPEN_PER_LISTING {
             return Ok(Target::ManyOpen);
         }
@@ -250,50 +272,27 @@ async fn target(db: &Db, said: Said, me: &Profile) -> Result<Target, Stop> {
     Ok(Target::Case(case))
 }
 
-/// Which reports of `$1` are about the same thing, exactly as the unique indexes on open reports have it: the chat; or the listing; or the
-/// shop itself, by its account or, without one, by its own id. A report on another listing of the shop is another thing.
-macro_rules! own_about_the_same {
-    ($select:literal, $status:literal, $order:literal) => {
-        concat!(
-            $select,
-            r#" FROM "Report" WHERE "reporterProfileId" = $1 AND "conversationId" IS NOT DISTINCT FROM $2
-              AND ($2 IS NOT NULL OR ("listingId" IS NOT DISTINCT FROM $3
-              AND ($3 IS NOT NULL OR ("targetProfileId" IS NOT DISTINCT FROM $4
-              AND ($4 IS NOT NULL OR "targetSellerId" = $5))))) AND "#,
-            $status,
-            $order
-        )
-    };
+/// A report of the same person about the same thing: its id, its state, and when it was settled and made.
+type Own = (String, String, Option<DbTime>, DbTime);
+
+fn open_of(own: &[Own]) -> Option<&str> {
+    let open = own.iter().find(|(_, status, ..)| status == "open");
+    open.map(|(id, ..)| id.as_str())
 }
 
-const OWN_OPEN: &str = own_about_the_same!("SELECT id", "status = 'open'", " ORDER BY id LIMIT 1");
-const OWN_REJECTED: &str = own_about_the_same!(
-    r#"SELECT "resolvedAt", "createdAt""#,
-    "status = ANY($6)",
-    r#" ORDER BY "createdAt" DESC, id DESC LIMIT 10"#
-);
-
 impl Case {
-    async fn own_open(&self, db: &Db) -> Result<Option<String>, DbError> {
-        let open = sqlx::query_scalar(OWN_OPEN)
-            .bind(self.reporter)
-            .bind(filled(self.conversation.as_deref()))
-            .bind(filled(self.listing.as_deref()))
-            .bind(self.person)
-            .bind(&self.seller);
-        Ok(open.fetch_optional(db).await?)
-    }
-
-    /// When they were settled and made. ⚠️ Not the confirmed ones: who was right may report again at once.
-    async fn own_rejected(&self, db: &Db) -> Result<Vec<(Option<DbTime>, DbTime)>, DbError> {
-        let rejected = sqlx::query_as(OWN_REJECTED)
-            .bind(self.reporter)
-            .bind(filled(self.conversation.as_deref()))
-            .bind(filled(self.listing.as_deref()))
-            .bind(self.person)
-            .bind(&self.seller)
-            .bind(REFILE_COOLDOWN_STATUSES);
-        Ok(rejected.fetch_all(db).await?)
+    /// The open one, and the newest that were rejected. ⚠️ Not the confirmed ones: who was right may report again at once.
+    async fn own(&self, db: &Db) -> Result<Vec<Own>, DbError> {
+        let own = sqlx::query_as(
+            r#"SELECT id, status, "resolvedAt", "createdAt" FROM public.own_reports_about($1, $2, $3, $4, $5, $6)"#,
+        )
+        .bind(self.reporter)
+        .bind(filled(self.conversation.as_deref()))
+        .bind(filled(self.listing.as_deref()))
+        .bind(self.person)
+        .bind(&self.seller)
+        .bind(REFILE_COOLDOWN_STATUSES);
+        Ok(own.fetch_all(db).await?)
     }
 
     async fn save(&self, db: &Db) -> Result<String, DbError> {
@@ -325,8 +324,8 @@ async fn open(cx: &Cx, case: &Case) -> Result<Response, Stop> {
         Ok(id) => id,
         // Two taps at once: the other one's case is the answer.
         Err(error) if error.kind() == DbErrorKind::UniqueViolation => {
-            return match case.own_open(&cx.db).await? {
-                Some(open) => Ok(accepted_as(&open)),
+            return match open_of(&case.own(&cx.db).await?) {
+                Some(open) => Ok(accepted_as(open)),
                 // Stored as it is, a blank chat id is the same "chat" for every report of this person.
                 None if case.conversation.as_deref() == Some("") => Err(NO_CONVERSATION),
                 None => Err(error.into()),
@@ -379,7 +378,12 @@ fn content_target(body: &Value) -> Option<(ContentKind, &str)> {
 }
 
 /// A case about words, never about a person or a shop: `eno_messages::reported_content` says why.
-async fn about_content(cx: &Cx, body: &Value, said: &Said, me: &Profile) -> Result<Response, Stop> {
+async fn about_content(
+    cx: &Cx,
+    body: &Value,
+    said: &Said,
+    me: &Reporter,
+) -> Result<Response, Stop> {
     let gates = cx.config.get("NEXT_PUBLIC_APP_REVIEW_GATES");
     let on = Gates::parse(gates.unwrap_or_default()).on(Gate::UgcSafety);
     let content = content_target(body).filter(|_| on);
@@ -468,17 +472,7 @@ impl Door {
         let visitor = request.extensions().get::<ClientIp>();
         let visitor: Option<IpAddr> = visitor.and_then(|ClientIp(ip)| ip.parse().ok());
         // No sign-in record here: until sign-in moves, only Next writes it.
-        let caller = Caller::new(cx, http, request.headers(), visitor);
-        Some(caller.with_credit(Arc::new(Credit(cx.db.clone()))))
-    }
-}
-
-/// What a phone confirmed after the account was made adds to its trust.
-struct Credit(Db);
-
-impl PhoneCredit for Credit {
-    fn record_phone_verified(&self, profile: Uuid) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move { record_phone_verified(&self.0, profile).await.map(drop) })
+        Some(Caller::new(cx, http, request.headers(), visitor))
     }
 }
 

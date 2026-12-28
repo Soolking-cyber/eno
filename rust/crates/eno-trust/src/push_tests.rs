@@ -428,3 +428,41 @@ async fn notices_as_typescript() {
         );
     }
 }
+
+/// `api/internal/push` refuses a field it does not know.
+#[test]
+fn a_push_is_said_to_next_in_the_words_of_typescript() {
+    let bare = PushInput {
+        title: PushText::Plain("a".to_owned()),
+        body: None,
+        url: None,
+        tag: None,
+        badge: None,
+        silent: None,
+        ring: None,
+    };
+    assert_eq!(as_said(&bare), json!({ "title": "a" }));
+    assert_eq!(as_ordered(&PushDelivery::default()), json!({}));
+    let full = PushInput {
+        title: PushText::Pair {
+            vi: "a".to_owned(),
+            en: "b".to_owned(),
+        },
+        body: Some(PushText::Plain("c".to_owned())),
+        url: Some("/x".to_owned()),
+        tag: Some("t".to_owned()),
+        badge: Some(0),
+        silent: Some(false),
+        ring: Some(true),
+    };
+    let expected = json!({ "title": { "vi": "a", "en": "b" }, "body": "c", "url": "/x", "tag": "t", "badge": 0, "silent": false, "ring": true });
+    assert_eq!(as_said(&full), expected);
+    let delivery = PushDelivery {
+        urgency: Some(Urgency::VeryLow),
+        ttl_sec: Some(0),
+        topic: Some("t".to_owned()),
+        skip_badge: true,
+    };
+    let expected = json!({ "urgency": "very-low", "ttlSec": 0, "topic": "t", "skipBadge": true });
+    assert_eq!(as_ordered(&delivery), expected);
+}

@@ -347,7 +347,7 @@ async fn the_rows_and_hashes(cases: Vec<Case>) {
         if let Some(expected) = &row.detail {
             assert_eq!(&detail, expected, "{}", case.name);
         }
-        let entry = entry(row.actor.as_deref(), &stored.cid, &detail);
+        let entry = entry(row.actor.as_deref(), &stored.cid, &detail).row();
         let hash = compute_row_hash(previous.as_deref(), &entry, case.now());
         assert_eq!(hash, row.hash, "{}: {detail}", case.name);
         previous = Some(hash);
@@ -695,7 +695,7 @@ async fn the_same_rows_limits_and_log_as_typescript() {
     for (id, _, actor, _, _, _, subject, detail, _, before, hash, at) in rows(&mut admin).await {
         assert_eq!(before, previous, "{id}");
         let detail = serde_json::from_str(&detail).unwrap();
-        let entry = entry(actor.as_deref(), &subject, &detail);
+        let entry = entry(actor.as_deref(), &subject, &detail).row();
         assert_eq!(
             compute_row_hash(before.as_deref(), &entry, at),
             hash,

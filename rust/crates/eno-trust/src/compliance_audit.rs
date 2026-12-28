@@ -160,6 +160,56 @@ pub async fn append_audit(tx: &mut Tx<'_>, row: AuditInput<'_>) -> Result<(), Db
     Ok(())
 }
 
+/// [`append_audit`] for what a person chose for themselves: the same line in the same chain, through functions that let this service's login
+/// write such lines only (scripts/rust-login-own-writes.sql). They write no address, no basis in law, and `user` as who acted.
+pub async fn append_choice(tx: &mut Tx<'_>, choice: Choice<'_>) -> Result<(), DbError> {
+    tx.lock(&LockKey::text("compliance_audit")).await?;
+    let prev: Option<String> = sqlx::query_scalar("SELECT public.audit_chain_head()")
+        .fetch_one(&mut **tx)
+        .await?;
+    let at = DbTime::now();
+    let row = choice.row();
+    let hash = compute_row_hash(prev.as_deref(), &row, at);
+    sqlx::query("SELECT public.audit_append_choice($1, $2, $3, $4, $5, $6::text::jsonb, $7, $8)")
+        .bind(at)
+        .bind(row.actor_id)
+        .bind(row.action)
+        .bind(row.subject_type.as_str())
+        .bind(row.subject_id)
+        .bind(canonical_json(row.detail))
+        .bind(prev)
+        .bind(hash)
+        .execute(&mut **tx)
+        .await?;
+    Ok(())
+}
+
+/// A line of [`append_choice`]. `actor`: the account, where somebody is signed in.
+#[derive(Clone, Copy, Debug)]
+pub struct Choice<'a> {
+    pub actor: Option<&'a str>,
+    pub action: &'a str,
+    pub subject_type: SubjectType,
+    pub subject: &'a str,
+    pub detail: &'a Value,
+}
+
+impl<'a> Choice<'a> {
+    #[must_use]
+    pub const fn row(self) -> AuditInput<'a> {
+        AuditInput {
+            actor_type: ActorType::User,
+            actor_id: self.actor,
+            actor_ip: None,
+            action: self.action,
+            subject_type: self.subject_type,
+            subject_id: self.subject,
+            detail: self.detail,
+            legal_basis: None,
+        }
+    }
+}
+
 #[cfg(test)]
 #[path = "shared_lib_3_tests.rs"]
 mod tests;

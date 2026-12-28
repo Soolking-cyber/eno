@@ -1507,6 +1507,11 @@ class Routes(unittest.TestCase):
         beside = good.replace('"/api/demo/{id}/x"', '"/api/geocode/{what}"')
         self.assertIn("/api/geocode/search", self.tool("list", routes=beside).stderr)
         self.assertEqual(self.tool("list", routes=beside.replace('"/api/geocode/{what}"', NEXT_GEOCODE)).returncode, 0)
+        # Not where they answer none of the group's methods; a file that hands its methods on may answer any.
+        taken = '[[group]]\nname = "d"\nowner = "x"\non = false\nmethods = ["DELETE"]\npaths = ["/api/notifications/{id}"]\n'
+        self.assertEqual(self.tool("list", routes=taken).returncode, 0)
+        self.assertIn("/api/notifications/read", self.tool("list", routes=taken.replace('"DELETE"', '"DELETE", "POST"')).stderr)
+        self.assertIn("/api/mcp/ads", self.tool("list", routes=taken.replace("notifications", "mcp")).stderr)
         self.assertIn("no such group", self.tool("map", "--on", "nope").stderr)
 
     def test_a_pattern_may_be_a_part_of_a_name(self):

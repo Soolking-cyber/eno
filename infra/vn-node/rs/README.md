@@ -81,7 +81,13 @@ rights of `grants.toml`, and before them `scripts/rust-login-own-rows.sql`, run 
   container), `ENO_INTERNAL_SECRET`, `ADMIN_EMAILS`, `HIDDEN_DESK_OWNER_EMAILS`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_ENO_EDITION`,
   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`;
 - as Next has them, absent there, absent here: `SUPABASE_INTERNAL_FETCH`, `NEXT_PUBLIC_APP_REVIEW_GATES`, `MARKETPLACE_ALLOWED_OWNER_EMAILS`,
-  `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `ITINERARY_THREADS_ENABLED`, `VISA_THREADS_ENABLED`.
+  `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `ITINERARY_THREADS_ENABLED`, `VISA_THREADS_ENABLED`, `NODE_ENV`.
+
+What a signed-in person writes (`saved-listings-write`, `notifications-read`, `notifications-delete`, `feedback`, `price-alerts`, `consent`, `typing`,
+`conversation-hide`, `message-unsend`, `report`, `report-appeal`, `offer-answer`) is mounted with those reads and under the same settings;
+`consent` also needs `NODE_ENV=production`, or `on` refuses it. Before the first `on`, in this order: Next with `/api/internal/push`, then
+`scripts/rust-login-own-writes.sql`, run as `postgres`, then `role.mjs --apply`. No key of a push service belongs in the settings file: Next sends every push, handed over once after the commit. `consent` answers 204 whatever became of the
+choice: after its `on`, make one choice and look for its line (`consent.recorded`) in `compliance_audit`.
 
 ⛔ **Before the first `on` of `translate`:** the server's `eno-rs-location.conf` and `eno-rs-route.conf` must be the ones with
 `@eno_rs_write`, with `../nginx/eno-times.conf` in `conf.d` (writes have 240 s; a translation can take longer than the 15 s of a read). Then compare its answers with Next's, a few paid
