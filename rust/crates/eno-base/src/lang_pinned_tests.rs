@@ -58,6 +58,7 @@ fn lists(spec: &Spec) -> ViPilot {
         retired: spec.retired.clone(),
         families: families(spec.families),
         retired_families: families(spec.retired_families),
+        row_families: Vec::new(),
         folders: folders(&spec.folders),
         indexed_folders: folders(&spec.indexed),
         folder_missing: spec.missing.iter().map(missing).collect(),
@@ -262,4 +263,22 @@ fn a_request_gets_the_language_typescript_gives_it() {
         let got = lang_variant_for(cookie.as_deref(), header.as_deref());
         assert_eq!(got.as_str(), expected, "{cookie:?} {header:?}");
     }
+}
+
+/// A listing renders in every live language, and which of them a row has is asked of the row. No link and no hreflang is made from that.
+#[test]
+fn a_listing_is_served_in_every_folder() {
+    let lists = &*VI_PILOT;
+    assert_eq!(strip_vi_prefix("/ms/listings/abc", lists), "/listings/abc");
+    assert_eq!(strip_vi_prefix("/vi/listings/abc", lists), "/listings/abc");
+    let variant = pinned_variant("/ms/listings/abc", lists);
+    assert_eq!(variant.map(RenderLang::as_str), Some("ms"));
+    let pair = pinned_pair("/vi/listings/abc", lists);
+    assert_eq!(pair.as_deref(), Some("/listings/abc"));
+    assert_eq!(pinned_variant("/ms/listings/abc/edit", lists), None);
+    assert_eq!(
+        localized_href("/listings/abc", "ms", lists),
+        "/listings/abc"
+    );
+    assert!(alternate_set("/listings/abc", str::to_owned, lists).is_none());
 }

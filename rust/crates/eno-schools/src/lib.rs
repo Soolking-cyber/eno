@@ -6,6 +6,7 @@ pub mod award_rank;
 pub mod awards;
 pub mod employment;
 pub mod import_entries;
+pub mod job_logos;
 pub mod job_match;
 pub mod logic;
 pub mod logos;

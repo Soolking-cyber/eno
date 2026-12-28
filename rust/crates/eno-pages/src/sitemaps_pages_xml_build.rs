@@ -1039,11 +1039,12 @@ async fn load(
 
     let schools = SchoolReads::new(db, deps.scope).schools_for_sitemap().await;
     data.schools = schools
-        .inspect_err(|error| tracing::debug!(?error, "pages.xml without school pages"))
+        .inspect_err(|error| tracing::warn!(?error, "pages.xml without school pages"))
         .ok()
         .map(|all| all.into_iter().map(|s| (s.slug, s.lastmod)).collect());
     data.awards = award_years_for_sitemap(db)
         .await
+        .inspect_err(|error| tracing::warn!(?error, "pages.xml without the award years"))
         .map(|all| all.into_iter().map(|y| (y.year, y.lastmod)).collect())
         .unwrap_or_default();
 
