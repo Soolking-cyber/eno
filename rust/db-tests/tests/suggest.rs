@@ -32,7 +32,7 @@ fn ids(rows: &[SuggestRow]) -> Vec<&str> {
 
 /// The words of `bench/seed.sql`. "minh" is in the text of every row and in no title, "quan 12" in every twelfth text,
 /// "0a" begins a word of few rows, "zzqx" is nowhere.
-const WORDS: [&str; 7] = [
+const WORDS: [&str; 8] = [
     "ho",
     "minh",
     "warranty",
@@ -147,14 +147,19 @@ async fn the_walk_reads_in_order() {
         ("minh", 10_000_000),
         ("zzqx", 150),
     ] {
-        let mut q = QueryBuilder::new("EXPLAIN ");
-        push_walk(&mut q, &asked(words), 40, within);
-        let plan = plan(&db, q).await;
-        assert!(
-            plan.contains("Listing_live_rankScore_idx")
-                && !plan.contains("trgm")
-                && !plan.contains("->  Sort "),
-            "{words} within {within}:\n{plan}"
-        );
+        let words_alone = asked(words);
+        let strong = strong_sql(&parse_search_query(words));
+        let in_the_titles = ListingWhere::And(vec![words_alone.clone(), strong]);
+        for filter in [words_alone, in_the_titles] {
+            let mut q = QueryBuilder::new("EXPLAIN ");
+            push_walk(&mut q, &filter, 40, within);
+            let plan = plan(&db, q).await;
+            assert!(
+                plan.contains("Listing_live_rankScore_idx")
+                    && !plan.contains("trgm")
+                    && !plan.contains("->  Sort "),
+                "{words} within {within}:\n{plan}"
+            );
+        }
     }
 }
