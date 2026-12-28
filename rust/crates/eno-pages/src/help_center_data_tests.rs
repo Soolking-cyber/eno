@@ -1,6 +1,10 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 //! Expected values are what the TypeScript answered (`w/gap-lib-2/oracle/x.ts`), recorded in 2026.
 
+use eno_base::{
+    edition::{Edition, EditionConfig},
+    support_thread::FOREIGN_SUPPORT_SELLER_ID,
+};
 use eno_db::{DbConfig, RoleCheck, sqlx};
 use serde_json::{Value, json};
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
@@ -51,8 +55,19 @@ fn badges_and_names() {
     assert_eq!(media_url(Some(""), "a"), None);
 }
 
+fn scope(db: &Db) -> EditionScope {
+    let config = EditionConfig {
+        edition: Edition::Marketplace,
+        hidden_desk_emails: Vec::new(),
+        allowed_emails: Vec::new(),
+        visa_emails: Vec::new(),
+        trip_emails: Vec::new(),
+    };
+    EditionScope::new(db.clone(), &config)
+}
+
 async fn reviews_now(db: &Db) -> Value {
-    match load_help_center(db, None, BASE, YEAR).await {
+    match load_help_center(db, &scope(db), None, None, BASE, YEAR).await {
         Ok(data) => json!(data.reviews),
         Err(_) => json!("error"),
     }
@@ -91,7 +106,8 @@ async fn every_read_as_type_script() {
         let case: Value = serde_json::from_str(line).unwrap();
         let (got, want) = match case[0].as_str().unwrap() {
             "center" => {
-                let data = load_help_center(&db, viewer(&case[1]), BASE, YEAR).await;
+                let data =
+                    load_help_center(&db, &scope(&db), None, viewer(&case[1]), BASE, YEAR).await;
                 (json!(data.unwrap()), &case[2])
             }
             "thread" => {
@@ -144,6 +160,33 @@ async fn every_read_as_type_script() {
     assert_eq!(fallbacks[1][1], "broken");
     assert_eq!(broken, fallbacks[1][2]);
 
+    // The newest reviews of two storefronts alike, one of them not shown on this site.
+    for (id, seller) in [
+        ("shown", "plain-shop"),
+        ("not-shown", FOREIGN_SUPPORT_SELLER_ID),
+    ] {
+        sqlx::query(r#"INSERT INTO "Seller" (id, name) VALUES ($1, 'n')"#)
+            .bind(seller)
+            .execute(&mut admin)
+            .await
+            .unwrap();
+        sqlx::query(r#"INSERT INTO "Review" (id, "sellerId", author, rating, text, "createdAt") VALUES ($1, $2, 'a', 5, 't', '2027-01-01')"#)
+            .bind(id)
+            .bind(seller)
+            .execute(&mut admin)
+            .await
+            .unwrap();
+    }
+    let ids: Vec<String> = load_help_center(&db, &scope(&db), None, None, BASE, YEAR)
+        .await
+        .unwrap()
+        .reviews
+        .into_iter()
+        .map(|review| review.id)
+        .collect();
+    assert_eq!(ids[0], "shown");
+    assert!(ids.len() > 1 && !ids.iter().any(|id| id == "not-shown"));
+
     // More answers and comments than one read takes: 120 and 200, and which ones.
     sqlx::raw_sql(include_str!("../tests/fixtures/gap-lib-2-limits.sql"))
         .execute(&mut admin)
@@ -153,7 +196,7 @@ async fn every_read_as_type_script() {
         .lines()
         .map(|line| serde_json::from_str(line).unwrap())
         .collect();
-    let answers = load_help_center(&db, None, BASE, YEAR)
+    let answers = load_help_center(&db, &scope(&db), None, None, BASE, YEAR)
         .await
         .unwrap()
         .answers;

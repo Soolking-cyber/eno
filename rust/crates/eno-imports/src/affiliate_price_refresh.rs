@@ -4,8 +4,9 @@
 use std::time::Duration;
 
 use eno_core::cx::{Cx, Error};
-use eno_db::{Db, DbError, DbTime, sqlx};
+use eno_db::{Db, DbError, DbTime, sqlx, sqlx::AssertSqlSafe};
 use eno_fetch::{Bounds, Call, Reply};
+use eno_trust::licence_stamp::licence_cleared_sql;
 use indexmap::{IndexMap, IndexSet};
 use js_compat::url::encode_component;
 use js_compat::{text, value};
@@ -146,7 +147,7 @@ pub struct Stock {
 
 const CHUNK: usize = 500;
 
-/// Gone from the shop: sold. Back in it: on sale again, unless it was marked sold by hand.
+/// Gone from the shop: sold. Back in it: on sale again, unless it was marked sold by hand or waits for the licence check.
 pub async fn apply_stock_reconcile(
     db: &Db,
     retire: &[String],
@@ -163,15 +164,22 @@ pub async fn apply_stock_reconcile(
         .await?;
         stock.retired += done.rows_affected();
     }
+    if restore.is_empty() {
+        return Ok(stock);
+    }
+    let cleared = licence_cleared_sql("")
+        .map_err(|error| DbError::from(sqlx::Error::Protocol(error.to_string())))?;
+    let back = format!(
+        r#"UPDATE "Listing" SET status = 'active', "updatedAt" = $2
+            WHERE id = ANY($1) AND status = 'sold' AND "soldChannel" IS NULL AND "soldAt" IS NULL AND {cleared}"#
+    );
     for ids in restore.chunks(CHUNK) {
-        let done = sqlx::query(
-            r#"UPDATE "Listing" SET status = 'active', "updatedAt" = $2
-                WHERE id = ANY($1) AND status = 'sold' AND "soldChannel" IS NULL AND "soldAt" IS NULL"#,
-        )
-        .bind(ids)
-        .bind(DbTime::now())
-        .execute(db.one_write())
-        .await?;
+        // Fixed text: nothing from outside stands in it.
+        let done = sqlx::query(AssertSqlSafe(back.as_str()))
+            .bind(ids)
+            .bind(DbTime::now())
+            .execute(db.one_write())
+            .await?;
         stock.restored += done.rows_affected();
     }
     Ok(stock)

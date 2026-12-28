@@ -10,6 +10,7 @@
 use std::ops::RangeInclusive;
 use std::sync::Arc;
 
+use eno_base::log::{ErrorInfo, log_error};
 use eno_base::visa_mrz::{MrzFields, parse_passport_mrz};
 use eno_core::cx::{Cx, Error};
 use eno_db::{DbError, DbTime, cuid};
@@ -526,8 +527,19 @@ async fn submit(
     .await
     .map_err(DbError::from)?;
 
-    // The status on the profile follows the record.
-    recompute_verification(ctx, fx, profile, now).await?;
+    // The status on the profile follows the record. With its row the case is filed: the nightly reconcile writes a status that failed here.
+    if let Err(error) = recompute_verification(ctx, fx, profile, now).await {
+        let info = ErrorInfo {
+            name: None,
+            message: error.to_string(),
+            stack: None,
+        };
+        let context = [
+            ("op".to_owned(), "kyc.submit.recompute".into()),
+            ("profileId".to_owned(), profile.to_string().into()),
+        ];
+        log_error(info, context.into_iter().collect());
+    }
     Ok(Ok(Submitted {
         verification_id: id,
     }))

@@ -5,7 +5,10 @@ use std::sync::{Arc, Mutex};
 
 use eno_bridge::Bridge;
 use eno_core::cx::Config;
-use eno_db::{DbConfig, RoleCheck};
+use eno_db::{
+    DbConfig, RoleCheck,
+    sqlx::{Connection, PgConnection},
+};
 use eno_fetch::{Fetch, HangUp};
 use serde_json::json;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -210,4 +213,61 @@ async fn no_call_begins_after_the_deadline() {
     let error = shop(soon).fetch_feed_prices("a", "1").await.unwrap_err();
     assert_eq!(error.to_string(), "datafeeds page 1: HTTP 429");
     assert_eq!(asked.lock().unwrap().len(), 1);
+}
+
+/// A listing of a checked aisle comes back only with its stamp. To retire one needs none.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_restore_keeps_to_the_licence_check() {
+    let url = std::env::var("ENO_SHARED_LIB_3_DB").unwrap();
+    assert!(
+        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        "not a throwaway database"
+    );
+    let db = Db::open(&DbConfig::new(&url).unwrap().role_check(RoleCheck::Off)).unwrap();
+    let mut admin = PgConnection::connect(&url).await.unwrap();
+    let aisle = eno_base::taxonomy::LICENCE_CHECK_SUBCATEGORIES[0];
+    let stamp = format!("{}x", eno_trust::licence_stamp::LICENCE_STAMP_PREFIX);
+    let rows: [(&str, &str, Option<&str>, Option<&str>); 5] = [
+        ("free", "sold", None, None),
+        ("other", "sold", Some("phones"), None),
+        ("held", "sold", Some(aisle), None),
+        ("stamped", "sold", Some(aisle), Some(&stamp)),
+        ("on", "active", Some(aisle), None),
+    ];
+    for sql in [
+        r#"TRUNCATE "Listing", "Seller", "Category" CASCADE"#,
+        r#"INSERT INTO "Category" (id, name, "nameVi", slug, icon, color) VALUES ('c1', 'x', 'x', 'x', 'i', 'c')"#,
+        r#"INSERT INTO "Seller" (id, name) VALUES ('s', 's')"#,
+    ] {
+        sqlx::query(sql).execute(&mut admin).await.unwrap();
+    }
+    for (id, status, sub, method) in rows {
+        sqlx::query(
+            r#"INSERT INTO "Listing" (id, "sellerId", price, status, condition, "updatedAt", title, description, location, city, images,
+                                      "categoryId", "subcategorySlug", "verificationMethod")
+               VALUES ($1, 's', 1, $2, 'new', now(), 't', 'd', 'l', 'c', '[]', 'c1', $3, $4)"#,
+        )
+        .bind(id)
+        .bind(status)
+        .bind(sub)
+        .bind(method)
+        .execute(&mut admin)
+        .await
+        .unwrap();
+    }
+    let ids = |ids: &[&str]| ids.iter().map(|id| (*id).to_owned()).collect::<Vec<_>>();
+    let back = ids(&["free", "other", "held", "stamped"]);
+    let done = apply_stock_reconcile(&db, &ids(&["on"]), &back).await;
+    let want = Stock {
+        retired: 1,
+        restored: 3,
+    };
+    assert_eq!(done.unwrap(), want);
+    let sold: Vec<String> =
+        sqlx::query_scalar(r#"SELECT id FROM "Listing" WHERE status = 'sold' ORDER BY id"#)
+            .fetch_all(&db)
+            .await
+            .unwrap();
+    assert_eq!(sold, ["held", "on"]);
 }

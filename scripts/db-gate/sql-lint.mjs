@@ -151,6 +151,7 @@ export const CONSTANT_SQL = {
   'rust/crates/eno-chat/src/routes/conversations_id.rs': { count: 1, seal: '2cfa80e27b10', why: 'the constant SALE_FACTS_COLUMNS beside literals' },
   'rust/crates/eno-concierge/src/routes/ai_concierge.rs': { count: 2, seal: '8136e25d40b2', why: 'two column names, literals of the callers in that file, and three literal orders' },
   'rust/crates/eno-imports/src/affiliate_night.rs': { count: 3, seal: '3774c2ae7978', why: 'the column is `id` or `name`; the conditions are constants' },
+  'rust/crates/eno-imports/src/affiliate_price_refresh.rs': { count: 1, seal: 'dee86a3b1e41', why: 'a literal statement and the licence rule without parameters of eno-trust' },
   'rust/crates/eno-imports/src/haga_sync.rs': { count: 7, seal: '0d931a9c48ed', why: 'one column out of three literals; the rest are pushes on lists' },
   'rust/crates/eno-imports/src/secondhand_showcase_run.rs': { count: 5, seal: '770914782f63', why: 'statuses and conditions of that file, and the licence rule without parameters of eno-trust' },
   'rust/crates/eno-listings/src/category_place.rs': { count: 2, seal: 'f2af7e72ae97', why: "a column name that is `&'static str`" },

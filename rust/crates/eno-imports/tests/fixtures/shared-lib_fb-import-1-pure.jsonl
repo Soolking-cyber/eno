@@ -15,7 +15,7 @@
 {"f":"shelf","a":{"category":"services","subcategory":"nope","listingType":"rent"},"out":{"categorySlug":"services","subcategorySlug":null,"listingType":"service"}}
 {"f":"shelf","a":{"category":"vehicles","subcategory":"vehicle-other","listingType":5},"out":{"categorySlug":"vehicles","subcategorySlug":"vehicle-other","listingType":"sell"}}
 {"f":"shelf","a":{"category":"vehicles","subcategory":"motorbike","listingType":"rent"},"out":{"categorySlug":"vehicles","subcategorySlug":"motorbike","listingType":"sell"}}
-{"f":"shelf","a":{"category":"tickets-travel","subcategory":"visa-runs"},"out":{"categorySlug":"tickets-travel","subcategorySlug":null,"listingType":"sell"}}
+{"f":"shelf","a":{"category":"tickets-travel","subcategory":"visa-runs"},"out":null}
 {"f":"shelf","a":{"category":"vehicles","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"vehicles","subcategorySlug":null,"listingType":"wholesale"}}
 {"f":"shelf","a":{"category":"vehicles","subcategory":"motorbike","listingType":"wholesale"},"out":{"categorySlug":"vehicles","subcategorySlug":"motorbike","listingType":"wholesale"}}
 {"f":"shelf","a":{"category":"vehicles","subcategory":"bicycle","listingType":"wholesale"},"out":{"categorySlug":"vehicles","subcategorySlug":"bicycle","listingType":"wholesale"}}
@@ -164,7 +164,7 @@
 {"f":"shelf","a":{"category":"tickets-travel","subcategory":"event-tickets","listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":"event-tickets","listingType":"wanted"}}
 {"f":"shelf","a":{"category":"tickets-travel","subcategory":"tours","listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":"tours","listingType":"wanted"}}
 {"f":"shelf","a":{"category":"tickets-travel","subcategory":"transport","listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":"transport","listingType":"wanted"}}
-{"f":"shelf","a":{"category":"tickets-travel","subcategory":"visa-runs","listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":null,"listingType":"wanted"}}
+{"f":"shelf","a":{"category":"tickets-travel","subcategory":"visa-runs","listingType":"wanted"},"out":null}
 {"f":"shelf","a":{"category":"tickets-travel","subcategory":"vouchers","listingType":"wanted"},"out":{"categorySlug":"tickets-travel","subcategorySlug":"vouchers","listingType":"wanted"}}
 {"f":"shelf","a":{"category":"food-drink","subcategory":null,"listingType":"wholesale"},"out":{"categorySlug":"food-drink","subcategorySlug":null,"listingType":"wholesale"}}
 {"f":"shelf","a":{"category":"food-drink","subcategory":"home-baking","listingType":"wholesale"},"out":{"categorySlug":"food-drink","subcategorySlug":"home-baking","listingType":"wholesale"}}

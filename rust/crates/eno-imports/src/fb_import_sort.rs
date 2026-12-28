@@ -21,8 +21,9 @@ use eno_base::log::{ErrorInfo, log_error, log_warn};
 use eno_base::phone::contains_phone_number;
 use eno_base::publish_guard::{contains_contact_info, find_banned_word};
 use eno_base::taxonomy::{
-    FacetDef, LICENCE_CHECK_SUBCATEGORIES, TAXONOMY, askable_facets_for, is_visa_product_slot,
-    postable_subcategories_for, range_facets_for, resolve_listing_type, types_for,
+    FacetDef, LICENCE_CHECK_SUBCATEGORIES, TAXONOMY, askable_facets_for, is_postable_subcategory,
+    is_visa_product_slot, postable_subcategories_for, range_facets_for, resolve_listing_type,
+    types_for,
 };
 use eno_classroom::llm_openai::{OpenAiConfig, open_ai_config};
 use eno_core::cx::Cx;
@@ -302,6 +303,10 @@ pub fn valid_shelf(answer: &Value) -> Option<Shelf> {
         return None;
     }
     let sub = word(answer.get("subcategory"));
+    // One the site takes no posts on is not filed under its category instead: the seller picks.
+    if !is_postable_subcategory(&category, Some(&sub), true) {
+        return None;
+    }
     let subcategory = postable_subcategories_for(&category, None, true)
         .iter()
         .any(|s| s.slug == sub)

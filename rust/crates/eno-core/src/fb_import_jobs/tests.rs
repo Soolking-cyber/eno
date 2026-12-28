@@ -119,6 +119,41 @@ async fn the_same_answers_and_rows_as_the_typescript() {
     assert_eq!(steps, 28);
 }
 
+/// Queued for more than a day: with a listing it goes to sorting, or stays when it moved lately; without one it is closed.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_queued_job_with_listings_is_not_closed_as_unread() {
+    let _turn = ONE_AT_A_TIME.lock().await;
+    let (db, mut admin) = throwaway().await;
+    for sql in [
+        r#"TRUNCATE "FacebookImportItem", "FacebookImportJob", "Profile" CASCADE"#,
+        r#"INSERT INTO "Profile" (id, "unsubscribeToken", "updatedAt") VALUES ('00000000-0000-4000-8000-00000000000a', 't', now())"#,
+        r#"INSERT INTO "FacebookImportJob" (id, "profileId", "fbName", "pictureShas", status, "createdAt", "updatedAt")
+           SELECT id, '00000000-0000-4000-8000-00000000000a', 'n', '{}', 'queued', '2025-06-14T10:00:00', moved::timestamp
+           FROM (VALUES ('full', '2025-06-14T10:00:00'), ('moving', '2025-06-15T11:00:00'), ('none', '2025-06-15T11:00:00')) v (id, moved)"#,
+        r#"INSERT INTO "FacebookImportItem" (id, "jobId", "fbItemId", raw, status, "updatedAt")
+           VALUES ('a', 'full', '1', '{}', 'raw', now()), ('b', 'moving', '2', '{}', 'raw', now())"#,
+    ] {
+        run(&mut admin, sql).await;
+    }
+    let swept = answer(&db, &json!(["sweep"])).await;
+    assert_eq!(swept, json!({ "timedOut": 1, "deleted": 0, "unstuck": 0 }));
+    let left: Vec<(String, String)> =
+        sqlx::query_as(r#"SELECT id, status FROM "FacebookImportJob" ORDER BY id"#)
+            .fetch_all(&mut admin)
+            .await
+            .unwrap();
+    let left: Vec<(&str, &str)> = left.iter().map(|(a, b)| (a.as_str(), b.as_str())).collect();
+    assert_eq!(
+        left,
+        [
+            ("full", "sorting"),
+            ("moving", "queued"),
+            ("none", "unavailable")
+        ]
+    );
+}
+
 /// An overlapping report moved the same listing into this import first: the unique index refuses, and that is no failure.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]

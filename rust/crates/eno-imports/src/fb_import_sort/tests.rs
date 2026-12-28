@@ -70,6 +70,17 @@ fn the_pure_functions_answer_as_the_typescript() {
 }
 
 #[test]
+fn a_shelf_without_posts_is_not_filed_one_level_up() {
+    for shelf in eno_base::taxonomy::POST_HIDDEN_ON_MARKETPLACE {
+        let (category, sub) = shelf.split_once('/').unwrap();
+        assert!(import_categories().contains(&category));
+        let of = |sub| valid_shelf(&json!({ "category": category, "subcategory": sub }));
+        assert_eq!(of(sub), None, "{shelf}");
+        assert_eq!(of("made-up").unwrap().subcategory_slug, None);
+    }
+}
+
+#[test]
 fn chips_as_the_typescript() {
     let mut seen = 0;
     for line in CHIPS.lines() {

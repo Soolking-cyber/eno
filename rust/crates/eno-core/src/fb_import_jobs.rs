@@ -414,8 +414,11 @@ pub async fn sweep_import_jobs(db: &Db, now: DbTime) -> Result<Swept, DbError> {
             .await
             .map(|done| done.rows_affected())
     };
+    // One with listings, queued again after a lost lease, is read on or sorted below.
     let timed_out = change(
-        r#"UPDATE "FacebookImportJob" SET status = 'unavailable', "updatedAt" = $2 WHERE status = 'queued' AND "createdAt" < $1"#,
+        r#"UPDATE "FacebookImportJob" j SET status = 'unavailable', "updatedAt" = $2
+           WHERE status = 'queued' AND "createdAt" < $1
+             AND NOT EXISTS (SELECT 1 FROM "FacebookImportItem" i WHERE i."jobId" = j.id)"#,
         gone,
     )
     .await?;

@@ -650,6 +650,78 @@ async fn one_accepted_offer_in_a_thread() {
     }
 }
 
+/// Four offers at once, then two at once with an answer to the one before: one stays open.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn one_open_offer_in_a_thread() {
+    let mut admin = PgConnection::connect(&url()).await.unwrap();
+    let config = DbConfig::new(&url()).unwrap().role_check(RoleCheck::Off);
+    let db = Db::connect(&config).await.unwrap();
+    sqlx::query("SELECT pg_advisory_lock(4711)::text")
+        .execute(&mut admin)
+        .await
+        .unwrap();
+    let recorded = include_str!("../tests/fixtures/gap-lib-4-db.jsonl");
+    let head: Value = serde_json::from_str(recorded.lines().next().unwrap()).unwrap();
+    run(&mut admin, &head["base"]).await;
+    let [buyer, seller]: [Uuid; 2] =
+        [1, 2].map(|n| Uuid::from_u128(0x0000_4000_8000_0000_0000_0000 + n));
+    let convo = ConvoForSend {
+        id: "c1".to_owned(),
+        buyer_profile_id: buyer,
+        seller_profile_id: Some(seller),
+        listing_id: None,
+        visa_application_id: None,
+    };
+    let offer = |by: Uuid, amount: f64| {
+        let (db, convo) = (db.clone(), convo.clone());
+        async move {
+            let opts = SendOpts {
+                kind: PlainKind::Offer,
+                offer_amount: Some(amount),
+                ..SendOpts::default()
+            };
+            send::<SendError, _>(&db, TxOptions::default(), &convo, by, "", opts, |_| {
+                Box::pin(async { Ok(()) })
+            })
+            .await
+            .unwrap()
+            .0
+        }
+    };
+    let open =
+        r#"SELECT count(*) FROM "Message" WHERE kind = 'offer' AND "offerStatus" = 'pending'"#;
+    for round in 0..20 {
+        run(&mut admin, &head["wipe"]).await;
+        run(
+            &mut admin,
+            &json!([format!(r#"INSERT INTO "Conversation" (id, "buyerProfileId", "sellerId", "sellerProfileId") VALUES ('c1', '{buyer}', 's', '{seller}')"#)]),
+        )
+        .await;
+        tokio::join!(
+            offer(buyer, 1.0),
+            offer(seller, 2.0),
+            offer(buyer, 3.0),
+            offer(seller, 4.0)
+        );
+        assert_eq!(number(&mut admin, open).await, 1, "round {round}");
+
+        let first = offer(buyer, 5.0).await;
+        let action = if round % 2 == 0 {
+            OfferAction::Accept
+        } else {
+            OfferAction::Decline
+        };
+        let (_, answered, _) = tokio::join!(
+            offer(buyer, 6.0),
+            answer(&db, &convo, seller, &first.id, action),
+            offer(seller, 7.0)
+        );
+        answered.unwrap();
+        assert_eq!(number(&mut admin, open).await, 1, "round {round}, answered");
+    }
+}
+
 /// A caller who leaves does not stop the send, and a stand-in for the push shows that the public door leads to the same place.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]

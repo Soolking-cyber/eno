@@ -236,6 +236,8 @@ struct Patterns {
     plain_name: Regex,
     /// A long run of digits, a link, an address, in ASCII lower case: with its flag `i` this engine takes ſ for an s, JavaScript does not.
     contact: Regex,
+    /// A scheme, `www.` or a domain, never an e-mail; in ASCII lower case too.
+    web_address: Regex,
     /// What a first name is not made of.
     not_a_name: Regex,
 }
@@ -244,9 +246,17 @@ static PATTERNS: LazyLock<Option<Patterns>> = LazyLock::new(|| {
     Some(Patterns {
         plain_name: Regex::with_flags(r"^[\p{L}\p{M}\p{N} &'’().,:|/+–-]+$", "u").ok()?,
         contact: Regex::new(r"\d{5,}|https?:|www\.|\.(com|vn|net|me)\b|@").ok()?,
+        web_address: Regex::new(r"^[^@]*(?:://|www\.|[a-z0-9-]\.[a-z]{2,}(?:[/?#:]|[^a-z0-9]*$))")
+            .ok()?,
         not_a_name: Regex::with_flags(r"[^\p{L}\p{M}'-]", "u").ok()?,
     })
 });
+
+fn is_web_address(word: &str) -> bool {
+    PATTERNS
+        .as_ref()
+        .is_none_or(|p| p.web_address.find(&word.to_ascii_lowercase()).is_some())
+}
 
 /// A group's name is the one text of a stranger that could reach a teacher, so it must be plainly a name.
 fn is_plain_name(name: &str) -> bool {
@@ -390,8 +400,14 @@ pub fn compose_dm(
     let mut blocks: Vec<String> = Vec::new();
     for it in items {
         let block = block(blocks.len() + 1, it);
-        // In a link the visa word may stand inside another word.
-        let barred = it.link.as_deref().is_some_and(has_visa_slug) || is_visa_worded(&block);
+        // In a web address the visa word may stand inside another word.
+        let apply = it.apply.as_deref().unwrap_or_default().split(is_space);
+        let mut addresses = it
+            .link
+            .as_deref()
+            .into_iter()
+            .chain(apply.filter(|word| is_web_address(word)));
+        let barred = addresses.any(has_visa_slug) || is_visa_worded(&block);
         blocks.push(block);
         if barred || utf16_len(&whole(&greeting, kind, &blocks)) > LONGEST_MESSAGE {
             blocks.pop();

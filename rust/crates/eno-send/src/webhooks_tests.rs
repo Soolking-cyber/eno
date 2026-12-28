@@ -399,3 +399,66 @@ async fn run(cx: &Cx, admin: &mut PgConnection, server: &StandIn, case: Case, li
     let theirs = theirs.map(|(path, event, data)| format!("{path} \"{event}\" {data}"));
     assert_eq!(sorted(ours.collect()), sorted(theirs.collect()), "{line}");
 }
+
+/// The fifteenth failure in a row switches the endpoint off, but not when a delivery arrives between the count and the switch: a trigger
+/// stands in for it.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_delivery_in_between_keeps_the_endpoint_on() {
+    let url = std::env::var("ENO_LIB67_DB").unwrap();
+    assert!(
+        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        "not a throwaway database"
+    );
+    let mut admin = PgConnection::connect(&url).await.unwrap();
+    let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
+    let cx = Cx {
+        db: Db::connect(&config).await.unwrap(),
+        fetch: Fetch::public().unwrap(),
+        bridge: Bridge::new("http://127.0.0.1:1", &"x".repeat(32)).unwrap(),
+        storage: None,
+        config: Arc::default(),
+    };
+    sqlx::raw_sql(
+        r#"INSERT INTO "Seller" (id, name) VALUES ('between-seller', 'x');
+           CREATE SCHEMA between_test;
+           CREATE FUNCTION between_test.arrived() RETURNS trigger LANGUAGE plpgsql AS
+             $$ BEGIN UPDATE "WebhookEndpoint" SET "failureCount" = 0 WHERE id = NEW.id; RETURN NULL; END $$;
+           CREATE TRIGGER arrived AFTER UPDATE ON "WebhookEndpoint" FOR EACH ROW
+             WHEN (NEW.id = 'between' AND NEW."failureCount" = 15 AND OLD."failureCount" = 14) EXECUTE FUNCTION between_test.arrived()"#,
+    )
+    .execute(&mut admin)
+    .await
+    .unwrap();
+    let mut left = Vec::new();
+    for (id, failures) in [("off", 14), ("on", 13), ("between", 14)] {
+        sqlx::query(
+            r#"INSERT INTO "WebhookEndpoint" (id, "sellerId", url, secret, "failureCount") VALUES ($1, 'between-seller', 'https://hooks.example/in', 's', $2)"#,
+        )
+        .bind(id)
+        .bind(failures)
+        .execute(&mut admin)
+        .await
+        .unwrap();
+        let hook = Arc::new(Hook {
+            id: id.to_owned(),
+            url: String::new(),
+            secret: String::new(),
+            events: "*".to_owned(),
+        });
+        record_failure(&cx, &hook, "HTTP 500".to_owned()).await;
+        let row: (bool, i32) = sqlx::query_as(
+            r#"DELETE FROM "WebhookEndpoint" WHERE id = $1 RETURNING enabled, "failureCount""#,
+        )
+        .bind(id)
+        .fetch_one(&mut admin)
+        .await
+        .unwrap();
+        left.push(row);
+    }
+    sqlx::raw_sql(r#"DROP TRIGGER arrived ON "WebhookEndpoint"; DROP SCHEMA between_test CASCADE; DELETE FROM "Seller" WHERE id = 'between-seller'"#)
+        .execute(&mut admin)
+        .await
+        .unwrap();
+    assert_eq!(left, [(false, 15), (true, 14), (true, 0)]);
+}

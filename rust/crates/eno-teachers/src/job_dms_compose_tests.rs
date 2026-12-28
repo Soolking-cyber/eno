@@ -133,6 +133,32 @@ fn pay_as_the_typescript() {
 }
 
 #[test]
+fn a_web_address_in_how_to_apply_is_read_as_the_link_is() {
+    let job = |(key, apply): (&str, &str)| DmItem {
+        key: key.to_owned(),
+        link: None,
+        apply: Some(apply.to_owned()),
+        ..item(0, "Teaching job — Hanoi")
+    };
+    let items = [
+        ("scheme", "Apply at https://example.com/immigration-jobs/12"),
+        ("bare", "Form: example.com/giay-phep/apply."),
+        ("host", "See www.tamtru-example.com"),
+        ("capitals", "See WWW.TamTru-Example.COM"),
+        ("clean", "Apply at https://example.com/jobs/12"),
+        ("email", "Send your CV to hr@residence-school.example"),
+        (
+            "words",
+            "Ask at the desk of Riverside Residence, District 7.",
+        ),
+    ]
+    .map(job);
+    let done = compose_dm(Some("Sam"), &items, DmKind::Jobs, false);
+    assert_eq!(done.skipped, ["scheme", "bare", "host", "capitals"]);
+    assert_eq!(done.included, ["clean", "email", "words"]);
+}
+
+#[test]
 fn messages_as_the_typescript() {
     let recorded = include_str!("../tests/fixtures/shared-lib_teachers_job-dms-1-compose.jsonl");
     assert!(replay(recorded, |_| true) > 100);

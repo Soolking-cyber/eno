@@ -160,8 +160,10 @@ async fn record_failure(cx: &Cx, hook: &Arc<Hook>, error: String) {
     let hook = hook.clone();
     let switched = cx.db.transaction(move |tx| {
         Box::pin(async move {
-            sqlx::query(r#"UPDATE "WebhookEndpoint" SET enabled = false WHERE id = $1"#)
+            // The count is read again: a delivery that arrived meanwhile has set it back.
+            sqlx::query(r#"UPDATE "WebhookEndpoint" SET enabled = false WHERE id = $1 AND "failureCount" >= $2"#)
                 .bind(&hook.id)
+                .bind(MAX_FAILURES)
                 .execute(&mut **tx)
                 .await?;
             Ok(())

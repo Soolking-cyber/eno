@@ -76,7 +76,7 @@
 {"people":[~46~"revoked"}~14~,"revoked"~85~
 {"people":[~46~"odd"},~39~~4~],~43~
 {"people":[~46~"odd"}~14~,"odd"~85~
-{"people":[{"id":~11~,"name":"Boom","status":"unverified"},~39~~12~~8~"2030-12-31"},"answer":"throws","left":[[~17~00:00.000Z"~0~"passport","declarationIp":"2001:db8::7"~36~~45~~40~]~3~],[]]}
+{"people":[{"id":~11~,"name":"Boom","status":"unverified"},~39~~12~~8~"2030-12-31"},"answer":"ok","left":[[~17~00:00.000Z"~0~"passport","declarationIp":"2001:db8::7"~36~~45~~40~]~3~],[]]}
 {"people":[~39~~12~~8~"2030-12-31"},"answer":"throws","left":[[],[~75~],[]]}
 {"people":[~39~~12~"B"~77~"x123 4567"~55~,"answer":"document_details_missing","left":[[],[~75~]~63~}
 {"account":""~61~"ok","left":[[~66~00:00.000Z"~15~~30~,"epassport_chip_signature_not_verified"],"checksPassed":["mrz_checksums","document_unexpired","document_valid_6_months"]~57~~19~~72~"ACD349"~83~,"mrzValid":true~64~""~55~~18~~45~~40~],~32~

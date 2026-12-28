@@ -13,6 +13,7 @@ use eno_base::{
     service_deal::{ReviewBasis, is_missing_relation, review_basis},
     storefront_avatar::storefront_avatar_url,
 };
+use eno_core::edition_scope::{EditionScope, RequestMemo, ScopeError, SellerFilter};
 use eno_core::live_storefront_sql;
 use eno_db::{Db, DbError, DbTime};
 use js_compat::url::encode_component;
@@ -502,15 +503,26 @@ macro_rules! review_sql {
                FROM "Review" r JOIN "Seller" s ON s.id = r."sellerId" LEFT JOIN "Profile" p ON p.id = s."ownerId"
                WHERE r.text <> '' AND "#,
             live_storefront_sql!(),
-            r#" ORDER BY r."createdAt" DESC, r.id DESC LIMIT 12"#
+            r#" AND ($1::text[] IS NULL OR s.id = ANY($1)) AND ($2::text[] IS NULL OR s.id <> ALL($2))
+               ORDER BY r."createdAt" DESC, r.id DESC LIMIT 12"#
         )
     };
 }
 
 /// ⛔ Only a missing column reads on without a change: after any other failure a confirmed rental would read "Verified buyer", so
 /// those rows lose what makes them verified too.
-async fn reviews(db: &Db) -> Result<Vec<HelpReview>, DbError> {
+async fn reviews(
+    db: &Db,
+    scope: &EditionScope,
+    memo: Option<&RequestMemo>,
+) -> Result<Vec<HelpReview>, ScopeError> {
+    let (only, never) = scope
+        .seller_scope(memo)
+        .await?
+        .map_or((None, None), |SellerFilter { r#in, not_in }| (r#in, not_in));
     let first = sqlx::query_as::<_, ReviewColumns>(review_sql!("r.basis"))
+        .bind(&only)
+        .bind(&never)
         .fetch_all(db)
         .await;
     let rows = match first {
@@ -518,8 +530,11 @@ async fn reviews(db: &Db) -> Result<Vec<HelpReview>, DbError> {
         Err(error) => {
             let missing = is_missing_relation(&DbError::from(error));
             let mut rows = sqlx::query_as::<_, ReviewColumns>(review_sql!("NULL::text"))
+                .bind(&only)
+                .bind(&never)
                 .fetch_all(db)
-                .await?;
+                .await
+                .map_err(DbError::from)?;
             if !missing {
                 for row in &mut rows {
                     row.conversation_id = None;
@@ -563,16 +578,18 @@ fn review_card(row: ReviewColumns) -> HelpReview {
     }
 }
 
-/// `loadHelpCenter`: three reads at the same time. Any failure fails the whole call, but the first read of the reviews.
+/// `loadHelpCenter`: three reads at the same time. The reviews are those of storefronts this site shows. Any failure fails the whole call, but the first read of the reviews.
 ///
 /// # Errors
-/// The database's.
+/// The database's, and those of [`EditionScope::seller_scope`].
 pub async fn load_help_center(
     db: &Db,
+    scope: &EditionScope,
+    memo: Option<&RequestMemo>,
     viewer: Option<Uuid>,
     media_base: Option<&str>,
     utc_year: i32,
-) -> Result<HelpCenterData, DbError> {
+) -> Result<HelpCenterData, ScopeError> {
     let viewer = viewer_or_nil(viewer);
     let answers = async {
         let rows = sqlx::query_as::<_, PostColumns>(post_sql!(
@@ -596,7 +613,8 @@ pub async fn load_help_center(
         .await?;
         serialize_posts(db, rows, viewer, media_base, utc_year).await
     };
-    let (answers, questions, reviews) = tokio::try_join!(answers, questions, reviews(db))?;
+    let posts = async { tokio::try_join!(answers, questions).map_err(ScopeError::from) };
+    let ((answers, questions), reviews) = tokio::try_join!(posts, reviews(db, scope, memo))?;
     Ok(HelpCenterData {
         answers,
         questions,

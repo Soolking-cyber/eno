@@ -1176,6 +1176,8 @@ where
             Box::pin(async move {
                 before(&mut *tx).await?;
                 if is_offer {
+                    // One offer after the other: of two at the same moment, each would counter only what it can see.
+                    tx.lock(&offers_lock(&draft.conversation_id)).await?;
                     counter_open_offers(tx, &draft.conversation_id).await?;
                 }
                 Ok::<_, E>(draft.post(tx).await?)
@@ -1222,6 +1224,11 @@ async fn quotable(
     .bind(conversation_id)
     .fetch_optional(db)
     .await?)
+}
+
+/// Held by whoever sends or accepts an offer of the thread. The TypeScript takes the same one.
+fn offers_lock(conversation_id: &str) -> LockKey {
+    LockKey::text(format!("offer-accept:{conversation_id}"))
 }
 
 /// Only the newest offer of a thread can be answered, whoever made the others.
@@ -1430,8 +1437,7 @@ async fn claim(
     if action == OfferAction::Accept {
         // One accepted offer in a thread. The look comes after the lock and in a statement of its own: only so it sees what the one who
         // held the lock before has saved.
-        tx.lock(&LockKey::text(format!("offer-accept:{}", convo.id)))
-            .await?;
+        tx.lock(&offers_lock(&convo.id)).await?;
         let taken: bool = sqlx::query_scalar(
             r#"SELECT EXISTS (SELECT 1 FROM "Message" WHERE "conversationId" = $1 AND "kind" = 'offer' AND "offerStatus" = 'accepted')"#,
         )
