@@ -132,7 +132,11 @@ pub trait PhotoTools: Send + Sync {
     fn for_check<'a>(&'a self, photo: &'a [u8]) -> BoxFuture<'a, Result<Vec<u8>, String>>;
 }
 
-/// The clients of the settings. ⚠️ The photo process (package P1) is not there yet, so a photo nobody has read stays unknown and waits.
+/// Whether [`Live::for_check`] prepares a photo. ⚠️ Not before the photo process (package P1): until then no model is offered either, because an
+/// account would pay for a read that cannot be made. A photo nobody has read stays unknown and waits.
+const PHOTO_PROCESS: bool = false;
+
+/// The clients of the settings.
 struct Live(Option<Ai>);
 
 impl PhotoTools for Live {
@@ -144,11 +148,15 @@ impl PhotoTools for Live {
     }
 }
 
+pub(crate) fn tools_of(clients: &GeminiClients) -> Arc<dyn PhotoTools> {
+    let ai = PHOTO_PROCESS.then(|| clients.get_gemini().cloned());
+    Arc::new(Live(ai.flatten()))
+}
+
 fn live(ctx: &Cx) -> Arc<dyn PhotoTools> {
     /// One set for the life of the process, as in the TypeScript.
     static CLIENTS: OnceLock<GeminiClients> = OnceLock::new();
-    let clients = CLIENTS.get_or_init(|| GeminiClients::new(AiEnv::new(ctx.config.clone())));
-    Arc::new(Live(clients.get_gemini().cloned()))
+    tools_of(CLIENTS.get_or_init(|| GeminiClients::new(AiEnv::new(ctx.config.clone()))))
 }
 
 #[must_use]

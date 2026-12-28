@@ -854,3 +854,6 @@ fn parse_images(stored: &str) -> Vec<String> {
 #[cfg(test)]
 #[path = "shared_lib_3_db_tests.rs"]
 mod db_tests;
+#[cfg(test)]
+#[path = "listing_photo_tests.rs"]
+mod tests;

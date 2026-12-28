@@ -76,3 +76,133 @@ pub async fn refuse_objectionable(
     }
     true
 }
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use eno_db::sqlx::{self, AssertSqlSafe, Connection, PgConnection};
+    use eno_db::{DbConfig, RoleCheck};
+    use serde_json::{Value, json};
+
+    use super::*;
+
+    #[test]
+    fn the_key_of_a_counter() {
+        let key = ugc_filter_counter_key(
+            "2026-10-05",
+            Edition::Marketplace,
+            UgcSurface::HelpPost,
+            SevereCategory::Slur,
+        );
+        assert_eq!(key, "ugc-filter:2026-10-05:marketplace:help-post:slur");
+    }
+
+    /// `oracle/db.ts` counted one refusal at each of these moments.
+    #[test]
+    fn the_day_turns_at_midnight_in_vietnam() {
+        let mut n = 0;
+        for case in cases(include_str!("../tests/fixtures/shared-lib-63-db.jsonl")) {
+            if case["kind"] == "day" {
+                let ms = case["ms"].as_f64().unwrap();
+                let day = iso_day(ms, Zone::Vietnam).unwrap();
+                assert!(
+                    case["key"].as_str().unwrap().contains(&format!(":{day}:")),
+                    "{case}"
+                );
+                n += 1;
+            }
+        }
+        assert!(n >= 4);
+    }
+
+    /// `SHARED_LIB_63_DB="$(fleetdb shared-lib-63)"`: a throwaway database with the site's tables, which are emptied.
+    async fn database() -> (Db, PgConnection) {
+        let url = std::env::var("SHARED_LIB_63_DB").unwrap();
+        assert!(
+            url.contains("@127.0.0.1:5571/eno_gate_u_"),
+            "not a throwaway database"
+        );
+        let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
+        (
+            Db::open(&config).unwrap(),
+            PgConnection::connect(&url).await.unwrap(),
+        )
+    }
+
+    /// The rows `oracle/db.ts` wrote.
+    async fn seed(admin: &mut PgConnection, case: &Value) {
+        let mut sql = r#"SET session_replication_role = replica; TRUNCATE "Profile","Seller","Listing","Conversation","Notification","ForumUserBlock","Category",kv_store CASCADE"#.to_owned();
+        for statement in case["sql"].as_array().unwrap() {
+            sql.push(';');
+            sql.push_str(statement.as_str().unwrap());
+        }
+        sqlx::raw_sql(AssertSqlSafe(sql))
+            .execute(admin)
+            .await
+            .unwrap();
+    }
+
+    fn cases(kept: &str) -> Vec<Value> {
+        let full = std::env::var("SHARED_LIB_63_FULL")
+            .map(|dir| std::fs::read_to_string(format!("{dir}/db.jsonl")).unwrap());
+        full.unwrap_or_else(|_| kept.to_owned())
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect()
+    }
+
+    #[tokio::test]
+    #[ignore = "needs a throwaway database"]
+    async fn as_typescript_on_an_equal_store() {
+        let (db, mut admin) = database().await;
+        let (mut refused, mut broken) = (0, 0);
+        for case in cases(include_str!("../tests/fixtures/shared-lib-63-db.jsonl")) {
+            let away = case["kind"] == "ugc-broken";
+            if case["kind"] != "ugc" && !away {
+                continue;
+            }
+            seed(&mut admin, &case).await;
+            if away {
+                let sql = "ALTER FUNCTION kv_incrby(text,bigint,int) RENAME TO kv_away";
+                sqlx::raw_sql(sql).execute(&mut admin).await.unwrap();
+                broken += 1;
+            }
+            let gates = case["env"]["NEXT_PUBLIC_APP_REVIEW_GATES"].as_str();
+            let gates = ReviewGates::parse(gates.unwrap_or_default());
+            let mut got = Vec::new();
+            for call in case["calls"].as_array().unwrap() {
+                let Some(texts) = call[0]["texts"].as_array() else {
+                    continue;
+                };
+                let texts: Vec<_> = texts.iter().map(Value::as_str).collect();
+                let surface = [
+                    UgcSurface::Chat,
+                    UgcSurface::Review,
+                    UgcSurface::HelpComment,
+                    UgcSurface::HelpPost,
+                ]
+                .into_iter()
+                .find(|s| call[0]["surface"] == s.as_str())
+                .unwrap();
+                let answer =
+                    refuse_objectionable(&db, &gates, Edition::Marketplace, surface, &texts).await;
+                refused += usize::from(answer);
+                got.push(json!([call[0], answer]));
+            }
+            if away {
+                let sql = "ALTER FUNCTION kv_away(text,bigint,int) RENAME TO kv_incrby";
+                sqlx::raw_sql(sql).execute(&mut admin).await.unwrap();
+            }
+            let left: Vec<(String, Value, i32)> = sqlx::query_as(
+                r#"SELECT regexp_replace(key, '\d{4}-\d\d-\d\d', 'DAY'), value, round(extract(epoch FROM expires_at - now()) / 60)::int
+                    FROM kv_store ORDER BY key COLLATE "C""#,
+            )
+            .fetch_all(&mut admin)
+            .await
+            .unwrap();
+            got.push(json!(["counters", left]));
+            assert_eq!(Value::Array(got), case["calls"], "{}", case["env"]);
+        }
+        assert!(refused > 5 && broken > 0, "{refused} {broken}");
+    }
+}

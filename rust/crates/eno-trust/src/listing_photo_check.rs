@@ -69,7 +69,19 @@ pub struct PhotoFacts {
 /// None for anything that is not the whole answer in the known words: half an answer decides nothing.
 #[must_use]
 pub fn parse_photo_facts(raw: &Value) -> Option<PhotoFacts> {
-    let mut facts = PhotoFacts::deserialize(raw.as_object().map(|_| raw)?).ok()?;
+    // serde would also read a list as the fields in their order, and an object with one key as the word that is its key.
+    let fields = raw.as_object()?;
+    let is_text = |name: &str| fields.get(name).is_some_and(Value::is_string);
+    if !["kind", "promotes", "overlayText"].into_iter().all(is_text)
+        || !fields
+            .get("contact")?
+            .as_array()?
+            .iter()
+            .all(Value::is_string)
+    {
+        return None;
+    }
+    let mut facts = PhotoFacts::deserialize(raw).ok()?;
     let mut once: Vec<ContactKind> = Vec::with_capacity(facts.contact.len());
     for kind in facts.contact {
         if !once.contains(&kind) {
@@ -433,3 +445,7 @@ pub fn partner_photo_exempt(partner: bool, owner_email: Option<&str>) -> bool {
 pub fn flyer_rule_for(cat: &str) -> bool {
     cat != "jobs"
 }
+
+#[cfg(test)]
+#[path = "listing_photo_check_tests.rs"]
+mod tests;

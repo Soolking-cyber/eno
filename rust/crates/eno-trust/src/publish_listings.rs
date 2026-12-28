@@ -20,8 +20,7 @@ use crate::licence_check::LicenceError;
 use crate::licence_stamp::{LICENCE_HELD_NOTE, push_licence_cleared};
 use crate::listing_photo_hold::PHOTO_HELD_NOTE;
 
-// The recording answers these five by a listing's id, so the tests do too. ⚠️ `photo_held_ids` and `photo_pass_soon` have no body yet
-// (shared:lib#27).
+// The recording answers these five by a listing's id, so the tests do too.
 #[cfg(test)]
 use tests::neighbours::{
     licence_blocked_ids, partition_by_identity_gate, photo_held_ids, photo_pass_soon, settle_holds,

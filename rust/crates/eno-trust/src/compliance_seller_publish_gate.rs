@@ -344,3 +344,7 @@ pub async fn claim_guest_storefront(
         held,
     })
 }
+
+#[cfg(test)]
+#[path = "compliance_2_tests.rs"]
+mod tests;

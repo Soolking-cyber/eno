@@ -55,6 +55,10 @@ pub async fn is_photo_desk_seller(ctx: &Cx, seller_id: &str) -> Result<bool, Err
             emails.push(email);
         }
     }
+    // No address, no question: also when the database cannot answer.
+    if emails.is_empty() {
+        return Ok(false);
+    }
     Ok(desk_ids(&ctx.db, emails).await?.contains(seller_id))
 }
 

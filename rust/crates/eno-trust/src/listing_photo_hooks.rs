@@ -70,3 +70,7 @@ pub fn photo_pass_soon(ctx: &Cx, ids: Vec<String>, lane: PhotoCheckLane) {
             }
         });
 }
+
+#[cfg(test)]
+#[path = "listing_photo_hooks_tests.rs"]
+mod tests;

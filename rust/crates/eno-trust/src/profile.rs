@@ -25,3 +25,27 @@ pub fn provider_avatar_url(v: &Value) -> Option<&str> {
         .is_some_and(|before| before.is_empty() || before.ends_with('.'));
     (plain && google).then_some(raw)
 }
+
+#[cfg(test)]
+mod tests {
+    use super::provider_avatar_url;
+    use serde_json::{Value, json};
+
+    /// `[value, kept]`, from the TypeScript.
+    #[test]
+    fn as_typescript() -> serde_json::Result<()> {
+        let lines = include_str!("../tests/fixtures/shared-lib-42-avatar.jsonl").lines();
+        let mut kept_ones = 0;
+        for line in lines {
+            let (value, kept): (Value, bool) = serde_json::from_str(line)?;
+            let want = value.as_str().filter(|_| kept);
+            assert_eq!(provider_avatar_url(&value), want, "{line}");
+            kept_ones += usize::from(kept);
+        }
+        assert!(kept_ones > 8, "{kept_ones}");
+        assert!(
+            provider_avatar_url(&json!({ "url": "https://lh3.googleusercontent.com/a" })).is_none()
+        );
+        Ok(())
+    }
+}

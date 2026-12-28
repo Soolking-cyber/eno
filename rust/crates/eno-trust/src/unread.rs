@@ -13,6 +13,7 @@ use serde::Serialize;
 use uuid::Uuid;
 
 use crate::compliance_identity_holds::edition_scope;
+
 use crate::user_blocks::blocked_conversation_ids;
 
 const LIVE_FOR_BUYER_SQL: &str =
@@ -132,4 +133,135 @@ pub async fn badge_count_for(ctx: &Cx, me: Uuid) -> Option<i64> {
         .await
         .ok()
         .map(|totals| totals.total)
+}
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use std::sync::Arc;
+    use std::time::Duration;
+
+    use eno_bridge::Bridge;
+    use eno_core::cx::Config;
+    use eno_db::sqlx::{AssertSqlSafe, Connection, PgConnection};
+    use eno_db::{Db, DbConfig, RoleCheck};
+    use eno_fetch::Fetch;
+    use serde_json::{Value, json};
+
+    use super::*;
+
+    /// `SHARED_LIB_63_DB="$(fleetdb shared-lib-63)"`: a throwaway database with the site's tables, which are emptied.
+    async fn database() -> (Db, PgConnection) {
+        let url = std::env::var("SHARED_LIB_63_DB").unwrap();
+        assert!(
+            url.contains("@127.0.0.1:5571/eno_gate_u_"),
+            "not a throwaway database"
+        );
+        let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
+        (
+            Db::open(&config).unwrap(),
+            PgConnection::connect(&url).await.unwrap(),
+        )
+    }
+
+    /// The rows `oracle/db.ts` wrote.
+    async fn seed(admin: &mut PgConnection, case: &Value) {
+        let mut sql = r#"SET session_replication_role = replica; TRUNCATE "Profile","Seller","Listing","Conversation","Notification","ForumUserBlock","Category",kv_store CASCADE"#.to_owned();
+        for statement in case["sql"].as_array().unwrap() {
+            sql.push(';');
+            sql.push_str(statement.as_str().unwrap());
+        }
+        sqlx::raw_sql(AssertSqlSafe(sql))
+            .execute(admin)
+            .await
+            .unwrap();
+    }
+
+    fn cases(kept: &str) -> Vec<Value> {
+        let full = std::env::var("SHARED_LIB_63_FULL")
+            .map(|dir| std::fs::read_to_string(format!("{dir}/db.jsonl")).unwrap());
+        full.unwrap_or_else(|_| kept.to_owned())
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect()
+    }
+
+    async fn answers(cx: &Cx, me: Uuid, desk: bool) -> Value {
+        let badge = badge_count_for(cx, me).await;
+        let totals = unread_totals(cx, None, me, desk).await;
+        match conversation_unread(cx, None, me, desk).await {
+            Ok(conversations) => json!([conversations, totals.unwrap(), badge]),
+            // An owner of the allow-list has no shop: the edition's scope refuses.
+            Err(UnreadError::Scope(_)) if totals.is_err() && badge.is_none() => json!("error"),
+            Err(error) => json!(error.to_string()),
+        }
+    }
+
+    /// Deletes to the millisecond, blocks, staff, an allow-list of shops, the desk's own threads, and tables that are away.
+    #[tokio::test]
+    #[ignore = "needs a throwaway database"]
+    async fn as_typescript_on_equal_rows() {
+        let (db, mut admin) = database().await;
+        let (mut n, mut broken) = (0, 0);
+        for case in cases(include_str!("../tests/fixtures/shared-lib-63-db.jsonl")) {
+            let env = case["env"].as_object().into_iter().flatten();
+            let env = env.map(|(k, v)| (k.clone(), v.as_str().unwrap().to_owned()));
+            let cx = Cx {
+                db: db.clone(),
+                fetch: Fetch::public().unwrap(),
+                bridge: Bridge::new("http://127.0.0.1:9", &"b".repeat(40)).unwrap(),
+                storage: None,
+                config: Arc::new(Config::new(env)),
+            };
+            if case["kind"] == "broken" {
+                seed(&mut admin, &case).await;
+                let table = case["table"].as_str().unwrap();
+                let away = format!(r#"ALTER TABLE "{table}" RENAME TO away"#);
+                sqlx::raw_sql(AssertSqlSafe(away))
+                    .execute(&mut admin)
+                    .await
+                    .unwrap();
+                let me = Uuid::parse_str("00000000-0000-4000-8000-000000000001").unwrap();
+                let totals = unread_totals(&cx, None, me, false).await;
+                let badge = badge_count_for(&cx, me).await;
+                let back = format!(r#"ALTER TABLE away RENAME TO "{table}""#);
+                sqlx::raw_sql(AssertSqlSafe(back))
+                    .execute(&mut admin)
+                    .await
+                    .unwrap();
+                let totals = totals.map_or(json!("error"), |totals| json!(totals));
+                assert_eq!(json!([totals, badge]), case["out"], "{case}");
+                broken += 1;
+            }
+            if case["kind"] != "unread" {
+                continue;
+            }
+            seed(&mut admin, &case).await;
+            for call in case["calls"].as_array().unwrap() {
+                let me = Uuid::parse_str(call[0]["me"].as_str().unwrap()).unwrap();
+                let got = answers(&cx, me, call[0]["desk"] == true).await;
+                assert_eq!(got, call[1], "{} {} {}", call[0], case["env"], case["sql"]);
+                n += 1;
+            }
+        }
+        assert!(n >= 40 && broken > 3, "{n} {broken}");
+    }
+
+    #[tokio::test]
+    async fn no_database_no_badge() {
+        let config = DbConfig::new("postgresql://nobody@127.0.0.1:9/none").unwrap();
+        let settings = [("NEXT_PUBLIC_ENO_EDITION", "marketplace")];
+        let cx = Cx {
+            db: Db::open(&config).unwrap(),
+            fetch: Fetch::public().unwrap(),
+            bridge: Bridge::new("http://127.0.0.1:9", &"b".repeat(40)).unwrap(),
+            storage: None,
+            config: Arc::new(Config::new(
+                settings.map(|(k, v)| (k.to_owned(), v.to_owned())),
+            )),
+        };
+        let badge = badge_count_for(&cx, Uuid::nil());
+        let badge = tokio::time::timeout(Duration::from_secs(60), badge).await;
+        assert_eq!(badge.unwrap(), None);
+    }
 }

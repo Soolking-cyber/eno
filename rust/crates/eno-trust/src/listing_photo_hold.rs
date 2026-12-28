@@ -63,3 +63,55 @@ pub fn not_photo_held_sql(alias: &str) -> Result<String, BadAlias> {
         r#"{alias}"verificationNotes" IS DISTINCT FROM '{PHOTO_HELD_NOTE}'"#
     ))
 }
+
+#[cfg(test)]
+#[allow(clippy::unwrap_used)]
+mod tests {
+    use super::*;
+    use serde_json::json;
+
+    /// The four fields that are read; TypeScript hands on the others too.
+    fn read_fields(photo: &Value) -> Value {
+        let mut read =
+            json!({ "i": photo["i"].as_f64(), "url": photo["url"], "key": photo["key"] });
+        if let Some(rule) = photo.get("rule") {
+            read["rule"] = rule.clone();
+        }
+        read
+    }
+
+    #[test]
+    fn as_the_typescript() {
+        let recorded = include_str!("../tests/fixtures/shared-lib-27-photo.jsonl");
+        let mut n = 0;
+        for line in recorded.lines() {
+            let case: Value = serde_json::from_str(line).unwrap();
+            let (given, expected) = (&case[1], &case[2]);
+            match case[0].as_str() {
+                Some("stripped") => {
+                    n += 1;
+                    let got = stripped_photos_of(given);
+                    assert_eq!(got.is_none(), expected.is_null(), "{line}");
+                    let Some(got) = got else { continue };
+                    assert_eq!(json!(got.before), expected[0], "{line}");
+                    let photos = expected[1].as_array().unwrap();
+                    assert_eq!(got.removed.len(), photos.len(), "{line}");
+                    for (got, photo) in got.removed.iter().zip(photos) {
+                        // No list has so many photos: the place is kept as a whole number of 64 bits.
+                        if photo["i"].as_f64().unwrap() < 1e15 {
+                            assert_eq!(read_fields(&json!(got)), read_fields(photo), "{line}");
+                        }
+                    }
+                }
+                Some("alias") => {
+                    n += 1;
+                    let got = not_photo_held_sql(given.as_str().unwrap());
+                    let got = got.unwrap_or_else(|error| error.to_string());
+                    assert_eq!(Some(got.as_str()), expected.as_str(), "{line}");
+                }
+                _ => {}
+            }
+        }
+        assert!(n > 20, "{n}");
+    }
+}
