@@ -4,8 +4,10 @@ mod counters;
 mod documents;
 mod health;
 mod own_reads;
+mod partner_reads;
 mod public_reads;
 mod serve;
+mod to_next;
 
 use std::{any::Any, sync::Arc};
 
@@ -26,6 +28,7 @@ use tower_http::catch_panic::CatchPanicLayer;
 pub use counters::{Counters, counters};
 pub use health::probe;
 pub use own_reads::{OwnReads, own_reads};
+pub use partner_reads::{PartnerReads, partner_reads};
 pub use serve::{DRAIN_LIMIT, Stopped, listen_addr, serve};
 
 /// Set by the image build. `dev` on a developer's machine.
@@ -109,6 +112,7 @@ pub struct Pilot {
     reads: public_reads::Settings,
     counters: Option<Counters>,
     own: Option<OwnReads>,
+    partner: Option<PartnerReads>,
 }
 
 /// `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has; it runs without either, and so does this.
@@ -129,6 +133,7 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
         reads: public_reads::Settings::new(&var),
         counters: counters::or_none(&var),
         own: own_reads::or_none(&var),
+        partner: partner_reads::or_none(&var),
     })
 }
 
@@ -137,7 +142,7 @@ fn documents_of_next() -> Router {
     use eno_account::routes::native_promo_slides;
     use eno_agents::routes::{md_auth, md_pricing};
     use eno_pages::routes::{ads_txt, app, app_ads_txt, openapi_json, robots_txt, schemamap_xml};
-    use eno_partner::routes::v1_openapi_json;
+    use eno_partner::routes::{v1_openapi_json, v1_sandbox_openapi_json};
 
     Router::new()
         .merge(robots_txt::routes())
@@ -145,6 +150,7 @@ fn documents_of_next() -> Router {
         .merge(app_ads_txt::routes())
         .merge(openapi_json::routes())
         .merge(v1_openapi_json::routes())
+        .merge(v1_sandbox_openapi_json::routes())
         .merge(schemamap_xml::routes())
         .merge(app::routes())
         .merge(md_auth::routes())
@@ -168,6 +174,11 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
         }
         if let Some(own) = pilot.own {
             ported = ported.merge(own.routes(db));
+        }
+        match pilot.partner.map(|partner| partner.routes(db)) {
+            Some(Ok(partner)) => ported = ported.merge(partner),
+            Some(Err(error)) => tracing::error!(%error, "the reads of partners are not mounted"),
+            None => {}
         }
         match pilot.counters.map(|counters| counters.routes(db)) {
             Some(Ok(counters)) => ported = ported.merge(counters),

@@ -1263,6 +1263,7 @@ dependencies = [
  "eno-guard",
  "eno-listings",
  "eno-metrics",
+ "eno-oauth",
  "eno-pages",
  "eno-partner",
  "eno-schools",

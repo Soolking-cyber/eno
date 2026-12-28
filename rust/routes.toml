@@ -465,6 +465,40 @@ paths = ["/api/brands/{slug}/models"]
 probe = "/api/brands/apple/models"
 probe_has = '"models":\[\{"model":'
 
+# --- Partners and AI agents, group 3 ---
+# The description of the sandbox. The sandbox itself signs with a key that this service does not have.
+[[group]]
+name = "openapi-sandbox"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/sandbox/openapi.json"]
+probe = "/api/v1/sandbox/openapi.json"
+probe_has = '^x-sandbox: true$'
+
+# What an API key reads. Behind a switch of its own, ENO_RS_PARTNER_KEYS (crates/eno-server/src/partner_reads.rs): each call notes when the key
+# was last used. An access token is handed on to Next, for which the server's eno-rs-location.conf must have `@eno_rs_to_next`. The probe
+# carries a key that nobody has (eno-route.sh), so the refusal shows that keys can be looked up; nothing but the limiter's row is written.
+[[group]]
+name = "partner-shop"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/shop"]
+probe = "/api/v1/shop"
+probe_status = 401
+probe_has = 'Invalid or revoked API key'
+
+[[group]]
+name = "partner-webhooks"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/webhooks"]
+probe = "/api/v1/webhooks"
+probe_status = 401
+probe_has = 'Invalid or revoked API key'
+
 # --- The counters (launch wave L2) ---
 # Beacons: a page sends them and reads no answer, except the footer, which shows the four numbers of `site-stats`. No probe: there is no
 # GET. They are in the container only with ENO_RS_COUNT_BEACONS=true and the settings of crates/eno-server/src/counters.rs, so `on` refuses

@@ -352,6 +352,8 @@ const READS: Record<string, string[]> = {
   'sitemap-listings': ['i18n.json'],
   'listings-map': ['district-words.json', 'feed.json', 'geo.json', 'geo-places.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'rever-buildings.json', 'school-logos.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   'brand-models': ['small-lists.json'],
+  // Partners and AI agents.
+  'openapi-sandbox': ['openapi-sandbox.json'], 'partner-shop': [], 'partner-webhooks': [],
   // Launch wave L2.
   'csp-report': [], 'signup-prompt': [], 'site-stats': [],
   'track-view': ['i18n.json', 'languages.json', 'language-names.json'],

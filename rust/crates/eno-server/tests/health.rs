@@ -4,7 +4,9 @@ use axum::{
     http::{Request, StatusCode},
 };
 use eno_guard::Guard;
-use eno_server::{BUILD_SHA, Pilot, app, counters, database, own_reads, pilot, settings};
+use eno_server::{
+    BUILD_SHA, Pilot, app, counters, database, own_reads, partner_reads, pilot, settings,
+};
 use tower::ServiceExt;
 
 const SECRET: &str = "s3cret";
@@ -113,6 +115,7 @@ fn everything() -> axum::Router {
         "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
         "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
+        "ENO_RS_PARTNER_KEYS" => Some("on".to_owned()),
         _ => counters_env(name),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
@@ -290,6 +293,31 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
     }
 }
 
+/// A key's reads save when it was last used, so they have a switch of their own.
+#[test]
+fn the_reads_of_partners_wait_for_their_switch() {
+    let with = |switch: Option<&'static str>, site: Option<&'static str>| {
+        partner_reads(move |name| match name {
+            "ENO_RS_PARTNER_KEYS" => switch.map(str::to_owned),
+            "NEXT_PUBLIC_APP_URL" => site.map(str::to_owned),
+            _ => None,
+        })
+    };
+    let site = Some("https://eno.vn");
+    assert!(with(Some("on"), site).unwrap().is_some());
+    for off in [None, Some(""), Some("off")] {
+        assert!(with(off, site).unwrap().is_none(), "{off:?}");
+    }
+    for (switch, site, named) in [
+        (Some("true"), site, "ENO_RS_PARTNER_KEYS"),
+        (Some("on"), None, "NEXT_PUBLIC_APP_URL"),
+        (Some("on"), Some(""), "NEXT_PUBLIC_APP_URL"),
+    ] {
+        let error = with(switch, site).err().unwrap();
+        assert!(error.contains(named), "{error}");
+    }
+}
+
 #[tokio::test]
 async fn a_route_that_lacks_what_it_needs_is_not_here() {
     let bare = || app(guard(), ours(), None).unwrap();
@@ -304,6 +332,7 @@ async fn a_route_that_lacks_what_it_needs_is_not_here() {
             "/app-ads.txt",
             "/openapi.json",
             "/api/v1/openapi.json",
+            "/api/v1/sandbox/openapi.json",
             "/schemamap.xml",
             "/app",
             "/auth.md",

@@ -23,6 +23,7 @@ eno-geo = { path = "../eno-geo" }
 eno-guard = { path = "../eno-guard" }
 eno-listings = { path = "../eno-listings" }
 eno-metrics = { path = "../eno-metrics" }
+eno-oauth = { path = "../eno-oauth" }
 eno-pages = { path = "../eno-pages" }
 eno-partner = { path = "../eno-partner" }
 eno-schools = { path = "../eno-schools" }

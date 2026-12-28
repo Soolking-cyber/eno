@@ -18,6 +18,8 @@ const LISTINGS = 'rust/crates/eno-listings/src/routes'
 const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
   'linked-seller', 'price-unit', 'rental-facts', 'serialize', 'stale', 'storefront-avatar', 'translate'].map((name) => `src/lib/${name}.ts`)
 const V1_STATUS = ['src/app/api/v1/status/route.ts', ...['api/auth', 'api/discovery-links', 'api/oauth', 'api/respond', 'client-ip', 'edition'].map((name) => `src/lib/${name}.ts`)]
+/** Who calls with an API key, and how the partner API answers. */
+const KEYS = ['api/auth', 'api/discovery-links', 'api/respond', 'client-ip'].map((name) => `src/lib/${name}.ts`)
 /** Who asks, and what decides which threads a person is shown. */
 const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch'].map((name) => `src/lib/${name}.ts`)
 const THREADS = ['app-review-gates', 'edition', 'edition-scope', 'support-thread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
@@ -101,6 +103,10 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/listings/map': { route: 'api/listings/map', rust: `${CRATES}/eno-schools/src/routes/listings_map.rs`, only: [...CARDS, 'src/app/api/listings/feed-query.ts',
     ...['app-review-gates', 'district-canonical', 'district-query', 'geo', 'geo-radius', 'listing-map-glyph', 'map-area', 'map-points', 'schools/job-logos', 'schools/job-match', 'schools/logic', 'search-match', 'search-synonyms', 'ward-areas'].map((name) => `src/lib/${name}.ts`)] },
   '/api/brands/{slug}/models': { route: 'api/brands/[slug]/models', rust: `${LISTINGS}/brands_slug_models.rs`, only: ['src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/eno-run-sellers.ts'] },
+  // Partners and AI agents.
+  '/api/v1/sandbox/openapi.json': { route: 'api/v1/sandbox/openapi.json', rust: `${CRATES}/eno-partner/src/routes/v1_sandbox_openapi_json.rs`, only: [] },
+  '/api/v1/shop': { route: 'api/v1/shop', rust: `${CRATES}/eno-partner/src/routes/v1_shop.rs`, only: [...KEYS, 'src/lib/storefront-gone.ts'] },
+  '/api/v1/webhooks': { route: 'api/v1/webhooks', rust: `${CRATES}/eno-partner/src/routes/v1_webhooks.rs`, only: KEYS },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
   '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },

@@ -63,6 +63,16 @@ methods = ["GET"]
 paths = ["/api/picky"]
 probe = "/api/picky"
 probe_has = 'x-count: [1-9]|"good": *true|\\$\\(touch [a-z]+\\) \\*'
+
+[[group]]
+name = "partner"
+owner = "test"
+on = true
+methods = ["GET"]
+paths = ["/api/v1/shop"]
+probe = "/api/v1/shop"
+probe_status = 401
+probe_has = "Invalid or revoked"
 """
 
 # Next or Rust: the same answer but for `x-stub`. Every request is written down as it arrived.
@@ -81,7 +91,7 @@ class H(socketserver.StreamRequestHandler):
         with open(log, "a") as f: f.write(json.dumps([name, method, path, headers, len(body)]) + "\n")
         if method == "PROBE":
             # As axum does for a path it has.
-            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD"}.get(path)
+            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD", "/api/v1/shop": "GET,HEAD"}.get(path)
             if os.path.exists(log + "." + name + ".read-only"): allow = "GET,HEAD"
             if os.path.exists(log + "." + name + ".no-x") and path.endswith("/x"): allow = None
             if headers.get("x-eno-edge") != "''' + SECRET + r'''" or not allow: self.wfile.write(b"HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\n\r\n")
@@ -92,13 +102,18 @@ class H(socketserver.StreamRequestHandler):
         trouble = open(log + "." + name + ".trouble").read() if os.path.exists(log + "." + name + ".trouble") else ""
         if trouble == "silent" or (trouble == "silent reads" and method in ("GET", "HEAD")): time.sleep(60); return
         if trouble == "slow": time.sleep(2.5)
+        if name != "next" and "x-hand-on" in headers:
+            self.wfile.write(b"HTTP/1.1 200 OK\r\nx-accel-redirect: @eno_rs_to_next\r\ncontent-length: 0\r\nconnection: close\r\n\r\n")
+            return
         api = path.startswith("/api")
         status = "200 OK"
         if headers.get("origin", "https://eno.vn") != "https://eno.vn" or (api and headers.get("x-eno-edge") != "''' + SECRET + r'''"): status = "403 Forbidden"
         elif path == "/api/hang" and name != "next": return
         elif os.path.exists(log + "." + name + ".404"): status = "404 Not Found"
+        if path == "/api/v1/shop" and status == "200 OK": status = "401 Unauthorized"
         if trouble[:1].isdigit() and status == "200 OK": status = trouble + " Trouble"
         text = name
+        if path == "/api/v1/shop": text = "Invalid or revoked API key." if headers.get("authorization", "") == "Bearer eno_live_" + "0" * 32 else "Missing API key."
         if path == "/api/picky" and "x-real-ip" in headers and os.path.exists(log + "." + name + ".picky-nginx"): text = open(log + "." + name + ".picky-nginx").read()
         elif path == "/api/picky" and os.path.exists(log + "." + name + ".picky"): text = open(log + "." + name + ".picky").read()
         extra = text.partition("|")[0] + "\\r\\n" if "|" in text else ""
@@ -219,7 +234,7 @@ class Route(unittest.TestCase):
         # Longer than a held visitor of these tests; the test of a silent server makes it shorter.
         cls.location = local((HERE / "eno-rs-location.conf").read_text())
         assert cls.location.count("proxy_read_timeout 15s;") == 1
-        assert cls.location.count("proxy_read_timeout 240s;") == 2   # writes, and the bridge
+        assert cls.location.count("proxy_read_timeout 240s;") == 3   # writes, the bridge, and what Rust hands on
         cls.write_location("60s")
         site = (NGINX_DIR / "eno.conf").read_text()
         # The two lines of README.md are in it, in the server eno.vn alone.
@@ -465,6 +480,42 @@ class Route(unittest.TestCase):
         finally:
             self.start("rust-a", 43003)
         self.assertEqual(self.who("GET", "/api/demo"), "rust-a")
+
+    def test_what_rust_hands_on_reaches_next_as_it_came(self):
+        body = b"x" * 300_000   # more than nginx keeps in memory
+        sent = {"X-Hand-On": "1", "Authorization": "Bearer one", "Content-Type": "application/json"}
+        asked = [("GET", None), ("POST", b"{}"), ("POST", body), ("DELETE", None)]
+        plain = [self.ask(method, "/api/demo?a=%20b", body=what, **sent) for method, what in asked]
+        self.switch("on", "demo")
+        self.switch("on", "demo-write")
+        self.log.write_text("")
+        for (method, what), direct in zip(asked, plain):
+            with self.subTest(method=method, size=len(what or b"")):
+                self.assertEqual(self.ask(method, "/api/demo?a=%20b", body=what, **sent), direct)
+                self.assertEqual(dict(direct[1])["x-stub"], "next")
+        # Each came to Rust and then to Next, the same but for the connection.
+        seen = self.requests()
+        self.assertEqual([r[0] for r in seen], ["rust-a", "next"] * len(asked))
+        for first, then in zip(seen[::2], seen[1::2]):
+            self.assertEqual(first[1:], then[1:])
+        self.assertEqual([r[4] for r in seen[1::2]], [len(what or b"") for _, what in asked])
+        self.assertEqual({r[3]["cf-connecting-ip"] for r in seen}, {"203.0.113.7"})
+
+    def test_nobody_can_ask_for_the_way_to_next(self):
+        self.switch("on", "demo")
+        self.assertEqual(self.who("GET", "/api/demo", **{"X-Accel-Redirect": "@eno_rs_to_next"}), "rust-a")
+        self.assertEqual(self.who("GET", "/@eno_rs_to_next"), "next")
+
+    def test_next_down_what_rust_hands_on_ends_as_at_next(self):
+        self.switch("on", "demo")
+        self.switch("on", "demo-write")
+        self.log.write_text("")
+        self.stop("next")
+        try:
+            self.assertEqual(self.ask("POST", "/api/demo", body=b"{}", **{"X-Hand-On": "1"})[0], 502)
+            self.assertEqual([r[0] for r in self.requests()], ["rust-a"])
+        finally:
+            self.start("next", 43001)
 
     def test_a_body_over_the_limit_is_still_refused_by_nginx(self):
         self.switch("on", "demo-write")
@@ -1218,6 +1269,21 @@ class Route(unittest.TestCase):
         # And the watch after a deploy understands it.
         seen = self.watch_reads(log)
         self.assertEqual((len(seen["all"]), len(seen["bad"]), len(seen["rust"]["all"]), len(seen["rust"]["bad"])), (2, 0, 3, 2))
+
+    def test_a_partner_group_needs_the_way_to_next_and_a_look_at_a_key(self):
+        file = self.dir / "snippets/eno-rs-location.conf"
+        fine = file.read_text()
+        file.write_text(fine.replace("location @eno_rs_to_next {", "location @eno_rs_elsewhere {"))
+        try:
+            said = self.switch("on", "partner", code=1)
+        finally:
+            file.write_text(fine)
+        self.assertIn("nginx has no location @eno_rs_to_next", said)
+        self.assertIn("nothing was changed", said)
+        self.assertEqual((self.on(), self.requests()), ("", []))
+        # The stub answers the wanted words only to a key.
+        self.switch("on", "partner")
+        self.assertEqual(self.on(), "partner")
 
     def test_a_probe_must_find_what_the_group_says(self):
         picky, through = self.dir / "requests.rust-a.picky", self.dir / "requests.rust-a.picky-nginx"

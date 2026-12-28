@@ -30,6 +30,11 @@ pub fn routes() -> Router<Cx> {
     group(generate_webhook_secret)
 }
 
+/// [`routes`] for a login that may not change anything.
+pub fn reads() -> Router<Cx> {
+    Router::new().route("/api/v1/webhooks", exports().get(list).done())
+}
+
 /// Apart from [`routes`] so that a test can say what the secret is.
 pub(super) fn group(new_secret: fn() -> String) -> Router<Cx> {
     let register = async move |api: PartnerApi, ip: Extension<ClientIp>, request: Request| {
@@ -74,7 +79,7 @@ async fn list(
             "created_at": hook.created_at,
         })
     };
-    let answer = hooks(&grants.db, &auth.seller_id).await.map(|hooks| {
+    let answer = hooks(&grants.db, &auth.key_id).await.map(|hooks| {
         let hooks: Vec<Value> = hooks.iter().map(shown).collect();
         reply.ok(&json!({ "webhooks": hooks }), Some(&rate), StatusCode::OK)
     });
@@ -82,12 +87,11 @@ async fn list(
 }
 
 /// Newest first. The secret is never read.
-async fn hooks(db: &Db, shop: &str) -> Result<Vec<Hook>, DbError> {
+async fn hooks(db: &Db, key: &str) -> Result<Vec<Hook>, DbError> {
     Ok(sqlx::query_as(
-        r#"SELECT id, url, events, enabled, "failureCount", "lastError", "lastDeliveryAt", "createdAt" FROM "WebhookEndpoint"
-            WHERE "sellerId" = $1 ORDER BY "createdAt" DESC, id DESC"#,
+        r#"SELECT id, url, events, enabled, "failureCount", "lastError", "lastDeliveryAt", "createdAt" FROM webhooks_of_key($1)"#,
     )
-    .bind(shop)
+    .bind(key)
     .fetch_all(db)
     .await?)
 }

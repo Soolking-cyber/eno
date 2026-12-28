@@ -131,6 +131,8 @@ ask(){   # $1 = host, $2 = method, $3 = path, $4 = status that is wanted (403 an
   local curl=edge_curl pid
   local -a more=()
   if [ "$4" = 403 ] || [ "$4" = any ]; then curl=curl; more=(-H 'Origin: https://probe.invalid'); fi
+  # A well-formed key that nobody has: only a service that may look keys up can say so.
+  case $3 in /api/v1/*openapi.json | /api/v1/status) ;; /api/v1/*) more+=(-H "Authorization: Bearer eno_live_$(printf '%032d' 0)");; esac
   # In the background and without the locks, so that an `off` that comes meanwhile need not wait for the answer.
   $curl -sS -m "$ASK_S" -o "$WORK/body" -D "$WORK/head" -X "$2" -H "Host: $1" -H 'X-Eno-Probe: 1' ${more[@]+"${more[@]}"} "$THROUGH$3" \
     > /dev/null 7>&- 8>&- 9>&- &
@@ -202,6 +204,13 @@ gives_answer(){   # $1 = group, $2 = port
     [ "${got%% *}" = "$status" ] || { warn "127.0.0.1:$2 answers $method $path with: $got"; return 1; }
     answer_has "$has" || { warn "127.0.0.1:$2 answers $method $path with $status, but no line of it matches probe_has: $has"; return 1; }
   done <<<"$list"
+}
+
+# Rust hands some callers of these addresses on to Next. Without the location nginx answers them with 500, which no probe sees.
+can_hand_on(){   # $1 = the map, $2 = the group
+  grep -E "^  # route $2 /api/(v1/|mcp )" "$1" | grep -qvE 'openapi.json|/api/v1/status ' || return 0
+  ${ENO_ROUTE_NGINX:-nginx} -T > "$WORK/nginx" 2>/dev/null && grep -q '^ *location @eno_rs_to_next {' "$WORK/nginx" \
+    || { warn "nginx has no location @eno_rs_to_next: install eno-rs-location.conf first"; return 1; }
 }
 
 prove_on(){   # $1 = the group that is being switched on, $2 = port
@@ -412,7 +421,7 @@ turn_on(){
   [ "$(rules "$NEW")" = "$(rules "$MAP")" ] || die "routes.toml has changed for a group that is on here ($ON): switch that one off and on first"
   is_on "$1" || ON=${ON:+$ON,}$1
   routes map --port "$port" --on "$ON" > "$NEW" || die "nothing was changed"
-  has_routes "$NEW" "$port" && gives_answer "$1" "$port" || die "nothing was changed"
+  can_hand_on "$NEW" "$1" && has_routes "$NEW" "$port" && gives_answer "$1" "$port" || die "nothing was changed"
   switch
   # All of them: whatever is on moves to the active container too, if it was not there already.
   prove_on "$1" "$port" && prove_moved "$NEW" "$port" "$1" || restore "$1 was not switched on"
