@@ -48,6 +48,8 @@ const PRIVATE: Record<string, string[]> = {
   'lib/enforcement.ts': ['NOTICE'],
   'lib/bot-ua.ts': ['BOT_TOKENS'],
   'lib/compliance/publish-block-response.ts': ['COPY'],
+  'lib/concierge/guards.ts': ['ENO_ADDRESS', 'WEB_ADDRESS', 'DOMAIN', 'SPOKEN_DOMAIN', 'HANDLE', 'CHAT_ID', 'NOT_A_PHONE', 'DIGIT_RUN', 'CARD', 'VISA_ASKS', 'TRIP_ASKS', 'PAY_ASKS'],
+  'lib/concierge/i18n/index.ts': ['OFFER_TAKEN', 'T2S', 'TEACHER_WORDS', 'KANA', 'UNSPOKEN_VISA', 'TRUST_CLAIMS', 'SPOKEN_ADDRESS'],
   'lib/listing-photo-check.ts': ['ASK'],
   'lib/product-feed.ts': ['FEED_EXCLUDE_RULES'],
   'lib/publish-guard.ts': ['BANNED_WORDS'],

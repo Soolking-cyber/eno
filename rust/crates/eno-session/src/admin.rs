@@ -4,8 +4,10 @@
 //! collects the cookies the answer must carry. A session is refreshed by Next alone, over the bridge.
 #![warn(unused, clippy::all, clippy::todo)]
 
+use std::collections::HashMap;
 use std::net::{IpAddr, Ipv4Addr};
-use std::sync::{Arc, Mutex, PoisonError};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, LazyLock, Mutex, PoisonError};
 use std::time::Duration;
 
 use aws_lc_rs::signature::{ECDSA_P256_SHA256_FIXED, UnparsedPublicKey};
@@ -18,7 +20,7 @@ use eno_base::phone::normalize_phone;
 use eno_base::trust_math::{BASE, V_PHONE};
 use eno_bridge::Who;
 use eno_core::cx::{Config, Cx, Error};
-use eno_core::sign_in_record::SignInRecord;
+use eno_core::sign_in_record::{SignInRecord, session_of};
 use eno_core::supabase_server_fetch::{AuthError, AuthUser, CookieSession, SupabaseHttp};
 use eno_db::{BoxFuture, Db, DbError, DbTime};
 use js_compat::{base64, json, text, value};
@@ -209,6 +211,38 @@ pub trait PhoneCredit: Send + Sync {
 const HEARTBEAT_MS: i64 = 5 * 60_000;
 const AFTER_ANSWER: Duration = Duration::from_secs(15);
 
+/// A session with less left is shown to Next within the request: Next refreshes one with less than 90 seconds, and its cookies must reach
+/// the browser.
+const REFRESH_NEAR_MS: f64 = 150_000.0;
+const TELL_AGAIN_MS: i64 = 60_000;
+const TOLD_MAX: usize = 20_000;
+
+/// The sessions Next was told of by this process, for the record the law asks for, and when one may be told again: never after an answer,
+/// after a minute without one. Telling twice changes nothing, so forgetting is harmless.
+static TOLD: LazyLock<Mutex<HashMap<String, i64>>> = LazyLock::new(Mutex::default);
+
+fn told() -> std::sync::MutexGuard<'static, HashMap<String, i64>> {
+    TOLD.lock().unwrap_or_else(PoisonError::into_inner)
+}
+
+/// Whether this session is to be told now. Of several requests at once one tells.
+fn may_tell(session: &str, now: i64) -> bool {
+    let mut told = told();
+    if told.get(session).is_some_and(|again| now < *again) {
+        return false;
+    }
+    if told.len() >= TOLD_MAX {
+        told.clear();
+    }
+    told.insert(session.to_owned(), now + TELL_AGAIN_MS);
+    true
+}
+
+/// Next has looked at the session. One that is over it cannot write down, now or later.
+fn was_told(session: String) {
+    told().insert(session, i64::MAX);
+}
+
 /// One for each request.
 pub struct Caller {
     cx: Cx,
@@ -226,6 +260,8 @@ pub struct Caller {
     /// The cookies as the browser has them after this answer: a refresh token is never sent twice.
     cookies: Mutex<HeaderMap>,
     set_cookies: Mutex<Vec<HeaderValue>>,
+    /// Next has seen the cookies in this request, and the address of the visitor.
+    seen_by_next: AtomicBool,
 }
 
 /// It holds a session.
@@ -260,10 +296,11 @@ impl Caller {
             renewed: OnceCell::new(),
             cookies: Mutex::new(headers.clone()),
             set_cookies: Mutex::default(),
+            seen_by_next: AtomicBool::new(false),
         }
     }
 
-    /// Each session is written down once, as the law asks.
+    /// Each session is written down here, once, as the law asks. Only when sign-in itself has moved: until then Next is told, and writes it.
     #[must_use]
     pub fn with_record(mut self, record: Arc<SignInRecord>) -> Self {
         self.record = Some(record);
@@ -327,6 +364,9 @@ impl Caller {
         let headers = after(&cookies, &reply.set_cookies);
         self.cookies().clone_from(&headers);
         self.jar().extend(reply.set_cookies);
+        if self.visitor.is_some() && matches!(reply.who, Who::SignedIn(_)) {
+            self.seen_by_next.store(true, Ordering::Relaxed);
+        }
         Some((reply.who, headers))
     }
 
@@ -469,12 +509,69 @@ impl Caller {
     pub async fn claims(&self) -> Option<&Claims> {
         let claims = self.claims.get_or_init(|| async {
             let claims = Claims::new(self.verified().await?);
-            if let Some(record) = &self.record {
-                record.note_session(&claims.raw, self.visitor);
+            match &self.record {
+                Some(record) => record.note_session(&claims.raw, self.visitor),
+                None if self.tell_next(&claims.raw).await => {}
+                None => return None,
             }
             Some(claims)
         });
         claims.await.as_ref()
+    }
+
+    /// `noteSession()`, which stays in Next until sign-in moves: a session this process has not seen is shown to Next, once. After the answer
+    /// where that is safe. It fails no request. False: Next, asked to refresh a session that is about to end, says that it is over.
+    async fn tell_next(&self, claims: &Value) -> bool {
+        let now = DbTime::now();
+        // Without an address there is nothing to write down: the next request may have one.
+        let (Some(session), Some(visitor)) = (session_of(claims, now), self.visitor) else {
+            return true;
+        };
+        let session = session.session_id;
+        if !may_tell(&session, now.millis()) {
+            return true;
+        }
+        let bridge = self.cx.bridge.clone();
+        let tell: BoxFuture<'static, Who> = if self.bearer.is_some() {
+            let Some(token) = self.headers.get(AUTHORIZATION).cloned() else {
+                return true;
+            };
+            Box::pin(async move { bridge.session_of_token(&token, visitor).await.who })
+        } else if self.seen_by_next.load(Ordering::Relaxed) {
+            was_told(session);
+            return true;
+        } else if self.refresh_is_near(now.millis()).await {
+            return match self.ask_next().await {
+                Some((Who::SignedIn(_), _)) => {
+                    was_told(session);
+                    true
+                }
+                Some((Who::SignedOut, _)) => false,
+                Some((Who::Unavailable, _)) | None => true,
+            };
+        } else {
+            let Some(cookies) = one_cookie_header(&self.cookies()) else {
+                return true;
+            };
+            Box::pin(async move { bridge.session(&cookies, visitor).await.who })
+        };
+        let work = async move {
+            if tell.await != Who::Unavailable {
+                was_told(session);
+            }
+        };
+        let db = &self.cx.db;
+        db.spawn_tracked("admin.noteSession", AFTER_ANSWER, work);
+        true
+    }
+
+    async fn refresh_is_near(&self, now: i64) -> bool {
+        match self.cookie_session().await.map(SupabaseServer::session) {
+            Some(CookieSession::Fresh(session)) => session
+                .expires_at
+                .is_some_and(|at| at * 1000.0 - (now as f64) < REFRESH_NEAR_MS),
+            _ => true,
+        }
     }
 
     async fn verified(&self) -> Option<Value> {

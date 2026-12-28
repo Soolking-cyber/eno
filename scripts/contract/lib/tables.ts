@@ -698,6 +698,38 @@ async function reportedContent() {
   return { titles: Object.fromEntries(Object.entries(REMOVED_NOTICE).map(([kind, notice]) => [kind, notice.title])), body: REMOVED_BODY }
 }
 
+/** What the AI is told before the evidence of a reported case (eno-admin: ai_review.rs). */
+function aiReviewPrompt() {
+  const source = readFileSync(`${ROOT}/src/app/api/admin/ai-review/route.ts`, 'utf8')
+  const written = /const prompt = (`[\s\S]*?)\$\{sections\.join\('\\n\\n'\)\}`\n/.exec(source)?.[1]
+  if (!written || written.includes('${')) throw new Error('src/app/api/admin/ai-review/route.ts: the prompt is not one text before the evidence any more')
+  return { beforeEvidence: new Function(`return ${written}\``)() as string }
+}
+
+/** The concierge's speech guards and the fixed words beside its lexicon (eno-concierge: guards.rs, i18n_index.rs). */
+async function conciergeGuards() {
+  const { regexSourceText } = await import('../../../src/lib/regex-source')
+  // Bun writes some letters of `.source` as escapes; these are compared letter by letter.
+  const letters = (r: RegExp) => ({ source: regexSourceText(r.source, r.flags), flags: r.flags })
+  const { EDITION_BANNED } = await import('../../../src/lib/concierge/guards')
+  const { EN_LINES } = await import('../../../src/lib/concierge/i18n')
+  const { GUIDE_FACE } = await import('../../../src/lib/concierge/guide-assets')
+  const G = (await priv(import('../../../src/lib/concierge/guards'))).__contract as Record<string, RegExp & RegExp[]>
+  const I = (await priv(import('../../../src/lib/concierge/i18n'))).__contract as Record<string, RegExp & RegExp[] & Map<string, string>>
+  return {
+    face: GUIDE_FACE,
+    guards: {
+      editionBanned: letters(EDITION_BANNED), enoAddress: letters(G.ENO_ADDRESS), webAddress: letters(G.WEB_ADDRESS), domain: letters(G.DOMAIN),
+      spokenDomain: letters(G.SPOKEN_DOMAIN), handle: letters(G.HANDLE), chatId: letters(G.CHAT_ID), notAPhone: G.NOT_A_PHONE.map(letters),
+      digitRun: letters(G.DIGIT_RUN), card: letters(G.CARD), visaAsks: G.VISA_ASKS.map(letters), tripAsks: G.TRIP_ASKS.map(letters), payAsks: G.PAY_ASKS.map(letters),
+    },
+    i18n: {
+      enLines: EN_LINES, offerTaken: I.OFFER_TAKEN, t2s: [...I.T2S].map(([a, b]) => a + b), teacherWords: letters(I.TEACHER_WORDS), kana: letters(I.KANA),
+      unspokenVisa: letters(I.UNSPOKEN_VISA), trustClaims: I.TRUST_CLAIMS.map(letters), spokenAddress: letters(I.SPOKEN_ADDRESS),
+    },
+  }
+}
+
 export async function tables(): Promise<Record<string, unknown>> {
   const { SPEC, SANDBOX_SPEC } = await import('../../../src/app/api/v1/openapi.json/route')
   return {
@@ -755,6 +787,8 @@ export async function tables(): Promise<Record<string, unknown>> {
     'hcmc-old-wards.json': (await import('../../../src/lib/hcmc-old-wards')).HCMC_OLD_WARDS,
     'vertex-search.json': await vertexSearch(),
     'moderation-prompt.json': await moderationPrompt(),
+    'ai-review-prompt.json': aiReviewPrompt(),
+    'concierge-guards.json': await conciergeGuards(),
     'ad-review.json': adReview(),
     'job-dms-invite.json': await jobDmsInvite(),
     'reported-content.json': await reportedContent(),

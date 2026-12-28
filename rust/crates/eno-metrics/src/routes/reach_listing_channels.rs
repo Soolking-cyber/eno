@@ -21,7 +21,7 @@ use eno_core::edition_scope::{EditionScope, ListingScope};
 use eno_db::sqlx::{self, Postgres, QueryBuilder};
 use eno_db::{Db, DbTime};
 use eno_guard::{bare_500, only_get};
-use eno_listings::product_feed::feed_categories;
+use eno_listings::product_feed::{feed_categories, row_loop};
 use eno_listings::sitemap::submitted_listing_filter;
 use eno_pages::indexnow_diff::as_snapshot;
 use serde_json::Value;
@@ -159,10 +159,21 @@ pub(crate) async fn answer<S: Sources>(
     let origin = cx
         .config
         .get("NEXT_PUBLIC_APP_URL")
-        .unwrap_or("https://eno.vn");
-    let body = build_body(&rows, q.limit, now, |row| {
-        sources.channels(row, origin, now)
+        .unwrap_or("https://eno.vn")
+        .to_owned();
+    let sources = sources.clone();
+    let made = row_loop(move || {
+        build_body(&rows, q.limit, now, |row| {
+            sources.channels(row, &origin, now)
+        })
     });
+    let body = match made.await {
+        Ok(body) => body,
+        Err(error) => {
+            tracing::error!(%error, "reach/listing-channels failed");
+            return bare_500();
+        }
+    };
     let mut answer = json_reply(StatusCode::OK, &body);
     answer
         .headers_mut()

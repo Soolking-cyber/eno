@@ -72,6 +72,8 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `ui-strings.json` | every English text of the interface, as the nightly translation job reads it. It changes with the site's wording | export |
 | `model-lineage.json`, `school-logos.json` | the lines and spellings of each brand's models; the logo tiles of the schools. Both from generated files | export |
 | `moderation-prompt.json` | what the AI is told before it judges a listing, in the three pieces around the words of the caller and the seller; the server writes the title and the description as JSON text, quotes included | export |
+| `ai-review-prompt.json` | what the AI is told before it reads the evidence of a reported case; the evidence follows it | export |
+| `concierge-guards.json` | the patterns and words no sentence of the concierge may hold, the asks it answers with a fixed line, those lines in every language, and its face | export |
 | `ad-review.json` | what the picture of a shop's own ad is judged by beside the rules for listings; its hash is part of the review key, so every character counts | export |
 | `job-dms-invite.json` | the bell that tells a teacher once about job messages in eno chat, in both languages | export |
 | `reported-content.json` | what the author of a removed review, comment or post is told, in both languages | export |

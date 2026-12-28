@@ -456,6 +456,114 @@ async fn a_session_the_auth_server_has_ended_is_forgotten() {
     assert_eq!(got, expected);
 }
 
+fn unused_id() -> Uuid {
+    static LAST: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
+    Uuid::from_u64_pair(LAST.fetch_add(1, Ordering::Relaxed), 0xc0)
+}
+
+/// Of a sign-in this process has not seen, and which no other test uses.
+fn new_session(server: &Server) -> String {
+    let mut claims = payload(3600);
+    claims["session_id"] = json!(unused_id());
+    server.token(&json!({ "alg": "ES256", "kid": "k1" }), &claims)
+}
+
+/// How Next was asked, once what runs after the answer has ended.
+async fn next_asked(server: &Server) -> Vec<String> {
+    tokio::time::sleep(Duration::from_millis(400)).await;
+    let mut asked = server.asked();
+    asked.retain(|asked| asked.starts_with("next"));
+    asked
+}
+
+/// The record the law asks for: `currentClaims()` notes every session, by cookies and by the app's token, once.
+#[tokio::test]
+async fn next_is_told_once_of_each_session() {
+    let server = Server::start(&[]).await;
+    *server.next.lock().unwrap() = (200, json!({ "userId": ME }), Vec::new());
+    let visitor = Some("203.0.113.9".parse().unwrap());
+    let ask = async |headers: &HeaderMap, visitor| {
+        let caller = Caller::new(&server.cx, &server.http, headers, visitor);
+        assert_eq!(caller.profile_id().await, Some(ME));
+        assert!(caller.claims().await.is_some());
+        assert!(caller.take_set_cookies().is_empty());
+    };
+    let by_cookie = |token: String| cookies(&server.cookie(&token, 3600));
+    for (headers, by) in [
+        (bearer(&new_session(&server)), "next 9"),
+        (by_cookie(new_session(&server)), "next true"),
+    ] {
+        // Nobody to write down: not told, and not forgotten either.
+        ask(&headers, None).await;
+        assert!(next_asked(&server).await.is_empty(), "{by}");
+        tokio::join!(ask(&headers, visitor), ask(&headers, visitor));
+        ask(&headers, visitor).await;
+        assert_eq!(next_asked(&server).await, [by]);
+        ask(&headers, visitor).await;
+        assert!(next_asked(&server).await.is_empty(), "{by}");
+    }
+    // A token that names no session has no record.
+    ask(&bearer(&server.good()), visitor).await;
+    assert!(next_asked(&server).await.is_empty());
+}
+
+/// Next would refresh such a session, so it is asked before the answer and its cookies go along.
+#[tokio::test]
+async fn a_session_that_ends_soon_is_told_within_the_request() {
+    let server = Server::start(&[]).await;
+    let fresh = format!("{}; Path=/", server.cookie(&server.good(), 3600));
+    *server.next.lock().unwrap() = (200, json!({ "userId": ME }), vec![fresh.clone()]);
+    let visitor = Some("203.0.113.9".parse().unwrap());
+    for left in [-5, 30, 120] {
+        // One that has ended was shown to Next to be refreshed: that was the telling.
+        let token = new_session(&server);
+        if left < 0 {
+            let set = format!("{}; Path=/", server.cookie(&token, 3600));
+            server.next.lock().unwrap().2 = vec![set];
+        } else {
+            server.next.lock().unwrap().2 = vec![fresh.clone()];
+        }
+        let headers = cookies(&server.cookie(&token, left));
+        let caller = Caller::new(&server.cx, &server.http, &headers, visitor);
+        assert_eq!(caller.profile_id().await, Some(ME), "{left}");
+        assert_eq!(caller.take_set_cookies().len(), 1, "{left}");
+        assert_eq!(next_asked(&server).await, ["next true"], "{left}");
+    }
+}
+
+/// As in TypeScript, whose refresh fails then: the token would still hold for a moment.
+#[tokio::test]
+async fn a_session_next_finds_ended_is_over_at_once() {
+    let server = Server::start(&[]).await;
+    let visitor = Some("203.0.113.9".parse().unwrap());
+    for (status, who) in [(200, None), (503, Some(ME))] {
+        *server.next.lock().unwrap() = (status, json!({ "userId": null }), Vec::new());
+        let headers = cookies(&server.cookie(&new_session(&server), 60));
+        let caller = Caller::new(&server.cx, &server.http, &headers, visitor);
+        assert_eq!(caller.profile_id().await, who, "{status}");
+    }
+}
+
+/// It fails no request, and is told again after a minute, not at once.
+#[tokio::test]
+async fn a_next_that_cannot_say_is_told_again_later() {
+    let server = Server::start(&[]).await;
+    *server.next.lock().unwrap() = (503, json!({}), Vec::new());
+    let id = unused_id().to_string();
+    let mut claims = payload(3600);
+    claims["session_id"] = json!(id);
+    let headers = bearer(&server.token(&json!({ "alg": "ES256", "kid": "k1" }), &claims));
+    let visitor = Some("203.0.113.9".parse().unwrap());
+    for (rewound, times) in [(false, 1), (false, 0), (true, 1)] {
+        if rewound {
+            told().insert(id.clone(), DbTime::now().millis());
+        }
+        let caller = Caller::new(&server.cx, &server.http, &headers, visitor);
+        assert_eq!(caller.profile_id().await, Some(ME));
+        assert_eq!(next_asked(&server).await.len(), times);
+    }
+}
+
 #[test]
 fn the_cookies_after_next_has_answered() {
     let set = ["b=2; Path=/", "c=; Max-Age=0", "d=4=4; Secure"].map(HeaderValue::from_static);

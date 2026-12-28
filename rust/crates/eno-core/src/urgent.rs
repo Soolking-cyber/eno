@@ -97,50 +97,9 @@ mod tests {
         }
     }
 
-    /// `oracle/db2.ts` wrote the same rows. `{"$ago": seconds}` is a moment before `start`.
-    async fn seed(admin: &mut PgConnection, rows: &Value, start: i64) {
-        for table in ["Listing", "Handle", "Seller", "Profile", "Category"] {
-            let sql = format!(r#"DELETE FROM "{table}""#);
-            sqlx::query(AssertSqlSafe(sql))
-                .execute(&mut *admin)
-                .await
-                .unwrap();
-        }
-        for (table, rows) in rows.as_object().unwrap() {
-            for row in rows.as_array().unwrap() {
-                let mut row = row.as_object().unwrap().clone();
-                for value in row.values_mut() {
-                    if let Some(ago) = value.get("$ago").and_then(Value::as_f64) {
-                        *value = json!(DbTime::from_millis(start - (ago * 1000.0) as i64));
-                    }
-                }
-                let columns: Vec<String> = row.keys().map(|c| format!("\"{c}\"")).collect();
-                let columns = columns.join(", ");
-                let sql = format!(
-                    r#"INSERT INTO "{table}" ({columns}) SELECT {columns} FROM jsonb_populate_record(NULL::"{table}", $1::jsonb)"#
-                );
-                let row = Value::Object(row).to_string();
-                sqlx::query(AssertSqlSafe(sql))
-                    .bind(row)
-                    .execute(&mut *admin)
-                    .await
-                    .unwrap();
-            }
-        }
-    }
-
-    fn lines(name: &str, kept: &str) -> Vec<Value> {
-        let full = std::env::var("SHARED_LIB_3_FULL").ok();
-        let full = full.map(|dir| std::fs::read_to_string(format!("{dir}/{name}.jsonl")).unwrap());
-        let text = full.as_deref().unwrap_or(kept);
-        text.lines()
-            .map(|line| serde_json::from_str(line).unwrap())
-            .collect()
-    }
-
-    /// `ENO_SHARED_LIB_3_DB="$(fleetdb shared-lib-3)"`: a throwaway database with the site's tables, which are emptied.
+    /// `SHARED_LIB_63_DB="$(fleetdb shared-lib-63)"`: a throwaway database with the site's tables, which are emptied.
     async fn database() -> (Db, PgConnection) {
-        let url = std::env::var("ENO_SHARED_LIB_3_DB").unwrap();
+        let url = std::env::var("SHARED_LIB_63_DB").unwrap();
         assert!(
             url.contains("@127.0.0.1:5571/eno_gate_u_"),
             "not a throwaway database"
@@ -152,44 +111,66 @@ mod tests {
         )
     }
 
+    /// The rows `oracle/db.ts` wrote.
+    async fn seed(admin: &mut PgConnection, case: &Value) {
+        let mut sql = r#"SET session_replication_role = replica; TRUNCATE "Profile","Seller","Listing","Conversation","Notification","ForumUserBlock","Category",kv_store CASCADE"#.to_owned();
+        for statement in case["sql"].as_array().unwrap() {
+            sql.push(';');
+            sql.push_str(statement.as_str().unwrap());
+        }
+        sqlx::raw_sql(AssertSqlSafe(sql))
+            .execute(admin)
+            .await
+            .unwrap();
+    }
+
+    fn cases(kept: &str) -> Vec<Value> {
+        let full = std::env::var("SHARED_LIB_63_FULL")
+            .map(|dir| std::fs::read_to_string(format!("{dir}/db.jsonl")).unwrap());
+        full.unwrap_or_else(|_| kept.to_owned())
+            .lines()
+            .map(|line| serde_json::from_str(line).unwrap())
+            .collect()
+    }
+
+    /// `oracle/db.ts` held the clock still, so the edges are to the millisecond.
     #[tokio::test]
     #[ignore = "needs a throwaway database"]
-    async fn the_quota_as_typescript() {
+    async fn as_typescript_on_equal_rows() {
         let (db, mut admin) = database().await;
-        let cases = lines(
-            "urgent",
-            include_str!("../tests/fixtures/shared-lib-3-urgent.jsonl"),
-        );
-        assert!(cases.len() > 9);
-        for case in cases {
-            let now = DbTime::now();
-            seed(&mut admin, &case["seed"], now.millis()).await;
-            let mut out = Vec::new();
-            for l in case["seed"]["Listing"].as_array().unwrap() {
-                let until = l["urgentUntil"]["$ago"].as_f64();
-                let until =
-                    until.and_then(|ago| DbTime::from_millis(now.millis() - (ago * 1000.0) as i64));
-                let (id, seller) = (l["id"].as_str().unwrap(), l["sellerId"].as_str().unwrap());
-                out.push(
+        let mut n = 0;
+        for case in cases(include_str!("../tests/fixtures/shared-lib-63-urgent.jsonl")) {
+            if case["kind"] != "urgent" {
+                continue;
+            }
+            seed(&mut admin, &case).await;
+            let now = DbTime::from_millis(case["now"].as_i64().unwrap()).unwrap();
+            for call in case["calls"].as_array().unwrap() {
+                let ask = &call[0];
+                let got = if let Some(seller) = ask["free"].as_str() {
+                    json!(
+                        urgent_quota_free(&db, seller, ask["without"].as_str(), now)
+                            .await
+                            .unwrap()
+                    )
+                } else {
+                    let until = ask["until"].as_i64().and_then(DbTime::from_millis);
+                    let (id, seller) =
+                        (ask["id"].as_str().unwrap(), ask["seller"].as_str().unwrap());
                     match activate_urgent_gate(&db, id, seller, until, now)
                         .await
                         .unwrap()
                     {
-                        UrgentGate::Activate { until } => {
-                            format!("until {}", (until.millis() - now.millis()) / 60_000)
-                        }
-                        UrgentGate::AlreadyActive => "noop".to_owned(),
-                        UrgentGate::Cooldown => "urgent_cooldown".to_owned(),
-                        UrgentGate::Quota => "urgent_quota".to_owned(),
-                    },
-                );
-            }
-            assert_eq!(json!(out), case["out"], "{case}");
-            let free = [("s1", None), ("s2", Some("")), ("s1", Some("l0"))];
-            for (at, (seller, without)) in free.into_iter().enumerate() {
-                let free = urgent_quota_free(&db, seller, without, now).await.unwrap();
-                assert_eq!(json!(free), case["free"][at], "{case}");
+                        UrgentGate::Activate { until } => json!(until.millis()),
+                        UrgentGate::AlreadyActive => json!("noop"),
+                        UrgentGate::Cooldown => json!("urgent_cooldown"),
+                        UrgentGate::Quota => json!("urgent_quota"),
+                    }
+                };
+                assert_eq!(got, call[1], "{ask} {}", case["sql"]);
+                n += 1;
             }
         }
+        assert!(n > 100, "{n}");
     }
 }
