@@ -49,15 +49,17 @@ const JPEG_MAX_SCANS = 100
 export function hasTooManyScans(buf: Buffer): boolean {
   if (buf[0] !== 0xff || buf[1] !== 0xd8) return false
   let scans = 0
-  for (let at = buf.indexOf(0xff, 2); at !== -1; at = buf.indexOf(0xff, at)) {
-    const marker = buf[++at]
-    if (marker === 0xff) continue // any number of them may stand before a marker
+  let at = 2
+  while (at < buf.length) {
+    if (buf[at++] !== 0xff) continue // byte by byte: a call of indexOf for each marker is a hundred times slower on a file full of them
+    while (buf[at] === 0xff) at++ // any number of them may stand before a marker
+    const marker = buf[at++]
     if (marker === undefined || marker === 0xd9) return false // cut off, or the end of the picture
     // No marker, one without a length, or one below 0xc0: libjpeg skips those two bytes alone when it looks for a restart.
-    if (marker < 0xc0 || (marker >= 0xd0 && marker <= 0xd8)) { at++; continue }
+    if (marker < 0xc0 || (marker >= 0xd0 && marker <= 0xd8)) continue
     if (marker === 0xda && ++scans > JPEG_MAX_SCANS) return true
-    if (at + 2 >= buf.length) return false
-    at += 1 + buf.readUInt16BE(at + 1)
+    if (at + 1 >= buf.length) return false
+    at += buf.readUInt16BE(at)
   }
   return false
 }
