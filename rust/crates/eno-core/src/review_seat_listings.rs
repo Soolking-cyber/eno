@@ -52,12 +52,9 @@ pub async fn owner_is_review_seat(db: &Db, owner: Option<Uuid>) -> Result<bool, 
 }
 
 async fn is_seat(db: &Db, profile: Uuid) -> Result<bool, DbError> {
-    let seat: Option<Uuid> = sqlx::query_scalar("SELECT public.people_with_address($1, $2)")
-        .bind([profile])
-        .bind(STORE_REVIEW_SEAT_EMAILS)
-        .fetch_optional(db)
-        .await?;
-    Ok(seat.is_some())
+    let seat = sqlx::query_scalar("SELECT public.has_one_of_the_addresses($1, $2)");
+    let seat = seat.bind(profile).bind(STORE_REVIEW_SEAT_EMAILS);
+    Ok(seat.fetch_one(db).await?)
 }
 
 /// With a teacher profile in any state.

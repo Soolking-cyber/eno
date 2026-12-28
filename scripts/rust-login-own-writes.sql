@@ -67,6 +67,14 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
    WHERE (b."blockerProfileId" = one AND b."blockedProfileId" = other) OR (b."blockerProfileId" = other AND b."blockedProfileId" = one)
 $$;
 
+-- Whether a person has one of these addresses, whatever its case and the white space around it, as JavaScript knows it (eno-core:
+-- review_seat_listings.rs).
+CREATE OR REPLACE FUNCTION public.has_one_of_the_addresses(who uuid, addresses text[]) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+  SELECT EXISTS (SELECT 1 FROM public."Profile" p WHERE p.id = who AND lower(btrim(p.email,
+    E'\t\n\u000B\f\r \u00A0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF')) = ANY (addresses))
+$$;
+
 -- What a new message does to its thread (eno-messages: messages.rs): the time and the line in the inbox where they are given, and one more unread
 -- for either side. `visa`: only a thread bound to this case. Whether there was such a thread. The line itself never comes back.
 CREATE OR REPLACE FUNCTION public.touch_thread(thread text, at timestamp, line text, for_buyer integer, for_seller integer, visa uuid) RETURNS boolean
@@ -162,7 +170,7 @@ $$;
 
 REVOKE ALL ON FUNCTION public.own_price_alerts(text), public.audit_chain_head(),
   public.audit_append_choice(timestamp, text, text, text, text, jsonb, text, text), public.language_of(uuid), public.called_in_a_notice(uuid),
-  public.own_reporting(uuid), public.blocked_between(uuid, uuid), public.touch_thread(text, timestamp, text, integer, integer, uuid),
+  public.own_reporting(uuid), public.blocked_between(uuid, uuid), public.has_one_of_the_addresses(uuid, text[]), public.touch_thread(text, timestamp, text, integer, integer, uuid),
   public.own_reports_about(uuid, text, text, uuid, text, text[]), public.own_reports_about_words(uuid, text, text[]), public.open_reports_on(text),
   public.reportable_review(text), public.reportable_help_text(text, boolean), public.report_to_appeal(text),
   public.appeal_report(text, uuid, text, text, timestamp, timestamp), public.newest_shown(uuid, text)
