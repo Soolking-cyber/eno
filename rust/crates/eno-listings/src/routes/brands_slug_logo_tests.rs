@@ -24,7 +24,10 @@ fn draws_as_typescript() {
         let case: Value = serde_json::from_str(line).unwrap();
         let q = case["q"].as_str().unwrap();
         // Drawn from the package simple-icons, which this build may lack.
-        if case["logo"].is_null() && !case["out"].is_null() && !has_drawings() {
+        let own = case["logo"]
+            .as_str()
+            .is_some_and(|logo| !trim(logo).is_empty());
+        if !own && !case["out"].is_null() && !has_drawings() {
             continue;
         }
         let got = drawing(case["icon"].as_str(), case["logo"].as_str(), Some(q));
