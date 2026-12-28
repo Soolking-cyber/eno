@@ -180,7 +180,7 @@ fn body(band: Option<&PriceBand>) -> String {
 fn reply(body: String, cached: bool) -> Response {
     let mut response = (
         StatusCode::OK,
-        [(header::CONTENT_TYPE, "application/json")],
+        [(header::CONTENT_TYPE, "application/json;charset=utf-8")],
         body,
     )
         .into_response();

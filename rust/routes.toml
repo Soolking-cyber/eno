@@ -203,7 +203,7 @@ probe_has = '"slides":\[\{'
 [[group]]
 name = "listing-documents"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/feed.xml", "/schema-feed.jsonl"]
 probe = "/schema-feed.jsonl"
@@ -212,7 +212,7 @@ probe_has = '"@type":"(Product|Offer|JobPosting|Apartment|Vehicle|Car|Service)'
 [[group]]
 name = "native-widget"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/native/widget"]
 probe = "/api/native/widget"
@@ -232,7 +232,7 @@ probe_has = '[0-9],[0-9]{3}'
 [[group]]
 name = "teacher-cost-csv"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/hcmc-teacher-cost-pay-index.csv"]
 probe = "/hcmc-teacher-cost-pay-index.csv"
@@ -262,7 +262,7 @@ probe_has = 'content-type: application/jsonl'
 [[group]]
 name = "well-known-oauth"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/.well-known/oauth-authorization-server", "/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/api/v1", "/.well-known/oauth-protected-resource/api/mcp", "/.well-known/oauth-protected-resource/api/mcp/chatgpt", "/.well-known/oauth-protected-resource/api/mcp/ads", "/.well-known/oauth-protected-resource/api/mcp/pilot"]
 probe = "/.well-known/oauth-authorization-server"
@@ -272,7 +272,7 @@ probe_has = '"authorization_endpoint":'
 [[group]]
 name = "well-known-mcp"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/.well-known/mcp.json", "/.well-known/mcp-server-card", "/.well-known/mcp-server-card.json", "/.well-known/mcp/server-card", "/.well-known/mcp/server-card.json", "/api/mcp/server-card"]
 probe = "/.well-known/mcp.json"
@@ -292,7 +292,7 @@ probe_has = '"applinks":'
 [[group]]
 name = "well-known-files"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/.well-known/api-catalog", "/.well-known/http-message-signatures-directory", "/.well-known/poppy.json", "/.well-known/muse-challenge/bdbd554b70789a33184fa5931210498ed27535f6a3524a4c77fff7d4df019627"]
 probe = "/.well-known/api-catalog"
