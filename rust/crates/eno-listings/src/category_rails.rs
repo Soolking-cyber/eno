@@ -25,7 +25,7 @@ use sqlx::QueryBuilder;
 use crate::{
     business_rail::{other, push_live},
     feed_diversity::{Diversifiable, RailOptions, RailRow, crowding_sellers, diversify_rail},
-    serialize::{CARD_COLUMNS, CardRow, LISTING_FROM, serialize_listing_card},
+    serialize::{CardRow, LISTING_FROM, SHELF_COLUMNS, serialize_listing_card},
 };
 
 const PER_RAIL: usize = 8;
@@ -178,7 +178,7 @@ async fn best(
     now: DbTime,
 ) -> Result<Vec<SerializedListingCard>, Error> {
     let mut q = QueryBuilder::new(format!(
-        r#"SELECT {CARD_COLUMNS} FROM {LISTING_FROM} WHERE l."categoryId" = "#
+        r#"SELECT {SHELF_COLUMNS} FROM {LISTING_FROM} WHERE l."categoryId" = "#
     ));
     q.push_bind(category);
     q.push(r#" AND l."sellerId" <> ALL("#);

@@ -21,7 +21,7 @@ use crate::feed_diversity::{
     Diversifiable, RailOptions, RailRow, crowding_sellers, diversify_rail,
 };
 use crate::rail_listing::rail_listing;
-use crate::serialize::{LISTING_COLUMNS, LISTING_FROM, ListingRow, safe_parse, serialize_listing};
+use crate::serialize::{LISTING_FROM, ListingRow, RAIL_COLUMNS, safe_parse, serialize_listing};
 
 const LIMIT: usize = 16;
 /// The home page draws only these, for its first paint. [`LIMIT`] stays for the job that checks the photos.
@@ -247,9 +247,8 @@ async fn cards(
     // The filter once more: a row may have left since it was chosen.
     let ids = picked.iter().map(|id| text(id)).collect();
     let chosen = ListingWhere::And(vec![scoped, is(Column::Id, Test::In(ids))]);
-    let mut sql = QueryBuilder::<Postgres>::new(format!(
-        "SELECT {LISTING_COLUMNS} FROM {LISTING_FROM} WHERE "
-    ));
+    let mut sql =
+        QueryBuilder::<Postgres>::new(format!("SELECT {RAIL_COLUMNS} FROM {LISTING_FROM} WHERE "));
     chosen.push_sql(&mut sql, "l");
     let rows: Vec<ListingRow> = sql
         .build_query_as()
