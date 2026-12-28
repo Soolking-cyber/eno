@@ -290,12 +290,24 @@ impl Batch {
             return;
         }
         let count = names.len();
-        let written = sqlx::query("SELECT public.note_untold_photos($1)")
+        let written = sqlx::query_scalar::<_, i64>("SELECT public.note_untold_photos($1)")
             .bind(names)
-            .execute(&self.cx.db)
+            .fetch_one(&self.cx.db)
             .await;
-        if let Err(error) = written {
-            tracing::error!(op = "upload.clearUp", count, %error, "photos nobody was told of stay");
+        match written {
+            Ok(noted) if usize::try_from(noted) == Ok(count) => {}
+            // The function knows the names of this route by their form.
+            Ok(noted) => {
+                tracing::error!(
+                    op = "upload.clearUp",
+                    count,
+                    noted,
+                    "photos nobody was told of stay"
+                );
+            }
+            Err(error) => {
+                tracing::error!(op = "upload.clearUp", count, %error, "photos nobody was told of stay");
+            }
         }
     }
 

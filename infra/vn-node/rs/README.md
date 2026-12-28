@@ -75,7 +75,7 @@ What a group needs in `/opt/eno/secrets/eno-rs.env` besides the two lines below;
 photo process of the image, `mem_limit: 2g` and one of `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `GEMINI_PROJECT`, `GOOGLE_VERTEX_PROJECT`. As Next has them, absent there, absent here (the log of the start names those that are absent):
 `HIDDEN_DESK_OWNER_EMAILS`, `MARKETPLACE_ALLOWED_OWNER_EMAILS`, `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `SUPABASE_INTERNAL_FETCH`,
 `PHOTO_RULES_WRITE`, `NEXT_PUBLIC_AI_ASSIST`, `GEMINI_API_KEY`, and the `ANTHROPIC_`, `GEMINI_` and `GOOGLE_VERTEX_` lines of `translate`.
-Before the first `on`, as the owner: `scripts/rust-login-uploads.sql` and `scripts/rust-files-role.sql`, then a token with the role `eno_rust_files` as `ENO_RS_FILES_KEY` (never the
+Before the first `on`, by the owner: `scripts/rust-login-uploads.sql` as `postgres`, `scripts/rust-files-role.sql` as a superuser (`supabase_admin`), then a token with the role `eno_rust_files` as `ENO_RS_FILES_KEY` (never the
 service key, which the service refuses), and `role.mjs --apply`. `on` tries neither the key nor the rights: ask the container itself for one upload
 of the own test account first. What each of them may do:
 
