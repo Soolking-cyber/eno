@@ -609,11 +609,21 @@ async fn answer_all<T: Tools>(
                 })
             })
             .collect();
-        for task in running {
-            answers.extend(task.await?);
-        }
+        answers.extend(all_ended(running).await?);
     }
     Ok(answers)
+}
+
+/// The answers once every task has ended, also when one of them panicked: no write is left half done behind the answer.
+async fn all_ended<A>(
+    running: Vec<tokio::task::JoinHandle<Option<A>>>,
+) -> Result<Vec<A>, tokio::task::JoinError> {
+    let mut ended = Vec::with_capacity(running.len());
+    for task in running {
+        ended.push(task.await);
+    }
+    let answers: Result<Vec<_>, _> = ended.into_iter().collect();
+    Ok(answers?.into_iter().flatten().collect())
 }
 
 type Rate = [(header::HeaderName, String); 2];

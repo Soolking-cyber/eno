@@ -28,6 +28,7 @@ use tower::ServiceExt as _;
 use super::*;
 
 const WORLD: &str = include_str!("../../tests/fixtures/one-listing-world.sql");
+/// How many days ago a moment was. The fixed ones of October were 89 days old when this was recorded.
 const STATE: &str = include_str!("../../tests/fixtures/one-listing-state.sql");
 const CASES: [&str; 12] = [
     include_str!("../../tests/fixtures/one-listing-1.jsonl"),

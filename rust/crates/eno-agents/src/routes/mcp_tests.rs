@@ -22,7 +22,7 @@ use serde::Deserialize as _;
 use serde_json::{Map, Value, json};
 use tower::ServiceExt;
 
-use super::{At, Public, PublicFailure, ToolInfo, Tools, methods_with};
+use super::{At, Public, PublicFailure, ToolInfo, Tools, all_ended, methods_with};
 use crate::mcp_tool_types::{ToolAnswer, ToolError, ToolFailure};
 use crate::routes::mcp_search::routes_with as search_with;
 
@@ -456,4 +456,25 @@ async fn requests_as_typescript() {
         compared += 1;
     }
     assert!(compared > 700, "{compared}");
+}
+
+#[tokio::test]
+async fn a_batch_ends_after_all_its_messages() {
+    let written = Arc::new(std::sync::atomic::AtomicBool::new(false));
+    let slow = Arc::clone(&written);
+    let running = vec![
+        tokio::spawn(async { panic!("a tool") }),
+        tokio::spawn(async move {
+            tokio::time::sleep(std::time::Duration::from_millis(50)).await;
+            slow.store(true, std::sync::atomic::Ordering::SeqCst);
+            Some(1)
+        }),
+    ];
+    assert!(all_ended(running).await.is_err());
+    assert!(written.load(std::sync::atomic::Ordering::SeqCst));
+    let quiet = vec![
+        tokio::spawn(async { Some(1) }),
+        tokio::spawn(async { None }),
+    ];
+    assert_eq!(all_ended(quiet).await.unwrap(), [1]);
 }
