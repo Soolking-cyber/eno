@@ -329,7 +329,7 @@ fn by_value(value: &Value) -> Value {
 /// `AREA_SELLERS_1_DB` is `W/bin/fleetdb area-sellers-1`. `AREA_SELLERS_1_LOGIN` may name the same database with the login of
 /// `oracle/grants.ts`: the routes then have the rights of `oracle/grants.toml` and of the units they call, and no others.
 #[tokio::test]
-#[ignore = "needs a throwaway database and reported_content (gap:lib#5)"]
+#[ignore = "needs a throwaway database"]
 async fn answers_and_rows_as_typescript() {
     let url = std::env::var("AREA_SELLERS_1_DB").unwrap();
     assert!(

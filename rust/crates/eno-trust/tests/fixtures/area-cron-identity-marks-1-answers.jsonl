@@ -1,0 +1,26 @@
+{"counts":[0,0,0,0,0],"dry":false,"status":200,"body":"{\"ok\":true,\"checked\":0,\"changed\":0,\"purged\":0,\"failed\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"counts":[3,1,1,0,2],"dry":false,"status":200,"body":"{\"ok\":true,\"checked\":3,\"changed\":1,\"purged\":1,\"failed\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"counts":[1000,999,1001,0,7],"dry":false,"status":200,"body":"{\"ok\":true,\"checked\":1000,\"changed\":999,\"purged\":1001,\"failed\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"counts":[2147483647,0,1,0,0],"dry":false,"status":200,"body":"{\"ok\":true,\"checked\":2147483647,\"changed\":0,\"purged\":1,\"failed\":0,\"checkedAt\":\"NOW\"}","ops":[]}
+{"counts":[0,0,0,1,0],"dry":false,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":1,\"checked\":0,\"changed\":0,\"purged\":0}","ops":[]}
+{"counts":[3,1,1,1,2],"dry":false,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":1,\"checked\":3,\"changed\":1,\"purged\":1}","ops":[]}
+{"counts":[1000,999,1001,1,7],"dry":false,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":1,\"checked\":1000,\"changed\":999,\"purged\":1001}","ops":[]}
+{"counts":[2147483647,0,1,1,0],"dry":false,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":1,\"checked\":2147483647,\"changed\":0,\"purged\":1}","ops":[]}
+{"counts":[0,0,0,12,0],"dry":false,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":12,\"checked\":0,\"changed\":0,\"purged\":0}","ops":[]}
+{"counts":[3,1,1,12,2],"dry":false,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":12,\"checked\":3,\"changed\":1,\"purged\":1}","ops":[]}
+{"counts":[1000,999,1001,12,7],"dry":false,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":12,\"checked\":1000,\"changed\":999,\"purged\":1001}","ops":[]}
+{"counts":[2147483647,0,1,12,0],"dry":false,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":12,\"checked\":2147483647,\"changed\":0,\"purged\":1}","ops":[]}
+{"counts":[0,0,0,0,0],"dry":true,"status":200,"body":"{\"ok\":true,\"checked\":0,\"changed\":0,\"purged\":0,\"failed\":0,\"shown\":0,\"dryRun\":true,\"checkedAt\":\"NOW\"}","ops":[]}
+{"counts":[3,1,1,0,2],"dry":true,"status":200,"body":"{\"ok\":true,\"checked\":3,\"changed\":1,\"purged\":1,\"failed\":0,\"shown\":2,\"dryRun\":true,\"checkedAt\":\"NOW\"}","ops":[]}
+{"counts":[1000,999,1001,0,7],"dry":true,"status":200,"body":"{\"ok\":true,\"checked\":1000,\"changed\":999,\"purged\":1001,\"failed\":0,\"shown\":7,\"dryRun\":true,\"checkedAt\":\"NOW\"}","ops":[]}
+{"counts":[2147483647,0,1,0,0],"dry":true,"status":200,"body":"{\"ok\":true,\"checked\":2147483647,\"changed\":0,\"purged\":1,\"failed\":0,\"shown\":0,\"dryRun\":true,\"checkedAt\":\"NOW\"}","ops":[]}
+{"counts":[0,0,0,1,0],"dry":true,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":1,\"checked\":0,\"changed\":0,\"purged\":0,\"shown\":0,\"dryRun\":true}","ops":[]}
+{"counts":[3,1,1,1,2],"dry":true,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":1,\"checked\":3,\"changed\":1,\"purged\":1,\"shown\":2,\"dryRun\":true}","ops":[]}
+{"counts":[1000,999,1001,1,7],"dry":true,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":1,\"checked\":1000,\"changed\":999,\"purged\":1001,\"shown\":7,\"dryRun\":true}","ops":[]}
+{"counts":[2147483647,0,1,1,0],"dry":true,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":1,\"checked\":2147483647,\"changed\":0,\"purged\":1,\"shown\":0,\"dryRun\":true}","ops":[]}
+{"counts":[0,0,0,12,0],"dry":true,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":12,\"checked\":0,\"changed\":0,\"purged\":0,\"shown\":0,\"dryRun\":true}","ops":[]}
+{"counts":[3,1,1,12,2],"dry":true,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":12,\"checked\":3,\"changed\":1,\"purged\":1,\"shown\":2,\"dryRun\":true}","ops":[]}
+{"counts":[1000,999,1001,12,7],"dry":true,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":12,\"checked\":1000,\"changed\":999,\"purged\":1001,\"shown\":7,\"dryRun\":true}","ops":[]}
+{"counts":[2147483647,0,1,12,0],"dry":true,"status":500,"body":"{\"ok\":false,\"error\":\"partial_failure\",\"failed\":12,\"checked\":2147483647,\"changed\":0,\"purged\":1,\"shown\":0,\"dryRun\":true}","ops":[]}
+{"counts":null,"dry":false,"status":500,"body":"{\"error\":\"internal_error\"}","ops":["route.unhandled /api/cron/identity-marks GET"]}
+{"counts":null,"dry":true,"status":500,"body":"{\"error\":\"internal_error\"}","ops":["route.unhandled /api/cron/identity-marks GET"]}

@@ -1,8 +1,624 @@
 //! `src/app/api/upload/route.ts`; unit `area:upload#1`, note `area-upload-1.md`.
+//!
+//! Photos from a browser, a guest's too. Each is made anew by the photo process and stored under a name of its own; the answer is the
+//! addresses, and why a photo was left out. With `check=listing` a photo that two models take for a flyer or a contact card is not stored.
+#![warn(unused, clippy::all, clippy::todo)]
 
-use axum::Router;
-use eno_core::cx::Cx;
+use std::{sync::Arc, time::Duration};
 
-pub fn routes() -> Router<Cx> {
-    todo!()
+use axum::{
+    Extension, Router,
+    body::Bytes,
+    extract::{Request, State},
+    http::{HeaderMap, StatusCode, header},
+    response::{IntoResponse, Response},
+};
+use eno_core::cx::{Cx, Error};
+use eno_guard::{ClientIp, Json, Limit, RateLimiter, error_text, exports, read_bytes};
+use eno_trust::{
+    ai_guard::PhotoCheckLane,
+    image_owner::record_image_owner,
+    listing_photo_check::flyer_rule_for,
+    listing_photo_refusal::{owns_storefront, photo_check_exempt_for},
+    listing_photo_verdict::{
+        Confirm, Source, Verdict, VerdictOptions, listing_photo_verdict, remember_photo_key,
+    },
+    media::{
+        IMG_MAX_BYTES, Pixels, PreparedListingImage, PutOptions, img_allowed,
+        prepare_listing_image, put_listing_image, sniff_image_type, store_listing_image,
+    },
+};
+use futures_util::{StreamExt, stream};
+use memchr::{memchr, memmem};
+use serde::Serialize;
+use serde_json::json;
+use tokio::{sync::Semaphore, task::spawn_blocking};
+use uuid::Uuid;
+
+use super::upload_video_sign::{Door, finished, profile_id};
+
+const PATH: &str = "/api/upload";
+/// A person is known: they may go on when the counter fails.
+const PER_PERSON: Limit = Limit {
+    bucket: "upload-user",
+    max: 120,
+    window_sec: 3600,
+    strict: false,
+};
+const PER_GUEST: Limit = Limit {
+    bucket: "upload-ip",
+    max: 30,
+    window_sec: 3600,
+    strict: true,
+};
+/// ⛔ Fewer for a guest.
+const FILES_OF_PERSON: usize = 8;
+const FILES_OF_GUEST: usize = 3;
+const MIB: usize = 1024 * 1024;
+/// How many MiB of forms are in work at a time; the next one waits, and nginx holds it. A form is there twice
+/// while it is put together. At least the largest form.
+const ROOM: usize = 128;
+const CHECK_DEADLINE: Duration = Duration::from_secs(8);
+const AT_ONCE: usize = 4;
+
+/// The most the route promises that many files, and a frame around them. (Next cuts a form at 10 MB.)
+const fn max_body(files: usize) -> usize {
+    files * IMG_MAX_BYTES + MIB
 }
+
+/// `pixels`: the photo process (package P1). ⚠️ Nothing in the workspace implements it yet, so the server hands it in.
+pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
+    let door = Arc::new(Door::default());
+    let pixels = Arc::new(pixels);
+    let room = Arc::new(Semaphore::new(ROOM));
+    let post = async move |State(cx): State<Cx>,
+                           Extension(ClientIp(ip)): Extension<ClientIp>,
+                           request: Request| {
+        let caller = door.caller(&cx, &request);
+        let me = profile_id(caller.as_ref()).await;
+        let answer = take(cx, pixels, room, me, &ip, request).await;
+        let answer = answer.unwrap_or_else(|error| {
+            tracing::error!(%error, "[POST /api/upload]");
+            error_text(StatusCode::INTERNAL_SERVER_ERROR, "Upload failed")
+        });
+        finished(caller.as_ref(), answer)
+    };
+    Router::new().route(PATH, exports().post(post).done())
+}
+
+async fn take(
+    cx: Cx,
+    pixels: Arc<impl Pixels + Send + 'static>,
+    room: Arc<Semaphore>,
+    me: Option<String>,
+    ip: &str,
+    request: Request,
+) -> Result<Response, Error> {
+    let allowed = match &me {
+        Some(me) => cx.db.check(&PER_PERSON, me).await.allowed,
+        None => cx.db.check(&PER_GUEST, ip).await.allowed,
+    };
+    if !allowed {
+        let refused = json!({ "error": "rate_limited", "urls": [], "failed": 0 });
+        return Ok((StatusCode::TOO_MANY_REQUESTS, Json(refused)).into_response());
+    }
+    let nothing = json!({ "urls": [], "failed": 0 });
+    let boundary = match Shape::of(request.headers()) {
+        Some(Shape::Parts(boundary)) => boundary,
+        no_files => {
+            // Nothing of this body is kept, but nginx sends all of it before it reads an answer.
+            let mut body = request.into_body().into_data_stream();
+            while let Some(Ok(_)) = body.next().await {}
+            let fields = no_files.ok_or_else(|| Error::Other("a body that is no form".to_owned()));
+            return fields.map(|_| Json(nothing).into_response());
+        }
+    };
+    let most = match &me {
+        Some(_) => FILES_OF_PERSON,
+        None => FILES_OF_GUEST,
+    };
+    let taken = room
+        .acquire_many_owned(weight(request.headers(), max_body(most)))
+        .await
+        .map_err(|error| Error::Other(error.to_string()))?;
+    let body = read_bytes(request, max_body(most)).await;
+    let body = body.map_err(|fault| Error::Other(format!("a form not read: {fault:?}")))?;
+    // A large one takes a while, and other requests share this thread.
+    let read = spawn_blocking(move || (Form::read(&boundary, &body, most), taken)).await;
+    let (form, taken) = read.map_err(|error| Error::Other(error.to_string()))?;
+    let form = form.ok_or_else(|| Error::Other("a body that is no form".to_owned()))?;
+    if form.sent == 0 {
+        return Ok(Json(nothing).into_response());
+    }
+    // It goes on if the visitor leaves: a stored photo gets its notes.
+    let db = cx.db.clone();
+    let done = db.run_to_end(async move {
+        let _taken = taken;
+        Batch { cx, me, form }.store(&*pixels).await
+    });
+    Ok(Json(done.await?).into_response())
+}
+
+/// The MiB of [`ROOM`] a form takes: what it says of its size, else the most it may have.
+fn weight(headers: &HeaderMap, limit: usize) -> u32 {
+    let said = headers.get(header::CONTENT_LENGTH);
+    let said = said.and_then(|size| size.to_str().ok()?.parse().ok());
+    let size = said.map_or(limit, |size: usize| size.min(limit));
+    u32::try_from(size.div_ceil(MIB)).unwrap_or(u32::MAX)
+}
+
+#[derive(Debug, Serialize, PartialEq, Eq)]
+struct Answer {
+    urls: Vec<String>,
+    failed: usize,
+    /// Why, for each photo left out; those over the limit together.
+    reasons: Vec<String>,
+    /// With `check=listing`: each file in the order sent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    results: Option<Vec<Outcome>>,
+}
+
+#[derive(Clone, Debug, Serialize, PartialEq, Eq)]
+#[serde(rename_all = "camelCase")]
+enum Outcome {
+    Url(String),
+    Reason(&'static str),
+}
+
+struct Batch {
+    cx: Cx,
+    me: Option<String>,
+    form: Form,
+}
+
+impl Batch {
+    async fn store(&self, pixels: &impl Pixels) -> Result<Answer, Error> {
+        let form = &self.form;
+        // A headshot or a logo is stored without the facts a mark would need.
+        let watermark = form.text("kind") != "avatar";
+        let most = form.files.len();
+        let over = form.sent - most;
+        let mut reasons = Vec::new();
+        if over > 0 {
+            reasons.push(format!("over_cap:{over}"));
+            let signed_in = self.me.is_some();
+            tracing::warn!(over, most, signed_in, "[POST /api/upload] over the cap");
+        }
+        let category = form.text("category");
+        let answer = if watermark && form.text("check") == "listing" && !self.exempt(category).await
+        {
+            let flyer_rule = flyer_rule_for(category);
+            self.checked(pixels, reasons, flyer_rule).await?
+        } else {
+            self.plain(pixels, reasons, over, watermark).await?
+        };
+        if answer.failed > 0 {
+            let (failed, of) = (answer.failed, form.sent);
+            let (checked, reasons) = (answer.results.is_some(), answer.reasons.join(","));
+            tracing::warn!(failed, of, checked, reasons, "[POST /api/upload] rejected");
+        }
+        Ok(answer)
+    }
+
+    /// Where the pass after Publish never looks, nothing is checked here. ⛔ The shop is the browser's word, so it counts only for its owner.
+    async fn exempt(&self, category: &str) -> bool {
+        let shop = self.form.text("seller");
+        let me = self.me.as_deref().and_then(|me| Uuid::parse_str(me).ok());
+        let own = owns_storefront(&self.cx.db, me, shop).await;
+        let shop = if own { shop } else { "" };
+        let subcategory = Some(self.form.text("subcategory")).filter(|text| !text.is_empty());
+        photo_check_exempt_for(&self.cx, category, subcategory, shop).await
+    }
+
+    async fn plain(
+        &self,
+        pixels: &impl Pixels,
+        mut reasons: Vec<String>,
+        mut failed: usize,
+        watermark: bool,
+    ) -> Result<Answer, Error> {
+        let mut urls = Vec::new();
+        for file in &self.form.files {
+            let stored = match file.photo() {
+                Ok(photo) => {
+                    let how = PutOptions::default();
+                    let url = store_listing_image(&self.cx, pixels, photo, watermark, how).await?;
+                    url.ok_or("decode")
+                }
+                Err(reason) => Err(reason),
+            };
+            match stored {
+                Ok(url) => {
+                    // The check of a teacher's photo is only for whoever uploaded it.
+                    if let Some(me) = self.me.as_deref().filter(|_| !watermark) {
+                        record_image_owner(&self.cx, &url, me).await;
+                    }
+                    urls.push(url);
+                }
+                Err(reason) => {
+                    failed += 1;
+                    reasons.push(reason.to_owned());
+                }
+            }
+        }
+        Ok(Answer {
+            urls,
+            failed,
+            reasons,
+            results: None,
+        })
+    }
+
+    /// Only two reads that agree refuse a photo. Whatever else happens it is stored, and the pass after Publish decides.
+    async fn checked(
+        &self,
+        pixels: &impl Pixels,
+        mut reasons: Vec<String>,
+        flyer_rule: bool,
+    ) -> Result<Answer, Error> {
+        let mut results = vec![Outcome::Reason("over_cap"); self.form.sent];
+        let mut prepared: Vec<(usize, PreparedListingImage)> = Vec::new();
+        for (i, file) in self.form.files.iter().enumerate() {
+            let photo = match file.photo() {
+                Ok(photo) => prepare_listing_image(pixels, photo, true)
+                    .await
+                    .ok_or("decode"),
+                Err(reason) => Err(reason),
+            };
+            match photo {
+                Ok(photo) => prepared.push((i, photo)),
+                Err(reason) => results[i] = Outcome::Reason(reason),
+            }
+        }
+        let mut options = VerdictOptions::new(PhotoCheckLane::Upload, flyer_rule);
+        options.confirm = Some(Confirm::Parallel);
+        options.deadline = Some(CHECK_DEADLINE);
+        // ⛔ A guest never causes a paid read.
+        options.cache_only = self.me.is_none();
+        options.charge_account.clone_from(&self.me);
+        let ask = |photo: &PreparedListingImage| {
+            let source = Source {
+                sha: Some(photo.sha256.clone()),
+                key: None,
+                bytes: Some(photo.out.clone()),
+            };
+            listing_photo_verdict(&self.cx, source, options.clone())
+        };
+        let asked: Vec<_> = prepared.iter().map(|(_, photo)| ask(photo)).collect();
+        let verdicts: Vec<Verdict> = stream::iter(asked).buffered(AT_ONCE).collect().await;
+        for ((i, photo), verdict) in prepared.iter().zip(verdicts) {
+            results[*i] = match verdict {
+                Verdict::Refused {
+                    rule,
+                    confirmed: true,
+                    ..
+                } => Outcome::Reason(refused(rule)),
+                _ => self.put(photo).await?,
+            };
+        }
+        let mut urls = Vec::new();
+        for result in &results {
+            match result {
+                Outcome::Url(url) => urls.push(url.clone()),
+                Outcome::Reason("over_cap") => {}
+                Outcome::Reason(reason) => reasons.push((*reason).to_owned()),
+            }
+        }
+        Ok(Answer {
+            failed: self.form.sent - urls.len(),
+            urls,
+            reasons,
+            results: Some(results),
+        })
+    }
+
+    async fn put(&self, photo: &PreparedListingImage) -> Result<Outcome, Error> {
+        let storage = self.cx.storage.as_ref();
+        let Some(stored) = put_listing_image(storage, photo, PutOptions::default()).await? else {
+            return Ok(Outcome::Reason("decode"));
+        };
+        // What is known of these bytes is found by the new name, too.
+        remember_photo_key(&self.cx.db, &stored.key, &photo.sha256).await;
+        Ok(Outcome::Url(stored.url))
+    }
+}
+
+const fn refused(rule: eno_trust::listing_photo_verdict::Rule) -> &'static str {
+    use eno_trust::listing_photo_verdict::Rule;
+    match rule {
+        Rule::Flyer => "photo_flyer",
+        Rule::Contact => "photo_contact",
+    }
+}
+
+// ── The form ──
+
+/// A file of a form.
+#[derive(Clone, Debug, PartialEq, Eq)]
+struct File {
+    /// What the form calls it, in small letters; empty when nobody can say.
+    kind: String,
+    bytes: Bytes,
+}
+
+impl File {
+    /// The photo, or why it is none. ⛔ Its bytes are looked at before the photo process sees one: that also reads SVG, GIF, TIFF and AVIF.
+    fn photo(&self) -> Result<&[u8], &'static str> {
+        let size = self.bytes.len();
+        let reason = if !img_allowed(&self.kind) {
+            "type"
+        } else if size == 0 {
+            "empty"
+        } else if size > IMG_MAX_BYTES {
+            "size"
+        } else if sniff_image_type(&self.bytes).is_none() {
+            "type"
+        } else {
+            return Ok(&self.bytes);
+        };
+        // The name of a file can say who took it: it stays out of the log.
+        let head = self.bytes.iter().take(8).map(|b| format!("{b:02x}"));
+        let head: String = head.collect();
+        tracing::warn!(
+            reason,
+            kind = self.kind,
+            size,
+            head,
+            "[POST /api/upload] rejected file"
+        );
+        Err(reason)
+    }
+}
+
+/// How `await req.formData()` finds the fields of a body, as Bun does it.
+enum Shape {
+    /// `application/x-www-form-urlencoded`: any text is one, and none has a file.
+    Texts,
+    /// `multipart/form-data`, with the boundary.
+    Parts(Vec<u8>),
+}
+
+impl Shape {
+    /// None where Bun throws.
+    fn of(headers: &HeaderMap) -> Option<Self> {
+        let kind = headers.get(header::CONTENT_TYPE)?.as_bytes();
+        let small = kind.to_ascii_lowercase();
+        let says = |what: &[u8]| memmem::find(&small, what).is_some();
+        if says(b"application/x-www-form-urlencoded") {
+            return Some(Self::Texts);
+        }
+        if !says(b"multipart/form-data") {
+            return None;
+        }
+        boundary(kind).map(|boundary| Self::Parts(boundary.to_vec()))
+    }
+}
+
+/// The texts the route asks for.
+const TEXTS: [&str; 5] = ["kind", "check", "category", "subcategory", "seller"];
+
+/// What the route asks of a form. ⛔ Never a list of all its fields.
+#[derive(Debug, Default)]
+struct Form {
+    /// The first of `form.getAll('files')`, as many as the caller may send.
+    files: Vec<File>,
+    /// How many there were.
+    sent: usize,
+    texts: Vec<(&'static str, String)>,
+}
+
+impl Form {
+    /// None where Bun throws.
+    fn read(boundary: &[u8], body: &Bytes, most: usize) -> Option<Self> {
+        let mut form = Self::default();
+        multipart(boundary, body, |name, field| match field {
+            Field::File { kind, bytes } if name == b"files" => {
+                form.sent += 1;
+                if form.files.len() < most {
+                    let bytes = body.slice_ref(bytes);
+                    form.files.push(File { kind, bytes });
+                }
+            }
+            field => form.keep(name, &field),
+        })?;
+        Some(form)
+    }
+
+    /// The first of a name counts.
+    fn keep(&mut self, name: &[u8], field: &Field<'_>) {
+        let asked = TEXTS.into_iter().find(|asked| asked.as_bytes() == name);
+        let known = |asked: &&str| self.texts.iter().any(|(known, _)| known == asked);
+        if let Some(name) = asked.filter(|asked| !known(asked)) {
+            let text = match field {
+                Field::Text(text) => String::from_utf8_lossy(text).into_owned(),
+                // It is no text, but it is something.
+                Field::File { .. } => "[object File]".to_owned(),
+            };
+            self.texts.push((name, text));
+        }
+    }
+
+    /// `String(form.get(name) || '')`
+    fn text(&self, name: &str) -> &str {
+        let text = self.texts.iter().find(|(known, _)| *known == name);
+        text.map_or("", |(_, text)| text)
+    }
+}
+
+/// The value of the parameter, which may be empty; None if the header ends at its `=`. Quotes count until it is found, and in it a `;`
+/// ends it all the same.
+fn boundary(kind: &[u8]) -> Option<&[u8]> {
+    let (mut quoted, mut escaped) = (false, false);
+    let mut parameters = kind.split(|byte| {
+        if escaped {
+            escaped = false;
+        } else if quoted && *byte == b'\\' {
+            escaped = true;
+        } else if *byte == b'"' {
+            quoted = !quoted;
+        }
+        *byte == b';' && !quoted
+    });
+    parameters.next();
+    let value = parameters.find_map(|parameter| {
+        let (name, value) = parameter
+            .trim_ascii_start()
+            .split_at_checked(b"boundary=".len())?;
+        name.eq_ignore_ascii_case(b"boundary=").then_some(value)
+    })?;
+    if value.is_empty() {
+        parameters.next()?;
+    }
+    let value = value.split(|byte| *byte == b';').next()?;
+    let bare = match value.strip_prefix(b"\"") {
+        Some(rest) => rest.strip_suffix(b"\"")?,
+        None => value,
+    };
+    (bare.len() <= 72).then_some(bare)
+}
+
+enum Field<'a> {
+    Text(&'a [u8]),
+    File { kind: String, bytes: &'a [u8] },
+}
+
+/// Each field of the body in its order. None where Bun throws, and then those before count for nothing.
+fn multipart<'a>(
+    boundary: &[u8],
+    body: &'a [u8],
+    mut each: impl FnMut(&'a [u8], Field<'a>),
+) -> Option<()> {
+    let end = memmem::rfind(body, &[b"--", boundary, b"--"].concat())?;
+    let line = [b"--", boundary, b"\r\n"].concat();
+    for part in pieces(&body[..end], &line).skip(1) {
+        let (head, value) = part.split_at(memmem::find(part, b"\r\n\r\n")?);
+        let mut said = Head::default();
+        for line in pieces(head, b"\r\n") {
+            let (name, value) = line.split_at(memchr(b':', line)?);
+            if name.eq_ignore_ascii_case(b"content-disposition") {
+                said.disposition(&value[1..]);
+            } else if name.eq_ignore_ascii_case(b"content-type") && said.kind.is_none() {
+                said.kind = media_type(&value[1..]);
+            }
+        }
+        if said.name.is_empty() {
+            continue;
+        }
+        let value = &value[4..];
+        let value = value.strip_suffix(b"\r\n").unwrap_or(value);
+        let field = match said.file {
+            None => Field::Text(value),
+            Some(name) => Field::File {
+                kind: file_type(said.kind, name, value),
+                bytes: value,
+            },
+        };
+        each(said.name, field);
+    }
+    Some(())
+}
+
+/// None for one that names nothing or has a character no media type has.
+fn media_type(value: &[u8]) -> Option<String> {
+    let value = trim(value, b" ;\t");
+    let plain = value.iter().all(|b| (0x20..=0x7e).contains(b));
+    let text = std::str::from_utf8(value).ok()?;
+    (plain && !text.is_empty()).then(|| text.to_ascii_lowercase())
+}
+
+/// Bun keeps a string of up to eight bytes in place, where a NUL ends it. A longer one, and one of eight whose last byte is not ASCII, stays
+/// whole.
+fn kept(value: &[u8]) -> &[u8] {
+    let in_place = value.len() < 8 || (value.len() == 8 && value[7].is_ascii());
+    let end = memchr(0, value).filter(|_| in_place);
+    &value[..end.unwrap_or(value.len())]
+}
+
+/// What the form says, else the ending of the name, else the first bytes. ⚠️ Bun knows a thousand endings; of a file without a type only
+/// those of a photo are known here, and the rest are judged by their bytes.
+fn file_type(said: Option<String>, name: &[u8], bytes: &[u8]) -> String {
+    use eno_trust::media::ImageType;
+    if let Some(said) = said.filter(|said| !said.starts_with("application/octet-stream")) {
+        return said;
+    }
+    let name = name.rsplit(|b| *b == b'/').next().unwrap_or_default();
+    // A dot in front makes no ending.
+    let dot = name.iter().rposition(|b| *b == b'.').filter(|at| *at > 0);
+    let ending = dot.map_or(&[][..], |at| &name[at + 1..]);
+    let by_name = match &*ending.to_ascii_lowercase() {
+        b"jpg" | b"jpeg" | b"jpe" => Some(ImageType::Jpeg),
+        b"png" => Some(ImageType::Png),
+        b"webp" => Some(ImageType::Webp),
+        _ => None,
+    };
+    // By its bytes Bun knows no WebP.
+    let by_bytes = || sniff_image_type(bytes).filter(|kind| *kind != ImageType::Webp);
+    let kind = by_name.or_else(by_bytes);
+    kind.map(ImageType::mime).unwrap_or_default().to_owned()
+}
+
+/// `text.split(mark)`
+fn pieces<'a>(text: &'a [u8], mark: &[u8]) -> impl Iterator<Item = &'a [u8]> {
+    let mut rest = Some(text);
+    std::iter::from_fn(move || {
+        let text = rest?;
+        let at = memmem::find(text, mark);
+        rest = at.map(|at| &text[at + mark.len()..]);
+        Some(at.map_or(text, |at| &text[..at]))
+    })
+}
+
+/// What the head of a part says, all its lines together.
+#[derive(Default)]
+struct Head<'a> {
+    name: &'a [u8],
+    file: Option<&'a [u8]>,
+    kind: Option<String>,
+}
+
+impl<'a> Head<'a> {
+    fn disposition(&mut self, line: &'a [u8]) {
+        let mut rest = trim(line, b" \t");
+        if let Some((kind, parameters)) = rest.split_at_checked(b"form-data;".len())
+            && kind.eq_ignore_ascii_case(b"form-data;")
+        {
+            rest = trim(parameters, b" \t");
+        }
+        while let Some(at) = memchr(b'=', rest) {
+            let key = trim(&rest[..at], b" ;\t");
+            rest = &rest[at + 1..];
+            rest = rest.strip_prefix(b"\"").unwrap_or(rest);
+            // Without quotes too, only a quote ends the value.
+            let mut end = 0;
+            while let Some(byte) = rest.get(end).filter(|byte| **byte != b'"') {
+                let quote = *byte == b'\\' && rest.get(end + 1) == Some(&b'"');
+                end += if quote { 2 } else { 1 };
+            }
+            let value = kept(&rest[..end]);
+            if key.eq_ignore_ascii_case(b"name") {
+                self.name = value;
+            } else if key.eq_ignore_ascii_case(b"filename") {
+                self.file = Some(value);
+            }
+            if self.file.is_some() && !self.name.is_empty() {
+                break;
+            }
+            rest = rest.get(end + 1..).unwrap_or_default();
+            let Some(next) = memchr(b';', rest) else {
+                break;
+            };
+            rest = &rest[next + 1..];
+        }
+    }
+}
+
+fn trim<'a>(text: &'a [u8], what: &[u8]) -> &'a [u8] {
+    let kept = |byte: &u8| !what.contains(byte);
+    let start = text.iter().position(kept).unwrap_or(text.len());
+    let end = text.iter().rposition(kept).map_or(start, |last| last + 1);
+    &text[start..end]
+}
+
+#[cfg(test)]
+#[path = "upload_tests.rs"]
+mod tests;

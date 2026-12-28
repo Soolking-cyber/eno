@@ -1,10 +1,114 @@
 //! `src/lib/ads/review-jev.ts`; unit `shared:lib/ads#4`, note `shared-lib_ads-4.md`.
 
 use crate::review_reasons::ReviewReasonCode;
+use serde::Serialize;
 use serde_json::Value;
 
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum AdQuestionKey {}
+pub const JEV_AD_MODEL: &str = "jev-1.14.0";
+
+#[derive(Clone, Copy, Debug, Serialize)]
+pub struct JevThresholds {
+    pub banned: f64,
+    pub claim: f64,
+    pub permit: f64,
+}
+
+pub const JEV_AD_THRESHOLDS: JevThresholds = JevThresholds {
+    banned: 0.5,
+    claim: 0.6,
+    permit: 0.5,
+};
+
+#[derive(Clone, Copy, Debug, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct JevCalibration {
+    pub measured_on: &'static str,
+    pub model: &'static str,
+    pub samples: u32,
+}
+
+/// `None` sells nothing.
+pub const JEV_AD_CALIBRATION: Option<JevCalibration> = Some(JevCalibration {
+    measured_on: "2026-11-25",
+    model: JEV_AD_MODEL,
+    samples: 36,
+});
+
+/// Written by serde as the class is stored: `infant_formula`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "snake_case")]
+pub enum AdQuestionKey {
+    Tobacco,
+    Alcohol,
+    InfantFormula,
+    PrescriptionDrugs,
+    Weapons,
+    Fireworks,
+    Gambling,
+    Sexual,
+    Drugs,
+    Counterfeit,
+    Wildlife,
+    Mlm,
+    DebtCollection,
+    SpyDevices,
+    VisaLegal,
+    Unlawful,
+    Superlative,
+    Comparison,
+    NationalSymbols,
+    Map,
+    Misleading,
+    Medicine,
+    Cosmetics,
+    Supplements,
+    Medical,
+    Finance,
+    RealEstateProject,
+    StudyWorkAbroad,
+    Pesticides,
+    Veterinary,
+    Fertiliser,
+    HouseholdInsecticide,
+}
+
+impl AdQuestionKey {
+    /// In the order of the questions, which is the order of [`JevScores`].
+    pub const ALL: [Self; 32] = [
+        Self::Tobacco,
+        Self::Alcohol,
+        Self::InfantFormula,
+        Self::PrescriptionDrugs,
+        Self::Weapons,
+        Self::Fireworks,
+        Self::Gambling,
+        Self::Sexual,
+        Self::Drugs,
+        Self::Counterfeit,
+        Self::Wildlife,
+        Self::Mlm,
+        Self::DebtCollection,
+        Self::SpyDevices,
+        Self::VisaLegal,
+        Self::Unlawful,
+        Self::Superlative,
+        Self::Comparison,
+        Self::NationalSymbols,
+        Self::Map,
+        Self::Misleading,
+        Self::Medicine,
+        Self::Cosmetics,
+        Self::Supplements,
+        Self::Medical,
+        Self::Finance,
+        Self::RealEstateProject,
+        Self::StudyWorkAbroad,
+        Self::Pesticides,
+        Self::Veterinary,
+        Self::Fertiliser,
+        Self::HouseholdInsecticide,
+    ];
+}
 
 #[derive(Clone, Debug)]
 pub struct JevScores(pub [f64; 32]);

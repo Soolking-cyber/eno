@@ -1,0 +1,120 @@
+{"secret":"word","header":null,"status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","status":200,"body":""}
+{"secret":"word","header":"Bearer word2","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer wor","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer  word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer ","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Basic word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer woré","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"BEARER word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":null,"status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer word2","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer wor","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer  word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer ","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Basic word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"Bearer woré","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"","header":"BEARER word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":null,"status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer word2","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer wor","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"bearer word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer  word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer ","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Basic word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"Bearer woré","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":null,"header":"BEARER word","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?x=1","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?x=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?x=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?dry","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?dry=","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=0","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?dry=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=false","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?dry=false","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=false","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=NO","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?dry=NO","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=NO","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?dry=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=yes","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?dry=yes","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=yes","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dryRun=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?dryRun=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dryRun=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dryRun=0","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?dryRun=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dryRun=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry_run=no","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?dry_run=no","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry_run=no","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry-run=True","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?dry-run=True","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry-run=True","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=maybe","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?dry=maybe","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=maybe","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?laundry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?laundry=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?laundry=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?laundry=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?laundry=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?laundry=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry__run=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?dry__run=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry__run=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?%64ry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?%64ry=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?%64ry=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=0&dry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?dry=0&dry=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=0&dry=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=0&dryRun=false","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?dry=0&dryRun=false","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=0&dryRun=false","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=%C2%A00","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?dry=%C2%A00","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=%C2%A00","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?a=dry","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?a=dry","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?a=dry","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?=dry","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?=dry","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?=dry","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"??dry=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"??dry=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"??dry=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"??dry=1","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"??dry=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"??dry=1","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"???dry=0","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"???dry=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"???dry=0","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?dry=fal%C5%BFe","status":400,"body":"{\"error\":\"bad_request\"}"}
+{"secret":"word","header":"Bearer wrong","query":"?dry=fal%C5%BFe","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?dry=fal%C5%BFe","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":"Bearer word","query":"?x=1&DRY-RUN=%200%20","status":200,"body":""}
+{"secret":"word","header":"Bearer wrong","query":"?x=1&DRY-RUN=%200%20","status":401,"body":"{\"error\":\"forbidden\"}"}
+{"secret":"word","header":null,"query":"?x=1&DRY-RUN=%200%20","status":401,"body":"{\"error\":\"forbidden\"}"}

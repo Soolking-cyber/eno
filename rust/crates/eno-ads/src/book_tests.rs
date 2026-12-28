@@ -11,8 +11,8 @@ use super::*;
 use crate::creative_gate::{CREATIVE_ADS_TESTING_NOTE, creative_ads_open};
 use crate::x402_config::{testing::Server, x402_config};
 
-/// The log, and what other units have not written yet. ⚠️ Take out `ad_currency` and `review_counts_here`, and their `cfg`s in `book.rs`,
-/// when `currency.rs` and `review_jev.rs` have their bodies. `in_feed` stays: most scenarios were recorded with a filter this simple.
+/// The log, and what other units have not written yet. ⚠️ Take out `review_counts_here` and its `cfg` in `book.rs` when `review_jev.rs` has
+/// its bodies. `in_feed` stays: most scenarios were recorded with a filter this simple.
 pub(super) mod stand_in {
     use std::sync::Mutex;
 
@@ -28,13 +28,6 @@ pub(super) mod stand_in {
 
     pub(crate) fn log_warn(said: &str, context: Map<String, Value>) {
         LOG.lock().unwrap().push(json!(["warn", said, context]));
-    }
-
-    pub(crate) fn ad_currency(asset: &str) -> AdCurrency {
-        match asset {
-            "VND" => AdCurrency::Vnd,
-            _ => AdCurrency::Usdc,
-        }
     }
 
     pub(crate) fn review_counts_here(model: &str, allow_provisional: bool) -> bool {

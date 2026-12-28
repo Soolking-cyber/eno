@@ -1040,13 +1040,12 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "waits for ad_currency (shared:lib/ads#3)"]
     fn figures_as_in_typescript() {
         assert!(figures(FIGURES, true) > 70);
     }
 
     #[test]
-    #[ignore = "needs ENO_ADS_STATS_FULL, the folder of the unpacked full recording, and the units of the test above"]
+    #[ignore = "needs ENO_ADS_STATS_FULL, the folder of the unpacked full recording"]
     fn the_full_recording() {
         let folder = std::env::var("ENO_ADS_STATS_FULL").unwrap();
         let read = |name: &str| {

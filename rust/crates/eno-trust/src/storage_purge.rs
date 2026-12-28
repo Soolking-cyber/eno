@@ -222,38 +222,41 @@ impl Purge {
             let mut done = Vec::new();
             match bucket.remove(&[&file.path], &mut done).await {
                 Ok(()) if !done.is_empty() => Ok(true),
-                Ok(()) => self.nobody_can_see(url).await,
-                Err(error) if says_missing(&error) => self.nobody_can_see(url).await,
+                Ok(()) => nobody_can_see(&self.cx, url).await,
+                Err(error) if says_missing(&error) => nobody_can_see(&self.cx, url).await,
                 Err(error) => Err(error),
             }
         };
         let gone: Result<Result<bool, StorageError>, _> = timeout(DELETE_LIMIT, gone).await;
         matches!(gone, Ok(Ok(true)))
     }
+}
 
-    /// Asks for the file as any visitor does, without a login, past what a cache has kept. ⛔ Never ask with our own login: it may be one
-    /// that neither deletes nor sees the file, and to such a login the server says "nothing deleted" and "not found" of a file that is
-    /// still public. Only the storage server's own word for a missing file counts, not a 404 of something in between.
-    async fn nobody_can_see(&self, url: &str) -> Result<bool, StorageError> {
-        let call = Call::get(format!("{url}?gone={}", DbTime::now().millis()));
-        let bounds = Bounds::new(DELETE_LIMIT, ANSWER);
-        let reply = self.cx.fetch.send(call, bounds).await?;
-        if reply.ok() {
-            return Ok(false);
-        }
-        let status = reply.status();
-        let said = reply.json().await?;
-        let word = |name: &str| said.get(name).and_then(Value::as_str);
-        Ok(StorageError::Answered {
-            status,
-            code: word("code")
-                .or(word("statusCode"))
-                .unwrap_or_default()
-                .to_owned(),
-            message: word("message").unwrap_or_default().to_owned(),
-        }
-        .is_missing())
+/// Asks for the file as any visitor does, without a login, past what a cache has kept. ⛔ Never ask with our own login: it may be one
+/// that neither deletes nor sees the file, and to such a login the server says "nothing deleted" and "not found" of a file that is
+/// still public. Only the storage server's own word for a missing file counts, not a 404 of something in between.
+///
+/// # Errors
+/// Nobody could say.
+pub async fn nobody_can_see(cx: &Cx, url: &str) -> Result<bool, StorageError> {
+    let call = Call::get(format!("{url}?gone={}", DbTime::now().millis()));
+    let bounds = Bounds::new(DELETE_LIMIT, ANSWER);
+    let reply = cx.fetch.send(call, bounds).await?;
+    if reply.ok() {
+        return Ok(false);
     }
+    let status = reply.status();
+    let said = reply.json().await?;
+    let word = |name: &str| said.get(name).and_then(Value::as_str);
+    Ok(StorageError::Answered {
+        status,
+        code: word("code")
+            .or(word("statusCode"))
+            .unwrap_or_default()
+            .to_owned(),
+        message: word("message").unwrap_or_default().to_owned(),
+    }
+    .is_missing())
 }
 
 fn says_missing(error: &StorageError) -> bool {

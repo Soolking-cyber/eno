@@ -1,0 +1,11 @@
+{
+ "titles": {
+  "review": {"en":"Your review was removed","vi":"Đánh giá của bạn đã bị gỡ"},
+  "help-comment": {"en":"Your comment in the Help center was removed","vi":"Bình luận của bạn trong Trung tâm trợ giúp đã bị gỡ"},
+  "help-post": {"en":"Your post in the Help center was removed","vi":"Bài viết của bạn trong Trung tâm trợ giúp đã bị gỡ"}
+ },
+ "body": {
+  "en": "It was reported, and a moderator found that it breaks our community rules. If you think this is a mistake, contact us through Help.",
+  "vi": "Nội dung này bị báo cáo và người kiểm duyệt xác định nó vi phạm quy tắc cộng đồng. Nếu bạn cho rằng có nhầm lẫn, hãy liên hệ chúng tôi qua mục Trợ giúp."
+ }
+}

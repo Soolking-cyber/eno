@@ -679,6 +679,25 @@ async function hagaPartner() {
   return { externalPrefix: HAGA_EXTERNAL_PREFIX, haga, serviceGroups: SERVICE_GROUPS, importTables: HAGA_IMPORT_TABLES }
 }
 
+/** The one bell that tells a teacher about job messages (eno-teachers: job_dms_invite.rs). */
+async function jobDmsInvite() {
+  const { INVITE_TITLE, INVITE_BODY } = await import('../../../src/lib/teachers/job-dms/invite')
+  return { title: INVITE_TITLE, body: INVITE_BODY }
+}
+
+/** What an ad's picture is judged by (eno-ads: creative_review.rs). Its hash is part of the key of every stored review. */
+function adReview() {
+  const written = /\nexport const AD_IMAGE_RULES = (`[^`$]*`)\n/.exec(readFileSync(`${ROOT}/src/lib/ads/creative-review.ts`, 'utf8'))?.[1]
+  if (!written) throw new Error('src/lib/ads/creative-review.ts: AD_IMAGE_RULES is not one plain template any more')
+  return { imageRules: new Function(`return ${written}`)() as string }
+}
+
+/** What the author of removed content is told (eno-messages: reported_content.rs). */
+async function reportedContent() {
+  const { REMOVED_NOTICE, REMOVED_BODY } = (await priv(import('../../../src/lib/reported-content'))).__contract as { REMOVED_NOTICE: Record<string, { title: unknown }>; REMOVED_BODY: unknown }
+  return { titles: Object.fromEntries(Object.entries(REMOVED_NOTICE).map(([kind, notice]) => [kind, notice.title])), body: REMOVED_BODY }
+}
+
 export async function tables(): Promise<Record<string, unknown>> {
   const { SPEC, SANDBOX_SPEC } = await import('../../../src/app/api/v1/openapi.json/route')
   return {
@@ -736,6 +755,9 @@ export async function tables(): Promise<Record<string, unknown>> {
     'hcmc-old-wards.json': (await import('../../../src/lib/hcmc-old-wards')).HCMC_OLD_WARDS,
     'vertex-search.json': await vertexSearch(),
     'moderation-prompt.json': await moderationPrompt(),
+    'ad-review.json': adReview(),
+    'job-dms-invite.json': await jobDmsInvite(),
+    'reported-content.json': await reportedContent(),
     'district-words.json': await districtWords(),
     'job-listing.json': await jobListing(),
     'llms-txt.json': await llmsTxt(),

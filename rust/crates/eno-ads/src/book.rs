@@ -21,6 +21,9 @@ use serde_json::{Map, Value, json};
 
 #[cfg(not(test))]
 use self::shown_in_feed as in_feed;
+use crate::currency::ad_currency;
+#[cfg(not(test))]
+use crate::review_jev::review_counts_here;
 use crate::{
     bank::BANK_VIA,
     bank_periods::{BANK_AWAITING, BANK_CANCELLED},
@@ -36,13 +39,10 @@ use crate::{
     x402_wire::{PaymentRequirements, SettlementResponse, check_payload, parse_payload},
 };
 #[cfg(not(test))]
-use crate::{currency::ad_currency, review_jev::review_counts_here};
-#[cfg(not(test))]
 use eno_base::log::{log_error, log_warn};
-// ⚠️ `ad_currency` (shared:lib/ads#3) and `review_counts_here` (shared:lib/ads#4) have stand-ins in the tests only while those units have
-// no bodies. The log is caught there for good, and most scenarios keep a simpler `in_feed`.
+// ⚠️ `review_counts_here` (shared:lib/ads#4) has a stand-in in the tests only while that unit has no body. The log is caught there for good, and most scenarios keep a simpler `in_feed`.
 #[cfg(test)]
-use tests::stand_in::{ad_currency, in_feed, log_error, log_warn, review_counts_here};
+use tests::stand_in::{in_feed, log_error, log_warn, review_counts_here};
 
 /// Aisles whose shops need a licence that eno checks by hand.
 pub const AD_EXCLUDED_SUBCATEGORIES: [&str; 2] = ["visa-legal", "legal-permits"];

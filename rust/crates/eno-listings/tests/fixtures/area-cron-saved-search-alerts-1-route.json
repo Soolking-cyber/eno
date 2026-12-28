@@ -1,0 +1,242 @@
+{
+ "searches": [
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s00', '00000000-0000-4000-8000-000000000002', 'Rentals in District 2', '{\"category\":\"rentals\",\"district\":\"d2\"}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s01', '00000000-0000-4000-8000-000000000003', 'Range', '{\"category\":\"vehicles\",\"attrs\":{\"year\":\"2018-2022\"}}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s02', '00000000-0000-4000-8000-000000000004', 'Everything', '{}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s03', '00000000-0000-4000-8000-000000000005', 'Căn hộ “Q7”', '{\"q\":\"căn hộ Q7\"}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s04', '00000000-0000-4000-8000-000000000006', 'One', '{\"district\":\"d7\",\"q\":\"q7 speaker\",\"condition\":\"used\",\"priceMax\":1000}', true, '2026-12-25 17:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s05', '00000000-0000-4000-8000-000000000007', 'Nothing', '{\"category\":\"nope\"}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s06', '00000000-0000-4000-8000-000000000008', 'Old cursor', '{}', true, '2027-01-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s07', '00000000-0000-4000-8000-000000000009', 'Teachers', '{\"category\":\"teachers\"}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s08', '00000000-0000-4000-8000-000000000010', 'Not json', 'not json', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s09', '00000000-0000-4000-8000-000000000011', 'Null', 'null', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s10', '00000000-0000-4000-8000-000000000012', 'Number', '5', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s11', '00000000-0000-4000-8000-000000000014', 'Wrong', '{\"category\":5}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s12', '00000000-0000-4000-8000-000000000015', 'Fraction', '{\"category\":\"vehicles\",\"attrs\":{\"year\":\"2018.5-\"}}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s13', '00000000-0000-4000-8000-000000000013', 'Push down', '{\"category\":\"electronics\"}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s14', '00000000-0000-4000-8000-000000000016', 'Boundary', '{}', true, '2026-12-26 09:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s15', '00000000-0000-4000-8000-000000000017', 'Boundary below', '{}', true, '2026-12-25 17:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s16', '00000000-0000-4000-8000-000000000018', 'Homes', '{\"category\":\"rentals\",\"homesOnly\":true,\"listingType\":\"rent\"}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s17', '00000000-0000-4000-8000-000000000001', 'Vi one', '{\"district\":\"d7\",\"q\":\"q7 speaker\",\"condition\":\"used\",\"priceMax\":1000}', true, '2026-12-25 17:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s18', '00000000-0000-4000-8000-000000000009', 'Vi many', '{\"category\":\"rentals\",\"district\":\"d2\"}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s19', '00000000-0000-4000-8000-000000000019', 'Empty q', '{\"q\":\"\"}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('s20', '00000000-0000-4000-8000-000000000020', '', '{\"brand\":\"apple\",\"model\":\"Vision\",\"category\":\"electronics\"}', true, '2026-10-01 00:00:00');",
+  "INSERT INTO \"SavedSearch\" (id, \"profileId\", label, params, notify, \"lastNotifiedAt\") VALUES ('off', '00000000-0000-4000-8000-000000000002', 'off', '{\"q\":\"x\"}', false, '2026-01-01');"
+ ],
+ "refused": [
+  [
+   401,
+   "{\"error\":\"forbidden\"}"
+  ],
+  [
+   401,
+   "{\"error\":\"forbidden\"}"
+  ]
+ ],
+ "answer": [
+  200,
+  "{\"ok\":true,\"searches\":21,\"notified\":12,\"pushed\":22}"
+ ],
+ "empty": [
+  200,
+  "{\"ok\":true,\"notified\":0}"
+ ],
+ "notes": [
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000002",
+   "type": "saved_search",
+   "title": "🔔 25 new matches for your saved search",
+   "body": "Rentals in District 2 — tap to view.",
+   "url": "/?category=rentals&district=d2",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000003",
+   "type": "saved_search",
+   "title": "🔔 8 new matches for your saved search",
+   "body": "Range — tap to view.",
+   "url": "/?category=vehicles&range_year=2018-2022",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000004",
+   "type": "saved_search",
+   "title": "🔔 120 new matches for your saved search",
+   "body": "Everything — tap to view.",
+   "url": "/?",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000005",
+   "type": "saved_search",
+   "title": "🔔 New match for your saved search",
+   "body": "Căn hộ “Q7” — tap to view.",
+   "url": "/?q=c%C4%83n+h%E1%BB%99+Q7",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000009",
+   "type": "saved_search",
+   "title": "🔔 25 new matches for your saved search",
+   "body": "Vi many — tap to view.",
+   "url": "/vi?category=rentals&district=d2",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000012",
+   "type": "saved_search",
+   "title": "🔔 120 new matches for your saved search",
+   "body": "Number — tap to view.",
+   "url": "/?",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000013",
+   "type": "saved_search",
+   "title": "🔔 17 new matches for your saved search",
+   "body": "Push down — tap to view.",
+   "url": "/?category=electronics",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000015",
+   "type": "saved_search",
+   "title": "🔔 9 new matches for your saved search",
+   "body": "Fraction — tap to view.",
+   "url": "/?category=vehicles&range_year=2018.5-",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000017",
+   "type": "saved_search",
+   "title": "🔔 34 new matches for your saved search",
+   "body": "Boundary below — tap to view.",
+   "url": "/vi?",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000018",
+   "type": "saved_search",
+   "title": "🔔 15 new matches for your saved search",
+   "body": "Homes — tap to view.",
+   "url": "/?category=rentals&homes=1&type=rent",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000019",
+   "type": "saved_search",
+   "title": "🔔 120 new matches for your saved search",
+   "body": "Empty q — tap to view.",
+   "url": "/?",
+   "read": false
+  },
+  {
+   "recipientId": "00000000-0000-4000-8000-000000000020",
+   "type": "saved_search",
+   "title": "🔔 2 new matches for your saved search",
+   "body": " — tap to view.",
+   "url": "/?category=electronics&brand=apple&model=Vision",
+   "read": false
+  }
+ ],
+ "moved": [
+  "s00",
+  "s01",
+  "s02",
+  "s03",
+  "s10",
+  "s12",
+  "s13",
+  "s15",
+  "s16",
+  "s18",
+  "s19",
+  "s20"
+ ],
+ "pushes": [
+  {
+   "profileId": "00000000-0000-4000-8000-000000000002",
+   "title": "🔔 25 new matches for your saved search",
+   "body": "Rentals in District 2 — tap to view.",
+   "url": "/?category=rentals&district=d2",
+   "tag": "eno-saved-s00"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000003",
+   "title": "🔔 8 new matches for your saved search",
+   "body": "Range — tap to view.",
+   "url": "/?category=vehicles&range_year=2018-2022",
+   "tag": "eno-saved-s01"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000004",
+   "title": "🔔 120 new matches for your saved search",
+   "body": "Everything — tap to view.",
+   "url": "/?",
+   "tag": "eno-saved-s02"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000005",
+   "title": "🔔 New match for your saved search",
+   "body": "Căn hộ “Q7” — tap to view.",
+   "url": "/?q=c%C4%83n+h%E1%BB%99+Q7",
+   "tag": "eno-saved-s03"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000012",
+   "title": "🔔 120 new matches for your saved search",
+   "body": "Number — tap to view.",
+   "url": "/?",
+   "tag": "eno-saved-s10"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000015",
+   "title": "🔔 9 new matches for your saved search",
+   "body": "Fraction — tap to view.",
+   "url": "/?category=vehicles&range_year=2018.5-",
+   "tag": "eno-saved-s12"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000013",
+   "title": "🔔 17 new matches for your saved search",
+   "body": "Push down — tap to view.",
+   "url": "/?category=electronics",
+   "tag": "eno-saved-s13"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000017",
+   "title": "🔔 34 tin mới khớp với tìm kiếm đã lưu",
+   "body": "Boundary below — chạm để xem.",
+   "url": "/vi?",
+   "tag": "eno-saved-s15"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000018",
+   "title": "🔔 15 new matches for your saved search",
+   "body": "Homes — tap to view.",
+   "url": "/?category=rentals&homes=1&type=rent",
+   "tag": "eno-saved-s16"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000009",
+   "title": "🔔 25 tin mới khớp với tìm kiếm đã lưu",
+   "body": "Vi many — chạm để xem.",
+   "url": "/vi?category=rentals&district=d2",
+   "tag": "eno-saved-s18"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000019",
+   "title": "🔔 120 new matches for your saved search",
+   "body": "Empty q — tap to view.",
+   "url": "/?",
+   "tag": "eno-saved-s19"
+  },
+  {
+   "profileId": "00000000-0000-4000-8000-000000000020",
+   "title": "🔔 2 new matches for your saved search",
+   "body": " — tap to view.",
+   "url": "/?category=electronics&brand=apple&model=Vision",
+   "tag": "eno-saved-s20"
+  }
+ ]
+}

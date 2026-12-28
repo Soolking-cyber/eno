@@ -60,6 +60,7 @@ const PRIVATE: Record<string, string[]> = {
   'lib/feed-text.ts': ['NAMED', 'MARKED'],
   'lib/vertex-search.ts': ['CONCIERGE_PREAMBLE'],
   'lib/ai-moderation.ts': ['PROHIBITED_CATEGORIES'],
+  'lib/reported-content.ts': ['REMOVED_NOTICE', 'REMOVED_BODY'],
   'lib/district-query.ts': ['SURNAMES', 'SURNAME_BARE_OK', 'AMBIGUOUS_NAMES', 'PLACE_WORDS', 'NOT_PLACE_COMPOUNDS'],
   'lib/district-slug.ts': ['FORMER_QUAN'],
   'lib/job-listing.ts': [

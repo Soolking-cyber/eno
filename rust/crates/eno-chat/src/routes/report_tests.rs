@@ -313,7 +313,7 @@ async fn ask(cx: &Cx, request: Request) -> (u16, String) {
 }
 
 #[tokio::test]
-#[ignore = "needs a throwaway database and reported_content (gap:lib#5)"]
+#[ignore = "needs a throwaway database"]
 async fn answers_and_rows_as_typescript() {
     let (url, mut owner) = database().await;
     let base = auth_server();

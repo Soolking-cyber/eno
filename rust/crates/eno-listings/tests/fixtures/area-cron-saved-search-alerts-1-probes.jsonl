@@ -1,0 +1,13 @@
+{"sql":"UPDATE \"Listing\" SET district = 'Quận 2', location = 'x' WHERE \"searchText\" LIKE '%hoi uc%'"}
+{"in":"{\"q\":\"Hồi ức Phú Nhuận\"}","failing":0,"ids":"47 60 61 64 83 90 112 118 124 135 137 153 165 166 187 188 203 206 221 223 230 233 238 255 257 258 263 270 276 288","probes":2}
+{"in":"{\"q\":\"Hồi ức Phú Nhuận\"}","failing":1,"ids":"","probes":1}
+{"in":"{\"q\":\"Hồi ức Phú Nhuận\"}","failing":2,"ids":"","probes":2}
+{"in":"{\"q\":\"Hồi ức Phú Nhuận\",\"priceMin\":1000}","failing":0,"ids":"47 60 61 83 90 112 118 124 135 153 165 166 187 188 206 221 223 230 238 255 257 258 270 276 288","probes":2}
+{"in":"{\"q\":\"Hồi ức Phú Nhuận\",\"priceMin\":1000}","failing":1,"ids":"","probes":1}
+{"in":"{\"q\":\"Hồi ức Phú Nhuận\",\"priceMin\":1000}","failing":2,"ids":"","probes":2}
+{"in":"{\"q\":\"nothing at all Phú Nhuận\"}","failing":0,"ids":"","probes":2}
+{"in":"{\"q\":\"nothing at all Phú Nhuận\"}","failing":1,"ids":"","probes":1}
+{"in":"{\"q\":\"nothing at all Phú Nhuận\"}","failing":2,"ids":"","probes":2}
+{"in":"{\"q\":\"map Thu Duc\"}","failing":0,"ids":"10 23 38 125 128 176 267 273","probes":1}
+{"in":"{\"q\":\"map Thu Duc\"}","failing":1,"ids":"10 23 38 125 128 176 267 273","probes":1}
+{"in":"{\"q\":\"map Thu Duc\"}","failing":2,"ids":"10 23 38 125 128 176 267 273","probes":1}

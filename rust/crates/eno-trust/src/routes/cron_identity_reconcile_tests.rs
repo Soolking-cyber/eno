@@ -254,8 +254,8 @@ async fn left(admin: &mut PgConnection, sql: &str) -> Value {
     serde_json::from_str(&rows).unwrap()
 }
 
-/// `ENO_IDENTITY_RECONCILE_DB="$(fleetdb …)"`; its tables are emptied. Until the refresh of a teacher's pages (shared:lib/teachers#10) is
-/// joined, `oracle/joined.sh` lays its finished file beside this one. The trust, the enforcement and the marks are the real ones.
+/// `ENO_IDENTITY_RECONCILE_DB="$(fleetdb …)"`; its tables are emptied. The trust, the enforcement, the marks and the
+/// refresh of a teacher's pages are the real ones.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn answers_and_leaves_what_typescript_does() {
