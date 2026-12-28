@@ -7,6 +7,7 @@ import { consumeChallenge } from '@/lib/identity/challenge'
 import { ownsKycPath } from './store'
 import { decideTierB, parseIsoDate } from '@/lib/identity/verify-decision'
 import { parsePassportMrz } from '@/lib/visa/mrz'
+import { logError } from '@/lib/log'
 import { passportNumberShape } from './passport-number'
 
 // ── SUBMITTING A FOREIGN SELLER'S PASSPORT FOR REVIEW ────────────────────────────────────────────
@@ -479,7 +480,12 @@ export async function submitKycForReview(
     select: { id: true },
   })
 
-  // 7. The cache follows the record, never the other way round.
-  await recomputeVerification(profileId, now)
+  // 7. The cache follows the record, never the other way round. The case is filed once its row is: a failed cache write is
+  // logged and left to the nightly reconcile (/api/cron/identity-reconcile), so the seller is told what is true.
+  try {
+    await recomputeVerification(profileId, now)
+  } catch (e) {
+    logError(e, { op: 'kyc.submit.recompute', profileId })
+  }
   return { ok: true, verificationId: row.id, status: 'pending' }
 }
