@@ -337,15 +337,27 @@ async fn uploads_need_exactly_their_rights() {
     }
     site.asked();
 
-    // The second photo finds no photo process: the first is taken back, for which the login may ask one function and has no right on the list.
+    // The second photo breaks its process: it is left out, and the others are stored. When none could be made the fault is ours.
     let half = ["one", "GONE", "three"];
-    assert_eq!(site.photos("c1", false, &half).await.0, 500);
-    assert_eq!(site.asked().len(), 1);
+    for (checked, stored) in [(false, 2), (true, 0)] {
+        let (status, said) = site.photos("c1", checked, &half).await;
+        assert_eq!(status, 200, "{said}");
+        let reasons = said["reasons"].as_array().expect("reasons");
+        assert!(reasons.contains(&json!("unavailable")), "{said}");
+        assert_eq!(said["urls"].as_array().map(Vec::len), Some(stored));
+        assert_eq!(site.asked().len(), stored);
+        assert_eq!(site.photos("c1", checked, &["GONE"]).await.0, 500);
+    }
+    assert!(noted().await.is_empty() && site.asked().is_empty());
+    // One takes longer than a guest may: the same.
+    let began = std::time::Instant::now();
+    assert_eq!(site.guest("198.51.100.9", &["one", "LONG", "three"]).await, 200);
+    assert!(began.elapsed() < Duration::from_secs(19));
+    assert_eq!(site.asked().len(), 2);
     let one = [(
         "listings".to_owned(),
         "listing_image_rehost_pending".to_owned(),
     )];
-    assert_eq!(noted().await, one);
     let note = "EXECUTE ON FUNCTION public.note_untold_photos(text[])";
     // No file without a note: nothing is sent to the storage when the note cannot be written.
     site.asked();
@@ -501,6 +513,29 @@ async fn uploads_need_exactly_their_rights() {
     assert_eq!(complete("c1", 1).await, (200, 1));
     // What is no video is deleted.
     assert_eq!(complete("c1", 2).await, (415, 2));
+}
+
+/// The database API takes a token of any role its login may become. Not of this one, whatever is granted to everybody.
+#[tokio::test]
+async fn only_the_storage_server_may_work_as_the_files_login() {
+    let mut db = common::owner().await;
+    let members = "SELECT array_agg(rolname::text) FROM pg_roles
+        WHERE NOT rolsuper AND rolname <> 'eno_rust_files' AND pg_has_role(oid, 'eno_rust_files', 'MEMBER')";
+    let members: Vec<String> = sqlx::query_scalar(members)
+        .fetch_one(&mut db)
+        .await
+        .expect("members");
+    assert_eq!(members, ["supabase_storage_admin"]);
+    // As PostgREST does it for each request.
+    for (login, may) in [("authenticator", false), ("supabase_storage_admin", true)] {
+        let mut tx = db.begin().await.expect("begin");
+        let login = format!("SET LOCAL SESSION AUTHORIZATION {login}");
+        tx.execute(sqlx::raw_sql(sqlx::AssertSqlSafe(login)))
+            .await
+            .expect("login");
+        let role = "SELECT set_config('role', 'eno_rust_files', true)";
+        assert_eq!(tx.execute(role).await.is_ok(), may);
+    }
 }
 
 /// The storage server works as this role, so what its policies say is what its key may do. The real server was asked once by hand.

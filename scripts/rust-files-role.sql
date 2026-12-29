@@ -2,6 +2,11 @@
 -- The key is a token with `"role": "eno_rust_files"`, signed with the secret the storage server checks tokens with. The storage server then
 -- works as this role, so the policies below decide. No password: nobody can connect to the database with it.
 --
+-- ⛔ The database API (PostgREST) checks tokens with the same secret, and works as whatever role a token names if its own login,
+-- `authenticator`, is a member of it. So that login is none, and the API answers 403 to this token whatever is granted to everybody, now or
+-- later. The member is the login of the storage server, `supabase_storage_admin` (the user in its DATABASE_URL; another one there needs
+-- the grant instead, or uploads answer 500).
+--
 -- ⛔ The key ends: `exp` half a year ahead (the service takes no token of this role without one, and warns in the log of its start when fewer
 -- than 30 days are left). A new one, on the server, with JWT_SECRET of the storage server in the environment:
 --
@@ -22,7 +27,13 @@ DO $$ BEGIN
   END IF;
 END $$;
 ALTER ROLE eno_rust_files NOLOGIN NOINHERIT NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION NOBYPASSRLS;
-GRANT eno_rust_files TO authenticator;
+GRANT eno_rust_files TO supabase_storage_admin;
+REVOKE eno_rust_files FROM authenticator;
+DO $$ BEGIN
+  IF pg_has_role('authenticator', 'eno_rust_files', 'MEMBER') THEN
+    RAISE EXCEPTION 'authenticator is still a member of eno_rust_files, through another role or by a grant of another login';
+  END IF;
+END $$;
 
 GRANT USAGE ON SCHEMA storage TO eno_rust_files;
 GRANT SELECT ON storage.buckets TO eno_rust_files;

@@ -36,7 +36,7 @@ use eno_trust::{
     },
     media::{
         IMG_MAX_BYTES, Pixels, PreparedListingImage, PutOptions, img_allowed,
-        prepare_listing_image, put_listing_image, sniff_image_type, store_listing_image,
+        prepare_listing_image, put_listing_image, sniff_image_type,
     },
 };
 use futures_util::{StreamExt, stream};
@@ -71,20 +71,31 @@ const FILES_OF_PERSON: usize = 8;
 const FILES_OF_GUEST: usize = 3;
 const MIB: usize = 1024 * 1024;
 /// How many MiB of forms are in work at a time; the next one waits, and nginx holds it. A form is there twice
-/// while it is put together. At least the largest form.
-const ROOM: usize = 98;
+/// while it is put together. One person takes half of it at most.
+const ROOM: usize = 34;
+/// A form of more MiB than this is in work one at a time, beside that room: it never stands in the queue of the others.
+const LARGE: usize = ROOM / 2;
+/// The largest form nginx lets through (`client_max_body_size`).
+const LARGEST: usize = 64;
 /// The same for whoever is not signed in, beside the other: a full one keeps no signed-in person waiting.
 const ROOM_OF_GUESTS: usize = 38;
-/// How many requests of one person or one address; its next one waits. The site's own pages send one after the other.
-const OF_ONE: usize = 2;
+/// How many requests of one address; its next one waits.
+const OF_ONE_ADDRESS: usize = 2;
+/// And of one person, who then has one of the two photo processes at most. The site's own pages send one after the other.
+const OF_ONE_PERSON: usize = 1;
 /// For the whole request. Later nobody would hear the answer: the proxy in front gives up after 100 s.
 const ANSWER_WITHIN: Duration = Duration::from_secs(95);
 const CHECK_DEADLINE: Duration = Duration::from_secs(8);
 const AT_ONCE: usize = 4;
 
-/// The most the route promises that many files, and a frame around them. (Next cuts a form at 10 MB.)
+/// The most the route promises that many files, and a frame around them, if nginx lets it through. (Next cuts a form at 10 MB.)
 const fn max_body(files: usize) -> usize {
-    files * IMG_MAX_BYTES + MIB
+    let promised = files * IMG_MAX_BYTES + MIB;
+    if promised < LARGEST * MIB {
+        promised
+    } else {
+        LARGEST * MIB
+    }
 }
 
 /// `pixels`: the photo process, `eno_photos::Photos`, and the same as whoever is not signed in gets it.
@@ -123,40 +134,46 @@ async fn in_time<T>(
 /// Who is in work, and with how much.
 struct Hall {
     room: Arc<Semaphore>,
+    large: Arc<Semaphore>,
     of_guests: Arc<Semaphore>,
     turns: Mutex<HashMap<String, Weak<Semaphore>>>,
 }
 
 type Permit = OwnedSemaphorePermit;
+/// A turn, and the room or the place of a large form.
+type Entered = (Permit, Permit);
 
 impl Hall {
     fn new() -> Self {
         Self {
             room: Arc::new(Semaphore::new(ROOM)),
+            large: Arc::new(Semaphore::new(1)),
             of_guests: Arc::new(Semaphore::new(ROOM_OF_GUESTS)),
             turns: Mutex::default(),
         }
     }
 
     /// Of one person or address first: whoever waits for a turn takes no room from the others.
-    async fn enter(
-        &self,
-        who: &str,
-        guest: bool,
-        mib: u32,
-    ) -> Result<(Permit, Permit), AcquireError> {
-        let turn = self.turns_of(who).acquire_owned().await?;
-        let room = if guest { &self.of_guests } else { &self.room };
-        Ok((turn, room.clone().acquire_many_owned(mib).await?))
+    async fn enter(&self, who: &str, guest: bool, mib: u32) -> Result<Entered, AcquireError> {
+        let turn = self.turns_of(who, guest).acquire_owned().await?;
+        let (room, takes) = if guest {
+            (&self.of_guests, mib)
+        } else if mib as usize > LARGE {
+            (&self.large, 1)
+        } else {
+            (&self.room, mib)
+        };
+        Ok((turn, room.clone().acquire_many_owned(takes).await?))
     }
 
-    fn turns_of(&self, who: &str) -> Arc<Semaphore> {
+    fn turns_of(&self, who: &str, guest: bool) -> Arc<Semaphore> {
         let mut turns = self.turns.lock().unwrap_or_else(PoisonError::into_inner);
         if let Some(own) = turns.get(who).and_then(Weak::upgrade) {
             return own;
         }
         turns.retain(|_, own| own.strong_count() > 0);
-        let own = Arc::new(Semaphore::new(OF_ONE));
+        let turns_at_once = if guest { OF_ONE_ADDRESS } else { OF_ONE_PERSON };
+        let own = Arc::new(Semaphore::new(turns_at_once));
         turns.insert(who.to_owned(), Arc::downgrade(&own));
         own
     }
@@ -256,6 +273,10 @@ enum Outcome {
     Url(String),
     Reason(&'static str),
 }
+
+/// Why a photo was left out that the photo process could not finish: nothing is known about it. The pages of the site then say
+/// "please try again", as for every reason they have no words for.
+const UNAVAILABLE: &str = "unavailable";
 
 struct Batch {
     cx: Cx,
@@ -360,6 +381,30 @@ impl Batch {
         photo_check_exempt_for(&self.cx, category, subcategory, shop).await
     }
 
+    /// The photo made anew, or why it is left out. A photo that takes too long or breaks its process costs that photo and not the others.
+    async fn made(
+        &self,
+        pixels: &impl Pixels,
+        file: &File,
+        watermark: bool,
+    ) -> Result<PreparedListingImage, &'static str> {
+        match prepare_listing_image(pixels, file.photo()?, watermark).await {
+            Ok(made) => made.ok_or("decode"),
+            Err(error) => {
+                tracing::error!(%error, "[POST /api/upload] a photo left out");
+                Err(UNAVAILABLE)
+            }
+        }
+    }
+
+    /// ⛔ When the photo process did none of them the fault is ours, and the answer says so.
+    fn some_were_made(made: usize, left_out: &[&str]) -> Result<(), Error> {
+        if made == 0 && left_out.contains(&UNAVAILABLE) {
+            return Err(Error::Other("no photo could be made".to_owned()));
+        }
+        Ok(())
+    }
+
     async fn plain(
         &self,
         pixels: &impl Pixels,
@@ -367,31 +412,29 @@ impl Batch {
         mut failed: usize,
         watermark: bool,
     ) -> Result<Answer, Error> {
-        let mut urls = Vec::new();
+        let (mut urls, mut left_out) = (Vec::new(), Vec::new());
         for file in &self.form.files {
             self.still_there()?;
-            let stored = match file.photo() {
-                Ok(photo) => {
-                    let how = self.noted();
-                    let url = store_listing_image(&self.cx, pixels, photo, watermark, how).await?;
-                    url.ok_or("decode")
-                }
-                Err(reason) => Err(reason),
+            let stored = match self.made(pixels, file, watermark).await {
+                Ok(photo) => self.put(&photo).await?,
+                Err(reason) => Outcome::Reason(reason),
             };
             match stored {
-                Ok(url) => {
+                Outcome::Url(url) => {
                     // The check of a teacher's photo is only for whoever uploaded it.
                     if let Some(me) = self.me.as_deref().filter(|_| !watermark) {
                         record_image_owner(&self.cx, &url, me).await;
                     }
                     urls.push(url);
                 }
-                Err(reason) => {
+                Outcome::Reason(reason) => {
                     failed += 1;
-                    reasons.push(reason.to_owned());
+                    left_out.push(reason);
                 }
             }
         }
+        Self::some_were_made(urls.len(), &left_out)?;
+        reasons.extend(left_out.into_iter().map(str::to_owned));
         Ok(Answer {
             urls,
             failed,
@@ -409,19 +452,19 @@ impl Batch {
     ) -> Result<Answer, Error> {
         let mut results = vec![Outcome::Reason("over_cap"); self.form.sent];
         let mut prepared: Vec<(usize, PreparedListingImage)> = Vec::new();
+        let mut left_out = Vec::new();
         for (i, file) in self.form.files.iter().enumerate() {
             self.still_there()?;
-            let photo = match file.photo() {
-                Ok(photo) => prepare_listing_image(pixels, photo, true)
-                    .await?
-                    .ok_or("decode"),
-                Err(reason) => Err(reason),
-            };
+            let photo = self.made(pixels, file, true).await;
             match photo {
                 Ok(photo) => prepared.push((i, photo)),
-                Err(reason) => results[i] = Outcome::Reason(reason),
+                Err(reason) => {
+                    left_out.push(reason);
+                    results[i] = Outcome::Reason(reason);
+                }
             }
         }
+        Self::some_were_made(prepared.len(), &left_out)?;
         let mut options = VerdictOptions::new(PhotoCheckLane::Upload, flyer_rule);
         options.confirm = Some(Confirm::Parallel);
         options.deadline = Some(CHECK_DEADLINE);

@@ -86,10 +86,12 @@ of the own test account first. What each of them may do:
 | `eno_rust_files` | bucket `listings` | add a file, see it. Never replace or remove one |
 | `eno_rust_files` | bucket `listing-videos` | add a file, see it, remove one that is less than two hours old. Never replace one |
 | `eno_rust_files` | every other bucket | nothing |
+| `eno_rust_files` | the database API | nothing: only the login of the storage server, `supabase_storage_admin`, may become this role |
 
-At most: 3 photos a request from a guest and 8 from a person, 12 MB each; 2 requests of one person or address in work, the next one waits; 136 MB of
-forms in memory, 38 of them of guests, and 2 photo processes for all, of which guests, timers and logos hold one at most; 60 s for a step, 8 s for one of a guest. An address is
-counted by its /64 if it is IPv6. After 95 s the answer is an error. Each photo is on the list of the nightly clean-up before it is stored and comes off it just
+At most: 3 photos a request from a guest and 8 from a person, 12 MB each and 64 MB together (`client_max_body_size`); 1 request of a person and 2 of an address in work, the next one waits; 136 MB of
+forms in memory, 38 of them of guests, and one form of more than 17 MB at a time, beside 34 MB of smaller ones; and 2 photo processes for all, of which guests, timers and logos hold one at most; 60 s for a step, 8 s for one of a guest. An address is
+counted by its /64 if it is IPv6. After 95 s the answer is an error. A photo that takes too long or breaks its process is
+left out (`unavailable`) and the others are stored; when none could be made the answer is an error. Each photo is on the list of the nightly clean-up before it is stored and comes off it just
 before the visitor is told its address, so one that nobody was told of goes, whatever ended the request; only an
 answer that is lost in the moment after that leaves its photos behind. A clip goes from the browser straight to the storage, at most 50 MB.
 
