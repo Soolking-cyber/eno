@@ -132,7 +132,12 @@ const ChatContext = createContext<ChatCtx | undefined>(undefined)
 
 /** Global chat state for the floating widget (launcher + docked panel). */
 export function ChatProvider({ children }: { children: React.ReactNode }) {
-  const { user } = useAuth()
+  const { user: signedIn } = useAuth()
+  // ⛔ THE ACCOUNT, NOT THE SESSION'S OBJECT: every renewal of a sign-in brings a new `user`. The realtime effect below asks for the
+  // session, which renews one that looks ended, so on a computer whose clock is an hour fast it started itself again without end
+  // (29 Dec 2026: 35 requests a second from one browser). Only the id is used here.
+  const userId = signedIn?.id ?? null
+  const user = useMemo(() => (userId ? { id: userId } : null), [userId])
   const { tr } = useLanguage()
   const [open, setOpen] = useState(false)
   const [view, setView] = useState<View>('list')

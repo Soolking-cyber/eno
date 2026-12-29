@@ -533,6 +533,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
   const { id } = useParams<{ id: string }>()
   const router = useRouter()
   const { user, loading, accountType } = useAuth()
+  const accountId = user?.id ?? null
   const { lang, tr } = useLanguage()
   const locale = moneyLocale(lang) // offer amounts follow the viewer's language
   const { getCachedThread, cacheThread, prefetchThread, refreshUnread, refreshConvos, convos } = useChat()
@@ -1146,9 +1147,6 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
     }
   }, [id, tr, refreshConvos, load])
 
-  // Realtime: subscribe to this conversation's PRIVATE channel so an incoming
-  // message paints the instant it's sent (the same socket the old widget used).
-  // A slow poll + focus refetch stay as a backstop if the socket drops.
   useEffect(() => {
     if (!user) return
     // Opening the thread zeroes this conversation's unread server-side (the GET in
@@ -1159,7 +1157,15 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
     // for this conversation, and never again after: a new `user` object (a token refresh) or a re-created
     // callback re-runs this effect without re-sending an open that already landed.
     fetchThread().then(() => { refreshUnread(); refreshConvos() })
+  }, [user, fetchThread, id])
 
+  // Realtime: subscribe to this conversation's PRIVATE channel so an incoming
+  // message paints the instant it's sent (the same socket the old widget used).
+  // A slow poll + focus refetch stay as a backstop if the socket drops.
+  // ⛔ BY THE ACCOUNT, NOT `user`: it asks for the session, which can renew it, which brings a new `user` — without end on a computer
+  // whose clock is fast (chat-context.tsx). The read above may run again on a renewal; it asks for no session.
+  useEffect(() => {
+    if (!accountId) return
     // supabase-js (~248 KB) is loaded on demand inside join() rather than imported
     // statically, so opening a thread doesn't pay for realtime before it connects.
     // `typeof import(...)` here is a TYPE-ONLY reference — erased at build, so it
@@ -1260,7 +1266,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
       document.removeEventListener('visibilitychange', onVis)
       window.removeEventListener('focus', onFocus)
     }
-  }, [user, load, fetchThread, id])
+  }, [accountId, load, id])
 
   // Messenger-standard scroll behavior. The pane (listRef) is the ONLY thing that
   // ever moves — never scrollIntoView, which scrolls every ancestor and yanked the
