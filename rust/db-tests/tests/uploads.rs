@@ -377,6 +377,7 @@ async fn uploads_need_exactly_their_rights() {
         "CREATE SEQUENCE notes_asked",
         "CREATE FUNCTION note_untold_photos(names text[]) RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
          BEGIN IF nextval('notes_asked') = 1 THEN RAISE 'no'; END IF; PERFORM pg_sleep(0.5); RETURN note_as_ever(names); END $$",
+        "GRANT EXECUTE ON FUNCTION note_untold_photos(text[]) TO eno_rust",
     ]
     .map(str::to_owned))
     .await;
