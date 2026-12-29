@@ -318,7 +318,11 @@ ONLY="${ENO_CRON_ONLY:-}"
 if [ -n "$ONLY" ] && [ -z "${SCHED[$ONLY]:-}" ]; then echo "ENO_CRON_ONLY=$ONLY: no such job" >&2; exit 1; fi
 
 install -d -m 0755 /opt/eno/bin
-cat > /opt/eno/bin/eno-cron.sh <<'RUN'
+# ⛔ A NEW FILE, THEN A RENAME: a timer may be running the old one, and bash reads a script on from where it was, so writing into it
+# makes that run go on in the middle of the new text. The temporary file is in the same folder, so the rename is one step.
+NEW=$(mktemp /opt/eno/bin/.eno-cron.sh.XXXXXX)
+trap 'rm -f "$NEW"' EXIT
+cat > "$NEW" <<'RUN'
 #!/usr/bin/env bash
 # Call one app cron on the local instance with the app's own CRON_SECRET.
 # ⚠️ Reads the secret from the RUNNING CONTAINER rather than a file, so it cannot
@@ -331,25 +335,31 @@ JOB="${1:?job name}"; HOST="${2:-eno.vn}"; PORT="${3:-3001}"; MAXT="${4:-900}"
 if [ "$HOST" = eno.forum ] || [ "$PORT" = 3002 ]; then echo "$JOB: $HOST:$PORT is the retired services edition — re-run install-cron-timers.sh for this job"; exit 1; fi
 # ⛔ ONE SERVER DOES A JOB, never both and never the other one instead: Next, on the port of the unit, or the live container of the Rust service
 # for a job that eno-cron-target.sh sent there. A run that Rust cannot do FAILS; the way back is `eno-cron-target.sh off <job>`.
+# A job that was never compared with Rust has none of this: no lock, no mark, two calls at once as ever.
 RUN_DIR=${ENO_CRON_RUN_DIR:-/run/eno-cron}; RS_DIR=${ENO_RS_STATE_DIR:-/opt/eno/rs}
-OPEN="${RUN_DIR:?}/${JOB:?}.open"
-WHO=next
-if [ -e "$RS_DIR/timers/$JOB" ]; then
-  WHO=rust-$(awk '$1 == "active" { print $2 }' "$RS_DIR/state" 2>/dev/null)
+NAME=${JOB%%\?*}   # a call by hand may carry a query: the same job
+OPEN="${RUN_DIR:?}/${NAME:?}.open"
+WHO=next; TWO=
+if [ -e "$RS_DIR/timers/$NAME" ] || [ -e "$RS_DIR/timers-compared/$NAME" ]; then TWO=1; fi
+if [ -e "$RS_DIR/timers/$NAME" ]; then
+  WHO=rust-$(awk '$1 == "active" { print $2 }' "$RS_DIR/state" 2>/dev/null || true)
   case $WHO in
     rust-a) PORT=3003;; rust-b) PORT=3013;;
     *) echo "$JOB: sent to the Rust service, but $RS_DIR/state names no live container"; exit 1;;
   esac
   echo "$JOB: by the Rust service, port $PORT"
 fi
-mkdir -p "$RUN_DIR"
-exec 8>"$RUN_DIR/$JOB.lock"
-flock -n 8 || { echo "$JOB: another call of it is still waiting for its answer"; exit 1; }
-# The mark of a call that got no whole answer: that server may still be at work, so every other one waits an hour. The two containers of the
-# Rust service are two servers here. A call that ends well leaves the mark as it found it; one that does not begins the hour anew.
-MARKED=; [ -z "$(find "$OPEN" -mmin -60 2>/dev/null)" ] || MARKED=$(cat "$OPEN")
-if [ -n "$MARKED" ] && [ "$MARKED" != "$WHO" ]; then
-  echo "$JOB: another server ($MARKED) began it within the hour and did not say how it ended"; exit 1
+MARKED=
+if [ -n "$TWO" ]; then
+  mkdir -p "$RUN_DIR"
+  exec 8>"$RUN_DIR/$NAME.lock"
+  flock -n 8 || { echo "$JOB: another call of it is still waiting for its answer"; exit 1; }
+  # The mark of a call that got no whole answer: that server may still be at work, so every other one waits an hour. The two containers of the
+  # Rust service are two servers here. A call that ends well leaves the mark as it found it; one that does not begins the hour anew.
+  [ -z "$(find "$OPEN" -mmin -60 2>/dev/null)" ] || MARKED=$(cat "$OPEN")
+  if [ -n "$MARKED" ] && [ "$MARKED" != "$WHO" ]; then
+    echo "$JOB: another server ($MARKED) began it within the hour and did not say how it ended"; exit 1
+  fi
 fi
 # eno-vn-app always: the services container (eno-forum-app, eno.forum :3002) is not built or run since 2026-11-26 (owner —
 # eno.forum is Reach), so every job calls eno.vn and validates against eno.vn's CRON_SECRET.
@@ -367,12 +377,12 @@ rc=0
 # SIGPIPE into the run's exit code. `\` and `"` are escaped for curl's config quoting.
 S_ESC=${S//\\/\\\\}; S_ESC=${S_ESC//\"/\\\"}
 [ -z "$MARKED" ] || cp -p "$OPEN" "$OPEN.before"
-echo "$WHO" > "$OPEN.new"; mv -f "$OPEN.new" "$OPEN"
+[ -z "$TWO" ] || { echo "$WHO" > "$OPEN.new"; mv -f "$OPEN.new" "$OPEN"; }
 code=$(curl -s --config - -o /tmp/eno-cron-$JOB.out -w '%{http_code}' --max-time "$MAXT" \
         -H "Host: $HOST" "http://127.0.0.1:$PORT/api/cron/$JOB" <<<"header = \"Authorization: Bearer ${S_ESC}\"") || rc=$?
 # 7: nobody took the call, so nothing began.
-case $rc in 0|7)
-  if [ -n "$MARKED" ]; then mv -f "$OPEN.before" "$OPEN"; else rm -f "${RUN_DIR:?}/${JOB:?}.open"; fi;;
+case $TWO:$rc in 1:0|1:7)
+  if [ -n "$MARKED" ]; then mv -f "$OPEN.before" "$OPEN"; else rm -f "${RUN_DIR:?}/${NAME:?}.open"; fi;;
 esac
 echo "$JOB -> ${code:-000} (curl $rc) $(head -c 200 /tmp/eno-cron-$JOB.out 2>/dev/null)"
 # A job whose answer is its journal (secondhand-showcase: every write with its prior state, what a rollback replays) sets
@@ -388,7 +398,9 @@ fi
 # to remove.
 [ "$code" = "200" ] && [ "$rc" = 0 ]
 RUN
-chmod +x /opt/eno/bin/eno-cron.sh
+chmod 0755 "$NEW"
+mv -f "$NEW" /opt/eno/bin/eno-cron.sh
+trap - EXIT
 
 for job in "${!SCHED[@]}"; do
   [ -n "$ONLY" ] && [ "$job" != "$ONLY" ] && continue

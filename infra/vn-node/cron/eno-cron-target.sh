@@ -51,9 +51,11 @@ status)
 compare)
   [ ! -e "$SENT/$JOB" ] || die "$JOB is with Rust already"
   DIR=$(mktemp -d); trap 'rm -rf "${DIR:?}"' EXIT
-  mkdir -p "$FITTED"; rm -f "${FITTED:?}/${JOB:?}"
+  mkdir -p "$FITTED"; [ ! -e "$FITTED/$JOB" ] || : > "$FITTED/$JOB"
   RELEASE=$(release)
   rehearse "$DIR/would"
+  # Empty: it fits nothing yet, and from here on eno-cron.sh lets one call of this job in at a time.
+  : > "$FITTED/$JOB"
   "$CRON" "$JOB" eno.vn 3001 900 >/dev/null || die "the run in Next failed; its answer is in /tmp/eno-cron-$JOB.out"
   cp "/tmp/eno-cron-$JOB.out" "$DIR/did"
   rehearse "$DIR/left"
@@ -86,9 +88,10 @@ PY
   [ "$(release)" = "$RELEASE" ] || die "the Rust service was deployed meanwhile; once more"
   echo "$RELEASE" > "$FITTED/$JOB"; echo "✓ $JOB: the same";;
 on)
-  [ -n "$(find "$FITTED/$JOB" -mtime -3 2>/dev/null)" ] || die "first: eno-cron-target.sh compare $JOB"
+  [ "$JOB" != warm-translations ] || die "$JOB stays with Next: it works from the texts in the image, and those of Rust may be older (README.md)"
+  [ -n "$(find "$FITTED/$JOB" -size +0 -mtime -3 2>/dev/null)" ] || die "first: eno-cron-target.sh compare $JOB"
   [ "$(cat "$FITTED/$JOB")" = "$(release)" ] || die "the comparison was with another release of the Rust service: eno-cron-target.sh compare $JOB"
-  grep -q 'RS_DIR/timers' "$CRON" || die "$CRON is of an earlier time: ENO_CRON_ONLY=$JOB bash install-cron-timers.sh"
+  grep -q 'RS_DIR/timers-compared' "$CRON" || die "$CRON is of an earlier time: ENO_CRON_ONLY=$JOB bash install-cron-timers.sh"
   rehearse /dev/null
   mkdir -p "$SENT"; touch "$SENT/$JOB"; echo "✓ $JOB: Rust, from the next run on";;
 off)

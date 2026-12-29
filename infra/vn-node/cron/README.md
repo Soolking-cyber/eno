@@ -16,7 +16,7 @@
    not know, or a setting that is missing, mounts no job at all; the log of the start says which. `eno-rs-deploy.sh --again` reads them.
 3. `ENO_CRON_ONLY=<job> bash install-cron-timers.sh` once, for the new `eno-cron.sh`.
 
-Until `on`, every timer calls Next as before.
+Until `on`, every timer calls Next as before. The installer writes `eno-cron.sh` as a new file and renames it: a run of the old one goes on to its end.
 
 ## The comparison
 
@@ -30,10 +30,32 @@ Only numbers are shown. `on` wants a comparison that fitted, with the release th
 ## One server at a time
 
 - A job has one target. If Rust cannot do it the run fails and is reported like every failed run; nobody asks the other server instead.
-- `eno-cron.sh` holds a lock for each job while it waits for the answer, so a call by hand and the timer do not meet.
+- `eno-cron.sh` holds a lock for each such job while it waits for the answer, so a call by hand and the timer do not meet. `job?query` is the same job.
+- "Such a job" is one that was compared once, from the start of that comparison on. All others stay with Next as they were: no lock and no mark, and two calls at once both run
+  (a deploy calls `indexnow` itself, and its timer may do so at that moment).
 - A call that ends without a whole answer leaves a mark, because that server may still be at work. For an hour no *other* server is asked; the two containers of the Rust service count as two.
 - ⛔ This is enough for jobs that may run twice. A job that sends something also needs a claim in the database before each message, which both servers respect:
   a lock on this machine does not know what a run that was cut off had sent already.
+
+## A job that deletes what nobody uses
+
+⛔ The login of the Rust service gets **no rows and no error** from a table whose policy is missing. A job that deletes, hides or blanks a thing because *no row
+speaks for it* would then do so to all of them. The rule for every such job, before it may move:
+
+1. It refuses when nothing at all speaks for anything and there is something to delete.
+2. It has a highest number, and a highest share, for one run.
+3. A refusal deletes nothing, fails the run (not 200) and says why in one line; the rehearsal refuses the same way.
+4. A test takes the policy away and sees the refusal.
+
+Or its keep-rule is asked inside a function of the database that runs as the owner, where no policy can be missing.
+
+| Job | Today |
+|---|---|
+| `video-gc` | keeps the rule: refuses without a single clip in a listing, above 200 files, and above 20 when they are more than the clips that listings show. If such a night is right: `off`, and Next does it |
+| `school-proof-retention`, `teacher-draft-retention` | the keep-rules are in functions; `outcome_session` goes by age alone, so a missing policy deletes nothing |
+| `price-stats` | everything it removes is made again by the next good run; it refuses when no listing makes a band and there are bands |
+| `storage-tombstones`, `dead-stock` | **not yet**: they ask about eight tables whether anything still needs a file or a listing |
+| `listing-tombstone-retention` | **not yet**: an open report keeps the texts |
 
 What a run that is cut off leaves: every statement is whole or not there. The next run finds the rest.
 
@@ -52,7 +74,7 @@ Port: **ready** = in `ENO_RS_TIMERS`, off; **joined** = written, not mounted, no
 | Job | When | What it does | Port | Dry | Before it can move |
 |---|---|---|---|---|---|
 | `price-stats` | 03:00 | price bands, badge of a card | ready | rehearsal | |
-| `warm-translations` | 21:00 | missing translations of the interface and of new listings; paid translators | ready | rehearsal | see "What a build carries" |
+| `warm-translations` | 21:00 | missing translations of the interface and of new listings; paid translators | ready, stays off | rehearsal | see "What a build carries" |
 | `teacher-draft-retention` | 08:45 | old drafts, Zalo codes, browser sessions, sign-in records | ready | rehearsal | |
 | `school-proof-retention` | 08:30 | links of decided proofs, superseded votes | ready | rehearsal | |
 | `video-gc` | 03:30 | clips no listing shows | ready | rehearsal | |
@@ -64,8 +86,8 @@ Port: **ready** = in `ENO_RS_TIMERS`, off; **joined** = written, not mounted, no
 | `classroom-sweep` | every 5 min | ends lessons, builds reports, erases seats | missing | no | a rehearsal |
 | `apple-revocations` | 09:15 | gives back Apple tokens of deleted accounts | missing | no | has a lock of its own in the shared table |
 | `identity-marks` | 17:05 | tick on a teacher's card | joined | yes | purges pages: the tag `listing-folders:<id>` |
-| `listing-tombstone-retention` | 08:00 | texts of removed listings after their time | joined | no | a rehearsal; nothing is due before autumn 2027 |
-| `storage-tombstones` | 09:00 | deletes files on the list, in every bucket | joined | no | a rehearsal, a storage login for more buckets, LIKE |
+| `listing-tombstone-retention` | 08:00 | texts of removed listings after their time | joined | no | the rule for deleting, a rehearsal; nothing is due before autumn 2027 |
+| `storage-tombstones` | 09:00 | deletes files on the list, in every bucket | joined | no | the rule for deleting, a rehearsal, a storage login for more buckets, LIKE |
 | `dead-stock` | :05, :20, :35, :50 | deletes dead partner listings and their files | joined | yes | the same |
 | `business-verification-retention` | 07:30, by hand | scans of decided companies | joined | no | a rehearsal, private files |
 | `visa-retention` | 07:00 | papers of old visa requests | missing | no | whether eno.vn still needs it |
@@ -102,7 +124,7 @@ What does not call `/api/cron`, and stays as it is: `eno-apple-siwa-check` 20:40
 
 ## What a build carries
 
-`warm-translations` works from the interface texts inside the image (`rust/contract/ui-strings.json`). A deploy of Next alone, with new texts or a new guide, leaves the Rust
-image with the old list: the new texts are then translated at the first visit instead of the night before, and `compare` says "not the same". So run
-`bun scripts/contract/export.ts` with such a change and deploy the Rust service with it, or leave this job with Next. No other job that is ready reads a list from its build
-except the allow-list of `price-stats` (`src/lib/price-fallback.ts`), which the contract check watches.
+⛔ `warm-translations` stays with Next; `on` refuses it. It works from the interface texts inside the image (`rust/contract/ui-strings.json`). A deploy of Next alone, with new texts or a new guide, leaves the Rust
+image with the old list, and its run would answer 200 without having seen the new texts. Next always has the texts it shows. Comparing the two lists before each run would need a new
+address in Next, and the job gains nothing from the move, so it is the last one to go: when the interface itself comes out of the Rust image. Its rehearsal stays, for `compare`.
+No other job that is ready reads a list from its build except the allow-list of `price-stats` (`src/lib/price-fallback.ts`), which the contract check watches.
