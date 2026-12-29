@@ -23,7 +23,7 @@ use eno_oauth::{
         AccessClaims, OAuth, TOKEN_RATE_PER_CLIENT, TOKEN_RATE_PER_IP, TOKEN_RATE_WINDOW_SEC,
         TOKEN_TTL_SECONDS,
     },
-    oauth_grant::{GRANT_PREFIX, Grants, Redeem, Refusal, Rotate},
+    oauth_grant::{Grants, Redeem, Refusal, Rotate},
     respond::{PartnerApi, rate_limit_headers, tightest},
 };
 use js_compat::{
@@ -238,11 +238,10 @@ struct Ask<'a> {
 #[sqlx(rename_all = "camelCase")]
 struct Key {
     id: String,
-    seller_id: Option<String>,
+    seller_id: String,
     profile_id: Uuid,
     scopes: String,
     prefix: String,
-    revoked_at: Option<DbTime>,
 }
 
 impl Ask<'_> {
@@ -286,12 +285,9 @@ impl Ask<'_> {
             Stop::unavailable("Authentication is temporarily unavailable.")
         })?;
         let refused = || Stop::invalid_client("Invalid or revoked client credentials.");
-        let key = key.filter(|key| key.revoked_at.is_none());
-        // ⛔ Never the row of a sign-in: whatever becomes of the hashes, a refresh token must not turn into a key.
-        let key = key.filter(|key| !key.prefix.starts_with(GRANT_PREFIX));
+        // ⛔ Never the row of a sign-in: the function leaves those out.
+        let key = key.filter(|key| !key.seller_id.is_empty());
         let key = key.ok_or_else(refused)?;
-        let shop = key.seller_id.filter(|shop| !shop.is_empty());
-        let shop = shop.ok_or_else(refused)?;
         let its_id = Secret::new(&key.prefix).is_some_and(|prefix| prefix.is(id.as_bytes()));
         if !id.is_empty() && !its_id {
             return Err(Stop::invalid_client(
@@ -307,7 +303,7 @@ impl Ask<'_> {
         }
         let claims = AccessClaims {
             key_id: key.id,
-            seller_id: shop,
+            seller_id: key.seller_id,
             profile_id: key.profile_id.to_string(),
             scopes: if asked.is_empty() { has } else { asked },
             aud: None,
@@ -364,7 +360,7 @@ impl Ask<'_> {
                 scope: body.some_text("scope"),
                 resource,
             };
-            self.grants.rotate_refresh(ask, now).await
+            self.grants.rotate_refresh(ask).await
         };
         let grant = grant.map_err(|error| {
             tracing::error!(%error, op = format!("oauth.{kind}"), "an app got no token");
@@ -405,7 +401,7 @@ impl Ask<'_> {
             .await?;
         let (body, now) = (&self.body, now());
         let (assertion, scope) = (body.word("assertion"), body.word("scope"));
-        let exchanged = exchange_assertion(self.cx, assertion, scope, now).await;
+        let exchanged = exchange_assertion(self.cx, assertion, scope).await;
         let grant = exchanged.map_err(|error| agents_away("oauth.agent.exchange", &error, rate))?;
         let grant = grant.map_err(|refusal| Stop::from(refusal).with(rate))?;
         let body = self.agent_token(grant, now, rate)?;
@@ -470,7 +466,7 @@ fn words(text: &str) -> Vec<String> {
 
 async fn key(db: &Db, secret: &str) -> Result<Option<Key>, DbError> {
     Ok(sqlx::query_as(
-        r#"SELECT id, "sellerId", "profileId", scopes, prefix, "revokedAt" FROM "ApiKey" WHERE "hashedKey" = $1"#,
+        r#"SELECT id, "sellerId", "profileId", scopes, prefix FROM api_key_credentials($1)"#,
     )
     .bind(hash_api_key(secret))
     .fetch_optional(db)
@@ -479,11 +475,10 @@ async fn key(db: &Db, secret: &str) -> Result<Option<Key>, DbError> {
 
 /// Notes the last use. Nobody waits for it, and its failure is only logged.
 fn touch(db: &Db, id: String) {
-    let (own, used) = (db.clone(), DbTime::now());
+    let own = db.clone();
     db.spawn_tracked("oauth.touchLastUsed", Duration::from_secs(15), async move {
-        let done = sqlx::query(r#"UPDATE "ApiKey" SET "lastUsedAt" = $2 WHERE id = $1"#)
+        let done = sqlx::query("SELECT api_key_used($1)")
             .bind(id)
-            .bind(used)
             .execute(own.one_write());
         if let Err(error) = done.await {
             tracing::error!(%error, op = "oauth.touchLastUsed", "the last use of a key was not noted");

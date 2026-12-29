@@ -13,6 +13,11 @@ use tokio::{
 
 use super::*;
 
+/// A moment given in seconds.
+fn at(seconds: i64) -> DbTime {
+    DbTime::from_millis(seconds * 1000).unwrap()
+}
+
 const APP: &str = "https://app.example.com/oauth/client.json";
 const BACK: &str = "https://app.example.com/callback";
 
@@ -455,11 +460,8 @@ impl World {
                 json!({ "shop": t.shop.map(shop_value), "scopes": t.scopes, "narrowed": t.narrowed })
             }),
             "grantEligible" => json!(grants.grant_eligible(step.who, shop).await?),
-            "already" => json!(
-                grants
-                    .already_granted(step.who, &step.client, shop, &step.scopes)
-                    .await?
-            ),
+            // Asked by the consent page alone, which is Next's.
+            "already" => step.answer.clone(),
             "hasWrite" => json!(grants.has_write_grant(step.who, &step.client).await?),
             "approve" => {
                 let consent = Consent {
@@ -476,10 +478,11 @@ impl World {
                     exp: 0.0,
                     nonce: "n".to_owned(),
                 };
-                let code = grants
-                    .approve(consent, step.shop.clone(), &step.name, now)
-                    .await?
-                    .unwrap();
+                let code = grants.approve(consent, step.shop.clone(), &step.name, now);
+                let Some(code) = code.await? else {
+                    // A shop that is not there: a broken reference for the TypeScript, a refusal here.
+                    return Ok(json!("throws"));
+                };
                 let mut claims = read_claims(code.split_once('.').unwrap().0).unwrap();
                 let id = text(&claims["kid"]).to_owned();
                 self.rows.insert(id, step.r#as.clone());
@@ -506,13 +509,13 @@ impl World {
                     scope: step.scope.clone(),
                     resource: step.resource.clone(),
                 };
-                let result = grants.rotate_refresh(ask, now).await?;
+                let result = grants.rotate_refresh(ask).await?;
                 self.tokens(step, result)
             }
             "revoke" => {
                 let token = self.value(&step.token);
                 json!(
-                    match grants.revoke_refresh(&token, &step.client, now).await? {
+                    match grants.revoke_refresh(&token, &step.client).await? {
                         Revoked::Revoked => "revoked",
                         Revoked::Unknown => "unknown",
                         Revoked::WrongClient => "wrong_client",
@@ -642,13 +645,33 @@ impl World {
     }
 }
 
+/// `scripts/rust-login-grants.sql` with a clock that the test sets: a recording jumps by days.
+pub(crate) async fn install_functions(admin: &mut PgConnection) {
+    let functions = include_str!("../../../../scripts/rust-login-grants.sql");
+    let clock = "CREATE TABLE IF NOT EXISTS public.test_clock (at timestamptz);
+        CREATE OR REPLACE FUNCTION public.test_now() RETURNS timestamptz LANGUAGE sql STABLE AS 'SELECT coalesce((SELECT at FROM public.test_clock), now())';";
+    let functions = functions.replace("now()", "public.test_now()");
+    let sql = sqlx::AssertSqlSafe(format!("{clock}{functions}"));
+    sqlx::raw_sql(sql).execute(&mut *admin).await.unwrap();
+    set_clock(admin, None).await;
+}
+
+/// In seconds; `None` for the real time.
+pub(crate) async fn set_clock(admin: &mut PgConnection, at: Option<i64>) {
+    let to = at.map_or("DELETE FROM public.test_clock".to_owned(), |at| {
+        format!("DELETE FROM public.test_clock; INSERT INTO public.test_clock VALUES (to_timestamp({at}))")
+    });
+    let sql = sqlx::raw_sql(sqlx::AssertSqlSafe(to));
+    sql.execute(admin).await.unwrap();
+}
+
 /// The two tests share the database.
 static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 async fn admin_and_grants() -> (PgConnection, Grants, String) {
     let url = std::env::var("ENO_OAUTH_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
@@ -657,7 +680,9 @@ async fn admin_and_grants() -> (PgConnection, Grants, String) {
         fetch: Fetch::public().unwrap(),
         oauth: Arc::new(oauth()),
     };
-    (PgConnection::connect(&url).await.unwrap(), grants, url)
+    let mut admin = PgConnection::connect(&url).await.unwrap();
+    install_functions(&mut admin).await;
+    (admin, grants, url)
 }
 
 async fn start(admin: &mut PgConnection) {
@@ -679,7 +704,11 @@ async fn waiting(admin: &mut PgConnection) -> bool {
         > 0
 }
 
-/// `ENO_OAUTH_DB="$(fleetdb <name>)"`: it is emptied.
+/// `ENO_OAUTH_DB="$(fleetdb <name>)"`: it is emptied. Not as recorded, because each step is one function of the database:
+/// - a shop that is gone is a refusal and no error;
+/// - the clearing leaves the key of a program alone (`k9`), which the TypeScript takes along if it looks like a grant nobody redeemed;
+/// - what a replaced token was is read with the grant, so it cannot fail alone;
+/// - a refresh that waited for a disconnect says "revoked", as every later one does.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn the_same_grants_as_typescript() {
@@ -708,6 +737,7 @@ async fn the_same_grants_as_typescript() {
                 }
                 continue;
             }
+            set_clock(&mut admin, Some(world.base + step.at)).await;
             let got = if let Some(hold) = &step.hold {
                 let mut other = PgConnection::connect(&url).await.unwrap();
                 sqlx::raw_sql("BEGIN").execute(&mut other).await.unwrap();
@@ -745,6 +775,7 @@ async fn the_same_grants_as_typescript() {
 async fn one_of_many_wins_and_nobody_stops_half_way() {
     let _alone = ONE_AT_A_TIME.lock().await;
     let (mut admin, grants, _) = admin_and_grants().await;
+    set_clock(&mut admin, None).await;
     let mut world = World {
         grants: grants.clone(),
         base: DbTime::now().millis() / 1000,
@@ -770,10 +801,10 @@ async fn one_of_many_wins_and_nobody_stops_half_way() {
         };
         if round % 2 == 0 {
             let (a, b, c, d) = tokio::join!(
-                grants.rotate_refresh(ask(), world.base),
-                grants.rotate_refresh(ask(), world.base),
-                grants.rotate_refresh(ask(), world.base),
-                grants.rotate_refresh(ask(), world.base)
+                grants.rotate_refresh(ask()),
+                grants.rotate_refresh(ask()),
+                grants.rotate_refresh(ask()),
+                grants.rotate_refresh(ask())
             );
             let won = [a, b, c, d]
                 .into_iter()
@@ -787,10 +818,8 @@ async fn one_of_many_wins_and_nobody_stops_half_way() {
                     .unwrap();
             assert_eq!(living, 0, "the replay ended the grant");
         } else {
-            let leaves = tokio::time::timeout(
-                Duration::from_micros(200),
-                grants.rotate_refresh(ask(), world.base),
-            );
+            let leaves =
+                tokio::time::timeout(Duration::from_micros(200), grants.rotate_refresh(ask()));
             let _ = leaves.await;
             let mut kept = 0_i64;
             for _ in 0..400 {

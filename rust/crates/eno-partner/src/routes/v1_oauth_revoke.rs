@@ -11,7 +11,7 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use eno_core::cx::Cx;
-use eno_db::{DbTime, Window};
+use eno_db::Window;
 use eno_guard::{BodyFault, ClientIp, JSON_BODY_CAP, Json, bare_500, exports, read_bytes};
 use eno_oauth::{
     oauth::{TOKEN_RATE_PER_IP, looks_like_access_token},
@@ -84,8 +84,7 @@ async fn revoke(PartnerApi { grants, .. }: &PartnerApi, ip: &str, request: Reque
         let status = StatusCode::UNAUTHORIZED;
         return refused(status, "invalid_client", "client_id is required.");
     }
-    let now = DbTime::now().millis().div_euclid(1000);
-    match grants.revoke_refresh(&token, &client, now).await {
+    match grants.revoke_refresh(&token, &client).await {
         Ok(Revoked::WrongClient) => {
             let why = "This token was issued to another client.";
             bad("unauthorized_client", why)

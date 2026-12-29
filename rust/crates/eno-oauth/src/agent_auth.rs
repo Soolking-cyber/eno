@@ -16,7 +16,6 @@
 
 use std::{fmt, sync::Arc, time::Duration};
 
-use eno_base::edition::Edition;
 use eno_core::cx::{Cx, Error};
 use eno_db::{DbError, DbTime, Kv, cuid};
 use eno_session::agent_actor::AgentActor;
@@ -29,10 +28,10 @@ use serde_json::{Value, json};
 use uuid::Uuid;
 
 use crate::{
-    auth::{end_grant, hash_api_key, hex, touch},
+    auth::{hash_api_key, hex},
     oauth::{OAuth, random, same, words},
     oauth_grant::{
-        DEFAULT_SIGN_IN_SCOPES, GRANT_MAX_AGE_SECONDS, Grants, Refusal, labelled_hash, pending_at,
+        DEFAULT_SIGN_IN_SCOPES, GRANT_MAX_AGE_SECONDS, Grants, Outcome, Refusal, labelled_hash,
     },
 };
 
@@ -504,39 +503,28 @@ impl Ceremony {
         }))
     }
 
-    async fn allow(
-        &self,
-        reg_id: &str,
-        profile_id: Uuid,
-        seller_id: &str,
-        now: i64,
-    ) -> Result<bool, DbError> {
+    async fn allow(&self, reg_id: &str, profile_id: Uuid, seller_id: &str) -> Result<bool, Error> {
         let db = &self.grants.db;
-        if let Err(error) = self.clear_pending(now).await {
-            tracing::error!(%error, "agent-auth.prunePending");
-        }
         let (id, agent_prefix) = (cuid(), self.grants.oauth.agent_grant_prefix());
-        sqlx::query(
-            r#"INSERT INTO "ApiKey" (id, "sellerId", "profileId", name, prefix, "hashedKey", scopes, "revokedAt", "createdAt")
-               VALUES ($1, $2, $3, 'AI agent (connection pending)', $4, $5, $6, $7, $8)"#,
-        )
-        .bind(&id)
-        .bind(seller_id)
-        .bind(profile_id)
-        .bind(agent_prefix + &hex(&random::<4>()))
-        // The hash of nothing anybody has.
-        .bind(labelled_hash("eno-pending", &secret()))
-        .bind(DEFAULT_SIGN_IN_SCOPES.join(" "))
-        .bind(pending_at())
-        .bind(DbTime::now())
-        .execute(db.one_write())
-        .await?;
+        let prefix = agent_prefix + &hex(&random::<4>());
+        let (name, scopes) = (
+            "AI agent (connection pending)",
+            DEFAULT_SIGN_IN_SCOPES.join(" "),
+        );
+        let shop = Some(seller_id);
+        let begun = self
+            .grants
+            .begin(&id, profile_id, shop, name, &prefix, &scopes);
+        if !begun.await? {
+            let why = "agent-auth: the shop can no longer be connected";
+            return Err(Error::Other(why.to_owned()));
+        }
         let answer = Answer {
             allow: true,
             key_id: Some(id.clone()),
         };
         if !self.give_answer(reg_id, &answer).await? {
-            let dropped = sqlx::query(r#"DELETE FROM "ApiKey" WHERE id = $1"#)
+            let dropped = sqlx::query("SELECT agent_grant_drop($1)")
                 .bind(id)
                 .execute(db.one_write())
                 .await;
@@ -545,40 +533,19 @@ impl Ceremony {
             }
             return Ok(false);
         }
-        if let Err(error) = self.notify(profile_id).await {
+        if let Err(error) = self.notify(&id).await {
             tracing::error!(%error, "agent-auth.notice");
         }
         Ok(true)
     }
 
-    /// Allowed grants that no agent collected, once nobody can ask for them any more.
-    async fn clear_pending(&self, now: i64) -> Result<(), DbError> {
-        sqlx::query(
-            r#"DELETE FROM "ApiKey" WHERE starts_with(prefix, $1) AND "revokedAt" = $2 AND "lastUsedAt" IS NULL AND "createdAt" < $3"#,
-        )
-        .bind(self.grants.oauth.agent_grant_prefix())
-        .bind(pending_at())
-        .bind(at(now - REGISTRATION_TTL_SECONDS - 600))
-        .execute(self.grants.db.one_write())
-        .await?;
-        Ok(())
-    }
-
-    /// The line in the bell, one tap away from Disconnect. "Allowed", not "connected": the agent has not collected yet. The bell translates
-    /// these texts by their exact wording.
-    async fn notify(&self, profile_id: Uuid) -> Result<(), DbError> {
-        sqlx::query(
-            r#"INSERT INTO "Notification" (id, "recipientId", type, title, body, url, "actorName", read, "createdAt")
-               VALUES ($1, $2, 'system', $3, $4, '/dashboard/dev', $5, false, $6)"#,
-        )
-        .bind(cuid())
-        .bind(profile_id)
-        .bind("An AI agent was allowed to connect to your shop")
-        .bind("If this was not you, disconnect it now in Dashboard › Developers.")
-        .bind(Edition::Marketplace.site_name())
-        .bind(DbTime::now())
-        .execute(self.grants.db.one_write())
-        .await?;
+    /// The line in the bell, one tap away from Disconnect.
+    async fn notify(&self, grant: &str) -> Result<(), DbError> {
+        sqlx::query("SELECT agent_allowed_notice($1, $2)")
+            .bind(cuid())
+            .bind(grant)
+            .execute(self.grants.db.one_write())
+            .await?;
         Ok(())
     }
 
@@ -618,118 +585,70 @@ impl Ceremony {
                 ));
             }
         };
-        let Some(row) = self.agent_row(&key_id).await? else {
-            return Ok(invalid_grant("The connection no longer exists."));
-        };
-        // Again, because the person may have lost the shop since.
-        if !self.still_has_shop(&row).await? {
-            return Ok(invalid_grant("This shop can no longer be connected."));
-        }
         let identity_assertion = format!("{ASSERTION_PREFIX}{key_id}_{}", secret());
-        let live = sqlx::query(
-            r#"UPDATE "ApiKey" SET "revokedAt" = NULL, "lastUsedAt" = $2, "hashedKey" = $3, name = $4
-                WHERE id = $1 AND "revokedAt" = $5 AND "lastUsedAt" IS NULL"#,
-        )
-        .bind(&key_id)
-        .bind(at(now))
-        .bind(hash_of_assertion(&identity_assertion))
-        .bind(format!("AI agent (connected {:.10})", at(now).to_string()))
-        .bind(pending_at())
-        .execute(self.grants.db.one_write())
-        .await?;
-        if live.rows_affected() != 1 {
-            // Collected before: somebody else may hold the claim token, so what it gave ends too (OAuth 2.1, 4.1.3).
-            end_grant(&self.grants.db, &key_id, at(now)).await?;
-            return Ok(invalid_grant("This claim was already exchanged."));
-        }
-        Ok(Ok(Collected {
-            assertion_expires: row.created_at.millis().div_euclid(1000) + GRANT_MAX_AGE_SECONDS,
-            grant: row.tokens(key_id),
-            identity_assertion,
-        }))
-    }
-
-    /// The grant with this id, if it is one of this ceremony.
-    async fn agent_row(&self, id: &str) -> Result<Option<Row>, DbError> {
-        let row: Option<Row> = sqlx::query_as(
-            r#"SELECT "sellerId", "profileId", scopes, prefix, "hashedKey", "revokedAt", "createdAt" FROM "ApiKey" WHERE id = $1"#,
-        )
-        .bind(id)
-        .fetch_optional(&self.grants.db)
-        .await?;
-        let ours = self.grants.oauth.agent_grant_prefix();
-        Ok(row.filter(|row| row.prefix.starts_with(&ours)))
-    }
-
-    async fn still_has_shop(&self, row: &Row) -> Result<bool, DbError> {
-        let shop = self.grants.eligible_shop(row.profile_id).await?;
-        Ok(shop.is_ok_and(|shop| Some(shop.id) == row.seller_id))
+        let hash = hash_of_assertion(&identity_assertion);
+        let family = self.grants.oauth.agent_grant_prefix();
+        let live = self.grants.first_use(&key_id, &hash, &family).await?;
+        Ok(match &*live.outcome {
+            "ok" => Ok(Collected {
+                assertion_expires: live
+                    .created_at
+                    .map_or(now, |made| made.millis().div_euclid(1000))
+                    + GRANT_MAX_AGE_SECONDS,
+                grant: agent_tokens(&live, key_id),
+                identity_assertion,
+            }),
+            "missing" => invalid_grant("The connection no longer exists."),
+            // The person may have lost the shop since.
+            "shop" | "person" => invalid_grant("This shop can no longer be connected."),
+            // Collected before: somebody else may hold the claim token, so what it gave has ended too (OAuth 2.1, 4.1.3).
+            _ => invalid_grant("This claim was already exchanged."),
+        })
     }
 
     async fn exchange(
         &self,
         assertion: &str,
         scope: &str,
-        now: i64,
     ) -> Result<Result<AgentTokens, Refusal>, DbError> {
         let Some(id) = asserted_row(assertion) else {
             return Ok(invalid_grant(
                 "assertion must be an identity_assertion this server issued; assertions from agent providers (ID-JAG) are not accepted.",
             ));
         };
-        let row = self.agent_row(id).await?.filter(|row| {
-            row.revoked_at.is_none() && same(&row.hashed_key, &hash_of_assertion(assertion))
-        });
-        let Some(row) = row else {
-            return Ok(invalid_grant(
-                "The identity_assertion is invalid or its connection was ended.",
-            ));
-        };
-        let expired = row.created_at.millis() + GRANT_MAX_AGE_SECONDS * 1000 < now * 1000;
-        if !self.still_has_shop(&row).await? || expired {
-            end_grant(&self.grants.db, id, at(now)).await?;
-            return Ok(invalid_grant(if expired {
-                "This connection has expired; register again."
-            } else {
-                "This shop can no longer be connected; register again."
-            }));
-        }
-        let mut grant = row.tokens(id.to_owned());
         let asked: Vec<String> = words(scope).map(str::to_owned).collect();
-        if asked.iter().any(|scope| !grant.scopes.contains(scope)) {
-            return Ok(refused(
+        let sql = r#"SELECT outcome, "sellerId", "profileId", scopes, NULL::timestamp AS "createdAt" FROM agent_grant_shown($1, $2, $3, $4)"#;
+        let shown = sqlx::query_as(sql)
+            .bind(id)
+            .bind(hash_of_assertion(assertion))
+            .bind(self.grants.oauth.agent_grant_prefix())
+            .bind(&asked);
+        let shown: Outcome = shown.fetch_one(self.grants.db.one_write()).await?;
+        Ok(match &*shown.outcome {
+            "ok" => {
+                let mut grant = agent_tokens(&shown, id.to_owned());
+                if !asked.is_empty() {
+                    grant.scopes = asked;
+                }
+                Ok(grant)
+            }
+            "expired" => invalid_grant("This connection has expired; register again."),
+            "shop" => invalid_grant("This shop can no longer be connected; register again."),
+            "scope" => refused(
                 "invalid_scope",
                 "An exchange can only keep or narrow the scopes granted.",
-            ));
-        }
-        if !asked.is_empty() {
-            grant.scopes = asked;
-        }
-        touch(&self.grants.db, id, at(now), "agent-auth.touch");
-        Ok(Ok(grant))
+            ),
+            _ => invalid_grant("The identity_assertion is invalid or its connection was ended."),
+        })
     }
 }
 
-#[derive(sqlx::FromRow)]
-#[sqlx(rename_all = "camelCase")]
-struct Row {
-    seller_id: Option<String>,
-    profile_id: Uuid,
-    scopes: String,
-    prefix: String,
-    hashed_key: String,
-    revoked_at: Option<DbTime>,
-    created_at: DbTime,
-}
-
-impl Row {
-    fn tokens(self, key_id: String) -> AgentTokens {
-        AgentTokens {
-            key_id,
-            seller_id: self.seller_id.unwrap_or_default(),
-            profile_id: self.profile_id.to_string(),
-            scopes: words(&self.scopes).map(str::to_owned).collect(),
-        }
+fn agent_tokens(grant: &Outcome, key_id: String) -> AgentTokens {
+    AgentTokens {
+        key_id,
+        seller_id: grant.seller_id.clone().unwrap_or_default(),
+        profile_id: grant.profile_id.unwrap_or_default().to_string(),
+        scopes: grant.scopes(),
     }
 }
 
@@ -795,19 +714,14 @@ pub async fn complete_claim(
     a: &Value,
     profile_id: &str,
     seller_id: &str,
-    now: f64,
 ) -> Result<bool, Error> {
     let ceremony = Ceremony::new(cx)?;
     let OpenAttempt { reg_id, .. } = OpenAttempt::deserialize(a)?;
     let profile_id = Uuid::parse_str(profile_id)
         .map_err(|_| Error::Other("the id of a profile is no UUID".into()))?;
     let seller_id = seller_id.to_owned();
-    let allow = async move {
-        ceremony
-            .allow(&reg_id, profile_id, &seller_id, now as i64)
-            .await
-    };
-    Ok(cx.db.run_to_end(allow).await?)
+    let allow = async move { ceremony.allow(&reg_id, profile_id, &seller_id).await };
+    cx.db.run_to_end(allow).await
 }
 
 /// `allowed` or `denied`, so that a second press of the same button shows what the first one did.
@@ -846,11 +760,10 @@ pub async fn exchange_assertion(
     cx: &Cx,
     assertion: &str,
     scope: &str,
-    now: i64,
 ) -> Result<Result<AgentTokens, Refusal>, Error> {
     let ceremony = Ceremony::new(cx)?;
     let (assertion, scope) = (assertion.to_owned(), scope.to_owned());
-    let exchange = async move { ceremony.exchange(&assertion, &scope, now).await };
+    let exchange = async move { ceremony.exchange(&assertion, &scope).await };
     Ok(cx.db.run_to_end(exchange).await?)
 }
 

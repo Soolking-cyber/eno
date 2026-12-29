@@ -399,28 +399,13 @@ pub(crate) async fn end_grant(db: &Db, id: &str, now: DbTime) -> Result<(), DbEr
     Ok(())
 }
 
-/// [`touch`] of an API key, for a login without a right on the table.
+/// Notes the last use of an API key. The caller does not wait for it, and its failure is only logged.
 fn note_use(db: &Db, id: &str) {
     let (work, id) = (db.clone(), id.to_owned());
     let op = "apiKey.touchLastUsed";
     db.spawn_tracked(op, Duration::from_secs(15), async move {
         let done = sqlx::query("SELECT api_key_used($1)")
             .bind(id)
-            .execute(work.one_write())
-            .await;
-        if let Err(error) = done {
-            tracing::error!(%error, op, "the last use of a key was not noted");
-        }
-    });
-}
-
-/// Notes the last use of a key. The caller does not wait for it, and its failure is only logged, as `op`.
-pub(crate) fn touch(db: &Db, id: &str, used: DbTime, op: &'static str) {
-    let (work, id) = (db.clone(), id.to_owned());
-    db.spawn_tracked(op, Duration::from_secs(15), async move {
-        let done = sqlx::query(r#"UPDATE "ApiKey" SET "lastUsedAt" = $2 WHERE id = $1"#)
-            .bind(id)
-            .bind(used)
             .execute(work.one_write())
             .await;
         if let Err(error) = done {

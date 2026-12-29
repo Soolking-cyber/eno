@@ -38,8 +38,6 @@ pub const CODE_TTL_SECONDS: i64 = 60;
 pub const CONSENT_TTL_SECONDS: i64 = 600;
 /// A grant ends this long after it was made, however often it is refreshed.
 pub const GRANT_MAX_AGE_SECONDS: i64 = 180 * 24 * 3600;
-/// A replaced refresh token is remembered as long as a grant can live.
-const REFRESH_HISTORY_SECONDS: i32 = 180 * 24 * 3600;
 
 /// `ApiKey.prefix` of every sign-in grant. Behind it 10 hex digits of [`OAuth::client_binding`] and 12 random ones.
 pub const GRANT_PREFIX: &str = "oag_";
@@ -92,17 +90,6 @@ pub fn labelled_hash(label: &str, secret: &str) -> String {
 
 fn refresh_hash(token: &str) -> String {
     labelled_hash("eno-rt", token)
-}
-
-/// A moment given in seconds.
-fn at(seconds: i64) -> DbTime {
-    DbTime::from_millis(seconds.saturating_mul(1000)).unwrap_or_else(DbTime::now)
-}
-
-/// Every grant made before this has ended, by our own clock.
-fn oldest_living() -> DbTime {
-    let now = DbTime::now();
-    DbTime::from_millis(now.millis() - GRANT_MAX_AGE_SECONDS * 1000).unwrap_or(now)
 }
 
 // ── Clients: an app's id is the https address of a document about it. There is no registration. ──
@@ -648,15 +635,7 @@ impl Grants {
         &self,
         profile_id: Uuid,
     ) -> Result<Result<Shop, NotEligible>, DbError> {
-        type Row = (Option<String>, String, Option<String>, Option<String>);
-        let row: Option<Row> = sqlx::query_as(
-            r#"SELECT p."accountType", p."enforcementState", s.id, s.name
-                 FROM "Profile" p LEFT JOIN "Seller" s ON s."ownerId" = p.id WHERE p.id = $1"#,
-        )
-        .bind(profile_id)
-        .fetch_optional(&self.db)
-        .await?;
-        Ok(match row {
+        Ok(match self.shop_to_connect(profile_id).await? {
             Some((account, state, id, name)) if !is_restricted(&state) => {
                 if account.as_deref() != Some("business") {
                     Err(NotEligible::NotBusiness)
@@ -670,13 +649,15 @@ impl Grants {
         })
     }
 
+    async fn shop_to_connect(&self, profile_id: Uuid) -> Result<Option<Candidate>, DbError> {
+        let shop = r#"SELECT "accountType", "enforcementState", id, name FROM shop_to_connect($1)"#;
+        let shop = sqlx::query_as(shop).bind(profile_id);
+        Ok(shop.fetch_optional(&self.db).await?)
+    }
+
     async fn eligible_person(&self, profile_id: Uuid) -> Result<bool, DbError> {
-        let state: Option<String> =
-            sqlx::query_scalar(r#"SELECT "enforcementState" FROM "Profile" WHERE id = $1"#)
-                .bind(profile_id)
-                .fetch_optional(&self.db)
-                .await?;
-        Ok(state.is_some_and(|state| !is_restricted(&state)))
+        let person = self.shop_to_connect(profile_id).await?;
+        Ok(person.is_some_and(|(_, state, ..)| !is_restricted(&state)))
     }
 
     /// What a sign-in with these scopes connects. The consent page and the Allow both ask here, so they cannot disagree.
@@ -731,32 +712,6 @@ impl Grants {
         Ok(shop.is_ok_and(|shop| shop.id == seller_id))
     }
 
-    /// Whether the app already holds all these scopes for this person and shop. Then the screen asks for one tap. Never for none: big apps
-    /// share one id among all their users, and a link would do to tie a stranger's app to this account.
-    pub async fn already_granted(
-        &self,
-        profile_id: Uuid,
-        client_id: &str,
-        seller_id: Option<&str>,
-        scopes: &[String],
-    ) -> Result<bool, DbError> {
-        let rows: Vec<String> = sqlx::query_scalar(
-            r#"SELECT scopes FROM "ApiKey"
-                WHERE "profileId" = $1 AND "sellerId" IS NOT DISTINCT FROM $2 AND "revokedAt" IS NULL
-                  AND starts_with(prefix, $3) AND "createdAt" > $4
-                ORDER BY "createdAt" DESC, id DESC LIMIT 3"#,
-        )
-        .bind(profile_id)
-        .bind(seller_id)
-        .bind(self.oauth.app_prefix(client_id))
-        .bind(oldest_living())
-        .fetch_all(&self.db)
-        .await?;
-        Ok(rows
-            .iter()
-            .any(|held| scopes.iter().all(|scope| words(held).any(|w| w == scope))))
-    }
-
     /// Whether the app holds a living grant of this person, for any shop, that can do more than read. "Allow read-only" would then promise
     /// what is not true.
     pub async fn has_write_grant(
@@ -764,15 +719,12 @@ impl Grants {
         profile_id: Uuid,
         client_id: &str,
     ) -> Result<bool, DbError> {
-        let rows: Vec<String> = sqlx::query_scalar(
-            r#"SELECT scopes FROM "ApiKey"
-                WHERE "profileId" = $1 AND "revokedAt" IS NULL AND starts_with(prefix, $2) AND "createdAt" > $3"#,
-        )
-        .bind(profile_id)
-        .bind(self.oauth.app_prefix(client_id))
-        .bind(oldest_living())
-        .fetch_all(&self.db)
-        .await?;
+        let rows: Vec<String> =
+            sqlx::query_scalar("SELECT scopes FROM scopes_granted($1, $2) AS scopes")
+                .bind(profile_id)
+                .bind(self.oauth.app_prefix(client_id))
+                .fetch_all(&self.db)
+                .await?;
         Ok(rows
             .iter()
             .any(|held| words(held).any(|scope| !scope.ends_with(":read"))))
@@ -811,7 +763,8 @@ impl Grants {
         self.db.kv().set_if_absent(key, &"1", Some(ttl)).await
     }
 
-    /// Allow: a pending grant for the shop, or for the person alone, and the code that turns it live within a minute. `None` without a key.
+    /// Allow: a pending grant for the shop, or for the person alone, and the code that turns it live within a minute. `None` without a key,
+    /// and when the person has just lost the right to connect it.
     pub async fn approve(
         &self,
         consent: Consent,
@@ -822,9 +775,6 @@ impl Grants {
         let me = self.clone();
         let name = utf16_truncate(&format!("{client_name}{PENDING_NAME}"), 120);
         let work = async move {
-            if let Err(error) = me.clear_pending(now).await {
-                tracing::error!(%error, "oauth-grant.prunePending");
-            }
             let id = cuid();
             let AuthRequest {
                 client_id,
@@ -836,22 +786,11 @@ impl Grants {
             } = consent.request;
             let scopes = scopes.join(" ");
             let prefix = format!("{}{}", me.oauth.app_prefix(&client_id), hex(&random::<6>()));
-            sqlx::query(
-                r#"INSERT INTO "ApiKey" (id, "sellerId", "profileId", name, prefix, "hashedKey", scopes, "revokedAt", "createdAt")
-                   VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)"#,
-            )
-            .bind(&id)
-            .bind(seller_id)
-            .bind(consent.profile_id)
-            .bind(name)
-            .bind(prefix)
-            // The hash of nothing anybody has.
-            .bind(labelled_hash("eno-pending", &hex(&random::<32>())))
-            .bind(&scopes)
-            .bind(pending_at())
-            .bind(DbTime::now())
-            .execute(me.db.one_write())
-            .await?;
+            let person = consent.profile_id;
+            let begun = me.begin(&id, person, seller_id.as_deref(), &name, &prefix, &scopes);
+            if !begun.await? {
+                return Ok(None);
+            }
             let code = Code {
                 kid: id,
                 cid: client_id,
@@ -866,29 +805,36 @@ impl Grants {
         self.db.run_to_end(work).await
     }
 
-    /// Everybody's sign-ins that were not finished within ten minutes. Not those of agents, which may take longer.
-    async fn clear_pending(&self, now: i64) -> Result<(), DbError> {
-        sqlx::query(
-            r#"DELETE FROM "ApiKey" WHERE "revokedAt" = $1 AND "lastUsedAt" IS NULL AND "createdAt" < $2 AND NOT starts_with(prefix, $3)"#,
-        )
-        .bind(pending_at())
-        .bind(at(now - CONSENT_TTL_SECONDS))
-        .bind(AGENT_GRANT_FAMILY)
-        .execute(self.db.one_write())
-        .await?;
-        Ok(())
+    /// A grant nobody can use yet. `false`: this person may not connect this shop.
+    pub(crate) async fn begin(
+        &self,
+        id: &str,
+        person: Uuid,
+        shop: Option<&str>,
+        name: &str,
+        prefix: &str,
+        scopes: &str,
+    ) -> Result<bool, DbError> {
+        let begun = sqlx::query_scalar("SELECT grant_begin($1, $2, $3, $4, $5, $6)")
+            .bind(id)
+            .bind(person)
+            .bind(shop)
+            .bind(name)
+            .bind(prefix)
+            .bind(scopes);
+        Ok(begun.fetch_one(self.db.one_write()).await?)
     }
 
-    /// Ends a grant. `false` when it had ended before.
-    async fn end(&self, id: &str, now: i64) -> Result<bool, DbError> {
-        let done = sqlx::query(
-            r#"UPDATE "ApiKey" SET "revokedAt" = $2 WHERE id = $1 AND "revokedAt" IS NULL"#,
-        )
-        .bind(id)
-        .bind(at(now))
-        .execute(self.db.one_write())
-        .await?;
-        Ok(done.rows_affected() == 1)
+    /// The step from pending to living, for an app or, with the prefix of an agent's grants as `family`, for an agent.
+    pub(crate) async fn first_use(
+        &self,
+        id: &str,
+        fresh: &str,
+        family: &str,
+    ) -> Result<Outcome, DbError> {
+        let sql = r#"SELECT outcome, "sellerId", "profileId", scopes, "createdAt" FROM grant_redeem($1, $2, $3)"#;
+        let redeemed = sqlx::query_as(sql).bind(id).bind(fresh).bind(family);
+        Ok(redeemed.fetch_one(self.db.one_write()).await?)
     }
 
     /// Turns a code into tokens, once. A second time ends the grant.
@@ -914,7 +860,10 @@ impl Grants {
                     && old.cid == ask.client_id
                     && pkce_ok(&ask.verifier, &old.chal)
                 {
-                    self.end(&old.kid, now).await?;
+                    sqlx::query("SELECT grant_end($1)")
+                        .bind(old.kid)
+                        .execute(self.db.one_write())
+                        .await?;
                 }
                 return Ok(invalid_grant("The code is invalid or expired."));
             }
@@ -941,148 +890,36 @@ impl Grants {
                 "code_verifier does not match the code_challenge.",
             ));
         }
-        // All of it before the change: no failure afterwards may leave the person with nothing.
-        let row: Option<(Option<String>, Uuid, String, String, String)> = sqlx::query_as(
-            r#"SELECT "sellerId", "profileId", scopes, name, prefix FROM "ApiKey" WHERE id = $1"#,
-        )
-        .bind(&code.kid)
-        .fetch_optional(&self.db)
-        .await?;
-        let row = row.filter(|(.., prefix)| prefix.starts_with(GRANT_PREFIX));
-        let Some((seller_id, profile_id, scopes, name, prefix)) = row else {
-            return Ok(invalid_grant("The grant no longer exists."));
-        };
-        if !self
-            .grant_eligible(profile_id, seller_id.as_deref())
-            .await?
-        {
-            return Ok(invalid_grant(if seller_id.is_some() {
-                "This shop can no longer be connected."
-            } else {
-                "This account can no longer connect apps."
-            }));
-        }
         let refresh_token = new_refresh_token(&code.kid);
-        let redeemed = sqlx::query(
-            r#"UPDATE "ApiKey" SET "revokedAt" = NULL, "lastUsedAt" = $2, "hashedKey" = $3
-                WHERE id = $1 AND "lastUsedAt" IS NULL AND "revokedAt" = $4"#,
-        )
-        .bind(&code.kid)
-        .bind(at(now))
-        .bind(refresh_hash(&refresh_token))
-        .bind(pending_at())
-        .execute(self.db.one_write())
-        .await?;
-        if redeemed.rows_affected() != 1 {
-            self.end(&code.kid, now).await?;
-            return Ok(invalid_grant("The code was already used."));
-        }
-        // From here on the grant lives: what fails is only logged.
-        let day = format!(" (signed in {:.10})", at(now).to_string());
-        if let Err(error) = self
-            .rename(&code.kid, &name.replacen(PENDING_NAME, &day, 1))
-            .await
-        {
-            tracing::error!(%error, "oauth-grant.renameGrant");
-        }
-        let retired = self
-            .retire_old(&prefix, profile_id, seller_id.as_deref(), now)
-            .await;
-        if let Err(error) = retired {
-            tracing::error!(%error, "oauth-grant.retireOldGrants");
-        }
-        Ok(Ok(GrantTokens {
-            key_id: code.kid,
-            seller_id: seller_id.unwrap_or_default(),
-            profile_id: profile_id.to_string(),
-            scopes: words(&scopes).map(str::to_owned).collect(),
-            refresh_token,
-        }))
-    }
-
-    async fn rename(&self, id: &str, name: &str) -> Result<(), DbError> {
-        sqlx::query(r#"UPDATE "ApiKey" SET name = $2 WHERE id = $1"#)
-            .bind(id)
-            .bind(name)
-            .execute(self.db.one_write())
-            .await?;
-        Ok(())
-    }
-
-    /// Keeps the three newest living grants of one app for this person and shop: two devices can stay connected, and none pile up.
-    async fn retire_old(
-        &self,
-        prefix: &str,
-        profile_id: Uuid,
-        seller_id: Option<&str>,
-        now: i64,
-    ) -> Result<(), DbError> {
-        if prefix.starts_with(AGENT_GRANT_FAMILY) {
-            return Ok(());
-        }
-        sqlx::query(
-            r#"UPDATE "ApiKey" SET "revokedAt" = $4 WHERE "revokedAt" IS NULL AND id IN (
-                 SELECT id FROM "ApiKey"
-                  WHERE "profileId" = $1 AND "sellerId" IS NOT DISTINCT FROM $2 AND "revokedAt" IS NULL AND starts_with(prefix, $3)
-                  ORDER BY "createdAt" DESC, id DESC OFFSET 3)"#,
-        )
-        .bind(profile_id)
-        .bind(seller_id)
-        .bind(utf16_truncate(prefix, 14))
-        .bind(at(now))
-        .execute(self.db.one_write())
-        .await?;
-        Ok(())
-    }
-
-    /// Signs an app out: ends the grant whose refresh token this is, or was before a refresh that crossed the sign-out.
-    pub async fn revoke_refresh(
-        &self,
-        token: &str,
-        client_id: &str,
-        now: i64,
-    ) -> Result<Revoked, DbError> {
-        let (me, token, client_id) = (self.clone(), token.to_owned(), client_id.to_owned());
-        self.db
-            .run_to_end(async move { me.revoke(&token, &client_id, now).await })
-            .await
-    }
-
-    async fn revoke(&self, token: &str, client_id: &str, now: i64) -> Result<Revoked, DbError> {
-        let Some(id) = refresh_token_row(token) else {
-            return Ok(Revoked::Unknown);
-        };
-        let row: Option<(String, String)> = sqlx::query_as(
-            r#"SELECT prefix, "hashedKey" FROM "ApiKey" WHERE id = $1 AND "revokedAt" IS NULL"#,
-        )
-        .bind(id)
-        .fetch_optional(&self.db)
-        .await?;
-        let Some((prefix, current)) = row else {
-            return Ok(Revoked::Unknown);
-        };
-        if !prefix.starts_with(GRANT_PREFIX) || prefix.starts_with(AGENT_GRANT_FAMILY) {
-            return Ok(Revoked::Unknown);
-        }
-        let hash = refresh_hash(token);
-        if hash != current && !self.was_replaced(&hash, id).await? {
-            return Ok(Revoked::Unknown);
-        }
-        if !prefix.starts_with(&self.oauth.app_prefix(client_id)) {
-            return Ok(Revoked::WrongClient);
-        }
-        Ok(if self.end(id, now).await? {
-            Revoked::Revoked
-        } else {
-            Revoked::Unknown
+        let hash = refresh_hash(&refresh_token);
+        let redeemed = self.first_use(&code.kid, &hash, GRANT_PREFIX).await?;
+        Ok(match &*redeemed.outcome {
+            "ok" => Ok(redeemed.tokens(code.kid, refresh_token)),
+            "missing" => invalid_grant("The grant no longer exists."),
+            "shop" => invalid_grant("This shop can no longer be connected."),
+            "person" => invalid_grant("This account can no longer connect apps."),
+            _ => invalid_grant("The code was already used."),
         })
     }
 
-    /// Whether this grant issued the token of this hash and then replaced it. A failure is not a no: it must reach the caller, who answers
-    /// 503, and the next try finds what this one could not read.
-    async fn was_replaced(&self, hash: &str, id: &str) -> Result<bool, DbError> {
-        let kept: Option<Value> = self.db.kv().get(&history_key(hash)).await?;
-        Ok(kept.is_some_and(|kept| kept.get("keyId").is_some_and(|key| key == id)))
+    /// Signs an app out: ends the grant whose refresh token this is, or was before a refresh that crossed the sign-out.
+    pub async fn revoke_refresh(&self, token: &str, client_id: &str) -> Result<Revoked, DbError> {
+        let Some(id) = refresh_token_row(token) else {
+            return Ok(Revoked::Unknown);
+        };
+        let (db, id, hash) = (self.db.clone(), id.to_owned(), refresh_hash(token));
+        let app = self.oauth.app_prefix(client_id);
+        let work = async move {
+            let ended = sqlx::query_scalar("SELECT grant_sign_out($1, $2, $3)");
+            let ended = ended.bind(id).bind(hash).bind(app);
+            let ended: String = ended.fetch_one(db.one_write()).await?;
+            Ok::<_, DbError>(ended)
+        };
+        Ok(match &*self.db.run_to_end(work).await? {
+            "revoked" => Revoked::Revoked,
+            "client" => Revoked::WrongClient,
+            _ => Revoked::Unknown,
+        })
     }
 
     /// Turns a refresh token into the next one. An old one that comes back ends the grant, without grace: somebody else may hold its
@@ -1092,127 +929,83 @@ impl Grants {
     pub async fn rotate_refresh(
         &self,
         ask: Rotate,
-        now: i64,
     ) -> Result<Result<GrantTokens, Refusal>, DbError> {
         let me = self.clone();
         self.db
-            .run_to_end(async move { me.rotate(ask, now).await })
+            .run_to_end(async move { me.rotate(ask).await })
             .await
     }
 
-    async fn rotate(&self, ask: Rotate, now: i64) -> Result<Result<GrantTokens, Refusal>, DbError> {
-        #[derive(sqlx::FromRow)]
-        #[sqlx(rename_all = "camelCase")]
-        struct Row {
-            seller_id: Option<String>,
-            profile_id: Uuid,
-            scopes: String,
-            prefix: String,
-            created_at: DbTime,
-        }
+    async fn rotate(&self, ask: Rotate) -> Result<Result<GrantTokens, Refusal>, DbError> {
         let Some(id) = refresh_token_row(&ask.refresh_token) else {
             return Ok(invalid_grant("The refresh token is invalid."));
         };
         if !self.oauth.accepts(ask.resource.as_deref()) {
             return Ok(self.oauth.other_resource());
         }
-        let row: Option<Row> = sqlx::query_as(
-            r#"SELECT "sellerId", "profileId", scopes, prefix, "createdAt" FROM "ApiKey" WHERE id = $1 AND "revokedAt" IS NULL"#,
-        )
-        .bind(id)
-        .fetch_optional(&self.db)
-        .await?;
-        let Some(row) = row.filter(|row| row.prefix.starts_with(GRANT_PREFIX)) else {
-            return Ok(invalid_grant("The grant was revoked."));
-        };
-        if row.prefix.starts_with(AGENT_GRANT_FAMILY) {
-            return Ok(invalid_grant("The refresh token is invalid."));
-        }
-        // Before anything that ends the grant: a stranger must not be able to.
-        if !row
-            .prefix
-            .starts_with(&self.oauth.app_prefix(&ask.client_id))
-        {
-            return Ok(invalid_grant(
-                "The refresh token was issued to another client.",
-            ));
-        }
-        let expired = row.created_at.millis() + GRANT_MAX_AGE_SECONDS * 1000 < now * 1000;
-        let seller_id = row.seller_id.as_deref();
-        if expired || !self.grant_eligible(row.profile_id, seller_id).await? {
-            self.end(id, now).await?;
-            return Ok(invalid_grant(if expired {
-                "This connection has expired; sign in again."
-            } else if seller_id.is_some() {
-                "This shop can no longer be connected; sign in again."
-            } else {
-                "This account can no longer connect apps; sign in again."
-            }));
-        }
-        let granted: Vec<String> = words(&row.scopes).map(str::to_owned).collect();
         let asked = words(ask.scope.as_deref().unwrap_or_default());
         let asked: Vec<String> = asked.map(str::to_owned).collect();
-        if asked.iter().any(|scope| !granted.contains(scope)) {
-            return Ok(refused(
+        let refresh_token = new_refresh_token(id);
+        let sql = r#"SELECT outcome, "sellerId", "profileId", scopes, NULL::timestamp AS "createdAt" FROM grant_renew($1, $2, $3, $4, $5)"#;
+        let renewed = sqlx::query_as(sql)
+            .bind(id)
+            .bind(refresh_hash(&ask.refresh_token))
+            .bind(refresh_hash(&refresh_token))
+            .bind(self.oauth.app_prefix(&ask.client_id))
+            .bind(&asked);
+        let renewed: Outcome = renewed.fetch_one(self.db.one_write()).await?;
+        Ok(match &*renewed.outcome {
+            "ok" => Ok(GrantTokens {
+                scopes: if asked.is_empty() {
+                    renewed.scopes()
+                } else {
+                    asked
+                },
+                ..renewed.tokens(id.to_owned(), refresh_token)
+            }),
+            "revoked" => invalid_grant("The grant was revoked."),
+            "client" => invalid_grant("The refresh token was issued to another client."),
+            "expired" => invalid_grant("This connection has expired; sign in again."),
+            "shop" => invalid_grant("This shop can no longer be connected; sign in again."),
+            "person" => invalid_grant("This account can no longer connect apps; sign in again."),
+            "scope" => refused(
                 "invalid_scope",
                 "A refresh can only keep or narrow the scopes granted.",
-            ));
-        }
-        let refresh_token = new_refresh_token(id);
-        let old = refresh_hash(&ask.refresh_token);
-        if !self
-            .swap(id, old.clone(), refresh_hash(&refresh_token), now)
-            .await?
-        {
-            let replayed = self.was_replaced(&old, id).await?;
-            if replayed {
-                self.end(id, now).await?;
-            }
-            return Ok(invalid_grant(if replayed {
-                "The refresh token was already used; sign in again."
-            } else {
-                "The refresh token is invalid."
-            }));
-        }
-        Ok(Ok(GrantTokens {
-            key_id: id.to_owned(),
-            seller_id: row.seller_id.unwrap_or_default(),
-            profile_id: row.profile_id.to_string(),
-            scopes: if asked.is_empty() { granted } else { asked },
-            refresh_token,
-        }))
+            ),
+            "replayed" => invalid_grant("The refresh token was already used; sign in again."),
+            _ => invalid_grant("The refresh token is invalid."),
+        })
+    }
+}
+
+/// The account's type and standing, and the shop, if there is one.
+type Candidate = (Option<String>, String, Option<String>, Option<String>);
+
+/// What a step of `scripts/rust-login-grants.sql` answers: how it went, and with `ok` the grant.
+#[derive(sqlx::FromRow)]
+#[sqlx(rename_all = "camelCase")]
+pub(crate) struct Outcome {
+    pub(crate) outcome: String,
+    pub(crate) seller_id: Option<String>,
+    pub(crate) profile_id: Option<Uuid>,
+    scopes: Option<String>,
+    pub(crate) created_at: Option<DbTime>,
+}
+
+impl Outcome {
+    pub(crate) fn scopes(&self) -> Vec<String> {
+        let scopes = words(self.scopes.as_deref().unwrap_or_default());
+        scopes.map(str::to_owned).collect()
     }
 
-    /// Replaces the token, and remembers the old one in the same transaction. Whoever comes with the old one meanwhile waits for the row and
-    /// then finds that memory; and if it cannot be written, the app keeps a token that works. `false`: the old one is not the current one.
-    async fn swap(&self, id: &str, old: String, new: String, now: i64) -> Result<bool, DbError> {
-        let id = id.to_owned();
-        self.db
-            .transaction(move |tx| {
-                Box::pin(async move {
-                    let swapped = sqlx::query(
-                        r#"UPDATE "ApiKey" SET "hashedKey" = $3, "lastUsedAt" = $4
-                            WHERE id = $1 AND "revokedAt" IS NULL AND "hashedKey" = $2"#,
-                    )
-                    .bind(&id)
-                    .bind(&old)
-                    .bind(new)
-                    .bind(at(now))
-                    .execute(&mut **tx)
-                    .await?;
-                    if swapped.rows_affected() != 1 {
-                        return Ok(false);
-                    }
-                    sqlx::query("SELECT kv_set($1, $2, $3, false)")
-                        .bind(history_key(&old))
-                        .bind(json!({ "keyId": id, "at": now }))
-                        .bind(REFRESH_HISTORY_SECONDS)
-                        .execute(&mut **tx)
-                        .await?;
-                    Ok(true)
-                })
-            })
-            .await
+    fn tokens(&self, key_id: String, refresh_token: String) -> GrantTokens {
+        GrantTokens {
+            key_id,
+            seller_id: self.seller_id.clone().unwrap_or_default(),
+            profile_id: self.profile_id.unwrap_or_default().to_string(),
+            scopes: self.scopes(),
+            refresh_token,
+        }
     }
 }
 
@@ -1222,10 +1015,6 @@ fn is_restricted(state: &str) -> bool {
 
 fn hex(bytes: &[u8]) -> String {
     bytes.iter().map(|byte| format!("{byte:02x}")).collect()
-}
-
-fn history_key(hash: &str) -> String {
-    format!("oauth:rt-prev:{hash}")
 }
 
 impl OAuth {
@@ -1304,4 +1093,4 @@ impl OAuth {
 
 #[cfg(test)]
 #[path = "oauth_grant_tests.rs"]
-mod tests;
+pub(crate) mod tests;
