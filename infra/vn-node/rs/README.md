@@ -112,6 +112,9 @@ rights of `grants.toml`, and before them `scripts/rust-login-own-rows.sql`, run 
 - as Next has them, absent there, absent here: `SUPABASE_INTERNAL_FETCH`, `NEXT_PUBLIC_APP_REVIEW_GATES`, `MARKETPLACE_ALLOWED_OWNER_EMAILS`,
   `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `ITINERARY_THREADS_ENABLED`, `VISA_THREADS_ENABLED`, `NODE_ENV`.
 
+`calls-config` is mounted with those reads when the settings file also has `ENO_RS_CALLS_RELAY`: `cloudflare` when the Next container has both
+`CF_TURN_KEY_ID` and `CF_TURN_KEY_API_TOKEN`, else `none`. ⛔ The key itself does not belong in the file. When Next gets or loses the key, change the line and restart.
+
 What a signed-in person writes (`saved-listings-write`, `notifications-read`, `notifications-delete`, `feedback`, `price-alerts`, `consent`, `typing`,
 `conversation-hide`, `message-unsend`, `report`, `report-appeal`, `offer-answer`) is mounted with those reads and under the same settings;
 `consent` also needs `NODE_ENV=production`, or `on` refuses it. Before the first `on`, in this order: Next with `/api/internal/push`, then
