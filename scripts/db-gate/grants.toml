@@ -94,6 +94,11 @@ functions = [
   # trust_basis_of().
   "note_untold_photos(text[])",
   "keep_told_photos(text[])",
+  # The admin pages (scripts/rust-login-admin.sql). Each wants the session of an admin and looks at it itself. Two numbers, and the row of a probe
+  # taken out again; no row of a person comes out.
+  "admin_new_leads(uuid, uuid)",
+  "admin_waiting_chats(uuid, uuid, text[], text[], text[])",
+  "admin_forget_probe(uuid, uuid, text)",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
@@ -159,7 +164,9 @@ select = ["handle", "sellerId", "profileId"]
 
 # `id` orders the brands of the typeahead; a brand that is not `active` is not suggested.
 [tables.Brand]
-select = ["id", "slug", "name", "normalized", "status"]
+select = ["id", "slug", "name", "normalized", "status",
+  # GET /api/admin/brands: how a brand is written elsewhere, its picture, and whether a person has looked at it.
+  "aliases", "iconSlug", "logoPath", "listingCount", "curatedAt"]
 
 # Price bands, worked out by the nightly job.
 [tables.PriceStat]

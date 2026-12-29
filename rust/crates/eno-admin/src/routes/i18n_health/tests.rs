@@ -136,6 +136,19 @@ async fn a_probe_without_the_cache_is_an_error() {
     );
 }
 
+#[tokio::test]
+async fn a_probe_that_takes_too_long_is_an_answer() {
+    let limit = Duration::from_millis(20);
+    let late = in_time(limit, std::future::pending()).await.unwrap();
+    assert_eq!((late.ok, late.ms), (false, 20));
+    let done = Probe {
+        ok: true,
+        ms: 1,
+        result: "x".to_owned(),
+    };
+    assert!(in_time(limit, async { Ok(done) }).await.unwrap().ok);
+}
+
 /// A stand-in for Azure on this machine, as the recording's.
 #[derive(Default)]
 struct Azure {

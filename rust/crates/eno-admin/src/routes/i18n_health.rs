@@ -6,6 +6,7 @@
 use std::{
     net::IpAddr,
     sync::{Arc, LazyLock, OnceLock},
+    time::Duration,
 };
 
 use axum::{
@@ -34,6 +35,8 @@ use serde_json::{Map, Value};
 use sha1::{Digest, Sha1};
 
 const PATH: &str = "/api/admin/i18n-health";
+/// Not TypeScript's, which waits for as long as it takes: nginx gives a read of ours 15 s and then asks Next, which would pay for a second probe.
+const PROBE_WAIT: Duration = Duration::from_secs(10);
 /// The language of the live probe. `admin_forget_probe` names it too.
 const PROBE_TARGET: &str = "ru";
 
@@ -183,6 +186,23 @@ fn unhandled(error: &dyn std::fmt::Display, method: &Method) -> Response {
     error_text(StatusCode::INTERNAL_SERVER_ERROR, "internal_error")
 }
 
+/// The probe goes on without us, and takes its row out.
+async fn in_time(
+    limit: Duration,
+    probe: impl Future<Output = Result<Probe, DbError>>,
+) -> Result<Probe, DbError> {
+    let late = |_| {
+        Ok(Probe {
+            ok: false,
+            ms: i64::try_from(limit.as_millis()).unwrap_or(i64::MAX),
+            result: "no answer in this time".to_owned(),
+        })
+    };
+    tokio::time::timeout(limit, probe)
+        .await
+        .unwrap_or_else(late)
+}
+
 async fn health(
     cx: &Cx,
     admin: AdminSession,
@@ -194,7 +214,7 @@ async fn health(
     let probe = if asks_for_probe(query) {
         // A visitor who leaves now must not leave the sentinel's row behind.
         let work = probe(cx.db.clone(), translator(), admin);
-        Some(cx.db.run_to_end(work).await?)
+        Some(in_time(PROBE_WAIT, cx.db.run_to_end(work)).await?)
     } else {
         None
     };
