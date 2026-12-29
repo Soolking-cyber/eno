@@ -10,7 +10,7 @@ that reads untrusted bytes, so it never runs in the service. Our own code has no
 
 **What holds it** (`src/sandbox.rs`, set before a byte of the photo is read): 1 GB of address space, 40 s of processor time, 128 threads (counted by the kernel over
 all processes of the user, the service too), no core file, no file of any size; a seccomp list of 36 calls, so no file, connection, program or signal to another process; first to go when the container
-is out of memory. The service gives it no setting of its own, waits 60 s (8 s for a guest) and runs two at once. A JPEG with more than 100 scans
+is out of memory. The service gives it no setting of its own, waits 20 s (8 s for a guest) and runs two at once. A JPEG with more than 100 scans
 never gets here, and a WebP that comes back is stored only if it is one, whole, and of the size named. On a Mac there is no sandbox.
 
 It needs nothing from the server: no capability, no writable folder, no variable. `ENO_PHOTO_HELPER` names another program for a test.
@@ -27,11 +27,12 @@ It needs nothing from the server: no capability, no writable folder, no variable
 Two such photos at once are 1 GB, so the container needs 2 GB before a route with photos is switched on. With 1 GB the kernel
 ends one of the two processes, never the service, and that step is `Unavailable`.
 
-**No place, out of time, ended.** Two steps run at once, whoever asks. A step waits 30 s for a place, 120 s for a timer, and has 60 s. When it gets
+**No place, out of time, ended.** Two steps run at once, whoever asks. A step waits 30 s for a place, 120 s for a timer, and has 20 s. When it gets
 none, or its process fails or may have run out of memory (by the most it ever held, not by what a decoder says), the answer is `PhotoError::Unavailable`, never `Refused`: callers treat it as TypeScript treats a service that is down.
 Nothing is called a bad photo, no verdict is kept, no listing is released or held for it. An upload of several photos leaves that one out and keeps the others. Work that nobody waits for takes
 `Photos::for_timers()`: so does the upload of a guest (`Photos::for_guests()`, with 8 s a
 step). Together they and the logos hold one place at most, so a signed-in person's upload always finds one that none of them has.
+Photos that take long (more than 25 megapixels, or fewer with many scans, 16 bits or interlacing: `takes_long` in `src/bytes.rs`) hold one place at most, whoever sent them, so an ordinary photo waits only for ordinary ones.
 
 ## Limits, as in `src/`
 

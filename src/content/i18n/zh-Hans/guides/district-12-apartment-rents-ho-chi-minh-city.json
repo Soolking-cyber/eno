@@ -1,11 +1,11 @@
 {
- "source": "5cf76fdd31e17459",
+ "source": "aac3b15259ca7447",
  "strings": {
   "District 12 apartment rent: medians by type (December 2026)": "第12郡公寓租金：按类型的中位数（2026年12月）",
   "District 12, HCMC apartment rents from the eno.vn Rent Index on 9 December 2026: median, middle half, studio and per m² figures, set against the city median.": "胡志明市第12郡公寓租金，数据来自2026年12月9日的eno.vn租金指数：中位数、中间一半区间、单间公寓及每平方米价格，并与全市中位数对比。",
   "District 12 apartment rents in Ho Chi Minh City: median, studio and per m² from the eno.vn Rent Index": "胡志明市第12郡公寓租金：eno.vn租金指数中的中位数、单间公寓及每平方米价格",
   "Rents by district": "按郡划分的租金",
-  "On 9 December 2026, the eno.vn Rent Index put the median asking rent for a District 12 apartment about 29% below the Ho Chi Minh City median, from 169 listings. Studios made up 157 of those 169 listings, so the District 12 figure is mostly a studio price. eno.vn runs the index from asking prices on its own live listings and recalculates it every day. The figures here are as of 9 December 2026, and the exact amounts are in the table below.": "2026年12月9日，eno.vn租金指数显示，第12郡公寓的挂牌租金中位数比胡志明市中位数低约29%，数据来自169条房源。这169条房源中有157条是单间公寓，因此第12郡的数字主要反映单间公寓的价格。eno.vn根据其自有在线房源的挂牌价计算该指数，并每天重新计算。此处数据截至2026年12月9日，具体金额见下表。",
+  "Apartment rent in District 12 is about 29% below the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 9 December 2026 (169 listings). Studios made up 157 of those 169 listings, so the District 12 figure is mostly a studio price. eno.vn runs the index from asking prices on its own live listings and recalculates it every day. The figures here are as of 9 December 2026, and the exact amounts are in the table below.": "第12郡公寓租金比胡志明市中位数低约29%，这一结果来自2026年12月9日eno.vn租金指数的挂牌价（169条房源）。这169条房源中有157条是单间公寓，因此第12郡的数字主要反映单间公寓的价格。eno.vn根据其自有在线房源的挂牌价计算该指数，并每天重新计算。此处数据截至2026年12月9日，具体金额见下表。",
   "On 9 December 2026, the median asking rent for a District 12 apartment was {{vnd:3900000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of listings asked {{vnd:3500000-4300000}}, from 169 listings.": "2026年12月9日，第12郡公寓的挂牌租金中位数为每月{{vnd:3900000}}，数据来自[eno.vn租金指数](/hcmc-rent-index)。中间一半房源的挂牌租金为{{vnd:3500000-4300000}}，共169条房源。",
   "On the same day, the Ho Chi Minh City median for all apartments was {{vnd:5500000}} a month, from 4,253 listings. District 12's median was about 29% lower.": "同一天，胡志明市所有公寓的挂牌租金中位数为每月{{vnd:5500000}}，数据来自4,253条房源。第12郡的中位数比其低约29%。",
   "On 9 December 2026, District 12 studios had a median of {{vnd:3800000}} a month from 157 listings. The 1-, 2- and 3+-bedroom types each had fewer than 10 listings, so the index published no median for them.": "2026年12月9日，第12郡单间公寓的租金中位数为每月{{vnd:3800000}}，数据来自157条房源。1居室、2居室和3居室及以上各类型的房源均少于10条，因此指数未公布这些类型的中位数。",

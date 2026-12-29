@@ -26,13 +26,15 @@ static PLACES: Semaphore = Semaphore::const_new(AT_ONCE);
 /// Of these, how many the timers, the logos and whoever is not signed in may have together: the upload of a signed-in person always finds a
 /// place that none of them holds. A logo is drawn for anybody who asks, in any size and colour.
 static BEHIND: Semaphore = Semaphore::const_new(AT_ONCE - 1);
+/// And of these, how many a photo that takes long may have, whoever sent it: beside a few of them an ordinary one still goes through.
+static LONG: Semaphore = Semaphore::const_new(AT_ONCE - 1);
 /// For a free place. After it the answer is [`PhotoError::Unavailable`].
 const PATIENCE: Duration = Duration::from_secs(30);
 /// Nobody waits for a timer.
 const PATIENCE_OF_TIMERS: Duration = Duration::from_secs(120);
-/// For one step, from the start of the process to its end. It has 40 s of processor time; the slowest step
-/// measured, on a busy machine, took 17.
-const ONE_STEP: Duration = Duration::from_secs(60);
+/// For one step, from the start of the process to its end. The slowest step of an honest photo that was measured, on a busy machine, took 17:
+/// 49 million pixels as a PNG of 16 bits.
+const ONE_STEP: Duration = Duration::from_secs(20);
 /// The same for whoever is not signed in. A 12 MP photo of a phone takes a second.
 const ONE_STEP_OF_GUESTS: Duration = Duration::from_secs(8);
 /// For all steps of one request together, and their waits. The proxy in front gives up after 100 s; what is left is for the files and the
@@ -392,7 +394,8 @@ impl Photos {
     }
 
     async fn run(&self, job: &Job, photo: &[u8]) -> Result<(Answer, Vec<u8>), String> {
-        let place = timeout(left_of(self.patience), self.place()).await;
+        let place = self.place(bytes::takes_long(photo));
+        let place = timeout(left_of(self.patience), place).await;
         let _place = place
             .map_err(|_| "no free place for a photo")?
             .map_err(|error| error.to_string())?;
@@ -404,14 +407,20 @@ impl Photos {
         done.map_err(|_| "a photo took too long")?
     }
 
-    /// ⚠️ [`BEHIND`] first: whoever waits for it does not stand in the queue of the uploads.
-    async fn place(&self) -> Result<(Option<Place>, Place), AcquireError> {
+    /// ⚠️ [`BEHIND`], then [`LONG`], then the place: whoever waits for one of the first two does not stand in the queue of the uploads, and
+    /// one timer or guest at most stands in that of the long photos.
+    async fn place(&self, long: bool) -> Result<[Option<Place>; 3], AcquireError> {
         let behind = if self.behind {
             Some(BEHIND.acquire().await?)
         } else {
             None
         };
-        Ok((behind, PLACES.acquire().await?))
+        let long = if long {
+            Some(LONG.acquire().await?)
+        } else {
+            None
+        };
+        Ok([behind, long, Some(PLACES.acquire().await?)])
     }
 
     async fn step(&self, job: &Job, photo: &[u8]) -> Result<(Answer, Vec<u8>), String> {

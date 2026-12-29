@@ -474,14 +474,14 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "upload"
 owner = "group-6"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/upload"]
 
 [[group]]
 name = "upload-video"
 owner = "group-6"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/upload/video/sign", "/api/upload/video/complete"]
 # --- end of the uploads ---
