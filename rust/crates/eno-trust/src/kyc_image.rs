@@ -1,5 +1,7 @@
 //! `src/lib/kyc/image.ts`: the photo of a document or a face, checked for a human reviewer and made into the JPEG that is stored.
 
+use eno_photos::PhotoError;
+
 use crate::visa_image_normalization::{
     Edges, ImageError, Jpeg, MAX_INTAKE_BYTES, MAX_INTAKE_PIXELS, Pixels, VisaImageKind,
     normalize_visa_image,
@@ -53,7 +55,8 @@ impl KycImageKind {
 ///
 /// # Errors
 /// [`ImageError::Refused`] with `image_size_invalid`, `image_decode_failed`, `image_dimensions_invalid`, `image_too_small_to_review` or
-/// `image_official_limit_failed`; [`ImageError::Pixels`] with the library's text when the header is fine and the pixels are not.
+/// `image_official_limit_failed`; [`ImageError::Pixels`] with the library's text when the header is fine and the pixels are not;
+/// [`ImageError::Unavailable`] when the photo process is out of reach.
 pub async fn normalize_kyc_image(
     pixels: &impl Pixels,
     input: &[u8],
@@ -63,7 +66,7 @@ pub async fn normalize_kyc_image(
         return Err(ImageError::Refused("image_size_invalid"));
     }
     let unreadable = ImageError::Refused("image_decode_failed");
-    let Ok(probe) = pixels.probe(input).await else {
+    let Some(probe) = PhotoError::or_refused(pixels.probe(input).await)? else {
         return Err(unreadable);
     };
     let (width, height) = (probe.width.unwrap_or(0), probe.height.unwrap_or(0));
@@ -97,20 +100,20 @@ pub(crate) mod tests {
 
     /// A photo process with one answer to each question.
     pub(crate) struct Scripted {
-        pub probe: Result<Probe, String>,
-        pub first: Result<Jpeg, String>,
+        pub probe: Result<Probe, PhotoError>,
+        pub first: Result<Jpeg, PhotoError>,
     }
 
     impl Pixels for Scripted {
-        async fn probe(&self, _: &[u8]) -> Result<Probe, String> {
+        async fn probe(&self, _: &[u8]) -> Result<Probe, PhotoError> {
             self.probe.clone()
         }
 
-        async fn first_jpeg(&self, _: &[u8], _: Target, _: u8) -> Result<Jpeg, String> {
+        async fn first_jpeg(&self, _: &[u8], _: Target, _: u8) -> Result<Jpeg, PhotoError> {
             self.first.clone()
         }
 
-        async fn again(&self, _: &[u8], _: Option<u32>, _: u8) -> Result<Jpeg, String> {
+        async fn again(&self, _: &[u8], _: Option<u32>, _: u8) -> Result<Jpeg, PhotoError> {
             self.first.clone()
         }
     }
@@ -144,7 +147,7 @@ pub(crate) mod tests {
         for (i, (kind, length, meta, out, answer)) in cases.into_iter().enumerate() {
             let pixels = Scripted {
                 probe: match meta.throws {
-                    Some(text) => Err(text),
+                    Some(text) => Err(PhotoError::Refused(text)),
                     None => Ok(Probe {
                         format: None,
                         width: meta.width,
@@ -154,7 +157,7 @@ pub(crate) mod tests {
                     }),
                 },
                 first: match out.throws {
-                    Some(text) => Err(text),
+                    Some(text) => Err(PhotoError::Refused(text)),
                     None => Ok(Jpeg {
                         bytes: vec![0; out.length.unwrap()],
                         width: out.width.unwrap(),
@@ -173,6 +176,29 @@ pub(crate) mod tests {
         }
     }
 
+    #[tokio::test]
+    async fn without_the_photo_process_nothing_is_said_about_the_picture() {
+        let gone = || PhotoError::Unavailable("no free place".to_owned());
+        let probe = Probe {
+            width: Some(1200),
+            height: Some(1600),
+            ..Probe::default()
+        };
+        let first = Ok(Jpeg {
+            bytes: vec![0],
+            width: 1200,
+            height: 1600,
+        });
+        for (probe, first) in [(Err(gone()), first), (Ok(probe), Err(gone()))] {
+            let pixels = Scripted { probe, first };
+            let got = normalize_kyc_image(&pixels, b"x", KycImageKind::Document).await;
+            assert_eq!(
+                got,
+                Err(ImageError::Unavailable("no free place".to_owned()))
+            );
+        }
+    }
+
     /// The real sharp says `image_decode_failed` to the first and `image_too_small_to_review` to the second (`oracle/pure.ts`).
     #[tokio::test]
     async fn too_many_pixels_come_before_too_narrow() {
@@ -186,7 +212,7 @@ pub(crate) mod tests {
                     height: Some(height),
                     ..Probe::default()
                 }),
-                first: Err("not asked".to_owned()),
+                first: Err(PhotoError::refused("not asked")),
             };
             let got = normalize_kyc_image(&pixels, b"x", KycImageKind::Document).await;
             assert_eq!(got, Err(ImageError::Refused(code)));

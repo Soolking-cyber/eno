@@ -436,6 +436,7 @@ dependencies = [
  "eno-listings",
  "eno-messages",
  "eno-metrics",
+ "eno-photos",
  "eno-rules",
  "eno-send",
  "eno-session",
@@ -473,6 +474,7 @@ dependencies = [
  "eno-guard",
  "eno-listings",
  "eno-messages",
+ "eno-photos",
  "eno-rules",
  "eno-session",
  "eno-teachers",
@@ -507,6 +509,7 @@ dependencies = [
  "eno-guard",
  "eno-listings",
  "eno-oauth",
+ "eno-photos",
  "eno-rules",
  "eno-send",
  "eno-session",
@@ -574,6 +577,7 @@ dependencies = [
  "eno-db",
  "eno-fetch",
  "eno-guard",
+ "eno-photos",
  "eno-rules",
  "futures-util",
  "indexmap",
@@ -635,6 +639,7 @@ dependencies = [
  "eno-fetch",
  "eno-geo",
  "eno-guard",
+ "eno-photos",
  "eno-rules",
  "hkdf",
  "hmac",
@@ -745,6 +750,7 @@ dependencies = [
  "eno-listings",
  "eno-messages",
  "eno-oauth",
+ "eno-photos",
  "eno-rules",
  "eno-send",
  "eno-session",
@@ -816,6 +822,7 @@ dependencies = [
  "eno-guard",
  "eno-listings",
  "eno-oauth",
+ "eno-photos",
  "eno-rules",
  "eno-session",
  "eno-trust",
@@ -958,6 +965,7 @@ dependencies = [
  "eno-guard",
  "eno-listings",
  "eno-oauth",
+ "eno-photos",
  "eno-rules",
  "eno-send",
  "eno-session",
@@ -990,8 +998,10 @@ dependencies = [
  "eno-core",
  "eno-db",
  "eno-fetch",
+ "eno-geo",
  "eno-guard",
  "eno-oauth",
+ "eno-photos",
  "eno-rules",
  "eno-send",
  "eno-session",
@@ -1179,6 +1189,25 @@ dependencies = [
 ]
 
 [[package]]
+name = "eno-photo-job"
+version = "0.0.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "eno-photos"
+version = "0.0.0"
+dependencies = [
+ "eno-photo-job",
+ "serde",
+ "serde_json",
+ "tokio",
+ "tracing",
+]
+
+[[package]]
 name = "eno-rules"
 version = "0.0.0"
 
@@ -1188,6 +1217,7 @@ version = "0.0.0"
 dependencies = [
  "aws-lc-rs",
  "axum",
+ "eno-ai",
  "eno-base",
  "eno-bridge",
  "eno-core",
@@ -1253,6 +1283,7 @@ dependencies = [
  "eno-auth",
  "eno-base",
  "eno-bridge",
+ "eno-chat",
  "eno-core",
  "eno-db",
  "eno-fetch",
@@ -1262,6 +1293,7 @@ dependencies = [
  "eno-metrics",
  "eno-pages",
  "eno-partner",
+ "eno-schools",
  "eno-session",
  "js-compat",
  "serde",
@@ -1314,6 +1346,7 @@ dependencies = [
  "eno-listings",
  "eno-messages",
  "eno-oauth",
+ "eno-photos",
  "eno-rules",
  "eno-send",
  "eno-session",
@@ -1348,6 +1381,7 @@ dependencies = [
  "eno-db",
  "eno-fetch",
  "eno-guard",
+ "eno-photos",
  "eno-rules",
  "eno-send",
  "eno-session",

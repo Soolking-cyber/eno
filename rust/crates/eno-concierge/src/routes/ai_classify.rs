@@ -24,6 +24,7 @@ use eno_base::{
 };
 use eno_core::cx::Cx;
 use eno_guard::{ClientIp, Json, bare_500, error_text, exports, read_bytes};
+use eno_photos::PhotoError;
 use eno_trust::{
     ai_guard::ai_guard_or_guest,
     ai_moderation::Pixels,
@@ -70,7 +71,7 @@ static TAXONOMY_TEXT: LazyLock<String> = LazyLock::new(|| {
     lines.join("\n")
 });
 
-/// `pixels`: the photo process (package P1). ⚠️ Nothing in the workspace implements it yet, so the server hands it in.
+/// `pixels`: the photo process, `eno_photos::Photos`.
 /// `clients` are the process's; [`Cx`] has no place for them.
 pub fn routes(pixels: impl Pixels + Send + 'static, clients: Arc<GeminiClients>) -> Router<Cx> {
     let door = Arc::new(Door::new(clients));
@@ -146,7 +147,11 @@ async fn answer(
     }
     let jpeg = match pixels.thumbnail(&file.bytes).await {
         Ok(jpeg) => jpeg,
-        Err(error) => {
+        Err(PhotoError::Unavailable(error)) => {
+            tracing::error!(error, "[ai/classify] no photo process");
+            return error_text(StatusCode::BAD_GATEWAY, "ai_failed");
+        }
+        Err(PhotoError::Refused(error)) => {
             let size = file.bytes.len();
             tracing::error!(kind = file.kind, size, error, "[ai/classify] decode failed");
             return decode_failed(&file.kind);

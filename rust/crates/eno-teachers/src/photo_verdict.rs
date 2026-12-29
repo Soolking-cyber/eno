@@ -17,6 +17,7 @@ use eno_base::teachers_photo_focus::photo_focus_y;
 use eno_core::cx::Cx;
 use eno_core::supabase_admin::LISTINGS_BUCKET;
 use eno_db::{Db, DbError, DbTime, TxOptions, Window, sqlx};
+use eno_photos::PhotoError;
 use eno_trust::compliance_audit::{ActorType, AuditInput, SubjectType, append_audit};
 use js_compat::value::truthy;
 use serde_json::{Map, Value, json};
@@ -68,7 +69,7 @@ pub enum PhotoResult {
 /// It cannot be told now. The callers answer 503.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub struct PhotoCheckUnavailable {
-    /// `not_a_listing_image`, `override_read`, `budget`, `download`, `decode` or `model`.
+    /// `not_a_listing_image`, `override_read`, `budget`, `download`, `decode`, `photo_process` or `model`.
     pub why: &'static str,
 }
 
@@ -163,7 +164,7 @@ pub async fn teacher_photo_verdict(
     }
     let photo = download(cx, &key).await.ok_or(unavailable("download"))?;
     let jpeg = pixels.for_check(&photo).await;
-    let jpeg = jpeg.map_err(|_| unavailable("decode"))?;
+    let jpeg = jpeg.map_err(|error| unavailable(not_drawn(&error)))?;
     let checked = check_teacher_photo(ai, &jpeg.bytes).await;
     let checked = checked.map_err(|_| unavailable("model"))?;
 
@@ -192,6 +193,14 @@ pub async fn teacher_photo_verdict(
         report(&error, "teachers.photo.cache");
     }
     Ok(result)
+}
+
+/// Neither is a refusal: the caller says "try again" to both.
+const fn not_drawn(error: &PhotoError) -> &'static str {
+    match error {
+        PhotoError::Refused(_) => "decode",
+        PhotoError::Unavailable(_) => "photo_process",
+    }
 }
 
 async fn download(cx: &Cx, key: &str) -> Option<Vec<u8>> {

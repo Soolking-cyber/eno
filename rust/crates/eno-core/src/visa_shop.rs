@@ -87,8 +87,7 @@ pub fn visa_shop_owner_emails(cfg: &Config) -> Vec<String> {
 async fn find_seller(db: &Db, emails: &[String]) -> Result<Option<VisaShopSeller>, DbError> {
     let row = sqlx::query(
         r#"SELECT s.id, s.name, s."ownerId"::text AS owner_id, s."avatarUrl" AS avatar_url, s."avatarColor" AS avatar_color
-           FROM "Seller" s JOIN "Profile" p ON p.id = s."ownerId"
-           WHERE p.email = ANY($1)
+           FROM "Seller" s WHERE s.id IN (SELECT public.desk_seller_ids($1))
            ORDER BY s."memberSince" ASC, s.id ASC
            LIMIT 1"#,
     )

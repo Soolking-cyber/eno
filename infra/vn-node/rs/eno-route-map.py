@@ -20,12 +20,12 @@ NEXT = "127.0.0.1:3001"
 READS = {"GET", "HEAD"}
 METHODS = READS | {"POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
 # The guard (rust/crates/eno-guard) answers for these; everything else is a page or a file of Next's.
-ROOTS = ("/api/", "/.well-known/", "/feeds/")
+ROOTS = ("/api/", "/.well-known/", "/feeds/", "/sitemaps/")
 # And the single files outside them that a Rust route answers, each by its whole address: never a prefix.
 FILES = frozenset("/robots.txt /ads.txt /app-ads.txt /openapi.json /schemamap.xml /app /auth.md /md/auth /pricing.md /md/pricing "
                   "/feed.xml /schema-feed.jsonl /llms.txt /hcmc-teacher-cost-pay-index.csv".split())
 SEGMENT = r"[A-Za-z0-9_~-][A-Za-z0-9._~-]*"
-KEYS = {"name", "owner", "on", "methods", "paths", "probe", "probe_has"}
+KEYS = {"name", "owner", "on", "methods", "paths", "probe", "probe_status", "probe_has"}
 
 
 REPO = Path(__file__).resolve().parents[3]
@@ -39,14 +39,30 @@ def segments(path):
     return path[1:].split("/")
 
 
+def around(segment):
+    """What stands before and after the `{…}` of a segment, as in `listings-{k}.xml` (before it a `-`) or `{file}`. None for a plain one."""
+    found = re.fullmatch(r"([A-Za-z0-9_~][A-Za-z0-9._~-]*-)\{[a-z_]+\}([A-Za-z0-9._~-]*)|\{[a-z_]*\}", segment)
+    return found and (found[1] or "", found[2] or "")
+
+
+def expression(segment):
+    sides = around(segment)
+    if sides is None:
+        return re.escape(segment)
+    return SEGMENT if sides == ("", "") else f"{re.escape(sides[0])}[A-Za-z0-9._~-]+{re.escape(sides[1])}"
+
+
 def pattern(path):
-    return "/" + "/".join(SEGMENT if s.startswith("{") else re.escape(s) for s in segments(path))
+    return "/" + "/".join(expression(s) for s in segments(path))
 
 
 def overlap(a, b):
     """Could one address match both?"""
     def fits(x, y):
-        return x == y or (x[0] == "{" and (y[0] == "{" or re.fullmatch(SEGMENT, y))) or (y[0] == "{" and re.fullmatch(SEGMENT, x))
+        p, q = around(x), around(y)
+        if p and q:
+            return all(m.startswith(n) or n.startswith(m) for m, n in ((p[0], q[0]), (p[1][::-1], q[1][::-1])))
+        return re.fullmatch(expression(x), y) if p else re.fullmatch(expression(y), x)
     a, b = segments(a), segments(b)
     return len(a) == len(b) and all(fits(x, y) for x, y in zip(a, b))
 
@@ -56,7 +72,7 @@ def check(group):
     if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", name):
         raise Refused(f"a group is called {name!r}: lower-case letters, digits and - only")
     unknown = group.keys() ^ KEYS
-    if unknown - {"probe", "probe_has"}:
+    if unknown - {"probe", "probe_status", "probe_has"}:
         raise Refused(f"{name}: missing or unknown keys: {', '.join(sorted(unknown))}")
     if not isinstance(group["on"], bool) or not re.fullmatch(r"[a-z][a-z0-9-]*", str(group["owner"])):
         raise Refused(f"{name}: `on` is true or false, `owner` one word")
@@ -67,7 +83,7 @@ def check(group):
         raise Refused(f"{name}: no paths")
     for path in paths:
         fine = (path.startswith(ROOTS) or path in FILES) and all(
-            re.fullmatch(SEGMENT, s) or re.fullmatch(r"\{[a-z_]+\}", s) or (i == 0 and s == ".well-known") for i, s in enumerate(segments(path))
+            re.fullmatch(SEGMENT, s) or ("{}" not in s and around(s)) or (i == 0 and s == ".well-known") for i, s in enumerate(segments(path))
         )
         if not fine:
             raise Refused(f"{name}: {path!r} is not a path this map can hold")
@@ -84,6 +100,8 @@ def check(group):
             re.compile(has)
         except re.error as error:
             raise Refused(f"{name}: `probe_has` {has!r} is no expression: {error}")
+    if "probe_status" in group and (group["probe_status"] != 401 or probe is None or has is None):
+        raise Refused(f"{name}: `probe_status` is 401, the refusal of a guest, beside a probe and the words of `probe_has`; without it 200")
     if not probes(group):
         raise Refused(f"{name}: no request could prove that a switch worked")
 
@@ -92,7 +110,8 @@ def beside(paths):
     """Next's own routes that a `{…}` of these paths would take with it. Rust would answer 404 for them, and nginx does not go on to
     Next after a 404."""
     app = REPO / "src/app"
-    plain = {re.sub(r"\{[a-z_]+\}", "{}", path) for path in paths}
+    # `listings-{k}.xml` is a part of Next's `[file]`.
+    plain = {"/" + "/".join("{}" if around(s) else s for s in segments(path)) for path in paths}
     found = set()
     for file in app.glob("**/route.ts*"):
         route = "/" + "/".join("{}" if s.startswith("[") else s for s in file.parent.relative_to(app).parts if not s.startswith("("))
@@ -187,7 +206,7 @@ def may(group):
 
 
 def probes(group):
-    out = [f"GET {group['probe']} 200 {group.get('probe_has', '')}".rstrip()] if "probe" in group else []
+    out = [f"GET {group['probe']} {group.get('probe_status', 200)} {group.get('probe_has', '')}".rstrip()] if "probe" in group else []
     # A write is only proved to arrive; whether the route is there, eno-route.sh asks the container. It sends the write with a foreign
     # Origin and without the edge secret, so the guard of either server refuses it before any route runs.
     for method in group["methods"]:

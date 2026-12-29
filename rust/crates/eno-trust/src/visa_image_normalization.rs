@@ -1,10 +1,11 @@
 //! `src/lib/visa/image-normalization.ts`: an upload becomes one JPEG below the 2 MB of the official form. Identity photos go this way too.
 //!
 //! Which picture is accepted, which steps it goes through and what the report says are decided here. The pixels are the work of the photo
-//! process (package P1, libvips), behind [`Pixels`]: ⚠️ nothing in the workspace implements it yet.
+//! process (crate `eno-photos`), behind [`Pixels`].
 
 use std::future::Future;
 
+use eno_photos::{PhotoError, Photos, Picture};
 use serde::Serialize;
 
 /// Stamped into every stored report. ⚠️ Changes with the rules, not with the file.
@@ -101,7 +102,7 @@ pub struct Jpeg {
 /// tests below. An upload has at most [`MAX_INTAKE_PIXELS`] pixels, and any fault in it is an error (`failOn: 'error'`). An error is the text
 /// of the library.
 pub trait Pixels: Sync {
-    fn probe(&self, upload: &[u8]) -> impl Future<Output = Result<Probe, String>> + Send;
+    fn probe(&self, upload: &[u8]) -> impl Future<Output = Result<Probe, PhotoError>> + Send;
 
     /// Turns the upload as its EXIF says, puts it on white, resizes it.
     fn first_jpeg(
@@ -109,7 +110,7 @@ pub trait Pixels: Sync {
         upload: &[u8],
         target: Target,
         quality: u8,
-    ) -> impl Future<Output = Result<Jpeg, String>> + Send;
+    ) -> impl Future<Output = Result<Jpeg, PhotoError>> + Send;
 
     /// The same JPEG once more, with no edge longer than `within`.
     fn again(
@@ -117,7 +118,52 @@ pub trait Pixels: Sync {
         jpeg: &[u8],
         within: Option<u32>,
         quality: u8,
-    ) -> impl Future<Output = Result<Jpeg, String>> + Send;
+    ) -> impl Future<Output = Result<Jpeg, PhotoError>> + Send;
+}
+
+impl From<Picture> for Jpeg {
+    fn from(made: Picture) -> Self {
+        Self {
+            bytes: made.bytes,
+            width: made.width,
+            height: made.height,
+        }
+    }
+}
+
+impl Pixels for Photos {
+    async fn probe(&self, upload: &[u8]) -> Result<Probe, PhotoError> {
+        let probe = self.probe_document(upload).await?;
+        Ok(Probe {
+            format: Some(probe.format),
+            width: Some(probe.width),
+            height: Some(probe.height),
+            pages: probe.pages,
+            orientation: probe.orientation,
+        })
+    }
+
+    async fn first_jpeg(
+        &self,
+        upload: &[u8],
+        target: Target,
+        quality: u8,
+    ) -> Result<Jpeg, PhotoError> {
+        let (size, framed) = match target {
+            Target::Fill { width, height } => ((width, height), true),
+            Target::Within(edge) => ((edge, edge), false),
+        };
+        Ok(self.document(upload, size, framed, quality).await?.into())
+    }
+
+    async fn again(
+        &self,
+        jpeg: &[u8],
+        within: Option<u32>,
+        quality: u8,
+    ) -> Result<Jpeg, PhotoError> {
+        Ok(self.document_again(jpeg, within, quality).await?.into())
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -126,6 +172,17 @@ pub enum ImageError {
     Refused(&'static str),
     /// The header was fine and the pixels were not: the library's own text, as the TypeScript lets it through.
     Pixels(String),
+    /// Nothing is known about the picture: the photo process is out of reach. ⛔ Never told as a fault of the picture.
+    Unavailable(String),
+}
+
+impl From<PhotoError> for ImageError {
+    fn from(error: PhotoError) -> Self {
+        match error {
+            PhotoError::Refused(text) => Self::Pixels(text),
+            PhotoError::Unavailable(fault) => Self::Unavailable(fault),
+        }
+    }
 }
 
 impl ImageError {
@@ -134,7 +191,7 @@ impl ImageError {
     pub fn message(&self) -> &str {
         match self {
             Self::Refused(code) => code,
-            Self::Pixels(text) => text,
+            Self::Pixels(text) | Self::Unavailable(text) => text,
         }
     }
 }
@@ -198,7 +255,8 @@ fn too_big(jpeg: &Jpeg) -> bool {
 ///
 /// # Errors
 /// [`ImageError::Refused`] with `image_size_invalid`, `image_decode_failed`, `image_dimensions_invalid`, `portrait_resolution_too_low`,
-/// `passport_resolution_too_low` or `image_official_limit_failed`; [`ImageError::Pixels`] when an encoding step fails.
+/// `passport_resolution_too_low` or `image_official_limit_failed`; [`ImageError::Pixels`] when an encoding step fails;
+/// [`ImageError::Unavailable`] when the photo process is out of reach.
 pub async fn normalize_visa_image(
     pixels: &impl Pixels,
     input: &[u8],
@@ -208,10 +266,8 @@ pub async fn normalize_visa_image(
     if input.is_empty() || input.len() > MAX_INTAKE_BYTES {
         return Err(ImageError::Refused("image_size_invalid"));
     }
-    let probe = pixels
-        .probe(input)
-        .await
-        .map_err(|_| ImageError::Refused("image_decode_failed"))?;
+    let probe = PhotoError::or_refused(pixels.probe(input).await)?
+        .ok_or(ImageError::Refused("image_decode_failed"))?;
     let count = u64::from(probe.width.unwrap_or(0)) * u64::from(probe.height.unwrap_or(0));
     if count > MAX_INTAKE_PIXELS {
         return Err(ImageError::Refused("image_decode_failed"));
@@ -255,26 +311,17 @@ pub async fn normalize_visa_image(
     }
 
     let mut quality = FIRST_QUALITY;
-    let mut jpeg = pixels
-        .first_jpeg(input, target, quality)
-        .await
-        .map_err(ImageError::Pixels)?;
+    let mut jpeg = pixels.first_jpeg(input, target, quality).await?;
     while too_big(&jpeg) && quality > LOW_QUALITY {
         quality -= QUALITY_STEP;
-        jpeg = pixels
-            .again(&jpeg.bytes, None, quality)
-            .await
-            .map_err(ImageError::Pixels)?;
+        jpeg = pixels.again(&jpeg.bytes, None, quality).await?;
     }
     if too_big(&jpeg) {
         while too_big(&jpeg) {
             let Some(within) = one_step_smaller(Edges::of(jpeg.width, jpeg.height), floor) else {
                 return Err(ImageError::Refused("image_official_limit_failed"));
             };
-            jpeg = pixels
-                .again(&jpeg.bytes, Some(within), quality)
-                .await
-                .map_err(ImageError::Pixels)?;
+            jpeg = pixels.again(&jpeg.bytes, Some(within), quality).await?;
         }
         corrections.push("downscaled_for_official_limit");
     }
@@ -386,7 +433,7 @@ mod tests {
     }
 
     impl Replay<'_> {
-        fn made(&self, call: Value) -> Result<Jpeg, String> {
+        fn made(&self, call: Value) -> Result<Jpeg, PhotoError> {
             let mut calls = self.calls.lock().unwrap_or_else(PoisonError::into_inner);
             calls.push(call);
             match &self.case.outs[calls.len() - 2] {
@@ -399,21 +446,22 @@ mod tests {
                     width: *width,
                     height: *height,
                 }),
-                Out::Threw { throws } => Err(throws.clone()),
+                Out::Threw { throws } => Err(PhotoError::refused(throws.clone())),
             }
         }
     }
 
     impl Pixels for Replay<'_> {
-        async fn probe(&self, upload: &[u8]) -> Result<Probe, String> {
+        async fn probe(&self, upload: &[u8]) -> Result<Probe, PhotoError> {
             assert_eq!(upload.len(), self.case.input_length);
             self.calls
                 .lock()
                 .unwrap_or_else(PoisonError::into_inner)
                 .push(json!(["probe"]));
-            let meta = self.case.meta.as_ref().ok_or("unreadable")?;
+            let meta = self.case.meta.as_ref();
+            let meta = meta.ok_or_else(|| PhotoError::refused("unreadable"))?;
             match &meta.throws {
-                Some(text) => Err(text.clone()),
+                Some(text) => Err(PhotoError::refused(text.clone())),
                 None => Ok(Probe {
                     format: meta.format.clone(),
                     width: meta.width,
@@ -429,7 +477,7 @@ mod tests {
             upload: &[u8],
             target: Target,
             quality: u8,
-        ) -> Result<Jpeg, String> {
+        ) -> Result<Jpeg, PhotoError> {
             assert_eq!(upload.len(), self.case.input_length);
             self.made(match target {
                 Target::Fill { width, height } => {
@@ -444,7 +492,7 @@ mod tests {
             jpeg: &[u8],
             within: Option<u32>,
             quality: u8,
-        ) -> Result<Jpeg, String> {
+        ) -> Result<Jpeg, PhotoError> {
             let before = self
                 .calls
                 .lock()
@@ -554,7 +602,7 @@ mod tests {
     /// What every implementation of [`Pixels`] has to pass. `middle` decodes a JPEG and gives its pixel in the middle.
     async fn keeps_the_colours(
         pixels: &impl Pixels,
-        middle: impl Fn(&[u8]) -> Vec<u8>,
+        middle: impl AsyncFn(&[u8]) -> Vec<u8>,
         case: &Colour,
     ) -> Result<(), String> {
         let made = normalize_visa_image(pixels, &case.upload, VisaImageKind::Supporting)
@@ -563,7 +611,7 @@ mod tests {
         if header(&made.output) != (3, false) {
             return Err("not three channels without a profile".to_owned());
         }
-        let got = middle(&made.output);
+        let got = middle(&made.output).await;
         let near = got.len() == 3 && got.iter().zip(&case.rgb).all(|(a, b)| a.abs_diff(*b) <= 4);
         near.then_some(())
             .ok_or_else(|| format!("{got:?}, sharp has {:?}", case.rgb))
@@ -573,7 +621,7 @@ mod tests {
     struct Always<'a>(&'a Colour, &'a [u8]);
 
     impl Pixels for Always<'_> {
-        async fn probe(&self, _: &[u8]) -> Result<Probe, String> {
+        async fn probe(&self, _: &[u8]) -> Result<Probe, PhotoError> {
             Ok(Probe {
                 format: Some("jpeg".to_owned()),
                 width: Some(self.0.width),
@@ -582,7 +630,7 @@ mod tests {
             })
         }
 
-        async fn first_jpeg(&self, _: &[u8], _: Target, _: u8) -> Result<Jpeg, String> {
+        async fn first_jpeg(&self, _: &[u8], _: Target, _: u8) -> Result<Jpeg, PhotoError> {
             Ok(Jpeg {
                 bytes: self.1.to_vec(),
                 width: self.0.width,
@@ -590,8 +638,8 @@ mod tests {
             })
         }
 
-        async fn again(&self, _: &[u8], _: Option<u32>, _: u8) -> Result<Jpeg, String> {
-            Err("small enough".to_owned())
+        async fn again(&self, _: &[u8], _: Option<u32>, _: u8) -> Result<Jpeg, PhotoError> {
+            Err(PhotoError::Refused("small enough".to_owned()))
         }
     }
 
@@ -600,19 +648,38 @@ mod tests {
         let cases = colours();
         assert_eq!(cases.len(), 3);
         for case in &cases {
-            let middle = |jpeg: &[u8]| {
+            let middle = async |jpeg: &[u8]| {
                 if jpeg == case.stored {
                     case.rgb.clone()
                 } else {
                     case.wrong_values.clone()
                 }
             };
-            let right = keeps_the_colours(&Always(case, &case.stored), middle, case).await;
+            let right = keeps_the_colours(&Always(case, &case.stored), &middle, case).await;
             assert_eq!(right, Ok(()), "{}", case.name);
-            let wrong = keeps_the_colours(&Always(case, &case.wrong), middle, case).await;
+            let wrong = keeps_the_colours(&Always(case, &case.wrong), &middle, case).await;
             assert!(wrong.is_err(), "{}", case.name);
-            let untouched = keeps_the_colours(&Always(case, &case.upload), middle, case).await;
+            let untouched = keeps_the_colours(&Always(case, &case.upload), &middle, case).await;
             assert!(untouched.is_err(), "{}", case.name);
+        }
+    }
+
+    /// Runs in the `photo` job of rust.yml, which has the program.
+    #[tokio::test]
+    async fn the_photo_process_keeps_the_colours() {
+        if std::env::var_os("ENO_PHOTO_HELPER").is_none() {
+            eprintln!("ENO_PHOTO_HELPER is not set: nothing was tested");
+            return;
+        }
+        let photos = Photos::installed().unwrap();
+        // Of 64 by 64 pixels, three bytes each.
+        let middle = async |jpeg: &[u8]| {
+            let small = photos.thumbnail_64(jpeg).await.unwrap();
+            small.bytes[(32 * 64 + 32) * 3..][..3].to_vec()
+        };
+        for case in &colours() {
+            let right = keeps_the_colours(&photos, &middle, case).await;
+            assert_eq!(right, Ok(()), "{}", case.name);
         }
     }
 }

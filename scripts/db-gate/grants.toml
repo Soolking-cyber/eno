@@ -30,6 +30,35 @@ functions = [
   "site_touch(text, bytea, interval)",
   # The footer's count of members (scripts/site-member-count.sql): it reads addresses, which this login may not.
   "site_member_count()",
+  # What a signed-in person reads about themselves (scripts/rust-login-own-rows.sql). The login has no right on the columns behind
+  # them: texts of messages and notices, phones, addresses, papers, blocks, reports, visas. Each answers for the person or the shop it is given,
+  # and it is the service that takes this person from the visitor's session. The account's address and number want that session itself.
+  # The support desk is named inside its two functions; that the visitor is an operator is the service's word.
+  "own_account(uuid, uuid)",
+  "own_shop(uuid)",
+  "own_notices(uuid, text[])",
+  "own_unread_notices(uuid, text[])",
+  "own_inbox(uuid, text[], text[], boolean, text[])",
+  "own_unread_messages(uuid, text[], text[], text[], boolean)",
+  "people_blocked_by(uuid)",
+  "people_with_address(uuid[], text[])",
+  "own_threads_with(uuid, uuid[])",
+  "own_saved_listings(uuid, text[], text[], text[], bigint)",
+  "own_teacher_draft(uuid)",
+  "has_teacher_profile(uuid)",
+  "has_visa_application(uuid)",
+  "own_standing_action(uuid, text[])",
+  "reports_to_answer(uuid)",
+  # What the trust score on the dashboard is worked out from.
+  "trust_basis_of(uuid)",
+  "trust_ledger_of(uuid)",
+  "charged_reports_of(uuid)",
+  "accepted_offers_of(text, timestamp without time zone)",
+  "sales_of(text, timestamp without time zone)",
+  "reviews_of_sales(text)",
+  "threads_begun_with(text, timestamp without time zone)",
+  "standing_of(uuid[])",
+  "identity_decisions_of(uuid[])",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
@@ -71,7 +100,9 @@ update = ["id", "value"]
 select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "priceUnit", "currency", "condition", "images", "status", "verified", "listingType", "categoryId", "subcategorySlug", "sellerId", "brandSlug", "model", "attributes", "facetTokens", "areaM2", "year", "mileageKm", "district", "city", "location", "affiliateUrl", "externalId", "postedAt", "createdAt",
   # /api/category-rails, /api/home/cards, /api/recommendations, /api/search/suggest: what a card shows beside that, its place on the map
   # included, and what the listings are ranked and searched by.
-  "negotiable", "previousPrice", "priceDropAt", "urgentUntil", "affiliateDiscountCode", "affiliateDiscountPercent", "lat", "lng", "video", "buildingKey", "marketPosition", "availabilityConfirmedAt", "engineL", "featured", "views", "savedCount", "contactCount", "sellerTrustScore", "rankScore", "searchText"]
+  "negotiable", "previousPrice", "priceDropAt", "urgentUntil", "affiliateDiscountCode", "affiliateDiscountPercent", "lat", "lng", "video", "buildingKey", "marketPosition", "availabilityConfirmedAt", "engineL", "featured", "views", "savedCount", "contactCount", "sellerTrustScore", "rankScore", "searchText",
+  # /sitemaps/listings-….xml: when an address was last changed.
+  "updatedAt"]
 
 [tables.Category]
 select = ["id", "slug", "name", "nameVi", "icon", "color"]
@@ -79,11 +110,17 @@ select = ["id", "slug", "name", "nameVi", "icon", "color"]
 # The shop's name, and whether it has an owner or is an official partner: "seller" of an offer in the feeds. The others are what a card of the
 # home page says about the shop; none is a phone, an address or a paper of its owner.
 [tables.Seller]
-select = ["id", "name", "ownerId", "officialPartner", "avatarColor", "avatarUrl", "rating", "reviewCount", "verifiedSeller", "affiliateDiscountCode", "affiliateDiscountPercent", "trustTier", "trustScore", "responseRate", "responseTime", "memberSince"]
+select = ["id", "name", "ownerId", "officialPartner", "avatarColor", "avatarUrl", "rating", "reviewCount", "verifiedSeller", "affiliateDiscountCode", "affiliateDiscountPercent", "trustTier", "trustScore", "responseRate", "responseTime", "memberSince",
+  # /api/dashboard: whether the response rate was ever measured. /api/me: the pictures at the head of the public shop page, read with its address.
+  "responseMetricAt", "bannerUrl", "bannerMobileUrl"]
 
 # Whether the shop is a person or a company, by the account of its owner.
 [tables.Profile]
 select = ["id", "accountType"]
+
+# /api/me, /api/conversations: the public short name of a shop or a person, and whose it is.
+[tables.Handle]
+select = ["handle", "sellerId", "profileId"]
 
 # `id` orders the brands of the typeahead; a brand that is not `active` is not suggested.
 [tables.Brand]
@@ -92,6 +129,13 @@ select = ["id", "slug", "name", "normalized", "status"]
 # Price bands, worked out by the nightly job.
 [tables.PriceStat]
 select = ["brandSlug", "model", "segment", "n", "p25", "median", "p75"]
+
+# /api/listings/map: the logo of an employer's school. Without them the map answers without logos.
+[tables.School]
+select = ["id", "slug", "status"]
+
+[tables.SchoolAlias]
+select = ["alias", "schoolId"]
 
 # --- The counters (launch wave L2) ---
 # They read Listing, Seller and Category too: only columns that the entries of wave L1 above have already.

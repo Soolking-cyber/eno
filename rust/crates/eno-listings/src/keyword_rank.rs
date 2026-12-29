@@ -126,7 +126,34 @@ pub trait RankSource: PageSource {
         order: &'a [ListingOrder],
         take: usize,
     ) -> BoxFuture<'a, Result<Vec<Self::Rank>, Self::Error>>;
+
+    /// The first `take_a` rows of `scoped`, and the first `take_b` of those that `strong` holds for as well, both by [`RANK_ORDER`].
+    fn rank_pools<'a>(
+        &'a self,
+        scoped: &'a ListingWhere,
+        strong: Option<ListingWhere>,
+        take_a: usize,
+        take_b: usize,
+    ) -> Pools<'a, Self::Rank, Self::Error> {
+        Box::pin(async move {
+            let pool_b = async {
+                match strong {
+                    Some(strong) => {
+                        let both = ListingWhere::And(vec![scoped.clone(), strong]);
+                        self.rank_rows(both, &RANK_ORDER, take_b).await
+                    }
+                    None => Ok(Vec::new()),
+                }
+            };
+            // Both run to their end, as with `Promise.all`: a read dropped half way would cost its connection.
+            let (a, b) = join(self.rank_rows(scoped.clone(), &RANK_ORDER, take_a), pool_b).await;
+            Ok((a?, b?))
+        })
+    }
 }
+
+/// Pool A and pool B.
+pub type Pools<'a, R, E> = BoxFuture<'a, Result<(Vec<R>, Vec<R>), E>>;
 
 /// `String.prototype.replace(/\s+/g, '-')`.
 fn hyphenated(term: &str) -> String {
@@ -203,16 +230,8 @@ pub async fn rank_candidates<S: RankSource>(
     take_a: usize,
     take_b: usize,
 ) -> Result<Vec<S::Rank>, S::Error> {
-    let pool_b = async {
-        if q.units.is_empty() {
-            return Ok(Vec::new());
-        }
-        let both = ListingWhere::And(vec![scoped.clone(), strong_sql(q)]);
-        src.rank_rows(both, &RANK_ORDER, take_b).await
-    };
-    // Both run to their end, as with `Promise.all`: a read dropped half way would cost its connection.
-    let (a, b) = join(src.rank_rows(scoped.clone(), &RANK_ORDER, take_a), pool_b).await;
-    let (a, b) = (a?, b?);
+    let strong = (!q.units.is_empty()).then(|| strong_sql(q));
+    let (a, b) = src.rank_pools(scoped, strong, take_a, take_b).await?;
     let mut seen = HashSet::new();
     Ok(a.into_iter()
         .chain(b)

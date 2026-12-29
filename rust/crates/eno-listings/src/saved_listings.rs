@@ -106,11 +106,7 @@ pub async fn saved_listing_ids(
 ) -> Result<Vec<String>, SavedError> {
     let sellers = sellers(scope).await?;
     let ids = sqlx::query_scalar::<_, String>(
-        r#"SELECT s."listingId" FROM "SavedListing" s JOIN "Listing" l ON l.id = s."listingId"
-           WHERE s."profileId" = $1::uuid AND l.verified AND l.status = ANY($2)
-             AND ($3::text[] IS NULL OR l."sellerId" = ANY($3))
-             AND ($4::text[] IS NULL OR l."sellerId" <> ALL($4))
-           ORDER BY s."createdAt" DESC, s."listingId" ASC LIMIT $5"#,
+        "SELECT public.own_saved_listings($1::uuid, $2, $3, $4, $5)",
     )
     .bind(profile_id)
     .bind(&SAVED_KEEPABLE_STATUSES[..])

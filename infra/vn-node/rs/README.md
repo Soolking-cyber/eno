@@ -54,7 +54,7 @@ asks for the flag, then `on = false`. `health` needs no flag: it is Rust's own a
 method nobody uses must have an `Allow` with the methods the route really has (`exports()` in eno-guard writes it); a method that is missing
 there cannot be switched on.
 A group's `probe_has` in `routes.toml` is an expression for `grep -E` that a line of the probe's answer must match (header lines with
-lower-case names, then the body). `on` asks the container for it before the switch and nginx after it. Everything else looks only
+lower-case names, then the body). A route that refuses a guest has `probe_status = 401` beside it: a probe has no session. `on` asks the container for it before the switch and nginx after it. Everything else looks only
 at who answers: a release and its rollback (is the new slot asked first?), `off` and `all-off`. A fault of an outside service or of the
 database stops none of them, and none of them needs python3 or `routes.toml`. A slot whose release is older than the live rules is moved to all
 the same, with a warning.
@@ -75,6 +75,14 @@ What a group needs in `/opt/eno/secrets/eno-rs.env` besides the two lines below;
 `MT_LOCAL_URL`, `MT_CHAT_URL`. The two `MT_` addresses must answer from the Rust container's network too.
 The route writes the table `"Translation"`: the login needs the rights of `grants.toml` (`role.mjs --apply`) before the group is on;
 `on` does not check them.
+The reads of a signed-in person (`notifications`, `conversations`, `conversations-unread`, `me`, `dashboard`, `saved-listings`) need the
+rights of `grants.toml`, and before them `scripts/rust-login-own-rows.sql`, run as `postgres`. Their settings (`own_reads.rs`):
+- without one of these the routes are not mounted, the log says which is missing, and `on` refuses: `ENO_NEXT_URL` (the address of the Next
+  container), `ENO_INTERNAL_SECRET`, `ADMIN_EMAILS`, `HIDDEN_DESK_OWNER_EMAILS`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_ENO_EDITION`,
+  `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`;
+- as Next has them, absent there, absent here: `SUPABASE_INTERNAL_FETCH`, `NEXT_PUBLIC_APP_REVIEW_GATES`, `MARKETPLACE_ALLOWED_OWNER_EMAILS`,
+  `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `ITINERARY_THREADS_ENABLED`, `VISA_THREADS_ENABLED`.
+
 ⛔ **Before the first `on` of `translate`:** the server's `eno-rs-location.conf` and `eno-rs-route.conf` must be the ones with
 `@eno_rs_write`, with `../nginx/eno-times.conf` in `conf.d` (writes have 240 s; a translation can take longer than the 15 s of a read). Then compare its answers with Next's, a few paid
 texts: a provider setting that is missing answers the source text with 200 and no other sign.

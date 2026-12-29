@@ -20,6 +20,7 @@ eno-fetch = { path = "../eno-fetch" }
 eno-guard = { path = "../eno-guard" }
 eno-listings = { path = "../eno-listings" }
 eno-messages = { path = "../eno-messages" }
+eno-photos = { path = "../eno-photos" }
 eno-rules = { path = "../eno-rules" }
 eno-session = { path = "../eno-session" }
 eno-teachers = { path = "../eno-teachers" }

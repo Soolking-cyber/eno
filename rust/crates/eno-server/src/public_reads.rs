@@ -1,4 +1,4 @@
-//! Public addresses that only read: the first launch wave, and group 1 of those that follow. All of them are in one router with one [`Cx`], so that each cache is there once.
+//! Public addresses that only read: the first launch wave, and groups 1 and 2 of those that follow. All of them are in one router with one [`Cx`], so that each cache is there once.
 //!
 //! Without a database or without the edition of the site none of them is mounted, and then `eno-route.sh on` refuses their groups: an
 //! address here would only fail.
@@ -14,7 +14,9 @@ use eno_core::{
 };
 use eno_db::Db;
 use eno_fetch::Fetch;
-use eno_listings::site_facts::SiteFactsCache;
+use eno_listings::{feed_query::Feeds, routes::brands_slug_models, site_facts::SiteFactsCache};
+use eno_pages::routes::sitemaps_file;
+use eno_schools::routes::listings_map;
 
 /// What these routes read through [`Config`], with the values of the Next container: absent there, absent here.
 const SETTINGS: [&str; 15] = [
@@ -87,7 +89,8 @@ impl Settings {
         if !sign_in {
             tracing::error!("the auth server is not set: the list of providers is not mounted");
         }
-        let facts = SiteFactsCache::new(db.clone(), EditionScope::new(db.clone(), &edition));
+        let scope = EditionScope::new(db.clone(), &edition);
+        let facts = SiteFactsCache::new(db.clone(), scope.clone());
         let cx = Cx {
             db: db.clone(),
             fetch: Fetch::public()?,
@@ -98,6 +101,9 @@ impl Settings {
         let mut all = routes(facts).merge(status_reads());
         if desks {
             all = all.merge(listing_reads());
+            all = all.merge(sitemaps_file::listing_files());
+            all = all.merge(brands_slug_models::routes(scope.clone()));
+            all = all.merge(listings_map::routes(Feeds::new(&cx, scope)));
         }
         if sign_in {
             all = all.merge(eno_auth::routes::providers::routes());

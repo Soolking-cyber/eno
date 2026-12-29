@@ -1,0 +1,33 @@
+# The photo process: libvips, the library behind sharp, in a program of its own. Outside the workspace, because only this one needs the
+# library at hand to be built; the service and its tests never do. README.md says how to build it.
+[package]
+name = "eno-photo"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+
+[dependencies]
+eno-photo-job = { path = "../crates/eno-photo-job" }
+libvips = "=2.3.0"
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = "0.2"
+rustix = { version = "1.1.7", features = ["process"] }
+seccompiler = "0.5.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
+panic = "abort"

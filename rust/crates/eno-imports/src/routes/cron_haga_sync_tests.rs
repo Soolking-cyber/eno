@@ -10,6 +10,7 @@ use eno_bridge::Bridge;
 use eno_core::cx::Config;
 use eno_db::{DbConfig, RoleCheck};
 use eno_fetch::{HangUp, storage::Storage};
+use eno_photos::PhotoError;
 use eno_trust::visa_image_normalization::Probe;
 use serde_json::json;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
@@ -156,45 +157,55 @@ fn the_pages_of_a_change() {
     assert_eq!(pages, want);
 }
 
-/// A photo process that can read no picture.
+/// A photo process that can read no picture, and one that has no place.
 #[derive(Clone)]
-struct Blind;
+enum Blind {
+    Picture,
+    Place,
+}
 
-const BLIND: &str = "no picture";
+impl Blind {
+    fn error(&self) -> PhotoError {
+        match self {
+            Self::Picture => PhotoError::refused("no picture"),
+            Self::Place => PhotoError::Unavailable("no free place".to_owned()),
+        }
+    }
+}
 
 impl check::Pixels for Blind {
-    async fn header(&self, _: &[u8]) -> Result<check::Header, String> {
-        Err(BLIND.to_owned())
+    async fn header(&self, _: &[u8]) -> Result<check::Header, PhotoError> {
+        Err(self.error())
     }
-    async fn entropy(&self, _: &[u8]) -> Result<f64, String> {
-        Err(BLIND.to_owned())
+    async fn entropy(&self, _: &[u8]) -> Result<f64, PhotoError> {
+        Err(self.error())
     }
-    async fn thumbnail(&self, _: &[u8]) -> Result<check::Raw, String> {
-        Err(BLIND.to_owned())
+    async fn thumbnail(&self, _: &[u8]) -> Result<check::Raw, PhotoError> {
+        Err(self.error())
     }
-    async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, String> {
-        Err(BLIND.to_owned())
+    async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, PhotoError> {
+        Err(self.error())
     }
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
-        Err(BLIND.to_owned())
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        Err(self.error())
     }
 }
 
 impl hosting::Pixels for Blind {
-    async fn probe(&self, _: &[u8]) -> Result<Probe, String> {
-        Err(BLIND.to_owned())
+    async fn probe(&self, _: &[u8]) -> Result<Probe, PhotoError> {
+        Err(self.error())
     }
-    async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, String> {
-        Err(BLIND.to_owned())
+    async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, PhotoError> {
+        Err(self.error())
     }
-    async fn grey(&self, _: &[u8], _: hosting::Region) -> Result<Vec<u8>, String> {
-        Err(BLIND.to_owned())
+    async fn grey(&self, _: &[u8], _: hosting::Region) -> Result<Vec<u8>, PhotoError> {
+        Err(self.error())
     }
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
-        Err(BLIND.to_owned())
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        Err(self.error())
     }
-    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, String> {
-        Err(BLIND.to_owned())
+    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
+        Err(self.error())
     }
 }
 
@@ -223,7 +234,7 @@ async fn ask(cx: &Cx, method: Method, query: &str, secret: Option<&str>) -> (u16
         request = request.header(header::AUTHORIZATION, secret);
     }
     let request = request.body(Body::empty()).unwrap();
-    let router = routes(Blind).with_state(cx.clone());
+    let router = routes(Blind::Picture).with_state(cx.clone());
     let answer = router.oneshot(request).await.unwrap();
     let status = answer.status().as_u16();
     let body = to_bytes(answer.into_body(), 100_000).await.unwrap();
@@ -329,7 +340,7 @@ async fn what_the_night_is_given_works() {
     ];
     let night = |config: &[(&str, &str)], dry_run| {
         let desk = Arc::new(Desk {
-            pixels: Blind,
+            pixels: Blind::Picture,
             scope: OnceLock::new(),
         });
         Night::new(service(&url, config, true), desk, dry_run).unwrap()
@@ -369,4 +380,23 @@ async fn what_the_night_is_given_works() {
     assert_eq!(real.photo_verdict(b"x").await.unwrap(), "undecodable");
     assert_eq!(real.upload(b"x", "slug").await.unwrap(), None);
     assert!(open.host.is_none());
+}
+
+/// A photo that could not be looked at is one that did not come: nobody is told that HAGA's picture is bad, and the next night asks again.
+#[tokio::test]
+async fn a_photo_without_the_photo_process_did_not_come() {
+    let there = [("NEXT_PUBLIC_SUPABASE_URL", "https://files.example")];
+    for (pixels, said) in [
+        (Blind::Place, "fetchFailed"),
+        (Blind::Picture, "undecodable"),
+    ] {
+        let desk = Arc::new(Desk {
+            pixels,
+            scope: OnceLock::new(),
+        });
+        let cx = service("postgresql://postgres@127.0.0.1:9/none", &there, true);
+        let night = Night::new(cx, desk, false).unwrap();
+        assert_eq!(night.photo_verdict(b"x").await.unwrap(), said);
+        assert_eq!(night.upload(b"x", "slug").await.unwrap(), None);
+    }
 }

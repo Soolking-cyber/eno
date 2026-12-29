@@ -18,6 +18,8 @@ use eno_listings::model_pages::ModelPages;
 use serde_json::Value;
 
 use super::*;
+use crate::sitemap_xml_build::{RootForm, build_root_sitemap};
+use crate::sitemaps_file_build::listing_entries;
 
 /// What the TypeScript answered (`w/shared-app_sitemaps_file_-1/oracle/pure.ts`).
 pub(crate) const RECORDED: &str =
@@ -132,6 +134,9 @@ fn filters_as_typescript_in_full() {
     assert_eq!(check(&text), (6, 4000));
 }
 
+/// The files with an address for each language of a listing; the last is the listings of Bing's file while only five folders are open.
+const WITH_LISTINGS: [&str; 3] = ["listings-0.xml", "sitemap.xml", "bing listings"];
+
 fn unzip(bytes: &[u8]) -> String {
     let mut text = String::new();
     flate2::read::GzDecoder::new(bytes)
@@ -166,9 +171,13 @@ fn whole() -> (Value, Vec<(String, usize, String)>) {
         )
     });
     let files: Vec<_> = files.collect();
-    assert_eq!(files.len(), VI_PILOT.folders.len() + 1);
-    // The folders the recorded pages.xml has. All are open to Google, so nothing is left for Bing's file.
-    assert_eq!(files.iter().filter(|(_, urls, _)| *urls > 100).count(), 6);
+    assert_eq!(files.len(), VI_PILOT.folders.len() + 4);
+    // All folders are open to Google, so nothing is left for Bing's file.
+    let few = files.iter().filter(|(_, urls, _)| *urls < 100);
+    assert_eq!(
+        few.map(|f| f.0.as_str()).collect::<Vec<_>>(),
+        [BING_FOLDERS_FILE]
+    );
     (serde_json::from_str(&unzip(recorded)).unwrap(), files)
 }
 
@@ -182,6 +191,9 @@ fn the_files_cut_from_a_whole_pages_xml() {
         .map(str::to_owned)
         .collect();
     for (file, urls, hash) in files {
+        if WITH_LISTINGS.contains(&&*file) {
+            continue;
+        }
         let kept = if file == BING_FOLDERS_FILE {
             bing_folder_entries(&entries, "https://eno.vn", &VI_PILOT)
         } else {
@@ -193,6 +205,7 @@ fn the_files_cut_from_a_whole_pages_xml() {
 }
 
 /// The same from the rows, through `build_pages_sitemap`. `SITEMAPS_FILE_WHOLE_DB` is a database of `fleetdb` of its own.
+/// The files of listings read the edition where the server does: NEXT_PUBLIC_ENO_EDITION=marketplace and HIDDEN_DESK_OWNER_EMAILS=support@eno.forum.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn the_files_built_from_rows() {
@@ -219,6 +232,7 @@ async fn the_files_built_from_rows() {
         "School",
         "SchoolAwardYear",
         "SchoolAward",
+        "Translation",
     ];
     let all = tables.map(|t| format!("\"{t}\"")).join(", ");
     sqlx::query(AssertSqlSafe(format!("TRUNCATE {all} CASCADE")))
@@ -263,12 +277,28 @@ async fn the_files_built_from_rows() {
         now,
     };
     for (file, urls, hash) in files {
-        let built = if file == BING_FOLDERS_FILE {
-            build_bing_folder_sitemap(&deps, &VI_PILOT).await
-        } else {
-            build_folder_sitemap(&deps, folder(&file), &VI_PILOT).await
+        let origin = "https://eno.vn";
+        let mut xml = match file.as_str() {
+            BING_FOLDERS_FILE => build_bing_folder_sitemap(&deps, &VI_PILOT).await.unwrap(),
+            "listings-0.xml" => {
+                let entries = listing_entries(&db, &scope, origin, 0, &VI_PILOT).await;
+                urlset_xml(&entries.unwrap(), &file)
+            }
+            "sitemap.xml" => {
+                let root = build_root_sitemap(&deps).await.unwrap();
+                assert_eq!(root.form, RootForm::Urlset);
+                root.xml
+            }
+            "bing listings" => {
+                let mut few = VI_PILOT.clone();
+                few.indexed_folders = few.folders.iter().copied().take(5).collect();
+                let entries = bing_listing_entries(&db, &scope, origin, &few).await;
+                entries.unwrap().concat()
+            }
+            _ => build_folder_sitemap(&deps, folder(&file), &VI_PILOT)
+                .await
+                .unwrap(),
         };
-        let mut xml = built.unwrap();
         // The rent snapshot takes its time from the clock.
         let RentIndexLookup::Known(index) = rent_index.load(StaleMode::ServeStale).await else {
             panic!("no rent snapshot");

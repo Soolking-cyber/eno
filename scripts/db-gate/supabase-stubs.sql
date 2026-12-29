@@ -19,6 +19,7 @@ CREATE TABLE auth.users (id uuid PRIMARY KEY, email text, phone text, raw_user_m
   created_at timestamptz DEFAULT now(), last_sign_in_at timestamptz);
 CREATE TABLE auth.identities (id uuid PRIMARY KEY, user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE,
   provider text NOT NULL, provider_id text NOT NULL, identity_data jsonb, UNIQUE (provider_id, provider));
+CREATE TABLE auth.sessions (id uuid PRIMARY KEY, user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE);
 CREATE FUNCTION auth.uid() RETURNS uuid LANGUAGE sql STABLE AS
   $$ SELECT nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
 

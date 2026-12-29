@@ -85,11 +85,37 @@ fn plain(text: &str) -> GenResponse {
 struct Script;
 
 impl Pixels for Script {
-    async fn thumbnail(&self, photo: &[u8]) -> Result<Vec<u8>, String> {
+    async fn thumbnail(&self, photo: &[u8]) -> Result<Vec<u8>, PhotoError> {
         if photo.starts_with(b"bad") {
-            return Err("unsupported image".to_owned());
+            return Err(PhotoError::Refused("unsupported image".to_owned()));
+        }
+        if photo.starts_with(b"gone") {
+            return Err(PhotoError::Unavailable("no free place".to_owned()));
         }
         Ok([b"small:", photo].concat())
+    }
+}
+
+/// A photo the photo process had no place for counts as not seen: an ad needs one that was, and the words are judged all the same.
+#[tokio::test]
+async fn a_photo_nobody_could_prepare_is_not_a_seen_one() {
+    let words = r#"{"prohibited":true,"category":"drugs","confidence":0.9,"reason":"r"}"#;
+    for (photo, seen) in [(&b"gone"[..], 0), (b"bad", 0), (b"good", 1)] {
+        let model = Arc::new(Model {
+            answer: Some(plain(words)),
+            during: None,
+            asked: Mutex::default(),
+        });
+        let photos = [Bytes::from_static(photo)];
+        let input = ModerationInput {
+            title: "t",
+            image_buffers: &photos,
+            ..ModerationInput::default()
+        };
+        let fetch = Fetch::inside(HangUp::Fails, &["http://127.0.0.1:9"]).unwrap();
+        let got = moderate_listing(Some(&client(&model)), &fetch, &Script, input).await;
+        let got = got.unwrap();
+        assert_eq!((got.images, got.prohibited), (seen, true));
     }
 }
 

@@ -26,9 +26,13 @@ uuid = { version = "1", features = ["serde"] }
 tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt-multi-thread", "sync", "time"] }
 
 [dev-dependencies]
+aws-lc-rs = { version = "1.20.0", default-features = false, features = ["alloc", "aws-lc-sys"] }
 axum = "0.8.9"
+eno-base = { path = "../crates/eno-base" }
+eno-listings = { path = "../crates/eno-listings" }
 eno-server = { path = "../crates/eno-server" }
 flate2 = "1"
+js-compat = { path = "../crates/js-compat" }
 tower = { version = "0.5.3", features = ["util"] }
 
 [profile.release]

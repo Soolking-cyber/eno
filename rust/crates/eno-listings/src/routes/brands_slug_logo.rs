@@ -1,7 +1,7 @@
 //! `src/app/api/brands/[slug]/logo/route.ts`; unit `area:brands#1`, note `area-brands-1.md`.
 //!
 //! A brand mark as a tinted PNG, for the native apps. Everything up to the SVG is here; drawing it is [`LogoRenderer`], the work of the
-//! locked-down photo process (decision 11, package P1).
+//! photo process (crate `eno-photos`).
 
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -17,6 +17,7 @@ use eno_base::brand_icons::brand_icon_path;
 use eno_core::cx::Cx;
 use eno_db::{Db, sqlx};
 use eno_guard::{bare_500, only_get};
+use eno_photos::{PhotoError, Photos};
 use futures_util::future::BoxFuture;
 use js_compat::{number, text::trim};
 use regress::Regex;
@@ -29,15 +30,19 @@ const CACHE: &str = "public, max-age=86400, s-maxage=604800, stale-while-revalid
 /// Logos checked at once. The patterns backtrack, so they run off the request threads, a few at a time.
 static CHECKS: Semaphore = Semaphore::const_new(2);
 
-/// `sharp(Buffer.from(svg), { density: 384 }).resize(side, side, { fit: 'contain', background: transparent }).png()`, `None` where
+/// `sharp(Buffer.from(svg), { density: 384 }).resize(side, side, { fit: 'contain', background: transparent }).png()`, an error where
 /// that throws. ⚠️ The SVG is admin text: the implementation loads no file and nothing from the network, and limits pixels and time.
 pub trait LogoRenderer: Send + Sync {
     /// `side` is 1 to 256.
-    fn png(&self, svg: String, side: u32) -> BoxFuture<'_, Option<Vec<u8>>>;
+    fn png(&self, svg: String, side: u32) -> BoxFuture<'_, Result<Vec<u8>, PhotoError>>;
 }
 
-/// ⛔ Mount it only once `eno_base::brand_icons::icon_path_for_slug` has its body: without the drawings it panics for every brand with an
-/// `iconSlug` and no logo of its own.
+impl LogoRenderer for Photos {
+    fn png(&self, svg: String, side: u32) -> BoxFuture<'_, Result<Vec<u8>, PhotoError>> {
+        Box::pin(async move { self.logo(&svg, side).await })
+    }
+}
+
 pub fn routes(renderer: Arc<dyn LogoRenderer>) -> Router<Cx> {
     Router::new()
         .route("/api/brands/{slug}/logo", only_get(get))
@@ -200,7 +205,7 @@ async fn answer(
         }
     };
     match renderer.png(svg, side).await {
-        Some(png) => (
+        Ok(png) => (
             [
                 (header::CONTENT_TYPE, "image/png"),
                 (header::CACHE_CONTROL, CACHE),
@@ -208,7 +213,9 @@ async fn answer(
             png,
         )
             .into_response(),
-        None => not_found(),
+        Err(PhotoError::Refused(_)) => not_found(),
+        // The log has the cause. No 404: an app may keep that one.
+        Err(PhotoError::Unavailable(_)) => bare_500(),
     }
 }
 

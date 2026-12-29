@@ -84,6 +84,22 @@ async fn the_router_answers_404_and_500_and_keeps_no_failure() {
         storage: None,
         config: Arc::new(Config::new([])),
     };
+    let listings: Router = listing_files().with_state(cx.clone());
+    for (file, status) in [
+        ("listings-0", 500),
+        ("listings-200", 404),
+        ("ko", 404),
+        ("bing-folders", 404),
+        ("pages", 404),
+    ] {
+        let request = Request::builder().uri(format!("/sitemaps/{file}.xml"));
+        let answer = listings
+            .clone()
+            .oneshot(request.body(Body::empty()).unwrap())
+            .await
+            .unwrap();
+        assert_eq!(answer.status().as_u16(), status, "{file}");
+    }
     let router: Router = routes().with_state(cx);
     let ask = async |uri: &str| {
         let request = Request::builder().uri(uri).body(Body::empty()).unwrap();

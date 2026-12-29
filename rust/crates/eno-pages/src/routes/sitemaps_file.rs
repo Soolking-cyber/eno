@@ -221,7 +221,10 @@ async fn build(
         Child::Folder(folder) => {
             build_folder_sitemap(&children.reads(&cx)?.deps(), folder, lists).await
         }
-        Child::Listings(k) => Ok(urlset_xml(&listing_sitemap_entries(&cx, k).await?, &file)),
+        Child::Listings(k) => Ok(urlset_xml(
+            &listing_sitemap_entries(&cx, k, lists).await?,
+            &file,
+        )),
     }
 }
 
@@ -235,10 +238,11 @@ fn not_found() -> Response {
         .into_response()
 }
 
-async fn answer(children: Arc<Children>, cx: Cx, file: String) -> Response {
+async fn answer(children: Arc<Children>, cx: Cx, file: String, all: bool) -> Response {
     let edition = Edition::parse(cx.config.get("NEXT_PUBLIC_ENO_EDITION"));
     let lists = sitemap_vi_lists(edition.unwrap_or(Edition::Marketplace));
-    let Some(child) = child(&file, lists) else {
+    let child = child(&file, lists).filter(|child| all || matches!(child, Child::Listings(_)));
+    let Some(child) = child else {
         return not_found();
     };
     let slot = children.slot(&file);
@@ -254,11 +258,20 @@ async fn answer(children: Arc<Children>, cx: Cx, file: String) -> Response {
 
 /// Nothing of the request but the file name is read. `pages.xml` and `vi.xml` are static routes, which win over this one.
 pub fn routes() -> Router<Cx> {
+    router(true)
+}
+
+/// The listing files alone: the others hold what the repository says, which changes with every published guide.
+pub fn listing_files() -> Router<Cx> {
+    router(false)
+}
+
+fn router(all: bool) -> Router<Cx> {
     let children = Arc::new(Children::default());
     Router::new().route(
         "/sitemaps/{file}",
         only_get(move |State(cx): State<Cx>, Path(file): Path<String>| {
-            answer(Arc::clone(&children), cx, file)
+            answer(Arc::clone(&children), cx, file, all)
         }),
     )
 }

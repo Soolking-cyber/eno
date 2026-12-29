@@ -71,17 +71,21 @@ struct Replay<'a> {
 }
 
 impl Replay<'_> {
-    fn step(&self, name: &str) -> Result<&Steps, String> {
-        let steps = self.row.steps.as_ref().ok_or("sharp refused this photo")?;
+    fn step(&self, name: &str) -> Result<&Steps, PhotoError> {
+        let steps = self.row.steps.as_ref();
+        let steps = steps.ok_or_else(|| PhotoError::refused("sharp refused this photo"))?;
+        if self.broken.strip_prefix("gone:") == Some(name) {
+            return Err(PhotoError::Unavailable("no free place".to_owned()));
+        }
         if self.broken == name {
-            return Err("broken".to_owned());
+            return Err(PhotoError::refused("broken"));
         }
         Ok(steps)
     }
 }
 
 impl Grey for Replay<'_> {
-    async fn grey_9_by_8(&self, png: &[u8]) -> Result<Vec<u8>, String> {
+    async fn grey_9_by_8(&self, png: &[u8]) -> Result<Vec<u8>, PhotoError> {
         assert_eq!(png, b"png");
         let px = self.step("hash")?.px.as_bytes().chunks(2);
         Ok(px
@@ -91,7 +95,7 @@ impl Grey for Replay<'_> {
 }
 
 impl Pixels for Replay<'_> {
-    async fn on_white(&self, photo: &[u8], edge: u32) -> Result<Normalized, String> {
+    async fn on_white(&self, photo: &[u8], edge: u32) -> Result<Normalized, PhotoError> {
         assert_eq!((photo, edge), (&b"photo"[..], 1600));
         let (width, height) = self.step("on_white")?.size;
         Ok(Normalized {
@@ -101,7 +105,7 @@ impl Pixels for Replay<'_> {
         })
     }
 
-    async fn grey(&self, png: &[u8], asked: Region) -> Result<Vec<u8>, String> {
+    async fn grey(&self, png: &[u8], asked: Region) -> Result<Vec<u8>, PhotoError> {
         assert_eq!(png, b"png");
         let steps = self.step("grey")?;
         let ink = if region(steps.cover.clone()) == Some(asked) {
@@ -110,11 +114,12 @@ impl Pixels for Replay<'_> {
             assert_eq!(region(steps.contain["region"].clone()), Some(asked));
             &steps.contain_ink
         };
-        let ink = ink.as_deref().ok_or("extract_area: bad extract area")?;
+        let ink = ink.as_deref();
+        let ink = ink.ok_or_else(|| PhotoError::refused("extract_area: bad extract area"))?;
         Ok(vec![if ink == "dark" { 255 } else { 0 }])
     }
 
-    async fn webp(&self, png: &[u8], quality: u8) -> Result<Vec<u8>, String> {
+    async fn webp(&self, png: &[u8], quality: u8) -> Result<Vec<u8>, PhotoError> {
         assert_eq!((png, quality), (&b"png"[..], 82));
         self.step("webp")?;
         Ok(self
@@ -124,7 +129,12 @@ impl Pixels for Replay<'_> {
             .map_or_else(|| b"big".to_vec(), js_compat::base64::decode_lenient))
     }
 
-    async fn small_webp(&self, photo: &[u8], edge: u32, quality: u8) -> Result<Vec<u8>, String> {
+    async fn small_webp(
+        &self,
+        photo: &[u8],
+        edge: u32,
+        quality: u8,
+    ) -> Result<Vec<u8>, PhotoError> {
         assert_eq!((photo, edge, quality), (&b"photo"[..], 2000, 85));
         self.step("small_webp")?;
         Ok(b"evidence".to_vec())
@@ -137,6 +147,7 @@ async fn prepares_what_the_typescript_prepares() {
     for row in ROWS.iter() {
         let pixels = Replay { row, broken: "" };
         let got = prepare_listing_image(&pixels, b"photo", row.watermark).await;
+        let got = got.unwrap();
         let facts = got.as_ref().map(|img| &img.name_facts);
         assert_eq!(facts, row.facts.as_ref(), "{}", row.label);
         if let (Some(got), Some(sha)) = (got, &row.sha) {
@@ -164,9 +175,33 @@ async fn a_failed_measurement_never_costs_the_upload() {
         ("webp", None),
     ] {
         let got = prepare_listing_image(&Replay { row, broken }, b"photo", true).await;
-        let got = got.map(|img| img.name_facts);
+        let got = got.unwrap().map(|img| img.name_facts);
         assert_eq!(got.as_deref(), facts, "{broken}");
     }
+}
+
+/// The photo process has no place: that is no bad photo, and nothing is stored without its hash or at all.
+#[tokio::test]
+async fn without_the_photo_process_a_photo_is_neither_refused_nor_stored() {
+    let row = row("flat-1200x900-235");
+    let cx = context(None);
+    for broken in ["gone:on_white", "gone:hash", "gone:grey", "gone:webp"] {
+        let pixels = Replay { row, broken };
+        let got = prepare_listing_image(&pixels, b"photo", true).await;
+        assert!(got.is_err(), "{broken}");
+        // A photo that got as far as the storage would name the storage that is not there.
+        let options = PutOptions::default();
+        let got = store_listing_image(&cx, &pixels, b"photo", true, options).await;
+        let error = got.unwrap_err().to_string();
+        assert_eq!(error, "the photo process: no free place", "{broken}");
+    }
+    let pixels = Replay {
+        row,
+        broken: "gone:small_webp",
+    };
+    let got = store_evidence_image(None, &pixels, b"photo", "r").await;
+    let error = got.unwrap_err().to_string();
+    assert_eq!(error, "the photo process: no free place");
 }
 
 /// Answers one call and returns what was asked: the head in lower case but for its first line, and the body. `None` when nobody called.
@@ -428,4 +463,50 @@ fn the_rules_of_the_typescript() {
         assert_eq!(img_allowed(mime), *image, "{mime}");
         assert_eq!(video_ext(mime), video.as_deref(), "{mime}");
     }
+}
+
+/// The bytes, the hash and the size in the name of every picture that `photo-helper/compare/record.mjs` recorded from sharp. Runs in the `photo`
+/// job of rust.yml.
+#[tokio::test]
+async fn a_photo_is_stored_as_typescript_stores_it() {
+    #[derive(serde::Deserialize)]
+    struct Case {
+        picture: String,
+        file: String,
+        step: String,
+        made: Option<String>,
+        size: Option<(u32, u32, u32)>,
+    }
+    let folder = std::env::var_os("ENO_PHOTO_CASES").map(std::path::PathBuf::from);
+    let (Some(photos), Some(folder)) = (eno_photos::Photos::installed(), folder) else {
+        eprintln!("no photo process or no recording: nothing was tested");
+        return;
+    };
+    let read = |file: &str| std::fs::read(folder.join(file)).unwrap();
+    let cases: Vec<Case> = serde_json::from_slice(&read("cases.json")).unwrap();
+    let made_of = |step: &str, picture: &str| {
+        let found = cases
+            .iter()
+            .find(|c| c.step == step && c.picture == picture);
+        found.and_then(|c| c.made.as_deref()).map(read)
+    };
+    let mut stored = 0;
+    for case in cases.iter().filter(|case| case.step == "on_white") {
+        let made = prepare_listing_image(&photos, &read(&case.file), true).await;
+        let made = made.unwrap();
+        let own = format!("on_white of {}", case.picture);
+        let Some(webp) = made_of("webp", &own) else {
+            assert!(made.is_none(), "{} is refused by sharp", case.picture);
+            continue;
+        };
+        let made = made.unwrap_or_else(|| panic!("{} is refused here", case.picture));
+        assert!(made.out == webp, "{}: other bytes", case.picture);
+        let grey = made_of("grey_9_by_8", &own).unwrap();
+        let hash = eno_base::image_hash::d_hash_of_grey(&grey).unwrap();
+        let (width, height, _) = case.size.unwrap();
+        let end = format!("-{width}x{height}-h{hash}");
+        assert!(made.name_facts.ends_with(&end), "{} {end}", made.name_facts);
+        stored += 1;
+    }
+    assert!(stored > 40, "{stored}");
 }

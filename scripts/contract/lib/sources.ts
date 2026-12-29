@@ -18,6 +18,9 @@ const LISTINGS = 'rust/crates/eno-listings/src/routes'
 const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
   'linked-seller', 'price-unit', 'rental-facts', 'serialize', 'stale', 'storefront-avatar', 'translate'].map((name) => `src/lib/${name}.ts`)
 const V1_STATUS = ['src/app/api/v1/status/route.ts', ...['api/auth', 'api/discovery-links', 'api/oauth', 'api/respond', 'client-ip', 'edition'].map((name) => `src/lib/${name}.ts`)]
+/** Who asks, and what decides which threads a person is shown. */
+const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch'].map((name) => `src/lib/${name}.ts`)
+const THREADS = ['app-review-gates', 'edition', 'edition-scope', 'support-thread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
   '/.well-known/openai-apps-challenge': { route: 'api/well-known/openai-apps-challenge', rust: 'rust/crates/eno-server/src/documents.rs' },
@@ -86,6 +89,18 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/search/suggest': { route: 'api/search/suggest', rust: `${LISTINGS}/search_suggest.rs`, only: ['src/app/api/search/suggest/aisle-db.ts', 'src/app/api/search/suggest/suggest-entities.ts', 'src/app/api/listings/feed-query.ts', 'src/app/api/listings/keyword-rank.ts',
     ...['app-review-gates', 'brand-normalize', 'client-ip', 'district-query', 'district-slug', 'edition', 'edition-scope', 'eno-run-sellers', 'feed-diversity', 'fold', 'live-brands', 'price-unit', 'retired-categories', 'search-match', 'search-synonyms', 'spell-correct', 'text-relevance'].map((name) => `src/lib/${name}.ts`)] },
   '/api/auth/providers': { route: 'api/auth/providers', rust: `${CRATES}/eno-auth/src/routes/providers.rs`, only: ['src/lib/auth/facebook.ts', 'src/lib/facebook-signin.ts'] },
+  '/sitemaps/listings-{k}.xml': { route: 'sitemaps/[file]', rust: `${CRATES}/eno-pages/src/sitemaps_file_build.rs`, only: ['src/app/sitemaps/[file]/build.ts',
+    ...['detect-lang', 'duplicate-import', 'edition', 'edition-scope', 'i18n/langs', 'lang-pinned', 'listing-langs', 'listing-langs-server', 'sitemap', 'teachers/search-floor', 'teachers/search-index', 'thin-import', 'translate'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/listings/map': { route: 'api/listings/map', rust: `${CRATES}/eno-schools/src/routes/listings_map.rs`, only: [...CARDS, 'src/app/api/listings/feed-query.ts',
+    ...['app-review-gates', 'district-canonical', 'district-query', 'geo', 'geo-radius', 'listing-map-glyph', 'map-area', 'map-points', 'schools/job-logos', 'schools/job-match', 'schools/logic', 'search-match', 'search-synonyms', 'ward-areas'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/brands/{slug}/models': { route: 'api/brands/[slug]/models', rust: `${LISTINGS}/brands_slug_models.rs`, only: ['src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/eno-run-sellers.ts'] },
+  // What a signed-in person reads. `only`: the account code behind src/lib/admin.ts also makes and changes accounts.
+  '/api/notifications': { route: 'api/notifications', rust: `${CRATES}/eno-account/src/routes/notifications.rs`, only: [...WHO, ...THREADS, 'src/lib/api/handler.ts', 'src/lib/notification-scope.ts', 'src/lib/unread.ts'] },
+  '/api/conversations': { route: 'api/conversations', rust: `${CRATES}/eno-chat/src/routes/conversations.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'storefront-avatar', 'thread-kind', 'trips/dm-thread', 'utils', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/conversations/unread': { route: 'api/conversations/unread', rust: `${CRATES}/eno-chat/src/routes/conversations_unread.rs`, only: [...WHO, ...THREADS, 'src/lib/unread.ts'] },
+  '/api/me': { route: 'api/me', rust: `${CRATES}/eno-account/src/routes/me.rs`, only: [...WHO, 'src/lib/storefront.ts'] },
+  '/api/dashboard': { route: 'api/dashboard', rust: `${CRATES}/eno-account/src/routes/dashboard.rs`, only: [...WHO, ...THREADS, ...['core/dashboard', 'enforcement-machine', 'kyc/identity', 'price-unit', 'rental-facts', 'report-detail', 'serialize', 'stale', 'tax-lookup', 'teachers/draft', 'trust', 'trust-math', 'unread', 'visa/records'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/saved-listings': { route: 'api/saved-listings', rust: `${LISTINGS}/saved_listings.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/listing-ids.ts', 'src/lib/saved-listings.ts'] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
   '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },

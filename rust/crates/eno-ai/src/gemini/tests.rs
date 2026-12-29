@@ -295,11 +295,10 @@ async fn asked_as_often_as_the_sdk_asks() {
         let status = u16::try_from(case["status"].as_u64().unwrap()).unwrap();
         // Status 0 stands for a connection that fails.
         let (address, seen) = server(Answer::json(status.max(200), "{}"));
-        let address = if status == 0 {
-            let closed = TcpListener::bind("127.0.0.1:0").unwrap();
-            format!("http://{}", closed.local_addr().unwrap())
-        } else {
-            address
+        // Not a port that was just let go: it could be the server of another test by now.
+        let address = match status {
+            0 => "http://127.0.0.1:1".to_owned(),
+            _ => address,
         };
         let client = client("dev").at(&address).unwrap();
         let attempts = case["attempts"].as_u64().unwrap();

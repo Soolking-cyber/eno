@@ -25,6 +25,7 @@ use eno_db::{Db, DbError, DbTime, Window, float15};
 use eno_fetch::{Bounds, Call, Redirects};
 use eno_guard::{ApiError, ClientIp, Json, code, exports, read_json_within};
 use eno_messages::admin_reports::{RawReport, linked_conversations};
+use eno_photos::{PhotoError, Photos};
 use eno_session::admin::Caller;
 use js_compat::intl::{Locale, format_number};
 use js_compat::{base64, json as js_json, number, text, value};
@@ -58,11 +59,17 @@ static PROMPT: LazyLock<Option<Prompt>> = LazyLock::new(|| {
         .ok()
 });
 
-/// The photo process (package P1): ⚠️ nothing in the workspace implements it yet, so [`routes`] asks for it.
+/// The photo process.
 pub trait Pixels: Send + Sync + 'static {
     /// `sharp(photo, { limitInputPixels: 50_000_000 }).rotate().resize({ width: 640, height: 640, fit: 'inside', withoutEnlargement: true })
     /// .jpeg({ quality: 80 })`. An error is the text of the library.
-    fn shrink(&self, photo: &[u8]) -> impl Future<Output = Result<Vec<u8>, String>> + Send;
+    fn shrink(&self, photo: &[u8]) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
+}
+
+impl Pixels for Photos {
+    async fn shrink(&self, photo: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        self.small_jpeg(photo, 640).await
+    }
 }
 
 /// What the route keeps for the life of the process.
@@ -552,7 +559,11 @@ async fn load(cx: &Cx, picture: &Picture) -> Option<Vec<u8>> {
 /// One photo as base64 of a small JPEG. Whatever goes wrong, the review goes on without it.
 async fn shown<P: Pixels>(cx: &Cx, pixels: &P, picture: Option<&Picture>) -> Option<String> {
     let photo = load(cx, picture?).await?;
-    let jpeg = pixels.shrink(&photo).await.ok()?;
+    let jpeg = pixels.shrink(&photo).await;
+    if let Err(PhotoError::Unavailable(error)) = &jpeg {
+        tracing::warn!(error, "[ai-review] a photo was not looked at");
+    }
+    let jpeg = jpeg.ok()?;
     (!jpeg.is_empty()).then(|| base64::encode(&jpeg))
 }
 

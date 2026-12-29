@@ -31,6 +31,7 @@ use eno_core::fb_import_area::area_from_typed;
 use eno_core::fb_import_shared::{PRICE_UNITS, price_from_unit};
 use eno_db::{Db, DbError, DbTime, sqlx};
 use eno_fetch::{Bounds, Call, Fetch, Redirects};
+use eno_photos::PhotoError;
 use eno_trust::ai_guard::charge_ai_global;
 use eno_trust::ai_moderation::Pixels;
 use js_compat::text::{trim, utf16_truncate};
@@ -843,8 +844,8 @@ pub async fn sort_with(db: &Db, brain: &impl Brain, limit: u32) -> Result<SortRu
 struct NoPhoto;
 
 impl Pixels for NoPhoto {
-    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, String> {
-        Err("no photo".to_owned())
+    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Refused("no photo".to_owned()))
     }
 }
 
