@@ -10,17 +10,22 @@ use std::time::Duration;
 
 use axum::Router;
 use axum::extract::{Extension, Request};
-use axum::http::{HeaderValue, StatusCode, header};
+use axum::http::{HeaderMap, HeaderValue, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use eno_base::i18n_langs::Language;
 use eno_core::cx::Config;
 use eno_db::{Db, DbError, Window};
 use eno_guard::{
-    ApiError, BodyFault, ClientIp, JSON_CONTENT_TYPE, error_text, exports, read_json_within,
+    ApiError, BodyFault, ClientIp, JSON_BODY_CAP, JSON_CONTENT_TYPE, code, error_text, exports,
+    read_json_within,
 };
 use js_compat::json as js_json;
 use serde_json::{Value, json};
 use time::OffsetDateTime;
+use tokio::{
+    sync::{OwnedSemaphorePermit, Semaphore},
+    time::timeout,
+};
 
 use crate::claude_first::AiEnv;
 use crate::gemini::GeminiClients;
@@ -30,6 +35,10 @@ use crate::translate::{BatchOpts, Stats, Translator};
 
 /// The body is capped before it is parsed, and before any limiter. Up to 1,500 strings with no limit for each.
 const MAX_BODY_BYTES: usize = 1024 * 1024;
+/// Bodies above [`JSON_BODY_CAP`] that are in memory at once: read and parsed, one takes twenty times its bytes. The pages of the site send
+/// smaller ones, which never wait.
+const LARGE_AT_ONCE: usize = 4;
+const LARGE_WAIT: Duration = Duration::from_secs(3);
 /// Billable UTF-16 units a day through this public address, all callers together.
 const DAILY_CHAR_BUDGET: i64 = 1_000_000;
 const BUDGET_KEPT: Duration = Duration::from_secs(2 * 24 * 60 * 60);
@@ -41,10 +50,17 @@ const MOST_NEW_CHARS: usize = 30_000;
 /// It takes what it reads and no whole context, whose other parts have settings this service need not have yet.
 pub fn routes(db: Db, config: Arc<Config>) -> Router {
     let kept: Arc<OnceLock<Translator>> = Arc::default();
+    let large = Arc::new(Semaphore::new(LARGE_AT_ONCE));
     let post = move |Extension(ClientIp(ip)): Extension<ClientIp>, request: Request| {
         let translator = kept.get_or_init(|| translator(&db, &config)).clone();
         let db = db.clone();
-        async move { answer(db, translator, ip, request).await }
+        let large = large.clone();
+        async move {
+            match place(large, request.headers()).await {
+                Ok(place) => answer(db, translator, ip, request, place).await,
+                Err(refused) => refused,
+            }
+        }
     };
     Router::new().route("/api/translate", exports().post(post).done())
 }
@@ -64,7 +80,33 @@ fn failed() -> Response {
     error_text(StatusCode::INTERNAL_SERVER_ERROR, "Translation failed")
 }
 
-async fn answer(db: Db, translator: Translator, ip: Arc<str>, request: Request) -> Response {
+/// A place for a large body, before any of it is read: until then it waits at nginx. `None` for a small one. A body that does not say its
+/// length counts as large; one that says too much is refused by the reader without being read.
+async fn place(
+    large: Arc<Semaphore>,
+    headers: &HeaderMap,
+) -> Result<Option<OwnedSemaphorePermit>, Response> {
+    let length = headers.get(header::CONTENT_LENGTH);
+    let length = length.and_then(|value| value.to_str().ok()?.parse::<usize>().ok());
+    if length.is_some_and(|length| length <= JSON_BODY_CAP || length > MAX_BODY_BYTES) {
+        return Ok(None);
+    }
+    match timeout(LARGE_WAIT, large.acquire_owned()).await {
+        Ok(Ok(place)) => Ok(Some(place)),
+        _ => {
+            let status = StatusCode::TOO_MANY_REQUESTS;
+            Err(ApiError::new(code!("rate_limited"), status).into_response())
+        }
+    }
+}
+
+async fn answer(
+    db: Db,
+    translator: Translator,
+    ip: Arc<str>,
+    request: Request,
+    place: Option<OwnedSemaphorePermit>,
+) -> Response {
     let body = match read_json_within(request, MAX_BODY_BYTES).await {
         Ok(body) => body,
         Err(BodyFault::TooLarge) => return ApiError::too_large().into_response(),
@@ -104,7 +146,11 @@ async fn answer(db: Db, translator: Translator, ip: Arc<str>, request: Request) 
     // In a task of its own: an answer that was charged for still reaches the cache when the visitor leaves.
     let work = {
         let db = db.clone();
-        async move { translate(&db, &translator, &ip, list, target).await }
+        async move {
+            // The texts are there until the answer is.
+            let _place = place;
+            translate(&db, &translator, &ip, list, target).await
+        }
     };
     match db.run_to_end(work).await {
         Ok(response) => response,
