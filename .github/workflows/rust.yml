@@ -25,6 +25,7 @@ on:
       # What the database tests are built from.
       - 'scripts/db-gate/**'
       - 'scripts/*ddl*'
+      - 'scripts/rust-*.sql'
       - 'scripts/rate-limit-pg.mjs'
       - 'prisma/schema.prisma'
       - 'src/**/*.ts'
@@ -68,7 +69,7 @@ jobs:
           rust=true database=true photo=true
           if git fetch --quiet --depth=1 origin "$BASE" && files=$(git diff --name-only "$BASE" HEAD); then
             grep -qE '^(rust/|infra/vn-node/(rs|nginx|cron)/|\.github/workflows/rust\.yml$)' <<<"$files" || rust=false
-            $rust || grep -qE '^(scripts/db-gate/|scripts/[^/]*ddl|scripts/rate-limit-pg\.mjs$|src/lib/ratelimit\.ts$|prisma/schema\.prisma$)' <<<"$files" || database=false
+            $rust || grep -qE '^(scripts/db-gate/|scripts/[^/]*ddl|scripts/rust-[^/]*\.sql$|scripts/rate-limit-pg\.mjs$|src/lib/ratelimit\.ts$|prisma/schema\.prisma$)' <<<"$files" || database=false
             # Another sharp is another libvips: the photo process has to be read against it again. And the image takes both packages by version.
             lock=$(git diff "$BASE" HEAD -- bun.lock)
             $rust || grep -qE '^[+-].*(sharp|simple-icons)' <<<"$lock" || photo=false
