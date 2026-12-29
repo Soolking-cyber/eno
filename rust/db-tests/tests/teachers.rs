@@ -664,8 +664,49 @@ async fn a_teacher_keeps_the_own_profile() {
     a_draft(&mut test, &school, &teacher).await;
 }
 
+/// eno switched the job messages of most teachers on itself. Such a row is on, goes off, and on again under the teacher's own word.
+async fn on_by_default(test: &mut Test, teacher: &str) {
+    let path = "/api/teachers/me/job-dms";
+    let by_eno = eno_base::teachers_job_dms_constants::JOB_DM_DEFAULT_ON;
+    let notice = eno_base::teachers_job_dms_constants::JOB_DM_NOTICE_VERSION;
+    let state = |on: bool, notice: &str| json!({ "on": on, "noticeVersion": notice, "current": on, "teacher": true, "paused": false });
+    let kept = r#"SELECT concat_ws(' ', "optIn", "noticeVersion", "optInAt" = '2026-10-21', "withdrawnAt" IS NOT NULL) FROM "TeacherJobDmConsent""#;
+    let by_eno_row = format!(
+        r#"DELETE FROM "TeacherJobDmConsent"; INSERT INTO "TeacherJobDmConsent" ("profileId", "optIn", "optInAt", "noticeVersion", "updatedAt")
+           VALUES ('{TEACHER}', true, '2026-10-21', '{by_eno}', '2026-10-21')"#
+    );
+    // Off and on again; and on without an off, which is the teacher's own word too.
+    let (off, on) = (
+        json!({ "on": false }),
+        json!({ "on": true, "notice": notice }),
+    );
+    let gone_off = (off, state(false, by_eno), format!("f {by_eno} t t"));
+    let back_on = (on.clone(), state(true, notice), format!("t {notice} f t"));
+    let at_once = (on, state(true, notice), format!("t {notice} f f"));
+    for steps in [vec![gone_off, back_on], vec![at_once]] {
+        test.sql(&by_eno_row).await;
+        assert_eq!(
+            json_of(&read(test, path, teacher).await),
+            state(true, by_eno)
+        );
+        for (said, shown, row) in steps {
+            let answer = test.post(path, teacher, said).await;
+            assert_eq!(answer.status, 200, "{}", answer.body);
+            assert_eq!(serde_json::from_str::<Value>(&answer.body).unwrap(), shown);
+            assert_eq!(json_of(&read(test, path, teacher).await), shown);
+            let now: String = sqlx::query_scalar(kept)
+                .fetch_one(&mut test.owner)
+                .await
+                .unwrap();
+            assert_eq!(now, row);
+        }
+    }
+    test.sql(r#"DELETE FROM "TeacherJobDmConsent""#).await;
+}
+
 async fn job_messages(test: &mut Test, school: &str, teacher: &str) {
     let path = "/api/teachers/me/job-dms";
+    on_by_default(test, teacher).await;
     let notice = eno_base::teachers_job_dms_constants::JOB_DM_NOTICE_VERSION;
     assert_eq!(json_of(&read(test, path, school).await)["teacher"], false);
     let on = json!({ "on": true, "notice": notice });
@@ -876,6 +917,33 @@ async fn a_suggestion(test: &mut Test, school: &str) {
         "{}",
         answer.body
     );
+    // As long as the route takes them, and longer where they are kept.
+    test.sql(r#"DELETE FROM "SchoolSuggestion""#).await;
+    test.sql(LIMITS).await;
+    let site = format!("https://long.example/{}", "ệ".repeat(270));
+    let long = format!("Green{}", "&b".repeat(57));
+    let longest = json!({ "name": long, "kind": "international_school", "website": site });
+    let answer = test.post(path, school, longest).await;
+    assert_eq!(answer.status, 200, "{}", answer.body);
+    let kept = r#"SELECT length(website) || ' ' || length("nameKey") FROM "SchoolSuggestion""#;
+    let kept: String = sqlx::query_scalar(kept)
+        .fetch_one(&mut test.owner)
+        .await
+        .unwrap();
+    assert_eq!(kept, "2451 347");
+    test.sql(r#"DELETE FROM "SchoolSuggestion""#).await;
+    test.sql(LIMITS).await;
+    for name in [
+        "Green Valley Academy",
+        "Blue Valley Academy",
+        "Red Valley Academy",
+    ] {
+        assert_eq!(
+            test.post(path, school, one(name)).await.status,
+            200,
+            "{name}"
+        );
+    }
     let shown = json_of(&read(test, path, school).await);
     assert_eq!(shown["suggestions"].as_array().map(Vec::len), Some(3));
     assert_eq!(test.rows_of("suggested").await.len(), 3);

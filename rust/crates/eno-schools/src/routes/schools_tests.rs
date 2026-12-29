@@ -203,8 +203,11 @@ impl Site {
         });
         let (pages, answer) = (asked.clone(), rate.clone());
         let next = server(move |_, body| {
-            let body = serde_json::from_str(&body).unwrap();
-            pages.lock().unwrap().push(body);
+            // It is also shown the sessions of who signed in, in a request without a body.
+            if !body.is_empty() {
+                let body = serde_json::from_str(&body).unwrap();
+                pages.lock().unwrap().push(body);
+            }
             reply(200, "")
         });
         let rates = server(move |_, _| {
@@ -648,13 +651,10 @@ async fn answers_rows_and_pages_as_typescript() {
         }
         // The one question about the account (`own_school_standing`) looks for a teacher profile too, so without that table nothing is suggested.
         let away = case["before"][0].as_str().unwrap_or_default();
-        if away.starts_with(r#"ALTER TABLE "TeacherProfile" RENAME"#)
+        let unsaved = away.starts_with(r#"ALTER TABLE "TeacherProfile" RENAME"#)
             && case["r"] == "suggest"
             && case["status"] == 200
-            && case["m"] == "POST"
-        {
-            continue;
-        }
+            && case["m"] == "POST";
         run(&mut sql, &case["before"]).await;
         if let Some(status) = case["fx"]["status"].as_u64() {
             let body = case["fx"]["body"].as_str().unwrap().to_owned();
@@ -719,13 +719,17 @@ async fn answers_rows_and_pages_as_typescript() {
         let left: Value = serde_json::from_str(&left).unwrap();
         if let Some(changed) = case["rows"].as_object() {
             for (table, now) in changed {
-                rows[table] = now.clone();
+                if !unsaved || table != "sug" {
+                    rows[table] = now.clone();
+                }
             }
             changes += 1;
         }
         compared += 1;
         let mut note = String::new();
-        if ours != theirs || case["headers"] != *headers || case["purged"] != pages {
+        if unsaved {
+            assert_eq!(ours.0, 500);
+        } else if ours != theirs || case["headers"] != *headers || case["purged"] != pages {
             write!(note, "\n   got {ours:?} {headers} {pages}").unwrap();
         }
         for (table, theirs) in rows.as_object().unwrap() {

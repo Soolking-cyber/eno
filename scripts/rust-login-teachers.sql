@@ -389,9 +389,10 @@ CREATE OR REPLACE FUNCTION public.own_school_suggest(who uuid, session uuid, new
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 BEGIN
   PERFORM public.want_own_session(who, session);
-  IF (new_id ~ '^c[a-z0-9]{24}$' AND length(called) BETWEEN 2 AND 120 AND length(of_kind) BETWEEN 1 AND 40 AND length(coalesce(site, '')) <= 400
-      AND cardinality(areas) <= 1 AND length(coalesce(areas[1], '')) <= 60 AND length(words) <= 500 AND length(key) BETWEEN 1 AND 240
-      AND length(coalesce(domain, '')) <= 400) IS NOT TRUE THEN
+  -- The route takes 120 and 300 letters. An address is kept with each letter beyond ASCII as up to twelve, and in the key an `&` is a word.
+  IF (new_id ~ '^c[a-z0-9]{24}$' AND length(called) BETWEEN 2 AND 120 AND length(of_kind) BETWEEN 1 AND 40 AND length(coalesce(site, '')) <= 4000
+      AND cardinality(areas) <= 1 AND length(coalesce(areas[1], '')) <= 60 AND length(words) <= 500 AND length(key) BETWEEN 1 AND 4000
+      AND length(coalesce(domain, '')) <= 4000) IS NOT TRUE THEN
     RAISE EXCEPTION 'not a suggestion' USING ERRCODE = 'invalid_parameter_value';
   END IF;
   -- One account's suggestions are decided one after the other, so two at once cannot both pass the limit.
