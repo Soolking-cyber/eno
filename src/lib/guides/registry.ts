@@ -503,6 +503,10 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'laptop-dell-core-i3-cu', lang: 'vi', published: '2026-12-28', reviewed: '2026-12-28', reviewedDigest: '56c4c55b8e72783b', pair: 'used-dell-core-i3-laptop' },
   { slug: 'jobs-in-vietnam-for-english-speakers', lang: 'en', published: '2026-12-28', reviewed: '2026-12-28', reviewedDigest: '5280aee546487c81', pair: 'viec-lam-tieng-anh-o-viet-nam-cho-nguoi-nuoc-ngoai' },
   { slug: 'viec-lam-tieng-anh-o-viet-nam-cho-nguoi-nuoc-ngoai', lang: 'vi', published: '2026-12-28', reviewed: '2026-12-28', reviewedDigest: '591ffbe13db89a43', pair: 'jobs-in-vietnam-for-english-speakers' },
+  { slug: 'how-to-calculate-electricity-bill-for-rented-room-vietnam', lang: 'en', published: '2026-12-29', reviewed: '2026-12-28', reviewedDigest: '2f92bf539c3983aa', pair: 'cach-tinh-tien-dien-phong-tro' },
+  { slug: 'cach-tinh-tien-dien-phong-tro', lang: 'vi', published: '2026-12-29', reviewed: '2026-12-28', reviewedDigest: '887009cda9a12814', pair: 'how-to-calculate-electricity-bill-for-rented-room-vietnam' },
+  { slug: 'pre-owned-meaning', lang: 'en', published: '2026-12-29', reviewed: '2026-12-29', reviewedDigest: 'e9f45550c92c04e0', pair: 'pre-owned-la-gi-dien-thoai-laptop-cu' },
+  { slug: 'pre-owned-la-gi-dien-thoai-laptop-cu', lang: 'vi', published: '2026-12-29', reviewed: '2026-12-29', reviewedDigest: 'ec487fd180b5b187', pair: 'pre-owned-meaning' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
