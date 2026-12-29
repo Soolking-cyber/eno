@@ -1,0 +1,1 @@
+{"llms":{"body":"# eno.vn\n\n> A classifieds marketplace.\n\n## For developers\n\nThe Partner API and the MCP servers."},"agents":{"body":"# eno.vn for agents\n\n## Rate limits\n\n600 requests per 60s per key; a 429 carries Retry-After."},"auth":{"body":"# Authenticating\n\n## OAuth scopes\n\nlistings:read, listings:write."},"pricing":{"status":404}}

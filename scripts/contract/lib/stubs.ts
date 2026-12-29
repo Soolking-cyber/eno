@@ -77,6 +77,8 @@ const PRIVATE: Record<string, string[]> = {
     'EN_ONLY', 'VI_LISTING_WORDS', 'VI_UNMARKED', 'TITLE_WORDS',
   ],
   'lib/vi-restore.ts': ['PHRASES', 'WORDS', 'TAIL'],
+  'lib/chat-lang.ts': ['RHYMES', 'NEUTRAL', 'LOAN', 'VI_TEEN', 'VI_BIGRAMS', 'EN_BIGRAMS'],
+  'lib/chat-phrasebook.ts': ['MARKED_ONLY'],
   'app/app/route.ts': ['COPY'],
   'lib/geo-suggest.ts': ['VN'],
   'app/api/geo/route.ts': ['CACHE'],

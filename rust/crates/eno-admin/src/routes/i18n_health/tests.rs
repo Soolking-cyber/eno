@@ -244,6 +244,11 @@ async fn seed(db: &Db, hashes: &[String], counts: &[usize]) {
     }
 }
 
+/// With benches of its own.
+fn new_translator(cx: &Cx) -> Translator {
+    Translator::new(cx.clone(), None, Arc::default())
+}
+
 /// `ENO_TEST_DB` is the URL `fleetdb` prints.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
@@ -286,7 +291,7 @@ async fn the_answers_of_typescript() {
             azure.asked.store(0, Ordering::SeqCst);
             let query = case["query"].as_str().unwrap();
             let query = query.strip_prefix('?').unwrap_or(query);
-            // A new one each time: a bench of the case before would skip the stand-in.
+            // A new one each time, not the shared one: a bench of the case before would skip the stand-in.
             let translator = || new_translator(&cx);
             let response = answer(&cx, translator, Some(&hashes), &Method::GET, query).await;
             let (status, body) = read(response).await;

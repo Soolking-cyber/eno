@@ -1,7 +1,11 @@
 //! `src/lib/calls/server/eligibility.ts`; unit `shared:lib/calls/server#1`, note `shared-lib_calls_server-1.md`.
 
+use std::sync::Arc;
+
+use axum::http::StatusCode;
 use eno_core::cx::Cx;
 
+use crate::server_config::CallsConfig;
 use eno_base::calls_types::CallEndReason;
 use eno_base::calls_types::CallMedia;
 use eno_core::cx::Error;
@@ -12,9 +16,12 @@ use serde::Deserialize;
 use serde::Serialize;
 use uuid::Uuid;
 
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct Refusal {}
+/// As the routes answer it: `{"error": error}` with this status.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Refusal {
+    pub error: CallRefusalCode,
+    pub status: StatusCode,
+}
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum CallRefusalCode {
@@ -42,8 +49,8 @@ pub enum CallRefusalCode {
 #[serde(rename_all = "camelCase")]
 pub struct ConversationForCall {
     pub id: String,
-    pub buyer_profile_id: String,
-    pub seller_profile_id: Option<String>,
+    pub buyer_profile_id: Uuid,
+    pub seller_profile_id: Option<Uuid>,
     pub seller_id: String,
     pub listing_id: Option<String>,
     pub visa_application_id: Option<String>,
@@ -64,24 +71,23 @@ pub fn counterpart_of(c: &ConversationForCall, p: Uuid) -> Option<Uuid> {
 pub async fn thread_permit_refusal(
     cx: &Cx,
     convo: &ConversationForCall,
-    profile_id: &str,
+    profile_id: Uuid,
 ) -> Result<Option<Refusal>, Error> {
     todo!()
 }
 
-/// The note gives no type for `config`.
 #[derive(Clone, Debug)]
 pub struct Permit {
-    pub callee_id: String,
+    pub callee_id: Uuid,
     pub teacher_thread: bool,
-    pub config: String,
+    pub config: Arc<CallsConfig>,
 }
 
 pub async fn call_permit(
     cx: &Cx,
     convo: &ConversationForCall,
-    caller_id: &str,
-    media: &CallMedia,
+    caller_id: Uuid,
+    media: CallMedia,
     now: DbTime,
 ) -> Result<Result<Permit, Refusal>, Error> {
     todo!()
@@ -99,8 +105,8 @@ pub async fn live_call_refusal(
 pub async fn has_call_consent(
     cx: &Cx,
     conversation_id: &str,
-    granter_id: &str,
-    grantee_id: &str,
+    granter_id: Uuid,
+    grantee_id: Uuid,
 ) -> Result<bool, DbError> {
     todo!()
 }
@@ -108,8 +114,8 @@ pub async fn has_call_consent(
 pub async fn set_call_consent(
     cx: &Cx,
     conversation_id: &str,
-    granter_id: &str,
-    grantee_id: &str,
+    granter_id: Uuid,
+    grantee_id: Uuid,
     allow: bool,
     copy_version: &str,
 ) -> Result<(), DbError> {
@@ -118,11 +124,12 @@ pub async fn set_call_consent(
 
 pub async fn call_limit_refusal(
     cx: &Cx,
-    caller_id: &str,
-    callee_id: &str,
+    caller_id: Uuid,
+    callee_id: Uuid,
     now: DbTime,
 ) -> Result<Option<Refusal>, DbError> {
     todo!()
 }
 
+pub const CALL_CONSENT_COPY_VERSION: &str = "allow-calls-v1";
 pub const CALL_CONSENT_IMPLIED_VERSION: &str = "implied-by-request-v1";

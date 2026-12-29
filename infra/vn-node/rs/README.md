@@ -20,8 +20,8 @@
 Only the host `eno.vn` is mapped, only the plain spelling of an address, and only the methods a group names. Outside `/api/`,
 `/.well-known/` and `/feeds/` a group may name only the single files that `eno-route-map.py` lists (`FILES`).
 
-**When Rust is in trouble.** Down, or silent for 15 seconds: a GET or HEAD goes to Next. A write is never sent twice: it ends as an error at
-once when Rust is down, and after 240 seconds of silence, as at Next, because its work may go on and be paid for. Whatever Rust does answer reaches the visitor. With 502, 503 or 504 a route says that an outside service fails or limits us, and
+**When Rust is in trouble.** Down, or silent for 15 seconds: a GET or HEAD goes to Next. A write is never sent twice: when Rust is down no
+connection is made, so nothing was sent, and Next gets it; it ends as an error when the connection breaks, and after 240 seconds of silence, as at Next, because its work may go on and be paid for. Whatever Rust does answer reaches the visitor. With 502, 503 or 504 a route says that an outside service fails or limits us, and
 Next would only ask that service again. Next's own addresses keep their 240 seconds. ⚠️ A GET that may work for longer than 15 seconds
 without sending anything must not move before `eno-rs-location.conf` allows for it, and the limit counts for Next too while it stands in.
 `/api/geo/boundaries` and `/api/geo/ward-areas` can wait about 30 seconds for a database that hangs. nginx goes to Next before that, which is
@@ -29,8 +29,7 @@ fine: they ask no outside service.
 
 **When nginx cannot be told.** On a full disk the map cannot be written, and a mistake in any file of nginx's configuration keeps it from
 loading a new one. Then `off <group>` ends with "IS NOT OFF". `all-off` stops the containers `eno-rs-a` and `eno-rs-b` instead: nginx finds
-nobody there and asks Next for every GET and HEAD. A write to an address that is on ends with a 502 until nginx has loaded the map, and
-nothing is saved: `translate` (the screen then shows the English text), `upload` and `upload-video` (the visitor is told that it failed). Exit code 4 says that this is so and that Next was seen to answer. Mend
+nobody there and asks Next, for writes too. Exit code 4 says that this is so and that Next was seen to answer. Mend
 what nginx says, then `all-off` again, and only then deploy Rust again. Until an `off` is proved, the map that nginx may still run is in
 `/run/eno-route/map-still-loaded`; the watchdog and `eno-deploy.sh` take it as "on", and `on` and `eno-rs-deploy.sh` refuse.
 
@@ -54,7 +53,7 @@ asks for the flag, then `on = false`. `health` needs no flag: it is Rust's own a
 method nobody uses must have an `Allow` with the methods the route really has (`exports()` in eno-guard writes it); a method that is missing
 there cannot be switched on.
 A group's `probe_has` in `routes.toml` is an expression for `grep -E` that a line of the probe's answer must match (header lines with
-lower-case names, then the body). A route that refuses a guest has `probe_status = 401` beside it: a probe has no session. `on` asks the container for it before the switch and nginx after it. Everything else looks only
+lower-case names, then the body). A route that refuses a guest has `probe_status = 401` beside it, one that only takes a POST `405`: a probe has no session. `on` asks the container for it before the switch and nginx after it. Everything else looks only
 at who answers: a release and its rollback (is the new slot asked first?), `off` and `all-off`. A fault of an outside service or of the
 database stops none of them, and none of them needs python3 or `routes.toml`. A slot whose release is older than the live rules is moved to all
 the same, with a warning.
@@ -112,6 +111,18 @@ rights of `grants.toml`, and before them `scripts/rust-login-own-rows.sql`, run 
 - as Next has them, absent there, absent here: `SUPABASE_INTERNAL_FETCH`, `NEXT_PUBLIC_APP_REVIEW_GATES`, `MARKETPLACE_ALLOWED_OWNER_EMAILS`,
   `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `ITINERARY_THREADS_ENABLED`, `VISA_THREADS_ENABLED`.
 
+What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KEYS=on` beside `NEXT_PUBLIC_APP_URL`; without it the
+routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
+`scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.
+
+`mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
+everybody with a credential on; with it, also what an API key reads of its shop there.
+
+**What Rust hands on.** Some of these addresses are Rust's for some callers and Next's for others: an access token, for example, is checked
+with a key that Rust does not have. Rust then answers with nothing but `X-Accel-Redirect: @eno_rs_to_next`, before it has counted or read
+anything, and nginx sends the request to Next as it came. ⛔ The server's `eno-rs-location.conf` must have that location before the first `on`
+of such a group: nginx answers a handed request with 500 otherwise. `on` refuses without it.
+
 ⛔ **Before the first `on` of `translate`:** the server's `eno-rs-location.conf` and `eno-rs-route.conf` must be the ones with
 `@eno_rs_write`, with `../nginx/eno-times.conf` in `conf.d` (writes have 240 s; a translation can take longer than the 15 s of a read). Then compare its answers with Next's, a few paid
 texts: a provider setting that is missing answers the source text with 200 and no other sign.
@@ -127,7 +138,7 @@ does not say `on = true` for a group that is on, when rust.yml is red, or when t
 `rust/contract`. Deploy Rust first, or switch the group off.
 
 **The log.** What was sent to Rust is in `/var/log/nginx/eno-vn.access.log` like everything else, with one word more at the end:
-`eno-rs=rust`, or `eno-rs=stand-in` when Next answered because Rust did not. A write that Rust did not take has `rust` and a 502. `grep -c 'eno-rs=stand-in$'` should stay near 0.
+`eno-rs=rust`, or `eno-rs=stand-in` when Next answered because Rust did not. A write that Rust did not take has `rust` and a 502. What Rust handed on has `eno-rs=next`. `grep -c 'eno-rs=stand-in$'` should stay near 0.
 
 Tests: `bash eno-rs-deploy.test.sh`, and `python3 -B test_route.py` (a real nginx with `../nginx/eno.conf`, stub servers, no root; `ENO_TEST_NGINX=<path>` for another version).
 

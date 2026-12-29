@@ -1,6 +1,6 @@
 //! `src/lib/calls/server/relay.ts`; unit `shared:lib/calls/server#1`, note `shared-lib_calls_server-1.md`.
 
-use eno_core::cx::Cx;
+use eno_core::cx::{Config, Cx};
 
 use crate::server_config::RelayProvider;
 use eno_db::DbTime;
@@ -26,7 +26,7 @@ pub fn relay_allow_list(provider: &RelayProvider) -> HashSet<String> {
     todo!()
 }
 
-pub fn relay_configured(provider: &RelayProvider) -> bool {
+pub fn relay_configured(config: &Config, provider: &RelayProvider) -> bool {
     todo!()
 }
 

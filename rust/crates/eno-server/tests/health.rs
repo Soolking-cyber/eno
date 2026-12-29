@@ -4,7 +4,9 @@ use axum::{
     http::{Request, StatusCode},
 };
 use eno_guard::Guard;
-use eno_server::{BUILD_SHA, Pilot, app, counters, database, own_reads, pilot, settings, uploads};
+use eno_server::{
+    BUILD_SHA, Pilot, app, counters, database, own_reads, partner_reads, pilot, settings, uploads,
+};
 use tower::ServiceExt;
 
 const SECRET: &str = "s3cret";
@@ -113,6 +115,7 @@ fn everything() -> axum::Router {
         "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
         "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
+        "ENO_RS_PARTNER_KEYS" => Some("on".to_owned()),
         _ => uploads_env(name),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
@@ -300,6 +303,31 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
     }
 }
 
+/// A key's reads save when it was last used, so they have a switch of their own.
+#[test]
+fn the_reads_of_partners_wait_for_their_switch() {
+    let with = |switch: Option<&'static str>, site: Option<&'static str>| {
+        partner_reads(move |name| match name {
+            "ENO_RS_PARTNER_KEYS" => switch.map(str::to_owned),
+            "NEXT_PUBLIC_APP_URL" => site.map(str::to_owned),
+            _ => None,
+        })
+    };
+    let site = Some("https://eno.vn");
+    assert!(with(Some("on"), site).unwrap().is_some());
+    for off in [None, Some(""), Some("off")] {
+        assert!(with(off, site).unwrap().is_none(), "{off:?}");
+    }
+    for (switch, site, named) in [
+        (Some("true"), site, "ENO_RS_PARTNER_KEYS"),
+        (Some("on"), None, "NEXT_PUBLIC_APP_URL"),
+        (Some("on"), Some(""), "NEXT_PUBLIC_APP_URL"),
+    ] {
+        let error = with(switch, site).err().unwrap();
+        assert!(error.contains(named), "{error}");
+    }
+}
+
 const UPLOADS: [&str; 3] = [
     "/api/upload",
     "/api/upload/video/sign",
@@ -454,6 +482,7 @@ async fn a_route_that_lacks_what_it_needs_is_not_here() {
             "/app-ads.txt",
             "/openapi.json",
             "/api/v1/openapi.json",
+            "/api/v1/sandbox/openapi.json",
             "/schemamap.xml",
             "/app",
             "/auth.md",
@@ -571,11 +600,14 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         }
         let options = ask(app.clone(), "OPTIONS", path).await;
         assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
-        // Two answer OPTIONS themselves.
+        let mcp = path.starts_with("/api/mcp") && !path.contains("server-card");
+        // Some answer OPTIONS themselves.
         let (name, methods) = if path.ends_with("api-catalog") {
             ("access-control-allow-methods", "GET, HEAD, OPTIONS")
         } else if path.contains("server-card") || path.ends_with("mcp.json") {
             ("access-control-allow-methods", "GET, OPTIONS")
+        } else if mcp {
+            ("access-control-allow-methods", "POST, OPTIONS")
         } else {
             ("allow", "GET, HEAD, OPTIONS")
         };
@@ -583,8 +615,16 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         assert_eq!(options.headers()["vary"], VARY, "{path}");
         let probe = ask(app.clone(), "PROBE", path).await;
         assert_eq!(probe.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
-        assert_eq!(probe.headers()["allow"], "GET, HEAD, OPTIONS", "{path}");
+        let allow = if mcp {
+            "GET, HEAD, OPTIONS, POST"
+        } else {
+            "GET, HEAD, OPTIONS"
+        };
+        assert_eq!(probe.headers()["allow"], allow, "{path}");
         for method in ["POST", "PUT", "PATCH", "DELETE"] {
+            if mcp && method == "POST" {
+                continue;
+            }
             let refused = ask(app.clone(), method, path).await;
             assert_eq!(refused.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
             assert!(!refused.headers().contains_key("allow"), "{method} {path}");

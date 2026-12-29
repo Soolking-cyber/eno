@@ -1,65 +1,49 @@
 //! `src/lib/mcp/ads-server-card.ts`; unit `area:mcp#2`, note `area-mcp-2.md`.
+//!
+//! The pilot's tools (`src/lib/checkout-pilot/tools.ts`), which the skeleton also put here, stay in TypeScript (DECISIONS 58).
+#![warn(unused, clippy::all, clippy::todo)]
 
 use axum::body::Bytes;
-use axum::http::HeaderValue;
-use eno_db::Db;
-use serde_json::Value;
-use serde_json::value::RawValue;
+use eno_oauth::{mcp_surfaces::MCP_ADS_PATH, oauth::SIGN_IN_SCOPES};
+use serde_json::json;
 
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct PilotError {}
+use crate::mcp_modern::ALL_VERSIONS;
+use crate::mcp_server_card_auth::bearer_card_header;
 
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct Pilot {}
+const SITE_NAME: &str = "eno.vn";
+/// The site's name backwards, as the MCP Registry names a server.
+const RDNS: &str = "vn.eno";
 
-#[derive(Clone, Debug)]
-pub struct Surface {
-    pub hidden: &'static [&'static str],
-    pub challenge: HeaderValue,
-    pub ads: bool,
-    pub moved: Option<String>,
-}
-
+/// The Server Card of the ads address. `issuer` is `OAUTH_ISSUER`.
+#[must_use]
 pub fn ads_server_card(issuer: &str) -> Bytes {
-    todo!()
-}
-
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-pub enum PilotTool {
-    SearchProducts,
-    CreateCheckout,
-    GetCheckout,
-    CancelCheckout,
-}
-
-#[derive(Clone, Debug, PartialEq)]
-pub enum PilotArgs {
-    Search { query: Option<String> },
-    Create { item_id: String, quantity: u8 },
-    Get { checkout_id: String },
-    Cancel { checkout_id: String },
-}
-
-impl PilotTool {
-    pub fn by_name(n: &str) -> Option<Self> {
-        todo!()
-    }
-    pub fn parse_args(self, raw: Option<&Value>) -> Result<PilotArgs, String> {
-        todo!()
-    }
-}
-
-pub async fn call_pilot(
-    p: &Pilot,
-    db: &Db,
-    profile_id: &str,
-    args: PilotArgs,
-) -> Result<Value, PilotError> {
-    todo!()
-}
-
-pub fn pilot_tool_descriptors() -> &'static RawValue {
-    todo!()
+    let name = format!("{RDNS}/ads");
+    let mut meta = serde_json::Map::new();
+    meta.insert(
+        name.clone(),
+        json!({
+            "authorizationServer": issuer,
+            "protectedResourceMetadata": format!("{issuer}/.well-known/oauth-protected-resource{MCP_ADS_PATH}"),
+            "authorizationServerMetadata": format!("{issuer}/.well-known/oauth-authorization-server"),
+            "scopes": SIGN_IN_SCOPES,
+            "documentation": format!("{issuer}/developers/mcp"),
+        }),
+    );
+    let card = json!({
+        "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+        "name": name,
+        "version": "2.0.0",
+        "description": format!("Buy ads on {SITE_NAME} for AI agents: get an offer, promote a listing or create an ad, read its stats."),
+        "title": "eno Agentic Commerce",
+        "websiteUrl": format!("{issuer}/developers/mcp"),
+        "icons": [{ "src": format!("{issuer}/icon-512.png"), "mimeType": "image/png", "sizes": ["512x512"] }],
+        "remotes": [{
+            "type": "streamable-http",
+            "url": format!("{issuer}{MCP_ADS_PATH}"),
+            "supportedProtocolVersions": ALL_VERSIONS,
+            "headers": [bearer_card_header("search tools", SITE_NAME)],
+        }],
+        "_meta": meta,
+    });
+    Bytes::from(card.to_string())
 }

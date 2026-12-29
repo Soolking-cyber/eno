@@ -410,7 +410,7 @@ async fn numbers_only_javascript_reads_fail_like_broken_json() {
                 .role_check(RoleCheck::Off),
         )
         .unwrap();
-        let translator = translator(&db, &config(None));
+        let translator = Translator::shared(db.clone(), &config(None));
         let request = Request::new(Body::from(body));
         let response = answer(db, translator, "1".into(), request, None).await;
         assert_eq!(response.status(), StatusCode::INTERNAL_SERVER_ERROR);
