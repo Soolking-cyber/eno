@@ -13,6 +13,7 @@ const FEEDS = `${CRATES}/eno-pages/src/routes/feeds`
 const PAGES = 'rust/crates/eno-pages/src/routes'
 const AGENTS = 'rust/crates/eno-agents/src/routes'
 const COUNTERS = 'rust/crates/eno-metrics/src/routes'
+const ADMIN = `${CRATES}/eno-admin/src/routes`
 const LISTINGS = 'rust/crates/eno-listings/src/routes'
 /** What decides which listings a public read shows, what their cards say, and in which language. */
 const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
@@ -104,10 +105,27 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/me': { route: 'api/me', rust: `${CRATES}/eno-account/src/routes/me.rs`, only: [...WHO, 'src/lib/storefront.ts'] },
   '/api/dashboard': { route: 'api/dashboard', rust: `${CRATES}/eno-account/src/routes/dashboard.rs`, only: [...WHO, ...THREADS, ...['core/dashboard', 'enforcement-machine', 'kyc/identity', 'price-unit', 'rental-facts', 'report-detail', 'serialize', 'stale', 'tax-lookup', 'teachers/draft', 'trust', 'trust-math', 'unread', 'visa/records'].map((name) => `src/lib/${name}.ts`)] },
   '/api/saved-listings': { route: 'api/saved-listings', rust: `${LISTINGS}/saved_listings.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/listing-ids.ts', 'src/lib/saved-listings.ts'] },
+  // What a signed-in person writes.
+  '/api/notifications/read': { route: 'api/notifications/read', rust: `${CRATES}/eno-account/src/routes/notifications_read.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler', 'native-push', 'unread'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/notifications/{id}': { route: 'api/notifications/[id]', rust: `${CRATES}/eno-account/src/routes/notifications_id.rs`, only: [...WHO, 'src/lib/api/acting-account.ts', 'src/lib/api/handler.ts', 'src/lib/notification-scope.ts'] },
+  '/api/feedback': { route: 'api/feedback', rust: `${CRATES}/eno-account/src/routes/feedback.rs`, only: [...WHO, 'src/lib/client-ip.ts', 'src/lib/ratelimit.ts'] },
+  '/api/saved-listings/price-alerts': { route: 'api/saved-listings/price-alerts', rust: `${LISTINGS}/saved_listings_price_alerts.rs`, only: [...WHO, ...['api/acting-account', 'api/handler', 'compliance/audit', 'price-alerts', 'price-drop-rules', 'ratelimit'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/consent': { route: 'api/consent', rust: `${CRATES}/eno-account/src/routes/consent.rs`, only: [...WHO, ...['client-ip', 'compliance/audit', 'consent-value', 'edition', 'i18n/langs', 'ratelimit'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/conversations/{id}/typing': { route: 'api/conversations/[id]/typing', rust: `${CRATES}/eno-chat/src/routes/conversations_id_typing.rs`, only: [...WHO, ...THREADS, ...['ratelimit'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/conversations/{id}': { route: 'api/conversations/[id]', rust: `${CRATES}/eno-chat/src/routes/conversations_id.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/conversations/{id}/messages/{mid}': { route: 'api/conversations/[id]/messages/[mid]', rust: `${CRATES}/eno-chat/src/routes/conversations_id_messages_mid.rs`, only: [...WHO, ...THREADS, ...['api/handler'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/conversations/{id}/offer': { route: 'api/conversations/[id]/offer', rust: `${CRATES}/eno-chat/src/routes/conversations_id_offer.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler', 'enforcement', 'messages', 'native-push', 'push', 'review-seat-accounts', 'review-seat-listings'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/report': { route: 'api/report', rust: `${CRATES}/eno-chat/src/routes/report.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'dispute', 'enforcement-machine', 'native-push', 'push', 'report-refile', 'reported-content', 'reported-content-pointer', 'trust', 'trust-math'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/report/appeal': { route: 'api/report/appeal', rust: `${CRATES}/eno-chat/src/routes/report_appeal.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'dispute', 'listing-image', 'native-push', 'push'].map((name) => `src/lib/${name}.ts`)] },
   // Uploads. `only`: the account code, and the notices and publishing behind src/lib/enforcement.ts.
   '/api/upload': { route: 'api/upload', rust: `${CRATES}/eno-account/src/routes/upload.rs`, only: [...WHO, ...FILES, ...['ai-guard', 'ai/claude-first', 'client-ip', 'edition', 'edition-scope', 'gemini', 'gemini-model', 'image-owner', 'listing-image', 'listing-photo-check', 'listing-photo-desk', 'listing-photo-hooks', 'listing-photo-refusal', 'listing-photo-verdict', 'review-seat-accounts', 'sharp-lazy', 'trips/dm-thread', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
   '/api/upload/video/sign': { route: 'api/upload/video/sign', rust: `${CRATES}/eno-account/src/routes/upload_video_sign.rs`, only: [...WHO, ...FILES, 'src/lib/enforcement.ts', 'src/lib/enforcement-machine.ts'] },
   '/api/upload/video/complete': { route: 'api/upload/video/complete', rust: `${CRATES}/eno-account/src/routes/upload_video_complete.rs`, only: [...WHO, ...FILES] },
+  // What the admin pages read and names no person.
+  '/api/admin/partner-inbox': { route: 'api/admin/partner-inbox', rust: `${ADMIN}/partner_inbox.rs`, only: [...WHO, ...['app-review-gates', 'eno-run-partners', 'partner-inbox', 'unread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/admin/partners': { route: 'api/admin/partners', rust: `${ADMIN}/partners.rs`, only: [...WHO, 'src/lib/partner-leads.ts'] },
+  '/api/admin/brands': { route: 'api/admin/brands', rust: `${ADMIN}/brands.rs`, only: [...WHO, ...['api/handler', 'brand-icons', 'brand-normalize'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/admin/i18n-health': { route: 'api/admin/i18n-health', rust: `${ADMIN}/i18n_health.rs`, only: [...WHO, ...['api/handler', 'i18n/langs', 'translate'].map((name) => `src/lib/${name}.ts`)] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
   '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },

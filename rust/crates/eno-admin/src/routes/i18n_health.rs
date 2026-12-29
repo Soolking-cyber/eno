@@ -6,6 +6,7 @@
 use std::{
     net::IpAddr,
     sync::{Arc, LazyLock, OnceLock},
+    time::Duration,
 };
 
 use axum::{
@@ -26,7 +27,7 @@ use eno_base::{
 use eno_core::{cx::Cx, supabase_server_fetch::SupabaseHttp};
 use eno_db::{Db, DbError, DbTime};
 use eno_guard::{ClientIp, Json, error_text, only_get};
-use eno_session::admin::Caller;
+use eno_session::admin::{AdminSession, Caller, refused_as_no_admin};
 use indexmap::IndexMap;
 use js_compat::{number, text::utf16_truncate, url::parse_query};
 use serde::Serialize;
@@ -34,7 +35,9 @@ use serde_json::{Map, Value};
 use sha1::{Digest, Sha1};
 
 const PATH: &str = "/api/admin/i18n-health";
-/// The language of the live probe.
+/// Not TypeScript's, which waits for as long as it takes: nginx gives a read of ours 15 s and then asks Next, which would pay for a second probe.
+const PROBE_WAIT: Duration = Duration::from_secs(10);
+/// The language of the live probe. `admin_forget_probe` names it too.
 const PROBE_TARGET: &str = "ru";
 
 /// The SHA-1 of every string of `src/generated/ui-strings.ts`, exported, in its order. `None` only if the file is broken.
@@ -117,12 +120,25 @@ async fn coverage(db: &Db, hashes: &[String]) -> Result<IndexMap<&'static str, C
     Ok(coverage)
 }
 
+/// Takes the row of the sentence out, for this session of an admin.
+async fn forget(db: &Db, admin: AdminSession, sentinel: &str) -> Result<(), DbError> {
+    sqlx::query("SELECT public.admin_forget_probe($1, $2, $3)")
+        .bind(admin.id)
+        .bind(admin.session)
+        .bind(sha1(sentinel))
+        .execute(db.one_write())
+        .await?;
+    Ok(())
+}
+
 /// Translates a sentence that no cache can hold, then takes its row out again.
-async fn probe(db: Db, translator: Translator) -> Result<Probe, DbError> {
+async fn probe(db: Db, translator: Translator, admin: AdminSession) -> Result<Probe, DbError> {
     let sentinel = format!(
         "The translation provider health probe {}",
         DbTime::now().millis()
     );
+    // Asked before it is paid for: whom the database takes for no admin gets no translation.
+    forget(&db, admin, &sentinel).await?;
     let t0 = DbTime::now().millis();
     let opts = BatchOpts {
         source: Some("health"),
@@ -133,13 +149,9 @@ async fn probe(db: Db, translator: Translator) -> Result<Probe, DbError> {
         .await?;
     // One text in, one out.
     let out = out.into_iter().next().unwrap_or_else(|| sentinel.clone());
-    let deleted = sqlx::query(r#"DELETE FROM "Translation" WHERE hash = $1 AND target = $2"#)
-        .bind(sha1(&sentinel))
-        .bind(PROBE_TARGET)
-        .execute(db.one_write())
-        .await;
+    let deleted = forget(&db, admin, &sentinel).await;
     if let Err(error) = deleted {
-        log_failure(&DbError::from(error), [("op", "i18nHealth.clearSentinel")]);
+        log_failure(&error, [("op", "i18nHealth.clearSentinel")]);
     }
     Ok(Probe {
         ok: out != sentinel,
@@ -174,8 +186,26 @@ fn unhandled(error: &dyn std::fmt::Display, method: &Method) -> Response {
     error_text(StatusCode::INTERNAL_SERVER_ERROR, "internal_error")
 }
 
+/// The probe goes on without us, and takes its row out.
+async fn in_time(
+    limit: Duration,
+    probe: impl Future<Output = Result<Probe, DbError>>,
+) -> Result<Probe, DbError> {
+    let late = |_| {
+        Ok(Probe {
+            ok: false,
+            ms: i64::try_from(limit.as_millis()).unwrap_or(i64::MAX),
+            result: "no answer in this time".to_owned(),
+        })
+    };
+    tokio::time::timeout(limit, probe)
+        .await
+        .unwrap_or_else(late)
+}
+
 async fn health(
     cx: &Cx,
+    admin: AdminSession,
     translator: impl FnOnce() -> Translator,
     hashes: &[String],
     query: &str,
@@ -183,8 +213,8 @@ async fn health(
     let coverage = coverage(&cx.db, hashes).await?;
     let probe = if asks_for_probe(query) {
         // A visitor who leaves now must not leave the sentinel's row behind.
-        let work = probe(cx.db.clone(), translator());
-        Some(cx.db.run_to_end(work).await?)
+        let work = probe(cx.db.clone(), translator(), admin);
+        Some(in_time(PROBE_WAIT, cx.db.run_to_end(work)).await?)
     } else {
         None
     };
@@ -200,6 +230,7 @@ async fn health(
 /// The part behind the gate.
 async fn answer(
     cx: &Cx,
+    admin: AdminSession,
     translator: impl FnOnce() -> Translator,
     hashes: Option<&[String]>,
     method: &Method,
@@ -208,8 +239,12 @@ async fn answer(
     let Some(hashes) = hashes else {
         return unhandled(&"ui-strings.json cannot be read", method);
     };
-    match health(cx, translator, hashes, query).await {
+    match health(cx, admin, translator, hashes, query).await {
         Ok(health) => Json(health).into_response(),
+        Err(error) if refused_as_no_admin(&error) => {
+            tracing::error!(op = "admin.i18n-health", "the database knows no such admin");
+            error_text(StatusCode::FORBIDDEN, "Forbidden")
+        }
         Err(error) => unhandled(&error, method),
     }
 }
@@ -237,9 +272,7 @@ async fn get_i18n_health(cx: Cx, shared: Arc<Shared>, request: Request) -> Respo
     let visitor: Option<IpAddr> = visitor.and_then(|ClientIp(ip)| ip.parse().ok());
     let caller = Caller::new(&cx, http, request.headers(), visitor);
     // Cookies only: a token in a header opens nothing.
-    let mut response = if caller.admin().await.is_none() {
-        error_text(StatusCode::FORBIDDEN, "Forbidden")
-    } else {
+    let mut response = if let Some(admin) = caller.admin_session().await {
         let translator = || {
             shared
                 .translator
@@ -247,7 +280,10 @@ async fn get_i18n_health(cx: Cx, shared: Arc<Shared>, request: Request) -> Respo
                 .clone()
         };
         let query = request.uri().query().unwrap_or("");
-        answer(&cx, translator, HASHES.as_deref(), request.method(), query).await
+        let method = request.method();
+        answer(&cx, admin, translator, HASHES.as_deref(), method, query).await
+    } else {
+        error_text(StatusCode::FORBIDDEN, "Forbidden")
     };
     // A renewed or ended session reaches the browser whatever is answered.
     for cookie in caller.take_set_cookies() {

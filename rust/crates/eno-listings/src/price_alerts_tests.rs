@@ -3,6 +3,7 @@
 
 use eno_db::{DbConfig, DbErrorKind, RoleCheck};
 use serde::Deserialize;
+use serde_json::Value;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 
 use super::*;
@@ -145,20 +146,13 @@ async fn answers_and_writes_as_typescript() {
 
 #[test]
 fn only_an_on_under_the_words_of_today_counts() {
-    let on = |action: &str, detail: Value| {
-        let action = action.to_owned();
-        Switch { action, detail }.is_on()
+    let on = |action: &str, notice: Option<&str>| {
+        let (action, notice) = (action.to_owned(), notice.map(str::to_owned));
+        Switch { action, notice }.is_on()
     };
-    assert!(on(PRICE_ALERTS_ON, json!({ "notice": "2026-11-18" })));
-    assert!(!on(PRICE_ALERTS_OFF, json!({ "notice": "2026-11-18" })));
-    for detail in [
-        json!({}),
-        json!(null),
-        json!({ "notice": 1 }),
-        json!({ "notice": "2026-01-01" }),
-        json!(["2026-11-18"]),
-        json!("2026-11-18"),
-    ] {
-        assert!(!on(PRICE_ALERTS_ON, detail));
+    assert!(on(PRICE_ALERTS_ON, Some("2026-11-18")));
+    assert!(!on(PRICE_ALERTS_OFF, Some("2026-11-18")));
+    for notice in [None, Some(""), Some("1"), Some("2026-01-01")] {
+        assert!(!on(PRICE_ALERTS_ON, notice));
     }
 }

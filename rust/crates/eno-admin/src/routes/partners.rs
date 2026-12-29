@@ -17,8 +17,8 @@ use axum::{
 };
 use eno_base::partner_leads::{Count, LeadStatus, Moved, count_new_leads, move_lead};
 use eno_core::{cx::Cx, supabase_server_fetch::SupabaseHttp};
-use eno_guard::{ClientIp, Json, bare_500, error_text, exports, read_json_within};
-use eno_session::admin::Caller;
+use eno_guard::{ClientIp, Json, bare_500, error_text, exports, only_get, read_json_within};
+use eno_session::admin::{Caller, refused_as_no_admin};
 use js_compat::text::utf16_len;
 use serde_json::Value;
 
@@ -38,6 +38,13 @@ pub fn routes() -> Router<Cx> {
         "/api/admin/partners",
         exports().get(get).patch(patch).done(),
     )
+}
+
+/// Only the badge: moving a lead stays with Next.
+pub fn reads() -> Router<Cx> {
+    let auth = Auth::default();
+    let get = async move |State(cx): State<Cx>, request: Request| get(cx, &auth, request).await;
+    Router::new().route("/api/admin/partners", only_get(get))
 }
 
 /// None: these settings give no client of the auth server, where TypeScript throws.
@@ -77,16 +84,19 @@ async fn get(cx: Cx, auth: &Auth, request: Request) -> Response {
     let Some(caller) = caller(&cx, auth, &request) else {
         return bare_500();
     };
-    let answer = if caller.admin_for_count().await.is_none() {
-        refuse(StatusCode::FORBIDDEN, "Forbidden")
-    } else {
-        match count_new_leads(&cx.db).await {
+    let answer = match caller.admin_session_for_count().await {
+        None => refuse(StatusCode::FORBIDDEN, "Forbidden"),
+        Some(admin) => match count_new_leads(&cx.db, admin.id, admin.session).await {
             Ok(new_leads) => no_store(Json(Count { new_leads }).into_response()),
+            Err(error) if refused_as_no_admin(&error) => {
+                tracing::error!(op = "admin.partners", "the database knows no such admin");
+                refuse(StatusCode::FORBIDDEN, "Forbidden")
+            }
             Err(error) => {
                 tracing::error!(%error, op = "admin.partners", "the leads were not counted");
                 bare_500()
             }
-        }
+        },
     };
     with_cookies(&caller, answer)
 }

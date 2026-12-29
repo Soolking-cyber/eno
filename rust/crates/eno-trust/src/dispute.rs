@@ -581,9 +581,8 @@ async fn tell(cx: &Cx, to: Uuid, report: &str, notice: Notice) -> Result<(), DbE
     let Some(Words { title, body }) = COPY.get(&notice) else {
         return Ok(());
     };
-    let locale =
-        sqlx::query_scalar::<_, Option<String>>(r#"SELECT locale FROM "Profile" WHERE id = $1"#);
-    let locale = locale.bind(to).fetch_optional(&cx.db).await?.flatten();
+    let locale = sqlx::query_scalar::<_, Option<String>>("SELECT public.language_of($1)");
+    let locale = locale.bind(to).fetch_one(&cx.db).await?;
     // `pickLocale`
     let (title, body) = if locale.as_deref() == Some("vi") {
         (&title.vi, &body.vi)

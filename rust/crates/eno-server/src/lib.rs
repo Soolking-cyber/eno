@@ -1,5 +1,6 @@
 //! The eno.vn axum service. Routes are added one group at a time; nginx decides which paths reach this process.
 
+mod admin_reads;
 mod counters;
 mod documents;
 mod health;
@@ -25,6 +26,7 @@ use eno_guard::{Guard, Secret, Settings, as_next_sends, guard, not_here};
 use tower::Layer;
 use tower_http::catch_panic::CatchPanicLayer;
 
+pub use admin_reads::{AdminReads, admin_reads};
 pub use counters::{Counters, counters};
 pub use health::probe;
 pub use own_reads::{OwnReads, own_reads};
@@ -113,6 +115,7 @@ pub struct Pilot {
     reads: public_reads::Settings,
     counters: Option<Counters>,
     own: Option<OwnReads>,
+    admin: Option<AdminReads>,
     uploads: Option<Uploads>,
     timers: Option<Timers>,
 }
@@ -135,6 +138,7 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
         reads: public_reads::Settings::new(&var),
         counters: counters::or_none(&var),
         own: own_reads::or_none(&var),
+        admin: admin_reads::or_none(&var),
         uploads: uploads::or_none(&var),
         timers: timers::or_none(&var),
     })
@@ -176,6 +180,9 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
         }
         if let Some(own) = pilot.own {
             ported = ported.merge(own.routes(db));
+        }
+        if let Some(admin) = pilot.admin {
+            ported = ported.merge(admin.routes(db));
         }
         if let Some(uploads) = pilot.uploads {
             ported = ported.merge(uploads.routes(db));

@@ -1495,9 +1495,10 @@ class Routes(unittest.TestCase):
         asks = 'probe = "/api/demo?probe=1"'
         guest = good.replace(asks, asks + '\nprobe_status = 401\nprobe_has = "auth"')
         self.assertEqual(self.tool("probes", "demo", routes=guest).stdout.splitlines()[0], "GET /api/demo?probe=1 401 auth")
+        self.assertEqual(self.tool("probes", "demo", routes=guest.replace("401", "403")).stdout.splitlines()[0], "GET /api/demo?probe=1 403 auth")
         for wrong in (guest.replace("401", "500"), guest.replace("401", '"401"'), guest.replace('probe_has = "auth"', "")):
             with self.subTest(wrong):
-                self.assertIn("`probe_status` is 401", self.tool("list", routes=wrong).stderr)
+                self.assertIn("`probe_status` is 401 or 403", self.tool("list", routes=wrong).stderr)
         # A single file outside those roots is taken by its whole address only.
         self.assertEqual(self.tool("list", routes=good.replace('"/api/demo",', '"/api/demo", "/robots.txt",')).returncode, 0)
         for other in ('"/robots.txt.bak",', '"/app/x",', '"/md/home",'):
@@ -1507,6 +1508,11 @@ class Routes(unittest.TestCase):
         beside = good.replace('"/api/demo/{id}/x"', '"/api/geocode/{what}"')
         self.assertIn("/api/geocode/search", self.tool("list", routes=beside).stderr)
         self.assertEqual(self.tool("list", routes=beside.replace('"/api/geocode/{what}"', NEXT_GEOCODE)).returncode, 0)
+        # Not where they answer none of the group's methods; a file that hands its methods on may answer any.
+        taken = '[[group]]\nname = "d"\nowner = "x"\non = false\nmethods = ["DELETE"]\npaths = ["/api/notifications/{id}"]\n'
+        self.assertEqual(self.tool("list", routes=taken).returncode, 0)
+        self.assertIn("/api/notifications/read", self.tool("list", routes=taken.replace('"DELETE"', '"DELETE", "POST"')).stderr)
+        self.assertIn("/api/mcp/ads", self.tool("list", routes=taken.replace("notifications", "mcp")).stderr)
         self.assertIn("no such group", self.tool("map", "--on", "nope").stderr)
 
     def test_a_pattern_may_be_a_part_of_a_name(self):

@@ -100,22 +100,31 @@ def check(group):
             re.compile(has)
         except re.error as error:
             raise Refused(f"{name}: `probe_has` {has!r} is no expression: {error}")
-    if "probe_status" in group and (group["probe_status"] != 401 or probe is None or has is None):
-        raise Refused(f"{name}: `probe_status` is 401, the refusal of a guest, beside a probe and the words of `probe_has`; without it 200")
+    if "probe_status" in group and (group["probe_status"] not in (401, 403) or probe is None or has is None):
+        raise Refused(f"{name}: `probe_status` is 401 or 403, the refusal of a guest, beside a probe and the words of `probe_has`; without it 200")
     if not probes(group):
         raise Refused(f"{name}: no request could prove that a switch worked")
 
 
-def beside(paths):
-    """Next's own routes that a `{…}` of these paths would take with it. Rust would answer 404 for them, and nginx does not go on to
-    Next after a 404."""
+def answers(file):
+    """The methods a route file of Next's answers. One written in a way this does not read answers all of them."""
+    text = file.read_text(encoding="utf-8")
+    if re.search(r"^export\s*[{*]", text, re.M):
+        return METHODS
+    found = set(re.findall(r"^export\s+(?:const|let|(?:async\s+)?function)\s+([A-Z]+)\b", text, re.M)) & METHODS
+    return (found | READS if "GET" in found else found) or METHODS
+
+
+def beside(paths, methods):
+    """Next's own routes that a `{…}` of these paths would take with it, for a method they answer. Rust would answer 404 for them, and nginx
+    does not go on to Next after a 404."""
     app = REPO / "src/app"
     # `listings-{k}.xml` is a part of Next's `[file]`.
     plain = {"/" + "/".join("{}" if around(s) else s for s in segments(path)) for path in paths}
     found = set()
     for file in app.glob("**/route.ts*"):
         route = "/" + "/".join("{}" if s.startswith("[") else s for s in file.parent.relative_to(app).parts if not s.startswith("("))
-        if route not in plain and any(overlap(route, path) for path in paths if "{" in path):
+        if route not in plain and any(overlap(route, path) for path in paths if "{" in path) and answers(file).intersection(methods):
             found.add(route)
     return sorted(found)
 
@@ -125,7 +134,7 @@ def load(file):
     taken = []
     for group in groups:
         check(group)
-        if missed := beside(group["paths"]):
+        if missed := beside(group["paths"], group["methods"]):
             raise Refused(f"{group['name']}: its patterns also take {', '.join(missed)}: port and list them in this group, or leave the pattern out")
         for method in group["methods"]:
             for path in group["paths"]:

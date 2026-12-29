@@ -35,7 +35,7 @@ use eno_core::{
 use eno_db::{Db, DbError, DbTime, TxOptions};
 use eno_guard::{ClientIp, Limit, RateLimiter, exports, read_bytes};
 use eno_session::admin::Caller;
-use eno_trust::compliance_audit::{ActorType, AuditInput, SubjectType, append_audit};
+use eno_trust::compliance_audit::{self as audit, SubjectType, append_choice};
 use js_compat::{json, number, text};
 use serde_json::{Value, json};
 
@@ -234,24 +234,22 @@ async fn append(
                 .bind(LOCK_TIMEOUT)
                 .execute(&mut **tx)
                 .await?;
-            append_audit(tx, entry(actor.as_deref(), &subject, &detail)).await
+            append_choice(tx, entry(actor.as_deref(), &subject, &detail)).await
         })
     })
     .await
 }
 
 /// `tiktok_consent_record` finds the rows by `subject_type`, `subject_id` and `action`.
-fn entry<'a>(actor: Option<&'a str>, subject: &'a str, detail: &'a Value) -> AuditInput<'a> {
-    AuditInput {
-        actor_type: ActorType::User,
-        actor_id: actor,
-        // On purpose: the log has to prove what was agreed to and when, not where the person was.
-        actor_ip: None,
+///
+/// On purpose without the visitor's address: the log has to prove what was agreed to and when, not where the person was.
+fn entry<'a>(actor: Option<&'a str>, subject: &'a str, detail: &'a Value) -> audit::Choice<'a> {
+    audit::Choice {
+        actor,
         action: "consent.recorded",
         subject_type: SubjectType::Consent,
-        subject_id: subject,
+        subject,
         detail,
-        legal_basis: None,
     }
 }
 

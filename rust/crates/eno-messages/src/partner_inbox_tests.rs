@@ -35,6 +35,13 @@ fn worlds() -> Value {
     serde_json::from_str(&recorded).unwrap()
 }
 
+/// Recorded without sessions: the database of these tests takes anybody for an admin.
+const ADMIN: AdminSession = AdminSession {
+    id: Uuid::nil(),
+    session: None,
+};
+const ANY_ADMIN: &str = "CREATE OR REPLACE FUNCTION public.want_admin(who uuid, session uuid) RETURNS void LANGUAGE sql AS 'SELECT'";
+
 async fn database() -> (Db, PgConnection) {
     let url = std::env::var("SHARED_LIB_37_DB").unwrap();
     assert!(url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"));
@@ -43,6 +50,8 @@ async fn database() -> (Db, PgConnection) {
     // One test at a time on these tables, until the connection closes.
     let lock = sqlx::query("SELECT pg_advisory_lock(37)");
     lock.execute(&mut sql).await.unwrap();
+    let any = sqlx::query(ANY_ADMIN);
+    any.execute(&mut sql).await.unwrap();
     (db, sql)
 }
 
@@ -78,7 +87,7 @@ async fn counts_as_typescript_on_the_same_rows() {
             serde_json::from_value(world["hidden"].clone()).unwrap();
         hidden_threads += hidden.len();
         let (shops, hidden): (Vec<String>, Vec<String>) = hidden.into_iter().unzip();
-        let counts = count(&db, sellers, &shops, &hidden).await.unwrap();
+        let counts = count(&db, ADMIN, sellers, &shops, &hidden).await.unwrap();
         chats += counts.unread_chats;
         let counts = js_compat::json::stringify(&counts).unwrap();
         assert_eq!(Value::from(counts), world["counts"]);
@@ -115,7 +124,7 @@ async fn the_whole_count_as_typescript_on_the_same_rows() {
     let mut run = 0;
     for world in recorded["worlds"].as_array().unwrap() {
         fill(&mut sql, &recorded, world).await;
-        let counts = partner_inbox_counts(&ctx).await.unwrap();
+        let counts = partner_inbox_counts(&ctx, ADMIN).await.unwrap();
         let counts = js_compat::json::stringify(&counts).unwrap();
         assert_eq!(Value::from(counts), world["counts"]);
         run += 1;

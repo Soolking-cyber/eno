@@ -15,10 +15,6 @@ use crate::compliance_identity_holds::edition_scope;
 
 use crate::user_blocks::blocked_conversation_ids;
 
-/// `liveForSeller()`: a thread the seller deleted counts again once somebody writes in it.
-pub const LIVE_FOR_SELLER_SQL: &str =
-    r#"("sellerDeletedAt" IS NULL OR "lastMessageAt" > "sellerDeletedAt")"#;
-
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 pub struct UnreadTotals {
     pub notifications: i64,

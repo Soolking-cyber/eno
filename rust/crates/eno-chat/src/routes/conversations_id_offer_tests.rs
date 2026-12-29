@@ -325,8 +325,8 @@ async fn a_long_body() {
     run(&mut owner, BASE.to_owned()).await;
     let body = |spaces: usize| format!("{}{YES}", " ".repeat(spaces));
     for (spaces, expected) in [
-        (BODY_CAP - YES.len(), (403, r#"{"error":"forbidden"}"#)),
-        (BODY_CAP, (400, r#"{"error":"bad_request"}"#)),
+        (JSON_BODY_CAP - YES.len(), (403, r#"{"error":"forbidden"}"#)),
+        (JSON_BODY_CAP, (413, r#"{"error":"payload_too_large"}"#)),
     ] {
         let (status, _, answer) = send(&cx, Method::POST, OFFER, Some(X), &[], body(spaces)).await;
         assert_eq!((status, &*answer), expected);

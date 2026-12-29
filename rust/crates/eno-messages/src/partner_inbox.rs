@@ -9,7 +9,8 @@ use std::{collections::HashMap, sync::LazyLock};
 use eno_base::eno_run_partners::{eno_run_partner_sql, is_eno_run_partner};
 use eno_core::cx::Cx;
 use eno_db::{Db, DbError};
-use eno_trust::{unread::LIVE_FOR_SELLER_SQL, user_blocks::blocked_conversation_ids};
+use eno_session::admin::AdminSession;
+use eno_trust::user_blocks::blocked_conversation_ids;
 use serde::{Deserialize, Serialize};
 use sqlx::AssertSqlSafe;
 use uuid::Uuid;
@@ -102,11 +103,11 @@ pub async fn partner_inbox_sellers(db: &Db) -> Result<Vec<InboxSeller>, DbError>
     Ok(sellers)
 }
 
-/// `partnerInboxCounts`
+/// `partnerInboxCounts`. The database counts, for this session of an admin.
 ///
 /// # Errors
-/// Those of the database: never a count with a shop missing.
-pub async fn partner_inbox_counts(ctx: &Cx) -> Result<PartnerInbox, DbError> {
+/// Those of the database, which may know no such session: never a count with a shop missing.
+pub async fn partner_inbox_counts(ctx: &Cx, admin: AdminSession) -> Result<PartnerInbox, DbError> {
     let sellers = partner_inbox_sellers(&ctx.db).await?;
     // Threads with people the owner blocked, which the shop's own inbox does not show either.
     let (mut shops, mut hidden) = (Vec::new(), Vec::new());
@@ -120,12 +121,13 @@ pub async fn partner_inbox_counts(ctx: &Cx) -> Result<PartnerInbox, DbError> {
             }
         }
     }
-    count(&ctx.db, sellers, &shops, &hidden).await
+    count(&ctx.db, admin, sellers, &shops, &hidden).await
 }
 
 /// `hidden[i]` is a thread that `shops[i]` does not see.
 async fn count(
     db: &Db,
+    admin: AdminSession,
     sellers: Vec<InboxSeller>,
     shops: &[String],
     hidden: &[String],
@@ -133,19 +135,17 @@ async fn count(
     if sellers.is_empty() {
         return Ok(sum(Vec::new()));
     }
-    let sql = format!(
-        r#"SELECT "sellerId", count(*), sum("sellerUnread") FROM "Conversation"
-           WHERE "sellerId" = ANY($1::text[]) AND "sellerUnread" > 0 AND {LIVE_FOR_SELLER_SQL}
-             AND ("sellerId", id) NOT IN (SELECT * FROM unnest($2::text[], $3::text[]))
-           GROUP BY "sellerId""#
-    );
     let ids: Vec<&str> = sellers.iter().map(|s| s.id.as_str()).collect();
-    let counted: Vec<(String, i64, i64)> = sqlx::query_as(AssertSqlSafe(sql))
-        .bind(ids)
-        .bind(shops)
-        .bind(hidden)
-        .fetch_all(db)
-        .await?;
+    let counted: Vec<(String, i64, i64)> = sqlx::query_as(
+        "SELECT shop, chats, messages FROM public.admin_waiting_chats($1, $2, $3, $4, $5)",
+    )
+    .bind(admin.id)
+    .bind(admin.session)
+    .bind(ids)
+    .bind(shops)
+    .bind(hidden)
+    .fetch_all(db)
+    .await?;
     let counted: HashMap<String, (i64, i64)> = counted
         .into_iter()
         .map(|(id, chats, messages)| (id, (chats, messages)))

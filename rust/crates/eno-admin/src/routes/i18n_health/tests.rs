@@ -28,6 +28,13 @@ const QUERIES: &str =
     include_str!("../../../tests/fixtures/area-admin-i18n-health-1-queries.jsonl");
 const PCT: &str = include_str!("../../../tests/fixtures/area-admin-i18n-health-1-pct.jsonl");
 
+/// Recorded without sessions: the tests that ask a database let [`ADMIN`] in there.
+const ADMIN: AdminSession = AdminSession {
+    id: uuid::Uuid::nil(),
+    session: None,
+};
+const ANY_ADMIN: &str = "CREATE OR REPLACE FUNCTION public.want_admin(who uuid, session uuid) RETURNS void LANGUAGE sql AS 'SELECT'";
+
 fn lines(text: &str) -> impl Iterator<Item = Value> {
     text.lines().map(|line| serde_json::from_str(line).unwrap())
 }
@@ -106,7 +113,15 @@ async fn a_count_that_fails_is_the_500_of_route() {
     let cx = cx("postgresql://postgres@127.0.0.1:9/none", &[]);
     let translator = || -> Translator { unreachable!("no probe after a failed count") };
     let hashes = [sha1("a")];
-    let response = answer(&cx, translator, Some(&hashes), &Method::GET, "probe=1").await;
+    let response = answer(
+        &cx,
+        ADMIN,
+        translator,
+        Some(&hashes),
+        &Method::GET,
+        "probe=1",
+    )
+    .await;
     let expected = (500, r#"{"error":"internal_error"}"#.to_owned());
     assert_eq!(read(response).await, expected);
 }
@@ -114,7 +129,24 @@ async fn a_count_that_fails_is_the_500_of_route() {
 #[tokio::test]
 async fn a_probe_without_the_cache_is_an_error() {
     let cx = cx("postgresql://postgres@127.0.0.1:9/none", &[]);
-    assert!(probe(cx.db.clone(), new_translator(&cx)).await.is_err());
+    assert!(
+        probe(cx.db.clone(), new_translator(&cx), ADMIN)
+            .await
+            .is_err()
+    );
+}
+
+#[tokio::test]
+async fn a_probe_that_takes_too_long_is_an_answer() {
+    let limit = Duration::from_millis(20);
+    let late = in_time(limit, std::future::pending()).await.unwrap();
+    assert_eq!((late.ok, late.ms), (false, 20));
+    let done = Probe {
+        ok: true,
+        ms: 1,
+        result: "x".to_owned(),
+    };
+    assert!(in_time(limit, async { Ok(done) }).await.unwrap().ok);
 }
 
 /// A stand-in for Azure on this machine, as the recording's.
@@ -262,6 +294,7 @@ async fn the_answers_of_typescript() {
             ("AZURE_TRANSLATOR_ENDPOINT", endpoint.clone()),
         ];
         let cx = cx(&url, &settings);
+        run(&cx.db, ANY_ADMIN).await;
         let mut cases = lines(recording);
         let head = cases.next().unwrap();
         let hashes: Vec<String> = head["strings"]
@@ -288,7 +321,7 @@ async fn the_answers_of_typescript() {
             let query = query.strip_prefix('?').unwrap_or(query);
             // A new one each time: a bench of the case before would skip the stand-in.
             let translator = || new_translator(&cx);
-            let response = answer(&cx, translator, Some(&hashes), &Method::GET, query).await;
+            let response = answer(&cx, ADMIN, translator, Some(&hashes), &Method::GET, query).await;
             let (status, body) = read(response).await;
             let mut expected = case["body"].as_str().unwrap().to_owned();
             if case["mode"] == "cut" {
@@ -323,7 +356,7 @@ async fn the_answers_of_typescript() {
         run(&cx.db, statement).await;
     }
     azure.mode.lock().unwrap().clear();
-    let found = probe(cx.db.clone(), new_translator(&cx)).await;
+    let found = probe(cx.db.clone(), new_translator(&cx), ADMIN).await;
     run(&cx.db, r#"DROP TRIGGER refuse_delete ON "Translation""#).await;
     assert!(found.unwrap().ok);
     assert_eq!(rows(&cx.db).await, 1);

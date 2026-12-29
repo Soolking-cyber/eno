@@ -4,7 +4,9 @@ use axum::{
     http::{Request, StatusCode},
 };
 use eno_guard::Guard;
-use eno_server::{BUILD_SHA, Pilot, app, counters, database, own_reads, pilot, settings, uploads};
+use eno_server::{
+    BUILD_SHA, Pilot, admin_reads, app, counters, database, own_reads, pilot, settings, uploads,
+};
 use tower::ServiceExt;
 
 const SECRET: &str = "s3cret";
@@ -112,7 +114,7 @@ fn everything() -> axum::Router {
     let env = |name: &str| match name {
         "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
-        "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
+        "NODE_ENV" => Some("production".to_owned()),
         _ => uploads_env(name),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
@@ -258,9 +260,13 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
         assert_eq!(answer.headers()["cache-control"], "private, no-store");
         let got = to_bytes(answer.into_body(), 4096).await.unwrap();
         assert_eq!(got, body, "{path}");
+        let written = OWN_WRITES.iter().filter(|(own, ..)| *own == path);
+        let written: Vec<_> = written.map(|(_, _, method, _)| *method).collect();
         for method in ["POST", "PUT", "PATCH", "DELETE"] {
-            let refused = ask(everything(), method, path).await;
-            assert_eq!(refused.status(), 405, "{method} {path}");
+            if !written.contains(&method) {
+                let refused = ask(everything(), method, path).await;
+                assert_eq!(refused.status(), 405, "{method} {path}");
+            }
         }
     }
     let with = |missing: &'static str, empty: &'static str| {
@@ -272,6 +278,15 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
         }
     };
     assert!(own_reads(with("", "")).is_ok());
+    // A server that is not the live one records no choice, so it does not say that it did.
+    let db = database(|name| {
+        (name == "ENO_RS_DATABASE_URL").then(|| "postgres://eno_rust@127.0.0.1:1/x".to_owned())
+    });
+    let other = app(guard(), pilot(with("", "")).unwrap(), db.unwrap()).unwrap();
+    for (path, expected) in [("/api/consent", 404), ("/api/feedback", 405)] {
+        let there = ask(other.clone(), "PROBE", path).await;
+        assert_eq!(there.status(), expected, "{path}");
+    }
     let nobodys = own_reads(with("", "HIDDEN_DESK_OWNER_EMAILS"))
         .err()
         .unwrap();
@@ -291,12 +306,49 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
             (name == "ENO_RS_DATABASE_URL").then(|| "postgres://eno_rust@127.0.0.1:1/x".to_owned())
         });
         let half = app(guard(), pilot(with(missing, "")).unwrap(), db.unwrap()).unwrap();
-        for (path, ..) in paths {
+        let writes = OWN_WRITES.iter().map(|(path, ..)| *path);
+        for path in paths.iter().map(|(path, ..)| *path).chain(writes) {
             let there = ask(half.clone(), "PROBE", path).await;
             assert_eq!(there.status(), StatusCode::NOT_FOUND, "{path}");
         }
         let still = ask(half, "PROBE", "/api/translate").await;
         assert_eq!(still.status(), StatusCode::METHOD_NOT_ALLOWED);
+    }
+}
+
+/// Without a setting nobody would be an admin here, so then none of them is.
+#[tokio::test]
+async fn the_reads_of_the_admin_pages_are_here_with_all_their_settings_or_not_at_all() {
+    let paths = ["partner-inbox", "partners", "brands", "i18n-health"];
+    let paths = paths.map(|name| format!("/api/admin/{name}"));
+    for path in &paths {
+        let answer = ask(everything(), "GET", path).await;
+        assert_eq!(answer.status(), StatusCode::FORBIDDEN, "{path}");
+        assert_eq!(answer.headers()["cache-control"], "private, no-store");
+        let got = to_bytes(answer.into_body(), 4096).await.unwrap();
+        assert_eq!(got, r#"{"error":"Forbidden"}"#, "{path}");
+        for method in ["POST", "PUT", "PATCH", "DELETE"] {
+            let refused = ask(everything(), method, path).await;
+            assert_eq!(refused.status(), 405, "{method} {path}");
+        }
+    }
+    let half = |name: &str| {
+        (name != "ADMIN_EMAILS")
+            .then(|| counters_env(name))
+            .flatten()
+    };
+    assert!(
+        admin_reads(half)
+            .err()
+            .is_some_and(|e| e.contains("ADMIN_EMAILS"))
+    );
+    let db = database(|name| {
+        (name == "ENO_RS_DATABASE_URL").then(|| "postgres://eno_rust@127.0.0.1:1/x".to_owned())
+    });
+    let half = app(guard(), pilot(half).unwrap(), db.unwrap()).unwrap();
+    for path in &paths {
+        let there = ask(half.clone(), "PROBE", path).await;
+        assert_eq!(there.status(), StatusCode::NOT_FOUND, "{path}");
     }
 }
 
@@ -549,6 +601,78 @@ const WRITES: [&str; 12] = [
     "/api/upload/video/complete",
 ];
 
+/// What a signed-in person writes: the methods of the address, one that writes, and what a guest reads.
+const OWN_WRITES: [(&str, &str, &str, u16); 13] = [
+    (
+        "/api/saved-listings",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/saved-listings/price-alerts",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/notifications",
+        "DELETE, GET, HEAD, OPTIONS",
+        "DELETE",
+        401,
+    ),
+    ("/api/notifications/{id}", "DELETE, OPTIONS", "DELETE", 401),
+    ("/api/notifications/read", "OPTIONS, POST", "POST", 401),
+    // A guest may send one: the limit refuses, because there is no database.
+    ("/api/feedback", "OPTIONS, POST", "POST", 429),
+    ("/api/consent", "OPTIONS, POST", "POST", 204),
+    (
+        "/api/conversations/{id}/typing",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    // Its GET is Next's.
+    ("/api/conversations/{id}", "DELETE, OPTIONS", "DELETE", 401),
+    (
+        "/api/conversations/{id}/messages/{mid}",
+        "DELETE, OPTIONS",
+        "DELETE",
+        401,
+    ),
+    (
+        "/api/conversations/{id}/offer",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    ("/api/report", "OPTIONS, POST", "POST", 401),
+    ("/api/report/appeal", "OPTIONS, POST", "POST", 401),
+];
+
+/// Another website is refused before the route runs, and a guest before anything is written.
+#[tokio::test]
+async fn an_own_write_is_guarded_and_refuses_a_guest() {
+    let app = everything();
+    for (path, allow, method, guest) in OWN_WRITES {
+        for asked in ["OPTIONS", "PROBE"] {
+            let answer = ask(app.clone(), asked, path).await;
+            assert_eq!(answer.headers()["allow"], allow, "{asked} {path}");
+        }
+        let foreign = Request::builder().method(method).uri(path);
+        let foreign = foreign
+            .header("host", "eno.vn")
+            .header("x-eno-edge", SECRET)
+            .header("origin", "https://probe.invalid")
+            .body(Body::empty());
+        let answer = app.clone().oneshot(foreign.unwrap()).await.unwrap();
+        assert_eq!(answer.status(), StatusCode::FORBIDDEN, "{path}");
+        let answer = ask(app.clone(), method, path).await;
+        assert_eq!(answer.status(), guest, "{path}");
+        assert_eq!(answer.headers()["cache-control"], "private, no-store");
+    }
+}
+
 /// What Next adds to a route handler, as read from the running TypeScript server.
 #[tokio::test]
 async fn a_ported_route_answers_methods_and_compression_as_next_does() {
@@ -556,7 +680,7 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch";
     let app = everything();
     for path in ported() {
-        if WRITES.contains(&path) {
+        if WRITES.contains(&path) || OWN_WRITES.iter().any(|(own, ..)| *own == path) {
             continue;
         }
         // The root of the partner API gives every other method a 404 of its own.

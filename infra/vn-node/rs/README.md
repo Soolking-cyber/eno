@@ -54,7 +54,7 @@ asks for the flag, then `on = false`. `health` needs no flag: it is Rust's own a
 method nobody uses must have an `Allow` with the methods the route really has (`exports()` in eno-guard writes it); a method that is missing
 there cannot be switched on.
 A group's `probe_has` in `routes.toml` is an expression for `grep -E` that a line of the probe's answer must match (header lines with
-lower-case names, then the body). A route that refuses a guest has `probe_status = 401` beside it: a probe has no session. `on` asks the container for it before the switch and nginx after it. Everything else looks only
+lower-case names, then the body). A route that refuses a guest has `probe_status = 401` (or `403`, an admin's) beside it: a probe has no session. `on` asks the container for it before the switch and nginx after it. Everything else looks only
 at who answers: a release and its rollback (is the new slot asked first?), `off` and `all-off`. A fault of an outside service or of the
 database stops none of them, and none of them needs python3 or `routes.toml`. A slot whose release is older than the live rules is moved to all
 the same, with a warning.
@@ -110,7 +110,19 @@ rights of `grants.toml`, and before them `scripts/rust-login-own-rows.sql`, run 
   container), `ENO_INTERNAL_SECRET`, `ADMIN_EMAILS`, `HIDDEN_DESK_OWNER_EMAILS`, `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_ENO_EDITION`,
   `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`;
 - as Next has them, absent there, absent here: `SUPABASE_INTERNAL_FETCH`, `NEXT_PUBLIC_APP_REVIEW_GATES`, `MARKETPLACE_ALLOWED_OWNER_EMAILS`,
-  `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `ITINERARY_THREADS_ENABLED`, `VISA_THREADS_ENABLED`.
+  `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `ITINERARY_THREADS_ENABLED`, `VISA_THREADS_ENABLED`, `NODE_ENV`.
+
+What a signed-in person writes (`saved-listings-write`, `notifications-read`, `notifications-delete`, `feedback`, `price-alerts`, `consent`, `typing`,
+`conversation-hide`, `message-unsend`, `report`, `report-appeal`, `offer-answer`) is mounted with those reads and under the same settings;
+`consent` also needs `NODE_ENV=production`, or `on` refuses it. Before the first `on`, in this order: Next with `/api/internal/push`, then
+`scripts/rust-login-own-writes.sql`, run as `postgres`, then `role.mjs --apply`. No key of a push service belongs in the settings file: Next sends every push, handed over once after the commit. `consent` answers 204 whatever became of the
+choice: after its `on`, make one choice and look for its line (`consent.recorded`) in `compliance_audit`.
+
+What the admin pages read (`admin-partner-inbox`, `admin-partners`, `admin-brands`, `admin-i18n-health`) wants the settings of the reads above and those of
+`translate`. Before the first `on`: `scripts/rust-login-admin.sql`, run as `postgres` with `ADMIN_EMAILS` in its environment as the Next container has it
+(it prints how many addresses it holds), then `role.mjs --apply`. **After every change of `ADMIN_EMAILS` run it again**: the list in the
+database is asked too for the two numbers of partners and for the probe. Somebody whom only the setting names gets 403 for them, and the log says
+`the database knows no such admin`; who left the setting is refused everywhere. `?probe=1` of `i18n-health` pays for one translation. The other routes under `/api/admin` stay with Next.
 
 ⛔ **Before the first `on` of `translate`:** the server's `eno-rs-location.conf` and `eno-rs-route.conf` must be the ones with
 `@eno_rs_write`, with `../nginx/eno-times.conf` in `conf.d` (writes have 240 s; a translation can take longer than the 15 s of a read). Then compare its answers with Next's, a few paid

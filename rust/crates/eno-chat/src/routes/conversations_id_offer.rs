@@ -25,7 +25,8 @@ use eno_core::{
 };
 use eno_db::DbError;
 use eno_guard::{
-    ApiError, ClientIp, ErrorCode, Json, Limit, code, enforce, exports, read_json_within,
+    ApiError, ClientIp, ErrorCode, JSON_BODY_CAP, Json, Limit, code, enforce, exports,
+    read_json_within,
 };
 use eno_messages::messages::{ConvoForSend, OfferAction, SendError, act_on_offer};
 use eno_oauth::agent_auth::Caller;
@@ -44,8 +45,6 @@ const OFFER_ACT: Limit = Limit {
     window_sec: 60,
     strict: false,
 };
-/// The largest body that is read.
-const BODY_CAP: usize = 10 << 20;
 
 /// The thread, its buyer and seller, its listing and that one's status.
 type Row = (String, Uuid, Option<Uuid>, Option<String>, Option<String>);
@@ -151,8 +150,8 @@ async fn by_person(
         .map_err(|_| Refusal::Failed(Error::Other("the account is no uuid".to_owned())))?;
     let caller = Caller::Person(me);
     admit(cx, &caller, request.headers()).await?;
-    let body = read_json_within(request, BODY_CAP).await;
-    let body = body.map_err(|_| ApiError::bad_request())?;
+    let body = read_json_within(request, JSON_BODY_CAP).await;
+    let body = body.map_err(|fault| fault.or(code!("bad_request")))?;
     answer_offer(cx, &caller, id, &body).await
 }
 

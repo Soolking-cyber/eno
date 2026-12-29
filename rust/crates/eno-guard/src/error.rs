@@ -1,5 +1,7 @@
 //! The answers of the shared `route()` wrapper (`src/lib/api/handler.ts`).
 
+use std::error::Error;
+
 use axum::{
     body::Bytes,
     extract::{FromRequest, Request},
@@ -171,7 +173,8 @@ impl BodyFault {
     }
 }
 
-/// The body of a request, of at most `most` bytes, whatever the layers around the route allow. A length named above it is refused unread.
+/// The body of a request, of at most `most` bytes, and never more than the guard lets through ([`JSON_BODY_CAP`] for most routes). A length
+/// named above it is refused unread.
 pub async fn read_bytes(request: Request, most: usize) -> Result<Bytes, BodyFault> {
     let named = request.headers().get(header::CONTENT_LENGTH);
     let named = named.and_then(|length| length.to_str().ok()?.parse::<u64>().ok());
@@ -181,9 +184,14 @@ pub async fn read_bytes(request: Request, most: usize) -> Result<Bytes, BodyFaul
     let body = Limited::new(request.into_body(), most);
     match body.collect().await {
         Ok(body) => Ok(body.to_bytes()),
-        Err(error) if error.is::<LengthLimitError>() => Err(BodyFault::TooLarge),
+        Err(error) if is_too_long(&*error) => Err(BodyFault::TooLarge),
         Err(_) => Err(BodyFault::CutOff),
     }
+}
+
+/// This reader's own limit, or the one the guard has put around every body.
+fn is_too_long(error: &(dyn Error + 'static)) -> bool {
+    error.is::<LengthLimitError>() || error.source().is_some_and(is_too_long)
 }
 
 /// [`read_bytes`] and then `JSON.parse`, by the one reader for all of the service, [`js_compat::json::parse_bytes`].
@@ -198,7 +206,7 @@ pub async fn read_json_within(request: Request, most: usize) -> Result<Value, Bo
     })
 }
 
-/// The JSON body of a request, of at most [`JSON_BODY_CAP`] bytes unless the route's `DefaultBodyLimit` says otherwise.
+/// The JSON body of a request, of at most [`JSON_BODY_CAP`] bytes or of what the guard lets through for this route.
 pub async fn read_json(request: Request) -> Result<Value, ApiError> {
     let bytes = Bytes::from_request(request, &())
         .await
