@@ -190,7 +190,7 @@ describe('the answer, line by line', () => {
 describe('refusals before the answer — the usual { error }, never a stream', () => {
   it('⛔ a session that is over → 409 session_over: unknown, malformed, another account\'s, past its deadline, unreadable', async () => {
     const other = (await startSession('staff-2'))!.id
-    const old = (await startSession('staff-1', Date.now() - 16 * 60_000))!.id
+    const old = (await startSession('staff-1', Date.now() - 61 * 60_000))!.id
     for (const s of ['A'.repeat(22), 'not a session id', other, old]) {
       const res = await send({ session: s })
       expect(res.status, s).toBe(409)

@@ -13,6 +13,7 @@ import { cn } from '@/lib/utils'
 import { streamTo16k } from '@/lib/classroom/wav'
 import { audioNeedsGesture } from '@/components/classroom/session/avatar-stage'
 import { bufferFromPcm16, decodeLine, partPlayer, pcmFromBase64, resamplePcm16 } from '@/components/classroom/session/voice'
+import { STARTED } from '@/lib/concierge/stale-page'
 import { useRecorder, type MicState } from '@/components/classroom/session/use-recorder'
 import { isFiller, openLiveStt, type LiveStt } from '@/components/classroom/session/live-stt'
 import { beginTrace, mark } from '@/components/classroom/session/trace'
@@ -65,7 +66,8 @@ const FACE_TALKOVER_GRACE_MS = 3_000
 const LIVE_CHUNK = 1_600
 const LIVE_WORDS_MS = 3_000
 const LIVE_TEXT_MAX_CHARS = 1_000
-/** Nobody spoke and nothing was said for this long: the window closes (an open listening stream is billed). */
+/** Nobody spoke and nothing was said for this long: the window closes (an open Soniox stream is billed; eno's own ears are not, and
+ *  with them it stays until the goodbye). */
 const IDLE_MS = 90_000
 const HISTORY_ITEMS = 12
 /** How long the start (the session, the opening's voice) may take. */
@@ -163,6 +165,8 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
   const endsAt = useRef(0)
   /** Live listening is still connecting (the first second or two after Start): words said now are not lost to a fault. */
   const liveConnecting = useRef(false)
+  /** eno's own ears are the ones listening (src/lib/concierge/own-ears.ts). */
+  const ownEars = useRef(false)
   const to16k = useRef<((f: Float32Array) => Int16Array) | null>(null)
   const pending16k = useRef<Int16Array[]>([])
   const awaitingWords = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -602,7 +606,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
       if (!s || ended.current) return
       if (performance.now() >= endsAt.current - 2_000) { closeWindow('session over'); return }
       const p = phaseRef.current
-      if ((p === 'listening' || p === 'connecting') && Date.now() - lastActivity.current > IDLE_MS) closeWindow('idle')
+      if ((p === 'listening' || p === 'connecting') && !ownEars.current && Date.now() - lastActivity.current > IDLE_MS) closeWindow('idle')
     }, 5_000)
     return () => clearInterval(t)
   }, [closeWindow])
@@ -666,6 +670,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
      */
     if (isNativeAppClient() && (!isNativeVoiceClient() || !framedByHost())) { toChat(); return }
     hapticTap()
+    document.documentElement.setAttribute(STARTED, '')
     setRefusal(null)
     beginTrace('start')
     const primed = modeRef.current === 'avatar' && !!stage.current?.prime()
@@ -712,7 +717,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
     setCaption(s.opening.text)
     /** eno's own ears (src/lib/concierge/own-ears.ts, the eno team's) that never opened, or broke: once, the session's next key is Soniox's. */
     let own = false
-    const askSoniox = () => { const ask = own && !ended.current; own = false; if (ask) hear(true); return ask }
+    const askSoniox = () => { const ask = own && !ended.current; own = false; ownEars.current = false; if (ask) { touch(); hear(true) } return ask }
     const hear = (instead: boolean) => { liveConnecting.current = true; void openLiveStt({
       grant: (signal) => fetch('/api/concierge/stt-token', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session: s.session, lang: guidedPageLang(lang) }), signal }).then((r) => { own = !instead && r.headers.has('x-own-ears'); return r }),
       check: () => fetch(`/api/concierge/stt-token?session=${encodeURIComponent(s.session)}`, { method: 'GET' }),
@@ -723,6 +728,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
       if (l === 'refused') { closeWindow('listening refused'); return }
       if (!l && askSoniox()) return
       liveStt.current = l
+      ownEars.current = own && !!l
       if (!l) { setNotice('speech_unavailable'); setDeaf(true); offerStarters() }
       else if (instead) setDeaf(false)
     }) }
