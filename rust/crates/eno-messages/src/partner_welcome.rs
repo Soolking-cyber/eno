@@ -126,6 +126,7 @@ impl Steps for Site<'_> {
             kind: PlainKind::PartnerWelcome,
             offer_amount: None,
             reply_to_id: None,
+            session: None,
         };
         match insert_message(self.0, convo, shop, line, opts).await {
             Ok(_) => Ok(()),

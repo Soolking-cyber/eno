@@ -353,9 +353,8 @@ also answers \`200\`; a token issued to another client is \`unauthorized_client\
 \`unsupported_token_type\` (revoke the refresh token instead). There is no introspection endpoint. Everything can also be
 revoked in Dashboard › Developers:
 
-- **An API key**: revoking it stops the key at once. Client-credentials tokens are stateless, so one
-  already minted from it keeps working until it expires, within ${TOKEN_TTL_SECONDS} seconds — keep
-  that number in mind when you plan a key rotation.
+- **An API key**: revoking it stops the key at once, and every client-credentials token minted from
+  it. When you rotate a key, move your integration to the new one first, then revoke the old one.
 - **A connected app** (a sign-in): it is a row in the same API-key list, named "<app> (signed in
   YYYY-MM-DD)" with an \`oag_\` prefix. **Revoke** it there, and its refresh token and its access tokens
   stop at once — a sign-in token is checked against its connection on every call. A suspension, leaving

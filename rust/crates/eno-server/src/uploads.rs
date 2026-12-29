@@ -28,7 +28,7 @@ const NEXT_SECRET: &str = "ENO_INTERNAL_SECRET";
 const FILES_KEY: &str = "ENO_RS_FILES_KEY";
 
 /// Days before its end from which the log asks for a new one.
-const RENEW: i64 = 30;
+pub(crate) const RENEW: i64 = 30;
 
 const NEEDED: [&str; 5] = [
     "ADMIN_EMAILS",
@@ -96,7 +96,9 @@ pub fn uploads(var: impl Fn(&str) -> Option<String>) -> Result<Uploads, String> 
     let key = needed(FILES_KEY)?;
     let storage = Storage::new(&public, here, &key);
     let storage = storage.map_err(|error| format!("{FILES_KEY}: {error}"))?;
-    if let Some(days) = days_left(&key, DbTime::now().millis())?.filter(|days| *days < RENEW) {
+    if let Some(days) =
+        days_left(FILES_KEY, &key, DbTime::now().millis())?.filter(|days| *days < RENEW)
+    {
         tracing::error!(
             days,
             "{FILES_KEY} ends soon: scripts/rust-files-role.sql says how to renew it"
@@ -138,14 +140,14 @@ pub fn uploads(var: impl Fn(&str) -> Option<String>) -> Result<Uploads, String> 
 }
 
 /// How long the token is still good for. An error for one without an end; `None` for a key that is no token.
-fn days_left(key: &str, now: i64) -> Result<Option<i64>, String> {
+pub(crate) fn days_left(name: &str, key: &str, now: i64) -> Result<Option<i64>, String> {
     let claims = key.split('.').nth(1).map(base64::decode_lenient);
     let claims = claims.and_then(|claims| serde_json::from_slice::<Value>(&claims).ok());
     let Some(claims) = claims else {
         return Ok(None);
     };
     let end = claims.get("exp").and_then(Value::as_i64);
-    let end = end.ok_or_else(|| format!("{FILES_KEY} has no end"))?;
+    let end = end.ok_or_else(|| format!("{name} has no end"))?;
     Ok(Some((end - now / 1000).div_euclid(86_400)))
 }
 
@@ -201,12 +203,12 @@ mod tests {
         let key =
             |claims: &str| format!("h.{}.s", js_compat::base64::encode_url(claims.as_bytes()));
         let now = 1_800_000_000;
-        let left = |end: i64| days_left(&key(&format!(r#"{{"exp":{end}}}"#)), now * 1000);
+        let left = |end: i64| days_left("KEY", &key(&format!(r#"{{"exp":{end}}}"#)), now * 1000);
         assert_eq!(left(now + 30 * 86_400), Ok(Some(30)));
         assert_eq!(left(now + 30 * 86_400 - 1), Ok(Some(29)));
         assert_eq!(left(now - 1), Ok(Some(-1)));
-        assert!(days_left(&key(r#"{"role":"eno_rust_files"}"#), 0).is_err());
-        assert_eq!(days_left("files", 0), Ok(None));
+        assert!(days_left("KEY", &key(r#"{"role":"eno_rust_files"}"#), 0).is_err());
+        assert_eq!(days_left("KEY", "files", 0), Ok(None));
     }
 
     #[test]

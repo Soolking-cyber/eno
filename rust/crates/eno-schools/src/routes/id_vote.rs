@@ -29,16 +29,14 @@ use eno_guard::{
     ApiError, ClientIp, ErrorCode, JSON_BODY_CAP, Json, Limit, code, enforce, exports,
     read_json_within,
 };
-use eno_session::admin::{Caller, PhoneCredit, Profile, put_set_cookies};
+use eno_session::admin::{Caller, Own, PhoneCredit, put_set_cookies};
 use eno_trust::trust::record_phone_verified;
 use js_compat::text::trim;
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 use uuid::Uuid;
 
-use crate::queries::{
-    CountsFrom, SchoolReads, WriteRefusal, WriterFacts, has_teacher_profile, write_eligibility,
-};
+use crate::queries::{CountsFrom, SchoolReads, WriteRefusal, WriterFacts, write_eligibility};
 
 /// Going through a whole list is fine; a script is not.
 const LIMIT: Limit = Limit {
@@ -160,13 +158,17 @@ impl Door {
     }
 
     /// `auth: 'profile'` and then the limit, both before the body is read.
-    pub async fn member(&self, limit: Option<&Limit>) -> Result<Profile, Failure> {
-        let profile = self.caller()?.profile().await?;
-        let profile = profile.ok_or(ApiError::auth_required())?;
+    pub async fn member(&self, limit: Option<&Limit>) -> Result<Own, Failure> {
+        let caller = self.caller()?;
+        let account = caller.account().await?;
+        let id = account.ok_or(ApiError::auth_required())?.id;
         if let Some(limit) = limit {
-            enforce(&self.db, limit, &profile.id.to_string()).await?;
+            enforce(&self.db, limit, &id.to_string()).await?;
         }
-        Ok(profile)
+        Ok(Own {
+            id,
+            session: caller.session_id().await,
+        })
     }
 
     /// The answer with the caller's cookies, on a refusal too.
@@ -288,17 +290,49 @@ impl<'a> Fields<'a> {
 
 // ── Who may write ──
 
+/// What an account may, by the rules of this site.
+#[derive(sqlx::FromRow)]
+#[sqlx(rename_all = "camelCase")]
+pub(super) struct Standing {
+    account_type: Option<String>,
+    enforcement_state: String,
+    trust_tier: String,
+    created_at: DbTime,
+    has_phone: bool,
+    /// Has a teacher profile, of any status.
+    teacher: bool,
+}
+
+impl Standing {
+    /// Of a session that ended meanwhile: a guest.
+    pub async fn of(db: &Db, me: Own) -> Result<Self, Failure> {
+        let standing: Option<Self> = sqlx::query_as(
+            r#"SELECT "accountType", "enforcementState", "trustTier", "createdAt", "hasPhone", teacher FROM public.own_school_standing($1, $2)"#,
+        )
+        .bind(me.id)
+        .bind(me.session)
+        .fetch_optional(db)
+        .await?;
+        standing.ok_or_else(|| ApiError::auth_required().into())
+    }
+
+    /// Anyone in good standing, a school's own account too.
+    pub fn is_good(&self) -> bool {
+        self.enforcement_state == "good_standing" && self.trust_tier != "restricted"
+    }
+}
+
 /// Votes, reviews and helpful votes share one rule; the first that fails answers.
-pub(super) async fn gate(db: &Db, me: &Profile) -> Result<CountsFrom, Failure> {
-    let teacher = has_teacher_profile(db, me.id).await?;
+pub(super) async fn gate(db: &Db, me: Own) -> Result<CountsFrom, Failure> {
+    let standing = Standing::of(db, me).await?;
     let facts = WriterFacts {
-        account_type: me.account_type.as_deref(),
-        enforcement_state: &me.enforcement_state,
-        trust_tier: &me.trust_tier,
-        created_at: me.created_at,
-        phone: me.phone.as_deref(),
+        account_type: standing.account_type.as_deref(),
+        enforcement_state: &standing.enforcement_state,
+        trust_tier: &standing.trust_tier,
+        created_at: standing.created_at,
+        has_phone: standing.has_phone,
     };
-    write_eligibility(&facts, teacher, DbTime::now()).map_err(|refusal| {
+    write_eligibility(&facts, standing.teacher, DbTime::now()).map_err(|refusal| {
         forbidden(match refusal {
             WriteRefusal::BusinessAccount => code!("business_account"),
             WriteRefusal::AccountRestricted => code!("account_restricted"),
@@ -323,7 +357,7 @@ pub(super) fn no_scope(db: &Db) -> EditionScope {
 /// The answer to a vote that was stored.
 pub(super) async fn counted(
     db: &Db,
-    me: &Profile,
+    me: Own,
     value: i32,
     counts: CountsFrom,
 ) -> Result<Value, Failure> {
@@ -346,6 +380,26 @@ pub(super) fn cleared() -> Value {
 
 // ── The vote ──
 
+const SCHOOL_VOTE: &str = "SELECT public.own_school_vote_set($1, $2, $3, $4)";
+
+/// 1, -1, or 0 to take it back. False: the database refused it by the same rules as [`gate`].
+pub(super) async fn set_vote(
+    db: &Db,
+    set: &'static str,
+    me: Own,
+    on: &str,
+    value: i32,
+) -> Result<bool, Failure> {
+    let set = sqlx::query_scalar(set)
+        .bind(me.id)
+        .bind(me.session)
+        .bind(on)
+        .bind(value)
+        .fetch_one(db.one_write())
+        .await?;
+    Ok(set)
+}
+
 struct Ballot {
     value: i32,
     /// "I've worked or interviewed here as a teacher".
@@ -365,10 +419,10 @@ async fn post(cx: &Cx, door: &Door, id: String, request: Request) -> Result<Resp
     let me = door.member(Some(&LIMIT)).await?;
     let ballot = body_of(request, Ballot::parse).await?;
     let db = cx.db.clone();
-    finish(&cx.db, async move { cast(&db, &me, &id, &ballot).await }).await
+    finish(&cx.db, async move { cast(&db, me, &id, &ballot).await }).await
 }
 
-async fn cast(db: &Db, me: &Profile, school: &str, ballot: &Ballot) -> Result<Value, Failure> {
+async fn cast(db: &Db, me: Own, school: &str, ballot: &Ballot) -> Result<Value, Failure> {
     let found: Option<(String, Option<Uuid>)> = sqlx::query_as(
         r#"select s.status, o."ownerId" from "School" s left join "Seller" o on o.id = s."sellerId" where s.id = $1"#,
     )
@@ -379,11 +433,7 @@ async fn cast(db: &Db, me: &Profile, school: &str, ballot: &Ballot) -> Result<Va
     // Taking a vote back works for a hidden school, an account that may no longer vote and the school's own shop: a vote left against
     // its owner's wish could start to count again.
     if ballot.value == 0 {
-        sqlx::query(r#"delete from "SchoolVote" where "schoolId" = $1 and "profileId" = $2"#)
-            .bind(school)
-            .bind(me.id)
-            .execute(db.one_write())
-            .await?;
+        set_vote(db, SCHOOL_VOTE, me, school, 0).await?;
         return Ok(cleared());
     }
     if status != "active" {
@@ -397,17 +447,10 @@ async fn cast(db: &Db, me: &Profile, school: &str, ballot: &Ballot) -> Result<Va
     if !ballot.confirm {
         return Err(refused(code!("stint_required"), StatusCode::BAD_REQUEST));
     }
-    // The table's trigger writes the change to `SchoolVoteEvent`.
-    sqlx::query(
-        r#"insert into "SchoolVote" ("schoolId", "profileId", value, "createdAt", "updatedAt") values ($1, $2, $3, $4, $4)
- on conflict ("schoolId", "profileId") do update set value = excluded.value, "updatedAt" = excluded."updatedAt""#,
-    )
-    .bind(school)
-    .bind(me.id)
-    .bind(ballot.value)
-    .bind(DbTime::now())
-    .execute(db.one_write())
-    .await?;
+    // The table's trigger writes the change to `SchoolVoteEvent`. Not set: the school or the account changed in this moment.
+    if !set_vote(db, SCHOOL_VOTE, me, school, ballot.value).await? {
+        return Err(not_found());
+    }
     counted(db, me, ballot.value, counts).await
 }
 

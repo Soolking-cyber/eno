@@ -18,6 +18,7 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
 use super::*;
+use crate::new_goods::tests::load_functions;
 
 const RECORDED: &str = include_str!("../../tests/fixtures/area-cron-affiliate-crawl-1.jsonl");
 
@@ -281,6 +282,7 @@ async fn nights_as_typescript() {
         "not the fleet's database"
     );
     let db = database(&url);
+    load_functions(&url).await;
     let mut connection = PgConnection::connect(&url).await.unwrap();
     let (base, pages) = next().await;
     let mut cases = 0;

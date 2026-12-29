@@ -18,7 +18,8 @@ use serde_json::json;
 use sha2::{Digest, Sha256};
 
 use super::*;
-use crate::share::teacher_thread;
+use crate::share::{TeacherThread, teacher_thread};
+use crate::test_people::{all_signed_in, own};
 use crate::video_store::{
     copy_public_video_to_private, owns_public_video, remove_unreferenced_private_videos,
     sign_teacher_video, to_private, to_public,
@@ -274,12 +275,24 @@ async fn ask(cx: &Cx, args: &Value) -> Value {
     }
 }
 
+/// Asked by the school: the thread is nobody else's to read but the teacher's.
+async fn thread_for_its_school(cx: &Cx, id: &str) -> Option<TeacherThread> {
+    let school = r#"SELECT "buyerProfileId" FROM "Conversation" WHERE id = $1"#;
+    let school: Option<Uuid> = sqlx::query_scalar(school)
+        .bind(id)
+        .fetch_optional(&cx.db)
+        .await
+        .unwrap();
+    let school = own(school.unwrap_or_default());
+    teacher_thread(&cx.db, school, id).await.unwrap()
+}
+
 async fn step(cx: &Cx, heard: &Mutex<Heard>, call: &str, args: &Value) -> Value {
     let text = |i: usize| args[i].as_str().unwrap();
     let texts = |i: usize| serde_json::from_value::<Vec<String>>(args[i].clone()).unwrap();
     let time = |i: usize| DbTime::from_millis(args[i].as_i64().unwrap()).unwrap();
     match call {
-        "thread" => match teacher_thread(&cx.db, text(0)).await.unwrap() {
+        "thread" => match thread_for_its_school(cx, text(0)).await {
             None => Value::Null,
             Some(t) => json!([
                 t.convo.id,
@@ -388,7 +401,11 @@ async fn replay(url: Option<&str>, fixture: &str) {
         &host,
     );
     let mut admin = match url {
-        Some(url) => Some(PgConnection::connect(url).await.unwrap()),
+        Some(url) => {
+            let mut admin = PgConnection::connect(url).await.unwrap();
+            all_signed_in(&mut admin).await;
+            Some(admin)
+        }
         None => None,
     };
     for (n, case) in steps.iter().enumerate() {
@@ -417,7 +434,12 @@ async fn replay(url: Option<&str>, fixture: &str) {
             step(&cx, &heard, call, args).await
         };
         let got: Value = serde_json::from_str(&got.to_string().replace(&host, "{HOST}")).unwrap();
-        assert_eq!(got, case["answer"], "step {n}: {call} {args}");
+        let mut wanted = case["answer"].clone();
+        // TypeScript reads the name of the file for everybody. Here it leaves the database only for a school that may watch it now.
+        if call == "thread" && wanted[17] == false {
+            wanted[13] = Value::Null;
+        }
+        assert_eq!(got, wanted, "step {n}: {call} {args}");
         let asked = std::mem::take(&mut heard.lock().unwrap().files);
         let calls = case.get("calls").cloned().unwrap_or_else(|| json!([]));
         assert_eq!(Value::from(asked), calls, "step {n}: {call} {args}");
@@ -437,7 +459,7 @@ async fn replay(url: Option<&str>, fixture: &str) {
 fn database() -> String {
     let url = std::env::var("TEACHERS_10_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     url

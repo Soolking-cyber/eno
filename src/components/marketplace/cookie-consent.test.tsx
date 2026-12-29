@@ -645,6 +645,36 @@ describe('CookieConsent — the bar', () => {
     }
   })
 
+  it('⛔ opening a listing on a phone brings a NEW card in at the top, never the same one moved (a layout shift of 0.49); on a desktop the card stays', async () => {
+    const was = window.matchMedia
+    try {
+      for (const desktop of [false, true]) {
+        window.matchMedia = ((q: string) => ({ matches: desktop && q.includes('1024'), media: q, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent: () => false })) as typeof window.matchMedia
+        goTo('/c/rentals')
+        const r = mount()
+        await advance(4_000)
+        await advance(400)
+        const before = bar()!
+        goTo('/listings/abc')
+        r.rerender(ui())
+        await advance(0)
+        expect(bar(), String(desktop)).not.toBeNull()
+        expect(document.querySelectorAll('[role=dialog]').length).toBe(1)
+        expect(bar() === before, String(desktop)).toBe(desktop)
+        // Mid-decision: the detailed view survives the move back.
+        fireEvent.click(screen.getByRole('button', { name: /^Customize/ }))
+        await advance(400)
+        goTo('/c/rentals')
+        r.rerender(ui())
+        await advance(0)
+        expect(screen.getAllByRole('switch').length).toBeGreaterThan(0)
+        cleanup()
+      }
+    } finally {
+      window.matchMedia = was
+    }
+  })
+
   it('⛔ on a phone the card is part of the tab bar, and on a computer one slim strip (owner, 2026-12-21, hub question 51)', async () => {
     const nav = document.createElement('nav')
     nav.className = 'mobile-nav'

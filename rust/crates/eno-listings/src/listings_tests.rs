@@ -230,6 +230,7 @@ async fn create_input(admin: &mut PgConnection, a: &Value) -> CreateInput {
         imported: a["imported"].as_object().map(|_| Imported {
             title_vi: text(&a["imported"]["titleVi"]),
             description_vi: text(&a["imported"]["descriptionVi"]),
+            external_id: None,
         }),
         require_apply_by: a["requireApplyBy"].as_bool().unwrap_or(false),
     }

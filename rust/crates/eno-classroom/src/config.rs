@@ -152,7 +152,11 @@ pub fn reset_classroom_config_cache() {
 }
 
 /// May this teacher run a class, by the switch alone?
-fn mode_admits_teacher(config: &ClassroomConfig, teacher_account_id: Uuid, is_staff: bool) -> bool {
+pub(crate) fn mode_admits_teacher(
+    config: &ClassroomConfig,
+    teacher_account_id: Uuid,
+    is_staff: bool,
+) -> bool {
     match config.mode {
         ClassroomMode::Off => false,
         ClassroomMode::Staff => is_staff,

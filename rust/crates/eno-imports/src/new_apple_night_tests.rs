@@ -15,14 +15,16 @@ use tokio::net::TcpListener;
 
 use super::*;
 use crate::new_apple_read::tests::{cases, page_read};
+use crate::new_goods::tests::{clock, load_functions};
 
 /// The routes run both inside `Db::run_to_end`: this compiles only while they can.
 #[allow(dead_code)]
 fn both_can_be_spawned(cx: Cx) {
     fn task<T>(_: impl Future<Output = T> + Send + 'static) {}
-    let other = cx.clone();
+    let (other, third) = (cx.clone(), cx.clone());
     task(async move { new_apple_night(&cx, DbTime::now()).await });
-    task(async move { sell_stale_new_apple(&other, DbTime::now()).await });
+    task(async move { rehearse_new_apple(&other, DbTime::now()).await });
+    task(async move { sell_stale_new_apple(&third, DbTime::now()).await });
 }
 
 #[test]
@@ -58,11 +60,12 @@ fn caps_as_typescript() {
     assert_eq!((0..400).map(retire_cap).collect::<Vec<_>>(), caps);
 }
 
+/// Both tests with a database empty the same one.
+static TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 struct Recorded<'a> {
     case: &'a Value,
-    db: &'a Db,
-    /// With the real writes of `affiliate_price_refresh.rs`, not with those below.
-    real_writes: bool,
+    goods: &'a Goods,
     /// Next refuses every refresh.
     refused: bool,
     passed: Mutex<i64>,
@@ -91,47 +94,34 @@ impl World for Recorded<'_> {
         *self.passed.lock().unwrap() += page["takes"].as_i64().unwrap();
         Box::pin(async { page_read(&page["read"]) })
     }
+    fn sell_unconfirmed(
+        &self,
+        before: DbTime,
+    ) -> BoxFuture<'_, Result<(Vec<String>, u64), DbError>> {
+        Box::pin(self.goods.sell_unconfirmed(before))
+    }
     fn write_prices<'a>(
         &'a self,
         changes: &'a [PriceChange],
     ) -> BoxFuture<'a, Result<u64, DbError>> {
-        if self.real_writes {
-            return Box::pin(apply_price_changes(self.db, changes));
+        for change in changes {
+            assert!(change.external_id.starts_with("new:") && change.affiliate_url.is_none());
         }
-        Box::pin(async move {
-            let mut written = 0;
-            for change in changes {
-                assert!(change.external_id.starts_with("new:") && change.affiliate_url.is_none());
-                let done = sqlx::query(
-                    r#"UPDATE "Listing" SET price = $2, "updatedAt" = $3 WHERE id = $1 AND status IN ('active', 'sold')"#,
-                );
-                let done = done.bind(&change.id).bind(change.to).bind(DbTime::now());
-                written += done.execute(self.db.one_write()).await?.rows_affected();
-            }
-            Ok(written)
-        })
+        Box::pin(self.goods.prices(changes))
     }
     fn move_stock<'a>(
         &'a self,
         retire: &'a [String],
         restore: &'a [String],
     ) -> BoxFuture<'a, Result<Stock, DbError>> {
-        if self.real_writes {
-            return Box::pin(apply_stock_reconcile(self.db, retire, restore));
-        }
-        Box::pin(async move {
-            let sold = r#"UPDATE "Listing" SET status = 'sold', "updatedAt" = $2 WHERE id = ANY($1) AND status = 'active'"#;
-            let back = r#"UPDATE "Listing" SET status = 'active', "updatedAt" = $2 WHERE id = ANY($1) AND status = 'sold' AND "soldChannel" IS NULL AND "soldAt" IS NULL"#;
-            let run = async |sql: &'static str, ids: &[String]| {
-                let query = sqlx::query(sql).bind(ids.to_vec()).bind(DbTime::now());
-                let done = query.execute(self.db.one_write()).await?;
-                Ok::<_, DbError>(done.rows_affected())
-            };
-            Ok(Stock {
-                retired: run(sold, retire).await?,
-                restored: run(back, restore).await?,
-            })
-        })
+        Box::pin(self.goods.stock(retire, restore))
+    }
+    fn confirm<'a>(
+        &'a self,
+        shop: &'a NewAppleShop,
+        ids: &'a [String],
+    ) -> BoxFuture<'a, Result<u64, DbError>> {
+        Box::pin(self.goods.confirm(shop.seller_id, ids))
     }
     fn screen<'a>(
         &'a self,
@@ -236,34 +226,61 @@ async fn seed(db: &Db, case: &Value, now: DbTime) {
 /// The rows as the night leaves them: id, status, price, whether the listing was written, whether its link was stamped.
 type Left = (String, String, f64, bool, Option<bool>);
 
-/// `ENO_LIB32_DB="$(fleetdb shared-lib-32)"`, which is emptied. `ENO_LIB32_REAL_WRITES=1` once `affiliate_price_refresh.rs` is written.
+async fn left(db: &Db, start: DbTime) -> Vec<Left> {
+    let rows = sqlx::query_as(
+        r#"SELECT l.id, l.status, l.price, l."updatedAt" >= $1, p."updatedAt" >= $1
+             FROM "Listing" l LEFT JOIN "PartnerPurchaseLink" p ON p."listingId" = l.id ORDER BY l.id"#,
+    );
+    rows.bind(start).fetch_all(db).await.unwrap()
+}
+
+fn answers<'a>(case: &'a Value, goods: &'a Goods, refused: bool) -> Recorded<'a> {
+    Recorded {
+        case,
+        goods,
+        refused,
+        passed: Mutex::new(0),
+        asked: Mutex::default(),
+        pages: Mutex::default(),
+        warned: Mutex::default(),
+    }
+}
+
+/// `ENO_LIB32_DB="$(fleetdb shared-lib-32)"`, which is emptied.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn nights_as_typescript() {
+    let _turn = TURN.lock().await;
     let url = std::env::var("ENO_LIB32_DB").unwrap();
     assert!(url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"));
     let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
     let db = Db::connect(&config).await.unwrap();
+    load_functions(&url).await;
     let committed = include_str!("../tests/fixtures/shared-lib-32-nights.jsonl");
     let cases = cases("nights", committed);
+    let mut moved = 0;
     // Each night once more with Next down: every shop is still done, and then the job has failed.
     for (case, refused) in cases.iter().flat_map(|case| [(case, false), (case, true)]) {
         let now = DbTime::now();
         seed(&db, case, now).await;
-        let world = Recorded {
-            case,
-            db: &db,
-            real_writes: std::env::var("ENO_LIB32_REAL_WRITES").is_ok(),
-            refused,
-            passed: Mutex::new(0),
-            asked: Mutex::default(),
-            pages: Mutex::default(),
-            warned: Mutex::default(),
-        };
-        let start = DbTime::now();
+        // First as a rehearsal: it leaves every row as it was, and knows the rows as the night will leave them.
+        let untouched = left(&db, now).await;
+        let rehearsed = Goods::rehearsed(&db);
+        let world = answers(case, &rehearsed, false);
         let backstop = case["backstop"] == true;
+        if backstop {
+            sell_stale(&world, now).await.unwrap();
+        } else {
+            night(&db, &world, now).await.unwrap();
+        }
+        let rehearsed = rehearsed.rehearse().await.unwrap();
+        assert_eq!(left(&db, now).await, untouched, "{case}");
+
+        let goods = Goods::of(&db);
+        let world = answers(case, &goods, refused);
+        let start = clock(&db).await;
         let answer = if backstop {
-            sell_stale(&db, &world, now).await
+            sell_stale(&world, now).await
         } else {
             night(&db, &world, now).await
         };
@@ -310,23 +327,83 @@ async fn nights_as_typescript() {
         expected.retain(|path| !path.is_empty());
         assert_eq!(got, expected, "{case}");
 
-        let left: Vec<Left> = sqlx::query_as(
-            r#"SELECT l.id, l.status, l.price, l."updatedAt" >= $1, p."updatedAt" >= $1
-                 FROM "Listing" l LEFT JOIN "PartnerPurchaseLink" p ON p."listingId" = l.id ORDER BY l.id"#,
-        )
-        .bind(start)
-        .fetch_all(&db)
-        .await
-        .unwrap();
         let recorded: Vec<Left> = case["left"]
             .as_array()
             .unwrap()
             .iter()
             .map(|row| serde_json::from_value(row.clone()).unwrap())
             .collect();
-        assert_eq!(left, recorded, "{case}");
+        assert_eq!(left(&db, start).await, recorded, "{case}");
+        let digest: String = sqlx::query_scalar("SELECT new_goods_digest()")
+            .fetch_one(&db)
+            .await
+            .unwrap();
+        assert_eq!(rehearsed.after, digest, "{case}");
+        moved += usize::from(rehearsed.before != rehearsed.after);
     }
     assert!(cases.len() > 10);
+    assert!(moved > 10, "{moved}");
+}
+
+/// Twenty active rows, whose pages take 100 seconds each and then cannot be read: after four of them the time is up. TypeScript says
+/// `ok` here, as four of twenty are few.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_shop_that_hangs_is_no_good_night() {
+    let _turn = TURN.lock().await;
+    let url = std::env::var("ENO_LIB32_DB").unwrap();
+    assert!(url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"));
+    let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
+    let db = Db::connect(&config).await.unwrap();
+    load_functions(&url).await;
+    let shop = &NEW_APPLE_SHOPS[1];
+    let mut pages = serde_json::Map::new();
+    let mut rows = Vec::new();
+    for n in 0..20 {
+        let link = "https://go.isclix.com/deep_link/1/2?url=https%3A%2F%2Fcellphones.com.vn%2Fp";
+        let model = "iPhone 18 Pro Max";
+        rows.push(json!([
+            format!("h{n:02}"),
+            shop.seller_id,
+            format!("new:{n}"),
+            40_990_000,
+            "active",
+            model,
+            link,
+            1,
+            null
+        ]));
+        let page = json!({ "takes": 100_000, "read": { "kind": "unknown", "why": "timeout" } });
+        pages.insert(format!("{} {n}", shop.campaign), page);
+    }
+    let owned = eno_base::eno_run_partners::ENO_RUN_PARTNERS
+        .iter()
+        .filter(|pair| {
+            NEW_APPLE_SHOPS
+                .iter()
+                .any(|shop| shop.seller_id == pair.seller_id)
+        });
+    let sellers: Vec<Value> = owned
+        .map(|pair| json!([pair.seller_id, pair.owner_profile_id, true]))
+        .collect();
+    let case = json!({ "sellers": sellers, "rows": rows, "pages": pages });
+    let now = DbTime::now();
+    seed(&db, &case, now).await;
+    let goods = Goods::of(&db);
+    let said = night(&db, &answers(&case, &goods, false), now)
+        .await
+        .unwrap();
+    let hung = &said["results"][1];
+    assert_eq!(
+        (&hung["unknown"], &hung["budgetSkipped"]),
+        (&json!(4), &json!(16)),
+        "{said}"
+    );
+    assert_eq!(
+        (&said["ok"], &hung["trusted"]),
+        (&json!(false), &json!(false)),
+        "{said}"
+    );
 }
 
 /// `Bridge::refresh` would only log it: these rows do not change again, so no later night refreshes their pages (decision 47).
@@ -350,7 +427,10 @@ async fn a_refresh_that_next_refuses_is_an_error() {
         storage: None,
         config: Config::default().into(),
     };
-    let done = Live(&cx).refresh(pages_of(&["a".to_owned()])).await;
+    let goods = &Goods::of(&cx.db);
+    let done = Live { cx: &cx, goods }
+        .refresh(pages_of(&["a".to_owned()]))
+        .await;
     assert!(matches!(
         done,
         Err(Error::Bridge(BridgeError::Refused(400)))

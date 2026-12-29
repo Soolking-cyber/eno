@@ -366,7 +366,7 @@ async fn the_same_erasures_as_in_typescript() {
 }
 
 #[tokio::test]
-#[ignore = "waits for eno_calls::server_events (job shared-lib_calls_server-1); needs a throwaway database"]
+#[ignore = "needs a throwaway database"]
 async fn a_live_call_ends_with_the_account_as_in_typescript() {
     assert_eq!(replay("live").await, (3, 0));
 }

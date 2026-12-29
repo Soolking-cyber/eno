@@ -14,6 +14,8 @@ const PAGES = 'rust/crates/eno-pages/src/routes'
 const AGENTS = 'rust/crates/eno-agents/src/routes'
 const COUNTERS = 'rust/crates/eno-metrics/src/routes'
 const LISTINGS = 'rust/crates/eno-listings/src/routes'
+const SCHOOLS = 'rust/crates/eno-schools/src/routes'
+const TEACHERS = 'rust/crates/eno-teachers/src/routes'
 /** What decides which listings a public read shows, what their cards say, and in which language. */
 const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
   'linked-seller', 'price-unit', 'rental-facts', 'serialize', 'stale', 'storefront-avatar', 'translate'].map((name) => `src/lib/${name}.ts`)
@@ -30,6 +32,8 @@ const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch']
 /** How the kinds of a photo and a clip are told, where they are kept, and whose they are. */
 const FILES = ['api/handler', 'core/media', 'core/video-owner', 'ratelimit', 'supabase-admin'].map((name) => `src/lib/${name}.ts`)
 const THREADS = ['app-review-gates', 'edition', 'edition-scope', 'support-thread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
+/** What a teacher shares in a chat, and who is refused it. */
+const SHARED = ['api/handler', 'enforcement', 'review-seat-accounts', 'teachers/share', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
 const CRON = ['src/lib/api/dry-run.ts', 'src/lib/api/handler.ts']
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
@@ -112,6 +116,10 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/dashboard': { route: 'api/dashboard', rust: `${CRATES}/eno-account/src/routes/dashboard.rs`, only: [...WHO, ...THREADS, ...['core/dashboard', 'enforcement-machine', 'kyc/identity', 'price-unit', 'rental-facts', 'report-detail', 'serialize', 'stale', 'tax-lookup', 'teachers/draft', 'trust', 'trust-math', 'unread', 'visa/records'].map((name) => `src/lib/${name}.ts`)] },
   '/api/saved-listings': { route: 'api/saved-listings', rust: `${LISTINGS}/saved_listings.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/listing-ids.ts', 'src/lib/saved-listings.ts'] },
   '/api/calls/config': { route: 'api/calls/config', rust: `${CRATES}/eno-calls/src/routes/config.rs`, only: [...WHO, ...['app-review-gates', 'calls/server/config', 'calls/server/relay', 'calls/types', 'user-blocks'].map((name) => `src/lib/${name}.ts`)] },
+  // Uploads. `only`: the account code, and the notices and publishing behind src/lib/enforcement.ts.
+  '/api/upload': { route: 'api/upload', rust: `${CRATES}/eno-account/src/routes/upload.rs`, only: [...WHO, ...FILES, ...['ai-guard', 'ai/claude-first', 'client-ip', 'edition', 'edition-scope', 'gemini', 'gemini-model', 'image-owner', 'listing-image', 'listing-photo-check', 'listing-photo-desk', 'listing-photo-hooks', 'listing-photo-refusal', 'listing-photo-verdict', 'review-seat-accounts', 'sharp-lazy', 'trips/dm-thread', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/upload/video/sign': { route: 'api/upload/video/sign', rust: `${CRATES}/eno-account/src/routes/upload_video_sign.rs`, only: [...WHO, ...FILES, 'src/lib/enforcement.ts', 'src/lib/enforcement-machine.ts'] },
+  '/api/upload/video/complete': { route: 'api/upload/video/complete', rust: `${CRATES}/eno-account/src/routes/upload_video_complete.rs`, only: [...WHO, ...FILES] },
   // What a signed-in person writes.
   '/api/notifications/read': { route: 'api/notifications/read', rust: `${CRATES}/eno-account/src/routes/notifications_read.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler', 'native-push', 'unread'].map((name) => `src/lib/${name}.ts`)] },
   '/api/notifications/{id}': { route: 'api/notifications/[id]', rust: `${CRATES}/eno-account/src/routes/notifications_id.rs`, only: [...WHO, 'src/lib/api/acting-account.ts', 'src/lib/api/handler.ts', 'src/lib/notification-scope.ts'] },
@@ -123,6 +131,9 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/conversations/{id}/messages/{mid}': { route: 'api/conversations/[id]/messages/[mid]', rust: `${CRATES}/eno-chat/src/routes/conversations_id_messages_mid.rs`, only: [...WHO, ...THREADS, ...['api/handler'].map((name) => `src/lib/${name}.ts`)] },
   '/api/conversations/{id}/offer': { route: 'api/conversations/[id]/offer', rust: `${CRATES}/eno-chat/src/routes/conversations_id_offer.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler', 'enforcement', 'messages', 'native-push', 'push', 'review-seat-accounts', 'review-seat-listings'].map((name) => `src/lib/${name}.ts`)] },
   '/api/report': { route: 'api/report', rust: `${CRATES}/eno-chat/src/routes/report.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'dispute', 'enforcement-machine', 'native-push', 'push', 'report-refile', 'reported-content', 'reported-content-pointer', 'trust', 'trust-math'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/conversations/{id}/messages': { route: 'api/conversations/[id]/messages', rust: `${CRATES}/eno-chat/src/routes/conversations_id_messages.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'enforcement', 'feed-text', 'ios-hide-visa', 'ios-hide-visa-server', 'listing-removed', 'message-follow-up', 'messages', 'native-push', 'offer-guard', 'push', 'ratelimit', 'review-seat-accounts', 'review-seat-listings', 'taxonomy', 'teachers/constants', 'teachers/dm-quota', 'teachers/notify', 'ugc-filter'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/messages/{id}/reactions': { route: 'api/messages/[id]/reactions', rust: `${CRATES}/eno-chat/src/routes/messages_id_reactions.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'reaction-tally', 'reactions', 'review-seat-accounts', 'review-seat-listings'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/reports/{id}/supplement': { route: 'api/reports/[id]/supplement', rust: `${CRATES}/eno-chat/src/routes/reports_id_supplement.rs`, only: [...WHO, ...['api/handler', 'listing-image', 'report-detail'].map((name) => `src/lib/${name}.ts`)] },
   '/api/report/appeal': { route: 'api/report/appeal', rust: `${CRATES}/eno-chat/src/routes/report_appeal.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'dispute', 'listing-image', 'native-push', 'push'].map((name) => `src/lib/${name}.ts`)] },
   // Partners and AI agents.
   '/api/v1/sandbox/openapi.json': { route: 'api/v1/sandbox/openapi.json', rust: `${CRATES}/eno-partner/src/routes/v1_sandbox_openapi_json.rs`, only: [] },
@@ -137,10 +148,24 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/v1/analytics/listings': { route: 'api/v1/analytics/listings', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_listings.rs`, only: [...KEYS, 'src/lib/api/pagination.ts', 'src/lib/listing-analytics.ts', 'src/lib/listing-removed.ts'] },
   '/api/mcp': { route: 'api/mcp', rust: `${AGENTS}/mcp.rs`, only: MCP },
   '/api/mcp/search': { route: 'api/mcp/search', rust: `${AGENTS}/mcp_search.rs`, only: [...MCP_SEARCH, 'src/lib/mcp/read-capped.ts'] },
-  // Uploads. `only`: the account code, and the notices and publishing behind src/lib/enforcement.ts.
-  '/api/upload': { route: 'api/upload', rust: `${CRATES}/eno-account/src/routes/upload.rs`, only: [...WHO, ...FILES, ...['ai-guard', 'ai/claude-first', 'client-ip', 'edition', 'edition-scope', 'gemini', 'gemini-model', 'image-owner', 'listing-image', 'listing-photo-check', 'listing-photo-desk', 'listing-photo-hooks', 'listing-photo-refusal', 'listing-photo-verdict', 'review-seat-accounts', 'sharp-lazy', 'trips/dm-thread', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
-  '/api/upload/video/sign': { route: 'api/upload/video/sign', rust: `${CRATES}/eno-account/src/routes/upload_video_sign.rs`, only: [...WHO, ...FILES, 'src/lib/enforcement.ts', 'src/lib/enforcement-machine.ts'] },
-  '/api/upload/video/complete': { route: 'api/upload/video/complete', rust: `${CRATES}/eno-account/src/routes/upload_video_complete.rs`, only: [...WHO, ...FILES] },
+  // Teachers, schools and the search of the assistants.
+  '/ask': { route: 'ask', rust: `${AGENTS}/ask.rs`, only: [...MCP_SEARCH, 'src/lib/agent-search-intent.ts', 'src/lib/nlweb.ts'] },
+  '/api/schools/state': { route: 'api/schools/state', rust: `${SCHOOLS}/state.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['schools/constants', 'schools/queries'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/schools/suggest': { route: 'api/schools/suggest', rust: `${SCHOOLS}/suggest.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['publish-guard', 'schools/constants', 'schools/job-match', 'schools/suggest'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/schools/{id}/review': { route: 'api/schools/[id]/review', rust: `${SCHOOLS}/id_review.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['schools/constants', 'schools/queries'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/schools/{id}/vote': { route: 'api/schools/[id]/vote', rust: `${SCHOOLS}/id_vote.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['schools/constants', 'schools/queries'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/schools/{id}/complaint': { route: 'api/schools/[id]/complaint', rust: `${SCHOOLS}/id_complaint.rs`, only: [...WHO, 'src/lib/api/handler.ts'] },
+  '/api/schools/reviews/{id}/vote': { route: 'api/schools/reviews/[id]/vote', rust: `${SCHOOLS}/reviews_id_vote.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['schools/constants', 'schools/queries'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/schools/reviews/{id}/report': { route: 'api/schools/reviews/[id]/report', rust: `${SCHOOLS}/reviews_id_report.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/schools/constants.ts'] },
+  '/api/teachers/me/check-in': { route: 'api/teachers/me/check-in', rust: `${TEACHERS}/me_check_in.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/teachers/check-in.ts'] },
+  '/api/teachers/me/draft': { route: 'api/teachers/me/draft', rust: `${TEACHERS}/me_draft.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['teachers/draft', 'teachers/profile'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/teachers/me/cover-zalo': { route: 'api/teachers/me/cover-zalo', rust: `${TEACHERS}/me_cover_zalo.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['teachers/zalo', 'teachers/zalo-rules'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/teachers/me/job-dms': { route: 'api/teachers/me/job-dms', rust: `${TEACHERS}/me_job_dms.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['teachers/job-dms/consent', 'teachers/job-dms/constants'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/teachers/contact': { route: 'api/teachers/contact', rust: `${TEACHERS}/contact.rs`, only: [...WHO, ...SHARED] },
+  '/api/teachers/video-share': { route: 'api/teachers/video-share', rust: `${TEACHERS}/video_share.rs`, only: [...WHO, ...SHARED] },
+  '/api/teachers/cv': { route: 'api/teachers/cv', rust: `${TEACHERS}/cv.rs`, only: [...WHO, ...SHARED, 'src/lib/teachers/cv-store.ts'] },
+  '/api/teachers/video': { route: 'api/teachers/video', rust: `${TEACHERS}/video.rs`, only: [...WHO, ...SHARED, 'src/lib/teachers/video-store.ts'] },
+  '/api/teachers/me/video': { route: 'api/teachers/me/video', rust: `${TEACHERS}/me_video.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/teachers/video-store.ts'] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
   '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },
@@ -153,6 +178,7 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
 }
 /** The jobs of rust/crates/eno-server/src/timers.rs: no group of routes.toml names them, because the timers call past nginx. */
 const TIMERS: typeof PORTED = {
+  '/api/cron/new-apple': { route: 'api/cron/new-apple', rust: `${CRATES}/eno-imports/src/new_apple_night.rs`, only: [...CRON, 'src/lib/ad-banned.ts', 'src/lib/affiliate-price-refresh.ts', 'src/lib/eno-run-partners.ts', 'src/lib/feed-text.ts', 'src/lib/import-screen.ts', 'src/lib/licence-stamp.ts', 'src/lib/licence-whitelist.ts', 'src/lib/new-apple.ts', 'src/lib/new-apple-night.ts', 'src/lib/new-apple-read.ts', 'src/lib/new-apple-text.ts', 'src/lib/new-home-lines.ts', 'src/lib/publish-guard.ts', 'src/lib/restock-screen.ts', 'src/lib/used-signal.ts'] },
   '/api/cron/price-stats': { route: 'api/cron/price-stats', rust: `${LISTINGS}/cron_price_stats.rs`, only: [...CRON, 'src/lib/edition-scope.ts', 'src/lib/price-fallback.ts', 'src/lib/price-stat.ts'] },
   '/api/cron/school-proof-retention': { route: 'api/cron/school-proof-retention', rust: `${CRATES}/eno-schools/src/routes/cron_school_proof_retention.rs`, only: [...CRON, 'src/lib/schools/constants.ts', 'src/lib/schools/employment.ts'] },
   '/api/cron/teacher-draft-retention': { route: 'api/cron/teacher-draft-retention', rust: `${CRATES}/eno-teachers/src/routes/cron_teacher_draft_retention.rs`, only: [...CRON, 'src/lib/compliance/audit.ts', 'src/lib/outcome-store.ts', 'src/lib/sign-in-record.ts', 'src/lib/teachers/draft.ts', 'src/lib/teachers/zalo.ts'] },

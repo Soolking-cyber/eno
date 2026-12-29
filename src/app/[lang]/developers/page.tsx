@@ -198,9 +198,8 @@ export default function DevelopersPage() {
               (write is opt-in when you mint the key).
             </li>
             <li>• <strong className="text-foreground">One shop per key:</strong> requests only ever see that shop&apos;s own data.</li>
-            {/* ⚠️ Corrected 2026-11-11: access tokens are stateless (src/lib/api/oauth.ts header), so one minted before the
-                revoke lives out its hour; only the raw key stops at once. */}
-            <li>• <strong className="text-foreground">Revoke anytime:</strong> the key stops working at once; an OAuth token already minted from it keeps working until its one-hour lifetime ends.</li>
+            {/* The key behind a token is looked up on every request (src/lib/api/auth.ts). */}
+            <li>• <strong className="text-foreground">Revoke anytime:</strong> the key and every OAuth token minted from it stop working at once.</li>
           </ul>
           <p className="mt-3 text-sm leading-relaxed text-body">
             {SITE_NAME} and its sibling site run the same software on separate deployments, and they share one database — so a key

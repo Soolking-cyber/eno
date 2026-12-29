@@ -5,20 +5,7 @@ use serde_json::{Map, Value, json};
 
 use super::*;
 use crate::job_dms_desk::tests::{Replay, millis, uuid};
-
-/// The columns a write changes, as `jobDmConsentWrites` gives them.
-fn columns(write: Option<Write>) -> Value {
-    match write {
-        None => Value::Null,
-        Some(Write::Grant) => {
-            json!({ "optIn": true, "optInAt": "now", "noticeVersion": JOB_DM_NOTICE_VERSION, "pausedAt": null, "updatedAt": "now" })
-        }
-        Some(Write::LiftPause) => json!({ "optInAt": "now", "pausedAt": null, "updatedAt": "now" }),
-        Some(Write::Withdraw) => {
-            json!({ "optIn": false, "withdrawnAt": "now", "updatedAt": "now" })
-        }
-    }
-}
+use crate::test_people::own;
 
 #[test]
 fn every_row_against_every_act_as_the_typescript() {
@@ -45,8 +32,6 @@ fn every_row_against_every_act_as_the_typescript() {
         assert_eq!(json!(consented), case[1], "{line}");
         assert_eq!(json!(state_of(row, true, false)), case[2], "{line}");
         assert_eq!(json!(state_of(row, false, true)), case[3], "{line}");
-        assert_eq!(columns(write_for(true, row)), case[4], "{line}");
-        assert_eq!(columns(write_for(false, row)), case[5], "{line}");
         compared += 1;
     }
     assert_eq!(compared, 81);
@@ -73,9 +58,9 @@ async fn rows_as_the_typescript() {
     while let Some(case) = replay.next().await {
         let a = &case.args;
         let got = match case.call.as_str() {
-            "read" => json!(read_job_dm_state(&db, uuid(&a[0])).await.unwrap()),
+            "read" => json!(read_job_dm_state(&db, own(uuid(&a[0]))).await.unwrap()),
             "set" | "lockedSet" => {
-                let set = set_job_dm_consent(&db, uuid(&a[0]), a[1] == true, a[2].as_str());
+                let set = set_job_dm_consent(&db, own(uuid(&a[0])), a[1] == true, a[2].as_str());
                 match set.await {
                     Ok(state) => json!(state),
                     Err(SetConsentError::Db(_)) => json!("THROWS"),

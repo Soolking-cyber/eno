@@ -289,6 +289,14 @@ export function CookieConsent() {
    */
   const atTop = LISTING_PAGE.test(pathname ?? '')
   /**
+   * ⛔ THE OTHER DOCK IS ANOTHER CARD, NOT THE SAME ONE MOVED (Clarity + rum_daily, 2026-12-29). One element going from the bottom
+   * to the top as a phone opens a listing is a layout shift of 0.49 (poor starts at 0.25), and the visitor sees the card jump. The
+   * wrapper is keyed on its dock, so the old card goes and the new one enters from the edge it is docked to. Read from the width
+   * too: from lg both docks are the same place, and a new key there would replay the entrance on every listing. The choices live
+   * in this component's state, so nothing a visitor set is lost.
+   */
+  const dock = atTop && !(typeof window !== 'undefined' && window.matchMedia?.('(min-width: 1024px)')?.matches) ? 'top' : 'bottom'
+  /**
    * ⛔ ON A PHONE THE CARD IS PART OF THE TAB BAR (owner, 2026-12-21, hub question 51: "yes build 51" — from the Playerok study):
    * one white panel standing on the docked tab bar, full width, rounded only at its top, no gap and no second shadow, and the
    * tab bar HOLDS STILL while it is up (globals.css `[data-consent-joined]`: it no longer slides away on scroll), so the two never
@@ -767,6 +775,7 @@ export function CookieConsent() {
             "Cookie settings" (pointer or keyboard, EN and VI) opened a card that stayed display:none, so a
             visitor could not change or withdraw a consent from the footer. */}
         <div
+          key={dock}
           className={cn(
             'pointer-events-none fixed inset-x-0 top-0 z-[200] flex items-end justify-center px-2 pt-[max(0.5rem,env(safe-area-inset-top),var(--safe-area-inset-top,0px))]',
             'bottom-[calc(5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))] pc:bottom-4 lg:px-4',

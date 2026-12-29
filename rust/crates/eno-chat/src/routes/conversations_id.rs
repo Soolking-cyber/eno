@@ -1281,7 +1281,10 @@ impl Reading<'_> {
             let state = teacher_video_state(
                 Some(&share),
                 listing.video_on_request,
-                listing.video_path.as_deref(),
+                listing
+                    .video_path
+                    .as_deref()
+                    .is_some_and(|path| !path.is_empty()),
                 live,
                 DbTime::now().millis(),
             );

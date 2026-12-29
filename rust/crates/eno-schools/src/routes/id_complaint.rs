@@ -11,10 +11,10 @@ use axum::{
     response::Response,
 };
 use eno_core::cx::Cx;
-use eno_db::{Db, DbTime, cuid, sqlx};
+use eno_db::{Db, cuid, sqlx};
 use eno_guard::{Limit, exports};
+use eno_session::admin::Own;
 use serde_json::{Value, json};
-use uuid::Uuid;
 
 use super::id_vote::{Auth, Door, Failure, Fields, RowId, body_of, finish, not_found};
 
@@ -92,49 +92,67 @@ fn is_email(text: &str) -> bool {
         && top.bytes().all(|b| b.is_ascii_alphabetic())
 }
 
+pub(super) enum About<'a> {
+    /// And perhaps one of its reviews.
+    School(&'a str, Option<&'a str>),
+    PublicReview(&'a str),
+}
+
+pub(super) struct Said {
+    pub reason: &'static str,
+    pub detail: Option<String>,
+    /// Where staff answer.
+    pub email: Option<String>,
+}
+
+/// A row for the moderators: `made`, or why there is none: `missing`, `own` or `open`.
+pub(super) async fn tell_moderators(
+    db: &Db,
+    me: Own,
+    about: About<'_>,
+    said: Said,
+) -> Result<String, Failure> {
+    let (review_only, school, review) = match about {
+        About::School(school, review) => (false, Some(school), review),
+        About::PublicReview(review) => (true, None, Some(review)),
+    };
+    let told =
+        sqlx::query_scalar("SELECT public.own_school_report($1, $2, $3, $4, $5, $6, $7, $8, $9)")
+            .bind(me.id)
+            .bind(me.session)
+            .bind(cuid())
+            .bind(review_only)
+            .bind(school)
+            .bind(review)
+            .bind(said.reason)
+            .bind(said.detail)
+            .bind(said.email)
+            .fetch_one(db.one_write())
+            .await?;
+    Ok(told)
+}
+
 async fn post(cx: &Cx, door: &Door, id: String, request: Request) -> Result<Response, Failure> {
-    let me = door.member(Some(&LIMIT)).await?.id;
+    let me = door.member(Some(&LIMIT)).await?;
     let sent = body_of(request, Complaint::parse).await?;
     let db = cx.db.clone();
     finish(&cx.db, async move { complain(&db, me, &id, sent).await }).await
 }
 
-async fn complain(db: &Db, me: Uuid, school: &str, sent: Complaint) -> Result<Value, Failure> {
-    // Of any status: a hidden school may complain too.
-    let known: bool = sqlx::query_scalar(r#"select exists (select 1 from "School" where id = $1)"#)
-        .bind(school)
-        .fetch_one(db)
-        .await?;
-    if !known {
+async fn complain(db: &Db, me: Own, school: &str, sent: Complaint) -> Result<Value, Failure> {
+    // No row has a NUL in its key, and Postgres refuses the question.
+    if sent.review.as_ref().is_some_and(|id| id.contains('\0')) {
         return Err(not_found());
     }
-    if let Some(review) = &sent.review {
-        // No row has a NUL in its key, and Postgres refuses the question.
-        let known = !review.contains('\0')
-            && sqlx::query_scalar(
-                r#"select exists (select 1 from "SchoolReview" where id = $1 and "schoolId" = $2)"#,
-            )
-            .bind(review)
-            .bind(school)
-            .fetch_one(db)
-            .await?;
-        if !known {
-            return Err(not_found());
-        }
+    let said = Said {
+        reason: sent.reason,
+        detail: Some(sent.detail),
+        email: Some(sent.email),
+    };
+    // Of any status: a hidden school may complain too.
+    let about = About::School(school, sent.review.as_deref());
+    if tell_moderators(db, me, about, said).await? != "made" {
+        return Err(not_found());
     }
-    sqlx::query(
-        r#"insert into "SchoolReport" (id, "schoolId", "reviewId", kind, "reporterProfileId", reason, detail, "contactEmail", status, "createdAt")
- values ($1, $2, $3, 'school_complaint', $4, $5, $6, $7, 'open', $8)"#,
-    )
-    .bind(cuid())
-    .bind(school)
-    .bind(sent.review)
-    .bind(me)
-    .bind(sent.reason)
-    .bind(sent.detail)
-    .bind(sent.email)
-    .bind(DbTime::now())
-    .execute(db.one_write())
-    .await?;
     Ok(json!({ "ok": true }))
 }

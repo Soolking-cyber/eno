@@ -1162,12 +1162,17 @@ struct AppealedRow {
 /// Gives back what these reports took, where an appeal was won, and settles trust and enforcement at once instead of at night. Without the
 /// daily cap: getting back what a wrong decision took is not earning.
 ///
-/// Returns how many profiles that were, and how many of their listings stay hidden because the identity gate holds them. ⚠️ The listing a
-/// report was about is not published again: only an admin can tell whether something else hid it too.
-pub async fn settle_report_charges(cx: &Cx, report_ids: &[String]) -> Result<(usize, u64), Error> {
+/// Returns how many profiles that were. `held` grows by those of their listings that stay hidden because the identity gate holds them, also
+/// when it fails half way: the caller goes on after a failure. ⚠️ The listing a report was about is not published again: only an admin can
+/// tell whether something else hid it too.
+pub async fn settle_report_charges(
+    cx: &Cx,
+    report_ids: &[String],
+    held: &mut u64,
+) -> Result<usize, Error> {
     let db = &cx.db;
     if report_ids.is_empty() {
-        return Ok((0, 0));
+        return Ok(0);
     }
     let appealed: Vec<AppealedRow> = sqlx::query_as(
         r#"SELECT "id", "targetProfileId", "targetSellerId", "status", "resolvedBy" FROM "Report"
@@ -1187,20 +1192,19 @@ pub async fn settle_report_charges(cx: &Cx, report_ids: &[String]) -> Result<(us
         })
         .collect();
     if won.is_empty() {
-        return Ok((0, 0));
+        return Ok(0);
     }
     let charged = db
         .transaction(move |tx| {
             Box::pin(async move { record_charge_reversals(tx, &won, Why::AppealWon).await })
         })
         .await?;
-    let mut held = 0;
     for profile in &charged {
         if let Some(done) = recompute_trust(db, *profile, true).await? {
-            held += sync(cx, *profile, &done).await;
+            *held += sync(cx, *profile, &done).await;
         }
     }
-    Ok((charged.len(), held))
+    Ok(charged.len())
 }
 
 async fn sync(cx: &Cx, profile: Uuid, done: &Recomputed) -> u64 {

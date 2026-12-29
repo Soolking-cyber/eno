@@ -275,7 +275,6 @@ async fn the_real_documents() {
 }
 
 #[tokio::test]
-#[ignore = "waits for shared:app/md/agents#1"]
 async fn the_real_agents_document() {
     let docs = real().await;
     assert_eq!(docs.iter().map(|d| d.0).collect::<Vec<_>>(), IDS);

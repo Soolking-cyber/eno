@@ -46,12 +46,11 @@ async fn a_written_time_reads_back_equal() {
     for _ in 0..200 {
         let now = OffsetDateTime::now_utc();
         let raw = PrimitiveDateTime::new(now.date(), now.time());
-        let back: PrimitiveDateTime =
-            sqlx::query_scalar("SELECT $1::timestamp(3)")
-                .bind(raw)
-                .fetch_one(&mut db)
-                .await
-                .expect("time");
+        let back: PrimitiveDateTime = sqlx::query_scalar("SELECT $1::timestamp(3)")
+            .bind(raw)
+            .fetch_one(&mut db)
+            .await
+            .expect("time");
         differs |= DbTime::from(back) != DbTime::from(raw);
     }
     assert!(differs);

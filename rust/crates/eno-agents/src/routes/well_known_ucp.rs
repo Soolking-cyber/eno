@@ -5,17 +5,19 @@
 
 use axum::{
     Router,
+    extract::State,
     http::header,
     response::{IntoResponse, Response},
 };
 use eno_core::cx::Cx;
 use eno_guard::{Json, only_get};
+use eno_oauth::protected_resource::Site;
 use serde_json::Value;
 
 use crate::ucp_catalog::ucp_profile;
 
-async fn get() -> Response {
-    answer(ucp_profile())
+async fn get(State(cx): State<Cx>) -> Response {
+    answer(ucp_profile(&Site::from_config(&cx.config)))
 }
 
 pub(super) fn answer(profile: Value) -> Response {

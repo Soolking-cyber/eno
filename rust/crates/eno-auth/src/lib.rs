@@ -1,6 +1,4 @@
-//! Skeleton of the area auth: types and signatures, bodies `todo!()`. One file for each file of the TypeScript app, and one unit owns each
-//! file (`fleet/assign.json`); this file belongs to nobody. The line below goes when the last `todo!()` of the crate is gone.
-#![allow(unused, clippy::all, clippy::todo)]
+//! Signing in: codes and links by mail, Google, Facebook, Apple, the hand-off to the apps. One file for each file of the TypeScript app.
 
 pub mod apple_siwa;
 pub mod auth_finish;

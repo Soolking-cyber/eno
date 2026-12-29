@@ -19,14 +19,13 @@ use eno_core::cx::Cx;
 use eno_db::{DbError, DbTime, TxOptions, cuid, sqlx};
 use eno_guard::{ApiError, Json, Limit, code, exports};
 use eno_messages::messages::{SendError, SendOpts, insert_message, insert_message_with};
-use eno_session::admin::Profile;
 use serde::Serialize;
 use serde_json::{Map, Value};
 use sqlx::PgExecutor;
 
 use super::{
     video::{
-        Door, Refusal, asked_thread, body_or_null, conversation_id, not_found, not_stored,
+        Door, Me, Refusal, asked_thread, body_or_null, conversation_id, not_found, not_stored,
         refuse_blocked, refuse_suspended, thread_of,
     },
     video_request::for_send,
@@ -51,6 +50,13 @@ pub fn routes() -> Router<Cx> {
     Router::new().route(door.path, exports().get(get).post(post).done())
 }
 
+/// The GET alone: a video is sent and stopped by Next.
+pub fn reads() -> Router<Cx> {
+    let door = Door::new("/api/teachers/video-share");
+    let get = door.profile(&STATE, state);
+    Router::new().route(door.path, exports().get(get).done())
+}
+
 #[derive(Serialize)]
 struct Shared {
     ok: bool,
@@ -61,7 +67,7 @@ fn answer(shared: bool) -> Response {
     Json(Shared { ok: true, shared }).into_response()
 }
 
-async fn share(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
+async fn share(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
     let body = body_or_null(request).await;
     // ⛔ Only `true` sends and only `false` stops: neither a missing field nor the text "false" hands anything over.
     let share = body.get("share").and_then(Value::as_bool);
@@ -71,7 +77,7 @@ async fn share(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusa
     if id.is_empty() {
         return Err(ApiError::bad_request().into());
     }
-    let thread = thread_of(&cx, id).await?;
+    let thread = thread_of(&cx, me.own(), id).await?;
     let thread = thread
         .filter(|thread| thread.teacher_user_id == me.id)
         .ok_or(not_found())?;
@@ -168,8 +174,8 @@ struct Standing {
     ask_again: bool,
 }
 
-async fn state(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
-    let thread = asked_thread(&cx, request.uri()).await?;
+async fn state(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
+    let thread = asked_thread(&cx, me.own(), request.uri()).await?;
     let thread = thread
         .filter(|thread| [thread.teacher_user_id, thread.recruiter_user_id].contains(&me.id))
         .ok_or(not_found())?;

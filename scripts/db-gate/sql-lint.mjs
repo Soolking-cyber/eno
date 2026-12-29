@@ -143,8 +143,10 @@ const seal = (built) => createHash('sha256').update(built.map((f) => f.arg).join
 export const CONSTANT_SQL = {
   'rust/crates/eno-account/src/routes/profile_account_type.rs': { count: 1, seal: '3b02abd17883', why: 'four literal columns of the list right above' },
   'rust/crates/eno-admin/src/routes/listings.rs': { count: 3, seal: 'a7fc6cd488b6', why: 'the SET lists of that file, of constants; the rest are pushes on lists' },
+  'rust/crates/eno-admin/src/routes/moderate.rs': { count: 3, seal: 'd9af240e53c1', why: 'the columns of a case, a macro of literals; two conditions of eno-base and eno-trust behind a literal alias; a push on a list' },
   'rust/crates/eno-agents/src/mcp_search_tools.rs': { count: 1, seal: '84ef3edc68d8', why: 'a push on a text' },
   'rust/crates/eno-agents/src/mcp_tools.rs': { count: 7, seal: '046594c639e3', why: 'columns and tables: constants of eno-listings; the rest is no SQL: texts of rust/contract kept for the life of the process' },
+  'rust/crates/eno-agents/src/ucp_catalog.rs': { count: 6, seal: 'be1131fbe3c8', why: 'the column lists of that file, constants; the rest are pushes on a text and on lists' },
   'rust/crates/eno-ai/src/mt_job_words.rs': { count: 3, seal: '3929a792c7ec', why: 'no SQL: patterns of rust/contract kept for the life of the process' },
   'rust/crates/eno-base/src/journaled_hide.rs': { count: 4, seal: '907143548e3d', why: 'four statements, each put together once from constants of that file' },
   'rust/crates/eno-base/src/listing_condition.rs': { count: 2, seal: '5cafbc207943', why: "the column `condition` behind the caller's own alias" },
@@ -181,6 +183,7 @@ export const CONSTANT_SQL = {
   'rust/crates/eno-pages/src/sitemaps_pages_xml_build.rs': { count: 12, seal: '34d984799c5a', why: 'an alias, columns by an enum and literal joints; the rest are pushes on lists' },
   'rust/crates/eno-partner/src/routes/v1_listings.rs': { count: 1, seal: '05c78d07d758', why: "columns and tables of eno-listings, and the beginning of a condition that is `&'static str`" },
   'rust/crates/eno-schools/src/queries.rs': { count: 11, seal: 'd548c2d17b5a', why: 'conditions chosen by three switches of the settings, and CARD_COLUMNS' },
+  'rust/crates/eno-teachers/src/job_dms_run.rs': { count: 2, seal: '6a1a7cbd9b71', why: 'the constant TEACHING_JOB_SQL and the condition without the store reviewers for a fixed alias; the rest is a push on a list' },
   'rust/crates/eno-teachers/src/match_emails.rs': { count: 2, seal: '31739519d224', why: 'the condition without parameters for a fixed alias, and a push on a list' },
   'rust/crates/eno-trust/src/business_verification_service.rs': { count: 1, seal: '2cfa80e27b10', why: 'the constant IDENTITY beside literal columns' },
   'rust/crates/eno-trust/src/compliance_identity_holds.rs': { count: 2, seal: '0181a30de56f', why: 'two conditions without parameters for a fixed alias' },
@@ -333,14 +336,15 @@ export function lint(src, updatedAtTables, file = '', fields = builderFields([sr
     // A subquery and `unnest` have the columns this statement names itself: no table is behind them, unless one is joined.
     if (starOfTable(sql)) say(t.line, 'star', 'name the columns')
     if (!SESSION_FREE.test(file) && outlives(sql, file.endsWith('.sql') || code.slice(Math.max(0, i - 12), i).some((p) => p.type === 'code' && /^query/.test(p.text)))) say(t.line, 'session', 'this outlives the transaction')
+    const explained = comments.some((c) => c.line <= t.line && c.line >= t.line - 10 && /updatedAt:\s*\S+/.test(c.text))
     for (const m of sql.matchAll(/\bupdate\s+(?:only\s+)?(?:public\.)?"(\w+)"/gi)) {
       if (!updatedAtTables.has(m[1]) || setsUpdatedAt(sql.slice(m.index))) continue
-      if (comments.some((c) => c.line <= t.line && c.line >= t.line - 10 && /updatedAt:\s*\S+/.test(c.text))) continue
+      if (explained) continue
       say(t.line, 'updated-at', `UPDATE "${m[1]}" does not set "updatedAt"`)
     }
     for (const m of sql.matchAll(/\bon\s+conflict\b[\s\S]*?\bdo\s+update\b/gi)) {
       const target = /\binsert\s+into\s+(?:public\.)?"(\w+)"/i.exec(sql.slice(0, m.index))?.[1]
-      if (target && updatedAtTables.has(target) && !setsUpdatedAt(sql.slice(m.index))) say(t.line, 'updated-at', `the upsert of "${target}" does not set "updatedAt"`)
+      if (target && updatedAtTables.has(target) && !setsUpdatedAt(sql.slice(m.index)) && !explained) say(t.line, 'updated-at', `the upsert of "${target}" does not set "updatedAt"`)
     }
   })
   return found

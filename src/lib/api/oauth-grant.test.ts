@@ -361,6 +361,7 @@ describe('the token endpoint and the access token', () => {
     const bearer = (t: string) => new Request('https://eno.vn/x', { headers: { authorization: `Bearer ${t}` } })
     const g = await G.redeemCode({ code: await codeFor(), verifier, redirectUri: REDIRECT, clientId: CLIENT }, now())
     const signIn = issueAccessToken({ keyId: (g as { grant: { keyId: string } }).grant.keyId, sellerId: 's', profileId: 'p', scopes: ['listings:read'], aud: G.MCP_RESOURCE }, now())!
+    h.rows.set('k', { id: 'k', sellerId: 's', profileId: 'p', name: 'x', prefix: 'eno_live_abc', hashedKey: 'k', scopes: 'listings:read', lastUsedAt: null, revokedAt: null, createdAt: new Date() })
     const legacy = issueAccessToken({ keyId: 'k', sellerId: 's', profileId: 'p', scopes: ['listings:read'] }, now())!
     expect((await resolveApiKey(bearer(signIn), undefined, { resource: G.MCP_RESOURCE })).ok).toBe(true)
     expect((await resolveApiKey(bearer(signIn))).ok).toBe(false)

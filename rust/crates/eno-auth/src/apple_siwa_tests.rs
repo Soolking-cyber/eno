@@ -18,22 +18,22 @@ use super::*;
 
 // ── The log ──
 
-pub(super) use eno_base::log::ErrorInfo;
+pub(crate) use eno_base::log::ErrorInfo;
 
 thread_local! {
     /// Every task of a test runs on the test's own thread.
     static LOG: RefCell<Vec<Value>> = const { RefCell::new(Vec::new()) };
 }
 
-pub(super) fn log_warn(event: &str, context: Map<String, Value>) {
+pub(crate) fn log_warn(event: &str, context: Map<String, Value>) {
     LOG.with_borrow_mut(|log| log.push(json!([event, context])));
 }
 
-pub(super) fn log_error(_: ErrorInfo, context: Map<String, Value>) {
+pub(crate) fn log_error(_: ErrorInfo, context: Map<String, Value>) {
     LOG.with_borrow_mut(|log| log.push(json!(["error", context])));
 }
 
-fn logged() -> Vec<Value> {
+pub(crate) fn logged() -> Vec<Value> {
     LOG.take()
 }
 
@@ -87,7 +87,11 @@ impl Question {
             return (format!("user {user}"), None);
         }
         let what = path.strip_prefix("/auth/").unwrap();
-        let what = if what == "token" { "validate" } else { what };
+        let what = match self.form.get("grant_type").map(String::as_str) {
+            Some("authorization_code") => "probe",
+            _ if what == "token" => "validate",
+            _ => what,
+        };
         let token = self.form.get("token").or(self.form.get("refresh_token"));
         (format!("{what} {}", self.form["client_id"]), token)
     }
@@ -189,6 +193,12 @@ fn wrapped(der: &str) -> String {
     format!("{}{der}\n{}", line("BEGIN"), line("END"))
 }
 
+/// A key of the fixtures by its name, or the text itself.
+pub(crate) fn private_key(name: &str) -> String {
+    let der = &fixture("sealed")["keys"][name];
+    der.as_str().map_or_else(|| name.to_owned(), wrapped)
+}
+
 const TEAM: [(&str, &str); 2] = [
     ("APPLE_SIWA_TEAM_ID", "TEAM123456"),
     ("APPLE_SIWA_KEY_ID", "KEY1234567"),
@@ -270,7 +280,7 @@ fn a_key_is_read_as_bun_reads_it() {
             wanted
         };
         assert_eq!(got, wanted, "{case}");
-        let bad = apple.cfg.key.is_none() && !trim(&value).is_empty();
+        let bad = apple.cfg.signing_key().is_none() && !trim(&value).is_empty();
         let line = vec![json!(["[auth] apple_key_invalid", {}])];
         assert_eq!(logged(), if bad { line } else { vec![] }, "{case}");
         *seen.entry(got).or_insert(0) += 1;
@@ -429,7 +439,7 @@ async fn every_question_and_answer_is_the_one_of_typescript() {
             },
             "validate" => plain(apple.validate_refresh(name, word, CALL_LIMIT).await),
             "revoke" => plain(apple.revoke(name, word, CALL_LIMIT).await),
-            _ => json!(apple.probe_client(client).await),
+            _ => json!(apple.probe_client(client).await.unwrap()),
         };
         assert_eq!(got, case[5], "{case}");
         let asked: Vec<Value> = asked(&desk)
@@ -500,13 +510,19 @@ async fn every_question_and_answer_is_the_one_of_typescript() {
 
 #[tokio::test]
 async fn a_key_that_cannot_sign_is_never_taken_for_a_silent_apple() {
-    let key = wrapped(text(&fixture("sealed")["keys"]["ed25519"]));
-    let (url, desk) = server();
-    let apple = apple(&with_key(&key), &NO_FLAG, &url);
-    assert_eq!(apple.probe_client(Some("a")).await, ProbeResult::Unexpected);
-    let refused = apple.exchange_code("a", "c").await.err();
-    assert_eq!(refused, Some(AppleCallError::Network));
-    assert!(asked(&desk).is_empty());
+    for name in ["ed25519", "rsa"] {
+        let key = private_key(name);
+        let (url, desk) = server();
+        let apple = apple(&with_key(&key), &NO_FLAG, &url);
+        assert_eq!(apple.probe_client(Some("a")).await, Err(UnfitKey));
+        assert_eq!(
+            apple.probe_client(None).await,
+            Ok(ProbeResult::Unconfigured)
+        );
+        let refused = apple.exchange_code("a", "c").await.err();
+        assert_eq!(refused, Some(AppleCallError::Network));
+        assert!(asked(&desk).is_empty());
+    }
 }
 
 #[tokio::test]
@@ -531,30 +547,34 @@ const GRANT: &str = include_str!("../tests/sql/apple_siwa_test_grant.sql");
 const FILL: &str = include_str!("../tests/sql/apple_siwa_test_fill.sql");
 const LEFT: &str = include_str!("../tests/sql/apple_siwa_test_left.sql");
 
-struct Bench {
+pub(crate) struct Bench {
     /// `postgres`, for the rows and the damage.
     admin: Db,
     /// The service's login: no right on schema `auth`.
-    db: Db,
-    apple: Apple,
+    pub(crate) db: Db,
+    pub(crate) apple: Apple,
     desk: Shared,
 }
 
 impl Bench {
     async fn new() -> Self {
-        let url = std::env::var("APPLE_SIWA_DB").unwrap();
+        Self::on(&std::env::var("APPLE_SIWA_DB").unwrap(), &[]).await
+    }
+
+    /// `more` is added to the settings.
+    pub(crate) async fn on(url: &str, more: &[(&str, &str)]) -> Self {
         assert!(
             url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"),
             "not a throwaway database"
         );
         let open =
             |url: &str, check| Db::open(&DbConfig::new(url).unwrap().role_check(check)).unwrap();
-        let admin = open(&url, RoleCheck::Off);
+        let admin = open(url, RoleCheck::Off);
         for statement in DATABASE.split("\n-- next\n") {
             run(&admin, statement, None).await;
         }
         // As a person runs the file: whole.
-        let mut person = PgConnection::connect(&url).await.unwrap();
+        let mut person = PgConnection::connect(url).await.unwrap();
         sqlx::raw_sql(FUNCTIONS).execute(&mut person).await.unwrap();
         run(&admin, GRANT, None).await;
         let (gate, desk) = server();
@@ -566,6 +586,7 @@ impl Bench {
             ("NEXT_PUBLIC_SUPABASE_URL", &gate),
             ("SUPABASE_SECRET_KEY", "word"),
         ]);
+        env.extend_from_slice(more);
         Self {
             db: open(
                 &url.replace("postgres@", "eno_rust_siwa_test@"),
@@ -577,7 +598,7 @@ impl Bench {
         }
     }
 
-    async fn fill(&self, rows: &Value) {
+    pub(crate) async fn fill(&self, rows: &Value) {
         for statement in FILL.split("\n-- next\n") {
             let rows = statement.contains("$1").then(|| rows.to_string());
             run(&self.admin, statement, rows).await;
@@ -585,7 +606,7 @@ impl Bench {
     }
 
     /// As `oracle/db.ts` writes it.
-    async fn left(&self) -> Value {
+    pub(crate) async fn left(&self) -> Value {
         type Row = (
             String,
             String,
@@ -613,7 +634,7 @@ impl Bench {
         rows.collect()
     }
 
-    fn asked(&self) -> Vec<String> {
+    pub(crate) fn asked(&self) -> Vec<String> {
         let name = |q: &Question| {
             let (name, token) = q.name();
             token.map_or(name.clone(), |token| format!("{name} {token}"))
@@ -638,6 +659,14 @@ async fn run(db: &Db, statement: &'static str, rows: Option<String>) {
         .unwrap_or_else(|error| panic!("{error}: {statement}"));
 }
 
+/// A sealed token by its account and client.
+pub(crate) type Seals<'a> = HashMap<(&'a str, &'a str), &'a Value>;
+
+pub(crate) fn seals(cases: &Value) -> Seals<'_> {
+    let seals = list(&cases["seals"]).iter();
+    seals.map(|s| ((text(&s[0]), text(&s[1])), &s[2])).collect()
+}
+
 fn damage(name: &str) -> [&'static str; 2] {
     match name {
         "no_table" => [
@@ -659,6 +688,30 @@ fn damage(name: &str) -> [&'static str; 2] {
         "no_schema" => [
             "ALTER SCHEMA auth RENAME TO auth_away",
             "ALTER SCHEMA auth_away RENAME TO auth",
+        ],
+        "identities_right" => [
+            "REVOKE EXECUTE ON FUNCTION public.apple_siwa_identity(text, uuid) FROM eno_rust_siwa_test",
+            "GRANT EXECUTE ON FUNCTION public.apple_siwa_identity(text, uuid) TO eno_rust_siwa_test",
+        ],
+        "identities_reader" => [
+            "ALTER FUNCTION public.apple_siwa_identity(text, uuid) RENAME TO siwa_away",
+            "ALTER FUNCTION public.siwa_away(text, uuid) RENAME TO apple_siwa_identity",
+        ],
+        "flows_right" => [
+            "REVOKE EXECUTE ON FUNCTION public.apple_siwa_code_provider(text) FROM eno_rust_siwa_test",
+            "GRANT EXECUTE ON FUNCTION public.apple_siwa_code_provider(text) TO eno_rust_siwa_test",
+        ],
+        "flows_reader" => [
+            "ALTER FUNCTION public.apple_siwa_code_provider(text) RENAME TO siwa_away",
+            "ALTER FUNCTION public.siwa_away(text) RENAME TO apple_siwa_code_provider",
+        ],
+        "users_right" => [
+            "REVOKE EXECUTE ON FUNCTION public.apple_siwa_auth_user(uuid) FROM eno_rust_siwa_test",
+            "GRANT EXECUTE ON FUNCTION public.apple_siwa_auth_user(uuid) TO eno_rust_siwa_test",
+        ],
+        "users_reader" => [
+            "ALTER FUNCTION public.apple_siwa_auth_user(uuid) RENAME TO siwa_away",
+            "ALTER FUNCTION public.siwa_away(uuid) RENAME TO apple_siwa_auth_user",
         ],
         other => panic!("{other}"),
     }
@@ -812,36 +865,43 @@ impl Bench {
         })
     }
 
+    pub(crate) async fn run(&self, statement: &'static str) {
+        run(&self.admin, statement, None).await;
+    }
+
+    /// The rows, the answers and the damage of one case; what mends the damage.
+    pub(crate) async fn prepare(&self, given: &Value, seals: &Seals<'_>) -> Option<&'static str> {
+        let mut rows = given.clone();
+        for row in rows["rows"].as_array_mut().into_iter().flatten() {
+            if row["enc"].is_null() {
+                row["enc"] = seals[&(text(&row["u"]), text(&row["c"]))].clone();
+            }
+        }
+        for name in ["rows", "profiles", "users", "identities", "flows"] {
+            if rows[name].is_null() {
+                rows[name] = json!([]);
+            }
+        }
+        self.fill(&rows).await;
+        let answers = given["answers"].as_object().cloned().unwrap_or_default();
+        self.desk.lock().unwrap().answers = answers.into_iter().collect();
+        let broken = given["broken"].as_str().map(damage);
+        if let Some([break_it, _]) = broken {
+            self.run(break_it).await;
+        }
+        logged();
+        broken.map(|[_, mend]| mend)
+    }
+
     async fn recorded_cases(&self, name: &str) {
         let cases = fixture(name);
-        let seals: HashMap<(&str, &str), &Value> = list(&cases["seals"])
-            .iter()
-            .map(|s| ((text(&s[0]), text(&s[1])), &s[2]))
-            .collect();
+        let seals = seals(&cases);
         for case in list(&cases["cases"]) {
             let (given, wanted) = (&case[3], &case[4]);
-            let mut rows = given.clone();
-            for row in rows["rows"].as_array_mut().into_iter().flatten() {
-                if row["enc"].is_null() {
-                    row["enc"] = seals[&(text(&row["u"]), text(&row["c"]))].clone();
-                }
-            }
-            for name in ["rows", "profiles", "users", "identities", "flows"] {
-                if rows[name].is_null() {
-                    rows[name] = json!([]);
-                }
-            }
-            self.fill(&rows).await;
-            let answers = given["answers"].as_object().cloned().unwrap_or_default();
-            self.desk.lock().unwrap().answers = answers.into_iter().collect();
-            let broken = given["broken"].as_str().map(damage);
-            if let Some([break_it, _]) = broken {
-                run(&self.admin, break_it, None).await;
-            }
-            logged();
+            let mend = self.prepare(given, &seals).await;
             let out = self.answer(text(&case[1]), &case[2]).await;
-            if let Some([_, mend]) = broken {
-                run(&self.admin, mend, None).await;
+            if let Some(mend) = mend {
+                self.run(mend).await;
             }
             let out = out.unwrap_or_else(|error| json!({ "throws": error.sqlstate() }));
             let got = json!([out, logged(), self.asked(), self.left().await]);

@@ -19,6 +19,7 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
 use super::*;
+use crate::new_goods::tests::load_functions;
 
 const CASES: &str = include_str!("../../tests/fixtures/area-cron-affiliate-prices-1.jsonl");
 /// Nothing listens here: a call to AccessTrade is refused before it starts, one to the bridge or the database fails.
@@ -230,6 +231,7 @@ async fn answers_and_rows_as_typescript() {
     let url = throwaway();
     let _one = ONE_DATABASE.lock().await;
     let db = database(&url);
+    load_functions(&url).await;
     let mut connection = PgConnection::connect(&url).await.unwrap();
     let (bridge, asked) = purge_door().await;
     let mut cases = 0;
@@ -264,6 +266,7 @@ async fn the_night_ends_when_the_caller_has_gone() {
     let url = throwaway();
     let _one = ONE_DATABASE.lock().await;
     let db = database(&url);
+    load_functions(&url).await;
     let mut connection = PgConnection::connect(&url).await.unwrap();
     // No key: the night only reads the storefront and refreshes its pages.
     let case = json!({

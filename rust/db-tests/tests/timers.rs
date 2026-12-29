@@ -16,13 +16,15 @@ use axum::{
 use eno_db::{Db, DbConfig};
 use eno_trust::compliance_audit::{ActorType, AuditInput, SubjectType, compute_row_hash};
 use serde_json::{Value, json};
-use sqlx::{AssertSqlSafe, Executor};
+use sqlx::{AssertSqlSafe, Connection, Executor, PgConnection};
 use tower::ServiceExt;
 
-const JOBS: &str =
-    "price-stats,school-proof-retention,teacher-draft-retention,video-gc, warm-translations";
+const JOBS: &str = "new-apple,price-stats,school-proof-retention,teacher-draft-retention,video-gc, warm-translations";
 
 type Asked = Arc<Mutex<Vec<String>>>;
+
+/// The tests take rights and policies away for a moment, so one at a time.
+static TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 /// The bucket of clips: one a listing shows, one nobody shows, a new one, and a folder. Everything else is noted.
 async fn stand_in(
@@ -321,6 +323,7 @@ async fn the_audit_rows_are_those_of_the_app() {
 
 #[tokio::test]
 async fn the_nightly_jobs_need_exactly_their_rights() {
+    let _turn = TURN.lock().await;
     seed().await;
     let site = Site::start().await;
     for path in ["price-stats", "price-stats/rehearsal", "video-gc/rehearsal"] {
@@ -510,4 +513,226 @@ async fn the_nightly_jobs_need_exactly_their_rights() {
 
     // The run itself is not tried here: it asks translators. Its rights are those of /api/translate.
     assert!(said[4]["totalMissing"].as_u64() > Some(1000), "{}", said[4]);
+}
+
+const SHOP: &str = "cmt78nvif0000gpq48kvzmxjw";
+const SHOP_OWNER: &str = "a7dcc001-3521-4732-a07b-fda02d50b3b6";
+/// Eno runs this one too, and it has no new goods.
+const USED_SHOP: &str = "cmtr9qva90000glq44fkjs18b";
+const USED_SHOP_OWNER: &str = "26101f3e-bb4a-45bc-8bf1-d2f0720e41cc";
+
+/// The same goods in a shop with new goods, in another one eno runs and in one of a stranger.
+async fn seed_goods() {
+    let mut sql = vec![
+        r#"DELETE FROM "Listing" WHERE "categoryId" = 't2-c'"#.to_owned(),
+        format!(r#"DELETE FROM "Seller" WHERE id IN ('{SHOP}', '{USED_SHOP}', 't2-other')"#),
+        r#"DELETE FROM "Profile" WHERE email LIKE '%@t2.example.test'"#.to_owned(),
+        r#"DELETE FROM "Category" WHERE id = 't2-c'"#.to_owned(),
+        r#"INSERT INTO "Category" (id, slug, name, "nameVi", icon, color) VALUES ('t2-c', 't2-things', 'T', 'T', 'x', 'x')"#.to_owned(),
+        format!(r#"INSERT INTO "Profile" (id, email, "unsubscribeToken", "updatedAt") VALUES ('{SHOP_OWNER}', 'shop@t2.example.test', 't2-shop', now()),
+             ('{USED_SHOP_OWNER}', 'used@t2.example.test', 't2-used', now())"#),
+        format!(r#"INSERT INTO "Seller" (id, name, "ownerId", "officialPartner") VALUES ('{SHOP}', 'CellphoneS', '{SHOP_OWNER}', true),
+             ('{USED_SHOP}', 'Used', '{USED_SHOP_OWNER}', true), ('t2-other', 'Other', NULL, true)"#),
+    ];
+    for (shop, mark) in [(SHOP, 'a'), (USED_SHOP, 'b'), ("t2-other", 'c')] {
+        for (name, external, status, channel, aisle) in [
+            ("stale", Some("new:1"), "active", None, "phones"),
+            ("fresh", Some("new:2"), "active", None, "phones"),
+            ("sold", Some("new:4"), "sold", None, "phones"),
+            ("by-hand", Some("new:5"), "sold", Some("external"), "phones"),
+            ("aisle", Some("new:6"), "sold", None, "visa-legal"),
+            ("hidden", Some("new:7"), "hidden", None, "phones"),
+            ("feed", Some("8"), "active", None, "phones"),
+            ("feed-sold", Some("9"), "sold", None, "phones"),
+            ("own", None, "active", None, "phones"),
+        ] {
+            let text = |v: Option<&str>| v.map_or("NULL".to_owned(), |v| format!("'{v}'"));
+            sql.push(format!(
+                r#"INSERT INTO "Listing" (id, title, description, price, currency, condition, location, city, images, "categoryId", "subcategorySlug", "sellerId", "externalId",
+                     "affiliateUrl", "soldChannel", status, verified, "listingType", "updatedAt")
+                   VALUES ('{mark}-0a1b-{name}', 'T', 'D', 1000000, '₫', 'new', 'Q1', 'HCMC', '[]', 't2-c', '{aisle}', '{shop}', {}, NULL, {}, '{status}', true, 'sell', '2026-01-01')"#,
+                text(external), text(channel)
+            ));
+        }
+    }
+    sql.push(
+        r#"INSERT INTO "PartnerPurchaseLink" ("listingId", url, "updatedAt") SELECT id, 'https://go.example.test/staff',
+             now() - CASE WHEN id LIKE '%fresh' THEN interval '1 day' ELSE interval '8 days' END FROM "Listing" WHERE "categoryId" = 't2-c' AND status = 'active'"#.to_owned(),
+    );
+    run(sql).await;
+}
+
+/// Every listing and link of the seed.
+async fn goods() -> Vec<String> {
+    let mut db = common::owner().await;
+    let rows = r#"SELECT concat_ws(' ', l.id, l.status, l.price, l."affiliateUrl", p.url, p."updatedAt", l."updatedAt")
+        FROM "Listing" l LEFT JOIN "PartnerPurchaseLink" p ON p."listingId" = l.id WHERE l."categoryId" = 't2-c' ORDER BY l.id COLLATE "C""#;
+    let rows = sqlx::query_scalar(rows).fetch_all(&mut db).await;
+    rows.expect("goods")
+}
+
+fn changed(before: &[String], after: &[String]) -> Vec<String> {
+    let new = after.iter().filter(|row| !before.contains(row));
+    new.map(|row| row.split(' ').take(3).collect::<Vec<_>>().join(" "))
+        .collect()
+}
+
+#[tokio::test]
+async fn the_night_of_the_new_goods_needs_exactly_its_rights() {
+    let _turn = TURN.lock().await;
+    let site = Site::start().await;
+    let mut service = PgConnection::connect(&common::url("eno_rust"))
+        .await
+        .expect("service");
+
+    // Each function, asked for everything there is, changes the new goods of the one shop alone, and of those only what its step is about.
+    let all = r#"(SELECT array_agg(id) FROM "Listing" WHERE "categoryId" = 't2-c')"#;
+    let prices = |price: &str| {
+        format!("new_goods_priced({all}, (SELECT array_agg('{price}'::float8) FROM unnest({all})))")
+    };
+    for (call, rows) in [
+        (
+            format!("new_goods_sold({all})"),
+            vec!["a-0a1b-fresh sold 1000000", "a-0a1b-stale sold 1000000"],
+        ),
+        (
+            format!("new_goods_back({all})"),
+            vec!["a-0a1b-sold active 1000000"],
+        ),
+        (
+            format!("new_goods_refused({all})"),
+            vec![
+                "a-0a1b-aisle hidden 1000000",
+                "a-0a1b-by-hand hidden 1000000",
+                "a-0a1b-sold hidden 1000000",
+            ],
+        ),
+        (
+            prices("1400000"),
+            vec![
+                "a-0a1b-aisle sold 1400000",
+                "a-0a1b-by-hand sold 1400000",
+                "a-0a1b-fresh active 1400000",
+                "a-0a1b-sold sold 1400000",
+                "a-0a1b-stale active 1400000",
+            ],
+        ),
+        (prices("NaN"), vec![]),
+        (prices("599999"), vec![]),
+        (prices("1400001"), vec![]),
+        (prices("Infinity"), vec![]),
+        (
+            format!("new_goods_confirmed('{SHOP}', {all})"),
+            vec!["a-0a1b-fresh active 1000000", "a-0a1b-stale active 1000000"],
+        ),
+        (format!("new_goods_confirmed('{USED_SHOP}', {all})"), vec![]),
+        (format!("new_goods_confirmed('t2-other', {all})"), vec![]),
+    ] {
+        seed_goods().await;
+        let before = goods().await;
+        let wrote: i64 = sqlx::query_scalar(AssertSqlSafe(format!("SELECT {call}")))
+            .fetch_one(&mut service)
+            .await
+            .unwrap_or_else(|error| panic!("{error}: {call}"));
+        assert_eq!(changed(&before, &goods().await), rows, "{call}");
+        assert_eq!(usize::try_from(wrote).expect("rows"), rows.len(), "{call}");
+    }
+    for (shop, count) in [(SHOP, 2_i64), (USED_SHOP, 0), ("t2-other", 0)] {
+        let seen: i64 = sqlx::query_scalar("SELECT count(*) FROM new_goods_links($1)")
+            .bind(shop)
+            .fetch_one(&mut service)
+            .await
+            .expect("links");
+        assert_eq!(seen, count, "{shop}");
+    }
+    // The ends of the band, for a stored price that is near enough.
+    for (stored, asked, rows) in [
+        ("500000", "400000", 5_i64),
+        ("500000", "399999", 0),
+        ("200000000", "250000000", 5),
+        ("200000000", "250000001", 0),
+    ] {
+        seed_goods().await;
+        run([format!(
+            r#"UPDATE "Listing" SET price = {stored} WHERE "categoryId" = 't2-c'"#
+        )])
+        .await;
+        let wrote: i64 = sqlx::query_scalar(AssertSqlSafe(format!("SELECT {}", prices(asked))))
+            .fetch_one(&mut service)
+            .await
+            .expect("priced");
+        assert_eq!(wrote, rows, "{stored} {asked}");
+    }
+    for (many, fits) in [(200, true), (201, false)] {
+        let call = format!(
+            "SELECT new_goods_priced(array_fill('x'::text, ARRAY[{many}]), array_fill(1e6::float8, ARRAY[{many}]))"
+        );
+        let priced = sqlx::query_scalar::<_, i64>(AssertSqlSafe(call))
+            .fetch_one(&mut service)
+            .await;
+        assert_eq!(priced.is_ok(), fits, "{many}: {priced:?}");
+    }
+    // Once the pair is broken eno runs the shop no longer.
+    run([format!(
+        r#"UPDATE "Seller" SET "officialPartner" = false WHERE id = '{SHOP}'"#
+    )])
+    .await;
+    let sold: i64 = sqlx::query_scalar(AssertSqlSafe(format!("SELECT new_goods_sold({all})")))
+        .fetch_one(&mut service)
+        .await
+        .expect("sold");
+    assert_eq!(sold, 0);
+
+    let mut db = common::owner().await;
+    for (what, right) in [
+        (r#"'"PartnerPurchaseLink"'"#, "SELECT, INSERT, UPDATE"),
+        (r#"'"Listing"'"#, "INSERT, UPDATE"),
+    ] {
+        let sql = format!("SELECT has_any_column_privilege('eno_rust', {what}, '{right}')");
+        let may: bool = sqlx::query_scalar(AssertSqlSafe(sql))
+            .fetch_one(&mut db)
+            .await
+            .expect("may");
+        assert!(!may, "{what}");
+    }
+    for inner in [
+        "new_goods_shops()",
+        "new_goods_unconfirmed(timestamp)",
+        "new_goods_expired(timestamp)",
+    ] {
+        let sql = format!("SELECT has_function_privilege('eno_rust', '{inner}', 'EXECUTE')");
+        let may: bool = sqlx::query_scalar(AssertSqlSafe(sql))
+            .fetch_one(&mut db)
+            .await
+            .expect("inner");
+        assert!(!may, "{inner}");
+    }
+
+    // No page can be read here, so what is left of the night is the row nobody confirmed for a week. A rehearsal leaves nothing and foresees it.
+    seed_goods().await;
+    let before = goods().await;
+    let would = site.rehearse("new-apple").await;
+    assert_eq!(goods().await, before);
+    assert_eq!(
+        (&would["sold"], &would["night"]["ok"]),
+        (&json!(1), &json!(false)),
+        "{would}"
+    );
+    let (status, ran) = site.get("new-apple", "word").await;
+    assert_eq!((status, &ran["results"]), (502, &would["night"]["results"]));
+    assert_eq!(
+        changed(&before, &goods().await),
+        ["a-0a1b-stale sold 1000000"]
+    );
+    let left = site.rehearse("new-apple").await;
+    assert_ne!(would["before"], would["after"]);
+    assert_eq!(would["after"], left["before"]);
+    assert_eq!(left["before"], left["after"]);
+    let right = "EXECUTE ON FUNCTION public.new_goods_links(text)";
+    site.needs("new-apple", right).await;
+    let right = "EXECUTE ON FUNCTION public.new_goods_digest()";
+    run([format!("REVOKE {right} FROM eno_rust")]).await;
+    let refused = site.get("new-apple/rehearsal", "word").await.0;
+    run([format!("GRANT {right} TO eno_rust")]).await;
+    assert_eq!(refused, 500);
 }

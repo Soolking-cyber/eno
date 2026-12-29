@@ -14,21 +14,20 @@ pub async fn is_evisa_thread(
     config: &Config,
     conversation_id: &str,
 ) -> Result<bool, DbError> {
-    let found =
-        sqlx::query_as::<_, (Option<Uuid>, Option<String>, Option<String>, Option<String>)>(
-            r#"SELECT c."visaApplicationId", l.id, l."subcategorySlug", cat.slug
+    let found = sqlx::query_as::<_, (bool, Option<String>, Option<String>, Option<String>)>(
+        r#"SELECT public.has_visa_case(c.id), l.id, l."subcategorySlug", cat.slug
              FROM "Conversation" c
              LEFT JOIN "Listing" l ON l.id = c."listingId"
              LEFT JOIN "Category" cat ON cat.id = l."categoryId"
             WHERE c.id = $1"#,
-        )
-        .bind(conversation_id)
-        .fetch_optional(db)
-        .await?;
+    )
+    .bind(conversation_id)
+    .fetch_optional(db)
+    .await?;
     let Some((application, listing, subcategory, category)) = found else {
         return Ok(false);
     };
-    if application.is_some() {
+    if application {
         return Ok(true);
     }
     let Some(listing) = listing else {

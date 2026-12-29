@@ -115,8 +115,8 @@ fn everything() -> axum::Router {
     let env = |name: &str| match name {
         "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
-        "NODE_ENV" => Some("production".to_owned()),
         "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
+        "NODE_ENV" => Some("production".to_owned()),
         "ENO_RS_PARTNER_KEYS" => Some("on".to_owned()),
         _ => uploads_env(name),
     };
@@ -127,6 +127,7 @@ fn everything() -> axum::Router {
 fn uploads_env(name: &str) -> Option<String> {
     match name {
         "ENO_RS_FILES_KEY" => Some("files".to_owned()),
+        "ENO_RS_PRIVATE_FILES_KEY" => Some("private files".to_owned()),
         "ANTHROPIC_API_KEY" => Some("nobody asks".to_owned()),
         "ENO_PHOTO_HELPER" => Some(std::env::current_exe().unwrap().display().to_string()),
         _ => counters_env(name),
@@ -397,7 +398,36 @@ async fn the_uploads_are_here_with_all_their_settings_or_not_at_all() {
     );
 }
 
-const JOBS: [&str; 5] = [
+/// Without a login for the private files there is no link to a CV or a video, and every other route of a teacher is there.
+#[tokio::test]
+async fn private_files_are_here_with_their_login_or_not_at_all() {
+    let files = [
+        "/api/teachers/cv",
+        "/api/teachers/video",
+        "/api/teachers/me/video",
+    ];
+    for (key, there) in [
+        (Some("private files"), 405),
+        (None, 404),
+        (Some("sb_secret_x"), 404),
+    ] {
+        let env = |name: &str| match name {
+            "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
+            "ENO_RS_PRIVATE_FILES_KEY" => key.map(str::to_owned),
+            _ => uploads_env(name),
+        };
+        let app = app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap();
+        for path in files {
+            let answer = ask(app.clone(), "PROBE", path).await;
+            assert_eq!(answer.status(), there, "{path}");
+        }
+        let answer = ask(app, "PROBE", "/api/teachers/contact").await;
+        assert_eq!(answer.status(), 405);
+    }
+}
+
+const JOBS: [&str; 6] = [
+    "new-apple",
     "price-stats",
     "school-proof-retention",
     "teacher-draft-retention",
@@ -445,40 +475,52 @@ async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
         }
         here
     };
-    let all =
-        "price-stats,school-proof-retention,teacher-draft-retention, video-gc,warm-translations";
-    assert_eq!(here(&env(all, "")).await.len(), 10);
+    let all = "new-apple,price-stats,school-proof-retention,teacher-draft-retention, video-gc,warm-translations";
+    assert_eq!(here(&env(all, "")).await.len(), 12);
     assert!(here(&env("", "")).await.is_empty());
     assert!(here(&uploads_env).await.is_empty());
     let one = ["/api/cron/video-gc", "/api/cron/video-gc/rehearsal"];
     assert_eq!(here(&env("video-gc,", "")).await, one);
     for (jobs, missing) in [
-        ("video-gc,licence-holds", "licence-holds"),
         ("price-stats", "CRON_SECRET"),
         ("price-stats", "NEXT_PUBLIC_ENO_EDITION"),
         ("price-stats", "ENO_NEXT_URL"),
         ("price-stats", "ENO_INTERNAL_SECRET"),
-        ("video-gc", "ENO_RS_FILES_KEY"),
-        ("video-gc", "NEXT_PUBLIC_SUPABASE_URL"),
     ] {
         let error = eno_server::timers(env(jobs, missing)).err().unwrap();
         assert!(error.contains(missing), "{missing}: {error}");
         assert!(here(&env(jobs, missing)).await.is_empty(), "{missing}");
     }
-    // Two jobs stay with Next: on the server their names stop every job.
+    // What one job lacks takes that job away alone, and the reason is there for the log.
+    let refused = |var: &dyn Fn(&str) -> Option<String>| eno_server::timers(var).unwrap().1;
+    let price_stats = ["/api/cron/price-stats", "/api/cron/price-stats/rehearsal"];
+    for (other, missing) in [
+        ("video-gc", "ENO_RS_FILES_KEY"),
+        ("video-gc", "NEXT_PUBLIC_SUPABASE_URL"),
+        ("licence-holds", "licence-holds"),
+    ] {
+        let both = format!("{other},price-stats").leak();
+        assert_eq!(here(&env(both, missing)).await, price_stats, "{missing}");
+        let refused = refused(&env(both, missing));
+        assert_eq!(refused.len(), 1, "{refused:?}");
+        assert!(refused[0].contains(other), "{refused:?}");
+        assert!(refused[0].contains(missing), "{refused:?}");
+        assert!(here(&env(other, missing)).await.is_empty(), "{missing}");
+    }
+    assert!(refused(&env(all, "")).is_empty());
+    // Two jobs stay with Next.
     let real = |jobs: &'static str| {
         move |name: &str| {
             let var = env(jobs, "")(name);
             var.filter(|_| name != "ENO_RS_FAKE_SERVICES")
         }
     };
-    let three = real("price-stats,school-proof-retention,teacher-draft-retention");
-    assert_eq!(here(&three).await.len(), 6);
-    for job in ["video-gc", "warm-translations"] {
-        let real = real(job);
-        let error = eno_server::timers(real).err().unwrap();
-        assert!(error.contains("stays with Next"), "{error}");
-        assert!(here(&real).await.is_empty(), "{job}");
+    assert_eq!(here(&real(all)).await.len(), 8);
+    let stay = refused(&real(all));
+    assert_eq!(stay.len(), 2);
+    for (job, error) in ["video-gc", "warm-translations"].into_iter().zip(stay) {
+        assert!(error.contains(&format!("{job} stays with Next")), "{error}");
+        assert!(here(&real(job)).await.is_empty(), "{job}");
     }
     // The files' key is asked for by the one job that has files.
     assert_eq!(here(&env("price-stats", "ENO_RS_FILES_KEY")).await.len(), 2);
@@ -595,7 +637,7 @@ const WRITES: [&str; 12] = [
 ];
 
 /// What a signed-in person writes: the methods of the address, one that writes, and what a guest reads.
-const OWN_WRITES: [(&str, &str, &str, u16); 13] = [
+const OWN_WRITES: [(&str, &str, &str, u16); 24] = [
     (
         "/api/saved-listings",
         "GET, HEAD, OPTIONS, POST",
@@ -640,7 +682,53 @@ const OWN_WRITES: [(&str, &str, &str, u16); 13] = [
         401,
     ),
     ("/api/report", "OPTIONS, POST", "POST", 401),
+    (
+        "/api/conversations/{id}/messages",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    ("/api/messages/{id}/reactions", "OPTIONS, POST", "POST", 401),
+    ("/api/reports/{id}/supplement", "OPTIONS, POST", "POST", 401),
     ("/api/report/appeal", "OPTIONS, POST", "POST", 401),
+    (
+        "/api/schools/suggest",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    ("/api/schools/{id}/vote", "OPTIONS, POST", "POST", 401),
+    ("/api/schools/{id}/complaint", "OPTIONS, POST", "POST", 401),
+    (
+        "/api/schools/reviews/{id}/vote",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/schools/reviews/{id}/report",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/teachers/me/check-in",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/teachers/me/job-dms",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/teachers/me/draft",
+        "DELETE, GET, HEAD, OPTIONS, PUT",
+        "PUT",
+        401,
+    ),
 ];
 
 /// Another website is refused before the route runs, and a guest before anything is written.
@@ -688,6 +776,16 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         }
         let options = ask(app.clone(), "OPTIONS", path).await;
         assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
+        // Any website may ask, by POST too.
+        if path == "/ask" {
+            let headers = options.headers();
+            assert_eq!(
+                headers["access-control-allow-methods"],
+                "GET, POST, OPTIONS"
+            );
+            assert_eq!(headers["access-control-allow-origin"], "*");
+            continue;
+        }
         let mcp = path.starts_with("/api/mcp") && !path.contains("server-card");
         // Some answer OPTIONS themselves.
         let (name, methods) = if path.ends_with("api-catalog") {

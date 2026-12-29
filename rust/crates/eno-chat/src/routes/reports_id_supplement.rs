@@ -33,13 +33,10 @@ const PER_PERSON: Limit = Limit {
     window_sec: 3600,
     strict: false,
 };
-/// In UTF-16 units, as [`MIN_TEXT`] and [`DETAIL_CAP`].
+/// In UTF-16 units, as [`MIN_TEXT`].
 const MAX_TEXT: usize = 2000;
 const MIN_TEXT: usize = 3;
 const MAX_IMAGES: usize = 6;
-const DETAIL_CAP: usize = 6000;
-/// Two sends at once: the later one reads again and appends after the earlier.
-const ATTEMPTS: usize = 5;
 
 pub fn routes() -> Router<Cx> {
     let door = Arc::new(Door::default());
@@ -65,14 +62,15 @@ async fn supplement(
     let me = me.ok_or(ApiError::auth_required())?;
     enforce(&cx.db, &PER_PERSON, me).await?;
     let body = read_json_within(request, JSON_BODY_CAP).await;
-    let body = body.map_err(|_| ApiError::bad_request())?;
+    let body = body.map_err(|fault| fault.or(code!("bad_request")))?;
     let host = cx.config.get("NEXT_PUBLIC_SUPABASE_URL");
     let more = Supplement::read(&body, host.unwrap_or_default())?;
     let more = more.addition(DbTime::now().millis())?;
+    let session = caller.session_id().await;
     let (own, me) = (cx.clone(), me.to_owned());
     // To its end, also when the visitor leaves.
     cx.db
-        .run_to_end(async move { append(&own, &id, &me, &more).await })
+        .run_to_end(async move { append(&own, &id, &me, session, &more).await })
         .await
 }
 
@@ -126,41 +124,32 @@ impl Supplement {
     }
 }
 
-/// `None` when the report is full: refused whole, because a cut addition would look accepted.
-fn joined(filed: Option<&str>, addition: &str) -> Option<String> {
-    let detail = match filed.filter(|filed| !filed.is_empty()) {
-        Some(filed) => format!("{filed}\n\n{addition}"),
-        None => addition.to_owned(),
+async fn append(
+    cx: &Cx,
+    id: &str,
+    me: &str,
+    session: Option<Uuid>,
+    addition: &str,
+) -> Result<Response, Stop> {
+    // Under the lock of the row: of two at once the later goes behind the earlier, and a decision in between is seen.
+    let done: String = sqlx::query_scalar("SELECT public.supplement_report($1, $2, $3, $4)")
+        .bind(storable(id))
+        .bind(me)
+        .bind(session)
+        .bind(addition)
+        .fetch_one(cx.db.one_write())
+        .await?;
+    let (code, status) = match &*done {
+        "ok" => return Ok(Json(json!({ "ok": true })).into_response()),
+        // Refused whole, because a cut addition would look accepted.
+        "no_session" => return Err(ApiError::auth_required().into()),
+        "too_large" => return Err(ApiError::too_large().into()),
+        "not_found" => (code!("not_found"), StatusCode::NOT_FOUND),
+        "forbidden" => (code!("forbidden"), StatusCode::FORBIDDEN),
+        "already_resolved" => (code!("already_resolved"), StatusCode::CONFLICT),
+        other => return Err(Error::Other(format!("supplement_report said {other}")).into()),
     };
-    (utf16_len(&detail) <= DETAIL_CAP).then_some(detail)
-}
-
-async fn append(cx: &Cx, id: &str, me: &str, addition: &str) -> Result<Response, Stop> {
-    for _ in 0..ATTEMPTS {
-        let report = sqlx::query_as::<_, (Option<Uuid>, String, Option<String>)>(
-            r#"SELECT "reporterProfileId", status, detail FROM "Report" WHERE id = $1"#,
-        );
-        let report = report.bind(storable(id)).fetch_optional(&cx.db).await?;
-        let (reporter, status, filed) =
-            report.ok_or(ApiError::new(code!("not_found"), StatusCode::NOT_FOUND))?;
-        // As texts: a session may name something that is no account.
-        if reporter.map(|reporter| reporter.to_string()).as_deref() != Some(me) {
-            return Err(ApiError::new(code!("forbidden"), StatusCode::FORBIDDEN).into());
-        }
-        if status != "open" {
-            return Err(ApiError::new(code!("already_resolved"), StatusCode::CONFLICT).into());
-        }
-        let detail = joined(filed.as_deref(), addition).ok_or(ApiError::too_large())?;
-        // ⛔ Only over the text just read, on a case still open: a send or a decision in between is never overwritten.
-        let kept = sqlx::query(
-            r#"UPDATE "Report" SET detail = $2 WHERE id = $1 AND status = 'open' AND detail IS NOT DISTINCT FROM $3"#,
-        );
-        let kept = kept.bind(id).bind(detail).bind(&filed);
-        if kept.execute(cx.db.one_write()).await?.rows_affected() > 0 {
-            return Ok(Json(json!({ "ok": true })).into_response());
-        }
-    }
-    Err(Error::Other("report supplement: the report kept changing".to_owned()).into())
+    Err(ApiError::new(code, status).into())
 }
 
 #[cfg(test)]

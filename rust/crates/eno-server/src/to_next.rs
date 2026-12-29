@@ -20,6 +20,10 @@ pub(crate) fn to_next() -> Response {
     ([(ACCEL, TO_NEXT)], Body::empty()).into_response()
 }
 
+pub(crate) fn is_to_next(answer: &Response) -> bool {
+    answer.headers().contains_key(ACCEL)
+}
+
 /// The reads of `/api/v1`: an API key, and nobody, are answered here. An access token is signed with a key that this service does not have.
 pub(crate) async fn all_but_keys(request: Request, next: Next) -> Response {
     let headers = request.headers();

@@ -10,18 +10,16 @@ import { ApiError, route, type AgentActor } from '@/lib/api/handler'
 import { isBlockedBetween } from '@/lib/user-blocks'
 import { refuseObjectionable } from '@/lib/ugc-filter'
 import { after } from 'next/server'
-import { maybeSendPartnerWelcome } from '@/lib/partner-welcome'
+import { followUps } from '@/lib/message-follow-up'
 import { getAdmin } from '@/lib/admin'
 import { SUPPORT_SELLER_ID } from '@/lib/support-thread'
-import { whatsappRecipientFor } from '@/lib/whatsapp-bridge'
-import { sendWhatsAppText } from '@/lib/whatsapp'
 import { isRemovedStatus } from '@/lib/listing-removed'
 import { offerlessType, takesOffers } from '@/lib/taxonomy'
 import { cutText } from '@/lib/feed-text'
 import { IOS_APP_UNAVAILABLE, iosHideVisaFor } from '@/lib/ios-hide-visa'
 import { isEVisaThread } from '@/lib/ios-hide-visa-server'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
-import { isQuietGap, notifyTeacherOfSchoolMessage } from '@/lib/teachers/notify'
+import { isQuietGap } from '@/lib/teachers/notify'
 import { reviewSeatMeetsTeacher } from '@/lib/review-seat-listings'
 
 export const runtime = 'nodejs'
@@ -255,47 +253,12 @@ export const POST = route(
     // duplicate on the exact old failure pattern, never a lost message).
     if (idemKey) await kv.set(idemKey, message, { ex: 86_400 }).catch((e) => logError(e, { op: 'messages.set' }))
 
-    // A customer's message to a partner shop that has been quiet: the shop's welcome, which asks for their phone
-    // (src/lib/partner-welcome.ts decides; it never throws). After the response — the send never waits on it.
-    if (iAmBuyer) after(() => maybeSendPartnerWelcome(id))
-
-    // A message into a teacher thread that had gone quiet rings the teacher — a fresh cover request in an old chat must
-    // not wait for them to open the app (src/lib/teachers/notify.ts; `lastMessageAt` is pre-send). Any sender since the
-    // DM ladder (2026-10-13): the alert no longer says "a school or company", so the account type is not re-read.
-    // Only while the profile is LIVE: a teacher who hid it keeps the thread but is not rung (gate review).
-    if (iAmBuyer && convo.sellerProfileId && convo.listing?.listingType === TEACHER_LISTING_TYPE && convo.listing.status === 'active' && isQuietGap(convo.lastMessageAt)) {
-      const teacherProfileId = convo.sellerProfileId
-      const listingId = convo.listing.id
-      after(() => notifyTeacherOfSchoolMessage({ teacherProfileId, conversationId: id, listingId }))
-    }
-
-    /**
-     * ⛔ THE OTHER HALF OF THE WHATSAPP BRIDGE — a support reply goes back out over WhatsApp.
-     * Owner: *"backwards user should receive messages from our admin in app messages"*.
-     *
-     * ⚠️ ONLY THE SUPPORT SIDE IS RELAYED. `iAmBuyer` messages came FROM that person — echoing
-     * them back would send someone their own words.
-     * ⚠️ AND ONLY WHEN THEY OPENED THE CHANNEL. `whatsappRecipientFor` answers from the inbound
-     * table, never from `Profile.phone`: a phone on a profile is not permission for a business
-     * account to message someone, and unsolicited sends are what get a WhatsApp sender banned.
-     * ⚠️ IN `after()`, SO GRAPH LATENCY NEVER DELAYS THE SEND. The message is already committed;
-     * the relay is a best-effort second transport, and a WhatsApp outage must not 500 a reply that
-     * is safely in the thread. A failure — including the 24-hour-window rejection, which no retry
-     * can fix — is logged rather than surfaced, because the in-app message stands either way.
-     */
-    if (!iAmBuyer && text) {
-      after(async () => {
-        try {
-          const to = await whatsappRecipientFor(id)
-          if (!to) return
-          const sent = await sendWhatsAppText(to, text)
-          if (!sent.ok) {
-            logError(new Error(`whatsapp relay failed: ${sent.error}${sent.outsideWindow ? ' (24h window closed)' : ''}`),
-              { op: 'whatsapp.relayOut' })
-          }
-        } catch (e) { logError(e, { op: 'whatsapp.relayOut' }) }
-      })
-    }
+    // The shop's welcome, the teacher's bell and the way back to WhatsApp (src/lib/message-follow-up.ts), after the response.
+    // The bell: `lastMessageAt` is pre-send, and only while the profile is LIVE — a teacher who hid it keeps the thread but
+    // is not rung (gate review).
+    const rings = iAmBuyer && convo.listing?.listingType === TEACHER_LISTING_TYPE && convo.listing.status === 'active' && isQuietGap(convo.lastMessageAt)
+    const ring = rings && convo.sellerProfileId && convo.listing ? { teacherProfileId: convo.sellerProfileId, listingId: convo.listing.id } : null
+    for (const work of followUps({ conversationId: id, fromBuyer: iAmBuyer, text, ring })) after(work)
     return message
   }),
 )

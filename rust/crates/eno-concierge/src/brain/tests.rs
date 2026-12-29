@@ -1,6 +1,5 @@
 #![allow(clippy::unwrap_used, clippy::panic)]
 
-use std::collections::HashMap;
 use std::sync::{Arc, Mutex, OnceLock};
 
 use eno_ai::claude_first::{Candidate, GeminiApi, GeminiError, GenResponse};
@@ -36,126 +35,27 @@ fn rows(kind: &str) -> Vec<&'static Value> {
     rows
 }
 
-/// What the TypeScript's own functions answered while it was recorded; a question it did not ask fails the test.
-pub(super) mod stand_ins {
-    use super::*;
-    use crate::json_stream::{KeyError, Member};
-
-    type Asked = HashMap<(&'static str, bool), &'static Value>;
-
-    fn answer(kind: &'static str, s: &str, teacher: bool) -> &'static Value {
-        static TABLES: OnceLock<HashMap<&'static str, Asked>> = OnceLock::new();
-        let tables = TABLES.get_or_init(|| {
-            ["speakable", "digits", "digitize"]
-                .into_iter()
-                .map(|kind| {
-                    let row = |r: &'static Value| {
-                        let row = r.as_array().unwrap();
-                        let teacher = row.len() == 4 && row[2] == true;
-                        ((row[1].as_str().unwrap(), teacher), row.last().unwrap())
-                    };
-                    (kind, rows(kind).into_iter().map(row).collect())
-                })
-                .collect()
-        });
-        tables[kind]
-            .get(&(s, teacher))
-            .unwrap_or_else(|| panic!("the TypeScript never asked {kind} of {s:?}, {teacher}"))
+/// The guards the turn asks, on every sentence the TypeScript asked them of in these turns.
+#[test]
+fn the_guards_answer_as_in_typescript() {
+    let sentence = |r: &'static Value| r[1].as_str().unwrap();
+    for r in rows("speakable") {
+        let row = r.as_array().unwrap();
+        let teacher = row.len() == 4 && row[2] == true;
+        let want = row.last().unwrap().as_bool().unwrap();
+        assert_eq!(speakable(sentence(r), teacher), want, "{r}");
     }
-
-    pub fn speakable(s: &str, teacher_turn: bool) -> bool {
-        answer("speakable", s, teacher_turn).as_bool().unwrap()
+    for r in rows("digits") {
+        assert_eq!(
+            u64::from(spoken_digits(sentence(r))),
+            r[2].as_u64().unwrap(),
+            "{r}"
+        );
     }
-
-    pub fn spoken_digits(s: &str) -> u32 {
-        answer("digits", s, false).as_u64().unwrap() as u32
-    }
-
-    pub fn digitize_runs(s: &str) -> String {
+    for r in rows("digitize") {
         // `null`: nothing changed.
-        let runs = answer("digitize", s, false).as_str();
-        runs.unwrap_or(s).to_owned()
-    }
-
-    /// The hedge has its own unit; a turn only needs one of its seats.
-    pub fn hedged_deltas<E>(
-        mut make: impl FnMut(CancellationToken) -> BoxStream<'static, Result<String, E>>,
-        hedge: Duration,
-        outer: CancellationToken,
-    ) -> BoxStream<'static, Result<String, E>> {
-        assert_eq!(hedge, Duration::from_millis(2_500));
-        make(outer)
-    }
-
-    pub fn partial_text(raw: &str) -> String {
-        let mut chars = raw.chars();
-        chars.next();
-        let field = format!("\"x\":\"{}", chars.as_str());
-        eno_classroom::llm_openai::partial_string(&field, "x")
-            .unwrap()
-            .text
-    }
-
-    fn string_end(s: &str) -> Option<usize> {
-        let mut escaped = true; // the opening quote
-        s.bytes().enumerate().find_map(|(at, b)| {
-            let ends = b == b'"' && !escaped;
-            escaped = b == b'\\' && !escaped;
-            ends.then_some(at + 1)
-        })
-    }
-
-    fn value_end(s: &str) -> Option<usize> {
-        match s.as_bytes()[0] {
-            b'"' => string_end(s),
-            b'{' | b'[' => {
-                let (mut depth, mut at) = (0, 0);
-                while let Some(b) = s.as_bytes().get(at) {
-                    match b {
-                        b'"' => at += string_end(&s[at..])? - 1,
-                        b'{' | b'[' => depth += 1,
-                        b'}' | b']' => depth -= 1,
-                        _ => {}
-                    }
-                    at += 1;
-                    if depth == 0 {
-                        return Some(at);
-                    }
-                }
-                None
-            }
-            _ => s.find(|c| c == ',' || c == '}' || text::is_space(c)),
-        }
-    }
-
-    pub fn top_level_members(json: &str) -> Result<Vec<Member>, KeyError> {
-        let blank = [' ', '\n', '\r', '\t'];
-        let mut members = Vec::new();
-        let mut rest = json.find('{').map_or("", |at| &json[at + 1..]);
-        loop {
-            rest = rest.trim_start_matches(blank);
-            rest = rest.strip_prefix(',').unwrap_or(rest);
-            rest = rest.trim_start_matches(blank);
-            let Some(end) = rest.strip_prefix('"').and_then(|_| string_end(rest)) else {
-                return Ok(members);
-            };
-            let key = json::parse(&rest[..end]).map_err(|_| KeyError {})?;
-            let Some(value) = rest[end..].trim_start_matches(blank).strip_prefix(':') else {
-                return Ok(members);
-            };
-            let value = value.trim_start_matches(blank);
-            if value.is_empty() {
-                return Ok(members);
-            }
-            let end = value_end(value);
-            let (raw, after) = value.split_at(end.unwrap_or(value.len()));
-            members.push(Member {
-                key: key.as_str().unwrap().to_owned(),
-                raw: raw.to_owned(),
-                complete: end.is_some(),
-            });
-            rest = after;
-        }
+        let want = r[2].as_str().unwrap_or(sentence(r));
+        assert_eq!(digitize_runs(sentence(r)), want, "{r}");
     }
 }
 

@@ -29,7 +29,7 @@ use eno_pages::routes::sitemaps_file;
 use eno_schools::routes::listings_map;
 use tokio::time::timeout;
 
-use crate::mcp_split::all_but_reads;
+use crate::{mcp_split::all_but_reads, to_next::to_next};
 
 /// What these routes read through [`Config`], with the values of the Next container: absent there, absent here.
 const SETTINGS: [&str; 15] = [
@@ -119,7 +119,9 @@ impl Settings {
                 db: db.with_share(LISTING_PLACES).with_limit(STATEMENT),
                 ..cx.clone()
             };
-            let mcp = mcp(&dear, scope.clone(), keys);
+            let search = search(&dear, scope.clone());
+            all = all.merge(eno_agents::routes::ask::routes(search.clone(), to_next));
+            let mcp = mcp(search, keys);
             let counted = listing_reads().with_state(dear.clone());
             let reads = shelf_reads(dear, scope)
                 .layer(from_fn(or_next))
@@ -139,16 +141,20 @@ impl Settings {
 /// What the searches of assistants may hold of [`LISTING_PLACES`]: one alone asks up to four questions at the same time.
 const SEARCH_PLACES: usize = 2;
 
-/// The MCP servers: their search never leaves the database, and shows neither ads nor teachers.
-fn mcp(cx: &Cx, scope: EditionScope, keys: bool) -> Router<Cx> {
-    use eno_agents::routes::{mcp, mcp_search};
-
+/// The search of the MCP servers and of `/ask`: it never leaves the database, and shows neither ads nor teachers. ⛔ One for all of them, or
+/// each would have [`SEARCH_PLACES`] and turns of its own.
+fn search(cx: &Cx, scope: EditionScope) -> SearchDeps {
     let cx = &Cx {
         db: cx.db.with_share(SEARCH_PLACES),
         ..cx.clone()
     };
     let feeds = Feeds::without_teachers(cx, scope.clone());
-    let search = SearchDeps::new(cx, scope, FeedPayloads::without_ads(cx, feeds));
+    SearchDeps::new(cx, scope, FeedPayloads::without_ads(cx, feeds))
+}
+
+fn mcp(search: SearchDeps, keys: bool) -> Router<Cx> {
+    use eno_agents::routes::{mcp, mcp_search};
+
     let split = from_fn_with_state(keys, all_but_reads);
     let signed_in = mcp::reads(search.clone()).layer(split);
     signed_in.merge(mcp_search::reads(search))
