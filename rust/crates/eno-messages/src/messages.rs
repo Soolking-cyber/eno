@@ -822,9 +822,7 @@ pub enum SendRefusal {
     BodyNul,
     /// The sender's session has ended since the route looked.
     NoSession,
-    /// Not in this thread, or one of the two has blocked the other since the route looked.
     NotInThread,
-    Blocked,
     DealLineAuthor,
     DealLineBody,
     PartnerWelcomeAuthor,
@@ -854,7 +852,6 @@ impl SendRefusal {
             Self::BodyNul => "message_body_nul",
             Self::NoSession => "no_session",
             Self::NotInThread => "forbidden",
-            Self::Blocked => "blocked",
             Self::DealLineAuthor => "deal_line_author_forbidden",
             Self::DealLineBody => "deal_line_body_invalid",
             Self::PartnerWelcomeAuthor => "partner_welcome_author_forbidden",
@@ -1127,7 +1124,6 @@ impl Draft {
         let at = match (said.refused.as_deref(), said.at) {
             (None, Some(at)) => at,
             (Some("no_session"), _) => return Err(SendRefusal::NoSession.into()),
-            (Some("blocked"), _) => return Err(SendRefusal::Blocked.into()),
             _ => return Err(SendRefusal::NotInThread.into()),
         };
         let quoted = said.quoted.zip(said.sender);

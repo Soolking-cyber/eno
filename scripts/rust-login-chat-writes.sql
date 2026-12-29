@@ -9,7 +9,8 @@
 -- A text or an offer of a person in an own thread (eno-messages: messages.rs), for a session of that person which the auth server still has: the
 -- login of the service has no right to write such words itself. In a support thread, which nobody owns, staff may answer; who is staff the service
 -- decides. An offer counters those before it: the caller holds the lock of the thread's offers. The answer is the time and, of the message that
--- is answered, as much as a quote may be; or why nothing was written: no_session, forbidden, blocked.
+-- is answered, as much as a quote may be; or why nothing was written: no_session, forbidden.
+-- Whether a block between the two counts the service decides as well: staff can neither block nor be blocked.
 CREATE OR REPLACE FUNCTION public.send_message(message text, thread text, who uuid, session uuid, said text, is_offer boolean, amount double precision,
   answers text)
 RETURNS TABLE (refused text, at timestamp(3), quoted text, words text, sender uuid, deleted timestamp(3))
@@ -26,9 +27,6 @@ BEGIN
   IF NOT FOUND THEN refused := 'no_session'; RETURN NEXT; RETURN; END IF;
   SELECT "buyerProfileId" AS buyer, "sellerProfileId" AS seller, "sellerId" AS shop INTO c FROM public."Conversation" WHERE id = thread;
   IF (who IN (c.buyer, c.seller) OR c.shop = 'eno-support-desk') IS NOT TRUE THEN refused := 'forbidden'; RETURN NEXT; RETURN; END IF;
-  IF who IN (c.buyer, c.seller) AND EXISTS (SELECT 1 FROM public.blocked_between(c.buyer, c.seller)) THEN
-    refused := 'blocked'; RETURN NEXT; RETURN;
-  END IF;
   IF is_offer THEN
     UPDATE public."Message" m SET "offerStatus" = 'countered' WHERE m."conversationId" = thread AND m.kind = 'offer' AND m."offerStatus" = 'pending';
   END IF;

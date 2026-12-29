@@ -24,6 +24,7 @@ use serde_json::json;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 
 use super::*;
+use crate::routes::messages_id_reactions::tests::SESSIONS;
 
 const NOWHERE: &str = "postgresql://postgres@127.0.0.1:1/none";
 const P: &str = "00000000-0000-4000-8000-000000000001";
@@ -111,7 +112,7 @@ fn token(sub: &str, admin: bool) -> String {
     } else {
         "somebody@example.test"
     };
-    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "email": "somebody@example.test", "server": mail });
+    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub, "email": "somebody@example.test", "server": mail });
     format!("{}.{}.c2ln", part(json!({ "alg": "HS256" })), part(claims))
 }
 
@@ -327,7 +328,11 @@ async fn compare(cases: &str) -> usize {
     for line in cases.lines() {
         let case: Case = serde_json::from_str(line).unwrap();
         let start = DbTime::now().millis();
-        run(&mut owner, format!("{BASE};{}", moments(&case.sql, start))).await;
+        run(
+            &mut owner,
+            format!("{BASE};{}{SESSIONS}", moments(&case.sql, start)),
+        )
+        .await;
         assert_eq!(case.steps.len(), case.answers.len());
         let mut state: Vec<String> = Vec::new();
         for (step, answer) in case.steps.iter().zip(&case.answers) {
@@ -429,7 +434,7 @@ async fn a_visitor_who_leaves_does_not_stop_the_message() {
     let url = database();
     let mut owner = PgConnection::connect(&url).await.unwrap();
     let mut other = PgConnection::connect(&url).await.unwrap();
-    run(&mut owner, BASE.to_owned()).await;
+    run(&mut owner, format!("{BASE}{SESSIONS}")).await;
     let cx = cx(&url, "on", &auth_server());
     let hold = r#"BEGIN; SELECT 1 FROM "Conversation" WHERE id = 'a' FOR UPDATE"#;
     run(&mut other, hold.to_owned()).await;

@@ -80,6 +80,10 @@ pub(crate) fn cx(database: &str, auth: &str, more: &[(&str, &str)]) -> Cx {
     }
 }
 
+/// Everybody's session has their own id, as in [`token`].
+pub(crate) const SESSIONS: &str = r#";CREATE SCHEMA IF NOT EXISTS auth; CREATE TABLE IF NOT EXISTS auth.sessions (id uuid PRIMARY KEY, user_id uuid NOT NULL);
+    INSERT INTO auth.sessions (id, user_id) SELECT p, p FROM (SELECT ('00000000-0000-4000-8000-00000000000' || n)::uuid AS p FROM generate_series(1, 9) n UNION SELECT 'abcdef00-0000-4000-8000-000000000001') people ON CONFLICT DO NOTHING;"#;
+
 /// A token only the auth server can judge (no key id), made here so that no key-shaped text is kept in a file.
 fn token(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
@@ -89,7 +93,8 @@ fn token(sub: &str) -> String {
         "somebody@example.test"
     };
     let head = part(json!({ "alg": "HS256" }));
-    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub, "email": email }));
+    let claims =
+        part(json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub, "email": email }));
     format!("{head}.{claims}.c2ln")
 }
 
@@ -256,7 +261,7 @@ async fn answers_and_rows_as_typescript() {
             &auth,
             &[("NEXT_PUBLIC_APP_REVIEW_GATES", &case.gates)],
         );
-        run(&mut owner, &format!("{BASE}{}", case.sql)).await;
+        run(&mut owner, &format!("{BASE}{}{SESSIONS}", case.sql)).await;
         assert_eq!(case.steps.len(), case.answers.len());
         for (i, (step, recorded)) in case.steps.iter().zip(&case.answers).enumerate() {
             if let Some([away, _]) = &case.away {
@@ -323,7 +328,7 @@ async fn a_message_taken_back_meanwhile_and_the_same_tap_from_elsewhere() {
             1,
         ),
     ] {
-        run(&mut owner, &format!("{BASE}{message}")).await;
+        run(&mut owner, &format!("{BASE}{message}{SESSIONS}")).await;
         run(&mut owner, &format!("BEGIN; {meanwhile}")).await;
         let tap = send(
             routes(),

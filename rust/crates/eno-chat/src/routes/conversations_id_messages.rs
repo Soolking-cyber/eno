@@ -550,7 +550,6 @@ impl Attempt {
             Err(SendError::Refused(SendRefusal::NoSession)) => {
                 Err(ApiError::auth_required().into())
             }
-            Err(SendError::Refused(SendRefusal::Blocked)) => forbidden(code!("blocked")),
             Err(SendError::Refused(SendRefusal::NotInThread)) => forbidden(code!("forbidden")),
             sent => Ok(sent?),
         }
