@@ -9,13 +9,10 @@ use eno_listings::import_screen::SkipReason;
 use eno_listings::restock_screen::RestockFlag;
 
 use super::*;
-use crate::affiliate_price_refresh::tests::{apply_price_changes, apply_stock_reconcile, cx};
-use crate::shop_goods::tests::{clock, load_functions};
+use crate::affiliate_price_refresh::tests::cx;
 
 struct Others<'a> {
     fx: &'a Value,
-    db: &'a Db,
-    goods: Goods,
     asked: Mutex<Vec<Value>>,
     pages: Mutex<Vec<String>>,
 }
@@ -42,17 +39,6 @@ fn broken() -> DbError {
 }
 
 impl Others<'_> {
-    /// For any other shop the statements of TypeScript stand in: the functions of the database do nothing for it.
-    async fn eno_runs(&self, ids: &[String]) -> bool {
-        sqlx::query_scalar(
-            r#"SELECT EXISTS (SELECT 1 FROM "Listing" WHERE id = ANY($1) AND "sellerId" IN (SELECT shops_eno_runs()))"#,
-        )
-        .bind(ids)
-        .fetch_one(self.db)
-        .await
-        .unwrap()
-    }
-
     fn ask(&self, what: Value) {
         self.asked.lock().unwrap().push(what);
     }
@@ -224,36 +210,6 @@ impl Sources for Others<'_> {
             }
         })
     }
-    fn stock<'a>(
-        &'a self,
-        retire: &'a [String],
-        restore: &'a [String],
-    ) -> BoxFuture<'a, Result<Stock, DbError>> {
-        Box::pin(async move {
-            if self.eno_runs(&[retire, restore].concat()).await {
-                self.goods.stock(retire, restore).await
-            } else if self.goods.is_rehearsal() {
-                Ok(Stock::default())
-            } else {
-                apply_stock_reconcile(self.db, retire, restore).await
-            }
-        })
-    }
-    fn prices<'a>(&'a self, changes: &'a [PriceChange]) -> BoxFuture<'a, Result<u64, DbError>> {
-        Box::pin(async move {
-            let ids: Vec<String> = changes.iter().map(|change| change.id.clone()).collect();
-            if self.eno_runs(&ids).await {
-                self.goods.prices(changes).await
-            } else if self.goods.is_rehearsal() {
-                Ok(0)
-            } else {
-                apply_price_changes(self.db, changes).await
-            }
-        })
-    }
-    fn unowned_shops(&self) -> bool {
-        true
-    }
     fn refresh(&self, pages: Purge) -> BoxFuture<'_, ()> {
         let mut all = Purge::default();
         all.pattern(Pattern::Listings);
@@ -327,8 +283,7 @@ async fn nights_as_typescript() {
     let kept = include_str!("../tests/fixtures/shared-lib-3-night.jsonl");
     let db = Db::open(&DbConfig::new(&url).unwrap().role_check(RoleCheck::Off)).unwrap();
     let mut admin = PgConnection::connect(&url).await.unwrap();
-    load_functions(&url).await;
-    let (mut lines, mut moved) = (0, 0);
+    let mut lines = 0;
     for line in full.as_deref().unwrap_or(kept).lines() {
         let case: Value = serde_json::from_str(line).unwrap();
         for sql in SEED.into_iter().chain([STAFF_LINKS]) {
@@ -348,21 +303,13 @@ async fn nights_as_typescript() {
             .collect();
         let env: Vec<(&str, &str)> = env.iter().map(|(k, v)| (k.as_str(), v.as_str())).collect();
         let cx = cx(db.clone(), "http://127.0.0.1:9", &env);
-        let others = |goods| Others {
+        let others = Others {
             fx: &case["fx"],
-            db: &db,
-            goods,
             asked: Mutex::default(),
             pages: Mutex::default(),
         };
         let source: NightSource = serde_json::from_value(case["source"].clone()).unwrap();
-        // First as a rehearsal, which knows the goods as the night will leave them.
-        let rehearsed = others(Goods::rehearsed(&db));
-        let _ = night(&cx, &rehearsed, source).await;
-        let rehearsed = rehearsed.goods.rehearse().await.unwrap();
-        let others = others(Goods::of(&db));
-        // Some of these writes have the clock of the database, the others this computer's.
-        let start = clock(&db).await.min(DbTime::now());
+        let start = DbTime::now();
         let got = night(&cx, &others, source).await;
 
         let pages = sorted(others.pages.into_inner().unwrap());
@@ -405,14 +352,7 @@ async fn nights_as_typescript() {
                 .await
                 .unwrap();
         assert_eq!(numbers(&json!(left)), numbers(&case["left"]), "{what}");
-        let digest: String = sqlx::query_scalar("SELECT shop_goods_digest()")
-            .fetch_one(&db)
-            .await
-            .unwrap();
-        assert_eq!(rehearsed.after, digest, "{what}");
-        moved += usize::from(rehearsed.before != rehearsed.after);
         lines += 1;
     }
     assert!(lines > 5);
-    assert!(moved > 3, "{moved}");
 }

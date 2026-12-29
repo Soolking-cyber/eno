@@ -18,7 +18,7 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
 use super::*;
-use crate::shop_goods::tests::load_functions;
+use crate::new_goods::tests::load_functions;
 
 const RECORDED: &str = include_str!("../../tests/fixtures/area-cron-affiliate-crawl-1.jsonl");
 

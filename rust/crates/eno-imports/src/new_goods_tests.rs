@@ -29,19 +29,29 @@ pub(crate) async fn clock(db: &Db) -> DbTime {
 #[test]
 fn the_functions_have_the_same_rules() {
     let (_, shops) = FUNCTIONS
-        .split_once("FUNCTION public.shops_eno_runs()")
+        .split_once("FUNCTION public.new_goods_shops()")
         .unwrap();
     let (shops, _) = shops.split_once("$$;").unwrap();
-    for shop in ENO_RUN_PARTNERS {
-        let pair = format!("('{}', '{}'::uuid)", shop.seller_id, shop.owner_profile_id);
+    for id in NEW_APPLE_SELLER_IDS {
+        let shop = ENO_RUN_PARTNERS.iter().find(|shop| shop.seller_id == id);
+        let pair = format!("('{id}', '{}'::uuid)", shop.unwrap().owner_profile_id);
         assert!(shops.contains(&pair), "{pair}");
     }
-    assert_eq!(shops.matches("::uuid)").count(), ENO_RUN_PARTNERS.len());
+    assert_eq!(shops.matches("::uuid)").count(), NEW_APPLE_SELLER_IDS.len());
     let ids = NEW_APPLE_SELLER_IDS.map(|id| format!("'{id}'")).join(", ");
     assert!(FUNCTIONS.contains(&format!(
         r#"l."sellerId" IN ({ids}) AND l."externalId" LIKE '{NEW_APPLE_PREFIX}%'"#
     )));
     let licence = licence_cleared_sql("l.").unwrap();
     assert!(FUNCTIONS.contains(&format!("     AND {licence};")));
-    assert!(FUNCTIONS.contains(&format!("LIKE '{NEW_APPLE_PREFIX}%'")));
+    let prefix = format!(r#"l."externalId" LIKE '{NEW_APPLE_PREFIX}%'"#);
+    // `new_goods_shops` reads no listing, and `new_goods_expired` asks `new_goods_unconfirmed`.
+    for text in FUNCTIONS
+        .split("CREATE OR REPLACE FUNCTION public.")
+        .skip(1)
+    {
+        let other = ["new_goods_shops", "new_goods_expired"];
+        let other = other.iter().any(|name| text.starts_with(name));
+        assert!(other || text.contains(&prefix), "{text}");
+    }
 }

@@ -16,9 +16,9 @@ USAGE="usage: eno-cron-target.sh status | compare <job> | on <job> | off <job>"
 die(){ echo "✗ $1" >&2; exit 1; }
 
 COMMAND=${1:-}; JOB=${2:-}
-# Seconds for a run in Next, as its unit has it, and for a rehearsal: these two read the shops first, as slowly as a night does.
+# Seconds for a run in Next, as its unit has it, and for a rehearsal: that of new-apple reads the shops first, as slowly as a night does.
 RUN=900; REHEARSAL=120
-case $JOB in new-apple) RUN=1200; REHEARSAL=1200;; affiliate-prices) REHEARSAL=900;; esac
+[ "$JOB" != new-apple ] || { RUN=1200; REHEARSAL=1200; }
 [ "$COMMAND" = status ] || [[ $JOB =~ ^[a-z]+(-[a-z]+)*$ ]] || die "$USAGE"
 
 port(){
@@ -71,29 +71,24 @@ missing = lambda a: {"totalMissing": a["totalMissing"], **{lang: n["missing"] fo
 numbers = lambda a: [n for v in a.values() for n in (numbers(v) if isinstance(v, dict) else [v])]
 nothing = lambda pick: not any(numbers(pick(left)))
 sweep = some("expired", "erased", "reviews", "voteEvents")
-marks = some("checked", "changed", "purged")
 # Three reads of the shops, minutes apart. What counts is that Next left exactly the goods Rust foresaw, and that Rust finds them right.
 same = lambda: would["after"] == left["before"] == left["after"]
 # The rows written: Rust says them beside the night, as the database counted them; in the answer of Next they are the sums over its shops.
 def goods(a):
     results = a.get("night", a)["results"]
     total = lambda *names: sum(r.get(n) or 0 for r in results for n in names)
-    stock = lambda name: sum((r.get("stock") or {}).get(name, 0) for r in results)
     rows = {
-        "sold": total("retired", "staleSold", "staleNewApple", "soldNotUsed", "soldOut") + stock("retired"),
-        "back": total("restored") + stock("restored"),
+        "sold": total("retired", "staleSold"),
+        "back": total("restored"),
         "hidden": sum((r.get("restockScreen") or {}).get("hidden", 0) for r in results),
-        "priced": total("priced", "changed"),
-        "links": total("staffLinks"),
+        "priced": total("priced"),
     }
-    said = {(r.get("shop") or r.get("campaign") or "stale"): [r.get(n) for n in ("error", "skipped", "trusted", "retireHeld", "mayRetire")] for r in results}
+    said = {r.get("shop"): [r.get(n) for n in ("error", "skipped", "trusted", "retireHeld")] for r in results}
     return {**({name: a[name] for name in rows} if "night" in a else rows), "shops": said}
 drafts = some("deleted", "outcomeSessionsPurged", "signInRecordsPurged", "zalo")
 # What both must say, and what Rust must find once Next is through: nothing, or for the translations less than before, as some never succeed.
 jobs = {
-    "identity-marks": (marks, same),
     "new-apple": (goods, same),
-    "affiliate-prices": (goods, same),
     "price-stats": (some("segments", "fallback", "pruned", "positioned"), lambda: left["before"] == left["after"]),
     "school-proof-retention": (sweep, lambda: nothing(sweep)),
     "teacher-draft-retention": (drafts, lambda: nothing(drafts)),

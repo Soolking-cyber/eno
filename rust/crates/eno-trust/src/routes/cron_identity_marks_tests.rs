@@ -19,7 +19,6 @@ use tokio::io::{AsyncBufReadExt, AsyncReadExt, AsyncWriteExt, BufReader};
 use tokio::net::{TcpListener, TcpStream};
 
 use super::*;
-use crate::teachers_identity_mark_card::load_functions;
 
 const GATE: &str = include_str!("../../tests/fixtures/area-cron-identity-marks-1-gate.jsonl");
 const ANSWERS: &str = include_str!("../../tests/fixtures/area-cron-identity-marks-1-answers.jsonl");
@@ -223,7 +222,6 @@ async fn left(admin: &mut PgConnection, sql: &str) -> Value {
 async fn answers_and_leaves_what_typescript_does() {
     let database = throwaway();
     let mut admin = PgConnection::connect(&database).await.unwrap();
-    load_functions(&mut admin).await;
     let pages = Pages::default();
     let cx = cx(&database, &pages.open().await, Some("cron-secret"));
     let mut recorded = lines(RUNS);
@@ -270,7 +268,6 @@ async fn answers_and_leaves_what_typescript_does() {
 async fn the_run_ends_when_the_caller_has_gone() {
     let database = throwaway();
     let mut admin = PgConnection::connect(&database).await.unwrap();
-    load_functions(&mut admin).await;
     let mut recorded = lines(RUNS);
     let left_sql = recorded.next().unwrap();
     let left_sql = left_sql.as_str().unwrap();

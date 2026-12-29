@@ -25,7 +25,7 @@ use serde_json::{Value, json};
 use crate::affiliate_price_refresh::{PriceChange, Stock};
 use crate::new_apple_read::{PageRead, page_url_of_tracking_link, read_product};
 use crate::new_apple_text::{plausible_move, plausible_new_price};
-use crate::shop_goods::{Goods, Rehearsal};
+use crate::new_goods::{Goods, Rehearsal};
 
 const PACE: Duration = Duration::from_millis(1500);
 /// For each shop, so that one whose pages hang takes nothing from the next.
@@ -233,11 +233,8 @@ fn pages_of<'a>(ids: impl IntoIterator<Item = &'a String>) -> Purge {
 ///
 /// # Errors
 /// The database, or a refresh of the pages that failed; the rows are sold then.
-pub(crate) async fn sell_stale_new_apple(
-    cx: &Cx,
-    goods: &Goods,
-    now: DbTime,
-) -> Result<Value, Error> {
+pub async fn sell_stale_new_apple(cx: &Cx, now: DbTime) -> Result<Value, Error> {
+    let goods = &Goods::of(&cx.db);
     sell_stale(&Live { cx, goods }, now).await
 }
 
@@ -276,7 +273,7 @@ async fn rows_of(db: &Db, shop: &NewAppleShop) -> Result<Vec<Row>, DbError> {
     // edition-lint-allow: a job's read of its own rows of a pinned shop, never rendered.
     Ok(sqlx::query_as(
         r#"SELECT l.id, l."externalId", l.price, l.status, l.model, p.url, p.confirmed
-             FROM "Listing" l LEFT JOIN shop_links($1) p ON p.listing = l.id
+             FROM "Listing" l LEFT JOIN new_goods_links($1) p ON p.listing = l.id
             WHERE l."sellerId" = $1 AND l."externalId" LIKE $2 AND l.status IN ('active', 'sold')
             ORDER BY p.confirmed ASC NULLS LAST, l.id ASC"#,
     )

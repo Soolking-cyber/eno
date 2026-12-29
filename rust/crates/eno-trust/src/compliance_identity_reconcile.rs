@@ -4,22 +4,20 @@
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::collections::{HashMap, HashSet};
-use std::time::Duration;
 
 use eno_base::compliance_account_state::VerificationStatus;
 use eno_base::listing_removed::LISTING_REMOVED;
 use eno_base::teachers_constants::IDENTITY_MARK_NOTICE_VERSION;
 use eno_core::cx::{Cx, Error};
-use eno_db::{Db, DbError, DbTime, Tx, TxOptions, sqlx};
+use eno_db::{Db, DbError, DbTime, sqlx};
 use serde::{Serialize, Serializer};
-use sqlx::PgExecutor;
 use uuid::Uuid;
 
 use crate::compliance_derive_verification::{VerificationRow, as_status, derive_verification};
-use crate::compliance_identity_effects::{CardSync, IdentitySideEffects};
+use crate::compliance_identity_effects::IdentitySideEffects;
 use crate::compliance_recompute_verification::recompute_verification;
-use crate::teachers_identity_mark::{MarkInput, mark_state_for_card};
-use crate::teachers_identity_mark_card::{clear_orphan_marks, mark_hidden, sync_mark_card_in};
+use crate::teachers_identity_mark::{MarkInput, mark_state};
+use crate::teachers_identity_mark_card::mark_hidden;
 
 /// The pass over the teachers' marks.
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize)]
@@ -175,11 +173,6 @@ impl Marked {
         self.withdrawn_at
             .is_some_and(|at| at.millis() >= since.millis())
     }
-
-    fn needs_a_refresh(&self, card: &CardSync, since: DbTime) -> bool {
-        let shows = self.holds_identity && !card.hidden;
-        card.changed || shows || self.hid_recently(since)
-    }
 }
 
 /// A page that failed to refresh after a teacher hid the mark gets seven more nights.
@@ -187,60 +180,18 @@ fn recent_hide_since(now: DbTime) -> DbTime {
     DbTime::from_millis(now.millis() - 7 * 86_400_000).unwrap_or(now)
 }
 
-/// Through a function of the database (scripts/rust-login-timers-2.sql): the nightly job's login reads neither profiles nor identity checks.
-async fn marked(ex: impl PgExecutor<'_>, now: DbTime) -> Result<Vec<Marked>, DbError> {
-    let teachers = sqlx::query_as(
-        "SELECT profile, full_name, mark_on, withdrawn_at, holds_identity, listing, status, notice FROM teachers_with_marks($1)",
-    );
-    Ok(teachers.bind(recent_hide_since(now)).fetch_all(ex).await?)
-}
-
-/// What a run now would count, with a word for every mark there is before and after it. Nothing of it stays.
-#[derive(Debug, Serialize)]
-pub struct MarksRehearsal {
-    checked: usize,
-    changed: usize,
-    purged: usize,
-    before: String,
-    after: String,
-}
-
-/// [`reconcile_identity_marks`] in one transaction that is rolled back, without a page being refreshed.
-///
-/// # Errors
-/// Any statement that fails, where the job itself would count it and go on.
-pub async fn rehearse_identity_marks(db: &Db, now: DbTime) -> Result<MarksRehearsal, DbError> {
-    let limit = TxOptions::limit(Duration::from_secs(60));
-    db.rehearse(limit, move |tx| {
-        Box::pin(async move {
-            let before = marks_digest(tx).await?;
-            let since = recent_hide_since(now);
-            let (mut checked, mut changed, mut purged) = (0, 0, 0);
-            for teacher in marked(&mut **tx, now).await? {
-                checked += 1;
-                let Some(card) = sync_mark_card_in(tx, teacher.profile, now).await? else {
-                    continue;
-                };
-                let card = CardSync::from(card);
-                changed += usize::from(card.changed);
-                purged += usize::from(teacher.needs_a_refresh(&card, since));
-            }
-            let orphans = clear_orphan_marks(&mut **tx).await?.len();
-            Ok(MarksRehearsal {
-                checked,
-                changed: changed + orphans,
-                purged: purged + orphans,
-                before,
-                after: marks_digest(tx).await?,
-            })
-        })
-    })
-    .await
-}
-
-async fn marks_digest(tx: &mut Tx<'_>) -> Result<String, DbError> {
-    let digest = sqlx::query_scalar("SELECT marks_digest()");
-    Ok(digest.fetch_one(&mut **tx).await?)
+async fn marked(db: &Db, now: DbTime) -> Result<Vec<Marked>, DbError> {
+    Ok(sqlx::query_as(
+        r#"SELECT * FROM (
+             SELECT t."profileId" AS profile, t."fullName" AS full_name, t."identityMarkOn" AS mark_on, t."identityMarkWithdrawnAt" AS withdrawn_at,
+                    EXISTS (SELECT 1 FROM identity_verifications i WHERE i."profileId" = t."profileId") AS holds_identity,
+                    l.id AS listing, l.status, l."identityMarkNotice" AS notice
+               FROM "TeacherProfile" t LEFT JOIN "Listing" l ON l.id = t."listingId") m
+            WHERE holds_identity OR notice IS NOT NULL OR withdrawn_at >= $1 ORDER BY profile"#,
+    )
+    .bind(recent_hide_since(now))
+    .fetch_all(db)
+    .await?)
 }
 
 fn log_mark(profile: Option<Uuid>, error: &dyn std::fmt::Display) {
@@ -277,7 +228,8 @@ async fn mark_pass(
             }
         };
         marks.changed += usize::from(card.changed);
-        if teacher.needs_a_refresh(&card, since) {
+        let shows = teacher.holds_identity && !card.hidden;
+        if card.changed || shows || teacher.hid_recently(since) {
             match fx.purge(ctx, Some(&card.listing_id), &card.districts).await {
                 Ok(()) => marks.purged += 1,
                 Err(error) => {
@@ -323,7 +275,7 @@ async fn mark_preview(db: &Db, fx: &dyn IdentitySideEffects, now: DbTime) -> Mar
     for teacher in &teachers {
         marks.checked += 1;
         let input = teacher.input();
-        let state = match mark_state_for_card(db, &input, now).await {
+        let state = match mark_state(db, &input, now).await {
             Ok(state) => state,
             Err(error) => {
                 marks.failed += 1;

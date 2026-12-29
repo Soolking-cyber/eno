@@ -15,15 +15,16 @@ use tokio::net::TcpListener;
 
 use super::*;
 use crate::new_apple_read::tests::{cases, page_read};
-use crate::shop_goods::tests::{clock, load_functions};
+use crate::new_goods::tests::{clock, load_functions};
 
 /// The routes run both inside `Db::run_to_end`: this compiles only while they can.
 #[allow(dead_code)]
 fn both_can_be_spawned(cx: Cx) {
     fn task<T>(_: impl Future<Output = T> + Send + 'static) {}
-    let other = cx.clone();
+    let (other, third) = (cx.clone(), cx.clone());
     task(async move { new_apple_night(&cx, DbTime::now()).await });
     task(async move { rehearse_new_apple(&other, DbTime::now()).await });
+    task(async move { sell_stale_new_apple(&third, DbTime::now()).await });
 }
 
 #[test]
@@ -329,7 +330,7 @@ async fn nights_as_typescript() {
             .map(|row| serde_json::from_value(row.clone()).unwrap())
             .collect();
         assert_eq!(left(&db, start).await, recorded, "{case}");
-        let digest: String = sqlx::query_scalar("SELECT shop_goods_digest()")
+        let digest: String = sqlx::query_scalar("SELECT new_goods_digest()")
             .fetch_one(&db)
             .await
             .unwrap();
