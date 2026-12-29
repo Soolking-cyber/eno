@@ -733,7 +733,7 @@ export function proxy(req: NextRequest) {
     pathname === '/api/payments/stripe/webhook' ||
     // The Rust service on this machine. It must NOT carry `x-eno-edge`: these refuse any request that does, or that has any
     // other mark of the public proxy, and want a secret of their own (src/lib/api/internal-caller.ts).
-    pathname === '/api/internal/purge' || pathname === '/api/internal/push' || pathname === '/api/internal/session'
+    pathname === '/api/internal/chat' || pathname === '/api/internal/purge' || pathname === '/api/internal/push' || pathname === '/api/internal/session'
   ) {
     return withCors(NextResponse.next(), origin)
   }
