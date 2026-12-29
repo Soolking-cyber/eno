@@ -3,7 +3,7 @@ use std::{fmt, net::IpAddr, str::FromStr, time::Duration};
 use sqlx::postgres::PgConnectOptions;
 
 /// Two apps share 100 connections with Supabase's own services, and a deploy adds the build's workers.
-pub const MAX_POOL: usize = 8;
+pub const MAX_POOL: usize = 12;
 
 /// The same bound the TypeScript server sets (`src/lib/db-pool-config.ts`).
 pub(crate) const STATEMENT_TIMEOUT: Duration = Duration::from_secs(30);
