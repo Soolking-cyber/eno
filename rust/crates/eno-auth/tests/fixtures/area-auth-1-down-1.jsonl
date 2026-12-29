@@ -1,0 +1,371 @@
+{"words":["https%3A%2F%2Feno.vn%2Fauth%2Fcallback%3Fhandoff%3Dnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-_9Z","&code_challenge=CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC&code_challenge_method=s256","https://sb.example.test/auth/v1/authorize?provider=google&redirect_to=","nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-_9Z","CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC","sssssssssssssssssssssssssssssssssssssssssss","\"origin\":\"https://eno.vn\",\"cf-connecting-ip\":\"203.0.113.","\"cache\":\"no-store, no-cache, must-revalidate\",\"pragma\":\"no-cache\"","{\"status\":400,\"body\":\"{\\\"error\\\":\\\"bad_url","[\"POST\",\"/api/auth/","eyJ"],"empty":"TRUNCATE rl_window, rl_cooldown, kv_store, auth_handoff","rows":"SELECT json_build_object('limits', (SELECT coalesce(json_agg(json_build_array(name, key, n) ORDER BY name, key), '[]') FROM (SELECT name, key, sum(count)::int AS n FROM rl_window GROUP BY 1, 2) w),\n 'cooldown', (SELECT coalesce(json_agg(json_build_array(name, key, n, until > now()) ORDER BY name, key), '[]') FROM rl_cooldown),\n 'kv', (SELECT coalesce(json_agg(json_build_array(key, value, round(extract(epoch FROM expires_at - now()) / 60)::int) ORDER BY key), '[]') FROM kv_store),\n 'handoff', (SELECT coalesce(json_agg(json_build_array(left(nonce_hash, 6), auth_url, code, pair_hmac IS NOT NULL, left(browser_hash, 6), round(extract(epoch FROM pair_expires - now()) / 60)::int, attempts, state, round(extract(epoch FROM created_at - now()) / 60)::int, round(extract(epoch FROM expires_at - now()) / 60)::int) ORDER BY nonce_hash), '[]') FROM auth_handoff))::text AS t"}
+{"run":"origins","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","AUTH_EXTRA_HOSTS":"x.example, Tunnel.example","APPLE_SIWA_BUNDLE_ID":" vn.eno.app ","NEXT_PUBLIC_APPLE_SIGNIN":"ios,web-test"}}
+{"ask":~9~handoff/claim",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.1"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://evil.example","cf-connecting-ip":"203.0.113.2"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"null","cf-connecting-ip":"203.0.113.3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://eno.vn/","cf-connecting-ip":"203.0.113.4"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.5"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"HTTPS://ENO.VN","cf-connecting-ip":"203.0.113.6"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"","cf-connecting-ip":"203.0.113.7"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://shop.eno.vn","cf-connecting-ip":"203.0.113.8"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"cf-connecting-ip":"203.0.113.251"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://evil.example","cf-connecting-ip":"203.0.113.10"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"null","cf-connecting-ip":"203.0.113.11"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://eno.vn/","cf-connecting-ip":"203.0.113.12"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.13"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"HTTPS://ENO.VN","cf-connecting-ip":"203.0.113.14"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"","cf-connecting-ip":"203.0.113.15"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://shop.eno.vn","cf-connecting-ip":"203.0.113.16"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"cf-connecting-ip":"203.0.113.251"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.17"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://evil.example","cf-connecting-ip":"203.0.113.18"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"null","cf-connecting-ip":"203.0.113.19"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://eno.vn/","cf-connecting-ip":"203.0.113.20"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.21"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"HTTPS://ENO.VN","cf-connecting-ip":"203.0.113.22"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"","cf-connecting-ip":"203.0.113.23"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://shop.eno.vn","cf-connecting-ip":"203.0.113.24"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"cf-connecting-ip":"203.0.113.251"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.25"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://evil.example","cf-connecting-ip":"203.0.113.26"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"null","cf-connecting-ip":"203.0.113.27"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://eno.vn/","cf-connecting-ip":"203.0.113.28"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.29"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"HTTPS://ENO.VN","cf-connecting-ip":"203.0.113.30"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"","cf-connecting-ip":"203.0.113.31"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://shop.eno.vn","cf-connecting-ip":"203.0.113.32"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"cf-connecting-ip":"203.0.113.251"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.33"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"https://evil.example","cf-connecting-ip":"203.0.113.34"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"null","cf-connecting-ip":"203.0.113.35"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"https://eno.vn/","cf-connecting-ip":"203.0.113.36"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.37"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"HTTPS://ENO.VN","cf-connecting-ip":"203.0.113.38"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"","cf-connecting-ip":"203.0.113.39"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"https://shop.eno.vn","cf-connecting-ip":"203.0.113.40"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"cf-connecting-ip":"203.0.113.251"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"run":"origins {\"NEXT_PUBLIC_APP_URL\":null}","env":{"NODE_ENV":"production","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","AUTH_EXTRA_HOSTS":"x.example, Tunnel.example","APPLE_SIWA_BUNDLE_ID":" vn.eno.app ","NEXT_PUBLIC_APPLE_SIGNIN":"ios,web-test"}}
+{"ask":~9~handoff/claim",{~6~41"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.42"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.43","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.44","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.45","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.46","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.47","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.48","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.49","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{~6~50"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.51"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.52","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.53","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.54","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.55","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.56","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.57","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.58","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{~6~59"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.60"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.61","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.62","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.63","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.64","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.65","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.66","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.67","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{~6~68"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.69"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.70","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.71","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.72","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.73","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.74","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.75","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.76","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{~6~77"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.78"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.79","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.80","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.81","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.82","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.83","host":"www.eno.vn"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.84","host":"tunnel.example"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.85","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"run":"origins {\"NEXT_PUBLIC_APP_URL\":\"https://shop.example:444/x/\"}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://shop.example:444/x/","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","AUTH_EXTRA_HOSTS":"x.example, Tunnel.example","APPLE_SIWA_BUNDLE_ID":" vn.eno.app ","NEXT_PUBLIC_APPLE_SIGNIN":"ios,web-test"}}
+{"ask":~9~handoff/claim",{~6~86"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.87"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.88","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.89","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.90","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.91","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.92","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.93","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.94","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{~6~95"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.96"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.97","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.98","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.99","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.100","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.101","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.102","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.103","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{~6~104"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.105"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.106","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.107","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.108","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.109","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.110","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.111","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.112","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{~6~113"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.114"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.115","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.116","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.117","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.118","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.119","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.120","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.121","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{~6~122"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.123"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.124","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.125","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.126","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.127","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.128","host":"www.eno.vn"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.129","host":"tunnel.example"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.130","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"run":"origins {\"NEXT_PUBLIC_APP_URL\":\"\\\"https://eno.vn\\\"\"}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"\"https://eno.vn\"","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","AUTH_EXTRA_HOSTS":"x.example, Tunnel.example","APPLE_SIWA_BUNDLE_ID":" vn.eno.app ","NEXT_PUBLIC_APPLE_SIGNIN":"ios,web-test"}}
+{"ask":~9~handoff/claim",{~6~131"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.132"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.133","host":"localhost:3100"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.134","host":"[::1]:3"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.135","host":"localhost"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.136","host":"eno.vn"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.137","host":"www.eno.vn"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.138","host":"tunnel.example"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.139","host":"LocalHost:9"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{~6~140"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.141"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.142","host":"localhost:3100"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.143","host":"[::1]:3"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.144","host":"localhost"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.145","host":"eno.vn"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.146","host":"www.eno.vn"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.147","host":"tunnel.example"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.148","host":"LocalHost:9"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~149"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.150"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.151","host":"localhost:3100"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.152","host":"[::1]:3"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.153","host":"localhost"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.154","host":"eno.vn"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.155","host":"www.eno.vn"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.156","host":"tunnel.example"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.157","host":"LocalHost:9"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~158"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.159"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.160","host":"localhost:3100"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.161","host":"[::1]:3"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.162","host":"localhost"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.163","host":"eno.vn"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.164","host":"www.eno.vn"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.165","host":"tunnel.example"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.166","host":"LocalHost:9"},"{}"],"out":{"status":500,"body":""}}
+{"ask":~9~apple/nonce",{~6~167"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.168"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.169","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.170","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.171","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.172","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.173","host":"www.eno.vn"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.174","host":"tunnel.example"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.175","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"run":"origins {\"NODE_ENV\":\"development\"}","env":{"NODE_ENV":"development","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","AUTH_EXTRA_HOSTS":"x.example, Tunnel.example","APPLE_SIWA_BUNDLE_ID":" vn.eno.app ","NEXT_PUBLIC_APPLE_SIGNIN":"ios,web-test"}}
+{"ask":~9~handoff/claim",{~6~176"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.177"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.178","host":"localhost:3100"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.179","host":"[::1]:3"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.180","host":"localhost"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.181","host":"eno.vn"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.182","host":"www.eno.vn"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.183","host":"tunnel.example"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.184","host":"LocalHost:9"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/consent",{~6~185"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.186"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.187","host":"localhost:3100"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.188","host":"[::1]:3"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.189","host":"localhost"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.190","host":"eno.vn"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.191","host":"www.eno.vn"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.192","host":"tunnel.example"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.193","host":"LocalHost:9"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/redeem",{~6~194"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.195"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.196","host":"localhost:3100"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.197","host":"[::1]:3"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.198","host":"localhost"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.199","host":"eno.vn"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.200","host":"www.eno.vn"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.201","host":"tunnel.example"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.202","host":"LocalHost:9"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/open",{~6~203"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.204"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.205","host":"localhost:3100"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.206","host":"[::1]:3"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.207","host":"localhost"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.208","host":"eno.vn"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.209","host":"www.eno.vn"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.210","host":"tunnel.example"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.211","host":"LocalHost:9"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~apple/nonce",{~6~212"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.213"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.214","host":"localhost:3100"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.215","host":"[::1]:3"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.216","host":"localhost"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.217","host":"eno.vn"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.218","host":"www.eno.vn"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.219","host":"tunnel.example"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.220","host":"LocalHost:9"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; HttpOnly; SameSite=strict"}}
+{"run":"origins {\"LOCAL_AUTH\":\"1\"}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","AUTH_EXTRA_HOSTS":"x.example, Tunnel.example","APPLE_SIWA_BUNDLE_ID":" vn.eno.app ","NEXT_PUBLIC_APPLE_SIGNIN":"ios,web-test","LOCAL_AUTH":"1"}}
+{"ask":~9~handoff/claim",{~6~221"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.222"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.223","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.224","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.225","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.226","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.227","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.228","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.229","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{~6~230"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.231"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.232","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.233","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.234","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.235","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.236","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.237","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.238","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{~6~239"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.240"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.241","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.242","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.243","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.244","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.245","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.246","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.247","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{~6~248"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.249"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.0","host":"localhost:3100"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.1","host":"[::1]:3"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.2","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.3","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.4","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.5","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.6","host":"LocalHost:9"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~apple/nonce",{~6~7"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.8"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.9","host":"localhost:3100"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.10","host":"[::1]:3"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.11","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.12","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.13","host":"www.eno.vn"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.14","host":"tunnel.example"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.15","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"run":"origins {}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","AUTH_EXTRA_HOSTS":"x.example, Tunnel.example","APPLE_SIWA_BUNDLE_ID":" vn.eno.app ","NEXT_PUBLIC_APPLE_SIGNIN":"ios,web-test"}}
+{"ask":~9~handoff/claim",{~6~16"},"{}"],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.17"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.18","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.19","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.20","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.21","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.22","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.23","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/claim",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.24","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{~6~25"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.26"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.27","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.28","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.29","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.30","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.31","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.32","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/consent",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.33","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{~6~34"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.35"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.36","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.37","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.38","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.39","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.40","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.41","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/redeem",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.42","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{~6~43"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.44"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.45","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.46","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.47","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.48","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.49","host":"www.eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.50","host":"tunnel.example"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.51","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{~6~52"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://shop.example:444","cf-connecting-ip":"203.0.113.53"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.54","host":"localhost:3100"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://[::1]:3","cf-connecting-ip":"203.0.113.55","host":"[::1]:3"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://127.0.0.1","cf-connecting-ip":"203.0.113.56","host":"localhost"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.57","host":"eno.vn"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~apple/nonce",{"origin":"https://www.eno.vn","cf-connecting-ip":"203.0.113.58","host":"www.eno.vn"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"https://tunnel.example","cf-connecting-ip":"203.0.113.59","host":"tunnel.example"},"{}"],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{"origin":"http://LocalHost:9","cf-connecting-ip":"203.0.113.60","host":"LocalHost:9"},"{}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"run":"apple null null","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~apple/nonce",{~6~61"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~62"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple null vn.eno.app","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","APPLE_SIWA_BUNDLE_ID":"vn.eno.app"}}
+{"ask":~9~apple/nonce",{~6~63"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~64"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple null   ","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","APPLE_SIWA_BUNDLE_ID":"  "}}
+{"ask":~9~apple/nonce",{~6~65"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~66"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple  null","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":""}}
+{"ask":~9~apple/nonce",{~6~67"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~68"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple  vn.eno.app","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"","APPLE_SIWA_BUNDLE_ID":"vn.eno.app"}}
+{"ask":~9~apple/nonce",{~6~69"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~70"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple    ","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"","APPLE_SIWA_BUNDLE_ID":"  "}}
+{"ask":~9~apple/nonce",{~6~71"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~72"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple ios null","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"ios"}}
+{"ask":~9~apple/nonce",{~6~73"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~74"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple ios vn.eno.app","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"ios","APPLE_SIWA_BUNDLE_ID":"vn.eno.app"}}
+{"ask":~9~apple/nonce",{~6~75"},{"x":65537}],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{~6~76"},""],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"run":"apple ios   ","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"ios","APPLE_SIWA_BUNDLE_ID":"  "}}
+{"ask":~9~apple/nonce",{~6~77"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~78"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple web null","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"web"}}
+{"ask":~9~apple/nonce",{~6~79"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~80"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple web vn.eno.app","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"web","APPLE_SIWA_BUNDLE_ID":"vn.eno.app"}}
+{"ask":~9~apple/nonce",{~6~81"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~82"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple web   ","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"web","APPLE_SIWA_BUNDLE_ID":"  "}}
+{"ask":~9~apple/nonce",{~6~83"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~84"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple web-test null","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"web-test"}}
+{"ask":~9~apple/nonce",{~6~85"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~86"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple web-test vn.eno.app","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"web-test","APPLE_SIWA_BUNDLE_ID":"vn.eno.app"}}
+{"ask":~9~apple/nonce",{~6~87"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~88"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple web-test   ","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"web-test","APPLE_SIWA_BUNDLE_ID":"  "}}
+{"ask":~9~apple/nonce",{~6~89"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~90"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple ios,web-test null","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"ios,web-test"}}
+{"ask":~9~apple/nonce",{~6~91"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~92"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}

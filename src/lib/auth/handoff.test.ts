@@ -84,6 +84,18 @@ describe('hashes and the HMAC key', () => {
     process.env.SUPABASE_SECRET_KEY = saved.secret
   })
 
+  // infra/vn-node/rs/test_keys.py has the same two: the Rust service must get the very same bytes.
+  it('derives a key of its own for the pair, from the pepper or else the secret, and never goes without', async () => {
+    const { handoffPairKey } = await load()
+    process.env.IDENTITY_HASH_PEPPER = PEPPER
+    process.env.SUPABASE_SECRET_KEY = 'another-secret'
+    expect(handoffPairKey().toString('hex')).toBe('7823aab738d04d20a1b0c35a4bfc6a9894934e7def2ac96ede17799f61dd545c')
+    process.env.IDENTITY_HASH_PEPPER = ''
+    expect(handoffPairKey().toString('hex')).toBe('5141f310119eee3fbdc51c4dbe94d699a6c7d888fba4cb4e680782afda465d7a')
+    process.env.SUPABASE_SECRET_KEY = ''
+    expect(() => handoffPairKey()).toThrow('is required')
+  })
+
   it('browserHash is deterministic and domain-separated from nonceHash', async () => {
     process.env.IDENTITY_HASH_PEPPER = PEPPER
     const { browserHash, nonceHash } = await load()

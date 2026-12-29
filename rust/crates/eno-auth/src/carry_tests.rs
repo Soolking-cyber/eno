@@ -59,7 +59,7 @@ const LOGIN: &str = "DO $do$ BEGIN
   IF to_regrole('eno_rust_carry_test') IS NULL THEN CREATE ROLE eno_rust_carry_test LOGIN NOINHERIT NOSUPERUSER NOBYPASSRLS; END IF;
 END $do$;
 GRANT USAGE ON SCHEMA public TO eno_rust_carry_test;
-GRANT EXECUTE ON FUNCTION public.kv_get(text), public.kv_set(text, jsonb, integer, boolean), public.kv_replace(text, jsonb) TO eno_rust_carry_test";
+GRANT EXECUTE ON FUNCTION public.kv_get(text), public.kv_set(text, jsonb, integer, boolean), public.carry_drop(text) TO eno_rust_carry_test";
 
 async fn run(admin: &mut PgConnection, sql: &str) {
     let sql = AssertSqlSafe(sql.to_owned());
@@ -72,13 +72,13 @@ async fn run(admin: &mut PgConnection, sql: &str) {
 async fn the_same_answers_and_rows_as_typescript() {
     let url = std::env::var("AUTH_2_DB").unwrap();
     assert!(
-        url.contains("postgres@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("postgres@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     let mut admin = PgConnection::connect(&url).await.unwrap();
     run(
         &mut admin,
-        include_str!("../tests/sql/kv_replace_function.sql"),
+        include_str!("../../../../scripts/rust-login-sign-in-helpers.sql"),
     )
     .await;
     run(&mut admin, LOGIN).await;
