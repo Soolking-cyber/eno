@@ -352,7 +352,10 @@ async fn uploads_need_exactly_their_rights() {
     assert!(noted().await.is_empty() && site.asked().is_empty());
     // One takes longer than a guest may: the same.
     let began = std::time::Instant::now();
-    assert_eq!(site.guest("198.51.100.9", &["one", "LONG", "three"]).await, 200);
+    assert_eq!(
+        site.guest("198.51.100.9", &["one", "LONG", "three"]).await,
+        200
+    );
     assert!(began.elapsed() < Duration::from_secs(19));
     assert_eq!(site.asked().len(), 2);
     let one = [(
@@ -367,6 +370,26 @@ async fn uploads_need_exactly_their_rights() {
         500
     );
     assert!(noted().await.is_empty() && site.asked().is_empty());
+    // Two stored side by side: the note of the first fails, that of the second is written after it. The visitor is told of neither.
+    run([
+        "SELECT kv_del(key) FROM kv_store WHERE key LIKE 'listing-photo:v2:sha:%'",
+        "ALTER FUNCTION note_untold_photos(text[]) RENAME TO note_as_ever",
+        "CREATE SEQUENCE notes_asked",
+        "CREATE FUNCTION note_untold_photos(names text[]) RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+         BEGIN IF nextval('notes_asked') = 1 THEN RAISE 'no'; END IF; PERFORM pg_sleep(0.5); RETURN note_as_ever(names); END $$",
+    ]
+    .map(str::to_owned))
+    .await;
+    let (status, said) = site.photos("c1", true, &["one", "two"]).await;
+    run([
+        "DROP FUNCTION note_untold_photos(text[])",
+        "DROP SEQUENCE notes_asked",
+        "ALTER FUNCTION note_as_ever(text[]) RENAME TO note_untold_photos",
+    ]
+    .map(str::to_owned))
+    .await;
+    assert_eq!((status, said), (500, json!({ "error": "Upload failed" })));
+    assert_eq!((noted().await, site.asked().len()), (one.to_vec(), 1));
     // And no address is told while its note stands.
     let keep = "EXECUTE ON FUNCTION public.keep_told_photos(text[])";
     assert_eq!(
