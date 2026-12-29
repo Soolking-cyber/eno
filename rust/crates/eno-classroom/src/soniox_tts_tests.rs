@@ -2,13 +2,13 @@
 
 use std::path::PathBuf;
 
-use futures_util::future::join_all;
+use futures_util::{future::join_all, stream};
 use serde_json::json;
 use sha1::{Digest, Sha1};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt, ReadHalf, WriteHalf},
     net::{UnixListener, UnixStream},
-    task::yield_now,
+    task::{AbortHandle, yield_now},
     time::{advance, pause},
 };
 
@@ -19,6 +19,8 @@ const LINES: &str = include_str!("../tests/fixtures/speech-lines.jsonl");
 
 /// How often all that can run gets its turn within one millisecond. A question and its answer need a handful.
 const TURNS: usize = 20;
+/// Each case has up to four sockets open, and a shell of macOS allows 256 files.
+const CASES_AT_ONCE: usize = 30;
 
 /// Runs a test with a clock that waits for the test: a millisecond passes only once everybody has had their turns, so a busy machine
 /// makes it slower and nothing in it late. Tokio's own paused clock would jump to the next limit while an answer is still to be read.
@@ -88,10 +90,11 @@ struct Seen {
 type AllSeen = Arc<Mutex<Vec<Seen>>>;
 
 /// Where a server listens; the file goes with it.
-struct At(PathBuf);
+struct At(PathBuf, AbortHandle);
 
 impl Drop for At {
     fn drop(&mut self) {
+        self.1.abort();
         let _ = std::fs::remove_file(&self.0);
     }
 }
@@ -101,14 +104,14 @@ fn server(case: &Value) -> (At, Fetch, SonioxConfig, AllSeen) {
     static NEXT: AtomicU64 = AtomicU64::new(0);
     let nth = NEXT.fetch_add(1, Ordering::Relaxed);
     let name = format!("eno-tts-{}-{nth}", std::process::id());
-    let at = At(std::env::temp_dir().join(name));
-    let _ = std::fs::remove_file(&at.0);
-    let listener = UnixListener::bind(&at.0).unwrap();
+    let path = std::env::temp_dir().join(name);
+    let _ = std::fs::remove_file(&path);
+    let listener = UnixListener::bind(&path).unwrap();
     let (_, cfg) = soniox_at("", "ws://voice.test/tts");
-    let http = Fetch::through(&at.0, "http://voice.test").unwrap();
+    let http = Fetch::through(&path, "http://voice.test").unwrap();
     let seen = AllSeen::default();
     let (case, all) = (case.clone(), seen.clone());
-    tokio::spawn(async move {
+    let listens = tokio::spawn(async move {
         while let Ok((stream, _)) = listener.accept().await {
             let at = {
                 let mut all = all.lock().unwrap();
@@ -118,7 +121,7 @@ fn server(case: &Value) -> (At, Fetch, SonioxConfig, AllSeen) {
             tokio::spawn(socket(stream, case.clone(), all.clone(), at));
         }
     });
-    (at, http, cfg, seen)
+    (At(path, listens.abort_handle()), http, cfg, seen)
 }
 
 async fn socket(stream: UnixStream, case: Value, all: AllSeen, at: usize) {
@@ -381,7 +384,9 @@ async fn run(case: Value) {
 async fn lines_are_spoken_as_in_typescript() {
     let cases = lines(LINES);
     assert_eq!(cases.len(), 83);
-    in_its_own_time(join_all(cases.into_iter().map(run))).await;
+    let cases = stream::iter(cases).map(run);
+    let done = cases.buffer_unordered(CASES_AT_ONCE).count();
+    assert_eq!(in_its_own_time(done).await, 83);
 }
 
 /// Not in the TypeScript, where nobody can stop waiting: a caller that goes away before the first sound takes its line with it.
