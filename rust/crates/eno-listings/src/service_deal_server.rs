@@ -95,6 +95,44 @@ pub async fn read_deal_confirmation_soft(db: &Db, convo: &str) -> Option<DealRow
         })
 }
 
+/// The deal of a thread, and what moderation says today of the listing it is about ([`deal_listing_compliance`]).
+#[derive(sqlx::FromRow)]
+struct StoredOwnDeal {
+    #[sqlx(flatten)]
+    deal: StoredDeal,
+    compliance: Option<String>,
+}
+
+#[derive(Debug)]
+pub struct OwnDeal {
+    pub row: DealRow,
+    pub compliance: Option<String>,
+}
+
+/// The same for one of the two of the thread, with a live session of that person.
+///
+/// # Errors
+/// When the query fails, except for a missing table.
+pub async fn read_own_deal(
+    db: &Db,
+    convo: &str,
+    who: Uuid,
+    session: Option<Uuid>,
+) -> Result<Option<OwnDeal>, DbError> {
+    let deal = sqlx::query_as::<_, StoredOwnDeal>(
+        r#"SELECT "listingId", "sellerId", "sellerProfileId", "buyerProfileId", kind, "confirmedAt", "revokedAt", "declinedAt", "confirmCount",
+                  "reviewId", "updatedAt", compliance FROM public.own_deal($1, $2, $3)"#,
+    );
+    let deal = deal.bind(convo).bind(who).bind(session).fetch_optional(db);
+    match deal.await.map_err(DbError::from) {
+        Err(error) if is_missing_relation(&error) => Ok(None),
+        deal => Ok(deal?.map(|stored| OwnDeal {
+            row: stored.deal.into(),
+            compliance: stored.compliance,
+        })),
+    }
+}
+
 /// What a caller already knows of the thread's own listing.
 #[derive(Clone, Debug)]
 pub struct ThreadListingBits {

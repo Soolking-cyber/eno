@@ -695,38 +695,40 @@ struct StoredMessage {
     quoted_deleted_at: Option<DbTime>,
 }
 
-/// The last `take` messages of a thread, the newest first, with their reactions and quotes: `MESSAGE_ROW_SELECT` as the thread reads it.
+#[derive(sqlx::FromRow)]
+struct OwnMessage {
+    #[sqlx(flatten)]
+    stored: StoredMessage,
+    emojis: Vec<String>,
+    reactors: Vec<Uuid>,
+}
+
+/// The last `take` messages of a thread of this person, the newest first, with their reactions and quotes: `MESSAGE_ROW_SELECT` as the thread
+/// reads it. None without a live session of the person. Of a message that was taken back, and of a quote, only what is shown.
 ///
 /// # Errors
 /// The database.
-pub async fn newest_messages(
+pub async fn own_messages(
     db: &Db,
-    conversation_id: &str,
-    take: i64,
+    thread: &str,
+    who: Uuid,
+    session: Option<Uuid>,
+    take: i32,
 ) -> Result<Vec<MessageRow>, DbError> {
-    let stored: Vec<StoredMessage> = sqlx::query_as(
-        r#"SELECT m."id", m."senderProfileId", m."body", m."createdAt", m."kind", m."offerAmount", m."offerStatus", m."metaJson",
-                  m."deletedAt", q."id" AS "quotedId", q."body" AS "quotedBody", q."senderProfileId" AS "quotedSender",
-                  q."deletedAt" AS "quotedDeletedAt"
-           FROM "Message" m LEFT JOIN "Message" q ON q."id" = m."replyToId"
-           WHERE m."conversationId" = $1 ORDER BY m."createdAt" DESC, m."id" DESC LIMIT $2"#,
+    let messages: Vec<OwnMessage> = sqlx::query_as(
+        r#"SELECT id, "senderProfileId", body, "createdAt", kind, "offerAmount", "offerStatus", "metaJson", "deletedAt", "quotedId", "quotedBody",
+                  "quotedSender", "quotedDeletedAt", emojis, reactors FROM public.own_messages($1, $2, $3, $4)"#,
     )
-    .bind(conversation_id)
+    .bind(thread)
+    .bind(who)
+    .bind(session)
     .bind(take)
     .fetch_all(db)
     .await?;
-    let ids: Vec<&str> = stored.iter().map(|row| row.id.as_str()).collect();
-    let mut reactions: Vec<(String, String, Uuid)> = sqlx::query_as(
-        r#"SELECT "messageId", "emoji", "profileId" FROM "MessageReaction" WHERE "messageId" = ANY($1) ORDER BY "createdAt", "id""#,
-    )
-    .bind(&ids)
-    .fetch_all(db)
-    .await?;
-    let rows = stored.into_iter().map(|row| {
-        let own = reactions.extract_if(.., |(message, _, _)| *message == row.id);
-        let reactions = own
-            .map(|(_, emoji, profile_id)| ReactionRow { emoji, profile_id })
-            .collect();
+    let rows = messages.into_iter().map(|message| {
+        let row = message.stored;
+        let reactions = message.emojis.into_iter().zip(message.reactors);
+        let reactions = reactions.map(|(emoji, profile_id)| ReactionRow { emoji, profile_id });
         let quoted = row.quoted_id.zip(row.quoted_body).zip(row.quoted_sender);
         MessageRow {
             id: row.id,
@@ -738,7 +740,7 @@ pub async fn newest_messages(
             offer_status: row.offer_status,
             meta_json: row.meta_json,
             deleted_at: row.deleted_at,
-            reactions,
+            reactions: reactions.collect(),
             reply_to: quoted.map(|((id, body), sender_profile_id)| QuotedRow {
                 id,
                 body,

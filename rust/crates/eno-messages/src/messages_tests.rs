@@ -409,8 +409,14 @@ async fn call(db: &Db, case: &Value) -> Answer {
         }
         "thread" => {
             #[allow(clippy::cast_possible_truncation)]
-            let take = case["amount"].as_f64().unwrap() as i64;
-            let rows = newest_messages(db, "c1", take).await?;
+            let take = case["amount"].as_f64().unwrap() as i32;
+            let owner = &mut PgConnection::connect(&url()).await.map_err(DbError::from)?;
+            // The session of the sender has the sender's own id here.
+            let known =
+                "INSERT INTO auth.sessions(id, user_id) SELECT $1, $1 ON CONFLICT DO NOTHING";
+            let known = sqlx::query(known).bind(sender).execute(owner);
+            known.await.map_err(DbError::from)?;
+            let rows = own_messages(db, "c1", sender, Some(sender), take).await?;
             let seen: Vec<_> = rows.iter().map(|m| serialize_message(m, sender)).collect();
             Ok((stringify(&seen).unwrap(), None))
         }

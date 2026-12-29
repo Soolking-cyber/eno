@@ -609,15 +609,25 @@ impl Attempt {
 
 /// The keys and the people's data that [`Attempt::follow_up`] needs are Next's, which reads from the row who gets what. It takes each message
 /// once, so asking again within a few seconds is safe.
-fn tell_next(cx: &Cx, message: String, before: DbTime) {
-    let bridge = cx.bridge.clone();
+pub(super) fn tell_next(cx: &Cx, message: String, before: DbTime) {
+    let (bridge, before) = (cx.bridge.clone(), before.to_string());
+    follow_up(cx, move || {
+        let (bridge, message, before) = (bridge.clone(), message.clone(), before.clone());
+        async move { bridge.message_sent(&message, &before).await }
+    });
+}
+
+/// Asks up to three times.
+pub(super) fn follow_up<F>(cx: &Cx, ask: impl Fn() -> F + Send + 'static)
+where
+    F: Future<Output = Result<(), eno_bridge::BridgeError>> + Send,
+{
     let tell = async move {
-        let before = before.to_string();
         for wait in [2, 6, 0] {
-            let Err(error) = bridge.message_sent(&message, &before).await else {
+            let Err(error) = ask().await else {
                 return;
             };
-            tracing::error!(%error, op = "messages.follow-up", "Next did not take a message");
+            tracing::error!(%error, op = "messages.follow-up", "Next did not take what follows");
             tokio::time::sleep(Duration::from_secs(wait)).await;
         }
     };

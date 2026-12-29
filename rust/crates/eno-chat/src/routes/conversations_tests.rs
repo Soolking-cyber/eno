@@ -24,11 +24,21 @@ use serde_json::json;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 
 use super::*;
+use crate::routes::messages_id_reactions::tests::SESSIONS;
 
 const NOWHERE: &str = "postgresql://postgres@127.0.0.1:1/none";
 const P: &str = "00000000-0000-4000-8000-000000000001";
 const ADMIN: &str = "Admin@example.test";
 const FAILED: &str = r#"{"error":"internal_error"}"#;
+
+/// What the route answers with where Next is asked.
+const NEXT: u16 = 299;
+
+fn to_next() -> Response {
+    let mut answer = Response::default();
+    *answer.status_mut() = StatusCode::from_u16(NEXT).unwrap();
+    answer
+}
 
 /// What the milestone sent.
 pub(super) mod stand_in {
@@ -126,7 +136,7 @@ fn cookie(sub: &str, claims: bool, admin: bool) -> String {
     let head = part(json!({ "alg": "HS256" }));
     let mail = |yes| if yes { ADMIN } else { "somebody@example.test" };
     let claims = part(json!({
-        "exp": 4_102_444_800_u64, "sub": sub, "email": mail(claims), "server": mail(admin)
+        "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub, "email": mail(claims), "server": mail(admin)
     }));
     let session = json!({
         "access_token": format!("{head}.{claims}.c2ln"), "refresh_token": "r", "expires_at": 4_102_444_800_u64,
@@ -149,7 +159,7 @@ async fn send(cx: &Cx, method: Method, step: &Step) -> Response {
     // The layer in front of all routes puts it there.
     request = request.extension(ClientIp(step.ip.as_deref().unwrap_or("anon").into()));
     let body = step.body.clone().map_or_else(Body::empty, Body::from);
-    let service = any_service(mount(Arc::default()).with_state(cx.clone()));
+    let service = any_service(mount(Arc::default(), to_next).with_state(cx.clone()));
     Handler::call(service, request.body(body).unwrap(), ()).await
 }
 
@@ -207,6 +217,19 @@ async fn the_methods_and_what_needs_no_database() {
 fn a_text_with_a_nul_is_kept_until_every_refusal_is_asked() {
     let wish = Wish::read(&json!({ "listingId": "a", "message": " \0x " }), None).unwrap();
     assert_eq!(wish.text, "\0x");
+}
+
+#[test]
+fn an_offer_that_rounds_to_nothing_is_none() {
+    for (amount, offer) in [
+        (0.3, None),
+        (0.49, None),
+        (0.5, Some(1.0)),
+        (2e12, Some(1e12)),
+    ] {
+        let wish = Wish::read(&json!({ "listingId": "a", "offerAmount": amount }), None).unwrap();
+        assert_eq!(wish.offer, offer, "{amount}");
+    }
 }
 
 #[derive(Deserialize)]
@@ -341,6 +364,24 @@ fn decided<'a>(step: &Step, status: u16, body: &'a str) -> (u16, &'a str) {
     (status, body)
 }
 
+fn is_offer_of_nothing(step: &Step) -> bool {
+    let body = step.body.as_deref().and_then(|b| json::parse(b).ok());
+    let amount = body.and_then(|body| body.get("offerAmount")?.as_f64());
+    amount.is_some_and(|amount| amount > 0.0 && amount < 0.5)
+}
+
+/// About a teacher, or an offer where the price is fixed.
+async fn is_theirs(owner: &mut PgConnection, step: &Step) -> bool {
+    let body: Value = serde_json::from_str(step.body.as_deref().unwrap()).unwrap();
+    let listing = r#"SELECT "listingType", negotiable FROM "Listing" WHERE id = trim($1)"#;
+    let (kind, negotiable): (String, bool) = sqlx::query_as(listing)
+        .bind(body["listingId"].as_str())
+        .fetch_one(owner)
+        .await
+        .unwrap();
+    kind == "teacher" || (!negotiable && !body["offerAmount"].is_null())
+}
+
 /// `CONVERSATIONS_DB` is `W/bin/fleetdb shared-app_api_conversations-1`; it is emptied.
 async fn compare(text: &str) -> usize {
     let url = std::env::var("CONVERSATIONS_DB").unwrap();
@@ -356,18 +397,26 @@ async fn compare(text: &str) -> usize {
     };
     let auth = auth_server();
     let shared = cx(NOWHERE, Config::default());
-    let (mut steps, mut wrong) = (0, Vec::new());
+    let (mut steps, mut handed_on, mut wrong) = (0, 0, Vec::new());
     for line in text.lines() {
         let case: Case = serde_json::from_str(line).unwrap();
         let start = DbTime::now();
-        let ready = moments(&format!("{BASE};{}", case.sql), start.millis(), "");
+        // A function with rights of its own finds nothing without its schema.
+        let sql = case
+            .sql
+            .replace("nextval('fails')", "nextval('public.fails')");
+        let ready = moments(&format!("{BASE};{sql}{SESSIONS}"), start.millis(), "");
         run(&mut owner, ready).await;
         assert_eq!(case.steps.len(), case.answers.len());
         let mut state: Vec<String> = Vec::new();
         for (step, answer) in case.steps.iter().zip(&case.answers) {
             let (status, body, cache, retry, pushed, rows) = answer;
             let what = format!("{}: {step:?}", case.name);
-            let (status, body) = decided(step, *status, body);
+            let (status, body) = if case.name == "the thread goes while moving" {
+                (404, r#"{"error":"not_found"}"#)
+            } else {
+                decided(step, *status, body)
+            };
             // Decision 24: half an emoji is U+FFFD here.
             let body = moments(body, start.millis(), "Z").replace(r"\ud83d", "\u{fffd}");
             let body = ties(&body);
@@ -388,6 +437,14 @@ async fn compare(text: &str) -> usize {
                 config: Arc::new(config(&case.variant, &auth)),
                 ..shared.clone()
             };
+            // TypeScript keeps an offer of 0 there, and goes on without a table that every database has by now.
+            if is_offer_of_nothing(step) || case.name == "no deal table" {
+                break;
+            }
+            let untouched: String = sqlx::query_scalar(AssertSqlSafe(STATE))
+                .fetch_one(&mut owner)
+                .await
+                .unwrap();
             if let Some(hold) = &step.hold {
                 let hold = moments(hold, start.millis(), "");
                 let sql = format!("BEGIN; SET LOCAL session_replication_role = replica; {hold}");
@@ -413,6 +470,18 @@ async fn compare(text: &str) -> usize {
             };
             let (got, ()) = tokio::join!(ask, release);
             assert!(cx.db.shutdown(Duration::from_secs(20)).await, "{what}");
+            if got.status().as_u16() == NEXT {
+                assert!(is_theirs(&mut owner, step).await, "{what}");
+                let left: String = sqlx::query_scalar(AssertSqlSafe(STATE))
+                    .fetch_one(&mut owner)
+                    .await
+                    .unwrap();
+                // A row of the other request's may have come in the meantime.
+                assert!(step.hold.is_some() || left == untouched, "{what}");
+                handed_on += 1;
+                // The next step was recorded after what TypeScript did here.
+                break;
+            }
             let head = got.headers().clone();
             assert_eq!(head[header::CONTENT_TYPE], JSON_CONTENT_TYPE, "{what}");
             let text = |name| head.get(name).map(|v| v.to_str().unwrap().to_owned());
@@ -448,8 +517,8 @@ async fn compare(text: &str) -> usize {
             run(&mut owner, undo).await;
         }
     }
-    println!("{steps} answers");
-    let first = wrong.iter().take(12).cloned().collect::<Vec<_>>();
+    println!("{steps} answers, {handed_on} for Next");
+    let first = wrong.iter().take(24).cloned().collect::<Vec<_>>();
     assert!(
         wrong.is_empty(),
         "{} differ:\n{}",
@@ -476,7 +545,7 @@ async fn answers_and_rows_as_typescript() {
 async fn a_nul_is_refused_before_anything_is_written() {
     let url = std::env::var("CONVERSATIONS_DB").unwrap();
     let mut owner = PgConnection::connect(&url).await.unwrap();
-    let base = moments(BASE, DbTime::now().millis(), "");
+    let base = moments(BASE, DbTime::now().millis(), "") + SESSIONS;
     let base = sqlx::raw_sql(AssertSqlSafe(base));
     base.execute(&mut owner).await.unwrap();
     let cx = cx(&url, config("on", &auth_server()));

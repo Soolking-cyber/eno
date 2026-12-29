@@ -3,7 +3,11 @@
 //! One thread: GET reads it, DELETE hides it from the caller's own inbox. The open page asks every 15 seconds, so each read below stands
 //! behind the condition under which its answer is needed, and a poll with nothing unread writes nothing.
 //!
-//! ⛔ A message its sender took back, an account id, a phone number that is not the caller's own and the path of a private video never leave.
+//! Handed on to Next, before anything is written: a thread with a teacher, one with a visa case, one with the jobs desk, and a support thread
+//! that staff open. What these show the login of this service may not read. Everything else of a thread comes from functions that want a live
+//! session of the reader (`scripts/rust-login-threads.sql`).
+//!
+//! ⛔ A message its sender took back, an account id and a phone number that is not the caller's own never leave.
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::{
@@ -29,13 +33,12 @@ use eno_base::{
     last_seen::day_coarse,
     rental_check_desk_ids::RENTAL_DESK_SELLER_IDS,
     service_deal::{
-        DealKind, DealListing, DealRow, DealScope, DealState, confirms_left, deal_in_scope,
-        deal_requested, deal_state, may_review_service_deal, withdraw_until,
+        DealKind, DealListing, DealScope, DealState, LICENCE_HELD_NOTE, confirms_left,
+        deal_in_scope, deal_requested, deal_state, may_review_service_deal, withdraw_until,
     },
     storefront_avatar::storefront_avatar_url,
     support_thread::SUPPORT_SELLER_ID,
     taxonomy::takes_offers,
-    teachers_constants::TEACHER_LISTING_TYPE,
     teachers_job_dms_constants::JOBS_DESK_SELLER_ID,
     trade_loop::{SaleFacts, may_review_deal},
     utils::mask_email_handle,
@@ -47,76 +50,46 @@ use eno_core::{
     supabase_server_fetch::SupabaseHttp,
     thread_kind::{ThreadKind, thread_kind},
 };
-use eno_db::{BoxFuture, Db, DbError, DbTime, float15};
+use eno_db::{Db, DbError, DbTime, float15};
 use eno_guard::{ApiError, ClientIp, Json, code, exports};
 use eno_listings::{
-    partner_buy::partner_buy_url,
-    sale_loop::{SALE_FACTS_COLUMNS, SaleFactsRow},
-    service_deal_server::{
-        ThreadListingBits, deal_listing_compliance, read_deal_confirmation_soft,
-    },
+    partner_buy::partner_buy_url_from,
+    service_deal_server::{OwnDeal, read_own_deal},
 };
 use eno_messages::{
     chat_review::{ChatReviewContext, ReviewedListing, ReviewingBuyer, may_review_chat},
-    chat_review_server::{ThreadRef, read_chat_review_facts},
-    messages::{MessageRow, SerializedMessage, newest_messages, serialize_message},
+    chat_review_server::{ThreadRef, read_own_chat_review_facts},
+    messages::{MessageRow, SerializedMessage, own_messages, serialize_message},
     reaction_tally::TopReactions,
 };
 use eno_session::admin::{Caller, put_set_cookies};
-use eno_teachers::{
-    job_dms_consent::job_dm_consented,
-    share::{VideoShare, teacher_video_state},
-    writer_verified::{WriterVerified, writer_verified},
-};
 use eno_trust::{
     enforcement::messaging_gate,
     native_push::sync_badge_to_profile,
-    teachers_identity_mark::{MarkInput, mark_shown_on_card},
     user_blocks::{BlockState, block_state_between},
 };
 use js_compat::{json, text::utf16_slice, url::Query};
 use serde::Serialize;
 use serde_json::Value;
-use sqlx::{AssertSqlSafe, FromRow};
+use sqlx::FromRow;
 use uuid::Uuid;
 
 const PATH: &str = "/api/conversations/{id}";
 /// The newest messages of a thread; older ones are not sent.
-const MESSAGES: i64 = 200;
+const MESSAGES: i32 = 200;
 const NEW_ACCOUNT_MS: i64 = 30 * 86_400_000;
 const PARTNER_WELCOME: &str = "partner_welcome";
 const BADGE_LIMIT: Duration = Duration::from_secs(15);
 
-/// The e-Visa part of a thread that is bound to a case: `visaThreadContext`. Chat does not know visa (decision 60), so Next gives it. It
-/// holds public facts only, nothing of the applicant.
-pub trait VisaThreads: Send + Sync {
-    /// The value of `visa` in the answer, as it is.
-    fn context(&self, application_id: Uuid) -> BoxFuture<'_, Result<Value, Error>>;
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    mount(Arc::default(), to_next)
 }
 
-/// ⚠️ Without [`VisaThreads`] a thread with a visa case shows its cards as history, as TypeScript does when the look-up fails. Switch the
-/// route over with [`routes_with`] only.
-pub fn routes() -> Router<Cx> {
-    routes_with(Threads::default())
-}
-
-pub fn routes_with(threads: Threads) -> Router<Cx> {
-    mount(Arc::new(threads))
-}
-
-/// Only the DELETE.
-pub fn deletes() -> Router<Cx> {
-    let threads = Arc::new(Threads::default());
-    let delete = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Parts| {
-        delete(&threads, cx, id, request).await
-    };
-    Router::new().route(PATH, exports().delete(delete).done())
-}
-
-fn mount(threads: Arc<Threads>) -> Router<Cx> {
+fn mount(threads: Arc<Threads>, to_next: fn() -> Response) -> Router<Cx> {
     let for_delete = threads.clone();
     let delete = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Parts| {
-        delete(&for_delete, cx, id, request).await
+        delete(&for_delete, cx, id, request, to_next).await
     };
     let get = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Parts| {
         let query = Query::parse(request.uri.query().unwrap_or_default());
@@ -126,7 +99,11 @@ fn mount(threads: Arc<Threads>) -> Router<Cx> {
         let flags = ReadFlags::new(peek, is_on("opened"));
         let (reader, agent) = (threads.clone(), user_agent(&request.headers));
         let work = async move |cx: Cx, session: Arc<Caller>, me: Uuid| {
-            let person = Reader::Person { me, session };
+            let person = Reader {
+                me,
+                session: session.session_id().await,
+                staff: session.admin_by_claims().await,
+            };
             let db = cx.db.clone();
             // It goes on if the visitor leaves: the unread count and the bell are cleared together.
             let read = db.run_to_end(async move {
@@ -135,13 +112,19 @@ fn mount(threads: Arc<Threads>) -> Router<Cx> {
             });
             read.await.map(|thread| Json(thread).into_response())
         };
-        answer(&threads, &cx, &request, work).await
+        answer(&threads, &cx, &request, to_next, work).await
     };
     let route = exports().get(get).delete(delete).done();
     Router::new().route(PATH, route)
 }
 
-async fn delete(threads: &Threads, cx: Cx, id: String, request: Parts) -> Response {
+async fn delete(
+    threads: &Threads,
+    cx: Cx,
+    id: String,
+    request: Parts,
+    to_next: fn() -> Response,
+) -> Response {
     let headers = &request.headers;
     let work = async move |cx: Cx, session: Arc<Caller>, me: Uuid| {
         // ⛔ First: the tap waited five seconds for an undo, and the browser may have changed accounts by then.
@@ -154,7 +137,7 @@ async fn delete(threads: &Threads, cx: Cx, id: String, request: Parts) -> Respon
             .await
             .map(|()| StatusCode::NO_CONTENT.into_response())
     };
-    answer(threads, &cx, &request, work).await
+    answer(threads, &cx, &request, to_next, work).await
 }
 
 /// `auth: 'userId'`, then the work, then what a refusal says.
@@ -162,6 +145,7 @@ async fn answer(
     threads: &Threads,
     cx: &Cx,
     request: &Parts,
+    to_next: fn() -> Response,
     work: impl AsyncFnOnce(Cx, Arc<Caller>, Uuid) -> Result<Response, Refusal>,
 ) -> Response {
     let Some(session) = threads.session(cx, request).map(Arc::new) else {
@@ -173,6 +157,10 @@ async fn answer(
         Some(Err(_)) => Err(Error::Other("the account is no uuid".to_owned()).into()),
         Some(Ok(me)) => work(cx.clone(), session.clone(), me).await,
     };
+    // Nothing else is in that answer, for nginx would keep it beside that of Next.
+    if matches!(done, Err(Refusal::ByNext)) {
+        return to_next();
+    }
     let mut answer = done.unwrap_or_else(|refusal| {
         if let Refusal::Failed(error) = &refusal {
             let (path, method) = (request.uri.path(), request.method.as_str());
@@ -199,6 +187,8 @@ pub enum Refusal {
     /// No such thread, or one of the other site: the caller cannot tell which.
     NotFound,
     Forbidden,
+    /// Next answers it.
+    ByNext,
     Failed(Error),
 }
 
@@ -227,36 +217,19 @@ impl From<Refusal> for ApiError {
             Refusal::AccountChanged => Self::new(code!("account_changed"), StatusCode::CONFLICT),
             Refusal::NotFound => Self::new(code!("not_found"), StatusCode::NOT_FOUND),
             Refusal::Forbidden => Self::new(code!("forbidden"), StatusCode::FORBIDDEN),
-            Refusal::Failed(_) => Self::internal(),
+            Refusal::ByNext | Refusal::Failed(_) => Self::internal(),
         }
     }
 }
 
 /// Who reads.
-#[derive(Debug)]
-pub enum Reader {
-    Person {
-        me: Uuid,
-        session: Arc<Caller>,
-    },
-    /// A person's AI agent, from the MCP server. ⛔ Never from anything in a request.
-    Agent(Uuid),
-}
-
-impl Reader {
-    fn me(&self) -> Uuid {
-        match self {
-            Self::Person { me, .. } | Self::Agent(me) => *me,
-        }
-    }
-
-    /// Asks the auth server, and only for a person.
-    async fn is_admin(&self) -> bool {
-        match self {
-            Self::Person { session, .. } => session.admin().await.is_some(),
-            Self::Agent(_) => false,
-        }
-    }
+#[derive(Clone, Copy, Debug)]
+pub struct Reader {
+    pub me: Uuid,
+    /// The database compares it with those the auth server still has.
+    pub session: Option<Uuid>,
+    /// By the address in the token: enough to hand something on, never to show it.
+    pub staff: bool,
 }
 
 /// `?peek=1` looks without marking anything read. `?opened=1` comes once, when the page opens: it clears the bell of this thread even with
@@ -281,13 +254,12 @@ impl ReadFlags {
 /// The desks of "the eno team" without a listing. The support desk is none of them: it keeps its page.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "lowercase")]
-pub enum Desk {
+enum Desk {
     Rental,
     Jobs,
 }
 
-#[must_use]
-pub fn desk_of(seller_id: &str) -> Option<Desk> {
+fn desk_of(seller_id: &str) -> Option<Desk> {
     if RENTAL_DESK_SELLER_IDS.contains(&seller_id) {
         return Some(Desk::Rental);
     }
@@ -299,160 +271,123 @@ pub fn desk_of(seller_id: &str) -> Option<Desk> {
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Thread {
-    pub id: String,
-    pub me: Uuid,
+    id: String,
+    me: Uuid,
     /// The caller's own number, for "Send my number" to a partner.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub my_phone: Option<Option<String>>,
+    my_phone: Option<Option<String>>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub buy_url: Option<String>,
-    pub kind: Option<&'static str>,
+    buy_url: Option<String>,
+    kind: Option<&'static str>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub desk: Option<Desk>,
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub job_messages_on: Option<bool>,
+    desk: Option<Desk>,
     /// Only ever `true`.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub e_visa_product: Option<bool>,
-    pub i_am_seller: bool,
-    pub seller_is_partner: bool,
-    pub teacher: Option<Teacher>,
-    pub listing: Option<Listing>,
-    pub counterpart_seen: bool,
+    e_visa_product: Option<bool>,
+    i_am_seller: bool,
+    seller_is_partner: bool,
+    /// These three only a thread has that Next answers.
+    teacher: (),
+    listing: Option<Listing>,
+    counterpart_seen: bool,
     /// Before the first read: `counterpart_seen` speaks of the messages up to here.
-    pub seen_as_of: DbTime,
-    pub has_reviewed: bool,
-    pub may_review_sale: bool,
-    pub may_review_offer: bool,
+    seen_as_of: DbTime,
+    has_reviewed: bool,
+    may_review_sale: bool,
+    may_review_offer: bool,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub may_review_chat: Option<bool>,
+    may_review_chat: Option<bool>,
     #[serde(flatten)]
-    pub deal: DealKeys,
-    pub counterpart: Counterpart,
-    pub visa_application_id: Option<Uuid>,
-    pub visa: Option<Value>,
-    pub messages: Vec<Message>,
-    pub top_reactions: Vec<String>,
+    deal: DealKeys,
+    counterpart: Counterpart,
+    visa_application_id: (),
+    visa: (),
+    messages: Vec<Message>,
+    top_reactions: Vec<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub closed: Option<&'static str>,
-    pub notifications_cleared: u64,
-    pub open_cleared: bool,
+    closed: Option<&'static str>,
+    notifications_cleared: i64,
+    open_cleared: bool,
 }
 
 /// The buyer's keys or the seller's, or none.
 #[derive(Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct DealKeys {
+struct DealKeys {
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub may_review_service: Option<bool>,
+    may_review_service: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub deal_kind: Option<DealKind>,
+    deal_kind: Option<DealKind>,
     /// `pending`: the buyer has asked. `available`: the buyer may ask.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub deal_request: Option<&'static str>,
+    deal_request: Option<&'static str>,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub deal: Option<SellerDeal>,
+    deal: Option<SellerDeal>,
 }
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct SellerDeal {
-    pub kind: DealKind,
-    pub state: DealState,
-    pub confirms_left: i64,
+struct SellerDeal {
+    kind: DealKind,
+    state: DealState,
+    confirms_left: i64,
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub withdraw_until: Option<DbTime>,
+    withdraw_until: Option<DbTime>,
     /// Only ever `true`.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub requested: Option<bool>,
+    requested: Option<bool>,
 }
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Teacher {
-    pub shared: bool,
-    pub live: bool,
-    #[serde(flatten)]
-    pub for_teacher: Option<ForTeacher>,
-    /// For the school.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub teacher_identity_verified: Option<bool>,
-    pub video: Option<Video>,
-}
-
-/// ⛔ The teacher's own facts, for the teacher alone.
-#[derive(Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ForTeacher {
-    /// Who is writing. None where it could not be read.
-    pub writer_verified: Option<WriterVerified>,
-    pub has_phone: bool,
-    pub phone_shared: bool,
-}
-
-#[derive(Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Video {
-    pub available: bool,
-    pub share_on: bool,
-    pub shared: bool,
-    pub requested: bool,
-    pub ask_again: bool,
-}
-
-#[derive(Debug, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Listing {
-    pub id: String,
-    pub title: String,
+struct Listing {
+    id: String,
+    title: String,
     /// The first of the stored pictures, whatever stands there.
-    pub image: Value,
-    pub price: f64,
-    pub currency: String,
-    pub price_unit: String,
-    pub negotiable: bool,
-    pub listing_type: String,
-    pub availability_confirmed_at: Option<DbTime>,
-    pub status: String,
-    pub category_slug: String,
-    pub subcategory_slug: Option<String>,
+    image: Value,
+    price: f64,
+    currency: String,
+    price_unit: String,
+    negotiable: bool,
+    listing_type: String,
+    availability_confirmed_at: Option<DbTime>,
+    status: String,
+    category_slug: String,
+    subcategory_slug: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Counterpart {
-    pub name: String,
-    pub avatar_color: String,
-    pub avatar_url: Option<String>,
-    pub seller_id: Option<String>,
+struct Counterpart {
+    name: String,
+    avatar_color: String,
+    avatar_url: Option<String>,
+    seller_id: Option<String>,
     /// Whether the shop has a page to link.
-    pub storefront: bool,
-    pub trust: Option<Trust>,
-    pub locale: Option<String>,
+    storefront: bool,
+    trust: Option<Trust>,
+    locale: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Trust {
-    pub trust_score: i32,
-    pub trust_tier: String,
-    pub member_since_year: i32,
-    pub is_new: bool,
+struct Trust {
+    trust_score: i32,
+    trust_tier: String,
+    member_since_year: i32,
+    is_new: bool,
     /// ⛔ A day, never the moment.
-    pub last_seen_day: Option<String>,
+    last_seen_day: Option<String>,
 }
 
 #[derive(Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Message {
+struct Message {
     #[serde(flatten)]
-    pub message: SerializedMessage,
-    /// From the operator of the jobs desk. Only ever `true`, as the next.
+    message: SerializedMessage,
+    /// Written by eno itself: its links are drawn as links. Only ever `true`.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub from_desk: Option<bool>,
-    /// Written by eno itself: its links are drawn as links.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub from_eno: Option<bool>,
+    from_eno: Option<bool>,
 }
 
 fn only_true(yes: bool) -> Option<bool> {
@@ -461,20 +396,15 @@ fn only_true(yes: bool) -> Option<bool> {
 
 // ---- The rows.
 
+/// What the login reads itself: who is in the thread, and the shop's public part.
 #[derive(FromRow)]
 struct Convo {
     id: String,
     buyer_id: Uuid,
     seller_profile_id: Option<Uuid>,
-    buyer_unread: i32,
-    seller_unread: i32,
-    visa_application_id: Option<Uuid>,
     listing_id: Option<String>,
-    contact_shared: bool,
-    phone_shared: bool,
-    requested_at: Option<DbTime>,
-    shared_at: Option<DbTime>,
-    revoked_at: Option<DbTime>,
+    about_teacher: bool,
+    has_visa_case: bool,
     #[sqlx(flatten)]
     shop: Shop,
     owner_id: Option<Uuid>,
@@ -482,17 +412,6 @@ struct Convo {
     shop_color: String,
     shop_avatar: Option<String>,
     official_partner: bool,
-    owner_seen: Option<DbTime>,
-    owner_locale: Option<String>,
-    owner_avatar: Option<String>,
-    owner_type: Option<String>,
-    owner_email: Option<String>,
-    buyer_name: Option<String>,
-    buyer_email: Option<String>,
-    buyer_color: String,
-    buyer_avatar: Option<String>,
-    buyer_seen: Option<DbTime>,
-    buyer_locale: Option<String>,
 }
 
 /// What a shop's trust line needs.
@@ -506,25 +425,44 @@ struct Shop {
 }
 
 const CONVO: &str = r#"
-SELECT c.id, c."buyerProfileId" AS buyer_id, c."sellerProfileId" AS seller_profile_id, c."buyerUnread" AS buyer_unread,
-       c."sellerUnread" AS seller_unread, c."visaApplicationId" AS visa_application_id, c."listingId" AS listing_id,
-       cs.id IS NOT NULL AND cs."revokedAt" IS NULL AS contact_shared,
-       cs.id IS NOT NULL AND cs."revokedAt" IS NULL AND cs."phoneShared" AS phone_shared,
-       vs."requestedAt" AS requested_at, vs."sharedAt" AS shared_at, vs."revokedAt" AS revoked_at,
+SELECT c.id, c."buyerProfileId" AS buyer_id, c."sellerProfileId" AS seller_profile_id, c."listingId" AS listing_id,
+       coalesce(l."listingType" = 'teacher', false) AS about_teacher, public.has_visa_case(c.id) AS has_visa_case,
        s.id AS shop_id, s."trustScore" AS trust_score, s."trustTier" AS trust_tier, s."memberSince" AS member_since,
        s."reviewCount" AS review_count, s."ownerId" AS owner_id, s.name AS shop_name, s."avatarColor" AS shop_color,
-       s."avatarUrl" AS shop_avatar, s."officialPartner" AS official_partner,
-       o."lastSeenAt" AS owner_seen, o.locale AS owner_locale, o."avatarUrl" AS owner_avatar, o."accountType" AS owner_type,
-       o.email AS owner_email,
-       b."displayName" AS buyer_name, b.email AS buyer_email, b."avatarColor" AS buyer_color, b."avatarUrl" AS buyer_avatar,
-       b."lastSeenAt" AS buyer_seen, b.locale AS buyer_locale
-  FROM "Conversation" c
-  JOIN "Seller" s ON s.id = c."sellerId"
-  JOIN "Profile" b ON b.id = c."buyerProfileId"
-  LEFT JOIN "Profile" o ON o.id = s."ownerId"
-  LEFT JOIN "TeacherContactShare" cs ON cs."conversationId" = c.id
-  LEFT JOIN "TeacherVideoShare" vs ON vs."conversationId" = c.id
- WHERE c.id = $1"#;
+       s."avatarUrl" AS shop_avatar, s."officialPartner" AS official_partner
+  FROM "Conversation" c JOIN "Seller" s ON s.id = c."sellerId" LEFT JOIN "Listing" l ON l.id = c."listingId" WHERE c.id = $1"#;
+
+/// What only the two of a thread get, and of the listing what is not public.
+#[derive(FromRow)]
+struct Own {
+    buyer_unread: i32,
+    seller_unread: i32,
+    owner_seen: Option<DbTime>,
+    owner_locale: Option<String>,
+    owner_avatar: Option<String>,
+    owner_type: Option<String>,
+    /// The shop belongs to an account of the visa and trip desk, which takes no deals.
+    owner_is_desk: bool,
+    buyer_name: Option<String>,
+    buyer_email: Option<String>,
+    buyer_color: String,
+    buyer_avatar: Option<String>,
+    buyer_seen: Option<DbTime>,
+    buyer_locale: Option<String>,
+    compliance: Option<String>,
+    licence_held: bool,
+    sold_channel: Option<String>,
+    sold_to: Option<String>,
+    sale_confirmed_at: Option<DbTime>,
+    sale_declined_at: Option<DbTime>,
+    sale_history: Option<String>,
+    purchase_url: Option<String>,
+}
+
+const OWN: &str = r#"
+SELECT buyer_unread, seller_unread, owner_seen, owner_locale, owner_avatar, owner_type, owner_is_desk, buyer_name, buyer_email, buyer_color, buyer_avatar,
+       buyer_seen, buyer_locale, compliance, licence_held, sold_channel, sold_to, sale_confirmed_at, sale_declined_at, sale_history, purchase_url
+  FROM public.own_thread($1, $2, $3, $4)"#;
 
 #[derive(FromRow)]
 struct Anchor {
@@ -538,41 +476,20 @@ struct Anchor {
     listing_type: String,
     availability_confirmed_at: Option<DbTime>,
     verified: bool,
+    status: String,
     affiliate_url: Option<String>,
-    verification_notes: Option<String>,
     subcategory_slug: Option<String>,
-    identity_mark_notice: Option<String>,
     category_slug: String,
-    #[sqlx(flatten)]
-    facts: SaleFactsRow,
-    teacher_id: Option<Uuid>,
-    teacher_name: Option<String>,
-    teacher_status: Option<String>,
-    video_on_request: Option<bool>,
-    mark_on: Option<bool>,
-    mark_withdrawn_at: Option<DbTime>,
-    video_path: Option<String>,
-    has_phone: bool,
 }
 
 async fn anchor_of(db: &Db, listing_id: &str) -> Result<Option<Anchor>, DbError> {
-    let sql = format!(
+    let query = sqlx::query_as(
         r#"SELECT l.id, l.title, l.images, l.price, l.currency, l."priceUnit" AS price_unit, l.negotiable, l."listingType" AS listing_type,
-       l."availabilityConfirmedAt" AS availability_confirmed_at, l.verified, l."affiliateUrl" AS affiliate_url,
-       l."verificationNotes" AS verification_notes, l."subcategorySlug" AS subcategory_slug,
-       l."identityMarkNotice" AS identity_mark_notice, k.slug AS category_slug, {SALE_FACTS_COLUMNS},
-       t."profileId" AS teacher_id, t."fullName" AS teacher_name, t.status AS teacher_status, t."videoOnRequest" AS video_on_request,
-       t."identityMarkOn" AS mark_on, t."identityMarkWithdrawnAt" AS mark_withdrawn_at, p."videoPath" AS video_path,
-       coalesce(p.phone, '') <> '' AS has_phone
-  FROM "Listing" l
-  JOIN "Category" k ON k.id = l."categoryId"
-  LEFT JOIN "TeacherProfile" t ON t."listingId" = l.id
-  LEFT JOIN "TeacherPrivate" p ON p."teacherProfileId" = t.id
- WHERE l.id = $1"#
+       l."availabilityConfirmedAt" AS availability_confirmed_at, l.verified, l.status, l."affiliateUrl" AS affiliate_url,
+       l."subcategorySlug" AS subcategory_slug, k.slug AS category_slug
+  FROM "Listing" l JOIN "Category" k ON k.id = l."categoryId" WHERE l.id = $1"#,
     );
-    // Only a constant of ours is put in.
-    let query = sqlx::query_as(AssertSqlSafe(sql)).bind(listing_id);
-    Ok(query.fetch_optional(db).await?)
+    Ok(query.bind(listing_id).fetch_optional(db).await?)
 }
 
 /// The buyer's own shop.
@@ -587,33 +504,14 @@ async fn shop_of(db: &Db, owner: Uuid) -> Result<Option<Shop>, DbError> {
 }
 
 /// A read that fails counts as no review.
-async fn has_review(db: &Db, id: &str) -> bool {
-    sqlx::query_scalar(r#"SELECT EXISTS (SELECT 1 FROM "Review" WHERE "conversationId" = $1)"#)
+async fn has_review(db: &Db, id: &str, reader: &Reader) -> bool {
+    sqlx::query_scalar("SELECT public.own_thread_reviewed($1, $2, $3)")
         .bind(id)
+        .bind(reader.me)
+        .bind(reader.session)
         .fetch_one(db)
         .await
         .unwrap_or(false)
-}
-
-/// Whether the teacher's switch for job messages is on. ⚠️ A paused one is: the two quick replies under the pause note are the choice it asks
-/// for. A read that fails costs the teacher only those two; "STOP" can still be typed.
-async fn job_messages_on(db: &Db, teacher: Uuid) -> bool {
-    let row: Result<Option<(bool, Option<String>)>, _> = sqlx::query_as(
-        r#"SELECT "optIn", "noticeVersion" FROM "TeacherJobDmConsent" WHERE "profileId" = $1"#,
-    )
-    .bind(teacher)
-    .fetch_optional(db)
-    .await;
-    match row {
-        Ok(row) => {
-            row.is_some_and(|(opt_in, notice)| job_dm_consented(opt_in, notice.as_deref(), false))
-        }
-        Err(error) => {
-            let error = DbError::from(error);
-            tracing::error!(%error, "[conversations] job-messages switch read failed");
-            false
-        }
-    }
 }
 
 /// `JSON.parse(images || '[]')[0] ?? null`, and null where that throws.
@@ -632,7 +530,6 @@ fn first_image(images: &str) -> Value {
 /// What the thread route keeps while the server runs; one for the server.
 #[derive(Default)]
 pub struct Threads {
-    visa: Option<Arc<dyn VisaThreads>>,
     auth: OnceLock<Result<Option<SupabaseHttp>, String>>,
     scope: OnceLock<Result<EditionScope, String>>,
     top: TopReactions,
@@ -657,29 +554,20 @@ struct Side {
 struct Reading<'a> {
     cx: &'a Cx,
     scope: &'a EditionScope,
-    me: Uuid,
-    /// `me` as the rules compare it.
+    reader: &'a Reader,
+    /// The reader as the rules compare people.
     viewer: String,
     side: Side,
     convo: &'a Convo,
+    own: &'a Own,
     listing: Option<&'a Anchor>,
     kind: Option<ThreadKind>,
     desk: Option<Desk>,
-    /// The shop belongs to an account of the visa and trip desk, which takes no deals.
-    desk_storefront: bool,
     has_reviewed: bool,
     sale: Option<&'a SaleFacts>,
 }
 
 impl Threads {
-    #[must_use]
-    pub fn new(visa: Arc<dyn VisaThreads>) -> Self {
-        Self {
-            visa: Some(visa),
-            ..Self::default()
-        }
-    }
-
     /// None without a sign-in service: then nobody is signed in, as `getCurrentProfileId()` never throws.
     fn session(&self, cx: &Cx, request: &Parts) -> Option<Caller> {
         let Ok(Some(http)) = self.auth.get_or_init(|| SupabaseHttp::new(&cx.config)) else {
@@ -701,7 +589,7 @@ impl Threads {
         scope.as_ref().map_err(|error| Error::Other(error.clone()))
     }
 
-    /// GET. An agent's read is always a peek: it clears nothing, and does not tell the other side that the person has seen a message.
+    /// GET.
     ///
     /// # Errors
     /// See [`Refusal`]. When it failed the bell is as it was; the unread count may be cleared.
@@ -713,10 +601,6 @@ impl Threads {
         flags: ReadFlags,
         user_agent: Option<&str>,
     ) -> Result<Thread, Refusal> {
-        let flags = match reader {
-            Reader::Person { .. } => flags,
-            Reader::Agent(_) => ReadFlags::new(true, false),
-        };
         let mut cleared = false;
         let read = self.read_with(cx, reader, id, flags, user_agent, &mut cleared);
         let read = read.await;
@@ -725,7 +609,7 @@ impl Threads {
             #[cfg(test)]
             self.badges
                 .fetch_add(1, std::sync::atomic::Ordering::Relaxed);
-            let (own, me) = (cx.clone(), reader.me().to_string());
+            let (own, me) = (cx.clone(), reader.me.to_string());
             cx.db
                 .spawn_tracked("thread.badge", BADGE_LIMIT, async move {
                     sync_badge_to_profile(&own, &me).await;
@@ -747,7 +631,7 @@ impl Threads {
             return Err(Refusal::NotFound);
         }
         let db = &cx.db;
-        let me = reader.me();
+        let me = reader.me;
         let seen_as_of = DbTime::now();
         let convo: Option<Convo> = sqlx::query_as(CONVO).bind(id).fetch_optional(db).await?;
         let convo = convo.ok_or(Refusal::NotFound)?;
@@ -762,26 +646,40 @@ impl Threads {
             buyer: convo.buyer_id == me,
             seller: convo.seller_profile_id == Some(me),
         };
-        // Nobody owns the support desk, so its threads open to the admins. That gives no right to any other thread.
-        let support =
-            !side.buyer && !side.seller && shop_id == SUPPORT_SELLER_ID && reader.is_admin().await;
-        if !side.buyer && !side.seller && !support {
-            return Err(Refusal::Forbidden);
+        let desk = desk_of(shop_id);
+        if !side.buyer && !side.seller {
+            // Nobody owns the support desk: staff open its threads, and Next asks whether they are staff.
+            let desks = shop_id == SUPPORT_SELLER_ID && reader.staff;
+            return Err(if desks {
+                Refusal::ByNext
+            } else {
+                Refusal::Forbidden
+            });
         }
+        if convo.about_teacher || convo.has_visa_case || desk == Some(Desk::Jobs) {
+            return Err(Refusal::ByNext);
+        }
+        let own = async {
+            let own = sqlx::query_as(OWN).bind(id).bind(me).bind(reader.session);
+            let own = own.bind(scope.hidden_desk_owner_emails());
+            Ok::<Option<Own>, DbError>(own.fetch_optional(db).await?)
+        };
         let anchor = async {
             match &convo.listing_id {
                 Some(listing) => anchor_of(db, listing).await,
                 None => Ok(None),
             }
         };
-        let (listing, messages) =
-            tokio::try_join!(anchor, newest_messages(db, &convo.id, MESSAGES))?;
+        let messages = own_messages(db, &convo.id, me, reader.session, MESSAGES);
+        let (own, listing, messages) = tokio::try_join!(own, anchor, messages)?;
+        // The session ended since its token was made.
+        let own = own.ok_or(Refusal::SignedOut)?;
         let listing = listing.as_ref();
 
         let (mine, theirs) = if side.buyer {
-            (convo.buyer_unread, convo.seller_unread)
+            (own.buyer_unread, own.seller_unread)
         } else {
-            (convo.seller_unread, convo.buyer_unread)
+            (own.seller_unread, own.buyer_unread)
         };
         let clears = mine > 0 && !flags.peek;
         if clears {
@@ -789,7 +687,6 @@ impl Threads {
             *cleared = true;
         }
 
-        let desk = desk_of(shop_id);
         let buyers_shop = if side.buyer || desk.is_some() {
             None
         } else {
@@ -802,55 +699,46 @@ impl Threads {
             None => buyers_shop.as_ref(),
         };
         // Nobody links a shop that is gone. Its id stays, because the review of a past deal needs it.
-        let public = listing.is_some_and(|l| is_public_listing(l.verified, &l.facts.0.status));
+        let public = listing.is_some_and(|l| is_public_listing(l.verified, &l.status));
         let storefront = trust_source.is_some()
             && !(side.buyer
                 && shop_id != SUPPORT_SELLER_ID
                 && is_storefront_gone(db, shop_id, convo.owner_id, u64::from(public)).await?);
-        let counterpart = convo.counterpart(side.buyer, trust_source, storefront);
+        let counterpart = convo.counterpart(&own, side.buyer, trust_source, storefront);
 
-        let has_reviewed = side.buyer && has_review(db, id).await;
-        let sale = listing.filter(|_| side.buyer).map(|l| &l.facts.0);
+        let has_reviewed = side.buyer && has_review(db, id, reader).await;
+        let sale = listing.filter(|_| side.buyer).map(|l| own.sale(l));
+        let sale = sale.as_ref();
         let viewer = me.to_string();
         let may_review = |by_offer| {
             sale.is_some_and(|facts| may_review_deal(facts, Some(viewer.as_str()), by_offer))
         };
         let (may_review_sale, may_review_offer) = (may_review(false), may_review(true));
-        let visa = match convo.visa_application_id {
-            Some(application) => self.visa(application).await,
-            None => None,
-        };
         let kind = match listing {
             Some(l) => Some(thread_kind(db, &cx.config, Some(&l.id)).await),
             None => None,
         };
-        let owner_email = convo.owner_email.as_deref().unwrap_or_default();
-        let owner_email = js_compat::text::to_lower_case(owner_email);
         let reading = Reading {
             cx,
             scope,
-            me,
+            reader,
             viewer,
             side,
             convo: &convo,
+            own: &own,
             listing,
             kind,
             desk,
-            desk_storefront: scope.hidden_desk_owner_emails().contains(&owner_email),
             has_reviewed,
             sale,
         };
         let (deal, saw_deal_row) = reading.deal().await;
-        let block = if support {
-            BlockState::None
+        let other = if side.buyer {
+            convo.seller_profile_id
         } else {
-            let other = if side.buyer {
-                convo.seller_profile_id
-            } else {
-                Some(convo.buyer_id)
-            };
-            block_state_between(cx, Some(me), other).await?
+            Some(convo.buyer_id)
         };
+        let block = block_state_between(cx, Some(me), other).await?;
         let open = block == BlockState::None;
         // ⛔ Where a deal stands, the chat alone may no longer be rated: a poll that sees one takes back what the open said.
         let may_review_chat = if flags.opened && open {
@@ -859,12 +747,6 @@ impl Threads {
             None
         }
         .or(saw_deal_row.then_some(false));
-        let job_messages_on = if desk == Some(Desk::Jobs) && side.buyer {
-            Some(job_messages_on(db, convo.buyer_id).await)
-        } else {
-            None
-        };
-        let teacher = reading.teacher(open).await;
         let e_visa_product = only_true(reading.e_visa_product(user_agent));
         let my_phone = reading.my_phone(open, &messages).await;
         let buy_url = reading.buy_url(open).await;
@@ -877,11 +759,10 @@ impl Threads {
             buy_url,
             kind: kind.map(ThreadKind::as_str),
             desk,
-            job_messages_on,
             e_visa_product,
             i_am_seller: side.seller,
             seller_is_partner: convo.official_partner,
-            teacher,
+            teacher: (),
             listing: listing.map(Anchor::shown),
             counterpart_seen: theirs == 0,
             seen_as_of,
@@ -891,8 +772,8 @@ impl Threads {
             may_review_chat,
             deal,
             counterpart,
-            visa_application_id: convo.visa_application_id,
-            visa,
+            visa_application_id: (),
+            visa: (),
             top_reactions: self.top.get(db).await,
             closed: match block {
                 BlockState::None => None,
@@ -905,7 +786,7 @@ impl Threads {
 
         // Last, so that whoever gets an error keeps the bell.
         if flags.opened || clears {
-            match clear_bell(db, me, id, seen_as_of).await {
+            match clear_bell(db, reader, id, seen_as_of).await {
                 Ok(rows) => {
                     thread.notifications_cleared = rows;
                     thread.open_cleared = flags.opened;
@@ -917,19 +798,6 @@ impl Threads {
             }
         }
         Ok(thread)
-    }
-
-    /// ⛔ Never the end of a chat: without it the cards are history.
-    async fn visa(&self, application: Uuid) -> Option<Value> {
-        let context = match &self.visa {
-            Some(visa) => visa.context(application).await,
-            None => Err(Error::Other("nobody to ask for the visa part".to_owned())),
-        };
-        context
-            .inspect_err(|error| {
-                tracing::error!(%error, "[conversations] visa context failed");
-            })
-            .ok()
     }
 }
 
@@ -952,30 +820,49 @@ async fn mark_read(db: &Db, id: &str, buyer: bool) -> Result<(), Error> {
 }
 
 /// Every notice that leads to this thread, whatever its type, but none that came while the thread was being read.
-async fn clear_bell(db: &Db, me: Uuid, id: &str, until: DbTime) -> Result<u64, DbError> {
-    let done = sqlx::query(
-        r#"UPDATE "Notification" SET read = true
-            WHERE "recipientId" = $1 AND "conversationId" = $2 AND read = false AND "createdAt" <= $3"#,
-    )
-    .bind(me)
-    .bind(id)
-    .bind(until)
-    .execute(db.one_write())
-    .await?;
-    Ok(done.rows_affected())
+async fn clear_bell(db: &Db, reader: &Reader, id: &str, until: DbTime) -> Result<i64, DbError> {
+    let read = sqlx::query_scalar("SELECT public.read_thread_notices($1, $2, $3, $4)")
+        .bind(id)
+        .bind(reader.me)
+        .bind(reader.session)
+        .bind(until);
+    Ok(read.fetch_one(db.one_write()).await?)
+}
+
+impl Own {
+    /// `saleFacts(row)`, of which a buyer's rules look at no more than this. Whoever else bought it is somebody without a name.
+    fn sale(&self, listing: &Anchor) -> SaleFacts {
+        SaleFacts {
+            status: listing.status.clone(),
+            compliance_status: self.compliance.clone(),
+            sold_channel: self.sold_channel.clone(),
+            sold_to_profile_id: self.sold_to.clone(),
+            sold_at: None,
+            sale_price: None,
+            sale_confirmed_at: self.sale_confirmed_at,
+            sale_declined_at: self.sale_declined_at,
+            sale_buyer_history: self.sale_history.clone(),
+            sale_confirm_prompted_at: None,
+        }
+    }
+
+    fn notes(&self) -> Option<&'static str> {
+        self.licence_held.then_some(LICENCE_HELD_NOTE)
+    }
 }
 
 impl Convo {
     fn counterpart(
         &self,
+        own: &Own,
         i_am_buyer: bool,
         trust_source: Option<&Shop>,
         storefront: bool,
     ) -> Counterpart {
         let seen = if i_am_buyer {
-            self.owner_seen
+            own.owner_seen
         } else {
-            self.buyer_seen
+            own.buyer_seen
         };
         let trust = trust_source.map(|shop| Trust {
             trust_score: shop.trust_score,
@@ -987,7 +874,7 @@ impl Convo {
         });
         let seller_id = trust_source.map(|shop| shop.shop_id.clone());
         if i_am_buyer {
-            let owner = (self.owner_avatar.as_deref(), self.owner_type.as_deref());
+            let owner = (own.owner_avatar.as_deref(), own.owner_type.as_deref());
             let owner = self.owner_id.map(|_| owner);
             let avatar = storefront_avatar_url(self.shop_avatar.as_deref(), owner);
             return Counterpart {
@@ -997,41 +884,36 @@ impl Convo {
                 seller_id,
                 storefront,
                 trust,
-                locale: self.owner_locale.clone(),
+                locale: own.owner_locale.clone(),
             };
         }
-        let name = self.buyer_name.clone().filter(|name| !name.is_empty());
+        let name = own.buyer_name.clone().filter(|name| !name.is_empty());
         Counterpart {
             name: name
-                .or_else(|| mask_email_handle(self.buyer_email.as_deref()))
+                .or_else(|| mask_email_handle(own.buyer_email.as_deref()))
                 .unwrap_or_else(|| "Buyer".to_owned()),
-            avatar_color: self.buyer_color.clone(),
-            avatar_url: self.buyer_avatar.clone(),
+            avatar_color: own.buyer_color.clone(),
+            avatar_url: own.buyer_avatar.clone(),
             seller_id,
             storefront,
             trust,
-            locale: self.buyer_locale.clone(),
+            locale: own.buyer_locale.clone(),
         }
     }
 
     fn message(&self, row: &MessageRow, me: Uuid) -> Message {
-        let desk = desk_of(&self.shop.shop_id);
-        let by_desk = desk.is_some() && self.seller_profile_id == Some(row.sender_profile_id);
+        let by_desk = desk_of(&self.shop.shop_id).is_some()
+            && self.seller_profile_id == Some(row.sender_profile_id);
         let by_support =
             self.shop.shop_id == SUPPORT_SELLER_ID && row.sender_profile_id != self.buyer_id;
         Message {
             message: serialize_message(row, me),
-            from_desk: only_true(desk == Some(Desk::Jobs) && by_desk),
             from_eno: only_true(by_desk || by_support),
         }
     }
 }
 
 impl Anchor {
-    fn is_teacher(&self) -> bool {
-        self.listing_type == TEACHER_LISTING_TYPE
-    }
-
     fn shown(&self) -> Listing {
         Listing {
             id: self.id.clone(),
@@ -1043,7 +925,7 @@ impl Anchor {
             negotiable: takes_offers(self.negotiable, Some(&self.listing_type)),
             listing_type: self.listing_type.clone(),
             availability_confirmed_at: self.availability_confirmed_at,
-            status: self.facts.0.status.clone(),
+            status: self.status.clone(),
             category_slug: self.category_slug.clone(),
             subcategory_slug: self.subcategory_slug.clone(),
         }
@@ -1070,9 +952,9 @@ impl Reading<'_> {
             listing: Some(DealListing {
                 listing_type: Some(&listing.listing_type),
                 category_slug: Some(&listing.category_slug),
-                compliance_status: listing.facts.0.compliance_status.as_deref(),
+                compliance_status: self.own.compliance.as_deref(),
                 verified: Some(listing.verified),
-                verification_notes: listing.verification_notes.as_deref(),
+                verification_notes: self.own.notes(),
                 affiliate_url: listing.affiliate_url.as_deref(),
             }),
             thread_kind: self.kind.map(ThreadKind::as_str),
@@ -1086,32 +968,50 @@ impl Reading<'_> {
         if kind_here.is_none() && self.has_reviewed {
             return none;
         }
-        let row = read_deal_confirmation_soft(&self.cx.db, &self.convo.id).await;
-        let keys = self.buyer_deal(listing, row.as_ref(), scope, kind_here);
-        (keys.await, row.is_some())
+        let deal = self.own_deal().await;
+        let keys = self.buyer_deal(deal.as_ref(), scope, kind_here);
+        (keys, deal.is_some())
+    }
+
+    /// The chat is asked every few seconds: it must not fail because of a review button.
+    async fn own_deal(&self) -> Option<OwnDeal> {
+        let (db, reader) = (&self.cx.db, self.reader);
+        let deal = read_own_deal(db, &self.convo.id, reader.me, reader.session).await;
+        deal.unwrap_or_else(|error| {
+            tracing::error!(%error, "[service-deal] deal read failed");
+            None
+        })
     }
 
     /// ⛔ Once there is a deal its row decides, not what the listing is today: a seller cannot hide the buyer's card by changing the type.
-    async fn buyer_deal(
+    fn buyer_deal(
         &self,
-        listing: &Anchor,
-        row: Option<&DealRow>,
+        deal: Option<&OwnDeal>,
         scope: Option<DealKind>,
         kind_here: Option<DealKind>,
     ) -> DealKeys {
+        let row = deal.map(|deal| &deal.row);
         let row_kind = row.and_then(|row| DealKind::parse(&row.kind));
         let purchase = scope.filter(|_| !self.has_reviewed);
         let Some(shown) = row_kind.or(kind_here).or(purchase) else {
             return DealKeys::default();
         };
-        let may_review = match row.filter(|_| row_kind.is_some() && !self.has_reviewed) {
-            Some(row) => self.may_review_service(listing, row).await,
-            None => false,
-        };
+        let reviewable = deal.filter(|_| row_kind.is_some() && !self.has_reviewed);
+        // Only a take-down of the deal's own listing closes the card.
+        let may_review = reviewable.is_some_and(|deal| {
+            may_review_service_deal(
+                Some(&deal.row),
+                Some(&self.viewer),
+                &self.convo.shop.shop_id,
+                deal.compliance.as_deref(),
+                DbTime::now(),
+            )
+            .is_ok()
+        });
         let shop_owner = self.convo.owner_id;
         let claimed = self.convo.seller_profile_id.is_some()
             && shop_owner == self.convo.seller_profile_id
-            && !self.desk_storefront;
+            && !self.own.owner_is_desk;
         let request = if self.has_reviewed {
             None
         } else if deal_requested(row) {
@@ -1134,39 +1034,15 @@ impl Reading<'_> {
         }
     }
 
-    /// Only a take-down of the deal's own listing closes the card.
-    async fn may_review_service(&self, listing: &Anchor, row: &DealRow) -> bool {
-        let here = ThreadListingBits {
-            id: listing.id.clone(),
-            compliance_status: listing.facts.0.compliance_status.clone(),
-            verified: Some(listing.verified),
-            verification_notes: listing.verification_notes.clone(),
-        };
-        match deal_listing_compliance(&self.cx.db, &row.listing_id, Some(&here)).await {
-            Ok(compliance) => may_review_service_deal(
-                Some(row),
-                Some(&self.viewer),
-                &self.convo.shop.shop_id,
-                compliance.as_deref(),
-                DbTime::now(),
-            )
-            .is_ok(),
-            Err(error) => {
-                tracing::error!(%error, "[conversations] deal listing read failed");
-                false
-            }
-        }
-    }
-
     /// The seller's control: shown where a confirmation would be taken, or where the deal already has a state.
     async fn seller_deal(&self, scope: Option<DealKind>, kind_here: Option<DealKind>) -> DealKeys {
-        let row = read_deal_confirmation_soft(&self.cx.db, &self.convo.id).await;
-        let row = row.as_ref();
+        let deal = self.own_deal().await;
+        let row = deal.as_ref().map(|deal| &deal.row);
         let row_kind = row.and_then(|row| DealKind::parse(&row.kind));
         let Some(kind) = row_kind.or(kind_here) else {
             return DealKeys::default();
         };
-        let reviewed = has_review(&self.cx.db, &self.convo.id).await;
+        let reviewed = has_review(&self.cx.db, &self.convo.id, self.reader).await;
         let state = deal_state(row, reviewed);
         let requested = deal_requested(row);
         // A purchase only at the buyer's word, and a request only as what the buyer asked for.
@@ -1175,7 +1051,7 @@ impl Reading<'_> {
         let as_asked = !requested || row_kind.is_some() && row_kind == scope;
         let confirmable = as_asked
             && (kind_here.is_some() || purchase_asked)
-            && (row.is_some() || !self.desk_storefront);
+            && (row.is_some() || !self.own.owner_is_desk);
         let shown = confirmable || state != DealState::None;
         DealKeys {
             deal: shown.then(|| SellerDeal {
@@ -1194,7 +1070,7 @@ impl Reading<'_> {
     async fn may_review_chat(&self) -> Option<bool> {
         let listing = self.ordinary()?;
         let arises =
-            self.side.buyer && !self.side.seller && !self.desk_storefront && !self.has_reviewed;
+            self.side.buyer && !self.side.seller && !self.own.owner_is_desk && !self.has_reviewed;
         if !arises {
             return None;
         }
@@ -1209,16 +1085,17 @@ impl Reading<'_> {
         let convo = self.convo;
         let thread = ThreadRef {
             conversation_id: &convo.id,
-            buyer_profile_id: self.me,
+            buyer_profile_id: self.reader.me,
             seller_profile_id: convo.seller_profile_id,
             seller_id: &convo.shop.shop_id,
             listing_id: Some(&listing.id),
         };
-        let facts = read_chat_review_facts(self.cx, self.scope, &thread).await?;
+        let facts =
+            read_own_chat_review_facts(self.cx, self.scope, &thread, self.reader.session).await?;
         let Some(created_at) = facts.buyer_created_at else {
             return Ok(false);
         };
-        let suspended = messaging_gate(&self.cx.db, self.me).await?.is_some();
+        let suspended = messaging_gate(&self.cx.db, self.reader.me).await?.is_some();
         let context = ChatReviewContext {
             actor_profile_id: self.viewer.clone(),
             buyer_profile_id: Some(convo.buyer_id.to_string()),
@@ -1226,9 +1103,9 @@ impl Reading<'_> {
             thread_kind: ThreadKind::Listing.as_str().to_owned(),
             eno_desk: facts.eno_desk,
             listing: Some(ReviewedListing {
-                compliance_status: listing.facts.0.compliance_status.clone(),
+                compliance_status: self.own.compliance.clone(),
                 verified: Some(listing.verified),
-                verification_notes: listing.verification_notes.clone(),
+                verification_notes: self.own.notes().map(str::to_owned),
             }),
             seller_first_reply_at: facts.seller_first_reply_at,
             buyer_messages: facts.buyer_messages,
@@ -1246,77 +1123,6 @@ impl Reading<'_> {
             now: DbTime::now(),
         };
         Ok(may_review_chat(&context).is_ok())
-    }
-
-    /// ⛔ In a thread closed by a block the school learns nothing the teacher shares. The teacher keeps both switches, so that a share made
-    /// before can still be taken back.
-    async fn teacher(&self, open: bool) -> Option<Teacher> {
-        let listing = self.listing.filter(|l| l.is_teacher())?;
-        let convo = self.convo;
-        let for_teacher = if self.side.seller {
-            let writer = writer_verified(&self.cx.db, &convo.buyer_id.to_string()).await;
-            Some(ForTeacher {
-                writer_verified: writer.ok(),
-                has_phone: listing.has_phone,
-                phone_shared: convo.phone_shared,
-            })
-        } else {
-            None
-        };
-        let identity = if self.side.buyer {
-            Some(open && self.identity_mark(listing).await)
-        } else {
-            None
-        };
-        let live = listing.facts.0.status == "active"
-            && listing.verified
-            && listing.teacher_status.as_deref() == Some("live");
-        let closed_to_school = self.side.buyer && !open;
-        let share = VideoShare {
-            requested_at: convo.requested_at,
-            shared_at: convo.shared_at,
-            revoked_at: convo.revoked_at,
-        };
-        let video = (!closed_to_school).then(|| {
-            let state = teacher_video_state(
-                Some(&share),
-                listing.video_on_request,
-                listing.video_path.as_deref(),
-                live,
-                DbTime::now().millis(),
-            );
-            Video {
-                available: state.available,
-                share_on: state.share_on,
-                shared: state.shared,
-                requested: state.requested,
-                ask_again: state.ask_again,
-            }
-        });
-        Some(Teacher {
-            shared: !closed_to_school && convo.contact_shared,
-            live,
-            for_teacher,
-            teacher_identity_verified: identity,
-            video,
-        })
-    }
-
-    /// "Identity verified" about the teacher. The value cached on the listing only saves the read. False when the read fails.
-    async fn identity_mark(&self, listing: &Anchor) -> bool {
-        let Some(profile_id) = listing.teacher_id else {
-            return false;
-        };
-        let mark = MarkInput {
-            profile_id,
-            full_name: listing.teacher_name.clone(),
-            identity_mark_on: listing.mark_on.unwrap_or_default(),
-            identity_mark_withdrawn_at: listing.mark_withdrawn_at,
-        };
-        let card = listing.identity_mark_notice.as_deref();
-        mark_shown_on_card(&self.cx.db, &mark, card, DbTime::now())
-            .await
-            .unwrap_or(false)
     }
 
     /// The App Store switch `ios-hide-visa`: in the iPhone app a chat about a partner's e-Visa is read-only for the applicant.
@@ -1340,8 +1146,9 @@ impl Reading<'_> {
             return None;
         }
         let phone: Result<Option<Option<String>>, _> =
-            sqlx::query_scalar(r#"SELECT phone FROM "Profile" WHERE id = $1"#)
-                .bind(self.me)
+            sqlx::query_scalar("SELECT phone FROM public.own_account($1, $2)")
+                .bind(self.reader.me)
+                .bind(self.reader.session)
                 .fetch_optional(&self.cx.db)
                 .await;
         Some(phone.map(Option::flatten).unwrap_or_else(|error| {
@@ -1365,7 +1172,13 @@ impl Reading<'_> {
                     Some(convo.official_partner),
                 )
         })?;
-        let url = partner_buy_url(&self.cx.db, self.scope, Some(&listing.id)).await;
+        let url = partner_buy_url_from(
+            &self.cx.db,
+            self.scope,
+            &listing.id,
+            self.own.purchase_url.clone(),
+        )
+        .await;
         url.unwrap_or_else(|error| {
             tracing::error!(%error, op = "thread.buyUrl");
             None
