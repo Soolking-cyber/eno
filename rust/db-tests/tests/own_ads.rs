@@ -157,23 +157,101 @@ async fn a_person_reads_the_ads_of_their_own_shop() {
     run(CLEAR.map(str::to_owned)).await;
 }
 
+/// What the feed shows of an ad (`scripts/db-gate/grants.toml`).
+const OPEN: [(&str, &str); 2] = [
+    (
+        "ListingAd",
+        "id listingId creativeId status startsAt endsAt",
+    ),
+    (
+        "AdCreative",
+        "id status advertiserName headline body imageUrl clickUrl reviewModel",
+    ),
+];
+
+fn code_of(error: sqlx::Error) -> String {
+    let code = error.as_database_error().and_then(|e| e.code());
+    code.expect("a refusal of the database").into_owned()
+}
+
 /// Past the service, with its own login.
 async fn what_the_login_itself_may_ask() {
     let login = PgConnection::connect(&common::url("eno_rust"));
     let mut db = login.await.expect("login");
+    // The feed shows the ads that run: of the two tables these columns, and nothing else of any.
+    for (table, open) in OPEN {
+        let columns: Vec<String> = sqlx::query_scalar(
+            "SELECT attname::text FROM pg_attribute WHERE attrelid = $1::regclass AND attnum > 0 AND NOT attisdropped",
+        )
+        .bind(format!("\"{table}\""))
+        .fetch_all(&mut db)
+        .await
+        .expect("columns");
+        let open: Vec<&str> = open.split_whitespace().collect();
+        assert!(open.iter().all(|name| columns.iter().any(|c| c == name)));
+        for column in &columns {
+            let sql = format!(r#"SELECT count("{column}") FROM "{table}""#);
+            let read = sqlx::query(sqlx::AssertSqlSafe(sql)).execute(&mut db).await;
+            let code = read.err().map(code_of);
+            let want = (!open.contains(&column.as_str())).then(|| "42501".to_owned());
+            assert_eq!(code, want, "{table}.{column}");
+        }
+    }
     for closed in [
-        // The feed shows ads that run, and not whose they are or what they cost.
-        r#"SELECT count("sellerId") FROM "ListingAd""#,
-        r#"SELECT count(amount) FROM "ListingAd""#,
-        r#"SELECT count(impressions) FROM "ListingAd""#,
-        r#"UPDATE "ListingAd" SET status = 'active'"#,
+        r#"SELECT count(*) FROM "AdStat""#,
         r#"SELECT count("adId") FROM "AdStat""#,
-        r#"SELECT count("legalName") FROM "AdCreative""#,
+        r#"UPDATE "ListingAd" SET status = 'active'"#,
+        r#"UPDATE "AdCreative" SET status = 'approved'"#,
     ] {
         let refused = sqlx::query(closed).execute(&mut db).await;
-        let refused = refused.expect_err(closed);
-        let code = refused.as_database_error().and_then(|e| e.code());
-        assert_eq!(code.as_deref(), Some("42501"), "{closed}");
+        assert_eq!(code_of(refused.expect_err(closed)), "42501", "{closed}");
+    }
+    // Neither the others nor how many there are.
+    let copy = |table: &str, of: &str, id: &str, change: &str| {
+        format!(
+            r#"INSERT INTO "{table}" SELECT r.* FROM "{table}" t, jsonb_populate_record(t, '{{"id": "own-{id}", {change}}}') r WHERE t.id = '{of}'"#
+        )
+    };
+    let mut hidden: Vec<String> = ["pending", "unknown", "review", "ended", "paused", "removed"]
+        .map(|status| {
+            let change = format!(
+                r#""status": "{status}", "paymentId": "own-{status}", "authNonce": "own-{status}""#
+            );
+            copy("ListingAd", "own-alphamark-ad", status, &change)
+        })
+        .into();
+    let past =
+        r#""endsAt": "2026-01-01T00:00:00", "paymentId": "own-past", "authNonce": "own-past""#;
+    hidden.push(copy("ListingAd", "own-alphamark-ad", "past", past));
+    for status in ["rejected", "removed", "pending"] {
+        let change = format!(r#""status": "{status}", "contentHash": "own-{status}""#);
+        hidden.push(copy(
+            "AdCreative",
+            "own-alphamark-creative",
+            status,
+            &change,
+        ));
+    }
+    run(hidden).await;
+    for (table, seen) in [
+        ("ListingAd", ["own-alphamark-ad", "own-betamark-ad"]),
+        (
+            "AdCreative",
+            ["own-alphamark-creative", "own-betamark-creative"],
+        ),
+    ] {
+        let sql = format!(r#"SELECT id FROM "{table}" WHERE id LIKE 'own-%' ORDER BY id"#);
+        let ids: Vec<String> = sqlx::query_scalar(sqlx::AssertSqlSafe(sql))
+            .fetch_all(&mut db)
+            .await
+            .expect("ids");
+        assert_eq!(ids, seen, "{table}");
+        let sql = format!(r#"SELECT count(*) FROM "{table}" WHERE id LIKE 'own-%'"#);
+        let count: i64 = sqlx::query_scalar(sqlx::AssertSqlSafe(sql))
+            .fetch_one(&mut db)
+            .await
+            .expect("count");
+        assert_eq!(count, 2, "{table}");
     }
     // Somebody else's session opens nothing, nor does none.
     let theirs = format!("'{}'", session_id(BETA, 1));

@@ -249,7 +249,7 @@ select = ["id", "slug", "name", "normalized", "status",
 # /api/listings: the one paid ad of a first page, and what an advertiser's own card shows. Not who paid, how much, or a review's reasons.
 [tables.ListingAd]
 select = ["id", "listingId", "creativeId", "status", "startsAt", "endsAt"]
-select_if = "(status = 'active'::text)"
+select_if = "((status = 'active'::text) AND (\"endsAt\" > (now() AT TIME ZONE 'utc'::text)))"
 
 [tables.AdCreative]
 select = ["id", "status", "advertiserName", "headline", "body", "imageUrl", "clickUrl", "reviewModel"]
