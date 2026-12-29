@@ -135,8 +135,8 @@ async fn row(id: &str) -> Value {
 
 /// Taken out, as Next does.
 async fn notes() -> Value {
-    let taken = "WITH gone AS (DELETE FROM kv_store WHERE key LIKE 'listing-note:%' RETURNING value, expires_at)
-                 SELECT coalesce(jsonb_agg(value ORDER BY expires_at), '[]') FROM gone";
+    let taken = "WITH gone AS (DELETE FROM listing_note RETURNING note, id)
+                 SELECT coalesce(jsonb_agg(note ORDER BY id), '[]') FROM gone";
     let mut db = common::owner().await;
     sqlx::query_scalar(taken)
         .fetch_one(&mut db)
@@ -144,7 +144,7 @@ async fn notes() -> Value {
         .expect("notes")
 }
 
-const CLEAR: &str = r#"DELETE FROM kv_store WHERE key LIKE 'listing-note:%'; DELETE FROM "Report" WHERE id LIKE 'down-%';
+const CLEAR: &str = r#"DELETE FROM listing_note; DELETE FROM "Report" WHERE id LIKE 'down-%';
     DELETE FROM "Listing" WHERE id LIKE 'down-%'; DELETE FROM "Seller" WHERE id LIKE 'down-%';
     DELETE FROM "Profile" WHERE email LIKE '%@down.example.test'"#;
 

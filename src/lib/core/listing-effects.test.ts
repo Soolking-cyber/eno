@@ -1,18 +1,25 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 
 const { h, say } = vi.hoisted(() => {
-  const h = { notes: new Map<string, unknown>(), said: [] as unknown[][], afters: [] as Array<() => unknown>, status: 'sold', broken: '', away: false }
+  const h = { notes: new Map<string, unknown>(), said: [] as unknown[][], afters: [] as Array<() => unknown>, status: 'sold', broken: '', away: false, table: true, told: new Set<string>() }
   return { h, say: (what: string) => async (...args: unknown[]) => { h.said.push([what, ...args]) } }
 })
 vi.mock('server-only', () => ({}))
 vi.mock('next/server', () => ({ after: (fn: () => unknown) => { h.afters.push(fn) } }))
 vi.mock('@/lib/db', () => ({ db: {
-  $queryRaw: async () => [...h.notes].map(([key, value]) => ({ key, value })),
-  $executeRaw: async (_: unknown, key: string) => Number(h.notes.delete(key)),
+  $queryRaw: async (sql: TemplateStringsArray, again: boolean) => (sql[0].includes('to_regclass') ? [{ yes: h.table }]
+    : [...h.notes].map(([id, note]) => ({ id, note, told: h.told.has(id) })).filter((n) => again || !n.told)),
+  $executeRaw: async (sql: TemplateStringsArray, id: string) => {
+    if (sql[0].includes('SET told')) return Number(!h.told.has(id) && !!h.told.add(id))
+    return sql[0].includes('written <') ? 0 : Number(h.notes.delete(id))
+  },
   listing: { findUnique: async () => (h.status ? { status: h.status } : null) },
 } }))
 vi.mock('@/lib/brand', () => ({ bumpBrandCount: say('brand') }))
-vi.mock('@/lib/listing-index', () => ({ reindexListing: async (id: string) => { if (h.away) throw new Error('away'); h.said.push(['index', id]) }, removeFromIndex: say('unindex') }))
+vi.mock('@/lib/listing-index', () => {
+  const orThrow = (what: string) => async (id: string) => { if (h.away) throw new Error('away'); h.said.push([what, id]) }
+  return { reindexListing: say('index'), removeFromIndex: say('unindex'), reindexListingOrThrow: orThrow('index'), removeFromIndexOrThrow: orThrow('unindex') }
+})
 vi.mock('@/lib/log', () => ({ logError: (_: unknown, about: { op: string }) => { h.said.push(['error', about.op]) } }))
 vi.mock('@/lib/revalidate-lang', () => ({ revalidatePublicPath: (path: string) => { if (path === h.broken) throw new Error('broken'); h.said.push(['page', path]) } }))
 vi.mock('@/lib/webhooks', () => ({ dispatchListingEvent: say('webhook') }))
@@ -21,7 +28,7 @@ import { listingChanged, takeListingNotes, type ListingChange } from './listing-
 
 const later = async () => { for (const run of h.afters.splice(0)) await run() }
 const all = () => h.said.splice(0)
-beforeEach(() => { h.notes.clear(); Object.assign(h, { said: [], afters: [], status: 'sold', broken: '', away: false }) })
+beforeEach(() => { h.notes.clear(); Object.assign(h, { said: [], afters: [], status: 'sold', broken: '', away: false, table: true, told: new Set() }) })
 
 const DOWN = [['page', '/listings/l1'], ['page', '/'], ['index', 'l1'], ['webhook', 'listing.status_changed', 'l1', undefined, { status: 'sold' }]]
 const CHANGES: Array<[string, ListingChange, unknown[][]]> = [
@@ -38,15 +45,15 @@ it.each(CHANGES)('%s: the same after a write here and from a note', async (_, ch
   listingChanged(change)
   await later()
   expect(all()).toEqual(expected)
-  h.notes.set('listing-note:1', change)
+  h.notes.set('1', change)
   expect(await takeListingNotes()).toBe(1)
   await later()
-  expect(all()).toEqual(expected)
+  expect(all().sort()).toEqual([...expected].sort())
   expect(h.notes.size).toBe(0)
 })
 
-it('keeps the note until the pages and the index are done, and tells the shop once although two runs met', async () => {
-  h.notes.set('listing-note:1', CHANGES[0][1])
+it('keeps the note until all is done, and tells the shop once although two runs met', async () => {
+  h.notes.set('1', CHANGES[0][1])
   await takeListingNotes()
   expect(h.notes.size).toBe(1) // a server that ends here leaves it to the next run
   await takeListingNotes()
@@ -54,13 +61,18 @@ it('keeps the note until the pages and the index are done, and tells the shop on
   expect(all().filter(([what]) => what === 'webhook')).toHaveLength(1)
 })
 
-it('keeps the note, and says nothing yet, while the index cannot be mended', async () => {
-  h.notes.set('listing-note:1', CHANGES[0][1])
+it('tells the shop although the index cannot be mended; only the hourly job tries that again, and nothing else', async () => {
+  h.notes.set('1', CHANGES[0][1])
   h.away = true
   await takeListingNotes()
   await later()
-  expect(all()).toEqual([['page', '/listings/l1'], ['page', '/'], ['error', 'listings.note']])
-  expect(h.notes.size).toBe(1)
+  expect(all()).toEqual([['page', '/listings/l1'], ['page', '/'], DOWN[3], ['error', 'listings.note']])
+  h.away = false
+  expect(await takeListingNotes()).toBe(0)
+  expect(await takeListingNotes({ again: true })).toBe(1)
+  await later()
+  expect(all()).toEqual([['index', 'l1']])
+  expect(h.notes.size).toBe(0)
 })
 
 it.each([['active', []], ['removed', []], ['', []], ['hidden', ['hidden']]])('a note that comes late, when the listing is %s by now', async (status, told) => {
@@ -80,4 +92,11 @@ it('leaves a note whose page was not refreshed, or that it cannot read, says so,
   await later()
   expect(all()).toEqual([['error', 'listings.note'], ['error', 'listings.note'], ['page', '/listings/l3'], ['index', 'l3']])
   expect([...h.notes.keys()]).toEqual(['1', '2'])
+})
+
+it('has nothing to take before the table is there', async () => {
+  h.notes.set('1', CHANGES[0][1])
+  h.table = false
+  expect(await takeListingNotes()).toBe(0)
+  expect(h.afters).toHaveLength(0)
 })

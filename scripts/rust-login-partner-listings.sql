@@ -6,7 +6,19 @@
 --
 --   psql "$DIRECT_URL" -X -v ON_ERROR_STOP=1 --single-transaction -f scripts/rust-login-partner-listings.sql     as postgres, before `role.mjs --apply`
 --
--- After rust-login-partner-writes.sql and rate-limit-pg.mjs. Idempotent. Prisma does not know them.
+-- After rust-login-partner-writes.sql. Idempotent, and it only adds. Prisma does not know them.
+
+-- What Next has still to do about a listing that was changed here. A logged table of its own: kv_store does not survive a crash, and is swept.
+-- Rows are few and short-lived, and name no person. Only the owner may read or write it: the functions below, and Next.
+CREATE TABLE IF NOT EXISTS public.listing_note (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  note jsonb NOT NULL,
+  written timestamptz NOT NULL DEFAULT clock_timestamp(),
+  told boolean NOT NULL DEFAULT false   -- the shop's webhooks; what is left is the search index
+);
+ALTER TABLE public.listing_note ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON public.listing_note FROM PUBLIC, anon, authenticated, service_role;
+REVOKE ALL ON SEQUENCE public.listing_note_id_seq FROM PUBLIC, anon, authenticated, service_role;
 
 -- Whether a listing is a teacher's profile: a public page says so. Asked before a request is counted, because Next answers those (eno-server:
 -- down_split.rs).
@@ -40,7 +52,7 @@ BEGIN
      WHERE x.id = listing;
     note := jsonb_build_object('kind', 'down', 'id', listing, 'status', wanted, 'wasActive', l.status = 'active');
   END IF;
-  INSERT INTO public.kv_store (key, value, expires_at) VALUES ('listing-note:' || gen_random_uuid(), note, clock_timestamp() + interval '7 days');
+  INSERT INTO public.listing_note (note) VALUES (note);
   RETURN 'ok';
 END $$;
 
@@ -86,8 +98,7 @@ BEGIN
     encode(sha256(convert_to(coalesce(prev, '') || '|{"action":"listing.removed","actorId":' || to_json(actor) || ',"actorIp":null,"actorType":"user","detail":'
       || detail || ',"legalBasis":"ecommerceLaw","occurredAt":"' || to_char(at, 'YYYY-MM-DD"T"HH24:MI:SS.MS"Z"') || '","subjectId":' || to_json(listing)
       || ',"subjectType":"listing"}', 'UTF8')), 'hex'));
-  INSERT INTO public.kv_store (key, value, expires_at) VALUES ('listing-note:' || gen_random_uuid(),
-    jsonb_build_object('kind', 'deleted', 'id', listing, 'sellerId', shop, 'brandSlug', nullif(l."brandSlug", '')), clock_timestamp() + interval '7 days');
+  INSERT INTO public.listing_note (note) VALUES (jsonb_build_object('kind', 'deleted', 'id', listing, 'sellerId', shop, 'brandSlug', nullif(l."brandSlug", '')));
   RETURN 'deleted';
 END $$;
 

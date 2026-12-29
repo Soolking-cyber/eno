@@ -51,16 +51,22 @@ async function excludedFromIndex(listing: { id: string; sellerId: string }): Pro
 // document that is already in the index (from a build that predates this guard, or from the
 // backfill route) is actively deleted the next time its listing is touched.
 export async function reindexListing(id: string): Promise<void> {
-  if (!vertexConfigured()) return
-  try {
-    const l = await db.listing.findUnique({ where: { id }, include: { category: true, seller: true } })
-    if (l && l.verified && l.status === 'active' && !(await excludedFromIndex(l))) await upsertListingDocument(listingToDoc(l))
-    else await deleteListingDocument(id)
-  } catch (e) { console.error('[listing-index] reindex', id, e) }
+  try { await reindexListingOrThrow(id) } catch (e) { console.error('[listing-index] reindex', id, e) }
 }
 
 // Delete-only, so it needs no desk check: removing a document can never leak one.
 export async function removeFromIndex(id: string): Promise<void> {
+  try { await removeFromIndexOrThrow(id) } catch (e) { console.error('[listing-index] remove', id, e) }
+}
+
+/** For a caller that tries again when it fails (src/lib/core/listing-effects.ts). */
+export async function reindexListingOrThrow(id: string): Promise<void> {
   if (!vertexConfigured()) return
-  try { await deleteListingDocument(id) } catch (e) { console.error('[listing-index] remove', id, e) }
+  const l = await db.listing.findUnique({ where: { id }, include: { category: true, seller: true } })
+  if (l && l.verified && l.status === 'active' && !(await excludedFromIndex(l))) await upsertListingDocument(listingToDoc(l))
+  else await deleteListingDocument(id)
+}
+
+export async function removeFromIndexOrThrow(id: string): Promise<void> {
+  if (vertexConfigured()) await deleteListingDocument(id)
 }

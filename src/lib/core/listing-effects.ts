@@ -3,7 +3,7 @@ import { after } from 'next/server'
 import { z } from 'zod'
 import { bumpBrandCount } from '@/lib/brand'
 import { db } from '@/lib/db'
-import { reindexListing, removeFromIndex } from '@/lib/listing-index'
+import { reindexListing, reindexListingOrThrow, removeFromIndex, removeFromIndexOrThrow } from '@/lib/listing-index'
 import { logError } from '@/lib/log'
 import { revalidatePublicPath } from '@/lib/revalidate-lang'
 import { dispatchListingEvent } from '@/lib/webhooks'
@@ -27,8 +27,6 @@ function refreshPages(c: ListingChange): void {
   if (c.kind === 'deleted' || (c.kind === 'down' && c.wasActive)) revalidatePublicPath('/')
 }
 
-const mendIndex = (c: ListingChange) => (c.kind === 'deleted' ? removeFromIndex(c.id) : reindexListing(c.id))
-
 /** Once for each change: a second count or webhook would be wrong. */
 async function countAndTell(c: ListingChange): Promise<void> {
   if (c.kind === 'deleted') {
@@ -40,7 +38,7 @@ async function countAndTell(c: ListingChange): Promise<void> {
 
 export function listingChanged(c: ListingChange): void {
   refreshPages(c)
-  after(() => mendIndex(c))
+  after(() => (c.kind === 'deleted' ? removeFromIndex(c.id) : reindexListing(c.id)))
   after(() => countAndTell(c))
 }
 
@@ -49,17 +47,24 @@ const NOTES_AT_ONCE = 500
 /**
  * The notes of the Rust service: scripts/rust-login-partner-listings.sql writes one in the same transaction as the listing, so there is no
  * change without its note, however either server ends. Only inside a request. Answers how many there were.
- * ⛔ PAGES AND INDEX FIRST, THEN THE NOTE GOES, THEN THE WEBHOOK. A note that is still there is done again, which is harmless for the first two;
- * whoever removes it tells the shop, so a webhook leaves once.
+ * ⛔ PAGES, THEN THE SHOP, THEN THE INDEX. Whoever sets `told` tells the shop, so a webhook leaves once and never waits for the index. The note
+ * goes when the index is mended; until then `again`, the hourly job, tries that part, and nothing else, for a week.
  */
-export async function takeListingNotes(): Promise<number> {
-  const rows = await db.$queryRaw<Array<{ key: string; value: unknown }>>`
-    SELECT key, value FROM public.kv_store WHERE key LIKE 'listing-note:%' ORDER BY expires_at LIMIT ${NOTES_AT_ONCE}`
-  const notes = rows.flatMap(({ key, value }) => {
+export async function takeListingNotes({ again = false } = {}): Promise<number> {
+  // The table comes with the functions that write to it: until then there is nothing to take.
+  const [there] = await db.$queryRaw<Array<{ yes: boolean }>>`SELECT to_regclass('public.listing_note') IS NOT NULL AS yes`
+  if (!there?.yes) return 0
+  if (again) {
+    const given = await db.$executeRaw`DELETE FROM public.listing_note WHERE written < now() - interval '7 days'`
+    if (given) logError(new Error(`${given} listing notes given up after a week`), { op: 'listings.note' })
+  }
+  const rows = await db.$queryRaw<Array<{ id: bigint; note: unknown; told: boolean }>>`
+    SELECT id, note, told FROM public.listing_note WHERE ${again} OR NOT told ORDER BY told, id LIMIT ${NOTES_AT_ONCE}`
+  const notes = rows.flatMap(({ id, note, told }) => {
     try {
-      const change = listingChange.parse(value)
-      refreshPages(change)
-      return [{ key, change }]
+      const change = listingChange.parse(note)
+      if (!told) refreshPages(change)
+      return [{ id, change, told }]
     } catch (e) {
       logError(e, { op: 'listings.note' }) // it stays, and the next run says so again
       return []
@@ -69,7 +74,7 @@ export async function takeListingNotes(): Promise<number> {
   return rows.length
 }
 
-type Note = { key: string; change: ListingChange }
+type Note = { id: bigint; change: ListingChange; told: boolean }
 
 /** The notes for which `what` went well. The others stay for the next run. */
 async function each(notes: Note[], what: (n: Note) => Promise<unknown>): Promise<Note[]> {
@@ -86,12 +91,16 @@ async function each(notes: Note[], what: (n: Note) => Promise<unknown>): Promise
 }
 
 async function finishNotes(notes: Note[]): Promise<void> {
-  const mended = await each(notes, (n) => mendIndex(n.change))
-  await each(mended, async ({ key, change }) => {
+  const told = await each(notes, async ({ id, change, told }) => {
+    if (told) return
     // One that comes late must not be the last word about a listing that has changed again: that change tells the shop itself.
     // edition-lint-allow: the id of a note about a listing that changed; nothing is rendered.
     const now = change.kind === 'down' && (await db.listing.findUnique({ where: { id: change.id }, select: { status: true } }))
-    if (!(await db.$executeRaw`DELETE FROM public.kv_store WHERE key = ${key}`)) return // another run was first
+    if (!(await db.$executeRaw`UPDATE public.listing_note SET told = true WHERE id = ${id} AND NOT told`)) return // another run was first
     if (change.kind !== 'down' || (now && now.status === change.status)) await countAndTell(change)
+  })
+  await each(told, async ({ id, change }) => {
+    await (change.kind === 'deleted' ? removeFromIndexOrThrow : reindexListingOrThrow)(change.id)
+    await db.$executeRaw`DELETE FROM public.listing_note WHERE id = ${id}`
   })
 }

@@ -1638,7 +1638,7 @@
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
    "src/lib/client-ip.ts": "e54ba15f6bb97b52",
    "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
-   "src/lib/core/listing-effects.ts": "3d5d1129d298aa51",
+   "src/lib/core/listing-effects.ts": "c19a6af6c9c71c8a",
    "src/lib/core/listing-tombstone.ts": "787a1b4f3f369df8",
    "src/lib/delete-hold-copy.ts": "9b8485d65a2141c3"
   }
@@ -1653,7 +1653,7 @@
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
    "src/lib/client-ip.ts": "e54ba15f6bb97b52",
    "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
-   "src/lib/core/listing-effects.ts": "3d5d1129d298aa51",
+   "src/lib/core/listing-effects.ts": "c19a6af6c9c71c8a",
    "src/lib/core/listing-tombstone.ts": "787a1b4f3f369df8",
    "src/lib/delete-hold-copy.ts": "9b8485d65a2141c3",
    "src/lib/listing-removed.ts": "9ca429e93861322a",

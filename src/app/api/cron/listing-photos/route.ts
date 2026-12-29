@@ -114,7 +114,7 @@ export const GET = route({ auth: 'cron', dryRun: true }, async ({ req, dryRun: a
   const mode: Mode = dryRun ? 'dry' : 'write'
 
   // No part of the photos: the hourly net under the notes the Rust service hands over itself (listing-effects.ts), before `busy` can end the run.
-  if (!askedDry) await takeListingNotes().catch((e) => logError(e, { op: 'listings.note' }))
+  if (!askedDry) await takeListingNotes({ again: true }).catch((e) => logError(e, { op: 'listings.note' }))
 
   if ((await kv.set(runKey(mode), 1, { nx: true, ex: 900 })) === null) return { ok: true, skipped: 'busy', dryRun }
   try {
