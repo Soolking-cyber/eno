@@ -506,6 +506,20 @@ probe = "/api/conversations"
 probe_status = 401
 probe_has = '^\{"error":"auth_required"\}$'
 
+# Whether calls are on for whoever asks: every page of a signed-in person asks once. A call itself stays with Next, all of it. Only in the
+# container with ENO_RS_CALLS_RELAY (crates/eno-calls/src/routes/config.rs).
+# `on` is the permission; the switch on the server is a step of its own (infra/vn-node/rs/README.md) and comes after the rights on call_config
+# (scripts/db-gate/grants.toml, tried by rust/db-tests/tests/calls_config.rs with a guest, staff and others) and that setting: without the
+# setting the container has no such address, and eno-route.sh refuses. The answer is of one person and kept by nobody.
+[[group]]
+name = "calls-config"
+owner = "calls"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/calls/config"]
+probe = "/api/calls/config"
+probe_has = '^\{"enabled":false,"video":false,"protocolVersion":[0-9]+,"userId":null\}$'
+
 # --- What a signed-in person writes, from harmless to important ---
 # Each group can go back alone: Next and Rust write the same rows under the same locks and count in the same limits. In the container they are
 # with the reads above (crates/eno-server/src/own_reads.rs). Before the first `on`: Next with /api/internal/push,

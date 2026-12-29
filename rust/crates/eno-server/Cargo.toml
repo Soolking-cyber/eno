@@ -17,6 +17,7 @@ eno-auth = { path = "../eno-auth" }
 eno-base = { path = "../eno-base" }
 eno-bridge = { path = "../eno-bridge" }
 eno-browse = { path = "../eno-browse" }
+eno-calls = { path = "../eno-calls" }
 eno-chat = { path = "../eno-chat" }
 eno-core = { path = "../eno-core" }
 eno-db = { path = "../eno-db" }
@@ -31,8 +32,8 @@ eno-partner = { path = "../eno-partner" }
 eno-photos = { path = "../eno-photos" }
 eno-schools = { path = "../eno-schools" }
 eno-session = { path = "../eno-session" }
-eno-trust = { path = "../eno-trust" }
 eno-teachers = { path = "../eno-teachers" }
+eno-trust = { path = "../eno-trust" }
 js-compat = { path = "../js-compat" }
 serde = { version = "1.0.230", features = ["derive"] }
 serde_json = "1.0.157"

@@ -505,7 +505,20 @@ async fn a_photo_is_stored_as_typescript_stores_it() {
         let hash = eno_base::image_hash::d_hash_of_grey(&grey).unwrap();
         let (width, height, _) = case.size.unwrap();
         let end = format!("-{width}x{height}-h{hash}");
-        assert!(made.name_facts.ends_with(&end), "{} {end}", made.name_facts);
+        // The inks as each region gives them when it is read from the PNG by itself.
+        let png = read(case.made.as_ref().unwrap());
+        let (w, h) = (f64::from(width), f64::from(height));
+        let mut inks = String::new();
+        for region in [card_region(w, h), placement(w, h).region] {
+            let grey = Pixels::grey(&photos, &png, region).await;
+            inks.push(ink(PhotoError::or_refused(grey).unwrap().as_deref()));
+        }
+        assert_eq!(
+            made.name_facts,
+            format!("-i{inks}{end}"),
+            "{}",
+            case.picture
+        );
         stored += 1;
     }
     assert!(stored > 40, "{stored}");

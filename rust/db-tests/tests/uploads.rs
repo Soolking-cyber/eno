@@ -35,16 +35,17 @@ const PEOPLE: [(&str, &str, bool, &str); 5] = [
 ];
 /// What the script makes of every photo: the head of a WebP of 100 by 50 pixels.
 const MADE: &[u8] = b"RIFF\x16\0\0\0WEBPVP8L\x0a\0\0\0/c@\x0c\0\0\0\0\0\0";
-/// Draws 100 by 50 pixels of nothing, finds no ink, is slow when told, and fails when told.
+/// Draws 100 by 50 black pixels, is slow when told, and fails when told.
 const PROGRAM: &str = r#"#!/bin/sh
 asked=$(tr -d '\000' | tr -c '[:print:]' ' ')
 say() { printf "\\$(printf %03o ${#1})\\000\\000\\000%s" "$1"; }
 case "$asked" in *GONE*) exit 3;; *SLOW*) sleep 2;; *LONG*) exec sleep 20;; esac
 case "$asked" in
-  *'"Raw"'*) say '{"Refused":"no"}';;
-  *) say '{"Drawn":{"width":100,"height":50,"channels":3}}';
-     printf 'RIFF\026\000\000\000WEBPVP8L\012\000\000\000/c@\014\000\000\000\000\000\000';;
+  *'"Raw"'*) say '{"Refused":"no"}'; exit;;
+  *'"Listing"'*) say '{"Listed":{"width":100,"height":50,"channels":3}}'; head -c 5072 /dev/zero;;
+  *) say '{"Drawn":{"width":100,"height":50,"channels":3}}';;
 esac
+printf 'RIFF\026\000\000\000WEBPVP8L\012\000\000\000/c@\014\000\000\000\000\000\000'
 "#;
 
 fn id(person: &str) -> String {
@@ -351,7 +352,10 @@ async fn uploads_need_exactly_their_rights() {
     assert!(noted().await.is_empty() && site.asked().is_empty());
     // One takes longer than a guest may: the same.
     let began = std::time::Instant::now();
-    assert_eq!(site.guest("198.51.100.9", &["one", "LONG", "three"]).await, 200);
+    assert_eq!(
+        site.guest("198.51.100.9", &["one", "LONG", "three"]).await,
+        200
+    );
     assert!(began.elapsed() < Duration::from_secs(19));
     assert_eq!(site.asked().len(), 2);
     let one = [(
@@ -366,6 +370,27 @@ async fn uploads_need_exactly_their_rights() {
         500
     );
     assert!(noted().await.is_empty() && site.asked().is_empty());
+    // Two stored side by side: the note of the first fails, that of the second is written after it. The visitor is told of neither.
+    run([
+        "SELECT kv_del(key) FROM kv_store WHERE key LIKE 'listing-photo:v2:sha:%'",
+        "ALTER FUNCTION note_untold_photos(text[]) RENAME TO note_as_ever",
+        "CREATE SEQUENCE notes_asked",
+        "CREATE FUNCTION note_untold_photos(names text[]) RETURNS bigint LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$
+         BEGIN IF nextval('notes_asked') = 1 THEN RAISE 'no'; END IF; PERFORM pg_sleep(0.5); RETURN note_as_ever(names); END $$",
+        "GRANT EXECUTE ON FUNCTION note_untold_photos(text[]) TO eno_rust",
+    ]
+    .map(str::to_owned))
+    .await;
+    let (status, said) = site.photos("c1", true, &["one", "two"]).await;
+    run([
+        "DROP FUNCTION note_untold_photos(text[])",
+        "DROP SEQUENCE notes_asked",
+        "ALTER FUNCTION note_as_ever(text[]) RENAME TO note_untold_photos",
+    ]
+    .map(str::to_owned))
+    .await;
+    assert_eq!((status, said), (500, json!({ "error": "Upload failed" })));
+    assert_eq!((noted().await, site.asked().len()), (one.to_vec(), 1));
     // And no address is told while its note stands.
     let keep = "EXECUTE ON FUNCTION public.keep_told_photos(text[])";
     assert_eq!(

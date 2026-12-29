@@ -2,7 +2,7 @@
 //! `stats.cc` and `metadata.cc`, for the calls the site makes. The library underneath is the same file, so the bytes are the same too;
 //! `compare/` holds it to that. ⚠️ With an update of sharp these places have to be read again.
 
-use eno_photo_job::{Cut, Draw, Drawn, FailOn, Fit, Format, Job, Probe, Resize};
+use eno_photo_job::{Cut, Draw, Drawn, FailOn, Fit, Format, Job, Listing, Probe, Resize};
 use libvips::{
     VipsApp, VipsImage,
     ops::{self, Access, Angle, BandFormat, Direction, Extend, Intent, Interpretation, Kernel},
@@ -199,6 +199,60 @@ pub fn draw(
         channels: channels.unwrap_or(bands),
     };
     Ok((drawn, bytes))
+}
+
+/// The picture as [`draw`] would write it into a PNG, which loses nothing, and what the site makes of it: without writing it, reading it again
+/// for each, and a process for each.
+pub fn listing(
+    app: &VipsApp,
+    job: &Job,
+    how: Listing,
+    photo: &'static [u8],
+) -> Result<(Drawn, Vec<u8>), String> {
+    let within = Draw {
+        turn: true,
+        on_white: true,
+        resize: Some(Resize {
+            width: how.edge,
+            height: how.edge,
+            fit: Fit::Within,
+        }),
+        ..Draw::to(Format::Png)
+    };
+    let input = open(app, job, photo, "sequential", 72)?;
+    let image = arrange(app, job, within, photo, input)?;
+    let made = || -> Vips<(Drawn, Vec<u8>)> {
+        let image = VipsImage::image_copy_memory(ops::cast(&image, BandFormat::Uchar)?)?;
+        let grey = Draw {
+            grey: true,
+            ..Draw::to(Format::Raw)
+        };
+        let small = Draw {
+            resize: Some(Resize {
+                width: 9,
+                height: 8,
+                fit: Fit::Stretch,
+            }),
+            ..grey
+        };
+        let mut bytes = Vec::new();
+        for how in [small, grey] {
+            let shrink = shrinks(image.get_width(), image.get_height(), how.resize);
+            let grey = to_output(
+                paint(ops::copy(&image)?, how, shrink, (None, false))?,
+                false,
+            )?;
+            bytes.extend(write(&grey, how)?.1);
+        }
+        bytes.extend(write(&image, Draw::to(Format::Webp(how.quality)))?.1);
+        let drawn = Drawn {
+            width: side(image.get_width()),
+            height: side(image.get_height()),
+            channels: side(image.get_bands()),
+        };
+        Ok((drawn, bytes))
+    };
+    made().map_err(|_| why(app))
 }
 
 fn arrange(

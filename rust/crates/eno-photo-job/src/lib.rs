@@ -32,6 +32,15 @@ pub enum Task {
     /// `stats().entropy`
     Entropy,
     Draw(Draw),
+    Listing(Listing),
+}
+
+/// All that is made of the photo of a listing, in one go: upright within `edge` by `edge`, on white, and of that picture the WebP and the
+/// greys. The same bytes as a [`Draw`] for each, with a PNG between them.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Listing {
+    pub edge: u32,
+    pub quality: u8,
 }
 
 /// One chain of calls on sharp. sharp has its own order for them, whatever the order they are written in, and so has this.
@@ -117,6 +126,8 @@ pub enum Answer {
     Entropy(u64),
     /// The picture follows.
     Drawn(Drawn),
+    /// First 9 by 8 grey pixels, then all of them in grey, one byte each, then the WebP.
+    Listed(Drawn),
     /// The photo is at fault: the text of the library.
     Refused(String),
     /// The process is at fault, not the photo.

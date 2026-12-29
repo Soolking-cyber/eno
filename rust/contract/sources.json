@@ -1526,6 +1526,21 @@
    "src/lib/visa-shop.ts": "a456a1e1975a1e7b"
   }
  },
+ "/api/calls/config": {
+  "rust": "rust/crates/eno-calls/src/routes/config.rs",
+  "files": {
+   "src/app/api/calls/config/route.ts": "d9e096efce1bd4fc",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/calls/server/config.ts": "e95e4c1e047bd94e",
+   "src/lib/calls/server/relay.ts": "368f2daca3fa4b4f",
+   "src/lib/calls/types.ts": "c5d37af52530e70f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
  "/api/notifications/read": {
   "rust": "rust/crates/eno-account/src/routes/notifications_read.rs",
   "files": {

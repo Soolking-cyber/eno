@@ -11,7 +11,7 @@
 use std::future::Future;
 
 use axum::body::Bytes;
-use eno_base::image_hash::{Grey, d_hash};
+use eno_base::image_hash::{Grey, d_hash_of_grey};
 use eno_base::listing_image::listing_object_key;
 use eno_core::cx::{Config, Cx, Error};
 use eno_core::supabase_admin::{
@@ -19,7 +19,7 @@ use eno_core::supabase_admin::{
 };
 use eno_db::{BoxFuture, DbTime, cuid};
 use eno_fetch::storage::{Storage, Upload};
-use eno_photos::{PhotoError, Photos};
+use eno_photos::{Listed, PhotoError, Photos};
 use sha2::{Digest, Sha256};
 
 #[cfg(test)]
@@ -86,6 +86,21 @@ pub struct Normalized {
     pub height: u32,
 }
 
+/// The two regions a mark could lie on, by the size of the picture.
+type Regions = fn(f64, f64) -> [Region; 2];
+
+/// All that [`prepare_listing_image`] keeps of a photo. `None` for what could not be measured.
+#[derive(Clone, Debug)]
+pub struct Made {
+    pub width: u32,
+    pub height: u32,
+    /// 9 by 8 grey pixels, for the hash.
+    pub small: Option<Vec<u8>>,
+    /// The grey pixels of each region asked for.
+    pub greys: [Option<Vec<u8>>; 2],
+    pub webp: Vec<u8>,
+}
+
 /// The photo process. Each step gives what sharp gives for the calls named beside it; an error is the text of the library. A photo of more than
 /// 50,000,000 pixels is an error after its header.
 pub trait Pixels: Grey {
@@ -111,6 +126,35 @@ pub trait Pixels: Grey {
         png: &[u8],
         quality: u8,
     ) -> impl Future<Output = Result<Vec<u8>, PhotoError>> + Send;
+
+    /// [`Pixels::on_white`], and of that picture the pixels of the hash, those of the regions, and the WebP. Step by step here, and at once
+    /// where the photo process can.
+    fn made(
+        &self,
+        photo: &[u8],
+        edge: u32,
+        quality: u8,
+        regions: Option<Regions>,
+    ) -> impl Future<Output = Result<Made, PhotoError>> + Send
+    where
+        Self: Sync,
+    {
+        async move {
+            let Normalized { png, width, height } = self.on_white(photo, edge).await?;
+            let small = PhotoError::or_refused(self.grey_9_by_8(&png).await)?;
+            let mut greys = [None, None];
+            for (grey, region) in greys.iter_mut().zip(of_size(regions, width, height)) {
+                *grey = PhotoError::or_refused(self.grey(&png, region).await)?;
+            }
+            Ok(Made {
+                width,
+                height,
+                small,
+                greys,
+                webp: self.webp(&png, quality).await?,
+            })
+        }
+    }
 
     /// `rotate().resize(..as on_white..).webp({ quality })` in one go: what is transparent stays so.
     fn small_webp(
@@ -140,6 +184,30 @@ impl Pixels for Photos {
         self.webp(png, quality).await
     }
 
+    async fn made(
+        &self,
+        photo: &[u8],
+        edge: u32,
+        quality: u8,
+        regions: Option<Regions>,
+    ) -> Result<Made, PhotoError> {
+        let made: Listed = self.listing(photo, edge, quality).await?;
+        let mut greys = [None, None];
+        for (grey, region) in greys
+            .iter_mut()
+            .zip(of_size(regions, made.width, made.height))
+        {
+            *grey = region.whole().and_then(|(at, size)| made.cut(at, size));
+        }
+        Ok(Made {
+            width: made.width,
+            height: made.height,
+            small: Some(made.small),
+            greys,
+            webp: made.webp,
+        })
+    }
+
     async fn small_webp(
         &self,
         photo: &[u8],
@@ -148,6 +216,11 @@ impl Pixels for Photos {
     ) -> Result<Vec<u8>, PhotoError> {
         self.small_webp(photo, edge, quality).await
     }
+}
+
+fn of_size(regions: Option<Regions>, width: u32, height: u32) -> impl Iterator<Item = Region> {
+    let regions = regions.map(|regions| regions(f64::from(width), f64::from(height)));
+    regions.into_iter().flatten()
 }
 
 fn not_whole() -> PhotoError {
@@ -178,40 +251,41 @@ pub async fn prepare_listing_image(
     photo: &[u8],
     watermark: bool,
 ) -> Result<Option<PreparedListingImage>, Error> {
-    let made = PhotoError::or_refused(pixels.on_white(photo, MAX_EDGE).await).map_err(fault)?;
-    let Some(Normalized { png, width, height }) = made else {
+    // A card shows the centred square of the photo, the gallery all of it, so a mark would lie on different pixels.
+    let regions: Regions =
+        |width, height| [card_region(width, height), placement(width, height).region];
+    let made = pixels.made(photo, MAX_EDGE, WEBP_QUALITY, watermark.then_some(regions));
+    let Some(made) = PhotoError::or_refused(made.await).map_err(fault)? else {
         return Ok(None);
     };
-    let hash = d_hash(pixels, &png).await.map_err(fault)?;
     let mut name_facts = String::new();
     if watermark {
-        let (w, h) = (f64::from(width), f64::from(height));
-        // A card shows the centred square of the photo, the gallery all of it, so a mark would lie on different pixels.
-        let cover = ink(pixels, &png, card_region(w, h)).await?;
-        let contain = ink(pixels, &png, placement(w, h).region).await?;
+        let [cover, contain] = made.greys.each_ref().map(|grey| ink(grey.as_deref()));
+        let (width, height) = (made.width, made.height);
         name_facts = format!("-i{cover}{contain}-{width}x{height}");
     }
-    if let Some(hash) = hash {
+    if let Some(hash) = made.small.as_deref().and_then(d_hash_of_grey) {
         name_facts.push_str("-h");
         name_facts.push_str(&hash);
     }
-    let out = PhotoError::or_refused(pixels.webp(&png, WEBP_QUALITY).await).map_err(fault)?;
-    Ok(out.map(|out| PreparedListingImage {
-        sha256: Sha256::digest(&out)
+    Ok(Some(PreparedListingImage {
+        sha256: Sha256::digest(&made.webp)
             .iter()
             .map(|b| format!("{b:02x}"))
             .collect(),
-        out: out.into(),
+        out: made.webp.into(),
         name_facts,
     }))
 }
 
 /// `d` or `l`. Light when it cannot be measured: that must never cost anybody their upload. ⛔ Not when nobody tried to measure it: the letter
 /// stays in the name for good.
-async fn ink(pixels: &impl Pixels, png: &[u8], region: Region) -> Result<char, Error> {
-    let grey = PhotoError::or_refused(pixels.grey(png, region).await).map_err(fault)?;
-    let dark = grey.is_some_and(|grey| ink_for_grey(&grey) == "dark");
-    Ok(if dark { 'd' } else { 'l' })
+fn ink(grey: Option<&[u8]>) -> char {
+    if grey.is_some_and(|grey| ink_for_grey(grey) == "dark") {
+        'd'
+    } else {
+        'l'
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]

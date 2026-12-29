@@ -166,7 +166,7 @@ pub(in super::super) mod stand_ins {
             teacher_thread: false,
             config: Arc::new(CallsConfig {
                 mode: CallsMode::All,
-                cohort: std::collections::HashSet::new(),
+                cohort: indexmap::IndexSet::new(),
                 video: true,
                 relay: RelayProvider::Cloudflare,
                 read_ok: true,

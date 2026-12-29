@@ -1291,6 +1291,7 @@ dependencies = [
  "eno-base",
  "eno-bridge",
  "eno-browse",
+ "eno-calls",
  "eno-chat",
  "eno-core",
  "eno-db",
