@@ -398,6 +398,14 @@ async fn requests_as_typescript() {
     );
     let cx = cx(&url);
     write(&cx.db, "DELETE FROM rl_window".to_owned()).await;
+    write(
+        &cx.db,
+        r#"INSERT INTO "Profile" (id, email, "displayName", "updatedAt") VALUES
+             ('00000000-0000-0000-0000-000000000001', 'mcp@example.test', 'x', now());
+           INSERT INTO "Seller" (id, name) VALUES ('s1', 'x')"#
+            .to_owned(),
+    )
+    .await;
     let mut compared = 0;
     for row in recorded() {
         let number = row["n"].as_u64().unwrap();
@@ -422,6 +430,17 @@ async fn requests_as_typescript() {
         }
         if row["a"] == "slow" {
             exhaust(&cx.db, "apiv1", &kid).await;
+        }
+        if row["a"].is_string() {
+            // The key that bought the token.
+            write(
+                &cx.db,
+                format!(
+                    r#"INSERT INTO "ApiKey" (id, "sellerId", "profileId", name, prefix, "hashedKey") VALUES
+                       ('{kid}', 's1', '00000000-0000-0000-0000-000000000001', 'x', '{kid}', '{kid}')"#
+                ),
+            )
+            .await;
         }
         let before = counts(&cx.db).await;
         ask(&cx, &row).await;
