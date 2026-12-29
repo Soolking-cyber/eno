@@ -285,15 +285,10 @@ async fn dear_reads_leave_room_and_end(app: &Router, db: &Db) {
     let counted = counted.await.expect("task");
     assert!(matches!(counted, Some(200 | 503)), "{counted:?}");
     for search in searches {
-        assert!(
-            search
-                .await
-                .expect("task")
-                .is_some_and(|status| status != 500)
-        );
+        assert_eq!(search.await.expect("task"), Some(200));
     }
     let took = began.elapsed();
-    assert!(took < Duration::from_secs(20), "{took:?}");
+    assert!(took < Duration::from_secs(12), "{took:?}");
     held.rollback().await.expect("unlock");
 }
 

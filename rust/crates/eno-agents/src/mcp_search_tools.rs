@@ -52,6 +52,8 @@ const SEARCHES_AT_ONCE: usize = 4;
 const SEARCHES_OF_ONE: usize = 2;
 /// Long enough for the searches of an honest batch, one after the other.
 const SEARCH_WAIT: Duration = Duration::from_secs(8);
+/// For the whole search, which asks up to three questions one after the other. With [`SEARCH_WAIT`] below the 15 s that nginx waits.
+pub(crate) const SEARCH_LIMIT: Duration = Duration::from_secs(6);
 const NOT_FOUND: &str = "No live listing has that id.";
 /// `LISTING_TYPE`: what a row of this server can offer.
 const LISTING_TYPES: [&str; 6] = ["sell", "rent", "service", "job", "wanted", "free"];
