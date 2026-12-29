@@ -1,17 +1,44 @@
 #![allow(clippy::unwrap_used)]
 
-use futures_util::future::join_all;
+use std::path::PathBuf;
+
+use futures_util::{future::join_all, stream};
 use serde_json::json;
 use sha1::{Digest, Sha1};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt, ReadHalf, WriteHalf},
-    net::{TcpListener, TcpStream},
+    net::{UnixListener, UnixStream},
+    task::{AbortHandle, yield_now},
+    time::{advance, pause},
 };
 
 use super::*;
-use crate::soniox::tests::{TEXT, TOGETHER, bytes, lines, soniox_at, style};
+use crate::soniox::tests::{TEXT, bytes, lines, soniox_at, style};
 
 const LINES: &str = include_str!("../tests/fixtures/speech-lines.jsonl");
+
+/// How often all that can run gets its turn within one millisecond. A question and its answer need a handful.
+const TURNS: usize = 20;
+/// Each case has up to four sockets open, and a shell of macOS allows 256 files.
+const CASES_AT_ONCE: usize = 30;
+
+/// Runs a test with a clock that waits for the test: a millisecond passes only once everybody has had their turns, so a busy machine
+/// makes it slower and nothing in it late. Tokio's own paused clock would jump to the next limit while an answer is still to be read.
+async fn in_its_own_time<T>(test: impl Future<Output = T>) -> T {
+    pause();
+    let clock = async {
+        loop {
+            for _ in 0..TURNS {
+                yield_now().await;
+            }
+            advance(Duration::from_millis(1)).await;
+        }
+    };
+    tokio::select! {
+        out = test => out,
+        () = clock => unreachable!(),
+    }
+}
 
 #[test]
 fn a_childs_voice_is_louder_as_in_typescript() {
@@ -62,13 +89,29 @@ struct Seen {
 
 type AllSeen = Arc<Mutex<Vec<Seen>>>;
 
-/// The scripted server of `oracle/tts.ts`.
-async fn server(case: &Value) -> (String, AllSeen) {
-    let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
-    let url = format!("ws://{}/tts", listener.local_addr().unwrap());
+/// Where a server listens; the file goes with it.
+struct At(PathBuf, AbortHandle);
+
+impl Drop for At {
+    fn drop(&mut self) {
+        self.1.abort();
+        let _ = std::fs::remove_file(&self.0);
+    }
+}
+
+/// The scripted server of `oracle/tts.ts`, and a client whose every connection goes there.
+fn server(case: &Value) -> (At, Fetch, SonioxConfig, AllSeen) {
+    static NEXT: AtomicU64 = AtomicU64::new(0);
+    let nth = NEXT.fetch_add(1, Ordering::Relaxed);
+    let name = format!("eno-tts-{}-{nth}", std::process::id());
+    let path = std::env::temp_dir().join(name);
+    let _ = std::fs::remove_file(&path);
+    let listener = UnixListener::bind(&path).unwrap();
+    let (_, cfg) = soniox_at("", "ws://voice.test/tts");
+    let http = Fetch::through(&path, "http://voice.test").unwrap();
     let seen = AllSeen::default();
     let (case, all) = (case.clone(), seen.clone());
-    tokio::spawn(async move {
+    let listens = tokio::spawn(async move {
         while let Ok((stream, _)) = listener.accept().await {
             let at = {
                 let mut all = all.lock().unwrap();
@@ -78,10 +121,10 @@ async fn server(case: &Value) -> (String, AllSeen) {
             tokio::spawn(socket(stream, case.clone(), all.clone(), at));
         }
     });
-    (url, seen)
+    (At(path, listens.abort_handle()), http, cfg, seen)
 }
 
-async fn socket(stream: TcpStream, case: Value, all: AllSeen, at: usize) {
+async fn socket(stream: UnixStream, case: Value, all: AllSeen, at: usize) {
     let (mut from, mut to) = tokio::io::split(stream);
     let mut asked = Vec::new();
     while !asked.ends_with(b"\r\n\r\n") {
@@ -151,7 +194,7 @@ async fn socket(stream: TcpStream, case: Value, all: AllSeen, at: usize) {
 async fn play(
     steps: Vec<Value>,
     id: String,
-    to: Arc<tokio::sync::Mutex<WriteHalf<TcpStream>>>,
+    to: Arc<tokio::sync::Mutex<WriteHalf<UnixStream>>>,
     closed: CancellationToken,
 ) {
     for step in steps {
@@ -187,7 +230,7 @@ async fn play(
 }
 
 /// The next text of the client; None when it closes.
-async fn client_says(from: &mut ReadHalf<TcpStream>) -> Option<String> {
+async fn client_says(from: &mut ReadHalf<UnixStream>) -> Option<String> {
     loop {
         let kind = from.read_u8().await.ok()? & 15;
         let size = match from.read_u8().await.ok()? & 127 {
@@ -211,7 +254,7 @@ fn letters(bytes: &[u8]) -> String {
     bytes.iter().map(|&b| char::from(b)).collect()
 }
 
-async fn say(pool: &Pool, http: &Fetch, cfg: &SonioxConfig, ask: &Value, hurry: u32) -> Value {
+async fn say(pool: &Pool, http: &Fetch, cfg: &SonioxConfig, ask: &Value, scale: u32) -> Value {
     let ms = |name: &str| ask[name].as_u64().map(Duration::from_millis);
     sleep(ms("at").unwrap_or_default()).await;
     let cancel = CancellationToken::new();
@@ -233,7 +276,7 @@ async fn say(pool: &Pool, http: &Fetch, cfg: &SonioxConfig, ask: &Value, hurry: 
         ask["voice"].as_str().unwrap_or("Grace"),
         &style,
     );
-    let limit = ms("limit").unwrap_or(TTS_BUDGET) / hurry;
+    let limit = ms("limit").unwrap_or(TTS_BUDGET) / scale;
     if ask["kind"] == "line" {
         return match pool.speak_line(http, cfg, line, limit).await {
             Ok(sound) if style.loud => {
@@ -272,26 +315,19 @@ async fn say(pool: &Pool, http: &Fetch, cfg: &SonioxConfig, ask: &Value, hurry: 
 async fn run(case: Value) {
     let name = &case["name"];
     let scale = u32::try_from(case["scale"].as_u64().unwrap_or(1)).unwrap();
-    // Only a case about being late is held to the scaled limits: a busy machine must not make the others so.
-    let hurry = if case["outs"].to_string().contains("504") {
-        scale
-    } else {
-        1
-    };
-    let (url, seen) = server(&case).await;
-    let (http, cfg) = soniox_at("", &url);
+    let (_at, http, cfg, seen) = server(&case);
     let pool = Pool::new(Times {
-        open: TIMES.open / hurry,
+        open: TIMES.open / scale,
         keep_alive: TIMES.keep_alive / scale,
         idle_close: TIMES.idle_close / scale,
         reap: TIMES.reap / scale,
-        stall: TIMES.stall / hurry,
+        stall: TIMES.stall / scale,
     });
     let asks = case["asks"].as_array().unwrap();
     let outs = asks.iter().zip(case["outs"].as_array().unwrap());
     join_all(outs.map(async |(ask, expected)| {
         let began = Instant::now();
-        let out = say(&pool, &http, &cfg, ask, hurry).await;
+        let out = say(&pool, &http, &cfg, ask, scale).await;
         let took = began.elapsed().as_millis();
         let mut expected = expected.clone();
         let fields = expected.as_object_mut().unwrap();
@@ -305,8 +341,8 @@ async fn run(case: Value) {
             expected["ok"] = json!(letters(&wav[44..]));
         }
         assert_eq!(out, expected, "{name}");
-        assert!(took + 120 > ms.into(), "{name}: {took} for {ms}");
-        assert!(took < u128::from(ms) + 3_000, "{name}: {took} for {ms}");
+        // What a real machine added when it was recorded, and what the turns add here.
+        assert!(took.abs_diff(ms.into()) <= 15, "{name}: {took} for {ms}");
     }))
     .await;
     sleep(Duration::from_millis(case["last"].as_u64().unwrap_or(80))).await;
@@ -348,22 +384,23 @@ async fn run(case: Value) {
 async fn lines_are_spoken_as_in_typescript() {
     let cases = lines(LINES);
     assert_eq!(cases.len(), 83);
-    stream::iter(cases.into_iter().map(run))
-        .buffer_unordered(TOGETHER)
-        .collect::<Vec<()>>()
-        .await;
+    let cases = stream::iter(cases).map(run);
+    let done = cases.buffer_unordered(CASES_AT_ONCE).count();
+    assert_eq!(in_its_own_time(done).await, 83);
 }
 
 /// Not in the TypeScript, where nobody can stop waiting: a caller that goes away before the first sound takes its line with it.
 #[tokio::test]
 async fn a_line_whose_caller_is_gone_is_cancelled() {
-    let (url, seen) = server(&json!({ "play": [[]] })).await;
-    let (http, cfg) = soniox_at("", &url);
+    let (_at, http, cfg, seen) = server(&json!({ "play": [[]] }));
     let pool = Pool::new(TIMES);
     let style = style(&json!({ "pace": "quick", "loud": false, "gapMs": 1, "pauseMs": 2 }));
-    let line = pool.speak_stream(&http, &cfg, ("Hi.", "Grace", &style), None, TTS_BUDGET);
-    assert!(timeout(Duration::from_millis(300), line).await.is_err());
-    sleep(Duration::from_millis(100)).await;
+    in_its_own_time(async {
+        let line = pool.speak_stream(&http, &cfg, ("Hi.", "Grace", &style), None, TTS_BUDGET);
+        assert!(timeout(Duration::from_millis(300), line).await.is_err());
+        sleep(Duration::from_millis(100)).await;
+    })
+    .await;
     let seen = seen.lock().unwrap();
     assert_eq!(seen[0].said[2], r#"{"stream_id":"l1","cancel":true}"#);
 }
