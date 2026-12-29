@@ -253,7 +253,7 @@ async fn the_audit_log_is_out_of_reach() {
         let any = format!("has_any_column_privilege('eno_rust', 'compliance_audit', '{right}')");
         assert!(!may(&any).await, "{right}");
     }
-    let whole = "has_table_privilege('eno_rust', 'compliance_audit', 'DELETE, TRUNCATE')";
+    let whole = "has_table_privilege('eno_rust', 'compliance_audit', 'DELETE, TRUNCATE, TRIGGER, MAINTAIN')";
     assert!(!may(whole).await);
     let sequence =
         "has_sequence_privilege('eno_rust', 'compliance_audit_id_seq', 'USAGE, SELECT, UPDATE')";
