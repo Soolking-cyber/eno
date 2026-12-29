@@ -1,11 +1,11 @@
 {
- "source": "dc7647fa05afe4ea",
+ "source": "6b2642ec84677348",
  "strings": {
   "District 4 apartment rent in HCMC: medians by size (2026)": "District 4のアパート賃料（HCMC）：面積別中央値（2026年）",
   "District 4 apartment asking rents from the eno.vn Rent Index on 8 December 2026: median, middle half, 1- and 2-bedroom, per m², and how they compare with the city.": "2026年12月8日のeno.vn Rent IndexによるDistrict 4のアパート掲載賃料。中央値、中央の半分、1・2ベッドルーム、m²あたり、市全体との比較。",
   "District 4 apartment rents in Ho Chi Minh City: median, by size and per m² (eno.vn Rent Index)": "Ho Chi Minh City・District 4のアパート賃料：間取り別・m²あたりの中央値（eno.vn Rent Index）",
   "Rents by district": "地区別の賃料",
-  "On 8 December 2026, the eno.vn Rent Index put the median District 4 apartment asking rent at about four times the city-wide median, from 47 listings. Per square metre, District 4 was asked about 26% more than the city. One-bedrooms were about a third above the city's one-bedroom median, and two-bedrooms were close to it. These are asking prices on live eno.vn listings, recalculated daily, not signed leases.": "2026年12月8日、eno.vn Rent Indexでは、47件の掲載からDistrict 4のアパートの掲載賃料中央値が、市全体の中央値のおよそ4倍となりました。m²あたりでは、District 4は市全体より約26%高い掲載額でした。1ベッドルームは市の1ベッドルーム中央値より約3分の1高く、2ベッドルームはほぼ同水準でした。これらはeno.vnの実際の掲載物件に基づく掲載価格で、毎日再計算されており、締結された賃貸契約ではありません。",
+  "Apartment rent in District 4 is about four times the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 8 December 2026 (47 listings). Per square metre, District 4 was asked about 26% more than the city. One-bedrooms were about a third above the city's one-bedroom median, and two-bedrooms were close to it. These are asking prices on live eno.vn listings, recalculated daily, not signed leases.": "4区のアパート家賃は、2026年12月8日時点のeno.vn Rent Indexの掲載価格（掲載47件）によると、ホーチミン市全体の中央値のおよそ4倍です。m²あたりでは、4区は市全体より約26%高い掲載額でした。1ベッドルームは市の1ベッドルーム中央値より約3分の1高く、2ベッドルームはほぼ同水準でした。これらはeno.vnの実際の掲載物件に基づく掲載価格で、毎日再計算されており、締結された賃貸契約ではありません。",
   "On 8 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the median District 4 apartment at **{{vnd:21920000}} a month**, with a middle half of {{vnd:18820000-24815000}}, from 47 listings.": "2026年12月8日時点で、[eno.vn Rent Index](/hcmc-rent-index)によるDistrict 4のアパートの中央値は**{{vnd:21920000}}／月**で、中央の半分は{{vnd:18820000-24815000}}、掲載数は47件でした。",
   "On 8 December 2026 a District 4 one-bedroom had a median of {{vnd:13920000}} a month (11 listings), and a two-bedroom {{vnd:22950000}} (24 listings).": "2026年12月8日、District 4の1ベッドルームの中央値は月額{{vnd:13920000}}（11件）、2ベッドルームは{{vnd:22950000}}（24件）でした。",
   "On 8 December 2026 the District 4 median per m² was {{vnd:316000}} a month, against {{vnd:250000}} for the whole city.": "2026年12月8日、District 4のm²あたりの月額中央値は{{vnd:316000}}で、市全体の{{vnd:250000}}を上回りました。",

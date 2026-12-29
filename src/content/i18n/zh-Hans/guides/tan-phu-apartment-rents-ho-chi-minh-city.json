@@ -1,11 +1,11 @@
 {
- "source": "61c837d0b49009a9",
+ "source": "0f80500f73147f5f",
  "strings": {
   "Tan Phu apartment rent: medians by type (December 2026)": "Tan Phu公寓租金：按户型的中位数（2026年12月）",
   "Tan Phu District apartment rents from the eno.vn Rent Index on 8 December 2026: the median, the middle half, studios, rent per m² and the city median.": "2026年12月8日eno.vn租金指数中Tan Phu区公寓租金：中位数、中间半数区间、单间公寓、每平方米租金及全市中位数。",
   "Apartment rents in Tan Phu District, Ho Chi Minh City: median, studio and per m²": "胡志明市Tan Phu区公寓租金：中位数、单间公寓及每平方米租金",
   "Rents by district": "按区域划分的租金",
-  "On 8 December 2026 the eno.vn Rent Index put the median apartment asking rent in Tan Phu District about 14% below the Ho Chi Minh City median, from 60 listings. Tan Phu studios had the same median as studios across the whole city. The eno.vn Rent Index is run by eno.vn, a classifieds marketplace. It takes the median asking rent of the homes listed on eno.vn, by district and type of home. The figures on this page are from 8 December 2026. The index recalculates them every day.": "2026年12月8日，eno.vn租金指数显示，Tan Phu区公寓挂牌租金的中位数比胡志明市中位数低约14%，基于60条房源。Tan Phu区单间公寓的中位数与全市单间公寓的中位数相同。eno.vn租金指数由分类信息市场eno.vn编制，按区域和房屋类型统计eno.vn上挂牌房源的挂牌租金中位数。本页数据均来自2026年12月8日，指数每天重新计算一次。",
+  "Apartment rent in Tan Phu is about 14% below the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 8 December 2026 (60 listings). Tan Phu studios had the same median as studios across the whole city. The eno.vn Rent Index is run by eno.vn, a classifieds marketplace. It takes the median asking rent of the homes listed on eno.vn, by district and type of home. The figures on this page are from 8 December 2026. The index recalculates them every day.": "Tan Phu区公寓租金比胡志明市中位数低约14%，这一结果来自2026年12月8日eno.vn租金指数的挂牌价（60条房源）。Tan Phu区单间公寓的中位数与全市单间公寓的中位数相同。eno.vn租金指数由分类信息市场eno.vn编制，按区域和房屋类型统计eno.vn上挂牌房源的挂牌租金中位数。本页数据均来自2026年12月8日，指数每天重新计算一次。",
   "On 8 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) gave a median asking rent of {{vnd:4750000}} a month for a Tan Phu apartment. The middle half ran from {{vnd:3700000}} to {{vnd:5850000}}, from 60 listings.": "2026年12月8日，[eno.vn租金指数](/hcmc-rent-index)显示，Tan Phu区公寓的挂牌租金中位数为每月{{vnd:4750000}}。中间半数的租金区间为{{vnd:3700000}}至{{vnd:5850000}}，基于60条房源。",
   "On 8 December 2026 the Tan Phu studio median was {{vnd:4500000}} a month, from 46 listings. That was the same as the city-wide studio median on that day.": "2026年12月8日，Tan Phu区单间公寓的租金中位数为每月{{vnd:4500000}}，基于46条房源。当天全市单间公寓的租金中位数与此相同。",
   "On 8 December 2026 Tan Phu apartments asked a median of {{vnd:220000}} per m² a month. The city median was {{vnd:250000}} per m².": "2026年12月8日，Tan Phu区公寓的挂牌租金中位数为每月每平方米{{vnd:220000}}。全市中位数为每平方米{{vnd:250000}}。",
