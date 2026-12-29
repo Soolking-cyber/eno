@@ -11,6 +11,7 @@ import re
 import shutil
 import signal
 import socket
+import struct
 import subprocess
 import sys
 import tempfile
@@ -454,7 +455,7 @@ class Route(unittest.TestCase):
         for host, server in (("ENO.VN", "rust-a"), ("eno.vn:443", "rust-a"), ("www.eno.vn", "next"), ("apple.eno.vn", "next"), ("sdc_store.eno.vn", "next")):
             self.assertEqual(self.who("GET", "/api/demo", host=host), server, host)
 
-    def test_rust_down_a_read_goes_to_next_and_a_write_nowhere(self):
+    def test_rust_down_next_answers_and_a_write_it_has_begun_ends(self):
         for group in ("demo", "demo-write", "hang"):
             self.switch("on", group)
         self.log.write_text("")
@@ -466,14 +467,31 @@ class Route(unittest.TestCase):
             self.assertEqual(self.ask(method, "/api/hang", body=b"x")[0], 502)
             self.assertEqual([(r[0], r[1]) for r in self.requests()], [("rust-a", method)])
         self.stop("rust-a")
+        # A server that takes the connection and dies, before it has read a byte or later.
+        for read in (0, 50):
+            with socket.create_server(("127.0.0.1", 43003), backlog=9) as dying:
+                def die():
+                    for _ in range(3):
+                        taken = dying.accept()[0]
+                        taken.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER, struct.pack("ii", 1, 0))
+                        if read:
+                            taken.recv(read)
+                        taken.close()
+                threading.Thread(target=die, daemon=True).start()
+                self.log.write_text("")
+                for method, size in (("POST", 1), ("POST", 300_000), ("DELETE", 1)):
+                    self.assertEqual(self.ask(method, "/api/demo", body=b"x" * size)[0], 502, (read, method, size))
+                self.assertEqual(self.requests(), [])
         try:
             self.log.write_text("")
             for method in ("GET", "HEAD"):
                 self.assertEqual(self.ask(method, "/api/demo")[0], 200)
                 self.assertEqual(self.who(method, "/api/demo"), "next")
-            for method in ("POST", "DELETE"):
-                self.assertEqual(self.ask(method, "/api/demo", body=b"x")[0], 502)
-            self.assertEqual({r[1] for r in self.requests()}, {"GET", "HEAD"})
+            # Nothing was sent to Rust: Next does the work, once, with the body as it came.
+            self.log.write_text("")
+            for method, size in (("POST", 1), ("DELETE", 1), ("POST", 300_000)):
+                self.assertEqual(self.who(method, "/api/demo", body=b"x" * size), "next")
+            self.assertEqual([(r[0], r[1], r[4]) for r in self.requests()], [("next", "POST", 1), ("next", "DELETE", 1), ("next", "POST", 300_000)])
             # Back to Next while Rust is down, which is when it matters.
             self.switch("off", "demo-write")
             self.assertEqual(self.who("POST", "/api/demo"), "next")
@@ -906,7 +924,7 @@ class Route(unittest.TestCase):
                 self.assertIn("Next answers every GET and HEAD. nginx still runs the map of before", said)
                 self.assertIn("nothing is saved: POST /api/demo, DELETE /api/demo, POST /api/hang", said)
                 self.assertEqual((self.dir / "docker").read_text(), "stop -t 5 eno-rs-a eno-rs-b\n")
-                self.assertEqual((self.who("GET", "/api/demo"), self.ask("POST", "/api/demo", body=b"x")[0]), ("next", 502))
+                self.assertEqual((self.who("GET", "/api/demo"), self.who("POST", "/api/demo", body=b"x")), ("next", "next"))
                 # Until nginx has loaded it, everybody is told that it is on, and nothing new is started.
                 self.assertEqual(self.gate_says(), "demo,demo-write")
                 self.assertIn("port=43003 on=demo,demo-write", self.switch("status"))
@@ -1180,17 +1198,17 @@ class Route(unittest.TestCase):
         self.assertEqual([(r[0], r[1]) for r in self.requests()], [("rust-a", "POST"), ("rust-a", "DELETE")])
         self.assertEqual(self.who("GET", "/api/demo"), "next")
 
-    def test_a_write_that_rust_does_not_take_is_logged_as_rust_s(self):
+    def test_a_write_that_rust_does_not_take_is_logged_as_a_stand_in(self):
         self.switch("on", "demo")
         self.switch("on", "demo-write")
         log = self.dir / "logs/eno-vn.access.log"
         self.stop("rust-a")
         try:
             log.write_text("")
-            self.assertEqual(self.ask("POST", "/api/demo", body=b"x")[0], 502)
+            self.assertEqual(self.ask("POST", "/api/demo", body=b"x")[0], 200)
             self.assertEqual(self.ask("GET", "/api/demo")[0], 200)
             self.until(lambda: len(log.read_text().splitlines()) == 2)
-            self.assertEqual([line.rpartition(" ")[2] for line in log.read_text().splitlines()], ["eno-rs=rust", "eno-rs=stand-in"])
+            self.assertEqual([line.rpartition(" ")[2] for line in log.read_text().splitlines()], ["eno-rs=stand-in", "eno-rs=stand-in"])
             seen = self.watch_reads(log)
             self.assertEqual((len(seen["bad"]), len(seen["rust"]["bad"])), (0, 2))
             # Nobody at all: Next's fault as well, for what it was asked.
@@ -1199,7 +1217,7 @@ class Route(unittest.TestCase):
             self.assertEqual((self.ask("POST", "/api/demo", body=b"x")[0], self.ask("GET", "/api/demo")[0]), (502, 502))
             self.until(lambda: len(log.read_text().splitlines()) == 2)
             seen = self.watch_reads(log)
-            self.assertEqual((len(seen["bad"]), len(seen["rust"]["bad"])), (1, 2))
+            self.assertEqual((len(seen["bad"]), len(seen["rust"]["bad"])), (2, 2))
         finally:
             self.start("rust-a", 43003)
             if "next" not in self.stubs:

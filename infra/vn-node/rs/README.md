@@ -20,8 +20,8 @@
 Only the host `eno.vn` is mapped, only the plain spelling of an address, and only the methods a group names. Outside `/api/`,
 `/.well-known/` and `/feeds/` a group may name only the single files that `eno-route-map.py` lists (`FILES`).
 
-**When Rust is in trouble.** Down, or silent for 15 seconds: a GET or HEAD goes to Next. A write is never sent twice: it ends as an error at
-once when Rust is down, and after 240 seconds of silence, as at Next, because its work may go on and be paid for. Whatever Rust does answer reaches the visitor. With 502, 503 or 504 a route says that an outside service fails or limits us, and
+**When Rust is in trouble.** Down, or silent for 15 seconds: a GET or HEAD goes to Next. A write is never sent twice: when Rust is down no
+connection is made, so nothing was sent, and Next gets it; it ends as an error when the connection breaks, and after 240 seconds of silence, as at Next, because its work may go on and be paid for. Whatever Rust does answer reaches the visitor. With 502, 503 or 504 a route says that an outside service fails or limits us, and
 Next would only ask that service again. Next's own addresses keep their 240 seconds. ⚠️ A GET that may work for longer than 15 seconds
 without sending anything must not move before `eno-rs-location.conf` allows for it, and the limit counts for Next too while it stands in.
 `/api/geo/boundaries` and `/api/geo/ward-areas` can wait about 30 seconds for a database that hangs. nginx goes to Next before that, which is
@@ -29,8 +29,7 @@ fine: they ask no outside service.
 
 **When nginx cannot be told.** On a full disk the map cannot be written, and a mistake in any file of nginx's configuration keeps it from
 loading a new one. Then `off <group>` ends with "IS NOT OFF". `all-off` stops the containers `eno-rs-a` and `eno-rs-b` instead: nginx finds
-nobody there and asks Next for every GET and HEAD. A write to an address that is on ends with a 502 until nginx has loaded the map, and
-nothing is saved; `translate` is the one group of `routes.toml` with a write (the screen then shows the English text). Exit code 4 says that this is so and that Next was seen to answer. Mend
+nobody there and asks Next, for writes too. Exit code 4 says that this is so and that Next was seen to answer. Mend
 what nginx says, then `all-off` again, and only then deploy Rust again. Until an `off` is proved, the map that nginx may still run is in
 `/run/eno-route/map-still-loaded`; the watchdog and `eno-deploy.sh` take it as "on", and `on` and `eno-rs-deploy.sh` refuse.
 

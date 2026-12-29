@@ -486,7 +486,7 @@ not_loaded(){   # $1 = what should be off
   fi
   writes=$(sed -n 's/^  # route //p' "$LOADED" | awk '{ for (i = 3; i <= NF; i++) if ($i != "GET" && $i != "HEAD") print $i, $2 }' | paste -sd, - | sed 's/,/, /g') || true
   warn "Rust is stopped, and Next answers every GET and HEAD. nginx still runs the map of before: mend what it says above, then 'all-off' again. Do not start Rust before that"
-  if [ -n "$writes" ]; then warn "until then these end with an error (502), and nothing is saved: $writes"; else warn "no address on Rust saves anything, so no visitor sees a difference"; fi
+  if [ -n "$writes" ]; then warn "Next gets these too, unless nginx still has an eno-rs-location.conf without @eno_rs_refused: then they end with a 502 and nothing is saved: $writes"; else warn "no address on Rust saves anything, so no visitor sees a difference"; fi
   if [ -z "${ENO_ROUTE_PURGE:-}" ]; then
     [ -s "$OLD_WORKERS" ] || echo none > "$OLD_WORKERS" || true
     settle_edge || true
