@@ -95,6 +95,13 @@ functions = [
   "api_key_used(text)",
   "shop_of_key(text)",
   "webhooks_of_key(text)",
+  # Ads (scripts/rust-login-ads.sql): a person's own by their live session, and one ad of a key's shop. No right on the ads, their orders or
+  # their figures; nothing here writes.
+  "own_ads(uuid, uuid)",
+  "own_ad_hours(uuid, uuid, text[], timestamp without time zone)",
+  "own_ad_orders(uuid, uuid, timestamp without time zone)",
+  "ad_of_key(text, text)",
+  "ad_hours_of_key(text, text)",
   # Uploads (scripts/rust-login-uploads.sql): a new photo goes on the list of files to delete, and off it when the visitor is told of it. No
   # right on that list itself.
   # The rest of what an upload asks is above: the counters, the shared table, Seller, Handle, desk_seller_ids(), people_with_address() and
