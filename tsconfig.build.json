@@ -5,6 +5,7 @@
     "apps/forum",
     "apps/wasp-pilot",
     "scripts/db-gate/bench",
+    "infra/vn-node/guide-ears",
     "**/*.test.ts",
     "**/*.test.tsx",
     "**/*.spec.ts",
