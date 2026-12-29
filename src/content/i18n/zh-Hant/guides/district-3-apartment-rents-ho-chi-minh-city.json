@@ -1,11 +1,11 @@
 {
- "source": "9d0e801fb58526bd",
+ "source": "9bd7947cd49e46c3",
  "strings": {
   "District 3 apartment rent: medians by size and per m²": "第3郡公寓租金：各尺寸與每平方公尺中位數",
   "District 3, HCMC apartment asking rents from the eno.vn Rent Index on 8 December 2026: median, middle half, studio, 1-bedroom and per m², against the city.": "胡志明市第3郡公寓要價租金，依 eno.vn 租金指數 2026 年 12 月 8 日數據：中位數、中間半數、套房、1房與每平方公尺，並與全市比較。",
   "District 3 apartment rents in Ho Chi Minh City: what the eno.vn Rent Index shows": "eno.vn 租金指數顯示的胡志明市第3郡公寓租金",
   "Rent Index data": "租金指數資料",
-  "On 8 December 2026 the eno.vn Rent Index put the median asking rent for a District 3 apartment about 49% above the Ho Chi Minh City median, from 64 District 3 listings. Studios were about a third above the city studio median. One-bedrooms were about 7% below the city one-bedroom median. eno.vn runs the index from asking prices on live eno.vn listings, not signed leases, and recalculates it every day. Every figure below is as of 8 December 2026.": "2026 年 12 月 8 日，eno.vn 租金指數顯示，第3郡公寓的要價租金中位數，比胡志明市中位數高出約 49%，依據 64 筆第3郡刊登。套房約高出全市套房中位數的三分之一。1房則比全市1房中位數低約 7%。eno.vn 根據 eno.vn 上即時刊登的要價計算此指數，而非已簽約的租約，並每天重新計算。以下所有數字皆為 2026 年 12 月 8 日的數據。",
+  "Apartment rent in District 3 is about 49% above the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 8 December 2026 (64 listings). Studios were about a third above the city studio median. One-bedrooms were about 7% below the city one-bedroom median. eno.vn runs the index from asking prices on live eno.vn listings, not signed leases, and recalculates it every day. Every figure below is as of 8 December 2026.": "第3郡公寓租金比胡志明市整體市場的中位數高出約 49%，依據為 2026 年 12 月 8 日 eno.vn 租金指數的要價（64 筆刊登）。套房約高出全市套房中位數的三分之一。1房則比全市1房中位數低約 7%。eno.vn 根據 eno.vn 上即時刊登的要價計算此指數，而非已簽約的租約，並每天重新計算。以下所有數字皆為 2026 年 12 月 8 日的數據。",
   "On 8 December 2026 the median asking rent for a District 3 apartment was {{vnd:8200000}} a month, and the middle half of listings asked {{vnd:5875000-12525000}}, according to the [eno.vn Rent Index](/hcmc-rent-index). These figures come from 64 listings.": "2026 年 12 月 8 日，第3郡公寓的要價租金中位數為每月 {{vnd:8200000}}，中間半數的刊登要價介於 {{vnd:5875000-12525000}} 之間，數據來自 [eno.vn 租金指數](/hcmc-rent-index)。這些數字來自 64 筆刊登。",
   "District 3 studios had a median of {{vnd:6000000}} a month (37 listings), and one-bedrooms had a median of {{vnd:9690000}} (15 listings). Both figures are from the 8 December 2026 snapshot.": "第3郡套房的每月租金中位數為 {{vnd:6000000}}（37 筆刊登），1房的中位數為 {{vnd:9690000}}（15 筆刊登）。兩者皆來自 2026 年 12 月 8 日的快照。",
   "On 8 December 2026 the median for a District 3 apartment was {{vnd:295000}} per m² a month. The citywide median was {{vnd:250000}}.": "2026 年 12 月 8 日，第3郡公寓每平方公尺每月的租金中位數為 {{vnd:295000}}。全市中位數為 {{vnd:250000}}。",
