@@ -25,6 +25,7 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
 use super::*;
+use crate::shop_goods::tests::load_functions;
 
 const ASKS: &str = include_str!("../../tests/fixtures/area-cron-new-apple-1-asks.jsonl");
 const ROWS: &str = include_str!("../../tests/fixtures/area-cron-new-apple-1-rows.jsonl");
@@ -225,6 +226,7 @@ async fn next(status: u16, wait: Duration) -> (String, Asked) {
 async fn own_database() -> Db {
     let url = std::env::var("ENO_CRON_NEW_APPLE_DB").unwrap();
     assert!(url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"));
+    load_functions(&url).await;
     let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
     Db::connect(&config).await.unwrap()
 }
@@ -324,11 +326,11 @@ async fn nights_as_typescript(db: &Db) {
         let cx = cx(db.clone(), &base, case["secret"].as_str());
         let broken = case["broken"] == true;
         if broken {
-            run(r#"ALTER TABLE "PartnerPurchaseLink" RENAME TO "PartnerPurchaseLink_gone""#).await;
+            run(r#"ALTER TABLE "Listing" RENAME TO "Listing_gone""#).await;
         }
         answers_as_recorded(&cx, &case).await;
         if broken {
-            run(r#"ALTER TABLE "PartnerPurchaseLink_gone" RENAME TO "PartnerPurchaseLink""#).await;
+            run(r#"ALTER TABLE "Listing_gone" RENAME TO "Listing""#).await;
         }
 
         let mut pages: Vec<String> = asked

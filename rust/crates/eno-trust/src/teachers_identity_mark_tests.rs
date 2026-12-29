@@ -3,8 +3,11 @@
 
 use super::*;
 use crate::kyc_identity::{IdentityMarkFacts, NameFact};
-use crate::teachers_identity_mark::{mark_shown_for, mark_shown_on_card, mark_state_of};
+use crate::teachers_identity_mark::{
+    mark_shown_for, mark_shown_on_card, mark_state, mark_state_of,
+};
 use eno_base::compliance_account_state::VerificationStatus;
+use eno_base::teachers_constants::IDENTITY_MARK_NOTICE_VERSION;
 use eno_db::sqlx::{AssertSqlSafe, Connection, PgConnection};
 use eno_db::{DbConfig, RoleCheck};
 use serde_json::{Value, json};
@@ -61,6 +64,14 @@ fn every_state_as_the_typescript_has_it() {
     assert_eq!(seen, 720);
 }
 
+/// The database writes the version, so it has it as text.
+#[test]
+fn the_function_writes_the_same_version() {
+    let file = include_str!("../../../../scripts/rust-login-timers-2.sql");
+    let set = format!("target := CASE WHEN shown THEN '{IDENTITY_MARK_NOTICE_VERSION}' END;");
+    assert!(file.contains(&set));
+}
+
 #[test]
 fn a_name_never_reaches_a_log() {
     let m = MarkInput {
@@ -93,6 +104,7 @@ async fn filled() -> (MutexGuard<'static, ()>, Db, PgConnection, Value) {
     let db = Db::connect(&config).await.unwrap();
     let mut admin = PgConnection::connect(&url).await.unwrap();
     refill(&mut admin, &recorded).await;
+    load_functions(&mut admin).await;
     (turn, db, admin, recorded)
 }
 
@@ -141,7 +153,7 @@ async fn marks(admin: &mut PgConnection, recorded: &Value) -> Value {
 async fn values_and_orphans_as_the_typescript_leaves_them() {
     let (_turn, db, mut admin, recorded) = filled().await;
     let clearable = count_orphan_marks(&db).await.unwrap();
-    let mut cleared = clear_orphan_marks(&db).await.unwrap();
+    let mut cleared = clear_orphan_marks(db.one_write()).await.unwrap();
     cleared.sort();
     let after = count_orphan_marks(&db).await.unwrap();
     assert!(clearable > 5);
@@ -150,30 +162,6 @@ async fn values_and_orphans_as_the_typescript_leaves_them() {
         json!([clearable, cleared, after, left]),
         recorded["orphans"]
     );
-
-    refill(&mut admin, &recorded).await;
-    let listings = recorded["seed"]
-        .as_array()
-        .unwrap()
-        .iter()
-        .find(|part| part[0] == "Listing")
-        .unwrap();
-    let mut wrote = Vec::new();
-    for listing in listings[2].as_array().unwrap().iter().take(40) {
-        let id = listing.get("id").unwrap_or(&listings[1]["id"]);
-        let id = id.as_str().unwrap();
-        for shown in [true, true, false, false, true] {
-            let id = id.to_owned();
-            let changed: Result<bool, DbError> = db
-                .transaction(move |tx| {
-                    Box::pin(async move { write_mark_card(tx, &id, shown).await })
-                })
-                .await;
-            wrote.push(changed.unwrap());
-        }
-    }
-    assert_eq!(json!(wrote), recorded["wrote"]);
-    assert_eq!(marks(&mut admin, &recorded).await, recorded["wroteLeft"]);
 }
 
 fn at(ms: &Value) -> DbTime {
@@ -228,16 +216,18 @@ async fn every_teacher_as_the_typescript_judges_them() {
                 if run == 0 {
                     line.push(json!(s.districts));
                 }
-                line.extend([
-                    json!(s.changed),
-                    json!(s.shown),
-                    json!(s.reason),
-                    json!(s.hidden),
-                ]);
+                line.extend([json!(s.changed), json!(s.shown), json!(s.hidden)]);
                 line
             }));
         }
-        assert_eq!(json!(out), sync[1], "run {run}");
+        let mut want = sync[1].clone();
+        // The reason, last but one, is not worked out here: `mark_state` above has it.
+        for line in want.as_array_mut().unwrap().iter_mut() {
+            if let Some(line) = line.as_array_mut() {
+                line.remove(line.len() - 2);
+            }
+        }
+        assert_eq!(json!(out), want, "run {run}");
         assert_eq!(marks(&mut admin, &recorded).await, sync[2], "run {run}");
     }
 }

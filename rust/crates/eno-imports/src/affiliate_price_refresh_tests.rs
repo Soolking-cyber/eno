@@ -6,10 +6,11 @@ use std::sync::{Arc, Mutex};
 use eno_bridge::Bridge;
 use eno_core::cx::Config;
 use eno_db::{
-    DbConfig, RoleCheck,
-    sqlx::{Connection, PgConnection},
+    Db, DbConfig, DbError, RoleCheck,
+    sqlx::{self, AssertSqlSafe, Connection, PgConnection},
 };
 use eno_fetch::{Fetch, HangUp};
+use eno_trust::licence_stamp::licence_cleared_sql;
 use serde_json::json;
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
@@ -33,6 +34,72 @@ pub(crate) fn cx(db: Db, api: &str, config: &[(&str, &str)]) -> Cx {
 fn no_database() -> Db {
     let config = DbConfig::new("postgresql://nobody@127.0.0.1:9/none").unwrap();
     Db::open(&config.role_check(RoleCheck::Off)).unwrap()
+}
+
+const CHUNK: usize = 500;
+
+/// Gone from the shop: sold. Back in it: on sale again, unless it was marked sold by hand or waits for the licence check.
+pub(crate) async fn apply_stock_reconcile(
+    db: &Db,
+    retire: &[String],
+    restore: &[String],
+) -> Result<Stock, DbError> {
+    let mut stock = Stock::default();
+    for ids in retire.chunks(CHUNK) {
+        let done = sqlx::query(
+            r#"UPDATE "Listing" SET status = 'sold', "updatedAt" = $2 WHERE id = ANY($1) AND status = 'active'"#,
+        )
+        .bind(ids)
+        .bind(DbTime::now())
+        .execute(db.one_write())
+        .await?;
+        stock.retired += done.rows_affected();
+    }
+    if restore.is_empty() {
+        return Ok(stock);
+    }
+    let cleared = licence_cleared_sql("")
+        .map_err(|error| DbError::from(sqlx::Error::Protocol(error.to_string())))?;
+    let back = format!(
+        r#"UPDATE "Listing" SET status = 'active', "updatedAt" = $2
+            WHERE id = ANY($1) AND status = 'sold' AND "soldChannel" IS NULL AND "soldAt" IS NULL AND {cleared}"#
+    );
+    for ids in restore.chunks(CHUNK) {
+        // Fixed text: nothing from outside stands in it.
+        let done = sqlx::query(AssertSqlSafe(back.as_str()))
+            .bind(ids)
+            .bind(DbTime::now())
+            .execute(db.one_write())
+            .await?;
+        stock.restored += done.rows_affected();
+    }
+    Ok(stock)
+}
+
+/// How many rows were written.
+pub(crate) async fn apply_price_changes(db: &Db, changes: &[PriceChange]) -> Result<u64, DbError> {
+    let mut written = 0;
+    for chunk in changes.chunks(CHUNK) {
+        let ids: Vec<&str> = chunk.iter().map(|change| change.id.as_str()).collect();
+        let prices: Vec<f64> = chunk.iter().map(|change| change.to).collect();
+        let links: Vec<Option<&str>> = chunk
+            .iter()
+            .map(|change| change.affiliate_url.as_deref())
+            .collect();
+        let done = sqlx::query(
+            r#"UPDATE "Listing" AS l SET price = v.price, "affiliateUrl" = COALESCE(v.aff, l."affiliateUrl"), "updatedAt" = $4
+                 FROM unnest($1::text[], $2::double precision[], $3::text[]) AS v(id, price, aff)
+                WHERE l.id = v.id AND l.status IN ('active', 'sold')"#,
+        )
+        .bind(ids)
+        .bind(prices)
+        .bind(links)
+        .bind(DbTime::now())
+        .execute(db.one_write())
+        .await?;
+        written += done.rows_affected();
+    }
+    Ok(written)
 }
 
 type Script = Arc<Mutex<Vec<Value>>>;

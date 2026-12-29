@@ -16,6 +16,9 @@ USAGE="usage: eno-cron-target.sh status | compare <job> | on <job> | off <job>"
 die(){ echo "✗ $1" >&2; exit 1; }
 
 COMMAND=${1:-}; JOB=${2:-}
+# Seconds for a run in Next, as its unit has it, and for a rehearsal: these two read the shops first, as slowly as a night does.
+RUN=900; REHEARSAL=120
+case $JOB in new-apple) RUN=1200; REHEARSAL=1200;; affiliate-prices) REHEARSAL=900;; esac
 [ "$COMMAND" = status ] || [[ $JOB =~ ^[a-z]+(-[a-z]+)*$ ]] || die "$USAGE"
 
 port(){
@@ -34,7 +37,7 @@ rehearse(){   # $1 = file for the answer
   secret=$(docker exec eno-vn-app printenv CRON_SECRET) || die "the container of Next does not answer"
   [ -n "$secret" ] || die "no CRON_SECRET in the container of Next"
   secret=${secret//\\/\\\\}; secret=${secret//\"/\\\"}
-  code=$(curl -s --config - -o "$1" -w '%{http_code}' --max-time 120 -H "Host: eno.vn" \
+  code=$(curl -s --config - -o "$1" -w '%{http_code}' --max-time "$REHEARSAL" -H "Host: eno.vn" \
     "http://127.0.0.1:$port/api/cron/$JOB/rehearsal" <<<"header = \"Authorization: Bearer ${secret}\"") || die "Rust did not answer (port $port)"
   case $code in
     200) ;;
@@ -56,7 +59,7 @@ compare)
   rehearse "$DIR/would"
   # Empty: it fits nothing yet, and from here on eno-cron.sh lets one call of this job in at a time.
   : > "$FITTED/$JOB"
-  "$CRON" "$JOB" eno.vn 3001 900 >/dev/null || die "the run in Next failed; its answer is in /tmp/eno-cron-$JOB.out"
+  "$CRON" "$JOB" eno.vn 3001 "$RUN" >/dev/null || die "the run in Next failed; its answer is in /tmp/eno-cron-$JOB.out"
   cp "/tmp/eno-cron-$JOB.out" "$DIR/did"
   rehearse "$DIR/left"
   python3 - "$JOB" "$DIR" <<'PY' || die "$JOB: not the same. Rows may have changed in between; once more, then look for the reason"
@@ -68,9 +71,29 @@ missing = lambda a: {"totalMissing": a["totalMissing"], **{lang: n["missing"] fo
 numbers = lambda a: [n for v in a.values() for n in (numbers(v) if isinstance(v, dict) else [v])]
 nothing = lambda pick: not any(numbers(pick(left)))
 sweep = some("expired", "erased", "reviews", "voteEvents")
+marks = some("checked", "changed", "purged")
+# Three reads of the shops, minutes apart. What counts is that Next left exactly the goods Rust foresaw, and that Rust finds them right.
+same = lambda: would["after"] == left["before"] == left["after"]
+# The rows written: Rust says them beside the night, as the database counted them; in the answer of Next they are the sums over its shops.
+def goods(a):
+    results = a.get("night", a)["results"]
+    total = lambda *names: sum(r.get(n) or 0 for r in results for n in names)
+    stock = lambda name: sum((r.get("stock") or {}).get(name, 0) for r in results)
+    rows = {
+        "sold": total("retired", "staleSold", "staleNewApple", "soldNotUsed", "soldOut") + stock("retired"),
+        "back": total("restored") + stock("restored"),
+        "hidden": sum((r.get("restockScreen") or {}).get("hidden", 0) for r in results),
+        "priced": total("priced", "changed"),
+        "links": total("staffLinks"),
+    }
+    said = {(r.get("shop") or r.get("campaign") or "stale"): [r.get(n) for n in ("error", "skipped", "trusted", "retireHeld", "mayRetire")] for r in results}
+    return {**({name: a[name] for name in rows} if "night" in a else rows), "shops": said}
 drafts = some("deleted", "outcomeSessionsPurged", "signInRecordsPurged", "zalo")
 # What both must say, and what Rust must find once Next is through: nothing, or for the translations less than before, as some never succeed.
 jobs = {
+    "identity-marks": (marks, same),
+    "new-apple": (goods, same),
+    "affiliate-prices": (goods, same),
     "price-stats": (some("segments", "fallback", "pruned", "positioned"), lambda: left["before"] == left["after"]),
     "school-proof-retention": (sweep, lambda: nothing(sweep)),
     "teacher-draft-retention": (drafts, lambda: nothing(drafts)),
@@ -83,6 +106,9 @@ pick, through = jobs[job]
 print("Rust would:", json.dumps(pick(would)))
 print("Next did:  ", json.dumps(pick(did)))
 print("Rust after:", json.dumps(pick(left)), "as it should be" if through() else "not done")
+if "night" in would and job == "new-apple":
+    # Shown, not asked for: one read may miss a page that another one got.
+    print("Links confirmed: Rust", would.get("confirmed"), "Next", sum(r.get("stamped") or 0 for r in did["results"]))
 sys.exit(0 if pick(would) == pick(did) and through() else 1)
 PY
   [ "$(release)" = "$RELEASE" ] || die "the Rust service was deployed meanwhile; once more"

@@ -117,6 +117,16 @@ fn partition(
 /// Rows of one statement.
 const CHUNK: usize = 1000;
 
+/// The decision alone, about those of the rows that are still sold. Nothing is written: a night whose login may not hide a listing itself does
+/// that through a function of the database.
+pub async fn decide_restock(
+    db: &Db,
+    ids: &[String],
+    merchant: Option<&str>,
+) -> Result<RestockDecision, DbError> {
+    decide_with(db, ids, merchant, screen_import_row).await
+}
+
 /// Reads the texts of those rows that are still sold, screens them, and hides the refused ones that are sold even then: a removed row, or
 /// one a person moved, is never touched. The number is of the rows the hide changed.
 ///
@@ -136,6 +146,28 @@ async fn screen_with(
     merchant: Option<&str>,
     screen: impl Fn(&ScreenRow<'_>) -> ScreenOutcome + Send + 'static,
 ) -> Result<(RestockDecision, u64), DbError> {
+    let decision = decide_with(db, ids, merchant, screen).await?;
+    let mut hidden = 0;
+    let hide: Vec<&str> = decision.hide.iter().map(|flag| flag.id.as_str()).collect();
+    for ids in hide.chunks(CHUNK) {
+        let done = sqlx::query(
+            r#"UPDATE "Listing" SET status = 'hidden', "updatedAt" = $2 WHERE id = ANY($1) AND status = 'sold'"#,
+        )
+        .bind(ids)
+        .bind(DbTime::now())
+        .execute(db.one_write())
+        .await?;
+        hidden += done.rows_affected();
+    }
+    Ok((decision, hidden))
+}
+
+async fn decide_with(
+    db: &Db,
+    ids: &[String],
+    merchant: Option<&str>,
+    screen: impl Fn(&ScreenRow<'_>) -> ScreenOutcome + Send + 'static,
+) -> Result<RestockDecision, DbError> {
     let mut seen = HashSet::new();
     let ids: Vec<String> = ids.iter().filter(|id| seen.insert(*id)).cloned().collect();
     let mut rows = Vec::new();
@@ -156,22 +188,8 @@ async fn screen_with(
     // Thousands of texts against long lists of patterns: not on a thread that answers visitors.
     let merchant = merchant.map(str::to_owned);
     let work = move || partition(&ids, &rows, merchant.as_deref(), screen);
-    let decision = tokio::task::spawn_blocking(work)
-        .await
-        .map_err(|_| sqlx::Error::WorkerCrashed)?;
-    let mut hidden = 0;
-    let hide: Vec<&str> = decision.hide.iter().map(|flag| flag.id.as_str()).collect();
-    for ids in hide.chunks(CHUNK) {
-        let done = sqlx::query(
-            r#"UPDATE "Listing" SET status = 'hidden', "updatedAt" = $2 WHERE id = ANY($1) AND status = 'sold'"#,
-        )
-        .bind(ids)
-        .bind(DbTime::now())
-        .execute(db.one_write())
-        .await?;
-        hidden += done.rows_affected();
-    }
-    Ok((decision, hidden))
+    let decision = tokio::task::spawn_blocking(work).await;
+    Ok(decision.map_err(|_| sqlx::Error::WorkerCrashed)?)
 }
 
 /// Flags a report names. Their number is always the full one.

@@ -1890,6 +1890,75 @@
    "src/lib/storefront-host.ts": "63144ac26a191b22"
   }
  },
+ "/api/cron/affiliate-prices": {
+  "rust": "rust/crates/eno-imports/src/affiliate_night.rs",
+  "files": {
+   "src/app/api/cron/affiliate-prices/route.ts": "6fc0a909f13387b8",
+   "src/lib/accesstrade-removal.ts": "8c27c43c57bdd44f",
+   "src/lib/accesstrade-restore.ts": "0f789bb663bd357e",
+   "src/lib/ad-banned.ts": "8bb9cd8c9269bab2",
+   "src/lib/affiliate-night.ts": "97937f3608fbc986",
+   "src/lib/affiliate-price-refresh.ts": "df586348bb97a619",
+   "src/lib/api/dry-run.ts": "d3a8dd596b10a6a9",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/eno-run-partners.ts": "3305fecad1692577",
+   "src/lib/feed-text.ts": "ac3c58b1ab6e5aff",
+   "src/lib/import-screen.ts": "727282aaf590535c",
+   "src/lib/licence-stamp.ts": "e89cea6e1fe0878d",
+   "src/lib/licence-whitelist.ts": "08a428403c38d404",
+   "src/lib/new-apple-night.ts": "9a23c7655e8466c3",
+   "src/lib/new-apple-read.ts": "4f89d7001de34d7a",
+   "src/lib/new-apple-text.ts": "9c489e29bf3eabb0",
+   "src/lib/new-apple.ts": "de535a3de82669bd",
+   "src/lib/new-home-lines.ts": "e601b0aafdffcc1d",
+   "src/lib/partner-purchase-link.ts": "b60206f9987ec8f1",
+   "src/lib/publish-guard.ts": "e38d8c84b42f130f",
+   "src/lib/restock-screen.ts": "70b98324f02e15a5",
+   "src/lib/retired-imports.ts": "ff8246a5bd36d6a4",
+   "src/lib/used-signal.ts": "81b3e5fddf9decda"
+  }
+ },
+ "/api/cron/identity-marks": {
+  "rust": "rust/crates/eno-trust/src/routes/cron_identity_marks.rs",
+  "files": {
+   "src/app/api/cron/identity-marks/route.ts": "15ac3ec02da992e3",
+   "src/lib/api/dry-run.ts": "d3a8dd596b10a6a9",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/compliance/account-state.ts": "cc0de410c4d73edd",
+   "src/lib/compliance/derive-verification.ts": "60e4e85513746556",
+   "src/lib/compliance/identity-reconcile.ts": "111a72de75d6624d",
+   "src/lib/identity/verify-decision.ts": "09c6899d7bcba03f",
+   "src/lib/kyc/identity.ts": "d21b411c89274f9c",
+   "src/lib/listing-removed.ts": "9ca429e93861322a",
+   "src/lib/teachers/constants.ts": "5fe37c9e5b26df13",
+   "src/lib/teachers/identity-mark-card.ts": "7fc010a49c504088",
+   "src/lib/teachers/identity-mark.ts": "579e265b08363597",
+   "src/lib/teachers/revalidate.ts": "9931a1ee86d02bc0"
+  }
+ },
+ "/api/cron/new-apple": {
+  "rust": "rust/crates/eno-imports/src/new_apple_night.rs",
+  "files": {
+   "src/app/api/cron/new-apple/route.ts": "4bfde434c36b70ef",
+   "src/lib/ad-banned.ts": "8bb9cd8c9269bab2",
+   "src/lib/affiliate-price-refresh.ts": "df586348bb97a619",
+   "src/lib/api/dry-run.ts": "d3a8dd596b10a6a9",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/eno-run-partners.ts": "3305fecad1692577",
+   "src/lib/feed-text.ts": "ac3c58b1ab6e5aff",
+   "src/lib/import-screen.ts": "727282aaf590535c",
+   "src/lib/licence-stamp.ts": "e89cea6e1fe0878d",
+   "src/lib/licence-whitelist.ts": "08a428403c38d404",
+   "src/lib/new-apple-night.ts": "9a23c7655e8466c3",
+   "src/lib/new-apple-read.ts": "4f89d7001de34d7a",
+   "src/lib/new-apple-text.ts": "9c489e29bf3eabb0",
+   "src/lib/new-apple.ts": "de535a3de82669bd",
+   "src/lib/new-home-lines.ts": "e601b0aafdffcc1d",
+   "src/lib/publish-guard.ts": "e38d8c84b42f130f",
+   "src/lib/restock-screen.ts": "70b98324f02e15a5",
+   "src/lib/used-signal.ts": "81b3e5fddf9decda"
+  }
+ },
  "/api/cron/price-stats": {
   "rust": "rust/crates/eno-listings/src/routes/cron_price_stats.rs",
   "files": {

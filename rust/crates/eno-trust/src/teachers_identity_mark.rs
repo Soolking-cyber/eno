@@ -15,7 +15,9 @@ use serde::Serialize;
 use sqlx::PgExecutor;
 use uuid::Uuid;
 
-use crate::kyc_identity::{IdentityMarkFacts, NameFact, identity_mark_facts};
+use crate::kyc_identity::{
+    IdentityMarkFacts, NameFact, identity_mark_facts, teacher_identity_facts,
+};
 
 /// Why the mark does not show, in the order the reasons are looked at.
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -100,6 +102,18 @@ pub async fn mark_state<'e>(
     let facts = identity_mark_facts(ex, &[(m.profile_id, name)], now).await?;
     let facts = facts.get(&m.profile_id).unwrap_or(&IdentityMarkFacts::NONE);
     Ok(mark_state_of(m, facts))
+}
+
+/// The state for the writer of the card, which the nightly job runs too: read through a function of the database. ⚠️ Only `shown` is that of
+/// [`mark_state`]: of a mark that does not show, the function keeps the names back, so the reason may be another.
+pub(crate) async fn mark_state_for_card<'e>(
+    ex: impl PgExecutor<'e>,
+    m: &MarkInput,
+    now: DbTime,
+) -> Result<MarkState, DbError> {
+    let name = m.full_name.as_deref().unwrap_or_default();
+    let facts = teacher_identity_facts(ex, m.profile_id, name, now).await?;
+    Ok(mark_state_of(m, &facts))
 }
 
 /// A profile with a name whose teacher did not hide the mark. Otherwise nothing about the identity matters.

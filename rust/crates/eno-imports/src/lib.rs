@@ -30,5 +30,6 @@ pub mod nhatot_listing;
 pub mod robusta_coffee_price_vietnam_load_coffee_prices;
 pub mod routes;
 pub mod secondhand_showcase_run;
+mod shop_goods;
 pub mod vehicle_rental_listing;
 pub mod wholesale_green_coffee_vietnam_landing_target;

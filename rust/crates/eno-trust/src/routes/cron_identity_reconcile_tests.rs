@@ -20,6 +20,7 @@ use tokio::net::{TcpListener, TcpStream};
 
 use super::*;
 use crate::compliance_derive_verification::as_status;
+use crate::teachers_identity_mark_card::load_functions;
 
 const GATE: &str = include_str!("../../tests/fixtures/area-cron-identity-reconcile-1-gate.jsonl");
 const ANSWERS: &str =
@@ -261,6 +262,7 @@ async fn left(admin: &mut PgConnection, sql: &str) -> Value {
 async fn answers_and_leaves_what_typescript_does() {
     let database = throwaway();
     let mut admin = PgConnection::connect(&database).await.unwrap();
+    load_functions(&mut admin).await;
     let pages = Pages::default();
     let cx = cx(&database, &pages.open().await, Some("cron-secret"));
     let (left_sql, start, recorded) = cases();
@@ -308,6 +310,7 @@ async fn answers_and_leaves_what_typescript_does() {
 async fn the_run_ends_when_the_caller_has_gone() {
     let database = throwaway();
     let mut admin = PgConnection::connect(&database).await.unwrap();
+    load_functions(&mut admin).await;
     let (left_sql, start, recorded) = cases();
     let named = |case: &&Value| case["name"] == "a teacher gets the tick";
     let case = recorded.iter().find(named).unwrap();

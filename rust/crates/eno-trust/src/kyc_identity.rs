@@ -329,25 +329,46 @@ pub async fn identity_mark_facts<'e>(
     .await?;
     let people = by_person(rows);
     let facts = |(profile, shown): &(Uuid, &str)| {
-        let Some(rows) = people.get(profile) else {
-            return (*profile, IdentityMarkFacts::NONE);
-        };
-        let (status, source) = derive_verification(rows, now);
-        let name = match source {
-            Some(row) if status == VerificationStatus::Verified => {
-                let part = |v: &Option<String>| v.clone().unwrap_or_default();
-                name_on_document(&part(&row.surname), &part(&row.given_names), shown)
-            }
-            _ => NameFact::None,
-        };
-        let facts = IdentityMarkFacts {
-            status,
-            resubmitted: rows.iter().any(|row| row.status == "pending"),
-            name,
-        };
-        (*profile, facts)
+        let rows = people.get(profile).map_or(&[][..], Vec::as_slice);
+        (*profile, facts_of(rows, shown, now))
     };
     Ok(entries.iter().map(facts).collect())
+}
+
+/// The same for one teacher, through a function of the database (scripts/rust-login-timers-2.sql): the nightly job's login reads no identity check.
+/// It hands out the names only where a mark may show, so elsewhere [`NameFact::None`] says nothing.
+pub(crate) async fn teacher_identity_facts<'e>(
+    ex: impl PgExecutor<'e>,
+    teacher: Uuid,
+    shown: &str,
+    now: DbTime,
+) -> Result<IdentityMarkFacts, DbError> {
+    let rows: Vec<PersonRow> = sqlx::query_as(
+        r#"SELECT "profileId", status, "decidedAt", "documentExpiresAt", surname, "givenNames" FROM identity_checks_of_teacher($1)"#,
+    )
+    .bind(teacher)
+    .fetch_all(ex)
+    .await?;
+    Ok(facts_of(&rows, shown, now))
+}
+
+fn facts_of(rows: &[PersonRow], shown: &str, now: DbTime) -> IdentityMarkFacts {
+    if rows.is_empty() {
+        return IdentityMarkFacts::NONE;
+    }
+    let (status, source) = derive_verification(rows, now);
+    let name = match source {
+        Some(row) if status == VerificationStatus::Verified => {
+            let part = |v: &Option<String>| v.clone().unwrap_or_default();
+            name_on_document(&part(&row.surname), &part(&row.given_names), shown)
+        }
+        _ => NameFact::None,
+    };
+    IdentityMarkFacts {
+        status,
+        resubmitted: rows.iter().any(|row| row.status == "pending"),
+        name,
+    }
 }
 
 fn name_on_document(surname: &str, given_names: &str, shown: &str) -> NameFact {

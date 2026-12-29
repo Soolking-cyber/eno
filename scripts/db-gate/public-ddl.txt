@@ -55,5 +55,6 @@ scripts/rust-login-partner-keys.sql
 scripts/site-member-count.sql
 scripts/rust-login-uploads.sql
 scripts/rust-login-timers.sql
+scripts/rust-login-timers-2.sql
 scripts/rust-files-role.sql
 scripts/rls-guard.sql

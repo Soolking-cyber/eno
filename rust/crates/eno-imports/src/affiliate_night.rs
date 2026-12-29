@@ -11,14 +11,13 @@ use axum::Json;
 use axum::http::StatusCode;
 use axum::response::{IntoResponse, Response};
 use eno_base::eno_run_partners::{eno_run_partner_sql, is_eno_run_partner};
-use eno_base::partner_purchase_link::{move_public_links_to_staff, upsert_purchase_links};
 use eno_base::retired_imports::{CampaignSource, ImportableCampaign, importable_campaign};
 use eno_bridge::{Pattern, Purge};
 use eno_core::accesstrade_removal::CAMPAIGN_SELLER_IDS;
 use eno_core::cx::{Cx, Error};
 use eno_db::{BoxFuture, DbError, DbTime, sqlx};
 use eno_listings::new_apple::NOT_NEW_APPLE_SQL;
-use eno_listings::restock_screen::{RestockDecision, restock_report, screen_restock};
+use eno_listings::restock_screen::{RestockDecision, restock_report};
 use indexmap::{IndexMap, IndexSet};
 use js_compat::text::utf16_truncate;
 use serde::{Deserialize, Serialize};
@@ -28,10 +27,11 @@ use uuid::Uuid;
 use crate::accesstrade_crawl_feed::fetch_crawl_prices;
 use crate::accesstrade_restore::{FeedItem, NameUrl, keep_used_rows};
 use crate::affiliate_price_refresh::{
-    AccessTrade, ExistingListing, FeedPrices, PriceChange, apply_price_changes,
-    apply_stock_reconcile, campaigns_from_env, diff_prices, merchant_name_for,
+    AccessTrade, ExistingListing, FeedPrices, PriceChange, Stock, campaigns_from_env, diff_prices,
+    merchant_name_for,
 };
-use crate::new_apple_night::sell_stale_new_apple;
+use crate::new_apple_night::{NightRehearsal, sell_stale_new_apple};
+use crate::shop_goods::Goods;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum NightSource {
@@ -128,14 +128,25 @@ pub(crate) trait Sources: Send + Sync {
         &'a self,
         links: &'a [(String, String)],
     ) -> BoxFuture<'a, Result<u64, DbError>>;
+    fn stock<'a>(
+        &'a self,
+        retire: &'a [String],
+        restore: &'a [String],
+    ) -> BoxFuture<'a, Result<Stock, DbError>>;
+    fn prices<'a>(&'a self, changes: &'a [PriceChange]) -> BoxFuture<'a, Result<u64, DbError>>;
+    /// Whether a shop that nobody owns may be written too. The site's login changes only the goods of the shops eno runs.
+    fn unowned_shops(&self) -> bool;
     fn refresh(&self, pages: Purge) -> BoxFuture<'_, ()>;
 }
 
-struct Live<'c>(&'c Cx);
+struct Live<'c> {
+    cx: &'c Cx,
+    goods: &'c Goods,
+}
 
 impl Sources for Live<'_> {
     fn sell_stale(&self) -> BoxFuture<'_, Result<Value, Error>> {
-        Box::pin(sell_stale_new_apple(self.0, DbTime::now()))
+        Box::pin(sell_stale_new_apple(self.cx, self.goods, DbTime::now()))
     }
     fn campaign_id<'a>(
         &'a self,
@@ -144,7 +155,7 @@ impl Sources for Live<'_> {
         deadline: i64,
     ) -> BoxFuture<'a, Result<Option<String>, Error>> {
         Box::pin(async move {
-            let shop = AccessTrade::new(self.0, key, Some(deadline));
+            let shop = AccessTrade::new(self.cx, key, Some(deadline));
             shop.campaign_id_for(campaign).await
         })
     }
@@ -156,7 +167,7 @@ impl Sources for Live<'_> {
         deadline: i64,
     ) -> BoxFuture<'a, Result<NightFeed, Error>> {
         Box::pin(async move {
-            let shop = AccessTrade::new(self.0, key, Some(deadline));
+            let shop = AccessTrade::new(self.cx, key, Some(deadline));
             let feed = shop.fetch_feed_prices(campaign, campaign_id).await?;
             Ok(feed.into())
         })
@@ -169,7 +180,7 @@ impl Sources for Live<'_> {
         shown: &'a [String],
     ) -> BoxFuture<'a, Result<NightFeed, Error>> {
         Box::pin(async move {
-            let feed = fetch_crawl_prices(self.0, campaign, campaign_id, Some(deadline), shown)
+            let feed = fetch_crawl_prices(self.cx, campaign, campaign_id, Some(deadline), shown)
                 .await
                 .map_err(|error| Error::Other(error.to_string()))?;
             let price = |(id, p): (String, crate::accesstrade_crawl_feed::FeedPrice)| {
@@ -212,22 +223,39 @@ impl Sources for Live<'_> {
         ids: &'a [String],
         merchant: &'a str,
     ) -> BoxFuture<'a, Result<(RestockDecision, u64), DbError>> {
-        Box::pin(screen_restock(&self.0.db, ids, Some(merchant)))
+        Box::pin(self.goods.screen(ids, merchant))
     }
     fn links_to_staff<'a>(
         &'a self,
         seller: &'a str,
     ) -> BoxFuture<'a, Result<Vec<String>, DbError>> {
-        Box::pin(move_public_links_to_staff(&self.0.db, seller, None))
+        Box::pin(self.goods.links_to_staff(seller))
     }
     fn save_links<'a>(
         &'a self,
         links: &'a [(String, String)],
     ) -> BoxFuture<'a, Result<u64, DbError>> {
-        Box::pin(upsert_purchase_links(&self.0.db, links))
+        Box::pin(self.goods.save_links(links))
+    }
+    fn stock<'a>(
+        &'a self,
+        retire: &'a [String],
+        restore: &'a [String],
+    ) -> BoxFuture<'a, Result<Stock, DbError>> {
+        Box::pin(self.goods.stock(retire, restore))
+    }
+    fn prices<'a>(&'a self, changes: &'a [PriceChange]) -> BoxFuture<'a, Result<u64, DbError>> {
+        Box::pin(self.goods.prices(changes))
+    }
+    fn unowned_shops(&self) -> bool {
+        false
     }
     fn refresh(&self, pages: Purge) -> BoxFuture<'_, ()> {
-        Box::pin(self.0.bridge.refresh(&self.0.db, pages))
+        Box::pin(async {
+            if !self.goods.is_rehearsal() {
+                self.cx.bridge.refresh(&self.cx.db, pages).await;
+            }
+        })
     }
 }
 
@@ -246,7 +274,26 @@ const MAX_RETIRE_FLOOR: usize = 25;
 const SAMPLE: usize = 5;
 
 pub async fn affiliate_night(ctx: &Cx, source: NightSource) -> NightAnswer {
-    night(ctx, &Live(ctx), source).await
+    let goods = &Goods::of(&ctx.db);
+    night(ctx, &Live { cx: ctx, goods }, source).await
+}
+
+/// What a night now would say and write. The shops are read as in a night, and nothing stays.
+///
+/// # Errors
+/// The transaction that takes the steps back. What fails before it is in the night's own answer.
+pub async fn rehearse_affiliate_night(
+    ctx: &Cx,
+    source: NightSource,
+) -> Result<NightRehearsal, Error> {
+    let goods = Goods::rehearsed(&ctx.db);
+    let others = Live {
+        cx: ctx,
+        goods: &goods,
+    };
+    let night = night(ctx, &others, source).await.body;
+    let goods = goods.rehearse().await?;
+    Ok(NightRehearsal { goods, night })
 }
 
 fn object(value: Value) -> Map<String, Value> {
@@ -447,6 +494,9 @@ impl Shop<'_> {
         let Some(campaign_id) = campaign_id.filter(|id| !id.is_empty()) else {
             return Ok(Done::Refused("not_an_approved_campaign"));
         };
+        if !eno_run && !others.unowned_shops() {
+            return Ok(Done::Refused("not_eno_run"));
+        }
         let mut feed = if self.crawl {
             let shown = self.shown(&seller).await?;
             let read = others.crawl(campaign, &campaign_id, self.deadline, &shown);
@@ -486,7 +536,7 @@ impl Shop<'_> {
         let active_all = held.iter().filter(|l| l.active()).count();
         let cap = retire_cap(active_all);
         let now_new_alarm = now_new.len() > cap;
-        let sold_not_used = retire(ctx, &now_new).await?;
+        let sold_not_used = others.stock(&now_new, &[]).await?.retired;
         self.retired.clone_from(&now_new);
         let sample: Vec<&String> = not_used.iter().take(SAMPLE).collect();
         if now_new_alarm {
@@ -497,7 +547,7 @@ impl Shop<'_> {
         let shown_sold_out =
             |l: &Held| !off_shelf(l) && crawl.sold_out_skus.contains(&l.external_id);
         let gone_out = ids(&shown_sold_out);
-        let sold_out = retire(ctx, &gone_out).await?;
+        let sold_out = others.stock(&gone_out, &[]).await?.retired;
         self.retired.extend_from_slice(&gone_out);
         let sold_out_alarm = gone_out.len() > cap.saturating_sub(count(sold_not_used))
             || (!gone_out.is_empty() && gone_out.len() + now_new.len() == active_all);
@@ -530,11 +580,11 @@ impl Shop<'_> {
             // The pages of such a shop show no link, so only a price is a change of them.
             changes.retain(moved_price);
             changes.iter_mut().for_each(|c| c.affiliate_url = None);
-            let written = apply_price_changes(&ctx.db, &changes).await?;
+            let written = others.prices(&changes).await?;
             staff_links = others.save_links(&links).await?;
             written
         } else {
-            apply_price_changes(&ctx.db, &changes).await?
+            others.prices(&changes).await?
         };
 
         let active_held = by_id.values().filter(|l| l.active()).count();
@@ -573,16 +623,14 @@ impl Shop<'_> {
             Vec::new()
         };
         let restore = screen.as_ref().map(|(decision, _)| &decision.restock);
-        let stock = apply_stock_reconcile(
-            &ctx.db,
-            if may_retire {
-                &retire_candidates
-            } else {
-                &drain
-            },
-            restore.map_or(&[], Vec::as_slice),
-        )
-        .await?;
+        let gone = if may_retire {
+            &retire_candidates
+        } else {
+            &drain
+        };
+        let stock = others
+            .stock(gone, restore.map_or(&[], Vec::as_slice))
+            .await?;
         if !may_retire {
             tracing::warn!(%campaign, complete = feed.complete, matched_active, active_held, candidates = retire_candidates.len(), cap = retire_cap, "affiliate night: nothing missing is retired");
         }
@@ -696,7 +744,7 @@ impl Shop<'_> {
         let sql = format!(
             r#"SELECT l.id, l."externalId" AS external_id, l.price, CASE WHEN $2 THEN p.url ELSE l."affiliateUrl" END AS affiliate_url,
                       l.status, l.condition
-                 FROM "Listing" l LEFT JOIN "PartnerPurchaseLink" p ON p."listingId" = l.id
+                 FROM "Listing" l LEFT JOIN shop_links($1) p ON p.listing = l.id
                 WHERE l."sellerId" = $1 AND l."externalId" IS NOT NULL AND {NOT_NEW_APPLE_SQL} ORDER BY l.id"#
         );
         Ok(sqlx::query_as(sqlx::AssertSqlSafe(sql))
@@ -718,10 +766,6 @@ fn count(rows: u64) -> usize {
 
 fn retire_cap(active: usize) -> usize {
     MAX_RETIRE_FLOOR.max((active as f64 * MAX_RETIRE_FRACTION).floor() as usize)
-}
-
-async fn retire(ctx: &Cx, ids: &[String]) -> Result<u64, DbError> {
-    Ok(apply_stock_reconcile(&ctx.db, ids, &[]).await?.retired)
 }
 
 #[cfg(test)]

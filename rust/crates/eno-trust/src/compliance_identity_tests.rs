@@ -35,6 +35,7 @@ use crate::{
     compliance_derive_verification::start_of_ict_day,
     compliance_identity_effects::{CardSync, SiteEffects, apply_identity_effects},
     compliance_identity_holds::release_identity_holds,
+    teachers_identity_mark_card::load_functions,
     trust::{Cached, Recomputed, TrustBreakdown, TrustInputs},
 };
 
@@ -357,7 +358,8 @@ async fn site() -> (Held<'static, ()>, Cx, PgConnection, Pages) {
         storage: None,
         config: Arc::new(Config::new(settings)),
     };
-    let admin = PgConnection::connect(&url).await.unwrap();
+    let mut admin = PgConnection::connect(&url).await.unwrap();
+    load_functions(&mut admin).await;
     (turn, cx, admin, pages)
 }
 

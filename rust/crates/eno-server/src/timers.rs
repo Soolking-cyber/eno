@@ -13,7 +13,7 @@ use axum::{
 use eno_base::edition::EditionConfig;
 use eno_bridge::Bridge;
 use eno_core::cx::{Config, Cx, Error};
-use eno_db::Db;
+use eno_db::{Db, DbTime};
 use eno_fetch::{Fetch, HangUp, storage::Storage};
 use eno_guard::{ApiError, Json, Secret, cron_routes, only_get};
 use serde::Serialize;
@@ -31,6 +31,8 @@ const FILES_KEY: &str = "ENO_RS_FILES_KEY";
 const SUPABASE: &str = "NEXT_PUBLIC_SUPABASE_URL";
 
 const NEEDED: [&str; 2] = ["CRON_SECRET", "NEXT_PUBLIC_ENO_EDITION"];
+/// The partner's feed of the job affiliate-prices. Each is optional in Next: without them its answer is that nothing was read.
+const SHOPS: [&str; 2] = ["ACCESSTRADE_KEY", "ACCESSTRADE_CAMPAIGNS"];
 /// Whose listings are not shown, each as the Next container has it: absent there, absent here.
 const AS_NEXT: [&str; 4] = [
     "HIDDEN_DESK_OWNER_EMAILS",
@@ -41,6 +43,9 @@ const AS_NEXT: [&str; 4] = [
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 enum Job {
+    AffiliatePrices,
+    IdentityMarks,
+    NewApple,
     PriceStats,
     SchoolProofRetention,
     TeacherDraftRetention,
@@ -51,6 +56,9 @@ enum Job {
 impl Job {
     fn named(name: &str) -> Option<Self> {
         Some(match name {
+            "affiliate-prices" => Self::AffiliatePrices,
+            "identity-marks" => Self::IdentityMarks,
+            "new-apple" => Self::NewApple,
             "price-stats" => Self::PriceStats,
             "school-proof-retention" => Self::SchoolProofRetention,
             "teacher-draft-retention" => Self::TeacherDraftRetention,
@@ -102,6 +110,11 @@ pub fn timers(var: impl Fn(&str) -> Option<String>) -> Result<Option<Timers>, St
             None => tracing::warn!(name, "not set: right only if Next has none either"),
         }
     }
+    if jobs.contains(&Job::AffiliatePrices) {
+        for name in SHOPS {
+            values.push((name.to_owned(), needed(name)?));
+        }
+    }
     values.extend(
         crate::SETTINGS
             .iter()
@@ -151,10 +164,31 @@ fn said<T: Serialize, E: std::fmt::Display>(job: Job, answer: Result<T, E>) -> R
 
 fn rehearsal(job: Job) -> Router<Cx> {
     use eno_ai::routes::cron_warm_translations as warm;
+    use eno_imports::affiliate_night::{NightSource, rehearse_affiliate_night};
+    use eno_imports::new_apple_night::rehearse_new_apple;
     use eno_listings::routes::{cron_price_stats, cron_video_gc};
     use eno_teachers::routes::cron_teacher_draft_retention as drafts;
+    use eno_trust::compliance_identity_reconcile::rehearse_identity_marks;
 
     let (path, answer) = match job {
+        Job::AffiliatePrices => (
+            "/api/cron/affiliate-prices/rehearsal",
+            only_get(async move |State(cx): State<Cx>| {
+                said(job, rehearse_affiliate_night(&cx, NightSource::Feed).await)
+            }),
+        ),
+        Job::IdentityMarks => (
+            "/api/cron/identity-marks/rehearsal",
+            only_get(async move |State(cx): State<Cx>| {
+                said(job, rehearse_identity_marks(&cx.db, DbTime::now()).await)
+            }),
+        ),
+        Job::NewApple => (
+            "/api/cron/new-apple/rehearsal",
+            only_get(async move |State(cx): State<Cx>| {
+                said(job, rehearse_new_apple(&cx, DbTime::now()).await)
+            }),
+        ),
         Job::PriceStats => (
             "/api/cron/price-stats/rehearsal",
             only_get(async move |State(cx): State<Cx>| {
@@ -164,7 +198,7 @@ fn rehearsal(job: Job) -> Router<Cx> {
         Job::SchoolProofRetention => (
             "/api/cron/school-proof-retention/rehearsal",
             only_get(async move |State(cx): State<Cx>| {
-                let now = eno_db::DbTime::now();
+                let now = DbTime::now();
                 let counts = eno_schools::employment::rehearse_proof_retention(&cx, now).await;
                 said::<_, Error>(job, counts)
             }),
@@ -189,6 +223,9 @@ fn rehearsal(job: Job) -> Router<Cx> {
 
 fn routes_of(job: Job) -> Router<Cx> {
     match job {
+        Job::AffiliatePrices => eno_imports::routes::cron_affiliate_prices::routes(),
+        Job::IdentityMarks => eno_trust::routes::cron_identity_marks::routes(),
+        Job::NewApple => eno_imports::routes::cron_new_apple::routes(),
         Job::PriceStats => eno_listings::routes::cron_price_stats::routes(),
         Job::SchoolProofRetention => eno_schools::routes::cron_school_proof_retention::routes(),
         Job::TeacherDraftRetention => eno_teachers::routes::cron_teacher_draft_retention::routes(),

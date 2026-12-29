@@ -118,7 +118,7 @@ impl IdentitySideEffects for SiteEffects {
     }
 
     fn clear_orphans(&self) -> BoxFuture<'_, Result<Vec<String>, Error>> {
-        Box::pin(async { Ok(clear_orphan_marks(&self.0).await?) })
+        Box::pin(async { Ok(clear_orphan_marks(self.0.one_write()).await?) })
     }
 
     fn count_orphans(&self) -> BoxFuture<'_, Result<u64, Error>> {

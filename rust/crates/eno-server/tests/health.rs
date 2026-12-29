@@ -396,7 +396,10 @@ async fn the_uploads_are_here_with_all_their_settings_or_not_at_all() {
     );
 }
 
-const JOBS: [&str; 5] = [
+const JOBS: [&str; 8] = [
+    "affiliate-prices",
+    "identity-marks",
+    "new-apple",
     "price-stats",
     "school-proof-retention",
     "teacher-draft-retention",
@@ -413,6 +416,7 @@ async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
             "CRON_SECRET" if missing != name => Some("word".to_owned()),
             "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
             "NEXT_PUBLIC_SUPABASE_URL" if missing != name => Some("http://127.0.0.1:1".to_owned()),
+            "ACCESSTRADE_KEY" | "ACCESSTRADE_CAMPAIGNS" if missing != name => Some("x".to_owned()),
             _ => (name != missing).then(|| uploads_env(name)).flatten(),
         }
     };
@@ -444,9 +448,8 @@ async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
         }
         here
     };
-    let all =
-        "price-stats,school-proof-retention,teacher-draft-retention, video-gc,warm-translations";
-    assert_eq!(here(&env(all, "")).await.len(), 10);
+    let all = "affiliate-prices,identity-marks,new-apple,price-stats,school-proof-retention,teacher-draft-retention, video-gc,warm-translations";
+    assert_eq!(here(&env(all, "")).await.len(), 16);
     assert!(here(&env("", "")).await.is_empty());
     assert!(here(&uploads_env).await.is_empty());
     let one = ["/api/cron/video-gc", "/api/cron/video-gc/rehearsal"];
@@ -454,6 +457,8 @@ async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
     for (jobs, missing) in [
         ("video-gc,licence-holds", "licence-holds"),
         ("price-stats", "CRON_SECRET"),
+        ("affiliate-prices", "ACCESSTRADE_KEY"),
+        ("affiliate-prices", "ACCESSTRADE_CAMPAIGNS"),
         ("price-stats", "NEXT_PUBLIC_ENO_EDITION"),
         ("price-stats", "ENO_NEXT_URL"),
         ("price-stats", "ENO_INTERNAL_SECRET"),
