@@ -240,7 +240,9 @@ async fn the_database_answers_as_it_does_to_the_typescript() {
             .await
             .unwrap();
         for run in ["written", "again"] {
-            let written = upsert_fallback_rows(&asking, &map, &scope).await.unwrap();
+            let written = upsert_fallback_rows(asking.one_write(), &map, &scope)
+                .await
+                .unwrap();
             assert_eq!(Some(written), case[run].as_u64(), "{scope:?}");
             assert_eq!(stats(&db).await, expected(&case["rows"]), "{scope:?}");
         }
@@ -294,4 +296,17 @@ async fn the_database_answers_as_it_does_to_the_typescript() {
         );
     }
     assert!(bands > 15);
+}
+
+/// The badges are set by a function of the database, which has the two conditions as text.
+#[test]
+fn the_function_for_the_badges_has_the_same_conditions() {
+    let file = include_str!("../../../../scripts/rust-login-timers.sql");
+    let (_, function) = file
+        .split_once("FUNCTION public.set_price_badges()")
+        .unwrap();
+    let (function, _) = function.split_once("END $$;").unwrap();
+    assert!(function.contains(&format!("AND {ELIGIBLE_SQL}\n")));
+    assert!(function.contains(&format!("ps.segment = {SEGMENT_SQL}\n")));
+    assert!(function.contains(&format!("ps.p25::bigint * {PRICE_STAT_MAX_SPREAD};")));
 }

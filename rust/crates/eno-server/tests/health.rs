@@ -367,6 +367,93 @@ async fn the_uploads_are_here_with_all_their_settings_or_not_at_all() {
     );
 }
 
+const JOBS: [&str; 5] = [
+    "price-stats",
+    "school-proof-retention",
+    "teacher-draft-retention",
+    "video-gc",
+    "warm-translations",
+];
+
+/// The timers call past nginx, so a job that is here at all could be run. Only the named ones are, and none with half its settings.
+#[tokio::test]
+async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
+    let env = |jobs: &'static str, missing: &'static str| {
+        move |name: &str| match name {
+            "ENO_RS_TIMERS" => Some(jobs.to_owned()),
+            "CRON_SECRET" if missing != name => Some("word".to_owned()),
+            "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
+            "NEXT_PUBLIC_SUPABASE_URL" if missing != name => Some("http://127.0.0.1:1".to_owned()),
+            _ => (name != missing).then(|| uploads_env(name)).flatten(),
+        }
+    };
+    // No edge secret, as `eno-cron.sh` calls. A 401 is a job that is here.
+    let here = async |var: &dyn Fn(&str) -> Option<String>| {
+        let db = database(|_| Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()));
+        let app = app(guard(), pilot(var).unwrap(), db.unwrap()).unwrap();
+        let mut here = Vec::new();
+        for job in JOBS {
+            for path in [
+                format!("/api/cron/{job}"),
+                format!("/api/cron/{job}/rehearsal"),
+            ] {
+                let head = Request::head(&path).header("host", "eno.vn");
+                let head = head.body(Body::empty()).unwrap();
+                let get = Request::get(&path).header("host", "eno.vn");
+                let get = get.header("authorization", "Bearer other");
+                let get = get.body(Body::empty()).unwrap();
+                let head = app.clone().oneshot(head).await.unwrap().status();
+                match app.clone().oneshot(get).await.unwrap().status() {
+                    StatusCode::NOT_FOUND => {}
+                    status => {
+                        assert_eq!(status, StatusCode::UNAUTHORIZED, "{path}");
+                        assert_eq!(head, StatusCode::METHOD_NOT_ALLOWED, "{path}");
+                        here.push(path);
+                    }
+                }
+            }
+        }
+        here
+    };
+    let all =
+        "price-stats,school-proof-retention,teacher-draft-retention, video-gc,warm-translations";
+    assert_eq!(here(&env(all, "")).await.len(), 10);
+    assert!(here(&env("", "")).await.is_empty());
+    assert!(here(&uploads_env).await.is_empty());
+    let one = ["/api/cron/video-gc", "/api/cron/video-gc/rehearsal"];
+    assert_eq!(here(&env("video-gc,", "")).await, one);
+    for (jobs, missing) in [
+        ("video-gc,licence-holds", "licence-holds"),
+        ("price-stats", "CRON_SECRET"),
+        ("price-stats", "NEXT_PUBLIC_ENO_EDITION"),
+        ("price-stats", "ENO_NEXT_URL"),
+        ("price-stats", "ENO_INTERNAL_SECRET"),
+        ("video-gc", "ENO_RS_FILES_KEY"),
+        ("video-gc", "NEXT_PUBLIC_SUPABASE_URL"),
+    ] {
+        let error = eno_server::timers(env(jobs, missing)).err().unwrap();
+        assert!(error.contains(missing), "{missing}: {error}");
+        assert!(here(&env(jobs, missing)).await.is_empty(), "{missing}");
+    }
+    // Two jobs stay with Next: on the server their names stop every job.
+    let real = |jobs: &'static str| {
+        move |name: &str| {
+            let var = env(jobs, "")(name);
+            var.filter(|_| name != "ENO_RS_FAKE_SERVICES")
+        }
+    };
+    let three = real("price-stats,school-proof-retention,teacher-draft-retention");
+    assert_eq!(here(&three).await.len(), 6);
+    for job in ["video-gc", "warm-translations"] {
+        let real = real(job);
+        let error = eno_server::timers(real).err().unwrap();
+        assert!(error.contains("stays with Next"), "{error}");
+        assert!(here(&real).await.is_empty(), "{job}");
+    }
+    // The files' key is asked for by the one job that has files.
+    assert_eq!(here(&env("price-stats", "ENO_RS_FILES_KEY")).await.len(), 2);
+}
+
 #[tokio::test]
 async fn a_route_that_lacks_what_it_needs_is_not_here() {
     let bare = || app(guard(), ours(), None).unwrap();

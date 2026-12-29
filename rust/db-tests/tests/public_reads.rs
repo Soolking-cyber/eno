@@ -8,6 +8,7 @@ mod common;
 use std::{
     io::Read,
     sync::atomic::{AtomicU16, Ordering},
+    time::Duration,
 };
 
 use axum::{
@@ -16,7 +17,7 @@ use axum::{
     http::{Request, header},
 };
 use eno_db::{Db, DbConfig};
-use sqlx::{AssertSqlSafe, Executor};
+use sqlx::{AssertSqlSafe, Connection, Executor};
 use tower::ServiceExt;
 
 /// Rows of this test alone. The marks stand in titles and descriptions.
@@ -163,6 +164,48 @@ async fn ask(app: &Router, target: &str, password: bool) -> (u16, String) {
     (status, text)
 }
 
+/// While nobody can read a listing: the third request of an address gets no answer from here, whatever it asks for; nginx then asks Next.
+async fn one_visitor_has_two_at_once(app: &Router) {
+    let from = |ip: &str, target: &str| {
+        let request = Request::get(target)
+            .header("host", "eno.vn")
+            .header("x-eno-edge", "edge")
+            .header("accept-encoding", "gzip")
+            .header("cf-connecting-ip", ip);
+        app.clone()
+            .oneshot(request.body(Body::empty()).expect("request"))
+    };
+    let mut owner = common::owner().await;
+    let mut held = owner.begin().await.expect("begin");
+    held.execute(r#"LOCK TABLE "Listing" IN ACCESS EXCLUSIVE MODE"#)
+        .await
+        .expect("lock");
+    let mut waiting = Vec::new();
+    for target in ["/api/listings/map?q=one", "/api/category-rails"] {
+        waiting.push(tokio::spawn(from("203.0.113.9", target)));
+    }
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    let more = [
+        "/api/listings/map",
+        "/api/category-rails",
+        "/api/brands/l1-brand/models",
+        "/api/search/suggest?q=openrow",
+        "/api/recommendations?cats=electronics",
+        "/api/home/cards?rail=businesses&ids=l1-member",
+    ]
+    .map(|target| tokio::spawn(from("203.0.113.9", target)));
+    for one in more {
+        let answer = one.await.expect("task").expect("answer");
+        assert!(to_bytes(answer.into_body(), usize::MAX).await.is_err());
+    }
+    // Somebody else waits only for the table.
+    waiting.push(tokio::spawn(from("203.0.113.10", "/api/listings/map")));
+    held.rollback().await.expect("unlock");
+    for one in waiting {
+        assert_eq!(one.await.expect("task").expect("answer").status(), 200);
+    }
+}
+
 #[tokio::test]
 async fn every_address_answers_with_the_rights_of_the_file() {
     seed().await;
@@ -238,6 +281,7 @@ async fn every_address_answers_with_the_rights_of_the_file() {
 
     shelves(&app).await;
     each_right_is_needed(&app).await;
+    one_visitor_has_two_at_once(&app).await;
     places_and_listing_files(&app).await;
 }
 

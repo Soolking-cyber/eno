@@ -94,6 +94,17 @@ functions = [
   # trust_basis_of().
   "note_untold_photos(text[])",
   "keep_told_photos(text[])",
+  # The nightly jobs (scripts/rust-login-timers.sql): steps over rows this login may not read. They answer with a number, or with ids.
+  "close_late_school_proofs(timestamp without time zone, text[])",
+  "erase_school_proof_links(timestamp without time zone, text[])",
+  "prune_school_votes(timestamp without time zone, text[])",
+  "purge_teacher_drafts(timestamp without time zone)",
+  "erase_cover_view_keys(text)",
+  "drop_orphan_cover_views(text)",
+  "cover_numbers_to_drop(bigint)",
+  "drop_cover_number(text)",
+  "set_price_badges()",
+  "sweep_sign_in_records()",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
@@ -163,7 +174,11 @@ select = ["id", "slug", "name", "normalized", "status"]
 
 # Price bands, worked out by the nightly job.
 [tables.PriceStat]
-select = ["brandSlug", "model", "segment", "n", "p25", "median", "p75"]
+select = ["brandSlug", "model", "segment", "n", "p25", "median", "p75", "updatedAt"]
+# The job price-stats works them out now and removes what it did not see for 36 hours.
+insert = ["brandSlug", "model", "segment", "n", "p25", "median", "p75", "updatedAt"]
+update = ["n", "p25", "median", "p75", "updatedAt"]
+delete = true
 
 # /api/listings/map: the logo of an employer's school. Without them the map answers without logos.
 [tables.School]
@@ -274,3 +289,7 @@ update_to = "(status = 'open'::text)"
 [tables.DisputeMessage]
 insert = ["id", "reportId", "senderRole", "body", "createdAt"]
 insert_if = "((\"senderRole\" = 'system'::text) AND (body ~ '^[[][[]reported (review|help-comment|help-post) [a-z0-9]{8,40}[]][]]'::text))"
+# --- The nightly jobs (group 7) ---
+# school-proof-retention, teacher-draft-retention: through functions, see above. warm-translations: Listing and Translation, as above. video-gc: Listing, and
+# the storage with a key of its own (scripts/rust-files-role.sql).
+# --- end of the nightly jobs ---

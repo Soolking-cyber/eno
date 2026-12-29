@@ -7,18 +7,18 @@
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::Duration;
 
 use aws_lc_rs::{hkdf, hmac, rand};
-use eno_base::schools_constants::{
-    EXPIRED_PROOF_REASON, ORPHAN_REVIEW_DAYS, REVIEWS_NEED_PROOF, VOTE_LOG_KEEP_DAYS,
-};
+use eno_base::schools_constants::{ORPHAN_REVIEW_DAYS, REVIEWS_NEED_PROOF, VOTE_LOG_KEEP_DAYS};
 use eno_core::cx::{Config, Cx, Error};
-use eno_db::{Db, DbError, DbTime, Tx, sqlx};
+use eno_db::{Db, DbError, DbTime, Tx, TxOptions, sqlx};
 use js_compat::{
     text::{is_space, nfc, to_lower_case, trim, utf16_len},
     url::{decode_component, encode_component},
 };
 use serde::Serialize;
+use sqlx::PgExecutor;
 use url::Url;
 use uuid::Uuid;
 
@@ -310,6 +310,80 @@ pub async fn sweep_proof_retention(
     sweep(&cx.db, REVIEWS_NEED_PROOF, now, school_ids).await
 }
 
+/// The counts of a sweep now, of which nothing stays. Not while reviews need a proof: those two steps are not in it.
+///
+/// # Errors
+/// A query failed.
+pub async fn rehearse_proof_retention(cx: &Cx, now: DbTime) -> Result<SweepCounts, Error> {
+    if REVIEWS_NEED_PROOF {
+        return Err(Error::Other(
+            "school-proof: the reviews are not rehearsed".to_owned(),
+        ));
+    }
+    let limit = TxOptions::limit(Duration::from_secs(60));
+    let run = cx.db.rehearse(limit, move |tx| {
+        Box::pin(async move {
+            Ok(SweepCounts {
+                expired: close_late(&mut **tx, now, None).await?,
+                erased: erase_links(&mut **tx, now, None).await?,
+                reviews: 0,
+                vote_events: prune_votes(&mut **tx, now, None).await?,
+            })
+        })
+    });
+    run.await
+}
+
+fn days_before(now: DbTime, days: i64) -> Result<DbTime, Error> {
+    DbTime::from_millis(now.millis() - days * 86_400_000)
+        .ok_or_else(|| Error::Other("school-proof: the time is out of range".to_owned()))
+}
+
+// Links and votes are behind functions of scripts/rust-login-timers.sql: the service's login reads neither.
+
+async fn close_late(
+    e: impl PgExecutor<'_>,
+    now: DbTime,
+    school_ids: Option<&[String]>,
+) -> Result<u64, Error> {
+    let closed: i64 = sqlx::query_scalar("SELECT close_late_school_proofs($1, $2)")
+        .bind(now)
+        .bind(school_ids)
+        .fetch_one(e)
+        .await
+        .map_err(DbError::from)?;
+    Ok(closed.unsigned_abs())
+}
+
+async fn erase_links(
+    e: impl PgExecutor<'_>,
+    now: DbTime,
+    school_ids: Option<&[String]>,
+) -> Result<u64, Error> {
+    let erased: i64 = sqlx::query_scalar("SELECT erase_school_proof_links($1, $2)")
+        .bind(now)
+        .bind(school_ids)
+        .fetch_one(e)
+        .await
+        .map_err(DbError::from)?;
+    Ok(erased.unsigned_abs())
+}
+
+/// Only superseded events of the vote log: each account's newest per school stays, unless it is a withdrawal.
+async fn prune_votes(
+    e: impl PgExecutor<'_>,
+    now: DbTime,
+    school_ids: Option<&[String]>,
+) -> Result<u64, Error> {
+    let pruned: i64 = sqlx::query_scalar("SELECT prune_school_votes($1, $2)")
+        .bind(days_before(now, VOTE_LOG_KEEP_DAYS)?)
+        .bind(school_ids)
+        .fetch_one(e)
+        .await
+        .map_err(DbError::from)?;
+    Ok(pruned.unsigned_abs())
+}
+
 async fn sweep(
     db: &Db,
     reviews_need_proof: bool,
@@ -319,39 +393,13 @@ async fn sweep(
     if school_ids.is_some_and(<[String]>::is_empty) {
         return Err(Error::Other("an empty list of schools".to_owned()));
     }
-    let days_ago = |days: i64| {
-        DbTime::from_millis(now.millis() - days * 86_400_000)
-            .ok_or_else(|| Error::Other("school-proof: the time is out of range".to_owned()))
-    };
-    let expired = sqlx::query(
-        r#"update "SchoolEmployment" set status = 'rejected', "rejectReason" = $1, "decidedAt" = $2, "decidedBy" = 'retention',
- "linkedinUrl" = null, challenge = null, "updatedAt" = $3
- where status = 'pending' and "purgeAt" < $2 and ($4::text[] is null or "schoolId" = any($4))"#,
-    )
-    .bind(EXPIRED_PROOF_REASON)
-    .bind(now)
-    .bind(DbTime::now())
-    .bind(school_ids)
-    .execute(db.one_write())
-    .await
-    .map_err(DbError::from)?
-    .rows_affected();
-    let erased = sqlx::query(
-        r#"update "SchoolEmployment" set "linkedinUrl" = null, challenge = null, "updatedAt" = $2
- where "purgeAt" < $1 and ("linkedinUrl" is not null or challenge is not null) and ($3::text[] is null or "schoolId" = any($3))"#,
-    )
-    .bind(now)
-    .bind(DbTime::now())
-    .bind(school_ids)
-    .execute(db.one_write())
-    .await
-    .map_err(DbError::from)?
-    .rows_affected();
+    let expired = close_late(db.one_write(), now, school_ids).await?;
+    let erased = erase_links(db.one_write(), now, school_ids).await?;
     // A review its writer can no longer publish is not kept for good. Never one under an open report; the proof
     // rows are locked and one being changed is skipped. Not while reviews need no proof: all of them would go.
     let mut reviews = 0;
     if reviews_need_proof {
-        let cutoff = days_ago(ORPHAN_REVIEW_DAYS)?;
+        let cutoff = days_before(now, ORPHAN_REVIEW_DAYS)?;
         reviews += sqlx::query(
             r#"with gone as (
  select e."profileId", e."schoolId" from "SchoolEmployment" e
@@ -383,20 +431,7 @@ delete from "SchoolReview" r using gone e
         .map_err(DbError::from)?
         .rows_affected();
     }
-    // Only superseded events of the vote log go: each account's newest per school stays, unless it is a withdrawal.
-    let vote_events = sqlx::query(
-        r#"delete from "SchoolVoteEvent" e
- where e.at < $1
-  and (e.value = 0 or exists (select 1 from "SchoolVoteEvent" n
-       where n."schoolId" = e."schoolId" and n."profileId" = e."profileId" and (n.at > e.at or (n.at = e.at and n.id > e.id))))
-  and ($2::text[] is null or e."schoolId" = any($2))"#,
-    )
-    .bind(days_ago(VOTE_LOG_KEEP_DAYS)?)
-    .bind(school_ids)
-    .execute(db.one_write())
-    .await
-    .map_err(DbError::from)?
-    .rows_affected();
+    let vote_events = prune_votes(db.one_write(), now, school_ids).await?;
     Ok(SweepCounts {
         erased,
         expired,
