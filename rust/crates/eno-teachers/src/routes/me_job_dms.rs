@@ -13,12 +13,11 @@ use axum::{
 };
 use eno_core::cx::Cx;
 use eno_guard::{ApiError, JSON_BODY_CAP, Json, Limit, code, exports, read_json_within};
-use eno_session::admin::Profile;
 use serde_json::{Value, json};
 
 use super::{
     me::{no_profile, spend},
-    video::{Door, Refusal},
+    video::{Door, Me, Refusal},
 };
 use crate::job_dms_consent::{JobDmState, SetConsentError, read_job_dm_state, set_job_dm_consent};
 
@@ -49,8 +48,8 @@ fn answer(state: &JobDmState) -> Response {
     Json(state).into_response()
 }
 
-async fn state(cx: Cx, me: Profile, _: Request) -> Result<Response, Refusal> {
-    Ok(answer(&read_job_dm_state(&cx.db, me.id).await?))
+async fn state(cx: Cx, me: Me, _: Request) -> Result<Response, Refusal> {
+    Ok(answer(&read_job_dm_state(&cx.db, me.own()).await?))
 }
 
 enum Switch<'a> {
@@ -68,7 +67,7 @@ fn asked(body: &Value) -> Option<Switch<'_>> {
     (notice.chars().count() <= MAX_NOTICE).then_some(Switch::On(notice))
 }
 
-async fn switch(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
+async fn switch(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
     let body = read_json_within(request, JSON_BODY_CAP).await;
     let body = body.map_err(|fault| fault.or(code!("bad_request")))?;
     let notice = match asked(&body).ok_or(ApiError::bad_request())? {
@@ -80,7 +79,7 @@ async fn switch(cx: Cx, me: Profile, request: Request) -> Result<Response, Refus
     };
     let own = cx.clone();
     let saved = async move {
-        set_job_dm_consent(&own.db, me.id, notice.is_some(), notice.as_deref()).await
+        set_job_dm_consent(&own.db, me.own(), notice.is_some(), notice.as_deref()).await
     };
     match cx.db.run_to_end(saved).await {
         Ok(state) => Ok(answer(&state)),

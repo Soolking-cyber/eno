@@ -118,6 +118,23 @@ What a signed-in person writes (`saved-listings-write`, `notifications-read`, `n
 `scripts/rust-login-own-writes.sql`, run as `postgres`, then `role.mjs --apply`. No key of a push service belongs in the settings file: Next sends every push, handed over once after the commit. `consent` answers 204 whatever became of the
 choice: after its `on`, make one choice and look for its line (`consent.recorded`) in `compliance_audit`.
 
+Teachers, schools and `/ask` (`ask`, `schools-state`, `schools-own`, `schools-write`, `teachers-own`, `teachers-own-write`, `teacher-draft-write`,
+`teacher-contact`, `teacher-files`): `ask` is mounted with the public reads, the others with those of a signed-in person and under the same settings.
+Before the first `on`, by the owner: `scripts/rust-login-teachers.sql` as `postgres`, then `role.mjs --apply`. `teacher-files` also needs
+`scripts/rust-private-files-role.sql` as a superuser and a token with the role `eno_rust_private_files` as `ENO_RS_PRIVATE_FILES_KEY` (made as that of
+the uploads, never the same one); without it these routes are not in the container and `on` refuses them. What each may do:
+
+| Login | On | May |
+|---|---|---|
+| `eno_rust` | the own rows of a teacher | read and change them through functions that want the person and a session of theirs |
+| `eno_rust` | what a teacher shares in a chat | `teacher_contact()`: the school of that chat, while the share stands and the profile is live; the phone only if it was shared too. The same statement writes the lead |
+| `eno_rust` | votes, reviews and reports of schools | counts without names, the own votes and texts, and new rows with fixed columns |
+| `eno_rust` | the tables behind them | nothing |
+| `eno_rust_private_files` | buckets `teacher-cvs`, `teacher-videos` | see a file, which is what a link of ten minutes needs. Never add, change or remove one |
+
+At most one search of `/ask` for an address (IPv6: its /64) and two for all; the next one waits up to 5 s and is then told "too many". With Next stay: every
+route that asks a model or a voice, `/api/agent-search`, `/api/teachers/dm-quota`, `/api/teachers/zalo`, `/api/schools/{id}/proof`, and what writes into a chat.
+
 ⛔ **Before the first `on` of `translate`:** the server's `eno-rs-location.conf` and `eno-rs-route.conf` must be the ones with
 `@eno_rs_write`, with `../nginx/eno-times.conf` in `conf.d` (writes have 240 s; a translation can take longer than the 15 s of a read). Then compare its answers with Next's, a few paid
 texts: a provider setting that is missing answers the source text with 200 and no other sign.

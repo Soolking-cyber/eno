@@ -58,3 +58,6 @@ pub mod writer_verified;
 pub mod zalo;
 pub mod zalo_invite;
 pub mod zalo_invite_copy;
+
+#[cfg(test)]
+mod test_people;

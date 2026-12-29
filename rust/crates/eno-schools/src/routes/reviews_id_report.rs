@@ -11,11 +11,12 @@ use axum::{
 };
 use eno_base::schools_constants::REPORT_REASONS;
 use eno_core::cx::Cx;
-use eno_db::{Db, DbTime, cuid, sqlx};
+use eno_db::Db;
 use eno_guard::{Limit, code, exports};
+use eno_session::admin::Own;
 use serde_json::{Value, json};
-use uuid::Uuid;
 
+use super::id_complaint::{About, Said, tell_moderators};
 use super::id_vote::{Auth, Door, Failure, Fields, RowId, body_of, finish, not_found, refused};
 
 pub(super) const LIMIT: Limit = Limit {
@@ -52,50 +53,26 @@ impl Report {
 }
 
 async fn post(cx: &Cx, door: &Door, id: String, request: Request) -> Result<Response, Failure> {
-    let me = door.member(Some(&LIMIT)).await?.id;
+    let me = door.member(Some(&LIMIT)).await?;
     let sent = body_of(request, Report::parse).await?;
     let db = cx.db.clone();
     finish(&cx.db, async move { report(&db, me, &id, sent).await }).await
 }
 
-async fn report(db: &Db, me: Uuid, review: &str, sent: Report) -> Result<Value, Failure> {
-    let found: Option<(String, Uuid)> = sqlx::query_as(
-        r#"select r."schoolId", r."profileId" from "SchoolReview" r join "School" s on s.id = r."schoolId"
- where r.id = $1 and r.status = 'published' and s.status = 'active'"#,
-    )
-    .bind(review)
-    .fetch_optional(db)
-    .await?;
-    let (school, writer) = found.ok_or_else(not_found)?;
-    if writer == me {
-        return Err(refused(
+async fn report(db: &Db, me: Own, review: &str, sent: Report) -> Result<Value, Failure> {
+    let said = Said {
+        reason: sent.reason,
+        detail: sent.detail,
+        email: None,
+    };
+    let told = tell_moderators(db, me, About::PublicReview(review), said).await?;
+    match told.as_str() {
+        "made" => Ok(json!({ "ok": true })),
+        "open" => Ok(json!({ "ok": true, "duplicate": true })),
+        "own" => Err(refused(
             code!("cannot_report_self"),
             StatusCode::BAD_REQUEST,
-        ));
+        )),
+        _ => Err(not_found()),
     }
-    // Looked at right before the write.
-    let open: bool = sqlx::query_scalar(
-        r#"select exists (select 1 from "SchoolReport" where "reviewId" = $1 and "reporterProfileId" = $2 and status = 'open')"#,
-    )
-    .bind(review)
-    .bind(me)
-    .fetch_one(db)
-    .await?;
-    if open {
-        return Ok(json!({ "ok": true, "duplicate": true }));
-    }
-    sqlx::query(
-        r#"insert into "SchoolReport" (id, "schoolId", "reviewId", kind, "reporterProfileId", reason, detail, status, "createdAt")
- values ($1, $2, $3, 'review_report', $4, $5, $6, 'open', $7)"#,
-    )
-    .bind(cuid())
-    .bind(school)
-    .bind(review)
-    .bind(me)
-    .bind(sent.reason)
-    .bind(sent.detail)
-    .bind(DbTime::now())
-    .execute(db.one_write())
-    .await?;
-    Ok(json!({ "ok": true }))
 }

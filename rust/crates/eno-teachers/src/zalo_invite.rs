@@ -161,7 +161,7 @@ pub async fn load_candidates(
     seen: &[String],
 ) -> Result<Vec<Candidate>, DbError> {
     let rows = sqlx::query(concat!(
-        r#"SELECT tp.id, tp."profileId", tp."fullName", k."optIn", k."noticeVersion", k."pausedAt" FROM (SELECT tp.* FROM "#,
+        r#"SELECT tp.id, tp."profileId", tp."fullName", k."optIn", k."noticeVersion", k."pausedAt" FROM (SELECT tp.id, tp."profileId", tp."fullName", tp."createdAt" FROM "#,
         invitable!(),
         r#" AND tp.id <> ALL($3) ORDER BY tp."createdAt", tp.id LIMIT $4) tp
             LEFT JOIN "TeacherJobDmConsent" k ON k."profileId" = tp."profileId" ORDER BY tp."createdAt", tp.id"#
@@ -248,6 +248,7 @@ async fn lock_teacher(tx: &mut Tx<'_>, profile: Uuid) -> Result<(), DbError> {
 
 /// The claim: a row if there is none, else a stamp only while never invited and no number was ever given or switched off. An existing
 /// row's `updatedAt` stays: the teacher's download dates their contact details by it.
+// updatedAt: the new row has it, an existing one keeps its own.
 macro_rules! claim {
     () => {
         r#"insert into "TeacherPrivate" ("teacherProfileId", "coverZaloInvitedAt", "updatedAt") values ($1, $2, $2)

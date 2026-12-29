@@ -3,6 +3,7 @@
 
 use super::*;
 use crate::dm_quota::teachers_2_db::{Tables, recording, tables, uid};
+use crate::test_people::own;
 use sha2::{Digest, Sha256};
 
 /// The answers that are not empty, as `answered` of the oracle.
@@ -159,7 +160,7 @@ async fn saves_and_deletes_as_the_typescript_does_them() {
     for case in recorded["did"].as_array().unwrap() {
         let (person, x) = (uid(case[1].as_i64().unwrap()), &case[2]);
         let got = if case[0] == "save" {
-            match save_teacher_draft(&t.db, person, x).await {
+            match save_teacher_draft(&t.db, own(person), x).await {
                 Ok(Ok(saved)) => {
                     let proposed = x["gen"].as_str().and_then(parse_draft_gen);
                     json!(["ok", saved.rev, proposed == Some(saved.r#gen)])
@@ -169,7 +170,7 @@ async fn saves_and_deletes_as_the_typescript_does_them() {
             }
         } else {
             let at: Option<(i32, Uuid)> = serde_json::from_value(x.clone()).unwrap();
-            match delete_teacher_draft(&t.db, person, at).await.unwrap() {
+            match drop_draft(&mut t, person, at).await {
                 Deleted::Deleted => json!(["deleted"]),
                 Deleted::Stale => json!(["stale"]),
             }
@@ -183,16 +184,19 @@ async fn saves_and_deletes_as_the_typescript_does_them() {
     // A limit cuts an emoji in two, and Postgres takes no half of one (decision 24).
     let bio = format!("{}😀", "y".repeat(1999));
     let body = json!({ "t": { "bio": bio }, "rev": 0 });
-    let saved = save_teacher_draft(&t.db, uid(7), &body).await.unwrap();
+    let saved = save_teacher_draft(&t.db, own(uid(7)), &body).await.unwrap();
     assert_eq!(saved.unwrap().rev, 1);
-    let kept = read_teacher_draft(&t.db, uid(7)).await.unwrap().unwrap();
+    let kept = read_teacher_draft(&t.db, own(uid(7)))
+        .await
+        .unwrap()
+        .unwrap();
     assert!(kept.t.bio.ends_with("y\u{fffd}"));
 
     // Two first saves at once, and a save beside a publish.
     let body = json!({ "t": { "bio": "x" }, "rev": 0 });
     let (one, two) = tokio::join!(
-        save_teacher_draft(&t.db, uid(8), &body),
-        save_teacher_draft(&t.db, uid(8), &body)
+        save_teacher_draft(&t.db, own(uid(8)), &body),
+        save_teacher_draft(&t.db, own(uid(8)), &body)
     );
     let mut both = [one.unwrap().is_ok(), two.unwrap().is_ok()];
     both.sort_unstable();
@@ -203,18 +207,34 @@ async fn saves_and_deletes_as_the_typescript_does_them() {
         .await
         .unwrap();
     let wait = std::time::Duration::from_millis(300);
-    let save = tokio::time::timeout(wait, save_teacher_draft(&t.db, uid(8), &body));
+    let save = tokio::time::timeout(wait, save_teacher_draft(&t.db, own(uid(8)), &body));
     assert!(save.await.is_err());
-    let delete = tokio::time::timeout(wait, delete_teacher_draft(&t.db, uid(8), None));
+    let delete = tokio::time::timeout(
+        wait,
+        delete_teacher_draft(&t.db, own(uid(8)), (1, Uuid::nil())),
+    );
     assert!(delete.await.is_err());
     t.run("SELECT pg_advisory_unlock_all()").await;
+}
+
+/// Without a revision TypeScript takes whatever is there: the account's own cleanups, which are not this unit's any more.
+async fn drop_draft(t: &mut Tables, person: Uuid, at: Option<(i32, Uuid)>) -> Deleted {
+    let Some(at) = at else {
+        sqlx::query(r#"DELETE FROM "TeacherDraft" WHERE "profileId" = $1"#)
+            .bind(person)
+            .execute(&mut t.admin)
+            .await
+            .unwrap();
+        return Deleted::Deleted;
+    };
+    delete_teacher_draft(&t.db, own(person), at).await.unwrap()
 }
 
 /// `reads`: the lines of `read` in the oracle.
 async fn same_reads(t: &Tables, reads: &Value) {
     for case in reads.as_array().unwrap() {
         let person = uid(case[0].as_i64().unwrap());
-        let got = read_teacher_draft(&t.db, person).await.unwrap();
+        let got = read_teacher_draft(&t.db, own(person)).await.unwrap();
         let got = got.map(|d| {
             let parts = (
                 d.t,
@@ -280,7 +300,7 @@ async fn old_districts_in_the_table_as_the_typescript_has_them() {
     t.fill(&recorded["empty"], &recorded["readSeed"]).await;
     t.fill(&only_drafts, &json!([])).await;
     for case in recorded["oldDid"].as_array().unwrap() {
-        let saved = save_teacher_draft(&t.db, uid(case[1].as_i64().unwrap()), &case[2]).await;
+        let saved = save_teacher_draft(&t.db, own(uid(case[1].as_i64().unwrap())), &case[2]).await;
         let saved = saved.unwrap().unwrap();
         let proposed = case[2]["gen"].as_str().and_then(parse_draft_gen);
         let got = json!(["ok", saved.rev, proposed == Some(saved.r#gen)]);

@@ -123,6 +123,7 @@ fn everything() -> axum::Router {
 fn uploads_env(name: &str) -> Option<String> {
     match name {
         "ENO_RS_FILES_KEY" => Some("files".to_owned()),
+        "ENO_RS_PRIVATE_FILES_KEY" => Some("private files".to_owned()),
         "ANTHROPIC_API_KEY" => Some("nobody asks".to_owned()),
         "ENO_PHOTO_HELPER" => Some(std::env::current_exe().unwrap().display().to_string()),
         _ => counters_env(name),
@@ -366,6 +367,34 @@ async fn the_uploads_are_here_with_all_their_settings_or_not_at_all() {
         error.contains("ENO_RS_FILES_KEY") && !error.contains("sb_secret"),
         "{error}"
     );
+}
+
+/// Without a login for the private files there is no link to a CV or a video, and every other route of a teacher is there.
+#[tokio::test]
+async fn private_files_are_here_with_their_login_or_not_at_all() {
+    let files = [
+        "/api/teachers/cv",
+        "/api/teachers/video",
+        "/api/teachers/me/video",
+    ];
+    for (key, there) in [
+        (Some("private files"), 405),
+        (None, 404),
+        (Some("sb_secret_x"), 404),
+    ] {
+        let env = |name: &str| match name {
+            "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
+            "ENO_RS_PRIVATE_FILES_KEY" => key.map(str::to_owned),
+            _ => uploads_env(name),
+        };
+        let app = app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap();
+        for path in files {
+            let answer = ask(app.clone(), "PROBE", path).await;
+            assert_eq!(answer.status(), there, "{path}");
+        }
+        let answer = ask(app, "PROBE", "/api/teachers/contact").await;
+        assert_eq!(answer.status(), 405);
+    }
 }
 
 #[tokio::test]

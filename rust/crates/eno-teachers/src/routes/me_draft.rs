@@ -8,12 +8,11 @@ use axum::{Router, extract::Request, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
 use eno_db::DbTime;
 use eno_guard::{BodyFault, Limit, exports, read_bytes};
-use eno_session::admin::Profile;
 use serde::Serialize;
 use serde_json::{Value, json};
 use uuid::Uuid;
 
-use super::video::{Door, Refusal, asked_for, not_stored};
+use super::video::{Door, Me, Refusal, asked_for, not_stored};
 use crate::{
     draft::{
         Deleted, DraftRefusal, OptInRefusal, TEACHER_DRAFT_MAX_BYTES, TeacherDraft,
@@ -29,8 +28,8 @@ const DRAFT: Limit = Limit {
     window_sec: 3600,
     strict: false,
 };
-/// Far more than all answers of the form.
-pub(super) const MAX_BODY: usize = TEACHER_DRAFT_MAX_BYTES * 4;
+/// ⚠️ More than the 64 KB of other routes: a draft alone may have those, and what is sent holds blank answers and its place in the form too.
+pub(super) const MAX_BODY: usize = TEACHER_DRAFT_MAX_BYTES * 2;
 
 pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/teachers/me/draft");
@@ -74,8 +73,8 @@ fn refused(status: StatusCode, code: &str) -> Response {
     not_stored(status, json!({ "error": code }))
 }
 
-async fn read(cx: Cx, me: Profile, _: Request) -> Result<Response, Refusal> {
-    let draft = read_teacher_draft(&cx.db, me.id).await?;
+async fn read(cx: Cx, me: Me, _: Request) -> Result<Response, Refusal> {
+    let draft = read_teacher_draft(&cx.db, me.own()).await?;
     let draft = draft.map(Shown::from);
     Ok(not_stored(StatusCode::OK, Read { draft }))
 }
@@ -108,7 +107,7 @@ struct Saved {
     updated_at: DbTime,
 }
 
-async fn save(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
+async fn save(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
     let too_large = || refused(StatusCode::PAYLOAD_TOO_LARGE, "payload_too_large");
     let bad_request = || refused(StatusCode::BAD_REQUEST, "bad_request");
     let body = match json_by_hand(request).await {
@@ -116,7 +115,7 @@ async fn save(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal
         Err(NoJson::TooLarge) => return Ok(too_large()),
         Err(NoJson::Broken) => return Ok(bad_request()),
     };
-    Ok(match save_teacher_draft(&cx.db, me.id, &body).await? {
+    Ok(match save_teacher_draft(&cx.db, me.own(), &body).await? {
         Ok(saved) => {
             let saved = Saved {
                 rev: saved.rev,
@@ -139,7 +138,7 @@ fn revision(text: &str) -> Option<i32> {
     plain.then(|| text.parse().ok())?
 }
 
-async fn start_over(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
+async fn start_over(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
     let (rev, r#gen) = {
         let asked = |name| asked_for(request.uri(), name);
         (revision(&asked("rev")), parse_draft_gen(&asked("gen")))
@@ -148,10 +147,8 @@ async fn start_over(cx: Cx, me: Profile, request: Request) -> Result<Response, R
     let Some(seen) = rev.zip(r#gen) else {
         return Ok(refused(StatusCode::BAD_REQUEST, "bad_request"));
     };
-    Ok(
-        match delete_teacher_draft(&cx.db, me.id, Some(seen)).await? {
-            Deleted::Stale => refused(StatusCode::CONFLICT, "draft_stale"),
-            Deleted::Deleted => not_stored(StatusCode::OK, json!({ "ok": true })),
-        },
-    )
+    Ok(match delete_teacher_draft(&cx.db, me.own(), seen).await? {
+        Deleted::Stale => refused(StatusCode::CONFLICT, "draft_stale"),
+        Deleted::Deleted => not_stored(StatusCode::OK, json!({ "ok": true })),
+    })
 }

@@ -81,8 +81,8 @@ pub(super) mod neighbours {
 struct NoPixels;
 
 impl Pixels for NoPixels {
-    async fn for_check(&self, _: &[u8]) -> Result<Jpeg, String> {
-        Err("no pixels in this test".to_owned())
+    async fn for_check(&self, _: &[u8]) -> Result<Jpeg, eno_photos::PhotoError> {
+        Err(eno_photos::PhotoError::refused("no pixels in this test"))
     }
 }
 

@@ -35,6 +35,9 @@ use regress::Regex;
 use serde::Deserialize;
 use serde_json::{Map, Value, json};
 
+#[path = "../src/test_people.rs"]
+mod test_people;
+
 use eno_teachers::routes::{
     contact, cv, dm_quota, me_bio_rewrite, me_check_in, me_cover, me_cover_zalo, me_cv, me_draft,
     me_identity_mark,
@@ -216,7 +219,7 @@ fn app(cx: &Cx) -> Router {
 /// Made here, so that no file holds text in the shape of a token.
 fn token(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
-    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub });
+    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub });
     let head = json!({ "alg": "HS256" });
     format!("{}.{}.{}", part(head), part(claims), part(json!("s")))
 }
@@ -325,7 +328,7 @@ static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(())
 
 fn database() -> String {
     let url = std::env::var("AREA_TEACHERS_1_DB").unwrap();
-    let mine = url.contains("@127.0.0.1:5571/eno_gate_u_");
+    let mine = url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_");
     assert!(mine, "not a throwaway database");
     url
 }
@@ -356,13 +359,15 @@ struct World {
 impl World {
     async fn new() -> Self {
         let url = database();
+        let mut admin = PgConnection::connect(&url).await.unwrap();
+        test_people::all_signed_in(&mut admin).await;
         let shared = Shared::default();
         let base = neighbours(Arc::clone(&shared));
         Self {
             app: app(&cx(&url, &base, true)),
             base,
             shared,
-            admin: PgConnection::connect(&url).await.unwrap(),
+            admin,
         }
     }
 

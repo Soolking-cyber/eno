@@ -23,7 +23,7 @@ use crate::price_histogram::PriceGroup;
 use crate::ranked_page::PageSource;
 use crate::rental_journey_stock::StockSource;
 use crate::semantic_rank::{SCORE_COLUMNS, ScoreRow, SemanticSource};
-use crate::serialize::{CARD_COLUMNS, CardRow, LISTING_FROM};
+use crate::serialize::{CardRow, LISTING_FROM};
 use crate::stale_noindex::Departures;
 
 /// `"Listing"` with the edition's scope. Cheap to clone.
@@ -32,6 +32,8 @@ pub struct ListingDb {
     pub db: Db,
     pub edition: EditionScope,
     pub districts: DistrictDirectory,
+    /// What a [`CardRow`] is read from: [`crate::serialize::CARD_COLUMNS`], or [`crate::serialize::SHELF_COLUMNS`] where no teacher is shown.
+    pub cards: &'static str,
 }
 
 /// `SELECT … WHERE …` over the listings called `l`.
@@ -104,7 +106,7 @@ impl ListingDb {
         &self,
         r#where: &ListingWhere,
     ) -> Result<Vec<(CardRow, String)>, FeedError> {
-        let mut sql = select(&format!("{CARD_COLUMNS}, l.status"), LISTING_FROM, r#where);
+        let mut sql = select(&format!("{}, l.status", self.cards), LISTING_FROM, r#where);
         let rows = sql.build().fetch_all(&self.db).await?;
         let card = |row: &PgRow| Ok((CardRow::from_row(row)?, row.try_get("status")?));
         Ok(rows
@@ -120,7 +122,7 @@ impl ListingDb {
         skip: usize,
         take: usize,
     ) -> Result<Vec<CardRow>, FeedError> {
-        let mut sql = select(CARD_COLUMNS, LISTING_FROM, r#where);
+        let mut sql = select(self.cards, LISTING_FROM, r#where);
         push_order(&mut sql, "l", order);
         sql.push(" LIMIT ").push_bind(row_count(take));
         sql.push(" OFFSET ").push_bind(row_count(skip));
@@ -141,7 +143,7 @@ impl PageSource for ListingDb {
 
     fn cards(&self, where_: ListingWhere) -> BoxFuture<'_, Result<Vec<CardRow>, FeedError>> {
         Box::pin(async move {
-            let mut sql = select(CARD_COLUMNS, LISTING_FROM, &where_);
+            let mut sql = select(self.cards, LISTING_FROM, &where_);
             Ok(sql.build_query_as().fetch_all(&self.db).await?)
         })
     }

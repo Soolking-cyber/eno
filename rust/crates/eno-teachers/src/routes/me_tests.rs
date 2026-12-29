@@ -177,16 +177,23 @@ pub(super) mod neighbours {
 struct Fake;
 
 impl Pixels for Fake {
-    async fn for_check(&self, _: &[u8]) -> Result<Jpeg, String> {
-        Err("no photo is ever downloaded here".to_owned())
+    async fn for_check(&self, _: &[u8]) -> Result<Jpeg, eno_photos::PhotoError> {
+        Err(eno_photos::PhotoError::refused(
+            "no photo is ever downloaded here",
+        ))
     }
 }
 
 impl ImportPixels for Fake {
     /// The recording's sharp refuses the picture that is cut off.
-    async fn for_import(&self, photo: axum::body::Bytes) -> Result<axum::body::Bytes, String> {
+    async fn for_import(
+        &self,
+        photo: axum::body::Bytes,
+    ) -> Result<axum::body::Bytes, eno_photos::PhotoError> {
         let whole = photo.windows(4).any(|w| w == b"IEND");
-        whole.then_some(photo).ok_or_else(|| "broken".to_owned())
+        whole
+            .then_some(photo)
+            .ok_or_else(|| eno_photos::PhotoError::refused("broken"))
     }
 }
 

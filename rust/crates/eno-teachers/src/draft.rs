@@ -9,7 +9,8 @@
 #![warn(unused, clippy::all, clippy::todo)]
 
 use eno_base::log::{ErrorInfo, log_error};
-use eno_db::{Db, DbError, DbTime, LockKey};
+use eno_db::{Db, DbError, DbTime};
+use eno_session::admin::Own;
 use js_compat::{base64, json as js_json};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
@@ -102,11 +103,12 @@ fn stored(data: &str) -> Value {
     js_json::parse(data).unwrap_or_default()
 }
 
-pub async fn read_teacher_draft(db: &Db, profile: Uuid) -> Result<Option<TeacherDraft>, DbError> {
+pub async fn read_teacher_draft(db: &Db, me: Own) -> Result<Option<TeacherDraft>, DbError> {
     let row: Option<(String, String, i32, Uuid, DbTime)> = sqlx::query_as(
-        r#"SELECT data::text, step, rev, gen, "updatedAt" FROM "TeacherDraft" WHERE "profileId" = $1"#,
+        r#"SELECT data, step, rev, generation, "updatedAt" FROM public.own_draft($1, $2)"#,
     )
-    .bind(profile)
+    .bind(me.id)
+    .bind(me.session)
     .fetch_optional(db)
     .await?;
     Ok(row.map(|(data, step, rev, r#gen, updated_at)| {
@@ -212,86 +214,40 @@ fn read_save(body: &Value) -> Result<Save, DraftRefusal> {
 /// `body` is the request's: `{ t, step, rev, gen, optInsOff }`.
 pub async fn save_teacher_draft(
     db: &Db,
-    profile: Uuid,
+    me: Own,
     body: &Value,
 ) -> Result<Result<SavedDraft, DraftRefusal>, DbError> {
     let save = match read_save(body) {
         Ok(save) => save,
         Err(refusal) => return Ok(Err(refusal)),
     };
-    db.transaction(move |tx| {
-        Box::pin(async move {
-            tx.lock(&LockKey::text(format!("teacher:{profile}"))).await?;
-            let published: bool = sqlx::query_scalar(
-                r#"SELECT EXISTS (SELECT 1 FROM "TeacherProfile" WHERE "profileId" = $1)"#,
-            )
-            .bind(profile)
-            .fetch_one(&mut **tx)
-            .await?;
-            if published {
-                return Ok(Err(DraftRefusal::TeacherExists));
-            }
-            let now = DbTime::now();
-            let Some(old) = save.r#gen.filter(|_| save.base > 0) else {
-                let made: Option<Uuid> = sqlx::query_scalar(
-                    r#"INSERT INTO "TeacherDraft" ("profileId", "data", "step", "rev", "gen", "createdAt", "updatedAt")
-                       VALUES ($1, $2::text::jsonb, $3, 1, coalesce($4, gen_random_uuid()), $5, $5)
-                       ON CONFLICT DO NOTHING RETURNING "gen""#,
-                )
-                .bind(profile)
-                .bind(save.data)
-                .bind(step_name(save.step))
-                .bind(save.r#gen)
-                .bind(now)
-                .fetch_optional(&mut **tx)
-                .await?;
-                return Ok(made
-                    .map(|r#gen| SavedDraft {
-                        rev: 1,
-                        r#gen,
-                        updated_at: now,
-                    })
-                    .ok_or(DraftRefusal::Stale));
-            };
-            let rev = save.base + 1;
-            let written = sqlx::query(
-                r#"UPDATE "TeacherDraft" SET "data" = $1::text::jsonb, "step" = $2, "rev" = $3, "updatedAt" = $4
-                   WHERE "profileId" = $5 AND "rev" = $6 AND "gen" = $7"#,
-            )
-            .bind(save.data)
-            .bind(step_name(save.step))
-            .bind(rev)
-            .bind(now)
-            .bind(profile)
-            .bind(save.base)
-            .bind(old)
-            .execute(&mut **tx)
-            .await?;
-            Ok(if written.rows_affected() == 1 {
-                Ok(SavedDraft {
-                    rev,
-                    r#gen: old,
-                    updated_at: now,
-                })
-            } else if draft_exists(tx, profile).await? {
-                Err(DraftRefusal::Stale)
-            } else {
-                Err(DraftRefusal::Gone)
-            })
-        })
-    })
-    .await
-}
-
-async fn draft_exists(tx: &mut eno_db::Tx<'_>, profile: Uuid) -> Result<bool, DbError> {
-    Ok(
-        sqlx::query_scalar(
-            r#"SELECT EXISTS (SELECT 1 FROM "TeacherDraft" WHERE "profileId" = $1)"#,
+    let own = db.clone();
+    let done = db.run_to_end(async move {
+        sqlx::query_as(
+            "SELECT outcome, rev, generation, saved_at FROM public.own_draft_save($1, $2, $3::text::jsonb, $4, $5, $6)",
         )
-        .bind(profile)
-        .fetch_one(&mut **tx)
-        .await?,
-    )
+        .bind(me.id)
+        .bind(me.session)
+        .bind(save.data)
+        .bind(step_name(save.step))
+        .bind(save.base)
+        .bind(save.r#gen)
+        .fetch_one(own.one_write())
+        .await
+        .map_err(DbError::from)
+    });
+    let (outcome, rev, r#gen, updated_at): (String, Option<i32>, Option<Uuid>, DbTime) =
+        done.await?;
+    Ok(match (outcome.as_str(), rev, r#gen) {
+        ("saved", Some(rev), Some(r#gen)) => Ok(SavedDraft {
+            rev,
+            r#gen,
+            updated_at,
+        }),
+        ("teacher_exists", ..) => Err(DraftRefusal::TeacherExists),
+        ("gone", ..) => Err(DraftRefusal::Gone),
+        _ => Err(DraftRefusal::Stale),
+    })
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -302,33 +258,29 @@ pub enum Deleted {
     Stale,
 }
 
-/// "Start over". `at`: only the revision the tab saw. Without it, whatever is there: the account's own cleanups.
+/// "Start over", of the revision the tab saw and no other.
 pub async fn delete_teacher_draft(
     db: &Db,
-    profile: Uuid,
-    at: Option<(i32, Uuid)>,
+    me: Own,
+    (rev, r#gen): (i32, Uuid),
 ) -> Result<Deleted, DbError> {
-    db.transaction(move |tx| {
-        Box::pin(async move {
-            tx.lock(&LockKey::text(format!("teacher:{profile}")))
-                .await?;
-            let (rev, r#gen) = at.unzip();
-            sqlx::query(
-                r#"DELETE FROM "TeacherDraft" WHERE "profileId" = $1 AND ($2::int IS NULL OR ("rev" = $2 AND "gen" = $3))"#,
-            )
-            .bind(profile)
+    let own = db.clone();
+    let done = db.run_to_end(async move {
+        sqlx::query_scalar("SELECT public.own_draft_drop($1, $2, $3, $4)")
+            .bind(me.id)
+            .bind(me.session)
             .bind(rev)
             .bind(r#gen)
-            .execute(&mut **tx)
-            .await?;
-            Ok(if draft_exists(tx, profile).await? {
-                Deleted::Stale
-            } else {
-                Deleted::Deleted
-            })
-        })
+            .fetch_one(own.one_write())
+            .await
+            .map_err(DbError::from)
+    });
+    let left: bool = done.await?;
+    Ok(if left {
+        Deleted::Stale
+    } else {
+        Deleted::Deleted
     })
-    .await
 }
 
 /// The daily job: drafts nobody touched for [`TEACHER_DRAFT_RETENTION_DAYS`]. Returns how many went.

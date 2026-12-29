@@ -18,7 +18,6 @@ use eno_core::cx::Cx;
 use eno_db::{DbError, DbTime, TxOptions, cuid, sqlx};
 use eno_guard::{ApiError, Json, Limit, code, exports};
 use eno_messages::messages::{SendError, SendOpts, insert_message, insert_message_with};
-use eno_session::admin::Profile;
 use serde::Serialize;
 use serde_json::Value;
 use sqlx::PgExecutor;
@@ -26,8 +25,8 @@ use sqlx::PgExecutor;
 use super::{
     me::report,
     video::{
-        Door, Refusal, body_or_null, conversation_id, not_found, refuse_blocked, refuse_suspended,
-        thread_of,
+        Door, Me, Refusal, body_or_null, conversation_id, not_found, refuse_blocked,
+        refuse_suspended, thread_of,
     },
     video_request::for_send,
 };
@@ -63,7 +62,7 @@ fn answer(shared: bool, phone_shared: bool) -> Response {
     Json(standing).into_response()
 }
 
-async fn share(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
+async fn share(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
     let body = body_or_null(request).await;
     let flag = |name: &str| body.get(name).and_then(Value::as_bool);
     // ⛔ Only `true` shares and only `false` stops: neither a missing field nor the text "false" hands anything over.
@@ -73,7 +72,7 @@ async fn share(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusa
     if id.is_empty() {
         return Err(ApiError::bad_request().into());
     }
-    let thread = thread_of(&cx, id).await?;
+    let thread = thread_of(&cx, me.own(), id).await?;
     let thread = thread
         .filter(|thread| thread.teacher_user_id == me.id)
         .ok_or(not_found())?;

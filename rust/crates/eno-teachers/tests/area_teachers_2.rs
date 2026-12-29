@@ -23,8 +23,10 @@ static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(())
 struct Fake;
 
 impl Pixels for Fake {
-    async fn for_check(&self, _: &[u8]) -> Result<Jpeg, String> {
-        Err("no photo is ever downloaded here".to_owned())
+    async fn for_check(&self, _: &[u8]) -> Result<Jpeg, eno_photos::PhotoError> {
+        Err(eno_photos::PhotoError::refused(
+            "no photo is ever downloaded here",
+        ))
     }
 }
 

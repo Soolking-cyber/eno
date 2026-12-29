@@ -16,7 +16,7 @@ use eno_base::listing_where::ListingWhere;
 use eno_base::province_match::PROVINCE_NAMES_EN;
 use eno_base::text_relevance::MatchClass;
 use eno_base::types::SerializedListingCard;
-use eno_core::cx::Cx;
+use eno_core::cx::{Cx, Error};
 use eno_core::edition_scope::RequestMemo;
 use eno_db::{BoxFuture, DbTime};
 use eno_listings::facet_counts::{
@@ -37,6 +37,7 @@ use eno_listings::related_rail::{
 };
 use eno_listings::semantic_rank::{Engine, SemanticArgs, SemanticRanker, VertexEngine};
 use eno_listings::serialize::{CardRow, serialize_listing_card};
+use eno_listings::trending_rail::{TRENDING_ORDER, pick_rail_ids};
 use indexmap::IndexMap;
 use js_compat::json::as_javascript;
 use js_compat::url::Query;
@@ -218,7 +219,55 @@ impl<E: Engine> fmt::Debug for FeedPayloads<E> {
     }
 }
 
+/// The feed of a surface without ads: the rail alone.
+struct NoAds(Cx);
+
+impl Neighbours for NoAds {
+    fn rail_ids<'a>(
+        &'a self,
+        scoped: ListingWhere,
+        pool: i64,
+        take: usize,
+        exclude: &'a [String],
+    ) -> BoxFuture<'a, Result<Vec<String>, FeedError>> {
+        Box::pin(async move {
+            let pool = usize::try_from(pool).unwrap_or(0);
+            let picked =
+                pick_rail_ids(&self.0, &scoped, &TRENDING_ORDER, pool, take, Some(exclude));
+            picked.await.map_err(|error| match error {
+                Error::Db(error) => error.into(),
+                error => {
+                    tracing::error!(%error, "the rail was not chosen");
+                    FeedError::Stopped
+                }
+            })
+        })
+    }
+
+    fn pick_ad<'a>(
+        &'a self,
+        _: &'a ListingWhere,
+        _: Option<&'a str>,
+        _: DbTime,
+        _: bool,
+        _: bool,
+    ) -> BoxFuture<'a, AdPick> {
+        Box::pin(async {
+            AdPick {
+                listing: None,
+                creative: None,
+            }
+        })
+    }
+}
+
 impl FeedPayloads {
+    /// For a caller that never asks for ads ([`PayloadOptions::ads`]).
+    #[must_use]
+    pub fn without_ads(cx: &Cx, feeds: Feeds) -> Self {
+        Self::new(cx, feeds, Arc::new(NoAds(cx.clone())))
+    }
+
     #[must_use]
     pub fn new(cx: &Cx, feeds: Feeds, neighbours: Arc<dyn Neighbours>) -> Self {
         Self::with_engine(feeds, neighbours, VertexEngine(cx.clone()))
@@ -296,7 +345,8 @@ impl<E: Engine> FeedPayloads<E> {
         let resolved = me
             .feeds
             .resolve_feed_filters(Some(memo), p, now, o.no_commission);
-        let f = resolved.await?;
+        let mut f = resolved.await?;
+        f.suit_words(&me.listings.db).await;
         if f.histogram {
             let prices = me.listings.prices(&f.all()).await?;
             return Ok(FeedPayload {

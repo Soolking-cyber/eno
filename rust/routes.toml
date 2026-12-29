@@ -585,6 +585,98 @@ on = false
 methods = ["POST"]
 paths = ["/api/conversations/{id}/offer"]
 
+# --- Teachers, schools and the search of the assistants (group 9) ---
+# With Next stay: every route that asks a model or a voice; `/api/agent-search`, whose first answer lists the guides, and those change every day;
+# and what needs a key of its own: /api/teachers/dm-quota, /api/teachers/zalo and /api/schools/{id}/proof.
+# A question of another site's assistant (NLWeb): the public search, never a model. One search at a time for an address, two for all.
+[[group]]
+name = "ask"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/ask"]
+probe = "/ask?q=apartment"
+probe_has = '"response_type":'
+
+# How many votes count, and the visitor's own.
+[[group]]
+name = "schools-state"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/schools/state"]
+probe = "/api/schools/state?ids=no-such-school&reviews=no-such-review"
+probe_has = '"signedIn":'
+
+# The own suggestions, and the own review for its form. A review is written and taken back by Next, which refreshes the school's page.
+[[group]]
+name = "schools-own"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/schools/suggest", "/api/schools/{id}/review"]
+probe = "/api/schools/suggest"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# Votes, suggestions and words to the moderators. None is public before a moderator has read it, and none sends a message.
+[[group]]
+name = "schools-write"
+owner = "group-9"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/schools/suggest", "/api/schools/{id}/vote", "/api/schools/{id}/complaint", "/api/schools/reviews/{id}/vote", "/api/schools/reviews/{id}/report"]
+
+# What a teacher reads about the own profile.
+[[group]]
+name = "teachers-own"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/teachers/me/check-in", "/api/teachers/me/draft", "/api/teachers/me/cover-zalo", "/api/teachers/me/job-dms"]
+probe = "/api/teachers/me/check-in"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# "Still available", and the switch of the job messages.
+[[group]]
+name = "teachers-own-write"
+owner = "group-9"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/teachers/me/check-in", "/api/teachers/me/job-dms"]
+
+# The unfinished profile. Publishing one stays with Next and takes the same lock in the database.
+[[group]]
+name = "teacher-draft-write"
+owner = "group-9"
+on = false
+methods = ["PUT", "DELETE", "OPTIONS"]
+paths = ["/api/teachers/me/draft"]
+
+# What a school sees of a teacher who shares it in their chat; the phone and the address are read together with the line that says so.
+# Sharing and taking back stay with Next: they write into the chat.
+[[group]]
+name = "teacher-contact"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/teachers/contact", "/api/teachers/video-share"]
+probe = "/api/teachers/contact"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# Links of ten minutes to a private CV or video. They are in the container only with ENO_RS_PRIVATE_FILES_KEY.
+[[group]]
+name = "teacher-files"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/teachers/cv", "/api/teachers/video", "/api/teachers/me/video"]
+probe = "/api/teachers/cv"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
 # --- The counters (launch wave L2) ---
 # Beacons: a page sends them and reads no answer, except the footer, which shows the four numbers of `site-stats`. No probe: there is no
 # GET. They are in the container only with ENO_RS_COUNT_BEACONS=true and the settings of crates/eno-server/src/counters.rs, so `on` refuses

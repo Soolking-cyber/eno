@@ -22,6 +22,7 @@ use eno_send::teachers_zalo_rules::{
     COVER_ZALO_NOTICE_VERSION, ZALO_REVEAL_PER_TEACHER_UNVERIFIED, ZALO_REVEAL_POOL,
     normalize_vn_mobile,
 };
+use eno_session::admin::Own;
 use eno_trust::compliance_audit::{ActorType, AuditInput, SubjectType, append_audit};
 use eno_trust::enforcement::get_enforcement;
 use eno_trust::user_blocks::is_blocked_between;
@@ -251,7 +252,7 @@ impl Drop for Slot {
 
 #[derive(sqlx::FromRow)]
 #[sqlx(rename_all = "camelCase")]
-struct Own {
+struct OwnRow {
     id: String,
     cover_open: bool,
     cover_consent_version: Option<String>,
@@ -262,7 +263,7 @@ struct Own {
     cover_zalo_withdrawn_at: Option<DbTime>,
 }
 
-async fn own_row(on: impl PgExecutor<'_>, profile: Uuid) -> Result<Option<Own>, sqlx::Error> {
+async fn own_row(on: impl PgExecutor<'_>, profile: Uuid) -> Result<Option<OwnRow>, sqlx::Error> {
     sqlx::query_as(
         r#"SELECT t."id", t."coverOpen", t."coverConsentVersion", p."phone", p."coverZalo", p."coverZaloAt", p."coverZaloVersion",
                   p."coverZaloWithdrawnAt"
@@ -283,29 +284,27 @@ fn has_text(value: Option<&str>) -> bool {
 }
 
 /// The teacher's own Zalo state. Never cached.
-pub async fn read_cover_zalo(db: &Db, profile: Uuid) -> Result<CoverZaloState, DbError> {
-    let tp = own_row(db, profile).await?;
-    let (mut seen, mut total) = (Vec::new(), 0);
-    if let Some(tp) = &tp {
-        let rows: Vec<(String, DbTime)> = sqlx::query_as(
-            r#"SELECT "viewerName", "revealedAt" FROM "TeacherZaloReveal" WHERE "teacherProfileId" = $1
-               ORDER BY "revealedAt" DESC, "id" LIMIT $2"#,
-        )
-        .bind(&tp.id)
-        .bind(SEEN_BY_SHOWN)
-        .fetch_all(db)
-        .await?;
-        seen = rows
-            .into_iter()
-            .map(|(name, at)| SeenBy { name, at })
-            .collect();
-        total = sqlx::query_scalar(
-            r#"SELECT count(*) FROM "TeacherZaloReveal" WHERE "teacherProfileId" = $1"#,
-        )
-        .bind(&tp.id)
-        .fetch_one(db)
-        .await?;
+pub async fn read_cover_zalo(db: &Db, me: Own) -> Result<CoverZaloState, DbError> {
+    let tp: Option<OwnRow> = sqlx::query_as(
+        r#"SELECT id, "coverOpen", "coverConsentVersion", phone, "coverZalo", "coverZaloAt", "coverZaloVersion", "coverZaloWithdrawnAt"
+             FROM public.own_cover_zalo($1, $2)"#,
+    )
+    .bind(me.id)
+    .bind(me.session)
+    .fetch_optional(db)
+    .await?;
+    let mut rows: Vec<(String, DbTime, i64)> = Vec::new();
+    if tp.is_some() {
+        rows = sqlx::query_as("SELECT name, at, total FROM public.own_zalo_seen_by($1, $2, $3)")
+            .bind(me.id)
+            .bind(me.session)
+            .bind(SEEN_BY_SHOWN)
+            .fetch_all(db)
+            .await?;
     }
+    let total = rows.first().map_or(0, |(_, _, total)| *total);
+    let seen = rows.into_iter().map(|(name, at, _)| SeenBy { name, at });
+    let seen = seen.collect();
     let p = tp.as_ref();
     let zalo = p.and_then(|p| p.cover_zalo.clone());
     let on = has_text(zalo.as_deref());
@@ -345,7 +344,7 @@ fn same_stamp(sent: Option<&Value>, stored: Option<DbTime>) -> bool {
 /// the state comes back with `has_profile` false.
 pub async fn save_cover_zalo(
     db: &Db,
-    profile: Uuid,
+    me: Own,
     raw: &Value,
     actor_ip: Option<&str>,
 ) -> Result<CoverZaloState, SaveZaloError> {
@@ -365,10 +364,10 @@ pub async fn save_cover_zalo(
     let ip = actor_ip.map(str::to_owned);
     let saved = db
         .transaction_with(tx_options(), move |tx| {
-            Box::pin(async move { save_in_tx(tx, profile, zalo, &base, ip.as_deref()).await })
+            Box::pin(async move { save_in_tx(tx, me.id, zalo, &base, ip.as_deref()).await })
         })
         .await?;
-    let mut state = read_cover_zalo(db, profile).await?;
+    let mut state = read_cover_zalo(db, me).await?;
     if !saved {
         state.has_profile = false;
     }

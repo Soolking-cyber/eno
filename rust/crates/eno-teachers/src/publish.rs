@@ -1087,6 +1087,7 @@ async fn save_in_tx(s: SaveTx, tx: &mut Tx<'_>) -> Result<Committed, SaveError> 
         serde_json::to_value(tc.english_level).map_err(|e| SaveError::Other(e.to_string()))?;
     let none_if_empty = |v: &str| (!v.is_empty()).then(|| v.to_owned());
     // $1..$61 in the order of the columns; the update keeps what an edit never writes.
+    // updatedAt: the last of the list that the update sets.
     let row = sqlx::query(
         r#"INSERT INTO "TeacherProfile" AS t (id, "profileId", "listingId", "videoUrl", "fullName", headline, bio, "photoUrl",
              nationality, languages, "livesIn", "currentCity", "currentDistrictKey", "currentProvince", "teachAreas",

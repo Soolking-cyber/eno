@@ -392,3 +392,23 @@ impl Neighbours for NoNeighbours {
         unreachable!("no ads are asked")
     }
 }
+
+#[tokio::test(start_paused = true)]
+async fn one_search_of_an_address_and_two_of_all() {
+    let turns = Turns::new();
+    let first = turns.enter("203.0.113.1").await.unwrap();
+    // The same visitor waits, whichever address of their /64 they use.
+    let six = turns.enter("2001:db8::1").await.unwrap();
+    assert!(turns.enter("203.0.113.1").await.is_none());
+    assert!(turns.enter("2001:db8::2").await.is_none());
+    // Both places are taken: a third visitor waits too.
+    assert!(turns.enter("203.0.113.3").await.is_none());
+    drop(six);
+    drop(turns.enter("203.0.113.3").await.unwrap());
+    drop(first);
+    assert!(turns.enter("203.0.113.1").await.is_some());
+    // Who has gone leaves nothing behind.
+    let last = turns.enter("203.0.113.9").await.unwrap();
+    assert_eq!(turns.of_address.lock().unwrap().len(), 1);
+    drop(last);
+}

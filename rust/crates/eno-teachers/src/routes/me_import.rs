@@ -277,6 +277,10 @@ async fn input_of(form: &Form, pixels: &impl ImportPixels) -> Result<ImportInput
             )),
             Err(ImportFileError::TooLong) => Err(too_long()),
             Err(ImportFileError::Type | ImportFileError::Empty) => Err(no_cv()),
+            Err(ImportFileError::Unavailable) => Err(refuse(
+                code!("import_capacity"),
+                StatusCode::SERVICE_UNAVAILABLE,
+            )),
         };
     }
     let text = form.text("text").ok_or(ApiError::bad_request())?;

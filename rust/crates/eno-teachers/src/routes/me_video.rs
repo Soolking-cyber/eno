@@ -14,14 +14,13 @@ use axum::{
 use eno_core::cx::Cx;
 use eno_db::{Db, DbError, sqlx};
 use eno_guard::{ApiError, Json, Limit, code, exports};
-use eno_session::admin::Profile;
+use eno_session::admin::{Own, Profile};
 use js_compat::number::from_text;
 use serde_json::json;
-use uuid::Uuid;
 
 use super::{
     me::{refused, teacher_profile_id, unexpected},
-    video::{Door, Refusal, asked_for, not_stored},
+    video::{Door, Me, Refusal, asked_for, not_stored},
 };
 use crate::{
     publish::{SaveError, delete_teacher_video},
@@ -47,24 +46,29 @@ pub fn routes() -> Router<Cx> {
     Router::new().route(door.path, exports().get(get).delete(delete).done())
 }
 
+/// The GET alone: a video is removed by Next.
+pub fn reads() -> Router<Cx> {
+    let door = Door::new("/api/teachers/me/video");
+    let get = door.profile(&WATCH, watch);
+    Router::new().route(door.path, exports().get(get).done())
+}
+
 fn missing() -> ApiError {
     ApiError::new(code!("video_missing"), StatusCode::NOT_FOUND)
 }
 
 /// ⛔ For the server alone, never in an answer.
-async fn private_path(db: &Db, profile: Uuid) -> Result<Option<String>, DbError> {
-    let path: Option<String> = sqlx::query_scalar(
-        r#"SELECT p."videoPath" FROM "TeacherProfile" t JOIN "TeacherPrivate" p ON p."teacherProfileId" = t.id WHERE t."profileId" = $1"#,
-    )
-    .bind(profile)
-    .fetch_optional(db)
-    .await?
-    .flatten();
+async fn private_path(db: &Db, me: Own) -> Result<Option<String>, DbError> {
+    let path: Option<String> = sqlx::query_scalar("SELECT public.own_video_file($1, $2)")
+        .bind(me.id)
+        .bind(me.session)
+        .fetch_one(db)
+        .await?;
     Ok(path.filter(|path| !path.is_empty()))
 }
 
-async fn watch(cx: Cx, me: Profile, _: Request) -> Result<Response, Refusal> {
-    let path = private_path(&cx.db, me.id).await?.ok_or(missing())?;
+async fn watch(cx: Cx, me: Me, _: Request) -> Result<Response, Refusal> {
+    let path = private_path(&cx.db, me.own()).await?.ok_or(missing())?;
     let url = sign_teacher_video(&cx, &path).await;
     let url = url.filter(|url| !url.is_empty()).ok_or(ApiError::new(
         code!("video_store_failed"),

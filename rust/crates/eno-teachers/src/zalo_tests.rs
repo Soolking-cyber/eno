@@ -13,6 +13,7 @@ use serde_json::json;
 use tokio::sync::{Mutex, MutexGuard};
 
 use super::*;
+use crate::test_people::{all_signed_in, own};
 
 const PLAIN: [&str; 2] = [
     include_str!("../tests/fixtures/zalo_plain_1.jsonl"),
@@ -81,7 +82,7 @@ async fn world(files: &[&str]) -> World {
     let app = std::env::var("ENO_TEACHERS_11_APP").unwrap_or_else(|_| url.clone());
     for url in [&url, &app] {
         assert!(
-            url.contains("@127.0.0.1:5571/eno_gate_u_"),
+            url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
             "not a throwaway database"
         );
     }
@@ -100,6 +101,7 @@ async fn world(files: &[&str]) -> World {
         )),
     };
     let mut admin = PgConnection::connect(&url).await.unwrap();
+    all_signed_in(&mut admin).await;
     let text = files.concat();
     let mut lines = text.lines();
     let empty: String = serde_json::from_str(lines.next().unwrap()).unwrap();
@@ -167,7 +169,7 @@ async fn replay(files: &[&str]) {
                 Value::Null
             }
             "read" => {
-                let state = serde_json::to_value(read_cover_zalo(db, id(1)).await.unwrap());
+                let state = serde_json::to_value(read_cover_zalo(db, own(id(1))).await.unwrap());
                 let state = state.unwrap();
                 last.insert(id(1), state["base"].clone());
                 state
@@ -177,7 +179,7 @@ async fn replay(files: &[&str]) {
                 if raw.get("base") == Some(&json!("LAST")) {
                     raw["base"] = last[&id(1)].clone();
                 }
-                saved(save_cover_zalo(db, id(1), &raw, text(3)).await)
+                saved(save_cover_zalo(db, own(id(1)), &raw, text(3)).await)
             }
             "stand" => {
                 let standing =

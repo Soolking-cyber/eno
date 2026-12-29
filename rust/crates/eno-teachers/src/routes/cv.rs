@@ -14,13 +14,12 @@ use axum::{
 use eno_core::cx::{Cx, Error};
 use eno_db::{DbError, sqlx};
 use eno_guard::{ApiError, Limit, code, exports};
-use eno_session::admin::Profile;
 use serde_json::json;
 use url::Url;
 
 use super::{
     contact::shared_thread,
-    video::{Door, Refusal, asked_for, not_stored},
+    video::{Door, Me, Refusal, asked_for, not_stored},
 };
 use crate::cv_store::sign_teacher_cv;
 
@@ -37,15 +36,16 @@ pub fn routes() -> Router<Cx> {
     Router::new().route(door.path, exports().get(get).done())
 }
 
-async fn download(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
+async fn download(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
     let thread = shared_thread(&cx, &me, request.uri()).await?;
-    let file: Option<(Option<String>, Option<String>)> = sqlx::query_as(
-        r#"SELECT "cvPath", "cvFileName" FROM "TeacherPrivate" WHERE "teacherProfileId" = $1"#,
-    )
-    .bind(&thread.teacher_profile_id)
-    .fetch_optional(&cx.db)
-    .await
-    .map_err(DbError::from)?;
+    let file: Option<(Option<String>, Option<String>)> =
+        sqlx::query_as(r#"SELECT "cvPath", "cvFileName" FROM public.teacher_cv_file($1, $2, $3)"#)
+            .bind(me.id)
+            .bind(me.own().session)
+            .bind(&thread.convo.id)
+            .fetch_optional(&cx.db)
+            .await
+            .map_err(DbError::from)?;
     let (path, name) = file
         .and_then(|(path, name)| Some((path.filter(|path| !path.is_empty())?, name)))
         .ok_or(ApiError::new(code!("cv_missing"), StatusCode::NOT_FOUND))?;

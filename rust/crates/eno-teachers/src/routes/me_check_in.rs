@@ -11,11 +11,9 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use eno_core::cx::Cx;
-use eno_db::DbTime;
 use eno_guard::{Json, Limit, error_text, exports};
-use eno_session::admin::Profile;
 
-use super::video::{Door, Refusal};
+use super::video::{Door, Me, Refusal};
 use crate::check_in::{CheckInError, check_in_view, confirm_teacher_check_in};
 
 const CONFIRM: Limit = Limit {
@@ -31,12 +29,12 @@ pub fn routes() -> Router<Cx> {
     Router::new().route(door.path, exports().get(get).post(post).done())
 }
 
-async fn view(cx: Cx, me: Profile, _: Request) -> Result<Response, Refusal> {
-    Ok(Json(check_in_view(&cx.db, me.id).await?).into_response())
+async fn view(cx: Cx, me: Me, _: Request) -> Result<Response, Refusal> {
+    Ok(Json(check_in_view(&cx.db, me.own()).await?).into_response())
 }
 
-async fn confirm(cx: Cx, me: Profile, _: Request) -> Result<Response, Refusal> {
-    let done = confirm_teacher_check_in(&cx.db, me.id, DbTime::now()).await?;
+async fn confirm(cx: Cx, me: Me, _: Request) -> Result<Response, Refusal> {
+    let done = confirm_teacher_check_in(&cx.db, me.own()).await?;
     Ok(match done {
         Ok(confirmed) => Json(confirmed).into_response(),
         Err(why) => {

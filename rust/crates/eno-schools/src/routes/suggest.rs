@@ -12,16 +12,15 @@ use axum::{
     http::StatusCode,
     response::{IntoResponse, Response},
 };
-use eno_base::schools_constants::{SCHOOL_KINDS, SUGGESTION_NOTE_MAX, SUGGESTIONS_PENDING_MAX};
+use eno_base::schools_constants::{SCHOOL_KINDS, SUGGESTION_NOTE_MAX};
 use eno_core::cx::{Cx, Error};
-use eno_db::{Db, DbTime, LockKey, cuid, sqlx};
+use eno_db::{Db, DbTime, cuid, sqlx};
 use eno_guard::{Json, Limit, code, exports};
-use eno_session::admin::Profile;
+use eno_session::admin::Own;
 use serde::Serialize;
 use serde_json::{Value, json};
-use uuid::Uuid;
 
-use super::id_vote::{Auth, Door, Failure, Fields, body_of, finish, forbidden, refused};
+use super::id_vote::{Auth, Door, Failure, Fields, Standing, body_of, finish, forbidden, refused};
 use crate::suggest::{
     CheckedSuggestion, SuggestionInput, SuggestionRefusal, check_suggestion, website_key,
 };
@@ -65,7 +64,7 @@ struct SchoolName {
 
 #[derive(sqlx::FromRow)]
 #[sqlx(rename_all = "camelCase")]
-struct Own {
+struct OwnRow {
     id: String,
     name: String,
     kind: String,
@@ -89,8 +88,8 @@ struct Shown {
     school: Option<SchoolName>,
 }
 
-impl From<Own> for Shown {
-    fn from(s: Own) -> Self {
+impl From<OwnRow> for Shown {
+    fn from(s: OwnRow) -> Self {
         let school = s.slug.zip(s.school);
         Self {
             reject_reason: s.reject_reason.filter(|_| s.status == "rejected"),
@@ -105,13 +104,12 @@ impl From<Own> for Shown {
 }
 
 async fn get(cx: &Cx, door: &Door) -> Result<Response, Failure> {
-    let me = door.member(None).await?.id;
-    let rows: Vec<Own> = sqlx::query_as(
-        r#"select g.id, g.name, g.kind, g.status, g."rejectReason", g."createdAt", s.slug, s.name as school from "SchoolSuggestion" g
- left join "School" s on s.id = g."schoolId" and s.status = 'active'
- where g."profileId" = $1 order by g."createdAt" desc, g.id limit 20"#,
+    let me = door.member(None).await?;
+    let rows: Vec<OwnRow> = sqlx::query_as(
+        r#"SELECT id, name, kind, status, "rejectReason", "createdAt", slug, school FROM public.own_school_suggestions($1, $2)"#,
     )
-    .bind(me)
+    .bind(me.id)
+    .bind(me.session)
     .fetch_all(&cx.db)
     .await?;
     let shown: Vec<Shown> = rows.into_iter().map(Shown::from).collect();
@@ -148,12 +146,12 @@ async fn post(cx: &Cx, door: &Door, check: Check, request: Request) -> Result<Re
     let me = door.member(Some(&LIMIT)).await?;
     let sent = body_of(request, Suggestion::parse).await?;
     let db = cx.db.clone();
-    finish(&cx.db, async move { suggest(&db, check, &me, sent).await }).await
+    finish(&cx.db, async move { suggest(&db, check, me, sent).await }).await
 }
 
 /// Anyone in good standing, a school's own account too: a moderator decides every one.
-async fn suggest(db: &Db, check: Check, me: &Profile, sent: Suggestion) -> Result<Value, Failure> {
-    if me.enforcement_state != "good_standing" || me.trust_tier == "restricted" {
+async fn suggest(db: &Db, check: Check, me: Own, sent: Suggestion) -> Result<Value, Failure> {
+    if !Standing::of(db, me).await?.is_good() {
         return Err(forbidden(code!("account_restricted")));
     }
     let districts: Vec<String> = sent.district.into_iter().collect();
@@ -200,7 +198,7 @@ async fn suggest(db: &Db, check: Check, me: &Profile, sent: Suggestion) -> Resul
             return Ok(json!({ "possible": SchoolName { slug, name } }));
         }
     }
-    let made = store(db, me.id, checked).await?;
+    let made = store(db, me, checked).await?;
     Ok(json!({ "suggestion": made }))
 }
 
@@ -209,7 +207,7 @@ fn texts(row: &Value, key: &str) -> Vec<String> {
     list.filter_map(Value::as_str).map(str::to_owned).collect()
 }
 
-async fn store(db: &Db, me: Uuid, checked: CheckedSuggestion) -> Result<Shown, Failure> {
+async fn store(db: &Db, me: Own, checked: CheckedSuggestion) -> Result<Shown, Failure> {
     let CheckedSuggestion {
         row,
         name_key,
@@ -223,46 +221,37 @@ async fn store(db: &Db, me: Uuid, checked: CheckedSuggestion) -> Result<Shown, F
     let (name, kind) = (field("name")?, field("kind")?);
     let website = row["website"].as_str().map(str::to_owned);
     let districts = texts(&row, "districts");
-    db.transaction(move |tx| {
-        Box::pin(async move {
-            // One account's suggestions are decided one after the other, so two at once cannot both pass the limit.
-            tx.lock(&LockKey::text(format!("school-suggest:{me}")))
-                .await?;
-            let waiting: Vec<String> = sqlx::query_scalar(
-                r#"select "nameKey" from "SchoolSuggestion" where "profileId" = $1 and status = 'pending'"#,
-            )
-            .bind(me)
-            .fetch_all(&mut **tx)
-            .await?;
-            if waiting.contains(&name_key) {
-                return Err(refused(code!("already_submitted"), StatusCode::CONFLICT));
-            }
-            if i64::try_from(waiting.len()).is_ok_and(|n| n >= SUGGESTIONS_PENDING_MAX) {
-                return Err(refused(
-                    code!("too_many_suggestions"),
-                    StatusCode::TOO_MANY_REQUESTS,
-                ));
-            }
-            let made: Own = sqlx::query_as(
-                r#"insert into "SchoolSuggestion"
- (id, "profileId", name, kind, website, districts, note, "nameKey", host, status, "createdAt", "updatedAt")
- values ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'pending', $10, $10)
- returning id, name, kind, status, "rejectReason", "createdAt", null::text as slug, null::text as school"#,
-            )
-            .bind(cuid())
-            .bind(me)
-            .bind(name)
-            .bind(kind)
-            .bind(website)
-            .bind(districts)
-            .bind(note)
-            .bind(name_key)
-            .bind(host)
-            .bind(DbTime::now())
-            .fetch_one(&mut **tx)
-            .await?;
-            Ok(made.into())
-        })
-    })
-    .await
+    let id = cuid();
+    // One account's suggestions are decided one after the other, so two at once cannot both pass the limit.
+    let (outcome, created_at): (String, DbTime) = sqlx::query_as(
+        "SELECT outcome, made_at FROM public.own_school_suggest($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)",
+    )
+    .bind(me.id)
+    .bind(me.session)
+    .bind(&id)
+    .bind(&name)
+    .bind(&kind)
+    .bind(website)
+    .bind(districts)
+    .bind(note)
+    .bind(name_key)
+    .bind(host)
+    .fetch_one(db.one_write())
+    .await?;
+    match outcome.as_str() {
+        "made" => Ok(Shown {
+            id,
+            name,
+            kind,
+            status: "pending".to_owned(),
+            created_at,
+            reject_reason: None,
+            school: None,
+        }),
+        "twice" => Err(refused(code!("already_submitted"), StatusCode::CONFLICT)),
+        _ => Err(refused(
+            code!("too_many_suggestions"),
+            StatusCode::TOO_MANY_REQUESTS,
+        )),
+    }
 }

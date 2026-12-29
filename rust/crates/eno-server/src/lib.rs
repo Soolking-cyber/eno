@@ -6,6 +6,7 @@ mod health;
 mod own_reads;
 mod public_reads;
 mod serve;
+mod teachers;
 mod uploads;
 
 use std::{any::Any, sync::Arc};

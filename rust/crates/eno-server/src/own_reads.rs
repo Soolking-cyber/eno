@@ -24,8 +24,10 @@ use eno_core::{
     supabase_server_fetch::SupabaseHttp,
 };
 use eno_db::Db;
-use eno_fetch::Fetch;
+use eno_fetch::{Fetch, storage::Storage};
 use eno_trust::push::BY_NEXT;
+
+use crate::teachers;
 
 const NEXT: &str = "ENO_NEXT_URL";
 const NEXT_SECRET: &str = "ENO_INTERNAL_SECRET";
@@ -56,6 +58,8 @@ pub struct OwnReads {
     fetch: Fetch,
     bridge: Bridge,
     config: Arc<Config>,
+    /// The private files of teachers. For their routes alone.
+    files: Option<Storage>,
 }
 
 /// The error names the setting, never a value.
@@ -86,6 +90,7 @@ pub fn own_reads(var: impl Fn(&str) -> Option<String>) -> Result<OwnReads, Strin
         fetch: Fetch::public()?,
         bridge,
         config: Arc::new(config),
+        files: teachers::files_or_none(var),
     })
 }
 
@@ -124,6 +129,10 @@ impl OwnReads {
             storage: None,
             config: self.config,
         };
+        let teachers = teachers::routes(self.files.as_ref()).with_state(Cx {
+            storage: self.files,
+            ..cx.clone()
+        });
         Router::new()
             .merge(notifications::routes())
             .merge(notifications_id::routes())
@@ -142,8 +151,9 @@ impl OwnReads {
             .merge(report::routes())
             .merge(report_appeal::routes())
             .merge(consent)
-            .layer(map_response(kept_by_nobody))
             .with_state(cx)
+            .merge(teachers)
+            .layer(map_response(kept_by_nobody))
     }
 }
 

@@ -351,7 +351,10 @@ async fn uploads_need_exactly_their_rights() {
     assert!(noted().await.is_empty() && site.asked().is_empty());
     // One takes longer than a guest may: the same.
     let began = std::time::Instant::now();
-    assert_eq!(site.guest("198.51.100.9", &["one", "LONG", "three"]).await, 200);
+    assert_eq!(
+        site.guest("198.51.100.9", &["one", "LONG", "three"]).await,
+        200
+    );
     assert!(began.elapsed() < Duration::from_secs(19));
     assert_eq!(site.asked().len(), 2);
     let one = [(

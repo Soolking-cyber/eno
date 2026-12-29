@@ -12,13 +12,12 @@ use axum::{
 };
 use eno_base::review_seat_accounts::is_review_seat_email;
 use eno_core::cx::Cx;
-use eno_db::{DbError, DbTime, cuid, sqlx};
+use eno_db::{DbError, cuid, sqlx};
 use eno_guard::{ApiError, Limit, code, exports};
-use eno_session::admin::Profile;
 use serde::Serialize;
 
 use super::video::{
-    Door, Refusal, asked_thread, not_found, not_stored, refuse_blocked, refuse_suspended,
+    Door, Me, Refusal, asked_thread, not_found, not_stored, refuse_blocked, refuse_suspended,
 };
 use crate::share::TeacherThread;
 
@@ -36,12 +35,8 @@ pub fn routes() -> Router<Cx> {
 }
 
 /// The thread of `?conversationId=`, if its teacher shares the contact details with the school that asks, now.
-pub(super) async fn shared_thread(
-    cx: &Cx,
-    me: &Profile,
-    uri: &Uri,
-) -> Result<TeacherThread, Refusal> {
-    let thread = asked_thread(cx, uri).await?;
+pub(super) async fn shared_thread(cx: &Cx, me: &Me, uri: &Uri) -> Result<TeacherThread, Refusal> {
+    let thread = asked_thread(cx, me.own(), uri).await?;
     let thread = thread
         .filter(|thread| thread.recruiter_user_id == me.id)
         .ok_or(not_found())?;
@@ -52,14 +47,18 @@ pub(super) async fn shared_thread(
     }
     refuse_suspended(cx, me.id).await?;
     if !thread.shared {
-        return Err(forbidden(code!("share_required")).into());
+        return Err(not_shared().into());
     }
     // ⛔ A block closes a share made before it too.
     refuse_blocked(cx, thread.recruiter_user_id, thread.teacher_user_id).await?;
     Ok(thread)
 }
 
-#[derive(Serialize)]
+pub(super) fn not_shared() -> ApiError {
+    ApiError::new(code!("share_required"), StatusCode::FORBIDDEN)
+}
+
+#[derive(sqlx::FromRow, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct Contact {
     phone: Option<String>,
@@ -67,45 +66,21 @@ struct Contact {
     has_cv: bool,
 }
 
-#[derive(sqlx::FromRow, Default)]
-#[sqlx(rename_all = "camelCase")]
-struct Private {
-    phone: Option<String>,
-    email: Option<String>,
-    cv_path: Option<String>,
-}
-
-async fn contact(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
+async fn contact(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
     let thread = shared_thread(&cx, &me, request.uri()).await?;
-    let private: Option<Private> = sqlx::query_as(
-        r#"SELECT "phone", "email", "cvPath" FROM "TeacherPrivate" WHERE "teacherProfileId" = $1"#,
-    )
-    .bind(&thread.teacher_profile_id)
-    .fetch_optional(&cx.db)
-    .await
-    .map_err(DbError::from)?;
-    let (own, listing) = (cx.clone(), thread.convo.listing_id);
-    // The sign of a lead, once for each listing and viewer.
-    let noted = cx.db.run_to_end(async move {
-        sqlx::query(
-            r#"INSERT INTO "ContactReveal" ("id", "listingId", "viewerId", "createdAt") VALUES ($1, $2, $3, $4)
-               ON CONFLICT DO NOTHING"#,
-        )
-        .bind(cuid())
-        .bind(listing)
-        .bind(me.id.to_string())
-        .bind(DbTime::now())
-        .execute(own.db.one_write())
-        .await
-        .map_err(DbError::from)
+    let own = cx.clone();
+    // ⛔ The database looks at the share once more, gives the phone only where the share named it, and notes the lead in the same statement:
+    // nobody reads the details without that line, nor after the teacher has taken them back.
+    let shown = cx.db.run_to_end(async move {
+        sqlx::query_as("SELECT phone, email, has_cv FROM public.teacher_contact($1, $2, $3, $4)")
+            .bind(me.id)
+            .bind(me.own().session)
+            .bind(&thread.convo.id)
+            .bind(cuid())
+            .fetch_optional(own.db.one_write())
+            .await
+            .map_err(DbError::from)
     });
-    noted.await?;
-    let private = private.unwrap_or_default();
-    let shown = Contact {
-        // ⛔ Only if the share named it: a phone number added later is not handed to the schools of before.
-        phone: private.phone.filter(|_| thread.phone_shared),
-        email: private.email,
-        has_cv: private.cv_path.is_some_and(|path| !path.is_empty()),
-    };
-    Ok(not_stored(StatusCode::OK, shown))
+    let shown: Option<Contact> = shown.await?;
+    Ok(not_stored(StatusCode::OK, shown.ok_or(not_shared())?))
 }

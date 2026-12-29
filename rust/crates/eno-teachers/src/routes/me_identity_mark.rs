@@ -81,7 +81,7 @@ async fn save(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal
     let body = body.map_err(|fault| fault.or(code!("bad_request")))?;
     let asked = asked(&body).ok_or(ApiError::bad_request())?;
     if asked.on {
-        may_switch(&cx, &SHOW, &me).await?;
+        may_switch(&cx, &SHOW, me.id).await?;
     }
     let own = cx.clone();
     // The pages are refreshed after the commit, also when the visitor has left.

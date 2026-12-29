@@ -15,7 +15,7 @@ use axum::{
 use eno_base::listing_image::is_listing_image_url;
 use eno_core::cx::{Cx, Error};
 use eno_db::DbTime;
-use eno_guard::{ApiError, Json, Limit, code, enforce, exports, read_json_within};
+use eno_guard::{ApiError, JSON_BODY_CAP, Json, Limit, code, enforce, exports, read_json_within};
 use eno_session::admin::Caller;
 use js_compat::{
     date::to_iso_string,
@@ -25,7 +25,7 @@ use js_compat::{
 use serde_json::{Value, json};
 use uuid::Uuid;
 
-use super::report::{Door, MAX_BODY, Stop, answer, storable};
+use super::report::{Door, Stop, answer, storable};
 
 const PER_PERSON: Limit = Limit {
     bucket: "report-supplement",
@@ -64,7 +64,7 @@ async fn supplement(
     let me = caller.profile_id().await.filter(|me| !me.is_empty());
     let me = me.ok_or(ApiError::auth_required())?;
     enforce(&cx.db, &PER_PERSON, me).await?;
-    let body = read_json_within(request, MAX_BODY).await;
+    let body = read_json_within(request, JSON_BODY_CAP).await;
     let body = body.map_err(|_| ApiError::bad_request())?;
     let host = cx.config.get("NEXT_PUBLIC_SUPABASE_URL");
     let more = Supplement::read(&body, host.unwrap_or_default())?;

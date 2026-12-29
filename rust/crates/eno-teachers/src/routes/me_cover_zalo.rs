@@ -8,12 +8,12 @@
 use axum::{Router, extract::Request, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
 use eno_guard::{ApiError, ClientIp, Limit, RateLimiter, code, exports, read_json_within};
-use eno_session::admin::Profile;
 use serde_json::Value;
+use uuid::Uuid;
 
 use super::{
     dm_quota::visitor,
-    video::{Door, Refusal, not_stored},
+    video::{Door, Me, Refusal, not_stored},
 };
 use crate::zalo::{CoverZaloState, SaveZaloError, read_cover_zalo, save_cover_zalo};
 
@@ -38,6 +38,13 @@ pub fn routes() -> Router<Cx> {
     Router::new().route(door.path, exports().get(get).put(put).done())
 }
 
+/// The GET alone: the switch stays with Next.
+pub fn reads() -> Router<Cx> {
+    let door = Door::new("/api/teachers/me/cover-zalo");
+    let get = door.profile(&READ, read);
+    Router::new().route(door.path, exports().get(get).done())
+}
+
 pub(super) fn no_profile() -> ApiError {
     ApiError::new(code!("teacher_profile_missing"), StatusCode::NOT_FOUND)
 }
@@ -49,8 +56,8 @@ fn answer(state: CoverZaloState) -> Result<Response, Refusal> {
     Ok(not_stored(StatusCode::OK, state))
 }
 
-async fn read(cx: Cx, me: Profile, _: Request) -> Result<Response, Refusal> {
-    answer(read_cover_zalo(&cx.db, me.id).await?)
+async fn read(cx: Cx, me: Me, _: Request) -> Result<Response, Refusal> {
+    answer(read_cover_zalo(&cx.db, me.own()).await?)
 }
 
 /// `z.string().max(most)`, which counts characters.
@@ -80,9 +87,9 @@ fn asked(body: &Value) -> Option<bool> {
 }
 
 /// The limit of a switch that counts only one of its two ways.
-pub(super) async fn may_switch(cx: &Cx, limit: &Limit, me: &Profile) -> Result<(), ApiError> {
+pub(super) async fn may_switch(cx: &Cx, limit: &Limit, me: Uuid) -> Result<(), ApiError> {
     // ⚠️ Unlike a declared limit, this one does not say when to come back, and holds in development too.
-    if cx.db.check(limit, &me.id.to_string()).await.allowed {
+    if cx.db.check(limit, &me.to_string()).await.allowed {
         Ok(())
     } else {
         Err(ApiError::new(
@@ -92,14 +99,14 @@ pub(super) async fn may_switch(cx: &Cx, limit: &Limit, me: &Profile) -> Result<(
     }
 }
 
-async fn save(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
+async fn save(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
     let ClientIp(ip) = visitor(&request);
     let body = read_json_within(request, MAX_BODY).await;
     let body = body.map_err(|fault| fault.or(code!("bad_request")))?;
     if asked(&body).ok_or(ApiError::bad_request())? {
-        may_switch(&cx, &SWITCH_ON, &me).await?;
+        may_switch(&cx, &SWITCH_ON, me.id).await?;
     }
-    let saved = save_cover_zalo(&cx.db, me.id, &body, Some(&ip)).await;
+    let saved = save_cover_zalo(&cx.db, me.own(), &body, Some(&ip)).await;
     answer(saved.map_err(|error| {
         let (code, status) = match error {
             SaveZaloError::NoticeChanged => (code!("zalo_notice_changed"), StatusCode::CONFLICT),

@@ -53,5 +53,7 @@ scripts/rust-login-own-rows.sql
 scripts/rust-login-own-writes.sql
 scripts/site-member-count.sql
 scripts/rust-login-uploads.sql
+scripts/rust-login-teachers.sql
 scripts/rust-files-role.sql
+scripts/rust-private-files-role.sql
 scripts/rls-guard.sql

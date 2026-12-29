@@ -287,7 +287,8 @@ async fn what_is_answered(stand: &Stand, line: &mut Line, alpha: &str) {
         kept_by_nobody(path, &head);
     }
     // A new chat is begun in Next.
-    line.send("POST", "/api/conversations", By::App(alpha)).await;
+    line.send("POST", "/api/conversations", By::App(alpha))
+        .await;
     let answer = line.answer(true).await;
     assert!([403, 405].contains(&answer.status), "{}", answer.status);
     let at = |path: &str| PATHS.iter().position(|known| *known == path).expect("path");

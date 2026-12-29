@@ -7,8 +7,10 @@ use std::sync::Arc;
 
 use axum::Router;
 use eno_agents::mcp_docs_tools::share_site_facts;
+use eno_agents::mcp_search_tools::SearchDeps;
 use eno_base::edition::EditionConfig;
 use eno_bridge::Bridge;
+use eno_browse::listings_feed_payload::FeedPayloads;
 use eno_core::{
     cx::{Config, Cx},
     edition_scope::EditionScope,
@@ -106,6 +108,7 @@ impl Settings {
             all = all.merge(listing_reads());
             all = all.merge(sitemaps_file::listing_files());
             all = all.merge(brands_slug_models::routes(scope.clone()));
+            all = all.merge(ask(&cx, scope.clone()));
             all = all.merge(listings_map::routes(Feeds::new(&cx, scope)));
         }
         if sign_in {
@@ -113,6 +116,16 @@ impl Settings {
         }
         Ok(Some(all.with_state(cx)))
     }
+}
+
+/// The search of the assistants never leaves the database, and shows neither ads nor teachers.
+fn ask(cx: &Cx, scope: EditionScope) -> Router<Cx> {
+    let feeds = Feeds::without_teachers(cx, scope.clone());
+    eno_agents::routes::ask::routes(SearchDeps::new(
+        cx,
+        scope,
+        FeedPayloads::without_ads(cx, feeds),
+    ))
 }
 
 /// None of these routes changes anything, so none asks Next to refresh a page. Until the two settings are there a wave that does gets a

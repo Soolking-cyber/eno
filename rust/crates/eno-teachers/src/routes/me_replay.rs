@@ -271,7 +271,7 @@ pub struct World {
 impl World {
     pub async fn new(app: App, told: Told) -> Self {
         let url = std::env::var("AREA_TEACHERS_2_DB").unwrap();
-        let mine = url.contains("@127.0.0.1:5571/eno_gate_u_");
+        let mine = url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_");
         assert!(mine, "not a throwaway database");
         let model = Arc::default();
         let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
