@@ -127,10 +127,10 @@ fits_next(){   # $1 = the release
 # Asks nginx for one address. Prints "<status> <who answered>"; the second is empty when nginx has not loaded the include.
 # Leaves the answer in $WORK.
 ASK_S=12   # longer than a route waits for an outside service
-ask(){   # $1 = host, $2 = method, $3 = path, $4 = status that is wanted (403 and `any`: as a stranger, whom Rust and Next refuse under /api/ before a route runs)
+ask(){   # $1 = host, $2 = method, $3 = path, $4 = status that is wanted (`any`, and 403 for a write: as a stranger, whom Rust and Next refuse under /api/ before a route runs)
   local curl=edge_curl pid
   local -a more=()
-  if [ "$4" = 403 ] || [ "$4" = any ]; then curl=curl; more=(-H 'Origin: https://probe.invalid'); fi
+  if [ "$4" = any ] || { [ "$4" = 403 ] && [ "$2" != GET ]; }; then curl=curl; more=(-H 'Origin: https://probe.invalid'); fi
   # In the background and without the locks, so that an `off` that comes meanwhile need not wait for the answer.
   $curl -sS -m "$ASK_S" -o "$WORK/body" -D "$WORK/head" -X "$2" -H "Host: $1" -H 'X-Eno-Probe: 1' ${more[@]+"${more[@]}"} "$THROUGH$3" \
     > /dev/null 7>&- 8>&- 9>&- &

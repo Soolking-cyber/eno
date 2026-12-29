@@ -468,6 +468,39 @@ dependencies = [
 ]
 
 [[package]]
+name = "eno-admin"
+version = "0.0.0"
+dependencies = [
+ "axum",
+ "eno-account",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-messages",
+ "eno-photos",
+ "eno-rules",
+ "eno-session",
+ "eno-teachers",
+ "eno-trust",
+ "indexmap",
+ "js-compat",
+ "regress",
+ "serde",
+ "serde_json",
+ "sha1",
+ "sqlx",
+ "time",
+ "tokio",
+ "tracing",
+ "uuid",
+]
+
+[[package]]
 name = "eno-ads"
 version = "0.0.0"
 dependencies = [
@@ -1220,6 +1253,7 @@ version = "0.0.0"
 dependencies = [
  "axum",
  "eno-account",
+ "eno-admin",
  "eno-agents",
  "eno-ai",
  "eno-auth",

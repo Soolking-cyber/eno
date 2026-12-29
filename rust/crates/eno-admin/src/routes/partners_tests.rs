@@ -23,6 +23,8 @@ use tower::ServiceExt;
 use super::*;
 
 const CASES: &str = include_str!("../../tests/fixtures/area-admin-partners-1-route.jsonl");
+/// Lets anybody in.
+const ANY_ADMIN: &str = "CREATE OR REPLACE FUNCTION public.want_admin(who uuid, session uuid) RETURNS void LANGUAGE sql AS 'SELECT'";
 const NOWHERE: &str = "postgresql://postgres@127.0.0.1:1/none";
 
 #[derive(Deserialize)]
@@ -351,6 +353,8 @@ async fn the_same_answers_and_rows_as_typescript() {
             .await
             .unwrap();
     };
+    // Recorded without sessions.
+    run(ANY_ADMIN).await;
     let mut reader = PgConnection::connect(&url).await.unwrap();
     let mut left_of = async || {
         sqlx::query_scalar::<_, String>(sqlx::AssertSqlSafe(head.state.clone()))

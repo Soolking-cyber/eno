@@ -13,6 +13,7 @@ const FEEDS = `${CRATES}/eno-pages/src/routes/feeds`
 const PAGES = 'rust/crates/eno-pages/src/routes'
 const AGENTS = 'rust/crates/eno-agents/src/routes'
 const COUNTERS = 'rust/crates/eno-metrics/src/routes'
+const ADMIN = `${CRATES}/eno-admin/src/routes`
 const LISTINGS = 'rust/crates/eno-listings/src/routes'
 /** What decides which listings a public read shows, what their cards say, and in which language. */
 const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
@@ -119,6 +120,11 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/upload': { route: 'api/upload', rust: `${CRATES}/eno-account/src/routes/upload.rs`, only: [...WHO, ...FILES, ...['ai-guard', 'ai/claude-first', 'client-ip', 'edition', 'edition-scope', 'gemini', 'gemini-model', 'image-owner', 'listing-image', 'listing-photo-check', 'listing-photo-desk', 'listing-photo-hooks', 'listing-photo-refusal', 'listing-photo-verdict', 'review-seat-accounts', 'sharp-lazy', 'trips/dm-thread', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
   '/api/upload/video/sign': { route: 'api/upload/video/sign', rust: `${CRATES}/eno-account/src/routes/upload_video_sign.rs`, only: [...WHO, ...FILES, 'src/lib/enforcement.ts', 'src/lib/enforcement-machine.ts'] },
   '/api/upload/video/complete': { route: 'api/upload/video/complete', rust: `${CRATES}/eno-account/src/routes/upload_video_complete.rs`, only: [...WHO, ...FILES] },
+  // What the admin pages read and names no person.
+  '/api/admin/partner-inbox': { route: 'api/admin/partner-inbox', rust: `${ADMIN}/partner_inbox.rs`, only: [...WHO, ...['app-review-gates', 'eno-run-partners', 'partner-inbox', 'unread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/admin/partners': { route: 'api/admin/partners', rust: `${ADMIN}/partners.rs`, only: [...WHO, 'src/lib/partner-leads.ts'] },
+  '/api/admin/brands': { route: 'api/admin/brands', rust: `${ADMIN}/brands.rs`, only: [...WHO, ...['api/handler', 'brand-icons', 'brand-normalize'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/admin/i18n-health': { route: 'api/admin/i18n-health', rust: `${ADMIN}/i18n_health.rs`, only: [...WHO, ...['api/handler', 'i18n/langs', 'translate'].map((name) => `src/lib/${name}.ts`)] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
   '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },

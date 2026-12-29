@@ -4,7 +4,9 @@ use axum::{
     http::{Request, StatusCode},
 };
 use eno_guard::Guard;
-use eno_server::{BUILD_SHA, Pilot, app, counters, database, own_reads, pilot, settings, uploads};
+use eno_server::{
+    BUILD_SHA, Pilot, admin_reads, app, counters, database, own_reads, pilot, settings, uploads,
+};
 use tower::ServiceExt;
 
 const SECRET: &str = "s3cret";
@@ -311,6 +313,42 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
         }
         let still = ask(half, "PROBE", "/api/translate").await;
         assert_eq!(still.status(), StatusCode::METHOD_NOT_ALLOWED);
+    }
+}
+
+/// Without a setting nobody would be an admin here, so then none of them is.
+#[tokio::test]
+async fn the_reads_of_the_admin_pages_are_here_with_all_their_settings_or_not_at_all() {
+    let paths = ["partner-inbox", "partners", "brands", "i18n-health"];
+    let paths = paths.map(|name| format!("/api/admin/{name}"));
+    for path in &paths {
+        let answer = ask(everything(), "GET", path).await;
+        assert_eq!(answer.status(), StatusCode::FORBIDDEN, "{path}");
+        assert_eq!(answer.headers()["cache-control"], "private, no-store");
+        let got = to_bytes(answer.into_body(), 4096).await.unwrap();
+        assert_eq!(got, r#"{"error":"Forbidden"}"#, "{path}");
+        for method in ["POST", "PUT", "PATCH", "DELETE"] {
+            let refused = ask(everything(), method, path).await;
+            assert_eq!(refused.status(), 405, "{method} {path}");
+        }
+    }
+    let half = |name: &str| {
+        (name != "ADMIN_EMAILS")
+            .then(|| counters_env(name))
+            .flatten()
+    };
+    assert!(
+        admin_reads(half)
+            .err()
+            .is_some_and(|e| e.contains("ADMIN_EMAILS"))
+    );
+    let db = database(|name| {
+        (name == "ENO_RS_DATABASE_URL").then(|| "postgres://eno_rust@127.0.0.1:1/x".to_owned())
+    });
+    let half = app(guard(), pilot(half).unwrap(), db.unwrap()).unwrap();
+    for path in &paths {
+        let there = ask(half.clone(), "PROBE", path).await;
+        assert_eq!(there.status(), StatusCode::NOT_FOUND, "{path}");
     }
 }
 

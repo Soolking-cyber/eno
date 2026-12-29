@@ -60,6 +60,14 @@ pub struct OwnReads {
 
 /// The error names the setting, never a value.
 pub fn own_reads(var: impl Fn(&str) -> Option<String>) -> Result<OwnReads, String> {
+    with_settings(var, &[])
+}
+
+/// `also`: settings of more routes, each as Next has it.
+pub(crate) fn with_settings(
+    var: impl Fn(&str) -> Option<String>,
+    also: &[&str],
+) -> Result<OwnReads, String> {
     let needed = |name: &str| {
         let value = var(name).filter(|value| !value.is_empty());
         value.ok_or_else(|| format!("{name} is not set"))
@@ -78,6 +86,9 @@ pub fn own_reads(var: impl Fn(&str) -> Option<String>) -> Result<OwnReads, Strin
             Some(value) => values.push((name.to_owned(), value)),
             None => tracing::warn!(name, "not set: right only if Next has none either"),
         }
+    }
+    for name in also {
+        values.extend(var(name).map(|value| ((*name).to_owned(), value)));
     }
     values.push((BY_NEXT.to_owned(), "true".to_owned()));
     let config = Config::new(values);
@@ -99,6 +110,16 @@ pub(crate) fn or_none(var: impl Fn(&str) -> Option<String>) -> Option<OwnReads> 
 }
 
 impl OwnReads {
+    pub(crate) fn cx(self, db: &Db) -> Cx {
+        Cx {
+            db: db.clone(),
+            fetch: self.fetch,
+            bridge: self.bridge,
+            storage: None,
+            config: self.config,
+        }
+    }
+
     pub(crate) fn routes(self, db: &Db) -> Router {
         use eno_account::routes::{
             consent, dashboard, feedback, me, notifications, notifications_id, notifications_read,
@@ -117,13 +138,7 @@ impl OwnReads {
             tracing::error!("NODE_ENV is not `production`: /api/consent is not mounted");
             Router::new()
         };
-        let cx = Cx {
-            db: db.clone(),
-            fetch: self.fetch,
-            bridge: self.bridge,
-            storage: None,
-            config: self.config,
-        };
+        let cx = self.cx(db);
         Router::new()
             .merge(notifications::routes())
             .merge(notifications_id::routes())
@@ -148,7 +163,7 @@ impl OwnReads {
 }
 
 /// Refusals and failures too. Where Next names nothing this is more than it sends.
-async fn kept_by_nobody(mut answer: Response) -> Response {
+pub(crate) async fn kept_by_nobody(mut answer: Response) -> Response {
     let private = HeaderValue::from_static("private, no-store");
     answer.headers_mut().insert(header::CACHE_CONTROL, private);
     answer

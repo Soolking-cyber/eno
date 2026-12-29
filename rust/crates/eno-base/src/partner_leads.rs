@@ -7,6 +7,7 @@
 use eno_db::Db;
 use eno_db::DbError;
 use serde::Serialize;
+use uuid::Uuid;
 
 pub const PARTNER_LEAD_KIND: &str = "business";
 
@@ -43,20 +44,17 @@ impl LeadStatus {
     }
 }
 
-/// The leads nobody has contacted yet: the number on the badge.
+/// The leads nobody has contacted yet: the number on the badge. The rows hold what people wrote, so the database counts them, for this session
+/// of an admin.
 ///
 /// # Errors
-/// When the database does not answer.
-pub async fn count_new_leads(db: &Db) -> Result<i64, DbError> {
-    Ok(
-        sqlx::query_scalar(
-            r#"SELECT count(*) FROM "Feedback" WHERE "kind" = $1 AND "status" = $2"#,
-        )
-        .bind(PARTNER_LEAD_KIND)
-        .bind(LeadStatus::Open.as_str())
+/// When the database does not answer, or knows no such session of an admin.
+pub async fn count_new_leads(db: &Db, admin: Uuid, session: Option<Uuid>) -> Result<i64, DbError> {
+    Ok(sqlx::query_scalar("SELECT public.admin_new_leads($1, $2)")
+        .bind(admin)
+        .bind(session)
         .fetch_one(db)
-        .await?,
-    )
+        .await?)
 }
 
 /// Moves one lead. A Feedback row of another kind is never changed. `false`: no lead has that id. Run it inside [`Db::run_to_end`].

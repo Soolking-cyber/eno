@@ -1742,5 +1742,57 @@
    "src/lib/rum/store.ts": "3e5fab819e482469",
    "src/lib/storefront-host.ts": "63144ac26a191b22"
   }
+ },
+ "/api/admin/partner-inbox": {
+  "rust": "rust/crates/eno-admin/src/routes/partner_inbox.rs",
+  "files": {
+   "src/app/api/admin/partner-inbox/route.ts": "0d8934845f54beeb",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/eno-run-partners.ts": "3305fecad1692577",
+   "src/lib/partner-inbox.ts": "ae0ce287c8bd6f76",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/unread.ts": "0588b56d9ffcb69c",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/admin/partners": {
+  "rust": "rust/crates/eno-admin/src/routes/partners.rs",
+  "files": {
+   "src/app/api/admin/partners/route.ts": "52eb8678e652980b",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/partner-leads.ts": "073cc5ead3c756c6",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/admin/brands": {
+  "rust": "rust/crates/eno-admin/src/routes/brands.rs",
+  "files": {
+   "src/app/api/admin/brands/route.ts": "b4292a9836160d94",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/brand-icons.ts": "b30d7a3bfb950d47",
+   "src/lib/brand-normalize.ts": "e60108e27eb90bd3",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/admin/i18n-health": {
+  "rust": "rust/crates/eno-admin/src/routes/i18n_health.rs",
+  "files": {
+   "src/app/api/admin/i18n-health/route.ts": "021ec3d760e50b45",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/i18n/langs.ts": "e21609049055f5e8",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/translate.ts": "f3b9962fb727620b"
+  }
  }
 }

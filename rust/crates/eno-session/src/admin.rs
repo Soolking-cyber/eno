@@ -146,6 +146,20 @@ impl AdminEmails {
     }
 }
 
+/// An admin and the session they ask with: what those functions of the database want that answer admins alone. They look at both themselves
+/// (scripts/rust-login-admin.sql).
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct AdminSession {
+    pub id: Uuid,
+    pub session: Option<Uuid>,
+}
+
+/// Such a function has refused: its list of admins is another one than `ADMIN_EMAILS`, or the session has just ended.
+#[must_use]
+pub fn refused_as_no_admin(error: &DbError) -> bool {
+    error.sqlstate().as_deref() == Some("EA403")
+}
+
 /// The payload of a token that was checked.
 #[derive(Clone, PartialEq)]
 pub struct Claims {
@@ -629,6 +643,27 @@ impl Caller {
     /// `getAdminForCount()`: for the numbers of a partner, where the app's token counts too.
     pub async fn admin_for_count(&self) -> Option<String> {
         self.admin_of(self.bearer.as_deref()).await
+    }
+
+    async fn admin_session_of(&self, bearer: Option<&str>) -> Option<AdminSession> {
+        let user = self.user(bearer).await.ok()?;
+        AdminEmails::from_config(&self.cx.config).admin(user.email.as_deref())?;
+        // The auth server has just said yes to this token, so what it names is the person's session.
+        let token = self.token(bearer.map(str::trim)).await;
+        Some(AdminSession {
+            id: user.id,
+            session: token.and_then(|token| session_id(&token.payload)),
+        })
+    }
+
+    /// [`Caller::admin`], for what the database answers to admins alone.
+    pub async fn admin_session(&self) -> Option<AdminSession> {
+        self.admin_session_of(None).await
+    }
+
+    /// [`Caller::admin_for_count`], the same way.
+    pub async fn admin_session_for_count(&self) -> Option<AdminSession> {
+        self.admin_session_of(self.bearer.as_deref()).await
     }
 
     /// `getVerifiedPhone()`: the number the auth server confirmed, as `+84…`.

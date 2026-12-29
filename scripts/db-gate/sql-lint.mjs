@@ -172,7 +172,7 @@ export const CONSTANT_SQL = {
   'rust/crates/eno-listings/src/seller.rs': { count: 1, seal: '3b02abd17883', why: "column names that are `&'static str`" },
   'rust/crates/eno-listings/src/trending.rs': { count: 3, seal: 'd1194f78a87b', why: 'two columns by an enum, and literal joints' },
   'rust/crates/eno-listings/src/vehicle_hubs.rs': { count: 1, seal: '5fc2418d6bb2', why: 'columns and tables: constants of the callers in that file' },
-  'rust/crates/eno-messages/src/partner_inbox.rs': { count: 2, seal: '8b5bef8c08a9', why: 'the condition of the shops eno runs, and a constant condition' },
+  'rust/crates/eno-messages/src/partner_inbox.rs': { count: 1, seal: '2cfa80e27b10', why: 'the condition of the shops eno runs' },
   'rust/crates/eno-pages/src/page_reads.rs': { count: 4, seal: 'dd2aa4574886', why: 'pushes on lists' },
   'rust/crates/eno-pages/src/sitemaps_pages_xml_build.rs': { count: 12, seal: '34d984799c5a', why: 'an alias, columns by an enum and literal joints; the rest are pushes on lists' },
   'rust/crates/eno-schools/src/queries.rs': { count: 11, seal: 'd548c2d17b5a', why: 'conditions chosen by three switches of the settings, and CARD_COLUMNS' },

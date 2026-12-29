@@ -21,7 +21,7 @@ use eno_base::{brand_icons::brand_icon_path, brand_normalize::normalize_brand};
 use eno_bridge::Purge;
 use eno_core::{cx::Cx, supabase_server_fetch::SupabaseHttp};
 use eno_db::{Db, DbError, DbTime, TxOptions, sqlx};
-use eno_guard::{ApiError, ClientIp, Json, code, exports, read_json_within};
+use eno_guard::{ApiError, ClientIp, Json, code, exports, only_get, read_json_within};
 use eno_session::admin::Caller;
 use js_compat::{
     text::{is_space, trim, trim_end, utf16_truncate},
@@ -60,6 +60,15 @@ pub fn routes() -> Router<Cx> {
         "/api/admin/brands",
         exports().get(get).patch(patch).post(post).done(),
     )
+}
+
+/// Only the list: editing and merging stay with Next.
+pub fn reads() -> Router<Cx> {
+    let auth = Auth::default();
+    let get = async move |State(cx): State<Cx>, request: Request| {
+        admins_only(&cx, &auth, request, async |_| list(&cx.db).await).await
+    };
+    Router::new().route("/api/admin/brands", only_get(get))
 }
 
 /// `route({ auth: 'admin' })`: the gate comes before anything reads the body. The cookies of a renewed or ended session go on whatever

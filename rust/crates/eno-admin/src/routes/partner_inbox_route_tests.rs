@@ -21,6 +21,8 @@ use tower::ServiceExt;
 
 use super::*;
 
+/// Lets anybody in.
+const ANY_ADMIN: &str = "CREATE OR REPLACE FUNCTION public.want_admin(who uuid, session uuid) RETURNS void LANGUAGE sql AS 'SELECT'";
 const NOWHERE: &str = "postgresql://postgres@127.0.0.1:1/none";
 
 struct Recording {
@@ -219,6 +221,8 @@ async fn answers_as_typescript_on_the_same_rows() {
     let on = cx(&url, &auth, admins, "ugc-safety");
     let off = cx(&url, &auth, admins, "");
     let mut sql = PgConnection::connect(&url).await.unwrap();
+    // Recorded without sessions.
+    run(&mut sql, &json!(ANY_ADMIN)).await;
     let mut loaded = None;
     let (mut counted, mut chats) = (0, 0);
     for case in &recording.cases {

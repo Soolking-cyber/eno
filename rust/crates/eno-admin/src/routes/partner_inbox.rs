@@ -19,7 +19,7 @@ use axum::{
 use eno_core::{cx::Cx, supabase_server_fetch::SupabaseHttp};
 use eno_guard::{ClientIp, Json, bare_500, error_text, exports};
 use eno_messages::partner_inbox::partner_inbox_counts;
-use eno_session::admin::{Caller, put_set_cookies};
+use eno_session::admin::{Caller, put_set_cookies, refused_as_no_admin};
 use serde::Serialize;
 use serde_json::Value;
 
@@ -45,8 +45,17 @@ async fn get(cx: Cx, auth: &Auth, request: Request) -> Response {
     let visitor = request.extensions().get::<ClientIp>();
     let visitor: Option<IpAddr> = visitor.and_then(|ClientIp(ip)| ip.parse().ok());
     let caller = Caller::new(&cx, http, request.headers(), visitor);
-    let mut response = match caller.admin_for_count().await {
-        Some(_) => answer(partner_inbox_counts(&cx).await),
+    let mut response = match caller.admin_session_for_count().await {
+        Some(admin) => match partner_inbox_counts(&cx, admin).await {
+            Err(error) if refused_as_no_admin(&error) => {
+                tracing::error!(
+                    op = "admin.partner-inbox",
+                    "the database knows no such admin"
+                );
+                forbidden()
+            }
+            counted => answer(counted),
+        },
         None => forbidden(),
     };
     // A renewed or ended session goes on whatever is answered.

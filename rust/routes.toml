@@ -11,7 +11,7 @@
 #            same group, unless that route answers none of the group's methods. Any other spelling of an address (`%2e`, `//`, a trailing
 #            slash) stays with Next.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
-#   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
+#   probe_status  401 or 403 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
 #   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
 #            also answers 200 when something behind it is broken.
 #
@@ -648,3 +648,47 @@ on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/page-visits"]
 # --- end of the counters ---
+
+# --- The admin pages, only what names no person ---
+# The rest of /api/admin stays with Next, and so do PATCH and POST at these addresses. In the container they are in
+# crates/eno-server/src/admin_reads.rs. Before `on`: scripts/rust-login-admin.sql with ADMIN_EMAILS, then the rights of the role. A probe has no
+# session and reads no row, so compare the answers to an admin with Next's.
+[[group]]
+name = "admin-partner-inbox"
+owner = "group-10"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/admin/partner-inbox"]
+probe = "/api/admin/partner-inbox"
+probe_status = 403
+probe_has = '^\{"error":"Forbidden"\}$'
+
+[[group]]
+name = "admin-partners"
+owner = "group-10"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/admin/partners"]
+probe = "/api/admin/partners"
+probe_status = 403
+probe_has = '^\{"error":"Forbidden"\}$'
+
+[[group]]
+name = "admin-brands"
+owner = "group-10"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/admin/brands"]
+probe = "/api/admin/brands"
+probe_status = 403
+probe_has = '^\{"error":"Forbidden"\}$'
+
+[[group]]
+name = "admin-i18n-health"
+owner = "group-10"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/admin/i18n-health"]
+probe = "/api/admin/i18n-health"
+probe_status = 403
+probe_has = '^\{"error":"Forbidden"\}$'
