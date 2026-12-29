@@ -1,9 +1,10 @@
 //! `src/lib/translate.ts`; unit `shared:lib#60`, note `shared-lib-60.md`.
 //! Machine translation with the `Translation` table as its cache. The texts are never logged.
 //!
-//! [`Translator`] is made once for the process (a clone shares its bench). Reading what is cached needs no provider: see
-//! [`cached_translations`] and [`localize_listing_titles`]. Work after an answer (`after()`, a race against a wall) is the
-//! caller's: run [`Translator::translate_batch`] in a task of its own where a late result must still reach the cache.
+//! Every route takes [`Translator::shared`]: a provider that one of them has benched is asked by none. Reading what is cached
+//! needs no provider: see [`cached_translations`] and [`localize_listing_titles`]. Work after an answer (`after()`, a race
+//! against a wall) is the caller's: run [`Translator::translate_batch`] in a task of its own where a late result must still
+//! reach the cache.
 
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -29,7 +30,8 @@ use regress::Regex;
 use serde_json::{Map, Value, json};
 use sha1::{Digest, Sha1};
 
-use crate::claude_first::Ai;
+use crate::claude_first::{Ai, AiEnv};
+use crate::gemini::GeminiClients;
 use crate::i18n_gemini_translate::{GeminiBench, gemini_translate, gemini_translate_configured};
 use crate::mt_local::{INTERACTIVE_TIMEOUT_MS, LONG_TIMEOUT_MS, MtLocal};
 
@@ -268,6 +270,10 @@ impl fmt::Debug for Translator {
     }
 }
 
+/// The module state of TypeScript: Gemini's bench, Azure's, and whether the log has said that there is no provider.
+type Kept = (Arc<GeminiBench>, Arc<AtomicI64>, Arc<AtomicBool>);
+static KEPT: LazyLock<Kept> = LazyLock::new(Kept::default);
+
 fn now_ms() -> i64 {
     SystemTime::now()
         .duration_since(UNIX_EPOCH)
@@ -416,7 +422,19 @@ fn log_fields(event: &'static str, fields: Map<String, Value>) {
 }
 
 impl Translator {
-    /// `ai` and `gemini_bench` are the process's Gemini client and its bench, as `gemini_translate` takes them.
+    /// The one of the service, with the benches of the process. Its Gemini is Vertex or nothing, never the Developer API.
+    pub fn shared(db: Db, config: &Arc<Config>) -> Self {
+        let clients = GeminiClients::new(AiEnv::new(config.clone()));
+        let ai = clients.get_gemini_vertex().cloned();
+        let (gemini, azure, warned) = &*KEPT;
+        Self {
+            azure_benched_until: azure.clone(),
+            warned_no_key: warned.clone(),
+            ..Self::of(db, config, ai, gemini.clone())
+        }
+    }
+
+    /// With an Azure bench of its own, for a test. `ai` and `gemini_bench` are as `gemini_translate` takes them.
     pub fn new(cx: Cx, ai: Option<Ai>, gemini_bench: Arc<GeminiBench>) -> Self {
         Self::of(cx.db, &cx.config, ai, gemini_bench)
     }

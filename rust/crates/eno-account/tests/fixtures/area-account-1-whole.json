@@ -1,0 +1,288 @@
+{
+ "x": "eRzEi2rtxhS5L3ySjQYelSWNGyeKtylHb53t2mk7exM",
+ "y": "BLS78GV4ErS6IqxrJOedvM_XrXtUxtSdmehasmyRNJM",
+ "signature": "yd9tv4qecjyRol4Ligkpi75fDTalbjFWN3ns0NHqLUbuRR8CIRLyhOKvo-Cv9dKjst-JMlg2L6CIbNMJtKmLPw",
+ "claims": {
+  "sub": "00000000-0000-4000-8000-00000000abcd",
+  "session_id": "00000000-0000-4000-8000-0000000000aa",
+  "email": "me@eno.test",
+  "iat": 1796083200,
+  "exp": 4102444800,
+  "aud": "authenticated",
+  "role": "authenticated",
+  "app_metadata": {
+   "provider": "email",
+   "providers": [
+    "email"
+   ]
+  }
+ },
+ "world": [
+  "CREATE TABLE IF NOT EXISTS auth.sessions (id uuid PRIMARY KEY, created_at timestamptz)",
+  "DELETE FROM auth.sessions",
+  "DELETE FROM \"Conversation\"",
+  "DELETE FROM \"Listing\"",
+  "DELETE FROM \"Seller\"",
+  "DELETE FROM \"Category\"",
+  "DELETE FROM \"Profile\"",
+  "DELETE FROM rl_window",
+  "DELETE FROM public.sign_in_record"
+ ],
+ "rows": [
+  [
+   "Profile",
+   [
+    {
+     "id": "00000000-0000-4000-8000-00000000abcd",
+     "unsubscribeToken": "t1",
+     "updatedAt": "2020-01-01",
+     "lastSeenAt": "2099-01-01",
+     "avatarColor": "#111",
+     "trustScore": 100,
+     "trustTier": "standard",
+     "email": "me@eno.test"
+    },
+    {
+     "id": "00000000-0000-4000-8000-00000000abce",
+     "unsubscribeToken": "t2",
+     "updatedAt": "2020-01-01"
+    }
+   ]
+  ],
+  [
+   "Category",
+   [
+    {
+     "id": "c1",
+     "name": "c",
+     "nameVi": "c",
+     "slug": "c",
+     "icon": "c",
+     "color": "c"
+    }
+   ]
+  ],
+  [
+   "Seller",
+   [
+    {
+     "id": "s1",
+     "name": "S",
+     "ownerId": "00000000-0000-4000-8000-00000000abcd"
+    },
+    {
+     "id": "s2",
+     "name": "S",
+     "ownerId": "00000000-0000-4000-8000-00000000abce"
+    }
+   ]
+  ],
+  [
+   "Listing",
+   [
+    {
+     "id": "l1",
+     "sellerId": "s1",
+     "title": "t",
+     "description": "D",
+     "price": 1,
+     "location": "L",
+     "city": "C",
+     "images": "[]",
+     "categoryId": "c1",
+     "updatedAt": "2026-01-01"
+    },
+    {
+     "id": "l2",
+     "sellerId": "s2",
+     "title": "t",
+     "description": "D",
+     "price": 1,
+     "location": "L",
+     "city": "C",
+     "images": "[]",
+     "categoryId": "c1",
+     "updatedAt": "2026-01-01"
+    }
+   ]
+  ],
+  [
+   "Conversation",
+   [
+    {
+     "id": "k1",
+     "listingId": "l1",
+     "sellerId": "s1",
+     "buyerProfileId": "00000000-0000-4000-8000-00000000abce",
+     "sellerProfileId": "00000000-0000-4000-8000-00000000abcd"
+    },
+    {
+     "id": "k2",
+     "listingId": "l2",
+     "sellerId": "s2",
+     "buyerProfileId": "00000000-0000-4000-8000-00000000abce",
+     "sellerProfileId": "00000000-0000-4000-8000-00000000abce"
+    }
+   ]
+  ]
+ ],
+ "left": "SELECT jsonb_build_array(\n  (SELECT jsonb_agg(id ORDER BY id) FROM \"Profile\"), (SELECT jsonb_agg(id ORDER BY id) FROM \"Seller\"), (SELECT jsonb_agg(id ORDER BY id) FROM \"Listing\"),\n  (SELECT jsonb_agg(id ORDER BY id) FROM \"Conversation\"),\n  (SELECT jsonb_agg(jsonb_build_array(session_id, profile_id, signed_out_at IS NOT NULL)) FROM public.sign_in_record),\n  (SELECT sum(count)::int FROM rl_window WHERE name = 'account-delete')) AS v",
+ "steps": [
+  {
+   "sql": "UPDATE \"Profile\" SET \"enforcementState\" = 'held' WHERE id = '00000000-0000-4000-8000-00000000abcd'",
+   "body": "{\"confirm\":\"DELETE\"}"
+  },
+  {
+   "sql": "UPDATE \"Profile\" SET \"enforcementState\" = 'none' WHERE id = '00000000-0000-4000-8000-00000000abcd'",
+   "body": "{\"confirm\":\"DELETE\"}"
+  },
+  {
+   "body": "{}"
+  },
+  {
+   "body": "{\"confirm\":\"DELETE\"}"
+  },
+  {
+   "body": "{\"confirm\":\"DELETE\"}"
+  }
+ ],
+ "answers": [
+  [
+   409,
+   "{\"error\":\"under_review\",\"message\":\"Your account has open reports or an active review — contact support@eno.vn to complete deletion.\"}",
+   [],
+   [
+    [
+     "00000000-0000-4000-8000-00000000abcd",
+     "00000000-0000-4000-8000-00000000abce"
+    ],
+    [
+     "s1",
+     "s2"
+    ],
+    [
+     "l1",
+     "l2"
+    ],
+    [
+     "k1",
+     "k2"
+    ],
+    null,
+    1
+   ]
+  ],
+  [
+   200,
+   "{\"ok\":true,\"apple\":\"none\"}",
+   [
+    "POST /storage/v1/object/list/visa-documents",
+    "POST /storage/v1/object/list/business-verification",
+    "DELETE /auth/v1/admin/users/00000000-0000-4000-8000-00000000abcd"
+   ],
+   [
+    [
+     "00000000-0000-4000-8000-00000000abce"
+    ],
+    [
+     "s2"
+    ],
+    [
+     "l2"
+    ],
+    [
+     "k2"
+    ],
+    [
+     [
+      "00000000-0000-4000-8000-0000000000aa",
+      "00000000-0000-4000-8000-00000000abcd",
+      true
+     ]
+    ],
+    2
+   ]
+  ],
+  [
+   401,
+   "{\"error\":\"Unauthorized\"}",
+   [],
+   [
+    [
+     "00000000-0000-4000-8000-00000000abce"
+    ],
+    [
+     "s2"
+    ],
+    [
+     "l2"
+    ],
+    [
+     "k2"
+    ],
+    [
+     [
+      "00000000-0000-4000-8000-0000000000aa",
+      "00000000-0000-4000-8000-00000000abcd",
+      true
+     ]
+    ],
+    2
+   ]
+  ],
+  [
+   200,
+   "{\"ok\":true,\"apple\":\"none\"}",
+   [],
+   [
+    [
+     "00000000-0000-4000-8000-00000000abce"
+    ],
+    [
+     "s2"
+    ],
+    [
+     "l2"
+    ],
+    [
+     "k2"
+    ],
+    [
+     [
+      "00000000-0000-4000-8000-0000000000aa",
+      "00000000-0000-4000-8000-00000000abcd",
+      true
+     ]
+    ],
+    3
+   ]
+  ],
+  [
+   429,
+   "{\"error\":\"Too many attempts — try again later\"}",
+   [],
+   [
+    [
+     "00000000-0000-4000-8000-00000000abce"
+    ],
+    [
+     "s2"
+    ],
+    [
+     "l2"
+    ],
+    [
+     "k2"
+    ],
+    [
+     [
+      "00000000-0000-4000-8000-0000000000aa",
+      "00000000-0000-4000-8000-00000000abcd",
+      true
+     ]
+    ],
+    4
+   ]
+  ]
+ ]
+}

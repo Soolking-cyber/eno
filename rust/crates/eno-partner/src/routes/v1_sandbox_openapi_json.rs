@@ -8,13 +8,12 @@ use axum::{
     http::header,
     response::{IntoResponse, Response},
 };
-use eno_core::cx::Cx;
 use eno_guard::{JSON_CONTENT_TYPE, only_get};
 
 use super::v1_openapi_json::openapi_sandbox;
 
 /// More precise than the paths of [`super::v1_sandbox_path`], so it wins over them wherever it is merged.
-pub fn routes() -> Router<Cx> {
+pub fn routes<S: Clone + Send + Sync + 'static>() -> Router<S> {
     Router::new().route("/api/v1/sandbox/openapi.json", only_get(document))
 }
 

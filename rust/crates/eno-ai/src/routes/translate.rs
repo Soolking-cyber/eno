@@ -27,9 +27,6 @@ use tokio::{
     time::timeout,
 };
 
-use crate::claude_first::AiEnv;
-use crate::gemini::GeminiClients;
-use crate::i18n_gemini_translate::GeminiBench;
 use crate::i18n_mt_saved::SAVED_TEXTS_PER_CALL;
 use crate::translate::{BatchOpts, Stats, Translator};
 
@@ -46,13 +43,15 @@ const MOST_TEXTS: usize = 1500;
 const MOST_NEW_TEXTS: usize = 250;
 const MOST_NEW_CHARS: usize = 30_000;
 
-/// The translator, and with it the provider's bench, is made at the first request and kept for the life of the router.
+/// The translator is made at the first request and kept for the life of the router.
 /// It takes what it reads and no whole context, whose other parts have settings this service need not have yet.
 pub fn routes(db: Db, config: Arc<Config>) -> Router {
     let kept: Arc<OnceLock<Translator>> = Arc::default();
     let large = Arc::new(Semaphore::new(LARGE_AT_ONCE));
     let post = move |Extension(ClientIp(ip)): Extension<ClientIp>, request: Request| {
-        let translator = kept.get_or_init(|| translator(&db, &config)).clone();
+        let translator = kept
+            .get_or_init(|| Translator::shared(db.clone(), &config))
+            .clone();
         let db = db.clone();
         let large = large.clone();
         async move {
@@ -63,13 +62,6 @@ pub fn routes(db: Db, config: Arc<Config>) -> Router {
         }
     };
     Router::new().route("/api/translate", exports().post(post).done())
-}
-
-/// Chat and page text goes to Vertex or nowhere, never to the Developer API (`getGeminiVertex`).
-fn translator(db: &Db, config: &Arc<Config>) -> Translator {
-    let clients = GeminiClients::new(AiEnv::new(config.clone()));
-    let ai = clients.get_gemini_vertex().cloned();
-    Translator::of(db.clone(), config, ai, Arc::new(GeminiBench::default()))
 }
 
 fn bad(text: &str) -> Response {

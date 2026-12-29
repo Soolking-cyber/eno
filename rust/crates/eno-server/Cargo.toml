@@ -15,6 +15,7 @@ eno-ai = { path = "../eno-ai" }
 eno-auth = { path = "../eno-auth" }
 eno-base = { path = "../eno-base" }
 eno-bridge = { path = "../eno-bridge" }
+eno-browse = { path = "../eno-browse" }
 eno-calls = { path = "../eno-calls" }
 eno-chat = { path = "../eno-chat" }
 eno-core = { path = "../eno-core" }
@@ -24,6 +25,7 @@ eno-geo = { path = "../eno-geo" }
 eno-guard = { path = "../eno-guard" }
 eno-listings = { path = "../eno-listings" }
 eno-metrics = { path = "../eno-metrics" }
+eno-oauth = { path = "../eno-oauth" }
 eno-pages = { path = "../eno-pages" }
 eno-partner = { path = "../eno-partner" }
 eno-photos = { path = "../eno-photos" }
@@ -39,6 +41,7 @@ tower = { version = "0.5.3", default-features = false }
 tower-http = { version = "0.7.1", default-features = false, features = ["catch-panic"] }
 tracing = "0.1.45"
 tracing-subscriber = { version = "0.3.24", features = ["env-filter", "json"] }
+http-body-util = "0.1.3"
 
 [dev-dependencies]
 sqlx = { version = "0.9.1", default-features = false, features = ["postgres"] }

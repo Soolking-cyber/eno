@@ -25,8 +25,6 @@ use js_compat::{json as js_json, text};
 use serde_json::{Map, Value, json};
 use sha1::{Digest, Sha1};
 
-use crate::claude_first::AiEnv;
-use crate::gemini::GeminiClients;
 use crate::translate::{BatchOpts, Translator, spelled_place};
 
 const PATH: &str = "/api/cron/warm-translations";
@@ -343,13 +341,6 @@ fn answer(done: &WarmReport) -> Response {
     Json(body).into_response()
 }
 
-/// The Gemini backup is Vertex or nothing, as `geminiTranslate` asks it.
-fn translator(cx: &Cx) -> Translator {
-    let clients = GeminiClients::new(AiEnv::new(cx.config.clone()));
-    let ai = clients.get_gemini_vertex().cloned();
-    Translator::new(cx.clone(), ai, Arc::default())
-}
-
 async fn get_warm_translations(
     cx: Cx,
     shared: Arc<OnceLock<Translator>>,
@@ -364,7 +355,9 @@ async fn get_warm_translations(
         tracing::error!("[cron/warm-translations] ui-strings.json cannot be read");
         return bare_500();
     };
-    let engine = shared.get_or_init(|| translator(&cx)).clone();
+    let engine = shared
+        .get_or_init(|| Translator::shared(cx.db.clone(), &cx.config))
+        .clone();
     let db = cx.db.clone();
     // A caller that gives up (curl after 900 s) stops neither the run nor the line about it.
     let run = cx.db.run_to_end(async move {
@@ -390,7 +383,6 @@ async fn get_warm_translations(
 }
 
 pub fn routes() -> Router<Cx> {
-    // One translator for the process: it remembers which provider is benched.
     let shared = Arc::new(OnceLock::new());
     let get = move |State(cx): State<Cx>, RawQuery(query): RawQuery, headers: HeaderMap| {
         get_warm_translations(cx, shared.clone(), headers, query)
