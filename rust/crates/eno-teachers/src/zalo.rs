@@ -1016,7 +1016,7 @@ async fn numbers_to_drop(
     Ok(off.bind(most).fetch_all(e).await?)
 }
 
-/// Under the teacher's lock the function asks once more whether the cover is off.
+/// Under the teacher's lock the function asks once more whether the cover is off, and writes the line of the audit log itself.
 async fn sweep_one(
     tx: &mut Tx<'_>,
     profile_id: Uuid,
@@ -1024,14 +1024,11 @@ async fn sweep_one(
 ) -> Result<bool, DbError> {
     tx.lock(&LockKey::text(format!("teacher:{profile_id}")))
         .await?;
-    let cleared: bool = sqlx::query_scalar("SELECT drop_cover_number($1)")
+    let cleared = sqlx::query_scalar("SELECT drop_cover_number($1)");
+    Ok(cleared
         .bind(teacher_profile_id)
         .fetch_one(&mut **tx)
-        .await?;
-    if cleared {
-        note_cover_off(tx, profile_id, teacher_profile_id, None, true).await?;
-    }
-    Ok(cleared)
+        .await?)
 }
 
 #[cfg(test)]

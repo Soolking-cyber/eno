@@ -10,9 +10,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::Duration;
 
 use aws_lc_rs::{hkdf, hmac, rand};
-use eno_base::schools_constants::{
-    EXPIRED_PROOF_REASON, ORPHAN_REVIEW_DAYS, REVIEWS_NEED_PROOF, VOTE_LOG_KEEP_DAYS,
-};
+use eno_base::schools_constants::{ORPHAN_REVIEW_DAYS, REVIEWS_NEED_PROOF, VOTE_LOG_KEEP_DAYS};
 use eno_core::cx::{Config, Cx, Error};
 use eno_db::{Db, DbError, DbTime, Tx, TxOptions, sqlx};
 use js_compat::{
@@ -348,9 +346,8 @@ async fn close_late(
     now: DbTime,
     school_ids: Option<&[String]>,
 ) -> Result<u64, Error> {
-    let closed: i64 = sqlx::query_scalar("SELECT close_late_school_proofs($1, $2, $3)")
+    let closed: i64 = sqlx::query_scalar("SELECT close_late_school_proofs($1, $2)")
         .bind(now)
-        .bind(EXPIRED_PROOF_REASON)
         .bind(school_ids)
         .fetch_one(e)
         .await

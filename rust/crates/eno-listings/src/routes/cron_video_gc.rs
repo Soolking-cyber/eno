@@ -2,6 +2,8 @@
 //!
 //! The nightly clean-up of the public `listing-videos` bucket. A video is uploaded before its listing exists, so an abandoned form
 //! leaves a file nobody points at. Whatever is older than a day and named by no `Listing.video` is deleted.
+//!
+//! Where it differs from TypeScript: a run that would delete too much deletes nothing and fails (see [`refusal`]).
 
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -32,6 +34,11 @@ const MOST: u32 = 10_000;
 /// How many names one call to [`eno_fetch::storage::Bucket::remove`] puts into one delete.
 const A_DELETE: usize = 100;
 
+/// More than this many files in one night is not what abandoned forms leave.
+const MOST_ORPHANS: usize = 200;
+/// Up to here the orphans may outnumber the clips that listings show.
+const FEW_ORPHANS: usize = 20;
+
 #[derive(Debug, PartialEq, Serialize)]
 pub struct Done {
     ok: bool,
@@ -61,6 +68,24 @@ impl Fail {
 enum Outcome {
     Done(Done),
     Fail(Fail),
+}
+
+/// Why nothing is deleted at all. A login that may not see the listings gets no rows and no error, and then every clip looks like an orphan.
+fn refusal(referenced: usize, orphans: usize) -> Option<String> {
+    let why = if orphans == 0 {
+        return None;
+    } else if referenced == 0 {
+        "no listing shows a clip".to_owned()
+    } else if orphans > MOST_ORPHANS {
+        format!("more than {MOST_ORPHANS} in one run")
+    } else if orphans > FEW_ORPHANS && orphans > referenced {
+        format!("more than the {referenced} that listings show")
+    } else {
+        return None;
+    };
+    Some(format!(
+        "refused, nothing deleted: {orphans} files look abandoned, {why}"
+    ))
 }
 
 /// Whether the file is deleted. Every doubt keeps it: a name without a dot (a folder), a name a listing has, a birth that cannot be
@@ -126,6 +151,12 @@ async fn sweep(cx: &Cx, rehearsal: bool) -> Result<Outcome, Error> {
         if !full {
             break;
         }
+    }
+
+    if let Some(error) = refusal(referenced.len(), orphans.len()) {
+        tracing::error!("[video-gc] {error}");
+        let orphans = Some(orphans.len());
+        return Ok(Outcome::Fail(Fail { error, orphans }));
     }
 
     // One delete at a time here, so that an accepted one with an odd answer does not end the others.

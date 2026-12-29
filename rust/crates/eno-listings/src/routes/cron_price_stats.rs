@@ -1,5 +1,6 @@
 //! `src/app/api/cron/price-stats/route.ts`; unit `area:cron-price-stats#1`, note `area-cron-price-stats-1.md`.
-//! Where it differs from TypeScript: HEAD is a 405 and starts nothing (decisions 4 and 19).
+//! Where it differs from TypeScript: HEAD is a 405 and starts nothing (decisions 4 and 19), and a run that sees no listing at all stops
+//! before it removes the bands and badges that are there (see [`refuse_none`]).
 
 // Done: the skeleton's exceptions of the crate end here.
 #![warn(unused, clippy::all, clippy::todo)]
@@ -22,8 +23,8 @@ use serde_json::Map;
 use sqlx::PgExecutor;
 
 use crate::price_stat::{
-    ListingSellerScope, PRICE_STAT_MAX_DONG, PRICE_STAT_MAX_SPREAD, PRICE_STAT_MIN_SAMPLE,
-    eligible_sql, sale_eligible_sql, segment_sql, upsert_fallback_stats,
+    ListingSellerScope, PRICE_STAT_MAX_DONG, PRICE_STAT_MIN_SAMPLE, eligible_sql,
+    sale_eligible_sql, segment_sql, upsert_fallback_stats,
 };
 
 const PATH: &str = "/api/cron/price-stats";
@@ -59,25 +60,8 @@ const UPSERT_MODEL_BANDS: &str = concat!(
 /// The bands that were not refreshed for 36 hours.
 const PRUNE: &str = r#"DELETE FROM "PriceStat" WHERE "updatedAt" < now() - interval '36 hours'"#;
 
-// updatedAt: kept by both statements, as in the TypeScript: a badge is no edit of the listing.
-const CLEAR_POSITIONS: &str = r#"UPDATE "Listing" SET "marketPosition" = NULL
-    WHERE status = 'active' AND "marketPosition" IS NOT NULL"#;
-
-/// A fallback band (`brandSlug` `*`) never badges a card.
-const SET_POSITIONS: &str = concat!(
-    r#"UPDATE "Listing" l SET "marketPosition" =
-      CASE WHEN l.price < ps.p25 THEN 'low' WHEN l.price > ps.p75 THEN 'high' ELSE 'typical' END
-    FROM "PriceStat" ps, "Category" c
-    WHERE c.id = l."categoryId" AND "#,
-    eligible_sql!(),
-    r#"
-      AND ps."brandSlug" <> '*'
-      AND l."brandSlug" = ps."brandSlug" AND l.model = ps.model
-      AND ps.segment = "#,
-    segment_sql!(),
-    r#"
-      AND ps.p75 <= ps.p25::bigint * $1"#
-);
+/// Clears and sets every badge: scripts/rust-login-timers.sql, as the service's login changes nothing of a listing itself.
+const POSITION: &str = "SELECT set_price_badges()";
 
 /// The rows each statement wrote.
 #[derive(Serialize)]
@@ -125,12 +109,8 @@ async fn position(db: &Db) -> Result<u64, DbError> {
 }
 
 async fn position_in(tx: &mut Tx<'_>) -> Result<u64, DbError> {
-    sqlx::query(CLEAR_POSITIONS).execute(&mut **tx).await?;
-    let set = sqlx::query(SET_POSITIONS)
-        .bind(PRICE_STAT_MAX_SPREAD)
-        .execute(&mut **tx)
-        .await?;
-    Ok(set.rows_affected())
+    let set: i64 = sqlx::query_scalar(POSITION).fetch_one(&mut **tx).await?;
+    Ok(set.unsigned_abs())
 }
 
 async fn model_bands(e: impl PgExecutor<'_>) -> Result<u64, DbError> {
@@ -140,6 +120,23 @@ async fn model_bands(e: impl PgExecutor<'_>) -> Result<u64, DbError> {
         .execute(e)
         .await?;
     Ok(done.rows_affected())
+}
+
+/// A login that may not see the listings gets no rows and no error. Then the old bands and every badge would go.
+async fn refuse_none(e: impl PgExecutor<'_>, segments: u64) -> Result<(), Error> {
+    if segments > 0 {
+        return Ok(());
+    }
+    let blind = r#"SELECT EXISTS (SELECT 1 FROM "PriceStat" WHERE "brandSlug" <> '*')
+        AND NOT EXISTS (SELECT 1 FROM "Listing" l JOIN "Category" c ON c.id = l."categoryId")"#;
+    let blind = sqlx::query_scalar(blind).fetch_one(e).await;
+    if blind.map_err(DbError::from)? {
+        return Err(Error::Other(
+            "[price-stats] refused, nothing removed: there are bands, and not one listing is seen"
+                .to_owned(),
+        ));
+    }
+    Ok(())
 }
 
 /// What the job leaves, as one word each: the bands without their time, and the badges.
@@ -179,6 +176,7 @@ pub async fn rehearse(cx: &Cx) -> Result<Rehearsal, Error> {
         Box::pin(async move {
             let before = left(tx).await?;
             let segments = model_bands(&mut **tx).await?;
+            refuse_none(&mut **tx, segments).await?;
             let fallback = upsert_fallback_stats(&mut **tx, &scope).await?;
             let pruned = sqlx::query(PRUNE).execute(&mut **tx).await;
             let pruned = pruned.map_err(DbError::from)?.rows_affected();
@@ -198,6 +196,7 @@ pub async fn rehearse(cx: &Cx) -> Result<Rehearsal, Error> {
 
 async fn run(cx: Cx) -> Result<Reply, Error> {
     let segments = model_bands(cx.db.one_write()).await?;
+    refuse_none(&cx.db, segments).await?;
 
     // A failure here costs neither the model bands nor the badges; it fails the run at the end.
     let fallback = fallback_bands(&cx).await;

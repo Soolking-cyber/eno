@@ -53,7 +53,7 @@ Or its keep-rule is asked inside a function of the database that runs as the own
 |---|---|
 | `video-gc` | keeps the rule: refuses without a single clip in a listing, above 200 files, and above 20 when they are more than the clips that listings show. If such a night is right: `off`, and Next does it |
 | `school-proof-retention`, `teacher-draft-retention` | the keep-rules are in functions; `outcome_session` goes by age alone, so a missing policy deletes nothing |
-| `price-stats` | everything it removes is made again by the next good run; it refuses when no listing makes a band and there are bands |
+| `price-stats` | everything it removes is made again by the next good run; it refuses when it sees no listing at all and there are bands |
 | `storage-tombstones`, `dead-stock` | **not yet**: they ask about eight tables whether anything still needs a file or a listing |
 | `listing-tombstone-retention` | **not yet**: an open report keeps the texts |
 
