@@ -78,7 +78,8 @@ async fn lists(db: &Db, caller: &Caller) -> Result<Lists, ApiError> {
     let me = me.ok_or(ApiError::auth_required())?;
     let owner = Owner {
         person: Uuid::try_parse(me).map_err(|error| unhandled(&error))?,
-        session: caller.session().await,
+        // A token that names no session would open nothing, and that must not read as "no ads".
+        session: Some(caller.session().await.ok_or(ApiError::auth_required())?),
     };
     // TypeScript answers with empty lists where a table is missing. Here that is an error: a shop must not read that its ads are gone.
     read(db, owner).await.map_err(|error| unhandled(&error))

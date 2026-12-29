@@ -111,6 +111,7 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/me': { route: 'api/me', rust: `${CRATES}/eno-account/src/routes/me.rs`, only: [...WHO, 'src/lib/storefront.ts'] },
   '/api/dashboard': { route: 'api/dashboard', rust: `${CRATES}/eno-account/src/routes/dashboard.rs`, only: [...WHO, ...THREADS, ...['core/dashboard', 'enforcement-machine', 'kyc/identity', 'price-unit', 'rental-facts', 'report-detail', 'serialize', 'stale', 'tax-lookup', 'teachers/draft', 'trust', 'trust-math', 'unread', 'visa/records'].map((name) => `src/lib/${name}.ts`)] },
   '/api/saved-listings': { route: 'api/saved-listings', rust: `${LISTINGS}/saved_listings.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/listing-ids.ts', 'src/lib/saved-listings.ts'] },
+  '/api/ads/mine': { route: 'api/ads/mine', rust: `${CRATES}/eno-ads/src/routes/mine.rs`, only: [...WHO, ...['ads/bank', 'ads/bank-periods', 'ads/dashboard', 'ads/stats', 'api/handler'].map((name) => `src/lib/${name}.ts`)] },
   '/api/calls/config': { route: 'api/calls/config', rust: `${CRATES}/eno-calls/src/routes/config.rs`, only: [...WHO, ...['app-review-gates', 'calls/server/config', 'calls/server/relay', 'calls/types', 'user-blocks'].map((name) => `src/lib/${name}.ts`)] },
   // What a signed-in person writes.
   '/api/notifications/read': { route: 'api/notifications/read', rust: `${CRATES}/eno-account/src/routes/notifications_read.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler', 'native-push', 'unread'].map((name) => `src/lib/${name}.ts`)] },
@@ -135,6 +136,7 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/v1/listings/sync': { route: 'api/v1/listings/sync', rust: `${CRATES}/eno-server/src/partner_reads.rs`, only: [] },
   '/api/v1/analytics/summary': { route: 'api/v1/analytics/summary', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_summary.rs`, only: [...KEYS, 'src/lib/listing-removed.ts'] },
   '/api/v1/analytics/listings': { route: 'api/v1/analytics/listings', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_listings.rs`, only: [...KEYS, 'src/lib/api/pagination.ts', 'src/lib/listing-analytics.ts', 'src/lib/listing-removed.ts'] },
+  '/api/v1/ads/{id}/stats': { route: 'api/v1/ads/[id]/stats', rust: `${CRATES}/eno-partner/src/routes/v1_ads_id_stats.rs`, only: [...KEYS, 'src/lib/ads/stats.ts'] },
   '/api/mcp': { route: 'api/mcp', rust: `${AGENTS}/mcp.rs`, only: MCP },
   '/api/mcp/search': { route: 'api/mcp/search', rust: `${AGENTS}/mcp_search.rs`, only: [...MCP_SEARCH, 'src/lib/mcp/read-capped.ts'] },
   // Uploads. `only`: the account code, and the notices and publishing behind src/lib/enforcement.ts.

@@ -124,6 +124,10 @@ What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KE
 routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
 `scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.
 
+The figures of ads (`own-ads` with the reads of a signed-in person, `partner-ad-figures` with those of an API key) need
+`scripts/rust-login-ads.sql`, run as `postgres`, and then `role.mjs --apply`. No probe reaches those functions, so look at one shop that has an
+ad right after the `on`. Next counts the views and clicks and writes them down every ten seconds: a figure is up to so much older here.
+
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.
 

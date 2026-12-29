@@ -137,6 +137,7 @@ impl OwnReads {
             config: self.config,
         };
         Router::new()
+            .merge(eno_ads::routes::mine::routes())
             .merge(notifications::routes())
             .merge(notifications_id::routes())
             .merge(notifications_read::routes())
