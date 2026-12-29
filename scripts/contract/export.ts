@@ -137,6 +137,7 @@ async function languages() {
     viPrefixPaths: pinned.VI_PREFIX_PATHS,
     viRetiredPaths: pinned.VI_RETIRED_PATHS,
     viTwinFamilies: pinned.VI_TWIN_FAMILIES.map(re),
+    viRowFamilies: pinned.VI_ROW_FAMILIES.map(re),
     viRetiredFamilies: pinned.VI_RETIRED_FAMILIES.map(re),
   }
 }
@@ -321,6 +322,55 @@ async function mcpShopTools() {
   return { providerLicenceRequired: licence[1], deleteHoldMessages: DELETE_HOLD_MESSAGE, tools: TOOLS.filter((t) => !others.has(t.name)).map((t) => ({ ...listed.get(t.name)!, scope: t.scope, retired: Object.entries(t.retired ?? {}) })) }
 }
 
+/** The A2A Agent Card with placeholders for what a deployment says of itself. */
+async function a2aCard() {
+  const { agentCard } = await import('@/lib/a2a/agent')
+  const { OAUTH_ISSUER } = await import('@/lib/api/oauth')
+  const { SITE_NAME } = await import('@/lib/edition')
+  const { COMPANY } = await import('@/lib/site-legal')
+  return JSON.parse(JSON.stringify(agentCard()).replaceAll(OAUTH_ISSUER, '{{issuer}}').replaceAll(SITE_NAME, '{{site}}').replaceAll(COMPANY.nameEn, '{{company}}'))
+}
+
+/** The ODP Service Document and the words of eno.vn's own offering; the site's address, the prices and the days are left open. */
+async function odpContract() {
+  const { serviceDocument, listOfferings } = await import('../../src/lib/odp/service')
+  const { OAUTH_ISSUER } = await import('../../src/lib/api/oauth')
+  const { BANK_PERIOD } = await import('../../src/lib/ads/bank-periods')
+  const { formatMoneyFull, moneyLocale } = await import('../../src/lib/vnd')
+  const service = JSON.stringify(serviceDocument()).replaceAll(`${OAUTH_ISSUER}/`, '{origin}/')
+  const ad = ((await listOfferings(new URL('https://x.invalid/?limit=1&representation=full'))).items as Record<string, string>[])[0]
+  let description = ad.description
+  for (const p of ['week', 'month', 'quarter'] as const) {
+    const { days, priceVnd } = BANK_PERIOD[p]
+    const said = `${formatMoneyFull(priceVnd, '₫', moneyLocale('en'))} for ${days} days`
+    if (!description.includes(said)) throw new Error(`odp: the ad no longer says "${said}"`)
+    description = description.replace(said, `{${p}Price} for {${p}Days} days`)
+  }
+  return { service: JSON.parse(service), adName: ad.name, adDescription: description }
+}
+
+/** The words of `GET /agents.md`, with the site's address and the tool list left open (rust/crates/eno-agents). */
+async function agentsMd() {
+  const { GET } = await import('../../src/app/md/agents/route')
+  const { SITE_ORIGIN } = await import('../../src/app/md/markdown-response')
+  const { mainToolDescriptors } = await import('../../src/lib/mcp/all-tools')
+  const list = mainToolDescriptors().map((t) => `- \`${t.name}\` — ${t.description}`).join('\n')
+  const text = await (await GET()).text()
+  const body = text.slice(text.indexOf('\n---\n\n') + 6)
+  if (!body.startsWith('# ') || !body.includes(list)) throw new Error('agents-md.json: the tool list is not in the document')
+  return { body: body.replace(list, () => '{TOOLS}').replaceAll(SITE_ORIGIN, '{SITE_ORIGIN}') }
+}
+
+/** The fixed parts of /webmcp.js: the script around the read tools' lines, the two write tools' lines, the short descriptions. */
+async function webmcp() {
+  const { buildWebmcpScript, SITE_TEXT_ONLY_TOOLS, WEBMCP_DESCRIPTIONS } = await import('@/lib/webmcp-script')
+  const empty = buildWebmcpScript([])
+  const mark = '\n    register('
+  const at = empty.indexOf(mark)
+  const end = empty.indexOf('\n', empty.lastIndexOf(mark) + 1)
+  return { head: empty.slice(0, at), writes: empty.slice(at + 1, end), tail: empty.slice(end), descriptions: WEBMCP_DESCRIPTIONS, siteTextOnly: [...SITE_TEXT_ONLY_TOOLS] }
+}
+
 async function electronicsSpecs() {
   const { SPECS, COMPAT_DISPLAY_PREFIXES } = await import('../../src/lib/electronics-specs')
   return { specs: SPECS, compatDisplayPrefixes: COMPAT_DISPLAY_PREFIXES }
@@ -348,6 +398,12 @@ const files: Record<string, unknown> = {
   'landing-targets.json': await landingTargets(),
   'electronics-specs.json': await electronicsSpecs(),
   'mcp-skills.json': await mcpSkills(),
+  'a2a-card.json': await a2aCard(),
+  'agents-md.json': await agentsMd(),
+  'odp.json': await odpContract(),
+  // tools/list of /api/ucp/mcp.
+  'ucp-mcp-tools.json': (await import('../../src/lib/ucp/mcp')).ucpMcpDescriptors(),
+  'webmcp.json': await webmcp(),
   'mcp-ad-tools.json': await mcpAdTools(),
   'mcp-apps.json': await mcpApps(),
   'mcp-docs-tools.json': (await import('@/lib/mcp/docs-tools')).docsToolDescriptors(),

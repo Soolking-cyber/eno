@@ -24,6 +24,7 @@ const SOURCES: Record<string, string> = {
   'lib/db.ts': `export const db = { get $queryRaw() { return ${S}.query }, get $executeRaw() { return ${S}.execute } } as any`,
   'lib/admin.ts': `
     export const getAdmin = async () => ${S}.admin
+    export const adminEmails = () => []
     export const isAdminEmail = () => false
     export const getCurrentProfileId = async () => ${S}.profileId
     export const getCurrentProfile = async () => (${S}.profileId ? { id: ${S}.profileId } : null)`,

@@ -692,6 +692,30 @@ function adReview() {
   return { imageRules: new Function(`return ${written}`)() as string }
 }
 
+/**
+ * The ads of a shop's own (eno-ads): what the review asks, why it refuses, and every fixed text of the offer and of its payment request, with the
+ * site's address left open. The questions' hash is part of the key of every stored review, so the order of their keys counts too.
+ */
+async function adOfferWords() {
+  const { AD_QUESTIONS, JEV_STATE_VERSION, adReviewKey } = await import('../../../src/lib/ads/review-jev')
+  const { REVIEW_REASONS } = await import('../../../src/lib/ads/review-reasons')
+  const { db } = await import('../../../src/lib/db') as unknown as { db: Record<string, unknown> }
+  // The offer counts the listings, and the feed's filter asks for the desk's shop first: here there are no listings.
+  const none = { groupBy: async () => [], findMany: async () => [], findUnique: async () => null, count: async () => 0 }
+  const tables = ['listing', 'category', 'listingAd', 'seller']
+  for (const t of tables) db[t] = none
+  db.seller = { findMany: async () => [{ id: 'desk' }] }
+  const { adOffer, adPaymentRequired, SITE_ORIGIN } = await import('../../../src/lib/ads/offer')
+  const { audience: _none, ...offer } = await adOffer(null)
+  for (const t of tables) delete db[t]
+  const asked = (transport: 'http' | 'mcp') => {
+    const { resource, extensions } = adPaymentRequired({ network: '', networkLabel: '', payTo: '', facilitatorUrl: '', cdp: null, adPriceAtomic: '1', asset: '', extra: { name: '', version: '' } }, transport)
+    return { resource, extensions }
+  }
+  const words = { stateVersion: JEV_STATE_VERSION, reviewKey: adReviewKey('{GEMINI}'), questions: AD_QUESTIONS, reasons: REVIEW_REASONS, offer, asked: { http: asked('http'), mcp: asked('mcp') } }
+  return JSON.parse(JSON.stringify(words).replaceAll(SITE_ORIGIN, '{SITE_ORIGIN}')) as unknown
+}
+
 /** What the author of removed content is told (eno-messages: reported_content.rs). */
 async function reportedContent() {
   const { REMOVED_NOTICE, REMOVED_BODY } = (await priv(import('../../../src/lib/reported-content'))).__contract as { REMOVED_NOTICE: Record<string, { title: unknown }>; REMOVED_BODY: unknown }
@@ -805,6 +829,7 @@ export async function tables(): Promise<Record<string, unknown>> {
     'ai-review-prompt.json': aiReviewPrompt(),
     'concierge-guards.json': await conciergeGuards(),
     'ad-review.json': adReview(),
+    'ad-offer.json': await adOfferWords(),
     'job-dms-invite.json': await jobDmsInvite(),
     'reported-content.json': await reportedContent(),
     'district-words.json': await districtWords(),
