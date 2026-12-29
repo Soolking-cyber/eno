@@ -52,9 +52,9 @@ fn ads_of(mark: &str) -> Vec<String> {
     ]
 }
 
-fn cleared() -> [String; 2] {
-    // Their hours go with them.
+fn cleared() -> [String; 3] {
     [
+        r#"DELETE FROM "AdStat" WHERE "adId" LIKE 'own-%'"#.to_owned(),
         r#"DELETE FROM "ListingAd" WHERE id LIKE 'own-%'"#.to_owned(),
         r#"DELETE FROM "AdCreative" WHERE id LIKE 'own-%'"#.to_owned(),
     ]
