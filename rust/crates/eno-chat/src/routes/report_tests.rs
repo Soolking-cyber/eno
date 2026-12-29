@@ -50,8 +50,7 @@ fn auth_server() -> String {
             let id = claims["sub"]
                 .as_str()
                 .filter(|id| Uuid::try_parse(id).is_ok());
-            let phone = &claims["phone_confirmed_at"];
-            let user = json!({ "id": id.unwrap_or(P), "email": "p@example.test", "phone_confirmed_at": phone });
+            let user = json!({ "id": id.unwrap_or(P), "email": "p@example.test" });
             let user = user.to_string();
             let size = user.len();
             let head = format!(
@@ -81,17 +80,13 @@ fn cx(database: &str, base: &str, gates: &str) -> Cx {
     }
 }
 
-/// A token only the auth server can judge (no key id), made here so that no key-shaped text is kept in a file.
+/// A token only the auth server can judge (no key id), made here so that no key-shaped text is kept in a file. The session has the id of its
+/// person.
 fn token(sub: &str) -> String {
-    token_of(sub, &Value::Null)
-}
-
-fn token_of(sub: &str, phone_confirmed_at: &Value) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
     let head = part(json!({ "alg": "HS256" }));
-    let claims = part(
-        json!({ "exp": 4_102_444_800_u64, "sub": sub, "phone_confirmed_at": phone_confirmed_at }),
-    );
+    let session = Uuid::try_parse(sub).map_or(P, |_| sub);
+    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": session }));
     format!("{head}.{claims}.{}", part(json!("s")))
 }
 
@@ -252,6 +247,8 @@ fn bodies_are_read_as_typescript_reads_them() {
 }
 
 const BASE: &str = include_str!("../../tests/fixtures/report.sql");
+/// Everybody is signed in.
+const SESSIONS: &str = r#"; DELETE FROM auth.sessions; INSERT INTO auth.sessions (id, user_id) SELECT id, id FROM "Profile""#;
 const STATE: &str = include_str!("../../tests/fixtures/report-state.sql");
 
 /// A connection of the owner's. `REPORT_DB` is `W/bin/fleetdb area-report-1`; it is emptied.
@@ -269,6 +266,14 @@ async fn owner() -> PgConnection {
 async fn database() -> (String, PgConnection) {
     let mut owner = owner().await;
     run(&mut owner, "SELECT pg_advisory_lock(1)").await;
+    let sessions = "CREATE SCHEMA IF NOT EXISTS auth; CREATE TABLE IF NOT EXISTS auth.sessions (id uuid PRIMARY KEY, user_id uuid NOT NULL)";
+    run(&mut owner, sessions).await;
+    for functions in [
+        include_str!("../../../../../scripts/rust-login-own-rows.sql"),
+        include_str!("../../../../../scripts/rust-login-own-writes.sql"),
+    ] {
+        run(&mut owner, functions).await;
+    }
     let own = std::env::var("REPORT_DB").unwrap();
     let url = std::env::var("REPORT_APP_DB").unwrap_or_else(|_| own.clone());
     let place = |url: &str| url.split_once('@').unwrap().1.to_owned();
@@ -322,7 +327,7 @@ async fn answers_and_rows_as_typescript() {
     let (mut steps, mut wrong) = (0, Vec::new());
     for case in recording() {
         let cx = cx(&url, &base, case.gates.as_deref().unwrap_or("ugc-safety"));
-        run(&mut owner, &format!("{BASE}{}", case.sql)).await;
+        run(&mut owner, &format!("{BASE}{}{SESSIONS}", case.sql)).await;
         assert_eq!(case.steps.len(), case.answers.len());
         for (i, (step, mut theirs)) in case.steps.iter().zip(case.answers).enumerate() {
             if let Some([away, _]) = &case.away {
@@ -383,22 +388,31 @@ async fn answers_and_rows_as_typescript() {
     assert!(steps > 400);
 }
 
-/// TypeScript names no limit (decision 25).
+/// TypeScript names no limit of its own here (decision 25); this service's is the one of the other routes.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn a_long_body() {
     let (url, mut owner) = database().await;
     let cx = cx(&url, &auth_server(), "");
-    run(&mut owner, BASE).await;
-    for (r, size, text) in [
-        ("report", 10 << 20, r#"{"error":"Invalid reason"}"#),
-        ("report", (10 << 20) + 1, r#"{"error":"Invalid body"}"#),
-        ("appeal", 10 << 20, r#"{"error":"missing_fields"}"#),
-        ("appeal", (10 << 20) + 1, r#"{"error":"bad_request"}"#),
+    run(&mut owner, &format!("{BASE}{SESSIONS}")).await;
+    let too_large = (413, r#"{"error":"payload_too_large"}"#);
+    for (r, size, (status, text)) in [
+        (
+            "report",
+            JSON_BODY_CAP,
+            (400, r#"{"error":"Invalid reason"}"#),
+        ),
+        ("report", JSON_BODY_CAP + 1, too_large),
+        (
+            "appeal",
+            JSON_BODY_CAP,
+            (400, r#"{"error":"missing_fields"}"#),
+        ),
+        ("appeal", JSON_BODY_CAP + 1, too_large),
     ] {
         let body = [b"{}", &vec![b' '; size - 2][..]].concat();
         let got = ask(&cx, request(r, Some(P), body)).await;
-        assert_eq!(got, (400, text.to_owned()), "{r} {size}");
+        assert_eq!(got, (status, text.to_owned()), "{r} {size}");
     }
 }
 
@@ -408,7 +422,7 @@ async fn a_long_body() {
 async fn a_visitor_who_leaves() {
     let (url, mut owner) = database().await;
     let cx = cx(&url, &auth_server(), "");
-    run(&mut owner, BASE).await;
+    run(&mut owner, &format!("{BASE}{SESSIONS}")).await;
     let mut other = self::owner().await;
     run(&mut other, r#"BEGIN; LOCK TABLE "Report" IN SHARE MODE"#).await;
     let body = br#"{"listingId":"l1","reason":"scam"}"#.to_vec();
@@ -436,7 +450,7 @@ async fn a_visitor_who_leaves() {
 async fn a_listing_that_goes_meanwhile() {
     let (url, mut owner) = database().await;
     let cx = cx(&url, &auth_server(), "");
-    run(&mut owner, BASE).await;
+    run(&mut owner, &format!("{BASE}{SESSIONS}")).await;
     let mut other = self::owner().await;
     run(
         &mut other,
@@ -476,7 +490,7 @@ async fn a_listing_that_goes_meanwhile() {
 /// Next as far as these routes ask it: about a token it makes the account of N and says whose it is.
 async fn next_app(mut owner: PgConnection) -> (Bridge, PgConnection) {
     use tokio::io::{AsyncReadExt, AsyncWriteExt};
-    run(&mut owner, BASE).await;
+    run(&mut owner, &format!("{BASE}{SESSIONS}")).await;
     let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
     let at = format!("http://{}", listener.local_addr().unwrap());
     let mut own = self::owner().await;
@@ -487,7 +501,7 @@ async fn next_app(mut owner: PgConnection) -> (Bridge, PgConnection) {
             head.push(stream.read_u8().await.unwrap());
         }
         assert!(head.starts_with(b"POST /api/internal/session "));
-        let row = r#"INSERT INTO "Profile" (id, email, "unsubscribeToken", "updatedAt") VALUES ('N', 'n@example.test', 'N', now())"#;
+        let row = r#"INSERT INTO "Profile" (id, email, "unsubscribeToken", "updatedAt") VALUES ('N', 'n@example.test', 'N', now()); INSERT INTO auth.sessions VALUES ('N', 'N')"#;
         run(&mut own, &row.replace("'N'", &format!("'{N}'"))).await;
         let body = json!({ "userId": N }).to_string();
         let size = body.len();
@@ -523,43 +537,4 @@ async fn an_account_without_a_profile() {
         .await
         .unwrap();
     assert_eq!(stored, [N]);
-}
-
-/// Whoever confirmed a phone after the account was made gets the points once, after the answer to a report. The appeal
-/// asks only for the id (`auth: 'userId'` in TypeScript) and gives none.
-#[tokio::test]
-#[ignore = "needs a throwaway database"]
-async fn a_confirmed_phone_gives_its_points_once() {
-    let (url, mut owner) = database().await;
-    let cx = cx(&url, &auth_server(), "");
-    for (r, at, times) in [
-        ("report", json!("2025-01-02T03:04:05Z"), 1),
-        ("appeal", json!("2025-01-02T03:04:05Z"), 0),
-        ("report", Value::Null, 0),
-    ] {
-        run(&mut owner, BASE).await;
-        // The default is 100, and nobody above 69 has points to come.
-        run(&mut owner, r#"UPDATE "Profile" SET "trustScore" = 60"#).await;
-        for _ in 0..2 {
-            let mut asked = request(r, None, b"{}".to_vec());
-            let bearer = format!("Bearer {}", token_of(P, &at)).parse().unwrap();
-            asked.headers_mut().insert(header::AUTHORIZATION, bearer);
-            assert_eq!(ask(&cx, asked).await.0, 400);
-            let mut given = 0_i64;
-            for _ in 0..50 {
-                given = sqlx::query_scalar(
-                    r#"SELECT count(*) FROM "TrustEvent" WHERE reason = 'phone_verified' AND "subjectProfileId"::text = $1"#,
-                )
-                .bind(P)
-                .fetch_one(&mut owner)
-                .await
-                .unwrap();
-                if given > times {
-                    break;
-                }
-                tokio::time::sleep(Duration::from_millis(10)).await;
-            }
-            assert_eq!(given, times, "{r} {at}");
-        }
-    }
 }

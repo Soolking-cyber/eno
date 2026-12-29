@@ -4,7 +4,7 @@
 //! the caller refuses then.
 #![warn(unused, clippy::all, clippy::todo)]
 
-use eno_base::review_seat_accounts::is_review_seat_email;
+use eno_base::review_seat_accounts::{STORE_REVIEW_SEAT_EMAILS, is_review_seat_email};
 use eno_db::{Db, DbError};
 use uuid::Uuid;
 
@@ -52,12 +52,9 @@ pub async fn owner_is_review_seat(db: &Db, owner: Option<Uuid>) -> Result<bool, 
 }
 
 async fn is_seat(db: &Db, profile: Uuid) -> Result<bool, DbError> {
-    let email =
-        sqlx::query_scalar::<_, Option<String>>(r#"SELECT email FROM "Profile" WHERE id = $1"#)
-            .bind(profile)
-            .fetch_optional(db)
-            .await?;
-    Ok(is_review_seat_email(email.flatten().as_deref()))
+    let seat = sqlx::query_scalar("SELECT public.has_one_of_the_addresses($1, $2)");
+    let seat = seat.bind(profile).bind(STORE_REVIEW_SEAT_EMAILS);
+    Ok(seat.fetch_one(db).await?)
 }
 
 /// With a teacher profile in any state.
@@ -65,13 +62,10 @@ async fn is_teacher(db: &Db, profile: Uuid, known: Option<Uuid>) -> Result<bool,
     if known == Some(profile) {
         return Ok(true);
     }
-    let teacher = sqlx::query_scalar::<_, String>(
-        r#"SELECT id FROM "TeacherProfile" WHERE "profileId" = $1"#,
-    )
-    .bind(profile)
-    .fetch_optional(db)
-    .await?;
-    Ok(teacher.is_some())
+    Ok(sqlx::query_scalar("SELECT public.has_teacher_profile($1)")
+        .bind(profile)
+        .fetch_one(db)
+        .await?)
 }
 
 /// Which of these listings a review seat owns, in any state: what an admin publish refuses by name. The addresses are judged here and not

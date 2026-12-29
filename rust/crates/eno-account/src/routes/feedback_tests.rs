@@ -381,14 +381,14 @@ async fn a_report_is_kept_when_its_visitor_leaves() {
 }
 
 #[tokio::test]
-async fn a_body_beyond_what_next_keeps_is_a_bad_body() {
+async fn a_long_body_is_not_read() {
     let cx = cx(NOWHERE);
     let who = Known {
         admin: true,
         ..Known::default()
     };
     // 503: read whole, and there is no database.
-    for (pad, status) in [(3_000_000, 503), (MAX_BODY, 400)] {
+    for (pad, status) in [(JSON_BODY_CAP - 11, 503), (JSON_BODY_CAP - 10, 413)] {
         let body = format!(r#"{{"id":"c1"}}{}"#, " ".repeat(pad));
         let got = ask(&cx, &who, request("PATCH", "203.0.113.9", body)).await;
         assert_eq!(got.0, status, "{pad}");

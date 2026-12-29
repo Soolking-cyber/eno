@@ -440,10 +440,10 @@ describe('the edge pin and /api/internal', () => {
     return proxy(new NextRequest(`http://127.0.0.1:3001${path}`, { method: 'POST', headers: { host: '127.0.0.1:3001', ...headers } })).status
   }
   it('lets exactly these two through to their own check', async () => {
-    for (const path of ['/api/internal/purge', '/api/internal/session']) expect(await run(path), path).toBe(200)
+    for (const path of ['/api/internal/purge', '/api/internal/push', '/api/internal/session']) expect(await run(path), path).toBe(200)
   })
   it('⛔ not a neighbour, a longer path or another route', async () => {
-    for (const path of ['/api/internal', '/api/internal/', '/api/internal/other', '/api/internal/purge/x', '/api/internal/sessions', '/api/internal/Purge', '/api/me', '/api/admin/listings']) {
+    for (const path of ['/api/internal', '/api/internal/', '/api/internal/other', '/api/internal/purge/x', '/api/internal/pushes', '/api/internal/sessions', '/api/internal/Purge', '/api/me', '/api/admin/listings']) {
       expect(await run(path), path).toBe(403)
     }
   })

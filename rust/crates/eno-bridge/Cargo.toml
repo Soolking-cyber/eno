@@ -1,6 +1,6 @@
 [package]
 name = "eno-bridge"
-description = "The two internal endpoints of the Next app: page refresh and session"
+description = "The internal endpoints of the Next app: page refresh, session and push"
 edition.workspace = true
 version.workspace = true
 publish.workspace = true

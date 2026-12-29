@@ -8,7 +8,8 @@
 #   methods  only these go to Rust. A file's GET can move before its POST.
 #   paths    exact, as a visitor asks for them (`/.well-known/ucp`, not what it is rewritten to). `{id}` is one segment of letters,
 #            digits and `.`, `_`, `~`, `-`; a route of Next's that it would also take (`/api/x/search` beside `/api/x/{id}`) must be in the
-#            same group. Any other spelling of an address (`%2e`, `//`, a trailing slash) stays with Next.
+#            same group, unless that route answers none of the group's methods. Any other spelling of an address (`%2e`, `//`, a trailing
+#            slash) stays with Next.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
 #   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
 #   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
@@ -485,6 +486,104 @@ on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/upload/video/sign", "/api/upload/video/complete"]
 # --- end of the uploads ---
+
+# --- What a signed-in person writes, from harmless to important ---
+# Each group can go back alone: Next and Rust write the same rows under the same locks and count in the same limits. In the container they are
+# with the reads above (crates/eno-server/src/own_reads.rs). Before the first `on`: Next with /api/internal/push,
+# scripts/rust-login-own-writes.sql, and the rights of the role. No probe for a write: see `translate`. Without a session nothing is written.
+[[group]]
+name = "saved-listings-write"
+owner = "group-5"
+on = false
+methods = ["POST"]
+paths = ["/api/saved-listings"]
+
+[[group]]
+name = "notifications-read"
+owner = "group-5"
+on = false
+methods = ["POST"]
+paths = ["/api/notifications/read"]
+
+[[group]]
+name = "notifications-delete"
+owner = "group-5"
+on = false
+methods = ["DELETE"]
+paths = ["/api/notifications", "/api/notifications/{id}"]
+
+# Also for a visitor without an account. The admin's PATCH stays with Next.
+[[group]]
+name = "feedback"
+owner = "group-5"
+on = false
+methods = ["POST"]
+paths = ["/api/feedback"]
+
+# The switch is a line in the log of consents. Its GET says how it stands.
+[[group]]
+name = "price-alerts"
+owner = "group-5"
+on = false
+methods = ["GET", "HEAD", "POST"]
+paths = ["/api/saved-listings/price-alerts"]
+probe = "/api/saved-listings/price-alerts"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# The choice in the cookie card, also of a visitor without an account. Always 204, so what it wrote shows in the log of consents alone.
+[[group]]
+name = "consent"
+owner = "group-5"
+on = false
+methods = ["POST"]
+paths = ["/api/consent"]
+
+# "Is typing", for the other side's open page. Nothing is kept.
+[[group]]
+name = "typing"
+owner = "group-5"
+on = false
+methods = ["POST"]
+paths = ["/api/conversations/{id}/typing"]
+
+# Hides a chat from one's own inbox. Its GET, which marks as read, stays with Next.
+[[group]]
+name = "conversation-hide"
+owner = "group-5"
+on = false
+methods = ["DELETE"]
+paths = ["/api/conversations/{id}"]
+
+[[group]]
+name = "message-unsend"
+owner = "group-5"
+on = false
+methods = ["DELETE"]
+paths = ["/api/conversations/{id}/messages/{mid}"]
+
+# Both write a case and tell its two sides.
+[[group]]
+name = "report"
+owner = "group-5"
+on = false
+methods = ["POST"]
+paths = ["/api/report"]
+
+[[group]]
+name = "report-appeal"
+owner = "group-5"
+on = false
+methods = ["POST"]
+paths = ["/api/report/appeal"]
+
+# Yes or no to an offer. An offer is made by a message, which stays with Next; both take the same lock in the database.
+[[group]]
+name = "offer-answer"
+owner = "group-5"
+on = false
+methods = ["POST"]
+paths = ["/api/conversations/{id}/offer"]
 
 # --- The counters (launch wave L2) ---
 # Beacons: a page sends them and reads no answer, except the footer, which shows the four numbers of `site-stats`. No probe: there is no

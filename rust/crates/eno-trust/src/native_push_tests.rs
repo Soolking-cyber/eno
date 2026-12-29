@@ -513,3 +513,23 @@ async fn rows_as_typescript() {
         .unwrap();
     assert_eq!(all, 3);
 }
+
+/// A device leaves the list only when its token is the fault, never because of what was sent to it.
+#[test]
+fn a_message_that_is_refused_is_no_dead_device() {
+    let about = |field: &str| {
+        json!({ "error": { "status": "INVALID_ARGUMENT", "details": [
+            { "errorCode": "INVALID_ARGUMENT" }, { "fieldViolations": [{ "field": field, "description": "x" }] } ] } })
+    };
+    for (answer, dead) in [
+        (json!({ "error": { "status": "NOT_FOUND" } }), true),
+        (json!({ "error": { "status": "UNREGISTERED" } }), true),
+        (about("message.token"), true),
+        (about("message.android.notification"), false),
+        (json!({ "error": { "status": "INVALID_ARGUMENT" } }), false),
+        (json!({ "error": { "status": "UNAVAILABLE" } }), false),
+        (Value::Null, false),
+    ] {
+        assert_eq!(fcm_token_is_dead(&answer), dead, "{answer}");
+    }
+}

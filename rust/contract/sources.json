@@ -1420,6 +1420,199 @@
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
   }
  },
+ "/api/notifications/read": {
+  "rust": "rust/crates/eno-account/src/routes/notifications_read.rs",
+  "files": {
+   "src/app/api/notifications/read/route.ts": "6583c71e55bc4422",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/acting-account.ts": "e76226e001f28061",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/native-push.ts": "65d5c551af1d7ffc",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/unread.ts": "0588b56d9ffcb69c",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/notifications/{id}": {
+  "rust": "rust/crates/eno-account/src/routes/notifications_id.rs",
+  "files": {
+   "src/app/api/notifications/[id]/route.ts": "b00e300b005057fe",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/acting-account.ts": "e76226e001f28061",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/notification-scope.ts": "886e9baedff32ba2",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/feedback": {
+  "rust": "rust/crates/eno-account/src/routes/feedback.rs",
+  "files": {
+   "src/app/api/feedback/route.ts": "f792d7265fb8b96e",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/saved-listings/price-alerts": {
+  "rust": "rust/crates/eno-listings/src/routes/saved_listings_price_alerts.rs",
+  "files": {
+   "src/app/api/saved-listings/price-alerts/route.ts": "41d7a0f12d2dc238",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/acting-account.ts": "e76226e001f28061",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
+   "src/lib/price-alerts.ts": "9da24d24a2d33697",
+   "src/lib/price-drop-rules.ts": "55b61a7a39b590f1",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/consent": {
+  "rust": "rust/crates/eno-account/src/routes/consent.rs",
+  "files": {
+   "src/app/api/consent/route.ts": "21822c2787be4a03",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
+   "src/lib/consent-value.ts": "94984b792e9dd77b",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/i18n/langs.ts": "e21609049055f5e8",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/conversations/{id}/typing": {
+  "rust": "rust/crates/eno-chat/src/routes/conversations_id_typing.rs",
+  "files": {
+   "src/app/api/conversations/[id]/typing/route.ts": "3966e4dc891dd5d7",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/conversations/{id}": {
+  "rust": "rust/crates/eno-chat/src/routes/conversations_id.rs",
+  "files": {
+   "src/app/api/conversations/[id]/route.ts": "b9e68f2a082ba2c9",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/acting-account.ts": "e76226e001f28061",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/conversations/{id}/messages/{mid}": {
+  "rust": "rust/crates/eno-chat/src/routes/conversations_id_messages_mid.rs",
+  "files": {
+   "src/app/api/conversations/[id]/messages/[mid]/route.ts": "45ef2b985b521c92",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/report": {
+  "rust": "rust/crates/eno-chat/src/routes/report.rs",
+  "files": {
+   "src/app/api/report/route.ts": "28855efea4a81b2f",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/dispute.ts": "341bb25be400d895",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/enforcement-machine.ts": "12a85b2c7eb2b36b",
+   "src/lib/native-push.ts": "65d5c551af1d7ffc",
+   "src/lib/push.ts": "2cbdc8458fca411d",
+   "src/lib/report-refile.ts": "04ee747570d6e40d",
+   "src/lib/reported-content-pointer.ts": "f3574683bae67f04",
+   "src/lib/reported-content.ts": "c3afbe2c31fc92b7",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/trust-math.ts": "3b0e6fde1d504188",
+   "src/lib/trust.ts": "42b1ad32cfde1a01",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/report/appeal": {
+  "rust": "rust/crates/eno-chat/src/routes/report_appeal.rs",
+  "files": {
+   "src/app/api/report/appeal/route.ts": "4dc94e462f4f0830",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/dispute.ts": "341bb25be400d895",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/listing-image.ts": "d1522bd5b5faa104",
+   "src/lib/native-push.ts": "65d5c551af1d7ffc",
+   "src/lib/push.ts": "2cbdc8458fca411d",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/conversations/{id}/offer": {
+  "rust": "rust/crates/eno-chat/src/routes/conversations_id_offer.rs",
+  "files": {
+   "src/app/api/conversations/[id]/offer/route.ts": "7b7e48e4098a787f",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/acting-account.ts": "e76226e001f28061",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/enforcement.ts": "9bb2f7b11d2effff",
+   "src/lib/messages.ts": "f03c856e06601acd",
+   "src/lib/native-push.ts": "65d5c551af1d7ffc",
+   "src/lib/push.ts": "2cbdc8458fca411d",
+   "src/lib/review-seat-accounts.ts": "b07ba35b6f40e054",
+   "src/lib/review-seat-listings.ts": "6c0ef86b4b127623",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
  "/api/csp-report": {
   "rust": "rust/crates/eno-metrics/src/routes/csp_report.rs",
   "files": {

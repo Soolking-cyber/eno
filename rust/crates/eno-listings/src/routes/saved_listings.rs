@@ -20,13 +20,11 @@ use eno_core::{
     edition_scope::EditionScope,
     supabase_server_fetch::SupabaseHttp,
 };
-use eno_db::{BoxFuture, Db, DbTime};
+use eno_db::{Db, DbTime};
 use eno_guard::{
-    ApiError, ClientIp, JSON_BODY_CAP, Json, Limit, code, enforce, exports, only_get,
-    read_json_within,
+    ApiError, ClientIp, JSON_BODY_CAP, Json, Limit, code, enforce, exports, read_json_within,
 };
-use eno_session::admin::{Caller, PhoneCredit, put_set_cookies};
-use eno_trust::trust::record_phone_verified;
+use eno_session::admin::{Caller, put_set_cookies};
 use serde::Serialize;
 use serde_json::Value;
 use uuid::Uuid;
@@ -76,14 +74,6 @@ fn routes_at(now: fn() -> DbTime) -> Router<Cx> {
     Router::new().route(PATH, exports().get(get).post(post).done())
 }
 
-/// Only the list: saving stays with Next.
-pub fn reads() -> Router<Cx> {
-    let (own, scope) = (Arc::new(Own::default()), Arc::new(OnceLock::new()));
-    let get =
-        async move |State(cx): State<Cx>, request: Request| read(&cx, &own, &scope, request).await;
-    Router::new().route(PATH, only_get(get))
-}
-
 async fn read(cx: &Cx, own: &Own, scope: &OnceLock<EditionScope>, request: Request) -> Response {
     let caller = caller(cx, own, &request).map(Caller::asking_each_time);
     let asked = Asked::of(&request);
@@ -110,15 +100,6 @@ fn scope_of<'a>(cx: &Cx, kept: &'a OnceLock<EditionScope>) -> Result<&'a Edition
 
 // ── Who asks and how a request ends, for both files ──
 
-/// What a phone confirmed after the account was made adds to its trust.
-struct Credit(Db);
-
-impl PhoneCredit for Credit {
-    fn record_phone_verified(&self, profile: Uuid) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move { record_phone_verified(&self.0, profile).await.map(drop) })
-    }
-}
-
 /// None without a sign-in service, where TypeScript throws.
 pub(super) fn caller(cx: &Cx, own: &Own, request: &Request) -> Option<Caller> {
     let sign_in = own.sign_in.get_or_init(|| SupabaseHttp::new(&cx.config));
@@ -128,18 +109,18 @@ pub(super) fn caller(cx: &Cx, own: &Own, request: &Request) -> Option<Caller> {
     let visitor = request.extensions().get::<ClientIp>();
     let visitor: Option<IpAddr> = visitor.and_then(|ClientIp(ip)| ip.parse().ok());
     // No sign-in record here: until sign-in moves, only Next writes it.
-    let credit = Arc::new(Credit(cx.db.clone()));
-    Some(Caller::new(cx, http, request.headers(), visitor).with_credit(credit))
+    Some(Caller::new(cx, http, request.headers(), visitor))
 }
 
 pub(super) fn no_sign_in() -> Failure {
     Error::Other("no sign-in with these settings".to_owned()).into()
 }
 
-/// `auth: 'profile'`: the caller's own id, with the row read (and made by Next where it is missing).
+/// `auth: 'profile'`: the caller's own id, once the auth server has said that the session is on and the row is there (made by Next where it
+/// is missing: the foreign key needs it).
 pub(super) async fn signed_in(caller: Option<&Caller>) -> Result<Uuid, Failure> {
-    let profile = caller.ok_or_else(no_sign_in)?.profile().await?;
-    Ok(profile.ok_or(ApiError::auth_required())?.id)
+    let account = caller.ok_or_else(no_sign_in)?.account().await?;
+    Ok(account.ok_or(ApiError::auth_required())?.id)
 }
 
 /// What the log says about a request that failed.

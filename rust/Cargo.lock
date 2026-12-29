@@ -1304,6 +1304,7 @@ dependencies = [
  "eno-photos",
  "eno-schools",
  "eno-session",
+ "eno-trust",
  "js-compat",
  "serde",
  "serde_json",

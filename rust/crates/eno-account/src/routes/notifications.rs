@@ -21,7 +21,7 @@ use eno_base::{
 };
 use eno_core::{cx::Cx, supabase_server_fetch::SupabaseHttp};
 use eno_db::{Db, DbError, DbTime, sqlx};
-use eno_guard::{ApiError, ClientIp, Json, code, exports, only_get};
+use eno_guard::{ApiError, ClientIp, Json, code, exports};
 use eno_session::admin::{Caller, put_set_cookies};
 use eno_trust::unread::{UnreadError, conversation_unread};
 use serde::Serialize;
@@ -40,13 +40,6 @@ pub fn routes() -> Router<Cx> {
     };
     let route = exports().get(get).delete(delete).done();
     Router::new().route(PATH, route)
-}
-
-/// Only the bell: deleting stays with Next.
-pub fn reads() -> Router<Cx> {
-    let auth = Auth::default();
-    let get = async move |State(cx): State<Cx>, request: Parts| list(cx, &auth, request).await;
-    Router::new().route(PATH, only_get(get))
 }
 
 #[derive(Serialize, sqlx::FromRow)]
@@ -194,7 +187,7 @@ async fn delete_rows(db: &Db, me: Uuid, one: Option<String>) -> Result<(), DbErr
 }
 
 /// Who asks. None without a sign-in service: then nobody is signed in, as `getCurrentProfileId()` never throws.
-fn caller(cx: &Cx, auth: &Auth, request: &Parts) -> Option<Caller> {
+pub(super) fn caller(cx: &Cx, auth: &Auth, request: &Parts) -> Option<Caller> {
     let Ok(Some(http)) = auth.get_or_init(|| SupabaseHttp::new(&cx.config)) else {
         let path = request.uri.path();
         tracing::error!(path, "no sign-in with these settings");
@@ -206,16 +199,16 @@ fn caller(cx: &Cx, auth: &Auth, request: &Parts) -> Option<Caller> {
     Some(Caller::new(cx, http, &request.headers, visitor))
 }
 
-async fn person(caller: &Caller) -> Option<&str> {
+pub(super) async fn person(caller: &Caller) -> Option<&str> {
     caller.profile_id().await.filter(|id| !id.is_empty())
 }
 
 /// A `sub` that is no uuid is a failure, as in TypeScript.
-fn account(me: &str, request: &Parts) -> Result<Uuid, ApiError> {
+pub(super) fn account(me: &str, request: &Parts) -> Result<Uuid, ApiError> {
     Uuid::try_parse(me).map_err(|error| unhandled(&error, request))
 }
 
-fn unhandled(error: &dyn Display, request: &Parts) -> ApiError {
+pub(super) fn unhandled(error: &dyn Display, request: &Parts) -> ApiError {
     let (path, method) = (request.uri.path(), &request.method);
     tracing::error!(%error, op = "route.unhandled", path, method = Method::as_str(method));
     ApiError::internal()

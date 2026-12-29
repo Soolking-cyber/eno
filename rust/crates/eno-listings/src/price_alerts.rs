@@ -10,8 +10,8 @@ use std::time::Duration;
 use eno_db::Db;
 use eno_db::DbError;
 use eno_db::TxOptions;
-use eno_trust::compliance_audit::{ActorType, AuditInput, SubjectType, append_audit};
-use serde_json::{Value, json};
+use eno_trust::compliance_audit::{Choice, SubjectType, append_choice};
+use serde_json::json;
 use sqlx::PgExecutor;
 
 use crate::price_drop::PRICE_ALERT_NOTICE_VERSION;
@@ -35,27 +35,21 @@ impl From<DbError> for PriceAlertError {
 #[derive(sqlx::FromRow)]
 struct Switch {
     action: String,
-    detail: Value,
+    /// The version of the words an ON was given under.
+    notice: Option<String>,
 }
 
 impl Switch {
     /// By id, the order of the chain: the time in the row is the clock of an app.
     async fn latest(db: impl PgExecutor<'_>, profile: &str) -> Result<Option<Self>, DbError> {
-        Ok(sqlx::query_as(
-            r#"SELECT action, detail FROM compliance_audit
-               WHERE "subjectType" = 'profile' AND "subjectId" = $1 AND action IN ($2, $3) ORDER BY id DESC LIMIT 1"#,
-        )
-        .bind(profile)
-        .bind(PRICE_ALERTS_ON)
-        .bind(PRICE_ALERTS_OFF)
-        .fetch_optional(db)
-        .await?)
+        let switch = sqlx::query_as("SELECT action, notice FROM public.own_price_alerts($1)");
+        Ok(switch.bind(profile).fetch_optional(db).await?)
     }
 
     /// An ON under older words counts for nothing, but an OFF still takes it back.
     fn is_on(&self) -> bool {
-        let notice = self.detail.get("notice").and_then(Value::as_str);
-        self.action == PRICE_ALERTS_ON && notice == Some(PRICE_ALERT_NOTICE_VERSION)
+        let current = self.notice.as_deref() == Some(PRICE_ALERT_NOTICE_VERSION);
+        self.action == PRICE_ALERTS_ON && current
     }
 }
 
@@ -69,7 +63,7 @@ pub async fn read_price_alerts(db: &Db, profile: &str) -> Result<bool, DbError> 
 /// Turns the switch and answers how it stands. `shown`: the version of the words the visitor saw, only asked for an ON.
 ///
 /// ⛔ The account's own lock comes before the read, or an OFF beside an ON gets lost. The lock of the whole chain comes after it, in
-/// `append_audit`, and only when there is a line to write.
+/// `append_choice`, and only when there is a line to write.
 ///
 /// # Errors
 /// [`PriceAlertError::NoticeChanged`], or those of the database.
@@ -117,17 +111,14 @@ pub async fn set_price_alerts(
             } else {
                 (PRICE_ALERTS_OFF, json!({}))
             };
-            let row = AuditInput {
-                actor_type: ActorType::User,
-                actor_id: Some(&profile),
-                actor_ip: None,
+            let choice = Choice {
+                actor: Some(&profile),
                 action,
                 subject_type: SubjectType::Profile,
-                subject_id: &profile,
+                subject: &profile,
                 detail: &detail,
-                legal_basis: None,
             };
-            append_audit(tx, row).await?;
+            append_choice(tx, choice).await?;
             Ok(on)
         })
     })

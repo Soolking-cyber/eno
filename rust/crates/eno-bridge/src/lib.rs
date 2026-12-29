@@ -1,8 +1,9 @@
 //! What Rust asks of the Next app on this machine. There is one [`Bridge`] in the service, and nothing else calls `/api/internal/*`.
 //!
-//! The contracts are `src/app/api/internal/{purge,session}/route.ts` and `src/lib/purge-request.ts`.
+//! The contracts are `src/app/api/internal/{purge,push,session}/route.ts` and `src/lib/purge-request.ts`.
 
 mod purge;
+mod push;
 mod session;
 
 use std::{fmt, time::Duration};
@@ -80,7 +81,7 @@ impl Bridge {
             return Err("ENO_INTERNAL_SECRET must have 32 characters or more".to_owned());
         }
         Ok(Self {
-            // Repeating a refresh is harmless, but a POST is not repeated by the client: `refresh` does that and says so in the log.
+            // A push must not be repeated. Repeating a refresh is harmless, but a POST is not repeated by the client: `refresh` does that and says so in the log.
             fetch: Fetch::inside(HangUp::Fails, &[base])?,
             base: base.to_owned(),
             secret: secret.to_owned(),
