@@ -379,6 +379,20 @@ const PARTNERS = {
     avatarColor: '#4A4A4A',
     dailyReminderOptIn: false,
   },
+  // ── XE TỐT XUÂN HẠNH (owner, 2026-12-29: "https://chothuexemaysaigon.com/en/ … import 2 new partners properly"). An eno-held
+  // login like the other motorbike partners; scripts/import-moto-partners.ts writes its listings once (src/lib/moto-partners.ts).
+  xetotxuanhanh: {
+    email: 'support+xetotxuanhanh@eno.vn',
+    handle: 'xetotxuanhanh',
+    name: 'Xe Tốt Xuân Hạnh',
+    // Its own site's footer, with tax code 0314983840 (read 2026-12-29).
+    legalName: 'Xe Tot Xuan Hanh Service Co., Ltd',
+    bio: "Motorbike rental in Phú Nhuận, Ho Chi Minh City, near Tân Sơn Nhất airport, since 2017: Honda, Yamaha, Suzuki, Vespa and Piaggio bikes and 50 cc scooters by the day or the month, delivered on request. Message Xe Tốt Xuân Hạnh here on eno to check a bike and book. eno introduces Xe Tốt Xuân Hạnh; the rental contract is with them.",
+    avatarUrl: null,
+    // The blue of its logo.
+    avatarColor: '#0B6FA4',
+    dailyReminderOptIn: false,
+  },
   // ── USED CARS (owner, 2026-12-07: "https://www.otoluotsaigon.com/ add them as a partner"). eno's first partner that SELLS
   // cars: a showroom on Nguyễn Ảnh Thủ (Trung Mỹ Tây, Ho Chi Minh City). scripts/import-otoluot.ts writes its cars once
   // (src/lib/otoluot-partner.ts).

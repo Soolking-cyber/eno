@@ -15,6 +15,9 @@
  * …and DUNG MOTORBIKES (owner, 2026-12-25: "onboard one more partner https://dungmotorbikes.com/"), a District 4 mechanic's
  * shop renting by the day and the month, with one-way returns. Its section below.
  *
+ * …and XE TỐT XUÂN HẠNH (owner, 2026-12-29: "https://chothuexemaysaigon.com/en/ … import 2 new partners properly"), a Phú Nhuận
+ * shop ("Mr Hanh") with 17 models priced in đồng. Its section below.
+ *
  * Pure — the I/O is scripts/import-moto-partners.ts.
  *
  * ⛔ EVERY PRICE AND TERM IS THE SHOP'S OWN, READ OFF ITS SITE ON 2026-11-22 (research kept in
@@ -48,7 +51,7 @@ import { usdToVnd } from './honeycomb-listing'
 import { listingMoneyFor } from './taxonomy'
 import { formatMoneyFull } from './vnd'
 
-export type MotoPartnerHandle = 'theextramile' | 'saigonscootercentre' | 'himoto' | 'dungmotorbikes'
+export type MotoPartnerHandle = 'theextramile' | 'saigonscootercentre' | 'himoto' | 'dungmotorbikes' | 'xetotxuanhanh'
 type Lang = 'en' | 'vi'
 
 const READ_EN = '22 November 2026'
@@ -668,6 +671,138 @@ export function dungResearchProblem(r: DungResearch | undefined): string | null 
   return null
 }
 
+// ── XE TỐT XUÂN HẠNH ───────────────────────────────────────────────────────────────────────────────────────────────────────
+
+const XUANHANH_READ_EN = '29 December 2026'
+const XUANHANH_READ_VI = '29/12/2026'
+
+/** One model on the shop's site: its page (chothuexemaysaigon.com/en/<page>) and that page's four figures, in đồng. */
+export type XuanHanhModel = {
+  page: string
+  name: string
+  /** A day when you rent 1-2 days, 3-25 days, and by the month (also a price per day). */
+  day: number
+  days3: number
+  monthDay: number
+  /** "Deposit from". */
+  deposit: number
+}
+
+export type XuanHanhListing = {
+  /** externalId `xetotxuanhanh:<slug>` = its research photo folder. */
+  slug: string
+  gears: 'automatic' | 'semi' | 'manual'
+  /** The licence every model here needs; 'size' = the site does not give the engine size, so the text says how to tell. */
+  licence: 'none' | 'A1' | 'A' | 'size'
+  models: readonly XuanHanhModel[]
+}
+
+/**
+ * Cheapest first. The shop's 17 models in 11 listings: a rental needs 3 distinct photos (publish-guard.ts minPhotosFor), and nine
+ * models have one or two, so like stands with like (as SSC's three scooters): the first model named is the cheapest and sets the
+ * card's price, and the text gives every model its own prices.
+ */
+export const XUANHANH_LISTINGS: readonly XuanHanhListing[] = [
+  { slug: 'honda-wave', gears: 'semi', licence: 'A1', models: [
+    { page: 'honda-wave-rental', name: 'Honda Wave 110', day: 100_000, days3: 80_000, monthDay: 50_000, deposit: 500_000 }] },
+  { slug: 'yamaha-sirius', gears: 'semi', licence: 'A1', models: [
+    { page: 'yamaha-sirius-rental', name: 'Yamaha Sirius 110', day: 100_000, days3: 80_000, monthDay: 50_000, deposit: 500_000 }] },
+  { slug: 'yamaha-nouvo', gears: 'automatic', licence: 'size', models: [
+    { page: 'yamaha-nouvo-4-rental', name: 'Yamaha Nouvo 4', day: 140_000, days3: 120_000, monthDay: 60_000, deposit: 1_000_000 },
+    { page: 'yamaha-nouvo-5-rental', name: 'Yamaha Nouvo 5', day: 200_000, days3: 150_000, monthDay: 100_000, deposit: 1_000_000 },
+    { page: 'yamaha-nouvo-6-rental', name: 'Yamaha Nouvo 6', day: 250_000, days3: 200_000, monthDay: 120_000, deposit: 2_000_000 }] },
+  { slug: 'candy-50', gears: 'automatic', licence: 'none', models: [
+    { page: 'candy-50cc-scooter-rental', name: 'Kymco Candy 50', day: 150_000, days3: 120_000, monthDay: 80_000, deposit: 500_000 }] },
+  { slug: 'levia-50', gears: 'automatic', licence: 'none', models: [
+    { page: 'levia-50cc-scooter-rental', name: 'Levia 50', day: 150_000, days3: 120_000, monthDay: 80_000, deposit: 500_000 }] },
+  { slug: 'honda-vision-lead', gears: 'automatic', licence: 'A1', models: [
+    { page: 'honda-vision-rental', name: 'Honda Vision', day: 200_000, days3: 150_000, monthDay: 100_000, deposit: 1_000_000 },
+    { page: 'honda-lead-rental', name: 'Honda Lead 125', day: 200_000, days3: 150_000, monthDay: 100_000, deposit: 1_000_000 }] },
+  { slug: 'honda-air-blade', gears: 'automatic', licence: 'size', models: [
+    { page: 'honda-air-blade-rental', name: 'Honda Air Blade', day: 250_000, days3: 200_000, monthDay: 120_000, deposit: 1_000_000 }] },
+  { slug: 'exciter-raider', gears: 'manual', licence: 'A', models: [
+    { page: 'yamaha-exciter-150-rental', name: 'Yamaha Exciter 135-150', day: 250_000, days3: 200_000, monthDay: 120_000, deposit: 3_000_000 },
+    { page: 'suzuki-raider-rental', name: 'Suzuki Raider', day: 300_000, days3: 250_000, monthDay: 200_000, deposit: 3_000_000 }] },
+  { slug: 'honda-vario', gears: 'automatic', licence: 'size', models: [
+    { page: 'honda-vario-rental', name: 'Honda Vario', day: 300_000, days3: 250_000, monthDay: 150_000, deposit: 3_000_000 }] },
+  { slug: 'vespa-liberty-sh-mode', gears: 'automatic', licence: 'size', models: [
+    { page: 'vespa-primavera-rental', name: 'Vespa Primavera', day: 300_000, days3: 250_000, monthDay: 150_000, deposit: 3_000_000 },
+    { page: 'piaggio-liberty-rental', name: 'Piaggio Liberty', day: 300_000, days3: 250_000, monthDay: 150_000, deposit: 3_000_000 },
+    { page: 'honda-sh-mode-rental', name: 'Honda SH Mode', day: 350_000, days3: 300_000, monthDay: 175_000, deposit: 3_000_000 }] },
+  { slug: 'honda-sh-150i', gears: 'automatic', licence: 'A', models: [
+    { page: 'honda-sh-150i-rental', name: 'Honda SH 150i', day: 500_000, days3: 400_000, monthDay: 250_000, deposit: 5_000_000 }] },
+]
+
+/** "A, B or C" ("A, B hoặc C"), the words every name starts with said once: "Yamaha Nouvo 4, 5 or 6", "Honda Vision or Lead 125". */
+function oneOf(names: readonly string[], lang: Lang): string {
+  const words = names.map((n) => n.split(' '))
+  let same = 0
+  while (words.every((w) => w.length > same + 1 && w[same] === words[0][same])) same++
+  const said = words.map((w, i) => (i ? w.slice(same) : w).join(' '))
+  return said.length < 2 ? said.join('') : `${said.slice(0, -1).join(', ')} ${lang === 'en' ? 'or' : 'hoặc'} ${said[said.length - 1]}`
+}
+
+export function xuanhanhTitle(l: XuanHanhListing, lang: Lang): string {
+  const names = oneOf(l.models.map((m) => m.name), lang)
+  return lang === 'en' ? `${names} ${l.gears === 'automatic' ? 'scooter' : 'motorbike'} rental` : `Cho thuê xe máy ${names}`
+}
+
+function xuanhanhLicence(l: XuanHanhListing, lang: Lang): string {
+  const en = lang === 'en'
+  if (l.licence === 'none') return en ? 'The shop says a 50 cc scooter can be ridden without a driving licence.' : 'Cửa hàng cho biết xe 50 cc không cần bằng lái.'
+  if (l.licence !== 'size') return licenceLine(l.licence, lang)
+  return en ? 'Licence: class A1 up to 125 cc, class A (formerly A2) above it. Ask the shop the engine size of your bike.'
+    : 'Bằng lái: hạng A1 cho xe đến 125 cc, hạng A (trước đây là A2) cho xe trên 125 cc. Hãy hỏi cửa hàng dung tích của xe bạn chọn.'
+}
+
+export function xuanhanhDescription(l: XuanHanhListing, lang: Lang): string {
+  const en = lang === 'en'
+  const names = oneOf(l.models.map((m) => m.name), lang)
+  const gears = l.gears === 'automatic' ? (en ? 'automatic' : 'xe tay ga') : l.gears === 'semi' ? (en ? 'semi-automatic (gears, no clutch lever)' : 'xe số, không có tay côn') : (en ? 'manual, with a clutch' : 'xe côn tay')
+  const price = (m: XuanHanhModel) => bullets([
+    en ? `One or two days: ${dong(m.day, 'en')} a day.` : `Một đến hai ngày: ${dong(m.day, 'vi')} một ngày.`,
+    en ? `From 3 to 25 days: ${dong(m.days3, 'en')} a day.` : `Từ 3 đến 25 ngày: ${dong(m.days3, 'vi')} một ngày.`,
+    en ? `By the month: ${dong(m.monthDay, 'en')} a day.` : `Thuê theo tháng: ${dong(m.monthDay, 'vi')} một ngày.`,
+    en ? `Deposit: from ${dong(m.deposit, 'en')}.` : `Đặt cọc: từ ${dong(m.deposit, 'vi')}.`,
+  ])
+  const many = l.models.length > 1
+  return [
+    en ? `${names} for rent from Xe Tốt Xuân Hạnh, a motorbike rental shop in Phú Nhuận, Ho Chi Minh City, near Tân Sơn Nhất airport, renting since 2017. ${gears[0].toUpperCase()}${gears.slice(1)}. Message the shop here on eno with your dates${many ? ' and the model you want' : ''} to check the bike and book.`
+      : `Cho thuê ${names} tại Xe Tốt Xuân Hạnh, cửa hàng cho thuê xe máy ở Phú Nhuận, TP. Hồ Chí Minh, gần sân bay Tân Sơn Nhất, hoạt động từ năm 2017. Loại xe: ${gears}. Nhắn tin cho cửa hàng ngay trên eno kèm ngày thuê${many ? ' và mẫu xe bạn muốn' : ''} để hỏi xe và đặt xe.`,
+    ...l.models.map((m) => section(many ? (en ? `${m.name} price` : `Giá thuê ${m.name}`) : (en ? 'Price' : 'Giá thuê'), price(m))),
+    section(en ? 'Good to know' : 'Cần biết', bullets([
+      en ? 'You pay the rent when you take the bike. The deposit comes back in full when the bike comes back in the same condition.' : 'Trả tiền thuê khi nhận xe. Tiền cọc được hoàn đủ khi trả xe đúng tình trạng ban đầu.',
+      en ? 'Included: one helmet, or two if you carry a passenger. Ask for a raincoat or a phone holder if you need one.' : 'Đã gồm một mũ bảo hiểm, hai mũ nếu đi hai người. Cần áo mưa hoặc giá đỡ điện thoại thì báo trước.',
+      en ? 'Delivery on request. The shop tells you the fee before you confirm.' : 'Giao xe tận nơi theo yêu cầu. Cửa hàng báo phí trước khi bạn xác nhận.',
+      en ? 'Returning more than 4 hours late counts as one more day.' : 'Trả xe trễ quá 4 giờ tính thêm một ngày.',
+      en ? 'If the bike breaks down in Ho Chi Minh City, the shop swaps it at no extra cost. Outside the city, ask the shop before any repair: take its hotline number when you pick up the bike.' : 'Xe hỏng trong TP. Hồ Chí Minh được đổi xe, không tính thêm tiền. Ngoài thành phố, hãy hỏi cửa hàng trước khi sửa: nhớ xin số hotline khi nhận xe.',
+      en ? 'No extra charge at Tết or on public holidays.' : 'Không tăng giá dịp Tết và ngày lễ.',
+    ])),
+    section(en ? 'To rent it' : 'Điều kiện thuê', bullets([
+      en ? 'You must be 18 or older and show an original photo ID. Ask which document the shop keeps during the rental.' : 'Từ 18 tuổi trở lên và có giấy tờ tùy thân bản gốc. Hãy hỏi cửa hàng giữ giấy tờ nào trong thời gian thuê.',
+      xuanhanhLicence(l, lang),
+    ])),
+    en ? `Prices and terms as Xe Tốt Xuân Hạnh publishes them, read ${XUANHANH_READ_EN}.` : `Giá và điều kiện theo Xe Tốt Xuân Hạnh công bố, cập nhật ${XUANHANH_READ_VI}.`,
+  ].join('\n\n')
+}
+
+/** What data.json says each model's page charges. */
+export type XuanHanhResearch = { models?: { page: string; day: number; days3: number; monthDay: number; deposit: number }[] }
+
+/** Every figure a listing prints against its model's own page, and every page in a listing, or the run stops. */
+export function xuanhanhResearchProblem(r: XuanHanhResearch | undefined): string | null {
+  const mine = XUANHANH_LISTINGS.flatMap((l) => l.models)
+  for (const m of mine) {
+    const found = r?.models?.find((x) => x.page === m.page)
+    if (!found) return `xetotxuanhanh: ${m.page} is not in the research file`
+    for (const k of ['day', 'days3', 'monthDay', 'deposit'] as const) {
+      if (found[k] !== m[k]) return `xetotxuanhanh: ${m.page} ${k} — the research says ${found[k]}, this module says ${m[k]}`
+    }
+  }
+  const extra = r!.models!.find((x) => !mine.some((m) => m.page === x.page))
+  return extra ? `xetotxuanhanh: ${extra.page} is in the research and in no listing` : null
+}
+
 // ── THE PARTNERS AND THEIR ROWS ────────────────────────────────────────────────────────────────────────────────────────────
 
 export type MotoPartner = {
@@ -733,6 +868,18 @@ export const MOTO_PARTNERS: readonly MotoPartner[] = [
     // Nguyễn Hữu Hào street, Khánh Hội (photon, read 2026-12-25).
     pin: { lat: 10.76125, lng: 106.70126 },
     research: 'dung',
+  },
+  {
+    handle: 'xetotxuanhanh',
+    name: 'Xe Tốt Xuân Hạnh',
+    email: 'support+xetotxuanhanh@eno.vn',
+    // Its Contact page: "95/38 Nguyễn Văn Trỗi, phường Phú Nhuận, TP. Hồ Chí Minh" (read 2026-12-29). Its second shop is in Nha Trang.
+    address: '95/38 Nguyễn Văn Trỗi, Phường Phú Nhuận, Thành phố Hồ Chí Minh',
+    city: 'Hồ Chí Minh',
+    district: 'Phú Nhuận',
+    // Nguyễn Văn Trỗi street, Phú Nhuận (photon, read 2026-12-29).
+    pin: { lat: 10.7952, lng: 106.67602 },
+    research: 'xuanhanh',
   },
 ]
 
@@ -846,6 +993,18 @@ export function stageDungBike(b: DungBike, fx: Fx): MotoPartnerRow {
     price: usdToVnd(b.dayUsd, fx.vndPerUsd), period: 'daily', periods: b.monthUsd ? ['daily', 'monthly'] : ['daily'],
     subcategorySlug: 'motorbike-rental', transmission: b.gears === 'automatic' ? 'automatic' : 'manual',
     words: [b.name, 'thuê xe máy motorbike scooter rental one way một chiều phượt', ...(b.cc <= 50 ? ['không cần bằng lái no licence'] : [])],
+  })
+}
+
+/** One Xe Tốt Xuân Hạnh listing row, priced at its first model's day (the 1-2 day price, the cheapest model's). */
+export function stageXuanHanhListing(l: XuanHanhListing): MotoPartnerRow {
+  const p = motoPartner('xetotxuanhanh')!
+  return row(p, {
+    slug: l.slug, title: xuanhanhTitle(l, 'en'), titleVi: xuanhanhTitle(l, 'vi'),
+    description: xuanhanhDescription(l, 'en'), descriptionVi: xuanhanhDescription(l, 'vi'),
+    price: l.models[0].day, period: 'daily', periods: ['daily', 'monthly'],
+    subcategorySlug: 'motorbike-rental', transmission: l.gears === 'automatic' ? 'automatic' : 'manual',
+    words: [...l.models.map((m) => m.name), 'thuê xe máy motorbike scooter rental sân bay Tân Sơn Nhất airport', ...(l.licence === 'none' ? ['không cần bằng lái no licence'] : [])],
   })
 }
 
