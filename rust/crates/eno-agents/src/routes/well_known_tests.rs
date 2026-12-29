@@ -17,8 +17,8 @@ use super::*;
 use crate::routes as all;
 
 const CARD_TYPE: &str = "application/mcp-server-card+json";
-/// Their documents come from units that are not ported.
-const WAITING: [&str; 3] = [
+/// Their documents come from other units.
+const FROM_OTHERS: [&str; 3] = [
     "/api/well-known/agent-card",
     "/api/well-known/ai-catalog",
     "/api/well-known/ucp",
@@ -137,10 +137,10 @@ async fn assert_is(response: Response, row: &Value, bodies: &[String]) {
     assert_eq!(body, bodies[expected], "{about}");
 }
 
-async fn compare(wanted: impl Fn(&str) -> bool) -> usize {
+async fn compare() -> usize {
     let bodies = bodies();
     let mut compared = 0;
-    for row in rows().iter().filter(|row| wanted(text(&row["path"]))) {
+    for row in &rows() {
         let router = every_route().with_state(cx(config_of(row)));
         let (method, path) = (text(&row["method"]), text(&row["path"]));
         let response = ask(&router, method, path, sent(row)).await;
@@ -152,25 +152,18 @@ async fn compare(wanted: impl Fn(&str) -> bool) -> usize {
 
 #[tokio::test]
 async fn every_answer_is_that_of_the_typescript() {
-    let compared = compare(|path| !WAITING.contains(&path)).await;
-    assert!(compared > 100, "{compared}");
+    let compared = compare().await;
+    assert!(compared > 118, "{compared}");
 }
 
+/// Three routes with TypeScript's own card, tool names and profile.
 #[tokio::test]
-#[ignore = "needs agent_card (shared:lib/a2a#1), all_tool_descriptors (shared:lib/mcp#1) and ucp_profile (shared:lib/ucp#1), not ported"]
-async fn the_three_that_wait_for_other_units() {
-    let compared = compare(|path| WAITING.contains(&path)).await;
-    assert!(compared >= 18, "{compared}");
-}
-
-/// The part of those three that is written here, with TypeScript's own card, tool names and profile.
-#[tokio::test]
-async fn the_three_that_wait_answer_as_typescript_around_their_documents() {
+async fn three_answer_as_typescript_around_their_documents() {
     let bodies = bodies();
     let mut compared = 0;
     for row in rows()
         .iter()
-        .filter(|r| WAITING.contains(&text(&r["path"])))
+        .filter(|r| FROM_OTHERS.contains(&text(&r["path"])))
     {
         // A 304 has no body: the card is then the one of the same site address.
         let full = rows().into_iter().find(|other| {
