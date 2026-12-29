@@ -370,7 +370,7 @@ probe_has = '"listings":\[\{"id":'
 [[group]]
 name = "search-resolve"
 owner = "group-j2"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/search/resolve"]
 probe = "/api/search/resolve?q=samsung"
@@ -380,7 +380,7 @@ probe_has = '^\{"brand":"samsung",'
 [[group]]
 name = "search-trending"
 owner = "group-j2"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/search/trending"]
 probe = "/api/search/trending"
@@ -1043,7 +1043,7 @@ paths = ["/api/track/rental-journey"]
 [[group]]
 name = "listing-view"
 owner = "group-j2"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/listings/{id}/view"]
 
@@ -1051,7 +1051,7 @@ paths = ["/api/listings/{id}/view"]
 [[group]]
 name = "search-log"
 owner = "group-j2"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/search/trending"]
 
