@@ -39,7 +39,7 @@ use eno_oauth::auth::{ApiAuth, listing_owned_by};
 use eno_oauth::protected_resource::Site;
 use eno_oauth::publish_blocked_message::publish_blocked_api_message;
 use eno_partner::webhook_endpoints::{
-    BadEvents, MAX_HOOKS_PER_SHOP, WEBHOOK_EVENTS, create_webhook_endpoint, is_safe_url,
+    BadEvents, Door, MAX_HOOKS_PER_SHOP, WEBHOOK_EVENTS, create_webhook_endpoint, is_safe_url,
     webhook_events,
 };
 use eno_send::webhooks::{ListingEvent, dispatch_listing_events_batch, generate_webhook_secret};
@@ -1623,8 +1623,8 @@ async fn register_webhook(
         return Err(invalid("url must be a public HTTPS endpoint."));
     }
     let secret = generate_webhook_secret();
-    let Some(hook) = create_webhook_endpoint(&cx.db, &auth.seller_id, &url, events, secret).await?
-    else {
+    let door = Door::Key(&auth.key_id);
+    let Some(hook) = create_webhook_endpoint(&cx.db, door, &url, events, secret).await? else {
         return Err(refuse(
             "limit_reached",
             format!("A shop may register at most {MAX_HOOKS_PER_SHOP} webhooks."),
@@ -1636,7 +1636,7 @@ async fn register_webhook(
         "id": hook.id,
         "url": hook.url,
         "events": events_out(&hook.id, &hook.events),
-        "enabled": hook.enabled,
+        "enabled": true,
         "created_at": hook.created_at,
         "secret_page": page,
     } }))

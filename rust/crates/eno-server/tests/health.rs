@@ -308,7 +308,9 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
             (name == "ENO_RS_DATABASE_URL").then(|| "postgres://eno_rust@127.0.0.1:1/x".to_owned())
         });
         let half = app(guard(), pilot(with(missing, "")).unwrap(), db.unwrap()).unwrap();
-        let writes = OWN_WRITES.iter().map(|(path, ..)| *path);
+        let shop = SHOP_WRITES.iter().map(|(path, ..)| *path);
+        let shop = shop.filter(|path| !path.starts_with("/api/v1/"));
+        let writes = OWN_WRITES.iter().map(|(path, ..)| *path).chain(shop);
         for path in paths.iter().map(|(path, ..)| *path).chain(writes) {
             let there = ask(half.clone(), "PROBE", path).await;
             assert_eq!(there.status(), StatusCode::NOT_FOUND, "{path}");
@@ -316,6 +318,49 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
         let still = ask(half, "PROBE", "/api/translate").await;
         assert_eq!(still.status(), StatusCode::METHOD_NOT_ALLOWED);
     }
+}
+
+/// What a shop changes about its keys and webhooks: the methods of the address, one that writes, and what a guest reads.
+const SHOP_WRITES: [(&str, &str, &str, u16); 6] = [
+    ("/api/webhooks", "GET, HEAD, OPTIONS, POST", "POST", 403),
+    // Its GET shows a secret, and is Next's.
+    (
+        "/api/webhooks/{id}",
+        "DELETE, OPTIONS, PATCH",
+        "DELETE",
+        404,
+    ),
+    ("/api/keys", "GET, HEAD, OPTIONS, POST", "POST", 403),
+    ("/api/keys/{id}", "DELETE, OPTIONS", "DELETE", 403),
+    ("/api/v1/webhooks", "GET, HEAD, OPTIONS, POST", "POST", 401),
+    ("/api/v1/webhooks/{id}", "DELETE, OPTIONS", "DELETE", 401),
+];
+
+/// Another website is refused before the route runs, and a guest before anything is written.
+#[tokio::test]
+async fn a_write_of_a_shop_is_guarded_and_refuses_a_guest() {
+    let app = everything();
+    for (path, allow, method, guest) in SHOP_WRITES {
+        for asked in ["OPTIONS", "PROBE"] {
+            let answer = ask(app.clone(), asked, path).await;
+            assert_eq!(answer.headers()["allow"], allow, "{asked} {path}");
+        }
+        let foreign = Request::builder().method(method).uri(path);
+        let foreign = foreign
+            .header("host", "eno.vn")
+            .header("origin", "https://probe.invalid")
+            .body(Body::empty());
+        let answer = app.clone().oneshot(foreign.unwrap()).await.unwrap();
+        assert_eq!(answer.status(), StatusCode::FORBIDDEN, "{path}");
+        assert!(!answer.headers().contains_key("x-request-id"), "{path}");
+        let answer = ask(app.clone(), method, path).await;
+        assert_eq!(answer.status(), guest, "{path}");
+        if !path.starts_with("/api/v1/") {
+            assert_eq!(answer.headers()["cache-control"], "private, no-store");
+        }
+    }
+    let whatsapp = ask(app, "PROBE", "/api/webhooks/whatsapp").await;
+    assert_eq!(whatsapp.headers()["allow"], "DELETE, OPTIONS, PATCH");
 }
 
 /// A key's reads save when it was last used, so they have a switch of their own.
@@ -672,7 +717,8 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch";
     let app = everything();
     for path in ported() {
-        if WRITES.contains(&path) || OWN_WRITES.iter().any(|(own, ..)| *own == path) {
+        let mut own = OWN_WRITES.iter().chain(&SHOP_WRITES);
+        if WRITES.contains(&path) || own.any(|(own, ..)| *own == path) {
             continue;
         }
         // The root of the partner API gives every other method a 404 of its own.

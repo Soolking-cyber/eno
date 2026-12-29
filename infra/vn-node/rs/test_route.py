@@ -74,6 +74,16 @@ paths = ["/api/v1/shop"]
 probe = "/api/v1/shop"
 probe_status = 401
 probe_has = "Invalid or revoked"
+
+[[group]]
+name = "shut"
+owner = "test"
+on = true
+methods = ["GET"]
+paths = ["/api/shut"]
+probe = "/api/shut"
+probe_status = 403
+probe_has = "business_only"
 """
 
 # Next or Rust: the same answer but for `x-stub`. Every request is written down as it arrived.
@@ -92,7 +102,7 @@ class H(socketserver.StreamRequestHandler):
         with open(log, "a") as f: f.write(json.dumps([name, method, path, headers, len(body)]) + "\n")
         if method == "PROBE":
             # As axum does for a path it has.
-            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD", "/api/v1/shop": "GET,HEAD"}.get(path)
+            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD", "/api/v1/shop": "GET,HEAD", "/api/shut": "GET,HEAD"}.get(path)
             if os.path.exists(log + "." + name + ".read-only"): allow = "GET,HEAD"
             if os.path.exists(log + "." + name + ".no-x") and path.endswith("/x"): allow = None
             if headers.get("x-eno-edge") != "''' + SECRET + r'''" or not allow: self.wfile.write(b"HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\n\r\n")
@@ -112,9 +122,13 @@ class H(socketserver.StreamRequestHandler):
         elif path == "/api/hang" and name != "next": return
         elif os.path.exists(log + "." + name + ".404"): status = "404 Not Found"
         if path == "/api/v1/shop" and status == "200 OK": status = "401 Unauthorized"
+        # The route's own 403, which the guard's hides.
+        guarded = status == "403 Forbidden"
+        if path == "/api/shut" and status == "200 OK": status = "403 Forbidden"
         if trouble[:1].isdigit() and status == "200 OK": status = trouble + " Trouble"
         text = name
         if path == "/api/v1/shop": text = "Invalid or revoked API key." if headers.get("authorization", "") == "Bearer eno_live_" + "0" * 32 else "Missing API key."
+        if path == "/api/shut" and not guarded: text = "business_only"
         if path == "/api/picky" and "x-real-ip" in headers and os.path.exists(log + "." + name + ".picky-nginx"): text = open(log + "." + name + ".picky-nginx").read()
         elif path == "/api/picky" and os.path.exists(log + "." + name + ".picky"): text = open(log + "." + name + ".picky").read()
         extra = text.partition("|")[0] + "\\r\\n" if "|" in text else ""
@@ -1303,6 +1317,11 @@ class Route(unittest.TestCase):
         self.switch("on", "partner")
         self.assertEqual(self.on(), "partner")
 
+    def test_a_guest_may_be_refused_with_403(self):
+        # Asked as a visitor of the site: a stranger would only hear the guard.
+        self.switch("on", "shut")
+        self.assertEqual(self.on(), "shut")
+
     def test_a_probe_must_find_what_the_group_says(self):
         picky, through = self.dir / "requests.rust-a.picky", self.dir / "requests.rust-a.picky-nginx"
         for wrong in ('{"good": false}', "X-Count: 0|{}", "", '{"x-count: 0": 1}'):
@@ -1580,6 +1599,7 @@ class Routes(unittest.TestCase):
         guest = good.replace(asks, asks + '\nprobe_status = 401\nprobe_has = "auth"')
         self.assertEqual(self.tool("probes", "demo", routes=guest).stdout.splitlines()[0], "GET /api/demo?probe=1 401 auth")
         self.assertEqual(self.tool("probes", "demo", routes=guest.replace("401", "405")).stdout.splitlines()[0], "GET /api/demo?probe=1 405 auth")
+        self.assertEqual(self.tool("probes", "demo", routes=guest.replace("401", "403")).stdout.splitlines()[0], "GET /api/demo?probe=1 403 auth")
         for wrong in (guest.replace("401", "500"), guest.replace("401", '"401"'), guest.replace('probe_has = "auth"', "")):
             with self.subTest(wrong):
                 self.assertIn("`probe_status` is 401", self.tool("list", routes=wrong).stderr)

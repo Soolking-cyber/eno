@@ -35,7 +35,7 @@ async fn remove(
     // Postgres holds no NUL, and an address that is no text names nothing.
     let id = id.ok().map(|Path(id)| id).filter(|id| !id.contains('\0'));
     let removed = match id {
-        Some(id) => delete(&grants.db, &id, &auth.seller_id).await,
+        Some(id) => delete(&grants.db, id, auth.key_id.clone()).await,
         None => Ok(false),
     };
     let answer = removed.map(|removed| {
@@ -49,17 +49,13 @@ async fn remove(
     or_500(answer, "v1.webhooks.delete")
 }
 
-async fn delete(db: &Db, id: &str, shop: &str) -> Result<bool, DbError> {
-    let (own, id, shop) = (db.clone(), id.to_owned(), shop.to_owned());
+/// By a function of `scripts/rust-login-partner-writes.sql`, which finds the shop by the key.
+async fn delete(db: &Db, id: String, key: String) -> Result<bool, DbError> {
+    let own = db.clone();
     // It goes on if the partner hangs up.
     db.run_to_end(async move {
-        let done =
-            sqlx::query(r#"DELETE FROM "WebhookEndpoint" WHERE id = $1 AND "sellerId" = $2"#)
-                .bind(id)
-                .bind(shop)
-                .execute(own.one_write())
-                .await?;
-        Ok(done.rows_affected() > 0)
+        let end = sqlx::query_scalar("SELECT public.webhook_end_by_key($1, $2)");
+        Ok(end.bind(key).bind(id).fetch_one(own.one_write()).await?)
     })
     .await
 }

@@ -1548,6 +1548,52 @@
    "src/lib/user-blocks.ts": "8ee304bd440258d4"
   }
  },
+ "/api/webhooks": {
+  "rust": "rust/crates/eno-partner/src/routes/webhooks.rs",
+  "files": {
+   "src/app/api/webhooks/route.ts": "516a5966803a55f4",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/webhook-endpoints.ts": "0ac2f1a21f85cf15",
+   "src/lib/webhooks.ts": "7ab3e3202802e39f"
+  }
+ },
+ "/api/webhooks/{id}": {
+  "rust": "rust/crates/eno-partner/src/routes/webhooks_id.rs",
+  "files": {
+   "src/app/api/webhooks/[id]/route.ts": "dd3fad01b94a8b90",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/webhook-owner.ts": "e1080894095c4100",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/keys": {
+  "rust": "rust/crates/eno-partner/src/routes/keys.rs",
+  "files": {
+   "src/app/api/keys/route.ts": "1cc35a875e2557b0",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/oauth-grant.ts": "5c7bbf9aba9b85e0",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/keys/{id}": {
+  "rust": "rust/crates/eno-partner/src/routes/keys_id.rs",
+  "files": {
+   "src/app/api/keys/[id]/route.ts": "0f2cbc0feb10e12e",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
  "/api/v1/sandbox/openapi.json": {"rust":"rust/crates/eno-partner/src/routes/v1_sandbox_openapi_json.rs","files":{"src/app/api/v1/sandbox/openapi.json/route.ts":"232e4becc989827e"}},
  "/api/v1/shop": {
   "rust": "rust/crates/eno-partner/src/routes/v1_shop.rs",
@@ -1564,6 +1610,19 @@
   "rust": "rust/crates/eno-partner/src/routes/v1_webhooks.rs",
   "files": {
    "src/app/api/v1/webhooks/route.ts": "896c95c1b1286a6f",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/webhook-endpoints.ts": "0ac2f1a21f85cf15",
+   "src/lib/webhooks.ts": "7ab3e3202802e39f"
+  }
+ },
+ "/api/v1/webhooks/{id}": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_webhooks_id.rs",
+  "files": {
+   "src/app/api/v1/webhooks/[id]/route.ts": "c69c678e5b9e6370",
    "src/lib/api/auth.ts": "eaccf60759e66e72",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",

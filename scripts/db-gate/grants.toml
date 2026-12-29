@@ -112,6 +112,17 @@ functions = [
   "drop_cover_number(text)",
   "set_price_badges()",
   "sweep_sign_in_records()",
+  # What a shop changes about its keys and webhooks (scripts/rust-login-partner-writes.sql): by a key that may write, or by a person whose session
+  # the auth server still has. None of them shows a secret that is stored.
+  "webhook_add_by_key(text, text, text, text, text)",
+  "webhook_end_by_key(text, text)",
+  "own_webhooks(uuid, uuid)",
+  "own_webhook_add(uuid, uuid, text, text, text, text)",
+  "own_webhook_switch(uuid, uuid, text, boolean)",
+  "own_webhook_end(uuid, uuid, text)",
+  "own_api_keys(uuid, uuid)",
+  "own_api_key_add(uuid, uuid, text, text, text, text, text)",
+  "own_api_key_end(uuid, uuid, text)",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.

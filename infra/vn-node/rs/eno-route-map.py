@@ -100,8 +100,8 @@ def check(group):
             re.compile(has)
         except re.error as error:
             raise Refused(f"{name}: `probe_has` {has!r} is no expression: {error}")
-    if "probe_status" in group and (group["probe_status"] not in (401, 405) or probe is None or has is None):
-        raise Refused(f"{name}: `probe_status` is 401, the refusal of a guest, or 405, of a GET, beside a probe and the words of `probe_has`; without it 200")
+    if "probe_status" in group and (group["probe_status"] not in (401, 403, 405) or probe is None or has is None):
+        raise Refused(f"{name}: `probe_status` is 401 or 403, the refusal of a guest, or 405, of a GET, beside a probe and the words of `probe_has`; without it 200")
     if not probes(group):
         raise Refused(f"{name}: no request could prove that a switch worked")
 

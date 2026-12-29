@@ -225,6 +225,7 @@ async fn a_key_reads_its_own_shop() {
     assert_eq!((&today["views"], &today["leads"]), (&json!(3), &json!(1)));
     the_tools_of_an_agent(&on).await;
     a_missing_scope(&on).await;
+    a_key_changes_the_webhooks_of_its_shop(&on).await;
     the_last_use_is_noted(&on).await;
     each_right_is_needed(&on).await;
     what_the_login_itself_may_ask().await;
@@ -390,6 +391,101 @@ async fn the_tools_of_an_agent(on: &Router) {
         .collect();
     // The last use of the key, and the limiter's rows.
     assert_eq!(changed, ["ApiKey", "rl_window"]);
+}
+
+async fn change(on: &Router, method: &str, path: &str, letter: &str, body: Value) -> Answer {
+    let request = Request::builder().method(method).uri(path);
+    let key = format!("Bearer {}", key(letter));
+    send(on, request, Some(&key), Body::from(body.to_string())).await
+}
+
+async fn webhooks_left() -> Vec<String> {
+    let mut owner = common::owner().await;
+    let sql = r#"SELECT "sellerId" || ' ' || url || ' ' || events || ' ' || enabled FROM "WebhookEndpoint" WHERE "sellerId" LIKE 'part-%' ORDER BY 1"#;
+    let left = sqlx::query_scalar(sql).fetch_all(&mut owner).await;
+    left.expect("webhooks")
+}
+
+async fn a_key_changes_the_webhooks_of_its_shop(on: &Router) {
+    const PATH: &str = "/api/v1/webhooks";
+    let before = webhooks_left().await;
+    // No name to look up.
+    let wanted = json!({ "url": "https://8.8.8.8/hook", "events": "listing.created" });
+    let one = "/api/v1/webhooks/part-alpha-hook";
+    // Its scopes only read; a revoked one; one that nobody has.
+    for (letter, status) in [("a", 403), ("A", 401), ("z", 401)] {
+        for (method, path) in [("POST", PATH), ("DELETE", one)] {
+            let answer = change(on, method, path, letter, wanted.clone()).await;
+            assert_eq!(answer.status, status, "{method} {letter}: {}", answer.body);
+        }
+    }
+    let scopes = |scopes: &str| {
+        [format!(
+            r#"UPDATE "ApiKey" SET scopes = '{scopes}' WHERE id LIKE 'part-%-key'"#
+        )]
+    };
+    run(scopes("listings:read listings:write")).await;
+    for (body, code) in [
+        (json!({}), "invalid_input"),
+        (json!({ "url": "https://10.0.0.1/" }), "invalid_input"),
+        (
+            json!({ "url": "https://8.8.8.8/", "events": ["x"] }),
+            "invalid_input",
+        ),
+        (
+            json!({ "url": "https://8.8.8.8/", "pad": "x".repeat(70_000) }),
+            "bad_request",
+        ),
+    ] {
+        let answer = change(on, "POST", PATH, "a", body).await;
+        assert!(answer.body.contains(code), "{code}: {}", answer.body);
+    }
+    // An access token is Next's to check, before anything is read.
+    for (method, path) in [("POST", PATH), ("DELETE", one)] {
+        let request = Request::builder().method(method).uri(path);
+        let handed = send(on, request, Some("Bearer aaaa.bbbb"), Body::empty()).await;
+        assert!(handed.headers.contains_key("x-accel-redirect"), "{method}");
+    }
+    assert_eq!(webhooks_left().await, before);
+
+    let made = change(on, "POST", PATH, "a", wanted.clone()).await;
+    assert_eq!(made.status, 201, "{}", made.body);
+    let made: Value = serde_json::from_str(&made.body).expect("json");
+    let mut with = before.clone();
+    with.push("part-alpha https://8.8.8.8/hook listing.created true".to_owned());
+    with.sort();
+    assert_eq!(webhooks_left().await, with);
+    let id = made["webhook"]["id"].as_str().expect("id");
+    let path = format!("{PATH}/{id}");
+    let other = change(on, "DELETE", &path, "b", Value::Null).await;
+    assert_eq!(other.status, 404, "{}", other.body);
+    let mut owner = common::owner().await;
+    for (right, method, path) in [
+        (
+            "webhook_add_by_key(text, text, text, text, text)",
+            "POST",
+            PATH,
+        ),
+        ("webhook_end_by_key(text, text)", "DELETE", &*path),
+    ] {
+        let taken = format!("REVOKE EXECUTE ON FUNCTION public.{right} FROM eno_rust");
+        owner.execute(AssertSqlSafe(taken)).await.expect("revoke");
+        let without = change(on, method, path, "a", wanted.clone()).await;
+        let back = format!("GRANT EXECUTE ON FUNCTION public.{right} TO eno_rust");
+        owner.execute(AssertSqlSafe(back)).await.expect("grant");
+        assert_eq!(without.status, 500, "{right}");
+    }
+    assert_eq!(webhooks_left().await, with);
+    assert_eq!(
+        change(on, "DELETE", &path, "a", Value::Null).await.status,
+        200
+    );
+    assert_eq!(
+        change(on, "DELETE", &path, "a", Value::Null).await.status,
+        404
+    );
+    assert_eq!(webhooks_left().await, before);
+    run(scopes(ALL_SCOPES)).await;
 }
 
 async fn a_missing_scope(on: &Router) {

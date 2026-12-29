@@ -2,7 +2,7 @@
 //!
 //! Behind a switch of its own, `ENO_RS_PARTNER_KEYS=on`, because a call saves more than a counter: `ApiKey.lastUsedAt`, which the owner sees
 //! in the dashboard. Without it none of `/api/v1` is mounted, `eno-route.sh on` refuses its groups, and `/api/mcp` hands every caller with a
-//! credential on to Next. What writes stays with Next.
+//! credential on to Next. Of what a key writes only its webhooks are here; the rest stays with Next.
 
 use std::sync::Arc;
 
@@ -57,7 +57,7 @@ impl PartnerReads {
     pub(crate) fn routes(self, db: &Db) -> Result<Router, String> {
         use eno_partner::routes::{
             v1_analytics_listings, v1_analytics_summary, v1_listings, v1_listings_id, v1_shop,
-            v1_webhooks,
+            v1_webhooks, v1_webhooks_id,
         };
 
         let cx = Cx {
@@ -70,7 +70,8 @@ impl PartnerReads {
         };
         Ok(Router::new()
             .merge(v1_shop::reads())
-            .merge(v1_webhooks::reads())
+            .merge(v1_webhooks::routes())
+            .merge(v1_webhooks_id::routes())
             .merge(v1_listings::reads())
             .merge(v1_listings_id::reads())
             // Next's own routes beside `{id}`, which only write.

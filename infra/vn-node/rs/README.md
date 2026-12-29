@@ -121,6 +121,12 @@ What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KE
 routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
 `scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.
 
+What a shop changes about its API keys and webhooks: `partner-webhooks-add` and `partner-webhooks-end` by a key, with the reads of a key and under
+the same switch; `shop-webhooks`, `shop-webhook-change`, `shop-keys` and `shop-keys-end` in the dashboard, with the reads of a signed-in person.
+Before the first `on`: `scripts/rust-login-partner-writes.sql`, run as `postgres` after `rust-login-own-rows.sql` and
+`rust-login-partner-keys.sql`, and then `role.mjs --apply`. Nothing follows these writes, neither a message nor a purge, so each group can be
+switched alone, back too. The page that shows the secret of a webhook stays with Next.
+
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.
 

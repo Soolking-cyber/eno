@@ -1,6 +1,6 @@
 //! What a signed-in person reads about themselves: the bell, the inbox and its number, the account, the dashboard, the saved listings. And the
 //! first of what they write: saving a listing, the bell, the price alerts, a word to eno, the choice in the cookie card, in a chat all but its
-//! messages, a report.
+//! messages, a report, the API keys and webhooks of their shop.
 //!
 //! A session stays with Next: who asks is said by `eno_session::admin::Caller`, once for each request. Of a person nothing stays in memory
 //! but that the session was still on, for half a minute, and every answer names itself private. What a write sets off on a person's devices
@@ -108,6 +108,7 @@ impl OwnReads {
             conversations_id_typing, conversations_unread, report, report_appeal,
         };
         use eno_listings::routes::{saved_listings, saved_listings_price_alerts};
+        use eno_partner::routes::{keys, keys_id, webhooks, webhooks_id};
 
         // Anywhere else it answers 204 and records nothing, and a choice that nobody recorded cannot be made good.
         let live = self.config.get("NODE_ENV") == Some("production");
@@ -142,6 +143,10 @@ impl OwnReads {
             .merge(report::routes())
             .merge(report_appeal::routes())
             .merge(consent)
+            .merge(webhooks::routes())
+            .merge(webhooks_id::changes())
+            .merge(keys::routes())
+            .merge(keys_id::routes())
             .layer(map_response(kept_by_nobody))
             .with_state(cx)
     }
