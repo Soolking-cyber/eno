@@ -144,10 +144,6 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/v1/analytics/listings': { route: 'api/v1/analytics/listings', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_listings.rs`, only: [...KEYS, 'src/lib/api/pagination.ts', 'src/lib/listing-analytics.ts', 'src/lib/listing-removed.ts'] },
   '/api/mcp': { route: 'api/mcp', rust: `${AGENTS}/mcp.rs`, only: MCP },
   '/api/mcp/search': { route: 'api/mcp/search', rust: `${AGENTS}/mcp_search.rs`, only: [...MCP_SEARCH, 'src/lib/mcp/read-capped.ts'] },
-  // Uploads. `only`: the account code, and the notices and publishing behind src/lib/enforcement.ts.
-  '/api/upload': { route: 'api/upload', rust: `${CRATES}/eno-account/src/routes/upload.rs`, only: [...WHO, ...FILES, ...['ai-guard', 'ai/claude-first', 'client-ip', 'edition', 'edition-scope', 'gemini', 'gemini-model', 'image-owner', 'listing-image', 'listing-photo-check', 'listing-photo-desk', 'listing-photo-hooks', 'listing-photo-refusal', 'listing-photo-verdict', 'review-seat-accounts', 'sharp-lazy', 'trips/dm-thread', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
-  '/api/upload/video/sign': { route: 'api/upload/video/sign', rust: `${CRATES}/eno-account/src/routes/upload_video_sign.rs`, only: [...WHO, ...FILES, 'src/lib/enforcement.ts', 'src/lib/enforcement-machine.ts'] },
-  '/api/upload/video/complete': { route: 'api/upload/video/complete', rust: `${CRATES}/eno-account/src/routes/upload_video_complete.rs`, only: [...WHO, ...FILES] },
   // Teachers, schools and the search of the assistants.
   '/ask': { route: 'ask', rust: `${AGENTS}/ask.rs`, only: [...MCP_SEARCH, 'src/lib/agent-search-intent.ts', 'src/lib/nlweb.ts'] },
   '/api/schools/state': { route: 'api/schools/state', rust: `${SCHOOLS}/state.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['schools/constants', 'schools/queries'].map((name) => `src/lib/${name}.ts`)] },
