@@ -154,7 +154,6 @@ export const CONSTANT_SQL = {
   'rust/crates/eno-base/src/teach_guides_registry.rs': { count: 3, seal: '118c2a2a6da3', why: 'no SQL: texts of rust/contract kept for the life of the process' },
   'rust/crates/eno-browse/src/routes/sellers_id.rs': { count: 1, seal: '830071d8fb67', why: 'a push on a list' },
   'rust/crates/eno-browse/src/routes/sellers_id_reviews.rs': { count: 3, seal: '3774c2ae7978', why: 'the constants SALE_FACTS_COLUMNS and STAR_REVIEWS_SQL beside literals' },
-  'rust/crates/eno-chat/src/routes/conversations_id.rs': { count: 1, seal: '2cfa80e27b10', why: 'the constant SALE_FACTS_COLUMNS beside literals' },
   'rust/crates/eno-concierge/src/routes/ai_concierge.rs': { count: 2, seal: '8136e25d40b2', why: 'two column names, literals of the callers in that file, and three literal orders' },
   'rust/crates/eno-imports/src/affiliate_night.rs': { count: 3, seal: '3774c2ae7978', why: 'the column is `id` or `name`; the conditions are constants' },
   'rust/crates/eno-imports/src/affiliate_price_refresh.rs': { count: 1, seal: 'dee86a3b1e41', why: 'a literal statement and the licence rule without parameters of eno-trust' },

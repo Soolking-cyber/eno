@@ -13,12 +13,10 @@ import { after } from 'next/server'
 import { maybeSendPartnerWelcome } from '@/lib/partner-welcome'
 import { db } from '@/lib/db'
 import { threadHoldsDeal, threadHoldsDealTx } from '@/lib/service-deal-server'
-import { pickLocale } from '@/lib/admin-macros'
 import { ApiError, route } from '@/lib/api/handler'
 import { blockedConversationIds, isBlockedBetween } from '@/lib/user-blocks'
 import { refuseObjectionable } from '@/lib/ugc-filter'
 import { insertMessage, type SendOpts, type SerializedMessage } from '@/lib/messages'
-import { sendPushToProfile } from '@/lib/push'
 import { rateLimit } from '@/lib/ratelimit'
 import { conversationGate } from '@/lib/enforcement'
 import { maskEmailHandle } from '@/lib/utils'
@@ -29,6 +27,7 @@ import { VISA_SUBCATEGORY_SLUG, takesOffers, offerlessType } from '@/lib/taxonom
 import { safeAffiliateUrl } from '@/lib/affiliate-qr'
 import { startVisaDmFlow } from '@/lib/visa/dm-flow'
 import { cutText } from '@/lib/feed-text'
+import { tellFirstLead } from '@/lib/first-lead'
 import { AGENT_NEW_THREADS_PER_DAY, AI_PREFIX, ENO_DESK_SELLER_IDS, agentTextProblem } from '@/lib/agent-text'
 import { IOS_APP_UNAVAILABLE, iosHideVisaFor } from '@/lib/ios-hide-visa'
 import { isEVisaProductListing } from '@/lib/evisa-listing'
@@ -678,37 +677,12 @@ export const POST = route(
       select: { id: true },
     })
     const message = await deliverFirstMessage({ id: convo.id, buyerProfileId: profile.id, sellerProfileId, listingId })
-    // First-lead milestone: if THIS brand-new thread is the listing's first-ever
-    // conversation, celebrate it once for the seller (bell + best-effort push).
-    // Out of the hot path (after the response flushes), fail-quiet by design —
-    // one thread per buyer per listing, so "count === 1" means exactly this one.
+    // Out of the hot path (after the response flushes).
     // ⛔ A TEACHER IS A PERSON, NOT A LISTING (2026-10-07): "First interested buyer!" was the wrong copy for them — and
     // a teacher listing never reaches this create (openTeacherThread above rings the teacher instead).
     if (sellerProfileId) {
-      const newConvoId = convo.id
-      const listingTitle = listing.title
-      after(async () => {
-        try {
-          const threads = await db.conversation.findMany({ where: { listingId }, select: { id: true }, take: 2 })
-          if (threads.length !== 1) return
-          const title = 'First interested buyer!'
-          const body = `"${cutText(listingTitle, 80)}" just got its first message — reply quickly to keep them.`
-          await db.notification.create({
-            data: { recipientId: sellerProfileId, type: 'milestone', title, body, conversationId: newConvoId, listingId },
-          })
-          // The push in the seller's language (the bell row is worded by the bell itself).
-          const seller = await db.profile.findUnique({ where: { id: sellerProfileId }, select: { locale: true } })
-          const vi = pickLocale(seller?.locale) === 'vi'
-          await sendPushToProfile(sellerProfileId, {
-            title: vi ? 'Người mua đầu tiên quan tâm!' : title,
-            body: vi ? `"${cutText(listingTitle, 80)}" vừa nhận tin nhắn đầu tiên — trả lời sớm để giữ khách.` : body,
-            url: `/messages/${newConvoId}`,
-            tag: `convo-${newConvoId}`,
-          })
-        } catch (e) {
-          console.error('[conversations] first-lead milestone', e)
-        }
-      })
+      const begun = { conversationId: convo.id, listingId, listingTitle: listing.title, sellerProfileId }
+      after(() => tellFirstLead(begun))
     }
     return { id: convo.id, created: true, message }
   } catch (e) {

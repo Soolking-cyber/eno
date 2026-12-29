@@ -8,8 +8,9 @@
 #   methods  only these go to Rust. A file's GET can move before its POST.
 #   paths    exact, as a visitor asks for them (`/.well-known/ucp`, not what it is rewritten to). `{id}` is one segment of letters,
 #            digits and `.`, `_`, `~`, `-`; a route of Next's that it would also take (`/api/x/search` beside `/api/x/{id}`) must be in the
-#            same group, unless that route answers none of the group's methods. Any other spelling of an address (`%2e`, `//`, a trailing
-#            slash) stays with Next.
+#            same group or under `except`, unless that route answers none of the group's methods. Any other spelling of an address (`%2e`,
+#            `//`, a trailing slash) stays with Next.
+#   except   plain addresses that a `{id}` of the group would take and that are not its own: another group answers them, or Next.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
 #   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
 #            405 for one that only takes a POST and says so itself.
@@ -405,9 +406,8 @@ probe = "/api/brands/apple/models"
 probe_has = '"models":\[\{"model":'
 
 # --- What a signed-in person reads ---
-# Only the reading: DELETE, POST and every address below these stay with Next, and so does `/api/conversations/{id}`, whose GET marks the
-# thread as read. They need the settings of crates/eno-server/src/own_reads.rs, and in Next the form of /api/internal/session that takes the
-# app's token. Without a session the probe gets the answer of a guest: `probe_status` where that is a refusal. So a probe reads no row: before
+# Only the reading: DELETE, POST and every address below these are groups of their own or stay with Next. They need the settings of
+# crates/eno-server/src/own_reads.rs, and in Next the form of /api/internal/session that takes the app's token. Without a session the probe gets the answer of a guest: `probe_status` where that is a refusal. So a probe reads no row: before
 # `on`, `role.mjs --check` must say that the login has its rights, and the answers to an account must have been compared with Next's.
 [[group]]
 name = "conversations-unread"
@@ -561,7 +561,7 @@ on = true
 methods = ["POST"]
 paths = ["/api/conversations/{id}/typing"]
 
-# Hides a chat from one's own inbox. Its GET, which marks as read, stays with Next.
+# Hides a chat from one's own inbox. Its GET is `thread-read`.
 [[group]]
 name = "conversation-hide"
 owner = "group-5"
@@ -689,6 +689,28 @@ owner = "group-5b"
 on = true
 methods = ["POST"]
 paths = ["/api/conversations/{id}/messages"]
+
+# An open chat, asked again every 15 seconds; opening it marks it as read. A chat with a teacher, with a visa case or with the jobs desk, and a
+# support thread that staff open, are handed on to Next before anything is written: `@eno_rs_to_next`, as above. The probe is a guest's.
+[[group]]
+name = "thread-read"
+owner = "group-5b"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/conversations/{id}"]
+except = ["/api/conversations/unread"]
+probe = "/api/conversations/probe"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# Begins a chat about a listing, or goes on with the one there is. A chat with a teacher, and an offer at a fixed price, are handed on to Next
+# before anything is counted. After `message-send`: the first message of a chat follows the same way.
+[[group]]
+name = "chat-begin"
+owner = "group-5b"
+on = false
+methods = ["POST"]
+paths = ["/api/conversations"]
 
 [[group]]
 name = "reactions"

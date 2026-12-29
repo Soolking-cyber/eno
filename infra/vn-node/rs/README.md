@@ -125,6 +125,11 @@ choice: after its `on`, make one choice and look for its line (`consent.recorded
 message (the greeting of a partner, the bell of a teacher, the relay to WhatsApp) stays with Next, which hears of each message once, after the
 commit. The words of a message and of an addition go through a function that asks for the person's own session.
 
+`thread-read` and `chat-begin` are mounted with them too. Before the first `on` of either: Next with the `began` of `/api/internal/chat`, then
+`scripts/rust-login-threads.sql`, run as `postgres` after the ones above, then `role.mjs --apply`. `eno-route.sh` refuses both while nginx has no
+`@eno_rs_to_next`: chats with teachers, with a visa case or with the jobs desk, a support thread that staff open, and an offer at a fixed price
+are answered by Next. `/api/conversations/unread` is not a chat: `except` in `rust/routes.toml` keeps it with its own group.
+
 What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KEYS=on` beside `NEXT_PUBLIC_APP_URL`; without it the
 routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
 `scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.

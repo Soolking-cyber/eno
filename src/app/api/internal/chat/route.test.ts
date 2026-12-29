@@ -19,6 +19,9 @@ vi.mock('@/lib/whatsapp-bridge', () => ({ whatsappRecipientFor }))
 const sendWhatsAppText = vi.hoisted(() => vi.fn(async () => ({ ok: true })))
 vi.mock('@/lib/whatsapp', () => ({ sendWhatsAppText }))
 
+const tellFirstLead = vi.hoisted(() => vi.fn(async () => {}))
+vi.mock('@/lib/first-lead', () => ({ tellFirstLead }))
+
 import { LISTING_REMOVED } from '@/lib/listing-removed'
 import { POST } from './route'
 
@@ -64,6 +67,27 @@ describe('POST /api/internal/chat', () => {
     findUnique.mockResolvedValue(message)
     expect((await call({ sent: 'm1', before })).status).toBe(200)
     expect(await run()).toEqual(expected)
+  })
+  it('a new thread: the seller hears of it, asked twice, once', async () => {
+    thread.mockResolvedValue({ createdAt: new Date(), sellerProfileId: SELLER, listing: { id: 'l1', title: 'A chair', listingType: 'sell' } })
+    expect((await call({ began: 'c1' })).status).toBe(200)
+    expect(tellFirstLead).not.toHaveBeenCalled()
+    await run()
+    expect((await call({ began: 'c1' })).status).toBe(200)
+    await run()
+    expect(tellFirstLead.mock.calls).toEqual([[{ conversationId: 'c1', listingId: 'l1', listingTitle: 'A chair', sellerProfileId: SELLER }]])
+  })
+  it.each([
+    ['no thread', null],
+    ['an old one', { createdAt: new Date(Date.now() - 600_000), sellerProfileId: SELLER, listing: { id: 'l1', title: 'x', listingType: 'sell' } }],
+    ['a shop without an owner', { createdAt: new Date(), sellerProfileId: null, listing: { id: 'l1', title: 'x', listingType: 'sell' } }],
+    ['a thread without a listing', { createdAt: new Date(), sellerProfileId: SELLER, listing: null }],
+    ['a teacher', { createdAt: new Date(), sellerProfileId: SELLER, listing: { id: 'l1', title: 'x', listingType: 'teacher' } }],
+  ])('tells nobody of %s', async (_, row) => {
+    thread.mockResolvedValue(row)
+    expect((await call({ began: 'c1' })).status).toBe(200)
+    await run()
+    expect(tellFirstLead).not.toHaveBeenCalled()
   })
   it('sends the words of the row to the number that wrote in', async () => {
     findUnique.mockResolvedValue(row({ senderProfileId: SELLER, body: 'our answer' }, null))

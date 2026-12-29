@@ -44,13 +44,13 @@ use eno_core::{
 use eno_db::{BoxFuture, Db, DbError, DbErrorKind, DbTime, TxOptions, Window, cuid, float15};
 use eno_guard::{
     ApiError, ClientIp, ErrorCode, JSON_BODY_CAP, Json, Limit, code, enforce, error_text, exports,
-    only_get, read_json_within,
+    read_json_within,
 };
 use eno_listings::service_deal_server::{thread_holds_deal, thread_holds_deal_tx};
 use eno_messages::{
     messages::{
-        ConvoForSend, PlainKind, SendError, SendOpts, SerializedMessage, insert_message,
-        insert_message_with,
+        ConvoForSend, PlainKind, SendError, SendOpts, SendRefusal, SerializedMessage,
+        insert_message, insert_message_with,
     },
     partner_welcome::maybe_send_partner_welcome,
 };
@@ -73,7 +73,7 @@ use eno_teachers::{
 use eno_trust::{
     enforcement::{GateError, conversation_gate},
     offer_guard::record_fixed_price_offer_attempt,
-    push::{PushDelivery, PushInput, PushText},
+    push::{PushDelivery, PushInput, PushText, by_next},
     trust::record_phone_verified,
     ugc_filter::{UgcSurface, refuse_objectionable},
     user_blocks::{blocked_conversation_ids, is_blocked_between},
@@ -87,6 +87,8 @@ use serde::Serialize;
 use serde_json::Value;
 use sqlx::FromRow;
 use uuid::Uuid;
+
+use super::conversations_id_messages::{follow_up, tell_next};
 
 #[cfg(not(test))]
 use eno_trust::push::send_push_to_profile;
@@ -113,15 +115,10 @@ const WEB_AGENT: &str = "webmcp";
 /// For the work after an answer.
 const AFTER: Duration = Duration::from_secs(15);
 
-pub fn routes() -> Router<Cx> {
-    mount(Arc::default())
-}
-
-/// Only the inbox: opening a thread stays with Next.
-pub fn reads() -> Router<Cx> {
-    let state: Arc<Conversations> = Arc::default();
-    let get = async move |State(cx): State<Cx>, request: Request| read(&state, &cx, request).await;
-    Router::new().route(PATH, only_get(get))
+/// `to_next` hands a request on. Next begins the chats with teachers, whose ladder wants a secret of the site, and answers offers at a fixed
+/// price, which it counts.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    mount(Arc::default(), to_next)
 }
 
 async fn read(state: &Conversations, cx: &Cx, request: Request) -> Response {
@@ -141,15 +138,22 @@ async fn read(state: &Conversations, cx: &Cx, request: Request) -> Response {
     finish(answer, &session, "GET")
 }
 
-fn mount(state: Arc<Conversations>) -> Router<Cx> {
+fn mount(state: Arc<Conversations>, to_next: fn() -> Response) -> Router<Cx> {
     let for_post = state.clone();
     let get = async move |State(cx): State<Cx>, request: Request| read(&state, &cx, request).await;
     let post = async move |State(cx): State<Cx>, request: Request| {
         let Some(session) = for_post.session(&cx, &request) else {
             return ApiError::internal().into_response();
         };
+        if session.needs_a_refresh() {
+            return to_next();
+        }
         let session = session.with_credit(Arc::new(Credit(cx.db.clone())));
         let done = for_post.open_by_person(&cx, &session, request).await;
+        // Nothing else is in that answer, for nginx would keep it beside that of Next.
+        if matches!(done, Err(Refusal::ByNext)) {
+            return to_next();
+        }
         let answer = done.map(|opened| Json(opened).into_response());
         finish(answer, &session, "POST")
     };
@@ -199,6 +203,8 @@ pub enum Refusal {
     Ladder(Standing),
     /// The iPhone app takes no e-Visa applications.
     IosApp,
+    /// Next answers it, and nothing is written or counted yet.
+    ByNext,
     /// For the log; the caller reads `internal_error`.
     Failed(Error),
 }
@@ -210,7 +216,7 @@ impl IntoResponse for Refusal {
             Self::Gate(gate) => (StatusCode::FORBIDDEN, Json(gate)).into_response(),
             Self::Ladder(standing) => teacher_dm_refusal(&standing, DbTime::now()),
             Self::IosApp => error_text(StatusCode::FORBIDDEN, IOS_APP_UNAVAILABLE),
-            Self::Failed(_) => ApiError::internal().into_response(),
+            Self::ByNext | Self::Failed(_) => ApiError::internal().into_response(),
         }
     }
 }
@@ -247,10 +253,11 @@ impl From<ScopeError> for Refusal {
 
 impl From<SendError> for Refusal {
     fn from(error: SendError) -> Self {
-        Self::Failed(match error {
+        match error {
+            SendError::Refused(SendRefusal::NoSession) => ApiError::auth_required().into(),
             SendError::Db(error) => error.into(),
-            other => Error::Other(other.to_string()),
-        })
+            other => Self::Failed(Error::Other(other.to_string())),
+        }
     }
 }
 
@@ -303,6 +310,8 @@ impl fmt::Debug for Conversations {
 /// Who opens a thread, and from where.
 struct Writer {
     me: Uuid,
+    /// The database compares it with those the auth server still has. None: an agent.
+    session: Option<Uuid>,
     email: Option<String>,
     ip: Option<String>,
     user_agent: Option<String>,
@@ -342,14 +351,33 @@ struct Wish {
     offer: Option<f64>,
 }
 
+/// `String(value || '').trim()`
+fn text(body: &Value, key: &str) -> String {
+    let value = body.get(key).filter(|value| truthy(Some(value)));
+    value.map_or_else(String::new, |value| trim(&to_text(Some(value))).to_owned())
+}
+
+/// Whether Next answers this body. Asked before the limit is counted, for Next counts it itself.
+async fn is_for_next(db: &Db, body: &Value) -> Result<bool, DbError> {
+    let id = text(body, "listingId");
+    if id.is_empty() || id.contains('\0') {
+        return Ok(false);
+    }
+    let listing: Option<(String, bool)> =
+        sqlx::query_as(r#"SELECT "listingType", negotiable FROM "Listing" WHERE id = $1"#)
+            .bind(id)
+            .fetch_optional(db)
+            .await?;
+    let amount = to_number(body.get("offerAmount"));
+    Ok(listing.is_some_and(|(kind, negotiable)| {
+        let at_fixed_price = !negotiable && !offerless_type(Some(&kind));
+        kind == TEACHER_LISTING_TYPE || (at_fixed_price && amount.is_finite() && amount > 0.0)
+    }))
+}
+
 impl Wish {
     fn read(body: &Value, email: Option<&str>) -> Result<Self, Refusal> {
-        // `String(value || '').trim()`
-        let text = |key: &str| {
-            let value = body.get(key).filter(|value| truthy(Some(value)));
-            value.map_or_else(String::new, |value| trim(&to_text(Some(value))).to_owned())
-        };
-        let listing_id = text("listingId");
+        let listing_id = text(body, "listingId");
         if listing_id.is_empty() {
             return bad(code!("missing_listing"));
         }
@@ -359,7 +387,7 @@ impl Wish {
             return forbidden();
         }
         let max = if by_agent { MAX_AGENT_TEXT } else { MAX_TEXT };
-        let mut text = cut_text(&text("message"), max);
+        let mut text = cut_text(&text(body, "message"), max);
         if by_agent {
             if text.is_empty() {
                 return bad(code!("empty"));
@@ -372,11 +400,17 @@ impl Wish {
             }
         }
         let is_offer = amount.is_finite() && amount > 0.0;
+        let rounded = number::round(amount);
+        // As for a message in a thread: what rounds to nothing is no offer. ⛔ Without words it opens nothing: the seller would hear of a buyer.
+        if is_offer && rounded <= 0.0 && text.is_empty() {
+            return bad(code!("empty"));
+        }
+        let is_offer = is_offer && rounded > 0.0;
         Ok(Self {
             listing_id,
             by_agent,
             text,
-            offer: is_offer.then(|| number::round(amount).min(MAX_OFFER)),
+            offer: is_offer.then(|| rounded.min(MAX_OFFER)),
         })
     }
 
@@ -417,17 +451,29 @@ impl Conversations {
         session: &admin::Caller,
         request: Request,
     ) -> Result<Opened, Refusal> {
-        let profile = session.profile().await?;
+        let profile = session.account().await?;
         let profile = profile.ok_or(ApiError::auth_required())?;
-        limit(cx, &Caller::Person(profile.id)).await?;
         let ip = request.extensions().get::<ClientIp>();
         let writer = Writer {
             me: profile.id,
+            // ⛔ Never none: that is the way of an agent.
+            session: Some(
+                session
+                    .session_id()
+                    .await
+                    .ok_or(ApiError::auth_required())?,
+            ),
             email: profile.email,
             ip: ip.map(|ClientIp(ip)| ip.to_string()),
             user_agent: user_agent(request.headers()),
         };
         let body = read_json_within(request, JSON_BODY_CAP).await;
+        if let Ok(body) = &body
+            && is_for_next(&cx.db, body).await?
+        {
+            return Err(Refusal::ByNext);
+        }
+        limit(cx, &Caller::Person(writer.me)).await?;
         let body = body.map_err(|fault| fault.or(code!("bad_request")))?;
         self.run(cx, writer, &body).await
     }
@@ -455,6 +501,7 @@ impl Conversations {
         let ip = if edge.is_empty() { "anon" } else { "off-edge" };
         let writer = Writer {
             me,
+            session: None,
             email,
             ip: Some(ip.to_owned()),
             user_agent: None,
@@ -559,6 +606,7 @@ impl Conversations {
             cx,
             scope,
             me,
+            session: writer.session,
             listing: &listing,
             wish,
         };
@@ -733,6 +781,31 @@ fn only_opened(id: &str, why: GuardRefusal) -> Halt {
     }))
 }
 
+/// Why a thread was neither made nor moved.
+enum Unmade {
+    Refused(ApiError),
+    Db(DbError),
+}
+
+fn gone() -> ApiError {
+    ApiError::new(code!("not_found"), StatusCode::NOT_FOUND)
+}
+
+impl<E: Into<DbError>> From<E> for Unmade {
+    fn from(error: E) -> Self {
+        Self::Db(error.into())
+    }
+}
+
+impl From<Unmade> for Refusal {
+    fn from(why: Unmade) -> Self {
+        match why {
+            Unmade::Refused(refusal) => refusal.into(),
+            Unmade::Db(error) => error.into(),
+        }
+    }
+}
+
 /// A thread with the same shop.
 #[derive(FromRow)]
 struct Candidate {
@@ -745,6 +818,7 @@ struct Opener<'a> {
     cx: &'a Cx,
     scope: &'a EditionScope,
     me: Uuid,
+    session: Option<Uuid>,
     listing: &'a Listing,
     wish: &'a Wish,
 }
@@ -780,7 +854,9 @@ impl Opener<'_> {
                 self.first_lead(&id);
                 return Ok(opened(id, true, message));
             }
-            Err(error) if error.kind() == DbErrorKind::UniqueViolation => self.winner().await?,
+            Err(Unmade::Db(error)) if error.kind() == DbErrorKind::UniqueViolation => {
+                self.winner().await?
+            }
             Err(error) => return Err(error.into()),
         };
         // Another request was faster. Its thread may be gone again, and then the place is free.
@@ -848,6 +924,10 @@ impl Opener<'_> {
         } else {
             self.put(id, text, None).await?
         };
+        if by_next(&self.cx.config) {
+            tell_next(self.cx, sent.id.clone(), DbTime::now());
+            return Ok(Some(sent));
+        }
         let (cx, scope, id) = (self.cx.clone(), self.scope.clone(), id.to_owned());
         self.db()
             .spawn_tracked("conversations.partner welcome", AFTER, async move {
@@ -877,7 +957,7 @@ impl Opener<'_> {
             },
             offer_amount: offer,
             reply_to_id: None,
-            session: None,
+            session: self.session,
         };
         if !self.listing.is_teacher() {
             return Ok(insert_message(self.cx, &convo, self.me, text, opts).await?);
@@ -915,8 +995,24 @@ impl Opener<'_> {
             });
     }
 
-    async fn create(&self) -> Result<String, DbError> {
+    async fn create(&self) -> Result<String, Unmade> {
         let id = cuid();
+        if self.session.is_some() {
+            let made: String = sqlx::query_scalar("SELECT public.begin_thread($1, $2, $3, $4)")
+                .bind(&id)
+                .bind(self.me)
+                .bind(self.session)
+                .bind(&self.listing.id)
+                .fetch_one(self.db().one_write())
+                .await?;
+            return match made.as_str() {
+                "ok" => Ok(id),
+                "no_session" => Err(Unmade::Refused(ApiError::auth_required())),
+                "too_many" => Err(Unmade::Refused(ApiError::rate_limited(CREATE.window_sec))),
+                // Taken down since it was read.
+                _ => Err(Unmade::Refused(gone())),
+            };
+        }
         sqlx::query(
             r#"INSERT INTO "Conversation" (id, "listingId", "buyerProfileId", "sellerId", "sellerProfileId", "lastMessageAt", "createdAt")
                VALUES ($1, $2, $3, $4, $5, $6, $6)"#,
@@ -973,10 +1069,26 @@ impl Opener<'_> {
     ///
     /// ⛔ One with an open or accepted offer, or a deal, stays where it is: these belong to its listing, and the seller would accept the
     /// price of a phone for a laptop.
-    async fn move_here(&self, candidate: Candidate) -> Result<String, DbError> {
+    async fn move_here(&self, candidate: Candidate) -> Result<String, Unmade> {
         let db = self.db();
         if candidate.listing_id.as_deref() == Some(&*self.listing.id) {
             return Ok(candidate.id);
+        }
+        if self.session.is_some() {
+            let moved = sqlx::query_scalar("SELECT public.move_thread($1, $2, $3, $4)")
+                .bind(&candidate.id)
+                .bind(self.me)
+                .bind(self.session)
+                .bind(&self.listing.id);
+            let moved: Result<String, DbError> =
+                moved.fetch_one(db.one_write()).await.map_err(Into::into);
+            let moved = match moved.as_deref() {
+                Ok("no_session") => return Err(Unmade::Refused(ApiError::auth_required())),
+                Ok("not_found") => return Err(Unmade::Refused(gone())),
+                Ok(answer) => Ok(answer == "moved"),
+                Err(_) => moved.map(|_| false),
+            };
+            return self.moved(candidate, moved).await;
         }
         let offer: bool = sqlx::query_scalar(
             r#"SELECT EXISTS (SELECT 1 FROM "Message" WHERE "conversationId" = $1 AND kind = 'offer' AND "offerStatus" IN ('pending', 'accepted'))"#,
@@ -1011,11 +1123,20 @@ impl Opener<'_> {
                 Ok(true)
             })
         });
-        match moved.await {
+        let moved = moved.await;
+        self.moved(candidate, moved).await
+    }
+
+    async fn moved(
+        &self,
+        candidate: Candidate,
+        moved: Result<bool, DbError>,
+    ) -> Result<String, Unmade> {
+        match moved {
             Ok(true) => Ok(candidate.id),
             Ok(false) => self.own_thread().await,
             Err(error) if error.kind() == DbErrorKind::UniqueViolation => {
-                let winner = thread_on(db, &self.listing.id, self.me).await?;
+                let winner = thread_on(self.db(), &self.listing.id, self.me).await?;
                 Ok(winner.map_or_else(
                     || {
                         // Better under an old headline than not at all.
@@ -1030,12 +1151,12 @@ impl Opener<'_> {
                     |(id, _)| id,
                 ))
             }
-            Err(error) => Err(error),
+            Err(error) => Err(error.into()),
         }
     }
 
     /// The thread about this listing, made if it is not there.
-    async fn own_thread(&self) -> Result<String, DbError> {
+    async fn own_thread(&self) -> Result<String, Unmade> {
         match thread_on(self.db(), &self.listing.id, self.me).await? {
             Some((id, _)) => Ok(id),
             None => self.create().await,
@@ -1047,6 +1168,9 @@ impl Opener<'_> {
         let Some(seller) = self.listing.owner else {
             return;
         };
+        if by_next(&self.cx.config) {
+            return tell_next_of_first_lead(self.cx, id.to_owned());
+        }
         let (cx, id) = (self.cx.clone(), id.to_owned());
         let listing = self.listing.id.clone();
         let title = cut_text(&self.listing.title, MAX_TITLE);
@@ -1066,6 +1190,15 @@ fn opened(id: String, created: bool, message: Option<SerializedMessage>) -> Open
         message,
         held: None,
     }
+}
+
+/// Next tells the seller, once for a thread.
+fn tell_next_of_first_lead(cx: &Cx, thread: String) {
+    let bridge = cx.bridge.clone();
+    follow_up(cx, move || {
+        let (bridge, thread) = (bridge.clone(), thread.clone());
+        async move { bridge.thread_begun(&thread).await }
+    });
 }
 
 async fn tell_first_lead(

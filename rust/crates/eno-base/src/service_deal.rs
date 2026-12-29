@@ -36,7 +36,7 @@ pub const DECLINE_FLAG_THRESHOLD: i64 = 3;
 pub const DECLINE_FLAG_WINDOW_DAYS: i64 = 90;
 
 /// What the licence check leaves on a listing it holds back.
-const LICENCE_HELD_NOTE: &str = "licence:held";
+pub const LICENCE_HELD_NOTE: &str = "licence:held";
 const TAKEN_DOWN: &str = "taken_down";
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Hash, Serialize, Deserialize)]

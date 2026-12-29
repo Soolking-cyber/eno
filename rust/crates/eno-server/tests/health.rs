@@ -637,7 +637,7 @@ const WRITES: [&str; 12] = [
 ];
 
 /// What a signed-in person writes: the methods of the address, one that writes, and what a guest reads.
-const OWN_WRITES: [(&str, &str, &str, u16); 24] = [
+const OWN_WRITES: [(&str, &str, &str, u16); 25] = [
     (
         "/api/saved-listings",
         "GET, HEAD, OPTIONS, POST",
@@ -667,8 +667,18 @@ const OWN_WRITES: [(&str, &str, &str, u16); 24] = [
         "POST",
         401,
     ),
-    // Its GET is Next's.
-    ("/api/conversations/{id}", "DELETE, OPTIONS", "DELETE", 401),
+    (
+        "/api/conversations/{id}",
+        "DELETE, GET, HEAD, OPTIONS",
+        "DELETE",
+        401,
+    ),
+    (
+        "/api/conversations",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
     (
         "/api/conversations/{id}/messages/{mid}",
         "DELETE, OPTIONS",
