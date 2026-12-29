@@ -253,8 +253,10 @@ async fn the_audit_log_is_out_of_reach() {
         let any = format!("has_any_column_privilege('eno_rust', 'compliance_audit', '{right}')");
         assert!(!may(&any).await, "{right}");
     }
-    assert!(!may("has_table_privilege('eno_rust', 'compliance_audit', 'DELETE')").await);
-    let sequence = "has_sequence_privilege('eno_rust', 'compliance_audit_id_seq', 'USAGE')";
+    let whole = "has_table_privilege('eno_rust', 'compliance_audit', 'DELETE, TRUNCATE')";
+    assert!(!may(whole).await);
+    let sequence =
+        "has_sequence_privilege('eno_rust', 'compliance_audit_id_seq', 'USAGE, SELECT, UPDATE')";
     assert!(!may(sequence).await);
     let badge = r#"has_any_column_privilege('eno_rust', '"Listing"', 'UPDATE')"#;
     assert!(!may(badge).await);
@@ -426,15 +428,17 @@ async fn the_nightly_jobs_need_exactly_their_rights() {
     // Without its policy a table has no rows for this login, and no error says so: every clip then looks abandoned.
     run([r#"ALTER POLICY eno_rust_select ON "Listing" USING (false)"#.to_owned()]).await;
     let as_it_was = rows().await;
-    for path in ["price-stats/rehearsal", "price-stats"] {
-        assert_eq!(site.get(path, "word").await.0, 500, "{path}");
-    }
-    assert!(rows().await == as_it_was, "a refused run removed something");
+    let bands = (
+        site.get("price-stats/rehearsal", "word").await.0,
+        site.get("price-stats", "word").await.0,
+    );
     let (rehearsed, ran) = (
         site.get("video-gc/rehearsal", "word").await,
         site.get("video-gc", "word").await,
     );
     run([r#"ALTER POLICY eno_rust_select ON "Listing" USING (true)"#.to_owned()]).await;
+    assert_eq!(bands, (500, 500));
+    assert!(rows().await == as_it_was, "a refused run removed something");
     assert_eq!((rehearsed.0, ran.0), (500, 500), "{ran:?}");
     let why = "refused, nothing deleted: 2 files look abandoned, no listing shows a clip";
     assert_eq!(ran.1, json!({ "error": why, "orphans": 2 }));
