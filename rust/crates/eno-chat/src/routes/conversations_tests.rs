@@ -220,15 +220,21 @@ fn a_text_with_a_nul_is_kept_until_every_refusal_is_asked() {
 }
 
 #[test]
-fn an_offer_that_rounds_to_nothing_is_none() {
+fn an_offer_that_rounds_to_nothing_opens_no_chat() {
     for (amount, offer) in [
         (0.3, None),
         (0.49, None),
         (0.5, Some(1.0)),
         (2e12, Some(1e12)),
     ] {
-        let wish = Wish::read(&json!({ "listingId": "a", "offerAmount": amount }), None).unwrap();
-        assert_eq!(wish.offer, offer, "{amount}");
+        let body = |text| json!({ "listingId": "a", "message": text, "offerAmount": amount });
+        let wish = Wish::read(&body("x"), None).unwrap();
+        assert_eq!((&*wish.text, wish.offer), ("x", offer), "{amount}");
+        let alone = Wish::read(&body(""), None);
+        assert_eq!(
+            alone.map_err(|_| ()).map(|wish| wish.offer),
+            offer.map(Some).ok_or(())
+        );
     }
 }
 
@@ -506,7 +512,9 @@ async fn compare(text: &str) -> usize {
                 .fetch_one(&mut owner)
                 .await
                 .unwrap();
-            let mut left: Vec<&str> = left.lines().collect();
+            // What `begin_thread` counts for itself is not in TypeScript.
+            let own = |row: &&str| !row.starts_with(r#"["L", "thread-begin""#);
+            let mut left: Vec<&str> = left.lines().filter(own).collect();
             left.sort_unstable();
             if left != state {
                 wrong.push(format!("{what}\n{left:#?}\n--- expected\n{state:#?}"));

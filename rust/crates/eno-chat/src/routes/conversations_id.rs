@@ -92,6 +92,10 @@ fn mount(threads: Arc<Threads>, to_next: fn() -> Response) -> Router<Cx> {
         delete(&for_delete, cx, id, request, to_next).await
     };
     let get = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Parts| {
+        let caller = threads.session(&cx, &request);
+        if caller.is_some_and(|caller| caller.needs_a_refresh()) {
+            return to_next();
+        }
         let query = Query::parse(request.uri.query().unwrap_or_default());
         let is_on = |name: &str| query.get(name) == Some("1");
         // A HEAD shows nobody anything.
@@ -670,10 +674,11 @@ impl Threads {
                 None => Ok(None),
             }
         };
-        let messages = own_messages(db, &convo.id, me, reader.session, MESSAGES);
-        let (own, listing, messages) = tokio::try_join!(own, anchor, messages)?;
+        let (own, listing) = tokio::try_join!(own, anchor)?;
         // The session ended since its token was made.
         let own = own.ok_or(Refusal::SignedOut)?;
+        // ⛔ After the unread count: a message that comes in between is shown, not marked as read unseen.
+        let messages = own_messages(db, &convo.id, me, reader.session, MESSAGES).await?;
         let listing = listing.as_ref();
 
         let (mine, theirs) = if side.buyer {

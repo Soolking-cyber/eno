@@ -145,6 +145,9 @@ fn mount(state: Arc<Conversations>, to_next: fn() -> Response) -> Router<Cx> {
         let Some(session) = for_post.session(&cx, &request) else {
             return ApiError::internal().into_response();
         };
+        if session.needs_a_refresh() {
+            return to_next();
+        }
         let session = session.with_credit(Arc::new(Credit(cx.db.clone())));
         let done = for_post.open_by_person(&cx, &session, request).await;
         // Nothing else is in that answer, for nginx would keep it beside that of Next.
@@ -396,9 +399,13 @@ impl Wish {
                 text.insert_str(0, AI_PREFIX);
             }
         }
-        // As for a message in a thread: what rounds to nothing is no offer.
+        let is_offer = amount.is_finite() && amount > 0.0;
         let rounded = number::round(amount);
-        let is_offer = rounded.is_finite() && rounded > 0.0;
+        // As for a message in a thread: what rounds to nothing is no offer. ⛔ Without words it opens nothing: the seller would hear of a buyer.
+        if is_offer && rounded <= 0.0 && text.is_empty() {
+            return bad(code!("empty"));
+        }
+        let is_offer = is_offer && rounded > 0.0;
         Ok(Self {
             listing_id,
             by_agent,
@@ -1001,6 +1008,7 @@ impl Opener<'_> {
             return match made.as_str() {
                 "ok" => Ok(id),
                 "no_session" => Err(Unmade::Refused(ApiError::auth_required())),
+                "too_many" => Err(Unmade::Refused(ApiError::rate_limited(CREATE.window_sec))),
                 // Taken down since it was read.
                 _ => Err(Unmade::Refused(gone())),
             };

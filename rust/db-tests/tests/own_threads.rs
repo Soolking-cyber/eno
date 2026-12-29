@@ -5,7 +5,7 @@
 mod common;
 mod signed_in;
 
-use std::time::Duration;
+use std::{sync::atomic::Ordering, time::Duration};
 
 use eno_db::{Db, DbConfig};
 use serde_json::{Value, json};
@@ -79,6 +79,7 @@ async fn a_chat_is_opened_and_begun() {
     let (alpha, beta) = (test.stand.sign_in(ALPHA), test.stand.sign_in(BETA));
     test.fresh().await;
     reading(&mut test, &alpha, &beta).await;
+    one_lands_while_reading(&mut test, &alpha).await;
     for_next(&mut test, &alpha).await;
     beginning(&mut test, &alpha).await;
     refusals_write_nothing(&mut test, &alpha).await;
@@ -227,6 +228,29 @@ async fn for_next(test: &mut Test, alpha: &str) {
         .await;
     let hello = about("own-betamark-mine", "hello");
     handed_on(&test.post(BEGIN, alpha, hello).await, "a teacher");
+    // A session that has ended goes on as it came: Next refreshes it, and nobody has done so before.
+    let ended = test.stand.sign_in(ALPHA);
+    let seen = test.stand.known.shown_to_next.load(Ordering::Relaxed);
+    let hello = about("own-betamark-mine", "hello").to_string();
+    let words = json!({ "body": "x" }).to_string();
+    let send = format!("{BUYS}/messages");
+    for (who, method, path, body) in [
+        (&ended, "GET", OPEN, ""),
+        (&ended, "GET", "/api/conversations/own-t-visa?opened=1", ""),
+        (&staff, "GET", mine, ""),
+        (&ended, "POST", BEGIN, &*hello),
+        (&ended, "POST", &*send, &*words),
+        (
+            &staff,
+            "POST",
+            "/api/conversations/own-t-support/messages",
+            &*words,
+        ),
+    ] {
+        let answer = test.ask(method, path, By::Ended(who), "", body).await;
+        handed_on(&answer, path);
+    }
+    assert_eq!(test.stand.known.shown_to_next.load(Ordering::Relaxed), seen);
     test.sql(&set(r#""listingType" = 'sell'"#)).await;
     assert_eq!(test.rows().await, before);
     assert_eq!(test.counted().await, 0);
@@ -298,6 +322,11 @@ async fn refusals_write_nothing(test: &mut Test, alpha: &str) {
         (hello("own-never-shown"), 404, "not_found"),
         (hello("own-alphamark-mine"), 400, "own_listing"),
         (offer, 409, "listing_unavailable"),
+        (
+            json!({ "listingId": "own-betamark-mine", "offerAmount": 0.4 }),
+            400,
+            "empty",
+        ),
         (about("own-betamark-mine", "x\0y"), 400, "bad_request"),
     ] {
         let refused = test.post(BEGIN, alpha, wish.clone()).await;
@@ -354,6 +383,34 @@ async fn moving(test: &mut Test, alpha: &str) {
             format!("new own-betamark-mine {ALPHA} own-betamark {BETA} 0 3"),
             format!("new own-betamark-sold {ALPHA} own-betamark {BETA} 0 1")
         ]
+    );
+}
+
+/// A message that lands while the chat is being read is shown, or stays unread.
+async fn one_lands_while_reading(test: &mut Test, alpha: &str) {
+    test.unread().await;
+    let mut next = common::owner().await;
+    let mut tx = next.begin().await.expect("begin");
+    // The unread count is read together with this table, the messages are not.
+    tx.execute(r#"LOCK TABLE "PartnerPurchaseLink" IN ACCESS EXCLUSIVE MODE"#)
+        .await
+        .expect("hold");
+    let mut line = test.line().await;
+    line.send("GET", OPEN, By::App(alpha)).await;
+    tokio::time::sleep(Duration::from_millis(700)).await;
+    let lands = format!(
+        r#"INSERT INTO "Message" (id, "conversationId", "senderProfileId", body) VALUES ('own-t-lands', 'own-alphamark-buys', '{OTHER}', 'just now');
+           UPDATE "Conversation" SET "buyerUnread" = "buyerUnread" + 1 WHERE id = 'own-alphamark-buys'"#
+    );
+    tx.execute(AssertSqlSafe(lands)).await.expect("lands");
+    tx.commit().await.expect("commit");
+    let read = line.answer(true).await;
+    assert_eq!(read.status, 200, "{}", read.body);
+    let unread = test.rows_of("chat own-alphamark-buys").await;
+    assert!(
+        read.body.contains("just now") || !unread[0].ends_with(" 0 5"),
+        "{unread:?} {}",
+        read.body
     );
 }
 
@@ -421,7 +478,9 @@ async fn the_functions_want_the_person(test: &mut Test) {
         }
     }
     let begin = |who: &str, by: &str, listing: &str| {
-        format!("SELECT public.begin_thread('own-t-new', '{who}', {by}, '{listing}')")
+        format!(
+            "SELECT public.begin_thread('ownthreadsnewthread000001', '{who}', {by}, '{listing}')"
+        )
     };
     let shift = |who: &str, by: &str, thread: &str, listing: &str| {
         format!("SELECT public.move_thread('{thread}', '{who}', {by}, '{listing}')")
@@ -450,6 +509,27 @@ async fn the_functions_want_the_person(test: &mut Test) {
             .expect("asked");
         assert_eq!(said, answer, "{sql}");
     }
+    let id = begin(ALPHA, &alpha, "own-betamark-mine").replace("ownthreadsnewthread000001", "x y");
+    let refused = sqlx::query(AssertSqlSafe(id)).execute(db.one_write()).await;
+    assert!(refused.unwrap_err().to_string().contains("not an id"));
+    // Not one after the other without end, whoever asks.
+    test.sql(&format!(
+        "DELETE FROM rl_window; SELECT public.rl_check('thread-begin', '{ALPHA}', 30, 3600) FROM generate_series(1, 30)"
+    ))
+    .await;
+    let said: String = sqlx::query_scalar(AssertSqlSafe(begin(ALPHA, &alpha, "own-betamark-mine")))
+        .fetch_one(db.one_write())
+        .await
+        .expect("asked");
+    assert_eq!(said, "too_many");
+    let refused = test
+        .post(
+            BEGIN,
+            &test.stand.sign_in(ALPHA),
+            about("own-betamark-mine", "x"),
+        )
+        .await;
+    assert_eq!(refused.status, 429, "{}", refused.body);
     let helper = "SELECT public.in_thread('own-alphamark-buys', gen_random_uuid(), NULL)";
     let refused = sqlx::query(helper).execute(db.one_write()).await;
     assert!(refused.is_err());

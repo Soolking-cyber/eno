@@ -102,14 +102,21 @@ $$;
 
 -- A new thread of this person about a listing (eno-chat: conversations.rs). The shop and its owner are the listing's own, whatever the service
 -- thinks. A second one about the same listing breaks the unique key, as an INSERT does. Not into a teacher's profile: those threads have a cap a
--- day, which Next counts.
+-- day, which Next counts. ⛔ At most 30 an hour for one person, counted here: the route counts every attempt, so it never comes to this.
 CREATE OR REPLACE FUNCTION public.begin_thread(new_id text, who uuid, session uuid, about text) RETURNS text
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 DECLARE
+  may boolean;
   now_at timestamp(3) := date_trunc('milliseconds', clock_timestamp() AT TIME ZONE 'UTC');
 BEGIN
   PERFORM 1 FROM auth.sessions s WHERE s.id = session AND s.user_id = who;
   IF NOT FOUND THEN RETURN 'no_session'; END IF;
+  IF new_id !~ '^[a-z0-9]{20,40}$' THEN RAISE EXCEPTION 'not an id'; END IF;
+  BEGIN
+    SELECT r.success INTO may FROM public.rl_check('thread-begin', who::text, 30, 3600) r;
+  EXCEPTION WHEN undefined_table OR undefined_function THEN may := true;   -- As the route's own limit. ⛔ Not on a lock, which a caller can cause.
+  END;
+  IF NOT may THEN RETURN 'too_many'; END IF;
   INSERT INTO public."Conversation" (id, "listingId", "buyerProfileId", "sellerId", "sellerProfileId", "lastMessageAt", "createdAt")
     SELECT new_id, l.id, who, s.id, s."ownerId", now_at, now_at FROM public."Listing" l JOIN public."Seller" s ON s.id = l."sellerId"
      WHERE l.id = about AND l.verified AND l."listingType" <> 'teacher' AND s."ownerId" IS DISTINCT FROM who;

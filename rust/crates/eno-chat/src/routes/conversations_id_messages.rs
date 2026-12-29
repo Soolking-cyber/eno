@@ -122,6 +122,9 @@ fn mount(state: Arc<ThreadMessages>, to_next: fn() -> Response) -> Router<Cx> {
         let Some(session) = state.session(&cx, &request) else {
             return ApiError::auth_required().into_response();
         };
+        if session.needs_a_refresh() {
+            return to_next();
+        }
         let path = request.uri().path().to_owned();
         // ⛔ Before anything is counted, and nothing else is in that answer.
         let sent = match for_the_desk(&cx, &session, &id).await {
