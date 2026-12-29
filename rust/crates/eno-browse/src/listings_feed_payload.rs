@@ -403,8 +403,7 @@ impl<E: Engine> FeedPayloads<E> {
         let resolved = me
             .feeds
             .resolve_feed_filters(Some(memo), p, now, o.no_commission);
-        let mut f = resolved.await?;
-        f.suit_words(&me.listings.db).await;
+        let f = resolved.await?;
         if f.histogram {
             let prices = me.listings.prices(&f.all()).await?;
             return Ok(FeedPayload {

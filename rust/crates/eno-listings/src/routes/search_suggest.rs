@@ -418,7 +418,7 @@ impl Candidates {
     ///
     /// # Errors
     /// The database's.
-    pub async fn is_common(&self, filter: &ListingWhere) -> Result<bool, String> {
+    async fn is_common(&self, filter: &ListingWhere) -> Result<bool, String> {
         let mut q = QueryBuilder::new("");
         push_sample(&mut q, filter);
         let found: i64 = q

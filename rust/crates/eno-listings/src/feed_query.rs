@@ -52,14 +52,14 @@ use eno_core::category_id::{CategoryIds, category_where};
 use eno_core::cx::Cx;
 use eno_core::district_slug::DistrictDirectory;
 use eno_core::edition_scope::{EditionScope, RequestMemo, ScopeError};
-use eno_db::{Db, DbError, DbTime};
+use eno_db::{DbError, DbTime};
 use eno_trust::ugc_filter::ReviewGates;
 use js_compat::number::parse_int;
 use js_compat::text::{to_lower_case, trim, utf16_truncate};
 use js_compat::url::Query;
 use serde::Serialize;
 
-use crate::common_words::{WordReads, suited};
+use crate::common_words::WordReads;
 use crate::feed_window;
 use crate::job_pay_first::{JobsHeadError, PaidJobs, PaidJobsError};
 use crate::map_area::{MapAreas, map_area_width};
@@ -226,20 +226,6 @@ impl FeedFilters {
     pub fn without(&self, tags: &[Tag]) -> Vec<ListingWhere> {
         let kept = self.clauses.iter().filter(|c| !tags.contains(&c.tag));
         kept.map(|c| c.filter.clone()).collect()
-    }
-
-    /// The same filters, with the words read the way that suits how common they are ([`suited`]).
-    pub async fn suit_words(&mut self, db: &Db) {
-        let words = |c: &&mut Clause| c.tag == Tag::Text;
-        let asked = self
-            .clauses
-            .iter_mut()
-            .filter(words)
-            .map(|c| c.filter.clone());
-        let suited = suited(db, asked.collect()).await;
-        for (clause, filter) in self.clauses.iter_mut().filter(words).zip(suited) {
-            clause.filter = filter;
-        }
     }
 }
 

@@ -1,6 +1,6 @@
 //! How the words of a question are read where all their matches are wanted and not the first few.
 //!
-//! Under row security Postgres plans every `LIKE` for a rare word ([`Candidates`]): it collects the word's rows from the index of the texts
+//! Under row security Postgres plans every `LIKE` for a rare word (`Candidates` of the suggestions): it collects the word's rows from the index of the texts
 //! and applies the narrower conditions after that. For a common word the other conditions choose the rows here.
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -11,7 +11,7 @@ use eno_db::sqlx::{self, QueryBuilder};
 use eno_db::{Db, DbError};
 
 use crate::feed_query::memo::Memo;
-use crate::routes::search_suggest::{Candidates, SAMPLE, push_sampled};
+use crate::routes::search_suggest::{SAMPLE, push_sampled};
 
 fn has_words(filter: &ListingWhere) -> bool {
     match filter {
@@ -34,25 +34,6 @@ pub fn read_from_rows(filter: ListingWhere) -> ListingWhere {
             ListingWhere::Is(Column::SearchTextOfRow, test)
         }
         other => other,
-    }
-}
-
-/// `filters`, which are all to hold, with their words read the way that suits how common they are. The rows are the same either way.
-pub async fn suited(db: &Db, filters: Vec<ListingWhere>) -> Vec<ListingWhere> {
-    let words: Vec<_> = filters.iter().filter(|f| has_words(f)).cloned().collect();
-    if words.is_empty() {
-        return filters;
-    }
-    match Candidates(db.clone())
-        .is_common(&ListingWhere::And(words))
-        .await
-    {
-        Ok(true) => filters.into_iter().map(read_from_rows).collect(),
-        Ok(false) => filters,
-        Err(error) => {
-            tracing::warn!(%error, "how common the words are could not be read");
-            filters
-        }
     }
 }
 

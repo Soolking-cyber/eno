@@ -17,7 +17,7 @@ const DIR = join(dirname(fileURLToPath(import.meta.url)), '../../rust/db-tests')
 const SECONDS = {
   'tests/uploads.rs': 61, 'tests/pool.rs': 35, 'tests/translate.rs': 31, 'tests/public_reads.rs': 27, 'tests/partner_reads.rs': 23, 'tests/own_chats.rs': 12,
   'tests/own_writes.rs': 8, 'tests/timers.rs': 7, 'tests/transactions.rs': 7, 'tests/search.rs': 4, 'tests/suggest.rs': 4, 'tests/own_reads.rs': 3, 'tests/role.rs': 2,
-  'tests/bodies.rs': 0, 'tests/common_words.rs': 0, 'tests/geo.rs': 0, 'tests/plans.rs': 0, 'tests/values.rs': 0, 'src/lib.rs': 0, 'src/bin/worker.rs': 0, doc: 0,
+  'tests/bodies.rs': 0, 'tests/geo.rs': 0, 'tests/plans.rs': 0, 'tests/values.rs': 0, 'src/lib.rs': 0, 'src/bin/worker.rs': 0, doc: 0,
 }
 const NEW = 20
 /** Each file is a program to link. */
