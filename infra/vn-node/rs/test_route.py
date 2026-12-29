@@ -81,7 +81,7 @@ owner = "test"
 on = true
 once = true
 methods = ["GET", "HEAD"]
-paths = ["/auth/callback"]
+paths = ["/auth/callback", "/auth/confirm"]
 probe = "/auth/callback"
 probe_status = 307
 probe_has = "^location: .*auth_error="
@@ -103,7 +103,7 @@ class H(socketserver.StreamRequestHandler):
         with open(log, "a") as f: f.write(json.dumps([name, method, path, headers, len(body)]) + "\n")
         if method == "PROBE":
             # As axum does for a path it has.
-            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD", "/api/v1/shop": "GET,HEAD", "/auth/callback": "GET,HEAD"}.get(path)
+            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD", "/api/v1/shop": "GET,HEAD", "/auth/callback": "GET,HEAD", "/auth/confirm": "GET,HEAD"}.get(path)
             if os.path.exists(log + "." + name + ".read-only"): allow = "GET,HEAD"
             if os.path.exists(log + "." + name + ".no-x") and path.endswith("/x"): allow = None
             if headers.get("x-eno-edge") != "''' + SECRET + r'''" or not allow: self.wfile.write(b"HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\n\r\n")
@@ -128,8 +128,9 @@ class H(socketserver.StreamRequestHandler):
         if path == "/api/v1/shop": text = "Invalid or revoked API key." if headers.get("authorization", "") == "Bearer eno_live_" + "0" * 32 else "Missing API key."
         if path == "/api/picky" and "x-real-ip" in headers and os.path.exists(log + "." + name + ".picky-nginx"): text = open(log + "." + name + ".picky-nginx").read()
         elif path == "/api/picky" and os.path.exists(log + "." + name + ".picky"): text = open(log + "." + name + ".picky").read()
-        if path.startswith("/auth/callback") and method == "HEAD" and name != "next" and not os.path.exists(log + ".head-spends"): status, text = "405 Method Not Allowed", ""
-        if path.startswith("/auth/callback") and status == "200 OK": status, text = "307 Temporary Redirect", "Location: https://eno.vn/?auth_error=x|" + name
+        spends = open(log + ".head-spends").read() if os.path.exists(log + ".head-spends") else ""
+        if path.startswith("/auth/") and method == "HEAD" and name != "next" and path.split("?")[0] != spends: status, text = "405 Method Not Allowed", ""
+        if path.startswith("/auth/") and status == "200 OK": status, text = "307 Temporary Redirect", "Location: https://eno.vn/?auth_error=x|" + name
         extra = text.partition("|")[0] + "\\r\\n" if "|" in text else ""
         text = text.partition("|")[2] if "|" in text else text
         out = b"" if method == "HEAD" else text.encode()
@@ -1290,12 +1291,15 @@ class Route(unittest.TestCase):
 
     def test_a_head_that_would_run_the_get_is_found_before_the_switch(self):
         spends = self.dir / "requests.head-spends"
-        spends.touch()
         self.addCleanup(spends.unlink)
-        said = self.switch("on", "callback", code=1)
-        self.assertIn("HEAD /auth/callback with: 307", said)
-        self.assertIn("nothing was changed", said)
-        self.assertEqual((self.on(), {r[0] for r in self.requests()}), ("", {"rust-a"}))
+        # Each address is asked: the `Allow` of both says the same whether HEAD has an answer of its own or runs the GET.
+        for path in ("/auth/callback", "/auth/confirm"):
+            spends.write_text(path)
+            self.log.write_text("")
+            said = self.switch("on", "callback", code=1)
+            self.assertIn(f"HEAD {path} with: 307", said)
+            self.assertIn("nothing was changed", said)
+            self.assertEqual((self.on(), {r[0] for r in self.requests()}), ("", {"rust-a"}), path)
 
     def test_once_needs_an_nginx_that_knows_it(self):
         for file, line in (("eno-rs-location.conf", "location @eno_rs_once {"), ("eno-rs-route.conf", "if ($eno_rs = eno_rs_once) {")):
@@ -1659,10 +1663,10 @@ class Routes(unittest.TestCase):
         sign_in = "[[group]]" + ROUTES.split("[[group]]")[-1]
         self.assertEqual(self.tool("list", routes=sign_in).returncode, 0)
         [line] = [line for line in self.tool("map", "--on", "callback", routes=sign_in).stdout.splitlines() if line.startswith('  "~^eno')]
-        self.assertIn('(?:GET|HEAD) (?:/auth/callback)(?:\\?|$)" eno_rs_once;', line)
+        self.assertIn('(?:GET|HEAD) (?:/auth/callback|/auth/confirm)(?:\\?|$)" eno_rs_once;', line)
         for old, new, why in (("once = true\n", "", "`once` is"), ("once = true", "once = false", "`once` is"), ("once = true", 'once = "yes"', "`once` is"),
-                              ('"GET", "HEAD"', '"GET"', "names GET and HEAD"), ('["/auth/callback"]', '["/auth/{what}"]', "not a path"),
-                              ('["/auth/callback"]', '["/auth/callback", "/auth/escape"]', "not a path")):
+                              ('"GET", "HEAD"', '"GET"', "names GET and HEAD"), ('"/auth/confirm"]', '"/auth/{what}"]', "not a path"),
+                              ('"/auth/confirm"]', '"/auth/escape"]', "not a path")):
             with self.subTest(new):
                 self.assertIn(why, self.tool("list", routes=sign_in.replace(old, new)).stderr)
         # A single file outside those roots is taken by its whole address only.

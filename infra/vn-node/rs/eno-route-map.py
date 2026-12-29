@@ -234,7 +234,7 @@ def probes(group):
     out = [f"GET {group['probe']} {group.get('probe_status', 200)} {group.get('probe_has', '')}".rstrip()] if "probe" in group else []
     if group.get("once"):
         # With words, so that the container is asked before any visitor is sent there.
-        out.append(f"HEAD {group['probe']} 405 ^HTTP/[0-9.]+ 405")
+        out += [f"HEAD {example(path)} 405 ^HTTP/[0-9.]+ 405" for path in group["paths"]]
     # A write is only proved to arrive; whether the route is there, eno-route.sh asks the container. It sends the write with a foreign
     # Origin and without the edge secret, so the guard of either server refuses it before any route runs.
     for method in group["methods"]:

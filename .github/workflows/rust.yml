@@ -324,6 +324,7 @@ jobs:
       # The test's ports lie in the range from which Linux takes one for any outgoing connection.
       - run: sudo sysctl -w net.ipv4.ip_local_reserved_ports=43001-43313,44321-44621,48000-48743
       - run: python3 -B infra/vn-node/rs/test_route.py
+      - run: python3 -B infra/vn-node/rs/test_keys.py
       - name: The compose file is valid
         env:
           ENO_RS_ENV_FILE: /dev/null

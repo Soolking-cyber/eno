@@ -1,5 +1,5 @@
 import 'server-only'
-import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, hkdfSync, randomBytes, timingSafeEqual } from 'node:crypto'
 import { db } from '@/lib/db'
 
 // ── Google sign-in across a cookie-jar boundary ─────────────────────────────────────────────────
@@ -120,6 +120,17 @@ export function normalizePair(raw: string): string {
 }
 
 /**
+ * The key of the pairing codes: derived, and good for nothing else. The Rust service gets this one in its settings
+ * (infra/vn-node/rs/eno-rs-keys.py makes the same bytes), never the secret it comes from. A change ends the codes that
+ * are on a screen at that moment, which live five minutes.
+ */
+export function handoffPairKey(): Buffer {
+  const secret = process.env.IDENTITY_HASH_PEPPER || process.env.SUPABASE_SECRET_KEY
+  if (!secret) throw new Error('handoff: IDENTITY_HASH_PEPPER (or SUPABASE_SECRET_KEY) is required to key the pairing code')
+  return Buffer.from(hkdfSync('sha256', secret, 'eno-handoff-v1', 'pair-code', 32))
+}
+
+/**
  * ⚠️ KEYED, AND THE NONCE IS IN THE MESSAGE. Without `nonce_hash` inside, a pair observed on one
  * handoff could be replayed against another row. Keyed with the app secret so a database leak does
  * not let anyone precompute the 24^6 space offline.
@@ -130,9 +141,7 @@ export function normalizePair(raw: string): string {
  * A sign-in that fails loudly is recoverable; one that is quietly unkeyed is not.
  */
 function pairHmac(nonceH: string, pair: string): string {
-  const key = process.env.IDENTITY_HASH_PEPPER || process.env.SUPABASE_SECRET_KEY
-  if (!key) throw new Error('handoff: IDENTITY_HASH_PEPPER (or SUPABASE_SECRET_KEY) is required to key the pairing code')
-  return createHmac('sha256', key).update(`${nonceH}:${normalizePair(pair)}`).digest('hex')
+  return createHmac('sha256', handoffPairKey()).update(`${nonceH}:${normalizePair(pair)}`).digest('hex')
 }
 
 /** Constant-time compare — a timing oracle on a 6-char code is a real shortcut. */
