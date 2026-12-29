@@ -471,7 +471,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "openapi-sandbox"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/sandbox/openapi.json"]
 probe = "/api/v1/sandbox/openapi.json"
@@ -483,7 +483,7 @@ probe_has = '^x-sandbox: true$'
 [[group]]
 name = "partner-shop"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/shop"]
 probe = "/api/v1/shop"
@@ -493,7 +493,7 @@ probe_has = 'Invalid or revoked API key'
 [[group]]
 name = "partner-webhooks"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/webhooks"]
 probe = "/api/v1/webhooks"
@@ -504,7 +504,7 @@ probe_has = 'Invalid or revoked API key'
 [[group]]
 name = "partner-listings"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/listings", "/api/v1/listings/{id}", "/api/v1/listings/bulk", "/api/v1/listings/sync"]
 probe = "/api/v1/listings"
@@ -514,7 +514,7 @@ probe_has = 'Invalid or revoked API key'
 [[group]]
 name = "partner-analytics"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/analytics/summary", "/api/v1/analytics/listings"]
 probe = "/api/v1/analytics/summary"
@@ -528,7 +528,7 @@ probe_has = 'Invalid or revoked API key'
 [[group]]
 name = "mcp"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST", "OPTIONS"]
 paths = ["/api/mcp"]
 probe = "/api/mcp"
@@ -538,7 +538,7 @@ probe_has = '^www-authenticate: Bearer '
 [[group]]
 name = "mcp-search"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST", "OPTIONS"]
 paths = ["/api/mcp/search"]
 probe = "/api/mcp/search"
