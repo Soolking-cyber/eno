@@ -111,7 +111,6 @@ pub(crate) mod tests {
     }
 
     #[tokio::test]
-    #[ignore = "needs ads-server-card (area:mcp#2), not ported"]
     async fn route_as_typescript() {
         route_answers_like("ads", routes(), "/api/mcp/ads/server-card").await;
     }

@@ -1,66 +1,47 @@
 //! `src/lib/teachers/match-io.ts`; unit `shared:lib/teachers#4`, note `shared-lib_teachers-4.md`.
 //!
-//! Others also import `PENDING_MATCH_SELECT`, `TEACHING_JOB_WHERE`.
+//! The part of the contract with the local teacher matcher that the site itself uses. ⛔ The export, the import and their checks stay in
+//! TypeScript with their only caller, `scripts/teachers-match.ts`: a program on the owner's Mac reads its exact output.
 
-use crate::job_dms_gates::MatchJob;
-use crate::job_dms_gates::MatchTeacher;
-use eno_db::DbError;
-use indexmap::IndexMap;
-use serde::Deserialize;
-use serde::Serialize;
-use serde_json::Value;
+// Done: the skeleton's exceptions of the crate end here.
+#![warn(unused, clippy::all, clippy::todo)]
+
+use eno_base::teachers_places::CITY_PROVINCE;
 use uuid::Uuid;
 
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct PurgeCounts {}
+use crate::profile::AI_NOTICE_VERSION;
 
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct MatchImportPlan {}
+/// The version of the judge's prompt. Only verdicts under it are mailed.
+pub const JUDGE_PROMPT_VERSION: &str = "teachers-judge-v2";
 
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct ImportArgs {}
+/// A pair the judge scored at or above this, and called a match, is a match. The privacy page names it.
+pub const MATCH_MIN_SCORE: i32 = 70;
 
-#[derive(Clone, Debug)]
-pub struct MatchInput {
-    pub version: f64,
-    pub generated_at: String,
-    pub consent: Value,
-    pub teachers: Vec<MatchTeacher>,
-    pub jobs: Vec<MatchJob>,
-}
+/// `TEACHING_JOB_WHERE`, the one definition of a live teaching job, for a `"Listing" l` joined with its `"Category" c`.
+///
+/// ⛔ Never the whole filter: without `not_a_review_seats_listing_filter` beside it, teachers are offered a store reviewer's test job.
+pub const TEACHING_JOB_SQL: &str = r#"l.status = 'active' AND l.verified AND l."listingType" = 'job' AND l."subcategorySlug" = 'teaching' AND c.slug = 'jobs'"#;
 
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct ExportDeclaration {
-    pub export: Value,
-    pub by_consent: IndexMap<String, f64>,
-    pub consent_version: String,
-    pub consent_rule: Value,
-}
-
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct ExportArgs {}
-
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
-#[serde(rename_all = "camelCase")]
-pub struct MatchOutput {
-    pub version: f64,
-    pub generated_at: String,
-    pub pairs: Vec<Value>,
-}
-
+/// "Email me jobs that match my profile" counts only under the AI notice in force.
+#[must_use]
 pub fn email_consented(opt_in: bool, notice: Option<&str>) -> bool {
-    todo!()
+    opt_in && notice == Some(AI_NOTICE_VERSION)
 }
 
+/// The city a teacher can work in, from the province in `Listing.city`; the exact text only.
+#[must_use]
 pub fn province_to_city_slug(province: Option<&str>) -> Option<&'static str> {
-    todo!()
+    match province? {
+        // Several cities lie in these two: the best known one stands for the province.
+        "Hồ Chí Minh" => Some("ho-chi-minh-city"),
+        "An Giang" => Some("phu-quoc"),
+        province => CITY_PROVINCE
+            .iter()
+            .find_map(|(city, name)| (*name == province).then_some(*city)),
+    }
 }
 
+/// `EMAIL_TEACHER_SELECT`: a name for the greeting, the account for the unsubscribe link, the two addresses.
 #[derive(Clone, Debug)]
 pub struct EmailTeacherRow {
     pub id: String,
@@ -70,28 +51,6 @@ pub struct EmailTeacherRow {
     pub profile_email: Option<String>,
 }
 
-pub fn strip_name_words(text: &str, full_name: Option<&str>) -> String {
-    todo!()
-}
-
-pub fn parse_match_output(raw: &Value) -> Result<MatchOutput, &'static str> {
-    todo!()
-}
-
-pub fn build_match_export(o: ExportArgs) -> (MatchInput, ExportDeclaration) {
-    todo!()
-}
-
-pub fn plan_match_import(o: ImportArgs) -> MatchImportPlan {
-    todo!()
-}
-
-pub fn check_failure(e: &DbError) -> (u8, String) {
-    todo!()
-}
-
-pub fn csv_cell(v: &str) -> String {
-    todo!()
-}
-
-pub const JUDGE_PROMPT_VERSION: &str = "teachers-judge-v2";
+#[cfg(test)]
+#[path = "match_io_tests.rs"]
+mod tests;

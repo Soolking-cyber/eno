@@ -1,0 +1,460 @@
+{
+ "sql": [
+  "SELECT t_creative('{\"id\":\"cr1\"}')",
+  "SELECT t_creative('{\"id\":\"cr2\",\"status\":\"removed\",\"contentHash\":\"hash-b\"}')",
+  "SELECT t_ad(jsonb_build_object('startsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '-24 hours'), 'endsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '24 hours')) || '{\"id\":\"runsnow1\",\"status\":\"active\",\"ago\":60}'::jsonb)",
+  "SELECT t_ad(jsonb_build_object('startsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '-48 hours'), 'endsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '-1 hours')) || '{\"id\":\"endedago\",\"status\":\"active\",\"ago\":120}'::jsonb)",
+  "SELECT t_ad(jsonb_build_object('startsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '-90 hours'), 'endsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '-30 hours')) || '{\"id\":\"longover\",\"status\":\"active\",\"ago\":180}'::jsonb)",
+  "SELECT t_ad(jsonb_build_object('startsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '1 hours'), 'endsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '48 hours')) || '{\"id\":\"comesoon\",\"status\":\"active\",\"ago\":240}'::jsonb)",
+  "SELECT t_ad(jsonb_build_object('startsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '-24 hours'), 'endsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '24 hours')) || '{\"id\":\"waitsyet\",\"status\":\"pending\",\"ago\":300}'::jsonb)",
+  "SELECT t_ad(jsonb_build_object('startsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '-24 hours'), 'endsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '24 hours')) || '{\"id\":\"ofothers\",\"status\":\"active\",\"ago\":360,\"sellerId\":\"s2\"}'::jsonb)",
+  "SELECT t_ad(jsonb_build_object('startsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '-24 hours'), 'endsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '24 hours')) || '{\"id\":\"creative\",\"status\":\"active\",\"ago\":420,\"creativeId\":\"cr1\"}'::jsonb)",
+  "SELECT t_ad(jsonb_build_object('startsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '-24 hours'), 'endsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '24 hours')) || '{\"id\":\"takenout\",\"status\":\"active\",\"ago\":480,\"creativeId\":\"cr2\"}'::jsonb)",
+  "SELECT t_ad(jsonb_build_object('startsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '-24 hours'), 'endsAt', to_jsonb(date_trunc('milliseconds', now() AT TIME ZONE 'utc') + interval '24 hours')) || '{\"id\":\"noreview\",\"status\":\"active\",\"ago\":540,\"creativeId\":\"gone\"}'::jsonb)"
+ ],
+ "events": [
+  [
+   "runsnow1",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "runsnow1",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "runsnow1",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "runsnow1",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "runsnow1",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "runsnow1",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "runsnow1",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ],
+  [
+   "endedago",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "endedago",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "endedago",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "endedago",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "endedago",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "endedago",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "endedago",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ],
+  [
+   "longover",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "longover",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "longover",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "longover",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "longover",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "longover",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "longover",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ],
+  [
+   "comesoon",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "comesoon",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "comesoon",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "comesoon",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "comesoon",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "comesoon",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "comesoon",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ],
+  [
+   "waitsyet",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "waitsyet",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "waitsyet",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "waitsyet",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "waitsyet",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "waitsyet",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "waitsyet",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ],
+  [
+   "ofothers",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "ofothers",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "ofothers",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "ofothers",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "ofothers",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "ofothers",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "ofothers",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ],
+  [
+   "creative",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "creative",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "creative",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "creative",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "creative",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "creative",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "creative",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ],
+  [
+   "takenout",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "takenout",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "takenout",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "takenout",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "takenout",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "takenout",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "takenout",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ],
+  [
+   "noreview",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "noreview",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "noreview",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "noreview",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "noreview",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "noreview",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "noreview",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ],
+  [
+   "nosuchad",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "nosuchad",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "nosuchad",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "nosuchad",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "nosuchad",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "nosuchad",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "nosuchad",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ],
+  [
+   "RUNSNOW1",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "RUNSNOW1",
+   "{\"t\":\"i\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "RUNSNOW1",
+   "{\"t\":\"i\",\"s\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "RUNSNOW1",
+   "{\"t\":\"c\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "RUNSNOW1",
+   "{\"t\":\"x\",\"s\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "RUNSNOW1",
+   "{\"t\":\"i\"}",
+   "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1"
+  ],
+  [
+   "RUNSNOW1",
+   "{\"t\":\"c\",\"s\":\"cccccccccccccccccccccccccccccccc\"}",
+   "Googlebot/2.1"
+  ]
+ ],
+ "figures": [
+  [
+   "runsnow1",
+   3,
+   1,
+   1,
+   3
+  ],
+  [
+   "endedago",
+   0,
+   0,
+   2,
+   0
+  ],
+  [
+   "longover",
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   "comesoon",
+   0,
+   0,
+   2,
+   0
+  ],
+  [
+   "waitsyet",
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   "creative",
+   3,
+   1,
+   1,
+   3
+  ],
+  [
+   "takenout",
+   0,
+   0,
+   2,
+   0
+  ],
+  [
+   "noreview",
+   0,
+   0,
+   2,
+   0
+  ]
+ ]
+}

@@ -107,7 +107,7 @@ pub fn home_location_name(t: &PublicSituation, vi: bool) -> Option<&'static str>
         LivesIn::Elsewhere if is_pickable_province(&t.current_province) => {
             province_name(&t.current_province, lang)
         }
-        LivesIn::City | LivesIn::Elsewhere | LivesIn::Abroad => return None,
+        LivesIn::Elsewhere | LivesIn::Abroad => return None,
     };
     (!name.is_empty()).then_some(name)
 }

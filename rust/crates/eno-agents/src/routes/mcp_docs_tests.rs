@@ -190,7 +190,6 @@ async fn the_route_with_its_limiter() {
 }
 
 #[tokio::test]
-#[ignore = "needs docs-tools (shared:lib/mcp#2), not ported"]
 async fn tools_as_typescript() {
     let cx = cx(NOWHERE);
     for row in rows(include_str!("../../tests/fixtures/mcp_docs_tools.jsonl")) {

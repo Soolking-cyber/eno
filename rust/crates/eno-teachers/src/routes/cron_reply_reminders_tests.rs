@@ -13,6 +13,7 @@ use axum::routing::any_service;
 use sha2::{Digest, Sha256};
 
 use super::*;
+use crate::message_email_run;
 use crate::read_unanswered::tests::{NOW, Tables, claim_time, cx, left, list, run as sql, tables};
 
 const NO_DATABASE: &str = "postgresql://postgres@127.0.0.1:9/none";
@@ -175,4 +176,88 @@ async fn whole_runs_as_the_typescript() {
         n += 1;
     }
     assert!(mails > 10, "{mails}");
+}
+
+/// The real loop and mailer. Only the clock is the recording's.
+struct Mails {
+    resend: Resend,
+    clock: message_email_run::tests::Script,
+}
+
+impl Post for Mails {
+    async fn send<J: MessageEmailJob>(
+        &self,
+        plan: &[J::Entry],
+        job: &J,
+        started_at: DbTime,
+    ) -> MessageEmailRun {
+        let deps = RunDeps {
+            mailer: &self.resend.mailer,
+            tokens: self.resend.tokens.as_ref(),
+            origin: &self.resend.origin,
+            max_sends: MAX_SENDS_PER_RUN,
+            clock: &self.clock,
+        };
+        send_message_emails(plan, job, started_at, &deps).await
+    }
+}
+
+/// `oracle/reminders.ts` of `shared-lib_teachers-4`: every email with its headers and key, every pause, and the rows after it.
+/// `TEACHERS_4_REMINDERS_FULL=<file>` takes the full recording.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn whole_runs_with_the_real_loop() {
+    let Tables {
+        _turn,
+        cx: known,
+        mut admin,
+        worlds,
+    } = tables().await;
+    let full = std::env::var("TEACHERS_4_REMINDERS_FULL").ok();
+    let full = full.map(|file| std::fs::read_to_string(file).unwrap());
+    let few = include_str!("../../tests/fixtures/shared-lib_teachers-4-reminders.jsonl");
+    let clock = message_email_run::tests::Script::default();
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let resend = format!("http://{}", listener.local_addr().unwrap());
+    message_email_run::tests::stand_in(listener, clock.clone());
+    let settings = [
+        ("CRON_SECRET", "cron-secret"),
+        ("RESEND_API_KEY", "re_test"),
+        ("RESEND_BASE_URL", &resend),
+    ];
+    let cx = Cx {
+        db: known.db.clone(),
+        fetch: eno_fetch::Fetch::inside(eno_fetch::HangUp::Fails, &[&resend]).unwrap(),
+        ..cx(NO_DATABASE, &settings)
+    };
+    let post = Mails {
+        resend: Resend::of(&cx),
+        clock: clock.clone(),
+    };
+    let (mut mails, mut n) = (0, 0);
+    for line in full.as_deref().unwrap_or(few).lines() {
+        let case: Value = serde_json::from_str(line).unwrap();
+        let (name, world) = (&case["name"], case["world"].as_u64().unwrap());
+        sql(&mut admin, &worlds[usize::try_from(world).unwrap()]["data"]).await;
+        let now = NOW + case["shift"].as_i64().unwrap();
+        *clock.world() = message_email_run::tests::World {
+            clock: now,
+            events: Vec::new(),
+            answers: list(&case["answers"]).to_vec().into_iter(),
+        };
+        let started = DbTime::from_millis(now).unwrap();
+        let (status, body) = run(cx.clone(), &post, started, false).await.unwrap();
+        assert_eq!(status.as_u16(), case["status"], "{world} {name}");
+        assert_eq!(body.to_string(), case["body"], "{world} {name}");
+        let (events, took) = {
+            let world = clock.world();
+            (Value::from(world.events.clone()), world.clock - now)
+        };
+        mails += list(&events).iter().filter(|e| e[0] == "send").count();
+        assert_eq!(events, case["events"], "{world} {name}");
+        assert_eq!(took, case["took"], "{world} {name}");
+        assert_eq!(left(&mut admin).await, case["left"], "{world} {name}");
+        n += 1;
+    }
+    assert!(n >= 30 && mails > 80, "{n} {mails}");
 }

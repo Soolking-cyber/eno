@@ -22,23 +22,16 @@ use serde_json::{Map, Value, json};
 use tokio_util::sync::CancellationToken;
 
 use crate::brief::{concierge_instructions, concierge_schema, gemini_concierge_schema};
-use crate::guards::PHONE_DIGITS;
+use crate::guards::{PHONE_DIGITS, speakable, spoken_digits};
+use crate::i18n_index::digitize_runs;
+use crate::json_stream::{partial_text, top_level_members};
 use crate::types::ConciergeAction;
 
-// The units that own these are not written yet: the tests answer for them with what the TypeScript answered. Once all are, the two `cfg`
-// lines go and the tests run on the real ones.
-#[cfg(not(test))]
-use crate::{
-    guards::{speakable, spoken_digits},
-    i18n_index::digitize_runs,
-    json_stream::{partial_text, top_level_members},
-};
+// `hedged_deltas` has no body yet: the tests take one seat instead.
 #[cfg(not(test))]
 use eno_classroom::tutor_ai::hedged_deltas;
 #[cfg(test)]
-use tests::stand_ins::{
-    digitize_runs, hedged_deltas, partial_text, speakable, spoken_digits, top_level_members,
-};
+use tests::stand_in::hedged_deltas;
 
 #[cfg(test)]
 mod tests;

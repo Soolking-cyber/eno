@@ -1,0 +1,409 @@
+{"f":"markedUp","a":"0","r":"0"}
+{"f":"markedUp","a":"1","r":"0"}
+{"f":"markedUp","a":"400","r":"0"}
+{"f":"markedUp","a":"454.5","r":"0"}
+{"f":"markedUp","a":"455","r":"1000"}
+{"f":"markedUp","a":"500","r":"1000"}
+{"f":"markedUp","a":"1000","r":"1000"}
+{"f":"markedUp","a":"5000","r":"6000"}
+{"f":"markedUp","a":"15000","r":"17000"}
+{"f":"markedUp","a":"25000","r":"28000"}
+{"f":"markedUp","a":"76500","r":"84000"}
+{"f":"markedUp","a":"76500.5","r":"84000"}
+{"f":"markedUp","a":"79000","r":"87000"}
+{"f":"markedUp","a":"81000","r":"89000"}
+{"f":"markedUp","a":"139500","r":"153000"}
+{"f":"markedUp","a":"239500","r":"263000"}
+{"f":"markedUp","a":"-500","r":"-1000"}
+{"f":"markedUp","a":"-5000","r":"-5000"}
+{"f":"markedUp","a":"1000000000000","r":"1100000000000"}
+{"f":"markedUp","a":"1e+308","r":"1.1000000000000002e+308"}
+{"f":"markedUp","a":"0.1","r":"0"}
+{"f":"markedUp","a":"123456789.123","r":"135802000"}
+{"f":"markedUp","a":"262000","r":"288000"}
+{"f":"markedUp","a":"353268","r":"389000"}
+{"f":"markedUp","a":"231500","r":"255000"}
+{"f":"markedUp","a":"315029","r":"347000"}
+{"f":"markedUp","a":"188154","r":"207000"}
+{"f":"markedUp","a":"167500","r":"184000"}
+{"f":"markedUp","a":"150500","r":"166000"}
+{"f":"markedUp","a":"201798","r":"222000"}
+{"f":"markedUp","a":"349374","r":"384000"}
+{"f":"markedUp","a":"327500","r":"360000"}
+{"f":"markedUp","a":"36850","r":"41000"}
+{"f":"markedUp","a":"159836","r":"176000"}
+{"f":"markedUp","a":"167000","r":"184000"}
+{"f":"markedUp","a":"2197","r":"2000"}
+{"f":"markedUp","a":"321000","r":"353000"}
+{"f":"markedUp","a":"215000","r":"237000"}
+{"f":"markedUp","a":"204346","r":"225000"}
+{"f":"markedUp","a":"80500","r":"89000"}
+{"f":"markedUp","a":"362500","r":"399000"}
+{"f":"markedUp","a":"243822","r":"268000"}
+{"f":"markedUp","a":"274228","r":"302000"}
+{"f":"markedUp","a":"227582","r":"250000"}
+{"f":"markedUp","a":"269000","r":"296000"}
+{"f":"markedUp","a":"34000","r":"37000"}
+{"f":"markedUp","a":"97294","r":"107000"}
+{"f":"markedUp","a":"163500","r":"180000"}
+{"f":"markedUp","a":"398921","r":"439000"}
+{"f":"markedUp","a":"2277","r":"3000"}
+{"f":"markedUp","a":"258500","r":"284000"}
+{"f":"markedUp","a":"52154","r":"57000"}
+{"f":"markedUp","a":"270500","r":"298000"}
+{"f":"markedUp","a":"142000","r":"156000"}
+{"f":"markedUp","a":"280238","r":"308000"}
+{"f":"markedUp","a":"191469","r":"211000"}
+{"f":"markedUp","a":"54000","r":"59000"}
+{"f":"markedUp","a":"52345","r":"58000"}
+{"f":"markedUp","a":"307500","r":"338000"}
+{"f":"markedUp","a":"87000","r":"96000"}
+{"f":"markedUp","a":"369500","r":"406000"}
+{"f":"markedUp","a":"393360","r":"433000"}
+{"f":"markedUp","a":"122000","r":"134000"}
+{"f":"markedUp","a":"210245","r":"231000"}
+{"f":"markedUp","a":"273414","r":"301000"}
+{"f":"markedUp","a":"51500","r":"57000"}
+{"f":"markedUp","a":"185000","r":"204000"}
+{"f":"markedUp","a":"173429","r":"191000"}
+{"f":"markedUp","a":"236000","r":"260000"}
+{"f":"markedUp","a":"125151","r":"138000"}
+{"f":"markedUp","a":"354000","r":"389000"}
+{"f":"markedUp","a":"12851","r":"14000"}
+{"f":"markedUp","a":"359229","r":"395000"}
+{"f":"markedUp","a":"287000","r":"316000"}
+{"f":"markedUp","a":"313298","r":"345000"}
+{"f":"markedUp","a":"10000","r":"11000"}
+{"f":"markedUp","a":"354883","r":"390000"}
+{"f":"markedUp","a":"80500","r":"89000"}
+{"f":"markedUp","a":"129000","r":"142000"}
+{"f":"markedUp","a":"278886","r":"307000"}
+{"f":"markedUp","a":"329278","r":"362000"}
+{"f":"markedUp","a":"191000","r":"210000"}
+{"f":"markedUp","a":"74500","r":"82000"}
+{"f":"markedUp","a":"16761","r":"18000"}
+{"f":"markedUp","a":"323500","r":"356000"}
+{"f":"markedUp","a":"220935","r":"243000"}
+{"f":"markedUp","a":"169234","r":"186000"}
+{"f":"markedUp","a":"396532","r":"436000"}
+{"f":"markedUp","a":"93500","r":"103000"}
+{"f":"markedUp","a":"269724","r":"297000"}
+{"f":"markedUp","a":"280500","r":"309000"}
+{"f":"markedUp","a":"114500","r":"126000"}
+{"f":"markedUp","a":"1733","r":"2000"}
+{"f":"markedUp","a":"288500","r":"317000"}
+{"f":"markedUp","a":"333236","r":"367000"}
+{"f":"markedUp","a":"317500","r":"349000"}
+{"f":"markedUp","a":"142300","r":"157000"}
+{"f":"markedUp","a":"47500","r":"52000"}
+{"f":"markedUp","a":"177500","r":"195000"}
+{"f":"markedUp","a":"175541","r":"193000"}
+{"f":"markedUp","a":"289500","r":"318000"}
+{"f":"markedUp","a":"105243","r":"116000"}
+{"f":"markedUp","a":"110500","r":"122000"}
+{"f":"markedUp","a":"113397","r":"125000"}
+{"f":"markedUp","a":"41914","r":"46000"}
+{"f":"markedUp","a":"21000","r":"23000"}
+{"f":"markedUp","a":"5000","r":"6000"}
+{"f":"markedUp","a":"192603","r":"212000"}
+{"f":"markedUp","a":"6500","r":"7000"}
+{"f":"markedUp","a":"152991","r":"168000"}
+{"f":"markedUp","a":"169000","r":"186000"}
+{"f":"markedUp","a":"374832","r":"412000"}
+{"f":"markedUp","a":"141000","r":"155000"}
+{"f":"markedUp","a":"120000","r":"132000"}
+{"f":"markedUp","a":"143500","r":"158000"}
+{"f":"markedUp","a":"180615","r":"199000"}
+{"f":"markedUp","a":"302500","r":"333000"}
+{"f":"markedUp","a":"217275","r":"239000"}
+{"f":"markedUp","a":"188564","r":"207000"}
+{"f":"markedUp","a":"155000","r":"171000"}
+{"f":"markedUp","a":"49757","r":"55000"}
+{"f":"markedUp","a":"238000","r":"262000"}
+{"f":"markedUp","a":"110000","r":"121000"}
+{"f":"markedUp","a":"331763","r":"365000"}
+{"f":"markedUp","a":"119405","r":"131000"}
+{"f":"markedUp","a":"151453","r":"167000"}
+{"f":"markedUp","a":"82000","r":"90000"}
+{"f":"markedUp","a":"371035","r":"408000"}
+{"f":"markedUp","a":"177000","r":"195000"}
+{"f":"markedUp","a":"16274","r":"18000"}
+{"f":"markedUp","a":"148000","r":"163000"}
+{"f":"markedUp","a":"187550","r":"206000"}
+{"f":"markedUp","a":"2164","r":"2000"}
+{"f":"markedUp","a":"167000","r":"184000"}
+{"f":"markedUp","a":"125131","r":"138000"}
+{"f":"markedUp","a":"333526","r":"367000"}
+{"f":"markedUp","a":"355500","r":"391000"}
+{"f":"markedUp","a":"139695","r":"154000"}
+{"f":"markedUp","a":"374500","r":"412000"}
+{"f":"markedUp","a":"270500","r":"298000"}
+{"f":"markedUp","a":"3500","r":"4000"}
+{"f":"markedUp","a":"4799","r":"5000"}
+{"f":"sheetNumber","a":"81000","r":"81000"}
+{"f":"sheetNumber","a":"81.000","r":"81000"}
+{"f":"sheetNumber","a":"81,000","r":"81000"}
+{"f":"sheetNumber","a":"1.234.500","r":"1234500"}
+{"f":"sheetNumber","a":"76500.5","r":"76500.5"}
+{"f":"sheetNumber","a":"8.1","r":"8.1"}
+{"f":"sheetNumber","a":"0","r":null}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":"call us","r":null}
+{"f":"sheetNumber","a":"0.500","r":"500"}
+{"f":"sheetNumber","a":"1.234,567","r":"1234567"}
+{"f":"sheetNumber","a":"1,234.5","r":null}
+{"f":"sheetNumber","a":"81 000","r":null}
+{"f":"sheetNumber","a":"81000đ","r":null}
+{"f":"sheetNumber","a":"8,1","r":null}
+{"f":"sheetNumber","a":" 81000 ","r":"81000"}
+{"f":"sheetNumber","a":" 81000﻿","r":"81000"}
+{"f":"sheetNumber","a":"81000","r":null}
+{"f":"sheetNumber","a":"\t81000\n","r":"81000"}
+{"f":"sheetNumber","a":"​81000","r":null}
+{"f":"sheetNumber","a":"８１０００","r":null}
+{"f":"sheetNumber","a":"٨١٠٠٠","r":null}
+{"f":"sheetNumber","a":"1e5","r":null}
+{"f":"sheetNumber","a":"0x10","r":null}
+{"f":"sheetNumber","a":"+5","r":null}
+{"f":"sheetNumber","a":"-5","r":null}
+{"f":"sheetNumber","a":".5","r":null}
+{"f":"sheetNumber","a":"5.","r":null}
+{"f":"sheetNumber","a":"1..000","r":null}
+{"f":"sheetNumber","a":"1,000,00","r":null}
+{"f":"sheetNumber","a":"1000,000","r":null}
+{"f":"sheetNumber","a":"001","r":"1"}
+{"f":"sheetNumber","a":"000.000","r":null}
+{"f":"sheetNumber","a":"10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000","r":null}
+{"f":"sheetNumber","a":"999999999999999999999999999999","r":"1e+30"}
+{"f":"sheetNumber","a":"12.345","r":"12345"}
+{"f":"sheetNumber","a":"123.456.789","r":"123456789"}
+{"f":"sheetNumber","a":"1234.567","r":"1234.567"}
+{"f":"sheetNumber","a":"Infinity","r":null}
+{"f":"sheetNumber","a":"NaN","r":null}
+{"f":"sheetNumber","a":"81000\n5","r":null}
+{"f":"sheetNumber","a":"81.000.","r":null}
+{"f":"sheetNumber","a":".000","r":null}
+{"f":"sheetNumber","a":"１.000","r":null}
+{"f":"sheetNumber","a":" 95a 00","r":null}
+{"f":"sheetNumber","a":"9","r":"9"}
+{"f":"sheetNumber","a":"a 9.00","r":null}
+{"f":"sheetNumber","a":",0a ..","r":null}
+{"f":"sheetNumber","a":" ","r":null}
+{"f":"sheetNumber","a":"a50015, ","r":null}
+{"f":"sheetNumber","a":"1,.","r":null}
+{"f":"sheetNumber","a":"511","r":"511"}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":".5","r":null}
+{"f":"sheetNumber","a":"0,1a1","r":null}
+{"f":"sheetNumber","a":"  00,1","r":null}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":".00. ","r":null}
+{"f":"sheetNumber","a":"0.a9,","r":null}
+{"f":"sheetNumber","a":"0.","r":null}
+{"f":"sheetNumber","a":"00","r":null}
+{"f":"sheetNumber","a":" 1,0,.","r":null}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":"a0.09","r":null}
+{"f":"sheetNumber","a":"a","r":null}
+{"f":"sheetNumber","a":"  .0","r":null}
+{"f":"sheetNumber","a":".1a9","r":null}
+{"f":"sheetNumber","a":"09","r":"9"}
+{"f":"sheetNumber","a":"a.0,a,0","r":null}
+{"f":"sheetNumber","a":"00.","r":null}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":"050","r":"50"}
+{"f":"sheetNumber","a":"1 .00,1","r":null}
+{"f":"sheetNumber","a":"a1,0a5a","r":null}
+{"f":"sheetNumber","a":"91,5aa0","r":null}
+{"f":"sheetNumber","a":" 1a0","r":null}
+{"f":"sheetNumber","a":"00900111","r":"900111"}
+{"f":"sheetNumber","a":"1a1","r":null}
+{"f":"sheetNumber","a":".","r":null}
+{"f":"sheetNumber","a":"01a95aa","r":null}
+{"f":"sheetNumber","a":".","r":null}
+{"f":"sheetNumber","a":".,90.","r":null}
+{"f":"sheetNumber","a":"0a0","r":null}
+{"f":"sheetNumber","a":"0005000.","r":null}
+{"f":"sheetNumber","a":"5a","r":null}
+{"f":"sheetNumber","a":"000,a9.","r":null}
+{"f":"sheetNumber","a":"00,.,. ","r":null}
+{"f":"sheetNumber","a":" 9","r":"9"}
+{"f":"sheetNumber","a":".59a5","r":null}
+{"f":"sheetNumber","a":",a","r":null}
+{"f":"sheetNumber","a":"10","r":"10"}
+{"f":"sheetNumber","a":".,1.0a10","r":null}
+{"f":"sheetNumber","a":"5","r":"5"}
+{"f":"sheetNumber","a":"9.0 ","r":"9"}
+{"f":"sheetNumber","a":"a0a9.91","r":null}
+{"f":"sheetNumber","a":"00..000","r":null}
+{"f":"sheetNumber","a":"a9","r":null}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":"5a,5a9","r":null}
+{"f":"sheetNumber","a":"000 ","r":null}
+{"f":"sheetNumber","a":"905 ","r":"905"}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":"0,.,","r":null}
+{"f":"sheetNumber","a":".a","r":null}
+{"f":"sheetNumber","a":".05.005","r":null}
+{"f":"sheetNumber","a":" ,","r":null}
+{"f":"sheetNumber","a":"1 .509","r":null}
+{"f":"sheetNumber","a":"1 a 101.","r":null}
+{"f":"sheetNumber","a":" . ,.09","r":null}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":"0,55","r":null}
+{"f":"sheetNumber","a":"1099a10","r":null}
+{"f":"sheetNumber","a":",119 05a","r":null}
+{"f":"sheetNumber","a":" 0a","r":null}
+{"f":"sheetNumber","a":",","r":null}
+{"f":"sheetNumber","a":"a 0a0","r":null}
+{"f":"sheetNumber","a":"0","r":null}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":" a09a0","r":null}
+{"f":"sheetNumber","a":".500","r":null}
+{"f":"sheetNumber","a":"001","r":"1"}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":"059.a,5.","r":null}
+{"f":"sheetNumber","a":"a 0, .","r":null}
+{"f":"sheetNumber","a":"0a19a01","r":null}
+{"f":"sheetNumber","a":"","r":null}
+{"f":"sheetNumber","a":"0","r":null}
+{"f":"sheetNumber","a":"0, 11a0","r":null}
+{"f":"sheetNumber","a":"59a00a99","r":null}
+{"f":"sheetNumber","a":"1a.a90","r":null}
+{"f":"sheetNumber","a":",a0.a9","r":null}
+{"f":"sheetNumber","a":"0","r":null}
+{"f":"sheetNumber","a":"00","r":null}
+{"f":"sheetNumber","a":"0","r":null}
+{"f":"sheetNumber","a":"1 ,","r":null}
+{"f":"isOutOfStock","a":null,"r":false}
+{"f":"isOutOfStock","a":"","r":false}
+{"f":"isOutOfStock","a":"Hết hàng / Out of stock","r":true}
+{"f":"isOutOfStock","a":"Còn hàng / In stock","r":false}
+{"f":"isOutOfStock","a":"SOLD OUT","r":true}
+{"f":"isOutOfStock","a":"sold  out","r":false}
+{"f":"isOutOfStock","a":"soldout","r":false}
+{"f":"isOutOfStock","a":"ſold out","r":false}
+{"f":"isOutOfStock","a":"Out of stocK","r":false}
+{"f":"isOutOfStock","a":"out of stocK","r":true}
+{"f":"isOutOfStock","a":"HẾT HÀNG","r":true}
+{"f":"isOutOfStock","a":"hẾt Hàng","r":true}
+{"f":"isOutOfStock","a":"hết hàng","r":false}
+{"f":"isOutOfStock","a":"het hang","r":false}
+{"f":"isOutOfStock","a":"xx out of stock yy","r":true}
+{"f":"isOutOfStock","a":"out of stock","r":false}
+{"f":"isOutOfStock","a":"OUT OF STOCK","r":true}
+{"f":"isOutOfStock","a":"Hết  hàng","r":false}
+{"f":"isOutOfStock","a":"hết hàn","r":false}
+{"f":"parseSheet","a":"null","r":null}
+{"f":"parseSheet","a":"1","r":null}
+{"f":"parseSheet","a":"\"x\"","r":null}
+{"f":"parseSheet","a":"true","r":null}
+{"f":"parseSheet","a":"[]","r":null}
+{"f":"parseSheet","a":"{}","r":null}
+{"f":"parseSheet","a":"{\"isNotionError\":true,\"message\":\"x\"}","r":null}
+{"f":"parseSheet","a":"{\"result\":null}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[]}}},\"recordMap\":{\"block\":{}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":\"a\"}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":{}}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\"]}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\"]}}},\"recordMap\":{\"block\":null}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\"]}}},\"recordMap\":{\"block\":\"x\"}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\"]}}},\"recordMap\":{\"block\":5}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"0\",\"1\",\"00\",\"length\",\"-1\"]}}},\"recordMap\":{\"block\":[{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}]}}","r":[{"id":"0","title":"t","price":81000,"expires":null,"effective":null,"stock":null},{"id":"1","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"a\",5,null,[\"a\"],\"zz\",\"constructor\",\"toString\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null},{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[1,2]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":null}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":null}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{\"value\":null},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":false}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":false}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{\"value\":false},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":true}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":true}}}}","throws":"TypeError"}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{\"value\":true},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","throws":"TypeError"}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":0}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":0}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{\"value\":0},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":1}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":1}}}}","throws":"TypeError"}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{\"value\":1},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","throws":"TypeError"}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":\"\"}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":\"\"}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{\"value\":\"\"},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":\"x\"}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":\"x\"}}}}","throws":"TypeError"}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{\"value\":[1]},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":0}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":\"x\"}}}}","throws":"TypeError"}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":{\"value\":[]}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{\"value\":{\"properties\":null}},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{\"value\":{\"properties\":\"\"}},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"properties\":false}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"properties\":\"abc\"}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":{\"properties\":\"abc\"}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null},{"id":"b","title":"","price":null,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"b\",\"a\"]}}},\"recordMap\":{\"block\":{\"b\":{\"value\":{\"properties\":true}},\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}}}}}","r":[{"id":"b","title":"","price":null,"expires":null,"effective":null,"stock":null},{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":{\"properties\":{}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null},{"id":"b","title":"","price":null,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":\"x\",\"properties\":{\"title\":[[\"o\"]],\"M}Bk\":[[\"1\"]]}}}}}","throws":"TypeError"}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"Out of stock\"]],\"uRDf\":5,\"Vnj|\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":20261130}]]]],\"Vnj|\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]]}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"81.000\"]],\"uRDf\":[[\"Hết hàng\"]],\"Vnj|\":[[\"Hết hàng\"]]}}}}}}","r":[{"id":"r0","title":"A","price":null,"expires":null,"effective":null,"stock":null},{"id":"r1","title":"A","price":81000,"expires":null,"effective":null,"stock":"Hết hàng"}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[],\"M}Bk\":null,\"uRDf\":[[5],\"z\",[\"c\"]],\"czDR\":[[\"81\"],[\"000\"]],\"Vnj|\":[[\"call\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"uRDf\":[[5],\"z\",[\"c\"]],\"Vnj|\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]]}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"M}Bk\":[[5],\"z\",[\"c\"]],\"uRDf\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]],\"czDR\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"Vnj|\":[[]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"Hết hàng\"]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"Vnj|\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]]}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":20261130}]]]],\"czDR\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"Vnj|\":[[]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":20261130}]]]],\"uRDf\":[[5],\"z\",[\"c\"]],\"Vnj|\":null}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"Out of stock\"]],\"uRDf\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]],\"czDR\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"Vnj|\":[[\"call\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"Out of stock\"]],\"M}Bk\":null,\"uRDf\":[[\"\"]],\"czDR\":[[\"call\"]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]]}}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":20261130}]]]],\"Vnj|\":[[\"Out of stock\"]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"uRDf\":[[\"81.000\"]],\"czDR\":\"x\",\"Vnj|\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]]}}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"uRDf\":[[\"Hết hàng\"]],\"Vnj|\":[]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"M}Bk\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]],\"uRDf\":[],\"czDR\":[[]],\"Vnj|\":\"x\"}}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"Vnj|\":5}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"81000\"]],\"uRDf\":null,\"Vnj|\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]]}}}}}}","r":[{"id":"r0","title":"A","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"\"]],\"uRDf\":[[\"\"]],\"Vnj|\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[]],\"uRDf\":[],\"Vnj|\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[5],\"z\",[\"c\"]],\"M}Bk\":[[\"81000\"]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-13-99\"}]]]],\"czDR\":[],\"Vnj|\":[[\"81\"],[\"000\"]]}}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"Hết hàng\"]],\"uRDf\":[[\"81.000\"]],\"Vnj|\":5}}}}}}","r":[{"id":"r0","title":"c","price":81000,"expires":"2026-13-99","effective":null,"stock":"81000"},{"id":"r1","title":"","price":null,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"call\"]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-13-99\"}]]]],\"Vnj|\":[[\"81.000\"]]}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"Out of stock\"]],\"M}Bk\":[[]],\"uRDf\":[[\"Out of stock\"]],\"czDR\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]],\"Vnj|\":[]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":5,\"M}Bk\":[[5],\"z\",[\"c\"]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"czDR\":[[\"Hết hàng\"]],\"Vnj|\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\",\"r2\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]],\"uRDf\":\"x\",\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]]}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[]],\"uRDf\":\"x\",\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-13-99\"}]]]]}}},\"r2\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"M}Bk\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"uRDf\":5,\"czDR\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":20261130}]]]],\"Vnj|\":[[5],\"z\",[\"c\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\",\"r2\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"Out of stock\"]],\"uRDf\":[[\"Out of stock\"]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]]}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"Out of stock\"]],\"M}Bk\":[[\"call\"]],\"uRDf\":[[\"81\"],[\"000\"]],\"czDR\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]],\"Vnj|\":null}}}},\"r2\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":20261130}]]]],\"uRDf\":[[5],\"z\",[\"c\"]],\"czDR\":[[\"81\"],[\"000\"]],\"Vnj|\":[[\"81000\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"81000\"]],\"M}Bk\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]],\"uRDf\":[[\"81000\"]],\"czDR\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"Vnj|\":[[\"81\"],[\"000\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"81.000\"]],\"uRDf\":[[\"Hết hàng\"]],\"Vnj|\":[[\"\"]]}}}}}}","r":[{"id":"r0","title":"A","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[],\"uRDf\":[[]],\"Vnj|\":[[\"call\"]]}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"M}Bk\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"uRDf\":null,\"czDR\":[],\"Vnj|\":[[\"81\"],[\"000\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\",\"r2\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"uRDf\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"Vnj|\":[[]]}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"Vnj|\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]]}}},\"r2\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"81.000\"]],\"M}Bk\":[[\"81000\"]],\"uRDf\":5,\"czDR\":[[\"81\"],[\"000\"]],\"Vnj|\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]]}}}}}}}","r":[{"id":"r0","title":"","price":null,"expires":"2026-12-01","effective":null,"stock":null},{"id":"r1","title":"A","price":null,"expires":"2026-11-26","effective":null,"stock":"ab"},{"id":"r2","title":"81.000","price":81000,"expires":null,"effective":null,"stock":"ab"}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"Vnj|\":[[\"\"]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"Hết hàng\"]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"uRDf\":5,\"czDR\":[[]],\"Vnj|\":[[\"81.000\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"81.000\"]],\"M}Bk\":[[]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-13-99\"}]]]],\"czDR\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-13-99\"}]]]],\"Vnj|\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[]],\"M}Bk\":[[\"81.000\"]],\"uRDf\":[],\"czDR\":[[\"\"]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-13-99\"}]]]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"81000\"]],\"M}Bk\":5,\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"czDR\":[[5],\"z\",[\"c\"]],\"Vnj|\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]]}}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"Vnj|\":5}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"Hết hàng\"]],\"M}Bk\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]],\"uRDf\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"czDR\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"Vnj|\":\"x\"}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"uRDf\":[[\"81.000\"]],\"czDR\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":20261130}]]]],\"Vnj|\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"81000\"]],\"Vnj|\":[[5],\"z\",[\"c\"]]}}}}}}","r":[{"id":"r0","title":"A","price":81000,"expires":null,"effective":null,"stock":"c"}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[5],\"z\",[\"c\"]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-13-99\"}]]]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]]}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]],\"uRDf\":[[]],\"czDR\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"Vnj|\":[[\"call\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[],\"uRDf\":[[\"\"]],\"Vnj|\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"\"]],\"uRDf\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"Vnj|\":5}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":5,\"M}Bk\":[[\"81\"],[\"000\"]],\"czDR\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"Vnj|\":[[\"81\"],[\"000\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[]],\"uRDf\":[[]],\"Vnj|\":[[\"Out of stock\"]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]],\"uRDf\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]],\"Vnj|\":[[\"Hết hàng\"]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"81000\"]],\"uRDf\":[[\"81\"],[\"000\"]],\"Vnj|\":[[\"call\"]]}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":\"x\",\"M}Bk\":\"x\",\"uRDf\":[[\"\"]],\"czDR\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]],\"Vnj|\":[]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"\"]],\"uRDf\":[[\"call\"]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]]}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"M}Bk\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]],\"uRDf\":[[\"\"]],\"czDR\":[[\"81000\"]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"81.000\"]],\"uRDf\":[[5],\"z\",[\"c\"]],\"Vnj|\":[[]]}}}}}}","r":[{"id":"r0","title":"A","price":81000,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"M}Bk\":[[\"81\"],[\"000\"]],\"uRDf\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":20261130}]]]],\"czDR\":[[\"call\"]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-13-99\"}]]]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"M}Bk\":[[\"Out of stock\"]],\"uRDf\":[[\"81000\"]],\"czDR\":[[\"\"]],\"Vnj|\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]]}}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"uRDf\":[[\"Hết hàng\"]],\"czDR\":5,\"Vnj|\":5}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"M}Bk\":[],\"uRDf\":[[\"Hết hàng\"]],\"czDR\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"Vnj|\":[[]]}}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"Out of stock\"]],\"M}Bk\":[[\"81\"],[\"000\"]],\"uRDf\":[[]],\"czDR\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"Vnj|\":[[\"Out of stock\"]]}}}}}}}","r":[{"id":"r0","title":"","price":null,"expires":null,"effective":"2026-12-01","stock":null},{"id":"r1","title":"Out of stock","price":81000,"expires":null,"effective":"2027-01-01","stock":"Out of stock"}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"81\"],[\"000\"]],\"uRDf\":[[\"Hết hàng\"]],\"czDR\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"Vnj|\":[[\"81000\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"81.000\"]],\"uRDf\":5,\"Vnj|\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]]}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"call\"]],\"M}Bk\":[[]],\"uRDf\":null,\"czDR\":[[\"Out of stock\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]],\"M}Bk\":\"x\",\"uRDf\":\"x\",\"czDR\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":20261130}]]]],\"M}Bk\":5,\"uRDf\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]],\"czDR\":[[\"81.000\"]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-1-1\"}]]]]}}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[5],\"z\",[\"c\"]],\"M}Bk\":[[\"81.000\"]],\"uRDf\":[[\"81.000\"]],\"czDR\":\"x\",\"Vnj|\":[[\"call\"]]}}}}}}}","r":[{"id":"r0","title":"","price":null,"expires":null,"effective":null,"stock":null},{"id":"r1","title":"c","price":81000,"expires":null,"effective":null,"stock":"call"}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[]],\"uRDf\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\",\"r2\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"M}Bk\":5,\"uRDf\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"czDR\":[[]],\"Vnj|\":[[\"call\"]]}}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":null,\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"uRDf\":\"x\",\"czDR\":[[\"‣\",[[\"d\",{\"start_date\":\"2026-11-30\\n\"}]]],[\"‣\",[[\"d\",{\"start_date\":\"２０２６-11-30\"}]]]],\"Vnj|\":[]}}}},\"r2\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"call\"]],\"M}Bk\":[[]],\"uRDf\":5,\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\",\"r2\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"M}Bk\":[[\"81000\"]],\"czDR\":[[\"81.000\"]],\"Vnj|\":[[]]}}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"81000\"]],\"uRDf\":[[]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":20261130}]]]]}}},\"r2\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"81.000\"]],\"M}Bk\":[[\"Hết hàng\"]],\"uRDf\":[[\"Out of stock\"]],\"czDR\":5,\"Vnj|\":[]}}}}}}}","r":[{"id":"r0","title":"","price":81000,"expires":null,"effective":null,"stock":null},{"id":"r1","title":"A","price":81000,"expires":null,"effective":null,"stock":null},{"id":"r2","title":"81.000","price":null,"expires":null,"effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":null,\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"uRDf\":[[\"81000\"]],\"czDR\":[[\"81.000\"]],\"Vnj|\":[]}}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[],\"M}Bk\":[[\"81\"],[\"000\"]],\"uRDf\":null,\"czDR\":[[\"\"]],\"Vnj|\":[[\"81.000\"]]}}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"M}Bk\":[[\"81\"],[\"000\"]],\"uRDf\":[[\"Out of stock\"]],\"czDR\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"Vnj|\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]]}}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[],\"uRDf\":5,\"Vnj|\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\",\"r2\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"\"]],\"uRDf\":[[\"call\"]],\"Vnj|\":[[5],\"z\",[\"c\"]]}}},\"r1\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"Hết hàng\"]],\"M}Bk\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]],\"uRDf\":[[\"‣\",\"x\"],[\"‣\",[[\"d\",{}],[\"d\",\"str\"],[\"d\",{\"start_date\":\"2027-01-01\"}]]]],\"czDR\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]],\"Vnj|\":[[\"‣\",[[\"b\"],\"x\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-12-01\"}]]]]}}}},\"r2\":{\"value\":{\"properties\":{\"title\":[[\"A\"]],\"M}Bk\":[[\"Hết hàng\"]],\"uRDf\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]],\"Vnj|\":null}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"r0\",\"r1\"]}}},\"recordMap\":{\"block\":{\"r0\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"M}Bk\":[[\"Hết hàng\"]],\"uRDf\":[[\"81.000\"]],\"czDR\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]],\"Vnj|\":\"x\"}}}},\"r1\":{\"value\":{\"properties\":{\"title\":[[\"\"]],\"M}Bk\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-13-99\"}]]]],\"uRDf\":[[\"a\"],[\"‣\"],[\"b\",[[\"b\"]]]],\"Vnj|\":[[\"‣\",[[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-26\"}]]]]}}}}}}","r":null}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":{\"properties\":{\"title\":[[\"D\"]],\"uRDf\":[[\"‣\",[[\"d\",null],[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]]}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null},{"id":"b","title":"D","price":null,"expires":"2026-11-30","effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":{\"properties\":{\"title\":[[\"D\"]],\"uRDf\":[[\"‣\",[[\"d\"],[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]]}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null},{"id":"b","title":"D","price":null,"expires":"2026-11-30","effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":{\"properties\":{\"title\":[[\"D\"]],\"uRDf\":[[\"‣\",[[\"d\",5],[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]]}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null},{"id":"b","title":"D","price":null,"expires":"2026-11-30","effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":{\"properties\":{\"title\":[[\"D\"]],\"uRDf\":[[\"‣\",[[],[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]]}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null},{"id":"b","title":"D","price":null,"expires":"2026-11-30","effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":{\"properties\":{\"title\":[[\"D\"]],\"uRDf\":[[\"‣\",[null,[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]]}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null},{"id":"b","title":"D","price":null,"expires":"2026-11-30","effective":null,"stock":null}]}
+{"f":"parseSheet","a":"{\"result\":{\"reducerResults\":{\"collection_group_results\":{\"blockIds\":[\"a\",\"b\"]}}},\"recordMap\":{\"block\":{\"a\":{\"value\":{\"value\":{\"properties\":{\"title\":[[\"t\"]],\"M}Bk\":[[\"81000\"]]}}}},\"b\":{\"value\":{\"properties\":{\"title\":[[\"D\"]],\"uRDf\":[[\"‣\",[\"d\",[\"d\",{\"type\":\"date\",\"start_date\":\"2026-11-30\"}]]]]}}}}}}","r":[{"id":"a","title":"t","price":81000,"expires":null,"effective":null,"stock":null},{"id":"b","title":"D","price":null,"expires":"2026-11-30","effective":null,"stock":null}]}
+{"f":"sheetQuery","r":"{\"source\":{\"type\":\"collection\",\"id\":\"3696fcb7-1242-81a6-81f7-000b8060aff8\",\"spaceId\":\"dfb6fcb7-1242-81fa-9b18-0003ed75c742\"},\"collectionView\":{\"id\":\"3696fcb7-1242-81f0-8378-000cb8989994\",\"spaceId\":\"dfb6fcb7-1242-81fa-9b18-0003ed75c742\"},\"loader\":{\"type\":\"reducer\",\"reducers\":{\"collection_group_results\":{\"type\":\"results\",\"limit\":200}},\"sort\":[],\"searchQuery\":\"\",\"userTimeZone\":\"Asia/Ho_Chi_Minh\"}}"}

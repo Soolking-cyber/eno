@@ -21,28 +21,6 @@ use seed::Run;
 /// `NOW` of `oracle/common.ts`.
 const NOW: i64 = 1_798_357_041_500;
 
-/// ⚠️ Remove this module when `eno_ads::serve` (shared:lib/ads#4) has its bodies.
-pub(super) mod stand_in {
-    use super::super::{FeedCard, Query};
-
-    pub(in super::super) fn ad_eligible_request(q: &Query, offset: i64, histogram: bool) -> bool {
-        let has = |name| q.get(name).is_some_and(|v| !v.is_empty());
-        offset == 0
-            && !histogram
-            && q.get("ads") != Some("0")
-            && !has("seller")
-            && !has("ids")
-            && q.get("featured") != Some("true")
-    }
-
-    pub(in super::super) fn with_ad(rows: Vec<FeedCard>, ad: Option<FeedCard>) -> Vec<FeedCard> {
-        let Some(ad) = ad else { return rows };
-        let id = ad.id().to_owned();
-        let others = rows.into_iter().filter(|row| row.id() != id);
-        [ad].into_iter().chain(others).collect()
-    }
-}
-
 /// `None`: Vertex is not configured.
 #[derive(Clone, Default)]
 struct Ranked(Arc<Mutex<Option<Vec<String>>>>);

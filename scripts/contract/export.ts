@@ -274,9 +274,114 @@ async function mcpSkills() {
   return { skills: listSkills({ ads: true }).map((e) => ({ ...e.frontmatter, ads: !open.has(e.uri), uri: e.uri, digest: e.resources[0].digest, size: e.resources[0].size, text: readSkill(e.uri, { ads: true })!.contents[0].text })) }
 }
 
+/** What /api/mcp/search says of its tools, and the note a GoPlus apartment's description starts with. */
+async function mcpSearch() {
+  const { searchToolDescriptors } = await import('@/app/api/mcp/search/tools')
+  const { GOPLUS_TENANT_NOTE_EN } = await import('@/lib/goplus-listing')
+  return { tools: searchToolDescriptors(), tenantNote: GOPLUS_TENANT_NOTE_EN }
+}
+
+/** The five ad tools as tools/list shows them (src/lib/mcp/ad-tools.ts through tools.ts' schema post-processing). */
+async function mcpAdTools() {
+  const { toolDescriptors } = await import('@/lib/mcp/tools')
+  const { AD_TOOLS } = await import('@/lib/mcp/ad-tools')
+  const names = new Set(AD_TOOLS.map((t) => t.name))
+  return toolDescriptors().filter((t) => names.has(t.name))
+}
+
+/** The MCP Apps card page with its two per-site parts left open (src/lib/mcp/apps.ts). */
+async function mcpApps() {
+  const { listingCardsHtml } = await import('@/lib/mcp/apps')
+  const { OAUTH_ISSUER } = await import('@/lib/api/oauth')
+  const { SITE_NAME } = await import('@/lib/edition')
+  const cfg = JSON.stringify({ site: new URL(OAUTH_ISSUER).origin, siteName: SITE_NAME })
+  const cardsPage = listingCardsHtml().replace(cfg, () => '__CFG__').replace(`<title>${SITE_NAME} listings`, '<title>__SITE_NAME__ listings')
+  if (!cardsPage.includes('__CFG__') || !cardsPage.includes('__SITE_NAME__')) throw new Error('mcp-apps: the card page no longer has its two per-site parts')
+  return { cardsPage }
+}
+
+/** The six chat tools of the signed-in MCP server, as tools/list prints them, with what the server itself reads of each. */
+async function mcpMessagingTools() {
+  const { toolDescriptors } = await import('@/lib/mcp/tools')
+  const { MESSAGING_TOOLS } = await import('@/lib/mcp/messaging-tools')
+  const listed = new Map(toolDescriptors().map((d) => [d.name, d]))
+  return { tools: MESSAGING_TOOLS.map((t) => ({ ...listed.get(t.name)!, scope: t.scope, retired: Object.entries(t.retired ?? {}) })) }
+}
+
+/** The 15 shop tools of the signed-in MCP server, as tools/list prints them, with what the server itself reads of each. */
+async function mcpShopTools() {
+  const { TOOLS, toolDescriptors } = await import('@/lib/mcp/tools')
+  const { MESSAGING_TOOLS } = await import('@/lib/mcp/messaging-tools')
+  const { AD_TOOLS } = await import('@/lib/mcp/ad-tools')
+  const listed = new Map(toolDescriptors().map((d) => [d.name, d]))
+  const others = new Set([...MESSAGING_TOOLS, ...AD_TOOLS].map((t) => t.name))
+  const { DELETE_HOLD_MESSAGE } = await import('@/lib/core/listings')
+  // The one long sentence that tools.ts writes inline.
+  const licence = /throw new ToolError\(e\.code, '(This reads as[^'\n]*)'\)/.exec(readFileSync(new URL('../../src/lib/mcp/tools.ts', import.meta.url), 'utf8'))
+  if (!licence) throw new Error('the provider licence sentence of create_listing is gone')
+  return { providerLicenceRequired: licence[1], deleteHoldMessages: DELETE_HOLD_MESSAGE, tools: TOOLS.filter((t) => !others.has(t.name)).map((t) => ({ ...listed.get(t.name)!, scope: t.scope, retired: Object.entries(t.retired ?? {}) })) }
+}
+
+/** The A2A Agent Card with placeholders for what a deployment says of itself. */
+async function a2aCard() {
+  const { agentCard } = await import('@/lib/a2a/agent')
+  const { OAUTH_ISSUER } = await import('@/lib/api/oauth')
+  const { SITE_NAME } = await import('@/lib/edition')
+  const { COMPANY } = await import('@/lib/site-legal')
+  return JSON.parse(JSON.stringify(agentCard()).replaceAll(OAUTH_ISSUER, '{{issuer}}').replaceAll(SITE_NAME, '{{site}}').replaceAll(COMPANY.nameEn, '{{company}}'))
+}
+
+/** The ODP Service Document and the words of eno.vn's own offering; the site's address, the prices and the days are left open. */
+async function odpContract() {
+  const { serviceDocument, listOfferings } = await import('../../src/lib/odp/service')
+  const { OAUTH_ISSUER } = await import('../../src/lib/api/oauth')
+  const { BANK_PERIOD } = await import('../../src/lib/ads/bank-periods')
+  const { formatMoneyFull, moneyLocale } = await import('../../src/lib/vnd')
+  const service = JSON.stringify(serviceDocument()).replaceAll(`${OAUTH_ISSUER}/`, '{origin}/')
+  const ad = ((await listOfferings(new URL('https://x.invalid/?limit=1&representation=full'))).items as Record<string, string>[])[0]
+  let description = ad.description
+  for (const p of ['week', 'month', 'quarter'] as const) {
+    const { days, priceVnd } = BANK_PERIOD[p]
+    const said = `${formatMoneyFull(priceVnd, '₫', moneyLocale('en'))} for ${days} days`
+    if (!description.includes(said)) throw new Error(`odp: the ad no longer says "${said}"`)
+    description = description.replace(said, `{${p}Price} for {${p}Days} days`)
+  }
+  return { service: JSON.parse(service), adName: ad.name, adDescription: description }
+}
+
+/** The words of `GET /agents.md`, with the site's address and the tool list left open (rust/crates/eno-agents). */
+async function agentsMd() {
+  const { GET } = await import('../../src/app/md/agents/route')
+  const { SITE_ORIGIN } = await import('../../src/app/md/markdown-response')
+  const { mainToolDescriptors } = await import('../../src/lib/mcp/all-tools')
+  const list = mainToolDescriptors().map((t) => `- \`${t.name}\` — ${t.description}`).join('\n')
+  const text = await (await GET()).text()
+  const body = text.slice(text.indexOf('\n---\n\n') + 6)
+  if (!body.startsWith('# ') || !body.includes(list)) throw new Error('agents-md.json: the tool list is not in the document')
+  return { body: body.replace(list, () => '{TOOLS}').replaceAll(SITE_ORIGIN, '{SITE_ORIGIN}') }
+}
+
+/** The fixed parts of /webmcp.js: the script around the read tools' lines, the two write tools' lines, the short descriptions. */
+async function webmcp() {
+  const { buildWebmcpScript, SITE_TEXT_ONLY_TOOLS, WEBMCP_DESCRIPTIONS } = await import('@/lib/webmcp-script')
+  const empty = buildWebmcpScript([])
+  const mark = '\n    register('
+  const at = empty.indexOf(mark)
+  const end = empty.indexOf('\n', empty.lastIndexOf(mark) + 1)
+  return { head: empty.slice(0, at), writes: empty.slice(at + 1, end), tail: empty.slice(end), descriptions: WEBMCP_DESCRIPTIONS, siteTextOnly: [...SITE_TEXT_ONLY_TOOLS] }
+}
+
 async function electronicsSpecs() {
   const { SPECS, COMPAT_DISPLAY_PREFIXES } = await import('../../src/lib/electronics-specs')
   return { specs: SPECS, compatDisplayPrefixes: COMPAT_DISPLAY_PREFIXES }
+}
+
+/** The wording that runtime code refuses (copy-rules.ts). Bun writes non-ASCII letters of `.source` as escapes. */
+async function copyRules() {
+  const { RETIRED_TRUST_CLAIMS, TEACHERS_COUNSEL_WORDS } = await import('../../src/lib/copy-rules')
+  const { regexSourceText } = await import('../../src/lib/regex-source')
+  const r = (x: RegExp) => ({ source: regexSourceText(x.source, x.flags), flags: x.flags })
+  return { retiredTrustClaims: RETIRED_TRUST_CLAIMS.map(r), teachersCounselWords: r(TEACHERS_COUNSEL_WORDS) }
 }
 
 const pageLists: string[][] = []
@@ -295,14 +400,29 @@ const files: Record<string, unknown> = {
   'geo.json': await geoData(),
   'geo-cases.json': await geoCases(),
   'concierge-lexicon.json': await conciergeLexicon(),
+  'copy-rules.json': await copyRules(),
   'partner-stores.json': (await import('../../src/lib/partner-stores')).PARTNER_STORES,
   'iso-alpha3.json': [...(await import('../../src/lib/payments/eligibility')).ISO_ALPHA3],
   'vn-banks.json': (await import('../../src/lib/payments/vn-banks')).VN_BANKS,
   'landing-targets.json': await landingTargets(),
   'electronics-specs.json': await electronicsSpecs(),
   'mcp-skills.json': await mcpSkills(),
+  'coffee-rows.json': Object.entries((await import('../../src/lib/coffee-sync')).COFFEE_ROWS),
+  'a2a-card.json': await a2aCard(),
+  'agents-md.json': await agentsMd(),
+  'odp.json': await odpContract(),
+  // tools/list of /api/ucp/mcp.
+  'ucp-mcp-tools.json': (await import('../../src/lib/ucp/mcp')).ucpMcpDescriptors(),
+  'webmcp.json': await webmcp(),
+  'mcp-ad-tools.json': await mcpAdTools(),
+  'mcp-apps.json': await mcpApps(),
+  'mcp-docs-tools.json': (await import('@/lib/mcp/docs-tools')).docsToolDescriptors(),
+  'mcp-messaging-tools.json': await mcpMessagingTools(),
+  'mcp-search.json': await mcpSearch(),
+  'mcp-shop-tools.json': await mcpShopTools(),
   ...await tables(),
   'rever-buildings.json': (await import('../../src/generated/rever-buildings')).REVER_BUILDINGS,
+  'delete-hold-copy.json': (await import('../../src/lib/delete-hold-copy')).DELETE_HOLD_COPY,
   'mt-words.json': mtWordsData,
   'sources.json': sources(),
 }

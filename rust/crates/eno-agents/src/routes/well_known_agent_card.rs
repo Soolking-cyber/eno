@@ -18,7 +18,7 @@ use js_compat::{json::stringify, text::trim};
 use crate::a2a_agent::agent_card;
 
 async fn get(State(cx): State<Cx>, headers: HeaderMap) -> Response {
-    match stringify(agent_card(&Site::from_config(&cx.config))) {
+    match stringify(&agent_card(&Site::from_config(&cx.config))) {
         Ok(body) => answer(&headers, body),
         Err(error) => {
             tracing::error!(%error, "the agent card could not be written");
