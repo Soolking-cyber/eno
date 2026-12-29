@@ -187,6 +187,11 @@ functions = [
   "own_browser(uuid, uuid, text)",
   "own_device_save(uuid, uuid, text, text, text)",
   "own_device_drop(uuid, uuid, text)",
+  # One more view for a listing that is shown (scripts/rust-login-view-counter.sql).
+  "count_listing_view(text, uuid)",
+  # The searches of today and yesterday (scripts/rate-limit-pg.mjs): one for a searcher, a term and a day, and the terms most asked for.
+  "trend_log(text, text)",
+  "trend_top(integer, integer, integer)",
   # new-apple (scripts/rust-login-timers-2.sql): status and price of the new goods of three shops eno runs, and of nothing else.
   "new_goods_links(text)",
   "new_goods_sold(text[])",
@@ -248,7 +253,7 @@ select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "pr
 select = ["listingId", "day", "views", "leads"]
 
 [tables.Category]
-select = ["id", "slug", "name", "nameVi", "icon", "color"]
+select = ["id", "slug", "name", "nameVi", "icon", "color", "description"]
 
 # The shop's name, and whether it has an owner or is an official partner: "seller" of an offer in the feeds. The others are what a card of the
 # home page says about the shop; none is a phone, an address or a paper of its owner.
@@ -269,7 +274,9 @@ select = ["handle", "sellerId", "profileId"]
 [tables.Brand]
 select = ["id", "slug", "name", "normalized", "status",
   # /api/brands and the logos: what a brand is drawn with, and the order of the catalogue.
-  "iconSlug", "logoPath", "listingCount"]
+  "iconSlug", "logoPath", "listingCount",
+  # /api/search/resolve: other spellings of a brand.
+  "aliases"]
 
 # /api/listings: the one paid ad of a first page, and what an advertiser's own card shows. Not who paid, how much, or a review's reasons.
 # Only while the ad runs: a renewal is active already before it starts.

@@ -695,6 +695,8 @@ async fn without_its_setting_a_public_read_is_not_mounted() {
             ("/api/home/cards", listings),
             ("/api/recommendations", listings),
             ("/api/search/suggest", listings),
+            ("/api/search/resolve", listings),
+            ("/api/search/trending", listings),
             ("/api/auth/providers", providers),
             ("/api/v1/status", there),
         ] {
@@ -719,7 +721,9 @@ fn the_fake_services_can_only_be_on_this_machine() {
     }
 }
 
-const WRITES: [&str; 13] = [
+const WRITES: [&str; 14] = [
+    // Its GET is asked for below.
+    "/api/search/trending",
     "/api/csp-report",
     "/api/listings/{id}/view",
     "/api/page-speed",

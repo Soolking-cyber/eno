@@ -188,10 +188,14 @@ async fn send(
     (status, cache, String::from_utf8(body.to_vec()).unwrap())
 }
 
+fn answer_of_next() -> Response {
+    axum::http::StatusCode::MISDIRECTED_REQUEST.into_response()
+}
+
 async fn view(run: &mut Run) {
     run.seed().await;
     let cx = run.cx();
-    let routes = routes().with_state(cx.clone());
+    let routes = routes(answer_of_next).with_state(cx.clone());
     for case in lines(include_str!(
         "../../tests/fixtures/area-listings-2-view.jsonl"
     )) {
@@ -463,7 +467,7 @@ async fn waits(admin: &mut PgConnection) {
 /// Next runs a handler to its end when the visitor has gone (decision 48).
 async fn a_visitor_who_leaves(run: &mut Run) {
     let uri = "/api/listings/v-other/view";
-    leaves(run, "Listing", routes(), uri, "").await;
+    leaves(run, "Listing", routes(answer_of_next), uri, "").await;
     let views: i32 = sqlx::query_scalar(r#"SELECT views FROM "Listing" WHERE id = 'v-other'"#)
         .fetch_one(&mut run.admin)
         .await
@@ -482,7 +486,7 @@ async fn a_visitor_who_leaves(run: &mut Run) {
 async fn start() -> Run {
     let url = std::env::var("AREA_LISTINGS_2_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     let purged = Purged::default();

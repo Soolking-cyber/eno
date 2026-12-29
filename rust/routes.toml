@@ -366,6 +366,26 @@ paths = ["/api/search/suggest"]
 probe = "/api/search/suggest?q=iphone"
 probe_has = '"listings":\[\{"id":'
 
+# Whether the words of a search name a brand or a model. Counts its visitor, so a busy moment is a 503 and not Next's.
+[[group]]
+name = "search-resolve"
+owner = "group-j2"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/search/resolve"]
+probe = "/api/search/resolve?q=samsung"
+probe_has = '^\{"brand":"samsung",'
+
+# What stands under an empty search: the terms most searched for, and six categories.
+[[group]]
+name = "search-trending"
+owner = "group-j2"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/search/trending"]
+probe = "/api/search/trending"
+probe_has = '"categories":\[\{"slug":'
+
 # Asks the auth server at its public address, at most every ten minutes. A `false` can also mean that it was not reached, so the probe wants
 # the `true` of today.
 [[group]]
@@ -1022,10 +1042,18 @@ paths = ["/api/track/rental-journey"]
 # The views of a listing: one for a visitor in six hours. The mark that a visitor was counted is in the database, so both sides may count.
 [[group]]
 name = "listing-view"
-owner = "group-2b"
+owner = "group-j2"
 on = false
 methods = ["POST", "OPTIONS"]
 paths = ["/api/listings/{id}/view"]
+
+# A search that was sent off: one for a searcher, a term and a day, by a row that both sides write. Mounted where ENO_RS_COUNT_BEACONS is.
+[[group]]
+name = "search-log"
+owner = "group-j2"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/search/trending"]
 
 # These two add up in memory and write every 30 seconds: Next and Rust may both count, but a reader may count twice in the half hour after a
 # switch. So switch once.

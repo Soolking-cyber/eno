@@ -20,8 +20,15 @@ use crate::trending::{get_trending, post_trending_route};
 
 const CACHE: &str = "public, s-maxage=300, stale-while-revalidate=600";
 
-pub fn routes() -> Router<Cx> {
-    Router::new().route("/api/search/trending", exports().get(get).post(post).done())
+/// `counts`: whether a search is counted here. Where it is not, a POST is a 405, not a 204 that counts nothing.
+pub fn routes(counts: bool) -> Router<Cx> {
+    let only_read = exports().get(get);
+    let all = if counts {
+        only_read.post(post)
+    } else {
+        only_read
+    };
+    Router::new().route("/api/search/trending", all.done())
 }
 
 #[derive(Debug, Serialize)]

@@ -38,7 +38,7 @@ use eno_photos::Photos;
 use eno_schools::routes::listings_map;
 use tokio::time::timeout;
 
-use crate::{mcp_split::all_but_reads, to_next::to_next};
+use crate::{counters::LIVE, mcp_split::all_but_reads, to_next::to_next};
 
 /// What these routes read through [`Config`], with the values of the Next container: absent there, absent here.
 const SETTINGS: [&str; 17] = [
@@ -70,6 +70,8 @@ pub struct Settings {
     edition: Result<EditionConfig, String>,
     bridge: Result<Bridge, String>,
     photos: Option<Photos>,
+    /// Whether searches are counted here, as [`crate::counters`] are.
+    counts: bool,
 }
 
 impl Settings {
@@ -85,6 +87,7 @@ impl Settings {
         Self {
             config: Arc::new(config),
             edition: EditionConfig::from_env(&var),
+            counts: var(LIVE).as_deref() == Some("true"),
             photos: match var("ENO_PHOTO_HELPER").map(PathBuf::from) {
                 Some(program) => program.is_file().then(|| Photos::at(program)),
                 None => Photos::installed(),
@@ -142,7 +145,7 @@ impl Settings {
             all = all.merge(eno_agents::routes::ask::routes(search.clone(), to_next));
             let mcp = mcp(search, keys);
             let turns = Turns::new(EACH, WAIT);
-            let counted = listing_reads().with_state(dear.clone());
+            let counted = listing_reads(self.counts).with_state(dear.clone());
             let reads = shelf_reads(dear.clone(), scope.clone())
                 .merge(feed(dear, scope))
                 .layer(from_fn_with_state(turns.clone(), or_next))
@@ -302,14 +305,18 @@ fn shelf_reads(cx: Cx, scope: EditionScope) -> Router<Cx> {
         .with_state(cx)
 }
 
-/// The other cards of the home page and the typeahead. Each leaves out eno's own desks, and refuses when they cannot be found.
-fn listing_reads() -> Router<Cx> {
-    use eno_listings::routes::{home_cards, recommendations, search_suggest};
+/// The other cards of the home page, the typeahead and what stands under an empty search. Each leaves out eno's own desks, and refuses when they cannot be found.
+fn listing_reads(counts: bool) -> Router<Cx> {
+    use eno_listings::routes::{
+        home_cards, recommendations, search_resolve, search_suggest, search_trending,
+    };
 
     Router::new()
         .merge(home_cards::routes())
         .merge(recommendations::routes())
         .merge(search_suggest::routes())
+        .merge(search_resolve::routes())
+        .merge(search_trending::routes(counts))
 }
 
 /// The guard gives each public spelling its route here. `openai-apps-challenge` is in [`crate::documents`]; `agent-card`, `ai-catalog` and

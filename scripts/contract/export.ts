@@ -491,6 +491,7 @@ const READS: Record<string, string[]> = {
   'saved-listings-write': [], 'notifications-read': [], 'notifications-delete': [], 'feedback': [], 'price-alerts': [], 'consent': [],
   'typing': [], 'conversation-hide': [], 'message-unsend': [], 'offer-answer': [], 'message-send': [], 'thread-read': ['small-lists.json', 'taxonomy.json'], 'chat-begin': ['small-lists.json', 'taxonomy.json'], 'reactions': ['small-lists.json'], 'report-supplement': [],
   'report': ['dispute-copy.json', 'reported-content.json', 'i18n.json'], 'report-appeal': ['dispute-copy.json'],
+  'search-resolve': ['small-lists.json', 'taxonomy.json'], 'search-trending': ['search-synonyms.json', 'small-lists.json', 'taxonomy.json'], 'search-log': [],
   // Everyday settings of a signed-in person.
   'saved-searches': ['district-words.json', 'i18n.json', 'listings-districts.json', 'taxonomy.json'],
   'saved-searches-write': ['district-words.json', 'i18n.json', 'listings-districts.json', 'taxonomy.json'],

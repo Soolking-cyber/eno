@@ -58,7 +58,7 @@ fn compact(value: &str) -> Value {
 async fn answers_as_the_typescript() {
     let url = std::env::var("AREA_SEARCH_1_DB").expect("AREA_SEARCH_1_DB");
     assert!(
-        url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"),
+        url.starts_with("postgresql://postgres@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     let mut admin = PgConnection::connect(&url).await.unwrap();

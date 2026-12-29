@@ -27,8 +27,10 @@ use eno_metrics::{
 };
 use eno_session::admin::Caller;
 
+use crate::to_next::to_next;
+
 /// Said by the live container alone: a service on a developer's machine may be wired to the live database.
-const LIVE: &str = "ENO_RS_COUNT_BEACONS";
+pub(crate) const LIVE: &str = "ENO_RS_COUNT_BEACONS";
 /// Where Next answers inside the server's network, such as `http://eno-vn-app:8080`.
 const NEXT: &str = "ENO_NEXT_URL";
 const NEXT_SECRET: &str = "ENO_INTERNAL_SECRET";
@@ -133,7 +135,7 @@ impl Counters {
         };
         let scope = EditionScope::new(db.clone(), &self.edition);
         Ok(in_memory
-            .merge(id_view::routes())
+            .merge(id_view::routes(to_next))
             .merge(csp_report::routes())
             .merge(signup_prompt::routes())
             .merge(site_stats::routes(scope))

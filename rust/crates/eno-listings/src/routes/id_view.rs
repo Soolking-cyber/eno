@@ -1,7 +1,8 @@
 //! `src/app/api/listings/[id]/view/route.ts`; unit `area:listings#2`, note `area-listings-2.md`.
 //!
 //! The view counter. Public; every answer is `{"ok":true,"counted":bool}`, and a crawler, a repeat within six hours, a hidden
-//! listing and the seller's own visit are not counted.
+//! listing and the seller's own visit are not counted. The login has no right on the counter: `count_listing_view`
+//! (scripts/rust-login-view-counter.sql) adds one, for a listing that is shown and a visitor who is not its seller.
 
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -16,19 +17,19 @@ use eno_base::bot_ua::is_bot_request;
 use eno_core::cx::Cx;
 use eno_db::{DbError, Window, sqlx};
 use eno_guard::{ClientIp, Json, bare_500, exports};
-use eno_session::admin::{Caller, put_set_cookies};
+use eno_session::admin::Caller;
 use serde_json::json;
 use uuid::Uuid;
 
 use super::saved_listings::{Own, caller};
-use crate::listing_counters::{ListingCounter, bump_listing_counter};
 
 /// The recorded cases of this unit's five routes in this crate, on a database.
 #[cfg(test)]
 #[path = "area_listings_2_tests.rs"]
 mod tests;
 
-pub fn routes() -> Router<Cx> {
+/// `to_next`: the answer that hands a request on to Next.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
     let own = Arc::new(Own::default());
     let post = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Request| {
         // ⛔ A crawler is told apart before the limiter, which writes a row for every call.
@@ -38,15 +39,16 @@ pub fn routes() -> Router<Cx> {
         let ip = request.extensions().get::<ClientIp>();
         let ip = ip.map_or_else(|| "anon".to_owned(), |ClientIp(ip)| ip.to_string());
         let caller = caller(&cx, &own, &request);
+        // ⛔ Before the limiter: both servers use its row, and Next would find this visitor counted already.
+        if caller.as_ref().is_some_and(Caller::needs_a_refresh) {
+            return to_next();
+        }
         let db = cx.db.clone();
         // The page sends this as it goes: without the count, the limiter's row would keep the next view out for six hours.
-        let done = db.run_to_end(async move {
-            let mut response = view(&cx, &ip, &id, caller.as_ref()).await;
-            if let Some(caller) = &caller {
-                put_set_cookies(caller, response.headers_mut());
-            }
-            Ok::<_, DbError>(response)
-        });
+        let done =
+            db.run_to_end(
+                async move { Ok::<_, DbError>(view(&cx, &ip, &id, caller.as_ref()).await) },
+            );
         done.await.unwrap_or_else(|error| {
             tracing::error!(%error, "[listing-view] failed");
             bare_500()
@@ -107,6 +109,8 @@ async fn count(cx: &Cx, id: &str, caller: Option<&Caller>) -> Result<bool, DbErr
     {
         return Ok(false);
     }
-    let moved = bump_listing_counter(cx.db.one_write(), id, ListingCounter::Views).await?;
-    Ok(moved > 0)
+    let viewer = viewer.and_then(|viewer| Uuid::try_parse(viewer).ok());
+    let counted = sqlx::query_scalar("SELECT public.count_listing_view($1, $2)");
+    let counted = counted.bind(id).bind(viewer);
+    Ok(counted.fetch_one(cx.db.one_write()).await?)
 }

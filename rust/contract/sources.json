@@ -1174,6 +1174,39 @@
    "src/lib/text-relevance.ts": "a7c5f9a1dff47757"
   }
  },
+ "/api/search/resolve": {
+  "rust": "rust/crates/eno-listings/src/routes/search_resolve.rs",
+  "files": {
+   "src/app/api/search/resolve/route.ts": "98163b8b9963020f",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/brand-category.ts": "87226ffec96a8398",
+   "src/lib/brand-normalize.ts": "e60108e27eb90bd3",
+   "src/lib/brand.ts": "f86c653b766b08d1",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/fold.ts": "400aba1b3d2d0692",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347"
+  }
+ },
+ "/api/search/trending": {
+  "rust": "rust/crates/eno-listings/src/routes/search_trending.rs",
+  "files": {
+   "src/app/api/search/trending/route.ts": "3a0f7f5bb2575865",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/categories.ts": "de269ff9d36c9a39",
+   "src/lib/category-lead.ts": "ffcda59510e3b345",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/fold.ts": "400aba1b3d2d0692",
+   "src/lib/retired-categories.ts": "76ac4f44c5f98f92",
+   "src/lib/search-match.ts": "e0c4c047b910648c",
+   "src/lib/search-synonyms.ts": "688ada52efe1bdb6",
+   "src/lib/trending.ts": "bc7584e48e30d779"
+  }
+ },
  "/api/auth/providers": {
   "rust": "rust/crates/eno-auth/src/routes/providers.rs",
   "files": {"src/app/api/auth/providers/route.ts":"95a619da32a0688d","src/lib/auth/facebook.ts":"94e8c4d811d879ae","src/lib/facebook-signin.ts":"64c250a77a30f7fa"}

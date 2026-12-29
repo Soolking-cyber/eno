@@ -136,6 +136,12 @@ them too, and need no setting of their own. Before the first `on` of any: `scrip
 `@eno_rs_to_next`: a browser whose session is about to end is answered by Next. The service never reads the address or the key of a device: it
 hands them to a function that saves them, and Next sends every notice.
 
+The views of a listing (`listing-view`) are mounted with the counters. `search-resolve`, `search-trending` and `search-log` are mounted with the
+public reads, and the last one only where `ENO_RS_COUNT_BEACONS` is `true`. An answer hides that a search could not be counted. So before the first `on` of any:
+`scripts/rust-login-view-counter.sql` as `postgres`,
+then `role.mjs --apply`. Both servers write the same rows of the limiter and of the searches, so a visitor and a searcher count once whichever
+server is asked, and each group can go back at any time.
+
 What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KEYS=on` beside `NEXT_PUBLIC_APP_URL`; without it the
 routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
 `scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.

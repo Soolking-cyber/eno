@@ -418,15 +418,7 @@ async fn every_address_answers_with_the_rights_of_the_file() {
     each_right_of_the_feed_is_needed().await;
     places_and_listing_files(&app).await;
 
-    // The login gets this right together with the switch of the counter.
-    let mut owner = common::owner().await;
-    let given = r#"GRANT UPDATE (views) ON "Listing" TO eno_rust;
-        CREATE POLICY l1_views ON "Listing" FOR UPDATE TO eno_rust USING (true)"#;
-    owner.execute(given).await.expect("grant");
     a_view_is_counted_once(&app).await;
-    let taken =
-        r#"DROP POLICY l1_views ON "Listing"; REVOKE UPDATE (views) ON "Listing" FROM eno_rust"#;
-    owner.execute(taken).await.expect("revoke");
 }
 
 async fn views_of(id: &str) -> (i32, bool) {

@@ -60,6 +60,7 @@ scripts/site-member-count.sql
 scripts/rust-login-uploads.sql
 scripts/rust-login-teachers.sql
 scripts/rust-login-everyday.sql
+scripts/rust-login-view-counter.sql
 scripts/rust-login-timers.sql
 scripts/rust-login-timers-2.sql
 scripts/rust-files-role.sql
