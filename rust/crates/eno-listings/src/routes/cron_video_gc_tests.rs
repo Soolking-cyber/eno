@@ -454,10 +454,12 @@ async fn whole_runs_as_in_typescript() {
         (r#"[{"other":1}]"#, "only 0 of 2 files were deleted"),
         (r#"[{"name":"f0.mp4"}]"#, "only 1 of 2 files were deleted"),
     ] {
-        let mut stand = stand.lock().unwrap();
-        stand.lists = answers(&json!([{ "status": 200, "page": [0, 2, "2020-01-01T00:00:00Z"] }]));
-        stand.removes = VecDeque::from([(200, gone.to_owned())]);
-        drop(stand);
+        {
+            let mut stand = stand.lock().unwrap();
+            stand.lists =
+                answers(&json!([{ "status": 200, "page": [0, 2, "2020-01-01T00:00:00Z"] }]));
+            stand.removes = VecDeque::from([(200, gone.to_owned())]);
+        }
         let answer = ask(&with_files, Method::GET, "", Some("Bearer sekret")).await;
         let failed = json!({ "error": said, "orphans": 2 }).to_string();
         assert_eq!(answer, (500, failed));
