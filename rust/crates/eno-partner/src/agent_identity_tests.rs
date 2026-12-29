@@ -133,11 +133,13 @@ async fn all_routes(database: &str) -> Router {
         let cookies = format!("{cookies}Set-Cookie: b=2\r\n");
         reply(&cookies, &json!({ "userId": id }))
     });
+    let keys = eno_oauth::oauth::OAuth::settings_from("test-secret-for-agent-auth");
     let settings = [
         ("NEXT_PUBLIC_APP_URL", "https://eno.vn"),
         ("NEXT_PUBLIC_SUPABASE_URL", &*auth.await),
         ("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "k"),
-        ("SUPABASE_SECRET_KEY", "test-secret-for-agent-auth"),
+        (keys[0].0, &keys[0].1),
+        (keys[1].0, &keys[1].1),
     ];
     let settings = settings.map(|(name, value)| (name.to_owned(), value.to_owned()));
     let config = DbConfig::new(database).unwrap().role_check(RoleCheck::Off);
@@ -412,8 +414,8 @@ async fn a_renewed_session_counts_and_its_cookies_go_on_the_answer() {
 
 fn database() -> String {
     let url = std::env::var("AREA_AGENT_1_DB").unwrap();
-    let ours = "postgresql://postgres@127.0.0.1:5571/eno_gate_u_";
-    assert!(url.starts_with(ours), "not a throwaway database");
+    let ours = url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_");
+    assert!(ours, "not a throwaway database");
     url
 }
 

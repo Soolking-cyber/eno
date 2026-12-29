@@ -484,13 +484,15 @@ fn hex(bytes: &[u8]) -> String {
 
 fn cx(database: &str, env: &BTreeMap<String, String>) -> Cx {
     let config = DbConfig::new(database).unwrap().role_check(RoleCheck::Off);
+    let keys = eno_oauth::oauth::OAuth::settings_from("test-secret-for-oauth-grant");
     let settings = [
         ("NEXT_PUBLIC_APP_URL", ISS),
         ("NEXT_PUBLIC_ENO_EDITION", "marketplace"),
         ("VISA_SHOP_OWNER_EMAIL", "desk@example.test"),
         ("TRIP_DESK_OWNER_EMAIL", "desk@example.test"),
         ("ADMIN_EMAILS", "admin@example.test"),
-        ("SUPABASE_SECRET_KEY", "test-secret-for-oauth-grant"),
+        (keys[0].0, &keys[0].1),
+        (keys[1].0, &keys[1].1),
     ];
     let settings = settings.map(|(name, value)| (name.to_owned(), value.to_owned()));
     let more = env
@@ -759,8 +761,8 @@ impl Runner {
 
 fn database() -> String {
     let url = std::env::var("AREA_V1_1_DB").unwrap();
-    let ours = "postgresql://postgres@127.0.0.1:5571/eno_gate_u_";
-    assert!(url.starts_with(ours), "not a throwaway database");
+    let ours = url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_");
+    assert!(ours, "not a throwaway database");
     url
 }
 

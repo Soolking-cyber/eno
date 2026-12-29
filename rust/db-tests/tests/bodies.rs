@@ -53,10 +53,16 @@ async fn no_route_reads_a_body_without_end() {
     run(["DELETE FROM rl_window".to_owned()]).await;
     let stand = Stand::start().await;
     let helper = std::env::current_exe().expect("this program");
+    let key = "5e".repeat(32);
     let more = [
         ("ENO_RS_COUNT_BEACONS", "true"),
         ("ENO_RS_FILES_KEY", "files"),
         ("ENO_RS_PARTNER_KEYS", "on"),
+        ("ENO_RS_SIGN_IN_HELPERS", "on"),
+        ("ENO_RS_SIGN_IN_TOKENS", "on"),
+        ("ENO_RS_HANDOFF_PAIR_KEY", &key),
+        ("ENO_RS_ACCESS_TOKEN_KEY", &key),
+        ("ENO_RS_GRANT_KEY", &key),
         ("ANTHROPIC_API_KEY", "nobody asks"),
         ("ENO_PHOTO_HELPER", helper.to_str().expect("its path")),
     ];

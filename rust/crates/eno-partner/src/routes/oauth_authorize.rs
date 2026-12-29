@@ -35,8 +35,8 @@ use time::OffsetDateTime;
 use url::Url;
 use uuid::Uuid;
 
-/// The largest form read.
-pub(crate) const MAX_BODY: usize = 10 * 1024 * 1024;
+/// The largest form read: a ticket and an answer. The guard lets no more through.
+pub(crate) const MAX_BODY: usize = eno_guard::JSON_BODY_CAP;
 /// How often, and with which pauses, a second press looks for the answer of the first.
 const LOOKS: usize = 15;
 const PAUSE: Duration = Duration::from_millis(200);
@@ -763,11 +763,13 @@ mod tests {
                 "HTTP/1.1 200 OK\r\nSet-Cookie: a=1; Path=/\r\nSet-Cookie: b=2\r\nContent-Length: {size}\r\n\r\n{body}"
             )
         });
+        let keys = OAuth::settings_from("test-secret-for-oauth-grant");
         let settings = [
             ("NEXT_PUBLIC_APP_URL", "https://eno.vn"),
             ("NEXT_PUBLIC_SUPABASE_URL", &*auth.await),
             ("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", "k"),
-            ("SUPABASE_SECRET_KEY", "test-secret-for-oauth-grant"),
+            (keys[0].0, &keys[0].1),
+            (keys[1].0, &keys[1].1),
         ];
         let settings = settings.map(|(name, value)| (name.to_owned(), value.to_owned()));
         let config = DbConfig::new(database).unwrap().role_check(RoleCheck::Off);
@@ -908,7 +910,7 @@ mod tests {
     fn database() -> String {
         let url = std::env::var("AREA_OAUTH_1_DB").unwrap();
         assert!(
-            url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"),
+            url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
             "not a throwaway database"
         );
         url
@@ -937,7 +939,8 @@ mod tests {
     }
 
     /// `AREA_OAUTH_1_DB="$(fleetdb area-oauth-1)"`. The cases are those of `oracle/route.ts`, which ran the TypeScript route with its own
-    /// `oauth-grant.ts` on such a database: same answers, same rows left. It needs the bodies of `oauth_grant.rs`.
+    /// `oauth-grant.ts` on such a database: same answers, same rows left. Not among them: the shops'
+    /// table without its column for the owner, where the TypeScript still connects a person alone and a function of the database cannot.
     #[tokio::test]
     #[ignore = "needs a throwaway database"]
     async fn the_same_answers_and_rows_as_typescript() {

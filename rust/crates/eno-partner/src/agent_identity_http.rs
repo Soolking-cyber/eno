@@ -439,12 +439,12 @@ pub(crate) mod replay {
         attempt: &Value,
         profile_id: &str,
         seller_id: &str,
-        now: f64,
     ) -> Result<bool, Error> {
-        let args = json!([attempt, profile_id, seller_id, now]);
+        // TypeScript is told the time; here the database has it.
+        let args = json!([attempt, profile_id, seller_id, now()]);
         match recorded("completeClaim", args) {
             Some(answer) => answer.map(|won| won == true),
-            None => real::complete_claim(cx, attempt, profile_id, seller_id, now).await,
+            None => real::complete_claim(cx, attempt, profile_id, seller_id).await,
         }
     }
 

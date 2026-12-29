@@ -1,6 +1,7 @@
 //! `src/lib/api/oauth.ts`: the access tokens of the partner API and the MCP server, signed by us and good for an hour.
 //!
-//! The keys come from `SUPABASE_SECRET_KEY`, so a token of one app is good in the other as long as both have the same secret.
+//! The keys are those that Next derives from a secret of the site, which this service never gets: `infra/vn-node/rs/eno-rs-keys.py` writes them
+//! into its settings. So a token of one app is good in the other.
 #![warn(unused, clippy::all)]
 
 use std::fmt;
@@ -47,6 +48,11 @@ pub const SIGN_IN_SCOPES: [&str; 7] = {
     let [f, g] = MESSAGING_SCOPES;
     [a, b, c, d, e, f, g]
 };
+
+/// Signs access tokens.
+pub const ACCESS_KEY: &str = "ENO_RS_ACCESS_TOKEN_KEY";
+/// Seals consent tickets and codes.
+pub const GRANT_KEY: &str = "ENO_RS_GRANT_KEY";
 
 /// Who issues tokens and grants, and the keys for it. One for the service, made at its start.
 pub struct OAuth {
@@ -116,22 +122,35 @@ impl OAuth {
             mcp_resource: format!("{issuer}/api/mcp"),
             keys: ikm.filter(|ikm| !ikm.is_empty()).and_then(|ikm| {
                 Some(Keys {
-                    access: derive(ikm, "partner-api-access-token")?,
-                    grant: derive(ikm, "authorization-grant")?,
+                    access: hmac(&derive(ikm, "partner-api-access-token")?)?,
+                    grant: hmac(&derive(ikm, "authorization-grant")?)?,
                 })
             }),
         }
     }
 
+    /// The two settings as the server's script writes them. For tests: the service itself has no such secret.
+    #[must_use]
+    pub fn settings_from(ikm: &str) -> [(&'static str, String); 2] {
+        let key = |purpose| derive(ikm.as_bytes(), purpose).unwrap_or_default();
+        [
+            (ACCESS_KEY, hex(&key("partner-api-access-token"))),
+            (GRANT_KEY, hex(&key("authorization-grant"))),
+        ]
+    }
+
     /// Without `NEXT_PUBLIC_APP_URL` the service must not start: it would not know its own name.
     pub fn from_config(config: &Config) -> Result<Self, String> {
         let issuer = config.get("NEXT_PUBLIC_APP_URL");
-        let secret = config.get("SUPABASE_SECRET_KEY");
-        let secret = secret.or_else(|| config.get("CRON_SECRET"));
-        Ok(Self::new(
-            issuer.ok_or("NEXT_PUBLIC_APP_URL is not set")?,
-            secret.map(str::as_bytes),
-        ))
+        let key = |name| match config.get(name) {
+            None => Ok(None),
+            Some(key) => read_key(key).map(Some).ok_or(format!("{name} is no key")),
+        };
+        let keys = key(ACCESS_KEY)?.zip(key(GRANT_KEY)?);
+        Ok(Self {
+            keys: keys.map(|(access, grant)| Keys { access, grant }),
+            ..Self::new(issuer.ok_or("NEXT_PUBLIC_APP_URL is not set")?, None)
+        })
     }
 
     /// The `iss` of every token. The documents for agents must print exactly this.
@@ -217,13 +236,29 @@ pub fn looks_like_access_token(raw: &str) -> bool {
     raw.split('.').count() == 3 && !raw.contains(' ')
 }
 
-/// HKDF with SHA-256. Neither step can fail with 32 bytes.
-fn derive(ikm: &[u8], purpose: &str) -> Option<Hmac<Sha256>> {
+/// HKDF with SHA-256. It cannot fail with 32 bytes.
+fn derive(ikm: &[u8], purpose: &str) -> Option<[u8; 32]> {
     let mut key = [0; 32];
-    Hkdf::<Sha256>::new(Some(b"eno-oauth-v1"), ikm)
-        .expand(purpose.as_bytes(), &mut key)
-        .ok()?;
-    Hmac::new_from_slice(&key).ok()
+    let made = Hkdf::<Sha256>::new(Some(b"eno-oauth-v1"), ikm).expand(purpose.as_bytes(), &mut key);
+    made.ok().map(|()| key)
+}
+
+fn hmac(key: &[u8]) -> Option<Hmac<Sha256>> {
+    Hmac::new_from_slice(key).ok()
+}
+
+fn hex(bytes: &[u8]) -> String {
+    bytes.iter().map(|byte| format!("{byte:02x}")).collect()
+}
+
+/// 32 bytes in 64 hexadecimal digits.
+fn read_key(text: &str) -> Option<Hmac<Sha256>> {
+    if text.len() != 64 || !text.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
+    let byte = |at: usize| u8::from_str_radix(text.get(at..at + 2)?, 16).ok();
+    let key: Option<Vec<u8>> = (0..64).step_by(2).map(byte).collect();
+    hmac(&key?)
 }
 
 pub(crate) fn sign(key: &Hmac<Sha256>, text: &str) -> String {
@@ -356,10 +391,11 @@ mod tests {
     /// texts, which are signed here.
     #[test]
     fn the_same_tokens_as_typescript() {
+        let [access, grant] = OAuth::settings_from("test-secret-for-oauth-grant");
         let oauth = OAuth::from_config(&config(&[
             ("NEXT_PUBLIC_APP_URL", "https://eno.vn//"),
-            ("SUPABASE_SECRET_KEY", "test-secret-for-oauth-grant"),
-            ("CRON_SECRET", "unused"),
+            (access.0, &access.1),
+            (grant.0, &grant.1),
         ]));
         let oauth = oauth.unwrap();
         for line in include_str!("../tests/fixtures/oauth.jsonl").lines() {
@@ -385,14 +421,27 @@ mod tests {
             scopes: vec!["a".to_owned()],
             aud: None,
         };
-        assert!(OAuth::from_config(&config(&[("CRON_SECRET", "a")])).is_err());
+        let [access, grant] = OAuth::settings_from("another-secret");
+        // As in infra/vn-node/rs/test_keys.py.
+        let both = [
+            "9495afbb4f8db78b62994aec8ba659be44eb7433c0227e99cde4e97e7f24ad3e",
+            "7bc08d17d07e3a845b26f7b33674c44fd463f62679cd49139f218e1c18282f23",
+        ];
+        assert_eq!([&*access.1, &*grant.1], both);
+        let (access, grant) = ((access.0, &*access.1), (grant.0, &*grant.1));
+        assert!(OAuth::from_config(&config(&[access, grant])).is_err());
+        for no_key in ["a", &"g".repeat(64), &format!("{}é", "a".repeat(62))] {
+            let error = OAuth::from_config(&config(&[site, access, (GRANT_KEY, no_key)]));
+            assert_eq!(error.unwrap_err(), "ENO_RS_GRANT_KEY is no key");
+        }
 
-        let bare = OAuth::from_config(&config(&[site, ("CRON_SECRET", "")])).unwrap();
+        // One alone is none, and the secrets of the site are not read.
+        let secret = ("SUPABASE_SECRET_KEY", "another-secret");
+        let bare = OAuth::from_config(&config(&[site, secret, access])).unwrap();
         assert!(!bare.can_sign());
         assert_eq!(bare.issue_access_token(&claims, 1), None);
 
-        let secret = "never-to-be-printed";
-        let oauth = OAuth::from_config(&config(&[site, ("CRON_SECRET", secret)])).unwrap();
+        let oauth = OAuth::from_config(&config(&[site, access, grant])).unwrap();
         let (one, two) = (
             oauth.issue_access_token(&claims, 1).unwrap(),
             oauth.issue_access_token(&claims, 1).unwrap(),

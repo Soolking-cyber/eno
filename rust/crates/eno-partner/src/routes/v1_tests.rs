@@ -92,6 +92,9 @@ fn cx(database: &str, secret: bool) -> Cx {
     let config = DbConfig::new(database).unwrap().role_check(RoleCheck::Off);
     let mut settings = vec![("NEXT_PUBLIC_APP_URL".to_owned(), ISS.to_owned())];
     if secret {
+        let keys = eno_oauth::oauth::OAuth::settings_from("test-secret-for-oauth-grant");
+        settings.extend(keys.map(|(name, key)| (name.to_owned(), key)));
+        // The keys of the sandbox are signed with it.
         let secret = "test-secret-for-oauth-grant".to_owned();
         settings.push(("SUPABASE_SECRET_KEY".to_owned(), secret));
     }
@@ -218,7 +221,8 @@ impl Runner {
                 let grants = PartnerApi::new(&self.cx).unwrap().grants;
                 let shop = more["shop"].as_str().map(str::to_owned);
                 match grants.approve(consent, shop, "App", seconds).await {
-                    Ok(code) => self.set("CODE", code.unwrap()),
+                    Ok(Some(code)) => self.set("CODE", code),
+                    Ok(None) => assert_eq!(more["fails"], true, "refused"),
                     Err(error) => assert_eq!(more["fails"], true, "{error}"),
                 }
             }
@@ -231,7 +235,7 @@ impl Runner {
                 let id = self.vars["CLAIM"].split('_').nth(1).unwrap();
                 let attempt = json!({ "regId": id, "n": 1, "requestedAt": 0 });
                 let done = if what == "allow" {
-                    complete_claim(&self.cx, &attempt, PERSON, "s1", seconds as f64).await
+                    complete_claim(&self.cx, &attempt, PERSON, "s1").await
                 } else {
                     deny_claim(&self.cx, &attempt).await
                 };
@@ -404,8 +408,8 @@ impl Runner {
 
 fn database() -> String {
     let url = std::env::var("AREA_V1_2_DB").unwrap();
-    let ours = "postgresql://postgres@127.0.0.1:5571/eno_gate_u_";
-    assert!(url.starts_with(ours), "not a throwaway database");
+    let ours = url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_");
+    assert!(ours, "not a throwaway database");
     url
 }
 

@@ -56,7 +56,7 @@ async fn answer(press: Press) -> Result<Back, Error> {
         return Ok(Back::Problem("answered"));
     }
     let person = press.profile_id.to_string();
-    match agent_auth::complete_claim(cx, &open, &person, &shop.id, now).await {
+    match agent_auth::complete_claim(cx, &open, &person, &shop.id).await {
         Ok(allowed) => Ok(answered(allowed, "allowed")),
         Err(error) => {
             // Nothing was connected: the screen is freed, so that pressing Allow again works once we recover.

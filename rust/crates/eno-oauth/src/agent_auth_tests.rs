@@ -16,6 +16,10 @@ use super::*;
 use crate::{
     auth::{listing_owned_by, resolve_api_key},
     oauth::AccessClaims,
+    oauth_grant::{
+        pending_at,
+        tests::{install_functions, set_clock},
+    },
 };
 
 #[test]
@@ -206,7 +210,7 @@ impl World {
                     .fetch_all(&mut *admin)
                     .await
                     .unwrap();
-                let done = complete_claim(&cx, &attempt, &who, &shop, now as f64).await;
+                let done = complete_claim(&cx, &attempt, &who, &shop).await;
                 let after: Vec<String> = sqlx::query_scalar(ids)
                     .fetch_all(&mut *admin)
                     .await
@@ -237,7 +241,7 @@ impl World {
             "exchange" => {
                 let assertion = raw.map(|raw| raw.as_str().unwrap_or_default().to_owned());
                 let assertion = assertion.unwrap_or_else(|| self.made[&text("token", "")].clone());
-                match exchange_assertion(&cx, &assertion, &text("scope", ""), now).await? {
+                match exchange_assertion(&cx, &assertion, &text("scope", "")).await? {
                     Ok(grant) => self.tokens(grant),
                     Err(refusal) => json!([refusal.error, refusal.description]),
                 }
@@ -430,7 +434,7 @@ static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(())
 async fn database() -> (PgConnection, Cx, Grants) {
     let url = std::env::var("ENO_AGENT_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
@@ -451,7 +455,12 @@ async fn database() -> (PgConnection, Cx, Grants) {
             Some(b"test-secret-for-oauth-grant"),
         )),
     };
-    (PgConnection::connect(&url).await.unwrap(), cx, grants)
+    let mut admin = PgConnection::connect(&url).await.unwrap();
+    install_functions(&mut admin).await;
+    let keys = include_str!("../../../../scripts/rust-login-partner-keys.sql");
+    let keys = sqlx::raw_sql(sqlx::AssertSqlSafe(keys));
+    keys.execute(&mut admin).await.unwrap();
+    (admin, cx, grants)
 }
 
 async fn new_world(admin: &mut PgConnection, cx: &Cx, grants: &Grants) -> World {
@@ -474,7 +483,8 @@ async fn new_world(admin: &mut PgConnection, cx: &Cx, grants: &Grants) -> World 
     world
 }
 
-/// `ENO_AGENT_DB="$(fleetdb <name>)"`: it is emptied.
+/// `ENO_AGENT_DB="$(fleetdb <name>)"`: it is emptied. One thing is stricter here and not in the recordings: Allow for a person or a shop that is gone
+/// by then makes no grant, where the TypeScript makes one and refuses it when the agent comes for it.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn the_same_ceremony_and_callers_as_typescript() {
@@ -503,6 +513,8 @@ async fn the_same_ceremony_and_callers_as_typescript() {
                 }
                 continue;
             }
+            let at = step.get("at").and_then(Value::as_i64).unwrap_or(0);
+            set_clock(&mut admin, Some(world.base + at)).await;
             let got = world.run(step, &mut admin).await;
             let got = got.unwrap_or(json!("throws"));
             if got != step["answer"] {
@@ -559,11 +571,7 @@ async fn of_many_at_once_one_wins_and_nobody_stops_half_way() {
         assert_eq!(made, 2);
         // Allow and Cancel, from two tabs each.
         let open = json!({ "regId": world.regs["r1"], "n": 1, "requestedAt": 0 });
-        let yes = || async {
-            complete_claim(&cx, &open, BIZ, "s1", now as f64)
-                .await
-                .unwrap()
-        };
+        let yes = || async { complete_claim(&cx, &open, BIZ, "s1").await.unwrap() };
         let no = || async { deny_claim(&cx, &open).await.unwrap() };
         let (a, b, c, d) = tokio::join!(yes(), no(), yes(), no());
         assert_eq!([a, b, c, d].iter().filter(|won| **won).count(), 1);
@@ -579,7 +587,7 @@ async fn of_many_at_once_one_wins_and_nobody_stops_half_way() {
         let step = json!({ "do": "register", "as": "r2" });
         world.run(&step, &mut admin).await.unwrap();
         let open = json!({ "regId": world.regs["r2"], "n": 1, "requestedAt": 0 });
-        let allow = complete_claim(&cx, &open, BIZ, "s1", now as f64);
+        let allow = complete_claim(&cx, &open, BIZ, "s1");
         let _ = tokio::time::timeout(Duration::from_micros(100 * round), allow).await;
         let mut bells = 0;
         let expected = if allowed { 2 } else { 1 };

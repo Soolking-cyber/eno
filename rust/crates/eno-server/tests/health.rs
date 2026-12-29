@@ -5,7 +5,8 @@ use axum::{
 };
 use eno_guard::Guard;
 use eno_server::{
-    BUILD_SHA, Pilot, app, counters, database, own_reads, partner_reads, pilot, settings, uploads,
+    BUILD_SHA, Pilot, app, counters, database, own_reads, partner_reads, pilot, settings,
+    sign_in_helpers, sign_in_tokens, uploads,
 };
 use tower::ServiceExt;
 
@@ -118,7 +119,7 @@ fn everything() -> axum::Router {
         "NODE_ENV" => Some("production".to_owned()),
         "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
         "ENO_RS_PARTNER_KEYS" => Some("on".to_owned()),
-        _ => uploads_env(name),
+        _ => uploads_env(name).or_else(|| sign_in_env(name)),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
 }
@@ -342,6 +343,124 @@ fn the_reads_of_partners_wait_for_their_switch() {
         let error = with(switch, site).err().unwrap();
         assert!(error.contains(named), "{error}");
     }
+}
+
+/// The steps of a sign-in that make no session: the switch of each half, and an address with what it answers a guest.
+const HELPERS: [(&str, &str); 9] = [
+    ("GET", "/api/auth/native-config"),
+    ("GET", "/api/auth/handoff/url"),
+    ("POST", "/api/auth/handoff/open"),
+    ("POST", "/api/auth/handoff/claim"),
+    ("POST", "/api/auth/handoff/consent"),
+    ("POST", "/api/auth/handoff/redeem"),
+    ("POST", "/api/auth/carry"),
+    ("POST", "/api/auth/carry/take"),
+    ("POST", "/api/auth/apple/nonce"),
+];
+const TOKENS: [&str; 7] = [
+    "/api/oauth/authorize",
+    "/api/v1/oauth/token",
+    "/api/v1/oauth/revoke",
+    "/api/agent/identity",
+    "/api/agent/identity/claim",
+    "/api/agent/identity/claim/lookup",
+    "/api/agent/identity/claim/complete",
+];
+
+/// Those that only write.
+fn steps() -> impl Iterator<Item = &'static str> {
+    let helpers = HELPERS.iter().filter(|(method, _)| *method == "POST");
+    helpers.map(|(_, path)| *path).chain(TOKENS)
+}
+
+/// They read nothing, and the guard refuses what `eno-route.sh on` sends to prove the switch, so no step of a sign-in is taken by it.
+#[tokio::test]
+async fn a_step_of_a_sign_in_is_no_read_and_is_refused_from_elsewhere() {
+    let app = everything();
+    for path in steps() {
+        for method in ["GET", "HEAD", "PUT", "DELETE", "PROBE"] {
+            let refused = ask(app.clone(), method, path).await;
+            assert_eq!(refused.status(), 405, "{method} {path}");
+        }
+        let options = ask(app.clone(), "OPTIONS", path).await;
+        assert_eq!(options.status(), 204, "{path}");
+        let request = Request::post(path)
+            .header("host", "eno.vn")
+            .header("origin", "https://probe.invalid")
+            .body(Body::empty());
+        let answer = app.clone().oneshot(request.unwrap()).await.unwrap();
+        assert_eq!(answer.status(), StatusCode::FORBIDDEN, "{path}");
+    }
+}
+
+fn sign_in_env(name: &str) -> Option<String> {
+    match name {
+        "ENO_RS_SIGN_IN_HELPERS" | "ENO_RS_SIGN_IN_TOKENS" => Some("on".to_owned()),
+        "ENO_RS_HANDOFF_PAIR_KEY" | "ENO_RS_ACCESS_TOKEN_KEY" | "ENO_RS_GRANT_KEY" => {
+            Some("5e".repeat(32))
+        }
+        "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
+        "NEXT_PUBLIC_SUPABASE_URL" => Some("https://auth.example.test".to_owned()),
+        _ => counters_env(name),
+    }
+}
+
+/// Each half waits for its own switch and for every key of its own; a mistake in one leaves the other alone.
+#[tokio::test]
+async fn the_steps_of_a_sign_in_wait_for_their_switch_and_their_keys() {
+    let app_with = |changed: &'static str, to: Option<&'static str>| {
+        let env = move |name: &str| match name {
+            _ if name == changed => to.map(str::to_owned),
+            _ => sign_in_env(name),
+        };
+        app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
+    };
+    for (changed, to, helpers, tokens) in [
+        ("nothing", None, true, true),
+        ("ENO_RS_SIGN_IN_HELPERS", None, false, true),
+        ("ENO_RS_SIGN_IN_HELPERS", Some("yes"), false, true),
+        ("ENO_RS_SIGN_IN_TOKENS", Some("off"), true, false),
+        ("ENO_RS_HANDOFF_PAIR_KEY", None, false, true),
+        ("ENO_RS_HANDOFF_PAIR_KEY", Some("5e5e"), false, true),
+        (
+            "ENO_RS_GRANT_KEY",
+            Some("a secret of the site"),
+            true,
+            false,
+        ),
+        ("ENO_RS_ACCESS_TOKEN_KEY", None, true, false),
+        ("ENO_INTERNAL_SECRET", None, true, false),
+        ("NEXT_PUBLIC_SUPABASE_URL", None, false, false),
+    ] {
+        let server = app_with(changed, to);
+        let paths = HELPERS.map(|(_, path)| (path, helpers));
+        for (path, there) in paths.into_iter().chain(TOKENS.map(|path| (path, tokens))) {
+            let found = ask(server.clone(), "PROBE", path).await.status() != StatusCode::NOT_FOUND;
+            assert_eq!(found, there, "{path} with {changed} = {to:?}");
+        }
+    }
+    let error = sign_in_tokens(|name| match name {
+        "ENO_RS_GRANT_KEY" => Some("a secret of the site".to_owned()),
+        _ => sign_in_env(name),
+    });
+    let error = error.err().unwrap();
+    assert!(error.contains("ENO_RS_GRANT_KEY"), "{error}");
+    assert!(!error.contains("a secret"), "{error}");
+    assert!(sign_in_helpers(|_| None).unwrap().is_none());
+
+    // The probes of rust/routes.toml.
+    let server = app_with("nothing", None);
+    let config = ask(server.clone(), "GET", "/api/auth/native-config").await;
+    assert_eq!(config.status(), 200);
+    let config = to_bytes(config.into_body(), 4096).await.unwrap();
+    assert_eq!(
+        config,
+        r#"{"url":"https://auth.example.test","anonKey":"public"}"#
+    );
+    let url = ask(server, "GET", "/api/auth/handoff/url").await;
+    assert_eq!(url.status(), 200);
+    let url = to_bytes(url.into_body(), 4096).await.unwrap();
+    assert_eq!(url, r#"{"ready":false}"#);
 }
 
 const UPLOADS: [&str; 3] = [
@@ -673,7 +792,8 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch";
     let app = everything();
     for path in ported() {
-        if WRITES.contains(&path) || OWN_WRITES.iter().any(|(own, ..)| *own == path) {
+        let own = OWN_WRITES.iter().any(|(own, ..)| *own == path);
+        if own || WRITES.contains(&path) || steps().any(|step| step == path) {
             continue;
         }
         // The root of the partner API gives every other method a 404 of its own.
