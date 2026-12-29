@@ -14,6 +14,7 @@
 
 use std::fmt;
 use std::sync::LazyLock;
+use std::time::Duration;
 
 use eno_base::affiliate_commission::is_commission_link;
 use eno_base::eno_run_sellers::is_shop_link_seller;
@@ -26,6 +27,7 @@ use eno_browse::listings_feed_payload::{FeedBody, FeedPayloads, PayloadOptions};
 use eno_core::cx::{Cx, Error};
 use eno_core::edition_scope::{EditionScope, RequestMemo};
 use eno_db::{Db, DbError, DbTime};
+use eno_guard::Turns;
 use eno_imports::vehicle_rental_listing::redact_contact;
 use eno_listings::id_get_listing::listing_is_viewable;
 use eno_listings::semantic_rank::{Engine, VertexEngine};
@@ -44,6 +46,10 @@ const ROWS_DEFAULT: i64 = 10;
 const OFFSET_MAX: i64 = 200;
 const DESCRIPTION_MAX: usize = 2000;
 const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_991.0;
+/// Over both MCP servers, and one of them for one visitor: a search asks the database several questions.
+const SEARCHES_AT_ONCE: usize = 2;
+/// Long enough for the searches of an honest batch, one after the other.
+const SEARCH_WAIT: Duration = Duration::from_secs(8);
 const NOT_FOUND: &str = "No live listing has that id.";
 /// `LISTING_TYPE`: what a row of this server can offer.
 const LISTING_TYPES: [&str; 6] = ["sell", "rent", "service", "job", "wanted", "free"];
@@ -142,6 +148,8 @@ pub struct SearchDeps<E: Engine = VertexEngine> {
     db: Db,
     scope: EditionScope,
     feeds: FeedPayloads<E>,
+    /// The MCP servers wait for one before a search.
+    pub(crate) turns: Turns,
     /// `OAUTH_ISSUER`: the site's address, without a final slash.
     issuer: String,
 }
@@ -152,6 +160,7 @@ impl<E: Engine> Clone for SearchDeps<E> {
             db: self.db.clone(),
             scope: self.scope.clone(),
             feeds: self.feeds.clone(),
+            turns: self.turns.clone(),
             issuer: self.issuer.clone(),
         }
     }
@@ -171,6 +180,7 @@ impl<E: Engine> SearchDeps<E> {
             db: cx.db.clone(),
             scope,
             feeds,
+            turns: Turns::new(1, SEARCH_WAIT).of_all(SEARCHES_AT_ONCE),
             issuer: site_origin(&site).trim_end_matches('/').to_owned(),
         }
     }

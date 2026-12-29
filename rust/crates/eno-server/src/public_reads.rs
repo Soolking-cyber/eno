@@ -126,10 +126,17 @@ impl Settings {
     }
 }
 
+/// What the searches of assistants may hold of the pool: one alone asks up to four questions at the same time.
+const SEARCH_PLACES: usize = 3;
+
 /// The MCP servers: their search never leaves the database, and shows neither ads nor teachers.
 fn mcp(cx: &Cx, scope: EditionScope, keys: bool) -> Router<Cx> {
     use eno_agents::routes::{mcp, mcp_search};
 
+    let cx = &Cx {
+        db: cx.db.with_share(SEARCH_PLACES),
+        ..cx.clone()
+    };
     let feeds = Feeds::without_teachers(cx, scope.clone());
     let search = SearchDeps::new(cx, scope, FeedPayloads::without_ads(cx, feeds));
     let split = from_fn_with_state(keys, all_but_reads);
