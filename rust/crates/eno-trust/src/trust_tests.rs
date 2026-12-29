@@ -310,7 +310,9 @@ async fn act(db: &Db, op: &[Value]) -> Value {
         }
         "settle" => {
             let ids: Vec<String> = serde_json::from_value(op[1].clone()).unwrap();
-            json!(settle_report_charges(&context(db), &ids).await.unwrap())
+            let mut held = 0;
+            let settled = settle_report_charges(&context(db), &ids, &mut held).await;
+            json!([settled.unwrap(), held])
         }
         "initial" => {
             let owner = op[1].as_u64().map(|n| person(n.into()));
