@@ -1,5 +1,6 @@
 import { cardMarkRegion, inkForGreyPixels, inkForLuminance, watermarkPlacement, watermarkSvg } from './core/watermark-mark'
 import { overlayImagePath } from './image-mark-url'
+import { hasTooManyScans } from './jpeg-scans'
 
 /**
  * FETCH A MERCHANT'S PRODUCT SHOT, WATERMARK IT, AND PUT IT IN OUR OWN BUCKET.
@@ -73,7 +74,7 @@ export function makeImageHost(deps: {
 
   /** hostBuffer, plus the dHash of the stored photo (null when it could not be computed). */
   async function hostBufferDetailed(buf: Buffer, slug: string): Promise<{ url: string; hash: string | null } | null> {
-    if (!storage) return null
+    if (!storage || hasTooManyScans(buf)) return null
     try {
       const sharp = (await import('sharp')).default
       const img = sharp(buf, { limitInputPixels: 50_000_000 }).rotate()

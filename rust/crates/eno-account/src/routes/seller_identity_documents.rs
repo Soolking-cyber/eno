@@ -73,7 +73,9 @@ async fn take(
     // It goes on if the visitor leaves: a stored photo must not stay without its note for the sweep.
     let db = cx.db.clone();
     let stored = db
-        .run_to_end(async move { store(&cx, &*pixels, me, kind, &photo).await })
+        .run_to_end(async move {
+            eno_photos::for_one_request(store(&cx, &*pixels, me, kind, &photo)).await
+        })
         .await?;
     told(stored)
 }

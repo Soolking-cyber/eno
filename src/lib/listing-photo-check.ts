@@ -1,6 +1,7 @@
 import { ThinkingLevel, Type, type GoogleGenAI } from '@google/genai'
 import { asSecondReader } from '@/lib/ai/claude-first'
 import { FLASH_LITE_MODEL, GEMINI_MODEL } from '@/lib/gemini-model'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 import { isReviewSeatEmail } from '@/lib/review-seat-accounts'
 
 /**
@@ -124,6 +125,7 @@ type Sharp = (typeof import('sharp'))['default']
 
 /** The image as Gemini gets it (the teacher check's prep): ≤768 px, flattened, JPEG q82, metadata dropped. Throws on non-images. */
 export async function photoForCheck(sharp: Sharp, bytes: Buffer): Promise<Buffer> {
+  if (hasTooManyScans(bytes)) throw new Error('jpeg_too_many_scans')
   return sharp(bytes, { failOn: 'error', limitInputPixels: 40_000_000 })
     .rotate()
     .resize(MAX_EDGE, MAX_EDGE, { fit: 'inside', withoutEnlargement: true })

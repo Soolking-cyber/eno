@@ -51,7 +51,18 @@ impl ImportFileError {
             Self::TooLong => "import_too_long",
             Self::Locked => "import_locked",
             Self::Empty => "import_empty",
-            Self::Unavailable => "import_model_unavailable",
+            Self::Unavailable => "import_capacity",
+        }
+    }
+
+    /// And its status (`src/app/api/teachers/me/import/route.ts`).
+    #[must_use]
+    pub const fn status(self) -> u16 {
+        match self {
+            Self::Type | Self::Empty => 415,
+            Self::TooLong => 413,
+            Self::Locked => 422,
+            Self::Unavailable => 503,
         }
     }
 }
@@ -178,6 +189,11 @@ mod tests {
         let photo = Bytes::from_static(b"\xff\xd8\xff\xe0 a photo");
         let read = read_import_file(photo, &Gone).await;
         assert_eq!(read, Err(ImportFileError::Unavailable));
+        let told = (
+            ImportFileError::Unavailable.as_str(),
+            ImportFileError::Unavailable.status(),
+        );
+        assert_eq!(told, ("import_capacity", 503));
     }
 
     #[derive(Deserialize)]
