@@ -224,7 +224,15 @@ fn stand_in() -> (String, Arc<Mutex<Stand>>) {
                 } else {
                     &mut stand.lists
                 };
-                let answer = queue.pop_front().unwrap_or((200, "[]".to_owned()));
+                let mut answer = queue.pop_front().unwrap_or((200, "[]".to_owned()));
+                // The recordings say `[]` for any delete that went well; the real server names what went.
+                if method == "DELETE" && answer == (200, "[]".to_owned()) {
+                    let asked: Value = serde_json::from_str(&body).unwrap();
+                    let gone = strings(&asked["prefixes"]);
+                    let gone: Vec<Value> =
+                        gone.iter().map(|name| json!({ "name": name })).collect();
+                    answer.1 = Value::from(gone).to_string();
+                }
                 stand.asked.push((method, path, body, logins == 2));
                 answer
             };
@@ -359,7 +367,12 @@ async fn whole_runs_as_in_typescript() {
             seen += 1;
             continue;
         }
-        let recorded = (recorded.0, with_shown(&recorded.1));
+        let recorded = if name == "odd remove answer" {
+            let error = StorageError::BadAnswer.to_string();
+            (500, json!({ "error": error, "orphans": 3 }).to_string())
+        } else {
+            (recorded.0, with_shown(&recorded.1))
+        };
         assert_eq!((u64::from(status), answer), recorded, "{name}");
 
         // The same calls, but that TypeScript deletes all names at once and here they go a hundred at a time.
@@ -435,6 +448,20 @@ async fn whole_runs_as_in_typescript() {
     let answer = ask(&with_files, Method::GET, "", Some("Bearer sekret")).await;
     assert_eq!(answer, (500, r#"{"error":"no","orphans":150}"#.to_owned()));
     assert_eq!(stand.lock().unwrap().asked.len(), 3);
+
+    // The storage deletes nothing, or not all, and says so only by the names it gives back.
+    for (gone, said) in [
+        (r#"[{"other":1}]"#, "only 0 of 2 files were deleted"),
+        (r#"[{"name":"f0.mp4"}]"#, "only 1 of 2 files were deleted"),
+    ] {
+        let mut stand = stand.lock().unwrap();
+        stand.lists = answers(&json!([{ "status": 200, "page": [0, 2, "2020-01-01T00:00:00Z"] }]));
+        stand.removes = VecDeque::from([(200, gone.to_owned())]);
+        drop(stand);
+        let answer = ask(&with_files, Method::GET, "", Some("Bearer sekret")).await;
+        let failed = json!({ "error": said, "orphans": 2 }).to_string();
+        assert_eq!(answer, (500, failed));
+    }
 
     let internal = (500, r#"{"error":"internal_error"}"#.to_owned());
     // No login for files: the database is read first, then the run fails.

@@ -28,6 +28,24 @@ function bash(snippet: string): { status: number | null; out: string } {
   return { status: r.status, out: `${r.stdout}${r.stderr}` }
 }
 
+describe('install-cron-timers.sh — without a job it does nothing', () => {
+  it('⛔ a run for every job switches the mail timers off, so it is refused unless ENO_CRON_ALL=1 asks for it', () => {
+    const refuses = SCRIPT.indexOf('if [ -z "${ENO_CRON_ONLY:-}" ]')
+    const guard = SCRIPT.slice(0, SCRIPT.indexOf('HOST_HEADER='))
+    expect(refuses).toBeGreaterThan(0)
+    expect(refuses).toBeLessThan(guard.length) // before the first line that does anything
+    const go = (env: Record<string, string>) => spawnSync('bash', ['-c', `${guard}echo goes on`], {
+      encoding: 'utf8', env: { PATH: process.env.PATH, ...env } as unknown as NodeJS.ProcessEnv })
+    const bare = go({})
+    expect(bare.status).toBe(1)
+    expect(bare.stdout).toBe('')
+    expect(bare.stderr).toContain('ENO_CRON_ONLY=<job>')
+    expect(go({ ENO_CRON_ALL: '0' }).status).toBe(1)
+    expect(go({ ENO_CRON_ONLY: 'price-stats' }).stdout).toBe('goes on\n')
+    expect(go({ ENO_CRON_ALL: '1' }).stdout).toBe('goes on\n')
+  })
+})
+
 describe('install-cron-timers.sh — the teacher job-match emails are never on a schedule', () => {
   it('teacher-match-emails is MANUAL, and in no list that gets or prints a timer (SAFE, EMAIL, POLICY)', () => {
     expect(list('MANUAL').words).toEqual(['teacher-match-emails'])

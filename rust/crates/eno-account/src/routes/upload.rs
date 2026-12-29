@@ -298,6 +298,11 @@ impl Batch {
         self.visitor.upgrade().map(drop).ok_or_else(left)
     }
 
+    /// ⛔ One failure stays, whatever goes well beside it or after it.
+    fn remember(&self, noted: &Result<(), Error>) {
+        self.unnoted.fetch_or(noted.is_err(), Relaxed);
+    }
+
     /// ⛔ Each name is on the list of files to delete before a byte is stored, so that no file is ever without a note, whatever ends the
     /// request: an error, a visitor who leaves, a service that is stopped. After an hour the sweep looks whether anything shows the file.
     fn noted(&self) -> PutOptions<'_> {
@@ -307,7 +312,7 @@ impl Batch {
                 let noted = self
                     .change("SELECT public.note_untold_photos($1)", vec![name])
                     .await;
-                self.unnoted.store(noted.is_err(), Relaxed);
+                self.remember(&noted);
                 noted
             })
         };

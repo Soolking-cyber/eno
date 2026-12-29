@@ -368,6 +368,8 @@ async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
         move |name: &str| match name {
             "ENO_RS_TIMERS" => Some(jobs.to_owned()),
             "CRON_SECRET" if missing != name => Some("word".to_owned()),
+            "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
+            "NEXT_PUBLIC_SUPABASE_URL" if missing != name => Some("http://127.0.0.1:1".to_owned()),
             _ => (name != missing).then(|| uploads_env(name)).flatten(),
         }
     };
@@ -418,6 +420,16 @@ async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
         let error = eno_server::timers(env(jobs, missing)).err().unwrap();
         assert!(error.contains(missing), "{missing}: {error}");
         assert!(here(&env(jobs, missing)).await.is_empty(), "{missing}");
+    }
+    // Two jobs stay with Next: on the server their names stop every job.
+    for job in ["video-gc", "warm-translations"] {
+        let real = |name: &str| {
+            let var = env(job, "")(name);
+            var.filter(|_| name != "ENO_RS_FAKE_SERVICES")
+        };
+        let error = eno_server::timers(real).err().unwrap();
+        assert!(error.contains("stays with Next"), "{error}");
+        assert!(here(&real).await.is_empty(), "{job}");
     }
     // The files' key is asked for by the one job that has files.
     assert_eq!(here(&env("price-stats", "ENO_RS_FILES_KEY")).await.len(), 2);

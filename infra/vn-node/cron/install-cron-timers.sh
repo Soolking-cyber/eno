@@ -15,6 +15,11 @@
 # saved-search-alerts or daily-reminders now would email real people from stale data,
 # possibly twice. They are enabled at cutover, by the line printed at the end.
 set -euo pipefail
+# ⛔ ONE JOB, OR ALL ON PURPOSE. A run for all of them switches the mail timers off (the loop at the end), so it has to be asked for.
+if [ -z "${ENO_CRON_ONLY:-}" ] && [ "${ENO_CRON_ALL:-}" != 1 ]; then
+  echo "nothing done. One job: ENO_CRON_ONLY=<job> bash install-cron-timers.sh. Every job, which switches the mail timers OFF: ENO_CRON_ALL=1" >&2
+  exit 1
+fi
 HOST_HEADER="${1:-eno.vn}"
 PORT="${2:-3001}"
 

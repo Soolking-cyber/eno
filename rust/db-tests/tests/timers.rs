@@ -42,7 +42,9 @@ async fn stand_in(
     }
     let said = format!("{method} {} {}", uri.path(), String::from_utf8_lossy(&body));
     asked.lock().expect("lock").push(said);
-    Json(json!([]))
+    let names: Value = serde_json::from_slice(&body).unwrap_or_default();
+    let names = names["prefixes"].as_array().into_iter().flatten();
+    Json(names.map(|name| json!({ "name": name })).collect())
 }
 
 struct Site {

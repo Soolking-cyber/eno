@@ -425,6 +425,14 @@ async fn without_the_photo_process_no_photo_is_called_bad() {
     assert_eq!(plain.unwrap_err().to_string(), said);
     let checked = batch("").checked(&Fake, Vec::new(), true).await;
     assert_eq!(checked.unwrap_err().to_string(), said);
+
+    // A note that failed is not forgotten when the next one is written.
+    let batch = batch("");
+    batch.remember(&Ok(()));
+    assert!(batch.still_there().is_ok());
+    batch.remember(&Err(Error::Other("no".to_owned())));
+    batch.remember(&Ok(()));
+    assert!(batch.still_there().is_err());
 }
 
 #[tokio::test(start_paused = true)]

@@ -10,19 +10,19 @@
 
 ## Before the first job
 
-1. The rights of `scripts/db-gate/grants.toml`: `scripts/rust-login-timers.sql`, then `role.mjs --apply`. For `video-gc` also the storage login
-   (`scripts/rust-files-role.sql`).
+1. The rights of `scripts/db-gate/grants.toml`: `scripts/rust-login-timers.sql`, then `role.mjs --apply`.
 2. In the settings of the Rust service: `ENO_RS_TIMERS` with the names of the jobs, commas between them, and `CRON_SECRET` as Next has it. A name it does
    not know, or a setting that is missing, mounts no job at all; the log of the start says which. `eno-rs-deploy.sh --again` reads them.
-3. `ENO_CRON_ONLY=<job> bash install-cron-timers.sh` once, for the new `eno-cron.sh`.
+3. `ENO_CRON_ONLY=<job> bash install-cron-timers.sh` once, for the new `eno-cron.sh`, which all jobs share. It takes one name. Without one it does nothing: a run for
+   every job switches the mail timers off and wants `ENO_CRON_ALL=1`.
 
 Until `on`, every timer calls Next as before. The installer writes `eno-cron.sh` as a new file and renames it: a run of the old one goes on to its end.
 
 ## The comparison
 
 `compare` asks Rust for a rehearsal, starts the job in Next, and asks for a second rehearsal. A rehearsal is the job's own statements in one transaction that is
-always rolled back (`video-gc` lists and does not delete, `warm-translations` counts and does not translate, a Zalo number is counted and not erased). The
-numbers of the first must be those of Next, and the second must find nothing left to do (`warm-translations`: less than before); for `price-stats` it compares a checksum of every band and badge.
+always rolled back (a Zalo number is counted and not erased). The
+numbers of the first must be those of Next, and the second must find nothing left to do; for `price-stats` it compares a checksum of every band and badge.
 Only numbers are shown. `on` wants a comparison that fitted, with the release that is live and at most three days old.
 
 `price-stats` holds the listings whose badge it sets for as long as the job itself does, about once more a night. Do not compare while a deploy runs.
@@ -51,7 +51,7 @@ Or its keep-rule is asked inside a function of the database that runs as the own
 
 | Job | Today |
 |---|---|
-| `video-gc` | keeps the rule: refuses without a single clip in a listing, above 200 files, and above 20 when they are more than the clips that listings show. If such a night is right: `off`, and Next does it |
+| `video-gc` | stays with Next (below). It keeps the rule: refuses without a single clip in a listing, above 200 files, and above 20 when they are more than the clips that listings show. It also fails when the storage names fewer deleted files than it was asked for |
 | `school-proof-retention`, `teacher-draft-retention` | the keep-rules are in functions; `outcome_session` goes by age alone, so a missing policy deletes nothing |
 | `price-stats` | everything it removes is made again by the next good run; it refuses when it sees no listing at all and there are bands |
 | `storage-tombstones`, `dead-stock` | **not yet**: they ask about eight tables whether anything still needs a file or a listing |
@@ -69,15 +69,15 @@ What a run that is cut off leaves: every statement is whole or not there. The ne
 
 ## Every job, from harmless to important
 
-Port: **ready** = in `ENO_RS_TIMERS`, off; **joined** = written, not mounted, no rights yet; **missing** = a skeleton or nothing. "Dry" = Next has `?dryRun=1`.
+Port: **ready** = may be named in `ENO_RS_TIMERS`, off; **written, stays with Next** = never name it there: no job at all would be mounted; **joined** = written, not mounted, no rights yet; **missing** = a skeleton or nothing. "Dry" = Next has `?dryRun=1`.
 
 | Job | When | What it does | Port | Dry | Before it can move |
 |---|---|---|---|---|---|
 | `price-stats` | 03:00 | price bands, badge of a card | ready | rehearsal | |
-| `warm-translations` | 21:00 | missing translations of the interface and of new listings; paid translators | ready, stays off | rehearsal | see "What a build carries" |
+| `warm-translations` | 21:00 | missing translations of the interface and of new listings; paid translators | written, stays with Next | rehearsal | see "What a build carries" |
 | `teacher-draft-retention` | 08:45 | old drafts, Zalo codes, browser sessions, sign-in records | ready | rehearsal | |
 | `school-proof-retention` | 08:30 | links of decided proofs, superseded votes | ready | rehearsal | |
-| `video-gc` | 03:30 | clips no listing shows | ready | rehearsal | |
+| `video-gc` | 03:30 | clips no listing shows | written, stays with Next | rehearsal | a storage login that may delete old clips |
 | `weekly-digest` | none | answers and does nothing | missing | no | remove it instead |
 | `partner-stock` | not installed | answers "skipped" | missing | no | remove it instead |
 | `indexnow` | 01:30, 13:30 | tells Bing which addresses changed | missing | yes | reads the site's own sitemaps |
@@ -124,7 +124,9 @@ What does not call `/api/cron`, and stays as it is: `eno-apple-siwa-check` 20:40
 
 ## What a build carries
 
-⛔ `warm-translations` stays with Next; `on` refuses it. It works from the interface texts inside the image (`rust/contract/ui-strings.json`). A deploy of Next alone, with new texts or a new guide, leaves the Rust
+⛔ `video-gc` stays with Next: the storage login of Rust (`scripts/rust-files-role.sql`) deletes only clips of the last two hours, and this job wants those older than a day.
+
+⛔ `warm-translations` stays with Next. For both, `on` refuses and `ENO_RS_TIMERS` with their name mounts no job at all. It works from the interface texts inside the image (`rust/contract/ui-strings.json`). A deploy of Next alone, with new texts or a new guide, leaves the Rust
 image with the old list, and its run would answer 200 without having seen the new texts. Next always has the texts it shows. Comparing the two lists before each run would need a new
-address in Next, and the job gains nothing from the move, so it is the last one to go: when the interface itself comes out of the Rust image. Its rehearsal stays, for `compare`.
+address in Next, and the job gains nothing from the move, so it is the last one to go: when the interface itself comes out of the Rust image.
 No other job that is ready reads a list from its build except the allow-list of `price-stats` (`src/lib/price-fallback.ts`), which the contract check watches.

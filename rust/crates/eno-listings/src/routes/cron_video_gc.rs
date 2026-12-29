@@ -3,7 +3,8 @@
 //! The nightly clean-up of the public `listing-videos` bucket. A video is uploaded before its listing exists, so an abandoned form
 //! leaves a file nobody points at. Whatever is older than a day and named by no `Listing.video` is deleted.
 //!
-//! Where it differs from TypeScript: a run that would delete too much deletes nothing and fails (see [`refusal`]).
+//! Where it differs from TypeScript: a run that would delete too much deletes nothing and fails (see [`refusal`]), and so does one
+//! whose storage names fewer deleted files than it was asked for.
 
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -159,12 +160,18 @@ async fn sweep(cx: &Cx, rehearsal: bool) -> Result<Outcome, Error> {
         return Ok(Outcome::Fail(Fail { error, orphans }));
     }
 
-    // One delete at a time here, so that an accepted one with an odd answer does not end the others.
     let doomed = if rehearsal { &[][..] } else { &orphans };
     for some in doomed.chunks(A_DELETE) {
-        match bucket.remove(some, &mut Vec::new()).await {
-            Ok(()) | Err(StorageError::BadAnswer) => {}
-            Err(error) => return Ok(Outcome::Fail(Fail::new(&error, Some(orphans.len())))),
+        let mut gone = Vec::new();
+        if let Err(error) = bucket.remove(some, &mut gone).await {
+            return Ok(Outcome::Fail(Fail::new(&error, Some(orphans.len()))));
+        }
+        // A login without the right to a file gets no error, only a shorter list.
+        if gone.len() < some.len() {
+            let error = format!("only {} of {} files were deleted", gone.len(), some.len());
+            tracing::error!("[video-gc] {error}");
+            let orphans = Some(orphans.len());
+            return Ok(Outcome::Fail(Fail { error, orphans }));
         }
     }
     Ok(Outcome::Done(Done {

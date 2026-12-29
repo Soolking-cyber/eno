@@ -18,6 +18,11 @@ use eno_fetch::{Fetch, HangUp, storage::Storage};
 use eno_guard::{ApiError, Json, Secret, cron_routes, only_get};
 use serde::Serialize;
 
+/// Jobs that are ported and stay with Next (infra/vn-node/cron/README.md): the login for files deletes only clips of the last two hours, and the
+/// texts of the interface may be older here. [`FAKE`] mounts them all the same, for the tests.
+const STAY_WITH_NEXT: [Job; 2] = [Job::VideoGc, Job::WarmTranslations];
+const FAKE: &str = "ENO_RS_FAKE_SERVICES";
+
 /// The names of the jobs, with commas between them. Not set, or empty: none.
 const JOBS: &str = "ENO_RS_TIMERS";
 const NEXT: &str = "ENO_NEXT_URL";
@@ -71,7 +76,13 @@ pub fn timers(var: impl Fn(&str) -> Option<String>) -> Result<Option<Timers>, St
     let asked = var(JOBS).unwrap_or_default();
     let names = asked.split(',').map(str::trim).filter(|n| !n.is_empty());
     let jobs = names
-        .map(|name| Job::named(name).ok_or_else(|| format!("{JOBS}: no job {name:?} here")))
+        .map(|name| match Job::named(name) {
+            None => Err(format!("{JOBS}: no job {name:?} here")),
+            Some(job) if STAY_WITH_NEXT.contains(&job) && var(FAKE).is_none() => {
+                Err(format!("{JOBS}: {name} stays with Next"))
+            }
+            Some(job) => Ok(job),
+        })
         .collect::<Result<BTreeSet<_>, _>>()?;
     if jobs.is_empty() {
         return Ok(None);
@@ -98,9 +109,7 @@ pub fn timers(var: impl Fn(&str) -> Option<String>) -> Result<Option<Timers>, St
     );
     // On a developer's machine the storage is a stand-in at an address the client for the outside refuses.
     let public = var(SUPABASE).filter(|value| !value.is_empty());
-    let here = public
-        .as_deref()
-        .filter(|_| var("ENO_RS_FAKE_SERVICES").is_some());
+    let here = public.as_deref().filter(|_| var(FAKE).is_some());
     let storage = if jobs.contains(&Job::VideoGc) {
         let storage = Storage::new(&needed(SUPABASE)?, here, &needed(FILES_KEY)?);
         Some(storage.map_err(|error| format!("{FILES_KEY}: {error}"))?)

@@ -88,7 +88,10 @@ PY
   [ "$(release)" = "$RELEASE" ] || die "the Rust service was deployed meanwhile; once more"
   echo "$RELEASE" > "$FITTED/$JOB"; echo "✓ $JOB: the same";;
 on)
-  [ "$JOB" != warm-translations ] || die "$JOB stays with Next: it works from the texts in the image, and those of Rust may be older (README.md)"
+  case $JOB in
+    video-gc) die "$JOB stays with Next: the login of Rust for files deletes only clips of the last two hours (README.md)";;
+    warm-translations) die "$JOB stays with Next: it works from the texts in the image, and those of Rust may be older (README.md)";;
+  esac
   [ -n "$(find "$FITTED/$JOB" -size +0 -mtime -3 2>/dev/null)" ] || die "first: eno-cron-target.sh compare $JOB"
   [ "$(cat "$FITTED/$JOB")" = "$(release)" ] || die "the comparison was with another release of the Rust service: eno-cron-target.sh compare $JOB"
   grep -q 'RS_DIR/timers-compared' "$CRON" || die "$CRON is of an earlier time: ENO_CRON_ONLY=$JOB bash install-cron-timers.sh"
