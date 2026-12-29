@@ -474,21 +474,21 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "saved-listings-write"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/saved-listings"]
 
 [[group]]
 name = "notifications-read"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/notifications/read"]
 
 [[group]]
 name = "notifications-delete"
 owner = "group-5"
-on = false
+on = true
 methods = ["DELETE"]
 paths = ["/api/notifications", "/api/notifications/{id}"]
 
@@ -496,7 +496,7 @@ paths = ["/api/notifications", "/api/notifications/{id}"]
 [[group]]
 name = "feedback"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/feedback"]
 
@@ -504,7 +504,7 @@ paths = ["/api/feedback"]
 [[group]]
 name = "price-alerts"
 owner = "group-5"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST"]
 paths = ["/api/saved-listings/price-alerts"]
 probe = "/api/saved-listings/price-alerts"
@@ -515,7 +515,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "consent"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/consent"]
 
@@ -523,7 +523,7 @@ paths = ["/api/consent"]
 [[group]]
 name = "typing"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/conversations/{id}/typing"]
 
@@ -531,14 +531,14 @@ paths = ["/api/conversations/{id}/typing"]
 [[group]]
 name = "conversation-hide"
 owner = "group-5"
-on = false
+on = true
 methods = ["DELETE"]
 paths = ["/api/conversations/{id}"]
 
 [[group]]
 name = "message-unsend"
 owner = "group-5"
-on = false
+on = true
 methods = ["DELETE"]
 paths = ["/api/conversations/{id}/messages/{mid}"]
 
@@ -546,14 +546,14 @@ paths = ["/api/conversations/{id}/messages/{mid}"]
 [[group]]
 name = "report"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/report"]
 
 [[group]]
 name = "report-appeal"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/report/appeal"]
 
@@ -561,7 +561,7 @@ paths = ["/api/report/appeal"]
 [[group]]
 name = "offer-answer"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/conversations/{id}/offer"]
 # --- Partners and AI agents, group 3 ---
@@ -569,7 +569,7 @@ paths = ["/api/conversations/{id}/offer"]
 [[group]]
 name = "openapi-sandbox"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/sandbox/openapi.json"]
 probe = "/api/v1/sandbox/openapi.json"
@@ -581,7 +581,7 @@ probe_has = '^x-sandbox: true$'
 [[group]]
 name = "partner-shop"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/shop"]
 probe = "/api/v1/shop"
@@ -591,7 +591,7 @@ probe_has = 'Invalid or revoked API key'
 [[group]]
 name = "partner-webhooks"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/webhooks"]
 probe = "/api/v1/webhooks"
@@ -602,7 +602,7 @@ probe_has = 'Invalid or revoked API key'
 [[group]]
 name = "partner-listings"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/listings", "/api/v1/listings/{id}", "/api/v1/listings/bulk", "/api/v1/listings/sync"]
 probe = "/api/v1/listings"
@@ -612,7 +612,7 @@ probe_has = 'Invalid or revoked API key'
 [[group]]
 name = "partner-analytics"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/v1/analytics/summary", "/api/v1/analytics/listings"]
 probe = "/api/v1/analytics/summary"
@@ -626,7 +626,7 @@ probe_has = 'Invalid or revoked API key'
 [[group]]
 name = "mcp"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST", "OPTIONS"]
 paths = ["/api/mcp"]
 probe = "/api/mcp"
@@ -636,7 +636,7 @@ probe_has = '^www-authenticate: Bearer '
 [[group]]
 name = "mcp-search"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST", "OPTIONS"]
 paths = ["/api/mcp/search"]
 probe = "/api/mcp/search"
