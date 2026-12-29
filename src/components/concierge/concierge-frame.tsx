@@ -710,18 +710,23 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
     mark('session started')
     touch()
     setCaption(s.opening.text)
-    liveConnecting.current = true
-    void openLiveStt({
-      grant: (signal) => fetch('/api/concierge/stt-token', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session: s.session, lang: guidedPageLang(lang) }), signal }),
+    /** eno's own ears (src/lib/concierge/own-ears.ts, the eno team's) that never opened, or broke: once, the session's next key is Soniox's. */
+    let own = false
+    const askSoniox = () => { const ask = own && !ended.current; own = false; if (ask) hear(true); return ask }
+    const hear = (instead: boolean) => { liveConnecting.current = true; void openLiveStt({
+      grant: (signal) => fetch('/api/concierge/stt-token', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session: s.session, lang: guidedPageLang(lang) }), signal }).then((r) => { own = !instead && r.headers.has('x-own-ears'); return r }),
       check: () => fetch(`/api/concierge/stt-token?session=${encodeURIComponent(s.session)}`, { method: 'GET' }),
-    }, { utterance: (t, ms) => handlers.current.utterance(t, ms), failed: () => handlers.current.liveFailed() }).then((l) => {
+    }, { utterance: (t, ms) => handlers.current.utterance(t, ms), failed: () => { handlers.current.liveFailed(); askSoniox() } }).then((l) => {
       liveConnecting.current = false
       if (ended.current) { if (l && l !== 'refused') l.close(); return }
       // The server's own final no (the session is over): nothing more can be heard — the window closes.
       if (l === 'refused') { closeWindow('listening refused'); return }
+      if (!l && askSoniox()) return
       liveStt.current = l
       if (!l) { setNotice('speech_unavailable'); setDeaf(true); offerStarters() }
-    })
+      else if (instead) setDeaf(false)
+    }) }
+    hear(false)
     const audio = s.opening.audio ? decodeLine(ctx, s.opening.audio).catch(() => null) : Promise.resolve(null)
     const withFace = modeRef.current === 'avatar' && !faceGone.current && !!s.face
     // The drawn face opens its stream (no token: it is drawn in this browser) — bounded, like any start step.
