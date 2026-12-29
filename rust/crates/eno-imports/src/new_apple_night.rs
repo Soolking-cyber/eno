@@ -3,6 +3,9 @@
 //! The night of the new Apple rows (`externalId` "new:…") of three pinned shops: price and stock of each from its own product page. It never
 //! makes a row, and moves one only between `active` and `sold`.
 //!
+//! Where it differs from TypeScript: rows left out for want of time do not count as readable. TypeScript divides the unreadable ones by all active
+//! rows, so a shop whose pages all hang, and use up the time on the first of them, passed as a good night.
+//!
 //! The half for eno.forum, which only refreshed pages, is not here (decision 1).
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -30,7 +33,7 @@ use crate::new_goods::{Goods, Rehearsal};
 const PACE: Duration = Duration::from_millis(1500);
 /// For each shop, so that one whose pages hang takes nothing from the next.
 const SHOP_BUDGET_MS: i64 = 6 * 60_000;
-/// A shop's reader is broken when more than this part of its active rows, and at least so many, cannot be read.
+/// A shop's reader is broken when more than this part of the active rows it asked for, and at least so many, cannot be read.
 const UNKNOWN_RED_FRACTION: f64 = 0.25;
 const UNKNOWN_RED_MIN: usize = 3;
 const RETIRE_CAP_FRACTION: f64 = 0.34;
@@ -429,8 +432,9 @@ async fn night_of(
         .collect();
     let is_active = |id: &String| active.contains(id.as_str());
     let unknown_active = read.unknown.iter().filter(|(id, _)| is_active(id)).count();
+    let asked = active.len() - read.skipped.iter().filter(|id| is_active(id)).count();
     #[allow(clippy::cast_precision_loss)]
-    let many = unknown_active as f64 > active.len() as f64 * UNKNOWN_RED_FRACTION;
+    let many = unknown_active as f64 > asked as f64 * UNKNOWN_RED_FRACTION;
     let unknown_red = unknown_active >= UNKNOWN_RED_MIN && many;
 
     // A week without evidence is not "in stock", whatever tonight's reader could do.

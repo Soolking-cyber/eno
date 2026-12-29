@@ -36,7 +36,8 @@ BEGIN
 END $$;
 
 -- sellStaleNewApple of new-apple-night.ts: the goods whose link nobody confirmed since `before`, and those sold. It asks for the shops by id alone, as
--- there: also while one of them is not eno's for a moment. Never what was confirmed in the last six days, whatever time is named.
+-- there: also while one of them is not eno's for a moment. Never what was confirmed in the last six days, whatever time is named. ⛔ No login may call these
+-- two: only the night of affiliate-prices does, which is not mounted. The night of new-apple has the same rule and sells through `new_goods_sold`.
 CREATE OR REPLACE FUNCTION public.new_goods_unconfirmed(before timestamp) RETURNS SETOF text
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
   SELECT l.id FROM public."Listing" l LEFT JOIN public."PartnerPurchaseLink" p ON p."listingId" = l.id
@@ -78,13 +79,17 @@ BEGIN
   RETURN n;
 END $$;
 
--- The price of today. The public link of these shops stays empty, so none can be given.
+-- The price of today, if it can be one: between the cheapest headphones at half price and the dearest Mac (plausible_new_price), and no more than 40 % from
+-- the stored one (plausible_move). The public link of these shops stays empty, so none can be given.
 CREATE OR REPLACE FUNCTION public.new_goods_priced(ids text[], prices double precision[]) RETURNS bigint
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 DECLARE n bigint;
 BEGIN
+  IF greatest(cardinality(ids), cardinality(prices)) > 200 THEN
+    RAISE EXCEPTION 'more than 200 prices at once';
+  END IF;
   UPDATE public."Listing" l SET price = v.price, "updatedAt" = now() AT TIME ZONE 'utc' FROM unnest(ids, prices) AS v (id, price)
-   WHERE l.id = v.id AND l.status IN ('active', 'sold') AND v.price > 0 AND v.price < 'Infinity'
+   WHERE l.id = v.id AND l.status IN ('active', 'sold') AND v.price BETWEEN 400000 AND 250000000 AND v.price BETWEEN l.price * 0.6 AND l.price * 1.4
      AND l."externalId" LIKE 'new:%' AND l."sellerId" IN (SELECT public.new_goods_shops());
   GET DIAGNOSTICS n = ROW_COUNT;
   RETURN n;

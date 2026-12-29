@@ -15,6 +15,8 @@ use serde::Serialize;
 use crate::affiliate_price_refresh::{PriceChange, Stock};
 
 const CHUNK: usize = 500;
+/// The database refuses more prices in one call.
+const PRICES: usize = 200;
 
 /// One step. It answers with the number of rows it wrote.
 #[derive(Clone, Debug, PartialEq)]
@@ -118,7 +120,7 @@ impl Goods {
     /// Prices alone: the public link of these shops stays empty.
     pub(crate) async fn prices(&self, changes: &[PriceChange]) -> Result<u64, DbError> {
         let mut written = 0;
-        for chunk in changes.chunks(CHUNK) {
+        for chunk in changes.chunks(PRICES) {
             let ids = chunk.iter().map(|change| change.id.clone()).collect();
             let prices = chunk.iter().map(|change| change.to).collect();
             written += self.step(Step::Priced(ids, prices), chunk.len()).await?;

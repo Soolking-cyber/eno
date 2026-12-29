@@ -28,6 +28,7 @@ Only numbers are shown. `new-apple` must fit more closely: Rust says before the 
 every new listing of its three shops), Next must leave exactly that, and Rust then finds nothing to change. `on` wants a comparison that fitted, with the release that is live and at most three days old.
 
 `new-apple` reads the shops three times for one comparison, as slowly as every night: about ten minutes. A price that changes in between does not fit; compare again.
+Nor does a night in which a shop hangs: Rust calls it a failed one, where Next divides the unreadable pages by all rows and may say it was good.
 
 `price-stats` holds the listings whose badge it sets for as long as the job itself does, about once more a night. Do not compare while a deploy runs.
 

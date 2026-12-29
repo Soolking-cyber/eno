@@ -60,6 +60,9 @@ fn caps_as_typescript() {
     assert_eq!((0..400).map(retire_cap).collect::<Vec<_>>(), caps);
 }
 
+/// Both tests with a database empty the same one.
+static TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 struct Recorded<'a> {
     case: &'a Value,
     goods: &'a Goods,
@@ -247,6 +250,7 @@ fn answers<'a>(case: &'a Value, goods: &'a Goods, refused: bool) -> Recorded<'a>
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn nights_as_typescript() {
+    let _turn = TURN.lock().await;
     let url = std::env::var("ENO_LIB32_DB").unwrap();
     assert!(url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"));
     let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
@@ -339,6 +343,67 @@ async fn nights_as_typescript() {
     }
     assert!(cases.len() > 10);
     assert!(moved > 10, "{moved}");
+}
+
+/// Twenty active rows, whose pages take 100 seconds each and then cannot be read: after four of them the time is up. TypeScript says
+/// `ok` here, as four of twenty are few.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_shop_that_hangs_is_no_good_night() {
+    let _turn = TURN.lock().await;
+    let url = std::env::var("ENO_LIB32_DB").unwrap();
+    assert!(url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"));
+    let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
+    let db = Db::connect(&config).await.unwrap();
+    load_functions(&url).await;
+    let shop = &NEW_APPLE_SHOPS[1];
+    let mut pages = serde_json::Map::new();
+    let mut rows = Vec::new();
+    for n in 0..20 {
+        let link = "https://go.isclix.com/deep_link/1/2?url=https%3A%2F%2Fcellphones.com.vn%2Fp";
+        let model = "iPhone 18 Pro Max";
+        rows.push(json!([
+            format!("h{n:02}"),
+            shop.seller_id,
+            format!("new:{n}"),
+            40_990_000,
+            "active",
+            model,
+            link,
+            1,
+            null
+        ]));
+        let page = json!({ "takes": 100_000, "read": { "kind": "unknown", "why": "timeout" } });
+        pages.insert(format!("{} {n}", shop.campaign), page);
+    }
+    let owned = eno_base::eno_run_partners::ENO_RUN_PARTNERS
+        .iter()
+        .filter(|pair| {
+            NEW_APPLE_SHOPS
+                .iter()
+                .any(|shop| shop.seller_id == pair.seller_id)
+        });
+    let sellers: Vec<Value> = owned
+        .map(|pair| json!([pair.seller_id, pair.owner_profile_id, true]))
+        .collect();
+    let case = json!({ "sellers": sellers, "rows": rows, "pages": pages });
+    let now = DbTime::now();
+    seed(&db, &case, now).await;
+    let goods = Goods::of(&db);
+    let said = night(&db, &answers(&case, &goods, false), now)
+        .await
+        .unwrap();
+    let hung = &said["results"][1];
+    assert_eq!(
+        (&hung["unknown"], &hung["budgetSkipped"]),
+        (&json!(4), &json!(16)),
+        "{said}"
+    );
+    assert_eq!(
+        (&said["ok"], &hung["trusted"]),
+        (&json!(false), &json!(false)),
+        "{said}"
+    );
 }
 
 /// `Bridge::refresh` would only log it: these rows do not change again, so no later night refreshes their pages (decision 47).

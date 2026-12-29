@@ -19,8 +19,7 @@ use serde_json::{Value, json};
 use sqlx::{AssertSqlSafe, Connection, Executor, PgConnection};
 use tower::ServiceExt;
 
-const JOBS: &str =
-    "new-apple,price-stats,school-proof-retention,teacher-draft-retention,video-gc, warm-translations";
+const JOBS: &str = "new-apple,price-stats,school-proof-retention,teacher-draft-retention,video-gc, warm-translations";
 
 type Asked = Arc<Mutex<Vec<String>>>;
 
@@ -551,7 +550,7 @@ async fn seed_goods() {
             sql.push(format!(
                 r#"INSERT INTO "Listing" (id, title, description, price, currency, condition, location, city, images, "categoryId", "subcategorySlug", "sellerId", "externalId",
                      "affiliateUrl", "soldChannel", status, verified, "listingType", "updatedAt")
-                   VALUES ('{mark}-0a1b-{name}', 'T', 'D', 100, '₫', 'new', 'Q1', 'HCMC', '[]', 't2-c', '{aisle}', '{shop}', {}, NULL, {}, '{status}', true, 'sell', '2026-01-01')"#,
+                   VALUES ('{mark}-0a1b-{name}', 'T', 'D', 1000000, '₫', 'new', 'Q1', 'HCMC', '[]', 't2-c', '{aisle}', '{shop}', {}, NULL, {}, '{status}', true, 'sell', '2026-01-01')"#,
                 text(external), text(channel)
             ));
         }
@@ -594,40 +593,37 @@ async fn the_night_of_the_new_goods_needs_exactly_its_rights() {
     for (call, rows) in [
         (
             format!("new_goods_sold({all})"),
-            vec!["a-0a1b-fresh sold 100", "a-0a1b-stale sold 100"],
-        ),
-        (
-            "new_goods_expired('2999-01-01')".to_owned(),
-            vec!["a-0a1b-stale sold 100"],
+            vec!["a-0a1b-fresh sold 1000000", "a-0a1b-stale sold 1000000"],
         ),
         (
             format!("new_goods_back({all})"),
-            vec!["a-0a1b-sold active 100"],
+            vec!["a-0a1b-sold active 1000000"],
         ),
         (
             format!("new_goods_refused({all})"),
             vec![
-                "a-0a1b-aisle hidden 100",
-                "a-0a1b-by-hand hidden 100",
-                "a-0a1b-sold hidden 100",
+                "a-0a1b-aisle hidden 1000000",
+                "a-0a1b-by-hand hidden 1000000",
+                "a-0a1b-sold hidden 1000000",
             ],
         ),
         (
-            prices("7"),
+            prices("1400000"),
             vec![
-                "a-0a1b-aisle sold 7",
-                "a-0a1b-by-hand sold 7",
-                "a-0a1b-fresh active 7",
-                "a-0a1b-sold sold 7",
-                "a-0a1b-stale active 7",
+                "a-0a1b-aisle sold 1400000",
+                "a-0a1b-by-hand sold 1400000",
+                "a-0a1b-fresh active 1400000",
+                "a-0a1b-sold sold 1400000",
+                "a-0a1b-stale active 1400000",
             ],
         ),
         (prices("NaN"), vec![]),
-        (prices("0"), vec![]),
+        (prices("599999"), vec![]),
+        (prices("1400001"), vec![]),
         (prices("Infinity"), vec![]),
         (
             format!("new_goods_confirmed('{SHOP}', {all})"),
-            vec!["a-0a1b-fresh active 100", "a-0a1b-stale active 100"],
+            vec!["a-0a1b-fresh active 1000000", "a-0a1b-stale active 1000000"],
         ),
         (format!("new_goods_confirmed('{USED_SHOP}', {all})"), vec![]),
         (format!("new_goods_confirmed('t2-other', {all})"), vec![]),
@@ -648,6 +644,33 @@ async fn the_night_of_the_new_goods_needs_exactly_its_rights() {
             .await
             .expect("links");
         assert_eq!(seen, count, "{shop}");
+    }
+    // The ends of the band, for a stored price that is near enough.
+    for (stored, asked, rows) in [
+        ("500000", "400000", 5_i64),
+        ("500000", "399999", 0),
+        ("200000000", "250000000", 5),
+        ("200000000", "250000001", 0),
+    ] {
+        seed_goods().await;
+        run([format!(
+            r#"UPDATE "Listing" SET price = {stored} WHERE "categoryId" = 't2-c'"#
+        )])
+        .await;
+        let wrote: i64 = sqlx::query_scalar(AssertSqlSafe(format!("SELECT {}", prices(asked))))
+            .fetch_one(&mut service)
+            .await
+            .expect("priced");
+        assert_eq!(wrote, rows, "{stored} {asked}");
+    }
+    for (many, fits) in [(200, true), (201, false)] {
+        let call = format!(
+            "SELECT new_goods_priced(array_fill('x'::text, ARRAY[{many}]), array_fill(1e6::float8, ARRAY[{many}]))"
+        );
+        let priced = sqlx::query_scalar::<_, i64>(AssertSqlSafe(call))
+            .fetch_one(&mut service)
+            .await;
+        assert_eq!(priced.is_ok(), fits, "{many}: {priced:?}");
     }
     // Once the pair is broken eno runs the shop no longer.
     run([format!(
@@ -672,12 +695,18 @@ async fn the_night_of_the_new_goods_needs_exactly_its_rights() {
             .expect("may");
         assert!(!may, "{what}");
     }
-    let inner = "SELECT has_function_privilege('eno_rust', 'new_goods_shops()', 'EXECUTE')";
-    let inner: bool = sqlx::query_scalar(inner)
-        .fetch_one(&mut db)
-        .await
-        .expect("inner");
-    assert!(!inner);
+    for inner in [
+        "new_goods_shops()",
+        "new_goods_unconfirmed(timestamp)",
+        "new_goods_expired(timestamp)",
+    ] {
+        let sql = format!("SELECT has_function_privilege('eno_rust', '{inner}', 'EXECUTE')");
+        let may: bool = sqlx::query_scalar(AssertSqlSafe(sql))
+            .fetch_one(&mut db)
+            .await
+            .expect("inner");
+        assert!(!may, "{inner}");
+    }
 
     // No page can be read here, so what is left of the night is the row nobody confirmed for a week. A rehearsal leaves nothing and foresees it.
     seed_goods().await;
@@ -691,7 +720,10 @@ async fn the_night_of_the_new_goods_needs_exactly_its_rights() {
     );
     let (status, ran) = site.get("new-apple", "word").await;
     assert_eq!((status, &ran["results"]), (502, &would["night"]["results"]));
-    assert_eq!(changed(&before, &goods().await), ["a-0a1b-stale sold 100"]);
+    assert_eq!(
+        changed(&before, &goods().await),
+        ["a-0a1b-stale sold 1000000"]
+    );
     let left = site.rehearse("new-apple").await;
     assert_ne!(would["before"], would["after"]);
     assert_eq!(would["after"], left["before"]);
