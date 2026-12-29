@@ -24,6 +24,7 @@ const SOURCES: Record<string, string> = {
   'lib/db.ts': `export const db = { get $queryRaw() { return ${S}.query }, get $executeRaw() { return ${S}.execute } } as any`,
   'lib/admin.ts': `
     export const getAdmin = async () => ${S}.admin
+    export const adminEmails = () => []
     export const isAdminEmail = () => false
     export const getCurrentProfileId = async () => ${S}.profileId
     export const getCurrentProfile = async () => (${S}.profileId ? { id: ${S}.profileId } : null)`,
@@ -77,6 +78,8 @@ const PRIVATE: Record<string, string[]> = {
     'EN_ONLY', 'VI_LISTING_WORDS', 'VI_UNMARKED', 'TITLE_WORDS',
   ],
   'lib/vi-restore.ts': ['PHRASES', 'WORDS', 'TAIL'],
+  'lib/chat-lang.ts': ['RHYMES', 'NEUTRAL', 'LOAN', 'VI_TEEN', 'VI_BIGRAMS', 'EN_BIGRAMS'],
+  'lib/chat-phrasebook.ts': ['MARKED_ONLY'],
   'app/app/route.ts': ['COPY'],
   'lib/geo-suggest.ts': ['VN'],
   'app/api/geo/route.ts': ['CACHE'],

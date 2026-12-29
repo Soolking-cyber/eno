@@ -4,6 +4,7 @@
 
 use eno_core::cx::Cx;
 
+use crate::server_config::RelayProvider;
 use crate::server_relay::RelayGrant;
 use crate::server_session::CallSessionRow;
 use crate::server_session::EndedCallRow;
@@ -19,9 +20,16 @@ use serde::Serialize;
 use serde_json::Value;
 use uuid::Uuid;
 
-/// Its fields belong to the unit.
-#[derive(Clone, Debug)]
-pub struct RelayForClient {}
+/// ⛔ Its servers come with a password, so it has no `Debug`.
+#[derive(Clone, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RelayForClient {
+    pub provider: RelayProvider,
+    pub ice_servers: Vec<Value>,
+    /// Always "relay".
+    pub ice_transport_policy: &'static str,
+    pub expires_at: f64,
+}
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]

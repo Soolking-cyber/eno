@@ -1,0 +1,15 @@
+[
+ "TRUNCATE \"FacebookImportItem\", \"FacebookImportJob\", \"Listing\", \"Seller\", \"Profile\", \"Category\", \"Handle\", rl_window CASCADE",
+ "INSERT INTO \"Profile\" (\"id\", \"email\", \"unsubscribeToken\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000001', 'p1@example.test', 't1', '2025-01-01')",
+ "INSERT INTO \"Profile\" (\"id\", \"email\", \"unsubscribeToken\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000002', 'p2@example.test', 't2', '2025-01-01')",
+ "INSERT INTO \"Profile\" (\"id\", \"email\", \"unsubscribeToken\", \"updatedAt\", \"enforcementState\") VALUES ('00000000-0000-4000-8000-000000000003', 'p3@example.test', 't3', '2025-01-01', 'held')",
+ "INSERT INTO \"Profile\" (\"id\", \"email\", \"unsubscribeToken\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000004', 'p4@example.test', 't4', '2025-01-01')",
+ "INSERT INTO \"Profile\" (\"id\", \"email\", \"unsubscribeToken\", \"updatedAt\") VALUES ('00000000-0000-4000-8000-000000000009', 'desk@example.test', 't9', '2025-01-01')",
+ "INSERT INTO \"Category\" (\"id\", \"slug\", \"name\", \"nameVi\", \"icon\", \"color\") VALUES ('c1', 'furniture-appliances', 'Furniture', 'Nội thất', 'i', 'c')",
+ "INSERT INTO \"Category\" (\"id\", \"slug\", \"name\", \"nameVi\", \"icon\", \"color\") VALUES ('c2', 'vehicles', 'Vehicles', 'Xe', 'i', 'c')",
+ "INSERT INTO \"Seller\" (\"id\", \"name\", \"ownerId\", \"phone\", \"trustScore\") VALUES ('s1', 'Shop one', '00000000-0000-4000-8000-000000000001', '+84900000001', 100)",
+ "INSERT INTO \"Seller\" (\"id\", \"name\", \"ownerId\", \"phone\", \"trustScore\") VALUES ('s2', 'Shop two', '00000000-0000-4000-8000-000000000002', '', 100)",
+ "INSERT INTO \"Seller\" (\"id\", \"name\", \"ownerId\", \"phone\", \"trustScore\") VALUES ('s3', 'Shop three', '00000000-0000-4000-8000-000000000003', '+84900000003', 100)",
+ "INSERT INTO \"Seller\" (\"id\", \"name\", \"ownerId\", \"phone\", \"trustScore\") VALUES ('s9', 'Desk', '00000000-0000-4000-8000-000000000009', '+84900000009', 100)",
+ "INSERT INTO \"Seller\" (\"id\", \"name\", \"phone\", \"trustScore\") VALUES ('guest', 'Guest', '+84900000008', 60)"
+]

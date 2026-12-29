@@ -14,6 +14,7 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `languages.json` | languages, folders, `/vi` rules | export |
 | `content-lists.json` | what grows with new guides and pages: reserved handles, pinned guide languages, guide redirects, the page lists taken out of patterns (`<page list N>`) | export |
 | `errors.json` | error codes; the exact answers of the shared `route()` wrapper | export |
+| `agents-md.json` | the words of `GET /agents.md`, with the site's address and the tool list left open | export |
 | `rate-limits.json` | every limiter call: bucket, key expression, limit, window, strict | export |
 | `rum.json` | what a page-speed beacon may name and measure: pages, metrics, places, limits. Rust holds them as constants, tests compare them | export |
 | `geo.json` | provinces, wards, curated districts and the numbers of the geo routes | export |
@@ -75,6 +76,11 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `ai-review-prompt.json` | what the AI is told before it reads the evidence of a reported case; the evidence follows it | export |
 | `concierge-guards.json` | the patterns and words no sentence of the concierge may hold, the asks it answers with a fixed line, those lines in every language, and its face | export |
 | `ad-review.json` | what the picture of a shop's own ad is judged by beside the rules for listings; its hash is part of the review key, so every character counts | export |
+| `a2a-card.json` | the A2A agent card, with the site's address, its name and the company left open | export |
+| `odp.json` | the ODP service document and the words of eno.vn's own offering, with the address, the prices and the days left open | export |
+| `ucp-mcp-tools.json` | the tools of `/api/ucp/mcp` | export |
+| `webmcp.json` | the fixed parts of `/webmcp.js` around the lines of the read tools | export |
+| `ad-offer.json` | a shop's own ads: what the review asks, why it refuses in both languages, the fixed texts of the offer and of its payment request, with the site's address left open. The hash of the questions is part of the review key, so the order of their keys counts too | export |
 | `job-dms-invite.json` | the bell that tells a teacher once about job messages in eno chat, in both languages | export |
 | `reported-content.json` | what the author of a removed review, comment or post is told, in both languages | export |
 | `call-telemetry-cases.json` | judged call measurements; `src/lib/calls/telemetry.contract.test.ts` holds the TypeScript to them too | recorded |

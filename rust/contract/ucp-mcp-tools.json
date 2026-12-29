@@ -1,0 +1,146 @@
+[
+ {
+  "name": "create_checkout",
+  "title": "Start a checkout",
+  "description": "Start a checkout for an ad on a eno.vn listing: a week, a month or a quarter. Only ads are sold here; goods are bought from their seller on the listing's page.\n\nNothing is charged. The answer has the price and a `continue_url`: send it to the shop that owns the listing, which signs in there and pays by VietQR bank transfer. eno.vn confirms the transfer by hand, then the ad starts.\n\nUse lookup_catalog with \"ad:<listing id>\" first to see the prices.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {"meta":{"type":"object","properties":{"ucp-agent":{"type":"object","properties":{"profile":{"type":"string","description":"HTTPS address of your platform's UCP profile, e.g. \"https://agent.example/.well-known/ucp\""}},"required":["profile"],"additionalProperties":{},"description":"Who is calling"},"idempotency-key":{"description":"A new UUID for each change; send the same one again only to retry the same call","type":"string","minLength":1,"maxLength":255}},"required":["ucp-agent"],"additionalProperties":{},"description":"Request metadata"},"checkout":{"type":"object","properties":{"line_items":{"type":"array","items":{"type":"object","properties":{"item":{"type":"object","properties":{"id":{"type":"string","description":"\"ad:<listing id>:week\", \":month\" or \":quarter\""}},"required":["id"],"additionalProperties":{},"description":"The ad to buy"},"quantity":{"description":"1: an ad is bought one at a time","type":"number"}},"required":["item"],"additionalProperties":{}},"description":"Exactly one line"},"context":{"description":"The buyer's context","type":"object","properties":{"language":{"description":"\"vi\" for Vietnamese text; anything else answers in English","type":"string"}},"additionalProperties":{}}},"required":["line_items"],"additionalProperties":{},"description":"The checkout"}},
+   "required": ["meta","checkout"],
+   "additionalProperties": {}
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {"ucp":{"type":"object","properties":{"version":{"type":"string","description":"The UCP version"},"status":{"description":"\"error\" when nothing could be done; see `messages`","type":"string"}},"required":["version"],"additionalProperties":{},"description":"UCP metadata: the capability used and, on a checkout that can be paid, its payment handlers"},"id":{"description":"The checkout's id; absent when none was made","type":"string"},"status":{"description":"\"requires_escalation\" until the transfer is confirmed, then \"completed\"; \"canceled\" when closed","type":"string"},"currency":{"description":"Always \"VND\"","type":"string"},"line_items":{"description":"The ad, its price in whole đồng and its totals","type":"array","items":{"type":"object","properties":{},"additionalProperties":{}}},"totals":{"description":"What the buyer pays","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"subtotal\" or \"total\""},"amount":{"type":"number","description":"Whole đồng"}},"required":["type","amount"],"additionalProperties":{}}},"continue_url":{"description":"The page on this site where the shop signs in and pays by VietQR","type":"string"},"expires_at":{"description":"When the checkout lapses","type":"string"},"messages":{"description":"What to know or fix","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"error\", \"warning\" or \"info\""},"code":{"description":"A short code, e.g. \"item_unavailable\"","type":"string"},"content":{"type":"string","description":"What it means, in plain words"},"severity":{"description":"What to do: \"recoverable\" = fix and retry, \"requires_buyer_input\" = send the buyer to continue_url","type":"string"}},"required":["type","content"],"additionalProperties":{}}}},
+   "required": ["ucp"],
+   "additionalProperties": {}
+  },
+  "annotations": {"readOnlyHint":false,"destructiveHint":false,"idempotentHint":false,"openWorldHint":false}
+ },
+ {
+  "name": "get_checkout",
+  "title": "See a checkout",
+  "description": "Read a checkout as it is now: its line, price and status. `completed` means the bank transfer was confirmed and the ad is on. Name the same platform profile that started it; any other gets `not_found`.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {"meta":{"type":"object","properties":{"ucp-agent":{"type":"object","properties":{"profile":{"type":"string","description":"HTTPS address of your platform's UCP profile, e.g. \"https://agent.example/.well-known/ucp\""}},"required":["profile"],"additionalProperties":{},"description":"Who is calling"},"idempotency-key":{"description":"A new UUID for each change; send the same one again only to retry the same call","type":"string","minLength":1,"maxLength":255}},"required":["ucp-agent"],"additionalProperties":{},"description":"Request metadata"},"id":{"type":"string","description":"The checkout's `id`, from create_checkout"}},
+   "required": ["meta","id"],
+   "additionalProperties": {}
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {"ucp":{"type":"object","properties":{"version":{"type":"string","description":"The UCP version"},"status":{"description":"\"error\" when nothing could be done; see `messages`","type":"string"}},"required":["version"],"additionalProperties":{},"description":"UCP metadata: the capability used and, on a checkout that can be paid, its payment handlers"},"id":{"description":"The checkout's id; absent when none was made","type":"string"},"status":{"description":"\"requires_escalation\" until the transfer is confirmed, then \"completed\"; \"canceled\" when closed","type":"string"},"currency":{"description":"Always \"VND\"","type":"string"},"line_items":{"description":"The ad, its price in whole đồng and its totals","type":"array","items":{"type":"object","properties":{},"additionalProperties":{}}},"totals":{"description":"What the buyer pays","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"subtotal\" or \"total\""},"amount":{"type":"number","description":"Whole đồng"}},"required":["type","amount"],"additionalProperties":{}}},"continue_url":{"description":"The page on this site where the shop signs in and pays by VietQR","type":"string"},"expires_at":{"description":"When the checkout lapses","type":"string"},"messages":{"description":"What to know or fix","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"error\", \"warning\" or \"info\""},"code":{"description":"A short code, e.g. \"item_unavailable\"","type":"string"},"content":{"type":"string","description":"What it means, in plain words"},"severity":{"description":"What to do: \"recoverable\" = fix and retry, \"requires_buyer_input\" = send the buyer to continue_url","type":"string"}},"required":["type","content"],"additionalProperties":{}}}},
+   "required": ["ucp"],
+   "additionalProperties": {}
+  },
+  "annotations": {"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}
+ },
+ {
+  "name": "update_checkout",
+  "title": "Change a checkout",
+  "description": "Change which ad a checkout is for: another period or another listing. This replaces the line. It works until the shop presses Pay; after that the checkout is locked and the answer says so.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {"meta":{"type":"object","properties":{"ucp-agent":{"type":"object","properties":{"profile":{"type":"string","description":"HTTPS address of your platform's UCP profile, e.g. \"https://agent.example/.well-known/ucp\""}},"required":["profile"],"additionalProperties":{},"description":"Who is calling"},"idempotency-key":{"description":"A new UUID for each change; send the same one again only to retry the same call","type":"string","minLength":1,"maxLength":255}},"required":["ucp-agent"],"additionalProperties":{},"description":"Request metadata"},"id":{"type":"string","description":"The checkout's `id`, from create_checkout"},"checkout":{"type":"object","properties":{"line_items":{"type":"array","items":{"type":"object","properties":{"item":{"type":"object","properties":{"id":{"type":"string","description":"\"ad:<listing id>:week\", \":month\" or \":quarter\""}},"required":["id"],"additionalProperties":{},"description":"The ad to buy"},"quantity":{"description":"1: an ad is bought one at a time","type":"number"}},"required":["item"],"additionalProperties":{}},"description":"Exactly one line"},"context":{"description":"The buyer's context","type":"object","properties":{"language":{"description":"\"vi\" for Vietnamese text; anything else answers in English","type":"string"}},"additionalProperties":{}}},"required":["line_items"],"additionalProperties":{},"description":"The checkout"}},
+   "required": ["meta","id","checkout"],
+   "additionalProperties": {}
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {"ucp":{"type":"object","properties":{"version":{"type":"string","description":"The UCP version"},"status":{"description":"\"error\" when nothing could be done; see `messages`","type":"string"}},"required":["version"],"additionalProperties":{},"description":"UCP metadata: the capability used and, on a checkout that can be paid, its payment handlers"},"id":{"description":"The checkout's id; absent when none was made","type":"string"},"status":{"description":"\"requires_escalation\" until the transfer is confirmed, then \"completed\"; \"canceled\" when closed","type":"string"},"currency":{"description":"Always \"VND\"","type":"string"},"line_items":{"description":"The ad, its price in whole đồng and its totals","type":"array","items":{"type":"object","properties":{},"additionalProperties":{}}},"totals":{"description":"What the buyer pays","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"subtotal\" or \"total\""},"amount":{"type":"number","description":"Whole đồng"}},"required":["type","amount"],"additionalProperties":{}}},"continue_url":{"description":"The page on this site where the shop signs in and pays by VietQR","type":"string"},"expires_at":{"description":"When the checkout lapses","type":"string"},"messages":{"description":"What to know or fix","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"error\", \"warning\" or \"info\""},"code":{"description":"A short code, e.g. \"item_unavailable\"","type":"string"},"content":{"type":"string","description":"What it means, in plain words"},"severity":{"description":"What to do: \"recoverable\" = fix and retry, \"requires_buyer_input\" = send the buyer to continue_url","type":"string"}},"required":["type","content"],"additionalProperties":{}}}},
+   "required": ["ucp"],
+   "additionalProperties": {}
+  },
+  "annotations": {"readOnlyHint":false,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}
+ },
+ {
+  "name": "complete_checkout",
+  "title": "Finish a checkout",
+  "description": "Ask whether a checkout is paid. This takes no money and no card: the shop pays by VietQR at `continue_url`. Until the transfer is confirmed the answer is `requires_escalation` with that link; afterwards it is `completed` with the order.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {"meta":{"type":"object","properties":{"ucp-agent":{"type":"object","properties":{"profile":{"type":"string","description":"HTTPS address of your platform's UCP profile, e.g. \"https://agent.example/.well-known/ucp\""}},"required":["profile"],"additionalProperties":{},"description":"Who is calling"},"idempotency-key":{"type":"string","minLength":1,"maxLength":255,"description":"A new UUID for each change; send the same one again only to retry the same call"}},"required":["ucp-agent","idempotency-key"],"additionalProperties":{},"description":"Request metadata"},"id":{"type":"string","description":"The checkout's `id`, from create_checkout"},"checkout":{"description":"May be left out","type":"object","properties":{"payment":{"description":"How the buyer will pay; not needed","type":"object","properties":{"instruments":{"description":"Empty, or one VietQR transfer. Never a card or any credential","type":"array","items":{"type":"object","properties":{"id":{"description":"Your own id for this instrument","type":"string"},"handler_id":{"description":"\"eno_vietqr\"","type":"string"},"type":{"description":"\"vietqr_transfer\"","type":"string"}},"additionalProperties":{}}}},"additionalProperties":{}}},"additionalProperties":{}}},
+   "required": ["meta","id"],
+   "additionalProperties": {}
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {"ucp":{"type":"object","properties":{"version":{"type":"string","description":"The UCP version"},"status":{"description":"\"error\" when nothing could be done; see `messages`","type":"string"}},"required":["version"],"additionalProperties":{},"description":"UCP metadata: the capability used and, on a checkout that can be paid, its payment handlers"},"id":{"description":"The checkout's id; absent when none was made","type":"string"},"status":{"description":"\"requires_escalation\" until the transfer is confirmed, then \"completed\"; \"canceled\" when closed","type":"string"},"currency":{"description":"Always \"VND\"","type":"string"},"line_items":{"description":"The ad, its price in whole đồng and its totals","type":"array","items":{"type":"object","properties":{},"additionalProperties":{}}},"totals":{"description":"What the buyer pays","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"subtotal\" or \"total\""},"amount":{"type":"number","description":"Whole đồng"}},"required":["type","amount"],"additionalProperties":{}}},"continue_url":{"description":"The page on this site where the shop signs in and pays by VietQR","type":"string"},"expires_at":{"description":"When the checkout lapses","type":"string"},"messages":{"description":"What to know or fix","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"error\", \"warning\" or \"info\""},"code":{"description":"A short code, e.g. \"item_unavailable\"","type":"string"},"content":{"type":"string","description":"What it means, in plain words"},"severity":{"description":"What to do: \"recoverable\" = fix and retry, \"requires_buyer_input\" = send the buyer to continue_url","type":"string"}},"required":["type","content"],"additionalProperties":{}}}},
+   "required": ["ucp"],
+   "additionalProperties": {}
+  },
+  "annotations": {"readOnlyHint":false,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}
+ },
+ {
+  "name": "cancel_checkout",
+  "title": "Cancel a checkout",
+  "description": "Cancel a checkout nobody has started to pay. It cannot be reopened; start a new one instead. Once the shop has pressed Pay, only the shop can cancel, signed in on this site, and the answer says so.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {"meta":{"type":"object","properties":{"ucp-agent":{"type":"object","properties":{"profile":{"type":"string","description":"HTTPS address of your platform's UCP profile, e.g. \"https://agent.example/.well-known/ucp\""}},"required":["profile"],"additionalProperties":{},"description":"Who is calling"},"idempotency-key":{"type":"string","minLength":1,"maxLength":255,"description":"A new UUID for each change; send the same one again only to retry the same call"}},"required":["ucp-agent","idempotency-key"],"additionalProperties":{},"description":"Request metadata"},"id":{"type":"string","description":"The checkout's `id`, from create_checkout"}},
+   "required": ["meta","id"],
+   "additionalProperties": {}
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {"ucp":{"type":"object","properties":{"version":{"type":"string","description":"The UCP version"},"status":{"description":"\"error\" when nothing could be done; see `messages`","type":"string"}},"required":["version"],"additionalProperties":{},"description":"UCP metadata: the capability used and, on a checkout that can be paid, its payment handlers"},"id":{"description":"The checkout's id; absent when none was made","type":"string"},"status":{"description":"\"requires_escalation\" until the transfer is confirmed, then \"completed\"; \"canceled\" when closed","type":"string"},"currency":{"description":"Always \"VND\"","type":"string"},"line_items":{"description":"The ad, its price in whole đồng and its totals","type":"array","items":{"type":"object","properties":{},"additionalProperties":{}}},"totals":{"description":"What the buyer pays","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"subtotal\" or \"total\""},"amount":{"type":"number","description":"Whole đồng"}},"required":["type","amount"],"additionalProperties":{}}},"continue_url":{"description":"The page on this site where the shop signs in and pays by VietQR","type":"string"},"expires_at":{"description":"When the checkout lapses","type":"string"},"messages":{"description":"What to know or fix","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"error\", \"warning\" or \"info\""},"code":{"description":"A short code, e.g. \"item_unavailable\"","type":"string"},"content":{"type":"string","description":"What it means, in plain words"},"severity":{"description":"What to do: \"recoverable\" = fix and retry, \"requires_buyer_input\" = send the buyer to continue_url","type":"string"}},"required":["type","content"],"additionalProperties":{}}}},
+   "required": ["ucp"],
+   "additionalProperties": {}
+  },
+  "annotations": {"readOnlyHint":false,"destructiveHint":true,"idempotentHint":true,"openWorldHint":false}
+ },
+ {
+  "name": "search_catalog",
+  "title": "Search goods for sale",
+  "description": "Search the goods for sale on eno.vn, new and second-hand, in Vietnam. Rentals, jobs and services are not products and are not here.\n\nEach product has its price in whole đồng, condition, place and page address. To buy, the person contacts the seller on that page. A product tagged \"sponsored\" is an ad.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {"meta":{"description":"Request metadata; not needed to read the catalog","type":"object","properties":{"ucp-agent":{"type":"object","properties":{"profile":{"type":"string","description":"HTTPS address of your platform's UCP profile, e.g. \"https://agent.example/.well-known/ucp\""}},"required":["profile"],"additionalProperties":{},"description":"Who is calling"}},"additionalProperties":{}},"catalog":{"type":"object","properties":{"query":{"description":"What to look for, in English or Vietnamese","type":"string"},"filters":{"description":"Narrow the search","type":"object","properties":{"categories":{"description":"One category, by name or slug, e.g. \"electronics\"","type":"array","items":{"type":"string"}},"price":{"description":"A price range","type":"object","properties":{"min":{"description":"Lowest price in whole đồng","type":"number"},"max":{"description":"Highest price in whole đồng","type":"number"}},"additionalProperties":{}}},"additionalProperties":{}},"pagination":{"description":"Which page","type":"object","properties":{"limit":{"description":"Products per page, up to 20 (10 when left out)","type":"number"},"cursor":{"description":"The `cursor` of the page before","type":"string"}},"additionalProperties":{}},"context":{"description":"The buyer's context","type":"object","properties":{"language":{"description":"\"vi\" for Vietnamese text; anything else answers in English","type":"string"}},"additionalProperties":{}}},"additionalProperties":{},"description":"The search"}},
+   "required": ["catalog"],
+   "additionalProperties": {}
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {"ucp":{"type":"object","properties":{"version":{"type":"string","description":"The UCP version"},"status":{"description":"\"error\" when nothing could be done; see `messages`","type":"string"}},"required":["version"],"additionalProperties":{},"description":"UCP metadata: the capability used and, on a checkout that can be paid, its payment handlers"},"products":{"description":"Products, each with `id`, `title`, `description`, `url`, `price_range`, `variants`, `tags` and `metadata`","type":"array","items":{"type":"object","properties":{},"additionalProperties":{}}},"pagination":{"description":"`has_next_page`, `cursor` and `total_count`","type":"object","properties":{},"additionalProperties":{}},"messages":{"description":"What to know or fix","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"error\", \"warning\" or \"info\""},"code":{"description":"A short code, e.g. \"item_unavailable\"","type":"string"},"content":{"type":"string","description":"What it means, in plain words"},"severity":{"description":"What to do: \"recoverable\" = fix and retry, \"requires_buyer_input\" = send the buyer to continue_url","type":"string"}},"required":["type","content"],"additionalProperties":{}}}},
+   "required": ["ucp"],
+   "additionalProperties": {}
+  },
+  "annotations": {"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}
+ },
+ {
+  "name": "lookup_catalog",
+  "title": "Look up products by id",
+  "description": "Read up to 10 products by id. An id from search_catalog gives that product. \"ad:<listing id>\" gives the ad for a listing, with the price of a week, and \"ad:<listing id>:month\" or \":quarter\" the other periods. Ids with nothing live are named in `messages`.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {"meta":{"description":"Request metadata; not needed to read the catalog","type":"object","properties":{"ucp-agent":{"type":"object","properties":{"profile":{"type":"string","description":"HTTPS address of your platform's UCP profile, e.g. \"https://agent.example/.well-known/ucp\""}},"required":["profile"],"additionalProperties":{},"description":"Who is calling"}},"additionalProperties":{}},"catalog":{"type":"object","properties":{"ids":{"type":"array","items":{"type":"string"},"description":"1 to 10 product ids"},"context":{"description":"The buyer's context","type":"object","properties":{"language":{"description":"\"vi\" for Vietnamese text; anything else answers in English","type":"string"}},"additionalProperties":{}}},"required":["ids"],"additionalProperties":{},"description":"What to look up"}},
+   "required": ["catalog"],
+   "additionalProperties": {}
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {"ucp":{"type":"object","properties":{"version":{"type":"string","description":"The UCP version"},"status":{"description":"\"error\" when nothing could be done; see `messages`","type":"string"}},"required":["version"],"additionalProperties":{},"description":"UCP metadata: the capability used and, on a checkout that can be paid, its payment handlers"},"products":{"description":"Products, each with `id`, `title`, `description`, `url`, `price_range`, `variants`, `tags` and `metadata`","type":"array","items":{"type":"object","properties":{},"additionalProperties":{}}},"pagination":{"description":"`has_next_page`, `cursor` and `total_count`","type":"object","properties":{},"additionalProperties":{}},"messages":{"description":"What to know or fix","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"error\", \"warning\" or \"info\""},"code":{"description":"A short code, e.g. \"item_unavailable\"","type":"string"},"content":{"type":"string","description":"What it means, in plain words"},"severity":{"description":"What to do: \"recoverable\" = fix and retry, \"requires_buyer_input\" = send the buyer to continue_url","type":"string"}},"required":["type","content"],"additionalProperties":{}}}},
+   "required": ["ucp"],
+   "additionalProperties": {}
+  },
+  "annotations": {"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}
+ },
+ {
+  "name": "get_product",
+  "title": "See one product",
+  "description": "Read one product in full by id: the seller's description, photos, price, condition and place. \"ad:<listing id>\" gives the ad for a listing with all three periods and prices. An id with nothing live answers `not_found`.",
+  "inputSchema": {
+   "type": "object",
+   "properties": {"meta":{"description":"Request metadata; not needed to read the catalog","type":"object","properties":{"ucp-agent":{"type":"object","properties":{"profile":{"type":"string","description":"HTTPS address of your platform's UCP profile, e.g. \"https://agent.example/.well-known/ucp\""}},"required":["profile"],"additionalProperties":{},"description":"Who is calling"}},"additionalProperties":{}},"catalog":{"type":"object","properties":{"id":{"type":"string","description":"The product's id"},"context":{"description":"The buyer's context","type":"object","properties":{"language":{"description":"\"vi\" for Vietnamese text; anything else answers in English","type":"string"}},"additionalProperties":{}}},"required":["id"],"additionalProperties":{},"description":"What to read"}},
+   "required": ["catalog"],
+   "additionalProperties": {}
+  },
+  "outputSchema": {
+   "type": "object",
+   "properties": {"ucp":{"type":"object","properties":{"version":{"type":"string","description":"The UCP version"},"status":{"description":"\"error\" when nothing could be done; see `messages`","type":"string"}},"required":["version"],"additionalProperties":{},"description":"UCP metadata: the capability used and, on a checkout that can be paid, its payment handlers"},"product":{"description":"The product, with `id`, `title`, `description`, `url`, `price_range`, `variants`, `tags` and `metadata`","type":"object","properties":{},"additionalProperties":{}},"messages":{"description":"What to know or fix","type":"array","items":{"type":"object","properties":{"type":{"type":"string","description":"\"error\", \"warning\" or \"info\""},"code":{"description":"A short code, e.g. \"item_unavailable\"","type":"string"},"content":{"type":"string","description":"What it means, in plain words"},"severity":{"description":"What to do: \"recoverable\" = fix and retry, \"requires_buyer_input\" = send the buyer to continue_url","type":"string"}},"required":["type","content"],"additionalProperties":{}}}},
+   "required": ["ucp"],
+   "additionalProperties": {}
+  },
+  "annotations": {"readOnlyHint":true,"destructiveHint":false,"idempotentHint":true,"openWorldHint":false}
+ }
+]

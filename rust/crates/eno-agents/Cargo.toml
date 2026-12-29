@@ -28,17 +28,17 @@ eno-rules = { path = "../eno-rules" }
 eno-send = { path = "../eno-send" }
 eno-session = { path = "../eno-session" }
 eno-trust = { path = "../eno-trust" }
+getrandom = "0.4.4"
 indexmap = { version = "2", features = ["serde"] }
 js-compat = { path = "../js-compat" }
 regress = "0.12"
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1.0.157", features = ["preserve_order", "raw_value"] }
+sha2 = { version = "0.11.3", default-features = false }
 sqlx = { version = "0.9.1", default-features = false, features = ["macros", "postgres"] }
 time = "0.3"
-tokio = { version = "1.55.0", features = ["rt", "time", "macros"] }
+tokio = { version = "1.55.0", features = ["rt", "time", "macros", "sync"] }
+tower = { version = "0.5.3", features = ["util"] }
 tracing = "0.1.45"
 url = "2"
 uuid = { version = "1", features = ["serde"] }
-
-[dev-dependencies]
-tower = { version = "0.5.3", features = ["util"] }

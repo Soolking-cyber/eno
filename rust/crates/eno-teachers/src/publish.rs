@@ -66,8 +66,18 @@ pub fn is_legacy_cover_body(raw: &Value) -> bool {
     todo!()
 }
 
-/// Signed from the TypeScript: the note does not name it.
-pub fn opt_in_writes(on: bool, stored: &Value, now: DbTime) -> Value {
+/// One opt-in's switch and its evidence.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct OptIn {
+    pub on: bool,
+    pub at: Option<DbTime>,
+    pub version: Option<String>,
+    pub withdrawn_at: Option<DbTime>,
+}
+
+/// Signed as in the unfinished file of its unit, `shared:lib/teachers#9`.
+#[must_use]
+pub fn opt_in_writes(on: bool, stored: Option<&OptIn>, now: DbTime) -> OptIn {
     todo!()
 }
 
