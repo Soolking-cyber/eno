@@ -20,10 +20,11 @@ use eno_browse::listings_feed_payload::{FeedError, FeedPayloads, Neighbours};
 use eno_core::{cx::Config, edition_scope::EditionScope};
 use eno_db::{BoxFuture, Db, DbConfig, DbTime, RoleCheck, sqlx};
 use eno_fetch::Fetch;
-use eno_guard::ClientIp;
+use eno_guard::{ClientIp, rate_key_for_ip};
 use eno_listings::feed_query::Feeds;
 use eno_photos::PhotoError;
 use eno_trust::media::{Normalized, Region};
+use serde_json::json;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 use time::OffsetDateTime;
 use tower::ServiceExt;
@@ -234,6 +235,70 @@ fn deps_of(cx: &Cx) -> Arc<McpDeps<NoPhoto>> {
     })
 }
 
+fn cx_on(url: &str) -> Cx {
+    let settings = [
+        ("NEXT_PUBLIC_APP_URL", "https://eno.vn".to_owned()),
+        ("NEXT_PUBLIC_ENO_EDITION", "marketplace".to_owned()),
+        ("HIDDEN_DESK_OWNER_EMAILS", "desk@example.com".to_owned()),
+        (
+            "NEXT_PUBLIC_SUPABASE_URL",
+            "https://img.eno.test".to_owned(),
+        ),
+        ("SUPABASE_SECRET_KEY", "throwaway-".repeat(4)),
+    ];
+    Cx {
+        db: Db::open(&DbConfig::new(url).unwrap().role_check(RoleCheck::Off)).unwrap(),
+        fetch: Fetch::public().unwrap(),
+        bridge: Bridge::new("http://127.0.0.1:1", &"b".repeat(40)).unwrap(),
+        storage: None,
+        config: Arc::new(Config::new(settings.map(|(k, v)| (k.to_owned(), v)))),
+    }
+}
+
+/// While others have all four places, one more waits and is then refused; a tool that asks little of the database never waits.
+#[tokio::test(start_paused = true)]
+async fn a_search_waits_for_its_turn() {
+    let cx = cx_on("postgresql://eno_rust@127.0.0.1:1/x");
+    let deps = deps_of(&cx).search.clone();
+    let two = async |visitor: &str| {
+        let visitor = rate_key_for_ip(visitor);
+        let held = [
+            deps.turns.enter(&visitor).await,
+            deps.turns.enter(&visitor).await,
+        ];
+        assert!(held.iter().all(Option::is_some));
+        held
+    };
+    let held = [two("192.0.2.1").await, two("192.0.2.2").await];
+    let ask = async |name: &str, visitor: &str| {
+        let args = parse_public(name, &json!({})).unwrap();
+        call_public(&deps, &cx, "https://eno.vn", visitor, args).await
+    };
+    let search = "search_listings";
+    let refused = ask(search, "2001:db8::1").await;
+    assert!(matches!(refused, Err(PublicFailure::Busy)));
+    assert!(ask("list_categories", "2001:db8::1").await.is_ok());
+    drop(held);
+    // Its turn now, and nobody at the database.
+    let failed = ask(search, "2001:db8::1").await;
+    assert!(matches!(failed, Err(PublicFailure::Internal(_))));
+    // Two at a time for one visitor, and one network of IPv6 is one.
+    let mut held = two("2001:db8::2").await;
+    let refused = ask(search, "2001:db8::1").await;
+    assert!(matches!(refused, Err(PublicFailure::Busy)));
+    held[0] = None;
+    let second = ask(search, "2001:db8::1").await;
+    assert!(matches!(second, Err(PublicFailure::Internal(_))));
+    drop(held);
+    // Each key is a visitor of its own.
+    let key = two("key:c1").await;
+    let other = ask(search, "key:c2").await;
+    assert!(matches!(other, Err(PublicFailure::Internal(_))));
+    let same = ask(search, "key:c1").await;
+    assert!(matches!(same, Err(PublicFailure::Busy)));
+    drop(key);
+}
+
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
@@ -246,23 +311,7 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
     for statement in seed.split(";\n").filter(|s| !s.trim().is_empty()) {
         run_sql(&mut sql, statement).await;
     }
-    let settings = [
-        ("NEXT_PUBLIC_APP_URL", "https://eno.vn".to_owned()),
-        ("NEXT_PUBLIC_ENO_EDITION", "marketplace".to_owned()),
-        ("HIDDEN_DESK_OWNER_EMAILS", "desk@example.com".to_owned()),
-        (
-            "NEXT_PUBLIC_SUPABASE_URL",
-            "https://img.eno.test".to_owned(),
-        ),
-        ("SUPABASE_SECRET_KEY", "throwaway-".repeat(4)),
-    ];
-    let cx = Cx {
-        db: Db::open(&DbConfig::new(&url).unwrap().role_check(RoleCheck::Off)).unwrap(),
-        fetch: Fetch::public().unwrap(),
-        bridge: Bridge::new("http://127.0.0.1:1", &"b".repeat(40)).unwrap(),
-        storage: None,
-        config: Arc::new(Config::new(settings.map(|(k, v)| (k.to_owned(), v)))),
-    };
+    let cx = cx_on(&url);
     let deps = deps_of(&cx);
     // The same as the service mounts it: no ads, no teachers, and only the tools that read.
     let reads = {

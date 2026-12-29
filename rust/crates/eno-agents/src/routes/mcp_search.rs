@@ -154,21 +154,28 @@ impl<T: Tools> Call<T> {
                 .rate_limit("mcp-search-call-all", "all", 2400, minute)
                 .await
                 .success;
-        if !allowed {
+        let limited = || {
             let message = "Too many searches right now. Wait a minute and try again.";
-            return tool_error(id, "rate_limited", message, None);
+            tool_error(id, "rate_limited", message, None)
+        };
+        if !allowed {
+            return limited();
         }
         let failed = |why: &str| {
             tracing::error!(name, error = why, "[mcp-search] tool error");
             let message = "The search failed. Try again shortly.";
             tool_error(id, "internal_error", message, None)
         };
-        match self.tools.call_public(&self.cx, &self.issuer, parsed).await {
+        let answer = self
+            .tools
+            .call_public(&self.cx, &self.issuer, &self.ip, parsed);
+        match answer.await {
             Ok(found) => match answered(found) {
                 Some(object) => result(id, Value::Object(object)),
                 None => failed("the answer cannot be written"),
             },
             Err(PublicFailure::Refused { code, message }) => tool_error(id, code, &message, None),
+            Err(PublicFailure::Busy) => limited(),
             Err(PublicFailure::Internal(why)) => failed(&why),
         }
     }
