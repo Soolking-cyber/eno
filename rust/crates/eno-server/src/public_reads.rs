@@ -5,7 +5,13 @@
 
 use std::{sync::Arc, time::Duration};
 
-use axum::{Router, middleware::from_fn_with_state};
+use axum::{
+    Router,
+    extract::Request,
+    http::{Method, StatusCode, header},
+    middleware::{Next, from_fn, from_fn_with_state},
+    response::{IntoResponse, Response},
+};
 use eno_agents::mcp_docs_tools::share_site_facts;
 use eno_agents::mcp_search_tools::SearchDeps;
 use eno_base::edition::EditionConfig;
@@ -15,12 +21,13 @@ use eno_core::{
     cx::{Config, Cx},
     edition_scope::EditionScope,
 };
-use eno_db::Db;
+use eno_db::{Db, Halt, watch};
 use eno_fetch::Fetch;
-use eno_guard::{Turns, in_turn};
+use eno_guard::{Turns, hung_up, in_turn};
 use eno_listings::{feed_query::Feeds, routes::brands_slug_models, site_facts::SiteFactsCache};
 use eno_pages::routes::sitemaps_file;
 use eno_schools::routes::listings_map;
+use tokio::time::timeout;
 
 use crate::mcp_split::all_but_reads;
 
@@ -108,12 +115,15 @@ impl Settings {
         };
         let mut all = routes(facts).merge(status_reads());
         if desks {
-            let mcp = mcp(&cx, scope.clone(), keys);
-            let shelves = Cx {
-                db: db.with_share(SHELF_PLACES),
+            let dear = Cx {
+                db: db.with_share(LISTING_PLACES).with_limit(STATEMENT),
                 ..cx.clone()
             };
-            let reads = shelf_reads(shelves, scope).merge(listing_reads());
+            let mcp = mcp(&dear, scope.clone(), keys);
+            let counted = listing_reads().with_state(dear.clone());
+            let reads = shelf_reads(dear, scope)
+                .layer(from_fn(or_next))
+                .merge(counted.layer(from_fn(or_busy)));
             let turns = Turns::new(EACH, WAIT);
             all = all.merge(reads.layer(from_fn_with_state(turns, in_turn)));
             all = all.merge(sitemaps_file::listing_files());
@@ -126,8 +136,8 @@ impl Settings {
     }
 }
 
-/// What the searches of assistants may hold of the pool: one alone asks up to four questions at the same time.
-const SEARCH_PLACES: usize = 3;
+/// What the searches of assistants may hold of [`LISTING_PLACES`]: one alone asks up to four questions at the same time.
+const SEARCH_PLACES: usize = 2;
 
 /// The MCP servers: their search never leaves the database, and shows neither ads nor teachers.
 fn mcp(cx: &Cx, scope: EditionScope, keys: bool) -> Router<Cx> {
@@ -185,13 +195,49 @@ fn status_reads() -> Router<Cx> {
     Router::new().merge(v1::routes()).merge(v1_status::routes())
 }
 
-/// What the map, the shelves and the lists of models may hold of the pool together: nothing counts how often an address asks for them.
-const SHELF_PLACES: usize = 4;
+/// What all public reads of listings and the searches of assistants hold of the pool together. One place is only for counters, so three
+/// are left for the reads of everybody who is signed in.
+const LISTING_PLACES: usize = 8;
+/// For one of their statements, the wait for a place included. The usual ones take a tenth of a second.
+const STATEMENT: Duration = Duration::from_secs(8);
+/// For the whole answer after the wait for a turn: with [`WAIT`] below the 15 s after which nginx would ask Next the same dear question.
+const ANSWER: Duration = Duration::from_millis(9_500);
 /// Of one visitor at once, over all the reads of listings. A page opens several, and an office or a mobile network is one address: they wait
 /// for each other for milliseconds.
 const EACH: usize = 2;
-/// Then Next answers. With the work itself it must stay below the 15 s after which nginx asks Next anyway.
+/// Then Next answers.
 const WAIT: Duration = Duration::from_secs(5);
+
+/// A read that got no place in the pool is Next's to answer. One whose statement took too long is not: Next would ask the same.
+async fn or_next(request: Request, next: Next) -> Response {
+    in_time(request, next, true).await
+}
+
+/// The same for what counts its visitors first, and Next would count them once more: they hear that the service is busy.
+async fn or_busy(request: Request, next: Next) -> Response {
+    in_time(request, next, false).await
+}
+
+async fn in_time(request: Request, next: Next, may_pass_on: bool) -> Response {
+    let path = request.uri().path().to_owned();
+    // Of a HEAD the server would send the head alone, so it cannot hang up.
+    let may_pass_on = may_pass_on && request.method() == Method::GET;
+    let (answer, halt) = watch(timeout(ANSWER, next.run(request))).await;
+    let Ok(mut answer) = answer else {
+        tracing::warn!(path, "a read of listings took too long");
+        let headers = [(header::CACHE_CONTROL, "no-store")];
+        return (StatusCode::SERVICE_UNAVAILABLE, headers).into_response();
+    };
+    let (true, Some(halt)) = (answer.status().is_server_error(), halt) else {
+        return answer;
+    };
+    tracing::warn!(path, ?halt, "a read of listings was stopped");
+    if halt == Halt::NoPlace && may_pass_on {
+        return hung_up();
+    }
+    *answer.status_mut() = StatusCode::SERVICE_UNAVAILABLE;
+    answer
+}
 
 /// The map, the shelves of the home page and the models of a brand.
 fn shelf_reads(cx: Cx, scope: EditionScope) -> Router<Cx> {

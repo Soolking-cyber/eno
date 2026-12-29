@@ -12,7 +12,7 @@ use sqlx::{
 use tokio::time::{Instant, timeout_at};
 
 use crate::{
-    Db, DbError,
+    Db, DbError, DbErrorKind,
     config::{LOCK_TIMEOUT, STATEMENT_TIMEOUT},
     pool::{End, Lease},
 };
@@ -41,6 +41,15 @@ impl Bounds {
     /// Several keys, so several locks one after the other, or a write of any size: `statement_timeout` ends it.
     pub(crate) const BATCH: Self = Self::secs(3, 35, STATEMENT_TIMEOUT, false);
     pub(crate) const PROBE: Self = Self::secs(2, 4, Duration::from_secs(1), true);
+
+    /// [`Bounds::READ`] with less time in all.
+    fn read_within(limit: Duration) -> Self {
+        Self {
+            wait: Self::READ.wait.min(limit / 2),
+            total: Self::READ.total.min(limit),
+            ..Self::READ
+        }
+    }
 
     /// A transaction has limits of its own once it has begun.
     pub(crate) const fn transaction(wait: Duration) -> Self {
@@ -109,6 +118,10 @@ impl Db {
         }
     }
 
+    fn page_read(&self) -> Within<'_> {
+        self.within(self.limit.map_or(Bounds::READ, Bounds::read_within))
+    }
+
     /// One INSERT, UPDATE or DELETE on its own, in one round trip instead of a transaction's three. Two writes that belong together, or
     /// a write that depends on a read, need [`Db::transaction`].
     ///
@@ -124,6 +137,15 @@ impl Db {
 }
 
 impl Within<'_> {
+    /// [`Within::run`], and [`crate::watch`] hears what stopped it.
+    async fn noted<'q, E: Execute<'q, Postgres>>(self, query: E) -> Result<Vec<Step>, sqlx::Error> {
+        self.run(query).await.map_err(|error| {
+            let error = DbError::from(error);
+            error.note();
+            error.into_sqlx()
+        })
+    }
+
     async fn run<'q, E: Execute<'q, Postgres>>(
         self,
         mut query: E,
@@ -153,10 +175,17 @@ impl Within<'_> {
             timeout_at(deadline, steps).await
         };
         let silent = sent.elapsed() >= self.bounds.server;
-        finish(
-            lease,
-            answer.unwrap_or_else(|_| Err(if silent { no_answer() } else { no_time() })),
-        )
+        let cut_off = || {
+            if silent {
+                no_answer()
+            } else if self.bounds.total < self.bounds.server {
+                // It had at least half of its time to run.
+                DbError::of(DbErrorKind::StatementTimeout).into_sqlx()
+            } else {
+                no_time()
+            }
+        };
+        finish(lease, answer.unwrap_or_else(|_| Err(cut_off())))
     }
 }
 
@@ -195,7 +224,7 @@ impl<'c> Executor<'c> for Within<'c> {
         'c: 'e,
         E: 'q + Execute<'q, Postgres>,
     {
-        self.run(query)
+        self.noted(query)
             .map_ok(|steps| stream::iter(steps.into_iter().map(Ok)))
             .try_flatten_stream()
             .boxed()
@@ -211,7 +240,7 @@ impl<'c> Executor<'c> for Within<'c> {
         'c: 'e,
         E: 'q + Execute<'q, Postgres>,
     {
-        self.run(query)
+        self.noted(query)
             .map_ok(|steps| steps.into_iter().find_map(Either::right))
             .boxed()
     }
@@ -235,7 +264,8 @@ impl<'c> Executor<'c> for Within<'c> {
     }
 }
 
-/// The door for routes: `sqlx::query_as!(…).fetch_all(&db)`. Every such read ends in 32 seconds at the latest.
+/// The door for routes: `sqlx::query_as!(…).fetch_all(&db)`. Every such read ends in 32 seconds at the latest, or in the time
+/// of [`Db::with_limit`].
 impl<'c> Executor<'c> for &'c Db {
     type Database = Postgres;
 
@@ -244,7 +274,7 @@ impl<'c> Executor<'c> for &'c Db {
         'c: 'e,
         E: 'q + Execute<'q, Postgres>,
     {
-        self.within(Bounds::READ).fetch_many(query)
+        self.page_read().fetch_many(query)
     }
 
     fn fetch_optional<'e, 'q: 'e, E>(
@@ -255,7 +285,7 @@ impl<'c> Executor<'c> for &'c Db {
         'c: 'e,
         E: 'q + Execute<'q, Postgres>,
     {
-        self.within(Bounds::READ).fetch_optional(query)
+        self.page_read().fetch_optional(query)
     }
 
     fn prepare_with<'e>(
@@ -266,7 +296,7 @@ impl<'c> Executor<'c> for &'c Db {
     where
         'c: 'e,
     {
-        self.within(Bounds::READ).prepare_with(sql, parameters)
+        self.page_read().prepare_with(sql, parameters)
     }
 
     fn describe<'e>(
@@ -276,7 +306,7 @@ impl<'c> Executor<'c> for &'c Db {
     where
         'c: 'e,
     {
-        self.within(Bounds::READ).describe(sql)
+        self.page_read().describe(sql)
     }
 }
 

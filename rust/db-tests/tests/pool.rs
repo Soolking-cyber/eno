@@ -1,4 +1,4 @@
-//! What a connection goes through between two requests. The login may hold 18 connections: run with
+//! What a connection goes through between two requests. The login may hold 26 connections: run with
 //! `--test-threads=4`, as scripts/db-gate/test.sh does.
 
 mod common;
@@ -110,6 +110,73 @@ async fn a_share_leaves_places_to_the_others() {
         one.await.expect("task").expect("read");
     }
     assert!(started.elapsed() >= Duration::from_secs(3));
+}
+
+#[tokio::test]
+async fn a_part_of_a_share_counts_in_the_share() {
+    let _alone = CROWD.lock().await;
+    let config = DbConfig::new(&common::url("eno_rust_bench"))
+        .and_then(|c| c.max_connections(6))
+        .expect("config");
+    let db = Db::connect(&config).await.expect("connect");
+    let share = db.with_share(3);
+    let part = share.with_share(1);
+    let slow = |db: &Db| {
+        let db = db.clone();
+        tokio::spawn(async move {
+            sqlx::query("SELECT pg_sleep(1.5), 7")
+                .execute(&db)
+                .await
+                .map(drop)
+        })
+    };
+    let started = Instant::now();
+    let all = [&part, &part, &share, &share, &share].map(slow);
+    tokio::time::sleep(Duration::from_millis(700)).await;
+    let running: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM pg_stat_activity WHERE state = 'active' AND query = 'SELECT pg_sleep(1.5), 7'",
+    )
+    .fetch_one(&mut common::owner().await)
+    .await
+    .expect("activity");
+    assert_eq!(running, 3);
+    for one in all {
+        one.await.expect("task").expect("read");
+    }
+    assert!(started.elapsed() >= Duration::from_secs(3));
+}
+
+#[tokio::test]
+async fn a_read_with_a_limit_ends_in_time_and_leaves_nothing_running() {
+    let _alone = CROWD.lock().await;
+    let db = common::service().await;
+    let limited = db.with_share(1).with_limit(Duration::from_secs(2));
+    let slow = || async {
+        let (read, halt) = eno_db::watch(async {
+            let started = Instant::now();
+            let read = sqlx::query("SELECT pg_sleep(20)").execute(&limited).await;
+            (read.is_err(), started.elapsed())
+        })
+        .await;
+        (read.0, read.1.as_secs(), halt)
+    };
+    // The first has the place until its time is over; the second waits for half of its own.
+    let (first, second) = tokio::join!(slow(), slow());
+    assert_eq!(first, (true, 2, Some(eno_db::Halt::TooLong)));
+    assert_eq!(second, (true, 1, Some(eno_db::Halt::NoPlace)));
+    tokio::time::sleep(Duration::from_secs(3)).await;
+    let running: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM pg_stat_activity WHERE state = 'active' AND query LIKE 'SELECT pg_sleep(20)%'",
+    )
+    .fetch_one(&mut common::owner().await)
+    .await
+    .expect("activity");
+    assert_eq!(running, 0);
+    // Without a limit it may take longer than that.
+    sqlx::query("SELECT pg_sleep(3)")
+        .execute(&db)
+        .await
+        .expect("read");
 }
 
 #[tokio::test]

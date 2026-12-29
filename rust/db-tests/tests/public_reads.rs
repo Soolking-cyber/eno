@@ -8,7 +8,7 @@ mod common;
 use std::{
     io::Read,
     sync::atomic::{AtomicU16, Ordering},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use axum::{
@@ -111,7 +111,7 @@ async fn seed() {
 }
 
 /// The whole server, as main.rs builds it.
-fn server() -> Router {
+fn server() -> (Router, Db) {
     let env = |name: &str| match name {
         "EDGE_SECRET" => Some("edge".to_owned()),
         "NEXT_PUBLIC_APP_REVIEW_GATES" => Some(String::new()),
@@ -126,7 +126,9 @@ fn server() -> Router {
     let guard = eno_guard::Guard::new(eno_server::settings(env).expect("settings")).expect("guard");
     // Not `Db::connect` with a laxer check: the service refuses to start with more rights than it should have.
     let db = Db::open(&DbConfig::new(&common::url("eno_rust")).expect("url")).expect("db");
-    eno_server::app(guard, eno_server::pilot(env).expect("pilot"), Some(db)).expect("app")
+    let pilot = eno_server::pilot(env).expect("pilot");
+    let app = eno_server::app(guard, pilot, Some(db.clone())).expect("app");
+    (app, db)
 }
 
 /// Another address for each question: some of the routes count a visitor's.
@@ -206,10 +208,99 @@ async fn one_visitor_has_two_at_once(app: &Router) {
     }
 }
 
+/// Nobody can read a listing, and people and an assistant ask for all that they may of it.
+///
+/// The rest of the pool still serves whoever is signed in, three reads and a write at a time. No question lasts longer than its limit. One
+/// that reached Postgres is answered with 503; one that got no place is left to Next, unless it was counted.
+async fn dear_reads_leave_room_and_end(app: &Router, db: &Db) {
+    let mut owner = common::owner().await;
+    let mut held = owner.begin().await.expect("begin");
+    held.execute(r#"LOCK TABLE "Listing" IN ACCESS EXCLUSIVE MODE"#)
+        .await
+        .expect("lock");
+    let send = |ip: &str, request: axum::http::request::Builder, body: Body| {
+        let request = request
+            .header("host", "eno.vn")
+            .header("x-eno-edge", "edge")
+            .header("cf-connecting-ip", ip)
+            .body(body)
+            .expect("request");
+        let app = app.clone();
+        tokio::spawn(async move {
+            let answer = app.oneshot(request).await.expect("answer");
+            let status = answer.status().as_u16();
+            let whole = to_bytes(answer.into_body(), usize::MAX).await.is_ok();
+            whole.then_some(status)
+        })
+    };
+    let began = Instant::now();
+    let mut searches = Vec::new();
+    for n in 0..2 {
+        let arguments = serde_json::json!({ "q": format!("dear{n}") });
+        let params = serde_json::json!({ "name": "search_listings", "arguments": arguments });
+        let body = serde_json::json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": params });
+        let request = Request::post("/api/mcp/search").header("content-type", "application/json");
+        searches.push(send("203.0.113.20", request, Body::from(body.to_string())));
+    }
+    let counted = send(
+        "203.0.113.30",
+        Request::get("/api/search/suggest?q=dear"),
+        Body::empty(),
+    );
+    let mut maps = Vec::new();
+    for n in 0..12 {
+        let target = format!("/api/listings/map?q=dear{n}");
+        let ip = format!("203.0.113.{}", 20 + n / 2);
+        maps.push(send(&ip, Request::get(target), Body::empty()));
+    }
+    tokio::time::sleep(Duration::from_millis(500)).await;
+
+    let other = Instant::now();
+    let read = || {
+        sqlx::query_scalar::<_, i64>(r#"SELECT count(*) FROM "Brand", pg_sleep(0.5)"#).fetch_one(db)
+    };
+    let write = sqlx::query(
+        "INSERT INTO page_visits (page, n, first_day, last_day) VALUES ($1, 1, now()::date, now()::date)",
+    )
+    .bind(format!("starve-{}", eno_db::cuid()))
+    .execute(db.one_write());
+    let (a, b, c) = tokio::join!(read(), read(), read());
+    a.and(b).and(c).expect("three reads");
+    write.await.expect("a write");
+    let took = other.elapsed();
+    assert!(took < Duration::from_millis(1_500), "{took:?}");
+
+    let mut ends = Vec::new();
+    for map in maps {
+        ends.push(map.await.expect("task"));
+    }
+    assert!(
+        ends.iter().all(|end| matches!(end, None | Some(503))),
+        "{ends:?}"
+    );
+    assert!(
+        ends.contains(&None) && ends.contains(&Some(503)),
+        "{ends:?}"
+    );
+    let counted = counted.await.expect("task");
+    assert!(matches!(counted, Some(200 | 503)), "{counted:?}");
+    for search in searches {
+        assert!(
+            search
+                .await
+                .expect("task")
+                .is_some_and(|status| status != 500)
+        );
+    }
+    let took = began.elapsed();
+    assert!(took < Duration::from_secs(20), "{took:?}");
+    held.rollback().await.expect("unlock");
+}
+
 #[tokio::test]
 async fn every_address_answers_with_the_rights_of_the_file() {
     seed().await;
-    let app = server();
+    let (app, db) = server();
     for (target, password) in [
         ("/feed.xml", false),
         ("/schema-feed.jsonl", false),
@@ -282,6 +373,7 @@ async fn every_address_answers_with_the_rights_of_the_file() {
     shelves(&app).await;
     each_right_is_needed(&app).await;
     one_visitor_has_two_at_once(&app).await;
+    dear_reads_leave_room_and_end(&app, &db).await;
     places_and_listing_files(&app).await;
 }
 
@@ -422,7 +514,7 @@ async fn places_and_listing_files(app: &Router) {
             "/api/listings/map?brand=l1-brand&category=jobs",
             "/sitemaps/listings-0.xml",
         ] {
-            all.push(ask(&server(), target, false).await);
+            all.push(ask(&server().0, target, false).await);
         }
         all
     };

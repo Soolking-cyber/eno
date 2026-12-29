@@ -6,6 +6,7 @@
 mod config;
 mod error;
 mod float;
+mod halt;
 mod id;
 mod limiter;
 mod lock;
@@ -18,6 +19,7 @@ pub use config::{ConfigError, DbConfig, MAX_POOL, PlanCache, RoleCheck};
 pub use error::{DbError, DbErrorKind};
 pub use float::float15;
 pub use futures_util::future::BoxFuture;
+pub use halt::{Halt, watch};
 pub use id::cuid;
 pub use limiter::{Cooldown, Kv, RateLimit, Window};
 pub use lock::LockKey;

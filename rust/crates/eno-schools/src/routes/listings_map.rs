@@ -128,6 +128,7 @@ async fn answer(feeds: &Feeds, query: Option<&str>) -> Response {
     };
     answered.unwrap_or_else(|error| {
         tracing::error!(%error, "[GET /api/listings/map] failed");
+        error.note();
         // The map then keeps the pins of the rows the list has.
         let error = Json(Failed {
             error: "map_unavailable",
