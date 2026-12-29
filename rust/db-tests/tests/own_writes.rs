@@ -392,10 +392,19 @@ async fn someone_who_leaves(test: &mut Test, alpha: &str) {
 /// With the login's password alone.
 async fn what_the_login_itself_may_do() {
     let db = Db::open(&DbConfig::new(&common::url("eno_rust")).expect("url")).expect("db");
-    let append = |act: &str, about: &str, actor: &str, subject: &str, prev: &str| {
+    let line = |ago: &str,
+                act: &str,
+                about: &str,
+                actor: &str,
+                subject: &str,
+                said: &str,
+                prev: &str| {
         format!(
-            "SELECT public.audit_append_choice(now()::timestamp, '{actor}', '{act}', '{about}', '{subject}', '{{}}', {prev}, repeat('a', 64))"
+            "SELECT public.audit_append_choice((now() AT TIME ZONE 'UTC') - interval '{ago}', '{actor}', '{act}', '{about}', '{subject}', {said}, {prev}, repeat('a', 64))"
         )
+    };
+    let append = |act: &str, about: &str, actor: &str, subject: &str, prev: &str| {
+        line("0", act, about, actor, subject, "'{}'", prev)
     };
     let head = "public.audit_chain_head()";
     let denied = [
@@ -423,9 +432,30 @@ async fn what_the_login_itself_may_do() {
     for sql in denied {
         assert_eq!(code(sql.clone()).await.as_deref(), Some("42501"), "{sql}");
     }
+    // Another day's, a long one, and one about nobody.
+    let (on, long) = (
+        "saved.price_alerts.on",
+        "jsonb_build_object('x', repeat('x', 2048))",
+    );
+    for sql in [
+        line("6 minutes", on, "profile", ALPHA, ALPHA, "'{}'", head),
+        line("-6 minutes", on, "profile", ALPHA, ALPHA, "'{}'", head),
+        line("0", on, "profile", ALPHA, ALPHA, long, head),
+        append(on, "profile", "x", "x", head),
+        append(
+            "consent.recorded",
+            "consent",
+            &"x".repeat(65),
+            "aaaaaaaa",
+            head,
+        ),
+        append("consent.recorded", "consent", ALPHA, "a line of text", head),
+    ] {
+        assert_eq!(code(sql.clone()).await.as_deref(), Some("22023"), "{sql}");
+    }
     // A line that does not follow the newest.
     for prev in ["NULL", "repeat('c', 64)"] {
-        let sql = append("consent.recorded", "consent", ALPHA, "c", prev);
+        let sql = append("consent.recorded", "consent", ALPHA, "consent-1", prev);
         assert_eq!(code(sql).await.as_deref(), Some("40001"), "{prev}");
     }
 }

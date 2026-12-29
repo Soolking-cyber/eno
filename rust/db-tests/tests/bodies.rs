@@ -52,7 +52,14 @@ async fn no_route_reads_a_body_without_end() {
     seed().await;
     run(["DELETE FROM rl_window".to_owned()]).await;
     let stand = Stand::start().await;
-    let app = server_with(&stand, &[("ENO_RS_COUNT_BEACONS", "true")]);
+    let helper = std::env::current_exe().expect("this program");
+    let more = [
+        ("ENO_RS_COUNT_BEACONS", "true"),
+        ("ENO_RS_FILES_KEY", "files"),
+        ("ANTHROPIC_API_KEY", "nobody asks"),
+        ("ENO_PHOTO_HELPER", helper.to_str().expect("its path")),
+    ];
+    let app = server_with(&stand, &more);
     let token = stand.sign_in(ALPHA);
     let routes = writes();
     assert!(routes.len() > 20, "{routes:?}");
@@ -87,6 +94,8 @@ async fn no_route_reads_a_body_without_end() {
                 (_, "/api/translate") => 1 << 20,
                 // A draft itself may have 64 KB.
                 ("PUT", "/api/teachers/me/draft") => 2 * JSON_BODY_CAP,
+                // It keeps nothing of a body that is no form; tests/uploads.rs has the forms.
+                (_, "/api/upload") => SENT,
                 _ => JSON_BODY_CAP,
             };
             let read = read.load(Ordering::Relaxed);
