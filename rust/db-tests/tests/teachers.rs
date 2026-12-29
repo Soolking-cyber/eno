@@ -1124,9 +1124,10 @@ async fn those_who_ask_and_hang_up_leave_room_for_others() {
             asked.clear();
         }
     }
-    for path in ["/api/teachers/me/draft", "/api/teachers/me/check-in"] {
+    // Neither needs the table that is locked.
+    for path in ["/api/teachers/me/draft", "/api/schools/suggest"] {
         let answer = timeout(Duration::from_secs(2), read(&test, path, &teacher)).await;
-        assert_eq!(answer.expect("in time").0, 200, "{path}");
+        assert_eq!(answer.map(|a| a.0), Ok(200), "{path}");
     }
     held.rollback().await.expect("rollback");
 }
