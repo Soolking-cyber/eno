@@ -475,7 +475,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "calls-config"
 owner = "calls"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/calls/config"]
 probe = "/api/calls/config"
