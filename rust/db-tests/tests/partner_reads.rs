@@ -599,4 +599,25 @@ async fn what_the_login_itself_may_ask() {
             assert_eq!(found, shops, "{function} {key}");
         }
     }
+    // One whose scopes only read, and a revoked one, change nothing.
+    let hooks = webhooks_left().await;
+    for key in ["part-alpha-key", "part-alpha-old"] {
+        let add = format!(
+            "SELECT public.webhook_add_by_key('{key}', 'c{}', 'https://8.8.8.8/', '*', 'whsec_{}')",
+            "0".repeat(24),
+            "a".repeat(32)
+        );
+        let refused = sqlx::query(AssertSqlSafe(add)).execute(&mut db).await;
+        let refused = refused.expect_err(key);
+        let code = refused.as_database_error().and_then(|e| e.code());
+        assert_eq!(code.as_deref(), Some("42501"), "{key}");
+        let end = "SELECT public.webhook_end_by_key($1, 'part-alpha-hook')";
+        let ended: bool = sqlx::query_scalar(end)
+            .bind(key)
+            .fetch_one(&mut db)
+            .await
+            .expect("end");
+        assert!(!ended, "{key}");
+    }
+    assert_eq!(webhooks_left().await, hooks);
 }
