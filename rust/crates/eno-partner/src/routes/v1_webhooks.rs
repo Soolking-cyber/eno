@@ -11,7 +11,7 @@ use axum::{
 };
 use eno_core::cx::Cx;
 use eno_db::{Db, DbError, DbTime, RateLimit, sqlx};
-use eno_guard::{ClientIp, exports, read_json_within};
+use eno_guard::{ClientIp, JSON_BODY_CAP, exports, read_json_within};
 use eno_oauth::{
     auth::resolve_api_key,
     respond::{PartnerApi, PartnerReply, or_500},
@@ -20,19 +20,14 @@ use eno_send::webhooks::generate_webhook_secret;
 use js_compat::text::trim;
 use serde_json::{Value, json};
 
-use super::v1_shop::{BODY_CAP, no_json};
+use super::v1_shop::no_json;
 use crate::webhook_endpoints::{
-    BadEvents, MAX_HOOKS_PER_SHOP, WEBHOOK_EVENTS, create_webhook_endpoint, is_safe_url,
+    BadEvents, Door, MAX_HOOKS_PER_SHOP, WEBHOOK_EVENTS, create_webhook_endpoint, is_safe_url,
     shown_events, webhook_events,
 };
 
 pub fn routes() -> Router<Cx> {
     group(generate_webhook_secret)
-}
-
-/// [`routes`] for a login that may not change anything.
-pub fn reads() -> Router<Cx> {
-    Router::new().route("/api/v1/webhooks", exports().get(list).done())
 }
 
 /// Apart from [`routes`] so that a test can say what the secret is.
@@ -109,7 +104,7 @@ async fn register(
         Ok(caller) => caller,
         Err(refusal) => return reply.refused(&refusal),
     };
-    let body = read_json_within(request, BODY_CAP).await;
+    let body = read_json_within(request, JSON_BODY_CAP).await;
     let Some(body) = body.ok().filter(|body| !body.is_null()) else {
         return no_json(&reply, &rate);
     };
@@ -132,7 +127,8 @@ async fn register(
             return invalid(&reply, &rate, &message);
         }
     };
-    let made = create_webhook_endpoint(&grants.db, &auth.seller_id, url, events, new_secret());
+    let door = Door::Key(&auth.key_id);
+    let made = create_webhook_endpoint(&grants.db, door, url, events, new_secret());
     let answer = made.await.map(|hook| {
         let Some(hook) = hook else {
             let message = format!("A shop may register at most {MAX_HOOKS_PER_SHOP} webhooks.");
@@ -143,7 +139,7 @@ async fn register(
             "id": hook.id,
             "url": hook.url,
             "events": shown_events(&hook.events),
-            "enabled": hook.enabled,
+            "enabled": true,
             "created_at": hook.created_at,
             "secret": hook.secret,
         });

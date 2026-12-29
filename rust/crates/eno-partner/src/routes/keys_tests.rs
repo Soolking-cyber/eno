@@ -12,7 +12,7 @@ use eno_core::cx::Config;
 use eno_db::{DbConfig, RoleCheck};
 use eno_fetch::Fetch;
 use eno_guard::JSON_CONTENT_TYPE;
-use eno_oauth::auth::hash_api_key;
+use eno_oauth::{auth::hash_api_key, oauth_grant::pending_at};
 use js_compat::base64;
 use serde::Deserialize;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
@@ -80,7 +80,7 @@ fn present<'de, D: serde::Deserializer<'de>>(from: D) -> Result<Option<Option<St
 /// What says who asks: the last letter of the signature is the last one of the person's id.
 fn token(who: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
-    let claims = json!({ "exp": 4_102_444_800_u64, "sub": format!("{PEOPLE}{who}") });
+    let claims = json!({ "exp": 4_102_444_800_u64, "sub": format!("{PEOPLE}{who}"), "session_id": format!("{PEOPLE}{who}") });
     format!(
         "{}.{}.sig{who}",
         part(json!({ "alg": "HS256" })),
@@ -111,11 +111,6 @@ fn reply(more: &str, body: &str) -> String {
 }
 
 async fn auth_server() -> String {
-    auth_server_of(None).await
-}
-
-/// `confirmed`: when each person has confirmed a phone number.
-async fn auth_server_of(confirmed: Option<&'static str>) -> String {
     server(move |head| {
         let who = head.lines().find_map(|line| {
             let (name, value) = line.split_once(": ")?;
@@ -124,7 +119,7 @@ async fn auth_server_of(confirmed: Option<&'static str>) -> String {
         });
         let id = format!("{PEOPLE}{}", who.unwrap());
         let user = json!({
-            "id": id, "email": "a@eno.vn", "phone": "84900000000", "phone_confirmed_at": confirmed
+            "id": id, "email": "a@eno.vn"
         });
         reply("", &user.to_string())
     })
@@ -132,10 +127,7 @@ async fn auth_server_of(confirmed: Option<&'static str>) -> String {
 }
 
 fn routes_on(database: &str, auth: Option<&str>, next: &str) -> Router {
-    routes_with(cx_on(database, auth, next))
-}
-
-fn routes_with(cx: Cx) -> Router {
+    let cx = cx_on(database, auth, next);
     routes().merge(keys_id::routes()).with_state(cx)
 }
 
@@ -321,6 +313,10 @@ fn is_new_id(text: &str) -> bool {
         && bytes.all(|b| b.is_ascii_lowercase() || b.is_ascii_digit())
 }
 
+/// The auth server's own row for the session of each person, which the functions of the database ask for.
+const SESSIONS: &str = r#"DELETE FROM auth.sessions; INSERT INTO auth.users (id) SELECT id FROM "Profile" ON CONFLICT DO NOTHING;
+    INSERT INTO auth.sessions (id, user_id) SELECT id, id FROM "Profile""#;
+
 async fn run(owner: &mut PgConnection, sql: &str) {
     let sql = AssertSqlSafe(sql.to_owned());
     sqlx::raw_sql(sql).execute(owner).await.unwrap();
@@ -353,6 +349,15 @@ type Left = (
     Option<DbTime>,
     Option<DbTime>,
 );
+
+/// The database's time, which its functions write.
+async fn clock(owner: &mut PgConnection) -> i64 {
+    let now: DbTime = sqlx::query_scalar("SELECT clock_timestamp() AT TIME ZONE 'UTC'")
+        .fetch_one(owner)
+        .await
+        .unwrap();
+    now.millis()
+}
 
 async fn left(owner: &mut PgConnection, start: i64) -> Vec<Value> {
     let rows: Vec<Left> = sqlx::query_as(
@@ -411,66 +416,6 @@ async fn a_key_or_shop_gone_meanwhile_is_a_500(owner: &mut PgConnection, routes:
     assert_eq!(rows, 1);
 }
 
-/// About whom, type, points, reason, by whom.
-type Event = (Uuid, String, i32, Option<String>, Option<Uuid>);
-
-/// Asking who somebody is adds the points for a phone confirmed after the account was made, whatever is answered. The scores and rows are those
-/// of TypeScript: `oracle/credit.ts`.
-async fn a_confirmed_phone_is_credited(owner: &mut PgConnection, url: &str) {
-    let trusted = Some("2026-08-17T23:59:59Z");
-    let id = format!("{PEOPLE}e");
-    let given = r#"INSERT INTO "TrustEvent" (id, "subjectProfileId", type, delta, reason) SELECT 'before', id, 'manual_adjust', 10, 'phone_verified' FROM "Profile""#;
-    for (confirmed, score, before, score_after, events) in [
-        (trusted, 60, false, 75, 1),
-        (trusted, 60, true, 60, 1),
-        (trusted, 69, false, 75, 1),
-        (trusted, 70, false, 70, 0),
-        (Some("2026-08-18T00:00:00Z"), 60, false, 60, 0),
-        (Some("2026-12-01T00:00:00Z"), 60, false, 60, 0),
-        (None, 60, false, 60, 0),
-    ] {
-        let auth = auth_server_of(confirmed).await;
-        for (method, path, refusal) in ALL {
-            run(owner, r#"DELETE FROM "Seller"; DELETE FROM "Profile""#).await;
-            run(owner, &format!(
-                r#"INSERT INTO "Profile" (id, "accountType", "trustScore", "unsubscribeToken", "updatedAt", "lastSeenAt")
-                VALUES ('{id}', 'individual', {score}, 'te', now(), now() + interval '1 day')"#
-            )).await;
-            if before {
-                run(owner, given).await;
-            }
-            let cx = cx_on(url, Some(&auth), "http://127.0.0.1:1");
-            let db = cx.db.clone();
-            let authorization = format!("Bearer {}", token("e"));
-            let headers = [(header::AUTHORIZATION, &*authorization)];
-            let what = format!("{method} {confirmed:?} {score} {before}");
-            let (status, _, body) = send(&routes_with(cx), method, path, &headers, "{}").await;
-            assert_eq!((status, &*body), (403, refusal), "{what}");
-            // Ends when the work after the answer is done.
-            assert!(db.shutdown(std::time::Duration::from_secs(10)).await);
-            let left: i32 = sqlx::query_scalar(r#"SELECT "trustScore" FROM "Profile""#)
-                .fetch_one(&mut *owner)
-                .await
-                .unwrap();
-            assert_eq!(left, score_after, "{what}");
-            let rows: Vec<Event> = sqlx::query_as(
-                r#"SELECT "subjectProfileId", type, delta, reason, "actorId" FROM "TrustEvent""#,
-            )
-            .fetch_all(&mut *owner)
-            .await
-            .unwrap();
-            let event = (
-                id.parse().unwrap(),
-                "manual_adjust".to_owned(),
-                10,
-                Some("phone_verified".to_owned()),
-                None,
-            );
-            assert_eq!(rows, vec![event; events], "{what}");
-        }
-    }
-}
-
 /// `AREA_KEYS_1_DB` is `W/bin/fleetdb area-keys-1`. `AREA_KEYS_1_FULL` may name the unpacked `oracle/full`: then its cases follow.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
@@ -487,6 +432,7 @@ async fn answers_and_rows_as_typescript() {
     let mut lines = text.lines();
     let setup: Value = serde_json::from_str(lines.next().unwrap()).unwrap();
     run(&mut owner, setup["setup"].as_str().unwrap()).await;
+    run(&mut owner, SESSIONS).await;
     let auth = auth_server().await;
     let routes = routes_on(&url, Some(&auth), "http://127.0.0.1:1");
     let (mut count, mut decided) = (0, 0);
@@ -498,7 +444,7 @@ async fn answers_and_rows_as_typescript() {
         count += 1;
         let case: Case = serde_json::from_str(line).unwrap();
         run(&mut owner, r#"DELETE FROM "ApiKey""#).await;
-        let start = DbTime::now().millis();
+        let start = clock(&mut owner).await;
         let ago = |age: i64| DbTime::from_millis(start - age).unwrap();
         for (id, shop, name, prefix, scopes, age, used, revoked) in &case.rows {
             let revoked = match revoked {
@@ -587,7 +533,7 @@ async fn answers_and_rows_as_typescript() {
     run(&mut owner, r#"DELETE FROM "ApiKey""#).await;
     let authorization = format!("Bearer {}", token("1"));
     let headers = [(header::AUTHORIZATION, &*authorization)];
-    let long = " ".repeat(BODY_CAP + 1);
+    let long = " ".repeat(JSON_BODY_CAP + 1);
     let (status, _, body) = send(&routes, Method::POST, LIST, &headers, long).await;
     assert_eq!((status, &*body), (400, r#"{"error":"bad_request"}"#));
     let (status, _, body) = send(&routes, Method::DELETE, "/api/keys/%FF", &headers, "").await;
@@ -595,5 +541,4 @@ async fn answers_and_rows_as_typescript() {
     assert_eq!(left(&mut owner, 0).await, [Value::Null; 0]);
 
     a_key_or_shop_gone_meanwhile_is_a_500(&mut owner, &routes).await;
-    a_confirmed_phone_is_credited(&mut owner, &url).await;
 }

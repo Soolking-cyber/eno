@@ -44,5 +44,6 @@ tracing-subscriber = { version = "0.3.24", features = ["env-filter", "json"] }
 http-body-util = "0.1.3"
 
 [dev-dependencies]
+futures-util = { version = "0.3.34", default-features = false }
 sqlx = { version = "0.9.1", default-features = false, features = ["postgres"] }
 tower = { version = "0.5.3", features = ["util"] }

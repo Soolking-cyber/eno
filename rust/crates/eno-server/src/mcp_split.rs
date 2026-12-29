@@ -52,7 +52,7 @@ pub(crate) async fn all_but_reads(
 }
 
 /// `None` for a body over [`BODY_MAX`], which is thrown away as it comes.
-async fn small(mut body: Body) -> Result<Option<Bytes>, axum::Error> {
+pub(crate) async fn small(mut body: Body) -> Result<Option<Bytes>, axum::Error> {
     let (mut kept, mut fits) = (Vec::new(), true);
     while let Some(frame) = body.frame().await {
         let Ok(data) = frame?.into_data() else {

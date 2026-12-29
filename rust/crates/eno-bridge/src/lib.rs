@@ -1,6 +1,6 @@
 //! What Rust asks of the Next app on this machine. There is one [`Bridge`] in the service, and nothing else calls `/api/internal/*`.
 //!
-//! The contracts are `src/app/api/internal/{purge,push,session}/route.ts` and `src/lib/purge-request.ts`.
+//! The contracts are `src/app/api/internal/{listing-notes,purge,push,session}/route.ts` and `src/lib/purge-request.ts`.
 
 mod purge;
 mod push;
@@ -15,10 +15,20 @@ pub use purge::{Pattern, Purge};
 pub use session::{SESSION_WAIT, SessionReply, Who};
 
 /// One call. Next answers a full batch in well under a second.
-const CALL: Bounds = Bounds::new(Duration::from_secs(5), 64 * 1024);
+const CALL: Bounds = Bounds::new(CALL_TIME, 64 * 1024);
+const CALL_TIME: Duration = Duration::from_secs(5);
 /// Of the task that repeats a refresh after the answer, for each batch: two calls, and the two pauses.
 const TASK: Duration = Duration::from_secs(15);
 const PAUSES_AFTER_ANSWER: [Duration; 2] = [Duration::from_secs(1), Duration::from_secs(3)];
+/// A deploy of Next is over by then.
+const PAUSES_OF_NOTES: [Duration; 6] = [
+    Duration::from_secs(1),
+    Duration::from_secs(3),
+    Duration::from_secs(10),
+    Duration::from_secs(30),
+    Duration::from_secs(60),
+    Duration::from_secs(120),
+];
 const PAUSES_OF_A_JOB: [Duration; 3] = [
     Duration::from_secs(1),
     Duration::from_secs(3),
@@ -110,6 +120,34 @@ impl Bridge {
         }
     }
 
+    /// For a request, after a commit that left a note about a listing (`scripts/rust-login-partner-listings.sql`): Next takes all notes there
+    /// are and does what follows. Never an error, as [`refresh`](Self::refresh). Until Next has taken the note the listing keeps its cached
+    /// page, so this is repeated for as long as Next may need to start again, whatever
+    /// it said, a refusal too; after that Next takes the note in an hourly job.
+    pub async fn take_listing_notes(&self, db: &Db) {
+        let Err(error) = self.ask_for_notes().await else {
+            return;
+        };
+        tracing::warn!(%error, "Next did not take the notes about listings");
+        let bridge = self.clone();
+        let limit = PAUSES_OF_NOTES.iter().map(|pause| *pause + CALL_TIME).sum();
+        db.spawn_tracked("listing notes", limit, async move {
+            let mut last = error;
+            for pause in PAUSES_OF_NOTES {
+                tokio::time::sleep(pause).await;
+                match bridge.ask_for_notes().await {
+                    Ok(()) => return,
+                    Err(error) => last = error,
+                }
+            }
+            tracing::error!(error = %last, "a listing that was taken down waits for the hourly job of Next: its page, search, webhooks");
+        });
+    }
+
+    async fn ask_for_notes(&self) -> Result<(), BridgeError> {
+        self.post("listing-notes", "{}".to_owned()).await
+    }
+
     /// For a job, after its commits: tried again three times within about ten seconds, and then the job's failure.
     pub async fn refresh_or_fail(&self, pages: Purge) -> Result<(), BridgeError> {
         match self.send_all(pages.batches()).await {
@@ -153,8 +191,12 @@ impl Bridge {
     }
 
     async fn send(&self, batch: &str) -> Result<(), BridgeError> {
-        let call = Call::post(format!("{}/api/internal/purge", self.base))
-            .body("application/json", batch.to_owned())
+        self.post("purge", batch.to_owned()).await
+    }
+
+    async fn post(&self, route: &str, body: String) -> Result<(), BridgeError> {
+        let call = Call::post(format!("{}/api/internal/{route}", self.base))
+            .body("application/json", body)
             .secret(SECRET, &self.secret)
             .redirects(Redirects::HandBack);
         let reply = self.fetch.send(call, CALL).await?;
@@ -190,7 +232,7 @@ mod tests {
             let mut statuses = statuses.iter();
             while let Ok((mut stream, _)) = listener.accept().await {
                 let mut got = String::new();
-                while !got.ends_with("]}") {
+                while !(got.ends_with("]}") || got.ends_with("\r\n{}")) {
                     let mut piece = [0; 65536];
                     let Ok(size @ 1..) = stream.read(&mut piece).await else {
                         break;
@@ -288,5 +330,19 @@ mod tests {
         // The repeat is waited for when the service stops.
         assert!(db.shutdown(Duration::from_secs(5)).await);
         assert_eq!(asked.lock().unwrap().len(), 2);
+    }
+
+    #[tokio::test]
+    async fn notes_are_asked_for_again_until_they_are_taken() {
+        let config = eno_db::DbConfig::new("postgres://nobody@127.0.0.1:1/none").unwrap();
+        for (statuses, calls) in [(&[200][..], 1), (&[503, 200], 2), (&[403, 200], 2)] {
+            let db = Db::open(&config).unwrap();
+            let (bridge, asked) = next(statuses).await;
+            bridge.take_listing_notes(&db).await;
+            assert_eq!(asked.lock().unwrap().len(), 1);
+            assert!(db.shutdown(Duration::from_secs(5)).await);
+            assert_eq!(asked.lock().unwrap().len(), calls);
+            assert!(asked.lock().unwrap()[0].starts_with("POST /api/internal/listing-notes "));
+        }
     }
 }

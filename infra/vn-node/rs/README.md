@@ -124,6 +124,30 @@ What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KE
 routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
 `scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.
 
+What a shop changes about its API keys and webhooks: `partner-webhooks-add` and `partner-webhooks-end` by a key, with the reads of a key and under
+the same switch; `shop-webhooks`, `shop-webhook-change`, `shop-keys` and `shop-keys-end` in the dashboard, with the reads of a signed-in person.
+Before the first `on`: `scripts/rust-login-partner-writes.sql`, run as `postgres` after `rust-login-own-rows.sql` and
+`rust-login-partner-keys.sql`, and then `role.mjs --apply`. Nothing follows these writes, neither a message nor a purge, so each group can be
+switched alone, back too. The page that shows the secret of a webhook stays with Next.
+
+A key takes a listing off the site: `partner-listing-status` (sold, hidden) and `partner-listing-delete`. They need `ENO_NEXT_URL` and
+`ENO_INTERNAL_SECRET` too; without them the routes are not there and `on` refuses. Before the first `on`, in this order: a release of Next whose
+`src/lib/core/listing-effects.ts` reads the table `listing_note`; `scripts/rust-login-partner-listings.sql`, run as `postgres` after `rust-login-partner-writes.sql`; `role.mjs --apply`.
+Each change leaves a row in `listing_note` in its own transaction, and Next takes the notes: it refreshes the pages, mends the
+search index and tells the shop's webhooks, once. Rust asks it before it answers the partner, and again for four minutes if it does not take them
+(`a listing that was taken down waits` in the log). After that the hourly `listing-photos` job of Next does; it fails while something is left over. A group can go back at any time: what is
+noted is still taken. Switch both off before Next goes back to an older release.
+A shop can take down 2,000 listings an hour this way, with all its keys; more is a 429. `listing_down` keeps what each one was before.
+To undo that, ask as `postgres` what a shop's keys have hidden or marked as sold since a moment and nobody has changed after, and what it was:
+
+```sql
+SELECT l.id, d.was FROM (SELECT listing, (array_agg(was ORDER BY id))[1] AS was, max(at) AS at
+    FROM listing_down WHERE shop = '…' AND at >= '…' GROUP BY listing) d
+  JOIN "Listing" l ON l.id = d.listing WHERE l.status IN ('hidden', 'sold') AND l."updatedAt" <= d.at AT TIME ZONE 'UTC';
+```
+
+Put them back with `POST /api/v1/listings/{id}/status`, never with SQL: Next checks what a listing needs before it is on sale, and tells everybody.
+
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.
 

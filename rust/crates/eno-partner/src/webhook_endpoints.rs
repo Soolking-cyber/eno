@@ -5,7 +5,7 @@
 
 use std::{net::ToSocketAddrs, time::Duration};
 
-use eno_db::{Db, DbError, DbTime, LockKey, cuid, sqlx};
+use eno_db::{Db, DbError, DbTime, cuid, sqlx};
 use eno_fetch::is_public;
 use indexmap::IndexSet;
 use js_compat::{
@@ -15,6 +15,7 @@ use js_compat::{
 use serde_json::Value;
 use tokio::{task::spawn_blocking, time::timeout};
 use url::{Host, Url};
+use uuid::Uuid;
 
 pub const WEBHOOK_EVENTS: [&str; 4] = [
     "listing.created",
@@ -96,67 +97,69 @@ pub async fn is_safe_url(raw: &str) -> bool {
     matches!(timeout(LOOKUP, lookup).await, Ok(Ok(Some(true))))
 }
 
-/// A webhook just registered. ⛔ No `Debug`: the secret must not reach a log.
+/// Who changes the webhooks of a shop. The database finds the shop by this and by nothing else.
+#[derive(Clone, Copy, Debug)]
+pub enum Door<'a> {
+    /// The row of an API key, or of an access token, that may write.
+    Key(&'a str),
+    /// A person signed in with a business account.
+    Person(Member),
+}
+
+/// A person, and the session that the auth server has just said yes to.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct Member {
+    pub id: Uuid,
+    pub session: Option<Uuid>,
+}
+
+/// A webhook just registered: switched on, and without a delivery. ⛔ No `Debug`: the secret must not reach a log.
 pub struct NewEndpoint {
     pub id: String,
     pub url: String,
     pub events: String,
-    pub enabled: bool,
-    pub failure_count: i32,
-    pub last_error: Option<String>,
-    pub last_delivery_at: Option<DbTime>,
     pub created_at: DbTime,
     /// Shown this once.
     pub secret: String,
 }
 
-/// `createWebhookEndpoint`: counted and written under the shop's lock. None when the shop has its [`MAX_HOOKS_PER_SHOP`]. `events` is from
-/// [`webhook_events`], `url` passed [`is_safe_url`], `secret` is from `eno_send::webhooks::generate_webhook_secret`.
+/// `createWebhookEndpoint`: counted and written under the shop's lock, by a function of `scripts/rust-login-partner-writes.sql`. None when the
+/// shop has its [`MAX_HOOKS_PER_SHOP`]. `events` is from [`webhook_events`], `url` passed [`is_safe_url`], `secret` is from
+/// `eno_send::webhooks::generate_webhook_secret`.
 pub async fn create_webhook_endpoint(
     db: &Db,
-    shop: &str,
+    door: Door<'_>,
     url: &str,
     events: String,
     secret: String,
 ) -> Result<Option<NewEndpoint>, DbError> {
-    let hook = NewEndpoint {
-        id: cuid(),
+    let id = cuid();
+    let add = match door {
+        Door::Key(key) => {
+            sqlx::query_scalar("SELECT public.webhook_add_by_key($1, $2, $3, $4, $5)")
+                .bind(key.to_owned())
+        }
+        Door::Person(who) => {
+            sqlx::query_scalar("SELECT public.own_webhook_add($1, $2, $3, $4, $5, $6)")
+                .bind(who.id)
+                .bind(who.session)
+        }
+    };
+    let add = add.bind(id.clone()).bind(url.to_owned());
+    let add = add.bind(events.clone()).bind(secret.clone());
+    // It goes on if the caller leaves.
+    let own = db.clone();
+    let made = db.run_to_end(async move {
+        let made: Option<DbTime> = add.fetch_one(own.one_write()).await?;
+        Ok::<_, DbError>(made)
+    });
+    Ok(made.await?.map(|created_at| NewEndpoint {
+        id,
         url: url.to_owned(),
         events,
-        enabled: true,
-        failure_count: 0,
-        last_error: None,
-        last_delivery_at: None,
-        created_at: DbTime::now(),
+        created_at,
         secret,
-    };
-    let shop = shop.to_owned();
-    db.transaction(move |tx| {
-        Box::pin(async move {
-            tx.lock(&LockKey::text(format!("webhooks:{shop}"))).await?;
-            let count = r#"SELECT count(*) FROM "WebhookEndpoint" WHERE "sellerId" = $1"#;
-            let count = sqlx::query_scalar::<_, i64>(count).bind(&shop);
-            if count.fetch_one(&mut **tx).await? >= MAX_HOOKS_PER_SHOP {
-                return Ok(None);
-            }
-            sqlx::query(
-                r#"INSERT INTO "WebhookEndpoint" (id, "sellerId", url, events, secret, enabled, "failureCount", "createdAt")
-                    VALUES ($1, $2, $3, $4, $5, $6, $7, $8)"#,
-            )
-            .bind(&hook.id)
-            .bind(&shop)
-            .bind(&hook.url)
-            .bind(&hook.events)
-            .bind(&hook.secret)
-            .bind(hook.enabled)
-            .bind(hook.failure_count)
-            .bind(hook.created_at)
-            .execute(&mut **tx)
-            .await?;
-            Ok(Some(hook))
-        })
-    })
-    .await
+    }))
 }
 
 #[cfg(test)]

@@ -19,16 +19,13 @@ use eno_core::{
     cx::{Cx, Error},
     supabase_server_fetch::SupabaseHttp,
 };
-use eno_db::{BoxFuture, Db, DbError, DbTime, cuid, sqlx};
+use eno_db::{Db, DbError, DbTime, cuid, sqlx};
 use eno_guard::{
-    ApiError, BodyFault, ClientIp, Json, bare_500, code, error_text, exports, read_json_within,
+    ApiError, BodyFault, ClientIp, JSON_BODY_CAP, Json, bare_500, code, error_text, exports,
+    read_json_within,
 };
-use eno_oauth::{
-    auth::{NewKey, new_api_key},
-    oauth_grant::pending_at,
-};
-use eno_session::admin::{Caller, PhoneCredit, Profile, put_set_cookies};
-use eno_trust::trust::record_phone_verified;
+use eno_oauth::auth::{NewKey, new_api_key};
+use eno_session::admin::{Caller, put_set_cookies};
 use js_compat::{
     text::{trim, utf16_truncate},
     value::{to_text, truthy},
@@ -36,6 +33,8 @@ use js_compat::{
 use serde::Serialize;
 use serde_json::{Value, json};
 use uuid::Uuid;
+
+use crate::webhook_endpoints::Member;
 
 const VALID_SCOPES: [&str; 5] = [
     "listings:read",
@@ -46,10 +45,9 @@ const VALID_SCOPES: [&str; 5] = [
 ];
 const DEFAULT_SCOPES: [&str; 2] = ["listings:read", "analytics:read"];
 /// The live sign-ins of apps ("Sign in with eno") count, too: they are rows of the same table.
+/// The number stands in the function that writes.
 const MAX_KEYS_PER_SHOP: i64 = 10;
 const LONGEST_NAME: usize = 60;
-/// As much of a body as Next hands over.
-const BODY_CAP: usize = 10 << 20;
 
 pub(super) type Auth = Arc<OnceLock<Result<Option<SupabaseHttp>, String>>>;
 
@@ -71,15 +69,6 @@ pub fn routes() -> Router<Cx> {
 
 // ── Who asks, for both files ──
 
-/// What a phone confirmed after the account was made adds to its trust.
-struct Credit(Db);
-
-impl PhoneCredit for Credit {
-    fn record_phone_verified(&self, profile: Uuid) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move { record_phone_verified(&self.0, profile).await.map(drop) })
-    }
-}
-
 /// None without a sign-in service: then nobody is signed in.
 pub(super) fn caller(cx: &Cx, auth: &Auth, request: &Request) -> Option<Caller> {
     let Ok(Some(http)) = auth.get_or_init(|| SupabaseHttp::new(&cx.config)) else {
@@ -88,9 +77,8 @@ pub(super) fn caller(cx: &Cx, auth: &Auth, request: &Request) -> Option<Caller> 
     };
     let visitor = request.extensions().get::<ClientIp>();
     let visitor: Option<IpAddr> = visitor.and_then(|ClientIp(ip)| ip.parse().ok());
-    let credit = Arc::new(Credit(cx.db.clone()));
-    // No sign-in record here: until sign-in moves, only Next writes it.
-    Some(Caller::new(cx, http, request.headers(), visitor).with_credit(credit))
+    // No sign-in record and no credit for a phone here: until sign-in moves, only Next writes them.
+    Some(Caller::new(cx, http, request.headers(), visitor))
 }
 
 /// The answer with the caller's cookies. An error nobody expected is Next's empty 500: these routes do not use `route()`.
@@ -105,34 +93,40 @@ pub(super) fn finished(caller: Option<&Caller>, answer: Result<Response, Error>)
     answer
 }
 
-pub(super) async fn business(caller: Option<&Caller>) -> Result<Option<Profile>, Error> {
+/// Somebody signed in with a business account.
+pub(super) async fn business(caller: Option<&Caller>) -> Result<Option<Member>, Error> {
     let Some(caller) = caller else {
         return Ok(None);
     };
-    let profile = caller.profile().await?;
-    Ok(profile.filter(|profile| profile.account_type.as_deref() == Some("business")))
+    let account = caller.account().await?;
+    let Some(account) = account.filter(|one| one.account_type.as_deref() == Some("business"))
+    else {
+        return Ok(None);
+    };
+    Ok(Some(Member {
+        id: account.id,
+        session: caller.session_id().await,
+    }))
 }
 
-pub(super) async fn shop_of(db: &Db, owner: Uuid) -> Result<Option<String>, DbError> {
-    Ok(
-        sqlx::query_scalar(r#"SELECT "id" FROM "Seller" WHERE "ownerId" = $1"#)
-            .bind(owner)
-            .fetch_optional(db)
-            .await?,
-    )
+pub(super) async fn has_shop(db: &Db, owner: Uuid) -> Result<bool, DbError> {
+    let shop = r#"SELECT EXISTS (SELECT 1 FROM "Seller" WHERE "ownerId" = $1)"#;
+    Ok(sqlx::query_scalar(shop).bind(owner).fetch_one(db).await?)
 }
 
 pub(super) fn business_only() -> Response {
     ApiError::new(code!("business_only"), StatusCode::FORBIDDEN).into_response()
 }
 
-/// The person and the shop. None for a guest, for a personal account and for a business without a shop alike.
-async fn caller_shop(db: &Db, caller: Option<&Caller>) -> Result<Option<(Profile, String)>, Error> {
-    let Some(profile) = business(caller).await? else {
-        return Ok(None);
-    };
-    let shop = shop_of(db, profile.id).await?;
-    Ok(shop.map(|shop| (profile, shop)))
+/// None for a guest, for a personal account and for a business without a shop alike.
+pub(super) async fn caller_with_shop(
+    db: &Db,
+    caller: Option<&Caller>,
+) -> Result<Option<Member>, Error> {
+    Ok(match business(caller).await? {
+        Some(who) if has_shop(db, who.id).await? => Some(who),
+        _ => None,
+    })
 }
 
 // ── POST ──
@@ -155,14 +149,17 @@ struct Made {
 }
 
 async fn mint(db: &Db, caller: Option<&Caller>, request: Request) -> Result<Response, Error> {
-    let Some((profile, shop)) = caller_shop(db, caller).await? else {
+    let Some(who) = caller_with_shop(db, caller).await? else {
         return Ok(business_only());
     };
-    // The rule of `Grants::eligible_shop`, for "Sign in with eno"; the rest of it was just asked.
-    if matches!(&*profile.enforcement_state, "held" | "suspended") {
+    // The rule of `Grants::eligible_shop`, for "Sign in with eno"; the rest of it was just asked. The function that writes asks again.
+    let state = r#"SELECT "enforcementState" FROM public.trust_basis_of($1)"#;
+    let state = sqlx::query_scalar(state).bind(who.id).fetch_optional(db);
+    let state: Option<String> = state.await.map_err(DbError::from)?;
+    if state.is_none_or(|state| matches!(&*state, "held" | "suspended")) {
         return Ok(error_text(StatusCode::FORBIDDEN, "restricted"));
     }
-    let body = match read_json_within(request, BODY_CAP).await {
+    let body = match read_json_within(request, JSON_BODY_CAP).await {
         Ok(body) => body,
         // On purpose: a call without a body, or with a broken one, makes a key with the defaults.
         Err(BodyFault::Broken) => json!({}),
@@ -176,17 +173,6 @@ async fn mint(db: &Db, caller: Option<&Caller>, request: Request) -> Result<Resp
         let refusal = ApiError::new(code!("invalid_scopes"), StatusCode::BAD_REQUEST);
         return Ok(refusal.into_response());
     }
-    let live: i64 = sqlx::query_scalar(
-        r#"SELECT count(*) FROM "ApiKey" WHERE "sellerId" = $1 AND "revokedAt" IS NULL"#,
-    )
-    .bind(&shop)
-    .fetch_one(db)
-    .await
-    .map_err(DbError::from)?;
-    if live >= MAX_KEYS_PER_SHOP {
-        let refusal = json!({ "error": "too_many_keys", "max": MAX_KEYS_PER_SHOP });
-        return Ok((StatusCode::BAD_REQUEST, Json(refusal)).into_response());
-    }
     // Postgres holds no NUL.
     if name.contains('\0') {
         return Ok(ApiError::bad_request().into_response());
@@ -194,42 +180,41 @@ async fn mint(db: &Db, caller: Option<&Caller>, request: Request) -> Result<Resp
     let new = new_api_key().map_err(|error| Error::Other(error.to_string()))?;
     // It goes on if the visitor leaves.
     let own = db.clone();
-    let made =
-        db.run_to_end(async move { insert(&own, profile.id, &shop, &name, &scopes, new).await });
-    let made = Made { key: made.await? };
-    Ok((StatusCode::CREATED, Json(made)).into_response())
+    let made = db.run_to_end(async move { insert(&own, who, name, scopes, new).await });
+    let Some(key) = made.await? else {
+        let refusal = json!({ "error": "too_many_keys", "max": MAX_KEYS_PER_SHOP });
+        return Ok((StatusCode::BAD_REQUEST, Json(refusal)).into_response());
+    };
+    Ok((StatusCode::CREATED, Json(Made { key })).into_response())
 }
 
+/// Counted and written under the shop's lock, by a function of `scripts/rust-login-partner-writes.sql`. None when the shop has its
+/// [`MAX_KEYS_PER_SHOP`].
 async fn insert(
     db: &Db,
-    profile: Uuid,
-    shop: &str,
-    name: &str,
-    scopes: &str,
+    who: Member,
+    name: String,
+    scopes: String,
     new: NewKey,
-) -> Result<MadeKey, DbError> {
-    let (id, name, prefix, scopes, created_at) = sqlx::query_as(
-        r#"INSERT INTO "ApiKey" ("id", "sellerId", "profileId", "name", "prefix", "hashedKey", "scopes", "createdAt")
-        VALUES ($1, $2, $3, $4, $5, $6, $7, $8) RETURNING "id", "name", "prefix", "scopes", "createdAt""#,
-    )
-    .bind(cuid())
-    .bind(shop)
-    .bind(profile)
-    .bind(name)
-    .bind(&new.prefix)
-    .bind(&new.hashed_key)
-    .bind(scopes)
-    .bind(DbTime::now())
-    .fetch_one(db.one_write())
-    .await?;
-    Ok(MadeKey {
+) -> Result<Option<MadeKey>, DbError> {
+    let id = cuid();
+    let made = sqlx::query_scalar("SELECT public.own_api_key_add($1, $2, $3, $4, $5, $6, $7)")
+        .bind(who.id)
+        .bind(who.session)
+        .bind(&id)
+        .bind(&name)
+        .bind(&new.prefix)
+        .bind(&new.hashed_key)
+        .bind(&scopes);
+    let made: Option<DbTime> = made.fetch_one(db.one_write()).await?;
+    Ok(made.map(|created_at| MadeKey {
         id,
         name,
-        prefix,
+        prefix: new.prefix,
         scopes,
         created_at,
         secret: new.secret,
-    })
+    }))
 }
 
 #[derive(Debug, PartialEq, Eq)]
@@ -292,18 +277,16 @@ struct Keys {
 }
 
 async fn list(db: &Db, caller: Option<&Caller>) -> Result<Response, Error> {
-    let Some((_, shop)) = caller_shop(db, caller).await? else {
+    let Some(who) = caller_with_shop(db, caller).await? else {
         let refusal = json!({ "error": "business_only", "keys": [] });
         return Ok((StatusCode::FORBIDDEN, Json(refusal)).into_response());
     };
-    // A sign-in that still waits for its code is no key yet. ⛔ `IS NULL` is needed: `<>` alone would hide every live key.
     let keys = sqlx::query_as(
-        r#"SELECT "id", "name", "prefix", "scopes", "lastUsedAt", "revokedAt", "createdAt" FROM "ApiKey"
-        WHERE "sellerId" = $1 AND ("revokedAt" IS NULL OR "revokedAt" <> $2)
-        ORDER BY "createdAt" DESC, "id" DESC"#,
+        r#"SELECT id, name, prefix, scopes, "lastUsedAt", "revokedAt", "createdAt" FROM public.own_api_keys($1, $2)
+        ORDER BY "createdAt" DESC, id DESC"#,
     )
-    .bind(shop)
-    .bind(pending_at())
+    .bind(who.id)
+    .bind(who.session)
     .fetch_all(db)
     .await
     .map_err(DbError::from)?;

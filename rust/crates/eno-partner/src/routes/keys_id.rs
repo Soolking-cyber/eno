@@ -10,12 +10,13 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use eno_core::cx::{Cx, Error};
-use eno_db::{Db, DbError, DbTime, sqlx};
+use eno_db::{Db, DbError, sqlx};
 use eno_guard::{ApiError, Json, code, exports};
 use eno_session::admin::Caller;
 use serde_json::json;
 
-use super::keys::{Auth, business, business_only, caller, finished, shop_of};
+use super::keys::{Auth, business, business_only, caller, finished, has_shop};
+use crate::webhook_endpoints::Member;
 
 pub fn routes() -> Router<Cx> {
     let auth = Auth::default();
@@ -32,47 +33,33 @@ pub fn routes() -> Router<Cx> {
 
 /// `id` is None where the address is no text.
 async fn revoke(db: &Db, caller: Option<&Caller>, id: Option<String>) -> Result<Response, Error> {
-    let Some(profile) = business(caller).await? else {
+    let Some(who) = business(caller).await? else {
         return Ok(business_only());
     };
-    let Some(shop) = shop_of(db, profile.id).await? else {
+    if !has_shop(db, who.id).await? {
         let refusal = ApiError::new(code!("no_storefront"), StatusCode::FORBIDDEN);
         return Ok(refusal.into_response());
-    };
-    let not_found = || ApiError::new(code!("not_found"), StatusCode::NOT_FOUND).into_response();
-    // Postgres holds no NUL.
-    let Some(id) = id.filter(|id| !id.contains('\0')) else {
-        return Ok(not_found());
-    };
-    let key: Option<(Option<String>, Option<DbTime>)> =
-        sqlx::query_as(r#"SELECT "sellerId", "revokedAt" FROM "ApiKey" WHERE "id" = $1"#)
-            .bind(&id)
-            .fetch_optional(db)
-            .await
-            .map_err(DbError::from)?;
-    let Some((Some(owner), revoked_at)) = key else {
-        return Ok(not_found());
-    };
-    if owner != shop {
-        return Ok(not_found());
     }
-    // A sign-in that waits for its code has a date here, too: it stays as it is, as in TypeScript.
-    if revoked_at.is_none() {
-        // It goes on if the visitor leaves.
-        let own = db.clone();
-        let written = db.run_to_end(async move { mark_revoked(&own, &id).await });
-        if written.await? == 0 {
-            return Err(Error::Other("the key is gone".to_owned()));
+    // Postgres holds no NUL.
+    let found = match id.filter(|id| !id.contains('\0')) {
+        Some(id) => {
+            // It goes on if the visitor leaves.
+            let own = db.clone();
+            let ended = db.run_to_end(async move { end(&own, who, id).await });
+            ended.await?
         }
+        None => false,
+    };
+    if !found {
+        return Ok(ApiError::new(code!("not_found"), StatusCode::NOT_FOUND).into_response());
     }
     Ok(Json(json!({ "ok": true })).into_response())
 }
 
-async fn mark_revoked(db: &Db, id: &str) -> Result<u64, DbError> {
-    let written = sqlx::query(r#"UPDATE "ApiKey" SET "revokedAt" = $1 WHERE "id" = $2"#)
-        .bind(DbTime::now())
-        .bind(id)
-        .execute(db.one_write())
-        .await?;
-    Ok(written.rows_affected())
+/// By a function of `scripts/rust-login-partner-writes.sql`. False: the shop has no such key. A sign-in that waits for its code has a date
+/// already, and stays as it is, as in TypeScript.
+async fn end(db: &Db, who: Member, id: String) -> Result<bool, DbError> {
+    let end = sqlx::query_scalar("SELECT public.own_api_key_end($1, $2, $3)");
+    let end = end.bind(who.id).bind(who.session).bind(id);
+    Ok(end.fetch_one(db.one_write()).await?)
 }

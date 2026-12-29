@@ -27,8 +27,10 @@ use eno_oauth::{
 use eno_trust::licence_check_copy::LISTING_CHANGED_COPY;
 use serde_json::{Map, Value, json};
 
+use super::listing_down::{ByKey, too_many};
 use super::v1_listings::{
-    Cores, Live, bad_json, body_of, db_error, listing_id, no_listing, select, shown, with_detail,
+    Cores, Live, Takedown, bad_json, body_of, db_error, listing_id, no_listing, select, shown,
+    with_detail,
 };
 
 type Id = Result<Path<String>, PathRejection>;
@@ -36,6 +38,18 @@ type Id = Result<Path<String>, PathRejection>;
 /// The address for its reads alone, while Next has the rest.
 pub fn reads() -> Router<Cx> {
     Router::new().route("/api/v1/listings/{id}", exports().get(read).done())
+}
+
+/// The address without its PATCH, which is Next's; the removal as the login of this service may do it.
+pub fn without_edits() -> Router<Cx> {
+    let delete =
+        async |cx: State<Cx>,
+               api: PartnerApi,
+               ip: Extension<ClientIp>,
+               id: Id,
+               headers: HeaderMap| { remove(cx, api, ip, id, headers, ByKey).await };
+    let route = exports().get(read).delete(delete).done();
+    Router::new().route("/api/v1/listings/{id}", route)
 }
 
 pub fn routes() -> Router<Cx> {
@@ -183,7 +197,7 @@ async fn remove(
     Extension(ip): Extension<ClientIp>,
     id: Id,
     headers: HeaderMap,
-    cores: impl Cores,
+    cores: impl Takedown,
 ) -> Response {
     let asked = resolve_api_key(&grants, &headers, &ip, Some("listings:write"), None).await;
     let (auth, rate) = match asked {
@@ -194,7 +208,7 @@ async fn remove(
         return no_listing(&reply, &rate);
     };
     let db = cx.db.clone();
-    let done = db.run_to_end(async move { cores.delete(&cx, &id).await });
+    let done = db.run_to_end(async move { cores.delete(&cx, &auth.key_id, &id).await });
     let answer = done.await.map(|done| match done {
         // Under investigation: still a 200, and the fields say what became of it.
         DeleteResult::Hidden(reason) => {
@@ -207,6 +221,7 @@ async fn remove(
             });
             reply.ok(&answer, Some(&rate), StatusCode::OK)
         }
+        DeleteResult::Refused(Refusal { code: 429, .. }) => too_many(&reply),
         DeleteResult::Refused(Refusal { code, error, .. }) if code != 404 => {
             let status = StatusCode::from_u16(code).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR);
             let message =

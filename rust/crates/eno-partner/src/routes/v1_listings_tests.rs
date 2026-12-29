@@ -114,6 +114,29 @@ fn shop_of(shop: &BulkSeller) -> Value {
     json!({ "id": shop.id, "ownerId": shop.owner_id, "trustTier": shop.trust_tier, "trustScore": shop.trust_score })
 }
 
+impl Takedown for Stub {
+    async fn set_status(&self, cx: &Cx, _: &str, id: &str, status: &str) -> Refusable<String> {
+        let asked = vec![json!(id), json!(status)];
+        let answer = self.act(Some(&cx.db), "status", asked).await?;
+        Ok(done(&answer, |answer| text(&answer["status"])))
+    }
+
+    async fn delete(&self, cx: &Cx, _: &str, id: &str) -> Result<DeleteResult, Error> {
+        let answer = self.act(Some(&cx.db), "delete", vec![json!(id)]).await?;
+        let hidden = |answer: &Value| {
+            (answer["hidden"] == true).then(|| {
+                serde_json::from_value::<DeleteHoldReason>(answer["reason"].clone()).unwrap()
+            })
+        };
+        Ok(match done(&answer, hidden) {
+            Ok(None) => DeleteResult::Deleted,
+            Ok(Some(reason)) => DeleteResult::Hidden(reason),
+            Err(Refusal { code: 404, .. }) => DeleteResult::NotFound,
+            Err(refusal) => DeleteResult::Refused(refusal),
+        })
+    }
+}
+
 impl Cores for Stub {
     async fn create(&self, cx: &Cx, input: CreateInput) -> Result<Created, CreateError> {
         let (s, c) = (&input.seller, &input.category);
@@ -152,31 +175,10 @@ impl Cores for Stub {
         }))
     }
 
-    async fn set_status(&self, cx: &Cx, id: &str, status: &str) -> Refusable<String> {
-        let asked = vec![json!(id), json!(status)];
-        let answer = self.act(Some(&cx.db), "status", asked).await?;
-        Ok(done(&answer, |answer| text(&answer["status"])))
-    }
-
     async fn confirm(&self, cx: &Cx, id: &str, person: Uuid) -> Refusable<bool> {
         let asked = vec![json!(id), json!(person)];
         let answer = self.act(Some(&cx.db), "confirm", asked).await?;
         Ok(done(&answer, |answer| answer["bumped"] == true))
-    }
-
-    async fn delete(&self, cx: &Cx, id: &str) -> Result<DeleteResult, Error> {
-        let answer = self.act(Some(&cx.db), "delete", vec![json!(id)]).await?;
-        let hidden = |answer: &Value| {
-            (answer["hidden"] == true).then(|| {
-                serde_json::from_value::<DeleteHoldReason>(answer["reason"].clone()).unwrap()
-            })
-        };
-        Ok(match done(&answer, hidden) {
-            Ok(None) => DeleteResult::Deleted,
-            Ok(Some(reason)) => DeleteResult::Hidden(reason),
-            Err(Refusal { code: 404, .. }) => DeleteResult::NotFound,
-            Err(refusal) => DeleteResult::Refused(refusal),
-        })
     }
 
     async fn import(
