@@ -134,6 +134,7 @@ The steps of a sign-in that make no session have two switches of their own, and 
    `ENO_INTERNAL_SECRET` too. As Next has them, absent there, absent here: `APPLE_SIWA_BUNDLE_ID`, `NEXT_PUBLIC_APPLE_SIGNIN`, `SUPABASE_INTERNAL_FETCH`.
 
 `on` tries neither the keys nor the rights: ask the container itself for one hand-off and one token of a test account first.
+Before Next goes back to a release without `handoffPairKey()`, switch `handoff` off.
 
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.
