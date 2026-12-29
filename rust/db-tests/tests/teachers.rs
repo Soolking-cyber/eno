@@ -880,6 +880,119 @@ async fn a_suggestion(test: &mut Test, school: &str) {
     assert_eq!(test.rows_of("suggested").await.len(), 3);
 }
 
+/// Somebody signed in who owns none of it: every route of a person's own things shows nothing of the others, and no write reaches them.
+#[tokio::test(flavor = "multi_thread")]
+async fn another_signed_in_person_sees_and_changes_nothing() {
+    let _turn = TURN.lock().await;
+    let mut test = seeded().await;
+    share(&mut test, true).await;
+    test.sql(r#"DELETE FROM "TeacherDraft""#).await;
+    test.sql(r#"INSERT INTO "TeacherVideoShare" (id, "conversationId", "sharedAt") VALUES ('own-v', 'own-lesson', now())"#)
+        .await;
+    let (school, teacher, other) = (
+        test.stand.sign_in(SCHOOL),
+        test.stand.sign_in(TEACHER),
+        test.stand.sign_in(SECOND),
+    );
+    let draft = "/api/teachers/me/draft";
+    let first = json!({ "t": { "bio": "mine" }, "step": "about", "rev": 0 }).to_string();
+    let saved = test.ask("PUT", draft, By::App(&school), "", &first).await;
+    let saved: Value = serde_json::from_str(&saved.body).expect("json");
+    let generation = saved["gen"].as_str().expect("gen");
+    let vote = json!({ "value": 1, "confirm": true });
+    let on = json!({ "on": true, "notice": eno_base::teachers_job_dms_constants::JOB_DM_NOTICE_VERSION });
+    let new = json!({ "name": "Green Valley Academy", "kind": "international_school" });
+    for (path, who, body) in [
+        ("/api/schools/own-school-1/vote", &teacher, vote.clone()),
+        ("/api/teachers/me/job-dms", &teacher, on.clone()),
+        ("/api/schools/suggest", &school, new),
+    ] {
+        let answer = test.post(path, who, body).await;
+        assert_eq!(answer.status, 200, "{path}: {}", answer.body);
+    }
+    test.sql(&format!(
+        r#"INSERT INTO "SchoolReviewVote" ("reviewId", "profileId", value, "updatedAt") VALUES ('own-review-1', '{SCHOOL}', 1, now())"#
+    ))
+    .await;
+    let before = test.rows().await;
+    for kind in [
+        "helpful",
+        "draft",
+        "vote",
+        "jobs",
+        "suggested",
+        "private",
+        "share",
+    ] {
+        assert!(before.iter().any(|row| row.starts_with(kind)), "{kind}");
+    }
+
+    let state = "/api/schools/state?ids=own-school-1&reviews=own-review-1";
+    let seen = json_of(&read(&test, state, &other).await);
+    assert_eq!(seen["signedIn"], true);
+    assert_eq!(
+        (&seen["mine"], &seen["myReviews"]),
+        (&json!({}), &json!({}))
+    );
+    for (path, name, nothing) in [
+        ("/api/schools/suggest", "suggestions", json!([])),
+        ("/api/schools/own-school-1/review", "review", Value::Null),
+        ("/api/teachers/me/check-in", "teacher", json!(false)),
+        ("/api/teachers/me/job-dms", "teacher", json!(false)),
+        (draft, "draft", Value::Null),
+    ] {
+        assert_eq!(
+            json_of(&read(&test, path, &other).await)[name],
+            nothing,
+            "{path}"
+        );
+    }
+    for (path, code) in [
+        ("/api/teachers/me/cover-zalo", "teacher_profile_missing"),
+        ("/api/teachers/me/video", "video_missing"),
+        (CONTACT, "not_found"),
+        (ASKED, "not_found"),
+        (CV, "not_found"),
+        (VIDEO, "not_found"),
+    ] {
+        assert_eq!(
+            read(&test, path, &other).await,
+            refused(404, code),
+            "{path}"
+        );
+    }
+
+    // With everything a stranger could have learned: the number and the generation of the draft, the ids of the school and its review.
+    let theirs =
+        json!({ "t": { "bio": "taken" }, "step": "about", "rev": saved["rev"], "gen": generation });
+    let drop = format!("{draft}?rev={}&gen={generation}", saved["rev"]);
+    for (method, path, body) in [
+        ("PUT", draft, theirs),
+        ("DELETE", &*drop, json!({})),
+        ("POST", "/api/teachers/me/check-in", json!({})),
+        ("POST", "/api/teachers/me/job-dms", on),
+        ("POST", "/api/teachers/me/job-dms", json!({ "on": false })),
+        ("POST", "/api/schools/own-school-1/vote", vote.clone()),
+        (
+            "POST",
+            "/api/schools/own-school-1/vote",
+            json!({ "value": 0 }),
+        ),
+        ("POST", "/api/schools/reviews/own-review-1/vote", vote),
+    ] {
+        let body = body.to_string();
+        let answer = test.ask(method, path, By::App(&other), "", &body).await;
+        // It came as far as the question whose it is.
+        let done = [200, 403, 404, 409].contains(&answer.status);
+        assert!(done, "{method} {path}: {} {}", answer.status, answer.body);
+        let after = test.rows().await;
+        for row in &before {
+            assert!(after.contains(row), "{method} {path} changed: {row}");
+        }
+    }
+    assert!(test.rows_of("reveal").await.is_empty());
+}
+
 /// Each function is needed: without its right a route that uses it fails, and nothing else opens instead.
 #[tokio::test(flavor = "multi_thread")]
 async fn each_right_is_needed() {
@@ -955,7 +1068,7 @@ async fn a_question_finds_goods_and_never_a_teacher() {
     let _turn = TURN.lock().await;
     let mut test = seeded().await;
     test.sql(
-        r#"UPDATE "Listing" SET "searchText" = 'quokka lamp', title = 'Quokka lamp' WHERE id IN ('own-lessons', 'own-alphamark-mine')"#,
+        r#"UPDATE "Listing" SET "searchText" = 'quokka lamp', title = 'Quokka lamp' WHERE id IN ('own-lessons', 'own-never-shown', 'own-alphamark-mine')"#,
     )
     .await;
     let mut answer = None;
@@ -973,7 +1086,10 @@ async fn a_question_finds_goods_and_never_a_teacher() {
         "{}",
         answer.body
     );
-    assert!(!answer.body.contains("own-lessons"), "{}", answer.body);
+    // Neither the teacher nor the shop that is not shown.
+    for id in ["own-lessons", "own-never-shown"] {
+        assert!(!answer.body.contains(id), "{id}: {}", answer.body);
+    }
     let none = test.line().await.get("/ask?q=", By::Nobody).await;
     assert_eq!(none.status, 400);
     test.sql(LIMITS).await;
