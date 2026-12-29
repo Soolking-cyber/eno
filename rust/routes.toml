@@ -742,10 +742,12 @@ paths = ["/api/conversations/{id}/messages"]
 
 # An open chat, asked again every 15 seconds; opening it marks it as read. A chat with a teacher, with a visa case or with the jobs desk, and a
 # support thread that staff open, are handed on to Next before anything is written: `@eno_rs_to_next`, as above. The probe is a guest's.
+# Tested against TypeScript: the recordings in crates/eno-chat/src/routes/conversations_id_tests.rs and conversations_tests.rs. With the service's
+# own login, rust/db-tests/tests/own_threads.rs: who is refused, what is marked as read, what a chat begun writes, what goes on to Next.
 [[group]]
 name = "thread-read"
 owner = "group-5b"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/conversations/{id}"]
 except = ["/api/conversations/unread"]
@@ -758,7 +760,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "chat-begin"
 owner = "group-5b"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/conversations"]
 
