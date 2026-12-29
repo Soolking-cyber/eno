@@ -22,14 +22,13 @@ use serde_json::{Map, Value, json};
 #[cfg(not(test))]
 use self::shown_in_feed as in_feed;
 use crate::currency::ad_currency;
-#[cfg(not(test))]
-use crate::review_jev::review_counts_here;
 use crate::{
     bank::BANK_VIA,
     bank_periods::{BANK_AWAITING, BANK_CANCELLED},
     creative_gate::{CREATIVE_ADS_NOT_OPEN, creative_ads_allowed},
     currency::AdCurrency,
     reasons::{CREATIVE_REMOVED_PAID, UNPAID_CANCELLED, UNPAID_EXPIRED},
+    review_jev::{provisional_review_allowed, review_counts_here},
     x402_chain::{
         ChainError, ChainPayment, ChainTarget, Lookup, authorization_used,
         find_authorization_payment,
@@ -40,9 +39,9 @@ use crate::{
 };
 #[cfg(not(test))]
 use eno_base::log::{log_error, log_warn};
-// ⚠️ `review_counts_here` (shared:lib/ads#4) has a stand-in in the tests only while that unit has no body. The log is caught there for good, and most scenarios keep a simpler `in_feed`.
+// The log is caught in the tests, and most scenarios keep a simpler `in_feed`.
 #[cfg(test)]
-use tests::stand_in::{in_feed, log_error, log_warn, review_counts_here};
+use tests::stand_in::{in_feed, log_error, log_warn};
 
 /// Aisles whose shops need a licence that eno checks by hand.
 pub const AD_EXCLUDED_SUBCATEGORIES: [&str; 2] = ["visa-legal", "legal-permits"];
@@ -397,8 +396,7 @@ pub struct AdCreativeRef {
 
 /// Whether an approval given under `review_model` counts on this server.
 fn counts_here(cx: &Cx, review_model: &str) -> bool {
-    let provisional = cx.config.get("AD_REVIEW_ALLOW_PROVISIONAL") == Some("1");
-    review_counts_here(review_model, provisional)
+    review_counts_here(review_model, provisional_review_allowed(&cx.config))
 }
 
 /// The shop's own creative, approved within the last week by a review that counts here, and not removed by eno.

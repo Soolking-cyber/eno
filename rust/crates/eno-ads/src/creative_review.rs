@@ -38,24 +38,20 @@ use url::Url;
 
 use crate::review_jev::{
     AdQuestionKey, AdWords, JEV_AD_CALIBRATION, JEV_AD_MODEL, JEV_AD_THRESHOLDS, JevScores,
+    ad_review_key, jev_ad_questions, jev_ad_verdict, read_jev_answers,
 };
-use crate::review_reasons::{ReviewReason, ReviewReasonCode};
+use crate::review_reasons::{ReviewReason, ReviewReasonCode, review_reason};
 
-// The tests put stand-ins in their place, and look at what they were asked. ⚠️ `review_jev` and `review_reasons`
-// (shared:lib/ads#4) are still `todo!()` in their own files and so never ran with this one: when they are written, take them out of
-// `tests::stand_in`.
+// The tests put stand-ins in their place, and look at what they were asked. The state for Jev is recorded there as the words it is made of;
+// its text has tests of its own.
 #[cfg(test)]
 use tests::stand_in::{
-    ad_review_key, address_of, jev_ad_questions, jev_ad_state, jev_ad_verdict, log_error, log_info,
-    moderate_listing, read_jev_answers, review_reason, source_of, store_listing_image,
-    warm_translations,
+    address_of, jev_ad_state, log_error, log_info, moderate_listing, source_of,
+    store_listing_image, warm_translations,
 };
 #[cfg(not(test))]
 use {
-    crate::review_jev::{
-        ad_review_key, jev_ad_questions, jev_ad_state, jev_ad_verdict, read_jev_answers,
-    },
-    crate::review_reasons::review_reason,
+    crate::review_jev::jev_ad_state,
     eno_base::log::{log_error, log_info},
     eno_trust::ai_moderation::moderate_listing,
     eno_trust::media::store_listing_image,
