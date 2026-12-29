@@ -376,6 +376,14 @@ async function electronicsSpecs() {
   return { specs: SPECS, compatDisplayPrefixes: COMPAT_DISPLAY_PREFIXES }
 }
 
+/** The wording that runtime code refuses (copy-rules.ts). Bun writes non-ASCII letters of `.source` as escapes. */
+async function copyRules() {
+  const { RETIRED_TRUST_CLAIMS, TEACHERS_COUNSEL_WORDS } = await import('../../src/lib/copy-rules')
+  const { regexSourceText } = await import('../../src/lib/regex-source')
+  const r = (x: RegExp) => ({ source: regexSourceText(x.source, x.flags), flags: x.flags })
+  return { retiredTrustClaims: RETIRED_TRUST_CLAIMS.map(r), teachersCounselWords: r(TEACHERS_COUNSEL_WORDS) }
+}
+
 const pageLists: string[][] = []
 const files: Record<string, unknown> = {
   'http.json': takePageLists(await http(), pageLists),
@@ -392,12 +400,14 @@ const files: Record<string, unknown> = {
   'geo.json': await geoData(),
   'geo-cases.json': await geoCases(),
   'concierge-lexicon.json': await conciergeLexicon(),
+  'copy-rules.json': await copyRules(),
   'partner-stores.json': (await import('../../src/lib/partner-stores')).PARTNER_STORES,
   'iso-alpha3.json': [...(await import('../../src/lib/payments/eligibility')).ISO_ALPHA3],
   'vn-banks.json': (await import('../../src/lib/payments/vn-banks')).VN_BANKS,
   'landing-targets.json': await landingTargets(),
   'electronics-specs.json': await electronicsSpecs(),
   'mcp-skills.json': await mcpSkills(),
+  'coffee-rows.json': Object.entries((await import('../../src/lib/coffee-sync')).COFFEE_ROWS),
   'a2a-card.json': await a2aCard(),
   'agents-md.json': await agentsMd(),
   'odp.json': await odpContract(),

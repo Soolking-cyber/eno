@@ -685,6 +685,13 @@ async function jobDmsInvite() {
   return { title: INVITE_TITLE, body: INVITE_BODY }
 }
 
+/** The words of the one-time "Zalo for urgent cover" invite (eno-teachers: zalo_invite_copy.rs); `{name}` is " <first name>" or nothing. */
+async function zaloInvite() {
+  const { ZALO_INVITE_TITLE: title, ZALO_INVITE_CHAT_BODY: chatBody, ZALO_INVITE_BELL_BODY: bellBody, composeCoverZaloInvite } = await import('../../../src/lib/teachers/zalo-invite-copy')
+  const message = (first: boolean) => composeCoverZaloInvite({ firstName: 'Zqz', first }).replace('Hi Zqz,', 'Hi{name},')
+  return { title, chatBody, bellBody, first: message(true), later: message(false) }
+}
+
 /** What an ad's picture is judged by (eno-ads: creative_review.rs). Its hash is part of the key of every stored review. */
 function adReview() {
   const written = /\nexport const AD_IMAGE_RULES = (`[^`$]*`)\n/.exec(readFileSync(`${ROOT}/src/lib/ads/creative-review.ts`, 'utf8'))?.[1]
@@ -831,6 +838,8 @@ export async function tables(): Promise<Record<string, unknown>> {
     'ad-review.json': adReview(),
     'ad-offer.json': await adOfferWords(),
     'job-dms-invite.json': await jobDmsInvite(),
+    'zalo-invite.json': await zaloInvite(),
+    'trustpilot-invite.json': (await import('../../../src/lib/trustpilot-invite')).TRUSTPILOT_INVITE,
     'reported-content.json': await reportedContent(),
     'district-words.json': await districtWords(),
     'job-listing.json': await jobListing(),

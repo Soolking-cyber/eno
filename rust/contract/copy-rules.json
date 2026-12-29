@@ -1,0 +1,31 @@
+{
+ "retiredTrustClaims": [
+  {"source":"public trust score and bad listings get reported","flags":"i"},
+  {"source":"tin xấu sẽ bị báo cáo","flags":"i"},
+  {"source":"fewer fakes|fewer fake photos|fewer bait","flags":"i"},
+  {"source":"fakes and bait prices","flags":"i"},
+  {"source":"bait prices (?:and recycled photos )?get caught","flags":"i"},
+  {"source":"ít hàng giả|ít giá mồi|bớt hàng giả|bớt giá ảo","flags":"i"},
+  {"source":"\\bevery (?:eno\\.vn |eno\\.forum )?seller (?:on this site )?(?:has|carries) a public","flags":"i"},
+  {"source":"\\bevery seller carries a public trust score","flags":"i"},
+  {"source":"public trust score behind every provider|every provider on the site carries","flags":"i"},
+  {"source":"Your Trusted Vietnam Network|Trusted classifieds|Guaranteed real prices|Trusted listings","flags":"i"},
+  {"source":"so listings stay honest|giúp tin đăng luôn trung thực","flags":"i"},
+  {"source":"Mỗi người bán đều có điểm uy tín công khai","flags":"i"},
+  {"source":"Sellers build a public trust score","flags":"i"},
+  {"source":"Every seller who posts here has a public trust score","flags":"i"},
+  {"source":"sellers who post here build (?:public )?trust scores","flags":"i"},
+  {"source":"problem sellers get caught fast|so the price and condition are real","flags":"i"},
+  {"source":"trusted marketplace for (?:the international community|Vietnam)","flags":"i"},
+  {"source":"trusted starting point","flags":"i"},
+  {"source":"chợ uy tín cho cộng đồng quốc tế|Sàn giao dịch uy tín|Chợ mua bán uy tín|sàn giao dịch uy tín dành cho","flags":"i"},
+  {"source":"instead of stars and badges|thay vì số sao và huy hiệu","flags":"i"},
+  {"source":"Mỗi người bán trên\\s*$","flags":""},
+  {"source":"^\\s*show the seller(?:’|')s public trust score and can be messaged","flags":"i"},
+  {"source":"On listings posted here, the seller(?:’|')s public trust score sits beside their name, and","flags":"i"},
+  {"source":"Listings posted directly here show the seller(?:’|')s public trust score, built from","flags":"i"},
+  {"source":"posts here(?: directly)? carries a public trust score","flags":"i"},
+  {"source":"Listings posted here carry the seller(?:’|')s public trust score","flags":"i"}
+ ],
+ "teachersCounselWords": {"source":"nước ngoài|foreign|cung cấp|cung ứng|cho thuê|giới thiệu giáo viên|môi giới|tuyển dụng|kết nối|looking for work|đang tìm việc","flags":"i"}
+}

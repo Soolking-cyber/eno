@@ -80,6 +80,10 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `odp.json` | the ODP service document and the words of eno.vn's own offering, with the address, the prices and the days left open | export |
 | `ucp-mcp-tools.json` | the tools of `/api/ucp/mcp` | export |
 | `webmcp.json` | the fixed parts of `/webmcp.js` around the lines of the read tools | export |
+| `coffee-rows.json` | which line of the supplier's sheet belongs to which green-coffee listing | export |
+| `copy-rules.json` | the wording that running code refuses: retired claims and the words for teachers | export |
+| `trustpilot-invite.json` | the one bell that asks an account for a review on Trustpilot: words, link, first day and the most a run | export |
+| `zalo-invite.json` | the one-time "Zalo for urgent cover" invite: titles and texts, with the name left open | export |
 | `ad-offer.json` | a shop's own ads: what the review asks, why it refuses in both languages, the fixed texts of the offer and of its payment request, with the site's address left open. The hash of the questions is part of the review key, so the order of their keys counts too | export |
 | `job-dms-invite.json` | the bell that tells a teacher once about job messages in eno chat, in both languages | export |
 | `reported-content.json` | what the author of a removed review, comment or post is told, in both languages | export |

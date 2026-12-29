@@ -44,4 +44,5 @@ url = "2"
 uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
-tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt", "time"] }
+eno-ads = { path = "../eno-ads" }
+tokio = { version = "1.55.0", features = ["io-util", "macros", "net", "rt", "test-util", "time"] }
