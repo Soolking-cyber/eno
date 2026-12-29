@@ -31,6 +31,7 @@ axum = "0.8.9"
 eno-base = { path = "../crates/eno-base" }
 eno-bridge = { path = "../crates/eno-bridge" }
 eno-browse = { path = "../crates/eno-browse" }
+eno-calls = { path = "../crates/eno-calls" }
 eno-core = { path = "../crates/eno-core" }
 eno-fetch = { path = "../crates/eno-fetch" }
 eno-listings = { path = "../crates/eno-listings" }

@@ -19,6 +19,7 @@ use axum::{
 };
 use eno_base::edition::EditionConfig;
 use eno_bridge::Bridge;
+use eno_calls::routes::config::{RELAY_OF_NEXT, RELAYS};
 use eno_core::{
     cx::{Config, Cx},
     supabase_server_fetch::SupabaseHttp,
@@ -80,6 +81,9 @@ pub fn own_reads(var: impl Fn(&str) -> Option<String>) -> Result<OwnReads, Strin
         }
     }
     values.push((BY_NEXT.to_owned(), "true".to_owned()));
+    if let Some(relay) = var(RELAY_OF_NEXT).filter(|relay| RELAYS.contains(&relay.as_str())) {
+        values.push((RELAY_OF_NEXT.to_owned(), relay));
+    }
     let config = Config::new(values);
     SupabaseHttp::new(&config)?.ok_or("the auth server is not set")?;
     Ok(OwnReads {
@@ -117,6 +121,14 @@ impl OwnReads {
             tracing::error!("NODE_ENV is not `production`: /api/consent is not mounted");
             Router::new()
         };
+        let calls = if self.config.get(RELAY_OF_NEXT).is_some() {
+            eno_calls::routes::config::routes()
+        } else {
+            tracing::error!(
+                "{RELAY_OF_NEXT} is not one of {RELAYS:?}: /api/calls/config is not mounted"
+            );
+            Router::new()
+        };
         let cx = Cx {
             db: db.clone(),
             fetch: self.fetch,
@@ -142,6 +154,7 @@ impl OwnReads {
             .merge(report::routes())
             .merge(report_appeal::routes())
             .merge(consent)
+            .merge(calls)
             .layer(map_response(kept_by_nobody))
             .with_state(cx)
     }

@@ -104,6 +104,7 @@ fn counters_env(name: &str) -> Option<String> {
         "NEXT_PUBLIC_ENO_EDITION" => "marketplace",
         "NEXT_PUBLIC_SUPABASE_URL" => "http://127.0.0.1:1",
         "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" => "public",
+        "ENO_RS_CALLS_RELAY" => "none",
         _ => return None,
     };
     Some(value.to_owned())
