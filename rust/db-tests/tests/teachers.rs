@@ -366,6 +366,14 @@ async fn the_login_reaches_a_teachers_details_through_the_share_alone() {
             0,
         ),
         (r#"UPDATE "TeacherVideoShare" SET "sharedAt" = now()"#, 1),
+        (
+            r#"UPDATE "Profile" SET "enforcementState" = 'suspended' WHERE id = '00000000-0000-4000-8000-0000000000b1'"#,
+            0,
+        ),
+        (
+            r#"UPDATE "Profile" SET "enforcementState" = 'good_standing' WHERE id = '00000000-0000-4000-8000-0000000000b1'"#,
+            1,
+        ),
         (r#"UPDATE "TeacherProfile" SET "videoOnRequest" = false"#, 0),
         (r#"UPDATE "TeacherProfile" SET "videoOnRequest" = true"#, 1),
         (r#"UPDATE "TeacherVideoShare" SET "revokedAt" = now()"#, 0),
@@ -409,6 +417,7 @@ async fn closed_doors(db: &mut PgConnection) {
         format!("SELECT public.want_own_session({me})"),
         format!("SELECT * FROM public.teacher_shared_with({me}, 'own-lesson')"),
         format!("SELECT public.counts_for_school('{SCHOOL}', NULL)"),
+        format!("SELECT public.may_be_shown('{SCHOOL}', '{TEACHER}')"),
         format!(r#"INSERT INTO "ContactReveal" (id, "listingId", "viewerId") VALUES ('x', 'own-lessons', '{SCHOOL}')"#),
         r#"UPDATE "Listing" SET "availabilityConfirmedAt" = now()"#.to_owned(),
         r#"SELECT 1 FROM auth.sessions"#.to_owned(),

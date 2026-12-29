@@ -120,7 +120,8 @@ choice: after its `on`, make one choice and look for its line (`consent.recorded
 
 Teachers, schools and `/ask` (`ask`, `schools-state`, `schools-own`, `schools-write`, `teachers-own`, `teachers-own-write`, `teacher-draft-write`,
 `teacher-contact`, `teacher-files`): `ask` is mounted with the public reads, the others with those of a signed-in person and under the same settings.
-Before the first `on`, by the owner: `scripts/rust-login-teachers.sql` as `postgres`, then `role.mjs --apply`. `teacher-files` also needs
+Before the first `on`, by the owner: `scripts/rust-login-teachers.sql` as `postgres`, then `role.mjs --apply`, and `role.mjs --check` once more
+right before `on`: a probe asks as a guest and does not reach the functions of a signed-in person. `teacher-files` also needs
 `scripts/rust-private-files-role.sql` as a superuser and a token with the role `eno_rust_private_files` as `ENO_RS_PRIVATE_FILES_KEY` (made as that of
 the uploads, never the same one); without it these routes are not in the container and `on` refuses them. What each may do:
 

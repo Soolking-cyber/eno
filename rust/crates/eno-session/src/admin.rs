@@ -710,7 +710,8 @@ impl Caller {
         Ok(Some(account))
     }
 
-    /// The session of the token, for a function of the database that wants it beside the person. ⛔ Only after [`Caller::account`] has named that
+    /// The session of the token, for a function of the database that wants it beside the person. ⛔ Only after [`Caller::account`] or
+    /// [`Caller::profile_id`] has named that
     /// person: the auth server has said yes to this token then, spaces around it or not. Here nobody checks it.
     pub async fn session_id(&self) -> Option<Uuid> {
         let token = self.token(self.bearer.as_deref().map(str::trim)).await;

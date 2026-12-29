@@ -8,11 +8,7 @@
 // Done: the skeleton's exceptions of the crate end here.
 #![warn(unused, clippy::all, clippy::todo)]
 
-use std::{
-    collections::HashMap,
-    sync::{Arc, Mutex, PoisonError, Weak},
-    time::Duration,
-};
+use std::{sync::Arc, time::Duration};
 
 use axum::{
     Extension, Router,
@@ -26,16 +22,12 @@ use eno_base::log::{ErrorInfo, log_error};
 use eno_base::mcp_read_capped::header_text;
 use eno_core::cx::Cx;
 use eno_db::{Db, Window};
-use eno_guard::{ClientIp, exports, rate_key_for_ip};
+use eno_guard::{ClientIp, Turns, exports, rate_key_for_ip};
 use eno_listings::semantic_rank::Engine;
 use js_compat::number;
 use js_compat::text::trim;
 use js_compat::url::Query;
 use serde_json::{Map, Value, json};
-use tokio::{
-    sync::{OwnedSemaphorePermit, Semaphore},
-    time::timeout,
-};
 
 use crate::agent_search::read_capped;
 use crate::agent_search_intent::read_intent;
@@ -59,43 +51,8 @@ const SEARCHES: usize = 2;
 const WAIT: Duration = Duration::from_secs(5);
 
 /// One search at a time for each address (an IPv6 visitor holds a whole /64), [`SEARCHES`] for all of them.
-struct Turns {
-    all: Arc<Semaphore>,
-    of_address: Mutex<HashMap<String, Weak<Semaphore>>>,
-}
-
-impl Turns {
-    fn new() -> Self {
-        Self {
-            all: Arc::new(Semaphore::new(SEARCHES)),
-            of_address: Mutex::default(),
-        }
-    }
-
-    fn of(&self, address: &str) -> Arc<Semaphore> {
-        let key = rate_key_for_ip(address);
-        let mut turns = self
-            .of_address
-            .lock()
-            .unwrap_or_else(PoisonError::into_inner);
-        if let Some(own) = turns.get(&key).and_then(Weak::upgrade) {
-            return own;
-        }
-        turns.retain(|_, own| own.strong_count() > 0);
-        let own = Arc::new(Semaphore::new(1));
-        turns.insert(key, Arc::downgrade(&own));
-        own
-    }
-
-    /// The address first: whoever waits for the own turn takes no place from the others. `None`: it took longer than [`WAIT`].
-    async fn enter(&self, address: &str) -> Option<(OwnedSemaphorePermit, OwnedSemaphorePermit)> {
-        let own = self.of(address);
-        let both = async {
-            let own = own.acquire_owned().await.ok()?;
-            Some((own, Arc::clone(&self.all).acquire_owned().await.ok()?))
-        };
-        timeout(WAIT, both).await.ok().flatten()
-    }
+fn turns() -> Turns {
+    Turns::new(1, WAIT).of_all(SEARCHES)
 }
 
 /// What the route asks of the rest of the server: a limit's count and the search.
@@ -139,7 +96,7 @@ where
     B: Backend,
     F: Fn(S) -> B + Send + Sync + 'static,
 {
-    let (backend, turns) = (Arc::new(backend), Arc::new(Turns::new()));
+    let (backend, turns) = (Arc::new(backend), turns());
     // GET answers exactly as POST does.
     let ask = move |State(state): State<S>,
                     Extension(ClientIp(ip)): Extension<ClientIp>,
@@ -147,7 +104,7 @@ where
                     uri: Uri,
                     headers: HeaderMap,
                     body: Body| {
-        let (backend, turns) = (backend(state), Arc::clone(&turns));
+        let (backend, turns) = (backend(state), turns.clone());
         async move { answer(&backend, &turns, &ip, &method, &uri, &headers, body).await }
     };
     Router::new().route(
@@ -385,7 +342,7 @@ async fn answer<B: Backend>(
         let f = Failure::new("INVALID_QUERY", "That question cannot be searched.");
         return fail(f, StatusCode::BAD_REQUEST);
     };
-    let Some(_turn) = turns.enter(ip).await else {
+    let Some(_turn) = turns.enter(&rate_key_for_ip(ip)).await else {
         return limited(streaming);
     };
     let found = match backend.search(&args).await {

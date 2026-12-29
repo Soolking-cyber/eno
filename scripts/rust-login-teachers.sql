@@ -186,6 +186,15 @@ $$;
 
 -- ── A teacher and a school in one chat ──
 
+-- Whether a school may be shown anything a teacher shares: it is not suspended, and neither of the two has blocked the other. For the functions
+-- below; the login may not call it.
+CREATE OR REPLACE FUNCTION public.may_be_shown(school uuid, teacher uuid) RETURNS boolean
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+  SELECT EXISTS (SELECT 1 FROM public."Profile" p WHERE p.id = school AND p."enforcementState" <> 'suspended')
+     AND NOT EXISTS (SELECT 1 FROM public."ForumUserBlock" b WHERE (b."blockerProfileId" = school AND b."blockedProfileId" = teacher)
+                                                                OR (b."blockerProfileId" = teacher AND b."blockedProfileId" = school))
+$$;
+
 -- The thread, for one of its two sides and nobody else (eno-teachers: share.rs). Of the phone and the video only whether there is one; the name of
 -- the video's file for the school alone, while the profile is live, the video is sent on request, and the teacher's switch is on.
 CREATE OR REPLACE FUNCTION public.own_teacher_thread(who uuid, session uuid, thread text)
@@ -196,7 +205,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
   SELECT c.id, c."buyerProfileId", c."sellerId", l.id, l.status = 'active' AND l.verified AND t.status = 'live', t.id, t."profileId", t."fullName",
          t."videoOnRequest", coalesce(p."videoPath", '') <> '',
          CASE WHEN c."buyerProfileId" = who AND l.status = 'active' AND l.verified AND t.status = 'live' AND t."videoOnRequest"
-                   AND v."sharedAt" IS NOT NULL AND v."revokedAt" IS NULL THEN nullif(p."videoPath", '') END,
+                   AND v."sharedAt" IS NOT NULL AND v."revokedAt" IS NULL AND public.may_be_shown(who, t."profileId") THEN nullif(p."videoPath", '') END,
          coalesce(p.phone, '') <> '', s."phoneShared", s."revokedAt", v."requestedAt", v."sharedAt", v."revokedAt"
     FROM public."Conversation" c
     JOIN public."Listing" l ON l.id = c."listingId" AND l."listingType" = 'teacher'
@@ -218,10 +227,7 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
     JOIN public."Listing" l ON l.id = c."listingId" AND l."listingType" = 'teacher' AND l.status = 'active' AND l.verified
     JOIN public."TeacherProfile" t ON t."listingId" = l.id AND t."profileId" = c."sellerProfileId" AND t.status = 'live'
     JOIN public."TeacherContactShare" s ON s."conversationId" = c.id AND s."revokedAt" IS NULL
-    JOIN public."Profile" me ON me.id = c."buyerProfileId" AND me."enforcementState" <> 'suspended'
-   WHERE c.id = thread AND c."buyerProfileId" = who AND public.is_own_session(who, session)
-     AND NOT EXISTS (SELECT 1 FROM public."ForumUserBlock" b WHERE (b."blockerProfileId" = who AND b."blockedProfileId" = t."profileId")
-                                                                 OR (b."blockerProfileId" = t."profileId" AND b."blockedProfileId" = who))
+   WHERE c.id = thread AND c."buyerProfileId" = who AND public.is_own_session(who, session) AND public.may_be_shown(who, t."profileId")
 $$;
 
 -- The contact details (eno-teachers: routes/contact.rs), and in the same breath the sign of a lead, once for each listing and viewer: nobody reads
@@ -440,7 +446,7 @@ BEGIN
   RETURN 'made';
 END $$;
 
-REVOKE ALL ON FUNCTION public.is_own_session(uuid, uuid), public.want_own_session(uuid, uuid), public.own_check_in(uuid, uuid),
+REVOKE ALL ON FUNCTION public.is_own_session(uuid, uuid), public.want_own_session(uuid, uuid), public.may_be_shown(uuid, uuid), public.own_check_in(uuid, uuid),
   public.own_check_in_yes(uuid, uuid), public.own_draft(uuid, uuid), public.own_draft_save(uuid, uuid, jsonb, text, integer, uuid),
   public.own_draft_drop(uuid, uuid, integer, uuid), public.own_cover_zalo(uuid, uuid), public.own_zalo_seen_by(uuid, uuid, bigint),
   public.own_job_messages(uuid, uuid, text[]), public.own_job_messages_set(uuid, uuid, boolean, text), public.own_video_file(uuid, uuid),

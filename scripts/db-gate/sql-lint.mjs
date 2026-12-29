@@ -143,6 +143,7 @@ const seal = (built) => createHash('sha256').update(built.map((f) => f.arg).join
 export const CONSTANT_SQL = {
   'rust/crates/eno-account/src/routes/profile_account_type.rs': { count: 1, seal: '3b02abd17883', why: 'four literal columns of the list right above' },
   'rust/crates/eno-admin/src/routes/listings.rs': { count: 3, seal: 'a7fc6cd488b6', why: 'the SET lists of that file, of constants; the rest are pushes on lists' },
+  'rust/crates/eno-admin/src/routes/moderate.rs': { count: 3, seal: 'd9af240e53c1', why: 'the columns of a case, a macro of literals; two conditions of eno-base and eno-trust behind a literal alias; a push on a list' },
   'rust/crates/eno-agents/src/mcp_search_tools.rs': { count: 1, seal: '84ef3edc68d8', why: 'a push on a text' },
   'rust/crates/eno-agents/src/mcp_tools.rs': { count: 7, seal: '046594c639e3', why: 'columns and tables: constants of eno-listings; the rest is no SQL: texts of rust/contract kept for the life of the process' },
   'rust/crates/eno-agents/src/ucp_catalog.rs': { count: 6, seal: 'be1131fbe3c8', why: 'the column lists of that file, constants; the rest are pushes on a text and on lists' },
