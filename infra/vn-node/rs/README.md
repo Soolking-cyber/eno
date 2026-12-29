@@ -127,6 +127,14 @@ Before the first `on`: `scripts/rust-login-partner-writes.sql`, run as `postgres
 `rust-login-partner-keys.sql`, and then `role.mjs --apply`. Nothing follows these writes, neither a message nor a purge, so each group can be
 switched alone, back too. The page that shows the secret of a webhook stays with Next.
 
+A key takes a listing off the site: `partner-listing-status` (sold, hidden) and `partner-listing-delete`. They need `ENO_NEXT_URL` and
+`ENO_INTERNAL_SECRET` too; without them the routes are not there and `on` refuses. Before the first `on`, in this order: a release of Next that has
+`/api/internal/listing-notes`; `scripts/rust-login-partner-listings.sql`, run as `postgres` after `rust-login-partner-writes.sql`; `role.mjs --apply`.
+Each change leaves a note in `kv_store` (`listing-note:…`) in its own transaction, and Next takes the notes: it refreshes the pages, mends the
+search index and tells the shop's webhooks, once. Rust asks it before it answers the partner, and again for four minutes if it does not take them
+(`a listing that was taken down waits` in the log). After that the hourly `listing-photos` job of Next does. A group can go back at any time: what is
+noted is still taken. Switch both off before Next goes back to a release without `/api/internal/listing-notes`.
+
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.
 

@@ -29,7 +29,8 @@ use eno_trust::{
 use serde_json::json;
 
 use super::{
-    v1_listings::{Cores, Live, bad_json, body_of, no_listing, text_of, with_detail},
+    listing_down::ByKey,
+    v1_listings::{Live, Takedown, bad_json, body_of, no_listing, text_of, with_detail},
     v1_listings_id::own,
 };
 
@@ -37,7 +38,12 @@ pub fn routes() -> Router<Cx> {
     group(Live)
 }
 
-pub(super) fn group(cores: impl Cores) -> Router<Cx> {
+/// `sold` and `hidden`, as the login of this service may do it.
+pub fn takedowns() -> Router<Cx> {
+    group(ByKey)
+}
+
+pub(super) fn group(cores: impl Takedown) -> Router<Cx> {
     let post = async move |cx: State<Cx>,
                            api: PartnerApi,
                            ip: Extension<ClientIp>,
@@ -52,7 +58,7 @@ async fn post(
     Extension(ip): Extension<ClientIp>,
     id: Result<Path<String>, PathRejection>,
     request: Request,
-    cores: impl Cores,
+    cores: impl Takedown,
 ) -> Response {
     let headers = request.headers();
     let asked = resolve_api_key(&grants, headers, &ip, Some("listings:write"), None).await;
@@ -68,7 +74,8 @@ async fn post(
     };
     let status = text_of(&body, "status");
     let db = cx.db.clone();
-    let done = db.run_to_end(async move { cores.set_status(&cx, &id, &status).await });
+    let done =
+        db.run_to_end(async move { cores.set_status(&cx, &auth.key_id, &id, &status).await });
     let answer = done.await.map(|done| match done {
         Ok(status) => {
             let answer = json!({ "ok": true, "status": status });

@@ -1629,15 +1629,33 @@
    "src/lib/client-ip.ts": "e54ba15f6bb97b52"
   }
  },
- "/api/v1/listings": {
-  "rust": "rust/crates/eno-partner/src/routes/v1_listings.rs",
+ "/api/v1/listings/{id}/status": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_listings_id_status.rs",
   "files": {
-   "src/app/api/v1/listings/route.ts": "a3edfaa4c3a8eb14",
+   "src/app/api/v1/listings/[id]/status/route.ts": "5992df2df72bf5f0",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
+   "src/lib/core/listing-effects.ts": "c15aca7a711d8f66",
+   "src/lib/core/listing-tombstone.ts": "787a1b4f3f369df8",
+   "src/lib/delete-hold-copy.ts": "9b8485d65a2141c3"
+  }
+ },
+ "/api/v1/listings/{id}": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_listings_id.rs",
+  "files": {
+   "src/app/api/v1/listings/[id]/route.ts": "a6c800b471e3485b",
    "src/lib/api/auth.ts": "eaccf60759e66e72",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/pagination.ts": "55f51e28e954771b",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
    "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
+   "src/lib/core/listing-effects.ts": "c15aca7a711d8f66",
+   "src/lib/core/listing-tombstone.ts": "787a1b4f3f369df8",
+   "src/lib/delete-hold-copy.ts": "9b8485d65a2141c3",
    "src/lib/listing-removed.ts": "9ca429e93861322a",
    "src/lib/price-unit.ts": "ceb0a3ad89cdbef9",
    "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
@@ -1645,10 +1663,10 @@
    "src/lib/storefront-avatar.ts": "e36ba53aaaab1f6b"
   }
  },
- "/api/v1/listings/{id}": {
-  "rust": "rust/crates/eno-partner/src/routes/v1_listings_id.rs",
+ "/api/v1/listings": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_listings.rs",
   "files": {
-   "src/app/api/v1/listings/[id]/route.ts": "a6c800b471e3485b",
+   "src/app/api/v1/listings/route.ts": "a3edfaa4c3a8eb14",
    "src/lib/api/auth.ts": "eaccf60759e66e72",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/pagination.ts": "55f51e28e954771b",

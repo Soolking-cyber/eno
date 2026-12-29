@@ -25,17 +25,22 @@ pub(crate) fn to_next() -> Response {
 pub(crate) async fn all_but_keys(request: Request, next: Next) -> Response {
     let headers = request.headers();
     if headers.contains_key(header::AUTHORIZATION) && !carries_api_key(headers) {
-        // Read to its end, piece by piece: nginx may miss an answer that comes while it is still sending.
-        let mut body = request.into_body();
-        while let Some(piece) = body.frame().await {
-            if let Err(error) = piece {
-                tracing::warn!(%error, "a request to the partner API ended early");
-                return eno_guard::bare_500();
-            }
-        }
-        return to_next();
+        return hand_over(request).await;
     }
     next.run(request).await
+}
+
+/// [`to_next`] for a request whose body nobody has read. It is read to its end, piece by piece: nginx may miss an answer that comes while it is
+/// still sending.
+pub(crate) async fn hand_over(request: Request) -> Response {
+    let mut body = request.into_body();
+    while let Some(piece) = body.frame().await {
+        if let Err(error) = piece {
+            tracing::warn!(%error, "a request to the partner API ended early");
+            return eno_guard::bare_500();
+        }
+    }
+    to_next()
 }
 
 #[cfg(test)]

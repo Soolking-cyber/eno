@@ -65,8 +65,25 @@ const EVENTS_LIMIT: Duration = Duration::from_secs(600);
 
 pub(super) type Refusable<T> = Result<Result<T, Refusal>, Error>;
 
+/// How a listing leaves the site, or comes back to it. `key`: the id of the API key that asks.
+pub(super) trait Takedown: Clone + Send + Sync + 'static {
+    fn set_status(
+        &self,
+        cx: &Cx,
+        key: &str,
+        id: &str,
+        status: &str,
+    ) -> impl Future<Output = Refusable<String>> + Send;
+    fn delete(
+        &self,
+        cx: &Cx,
+        key: &str,
+        id: &str,
+    ) -> impl Future<Output = Result<DeleteResult, Error>> + Send;
+}
+
 /// What the routes of listings leave to the site's own functions; the tests stand in for them.
-pub(super) trait Cores: Clone + Send + Sync + 'static {
+pub(super) trait Cores: Takedown {
     fn create(
         &self,
         cx: &Cx,
@@ -78,12 +95,6 @@ pub(super) trait Cores: Clone + Send + Sync + 'static {
         id: &str,
         body: &Map<String, Value>,
     ) -> impl Future<Output = Refusable<Saved>> + Send;
-    fn set_status(
-        &self,
-        cx: &Cx,
-        id: &str,
-        status: &str,
-    ) -> impl Future<Output = Refusable<String>> + Send;
     /// Whether it moved up in the feed.
     fn confirm(
         &self,
@@ -91,8 +102,6 @@ pub(super) trait Cores: Clone + Send + Sync + 'static {
         id: &str,
         person: Uuid,
     ) -> impl Future<Output = Refusable<bool>> + Send;
-    fn delete(&self, cx: &Cx, id: &str)
-    -> impl Future<Output = Result<DeleteResult, Error>> + Send;
     fn import(
         &self,
         cx: &Cx,
@@ -113,6 +122,16 @@ pub(super) trait Cores: Clone + Send + Sync + 'static {
 #[derive(Clone, Copy)]
 pub(super) struct Live;
 
+impl Takedown for Live {
+    async fn set_status(&self, cx: &Cx, _: &str, id: &str, status: &str) -> Refusable<String> {
+        set_status(cx, id, status, None, None).await
+    }
+
+    async fn delete(&self, cx: &Cx, _: &str, id: &str) -> Result<DeleteResult, Error> {
+        delete(cx, id).await
+    }
+}
+
 impl Cores for Live {
     async fn create(&self, cx: &Cx, input: CreateInput) -> Result<Created, CreateError> {
         create(cx, input).await
@@ -126,16 +145,8 @@ impl Cores for Live {
         update(cx, id, body, options).await
     }
 
-    async fn set_status(&self, cx: &Cx, id: &str, status: &str) -> Refusable<String> {
-        set_status(cx, id, status, None, None).await
-    }
-
     async fn confirm(&self, cx: &Cx, id: &str, person: Uuid) -> Refusable<bool> {
         confirm(cx, id, person).await
-    }
-
-    async fn delete(&self, cx: &Cx, id: &str) -> Result<DeleteResult, Error> {
-        delete(cx, id).await
     }
 
     async fn import(

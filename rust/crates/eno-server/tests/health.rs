@@ -321,7 +321,7 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
 }
 
 /// What a shop changes about its keys and webhooks: the methods of the address, one that writes, and what a guest reads.
-const SHOP_WRITES: [(&str, &str, &str, u16); 6] = [
+const SHOP_WRITES: [(&str, &str, &str, u16); 8] = [
     ("/api/webhooks", "GET, HEAD, OPTIONS, POST", "POST", 403),
     // Its GET shows a secret, and is Next's.
     (
@@ -334,6 +334,14 @@ const SHOP_WRITES: [(&str, &str, &str, u16); 6] = [
     ("/api/keys/{id}", "DELETE, OPTIONS", "DELETE", 403),
     ("/api/v1/webhooks", "GET, HEAD, OPTIONS, POST", "POST", 401),
     ("/api/v1/webhooks/{id}", "DELETE, OPTIONS", "DELETE", 401),
+    // Its PATCH is Next's.
+    (
+        "/api/v1/listings/{id}",
+        "DELETE, GET, HEAD, OPTIONS",
+        "DELETE",
+        401,
+    ),
+    ("/api/v1/listings/{id}/status", "OPTIONS, POST", "POST", 401),
 ];
 
 /// Another website is refused before the route runs, and a guest before anything is written.

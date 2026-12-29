@@ -2,6 +2,7 @@
 
 mod counters;
 mod documents;
+mod down_split;
 mod health;
 mod mcp_split;
 mod own_reads;

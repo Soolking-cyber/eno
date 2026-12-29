@@ -653,6 +653,23 @@ on = false
 methods = ["DELETE"]
 paths = ["/api/v1/webhooks/{id}"]
 
+# A key takes a listing of its shop off the site. Next has the rest of both addresses, and Rust hands on to it (crates/eno-server/src/down_split.rs)
+# what puts a listing back on sale, and teachers' profiles. Before the first `on`: a release of Next with /api/internal/listing-notes, then
+# scripts/rust-login-partner-listings.sql and the rights of the role. Next does what follows from each: page, search index, webhooks.
+[[group]]
+name = "partner-listing-status"
+owner = "group-8"
+on = false
+methods = ["POST"]
+paths = ["/api/v1/listings/{id}/status"]
+
+[[group]]
+name = "partner-listing-delete"
+owner = "group-8"
+on = false
+methods = ["DELETE"]
+paths = ["/api/v1/listings/{id}"]
+
 # `bulk` and `sync` only write, so they are Next's: a GET of them is handed on. They stand here because `{id}` would take them.
 [[group]]
 name = "partner-listings"
