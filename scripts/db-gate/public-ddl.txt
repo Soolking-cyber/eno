@@ -52,6 +52,7 @@ scripts/rust-login-reads.sql
 scripts/rust-login-own-rows.sql
 scripts/rust-login-own-writes.sql
 scripts/rust-login-chat-writes.sql
+scripts/rust-login-threads.sql
 scripts/rust-login-partner-keys.sql
 scripts/rust-login-sign-in-helpers.sql
 scripts/rust-login-ads.sql

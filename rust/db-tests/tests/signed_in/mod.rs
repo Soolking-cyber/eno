@@ -263,19 +263,25 @@ pub enum By<'a> {
     Nobody,
     App(&'a str),
     Browser(&'a str),
+    /// A browser that comes back after the token has ended.
+    Ended(&'a str),
     /// The cookie cut in three.
     Pieces(&'a str),
 }
 
 pub fn session_header(by: By<'_>) -> String {
-    let whole = |token: &str| {
-        let session = json!({ "access_token": token, "refresh_token": "r", "expires_at": now() + 3600, "token_type": "bearer" });
+    let until = |token: &str, ends: u64| {
+        let session = json!({ "access_token": token, "refresh_token": "r", "expires_at": ends, "token_type": "bearer" });
         format!("base64-{}", encode_url(session.to_string().as_bytes()))
     };
+    let whole = |token: &str| until(token, now() + 3600);
     match by {
         By::Nobody => String::new(),
         By::App(token) => format!("Authorization: Bearer {token}\r\n"),
         By::Browser(token) => format!("Cookie: lang=vi; sb-127-auth-token={}\r\n", whole(token)),
+        By::Ended(token) => {
+            format!("Cookie: sb-127-auth-token={}\r\n", until(token, now() - 60))
+        }
         By::Pieces(token) => {
             let whole = whole(token);
             let third = whole.len() / 3;

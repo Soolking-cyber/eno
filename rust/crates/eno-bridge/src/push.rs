@@ -36,6 +36,14 @@ impl Bridge {
             .await
     }
 
+    /// Tells Next of a thread just begun: the seller hears of the first one about a listing. It does so once for each thread.
+    ///
+    /// # Errors
+    /// As [`Bridge::push`].
+    pub async fn thread_begun(&self, thread: &str) -> Result<(), BridgeError> {
+        self.hand_over("chat", json!({ "began": thread })).await
+    }
+
     /// Tells Next that an offer on a fixed price was refused in this thread. It looks whether that is so, and has counted when this returns.
     ///
     /// # Errors

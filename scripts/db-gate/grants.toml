@@ -101,6 +101,17 @@ functions = [
   "has_visa_case(text)",
   "hold_message(text, uuid)",
   "supplement_report(text, text, uuid, text)",
+  # Opening a chat and beginning one (scripts/rust-login-threads.sql): each asks for a live session of one of the thread's two people. What the
+  # two see of each other, the texts, their deal, whether the buyer may rate the talk; the notices of the thread are read; a new thread, and
+  # one that is pointed at another listing of the same shop.
+  "own_thread(text, uuid, uuid, text[])",
+  "own_messages(text, uuid, uuid, integer)",
+  "own_thread_reviewed(text, uuid, uuid)",
+  "own_deal(text, uuid, uuid)",
+  "own_talk(text, uuid, uuid)",
+  "read_thread_notices(text, uuid, uuid, timestamp without time zone)",
+  "begin_thread(text, uuid, uuid, text)",
+  "move_thread(text, uuid, uuid, text)",
   # Who calls with an API key, and what that key reads about its shop (scripts/rust-login-partner-keys.sql): the login has no right on the
   # keys, the shop's number or the webhooks. A key is found by the hash of what the caller showed. `api_key_used` writes the one column that
   # the shop's owner sees as "last used".
@@ -303,7 +314,9 @@ insert = ["session_id", "kind", "district", "band"]
 [tables.Conversation]
 select = ["id", "listingId", "sellerId", "buyerProfileId",
   # Group 5. The other side of a chat, for who may write in it; and the time that says that no newer message took the line in the inbox.
-  "sellerProfileId", "lastMessageAt"]
+  "sellerProfileId", "lastMessageAt",
+  # How many chats a new account has begun today.
+  "createdAt"]
 # DELETE /api/conversations/{id} hides it from one side. DELETE …/messages/{mid} gives the inbox the line before.
 update = ["buyerDeletedAt", "sellerDeletedAt", "buyerUnread", "sellerUnread", "lastMessageText"]
 # --- end of the counters ---
