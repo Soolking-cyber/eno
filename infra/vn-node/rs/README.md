@@ -124,6 +124,20 @@ What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KE
 routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
 `scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.
 
+The steps of a sign-in that make no session (`native-config`, `sign-in-carry`, `handoff-url`, `handoff`, `apple-nonce`) have the switch
+`ENO_RS_SIGN_IN_HELPERS=on`; without it their routes are not mounted. In this order:
+
+1. `scripts/rust-login-sign-in-helpers.sql` as `postgres`, then `role.mjs --apply`.
+2. A Next that has `handoffPairKey()` (src/lib/auth/handoff.ts) must be the one that answers. The pairs an older one showed do not fit any more: they
+   live five minutes, and the visitor asks for a new one.
+3. `eno-rs-keys.py` on the server. It derives `ENO_RS_HANDOFF_PAIR_KEY` from a secret of the running Next container and writes it to the settings file;
+   it shows nothing of either. ⛔ The secret itself never goes into that file. When it changes in Next, run this again and restart Rust.
+4. The switch also needs `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. As Next has them, absent there,
+   absent here: `APPLE_SIWA_BUNDLE_ID`, `NEXT_PUBLIC_APPLE_SIGNIN`.
+
+`on` tries neither the key nor the rights: ask the container itself for one hand-off first. Another address of the auth server than
+`https://sb.eno.vn` must be changed in that SQL file too. Before Next goes back to a release without `handoffPairKey()`, switch `handoff` off.
+
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.
 

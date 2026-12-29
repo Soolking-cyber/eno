@@ -8,6 +8,7 @@ mod own_reads;
 mod partner_reads;
 mod public_reads;
 mod serve;
+mod sign_in;
 mod timers;
 mod to_next;
 mod uploads;
@@ -33,6 +34,7 @@ pub use health::probe;
 pub use own_reads::{OwnReads, own_reads};
 pub use partner_reads::{PartnerReads, partner_reads};
 pub use serve::{DRAIN_LIMIT, Stopped, listen_addr, serve};
+pub use sign_in::{SignInHelpers, sign_in_helpers};
 pub use timers::{Timers, timers};
 pub use uploads::{Uploads, uploads};
 
@@ -120,6 +122,7 @@ pub struct Pilot {
     partner: Option<PartnerReads>,
     uploads: Option<Uploads>,
     timers: Option<Timers>,
+    sign_in: Option<SignInHelpers>,
 }
 
 /// `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has; it runs without either, and so does this.
@@ -143,6 +146,7 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
         partner: partner_reads::or_none(&var),
         uploads: uploads::or_none(&var),
         timers: timers::or_none(&var),
+        sign_in: sign_in::or_none(&var),
     })
 }
 
@@ -194,6 +198,13 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
         }
         if let Some(timers) = pilot.timers {
             ported = ported.merge(timers.routes(db));
+        }
+        match pilot.sign_in.map(|sign_in| sign_in.routes(db)) {
+            Some(Ok(sign_in)) => ported = ported.merge(sign_in),
+            Some(Err(error)) => {
+                tracing::error!(%error, "the steps of a sign-in are not mounted");
+            }
+            None => {}
         }
         match pilot.counters.map(|counters| counters.routes(db)) {
             Some(Ok(counters)) => ported = ported.merge(counters),
