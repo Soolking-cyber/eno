@@ -274,3 +274,8 @@ update_to = "(status = 'open'::text)"
 [tables.DisputeMessage]
 insert = ["id", "reportId", "senderRole", "body", "createdAt"]
 insert_if = "((\"senderRole\" = 'system'::text) AND (body ~ '^[[][[]reported (review|help-comment|help-post) [a-z0-9]{8,40}[]][]]'::text))"
+
+# --- Calls ---
+# /api/calls/config: the switch for calls, one row. Who changed it and when is not read. A call itself stays with Next: no right on its tables.
+[tables.call_config]
+select = ["id", "mode", "cohort", "video", "relay"]
