@@ -27,6 +27,8 @@ const MCP = [...MCP_SEARCH, ...KEYS, ...['api/publish-blocked-message', 'listing
 const V1_LISTING = ['api/pagination', 'listing-removed', 'price-unit', 'serialize', 'stale', 'storefront-avatar'].map((name) => `src/lib/${name}.ts`)
 /** Who asks, and what decides which threads a person is shown. */
 const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch'].map((name) => `src/lib/${name}.ts`)
+/** How the kinds of a photo and a clip are told, where they are kept, and whose they are. */
+const FILES = ['api/handler', 'core/media', 'core/video-owner', 'ratelimit', 'supabase-admin'].map((name) => `src/lib/${name}.ts`)
 const THREADS = ['app-review-gates', 'edition', 'edition-scope', 'support-thread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
@@ -121,6 +123,10 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/v1/analytics/listings': { route: 'api/v1/analytics/listings', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_listings.rs`, only: [...KEYS, 'src/lib/api/pagination.ts', 'src/lib/listing-analytics.ts', 'src/lib/listing-removed.ts'] },
   '/api/mcp': { route: 'api/mcp', rust: `${AGENTS}/mcp.rs`, only: MCP },
   '/api/mcp/search': { route: 'api/mcp/search', rust: `${AGENTS}/mcp_search.rs`, only: [...MCP_SEARCH, 'src/lib/mcp/read-capped.ts'] },
+  // Uploads. `only`: the account code, and the notices and publishing behind src/lib/enforcement.ts.
+  '/api/upload': { route: 'api/upload', rust: `${CRATES}/eno-account/src/routes/upload.rs`, only: [...WHO, ...FILES, ...['ai-guard', 'ai/claude-first', 'client-ip', 'edition', 'edition-scope', 'gemini', 'gemini-model', 'image-owner', 'listing-image', 'listing-photo-check', 'listing-photo-desk', 'listing-photo-hooks', 'listing-photo-refusal', 'listing-photo-verdict', 'review-seat-accounts', 'sharp-lazy', 'trips/dm-thread', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/upload/video/sign': { route: 'api/upload/video/sign', rust: `${CRATES}/eno-account/src/routes/upload_video_sign.rs`, only: [...WHO, ...FILES, 'src/lib/enforcement.ts', 'src/lib/enforcement-machine.ts'] },
+  '/api/upload/video/complete': { route: 'api/upload/video/complete', rust: `${CRATES}/eno-account/src/routes/upload_video_complete.rs`, only: [...WHO, ...FILES] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
   '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },

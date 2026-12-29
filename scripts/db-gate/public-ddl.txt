@@ -52,4 +52,6 @@ scripts/rust-login-reads.sql
 scripts/rust-login-own-rows.sql
 scripts/rust-login-partner-keys.sql
 scripts/site-member-count.sql
+scripts/rust-login-uploads.sql
+scripts/rust-files-role.sql
 scripts/rls-guard.sql

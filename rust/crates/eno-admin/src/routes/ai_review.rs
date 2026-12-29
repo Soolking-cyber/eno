@@ -154,7 +154,7 @@ async fn review<P: Pixels>(cx: &Cx, desk: Arc<Desk<P>>, request: Request) -> Res
     // An answer that was paid for is kept also when the admin has left.
     let work = {
         let cx = cx.clone();
-        async move { judge(&cx, &desk, &ai, &id, force).await }
+        async move { eno_photos::for_one_request(judge(&cx, &desk, &ai, &id, force)).await }
     };
     match cx.db.run_to_end(work).await {
         Ok(answer) => answer,

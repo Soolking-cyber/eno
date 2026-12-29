@@ -67,6 +67,35 @@ What a group needs in `/opt/eno/secrets/eno-rs.env` besides the two lines below;
 | `geo-boundaries`, `geo-ward-areas`, `geo-boundary`, `geocode-search`, `reverse-geocode` | `ENO_RS_DATABASE_URL=postgres://eno_rust:…@<the database container>:5432/<database>` (`scripts/db-gate/role.mjs`) |
 | `geocode-suggest` | the same, and `PHOTON_URL=…` if Next has one (else `http://eno-photon:2322`, as Next) |
 | `translate` | `ENO_RS_DATABASE_URL`, and every line of the list below that the Next container has |
+| `upload`, `upload-video` | `ENO_RS_DATABASE_URL`, and the lines of the next paragraph |
+
+`upload` and `upload-video` are in the container only with `ENO_RS_FILES_KEY`, `ENO_NEXT_URL`, `ENO_INTERNAL_SECRET`, `ADMIN_EMAILS`,
+`NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_ENO_EDITION`, `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; `upload` also needs the
+photo process of the image, `mem_limit: 2g` and one of `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `GEMINI_PROJECT`, `GOOGLE_VERTEX_PROJECT`. As Next has them, absent there, absent here (the log of the start names those that are absent):
+`HIDDEN_DESK_OWNER_EMAILS`, `MARKETPLACE_ALLOWED_OWNER_EMAILS`, `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `SUPABASE_INTERNAL_FETCH`,
+`PHOTO_RULES_WRITE`, `NEXT_PUBLIC_AI_ASSIST`, `GEMINI_API_KEY`, and the `ANTHROPIC_`, `GEMINI_` and `GOOGLE_VERTEX_` lines of `translate`.
+Before the first `on`, by the owner: `scripts/rust-login-uploads.sql` as `postgres`, `scripts/rust-files-role.sql` as a superuser (`supabase_admin`), then a token with the role `eno_rust_files` as `ENO_RS_FILES_KEY` (never the
+service key, which the service refuses; the SQL file says how to make one, and how to renew it before it ends after 180 days), and `role.mjs --apply`. `on` tries neither the key nor the rights: ask the container itself for one upload
+of the own test account first. What each of them may do:
+
+| Login | On | May |
+|---|---|---|
+| `eno_rust` | `note_untold_photos()`, `keep_told_photos()` | put a new photo of the bucket `listings` on the list of files to delete, and take that note off again. The list itself stays closed |
+| `eno_rust` | `desk_seller_ids()`, `people_with_address()`, `trust_basis_of()` | ask, as other groups do already |
+| `eno_rust_files` | bucket `listings` | add a file, see it. Never replace or remove one |
+| `eno_rust_files` | bucket `listing-videos` | add a file, see it, remove one that is less than two hours old. Never replace one |
+| `eno_rust_files` | every other bucket | nothing |
+| `eno_rust_files` | the database API | nothing: only the login of the storage server, `supabase_storage_admin`, may become this role |
+
+At most: 3 photos a request from a guest and 8 from a person, 12 MB each and 64 MB together (`client_max_body_size`); 1 request of a person and 2 of an address in work, the next one waits; 136 MB of
+forms in memory, 38 of them of guests, and one form of more than 17 MB at a time, beside 34 MB of smaller ones; and 2 photo processes for all, of which guests, timers and logos hold one at most, and photos of more than about 25 megapixels one; 20 s for a step, 8 s for one of a guest. An address is
+counted by its /64 if it is IPv6. After 95 s the answer is an error. A photo that takes too long or breaks its process is
+left out (`unavailable`) and the others are stored; when none could be made the answer is an error. Each photo is on the list of the nightly clean-up before it is stored and comes off it just
+before the visitor is told its address, so one that nobody was told of goes, whatever ended the request; only an
+answer that is lost in the moment after that leaves its photos behind. A clip goes from the browser straight to the storage, at most 50 MB.
+
+Proposed to the owner, not done: `allowed_mime_types = {image/webp}` for the bucket `listings`, as `listing-videos` has its list. All that the site and the scripts
+of this repository put there is WebP (photos, avatars, logos, banners, imports, pictures of guides), and a list is asked for new files only.
 
 `translate` pays for model calls, so its settings are those of Next, line by line (absent there, absent here; nothing refuses if they differ):
 `ANTHROPIC_API_KEY`, `ANTHROPIC_BASE_URL`, `ANTHROPIC_CUSTOM_HEADERS`, `GEMINI_PROJECT`, `GOOGLE_VERTEX_PROJECT`, `GEMINI_LOCATION`,

@@ -86,7 +86,7 @@ pub fn routes(pixels: impl Pixels + Send + 'static, clients: Arc<GeminiClients>)
                 let me = profile_id(caller.as_ref()).await;
                 ai_guard_or_guest(&cx.db, me.as_deref(), &ip, "classify", 40).await
             };
-            let response = answer(ai, &*pixels, gate, request).await;
+            let response = eno_photos::for_one_request(answer(ai, &*pixels, gate, request)).await;
             finished(caller.as_ref(), response)
         };
     Router::new().route(PATH, exports().post(post).done())

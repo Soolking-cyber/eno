@@ -71,6 +71,48 @@ async fn a_visitor_who_leaves_during_a_rate_limit_costs_no_connection() {
 }
 
 #[tokio::test]
+async fn a_share_leaves_places_to_the_others() {
+    let _alone = CROWD.lock().await;
+    let config = DbConfig::new(&common::url("eno_rust_bench"))
+        .and_then(|c| c.max_connections(4))
+        .expect("config");
+    let db = Db::connect(&config).await.expect("connect");
+    let share = db.with_share(2);
+    let slow = || {
+        let share = share.clone();
+        tokio::spawn(async move {
+            sqlx::query("SELECT pg_sleep(1)").execute(&share).await?;
+            Ok::<_, sqlx::Error>(())
+        })
+    };
+    let started = Instant::now();
+    let six: Vec<_> = (0..6).map(|_| slow()).collect();
+    tokio::time::sleep(Duration::from_millis(300)).await;
+    // The others have the third place for page reads, and a counter the last one.
+    pid(&db).await;
+    assert!(
+        db.rate_limit("gate-pool", &unique("share"), 5, DAY)
+            .await
+            .success
+    );
+    assert!(
+        share
+            .rate_limit("gate-pool", &unique("share"), 5, DAY)
+            .await
+            .success
+    );
+    assert!(
+        started.elapsed() < Duration::from_millis(900),
+        "{:?}",
+        started.elapsed()
+    );
+    for one in six {
+        one.await.expect("task").expect("read");
+    }
+    assert!(started.elapsed() >= Duration::from_secs(3));
+}
+
+#[tokio::test]
 async fn several_locks_one_after_the_other_are_waited_for() {
     let db = common::service().await;
     let keys = [unique("a"), unique("b")];
