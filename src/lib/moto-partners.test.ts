@@ -5,6 +5,7 @@ import {
   extraMilePrice, extraMileResearchProblem, extraMileTitle, himotoDescription, himotoOwnDescription, himotoOwnTitle,
   himotoResearchProblem, himotoTitle, motoPartner, motoPartnerSellerRefusal, sscDescription, sscResearchProblem, sscTitle,
   stageExtraMileBike, stageHimotoModel, stageHimotoOwn, stageSscListing, type Fx, type HimotoResearch,
+  XUANHANH_LISTINGS, stageXuanHanhListing, xuanhanhDescription, xuanhanhResearchProblem,
 } from './moto-partners'
 import { assertCleanTexts, isOnePhotoImport } from './publish-guard'
 import { richTextGroups } from './rich-text-blocks'
@@ -14,8 +15,8 @@ const FX: Fx = { vndPerUsd: 26_300, dayEn: '22 November 2026', dayVi: '22/11/202
 const bike = (slug: string) => EXTRA_MILE_BIKES.find((b) => b.slug === slug)!
 
 describe('the roster', () => {
-  it('three shops, each with a valid handle and an eno-held email for it', () => {
-    expect(MOTO_PARTNERS.map((p) => p.handle)).toEqual(['theextramile', 'saigonscootercentre', 'himoto', 'dungmotorbikes'])
+  it('every shop with a valid handle and an eno-held email for it', () => {
+    expect(MOTO_PARTNERS.map((p) => p.handle)).toEqual(['theextramile', 'saigonscootercentre', 'himoto', 'dungmotorbikes', 'xetotxuanhanh'])
     for (const p of MOTO_PARTNERS) {
       expect(validateHandle(p.handle), p.handle).toBeNull()
       expect(p.email).toBe(`support+${p.handle}@eno.vn`)
@@ -353,5 +354,60 @@ describe('Dung Motorbikes', () => {
     expect(en('yamaha-nouvo-5-sx-135cc-fi')).toMatch(/class A1/)
     expect(en('honda-winner-150cc-2020-model')).toMatch(/class A \(formerly A2\)/)
     expect(en('white-black-kymco-candy-50cc-scooter-2023-2026')).toMatch(/without a driving licence/)
+  })
+})
+
+// ── XE TỐT XUÂN HẠNH (owner 2026-12-29) ───────────────────────────────────────────────────────────────────────────────────
+
+describe('Xe Tốt Xuân Hạnh', () => {
+  const research = () => ({ models: XUANHANH_LISTINGS.flatMap((l) => l.models.map(({ page, day, days3, monthDay, deposit }) => ({ page, day, days3, monthDay, deposit }))) })
+
+  it('all 17 models of its site in 11 listings, cheapest first, inside a listing too', () => {
+    expect(XUANHANH_LISTINGS).toHaveLength(11)
+    expect(new Set(research().models.map((m) => m.page)).size).toBe(17)
+    const cards = XUANHANH_LISTINGS.map((l) => l.models[0].day)
+    expect(cards).toEqual([...cards].sort((a, b) => a - b))
+    for (const l of XUANHANH_LISTINGS) expect(l.models[0].day, l.slug).toBe(Math.min(...l.models.map((m) => m.day)))
+  })
+
+  it('a moved figure, a missing page or a new page stops the run', () => {
+    expect(xuanhanhResearchProblem(research())).toBeNull()
+    const moved = research(); moved.models.find((m) => m.page === 'honda-lead-rental')!.deposit = 2_000_000
+    expect(xuanhanhResearchProblem(moved)).toMatch(/honda-lead-rental deposit/)
+    expect(xuanhanhResearchProblem({ models: [] })).toMatch(/not in the research file/)
+    const extra = research(); extra.models.push({ ...extra.models[0], page: 'honda-pcx-rental' })
+    expect(xuanhanhResearchProblem(extra)).toMatch(/honda-pcx-rental is in the research and in no listing/)
+  })
+
+  it('is priced by the day in đồng, in Phú Nhuận, and held to three photos like any rental', () => {
+    const w = stageXuanHanhListing(XUANHANH_LISTINGS[0])
+    expect(w).toMatchObject({ externalId: 'xetotxuanhanh:honda-wave', price: 100_000, priceUnit: 'VND/day', district: 'Phú Nhuận', subcategorySlug: 'motorbike-rental' })
+    expect(isOnePhotoImport(w.externalId)).toBe(false)
+    const v = stageXuanHanhListing(XUANHANH_LISTINGS.find((l) => l.slug === 'vespa-liberty-sh-mode')!)
+    expect(v.title).toBe('Vespa Primavera, Piaggio Liberty or Honda SH Mode scooter rental')
+    expect(v.titleVi).toBe('Cho thuê xe máy Vespa Primavera, Piaggio Liberty hoặc Honda SH Mode')
+    expect(stageXuanHanhListing(XUANHANH_LISTINGS.find((l) => l.slug === 'yamaha-nouvo')!).title).toBe('Yamaha Nouvo 4, 5 or 6 scooter rental')
+    expect(stageXuanHanhListing(XUANHANH_LISTINGS.find((l) => l.slug === 'honda-vision-lead')!).titleVi).toBe('Cho thuê xe máy Honda Vision hoặc Lead 125')
+    expect(v.description).toMatch(/# Honda SH Mode price\n- One or two days: 350,000 đ a day\./)
+  })
+
+  it.each(LANGS)('%s: clean text, no contact details, says to ask which document is kept', (lang) => {
+    for (const l of XUANHANH_LISTINGS) {
+      const r = stageXuanHanhListing(l)
+      const d = xuanhanhDescription(l, lang)
+      expect(() => assertCleanTexts([lang === 'en' ? r.title : r.titleVi, d]), l.slug).not.toThrow()
+      expect(richTextGroups(d).map((g) => g.kind), l.slug).toEqual(['p', ...l.models.flatMap(() => ['h', 'ul']), 'h', 'ul', 'h', 'ul', 'p'])
+      expect(d).not.toMatch(/0908|chothuexemaysaigon|Nguyễn Văn Trỗi|passport|hộ chiếu/i)
+      expect(d).toMatch(lang === 'en' ? /Ask which document the shop keeps/ : /giữ giấy tờ nào/)
+      if (lang === 'vi') expect(`${r.titleVi} ${d}`).not.toMatch(/ or /)
+    }
+  })
+
+  it('the licence follows the engine, and says how to tell where the site gives no size', () => {
+    const en = (slug: string) => xuanhanhDescription(XUANHANH_LISTINGS.find((l) => l.slug === slug)!, 'en')
+    expect(en('honda-wave')).toMatch(/class A1/)
+    expect(en('honda-sh-150i')).toMatch(/class A \(formerly A2\)/)
+    expect(en('candy-50')).toMatch(/without a driving licence/)
+    expect(en('honda-vario')).toMatch(/class A1 up to 125 cc, class A \(formerly A2\) above it/)
   })
 })
