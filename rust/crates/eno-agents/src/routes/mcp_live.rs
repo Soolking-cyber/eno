@@ -175,7 +175,10 @@ pub(super) async fn call_public(
                     serde_json::to_value(found.map_err(search_failure)?)
                 }
                 "get_listing_details" => {
-                    let found = get_listing_details(deps, &args, Surface::Organic).await;
+                    let details = get_listing_details(deps, &args, Surface::Organic);
+                    let Some(found) = in_time(details).await else {
+                        return Err(PublicFailure::Busy);
+                    };
                     serde_json::to_value(found.map_err(search_failure)?)
                 }
                 "list_categories" => serde_json::to_value(list_categories()),

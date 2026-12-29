@@ -564,9 +564,9 @@ fn internal(error: impl fmt::Display) -> SearchError {
 }
 
 /// A search with its limit. `None`: it took too long, or got no place in the pool. Whoever asked may come back later.
-pub(crate) async fn in_time(
-    search: impl Future<Output = Result<SearchOut, SearchError>>,
-) -> Option<Result<SearchOut, SearchError>> {
+pub(crate) async fn in_time<T>(
+    search: impl Future<Output = Result<T, SearchError>>,
+) -> Option<Result<T, SearchError>> {
     let (found, halt) = watch(timeout(SEARCH_LIMIT, search)).await;
     match found {
         Ok(Err(SearchError::Internal(error))) if halt.is_some() => {

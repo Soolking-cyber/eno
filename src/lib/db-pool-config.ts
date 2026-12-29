@@ -26,7 +26,8 @@
  * is an error, not a wait: client backends measured 42 (the two apps 22, both pools full; Supabase's own services ~20),
  * so the apps at 20 + 20 make ~60. A deploy adds `next build`'s prerender pools (3 per worker, the build branch below)
  * while the old containers still serve — measure that peak (pg_stat_activity, during a deploy) before raising this
- * further. A pooled URL keeps the same client-side cap (the pooler multiplexes behind it).
+ * further. The Rust service has a login of its own that holds at most 26 of the 97 (scripts/db-gate/grants.toml: two containers
+ * of 12 while a deploy swaps them, and 2 for a person looking): count them in. A pooled URL keeps the same client-side cap (the pooler multiplexes behind it).
  */
 export const SERVER_POOL_MAX = 20
 /** pg's own default when nothing sets `max`. */

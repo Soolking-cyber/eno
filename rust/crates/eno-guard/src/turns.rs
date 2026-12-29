@@ -12,7 +12,7 @@ use axum::{
     Extension,
     body::{Body, Bytes},
     extract::{Request, State},
-    http::{Method, StatusCode},
+    http::{HeaderValue, Method, StatusCode, header},
     middleware::Next,
     response::{IntoResponse, Response},
 };
@@ -35,7 +35,16 @@ pub struct Turns {
     wait: Duration,
     /// Only those who search or wait now.
     visitors: Visitors,
+    /// What may be left to Next now.
+    next: Arc<Semaphore>,
 }
+
+/// Next has places of its own in the same database: no more than so many requests are left to it at once.
+const TO_NEXT: usize = 4;
+/// Of these, the ones that a visitor beyond their own turns cannot take: they are for those who found no place through no doing of their own.
+const KEPT: usize = 2;
+/// Nobody tells when Next is done, so one counts for as long as a dear answer takes there.
+const NEXT_TAKES: Duration = Duration::from_secs(3);
 
 impl fmt::Debug for Turns {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -80,6 +89,7 @@ impl Turns {
             each,
             wait,
             visitors: Visitors::default(),
+            next: Arc::new(Semaphore::new(TO_NEXT)),
         }
     }
 
@@ -111,6 +121,27 @@ impl Turns {
         timeout(self.wait, place).await.ok().flatten()
     }
 
+    /// For a GET that is not answered here: the connection ends without one byte of an answer, and nginx asks Next instead. When Next has
+    /// enough of them, [`busy`].
+    #[must_use]
+    pub fn pass_on(&self) -> Response {
+        self.pass_on_beyond(0)
+    }
+
+    fn pass_on_beyond(&self, kept: usize) -> Response {
+        if self.next.available_permits() <= kept {
+            return busy();
+        }
+        let Ok(one) = self.next.clone().try_acquire_owned() else {
+            return busy();
+        };
+        tokio::spawn(async move {
+            tokio::time::sleep(NEXT_TAKES).await;
+            drop(one);
+        });
+        hung_up()
+    }
+
     fn own(&self, visitor: &str) -> Own {
         let mut visitors = self.visitors.lock().unwrap_or_else(PoisonError::into_inner);
         let line = visitors
@@ -128,7 +159,7 @@ impl Turns {
 /// A layer: each GET and HEAD in its visitor's turn.
 ///
 /// The turn lasts until the work is done, also when the visitor has left: their next request would otherwise start beside it. A GET that gets
-/// no turn is not answered here at all, and nginx asks Next instead (eno-rs-location.conf). ⛔ So only for addresses whose GET Next has too,
+/// no turn is left to Next ([`Turns::pass_on`]; eno-rs-location.conf). ⛔ So only for addresses whose GET Next has too,
 /// and around everything that counts or reads.
 pub async fn in_turn(
     State(turns): State<Turns>,
@@ -144,7 +175,7 @@ pub async fn in_turn(
     let Some(place) = turns.enter(&rate_key_for_ip(&ip)).await else {
         // Of a HEAD the server would send the head alone, so it cannot hang up.
         return if asks {
-            hung_up()
+            turns.pass_on_beyond(KEPT)
         } else {
             StatusCode::TOO_MANY_REQUESTS.into_response()
         };
@@ -165,16 +196,50 @@ pub async fn in_turn(
 }
 
 /// The connection ends without one byte of an answer, and nginx asks Next instead. ⛔ Not for a HEAD, of which the server would send the head: hyper sends the head only together with the start of the body, or after it.
-#[must_use]
-pub fn hung_up() -> Response {
+fn hung_up() -> Response {
     let nothing = stream::once(async { Err::<Bytes, _>("no turn: Next answers") });
     Response::new(Body::from_stream(nothing))
+}
+
+/// 503: come again soon. Nobody keeps it.
+#[must_use]
+pub fn busy() -> Response {
+    let mut answer = StatusCode::SERVICE_UNAVAILABLE.into_response();
+    come_again(&mut answer);
+    answer
+}
+
+/// The headers of [`busy`], for an answer that has a body of its own.
+pub fn come_again(answer: &mut Response) {
+    let headers = answer.headers_mut();
+    headers.insert(header::RETRY_AFTER, HeaderValue::from_static("5"));
+    headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
 }
 
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
     use super::*;
+
+    #[tokio::test(start_paused = true)]
+    async fn next_is_left_only_a_few() {
+        let room = turns();
+        for _ in 0..2 {
+            for _ in KEPT..TO_NEXT {
+                assert_eq!(room.pass_on_beyond(KEPT).status(), StatusCode::OK);
+            }
+            let beyond = room.pass_on_beyond(KEPT);
+            assert_eq!(beyond.status(), StatusCode::SERVICE_UNAVAILABLE);
+            for _ in 0..KEPT {
+                assert_eq!(room.pass_on().status(), StatusCode::OK);
+            }
+            let more = room.clone().pass_on();
+            assert_eq!(more.status(), StatusCode::SERVICE_UNAVAILABLE);
+            assert_eq!(more.headers()[header::CACHE_CONTROL], "no-store");
+            assert!(more.headers().contains_key(header::RETRY_AFTER));
+            tokio::time::sleep(NEXT_TAKES + Duration::from_millis(1)).await;
+        }
+    }
 
     fn turns() -> Turns {
         Turns::new(1, Duration::from_secs(8)).of_all(2)

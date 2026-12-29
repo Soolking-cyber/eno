@@ -196,10 +196,16 @@ async fn one_visitor_has_two_at_once(app: &Router) {
         "/api/home/cards?rail=businesses&ids=l1-member",
     ]
     .map(|target| tokio::spawn(from("203.0.113.9", target)));
+    // Two at once of those beyond their turns are left to Next.
+    let mut left = 0;
     for one in more {
         let answer = one.await.expect("task").expect("answer");
-        assert!(to_bytes(answer.into_body(), usize::MAX).await.is_err());
+        let busy = answer.status() == 503 && answer.headers()["cache-control"] == "no-store";
+        let nothing = to_bytes(answer.into_body(), usize::MAX).await.is_err();
+        assert!(busy != nothing);
+        left += usize::from(nothing);
     }
+    assert_eq!(left, 2);
     // Somebody else waits only for the table.
     waiting.push(tokio::spawn(from("203.0.113.10", "/api/listings/map")));
     held.rollback().await.expect("unlock");
@@ -208,14 +214,14 @@ async fn one_visitor_has_two_at_once(app: &Router) {
     }
 }
 
-/// Nobody can read a listing, and people and an assistant ask for all that they may of it.
+/// Nobody can read a listing or a shop, and people and an assistant ask for all that they may of it.
 ///
 /// The rest of the pool still serves whoever is signed in, three reads and a write at a time. No question lasts longer than its limit. One
 /// that reached Postgres is answered with 503; one that got no place is left to Next, unless it was counted.
 async fn dear_reads_leave_room_and_end(app: &Router, db: &Db) {
     let mut owner = common::owner().await;
     let mut held = owner.begin().await.expect("begin");
-    held.execute(r#"LOCK TABLE "Listing" IN ACCESS EXCLUSIVE MODE"#)
+    held.execute(r#"LOCK TABLE "Listing", "Seller" IN ACCESS EXCLUSIVE MODE"#)
         .await
         .expect("lock");
     let send = |ip: &str, request: axum::http::request::Builder, body: Body| {
@@ -243,6 +249,16 @@ async fn dear_reads_leave_room_and_end(app: &Router, db: &Db) {
         searches.push(send("203.0.113.20", request, Body::from(body.to_string())));
     }
     let question = send("203.0.113.31", Request::get("/ask?q=dear"), Body::empty());
+    let details = serde_json::json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": { "name": "get_listing_details", "arguments": { "id": "l1-open" } } });
+    let details = Request::post("/api/mcp/search")
+        .header("host", "eno.vn")
+        .header("x-eno-edge", "edge")
+        .header("cf-connecting-ip", "203.0.113.32")
+        .header("content-type", "application/json")
+        .body(Body::from(details.to_string()))
+        .expect("request");
+    let details = tokio::spawn(app.clone().oneshot(details));
     let counted = send(
         "203.0.113.30",
         Request::get("/api/search/suggest?q=dear"),
@@ -283,12 +299,16 @@ async fn dear_reads_leave_room_and_end(app: &Router, db: &Db) {
         ends.contains(&None) && ends.contains(&Some(503)),
         "{ends:?}"
     );
+    assert!(ends.iter().filter(|end| end.is_none()).count() <= 4);
     let counted = counted.await.expect("task");
     assert!(matches!(counted, Some(200 | 503)), "{counted:?}");
     for search in searches {
         assert_eq!(search.await.expect("task"), Some(200));
     }
     assert_eq!(question.await.expect("task"), Some(429));
+    let details = details.await.expect("task").expect("answer").into_body();
+    let details = to_bytes(details, usize::MAX).await.expect("body");
+    assert!(String::from_utf8_lossy(&details).contains("rate_limited"));
     let took = began.elapsed();
     assert!(took < Duration::from_secs(12), "{took:?}");
     held.rollback().await.expect("unlock");
