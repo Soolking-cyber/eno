@@ -22,6 +22,7 @@ use eno_guard::JSON_CONTENT_TYPE;
 use js_compat::{base64, url::encode_component};
 use serde::Deserialize;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
+use uuid::Uuid;
 
 use super::{super::saved_searches_id, *};
 
@@ -35,8 +36,15 @@ const NOWHERE: &str = "postgresql://postgres@127.0.0.1:1/none";
 const CLOSED: &str = "http://127.0.0.1:1";
 const P: &str = "00000000-0000-4000-8000-00000000abcd";
 const Q: &str = "00000000-0000-4000-8000-00000000abce";
+/// Where a request goes that Next answers.
+fn handed_on() -> Response {
+    StatusCode::MISDIRECTED_REQUEST.into_response()
+}
+
 const EMPTY: &str = r#"SET session_replication_role = replica; TRUNCATE "Profile", "SavedSearch" CASCADE;
-    SET session_replication_role = origin; DROP TRIGGER IF EXISTS dup ON "SavedSearch""#;
+    SET session_replication_role = origin; DROP TRIGGER IF EXISTS dup ON "SavedSearch";
+    INSERT INTO auth.users (id) VALUES ('00000000-0000-4000-8000-00000000abcd'), ('00000000-0000-4000-8000-00000000abce') ON CONFLICT DO NOTHING;
+    INSERT INTO auth.sessions (id, user_id) SELECT id, id FROM auth.users WHERE id::text LIKE '00000000-0000-4000-8000-00000000abc_' ON CONFLICT DO NOTHING"#;
 
 /// A server on this machine that gives every request the same answer.
 fn server(status: &str, body: &str) -> String {
@@ -90,7 +98,7 @@ fn cx(database: &str, auth: Option<&str>, next: &str) -> Cx {
 fn bearer(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
     let head = part(json!({ "alg": "HS256" }));
-    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub }));
+    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub }));
     format!("Bearer {head}.{claims}.c2ln")
 }
 
@@ -111,7 +119,7 @@ async fn send(
     let mut request = request.body(body).unwrap();
     let visitor = ClientIp("203.0.113.9".into());
     request.extensions_mut().insert(visitor);
-    let both = routes().merge(saved_searches_id::routes());
+    let both = routes(handed_on).merge(saved_searches_id::routes(handed_on));
     let service = any_service(both.with_state(cx.clone()));
     let answer = Handler::call(service, request, ()).await;
     let (head, body) = answer.into_parts();
@@ -224,7 +232,7 @@ struct Case {
 fn database() -> String {
     let url = std::env::var("AREA_SAVED_SEARCHES_1_DB").unwrap();
     assert!(
-        url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"),
+        url.starts_with("postgresql://postgres@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not the throwaway database"
     );
     url

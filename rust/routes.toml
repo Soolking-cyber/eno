@@ -641,6 +641,62 @@ owner = "group-5"
 on = true
 methods = ["POST"]
 paths = ["/api/conversations/{id}/offer"]
+# --- Everyday settings of a signed-in person (group J1) ---
+# In the container with the reads above. Each function in scripts/rust-login-everyday.sql wants a live session of the person. Whoever comes with
+# a session about to end is handed on to Next with the whole request (`@eno_rs_to_next`), before anything is read or written. Nothing here sends
+# a notice, a mail or a request of its own. Each group can go back alone: Next writes the same rows.
+[[group]]
+name = "saved-searches"
+owner = "group-j1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/saved-searches"]
+probe = "/api/saved-searches"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+[[group]]
+name = "saved-searches-write"
+owner = "group-j1"
+on = false
+methods = ["POST", "PATCH", "DELETE"]
+paths = ["/api/saved-searches", "/api/saved-searches/{id}"]
+
+# The switches for the weekly mail and for the daily reminder.
+[[group]]
+name = "mail-switches"
+owner = "group-j1"
+on = false
+methods = ["GET", "HEAD", "POST"]
+paths = ["/api/profile/digest-prefs", "/api/profile/reminder-prefs"]
+probe = "/api/profile/digest-prefs"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# The language of notices and mails. The page sends it at every change of language.
+[[group]]
+name = "profile-language"
+owner = "group-j1"
+on = false
+methods = ["POST"]
+paths = ["/api/profile/locale"]
+
+# ⛔ The next two hold secrets: whoever has a device's address can send to it. A device belongs to the account that registered it last.
+[[group]]
+name = "push-browser"
+owner = "group-j1"
+on = false
+methods = ["POST"]
+paths = ["/api/push/subscribe", "/api/push/unsubscribe", "/api/push/subscription"]
+
+# The phones: iPhone and Android.
+[[group]]
+name = "push-app"
+owner = "group-j1"
+on = false
+methods = ["POST"]
+paths = ["/api/push/native-subscribe", "/api/push/native-unsubscribe"]
+
 # --- Partners and AI agents, group 3 ---
 # The description of the sandbox. The sandbox itself signs with a key that this service does not have.
 [[group]]

@@ -4,21 +4,21 @@
 //! with now.
 #![warn(unused, clippy::all, clippy::todo)]
 
-use axum::{Router, extract::Request, http::StatusCode};
+use axum::{Router, extract::Request, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
-use eno_db::{Db, DbError, DbTime, cuid};
+use eno_db::{Db, DbError, cuid};
 use eno_guard::{ApiError, code};
+use eno_session::admin::Own;
 use js_compat::text::trim;
 use serde_json::Value;
-use uuid::Uuid;
 
 use super::push_subscribe::{Refusal, for_profile, read_body, text};
 
-pub fn routes() -> Router<Cx> {
-    for_profile("/api/push/native-subscribe", subscribe)
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    for_profile("/api/push/native-subscribe", to_next, subscribe)
 }
 
-async fn subscribe(db: Db, me: Uuid, request: Request) -> Result<(), Refusal> {
+async fn subscribe(db: Db, me: Own, request: Request) -> Result<(), Refusal> {
     let body = read_body(request).await?;
     let (Some(token), Some(platform)) = (token_of(&body), platform_of(&body)) else {
         return Err(ApiError::new(code!("invalid_token"), StatusCode::BAD_REQUEST).into());
@@ -42,18 +42,14 @@ fn platform_of(body: &Value) -> Option<&'static str> {
         .find(|known| *known == platform)
 }
 
-/// Without `EXCLUDED`, as in `push_subscribe.rs`.
-async fn save(db: &Db, me: Uuid, token: &str, platform: &str) -> Result<(), DbError> {
-    sqlx::query(
-        r#"INSERT INTO "NativePushToken" (id, "profileId", token, platform, "createdAt") VALUES ($1, $2, $3, $4, $5)
-           ON CONFLICT (token) DO UPDATE SET "profileId" = $2, platform = $4"#,
-    )
-    .bind(cuid())
-    .bind(me)
-    .bind(token)
-    .bind(platform)
-    .bind(DbTime::now())
-    .execute(db.one_write())
-    .await?;
+async fn save(db: &Db, me: Own, token: &str, platform: &str) -> Result<(), DbError> {
+    sqlx::query("SELECT public.own_device_save($1, $2, $3, $4, $5)")
+        .bind(me.id)
+        .bind(me.session)
+        .bind(cuid())
+        .bind(token)
+        .bind(platform)
+        .execute(db.one_write())
+        .await?;
     Ok(())
 }

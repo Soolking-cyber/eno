@@ -130,6 +130,12 @@ commit. The words of a message and of an addition go through a function that ask
 `@eno_rs_to_next`: chats with teachers, with a visa case or with the jobs desk, a support thread that staff open, and an offer at a fixed price
 are answered by Next. `/api/conversations/unread` is not a chat: `except` in `rust/routes.toml` keeps it with its own group.
 
+The everyday settings (`saved-searches`, `saved-searches-write`, `mail-switches`, `profile-language`, `push-browser`, `push-app`) are mounted with
+them too, and need no setting of their own. Before the first `on` of any: `scripts/rust-login-everyday.sql`, run as `postgres` after
+`scripts/rust-login-teachers.sql`, whose check of a session it uses, then `role.mjs --apply`. `eno-route.sh` refuses them while nginx has no
+`@eno_rs_to_next`: a browser whose session is about to end is answered by Next. The service never reads the address or the key of a device: it
+hands them to a function that saves them, and Next sends every notice.
+
 What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KEYS=on` beside `NEXT_PUBLIC_APP_URL`; without it the
 routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
 `scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.

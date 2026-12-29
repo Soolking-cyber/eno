@@ -1841,6 +1841,127 @@
    "src/lib/user-blocks.ts": "8ee304bd440258d4"
   }
  },
+ "/api/saved-searches": {
+  "rust": "rust/crates/eno-listings/src/routes/saved_searches.rs",
+  "files": {
+   "src/app/api/saved-searches/route.ts": "9d08a466f049ffda",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/district-query.ts": "09c67d9aeaf41982",
+   "src/lib/multi-facet.ts": "62f8482bed42d7de",
+   "src/lib/rental-homes.ts": "cf62c650a14bd77e",
+   "src/lib/saved-search.ts": "c87568b40a4c1e8b",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/teachers/constants.ts": "5fe37c9e5b26df13",
+   "src/lib/video-filter.ts": "55c21fc9d4d42b87",
+   "src/lib/vnd.ts": "05cefbd85c00ffe0"
+  }
+ },
+ "/api/saved-searches/{id}": {
+  "rust": "rust/crates/eno-listings/src/routes/saved_searches_id.rs",
+  "files": {
+   "src/app/api/saved-searches/[id]/route.ts": "2cb8fb9804324afa",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/profile/digest-prefs": {
+  "rust": "rust/crates/eno-account/src/routes/profile_digest_prefs.rs",
+  "files": {
+   "src/app/api/profile/digest-prefs/route.ts": "9a659a0e30b22392",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/profile/reminder-prefs": {
+  "rust": "rust/crates/eno-account/src/routes/profile_reminder_prefs.rs",
+  "files": {
+   "src/app/api/profile/reminder-prefs/route.ts": "1cca31e0f7d39311",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/profile/locale": {
+  "rust": "rust/crates/eno-account/src/routes/profile_locale.rs",
+  "files": {
+   "src/app/api/profile/locale/route.ts": "eafdba14c42e9277",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/i18n/langs.ts": "e21609049055f5e8",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/push/subscribe": {
+  "rust": "rust/crates/eno-account/src/routes/push_subscribe.rs",
+  "files": {
+   "src/app/api/push/subscribe/route.ts": "9b5cf0af1db56dc9",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/acting-account.ts": "e76226e001f28061",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/push/unsubscribe": {
+  "rust": "rust/crates/eno-account/src/routes/push_unsubscribe.rs",
+  "files": {
+   "src/app/api/push/unsubscribe/route.ts": "506795e06c203b54",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/push/subscription": {
+  "rust": "rust/crates/eno-account/src/routes/push_subscription.rs",
+  "files": {
+   "src/app/api/push/subscription/route.ts": "7e05e25553a2c169",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/push/native-subscribe": {
+  "rust": "rust/crates/eno-account/src/routes/push_native_subscribe.rs",
+  "files": {
+   "src/app/api/push/native-subscribe/route.ts": "13ee4f19812a7d5f",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/push/native-unsubscribe": {
+  "rust": "rust/crates/eno-account/src/routes/push_native_unsubscribe.rs",
+  "files": {
+   "src/app/api/push/native-unsubscribe/route.ts": "b98b8a83aacbbfe2",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
  "/api/v1/sandbox/openapi.json": {"rust":"rust/crates/eno-partner/src/routes/v1_sandbox_openapi_json.rs","files":{"src/app/api/v1/sandbox/openapi.json/route.ts":"232e4becc989827e"}},
  "/api/v1/shop": {
   "rust": "rust/crates/eno-partner/src/routes/v1_shop.rs",

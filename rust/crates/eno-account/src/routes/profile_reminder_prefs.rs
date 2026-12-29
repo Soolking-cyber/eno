@@ -3,7 +3,7 @@
 //! The switch for the daily reminder.
 #![warn(unused, clippy::all, clippy::todo)]
 
-use axum::Router;
+use axum::{Router, response::Response};
 use eno_core::cx::Cx;
 
 use super::profile_digest_prefs::Switch;
@@ -11,10 +11,10 @@ use super::profile_digest_prefs::Switch;
 static DAILY_REMINDER: Switch = Switch {
     path: "/api/profile/reminder-prefs",
     key: "dailyReminderOptIn",
-    is_on: |profile| profile.daily_reminder_opt_in,
-    write: r#"UPDATE "Profile" SET "dailyReminderOptIn" = $2, "updatedAt" = $3 WHERE id = $1"#,
+    name: "daily",
 };
 
-pub fn routes() -> Router<Cx> {
-    DAILY_REMINDER.routes()
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    DAILY_REMINDER.routes(to_next)
 }

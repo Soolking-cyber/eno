@@ -3,19 +3,19 @@
 //! The app signs out. Only the caller's own row goes; a token that is unknown or somebody else's is `ok` as well.
 #![warn(unused, clippy::all, clippy::todo)]
 
-use axum::{Router, extract::Request};
+use axum::{Router, extract::Request, response::Response};
 use eno_core::cx::Cx;
 use eno_db::{Db, DbError};
-use uuid::Uuid;
+use eno_session::admin::Own;
 
 use super::push_native_subscribe::token_of;
 use super::push_subscribe::{Refusal, for_profile, read_body};
 
-pub fn routes() -> Router<Cx> {
-    for_profile("/api/push/native-unsubscribe", unsubscribe)
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    for_profile("/api/push/native-unsubscribe", to_next, unsubscribe)
 }
 
-async fn unsubscribe(db: Db, me: Uuid, request: Request) -> Result<(), Refusal> {
+async fn unsubscribe(db: Db, me: Own, request: Request) -> Result<(), Refusal> {
     let Some(token) = token_of(&read_body(request).await?) else {
         return Ok(());
     };
@@ -26,9 +26,10 @@ async fn unsubscribe(db: Db, me: Uuid, request: Request) -> Result<(), Refusal> 
     Ok(())
 }
 
-async fn remove(db: &Db, me: Uuid, token: &str) -> Result<(), DbError> {
-    sqlx::query(r#"DELETE FROM "NativePushToken" WHERE "profileId" = $1 AND token = $2"#)
-        .bind(me)
+async fn remove(db: &Db, me: Own, token: &str) -> Result<(), DbError> {
+    sqlx::query("SELECT public.own_device_drop($1, $2, $3)")
+        .bind(me.id)
+        .bind(me.session)
         .bind(token)
         .execute(db.one_write())
         .await?;

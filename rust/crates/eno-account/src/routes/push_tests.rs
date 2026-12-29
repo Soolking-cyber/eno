@@ -23,6 +23,7 @@ use eno_fetch::Fetch;
 use js_compat::base64;
 use serde::Deserialize;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
+use uuid::Uuid;
 
 use super::*;
 use crate::routes::{
@@ -32,6 +33,7 @@ use crate::routes::{
 const NOWHERE: &str = "postgresql://nobody@127.0.0.1:1/none";
 const CLOSED: &str = "http://127.0.0.1:1";
 const P: &str = "00000000-0000-4000-8000-00000000abcd";
+const Q: &str = "00000000-0000-4000-8000-00000000abce";
 const FCM: &str = "https://fcm.googleapis.com/fcm/send/";
 const ALL: [&str; 5] = [
     "native-subscribe",
@@ -40,6 +42,11 @@ const ALL: [&str; 5] = [
     "unsubscribe",
     "subscription",
 ];
+
+/// Where a request goes that Next answers.
+fn handed_on() -> Response {
+    StatusCode::MISDIRECTED_REQUEST.into_response()
+}
 
 /// The tests with a database share it.
 static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
@@ -93,7 +100,7 @@ fn cx(database: &str, auth: Option<&str>, next: &str) -> Cx {
 /// Made here, so that no file holds text in the shape of a token.
 fn token(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
-    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub });
+    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub });
     format!(
         "{}.{}.{}",
         part(json!({ "alg": "HS256" })),
@@ -115,11 +122,11 @@ async fn ask(cx: &Cx, mut request: Request) -> (u16, HeaderMap, String) {
     request
         .extensions_mut()
         .insert(ClientIp("203.0.113.9".into()));
-    let all = routes()
-        .merge(push_unsubscribe::routes())
-        .merge(push_subscription::routes())
-        .merge(push_native_subscribe::routes())
-        .merge(push_native_unsubscribe::routes());
+    let all = routes(handed_on)
+        .merge(push_unsubscribe::routes(handed_on))
+        .merge(push_subscription::routes(handed_on))
+        .merge(push_native_subscribe::routes(handed_on))
+        .merge(push_native_unsubscribe::routes(handed_on));
     let answer = Handler::call(any_service(all.with_state(cx.clone())), request, ()).await;
     let (head, body) = answer.into_parts();
     let body = to_bytes(body, 10_000).await.unwrap();
@@ -174,26 +181,21 @@ async fn without_sign_in_or_database() {
     }
 }
 
-/// Only Next ends or refreshes a session, and what it sets reaches the browser with a refusal too.
+/// ⛔ Only Next ends or refreshes a session. It gets the whole request, and nobody was asked anything before.
 #[tokio::test]
-async fn an_ended_session_is_cleared_on_a_401() {
-    let cleared = "sb-127-auth-token=; Path=/; Max-Age=0";
-    let next = server(move || {
-        let set = format!("Set-Cookie: {cleared}\r\n");
-        reply(&set, &json!({ "userId": null }))
-    });
+async fn an_ended_session_goes_to_next() {
     let session = json!({
         "access_token": "old", "refresh_token": "r", "token_type": "bearer", "expires_in": 3600, "expires_at": 1000, "user": { "id": P }
     });
     let session = base64::encode_url(session.to_string().as_bytes());
     let cookie = HeaderValue::try_from(format!("sb-127-auth-token=base64-{session}")).unwrap();
-    let cx = cx(NOWHERE, Some(CLOSED), &next);
+    let cx = cx(NOWHERE, Some(CLOSED), CLOSED);
     for route in ALL {
         let mut asked = request(route, None, "{}");
         asked.headers_mut().insert(header::COOKIE, cookie.clone());
-        let (status, head, _) = ask(&cx, asked).await;
-        assert_eq!(status, 401, "{route}");
-        assert_eq!(head[header::SET_COOKIE], cleared, "{route}");
+        let (status, head, body) = ask(&cx, asked).await;
+        assert_eq!((status, body.as_str()), (421, ""), "{route}");
+        assert!(!head.contains_key(header::SET_COOKIE), "{route}");
     }
 }
 
@@ -288,10 +290,15 @@ impl Case {
 async fn bench() -> (String, PgConnection) {
     let url = std::env::var("AREA_PUSH_1_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not the throwaway database"
     );
-    let connection = PgConnection::connect(&url).await.unwrap();
+    let mut connection = PgConnection::connect(&url).await.unwrap();
+    let signed_in = format!(
+        "INSERT INTO auth.users (id) VALUES ('{P}'), ('{Q}') ON CONFLICT DO NOTHING;
+         INSERT INTO auth.sessions (id, user_id) VALUES ('{P}', '{P}'), ('{Q}', '{Q}') ON CONFLICT DO NOTHING"
+    );
+    run(&mut connection, &signed_in).await;
     (url, connection)
 }
 
@@ -340,6 +347,19 @@ async fn answers_and_rows_as_typescript() {
                 expected = instead;
                 other += 1;
             }
+            // A `sub` that is no uuid names nobody here, and has no session.
+            let nobody = case
+                .sub
+                .as_deref()
+                .is_some_and(|sub| Uuid::try_parse(sub).is_err());
+            if nobody && expected.0 == 200 {
+                expected = (401, r#"{"error":"auth_required"}"#.to_owned());
+                other += 1;
+            }
+            // The same person in capitals, which no auth server writes: a uuid here, another text there.
+            if case.sub.as_deref().is_some_and(|sub| sub.ends_with("ABCD")) {
+                expected.1 = expected.1.replace(r#""mine":false"#, r#""mine":true"#);
+            }
             if (status, &text) != (expected.0, &expected.1) {
                 wrong.push(format!("{line}\n  {status} {text}, not {expected:?}"));
             }
@@ -367,7 +387,7 @@ async fn answers_and_rows_as_typescript() {
 
     // JavaScript reads these; no page or app sends them.
     P.clone_into(&mut asked.lock().unwrap());
-    let long = format!(r#"{{"token":"t"}}{}"#, " ".repeat(MAX_BODY));
+    let long = format!(r#"{{"token":"t"}}{}"#, " ".repeat(JSON_BODY_CAP));
     let deep = format!(r#"{{"x":{}{}}}"#, "[".repeat(200), "]".repeat(200));
     for body in [long, deep, r#"{"x":1e400}"#.to_owned()] {
         for route in ALL {
@@ -404,68 +424,4 @@ async fn a_visitor_who_leaves_is_still_subscribed() {
     .await
     .unwrap();
     assert_eq!(rows, 1);
-}
-
-/// The service's login may use named columns only, and never reads the keys of a browser. What stands in `EXCLUDED` counts as read.
-#[tokio::test]
-#[ignore = "needs a throwaway database"]
-async fn the_rights_of_the_service_are_enough() {
-    const LOGIN: &str = "area_push_1_login";
-    let _alone = ONE_AT_A_TIME.lock().await;
-    let (url, mut admin) = bench().await;
-    let drop_login = format!(
-        "DO $$ BEGIN IF to_regrole('{LOGIN}') IS NOT NULL THEN DROP OWNED BY {LOGIN}; DROP ROLE {LOGIN}; END IF; END $$"
-    );
-    run(&mut admin, &drop_login).await;
-    let head = include_str!("../../tests/fixtures/area-push-1-subscribe.jsonl");
-    let head: Head = serde_json::from_str(head.lines().next().unwrap()).unwrap();
-    run(&mut admin, &head.empty).await;
-    // The two tables as in `grants.toml`. `Profile` belongs to who reads the caller.
-    let rights = format!(
-        r#"CREATE ROLE {LOGIN} LOGIN BYPASSRLS; GRANT USAGE ON SCHEMA public TO {LOGIN};
-           GRANT SELECT, INSERT, UPDATE ON "Profile" TO {LOGIN};
-           GRANT SELECT (endpoint, "profileId"), INSERT (id, "profileId", endpoint, p256dh, auth, "userAgent", "createdAt"),
-             UPDATE ("profileId", p256dh, auth, "userAgent"), DELETE ON "PushSubscription" TO {LOGIN};
-           GRANT SELECT (token, "profileId"), INSERT (id, "profileId", token, platform, "createdAt"),
-             UPDATE ("profileId", platform), DELETE ON "NativePushToken" TO {LOGIN}"#
-    );
-    run(&mut admin, &rights).await;
-    let auth = server(|| reply("", &json!({ "id": P })));
-    let login = url.replace("//postgres@", &format!("//{LOGIN}@"));
-    assert_ne!(login, url);
-    let cx = cx(&login, Some(&auth), CLOSED);
-    let mut wrong = Vec::new();
-    for place in ["new", "theirs"] {
-        let browser =
-            json!({ "endpoint": format!("{FCM}{place}"), "keys": { "p256dh": "p", "auth": "a" } });
-        let app = json!({ "token": place, "platform": "android" });
-        for (route, body) in [
-            ("subscribe", &browser),
-            ("subscription", &browser),
-            ("unsubscribe", &browser),
-            ("native-subscribe", &app),
-            ("native-unsubscribe", &app),
-        ] {
-            let (status, _, text) = ask(&cx, request(route, Some(P), body.to_string())).await;
-            let known = format!(r#"{{"me":"{P}","mine":true,"known":true}}"#);
-            let expected = if route == "subscription" {
-                &known
-            } else {
-                r#"{"ok":true}"#
-            };
-            if (status, text.as_str()) != (200, expected) {
-                wrong.push(format!("{route} {place}: {status} {text}"));
-            }
-        }
-    }
-    assert!(cx.db.shutdown(Duration::from_secs(10)).await);
-    let left = r#"SELECT (SELECT count(*) FROM "PushSubscription") + (SELECT count(*) FROM "NativePushToken")"#;
-    let left: i64 = sqlx::query_scalar(left)
-        .fetch_one(&mut admin)
-        .await
-        .unwrap();
-    run(&mut admin, &drop_login).await;
-    assert!(wrong.is_empty(), "{wrong:#?}");
-    // Of three rows in each table the one taken over is gone again.
-    assert_eq!(left, 4);
 }

@@ -173,6 +173,20 @@ functions = [
   "own_review_vote_set(uuid, uuid, text, integer)",
   "own_school_suggest(uuid, uuid, text, text, text, text, text[], text, text, text)",
   "own_school_report(uuid, uuid, text, boolean, text, text, text, text, text)",
+  # Saved searches, the switches for mails, the language, and the devices that get notices (scripts/rust-login-everyday.sql): a person's own, by
+  # their live session. No right on these tables: no function gives back the address or the key of a device.
+  "own_searches(uuid, uuid)",
+  "own_search_save(uuid, uuid, text, text, text)",
+  "own_search_notify(uuid, uuid, text, boolean)",
+  "own_search_drop(uuid, uuid, text)",
+  "own_mail_switches(uuid, uuid)",
+  "own_mail_switch_set(uuid, uuid, text, boolean)",
+  "own_language_set(uuid, uuid, text)",
+  "own_browser_save(uuid, uuid, text, text, text, text, text)",
+  "own_browser_drop(uuid, uuid, text)",
+  "own_browser(uuid, uuid, text)",
+  "own_device_save(uuid, uuid, text, text, text)",
+  "own_device_drop(uuid, uuid, text)",
   # new-apple (scripts/rust-login-timers-2.sql): status and price of the new goods of three shops eno runs, and of nothing else.
   "new_goods_links(text)",
   "new_goods_sold(text[])",

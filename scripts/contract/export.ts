@@ -491,6 +491,10 @@ const READS: Record<string, string[]> = {
   'saved-listings-write': [], 'notifications-read': [], 'notifications-delete': [], 'feedback': [], 'price-alerts': [], 'consent': [],
   'typing': [], 'conversation-hide': [], 'message-unsend': [], 'offer-answer': [], 'message-send': [], 'thread-read': ['small-lists.json', 'taxonomy.json'], 'chat-begin': ['small-lists.json', 'taxonomy.json'], 'reactions': ['small-lists.json'], 'report-supplement': [],
   'report': ['dispute-copy.json', 'reported-content.json', 'i18n.json'], 'report-appeal': ['dispute-copy.json'],
+  // Everyday settings of a signed-in person.
+  'saved-searches': ['district-words.json', 'i18n.json', 'listings-districts.json', 'taxonomy.json'],
+  'saved-searches-write': ['district-words.json', 'i18n.json', 'listings-districts.json', 'taxonomy.json'],
+  'mail-switches': [], 'profile-language': ['i18n.json'], 'push-browser': [], 'push-app': [],
   // Teachers, schools and the search of the assistants.
   'ask': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
   'schools-state': [], 'schools-own': [], 'schools-write': ['publish-words.json'],

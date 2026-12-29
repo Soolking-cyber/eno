@@ -181,6 +181,17 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/teachers/cv': { route: 'api/teachers/cv', rust: `${TEACHERS}/cv.rs`, only: [...WHO, ...SHARED, 'src/lib/teachers/cv-store.ts'] },
   '/api/teachers/video': { route: 'api/teachers/video', rust: `${TEACHERS}/video.rs`, only: [...WHO, ...SHARED, 'src/lib/teachers/video-store.ts'] },
   '/api/teachers/me/video': { route: 'api/teachers/me/video', rust: `${TEACHERS}/me_video.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/teachers/video-store.ts'] },
+  // Everyday settings of a signed-in person.
+  '/api/saved-searches': { route: 'api/saved-searches', rust: `${LISTINGS}/saved_searches.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['district-query', 'multi-facet', 'rental-homes', 'saved-search', 'teachers/constants', 'video-filter', 'vnd'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/saved-searches/{id}': { route: 'api/saved-searches/[id]', rust: `${LISTINGS}/saved_searches_id.rs`, only: [...WHO, 'src/lib/api/handler.ts'] },
+  '/api/profile/digest-prefs': { route: 'api/profile/digest-prefs', rust: `${CRATES}/eno-account/src/routes/profile_digest_prefs.rs`, only: [...WHO, 'src/lib/api/handler.ts'] },
+  '/api/profile/reminder-prefs': { route: 'api/profile/reminder-prefs', rust: `${CRATES}/eno-account/src/routes/profile_reminder_prefs.rs`, only: [...WHO, 'src/lib/api/handler.ts'] },
+  '/api/profile/locale': { route: 'api/profile/locale', rust: `${CRATES}/eno-account/src/routes/profile_locale.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/i18n/langs.ts'] },
+  '/api/push/subscribe': { route: 'api/push/subscribe', rust: `${CRATES}/eno-account/src/routes/push_subscribe.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/api/acting-account.ts', 'src/lib/ssrf.ts'] },
+  '/api/push/unsubscribe': { route: 'api/push/unsubscribe', rust: `${CRATES}/eno-account/src/routes/push_unsubscribe.rs`, only: [...WHO, 'src/lib/api/handler.ts'] },
+  '/api/push/subscription': { route: 'api/push/subscription', rust: `${CRATES}/eno-account/src/routes/push_subscription.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/ssrf.ts'] },
+  '/api/push/native-subscribe': { route: 'api/push/native-subscribe', rust: `${CRATES}/eno-account/src/routes/push_native_subscribe.rs`, only: [...WHO, 'src/lib/api/handler.ts'] },
+  '/api/push/native-unsubscribe': { route: 'api/push/native-unsubscribe', rust: `${CRATES}/eno-account/src/routes/push_native_unsubscribe.rs`, only: [...WHO, 'src/lib/api/handler.ts'] },
   // Steps of a sign-in that make no session.
   '/api/auth/native-config': { route: 'api/auth/native-config', rust: `${AUTH}/native_config.rs` },
   '/api/auth/carry': { route: 'api/auth/carry', rust: `${AUTH}/carry.rs`, only: CARRY },

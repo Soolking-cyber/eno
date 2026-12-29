@@ -1,36 +1,43 @@
 //! `src/app/api/profile/locale/route.ts`; unit `area:profile#1`, note `area-profile-1.md`.
 //!
 //! The language a person has chosen, so that notices and mails come in it. The page sends it at every change of language and waits for nothing;
-//! a guest gets 401.
+//! a guest gets 401. So does a session that has ended, for which TypeScript still writes until its token ends.
 #![warn(unused, clippy::all, clippy::todo)]
 
 use axum::{
     Router,
     extract::{Request, State},
+    response::Response,
 };
 use eno_base::i18n_langs::LANGS;
-use eno_core::cx::{Cx, Error};
-use eno_db::{Db, DbError, DbTime};
-use eno_guard::{ApiError, code, exports, read_json_within};
+use eno_core::cx::Cx;
+use eno_db::{Db, DbError};
+use eno_guard::{ApiError, JSON_BODY_CAP, code, exports, read_json_within};
+use eno_session::admin::Own;
 use js_compat::text::trim;
 use serde_json::{Value, json};
 use uuid::Uuid;
 
-use super::profile::{Auth, Refusal, answered, bad, has_no_text, one_row};
+use super::profile::{Auth, Refusal, answered, bad, has_no_text};
 
 const PATH: &str = "/api/profile/locale";
-/// `DEFAULT_JSON_CAP` of `route()`.
-const MAX_BODY: usize = 64 * 1024;
 
-pub fn routes() -> Router<Cx> {
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
     let auth = Auth::default();
     let post = move |State(cx): State<Cx>, request: Request| {
         let auth = auth.clone();
         async move {
-            answered(&cx, &auth, PATH, request, async |caller, request| {
+            let next = Some(to_next);
+            answered(&cx, &auth, PATH, next, request, async |caller, request| {
                 // The token alone, without the auth server: this is asked often and opens nothing.
                 let me = caller.profile_id().await.filter(|me| !me.is_empty());
-                save_locale(&cx.db, me.ok_or(ApiError::auth_required())?, request).await
+                let me = me.and_then(|me| Uuid::try_parse(me).ok());
+                let me = Own {
+                    id: me.ok_or(ApiError::auth_required())?,
+                    session: caller.session().await,
+                };
+                save_locale(&cx.db, me, request).await
             })
             .await
         }
@@ -38,8 +45,8 @@ pub fn routes() -> Router<Cx> {
     Router::new().route(PATH, exports().post(post).done())
 }
 
-async fn save_locale(db: &Db, me: &str, request: Request) -> Result<Value, Refusal> {
-    let body = read_json_within(request, MAX_BODY).await;
+async fn save_locale(db: &Db, me: Own, request: Request) -> Result<Value, Refusal> {
+    let body = read_json_within(request, JSON_BODY_CAP).await;
     let body = body.map_err(|fault| fault.or(code!("bad_request")))?;
     let fields = body.as_object().ok_or(ApiError::bad_request())?;
     let locale = fields.get("locale").filter(|value| !value.is_null());
@@ -50,29 +57,18 @@ async fn save_locale(db: &Db, me: &str, request: Request) -> Result<Value, Refus
         LANGS.iter().map(|l| l.as_str()).find(|code| *code == sent)
     };
     let locale = locale.and_then(known).ok_or(bad(code!("invalid_locale")))?;
-    let me = Uuid::parse_str(me)
-        .map_err(|_| Refusal::Fault(Error::Other("a token for no profile".to_owned())))?;
     let own = db.clone();
-    db.run_to_end(async move { keep(&own, me, locale).await })
-        .await?;
+    let kept = db.run_to_end(async move { keep(&own, me, locale).await });
+    if !kept.await? {
+        return Err(ApiError::auth_required().into());
+    }
     Ok(json!({ "ok": true }))
 }
 
-/// Writes only what changed. A write that fails is logged: the page keeps the language by itself.
-async fn keep(db: &Db, me: Uuid, locale: &'static str) -> Result<(), DbError> {
-    let now: Option<Option<String>> =
-        sqlx::query_scalar(r#"SELECT locale FROM "Profile" WHERE id = $1"#)
-            .bind(me)
-            .fetch_optional(db)
-            .await?;
-    if now.is_none_or(|now| now.as_deref() == Some(locale)) {
-        return Ok(());
-    }
-    let write = r#"UPDATE "Profile" SET locale = $2, "updatedAt" = $3 WHERE id = $1"#;
-    let write = sqlx::query(write).bind(me).bind(locale);
-    let done = write.bind(DbTime::now()).execute(db.one_write()).await;
-    if let Err(error) = done.map_err(DbError::from).and_then(one_row) {
-        tracing::error!(op = "profile.saveLocale", %error, "a language was not kept");
-    }
-    Ok(())
+/// Writes only what changed. False: the session has ended. A write that fails is a 500 here; TypeScript logs it and says `ok`. The page looks at
+/// neither.
+async fn keep(db: &Db, me: Own, locale: &'static str) -> Result<bool, DbError> {
+    let kept = sqlx::query_scalar("SELECT public.own_language_set($1, $2, $3)");
+    let kept = kept.bind(me.id).bind(me.session).bind(locale);
+    Ok(kept.fetch_one(db.one_write()).await?)
 }

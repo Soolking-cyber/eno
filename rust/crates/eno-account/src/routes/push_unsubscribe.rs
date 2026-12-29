@@ -3,18 +3,18 @@
 //! A browser no longer wants notices. Only the caller's own row goes; an endpoint that is unknown or somebody else's is `ok` as well.
 #![warn(unused, clippy::all, clippy::todo)]
 
-use axum::{Router, extract::Request};
+use axum::{Router, extract::Request, response::Response};
 use eno_core::cx::Cx;
 use eno_db::{Db, DbError};
-use uuid::Uuid;
+use eno_session::admin::Own;
 
 use super::push_subscribe::{Refusal, for_profile, read_body, text};
 
-pub fn routes() -> Router<Cx> {
-    for_profile("/api/push/unsubscribe", unsubscribe)
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    for_profile("/api/push/unsubscribe", to_next, unsubscribe)
 }
 
-async fn unsubscribe(db: Db, me: Uuid, request: Request) -> Result<(), Refusal> {
+async fn unsubscribe(db: Db, me: Own, request: Request) -> Result<(), Refusal> {
     let body = read_body(request).await?;
     let Some(endpoint) = text(body.get("endpoint")).filter(|endpoint| !endpoint.is_empty()) else {
         return Ok(());
@@ -26,10 +26,11 @@ async fn unsubscribe(db: Db, me: Uuid, request: Request) -> Result<(), Refusal> 
     Ok(())
 }
 
-async fn remove(db: &Db, me: Uuid, endpoint: &str) -> Result<(), DbError> {
-    sqlx::query(r#"DELETE FROM "PushSubscription" WHERE endpoint = $1 AND "profileId" = $2"#)
+async fn remove(db: &Db, me: Own, endpoint: &str) -> Result<(), DbError> {
+    sqlx::query("SELECT public.own_browser_drop($1, $2, $3)")
+        .bind(me.id)
+        .bind(me.session)
         .bind(endpoint)
-        .bind(me)
         .execute(db.one_write())
         .await?;
     Ok(())

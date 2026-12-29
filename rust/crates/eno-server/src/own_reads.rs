@@ -1,5 +1,5 @@
 //! What a signed-in person reads about themselves: the bell, the inbox and its number, the account, the dashboard, the saved listings. And the
-//! first of what they write: saving a listing, the bell, the price alerts, a word to eno, the choice in the cookie card, a chat but
+//! first of what they write: saving a listing or a search, the devices that get notices, the language, the bell, the price alerts, a word to eno, the choice in the cookie card, a chat but
 //! not its beginning, a report.
 //!
 //! A session stays with Next: who asks is said by `eno_session::admin::Caller`, once for each request. Of a person nothing stays in memory
@@ -114,6 +114,8 @@ impl OwnReads {
     pub(crate) fn routes(self, db: &Db) -> Router {
         use eno_account::routes::{
             consent, dashboard, feedback, me, notifications, notifications_id, notifications_read,
+            profile_digest_prefs, profile_locale, profile_reminder_prefs, push_native_subscribe,
+            push_native_unsubscribe, push_subscribe, push_subscription, push_unsubscribe,
         };
         use eno_chat::routes::{
             conversations, conversations_id, conversations_id_messages,
@@ -121,7 +123,9 @@ impl OwnReads {
             conversations_unread, messages_id_reactions, report, report_appeal,
             reports_id_supplement,
         };
-        use eno_listings::routes::{saved_listings, saved_listings_price_alerts};
+        use eno_listings::routes::{
+            saved_listings, saved_listings_price_alerts, saved_searches, saved_searches_id,
+        };
 
         // Anywhere else it answers 204 and records nothing, and a choice that nobody recorded cannot be made good.
         let live = self.config.get("NODE_ENV") == Some("production");
@@ -163,6 +167,16 @@ impl OwnReads {
             .merge(dashboard::routes())
             .merge(saved_listings::routes())
             .merge(saved_listings_price_alerts::routes())
+            .merge(saved_searches::routes(to_next))
+            .merge(saved_searches_id::routes(to_next))
+            .merge(profile_digest_prefs::routes(to_next))
+            .merge(profile_reminder_prefs::routes(to_next))
+            .merge(profile_locale::routes(to_next))
+            .merge(push_subscribe::routes(to_next))
+            .merge(push_unsubscribe::routes(to_next))
+            .merge(push_subscription::routes(to_next))
+            .merge(push_native_subscribe::routes(to_next))
+            .merge(push_native_unsubscribe::routes(to_next))
             .merge(feedback::posts())
             .merge(conversations_id::routes(to_next))
             .merge(conversations_id_messages::routes(to_next))

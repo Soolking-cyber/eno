@@ -7,69 +7,92 @@
 use axum::{
     Router,
     extract::{Request, State},
+    response::Response,
 };
 use eno_core::cx::Cx;
-use eno_db::{Db, DbError, DbTime};
-use eno_guard::{code, exports};
-use eno_session::admin::Profile;
+use eno_db::{Db, DbError};
+use eno_guard::{JSON_BODY_CAP, code, exports, read_json_within};
+use eno_session::admin::Own;
 use serde_json::{Value, json};
-use uuid::Uuid;
 
-use super::profile::{Asked, Auth, Refusal, bad, for_profile, one_row, read_body};
+use super::profile::{Auth, Refusal, bad, for_own};
 
 pub(super) struct Switch {
     pub path: &'static str,
     /// Its name in the body and in the answer.
     pub key: &'static str,
-    pub is_on: fn(&Profile) -> bool,
-    /// `$1` the profile, `$2` the switch, `$3` the time.
-    pub write: &'static str,
+    /// Its name in `own_mail_switches` and `own_mail_switch_set`.
+    pub name: &'static str,
 }
 
 static WEEKLY_DIGEST: Switch = Switch {
     path: "/api/profile/digest-prefs",
     key: "weeklyDigestOptIn",
-    is_on: |profile| profile.weekly_digest_opt_in,
-    write: r#"UPDATE "Profile" SET "weeklyDigestOptIn" = $2, "updatedAt" = $3 WHERE id = $1"#,
+    name: "weekly",
 };
 
-pub fn routes() -> Router<Cx> {
-    WEEKLY_DIGEST.routes()
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    WEEKLY_DIGEST.routes(to_next)
 }
 
 impl Switch {
-    pub(super) fn routes(&'static self) -> Router<Cx> {
+    pub(super) fn routes(&'static self, to_next: fn() -> Response) -> Router<Cx> {
         let auth = Auth::default();
         let own = auth.clone();
         let get = move |State(cx): State<Cx>, request: Request| {
             let auth = own.clone();
-            async move { for_profile(cx, &auth, self.path, request, |asked| self.read(asked)).await }
+            async move {
+                let read = |db, me, _| self.read(db, me);
+                for_own(cx, &auth, self.path, to_next, request, read).await
+            }
         };
         let post = move |State(cx): State<Cx>, request: Request| {
             let auth = auth.clone();
-            async move { for_profile(cx, &auth, self.path, request, |asked| self.set(asked)).await }
+            async move {
+                let set = |db, me, request| self.set(db, me, request);
+                for_own(cx, &auth, self.path, to_next, request, set).await
+            }
         };
         Router::new().route(self.path, exports().get(get).post(post).done())
     }
 
-    async fn read(&self, asked: Asked) -> Result<Value, Refusal> {
-        Ok(json!({ self.key: (self.is_on)(&asked.profile) }))
+    async fn read(&self, db: Db, me: Own) -> Result<Value, Refusal> {
+        let switches: (bool, bool) =
+            sqlx::query_as("SELECT weekly, daily FROM public.own_mail_switches($1, $2)")
+                .bind(me.id)
+                .bind(me.session)
+                .fetch_one(&db)
+                .await
+                .map_err(DbError::from)?;
+        let on = if self.name == "weekly" {
+            switches.0
+        } else {
+            switches.1
+        };
+        Ok(json!({ self.key: on }))
     }
 
-    async fn set(&'static self, asked: Asked) -> Result<Value, Refusal> {
-        let body = read_body(asked.request).await?;
+    async fn set(&'static self, db: Db, me: Own, request: Request) -> Result<Value, Refusal> {
+        let body = read_json_within(request, JSON_BODY_CAP).await;
+        // Whatever the content type. A bare `null` is refused too.
+        let body = body.ok().filter(|body| !body.is_null());
+        let body = body.ok_or(Refusal::InvalidBody)?;
         let on = body.get(self.key).and_then(Value::as_bool);
         let on = on.ok_or(bad(code!("invalid")))?;
-        let (db, me) = (asked.cx.db, asked.profile.id);
         let own = db.clone();
         db.run_to_end(async move { self.save(&own, me, on).await })
             .await?;
         Ok(json!({ "ok": true, self.key: on }))
     }
 
-    async fn save(&self, db: &Db, me: Uuid, on: bool) -> Result<(), DbError> {
-        let write = sqlx::query(self.write).bind(me).bind(on);
-        let done = write.bind(DbTime::now()).execute(db.one_write()).await?;
-        one_row(done)
+    async fn save(&self, db: &Db, me: Own, on: bool) -> Result<(), DbError> {
+        let write = sqlx::query_scalar("SELECT public.own_mail_switch_set($1, $2, $3, $4)");
+        let write = write.bind(me.id).bind(me.session).bind(self.name).bind(on);
+        // Prisma's `update`: a row that is not there is an error.
+        if !write.fetch_one(db.one_write()).await? {
+            return Err(sqlx::Error::RowNotFound.into());
+        }
+        Ok(())
     }
 }

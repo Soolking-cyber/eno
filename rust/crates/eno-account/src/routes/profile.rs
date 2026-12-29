@@ -30,7 +30,7 @@ use eno_core::{
 use eno_db::{BoxFuture, Db, DbError, DbErrorKind, DbTime, Window};
 use eno_guard::{ApiError, ClientIp, ErrorCode, Json, code, exports, read_json_within};
 use eno_listings::seller_pdp_refresh::{ProfilePicture, refresh_shop_picture_pdps};
-use eno_session::admin::{Caller, PhoneCredit, Profile, put_set_cookies};
+use eno_session::admin::{Caller, Own, PhoneCredit, Profile, put_set_cookies};
 use eno_trust::trust::record_phone_verified;
 use js_compat::{
     text::{trim, utf16_len},
@@ -304,25 +304,59 @@ pub(super) async fn for_profile<F>(
 where
     F: Future<Output = Result<Value, Refusal>>,
 {
-    answered(&cx.clone(), auth, path, request, async |caller, request| {
-        let profile = caller.profile().await.map_err(Refusal::Fault)?;
-        let profile = profile.ok_or(ApiError::auth_required())?;
-        work(Asked {
-            cx,
-            caller,
-            profile,
-            request,
-        })
-        .await
+    answered(
+        &cx.clone(),
+        auth,
+        path,
+        None,
+        request,
+        async |caller, request| {
+            let profile = caller.profile().await.map_err(Refusal::Fault)?;
+            let profile = profile.ok_or(ApiError::auth_required())?;
+            work(Asked {
+                cx,
+                caller,
+                profile,
+                request,
+            })
+            .await
+        },
+    )
+    .await
+}
+
+/// The same for a route that knows of the person only who they are and with which session they ask. ⛔ A session about to end goes to Next with
+/// the whole request before anything else, for Next refreshes it.
+pub(super) async fn for_own<F>(
+    cx: Cx,
+    auth: &Auth,
+    path: &'static str,
+    to_next: fn() -> Response,
+    request: Request,
+    work: impl FnOnce(Db, Own, Request) -> F,
+) -> Response
+where
+    F: Future<Output = Result<Value, Refusal>>,
+{
+    let next = Some(to_next);
+    answered(&cx, auth, path, next, request, async |caller, request| {
+        let account = caller.account().await.map_err(Refusal::Fault)?;
+        let me = Own {
+            id: account.ok_or(ApiError::auth_required())?.id,
+            session: caller.session_id().await,
+        };
+        work(cx.db.clone(), me, request).await
     })
     .await
 }
 
-/// `route()` around `work`: its answer or its refusal, with the cookies of a session that Next had to refresh.
+/// `route()` around `work`: its answer or its refusal, with the cookies of a session that Next had to refresh. With `to_next` Next gets such a
+/// request instead.
 pub(super) async fn answered(
     cx: &Cx,
     auth: &Auth,
     path: &'static str,
+    to_next: Option<fn() -> Response>,
     request: Request,
     work: impl AsyncFnOnce(Arc<Caller>, Request) -> Result<Value, Refusal>,
 ) -> Response {
@@ -336,6 +370,9 @@ pub(super) async fn answered(
     // No sign-in record here: until sign-in moves, only Next writes it.
     let caller = Caller::new(cx, http, request.headers(), visitor)
         .with_credit(Arc::new(Credit(cx.db.clone())));
+    if let Some(to_next) = to_next.filter(|_| caller.needs_a_refresh()) {
+        return to_next();
+    }
     let caller = Arc::new(caller);
     let method = request.method().clone();
     let mut answer = match work(caller.clone(), request).await {

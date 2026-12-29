@@ -209,7 +209,7 @@ gives_answer(){   # $1 = group, $2 = port
 
 # Rust hands some callers of these addresses on to Next. Without the location nginx answers them with 500, which no probe sees.
 can_hand_on(){   # $1 = the map, $2 = the group
-  grep -E "^  # route $2 /(ask |api/(v1/|mcp |conversations/[^ ]+/messages |conversations/\{id\} GET |conversations POST))" "$1" | grep -qvE 'openapi.json|/api/v1/status ' || return 0
+  grep -E "^  # route $2 /(ask |api/(v1/|mcp |conversations/[^ ]+/messages |conversations/\{id\} GET |conversations POST|saved-searches|profile/(digest-prefs|reminder-prefs|locale) |push/))" "$1" | grep -qvE 'openapi.json|/api/v1/status ' || return 0
   ${ENO_ROUTE_NGINX:-nginx} -T > "$WORK/nginx" 2>/dev/null && grep -q '^ *location @eno_rs_to_next {' "$WORK/nginx" \
     || { warn "nginx has no location @eno_rs_to_next: install eno-rs-location.conf first"; return 1; }
 }

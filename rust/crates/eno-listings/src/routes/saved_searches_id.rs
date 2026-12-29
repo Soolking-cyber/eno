@@ -12,19 +12,24 @@ use axum::{
 use eno_core::cx::Cx;
 use eno_db::{Db, DbError};
 use eno_guard::{ApiError, Json, code, exports};
-use eno_session::admin::Caller;
+use eno_session::admin::{Caller, Own};
 use serde_json::{Value, json};
-use uuid::Uuid;
 
-use super::saved_searches::{Asked, Auth, Failure, body_of, caller, finished, signed_in};
+use super::saved_searches::{
+    Asked, Auth, Failure, body_of, caller, ends_soon, finished, signed_in,
+};
 
-pub fn routes() -> Router<Cx> {
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
     let auth = Auth::default();
     let for_patch = auth.clone();
     let delete = async move |State(cx): State<Cx>,
                              id: Result<Path<String>, PathRejection>,
                              request: Request| {
         let caller = caller(&cx, &auth, &request);
+        if ends_soon(caller.as_ref()) {
+            return to_next();
+        }
         let asked = Asked::of(&request);
         let id = known(id);
         let answer = remove(&cx.db, caller.as_ref(), id).await;
@@ -34,6 +39,9 @@ pub fn routes() -> Router<Cx> {
                             id: Result<Path<String>, PathRejection>,
                             request: Request| {
         let caller = caller(&cx, &for_patch, &request);
+        if ends_soon(caller.as_ref()) {
+            return to_next();
+        }
         let asked = Asked::of(&request);
         let id = known(id);
         let answer = set_notify(&cx.db, caller.as_ref(), id, request).await;
@@ -43,8 +51,8 @@ pub fn routes() -> Router<Cx> {
     Router::new().route("/api/saved-searches/{id}", route)
 }
 
-fn done(rows: u64) -> Response {
-    Json(json!({ "ok": rows > 0 })).into_response()
+fn done(found: bool) -> Response {
+    Json(json!({ "ok": found })).into_response()
 }
 
 /// The id in the address. None where it is no text, and with a NUL (DECISIONS-2 27): no row has such an id.
@@ -56,21 +64,18 @@ fn known(id: Result<Path<String>, PathRejection>) -> Option<String> {
 async fn remove(db: &Db, caller: Option<&Caller>, id: Option<String>) -> Result<Response, Failure> {
     let me = signed_in(caller).await?;
     let Some(id) = id else {
-        return Ok(done(0));
+        return Ok(done(false));
     };
     // It goes on if the visitor leaves.
     let own = db.clone();
-    let rows = db.run_to_end(async move { delete_row(&own, me, &id).await });
-    Ok(done(rows.await?))
+    let found = db.run_to_end(async move { delete_row(&own, me, &id).await });
+    Ok(done(found.await?))
 }
 
-async fn delete_row(db: &Db, me: Uuid, id: &str) -> Result<u64, DbError> {
-    let gone = sqlx::query(r#"DELETE FROM "SavedSearch" WHERE id = $1 AND "profileId" = $2"#)
-        .bind(id)
-        .bind(me)
-        .execute(db.one_write())
-        .await?;
-    Ok(gone.rows_affected())
+async fn delete_row(db: &Db, me: Own, id: &str) -> Result<bool, DbError> {
+    let gone = sqlx::query_scalar("SELECT public.own_search_drop($1, $2, $3)");
+    let gone = gone.bind(me.id).bind(me.session).bind(id);
+    Ok(gone.fetch_one(db.one_write()).await?)
 }
 
 /// The last alert's time stays: turning alerts on again brings what was listed meanwhile.
@@ -86,20 +91,15 @@ async fn set_notify(
         return Err(ApiError::new(code!("invalid"), axum::http::StatusCode::BAD_REQUEST).into());
     };
     let Some(id) = id else {
-        return Ok(done(0));
+        return Ok(done(false));
     };
     let own = db.clone();
-    let rows = db.run_to_end(async move { write_notify(&own, me, &id, notify).await });
-    Ok(done(rows.await?))
+    let found = db.run_to_end(async move { write_notify(&own, me, &id, notify).await });
+    Ok(done(found.await?))
 }
 
-async fn write_notify(db: &Db, me: Uuid, id: &str, notify: bool) -> Result<u64, DbError> {
-    let written =
-        sqlx::query(r#"UPDATE "SavedSearch" SET notify = $3 WHERE id = $1 AND "profileId" = $2"#)
-            .bind(id)
-            .bind(me)
-            .bind(notify)
-            .execute(db.one_write())
-            .await?;
-    Ok(written.rows_affected())
+async fn write_notify(db: &Db, me: Own, id: &str, notify: bool) -> Result<bool, DbError> {
+    let written = sqlx::query_scalar("SELECT public.own_search_notify($1, $2, $3, $4)");
+    let written = written.bind(me.id).bind(me.session).bind(id).bind(notify);
+    Ok(written.fetch_one(db.one_write()).await?)
 }
