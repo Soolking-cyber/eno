@@ -438,7 +438,11 @@ async fn next_is_away(on: &Router, next: &Next) {
 
 /// An hour's worth for each shop, whatever its keys, and a record of what each listing was.
 async fn not_too_many(on: &Router) {
-    let fell = |id: &str| format!("SELECT jsonb_agg(jsonb_build_array(shop, was, became) ORDER BY id) AS fell FROM listing_down WHERE listing = '{id}'");
+    let fell = |id: &str| {
+        format!(
+            "SELECT jsonb_agg(jsonb_build_array(shop, was, became) ORDER BY id) AS fell FROM listing_down WHERE listing = '{id}'"
+        )
+    };
     let each = json!([
         ["down-shop", "active", "sold"],
         ["down-shop", "sold", "hidden"],
@@ -456,7 +460,8 @@ async fn not_too_many(on: &Router) {
     assert_eq!(say(on, "down-c", "sold").await.0, 200);
     notes().await;
     let before = row("down-c").await;
-    let report = r#"INSERT INTO "Report" (id, "listingId", reason) VALUES ('down-r', 'down-c', 'x')"#;
+    let report =
+        r#"INSERT INTO "Report" (id, "listingId", reason) VALUES ('down-r', 'down-c', 'x')"#;
     for (status, body) in [
         say(on, "down-c", "hidden").await,
         delete(on, "down-c").await,
@@ -471,6 +476,8 @@ async fn not_too_many(on: &Router) {
     assert_eq!((row("down-c").await, notes().await), (before, json!([])));
     // The same again is no change.
     assert_eq!(say(on, "down-c", "sold").await.0, 200);
+    run(r#"UPDATE "Listing" SET status = 'hidden' WHERE id = 'down-c'"#).await;
+    assert_eq!(say(on, "down-c", "hidden").await.0, 200);
     notes().await;
     run("DELETE FROM listing_down").await;
 }
