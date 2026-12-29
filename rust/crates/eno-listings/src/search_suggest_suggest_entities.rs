@@ -30,6 +30,7 @@ use tokio::time::Instant;
 use crate::feed_query::{FeedOptions, Feeds};
 use crate::keyword_rank::Rankable;
 use crate::model_pages::MODEL_LINEAGE;
+use crate::question::Mark;
 use crate::search_suggest_aisle_db::{SCOPE_MAX_IN_FLIGHT, count_aisles, is_statement_timeout};
 
 // ---- the SQL of a filter ----
@@ -207,6 +208,15 @@ where
         (at.elapsed() < self.ttl).then(|| read.clone())
     }
 
+    fn put(&self, key: K, read: Read<T>) {
+        let mut entries = lock(&self.entries);
+        entries.retain(|_, (at, _)| at.elapsed() < self.ttl);
+        if entries.len() >= CACHE_MAX {
+            entries.shift_remove_index(0);
+        }
+        entries.insert(key, (Instant::now(), read));
+    }
+
     /// Starts `work` in a task of its own and remembers it under `key`.
     fn start<F>(&self, cx: &Cx, key: K, work: F) -> Read<T>
     where
@@ -214,13 +224,7 @@ where
     {
         let (send, receive) = oneshot::channel();
         let read = receive.shared();
-        {
-            let mut entries = lock(&self.entries);
-            if entries.len() >= CACHE_MAX {
-                entries.shift_remove_index(0);
-            }
-            entries.insert(key.clone(), (Instant::now(), read.clone()));
-        }
+        self.put(key.clone(), read.clone());
         let mut forget = Forget {
             entries: Arc::clone(&self.entries),
             key: Some(key),
@@ -250,7 +254,7 @@ pub async fn settled<T: Clone>(
 #[derive(Debug)]
 pub struct Entities {
     lines: Memo<String, Option<LineStats>>,
-    scopes: Memo<ListingWhere, Vec<ScopeGroup>>,
+    scopes: Memo<Mark, Vec<ScopeGroup>>,
     aisle: Arc<Semaphore>,
 }
 
@@ -335,12 +339,13 @@ impl Entities {
 
     /// `scopeGroups`: the aisle counts of `filter`. None when two counts are under way already.
     pub fn scope_groups(&self, cx: &Cx, filter: &ListingWhere) -> Option<Read<Vec<ScopeGroup>>> {
-        if let Some(read) = self.scopes.hit(filter) {
+        let key = Mark::of(filter);
+        if let Some(read) = self.scopes.hit(&key) {
             return Some(read);
         }
         let place = Arc::clone(&self.aisle).try_acquire_owned().ok()?;
         let (db, of) = (cx.db.clone(), filter.clone());
-        Some(self.scopes.start(cx, filter.clone(), async move {
+        Some(self.scopes.start(cx, key, async move {
             let _place = place;
             match count_aisles(&db, of).await {
                 Ok(groups) => Ok(groups),

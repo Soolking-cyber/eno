@@ -82,6 +82,12 @@ async fn one_ranking_serves_a_search_for_fifteen_minutes() {
     tokio::time::advance(std::time::Duration::from_millis(1)).await;
     ranker.keyword_rank(args("iphone", &where_)).await;
     assert_eq!(rank_reads(&fake), 4);
+    // What is older than that goes with the next new one.
+    ranker.keyword_rank(args("honda", &where_)).await;
+    assert_eq!(ranker.memo.lock().unwrap().cache.len(), 2);
+    tokio::time::advance(RANKED_SET_TTL).await;
+    ranker.keyword_rank(args("vespa", &where_)).await;
+    assert_eq!(ranker.memo.lock().unwrap().cache.len(), 1);
 }
 
 #[tokio::test]

@@ -472,6 +472,13 @@ async fn the_memo_is_shared_timed_bounded_and_skipped_when_fresh() {
     ask(all_of(), seats(true, false)).await.unwrap();
     assert!(!source.queries().is_empty());
     assert_eq!(window.memo.lock().unwrap().len(), WINDOW_CACHE_MAX);
+
+    // What is older than its minute goes with the next new one.
+    for entry in window.memo.lock().unwrap().values_mut() {
+        entry.at -= WINDOW_TTL;
+    }
+    ask(other(101), plain).await.unwrap();
+    assert_eq!(window.memo.lock().unwrap().len(), 1);
 }
 
 #[tokio::test]

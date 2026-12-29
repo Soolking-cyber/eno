@@ -419,27 +419,20 @@ impl Sum {
     }
 }
 
-/// `priced`: what has a price, or else what has none, so that one free item does not hide what the others start at.
+/// What has a price and what has none are groups of their own, so that one free item does not hide what the others start at. TypeScript
+/// asks twice; one question reads the rows once and holds one place of the pool.
 async fn groups(
     feeds: &Feeds,
     memo: &RequestMemo,
     filters: &[ListingWhere],
-    priced: bool,
 ) -> Result<Vec<Group>, FeedError> {
-    let zero = Scalar::Number(0.0.into());
-    let price = if priced {
-        Test::Above(zero)
-    } else {
-        Test::AtMost(zero)
-    };
-    let price = ListingWhere::Is(Column::Price, price);
-    let filter = scoped(feeds, memo, filters, [price]).await?;
+    let filter = scoped(feeds, memo, filters, []).await?;
     let mut sql = QueryBuilder::new(
         r#"SELECT l.lat, l.lng, l.city, l.district, l."subcategorySlug" AS subcategory, l."listingType" AS listing_type, l.currency,
  l."priceUnit" AS unit, count(*) AS n, min(l.price) AS low, max(l.price) AS high, min(l.id) AS id FROM "Listing" l WHERE "#,
     );
     filter.push_sql(&mut sql, "l");
-    sql.push(" GROUP BY 1, 2, 3, 4, 5, 6, 7, 8");
+    sql.push(" GROUP BY 1, 2, 3, 4, 5, 6, 7, 8, l.price > 0");
     let db = &feeds.listings().db;
     Ok(sql.build_query_as().fetch_all(db).await?)
 }
@@ -455,11 +448,7 @@ fn locale(a: &str, b: &str) -> Ordering {
 async fn points(feeds: &Feeds, p: &Query) -> Result<(Points, &'static str), FeedError> {
     let memo = RequestMemo::new();
     let filters = filters(feeds, &memo, p).await?;
-    let (mut rows, unpriced) = tokio::try_join!(
-        groups(feeds, &memo, &filters, true),
-        groups(feeds, &memo, &filters, false)
-    )?;
-    rows.extend(unpriced);
+    let rows = groups(feeds, &memo, &filters).await?;
     let names = rows.iter().map(|row| row.name.named());
     let wards = feeds.map_areas().wards_of(names).await;
     let mut sums: IndexMap<String, Sum> = IndexMap::new();

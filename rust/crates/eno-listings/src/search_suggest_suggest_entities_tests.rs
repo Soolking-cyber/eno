@@ -140,3 +140,19 @@ fn prefix_first_then_live_count_and_two() {
         .collect();
     assert_eq!(ranked, ["vuitton", "vintage"]);
 }
+
+#[tokio::test(start_paused = true)]
+async fn an_old_scope_goes_with_the_next_new_one() {
+    let entities = Entities::default();
+    let put = |word: &str| {
+        let key = Mark::of(&word);
+        entities.scopes.put(key, oneshot::channel().1.shared());
+    };
+    let kept = || lock(&entities.scopes.entries).len();
+    put("a");
+    put("b");
+    assert_eq!(kept(), 2);
+    tokio::time::advance(SCOPE_TTL).await;
+    put("c");
+    assert_eq!(kept(), 1);
+}

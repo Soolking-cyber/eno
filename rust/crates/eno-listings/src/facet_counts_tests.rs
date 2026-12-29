@@ -719,6 +719,8 @@ async fn an_answer_is_kept_for_a_minute() {
     older(Duration::from_secs(5));
     ask(&memory, &source, "").await;
     assert_eq!(source.asked(), 5);
+    // The three others are older than their minute, and went with this new one.
+    assert_eq!(lock(&memory.0.answers).kept.len(), 1);
 }
 
 #[tokio::test]
