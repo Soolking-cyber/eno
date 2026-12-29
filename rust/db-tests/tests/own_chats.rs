@@ -726,7 +726,7 @@ async fn what_the_login_itself_may_do() {
         r#"UPDATE "Report" SET status = 'confirmed'"#,
         r#"DELETE FROM "Report""#,
         r#"SELECT count(body) FROM "DisputeMessage""#,
-        r#"SELECT count(emoji) FROM "MessageReaction""#,
+        r#"SELECT count("createdAt") FROM "MessageReaction""#,
         r#"SELECT count("blockedProfileId") FROM "ForumUserBlock""#,
         r#"SELECT count(email) FROM "Profile""#,
         r#"SELECT count(locale) FROM "Profile""#,

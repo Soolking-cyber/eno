@@ -88,6 +88,13 @@ functions = [
   "reportable_help_text(text, boolean)",
   "report_to_appeal(text)",
   "appeal_report(text, uuid, text, text)",
+  # Messages, reactions, additions to a report (scripts/rust-login-chat-writes.sql): the text a new message answers, whether a text was said
+  # already, whether a thread has a visa case, a lock on a message, and an addition to an own report, which cannot be read.
+  "send_message(text, text, uuid, uuid, text, boolean, double precision, text)",
+  "said_last(text, uuid, text)",
+  "has_visa_case(text)",
+  "hold_message(text, uuid)",
+  "supplement_report(text, text, uuid, text)",
   # Who calls with an API key, and what that key reads about its shop (scripts/rust-login-partner-keys.sql): the login has no right on the
   # keys, the shop's number or the webhooks. A key is found by the hash of what the caller showed. `api_key_used` writes the one column that
   # the shop's owner sees as "last used".
@@ -282,9 +289,11 @@ update = ["offerStatus", "deletedAt"]
 update_if = "(((kind = 'offer'::text) AND (\"offerStatus\" = 'pending'::text)) OR ((kind = 'text'::text) AND (\"deletedAt\" IS NULL)))"
 update_to = "(((kind = 'offer'::text) AND (\"offerStatus\" = ANY (ARRAY['accepted'::text, 'declined'::text])) AND (\"deletedAt\" IS NULL)) OR ((kind = 'text'::text) AND (\"offerStatus\" IS NULL)))"
 
-# What others have set on a message goes with it.
+# What others have set on a message goes with it. POST /api/messages/{id}/reactions: one emoji of the list (src/lib/reactions.ts) for each person.
 [tables.MessageReaction]
-select = ["messageId"]
+select = ["messageId", "profileId", "emoji"]
+insert = ["id", "messageId", "profileId", "emoji", "createdAt"]
+insert_if = "(emoji = ANY (ARRAY['❤️'::text, '👍'::text, '😂'::text, '🤯'::text, '😭'::text, '😠'::text, '😍'::text, '🥰'::text, '🤣'::text, '🥳'::text, '🤩'::text, '🥺'::text, '🥹'::text, '😅'::text, '😊'::text, '😃'::text, '😁'::text, '😀'::text, '😉'::text, '😋'::text, '😛'::text, '😝'::text, '🤪'::text, '😘'::text, '😗'::text, '😇'::text, '😬'::text, '😟'::text, '😔'::text, '😤'::text, '🫠'::text, '🙈'::text, '🙉'::text, '🙊'::text, '👏'::text, '🙌'::text, '👋'::text, '💪'::text, '✌️'::text, '🤞'::text, '☝️'::text, '🔥'::text, '💯'::text, '👀'::text, '☀️'::text, '🐙'::text, '🐢'::text]))"
 delete = true
 
 # POST /api/report. Reading goes through the functions above; `preScreen` is only its place in the queue.
