@@ -157,6 +157,7 @@
   {"file":"src/app/api/seller/identity/challenge/route.ts","kind":"window","bucket":"identity-challenge","key":"route(): profile id","limit":20,"window":"1 h","strict":true},
   {"file":"src/app/api/seller/identity/documents/route.ts","kind":"window","bucket":"identity-documents","key":"route(): profile id","limit":30,"window":"1 h","strict":true},
   {"file":"src/app/api/seller/identity/submit/route.ts","kind":"window","bucket":"identity-submit","key":"route(): profile id","limit":5,"window":"1 d","strict":true},
+  {"file":"src/app/api/internal/push/route.ts","kind":"window","bucket":"internal-push","key":"`${body.to}:${kind}`","limit":60,"window":"1 m","strict":false},
   {"file":"src/app/api/itineraries/[id]/docx/route.svc.ts","kind":"window","bucket":"itinerary-docx","key":"route(): profile id","limit":30,"window":"1 h","strict":true,"servicesOnly":true},
   {"file":"src/app/api/itineraries/docx/route.svc.ts","kind":"window","bucket":"itinerary-docx","key":"route(): profile id","limit":30,"window":"1 h","strict":true,"servicesOnly":true},
   {"file":"src/app/api/itineraries/generate/route.svc.ts","kind":"window","bucket":"itinerary-gemini-global","key":"'global'","limit":400,"window":"1 d","strict":true,"servicesOnly":true},

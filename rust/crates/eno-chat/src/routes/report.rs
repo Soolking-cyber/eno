@@ -30,7 +30,8 @@ use eno_core::{
 };
 use eno_db::{Db, DbError, DbErrorKind, DbTime, cuid};
 use eno_guard::{
-    ApiError, ClientIp, Json, Limit, RateLimiter, code, error_text, exports, read_json_within,
+    ApiError, BodyFault, ClientIp, JSON_BODY_CAP, Json, Limit, RateLimiter, code, error_text,
+    exports, read_json_within,
 };
 use eno_messages::reported_content::{ContentReport, file_content_report};
 use eno_session::admin::{Caller, put_set_cookies};
@@ -51,8 +52,6 @@ pub(super) const PER_REPORTER: Limit = Limit {
     window_sec: 3600,
     strict: true,
 };
-/// As much as Next hands over.
-pub(super) const MAX_BODY: usize = 10 << 20;
 
 const REASONS: [&str; 7] = [
     "scam",
@@ -121,8 +120,11 @@ async fn file(cx: &Cx, caller: &Caller, request: Request) -> Result<Response, St
     if !cx.db.check(&PER_REPORTER, &me.id.to_string()).await.allowed {
         return Err(too_often(code!("rate_limited")).into());
     }
-    let body = read_json_within(request, MAX_BODY).await;
-    let body = body.map_err(|_| INVALID_BODY)?;
+    let body = read_json_within(request, JSON_BODY_CAP).await;
+    let body = body.map_err(|fault| match fault {
+        BodyFault::TooLarge => ApiError::too_large().into(),
+        _ => INVALID_BODY,
+    })?;
     let said = Said::read(&body)?;
     // PostgreSQL does not store it.
     if said

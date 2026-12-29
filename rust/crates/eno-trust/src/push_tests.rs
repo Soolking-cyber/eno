@@ -466,3 +466,23 @@ fn a_push_is_said_to_next_in_the_words_of_typescript() {
     let expected = json!({ "urgency": "very-low", "ttlSec": 0, "topic": "t", "skipBadge": true });
     assert_eq!(as_ordered(&delivery), expected);
 }
+
+/// `api/internal/push` refuses longer ones, and a refused push reaches nobody.
+#[test]
+fn a_long_text_is_cut_to_what_next_takes() {
+    let long = PushInput {
+        title: PushText::Plain("ạ".repeat(201)),
+        body: Some(PushText::Pair {
+            vi: "x".repeat(501),
+            en: "x".repeat(500),
+        }),
+        url: None,
+        tag: None,
+        badge: None,
+        silent: None,
+        ring: None,
+    };
+    let body = "x".repeat(500);
+    let expected = json!({ "title": "ạ".repeat(200), "body": { "vi": body, "en": body } });
+    assert_eq!(as_said(&long), expected);
+}
