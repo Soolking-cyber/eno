@@ -112,27 +112,16 @@ functions = [
   "drop_cover_number(text)",
   "set_price_badges()",
   "sweep_sign_in_records()",
-  # Three more of them (scripts/rust-login-timers-2.sql). identity-marks: the tick on a teacher's card, which the database sets only where an identity
-  # check allows it. The names on a document come out only for that comparison.
-  "teachers_with_marks(timestamp without time zone)",
-  "teacher_mark_of(uuid)",
-  "identity_checks_of_teacher(uuid)",
-  "set_identity_mark(uuid, boolean)",
-  "count_orphan_marks()",
-  "clear_orphan_marks()",
-  "marks_digest()",
-  # new-apple and affiliate-prices: status, price and staff link of the imported goods of the four shops eno runs, and of nothing else.
-  "shop_links(text)",
-  "unconfirmed_goods(timestamp without time zone)",
-  "sell_unconfirmed_goods(timestamp without time zone)",
-  "shop_goods_sold(text[])",
-  "shop_goods_back(text[])",
-  "shop_goods_refused(text[])",
-  "shop_goods_priced(text[], double precision[])",
-  "shop_links_confirmed(text, text[])",
-  "save_shop_links(text[], text[])",
-  "shop_links_to_staff(text)",
-  "shop_goods_digest()",
+  # new-apple (scripts/rust-login-timers-2.sql): status and price of the new goods of three shops eno runs, and of nothing else.
+  "new_goods_links(text)",
+  "new_goods_unconfirmed(timestamp without time zone)",
+  "new_goods_expired(timestamp without time zone)",
+  "new_goods_sold(text[])",
+  "new_goods_back(text[])",
+  "new_goods_refused(text[])",
+  "new_goods_priced(text[], double precision[])",
+  "new_goods_confirmed(text, text[])",
+  "new_goods_digest()",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
