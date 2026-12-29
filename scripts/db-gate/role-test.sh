@@ -51,6 +51,21 @@ if bench --check >/dev/null 2>&1; then fail 'a changed policy was not noticed'; 
 bench --apply
 bench --check
 
+# A condition: a policy without it is another one, and so is one with other words.
+psql_quick "$DB" -c 'alter policy eno_rust_insert on "Report" with check (true)'
+if role --check >/dev/null 2>&1; then fail 'a condition that is gone was not noticed'; fi
+psql_quick "$DB" -c "alter policy eno_rust_insert on \"Report\" with check (status <> 'x')"
+if role --check >/dev/null 2>&1; then fail 'another condition was not noticed'; fi
+role --apply
+role --check
+sed "s/^insert_if = \"(status = 'open'::text)\"/insert_if = \"status = 'open'\"/" "$REPO/scripts/db-gate/grants.toml" > "$GATE_HOME/form.toml"
+if out="$(role --apply --grants "$GATE_HOME/form.toml" 2>&1)"; then fail 'a condition in another form was accepted'; fi
+grep -qF "(status = 'open'::text)" <<< "$out" || fail "the form is not shown: $out"
+sed "/^insert_if = \"(status = /s/^insert_if/delete_if/" "$REPO/scripts/db-gate/grants.toml" > "$GATE_HOME/form.toml"
+if out="$(role --check --grants "$GATE_HOME/form.toml" 2>&1)"; then fail 'a condition without its right was accepted'; fi
+grep -qF 'Report: delete_if is a condition for delete' <<< "$out" || fail "refused for another reason: $out"
+role --check
+
 # A sequence in the file, and a policy of somebody else that hides rows from everybody.
 sed 's/^sequences = .*/sequences = ["social_posts_id_seq"]/' "$TABLES" > "$GATE_HOME/sequence.toml"
 TABLES="$GATE_HOME/sequence.toml"
@@ -107,7 +122,7 @@ role --check
 known < "$TYPED" || fail 'not the password of the file'
 
 # A change: another list, and back.
-sed -e 's/"found", "fetchedAt"\]/"found"]/' -e '/^update = /d' "$REPO/scripts/db-gate/grants.toml" > "$GATE_HOME/less.toml"
+sed -E -e 's/"found", "fetchedAt"\]/"found"]/' -e '/^update(_if|_to)? = /d' "$REPO/scripts/db-gate/grants.toml" > "$GATE_HOME/less.toml"
 role --apply --grants "$GATE_HOME/less.toml"
 if role --check >/dev/null 2>&1; then fail 'the change was not noticed'; fi
 role --apply

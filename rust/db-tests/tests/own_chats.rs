@@ -625,6 +625,13 @@ async fn appeals(test: &mut Test, alpha: &str, other: &str) {
     assert_eq!(test.post(APPEAL, other, body).await.status, 403);
     let case = format!("report true {OTHER} {ALPHA} - spam open moderate false it was not so");
     assert_eq!(test.count(&case).await, 1);
+    let now = r#"SELECT "evidenceUntil" = "appealedAt" + interval '72 hours' AND abs(extract(epoch FROM "appealedAt" - (now() AT TIME ZONE 'UTC'))) < 60
+        FROM "Report" WHERE id = 'own-alphamark-done'"#;
+    let window: bool = sqlx::query_scalar(now)
+        .fetch_one(&mut test.owner)
+        .await
+        .expect("window");
+    assert!(window);
     assert_eq!(test.count("bell").await, bells + 1);
     let pushed = test.handed_over().await;
     assert_eq!(pushed.len(), 1);
@@ -681,16 +688,82 @@ async fn what_the_login_itself_may_do() {
             .await
             .expect("called");
     assert_eq!(called, (Some("alphamark name".to_owned()), None));
-    for more in ["2, 0", "0, -1", "NULL, 0"] {
-        let sql = format!("SELECT public.touch_thread('{SELLS}', NULL, NULL, {more}, NULL)");
+    only_the_rows_these_routes_write(&db).await;
+}
+
+/// The rights are for certain rows only: with the columns of the grants, other rows are refused, or not found.
+async fn only_the_rows_these_routes_write(db: &Db) {
+    let message = |kind: &str| {
+        format!(
+            r#"INSERT INTO "Message" (id, "conversationId", "senderProfileId", body, kind) VALUES ('own-forged', '{SELLS}', '{OTHER}', 'x', '{kind}')"#
+        )
+    };
+    let bell = |kind: &str, url: &str| {
+        format!(
+            r#"INSERT INTO "Notification" (id, "recipientId", type, title, url) VALUES ('own-forged', '{BETA}', '{kind}', 'x', {url})"#
+        )
+    };
+    let mut own = common::owner().await;
+    let rows = format!(
+        r#"INSERT INTO "Message" (id, "conversationId", "senderProfileId", body, kind, "offerStatus", "deletedAt") VALUES
+             ('own-rule-open', '{SELLS}', '{OTHER}', 'x', 'offer', 'pending', NULL), ('own-rule-done', '{SELLS}', '{OTHER}', 'x', 'offer', 'declined', NULL),
+             ('own-rule-text', '{SELLS}', '{OTHER}', 'x', 'text', NULL, NULL), ('own-rule-gone', '{SELLS}', '{OTHER}', 'x', 'text', NULL, now()),
+             ('own-rule-card', '{SELLS}', '{OTHER}', '', 'visa_step', NULL, NULL);
+           INSERT INTO "Notification" (id, "recipientId", type, title) VALUES ('own-rule-1', '{BETA}', 'trustpilot_invited', 'x'), ('own-rule-2', '{BETA}', 'job_apply_by_noticed', 'x')"#
+    );
+    own.execute(AssertSqlSafe(rows)).await.expect("rows");
+    let refused = [
+        message("offer"),
+        message("partner_welcome"),
+        message("visa_result"),
+        bell("system", "NULL"),
+        bell("offer", "'/messages/x'"),
+        bell("dispute", "NULL"),
+        bell("dispute", "'/x'"),
+        bell("dispute", "'/disputes/a/../../x'"),
+        bell("dispute", "'https://probe.invalid/disputes/a'"),
+        format!(
+            r#"INSERT INTO "Report" (id, "reporterProfileId", reason, status) VALUES ('own-forged', '{ALPHA}', 'scam', 'confirmed')"#
+        ),
+        r#"INSERT INTO "DisputeMessage" (id, "reportId", "senderRole", body) VALUES ('own-forged', 'own-alphamark-open', 'admin', 'x')"#.to_owned(),
+        r#"UPDATE "Message" SET "offerStatus" = 'countered' WHERE id = 'own-rule-open'"#.to_owned(),
+        r#"UPDATE "Message" SET "offerStatus" = 'accepted', "deletedAt" = now() WHERE id = 'own-rule-open'"#.to_owned(),
+        r#"UPDATE "Message" SET "offerStatus" = 'accepted' WHERE id = 'own-rule-text'"#.to_owned(),
+    ];
+    for sql in refused {
+        let error = sqlx::query(AssertSqlSafe(sql.clone()));
+        let error = error.execute(db.one_write()).await.expect_err(&sql);
         assert!(
-            sqlx::query(AssertSqlSafe(sql))
-                .execute(db.one_write())
-                .await
-                .is_err(),
-            "{more}"
+            error.to_string().contains("row-level security"),
+            "{sql}: {error}"
         );
     }
+    for sql in [
+        r#"UPDATE "Message" SET "offerStatus" = 'accepted' WHERE id = 'own-rule-done'"#,
+        r#"UPDATE "Message" SET "deletedAt" = NULL WHERE id = 'own-rule-gone'"#,
+        r#"UPDATE "Message" SET "deletedAt" = now() WHERE id = 'own-rule-card'"#,
+        r#"UPDATE "Report" SET "preScreen" = true WHERE id = 'own-betamark-done'"#,
+        r#"DELETE FROM "Notification" WHERE id LIKE 'own-rule-%'"#,
+    ] {
+        let done = sqlx::query(sql).execute(db.one_write()).await.expect(sql);
+        assert_eq!(done.rows_affected(), 0, "{sql}");
+    }
+    // A message somebody else has written, or one written before, moves no thread; an open case is not opened again.
+    for sql in [
+        "SELECT public.touch_thread('own-rule-text')".to_owned(),
+        "SELECT public.touch_thread('nowhere')".to_owned(),
+        format!("SELECT public.appeal_report('own-betamark-open', '{BETA}', 'x', NULL)"),
+    ] {
+        let sql = AssertSqlSafe(sql);
+        let moved: bool = sqlx::query_scalar(sql)
+            .fetch_one(db.one_write())
+            .await
+            .expect("asked");
+        assert!(!moved);
+    }
+    own.execute(r#"DELETE FROM "Message" WHERE id LIKE 'own-rule-%'; DELETE FROM "Notification" WHERE id LIKE 'own-rule-%'"#)
+        .await
+        .expect("clear");
 }
 
 /// Without any one of them the route says so. What is saved before what follows it stays, as in TypeScript; everything else leaves nothing.
@@ -727,10 +800,6 @@ async fn each_right_is_needed(test: &mut Test, alpha: &str) {
         "senderProfileId",
         "body",
         "kind",
-        "offerAmount",
-        "offerStatus",
-        "metaJson",
-        "replyToId",
         "createdAt",
     ] {
         rights.push((column("INSERT", name, "Message"), "POST", &offers, &offer));
@@ -747,12 +816,7 @@ async fn each_right_is_needed(test: &mut Test, alpha: &str) {
         &offers,
         &offer,
     ));
-    rights.push((
-        function("touch_thread(text, timestamp, text, integer, integer, uuid)"),
-        "POST",
-        &offers,
-        &offer,
-    ));
+    rights.push((function("touch_thread(text)"), "POST", &offers, &offer));
     rights.push((
         function("blocked_between(uuid, uuid)"),
         "POST",
@@ -862,7 +926,7 @@ async fn each_right_is_needed(test: &mut Test, alpha: &str) {
     ));
     rights.push((function("report_to_appeal(text)"), "POST", APPEAL, &appeal));
     rights.push((
-        function("appeal_report(text, uuid, text, text, timestamp, timestamp)"),
+        function("appeal_report(text, uuid, text, text)"),
         "POST",
         APPEAL,
         &appeal,
