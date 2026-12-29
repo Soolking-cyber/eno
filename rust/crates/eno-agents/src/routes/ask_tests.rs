@@ -41,9 +41,9 @@ struct Script {
     asked: Value,
 }
 
-/// Two for a visitor, three for all.
+/// Two for a visitor, three for all. The wait ends well before a search does.
 fn turns() -> Turns {
-    Turns::new(2, Duration::from_secs(8)).of_all(3)
+    Turns::new(2, Duration::from_secs(1)).of_all(3)
 }
 
 /// "No turn", which the server hands on.

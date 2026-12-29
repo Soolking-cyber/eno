@@ -8,7 +8,7 @@ use std::{sync::Arc, time::Duration};
 use axum::{
     Router,
     extract::Request,
-    http::{Method, StatusCode, header},
+    http::{HeaderValue, Method, StatusCode, header},
     middleware::{Next, from_fn, from_fn_with_state},
     response::{IntoResponse, Response},
 };
@@ -234,9 +234,15 @@ async fn in_time(request: Request, next: Next, may_pass_on: bool) -> Response {
         let headers = [(header::CACHE_CONTROL, "no-store")];
         return (StatusCode::SERVICE_UNAVAILABLE, headers).into_response();
     };
-    let (true, Some(halt)) = (answer.status().is_server_error(), halt) else {
+    let Some(halt) = halt else {
         return answer;
     };
+    if !answer.status().is_server_error() {
+        // A part may be missing, which nobody should keep.
+        let headers = answer.headers_mut();
+        headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+        return answer;
+    }
     tracing::warn!(path, ?halt, "a read of listings was stopped");
     if halt == Halt::NoPlace && may_pass_on {
         return hung_up();

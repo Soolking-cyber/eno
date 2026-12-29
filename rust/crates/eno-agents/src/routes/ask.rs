@@ -32,7 +32,7 @@ use serde_json::{Map, Value, json};
 use crate::agent_search::read_capped;
 use crate::agent_search_intent::read_intent;
 use crate::mcp_search_tools::{
-    ListingRow as SearchRow, SearchDeps, SearchError, SearchOut, Surface, parse_args,
+    ListingRow as SearchRow, SearchDeps, SearchError, SearchOut, Surface, in_time, parse_args,
     search_listings,
 };
 use crate::nlweb::{
@@ -363,7 +363,10 @@ async fn answer<B: Backend>(
         let f = Failure::new("INVALID_QUERY", "That question cannot be searched.");
         return fail(f, StatusCode::BAD_REQUEST);
     };
-    let found = match backend.search(&args).await {
+    let Some(found) = in_time(backend.search(&args)).await else {
+        return limited(streaming);
+    };
+    let found = match found {
         Ok(found) => found,
         Err(SearchError::Tool(e)) => {
             let f = Failure {

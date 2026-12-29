@@ -155,15 +155,16 @@ async fn a_read_with_a_limit_ends_in_time_and_leaves_nothing_running() {
         let (read, halt) = eno_db::watch(async {
             let started = Instant::now();
             let read = sqlx::query("SELECT pg_sleep(20)").execute(&limited).await;
-            (read.is_err(), started.elapsed())
+            let more = sqlx::query("SELECT 1").execute(&limited).await;
+            (read.is_err(), started.elapsed(), more.is_ok())
         })
         .await;
-        (read.0, read.1.as_secs(), halt)
+        (read.0, read.1.as_secs(), read.2, halt)
     };
-    // The first has the place until its time is over; the second waits for half of its own.
+    // The first has the place until its time is over; the second waits for half of its own, and for nothing after that.
     let (first, second) = tokio::join!(slow(), slow());
-    assert_eq!(first, (true, 2, Some(eno_db::Halt::TooLong)));
-    assert_eq!(second, (true, 1, Some(eno_db::Halt::NoPlace)));
+    assert_eq!(first, (true, 2, true, Some(eno_db::Halt::TooLong)));
+    assert_eq!(second, (true, 1, false, Some(eno_db::Halt::NoPlace)));
     tokio::time::sleep(Duration::from_secs(3)).await;
     let running: i64 = sqlx::query_scalar(
         "SELECT count(*) FROM pg_stat_activity WHERE state = 'active' AND query LIKE 'SELECT pg_sleep(20)%'",

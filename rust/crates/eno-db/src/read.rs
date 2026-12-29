@@ -14,6 +14,7 @@ use tokio::time::{Instant, timeout_at};
 use crate::{
     Db, DbError, DbErrorKind,
     config::{LOCK_TIMEOUT, STATEMENT_TIMEOUT},
+    halt::gave_up,
     pool::{End, Lease},
 };
 
@@ -139,6 +140,9 @@ impl Db {
 impl Within<'_> {
     /// [`Within::run`], and [`crate::watch`] hears what stopped it.
     async fn noted<'q, E: Execute<'q, Postgres>>(self, query: E) -> Result<Vec<Step>, sqlx::Error> {
+        if gave_up() && !self.bounds.short {
+            return Err(DbError::of(DbErrorKind::PoolTimeout).into_sqlx());
+        }
         self.run(query).await.map_err(|error| {
             let error = DbError::from(error);
             error.note();
