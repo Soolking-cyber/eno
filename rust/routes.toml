@@ -680,17 +680,20 @@ probe_has = '"message":"GET not supported; use POST\."'
 # A message or an offer: the heart of the chat. What follows it (the bell of an offer here; pushes, the shop's welcome, the teacher's bell and the
 # way back to WhatsApp in Next) needs Next with /api/internal/chat. This group and the next two need scripts/rust-login-chat-writes.sql.
 # What staff write in somebody's support thread is handed on to Next: the server's eno-rs-location.conf must have `@eno_rs_to_next`.
+# Tested against TypeScript: conversations_id_messages_tests.rs, messages_id_reactions_tests.rs and reports_id_supplement_tests.rs of crates/eno-chat. With
+# the service's own login, rust/db-tests/tests/own_messages.rs (a_message_is_sent_once): who is refused, texts, offers, staff, reactions and additions, and
+# nothing written for a stranger; what_the_login_itself_may_do: no words in another person's name.
 [[group]]
 name = "message-send"
 owner = "group-5b"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/conversations/{id}/messages"]
 
 [[group]]
 name = "reactions"
 owner = "group-5b"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/messages/{id}/reactions"]
 
@@ -698,7 +701,7 @@ paths = ["/api/messages/{id}/reactions"]
 [[group]]
 name = "report-supplement"
 owner = "group-5b"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/reports/{id}/supplement"]
 
@@ -714,7 +717,7 @@ paths = ["/api/reports/{id}/supplement"]
 [[group]]
 name = "ask"
 owner = "group-9"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST", "OPTIONS"]
 paths = ["/ask"]
 probe = "/ask?q=apartment"
@@ -724,7 +727,7 @@ probe_has = '"response_type":'
 [[group]]
 name = "schools-state"
 owner = "group-9"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/schools/state"]
 probe = "/api/schools/state?ids=no-such-school&reviews=no-such-review"
@@ -734,7 +737,7 @@ probe_has = '"signedIn":'
 [[group]]
 name = "schools-own"
 owner = "group-9"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/schools/suggest", "/api/schools/{id}/review"]
 probe = "/api/schools/suggest"
@@ -745,7 +748,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "schools-write"
 owner = "group-9"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/schools/suggest", "/api/schools/{id}/vote", "/api/schools/{id}/complaint", "/api/schools/reviews/{id}/vote", "/api/schools/reviews/{id}/report"]
 
@@ -753,7 +756,7 @@ paths = ["/api/schools/suggest", "/api/schools/{id}/vote", "/api/schools/{id}/co
 [[group]]
 name = "teachers-own"
 owner = "group-9"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/teachers/me/check-in", "/api/teachers/me/draft", "/api/teachers/me/cover-zalo", "/api/teachers/me/job-dms"]
 probe = "/api/teachers/me/check-in"
@@ -764,7 +767,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "teachers-own-write"
 owner = "group-9"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/teachers/me/check-in", "/api/teachers/me/job-dms"]
 
@@ -772,7 +775,7 @@ paths = ["/api/teachers/me/check-in", "/api/teachers/me/job-dms"]
 [[group]]
 name = "teacher-draft-write"
 owner = "group-9"
-on = false
+on = true
 methods = ["PUT", "DELETE", "OPTIONS"]
 paths = ["/api/teachers/me/draft"]
 
@@ -781,7 +784,7 @@ paths = ["/api/teachers/me/draft"]
 [[group]]
 name = "teacher-contact"
 owner = "group-9"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/teachers/contact", "/api/teachers/video-share"]
 probe = "/api/teachers/contact"
