@@ -414,7 +414,7 @@ fn stand_in(listener: TcpListener, script: Arc<Script>, admin: Arc<AsyncMutex<Pg
 
 /// The whole run with the real loop and the real mailer.
 #[tokio::test]
-#[ignore = "needs a throwaway database, and send_message_emails of shared:lib/teachers#4, which is todo!() until then"]
+#[ignore = "needs a throwaway database"]
 async fn a_whole_run_as_typescript() {
     let _alone = ALONE.lock().await;
     let url = database();
