@@ -260,8 +260,11 @@ async fn the_audit_log_is_out_of_reach() {
     let sequence =
         "has_sequence_privilege('eno_rust', 'compliance_audit_id_seq', 'USAGE, SELECT, UPDATE')";
     assert!(!may(sequence).await);
-    let badge = r#"has_any_column_privilege('eno_rust', '"Listing"', 'UPDATE')"#;
-    assert!(!may(badge).await);
+    // Of a listing the view counter alone, so never a badge.
+    let changed = r#"array_agg(attname::text) = '{views}' FROM pg_attribute
+        WHERE attrelid = '"Listing"'::regclass AND attnum > 0 AND NOT attisdropped
+          AND has_column_privilege('eno_rust', attrelid, attnum, 'UPDATE')"#;
+    assert!(may(changed).await);
 }
 
 #[derive(sqlx::FromRow)]

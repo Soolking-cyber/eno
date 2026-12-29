@@ -229,9 +229,9 @@ fn status_reads() -> Router<Cx> {
 const SHELF_PLACES: usize = 4;
 /// The same for the feed, the building pins and the brands. One new search asks up to six questions side by side.
 const FEED_PLACES: usize = 5;
-/// Of one visitor at once, over all the reads of listings. A page opens several, and an office or a mobile network is one address: they wait
-/// for each other for milliseconds.
-const EACH: usize = 2;
+/// Of one visitor at once, over all the reads of listings. A page opens up to six: with two at once its last part waited for the others, with
+/// three hardly any. An office or a mobile network is one address: they wait for each other for milliseconds.
+const EACH: usize = 3;
 /// Then Next answers. With the work itself it must stay below the 15 s after which nginx asks Next anyway.
 const WAIT: Duration = Duration::from_secs(5);
 
