@@ -19,7 +19,7 @@ const body = z.object({ session: z.string().max(40), lang: z.string().max(12).op
  * end. Hints: the app's language (the guide speaks it), English and Vietnamese — a person may speak any of them (plan review,
  * opus: a Vietnamese speaker with the app in English kept the Vietnamese hint they had). 200 SttGrant; any
  * refusal → the window listens the old way (no words until the person stops — then the turn says "try again").
- * The eno team's first key of a session may open eno's own ears instead (own-ears.ts): the same answer, another address.
+ * The first key of a session opens eno's own ears instead, while they have a place (own-ears.ts): the same answer, another address.
  */
 export const POST = route({ auth: 'profile', body, rateLimit: { bucket: 'concierge-stt-token', limit: 30, window: '1 h', strict: true } }, async ({ profile, body, req }) => {
   const s = await liveSession(body.session, profile.id)
@@ -33,7 +33,7 @@ export const POST = route({ auth: 'profile', body, rateLimit: { bucket: 'concier
   try {
     const own = await ownEars(s, profile.id)
     const apiKey = own?.apiKey ?? (await mintSttKey(cfg, { expiresInSeconds: 60, maxSessionSeconds: (s.deadline - Date.now()) / 1000 }))
-    return NextResponse.json({ apiKey, url: own?.url ?? cfg.ws, model: cfg.model, settings: sttSettingsFor('adult'), languageHints: [...new Set([spokenLanguage(body.lang), 'en', 'vi'])] }, { headers: { 'cache-control': 'private, no-store', ...(own ? { 'x-own-ears': '1' } : {}) } })
+    return NextResponse.json({ apiKey, url: own?.url ?? cfg.ws, model: cfg.model, settings: sttSettingsFor('adult'), languageHints: [...new Set([spokenLanguage(body.lang), 'en', 'vi'])] }, { headers: { 'cache-control': 'private, no-store', ...(own ? { 'x-own-ears': own.stay ? 'stay' : '1' } : {}) } })
   } catch (e) {
     logWarn('[concierge] soniox key failed', { status: (e as { status?: number }).status ?? null })
     throw new ApiError('speech_unavailable', 503)

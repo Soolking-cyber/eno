@@ -105,9 +105,9 @@ describe('/privacy — the voice guide (owner, 2026-10-28: "processor not import
     for (const t of [
       'When you talk to eno’s voice guide: the words it heard, your last few turns with it, and a summary of the eno.vn page you are on',
       'When you import from Facebook: the text and first photo of each listing.',
-      'Only when you talk to eno’s voice guide: your voice, streamed while the guide is listening, to turn it into text; and the guide’s answers, to speak them aloud. We keep no recording.',
+      'Only when you talk to eno’s voice guide: your voice, streamed while the guide is listening, to turn it into text, when our own speech server is busy or unavailable; and the guide’s answers, to speak them aloud. We keep no recording.',
       'And, only when OpenAI is unavailable or cannot answer in time, what eno’s voice guide would have sent to OpenAI (see OpenAI).',
-      'Voice guide: if you open eno’s voice guide (from ✨) and tap Start, your voice is streamed to Soniox while the guide listens',
+      'Voice guide: if you open eno’s voice guide (from ✨) and tap Start, your voice is streamed to our own speech server in Vietnam while the guide listens, to turn it into text, or to Soniox when our server is busy or unavailable',
       'We keep a count of how long your account used the guide that day, for two days, to apply its daily limit.',
     ]) expect(en, t).toContain(t)
     for (const t of [
@@ -312,7 +312,7 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
   it('is dated on its own: the Terms did not change, so the later date is PRIVACY_TEXT_PUBLISHED', async () => {
     const { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } = await import('@/lib/compliance/legal-amendment')
     const { PRIVACY_TEXT_PUBLISHED } = await import('@/lib/compliance/privacy-updated')
-    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-25')
+    expect(PRIVACY_TEXT_PUBLISHED).toBe('2026-12-30')
     // 2026-12-14: "Page visit count", the same way. 2026-12-13: "Visit outcomes" (the consent-gated visit record) re-dates the policy on its own, outside any amendment, past the
     // Quy chế's version 14 (2026-12-09), which did not change /privacy.
     // The jobs desk's cap of five (owner, 2026-12-02), like "Remove ads" beside every ad (2026-12-01), is outside any amendment: the policy's own date moves past the Quy chế's
@@ -321,7 +321,7 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
     // a seller) does not change /privacy, so the policy keeps version 13's day and the Quy chế's record moves on alone.
     expect(PRIVACY_TEXT_PUBLISHED > REGULATIONS_AMENDMENT.published).toBe(true)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
-    expect(await policy('marketplace')).toContain('Last updated: 25 December 2026')
+    expect(await policy('marketplace')).toContain('Last updated: 30 December 2026')
   })
 })
 

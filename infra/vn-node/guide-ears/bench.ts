@@ -1,5 +1,6 @@
 // How fast this machine listens: `bun /app/bench.ts DIR` reads DIR/<lang>.pcm (16 kHz mono PCM16) as the page would send it.
-import { Ears, PACK, loadAll } from './ears'
+import { Ears, loadAll } from './ears'
+import { PACK } from './packs'
 const t0 = performance.now(); loadAll(); console.log(`packages loaded in ${Math.round(performance.now() - t0)} ms, ${Math.round(process.memoryUsage().rss / 1048576)} MB`)
 for (const lang of Object.keys(PACK)) {
   const f = Bun.file(`${process.argv[2]}/${lang}.pcm`); if (!(await f.exists())) continue

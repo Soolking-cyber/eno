@@ -369,7 +369,10 @@
 // 2026-12-25 (owner-approved wording, after hub question 79): "Teacher profiles" — the photo check also notes how high the face sits, saved with the
 // profile for the card's crop (src/lib/teachers/photo-focus.ts). Outside any amendment. ⛔ If that deploy slips past 2026-12-25 ICT, re-date this
 // to the day it runs and retake the fingerprint.
-export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-25'
+// 2026-12-30 (owner, 12-29: "all good now enable it for everyone"): the voice guide is heard by eno's own speech server in Vietnam, Soniox when it is
+// busy or down (src/lib/concierge/own-ears.ts) — the Soniox row and the "Voice guide" paragraph. Outside any amendment. ⛔ If that deploy is not on
+// 2026-12-30 ICT, re-date this to the day it runs and retake the fingerprint.
+export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-30'
 
 /**
  * ⛔ THE TEXT THAT DATE DATES — a fingerprint of /privacy as rendered (both editions, English and Vietnamese), checked
@@ -407,4 +410,5 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-25'
 // 2026-12-20: time on screen and pages opened, in "Page speed measurements" — dated above. Retaken here.
 // 2026-12-22: Jev's look at a job post before it is sent, in place of the model on our server — dated above. Retaken here.
 // 2026-12-25: where the face sits in a teacher's photo — dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = 'd5c0e14632cbe394'
+// 2026-12-30: eno's own ears in the voice guide — dated above. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = 'eec29fd239af321f'

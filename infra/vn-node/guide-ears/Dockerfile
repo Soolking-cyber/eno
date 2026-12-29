@@ -12,7 +12,7 @@ RUN cargo rustc --release --offline -j 3 --features c-api --crate-type cdylib &&
 FROM oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91587c2fa83e44123d
 COPY --from=files /t/models /t/LICENSE /t/LICENSE-EXCEPTION.md /models/
 COPY --from=lib /libtinyasr.so /app/libtinyasr.so
-COPY ears.ts admit.ts server.ts bench.ts /app/
+COPY packs.ts ears.ts admit.ts reader.ts server.ts bench.ts /app/
 ENV PORT=8095 THREADS=3 LIB=/app/libtinyasr.so MODELS=/models
 USER bun
 EXPOSE 8095

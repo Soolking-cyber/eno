@@ -66,8 +66,8 @@ const FACE_TALKOVER_GRACE_MS = 3_000
 const LIVE_CHUNK = 1_600
 const LIVE_WORDS_MS = 3_000
 const LIVE_TEXT_MAX_CHARS = 1_000
-/** Nobody spoke and nothing was said for this long: the window closes (an open Soniox stream is billed; eno's own ears are not, and
- *  with them it stays until the goodbye). */
+/** Nobody spoke and nothing was said for this long: the window closes (an open Soniox stream is billed, and eno's own ears
+ *  have few places). The eno team's, on eno's own ears, stays until the goodbye. */
 const IDLE_MS = 90_000
 const HISTORY_ITEMS = 12
 /** How long the start (the session, the opening's voice) may take. */
@@ -165,8 +165,8 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
   const endsAt = useRef(0)
   /** Live listening is still connecting (the first second or two after Start): words said now are not lost to a fault. */
   const liveConnecting = useRef(false)
-  /** eno's own ears are the ones listening (src/lib/concierge/own-ears.ts). */
-  const ownEars = useRef(false)
+  /** No idle close: the eno team on eno's own ears (src/lib/concierge/own-ears.ts `stay`). */
+  const stays = useRef(false)
   const to16k = useRef<((f: Float32Array) => Int16Array) | null>(null)
   const pending16k = useRef<Int16Array[]>([])
   const awaitingWords = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -606,7 +606,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
       if (!s || ended.current) return
       if (performance.now() >= endsAt.current - 2_000) { closeWindow('session over'); return }
       const p = phaseRef.current
-      if ((p === 'listening' || p === 'connecting') && !ownEars.current && Date.now() - lastActivity.current > IDLE_MS) closeWindow('idle')
+      if ((p === 'listening' || p === 'connecting') && !stays.current && Date.now() - lastActivity.current > IDLE_MS) closeWindow('idle')
     }, 5_000)
     return () => clearInterval(t)
   }, [closeWindow])
@@ -715,11 +715,12 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
     mark('session started')
     touch()
     setCaption(s.opening.text)
-    /** eno's own ears (src/lib/concierge/own-ears.ts, the eno team's) that never opened, or broke: once, the session's next key is Soniox's. */
+    /** eno's own ears (src/lib/concierge/own-ears.ts) that never opened, or broke: once, the session's next key is Soniox's. */
     let own = false
-    const askSoniox = () => { const ask = own && !ended.current; own = false; ownEars.current = false; if (ask) { touch(); hear(true) } return ask }
+    let stay = false
+    const askSoniox = () => { const ask = own && !ended.current; own = false; stays.current = false; if (ask) { touch(); hear(true) } return ask }
     const hear = (instead: boolean) => { liveConnecting.current = true; void openLiveStt({
-      grant: (signal) => fetch('/api/concierge/stt-token', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session: s.session, lang: guidedPageLang(lang) }), signal }).then((r) => { own = !instead && r.headers.has('x-own-ears'); return r }),
+      grant: (signal) => fetch('/api/concierge/stt-token', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ session: s.session, lang: guidedPageLang(lang) }), signal }).then((r) => { own = !instead && r.headers.has('x-own-ears'); stay = own && r.headers.get('x-own-ears') === 'stay'; return r }),
       check: () => fetch(`/api/concierge/stt-token?session=${encodeURIComponent(s.session)}`, { method: 'GET' }),
     }, { utterance: (t, ms) => handlers.current.utterance(t, ms), failed: () => { handlers.current.liveFailed(); askSoniox() } }).then((l) => {
       liveConnecting.current = false
@@ -728,7 +729,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
       if (l === 'refused') { closeWindow('listening refused'); return }
       if (!l && askSoniox()) return
       liveStt.current = l
-      ownEars.current = own && !!l
+      stays.current = stay && own && !!l
       if (!l) { setNotice('speech_unavailable'); setDeaf(true); offerStarters() }
       else if (instead) setDeaf(false)
     }) }

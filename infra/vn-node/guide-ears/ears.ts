@@ -1,6 +1,7 @@
 // The voice guide's own ears: one person's speech in, Soniox-shaped messages out (what src/components/classroom/session/live-stt.ts
 // reads), heard by TinyASR. Audio lives in memory until its turn ends. Nothing is written, no word is logged.
 import { dlopen, FFIType as T, ptr, CString } from 'bun:ffi'
+import { PACK } from './packs'
 const MODELS = process.env.MODELS!
 const lib = dlopen(process.env.LIB!, {
   tinyasr_load_file: { args: [T.ptr, T.ptr, T.ptr, T.u64], returns: T.ptr },
@@ -19,11 +20,6 @@ const lib = dlopen(process.env.LIB!, {
 const strings = new Map<string, Buffer>()
 const c = (s: string) => { let b = strings.get(s); if (!b) strings.set(s, (b = Buffer.from(s + '\0'))); return b }
 const err = Buffer.alloc(512)
-/** The guide's ten languages (src/lib/concierge/i18n SPOKEN_LANGUAGES) -> the package that hears each, and its own code there. */
-export const PACK: Record<string, [file: string, code: string]> = {
-  en: ['en-ru-uk', 'en'], ru: ['en-ru-uk', 'ru'], vi: ['vi', 'vi'], zh: ['zh', 'zh-Hans'], ko: ['ko', 'ko'],
-  ja: ['ja', 'ja'], ms: ['id-ms', 'ms'], th: ['th-lo', 'th'], fr: ['fr-de', 'fr'], hi: ['hi-mr-ur', 'hi-Deva'],
-}
 const THREADS = Number(process.env.THREADS ?? 3)
 const packs = new Map<string, any>()
 function pack(lang: string) {

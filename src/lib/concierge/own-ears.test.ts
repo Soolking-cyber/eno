@@ -23,8 +23,8 @@ beforeEach(() => {
 })
 afterEach(() => { vi.unstubAllGlobals(); vi.unstubAllEnvs() })
 
-describe('own ears: the eno team only, Soniox behind them', () => {
-  it('the team gets a signed key and an address on this site', async () => {
+describe('own ears: everyone, Soniox behind them', () => {
+  it('a signed key and an address on this site', async () => {
     const s = session(), got = await ownEars(s, 'admin')
     expect(got!.url).toMatch(/^wss?:\/\/[^/]+\/api\/guide-ears$/)
     const [by, until, nonce, sig] = got!.apiKey.split('.')
@@ -34,10 +34,10 @@ describe('own ears: the eno team only, Soniox behind them', () => {
     // live-stt.ts sends it as a WebSocket subprotocol: RFC 7230 token characters only.
     expect(got!.apiKey).toMatch(/^[0-9a-f.]+$/)
   })
-  it('⛔ nobody else does, and their request asks the ears nothing', async () => {
+  it('a member gets them too, and an idle window of theirs still closes', async () => {
+    expect((await ownEars(session(), 'admin'))!.stay).toBe(true)
     h.staff = false
-    expect(await ownEars(session(), 'member')).toBeNull()
-    expect(health).not.toHaveBeenCalled()
+    expect(await ownEars({ ...session(), id: 's2' }, 'member')).toMatchObject({ apiKey: expect.any(String), stay: false })
   })
   it('a second key of the same session is Soniox’s', async () => {
     expect(await ownEars(session(), 'admin')).not.toBeNull()

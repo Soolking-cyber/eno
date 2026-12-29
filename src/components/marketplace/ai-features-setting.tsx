@@ -59,8 +59,8 @@ export function AiFeaturesSetting() {
             family="voice_guide"
             label={tr('Voice guide', 'Trợ lý giọng nói')}
             description={tr(
-              'While it listens, your voice goes to Soniox to be turned into words; what it heard, your last few turns and the page you are on go to OpenAI (Anthropic’s Claude as backup, then Google Gemini) to answer. Off: eno AI’s text chat answers instead.',
-              'Khi trợ lý nghe, giọng nói của bạn được gửi đến Soniox để chuyển thành chữ; những gì trợ lý nghe được, vài lượt gần nhất và trang bạn đang xem được gửi đến OpenAI (dự phòng là Claude của Anthropic, rồi Google Gemini) để trả lời. Khi tắt: eno AI trả lời bằng tin nhắn.',
+              'While it listens, your voice goes to eno’s own speech server, or to Soniox when ours is busy or unavailable, to be turned into words; what it heard, your last few turns and the page you are on go to OpenAI (Anthropic’s Claude as backup, then Google Gemini) to answer. Off: eno AI’s text chat answers instead.',
+              'Khi trợ lý nghe, giọng nói của bạn được gửi đến máy chủ giọng nói của eno, hoặc đến Soniox khi máy chủ của eno bận hoặc không hoạt động, để chuyển thành chữ; những gì trợ lý nghe được, vài lượt gần nhất và trang bạn đang xem được gửi đến OpenAI (dự phòng là Claude của Anthropic, rồi Google Gemini) để trả lời. Khi tắt: eno AI trả lời bằng tin nhắn.',
             )}
           />
         )}
