@@ -24,8 +24,11 @@ ROOTS = ("/api/", "/.well-known/", "/feeds/", "/sitemaps/")
 # And the single files outside them that a Rust route answers, each by its whole address: never a prefix.
 FILES = frozenset("/robots.txt /ads.txt /app-ads.txt /openapi.json /schemamap.xml /app /auth.md /md/auth /pricing.md /md/pricing "
                   "/feed.xml /schema-feed.jsonl /llms.txt /hcmc-teacher-cost-pay-index.csv /ask".split())
+# The way back of a sign-in, by its whole address too. Such a GET spends a code that is good once, so its group says `once`.
+SIGN_IN = frozenset("/auth/callback /auth/confirm /auth/google/start /auth/google/callback "
+                    "/auth/facebook/connect/start /auth/facebook/connect/callback".split())
 SEGMENT = r"[A-Za-z0-9_~-][A-Za-z0-9._~-]*"
-KEYS = {"name", "owner", "on", "methods", "paths", "probe", "probe_status", "probe_has"}
+KEYS = {"name", "owner", "on", "methods", "paths", "once", "probe", "probe_status", "probe_has"}
 
 
 REPO = Path(__file__).resolve().parents[3]
@@ -72,7 +75,7 @@ def check(group):
     if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", name):
         raise Refused(f"a group is called {name!r}: lower-case letters, digits and - only")
     unknown = group.keys() ^ KEYS
-    if unknown - {"probe", "probe_status", "probe_has"}:
+    if unknown - {"once", "probe", "probe_status", "probe_has"}:
         raise Refused(f"{name}: missing or unknown keys: {', '.join(sorted(unknown))}")
     if not isinstance(group["on"], bool) or not re.fullmatch(r"[a-z][a-z0-9-]*", str(group["owner"])):
         raise Refused(f"{name}: `on` is true or false, `owner` one word")
@@ -82,11 +85,17 @@ def check(group):
     if not paths:
         raise Refused(f"{name}: no paths")
     for path in paths:
-        fine = (path.startswith(ROOTS) or path in FILES) and all(
+        fine = (path.startswith(ROOTS) or path in FILES or path in SIGN_IN) and all(
             re.fullmatch(SEGMENT, s) or ("{}" not in s and around(s)) or (i == 0 and s == ".well-known") for i, s in enumerate(segments(path))
         )
         if not fine:
             raise Refused(f"{name}: {path!r} is not a path this map can hold")
+    once = group.get("once", False)
+    if not isinstance(once, bool) or (not once and SIGN_IN.intersection(paths)):
+        raise Refused(f"{name}: `once` is true or false, and true for {', '.join(sorted(SIGN_IN.intersection(paths))) or 'what spends a code'}")
+    # Next answers a HEAD by running its GET. Left there, the HEAD of a mail program would spend the code.
+    if once and not READS.issubset(methods):
+        raise Refused(f"{name}: a group with `once` names GET and HEAD, both")
     probe = group.get("probe")
     if ("GET" in methods) != (probe is not None):
         raise Refused(f"{name}: a probe is needed with GET, and only then")
@@ -100,8 +109,8 @@ def check(group):
             re.compile(has)
         except re.error as error:
             raise Refused(f"{name}: `probe_has` {has!r} is no expression: {error}")
-    if "probe_status" in group and (group["probe_status"] not in (401, 405) or probe is None or has is None):
-        raise Refused(f"{name}: `probe_status` is 401, the refusal of a guest, or 405, of a GET, beside a probe and the words of `probe_has`; without it 200")
+    if "probe_status" in group and (group["probe_status"] not in (307, 401, 405) or probe is None or has is None):
+        raise Refused(f"{name}: `probe_status` is 401, the refusal of a guest, 405, of a GET, or 307, the way on from a sign-in without its code, beside a probe and the words of `probe_has`; without it 200")
     if not probes(group):
         raise Refused(f"{name}: no request could prove that a switch worked")
 
@@ -168,7 +177,8 @@ def nginx_map(groups, port, on):
         asked = " ".join(m for m in group["methods"] if m != "OPTIONS")
         lines += [f"  # route {group['name']} {path} {asked}" for path in group["paths"]]
         paths = "|".join(pattern(p) for p in group["paths"])
-        for upstream, methods in (("eno_rs_read", READS.intersection(group["methods"])), ("eno_rs_write", set(group["methods"]) - READS)):
+        reads = "eno_rs_once" if group.get("once") else "eno_rs_read"
+        for upstream, methods in ((reads, READS.intersection(group["methods"])), ("eno_rs_write", set(group["methods"]) - READS)):
             if methods:
                 lines.append(f'  "~^{re.escape(HOST)} (?:{"|".join(sorted(methods))}) (?:{paths})(?:\\?|$)" {upstream};   # {group["name"]}')
     rows = "\n".join(lines) or "  # every group is off: all of it goes to Next"
@@ -176,12 +186,16 @@ def nginx_map(groups, port, on):
 # eno-route port={port} on={",".join(on)}
 
 # Rust down or silent for too long (eno-rs-location.conf): a GET or HEAD goes to Next. Anything else goes there only when no connection
-# was made, and else gets nginx's 502 or 504, because the first server may already have done the work.
+# was made, and else gets nginx's 502 or 504, because the first server may already have done the work. A read that spends something is
+# treated like a write.
 upstream eno_rs_read {{
   server 127.0.0.1:{port} max_fails=0;
   server {NEXT} backup max_fails=0;
 }}
 upstream eno_rs_write {{
+  server 127.0.0.1:{port} max_fails=0;
+}}
+upstream eno_rs_once {{
   server 127.0.0.1:{port} max_fails=0;
 }}
 
@@ -218,6 +232,9 @@ def may(group):
 
 def probes(group):
     out = [f"GET {group['probe']} {group.get('probe_status', 200)} {group.get('probe_has', '')}".rstrip()] if "probe" in group else []
+    if group.get("once"):
+        # With words, so that the container is asked before any visitor is sent there.
+        out += [f"HEAD {example(path)} 405 ^HTTP/[0-9.]+ 405" for path in group["paths"]]
     # A write is only proved to arrive; whether the route is there, eno-route.sh asks the container. It sends the write with a foreign
     # Origin and without the edge secret, so the guard of either server refuses it before any route runs.
     for method in group["methods"]:

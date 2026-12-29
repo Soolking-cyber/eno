@@ -91,8 +91,10 @@ async fn run(statements: impl IntoIterator<Item = String>) {
     }
 }
 
-fn clear() -> [String; 3] {
+fn clear() -> [String; 4] {
     [
+        // Its hours go with an ad.
+        r#"DELETE FROM "ListingAd" WHERE id LIKE 'part-%'"#.to_owned(),
         r#"DELETE FROM "Listing" WHERE id LIKE 'part-%'"#.to_owned(),
         // Its keys and webhooks go with a shop.
         r#"DELETE FROM "Seller" WHERE id LIKE 'part-%'"#.to_owned(),
@@ -154,6 +156,8 @@ fn steady(mut answer: Answer) -> Answer {
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn a_key_reads_its_own_shop() {
     run(clear()).await;
+    // Left by a run that failed.
+    may_read_an_ad(false).await;
     // One of eno's own desks, whose listings the site does not show. Without one a search refuses to answer.
     run(shop("gamma", "00000000-0000-4000-8000-0000000000c3", "g")).await;
     run(shop("alpha", "00000000-0000-4000-8000-0000000000c1", "a")).await;
@@ -209,6 +213,7 @@ async fn a_key_reads_its_own_shop() {
         }
     }
     a_listing_by_its_id(&on).await;
+    the_figures_of_an_ad(&on).await;
     let summary = by(&on, "/api/v1/analytics/summary", "a").await;
     let said: Value = serde_json::from_str(&summary.body).expect("json");
     assert_eq!(
@@ -228,6 +233,7 @@ async fn a_key_reads_its_own_shop() {
     the_last_use_is_noted(&on).await;
     each_right_is_needed(&on).await;
     what_the_login_itself_may_ask().await;
+    may_read_an_ad(false).await;
 
     // Without the switch, or with a word that is none, nothing of it is there.
     for switch in [None, Some("off"), Some(""), Some("yes")] {
@@ -242,6 +248,83 @@ async fn a_key_reads_its_own_shop() {
         assert!(matches!(found, Said::Here(_)), "{switch:?}");
     }
     run(clear()).await;
+}
+
+/// The login may not call them yet (`scripts/db-gate/grants.toml`), so the rights last as long as this test.
+const OF_AN_AD: [&str; 2] = ["ad_of_key(text, text)", "ad_hours_of_key(text, text)"];
+
+async fn may_read_an_ad(may: bool) {
+    let (word, link) = if may {
+        ("GRANT", "TO")
+    } else {
+        ("REVOKE", "FROM")
+    };
+    run(OF_AN_AD.map(|f| format!("{word} EXECUTE ON FUNCTION public.{f} {link} eno_rust"))).await;
+}
+
+/// Its own ad, with all its hours; of the other shop, and of an order that nobody paid, nothing. Nothing of the order in the answer.
+async fn the_figures_of_an_ad(on: &Router) {
+    let ad = |mark: &str, id: &str, status: &str| {
+        format!(
+            r#"INSERT INTO "ListingAd" (id, "listingId", "sellerId", "bookedByKeyId", via, status, "startsAt", "endsAt", "durationSec", amount, asset, network,
+                 "payTo", "paymentId", "authFrom", "authNonce", "authValidBefore", signature, "payloadJson", impressions, clicks, "updatedAt")
+               VALUES ('part-{mark}-{id}', 'part-{mark}-one', 'part-{mark}', '{NEVER}', 'bank', '{status}', now() - interval '8 days', now() - interval '1 day',
+                 604800, '99000', 'VND', '{NEVER}', '{NEVER}', '{mark}-{id}-{NEVER}', '{NEVER}', '{mark}-{id}-{NEVER}', '1', '{NEVER}', '{{}}', 30, 6, now())"#
+        )
+    };
+    run([
+        ad("alpha", "ad", "active"),
+        ad("alpha", "waits", "awaiting_transfer"),
+        ad("alpha", "off", "cancelled"),
+        ad("beta", "ad", "active"),
+        r#"INSERT INTO "AdStat" ("adId", bucket, impressions, clicks, invalid, "reachNew") VALUES
+             ('part-alpha-ad', '2026-01-01T01:00:00Z', 10, 2, 1, 5), ('part-alpha-ad', '2026-01-01T02:00:00Z', 20, 4, 0, 5)"#
+            .to_owned(),
+    ])
+    .await;
+    let path = |id: &str| format!("/api/v1/ads/{id}/stats");
+    let without = by(on, &path("part-alpha-ad"), "a").await;
+    assert_eq!(without.status, 500, "{}", without.body);
+    may_read_an_ad(true).await;
+    let own = by(on, &path("part-alpha-ad"), "a").await;
+    assert_eq!(own.status, 200, "{}", own.body);
+    assert!(!own.body.contains(NEVER), "{}", own.body);
+    assert_eq!(own.headers["cache-control"], "private, no-store");
+    let said: Value = serde_json::from_str(&own.body).expect("json");
+    let (stats, totals) = (&said["stats"], &said["stats"]["totals"]);
+    assert_eq!(stats["hourly"].as_array().map(Vec::len), Some(2));
+    let figures = ["impressions", "clicks", "invalid", "reach", "paid_vnd"].map(|n| &totals[n]);
+    assert_eq!(
+        json!(figures),
+        json!([30, 6, 1, 10, 99_000]),
+        "{}",
+        own.body
+    );
+    for id in [
+        "part-beta-ad",
+        "part-alpha-waits",
+        "part-alpha-off",
+        "none",
+        "a%201",
+    ] {
+        let answer = by(on, &path(id), "a").await;
+        assert_eq!(answer.status, 404, "{id}: {}", answer.body);
+    }
+    for letter in ["A", "z"] {
+        let answer = by(on, &path("part-alpha-ad"), letter).await;
+        assert_eq!(answer.status, 401, "{letter}: {}", answer.body);
+    }
+    let moved = ask(on, &path("part-alpha-ad"), Some("Bearer aaaa.bbbb")).await;
+    assert!(moved.headers.contains_key("x-accel-redirect"));
+    let mut owner = common::owner().await;
+    for function in OF_AN_AD {
+        for (word, link, status) in [("REVOKE", "FROM", 500), ("GRANT", "TO", 200)] {
+            let sql = format!("{word} EXECUTE ON FUNCTION public.{function} {link} eno_rust");
+            owner.execute(AssertSqlSafe(sql)).await.expect(word);
+            let answer = by(on, &path("part-alpha-ad"), "a").await;
+            assert_eq!(answer.status, status, "{word} {function}: {}", answer.body);
+        }
+    }
 }
 
 async fn a_listing_by_its_id(on: &Router) {
@@ -482,6 +565,8 @@ async fn what_the_login_itself_may_ask() {
             "the webhooks",
         ),
         (r#"SELECT count(phone) FROM "Seller""#, "the numbers"),
+        (r#"SELECT count(id) FROM "ListingAd""#, "the ads"),
+        (r#"SELECT count("adId") FROM "AdStat""#, "their figures"),
     ] {
         let refused = sqlx::query(closed).execute(&mut db).await.expect_err(why);
         let code = refused.as_database_error().and_then(|e| e.code());
@@ -501,6 +586,32 @@ async fn what_the_login_itself_may_ask() {
                 .await
                 .expect(function);
             assert_eq!(found, shops, "{function} {key}");
+        }
+        for (function, rows) in [("ad_of_key", 1), ("ad_hours_of_key", 2)] {
+            let sql = format!("SELECT count(*) FROM public.{function}($1, 'part-alpha-ad')");
+            let found: i64 = sqlx::query_scalar(AssertSqlSafe(sql))
+                .bind(key)
+                .fetch_one(&mut db)
+                .await
+                .expect(function);
+            assert_eq!(found, shops * rows, "{function} {key}");
+        }
+    }
+    // A key without the scope of the figures, whatever the service says.
+    for (scopes, rows) in [("listings:read analytics:readx", 0_i64), (ALL_SCOPES, 1)] {
+        run([format!(
+            r#"UPDATE "ApiKey" SET scopes = '{scopes}' WHERE id = 'part-alpha-key'"#
+        )])
+        .await;
+        for (function, each) in [("ad_of_key", 1), ("ad_hours_of_key", 2)] {
+            let sql = format!(
+                "SELECT count(*) FROM public.{function}('part-alpha-key', 'part-alpha-ad')"
+            );
+            let found: i64 = sqlx::query_scalar(AssertSqlSafe(sql))
+                .fetch_one(&mut db)
+                .await
+                .expect(function);
+            assert_eq!(found, rows * each, "{function} {scopes}");
         }
     }
 }

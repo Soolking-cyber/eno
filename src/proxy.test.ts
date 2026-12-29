@@ -431,7 +431,7 @@ describe('CSP reports', () => {
   })
 })
 
-/** The Rust service on this machine calls two paths without the edge header; everything else under /api keeps needing it. */
+/** The Rust service on this machine calls the routes under /api/internal without the edge header; everything else under /api keeps needing it. */
 describe('the edge pin and /api/internal', () => {
   const run = async (path: string, headers: Record<string, string> = {}) => {
     vi.stubEnv('NEXT_PUBLIC_APP_URL', 'https://eno.vn'); vi.stubEnv('EDGE_SECRET', 'edge')
@@ -439,11 +439,16 @@ describe('the edge pin and /api/internal', () => {
     const { proxy } = await import('./proxy')
     return proxy(new NextRequest(`http://127.0.0.1:3001${path}`, { method: 'POST', headers: { host: '127.0.0.1:3001', ...headers } })).status
   }
-  it('lets exactly these two through to their own check', async () => {
-    for (const path of ['/api/internal/purge', '/api/internal/push', '/api/internal/session']) expect(await run(path), path).toBe(200)
+  // Read from the folder: a route that is there but not in the proxy's list answers 403 to Rust, and what it does is lost.
+  it('lets every route of the folder through to its own check', async () => {
+    const { readdirSync } = await import('node:fs')
+    const { join } = await import('node:path')
+    const routes = readdirSync(join(__dirname, 'app/api/internal'), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name)
+    expect(routes.sort()).toEqual(['chat', 'purge', 'push', 'session'])
+    for (const name of routes) expect(await run(`/api/internal/${name}`), name).toBe(200)
   })
   it('⛔ not a neighbour, a longer path or another route', async () => {
-    for (const path of ['/api/internal', '/api/internal/', '/api/internal/other', '/api/internal/purge/x', '/api/internal/pushes', '/api/internal/sessions', '/api/internal/Purge', '/api/me', '/api/admin/listings']) {
+    for (const path of ['/api/internal', '/api/internal/', '/api/internal/other', '/api/internal/purge/x', '/api/internal/pushes', '/api/internal/chats', '/api/internal/sessions', '/api/internal/Purge', '/api/me', '/api/admin/listings']) {
       expect(await run(path), path).toBe(403)
     }
   })

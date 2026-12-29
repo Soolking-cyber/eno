@@ -14,6 +14,7 @@ use std::{
 use axum::{
     Extension,
     body::Body,
+    extract::Request,
     handler::Handler,
     http::{Method, header},
     routing::any_service,
@@ -136,13 +137,24 @@ async fn boards_as_in_typescript() {
                     now: at(event[3].as_i64().unwrap()),
                 });
             }
-            let shop = step["dash"].as_str().unwrap();
-            let board = dashboard_ads(&db, &stats, shop, at(0)).await;
+            let who = ["s1", "s2", "no"]
+                .iter()
+                .position(|shop| step["dash"] == *shop);
+            let person = shared::person(who.unwrap());
+            let owner = |session| Owner { person, session };
+            let board = dashboard_ads(&db, &stats, owner(Some(person)), at(0)).await;
             let mut got = board.map_or("throws".to_owned(), |ads| json::stringify(&ads).unwrap());
             if scenario["short"] == true || full.is_some() {
                 got = format!("{} {}", js_compat::text::utf16_len(&got), &sha(&got)[..12]);
             }
             assert_eq!(step["out"], got, "{}", scenario["name"]);
+            // Somebody else's session, one that is over, and none.
+            for session in [Some(shared::person(2)), Some(Uuid::nil()), None] {
+                if session != Some(person) {
+                    let none = dashboard_ads(&db, &stats, owner(session), at(0)).await;
+                    assert_eq!(none.unwrap(), []);
+                }
+            }
         }
     }
     shared::run_all(&mut admin, &head["reset"]).await;
@@ -292,7 +304,11 @@ async fn events_of_the_ads_that_run() {
         let request = request.body(Body::from(body)).unwrap();
         assert_eq!(shared::ask(&routes, &cx, request).await.0, 204);
     }
-    let board = dashboard_ads(&cx.db, &stats, "s1", DbTime::now()).await;
+    let owner = Owner {
+        person: shared::person(0),
+        session: Some(shared::person(0)),
+    };
+    let board = dashboard_ads(&cx.db, &stats, owner, DbTime::now()).await;
     let board = json::parse(&json::stringify(&board.unwrap()).unwrap()).unwrap();
     let figures = board.as_array().unwrap().iter().map(|ad| {
         let all = &ad["totals"];

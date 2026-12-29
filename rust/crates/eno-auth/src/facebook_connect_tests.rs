@@ -241,10 +241,14 @@ pub(crate) static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::co
 /// `ENO_AUTH_2_DB="$(fleetdb shared-lib_auth-2)"`: a throwaway database, which is emptied.
 pub(crate) async fn database() -> (PgConnection, Db) {
     let url = std::env::var("ENO_AUTH_2_DB").unwrap();
-    let ours = "postgresql://postgres@127.0.0.1:5571/eno_gate_u_";
-    assert!(url.starts_with(ours), "not a throwaway database");
+    let ours = url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_");
+    assert!(ours, "not a throwaway database");
     let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
-    let admin = PgConnection::connect(&url).await.unwrap();
+    let mut admin = PgConnection::connect(&url).await.unwrap();
+    let helpers = include_str!("../../../../scripts/rust-login-sign-in-helpers.sql");
+    // The recorded hand-offs have any text for an address; handoff_routes_tests.rs has the real ones.
+    let any = helpers.replace("https://sb.eno.vn/auth/v1/authorize?", "");
+    run_sql(&mut admin, &any).await;
     (admin, Db::connect(&config).await.unwrap())
 }
 
