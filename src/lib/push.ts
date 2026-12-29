@@ -5,6 +5,7 @@ import { sendNativePushToProfile } from './native-push'
 import { badgeCountFor } from './unread'
 import { logError } from '@/lib/log'
 import { pickLocale } from './admin-macros'
+import { isAllowedPushEndpoint } from './ssrf'
 
 // Configure VAPID once per process. If the keys aren't set (e.g. local dev
 // without push configured), sending becomes a safe no-op rather than throwing.
@@ -95,6 +96,8 @@ export async function sendPushToProfile(profileId: string, input: PushInput, del
 
   await Promise.all(
     subs.map(async (s) => {
+      // The same rule as when it was saved (api/push/subscribe): only a known push service is asked.
+      if (!isAllowedPushEndpoint(s.endpoint)) return
       try {
         await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, body, options)
         sent++

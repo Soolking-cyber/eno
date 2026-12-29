@@ -559,6 +559,28 @@ async fn the_login_itself_opens_nothing() {
             }
         }
     }
+    // Called by this login and by nobody else but the owner: not by PUBLIC, and by none of the roles of the data API.
+    for (function, _) in FUNCTIONS {
+        let who = r#"SELECT coalesce(string_agg(coalesce(r.rolname, 'PUBLIC'), ' ' ORDER BY r.rolname), '')
+              FROM pg_proc p CROSS JOIN aclexplode(coalesce(p.proacl, acldefault('f', p.proowner))) a LEFT JOIN pg_roles r ON r.oid = a.grantee
+             WHERE p.oid = to_regprocedure('public.' || $1) AND a.grantee <> p.proowner"#;
+        let who: String = sqlx::query_scalar(who)
+            .bind(function)
+            .fetch_one(&mut test.owner)
+            .await
+            .expect("who");
+        assert_eq!(who, "eno_rust", "{function}");
+        for role in ["anon", "authenticated", "service_role"] {
+            let may = "SELECT has_function_privilege($1, 'public.' || $2, 'EXECUTE')";
+            let may: bool = sqlx::query_scalar(may)
+                .bind(role)
+                .bind(function)
+                .fetch_one(&mut test.owner)
+                .await
+                .expect("may");
+            assert!(!may, "{role} {function}");
+        }
+    }
     assert_eq!(test.rows().await, before);
     done(&mut test).await;
 }
