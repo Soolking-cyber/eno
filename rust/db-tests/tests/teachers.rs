@@ -23,11 +23,11 @@ const ASKED: &str = "/api/teachers/video-share?conversationId=own-lesson";
 const PHONE: &str = "+84900000001";
 const MAIL: &str = "teacher@own.example.test";
 
-/// Every row these routes may touch, as text.
+/// Every row these routes may touch, as text. Of profiles and listings only those of this file: others leave some behind.
 const ROWS: &str = r#"
     SELECT 'reveal ' || "listingId" || ' ' || "viewerId" FROM "ContactReveal"
-    UNION ALL SELECT 'profile ' || id || ' ' || status || ' ' || ("coverConfirmedAt" IS NOT NULL) FROM "TeacherProfile"
-    UNION ALL SELECT 'listing ' || id || ' ' || status || ' ' || ("availabilityConfirmedAt" IS NOT NULL) FROM "Listing" WHERE "listingType" = 'teacher'
+    UNION ALL SELECT 'profile ' || id || ' ' || status || ' ' || ("coverConfirmedAt" IS NOT NULL) FROM "TeacherProfile" WHERE id LIKE 'own-%'
+    UNION ALL SELECT 'listing ' || id || ' ' || status || ' ' || ("availabilityConfirmedAt" IS NOT NULL) FROM "Listing" WHERE id LIKE 'own-%' AND "listingType" = 'teacher'
     UNION ALL SELECT 'private ' || "teacherProfileId" || ' ' || md5(p::text) FROM "TeacherPrivate" p
     UNION ALL SELECT 'share ' || "conversationId" || ' ' || md5(s::text) FROM "TeacherContactShare" s
     UNION ALL SELECT 'draft ' || "profileId" || ' ' || step || ' ' || rev || ' ' || (data->>'bio') FROM "TeacherDraft" WHERE data ? 'bio'
