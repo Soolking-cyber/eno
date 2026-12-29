@@ -16,6 +16,7 @@ const COUNTERS = 'rust/crates/eno-metrics/src/routes'
 const LISTINGS = 'rust/crates/eno-listings/src/routes'
 const SCHOOLS = 'rust/crates/eno-schools/src/routes'
 const TEACHERS = 'rust/crates/eno-teachers/src/routes'
+const AUTH = 'rust/crates/eno-auth/src/routes'
 /** What decides which listings a public read shows, what their cards say, and in which language. */
 const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
   'linked-seller', 'price-unit', 'rental-facts', 'serialize', 'stale', 'storefront-avatar', 'translate'].map((name) => `src/lib/${name}.ts`)
@@ -34,6 +35,9 @@ const FILES = ['api/handler', 'core/media', 'core/video-owner', 'ratelimit', 'su
 const THREADS = ['app-review-gates', 'edition', 'edition-scope', 'support-thread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
 /** What a teacher shares in a chat, and who is refused it. */
 const SHARED = ['api/handler', 'enforcement', 'review-seat-accounts', 'teachers/share', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
+/** The steps of a sign-in that make no session. */
+const CARRY = ['src/components/teachers/teacher-form-rules.ts', 'src/lib/api/handler.ts', 'src/lib/auth/carry.ts']
+const HANDOFF = ['api/body', 'auth/handoff', 'client-ip', 'ratelimit'].map((name) => `src/lib/${name}.ts`)
 const CRON = ['src/lib/api/dry-run.ts', 'src/lib/api/handler.ts']
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
@@ -166,6 +170,16 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/teachers/cv': { route: 'api/teachers/cv', rust: `${TEACHERS}/cv.rs`, only: [...WHO, ...SHARED, 'src/lib/teachers/cv-store.ts'] },
   '/api/teachers/video': { route: 'api/teachers/video', rust: `${TEACHERS}/video.rs`, only: [...WHO, ...SHARED, 'src/lib/teachers/video-store.ts'] },
   '/api/teachers/me/video': { route: 'api/teachers/me/video', rust: `${TEACHERS}/me_video.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/teachers/video-store.ts'] },
+  // Steps of a sign-in that make no session.
+  '/api/auth/native-config': { route: 'api/auth/native-config', rust: `${AUTH}/native_config.rs` },
+  '/api/auth/carry': { route: 'api/auth/carry', rust: `${AUTH}/carry.rs`, only: CARRY },
+  '/api/auth/carry/take': { route: 'api/auth/carry/take', rust: `${AUTH}/carry_take.rs`, only: CARRY },
+  '/api/auth/handoff/open': { route: 'api/auth/handoff/open', rust: `${AUTH}/handoff_open.rs`, only: [...HANDOFF, 'src/lib/auth-origin.ts', 'src/lib/auth/handoff-client.ts'] },
+  '/api/auth/handoff/url': { route: 'api/auth/handoff/url', rust: `${AUTH}/handoff_url.rs`, only: HANDOFF },
+  '/api/auth/handoff/claim': { route: 'api/auth/handoff/claim', rust: `${AUTH}/handoff_claim.rs`, only: HANDOFF },
+  '/api/auth/handoff/consent': { route: 'api/auth/handoff/consent', rust: `${AUTH}/handoff_consent.rs`, only: HANDOFF },
+  '/api/auth/handoff/redeem': { route: 'api/auth/handoff/redeem', rust: `${AUTH}/handoff_redeem.rs`, only: HANDOFF },
+  '/api/auth/apple/nonce': { route: 'api/auth/apple/nonce', rust: `${AUTH}/apple_nonce.rs`, only: ['src/lib/apple-signin.ts', 'src/lib/auth/apple-siwa.ts', 'src/lib/auth/google-oauth.ts', 'src/lib/client-ip.ts', 'src/lib/ratelimit.ts'] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
   '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },

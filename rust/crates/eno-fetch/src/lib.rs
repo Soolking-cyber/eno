@@ -145,6 +145,15 @@ impl Fetch {
         Self::build(hang_up, Reach::Inside(origins), |builder| builder)
     }
 
+    /// Like [`Fetch::inside`] for one address, but every connection goes to this Unix socket. What is written there has arrived at once, so
+    /// a test under a clock of its own has nothing on the way that the clock does not know of.
+    #[cfg(all(unix, any(test, feature = "test-util")))]
+    pub fn through(socket: &std::path::Path, address: &str) -> Result<Self, String> {
+        let origin = Url::parse(address).map_err(|_| "not a URL")?.origin();
+        let reach = Reach::Inside(vec![origin]);
+        Self::build(HangUp::Fails, reach, |builder| builder.unix_socket(socket))
+    }
+
     fn build(
         hang_up: HangUp,
         reach: Reach,

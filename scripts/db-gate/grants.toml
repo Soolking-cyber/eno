@@ -108,6 +108,15 @@ functions = [
   "api_key_used(text)",
   "shop_of_key(text)",
   "webhooks_of_key(text)",
+  # A sign-in that an app hands to the browser, and a form carried to the app's browser (scripts/rust-login-sign-in-helpers.sql): the login has
+  # no right on either table. Google's code leaves only for the pair the browser showed, and none of these puts one there.
+  "handoff_open(text, text)",
+  "handoff_url(text)",
+  "handoff_state(text)",
+  "handoff_consent(text, text, text)",
+  "handoff_void(text, text)",
+  "handoff_redeem(text, text)",
+  "carry_drop(text)",
   # The nightly jobs (scripts/rust-login-timers.sql): steps over rows this login may not read. They answer with a number, or with ids.
   "close_late_school_proofs(timestamp without time zone, text[])",
   "erase_school_proof_links(timestamp without time zone, text[])",

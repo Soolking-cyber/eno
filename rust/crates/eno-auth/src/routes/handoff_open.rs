@@ -120,7 +120,9 @@ fn checked(
     let url = Url::parse(raw).map_err(|_| BAD)?;
     let ours = auth_server.and_then(|server| Url::parse(server).ok());
     let ours = ours.is_some_and(|server| server.origin() == url.origin());
-    if url.scheme() != "https" || !ours || url.path() != "/auth/v1/authorize" {
+    // TypeScript lets a login pass, which the origin does not show. Our form writes none.
+    let login = !url.username().is_empty() || url.password().is_some();
+    if url.scheme() != "https" || !ours || login || url.path() != "/auth/v1/authorize" {
         return Err(code!("bad_url_host"));
     }
     if raw.contains('#') {

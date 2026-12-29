@@ -8,6 +8,10 @@ publish.workspace = true
 [lints]
 workspace = true
 
+[features]
+# For the tests of other crates: `Fetch::through`.
+test-util = []
+
 [dependencies]
 bytes = "1.12.2"
 getrandom = "0.4.4"
