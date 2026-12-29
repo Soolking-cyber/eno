@@ -270,7 +270,6 @@ pub(crate) const HOSTILE: [&str; 26] = [
 
 /// The whole guard with the real rules of `phone.ts`, `publish-guard.ts` and `copy-rules.ts`.
 #[test]
-#[ignore = "needs copy_rules.rs of area-concierge-6"]
 fn speakable_with_the_real_rules() {
     for row in rows() {
         let input = row[0].as_str().unwrap();
