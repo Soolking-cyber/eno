@@ -159,10 +159,10 @@ fn status_reads() -> Router<Cx> {
 }
 
 /// What the map, the shelves and the lists of models may hold of the pool together: nothing counts how often an address asks for them.
-const SHELF_PLACES: usize = 3;
+const SHELF_PLACES: usize = 4;
 /// Of one visitor at once, over all the reads of listings. A page opens several, and an office or a mobile network is one address: they wait
 /// for each other for milliseconds.
-const EACH: usize = 4;
+const EACH: usize = 2;
 /// Then Next answers. With the work itself it must stay below the 15 s after which nginx asks Next anyway.
 const WAIT: Duration = Duration::from_secs(5);
 
