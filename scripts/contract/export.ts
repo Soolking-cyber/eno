@@ -384,6 +384,14 @@ async function copyRules() {
   return { retiredTrustClaims: RETIRED_TRUST_CLAIMS.map(r), teachersCounselWords: r(TEACHERS_COUNSEL_WORDS) }
 }
 
+/** What the model is told when it drafts an avatar's persona, and must answer (eno-classroom: persona_ai.rs). */
+async function classroomPersona() {
+  const { personaAsk } = await import('../../src/lib/classroom/persona-ai')
+  const { DEFAULT_TRAITS } = await import('../../src/lib/classroom/persona')
+  const ask = personaAsk({ avatarName: '', traits: DEFAULT_TRAITS, facts: [], ownText: '' })
+  return { note: 'The avatar persona drafted by the model (eno-classroom: persona_ai.rs).', instruction: ask.system, schema: ask.schema }
+}
+
 const pageLists: string[][] = []
 const files: Record<string, unknown> = {
   'http.json': takePageLists(await http(), pageLists),
@@ -401,6 +409,7 @@ const files: Record<string, unknown> = {
   'geo-cases.json': await geoCases(),
   'concierge-lexicon.json': await conciergeLexicon(),
   'copy-rules.json': await copyRules(),
+  'classroom-persona.json': await classroomPersona(),
   'partner-stores.json': (await import('../../src/lib/partner-stores')).PARTNER_STORES,
   'iso-alpha3.json': [...(await import('../../src/lib/payments/eligibility')).ISO_ALPHA3],
   'vn-banks.json': (await import('../../src/lib/payments/vn-banks')).VN_BANKS,

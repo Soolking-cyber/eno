@@ -50,6 +50,9 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `district-words.json`, `job-listing.json` | the words by which a search is read as a district; the job boards, their places and the screen of a hiring post's text | export |
 | `llms-txt.json` | the long texts of `/llms.txt` and its section files, with the site's address left open. Its guides section changes with a guide carry | export |
 | `mt-job.json` | the patterns and word lists by which the daily listing translation judges a text and its translation | export |
+| `classroom-tutor.json` | what the tutor is told and must answer for one turn: instruction, rules, both shapes of the answer | export |
+| `classroom-room-check.json` | what the two models are told and must answer for a room picture that a teacher uploads | export |
+| `classroom-persona.json` | what the model is told when it drafts an avatar's persona, and the shape of its answer | export |
 | `classroom-report.json` | what the model is told before it writes the report of a practice session, the shape of its answer, and the ready-made avatars | export |
 | `concierge-brief.json` | what the concierge's model is told and the shape of its answer, for both brains (the order of the keys counts); the shelves it may open. The newest model year is `{MAX_YEAR}`, the server puts it in | export |
 | `promo-slides.json` | the slides of the home banner: where each leads, its picture for phones, the texts for it and the advertiser | export |
