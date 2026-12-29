@@ -82,7 +82,7 @@ pub(crate) fn cx(database: &str, auth: &str, more: &[(&str, &str)]) -> Cx {
 
 /// Everybody's session has their own id, as in [`token`].
 pub(crate) const SESSIONS: &str = r#";CREATE SCHEMA IF NOT EXISTS auth; CREATE TABLE IF NOT EXISTS auth.sessions (id uuid PRIMARY KEY, user_id uuid NOT NULL);
-    INSERT INTO auth.sessions (id, user_id) SELECT p, p FROM (SELECT ('00000000-0000-4000-8000-00000000000' || n)::uuid AS p FROM generate_series(1, 9) n UNION SELECT 'abcdef00-0000-4000-8000-000000000001') people ON CONFLICT DO NOTHING;"#;
+    INSERT INTO auth.sessions (id, user_id) SELECT p, p FROM (SELECT ('00000000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid AS p FROM generate_series(1, 10) n UNION SELECT 'abcdef00-0000-4000-8000-000000000001') people ON CONFLICT DO NOTHING;"#;
 
 /// A token only the auth server can judge (no key id), made here so that no key-shaped text is kept in a file.
 fn token(sub: &str) -> String {

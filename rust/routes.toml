@@ -645,6 +645,7 @@ probe_has = '"message":"GET not supported; use POST\."'
 
 # A message or an offer: the heart of the chat. What follows it (the bell of an offer here; pushes, the shop's welcome, the teacher's bell and the
 # way back to WhatsApp in Next) needs Next with /api/internal/chat. This group and the next two need scripts/rust-login-chat-writes.sql.
+# What staff write in somebody's support thread is handed on to Next: the server's eno-rs-location.conf must have `@eno_rs_to_next`.
 [[group]]
 name = "message-send"
 owner = "group-5b"

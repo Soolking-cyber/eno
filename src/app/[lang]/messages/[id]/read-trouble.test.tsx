@@ -13,8 +13,9 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
  * ⚠️ EXPLICIT CLEANUP — no vitest `globals`, so Testing Library registers no afterEach of its own.
  */
 
+const toastError = vi.hoisted(() => vi.fn())
 vi.mock('sonner', () => ({
-  toast: Object.assign(() => 0, { dismiss: () => {}, error: () => 0, success: () => 0, loading: () => 0, message: () => 0 }),
+  toast: Object.assign(() => 0, { dismiss: () => {}, error: toastError, success: () => 0, loading: () => 0, message: () => 0 }),
 }))
 const chat = vi.hoisted(() => ({
   cached: null as unknown,
@@ -123,6 +124,7 @@ beforeEach(() => {
       }
       return settle(r, me)
     }
+    if (init?.method === 'POST' && url === '/api/conversations/c1/messages') return Promise.resolve(json(401, { error: 'auth_required' }))
     return Promise.resolve(json(200, {}))
   }))
 })
@@ -432,5 +434,21 @@ describe('only THIS thread is painted as this thread', () => {
     await tick(50)
     expect(screen.queryByText('From another thread')).toBeNull()
     expect(couldNotLoad()).toBe(true)
+  })
+})
+
+describe('the session ended while the thread is open', () => {
+  it('a message that is refused stays on the screen, and the person hears why', async () => {
+    render(<ThreadPage />)
+    await tick(0)
+    expect(painted()).toBe(true)
+    const field = screen.getByRole('textbox')
+    field.innerText = 'my long answer' // jsdom keeps it as a plain property
+    fireEvent.input(field)
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }))
+    await tick(0)
+    expect(screen.getByText('my long answer')).toBeTruthy()
+    expect(shown(/Not sent — tap to retry/)).toBe(true)
+    expect(toastError.mock.calls.flat()).toEqual(['Your session may have expired. Sign in again, or try once more.'])
   })
 })

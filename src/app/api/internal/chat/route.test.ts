@@ -4,7 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 const later: (() => unknown)[] = []
 vi.mock('next/server', async (load) => ({ ...(await load<object>()), after: (work: () => unknown) => { later.push(work) } }))
 const findUnique = vi.hoisted(() => vi.fn())
-vi.mock('@/lib/db', () => ({ db: { message: { findUnique } } }))
+const thread = vi.hoisted(() => vi.fn())
+vi.mock('@/lib/db', () => ({ db: { message: { findUnique }, conversation: { findUnique: thread } } }))
 const claimed = vi.hoisted(() => new Set<string>())
 vi.mock('@/lib/ratelimit', () => ({ kv: { set: async (key: string) => (claimed.has(key) ? null : (claimed.add(key), 'OK')) } }))
 const recordFixedPriceOfferAttempt = vi.hoisted(() => vi.fn(async () => {}))
@@ -18,6 +19,7 @@ vi.mock('@/lib/whatsapp-bridge', () => ({ whatsappRecipientFor }))
 const sendWhatsAppText = vi.hoisted(() => vi.fn(async () => ({ ok: true })))
 vi.mock('@/lib/whatsapp', () => ({ sendWhatsAppText }))
 
+import { LISTING_REMOVED } from '@/lib/listing-removed'
 import { POST } from './route'
 
 const SECRET = 'for-tests-'.repeat(4)
@@ -69,13 +71,23 @@ describe('POST /api/internal/chat', () => {
     await run()
     expect(sendWhatsAppText.mock.calls).toEqual([['84900000000', 'our answer']])
   })
-  it('counts a refused offer before it answers', async () => {
-    expect((await call({ fixedPriceOfferBy: BUYER })).status).toBe(200)
-    expect(recordFixedPriceOfferAttempt.mock.calls).toEqual([[BUYER]])
+  it.each([
+    ['the buyer of a fixed price', { buyerProfileId: BUYER, listing: { negotiable: false, listingType: 'sell', status: 'active' } }, [[BUYER]]],
+    ['somebody else', { buyerProfileId: SELLER, listing: { negotiable: false, listingType: 'sell', status: 'active' } }, []],
+    ['a price to talk about', { buyerProfileId: BUYER, listing: { negotiable: true, listingType: 'sell', status: 'active' } }, []],
+    ['a job', { buyerProfileId: BUYER, listing: { negotiable: false, listingType: 'job', status: 'active' } }, []],
+    ['a removed listing', { buyerProfileId: BUYER, listing: { negotiable: false, listingType: 'sell', status: LISTING_REMOVED } }, []],
+    ['no listing', { buyerProfileId: BUYER, listing: null }, []],
+    ['no thread', null, []],
+  ])('a refused offer is counted before the answer, and only where it can be true: %s', async (_, row, counted) => {
+    thread.mockResolvedValue(row)
+    expect((await call({ fixedPriceOfferBy: BUYER, in: 'c1' })).status).toBe(200)
+    expect(thread.mock.calls[0][0].where).toEqual({ id: 'c1' })
+    expect(recordFixedPriceOfferAttempt.mock.calls).toEqual(counted)
   })
   it('⛔ takes nothing else, and nobody else', async () => {
-    for (const body of [{}, { sent: 'm1' }, { sent: '../x', before: DAY_AGO }, { fixedPriceOfferBy: 'x' }, { fixedPriceOfferBy: BUYER, sent: 'm1' }, { sent: 'm1', before: DAY_AGO, text: 'x' }]) expect((await call(body)).status).toBe(400)
-    expect((await call({ fixedPriceOfferBy: BUYER }, 'x'.repeat(40))).status).not.toBe(200)
+    for (const body of [{}, { sent: 'm1' }, { sent: '../x', before: DAY_AGO }, { fixedPriceOfferBy: BUYER }, { fixedPriceOfferBy: 'x', in: 'c1' }, { fixedPriceOfferBy: BUYER, in: '../x' }, { fixedPriceOfferBy: BUYER, in: 'c1', sent: 'm1' }, { sent: 'm1', before: DAY_AGO, text: 'x' }]) expect((await call(body)).status).toBe(400)
+    expect((await call({ fixedPriceOfferBy: BUYER, in: 'c1' }, 'x'.repeat(40))).status).not.toBe(200)
     expect(recordFixedPriceOfferAttempt).not.toHaveBeenCalled()
   })
 })

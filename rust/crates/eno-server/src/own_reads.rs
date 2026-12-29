@@ -27,6 +27,8 @@ use eno_db::Db;
 use eno_fetch::Fetch;
 use eno_trust::push::BY_NEXT;
 
+use crate::to_next::{is_to_next, to_next};
+
 const NEXT: &str = "ENO_NEXT_URL";
 const NEXT_SECRET: &str = "ENO_INTERNAL_SECRET";
 
@@ -138,7 +140,7 @@ impl OwnReads {
             .merge(saved_listings_price_alerts::routes())
             .merge(feedback::posts())
             .merge(conversations_id::deletes())
-            .merge(conversations_id_messages::routes())
+            .merge(conversations_id_messages::routes(to_next))
             .merge(conversations_id_messages_mid::routes())
             .merge(messages_id_reactions::routes())
             .merge(conversations_id_offer::routes())
@@ -152,8 +154,12 @@ impl OwnReads {
     }
 }
 
-/// Refusals and failures too. Where Next names nothing this is more than it sends.
+/// Refusals and failures too. Where Next names nothing this is more than it sends. Not what is handed on: nginx would keep this header beside
+/// that of Next.
 async fn kept_by_nobody(mut answer: Response) -> Response {
+    if is_to_next(&answer) {
+        return answer;
+    }
     let private = HeaderValue::from_static("private, no-store");
     answer.headers_mut().insert(header::CACHE_CONTROL, private);
     answer

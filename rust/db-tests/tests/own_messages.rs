@@ -82,6 +82,7 @@ async fn a_message_is_sent_once() {
     let (alpha, other) = (test.stand.sign_in(ALPHA), test.stand.sign_in(OTHER));
     let stranger = test.stand.sign_in(BETA);
     refusals_write_nothing(&mut test, &alpha, &stranger).await;
+    support_threads(&mut test, &alpha, &stranger).await;
     texts(&mut test, &alpha, &other).await;
     offers(&mut test, &alpha, &other).await;
     a_teacher_who_has_not_answered(&mut test, &alpha).await;
@@ -175,10 +176,55 @@ async fn refusals_write_nothing(test: &mut Test, alpha: &str, stranger: &str) {
     assert_eq!(said(&refused), (409, &*error("not_negotiable")));
     assert_eq!(
         test.handed_over().await,
-        [json!({ "fixedPriceOfferBy": ALPHA })]
+        [json!({ "fixedPriceOfferBy": ALPHA, "in": "own-alphamark-buys" })]
     );
     test.sql(&set("negotiable = true")).await;
     assert_eq!(test.rows().await, before);
+}
+
+/// Staff in a support thread are handed on before anything is counted, whatever they send. The visitor writes here, and nobody else does.
+async fn support_threads(test: &mut Test, alpha: &str, stranger: &str) {
+    test.sql(&format!(
+        r#"INSERT INTO "Seller" (id, name) VALUES ('eno-support-desk', 'eno') ON CONFLICT (id) DO NOTHING;
+           INSERT INTO "Conversation" (id, "buyerProfileId", "sellerId") VALUES ('own-support', '{ALPHA}', 'eno-support-desk')"#
+    ))
+    .await;
+    test.fresh().await;
+    let path = "/api/conversations/own-support/messages";
+    let staff = test.stand.sign_in(STAFF);
+    let before = test.rows().await;
+    for (by, body) in [
+        (
+            By::Browser(&staff),
+            r#"{"body":"an answer","clientId":"s"}"#,
+        ),
+        (By::App(&staff), r#"{"offerAmount":5}"#),
+        (By::Browser(&staff), "no JSON"),
+    ] {
+        let answer = test.ask("POST", path, by, "", body).await;
+        assert_eq!(said(&answer), (200, ""), "{by:?}");
+        assert_eq!(answer.header("x-accel-redirect"), ["@eno_rs_to_next"]);
+        for name in ["set-cookie", "cache-control", "content-type"] {
+            assert!(answer.header(name).is_empty(), "{name}: {}", answer.head);
+        }
+    }
+    let counted: i64 = sqlx::query_scalar("SELECT count(*) FROM rl_window")
+        .fetch_one(&mut test.owner)
+        .await
+        .expect("counters");
+    assert_eq!(counted, 0);
+    let elsewhere = test.ask("POST", BUYS, By::Browser(&staff), "", r#"{"body":"x"}"#);
+    assert_eq!(said(&elsewhere.await), (403, &*error("forbidden")));
+    let refused = test.post(path, stranger, json!({ "body": "x" })).await;
+    assert_eq!(said(&refused), (403, &*error("forbidden")));
+    assert_eq!(test.rows().await, before);
+    let sent = test
+        .post(path, alpha, json!({ "body": "my question" }))
+        .await;
+    assert_eq!(sent.status, 200, "{}", sent.body);
+    assert_eq!(test.handed_over().await.len(), 1);
+    test.sql(r#"DELETE FROM "Message" WHERE "conversationId" = 'own-support'"#)
+        .await;
 }
 
 async fn texts(test: &mut Test, alpha: &str, other: &str) {
@@ -509,6 +555,10 @@ async fn what_the_login_itself_may_do() {
             "SELECT at FROM public.send_message('own-rule-1', '{thread}', '{who}', {session}, {rest}, NULL)"
         )
     };
+    let offer = |amount: &str| {
+        let rest = format!("'x', true, {amount}");
+        say(ALPHA, "own-alphamark-buys", "gen_random_uuid()", &rest)
+    };
     for (sql, why) in [
         (insert("kind", "'text'"), "row-level security"),
         (
@@ -540,6 +590,12 @@ async fn what_the_login_itself_may_do() {
             ),
             "not a message",
         ),
+        (offer("'NaN'"), "not a message"),
+        (offer("'Infinity'"), "not a message"),
+        (offer("1e12 + 1"), "not a message"),
+        (offer("0.5"), "not a message"),
+        (offer("1.5"), "not a message"),
+        (offer("NULL"), "not a message"),
         (
             say(
                 ALPHA,
@@ -625,6 +681,8 @@ async fn what_the_login_itself_may_do() {
         (ALPHA, "own-alphamark-buys", own(BETA), "no_session"),
         (BETA, "own-alphamark-buys", own(BETA), "forbidden"),
         (ALPHA, "nowhere", own(ALPHA), "forbidden"),
+        (BETA, "own-support", own(BETA), "forbidden"),
+        (STAFF, "own-support", own(STAFF), "forbidden"),
     ] {
         // The owner reads the sessions for the test; the function is the same.
         let sql =

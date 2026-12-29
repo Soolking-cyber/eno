@@ -4,8 +4,10 @@ import { route } from '@/lib/api/handler'
 import { neverStored } from '@/lib/api/internal-caller'
 import { db } from '@/lib/db'
 import { followUps } from '@/lib/message-follow-up'
+import { isRemovedStatus } from '@/lib/listing-removed'
 import { recordFixedPriceOfferAttempt } from '@/lib/offer-guard'
 import { kv } from '@/lib/ratelimit'
+import { offerlessType } from '@/lib/taxonomy'
 import { TEACHER_LISTING_TYPE } from '@/lib/teachers/constants'
 import { isQuietGap } from '@/lib/teachers/notify'
 
@@ -16,11 +18,13 @@ const BODY_CAP = 4 * 1024
 const FRESH_MS = 5 * 60_000
 const ONCE_SEC = 3600
 
+const rowId = z.string().regex(/^[\w-]{1,64}$/)
+
 const chatRequest = z.union([
   /** A person's message is saved. `before`: the time of the thread's last message until then. */
-  z.strictObject({ sent: z.string().regex(/^[\w-]{1,64}$/), before: z.iso.datetime() }),
-  /** An offer on a fixed price was refused. */
-  z.strictObject({ fixedPriceOfferBy: z.uuid() }),
+  z.strictObject({ sent: rowId, before: z.iso.datetime() }),
+  /** An offer on a fixed price was refused in this thread. */
+  z.strictObject({ fixedPriceOfferBy: z.uuid(), in: rowId }),
 ])
 
 /**
@@ -31,7 +35,14 @@ export const POST = neverStored(route(
   { auth: 'internal', body: chatRequest, maxBodyBytes: BODY_CAP },
   async ({ body }) => {
     if ('fixedPriceOfferBy' in body) {
-      await recordFixedPriceOfferAttempt(body.fixedPriceOfferBy)
+      const thread = await db.conversation.findUnique({
+        where: { id: body.in },
+        select: { buyerProfileId: true, listing: { select: { negotiable: true, listingType: true, status: true } } },
+      })
+      const listing = thread?.buyerProfileId === body.fixedPriceOfferBy ? thread.listing : null
+      if (listing && !listing.negotiable && !offerlessType(listing.listingType) && !isRemovedStatus(listing.status)) {
+        await recordFixedPriceOfferAttempt(body.fixedPriceOfferBy)
+      }
       return { ok: true }
     }
     const message = await db.message.findUnique({

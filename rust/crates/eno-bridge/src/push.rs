@@ -36,12 +36,12 @@ impl Bridge {
             .await
     }
 
-    /// Tells Next that an offer on a fixed price was refused. It counts them, and has done so when this returns.
+    /// Tells Next that an offer on a fixed price was refused in this thread. It looks whether that is so, and has counted when this returns.
     ///
     /// # Errors
     /// As [`Bridge::push`].
-    pub async fn fixed_price_offer(&self, buyer: Uuid) -> Result<(), BridgeError> {
-        self.hand_over("chat", json!({ "fixedPriceOfferBy": buyer }))
+    pub async fn fixed_price_offer(&self, buyer: Uuid, thread: &str) -> Result<(), BridgeError> {
+        self.hand_over("chat", json!({ "fixedPriceOfferBy": buyer, "in": thread }))
             .await
     }
 
