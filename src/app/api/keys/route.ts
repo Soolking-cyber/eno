@@ -58,14 +58,18 @@ export async function POST(req: NextRequest) {
   const scopes = requested.filter((s) => VALID_SCOPES.has(s))
   if (scopes.length === 0) return NextResponse.json({ error: 'invalid_scopes' }, { status: 400 })
 
-  const live = await db.apiKey.count({ where: { sellerId: who.sellerId, revokedAt: null } })
-  if (live >= MAX_KEYS_PER_SHOP) return NextResponse.json({ error: 'too_many_keys', max: MAX_KEYS_PER_SHOP }, { status: 400 })
-
   const { secret, prefix, hashedKey } = generateApiKey('live')
-  const key = await db.apiKey.create({
-    data: { sellerId: who.sellerId, profileId: who.profileId, name, prefix, hashedKey, scopes: scopes.join(' ') },
-    select: { id: true, name: true, prefix: true, scopes: true, createdAt: true },
+  // Counted and made under one lock per shop. The Rust service takes the same one: keep its name.
+  const key = await db.$transaction(async (tx) => {
+    await tx.$executeRaw`select pg_advisory_xact_lock(hashtext(${`api-keys:${who.sellerId}`}))`
+    const live = await tx.apiKey.count({ where: { sellerId: who.sellerId, revokedAt: null } })
+    if (live >= MAX_KEYS_PER_SHOP) return null
+    return tx.apiKey.create({
+      data: { sellerId: who.sellerId, profileId: who.profileId, name, prefix, hashedKey, scopes: scopes.join(' ') },
+      select: { id: true, name: true, prefix: true, scopes: true, createdAt: true },
+    })
   })
+  if (!key) return NextResponse.json({ error: 'too_many_keys', max: MAX_KEYS_PER_SHOP }, { status: 400 })
   return NextResponse.json({ key: { ...key, secret } }, { status: 201 }) // secret shown ONCE
 }
 
