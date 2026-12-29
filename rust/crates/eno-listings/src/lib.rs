@@ -66,6 +66,7 @@ pub mod price_stat;
 pub mod product_feed;
 pub mod publish_funnel;
 pub mod publish_funnel_codes;
+mod question;
 pub mod rail_listing;
 pub mod ranked_page;
 pub mod related_rail;

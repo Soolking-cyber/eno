@@ -11,7 +11,18 @@ pub(crate) fn recorded(file: &str, ours: impl Fn(&str, &Value) -> Value) -> usiz
     let folder = std::env::var("SHARED_LIB_6_FULL").unwrap_or_else(|_| small.to_owned());
     let text = std::fs::read_to_string(format!("{folder}/{file}")).unwrap();
     for line in text.lines() {
-        let case: Value = serde_json::from_str(line).unwrap();
+        let mut case: Value = serde_json::from_str(line).unwrap();
+        // Of a name that comes twice TypeScript applies the same condition twice, Rust once.
+        if case[0] == "query" {
+            for filters in case[2].as_array_mut().unwrap() {
+                let mut seen = Vec::new();
+                filters.as_array_mut().unwrap().retain(|one| {
+                    let new = !seen.contains(one);
+                    seen.push(one.clone());
+                    new
+                });
+            }
+        }
         let answer = ours(case[0].as_str().unwrap(), &case[1]);
         assert_eq!(answer, case[2], "{} of {}", case[0], case[1]);
     }
@@ -76,4 +87,27 @@ fn a_posting_window_is_typescripts() {
 fn a_member_of_every_object_is_no_device() {
     let only = attr_needles("compatibleWith", "constructor");
     assert_eq!(only.attributes, [r#""compatibleWith":"constructor""#]);
+}
+
+#[test]
+fn a_filter_counts_once_and_no_more_than_a_panel_has() {
+    let ask = |query: &str| attr_filters_from(&js_compat::url::parse_query(query));
+    let pair = |key: &str, value: &str| (key.to_owned(), value.to_owned());
+    // The first value of a name, and one condition for two names that clean to the same key.
+    let found = ask("attr_ram=8&attr_ram=16&attr_r-am=8&attr_r.am=16&attr_x=all&attr_x=1&attr_=1");
+    assert_eq!(found, [pair("ram", "8"), pair("ram", "16")]);
+    let long = "x".repeat(8_000);
+    let same = format!("?attr_ram={long}{}", "&attr_ram=".repeat(700));
+    assert_eq!(ask(&same), [pair("ram", &long)]);
+    let many: String = (0..700).map(|n| format!("&attr_k{n}=1")).collect();
+    let found = ask(&many);
+    assert_eq!(found.len(), ATTR_FILTERS_MAX);
+    assert_eq!(found[31], pair("k31", "1"));
+    let longest = crate::taxonomy::TAXONOMY
+        .iter()
+        .map(|c| c.facets.len())
+        .max();
+    assert!(longest.is_some_and(|n| n > 20 && n < ATTR_FILTERS_MAX));
+    let ranges = js_compat::url::parse_query(&"range_year=2020-&".repeat(700));
+    assert_eq!(range_where_from(&ranges).len(), 1);
 }
