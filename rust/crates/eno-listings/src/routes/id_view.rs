@@ -17,7 +17,7 @@ use eno_base::bot_ua::is_bot_request;
 use eno_core::cx::Cx;
 use eno_db::{DbError, Window, sqlx};
 use eno_guard::{ClientIp, Json, bare_500, exports};
-use eno_session::admin::Caller;
+use eno_session::admin::{Caller, put_set_cookies};
 use serde_json::json;
 use uuid::Uuid;
 
@@ -45,10 +45,14 @@ pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
         }
         let db = cx.db.clone();
         // The page sends this as it goes: without the count, the limiter's row would keep the next view out for six hours.
-        let done =
-            db.run_to_end(
-                async move { Ok::<_, DbError>(view(&cx, &ip, &id, caller.as_ref()).await) },
-            );
+        let done = db.run_to_end(async move {
+            let mut response = view(&cx, &ip, &id, caller.as_ref()).await;
+            // The session was not near its end above, and may be now: what was refreshed must reach the browser.
+            if let Some(caller) = &caller {
+                put_set_cookies(caller, response.headers_mut());
+            }
+            Ok::<_, DbError>(response)
+        });
         done.await.unwrap_or_else(|error| {
             tracing::error!(%error, "[listing-view] failed");
             bare_500()

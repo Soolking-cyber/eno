@@ -721,9 +721,7 @@ fn the_fake_services_can_only_be_on_this_machine() {
     }
 }
 
-const WRITES: [&str; 14] = [
-    // Its GET is asked for below.
-    "/api/search/trending",
+const WRITES: [&str; 13] = [
     "/api/csp-report",
     "/api/listings/{id}/view",
     "/api/page-speed",
@@ -906,6 +904,23 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
     for path in ported() {
         let own = OWN_WRITES.iter().any(|(own, ..)| *own == path);
         if own || WRITES.contains(&path) || steps().any(|step| step == path) {
+            continue;
+        }
+        // Reads the terms, and counts a search that was sent off.
+        if path == "/api/search/trending" {
+            for method in ["OPTIONS", "PROBE"] {
+                let answer = ask(app.clone(), method, path).await;
+                let allow = "GET, HEAD, OPTIONS, POST";
+                assert_eq!(answer.headers()["allow"], allow, "{method}");
+            }
+            let sent = ask(app.clone(), "POST", path).await;
+            assert_eq!(sent.status(), StatusCode::NO_CONTENT);
+            let foreign = Request::post(path)
+                .header("host", "eno.vn")
+                .header("origin", "https://probe.invalid")
+                .body(Body::empty());
+            let refused = app.clone().oneshot(foreign.unwrap()).await.unwrap();
+            assert_eq!(refused.status(), StatusCode::FORBIDDEN);
             continue;
         }
         // The root of the partner API gives every other method a 404 of its own.
