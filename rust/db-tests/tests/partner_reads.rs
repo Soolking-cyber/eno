@@ -443,7 +443,9 @@ async fn a_key_changes_the_webhooks_of_its_shop(on: &Router) {
     // An access token is Next's to check, before anything is read.
     for (method, path) in [("POST", PATH), ("DELETE", one)] {
         let request = Request::builder().method(method).uri(path);
-        let handed = send(on, request, Some("Bearer aaaa.bbbb"), Body::empty()).await;
+        // Also one that is longer than what is read here.
+        let long = Body::from("x".repeat(70_000));
+        let handed = send(on, request, Some("Bearer aaaa.bbbb"), long).await;
         assert!(handed.headers.contains_key("x-accel-redirect"), "{method}");
     }
     assert_eq!(webhooks_left().await, before);

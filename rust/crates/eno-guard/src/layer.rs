@@ -18,13 +18,20 @@ const LARGER: [(&str, usize); 4] = [
     ("/api/translate", 1024 * 1024),
     // Photos. The route has a smaller limit for each visitor.
     ("/api/upload", 64 * 1024 * 1024),
-    // What is over 64 KB is Next's: it is read to its end, not kept, and handed on. As much as nginx lets through.
-    ("/api/mcp", 64 * 1024 * 1024),
+    // What is over 64 KB is Next's: it is read to its end, not kept, and handed on.
+    ("/api/mcp", ALL_OF_NGINX),
     // The route itself says what it answers to more than 64 KB.
     ("/api/mcp/search", 128 * 1024),
 ];
 
+/// As much as nginx lets through.
+const ALL_OF_NGINX: usize = 64 * 1024 * 1024;
+
 fn most(path: &str) -> usize {
+    // A request with an access token is handed on to Next, which may take more. What a route here reads has a limit of its own.
+    if path.starts_with("/api/v1/") {
+        return ALL_OF_NGINX;
+    }
     let own = LARGER.iter().find(|(larger, _)| *larger == path);
     own.map_or(JSON_BODY_CAP, |(_, most)| *most)
 }

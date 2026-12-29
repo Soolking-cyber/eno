@@ -86,9 +86,10 @@ async fn no_route_reads_a_body_without_end() {
             }
             let request = request.body(Body::from_stream(pieces)).expect("request");
             let status = app.clone().oneshot(request).await.expect("answer").status();
-            // A guest is asked to sign in before anything is looked up.
+            // A guest is asked to sign in before anything is looked up. Only a webhook of a shop is not there for one, as in Next.
+            let hidden = path.starts_with("/api/webhooks/");
             assert!(
-                status != 404 || by != By::Nobody,
+                status != 404 || by != By::Nobody || hidden,
                 "{method} {path} is not there"
             );
             let most = match &*path {
@@ -97,6 +98,8 @@ async fn no_route_reads_a_body_without_end() {
                 "/api/upload" => SENT,
                 // Read to its end for Next, and not kept.
                 "/api/mcp" => SENT,
+                // The same for a token that is no API key. What a key sends: tests/partner_reads.rs.
+                path if path.starts_with("/api/v1/") => SENT,
                 "/api/mcp/search" => 128 * 1024,
                 _ => JSON_BODY_CAP,
             };
