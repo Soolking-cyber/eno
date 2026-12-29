@@ -15,6 +15,7 @@ use std::{
     time::{Duration, Instant},
 };
 
+use crate::question::Mark;
 use eno_base::{
     attr_match::{AttrMatcher, AttrRow, RENTAL_PERIOD_FACET_KEY, attr_filters_from, view_scope},
     district_canonical::{longer_spellings, text_matches},
@@ -758,12 +759,13 @@ type Counted = Result<Arc<FacetCounts>, Failed>;
 #[derive(Default)]
 struct Answers {
     /// In the order they first came in; the first goes when it is full.
-    kept: IndexMap<Key, (Instant, Arc<FacetCounts>)>,
-    running: HashMap<Key, Shared<BoxFuture<'static, Counted>>>,
+    kept: IndexMap<Mark, (Instant, Arc<FacetCounts>)>,
+    running: HashMap<Mark, Shared<BoxFuture<'static, Counted>>>,
 }
 
 impl Answers {
-    fn keep(&mut self, key: Key, counts: Arc<FacetCounts>) {
+    fn keep(&mut self, key: Mark, counts: Arc<FacetCounts>) {
+        self.kept.retain(|_, (at, _)| at.elapsed() < FACET_TTL);
         if self.kept.len() >= FACET_CACHE_MAX {
             self.kept.shift_remove_index(0);
         }
@@ -802,7 +804,7 @@ impl Default for FacetMemory {
 /// Takes the question out of the running ones, also when its task panics.
 struct Running {
     shelf: Arc<Shelf>,
-    key: Key,
+    key: Mark,
 }
 
 impl Drop for Running {
@@ -828,27 +830,27 @@ impl FacetMemory {
         source: &Arc<S>,
         plan: Plan,
     ) -> Option<Shared<BoxFuture<'static, Counted>>> {
+        let key = Mark::of(&plan.key);
         let mut answers = lock(&self.0.answers);
-        if let Some((at, counts)) = answers.kept.get(&plan.key)
+        if let Some((at, counts)) = answers.kept.get(&key)
             && at.elapsed() < FACET_TTL
         {
             let counts = Arc::clone(counts);
             return Some(async move { Ok(counts) }.boxed().shared());
         }
-        if let Some(running) = answers.running.get(&plan.key) {
+        if let Some(running) = answers.running.get(&key) {
             return Some(running.clone());
         }
         if answers.running.len() >= FACET_MAX_CONCURRENT {
             return None;
         }
-        let key = plan.key.clone();
-        let (shelf, asked, source) = (Arc::clone(&self.0), key.clone(), Arc::clone(source));
+        let (shelf, source) = (Arc::clone(&self.0), Arc::clone(source));
         let task = tokio::spawn(async move {
             // It ends after the answer is kept; the lock is free only after the question is among the running ones. ⚠️ Made in here, not
             // before: a runtime that is closing drops the task on the spot, under the lock that this one's end asks for.
-            let running = Running { shelf, key: asked };
+            let running = Running { shelf, key };
             let counts = Arc::new(count(&*source, &running.shelf, &plan).await?);
-            lock(&running.shelf.answers).keep(running.key.clone(), Arc::clone(&counts));
+            lock(&running.shelf.answers).keep(running.key, Arc::clone(&counts));
             Ok(counts)
         });
         let counted = async move { task.await.unwrap_or(Err(Failed::Stopped)) };
