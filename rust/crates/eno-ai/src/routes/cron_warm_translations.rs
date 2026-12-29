@@ -18,7 +18,7 @@ use axum::http::{HeaderMap, StatusCode, header};
 use axum::response::{IntoResponse, Response};
 use eno_base::i18n_langs::{LANGS, Language};
 use eno_base::i18n_placeholders::template_intact;
-use eno_core::cx::Cx;
+use eno_core::cx::{Cx, Error};
 use eno_db::{Db, DbError, DbTime};
 use eno_guard::{Json, Secret, bare_500, error_text, only_get, without_head};
 use js_compat::{json as js_json, text};
@@ -262,6 +262,32 @@ pub async fn run_warm_translations(
         done.report.push((lang, count));
     }
     Ok(done)
+}
+
+/// Nothing is translated: every text comes back as it is, so each is counted as missing and none as healed.
+struct Nobody;
+
+impl Engine for Nobody {
+    async fn warm_batch(&self, texts: &[String], _lang: &str) -> Result<Vec<String>, DbError> {
+        Ok(texts.to_vec())
+    }
+}
+
+/// How much a run now would find missing. It asks no translator and writes nothing.
+///
+/// # Errors
+/// The catalogue cannot be read, a query failed, or the service is stopping.
+pub async fn rehearse(cx: &Cx) -> Result<Value, Error> {
+    let ui = UI_STRINGS
+        .as_deref()
+        .ok_or_else(|| Error::Other("ui-strings.json cannot be read".to_owned()))?;
+    let done = run_warm_translations(&cx.db, &Nobody, ui, DbTime::now().millis()).await?;
+    if done.report.len() != targets().count() {
+        return Err(Error::Other("cut short by a stop".to_owned()));
+    }
+    let mut counts = Map::new();
+    done.add_to(&mut counts);
+    Ok(counts.into())
 }
 
 fn targets() -> impl Iterator<Item = &'static str> {

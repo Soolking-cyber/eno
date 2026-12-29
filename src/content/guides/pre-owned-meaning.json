@@ -1,0 +1,445 @@
+{
+  "slug": "pre-owned-meaning",
+  "title": "Pre-owned meaning: phones and laptops, grades, prices",
+  "description": "What pre-owned means on a phone or laptop, how it differs from CPO, refurbished and used, what Vietnamese shops charge and cover, and what to check before you pay.",
+  "h1": "Pre-owned meaning: phones and laptops, and how it differs from refurbished, certified and used",
+  "eyebrow": "Buying secondhand",
+  "intro": "Pre-owned means someone owned the phone or laptop before you; the shop chain Điện Thoại Vui covers its own pre-owned phones for 6 to 12 months, as of December 2026. The word alone does not tell you whether the device was repaired, tested or guaranteed. Sellers use it differently, so ask who checked it, what was replaced and who pays if it fails.",
+  "keyPoints": [
+    "**Pre-owned means previously owned.** It says nothing certain about repairs, battery or warranty until the seller puts those in writing.",
+    "**The same word covers different things.** As of December 2026, [FPT Shop](https://fptshop.com.vn/tin-tuc/danh-gia/pre-owned-la-gi-192977) uses it for units restored by the manufacturer, while [Verizon](https://www.verizon.com/certified-pre-owned/faq) calls every pre-owned smartphone it sells “certified”.",
+    "**The saving can be small.** On 29 December 2026 a used iPhone 17 Pro 256GB at [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/dien-thoai-cu) cost about 9% less than a new one at [Thế Giới Di Động](https://www.thegioididong.com/dtdd-apple-iphone). On the iPhone 17 256GB the gap was about 21%.",
+    "**Shop cover varies more than the label suggests.** As of December 2026, [Thế Giới Di Động](https://www.thegioididong.com/chinh-sach-bao-hanh-san-pham) keeps 10% of the invoice if it refunds a faulty used device in the first month. [FPT Shop](https://fptshop.com.vn/ho-tro/chinh-sach-doi-san-pham) swaps it one for one within 30 days, or refunds the product's value if it has no equivalent unit, but fees still apply for a missing box or accessories and for gifts not returned.",
+    "**A warranty that fails has a legal remedy.** Under Vietnam's [consumer law](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html), a business must replace or refund an item it cannot repair within the warranty period."
+  ],
+  "sections": [
+    {
+      "id": "what-does-pre-owned-mean",
+      "title": "What does pre-owned mean on a phone or laptop?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A pre-owned device is one that had an owner before you. In Spanish, “equipo pre-owned” is closest to “equipo usado” or “de segunda mano”. It is a seller's description, not a certificate: no single body issues it."
+        },
+        {
+          "type": "p",
+          "text": "The confusion comes from sellers giving the word their own meaning. These are three definitions read on 29 December 2026:"
+        },
+        {
+          "type": "table",
+          "caption": "How three companies use “pre-owned”, from their own pages, 29 December 2026",
+          "headers": [
+            "Company",
+            "What it means there",
+            "What that changes for you"
+          ],
+          "rows": [
+            [
+              "[FPT Shop](https://fptshop.com.vn/tin-tuc/danh-gia/pre-owned-la-gi-192977) (Vietnam)",
+              "For electronics, usually a unit that had a hardware fault and that the manufacturer recalled, repaired and retested. For cars, simply a used vehicle.",
+              "Ask for proof that the manufacturer did the work"
+            ],
+            [
+              "[Verizon](https://www.verizon.com/certified-pre-owned/faq) (United States)",
+              "“Certified pre-owned” is its name for all the pre-owned smartphones it sells, after its own inspection",
+              "The certifier is the shop, not the phone's maker"
+            ],
+            [
+              "[eBay](https://www.ebay.com/help/selling/listings/creating-managing-listings/item-conditions-category?id=4765)",
+              "“Pre-owned” is a condition for goods such as clothing and shoes. Phones and computers are listed as new, open box, refurbished, used or for parts.",
+              "On a gadget, look for the official condition, not the word in the title"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pre-owned-vs-refurbished-vs-cpo",
+      "title": "What is the difference between pre-owned, refurbished, CPO and used?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The difference is who worked on the device after its first owner. Used usually means nobody promises any work, refurbished means someone restored it, and certified pre-owned (CPO) means a named company says it passed that company's checks."
+        },
+        {
+          "type": "table",
+          "caption": "What each label normally tells you, with published examples read on 29 December 2026",
+          "headers": [
+            "Label",
+            "What was done",
+            "Example of the cover",
+            "The catch"
+          ],
+          "rows": [
+            [
+              "Used, secondhand or pre-owned",
+              "Possibly nothing beyond a basic check",
+              "Depends entirely on the seller",
+              "Faults and earlier repairs may not be mentioned"
+            ],
+            [
+              "Refurbished by a seller",
+              "Cleaned, tested and repaired where needed",
+              "One year on [eBay's](https://www.ebay.com/help/selling/listings/creating-managing-listings/item-conditions-category?id=4765) Excellent, Very Good and Good Refurbished grades",
+              "Parts may not come from the original maker"
+            ],
+            [
+              "Certified pre-owned by a shop or carrier",
+              "Passed that company's own inspection",
+              "90 days at [Verizon](https://www.verizon.com/certified-pre-owned/faq)",
+              "Each company sets its own standard"
+            ],
+            [
+              "Refurbished by the manufacturer",
+              "[Apple](https://www.apple.com/shop/refurbished/about) says its refurbished iOS devices get full functional testing, a new battery and a new outer shell",
+              "One year from Apple",
+              "Only applies to units Apple itself sells as refurbished"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "What does certified pre-owned mean on a phone?"
+        },
+        {
+          "type": "p",
+          "text": "It means a company inspected a used phone and put its own name to the result, so the certificate is worth as much as that company's checks and warranty. The guide to [what CPO means on an iPhone](/guides/cpo-iphone-meaning) goes into the box, the model number and the warranty."
+        },
+        {
+          "type": "h3",
+          "text": "What do the condition grades in Vietnamese shops mean?"
+        },
+        {
+          "type": "p",
+          "text": "They mostly describe looks. According to [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/dien-thoai-cu), as of December 2026, these are its main grades:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Used, good looking (cũ đẹp), about 99%:** little or no visible wear.",
+            "**Used, scratched (cũ trầy xước), about 90–95%:** light scratches on the body or frame.",
+            "**Activated or warranty exchange (đã kích hoạt / đổi bảo hành):** units refurbished or exchanged under warranty, then retested. The shop lists these with 12 months' warranty."
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "99% is not battery health",
+          "text": "A “99%” grade scores the outside of the phone. Ask separately for the battery's maximum capacity and for a list of replaced parts."
+        }
+      ]
+    },
+    {
+      "id": "how-much-cheaper",
+      "title": "How much cheaper is a pre-owned device in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For three recent iPhones, the saving was between about 9% and 21% on 29 December 2026. The new prices are from [Thế Giới Di Động](https://www.thegioididong.com/dtdd-apple-iphone) and the used ones from [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/dien-thoai-cu), in its good-looking grade with 6 months' warranty."
+        },
+        {
+          "type": "table",
+          "caption": "New price at Thế Giới Di Động against used price at Điện Thoại Vui, both read on 29 December 2026. The percentages are our own calculation.",
+          "headers": [
+            "Model",
+            "New",
+            "Pre-owned",
+            "Saving"
+          ],
+          "rows": [
+            [
+              "iPhone 17 256GB",
+              "{{vnd:28990000}}",
+              "{{vnd:22890000}}",
+              "About 21%"
+            ],
+            [
+              "iPhone 17 Pro 256GB",
+              "{{vnd:31990000}}",
+              "{{vnd:28990000}}",
+              "About 9%"
+            ],
+            [
+              "iPhone 17 Pro Max 256GB",
+              "{{vnd:34990000}}",
+              "{{vnd:29990000}}",
+              "About 14%"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Compare with the cheaper new model too. On the same day, [Thế Giới Di Động](https://www.thegioididong.com/dtdd-apple-iphone) listed a new iPhone 17e 256GB at {{vnd:21990000}}, less than the pre-owned iPhone 17 above."
+        },
+        {
+          "type": "p",
+          "text": "Accepting marks saves more. [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/dien-thoai-cu) listed a Galaxy S25 Ultra 256GB at {{vnd:19890000}} in good-looking condition and {{vnd:17290000}} scratched and dented on 29 December 2026, both with 6 months' warranty."
+        },
+        {
+          "type": "p",
+          "text": "For more models, see [used iPhone prices](/guides/used-iphone-prices-vietnam-by-model), [used Samsung prices](/guides/used-samsung-prices-vietnam-by-model) and [used MacBook prices](/guides/used-macbook-prices-vietnam-by-model)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy",
+      "title": "Where can you buy pre-owned devices in Vietnam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Buy from a chain if you want a warranty, and from a classifieds site if you can test the device yourself and want to deal with the seller directly. The cover below is each shop's own published policy, read on 29 December 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Places to buy a pre-owned device in Vietnam, 29 December 2026. eno.vn publishes this guide; Điện Thoại Vui and CellphoneS are official eno.vn partners.",
+          "headers": [
+            "Where",
+            "Example price or cost",
+            "Suits",
+            "Cover and limits"
+          ],
+          "rows": [
+            [
+              "[Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/dien-thoai-cu)",
+              "iPhone 17 256GB at {{vnd:22890000}}, with 6 months' warranty",
+              "Phones with a stated grade",
+              "6–12 months; exchange for hardware faults in the first 30 days"
+            ],
+            [
+              "[CellphoneS](https://cellphones.com.vn/hang-cu/dien-thoai.html)",
+              "Varies by model",
+              "Phones, tablets and laptops",
+              "Up to 12 months; exchange for hardware faults in the first 30 days; screen and power covered for 6 months"
+            ],
+            [
+              "[FPT Shop](https://fptshop.com.vn/ho-tro/chinh-sach-doi-san-pham)",
+              "Varies by model",
+              "A one-for-one swap, or a refund of the product's value if no equivalent unit exists",
+              "Manufacturer faults in the first 30 days; fees still apply, as for new products: 2% for a missing box, 5% for each missing accessory, and the value of any gift not returned; no change-of-mind returns"
+            ],
+            [
+              "[Thế Giới Di Động](https://www.thegioididong.com/chinh-sach-bao-hanh-san-pham)",
+              "Varies by model",
+              "Devices with maker's warranty left",
+              "First month: warranty repair, or a refund less 10% of the invoice. After that, only the maker's remaining warranty"
+            ],
+            [
+              "[Chợ Tốt](https://www.chotot.com/mua-ban-dien-thoai-tp-ho-chi-minh) (classifieds)",
+              "An iPhone 17 256GB in District 5, Ho Chi Minh City, at {{vnd:20500000}}, listed with 3 months' warranty",
+              "Buyers who can meet and test",
+              "Depends on the seller; some listings show whether warranty remains"
+            ],
+            [
+              "[eno.vn](/) (classifieds, our own site)",
+              "Set by each seller",
+              "Messaging a seller in another language, as chat is translated both ways",
+              "Depends on the seller; you arrange payment and delivery between you"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The two iPhone 17 prices show what you are paying a shop for: a stated grade, a longer warranty and somewhere to return to. If you cannot test a phone yourself, that is usually worth paying for."
+        },
+        {
+          "type": "p",
+          "text": "For a laptop, [HAGA Smartech](/hagasmartech), an official eno.vn partner, had used Lenovo ThinkPads and Microsoft Surface tablets on its storefront on 29 December 2026, with the condition given as “Pre-Owned Like New”. It also repairs iPhones, Samsung phones and MacBooks. “Like new” is still a seller's description, so ask about the battery, replaced parts and warranty before you agree."
+        },
+        {
+          "type": "p",
+          "text": "If you are happy to check a device in person, look through the [secondhand listings and classifieds on eno.vn](/), or go straight to [electronics](/c/electronics). Ask the seller for the battery reading and any repair history before you travel. An account that posts directly shows a Trust Score from 0 to 150, or a partner badge if it is an official partner."
+        }
+      ]
+    },
+    {
+      "id": "what-to-check",
+      "title": "What should you check before paying for a pre-owned device?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Check the lock, the parts, the battery and the written warranty, in that order. The first three steps below are for an iPhone, and a failed lock check should end the sale."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Make sure it is not locked to someone",
+              "text": "If the screen says “iPhone Locked to Owner”, do not buy it, says [Apple](https://support.apple.com/en-gb/ht201365). A properly erased phone shows the Hello screen and does not ask for the previous owner's account."
+            },
+            {
+              "title": "Look for replaced parts",
+              "text": "On iOS 15.2 or later, open Settings, General, About. [Apple](https://support.apple.com/en-us/102658) shows a Parts and Service History section if the phone was repaired, with labels such as Genuine, Used or Unknown."
+            },
+            {
+              "title": "Read the battery's maximum capacity",
+              "text": "Open Settings, Battery, Battery Health. [Apple](https://support.apple.com/en-us/101575) designs iPhone 14 and earlier batteries to keep 80% of their capacity at 500 full charge cycles, and iPhone 15 batteries at 1,000, in ideal conditions."
+            },
+            {
+              "title": "Get the warranty in writing",
+              "text": "Ask for the length, what is excluded, who does the repair and whether a failure means a swap, a repair or a refund. Have it written on the invoice."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For a private sale, also [check the seller before you send money](/guides/check-seller-before-paying-vietnam)."
+        },
+        {
+          "type": "h3",
+          "text": "Does the law give a used device a warranty in Vietnam?"
+        },
+        {
+          "type": "p",
+          "text": "Not automatically. Under Article 30 of the [Law on Protection of Consumer Rights 2023](https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html), goods are covered by warranty where the parties agree it or where the law requires it."
+        },
+        {
+          "type": "p",
+          "text": "Once a business does give a warranty, it must publish the terms. It must also replace the item, or take it back and refund you, in either of two cases: it cannot repair the fault within the warranty period, or the same fault survives three or more warranty repairs. These duties fall on businesses, so do not count on them with someone selling their own old phone."
+        },
+        {
+          "type": "h3",
+          "text": "Will the maker's warranty still work?"
+        },
+        {
+          "type": "p",
+          "text": "Only if time is left and the device was sold in the right place. [Apple's Asia-Pacific warranty](https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-english.html) runs one year from the original retail purchase, not from the day you buy it used. Apple may limit iPhone and iPad service to the country where the device was first sold."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Pre-owned vehicles.** Papers and ownership transfer matter more there: see [used cars](/guides/used-cars-for-sale-vietnam) and [used motorbikes](/guides/buy-used-motorbike-vietnam).",
+            "**Warranty law outside Vietnam.** Rights on used goods differ by country, so ask your own consumer authority if you are buying in Latin America, Spain or the United States.",
+            "**Failure rates by label.** We found no reliable published figure comparing pre-owned, refurbished and new devices, so we give none."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "What does it mean when an iPhone is pre-owned?",
+      "a": "A pre-owned iPhone had an owner before you. It may have been tested or repaired, or it may simply be used. If the seller says certified pre-owned, ask who certified it: a shop's own inspection is different from Apple's refurbishment, which includes a new battery and outer shell for iOS devices, according to Apple as of December 2026."
+    },
+    {
+      "q": "How reliable is a refurbished device?",
+      "a": "A refurbished device is as reliable as the company that restored it. The strongest sign is a stated list of work plus a written warranty. Apple gives its own refurbished products one year, and eBay's Excellent, Very Good and Good Refurbished grades also carry one year, according to both companies as of December 2026."
+    },
+    {
+      "q": "What is the disadvantage of a refurbished iPhone?",
+      "a": "The main disadvantage of a refurbished iPhone is uncertainty about who did the work. If it was not Apple, the battery or screen may not be a genuine Apple part. The warranty may be the shop's only, and the saving on a recent model can be small enough that a cheaper new iPhone makes more sense."
+    },
+    {
+      "q": "How long does a refurbished phone last?",
+      "a": "There is no fixed lifespan for a refurbished phone: it depends on its age, battery and access to parts. For iPhones, Apple says, as of December 2026, that service and parts are available for at least 5 years after it stops distributing a model for sale, and that hardware service ends once a model has been off sale for more than 7 years. A recent model with a healthy battery therefore has the most time left."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Apple Certified Refurbished products",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/shop/refurbished/about"
+    },
+    {
+      "title": "Law on Protection of Consumer Rights 2023, No. 19/2023/QH15",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thuong-mai/luat-bao-ve-quyen-loi-nguoi-tieu-dung-2023-so-19-2023-qh15-259732-d1.html"
+    },
+    {
+      "title": "Used phones: prices, grades and warranty",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/may-cu/dien-thoai-cu"
+    },
+    {
+      "title": "Product warranty and returns policy",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/chinh-sach-bao-hanh-san-pham"
+    },
+    {
+      "title": "New iPhone prices",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd-apple-iphone"
+    },
+    {
+      "title": "Product exchange policy",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/ho-tro/chinh-sach-doi-san-pham"
+    },
+    {
+      "title": "What is Pre-Owned?",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/tin-tuc/danh-gia/pre-owned-la-gi-192977"
+    },
+    {
+      "title": "Used phones",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/dien-thoai.html"
+    },
+    {
+      "title": "Phones for sale in Ho Chi Minh City",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-dien-thoai-tp-ho-chi-minh"
+    },
+    {
+      "title": "Certified pre-owned FAQ",
+      "publisher": "Verizon",
+      "url": "https://www.verizon.com/certified-pre-owned/faq"
+    },
+    {
+      "title": "Item conditions by category",
+      "publisher": "eBay",
+      "url": "https://www.ebay.com/help/selling/listings/creating-managing-listings/item-conditions-category?id=4765"
+    },
+    {
+      "title": "Activation Lock for iPhone and iPad",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-gb/ht201365"
+    },
+    {
+      "title": "About iPhone Parts and Service History",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102658"
+    },
+    {
+      "title": "iPhone battery and performance",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/101575"
+    },
+    {
+      "title": "Obtaining service for your Apple product after an expired warranty",
+      "publisher": "Apple Support",
+      "url": "https://support.apple.com/en-us/102772"
+    },
+    {
+      "title": "Apple One (1) Year Limited Warranty, Asia Pacific",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/legal/warranty/products/ios-warranty-rest-of-apac-english.html"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-29",
+  "images": {
+    "hero": {
+      "id": "0093d34e2c226791c085de1f655cf4a9124fdeb34b733079f82c320797614bf7",
+      "w": 1672,
+      "h": 941,
+      "alt": "A phone, laptop and tablet with signs of wear sit between two hands linked by curved arrows.",
+      "caption": "Pre-owned electronics have had a previous owner."
+    },
+    "figures": [
+      {
+        "id": "b84a51e936944064ded5d864ad9e67ee240202ed71a8c67d715e6d4576fd8496",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-check",
+        "alt": "A hand holds a magnifying glass over a worn phone edge, beside battery, cable and shield symbols.",
+        "caption": "Check device condition, charging and warranty terms before paying."
+      }
+    ]
+  }
+}

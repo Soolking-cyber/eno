@@ -12,6 +12,7 @@ use eno_db::Db;
 use eno_db::DbError;
 use js_compat::{json, number, text};
 use serde::Serialize;
+use sqlx::PgExecutor;
 
 pub const PRICE_STAT_MIN_SAMPLE: i64 = 5;
 
@@ -237,13 +238,16 @@ pub struct ListingSellerScope {
 }
 
 /// The nightly upsert of every fallback band. Returns the rows written.
-pub async fn upsert_fallback_stats(db: &Db, scope: &ListingSellerScope) -> Result<u64, DbError> {
-    upsert_fallback_rows(db, &fallback_map_rows(), scope).await
+pub async fn upsert_fallback_stats(
+    e: impl PgExecutor<'_>,
+    scope: &ListingSellerScope,
+) -> Result<u64, DbError> {
+    upsert_fallback_rows(e, &fallback_map_rows(), scope).await
 }
 
 /// The statement of [`upsert_fallback_stats`], for the given allow-map.
 async fn upsert_fallback_rows(
-    db: &Db,
+    e: impl PgExecutor<'_>,
     map: &[FallbackMapRow],
     scope: &ListingSellerScope,
 ) -> Result<u64, DbError> {
@@ -287,7 +291,7 @@ async fn upsert_fallback_rows(
     .bind(PRICE_STAT_MIN_SAMPLE)
     .bind(FALLBACK_MIN_SELLERS)
     .bind(PRICE_STAT_MAX_DONG)
-    .execute(db.one_write())
+    .execute(e)
     .await?;
     Ok(done.rows_affected())
 }

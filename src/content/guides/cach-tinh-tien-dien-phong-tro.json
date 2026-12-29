@@ -1,0 +1,456 @@
+{
+  "slug": "cach-tinh-tien-dien-phong-tro",
+  "title": "Cách tính tiền điện phòng trọ tại Việt Nam",
+  "description": "Cách tính tiền điện phòng trọ từ chỉ số công tơ: 5 bậc giá từ ngày 1 tháng 11 năm 2026, định mức 4 người, công tơ dùng chung và mức trần chủ nhà được thu.",
+  "h1": "Cách tính hóa đơn tiền điện phòng trọ tại Việt Nam",
+  "eyebrow": "Chi phí thuê nhà",
+  "intro": "Lấy chỉ số công tơ tháng này trừ chỉ số tháng trước, tính số kWh đó theo 5 bậc giá sinh hoạt áp dụng từ ngày 1 tháng 11 năm 2026 theo EVN, công ty điện lực nhà nước, rồi cộng VAT. Cứ 4 người thuê được kê khai dùng chung một định mức hộ, nên một người được một phần tư mỗi bậc. Nếu hợp đồng dưới 12 tháng và chủ nhà không kê khai được đủ người, toàn bộ kWh tính theo giá bậc 2. Chủ nhà đứng tên hợp đồng điện không được thu tổng cộng nhiều hơn hóa đơn của điện lực.",
+  "keyPoints": [
+    "**Công thức:** chỉ số mới trừ chỉ số cũ ra số kWh. Tính tiền theo từng bậc, rồi cộng VAT theo thuế suất in trên hóa đơn của điện lực.",
+    "**Giá điện:** {{vnd:1901-3844}} mỗi kWh chưa gồm VAT, theo [EVN Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), tính đến tháng 12 năm 2026.",
+    "**Định mức:** 4 người được kê khai tính là 1 hộ. Người ở một mình có 25 kWh ở mức giá thấp nhất, không phải 100.",
+    "**Điểm dễ nhầm:** với cùng lượng điện, người ở một mình dùng trên khoảng 66 kWh mỗi tháng sẽ trả ít hơn nếu tính một giá bậc 2 so với tính theo một phần tư định mức (theo phép tính của chúng tôi).",
+    "**Mức trần:** thu tiền điện của người thuê cao hơn quy định bị phạt {{vnd:20000000-30000000}} theo Nghị định 133/2026/ND-CP, có hiệu lực từ ngày 25 tháng 5 năm 2026, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html)."
+  ],
+  "sections": [
+    {
+      "id": "how-to-calculate-the-bill",
+      "title": "Cách tính tiền điện phòng trọ như thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tìm số kWh đã dùng, điều chỉnh giới hạn các bậc theo số người thuê được kê khai, tính tiền từng phần rồi cộng VAT. Ví dụ dưới đây là một phòng có 2 người được kê khai, có định mức riêng, công tơ chạy từ 1.240 lên 1.420."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Tìm số kWh đã dùng",
+              "text": "Chỉ số mới trừ chỉ số cũ: 1.420 − 1.240 = **180 kWh**. Hãy chụp ảnh công tơ vào ngày dọn đến và mỗi ngày ghi chỉ số."
+            },
+            {
+              "title": "Tính định mức",
+              "text": "Lấy số người được kê khai chia cho 4. Hai người được 2/4, tức nửa định mức, nên giới hạn mỗi bậc giảm một nửa: bậc 1 gồm 50 kWh, bậc 2 gồm 50 kWh tiếp theo và bậc 3 gồm 100 kWh tiếp theo."
+            },
+            {
+              "title": "Tính tiền từng phần",
+              "text": "50 kWh × {{vnd:1901}} = {{vnd:95050}}. 50 kWh tiếp theo × {{vnd:2289}} = {{vnd:114450}}. 80 kWh cuối × {{vnd:2894}} = {{vnd:231520}}."
+            },
+            {
+              "title": "Cộng các phần và VAT",
+              "text": "Tổng các phần là {{vnd:441020}}. Cộng VAT 8% là {{vnd:476302}}; với 10% là {{vnd:485122}}."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có thể tính trực tuyến hoặc bằng bảng tính không?"
+        },
+        {
+          "type": "p",
+          "text": "Có, và bảng tính chỉ cần hai số liệu: số kWh và định mức (số người chia cho 4). Nhân toàn bộ số kWh với {{vnd:1901}}, rồi cộng thêm các khoản sau:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "{{vnd:388}} cho mỗi kWh vượt quá 100 × định mức",
+            "thêm {{vnd:605}} cho mỗi kWh vượt quá 200 × định mức",
+            "thêm {{vnd:562}} cho mỗi kWh vượt quá 400 × định mức",
+            "thêm {{vnd:388}} cho mỗi kWh vượt quá 700 × định mức"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các khoản cộng thêm này là mức chênh giữa các bậc giá chính thức, nên kết quả khớp với cách tính từng phần. Với bất kỳ công cụ tính trực tuyến nào, hãy kiểm tra xem công cụ đó có dùng 5 bậc và cho nhập số người hay không. Trang nào hiển thị 6 bậc là đang dùng biểu giá đã hết áp dụng vào ngày 31 tháng 10 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "electricity-price-for-rented-rooms",
+      "title": "Giá điện phòng trọ là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phòng thuê để ở được tính theo giá điện sinh hoạt, gồm 5 bậc. Bộ Công Thương ban hành biểu giá này tại Quyết định 2892/QD-BCT ngày 31 tháng 10 năm 2026, áp dụng từ ngày 1 tháng 11 năm 2026, theo [EVN Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054)."
+        },
+        {
+          "type": "table",
+          "caption": "Giá mỗi kWh chưa gồm VAT, theo [EVN Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), xem ngày 27 tháng 12 năm 2026. Cột 1 người và 2 người do chúng tôi tính.",
+          "headers": [
+            "Bậc",
+            "Giá mỗi kWh",
+            "Đủ định mức (4 người)",
+            "2 người",
+            "1 người"
+          ],
+          "rows": [
+            [
+              "1",
+              "{{vnd:1901}}",
+              "0–100 kWh",
+              "0–50 kWh",
+              "0–25 kWh"
+            ],
+            [
+              "2",
+              "{{vnd:2289}}",
+              "101–200 kWh",
+              "51–100 kWh",
+              "26–50 kWh"
+            ],
+            [
+              "3",
+              "{{vnd:2894}}",
+              "201–400 kWh",
+              "101–200 kWh",
+              "51–100 kWh"
+            ],
+            [
+              "4",
+              "{{vnd:3456}}",
+              "401–700 kWh",
+              "201–350 kWh",
+              "101–175 kWh"
+            ],
+            [
+              "5",
+              "{{vnd:3844}}",
+              "Từ 701 kWh trở lên",
+              "Từ 351 kWh trở lên",
+              "Từ 176 kWh trở lên"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Để biết các bậc này thay thế các bậc cũ ra sao, xem [các bậc giá điện cho người thuê nhà](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue)."
+        },
+        {
+          "type": "h3",
+          "text": "VAT là 8% hay 10%?"
+        },
+        {
+          "type": "p",
+          "text": "Hãy dùng thuế suất in trên hóa đơn của điện lực. Điện thuộc nhóm chịu VAT 10%, theo một công văn của Bộ Tài chính tháng 10 năm 2025 được [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html) đưa tin. Đợt giảm tạm thời từ 10% xuống 8% kết thúc vào ngày 31 tháng 12 năm 2026, theo một công văn của bộ ngày 22 tháng 12 năm 2026 được [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html) đưa tin. Bài viết đó không nêu tên mặt hàng điện, nên hãy xem dòng VAT trên hóa đơn tháng 1 của bạn."
+        }
+      ]
+    },
+    {
+      "id": "quota-by-number-of-tenants",
+      "title": "Số người thuê ảnh hưởng thế nào đến hóa đơn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Càng nhiều người được kê khai thì càng có nhiều kWh giá rẻ. Một người tính là 1/4 định mức hộ, 2 người là 1/2, 3 người là 3/4 và 4 người là đủ một định mức, theo [cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/quy-dinh-gia-ban-le-dien-sinh-hoat-119251209090437888.htm), dẫn Thông tư 60/2025/TT-BCT. Một gia đình thuê nhà với tư cách một hộ được hưởng đủ một định mức, dù có bao nhiêu người."
+        },
+        {
+          "type": "table",
+          "caption": "Cùng 150 kWh trong một tháng, theo cách kê khai người thuê. Chúng tôi tính theo biểu giá tháng 12 năm 2026.",
+          "headers": [
+            "Cách tính tiền cho phòng",
+            "Chưa gồm VAT",
+            "Gồm VAT 8%"
+          ],
+          "rows": [
+            [
+              "Kê khai 1 người",
+              "{{vnd:422250}}",
+              "{{vnd:456030}}"
+            ],
+            [
+              "Kê khai 2 người",
+              "{{vnd:354200}}",
+              "{{vnd:382536}}"
+            ],
+            [
+              "Kê khai 3 người",
+              "{{vnd:314250}}",
+              "{{vnd:339390}}"
+            ],
+            [
+              "4 người, hoặc một gia đình",
+              "{{vnd:304550}}",
+              "{{vnd:328914}}"
+            ],
+            [
+              "Kê khai không đủ người, hợp đồng dưới 12 tháng: tất cả theo bậc 2",
+              "{{vnd:343350}}",
+              "{{vnd:370818}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Khi nào áp dụng một giá bậc 2?"
+        },
+        {
+          "type": "p",
+          "text": "Mức này áp dụng khi hợp đồng thuê dưới 12 tháng và chủ nhà không kê khai được đủ số người dùng điện. Khi đó mọi kWh trên công tơ đều tính {{vnd:2289}} chưa gồm VAT, không chia bậc."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Bậc 2 hay bậc 3?",
+          "text": "Một số bài viết vẫn ghi bậc 3. Thông tư nêu khoảng 101–200 kWh. Khoảng này là bậc 3 trong biểu giá 6 bậc cũ và nay là bậc 2, nên {{vnd:2894}} là mức giá sai cho trường hợp này."
+        },
+        {
+          "type": "h3",
+          "text": "Được kê khai có luôn rẻ hơn không?"
+        },
+        {
+          "type": "p",
+          "text": "Không. Theo phép tính của chúng tôi, tính tất cả theo bậc 2 sẽ rẻ hơn khi lượng điện dùng vượt khoảng 66 kWh mỗi tháng cho mỗi người được kê khai: 66 với một người, 132 với hai người, 198 với ba người. Dưới mức đó, tính theo định mức rẻ hơn. Điều này chỉ giúp bạn hiểu hóa đơn của mình: kê khai người thuê là việc bắt buộc. Xem [đăng ký tạm trú cho người thuê nhà](/huong-dan/dang-ky-tam-tru-cho-nguoi-thue-nha)."
+        }
+      ]
+    },
+    {
+      "id": "several-rooms-on-one-meter",
+      "title": "Chia tiền điện thế nào khi nhiều phòng dùng chung một công tơ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Lấy hóa đơn của điện lực, đã gồm VAT, chia cho số kWh trên công tơ tổng, rồi nhân với số kWh trên công tơ phụ của phòng bạn. Các quy định chúng tôi đã đọc giới hạn tổng số tiền chủ nhà được thu nhưng không quy định cách chia. Cách này giữ tổng số tiền trong phạm vi hóa đơn."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Bắt đầu từ hóa đơn thực tế",
+              "text": "Lấy ví dụ một căn nhà có 10 người thuê được kê khai, tức 2.5 định mức, và 700 kWh trên công tơ tổng. Hóa đơn là {{vnd:1626300}} chưa gồm VAT và {{vnd:1756404}} gồm VAT 8%."
+            },
+            {
+              "title": "Tìm giá trung bình",
+              "text": "{{vnd:1756404}} ÷ 700 kWh là khoảng {{vnd:2509}} mỗi kWh, đã gồm VAT."
+            },
+            {
+              "title": "Nhân với lượng điện của phòng",
+              "text": "Phòng dùng 120 kWh phải trả khoảng {{vnd:301098}}."
+            },
+            {
+              "title": "So sánh các công tơ",
+              "text": "Nếu công tơ các phòng cộng lại là 660 kWh, thì 40 kWh còn lại là do đèn chung, máy bơm hoặc hao hụt. Hãy hỏi chủ nhà bù phần này bằng cách nào."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tiền điện cho đèn hành lang, máy bơm, thang máy và camera phải nằm trong phí dịch vụ hoặc phí quản lý riêng đã thỏa thuận với người thuê, không tính vào giá mỗi kWh, theo Sở Công Thương TP. Hồ Chí Minh, được [Znews](https://znews.vn/so-cong-thuong-tphcm-noi-gi-ve-gia-dien-nha-tro-5000-dongkwh-post1651510.html) đưa tin vào tháng 5 năm 2026."
+        }
+      ]
+    },
+    {
+      "id": "flat-rate-from-the-landlord",
+      "title": "Chủ nhà có được thu một giá cố định cho mỗi kWh không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chỉ khi tổng số tiền thu được không vượt hóa đơn hằng tháng của điện lực. Mức trần này áp dụng khi người thuê không có hợp đồng điện riêng, theo [cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/quy-dinh-gia-ban-le-dien-sinh-hoat-119251209090437888.htm)."
+        },
+        {
+          "type": "p",
+          "text": "Trên thực tế, nhiều nơi thu cao hơn. Tại TP. Hồ Chí Minh, nhiều phòng bị tính khoảng {{vnd:3800-4000}} mỗi kWh và một số phòng {{vnd:4500-5000}}, theo Sở Công Thương thành phố, được [Znews](https://znews.vn/so-cong-thuong-tphcm-noi-gi-ve-gia-dien-nha-tro-5000-dongkwh-post1651510.html) đưa tin vào tháng 5 năm 2026. Tại Hà Nội, mức {{vnd:4000-4500}} là phổ biến, theo [Dân trí](https://dantri.com.vn/kinh-doanh/quy-dinh-moi-ve-tien-dien-nha-tro-chung-cu-mini-cam-chu-nha-thu-chenh-20251217185413644.htm) vào tháng 12 năm 2025."
+        },
+        {
+          "type": "table",
+          "caption": "Phòng có 2 người được kê khai, dùng 180 kWh. Chúng tôi tự tính; các mức giá cố định là ví dụ.",
+          "headers": [
+            "Cách tính",
+            "Tiền điện mỗi tháng",
+            "Cao hơn so với tính theo bậc"
+          ],
+          "rows": [
+            [
+              "Theo bậc với nửa định mức, VAT 8%",
+              "{{vnd:476302}}",
+              "Không"
+            ],
+            [
+              "Tất cả theo bậc 2, VAT 8%",
+              "{{vnd:444982}}",
+              "Thấp hơn"
+            ],
+            [
+              "Giá cố định {{vnd:3500}} mỗi kWh",
+              "{{vnd:630000}}",
+              "{{vnd:153698}}"
+            ],
+            [
+              "Giá cố định {{vnd:4000}} mỗi kWh",
+              "{{vnd:720000}}",
+              "{{vnd:243698}}"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "tip",
+          "title": "Cách kiểm tra nhanh",
+          "text": "Bậc đắt nhất vào khoảng {{vnd:4152}} mỗi kWh gồm VAT 8%, hoặc {{vnd:4228}} với 10%. Giá cố định cao hơn mức đó là cao hơn giá điện sinh hoạt ở mọi mức sử dụng. Giá thấp hơn vẫn có thể là quá cao: hãy so với giá trung bình trên hóa đơn thực tế."
+        }
+      ]
+    },
+    {
+      "id": "overcharged-for-electricity",
+      "title": "Làm gì khi chủ nhà thu tiền điện quá cao?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trước hết hãy yêu cầu xem hóa đơn của điện lực, sau đó báo Ủy ban nhân dân phường hoặc xã nếu chủ nhà không chịu sửa. Tại TP. Hồ Chí Minh, bạn cũng có thể báo cho công ty điện lực EVNHCMC, theo [VnEconomy](https://vneconomy.vn/chu-nha-tro-se-bi-xu-phat-tu-20-30-trieu-neu-thu-tien-dien-vuot-gia-quy-dinh.htm)."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Thu thập bằng chứng:** ảnh công tơ, giấy báo tiền hằng tháng của chủ nhà, các lần chuyển khoản của bạn và hợp đồng thuê.",
+            "**Đưa ra phép tính:** đặt phép tính của bạn cạnh phép tính của chủ nhà. Sai số người được kê khai là lỗi dễ sửa.",
+            "**Biết quyền được hoàn tiền:** chủ nhà phải trả lại phần thu vượt kèm lãi theo thỏa thuận trong hợp đồng thuê, theo [Dân trí](https://dantri.com.vn/kinh-doanh/tu-hom-nay-chu-nha-tro-thu-sai-tien-dien-bi-phat-toi-30-trieu-dong-20260525111035211.htm) vào tháng 5 năm 2026.",
+            "**Số người phải đúng:** kê khai thừa người để được định mức lớn hơn bị phạt {{vnd:3000000-5000000}}, theo [VnEconomy](https://vneconomy.vn/chu-nha-tro-se-bi-xu-phat-tu-20-30-trieu-neu-thu-tien-dien-vuot-gia-quy-dinh.htm)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "before-you-rent",
+      "title": "Nên hỏi gì về tiền điện trước khi thuê?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy hỏi cách tính giá kWh và ghi câu trả lời vào hợp đồng thuê, vì phòng rẻ hơn nhưng giá điện cố định cao có thể tốn nhiều hơn mỗi tháng. Với 180 kWh, mức giá cố định {{vnd:4000}} trong bảng trên làm tiền thuê thực tế tăng thêm {{vnd:243698}} mỗi tháng."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Phòng có công tơ riêng không, và hôm nay chỉ số là bao nhiêu?",
+            "Giá tính theo bậc, tất cả theo bậc 2, hay một giá cố định? Đã gồm VAT chưa?",
+            "Sẽ kê khai bao nhiêu người với điện lực?",
+            "Tôi có thể xem hóa đơn điện tháng trước của tòa nhà không?",
+            "Phí dịch vụ gồm những gì, có bao gồm điện dùng chung không?"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy ghi các câu trả lời vào [hợp đồng thuê phòng trọ](/huong-dan/hop-dong-thue-phong-tro). Nếu vẫn đang tìm phòng, bạn có thể hỏi chủ nhà và môi giới những câu này qua chat khi xem [nhà cho thuê trên eno.vn](/c/rentals). Tại TP. Hồ Chí Minh, [Housing Saigon](/housingsaigon), đối tác chính thức của eno.vn, đăng cho thuê căn hộ và nhà, gồm cả thuê ngắn ngày."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài hướng dẫn này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Tiền nước:** có biểu giá riêng. Xem [giá nước tại TP. Hồ Chí Minh](/huong-dan/gia-nuoc-sinh-hoat-tp-hcm-2026).",
+            "**Phòng dùng làm cửa hàng hoặc văn phòng:** điện kinh doanh có biểu giá riêng. Hãy hỏi điện lực địa phương.",
+            "**Hợp đồng từ 12 tháng trở lên mà người thuê chưa được kê khai:** các bài báo hiểu quy định này khác nhau. Hãy hỏi điện lực xem công tơ của bạn được áp dụng mức giá nào."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Người thuê có thể ký hợp đồng điện trực tiếp với điện lực không?",
+      "a": "Đôi khi có. Với hợp đồng thuê từ 12 tháng trở lên và đã đăng ký tạm trú, chủ nhà có thể ký hợp đồng điện hoặc ủy quyền cho người thuê ký, kèm cam kết thanh toán. Mỗi địa chỉ cho thuê chỉ có một hợp đồng, không phải mỗi phòng một hợp đồng, nên những người thuê chung nhà cần một người đại diện."
+    },
+    {
+      "q": "Định mức điện thay đổi thế nào khi một người ở cùng chuyển đi?",
+      "a": "Chủ nhà phải báo cho điện lực khi số người thuê thay đổi, và định mức sẽ được điều chỉnh. Bớt một người là giảm một phần tư định mức hộ, nên những người còn lại sẽ chạm các bậc giá cao sớm hơn. Hãy đề nghị chủ nhà xác nhận ngày đã báo thay đổi."
+    },
+    {
+      "q": "Tính tiền điện thế nào nếu phòng tôi không có công tơ riêng?",
+      "a": "Không có công tơ thì không đo được lượng điện của một phòng, nên mọi cách chia đều là thỏa thuận. Các cách phổ biến là chia theo người hoặc theo phòng, dựa trên hóa đơn thực tế của điện lực. Dù chọn cách nào, tổng số tiền thu từ tất cả người thuê không được cao hơn hóa đơn đó. Hãy ghi cách tính vào hợp đồng thuê."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Household electricity tariff under Decision 2892/QĐ-BCT (Biểu giá điện)",
+      "publisher": "EVN Southern Power Corporation",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "Quy định giá bán lẻ điện sinh hoạt",
+      "publisher": "Government policy portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-gia-ban-le-dien-sinh-hoat-119251209090437888.htm"
+    },
+    {
+      "title": "Circular No. 60/2025/TT-BCT on implementation of electricity sale prices",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/circular-no-60-2025-tt-bct-dated-december-2-2025-on-implementation-of-electricity-sale-prices.html"
+    },
+    {
+      "title": "Thông tư số 60/2025/TT-BCT: hiểu đúng về giá điện cho người thuê trọ",
+      "publisher": "Sông Ray commune portal, Đồng Nai",
+      "url": "https://songray.dongnai.gov.vn/vi/news/thong-tin-tuyen-truyen/thong-tu-so-60-2025-tt-bct-cua-bo-cong-thuong-hieu-dung-ve-gia-dien-cho-nguoi-thue-tro-239.html"
+    },
+    {
+      "title": "Quyết định 2892/QĐ-BCT: giá điện sinh hoạt áp dụng 5 bậc từ ngày 01/11/2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/quyet-dinh-2892-qd-bct-gia-dien-sinh-hoat-ap-dung-5-bac-tu-ngay-01-11-2026-186-115107-article.html"
+    },
+    {
+      "title": "EVN thông tin chi tiết cách tính tiền điện theo biểu giá 5 bậc mới",
+      "publisher": "Bnews",
+      "url": "https://bnews.vn/evn-thong-tin-chi-tiet-cach-tinh-tien-dien-theo-bieu-gia-5-bac-moi/443070.html"
+    },
+    {
+      "title": "Từ 25/5/2026, chủ nhà thu tiền điện của người thuê cao hơn quy định bị phạt đến 30 triệu đồng",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html"
+    },
+    {
+      "title": "Từ hôm nay, chủ nhà trọ thu sai tiền điện bị phạt tới 30 triệu đồng",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/kinh-doanh/tu-hom-nay-chu-nha-tro-thu-sai-tien-dien-bi-phat-toi-30-trieu-dong-20260525111035211.htm"
+    },
+    {
+      "title": "Chủ nhà trọ sẽ bị xử phạt từ 20-30 triệu nếu thu tiền điện vượt giá quy định",
+      "publisher": "VnEconomy",
+      "url": "https://vneconomy.vn/chu-nha-tro-se-bi-xu-phat-tu-20-30-trieu-neu-thu-tien-dien-vuot-gia-quy-dinh.htm"
+    },
+    {
+      "title": "Sở Công Thương TP.HCM nói gì về giá điện nhà trọ 5.000 đồng/kWh?",
+      "publisher": "Znews",
+      "url": "https://znews.vn/so-cong-thuong-tphcm-noi-gi-ve-gia-dien-nha-tro-5000-dongkwh-post1651510.html"
+    },
+    {
+      "title": "Quy định mới về tiền điện nhà trọ, chung cư mini: cấm chủ nhà thu chênh",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/kinh-doanh/quy-dinh-moi-ve-tien-dien-nha-tro-chung-cu-mini-cam-chu-nha-thu-chenh-20251217185413644.htm"
+    },
+    {
+      "title": "Bộ Tài chính trả lời kiến nghị bỏ thuế GTGT đối với giá điện",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html"
+    },
+    {
+      "title": "Chính thức áp dụng trở lại thuế GTGT 10% từ ngày 01/01/2027",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html"
+    }
+  ],
+  "related": [
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "your-first-weeks-in-ho-chi-minh-city"
+  ],
+  "lastChecked": "2026-12-27",
+  "images": {
+    "hero": {
+      "id": "8458c1d1bd0b10ab595ac8234125419ffd43a7a215e9cc4d20b5d2c940543a87",
+      "w": 1672,
+      "h": 941,
+      "alt": "Người thuê nhà dùng máy tính bỏ túi bên cạnh hai bảng công tơ cách điệu, gần đó là đồ điện trong phòng và năm bậc thang nhiều màu.",
+      "caption": "Tính tiền điện cho phòng trọ."
+    },
+    "figures": [
+      {
+        "id": "1c7fbbdd09d2513aa7b204a41dc0e3d6044a3ad6a46fc65c030e27e4fbca4e65",
+        "w": 1448,
+        "h": 1086,
+        "after": "quota-by-number-of-tenants",
+        "alt": "Bốn người thuê không vẽ rõ mặt ngồi dưới năm dải màu, mỗi dải chia thành bốn phần bằng nhau thể hiện định mức các bậc dùng chung.",
+        "caption": "Bốn người thuê được kê khai dùng chung một định mức hộ."
+      }
+    ]
+  }
+}

@@ -79,6 +79,22 @@ fn the_same_names_go_as_in_typescript() {
     );
 }
 
+#[test]
+fn a_run_that_would_delete_too_much_deletes_nothing() {
+    for (referenced, orphans, fine) in [
+        (0, 0, true),
+        (0, 1, false),
+        (1, 20, true),
+        (20, 21, false),
+        (21, 21, true),
+        (500, 200, true),
+        (500, 201, false),
+    ] {
+        let refused = refusal(referenced, orphans);
+        assert_eq!(refused.is_none(), fine, "{referenced} {orphans}");
+    }
+}
+
 fn cx(database: Db, secret: Option<&str>, storage: Option<Storage>) -> Cx {
     let settings = secret.map(|secret| ("CRON_SECRET".to_owned(), secret.to_owned()));
     Cx {
@@ -208,7 +224,15 @@ fn stand_in() -> (String, Arc<Mutex<Stand>>) {
                 } else {
                     &mut stand.lists
                 };
-                let answer = queue.pop_front().unwrap_or((200, "[]".to_owned()));
+                let mut answer = queue.pop_front().unwrap_or((200, "[]".to_owned()));
+                // The recordings say `[]` for any delete that went well; the real server names what went.
+                if method == "DELETE" && answer == (200, "[]".to_owned()) {
+                    let asked: Value = serde_json::from_str(&body).unwrap();
+                    let gone = strings(&asked["prefixes"]);
+                    let gone: Vec<Value> =
+                        gone.iter().map(|name| json!({ "name": name })).collect();
+                    answer.1 = Value::from(gone).to_string();
+                }
                 stand.asked.push((method, path, body, logins == 2));
                 answer
             };
@@ -267,6 +291,22 @@ fn differs(name: &str, status: u64, answer: &str) -> (u64, String) {
     (status, serde_json::to_string(&fail).unwrap())
 }
 
+/// Clips that listings show beside those of the recording: without any, or with fewer than the orphans, a run is refused.
+const SHOWN: usize = 200;
+const SHOW: &str = r#"INSERT INTO "Listing" (id,title,description,price,location,city,images,"categoryId","sellerId","updatedAt",video)
+    SELECT 's' || n,'t','d',1,'l','c','{}','c','00000000-0000-0000-0000-000000000000',now(),
+           'https://x.supabase.co/storage/v1/object/public/listing-videos/shown-' || n || '.mp4' FROM generate_series(1, 200) n"#;
+
+/// The recorded answer with those clips counted.
+fn with_shown(answer: &str) -> String {
+    let Some(rest) = answer.strip_prefix(r#"{"ok":true,"referenced":"#) else {
+        return answer.to_owned();
+    };
+    let (count, rest) = rest.split_once(',').unwrap();
+    let count = count.parse::<usize>().unwrap() + SHOWN;
+    format!(r#"{{"ok":true,"referenced":{count},{rest}"#)
+}
+
 /// `AREA_CRON_VIDEO_GC_1_DB="$(fleetdb area-cron-video-gc-1)"`: its listings are deleted.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
@@ -291,6 +331,7 @@ async fn whole_runs_as_in_typescript() {
             continue;
         }
         run(&mut admin, r#"DELETE FROM "Listing""#).await;
+        run(&mut admin, SHOW).await;
         for (n, video) in case["videos"].as_array().into_iter().flatten().enumerate() {
             sqlx::query(
                 r#"INSERT INTO "Listing" (id,title,description,price,location,city,images,"categoryId","sellerId","updatedAt",video)
@@ -317,6 +358,21 @@ async fn whole_runs_as_in_typescript() {
             case["status"].as_u64().unwrap(),
             case["answer"].as_str().unwrap(),
         );
+        if name == "ten full pages" {
+            let refused = r#"{"error":"refused, nothing deleted: 1000 files look abandoned, more than 200 in one run","orphans":1000}"#;
+            assert_eq!((status, answer.as_str()), (500, refused));
+            let stand = stand.lock().unwrap();
+            assert_eq!(stand.asked.len(), 10);
+            assert!(stand.asked.iter().all(|asked| asked.0 == "POST"));
+            seen += 1;
+            continue;
+        }
+        let recorded = if name == "odd remove answer" {
+            let error = StorageError::BadAnswer.to_string();
+            (500, json!({ "error": error, "orphans": 3 }).to_string())
+        } else {
+            (recorded.0, with_shown(&recorded.1))
+        };
         assert_eq!((u64::from(status), answer), recorded, "{name}");
 
         // The same calls, but that TypeScript deletes all names at once and here they go a hundred at a time.
@@ -377,12 +433,11 @@ async fn whole_runs_as_in_typescript() {
     assert!(seen > 70, "{seen}");
 
     // A second delete that fails: the first hundred are gone, and the answer counts every orphan.
-    run(&mut admin, r#"DELETE FROM "Listing""#).await;
     let (at, stand) = stand_in();
     {
         let mut stand = stand.lock().unwrap();
         stand.lists =
-            answers(&json!([{ "status": 200, "page": [0, 250, "2020-01-01T00:00:00Z"] }]));
+            answers(&json!([{ "status": 200, "page": [0, 150, "2020-01-01T00:00:00Z"] }]));
         stand.removes = VecDeque::from([
             (200, "[]".to_owned()),
             (500, r#"{"message":"no"}"#.to_owned()),
@@ -391,8 +446,24 @@ async fn whole_runs_as_in_typescript() {
     let storage = Storage::new("https://files.example", Some(&at), LOGIN).unwrap();
     let with_files = cx(db.clone(), Some("sekret"), Some(storage));
     let answer = ask(&with_files, Method::GET, "", Some("Bearer sekret")).await;
-    assert_eq!(answer, (500, r#"{"error":"no","orphans":250}"#.to_owned()));
+    assert_eq!(answer, (500, r#"{"error":"no","orphans":150}"#.to_owned()));
     assert_eq!(stand.lock().unwrap().asked.len(), 3);
+
+    // The storage deletes nothing, or not all, and says so only by the names it gives back.
+    for (gone, said) in [
+        (r#"[{"other":1}]"#, "only 0 of 2 files were deleted"),
+        (r#"[{"name":"f0.mp4"}]"#, "only 1 of 2 files were deleted"),
+    ] {
+        {
+            let mut stand = stand.lock().unwrap();
+            stand.lists =
+                answers(&json!([{ "status": 200, "page": [0, 2, "2020-01-01T00:00:00Z"] }]));
+            stand.removes = VecDeque::from([(200, gone.to_owned())]);
+        }
+        let answer = ask(&with_files, Method::GET, "", Some("Bearer sekret")).await;
+        let failed = json!({ "error": said, "orphans": 2 }).to_string();
+        assert_eq!(answer, (500, failed));
+    }
 
     let internal = (500, r#"{"error":"internal_error"}"#.to_owned());
     // No login for files: the database is read first, then the run fails.

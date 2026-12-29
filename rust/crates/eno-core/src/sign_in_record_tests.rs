@@ -178,7 +178,7 @@ async fn the_same_steps_leave_the_same_rows() {
             "in" => record.note_session(&step[1], ip),
             "out" => record.note_sign_out(&step[1], ip),
             "sweep" => {
-                let swept = sweep_sign_in_records(&db).await;
+                let swept = sweep_sign_in_records(db.one_write()).await;
                 answer = swept.map_or_else(|_| json!("error"), |n| json!(n));
             }
             "export" => {
