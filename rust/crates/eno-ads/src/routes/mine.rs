@@ -82,7 +82,7 @@ async fn lists(db: &Db, stats: &AdStats, caller: &Caller) -> Result<Lists, ApiEr
         // A token that names no session would open nothing, and that must not read as "no ads".
         session: Some(caller.session().await.ok_or(ApiError::auth_required())?),
     };
-    // TypeScript answers with empty lists where a table is missing. Here that is an error: a shop must not read that its ads are gone.
+    // A table or a function that is missing is an error too: a shop must not read that its ads are gone.
     let lists = read(db, stats, owner)
         .await
         .map_err(|error| unhandled(&error))?;

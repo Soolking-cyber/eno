@@ -660,10 +660,12 @@ probe_has = 'Invalid or revoked API key'
 # --- Steps of a sign-in that make no session (crates/eno-server/src/sign_in.rs) ---
 # In the container with ENO_RS_SIGN_IN_HELPERS=on and the key that eno-rs-keys.py derives. What begins at one server ends at the other. No GET
 # here spends anything. /auth/callback, which parks the code of a hand-off, stays with Next.
+# Tested against TypeScript: the recordings in crates/eno-auth/src/routes/handoff_routes_tests.rs. With the service's own login,
+# rust/db-tests/tests/sign_in.rs: whole hand-offs, begun here or parked by Next, carried forms, and no right on either table.
 [[group]]
 name = "native-config"
 owner = "sign-in"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/auth/native-config"]
 probe = "/api/auth/native-config"
@@ -673,7 +675,7 @@ probe_has = '^\{"url":"https://[^"]+","anonKey":"[^"]+"\}$'
 [[group]]
 name = "sign-in-carry"
 owner = "sign-in"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/auth/carry", "/api/auth/carry/take"]
 
@@ -681,7 +683,7 @@ paths = ["/api/auth/carry", "/api/auth/carry/take"]
 [[group]]
 name = "handoff-url"
 owner = "sign-in"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/auth/handoff/url"]
 probe = "/api/auth/handoff/url"
@@ -690,14 +692,14 @@ probe_has = '^\{"ready":false\}$'
 [[group]]
 name = "handoff"
 owner = "sign-in"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/auth/handoff/open", "/api/auth/handoff/claim", "/api/auth/handoff/consent", "/api/auth/handoff/redeem"]
 
 [[group]]
 name = "apple-nonce"
 owner = "sign-in"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/auth/apple/nonce"]
 
@@ -917,10 +919,12 @@ paths = ["/api/page-visits"]
 
 # The ads of a person's shop with their figures, and its bank orders that still wait. Next takes the events and writes them down every ten
 # seconds, so a figure is up to so much older here. Orders and payments stay with Next. Needs scripts/rust-login-ads.sql on the server.
+# Tested against TypeScript: crates/eno-ads/src/routes/ads_tests.rs (answers_as_in_typescript, boards_as_in_typescript). With the service's own login,
+# rust/db-tests/tests/own_ads.rs: only the own shop's, and nothing for a session that is over or somebody else's.
 [[group]]
 name = "own-ads"
 owner = "group-7"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/ads/mine"]
 probe = "/api/ads/mine"

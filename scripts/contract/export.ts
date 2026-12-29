@@ -501,6 +501,8 @@ const READS: Record<string, string[]> = {
   'mcp-search': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-apps.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
   // Steps of a sign-in that make no session.
   'native-config': [], 'sign-in-carry': ['teacher-places.json'], 'handoff-url': [], 'handoff': [], 'apple-nonce': [],
+  // A shop's own ads with their figures.
+  'own-ads': [],
   // Launch wave L2.
   'csp-report': [], 'signup-prompt': [], 'site-stats': [],
   'track-view': ['i18n.json', 'languages.json', 'language-names.json'],
