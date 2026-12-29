@@ -14,6 +14,7 @@ use axum::{
     http::{Method, Request, Uri},
 };
 use eno_db::{Db, DbConfig};
+use eno_trust::compliance_audit::{ActorType, AuditInput, SubjectType, compute_row_hash};
 use serde_json::{Value, json};
 use sqlx::{AssertSqlSafe, Executor};
 use tower::ServiceExt;
@@ -238,6 +239,82 @@ fn same(rehearsed: &Value, ran: &Value, names: &[&str]) {
     }
 }
 
+/// Every escape of a JSON text, and a letter outside ASCII.
+const ODD: &str = r#"E'tm-"\\/\b\f\n\r\t\x01\x7fé\u2028'"#;
+
+async fn the_audit_log_is_out_of_reach() {
+    let mut db = common::owner().await;
+    let mut may = async |what: &str| -> bool {
+        let sql = AssertSqlSafe(format!("SELECT {what}"));
+        let may = sqlx::query_scalar(sql).fetch_one(&mut db).await;
+        may.expect("may")
+    };
+    for right in ["SELECT", "INSERT", "UPDATE", "REFERENCES"] {
+        let any = format!("has_any_column_privilege('eno_rust', 'compliance_audit', '{right}')");
+        assert!(!may(&any).await, "{right}");
+    }
+    assert!(!may("has_table_privilege('eno_rust', 'compliance_audit', 'DELETE')").await);
+    let sequence = "has_sequence_privilege('eno_rust', 'compliance_audit_id_seq', 'USAGE')";
+    assert!(!may(sequence).await);
+    let badge = r#"has_any_column_privilege('eno_rust', '"Listing"', 'UPDATE')"#;
+    assert!(!may(badge).await);
+}
+
+#[derive(sqlx::FromRow)]
+#[sqlx(rename_all = "camelCase")]
+struct Line {
+    occurred_at: eno_db::DbTime,
+    actor_type: String,
+    actor_id: Option<String>,
+    actor_ip: Option<String>,
+    action: String,
+    subject_type: String,
+    subject_id: String,
+    detail: Value,
+    legal_basis: Option<String>,
+    prev_hash: Option<String>,
+    row_hash: String,
+}
+
+/// The function of the database writes the row, so its hash must be the one the app's own code gives that row.
+async fn the_audit_rows_are_those_of_the_app() {
+    let mut db = common::owner().await;
+    let lines: Vec<Line> =
+        sqlx::query_as("SELECT * FROM compliance_audit ORDER BY id DESC LIMIT 2")
+            .fetch_all(&mut db)
+            .await
+            .expect("lines");
+    let mut teachers = Vec::new();
+    for line in &lines {
+        assert_eq!(
+            (&*line.actor_type, &*line.action, &*line.subject_type),
+            ("system", "teacher.zalo.off", "profile")
+        );
+        assert_eq!(line.detail["reason"], "sweep_cover_off");
+        assert!(line.actor_id.is_none() && line.actor_ip.is_none() && line.legal_basis.is_none());
+        let row = AuditInput {
+            actor_type: ActorType::System,
+            actor_id: None,
+            actor_ip: None,
+            action: &line.action,
+            subject_type: SubjectType::Profile,
+            subject_id: &line.subject_id,
+            detail: &line.detail,
+            legal_basis: None,
+        };
+        let hash = compute_row_hash(line.prev_hash.as_deref(), &row, line.occurred_at);
+        assert_eq!(line.row_hash, hash, "{}", line.detail);
+        teachers.push((
+            line.detail["teacherProfileId"].clone(),
+            line.subject_id.clone(),
+        ));
+    }
+    teachers.sort_by(|a, b| a.1.cmp(&b.1));
+    let odd = "tm-\"\\/\u{8}\u{c}\n\r\t\u{1}\u{7f}é\u{2028}";
+    assert_eq!(teachers, [(json!("tm-off"), id(2)), (json!(odd), id(3))]);
+    assert_eq!(count("compliance_audit_verify_chain()").await, 0);
+}
+
 #[tokio::test]
 async fn the_nightly_jobs_need_exactly_their_rights() {
     seed().await;
@@ -253,7 +330,7 @@ async fn the_nightly_jobs_need_exactly_their_rights() {
 
     // Whatever time the service names, the clock of the database has the last word.
     let far = [
-        "close_late_school_proofs('2999-01-01', 'x', NULL)",
+        "close_late_school_proofs('2999-01-01', NULL)",
         "erase_school_proof_links('2999-01-01', NULL)",
         "prune_school_votes('2999-01-01', NULL)",
         "purge_teacher_drafts('2999-01-01')",
@@ -294,7 +371,7 @@ async fn the_nightly_jobs_need_exactly_their_rights() {
     assert!(site.asked().is_empty(), "a rehearsal changed the storage");
 
     for right in [
-        r#"UPDATE ("marketPosition") ON "Listing""#,
+        "EXECUTE ON FUNCTION public.set_price_badges()",
         r#"INSERT ("n") ON "PriceStat""#,
         r#"UPDATE ("n") ON "PriceStat""#,
         r#"SELECT ("updatedAt") ON "PriceStat""#,
@@ -303,7 +380,7 @@ async fn the_nightly_jobs_need_exactly_their_rights() {
         site.needs("price-stats", right).await;
     }
     for right in [
-        "close_late_school_proofs(timestamp, text, text[])",
+        "close_late_school_proofs(timestamp, text[])",
         "erase_school_proof_links(timestamp, text[])",
         "prune_school_votes(timestamp, text[])",
     ] {
@@ -322,24 +399,54 @@ async fn the_nightly_jobs_need_exactly_their_rights() {
     }
     site.needs("teacher-draft-retention", "DELETE ON outcome_session")
         .await;
-    // The run alone needs these: a rehearsal erases no number. Each failure leaves the number where it is.
-    for right in [
-        "EXECUTE ON FUNCTION public.drop_cover_number(text)",
-        r#"SELECT ("id") ON compliance_audit"#,
-        r#"SELECT ("rowHash") ON compliance_audit"#,
-        r#"INSERT ("detail") ON compliance_audit"#,
-        "USAGE ON SEQUENCE compliance_audit_id_seq",
-    ] {
-        seed().await;
-        run([format!("REVOKE {right} FROM eno_rust")]).await;
-        let ran = site.get("teacher-draft-retention", "word").await;
-        run([format!("GRANT {right} TO eno_rust")]).await;
-        assert_eq!(ran.0, 500, "{right}");
-        let kept = r#""TeacherPrivate" WHERE "coverZalo" IS NOT NULL"#;
-        assert_eq!(count(kept).await, 2, "{right}");
+    // The run alone needs this: a rehearsal erases no number.
+    seed().await;
+    let right = "EXECUTE ON FUNCTION public.drop_cover_number(text)";
+    run([format!("REVOKE {right} FROM eno_rust")]).await;
+    let ran = site.get("teacher-draft-retention", "word").await;
+    run([format!("GRANT {right} TO eno_rust")]).await;
+    assert_eq!(ran.0, 500);
+    let numbers = r#""TeacherPrivate" WHERE "coverZalo" IS NOT NULL"#;
+    assert_eq!(count(numbers).await, 2);
+
+    the_audit_log_is_out_of_reach().await;
+
+    // While the log is busy a number stays where it is.
+    let mut busy = common::owner().await;
+    let lock = |name| format!("SELECT {name}(hashtext('compliance_audit'))");
+    let held = busy.execute(AssertSqlSafe(lock("pg_advisory_lock"))).await;
+    held.expect("lock");
+    let ran = site.get("teacher-draft-retention", "word").await;
+    busy.execute(AssertSqlSafe(lock("pg_advisory_unlock")))
+        .await
+        .expect("unlock");
+    assert_eq!(ran.0, 500);
+    assert_eq!(count(numbers).await, 2);
+
+    // Without its policy a table has no rows for this login, and no error says so: every clip then looks abandoned.
+    run([r#"ALTER POLICY eno_rust_select ON "Listing" USING (false)"#.to_owned()]).await;
+    let as_it_was = rows().await;
+    for path in ["price-stats/rehearsal", "price-stats"] {
+        assert_eq!(site.get(path, "word").await.0, 500, "{path}");
     }
+    assert!(rows().await == as_it_was, "a refused run removed something");
+    let (rehearsed, ran) = (
+        site.get("video-gc/rehearsal", "word").await,
+        site.get("video-gc", "word").await,
+    );
+    run([r#"ALTER POLICY eno_rust_select ON "Listing" USING (true)"#.to_owned()]).await;
+    assert_eq!((rehearsed.0, ran.0), (500, 500), "{ran:?}");
+    let why = "refused, nothing deleted: 2 files look abandoned, no listing shows a clip";
+    assert_eq!(ran.1, json!({ "error": why, "orphans": 2 }));
+    assert!(site.asked().is_empty(), "a refused run deleted something");
 
     seed().await;
+    // A second one, whose id needs every escape of a JSON text.
+    run([
+        r#"UPDATE "TeacherProfile" SET "coverOpen" = false WHERE id = 'tm-on'"#.to_owned(),
+        format!("UPDATE \"TeacherProfile\" SET id = {ODD} WHERE id = 'tm-on'"),
+    ])
+    .await;
     let audited = count("compliance_audit").await;
     let ran = site.run("price-stats").await;
     same(
@@ -365,6 +472,7 @@ async fn the_nightly_jobs_need_exactly_their_rights() {
     let links = r#""SchoolEmployment" WHERE "linkedinUrl" IS NOT NULL"#;
     assert_eq!(count(links).await, 1);
 
+    let rehearsed = site.rehearse("teacher-draft-retention").await;
     let ran = site.run("teacher-draft-retention").await;
     let counts = [
         "deleted",
@@ -372,13 +480,14 @@ async fn the_nightly_jobs_need_exactly_their_rights() {
         "signInRecordsPurged",
         "zalo",
     ];
-    same(&said[2], &ran, &counts);
-    let zalo = json!({ "poolKeysErased": 1, "countsDeleted": 1, "numbersDeleted": 1 });
+    same(&rehearsed, &ran, &counts);
+    let zalo = json!({ "poolKeysErased": 1, "countsDeleted": 1, "numbersDeleted": 2 });
     assert_eq!(
         counts.map(|name| ran[name].clone()),
         [json!(1), json!(1), json!(1), zalo]
     );
-    assert_eq!(count("compliance_audit").await, audited + 1);
+    assert_eq!(count("compliance_audit").await, audited + 2);
+    the_audit_rows_are_those_of_the_app().await;
     assert_eq!(
         count("sign_in_record WHERE ended_seen_at IS NOT NULL").await,
         1

@@ -833,6 +833,7 @@ dependencies = [
  "eno-guard",
  "eno-listings",
  "eno-server",
+ "eno-trust",
  "flate2",
  "futures-util",
  "js-compat",
