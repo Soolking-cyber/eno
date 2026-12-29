@@ -1306,6 +1306,7 @@ dependencies = [
  "eno-session",
  "eno-teachers",
  "eno-trust",
+ "futures-util",
  "http-body-util",
  "js-compat",
  "serde",

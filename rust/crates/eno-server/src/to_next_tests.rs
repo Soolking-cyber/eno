@@ -7,6 +7,7 @@ use axum::{
     middleware::from_fn,
     routing::any,
 };
+use futures_util::StreamExt;
 use tower::{Layer, ServiceExt};
 
 use super::*;
@@ -63,4 +64,35 @@ async fn who_is_answered_here_by_the_partner_api() {
             "{credential:?}"
         );
     }
+}
+
+/// nginx is still sending when the answer is clear already.
+#[tokio::test]
+async fn the_body_of_a_request_that_moves_is_read_to_its_end() {
+    use std::sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering::Relaxed},
+    };
+
+    const PIECES: usize = 32;
+    let read = Arc::new(AtomicUsize::new(0));
+    let count = read.clone();
+    let pieces = futures_util::stream::iter(0..PIECES).map(move |_| {
+        count.fetch_add(1, Relaxed);
+        Ok::<_, std::io::Error>(Bytes::from(vec![b' '; 64 * 1024]))
+    });
+    let api = Router::new().fallback_service(from_fn(all_but_keys).layer(echo()));
+    let request = Request::post("/x").header(header::AUTHORIZATION, "Bearer aaaa.bbbb");
+    let request = request.body(Body::from_stream(pieces)).unwrap();
+    let answer = api.clone().oneshot(request).await.unwrap();
+    assert!(answer.headers().contains_key(ACCEL));
+    assert_eq!(read.load(Relaxed), PIECES);
+
+    // One that breaks off is not handed on.
+    let broken = futures_util::stream::iter([Err::<Bytes, _>(std::io::Error::other("gone"))]);
+    let request = Request::post("/x").header(header::AUTHORIZATION, "Bearer aaaa.bbbb");
+    let request = request.body(Body::from_stream(broken)).unwrap();
+    let answer = api.oneshot(request).await.unwrap();
+    assert_eq!(answer.status(), StatusCode::INTERNAL_SERVER_ERROR);
+    assert!(!answer.headers().contains_key(ACCEL));
 }
