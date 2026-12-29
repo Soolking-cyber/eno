@@ -8,10 +8,10 @@ use std::{path::PathBuf, sync::Arc, time::Duration};
 
 use axum::{
     Router,
-    extract::Request,
+    extract::{Request, State},
     http::{HeaderValue, Method, StatusCode, header},
     middleware::{Next, from_fn, from_fn_with_state},
-    response::{IntoResponse, Response},
+    response::Response,
 };
 use eno_ads::serve::AdServe;
 use eno_agents::mcp_docs_tools::share_site_facts;
@@ -27,7 +27,7 @@ use eno_core::{
 };
 use eno_db::{Db, Halt, watch};
 use eno_fetch::Fetch;
-use eno_guard::{Turns, hung_up, in_turn};
+use eno_guard::{Turns, busy, come_again, in_turn};
 use eno_listings::{
     feed_query::Feeds,
     routes::{brands, brands_slug_logo, brands_slug_models, buildings},
@@ -136,15 +136,17 @@ impl Settings {
                 db: db.with_share(LISTING_PLACES).with_limit(STATEMENT),
                 ..cx.clone()
             };
+            // What they ask about sellers counts in their share too.
+            let scope = EditionScope::new(dear.db.clone(), &edition);
             let search = search(&dear, scope.clone());
             all = all.merge(eno_agents::routes::ask::routes(search.clone(), to_next));
             let mcp = mcp(search, keys);
+            let turns = Turns::new(EACH, WAIT);
             let counted = listing_reads().with_state(dear.clone());
             let reads = shelf_reads(dear.clone(), scope.clone())
                 .merge(feed(dear, scope))
-                .layer(from_fn(or_next))
+                .layer(from_fn_with_state(turns.clone(), or_next))
                 .merge(counted.layer(from_fn(or_busy)));
-            let turns = Turns::new(EACH, WAIT);
             all = all.merge(reads.layer(from_fn_with_state(turns, in_turn)));
             all = all.merge(sitemaps_file::listing_files());
             all = all.merge(mcp);
@@ -251,24 +253,23 @@ const EACH: usize = 3;
 const WAIT: Duration = Duration::from_secs(5);
 
 /// A read that got no place in the pool is Next's to answer. One whose statement took too long is not: Next would ask the same.
-async fn or_next(request: Request, next: Next) -> Response {
-    in_time(request, next, true).await
+async fn or_next(State(turns): State<Turns>, request: Request, next: Next) -> Response {
+    // Of a HEAD the server would send the head alone, so it cannot hang up.
+    let turns = (request.method() == Method::GET).then_some(turns);
+    in_time(request, next, turns).await
 }
 
 /// The same for what counts its visitors first, and Next would count them once more: they hear that the service is busy.
 async fn or_busy(request: Request, next: Next) -> Response {
-    in_time(request, next, false).await
+    in_time(request, next, None).await
 }
 
-async fn in_time(request: Request, next: Next, may_pass_on: bool) -> Response {
+async fn in_time(request: Request, next: Next, may_pass_on: Option<Turns>) -> Response {
     let path = request.uri().path().to_owned();
-    // Of a HEAD the server would send the head alone, so it cannot hang up.
-    let may_pass_on = may_pass_on && request.method() == Method::GET;
     let (answer, halt) = watch(timeout(ANSWER, next.run(request))).await;
     let Ok(mut answer) = answer else {
         tracing::warn!(path, "a read of listings took too long");
-        let headers = [(header::CACHE_CONTROL, "no-store")];
-        return (StatusCode::SERVICE_UNAVAILABLE, headers).into_response();
+        return busy();
     };
     let Some(halt) = halt else {
         return answer;
@@ -280,10 +281,11 @@ async fn in_time(request: Request, next: Next, may_pass_on: bool) -> Response {
         return answer;
     }
     tracing::warn!(path, ?halt, "a read of listings was stopped");
-    if halt == Halt::NoPlace && may_pass_on {
-        return hung_up();
+    if let (Halt::NoPlace, Some(turns)) = (halt, may_pass_on) {
+        return turns.pass_on();
     }
     *answer.status_mut() = StatusCode::SERVICE_UNAVAILABLE;
+    come_again(&mut answer);
     answer
 }
 
