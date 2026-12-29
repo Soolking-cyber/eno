@@ -50,7 +50,7 @@ const NOTES_AT_ONCE = 500
  * The notes of the Rust service: scripts/rust-login-partner-listings.sql writes one in the same transaction as the listing, so there is no
  * change without its note, however either server ends. Only inside a request. Answers how many there were.
  * ⛔ PAGES AND INDEX FIRST, THEN THE NOTE GOES, THEN THE WEBHOOK. A note that is still there is done again, which is harmless for the first two;
- * whoever removes it tells the shop, so a webhook leaves once, and in one run in the order of the changes.
+ * whoever removes it tells the shop, so a webhook leaves once.
  */
 export async function takeListingNotes(): Promise<number> {
   const rows = await db.$queryRaw<Array<{ key: string; value: unknown }>>`
@@ -88,10 +88,10 @@ async function each(notes: Note[], what: (n: Note) => Promise<unknown>): Promise
 async function finishNotes(notes: Note[]): Promise<void> {
   const mended = await each(notes, (n) => mendIndex(n.change))
   await each(mended, async ({ key, change }) => {
-    // One that comes late must not say `hidden` of a listing that is on sale again: that change has told the shop itself.
+    // One that comes late must not be the last word about a listing that has changed again: that change tells the shop itself.
     // edition-lint-allow: the id of a note about a listing that changed; nothing is rendered.
-    const now = change.kind === 'down' ? await db.listing.findUnique({ where: { id: change.id }, select: { status: true } }) : null
+    const now = change.kind === 'down' && (await db.listing.findUnique({ where: { id: change.id }, select: { status: true } }))
     if (!(await db.$executeRaw`DELETE FROM public.kv_store WHERE key = ${key}`)) return // another run was first
-    if (now?.status !== 'active') await countAndTell(change)
+    if (change.kind !== 'down' || (now && now.status === change.status)) await countAndTell(change)
   })
 }

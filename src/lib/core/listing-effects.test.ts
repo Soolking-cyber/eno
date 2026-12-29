@@ -1,7 +1,7 @@
 import { beforeEach, expect, it, vi } from 'vitest'
 
 const { h, say } = vi.hoisted(() => {
-  const h = { notes: new Map<string, unknown>(), said: [] as unknown[][], afters: [] as Array<() => unknown>, onSale: '', broken: '', away: false }
+  const h = { notes: new Map<string, unknown>(), said: [] as unknown[][], afters: [] as Array<() => unknown>, status: 'sold', broken: '', away: false }
   return { h, say: (what: string) => async (...args: unknown[]) => { h.said.push([what, ...args]) } }
 })
 vi.mock('server-only', () => ({}))
@@ -9,7 +9,7 @@ vi.mock('next/server', () => ({ after: (fn: () => unknown) => { h.afters.push(fn
 vi.mock('@/lib/db', () => ({ db: {
   $queryRaw: async () => [...h.notes].map(([key, value]) => ({ key, value })),
   $executeRaw: async (_: unknown, key: string) => Number(h.notes.delete(key)),
-  listing: { findUnique: async ({ where }: { where: { id: string } }) => ({ status: where.id === h.onSale ? 'active' : 'x' }) },
+  listing: { findUnique: async () => (h.status ? { status: h.status } : null) },
 } }))
 vi.mock('@/lib/brand', () => ({ bumpBrandCount: say('brand') }))
 vi.mock('@/lib/listing-index', () => ({ reindexListing: async (id: string) => { if (h.away) throw new Error('away'); h.said.push(['index', id]) }, removeFromIndex: say('unindex') }))
@@ -21,7 +21,7 @@ import { listingChanged, takeListingNotes, type ListingChange } from './listing-
 
 const later = async () => { for (const run of h.afters.splice(0)) await run() }
 const all = () => h.said.splice(0)
-beforeEach(() => { h.notes.clear(); Object.assign(h, { said: [], afters: [], onSale: '', broken: '', away: false }) })
+beforeEach(() => { h.notes.clear(); Object.assign(h, { said: [], afters: [], status: 'sold', broken: '', away: false }) })
 
 const DOWN = [['page', '/listings/l1'], ['page', '/'], ['index', 'l1'], ['webhook', 'listing.status_changed', 'l1', undefined, { status: 'sold' }]]
 const CHANGES: Array<[string, ListingChange, unknown[][]]> = [
@@ -63,13 +63,13 @@ it('keeps the note, and says nothing yet, while the index cannot be mended', asy
   expect(h.notes.size).toBe(1)
 })
 
-it('tells the shop in the order of the changes, and nothing of one that is on sale again', async () => {
-  const down = (id: string, status: string) => ({ kind: 'down', id, status, wasActive: false })
-  h.notes = new Map([['1', down('l1', 'sold')], ['2', down('l2', 'hidden')], ['3', down('l1', 'hidden')]])
-  h.onSale = 'l2'
+it.each([['active', []], ['removed', []], ['', []], ['hidden', ['hidden']]])('a note that comes late, when the listing is %s by now', async (status, told) => {
+  const down = (to: string) => ({ kind: 'down', id: 'l1', status: to, wasActive: false })
+  h.notes = new Map([['1', down('sold')], ['2', down('hidden')]])
+  h.status = status
   await takeListingNotes()
   await later()
-  expect(all().filter(([what]) => what === 'webhook').map((said) => [said[2], said[4]])).toEqual([['l1', { status: 'sold' }], ['l1', { status: 'hidden' }]])
+  expect(all().filter(([what]) => what === 'webhook').map((said) => said[4])).toEqual(told.map((to) => ({ status: to })))
   expect(h.notes.size).toBe(0)
 })
 
