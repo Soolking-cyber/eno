@@ -68,7 +68,15 @@ export function VndInput({
   const n = parseVnd(digits)
 
   const set = (d: number | string) => onChange(String(d).replace(/\D/g, ''))
-  const mul = (factor: number) => { if (n > 0) set(Math.min(n * factor, CAP)) }
+  /**
+   * A unit chip on an empty field puts the cursor in the field (Clarity, 2026-12-29: people press "×1.000.000" before typing, and
+   * a disabled button answered nothing: about 16 dead clicks on /post in 30 days). It stays dimmed: there is nothing to multiply yet.
+   * The field is found through the DOM, not a ref, like Clear below.
+   */
+  const mul = (factor: number, chipEl?: HTMLElement | null) => {
+    if (n > 0) set(Math.min(n * factor, CAP))
+    else if (!digits) chipEl?.closest?.('[data-vnd]')?.querySelector('input')?.focus()
+  }
 
   // FOCUS-HOLD for the helper chips. Same invariant as the chat send button (see
   // messages/[id]/page.tsx + CLAUDE.md): a tap that lets the browser move focus to the
@@ -88,7 +96,7 @@ export function VndInput({
   const describedByAll = [describedBy, unitId].filter(Boolean).join(' ') || undefined
 
   return (
-    <div className={className}>
+    <div className={className} data-vnd="">
       <div className="relative" data-vnd-field="">
         <Input
           id={id}
@@ -142,14 +150,14 @@ export function VndInput({
 
       {/* Fast-entry chips */}
       <div className="mt-1.5 flex flex-wrap gap-x-1.5 gap-y-5">
-        <Button type="button" variant="ghost" size="none" onMouseDown={holdFocus} onClick={() => mul(1_000)} disabled={!digits} className={chip}>×{groupVnd('1000', locale)}</Button>
-        <Button type="button" variant="ghost" size="none" onMouseDown={holdFocus} onClick={() => mul(1_000_000)} disabled={!digits} className={chip}>×{groupVnd('1000000', locale)}</Button>
+        <Button type="button" variant="ghost" size="none" onMouseDown={holdFocus} onClick={(e) => mul(1_000, e.currentTarget)} className={cn(chip, !digits && 'opacity-60')}>×{groupVnd('1000', locale)}</Button>
+        <Button type="button" variant="ghost" size="none" onMouseDown={holdFocus} onClick={(e) => mul(1_000_000, e.currentTarget)} className={cn(chip, !digits && 'opacity-60')}>×{groupVnd('1000000', locale)}</Button>
         {/* tỷ / billion — completes the VN unit ladder (nghìn → triệu → tỷ) so cars,
             property and other big-ticket VND amounts are one tap (type "3" → 3 tỷ). Only where
-            the caller allows it (`maxFactor`). Disabled-until-typed stays: hiding the chips until
+            the caller allows it (`maxFactor`). Dimmed until typed: hiding the chips until
             a digit lands would push everything below down on the first keystroke. */}
         {maxFactor === 1_000_000_000 && (
-          <Button type="button" variant="ghost" size="none" onMouseDown={holdFocus} onClick={() => mul(1_000_000_000)} disabled={!digits} className={chip}>×{groupVnd('1000000000', locale)}</Button>
+          <Button type="button" variant="ghost" size="none" onMouseDown={holdFocus} onClick={(e) => mul(1_000_000_000, e.currentTarget)} className={cn(chip, !digits && 'opacity-60')}>×{groupVnd('1000000000', locale)}</Button>
         )}
         {(presets ?? []).map((p) => (
           <Button type="button" variant="ghost" size="none" key={p.label} onMouseDown={holdFocus} onClick={() => set(p.value)} className={chip}>{p.label}</Button>
