@@ -565,7 +565,7 @@ async fn what_the_login_itself_may_ask() {
             "the webhooks",
         ),
         (r#"SELECT count(phone) FROM "Seller""#, "the numbers"),
-        // The feed shows ads that run (own_ads.rs names each column), and not whose they are, who booked them or how often they were seen.
+        // The feed shows ads that run (own_ads.rs names each column), and not which shop or key booked them or how often they were seen.
         (r#"SELECT count("sellerId") FROM "ListingAd""#, "whose ads"),
         (
             r#"SELECT count("bookedByKeyId") FROM "ListingAd""#,

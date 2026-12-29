@@ -326,6 +326,9 @@ impl AdServe {
     }
 
     /// What an event of this ad is worth now. Ads that cannot be read are unknown.
+    ///
+    /// ⛔ Under the login of the service an ad that has ended or not begun cannot be read (scripts/db-gate/grants.toml), so it is `Unknown`
+    /// where Next says `Known`. Before a route that asks this is mounted, it needs a function of its own in the database.
     pub async fn ad_event_state(&self, id: &str, now: DbTime) -> AdEventState {
         let set = self.set(now).await;
         match set.ads.iter().find(|ad| ad.id == id) {

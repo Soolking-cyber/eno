@@ -258,14 +258,16 @@ select = ["id", "slug", "name", "normalized", "status",
   "iconSlug", "logoPath", "listingCount"]
 
 # /api/listings: the one paid ad of a first page, and what an advertiser's own card shows. Not who paid, how much, or a review's reasons.
+# Only while the ad runs: a renewal is active already before it starts.
 [tables.ListingAd]
 select = ["id", "listingId", "creativeId", "status", "startsAt", "endsAt"]
-select_if = "((status = 'active'::text) AND (\"endsAt\" > (now() AT TIME ZONE 'utc'::text)))"
+select_if = "((status = 'active'::text) AND (\"startsAt\" <= (now() AT TIME ZONE 'utc'::text)) AND (\"endsAt\" > (now() AT TIME ZONE 'utc'::text)))"
 
 [tables.AdCreative]
 select = ["id", "status", "advertiserName", "headline", "body", "imageUrl", "clickUrl", "reviewModel"]
+# Those of an ad that runs: the condition of ListingAd counts inside this one too.
 # ⚠️ Whoever asks here whether a picture is still in use sees only these: `is_still_referenced` refuses under this login.
-select_if = "(status = 'approved'::text)"
+select_if = "((status = 'approved'::text) AND (EXISTS ( SELECT 1\n   FROM \"ListingAd\" a\n  WHERE (a.\"creativeId\" = \"AdCreative\".id))))"
 
 # Price bands, worked out by the nightly job.
 [tables.PriceStat]

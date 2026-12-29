@@ -223,6 +223,36 @@ async fn what_the_login_itself_may_ask() {
     let past =
         r#""endsAt": "2026-01-01T00:00:00", "paymentId": "own-past", "authNonce": "own-past""#;
     hidden.push(copy("ListingAd", "own-alphamark-ad", "past", past));
+    // A renewal is active before it starts.
+    let later = r#""startsAt": "2099-01-01T00:00:00", "endsAt": "2099-02-01T00:00:00", "paymentId": "own-later", "authNonce": "own-later""#;
+    hidden.push(copy("ListingAd", "own-alphamark-ad", "later", later));
+    // Its picture is approved, and so is one that no ad has.
+    let picture = r#""contentHash": "own-next""#;
+    hidden.push(copy(
+        "AdCreative",
+        "own-alphamark-creative",
+        "next",
+        picture,
+    ));
+    let next = r#""listingId": null, "creativeId": "own-next", "startsAt": "2099-01-01T00:00:00", "endsAt": "2099-02-01T00:00:00", "paymentId": "own-soon", "authNonce": "own-soon""#;
+    hidden.push(copy("ListingAd", "own-alphamark-ad", "soon", next));
+    let unused = r#""contentHash": "own-unused""#;
+    hidden.push(copy(
+        "AdCreative",
+        "own-alphamark-creative",
+        "unused",
+        unused,
+    ));
+    // These two run, each with a picture; only one picture is approved.
+    for (id, of) in [
+        ("runs", "own-alphamark-creative"),
+        ("refused", "own-rejected"),
+    ] {
+        let change = format!(
+            r#""listingId": null, "creativeId": "{of}", "paymentId": "own-{id}", "authNonce": "own-{id}""#
+        );
+        hidden.push(copy("ListingAd", "own-alphamark-ad", id, &change));
+    }
     for status in ["rejected", "removed", "pending"] {
         let change = format!(r#""status": "{status}", "contentHash": "own-{status}""#);
         hidden.push(copy(
@@ -234,11 +264,16 @@ async fn what_the_login_itself_may_ask() {
     }
     run(hidden).await;
     for (table, seen) in [
-        ("ListingAd", ["own-alphamark-ad", "own-betamark-ad"]),
         (
-            "AdCreative",
-            ["own-alphamark-creative", "own-betamark-creative"],
+            "ListingAd",
+            vec![
+                "own-alphamark-ad",
+                "own-betamark-ad",
+                "own-refused",
+                "own-runs",
+            ],
         ),
+        ("AdCreative", vec!["own-alphamark-creative"]),
     ] {
         let sql = format!(r#"SELECT id FROM "{table}" WHERE id LIKE 'own-%' ORDER BY id"#);
         let ids: Vec<String> = sqlx::query_scalar(sqlx::AssertSqlSafe(sql))
@@ -251,7 +286,7 @@ async fn what_the_login_itself_may_ask() {
             .fetch_one(&mut db)
             .await
             .expect("count");
-        assert_eq!(count, 2, "{table}");
+        assert_eq!(count, seen.len() as i64, "{table}");
     }
     // Somebody else's session opens nothing, nor does none.
     let theirs = format!("'{}'", session_id(BETA, 1));
