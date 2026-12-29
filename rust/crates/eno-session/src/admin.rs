@@ -877,11 +877,18 @@ impl Caller {
 
     async fn refresh_is_near(&self, now: i64) -> bool {
         match self.cookie_session().await.map(SupabaseServer::session) {
-            Some(CookieSession::Fresh(session)) => session
-                .expires_at
-                .is_some_and(|at| at * 1000.0 - (now as f64) < REFRESH_NEAR_MS),
+            Some(session @ CookieSession::Fresh(_)) => ends_soon(session, now),
             _ => true,
         }
+    }
+
+    /// Whether this request may have the session of its cookies refreshed. Asks nobody. ⛔ A route that hands requests on to Next asks this
+    /// first and hands such a one on: the new cookies would not go with it, and Next would refresh with a token that is used up.
+    #[must_use]
+    pub fn needs_a_refresh(&self) -> bool {
+        let now = DbTime::now().millis();
+        let server = self.server(&self.headers);
+        !matches!(server.session(), CookieSession::None) && ends_soon(server.session(), now)
     }
 
     async fn verified(&self) -> Option<Value> {
@@ -1122,6 +1129,15 @@ fn p256_point(jwk: &Value) -> Option<Vec<u8>> {
         (bytes.len() == 32).then_some(bytes)
     };
     Some([vec![4], half("x")?, half("y")?].concat())
+}
+
+fn ends_soon(session: &CookieSession, now: i64) -> bool {
+    match session {
+        CookieSession::Fresh(session) => session
+            .expires_at
+            .is_some_and(|at| at * 1000.0 - (now as f64) < REFRESH_NEAR_MS),
+        _ => true,
+    }
 }
 
 /// Puts the collected cookies on an answer.

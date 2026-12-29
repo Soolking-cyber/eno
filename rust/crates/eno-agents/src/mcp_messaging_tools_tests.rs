@@ -280,6 +280,9 @@ async fn the_tools_on_a_database_as_typescript_leaves_it() {
     let mut owner = PgConnection::connect(&url).await.unwrap();
     let seed = include_str!("../tests/fixtures/shared-lib_mcp-3-seed.sql");
     sqlx::raw_sql(seed).execute(&mut owner).await.unwrap();
+    let sessions = r#"DELETE FROM auth.sessions; INSERT INTO auth.users(id) SELECT id FROM "Profile" ON CONFLICT DO NOTHING;
+        INSERT INTO auth.sessions(id, user_id) SELECT id, id FROM "Profile""#;
+    sqlx::raw_sql(sessions).execute(&mut owner).await.unwrap();
     let settings = [
         ("NEXT_PUBLIC_APP_URL", "https://eno.vn"),
         ("NEXT_PUBLIC_ENO_EDITION", "marketplace"),
@@ -294,7 +297,11 @@ async fn the_tools_on_a_database_as_typescript_leaves_it() {
         storage: None,
         config: Arc::new(config),
     };
-    let kept = Kept::default();
+    // The seed's people have a session each, with their own id.
+    let kept = Kept {
+        session_of: Some(|person| person),
+        ..Kept::default()
+    };
     let flow = include_str!("../tests/fixtures/shared-lib_mcp-3-flow.json");
     let calls: Vec<(String, String, Map<String, Value>)> = serde_json::from_str(flow).unwrap();
     let (mut conversation, mut offer) = (Value::Null, Value::Null);

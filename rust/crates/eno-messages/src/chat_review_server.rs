@@ -63,7 +63,7 @@ pub async fn read_chat_review_facts(
     scope: &EditionScope,
     t: &ThreadRef<'_>,
 ) -> Result<ChatReviewFacts, DbError> {
-    let thread = async {
+    let counted = async {
         let counted: Counted = sqlx::query_as(COUNTED)
             .bind(t.conversation_id)
             .bind(t.buyer_profile_id)
@@ -71,7 +71,50 @@ pub async fn read_chat_review_facts(
             .bind(t.seller_id)
             .fetch_one(&cx.db)
             .await?;
-        let has_deal_row = has_deal_row(&cx.db, t.conversation_id).await?;
+        Ok((counted, has_deal_row(&cx.db, t.conversation_id).await?))
+    };
+    facts(cx, scope, t, counted).await
+}
+
+/// The same for the thread's buyer, with a live session of that person: the login of the service has no right on what is counted.
+///
+/// # Errors
+/// As [`read_chat_review_facts`], and without such a session.
+pub async fn read_own_chat_review_facts(
+    cx: &Cx,
+    scope: &EditionScope,
+    t: &ThreadRef<'_>,
+    session: Option<Uuid>,
+) -> Result<ChatReviewFacts, DbError> {
+    #[derive(sqlx::FromRow)]
+    struct Own {
+        #[sqlx(flatten)]
+        counted: Counted,
+        has_deal_row: bool,
+    }
+    let counted = async {
+        let own = sqlx::query_as(
+            "SELECT first_reply, buyer_messages, accepted, buyer_created_at, phone_verified, chat_reviewed, has_deal_row
+               FROM public.own_talk($1, $2, $3)",
+        );
+        let own = own
+            .bind(t.conversation_id)
+            .bind(t.buyer_profile_id)
+            .bind(session);
+        let own: Own = own.fetch_one(&cx.db).await?;
+        Ok((own.counted, own.has_deal_row))
+    };
+    facts(cx, scope, t, counted).await
+}
+
+async fn facts(
+    cx: &Cx,
+    scope: &EditionScope,
+    t: &ThreadRef<'_>,
+    counted: impl Future<Output = Result<(Counted, bool), DbError>>,
+) -> Result<ChatReviewFacts, DbError> {
+    let thread = async {
+        let (counted, has_deal_row) = counted.await?;
         // Nobody is blocked in a thread without a seller's profile.
         let blocked = is_blocked_between(cx, Some(t.buyer_profile_id), t.seller_profile_id).await?;
         Ok::<_, DbError>((counted, has_deal_row, blocked))

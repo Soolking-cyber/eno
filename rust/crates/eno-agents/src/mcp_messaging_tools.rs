@@ -1110,6 +1110,8 @@ async fn run<W: World>(w: &W, asking: &Asking<'_>, args: &Map<String, Value>) ->
 struct Kept {
     conversations: Arc<Conversations>,
     threads: Threads,
+    /// With what an agent reads a thread. None: Next answers the chats of agents, and here a thread is refused.
+    session_of: Option<fn(Uuid) -> Uuid>,
     messages: Arc<ThreadMessages>,
     scope: OnceLock<Result<EditionScope, String>>,
 }
@@ -1264,7 +1266,13 @@ impl World for Live<'_> {
                 }
             }
             Call::Thread(id) => {
-                let reader = Reader::Agent(agent.profile_id);
+                let me = agent.profile_id;
+                let reader = Reader {
+                    me,
+                    session: self.kept.session_of.map(|of| of(me)),
+                    // ⛔ An agent is never the support desk.
+                    staff: false,
+                };
                 let flags = ReadFlags::new(true, false);
                 match self.kept.threads.read(cx, &reader, id, flags, None).await {
                     Ok(thread) => ok_body(&thread),

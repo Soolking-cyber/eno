@@ -83,6 +83,22 @@ methods = ["POST"]
 paths = ["/api/conversations/{id}/messages"]
 
 [[group]]
+name = "thread"
+owner = "test"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/conversations/{id}"]
+except = ["/api/conversations/unread"]
+probe = "/api/conversations/probe"
+
+[[group]]
+name = "begin"
+owner = "test"
+on = true
+methods = ["POST"]
+paths = ["/api/conversations"]
+
+[[group]]
 name = "callback"
 owner = "test"
 on = true
@@ -1402,7 +1418,7 @@ class Route(unittest.TestCase):
         fine = file.read_text()
         file.write_text(fine.replace("location @eno_rs_to_next {", "location @eno_rs_elsewhere {"))
         try:
-            for group in ("partner", "chat"):
+            for group in ("partner", "chat", "thread", "begin"):
                 said = self.switch("on", group, code=1)
                 self.assertIn("nginx has no location @eno_rs_to_next", said)
                 self.assertIn("nothing was changed", said)
@@ -1718,6 +1734,27 @@ class Routes(unittest.TestCase):
         self.assertIn("/api/notifications/read", self.tool("list", routes=taken.replace('"DELETE"', '"DELETE", "POST"')).stderr)
         self.assertIn("/api/mcp/ads", self.tool("list", routes=taken.replace("notifications", "mcp")).stderr)
         self.assertIn("no such group", self.tool("map", "--on", "nope").stderr)
+
+    def test_a_pattern_may_leave_an_address_out(self):
+        # `except` names what the group itself does not answer: it stays with the group that has it, or with Next.
+        reads = ('[[group]]\nname = "a"\nowner = "x"\non = false\nmethods = ["GET", "HEAD"]\npaths = ["/api/conversations/{id}"]\n'
+                 'except = ["/api/conversations/unread"]\nprobe = "/api/conversations/probe"\n')
+        own = '\n[[group]]\nname = "b"\nowner = "x"\non = false\nmethods = ["GET"]\npaths = ["/api/conversations/unread"]\nprobe = "/api/conversations/unread"\n'
+        for routes in (reads + own, own + "\n" + reads):
+            self.assertEqual(self.tool("list", routes=routes).returncode, 0)
+        line = 'except = ["/api/conversations/unread"]\n'
+        self.assertIn("/api/conversations/unread", self.tool("list", routes=reads.replace(line, "")).stderr)
+        for wrong in ('"/api/conversations/unread/x"', '"/api/conversations/{x}"', '"/api/conversations/{id}"', "5"):
+            with self.subTest(wrong):
+                self.assertIn("`except` lists plain addresses", self.tool("list", routes=reads.replace(line, f"except = [{wrong}]\n")).stderr)
+        made = self.tool("map", "--on", "a", routes=reads + own)
+        self.assertEqual(made.returncode, 0, made.stderr)
+        self.assertIn("  # route a /api/conversations/{id} GET HEAD\n", made.stdout)
+        [line] = [line for line in made.stdout.splitlines() if line.startswith('  "~^')]
+        taken = re.compile(line.split('"')[1][1:])
+        for name, rust in (("k1", True), ("k1?opened=1", True), ("unread", False), ("unread?x=1", False), ("unread-1", True), ("unreadable", True), ("k1/messages", False)):
+            with self.subTest(name):
+                self.assertEqual(bool(taken.match(f"eno.vn GET /api/conversations/{name}")), rust)
 
     def test_a_pattern_may_be_a_part_of_a_name(self):
         good = ROUTES.split("\n\n")[0]

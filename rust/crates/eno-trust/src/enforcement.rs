@@ -1367,7 +1367,7 @@ async fn seller_transactions(db: &Db, seller: &str) -> Result<i64, DbError> {
 /// The account's age in days while it is on probation by age. None: older, or not there.
 async fn young(db: &Db, profile: Uuid) -> Result<Option<f64>, DbError> {
     let created: Option<DbTime> =
-        sqlx::query_scalar(r#"SELECT "createdAt" FROM "Profile" WHERE id = $1"#)
+        sqlx::query_scalar(r#"SELECT "createdAt" FROM public.trust_basis_of($1)"#)
             .bind(profile)
             .fetch_optional(db)
             .await?;

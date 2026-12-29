@@ -36,24 +36,38 @@ pub fn partner_buy_url_of(row: Option<&PartnerBuyRow>) -> Option<String> {
         .filter(|url| url.starts_with("https://") && is_commission_link(Some(url)))
 }
 
+macro_rules! row_sql {
+    ($url:literal, $link:literal) => {
+        concat!(
+            r#"SELECT l.status, l.verified, l."sellerId" AS seller_id, s."ownerId"::text AS owner_id,
+                  s."officialPartner" AS official_partner, "#,
+            $url,
+            r#" FROM "Listing" l JOIN "Seller" s ON s.id = l."sellerId" "#,
+            $link,
+            r#" WHERE l.id = $1
+             AND ($2::text[] IS NULL OR l."sellerId" = ANY($2))
+             AND ($3::text[] IS NULL OR l."sellerId" <> ALL($3))
+             AND ($4::text IS NULL OR l."categoryId" <> $4)"#
+        )
+    };
+}
+
 /// `PARTNER_BUY_SELECT` with the scope: a listing this edition does not carry is not there.
 async fn read_row(
     db: &Db,
     scope: &ListingScope,
     listing_id: &str,
+    with_link: bool,
 ) -> Result<Option<PartnerBuyRow>, DbError> {
     let seller = scope.seller.as_ref();
-    let row = sqlx::query_as(
-        r#"SELECT l.status, l.verified, l."sellerId" AS seller_id, s."ownerId"::text AS owner_id,
-                  s."officialPartner" AS official_partner, p.url
-           FROM "Listing" l
-           JOIN "Seller" s ON s.id = l."sellerId"
-           LEFT JOIN "PartnerPurchaseLink" p ON p."listingId" = l.id
-           WHERE l.id = $1
-             AND ($2::text[] IS NULL OR l."sellerId" = ANY($2))
-             AND ($3::text[] IS NULL OR l."sellerId" <> ALL($3))
-             AND ($4::text IS NULL OR l."categoryId" <> $4)"#,
-    )
+    let row = sqlx::query_as(if with_link {
+        row_sql!(
+            "p.url",
+            r#"LEFT JOIN "PartnerPurchaseLink" p ON p."listingId" = l.id"#
+        )
+    } else {
+        row_sql!("NULL::text AS url", "")
+    })
     .bind(listing_id)
     .bind(seller.and_then(|seller| seller.r#in.as_deref()))
     .bind(seller.and_then(|seller| seller.not_in.as_deref()))
@@ -69,6 +83,15 @@ pub async fn partner_buy_row(
     scope: &EditionScope,
     listing_id: &str,
 ) -> Result<Option<PartnerBuyRow>, Error> {
+    scoped_row(db, scope, listing_id, true).await
+}
+
+async fn scoped_row(
+    db: &Db,
+    scope: &EditionScope,
+    listing_id: &str,
+    with_link: bool,
+) -> Result<Option<PartnerBuyRow>, Error> {
     let scope = scope
         .scoped_listing(None, false)
         .await
@@ -79,7 +102,7 @@ pub async fn partner_buy_row(
             },
             ScopeError::Desk(error) => Error::Other(error.to_string()),
         })?;
-    Ok(read_row(db, &scope, listing_id).await?)
+    Ok(read_row(db, &scope, listing_id, with_link).await?)
 }
 
 /// The listing's "Buy now" link, for a caller that has decided who may see it.
@@ -92,6 +115,21 @@ pub async fn partner_buy_url(
         return Ok(None);
     };
     let row = partner_buy_row(db, scope, id).await?;
+    Ok(partner_buy_url_of(row.as_ref()))
+}
+
+/// The same with the partner link as it came from the thread: this login may not read the table of links.
+pub async fn partner_buy_url_from(
+    db: &Db,
+    scope: &EditionScope,
+    listing_id: &str,
+    url: Option<String>,
+) -> Result<Option<String>, Error> {
+    if url.is_none() {
+        return Ok(None);
+    }
+    let row = scoped_row(db, scope, listing_id, false).await?;
+    let row = row.map(|row| PartnerBuyRow { url, ..row });
     Ok(partner_buy_url_of(row.as_ref()))
 }
 
@@ -193,7 +231,7 @@ mod tests {
             let Some(id) = case["id"].as_str() else {
                 continue;
             };
-            let read = read_row(&db, &scope, id).await.unwrap();
+            let read = read_row(&db, &scope, id, true).await.unwrap();
             found += usize::from(read.is_some());
             assert_eq!(read, row(&case["row"]), "{case}");
         }
@@ -215,7 +253,7 @@ mod tests {
             let mut found = 0;
             for case in list["cases"].as_array().unwrap() {
                 let id = case["id"].as_str().unwrap();
-                let read = read_row(&db, &scope, id).await.unwrap();
+                let read = read_row(&db, &scope, id, true).await.unwrap();
                 found += usize::from(read.is_some());
                 assert_eq!(read, row(&case["row"]), "{} {id}", list["allowed"]);
             }
@@ -239,7 +277,7 @@ mod tests {
             (&only(&["other"], &["other"]), "other", false),
             (&only(&[], &[]), "other", false),
         ] {
-            let read = read_row(&db, scope, id).await.unwrap();
+            let read = read_row(&db, scope, id, true).await.unwrap();
             assert_eq!(read.is_some(), there, "{id}");
         }
     }

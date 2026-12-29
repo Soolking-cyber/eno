@@ -24,15 +24,27 @@ use eno_guard::JSON_CONTENT_TYPE;
 use js_compat::base64;
 use serde::Deserialize;
 use serde_json::json;
-use sqlx::{Connection, PgConnection};
+use sqlx::{AssertSqlSafe, Connection, PgConnection};
 
 use super::*;
+use crate::routes::messages_id_reactions::tests::SESSIONS;
 
 const NOWHERE: &str = "postgresql://postgres@127.0.0.1:1/none";
 const THREAD: &str = "/api/conversations/k1";
 const P: &str = "00000000-0000-4000-8000-000000000001";
 const Q: &str = "00000000-0000-4000-8000-000000000002";
+const NOBODY: &str = "somebody@example.test";
+const ADMIN: &str = "Admin@example.test";
 const SIGNED_OUT: &str = r#"{"error":"auth_required"}"#;
+
+/// What the route answers with where Next is asked.
+const NEXT: u16 = 299;
+
+fn to_next() -> Response {
+    let mut answer = Response::default();
+    *answer.status_mut() = StatusCode::from_u16(NEXT).unwrap();
+    answer
+}
 
 /// A server on this machine that gives every request the same answer.
 fn auth_server() -> String {
@@ -87,16 +99,18 @@ fn cx(database: &str, auth: &str) -> Cx {
 }
 
 /// A token only the auth server can judge (no key id), made here so that no key-shaped text is kept in a file.
-fn token(sub: &str) -> String {
+fn token(sub: &str, email: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
     let head = part(json!({ "alg": "HS256" }));
-    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub }));
+    let claims = part(json!({
+        "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub, "email": email
+    }));
     format!("{head}.{claims}.c2ln")
 }
 
-fn cookie(sub: &str) -> String {
+fn cookie(sub: &str, email: &str) -> String {
     let session = json!({
-        "access_token": token(sub), "refresh_token": "r", "expires_at": 4_102_444_800_u64,
+        "access_token": token(sub, email), "refresh_token": "r", "expires_at": 4_102_444_800_u64,
         "token_type": "bearer", "user": { "id": sub }
     });
     let session = base64::encode_url(session.to_string().as_bytes());
@@ -115,7 +129,7 @@ async fn send(
         request = request.header(name, value);
     }
     let request = request.body(Body::empty()).unwrap();
-    let service = any_service(mount(threads.clone()).with_state(cx.clone()));
+    let service = any_service(mount(threads.clone(), to_next).with_state(cx.clone()));
     let answer = Handler::call(service, request, ()).await;
     let (head, body) = answer.into_parts();
     let body = to_bytes(body, 1 << 22).await.unwrap();
@@ -134,7 +148,12 @@ async fn the_methods_and_what_needs_no_database() {
     let (status, head, _) = send(&threads, &cx, Method::OPTIONS, THREAD, vec![]).await;
     assert_eq!(status, 204);
     assert_eq!(head[header::ALLOW], "DELETE, GET, HEAD, OPTIONS");
-    let own = || ("authorization", format!("Bearer {}", token(P)).into_bytes());
+    let own = || {
+        (
+            "authorization",
+            format!("Bearer {}", token(P, NOBODY)).into_bytes(),
+        )
+    };
     let acting = |id: &str| ("x-eno-acting-account", id.as_bytes().to_vec());
     let failed = (500, r#"{"error":"internal_error"}"#);
     let changed = (409, r#"{"error":"account_changed"}"#);
@@ -193,8 +212,6 @@ struct Case {
     /// The year a shop began depends on the day of the test.
     #[serde(default)]
     young: bool,
-    /// What Next says about the visa case; none: it fails.
-    visa: Option<Value>,
     /// Settings other than the usual ones.
     #[serde(default)]
     env: BTreeMap<String, String>,
@@ -224,17 +241,6 @@ fn buyer() -> Option<String> {
 /// The tests with a database share one.
 static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
-struct FromNext(Option<Value>);
-
-impl VisaThreads for FromNext {
-    fn context(&self, _: Uuid) -> BoxFuture<'_, Result<Value, Error>> {
-        Box::pin(async {
-            let down = || Error::Other("down".to_owned());
-            self.0.clone().ok_or_else(down)
-        })
-    }
-}
-
 const BASE: &str = include_str!("../../tests/fixtures/conversations-id-base.sql");
 macro_rules! fixture {
     ($($name:literal)*) => {
@@ -249,6 +255,10 @@ const WORDS: &str = fixture!("words.json");
 const STATE: &str = r#"SELECT concat_ws(' ', (SELECT concat_ws(' ', "buyerUnread", "sellerUnread", "buyerDeletedAt" IS NOT NULL,
     "sellerDeletedAt" IS NOT NULL) FROM "Conversation" WHERE id = 'k1'),
     (SELECT string_agg(id, ',' ORDER BY id COLLATE "C") FROM "Notification" WHERE read))"#;
+
+/// Whether the thread is one that Next answers for one of its two, and one that it answers for staff.
+const FOR_NEXT: &str = r#"SELECT c."visaApplicationId" IS NOT NULL OR c."sellerId" = 'eno-jobs-desk' OR coalesce(l."listingType" = 'teacher', false),
+    c."sellerId" = 'eno-support-desk' FROM "Conversation" c LEFT JOIN "Listing" l ON l.id = c."listingId" WHERE c.id = $1"#;
 
 /// `@@-1000@@` is one second before `start`.
 fn moments(text: &str, start: i64, end: &str) -> String {
@@ -301,7 +311,7 @@ async fn compare(text: &str) -> usize {
     let auth = auth_server();
     let usual = cx(&url, &auth);
     let words: Vec<String> = serde_json::from_str(WORDS).unwrap();
-    let (mut steps, mut wrong) = (0, Vec::new());
+    let (mut steps, mut handed_on, mut wrong) = (0, 0, Vec::new());
     for line in text.lines() {
         let case: Case = serde_json::from_str(line).unwrap();
         let cx = Cx {
@@ -311,7 +321,10 @@ async fn compare(text: &str) -> usize {
         let start = DbTime::now().millis();
         run(
             &mut owner,
-            format!("{BASE};{}", moments(&whole(&case.sql, &words), start, "")),
+            format!(
+                "{BASE};{}{SESSIONS}",
+                moments(&whole(&case.sql, &words), start, "")
+            ),
         )
         .await;
         if let Some(table) = &case.away {
@@ -321,15 +334,15 @@ async fn compare(text: &str) -> usize {
         assert_eq!(case.steps.len(), case.answers.len());
         for (step, (status, body, badges, state)) in case.steps.iter().zip(&case.answers) {
             // New each time: the emoji are kept for an hour.
-            let threads = Arc::new(Threads::new(Arc::new(FromNext(case.visa.clone()))));
+            let threads = Arc::<Threads>::default();
             let mut headers = Vec::new();
             if let Some(who) = &step.who {
                 headers.push(if step.admin {
-                    ("cookie", cookie(who).into_bytes())
+                    ("cookie", cookie(who, ADMIN).into_bytes())
                 } else {
                     (
                         "authorization",
-                        format!("Bearer {}", token(who)).into_bytes(),
+                        format!("Bearer {}", token(who, NOBODY)).into_bytes(),
                     )
                 });
             }
@@ -343,7 +356,33 @@ async fn compare(text: &str) -> usize {
             let id = step.id.as_deref().unwrap_or("k1");
             let path = format!("/api/conversations/{id}?{}", step.qs);
             let before = DbTime::now().to_string();
+            let untouched: String = if case.away.as_deref() == Some("Notification") {
+                String::new()
+            } else {
+                sqlx::query_scalar(STATE)
+                    .fetch_one(&mut owner)
+                    .await
+                    .unwrap()
+            };
             let (got, head, answer) = send(&threads, &cx, method, &path, headers).await;
+            if got == NEXT {
+                let (theirs, desk): (bool, bool) = sqlx::query_as(FOR_NEXT)
+                    .bind(id)
+                    .fetch_one(&mut owner)
+                    .await
+                    .unwrap();
+                assert!(theirs || (desk && step.admin), "{}: {step:?}", case.name);
+                if case.away.as_deref() != Some("Notification") {
+                    let left: String = sqlx::query_scalar(STATE)
+                        .fetch_one(&mut owner)
+                        .await
+                        .unwrap();
+                    assert_eq!(left, untouched);
+                }
+                handed_on += 1;
+                // The next step was recorded after what TypeScript did here.
+                break;
+            }
             let (answer, seen) = without(&answer, r#""seenAsOf":""#, '"');
             if !seen.is_empty() {
                 assert!(before <= seen && seen <= DbTime::now().to_string());
@@ -389,7 +428,7 @@ async fn compare(text: &str) -> usize {
             run(&mut owner, sql).await;
         }
     }
-    println!("{steps} answers");
+    println!("{steps} answers, {handed_on} for Next");
     let first = wrong.iter().take(12).cloned().collect::<Vec<_>>();
     assert!(
         wrong.is_empty(),
@@ -413,20 +452,20 @@ fn recorded(kept: &str) -> String {
 #[ignore = "needs a throwaway database"]
 async fn answers_and_rows_as_typescript() {
     let cases = recorded(&[READY, MORE].concat());
-    assert!(compare(&cases).await > 500);
+    assert!(compare(&cases).await > 390);
 }
 
 /// The allowed shops, the visa threads, the review gates and the trips switched the other way, and a writer who is a firm.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn other_settings_as_typescript() {
-    assert!(compare(fixture!("settings.jsonl")).await > 20);
+    assert!(compare(fixture!("settings.jsonl")).await > 15);
 }
 
-/// ⛔ An agent marks nothing read, whatever it asks for, and is never the support desk.
+/// ⛔ A token whose session has ended reads nothing and marks nothing.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
-async fn an_agent_only_peeks() {
+async fn an_ended_session_reads_nothing() {
     let url = std::env::var("CONVERSATIONS_ID_DB").unwrap();
     assert!(url.contains("@127.0.0.1:5571/eno_gate_u_"));
     let _alone = ONE_AT_A_TIME.lock().await;
@@ -435,24 +474,37 @@ async fn an_agent_only_peeks() {
     let sql = format!(
         r#"{BASE}; INSERT INTO "Profile"(id, "unsubscribeToken", "updatedAt") VALUES ('{P}', 'p', now()), ('{Q}', 'q', now());
         INSERT INTO "Conversation"(id, "buyerProfileId", "sellerId", "buyerUnread") VALUES ('k1', '{P}', 'eno-support-desk', 2);
-        INSERT INTO "Notification"(id, "recipientId", type, title, "conversationId") VALUES ('n', '{P}', 'message', 'T', 'k1')"#
+        INSERT INTO "Notification"(id, "recipientId", type, title, "conversationId") VALUES ('n', '{P}', 'message', 'T', 'k1'){SESSIONS}"#
     );
     sqlx::raw_sql(AssertSqlSafe(sql))
         .execute(&mut owner)
         .await
         .unwrap();
     let threads = Threads::default();
-    let flags = ReadFlags::new(false, true);
-    let own = Reader::Agent(P.parse().unwrap());
-    let read = threads.read(&cx, &own, "k1", flags, None).await.unwrap();
-    assert!(!read.open_cleared && read.notifications_cleared == 0);
-    let state: String = sqlx::query_scalar(STATE)
-        .fetch_one(&mut owner)
-        .await
-        .unwrap();
-    assert_eq!(state, "2 0 f f");
+    let read = async |me: &str, session: Option<&str>, peek| {
+        let reader = Reader {
+            me: me.parse().unwrap(),
+            session: session.map(|id| id.parse().unwrap()),
+            staff: false,
+        };
+        let flags = ReadFlags::new(peek, true);
+        threads.read(&cx, &reader, "k1", flags, None).await
+    };
+    for session in [None, Some(Q)] {
+        let refused = read(P, session, false).await;
+        assert!(matches!(refused, Err(Refusal::SignedOut)));
+    }
+    let other = read(Q, Some(Q), false).await;
+    assert!(matches!(other, Err(Refusal::Forbidden)));
+    let peeked = read(P, Some(P), true).await.unwrap();
+    assert!(!peeked.open_cleared && peeked.notifications_cleared == 0);
+    let mut state = async || -> String {
+        let state = sqlx::query_scalar(STATE).fetch_one(&mut owner);
+        state.await.unwrap()
+    };
+    assert_eq!(state().await, "2 0 f f");
     assert_eq!(threads.badges.load(Ordering::Relaxed), 0);
-    let other = Reader::Agent(Q.parse().unwrap());
-    let refused = threads.read(&cx, &other, "k1", flags, None).await;
-    assert!(matches!(refused, Err(Refusal::Forbidden)));
+    let opened = read(P, Some(P), false).await.unwrap();
+    assert!(opened.open_cleared && opened.notifications_cleared == 1);
+    assert_eq!(state().await, "0 0 f f n");
 }

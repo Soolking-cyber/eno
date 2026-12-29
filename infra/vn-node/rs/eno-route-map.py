@@ -70,12 +70,15 @@ def overlap(a, b):
     return len(a) == len(b) and all(fits(x, y) for x, y in zip(a, b))
 
 
+def own(address, paths):
+    return address.startswith("/") and any(overlap(address, p) for p in paths)
+
 def check(group):
     name = group.get("name")
     if not isinstance(name, str) or not re.fullmatch(r"[a-z][a-z0-9-]*", name):
         raise Refused(f"a group is called {name!r}: lower-case letters, digits and - only")
     unknown = group.keys() ^ KEYS
-    if unknown - {"once", "probe", "probe_status", "probe_has"}:
+    if unknown - {"probe", "probe_status", "probe_has", "except", "once"}:
         raise Refused(f"{name}: missing or unknown keys: {', '.join(sorted(unknown))}")
     if not isinstance(group["on"], bool) or not re.fullmatch(r"[a-z][a-z0-9-]*", str(group["owner"])):
         raise Refused(f"{name}: `on` is true or false, `owner` one word")
@@ -90,6 +93,9 @@ def check(group):
         )
         if not fine:
             raise Refused(f"{name}: {path!r} is not a path this map can hold")
+    left_out = group.get("except", [])
+    if not isinstance(left_out, list) or not all(isinstance(a, str) and "{" not in a and a not in paths and own(a, [p for p in paths if "{" in p]) for a in left_out):
+        raise Refused(f"{name}: `except` lists plain addresses that a pattern of the group would take")
     once = group.get("once", False)
     if not isinstance(once, bool) or (not once and SIGN_IN.intersection(paths)):
         raise Refused(f"{name}: `once` is true or false, and true for {', '.join(sorted(SIGN_IN.intersection(paths))) or 'what spends a code'}")
@@ -100,7 +106,7 @@ def check(group):
     if ("GET" in methods) != (probe is not None):
         raise Refused(f"{name}: a probe is needed with GET, and only then")
     if probe is not None:
-        if not re.fullmatch(r"[A-Za-z0-9/._~?&=%-]+", probe) or not any(re.fullmatch(pattern(p), probe.split("?")[0]) for p in paths):
+        if not re.fullmatch(r"[A-Za-z0-9/._~?&=%-]+", probe) or not any(re.fullmatch(pattern(p), probe.split("?")[0]) for p in paths) or probe.split("?")[0] in left_out:
             raise Refused(f"{name}: the probe {probe!r} is not one of its own addresses")
     if (has := group.get("probe_has")) is not None:
         if probe is None or not isinstance(has, str) or not has.strip() or not has.isprintable():
@@ -143,15 +149,19 @@ def load(file):
     taken = []
     for group in groups:
         check(group)
-        if missed := beside(group["paths"], group["methods"]):
-            raise Refused(f"{group['name']}: its patterns also take {', '.join(missed)}: port and list them in this group, or leave the pattern out")
+        left_out = set(group.get("except", []))
+        if missed := [route for route in beside(group["paths"], group["methods"]) if route not in left_out]:
+            raise Refused(f"{group['name']}: its patterns also take {', '.join(missed)}: port and list them in this group, name them under `except`, or leave the pattern out")
         for method in group["methods"]:
             for path in group["paths"]:
-                for other, m, p in taken:
+                for other, m, p, theirs in taken:
+                    # A pattern does not take what its group leaves out.
+                    if p in left_out or path in theirs:
+                        continue
                     # Inside one group it does no harm: both go to the same place.
                     if m == method and overlap(p, path) and (other != group["name"] or p == path):
                         raise Refused(f"{method} {path} is in {group['name']} and, as {p}, in {other}")
-                taken.append((group["name"], method, path))
+                taken.append((group["name"], method, path, left_out))
     names = [g["name"] for g in groups]
     if len(set(names)) != len(names):
         raise Refused("two groups have one name")
@@ -177,10 +187,12 @@ def nginx_map(groups, port, on):
         asked = " ".join(m for m in group["methods"] if m != "OPTIONS")
         lines += [f"  # route {group['name']} {path} {asked}" for path in group["paths"]]
         paths = "|".join(pattern(p) for p in group["paths"])
+        # What a pattern would take and the group leaves out: it goes where the line of its own group sends it, or to Next.
+        left_out = "".join(rf"(?!{re.escape(a)}(?:\?|$))" for a in group.get("except", []))
         reads = "eno_rs_once" if group.get("once") else "eno_rs_read"
         for upstream, methods in ((reads, READS.intersection(group["methods"])), ("eno_rs_write", set(group["methods"]) - READS)):
             if methods:
-                lines.append(f'  "~^{re.escape(HOST)} (?:{"|".join(sorted(methods))}) (?:{paths})(?:\\?|$)" {upstream};   # {group["name"]}')
+                lines.append(f'  "~^{re.escape(HOST)} (?:{"|".join(sorted(methods))}) {left_out}(?:{paths})(?:\\?|$)" {upstream};   # {group["name"]}')
     rows = "\n".join(lines) or "  # every group is off: all of it goes to Next"
     return f"""# GENERATED by infra/vn-node/rs/eno-route.sh from rust/routes.toml. Do not edit: the script reads the next line back.
 # eno-route port={port} on={",".join(on)}

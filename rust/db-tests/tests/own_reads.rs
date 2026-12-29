@@ -286,11 +286,11 @@ async fn what_is_answered(stand: &Stand, line: &mut Line, alpha: &str) {
         assert_eq!((head.status, head.body.as_str()), (200, ""), "HEAD {path}");
         kept_by_nobody(path, &head);
     }
-    // A new chat is begun in Next.
+    // Without a body it begins no chat (own_threads.rs has the rest).
     line.send("POST", "/api/conversations", By::App(alpha))
         .await;
     let answer = line.answer(true).await;
-    assert!([403, 405].contains(&answer.status), "{}", answer.status);
+    assert!([400, 403].contains(&answer.status), "{}", answer.status);
     let at = |path: &str| PATHS.iter().position(|known| *known == path).expect("path");
     let me: Value = json_of(&line.get(PATHS[at("/api/me")], By::App(alpha)).await);
     assert_eq!(me["user"]["phone"], "alphamark-phone");
