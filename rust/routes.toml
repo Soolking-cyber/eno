@@ -407,7 +407,7 @@ probe_has = '"models":\[\{"model":'
 [[group]]
 name = "listings-feed"
 owner = "group-2b"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/listings"]
 probe = "/api/listings?limit=12"
@@ -416,7 +416,7 @@ probe_has = '^\{"listings":\[\{"id":'
 [[group]]
 name = "listings-buildings"
 owner = "group-2b"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/listings/buildings"]
 probe = "/api/listings/buildings?category=rentals"
@@ -425,7 +425,7 @@ probe_has = '"buildings":\[\{"key":'
 [[group]]
 name = "brands"
 owner = "group-2b"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/brands"]
 probe = "/api/brands?category=all"
