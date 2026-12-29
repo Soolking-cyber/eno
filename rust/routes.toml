@@ -667,7 +667,7 @@ probe_has = '"message":"GET not supported; use POST\."'
 # --- Teachers, schools and the search of the assistants (group 9) ---
 # With Next stay: every route that asks a model or a voice; `/api/agent-search`, whose first answer lists the guides, and those change every day;
 # and what needs a key of its own: /api/teachers/dm-quota, /api/teachers/zalo and /api/schools/{id}/proof.
-# A question of another site's assistant (NLWeb): the public search, never a model. One search at a time for an address, two for all.
+# A question of another site's assistant (NLWeb): the public search, never a model. It shares the turns of the MCP servers; without one it goes on to Next.
 [[group]]
 name = "ask"
 owner = "group-9"

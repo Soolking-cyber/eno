@@ -2,13 +2,13 @@
 //!
 //! `POST /ask` and `GET /ask?q=…`: NLWeb v0.55 over the public listing search ([`crate::nlweb`]). No cookie is read,
 //! nothing is changed but the two counters of the limits, and the answer is what the anonymous search of
-//! `/api/mcp/search` gives. Any origin may call it. The limit by address runs before the body is read, and a body over
-//! 4 KB is refused unread.
+//! `/api/mcp/search` gives. Any origin may call it. A body over 4 KB is refused and not kept.
+//! Nothing is read from the database without a turn of the assistants' searches.
 
 // Done: the skeleton's exceptions of the crate end here.
 #![warn(unused, clippy::all, clippy::todo)]
 
-use std::{sync::Arc, time::Duration};
+use std::sync::Arc;
 
 use axum::{
     Extension, Router,
@@ -22,7 +22,7 @@ use eno_base::log::{ErrorInfo, log_error};
 use eno_base::mcp_read_capped::header_text;
 use eno_core::cx::Cx;
 use eno_db::{Db, Window};
-use eno_guard::{ClientIp, Turns, exports, rate_key_for_ip};
+use eno_guard::{ClientIp, Turns, bare_500, exports, rate_key_for_ip};
 use eno_listings::semantic_rank::Engine;
 use js_compat::number;
 use js_compat::text::trim;
@@ -44,16 +44,6 @@ use crate::ucp_ad_item::Lang;
 const ASKS_PER_IP_PER_MIN: i32 = 30;
 const ASKS_GLOBAL_PER_MIN: i32 = 1200;
 const BODY_MAX: usize = 4096;
-
-/// Searches in work in the whole process. Each takes places of the database's pool, which every other route needs too.
-const SEARCHES: usize = 2;
-/// How long a question waits for its turn before the answer is "too many".
-const WAIT: Duration = Duration::from_secs(5);
-
-/// One search at a time for each address (an IPv6 visitor holds a whole /64), [`SEARCHES`] for all of them.
-fn turns() -> Turns {
-    Turns::new(1, WAIT).of_all(SEARCHES)
-}
 
 /// What the route asks of the rest of the server: a limit's count and the search.
 trait Backend: Send + Sync + 'static {
@@ -81,22 +71,25 @@ impl<E: Engine> Backend for Live<E> {
     }
 }
 
-/// `deps` is the one of the process, shared with the search servers.
-pub fn routes<E: Engine>(deps: SearchDeps<E>) -> Router<Cx> {
-    group(move |cx: Cx| Live {
+/// `deps` is the one of the process, shared with the search servers: their turns and their share of the database's pool count for all of them
+/// together. `busy` answers a question that got no turn; nothing has been counted or read for it then.
+pub fn routes<E: Engine>(deps: SearchDeps<E>, busy: fn() -> Response) -> Router<Cx> {
+    let turns = deps.turns.clone();
+    let live = move |cx: Cx| Live {
         db: cx.db,
         deps: deps.clone(),
-    })
+    };
+    group(live, turns, busy)
 }
 
 /// Apart from [`routes`] so that a test needs no [`Cx`].
-fn group<S, B, F>(backend: F) -> Router<S>
+fn group<S, B, F>(backend: F, turns: Turns, busy: fn() -> Response) -> Router<S>
 where
     S: Clone + Send + Sync + 'static,
     B: Backend,
     F: Fn(S) -> B + Send + Sync + 'static,
 {
-    let (backend, turns) = (Arc::new(backend), turns());
+    let backend = Arc::new(backend);
     // GET answers exactly as POST does.
     let ask = move |State(state): State<S>,
                     Extension(ClientIp(ip)): Extension<ClientIp>,
@@ -105,7 +98,28 @@ where
                     headers: HeaderMap,
                     body: Body| {
         let (backend, turns) = (backend(state), turns.clone());
-        async move { answer(&backend, &turns, &ip, &method, &uri, &headers, body).await }
+        async move {
+            // Before the turn: whoever sends slowly holds none.
+            let sent = received(&method, &headers, body).await;
+            // Of an IPv6 visitor the /64 counts.
+            let Some(turn) = turns.enter(&rate_key_for_ip(&ip)).await else {
+                return busy();
+            };
+            // A search goes on when its visitor has left, so the turn lasts as long as the search and not as long as the connection.
+            let work = tokio::spawn(async move {
+                let answer = answer(&backend, &ip, &method, &uri, &headers, sent).await;
+                drop(turn);
+                answer
+            });
+            match work.await {
+                Ok(answer) => answer,
+                Err(failure) => match failure.try_into_panic() {
+                    // For the layer that turns a panic into an answer.
+                    Ok(panic) => std::panic::resume_unwind(panic),
+                    Err(_) => bare_500(),
+                },
+            }
+        }
     };
     Router::new().route(
         "/ask",
@@ -196,13 +210,29 @@ fn search_failed(streaming: bool, what: &str, error: String) -> Response {
     failure(streaming, &f, StatusCode::INTERNAL_SERVER_ERROR)
 }
 
-/// The request as the POST body it stands for. GET: `q` or `query` is `query.text`; `mode`, `streaming` and
-/// `response_format` are the `prefer` fields of the same names. POST: the JSON body, read capped. `Err` = refused.
-async fn read_ask(
+/// The body of a POST: `None` when it is over [`BODY_MAX`], and then it is not kept.
+async fn received(
     method: &Method,
-    uri: &Uri,
     headers: &HeaderMap,
     body: Body,
+) -> Result<Option<String>, String> {
+    if method == Method::GET || method == Method::HEAD {
+        return Ok(None);
+    }
+    let declared = header_text(headers, "content-length");
+    if declared.is_some_and(|n| number::from_text(&n) > BODY_MAX as f64) {
+        return Ok(None);
+    }
+    let read = read_capped(body, BODY_MAX).await;
+    read.map_err(|error| error.to_string())
+}
+
+/// The request as the POST body it stands for. GET: `q` or `query` is `query.text`; `mode`, `streaming` and
+/// `response_format` are the `prefer` fields of the same names. POST: the JSON body, read capped. `Err` = refused.
+fn read_ask(
+    method: &Method,
+    uri: &Uri,
+    sent: Result<Option<String>, String>,
     early: bool,
 ) -> Result<Value, Response> {
     let refuse = |message: &str, status| {
@@ -236,17 +266,9 @@ async fn read_ask(
         }
         return Ok(json!({ "query": { "text": text }, "prefer": prefer }));
     }
-    let declared = header_text(headers, "content-length");
-    let raw = if declared.is_some_and(|n| number::from_text(&n) > BODY_MAX as f64) {
-        None
-    } else {
-        match read_capped(body, BODY_MAX).await {
-            Ok(raw) => raw,
-            // A body that breaks off: the throw that TypeScript's `POST` catches.
-            Err(e) => return Err(search_failed(early, "[nlweb] /ask failed", e.to_string())),
-        }
-    };
-    let Some(raw) = raw else {
+    // A body that breaks off: the throw that TypeScript's `POST` catches.
+    let sent = sent.map_err(|error| search_failed(early, "[nlweb] /ask failed", error))?;
+    let Some(raw) = sent else {
         return refuse("The body is too large.", StatusCode::PAYLOAD_TOO_LARGE);
     };
     match js_compat::json::parse(&raw) {
@@ -297,21 +319,20 @@ fn item_row(row: SearchRow) -> ListingRow {
 
 async fn answer<B: Backend>(
     backend: &B,
-    turns: &Turns,
     ip: &str,
     method: &Method,
     uri: &Uri,
     headers: &HeaderMap,
-    body: Body,
+    sent: Result<Option<String>, String>,
 ) -> Response {
     let accept = header_text(headers, "accept");
     let accept = accept.as_deref();
-    // Before the body is read only the Accept header can say "stream"; after it, `prefer.streaming` can too.
+    // Before the body is parsed only the Accept header can say "stream"; after it, `prefer.streaming` can too.
     let early = wants_stream(None, accept);
     if !backend.allow("nlweb-ask-ip", ip, ASKS_PER_IP_PER_MIN).await {
         return limited(early);
     }
-    let body = match read_ask(method, uri, headers, body, early).await {
+    let body = match read_ask(method, uri, sent, early) {
         Ok(body) => body,
         Err(refused) => return refused,
     };
@@ -341,9 +362,6 @@ async fn answer<B: Backend>(
     let Ok(args) = parse_args("search_listings", &search_args(&ask)) else {
         let f = Failure::new("INVALID_QUERY", "That question cannot be searched.");
         return fail(f, StatusCode::BAD_REQUEST);
-    };
-    let Some(_turn) = turns.enter(&rate_key_for_ip(ip)).await else {
-        return limited(streaming);
     };
     let found = match backend.search(&args).await {
         Ok(found) => found,

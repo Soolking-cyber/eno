@@ -5,11 +5,12 @@
 mod common;
 mod signed_in;
 
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use serde_json::{Value, json};
 use signed_in::*;
 use sqlx::{AssertSqlSafe, Connection, Executor, PgConnection};
+use tokio::{io::AsyncWriteExt, time::timeout};
 
 /// The school, and a second one the teacher also writes with.
 const SCHOOL: &str = ALPHA;
@@ -1096,6 +1097,38 @@ async fn a_question_finds_goods_and_never_a_teacher() {
     let long = json!({ "query": { "text": "x".repeat(5000) } }).to_string();
     let long = test.ask("POST", "/ask", By::Nobody, "", &long).await;
     assert_eq!(long.status, 413);
+}
+
+/// Different questions, and everybody hangs up: the searches go on in the database, and hold no more than their share of it.
+#[tokio::test(flavor = "multi_thread")]
+async fn those_who_ask_and_hang_up_leave_room_for_others() {
+    let _turn = TURN.lock().await;
+    let test = seeded().await;
+    let teacher = test.stand.sign_in(TEACHER);
+    // No search comes to an end before this is let go.
+    let mut owner = common::owner().await;
+    let mut held = owner.begin().await.expect("begin");
+    held.execute(r#"LOCK TABLE "Listing" IN ACCESS EXCLUSIVE MODE"#)
+        .await
+        .expect("lock");
+    let mut asked = Vec::new();
+    for n in 0..40 {
+        let mut line = test.line().await;
+        let head = format!(
+            "GET /ask?q=lamp{n} HTTP/1.1\r\nHost: eno.vn\r\nX-Eno-Edge: edge\r\nCF-Connecting-IP: 198.51.100.{n}\r\n\r\n"
+        );
+        line.0.write_all(head.as_bytes()).await.expect("ask");
+        asked.push(line);
+        if asked.len() == 4 {
+            tokio::time::sleep(Duration::from_millis(100)).await;
+            asked.clear();
+        }
+    }
+    for path in ["/api/teachers/me/draft", "/api/teachers/me/check-in"] {
+        let answer = timeout(Duration::from_secs(2), read(&test, path, &teacher)).await;
+        assert_eq!(answer.expect("in time").0, 200, "{path}");
+    }
+    held.rollback().await.expect("rollback");
 }
 
 /// The storage server works as this role: it finds a file of the two private buckets and does nothing else.

@@ -116,7 +116,6 @@ fn everything() -> axum::Router {
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
         "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
         "NODE_ENV" => Some("production".to_owned()),
-        "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
         "ENO_RS_PARTNER_KEYS" => Some("on".to_owned()),
         _ => uploads_env(name),
     };

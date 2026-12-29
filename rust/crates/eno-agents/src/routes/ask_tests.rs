@@ -6,6 +6,7 @@
 use std::{
     collections::BTreeMap,
     sync::{Arc, Mutex},
+    time::Duration,
 };
 
 use axum::{
@@ -24,6 +25,7 @@ use eno_db::{BoxFuture, DbConfig, DbTime, RoleCheck};
 use eno_fetch::Fetch;
 use eno_listings::feed_query::Feeds;
 use sqlx::{Connection, PgConnection};
+use tokio::{sync::Semaphore, time::timeout};
 use tower::ServiceExt;
 
 use super::*;
@@ -37,6 +39,16 @@ struct Script {
     outcome: Value,
     limits: Vec<Value>,
     asked: Value,
+}
+
+/// Two for a visitor, three for all.
+fn turns() -> Turns {
+    Turns::new(2, Duration::from_secs(8)).of_all(3)
+}
+
+/// "No turn", which the server hands on.
+fn away() -> Response {
+    StatusCode::IM_A_TEAPOT.into_response()
 }
 
 #[derive(Clone)]
@@ -145,7 +157,8 @@ async fn seen(response: Response) -> Value {
 async fn replay(lines: impl Iterator<Item = &str>) -> usize {
     let script = Arc::new(Mutex::new(Script::default()));
     let stand_in = StandIn(script.clone());
-    let app: Router = group(move |()| stand_in.clone()).layer(Extension(ClientIp("anon".into())));
+    let app: Router =
+        group(move |()| stand_in.clone(), turns(), away).layer(Extension(ClientIp("anon".into())));
     let (mut count, mut wrong) = (0, Vec::new());
     for line in lines {
         let case = js_compat::json::parse(line).unwrap();
@@ -281,7 +294,8 @@ fn the_functions_answer_as_typescript() {
 #[tokio::test]
 async fn what_is_its_own() {
     let stand_in = StandIn(Arc::default());
-    let app: Router = group(move |()| stand_in.clone()).layer(Extension(ClientIp("anon".into())));
+    let app: Router =
+        group(move |()| stand_in.clone(), turns(), away).layer(Extension(ClientIp("anon".into())));
     let ask = async |method: &str, body: &str| {
         let request = Request::builder()
             .method(method)
@@ -345,7 +359,7 @@ async fn the_same_as_typescript_on_rows() {
     let scope = EditionScope::new(db, &edition);
     let feeds = FeedPayloads::new(&cx, Feeds::new(&cx, scope.clone()), Arc::new(NoNeighbours));
     // A key of its own: TypeScript's counts of this minute are in the same table.
-    let app = routes(SearchDeps::new(&cx, scope, feeds))
+    let app = routes(SearchDeps::new(&cx, scope, feeds), away)
         .with_state(cx)
         .layer(Extension(ClientIp("rust-test".into())));
 
@@ -393,19 +407,65 @@ impl Neighbours for NoNeighbours {
     }
 }
 
+/// Its searches end when they are let go. Counts what reached it.
+#[derive(Clone)]
+struct Slow {
+    go: Arc<Semaphore>,
+    limits: Arc<Mutex<usize>>,
+    begun: Arc<Mutex<usize>>,
+}
+
+impl Backend for Slow {
+    async fn allow(&self, _: &str, _: &str, _: i32) -> bool {
+        *self.limits.lock().unwrap() += 1;
+        true
+    }
+
+    async fn search(&self, _: &Map<String, Value>) -> Result<SearchOut, SearchError> {
+        *self.begun.lock().unwrap() += 1;
+        self.go.acquire().await.unwrap().forget();
+        Err(SearchError::Tool(SearchToolError {
+            code: "not_available",
+            message: "done".to_owned(),
+        }))
+    }
+}
+
+/// A visitor who leaves gets no second turn for it, and a question without a turn has cost nothing.
 #[tokio::test(start_paused = true)]
-async fn one_search_of_an_address_and_two_of_all() {
-    let turns = turns();
-    let enter = async |ip: &str| turns.enter(&rate_key_for_ip(ip)).await;
-    let first = enter("203.0.113.1").await.unwrap();
-    // The same visitor waits, whichever address of their /64 they use.
-    let six = enter("2001:db8::1").await.unwrap();
-    assert!(enter("203.0.113.1").await.is_none());
-    assert!(enter("2001:db8::2").await.is_none());
-    // Both places are taken: a third visitor waits too.
-    assert!(enter("203.0.113.3").await.is_none());
-    drop(six);
-    drop(enter("203.0.113.3").await.unwrap());
-    drop(first);
-    assert!(enter("203.0.113.1").await.is_some());
+async fn a_search_keeps_its_turn_when_its_visitor_has_left() {
+    let slow = Slow {
+        go: Arc::new(Semaphore::new(0)),
+        limits: Arc::default(),
+        begun: Arc::default(),
+    };
+    let backend = slow.clone();
+    let app: Router = group(move |()| backend.clone(), turns(), away);
+    let ask = |ip: &'static str, n: usize| {
+        let request = Request::builder().uri(format!("/ask?q=lamp{n}"));
+        let app = app.clone().layer(Extension(ClientIp(ip.into())));
+        async move {
+            let answer = app.oneshot(request.body(Body::empty()).unwrap()).await;
+            answer.unwrap().status()
+        }
+    };
+    let begun = || *slow.begun.lock().unwrap();
+    let leave = Duration::from_millis(100);
+    // Of an IPv6 visitor the whole /64 is one.
+    for (n, ip) in ["2001:db8::1", "2001:db8::2", "2001:db8::3", "2001:db8::4"]
+        .into_iter()
+        .enumerate()
+    {
+        assert!(timeout(leave, ask(ip, n)).await.is_err());
+    }
+    assert_eq!(begun(), 2);
+    assert_eq!(ask("2001:db8::5", 5).await, 418);
+    // One place of all is left for somebody else, and then none.
+    assert!(timeout(leave, ask("203.0.113.1", 6)).await.is_err());
+    assert_eq!(begun(), 3);
+    let counted = *slow.limits.lock().unwrap();
+    assert_eq!(ask("203.0.113.2", 7).await, 418);
+    assert_eq!((begun(), *slow.limits.lock().unwrap()), (3, counted));
+    slow.go.add_permits(4);
+    assert_eq!(ask("203.0.113.2", 8).await, 200);
 }
