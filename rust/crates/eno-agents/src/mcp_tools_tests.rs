@@ -376,6 +376,13 @@ async fn calls_answer_as_typescript_on_the_same_rows() {
             .await
             .unwrap();
     }
+    // The shop and the webhooks are found by the key.
+    let keys = format!(
+        r#"INSERT INTO "ApiKey" (id, "sellerId", "profileId", name, prefix, "hashedKey", scopes)
+           SELECT 'k-' || id, id, '{P1}', 'n', 'k-' || id, 'k-' || id, '' FROM "Seller""#
+    );
+    let keys = sqlx::query(AssertSqlSafe(keys)).execute(&mut sql).await;
+    assert!(keys.unwrap().rows_affected() > 5);
     let db = Db::open(&DbConfig::new(&url).unwrap().role_check(RoleCheck::Off)).unwrap();
     let settings = [
         ("NEXT_PUBLIC_APP_URL", ISSUER),
@@ -427,7 +434,7 @@ async fn calls_answer_as_typescript_on_the_same_rows() {
         };
         let parsed = validate(tool, args).unwrap_or_else(|e| panic!("{line}: {e:?}"));
         let auth = ApiAuth {
-            key_id: "k".to_owned(),
+            key_id: format!("k-{}", case["seller"].as_str().unwrap_or("s1")),
             seller_id: case["seller"].as_str().unwrap_or("s1").to_owned(),
             profile_id: Uuid::parse_str(case["profile"].as_str().unwrap_or(P1)).unwrap(),
             scopes: Default::default(),

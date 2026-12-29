@@ -493,6 +493,13 @@ const READS: Record<string, string[]> = {
   'teachers-own': ['listings-districts.json', 'teacher-names.json', 'teacher-places.json'], 'teachers-own-write': [],
   'teacher-draft-write': ['listings-districts.json', 'teacher-names.json', 'teacher-places.json'],
   'teacher-contact': ['guard.json', 'seats-and-shelves.json'], 'teacher-files': ['guard.json', 'seats-and-shelves.json'],
+  // Partners and AI agents.
+  'openapi-sandbox': ['openapi-sandbox.json'], 'partner-shop': [], 'partner-webhooks': [], 'partner-analytics': [],
+  'partner-listings': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
+  'mcp': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-ad-tools.json', 'mcp-apps.json', 'mcp-docs-tools.json', 'mcp-messaging-tools.json', 'mcp-search.json', 'mcp-shop-tools.json', 'mcp-skills.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
+  'mcp-search': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-apps.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
+  // Uploads.
+  'upload': [], 'upload-video': [],
   // Launch wave L2.
   'csp-report': [], 'signup-prompt': [], 'site-stats': [],
   'track-view': ['i18n.json', 'languages.json', 'language-names.json'],

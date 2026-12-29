@@ -32,6 +32,11 @@ pub fn routes() -> Router<Cx> {
     Router::new().route("/api/v1/shop", shop)
 }
 
+/// [`routes`] for a login that may not change anything.
+pub fn reads() -> Router<Cx> {
+    Router::new().route("/api/v1/shop", exports().get(read).done())
+}
+
 /// As the public page shows it.
 #[derive(Serialize, sqlx::FromRow)]
 struct Shop {
@@ -60,7 +65,7 @@ async fn read(
         Ok(caller) => caller,
         Err(refusal) => return reply.refused(&refusal),
     };
-    let shop = shop(&grants.db, &auth.seller_id).await;
+    let shop = shop(&grants.db, &auth.key_id).await;
     let answer = shop.map(|shop| match shop {
         Some(shop) => reply.ok(&json!({ "shop": shop }), Some(&rate), StatusCode::OK),
         None => reply.error(
@@ -74,15 +79,15 @@ async fn read(
 }
 
 /// None also for a shop that is gone, which has no page either.
-async fn shop(db: &Db, id: &str) -> Result<Option<Shop>, DbError> {
+async fn shop(db: &Db, key: &str) -> Result<Option<Shop>, DbError> {
     let shop: Option<Shop> = sqlx::query_as(
         r#"SELECT s.id, s."ownerId" AS owner_id, s.name, s.bio, s.location, s.phone, s."avatarUrl" AS avatar_url,
             s."trustScore" AS trust_score, s."trustTier" AS trust_tier, s."responseRate" AS response_rate,
             s."memberSince" AS member_since,
             (SELECT count(*) FROM "Listing" l WHERE l."sellerId" = s.id AND l.verified AND l.status = 'active') AS active_listings
-            FROM "Seller" s WHERE s.id = $1"#,
+            FROM shop_of_key($1) s"#,
     )
-    .bind(id)
+    .bind(key)
     .fetch_optional(db)
     .await?;
     let Some(shop) = shop else {

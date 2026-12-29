@@ -14,12 +14,16 @@ use crate::{By, Decision, Guard, JSON_BODY_CAP};
 
 /// The routes that may be sent more than [`JSON_BODY_CAP`]. No route gets more by its own limit alone: a small list of numbers in JSON already
 /// takes many times its size in memory.
-const LARGER: [(&str, usize); 3] = [
+const LARGER: [(&str, usize); 5] = [
     // The unfinished profile alone may have 64 KB; what is sent holds blank answers and the place in the form too.
     ("/api/teachers/me/draft", 2 * JSON_BODY_CAP),
     ("/api/translate", 1024 * 1024),
     // Photos. The route has a smaller limit for each visitor.
     ("/api/upload", 64 * 1024 * 1024),
+    // What is over 64 KB is Next's: it is read to its end, not kept, and handed on. As much as nginx lets through.
+    ("/api/mcp", 64 * 1024 * 1024),
+    // The route itself says what it answers to more than 64 KB.
+    ("/api/mcp/search", 128 * 1024),
 ];
 
 fn most(path: &str) -> usize {

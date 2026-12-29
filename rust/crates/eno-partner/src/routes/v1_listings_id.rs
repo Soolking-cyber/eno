@@ -33,6 +33,11 @@ use super::v1_listings::{
 
 type Id = Result<Path<String>, PathRejection>;
 
+/// The address for its reads alone, while Next has the rest.
+pub fn reads() -> Router<Cx> {
+    Router::new().route("/api/v1/listings/{id}", exports().get(read).done())
+}
+
 pub fn routes() -> Router<Cx> {
     group(Live)
 }

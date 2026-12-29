@@ -21,10 +21,11 @@ use serde_json::{Value, json};
 
 use crate::{
     mcp_modern::LEGACY_VERSIONS,
+    mcp_search_tools::SearchDeps,
     routes::{
         mcp::{
-            AdPixels, Live, McpDeps, PublicFailure, SEARCH_UI_URI, Tools, answered, arguments,
-            error, result, tool_error,
+            AdPixels, Live, McpDeps, PublicFailure, Reads, SEARCH_UI_URI, Tools, answered,
+            arguments, error, result, tool_error,
         },
         mcp_clients_grok::oauth,
     },
@@ -153,21 +154,28 @@ impl<T: Tools> Call<T> {
                 .rate_limit("mcp-search-call-all", "all", 2400, minute)
                 .await
                 .success;
-        if !allowed {
+        let limited = || {
             let message = "Too many searches right now. Wait a minute and try again.";
-            return tool_error(id, "rate_limited", message, None);
+            tool_error(id, "rate_limited", message, None)
+        };
+        if !allowed {
+            return limited();
         }
         let failed = |why: &str| {
             tracing::error!(name, error = why, "[mcp-search] tool error");
             let message = "The search failed. Try again shortly.";
             tool_error(id, "internal_error", message, None)
         };
-        match self.tools.call_public(&self.cx, &self.issuer, parsed).await {
+        let answer = self
+            .tools
+            .call_public(&self.cx, &self.issuer, &self.ip, parsed);
+        match answer.await {
             Ok(found) => match answered(found) {
                 Some(object) => result(id, Value::Object(object)),
                 None => failed("the answer cannot be written"),
             },
             Err(PublicFailure::Refused { code, message }) => tool_error(id, code, &message, None),
+            Err(PublicFailure::Busy) => limited(),
             Err(PublicFailure::Internal(why)) => failed(&why),
         }
     }
@@ -311,6 +319,11 @@ pub(crate) fn routes_with<T: Tools>(tools: T) -> Router<Cx> {
         )
         .done();
     Router::new().route("/api/mcp/search", methods)
+}
+
+/// The address without the ad tools' parts, which it never runs.
+pub fn reads(search: SearchDeps) -> Router<Cx> {
+    routes_with(Reads(search))
 }
 
 pub fn routes<P: AdPixels>(deps: Arc<McpDeps<P>>) -> Router<Cx> {

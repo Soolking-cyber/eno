@@ -94,6 +94,19 @@ functions = [
   "reportable_help_text(text, boolean)",
   "report_to_appeal(text)",
   "appeal_report(text, uuid, text, text)",
+  # Who calls with an API key, and what that key reads about its shop (scripts/rust-login-partner-keys.sql): the login has no right on the
+  # keys, the shop's number or the webhooks. A key is found by the hash of what the caller showed. `api_key_used` writes the one column that
+  # the shop's owner sees as "last used".
+  "api_key_caller(text)",
+  "api_key_used(text)",
+  "shop_of_key(text)",
+  "webhooks_of_key(text)",
+  # Uploads (scripts/rust-login-uploads.sql): a new photo goes on the list of files to delete, and off it when the visitor is told of it. No
+  # right on that list itself.
+  # The rest of what an upload asks is above: the counters, the shared table, Seller, Handle, desk_seller_ids(), people_with_address() and
+  # trust_basis_of().
+  "note_untold_photos(text[])",
+  "keep_told_photos(text[])",
   # The nightly jobs (scripts/rust-login-timers.sql): steps over rows this login may not read. They answer with a number, or with ids.
   "close_late_school_proofs(timestamp without time zone, text[])",
   "erase_school_proof_links(timestamp without time zone, text[])",
@@ -178,6 +191,10 @@ select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "pr
   "negotiable", "previousPrice", "priceDropAt", "urgentUntil", "affiliateDiscountCode", "affiliateDiscountPercent", "lat", "lng", "video", "buildingKey", "marketPosition", "availabilityConfirmedAt", "engineL", "featured", "views", "savedCount", "contactCount", "sellerTrustScore", "rankScore", "searchText",
   # /sitemaps/listings-….xml: when an address was last changed.
   "updatedAt"]
+
+# /api/v1/analytics/listings and the tool of the same name: how often each day a listing was seen and its seller contacted.
+[tables.ListingDailyStat]
+select = ["listingId", "day", "views", "leads"]
 
 [tables.Category]
 select = ["id", "slug", "name", "nameVi", "icon", "color"]
@@ -320,7 +337,6 @@ update_to = "(status = 'open'::text)"
 [tables.DisputeMessage]
 insert = ["id", "reportId", "senderRole", "body", "createdAt"]
 insert_if = "((\"senderRole\" = 'system'::text) AND (body ~ '^[[][[]reported (review|help-comment|help-post) [a-z0-9]{8,40}[]][]]'::text))"
-
 # --- The nightly jobs (group 7) ---
 # school-proof-retention, teacher-draft-retention: through functions, see above. warm-translations: Listing and Translation, as above. video-gc: Listing, and
 # the storage with a key of its own (scripts/rust-files-role.sql).

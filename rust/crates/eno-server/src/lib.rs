@@ -3,11 +3,14 @@
 mod counters;
 mod documents;
 mod health;
+mod mcp_split;
 mod own_reads;
+mod partner_reads;
 mod public_reads;
 mod serve;
 mod teachers;
 mod timers;
+mod to_next;
 mod uploads;
 
 use std::{any::Any, sync::Arc};
@@ -29,6 +32,7 @@ use tower_http::catch_panic::CatchPanicLayer;
 pub use counters::{Counters, counters};
 pub use health::probe;
 pub use own_reads::{OwnReads, own_reads};
+pub use partner_reads::{PartnerReads, partner_reads};
 pub use serve::{DRAIN_LIMIT, Stopped, listen_addr, serve};
 pub use timers::{Timers, timers};
 pub use uploads::{Uploads, uploads};
@@ -114,6 +118,7 @@ pub struct Pilot {
     reads: public_reads::Settings,
     counters: Option<Counters>,
     own: Option<OwnReads>,
+    partner: Option<PartnerReads>,
     uploads: Option<Uploads>,
     timers: Option<Timers>,
 }
@@ -136,6 +141,7 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
         reads: public_reads::Settings::new(&var),
         counters: counters::or_none(&var),
         own: own_reads::or_none(&var),
+        partner: partner_reads::or_none(&var),
         uploads: uploads::or_none(&var),
         timers: timers::or_none(&var),
     })
@@ -146,7 +152,7 @@ fn documents_of_next() -> Router {
     use eno_account::routes::native_promo_slides;
     use eno_agents::routes::{md_auth, md_pricing};
     use eno_pages::routes::{ads_txt, app, app_ads_txt, openapi_json, robots_txt, schemamap_xml};
-    use eno_partner::routes::v1_openapi_json;
+    use eno_partner::routes::{v1_openapi_json, v1_sandbox_openapi_json};
 
     Router::new()
         .merge(robots_txt::routes())
@@ -154,6 +160,7 @@ fn documents_of_next() -> Router {
         .merge(app_ads_txt::routes())
         .merge(openapi_json::routes())
         .merge(v1_openapi_json::routes())
+        .merge(v1_sandbox_openapi_json::routes())
         .merge(schemamap_xml::routes())
         .merge(app::routes())
         .merge(md_auth::routes())
@@ -172,11 +179,16 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
         ported = ported
             .merge(eno_geo::counted_routes(&pilot.geo, db, pilot.google))
             .merge(eno_ai::routes::translate::routes(db.clone(), pilot.config));
-        if let Some(reads) = pilot.reads.routes(db)? {
+        if let Some(reads) = pilot.reads.routes(db, pilot.partner.is_some())? {
             ported = ported.merge(reads);
         }
         if let Some(own) = pilot.own {
             ported = ported.merge(own.routes(db));
+        }
+        match pilot.partner.map(|partner| partner.routes(db)) {
+            Some(Ok(partner)) => ported = ported.merge(partner),
+            Some(Err(error)) => tracing::error!(%error, "the reads of partners are not mounted"),
+            None => {}
         }
         if let Some(uploads) = pilot.uploads {
             ported = ported.merge(uploads.routes(db));

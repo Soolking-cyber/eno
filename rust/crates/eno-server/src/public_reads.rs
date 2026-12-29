@@ -22,6 +22,8 @@ use eno_listings::{feed_query::Feeds, routes::brands_slug_models, site_facts::Si
 use eno_pages::routes::sitemaps_file;
 use eno_schools::routes::listings_map;
 
+use crate::mcp_split::all_but_reads;
+
 /// What these routes read through [`Config`], with the values of the Next container: absent there, absent here.
 const SETTINGS: [&str; 15] = [
     "NEXT_PUBLIC_APP_URL",
@@ -67,11 +69,11 @@ impl Settings {
         }
     }
 
-    /// `None` without the edition, or with a bridge to Next that cannot be used.
+    /// `None` without the edition, or with a bridge to Next that cannot be used. `keys`: whether the MCP server answers an API key here.
     ///
     /// # Errors
     /// The client for outside services cannot be made.
-    pub fn routes(self, db: &Db) -> Result<Option<Router>, String> {
+    pub fn routes(self, db: &Db, keys: bool) -> Result<Option<Router>, String> {
         let (edition, bridge) = match self.edition.and_then(|e| Ok((e, self.bridge?))) {
             Ok(both) => both,
             Err(error) => {
@@ -107,6 +109,7 @@ impl Settings {
         let mut all = routes(facts).merge(status_reads());
         if desks {
             all = all.merge(ask(&cx, scope.clone()));
+            let mcp = mcp(&cx, scope.clone(), keys);
             let shelves = Cx {
                 db: db.with_share(SHELF_PLACES),
                 ..cx.clone()
@@ -115,6 +118,7 @@ impl Settings {
             let turns = Turns::new(EACH, WAIT);
             all = all.merge(reads.layer(from_fn_with_state(turns, in_turn)));
             all = all.merge(sitemaps_file::listing_files());
+            all = all.merge(mcp);
         }
         if sign_in {
             all = all.merge(eno_auth::routes::providers::routes());
@@ -131,6 +135,24 @@ fn ask(cx: &Cx, scope: EditionScope) -> Router<Cx> {
         scope,
         FeedPayloads::without_ads(cx, feeds),
     ))
+}
+
+/// What the searches of assistants may hold of the pool: one alone asks up to four questions at the same time.
+const SEARCH_PLACES: usize = 3;
+
+/// The MCP servers: their search never leaves the database, and shows neither ads nor teachers.
+fn mcp(cx: &Cx, scope: EditionScope, keys: bool) -> Router<Cx> {
+    use eno_agents::routes::{mcp, mcp_search};
+
+    let cx = &Cx {
+        db: cx.db.with_share(SEARCH_PLACES),
+        ..cx.clone()
+    };
+    let feeds = Feeds::without_teachers(cx, scope.clone());
+    let search = SearchDeps::new(cx, scope, FeedPayloads::without_ads(cx, feeds));
+    let split = from_fn_with_state(keys, all_but_reads);
+    let signed_in = mcp::reads(search.clone()).layer(split);
+    signed_in.merge(mcp_search::reads(search))
 }
 
 /// None of these routes changes anything, so none asks Next to refresh a page. Until the two settings are there a wave that does gets a
@@ -248,7 +270,7 @@ mod tests {
         let settings = Settings::new(|name| {
             (name == "NEXT_PUBLIC_ENO_EDITION").then(|| "marketplace".to_owned())
         });
-        assert!(settings.routes(&db).unwrap().is_some());
+        assert!(settings.routes(&db, false).unwrap().is_some());
         assert!(eno_agents::mcp_docs_tools::site_facts_shared());
     }
 }
