@@ -736,7 +736,7 @@ const WRITES: [&str; 13] = [
 ];
 
 /// What a signed-in person writes: the methods of the address, one that writes, and what a guest reads.
-const OWN_WRITES: [(&str, &str, &str, u16); 25] = [
+const OWN_WRITES: [(&str, &str, &str, u16); 35] = [
     (
         "/api/saved-listings",
         "GET, HEAD, OPTIONS, POST",
@@ -838,6 +838,36 @@ const OWN_WRITES: [(&str, &str, &str, u16); 25] = [
         "PUT",
         401,
     ),
+    (
+        "/api/saved-searches",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/saved-searches/{id}",
+        "DELETE, OPTIONS, PATCH",
+        "PATCH",
+        401,
+    ),
+    (
+        "/api/profile/digest-prefs",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/profile/reminder-prefs",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    ("/api/profile/locale", "OPTIONS, POST", "POST", 401),
+    ("/api/push/subscribe", "OPTIONS, POST", "POST", 401),
+    ("/api/push/unsubscribe", "OPTIONS, POST", "POST", 401),
+    ("/api/push/subscription", "OPTIONS, POST", "POST", 401),
+    ("/api/push/native-subscribe", "OPTIONS, POST", "POST", 401),
+    ("/api/push/native-unsubscribe", "OPTIONS, POST", "POST", 401),
 ];
 
 /// Another website is refused before the route runs, and a guest before anything is written.
