@@ -426,7 +426,8 @@ async fn private_files_are_here_with_their_login_or_not_at_all() {
     }
 }
 
-const JOBS: [&str; 5] = [
+const JOBS: [&str; 6] = [
+    "new-apple",
     "price-stats",
     "school-proof-retention",
     "teacher-draft-retention",
@@ -474,40 +475,52 @@ async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
         }
         here
     };
-    let all =
-        "price-stats,school-proof-retention,teacher-draft-retention, video-gc,warm-translations";
-    assert_eq!(here(&env(all, "")).await.len(), 10);
+    let all = "new-apple,price-stats,school-proof-retention,teacher-draft-retention, video-gc,warm-translations";
+    assert_eq!(here(&env(all, "")).await.len(), 12);
     assert!(here(&env("", "")).await.is_empty());
     assert!(here(&uploads_env).await.is_empty());
     let one = ["/api/cron/video-gc", "/api/cron/video-gc/rehearsal"];
     assert_eq!(here(&env("video-gc,", "")).await, one);
     for (jobs, missing) in [
-        ("video-gc,licence-holds", "licence-holds"),
         ("price-stats", "CRON_SECRET"),
         ("price-stats", "NEXT_PUBLIC_ENO_EDITION"),
         ("price-stats", "ENO_NEXT_URL"),
         ("price-stats", "ENO_INTERNAL_SECRET"),
-        ("video-gc", "ENO_RS_FILES_KEY"),
-        ("video-gc", "NEXT_PUBLIC_SUPABASE_URL"),
     ] {
         let error = eno_server::timers(env(jobs, missing)).err().unwrap();
         assert!(error.contains(missing), "{missing}: {error}");
         assert!(here(&env(jobs, missing)).await.is_empty(), "{missing}");
     }
-    // Two jobs stay with Next: on the server their names stop every job.
+    // What one job lacks takes that job away alone, and the reason is there for the log.
+    let refused = |var: &dyn Fn(&str) -> Option<String>| eno_server::timers(var).unwrap().1;
+    let price_stats = ["/api/cron/price-stats", "/api/cron/price-stats/rehearsal"];
+    for (other, missing) in [
+        ("video-gc", "ENO_RS_FILES_KEY"),
+        ("video-gc", "NEXT_PUBLIC_SUPABASE_URL"),
+        ("licence-holds", "licence-holds"),
+    ] {
+        let both = format!("{other},price-stats").leak();
+        assert_eq!(here(&env(both, missing)).await, price_stats, "{missing}");
+        let refused = refused(&env(both, missing));
+        assert_eq!(refused.len(), 1, "{refused:?}");
+        assert!(refused[0].contains(other), "{refused:?}");
+        assert!(refused[0].contains(missing), "{refused:?}");
+        assert!(here(&env(other, missing)).await.is_empty(), "{missing}");
+    }
+    assert!(refused(&env(all, "")).is_empty());
+    // Two jobs stay with Next.
     let real = |jobs: &'static str| {
         move |name: &str| {
             let var = env(jobs, "")(name);
             var.filter(|_| name != "ENO_RS_FAKE_SERVICES")
         }
     };
-    let three = real("price-stats,school-proof-retention,teacher-draft-retention");
-    assert_eq!(here(&three).await.len(), 6);
-    for job in ["video-gc", "warm-translations"] {
-        let real = real(job);
-        let error = eno_server::timers(real).err().unwrap();
-        assert!(error.contains("stays with Next"), "{error}");
-        assert!(here(&real).await.is_empty(), "{job}");
+    assert_eq!(here(&real(all)).await.len(), 8);
+    let stay = refused(&real(all));
+    assert_eq!(stay.len(), 2);
+    for (job, error) in ["video-gc", "warm-translations"].into_iter().zip(stay) {
+        assert!(error.contains(&format!("{job} stays with Next")), "{error}");
+        assert!(here(&real(job)).await.is_empty(), "{job}");
     }
     // The files' key is asked for by the one job that has files.
     assert_eq!(here(&env("price-stats", "ENO_RS_FILES_KEY")).await.len(), 2);

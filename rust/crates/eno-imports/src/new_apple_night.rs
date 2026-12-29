@@ -3,6 +3,9 @@
 //! The night of the new Apple rows (`externalId` "new:…") of three pinned shops: price and stock of each from its own product page. It never
 //! makes a row, and moves one only between `active` and `sold`.
 //!
+//! Where it differs from TypeScript: rows left out for want of time do not count as readable. TypeScript divides the unreadable ones by all active
+//! rows, so a shop whose pages all hang, and use up the time on the first of them, passed as a good night.
+//!
 //! The half for eno.forum, which only refreshed pages, is not here (decision 1).
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -15,23 +18,22 @@ use eno_core::cx::{Cx, Error};
 use eno_db::sqlx::{self, FromRow};
 use eno_db::{BoxFuture, Db, DbError, DbTime};
 use eno_listings::new_apple::{
-    NEW_APPLE_PREFIX, NEW_APPLE_SELLER_IDS, NEW_APPLE_SHOPS, NEW_APPLE_STALE_MS, NewAppleShop,
-    line_of_model,
+    NEW_APPLE_PREFIX, NEW_APPLE_SHOPS, NEW_APPLE_STALE_MS, NewAppleShop, line_of_model,
 };
-use eno_listings::restock_screen::{RestockDecision, restock_report, screen_restock};
+use eno_listings::restock_screen::{RestockDecision, restock_report};
 use js_compat::number;
+use serde::Serialize;
 use serde_json::{Value, json};
 
-use crate::affiliate_price_refresh::{
-    PriceChange, Stock, apply_price_changes, apply_stock_reconcile,
-};
+use crate::affiliate_price_refresh::{PriceChange, Stock};
 use crate::new_apple_read::{PageRead, page_url_of_tracking_link, read_product};
 use crate::new_apple_text::{plausible_move, plausible_new_price};
+use crate::new_goods::{Goods, Rehearsal};
 
 const PACE: Duration = Duration::from_millis(1500);
 /// For each shop, so that one whose pages hang takes nothing from the next.
 const SHOP_BUDGET_MS: i64 = 6 * 60_000;
-/// A shop's reader is broken when more than this part of its active rows, and at least so many, cannot be read.
+/// A shop's reader is broken when more than this part of the active rows it asked for, and at least so many, cannot be read.
 const UNKNOWN_RED_FRACTION: f64 = 0.25;
 const UNKNOWN_RED_MIN: usize = 3;
 const RETIRE_CAP_FRACTION: f64 = 0.34;
@@ -113,6 +115,11 @@ trait World: Sync {
         sku: &'a str,
         model: &'a str,
     ) -> BoxFuture<'a, PageRead>;
+    /// The rows nobody confirmed since then, and how many of them were sold.
+    fn sell_unconfirmed(
+        &self,
+        before: DbTime,
+    ) -> BoxFuture<'_, Result<(Vec<String>, u64), DbError>>;
     fn write_prices<'a>(
         &'a self,
         changes: &'a [PriceChange],
@@ -127,12 +134,22 @@ trait World: Sync {
         ids: &'a [String],
         shop: &'a str,
     ) -> BoxFuture<'a, Result<(RestockDecision, u64), DbError>>;
+    /// Stamps the staff links of the confirmed rows: pages quote a row only while its link is fresh. The listing itself is not touched, so its
+    /// date in the sitemap stays honest.
+    fn confirm<'a>(
+        &'a self,
+        shop: &'a NewAppleShop,
+        ids: &'a [String],
+    ) -> BoxFuture<'a, Result<u64, DbError>>;
     /// An error once the tries of a job are used up.
     fn refresh(&self, pages: Purge) -> BoxFuture<'_, Result<(), Error>>;
     fn warn(&self, text: String);
 }
 
-struct Live<'a>(&'a Cx);
+struct Live<'a> {
+    cx: &'a Cx,
+    goods: &'a Goods,
+}
 
 impl World for Live<'_> {
     fn now_ms(&self) -> i64 {
@@ -141,7 +158,7 @@ impl World for Live<'_> {
     fn pause(&self) -> BoxFuture<'_, Result<(), Error>> {
         Box::pin(async {
             tokio::select! {
-                () = self.0.db.stopping() => Err(Error::Other("the service is stopping".to_owned())),
+                () = self.cx.db.stopping() => Err(Error::Other("the service is stopping".to_owned())),
                 () = tokio::time::sleep(PACE) => Ok(()),
             }
         })
@@ -153,30 +170,48 @@ impl World for Live<'_> {
         sku: &'a str,
         model: &'a str,
     ) -> BoxFuture<'a, PageRead> {
-        Box::pin(read_product(&self.0.fetch, shop, url, sku, model))
+        Box::pin(read_product(&self.cx.fetch, shop, url, sku, model))
+    }
+    fn sell_unconfirmed(
+        &self,
+        before: DbTime,
+    ) -> BoxFuture<'_, Result<(Vec<String>, u64), DbError>> {
+        Box::pin(self.goods.sell_unconfirmed(before))
     }
     fn write_prices<'a>(
         &'a self,
         changes: &'a [PriceChange],
     ) -> BoxFuture<'a, Result<u64, DbError>> {
-        Box::pin(apply_price_changes(&self.0.db, changes))
+        Box::pin(self.goods.prices(changes))
     }
     fn move_stock<'a>(
         &'a self,
         retire: &'a [String],
         restore: &'a [String],
     ) -> BoxFuture<'a, Result<Stock, DbError>> {
-        Box::pin(apply_stock_reconcile(&self.0.db, retire, restore))
+        Box::pin(self.goods.stock(retire, restore))
     }
     fn screen<'a>(
         &'a self,
         ids: &'a [String],
         shop: &'a str,
     ) -> BoxFuture<'a, Result<(RestockDecision, u64), DbError>> {
-        Box::pin(screen_restock(&self.0.db, ids, Some(shop)))
+        Box::pin(self.goods.screen(ids, shop))
+    }
+    fn confirm<'a>(
+        &'a self,
+        shop: &'a NewAppleShop,
+        ids: &'a [String],
+    ) -> BoxFuture<'a, Result<u64, DbError>> {
+        Box::pin(self.goods.confirm(shop.seller_id, ids))
     }
     fn refresh(&self, pages: Purge) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move { Ok(self.0.bridge.refresh_or_fail(pages).await?) })
+        Box::pin(async move {
+            if self.goods.is_rehearsal() {
+                return Ok(());
+            }
+            Ok(self.cx.bridge.refresh_or_fail(pages).await?)
+        })
     }
     fn warn(&self, text: String) {
         tracing::warn!("{text}");
@@ -202,7 +237,8 @@ fn pages_of<'a>(ids: impl IntoIterator<Item = &'a String>) -> Purge {
 /// # Errors
 /// The database, or a refresh of the pages that failed; the rows are sold then.
 pub async fn sell_stale_new_apple(cx: &Cx, now: DbTime) -> Result<Value, Error> {
-    sell_stale(&cx.db, &Live(cx), now).await
+    let goods = &Goods::of(&cx.db);
+    sell_stale(&Live { cx, goods }, now).await
 }
 
 fn stale_before(now: DbTime) -> DbTime {
@@ -210,21 +246,9 @@ fn stale_before(now: DbTime) -> DbTime {
     DbTime::from_millis(now.millis() - NEW_APPLE_STALE_MS).unwrap_or(now)
 }
 
-async fn sell_stale(db: &Db, world: &impl World, now: DbTime) -> Result<Value, Error> {
-    let stale: Vec<String> = sqlx::query_scalar(
-        r#"SELECT l.id FROM "Listing" l LEFT JOIN "PartnerPurchaseLink" p ON p."listingId" = l.id
-            WHERE l."sellerId" = ANY($1) AND l."externalId" LIKE $2 AND l.status = 'active'
-              AND (p."listingId" IS NULL OR p."updatedAt" < $3) ORDER BY l.id"#,
-    )
-    .bind(NEW_APPLE_SELLER_IDS.map(str::to_owned).to_vec())
-    .bind(format!("{NEW_APPLE_PREFIX}%"))
-    .bind(stale_before(now))
-    .fetch_all(db)
-    .await
-    .map_err(DbError::from)?;
-    let mut sold = 0;
+async fn sell_stale(world: &impl World, now: DbTime) -> Result<Value, Error> {
+    let (stale, sold) = world.sell_unconfirmed(stale_before(now)).await?;
     if !stale.is_empty() {
-        sold = world.move_stock(&stale, &[]).await?.retired;
         world.warn(format!(
             "new-apple: {sold} active rows unconfirmed for 7 days went to sold (backstop) — is eno-cron-new-apple.timer on?"
         ));
@@ -243,7 +267,7 @@ struct Row {
     model: Option<String>,
     url: Option<String>,
     /// None without a link.
-    #[sqlx(rename = "updatedAt")]
+    #[sqlx(rename = "confirmed")]
     confirmed_at: Option<DbTime>,
 }
 
@@ -251,10 +275,10 @@ struct Row {
 async fn rows_of(db: &Db, shop: &NewAppleShop) -> Result<Vec<Row>, DbError> {
     // edition-lint-allow: a job's read of its own rows of a pinned shop, never rendered.
     Ok(sqlx::query_as(
-        r#"SELECT l.id, l."externalId", l.price, l.status, l.model, p.url, p."updatedAt"
-             FROM "Listing" l LEFT JOIN "PartnerPurchaseLink" p ON p."listingId" = l.id
+        r#"SELECT l.id, l."externalId", l.price, l.status, l.model, p.url, p.confirmed
+             FROM "Listing" l LEFT JOIN new_goods_links($1) p ON p.listing = l.id
             WHERE l."sellerId" = $1 AND l."externalId" LIKE $2 AND l.status IN ('active', 'sold')
-            ORDER BY p."updatedAt" ASC NULLS LAST, l.id ASC"#,
+            ORDER BY p.confirmed ASC NULLS LAST, l.id ASC"#,
     )
     .bind(shop.seller_id)
     .bind(format!("{NEW_APPLE_PREFIX}%"))
@@ -274,22 +298,6 @@ async fn is_ours(db: &Db, shop: &NewAppleShop) -> Result<bool, DbError> {
     }))
 }
 
-/// Stamps the staff links of the confirmed rows: pages quote a row only while its link is fresh. The listing itself is not touched, so
-/// its date in the sitemap stays honest.
-async fn confirm(db: &Db, shop: &NewAppleShop, ids: &[String]) -> Result<u64, DbError> {
-    let done = sqlx::query(
-        r#"UPDATE "PartnerPurchaseLink" p SET "updatedAt" = $4 FROM "Listing" l
-            WHERE l.id = p."listingId" AND p."listingId" = ANY($1) AND l."externalId" LIKE $2 AND l."sellerId" = $3"#,
-    )
-    .bind(ids)
-    .bind(format!("{NEW_APPLE_PREFIX}%"))
-    .bind(shop.seller_id)
-    .bind(DbTime::now())
-    .execute(db.one_write())
-    .await?;
-    Ok(done.rows_affected())
-}
-
 /// The body of the job's answer: `{"ok": …, "results": […]}`, one result for each shop. The route answers 502 when `ok` is false: a shop
 /// that is not ours, a reader that is broken, more rows gone than a night may take, or rows that nobody confirmed for a week.
 ///
@@ -300,7 +308,25 @@ async fn confirm(db: &Db, shop: &NewAppleShop, ids: &[String]) -> Result<u64, Db
 /// The database, or the service stops. Also when Next did not refresh the pages of a shop, but only after the other shops are done: what was
 /// written does not change again, so no later night would refresh them.
 pub async fn new_apple_night(cx: &Cx, now: DbTime) -> Result<Value, Error> {
-    night(&cx.db, &Live(cx), now).await
+    let goods = &Goods::of(&cx.db);
+    night(&cx.db, &Live { cx, goods }, now).await
+}
+
+/// What a night now would say and write. The shops' pages are read as in a night, and nothing stays.
+#[derive(Debug, Serialize)]
+pub struct NightRehearsal {
+    #[serde(flatten)]
+    pub(crate) goods: Rehearsal,
+    pub(crate) night: Value,
+}
+
+/// # Errors
+/// Those of [`new_apple_night`].
+pub async fn rehearse_new_apple(cx: &Cx, now: DbTime) -> Result<NightRehearsal, Error> {
+    let goods = Goods::rehearsed(&cx.db);
+    let night = night(&cx.db, &Live { cx, goods: &goods }, now).await?;
+    let goods = goods.rehearse().await?;
+    Ok(NightRehearsal { goods, night })
 }
 
 async fn night(db: &Db, world: &impl World, now: DbTime) -> Result<Value, Error> {
@@ -406,8 +432,9 @@ async fn night_of(
         .collect();
     let is_active = |id: &String| active.contains(id.as_str());
     let unknown_active = read.unknown.iter().filter(|(id, _)| is_active(id)).count();
+    let asked = active.len() - read.skipped.iter().filter(|id| is_active(id)).count();
     #[allow(clippy::cast_precision_loss)]
-    let many = unknown_active as f64 > active.len() as f64 * UNKNOWN_RED_FRACTION;
+    let many = unknown_active as f64 > asked as f64 * UNKNOWN_RED_FRACTION;
     let unknown_red = unknown_active >= UNKNOWN_RED_MIN && many;
 
     // A week without evidence is not "in stock", whatever tonight's reader could do.
@@ -444,7 +471,7 @@ async fn night_of(
     }
     let mut stamped = 0;
     if trusted && !read.confirmed.is_empty() {
-        stamped = confirm(db, shop, &read.confirmed).await?;
+        stamped = world.confirm(shop, &read.confirmed).await?;
     }
     let mut stale_sold = 0;
     if !stale.is_empty() {

@@ -148,6 +148,14 @@ functions = [
   "own_review_vote_set(uuid, uuid, text, integer)",
   "own_school_suggest(uuid, uuid, text, text, text, text, text[], text, text, text)",
   "own_school_report(uuid, uuid, text, boolean, text, text, text, text, text)",
+  # new-apple (scripts/rust-login-timers-2.sql): status and price of the new goods of three shops eno runs, and of nothing else.
+  "new_goods_links(text)",
+  "new_goods_sold(text[])",
+  "new_goods_back(text[])",
+  "new_goods_refused(text[])",
+  "new_goods_priced(text[], double precision[])",
+  "new_goods_confirmed(text, text[])",
+  "new_goods_digest()",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.

@@ -13,7 +13,7 @@ use axum::{
 use eno_base::edition::EditionConfig;
 use eno_bridge::Bridge;
 use eno_core::cx::{Config, Cx, Error};
-use eno_db::Db;
+use eno_db::{Db, DbTime};
 use eno_fetch::{Fetch, HangUp, storage::Storage};
 use eno_guard::{ApiError, Json, Secret, cron_routes, only_get};
 use serde::Serialize;
@@ -41,6 +41,7 @@ const AS_NEXT: [&str; 4] = [
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord)]
 enum Job {
+    NewApple,
     PriceStats,
     SchoolProofRetention,
     TeacherDraftRetention,
@@ -51,6 +52,7 @@ enum Job {
 impl Job {
     fn named(name: &str) -> Option<Self> {
         Some(match name {
+            "new-apple" => Self::NewApple,
             "price-stats" => Self::PriceStats,
             "school-proof-retention" => Self::SchoolProofRetention,
             "teacher-draft-retention" => Self::TeacherDraftRetention,
@@ -71,21 +73,27 @@ pub struct Timers {
     config: Arc<Config>,
 }
 
-/// None where [`JOBS`] names no job. The error names the setting, never a value.
-pub fn timers(var: impl Fn(&str) -> Option<String>) -> Result<Option<Timers>, String> {
+/// The jobs that can run, None without one, and why each other name of [`JOBS`] is not among them. One job that lacks its own setting does not
+/// stop the others; what all of them share is an error, and then none is here. A text names the setting, never a value.
+pub fn timers(
+    var: impl Fn(&str) -> Option<String>,
+) -> Result<(Option<Timers>, Vec<String>), String> {
     let asked = var(JOBS).unwrap_or_default();
     let names = asked.split(',').map(str::trim).filter(|n| !n.is_empty());
-    let jobs = names
-        .map(|name| match Job::named(name) {
-            None => Err(format!("{JOBS}: no job {name:?} here")),
+    let (mut jobs, mut refused) = (BTreeSet::new(), Vec::new());
+    for name in names {
+        match Job::named(name) {
+            None => refused.push(format!("{JOBS}: no job {name:?} here")),
             Some(job) if STAY_WITH_NEXT.contains(&job) && var(FAKE).is_none() => {
-                Err(format!("{JOBS}: {name} stays with Next"))
+                refused.push(format!("{JOBS}: {name} stays with Next"));
             }
-            Some(job) => Ok(job),
-        })
-        .collect::<Result<BTreeSet<_>, _>>()?;
+            Some(job) => {
+                jobs.insert(job);
+            }
+        }
+    }
     if jobs.is_empty() {
-        return Ok(None);
+        return Ok((None, refused));
     }
     let needed = |name: &str| {
         let value = var(name).filter(|value| !value.is_empty());
@@ -110,14 +118,26 @@ pub fn timers(var: impl Fn(&str) -> Option<String>) -> Result<Option<Timers>, St
     // On a developer's machine the storage is a stand-in at an address the client for the outside refuses.
     let public = var(SUPABASE).filter(|value| !value.is_empty());
     let here = public.as_deref().filter(|_| var(FAKE).is_some());
-    let storage = if jobs.contains(&Job::VideoGc) {
+    let files = || {
         let storage = Storage::new(&needed(SUPABASE)?, here, &needed(FILES_KEY)?);
-        Some(storage.map_err(|error| format!("{FILES_KEY}: {error}"))?)
-    } else {
-        None
+        storage.map_err(|error| format!("{FILES_KEY}: {error}"))
     };
+    let mut storage = None;
+    if jobs.contains(&Job::VideoGc) {
+        match files() {
+            Ok(files) => storage = Some(files),
+            Err(error) => {
+                jobs.remove(&Job::VideoGc);
+                refused.push(format!("video-gc: {error}"));
+            }
+        }
+    }
+    // Once more: that may have been the only one.
+    if jobs.is_empty() {
+        return Ok((None, refused));
+    }
     let config = Config::new(values);
-    Ok(Some(Timers {
+    let timers = Timers {
         jobs,
         secret: config.secret("CRON_SECRET"),
         storage,
@@ -127,15 +147,24 @@ pub fn timers(var: impl Fn(&str) -> Option<String>) -> Result<Option<Timers>, St
         },
         bridge: Bridge::new(&needed(NEXT)?, &needed(NEXT_SECRET)?)?,
         config: Arc::new(config),
-    }))
+    };
+    Ok((Some(timers), refused))
 }
 
-/// [`timers`], where a setting that is missing is an error in the log.
+/// [`timers`], where each job that is not here is an error in the log.
 pub(crate) fn or_none(var: impl Fn(&str) -> Option<String>) -> Option<Timers> {
-    timers(var).unwrap_or_else(|error| {
-        tracing::error!(%error, "no job is mounted");
-        None
-    })
+    match timers(var) {
+        Ok((timers, refused)) => {
+            for error in refused {
+                tracing::error!(%error, "a job is not mounted");
+            }
+            timers
+        }
+        Err(error) => {
+            tracing::error!(%error, "no job is mounted");
+            None
+        }
+    }
 }
 
 /// The numbers of a rehearsal, or a failure that says no more than a job's own.
@@ -151,10 +180,17 @@ fn said<T: Serialize, E: std::fmt::Display>(job: Job, answer: Result<T, E>) -> R
 
 fn rehearsal(job: Job) -> Router<Cx> {
     use eno_ai::routes::cron_warm_translations as warm;
+    use eno_imports::new_apple_night::rehearse_new_apple;
     use eno_listings::routes::{cron_price_stats, cron_video_gc};
     use eno_teachers::routes::cron_teacher_draft_retention as drafts;
 
     let (path, answer) = match job {
+        Job::NewApple => (
+            "/api/cron/new-apple/rehearsal",
+            only_get(async move |State(cx): State<Cx>| {
+                said(job, rehearse_new_apple(&cx, DbTime::now()).await)
+            }),
+        ),
         Job::PriceStats => (
             "/api/cron/price-stats/rehearsal",
             only_get(async move |State(cx): State<Cx>| {
@@ -189,6 +225,7 @@ fn rehearsal(job: Job) -> Router<Cx> {
 
 fn routes_of(job: Job) -> Router<Cx> {
     match job {
+        Job::NewApple => eno_imports::routes::cron_new_apple::routes(),
         Job::PriceStats => eno_listings::routes::cron_price_stats::routes(),
         Job::SchoolProofRetention => eno_schools::routes::cron_school_proof_retention::routes(),
         Job::TeacherDraftRetention => eno_teachers::routes::cron_teacher_draft_retention::routes(),
