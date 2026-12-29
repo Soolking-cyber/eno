@@ -311,6 +311,13 @@ async fn by_token(
                 "This connection has ended. Sign in again.",
             ));
         }
+    } else {
+        let living = key_lives(&grants.db, &token.key_id).await;
+        if !living.map_err(|error| ApiRefusal::unavailable(&error))? {
+            return Err(ApiRefusal::invalid_token(
+                "Invalid or expired access token.",
+            ));
+        }
     }
     let auth = ApiAuth {
         key_id: token.key_id,
@@ -360,6 +367,14 @@ async fn refuse_stranger(db: &Db, ip: &ClientIp, refusal: ApiRefusal) -> ApiRefu
     } else {
         ApiRefusal::rate_limited("Too many unauthenticated requests. Slow down.", rate)
     }
+}
+
+/// Whether the API key that bought a token still opens its shop: the same question [`by_key`] asks.
+async fn key_lives(db: &Db, id: &str) -> Result<bool, DbError> {
+    let lives = sqlx::query_scalar(
+        r#"SELECT EXISTS (SELECT 1 FROM "ApiKey" WHERE id = $1 AND "revokedAt" IS NULL AND "sellerId" <> '')"#,
+    );
+    Ok(lives.bind(id).fetch_one(db).await?)
 }
 
 /// Whether the grant behind the token of a sign-in still stands. One whose person may no longer connect is ended here, not only refused:

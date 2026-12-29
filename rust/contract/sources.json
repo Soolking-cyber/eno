@@ -104,14 +104,14 @@
  "/ads.txt": {"rust":"rust/crates/eno-pages/src/routes/ads_txt.rs","files":{"src/app/ads.txt/route.ts":"47b9ea247385e68d"}},
  "/app-ads.txt": {"rust":"rust/crates/eno-pages/src/routes/app_ads_txt.rs","files":{"src/app/app-ads.txt/route.ts":"d2220872d1690f07"}},
  "/openapi.json": {"rust":"rust/crates/eno-pages/src/routes/openapi_json.rs","files":{"src/app/openapi.json/route.ts":"3738cc54b46a4ab5"}},
- "/api/v1/openapi.json": {"rust":"rust/crates/eno-partner/src/routes/v1_openapi_json.rs","files":{"src/app/api/v1/openapi.json/route.ts":"5150b5d84dad12a5"}},
+ "/api/v1/openapi.json": {"rust":"rust/crates/eno-partner/src/routes/v1_openapi_json.rs","files":{"src/app/api/v1/openapi.json/route.ts":"4d7abfc368d95a8f"}},
  "/schemamap.xml": {"rust":"rust/crates/eno-pages/src/routes/schemamap_xml.rs","files":{"src/app/schemamap.xml/route.ts":"73d9c92a9694b5e6"}},
  "/app": {
   "rust": "rust/crates/eno-pages/src/routes/app.rs",
   "files": {"src/app/app/route.ts":"603654c04fccbb70","src/lib/app-store-links.ts":"c0fa6a1d9c69a9d7","src/lib/i18n/langs.ts":"e21609049055f5e8"}
  },
- "/auth.md": {"rust":"rust/crates/eno-agents/src/routes/md_auth.rs","files":{"src/app/md/auth/route.ts":"ab304a50159ec4ae"}},
- "/md/auth": {"rust":"rust/crates/eno-agents/src/routes/md_auth.rs","files":{"src/app/md/auth/route.ts":"ab304a50159ec4ae"}},
+ "/auth.md": {"rust":"rust/crates/eno-agents/src/routes/md_auth.rs","files":{"src/app/md/auth/route.ts":"6c4474ab77406775"}},
+ "/md/auth": {"rust":"rust/crates/eno-agents/src/routes/md_auth.rs","files":{"src/app/md/auth/route.ts":"6c4474ab77406775"}},
  "/pricing.md": {"rust":"rust/crates/eno-agents/src/routes/md_pricing.rs","files":{"src/app/md/pricing/route.ts":"a367e8978af5d30b"}},
  "/md/pricing": {"rust":"rust/crates/eno-agents/src/routes/md_pricing.rs","files":{"src/app/md/pricing/route.ts":"a367e8978af5d30b"}},
  "/api/native/promo-slides": {"rust":"rust/crates/eno-account/src/routes/native_promo_slides.rs","files":{"src/app/api/native/promo-slides/route.ts":"00ec410a46c0a791"}},
@@ -1046,7 +1046,7 @@
   "rust": "rust/crates/eno-partner/src/routes/v1_status.rs",
   "files": {
    "src/app/api/v1/status/route.ts": "be98ec18ce127967",
-   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/auth.ts": "99d823a7e8b26857",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/oauth.ts": "a76c2dd662628c75",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
@@ -1059,7 +1059,7 @@
   "files": {
    "src/app/api/v1/route.ts": "0506bb7162b861d2",
    "src/app/api/v1/status/route.ts": "be98ec18ce127967",
-   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/auth.ts": "99d823a7e8b26857",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/oauth.ts": "a76c2dd662628c75",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
@@ -1633,7 +1633,7 @@
   "rust": "rust/crates/eno-partner/src/routes/v1_shop.rs",
   "files": {
    "src/app/api/v1/shop/route.ts": "1ba63062b5dc9a44",
-   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/auth.ts": "99d823a7e8b26857",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
    "src/lib/client-ip.ts": "e54ba15f6bb97b52",
@@ -1644,7 +1644,7 @@
   "rust": "rust/crates/eno-partner/src/routes/v1_webhooks.rs",
   "files": {
    "src/app/api/v1/webhooks/route.ts": "896c95c1b1286a6f",
-   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/auth.ts": "99d823a7e8b26857",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
    "src/lib/client-ip.ts": "e54ba15f6bb97b52"
@@ -1654,7 +1654,7 @@
   "rust": "rust/crates/eno-partner/src/routes/v1_listings.rs",
   "files": {
    "src/app/api/v1/listings/route.ts": "a3edfaa4c3a8eb14",
-   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/auth.ts": "99d823a7e8b26857",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/pagination.ts": "55f51e28e954771b",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
@@ -1670,7 +1670,7 @@
   "rust": "rust/crates/eno-partner/src/routes/v1_listings_id.rs",
   "files": {
    "src/app/api/v1/listings/[id]/route.ts": "a6c800b471e3485b",
-   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/auth.ts": "99d823a7e8b26857",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/pagination.ts": "55f51e28e954771b",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
@@ -1688,7 +1688,7 @@
   "rust": "rust/crates/eno-partner/src/routes/v1_analytics_summary.rs",
   "files": {
    "src/app/api/v1/analytics/summary/route.ts": "a16a50927bd09137",
-   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/auth.ts": "99d823a7e8b26857",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
    "src/lib/client-ip.ts": "e54ba15f6bb97b52",
@@ -1699,7 +1699,7 @@
   "rust": "rust/crates/eno-partner/src/routes/v1_analytics_listings.rs",
   "files": {
    "src/app/api/v1/analytics/listings/route.ts": "5e3da71388aebbee",
-   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/auth.ts": "99d823a7e8b26857",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/pagination.ts": "55f51e28e954771b",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",
@@ -1717,7 +1717,7 @@
    "src/app/api/mcp/route.ts": "29c35e1eead23807",
    "src/app/api/mcp/search/tools.ts": "22b66b98b989e30b",
    "src/lib/affiliate-commission.ts": "a2cb30f0e47c5b3a",
-   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/auth.ts": "99d823a7e8b26857",
    "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
    "src/lib/api/publish-blocked-message.ts": "adeb1b629ef9fe09",
    "src/lib/api/respond.ts": "4786a0b4fbe439d3",

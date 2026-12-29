@@ -5,7 +5,8 @@ import { describe, expect, it, vi, beforeEach } from 'vitest'
  * is accepted at the MCP resource while the account may connect, and ends the moment it may not (2026-11-17).
  */
 const h = vi.hoisted(() => ({
-  grant: { revokedAt: null as Date | null, createdAt: new Date(), profileId: 'p1', sellerId: null as string | null },
+  down: false,
+  grant: { revokedAt: null, createdAt: new Date(), profileId: 'p1', sellerId: null } as { revokedAt: Date | null; createdAt: Date; profileId: string; sellerId: string | null } | null,
   profile: { accountType: 'personal', enforcementState: 'good_standing' } as { accountType: string; enforcementState: string } | null,
   revoked: 0,
 }))
@@ -15,7 +16,7 @@ vi.mock('@/lib/ratelimit', () => ({ rateLimit: async () => ({ success: true, lim
 vi.mock('@/lib/db', () => ({
   db: {
     apiKey: {
-      findUnique: async () => h.grant,
+      findUnique: async () => { if (h.down) throw new Error('down'); return h.grant },
       updateMany: async () => { h.revoked++; return { count: 1 } },
     },
     profile: { findUnique: async () => h.profile },
@@ -33,9 +34,31 @@ const tokenReq = () => new Request('https://eno.vn/api/mcp', {
 })
 
 beforeEach(() => {
+  h.down = false
   h.grant = { revokedAt: null, createdAt: new Date(), profileId: 'p1', sellerId: null }
   h.profile = { accountType: 'personal', enforcementState: 'good_standing' }
   h.revoked = 0
+})
+
+describe('resolveApiKey — a token bought with an API key', () => {
+  const req = () => new Request('https://eno.vn/api/v1/listings', {
+    headers: { authorization: `Bearer ${issueAccessToken({ keyId: 'k1', sellerId: 's1', profileId: 'p1', scopes: ['listings:read'] }, now())}` },
+  })
+  it('works while its key does', async () => {
+    h.grant!.sellerId = 's1'
+    expect(await resolveApiKey(req(), 'listings:read')).toMatchObject({ ok: true, auth: { keyId: 'k1', sellerId: 's1' } })
+  })
+  it('ends with its key', async () => {
+    h.grant = { ...h.grant!, sellerId: 's1', revokedAt: new Date() }
+    const refused = { ok: false, status: 401, challenge: { error: 'invalid_token' } }
+    expect(await resolveApiKey(req(), 'listings:read')).toMatchObject(refused)
+    h.grant = null
+    expect(await resolveApiKey(req(), 'listings:read')).toMatchObject(refused)
+  })
+  it('is refused with 503 when the key cannot be asked for', async () => {
+    h.down = true
+    expect(await resolveApiKey(req(), 'listings:read')).toMatchObject({ ok: false, status: 503 })
+  })
 })
 
 describe('resolveApiKey — a person-only grant', () => {

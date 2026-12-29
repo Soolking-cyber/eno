@@ -109,8 +109,8 @@ export async function resolveApiKey(req: Request, requiredScope?: string, opts: 
   const m = /^Bearer\s+(.+)$/i.exec((req.headers.get('authorization') || '').trim())
   const raw = (m?.[1] || '').trim()
 
-  // OAuth2 access token (JWT from /api/v1/oauth/token) — stateless, no DB lookup. Scopes
-  // travel in the token; rate-limit keyed by the underlying key id (shared with the key).
+  // OAuth2 access token (JWT from /api/v1/oauth/token). Scopes travel in the token; the key behind it is looked up on
+  // every call. Rate-limit keyed by the underlying key id (shared with the key).
   if (raw && looksLikeAccessToken(raw)) {
     const tok = verifyAccessToken(raw, Math.floor(Date.now() / 1000))
     if (!tok) return { ok: false, status: 401, code: 'unauthorized', message: 'Invalid or expired access token.', challenge: { error: 'invalid_token' } }
@@ -137,6 +137,16 @@ export async function resolveApiKey(req: Request, requiredScope?: string, opts: 
         return { ok: false, status: 503, code: 'unavailable', message: 'Authentication is temporarily unavailable.' }
       }
       if (!live) return { ok: false, status: 401, code: 'unauthorized', message: 'This connection has ended. Sign in again.', challenge: { error: 'invalid_token' } }
+    } else {
+      // A token bought with an API key: it works while its key does.
+      let live = false
+      try {
+        const key = await db.apiKey.findUnique({ where: { id: tok.keyId }, select: { revokedAt: true, sellerId: true } })
+        live = !!key && !key.revokedAt && !!key.sellerId
+      } catch {
+        return { ok: false, status: 503, code: 'unavailable', message: 'Authentication is temporarily unavailable.' }
+      }
+      if (!live) return { ok: false, status: 401, code: 'unauthorized', message: 'Invalid or expired access token.', challenge: { error: 'invalid_token' } }
     }
     if (requiredScope && !tok.scopes.has(requiredScope)) {
       return { ok: false, status: 403, code: 'insufficient_scope', message: `This token is missing the "${requiredScope}" scope.`, challenge: { error: 'insufficient_scope', scope: requiredScope } }
