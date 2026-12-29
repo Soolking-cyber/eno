@@ -1628,6 +1628,224 @@
    "src/lib/listing-removed.ts": "9ca429e93861322a"
   }
  },
+ "/api/auth/native-config": {"rust":"rust/crates/eno-auth/src/routes/native_config.rs","files":{"src/app/api/auth/native-config/route.ts":"34d289eb627c734e"}},
+ "/api/auth/carry": {
+  "rust": "rust/crates/eno-auth/src/routes/carry.rs",
+  "files": {
+   "src/app/api/auth/carry/route.ts": "4ef6926a2b31a1bc",
+   "src/components/teachers/teacher-form-rules.ts": "8f55dc0bcf3a2ca1",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth/carry.ts": "40fa605c7909f11d"
+  }
+ },
+ "/api/auth/carry/take": {
+  "rust": "rust/crates/eno-auth/src/routes/carry_take.rs",
+  "files": {
+   "src/app/api/auth/carry/take/route.ts": "4f5c864563fae3ad",
+   "src/components/teachers/teacher-form-rules.ts": "8f55dc0bcf3a2ca1",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth/carry.ts": "40fa605c7909f11d"
+  }
+ },
+ "/api/auth/handoff/url": {
+  "rust": "rust/crates/eno-auth/src/routes/handoff_url.rs",
+  "files": {
+   "src/app/api/auth/handoff/url/route.ts": "07f23a11d2ee1579",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/auth/handoff.ts": "9265a161a51094a6",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347"
+  }
+ },
+ "/api/auth/handoff/open": {
+  "rust": "rust/crates/eno-auth/src/routes/handoff_open.rs",
+  "files": {
+   "src/app/api/auth/handoff/open/route.ts": "b128f0bfc9201703",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/auth-origin.ts": "3488b398affdb444",
+   "src/lib/auth/handoff-client.ts": "204d1d52d75f1431",
+   "src/lib/auth/handoff.ts": "9265a161a51094a6",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347"
+  }
+ },
+ "/api/auth/handoff/claim": {
+  "rust": "rust/crates/eno-auth/src/routes/handoff_claim.rs",
+  "files": {
+   "src/app/api/auth/handoff/claim/route.ts": "41e5be512277cf14",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/auth/handoff.ts": "9265a161a51094a6",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347"
+  }
+ },
+ "/api/auth/handoff/consent": {
+  "rust": "rust/crates/eno-auth/src/routes/handoff_consent.rs",
+  "files": {
+   "src/app/api/auth/handoff/consent/route.ts": "4bd17bd29f5bc8d8",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/auth/handoff.ts": "9265a161a51094a6",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347"
+  }
+ },
+ "/api/auth/handoff/redeem": {
+  "rust": "rust/crates/eno-auth/src/routes/handoff_redeem.rs",
+  "files": {
+   "src/app/api/auth/handoff/redeem/route.ts": "bce3c6a3c4f762d9",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/auth/handoff.ts": "9265a161a51094a6",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347"
+  }
+ },
+ "/api/auth/apple/nonce": {
+  "rust": "rust/crates/eno-auth/src/routes/apple_nonce.rs",
+  "files": {
+   "src/app/api/auth/apple/nonce/route.ts": "b3634d01519f6516",
+   "src/lib/apple-signin.ts": "45733c76b42ad545",
+   "src/lib/auth/apple-siwa.ts": "7a56544ff341a7b7",
+   "src/lib/auth/google-oauth.ts": "ef187731bf7d27ef",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347"
+  }
+ },
+ "/api/oauth/authorize": {
+  "rust": "rust/crates/eno-partner/src/routes/oauth_authorize.rs",
+  "files": {
+   "src/app/api/oauth/authorize/route.ts": "e4e26d38257879c1",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/oauth-grant.ts": "5c7bbf9aba9b85e0",
+   "src/lib/api/oauth-hosted-clients.ts": "5ff40cbda182ca0a",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/v1/oauth/token": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_oauth_token.rs",
+  "files": {
+   "src/app/api/v1/oauth/token/route.ts": "00f03793dd75752c",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/agent-auth.ts": "c17d2f9c830a47fb",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/oauth-grant.ts": "5c7bbf9aba9b85e0",
+   "src/lib/api/oauth-hosted-clients.ts": "5ff40cbda182ca0a",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/v1/oauth/revoke": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_oauth_revoke.rs",
+  "files": {
+   "src/app/api/v1/oauth/revoke/route.ts": "e69cdbd91c887f85",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/oauth-grant.ts": "5c7bbf9aba9b85e0",
+   "src/lib/api/oauth-hosted-clients.ts": "5ff40cbda182ca0a",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/agent/identity": {
+  "rust": "rust/crates/eno-partner/src/routes/agent_identity.rs",
+  "files": {
+   "src/app/api/agent/identity/http.ts": "307dcb81e78fd165",
+   "src/app/api/agent/identity/route.ts": "c5eacd50147e3f09",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/agent-auth.ts": "c17d2f9c830a47fb",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/oauth-grant.ts": "5c7bbf9aba9b85e0",
+   "src/lib/api/oauth-hosted-clients.ts": "5ff40cbda182ca0a",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/agent/identity/claim": {
+  "rust": "rust/crates/eno-partner/src/routes/agent_identity_claim.rs",
+  "files": {
+   "src/app/api/agent/identity/claim/route.ts": "6a1c8b8a0694a9ba",
+   "src/app/api/agent/identity/http.ts": "307dcb81e78fd165",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/agent-auth.ts": "c17d2f9c830a47fb",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/oauth-grant.ts": "5c7bbf9aba9b85e0",
+   "src/lib/api/oauth-hosted-clients.ts": "5ff40cbda182ca0a",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/agent/identity/claim/lookup": {
+  "rust": "rust/crates/eno-partner/src/routes/agent_identity_claim_lookup.rs",
+  "files": {
+   "src/app/api/agent/identity/claim/lookup/route.ts": "dae4c31538d204b7",
+   "src/app/api/agent/identity/http.ts": "307dcb81e78fd165",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/agent-auth.ts": "c17d2f9c830a47fb",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/oauth-grant.ts": "5c7bbf9aba9b85e0",
+   "src/lib/api/oauth-hosted-clients.ts": "5ff40cbda182ca0a",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/agent/identity/claim/complete": {
+  "rust": "rust/crates/eno-partner/src/routes/agent_identity_claim_complete.rs",
+  "files": {
+   "src/app/api/agent/identity/claim/complete/route.ts": "2965ae7089fd1744",
+   "src/app/api/agent/identity/http.ts": "307dcb81e78fd165",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/agent-auth.ts": "c17d2f9c830a47fb",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/oauth-grant.ts": "5c7bbf9aba9b85e0",
+   "src/lib/api/oauth-hosted-clients.ts": "5ff40cbda182ca0a",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/ssrf.ts": "160b06dcfcd29f4f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
  "/api/mcp": {
   "rust": "rust/crates/eno-agents/src/routes/mcp.rs",
   "files": {

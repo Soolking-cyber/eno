@@ -121,6 +121,20 @@ What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KE
 routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
 `scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.
 
+The steps of a sign-in that make no session have two switches of their own, and without one its routes are not mounted: `ENO_RS_SIGN_IN_HELPERS=on`
+(`native-config`, `sign-in-carry`, `handoff-url`, `handoff`, `apple-nonce`) and `ENO_RS_SIGN_IN_TOKENS=on` (`sign-in-tokens`). In this order:
+
+1. `scripts/rust-login-partner-keys.sql`, `scripts/rust-login-sign-in-helpers.sql` and `scripts/rust-login-grants.sql` as `postgres`, then `role.mjs --apply`.
+2. A Next that has `handoffPairKey()` (src/lib/auth/handoff.ts) must be the one that answers. The pairs an older one showed do not fit any more: they
+   live five minutes, and the visitor asks for a new one.
+3. `eno-rs-keys.py` on the server. It derives `ENO_RS_HANDOFF_PAIR_KEY`, `ENO_RS_ACCESS_TOKEN_KEY` and `ENO_RS_GRANT_KEY` from the secrets of the running Next
+   container and writes them to the settings file; it shows none. Each is good for its one purpose. ⛔ The secrets themselves never go into that file.
+   When one of them changes in Next, run it again and restart Rust.
+4. Both switches also need `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; the tokens `ENO_NEXT_URL` and
+   `ENO_INTERNAL_SECRET` too. As Next has them, absent there, absent here: `APPLE_SIWA_BUNDLE_ID`, `NEXT_PUBLIC_APPLE_SIGNIN`, `SUPABASE_INTERNAL_FETCH`.
+
+`on` tries neither the keys nor the rights: ask the container itself for one hand-off and one token of a test account first.
+
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.
 

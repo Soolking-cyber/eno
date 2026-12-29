@@ -622,6 +622,58 @@ probe = "/api/v1/analytics/summary"
 probe_status = 401
 probe_has = 'Invalid or revoked API key'
 
+# --- Steps of a sign-in that make no session (crates/eno-server/src/sign_in.rs) ---
+# In the container with ENO_RS_SIGN_IN_HELPERS=on, the last one with ENO_RS_SIGN_IN_TOKENS=on, and with the keys that eno-rs-keys.py derives. What
+# begins at one server ends at the other. No GET here spends anything. /auth/callback, which parks the code of a hand-off, stays with Next.
+[[group]]
+name = "native-config"
+owner = "sign-in"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/auth/native-config"]
+probe = "/api/auth/native-config"
+probe_has = '^\{"url":"https://[^"]+","anonKey":"[^"]+"\}$'
+
+# The first answers of a teacher's form, from the app's browser to the phone's own.
+[[group]]
+name = "sign-in-carry"
+owner = "sign-in"
+on = false
+methods = ["POST"]
+paths = ["/api/auth/carry", "/api/auth/carry/take"]
+
+# Google's sign-in for an app whose browser Google refuses. The GET says where the browser goes, as often as it asks.
+[[group]]
+name = "handoff-url"
+owner = "sign-in"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/auth/handoff/url"]
+probe = "/api/auth/handoff/url"
+probe_has = '^\{"ready":false\}$'
+
+[[group]]
+name = "handoff"
+owner = "sign-in"
+on = false
+methods = ["POST"]
+paths = ["/api/auth/handoff/open", "/api/auth/handoff/claim", "/api/auth/handoff/consent", "/api/auth/handoff/redeem"]
+
+[[group]]
+name = "apple-nonce"
+owner = "sign-in"
+on = false
+methods = ["POST"]
+paths = ["/api/auth/apple/nonce"]
+
+# The tokens of apps and agents, all of them together: they share one table and the key of the tickets. The consent pages stay with Next.
+[[group]]
+name = "sign-in-tokens"
+owner = "sign-in"
+on = false
+methods = ["POST"]
+paths = ["/api/oauth/authorize", "/api/v1/oauth/token", "/api/v1/oauth/revoke", "/api/agent/identity", "/api/agent/identity/claim", "/api/agent/identity/claim/lookup", "/api/agent/identity/claim/complete"]
+
 # The MCP servers. Their tool lists are registered with OpenAI, Google and others: names, texts, schemas and addresses stay as they are.
 # Rust answers the protocol, the search tools and, with ENO_RS_PARTNER_KEYS, what an API key reads of its shop. It hands on to Next
 # (crates/eno-server/src/mcp_split.rs): access tokens, every tool that saves, the chats, the ads, and `search_docs` and `get_doc`, whose
