@@ -1252,6 +1252,7 @@ dependencies = [
  "eno-session",
  "eno-teachers",
  "eno-trust",
+ "http-body-util",
  "js-compat",
  "serde",
  "serde_json",

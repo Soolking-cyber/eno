@@ -88,6 +88,13 @@ functions = [
   "reportable_help_text(text, boolean)",
   "report_to_appeal(text)",
   "appeal_report(text, uuid, text, text)",
+  # Who calls with an API key, and what that key reads about its shop (scripts/rust-login-partner-keys.sql): the login has no right on the
+  # keys, the shop's number or the webhooks. A key is found by the hash of what the caller showed. `api_key_used` writes the one column that
+  # the shop's owner sees as "last used".
+  "api_key_caller(text)",
+  "api_key_used(text)",
+  "shop_of_key(text)",
+  "webhooks_of_key(text)",
   # Uploads (scripts/rust-login-uploads.sql): a new photo goes on the list of files to delete, and off it when the visitor is told of it. No
   # right on that list itself.
   # The rest of what an upload asks is above: the counters, the shared table, Seller, Handle, desk_seller_ids(), people_with_address() and

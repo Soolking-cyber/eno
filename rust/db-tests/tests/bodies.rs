@@ -56,6 +56,7 @@ async fn no_route_reads_a_body_without_end() {
     let more = [
         ("ENO_RS_COUNT_BEACONS", "true"),
         ("ENO_RS_FILES_KEY", "files"),
+        ("ENO_RS_PARTNER_KEYS", "on"),
         ("ANTHROPIC_API_KEY", "nobody asks"),
         ("ENO_PHOTO_HELPER", helper.to_str().expect("its path")),
     ];
@@ -94,6 +95,9 @@ async fn no_route_reads_a_body_without_end() {
                 "/api/translate" => 1 << 20,
                 // It keeps nothing of a body that is no form; tests/uploads.rs has the forms.
                 "/api/upload" => SENT,
+                // Read to its end for Next, and not kept.
+                "/api/mcp" => 10 << 20,
+                "/api/mcp/search" => 128 * 1024,
                 _ => JSON_BODY_CAP,
             };
             let read = read.load(Ordering::Relaxed);

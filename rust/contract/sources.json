@@ -1548,6 +1548,153 @@
    "src/lib/user-blocks.ts": "8ee304bd440258d4"
   }
  },
+ "/api/v1/sandbox/openapi.json": {"rust":"rust/crates/eno-partner/src/routes/v1_sandbox_openapi_json.rs","files":{"src/app/api/v1/sandbox/openapi.json/route.ts":"232e4becc989827e"}},
+ "/api/v1/shop": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_shop.rs",
+  "files": {
+   "src/app/api/v1/shop/route.ts": "1ba63062b5dc9a44",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/storefront-gone.ts": "b6f62f083726cd62"
+  }
+ },
+ "/api/v1/webhooks": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_webhooks.rs",
+  "files": {
+   "src/app/api/v1/webhooks/route.ts": "896c95c1b1286a6f",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52"
+  }
+ },
+ "/api/v1/listings": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_listings.rs",
+  "files": {
+   "src/app/api/v1/listings/route.ts": "a3edfaa4c3a8eb14",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/pagination.ts": "55f51e28e954771b",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/listing-removed.ts": "9ca429e93861322a",
+   "src/lib/price-unit.ts": "ceb0a3ad89cdbef9",
+   "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
+   "src/lib/stale.ts": "f030b7814034affd",
+   "src/lib/storefront-avatar.ts": "e36ba53aaaab1f6b"
+  }
+ },
+ "/api/v1/listings/{id}": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_listings_id.rs",
+  "files": {
+   "src/app/api/v1/listings/[id]/route.ts": "a6c800b471e3485b",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/pagination.ts": "55f51e28e954771b",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/listing-removed.ts": "9ca429e93861322a",
+   "src/lib/price-unit.ts": "ceb0a3ad89cdbef9",
+   "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
+   "src/lib/stale.ts": "f030b7814034affd",
+   "src/lib/storefront-avatar.ts": "e36ba53aaaab1f6b"
+  }
+ },
+ "/api/v1/listings/bulk": {"rust":"rust/crates/eno-server/src/partner_reads.rs","files":{"src/app/api/v1/listings/bulk/route.ts":"28fb38b5a2082d83"}},
+ "/api/v1/listings/sync": {"rust":"rust/crates/eno-server/src/partner_reads.rs","files":{"src/app/api/v1/listings/sync/route.ts":"862a75392188960b"}},
+ "/api/v1/analytics/summary": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_analytics_summary.rs",
+  "files": {
+   "src/app/api/v1/analytics/summary/route.ts": "a16a50927bd09137",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/listing-removed.ts": "9ca429e93861322a"
+  }
+ },
+ "/api/v1/analytics/listings": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_analytics_listings.rs",
+  "files": {
+   "src/app/api/v1/analytics/listings/route.ts": "5e3da71388aebbee",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/pagination.ts": "55f51e28e954771b",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/listing-analytics.ts": "addd19c829c98a09",
+   "src/lib/listing-removed.ts": "9ca429e93861322a"
+  }
+ },
+ "/api/mcp": {
+  "rust": "rust/crates/eno-agents/src/routes/mcp.rs",
+  "files": {
+   "src/app/[lang]/listings/[id]/(pdp)/get-listing.ts": "b7525e1256de7367",
+   "src/app/api/listings/feed-payload.ts": "84242d7b8fedc9fd",
+   "src/app/api/listings/feed-query.ts": "25dc76f80a716503",
+   "src/app/api/mcp/route.ts": "29c35e1eead23807",
+   "src/app/api/mcp/search/tools.ts": "22b66b98b989e30b",
+   "src/lib/affiliate-commission.ts": "a2cb30f0e47c5b3a",
+   "src/lib/api/auth.ts": "eaccf60759e66e72",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/publish-blocked-message.ts": "adeb1b629ef9fe09",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/detect-lang.ts": "ceb5498076f42a7b",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6",
+   "src/lib/goplus-listing.ts": "5ffb0a9880f3b229",
+   "src/lib/listing-analytics.ts": "addd19c829c98a09",
+   "src/lib/listing-removed.ts": "9ca429e93861322a",
+   "src/lib/mcp-registry.ts": "b55197f8901de082",
+   "src/lib/mcp/all-tools.ts": "1858550f1325a2f9",
+   "src/lib/mcp/apps.ts": "5dfe59e2eda53847",
+   "src/lib/mcp/arg-names.ts": "4afc18cd45e69e9c",
+   "src/lib/mcp/modern.ts": "3da1c1521925a61a",
+   "src/lib/mcp/read-capped.ts": "b0af3b1eb0642e45",
+   "src/lib/mcp/skills.ts": "f3b31b4a9257b1a7",
+   "src/lib/mcp/surfaces.ts": "d59700d0f6d7265a",
+   "src/lib/mcp/tool-types.ts": "2a864df15c5b094c",
+   "src/lib/mcp/tools.ts": "4f610116622af180",
+   "src/lib/price-unit.ts": "ceb0a3ad89cdbef9",
+   "src/lib/rental-facts.ts": "804d95c9c8817860",
+   "src/lib/search-match.ts": "e0c4c047b910648c",
+   "src/lib/search-synonyms.ts": "688ada52efe1bdb6",
+   "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
+   "src/lib/storefront-gone.ts": "b6f62f083726cd62",
+   "src/lib/strip-md.ts": "da9fa9cd293d1f66",
+   "src/lib/vehicle-rental-listing.ts": "9eb31dc223f4b25b"
+  }
+ },
+ "/api/mcp/search": {
+  "rust": "rust/crates/eno-agents/src/routes/mcp_search.rs",
+  "files": {
+   "src/app/[lang]/listings/[id]/(pdp)/get-listing.ts": "b7525e1256de7367",
+   "src/app/api/listings/feed-payload.ts": "84242d7b8fedc9fd",
+   "src/app/api/listings/feed-query.ts": "25dc76f80a716503",
+   "src/app/api/mcp/search/route.ts": "28cda65f1c920d9f",
+   "src/app/api/mcp/search/tools.ts": "22b66b98b989e30b",
+   "src/lib/affiliate-commission.ts": "a2cb30f0e47c5b3a",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/detect-lang.ts": "ceb5498076f42a7b",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6",
+   "src/lib/goplus-listing.ts": "5ffb0a9880f3b229",
+   "src/lib/mcp/apps.ts": "5dfe59e2eda53847",
+   "src/lib/mcp/read-capped.ts": "b0af3b1eb0642e45",
+   "src/lib/price-unit.ts": "ceb0a3ad89cdbef9",
+   "src/lib/rental-facts.ts": "804d95c9c8817860",
+   "src/lib/search-match.ts": "e0c4c047b910648c",
+   "src/lib/search-synonyms.ts": "688ada52efe1bdb6",
+   "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
+   "src/lib/strip-md.ts": "da9fa9cd293d1f66",
+   "src/lib/vehicle-rental-listing.ts": "9eb31dc223f4b25b"
+  }
+ },
  "/api/upload": {
   "rust": "rust/crates/eno-account/src/routes/upload.rs",
   "files": {
