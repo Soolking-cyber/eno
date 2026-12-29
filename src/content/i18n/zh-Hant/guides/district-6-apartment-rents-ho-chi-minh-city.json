@@ -1,11 +1,11 @@
 {
- "source": "e271de7de618b16a",
+ "source": "f2d4aa97d91dbd2d",
  "strings": {
   "District 6 apartment rent: median and per m² (2026)": "第6郡公寓租金：中位數與每平方公尺租金（2026）",
   "District 6, HCMC apartment asking rents from the eno.vn Rent Index on 8 December 2026: median, middle half, studios and per m², against the city.": "胡志明市第6郡公寓招租價格，依 eno.vn 租金指數於2026年12月8日的數據，涵蓋中位數、中間半數區間、套房及每平方公尺租金，並與全市比較。",
   "Apartment rents in District 6, Ho Chi Minh City: the median, studios and rent per m²": "胡志明市第6郡的公寓租金：中位數、套房與每平方公尺租金",
   "Rents by district": "依郡區劃分的租金",
-  "On 8 December 2026, the median asking rent for an apartment in District 6, Ho Chi Minh City, was about 12% below the city-wide median, according to the eno.vn Rent Index, from 28 listings. Studios made up 21 of those 28 listings, and the District 6 studio median was the same as the city studio median. These are asking prices on live eno.vn listings, recalculated daily, not signed leases. The District 6 rentals page on eno.vn shows the same medians as they stand today.": "2026年12月8日，根據 eno.vn 租金指數，依據28筆刊登資料，胡志明市6區公寓的租金開價中位數比全市中位數低約12%。其中套房佔這28筆中的21筆，6區套房的中位數與全市套房中位數相同。這些是 eno.vn 上刊登中的實際開價，每日重新計算，並非已簽署的租約。eno.vn 的6區租屋頁面顯示目前相同的中位數。",
+  "Apartment rent in District 6 is about 12% below the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 8 December 2026 (28 listings). Studios made up 21 of those 28 listings, and the District 6 studio median was the same as the city studio median. These are asking prices on live eno.vn listings, recalculated daily, not signed leases. The District 6 rentals page on eno.vn shows the same medians as they stand today.": "6區公寓租金比胡志明市整體市場的中位數低約12%，依據為2026年12月8日 eno.vn 租金指數的開價（28筆刊登）。其中套房佔這28筆中的21筆，6區套房的中位數與全市套房中位數相同。這些是 eno.vn 上刊登中的實際開價，每日重新計算，並非已簽署的租約。eno.vn 的6區租屋頁面會顯示這些中位數今日的最新數值。",
   "On 8 December 2026, the [eno.vn Rent Index](/hcmc-rent-index) put the median District 6 apartment at **{{vnd:4850000}} a month**, with a middle half of {{vnd:4200000-6975000}}, from 28 listings.": "2026年12月8日，[eno.vn 租金指數](/hcmc-rent-index)顯示第6郡公寓的中位數為每月**{{vnd:4850000}}**，中間半數區間為{{vnd:4200000-6975000}}，共28筆刊登。",
   "On 8 December 2026, the District 6 studio median was {{vnd:4500000}} a month from 21 listings. That was the same as the city-wide studio median that day.": "2026年12月8日，第6郡套房的中位數為每月{{vnd:4500000}}，共21筆刊登。當日這與全市套房中位數相同。",
   "On 8 December 2026, the median District 6 apartment asked {{vnd:250000}} per m² a month, the same as the city-wide apartment median.": "2026年12月8日，第6郡公寓的中位數招租價格為每平方公尺每月{{vnd:250000}}，與全市公寓中位數相同。",

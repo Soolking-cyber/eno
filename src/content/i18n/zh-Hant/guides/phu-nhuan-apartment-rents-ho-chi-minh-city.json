@@ -1,11 +1,11 @@
 {
- "source": "d1d0732321f654c8",
+ "source": "9308f912f7653e75",
  "strings": {
   "Phu Nhuan apartment rent: medians by type (Dec 2026)": "Phu Nhuan 公寓租金：2026年12月各房型中位數",
   "Phu Nhuan apartment asking rents from the eno.vn Rent Index on 9 December 2026: median, studio, 1- and 2-bedroom, per m², and how they compare with the city.": "2026年12月9日 eno.vn 租金指數中，富潤區公寓的掛牌租金：中位數、套房、1房與2房，以及每平方公尺租金，並與全市比較。",
   "Apartment rent in Phu Nhuan, Ho Chi Minh City: median, studio to 2-bedroom and per m²": "越南胡志明市富潤區公寓租金：中位數、套房至2房與每平方公尺租金",
   "Rents by district": "依行政區分的租金",
-  "On 9 December 2026, the eno.vn Rent Index put the median asking rent for an apartment in Phu Nhuan about 27% above the Ho Chi Minh City median, from 197 listings. Studios made up 145 of those listings and asked about 42% more than the city's studio median. One- and two-bedroom apartments in Phu Nhuan asked less than the city medians for those sizes. These are asking prices on eno.vn listings, not signed leases.": "2026年12月9日，eno.vn 租金指數顯示，Phu Nhuan 公寓的開價租金中位數比胡志明市中位數高出約27%，依據197筆房源。套房有145筆房源，開價比全市套房中位數高出約42%。Phu Nhuan 的一房與兩房公寓開價則低於全市同房型的中位數。這些是 eno.vn 房源的開價，而非已簽訂的租約。",
+  "Apartment rent in Phu Nhuan is about 27% above the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 9 December 2026 (197 listings). Studios made up 145 of those listings and asked about 42% more than the city's studio median. One- and two-bedroom apartments in Phu Nhuan asked less than the city medians for those sizes. These are asking prices on eno.vn listings, not signed leases.": "Phu Nhuan 公寓租金比胡志明市整體市場的中位數高出約27%，依據為2026年12月9日 eno.vn 租金指數的開價（197筆房源）。套房有145筆房源，開價比全市套房中位數高出約42%。Phu Nhuan 的一房與兩房公寓開價則低於全市同房型的中位數。這些是 eno.vn 房源的開價，而非已簽訂的租約。",
   "On 9 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index), the median asking rent for a Phu Nhuan apartment was {{vnd:7000000}} a month (197 listings), against {{vnd:5500000}} for the whole city (4,253 listings).": "根據[eno.vn 租金指數](/hcmc-rent-index)，2026年12月9日 Phu Nhuan 公寓的開價租金中位數為每月{{vnd:7000000}}（197筆房源），全市則為每月{{vnd:5500000}}（4,253筆房源）。",
   "On 9 December 2026, Phu Nhuan's medians were {{vnd:6400000}} for a studio (145 listings), {{vnd:7500000}} for a one-bedroom (25) and {{vnd:9000000}} for a two-bedroom (25), according to the [eno.vn Rent Index](/hcmc-rent-index).": "根據[eno.vn 租金指數](/hcmc-rent-index)，2026年12月9日 Phu Nhuan 的中位數為：套房{{vnd:6400000}}（145筆房源）、一房{{vnd:7500000}}（25筆）、兩房{{vnd:9000000}}（25筆）。",
   "On 9 December 2026 the index had no Phu Nhuan apartment with three or more bedrooms, so it gives no figure for that size here.": "2026年12月9日，指數中沒有 Phu Nhuan 三房以上的公寓，因此本文不提供該房型的數字。",

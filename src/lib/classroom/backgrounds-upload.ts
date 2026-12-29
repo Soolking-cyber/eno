@@ -4,6 +4,7 @@ import { ThinkingLevel, Type, type GoogleGenAI } from '@google/genai'
 import { db } from '@/lib/db'
 import { GEMINI_MODEL } from '@/lib/gemini'
 import { FLASH_LITE_MODEL } from '@/lib/gemini-model'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 import { getSharp } from '@/lib/sharp-lazy'
 import { backgroundImage, backgroundThumb, uploadedRoomUrl, type Background } from './backgrounds'
 import { parseTraits } from './persona'
@@ -31,6 +32,7 @@ export type PreparedBackground = { image: Buffer; thumb: Buffer; check: Buffer }
 
 /** The upload → the stored picture, its thumbnail, and the JPEG the check reads (all the same crop). Throws on non-images. */
 export async function prepareBackground(bytes: Buffer): Promise<PreparedBackground> {
+  if (hasTooManyScans(bytes)) throw new Error('jpeg_too_many_scans')
   const sharp = await getSharp()
   // One decode, rotated by its EXIF, cropped to the screen's shape around what the picture is about.
   const cropped = await sharp(bytes, { failOn: 'error', limitInputPixels: 40_000_000 })
