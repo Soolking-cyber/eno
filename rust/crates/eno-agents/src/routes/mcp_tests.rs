@@ -98,6 +98,7 @@ impl Tools for Fake {
         &self,
         _: &Cx,
         _: &str,
+        _: &str,
         (name, args): Self::Args,
     ) -> Result<Value, PublicFailure> {
         match args["mode"].as_str() {

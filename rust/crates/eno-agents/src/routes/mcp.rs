@@ -97,7 +97,12 @@ pub(crate) struct ToolInfo {
 
 /// Why a search or docs tool gave no answer.
 pub(crate) enum PublicFailure {
-    Refused { code: &'static str, message: String },
+    Refused {
+        code: &'static str,
+        message: String,
+    },
+    /// Too many searches at this moment.
+    Busy,
     Internal(String),
 }
 
@@ -115,6 +120,7 @@ pub(crate) trait Tools: Clone + Send + Sync + 'static {
         &self,
         cx: &Cx,
         issuer: &str,
+        visitor: &str,
         args: Self::Args,
     ) -> impl Future<Output = Result<Value, PublicFailure>> + Send;
     fn find(&self, name: &str) -> Option<ToolInfo>;
@@ -567,20 +573,25 @@ impl<T: Tools> Call<T> {
                 .rate_limit(all, "all", global, minute)
                 .await
                 .success;
-        if !allowed {
+        let limited = || {
             let text = "Too many requests right now. Wait a minute and try again.";
-            return tool_error(id, "rate_limited", text, None);
+            tool_error(id, "rate_limited", text, None)
+        };
+        if !allowed {
+            return limited();
         }
         let failed = |why: &str| {
             tracing::error!(name, error = why, "[mcp] public tool error");
             tool_error(id, "internal_error", failure, None)
         };
-        match self.tools.call_public(&self.cx, &self.issuer, parsed).await {
+        let answer = self.tools.call_public(&self.cx, &self.issuer, &key, parsed);
+        match answer.await {
             Ok(found) => match answered(found) {
                 Some(object) => result(id, Value::Object(object)),
                 None => failed("the answer cannot be written"),
             },
             Err(PublicFailure::Refused { code, message }) => tool_error(id, code, &message, None),
+            Err(PublicFailure::Busy) => limited(),
             Err(PublicFailure::Internal(why)) => failed(&why),
         }
     }

@@ -58,9 +58,15 @@ impl Tools for Reads {
         parse_public(name, arguments)
     }
 
-    async fn call_public(&self, cx: &Cx, issuer: &str, args: Args) -> Result<Value, PublicFailure> {
+    async fn call_public(
+        &self,
+        cx: &Cx,
+        issuer: &str,
+        visitor: &str,
+        args: Args,
+    ) -> Result<Value, PublicFailure> {
         match args {
-            Args::Search(..) => call_public(&self.0, cx, issuer, args).await,
+            Args::Search(..) => call_public(&self.0, cx, issuer, visitor, args).await,
             _ => Err(PublicFailure::Internal(NOT_HERE.to_owned())),
         }
     }

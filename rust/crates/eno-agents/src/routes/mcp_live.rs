@@ -5,6 +5,7 @@ use std::sync::Arc;
 
 use eno_ai::import_photo_check;
 use eno_core::cx::Cx;
+use eno_guard::rate_key_for_ip;
 use eno_oauth::auth::ApiAuth;
 use eno_trust::{ai_moderation, media};
 use serde_json::{Map, Value};
@@ -146,6 +147,7 @@ pub(super) async fn call_public(
     deps: &SearchDeps,
     cx: &Cx,
     issuer: &str,
+    visitor: &str,
     args: Args,
 ) -> Result<Value, PublicFailure> {
     match args {
@@ -160,6 +162,12 @@ pub(super) async fn call_public(
         Args::Search(name, args) => {
             let found = match name.as_str() {
                 "search_listings" => {
+                    // An address, or `key:` and the id of the key, which stays one of a kind.
+                    let turn = deps.turns.enter(&rate_key_for_ip(visitor)).await;
+                    let Some(_place) = turn else {
+                        tracing::warn!("[mcp] a search got no turn");
+                        return Err(PublicFailure::Busy);
+                    };
                     let found = search_listings(deps, &args, Surface::Organic).await;
                     serde_json::to_value(found.map_err(search_failure)?)
                 }
@@ -199,8 +207,14 @@ impl<P: AdPixels> Tools for Live<P> {
         parse_public(name, arguments)
     }
 
-    async fn call_public(&self, cx: &Cx, issuer: &str, args: Args) -> Result<Value, PublicFailure> {
-        call_public(&self.0.search, cx, issuer, args).await
+    async fn call_public(
+        &self,
+        cx: &Cx,
+        issuer: &str,
+        visitor: &str,
+        args: Args,
+    ) -> Result<Value, PublicFailure> {
+        call_public(&self.0.search, cx, issuer, visitor, args).await
     }
 
     fn find(&self, name: &str) -> Option<ToolInfo> {
