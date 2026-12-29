@@ -127,6 +127,40 @@ mod tests {
         assert!(second.ends_with(&format!(r#"{{"to":"{to}"}}"#)));
     }
 
+    /// `src/app/api/internal/next-calls.test.ts` sends the same file through the proxy and the routes of Next.
+    #[tokio::test]
+    async fn every_call_is_the_one_that_next_is_tested_with() {
+        let calls = include_str!("../../../contract/fixtures/next-calls.json");
+        let calls: Vec<Value> = serde_json::from_str(calls).unwrap();
+        let (bridge, asked) = next(Some("HTTP/1.1 200 X\r\nContent-Length: 0\r\n\r\n"));
+        let row = "cm5a1b2c3d4e5f6g7h8i9j0k1";
+        let person = Uuid::from_u128(0x4000_8000_0000_0000_00b1);
+        bridge
+            .message_sent(row, "2026-01-02T03:04:05.006Z")
+            .await
+            .unwrap();
+        bridge.thread_begun(row).await.unwrap();
+        bridge.fixed_price_offer(person, row).await.unwrap();
+        bridge.sync_badge(person).await.unwrap();
+        let push = json!({ "title": "A", "body": "B", "url": format!("/messages/{row}"), "tag": format!("convo-{row}") });
+        bridge.push(person, push, json!({})).await.unwrap();
+        assert_eq!(calls.len(), 5);
+        for call in calls {
+            let got = asked.recv_timeout(Duration::from_secs(5)).unwrap();
+            let (head, body) = got.split_once("\r\n\r\n").unwrap();
+            let door = call["door"].as_str().unwrap();
+            assert!(
+                head.starts_with(&format!("POST /api/internal/{door} HTTP/1.1")),
+                "{head}"
+            );
+            assert!(
+                head.contains(&format!("x-eno-internal: {}", "s".repeat(32))),
+                "{head}"
+            );
+            assert_eq!(serde_json::from_str::<Value>(body).unwrap(), call["body"]);
+        }
+    }
+
     #[tokio::test]
     async fn a_push_without_an_answer_is_not_sent_again() {
         for answer in [None, Some("HTTP/1.1 503 X\r\nContent-Length: 0\r\n\r\n")] {

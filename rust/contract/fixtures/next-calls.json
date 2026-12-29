@@ -1,0 +1,14 @@
+[
+  { "door": "chat", "body": { "sent": "cm5a1b2c3d4e5f6g7h8i9j0k1", "before": "2026-01-02T03:04:05.006Z" } },
+  { "door": "chat", "body": { "began": "cm5a1b2c3d4e5f6g7h8i9j0k1" } },
+  { "door": "chat", "body": { "fixedPriceOfferBy": "00000000-0000-4000-8000-0000000000b1", "in": "cm5a1b2c3d4e5f6g7h8i9j0k1" } },
+  { "door": "push", "body": { "to": "00000000-0000-4000-8000-0000000000b1" } },
+  {
+    "door": "push",
+    "body": {
+      "to": "00000000-0000-4000-8000-0000000000b1",
+      "push": { "title": "A", "body": "B", "url": "/messages/cm5a1b2c3d4e5f6g7h8i9j0k1", "tag": "convo-cm5a1b2c3d4e5f6g7h8i9j0k1" },
+      "delivery": {}
+    }
+  }
+]
