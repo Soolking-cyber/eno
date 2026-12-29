@@ -648,7 +648,7 @@ paths = ["/api/conversations/{id}/offer"]
 [[group]]
 name = "saved-searches"
 owner = "group-j1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/saved-searches"]
 probe = "/api/saved-searches"
@@ -658,7 +658,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "saved-searches-write"
 owner = "group-j1"
-on = false
+on = true
 methods = ["POST", "PATCH", "DELETE"]
 paths = ["/api/saved-searches", "/api/saved-searches/{id}"]
 
@@ -666,7 +666,7 @@ paths = ["/api/saved-searches", "/api/saved-searches/{id}"]
 [[group]]
 name = "mail-switches"
 owner = "group-j1"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST"]
 paths = ["/api/profile/digest-prefs", "/api/profile/reminder-prefs"]
 probe = "/api/profile/digest-prefs"
@@ -677,7 +677,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "profile-language"
 owner = "group-j1"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/profile/locale"]
 
@@ -685,7 +685,7 @@ paths = ["/api/profile/locale"]
 [[group]]
 name = "push-browser"
 owner = "group-j1"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/push/subscribe", "/api/push/unsubscribe", "/api/push/subscription"]
 
@@ -693,7 +693,7 @@ paths = ["/api/push/subscribe", "/api/push/unsubscribe", "/api/push/subscription
 [[group]]
 name = "push-app"
 owner = "group-j1"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/push/native-subscribe", "/api/push/native-unsubscribe"]
 
