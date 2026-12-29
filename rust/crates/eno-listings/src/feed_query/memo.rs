@@ -13,6 +13,7 @@ use indexmap::IndexMap;
 use tokio::time::Instant;
 
 use super::FeedError;
+use crate::question::Mark;
 
 const TTL: Duration = Duration::from_secs(60);
 const MOST: usize = 500;
@@ -21,8 +22,8 @@ type Answer<T> = Shared<BoxFuture<'static, Result<T, FeedError>>>;
 
 struct Shelf<T> {
     /// The first is the next to go.
-    kept: IndexMap<ListingWhere, (Instant, T)>,
-    running: HashMap<ListingWhere, Answer<T>>,
+    kept: IndexMap<Mark, (Instant, T)>,
+    running: HashMap<Mark, Answer<T>>,
 }
 
 pub(super) struct Memo<T>(Arc<Mutex<Shelf<T>>>);
@@ -43,7 +44,7 @@ fn lock<T>(shelf: &Mutex<Shelf<T>>) -> MutexGuard<'_, Shelf<T>> {
 /// Takes the question out of the running ones, also when its task panics.
 struct Running<T> {
     shelf: Arc<Mutex<Shelf<T>>>,
-    key: ListingWhere,
+    key: Mark,
 }
 
 impl<T> Drop for Running<T> {
@@ -71,41 +72,40 @@ impl<T: Clone + Send + Sync + 'static> Memo<T> {
         renew: bool,
         read: impl Future<Output = Result<T, FeedError>> + Send + 'static,
     ) -> Answer<T> {
+        let key = Mark::of(key);
         let mut shelf = lock(&self.0);
-        if let Some((at, value)) = shelf.kept.get(key)
+        if let Some((at, value)) = shelf.kept.get(&key)
             && at.elapsed() < TTL
         {
             let (at, value) = (*at, value.clone());
             if renew {
-                shelf.kept.shift_remove(key);
-                shelf.kept.insert(key.clone(), (at, value.clone()));
+                shelf.kept.shift_remove(&key);
+                shelf.kept.insert(key, (at, value.clone()));
             }
             return async move { Ok(value) }.boxed().shared();
         }
-        if let Some(running) = shelf.running.get(key) {
+        if let Some(running) = shelf.running.get(&key) {
             return running.clone();
         }
-        let (mine, asked) = (Arc::clone(&self.0), key.clone());
+        let mine = Arc::clone(&self.0);
         // A task of its own: a visitor who goes away does not stop it for the others.
         let task = tokio::spawn(async move {
-            let running = Running {
-                shelf: mine,
-                key: asked,
-            };
+            let running = Running { shelf: mine, key };
             let value = read.await?;
             let mut shelf = lock(&running.shelf);
             shelf.kept.shift_remove(&running.key);
+            shelf.kept.retain(|_, (at, _)| at.elapsed() < TTL);
             if shelf.kept.len() >= MOST {
                 shelf.kept.shift_remove_index(0);
             }
             let new = (Instant::now(), value.clone());
-            shelf.kept.insert(running.key.clone(), new);
+            shelf.kept.insert(running.key, new);
             drop(shelf);
             Ok(value)
         });
         let answer = async move { task.await.unwrap_or(Err(FeedError::Stopped)) };
         let answer = answer.boxed().shared();
-        shelf.running.insert(key.clone(), answer.clone());
+        shelf.running.insert(key, answer.clone());
         answer
     }
 }
@@ -171,5 +171,16 @@ mod tests {
         assert_eq!(me.queries(), 0);
         me.ask(2, false).await.unwrap();
         assert_eq!(me.queries(), 1);
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn an_old_answer_goes_with_the_next_new_one() {
+        let me = Asked(Memo::default(), Arc::default());
+        for n in 0..5 {
+            me.ask(n, false).await.unwrap();
+        }
+        tokio::time::advance(TTL).await;
+        me.ask(5, false).await.unwrap();
+        assert_eq!(lock(&me.0.0).kept.len(), 1);
     }
 }
