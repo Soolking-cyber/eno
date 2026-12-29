@@ -92,6 +92,21 @@ describe('VndInput — the ₫ unit ladder', () => {
   })
 })
 
+describe('VndInput — a unit button on an empty field', () => {
+  it('puts the cursor in the field, changes nothing, and is never a dead button', () => {
+    expect(markup('')).not.toContain('disabled=""')
+    const emitted: string[] = []
+    let focused = 0
+    const field = { querySelector: () => ({ focus: () => { focused += 1 } }) }
+    const clicks: Array<(e: unknown) => void> = []
+    collectClicks(VndInput({ value: '', onChange: (d) => emitted.push(d) }), clicks as Array<() => void>)
+    expect(clicks).toHaveLength(3)
+    for (const click of clicks) click({ currentTarget: { closest: (q: string) => (q === '[data-vnd]' ? field : null) } })
+    expect(focused).toBe(3)
+    expect(emitted).toEqual([])
+  })
+})
+
 describe('VndInput — the ladder stops where the caller says', () => {
   it('drops tỷ when maxFactor is triệu, and multiplies by the other two exactly', () => {
     const html = markup('115', { maxFactor: 1_000_000 })
