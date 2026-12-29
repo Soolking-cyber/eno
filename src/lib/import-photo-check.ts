@@ -24,6 +24,7 @@
  * is 'undecodable' — never assumed fine.
  */
 import { hammingHex, SAME_ANGLE_THRESHOLD } from './image-hash-url'
+import { hasTooManyScans } from './jpeg-scans'
 import { markWindowOf, PHOTO_INPUT_PIXELS, type MarkWindow } from './import-photo-mark'
 
 export type ImageVerdict = 'ok' | 'placeholder' | 'tooSmall' | 'undecodable'
@@ -159,6 +160,7 @@ async function hostDHash(sharp: typeof import('sharp').default, buf: Buffer, edg
  * flatnessOf never sees fewer than three from a decodable image.)
  */
 export async function measureImage(buf: Buffer, opts: { hostEdge?: number; markWindow?: boolean } = {}): Promise<ImageMeasure | null> {
+  if (hasTooManyScans(buf)) return null
   try {
     const sharp = (await import('sharp')).default
     const lim = { limitInputPixels: PHOTO_INPUT_PIXELS }

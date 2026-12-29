@@ -1,5 +1,6 @@
 import 'server-only'
 import sharp from 'sharp'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 import { MAX_INTAKE_BYTES, normalizeVisaImage, VISA_MIN_DIMENSIONS } from '@/lib/visa/image-normalization'
 
 // ── SELLER KYC IMAGES: A WRAPPER, NEVER A FORK ──────────────────────────────────────────────────
@@ -117,6 +118,7 @@ export class KycImageError extends Error {
  */
 export async function normalizeKycImage(input: Buffer, kind: KycImageKind): Promise<KycNormalizeResult> {
   if (!input.length || input.length > KYC_MAX_INTAKE_BYTES) throw new KycImageError('image_size_invalid')
+  if (hasTooManyScans(input)) throw new KycImageError('image_decode_failed')
 
   let width = 0
   let height = 0
