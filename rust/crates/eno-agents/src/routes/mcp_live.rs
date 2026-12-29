@@ -9,6 +9,7 @@ use eno_guard::rate_key_for_ip;
 use eno_oauth::auth::ApiAuth;
 use eno_trust::{ai_moderation, media};
 use serde_json::{Map, Value};
+use tokio::time::timeout;
 
 use super::{Public, PublicFailure, ToolInfo, Tools};
 use crate::{
@@ -18,7 +19,7 @@ use crate::{
     mcp_docs_tools::DocsTool,
     mcp_messaging_tools::{self, call_messaging_tool, messaging_tools, parse_messaging_args},
     mcp_search_tools::{
-        SearchDeps, SearchError, Surface, get_listing_details, list_categories,
+        SEARCH_LIMIT, SearchDeps, SearchError, Surface, get_listing_details, list_categories,
         parse_args as parse_search_args, search_listings, search_tool_descriptors,
     },
     mcp_tool_types::{ToolAnswer, ToolFailure},
@@ -168,7 +169,11 @@ pub(super) async fn call_public(
                         tracing::warn!("[mcp] a search got no turn");
                         return Err(PublicFailure::Busy);
                     };
-                    let found = search_listings(deps, &args, Surface::Organic).await;
+                    let search = search_listings(deps, &args, Surface::Organic);
+                    let Ok(found) = timeout(SEARCH_LIMIT, search).await else {
+                        tracing::warn!("[mcp] a search took too long");
+                        return Err(PublicFailure::Busy);
+                    };
                     serde_json::to_value(found.map_err(search_failure)?)
                 }
                 "get_listing_details" => {
