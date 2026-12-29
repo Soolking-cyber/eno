@@ -6,7 +6,12 @@
 
 use std::{path::PathBuf, sync::Arc, time::Duration};
 
-use axum::{Router, middleware::from_fn_with_state};
+use axum::{
+    Router,
+    extract::Request,
+    middleware::{Next, from_fn, from_fn_with_state},
+    response::Response,
+};
 use eno_ads::serve::AdServe;
 use eno_agents::mcp_docs_tools::share_site_facts;
 use eno_agents::mcp_search_tools::SearchDeps;
@@ -126,17 +131,14 @@ impl Settings {
         let mut all = routes(facts).merge(status_reads());
         if desks {
             let mcp = mcp(&cx, scope.clone(), keys);
-            let shelves = Cx {
-                db: db.with_share(SHELF_PLACES),
+            let dear = Cx {
+                db: db.with_share(LISTING_PLACES).with_limit(STATEMENT),
                 ..cx.clone()
             };
-            let feeds = Cx {
-                db: db.with_share(FEED_PLACES),
-                ..cx.clone()
-            };
-            let reads = shelf_reads(shelves, scope.clone())
-                .merge(feed(feeds, scope))
-                .merge(listing_reads());
+            let reads = shelf_reads(dear.clone(), scope.clone())
+                .merge(feed(dear, scope))
+                .merge(listing_reads())
+                .layer(from_fn(in_time));
             let turns = Turns::new(EACH, WAIT);
             all = all.merge(reads.layer(from_fn_with_state(turns, in_turn)));
             all = all.merge(sitemaps_file::listing_files());
@@ -152,6 +154,16 @@ impl Settings {
         }
         Ok(Some(all.with_state(cx)))
     }
+}
+
+/// The usual 500 when the work takes longer than [`ANSWER`]; nginx hands an answer on, whatever its status.
+async fn in_time(request: Request, next: Next) -> Response {
+    let path = request.uri().path().to_owned();
+    let answer = tokio::time::timeout(ANSWER, next.run(request)).await;
+    answer.unwrap_or_else(|_| {
+        tracing::error!(path, "a read of listings took too long");
+        eno_guard::bare_500()
+    })
 }
 
 /// The feed, the building pins, which count what it finds, and the brands.
@@ -225,14 +237,18 @@ fn status_reads() -> Router<Cx> {
     Router::new().merge(v1::routes()).merge(v1_status::routes())
 }
 
-/// What the map, the shelves and the lists of models may hold of the pool together: nothing counts how often an address asks for them.
-const SHELF_PLACES: usize = 4;
-/// The same for the feed, the building pins and the brands. One new search asks up to six questions side by side.
-const FEED_PLACES: usize = 5;
+/// What the feed, the building pins, the brands, the map and the shelves may hold of the pool, all together: nothing counts how often an
+/// address asks for them, and one new search asks up to six questions side by side. The rest of the pool is there for everything else.
+const LISTING_PLACES: usize = 5;
+/// For one of their statements. The usual ones take a tenth of a second.
+const STATEMENT: Duration = Duration::from_secs(8);
+/// For the whole answer after the wait for a turn: with [`WAIT`] below the 15 s after which nginx would ask Next the same dear question again.
+/// Counts that were not finished are left out of a feed before that.
+const ANSWER: Duration = Duration::from_millis(9_500);
 /// Of one visitor at once, over all the reads of listings. A page opens up to six: with two at once its last part waited for the others, with
 /// three hardly any. An office or a mobile network is one address: they wait for each other for milliseconds.
 const EACH: usize = 3;
-/// Then Next answers. With the work itself it must stay below the 15 s after which nginx asks Next anyway.
+/// Then Next answers.
 const WAIT: Duration = Duration::from_secs(5);
 
 /// The map, the shelves of the home page and the models of a brand.

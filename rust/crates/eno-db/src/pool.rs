@@ -42,6 +42,8 @@ pub struct Db {
     long: Arc<Semaphore>,
     /// See [`Db::with_share`].
     share: Option<Arc<Semaphore>>,
+    /// See [`Db::with_limit`].
+    pub(crate) limit: Option<Duration>,
     /// How many wait at `long` now.
     queued: Arc<AtomicUsize>,
     tasks: TaskTracker,
@@ -79,6 +81,7 @@ impl Db {
                 config.max_connections.saturating_sub(1).max(1),
             )),
             share: None,
+            limit: None,
             queued: Arc::default(),
             tasks: TaskTracker::new(),
             stopping: CancellationToken::new(),
@@ -91,6 +94,16 @@ impl Db {
     pub fn with_share(&self, places: usize) -> Self {
         Self {
             share: Some(Arc::new(Semaphore::new(places))),
+            ..self.clone()
+        }
+    }
+
+    /// The same pool, where a page read ends after `limit` at the latest, the wait for a place included. Its connection is closed, and
+    /// Postgres stops the statement within the second in which it looks for its client.
+    #[must_use]
+    pub fn with_limit(&self, limit: Duration) -> Self {
+        Self {
+            limit: Some(limit),
             ..self.clone()
         }
     }

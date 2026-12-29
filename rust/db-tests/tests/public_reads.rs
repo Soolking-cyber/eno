@@ -8,7 +8,7 @@ mod common;
 use std::{
     io::Read,
     sync::atomic::{AtomicU16, Ordering},
-    time::Duration,
+    time::{Duration, Instant},
 };
 
 use axum::{
@@ -220,6 +220,55 @@ async fn one_visitor_has_three_at_once(app: &Router) {
     }
 }
 
+/// While nobody can read a listing, and three visitors ask all they may: the places left in the pool still answer others, no read waits
+/// longer than its limit, and what comes then is an answer, so that nginx does not ask Next the same.
+async fn dear_reads_leave_room_and_end(app: &Router) {
+    let mut owner = common::owner().await;
+    let mut held = owner.begin().await.expect("begin");
+    held.execute(r#"LOCK TABLE "Listing" IN ACCESS EXCLUSIVE MODE"#)
+        .await
+        .expect("lock");
+    let began = Instant::now();
+    let mut dear = Vec::new();
+    for ip in ["203.0.113.21", "203.0.113.22", "203.0.113.23"] {
+        for target in [
+            "/api/listings?q=dear",
+            "/api/listings/map?q=dear",
+            "/api/category-rails",
+        ] {
+            let request = Request::get(target)
+                .header("host", "eno.vn")
+                .header("x-eno-edge", "edge")
+                .header("cf-connecting-ip", ip)
+                .body(Body::empty())
+                .expect("request");
+            let app = app.clone();
+            dear.push(tokio::spawn(async move {
+                let answer = app.oneshot(request).await.expect("answer");
+                let status = answer.status().as_u16();
+                (
+                    status,
+                    to_bytes(answer.into_body(), usize::MAX).await.is_ok(),
+                )
+            }));
+        }
+    }
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    let other = Instant::now();
+    // It reads two other tables, and is no part of the share.
+    let band = "/api/price-guidance?category=electronics&subcategory=phones-tablets&brand=Ellbrand&model=phone&condition=used";
+    assert_eq!(ask(app, band, false).await.0, 200);
+    let took = other.elapsed();
+    assert!(took < Duration::from_secs(2), "{took:?}");
+    for one in dear {
+        let (status, whole) = one.await.expect("task");
+        assert!(status >= 500 && whole, "{status} {whole}");
+    }
+    let took = began.elapsed();
+    assert!(took < Duration::from_secs(11), "{took:?}");
+    held.rollback().await.expect("unlock");
+}
+
 #[tokio::test]
 async fn every_address_answers_with_the_rights_of_the_file() {
     seed().await;
@@ -297,6 +346,7 @@ async fn every_address_answers_with_the_rights_of_the_file() {
     feed(&app).await;
     each_right_is_needed(&app).await;
     one_visitor_has_three_at_once(&app).await;
+    dear_reads_leave_room_and_end(&app).await;
     each_right_of_the_feed_is_needed().await;
     places_and_listing_files(&app).await;
     a_view_is_counted_once(&app).await;

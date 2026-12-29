@@ -113,6 +113,30 @@ async fn a_share_leaves_places_to_the_others() {
 }
 
 #[tokio::test]
+async fn a_read_with_a_limit_ends_in_time_and_leaves_nothing_running() {
+    let db = common::service().await;
+    let started = Instant::now();
+    let slow = sqlx::query("SELECT pg_sleep(20)")
+        .execute(&db.with_limit(Duration::from_secs(1)))
+        .await;
+    assert!(slow.is_err());
+    assert!(started.elapsed() < Duration::from_secs(2));
+    tokio::time::sleep(Duration::from_secs(3)).await;
+    let running: i64 = sqlx::query_scalar(
+        "SELECT count(*) FROM pg_stat_activity WHERE state = 'active' AND query LIKE 'SELECT pg_sleep(20)%'",
+    )
+    .fetch_one(&mut common::owner().await)
+    .await
+    .expect("activity");
+    assert_eq!(running, 0);
+    // Without a limit it may take longer than that.
+    sqlx::query("SELECT pg_sleep(2)")
+        .execute(&db)
+        .await
+        .expect("read");
+}
+
+#[tokio::test]
 async fn several_locks_one_after_the_other_are_waited_for() {
     let db = common::service().await;
     let keys = [unique("a"), unique("b")];
