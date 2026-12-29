@@ -277,3 +277,11 @@ fn pages_as_typescript() {
     }
     d.done();
 }
+
+/// The function of the database that closes a late proof has the reason as text.
+#[test]
+fn a_late_proof_is_closed_with_the_same_words() {
+    let file = include_str!("../../../../scripts/rust-login-timers.sql");
+    let set = format!("\"rejectReason\" = '{}'", c::EXPIRED_PROOF_REASON);
+    assert!(file.contains(&set));
+}

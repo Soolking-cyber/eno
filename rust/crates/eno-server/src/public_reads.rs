@@ -3,9 +3,9 @@
 //! Without a database or without the edition of the site none of them is mounted, and then `eno-route.sh on` refuses their groups: an
 //! address here would only fail.
 
-use std::sync::Arc;
+use std::{sync::Arc, time::Duration};
 
-use axum::Router;
+use axum::{Router, middleware::from_fn_with_state};
 use eno_agents::mcp_docs_tools::share_site_facts;
 use eno_agents::mcp_search_tools::SearchDeps;
 use eno_base::edition::EditionConfig;
@@ -17,6 +17,7 @@ use eno_core::{
 };
 use eno_db::Db;
 use eno_fetch::Fetch;
+use eno_guard::{Turns, in_turn};
 use eno_listings::{feed_query::Feeds, routes::brands_slug_models, site_facts::SiteFactsCache};
 use eno_pages::routes::sitemaps_file;
 use eno_schools::routes::listings_map;
@@ -105,11 +106,15 @@ impl Settings {
         };
         let mut all = routes(facts).merge(status_reads());
         if desks {
-            all = all.merge(listing_reads());
-            all = all.merge(sitemaps_file::listing_files());
-            all = all.merge(brands_slug_models::routes(scope.clone()));
             all = all.merge(ask(&cx, scope.clone()));
-            all = all.merge(listings_map::routes(Feeds::new(&cx, scope)));
+            let shelves = Cx {
+                db: db.with_share(SHELF_PLACES),
+                ..cx.clone()
+            };
+            let reads = shelf_reads(shelves, scope).merge(listing_reads());
+            let turns = Turns::new(EACH, WAIT);
+            all = all.merge(reads.layer(from_fn_with_state(turns, in_turn)));
+            all = all.merge(sitemaps_file::listing_files());
         }
         if sign_in {
             all = all.merge(eno_auth::routes::providers::routes());
@@ -169,12 +174,30 @@ fn status_reads() -> Router<Cx> {
     Router::new().merge(v1::routes()).merge(v1_status::routes())
 }
 
-/// The rails of the home page and the typeahead. Each leaves out eno's own desks, and refuses when they cannot be found.
-fn listing_reads() -> Router<Cx> {
-    use eno_listings::routes::{category_rails, home_cards, recommendations, search_suggest};
+/// What the map, the shelves and the lists of models may hold of the pool together: nothing counts how often an address asks for them.
+const SHELF_PLACES: usize = 4;
+/// Of one visitor at once, over all the reads of listings. A page opens several, and an office or a mobile network is one address: they wait
+/// for each other for milliseconds.
+const EACH: usize = 2;
+/// Then Next answers. With the work itself it must stay below the 15 s after which nginx asks Next anyway.
+const WAIT: Duration = Duration::from_secs(5);
+
+/// The map, the shelves of the home page and the models of a brand.
+fn shelf_reads(cx: Cx, scope: EditionScope) -> Router<Cx> {
+    use eno_listings::routes::category_rails;
 
     Router::new()
         .merge(category_rails::routes())
+        .merge(brands_slug_models::routes(scope.clone()))
+        .merge(listings_map::routes(Feeds::new(&cx, scope)))
+        .with_state(cx)
+}
+
+/// The other cards of the home page and the typeahead. Each leaves out eno's own desks, and refuses when they cannot be found.
+fn listing_reads() -> Router<Cx> {
+    use eno_listings::routes::{home_cards, recommendations, search_suggest};
+
+    Router::new()
         .merge(home_cards::routes())
         .merge(recommendations::routes())
         .merge(search_suggest::routes())

@@ -14,6 +14,7 @@ use eno_session::admin::Own;
 use js_compat::{base64, json as js_json};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
+use sqlx::PgExecutor;
 use uuid::Uuid;
 
 use crate::profile::{
@@ -283,17 +284,20 @@ pub async fn delete_teacher_draft(
     })
 }
 
-/// The daily job: drafts nobody touched for [`TEACHER_DRAFT_RETENTION_DAYS`]. Returns how many went.
-pub async fn purge_stale_teacher_drafts(db: &Db, now: DbTime) -> Result<u64, DbError> {
+/// The daily job: drafts nobody touched for [`TEACHER_DRAFT_RETENTION_DAYS`]. Returns how many went. `e`: [`Db::one_write`], or a transaction.
+pub async fn purge_stale_teacher_drafts(
+    e: impl PgExecutor<'_>,
+    now: DbTime,
+) -> Result<u64, DbError> {
     let before = now.millis() - TEACHER_DRAFT_RETENTION_DAYS * DAY_MS;
     let Some(before) = DbTime::from_millis(before) else {
         return Ok(0);
     };
-    let gone = sqlx::query(r#"DELETE FROM "TeacherDraft" WHERE "updatedAt" < $1"#)
+    let gone: i64 = sqlx::query_scalar("SELECT purge_teacher_drafts($1)")
         .bind(before)
-        .execute(db.one_write())
+        .fetch_one(e)
         .await?;
-    Ok(gone.rows_affected())
+    Ok(gone.unsigned_abs())
 }
 
 /// "Step `index` of `total`".

@@ -30,6 +30,7 @@ const FILES = ['api/handler', 'core/media', 'core/video-owner', 'ratelimit', 'su
 const THREADS = ['app-review-gates', 'edition', 'edition-scope', 'support-thread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
 /** What a teacher shares in a chat, and who is refused it. */
 const SHARED = ['api/handler', 'enforcement', 'review-seat-accounts', 'teachers/share', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
+const CRON = ['src/lib/api/dry-run.ts', 'src/lib/api/handler.ts']
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
   '/.well-known/openai-apps-challenge': { route: 'api/well-known/openai-apps-challenge', rust: 'rust/crates/eno-server/src/documents.rs' },
@@ -154,6 +155,14 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/track/outcome': { route: 'api/track/outcome', rust: `${COUNTERS}/track_outcome.rs`, only: ['src/lib/admin.ts', 'src/lib/api/body.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/outcome-capture.ts', 'src/lib/outcome-channel.ts', 'src/lib/outcome-store.ts'] },
   '/api/track/rental-journey': { route: 'api/track/rental-journey', rust: `${COUNTERS}/track_rental_journey.rs`, only: ['src/lib/admin.ts', 'src/lib/api/body.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rental-journey-capture.ts'] },
 }
+/** The jobs of rust/crates/eno-server/src/timers.rs: no group of routes.toml names them, because the timers call past nginx. */
+const TIMERS: typeof PORTED = {
+  '/api/cron/price-stats': { route: 'api/cron/price-stats', rust: `${LISTINGS}/cron_price_stats.rs`, only: [...CRON, 'src/lib/edition-scope.ts', 'src/lib/price-fallback.ts', 'src/lib/price-stat.ts'] },
+  '/api/cron/school-proof-retention': { route: 'api/cron/school-proof-retention', rust: `${CRATES}/eno-schools/src/routes/cron_school_proof_retention.rs`, only: [...CRON, 'src/lib/schools/constants.ts', 'src/lib/schools/employment.ts'] },
+  '/api/cron/teacher-draft-retention': { route: 'api/cron/teacher-draft-retention', rust: `${CRATES}/eno-teachers/src/routes/cron_teacher_draft_retention.rs`, only: [...CRON, 'src/lib/compliance/audit.ts', 'src/lib/outcome-store.ts', 'src/lib/sign-in-record.ts', 'src/lib/teachers/draft.ts', 'src/lib/teachers/zalo.ts'] },
+  '/api/cron/video-gc': { route: 'api/cron/video-gc', rust: `${LISTINGS}/cron_video_gc.rs`, only: [...CRON, 'src/lib/core/media.ts'] },
+  '/api/cron/warm-translations': { route: 'api/cron/warm-translations', rust: `${CRATES}/eno-ai/src/routes/cron_warm_translations.rs`, only: [...CRON, 'src/lib/i18n/placeholders.ts', 'src/lib/translate.ts'] },
+}
 /** Rust's own, not Next's. */
 const NEW = new Set(['/api/rs/healthz'])
 
@@ -201,7 +210,8 @@ export function sources(): Sources {
   const paths = rustPaths()
   const missing = paths.filter((p) => !PORTED[p] && !NEW.has(p))
   if (missing.length) throw new Error(`scripts/contract/lib/sources.ts: PORTED does not say which files answer ${missing.join(', ')}`)
-  return Object.fromEntries(paths.filter((p) => PORTED[p]).map((p) => [p, { rust: PORTED[p].rust, files: filesOf(PORTED[p].route, PORTED[p].only) }]))
+  const ported = [...paths.filter((p) => PORTED[p]).map((p) => [p, PORTED[p]] as const), ...Object.entries(TIMERS)]
+  return Object.fromEntries(ported.map(([p, { route, rust, only }]) => [p, { rust, files: filesOf(route, only) }]))
 }
 
 /** One line for each file that differs, with every Rust file that has to follow it. */

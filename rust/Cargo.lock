@@ -944,6 +944,7 @@ dependencies = [
  "axum",
  "flate2",
  "form_urlencoded",
+ "futures-util",
  "http-body-util",
  "js-compat",
  "percent-encoding",
