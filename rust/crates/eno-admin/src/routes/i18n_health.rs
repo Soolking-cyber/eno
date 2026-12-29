@@ -14,11 +14,7 @@ use axum::{
     http::{Method, StatusCode, header},
     response::{IntoResponse, Response},
 };
-use eno_ai::{
-    claude_first::AiEnv,
-    gemini::GeminiClients,
-    translate::{BatchOpts, Translator},
-};
+use eno_ai::translate::{BatchOpts, Translator};
 use eno_base::{
     i18n_langs::{LANGS, Language},
     log::{ErrorInfo, log_error},
@@ -214,14 +210,7 @@ async fn answer(
     }
 }
 
-/// The Gemini backup is Vertex or nothing, as `geminiTranslate` asks it.
-fn new_translator(cx: &Cx) -> Translator {
-    let clients = GeminiClients::new(AiEnv::new(cx.config.clone()));
-    let ai = clients.get_gemini_vertex().cloned();
-    Translator::new(cx.clone(), ai, Arc::default())
-}
-
-/// What the route keeps for the life of the process. One translator: it remembers which provider is benched.
+/// What the route keeps for the life of the process.
 #[derive(Default)]
 struct Shared {
     translator: OnceLock<Translator>,
@@ -243,7 +232,7 @@ async fn get_i18n_health(cx: Cx, shared: Arc<Shared>, request: Request) -> Respo
         let translator = || {
             shared
                 .translator
-                .get_or_init(|| new_translator(&cx))
+                .get_or_init(|| Translator::shared(cx.db.clone(), &cx.config))
                 .clone()
         };
         let query = request.uri().query().unwrap_or("");

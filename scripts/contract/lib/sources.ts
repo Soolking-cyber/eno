@@ -18,6 +18,13 @@ const LISTINGS = 'rust/crates/eno-listings/src/routes'
 const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
   'linked-seller', 'price-unit', 'rental-facts', 'serialize', 'stale', 'storefront-avatar', 'translate'].map((name) => `src/lib/${name}.ts`)
 const V1_STATUS = ['src/app/api/v1/status/route.ts', ...['api/auth', 'api/discovery-links', 'api/oauth', 'api/respond', 'client-ip', 'edition'].map((name) => `src/lib/${name}.ts`)]
+/** Who calls with an API key, and how the partner API answers. */
+const KEYS = ['api/auth', 'api/discovery-links', 'api/respond', 'client-ip'].map((name) => `src/lib/${name}.ts`)
+/** The search tools, which both MCP servers have, and what /api/mcp says. The tools that Rust hands on (chat, ads, documents) are in the exported lists. */
+const MCP_SEARCH = ['src/app/api/mcp/search/tools.ts', 'src/app/api/listings/feed-payload.ts', 'src/app/api/listings/feed-query.ts', 'src/app/[lang]/listings/[id]/(pdp)/get-listing.ts',
+  ...['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'goplus-listing', 'mcp/apps', 'price-unit', 'rental-facts', 'search-match', 'search-synonyms', 'serialize', 'strip-md', 'vehicle-rental-listing'].map((name) => `src/lib/${name}.ts`)]
+const MCP = [...MCP_SEARCH, ...KEYS, ...['api/publish-blocked-message', 'listing-analytics', 'listing-removed', 'mcp-registry', 'mcp/all-tools', 'mcp/arg-names', 'mcp/modern', 'mcp/read-capped', 'mcp/skills', 'mcp/surfaces', 'mcp/tool-types', 'mcp/tools', 'storefront-gone'].map((name) => `src/lib/${name}.ts`)]
+const V1_LISTING = ['api/pagination', 'listing-removed', 'price-unit', 'serialize', 'stale', 'storefront-avatar'].map((name) => `src/lib/${name}.ts`)
 /** Who asks, and what decides which threads a person is shown. */
 const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch'].map((name) => `src/lib/${name}.ts`)
 /** How the kinds of a photo and a clip are told, where they are kept, and whose they are. */

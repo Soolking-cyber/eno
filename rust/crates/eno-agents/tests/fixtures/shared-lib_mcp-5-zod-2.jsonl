@@ -1,0 +1,410 @@
+{"tool":"update_listing","args":{"id":"i","images":9007199254740992},"err":"images: Invalid input: expected array, received number"}
+{"tool":"update_listing","args":{"id":"i","salary_m":null},"ok":{"id":"i","salary_m":null}}
+{"tool":"update_listing","args":{"id":"i","salary_m":true},"err":"salary_m: Invalid input: expected number, received boolean"}
+{"tool":"update_listing","args":{"id":"i","salary_m":false},"err":"salary_m: Invalid input: expected number, received boolean"}
+{"tool":"update_listing","args":{"id":"i","salary_m":0},"ok":{"id":"i","salary_m":0}}
+{"tool":"update_listing","args":{"id":"i","salary_m":1.5},"ok":{"id":"i","salary_m":1.5}}
+{"tool":"update_listing","args":{"id":"i","salary_m":-1},"ok":{"id":"i","salary_m":-1}}
+{"tool":"update_listing","args":{"id":"i","salary_m":"x"},"err":"salary_m: Invalid input: expected number, received string"}
+{"tool":"update_listing","args":{"id":"i","salary_m":""},"err":"salary_m: Invalid input: expected number, received string"}
+{"tool":"update_listing","args":{"id":"i","salary_m":"active"},"err":"salary_m: Invalid input: expected number, received string"}
+{"tool":"update_listing","args":{"id":"i","salary_m":"Sold"},"err":"salary_m: Invalid input: expected number, received string"}
+{"tool":"update_listing","args":{"id":"i","salary_m":[]},"err":"salary_m: Invalid input: expected number, received array"}
+{"tool":"update_listing","args":{"id":"i","salary_m":["a"]},"err":"salary_m: Invalid input: expected number, received array"}
+{"tool":"update_listing","args":{"id":"i","salary_m":[1]},"err":"salary_m: Invalid input: expected number, received array"}
+{"tool":"update_listing","args":{"id":"i","salary_m":[null,"a",2]},"err":"salary_m: Invalid input: expected number, received array"}
+{"tool":"update_listing","args":{"id":"i","salary_m":{}},"err":"salary_m: Invalid input: expected number, received object"}
+{"tool":"update_listing","args":{"id":"i","salary_m":{"a":1}},"err":"salary_m: Invalid input: expected number, received object"}
+{"tool":"update_listing","args":{"id":"i","salary_m":9007199254740992},"ok":{"id":"i","salary_m":9007199254740992}}
+{"tool":"update_listing","args":{"id":"i","apply_by":null},"err":"apply_by: Invalid input: expected string, received null"}
+{"tool":"update_listing","args":{"id":"i","apply_by":true},"err":"apply_by: Invalid input: expected string, received boolean"}
+{"tool":"update_listing","args":{"id":"i","apply_by":false},"err":"apply_by: Invalid input: expected string, received boolean"}
+{"tool":"update_listing","args":{"id":"i","apply_by":0},"err":"apply_by: Invalid input: expected string, received number"}
+{"tool":"update_listing","args":{"id":"i","apply_by":1.5},"err":"apply_by: Invalid input: expected string, received number"}
+{"tool":"update_listing","args":{"id":"i","apply_by":-1},"err":"apply_by: Invalid input: expected string, received number"}
+{"tool":"update_listing","args":{"id":"i","apply_by":"x"},"ok":{"id":"i","apply_by":"x"}}
+{"tool":"update_listing","args":{"id":"i","apply_by":""},"ok":{"id":"i","apply_by":""}}
+{"tool":"update_listing","args":{"id":"i","apply_by":"active"},"ok":{"id":"i","apply_by":"active"}}
+{"tool":"update_listing","args":{"id":"i","apply_by":"Sold"},"ok":{"id":"i","apply_by":"Sold"}}
+{"tool":"update_listing","args":{"id":"i","apply_by":[]},"err":"apply_by: Invalid input: expected string, received array"}
+{"tool":"update_listing","args":{"id":"i","apply_by":["a"]},"err":"apply_by: Invalid input: expected string, received array"}
+{"tool":"update_listing","args":{"id":"i","apply_by":[1]},"err":"apply_by: Invalid input: expected string, received array"}
+{"tool":"update_listing","args":{"id":"i","apply_by":[null,"a",2]},"err":"apply_by: Invalid input: expected string, received array"}
+{"tool":"update_listing","args":{"id":"i","apply_by":{}},"err":"apply_by: Invalid input: expected string, received object"}
+{"tool":"update_listing","args":{"id":"i","apply_by":{"a":1}},"err":"apply_by: Invalid input: expected string, received object"}
+{"tool":"update_listing","args":{"id":"i","apply_by":9007199254740992},"err":"apply_by: Invalid input: expected string, received number"}
+{"tool":"update_listing","args":{"apply_by":{"z":1},"salary_m":{"z":1},"images":{"z":1},"condition":{"z":1},"district":{"z":1},"price":{"z":1},"description":{"z":1},"title":{"z":1},"id":{"z":1}},"n":9,"head":"id: Invalid input: expected string, received object; title: Invalid input: expected string, received object; description: Invalid input: expected string, received object; price: Invalid input: expected number, received object; district: Invalid input","tail":" expected array, received object; salary_m: Invalid input: expected number, received object; apply_by: Invalid input: expected string, received object"}
+{"tool":"set_listing_status","args":{},"err":"id: Invalid input: expected string, received undefined; status: Invalid input: expected string, received undefined"}
+{"tool":"set_listing_status","args":null,"err":"(root): Invalid input: expected object, received null"}
+{"tool":"set_listing_status","args":"x","err":"(root): Invalid input: expected object, received string"}
+{"tool":"set_listing_status","args":1,"err":"(root): Invalid input: expected object, received number"}
+{"tool":"set_listing_status","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"tool":"set_listing_status","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"set_listing_status","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"set_listing_status","args":{"id":"i","status":"s"},"ok":{"id":"i","status":"s"}}
+{"tool":"set_listing_status","args":{"id":"i","status":"s","extra":1,"another":{"deep":true}},"ok":{"id":"i","status":"s"}}
+{"tool":"set_listing_status","args":{"status":"s"},"err":"id: Invalid input: expected string, received undefined"}
+{"tool":"set_listing_status","args":{"id":null,"status":"s"},"err":"id: Invalid input: expected string, received null"}
+{"tool":"set_listing_status","args":{"id":true,"status":"s"},"err":"id: Invalid input: expected string, received boolean"}
+{"tool":"set_listing_status","args":{"id":false,"status":"s"},"err":"id: Invalid input: expected string, received boolean"}
+{"tool":"set_listing_status","args":{"id":0,"status":"s"},"err":"id: Invalid input: expected string, received number"}
+{"tool":"set_listing_status","args":{"id":1.5,"status":"s"},"err":"id: Invalid input: expected string, received number"}
+{"tool":"set_listing_status","args":{"id":-1,"status":"s"},"err":"id: Invalid input: expected string, received number"}
+{"tool":"set_listing_status","args":{"id":"x","status":"s"},"ok":{"id":"x","status":"s"}}
+{"tool":"set_listing_status","args":{"id":"","status":"s"},"ok":{"id":"","status":"s"}}
+{"tool":"set_listing_status","args":{"id":"active","status":"s"},"ok":{"id":"active","status":"s"}}
+{"tool":"set_listing_status","args":{"id":"Sold","status":"s"},"ok":{"id":"Sold","status":"s"}}
+{"tool":"set_listing_status","args":{"id":[],"status":"s"},"err":"id: Invalid input: expected string, received array"}
+{"tool":"set_listing_status","args":{"id":["a"],"status":"s"},"err":"id: Invalid input: expected string, received array"}
+{"tool":"set_listing_status","args":{"id":[1],"status":"s"},"err":"id: Invalid input: expected string, received array"}
+{"tool":"set_listing_status","args":{"id":[null,"a",2],"status":"s"},"err":"id: Invalid input: expected string, received array"}
+{"tool":"set_listing_status","args":{"id":{},"status":"s"},"err":"id: Invalid input: expected string, received object"}
+{"tool":"set_listing_status","args":{"id":{"a":1},"status":"s"},"err":"id: Invalid input: expected string, received object"}
+{"tool":"set_listing_status","args":{"id":9007199254740992,"status":"s"},"err":"id: Invalid input: expected string, received number"}
+{"tool":"set_listing_status","args":{"id":"i"},"err":"status: Invalid input: expected string, received undefined"}
+{"tool":"set_listing_status","args":{"id":"i","status":null},"err":"status: Invalid input: expected string, received null"}
+{"tool":"set_listing_status","args":{"id":"i","status":true},"err":"status: Invalid input: expected string, received boolean"}
+{"tool":"set_listing_status","args":{"id":"i","status":false},"err":"status: Invalid input: expected string, received boolean"}
+{"tool":"set_listing_status","args":{"id":"i","status":0},"err":"status: Invalid input: expected string, received number"}
+{"tool":"set_listing_status","args":{"id":"i","status":1.5},"err":"status: Invalid input: expected string, received number"}
+{"tool":"set_listing_status","args":{"id":"i","status":-1},"err":"status: Invalid input: expected string, received number"}
+{"tool":"set_listing_status","args":{"id":"i","status":"x"},"ok":{"id":"i","status":"x"}}
+{"tool":"set_listing_status","args":{"id":"i","status":""},"ok":{"id":"i","status":""}}
+{"tool":"set_listing_status","args":{"id":"i","status":"active"},"ok":{"id":"i","status":"active"}}
+{"tool":"set_listing_status","args":{"id":"i","status":"Sold"},"ok":{"id":"i","status":"Sold"}}
+{"tool":"set_listing_status","args":{"id":"i","status":[]},"err":"status: Invalid input: expected string, received array"}
+{"tool":"set_listing_status","args":{"id":"i","status":["a"]},"err":"status: Invalid input: expected string, received array"}
+{"tool":"set_listing_status","args":{"id":"i","status":[1]},"err":"status: Invalid input: expected string, received array"}
+{"tool":"set_listing_status","args":{"id":"i","status":[null,"a",2]},"err":"status: Invalid input: expected string, received array"}
+{"tool":"set_listing_status","args":{"id":"i","status":{}},"err":"status: Invalid input: expected string, received object"}
+{"tool":"set_listing_status","args":{"id":"i","status":{"a":1}},"err":"status: Invalid input: expected string, received object"}
+{"tool":"set_listing_status","args":{"id":"i","status":9007199254740992},"err":"status: Invalid input: expected string, received number"}
+{"tool":"set_listing_status","args":{"status":{"z":1},"id":{"z":1}},"err":"id: Invalid input: expected string, received object; status: Invalid input: expected string, received object"}
+{"tool":"delete_listing","args":{},"err":"id: Invalid input: expected string, received undefined"}
+{"tool":"delete_listing","args":null,"err":"(root): Invalid input: expected object, received null"}
+{"tool":"delete_listing","args":"x","err":"(root): Invalid input: expected object, received string"}
+{"tool":"delete_listing","args":1,"err":"(root): Invalid input: expected object, received number"}
+{"tool":"delete_listing","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"tool":"delete_listing","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"delete_listing","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"delete_listing","args":{"id":"i"},"ok":{"id":"i"}}
+{"tool":"delete_listing","args":{"id":"i","extra":1,"another":{"deep":true}},"ok":{"id":"i"}}
+{"tool":"delete_listing","args":{"id":null},"err":"id: Invalid input: expected string, received null"}
+{"tool":"delete_listing","args":{"id":true},"err":"id: Invalid input: expected string, received boolean"}
+{"tool":"delete_listing","args":{"id":false},"err":"id: Invalid input: expected string, received boolean"}
+{"tool":"delete_listing","args":{"id":0},"err":"id: Invalid input: expected string, received number"}
+{"tool":"delete_listing","args":{"id":1.5},"err":"id: Invalid input: expected string, received number"}
+{"tool":"delete_listing","args":{"id":-1},"err":"id: Invalid input: expected string, received number"}
+{"tool":"delete_listing","args":{"id":"x"},"ok":{"id":"x"}}
+{"tool":"delete_listing","args":{"id":""},"ok":{"id":""}}
+{"tool":"delete_listing","args":{"id":"active"},"ok":{"id":"active"}}
+{"tool":"delete_listing","args":{"id":"Sold"},"ok":{"id":"Sold"}}
+{"tool":"delete_listing","args":{"id":[]},"err":"id: Invalid input: expected string, received array"}
+{"tool":"delete_listing","args":{"id":["a"]},"err":"id: Invalid input: expected string, received array"}
+{"tool":"delete_listing","args":{"id":[1]},"err":"id: Invalid input: expected string, received array"}
+{"tool":"delete_listing","args":{"id":[null,"a",2]},"err":"id: Invalid input: expected string, received array"}
+{"tool":"delete_listing","args":{"id":{}},"err":"id: Invalid input: expected string, received object"}
+{"tool":"delete_listing","args":{"id":{"a":1}},"err":"id: Invalid input: expected string, received object"}
+{"tool":"delete_listing","args":{"id":9007199254740992},"err":"id: Invalid input: expected string, received number"}
+{"tool":"delete_listing","args":{"id":{"z":1}},"err":"id: Invalid input: expected string, received object"}
+{"tool":"bulk_create_listings","args":{},"err":"listings: Invalid input: expected array, received undefined"}
+{"tool":"bulk_create_listings","args":null,"err":"(root): Invalid input: expected object, received null"}
+{"tool":"bulk_create_listings","args":"x","err":"(root): Invalid input: expected object, received string"}
+{"tool":"bulk_create_listings","args":1,"err":"(root): Invalid input: expected object, received number"}
+{"tool":"bulk_create_listings","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"tool":"bulk_create_listings","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"bulk_create_listings","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1}]},"ok":{"listings":[{"category_slug":"c","title":"t","price":1}]}}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1}],"extra":1,"another":{"deep":true}},"ok":{"listings":[{"category_slug":"c","title":"t","price":1}]}}
+{"tool":"bulk_create_listings","args":{"listings":null},"err":"listings: Invalid input: expected array, received null"}
+{"tool":"bulk_create_listings","args":{"listings":true},"err":"listings: Invalid input: expected array, received boolean"}
+{"tool":"bulk_create_listings","args":{"listings":false},"err":"listings: Invalid input: expected array, received boolean"}
+{"tool":"bulk_create_listings","args":{"listings":0},"err":"listings: Invalid input: expected array, received number"}
+{"tool":"bulk_create_listings","args":{"listings":1.5},"err":"listings: Invalid input: expected array, received number"}
+{"tool":"bulk_create_listings","args":{"listings":-1},"err":"listings: Invalid input: expected array, received number"}
+{"tool":"bulk_create_listings","args":{"listings":"x"},"err":"listings: Invalid input: expected array, received string"}
+{"tool":"bulk_create_listings","args":{"listings":""},"err":"listings: Invalid input: expected array, received string; listings: Too small: expected string to have >=1 characters"}
+{"tool":"bulk_create_listings","args":{"listings":"active"},"err":"listings: Invalid input: expected array, received string"}
+{"tool":"bulk_create_listings","args":{"listings":"Sold"},"err":"listings: Invalid input: expected array, received string"}
+{"tool":"bulk_create_listings","args":{"listings":[]},"err":"listings: Too small: expected array to have >=1 items"}
+{"tool":"bulk_create_listings","args":{"listings":["a"]},"err":"listings.0: Invalid input: expected object, received string"}
+{"tool":"bulk_create_listings","args":{"listings":[1]},"err":"listings.0: Invalid input: expected object, received number"}
+{"tool":"bulk_create_listings","args":{"listings":[null,"a",2]},"err":"listings.0: Invalid input: expected object, received null; listings.1: Invalid input: expected object, received string; listings.2: Invalid input: expected object, received number"}
+{"tool":"bulk_create_listings","args":{"listings":{}},"err":"listings: Invalid input: expected array, received object"}
+{"tool":"bulk_create_listings","args":{"listings":{"a":1}},"err":"listings: Invalid input: expected array, received object"}
+{"tool":"bulk_create_listings","args":{"listings":9007199254740992},"err":"listings: Invalid input: expected array, received number"}
+{"tool":"bulk_create_listings","args":{"listings":{"z":1}},"err":"listings: Invalid input: expected array, received object"}
+{"tool":"sync_catalogue","args":{},"err":"listings: Invalid input: expected array, received undefined"}
+{"tool":"sync_catalogue","args":null,"err":"(root): Invalid input: expected object, received null"}
+{"tool":"sync_catalogue","args":"x","err":"(root): Invalid input: expected object, received string"}
+{"tool":"sync_catalogue","args":1,"err":"(root): Invalid input: expected object, received number"}
+{"tool":"sync_catalogue","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"tool":"sync_catalogue","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"sync_catalogue","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}]},"ok":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}]}}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"extra":1,"another":{"deep":true}},"ok":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}]}}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":null},"err":"mode: Invalid input: expected string, received null"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":true},"err":"mode: Invalid input: expected string, received boolean"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":false},"err":"mode: Invalid input: expected string, received boolean"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":0},"err":"mode: Invalid input: expected string, received number"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":1.5},"err":"mode: Invalid input: expected string, received number"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":-1},"err":"mode: Invalid input: expected string, received number"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":"x"},"ok":{"mode":"x","listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}]}}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":""},"ok":{"mode":"","listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}]}}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":"active"},"ok":{"mode":"active","listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}]}}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":"Sold"},"ok":{"mode":"Sold","listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}]}}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":[]},"err":"mode: Invalid input: expected string, received array"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":["a"]},"err":"mode: Invalid input: expected string, received array"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":[1]},"err":"mode: Invalid input: expected string, received array"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":[null,"a",2]},"err":"mode: Invalid input: expected string, received array"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":{}},"err":"mode: Invalid input: expected string, received object"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":{"a":1}},"err":"mode: Invalid input: expected string, received object"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}],"mode":9007199254740992},"err":"mode: Invalid input: expected string, received number"}
+{"tool":"sync_catalogue","args":{"listings":null},"err":"listings: Invalid input: expected array, received null"}
+{"tool":"sync_catalogue","args":{"listings":true},"err":"listings: Invalid input: expected array, received boolean"}
+{"tool":"sync_catalogue","args":{"listings":false},"err":"listings: Invalid input: expected array, received boolean"}
+{"tool":"sync_catalogue","args":{"listings":0},"err":"listings: Invalid input: expected array, received number"}
+{"tool":"sync_catalogue","args":{"listings":1.5},"err":"listings: Invalid input: expected array, received number"}
+{"tool":"sync_catalogue","args":{"listings":-1},"err":"listings: Invalid input: expected array, received number"}
+{"tool":"sync_catalogue","args":{"listings":"x"},"err":"listings: Invalid input: expected array, received string"}
+{"tool":"sync_catalogue","args":{"listings":""},"err":"listings: Invalid input: expected array, received string"}
+{"tool":"sync_catalogue","args":{"listings":"active"},"err":"listings: Invalid input: expected array, received string"}
+{"tool":"sync_catalogue","args":{"listings":"Sold"},"err":"listings: Invalid input: expected array, received string"}
+{"tool":"sync_catalogue","args":{"listings":[]},"ok":{"listings":[]}}
+{"tool":"sync_catalogue","args":{"listings":["a"]},"err":"listings.0: Invalid input: expected object, received string"}
+{"tool":"sync_catalogue","args":{"listings":[1]},"err":"listings.0: Invalid input: expected object, received number"}
+{"tool":"sync_catalogue","args":{"listings":[null,"a",2]},"err":"listings.0: Invalid input: expected object, received null; listings.1: Invalid input: expected object, received string; listings.2: Invalid input: expected object, received number"}
+{"tool":"sync_catalogue","args":{"listings":{}},"err":"listings: Invalid input: expected array, received object"}
+{"tool":"sync_catalogue","args":{"listings":{"a":1}},"err":"listings: Invalid input: expected array, received object"}
+{"tool":"sync_catalogue","args":{"listings":9007199254740992},"err":"listings: Invalid input: expected array, received number"}
+{"tool":"sync_catalogue","args":{"listings":{"z":1},"mode":{"z":1}},"err":"mode: Invalid input: expected string, received object; listings: Invalid input: expected array, received object"}
+{"tool":"analytics_summary","args":{},"ok":{}}
+{"tool":"analytics_summary","args":null,"err":"(root): Invalid input: expected object, received null"}
+{"tool":"analytics_summary","args":"x","err":"(root): Invalid input: expected object, received string"}
+{"tool":"analytics_summary","args":1,"err":"(root): Invalid input: expected object, received number"}
+{"tool":"analytics_summary","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"tool":"analytics_summary","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"analytics_summary","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"analytics_summary","args":{"extra":1,"another":{"deep":true}},"ok":{}}
+{"tool":"analytics_listings","args":{},"ok":{}}
+{"tool":"analytics_listings","args":null,"err":"(root): Invalid input: expected object, received null"}
+{"tool":"analytics_listings","args":"x","err":"(root): Invalid input: expected object, received string"}
+{"tool":"analytics_listings","args":1,"err":"(root): Invalid input: expected object, received number"}
+{"tool":"analytics_listings","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"tool":"analytics_listings","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"analytics_listings","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"analytics_listings","args":{"extra":1,"another":{"deep":true}},"ok":{}}
+{"tool":"analytics_listings","args":{"from":null},"err":"from: Invalid input: expected string, received null"}
+{"tool":"analytics_listings","args":{"from":true},"err":"from: Invalid input: expected string, received boolean"}
+{"tool":"analytics_listings","args":{"from":false},"err":"from: Invalid input: expected string, received boolean"}
+{"tool":"analytics_listings","args":{"from":0},"err":"from: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"from":1.5},"err":"from: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"from":-1},"err":"from: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"from":"x"},"ok":{"from":"x"}}
+{"tool":"analytics_listings","args":{"from":""},"ok":{"from":""}}
+{"tool":"analytics_listings","args":{"from":"active"},"ok":{"from":"active"}}
+{"tool":"analytics_listings","args":{"from":"Sold"},"ok":{"from":"Sold"}}
+{"tool":"analytics_listings","args":{"from":[]},"err":"from: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"from":["a"]},"err":"from: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"from":[1]},"err":"from: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"from":[null,"a",2]},"err":"from: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"from":{}},"err":"from: Invalid input: expected string, received object"}
+{"tool":"analytics_listings","args":{"from":{"a":1}},"err":"from: Invalid input: expected string, received object"}
+{"tool":"analytics_listings","args":{"from":9007199254740992},"err":"from: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"to":null},"err":"to: Invalid input: expected string, received null"}
+{"tool":"analytics_listings","args":{"to":true},"err":"to: Invalid input: expected string, received boolean"}
+{"tool":"analytics_listings","args":{"to":false},"err":"to: Invalid input: expected string, received boolean"}
+{"tool":"analytics_listings","args":{"to":0},"err":"to: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"to":1.5},"err":"to: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"to":-1},"err":"to: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"to":"x"},"ok":{"to":"x"}}
+{"tool":"analytics_listings","args":{"to":""},"ok":{"to":""}}
+{"tool":"analytics_listings","args":{"to":"active"},"ok":{"to":"active"}}
+{"tool":"analytics_listings","args":{"to":"Sold"},"ok":{"to":"Sold"}}
+{"tool":"analytics_listings","args":{"to":[]},"err":"to: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"to":["a"]},"err":"to: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"to":[1]},"err":"to: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"to":[null,"a",2]},"err":"to: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"to":{}},"err":"to: Invalid input: expected string, received object"}
+{"tool":"analytics_listings","args":{"to":{"a":1}},"err":"to: Invalid input: expected string, received object"}
+{"tool":"analytics_listings","args":{"to":9007199254740992},"err":"to: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"limit":null},"err":"limit: Invalid input: expected number, received null"}
+{"tool":"analytics_listings","args":{"limit":true},"err":"limit: Invalid input: expected number, received boolean"}
+{"tool":"analytics_listings","args":{"limit":false},"err":"limit: Invalid input: expected number, received boolean"}
+{"tool":"analytics_listings","args":{"limit":0},"ok":{"limit":0}}
+{"tool":"analytics_listings","args":{"limit":1.5},"ok":{"limit":1.5}}
+{"tool":"analytics_listings","args":{"limit":-1},"ok":{"limit":-1}}
+{"tool":"analytics_listings","args":{"limit":"x"},"err":"limit: Invalid input: expected number, received string"}
+{"tool":"analytics_listings","args":{"limit":""},"err":"limit: Invalid input: expected number, received string"}
+{"tool":"analytics_listings","args":{"limit":"active"},"err":"limit: Invalid input: expected number, received string"}
+{"tool":"analytics_listings","args":{"limit":"Sold"},"err":"limit: Invalid input: expected number, received string"}
+{"tool":"analytics_listings","args":{"limit":[]},"err":"limit: Invalid input: expected number, received array"}
+{"tool":"analytics_listings","args":{"limit":["a"]},"err":"limit: Invalid input: expected number, received array"}
+{"tool":"analytics_listings","args":{"limit":[1]},"err":"limit: Invalid input: expected number, received array"}
+{"tool":"analytics_listings","args":{"limit":[null,"a",2]},"err":"limit: Invalid input: expected number, received array"}
+{"tool":"analytics_listings","args":{"limit":{}},"err":"limit: Invalid input: expected number, received object"}
+{"tool":"analytics_listings","args":{"limit":{"a":1}},"err":"limit: Invalid input: expected number, received object"}
+{"tool":"analytics_listings","args":{"limit":9007199254740992},"ok":{"limit":9007199254740992}}
+{"tool":"analytics_listings","args":{"cursor":null},"err":"cursor: Invalid input: expected string, received null"}
+{"tool":"analytics_listings","args":{"cursor":true},"err":"cursor: Invalid input: expected string, received boolean"}
+{"tool":"analytics_listings","args":{"cursor":false},"err":"cursor: Invalid input: expected string, received boolean"}
+{"tool":"analytics_listings","args":{"cursor":0},"err":"cursor: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"cursor":1.5},"err":"cursor: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"cursor":-1},"err":"cursor: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"cursor":"x"},"ok":{"cursor":"x"}}
+{"tool":"analytics_listings","args":{"cursor":""},"ok":{"cursor":""}}
+{"tool":"analytics_listings","args":{"cursor":"active"},"ok":{"cursor":"active"}}
+{"tool":"analytics_listings","args":{"cursor":"Sold"},"ok":{"cursor":"Sold"}}
+{"tool":"analytics_listings","args":{"cursor":[]},"err":"cursor: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"cursor":["a"]},"err":"cursor: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"cursor":[1]},"err":"cursor: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"cursor":[null,"a",2]},"err":"cursor: Invalid input: expected string, received array"}
+{"tool":"analytics_listings","args":{"cursor":{}},"err":"cursor: Invalid input: expected string, received object"}
+{"tool":"analytics_listings","args":{"cursor":{"a":1}},"err":"cursor: Invalid input: expected string, received object"}
+{"tool":"analytics_listings","args":{"cursor":9007199254740992},"err":"cursor: Invalid input: expected string, received number"}
+{"tool":"analytics_listings","args":{"cursor":{"z":1},"limit":{"z":1},"to":{"z":1},"from":{"z":1}},"err":"from: Invalid input: expected string, received object; to: Invalid input: expected string, received object; limit: Invalid input: expected number, received object; cursor: Invalid input: expected string, received object"}
+{"tool":"list_webhooks","args":{},"ok":{}}
+{"tool":"list_webhooks","args":null,"err":"(root): Invalid input: expected object, received null"}
+{"tool":"list_webhooks","args":"x","err":"(root): Invalid input: expected object, received string"}
+{"tool":"list_webhooks","args":1,"err":"(root): Invalid input: expected object, received number"}
+{"tool":"list_webhooks","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"tool":"list_webhooks","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"list_webhooks","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"list_webhooks","args":{"extra":1,"another":{"deep":true}},"ok":{}}
+{"tool":"register_webhook","args":{},"err":"url: Invalid input: expected string, received undefined"}
+{"tool":"register_webhook","args":null,"err":"(root): Invalid input: expected object, received null"}
+{"tool":"register_webhook","args":"x","err":"(root): Invalid input: expected object, received string"}
+{"tool":"register_webhook","args":1,"err":"(root): Invalid input: expected object, received number"}
+{"tool":"register_webhook","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"tool":"register_webhook","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"register_webhook","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"register_webhook","args":{"url":"u"},"ok":{"url":"u"}}
+{"tool":"register_webhook","args":{"url":"u","extra":1,"another":{"deep":true}},"ok":{"url":"u"}}
+{"tool":"register_webhook","args":{"url":null},"err":"url: Invalid input: expected string, received null"}
+{"tool":"register_webhook","args":{"url":true},"err":"url: Invalid input: expected string, received boolean"}
+{"tool":"register_webhook","args":{"url":false},"err":"url: Invalid input: expected string, received boolean"}
+{"tool":"register_webhook","args":{"url":0},"err":"url: Invalid input: expected string, received number"}
+{"tool":"register_webhook","args":{"url":1.5},"err":"url: Invalid input: expected string, received number"}
+{"tool":"register_webhook","args":{"url":-1},"err":"url: Invalid input: expected string, received number"}
+{"tool":"register_webhook","args":{"url":"x"},"ok":{"url":"x"}}
+{"tool":"register_webhook","args":{"url":""},"ok":{"url":""}}
+{"tool":"register_webhook","args":{"url":"active"},"ok":{"url":"active"}}
+{"tool":"register_webhook","args":{"url":"Sold"},"ok":{"url":"Sold"}}
+{"tool":"register_webhook","args":{"url":[]},"err":"url: Invalid input: expected string, received array"}
+{"tool":"register_webhook","args":{"url":["a"]},"err":"url: Invalid input: expected string, received array"}
+{"tool":"register_webhook","args":{"url":[1]},"err":"url: Invalid input: expected string, received array"}
+{"tool":"register_webhook","args":{"url":[null,"a",2]},"err":"url: Invalid input: expected string, received array"}
+{"tool":"register_webhook","args":{"url":{}},"err":"url: Invalid input: expected string, received object"}
+{"tool":"register_webhook","args":{"url":{"a":1}},"err":"url: Invalid input: expected string, received object"}
+{"tool":"register_webhook","args":{"url":9007199254740992},"err":"url: Invalid input: expected string, received number"}
+{"tool":"register_webhook","args":{"url":"u","events":null},"err":"events: Invalid input: expected array, received null"}
+{"tool":"register_webhook","args":{"url":"u","events":true},"err":"events: Invalid input: expected array, received boolean"}
+{"tool":"register_webhook","args":{"url":"u","events":false},"err":"events: Invalid input: expected array, received boolean"}
+{"tool":"register_webhook","args":{"url":"u","events":0},"err":"events: Invalid input: expected array, received number"}
+{"tool":"register_webhook","args":{"url":"u","events":1.5},"err":"events: Invalid input: expected array, received number"}
+{"tool":"register_webhook","args":{"url":"u","events":-1},"err":"events: Invalid input: expected array, received number"}
+{"tool":"register_webhook","args":{"url":"u","events":"x"},"err":"events: Invalid input: expected array, received string"}
+{"tool":"register_webhook","args":{"url":"u","events":""},"err":"events: Invalid input: expected array, received string"}
+{"tool":"register_webhook","args":{"url":"u","events":"active"},"err":"events: Invalid input: expected array, received string"}
+{"tool":"register_webhook","args":{"url":"u","events":"Sold"},"err":"events: Invalid input: expected array, received string"}
+{"tool":"register_webhook","args":{"url":"u","events":[]},"ok":{"url":"u","events":[]}}
+{"tool":"register_webhook","args":{"url":"u","events":["a"]},"ok":{"url":"u","events":["a"]}}
+{"tool":"register_webhook","args":{"url":"u","events":[1]},"err":"events.0: Invalid input: expected string, received number"}
+{"tool":"register_webhook","args":{"url":"u","events":[null,"a",2]},"err":"events.0: Invalid input: expected string, received null; events.2: Invalid input: expected string, received number"}
+{"tool":"register_webhook","args":{"url":"u","events":{}},"err":"events: Invalid input: expected array, received object"}
+{"tool":"register_webhook","args":{"url":"u","events":{"a":1}},"err":"events: Invalid input: expected array, received object"}
+{"tool":"register_webhook","args":{"url":"u","events":9007199254740992},"err":"events: Invalid input: expected array, received number"}
+{"tool":"register_webhook","args":{"events":{"z":1},"url":{"z":1}},"err":"url: Invalid input: expected string, received object; events: Invalid input: expected array, received object"}
+{"tool":"delete_webhook","args":{},"err":"id: Invalid input: expected string, received undefined"}
+{"tool":"delete_webhook","args":null,"err":"(root): Invalid input: expected object, received null"}
+{"tool":"delete_webhook","args":"x","err":"(root): Invalid input: expected object, received string"}
+{"tool":"delete_webhook","args":1,"err":"(root): Invalid input: expected object, received number"}
+{"tool":"delete_webhook","args":true,"err":"(root): Invalid input: expected object, received boolean"}
+{"tool":"delete_webhook","args":[],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"delete_webhook","args":[1],"err":"(root): Invalid input: expected object, received array"}
+{"tool":"delete_webhook","args":{"id":"i"},"ok":{"id":"i"}}
+{"tool":"delete_webhook","args":{"id":"i","extra":1,"another":{"deep":true}},"ok":{"id":"i"}}
+{"tool":"delete_webhook","args":{"id":null},"err":"id: Invalid input: expected string, received null"}
+{"tool":"delete_webhook","args":{"id":true},"err":"id: Invalid input: expected string, received boolean"}
+{"tool":"delete_webhook","args":{"id":false},"err":"id: Invalid input: expected string, received boolean"}
+{"tool":"delete_webhook","args":{"id":0},"err":"id: Invalid input: expected string, received number"}
+{"tool":"delete_webhook","args":{"id":1.5},"err":"id: Invalid input: expected string, received number"}
+{"tool":"delete_webhook","args":{"id":-1},"err":"id: Invalid input: expected string, received number"}
+{"tool":"delete_webhook","args":{"id":"x"},"ok":{"id":"x"}}
+{"tool":"delete_webhook","args":{"id":""},"ok":{"id":""}}
+{"tool":"delete_webhook","args":{"id":"active"},"ok":{"id":"active"}}
+{"tool":"delete_webhook","args":{"id":"Sold"},"ok":{"id":"Sold"}}
+{"tool":"delete_webhook","args":{"id":[]},"err":"id: Invalid input: expected string, received array"}
+{"tool":"delete_webhook","args":{"id":["a"]},"err":"id: Invalid input: expected string, received array"}
+{"tool":"delete_webhook","args":{"id":[1]},"err":"id: Invalid input: expected string, received array"}
+{"tool":"delete_webhook","args":{"id":[null,"a",2]},"err":"id: Invalid input: expected string, received array"}
+{"tool":"delete_webhook","args":{"id":{}},"err":"id: Invalid input: expected string, received object"}
+{"tool":"delete_webhook","args":{"id":{"a":1}},"err":"id: Invalid input: expected string, received object"}
+{"tool":"delete_webhook","args":{"id":9007199254740992},"err":"id: Invalid input: expected string, received number"}
+{"tool":"delete_webhook","args":{"id":{"z":1}},"err":"id: Invalid input: expected string, received object"}
+{"tool":"bulk_create_listings","args":{"listings":[null]},"err":"listings.0: Invalid input: expected object, received null"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},null,{"category_slug":"c","title":"t","price":1},null]},"err":"listings.1: Invalid input: expected object, received null; listings.3: Invalid input: expected object, received null"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},1,{"category_slug":"c","title":"t","price":1},1]},"err":"listings.1: Invalid input: expected object, received number; listings.3: Invalid input: expected object, received number"}
+{"tool":"bulk_create_listings","args":{"listings":["x"]},"err":"listings.0: Invalid input: expected object, received string"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},"x",{"category_slug":"c","title":"t","price":1},"x"]},"err":"listings.1: Invalid input: expected object, received string; listings.3: Invalid input: expected object, received string"}
+{"tool":"bulk_create_listings","args":{"listings":[[]]},"err":"listings.0: Invalid input: expected object, received array"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},[],{"category_slug":"c","title":"t","price":1},[]]},"err":"listings.1: Invalid input: expected object, received array; listings.3: Invalid input: expected object, received array"}
+{"tool":"bulk_create_listings","args":{"listings":[{}]},"err":"listings.0.category_slug: Invalid input: expected string, received undefined; listings.0.title: Invalid input: expected string, received undefined; listings.0.price: Invalid input: expected number, received undefined"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},{},{"category_slug":"c","title":"t","price":1},{}]},"err":"listings.1.category_slug: Invalid input: expected string, received undefined; listings.1.title: Invalid input: expected string, received undefined; listings.1.price: Invalid input: expected number, received undefined; listings.3.category_slug: Invalid input: expected string, received undefined; listings.3.title: Invalid input: expected string, received undefined; listings.3.price: Invalid input: expected number, received undefined"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1,"zzz":1}]},"ok":{"listings":[{"category_slug":"c","title":"t","price":1}]}}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":1,"zzz":1},{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":1,"zzz":1}]},"ok":{"listings":[{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":1}]}}
+{"tool":"bulk_create_listings","args":{"listings":[{"title":1,"price":"2","images":"x"}]},"err":"listings.0.category_slug: Invalid input: expected string, received undefined; listings.0.title: Invalid input: expected string, received number; listings.0.price: Invalid input: expected number, received string; listings.0.images: Invalid input: expected array, received string"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},{"title":1,"price":"2","images":"x"},{"category_slug":"c","title":"t","price":1},{"title":1,"price":"2","images":"x"}]},"n":8,"head":"listings.1.category_slug: Invalid input: expected string, received undefined; listings.1.title: Invalid input: expected string, received number; listings.1.price: Invalid input: expected number, received string; listings.1.images: Invalid input: expe","tail":" received number; listings.3.price: Invalid input: expected number, received string; listings.3.images: Invalid input: expected array, received string"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1,"images":[1,"a",null]}]},"err":"listings.0.images.0: Invalid input: expected string, received number; listings.0.images.2: Invalid input: expected string, received null"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":1,"images":[1,"a",null]},{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":1,"images":[1,"a",null]}]},"err":"listings.1.images.0: Invalid input: expected string, received number; listings.1.images.2: Invalid input: expected string, received null; listings.3.images.0: Invalid input: expected string, received number; listings.3.images.2: Invalid input: expected string, received null"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1,"images":[],"description":null}]},"err":"listings.0.description: Invalid input: expected string, received null"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":1,"images":[],"description":null},{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":1,"images":[],"description":null}]},"err":"listings.1.description: Invalid input: expected string, received null; listings.3.description: Invalid input: expected string, received null"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":null,"external_id":5,"status":3}]},"err":"listings.0.price: Invalid input: expected number, received null; listings.0.external_id: Invalid input: expected string, received number"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":null,"external_id":5,"status":3},{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"t","price":null,"external_id":5,"status":3}]},"err":"listings.1.price: Invalid input: expected number, received null; listings.1.external_id: Invalid input: expected string, received number; listings.3.price: Invalid input: expected number, received null; listings.3.external_id: Invalid input: expected string, received number"}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","price":-5,"title":""}]},"ok":{"listings":[{"category_slug":"c","title":"","price":-5}]}}
+{"tool":"bulk_create_listings","args":{"listings":[{"category_slug":"c","title":"t","price":1},{"category_slug":"c","price":-5,"title":""},{"category_slug":"c","title":"t","price":1},{"category_slug":"c","price":-5,"title":""}]},"ok":{"listings":[{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"","price":-5},{"category_slug":"c","title":"t","price":1},{"category_slug":"c","title":"","price":-5}]}}
+{"tool":"bulk_create_listings","args":{"listings":{"$repeat":[200,{"category_slug":"c","title":"t","price":1}]}},"ok":{"$rows":200,"$first":{"category_slug":"c","title":"t","price":1}}}
+{"tool":"bulk_create_listings","args":{"listings":{"$repeat":[201,{"category_slug":"c","title":"t","price":1}]}},"err":"listings: Too big: expected array to have <=200 items"}
+{"tool":"bulk_create_listings","args":{"listings":{"$repeat":[201,{"title":1}]}},"err":"listings: Too big: expected array to have <=200 items"}
+{"tool":"bulk_create_listings","args":{"listings":{"$repeat":[201,{"category_slug":"c","title":"t","price":1}]},"mode":1},"err":"listings: Too big: expected array to have <=200 items"}
+{"tool":"bulk_create_listings","args":{"mode":null,"listings":[]},"err":"listings: Too small: expected array to have >=1 items"}
+{"tool":"sync_catalogue","args":{"listings":[null]},"err":"listings.0: Invalid input: expected object, received null"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},null,{"category_slug":"c","title":"t","price":1,"external_id":"e"},null]},"err":"listings.1: Invalid input: expected object, received null; listings.3: Invalid input: expected object, received null"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},1,{"category_slug":"c","title":"t","price":1,"external_id":"e"},1]},"err":"listings.1: Invalid input: expected object, received number; listings.3: Invalid input: expected object, received number"}
+{"tool":"sync_catalogue","args":{"listings":["x"]},"err":"listings.0: Invalid input: expected object, received string"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},"x",{"category_slug":"c","title":"t","price":1,"external_id":"e"},"x"]},"err":"listings.1: Invalid input: expected object, received string; listings.3: Invalid input: expected object, received string"}
+{"tool":"sync_catalogue","args":{"listings":[[]]},"err":"listings.0: Invalid input: expected object, received array"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},[],{"category_slug":"c","title":"t","price":1,"external_id":"e"},[]]},"err":"listings.1: Invalid input: expected object, received array; listings.3: Invalid input: expected object, received array"}
+{"tool":"sync_catalogue","args":{"listings":[{}]},"err":"listings.0.category_slug: Invalid input: expected string, received undefined; listings.0.title: Invalid input: expected string, received undefined; listings.0.price: Invalid input: expected number, received undefined; listings.0.external_id: Invalid input: expected string, received undefined"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},{},{"category_slug":"c","title":"t","price":1,"external_id":"e"},{}]},"n":8,"head":"listings.1.category_slug: Invalid input: expected string, received undefined; listings.1.title: Invalid input: expected string, received undefined; listings.1.price: Invalid input: expected number, received undefined; listings.1.external_id: Invalid ","tail":"ined; listings.3.price: Invalid input: expected number, received undefined; listings.3.external_id: Invalid input: expected string, received undefined"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e","zzz":1}]},"ok":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"}]}}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":1,"external_id":"e","zzz":1},{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":1,"external_id":"e","zzz":1}]},"ok":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":1,"external_id":"e"}]}}
+{"tool":"sync_catalogue","args":{"listings":[{"title":1,"price":"2","images":"x"}]},"err":"listings.0.category_slug: Invalid input: expected string, received undefined; listings.0.title: Invalid input: expected string, received number; listings.0.price: Invalid input: expected number, received string; listings.0.images: Invalid input: expected array, received string; listings.0.external_id: Invalid input: expected string, received undefined"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"title":1,"price":"2","images":"x"},{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"title":1,"price":"2","images":"x"}]},"n":10,"head":"listings.1.category_slug: Invalid input: expected string, received undefined; listings.1.title: Invalid input: expected string, received number; listings.1.price: Invalid input: expected number, received string; listings.1.images: Invalid input: expe","tail":" string; listings.3.images: Invalid input: expected array, received string; listings.3.external_id: Invalid input: expected string, received undefined"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e","images":[1,"a",null]}]},"err":"listings.0.images.0: Invalid input: expected string, received number; listings.0.images.2: Invalid input: expected string, received null"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":1,"external_id":"e","images":[1,"a",null]},{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":1,"external_id":"e","images":[1,"a",null]}]},"err":"listings.1.images.0: Invalid input: expected string, received number; listings.1.images.2: Invalid input: expected string, received null; listings.3.images.0: Invalid input: expected string, received number; listings.3.images.2: Invalid input: expected string, received null"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e","images":[],"description":null}]},"err":"listings.0.description: Invalid input: expected string, received null"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":1,"external_id":"e","images":[],"description":null},{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":1,"external_id":"e","images":[],"description":null}]},"err":"listings.1.description: Invalid input: expected string, received null; listings.3.description: Invalid input: expected string, received null"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":null,"external_id":5,"status":3}]},"err":"listings.0.price: Invalid input: expected number, received null; listings.0.external_id: Invalid input: expected string, received number; listings.0.status: Invalid input: expected string, received number"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":null,"external_id":5,"status":3},{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","title":"t","price":null,"external_id":5,"status":3}]},"err":"listings.1.price: Invalid input: expected number, received null; listings.1.external_id: Invalid input: expected string, received number; listings.1.status: Invalid input: expected string, received number; listings.3.price: Invalid input: expected number, received null; listings.3.external_id: Invalid input: expected string, received number; listings.3.status: Invalid input: expected string, received number"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","price":-5,"title":""}]},"err":"listings.0.external_id: Invalid input: expected string, received undefined"}
+{"tool":"sync_catalogue","args":{"listings":[{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","price":-5,"title":""},{"category_slug":"c","title":"t","price":1,"external_id":"e"},{"category_slug":"c","price":-5,"title":""}]},"err":"listings.1.external_id: Invalid input: expected string, received undefined; listings.3.external_id: Invalid input: expected string, received undefined"}
+{"tool":"sync_catalogue","args":{"listings":{"$repeat":[200,{"category_slug":"c","title":"t","price":1,"external_id":"e"}]}},"ok":{"$rows":200,"$first":{"category_slug":"c","title":"t","price":1,"external_id":"e"}}}
+{"tool":"sync_catalogue","args":{"listings":{"$repeat":[201,{"category_slug":"c","title":"t","price":1,"external_id":"e"}]}},"ok":{"$rows":201,"$first":{"category_slug":"c","title":"t","price":1,"external_id":"e"}}}
+{"tool":"sync_catalogue","args":{"listings":{"$repeat":[201,{"title":1}]}},"n":804,"head":"listings.0.category_slug: Invalid input: expected string, received undefined; listings.0.title: Invalid input: expected string, received number; listings.0.price: Invalid input: expected number, received undefined; listings.0.external_id: Invalid inp","tail":"; listings.200.price: Invalid input: expected number, received undefined; listings.200.external_id: Invalid input: expected string, received undefined"}
+{"tool":"sync_catalogue","args":{"listings":{"$repeat":[201,{"category_slug":"c","title":"t","price":1,"external_id":"e"}]},"mode":1},"err":"mode: Invalid input: expected string, received number"}
+{"tool":"sync_catalogue","args":{"mode":null,"listings":[]},"err":"mode: Invalid input: expected string, received null"}
+{"tool":"bulk_create_listings","args":{"listings":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},"err":"listings: Invalid input: expected array, received string"}
+{"tool":"bulk_create_listings","args":{"listings":"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"},"err":"listings: Invalid input: expected array, received string; listings: Too big: expected string to have <=200 characters"}
+{"tool":"bulk_create_listings","args":{"listings":"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"},"err":"listings: Invalid input: expected array, received string"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":0}},"err":"listings: Invalid input: expected array, received object; listings: Too small: expected unknown to be >=1"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":1}},"err":"listings: Invalid input: expected array, received object"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":500}},"err":"listings: Invalid input: expected array, received object; listings: Too big: expected unknown to be <=200"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":"5"}},"err":"listings: Invalid input: expected array, received object"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":"a"}},"err":"listings: Invalid input: expected array, received object; listings: Too small: expected unknown to be >=1; listings: Too big: expected unknown to be <=200"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":null}},"err":"listings: Invalid input: expected array, received object; listings: Too small: expected unknown to be >=1"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":true}},"err":"listings: Invalid input: expected array, received object"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":[]}},"err":"listings: Invalid input: expected array, received object; listings: Too small: expected unknown to be >=1"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":{}}},"err":"listings: Invalid input: expected array, received object; listings: Too small: expected unknown to be >=1; listings: Too big: expected unknown to be <=200"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":0.5}},"err":"listings: Invalid input: expected array, received object; listings: Too small: expected unknown to be >=1"}
+{"tool":"bulk_create_listings","args":{"listings":{"length":"  "}},"err":"listings: Invalid input: expected array, received object; listings: Too small: expected unknown to be >=1"}

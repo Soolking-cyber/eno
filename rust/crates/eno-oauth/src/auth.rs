@@ -224,6 +224,12 @@ fn bearer(headers: &HeaderMap) -> String {
     trim_start(credential.unwrap_or_default()).to_owned()
 }
 
+/// Whether an API key came, good or not. Not so an access token, a word we do not know, or nothing.
+#[must_use]
+pub fn carries_api_key(headers: &HeaderMap) -> bool {
+    is_api_key(&bearer(headers))
+}
+
 /// Who calls with this credential, if they may do what needs `scope`. `resource` is the MCP server's address where that server asks: the
 /// token of a sign-in is good there and nowhere else.
 ///
@@ -248,16 +254,15 @@ pub async fn resolve_api_key(
             refuse_stranger(db, ip, ApiRefusal::invalid_token(message)).await
         });
     }
-    type Row = (String, Option<String>, Uuid, String, Option<DbTime>);
-    let row: Result<Option<Row>, _> = sqlx::query_as(
-        r#"SELECT id, "sellerId", "profileId", scopes, "revokedAt" FROM "ApiKey" WHERE "hashedKey" = $1"#,
-    )
-    .bind(hash_api_key(&raw))
-    .fetch_optional(db)
-    .await;
+    type Row = (String, String, Uuid, String);
+    // `scripts/rust-login-partner-keys.sql`: only a key that stands and has a shop, as every key has.
+    let row: Result<Option<Row>, _> =
+        sqlx::query_as(r#"SELECT id, "sellerId", "profileId", scopes FROM api_key_caller($1)"#)
+            .bind(hash_api_key(&raw))
+            .fetch_optional(db)
+            .await;
     let row = row.map_err(|error| ApiRefusal::unavailable(&error.into()))?;
-    // A key always has a shop.
-    let Some((key_id, Some(seller_id), profile_id, scopes, None)) = row else {
+    let Some((key_id, seller_id, profile_id, scopes)) = row else {
         // Counted with the malformed ones: whoever tries out keys sends well-formed ones.
         let refusal = ApiRefusal::invalid_token("Invalid or revoked API key.");
         return Err(refuse_stranger(db, ip, refusal).await);
@@ -275,7 +280,7 @@ pub async fn resolve_api_key(
         .rate_limit_strict("apiv1", &auth.key_id, API_RATE_PER_MIN, window)
         .await;
     let rate = within(rate)?;
-    touch(db, &auth.key_id, DbTime::now(), "apiKey.touchLastUsed");
+    note_use(db, &auth.key_id);
     Ok((auth, rate))
 }
 
@@ -392,6 +397,21 @@ pub(crate) async fn end_grant(db: &Db, id: &str, now: DbTime) -> Result<(), DbEr
         .execute(db.one_write())
         .await?;
     Ok(())
+}
+
+/// [`touch`] of an API key, for a login without a right on the table.
+fn note_use(db: &Db, id: &str) {
+    let (work, id) = (db.clone(), id.to_owned());
+    let op = "apiKey.touchLastUsed";
+    db.spawn_tracked(op, Duration::from_secs(15), async move {
+        let done = sqlx::query("SELECT api_key_used($1)")
+            .bind(id)
+            .execute(work.one_write())
+            .await;
+        if let Err(error) = done {
+            tracing::error!(%error, op, "the last use of a key was not noted");
+        }
+    });
 }
 
 /// Notes the last use of a key. The caller does not wait for it, and its failure is only logged, as `op`.

@@ -12,6 +12,7 @@
 #            slash) stays with Next.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
 #   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
+#            405 for one that only takes a POST and says so itself.
 #   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
 #            also answers 200 when something behind it is broken.
 #

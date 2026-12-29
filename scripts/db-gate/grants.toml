@@ -150,6 +150,10 @@ select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "pr
   # /sitemaps/listings-….xml: when an address was last changed.
   "updatedAt"]
 
+# /api/v1/analytics/listings and the tool of the same name: how often each day a listing was seen and its seller contacted.
+[tables.ListingDailyStat]
+select = ["listingId", "day", "views", "leads"]
+
 [tables.Category]
 select = ["id", "slug", "name", "nameVi", "icon", "color"]
 
