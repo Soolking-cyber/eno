@@ -58,6 +58,8 @@ fn run() -> Result<(Answer, Vec<u8>), String> {
         Task::Draw(how) => {
             draw::draw(app, &job, how, photo).map(|(drawn, bytes)| (Answer::Drawn(drawn), bytes))
         }
+        Task::Listing(how) => draw::listing(app, &job, how, photo)
+            .map(|(drawn, bytes)| (Answer::Listed(drawn), bytes)),
     };
     Ok(done.unwrap_or_else(|text| {
         // The head of an answer has a limit of its own.

@@ -40,6 +40,7 @@ Photos that take long (more than 25 megapixels, or fewer with many scans, 16 bit
 |---|---|---|---|
 | `probe`, `entropy` | 50,000,000 | warning | |
 | `grey_9_by_8`, `thumbnail_64` | 50,000,000 | warning | stretched to 9 × 8 grey, 64 × 64 without alpha (black where nothing is), raw |
+| `listing` | 50,000,000 | warning | `on_white`, and of it `grey_9_by_8`, all pixels in grey and `webp`, by one process: the same bytes without a PNG between them |
 | `on_white` | 50,000,000 | warning | turned, inside the size, never larger, on white, PNG |
 | `small_webp` | 50,000,000 | warning | turned, inside, alpha kept, WebP |
 | `small_jpeg` | 50,000,000 | warning | turned, inside 512 or 640, black where nothing is, JPEG 80 |
@@ -52,7 +53,7 @@ Photos that take long (more than 25 megapixels, or fewer with many scans, 16 bit
 A logo with `<text>` in it: neither side has a font. The image of the site installs none, and the process here can open none. Both then draw the same
 empty shapes, byte for byte (29 December 2026, three kinds of text, sharp in the base image of the site). ⚠️ On a computer with fonts sharp draws the text.
 
-⚠️ An upload is several steps, one after the other. A route with photos puts its work into `for_one_request`, which ends all steps together after 75 s,
+⚠️ An upload is a step for each photo, one after the other, and one more for each that a model reads. A route with photos puts its work into `for_one_request`, which ends all steps together after 75 s,
 below the 100 s of the proxy in front; every route here does, and one that is ported later must. It holds for its own task: one that is started
 inside needs the call again.
 

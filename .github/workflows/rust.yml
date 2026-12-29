@@ -25,6 +25,7 @@ on:
       # What the database tests are built from.
       - 'scripts/db-gate/**'
       - 'scripts/*ddl*'
+      - 'scripts/rust-*.sql'
       - 'scripts/rate-limit-pg.mjs'
       - 'prisma/schema.prisma'
       - 'src/**/*.ts'
@@ -68,7 +69,7 @@ jobs:
           rust=true database=true photo=true
           if git fetch --quiet --depth=1 origin "$BASE" && files=$(git diff --name-only "$BASE" HEAD); then
             grep -qE '^(rust/|infra/vn-node/(rs|nginx|cron)/|\.github/workflows/rust\.yml$)' <<<"$files" || rust=false
-            $rust || grep -qE '^(scripts/db-gate/|scripts/[^/]*ddl|scripts/rate-limit-pg\.mjs$|src/lib/ratelimit\.ts$|prisma/schema\.prisma$)' <<<"$files" || database=false
+            $rust || grep -qE '^(scripts/db-gate/|scripts/[^/]*ddl|scripts/rust-[^/]*\.sql$|scripts/rate-limit-pg\.mjs$|src/lib/ratelimit\.ts$|prisma/schema\.prisma$)' <<<"$files" || database=false
             # Another sharp is another libvips: the photo process has to be read against it again. And the image takes both packages by version.
             lock=$(git diff "$BASE" HEAD -- bun.lock)
             $rust || grep -qE '^[+-].*(sharp|simple-icons)' <<<"$lock" || photo=false
@@ -250,12 +251,17 @@ jobs:
           cargo test --locked -p eno-admin --lib -- a_suggestion_is_the_one_of_typescript
 
   # eno-db against a real Postgres, built from this repository alone: the structure, the login's rights, the behaviour the
-  # two apps must share. No speed is measured here.
-  database:
+  # two apps must share. No speed is measured here. In four parts, each with its own Postgres; scripts/db-gate/parts.mjs says which test runs
+  # where, and `database` below proves that together they ran all of them. The first part also does what is needed once.
+  database-part:
     needs: changes
     if: needs.changes.outputs.database == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
     services:
       postgres:
         # 17.11. Empty, on this runner only, so it needs no password.
@@ -266,6 +272,8 @@ jobs:
         options: --shm-size 512m
     env:
       ENO_DB_GATE_NATIVE: 1
+      # The crates are compiled with the optimisations of the image but one: with link-time optimisation each test file takes minutes to link.
+      CARGO_PROFILE_RELEASE_LTO: "off"
       # `bun install` runs `prisma generate`, which reads them and connects to nothing.
       DATABASE_URL: "postgresql://x@127.0.0.1:1/x"
       DIRECT_URL: "postgresql://x@127.0.0.1:1/x"
@@ -286,25 +294,72 @@ jobs:
       - if: steps.node-modules-cache.outputs.cache-hit != 'true'
         run: bun install --frozen-lockfile || { sleep 20; bun install --frozen-lockfile; }
       - run: bunx prisma generate
-      - run: bun test ./scripts/db-gate/sql-lint.test.mjs
-      - run: bun scripts/db-gate/sql-lint.mjs
+      - if: matrix.part == 1
+        run: bun test ./scripts/db-gate/sql-lint.test.mjs ./scripts/db-gate/parts.test.mjs
+      - if: matrix.part == 1
+        run: bun scripts/db-gate/sql-lint.mjs
       - run: scripts/db-gate/pg.sh start
       - run: scripts/db-gate/template-public.sh
-      - run: scripts/db-gate/role-test.sh
+      - if: matrix.part == 1
+        run: scripts/db-gate/role-test.sh
       - run: rustup toolchain install
         working-directory: rust
-      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      # Every part reads it, the first writes it: it alone has both folders.
+      - id: crates
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
-          path: |
+          path: &crates |
             ~/.cargo/registry/index
             ~/.cargo/registry/cache
             rust/target/prepare
             rust/db-tests/target
-          key: rust-database-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/db-tests/Cargo.lock') }}
+          key: rust-database-parts-${{ runner.os }}-${{ hashFiles('rust/rust-toolchain.toml', 'rust/db-tests/Cargo.lock') }}
       # The query files the image is compiled with.
-      - run: scripts/db-gate/prepare.sh --check
-      - run: scripts/db-gate/test.sh
-      - run: bun scripts/db-gate/both-apps.mjs eno_gate_test
+      - if: matrix.part == 1
+        run: scripts/db-gate/prepare.sh --check
+      - env:
+          ENO_GATE_RAN: ${{ runner.temp }}/ran-${{ matrix.part }}.log
+        run: scripts/db-gate/test.sh eno_public_tpl "${{ matrix.part }}/${{ strategy.job-total }}"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: database-ran-${{ matrix.part }}
+          path: ${{ runner.temp }}/ran-${{ matrix.part }}.log
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7   # for a part that is run again
+      - if: matrix.part == 1
+        run: bun scripts/db-gate/both-apps.mjs eno_gate_test
+      - if: matrix.part == 1 && steps.crates.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: *crates
+          key: ${{ steps.crates.outputs.cache-primary-key }}
+
+  # Green only when every part is, and when what they ran is everything cargo would.
+  database:
+    needs: [changes, database-part]
+    if: always() && needs.changes.outputs.database == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          PARTS: ${{ needs.database-part.result }}
+        run: '[ "$PARTS" = success ] || { echo "a part of the database tests: $PARTS" >&2; exit 1; }'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version: 1.5.0
+      # cargo names the tests; it compiles nothing here.
+      - run: rustup toolchain install
+        working-directory: rust
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: database-ran-*
+          path: ran
+          merge-multiple: true
+      - run: bun scripts/db-gate/parts.mjs proof ran 4
 
   deploy-script:
     needs: changes

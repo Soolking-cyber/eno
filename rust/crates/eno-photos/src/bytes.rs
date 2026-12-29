@@ -1,7 +1,5 @@
 //! What is read off the bytes of a picture here, without decoding it: before the photo process gets one, and after it gave one back.
 
-use crate::Picture;
-
 /// Each scan of a JPEG goes over the whole picture again. A camera writes 1 or 3; a progressive file has 10 from libjpeg and at most 18 with
 /// four colours, and the encoders that try more keep about as many.
 const MOST_SCANS: usize = 100;
@@ -114,11 +112,11 @@ const LONGEST_SIDE: u32 = 4096;
 const MOST_BYTES: usize = 10 * 1024 * 1024;
 
 /// One whole WebP of a sensible size, and of the size the process named.
-pub fn is_our_webp(made: &Picture) -> bool {
-    let sides = [made.width, made.height];
-    made.bytes.len() <= MOST_BYTES
+pub fn is_our_webp(file: &[u8], width: u32, height: u32) -> bool {
+    let sides = [width, height];
+    file.len() <= MOST_BYTES
         && sides.iter().all(|side| (1..=LONGEST_SIDE).contains(side))
-        && webp_size(&made.bytes) == Some((made.width, made.height))
+        && webp_size(file) == Some((width, height))
 }
 
 /// Width and height of a file that ends where it says.
@@ -259,14 +257,7 @@ mod tests {
             file[4] = u8::try_from(file.len() - 8).unwrap_or_default();
             file
         };
-        let made = |bytes: &[u8], width, height| {
-            is_our_webp(&Picture {
-                bytes: bytes.to_vec(),
-                width,
-                height,
-                channels: 3,
-            })
-        };
+        let made = is_our_webp;
         let lossy = file(b"VP8 ", b"\0\0\0\x9d\x01\x2a\x64\x00\x32\x00");
         let lossless = file(b"VP8L", b"\x2f\x63\x40\x0c\x00\0\0\0\0\0");
         let extended = file(b"VP8X", b"\0\0\0\0\x63\0\0\x31\0\0");

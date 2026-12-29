@@ -211,6 +211,30 @@ async fn a_jpeg_with_a_thousand_scans_is_refused_by_its_markers() {
     );
 }
 
+#[test]
+fn a_region_is_cut_out_of_the_grey_pixels() {
+    let listed = eno_photos::Listed {
+        width: 4,
+        height: 3,
+        small: Vec::new(),
+        grey: (0..12).collect(),
+        webp: Vec::new(),
+    };
+    assert_eq!(listed.cut((1, 1), (2, 2)), Some(vec![5, 6, 9, 10]));
+    assert_eq!(listed.cut((0, 0), (4, 3)), Some(listed.grey.clone()));
+    for (at, size) in [
+        ((3, 0), (2, 1)),
+        ((0, 2), (1, 2)),
+        ((4, 0), (1, 1)),
+        ((u32::MAX, 0), (2, 1)),
+        ((0, 9), (1, 1)),
+        ((0, 0), (0, 1)),
+        ((0, 0), (1, 0)),
+    ] {
+        assert_eq!(listed.cut(at, size), None, "{at:?} {size:?}");
+    }
+}
+
 /// Whatever the process says, what is stored for everybody to see is a WebP.
 #[tokio::test]
 async fn what_is_no_webp_never_comes_back() {
@@ -223,5 +247,8 @@ async fn what_is_no_webp_never_comes_back() {
         b"<html>"
     );
     unavailable(made.webp(b"photo", 82).await);
+    unavailable(made.listing(b"photo", 1600, 82).await);
+    let says = r#"printf '\062\000\000\000{"Listed":{"width":100,"height":50,"channels":3}} '; head -c 5072 /dev/zero; printf '<html>'"#;
+    unavailable(does("listed", says).listing(b"photo", 1600, 82).await);
     unavailable(made.small_webp(b"photo", 2000, 85).await);
 }
