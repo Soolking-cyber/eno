@@ -7,6 +7,7 @@
 #![warn(unused, clippy::all, clippy::todo)]
 
 use crate::feed_diversity::{DEFAULT_FEED_SORT, Diversifiable, SeatOptions, diversify_by_seller};
+use crate::question::Mark;
 use crate::ranked_page::{PageArgs, PageSource, RANKED_SET_TTL, page_ranked_then_tail};
 use crate::serialize::CardRow;
 use eno_base::fold::fold;
@@ -397,14 +398,14 @@ type Work<E> = Shared<BoxFuture<'static, Result<Arc<RankedSet>, Option<Arc<E>>>>
 
 struct Memo<E> {
     /// In the order of the last use: the first is evicted.
-    cache: IndexMap<Key, (Instant, Arc<RankedSet>)>,
-    in_flight: HashMap<Key, Work<E>>,
+    cache: IndexMap<Mark, (Instant, Arc<RankedSet>)>,
+    in_flight: HashMap<Mark, Work<E>>,
 }
 
 /// Takes a computation off the list however it ends.
 struct Landing<E> {
     memo: Arc<Mutex<Memo<E>>>,
-    key: Key,
+    key: Mark,
 }
 
 impl<E> Drop for Landing<E> {
@@ -541,35 +542,36 @@ impl<S: RankSource> KeywordRanker<S> {
         key: Key,
         query: ParsedQuery,
     ) -> Result<Arc<RankedSet>, Option<Arc<S::Error>>> {
+        let mark = Mark::of(&key);
         let work = {
             let mut memo = self.memo.lock().unwrap_or_else(PoisonError::into_inner);
             let fresh = memo
                 .cache
-                .get(&key)
+                .get(&mark)
                 .is_some_and(|(at, _)| at.elapsed() < RANKED_SET_TTL);
-            if fresh && let Some((key, hit)) = memo.cache.shift_remove_entry(&key) {
+            if fresh && let Some(hit) = memo.cache.shift_remove(&mark) {
                 let set = hit.1.clone();
-                memo.cache.insert(key, hit);
+                memo.cache.insert(mark, hit);
                 return Ok(set);
             }
-            if let Some(running) = memo.in_flight.get(&key) {
+            if let Some(running) = memo.in_flight.get(&mark) {
                 running.clone()
             } else {
-                let work = self.start(key.clone(), query);
+                let work = self.start(mark, key.0, query);
                 // The task takes the key off again under this lock, so not before it is in.
-                memo.in_flight.insert(key, work.clone());
+                memo.in_flight.insert(mark, work.clone());
                 work
             }
         };
         work.await
     }
 
-    fn start(&self, key: Key, query: ParsedQuery) -> Work<S::Error> {
+    fn start(&self, key: Mark, scoped: ListingWhere, query: ParsedQuery) -> Work<S::Error> {
         let source = self.source.clone();
         let memo = self.memo.clone();
         let task = tokio::spawn(async move {
             let landing = Landing { memo, key };
-            let rows = rank_candidates(&*source, &landing.key.0, &query, POOL_A, POOL_B)
+            let rows = rank_candidates(&*source, &scoped, &query, POOL_A, POOL_B)
                 .await
                 .map_err(|e| Some(Arc::new(e)))?;
             let order = relevance_order(&rows, &query, DbTime::now().millis());
@@ -579,11 +581,13 @@ impl<S: RankSource> KeywordRanker<S> {
             });
             let mut memo = landing.memo.lock().unwrap_or_else(PoisonError::into_inner);
             memo.cache.shift_remove(&landing.key);
+            memo.cache
+                .retain(|_, (at, _)| at.elapsed() < RANKED_SET_TTL);
             if memo.cache.len() >= RANK_CACHE_MAX {
                 memo.cache.shift_remove_index(0);
             }
             memo.cache
-                .insert(landing.key.clone(), (Instant::now(), set.clone()));
+                .insert(landing.key, (Instant::now(), set.clone()));
             drop(memo);
             Ok(set)
         });

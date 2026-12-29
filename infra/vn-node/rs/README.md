@@ -111,6 +111,9 @@ rights of `grants.toml`, and before them `scripts/rust-login-own-rows.sql`, run 
 - as Next has them, absent there, absent here: `SUPABASE_INTERNAL_FETCH`, `NEXT_PUBLIC_APP_REVIEW_GATES`, `MARKETPLACE_ALLOWED_OWNER_EMAILS`,
   `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, `ITINERARY_THREADS_ENABLED`, `VISA_THREADS_ENABLED`, `NODE_ENV`.
 
+`calls-config` is mounted with those reads when the settings file also has `ENO_RS_CALLS_RELAY`: `cloudflare` when the Next container has both
+`CF_TURN_KEY_ID` and `CF_TURN_KEY_API_TOKEN`, else `none`. ⛔ The key itself does not belong in the file. When Next gets or loses the key, change the line and restart.
+
 What a signed-in person writes (`saved-listings-write`, `notifications-read`, `notifications-delete`, `feedback`, `price-alerts`, `consent`, `typing`,
 `conversation-hide`, `message-unsend`, `report`, `report-appeal`, `offer-answer`) is mounted with those reads and under the same settings;
 `consent` also needs `NODE_ENV=production`, or `on` refuses it. Before the first `on`, in this order: Next with `/api/internal/push`, then
@@ -128,12 +131,12 @@ Before the first `on`: `scripts/rust-login-partner-writes.sql`, run as `postgres
 switched alone, back too. The page that shows the secret of a webhook stays with Next.
 
 A key takes a listing off the site: `partner-listing-status` (sold, hidden) and `partner-listing-delete`. They need `ENO_NEXT_URL` and
-`ENO_INTERNAL_SECRET` too; without them the routes are not there and `on` refuses. Before the first `on`, in this order: a release of Next that has
-`/api/internal/listing-notes`; `scripts/rust-login-partner-listings.sql`, run as `postgres` after `rust-login-partner-writes.sql`; `role.mjs --apply`.
+`ENO_INTERNAL_SECRET` too; without them the routes are not there and `on` refuses. Before the first `on`, in this order: a release of Next whose
+`src/lib/core/listing-effects.ts` reads the table `listing_note`; `scripts/rust-login-partner-listings.sql`, run as `postgres` after `rust-login-partner-writes.sql`; `role.mjs --apply`.
 Each change leaves a row in `listing_note` in its own transaction, and Next takes the notes: it refreshes the pages, mends the
 search index and tells the shop's webhooks, once. Rust asks it before it answers the partner, and again for four minutes if it does not take them
 (`a listing that was taken down waits` in the log). After that the hourly `listing-photos` job of Next does. A group can go back at any time: what is
-noted is still taken. Switch both off before Next goes back to a release without `/api/internal/listing-notes`.
+noted is still taken. Switch both off before Next goes back to an older release.
 
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.

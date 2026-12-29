@@ -7,7 +7,10 @@
 
 #![warn(unused, clippy::all, clippy::todo)]
 
-use std::{collections::HashMap, sync::LazyLock};
+use std::{
+    collections::{HashMap, HashSet},
+    sync::LazyLock,
+};
 
 use eno_db::DbTime;
 use js_compat::{number, text::is_space};
@@ -236,17 +239,32 @@ fn first<'a>(params: &'a [(String, String)], name: &str) -> &'a str {
     found.map_or("", |(_, value)| value)
 }
 
-/// The `attr_*` filters of a request as (key, value). The key keeps letters, digits and `_`; `all` is no filter. ⚠️ A name that comes
-/// twice gives its first value twice.
+/// More than the longest panel has, so nobody meets it who picks by hand. What an address asks beyond is not applied; TypeScript applies it.
+pub const ATTR_FILTERS_MAX: usize = 32;
+
+/// The `attr_*` filters of a request as (key, value), each once: the same condition twice says nothing more. The key keeps letters, digits
+/// and `_`; `all` is no filter. Of a name that comes twice the first value counts.
 #[must_use]
 pub fn attr_filters_from(params: &[(String, String)]) -> Vec<(String, String)> {
-    let filter = |(name, _): &(String, String)| {
-        let mut key = name.strip_prefix("attr_")?.to_owned();
+    let mut names = HashSet::new();
+    let mut found: Vec<(String, String)> = Vec::new();
+    for (name, value) in params {
+        let Some(key) = name.strip_prefix("attr_") else {
+            continue;
+        };
+        if found.len() >= ATTR_FILTERS_MAX {
+            break;
+        }
+        if !names.insert(key) || matches!(value.as_str(), "" | "all") {
+            continue;
+        }
+        let mut key = key.to_owned();
         key.retain(|c| c.is_ascii_alphanumeric() || c == '_');
-        let value = first(params, name);
-        (!key.is_empty() && !matches!(value, "" | "all")).then(|| (key, value.to_owned()))
-    };
-    params.iter().filter_map(filter).collect()
+        if !key.is_empty() && !found.iter().any(|(k, v)| *k == key && v == value) {
+            found.push((key, value.clone()));
+        }
+    }
+    found
 }
 
 /// A number column between two values, both included. One of them is always there.
@@ -258,7 +276,7 @@ pub struct RangeClause {
 }
 
 /// The `range_<column>=min-max` filters of a request, either side open. Only listed columns, so nobody can ask for another one. The
-/// numbers are as typed: a fraction for a whole-number column too.
+/// numbers are as typed: a fraction for a whole-number column too. Each column once.
 #[must_use]
 pub fn range_where_from(params: &[(String, String)]) -> Vec<RangeClause> {
     let clause = |(name, _): &(String, String)| {
@@ -271,7 +289,14 @@ pub fn range_where_from(params: &[(String, String)]) -> Vec<RangeClause> {
         let (gte, lte) = (sides.next().flatten(), sides.next().flatten());
         (gte.is_some() || lte.is_some()).then_some(RangeClause { column, gte, lte })
     };
-    params.iter().filter_map(clause).collect()
+    let mut names = HashSet::new();
+    let mut found = Vec::new();
+    for one in params {
+        if names.insert(&one.0) {
+            found.extend(clause(one));
+        }
+    }
+    found
 }
 
 /// The view that the counts of the Filter panel are about. The panel builds the same text to see whether they are still its own.

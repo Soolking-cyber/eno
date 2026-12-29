@@ -13,7 +13,9 @@ use std::process::Stdio;
 use std::sync::{Arc, OnceLock};
 use std::time::Duration;
 
-use eno_photo_job::{Answer, Cut, Draw, FailOn, Fit, Format, Job, Resize, Task, head, parse};
+use eno_photo_job::{
+    Answer, Cut, Draw, FailOn, Fit, Format, Job, Listing, Resize, Task, head, parse,
+};
 pub use eno_photo_job::{Drawn, Probe};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::Command;
@@ -46,6 +48,8 @@ tokio::task_local! {
 type Place = SemaphorePermit<'static>;
 /// The longest answer: a PNG of the largest stored size is a third of it.
 const MOST_OUT: u64 = 48 * 1024 * 1024;
+/// 9 by 8 pixels.
+const SMALL: usize = 72;
 
 /// A photo somebody sent. sharp's `failOn` is `warning` unless a call says otherwise.
 const LISTING: (u64, FailOn) = (50_000_000, FailOn::Warning);
@@ -79,6 +83,32 @@ pub struct Picture {
     pub width: u32,
     pub height: u32,
     pub channels: u32,
+}
+
+/// What is kept of the photo of a listing: see [`Photos::listing`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct Listed {
+    pub width: u32,
+    pub height: u32,
+    /// 9 by 8 pixels, one byte each.
+    pub small: Vec<u8>,
+    /// All pixels, one byte each, row after row.
+    pub grey: Vec<u8>,
+    pub webp: Vec<u8>,
+}
+
+impl Listed {
+    /// `extract({ left, top, width, height })` of the grey pixels. `None` for a region that leaves the picture or has no pixel.
+    #[must_use]
+    pub fn cut(&self, (left, top): (u32, u32), (width, height): (u32, u32)) -> Option<Vec<u8>> {
+        let whole = |length: u32| usize::try_from(length).ok();
+        let (from, to) = (whole(left)?, whole(left.checked_add(width)?)?);
+        let rows = self.grey.chunks_exact(whole(self.width)?.max(1));
+        let rows = rows.skip(whole(top)?).take(whole(height)?);
+        let cut: Vec<&[u8]> = rows.map(|row| row.get(from..to)).collect::<Option<_>>()?;
+        let is_whole = width > 0 && height > 0 && cut.len() == whole(height)?;
+        is_whole.then(|| cut.concat())
+    }
 }
 
 /// ⛔ The two are never the same answer to anybody: after [`PhotoError::Unavailable`] nothing is known about the photo, so it is neither refused
@@ -226,6 +256,40 @@ impl Photos {
         self.draw(LISTING, how, photo).await
     }
 
+    /// [`Photos::on_white`] within `edge`, and of that picture [`Photos::grey_9_by_8`], [`Photos::grey`] and [`Photos::webp`]: the same bytes, by
+    /// one process with one place.
+    pub async fn listing(
+        &self,
+        photo: &[u8],
+        edge: u32,
+        quality: u8,
+    ) -> Result<Listed, PhotoError> {
+        let how = Task::Listing(Listing { edge, quality });
+        let (made, bytes) = match self.ask(LISTING, how, photo).await? {
+            (Answer::Listed(made), bytes) => (made, bytes),
+            other => return Err(unasked(&other.0)),
+        };
+        let what = || PhotoError::Unavailable("what came back is no listing photo".to_owned());
+        let (width, height) = (made.width, made.height);
+        let pixels = usize::try_from(u64::from(width) * u64::from(height)).ok();
+        let grey_ends = pixels.and_then(|pixels| pixels.checked_add(SMALL));
+        let (small, rest) = bytes.split_at_checked(SMALL).ok_or_else(what)?;
+        let (grey, webp) = grey_ends
+            .and_then(|end| rest.split_at_checked(end - SMALL))
+            .ok_or_else(what)?;
+        // ⛔ As in [`Photos::draw`].
+        if !bytes::is_our_webp(webp, width, height) {
+            return Err(what());
+        }
+        Ok(Listed {
+            width,
+            height,
+            small: small.to_vec(),
+            grey: grey.to_vec(),
+            webp: webp.to_vec(),
+        })
+    }
+
     /// `extract({ left, top, width, height }).greyscale().raw()` of a picture made by [`Photos::on_white`], one byte a pixel.
     pub async fn grey(
         &self,
@@ -358,7 +422,9 @@ impl Photos {
             other => return Err(unasked(&other.0)),
         };
         // ⛔ A WebP is stored and shown to everybody, and the process has read a stranger's bytes: its word is not enough.
-        if matches!(how.to, Format::Webp(_)) && !bytes::is_our_webp(&made) {
+        if matches!(how.to, Format::Webp(_))
+            && !bytes::is_our_webp(&made.bytes, made.width, made.height)
+        {
             let what = "what came back is no WebP of the size it names";
             return Err(PhotoError::Unavailable(what.to_owned()));
         }

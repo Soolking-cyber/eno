@@ -11,6 +11,7 @@
 #[cfg(test)]
 mod tests;
 
+use crate::question::Mark;
 use eno_base::listing_where::{Column, ListingOrder, ListingWhere, OrderColumn, Scalar, Test};
 use eno_db::BoxFuture;
 use futures_util::future::{FutureExt, Shared};
@@ -160,13 +161,13 @@ struct Entry<S: FeedSource> {
 }
 
 /// In the order of the last use or refresh: the first is evicted.
-type Memo<S> = Arc<Mutex<IndexMap<Key, Entry<S>>>>;
+type Memo<S> = Arc<Mutex<IndexMap<Mark, Entry<S>>>>;
 
 /// Takes a key out of the memo when it is dropped, unless the key was taken from it: neither a failure, nor a fallback window, nor a
 /// build that panicked stays.
 struct Forget<S: FeedSource> {
     memo: Memo<S>,
-    key: Option<Key>,
+    key: Option<Mark>,
 }
 
 impl<S: FeedSource> Drop for Forget<S> {
@@ -233,30 +234,27 @@ impl<S: FeedSource> FeedWindow<S> {
 
     /// The memo's entry for `key`, built in a task of its own so that a dropped request cannot stop it.
     fn shared(&self, key: Key) -> Shared<BoxFuture<'static, Rows<S>>> {
+        let mark = Mark::of(&key);
         let mut memo = self.memo.lock().unwrap_or_else(PoisonError::into_inner);
-        if let Some(hit) = memo.get(&key)
+        if let Some(hit) = memo.get(&mark)
             && hit.at.elapsed() < WINDOW_TTL
         {
             // A hit moves the key but does not refresh `at`.
             let rows = hit.rows.clone();
-            if let Some(entry) = memo.shift_remove(&key) {
-                memo.insert(key, entry);
+            if let Some(entry) = memo.shift_remove(&mark) {
+                memo.insert(mark, entry);
             }
             return rows;
         }
         let at = Instant::now();
-        let (src, table, mine) = (
-            Arc::clone(&self.source),
-            Arc::clone(&self.memo),
-            key.clone(),
-        );
+        let (src, table) = (Arc::clone(&self.source), Arc::clone(&self.memo));
         let task = tokio::spawn(async move {
             // The lock is free only after the entry is in.
             let mut unless_diverse = Forget {
                 memo: table,
-                key: Some(mine.clone()),
+                key: Some(mark),
             };
-            let built = build(&*src, &mine).await;
+            let built = build(&*src, &key).await;
             if built.as_ref().is_ok_and(|b| b.diverse) {
                 unless_diverse.key = None;
             }
@@ -265,12 +263,13 @@ impl<S: FeedSource> FeedWindow<S> {
         let rows = async move { task.await.unwrap_or(Err(FeedError::Stopped)) }
             .boxed()
             .shared();
-        memo.shift_remove(&key);
+        memo.shift_remove(&mark);
+        memo.retain(|_, entry| entry.at.elapsed() < WINDOW_TTL);
         if memo.len() >= WINDOW_CACHE_MAX {
             memo.shift_remove_index(0);
         }
         memo.insert(
-            key,
+            mark,
             Entry {
                 at,
                 rows: rows.clone(),
