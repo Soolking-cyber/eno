@@ -422,11 +422,16 @@ async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
         assert!(here(&env(jobs, missing)).await.is_empty(), "{missing}");
     }
     // Two jobs stay with Next: on the server their names stop every job.
-    for job in ["video-gc", "warm-translations"] {
-        let real = |name: &str| {
-            let var = env(job, "")(name);
+    let real = |jobs: &'static str| {
+        move |name: &str| {
+            let var = env(jobs, "")(name);
             var.filter(|_| name != "ENO_RS_FAKE_SERVICES")
-        };
+        }
+    };
+    let three = real("price-stats,school-proof-retention,teacher-draft-retention");
+    assert_eq!(here(&three).await.len(), 6);
+    for job in ["video-gc", "warm-translations"] {
+        let real = real(job);
         let error = eno_server::timers(real).err().unwrap();
         assert!(error.contains("stays with Next"), "{error}");
         assert!(here(&real).await.is_empty(), "{job}");
