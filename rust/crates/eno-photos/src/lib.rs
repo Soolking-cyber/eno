@@ -6,6 +6,8 @@
 //! Each step is one chain of calls on sharp, named beside it, and gives the same bytes: the process draws with the same build of libvips. The
 //! crates that need photos implement their own trait for [`Photos`], in a few lines each.
 
+mod bytes;
+
 use std::path::{Path, PathBuf};
 use std::process::Stdio;
 use std::sync::{Arc, OnceLock};
@@ -16,21 +18,31 @@ pub use eno_photo_job::{Drawn, Probe};
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::Command;
 use tokio::sync::{AcquireError, Semaphore, SemaphorePermit};
-use tokio::time::timeout;
+use tokio::time::{Instant, timeout};
 
 /// Processes at once, whoever asks. ⚠️ The container's memory is counted by it: see `rust/photo-helper/README.md`.
 const AT_ONCE: usize = 2;
 static PLACES: Semaphore = Semaphore::const_new(AT_ONCE);
-/// Of these, how many the timers and the logos may have together: an upload always finds a place that none of them holds. A logo is drawn for
-/// anybody who asks, in any size and colour.
+/// Of these, how many the timers, the logos and whoever is not signed in may have together: the upload of a signed-in person always finds a
+/// place that none of them holds. A logo is drawn for anybody who asks, in any size and colour.
 static BEHIND: Semaphore = Semaphore::const_new(AT_ONCE - 1);
+/// And of these, how many a photo that takes long may have, whoever sent it: beside a few of them an ordinary one still goes through.
+static LONG: Semaphore = Semaphore::const_new(AT_ONCE - 1);
 /// For a free place. After it the answer is [`PhotoError::Unavailable`].
 const PATIENCE: Duration = Duration::from_secs(30);
 /// Nobody waits for a timer.
 const PATIENCE_OF_TIMERS: Duration = Duration::from_secs(120);
-/// For one step, from the start of the process to its end. It has 40 s of processor time; the slowest step
-/// measured, on a busy machine, took 17.
-const ONE_STEP: Duration = Duration::from_secs(60);
+/// For one step, from the start of the process to its end. The slowest step of an honest photo that was measured, on a busy machine, took 17:
+/// 49 million pixels as a PNG of 16 bits.
+const ONE_STEP: Duration = Duration::from_secs(20);
+/// The same for whoever is not signed in. A 12 MP photo of a phone takes a second.
+const ONE_STEP_OF_GUESTS: Duration = Duration::from_secs(8);
+/// For all steps of one request together, and their waits. The proxy in front gives up after 100 s; what is left is for the files and the
+/// database.
+pub const ONE_REQUEST: Duration = Duration::from_secs(75);
+tokio::task_local! {
+    static ENDS: Instant;
+}
 type Place = SemaphorePermit<'static>;
 /// The longest answer: a PNG of the largest stored size is a third of it.
 const MOST_OUT: u64 = 48 * 1024 * 1024;
@@ -42,6 +54,23 @@ const CHECKED: (u64, FailOn) = (40_000_000, FailOn::Error);
 const IMPORTED_FILE: (u64, FailOn) = (25_000_000, FailOn::Error);
 /// Made here a moment ago: sharp's own limit.
 const OWN: (u64, FailOn) = (0x3fff * 0x3fff, FailOn::Warning);
+
+/// Every step within `work` ends at `at`, or is not begun: [`PhotoError::Unavailable`]. ⚠️ `work` is this task alone: a task it starts needs the
+/// call again.
+pub async fn until<F: Future>(at: Instant, work: F) -> F::Output {
+    ENDS.scope(at, work).await
+}
+
+/// [`until`] for a request that begins now.
+pub async fn for_one_request<F: Future>(work: F) -> F::Output {
+    until(Instant::now() + ONE_REQUEST, work).await
+}
+
+/// `most`, or what the request has left.
+fn left_of(most: Duration) -> Duration {
+    ENDS.try_with(|at| most.min(at.saturating_duration_since(Instant::now())))
+        .unwrap_or(most)
+}
 
 /// A picture, and the size it came out in.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -98,6 +127,7 @@ pub struct Photos {
     /// Takes one of [`BEHIND`] first.
     behind: bool,
     patience: Duration,
+    one_step: Duration,
 }
 
 impl Photos {
@@ -107,6 +137,7 @@ impl Photos {
             program: program.into(),
             behind: false,
             patience: PATIENCE,
+            one_step: ONE_STEP,
         }
     }
 
@@ -116,6 +147,16 @@ impl Photos {
         Self {
             behind: true,
             patience: PATIENCE_OF_TIMERS,
+            ..self
+        }
+    }
+
+    /// The same process for whoever is not signed in: never the last free place, and little time for each step.
+    #[must_use]
+    pub fn for_guests(self) -> Self {
+        Self {
+            behind: true,
+            one_step: ONE_STEP_OF_GUESTS,
             ..self
         }
     }
@@ -307,15 +348,21 @@ impl Photos {
         how: Draw,
         photo: &[u8],
     ) -> Result<Picture, PhotoError> {
-        match self.ask(limits, Task::Draw(how), photo).await? {
-            (Answer::Drawn(drawn), bytes) => Ok(Picture {
+        let made = match self.ask(limits, Task::Draw(how), photo).await? {
+            (Answer::Drawn(drawn), bytes) => Picture {
                 bytes,
                 width: drawn.width,
                 height: drawn.height,
                 channels: drawn.channels,
-            }),
-            other => Err(unasked(&other.0)),
+            },
+            other => return Err(unasked(&other.0)),
+        };
+        // ⛔ A WebP is stored and shown to everybody, and the process has read a stranger's bytes: its word is not enough.
+        if matches!(how.to, Format::Webp(_)) && !bytes::is_our_webp(&made) {
+            let what = "what came back is no WebP of the size it names";
+            return Err(PhotoError::Unavailable(what.to_owned()));
         }
+        Ok(made)
     }
 
     async fn ask(
@@ -326,6 +373,9 @@ impl Photos {
     ) -> Result<(Answer, Vec<u8>), PhotoError> {
         if photo.is_empty() {
             return Err(PhotoError::Refused("Input Buffer is empty".to_owned()));
+        }
+        if bytes::has_too_many_scans(photo) {
+            return Err(PhotoError::Refused("a JPEG with too many scans".to_owned()));
         }
         let job = Job {
             most_pixels,
@@ -344,22 +394,33 @@ impl Photos {
     }
 
     async fn run(&self, job: &Job, photo: &[u8]) -> Result<(Answer, Vec<u8>), String> {
-        let place = timeout(self.patience, self.place()).await;
+        let place = self.place(bytes::takes_long(photo));
+        let place = timeout(left_of(self.patience), place).await;
         let _place = place
             .map_err(|_| "no free place for a photo")?
             .map_err(|error| error.to_string())?;
-        let done = timeout(ONE_STEP, self.step(job, photo)).await;
+        // `timeout` polls once even with no time left, which would start a process only to end it.
+        if left_of(self.one_step).is_zero() {
+            return Err("no time left for a photo".to_owned());
+        }
+        let done = timeout(left_of(self.one_step), self.step(job, photo)).await;
         done.map_err(|_| "a photo took too long")?
     }
 
-    /// ⚠️ [`BEHIND`] first: whoever waits for it does not stand in the queue of the uploads.
-    async fn place(&self) -> Result<(Option<Place>, Place), AcquireError> {
+    /// ⚠️ [`BEHIND`], then [`LONG`], then the place: whoever waits for one of the first two does not stand in the queue of the uploads, and
+    /// one timer or guest at most stands in that of the long photos.
+    async fn place(&self, long: bool) -> Result<[Option<Place>; 3], AcquireError> {
         let behind = if self.behind {
             Some(BEHIND.acquire().await?)
         } else {
             None
         };
-        Ok((behind, PLACES.acquire().await?))
+        let long = if long {
+            Some(LONG.acquire().await?)
+        } else {
+            None
+        };
+        Ok([behind, long, Some(PLACES.acquire().await?)])
     }
 
     async fn step(&self, job: &Job, photo: &[u8]) -> Result<(Answer, Vec<u8>), String> {

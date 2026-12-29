@@ -1,11 +1,11 @@
 {
- "source": "0f278e142ca9706b",
+ "source": "02fae01bd3634d8f",
  "strings": {
   "Notebook HP vs Lenovo: choosing a used laptop": "笔记本HP与联想对比：如何选择合适的二手笔记本电脑",
   "HP EliteBook and ProBook against Lenovo ThinkPad when bought used: keyboards, ports, soldered or socketed RAM, warranty checks and real Saigon listings.": "二手购买时对比HP EliteBook、ProBook与联想ThinkPad：键盘、接口、焊接或可插拔内存、保修查询，以及胡志明市真实在售信息。",
   "HP vs Lenovo notebooks: how to choose the right used laptop": "HP与联想笔记本对比：如何挑选合适的二手笔记本电脑",
   "Buying electronics": "电子产品购买",
-  "Used, an HP EliteBook and a Lenovo ThinkPad T-series are close equals; on spec sheets checked on 24 November 2026, the bigger difference is upgrades: the EliteBook 840 G8 has 2 memory slots, the ThinkPad T14s none. So pick the model before the brand. Choose a business line over a consumer one, check whether the RAM is soldered, check the serial number with the maker, and buy where the shop gives you a written warranty.": "二手购买时，HP EliteBook与联想ThinkPad T系列实力相当；按2026年11月24日查阅的规格表，更大的差别在于升级能力：EliteBook 840 G8有2个内存插槽，ThinkPad T14s则没有。所以先选型号，再选品牌。选择商务系列而非消费系列，确认内存是否焊死，向厂商核对序列号，并选择能提供书面保修的店铺购买。",
+  "HP vs Lenovo for a used laptop comes down to upgrades: the EliteBook 840 G8 has 2 memory slots and the ThinkPad T14s none, on spec sheets checked on 24 November 2026; otherwise EliteBook and ThinkPad T-series are close equals. So pick the model before the brand. Choose a business line over a consumer one, check whether the RAM is soldered, check the serial number with the maker, and buy where the shop gives you a written warranty.": "HP和联想二手笔记本怎么选，关键看升级能力：按2026年11月24日查阅的规格表，EliteBook 840 G8有2个内存插槽，ThinkPad T14s则没有；除此之外，HP EliteBook与联想ThinkPad T系列实力相当。所以先选型号，再选品牌。选择商务系列而非消费系列，确认内存是否焊死，向厂商核对序列号，并选择能提供书面保修的店铺购买。",
   "Compare lines, not logos: HP sells ProBook (mainstream business), EliteBook (premium business) and ZBook (workstations), according to HP's October 2026 business-laptop glossary.": "比较产品系列，而非标志：根据HP 2026年10月的商务笔记本术语表，HP的产品分为ProBook（主流商务）、EliteBook（高端商务）和ZBook（移动工作站）。",
   "**Memory is the big catch.** Lenovo's PSREF sheets list the ThinkPad T14s Gen 1 and T14s Gen 4 as 'memory soldered to systemboard, no slots'. The standard T14 Gen 1 has one SO-DIMM slot, and iFixit shows two in the HP EliteBook 840 G8.": "**内存是最大的陷阱。** 联想PSREF规格表将ThinkPad T14s Gen 1和T14s Gen 4列为“内存焊接在主板上，无插槽”。标准版T14 Gen 1有一个SO-DIMM插槽，iFixit显示HP EliteBook 840 G8有两个插槽。",
   "Both makers' business keyboards are spill-resistant. HP itself says that does not make a laptop water-resistant, and that MIL-STD-810 testing is not a military certification.": "两家厂商的商务键盘都具有防泼溅设计。HP自己表示，这并不意味着笔记本防水，MIL-STD-810测试也不是军用认证。",

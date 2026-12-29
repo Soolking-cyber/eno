@@ -59,6 +59,8 @@
  * shape; new photos then score ~0 on it and no cover moves.
  */
 
+import { hasTooManyScans } from './jpeg-scans'
+
 /** The centre window kept per photo, in the pixels the image host STORES (fitted inside HOST_EDGE). */
 export const MARK_WINDOW_W = 320
 export const MARK_WINDOW_H = 96
@@ -244,6 +246,7 @@ export function coverByMark(keep: readonly number[], scores: readonly (number | 
 
 /** Decode one photo's centre window, or null. sharp is loaded lazily so importing this file is free. */
 export async function markWindowOf(buf: Buffer, hostEdge: number): Promise<MarkWindow | null> {
+  if (hasTooManyScans(buf)) return null
   try {
     const sharp = (await import('sharp')).default
     const lim = { limitInputPixels: PHOTO_INPUT_PIXELS }

@@ -6,6 +6,7 @@ mod health;
 mod own_reads;
 mod public_reads;
 mod serve;
+mod uploads;
 
 use std::{any::Any, sync::Arc};
 
@@ -27,6 +28,7 @@ pub use counters::{Counters, counters};
 pub use health::probe;
 pub use own_reads::{OwnReads, own_reads};
 pub use serve::{DRAIN_LIMIT, Stopped, listen_addr, serve};
+pub use uploads::{Uploads, uploads};
 
 /// Set by the image build. `dev` on a developer's machine.
 pub const BUILD_SHA: &str = match option_env!("ENO_BUILD_SHA") {
@@ -109,6 +111,7 @@ pub struct Pilot {
     reads: public_reads::Settings,
     counters: Option<Counters>,
     own: Option<OwnReads>,
+    uploads: Option<Uploads>,
 }
 
 /// `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has; it runs without either, and so does this.
@@ -129,6 +132,7 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
         reads: public_reads::Settings::new(&var),
         counters: counters::or_none(&var),
         own: own_reads::or_none(&var),
+        uploads: uploads::or_none(&var),
     })
 }
 
@@ -168,6 +172,9 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
         }
         if let Some(own) = pilot.own {
             ported = ported.merge(own.routes(db));
+        }
+        if let Some(uploads) = pilot.uploads {
+            ported = ported.merge(uploads.routes(db));
         }
         match pilot.counters.map(|counters| counters.routes(db)) {
             Some(Ok(counters)) => ported = ported.merge(counters),

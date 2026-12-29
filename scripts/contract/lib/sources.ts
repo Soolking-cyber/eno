@@ -20,6 +20,8 @@ const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'e
 const V1_STATUS = ['src/app/api/v1/status/route.ts', ...['api/auth', 'api/discovery-links', 'api/oauth', 'api/respond', 'client-ip', 'edition'].map((name) => `src/lib/${name}.ts`)]
 /** Who asks, and what decides which threads a person is shown. */
 const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch'].map((name) => `src/lib/${name}.ts`)
+/** How the kinds of a photo and a clip are told, where they are kept, and whose they are. */
+const FILES = ['api/handler', 'core/media', 'core/video-owner', 'ratelimit', 'supabase-admin'].map((name) => `src/lib/${name}.ts`)
 const THREADS = ['app-review-gates', 'edition', 'edition-scope', 'support-thread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
@@ -113,6 +115,10 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/conversations/{id}/offer': { route: 'api/conversations/[id]/offer', rust: `${CRATES}/eno-chat/src/routes/conversations_id_offer.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler', 'enforcement', 'messages', 'native-push', 'push', 'review-seat-accounts', 'review-seat-listings'].map((name) => `src/lib/${name}.ts`)] },
   '/api/report': { route: 'api/report', rust: `${CRATES}/eno-chat/src/routes/report.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'dispute', 'enforcement-machine', 'native-push', 'push', 'report-refile', 'reported-content', 'reported-content-pointer', 'trust', 'trust-math'].map((name) => `src/lib/${name}.ts`)] },
   '/api/report/appeal': { route: 'api/report/appeal', rust: `${CRATES}/eno-chat/src/routes/report_appeal.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'dispute', 'listing-image', 'native-push', 'push'].map((name) => `src/lib/${name}.ts`)] },
+  // Uploads. `only`: the account code, and the notices and publishing behind src/lib/enforcement.ts.
+  '/api/upload': { route: 'api/upload', rust: `${CRATES}/eno-account/src/routes/upload.rs`, only: [...WHO, ...FILES, ...['ai-guard', 'ai/claude-first', 'client-ip', 'edition', 'edition-scope', 'gemini', 'gemini-model', 'image-owner', 'listing-image', 'listing-photo-check', 'listing-photo-desk', 'listing-photo-hooks', 'listing-photo-refusal', 'listing-photo-verdict', 'review-seat-accounts', 'sharp-lazy', 'trips/dm-thread', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/upload/video/sign': { route: 'api/upload/video/sign', rust: `${CRATES}/eno-account/src/routes/upload_video_sign.rs`, only: [...WHO, ...FILES, 'src/lib/enforcement.ts', 'src/lib/enforcement-machine.ts'] },
+  '/api/upload/video/complete': { route: 'api/upload/video/complete', rust: `${CRATES}/eno-account/src/routes/upload_video_complete.rs`, only: [...WHO, ...FILES] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
   '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },

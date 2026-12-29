@@ -59,6 +59,9 @@ impl Pixels for Fake {
         if memmem::find(photo, b"BROKEN").is_some() {
             return Err(PhotoError::Refused("broken".to_owned()));
         }
+        if memmem::find(photo, b"SLOW").is_some() {
+            tokio::time::sleep(Duration::from_millis(1500)).await;
+        }
         Ok(Normalized {
             png: photo.to_vec(),
             width: 100,
@@ -153,6 +156,20 @@ fn of_a_million_fields_only_what_is_asked_for_stays() {
     assert_eq!((form.text("kind"), form.text("seller")), ("avatar", ""));
 }
 
+/// A text of any length is cut, and what is left is still a value nobody knows.
+#[test]
+fn a_long_text_is_not_kept() {
+    let text = |text: String| {
+        let body =
+            format!("--b\r\ncontent-disposition: form-data; name=\"kind\"\r\n\r\n{text}\r\n--b--");
+        let form = Form::read(b"b", &body.into(), FILES_OF_GUEST).unwrap();
+        form.text("kind").to_owned()
+    };
+    assert_eq!(text("x".repeat(1024)), "x".repeat(1024));
+    assert_eq!(text("x".repeat(5_000_000)).len(), 1024);
+    assert_eq!(text(format!("avatar{}", " ".repeat(2000))).len(), 1024);
+}
+
 #[test]
 fn a_form_takes_room_by_its_size_and_the_largest_fits() {
     let sized =
@@ -163,9 +180,10 @@ fn a_form_takes_room_by_its_size_and_the_largest_fits() {
     // More is refused before it is read; one that does not say may be the largest.
     for headers in [sized("999999999999"), sized("many"), HeaderMap::new()] {
         assert_eq!(weight(&headers, guest), 37);
-        assert_eq!(weight(&headers, person), 97);
+        assert_eq!(weight(&headers, person), 64);
     }
-    assert!(weight(&HeaderMap::new(), person) as usize <= ROOM);
+    assert!(weight(&HeaderMap::new(), person) as usize <= LARGEST);
+    assert!(weight(&HeaderMap::new(), guest) as usize <= ROOM_OF_GUESTS);
 }
 
 // ── A server on this machine: the storage, and the auth server ──
@@ -394,16 +412,80 @@ async fn without_the_photo_process_no_photo_is_called_bad() {
         bytes.splice(at..at + 4, *b"\xff\xd8\xff\xe0");
         Form::read(b"b", &bytes.into(), FILES_OF_GUEST).unwrap()
     };
+    let there = Arc::new(());
     let batch = |kind| Batch {
         cx: cx(NOWHERE, "http://127.0.0.1:1", None),
         me: None,
         form: form(kind),
+        visitor: Arc::downgrade(&there),
+        unnoted: AtomicBool::new(false),
     };
-    let said = "the photo process: no free place";
+    let said = "no photo could be made";
     let plain = batch("avatar").store(&Fake).await;
     assert_eq!(plain.unwrap_err().to_string(), said);
     let checked = batch("").checked(&Fake, Vec::new(), true).await;
     assert_eq!(checked.unwrap_err().to_string(), said);
+}
+
+#[tokio::test(start_paused = true)]
+async fn an_answer_comes_before_the_proxy_gives_up() {
+    let began = Instant::now();
+    let late = in_time(began, std::future::pending::<Result<(), Error>>()).await;
+    assert_eq!(late.unwrap_err().to_string(), "no answer in time");
+    assert!(began.elapsed() < Duration::from_secs(100));
+    // Time to note the files, once the photos have ended.
+    assert!(ONE_REQUEST + Duration::from_secs(15) < ANSWER_WITHIN);
+}
+
+/// The third request of one address waits, holds no room, and keeps nobody else out.
+#[tokio::test]
+async fn two_uploads_of_one_visitor_at_a_time() {
+    let hall = Hall::new();
+    let first = hall.enter("a", true, 20).await.unwrap();
+    let second = hall.enter("a", true, 1).await.unwrap();
+    let soon = Duration::from_millis(50);
+    assert!(
+        tokio::time::timeout(soon, hall.enter("a", true, 1))
+            .await
+            .is_err()
+    );
+    assert_eq!(hall.of_guests.available_permits(), ROOM_OF_GUESTS - 21);
+    drop(hall.enter("b", true, 10).await.unwrap());
+    drop(first);
+    drop(hall.enter("a", true, 1).await.unwrap());
+    drop(second);
+    drop(hall.enter("c", true, 1).await.unwrap());
+    assert_eq!(hall.turns.lock().unwrap().len(), 1);
+}
+
+/// Somebody signed in sends the largest forms there are, and a second person does too: everybody else goes on.
+#[tokio::test]
+async fn large_forms_keep_nobody_else_waiting() {
+    let hall = Hall::new();
+    let soon = Duration::from_millis(50);
+    let largest = u32::try_from(max_body(FILES_OF_PERSON) / MIB).unwrap();
+    let _first = hall.enter("a", false, largest).await.unwrap();
+    let mut next = Box::pin(hall.enter("a", false, 1));
+    let mut second = Box::pin(hall.enter("b", false, largest));
+    assert!(tokio::time::timeout(soon, &mut next).await.is_err());
+    assert!(tokio::time::timeout(soon, &mut second).await.is_err());
+    // Beside them there is room for two more, whoever came first.
+    let small = u32::try_from(LARGE).unwrap();
+    let c = tokio::time::timeout(soon, hall.enter("c", false, small)).await;
+    let d = tokio::time::timeout(soon, hall.enter("d", false, small)).await;
+    assert!(c.unwrap().is_ok() && d.unwrap().is_ok());
+}
+
+/// Two guests with the largest form: the second waits, and a person's form of any size does not.
+#[tokio::test]
+async fn guests_have_a_room_of_their_own() {
+    let hall = Hall::new();
+    let _first = hall.enter("a", true, 37).await.unwrap();
+    let soon = Duration::from_millis(50);
+    let second = hall.enter("b", true, 37);
+    assert!(tokio::time::timeout(soon, second).await.is_err());
+    let person = tokio::time::timeout(soon, hall.enter("c", false, 64)).await;
+    drop(person.unwrap().unwrap());
 }
 
 /// Made here, so that no file holds text in the shape of a token.
@@ -455,7 +537,7 @@ async fn ask(cx: &Cx, request: Request) -> (u16, HeaderMap, String) {
 }
 
 fn service(cx: &Cx) -> Router {
-    let all = routes(Fake)
+    let all = routes(Fake, Fake)
         .merge(upload_video_sign::routes())
         .merge(upload_video_complete::routes())
         .merge(upload_video_transcode::routes());
@@ -828,4 +910,52 @@ async fn answers_calls_and_rows_as_typescript() {
         .unwrap();
     assert_eq!(claimed, 2);
     assert!(cx.db.shutdown(Duration::from_secs(20)).await);
+
+    // Photos nobody is told of: the visitor leaves during the second of three, and nothing more is stored, and
+    // the first is noted for deletion. A photo that was told stays off the list, also when one beside it could not be made.
+    let photo = |what: &str| {
+        let head = "--b\r\ncontent-disposition: form-data; name=\"files\"; filename=\"1.jpg\"\r\ncontent-type: image/jpeg\r\n\r\n";
+        format!("{head}\u{ff}\u{d8}\u{ff}\u{e0}{what}\r\n")
+    };
+    for (what, leaves, status, stored, noted) in [
+        ("SLOW", true, 0, 1, 1),
+        ("SLOW", false, 200, 3, 0),
+        ("GONE", false, 200, 2, 0),
+    ] {
+        bench.empty(&head).await;
+        bench.run(r#"DELETE FROM "StorageTombstone""#).await;
+        let mut step = step(
+            "upload",
+            &format!("{}{}{}--b--\r\n", photo("one"), photo(what), photo("three")),
+        );
+        step.ct = Some("multipart/form-data; boundary=b".to_owned());
+        let cx = self::cx(&bench.url, &bench.base, None);
+        let asked = ask(&cx, step.request());
+        let got = if leaves {
+            tokio::time::timeout(Duration::from_millis(700), asked)
+                .await
+                .map_or(0, |got| got.0)
+        } else {
+            asked.await.0
+        };
+        assert!(cx.db.shutdown(Duration::from_secs(20)).await);
+        let uploads = bench.world.lock().unwrap().asks.len();
+        let rows: Vec<(String, String, String)> =
+            sqlx::query_as(r#"SELECT bucket, path, reason FROM "StorageTombstone""#)
+                .fetch_all(&mut bench.admin)
+                .await
+                .unwrap();
+        assert_eq!(
+            (got, uploads, rows.len()),
+            (status, stored, noted),
+            "{what} {leaves}"
+        );
+        for (bucket, path, reason) in rows {
+            assert_eq!(
+                (&*bucket, &*reason),
+                ("listings", "listing_image_rehost_pending")
+            );
+            assert_eq!(bench.names.plain(&path), "<new-ill-100x50.webp>");
+        }
+    }
 }

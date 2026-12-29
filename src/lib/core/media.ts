@@ -7,6 +7,7 @@ import { getSharp } from '@/lib/sharp-lazy'
 import { getSupabaseAdmin, LISTINGS_BUCKET, EVIDENCE_BUCKET, LISTING_VIDEOS_BUCKET } from '@/lib/supabase-admin'
 import { cardMarkRegion, inkForGreyPixels, watermarkPlacement } from '@/lib/core/watermark-mark'
 import { dHash } from '@/lib/image-hash'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 import { isListingVideoUrl, VIDEO_EXTENSIONS } from '@/lib/listing-image'
 
 // Listing-image media core. Single place that turns raw image bytes into a stored,
@@ -79,11 +80,12 @@ export type PreparedListingImage = { out: Buffer; sha256: string; nameFacts: str
  * since 2026-11-10, see above; the facts ride in the stored name) → re-encode WebP. sharp throws on a corrupt file, but it
  * DECODES SVG, GIF, TIFF and AVIF (measured), so this does not reject a disguised file: a caller taking
  * bytes from the public sniffs them first (sniffImageType). limitInputPixels guards decompression bombs. Null on bad
- * input. Never throws.
+ * input, and on a JPEG with more scans than a photo has (hasTooManyScans). Never throws.
  * `watermark: false` is for NON-listing assets (avatars / shop logos) only: their name carries no mark facts, so a
  * mark can never be drawn or baked over them.
  */
 export async function prepareListingImage(buf: Buffer, opts: { watermark?: boolean } = {}): Promise<PreparedListingImage | null> {
+  if (hasTooManyScans(buf)) return null
   let out: Buffer
   // Perceptual hash for duplicate detection — computed from the normalized (pre-WebP)
   // intermediate so a re-upload of the same source hashes identically, and embedded
@@ -255,6 +257,7 @@ const EVIDENCE_WEBP_QUALITY = 85
  * Never throws; null on bad input or storage failure.
  */
 export async function storeEvidenceImage(buf: Buffer, reportId: string): Promise<string | null> {
+  if (hasTooManyScans(buf)) return null
   let out: Buffer
   try {
     const sharp = await getSharp()

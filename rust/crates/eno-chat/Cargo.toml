@@ -20,6 +20,7 @@ eno-guard = { path = "../eno-guard" }
 eno-listings = { path = "../eno-listings" }
 eno-messages = { path = "../eno-messages" }
 eno-oauth = { path = "../eno-oauth" }
+eno-photos = { path = "../eno-photos" }
 eno-rules = { path = "../eno-rules" }
 eno-send = { path = "../eno-send" }
 eno-session = { path = "../eno-session" }
@@ -38,4 +39,3 @@ tracing = "0.1.45"
 uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
-eno-photos = { path = "../eno-photos" }

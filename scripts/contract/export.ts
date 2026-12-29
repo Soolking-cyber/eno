@@ -356,6 +356,8 @@ const READS: Record<string, string[]> = {
   'saved-listings-write': [], 'notifications-read': [], 'notifications-delete': [], 'feedback': [], 'price-alerts': [], 'consent': [],
   'typing': [], 'conversation-hide': [], 'message-unsend': [], 'offer-answer': [],
   'report': ['dispute-copy.json', 'reported-content.json', 'i18n.json'], 'report-appeal': ['dispute-copy.json'],
+  // Uploads.
+  'upload': [], 'upload-video': [],
   // Launch wave L2.
   'csp-report': [], 'signup-prompt': [], 'site-stats': [],
   'track-view': ['i18n.json', 'languages.json', 'language-names.json'],
