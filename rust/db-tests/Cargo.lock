@@ -1240,6 +1240,7 @@ dependencies = [
  "eno-schools",
  "eno-session",
  "eno-teachers",
+ "js-compat",
  "serde",
  "serde_json",
  "tokio",

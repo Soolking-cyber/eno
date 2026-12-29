@@ -8,6 +8,7 @@ import { openAiConfig } from '@/lib/classroom/llm-openai'
 import { logError, logWarn } from '@/lib/log'
 import { containsPhoneNumber } from '@/lib/phone'
 import { containsContactInfo, findBannedWord } from '@/lib/publish-guard'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 import { safeFetch } from '@/lib/ssrf'
 import { isPostableSubcategory, isVisaProductSlot, askableFacetsFor, LICENCE_CHECK_SUBCATEGORIES, postableSubcategoriesFor, rangeFacetsFor, resolveListingType, TAXONOMY, typesFor, type FacetDef } from '@/lib/taxonomy'
 import { Prisma } from '@/generated/prisma/client'
@@ -168,7 +169,9 @@ async function firstPhoto(url: string | undefined): Promise<string | null> {
   try {
     const res = await safeFetch(url, { timeoutMs: 8000 })
     if (!res.ok) return null
-    const buf = await sharp(Buffer.from(await res.arrayBuffer()), { limitInputPixels: 50_000_000 }).rotate().resize({ width: 512, height: 512, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 80 }).toBuffer()
+    const bytes = Buffer.from(await res.arrayBuffer())
+    if (hasTooManyScans(bytes)) return null
+    const buf = await sharp(bytes, { limitInputPixels: 50_000_000 }).rotate().resize({ width: 512, height: 512, fit: 'inside', withoutEnlargement: true }).jpeg({ quality: 80 }).toBuffer()
     return buf.toString('base64')
   } catch {
     return null

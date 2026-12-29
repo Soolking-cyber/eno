@@ -18,7 +18,7 @@ x-slot: &slot
   cap_drop: [ALL]
   security_opt: ["no-new-privileges:true"]
   pids_limit: 256
-  # Uploads need it (crates/eno-server/src/uploads.rs): two photo processes, 480 MB each at most as measured, 128 MB of forms, and the service.
+  # Uploads need it (crates/eno-server/src/uploads.rs): two photo processes, 480 MB each at most as measured, 136 MB of forms, and the service.
   # A photo process is the first to go when memory ends, and has an address space of 1 GB.
   mem_limit: 2g
   memswap_limit: 2g

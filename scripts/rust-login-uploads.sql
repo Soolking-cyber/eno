@@ -1,4 +1,4 @@
--- What the login of the Rust service (scripts/db-gate/grants.toml) may do about files nobody was told of (eno-account: upload.rs).
+-- What the login of the Rust service (scripts/db-gate/grants.toml) may do about files nobody was told of yet (eno-account: upload.rs).
 --
 --   psql "$DIRECT_URL" -X -v ON_ERROR_STOP=1 --single-transaction -f scripts/rust-login-uploads.sql     as postgres, before `role.mjs --apply`
 --
@@ -17,4 +17,17 @@ LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS 
   SELECT count(*) FROM added
 $$;
 
+-- Takes such notes off the list again, just before a visitor is told the addresses. ⛔ Only notes of the function above, by the same names and
+-- the same reason, and none that is due. Says how many.
+CREATE OR REPLACE FUNCTION public.keep_told_photos(names text[]) RETURNS bigint
+LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+  WITH gone AS (
+    DELETE FROM public."StorageTombstone"
+     WHERE bucket = 'listings' AND reason = 'listing_image_rehost_pending' AND path = ANY (names[1:8]) AND "notBefore" > (now() AT TIME ZONE 'utc')
+       AND path ~ '^[0-9]{13}-[a-z0-9]{1,6}(-i[dl]{2}-[0-9]+x[0-9]+)?(-h[0-9a-f]{16})?\.webp$'
+    RETURNING 1)
+  SELECT count(*) FROM gone
+$$;
+
+REVOKE ALL ON FUNCTION public.keep_told_photos(text[]) FROM PUBLIC, anon, authenticated, service_role;
 REVOKE ALL ON FUNCTION public.note_untold_photos(text[]) FROM PUBLIC, anon, authenticated, service_role;

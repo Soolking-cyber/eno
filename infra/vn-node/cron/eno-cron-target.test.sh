@@ -97,6 +97,7 @@ check "a name that is a path is refused" '! target off ../state && [ -e "$W/rs/s
 fresh; mkdir "$W/bin"
 { echo 'set -e'; sed -n '/^install -d .*eno\/bin$/,/^for job in/p' "$HERE/install-cron-timers.sh" | sed '$d'; } | sed "s#/opt/eno/bin#$W/bin#g" > "$W/install.sh"
 printf '#!/usr/bin/env bash\nsleep 1\n%s\necho "the old one to its end"\n' "$(printf '# %.0s\n' {1..300})" > "$W/bin/eno-cron.sh"
+# shellcheck disable=SC2034 # the check below reads it
 bash "$W/bin/eno-cron.sh" > "$W/said" 2>&1 & OLD=$!
 sleep 0.3
 check "a run goes on to its end while the installer replaces its script" 'bash "$W/install.sh" && wait "$OLD" && [ "$(cat "$W/said")" = "the old one to its end" ]'

@@ -8,6 +8,7 @@ import { TAXONOMY, isPostableCategory } from '@/lib/taxonomy'
 import { containsPhoneNumber } from '@/lib/phone'
 import { categoryHasBrand } from '@/lib/brand'
 import { sniffImageType } from '@/lib/core/media'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -71,7 +72,7 @@ export async function POST(req: NextRequest) {
     const raw = Buffer.from(await file.arrayBuffer())
     // ⛔ THE BYTES, NOT THE LABEL, BEFORE ANY SHARP CALL: JPEG, PNG or WebP, as in /api/upload (sniffImageType). Our web form
     // re-encodes and both native apps send JPEG.
-    if (!sniffImageType(raw)) {
+    if (!sniffImageType(raw) || hasTooManyScans(raw)) {
       console.warn('[ai/classify] rejected bytes', file.type, 'head', raw.subarray(0, 8).toString('hex'))
       return NextResponse.json({ error: 'decode_failed', type: file.type }, { status: 400 })
     }

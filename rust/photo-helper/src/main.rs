@@ -75,12 +75,14 @@ fn run() -> Result<(Answer, Vec<u8>), String> {
 /// which is why [`sandbox::Memory`] is asked too. ⚠️ A limit of the library's own, for a photo that claims too much, is the photo's fault, and
 /// sharp says the same.
 fn ours(text: &str) -> bool {
-    const LIMITS: [&str; 5] = [
+    const LIMITS: [&str; 7] = [
         "out of memory",
         "insufficient memory",
         "cannot allocate memory",
         "memory allocation error",
         "operation not permitted",
+        "unable to create thread",
+        "error creating thread",
     ];
     let text = text.to_ascii_lowercase();
     !text.contains("security limit") && LIMITS.iter().any(|limit| text.contains(limit))
@@ -96,6 +98,7 @@ mod tests {
             "vips_tracked: out of memory -- size == 144MB",
             "VipsJpeg: Insufficient memory (case 4)",
             "open: Operation not permitted",
+            "vips: Error creating thread: Resource temporarily unavailable",
         ] {
             assert!(ours(text), "{text}");
         }

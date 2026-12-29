@@ -33,16 +33,17 @@ const PEOPLE: [(&str, &str, bool, &str); 5] = [
     ("c4", "desk@up.example.test", false, "good_standing"),
     ("c5", "c5@up.example.test", false, "suspended"),
 ];
-/// What the script makes of every photo.
-const MADE: &[u8] = b"MADE";
+/// What the script makes of every photo: the head of a WebP of 100 by 50 pixels.
+const MADE: &[u8] = b"RIFF\x16\0\0\0WEBPVP8L\x0a\0\0\0/c@\x0c\0\0\0\0\0\0";
 /// Draws 100 by 50 pixels of nothing, finds no ink, is slow when told, and fails when told.
 const PROGRAM: &str = r#"#!/bin/sh
 asked=$(tr -d '\000' | tr -c '[:print:]' ' ')
 say() { printf "\\$(printf %03o ${#1})\\000\\000\\000%s" "$1"; }
-case "$asked" in *GONE*) exit 3;; *SLOW*) sleep 2;; esac
+case "$asked" in *GONE*) exit 3;; *SLOW*) sleep 2;; *LONG*) exec sleep 20;; esac
 case "$asked" in
   *'"Raw"'*) say '{"Refused":"no"}';;
-  *) say '{"Drawn":{"width":100,"height":50,"channels":3}}'; printf MADE;;
+  *) say '{"Drawn":{"width":100,"height":50,"channels":3}}';
+     printf 'RIFF\026\000\000\000WEBPVP8L\012\000\000\000/c@\014\000\000\000\000\000\000';;
 esac
 "#;
 
@@ -169,6 +170,18 @@ impl Site {
         (status, serde_json::from_slice(&body).unwrap_or_default())
     }
 
+    /// Photos of somebody who is not signed in.
+    async fn guest(&self, ip: &str, photos: &[&str]) -> u16 {
+        let request = Request::post("/api/upload")
+            .header("host", "eno.vn")
+            .header("x-eno-edge", "edge")
+            .header("cf-connecting-ip", ip)
+            .header("content-type", "multipart/form-data; boundary=b");
+        let request = request.body(Body::from(form("", false, photos)));
+        let answer = self.app.clone().oneshot(request.expect("request")).await;
+        answer.expect("answer").status().as_u16()
+    }
+
     /// Photos for the shop of this person, or for no listing.
     async fn photos(&self, person: &str, checked: bool, photos: &[&str]) -> (u16, Value) {
         self.post(
@@ -255,6 +268,7 @@ async fn without<T>(right: &str, work: impl Future<Output = T>) -> T {
 async fn seed() {
     let mut rows = vec![
         r#"DELETE FROM "StorageTombstone""#.to_owned(),
+        "DELETE FROM rl_window WHERE name = 'upload-ip'".to_owned(),
         r#"DELETE FROM "Handle" WHERE "sellerId" LIKE 'up-%'"#.to_owned(),
         r#"DELETE FROM "Seller" WHERE id LIKE 'up-%'"#.to_owned(),
     ];
@@ -323,17 +337,44 @@ async fn uploads_need_exactly_their_rights() {
     }
     site.asked();
 
-    // The second photo finds no photo process: the first is taken back, for which the login may ask one function and has no right on the list.
+    // The second photo breaks its process: it is left out, and the others are stored. When none could be made the fault is ours.
     let half = ["one", "GONE", "three"];
-    assert_eq!(site.photos("c1", false, &half).await.0, 500);
-    assert_eq!(site.asked().len(), 1);
+    for (checked, stored) in [(false, 2), (true, 0)] {
+        let (status, said) = site.photos("c1", checked, &half).await;
+        assert_eq!(status, 200, "{said}");
+        let reasons = said["reasons"].as_array().expect("reasons");
+        assert!(reasons.contains(&json!("unavailable")), "{said}");
+        assert_eq!(said["urls"].as_array().map(Vec::len), Some(stored));
+        assert_eq!(site.asked().len(), stored);
+        assert_eq!(site.photos("c1", checked, &["GONE"]).await.0, 500);
+    }
+    assert!(noted().await.is_empty() && site.asked().is_empty());
+    // One takes longer than a guest may: the same.
+    let began = std::time::Instant::now();
+    assert_eq!(site.guest("198.51.100.9", &["one", "LONG", "three"]).await, 200);
+    assert!(began.elapsed() < Duration::from_secs(19));
+    assert_eq!(site.asked().len(), 2);
     let one = [(
         "listings".to_owned(),
         "listing_image_rehost_pending".to_owned(),
     )];
-    assert_eq!(noted().await, one);
     let note = "EXECUTE ON FUNCTION public.note_untold_photos(text[])";
-    assert_eq!(without(note, site.photos("c1", false, &half)).await.0, 500);
+    // No file without a note: nothing is sent to the storage when the note cannot be written.
+    site.asked();
+    assert_eq!(
+        without(note, site.photos("c1", false, &["one"])).await.0,
+        500
+    );
+    assert!(noted().await.is_empty() && site.asked().is_empty());
+    // And no address is told while its note stands.
+    let keep = "EXECUTE ON FUNCTION public.keep_told_photos(text[])";
+    assert_eq!(
+        without(keep, site.photos("c1", false, &["one"])).await.0,
+        500
+    );
+    assert_eq!(noted().await, one);
+    let (status, said) = site.photos("c1", false, &["one", "two"]).await;
+    assert_eq!((status, said["failed"].as_u64()), (200, Some(0)), "{said}");
     assert!(noted().await.is_empty());
     let mut db = common::owner().await;
     let fresh = "1792300000000-abc123-ill-100x50.webp";
@@ -346,7 +387,78 @@ async fn uploads_need_exactly_their_rights() {
             .expect("note");
         assert_eq!(added, new);
     }
+    // Only a note of an upload comes off again, and none that is due.
+    let kept = "SELECT keep_told_photos(ARRAY[$1])";
+    let mut keeps = async |change: &str, taken: i64| {
+        run([format!(r#"UPDATE "StorageTombstone" SET {change}"#)]).await;
+        let count: i64 = sqlx::query_scalar(kept)
+            .bind(fresh)
+            .fetch_one(&mut db)
+            .await
+            .expect("keep");
+        assert_eq!(count, taken, "{change}");
+    };
+    let hour = "(now() AT TIME ZONE 'utc') + interval '1 hour'";
+    keeps("reason = 'account_deleted'", 0).await;
+    let due = "reason = 'listing_image_rehost_pending', \"notBefore\" = now() AT TIME ZONE 'utc'";
+    keeps(due, 0).await;
+    keeps(
+        &format!("bucket = 'listing-videos', \"notBefore\" = {hour}"),
+        0,
+    )
+    .await;
+    keeps("bucket = 'listings'", 1).await;
+    assert!(noted().await.is_empty());
+    site.asked();
+
+    // The service is stopped while the second photo is drawn: the first is stored, and its note is there already.
+    let app = site.app.clone();
+    let stopped = tokio::spawn(async move {
+        let request = Request::post("/api/upload")
+            .header("host", "eno.vn")
+            .header("x-eno-edge", "edge")
+            .header("cf-connecting-ip", "203.0.113.9")
+            .header("authorization", format!("Bearer {}", token("c1")))
+            .header("content-type", "multipart/form-data; boundary=b");
+        let request = request.body(Body::from(form("c1", false, &["one", "SLOW"])));
+        app.oneshot(request.expect("request")).await
+    });
+    for _ in 0..40 {
+        if !site.asked.lock().expect("lock").is_empty() {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
+    assert_eq!(site.asked().len(), 1);
     assert_eq!(noted().await, one);
+    stopped.abort();
+    tokio::time::sleep(Duration::from_secs(3)).await;
+    noted().await;
+    site.asked();
+
+    // Six guests with photos that take all the time there is, of two networks: a person's photo goes through beside them.
+    let guests = ["2001:db8:1:1::1", "2001:db8:1:1::2", "2001:db8:1:1:9::3"];
+    let guests = guests
+        .into_iter()
+        .chain(["198.51.100.1", "198.51.100.2", "198.51.100.3"]);
+    let guests = futures_util::future::join_all(guests.map(|ip| site.guest(ip, &["LONG"])));
+    let person = async {
+        tokio::time::sleep(Duration::from_secs(1)).await;
+        let began = std::time::Instant::now();
+        let status = site.photos("c1", false, &["one"]).await.0;
+        (status, began.elapsed())
+    };
+    let (guests, (status, took)) = tokio::join!(guests, person);
+    assert_eq!((guests, status), (vec![500; 6], 200));
+    assert!(took < Duration::from_secs(6), "{took:?}");
+    // The three addresses of one network are one visitor.
+    let count = r#"SELECT sum(count)::bigint FROM rl_window WHERE name = 'upload-ip' AND key = 'v6:2001:db8:1:1'"#;
+    let mut owner = common::owner().await;
+    let count: i64 = sqlx::query_scalar(count)
+        .fetch_one(&mut owner)
+        .await
+        .expect("count");
+    assert_eq!(count, 3);
     site.asked();
 
     // Somebody who leaves.
@@ -403,13 +515,37 @@ async fn uploads_need_exactly_their_rights() {
     assert_eq!(complete("c1", 2).await, (415, 2));
 }
 
+/// The database API takes a token of any role its login may become. Not of this one, whatever is granted to everybody.
+#[tokio::test]
+async fn only_the_storage_server_may_work_as_the_files_login() {
+    let mut db = common::owner().await;
+    let members = "SELECT array_agg(rolname::text) FROM pg_roles
+        WHERE NOT rolsuper AND rolname <> 'eno_rust_files' AND pg_has_role(oid, 'eno_rust_files', 'MEMBER')";
+    let members: Vec<String> = sqlx::query_scalar(members)
+        .fetch_one(&mut db)
+        .await
+        .expect("members");
+    assert_eq!(members, ["supabase_storage_admin"]);
+    // As PostgREST does it for each request.
+    for (login, may) in [("authenticator", false), ("supabase_storage_admin", true)] {
+        let mut tx = db.begin().await.expect("begin");
+        let login = format!("SET LOCAL SESSION AUTHORIZATION {login}");
+        tx.execute(sqlx::raw_sql(sqlx::AssertSqlSafe(login)))
+            .await
+            .expect("login");
+        let role = "SELECT set_config('role', 'eno_rust_files', true)";
+        assert_eq!(tx.execute(role).await.is_ok(), may);
+    }
+}
+
 /// The storage server works as this role, so what its policies say is what its key may do. The real server was asked once by hand.
 #[tokio::test]
 async fn the_files_login_stays_within_its_two_buckets() {
     let mut db = common::owner().await;
     let mut tx = db.begin().await.expect("begin");
     let setup = "INSERT INTO storage.buckets (id, name) SELECT b, b FROM unnest(ARRAY['listings', 'listing-videos', 'evidence']) b ON CONFLICT DO NOTHING;
-        INSERT INTO storage.objects (id, bucket_id, name) SELECT gen_random_uuid(), b, 'old' FROM unnest(ARRAY['listings', 'listing-videos', 'evidence']) b;
+        INSERT INTO storage.objects (id, bucket_id, name, created_at) SELECT gen_random_uuid(), b, n, now() - a
+          FROM unnest(ARRAY['listings', 'listing-videos', 'evidence']) b, (VALUES ('old', interval '119 minutes'), ('older', interval '121 minutes')) f(n, a);
         CREATE POLICY everybody ON storage.objects USING (true) WITH CHECK (true);
         SET LOCAL ROLE eno_rust_files";
     tx.execute(sqlx::raw_sql(setup)).await.expect("setup");
@@ -437,7 +573,7 @@ async fn the_files_login_stays_within_its_two_buckets() {
             .await
             .expect("see");
         assert_eq!(seen == 1, add, "{bucket}");
-        let gone = "DELETE FROM storage.objects WHERE bucket_id = $1 AND name = 'old'";
+        let gone = "DELETE FROM storage.objects WHERE bucket_id = $1 AND name LIKE 'old%'";
         let gone = sqlx::query(gone)
             .bind(bucket)
             .execute(&mut *tx)
@@ -445,6 +581,13 @@ async fn the_files_login_stays_within_its_two_buckets() {
             .expect("remove");
         assert_eq!(gone.rows_affected(), remove, "{bucket}");
     }
+    // A clip that has been there for longer than two hours stays.
+    let stays = "SELECT count(*) FROM storage.objects WHERE bucket_id = 'listing-videos' AND name = 'older'";
+    let stays: i64 = sqlx::query_scalar(stays)
+        .fetch_one(&mut *tx)
+        .await
+        .expect("see");
+    assert_eq!(stays, 1);
     let mut change = tx.begin().await.expect("savepoint");
     let renamed = "UPDATE storage.objects SET name = 'x'";
     assert!(sqlx::query(renamed).execute(&mut *change).await.is_err());
