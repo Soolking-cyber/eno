@@ -300,7 +300,7 @@ async fn get_ad_offer<P>(
     let cfg = config_of(cx)?;
     let offer = ad_offer(&cx.cx, cfg.as_ref(), DbTime::now())
         .await
-        .map_err(|error| internal(format!("the ad offer could not be read: {error:?}")))?;
+        .map_err(|error| internal(format!("the ad offer could not be read: {error}")))?;
     let mut listing = Value::Null;
     if let Some(id) = args["listingId"].as_str().filter(|id| !id.is_empty()) {
         let checked = check_ad_listing(&cx.cx, id, auth.seller_id)

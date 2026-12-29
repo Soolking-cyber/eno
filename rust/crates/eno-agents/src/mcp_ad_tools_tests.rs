@@ -417,7 +417,7 @@ fn ctx_with(db: &Db, sale: bool, more: &[(&str, &str)], fetch: Fetch) -> AdCtx<N
     AdCtx {
         reviewer: Arc::new(AdReviewer::new(cx.clone(), None, NoPhoto, translator)),
         stats: Arc::new(AdStats::new(db.clone())),
-        urls: OfferUrls {},
+        urls: OfferUrls::from_config(&cx.config).unwrap(),
         cx,
     }
 }
@@ -445,7 +445,7 @@ const DESK: (&str, &str) = ("HIDDEN_DESK_OWNER_EMAILS", "desk@example.test");
 
 /// The offer, a new payment request and a refused review (`w/shared-lib_mcp-1/oracle/waits.ts`).
 #[tokio::test]
-#[ignore = "needs a throwaway database, and the offer of shared:lib/ads#4"]
+#[ignore = "needs a throwaway database"]
 async fn offer_payment_request_and_review_as_typescript() {
     let mut recorded = lines(include_str!(
         "../tests/fixtures/shared-lib_mcp-1-waits.jsonl"
@@ -536,7 +536,7 @@ fn since(start: DbTime, ours: &mut Value) {
 /// Paid calls through the stand-in and approved creatives (`w/shared-lib_mcp-1/oracle/paid.ts`): the answers, whom the site asked, and
 /// the rows left.
 #[tokio::test]
-#[ignore = "needs a throwaway database, and the offer of shared:lib/ads#4"]
+#[ignore = "needs a throwaway database"]
 async fn paid_calls_as_typescript() {
     let recorded = include_str!("../tests/fixtures/shared-lib_mcp-1-paid.jsonl");
     let mut recorded: Vec<Value> = lines(recorded).collect();
