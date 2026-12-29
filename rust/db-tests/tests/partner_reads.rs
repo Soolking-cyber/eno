@@ -565,7 +565,16 @@ async fn what_the_login_itself_may_ask() {
             "the webhooks",
         ),
         (r#"SELECT count(phone) FROM "Seller""#, "the numbers"),
-        (r#"SELECT count(id) FROM "ListingAd""#, "the ads"),
+        // The feed shows ads that run (own_ads.rs names each column), and not whose they are, who booked them or how often they were seen.
+        (r#"SELECT count("sellerId") FROM "ListingAd""#, "whose ads"),
+        (
+            r#"SELECT count("bookedByKeyId") FROM "ListingAd""#,
+            "the keys of ads",
+        ),
+        (
+            r#"SELECT count(impressions) FROM "ListingAd""#,
+            "the counts of ads",
+        ),
         (r#"SELECT count("adId") FROM "AdStat""#, "their figures"),
     ] {
         let refused = sqlx::query(closed).execute(&mut db).await.expect_err(why);
