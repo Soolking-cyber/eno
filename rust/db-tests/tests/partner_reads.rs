@@ -36,7 +36,7 @@ async fn server(switch: Option<&'static str>) -> Router {
         "NEXT_PUBLIC_APP_REVIEW_GATES" => Some(String::new()),
         "NEXT_PUBLIC_APP_URL" => Some("https://eno.vn".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
-        "HIDDEN_DESK_OWNER_EMAILS" => Some("desk@part.example.test".to_owned()),
+        "HIDDEN_DESK_OWNER_EMAILS" => Some(format!("gamma-{NEVER}@part.example.test")),
         "ENO_RS_PARTNER_KEYS" => switch.map(str::to_owned),
         name => std::env::var(name).ok(),
     };
@@ -154,13 +154,8 @@ fn steady(mut answer: Answer) -> Answer {
 #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
 async fn a_key_reads_its_own_shop() {
     run(clear()).await;
-    // Without one of eno's own desks a search refuses to answer.
-    run([
-        r#"INSERT INTO "Profile" (id, email, "updatedAt") VALUES ('00000000-0000-4000-8000-0000000000c3', 'desk@part.example.test', now())"#,
-        r#"INSERT INTO "Seller" (id, name, "ownerId") VALUES ('part-desk', 'desk', '00000000-0000-4000-8000-0000000000c3')"#,
-    ]
-    .map(str::to_owned))
-    .await;
+    // One of eno's own desks, whose listings the site does not show. Without one a search refuses to answer.
+    run(shop("gamma", "00000000-0000-4000-8000-0000000000c3", "g")).await;
     run(shop("alpha", "00000000-0000-4000-8000-0000000000c1", "a")).await;
     run(shop("beta", "00000000-0000-4000-8000-0000000000c2", "b")).await;
     let on = server(Some("on")).await;
@@ -317,15 +312,18 @@ async fn the_tools_of_an_agent(on: &Router) {
         other => panic!("{other:?}"),
     };
     // Strangers search what is public.
-    let query = json!({ "q": "alpha" });
+    let query = json!({ "q": "thing", "limit": 20 });
     let public = found(call(on, None, "search_listings", query).await);
     let shown = public.to_string();
     assert!(shown.contains("alpha thing"), "{shown}");
+    assert!(shown.contains("beta thing"), "{shown}");
     assert!(!shown.contains("withheld"), "{shown}");
+    assert!(!shown.contains("gamma"), "{shown}");
     for (id, there) in [
         ("part-alpha-one", true),
         ("part-alpha-held", false),
         ("part-alpha-gone", false),
+        ("part-gamma-one", false),
     ] {
         let said = call(on, None, "get_listing_details", json!({ "id": id })).await;
         let Said::Here((200, result)) = said else {

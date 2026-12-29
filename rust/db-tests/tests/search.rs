@@ -98,7 +98,7 @@ async fn a_search_is_the_owners_and_as_fast() {
     ] {
         let _ = sqlx::query(sql).execute(&mut login).await;
     }
-    let mut slow = Vec::new();
+    let (mut slow, mut common) = (Vec::new(), 0);
     let counted = sqlx::query("SELECT watch.pg_stat_statements_reset()")
         .execute(&mut login)
         .await;
@@ -113,9 +113,11 @@ async fn a_search_is_the_owners_and_as_fast() {
         let total = &ours["total"];
         println!("{question}: {total} found, owner {owners_ms:.0} ms, service {ms:.0} ms");
         assert_eq!(ours, theirs, "{question}");
+        common += usize::from(total.as_u64() > Some(5000));
         if ms > 2.0 * owners_ms + 100.0 {
             slow.push(question);
         }
     }
+    assert!(common > 3, "the seeded words are not there");
     assert!(slow.is_empty(), "{slow:?}");
 }
