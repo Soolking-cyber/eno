@@ -10,9 +10,12 @@
 #            digits and `.`, `_`, `~`, `-`; a route of Next's that it would also take (`/api/x/search` beside `/api/x/{id}`) must be in the
 #            same group, unless that route answers none of the group's methods. Any other spelling of an address (`%2e`, `//`, a trailing
 #            slash) stays with Next.
+#   once     true for a GET that spends something, as the way back of a sign-in spends its code. nginx asks Rust alone, for 240 s, and neither
+#            Next nor the bridge after it, not even when Rust is down. Such a group names GET and HEAD: Next would run the GET for a HEAD.
+#            ⛔ The route in Rust has a HEAD of its own that answers 405 and spends nothing. The addresses under /auth/ need it.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
 #   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
-#            405 for one that only takes a POST and says so itself.
+#            405 for one that only takes a POST and says so itself. 307 for a way back of a sign-in: without a code it leads home.
 #   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
 #            also answers 200 when something behind it is broken.
 #

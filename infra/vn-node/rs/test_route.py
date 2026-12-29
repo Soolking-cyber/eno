@@ -74,6 +74,17 @@ paths = ["/api/v1/shop"]
 probe = "/api/v1/shop"
 probe_status = 401
 probe_has = "Invalid or revoked"
+
+[[group]]
+name = "callback"
+owner = "test"
+on = true
+once = true
+methods = ["GET", "HEAD"]
+paths = ["/auth/callback"]
+probe = "/auth/callback"
+probe_status = 307
+probe_has = "^location: .*auth_error="
 """
 
 # Next or Rust: the same answer but for `x-stub`. Every request is written down as it arrived.
@@ -92,7 +103,7 @@ class H(socketserver.StreamRequestHandler):
         with open(log, "a") as f: f.write(json.dumps([name, method, path, headers, len(body)]) + "\n")
         if method == "PROBE":
             # As axum does for a path it has.
-            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD", "/api/v1/shop": "GET,HEAD"}.get(path)
+            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD", "/api/v1/shop": "GET,HEAD", "/auth/callback": "GET,HEAD"}.get(path)
             if os.path.exists(log + "." + name + ".read-only"): allow = "GET,HEAD"
             if os.path.exists(log + "." + name + ".no-x") and path.endswith("/x"): allow = None
             if headers.get("x-eno-edge") != "''' + SECRET + r'''" or not allow: self.wfile.write(b"HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\n\r\n")
@@ -117,6 +128,8 @@ class H(socketserver.StreamRequestHandler):
         if path == "/api/v1/shop": text = "Invalid or revoked API key." if headers.get("authorization", "") == "Bearer eno_live_" + "0" * 32 else "Missing API key."
         if path == "/api/picky" and "x-real-ip" in headers and os.path.exists(log + "." + name + ".picky-nginx"): text = open(log + "." + name + ".picky-nginx").read()
         elif path == "/api/picky" and os.path.exists(log + "." + name + ".picky"): text = open(log + "." + name + ".picky").read()
+        if path.startswith("/auth/callback") and method == "HEAD" and name != "next" and not os.path.exists(log + ".head-spends"): status, text = "405 Method Not Allowed", ""
+        if path.startswith("/auth/callback") and status == "200 OK": status, text = "307 Temporary Redirect", "Location: https://eno.vn/?auth_error=x|" + name
         extra = text.partition("|")[0] + "\\r\\n" if "|" in text else ""
         text = text.partition("|")[2] if "|" in text else text
         out = b"" if method == "HEAD" else text.encode()
@@ -235,7 +248,7 @@ class Route(unittest.TestCase):
         # Longer than a held visitor of these tests; the test of a silent server makes it shorter.
         cls.location = local((HERE / "eno-rs-location.conf").read_text())
         assert cls.location.count("proxy_read_timeout 15s;") == 1
-        assert cls.location.count("proxy_read_timeout 240s;") == 3   # writes, the bridge, and what Rust hands on
+        assert cls.location.count("proxy_read_timeout 240s;") == 4   # writes, what must arrive once, the bridge, and what Rust hands on
         cls.write_location("60s")
         site = (NGINX_DIR / "eno.conf").read_text()
         # The two lines of README.md are in it, in the server eno.vn alone.
@@ -256,8 +269,10 @@ class Route(unittest.TestCase):
         cls.map.write_text(cls.off_map)
 
     @classmethod
-    def write_location(cls, limit, writes="240s"):
-        reads, write, rest = cls.location.partition("location @eno_rs_write {")
+    def write_location(cls, limit, writes="240s", once="240s"):
+        before, name, own = cls.location.partition("location @eno_rs_once {")
+        location = before + name + own.replace("read_timeout 240s", f"read_timeout {once}", 1)
+        reads, write, rest = location.partition("location @eno_rs_write {")
         text = reads.replace("read_timeout 15s", f"read_timeout {limit}") + write + rest.replace("read_timeout 240s", f"read_timeout {writes}", 1)
         (cls.dir / "snippets/eno-rs-location.conf").write_text(text)
 
@@ -1153,8 +1168,8 @@ class Route(unittest.TestCase):
             self.start("next", 43001)
         self.settles("next", "GET", "/api/demo")
 
-    def with_limit(self, limit, writes="240s"):
-        self.write_location(limit, writes)
+    def with_limit(self, limit, writes="240s", once="240s"):
+        self.write_location(limit, writes, once)
         self.addCleanup(self.write_location, "60s")
         self.load(self.map.read_text())
 
@@ -1237,6 +1252,63 @@ class Route(unittest.TestCase):
         spec.loader.exec_module(watch)
         watch.ACCESS_LOGS = (str(log),)
         return watch.requests(time.time() - 60, time.time() + 1)
+
+    def test_a_get_that_spends_a_code_arrives_once(self):
+        self.switch("on", "callback")
+        self.assertEqual(self.who("GET", "/auth/callback?code=x"), "rust-a")
+        self.with_limit("1s")
+        self.start("bridge", 43011)
+        self.addCleanup(self.stop, "bridge")
+        # Longer than any other read may take, and it is still Rust's answer.
+        self.trouble("rust-a", "slow")
+        for method, status in (("GET", 307), ("HEAD", 405)):
+            self.log.write_text("")
+            self.assertEqual(self.ask(method, "/auth/callback?code=x")[0], status)
+            self.assertEqual([(r[0], r[1], r[2]) for r in self.requests()], [("rust-a", method, "/auth/callback?code=x")])
+        # Whatever goes wrong after that: nobody else gets the code.
+        for trouble in ("502", "504", "500"):
+            self.trouble("rust-a", trouble)
+            self.log.write_text("")
+            self.assertEqual(self.ask("GET", "/auth/callback?code=x")[0], int(trouble))
+            self.assertEqual([r[0] for r in self.requests()], ["rust-a"], trouble)
+        self.with_limit("1s", once="1s")
+        self.trouble("rust-a", "silent")
+        self.log.write_text("")
+        self.assertEqual([self.ask(method, "/auth/callback?code=x")[0] for method in ("GET", "HEAD")], [504, 504])
+        self.assertEqual([r[0] for r in self.requests()], ["rust-a", "rust-a"])
+        self.stop("rust-a")
+        try:
+            self.log.write_text("")
+            self.assertEqual(self.ask("GET", "/auth/callback?code=x")[0], 502)
+            self.assertEqual(self.requests(), [])
+        finally:
+            self.start("rust-a", 43003)
+        # The neighbour in another spelling, and everything after `off`, is Next's.
+        self.assertEqual(self.who("GET", "/auth/callback/x"), "next")
+        self.switch("off", "callback")
+        self.assertEqual(self.who("GET", "/auth/callback?code=x"), "next")
+
+    def test_a_head_that_would_run_the_get_is_found_before_the_switch(self):
+        spends = self.dir / "requests.head-spends"
+        spends.touch()
+        self.addCleanup(spends.unlink)
+        said = self.switch("on", "callback", code=1)
+        self.assertIn("HEAD /auth/callback with: 307", said)
+        self.assertIn("nothing was changed", said)
+        self.assertEqual((self.on(), {r[0] for r in self.requests()}), ("", {"rust-a"}))
+
+    def test_once_needs_an_nginx_that_knows_it(self):
+        for file, line in (("eno-rs-location.conf", "location @eno_rs_once {"), ("eno-rs-route.conf", "if ($eno_rs = eno_rs_once) {")):
+            snippet = self.dir / "snippets" / file
+            fine = snippet.read_text()
+            self.assertEqual(fine.count(line), 1)
+            snippet.write_text(fine.replace(line, line.replace("eno_rs_once", "eno_rs_elsewhere")))
+            try:
+                said = self.switch("on", "callback", code=1)
+            finally:
+                snippet.write_text(fine)
+            self.assertIn("nginx has no location @eno_rs_once", said)
+            self.assertEqual((self.on(), self.requests()), ("", []))
 
     def test_which_answers_of_rust_go_on_to_next(self):
         for group in ("demo", "demo-write"):
@@ -1583,6 +1655,16 @@ class Routes(unittest.TestCase):
         for wrong in (guest.replace("401", "500"), guest.replace("401", '"401"'), guest.replace('probe_has = "auth"', "")):
             with self.subTest(wrong):
                 self.assertIn("`probe_status` is 401", self.tool("list", routes=wrong).stderr)
+        # What spends a code: said to do so, with its HEAD, by whole addresses.
+        sign_in = "[[group]]" + ROUTES.split("[[group]]")[-1]
+        self.assertEqual(self.tool("list", routes=sign_in).returncode, 0)
+        [line] = [line for line in self.tool("map", "--on", "callback", routes=sign_in).stdout.splitlines() if line.startswith('  "~^eno')]
+        self.assertIn('(?:GET|HEAD) (?:/auth/callback)(?:\\?|$)" eno_rs_once;', line)
+        for old, new, why in (("once = true\n", "", "`once` is"), ("once = true", "once = false", "`once` is"), ("once = true", 'once = "yes"', "`once` is"),
+                              ('"GET", "HEAD"', '"GET"', "names GET and HEAD"), ('["/auth/callback"]', '["/auth/{what}"]', "not a path"),
+                              ('["/auth/callback"]', '["/auth/callback", "/auth/escape"]', "not a path")):
+            with self.subTest(new):
+                self.assertIn(why, self.tool("list", routes=sign_in.replace(old, new)).stderr)
         # A single file outside those roots is taken by its whole address only.
         self.assertEqual(self.tool("list", routes=good.replace('"/api/demo",', '"/api/demo", "/robots.txt",')).returncode, 0)
         for other in ('"/robots.txt.bak",', '"/app/x",', '"/md/home",'):
