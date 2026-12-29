@@ -46,8 +46,10 @@ const ROWS_DEFAULT: i64 = 10;
 const OFFSET_MAX: i64 = 200;
 const DESCRIPTION_MAX: usize = 2000;
 const MAX_SAFE_INTEGER: f64 = 9_007_199_254_740_991.0;
-/// Over both MCP servers, and one of them for one visitor: a search asks the database several questions.
-const SEARCHES_AT_ONCE: usize = 2;
+/// Over both MCP servers: a search asks the database several questions.
+const SEARCHES_AT_ONCE: usize = 4;
+/// Of one visitor. An agent sends several short ones at the same moment.
+const SEARCHES_OF_ONE: usize = 2;
 /// Long enough for the searches of an honest batch, one after the other.
 const SEARCH_WAIT: Duration = Duration::from_secs(8);
 const NOT_FOUND: &str = "No live listing has that id.";
@@ -180,7 +182,7 @@ impl<E: Engine> SearchDeps<E> {
             db: cx.db.clone(),
             scope,
             feeds,
-            turns: Turns::new(1, SEARCH_WAIT).of_all(SEARCHES_AT_ONCE),
+            turns: Turns::new(SEARCHES_OF_ONE, SEARCH_WAIT).of_all(SEARCHES_AT_ONCE),
             issuer: site_origin(&site).trim_end_matches('/').to_owned(),
         }
     }

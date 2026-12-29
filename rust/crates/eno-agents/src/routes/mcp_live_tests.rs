@@ -255,13 +255,21 @@ fn cx_on(url: &str) -> Cx {
     }
 }
 
-/// While two others search, a third waits and is then refused; a tool that asks little of the database never waits.
+/// While others have all four places, one more waits and is then refused; a tool that asks little of the database never waits.
 #[tokio::test(start_paused = true)]
 async fn a_search_waits_for_its_turn() {
     let cx = cx_on("postgresql://eno_rust@127.0.0.1:1/x");
     let deps = deps_of(&cx).search.clone();
-    let held = [deps.turns.enter("a").await, deps.turns.enter("b").await];
-    assert!(held.iter().all(Option::is_some));
+    let two = async |visitor: &str| {
+        let visitor = rate_key_for_ip(visitor);
+        let held = [
+            deps.turns.enter(&visitor).await,
+            deps.turns.enter(&visitor).await,
+        ];
+        assert!(held.iter().all(Option::is_some));
+        held
+    };
+    let held = [two("192.0.2.1").await, two("192.0.2.2").await];
     let ask = async |name: &str, visitor: &str| {
         let args = parse_public(name, &json!({})).unwrap();
         call_public(&deps, &cx, "https://eno.vn", visitor, args).await
@@ -274,13 +282,16 @@ async fn a_search_waits_for_its_turn() {
     // Its turn now, and nobody at the database.
     let failed = ask(search, "2001:db8::1").await;
     assert!(matches!(failed, Err(PublicFailure::Internal(_))));
-    // One network of IPv6 is one visitor.
-    let held = deps.turns.enter(&rate_key_for_ip("2001:db8::2")).await;
+    // Two at a time for one visitor, and one network of IPv6 is one.
+    let mut held = two("2001:db8::2").await;
     let refused = ask(search, "2001:db8::1").await;
     assert!(matches!(refused, Err(PublicFailure::Busy)));
-    // Each key is a visitor of its own.
-    let key = deps.turns.enter(&rate_key_for_ip("key:c1")).await;
+    held[0] = None;
+    let second = ask(search, "2001:db8::1").await;
+    assert!(matches!(second, Err(PublicFailure::Internal(_))));
     drop(held);
+    // Each key is a visitor of its own.
+    let key = two("key:c1").await;
     let other = ask(search, "key:c2").await;
     assert!(matches!(other, Err(PublicFailure::Internal(_))));
     let same = ask(search, "key:c1").await;
