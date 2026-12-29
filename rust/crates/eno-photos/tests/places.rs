@@ -41,7 +41,7 @@ async fn a_process_that_is_killed_or_fails_says_nothing_about_the_photo() {
 async fn out_of_time_and_without_a_place_nothing_is_said_about_the_photo() {
     let _turn = ONE_AT_A_TIME.lock().await;
     let slow = does("slow", "exec sleep 600");
-    // Two at a time, a minute each, and nobody waits longer than half of one.
+    // Two at a time, twenty seconds each, and nobody waits longer than thirty.
     let eight = [(); 8].map(|()| slow.probe(b"photo"));
     let [a, b, c, d, e, f, g, h] = eight;
     let said = tokio::join!(a, b, c, d, e, f, g, h);
@@ -51,7 +51,7 @@ async fn out_of_time_and_without_a_place_nothing_is_said_about_the_photo() {
     let said = said.map(unavailable);
     let of = |why: &str| said.iter().filter(|said| *said == why).count();
     let (late, none) = (of("a photo took too long"), of("no free place for a photo"));
-    assert_eq!((late, none), (2, 6), "{said:?}");
+    assert_eq!((late, none), (4, 4), "{said:?}");
 }
 
 /// However many steps a request has, and however long each of them may take.
@@ -74,11 +74,11 @@ async fn all_steps_of_one_request_end_together() {
         "{took:?}"
     );
     let (late, none) = ("a photo took too long", "no time left for a photo");
-    assert_eq!(said, [late, late, none, none, none]);
+    assert_eq!(said, [late, late, late, late, none]);
     // And the next request has a time of its own.
     let after = tokio::time::Instant::now();
     unavailable(slow.probe(b"photo").await);
-    assert!(after.elapsed() >= Duration::from_secs(60));
+    assert!(after.elapsed() >= Duration::from_secs(20));
 }
 
 #[tokio::test]
@@ -143,6 +143,61 @@ async fn guests_leave_a_place_for_whoever_is_signed_in() {
     let first = late.clone().map(|(_, took)| *took).min().unwrap();
     assert!((3..=5).contains(&late.count()), "{ends:?}");
     assert!(first < Duration::from_secs(12), "{ends:?}");
+}
+
+/// 48 megapixels, by its first bytes.
+const LARGE: &[u8] = b"\x89PNG\r\n\x1a\n\0\0\0\x0dIHDR\0\0\x1f\x40\0\0\x17\x70\x08\x02\0\0\0";
+
+/// Guests with long photos who wait for a timer keep nobody signed in from sending one.
+#[tokio::test]
+async fn a_long_photo_does_not_wait_for_those_who_wait() {
+    let _turn = ONE_AT_A_TIME.lock().await;
+    let slow = does("before", "exec sleep 30");
+    let timer = slow.clone().for_timers();
+    let mut others = vec![tokio::spawn(async move {
+        timer.probe(b"photo").await.map(drop)
+    })];
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    for _ in 0..3 {
+        let guest = slow.clone().for_guests();
+        others.push(tokio::spawn(
+            async move { guest.probe(LARGE).await.map(drop) },
+        ));
+    }
+    tokio::time::sleep(Duration::from_millis(500)).await;
+    let started = Instant::now();
+    let why = unavailable(does("own", "exit 3").probe(LARGE).await);
+    let waited = started.elapsed();
+    for one in others {
+        one.abort();
+    }
+    assert!(why.contains("exit status: 3"), "{why}");
+    assert!(waited < Duration::from_secs(10), "{waited:?}");
+}
+
+/// Six people with photos that take as long as they may, and somebody with an ordinary one.
+#[tokio::test]
+async fn long_photos_leave_a_place_for_ordinary_ones() {
+    let _turn = ONE_AT_A_TIME.lock().await;
+    let slow = does("long", "exec sleep 30");
+    let long: Vec<_> = (0..6)
+        .map(|_| {
+            let slow = slow.clone();
+            tokio::spawn(async move { slow.probe(LARGE).await.map(drop) })
+        })
+        .collect();
+    tokio::time::sleep(Duration::from_secs(1)).await;
+    let started = Instant::now();
+    let ordinary = does("ordinary", "exit 3");
+    for _ in 0..5 {
+        let why = unavailable(ordinary.probe(b"photo").await);
+        assert!(why.contains("exit status: 3"), "{why}");
+    }
+    let waited = started.elapsed();
+    for one in long {
+        one.abort();
+    }
+    assert!(waited < Duration::from_secs(12), "{waited:?}");
 }
 
 /// The program is not even started.
