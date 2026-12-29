@@ -41,6 +41,9 @@ const ROWS: &str = r#"
 
 const LIMITS: &str = "DELETE FROM rl_window";
 
+/// The tests of this file share their rows.
+static TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
 /// A teacher with everything a school could want, one chat with each school, nothing shared; and a school with two reviews.
 async fn seeded() -> Test {
     // The rows of a run that stopped halfway go with their people and the shop.
@@ -103,6 +106,7 @@ const PRIVATE: [&str; 2] = [CONTACT, CV];
 
 #[tokio::test(flavor = "multi_thread")]
 async fn a_teachers_contact_is_for_the_school_they_share_it_with() {
+    let _turn = TURN.lock().await;
     let mut test = seeded().await;
     let (school, second, teacher) = (
         test.stand.sign_in(SCHOOL),
@@ -284,6 +288,7 @@ async fn as_the_service() -> PgConnection {
 /// What the login may do by itself, whatever the service around it does.
 #[tokio::test(flavor = "multi_thread")]
 async fn the_login_reaches_a_teachers_details_through_the_share_alone() {
+    let _turn = TURN.lock().await;
     let mut test = seeded().await;
     share(&mut test, true).await;
     let mut db = as_the_service().await;
@@ -545,6 +550,7 @@ async fn closed_doors(db: &mut PgConnection) {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn a_video_is_seen_by_the_school_it_was_sent_to() {
+    let _turn = TURN.lock().await;
     let mut test = seeded().await;
     let (school, second, teacher) = (
         test.stand.sign_in(SCHOOL),
@@ -609,6 +615,7 @@ fn json_of(answer: &(u16, String)) -> Value {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn a_teacher_keeps_the_own_profile() {
+    let _turn = TURN.lock().await;
     let mut test = seeded().await;
     let (school, teacher) = (test.stand.sign_in(SCHOOL), test.stand.sign_in(TEACHER));
     let check_in = "/api/teachers/me/check-in";
@@ -726,11 +733,17 @@ async fn a_draft(test: &mut Test, school: &str, teacher: &str) {
         json_of(&read(test, path, teacher).await)["draft"],
         Value::Null
     );
+    // Longer than the body of another route may be, and still a draft.
+    let third =
+        json!({ "t": { "bio": "changed" }, "step": "about", "rev": 2, "gen": saved["gen"] });
+    let padded = format!("{third}{}", " ".repeat(70_000));
+    let kept = test.ask("PUT", path, By::App(school), "", &padded).await;
+    assert_eq!(kept.status, 200, "{}", kept.body);
     // More than a body may have.
     let long = json!({ "t": { "bio": "x".repeat(140_000) }, "rev": 0 });
     assert_eq!(put(test, school, long).await.status, 413);
     let old = format!("{path}?rev=1&gen={}", saved["gen"].as_str().expect("gen"));
-    let newest = old.replace("rev=1", "rev=2");
+    let newest = old.replace("rev=1", "rev=3");
     assert_eq!(
         test.ask("DELETE", &old, By::App(school), "", "")
             .await
@@ -748,6 +761,7 @@ async fn a_draft(test: &mut Test, school: &str, teacher: &str) {
 
 #[tokio::test(flavor = "multi_thread")]
 async fn a_school_is_voted_on_and_reported() {
+    let _turn = TURN.lock().await;
     let mut test = seeded().await;
     let (school, teacher) = (test.stand.sign_in(SCHOOL), test.stand.sign_in(TEACHER));
     let state =
@@ -870,6 +884,7 @@ async fn a_suggestion(test: &mut Test, school: &str) {
 /// Each function is needed: without its right a route that uses it fails, and nothing else opens instead.
 #[tokio::test(flavor = "multi_thread")]
 async fn each_right_is_needed() {
+    let _turn = TURN.lock().await;
     let mut test = seeded().await;
     share(&mut test, true).await;
     test.sql(r#"INSERT INTO "TeacherVideoShare" (id, "conversationId", "sharedAt") VALUES ('own-v', 'own-lesson', now())"#)
@@ -938,6 +953,7 @@ async fn each_right_is_needed() {
 /// The question of an assistant, with this login: a teacher is never an answer, and one address has one search at a time.
 #[tokio::test(flavor = "multi_thread")]
 async fn a_question_finds_goods_and_never_a_teacher() {
+    let _turn = TURN.lock().await;
     let mut test = seeded().await;
     test.sql(
         r#"UPDATE "Listing" SET "searchText" = 'quokka lamp', title = 'Quokka lamp' WHERE id IN ('own-lessons', 'own-alphamark-mine')"#,
@@ -1005,6 +1021,7 @@ async fn the_login_for_private_files_only_reads_the_two_buckets() {
 #[tokio::test(flavor = "multi_thread")]
 #[ignore = "a measurement"]
 async fn how_long_the_reads_take() {
+    let _turn = TURN.lock().await;
     let mut test = seeded().await;
     share(&mut test, true).await;
     let (school, teacher) = (test.stand.sign_in(SCHOOL), test.stand.sign_in(TEACHER));

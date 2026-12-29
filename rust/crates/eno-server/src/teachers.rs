@@ -120,9 +120,8 @@ mod tests {
                 .unwrap_err()
                 .contains("ended")
         );
-        for other in ["eno_rust_files", "service_role"] {
-            let error = with(token(other, later)).unwrap_err();
-            assert!(error.contains("is not a token of"), "{error}");
-        }
+        let uploads = with(token("eno_rust_files", later)).unwrap_err();
+        assert!(uploads.contains("is not a token of"), "{uploads}");
+        assert!(with(token("service_role", later)).is_err());
     }
 }

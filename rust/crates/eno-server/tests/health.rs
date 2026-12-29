@@ -594,7 +594,7 @@ const WRITES: [&str; 12] = [
 ];
 
 /// What a signed-in person writes: the methods of the address, one that writes, and what a guest reads.
-const OWN_WRITES: [(&str, &str, &str, u16); 13] = [
+const OWN_WRITES: [(&str, &str, &str, u16); 21] = [
     (
         "/api/saved-listings",
         "GET, HEAD, OPTIONS, POST",
@@ -640,6 +640,44 @@ const OWN_WRITES: [(&str, &str, &str, u16); 13] = [
     ),
     ("/api/report", "OPTIONS, POST", "POST", 401),
     ("/api/report/appeal", "OPTIONS, POST", "POST", 401),
+    (
+        "/api/schools/suggest",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    ("/api/schools/{id}/vote", "OPTIONS, POST", "POST", 401),
+    ("/api/schools/{id}/complaint", "OPTIONS, POST", "POST", 401),
+    (
+        "/api/schools/reviews/{id}/vote",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/schools/reviews/{id}/report",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/teachers/me/check-in",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/teachers/me/job-dms",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/teachers/me/draft",
+        "DELETE, GET, HEAD, OPTIONS, PUT",
+        "PUT",
+        401,
+    ),
 ];
 
 /// Another website is refused before the route runs, and a guest before anything is written.
@@ -687,6 +725,16 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         }
         let options = ask(app.clone(), "OPTIONS", path).await;
         assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
+        // Any website may ask, by POST too.
+        if path == "/ask" {
+            let headers = options.headers();
+            assert_eq!(
+                headers["access-control-allow-methods"],
+                "GET, POST, OPTIONS"
+            );
+            assert_eq!(headers["access-control-allow-origin"], "*");
+            continue;
+        }
         // Two answer OPTIONS themselves.
         let (name, methods) = if path.ends_with("api-catalog") {
             ("access-control-allow-methods", "GET, HEAD, OPTIONS")
