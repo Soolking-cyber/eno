@@ -40,3 +40,4 @@ uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
 eno-photos = { path = "../eno-photos" }
+tower = { version = "0.5.3", features = ["util"] }

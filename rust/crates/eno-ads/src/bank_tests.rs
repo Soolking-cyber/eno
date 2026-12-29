@@ -10,7 +10,11 @@ use js_compat::json;
 use regress::Regex;
 
 use super::*;
-use crate::{bank_config::tests::sha, x402_config::testing::Server};
+use crate::{
+    bank_config::tests::sha,
+    dashboard::{Owner, open_orders},
+    x402_config::testing::Server,
+};
 
 /// The log, the pushes and the mails are caught here.
 pub(super) mod stand_in {
@@ -242,7 +246,11 @@ async fn act(cx: &Cx, call: &Value, last: &mut String) -> Option<Value> {
             let view = get_bank_order(cx, &id, &who, at(&call[3])).await.ok()?;
             view.map_or(Value::Null, |view| shown(cx, &view))
         }
-        "shop" => json!(shop_bank_orders(cx, &id, at(&call[2])).await.ok()?),
+        "shop" => {
+            let orders = json!(shop_bank_orders(cx, &id, at(&call[2])).await.ok()?);
+            assert_eq!(orders, read_with_a_session(cx, &id, at(&call[2])).await);
+            orders
+        }
         // The feed's own filter where the scenario names an edition, as `in_feed` in `book_tests.rs`.
         "eligible" => json!(if cx.config.get("NEXT_PUBLIC_ENO_EDITION").is_some() {
             let edition = EditionConfig::from_env(|name| cx.config.get(name).map(str::to_owned));
@@ -295,6 +303,25 @@ async fn act(cx: &Cx, call: &Value, last: &mut String) -> Option<Value> {
     })
 }
 
+/// The same list by the function that wants the owner's session.
+async fn read_with_a_session(cx: &Cx, seller_id: &str, now: DbTime) -> Value {
+    let owner = sqlx::query_scalar(r#"SELECT "ownerId" FROM "Seller" WHERE id = $1"#);
+    let owner: Option<Uuid> = owner.bind(seller_id).fetch_one(&cx.db).await.unwrap();
+    let owner = owner.unwrap();
+    for sql in [
+        "INSERT INTO auth.users (id) VALUES ($1) ON CONFLICT DO NOTHING",
+        "INSERT INTO auth.sessions (id, user_id) VALUES ($1, $1) ON CONFLICT DO NOTHING",
+    ] {
+        let done = sqlx::query(sql).bind(owner);
+        done.execute(cx.db.one_write()).await.unwrap();
+    }
+    let owner = Owner {
+        person: owner,
+        session: Some(owner),
+    };
+    json!(open_orders(&cx.db, owner, now).await.unwrap())
+}
+
 /// What `oracle/run.ts` recorded with the real TypeScript over Prisma, a scenario a line: every answer, what was sent and logged, and all
 /// rows after each step. `ENO_ADS_BANK_DB` is the database of `fleetdb shared-lib_ads-1`; it is emptied. `ENO_ADS_BANK_FULL`: a longer
 /// recording instead of the kept one. `shared-lib_ads-1-feed.jsonl` was recorded with the feed's own filter.
@@ -303,7 +330,7 @@ async fn act(cx: &Cx, call: &Value, last: &mut String) -> Option<Value> {
 async fn orders_as_in_typescript() {
     let url = std::env::var("ENO_ADS_BANK_DB").unwrap();
     assert!(
-        url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"),
+        url.starts_with("postgresql://postgres@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     let kept = [
@@ -427,7 +454,7 @@ async fn orders_as_in_typescript() {
 #[ignore = "needs a throwaway database"]
 async fn a_visitor_who_leaves_stops_nothing() {
     let url = std::env::var("ENO_ADS_BANK_DB").unwrap();
-    assert!(url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"));
+    assert!(url.starts_with("postgresql://postgres@127.0.0.1:") && url.contains("/eno_gate_u_"));
     let file = include_str!("../tests/fixtures/shared-lib_ads-1.jsonl");
     let head = json::parse(file.lines().next().unwrap()).unwrap();
     let mut admin = PgConnection::connect(&url).await.unwrap();

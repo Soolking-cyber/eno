@@ -900,6 +900,11 @@ impl Caller {
         self.claims().await?.sub.as_deref()
     }
 
+    /// The session that the claims name, for a function of the database that looks it up again.
+    pub async fn session(&self) -> Option<Uuid> {
+        session_id(&self.claims().await?.raw)
+    }
+
     /// `isCurrentUserAdminByClaims()`: may change a number on a page, never open a door.
     pub async fn admin_by_claims(&self) -> bool {
         let email = self
