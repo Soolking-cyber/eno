@@ -290,46 +290,46 @@ struct NoPhoto;
 
 impl eno_base::image_hash::Grey for NoPhoto {
     async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
 }
 
 impl import_photo_check::Pixels for NoPhoto {
     async fn header(&self, _: &[u8]) -> Result<Header, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
     async fn entropy(&self, _: &[u8]) -> Result<f64, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
     async fn thumbnail(&self, _: &[u8]) -> Result<Raw, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
     async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
     async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
 }
 
 impl ai_moderation::Pixels for NoPhoto {
     async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
 }
 
 impl media::Pixels for NoPhoto {
     async fn on_white(&self, _: &[u8], _: u32) -> Result<Normalized, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
     async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
     async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
     async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
 }
 

@@ -20,7 +20,7 @@ struct Fake;
 
 impl Grey for Fake {
     async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("no hash here".to_owned()))
+        Err(PhotoError::refused("no hash here"))
     }
 }
 
@@ -33,13 +33,13 @@ impl Pixels for Fake {
         })
     }
     async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("no ink here".to_owned()))
+        Err(PhotoError::refused("no ink here"))
     }
     async fn webp(&self, png: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
         Ok([b"W:", png].concat())
     }
     async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("not asked".to_owned()))
+        Err(PhotoError::refused("not asked"))
     }
 }
 

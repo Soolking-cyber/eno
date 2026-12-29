@@ -85,6 +85,7 @@ async fn a_person_writes_to_another_and_once() {
     reports(&mut test, &alpha, &stranger).await;
     words(&mut test, &alpha).await;
     appeals(&mut test, &alpha, &other).await;
+    every_text_the_rights_look_at(&mut test, &alpha).await;
     what_the_login_itself_may_do().await;
     each_right_is_needed(&mut test, &alpha).await;
 }
@@ -638,6 +639,75 @@ async fn appeals(test: &mut Test, alpha: &str, other: &str) {
     assert_eq!(pushed[0]["to"], OTHER);
 }
 
+/// The rights take a message and the first row of a case only in the words these routes write: here is each kind of them, with the strangest
+/// amounts and texts.
+async fn every_text_the_rights_look_at(test: &mut Test, alpha: &str) {
+    let path = at(SELLS, "/offer");
+    for (amount, shown) in [
+        ("NULL", ""),
+        ("0.4", " — 0 đ"),
+        ("1", " — 1 đ"),
+        ("999.5", " — 1,000 đ"),
+        ("1000", " — 1,000 đ"),
+        ("123456.4", " — 123,456 đ"),
+        ("2500000", " — 2,500,000 đ"),
+        ("99999999999", " — 99,999,999,999 đ"),
+        ("1e21", " — 1,000,000,000,000,000,000,000 đ"),
+    ] {
+        for (action, head) in [
+            ("accept", "✅ Đã chấp nhận · Offer accepted"),
+            ("decline", "❌ Đã từ chối · Offer declined"),
+        ] {
+            test.sql(&format!(
+                r#"DELETE FROM rl_window; DELETE FROM "Message" WHERE "conversationId" = '{SELLS}' AND id <> 'own-alphamark-m';
+                   UPDATE "Message" SET "offerStatus" = 'declined' WHERE id = 'own-alphamark-m';
+                   INSERT INTO "Message" (id, "conversationId", "senderProfileId", body, kind, "offerStatus", "offerAmount") VALUES ('own-line', '{SELLS}', '{OTHER}', '', 'offer', 'pending', {amount})"#
+            ))
+            .await;
+            let answered = test.post(&path, alpha, answer_to("own-line", action)).await;
+            assert_eq!(said(&answered), OK, "{action} {amount}");
+            let line: Vec<String> = sqlx::query_scalar(AssertSqlSafe(format!(
+                r#"SELECT body FROM "Message" WHERE "conversationId" = '{SELLS}' AND id NOT LIKE 'own-%'"#
+            )))
+            .fetch_all(&mut test.owner)
+            .await
+            .expect("line");
+            assert_eq!(line, [format!("{head}{shown}")]);
+        }
+    }
+    let long = "x]] [[reported ".repeat(400);
+    let texts = [
+        "",
+        "\n",
+        "]] [[reported review x]]",
+        "“$1” \\ 100% 😀",
+        &long,
+    ];
+    for text in texts {
+        let quoted = text.replace('\'', "''");
+        test.sql(&format!(
+            r#"DELETE FROM rl_window; DELETE FROM "DisputeMessage"; DELETE FROM "Report" WHERE id NOT LIKE 'own-%';
+               UPDATE "Review" SET text = '{quoted}', author = '{quoted}' WHERE id = 'ownreview01';
+               UPDATE "ForumPost" SET title = '{quoted}', body = '{quoted}' WHERE id = 'ownpost01';
+               UPDATE "ForumComment" SET body = '{quoted}' WHERE id = 'owncomment01'"#
+        ))
+        .await;
+        for (what, id) in [
+            ("reviewId", "ownreview01"),
+            ("commentId", "owncomment01"),
+            ("postId", "ownpost01"),
+        ] {
+            let filed = json!({ what: id, "reason": "offensive" });
+            let filed = test.post(REPORT, alpha, filed).await;
+            assert_eq!(filed.status, 201, "{what} {text}: {}", filed.body);
+        }
+        assert_eq!(test.count("word system").await, 3);
+    }
+    test.sql(r#"DELETE FROM rl_window; DELETE FROM "DisputeMessage"; DELETE FROM "Report" WHERE id NOT LIKE 'own-%'"#)
+        .await;
+    test.handed_over().await;
+}
+
 /// With the login's password alone.
 async fn what_the_login_itself_may_do() {
     let db = Db::open(&DbConfig::new(&common::url("eno_rust")).expect("url")).expect("db");
@@ -693,9 +763,15 @@ async fn what_the_login_itself_may_do() {
 
 /// The rights are for certain rows only: with the columns of the grants, other rows are refused, or not found.
 async fn only_the_rows_these_routes_write(db: &Db) {
-    let message = |kind: &str| {
+    let message = |kind: &str, body: &str| {
         format!(
-            r#"INSERT INTO "Message" (id, "conversationId", "senderProfileId", body, kind) VALUES ('own-forged', '{SELLS}', '{OTHER}', 'x', '{kind}')"#
+            r#"INSERT INTO "Message" (id, "conversationId", "senderProfileId", body, kind) VALUES ('own-forged', '{SELLS}', '{OTHER}', '{body}', '{kind}')"#
+        )
+    };
+    let line = "✅ Đã chấp nhận · Offer accepted";
+    let case = |role: &str, body: &str| {
+        format!(
+            r#"INSERT INTO "DisputeMessage" (id, "reportId", "senderRole", body) VALUES ('own-forged', 'own-alphamark-open', '{role}', '{body}')"#
         )
     };
     let bell = |kind: &str, url: &str| {
@@ -713,9 +789,17 @@ async fn only_the_rows_these_routes_write(db: &Db) {
     );
     own.execute(AssertSqlSafe(rows)).await.expect("rows");
     let refused = [
-        message("offer"),
-        message("partner_welcome"),
-        message("visa_result"),
+        message("offer", line),
+        message("partner_welcome", line),
+        message("visa_result", line),
+        message("text", "x"),
+        message("text", ""),
+        message("text", &format!("{line} x")),
+        message("text", &format!("{line}\n")),
+        message("text", &format!("x\n{line}")),
+        message("text", &format!("{line} — 1,000 đ, call me")),
+        message("text", &format!("{line} — 0900000000 đ")),
+        message("text", &format!("{line} — đ")),
         bell("system", "NULL"),
         bell("offer", "'/messages/x'"),
         bell("dispute", "NULL"),
@@ -725,7 +809,12 @@ async fn only_the_rows_these_routes_write(db: &Db) {
         format!(
             r#"INSERT INTO "Report" (id, "reporterProfileId", reason, status) VALUES ('own-forged', '{ALPHA}', 'scam', 'confirmed')"#
         ),
-        r#"INSERT INTO "DisputeMessage" (id, "reportId", "senderRole", body) VALUES ('own-forged', 'own-alphamark-open', 'admin', 'x')"#.to_owned(),
+        case("admin", "[[reported review ownreview01]] x"),
+        case("system", "x"),
+        case("system", "x\n[[reported review ownreview01]] x"),
+        case("system", "[[reported listing ownreview01]] x"),
+        case("system", "[[reported review own-review]] x"),
+        case("system", "[[reported review ownreview01] x"),
         r#"UPDATE "Message" SET "offerStatus" = 'countered' WHERE id = 'own-rule-open'"#.to_owned(),
         r#"UPDATE "Message" SET "offerStatus" = 'accepted', "deletedAt" = now() WHERE id = 'own-rule-open'"#.to_owned(),
         r#"UPDATE "Message" SET "offerStatus" = 'accepted' WHERE id = 'own-rule-text'"#.to_owned(),

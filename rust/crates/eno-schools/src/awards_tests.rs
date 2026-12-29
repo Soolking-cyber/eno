@@ -20,7 +20,18 @@ async fn database() -> (Db, PgConnection) {
     );
     let db = Db::open(&DbConfig::new(&url).unwrap().role_check(RoleCheck::Off)).unwrap();
     // The seeding statements are sent as text, which the site's pool refuses.
-    (db, PgConnection::connect(&url).await.unwrap())
+    let mut admin = PgConnection::connect(&url).await.unwrap();
+    // The recordings were made at another time than now.
+    let functions = include_str!("../../../../scripts/rust-login-timers.sql")
+        .lines()
+        .filter(|line| !line.ends_with("-- the clock"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    sqlx::raw_sql(sqlx::AssertSqlSafe(functions))
+        .execute(&mut admin)
+        .await
+        .unwrap();
+    (db, admin)
 }
 
 fn standings_json(st: &Standings) -> Value {

@@ -18,11 +18,19 @@ const LISTINGS = 'rust/crates/eno-listings/src/routes'
 const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
   'linked-seller', 'price-unit', 'rental-facts', 'serialize', 'stale', 'storefront-avatar', 'translate'].map((name) => `src/lib/${name}.ts`)
 const V1_STATUS = ['src/app/api/v1/status/route.ts', ...['api/auth', 'api/discovery-links', 'api/oauth', 'api/respond', 'client-ip', 'edition'].map((name) => `src/lib/${name}.ts`)]
+/** Who calls with an API key, and how the partner API answers. */
+const KEYS = ['api/auth', 'api/discovery-links', 'api/respond', 'client-ip'].map((name) => `src/lib/${name}.ts`)
+/** The search tools, which both MCP servers have, and what /api/mcp says. The tools that Rust hands on (chat, ads, documents) are in the exported lists. */
+const MCP_SEARCH = ['src/app/api/mcp/search/tools.ts', 'src/app/api/listings/feed-payload.ts', 'src/app/api/listings/feed-query.ts', 'src/app/[lang]/listings/[id]/(pdp)/get-listing.ts',
+  ...['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'goplus-listing', 'mcp/apps', 'price-unit', 'rental-facts', 'search-match', 'search-synonyms', 'serialize', 'strip-md', 'vehicle-rental-listing'].map((name) => `src/lib/${name}.ts`)]
+const MCP = [...MCP_SEARCH, ...KEYS, ...['api/publish-blocked-message', 'listing-analytics', 'listing-removed', 'mcp-registry', 'mcp/all-tools', 'mcp/arg-names', 'mcp/modern', 'mcp/read-capped', 'mcp/skills', 'mcp/surfaces', 'mcp/tool-types', 'mcp/tools', 'storefront-gone'].map((name) => `src/lib/${name}.ts`)]
+const V1_LISTING = ['api/pagination', 'listing-removed', 'price-unit', 'serialize', 'stale', 'storefront-avatar'].map((name) => `src/lib/${name}.ts`)
 /** Who asks, and what decides which threads a person is shown. */
 const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch'].map((name) => `src/lib/${name}.ts`)
 /** How the kinds of a photo and a clip are told, where they are kept, and whose they are. */
 const FILES = ['api/handler', 'core/media', 'core/video-owner', 'ratelimit', 'supabase-admin'].map((name) => `src/lib/${name}.ts`)
 const THREADS = ['app-review-gates', 'edition', 'edition-scope', 'support-thread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
+const CRON = ['src/lib/api/dry-run.ts', 'src/lib/api/handler.ts']
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
   '/.well-known/openai-apps-challenge': { route: 'api/well-known/openai-apps-challenge', rust: 'rust/crates/eno-server/src/documents.rs' },
@@ -118,6 +126,19 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/messages/{id}/reactions': { route: 'api/messages/[id]/reactions', rust: `${CRATES}/eno-chat/src/routes/messages_id_reactions.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'reaction-tally', 'reactions', 'review-seat-accounts', 'review-seat-listings'].map((name) => `src/lib/${name}.ts`)] },
   '/api/reports/{id}/supplement': { route: 'api/reports/[id]/supplement', rust: `${CRATES}/eno-chat/src/routes/reports_id_supplement.rs`, only: [...WHO, ...['api/handler', 'listing-image', 'report-detail'].map((name) => `src/lib/${name}.ts`)] },
   '/api/report/appeal': { route: 'api/report/appeal', rust: `${CRATES}/eno-chat/src/routes/report_appeal.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'dispute', 'listing-image', 'native-push', 'push'].map((name) => `src/lib/${name}.ts`)] },
+  // Partners and AI agents.
+  '/api/v1/sandbox/openapi.json': { route: 'api/v1/sandbox/openapi.json', rust: `${CRATES}/eno-partner/src/routes/v1_sandbox_openapi_json.rs`, only: [] },
+  '/api/v1/shop': { route: 'api/v1/shop', rust: `${CRATES}/eno-partner/src/routes/v1_shop.rs`, only: [...KEYS, 'src/lib/storefront-gone.ts'] },
+  '/api/v1/webhooks': { route: 'api/v1/webhooks', rust: `${CRATES}/eno-partner/src/routes/v1_webhooks.rs`, only: KEYS },
+  '/api/v1/listings': { route: 'api/v1/listings', rust: `${CRATES}/eno-partner/src/routes/v1_listings.rs`, only: [...KEYS, ...V1_LISTING] },
+  '/api/v1/listings/{id}': { route: 'api/v1/listings/[id]', rust: `${CRATES}/eno-partner/src/routes/v1_listings_id.rs`, only: [...KEYS, ...V1_LISTING] },
+  // Only the hand-over: both only write, and answer a GET with 405.
+  '/api/v1/listings/bulk': { route: 'api/v1/listings/bulk', rust: `${CRATES}/eno-server/src/partner_reads.rs`, only: [] },
+  '/api/v1/listings/sync': { route: 'api/v1/listings/sync', rust: `${CRATES}/eno-server/src/partner_reads.rs`, only: [] },
+  '/api/v1/analytics/summary': { route: 'api/v1/analytics/summary', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_summary.rs`, only: [...KEYS, 'src/lib/listing-removed.ts'] },
+  '/api/v1/analytics/listings': { route: 'api/v1/analytics/listings', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_listings.rs`, only: [...KEYS, 'src/lib/api/pagination.ts', 'src/lib/listing-analytics.ts', 'src/lib/listing-removed.ts'] },
+  '/api/mcp': { route: 'api/mcp', rust: `${AGENTS}/mcp.rs`, only: MCP },
+  '/api/mcp/search': { route: 'api/mcp/search', rust: `${AGENTS}/mcp_search.rs`, only: [...MCP_SEARCH, 'src/lib/mcp/read-capped.ts'] },
   // Uploads. `only`: the account code, and the notices and publishing behind src/lib/enforcement.ts.
   '/api/upload': { route: 'api/upload', rust: `${CRATES}/eno-account/src/routes/upload.rs`, only: [...WHO, ...FILES, ...['ai-guard', 'ai/claude-first', 'client-ip', 'edition', 'edition-scope', 'gemini', 'gemini-model', 'image-owner', 'listing-image', 'listing-photo-check', 'listing-photo-desk', 'listing-photo-hooks', 'listing-photo-refusal', 'listing-photo-verdict', 'review-seat-accounts', 'sharp-lazy', 'trips/dm-thread', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
   '/api/upload/video/sign': { route: 'api/upload/video/sign', rust: `${CRATES}/eno-account/src/routes/upload_video_sign.rs`, only: [...WHO, ...FILES, 'src/lib/enforcement.ts', 'src/lib/enforcement-machine.ts'] },
@@ -131,6 +152,14 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/track/view': { route: 'api/track/view', rust: `${COUNTERS}/track_view.rs` },
   '/api/track/outcome': { route: 'api/track/outcome', rust: `${COUNTERS}/track_outcome.rs`, only: ['src/lib/admin.ts', 'src/lib/api/body.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/outcome-capture.ts', 'src/lib/outcome-channel.ts', 'src/lib/outcome-store.ts'] },
   '/api/track/rental-journey': { route: 'api/track/rental-journey', rust: `${COUNTERS}/track_rental_journey.rs`, only: ['src/lib/admin.ts', 'src/lib/api/body.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rental-journey-capture.ts'] },
+}
+/** The jobs of rust/crates/eno-server/src/timers.rs: no group of routes.toml names them, because the timers call past nginx. */
+const TIMERS: typeof PORTED = {
+  '/api/cron/price-stats': { route: 'api/cron/price-stats', rust: `${LISTINGS}/cron_price_stats.rs`, only: [...CRON, 'src/lib/edition-scope.ts', 'src/lib/price-fallback.ts', 'src/lib/price-stat.ts'] },
+  '/api/cron/school-proof-retention': { route: 'api/cron/school-proof-retention', rust: `${CRATES}/eno-schools/src/routes/cron_school_proof_retention.rs`, only: [...CRON, 'src/lib/schools/constants.ts', 'src/lib/schools/employment.ts'] },
+  '/api/cron/teacher-draft-retention': { route: 'api/cron/teacher-draft-retention', rust: `${CRATES}/eno-teachers/src/routes/cron_teacher_draft_retention.rs`, only: [...CRON, 'src/lib/compliance/audit.ts', 'src/lib/outcome-store.ts', 'src/lib/sign-in-record.ts', 'src/lib/teachers/draft.ts', 'src/lib/teachers/zalo.ts'] },
+  '/api/cron/video-gc': { route: 'api/cron/video-gc', rust: `${LISTINGS}/cron_video_gc.rs`, only: [...CRON, 'src/lib/core/media.ts'] },
+  '/api/cron/warm-translations': { route: 'api/cron/warm-translations', rust: `${CRATES}/eno-ai/src/routes/cron_warm_translations.rs`, only: [...CRON, 'src/lib/i18n/placeholders.ts', 'src/lib/translate.ts'] },
 }
 /** Rust's own, not Next's. */
 const NEW = new Set(['/api/rs/healthz'])
@@ -179,7 +208,8 @@ export function sources(): Sources {
   const paths = rustPaths()
   const missing = paths.filter((p) => !PORTED[p] && !NEW.has(p))
   if (missing.length) throw new Error(`scripts/contract/lib/sources.ts: PORTED does not say which files answer ${missing.join(', ')}`)
-  return Object.fromEntries(paths.filter((p) => PORTED[p]).map((p) => [p, { rust: PORTED[p].rust, files: filesOf(PORTED[p].route, PORTED[p].only) }]))
+  const ported = [...paths.filter((p) => PORTED[p]).map((p) => [p, PORTED[p]] as const), ...Object.entries(TIMERS)]
+  return Object.fromEntries(ported.map(([p, { route, rust, only }]) => [p, { rust, files: filesOf(route, only) }]))
 }
 
 /** One line for each file that differs, with every Rust file that has to follow it. */

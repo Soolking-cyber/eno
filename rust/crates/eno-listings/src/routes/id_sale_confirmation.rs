@@ -218,7 +218,7 @@ async fn write(
     patch: BuyerResponsePatch,
     now: DbTime,
 ) -> Result<bool, DbError> {
-    // updatedAt: is set below.
+    // updatedAt: the fourth column.
     let mut q = QueryBuilder::<Postgres>::new(r#"UPDATE "Listing" l SET "saleConfirmedAt" = "#);
     q.push_bind(patch.sale_confirmed_at)
         .push(r#", "saleDeclinedAt" = "#)

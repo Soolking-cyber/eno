@@ -28,6 +28,24 @@ function bash(snippet: string): { status: number | null; out: string } {
   return { status: r.status, out: `${r.stdout}${r.stderr}` }
 }
 
+describe('install-cron-timers.sh — without a job it does nothing', () => {
+  it('⛔ a run for every job switches the mail timers off, so it is refused unless ENO_CRON_ALL=1 asks for it', () => {
+    const refuses = SCRIPT.indexOf('if [ -z "${ENO_CRON_ONLY:-}" ]')
+    const guard = SCRIPT.slice(0, SCRIPT.indexOf('HOST_HEADER='))
+    expect(refuses).toBeGreaterThan(0)
+    expect(refuses).toBeLessThan(guard.length) // before the first line that does anything
+    const go = (env: Record<string, string>) => spawnSync('bash', ['-c', `${guard}echo goes on`], {
+      encoding: 'utf8', env: { PATH: process.env.PATH, ...env } as unknown as NodeJS.ProcessEnv })
+    const bare = go({})
+    expect(bare.status).toBe(1)
+    expect(bare.stdout).toBe('')
+    expect(bare.stderr).toContain('ENO_CRON_ONLY=<job>')
+    expect(go({ ENO_CRON_ALL: '0' }).status).toBe(1)
+    expect(go({ ENO_CRON_ONLY: 'price-stats' }).stdout).toBe('goes on\n')
+    expect(go({ ENO_CRON_ALL: '1' }).stdout).toBe('goes on\n')
+  })
+})
+
 describe('install-cron-timers.sh — the teacher job-match emails are never on a schedule', () => {
   it('teacher-match-emails is MANUAL, and in no list that gets or prints a timer (SAFE, EMAIL, POLICY)', () => {
     expect(list('MANUAL').words).toEqual(['teacher-match-emails'])
@@ -177,7 +195,7 @@ describe('install-cron-timers.sh — the teacher job-match emails are never on a
   })
 
   it('eno-cron.sh takes a per-job curl limit (4th argument, 900 s by default) and keeps an answer only where a unit asks', () => {
-    const run = SCRIPT.slice(SCRIPT.indexOf("cat > /opt/eno/bin/eno-cron.sh <<'RUN'"), SCRIPT.indexOf('\nRUN\n'))
+    const run = SCRIPT.slice(SCRIPT.indexOf(`cat > "$NEW" <<'RUN'`), SCRIPT.indexOf('\nRUN\n'))
     expect(run).toContain('MAXT="${4:-900}"')
     expect(run).toContain('--max-time "$MAXT"')
     expect(run).not.toContain('--max-time 900')
@@ -191,7 +209,7 @@ describe('install-cron-timers.sh — the teacher job-match emails are never on a
   })
 
   it('⛔ a curl that gives up (exit 28) still reaches the echo and the keep, keeps no stale answer, and fails the unit', () => {
-    const run = SCRIPT.slice(SCRIPT.indexOf("cat > /opt/eno/bin/eno-cron.sh <<'RUN'"), SCRIPT.indexOf('\nRUN\n'))
+    const run = SCRIPT.slice(SCRIPT.indexOf(`cat > "$NEW" <<'RUN'`), SCRIPT.indexOf('\nRUN\n'))
     const body = run.slice(run.indexOf('\n') + 1)
     const job = `keep-test-${process.pid}`
     const dir = `/tmp/eno-cron-keep-test-${process.pid}-b`

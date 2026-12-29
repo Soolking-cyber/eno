@@ -12,6 +12,7 @@
 #            slash) stays with Next.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
 #   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
+#            405 for one that only takes a POST and says so itself.
 #   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
 #            also answers 200 when something behind it is broken.
 #
@@ -473,21 +474,21 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "saved-listings-write"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/saved-listings"]
 
 [[group]]
 name = "notifications-read"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/notifications/read"]
 
 [[group]]
 name = "notifications-delete"
 owner = "group-5"
-on = false
+on = true
 methods = ["DELETE"]
 paths = ["/api/notifications", "/api/notifications/{id}"]
 
@@ -495,7 +496,7 @@ paths = ["/api/notifications", "/api/notifications/{id}"]
 [[group]]
 name = "feedback"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/feedback"]
 
@@ -503,7 +504,7 @@ paths = ["/api/feedback"]
 [[group]]
 name = "price-alerts"
 owner = "group-5"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST"]
 paths = ["/api/saved-listings/price-alerts"]
 probe = "/api/saved-listings/price-alerts"
@@ -514,7 +515,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "consent"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/consent"]
 
@@ -522,7 +523,7 @@ paths = ["/api/consent"]
 [[group]]
 name = "typing"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/conversations/{id}/typing"]
 
@@ -530,14 +531,14 @@ paths = ["/api/conversations/{id}/typing"]
 [[group]]
 name = "conversation-hide"
 owner = "group-5"
-on = false
+on = true
 methods = ["DELETE"]
 paths = ["/api/conversations/{id}"]
 
 [[group]]
 name = "message-unsend"
 owner = "group-5"
-on = false
+on = true
 methods = ["DELETE"]
 paths = ["/api/conversations/{id}/messages/{mid}"]
 
@@ -545,14 +546,14 @@ paths = ["/api/conversations/{id}/messages/{mid}"]
 [[group]]
 name = "report"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/report"]
 
 [[group]]
 name = "report-appeal"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/report/appeal"]
 
@@ -560,9 +561,87 @@ paths = ["/api/report/appeal"]
 [[group]]
 name = "offer-answer"
 owner = "group-5"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/conversations/{id}/offer"]
+# --- Partners and AI agents, group 3 ---
+# The description of the sandbox. The sandbox itself signs with a key that this service does not have.
+[[group]]
+name = "openapi-sandbox"
+owner = "group-3"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/sandbox/openapi.json"]
+probe = "/api/v1/sandbox/openapi.json"
+probe_has = '^x-sandbox: true$'
+
+# What an API key reads. Behind a switch of its own, ENO_RS_PARTNER_KEYS (crates/eno-server/src/partner_reads.rs): each call notes when the key
+# was last used. An access token is handed on to Next, for which the server's eno-rs-location.conf must have `@eno_rs_to_next`. The probe
+# carries a key that nobody has (eno-route.sh), so the refusal shows that keys can be looked up; nothing but the limiter's row is written.
+[[group]]
+name = "partner-shop"
+owner = "group-3"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/shop"]
+probe = "/api/v1/shop"
+probe_status = 401
+probe_has = 'Invalid or revoked API key'
+
+[[group]]
+name = "partner-webhooks"
+owner = "group-3"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/webhooks"]
+probe = "/api/v1/webhooks"
+probe_status = 401
+probe_has = 'Invalid or revoked API key'
+
+# `bulk` and `sync` only write, so they are Next's: a GET of them is handed on. They stand here because `{id}` would take them.
+[[group]]
+name = "partner-listings"
+owner = "group-3"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/listings", "/api/v1/listings/{id}", "/api/v1/listings/bulk", "/api/v1/listings/sync"]
+probe = "/api/v1/listings"
+probe_status = 401
+probe_has = 'Invalid or revoked API key'
+
+[[group]]
+name = "partner-analytics"
+owner = "group-3"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/analytics/summary", "/api/v1/analytics/listings"]
+probe = "/api/v1/analytics/summary"
+probe_status = 401
+probe_has = 'Invalid or revoked API key'
+
+# The MCP servers. Their tool lists are registered with OpenAI, Google and others: names, texts, schemas and addresses stay as they are.
+# Rust answers the protocol, the search tools and, with ENO_RS_PARTNER_KEYS, what an API key reads of its shop. It hands on to Next
+# (crates/eno-server/src/mcp_split.rs): access tokens, every tool that saves, the chats, the ads, and `search_docs` and `get_doc`, whose
+# documents change without a release of Rust. A probe with GET is refused by both: there is no stream.
+[[group]]
+name = "mcp"
+owner = "group-3"
+on = true
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/api/mcp"]
+probe = "/api/mcp"
+probe_status = 401
+probe_has = '^www-authenticate: Bearer '
+
+[[group]]
+name = "mcp-search"
+owner = "group-3"
+on = true
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/api/mcp/search"]
+probe = "/api/mcp/search"
+probe_status = 405
+probe_has = '"message":"GET not supported; use POST\."'
 
 # A message or an offer: the heart of the chat. What follows it (the bell of an offer here; pushes, the shop's welcome, the teacher's bell and the
 # way back to WhatsApp in Next) needs Next with /api/internal/chat. This group and the next two need scripts/rust-login-chat-writes.sql.

@@ -1,6 +1,7 @@
 //! `oracle/bulk.ts` recorded the TypeScript on the same rows, with the same stand-ins for the fetch, the photo work, the storage and the work
 //! after the answer. The database: `CORE1_DB="$(fleetdb shared-lib_core-1)"`; its tables are emptied.
 
+use eno_photos::PhotoError;
 use std::collections::BTreeMap;
 use std::sync::Arc;
 

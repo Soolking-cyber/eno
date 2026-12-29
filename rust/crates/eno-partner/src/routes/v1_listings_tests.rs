@@ -456,7 +456,7 @@ impl Desk for Ads {
 /// Notes the photo it is given, and reads none.
 impl Grey for Stub {
     async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("not asked".to_owned()))
+        Err(PhotoError::refused("not asked"))
     }
 }
 
@@ -465,16 +465,16 @@ impl Pixels for Stub {
         // A key is stored as the SHA-256 of its text; a photo of these cases is no UTF-8, so its bytes are noted.
         let asked = vec![json!(hex(photo))];
         self.act(None, "photo", asked).await.unwrap();
-        Err(PhotoError::Unavailable("no photo".to_owned()))
+        Err(PhotoError::refused("no photo"))
     }
     async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("not asked".to_owned()))
+        Err(PhotoError::refused("not asked"))
     }
     async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("not asked".to_owned()))
+        Err(PhotoError::refused("not asked"))
     }
     async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
-        Err(PhotoError::Unavailable("not asked".to_owned()))
+        Err(PhotoError::refused("not asked"))
     }
 }
 

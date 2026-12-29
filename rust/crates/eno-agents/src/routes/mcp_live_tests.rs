@@ -20,22 +20,24 @@ use eno_browse::listings_feed_payload::{FeedError, FeedPayloads, Neighbours};
 use eno_core::{cx::Config, edition_scope::EditionScope};
 use eno_db::{BoxFuture, Db, DbConfig, DbTime, RoleCheck, sqlx};
 use eno_fetch::Fetch;
-use eno_guard::ClientIp;
+use eno_guard::{ClientIp, rate_key_for_ip};
 use eno_listings::feed_query::Feeds;
 use eno_photos::PhotoError;
 use eno_trust::media::{Normalized, Region};
+use serde_json::json;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 use time::OffsetDateTime;
 use tower::ServiceExt;
 
 use super::*;
+use crate::routes::mcp::{PUBLIC_READS, SHOP_READS};
 
 /// No photo of the recording is opened: the test has no way to the internet.
 #[derive(Debug)]
 struct NoPhoto;
 
 fn no_photo<T>() -> Result<T, PhotoError> {
-    Err(PhotoError::Unavailable("no photo here".to_owned()))
+    Err(PhotoError::refused("no photo here"))
 }
 
 impl eno_base::image_hash::Grey for NoPhoto {
@@ -233,6 +235,70 @@ fn deps_of(cx: &Cx) -> Arc<McpDeps<NoPhoto>> {
     })
 }
 
+fn cx_on(url: &str) -> Cx {
+    let settings = [
+        ("NEXT_PUBLIC_APP_URL", "https://eno.vn".to_owned()),
+        ("NEXT_PUBLIC_ENO_EDITION", "marketplace".to_owned()),
+        ("HIDDEN_DESK_OWNER_EMAILS", "desk@example.com".to_owned()),
+        (
+            "NEXT_PUBLIC_SUPABASE_URL",
+            "https://img.eno.test".to_owned(),
+        ),
+        ("SUPABASE_SECRET_KEY", "throwaway-".repeat(4)),
+    ];
+    Cx {
+        db: Db::open(&DbConfig::new(url).unwrap().role_check(RoleCheck::Off)).unwrap(),
+        fetch: Fetch::public().unwrap(),
+        bridge: Bridge::new("http://127.0.0.1:1", &"b".repeat(40)).unwrap(),
+        storage: None,
+        config: Arc::new(Config::new(settings.map(|(k, v)| (k.to_owned(), v)))),
+    }
+}
+
+/// While others have all four places, one more waits and is then refused; a tool that asks little of the database never waits.
+#[tokio::test(start_paused = true)]
+async fn a_search_waits_for_its_turn() {
+    let cx = cx_on("postgresql://eno_rust@127.0.0.1:1/x");
+    let deps = deps_of(&cx).search.clone();
+    let two = async |visitor: &str| {
+        let visitor = rate_key_for_ip(visitor);
+        let held = [
+            deps.turns.enter(&visitor).await,
+            deps.turns.enter(&visitor).await,
+        ];
+        assert!(held.iter().all(Option::is_some));
+        held
+    };
+    let held = [two("192.0.2.1").await, two("192.0.2.2").await];
+    let ask = async |name: &str, visitor: &str| {
+        let args = parse_public(name, &json!({})).unwrap();
+        call_public(&deps, &cx, "https://eno.vn", visitor, args).await
+    };
+    let search = "search_listings";
+    let refused = ask(search, "2001:db8::1").await;
+    assert!(matches!(refused, Err(PublicFailure::Busy)));
+    assert!(ask("list_categories", "2001:db8::1").await.is_ok());
+    drop(held);
+    // Its turn now, and nobody at the database.
+    let failed = ask(search, "2001:db8::1").await;
+    assert!(matches!(failed, Err(PublicFailure::Internal(_))));
+    // Two at a time for one visitor, and one network of IPv6 is one.
+    let mut held = two("2001:db8::2").await;
+    let refused = ask(search, "2001:db8::1").await;
+    assert!(matches!(refused, Err(PublicFailure::Busy)));
+    held[0] = None;
+    let second = ask(search, "2001:db8::1").await;
+    assert!(matches!(second, Err(PublicFailure::Internal(_))));
+    drop(held);
+    // Each key is a visitor of its own.
+    let key = two("key:c1").await;
+    let other = ask(search, "key:c2").await;
+    assert!(matches!(other, Err(PublicFailure::Internal(_))));
+    let same = ask(search, "key:c1").await;
+    assert!(matches!(same, Err(PublicFailure::Busy)));
+    drop(key);
+}
+
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
@@ -245,24 +311,20 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
     for statement in seed.split(";\n").filter(|s| !s.trim().is_empty()) {
         run_sql(&mut sql, statement).await;
     }
-    let settings = [
-        ("NEXT_PUBLIC_APP_URL", "https://eno.vn".to_owned()),
-        ("NEXT_PUBLIC_ENO_EDITION", "marketplace".to_owned()),
-        ("HIDDEN_DESK_OWNER_EMAILS", "desk@example.com".to_owned()),
-        (
-            "NEXT_PUBLIC_SUPABASE_URL",
-            "https://img.eno.test".to_owned(),
-        ),
-        ("SUPABASE_SECRET_KEY", "throwaway-".repeat(4)),
-    ];
-    let cx = Cx {
-        db: Db::open(&DbConfig::new(&url).unwrap().role_check(RoleCheck::Off)).unwrap(),
-        fetch: Fetch::public().unwrap(),
-        bridge: Bridge::new("http://127.0.0.1:1", &"b".repeat(40)).unwrap(),
-        storage: None,
-        config: Arc::new(Config::new(settings.map(|(k, v)| (k.to_owned(), v)))),
-    };
+    let cx = cx_on(&url);
     let deps = deps_of(&cx);
+    // The same as the service mounts it: no ads, no teachers, and only the tools that read.
+    let reads = {
+        let edition = EditionConfig::from_env(|name| cx.config.get(name).map(str::to_owned));
+        let scope = EditionScope::new(cx.db.clone(), &edition.unwrap());
+        let feeds = Feeds::without_teachers(&cx, scope.clone());
+        let search = SearchDeps::new(&cx, scope, FeedPayloads::without_ads(&cx, feeds));
+        crate::routes::mcp::reads(search.clone())
+            .merge(crate::routes::mcp_search::reads(search))
+            .layer(Extension(ClientIp("1.2.3.4".into())))
+            .with_state(cx.clone())
+    };
+    let mut by_reads = 0;
     let router = Router::new()
         .merge(crate::routes::mcp::routes(deps.clone()))
         .merge(crate::routes::mcp_ads::routes(deps.clone()))
@@ -317,7 +379,20 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
             request = request.header("authorization", format!("Bearer eno_live_{key:Z<32}"));
         }
         let body = Body::from(plain.with_days(text("text")));
-        let answer = router
+        let asked: Value = serde_json::from_str(text("text")).unwrap_or_default();
+        let ours = |call: &Value| {
+            let tool = call["params"]["name"].as_str();
+            let known =
+                tool.is_some_and(|name| PUBLIC_READS.contains(&name) || SHOP_READS.contains(&name));
+            call["method"] != "tools/call" || known
+        };
+        let all_ours = match &asked {
+            Value::Array(calls) => calls.iter().all(ours),
+            one => ours(one),
+        };
+        let here = all_ours && ["/api/mcp", "/api/mcp/search"].contains(&text("path"));
+        by_reads += usize::from(here);
+        let answer = if here { &reads } else { &router }
             .clone()
             .oneshot(request.body(body).unwrap())
             .await
@@ -350,5 +425,5 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
         seen += 1;
     }
     assert!(wrong.is_empty(), "{}:\n{}", wrong.len(), wrong.join("\n"));
-    assert!(seen > 200 && closed, "{seen}");
+    assert!(seen > 200 && closed && by_reads > 40, "{seen} {by_reads}");
 }

@@ -4,7 +4,9 @@ use axum::{
     http::{Request, StatusCode},
 };
 use eno_guard::Guard;
-use eno_server::{BUILD_SHA, Pilot, app, counters, database, own_reads, pilot, settings, uploads};
+use eno_server::{
+    BUILD_SHA, Pilot, app, counters, database, own_reads, partner_reads, pilot, settings, uploads,
+};
 use tower::ServiceExt;
 
 const SECRET: &str = "s3cret";
@@ -113,6 +115,8 @@ fn everything() -> axum::Router {
         "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
         "NODE_ENV" => Some("production".to_owned()),
+        "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
+        "ENO_RS_PARTNER_KEYS" => Some("on".to_owned()),
         _ => uploads_env(name),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
@@ -314,6 +318,31 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
     }
 }
 
+/// A key's reads save when it was last used, so they have a switch of their own.
+#[test]
+fn the_reads_of_partners_wait_for_their_switch() {
+    let with = |switch: Option<&'static str>, site: Option<&'static str>| {
+        partner_reads(move |name| match name {
+            "ENO_RS_PARTNER_KEYS" => switch.map(str::to_owned),
+            "NEXT_PUBLIC_APP_URL" => site.map(str::to_owned),
+            _ => None,
+        })
+    };
+    let site = Some("https://eno.vn");
+    assert!(with(Some("on"), site).unwrap().is_some());
+    for off in [None, Some(""), Some("off")] {
+        assert!(with(off, site).unwrap().is_none(), "{off:?}");
+    }
+    for (switch, site, named) in [
+        (Some("true"), site, "ENO_RS_PARTNER_KEYS"),
+        (Some("on"), None, "NEXT_PUBLIC_APP_URL"),
+        (Some("on"), Some(""), "NEXT_PUBLIC_APP_URL"),
+    ] {
+        let error = with(switch, site).err().unwrap();
+        assert!(error.contains(named), "{error}");
+    }
+}
+
 const UPLOADS: [&str; 3] = [
     "/api/upload",
     "/api/upload/video/sign",
@@ -367,6 +396,93 @@ async fn the_uploads_are_here_with_all_their_settings_or_not_at_all() {
     );
 }
 
+const JOBS: [&str; 5] = [
+    "price-stats",
+    "school-proof-retention",
+    "teacher-draft-retention",
+    "video-gc",
+    "warm-translations",
+];
+
+/// The timers call past nginx, so a job that is here at all could be run. Only the named ones are, and none with half its settings.
+#[tokio::test]
+async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
+    let env = |jobs: &'static str, missing: &'static str| {
+        move |name: &str| match name {
+            "ENO_RS_TIMERS" => Some(jobs.to_owned()),
+            "CRON_SECRET" if missing != name => Some("word".to_owned()),
+            "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
+            "NEXT_PUBLIC_SUPABASE_URL" if missing != name => Some("http://127.0.0.1:1".to_owned()),
+            _ => (name != missing).then(|| uploads_env(name)).flatten(),
+        }
+    };
+    // No edge secret, as `eno-cron.sh` calls. A 401 is a job that is here.
+    let here = async |var: &dyn Fn(&str) -> Option<String>| {
+        let db = database(|_| Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()));
+        let app = app(guard(), pilot(var).unwrap(), db.unwrap()).unwrap();
+        let mut here = Vec::new();
+        for job in JOBS {
+            for path in [
+                format!("/api/cron/{job}"),
+                format!("/api/cron/{job}/rehearsal"),
+            ] {
+                let head = Request::head(&path).header("host", "eno.vn");
+                let head = head.body(Body::empty()).unwrap();
+                let get = Request::get(&path).header("host", "eno.vn");
+                let get = get.header("authorization", "Bearer other");
+                let get = get.body(Body::empty()).unwrap();
+                let head = app.clone().oneshot(head).await.unwrap().status();
+                match app.clone().oneshot(get).await.unwrap().status() {
+                    StatusCode::NOT_FOUND => {}
+                    status => {
+                        assert_eq!(status, StatusCode::UNAUTHORIZED, "{path}");
+                        assert_eq!(head, StatusCode::METHOD_NOT_ALLOWED, "{path}");
+                        here.push(path);
+                    }
+                }
+            }
+        }
+        here
+    };
+    let all =
+        "price-stats,school-proof-retention,teacher-draft-retention, video-gc,warm-translations";
+    assert_eq!(here(&env(all, "")).await.len(), 10);
+    assert!(here(&env("", "")).await.is_empty());
+    assert!(here(&uploads_env).await.is_empty());
+    let one = ["/api/cron/video-gc", "/api/cron/video-gc/rehearsal"];
+    assert_eq!(here(&env("video-gc,", "")).await, one);
+    for (jobs, missing) in [
+        ("video-gc,licence-holds", "licence-holds"),
+        ("price-stats", "CRON_SECRET"),
+        ("price-stats", "NEXT_PUBLIC_ENO_EDITION"),
+        ("price-stats", "ENO_NEXT_URL"),
+        ("price-stats", "ENO_INTERNAL_SECRET"),
+        ("video-gc", "ENO_RS_FILES_KEY"),
+        ("video-gc", "NEXT_PUBLIC_SUPABASE_URL"),
+    ] {
+        let error = eno_server::timers(env(jobs, missing)).err().unwrap();
+        assert!(error.contains(missing), "{missing}: {error}");
+        assert!(here(&env(jobs, missing)).await.is_empty(), "{missing}");
+    }
+    // Two jobs stay with Next: on the server their names stop every job.
+    let real = |jobs: &'static str| {
+        move |name: &str| {
+            let var = env(jobs, "")(name);
+            var.filter(|_| name != "ENO_RS_FAKE_SERVICES")
+        }
+    };
+    let three = real("price-stats,school-proof-retention,teacher-draft-retention");
+    assert_eq!(here(&three).await.len(), 6);
+    for job in ["video-gc", "warm-translations"] {
+        let real = real(job);
+        let error = eno_server::timers(real).err().unwrap();
+        assert!(error.contains("stays with Next"), "{error}");
+        assert!(here(&real).await.is_empty(), "{job}");
+    }
+    // The files' key is asked for by the one job that has files.
+    assert_eq!(here(&env("price-stats", "ENO_RS_FILES_KEY")).await.len(), 2);
+}
+
 #[tokio::test]
 async fn a_route_that_lacks_what_it_needs_is_not_here() {
     let bare = || app(guard(), ours(), None).unwrap();
@@ -381,6 +497,7 @@ async fn a_route_that_lacks_what_it_needs_is_not_here() {
             "/app-ads.txt",
             "/openapi.json",
             "/api/v1/openapi.json",
+            "/api/v1/sandbox/openapi.json",
             "/schemamap.xml",
             "/app",
             "/auth.md",
@@ -578,11 +695,14 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         }
         let options = ask(app.clone(), "OPTIONS", path).await;
         assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
-        // Two answer OPTIONS themselves.
+        let mcp = path.starts_with("/api/mcp") && !path.contains("server-card");
+        // Some answer OPTIONS themselves.
         let (name, methods) = if path.ends_with("api-catalog") {
             ("access-control-allow-methods", "GET, HEAD, OPTIONS")
         } else if path.contains("server-card") || path.ends_with("mcp.json") {
             ("access-control-allow-methods", "GET, OPTIONS")
+        } else if mcp {
+            ("access-control-allow-methods", "POST, OPTIONS")
         } else {
             ("allow", "GET, HEAD, OPTIONS")
         };
@@ -590,8 +710,16 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
         assert_eq!(options.headers()["vary"], VARY, "{path}");
         let probe = ask(app.clone(), "PROBE", path).await;
         assert_eq!(probe.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
-        assert_eq!(probe.headers()["allow"], "GET, HEAD, OPTIONS", "{path}");
+        let allow = if mcp {
+            "GET, HEAD, OPTIONS, POST"
+        } else {
+            "GET, HEAD, OPTIONS"
+        };
+        assert_eq!(probe.headers()["allow"], allow, "{path}");
         for method in ["POST", "PUT", "PATCH", "DELETE"] {
+            if mcp && method == "POST" {
+                continue;
+            }
             let refused = ask(app.clone(), method, path).await;
             assert_eq!(refused.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
             assert!(!refused.headers().contains_key("allow"), "{method} {path}");

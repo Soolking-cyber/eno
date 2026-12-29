@@ -474,6 +474,10 @@
   {"slug":"laptop-dell-core-i3-cu","lang":"vi","published":"2026-12-28","reviewed":"2026-12-28","reviewedDigest":"56c4c55b8e72783b","pair":"used-dell-core-i3-laptop"},
   {"slug":"jobs-in-vietnam-for-english-speakers","lang":"en","published":"2026-12-28","reviewed":"2026-12-28","reviewedDigest":"5280aee546487c81","pair":"viec-lam-tieng-anh-o-viet-nam-cho-nguoi-nuoc-ngoai"},
   {"slug":"viec-lam-tieng-anh-o-viet-nam-cho-nguoi-nuoc-ngoai","lang":"vi","published":"2026-12-28","reviewed":"2026-12-28","reviewedDigest":"591ffbe13db89a43","pair":"jobs-in-vietnam-for-english-speakers"},
+  {"slug":"how-to-calculate-electricity-bill-for-rented-room-vietnam","lang":"en","published":"2026-12-29","reviewed":"2026-12-28","reviewedDigest":"2f92bf539c3983aa","pair":"cach-tinh-tien-dien-phong-tro"},
+  {"slug":"cach-tinh-tien-dien-phong-tro","lang":"vi","published":"2026-12-29","reviewed":"2026-12-28","reviewedDigest":"887009cda9a12814","pair":"how-to-calculate-electricity-bill-for-rented-room-vietnam"},
+  {"slug":"pre-owned-meaning","lang":"en","published":"2026-12-29","reviewed":"2026-12-29","reviewedDigest":"e9f45550c92c04e0","pair":"pre-owned-la-gi-dien-thoai-laptop-cu"},
+  {"slug":"pre-owned-la-gi-dien-thoai-laptop-cu","lang":"vi","published":"2026-12-29","reviewed":"2026-12-29","reviewedDigest":"ec487fd180b5b187","pair":"pre-owned-meaning"},
   {"slug":"muaban-net-alternative","lang":"en","published":"2026-11-19","reviewed":"2026-11-19","reviewedDigest":"383e3bebe7841154","pair":"thay-the-muaban-net-dang-tin-mien-phi"},
   {"slug":"thay-the-muaban-net-dang-tin-mien-phi","lang":"vi","published":"2026-11-19","reviewed":"2026-11-19","reviewedDigest":"e85a93e2d27f66c0","pair":"muaban-net-alternative"}
  ],
@@ -649,6 +653,10 @@
   "cach-chon-truong-quoc-te-tphcm-cho-con": {
    "h1": "Cách chọn trường quốc tế tại TP. Hồ Chí Minh: kỳ thi, khu vực, chi phí và những điều cần kiểm tra",
    "description": "So sánh mười trường quốc tế tại TP. Hồ Chí Minh theo kỳ thi cuối cấp, khu vực, chi phí năm đầu, kiểm định và dự thảo quy định về học sinh Việt Nam."
+  },
+  "cach-tinh-tien-dien-phong-tro": {
+   "h1": "Cách tính hóa đơn tiền điện phòng trọ tại Việt Nam",
+   "description": "Cách tính tiền điện phòng trọ từ chỉ số công tơ: 5 bậc giá từ ngày 1 tháng 11 năm 2026, định mức 4 người, công tơ dùng chung và mức trần chủ nhà được thu."
   },
   "can-ho-dich-vu-hay-can-ho-thuong-tphcm": {
    "h1": "Căn hộ dịch vụ hay căn hộ thường ở TP.HCM: chi phí, giá đã gồm gì, từ studio đến 3 phòng ngủ",
@@ -1170,6 +1178,10 @@
    "h1": "How to buy furniture and appliances when you arrive in Ho Chi Minh City",
    "description": "What an empty one-bedroom costs to fill, which shops deliver and install in Ho Chi Minh City, and the return fees to know before you pay. Checked December 2026."
   },
+  "how-to-calculate-electricity-bill-for-rented-room-vietnam": {
+   "h1": "How to calculate the electricity bill for a rented room in Vietnam",
+   "description": "Work out a rented room's electricity bill from the meter reading: the 5 price tiers from 1 November 2026, the 4-person quota, shared meters and the landlord's cap."
+  },
   "how-to-check-a-used-motorbike-s-papers-before-buying-in-vietnam": {
    "h1": "How to check a used motorbike's papers before buying in Vietnam",
    "description": "Which papers to see, which numbers to match, the police and loan lookups to run by plate or frame number, and where people buy used motorbikes in Vietnam."
@@ -1637,6 +1649,14 @@
   "plumber-prices-ho-chi-minh-city": {
    "h1": "Plumber prices in Ho Chi Minh City: what common jobs cost and what to agree before work starts",
    "description": "Labour prices four Ho Chi Minh City firms publish for drains, leaks, taps, toilets, heaters and pumps, plus the extras to expect and who pays in a rental."
+  },
+  "pre-owned-la-gi-dien-thoai-laptop-cu": {
+   "h1": "Pre-owned là gì? Nghĩa trên điện thoại, laptop và khác biệt với refurbished, CPO, hàng cũ",
+   "description": "Pre-owned trên điện thoại, laptop là gì, khác CPO, refurbished và hàng cũ ra sao, giá và bảo hành tại cửa hàng Việt Nam, cần kiểm tra gì trước khi trả tiền."
+  },
+  "pre-owned-meaning": {
+   "h1": "Pre-owned meaning: phones and laptops, and how it differs from refurbished, certified and used",
+   "description": "What pre-owned means on a phone or laptop, how it differs from CPO, refurbished and used, what Vietnamese shops charge and cover, and what to check before you pay."
   },
   "private-driver-and-car-rental-in-district-2-and-district-7": {
    "h1": "Private driver and car rental in District 2 and District 7: prices, apps and how to book",

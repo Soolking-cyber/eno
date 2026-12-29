@@ -820,7 +820,7 @@ pub async fn set_status(
     }
 
     let now = DbTime::now();
-    // updatedAt: is set below.
+    // updatedAt: the next push but one.
     let mut q: QueryBuilder<Postgres> = QueryBuilder::new(r#"UPDATE "Listing" AS l SET status = "#);
     q.push_bind(status.to_owned());
     q.push(r#", "updatedAt" = "#).push_bind(now);
@@ -973,7 +973,7 @@ pub async fn confirm(cx: &Cx, id: &str, profile_id: Uuid) -> Result<Result<bool,
     let posted: DbTime = found.try_get("postedAt").map_err(DbError::from)?;
     let bump = can_bump(posted.millis(), now.millis());
 
-    // updatedAt: is set below.
+    // updatedAt: the push right below.
     let mut q: QueryBuilder<Postgres> = QueryBuilder::new(
         r#"UPDATE "Listing" AS l SET status = 'active', "availabilityConfirmedAt" = "#,
     );
@@ -2938,8 +2938,7 @@ async fn hide_instead(
     {
         return Ok(DeleteResult::Refused(refusal));
     }
-    // Raw, so that `updatedAt` stays. The listing is hidden already: a failure is only logged.
-    // updatedAt: stays, see above.
+    // updatedAt: stays, as in TypeScript, which writes this raw. The listing is hidden already: a failure is only logged.
     let cleared = sqlx::query(
         r#"UPDATE "Listing" SET "identityMarkNotice" = NULL WHERE id = $1 AND "identityMarkNotice" IS NOT NULL"#,
     )

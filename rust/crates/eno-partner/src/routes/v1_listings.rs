@@ -34,7 +34,7 @@ use eno_listings::{
         CreateCategory, CreateError, CreateInput, CreateSeller, Created, DeleteResult, Refusal,
         Saved, UpdateOpts, confirm, create, delete, set_status, update,
     },
-    serialize::{LISTING_COLUMNS, LISTING_FROM, ListingRow, serialize_listing},
+    serialize::{LISTING_FROM, ListingRow, RAIL_COLUMNS, serialize_listing},
     sync::{SyncMode, SyncOutcome, SyncRow, sync_listings_core},
 };
 use eno_oauth::{
@@ -167,6 +167,11 @@ impl Cores for Live {
     }
 }
 
+/// The address for its reads alone, while Next has the rest.
+pub fn reads() -> Router<Cx> {
+    Router::new().route("/api/v1/listings", exports().get(list).done())
+}
+
 pub fn routes() -> Router<Cx> {
     group(Live)
 }
@@ -220,9 +225,10 @@ async fn listings(db: &Db, shop: &str, page: &Page) -> Result<(Vec<Value>, Optio
 }
 
 /// Whole listings; `wanted` begins the condition.
-pub(super) fn select(wanted: &str) -> QueryBuilder<Postgres> {
+/// Without the photo of the shop's owner, which TypeScript does not load here.
+pub(super) fn select(wanted: &'static str) -> QueryBuilder<Postgres> {
     QueryBuilder::new(format!(
-        "SELECT {LISTING_COLUMNS} FROM {LISTING_FROM} WHERE {wanted}"
+        "SELECT {RAIL_COLUMNS} FROM {LISTING_FROM} WHERE {wanted}"
     ))
 }
 
