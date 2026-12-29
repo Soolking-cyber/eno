@@ -481,15 +481,24 @@ impl Batch {
         };
         let asked: Vec<_> = prepared.iter().map(|(_, photo)| ask(photo)).collect();
         let verdicts: Vec<Verdict> = stream::iter(asked).buffered(AT_ONCE).collect().await;
-        for ((i, photo), verdict) in prepared.iter().zip(verdicts) {
-            results[*i] = match verdict {
+        // Each is stored after its own verdict alone, but they need not wait for one another.
+        let store = |photo, verdict| async move {
+            match verdict {
                 Verdict::Refused {
                     rule,
                     confirmed: true,
                     ..
-                } => Outcome::Reason(refused(rule)),
-                _ => self.put(photo).await?,
-            };
+                } => Ok(Outcome::Reason(refused(rule))),
+                _ => self.put(photo).await,
+            }
+        };
+        let photos = prepared.iter().zip(verdicts);
+        let stored: Vec<_> = photos.map(|((_, photo), v)| store(photo, v)).collect();
+        // All of them end before an error is told: none is broken off half way.
+        let stored: Vec<Result<Outcome, Error>> =
+            stream::iter(stored).buffered(AT_ONCE).collect().await;
+        for ((i, _), outcome) in prepared.iter().zip(stored) {
+            results[*i] = outcome?;
         }
         let mut urls = Vec::new();
         for result in &results {
