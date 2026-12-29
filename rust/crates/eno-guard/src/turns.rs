@@ -43,8 +43,8 @@ pub struct Turns {
 const TO_NEXT: usize = 4;
 /// Of these, the ones that a visitor beyond their own turns cannot take: they are for those who found no place through no doing of their own.
 const KEPT: usize = 2;
-/// Nobody tells when Next is done, so one counts for as long as a dear answer takes there.
-const NEXT_TAKES: Duration = Duration::from_secs(3);
+/// Nobody tells when Next is done, so one counts for as long as a statement may take there (db-pool-config.ts).
+const NEXT_TAKES: Duration = Duration::from_secs(30);
 
 impl fmt::Debug for Turns {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
@@ -177,7 +177,9 @@ pub async fn in_turn(
         return if asks {
             turns.pass_on_beyond(KEPT)
         } else {
-            StatusCode::TOO_MANY_REQUESTS.into_response()
+            let mut answer = StatusCode::TOO_MANY_REQUESTS.into_response();
+            come_again(&mut answer);
+            answer
         };
     };
     let work = tokio::spawn(async move {
@@ -340,6 +342,7 @@ mod tests {
         assert_eq!(asked(address, "GET", "a").await, "");
         let head = asked(address, "HEAD", "a").await;
         assert!(head.starts_with("HTTP/1.1 429"), "{head}");
+        assert!(head.contains("retry-after: ") && head.contains("cache-control: no-store"));
         gate.add_permits(1);
         tokio::time::sleep(Duration::from_millis(50)).await;
         gate.add_permits(2);

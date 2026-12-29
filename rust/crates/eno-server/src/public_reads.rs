@@ -138,7 +138,7 @@ impl Settings {
             };
             // What they ask about sellers counts in their share too.
             let scope = EditionScope::new(dear.db.clone(), &edition);
-            let search = search(&dear, scope.clone());
+            let search = search(&dear, &edition);
             all = all.merge(eno_agents::routes::ask::routes(search.clone(), to_next));
             let mcp = mcp(search, keys);
             let turns = Turns::new(EACH, WAIT);
@@ -180,11 +180,13 @@ const SEARCH_PLACES: usize = 2;
 
 /// The search of the MCP servers and of `/ask`: it never leaves the database, and shows neither ads nor teachers. ⛔ One for all of them, or
 /// each would have [`SEARCH_PLACES`] and turns of its own.
-fn search(cx: &Cx, scope: EditionScope) -> SearchDeps {
+fn search(cx: &Cx, edition: &EditionConfig) -> SearchDeps {
     let cx = &Cx {
         db: cx.db.with_share(SEARCH_PLACES),
         ..cx.clone()
     };
+    // What they ask about sellers counts in the two as well.
+    let scope = EditionScope::new(cx.db.clone(), edition);
     let feeds = Feeds::without_teachers(cx, scope.clone());
     SearchDeps::new(cx, scope, FeedPayloads::without_ads(cx, feeds))
 }
