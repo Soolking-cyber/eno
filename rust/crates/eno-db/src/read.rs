@@ -12,7 +12,7 @@ use sqlx::{
 use tokio::time::{Instant, timeout_at};
 
 use crate::{
-    Db, DbError,
+    Db, DbError, DbErrorKind,
     config::{LOCK_TIMEOUT, STATEMENT_TIMEOUT},
     pool::{End, Lease},
 };
@@ -45,8 +45,8 @@ impl Bounds {
     /// [`Bounds::READ`] with less time in all.
     fn read_within(limit: Duration) -> Self {
         Self {
-            wait: limit.min(Self::READ.wait),
-            total: limit.min(Self::READ.total),
+            wait: Self::READ.wait.min(limit / 2),
+            total: Self::READ.total.min(limit),
             ..Self::READ
         }
     }
@@ -137,6 +137,15 @@ impl Db {
 }
 
 impl Within<'_> {
+    /// [`Within::run`], and [`crate::watch`] hears what stopped it.
+    async fn noted<'q, E: Execute<'q, Postgres>>(self, query: E) -> Result<Vec<Step>, sqlx::Error> {
+        self.run(query).await.map_err(|error| {
+            let error = DbError::from(error);
+            error.note();
+            error.into_sqlx()
+        })
+    }
+
     async fn run<'q, E: Execute<'q, Postgres>>(
         self,
         mut query: E,
@@ -166,10 +175,17 @@ impl Within<'_> {
             timeout_at(deadline, steps).await
         };
         let silent = sent.elapsed() >= self.bounds.server;
-        finish(
-            lease,
-            answer.unwrap_or_else(|_| Err(if silent { no_answer() } else { no_time() })),
-        )
+        let cut_off = || {
+            if silent {
+                no_answer()
+            } else if self.bounds.total < self.bounds.server {
+                // It had at least half of its time to run.
+                DbError::of(DbErrorKind::StatementTimeout).into_sqlx()
+            } else {
+                no_time()
+            }
+        };
+        finish(lease, answer.unwrap_or_else(|_| Err(cut_off())))
     }
 }
 
@@ -208,7 +224,7 @@ impl<'c> Executor<'c> for Within<'c> {
         'c: 'e,
         E: 'q + Execute<'q, Postgres>,
     {
-        self.run(query)
+        self.noted(query)
             .map_ok(|steps| stream::iter(steps.into_iter().map(Ok)))
             .try_flatten_stream()
             .boxed()
@@ -224,7 +240,7 @@ impl<'c> Executor<'c> for Within<'c> {
         'c: 'e,
         E: 'q + Execute<'q, Postgres>,
     {
-        self.run(query)
+        self.noted(query)
             .map_ok(|steps| steps.into_iter().find_map(Either::right))
             .boxed()
     }

@@ -40,8 +40,8 @@ pub struct Db {
     /// One place fewer than the pool has: with every place in slow pages, a rate limit could not count and would let
     /// the requests pass that fill it.
     long: Arc<Semaphore>,
-    /// See [`Db::with_share`].
-    share: Option<Arc<Semaphore>>,
+    /// See [`Db::with_share`]. The narrowest first.
+    shares: Arc<[Arc<Semaphore>]>,
     /// See [`Db::with_limit`].
     pub(crate) limit: Option<Duration>,
     /// How many wait at `long` now.
@@ -80,7 +80,7 @@ impl Db {
             long: Arc::new(Semaphore::new(
                 config.max_connections.saturating_sub(1).max(1),
             )),
-            share: None,
+            shares: Arc::default(),
             limit: None,
             queued: Arc::default(),
             tasks: TaskTracker::new(),
@@ -89,17 +89,20 @@ impl Db {
     }
 
     /// The same pool for callers who together hold at most `places` of it with page reads and transactions, however many questions they ask
-    /// at once. Each call makes a share of its own.
+    /// at once. Each call makes a share of its own; of a pool that is a share already, a part inside it.
     #[must_use]
     pub fn with_share(&self, places: usize) -> Self {
+        let own = Arc::new(Semaphore::new(places));
         Self {
-            share: Some(Arc::new(Semaphore::new(places))),
+            shares: std::iter::once(own)
+                .chain(self.shares.iter().cloned())
+                .collect(),
             ..self.clone()
         }
     }
 
-    /// The same pool, where a page read ends after `limit` at the latest, the wait for a place included. Its connection is closed, and
-    /// Postgres stops the statement within the second in which it looks for its client.
+    /// The same pool, where a page read ends after `limit` at the latest: half of it is for the wait for a place. The connection of a
+    /// statement that is cut off is closed, and Postgres stops within the second in which it looks for its client.
     #[must_use]
     pub fn with_limit(&self, limit: Duration) -> Self {
         Self {
@@ -127,10 +130,13 @@ impl Db {
     pub(crate) async fn lease(&self, bounds: Bounds) -> Result<Lease, DbError> {
         let place = async {
             // Before a place of all: those who wait here take none from the others.
-            let share = match &self.share {
-                Some(share) if !bounds.short => share.clone().acquire_owned().await.ok(),
-                _ => None,
-            };
+            // Everybody takes them in the same order, so nobody waits in a circle.
+            let mut shares = Vec::new();
+            if !bounds.short {
+                for share in self.shares.iter() {
+                    shares.extend(share.clone().acquire_owned().await.ok());
+                }
+            }
             let long = if bounds.short {
                 None
             } else {
@@ -143,7 +149,7 @@ impl Db {
                     }
                 }
             };
-            self.pool.get().await.map(|slot| (slot, (share, long)))
+            self.pool.get().await.map(|slot| (slot, (shares, long)))
         };
         match timeout(bounds.wait, place).await {
             Ok(Ok((slot, places))) => Ok(Lease {
@@ -339,8 +345,8 @@ pub(crate) enum End {
     Broken,
 }
 
-/// In the caller's share, and among all page reads.
-type Places = (Option<OwnedSemaphorePermit>, Option<OwnedSemaphorePermit>);
+/// In the caller's shares, and among all page reads.
+type Places = (Vec<OwnedSemaphorePermit>, Option<OwnedSemaphorePermit>);
 
 /// One connection, on loan.
 pub(crate) struct Lease {

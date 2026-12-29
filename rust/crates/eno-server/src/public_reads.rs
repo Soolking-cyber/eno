@@ -9,8 +9,9 @@ use std::{path::PathBuf, sync::Arc, time::Duration};
 use axum::{
     Router,
     extract::Request,
+    http::{HeaderValue, Method, StatusCode, header},
     middleware::{Next, from_fn, from_fn_with_state},
-    response::Response,
+    response::{IntoResponse, Response},
 };
 use eno_ads::serve::AdServe;
 use eno_agents::mcp_docs_tools::share_site_facts;
@@ -24,9 +25,9 @@ use eno_core::{
     cx::{Config, Cx},
     edition_scope::EditionScope,
 };
-use eno_db::Db;
+use eno_db::{Db, Halt, watch};
 use eno_fetch::Fetch;
-use eno_guard::{Turns, in_turn};
+use eno_guard::{Turns, hung_up, in_turn};
 use eno_listings::{
     feed_query::Feeds,
     routes::{brands, brands_slug_logo, brands_slug_models, buildings},
@@ -35,6 +36,7 @@ use eno_listings::{
 use eno_pages::routes::sitemaps_file;
 use eno_photos::Photos;
 use eno_schools::routes::listings_map;
+use tokio::time::timeout;
 
 use crate::mcp_split::all_but_reads;
 
@@ -130,15 +132,16 @@ impl Settings {
         };
         let mut all = routes(facts).merge(status_reads());
         if desks {
-            let mcp = mcp(&cx, scope.clone(), keys);
             let dear = Cx {
                 db: db.with_share(LISTING_PLACES).with_limit(STATEMENT),
                 ..cx.clone()
             };
+            let mcp = mcp(&dear, scope.clone(), keys);
+            let counted = listing_reads().with_state(dear.clone());
             let reads = shelf_reads(dear.clone(), scope.clone())
                 .merge(feed(dear, scope))
-                .merge(listing_reads())
-                .layer(from_fn(in_time));
+                .layer(from_fn(or_next))
+                .merge(counted.layer(from_fn(or_busy)));
             let turns = Turns::new(EACH, WAIT);
             all = all.merge(reads.layer(from_fn_with_state(turns, in_turn)));
             all = all.merge(sitemaps_file::listing_files());
@@ -156,16 +159,6 @@ impl Settings {
     }
 }
 
-/// The usual 500 when the work takes longer than [`ANSWER`]; nginx hands an answer on, whatever its status.
-async fn in_time(request: Request, next: Next) -> Response {
-    let path = request.uri().path().to_owned();
-    let answer = tokio::time::timeout(ANSWER, next.run(request)).await;
-    answer.unwrap_or_else(|_| {
-        tracing::error!(path, "a read of listings took too long");
-        eno_guard::bare_500()
-    })
-}
-
 /// The feed, the building pins, which count what it finds, and the brands.
 fn feed(cx: Cx, scope: EditionScope) -> Router<Cx> {
     let feeds = Feeds::new(&cx, scope.clone());
@@ -178,8 +171,8 @@ fn feed(cx: Cx, scope: EditionScope) -> Router<Cx> {
         .with_state(cx)
 }
 
-/// What the searches of assistants may hold of the pool: one alone asks up to four questions at the same time.
-const SEARCH_PLACES: usize = 3;
+/// What the searches of assistants may hold of [`LISTING_PLACES`]: one alone asks up to four questions at the same time.
+const SEARCH_PLACES: usize = 2;
 
 /// The MCP servers: their search never leaves the database, and shows neither ads nor teachers.
 fn mcp(cx: &Cx, scope: EditionScope, keys: bool) -> Router<Cx> {
@@ -237,12 +230,12 @@ fn status_reads() -> Router<Cx> {
     Router::new().merge(v1::routes()).merge(v1_status::routes())
 }
 
-/// What the feed, the building pins, the brands, the map and the shelves may hold of the pool, all together: nothing counts how often an
-/// address asks for them, and one new search asks up to six questions side by side. The rest of the pool is there for everything else.
-const LISTING_PLACES: usize = 5;
-/// For one of their statements. The usual ones take a tenth of a second.
+/// What all public reads of listings and the searches of assistants hold of the pool together. One place is only for counters, so three
+/// are left for the reads of everybody who is signed in.
+const LISTING_PLACES: usize = 8;
+/// For one of their statements, the wait for a place included. The usual ones take a tenth of a second.
 const STATEMENT: Duration = Duration::from_secs(8);
-/// For the whole answer after the wait for a turn: with [`WAIT`] below the 15 s after which nginx would ask Next the same dear question again.
+/// For the whole answer after the wait for a turn: with [`WAIT`] below the 15 s after which nginx would ask Next the same dear question.
 /// Counts that were not finished are left out of a feed before that.
 const ANSWER: Duration = Duration::from_millis(9_500);
 /// Of one visitor at once, over all the reads of listings. A page opens up to six: with two at once its last part waited for the others, with
@@ -250,6 +243,43 @@ const ANSWER: Duration = Duration::from_millis(9_500);
 const EACH: usize = 3;
 /// Then Next answers.
 const WAIT: Duration = Duration::from_secs(5);
+
+/// A read that got no place in the pool is Next's to answer. One whose statement took too long is not: Next would ask the same.
+async fn or_next(request: Request, next: Next) -> Response {
+    in_time(request, next, true).await
+}
+
+/// The same for what counts its visitors first, and Next would count them once more: they hear that the service is busy.
+async fn or_busy(request: Request, next: Next) -> Response {
+    in_time(request, next, false).await
+}
+
+async fn in_time(request: Request, next: Next, may_pass_on: bool) -> Response {
+    let path = request.uri().path().to_owned();
+    // Of a HEAD the server would send the head alone, so it cannot hang up.
+    let may_pass_on = may_pass_on && request.method() == Method::GET;
+    let (answer, halt) = watch(timeout(ANSWER, next.run(request))).await;
+    let Ok(mut answer) = answer else {
+        tracing::warn!(path, "a read of listings took too long");
+        let headers = [(header::CACHE_CONTROL, "no-store")];
+        return (StatusCode::SERVICE_UNAVAILABLE, headers).into_response();
+    };
+    let Some(halt) = halt else {
+        return answer;
+    };
+    if !answer.status().is_server_error() {
+        // A part may be missing, which nobody should keep.
+        let headers = answer.headers_mut();
+        headers.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
+        return answer;
+    }
+    tracing::warn!(path, ?halt, "a read of listings was stopped");
+    if halt == Halt::NoPlace && may_pass_on {
+        return hung_up();
+    }
+    *answer.status_mut() = StatusCode::SERVICE_UNAVAILABLE;
+    answer
+}
 
 /// The map, the shelves of the home page and the models of a brand.
 fn shelf_reads(cx: Cx, scope: EditionScope) -> Router<Cx> {

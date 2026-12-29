@@ -6,7 +6,7 @@ sequences = []
 
 [role]
 name = "eno_rust_bench"
-connection_limit = 18
+connection_limit = 26
 statement_timeout = "30s"
 idle_in_transaction_session_timeout = "10s"
 lock_timeout = "10s"

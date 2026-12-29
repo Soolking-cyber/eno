@@ -93,6 +93,15 @@ impl fmt::Display for FeedError {
 
 impl std::error::Error for FeedError {}
 
+impl FeedError {
+    /// [`DbError::note`]: the read may have been another request's, or a task of its own. For whoever answers with this error.
+    pub fn note(&self) {
+        if let Self::Scope(ScopeError::Db(error)) = self {
+            error.note();
+        }
+    }
+}
+
 impl From<ScopeError> for FeedError {
     fn from(error: ScopeError) -> Self {
         Self::Scope(error)

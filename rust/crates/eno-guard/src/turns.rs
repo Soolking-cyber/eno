@@ -164,8 +164,9 @@ pub async fn in_turn(
     }
 }
 
-/// The connection ends without one byte of an answer: hyper sends the head only together with the start of the body, or after it.
-fn hung_up() -> Response {
+/// The connection ends without one byte of an answer, and nginx asks Next instead. ⛔ Not for a HEAD, of which the server would send the head: hyper sends the head only together with the start of the body, or after it.
+#[must_use]
+pub fn hung_up() -> Response {
     let nothing = stream::once(async { Err::<Bytes, _>("no turn: Next answers") });
     Response::new(Body::from_stream(nothing))
 }

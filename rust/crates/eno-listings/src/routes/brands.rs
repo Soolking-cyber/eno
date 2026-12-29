@@ -48,6 +48,10 @@ impl From<sqlx::Error> for Failed {
 
 impl From<ScopeError> for Failed {
     fn from(error: ScopeError) -> Self {
+        // Of a count that another request read.
+        if let ScopeError::Db(error) = &error {
+            error.note();
+        }
         Self(error.to_string())
     }
 }

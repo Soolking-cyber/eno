@@ -138,6 +138,7 @@ fn feed_failed(error: &FeedError) -> Response {
         return ApiError::bad_request().into_response();
     }
     tracing::error!(%error, "[GET /api/listings] failed");
+    error.note();
     eno_guard::bare_500()
 }
 

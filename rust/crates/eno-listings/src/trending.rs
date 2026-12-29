@@ -31,7 +31,7 @@ const MIN_COUNT: i32 = 3;
 const MAX_QUERY_LEN: isize = 60;
 const CACHE_TTL: Duration = Duration::from_secs(60);
 const DENYLIST: [&str; 7] = ["test", "asdf", "aaa", "xxx", "abc", "undefined", "null"];
-/// How many terms are looked up at once, for all callers together: the pool has 8 places.
+/// How many terms are looked up at once, for all callers together: the pool has 12 places.
 const LOOKUPS: usize = 4;
 /// `JSON_BODY_CAP` of `lib/api/body.ts`.
 const BODY_CAP: usize = 64 * 1024;

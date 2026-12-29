@@ -79,7 +79,10 @@ async fn answer(feeds: &Feeds, query: Option<&str>) -> Response {
     match pins(feeds, &p).await {
         Ok(pins) => ([(header::CACHE_CONTROL, CACHE)], Json(pins)).into_response(),
         // The map falls back to ordinary pins. No Cache-Control, so the failure is not kept.
-        Err(_) => Json(Pins::default()).into_response(),
+        Err(error) => {
+            error.note();
+            Json(Pins::default()).into_response()
+        }
     }
 }
 
