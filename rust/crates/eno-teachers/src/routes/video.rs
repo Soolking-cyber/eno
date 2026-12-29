@@ -227,18 +227,19 @@ impl Door {
         Some(Caller::new(cx, http, request.headers(), visitor))
     }
 
-    /// `auth: 'profile'`: the auth server is asked, and the account has its row.
+    /// `auth: 'profile'`: the auth server is asked, and the account has its row. `limit`: a `&'static Limit`, or `None` for a route that
+    /// declares none.
     pub(super) fn profile<F, W>(
         &self,
-        limit: &'static Limit,
+        limit: impl Into<Option<&'static Limit>>,
         work: W,
     ) -> impl Fn(State<Cx>, Request) -> Answering + Clone + Send + Sync + 'static
     where
         W: Fn(Cx, Profile, Request) -> F + Clone + Send + Sync + 'static,
         F: Future<Output = Result<Response, Refusal>> + Send + 'static,
     {
-        let door = self.clone();
-        move |State(cx), request| {
+        let (door, limit) = (self.clone(), limit.into());
+        move |State(cx), mut request: Request| {
             let (door, work) = (door.clone(), work.clone());
             Box::pin(async move {
                 let method = request.method().clone();
@@ -247,10 +248,14 @@ impl Door {
                     let error = "no sign-in with these settings".to_owned();
                     return door.unhandled(method.as_str(), error).into_response();
                 };
-                let caller = caller.with_credit(Arc::new(Credit(cx.db.clone())));
+                let caller = Arc::new(caller.with_credit(Arc::new(Credit(cx.db.clone()))));
+                // For a route that asks more about the visitor. ⛔ Never a second `Caller`: it could refresh the session twice.
+                request.extensions_mut().insert(Arc::clone(&caller));
                 let done = async {
                     let me = caller.profile().await?.ok_or(ApiError::auth_required())?;
-                    limited(&cx, limit, &me.id.to_string()).await?;
+                    if let Some(limit) = limit {
+                        limited(&cx, limit, &me.id.to_string()).await?;
+                    }
                     work(cx, me, request).await
                 };
                 let done = done.await;
