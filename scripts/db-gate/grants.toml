@@ -95,6 +95,15 @@ functions = [
   "api_key_used(text)",
   "shop_of_key(text)",
   "webhooks_of_key(text)",
+  # A sign-in that an app hands to the browser, and a form carried to the app's browser (scripts/rust-login-sign-in-helpers.sql): the login has
+  # no right on either table. Google's code leaves only for the pair the browser showed, and none of these puts one there.
+  "handoff_open(text, text)",
+  "handoff_url(text)",
+  "handoff_state(text)",
+  "handoff_consent(text, text, text)",
+  "handoff_void(text, text)",
+  "handoff_redeem(text, text)",
+  "carry_drop(text)",
   # Uploads (scripts/rust-login-uploads.sql): a new photo goes on the list of files to delete, and off it when the visitor is told of it. No
   # right on that list itself.
   # The rest of what an upload asks is above: the counters, the shared table, Seller, Handle, desk_seller_ids(), people_with_address() and
