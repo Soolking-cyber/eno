@@ -233,6 +233,7 @@ async fn trending_terms_find_something_and_a_search_names_a_brand() {
         r#"UPDATE "Brand" SET status = 'hidden' WHERE id = 'own-c'"#,
         r#"UPDATE "Listing" SET "brandSlug" = 'ownbrand', model = 'Thing Nine', "searchText" = 'owntrend' WHERE id = 'own-alphamark-mine'"#,
         r#"UPDATE "Listing" SET "brandSlug" = 'ownbrand', model = 'Desk Nine', "searchText" = 'owndesk' WHERE id = 'own-never-shown'"#,
+        r#"UPDATE "Listing" SET "searchText" = 'ownfew' WHERE id = 'own-betamark-mine'"#,
         "INSERT INTO search_trend (day, term, count) SELECT (now() AT TIME ZONE 'utc')::date, t, 1000000 FROM unnest(ARRAY['owntrend', 'owndesk', 'ownnothing']) t",
         "INSERT INTO search_trend (day, term, count) VALUES ((now() AT TIME ZONE 'utc')::date, 'ownfew', 2)",
     ] {
@@ -265,12 +266,11 @@ async fn trending_terms_find_something_and_a_search_names_a_brand() {
         ["public, s-maxage=300, stale-while-revalidate=600"]
     );
     let body: serde_json::Value = serde_json::from_str(&answer.body).expect("json");
-    // A desk's listing and nothing at all are no find.
+    // A desk's listing and nothing at all are no find, and two searches are no trend.
     assert_eq!(body["trending"][0], "owntrend", "{body}");
-    assert!(
-        !answer.body.contains("owndesk") && !answer.body.contains("ownnothing"),
-        "{body}"
-    );
+    for absent in ["owndesk", "ownnothing", "ownfew"] {
+        assert!(!answer.body.contains(absent), "{absent}: {body}");
+    }
     let first = body["categories"][0].as_object().expect("a category");
     assert_eq!(first.keys().collect::<Vec<_>>(), ["slug", "name", "nameVi"]);
 
@@ -377,11 +377,15 @@ async fn the_login_itself_adds_one_view_and_no_more() {
         let code = refused.as_database_error().and_then(|e| e.code());
         assert_eq!(code.as_deref(), Some("42501"), "{closed}");
     }
+    test.sql(r#"UPDATE "Listing" SET verified = false WHERE id = 'own-betamark-saved'"#)
+        .await;
     for (id, viewer, counted) in [
         ("own-alphamark-mine", "NULL".to_owned(), true),
         ("own-alphamark-mine", format!("'{BETA}'"), true),
         ("own-alphamark-mine", format!("'{ALPHA}'"), false),
         ("own-alphamark-sold", "NULL".to_owned(), false),
+        // Active, and not shown.
+        ("own-betamark-saved", "NULL".to_owned(), false),
         ("own-nowhere", "NULL".to_owned(), false),
     ] {
         let sql = format!("SELECT public.count_listing_view('{id}', {viewer})");

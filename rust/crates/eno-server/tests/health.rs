@@ -185,6 +185,34 @@ async fn every_group_of_routes_toml_is_here_with_its_probe() {
     }
 }
 
+/// The strings of a list in routes.toml that stands on one line.
+fn listed<'a>(group: &'a str, key: &str) -> Vec<&'a str> {
+    let line = group.lines().find_map(|line| line.strip_prefix(key));
+    let list = line.and_then(|line| line.strip_prefix(" = [\"")?.strip_suffix("\"]"));
+    list.unwrap().split("\", \"").collect()
+}
+
+/// `eno-route.sh on` asks the container for every method of a group at every path of it, in this way, and refuses the group if one is missing.
+#[tokio::test]
+async fn every_path_of_a_group_has_every_method_of_the_group() {
+    let app = everything();
+    let groups = include_str!("../../../routes.toml").split("\n[[group]]\n");
+    let mut missing = Vec::new();
+    for group in groups.skip(1) {
+        for path in listed(group, "paths") {
+            let answer = ask(app.clone(), "PROBE", &path.replace(['{', '}'], "")).await;
+            let allow = answer.headers().get("allow");
+            let allow = allow.map_or("", |allow| allow.to_str().unwrap());
+            let has: Vec<_> = allow.split(',').map(str::trim).collect();
+            // The guard answers OPTIONS, not the route.
+            let mut asked = listed(group, "methods");
+            asked.retain(|method| *method != "OPTIONS" && !has.contains(method));
+            missing.extend(asked.iter().map(|method| format!("{method} {path}")));
+        }
+    }
+    assert!(missing.is_empty(), "not in the router: {missing:?}");
+}
+
 /// The writes: `OPTIONS` as Next answers it, no GET, and a write of another website refused before the route runs.
 #[tokio::test]
 async fn a_ported_write_is_guarded_and_answers_methods_as_next_does() {

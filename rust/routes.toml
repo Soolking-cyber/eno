@@ -5,7 +5,7 @@
 #   on       whether Rust may answer for the group. With one `true` a difference from the TypeScript is an error in ci.yml, not a warning, so
 #            commit and deploy it first: `eno-route.sh on` and the deploy of Next refuse without it. The switch itself is made on the
 #            server. Back: `eno-route.sh off` first, then `false` here. An address under /api/rs/ is Rust's alone and needs no flag.
-#   methods  only these go to Rust. A file's GET can move before its POST.
+#   methods  only these go to Rust. A file's GET can move before its POST. Every path of the group has every one of them, or `on` refuses.
 #   paths    exact, as a visitor asks for them (`/.well-known/ucp`, not what it is rewritten to). `{id}` is one segment of letters,
 #            digits and `.`, `_`, `~`, `-`; a route of Next's that it would also take (`/api/x/search` beside `/api/x/{id}`) must be in the
 #            same group or under `except`, unless that route answers none of the group's methods. Any other spelling of an address (`%2e`,
@@ -679,8 +679,15 @@ probe_has = '^\{"error":"auth_required"\}$'
 name = "saved-searches-write"
 owner = "group-j1"
 on = true
-methods = ["POST", "PATCH", "DELETE"]
-paths = ["/api/saved-searches", "/api/saved-searches/{id}"]
+methods = ["POST"]
+paths = ["/api/saved-searches"]
+
+[[group]]
+name = "saved-searches-change"
+owner = "group-j1"
+on = true
+methods = ["PATCH", "DELETE"]
+paths = ["/api/saved-searches/{id}"]
 
 # The switches for the weekly mail and for the daily reminder.
 [[group]]
