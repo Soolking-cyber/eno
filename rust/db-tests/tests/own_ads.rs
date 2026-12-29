@@ -162,10 +162,13 @@ async fn what_the_login_itself_may_ask() {
     let login = PgConnection::connect(&common::url("eno_rust"));
     let mut db = login.await.expect("login");
     for closed in [
-        r#"SELECT count(id) FROM "ListingAd""#,
+        // The feed shows ads that run, and not whose they are or what they cost.
+        r#"SELECT count("sellerId") FROM "ListingAd""#,
+        r#"SELECT count(amount) FROM "ListingAd""#,
+        r#"SELECT count(impressions) FROM "ListingAd""#,
         r#"UPDATE "ListingAd" SET status = 'active'"#,
         r#"SELECT count("adId") FROM "AdStat""#,
-        r#"SELECT count(headline) FROM "AdCreative""#,
+        r#"SELECT count("legalName") FROM "AdCreative""#,
     ] {
         let refused = sqlx::query(closed).execute(&mut db).await;
         let refused = refused.expect_err(closed);

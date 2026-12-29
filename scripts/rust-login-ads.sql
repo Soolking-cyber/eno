@@ -1,4 +1,5 @@
--- What the login of the Rust service (scripts/db-gate/grants.toml) reads about ads: it has no right on "ListingAd", "AdStat" or "AdCreative". A
+-- What the login of the Rust service (scripts/db-gate/grants.toml) reads about a shop's ads: of the tables it sees only what the feed shows, ads
+-- that run and approved pictures, and neither whose they are nor their figures. A
 -- person's session, which the auth server must still have, gives the ads of that person's shop, and an API key those of its shop. Nothing here
 -- changes a row. role.mjs lets the login call these; nobody else may but the owner.
 --
