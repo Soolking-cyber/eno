@@ -114,8 +114,6 @@ functions = [
   "sweep_sign_in_records()",
   # new-apple (scripts/rust-login-timers-2.sql): status and price of the new goods of three shops eno runs, and of nothing else.
   "new_goods_links(text)",
-  "new_goods_unconfirmed(timestamp without time zone)",
-  "new_goods_expired(timestamp without time zone)",
   "new_goods_sold(text[])",
   "new_goods_back(text[])",
   "new_goods_refused(text[])",
