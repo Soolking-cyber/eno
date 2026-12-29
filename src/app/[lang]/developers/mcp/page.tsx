@@ -247,11 +247,10 @@ Authorization: Bearer eno_live_…`}</Code></div>
               the model for it. Keep it out of chats: it is a live credential for your shop.
             </li>
             <li>• <strong className="text-foreground">One shop per key:</strong> tools only ever see that shop&apos;s own data.</li>
-            {/* ⚠️ NOT "immediately" for tokens: access tokens are stateless and live out their hour after the key is revoked
-                (src/lib/api/oauth.ts header). A raw key is looked up on every request, so it stops at once. */}
+            {/* The key behind a token is looked up on every request (src/lib/api/auth.ts). */}
             <li>
-              • <strong className="text-foreground">Revoke anytime</strong> in the dashboard: the key stops working at once; an OAuth token already minted
-              from it keeps working until its one-hour lifetime ends.
+              • <strong className="text-foreground">Revoke anytime</strong> in the dashboard: the key and every OAuth token minted from it stop
+              working at once.
             </li>
           </ul>
         </section>

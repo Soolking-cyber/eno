@@ -59,7 +59,7 @@ export async function POST(req: NextRequest) {
   if (scopes.length === 0) return NextResponse.json({ error: 'invalid_scopes' }, { status: 400 })
 
   const { secret, prefix, hashedKey } = generateApiKey('live')
-  // Counted and made under one lock per shop. The Rust service takes the same one: keep its name.
+  // Counted and made under one lock per shop. The function of the database that makes a key for the Rust service takes the same one: keep its name.
   const key = await db.$transaction(async (tx) => {
     await tx.$executeRaw`select pg_advisory_xact_lock(hashtext(${`api-keys:${who.sellerId}`}))`
     const live = await tx.apiKey.count({ where: { sellerId: who.sellerId, revokedAt: null } })

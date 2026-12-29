@@ -63,8 +63,8 @@ describe('/developers/mcp', () => {
     expect(DEV).toContain('<Link href={DOC_PATHS.versioning}')
   })
 
-  it('⛔ never says a revoked key\'s tokens stop "immediately" (they live out their hour)', () => {
-    expect(PAGE).not.toMatch(/takes effect immediately/)
-    expect(PAGE).toContain('keeps working until its one-hour lifetime ends')
+  it('says that a revoked key ends its tokens too (src/lib/api/auth.ts looks the key up on every call)', () => {
+    expect(PAGE.replace(/\s+/g, ' ')).toContain('the key and every OAuth token minted from it stop working at once.')
+    expect(PAGE).not.toContain('one-hour lifetime')
   })
 })
