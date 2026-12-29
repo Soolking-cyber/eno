@@ -1,6 +1,6 @@
 //! What a signed-in person reads about themselves: the bell, the inbox and its number, the account, the dashboard, the saved listings. And the
-//! first of what they write: saving a listing, the bell, the price alerts, a word to eno, the choice in the cookie card, in a chat all but its
-//! messages, a report.
+//! first of what they write: saving a listing, the bell, the price alerts, a word to eno, the choice in the cookie card, a chat but
+//! not its beginning, a report.
 //!
 //! A session stays with Next: who asks is said by `eno_session::admin::Caller`, once for each request. Of a person nothing stays in memory
 //! but that the session was still on, for half a minute, and every answer names itself private. What a write sets off on a person's devices
@@ -28,7 +28,10 @@ use eno_db::Db;
 use eno_fetch::{Fetch, storage::Storage};
 use eno_trust::push::BY_NEXT;
 
-use crate::teachers;
+use crate::{
+    teachers,
+    to_next::{is_to_next, to_next},
+};
 
 const NEXT: &str = "ENO_NEXT_URL";
 const NEXT_SECRET: &str = "ENO_INTERNAL_SECRET";
@@ -113,8 +116,10 @@ impl OwnReads {
             consent, dashboard, feedback, me, notifications, notifications_id, notifications_read,
         };
         use eno_chat::routes::{
-            conversations, conversations_id, conversations_id_messages_mid, conversations_id_offer,
-            conversations_id_typing, conversations_unread, report, report_appeal,
+            conversations, conversations_id, conversations_id_messages,
+            conversations_id_messages_mid, conversations_id_offer, conversations_id_typing,
+            conversations_unread, messages_id_reactions, report, report_appeal,
+            reports_id_supplement,
         };
         use eno_listings::routes::{saved_listings, saved_listings_price_alerts};
 
@@ -157,11 +162,14 @@ impl OwnReads {
             .merge(saved_listings_price_alerts::routes())
             .merge(feedback::posts())
             .merge(conversations_id::deletes())
+            .merge(conversations_id_messages::routes(to_next))
             .merge(conversations_id_messages_mid::routes())
+            .merge(messages_id_reactions::routes())
             .merge(conversations_id_offer::routes())
             .merge(conversations_id_typing::routes())
             .merge(report::routes())
             .merge(report_appeal::routes())
+            .merge(reports_id_supplement::routes())
             .merge(consent)
             .merge(calls)
             .layer(map_response(kept_by_nobody))
@@ -171,8 +179,12 @@ impl OwnReads {
     }
 }
 
-/// Refusals and failures too. Where Next names nothing this is more than it sends.
+/// Refusals and failures too. Where Next names nothing this is more than it sends. Not what is handed on: nginx would keep this header beside
+/// that of Next.
 async fn kept_by_nobody(mut answer: Response) -> Response {
+    if is_to_next(&answer) {
+        return answer;
+    }
     let private = HeaderValue::from_static("private, no-store");
     answer.headers_mut().insert(header::CACHE_CONTROL, private);
     answer

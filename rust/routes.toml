@@ -591,7 +591,7 @@ on = true
 methods = ["POST"]
 paths = ["/api/report/appeal"]
 
-# Yes or no to an offer. An offer is made by a message, which stays with Next; both take the same lock in the database.
+# Yes or no to an offer. An offer is made by a message; both take the same lock in the database.
 [[group]]
 name = "offer-answer"
 owner = "group-5"
@@ -676,6 +676,31 @@ paths = ["/api/mcp/search"]
 probe = "/api/mcp/search"
 probe_status = 405
 probe_has = '"message":"GET not supported; use POST\."'
+
+# A message or an offer: the heart of the chat. What follows it (the bell of an offer here; pushes, the shop's welcome, the teacher's bell and the
+# way back to WhatsApp in Next) needs Next with /api/internal/chat. This group and the next two need scripts/rust-login-chat-writes.sql.
+# What staff write in somebody's support thread is handed on to Next: the server's eno-rs-location.conf must have `@eno_rs_to_next`.
+[[group]]
+name = "message-send"
+owner = "group-5b"
+on = false
+methods = ["POST"]
+paths = ["/api/conversations/{id}/messages"]
+
+[[group]]
+name = "reactions"
+owner = "group-5b"
+on = false
+methods = ["POST"]
+paths = ["/api/messages/{id}/reactions"]
+
+# More words and pictures from who filed a report that is still open.
+[[group]]
+name = "report-supplement"
+owner = "group-5b"
+on = false
+methods = ["POST"]
+paths = ["/api/reports/{id}/supplement"]
 
 # --- Teachers, schools and the search of the assistants (group 9) ---
 # Tested against TypeScript: /ask in crates/eno-agents/src/routes/ask_tests.rs (the_route_answers_as_typescript). With the service's own login,

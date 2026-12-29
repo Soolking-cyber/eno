@@ -74,6 +74,13 @@ paths = ["/api/v1/shop"]
 probe = "/api/v1/shop"
 probe_status = 401
 probe_has = "Invalid or revoked"
+
+[[group]]
+name = "chat"
+owner = "test"
+on = true
+methods = ["POST"]
+paths = ["/api/conversations/{id}/messages"]
 """
 
 # Next or Rust: the same answer but for `x-stub`. Every request is written down as it arrived.
@@ -92,7 +99,7 @@ class H(socketserver.StreamRequestHandler):
         with open(log, "a") as f: f.write(json.dumps([name, method, path, headers, len(body)]) + "\n")
         if method == "PROBE":
             # As axum does for a path it has.
-            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD", "/api/v1/shop": "GET,HEAD"}.get(path)
+            allow = {"/api/demo": "GET,HEAD,POST,DELETE", "/api/demo/probe/x": "GET,HEAD", "/.well-known/demo": "GET,HEAD", "/api/hang": "GET,HEAD,POST,DELETE", "/api/old": "GET,HEAD", "/api/picky": "GET,HEAD", "/api/v1/shop": "GET,HEAD", "/api/conversations/probe/messages": "POST"}.get(path)
             if os.path.exists(log + "." + name + ".read-only"): allow = "GET,HEAD"
             if os.path.exists(log + "." + name + ".no-x") and path.endswith("/x"): allow = None
             if headers.get("x-eno-edge") != "''' + SECRET + r'''" or not allow: self.wfile.write(b"HTTP/1.1 404 Not Found\r\ncontent-length: 0\r\n\r\n")
@@ -1293,11 +1300,12 @@ class Route(unittest.TestCase):
         fine = file.read_text()
         file.write_text(fine.replace("location @eno_rs_to_next {", "location @eno_rs_elsewhere {"))
         try:
-            said = self.switch("on", "partner", code=1)
+            for group in ("partner", "chat"):
+                said = self.switch("on", group, code=1)
+                self.assertIn("nginx has no location @eno_rs_to_next", said)
+                self.assertIn("nothing was changed", said)
         finally:
             file.write_text(fine)
-        self.assertIn("nginx has no location @eno_rs_to_next", said)
-        self.assertIn("nothing was changed", said)
         self.assertEqual((self.on(), self.requests()), ("", []))
         # The stub answers the wanted words only to a key.
         self.switch("on", "partner")

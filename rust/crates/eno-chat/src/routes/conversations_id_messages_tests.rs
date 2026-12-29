@@ -4,7 +4,9 @@
 use std::{
     io::{Read, Write},
     net::TcpListener,
+    sync::atomic::{AtomicUsize, Ordering},
     thread,
+    time::Instant,
 };
 
 use axum::{
@@ -24,6 +26,7 @@ use serde_json::json;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 
 use super::*;
+use crate::routes::messages_id_reactions::tests::SESSIONS;
 
 const NOWHERE: &str = "postgresql://postgres@127.0.0.1:1/none";
 const P: &str = "00000000-0000-4000-8000-000000000001";
@@ -111,7 +114,7 @@ fn token(sub: &str, admin: bool) -> String {
     } else {
         "somebody@example.test"
     };
-    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "email": "somebody@example.test", "server": mail });
+    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub, "email": mail, "server": mail });
     format!("{}.{}.c2ln", part(json!({ "alg": "HS256" })), part(claims))
 }
 
@@ -157,8 +160,12 @@ fn path(thread: &str) -> String {
     format!("/api/conversations/{id}/messages")
 }
 
+fn to_next() -> Response {
+    StatusCode::IM_A_TEAPOT.into_response()
+}
+
 async fn ask(cx: &Cx, request: Request) -> Response {
-    let service = any_service(mount(Arc::default()).with_state(cx.clone()));
+    let service = any_service(mount(Arc::default(), to_next).with_state(cx.clone()));
     Handler::call(service, request, ()).await
 }
 
@@ -213,6 +220,34 @@ async fn the_methods_and_what_needs_no_database() {
     let answer = send(&cx, &own).await;
     assert_eq!(answer.status(), 401);
     assert_eq!(text_of(answer).await, r#"{"error":"auth_required"}"#);
+}
+
+/// Takes 23 seconds: with less time for all of them the third call would be cut off.
+#[tokio::test]
+async fn next_is_told_three_times_when_it_does_not_answer() {
+    let silent = TcpListener::bind("127.0.0.1:0").unwrap();
+    let base = format!("http://{}", silent.local_addr().unwrap());
+    let calls = Arc::new(AtomicUsize::new(0));
+    let seen = calls.clone();
+    thread::spawn(move || {
+        let mut open = Vec::new();
+        for stream in silent.incoming() {
+            open.push(stream.unwrap());
+            seen.fetch_add(1, Ordering::SeqCst);
+        }
+    });
+    let mut cx = cx(NOWHERE, "on", "http://127.0.0.1:1");
+    cx.bridge = Bridge::new(&base, &"s".repeat(32)).unwrap();
+    let start = Instant::now();
+    tell_next(&cx, "m".to_owned(), DbTime::now());
+    assert!(cx.db.shutdown(Duration::from_secs(40)).await);
+    assert_eq!(calls.load(Ordering::SeqCst), 3);
+    // The last one had its whole time.
+    assert!(
+        start.elapsed() >= Duration::from_secs(22),
+        "{:?}",
+        start.elapsed()
+    );
 }
 
 #[derive(Deserialize)]
@@ -327,16 +362,32 @@ async fn compare(cases: &str) -> usize {
     for line in cases.lines() {
         let case: Case = serde_json::from_str(line).unwrap();
         let start = DbTime::now().millis();
-        run(&mut owner, format!("{BASE};{}", moments(&case.sql, start))).await;
+        run(
+            &mut owner,
+            format!("{BASE};{}{SESSIONS}", moments(&case.sql, start)),
+        )
+        .await;
         assert_eq!(case.steps.len(), case.answers.len());
         let mut state: Vec<String> = Vec::new();
+        // After a step that is Next's the rows are no longer those of the recording.
+        let mut apart = false;
         for (step, answer) in case.steps.iter().zip(&case.answers) {
             let (status, body, kind, retry, relayed, rows) = answer;
             let what = format!("{} ({}): {step:?}", case.name, case.variant);
             if let Some(sql) = &step.sql {
                 run(&mut owner, moments(sql, start)).await;
             }
-            for row in rows.iter().flatten() {
+            // What staff write in somebody's support thread is not answered here.
+            let own_of = match &*step.to {
+                "support" => Some('1'),
+                "support2" => Some('7'),
+                "support3" => Some('8'),
+                _ => None,
+            };
+            let who = step.who.as_ref().and_then(|who| who.chars().last());
+            let handed_on = step.admin && !step.agent && own_of.is_some() && who != own_of;
+            apart |= handed_on;
+            for row in rows.iter().flatten().filter(|_| !apart) {
                 match row.strip_prefix('+') {
                     Some(came) => state.push(came.to_owned()),
                     None => {
@@ -370,6 +421,13 @@ async fn compare(cases: &str) -> usize {
             assert!(cx.db.shutdown(Duration::from_secs(20)).await, "{what}");
             let sent = std::mem::take(&mut *stand_in::SENT.lock().unwrap());
             let retry_after = got.headers().get(header::RETRY_AFTER);
+            if handed_on {
+                steps += 1;
+                assert_eq!(got.status(), StatusCode::IM_A_TEAPOT, "{what}");
+                assert!(!got.headers().contains_key(header::SET_COOKIE), "{what}");
+                assert_eq!(sent, Vec::<Value>::new(), "{what}");
+                continue;
+            }
             let head = (
                 got.status().as_u16(),
                 got.headers()[header::CONTENT_TYPE]
@@ -391,7 +449,7 @@ async fn compare(cases: &str) -> usize {
             if head != expected || text != *body {
                 wrong.push(format!("{what}\n  {head:?} {text}\n  {expected:?} {body}"));
             }
-            if rows.is_none() {
+            if rows.is_none() || apart {
                 continue;
             }
             let left: String = sqlx::query_scalar(AssertSqlSafe(STATE))
@@ -424,12 +482,12 @@ async fn compare(cases: &str) -> usize {
     steps
 }
 
-/// The message is saved and so is the answer for the next try. Staff on an app's token are no operators: only a cookie opens the desk.
+/// The message is saved and so is the answer for the next try.
 async fn a_visitor_who_leaves_does_not_stop_the_message() {
     let url = database();
     let mut owner = PgConnection::connect(&url).await.unwrap();
     let mut other = PgConnection::connect(&url).await.unwrap();
-    run(&mut owner, BASE.to_owned()).await;
+    run(&mut owner, format!("{BASE}{SESSIONS}")).await;
     let cx = cx(&url, "on", &auth_server());
     let hold = r#"BEGIN; SELECT 1 FROM "Conversation" WHERE id = 'a' FOR UPDATE"#;
     run(&mut other, hold.to_owned()).await;
@@ -456,10 +514,4 @@ async fn a_visitor_who_leaves_does_not_stop_the_message() {
         .await
         .unwrap();
     assert_eq!(messages, 1);
-
-    let admin = "00000000-0000-4000-8000-000000000007";
-    let bearer = format!("Bearer {}", token(admin, true));
-    let request = Request::post(path("support")).header(header::AUTHORIZATION, bearer);
-    let answer = ask(&cx, request.body(Body::from(r#"{"body":"x"}"#)).unwrap()).await;
-    assert_eq!(answer.status(), 403);
 }

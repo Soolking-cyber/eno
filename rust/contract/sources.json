@@ -1775,6 +1775,73 @@
    "src/lib/vehicle-rental-listing.ts": "9eb31dc223f4b25b"
   }
  },
+ "/api/conversations/{id}/messages": {
+  "rust": "rust/crates/eno-chat/src/routes/conversations_id_messages.rs",
+  "files": {
+   "src/app/api/conversations/[id]/messages/route.ts": "e4c5e67fd36019a8",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/enforcement.ts": "9bb2f7b11d2effff",
+   "src/lib/feed-text.ts": "ac3c58b1ab6e5aff",
+   "src/lib/ios-hide-visa-server.ts": "ba3b886ce1ae2fd6",
+   "src/lib/ios-hide-visa.ts": "465375dd527ad48d",
+   "src/lib/listing-removed.ts": "9ca429e93861322a",
+   "src/lib/message-follow-up.ts": "3a569f654f225290",
+   "src/lib/messages.ts": "f03c856e06601acd",
+   "src/lib/native-push.ts": "65d5c551af1d7ffc",
+   "src/lib/offer-guard.ts": "d5ce020009f88934",
+   "src/lib/push.ts": "2cbdc8458fca411d",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/review-seat-accounts.ts": "b07ba35b6f40e054",
+   "src/lib/review-seat-listings.ts": "6c0ef86b4b127623",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/taxonomy.ts": "a24fc626243f53b0",
+   "src/lib/teachers/constants.ts": "5fe37c9e5b26df13",
+   "src/lib/teachers/dm-quota.ts": "09a13a7820bf442d",
+   "src/lib/teachers/notify.ts": "609196bfe4939437",
+   "src/lib/ugc-filter.ts": "d3359f66f6eaa19a",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/messages/{id}/reactions": {
+  "rust": "rust/crates/eno-chat/src/routes/messages_id_reactions.rs",
+  "files": {
+   "src/app/api/messages/[id]/reactions/route.ts": "3ee678acb2f1c6a1",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/reaction-tally.ts": "7990693656129c9c",
+   "src/lib/reactions.ts": "5360350733927e80",
+   "src/lib/review-seat-accounts.ts": "b07ba35b6f40e054",
+   "src/lib/review-seat-listings.ts": "6c0ef86b4b127623",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/reports/{id}/supplement": {
+  "rust": "rust/crates/eno-chat/src/routes/reports_id_supplement.rs",
+  "files": {
+   "src/app/api/reports/[id]/supplement/route.ts": "43187748e79b6219",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/listing-image.ts": "d1522bd5b5faa104",
+   "src/lib/report-detail.ts": "552c734004444291",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
  "/ask": {
   "rust": "rust/crates/eno-agents/src/routes/ask.rs",
   "files": {

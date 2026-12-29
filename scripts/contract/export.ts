@@ -486,7 +486,7 @@ const READS: Record<string, string[]> = {
   'upload': [], 'upload-video': [],
   // What a signed-in person writes.
   'saved-listings-write': [], 'notifications-read': [], 'notifications-delete': [], 'feedback': [], 'price-alerts': [], 'consent': [],
-  'typing': [], 'conversation-hide': [], 'message-unsend': [], 'offer-answer': [],
+  'typing': [], 'conversation-hide': [], 'message-unsend': [], 'offer-answer': [], 'message-send': [], 'reactions': ['small-lists.json'], 'report-supplement': [],
   'report': ['dispute-copy.json', 'reported-content.json', 'i18n.json'], 'report-appeal': ['dispute-copy.json'],
   // Teachers, schools and the search of the assistants.
   'ask': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],

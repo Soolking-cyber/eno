@@ -148,7 +148,8 @@ pub async fn stand_in(mut stream: TcpStream, known: Arc<SignIns>, jwks: Value) {
         }
     }
     let mut got = String::from_utf8_lossy(&got[..size]).into_owned();
-    if got.starts_with("POST /api/internal/push ") {
+    let told = ["push", "chat"].map(|door| format!("POST /api/internal/{door} "));
+    if told.iter().any(|told| got.starts_with(told)) {
         while !got.ends_with('}') {
             got.push(char::from(stream.read_u8().await.expect("body")));
         }
@@ -184,7 +185,7 @@ pub async fn stand_in(mut stream: TcpStream, known: Arc<SignIns>, jwks: Value) {
             200,
             json!({ "signedURL": format!("/object/sign/{file}?token=t") }),
         )
-    } else if path == "/api/internal/push" {
+    } else if ["/api/internal/push", "/api/internal/chat"].contains(&path) {
         (200, json!({ "ok": true }))
     } else {
         known.shown_to_next.fetch_add(1, Ordering::Relaxed);
@@ -218,7 +219,7 @@ pub fn server_with(stand: &Stand, more: &[(&str, &str)]) -> axum::Router {
     let env = move |name: &str| match name {
         name if own(name).is_some() => own(name).map(|(_, value)| (*value).to_owned()),
         "EDGE_SECRET" => Some("edge".to_owned()),
-        "NEXT_PUBLIC_APP_REVIEW_GATES" => Some("ugc-safety".to_owned()),
+        "NEXT_PUBLIC_APP_REVIEW_GATES" => Some("ugc-safety,ios-hide-visa".to_owned()),
         "NEXT_PUBLIC_APP_URL" => Some("https://eno.vn".to_owned()),
         "NEXT_PUBLIC_SUPABASE_URL" | "ENO_NEXT_URL" => Some(base.clone()),
         "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" => Some("key".to_owned()),
@@ -548,7 +549,7 @@ impl Test {
         self.ask("POST", path, By::App(token), "", &body).await
     }
 
-    /// The people whose devices Next was asked about, since the last time.
+    /// What Next was told since the last time: whose devices, or which message.
     pub async fn handed_over(&self) -> Vec<Value> {
         // It goes out after the answer.
         tokio::time::sleep(Duration::from_millis(400)).await;

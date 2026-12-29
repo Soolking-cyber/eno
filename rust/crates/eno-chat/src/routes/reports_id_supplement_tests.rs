@@ -24,6 +24,7 @@ use serde::Deserialize;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 
 use super::*;
+use crate::routes::messages_id_reactions::tests::SESSIONS;
 
 const NOWHERE: &str = "postgresql://nobody@127.0.0.1:1/none";
 const P: &str = "00000000-0000-4000-8000-000000000001";
@@ -71,7 +72,7 @@ fn cx(database: &str, base: &str) -> Cx {
 fn token(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
     let head = part(json!({ "alg": "HS256" }));
-    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub }));
+    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub }));
     format!("{head}.{claims}.{}", part(json!("s")))
 }
 
@@ -148,8 +149,11 @@ fn the_reported_side_reads_only_what_was_filed() {
     };
     let more = more.addition(1_798_189_559_999).unwrap();
     for (filed, reads) in [(None, None), (Some(""), None), (Some("old"), Some("old"))] {
-        let once = joined(filed, &more).unwrap();
-        let twice = joined(Some(&once), &more).unwrap();
+        let joined = |filed: &str| format!("{filed}\n\n{more}");
+        let once = filed
+            .filter(|filed| !filed.is_empty())
+            .map_or_else(|| more.clone(), joined);
+        let twice = joined(&once);
         assert_eq!((theirs(&once), theirs(&twice)), (reads, reads));
     }
 }
@@ -206,6 +210,16 @@ fn recording() -> impl Iterator<Item = Recorded> {
     ];
     let lines = files.into_iter().flat_map(str::lines);
     lines.map(|line| serde_json::from_str(line).unwrap())
+}
+
+impl Recorded {
+    fn is_changed_meanwhile(&self) -> bool {
+        self.name.starts_with("lost ") || self.name.starts_with("meanwhile ")
+    }
+}
+
+fn is_person(who: &str) -> bool {
+    Uuid::parse_str(who).is_ok_and(|id| id.to_string() == who)
 }
 
 /// `§n§` stands for n letters; each other character is one byte.
@@ -337,12 +351,15 @@ async fn answers_and_rows_as_typescript() {
     let base = auth_server();
     let cx = cx(&url, &base);
     let (mut steps, mut wrong) = (0, Vec::new());
-    for case in recording() {
-        run(&mut owner, &format!("{BASE}{}", case.sql)).await;
+    // Where TypeScript tries again, because the row changed under it, nothing changes here: the row is locked. rust/db-tests has a decision
+    // that comes first.
+    for case in recording().filter(|case| !case.is_changed_meanwhile()) {
+        run(&mut owner, &format!("{BASE}{}{SESSIONS}", case.sql)).await;
         assert_eq!(case.steps.len(), case.answers.len());
         for (i, (step, mut theirs)) in case.steps.iter().zip(case.answers).enumerate() {
             if let Some([away, _]) = &case.away {
-                run(&mut owner, away).await;
+                // The function that writes looks for no name in `public`.
+                run(&mut owner, &away.replace("nextval('", "nextval('public.")).await;
             }
             let who = step.who.as_deref();
             let one = ask(&cx, request(&step.id, who, bytes(&step.body, &base)));
@@ -360,6 +377,13 @@ async fn answers_and_rows_as_typescript() {
             let state = state(&mut owner, &base).await;
             if let Some(own) = &step.own {
                 theirs.got = vec![own.clone()];
+            }
+            // The recording has people without an id of the auth server. Those have no session, so they add nothing.
+            if who.is_some_and(|who| !is_person(who)) {
+                assert_eq!(got, [(401, r#"{"error":"auth_required"}"#.to_owned())]);
+                assert_eq!(state, theirs.state);
+                steps += 1;
+                continue;
             }
             let ours = Outcome { got, state };
             if ours != theirs {
@@ -380,20 +404,20 @@ async fn answers_and_rows_as_typescript() {
     assert!(steps > 300);
 }
 
-/// TypeScript names no limit (decision 25).
+/// 64 KB, as every route here.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn a_long_body() {
     let (url, mut owner) = database().await;
     let cx = cx(&url, &auth_server());
-    run(&mut owner, BASE).await;
-    for (size, text) in [
-        (10 << 20, r#"{"error":"missing_fields"}"#),
-        ((10 << 20) + 1, r#"{"error":"bad_request"}"#),
+    run(&mut owner, &format!("{BASE}{SESSIONS}")).await;
+    for (size, status, text) in [
+        (65_536, 400, r#"{"error":"missing_fields"}"#),
+        (65_537, 413, r#"{"error":"payload_too_large"}"#),
     ] {
         let body = [b"{}", &vec![b' '; size - 2][..]].concat();
         let got = ask(&cx, request("r2", Some(P), body)).await;
-        assert_eq!(got, (400, text.to_owned()), "{size}");
+        assert_eq!(got, (status, text.to_owned()), "{size}");
     }
 }
 
@@ -404,7 +428,7 @@ async fn a_visitor_who_leaves() {
     let (url, mut owner) = database().await;
     let base = auth_server();
     let cx = cx(&url, &base);
-    run(&mut owner, BASE).await;
+    run(&mut owner, &format!("{BASE}{SESSIONS}")).await;
     let mut other = self::owner().await;
     run(&mut other, r#"BEGIN; LOCK TABLE "Report" IN SHARE MODE"#).await;
     let body = br#"{"text":"some more"}"#.to_vec();

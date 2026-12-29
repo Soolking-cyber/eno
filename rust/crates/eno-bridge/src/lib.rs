@@ -1,6 +1,6 @@
 //! What Rust asks of the Next app on this machine. There is one [`Bridge`] in the service, and nothing else calls `/api/internal/*`.
 //!
-//! The contracts are `src/app/api/internal/{purge,push,session}/route.ts` and `src/lib/purge-request.ts`.
+//! The contracts are `src/app/api/internal/{chat,purge,push,session}/route.ts` and `src/lib/purge-request.ts`.
 
 mod purge;
 mod push;

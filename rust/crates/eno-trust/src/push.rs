@@ -86,7 +86,9 @@ impl Urgency {
 /// device. The server sets it itself; it is no setting of the machine.
 pub const BY_NEXT: &str = "ENO_RS_PUSH_BY_NEXT";
 
-pub(crate) fn by_next(config: &Config) -> bool {
+/// Whether [`BY_NEXT`] is set.
+#[must_use]
+pub fn by_next(config: &Config) -> bool {
     config.get(BY_NEXT) == Some("true")
 }
 

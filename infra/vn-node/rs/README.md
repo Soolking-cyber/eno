@@ -120,6 +120,11 @@ What a signed-in person writes (`saved-listings-write`, `notifications-read`, `n
 `scripts/rust-login-own-writes.sql`, run as `postgres`, then `role.mjs --apply`. No key of a push service belongs in the settings file: Next sends every push, handed over once after the commit. `consent` answers 204 whatever became of the
 choice: after its `on`, make one choice and look for its line (`consent.recorded`) in `compliance_audit`.
 
+`message-send`, `reactions` and `report-supplement` are mounted with them too. Before the first `on` of any of the three, in this order: Next with
+`/api/internal/chat`, then `scripts/rust-login-chat-writes.sql`, run as `postgres` after the one above, then `role.mjs --apply`. What follows a
+message (the greeting of a partner, the bell of a teacher, the relay to WhatsApp) stays with Next, which hears of each message once, after the
+commit. The words of a message and of an addition go through a function that asks for the person's own session.
+
 What an API key reads (the groups `partner-*`) needs the line `ENO_RS_PARTNER_KEYS=on` beside `NEXT_PUBLIC_APP_URL`; without it the
 routes are not mounted and `on` refuses. It is a switch of its own because such a call saves something: when the key was last used. Before it,
 `scripts/rust-login-partner-keys.sql`, run as `postgres`, and then `role.mjs --apply`.
