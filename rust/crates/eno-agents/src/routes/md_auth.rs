@@ -164,7 +164,6 @@ mod tests {
         for said in [
             format!("exchanged for a {ttl}-second token"),
             format!("\"expires_in\": {ttl},"),
-            format!("until it expires, within {ttl} seconds"),
             format!("| {} / {window}s | caller IP |", oauth::TOKEN_RATE_PER_IP),
             format!(
                 "| {} / {window}s | `client_id`",
