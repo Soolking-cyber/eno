@@ -2273,11 +2273,14 @@ pub struct CreateCategory {
     pub name_vi: String,
 }
 
-/// The Vietnamese of an import from Facebook.
+/// What an import from Facebook has besides a post: the Vietnamese, and its mark.
 #[derive(Clone, Debug, Default)]
 pub struct Imported {
     pub title_vi: Option<String>,
     pub description_vi: Option<String>,
+    /// `fb:<id>`, the `externalId`. ⛔ [`create`] writes it in its INSERT: the photo check that it starts must never see an import without
+    /// it, or the import counts as the original of its photos and hides the real owner's later post.
+    pub external_id: Option<String>,
 }
 
 #[derive(Clone)]
@@ -2714,6 +2717,8 @@ pub async fn create(cx: &Cx, input: CreateInput) -> Result<Created, CreateError>
     } else {
         (true, None)
     };
+    // Before the row is written: a caller takes an error to mean that there is no listing.
+    let scope = scope_of(cx)?;
     let images_text = stringify(&images).map_err(Error::from)?;
     let range = |column: &str| ranges.get(column).copied().flatten();
     sqlx::query(
@@ -2721,9 +2726,9 @@ pub async fn create(cx: &Cx, input: CreateInput) -> Result<Created, CreateError>
             "urgentUntil", location, district, city, lat, lng, condition, images, video, "searchText", "categoryId",
             "subcategorySlug", "listingType", attributes, "facetTokens", year, "mileageKm", "engineL", "engineCc", "areaM2",
             "salaryM", "brandSlug", model, "sellerId", "sellerTrustScore", "rankScore", verified, "verificationNotes",
-            "createdAt", "postedAt", "updatedAt")
+            "externalId", "createdAt", "postedAt", "updatedAt")
            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23,
-            $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $38, $38)"#,
+            $24, $25, $26, $27, $28, $29, $30, $31, $32, $33, $34, $35, $36, $37, $38, $39, $39, $39)"#,
     )
     .bind(&id)
     .bind(&title)
@@ -2762,6 +2767,7 @@ pub async fn create(cx: &Cx, input: CreateInput) -> Result<Created, CreateError>
     .bind(rank)
     .bind(verified)
     .bind(notes)
+    .bind(imported.as_ref().and_then(|i| i.external_id.as_deref()))
     .bind(now)
     .execute(cx.db.one_write())
     .await
@@ -2791,7 +2797,6 @@ pub async fn create(cx: &Cx, input: CreateInput) -> Result<Created, CreateError>
         image: images.first().cloned(),
         category_name: category.name.clone(),
     };
-    let scope = scope_of(cx)?;
     let task = cx.clone();
     let lane = lane(imported.is_some());
     cx.db.spawn_tracked("listings.publish", LONG, async move {
