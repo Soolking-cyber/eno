@@ -1,6 +1,7 @@
 //! `src/lib/ads/dashboard.ts`; unit `area:ads#1`, note `area-ads-1.md`.
 //!
-//! The ads of a shop with their live figures, for `/dashboard/ads`. What the routes under `/api/ads/` share stands here as well, because
+//! The ads of a person's shop with their live figures, and its orders that still wait for their bank transfer, for `/dashboard/ads`. Both are
+//! read by functions that want the person's live session (`scripts/rust-login-ads.sql`): the service's login has no right on the tables. What the routes under `/api/ads/` share stands here as well, because
 //! two of them live in `eno-agents`: who asks ([`Door`]), which shop is theirs, and the answer that no cache keeps.
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -18,28 +19,32 @@ use eno_core::{
 use eno_db::{Db, DbError, DbTime, sqlx};
 use eno_guard::{ApiError, ClientIp, JSON_BODY_CAP, Json, Limit, code, enforce, read_json_within};
 use eno_session::admin::{Caller, put_set_cookies};
-use indexmap::IndexSet;
 use js_compat::number;
 use serde::Serialize;
 use serde_json::Value;
 use uuid::Uuid;
 
 use crate::{
-    bank::Closed,
+    bank::{
+        BANK_ORDER_TTL_MS, BankOrderStatus, Closed, OrderFacts, OrderKind, ShopOrder, later,
+        said_paid,
+    },
+    bank_periods::BankPeriod,
     book::AdError,
     stats::{AdFacts, AdFigures, AdStats, AdStatsError, HourRow},
 };
 
-/// A paid ad's statuses. ⛔ Never a bank order's own (`awaiting_transfer`, `cancelled`): an order has no figures, and the page lists those
-/// that wait apart.
-const LIVE: [&str; 4] = ["active", "pending", "unknown", "review"];
-const MOST_ADS: i64 = 50;
 /// Older hours of a long ad stay in its own `GET /api/v1/ads/{id}/stats`.
 const HOURS_BACK_MS: i64 = 14 * 86_400_000;
-/// More than [`MOST_ADS`] ads have in that time. The newest first, so that a cap ever reached drops the oldest.
-const MOST_HOURS: i64 = 20_000;
 /// The longest id that a body may name, in characters: zod counts no UTF-16 units.
 const LONGEST_ID: usize = 64;
+
+/// Whose shop: the person, and their session, which the database looks up. Both come from a token that was checked.
+#[derive(Clone, Copy)]
+pub struct Owner {
+    pub person: Uuid,
+    pub session: Option<Uuid>,
+}
 
 /// The figures, and what the ad shows. Write it with `js_compat::json::stringify`, as [`AdFigures`].
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -75,6 +80,36 @@ struct ShopAd {
     #[sqlx(flatten)]
     facts: AdFacts,
     duration_sec: i32,
+    title: Option<String>,
+    headline: Option<String>,
+    advertiser_name: Option<String>,
+    image_url: Option<String>,
+    creative_status: Option<String>,
+}
+
+impl ShopAd {
+    fn target(&mut self) -> Option<AdTargetView> {
+        if let (Some(headline), Some(advertiser_name), Some(image_url), Some(status)) = (
+            self.headline.take(),
+            self.advertiser_name.take(),
+            self.image_url.take(),
+            self.creative_status.take(),
+        ) {
+            return Some(AdTargetView::Creative {
+                headline,
+                advertiser_name,
+                image_url,
+                status,
+            });
+        }
+        // An id that is "" is none.
+        let listing = self.facts.listing_id.as_deref();
+        listing
+            .filter(|id| !id.is_empty())
+            .map(|_| AdTargetView::Listing {
+                title: self.title.take(),
+            })
+    }
 }
 
 #[derive(sqlx::FromRow)]
@@ -85,119 +120,103 @@ struct AdHourRow {
     hour: HourRow,
 }
 
-#[derive(sqlx::FromRow)]
-#[sqlx(rename_all = "camelCase")]
-struct Shown {
-    id: String,
-    headline: String,
-    advertiser_name: String,
-    image_url: String,
-    status: String,
-}
-
-/// The shop's last 50 ads, the newest first. `stats` is the one of this process: what it counted and has not written yet is in the figures.
-/// Impressions and clicks are those of the whole run, invalid traffic and reach those of the last 14 days.
+/// The shop's last 50 ads, the newest first; none without a shop. Impressions and clicks are those of the whole run, invalid traffic and reach
+/// those of the last 14 days. `stats` is the one of this process: what it counted and has not written yet is in the figures. What another
+/// process has not written, up to ten seconds of it, is not.
 ///
 /// # Errors
 /// Those of the database, and an amount that is no number.
 pub async fn dashboard_ads(
     db: &Db,
     stats: &AdStats,
-    seller_id: &str,
+    owner: Owner,
     now: DbTime,
 ) -> Result<Vec<DashboardAd>, AdStatsError> {
     let ads: Vec<ShopAd> = sqlx::query_as(
-        r#"SELECT id, "listingId", "creativeId", status, "startsAt", "endsAt", amount, asset, impressions, clicks, "durationSec"
-           FROM "ListingAd" WHERE "sellerId" = $1 AND status = ANY($2) ORDER BY "createdAt" DESC, id DESC LIMIT $3"#,
+        r#"SELECT id, "listingId", "creativeId", status, "startsAt", "endsAt", amount, asset, impressions, clicks, "durationSec", title, headline,
+             "advertiserName", "imageUrl", "creativeStatus" FROM public.own_ads($1, $2)"#,
     )
-    .bind(seller_id)
-    .bind(LIVE)
-    .bind(MOST_ADS)
+    .bind(owner.person)
+    .bind(owner.session)
     .fetch_all(db)
     .await?;
     if ads.is_empty() {
         return Ok(Vec::new());
     }
     let ids: Vec<&str> = ads.iter().map(|ad| ad.facts.id.as_str()).collect();
-    let named = |id: fn(&AdFacts) -> Option<&str>| -> Vec<&str> {
-        let ids: IndexSet<&str> = ads.iter().filter_map(|ad| id(&ad.facts)).collect();
-        ids.into_iter().collect()
-    };
-    let creative_ids = named(creative_of);
-    let listing_ids = named(listing_of);
-    let since = DbTime::from_millis(now.millis().saturating_sub(HOURS_BACK_MS));
-
-    let hours = async {
-        let rows = sqlx::query_as::<_, AdHourRow>(
-            r#"SELECT "adId", bucket, impressions, clicks, invalid, "reachNew" FROM "AdStat"
-               WHERE "adId" = ANY($1) AND bucket >= $2 ORDER BY bucket DESC LIMIT $3"#,
-        );
-        let rows = rows.bind(&ids).bind(since).bind(MOST_HOURS);
-        rows.fetch_all(db).await
-    };
-    let creatives = async {
-        if creative_ids.is_empty() {
-            return Ok(Vec::new());
-        }
-        let rows = sqlx::query_as::<_, Shown>(
-            r#"SELECT id, headline, "advertiserName", "imageUrl", status FROM "AdCreative"
-               WHERE id = ANY($1) AND "sellerId" = $2"#,
-        );
-        rows.bind(&creative_ids).bind(seller_id).fetch_all(db).await
-    };
-    let listings = async {
-        if listing_ids.is_empty() {
-            return Ok(Vec::new());
-        }
-        let rows = sqlx::query_as::<_, (String, String)>(
-            r#"SELECT id, title FROM "Listing" WHERE id = ANY($1) AND "sellerId" = $2"#,
-        );
-        rows.bind(&listing_ids).bind(seller_id).fetch_all(db).await
-    };
-    let (hours, creatives, listings) = tokio::try_join!(hours, creatives, listings)?;
-
+    let hours: Vec<AdHourRow> = sqlx::query_as(
+        r#"SELECT "adId", bucket, impressions, clicks, invalid, "reachNew" FROM public.own_ad_hours($1, $2, $3, $4)"#,
+    )
+    .bind(owner.person)
+    .bind(owner.session)
+    .bind(&ids)
+    .bind(later(now, -HOURS_BACK_MS))
+    .fetch_all(db)
+    .await?;
     let mut hours_of: HashMap<String, Vec<HourRow>> = HashMap::new();
     for row in hours {
         hours_of.entry(row.ad_id).or_default().push(row.hour);
     }
-    let creatives: HashMap<&str, &Shown> = creatives.iter().map(|c| (c.id.as_str(), c)).collect();
-    let titles: HashMap<String, String> = listings.into_iter().collect();
-    let ads = ads.iter().map(
-        |ShopAd {
-             facts,
-             duration_sec,
-         }| {
-            let creative = creative_of(facts).and_then(|id| creatives.get(id));
-            let target = match (creative, listing_of(facts)) {
-                (Some(c), _) => Some(AdTargetView::Creative {
-                    headline: c.headline.clone(),
-                    advertiser_name: c.advertiser_name.clone(),
-                    image_url: c.image_url.clone(),
-                    status: c.status.clone(),
-                }),
-                (None, Some(id)) => Some(AdTargetView::Listing {
-                    title: titles.get(id).cloned(),
-                }),
-                (None, None) => None,
-            };
-            let rows = hours_of.get(&facts.id).map_or(&[][..], Vec::as_slice);
-            Ok(DashboardAd {
-                figures: stats.figures(facts, rows, now)?,
-                hours: number::round(f64::from(*duration_sec) / 3600.0) as i64,
-                target,
-            })
-        },
-    );
+    let ads = ads.into_iter().map(|mut ad| {
+        let rows = hours_of.get(&ad.facts.id).map_or(&[][..], Vec::as_slice);
+        Ok(DashboardAd {
+            figures: stats.figures(&ad.facts, rows, now)?,
+            hours: number::round(f64::from(ad.duration_sec) / 3600.0) as i64,
+            target: ad.target(),
+        })
+    });
     ads.collect()
 }
 
-/// An id that is "" is none.
-fn creative_of(ad: &AdFacts) -> Option<&str> {
-    ad.creative_id.as_deref().filter(|id| !id.is_empty())
+#[derive(sqlx::FromRow)]
+#[sqlx(rename_all = "camelCase")]
+struct OrderRow {
+    id: String,
+    reference: String,
+    creative: bool,
+    period: Option<String>,
+    amount: String,
+    created_at: DbTime,
+    payer_paid_at: Option<String>,
+    target: Option<String>,
 }
 
-fn listing_of(ad: &AdFacts) -> Option<&str> {
-    ad.listing_id.as_deref().filter(|id| !id.is_empty())
+/// The shop's last 20 orders that still wait for their transfer, the newest first.
+///
+/// # Errors
+/// Those of the database.
+pub async fn open_orders(db: &Db, owner: Owner, now: DbTime) -> Result<Vec<ShopOrder>, DbError> {
+    let rows: Vec<OrderRow> = sqlx::query_as(
+        r#"SELECT id, reference, creative, period, amount, "createdAt", "payerPaidAt", target FROM public.own_ad_orders($1, $2, $3)"#,
+    )
+    .bind(owner.person)
+    .bind(owner.session)
+    .bind(later(now, -BANK_ORDER_TTL_MS))
+    .fetch_all(db)
+    .await?;
+    let shown = rows.into_iter().map(|row| ShopOrder {
+        order: OrderFacts {
+            id: row.id,
+            reference: row.reference,
+            status: BankOrderStatus::AwaitingTransfer,
+            kind: if row.creative {
+                OrderKind::Creative
+            } else {
+                OrderKind::Listing
+            },
+            period: row
+                .period
+                .as_deref()
+                .and_then(BankPeriod::parse)
+                .unwrap_or(BankPeriod::Week),
+            amount_vnd: number::from_text(&row.amount),
+            created_at: row.created_at,
+            expires_at: later(row.created_at, BANK_ORDER_TTL_MS),
+        },
+        payer_paid_at: row.payer_paid_at.as_deref().and_then(said_paid),
+        target: row.target,
+    });
+    Ok(shown.collect())
 }
 
 // ── What the routes share ──

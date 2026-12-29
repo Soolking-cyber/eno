@@ -1234,6 +1234,7 @@ version = "0.0.0"
 dependencies = [
  "axum",
  "eno-account",
+ "eno-ads",
  "eno-agents",
  "eno-ai",
  "eno-auth",

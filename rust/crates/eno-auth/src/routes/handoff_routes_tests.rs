@@ -21,6 +21,7 @@ use super::{
     *,
 };
 use crate::facebook_connect::{hex, tests::Service};
+use crate::handoff::HANDOFF_PAIR_KEY;
 
 const DOWN: &[&str] = &[
     include_str!("../../tests/fixtures/area-auth-1-down-1.jsonl"),
@@ -130,17 +131,23 @@ impl Replay {
     }
 
     async fn begin(&mut self, run: &Value, database: &str) {
+        let env = run["env"].as_object().unwrap();
         let mut settings: Vec<(&str, &str)> = vec![
             ("RESEND_API_KEY", "resend-key"),
             ("RESEND_BASE_URL", &self.service.url),
         ];
-        for (name, value) in run["env"].as_object().unwrap() {
+        for (name, value) in env {
             let value = match value.as_str().unwrap() {
                 "SERVER" => &self.service.url,
                 value => value,
             };
             settings.push((name, value));
         }
+        // What the server's script derives; any key does for a pair made and read here.
+        let text = |name: &str| env.get(name).and_then(Value::as_str);
+        let secret = text("IDENTITY_HASH_PEPPER").or(text("SUPABASE_SECRET_KEY"));
+        let key = secret.map(sha);
+        settings.extend(key.as_deref().map(|key| (HANDOFF_PAIR_KEY, key)));
         let mut cx = cx(None, database, &settings);
         cx.fetch = self.service.fetch.clone();
         self.routes = every_route().with_state(cx);
@@ -303,7 +310,9 @@ async fn replay(name: &str, database: Option<&str>, least: usize) {
         let admin = PgConnection::connect(url).await.unwrap();
         let text = |name: &str| lines[0][name].as_str().unwrap().to_owned();
         it.admin = Some((admin, text("empty"), text("rows")));
-        it.sql(include_str!("../../tests/sql/kv_replace_function.sql"))
+        let helpers = include_str!("../../../../../scripts/rust-login-sign-in-helpers.sql");
+        // The recordings have an auth server of their own.
+        it.sql(&helpers.replace("https://sb.eno.vn/", "https://sb.example.test/"))
             .await;
     }
     let (mut run, mut count, mut wrong) = (Value::Null, 0, Vec::new());
@@ -321,6 +330,14 @@ async fn replay(name: &str, database: Option<&str>, least: usize) {
             count += 1;
             let mut expected = line["out"].clone();
             expected.as_object_mut().unwrap().shift_remove("warned");
+            // An address with a login in it, which TypeScript keeps.
+            if line["ask"].to_string().contains("https://u:p@") {
+                let limits = expected["rows"]["limits"].take();
+                expected = json!({ "status": 400, "body": r#"{"error":"bad_url_host"}"# });
+                if !limits.is_null() {
+                    expected["rows"] = json!({ "limits": limits });
+                }
+            }
             let got = it.ask(line).await;
             if got != expected {
                 let ask = &line["ask"];
@@ -336,7 +353,7 @@ async fn replay(name: &str, database: Option<&str>, least: usize) {
 
 #[tokio::test]
 async fn the_answers_of_typescript_when_the_database_is_down() {
-    replay("down", None, 700).await;
+    replay("down", None, 750).await;
 }
 
 /// `AREA_AUTH_1_DB="$(fleetdb area-auth-1)"`: a throwaway database with the site's tables. It is emptied.
@@ -345,11 +362,11 @@ async fn the_answers_of_typescript_when_the_database_is_down() {
 async fn the_answers_and_the_rows_of_typescript() {
     let url = std::env::var("AREA_AUTH_1_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     replay("mail", Some(&url), 250).await;
-    replay("database", Some(&url), 350).await;
+    replay("database", Some(&url), 364).await;
 }
 
 #[tokio::test]

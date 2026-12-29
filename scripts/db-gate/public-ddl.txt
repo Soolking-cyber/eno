@@ -53,6 +53,8 @@ scripts/rust-login-own-rows.sql
 scripts/rust-login-own-writes.sql
 scripts/rust-login-chat-writes.sql
 scripts/rust-login-partner-keys.sql
+scripts/rust-login-sign-in-helpers.sql
+scripts/rust-login-ads.sql
 scripts/site-member-count.sql
 scripts/rust-login-uploads.sql
 scripts/rust-login-teachers.sql

@@ -15,6 +15,8 @@ use eno_teachers::draft::{decode_handoff, encode_handoff};
 use serde_json::Value;
 use sha2::{Digest, Sha256};
 
+use crate::facebook_connect::hex;
+
 pub const CARRY_TTL: Duration = Duration::from_secs(1800);
 
 fn is_base64_url(s: &str) -> bool {
@@ -42,13 +44,11 @@ pub fn canonical_carry(value: &str) -> Option<String> {
 }
 
 fn key_of(token: &str) -> String {
-    use std::fmt::Write as _;
-    let mut key = String::from("carry:");
-    for byte in Sha256::digest(format!("carry:{token}")) {
-        // A String takes everything.
-        let _ = write!(key, "{byte:02x}");
-    }
-    key
+    format!("carry:{}", hash_of(token))
+}
+
+fn hash_of(token: &str) -> String {
+    hex(&Sha256::digest(format!("carry:{token}")))
 }
 
 /// `false`: the token has been used for a carry.
@@ -80,9 +80,9 @@ pub async fn read_carry(db: &Db, token: &str) -> Result<Option<String>, DbError>
 /// # Errors
 /// When the database gives no answer.
 pub async fn drop_carry(db: &Db, token: &str) -> Result<(), DbError> {
-    // The service's login has no right on the table: `tests/sql/kv_replace_function.sql`.
-    sqlx::query("SELECT public.kv_replace($1, 'false'::jsonb)")
-        .bind(key_of(token))
+    // The service's login has no right on the table: `scripts/rust-login-sign-in-helpers.sql`.
+    sqlx::query("SELECT carry_drop($1)")
+        .bind(hash_of(token))
         .execute(db.one_write())
         .await?;
     Ok(())

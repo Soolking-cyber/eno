@@ -56,8 +56,8 @@ impl PartnerReads {
     /// The client for outside services cannot be made. None of these routes uses it.
     pub(crate) fn routes(self, db: &Db) -> Result<Router, String> {
         use eno_partner::routes::{
-            v1_analytics_listings, v1_analytics_summary, v1_listings, v1_listings_id, v1_shop,
-            v1_webhooks,
+            v1_ads_id_stats, v1_analytics_listings, v1_analytics_summary, v1_listings,
+            v1_listings_id, v1_shop, v1_webhooks,
         };
 
         let cx = Cx {
@@ -76,6 +76,7 @@ impl PartnerReads {
             // Next's own routes beside `{id}`, which only write.
             .route("/api/v1/listings/bulk", handed())
             .route("/api/v1/listings/sync", handed())
+            .merge(v1_ads_id_stats::routes())
             .merge(v1_analytics_summary::routes())
             .merge(v1_analytics_listings::routes())
             .layer(from_fn(all_but_keys))

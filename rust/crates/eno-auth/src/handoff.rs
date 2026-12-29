@@ -5,6 +5,8 @@
 //!
 //! ⛔ [`Handoff::state`] can never return the code: its query does not name the column. ⛔ The nonce alone never yields a pair: it rides in
 //! addresses, so [`Handoff::consent`] wants the secret that only the browser that signed in has in its cookie. Never take that secret from a request body.
+//!
+//! The rules of each step are in `scripts/rust-login-sign-in-helpers.sql`: the service's login has no right on the table.
 
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -12,7 +14,6 @@ use std::fmt;
 
 use eno_core::cx::{Config, Error};
 use eno_db::{Db, DbError, DbTime, sqlx};
-use eno_guard::Secret;
 use hmac::{Hmac, KeyInit, Mac};
 use js_compat::text::to_upper_case;
 use serde::{Deserialize, Serialize};
@@ -26,12 +27,10 @@ use crate::{
 };
 
 pub const HANDOFF_TTL_MS: i64 = 15 * 60_000;
-/// From the moment the pair is shown: the visitor may have spent ten minutes at Google.
-const PAIR_TTL_MS: i64 = 5 * 60_000;
 /// In the app.
 pub const HANDOFF_COOKIE: &str = "eno_handoff";
-/// Guesses for one pair.
-const MAX_ATTEMPTS: i16 = 5;
+/// The key of the pairs: `handoffPairKey()` of the TypeScript, 64 hexadecimal digits. `infra/vn-node/rs/eno-rs-keys.py` writes it.
+pub const HANDOFF_PAIR_KEY: &str = "ENO_RS_HANDOFF_PAIR_KEY";
 /// Without the letters and digits that look alike (B8 S5 Z2 G6 I1 O0), because one screen is read and typed into another. Each once.
 const ALPHABET: [u8; 24] = *b"ACDEFHJKLMNPQRTUVWXY3479";
 const PAIR_LEN: usize = 6;
@@ -91,68 +90,60 @@ fn after(millis: i64) -> OffsetDateTime {
     DbTime::now().as_utc() + Duration::milliseconds(millis)
 }
 
-fn is_past(moment: Option<OffsetDateTime>) -> bool {
-    moment.is_some_and(|moment| DbTime::from(moment).millis() < DbTime::now().millis())
-}
-
 /// Whatever is written here goes on to its end when the visitor leaves.
 impl Handoff {
-    /// Reads `IDENTITY_HASH_PEPPER` or, without it, `SUPABASE_SECRET_KEY`.
+    /// Reads [`HANDOFF_PAIR_KEY`].
     #[must_use]
     pub fn new(db: Db, config: &Config) -> Self {
-        let key = config
-            .get("IDENTITY_HASH_PEPPER")
-            .or_else(|| config.get("SUPABASE_SECRET_KEY"));
-        Self {
-            db,
-            key: key.and_then(|key| Hmac::new_from_slice(key.as_bytes()).ok()),
-        }
+        let key = config.get(HANDOFF_PAIR_KEY).and_then(pair_key);
+        Self { db, key }
+    }
+
+    /// Whether pairs can be made and read with these settings.
+    #[must_use]
+    pub fn is_key(config: &Config) -> bool {
+        config
+            .get(HANDOFF_PAIR_KEY)
+            .is_some_and(|key| pair_key(key).is_some())
     }
 
     /// With the nonce in it, so that a pair seen on one hand-off is worth nothing on another. ⛔ Without a key it is an error, never a
     /// plain hash: all pairs could be tried on a copy of the table.
     fn pair_hmac(&self, nonce_hash: &str, pair: &str) -> Result<String, Error> {
         let Some(mut mac) = self.key.clone() else {
-            let why = "handoff: IDENTITY_HASH_PEPPER (or SUPABASE_SECRET_KEY) is required to key the pairing code";
-            return Err(Error::Other(why.to_owned()));
+            return Err(Error::Other(format!(
+                "handoff: {HANDOFF_PAIR_KEY} is no key"
+            )));
         };
         mac.update(format!("{nonce_hash}:{}", normalize_pair(pair)).as_bytes());
         Ok(hex(&mac.finalize().into_bytes()))
     }
 
-    /// From the app: `url` is where the browser will go. Also clears away what has ended.
+    /// From the app: `url` is where the browser will go. A row that somebody has signed in for stays as it is: an honest retry has a nonce of
+    /// its own.
     pub async fn open(&self, nonce: &str, url: &str) -> Result<(), Error> {
-        let (db, nonce, url) = (self.db.clone(), nonce_hash(nonce), url.to_owned());
-        let work = async move {
-            // Only a row nobody has signed in for may start again: a holder of the nonce could otherwise rewind it. An honest retry has a
-            // nonce of its own.
-            let put = sqlx::query(
-                "INSERT INTO public.auth_handoff (nonce_hash, auth_url, state, created_at, expires_at) \
-                 VALUES ($1, $2, 'pending', now(), $3) \
-                 ON CONFLICT (nonce_hash) DO UPDATE \
-                 SET auth_url = EXCLUDED.auth_url, code = NULL, pair_hmac = NULL, pair_expires = NULL, \
-                     browser_hash = NULL, attempts = 0, state = 'pending', created_at = now(), \
-                     expires_at = EXCLUDED.expires_at \
-                 WHERE public.auth_handoff.state = 'pending'",
-            );
-            let put = put.bind(nonce).bind(url).bind(after(HANDOFF_TTL_MS));
-            put.execute(db.one_write()).await?;
-            sqlx::query("DELETE FROM public.auth_handoff WHERE expires_at < now()")
-                .execute(db.one_write())
-                .await?;
-            Ok::<_, DbError>(())
-        };
-        Ok(self.db.run_to_end(work).await?)
+        let (nonce, url) = (nonce_hash(nonce), url.to_owned());
+        self.step(async move |db| {
+            let open = sqlx::query("SELECT handoff_open($1, $2)");
+            open.bind(nonce).bind(url).execute(db.one_write()).await?;
+            Ok(())
+        })
+        .await
+    }
+
+    /// One write, to its end.
+    async fn step<T, F>(&self, write: impl FnOnce(Db) -> F) -> Result<T, Error>
+    where
+        T: Send + 'static,
+        F: Future<Output = Result<T, DbError>> + Send + 'static,
+    {
+        Ok(self.db.run_to_end(write(self.db.clone())).await?)
     }
 
     /// For the browser, which has no cookie yet. Only while nobody has signed in.
     pub async fn auth_url(&self, nonce: &str) -> Result<Option<String>, Error> {
-        let url = sqlx::query_scalar(
-            "SELECT auth_url FROM public.auth_handoff \
-             WHERE nonce_hash = $1 AND state = 'pending' AND expires_at > now()",
-        );
-        let url = url.bind(nonce_hash(nonce)).fetch_optional(&self.db).await;
-        Ok(url.map_err(DbError::from)?)
+        let url = sqlx::query_scalar("SELECT handoff_url($1)").bind(nonce_hash(nonce));
+        Ok(url.fetch_one(&self.db).await.map_err(DbError::from)?)
     }
 
     /// Keeps Google's code and ties the hand-off to the browser that brought it: `secret` goes into that browser's httpOnly cookie, and only
@@ -180,141 +171,77 @@ impl Handoff {
         let pair = new_pair().map_err(|error| Error::Other(error.to_string()))?;
         let nonce = nonce_hash(nonce);
         let hmac = self.pair_hmac(&nonce, &pair)?;
-        let (db, browser) = (self.db.clone(), browser_hash(secret));
-        let work = async move {
-            let mint = sqlx::query(
-                "UPDATE public.auth_handoff \
-                 SET state = 'awaiting_pair', pair_hmac = $1, pair_expires = $2, attempts = 0 \
-                 WHERE nonce_hash = $3 \
-                   AND browser_hash IS NOT NULL AND browser_hash = $4 \
-                   AND expires_at > now() \
-                   AND (state = 'awaiting_consent' \
-                        OR (state = 'awaiting_pair' AND (pair_expires IS NULL OR pair_expires < now())))",
-            );
-            let mint = mint.bind(hmac).bind(after(PAIR_TTL_MS)).bind(nonce);
-            let done = mint.bind(browser).execute(db.one_write()).await?;
-            Ok::<_, DbError>(done.rows_affected() > 0)
-        };
-        Ok(self.db.run_to_end(work).await?.then_some(pair))
+        let browser = browser_hash(secret);
+        let shown = self.step(async move |db| {
+            let mint = sqlx::query_scalar("SELECT handoff_consent($1, $2, $3)");
+            let mint = mint.bind(nonce).bind(browser).bind(hmac);
+            Ok(mint.fetch_one(db.one_write()).await?)
+        });
+        let shown: bool = shown.await?;
+        Ok(shown.then_some(pair))
     }
 
     /// The visitor said it was not them. Only from the browser that signed in: anybody with the nonce could otherwise end a sign-in.
     pub async fn void(&self, nonce: &str, secret: &str) -> Result<(), Error> {
-        let (db, nonce, browser) = (self.db.clone(), nonce_hash(nonce), browser_hash(secret));
-        let work = async move {
-            sqlx::query(
-                "UPDATE public.auth_handoff SET state = 'void', code = NULL, pair_hmac = NULL \
-                 WHERE nonce_hash = $1 AND browser_hash IS NOT NULL AND browser_hash = $2",
-            )
-            .bind(nonce)
-            .bind(browser)
-            .execute(db.one_write())
-            .await?;
-            Ok::<_, DbError>(())
-        };
-        Ok(self.db.run_to_end(work).await?)
+        let (nonce, browser) = (nonce_hash(nonce), browser_hash(secret));
+        self.step(async move |db| {
+            let void = sqlx::query("SELECT handoff_void($1, $2)");
+            void.bind(nonce)
+                .bind(browser)
+                .execute(db.one_write())
+                .await?;
+            Ok(())
+        })
+        .await
     }
 
     /// What the app asks again and again.
     pub async fn state(&self, nonce: &str) -> Result<HandoffState, Error> {
-        let row = sqlx::query_as(
-            "SELECT state, pair_expires FROM public.auth_handoff \
-             WHERE nonce_hash = $1 AND expires_at > now()",
-        );
-        let row = row.bind(nonce_hash(nonce)).fetch_optional(&self.db).await;
-        let row: Option<(String, Option<OffsetDateTime>)> = row.map_err(DbError::from)?;
-        let Some((state, pair_expires)) = row else {
-            return Ok(HandoffState::Gone);
-        };
-        let state = serde_json::from_value(Value::String(state))?;
-        // The browser can show a new pair.
-        if state == HandoffState::AwaitingPair && is_past(pair_expires) {
-            return Ok(HandoffState::AwaitingConsent);
-        }
-        Ok(state)
+        let state = sqlx::query_scalar("SELECT handoff_state($1)").bind(nonce_hash(nonce));
+        let state: Option<String> = state.fetch_one(&self.db).await.map_err(DbError::from)?;
+        Ok(match state {
+            None => HandoffState::Gone,
+            Some(state) => serde_json::from_value(Value::String(state))?,
+        })
     }
 
-    /// The code for the pair the visitor typed.
+    /// The code for the pair the visitor typed. The database compares the two under the lock of the row, so of many guesses at once each
+    /// counts, and gives the code for the right one alone.
     pub async fn redeem(&self, nonce: &str, pair: &str) -> Result<Redeem, Error> {
-        let (this, nonce, pair) = (self.clone(), nonce_hash(nonce), pair.to_owned());
-        let work = async move { this.try_pair(&nonce, &pair).await };
-        self.db.run_to_end(work).await
-    }
-
-    async fn try_pair(&self, nonce: &str, pair: &str) -> Result<Redeem, Error> {
-        // ⛔ One statement counts the guess and reads the row. With a read first, many guesses at once would all find four counted. A pair
-        // that has ended costs no guess.
-        let row = sqlx::query_as(
-            "UPDATE public.auth_handoff SET attempts = attempts + 1 \
-             WHERE nonce_hash = $1 AND state = 'awaiting_pair' AND expires_at > now() \
-               AND attempts < $2 AND (pair_expires IS NULL OR pair_expires > now()) \
-             RETURNING code, pair_hmac",
-        );
-        let row = row.bind(nonce).bind(MAX_ATTEMPTS);
-        let row = row.fetch_optional(self.db.one_write()).await;
-        let row: Option<(Option<String>, Option<String>)> = row.map_err(DbError::from)?;
-        let Some((code, stored)) = row else {
-            return Ok(self.why_not(nonce).await?);
+        let hashed = nonce_hash(nonce);
+        let hmac = match self.pair_hmac(&hashed, pair) {
+            Ok(hmac) => hmac,
+            // Without a key only a pair that is waiting is an error.
+            Err(error) => {
+                return match self.state(nonce).await? {
+                    HandoffState::AwaitingPair => Err(error),
+                    _ => Ok(Redeem::Gone),
+                };
+            }
         };
-        let filled = |text: Option<String>| text.filter(|text| !text.is_empty());
-        let (Some(code), Some(stored)) = (filled(code), filled(stored)) else {
-            return Ok(Redeem::Gone);
-        };
-        let expected = Secret::new(&self.pair_hmac(nonce, pair)?);
-        if !expected.is_some_and(|expected| expected.is(as_hex(&stored).as_bytes())) {
-            // The last guess ends the pair, not the code: the browser can show a new one.
-            let after = sqlx::query_scalar(
-                "UPDATE public.auth_handoff \
-                 SET state = CASE WHEN attempts >= $2 THEN 'awaiting_consent' ELSE state END, \
-                     pair_hmac = CASE WHEN attempts >= $2 THEN NULL ELSE pair_hmac END \
-                 WHERE nonce_hash = $1 RETURNING attempts",
-            );
-            let after = after.bind(nonce).bind(MAX_ATTEMPTS);
-            let after = after.fetch_optional(self.db.one_write()).await;
-            let attempts: Option<i16> = after.map_err(DbError::from)?;
-            return Ok(
-                if attempts.is_some_and(|attempts| attempts >= MAX_ATTEMPTS) {
-                    Redeem::Exhausted
-                } else {
-                    Redeem::Wrong
-                },
-            );
-        }
-        sqlx::query("UPDATE public.auth_handoff SET attempts = 0 WHERE nonce_hash = $1")
-            .bind(nonce)
-            .execute(self.db.one_write())
-            .await
-            .map_err(DbError::from)?;
-        Ok(Redeem::Code(code))
-    }
-
-    /// The visitor must know why no guess was taken.
-    async fn why_not(&self, nonce: &str) -> Result<Redeem, DbError> {
-        let row = sqlx::query_as(
-            "SELECT attempts, state, pair_expires FROM public.auth_handoff \
-             WHERE nonce_hash = $1 AND expires_at > now()",
-        );
-        let row: Option<(i16, String, Option<OffsetDateTime>)> =
-            row.bind(nonce).fetch_optional(&self.db).await?;
-        Ok(match row {
-            None => Redeem::Gone,
-            Some((_, state, _)) if state == "void" => Redeem::Gone,
-            Some((attempts, ..)) if attempts >= MAX_ATTEMPTS => Redeem::Exhausted,
-            Some((_, state, end)) if state == "awaiting_pair" && is_past(end) => Redeem::Expired,
-            Some(_) => Redeem::Gone,
+        let answer = self.step(async move |db| {
+            let redeem = sqlx::query_as("SELECT outcome, code FROM handoff_redeem($1, $2)");
+            let redeem = redeem.bind(hashed).bind(hmac);
+            Ok(redeem.fetch_one(db.one_write()).await?)
+        });
+        let answer: (String, Option<String>) = answer.await?;
+        Ok(match (&*answer.0, answer.1) {
+            ("ok", Some(code)) => Redeem::Code(code),
+            ("wrong", _) => Redeem::Wrong,
+            ("exhausted", _) => Redeem::Exhausted,
+            ("expired", _) => Redeem::Expired,
+            _ => Redeem::Gone,
         })
     }
 }
 
-/// What `Buffer.from(text, 'hex')` reads of a text: whole pairs of digits, up to the first that is none.
-fn as_hex(text: &str) -> String {
-    let digits = text
-        .bytes()
-        .take_while(u8::is_ascii_hexdigit)
-        .map(|digit| char::from(digit.to_ascii_lowercase()));
-    let mut digits: String = digits.collect();
-    digits.truncate(digits.len() / 2 * 2);
-    digits
+fn pair_key(text: &str) -> Option<Hmac<Sha256>> {
+    if text.len() != 64 || !text.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
+    let byte = |at: usize| u8::from_str_radix(text.get(at..at + 2)?, 16).ok();
+    let key: Option<Vec<u8>> = (0..64).step_by(2).map(byte).collect();
+    Hmac::new_from_slice(&key?).ok()
 }
 
 fn new_pair() -> Result<String, getrandom::Error> {

@@ -30,6 +30,7 @@ use eno_guard::ClientIp;
 use js_compat::{base64, date, json};
 use regress::Regex;
 use serde_json::{Map, Value, json};
+use uuid::Uuid;
 
 use super::{bank_config, bank_qr};
 
@@ -37,7 +38,12 @@ pub(super) const NOWHERE: &str = "postgresql://nobody@127.0.0.1:1/none";
 /// The tests with a database share it.
 static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
-/// The auth server: it knows every token.
+/// Who has the shops s1 and s2 of the recordings, and somebody without one.
+pub(super) fn person(at: usize) -> Uuid {
+    Uuid::from_u128(0x4000_8000_0000_0000_0001 + at as u128)
+}
+
+/// The auth server: it knows every token, and says whose it is.
 pub(super) fn auth_server() -> String {
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
@@ -45,10 +51,19 @@ pub(super) fn auth_server() -> String {
         for stream in listener.incoming() {
             let mut stream = BufReader::new(stream.unwrap());
             let mut line = String::new();
+            let mut id = Value::Null;
             while stream.read_line(&mut line).unwrap() > 2 {
+                if let Some((_, token)) = line.trim_end().split_once("Bearer ") {
+                    let claims = token.split('.').nth(1).unwrap();
+                    let claims = String::from_utf8(base64::decode_lenient(claims)).unwrap();
+                    id = json::parse(&claims).unwrap()["sub"].take();
+                }
                 line.clear();
             }
-            let body = r#"{"id":"00000000-0000-4000-8000-000000000001"}"#;
+            // It has no account "x", and the client wants one.
+            let known = id.as_str().is_some_and(|id| Uuid::try_parse(id).is_ok());
+            let id = if known { id } else { json!(person(0)) };
+            let body = json!({ "id": id }).to_string();
             let size = body.len();
             let answer = format!(
                 "HTTP/1.1 200 X\r\nContent-Type: application/json\r\nConnection: close\r\nContent-Length: {size}\r\n\r\n{body}"
@@ -62,7 +77,7 @@ pub(super) fn auth_server() -> String {
 /// Made here, so that no file holds text in the shape of a token.
 pub(super) fn token(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
-    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub });
+    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub });
     format!(
         "{}.{}.{}",
         part(json!({ "alg": "HS256" })),
@@ -227,19 +242,11 @@ async fn plays(
     }
     let body = norm(&codes(cx, &body));
     let got = json!([status, text(header::CACHE_CONTROL), wait.is_some(), body]);
-    // TypeScript looks there for words that Prisma never says, and fails; decided: the answer it means.
-    let unmade = name.starts_with("no table") || name.starts_with("no column");
-    if unmade && !name.starts_with("no table Seller") {
-        assert_eq!(step["out"][0], 500, "{name}");
-        let none = r#"{"ads":[],"orders":[],"updated_at":"{0h}"}"#;
-        assert_eq!(
-            got,
-            json!([200, "private, no-store", false, none]),
-            "{name}"
-        );
-    } else {
-        assert_eq!(got.to_string(), step["out"].to_string(), "{name}");
-    }
+    // Whose id is no account's: TypeScript fails, while `mine` asks the auth server first and finds nobody.
+    let nobody = json!([401, null, false, r#"{"error":"auth_required"}"#]);
+    let mine = step["ask"] == "mine" && step["sub"] == "x";
+    let expected = if mine { &nobody } else { &step["out"] };
+    assert_eq!(got.to_string(), expected.to_string(), "{name}");
     Some(())
 }
 
@@ -278,10 +285,17 @@ pub(super) async fn database(
     let guard = ONE_AT_A_TIME.lock().await;
     let url = std::env::var(variable).unwrap();
     assert!(
-        url.starts_with("postgresql://postgres@127.0.0.1:5571/eno_gate_u_"),
+        url.starts_with("postgresql://postgres@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
-    let admin = PgConnection::connect(&url).await.unwrap();
+    let mut admin = PgConnection::connect(&url).await.unwrap();
+    for sql in [
+        "INSERT INTO auth.users (id) SELECT unnest($1::uuid[]) ON CONFLICT DO NOTHING",
+        "INSERT INTO auth.sessions (id, user_id) SELECT id, id FROM unnest($1::uuid[]) id ON CONFLICT DO NOTHING",
+    ] {
+        let people = sqlx::query(sql).bind([0, 1, 2].map(person));
+        people.execute(&mut admin).await.unwrap();
+    }
     (guard, url, admin)
 }
 

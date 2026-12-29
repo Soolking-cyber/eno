@@ -10,9 +10,13 @@
 #            digits and `.`, `_`, `~`, `-`; a route of Next's that it would also take (`/api/x/search` beside `/api/x/{id}`) must be in the
 #            same group, unless that route answers none of the group's methods. Any other spelling of an address (`%2e`, `//`, a trailing
 #            slash) stays with Next.
+#   once     true for a GET that spends something, as the way back of a sign-in spends its code. nginx asks Rust alone, for 240 s. Next
+#            gets the GET only when no connection to Rust was made, the bridge never. Such a group names GET and HEAD: Next would run the GET
+#            for a HEAD, so that never goes on.
+#            ⛔ The route in Rust has a HEAD of its own that answers 405 and spends nothing. The addresses under /auth/ need it.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
 #   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
-#            405 for one that only takes a POST and says so itself.
+#            405 for one that only takes a POST and says so itself. 307 for a way back of a sign-in: without a code it leads home.
 #   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
 #            also answers 200 when something behind it is broken.
 #
@@ -653,6 +657,52 @@ probe = "/api/v1/analytics/summary"
 probe_status = 401
 probe_has = 'Invalid or revoked API key'
 
+# --- Steps of a sign-in that make no session (crates/eno-server/src/sign_in.rs) ---
+# In the container with ENO_RS_SIGN_IN_HELPERS=on and the key that eno-rs-keys.py derives. What begins at one server ends at the other. No GET
+# here spends anything. /auth/callback, which parks the code of a hand-off, stays with Next.
+# Tested against TypeScript: the recordings in crates/eno-auth/src/routes/handoff_routes_tests.rs. With the service's own login,
+# rust/db-tests/tests/sign_in.rs: whole hand-offs, begun here or parked by Next, carried forms, and no right on either table.
+[[group]]
+name = "native-config"
+owner = "sign-in"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/auth/native-config"]
+probe = "/api/auth/native-config"
+probe_has = '^\{"url":"https://[^"]+","anonKey":"[^"]+"\}$'
+
+# The first answers of a teacher's form, from the app's browser to the phone's own.
+[[group]]
+name = "sign-in-carry"
+owner = "sign-in"
+on = true
+methods = ["POST"]
+paths = ["/api/auth/carry", "/api/auth/carry/take"]
+
+# Google's sign-in for an app whose browser Google refuses. The GET says where the browser goes, as often as it asks.
+[[group]]
+name = "handoff-url"
+owner = "sign-in"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/auth/handoff/url"]
+probe = "/api/auth/handoff/url"
+probe_has = '^\{"ready":false\}$'
+
+[[group]]
+name = "handoff"
+owner = "sign-in"
+on = true
+methods = ["POST"]
+paths = ["/api/auth/handoff/open", "/api/auth/handoff/claim", "/api/auth/handoff/consent", "/api/auth/handoff/redeem"]
+
+[[group]]
+name = "apple-nonce"
+owner = "sign-in"
+on = true
+methods = ["POST"]
+paths = ["/api/auth/apple/nonce"]
+
 # The MCP servers. Their tool lists are registered with OpenAI, Google and others: names, texts, schemas and addresses stay as they are.
 # Rust answers the protocol, the search tools and, with ENO_RS_PARTNER_KEYS, what an API key reads of its shop. It hands on to Next
 # (crates/eno-server/src/mcp_split.rs): access tokens, every tool that saves, the chats, the ads, and `search_docs` and `get_doc`, whose
@@ -866,3 +916,28 @@ on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/page-visits"]
 # --- end of the counters ---
+
+# The ads of a person's shop with their figures, and its bank orders that still wait. Next takes the events and writes them down every ten
+# seconds, so a figure is up to so much older here. Orders and payments stay with Next. Needs scripts/rust-login-ads.sql on the server.
+# Tested against TypeScript: crates/eno-ads/src/routes/ads_tests.rs (answers_as_in_typescript, boards_as_in_typescript). With the service's own login,
+# rust/db-tests/tests/own_ads.rs: only the own shop's, and nothing for a session that is over or somebody else's.
+[[group]]
+name = "own-ads"
+owner = "group-7"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/ads/mine"]
+probe = "/api/ads/mine"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# One ad of the shop of a key. ⛔ Off until it was compared with a real key: its two functions are not in scripts/db-gate/grants.toml yet.
+[[group]]
+name = "partner-ad-figures"
+owner = "group-7"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/ads/{id}/stats"]
+probe = "/api/v1/ads/probe/stats"
+probe_status = 401
+probe_has = 'Invalid or revoked API key'
