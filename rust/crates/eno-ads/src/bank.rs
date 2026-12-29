@@ -61,7 +61,7 @@ const BANK_ORDERS_PER_HOUR: i32 = 10;
 /// The money landed for a listing that no longer runs: a refund by hand.
 const LISTING_GONE_PAID: &str = "listing_not_live_after_payment";
 const DAY_MS: i64 = 86_400_000;
-const BANK_ORDER_TTL_MS: i64 = BANK_ORDER_DAYS * DAY_MS;
+pub(crate) const BANK_ORDER_TTL_MS: i64 = BANK_ORDER_DAYS * DAY_MS;
 /// For so long after its week an admin still sees an order that lapsed or that the shop cancelled.
 const ADMIN_EXPIRED_WINDOW_MS: i64 = 30 * DAY_MS;
 
@@ -115,7 +115,7 @@ fn period_of(ad: &AdRow) -> BankPeriod {
 }
 
 /// A date past the calendar stays what it was.
-fn later(time: DbTime, ms: i64) -> DbTime {
+pub(crate) fn later(time: DbTime, ms: i64) -> DbTime {
     DbTime::from_millis(time.millis().saturating_add(ms)).unwrap_or(time)
 }
 
@@ -125,7 +125,11 @@ fn expires_at(ad: &AdRow) -> DbTime {
 
 /// When the shop said that it paid. Its word only.
 fn payer_paid_at(ad: &AdRow) -> Option<DbTime> {
-    let said = ad.payload_json.get("payerPaidAt")?.as_str()?;
+    said_paid(ad.payload_json.get("payerPaidAt")?.as_str()?)
+}
+
+/// `None` for words that are no time.
+pub(crate) fn said_paid(said: &str) -> Option<DbTime> {
     let ms = date::parse(said).ok().filter(|ms| !ms.is_nan())?;
     DbTime::from_millis(ms as i64)
 }

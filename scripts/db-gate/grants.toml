@@ -117,6 +117,11 @@ functions = [
   "handoff_void(text, text)",
   "handoff_redeem(text, text)",
   "carry_drop(text)",
+  # Ads (scripts/rust-login-ads.sql): a person's own by their live session. No right on the ads, their orders or their figures; nothing here
+  # writes. The two for the shop of a key, `ad_of_key` and `ad_hours_of_key`, come with the group `partner-ad-figures`.
+  "own_ads(uuid, uuid)",
+  "own_ad_hours(uuid, uuid, text[], timestamp without time zone)",
+  "own_ad_orders(uuid, uuid, timestamp without time zone)",
   # The nightly jobs (scripts/rust-login-timers.sql): steps over rows this login may not read. They answer with a number, or with ids.
   "close_late_school_proofs(timestamp without time zone, text[])",
   "erase_school_proof_links(timestamp without time zone, text[])",

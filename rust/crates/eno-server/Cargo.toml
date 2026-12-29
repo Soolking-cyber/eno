@@ -10,6 +10,7 @@ workspace = true
 [dependencies]
 axum = "0.8.9"
 eno-account = { path = "../eno-account" }
+eno-ads = { path = "../eno-ads" }
 eno-agents = { path = "../eno-agents" }
 eno-ai = { path = "../eno-ai" }
 eno-auth = { path = "../eno-auth" }

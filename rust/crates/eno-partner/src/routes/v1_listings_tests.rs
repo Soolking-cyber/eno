@@ -18,7 +18,6 @@ use eno_ads::{
     },
     creative_review::{CreativeRow, ReviewOutcome, ReviewStatus, ReviewView},
     review_reasons::ReviewReason,
-    stats::AdStats,
     x402_config::X402Config,
     x402_wire::{PaymentRequired, ResourceInfo},
 };
@@ -526,9 +525,7 @@ fn all(cx: Cx, stub: &Stub) -> Router {
         .merge(v1_listings_sync::group(own()))
         .merge(v1_ads::group(Ads(own(), cx.db.clone())))
         .merge(v1_ads_offer::group(offer))
-        .merge(v1_ads_id_stats::routes(Arc::new(AdStats::new(
-            cx.db.clone(),
-        ))))
+        .merge(v1_ads_id_stats::routes())
         .merge(v1_analytics_listings::routes())
         .merge(v1_analytics_summary::routes())
         .merge(v1_media::routes(own()))

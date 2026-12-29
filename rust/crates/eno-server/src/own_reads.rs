@@ -150,7 +150,10 @@ impl OwnReads {
             storage: self.files,
             ..cx.clone()
         });
+        // Next takes the events, so nothing is counted in this one.
+        let ads = Arc::new(eno_ads::stats::AdStats::new(cx.db.clone()));
         Router::new()
+            .merge(eno_ads::routes::mine::routes(ads))
             .merge(notifications::routes())
             .merge(notifications_id::routes())
             .merge(notifications_read::routes())

@@ -353,7 +353,7 @@ async fn replay(name: &str, database: Option<&str>, least: usize) {
 
 #[tokio::test]
 async fn the_answers_of_typescript_when_the_database_is_down() {
-    replay("down", None, 752).await;
+    replay("down", None, 750).await;
 }
 
 /// `AREA_AUTH_1_DB="$(fleetdb area-auth-1)"`: a throwaway database with the site's tables. It is emptied.

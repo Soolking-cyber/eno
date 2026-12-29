@@ -2296,6 +2296,32 @@
    "src/lib/storefront-host.ts": "63144ac26a191b22"
   }
  },
+ "/api/ads/mine": {
+  "rust": "rust/crates/eno-ads/src/routes/mine.rs",
+  "files": {
+   "src/app/api/ads/mine/route.ts": "fe056c8612ce2ec1",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/ads/bank-periods.ts": "3231b52b74857a13",
+   "src/lib/ads/bank.ts": "5e0afa4789a35fb6",
+   "src/lib/ads/dashboard.ts": "3e6000e1d1627c6e",
+   "src/lib/ads/stats.ts": "e20428e01b889426",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/v1/ads/{id}/stats": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_ads_id_stats.rs",
+  "files": {
+   "src/app/api/v1/ads/[id]/stats/route.ts": "0ee71031b36a798a",
+   "src/lib/ads/stats.ts": "e20428e01b889426",
+   "src/lib/api/auth.ts": "99d823a7e8b26857",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52"
+  }
+ },
  "/api/cron/new-apple": {
   "rust": "rust/crates/eno-imports/src/new_apple_night.rs",
   "files": {

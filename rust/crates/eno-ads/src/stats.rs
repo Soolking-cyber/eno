@@ -518,10 +518,8 @@ impl AdStats {
         seller_id: &str,
         now: DbTime,
     ) -> Result<Option<AdFigures>, AdStatsError> {
-        let in_id = |b: u8| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-');
         if seller_id.is_empty()
-            || !(1..=64).contains(&ad_id.len())
-            || !ad_id.bytes().all(in_id)
+            || !is_ad_id(ad_id)
             // Postgres refuses a NUL, and no shop has one.
             || seller_id.contains('\0')
         {
@@ -549,6 +547,46 @@ impl AdStats {
         .await?;
         Ok(Some(self.figures(&ad, &rows, now)?))
     }
+}
+
+/// `^[A-Za-z0-9_-]{1,64}$`
+fn is_ad_id(id: &str) -> bool {
+    let known = |b: u8| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-');
+    (1..=64).contains(&id.len()) && id.bytes().all(known)
+}
+
+/// [`AdStats::shop_ad_figures`] of the shop of an API key, read by functions that look the key up (`scripts/rust-login-ads.sql`). What another
+/// process has counted and not yet written, up to ten seconds of it, is not in the figures.
+///
+/// # Errors
+/// Those of the database, and an amount that is no number.
+pub async fn key_ad_figures(
+    db: &Db,
+    key_id: &str,
+    ad_id: &str,
+    now: DbTime,
+) -> Result<Option<AdFigures>, AdStatsError> {
+    if !is_ad_id(ad_id) {
+        return Ok(None);
+    }
+    let ad: Option<AdFacts> = sqlx::query_as(
+        r#"SELECT id, "listingId", "creativeId", status, "startsAt", "endsAt", amount, asset, impressions, clicks FROM public.ad_of_key($1, $2)"#,
+    )
+    .bind(key_id)
+    .bind(ad_id)
+    .fetch_optional(db)
+    .await?;
+    let Some(ad) = ad else {
+        return Ok(None);
+    };
+    let rows: Vec<HourRow> = sqlx::query_as(
+        r#"SELECT bucket, impressions, clicks, invalid, "reachNew" FROM public.ad_hours_of_key($1, $2)"#,
+    )
+    .bind(key_id)
+    .bind(ad_id)
+    .fetch_all(db)
+    .await?;
+    Ok(Some(figures_of(&ad, &rows, &[], now)?))
 }
 
 /// The stored price is no whole number. Checkout writes digits only.

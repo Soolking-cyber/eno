@@ -143,6 +143,12 @@ The steps of a sign-in that make no session (`native-config`, `sign-in-carry`, `
 `on` tries neither the key nor the rights: ask the container itself for one hand-off first. Another address of the auth server than
 `https://sb.eno.vn` must be changed in that SQL file too. Before Next goes back to a release without `handoffPairKey()`, switch `handoff` off.
 
+The figures of ads (`own-ads` with the reads of a signed-in person, `partner-ad-figures` with those of an API key) need
+`scripts/rust-login-ads.sql`, run as `postgres`, and then `role.mjs --apply`. No probe reaches those functions, so look at one shop that has an
+ad right after the `on`. Next counts the views and clicks and writes them down every ten seconds: a figure is up to so much older here.
+⛔ `partner-ad-figures` also needs `ad_of_key(text, text)` and `ad_hours_of_key(text, text)` in `scripts/db-gate/grants.toml`, where they do not stand
+yet: without them it answers every key with 500, and `on` does not see that.
+
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.
 

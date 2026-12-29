@@ -914,3 +914,26 @@ on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/page-visits"]
 # --- end of the counters ---
+
+# The ads of a person's shop with their figures, and its bank orders that still wait. Next takes the events and writes them down every ten
+# seconds, so a figure is up to so much older here. Orders and payments stay with Next. Needs scripts/rust-login-ads.sql on the server.
+[[group]]
+name = "own-ads"
+owner = "group-7"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/ads/mine"]
+probe = "/api/ads/mine"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# One ad of the shop of a key. ⛔ Off until it was compared with a real key: its two functions are not in scripts/db-gate/grants.toml yet.
+[[group]]
+name = "partner-ad-figures"
+owner = "group-7"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/v1/ads/{id}/stats"]
+probe = "/api/v1/ads/probe/stats"
+probe_status = 401
+probe_has = 'Invalid or revoked API key'
