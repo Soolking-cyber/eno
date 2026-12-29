@@ -253,7 +253,7 @@ async fn retention(site: &mut Site) {
     for sql in recorded["setup"].as_array().unwrap() {
         site.raw(sql.as_str().unwrap()).await;
     }
-    let purge = async |site: &Site| purge_expired_outcome_sessions(&site.db).await;
+    let purge = async |site: &Site| purge_expired_outcome_sessions(site.db.one_write()).await;
     assert_eq!(json!(purge(site).await.unwrap()), recorded["out"]);
     assert_eq!(site.left().await, recorded["left"]);
     let events = site

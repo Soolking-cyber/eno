@@ -31,6 +31,7 @@ axum = "0.8.9"
 eno-base = { path = "../crates/eno-base" }
 eno-listings = { path = "../crates/eno-listings" }
 eno-server = { path = "../crates/eno-server" }
+eno-trust = { path = "../crates/eno-trust" }
 flate2 = "1"
 js-compat = { path = "../crates/js-compat" }
 tower = { version = "0.5.3", features = ["util"] }

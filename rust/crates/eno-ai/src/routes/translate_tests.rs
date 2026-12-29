@@ -412,7 +412,7 @@ async fn numbers_only_javascript_reads_fail_like_broken_json() {
         .unwrap();
         let translator = translator(&db, &config(None));
         let request = Request::new(Body::from(body));
-        let response = answer(db, translator, "1".into(), request).await;
+        let response = answer(db, translator, "1".into(), request, None).await;
         assert_eq!(response.status(), StatusCode::INTERNAL_SERVER_ERROR);
     }
 }
@@ -450,4 +450,27 @@ async fn other_methods_are_answered_as_next_does() {
         let got = response.headers().get("allow");
         assert_eq!(got.map(|v| v.to_str().unwrap()), allow, "{method}");
     }
+}
+
+#[tokio::test(start_paused = true)]
+async fn only_large_bodies_wait_for_each_other() {
+    let large = Arc::new(Semaphore::new(LARGE_AT_ONCE));
+    let asks = async |length: Option<usize>| {
+        let mut headers = HeaderMap::new();
+        if let Some(length) = length {
+            headers.insert(header::CONTENT_LENGTH, length.into());
+        }
+        place(large.clone(), &headers).await
+    };
+    let mut held = Vec::new();
+    for length in [Some(JSON_BODY_CAP + 1), Some(MAX_BODY_BYTES), None, None] {
+        held.push(asks(length).await.unwrap().unwrap());
+    }
+    for length in [0, JSON_BODY_CAP, MAX_BODY_BYTES + 1] {
+        assert!(asks(Some(length)).await.unwrap().is_none(), "{length}");
+    }
+    let refused = asks(Some(MAX_BODY_BYTES)).await.unwrap_err();
+    assert_eq!(refused.status(), StatusCode::TOO_MANY_REQUESTS);
+    held.pop();
+    assert!(asks(None).await.unwrap().is_some());
 }

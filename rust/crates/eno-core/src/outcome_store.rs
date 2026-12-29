@@ -135,12 +135,12 @@ pub async fn purge_profile_sessions(
 /// Deletes sessions older than [`OUTCOME_RETENTION_WEEKS`] and says how many. Zero where the tables do not exist.
 ///
 /// ⛔ Not behind the switch that turns the recording off, or rows would outlive the stated time.
-pub async fn purge_expired_outcome_sessions(db: &Db) -> Result<u64, DbError> {
+pub async fn purge_expired_outcome_sessions(e: impl PgExecutor<'_>) -> Result<u64, DbError> {
     let done = sqlx::query(
         "DELETE FROM outcome_session WHERE started_at < now() - make_interval(weeks => $1)",
     )
     .bind(OUTCOME_RETENTION_WEEKS)
-    .execute(db.one_write())
+    .execute(e)
     .await
     .map_err(DbError::from);
     match done {

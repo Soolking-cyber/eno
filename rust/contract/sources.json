@@ -1794,5 +1794,58 @@
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
    "src/lib/translate.ts": "f3b9962fb727620b"
   }
+ },
+ "/api/cron/price-stats": {
+  "rust": "rust/crates/eno-listings/src/routes/cron_price_stats.rs",
+  "files": {
+   "src/app/api/cron/price-stats/route.ts": "25591c3d93bd0783",
+   "src/lib/api/dry-run.ts": "d3a8dd596b10a6a9",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/price-fallback.ts": "e1db1971afb65d09",
+   "src/lib/price-stat.ts": "f3506400d1147140"
+  }
+ },
+ "/api/cron/school-proof-retention": {
+  "rust": "rust/crates/eno-schools/src/routes/cron_school_proof_retention.rs",
+  "files": {
+   "src/app/api/cron/school-proof-retention/route.ts": "ac9f2d8e7f752b80",
+   "src/lib/api/dry-run.ts": "d3a8dd596b10a6a9",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/schools/constants.ts": "ca5c345f1a5a6bab",
+   "src/lib/schools/employment.ts": "839408e5b4094e71"
+  }
+ },
+ "/api/cron/teacher-draft-retention": {
+  "rust": "rust/crates/eno-teachers/src/routes/cron_teacher_draft_retention.rs",
+  "files": {
+   "src/app/api/cron/teacher-draft-retention/route.ts": "878ebad983d1ad61",
+   "src/lib/api/dry-run.ts": "d3a8dd596b10a6a9",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
+   "src/lib/outcome-store.ts": "bdd0556e35990274",
+   "src/lib/sign-in-record.ts": "87f90ffbc7c62364",
+   "src/lib/teachers/draft.ts": "75c2012c7abdea9d",
+   "src/lib/teachers/zalo.ts": "35289d2e5de5b123"
+  }
+ },
+ "/api/cron/video-gc": {
+  "rust": "rust/crates/eno-listings/src/routes/cron_video_gc.rs",
+  "files": {
+   "src/app/api/cron/video-gc/route.ts": "a0a9cbcead35859b",
+   "src/lib/api/dry-run.ts": "d3a8dd596b10a6a9",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/core/media.ts": "6cffa209a4167459"
+  }
+ },
+ "/api/cron/warm-translations": {
+  "rust": "rust/crates/eno-ai/src/routes/cron_warm_translations.rs",
+  "files": {
+   "src/app/api/cron/warm-translations/route.ts": "c83b233ae826a8af",
+   "src/lib/api/dry-run.ts": "d3a8dd596b10a6a9",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/i18n/placeholders.ts": "ba7c25921ffa1b57",
+   "src/lib/translate.ts": "f3b9962fb727620b"
+  }
  }
 }

@@ -1,4 +1,5 @@
 use std::{
+    convert::Infallible,
     ops::{Deref, DerefMut},
     time::Duration,
 };
@@ -80,6 +81,18 @@ impl DerefMut for Tx<'_> {
     }
 }
 
+/// How a rehearsal ends: always as an error, which is what rolls it back.
+enum Rehearsed<T, E> {
+    Ended(Result<T, E>),
+    Broken(DbError),
+}
+
+impl<T, E> From<DbError> for Rehearsed<T, E> {
+    fn from(error: DbError) -> Self {
+        Self::Broken(error)
+    }
+}
+
 impl Db {
     /// Runs `body` in a transaction of at most five seconds: `Ok` commits, `Err` rolls back.
     ///
@@ -102,6 +115,25 @@ impl Db {
         let db = self.clone();
         self.run_to_end(async move { db.run_transaction(options, body).await })
             .await
+    }
+
+    /// What `body` answers when nothing of it stays: a transaction that is always rolled back.
+    ///
+    /// Everything in it is one transaction, also what the real run does in several.
+    pub async fn rehearse<T, E, F>(&self, options: TxOptions, body: F) -> Result<T, E>
+    where
+        F: for<'t> FnOnce(&'t mut Tx<'_>) -> BoxFuture<'t, Result<T, E>> + Send + 'static,
+        T: Send + 'static,
+        E: From<DbError> + Send + 'static,
+    {
+        let run = self.transaction_with(options, move |tx| {
+            Box::pin(async move { Err::<Infallible, _>(Rehearsed::Ended(body(tx).await)) })
+        });
+        match run.await {
+            Ok(never) => match never {},
+            Err(Rehearsed::Ended(answer)) => answer,
+            Err(Rehearsed::Broken(error)) => Err(error.into()),
+        }
     }
 
     async fn run_transaction<T, E, F>(&self, options: TxOptions, body: F) -> Result<T, E>

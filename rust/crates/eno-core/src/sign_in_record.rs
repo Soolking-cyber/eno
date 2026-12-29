@@ -22,6 +22,7 @@ use eno_db::DbTime;
 use js_compat::date::time_clip;
 use serde::Serialize;
 use serde_json::Value;
+use sqlx::PgExecutor;
 use time::OffsetDateTime;
 use uuid::Uuid;
 
@@ -248,19 +249,12 @@ impl SignInRecord {
 ///
 /// # Errors
 /// Also when the table is missing: that must never look like an empty day.
-pub async fn sweep_sign_in_records(db: &Db) -> Result<u64, DbError> {
-    sqlx::query(
-        "UPDATE public.sign_in_record r SET ended_seen_at = now()
-         WHERE r.ended_seen_at IS NULL AND NOT EXISTS (SELECT 1 FROM auth.sessions s WHERE s.id = r.session_id)",
-    )
-    .execute(db.one_write())
-    .await?;
-    let deleted = sqlx::query(
-        "DELETE FROM public.sign_in_record WHERE ended_seen_at < now() - interval '400 days'",
-    )
-    .execute(db.one_write())
-    .await?;
-    Ok(deleted.rows_affected())
+pub async fn sweep_sign_in_records(e: impl PgExecutor<'_>) -> Result<u64, DbError> {
+    // The login reads neither the record nor the sessions: scripts/rust-login-timers.sql.
+    let gone: i64 = sqlx::query_scalar("SELECT sweep_sign_in_records()")
+        .fetch_one(e)
+        .await?;
+    Ok(gone.unsigned_abs())
 }
 
 /// A person's own records, for the export of their data.
