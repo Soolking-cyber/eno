@@ -45,6 +45,11 @@ pub enum Column {
     SearchText,
     /// The same column, as an expression that has no index.
     SearchTextOfRow,
+    /// [`Column::Title`], [`Column::TitleVi`] and [`Column::Model`] in lower case, where a sub-select has them: `ILIKE` makes them so once for
+    /// each of its patterns.
+    TitleLower,
+    TitleViLower,
+    ModelLower,
     BrandSlug,
     Model,
     MarketPosition,
@@ -140,6 +145,15 @@ pub enum OrderColumn {
 }
 
 impl Column {
+    /// Has the text in lower case.
+    #[must_use]
+    pub const fn is_lower(self) -> bool {
+        matches!(
+            self,
+            Self::TitleLower | Self::TitleViLower | Self::ModelLower
+        )
+    }
+
     /// Its name in `"Listing"`.
     #[must_use]
     pub const fn as_str(self) -> &'static str {
@@ -165,6 +179,9 @@ impl Column {
             Self::Lng => "lng",
             Self::BuildingKey => "buildingKey",
             Self::SearchText | Self::SearchTextOfRow => "searchText",
+            Self::TitleLower => "titleLower",
+            Self::TitleViLower => "titleViLower",
+            Self::ModelLower => "modelLower",
             Self::BrandSlug => "brandSlug",
             Self::Model => "model",
             Self::MarketPosition => "marketPosition",
@@ -299,13 +316,13 @@ impl Test {
             Self::In(values) => return push_list(sql, values, " = ANY(", " IN ("),
             Self::NotIn(values) => return push_list(sql, values, " <> ALL(", " NOT IN ("),
             Self::Contains { text, any_case } => {
-                return push_like(sql, format!("%{text}%"), *any_case);
+                return push_like(sql, column, format!("%{text}%"), *any_case);
             }
             Self::StartsWith { text, any_case } => {
-                return push_like(sql, format!("{text}%"), *any_case);
+                return push_like(sql, column, format!("{text}%"), *any_case);
             }
             Self::EndsWith { text, any_case } => {
-                return push_like(sql, format!("%{text}"), *any_case);
+                return push_like(sql, column, format!("%{text}"), *any_case);
             }
             Self::Equals(value) => (" = ", value),
             Self::Differs(value) => (" <> ", value),
@@ -340,7 +357,12 @@ fn push_list(
     sql.push(")");
 }
 
-fn push_like(sql: &mut QueryBuilder<Postgres>, pattern: String, any_case: bool) {
+fn push_like(sql: &mut QueryBuilder<Postgres>, column: Column, pattern: String, any_case: bool) {
+    if column.is_lower() {
+        // What Postgres does for `ILIKE` in UTF-8.
+        sql.push(" LIKE lower(").push_bind(pattern).push(")");
+        return;
+    }
     sql.push(if any_case { " ILIKE " } else { " LIKE " });
     sql.push_bind(pattern);
 }

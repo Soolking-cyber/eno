@@ -1,6 +1,7 @@
 //! The reads of `"Listing"` over a [`ListingWhere`], on Postgres: what the rankers, the feed's window, the counts, the rental stock and the
 //! `noindex` rule left open as traits.
 
+use std::collections::BTreeSet;
 use std::sync::Arc;
 
 use eno_base::listing_where::{ListingOrder, ListingWhere, push_order};
@@ -12,7 +13,7 @@ use eno_db::{BoxFuture, Db, DbErrorKind, DbTime, float15};
 use js_compat::url::Query;
 
 use super::{FeedError, FeedOptions, Feeds, Tag};
-use crate::common_words::{WordReads, read_from_rows, walked};
+use crate::common_words::{Way, WordReads, read_from_rows, read_lowered, walked};
 use crate::facet_counts::{FacetSource, Group, read_categories, read_count, read_groups};
 use crate::feed_diversity::{
     self, Diversifiable, GOODS_CATEGORY_SLUGS, GOODS_SEAT_ROWS, SHARED_SEAT_SELLERS,
@@ -23,6 +24,7 @@ use crate::keyword_rank::{RANK_COLUMNS, RANK_FROM, RankRow, RankSource};
 use crate::price_histogram::PriceGroup;
 use crate::ranked_page::PageSource;
 use crate::rental_journey_stock::StockSource;
+use crate::routes::search_suggest::{WALKED, columns_of, push_rows};
 use crate::semantic_rank::{SCORE_COLUMNS, ScoreRow, SemanticSource};
 use crate::serialize::{CardRow, LISTING_FROM};
 use crate::stale_noindex::Departures;
@@ -66,6 +68,62 @@ fn select_page(
     sql
 }
 
+/// ` FROM (…) l`: the live rows as they come in `order`, as many as whoever reads them asks for. `filter` is what they are read for; `OFFSET 0`
+/// keeps it out of the choice of the index.
+fn push_live(
+    sql: &mut QueryBuilder<Postgres>,
+    filter: &ListingWhere,
+    order: &[ListingOrder],
+    more: &[&'static str],
+) {
+    let mut columns: BTreeSet<_> = more.iter().copied().collect();
+    columns.extend(["id", "verified", "status"]);
+    columns.extend(order.iter().map(|by| by.column.as_str()));
+    columns_of(filter, &mut columns);
+    push_rows(sql, &columns);
+    push_order(sql, "l", order);
+    sql.push(" OFFSET 0) l");
+}
+
+/// [`select_page`] of a filter that asks for live rows, walked to in their order.
+fn walk_page(
+    columns: &str,
+    from: &str,
+    r#where: ListingWhere,
+    order: &[ListingOrder],
+    skip: usize,
+    take: usize,
+) -> QueryBuilder<Postgres> {
+    let r#where = read_lowered(r#where);
+    let mut sql = QueryBuilder::new(format!(
+        "SELECT {columns} FROM {from} WHERE l.id IN (SELECT l.id"
+    ));
+    push_live(&mut sql, &r#where, order, &[]);
+    sql.push(" WHERE ");
+    r#where.push_sql(&mut sql, "l");
+    push_order(&mut sql, "l", order);
+    sql.push(" LIMIT ").push_bind(row_count(take));
+    sql.push(" OFFSET ").push_bind(row_count(skip)).push(")");
+    push_order(&mut sql, "l", order);
+    sql
+}
+
+/// The candidates of a filter that asks for live rows, walked to in their order.
+fn walk_ranks(
+    r#where: ListingWhere,
+    order: &[ListingOrder],
+    take: usize,
+) -> QueryBuilder<Postgres> {
+    let r#where = read_lowered(r#where);
+    let mut sql = QueryBuilder::new(format!("SELECT {RANK_COLUMNS}"));
+    push_live(&mut sql, &r#where, order, &WALKED);
+    sql.push(r#" JOIN "Category" c ON c.id = l."categoryId" WHERE "#);
+    r#where.push_sql(&mut sql, "l");
+    push_order(&mut sql, "l", order);
+    sql.push(" LIMIT ").push_bind(row_count(take));
+    sql
+}
+
 /// The table alone.
 const LISTING: &str = r#""Listing" l"#;
 
@@ -85,13 +143,20 @@ impl ListingDb {
     }
 
     /// [`WordReads::suited`]
-    pub async fn suited(&self, r#where: ListingWhere, first: Option<usize>) -> ListingWhere {
+    ///
+    /// # Errors
+    /// The database's.
+    pub async fn suited(
+        &self,
+        r#where: ListingWhere,
+        first: Option<usize>,
+    ) -> Result<ListingWhere, ScopeError> {
         self.words.suited(r#where, first).await
     }
 
     /// `findFirst({ where, select: { id: true } })`: is there one?
     pub(super) async fn any(&self, r#where: &ListingWhere) -> Result<bool, FeedError> {
-        let r#where = self.suited(r#where.clone(), Some(1)).await;
+        let r#where = self.suited(r#where.clone(), Some(1)).await?;
         let mut sql = select("l.id", LISTING, &r#where);
         sql.push(" LIMIT 1");
         let id: Option<String> = sql.build_query_scalar().fetch_optional(&self.db).await?;
@@ -99,7 +164,7 @@ impl ListingDb {
     }
 
     pub(super) async fn count_all(&self, r#where: &ListingWhere) -> Result<i64, FeedError> {
-        let r#where = self.suited(r#where.clone(), None).await;
+        let r#where = self.suited(r#where.clone(), None).await?;
         Ok(read_count(&self.db, |sql| r#where.push_sql(sql, "")).await?)
     }
 
@@ -108,7 +173,7 @@ impl ListingDb {
         r#where: &ListingWhere,
     ) -> Result<Arc<[(String, i64)]>, FeedError> {
         let by = ["subcategorySlug"];
-        let r#where = self.suited(r#where.clone(), None).await;
+        let r#where = self.suited(r#where.clone(), None).await?;
         let groups = read_groups(&self.db, &by, &[], |sql| r#where.push_sql(sql, "")).await?;
         let named = groups.into_iter().filter_map(|group| {
             let slug = group.keys.into_iter().next().flatten()?;
@@ -122,7 +187,7 @@ impl ListingDb {
     /// # Errors
     /// The database's.
     pub async fn prices(&self, r#where: &ListingWhere) -> Result<Vec<PriceGroup>, FeedError> {
-        let r#where = self.suited(r#where.clone(), None).await;
+        let r#where = self.suited(r#where.clone(), None).await?;
         let mut sql = select("l.price, count(*)", LISTING, &r#where);
         sql.push(" GROUP BY l.price ORDER BY l.price");
         let groups: Vec<(f64, i64)> = sql.build_query_as().fetch_all(&self.db).await?;
@@ -155,8 +220,16 @@ impl ListingDb {
         take: usize,
     ) -> Result<Vec<CardRow>, FeedError> {
         let first = walked(order, skip.saturating_add(take));
-        let r#where = self.suited(r#where.clone(), first).await;
-        let mut sql = select_page(self.cards, LISTING_FROM, &r#where, order, skip, take);
+        let r#where = r#where.clone();
+        let (cards, from) = (self.cards, LISTING_FROM);
+        let mut sql = match self.words.way(&r#where, first).await? {
+            Way::Index => select_page(cards, from, &r#where, order, skip, take),
+            Way::Rows => {
+                let r#where = read_from_rows(r#where);
+                select_page(cards, from, &r#where, order, skip, take)
+            }
+            Way::Walk => walk_page(cards, from, r#where, order, skip, take),
+        };
         Ok(sql.build_query_as().fetch_all(&self.db).await?)
     }
 }
@@ -201,8 +274,14 @@ impl RankSource for ListingDb {
         take: usize,
     ) -> BoxFuture<'a, Result<Vec<RankRow>, FeedError>> {
         Box::pin(async move {
-            let where_ = self.suited(where_, walked(order, take)).await;
-            let mut sql = select_page(RANK_COLUMNS, RANK_FROM, &where_, order, 0, take);
+            let mut sql = match self.words.way(&where_, walked(order, take)).await? {
+                Way::Index => select_page(RANK_COLUMNS, RANK_FROM, &where_, order, 0, take),
+                Way::Rows => {
+                    let where_ = read_from_rows(where_);
+                    select_page(RANK_COLUMNS, RANK_FROM, &where_, order, 0, take)
+                }
+                Way::Walk => walk_ranks(where_, order, take),
+            };
             Ok(sql.build_query_as().fetch_all(&self.db).await?)
         })
     }
@@ -347,7 +426,7 @@ impl FeedSource for ListingDb {
         take: usize,
     ) -> BoxFuture<'_, Result<Vec<SellerRank>, FeedError>> {
         Box::pin(async move {
-            let where_ = self.suited(where_, None).await;
+            let where_ = self.suited(where_, None).await?;
             let mut sql = select(r#"l."sellerId", max(l."rankScore")"#, LISTING, &where_);
             sql.push(
                 r#" GROUP BY l."sellerId" ORDER BY max(l."rankScore") DESC, l."sellerId" DESC LIMIT "#,
@@ -359,7 +438,7 @@ impl FeedSource for ListingDb {
 
     fn best_rank(&self, where_: ListingWhere) -> BoxFuture<'_, Result<Option<f64>, FeedError>> {
         Box::pin(async move {
-            let where_ = self.suited(where_, None).await;
+            let where_ = self.suited(where_, None).await?;
             // `+ 0`: of a few shops' rows, not down the order of all ranks until one of theirs comes.
             let mut sql = select(r#"max(l."rankScore" + 0)"#, LISTING, &where_);
             Ok(sql.build_query_scalar().fetch_one(&self.db).await?)
@@ -385,7 +464,7 @@ impl Departures for ListingDb {
     fn count(&self, where_: ListingWhere, take: i64) -> BoxFuture<'_, Result<i64, FeedError>> {
         Box::pin(async move {
             let first = usize::try_from(take).ok();
-            let where_ = self.suited(where_, first).await;
+            let where_ = self.suited(where_, first).await?;
             let mut sql = QueryBuilder::new("SELECT count(*) FROM (");
             sql.push(r#"SELECT 1 FROM "Listing" l WHERE "#);
             where_.push_sql(&mut sql, "l");
@@ -419,7 +498,7 @@ impl StockSource for ListingDb {
 
     fn cheapest(&self, where_: ListingWhere) -> BoxFuture<'_, Result<Option<f64>, FeedError>> {
         Box::pin(async move {
-            let where_ = self.suited(where_, None).await;
+            let where_ = self.suited(where_, None).await?;
             let mut sql = select("min(l.price)", LISTING, &where_);
             let price: Option<f64> = sql.build_query_scalar().fetch_one(&self.db).await?;
             Ok(price.map(float15))
@@ -473,7 +552,7 @@ impl FacetSource for RequestFeeds {
     ) -> BoxFuture<'_, Result<Vec<Group>, ScopeError>> {
         Box::pin(async move {
             let listings = self.feeds.listings();
-            let (db, where_) = (&listings.db, listings.suited(where_, None).await);
+            let (db, where_) = (&listings.db, listings.suited(where_, None).await?);
             Ok(read_groups(db, by, &present, |sql| where_.push_sql(sql, "")).await?)
         })
     }
@@ -481,7 +560,7 @@ impl FacetSource for RequestFeeds {
     fn count(&self, where_: ListingWhere) -> BoxFuture<'_, Result<i64, ScopeError>> {
         Box::pin(async move {
             let listings = self.feeds.listings();
-            let (db, where_) = (&listings.db, listings.suited(where_, None).await);
+            let (db, where_) = (&listings.db, listings.suited(where_, None).await?);
             Ok(read_count(db, |sql| where_.push_sql(sql, "")).await?)
         })
     }

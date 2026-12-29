@@ -159,8 +159,6 @@ select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "pr
   # /api/listings: which notice the mark of a checked identity on a teacher's card was agreed to under, by which the card shows it or not; and
   # what two of its ranges and their counts filter by.
   "identityMarkNotice", "engineCc", "salaryM"]
-# POST /api/listings/{id}/view adds one. No other column of a listing can be changed by this login.
-update = ["views"]
 
 # /api/v1/analytics/listings and the tool of the same name: how often each day a listing was seen and its seller contacted.
 [tables.ListingDailyStat]
@@ -193,9 +191,12 @@ select = ["id", "slug", "name", "normalized", "status",
 # /api/listings: the one paid ad of a first page, and what an advertiser's own card shows. Not who paid, how much, or a review's reasons.
 [tables.ListingAd]
 select = ["id", "listingId", "creativeId", "status", "startsAt", "endsAt"]
+select_if = "(status = 'active'::text)"
 
 [tables.AdCreative]
 select = ["id", "status", "advertiserName", "headline", "body", "imageUrl", "clickUrl", "reviewModel"]
+# ⚠️ Whoever asks here whether a picture is still in use sees only these: `is_still_referenced` refuses under this login.
+select_if = "(status = 'approved'::text)"
 
 # Price bands, worked out by the nightly job.
 [tables.PriceStat]

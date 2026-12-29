@@ -285,7 +285,7 @@ pub struct Candidates(pub Db);
 /// What a row has beside [`RANK_COLUMNS`].
 const MORE_COLUMNS: &str = r#", l.price, l.currency, l."priceUnit", l.location, l.images, l."listingType", l."affiliateUrl""#;
 /// The same, `RANK_COLUMNS`' own and what joins, limits and orders, as columns of `"Listing"`.
-const WALKED: [&str; 20] = [
+pub(crate) const WALKED: [&str; 20] = [
     "id",
     "sellerId",
     "title",
@@ -308,6 +308,13 @@ const WALKED: [&str; 20] = [
     "status",
 ];
 
+/// The titles, and each in lower case.
+pub(crate) const LOWERED: [(Column, Column); 3] = [
+    (Column::Title, Column::TitleLower),
+    (Column::TitleVi, Column::TitleViLower),
+    (Column::Model, Column::ModelLower),
+];
+
 /// How many rows are looked at to learn how common a word is. All a rare word loses, and most unfinished ones are rare.
 pub(crate) const SAMPLE: usize = 150;
 /// They stand behind so many others: the head of the list is often one shop's goods and says little about the rest.
@@ -317,7 +324,7 @@ const COMMON: i64 = 8;
 /// How far to walk for a common word: it can be common in the texts and rare in the titles.
 const FAR: usize = 3_000;
 
-fn columns_of(filter: &ListingWhere, out: &mut BTreeSet<&'static str>) {
+pub(crate) fn columns_of(filter: &ListingWhere, out: &mut BTreeSet<&'static str>) {
     match filter {
         ListingWhere::And(parts) | ListingWhere::Or(parts) => {
             parts.iter().for_each(|part| columns_of(part, out));
@@ -378,13 +385,17 @@ pub(crate) fn push_sampled(q: &mut QueryBuilder<Postgres>, filters: &[&ListingWh
 }
 
 /// ` FROM (`: these columns of the live rows, not yet in an order.
-fn push_rows(q: &mut QueryBuilder<Postgres>, columns: &BTreeSet<&'static str>) {
+pub(crate) fn push_rows(q: &mut QueryBuilder<Postgres>, columns: &BTreeSet<&'static str>) {
     for (at, column) in columns.iter().copied().enumerate() {
-        q.push(if at == 0 {
-            " FROM (SELECT l.\""
-        } else {
-            ", l.\""
-        });
+        q.push(if at == 0 { " FROM (SELECT " } else { ", " });
+        match LOWERED.iter().find(|(_, lower)| lower.as_str() == column) {
+            Some((of, _)) => {
+                q.push("lower(l.\"").push(of.as_str()).push("\") AS \"");
+            }
+            None => {
+                q.push("l.\"");
+            }
+        }
         q.push(column).push("\"");
     }
     q.push(r#" FROM "Listing" l WHERE l.verified AND l.status = 'active'"#);

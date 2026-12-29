@@ -51,11 +51,12 @@ fn ad_key(url: &str) -> Option<&str> {
 /// `%`, `_` and `\` keep their meaning in LIKE, as Prisma leaves them: a false match only ever keeps a file.
 ///
 /// # Errors
-/// The database's. ⛔ That is "unknown", never "nobody".
+/// The database's, or a login under row security asks for the picture of an advertisement. ⛔ That is "unknown", never "nobody".
 pub async fn is_still_referenced(cx: &Cx, url: &str) -> Result<bool, Error> {
     if let Some(key) = ad_key(url) {
-        let held: bool = sqlx::query_scalar(
-            r#"SELECT EXISTS (SELECT 1 FROM "AdCreative" WHERE "imageUrl" LIKE '%/listings/' || $1 || '%' AND "status" <> 'removed')"#,
+        let (held, partly): (bool, bool) = sqlx::query_as(
+            r#"SELECT EXISTS (SELECT 1 FROM "AdCreative" WHERE "imageUrl" LIKE '%/listings/' || $1 || '%' AND "status" <> 'removed'),
+                      row_security_active('"AdCreative"')"#,
         )
         .bind(key)
         .fetch_one(&cx.db)
@@ -63,6 +64,11 @@ pub async fn is_still_referenced(cx: &Cx, url: &str) -> Result<bool, Error> {
         .map_err(DbError::from)?;
         if held {
             return Ok(true);
+        }
+        if partly {
+            return Err(Error::Other(
+                "this login does not see every advertisement, so it cannot tell whether a picture is in use".to_owned(),
+            ));
         }
     }
     let held = sqlx::query_scalar(

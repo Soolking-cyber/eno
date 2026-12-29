@@ -147,7 +147,7 @@ async fn filters(
     // The building pins count their own units; the map asks for them here when those pins could not be read.
     let outside = (p.get("towers") != Some("0")).then(outside_towers);
     let all = ListingWhere::And(found.into_iter().chain(outside).collect());
-    Ok(vec![feeds.listings().suited(all, None).await])
+    Ok(vec![feeds.listings().suited(all, None).await?])
 }
 
 /// `scopedListingWhere({ AND: [...filters, ...more] })`

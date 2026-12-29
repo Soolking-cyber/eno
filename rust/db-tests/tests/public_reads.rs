@@ -7,7 +7,10 @@ mod common;
 
 use std::{
     io::Read,
-    sync::atomic::{AtomicU16, Ordering},
+    sync::{
+        Arc,
+        atomic::{AtomicU16, Ordering},
+    },
     time::{Duration, Instant},
 };
 
@@ -16,7 +19,11 @@ use axum::{
     body::{Body, to_bytes},
     http::{Request, header},
 };
+use eno_bridge::Bridge;
+use eno_core::cx::{Config, Cx, Error};
 use eno_db::{Db, DbConfig};
+use eno_fetch::Fetch;
+use eno_trust::storage_purge::is_still_referenced;
 use sqlx::{AssertSqlSafe, Connection, Executor};
 use tower::ServiceExt;
 
@@ -387,7 +394,16 @@ async fn every_address_answers_with_the_rights_of_the_file() {
     dear_reads_leave_room_and_end(&app, &db).await;
     each_right_of_the_feed_is_needed().await;
     places_and_listing_files(&app).await;
+
+    // The login gets this right together with the switch of the counter.
+    let mut owner = common::owner().await;
+    let given = r#"GRANT UPDATE (views) ON "Listing" TO eno_rust;
+        CREATE POLICY l1_views ON "Listing" FOR UPDATE TO eno_rust USING (true)"#;
+    owner.execute(given).await.expect("grant");
     a_view_is_counted_once(&app).await;
+    let taken =
+        r#"DROP POLICY l1_views ON "Listing"; REVOKE UPDATE (views) ON "Listing" FROM eno_rust"#;
+    owner.execute(taken).await.expect("revoke");
 }
 
 async fn views_of(id: &str) -> (i32, bool) {
@@ -611,6 +627,32 @@ const WITH_ADS: [(&str, &str); 5] = [
     ("/api/brands", r#""slug":"l1-brand""#),
 ];
 
+/// What was refused or has ended is out of reach. So the login cannot tell whether nobody uses a picture any more, and says so.
+async fn only_shown_ads_are_seen() {
+    let db = Db::open(&DbConfig::new(&common::url("eno_rust")).expect("url")).expect("db");
+    let seen: (Vec<String>, Vec<String>) = sqlx::query_as(
+        r#"SELECT ARRAY(SELECT id FROM "AdCreative" WHERE id LIKE 'l1-%'),
+                  ARRAY(SELECT id FROM "ListingAd" WHERE id LIKE 'l1-ad-e%' OR id = 'l1-ad')"#,
+    )
+    .fetch_one(&db)
+    .await
+    .expect("ads");
+    assert_eq!(
+        seen,
+        (vec!["l1-creative".to_owned()], vec!["l1-ad".to_owned()])
+    );
+    let cx = Cx {
+        db,
+        fetch: Fetch::public().expect("fetch"),
+        bridge: Bridge::new("http://127.0.0.1:1", &"s".repeat(32)).expect("bridge"),
+        storage: None,
+        config: Arc::new(Config::new([])),
+    };
+    let picture = "https://db.example.test/storage/v1/object/public/listings/ads/refused.webp";
+    let answer = is_still_referenced(&cx, picture).await;
+    assert!(matches!(answer, Err(Error::Other(_))), "{answer:?}");
+}
+
 async fn each_right_of_the_feed_is_needed() {
     let mut owner = common::owner().await;
     for sql in [
@@ -627,12 +669,19 @@ async fn each_right_of_the_feed_is_needed() {
              'n', 'p', id, 'f', id, '1', 's', '{}', now()
              FROM (VALUES ('l1-ad', 'l1-open-2', NULL), ('l1-ad-2', NULL, 'l1-creative'), ('l1-ad-desk', 'l1-desk', NULL),
                ('l1-ad-draft', 'l1-draft', NULL)) v (id, listing, creative)"#,
+        r#"INSERT INTO "AdCreative" SELECT r.* FROM "AdCreative" c,
+             jsonb_populate_record(c, '{"id":"l1-refused","status":"rejected","imageUrl":"https://db.example.test/listings/ads/refused.webp"}') r
+            WHERE c.id = 'l1-creative'"#,
+        r#"INSERT INTO "ListingAd" SELECT r.* FROM "ListingAd" a,
+             jsonb_populate_record(a, '{"id":"l1-ad-ended","status":"ended","paymentId":"l1-ended","authNonce":"l1-ended"}') r
+            WHERE a.id = 'l1-ad-2'"#,
     ] {
         owner
             .execute(sql)
             .await
             .unwrap_or_else(|error| panic!("{error}: {sql}"));
     }
+    only_shown_ads_are_seen().await;
     // A new server each time: one that has asked remembers its ads.
     let answers = async || {
         let (app, _) = server();
