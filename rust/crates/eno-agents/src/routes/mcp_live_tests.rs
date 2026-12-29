@@ -229,7 +229,7 @@ fn deps_of(cx: &Cx) -> Arc<McpDeps<NoPhoto>> {
         ads: AdCtx {
             reviewer: Arc::new(AdReviewer::new(cx.clone(), None, NoPhoto, translator)),
             stats: Arc::new(AdStats::new(cx.db.clone())),
-            urls: eno_ads::review_jev::OfferUrls {},
+            urls: eno_ads::review_jev::OfferUrls::from_config(&cx.config).unwrap(),
             cx: cx.clone(),
         },
     })

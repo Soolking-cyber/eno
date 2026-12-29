@@ -104,6 +104,13 @@ pub struct Account {
     pub last_seen_at: Option<DbTime>,
 }
 
+/// A person and the session they ask with, as the functions of `scripts/rust-login-teachers.sql` want them.
+#[derive(Clone, Copy, Debug)]
+pub struct Own {
+    pub id: Uuid,
+    pub session: Option<Uuid>,
+}
+
 /// It names a person.
 impl std::fmt::Debug for Account {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
@@ -688,9 +695,7 @@ impl Caller {
         let Ok(user) = self.user(self.bearer.as_deref()).await else {
             return Ok(None);
         };
-        // The auth server has just said yes to this token, spaces around it or not, so what it names is the person's session.
-        let token = self.token(self.bearer.as_deref().map(str::trim)).await;
-        let session = token.and_then(|token| session_id(&token.payload));
+        let session = self.session_id().await;
         let Some(account) = account_of(&self.cx.db, user.id, session).await? else {
             self.made_by_next(user.id).await?;
             return Ok(account_of(&self.cx.db, user.id, session).await?);
@@ -703,6 +708,14 @@ impl Caller {
             self.note_visit(account.id, now).await;
         }
         Ok(Some(account))
+    }
+
+    /// The session of the token, for a function of the database that wants it beside the person. ⛔ Only after [`Caller::account`] or
+    /// [`Caller::profile_id`] has named that
+    /// person: the auth server has said yes to this token then, spaces around it or not. Here nobody checks it.
+    pub async fn session_id(&self) -> Option<Uuid> {
+        let token = self.token(self.bearer.as_deref().map(str::trim)).await;
+        token.and_then(|token| session_id(&token.payload))
     }
 
     async fn note_visit(&self, person: Uuid, now: i64) {

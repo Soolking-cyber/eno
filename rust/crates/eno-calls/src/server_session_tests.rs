@@ -8,47 +8,6 @@ use eno_db::{
 use super::*;
 use crate::protocol::parse_event;
 
-/// ⛔ Until `shared:lib/calls/server#1` writes `server_events`: the four functions this file calls there. Then this module goes, and with it
-/// the two `cfg` lines above the imports.
-pub(super) mod stand_ins {
-    use super::*;
-    use crate::protocol::ServerEvent;
-
-    pub(crate) fn ring_topic(person: &str) -> String {
-        format!("ring:{person}")
-    }
-
-    pub(crate) fn call_topic(conversation: &str) -> String {
-        format!("call:{conversation}")
-    }
-
-    pub(crate) fn box_event(call: &str, payload: Payload) -> Result<ServerEvent, ParseError> {
-        let mut random = [0; 16];
-        getrandom::fill(&mut random).unwrap();
-        let event = CallEvent {
-            call_id: call.to_owned(),
-            idempotency_key: format!("box-{}", uuid::Builder::from_random_bytes(random).as_uuid()),
-            tab_id: "box".to_owned(),
-            neg_id: None,
-            payload,
-        };
-        parse_event(&serde_json::to_value(event).unwrap())
-    }
-
-    pub(crate) async fn broadcast<E: Serialize>(
-        tx: &mut Tx<'_>,
-        topic: &str,
-        event: &E,
-    ) -> Result<(), DbError> {
-        sqlx::query("SELECT public.broadcast_call_event($1, 'call_event', $2::text::jsonb)")
-            .bind(topic)
-            .bind(json::stringify(event).unwrap())
-            .execute(&mut **tx)
-            .await?;
-        Ok(())
-    }
-}
-
 /// `oracle/session.ts` records them: a line of settings, then one scenario a line, each step with a word for its answer and a hash of the
 /// whole answer and every row it left.
 const CASES: &str = include_str!("../tests/fixtures/shared-lib_calls_server-2-cases.jsonl");
@@ -543,7 +502,8 @@ async fn an_event_that_is_not_to_be_relayed_is_an_error() {
         reason: CallEndReason::Hangup,
     };
     for payload in [hang_up, Payload::Cancel] {
-        let mut event = stand_ins::box_event(&call_id.to_string(), payload).unwrap();
+        let mut event = box_event(&call_id.to_string(), Payload::Cancel).unwrap();
+        event.payload = payload;
         event.tab_id = "tab-a".to_owned();
         assert!(
             relay_client_event(&cx, call_id, caller, event)

@@ -1370,6 +1370,71 @@
    "src/lib/user-blocks.ts": "8ee304bd440258d4"
   }
  },
+ "/api/upload": {
+  "rust": "rust/crates/eno-account/src/routes/upload.rs",
+  "files": {
+   "src/app/api/upload/route.ts": "58fd315edc5500aa",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/ai-guard.ts": "f02359d919b6571d",
+   "src/lib/ai/claude-first.ts": "4c4579b71548ff16",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/core/media.ts": "6cffa209a4167459",
+   "src/lib/core/video-owner.ts": "bb5e3d46707f26ce",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/gemini-model.ts": "90ddd5f8a6b52c63",
+   "src/lib/gemini.ts": "9d30664d87b02ac2",
+   "src/lib/image-owner.ts": "1e01bcc8c662f364",
+   "src/lib/listing-image.ts": "d1522bd5b5faa104",
+   "src/lib/listing-photo-check.ts": "6f78e01881479856",
+   "src/lib/listing-photo-desk.ts": "932771a23d0df412",
+   "src/lib/listing-photo-hooks.ts": "ac2b7a51a8b4c1ab",
+   "src/lib/listing-photo-refusal.ts": "4c7e2ad245b84c2b",
+   "src/lib/listing-photo-verdict.ts": "fbee18b4160d6da1",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/review-seat-accounts.ts": "b07ba35b6f40e054",
+   "src/lib/sharp-lazy.ts": "93517ce3f8cf4f6c",
+   "src/lib/supabase-admin.ts": "4ee8feaa6d4a5ad4",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/trips/dm-thread.ts": "ec02478dd6de40a6",
+   "src/lib/visa-shop.ts": "a456a1e1975a1e7b"
+  }
+ },
+ "/api/upload/video/sign": {
+  "rust": "rust/crates/eno-account/src/routes/upload_video_sign.rs",
+  "files": {
+   "src/app/api/upload/video/sign/route.ts": "3496aaee40a0498d",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/core/media.ts": "6cffa209a4167459",
+   "src/lib/core/video-owner.ts": "bb5e3d46707f26ce",
+   "src/lib/enforcement-machine.ts": "12a85b2c7eb2b36b",
+   "src/lib/enforcement.ts": "9bb2f7b11d2effff",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/supabase-admin.ts": "4ee8feaa6d4a5ad4",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/upload/video/complete": {
+  "rust": "rust/crates/eno-account/src/routes/upload_video_complete.rs",
+  "files": {
+   "src/app/api/upload/video/complete/route.ts": "dd5e2e69b31b6f6f",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/core/media.ts": "6cffa209a4167459",
+   "src/lib/core/video-owner.ts": "bb5e3d46707f26ce",
+   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
+   "src/lib/supabase-admin.ts": "4ee8feaa6d4a5ad4",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
  "/api/notifications/read": {
   "rust": "rust/crates/eno-account/src/routes/notifications_read.rs",
   "files": {
@@ -1710,69 +1775,246 @@
    "src/lib/vehicle-rental-listing.ts": "9eb31dc223f4b25b"
   }
  },
- "/api/upload": {
-  "rust": "rust/crates/eno-account/src/routes/upload.rs",
+ "/ask": {
+  "rust": "rust/crates/eno-agents/src/routes/ask.rs",
   "files": {
-   "src/app/api/upload/route.ts": "58fd315edc5500aa",
-   "src/lib/admin.ts": "4a689c85d6862327",
-   "src/lib/ai-guard.ts": "f02359d919b6571d",
-   "src/lib/ai/claude-first.ts": "4c4579b71548ff16",
-   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
-   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/app/[lang]/listings/[id]/(pdp)/get-listing.ts": "b7525e1256de7367",
+   "src/app/api/listings/feed-payload.ts": "84242d7b8fedc9fd",
+   "src/app/api/listings/feed-query.ts": "25dc76f80a716503",
+   "src/app/api/mcp/search/tools.ts": "22b66b98b989e30b",
+   "src/app/ask/route.ts": "dd21e63fb90a912b",
+   "src/lib/affiliate-commission.ts": "a2cb30f0e47c5b3a",
+   "src/lib/agent-search-intent.ts": "a9db1b7ddd17e1bd",
    "src/lib/client-ip.ts": "e54ba15f6bb97b52",
-   "src/lib/core/media.ts": "6cffa209a4167459",
-   "src/lib/core/video-owner.ts": "bb5e3d46707f26ce",
+   "src/lib/detect-lang.ts": "ceb5498076f42a7b",
    "src/lib/edition-scope.ts": "99e7af32e51b7a84",
    "src/lib/edition.ts": "a5a4253092b68304",
-   "src/lib/gemini-model.ts": "90ddd5f8a6b52c63",
-   "src/lib/gemini.ts": "9d30664d87b02ac2",
-   "src/lib/image-owner.ts": "1e01bcc8c662f364",
-   "src/lib/listing-image.ts": "d1522bd5b5faa104",
-   "src/lib/listing-photo-check.ts": "6f78e01881479856",
-   "src/lib/listing-photo-desk.ts": "932771a23d0df412",
-   "src/lib/listing-photo-hooks.ts": "ac2b7a51a8b4c1ab",
-   "src/lib/listing-photo-refusal.ts": "4c7e2ad245b84c2b",
-   "src/lib/listing-photo-verdict.ts": "fbee18b4160d6da1",
-   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
-   "src/lib/review-seat-accounts.ts": "b07ba35b6f40e054",
-   "src/lib/sharp-lazy.ts": "93517ce3f8cf4f6c",
-   "src/lib/supabase-admin.ts": "4ee8feaa6d4a5ad4",
+   "src/lib/eno-run-sellers.ts": "c55f93cf206d0cc6",
+   "src/lib/goplus-listing.ts": "5ffb0a9880f3b229",
+   "src/lib/mcp/apps.ts": "5dfe59e2eda53847",
+   "src/lib/nlweb.ts": "41451e2a1a218b2a",
+   "src/lib/price-unit.ts": "ceb0a3ad89cdbef9",
+   "src/lib/rental-facts.ts": "804d95c9c8817860",
+   "src/lib/search-match.ts": "e0c4c047b910648c",
+   "src/lib/search-synonyms.ts": "688ada52efe1bdb6",
+   "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
+   "src/lib/strip-md.ts": "da9fa9cd293d1f66",
+   "src/lib/vehicle-rental-listing.ts": "9eb31dc223f4b25b"
+  }
+ },
+ "/api/schools/state": {
+  "rust": "rust/crates/eno-schools/src/routes/state.rs",
+  "files": {
+   "src/app/api/schools/state/route.ts": "626532615d5487aa",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/schools/constants.ts": "ca5c345f1a5a6bab",
+   "src/lib/schools/queries.ts": "b28c676bc20fc1b3",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/schools/suggest": {
+  "rust": "rust/crates/eno-schools/src/routes/suggest.rs",
+  "files": {
+   "src/app/api/schools/suggest/route.ts": "ec6abd6b847d3d90",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/publish-guard.ts": "e38d8c84b42f130f",
+   "src/lib/schools/constants.ts": "ca5c345f1a5a6bab",
+   "src/lib/schools/job-match.ts": "d6b5c71df1a8c22f",
+   "src/lib/schools/suggest.ts": "f29c5cf5a5dac39d",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/schools/{id}/review": {
+  "rust": "rust/crates/eno-schools/src/routes/id_review.rs",
+  "files": {
+   "src/app/api/schools/[id]/review/route.ts": "8b940ab017cb2ba5",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/schools/constants.ts": "ca5c345f1a5a6bab",
+   "src/lib/schools/queries.ts": "b28c676bc20fc1b3",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/schools/{id}/vote": {
+  "rust": "rust/crates/eno-schools/src/routes/id_vote.rs",
+  "files": {
+   "src/app/api/schools/[id]/vote/route.ts": "d23b999c0acedb9c",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/schools/constants.ts": "ca5c345f1a5a6bab",
+   "src/lib/schools/queries.ts": "b28c676bc20fc1b3",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/schools/{id}/complaint": {
+  "rust": "rust/crates/eno-schools/src/routes/id_complaint.rs",
+  "files": {
+   "src/app/api/schools/[id]/complaint/route.ts": "48081339811b7c86",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/schools/reviews/{id}/vote": {
+  "rust": "rust/crates/eno-schools/src/routes/reviews_id_vote.rs",
+  "files": {
+   "src/app/api/schools/reviews/[id]/vote/route.ts": "9578b8e1970854f0",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/schools/constants.ts": "ca5c345f1a5a6bab",
+   "src/lib/schools/queries.ts": "b28c676bc20fc1b3",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/schools/reviews/{id}/report": {
+  "rust": "rust/crates/eno-schools/src/routes/reviews_id_report.rs",
+  "files": {
+   "src/app/api/schools/reviews/[id]/report/route.ts": "3e8875b1a9561ae6",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/schools/constants.ts": "ca5c345f1a5a6bab",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/teachers/me/check-in": {
+  "rust": "rust/crates/eno-teachers/src/routes/me_check_in.rs",
+  "files": {
+   "src/app/api/teachers/me/check-in/route.ts": "4a32c1b10dd19547",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
    "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
-   "src/lib/trips/dm-thread.ts": "ec02478dd6de40a6",
-   "src/lib/visa-shop.ts": "a456a1e1975a1e7b"
+   "src/lib/teachers/check-in.ts": "0b2ac1a12e0238d8"
   }
  },
- "/api/upload/video/sign": {
-  "rust": "rust/crates/eno-account/src/routes/upload_video_sign.rs",
+ "/api/teachers/me/draft": {
+  "rust": "rust/crates/eno-teachers/src/routes/me_draft.rs",
   "files": {
-   "src/app/api/upload/video/sign/route.ts": "3496aaee40a0498d",
+   "src/app/api/teachers/me/draft/route.ts": "ee38172767ca0dc6",
    "src/lib/admin.ts": "4a689c85d6862327",
    "src/lib/api/handler.ts": "ad1e69812ab57b9a",
    "src/lib/auth-policy.ts": "cceb80b368927c71",
-   "src/lib/core/media.ts": "6cffa209a4167459",
-   "src/lib/core/video-owner.ts": "bb5e3d46707f26ce",
-   "src/lib/enforcement-machine.ts": "12a85b2c7eb2b36b",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/teachers/draft.ts": "75c2012c7abdea9d",
+   "src/lib/teachers/profile.ts": "9f28a16bfc3e7168"
+  }
+ },
+ "/api/teachers/me/cover-zalo": {
+  "rust": "rust/crates/eno-teachers/src/routes/me_cover_zalo.rs",
+  "files": {
+   "src/app/api/teachers/me/cover-zalo/route.ts": "6200aa162da99b58",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/teachers/zalo-rules.ts": "48ada4a1807f8583",
+   "src/lib/teachers/zalo.ts": "35289d2e5de5b123"
+  }
+ },
+ "/api/teachers/me/job-dms": {
+  "rust": "rust/crates/eno-teachers/src/routes/me_job_dms.rs",
+  "files": {
+   "src/app/api/teachers/me/job-dms/route.ts": "268217714416a261",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/teachers/job-dms/consent.ts": "3b249564d5e4d911",
+   "src/lib/teachers/job-dms/constants.ts": "b2dbf11086b0ba2f"
+  }
+ },
+ "/api/teachers/contact": {
+  "rust": "rust/crates/eno-teachers/src/routes/contact.rs",
+  "files": {
+   "src/app/api/teachers/contact/route.ts": "3665ef6eb44577db",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
    "src/lib/enforcement.ts": "9bb2f7b11d2effff",
-   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
-   "src/lib/supabase-admin.ts": "4ee8feaa6d4a5ad4",
+   "src/lib/review-seat-accounts.ts": "b07ba35b6f40e054",
    "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
-   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/teachers/share.ts": "1303eb47d189d93a",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
   }
  },
- "/api/upload/video/complete": {
-  "rust": "rust/crates/eno-account/src/routes/upload_video_complete.rs",
+ "/api/teachers/video-share": {
+  "rust": "rust/crates/eno-teachers/src/routes/video_share.rs",
   "files": {
-   "src/app/api/upload/video/complete/route.ts": "dd5e2e69b31b6f6f",
+   "src/app/api/teachers/video-share/route.ts": "fe4ad28d4e3e16f6",
    "src/lib/admin.ts": "4a689c85d6862327",
    "src/lib/api/handler.ts": "ad1e69812ab57b9a",
    "src/lib/auth-policy.ts": "cceb80b368927c71",
-   "src/lib/core/media.ts": "6cffa209a4167459",
-   "src/lib/core/video-owner.ts": "bb5e3d46707f26ce",
-   "src/lib/ratelimit.ts": "74d19a9d29ac6347",
-   "src/lib/supabase-admin.ts": "4ee8feaa6d4a5ad4",
+   "src/lib/enforcement.ts": "9bb2f7b11d2effff",
+   "src/lib/review-seat-accounts.ts": "b07ba35b6f40e054",
    "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
-   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/teachers/share.ts": "1303eb47d189d93a",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/teachers/cv": {
+  "rust": "rust/crates/eno-teachers/src/routes/cv.rs",
+  "files": {
+   "src/app/api/teachers/cv/route.ts": "d5639df6e9f8f569",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/enforcement.ts": "9bb2f7b11d2effff",
+   "src/lib/review-seat-accounts.ts": "b07ba35b6f40e054",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/teachers/cv-store.ts": "98e085e841ed0d44",
+   "src/lib/teachers/share.ts": "1303eb47d189d93a",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/teachers/video": {
+  "rust": "rust/crates/eno-teachers/src/routes/video.rs",
+  "files": {
+   "src/app/api/teachers/video/route.ts": "7d1310b240da93a3",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/enforcement.ts": "9bb2f7b11d2effff",
+   "src/lib/review-seat-accounts.ts": "b07ba35b6f40e054",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/teachers/share.ts": "1303eb47d189d93a",
+   "src/lib/teachers/video-store.ts": "e3a3ba6fe5bb2da4",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/teachers/me/video": {
+  "rust": "rust/crates/eno-teachers/src/routes/me_video.rs",
+  "files": {
+   "src/app/api/teachers/me/video/route.ts": "e913c24d7ea187a4",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/teachers/video-store.ts": "e3a3ba6fe5bb2da4"
   }
  },
  "/api/csp-report": {

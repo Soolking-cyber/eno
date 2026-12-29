@@ -1,0 +1,31 @@
+{"n":0,"dry":"{\"ok\":true,\"dryRun\":true,\"eligible\":0,\"wouldInvite\":0}","run":"{\"ok\":true,\"invited\":0}"}
+{"n":1,"dry":"{\"ok\":true,\"dryRun\":true,\"eligible\":1,\"wouldInvite\":1}","run":"{\"ok\":true,\"invited\":1}"}
+{"n":199,"dry":"{\"ok\":true,\"dryRun\":true,\"eligible\":199,\"wouldInvite\":199}","run":"{\"ok\":true,\"invited\":199}"}
+{"n":200,"dry":"{\"ok\":true,\"dryRun\":true,\"eligible\":200,\"wouldInvite\":200}","run":"{\"ok\":true,\"invited\":200}"}
+{"n":201,"dry":"{\"ok\":true,\"dryRun\":true,\"eligible\":201,\"wouldInvite\":200}","run":"{\"ok\":true,\"invited\":201}"}
+{"n":123456,"dry":"{\"ok\":true,\"dryRun\":true,\"eligible\":123456,\"wouldInvite\":200}","run":"{\"ok\":true,\"invited\":123456}"}
+{"n":2147483647,"dry":"{\"ok\":true,\"dryRun\":true,\"eligible\":2147483647,\"wouldInvite\":200}","run":"{\"ok\":true,\"invited\":2147483647}"}
+{"env":{},"excluded":["support@eno.forum","support@eno.forum","support@eno.forum"]}
+{"env":{"ADMIN_EMAILS":" Boss@Example.com , ops@example.com","RENTAL_CHECK_OPERATOR_EMAIL":"Rentals@Example.com","JOBS_DESK_OPERATOR_EMAIL":"jobs@example.com"},"excluded":["boss@example.com","ops@example.com","support@eno.forum","rentals@example.com","jobs@example.com"]}
+{"env":{"ADMIN_EMAILS":""},"excluded":["support@eno.forum","support@eno.forum","support@eno.forum"]}
+{"env":{"ADMIN_EMAILS":" , ,"},"excluded":["support@eno.forum","support@eno.forum","support@eno.forum"]}
+{"env":{"ADMIN_EMAILS":"a@x.test,A@x.test"},"excluded":["a@x.test","a@x.test","support@eno.forum","support@eno.forum","support@eno.forum"]}
+{"env":{"HIDDEN_DESK_OWNER_EMAILS":""},"excluded":["support@eno.forum","support@eno.forum"]}
+{"env":{"HIDDEN_DESK_OWNER_EMAILS":" "},"excluded":["support@eno.forum","support@eno.forum"]}
+{"env":{"HIDDEN_DESK_OWNER_EMAILS":","},"excluded":["support@eno.forum","support@eno.forum"]}
+{"env":{"HIDDEN_DESK_OWNER_EMAILS":"B@x.test, a@x.test ,b@X.test"},"excluded":["b@x.test","a@x.test","support@eno.forum","support@eno.forum"]}
+{"env":{"HIDDEN_DESK_OWNER_EMAILS":"","VISA_SHOP_OWNER_EMAIL":"v@x.test"},"excluded":["support@eno.forum","support@eno.forum"]}
+{"env":{"VISA_SHOP_OWNER_EMAIL":"V@x.test"},"excluded":["v@x.test","support@eno.forum","support@eno.forum","support@eno.forum"]}
+{"env":{"TRIP_DESK_OWNER_EMAIL":"T@x.test, V@x.test","VISA_SHOP_OWNER_EMAIL":"v@x.test,w@x.test"},"excluded":["v@x.test","w@x.test","t@x.test","support@eno.forum","support@eno.forum"]}
+{"env":{"VISA_SHOP_OWNER_EMAIL":"","TRIP_DESK_OWNER_EMAIL":","},"excluded":["support@eno.forum","support@eno.forum","support@eno.forum"]}
+{"env":{"VISA_SHOP_OWNER_EMAIL":" ","TRIP_DESK_OWNER_EMAIL":" "},"excluded":["support@eno.forum","support@eno.forum"]}
+{"env":{"RENTAL_CHECK_OPERATOR_EMAIL":" "},"excluded":["support@eno.forum"]}
+{"env":{"RENTAL_CHECK_OPERATOR_EMAIL":"","JOBS_DESK_OPERATOR_EMAIL":""},"excluded":["support@eno.forum","support@eno.forum","support@eno.forum"]}
+{"env":{"RENTAL_CHECK_OPERATOR_EMAIL":" Rent@X.test\t"},"excluded":["support@eno.forum","rent@x.test","rent@x.test"]}
+{"env":{"RENTAL_CHECK_OPERATOR_EMAIL":"r@x.test","JOBS_DESK_OPERATOR_EMAIL":""},"excluded":["support@eno.forum","r@x.test","r@x.test"]}
+{"env":{"JOBS_DESK_OPERATOR_EMAIL":" "},"excluded":["support@eno.forum","support@eno.forum"]}
+{"env":{"JOBS_DESK_OPERATOR_EMAIL":" ","RENTAL_CHECK_OPERATOR_EMAIL":" ","HIDDEN_DESK_OWNER_EMAILS":""},"excluded":[]}
+{"env":{"JOBS_DESK_OPERATOR_EMAIL":" Jobs@x.test﻿"},"excluded":["support@eno.forum","support@eno.forum","jobs@x.test"]}
+{"env":{"RENTAL_CHECK_OPERATOR_EMAIL":"one@x.test,two@x.test"},"excluded":["support@eno.forum","one@x.test,two@x.test","one@x.test,two@x.test"]}
+{"env":{"ADMIN_EMAILS":"İx@x.test,ΑΣ@x.test, ẞ@x.test ","HIDDEN_DESK_OWNER_EMAILS":"ĐỖ@x.test","RENTAL_CHECK_OPERATOR_EMAIL":"ΟΔΟΣ","JOBS_DESK_OPERATOR_EMAIL":"ﬀ@X.TEST"},"excluded":["i̇x@x.test","ας@x.test","ß@x.test","đỗ@x.test","οδος","ﬀ@x.test"]}
+{"env":{"ADMIN_EMAILS":"a@x.test","HIDDEN_DESK_OWNER_EMAILS":"a@x.test","RENTAL_CHECK_OPERATOR_EMAIL":"a@x.test","JOBS_DESK_OPERATOR_EMAIL":"a@x.test"},"excluded":["a@x.test","a@x.test","a@x.test","a@x.test"]}

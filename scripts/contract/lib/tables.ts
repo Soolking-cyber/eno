@@ -482,6 +482,29 @@ async function mtJobRules() {
   }
 }
 
+/** What the tutor is told and must answer for one turn (eno-classroom: tutor_ai.rs). The rules are not exported: they are read off the question it makes. */
+async function classroomTutor() {
+  const { tutorAsk, TUTOR_INSTRUCTION, TUTOR_JSON_SCHEMA } = await import('../../../src/lib/classroom/tutor-ai')
+  const c = (o: Record<string, unknown>) => tutorAsk({
+    avatarName: 'Anna', persona: '', level: 'A2', band: 'adult', strictness: 'balanced', focusNote: '',
+    plan: { brief: '', focus: { goals: [], focusWords: [], recycle: [], drill: [] } }, workingOn: [], history: [],
+    learnerText: '', secondsLeft: 300, drillLeft: [], pace: { now: 'natural', slower: true, faster: true }, ...o,
+  } as Parameters<typeof tutorAsk>[0])
+  const line = (o: Record<string, unknown>, i: number) => c(o).contents[0].parts[0].text!.split('\n')[i]!
+  const each = (keys: string[], make: (k: string) => string) => Object.fromEntries(keys.map((k) => [k, make(k)]))
+  const bands = ['child-young', 'child', 'teen', 'adult']
+  return {
+    note: 'What the tutor is told and must answer for one turn (eno-classroom: tutor_ai.rs).',
+    instruction: TUTOR_INSTRUCTION,
+    bandRule: each(bands, (band) => line({ band }, 1)),
+    strictnessRule: each(['soft', 'balanced', 'strict'], (strictness) => line({ strictness }, 2)),
+    supportRule: { beginner: line({ level: 'A1' }, 4), asked: line({ level: 'B1' }, 4) },
+    paceWords: each(['slowest', 'gentle', 'natural', 'quick'], (now) => /^VOICE PACE: your voice is (.*)\. Possible: /.exec(line({ pace: { now, slower: true, faster: true } }, 5))![1]!),
+    schema: c({}).schema,
+    jsonSchema: TUTOR_JSON_SCHEMA,
+  }
+}
+
 /** What the model is told and must answer for a session's report, and the ready-made avatars (eno-classroom: feedback_ai.rs, library_avatars.rs). */
 async function classroomReport() {
   const { feedbackAsk } = await import('../../../src/lib/classroom/feedback-ai')
@@ -494,6 +517,12 @@ async function classroomReport() {
     schema: ask.schema,
     avatars: LIBRARY_AVATARS,
   }
+}
+
+/** What the two models are told and must answer for a room a teacher uploads (eno-classroom: backgrounds_upload.rs). */
+async function classroomRoomCheck() {
+  const m = await priv(import('../../../src/lib/classroom/backgrounds-upload'))
+  return { instruction: m.ROOM_CHECK_INSTRUCTION, ask: m.__contract.ASK, schema: m.ROOM_CHECK_SCHEMA }
 }
 
 /** The word lists and patterns of the advertising screen, as the classifier holds them. */
@@ -685,11 +714,42 @@ async function jobDmsInvite() {
   return { title: INVITE_TITLE, body: INVITE_BODY }
 }
 
+/** The words of the one-time "Zalo for urgent cover" invite (eno-teachers: zalo_invite_copy.rs); `{name}` is " <first name>" or nothing. */
+async function zaloInvite() {
+  const { ZALO_INVITE_TITLE: title, ZALO_INVITE_CHAT_BODY: chatBody, ZALO_INVITE_BELL_BODY: bellBody, composeCoverZaloInvite } = await import('../../../src/lib/teachers/zalo-invite-copy')
+  const message = (first: boolean) => composeCoverZaloInvite({ firstName: 'Zqz', first }).replace('Hi Zqz,', 'Hi{name},')
+  return { title, chatBody, bellBody, first: message(true), later: message(false) }
+}
+
 /** What an ad's picture is judged by (eno-ads: creative_review.rs). Its hash is part of the key of every stored review. */
 function adReview() {
   const written = /\nexport const AD_IMAGE_RULES = (`[^`$]*`)\n/.exec(readFileSync(`${ROOT}/src/lib/ads/creative-review.ts`, 'utf8'))?.[1]
   if (!written) throw new Error('src/lib/ads/creative-review.ts: AD_IMAGE_RULES is not one plain template any more')
   return { imageRules: new Function(`return ${written}`)() as string }
+}
+
+/**
+ * The ads of a shop's own (eno-ads): what the review asks, why it refuses, and every fixed text of the offer and of its payment request, with the
+ * site's address left open. The questions' hash is part of the key of every stored review, so the order of their keys counts too.
+ */
+async function adOfferWords() {
+  const { AD_QUESTIONS, JEV_STATE_VERSION, adReviewKey } = await import('../../../src/lib/ads/review-jev')
+  const { REVIEW_REASONS } = await import('../../../src/lib/ads/review-reasons')
+  const { db } = await import('../../../src/lib/db') as unknown as { db: Record<string, unknown> }
+  // The offer counts the listings, and the feed's filter asks for the desk's shop first: here there are no listings.
+  const none = { groupBy: async () => [], findMany: async () => [], findUnique: async () => null, count: async () => 0 }
+  const tables = ['listing', 'category', 'listingAd', 'seller']
+  for (const t of tables) db[t] = none
+  db.seller = { findMany: async () => [{ id: 'desk' }] }
+  const { adOffer, adPaymentRequired, SITE_ORIGIN } = await import('../../../src/lib/ads/offer')
+  const { audience: _none, ...offer } = await adOffer(null)
+  for (const t of tables) delete db[t]
+  const asked = (transport: 'http' | 'mcp') => {
+    const { resource, extensions } = adPaymentRequired({ network: '', networkLabel: '', payTo: '', facilitatorUrl: '', cdp: null, adPriceAtomic: '1', asset: '', extra: { name: '', version: '' } }, transport)
+    return { resource, extensions }
+  }
+  const words = { stateVersion: JEV_STATE_VERSION, reviewKey: adReviewKey('{GEMINI}'), questions: AD_QUESTIONS, reasons: REVIEW_REASONS, offer, asked: { http: asked('http'), mcp: asked('mcp') } }
+  return JSON.parse(JSON.stringify(words).replaceAll(SITE_ORIGIN, '{SITE_ORIGIN}')) as unknown
 }
 
 /** What the author of removed content is told (eno-messages: reported_content.rs). */
@@ -805,13 +865,18 @@ export async function tables(): Promise<Record<string, unknown>> {
     'ai-review-prompt.json': aiReviewPrompt(),
     'concierge-guards.json': await conciergeGuards(),
     'ad-review.json': adReview(),
+    'ad-offer.json': await adOfferWords(),
     'job-dms-invite.json': await jobDmsInvite(),
+    'zalo-invite.json': await zaloInvite(),
+    'trustpilot-invite.json': (await import('../../../src/lib/trustpilot-invite')).TRUSTPILOT_INVITE,
     'reported-content.json': await reportedContent(),
     'district-words.json': await districtWords(),
     'job-listing.json': await jobListing(),
     'llms-txt.json': await llmsTxt(),
     'mt-job.json': await mtJobRules(),
     'classroom-report.json': await classroomReport(),
+    'classroom-tutor.json': await classroomTutor(),
+    'classroom-room-check.json': await classroomRoomCheck(),
     'haga-partner.json': await hagaPartner(),
     'ad-banned.json': await adBanned(),
     'admin-macros.json': await adminMacros(),

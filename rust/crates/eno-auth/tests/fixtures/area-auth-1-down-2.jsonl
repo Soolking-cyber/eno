@@ -1,0 +1,377 @@
+{"words":["https%3A%2F%2Feno.vn%2Fauth%2Fcallback%3Fhandoff%3Dnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-_9Z","&code_challenge=CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC&code_challenge_method=s256","https://sb.example.test/auth/v1/authorize?provider=google&redirect_to=","nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-_9Z","CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC","sssssssssssssssssssssssssssssssssssssssssss","\"origin\":\"https://eno.vn\",\"cf-connecting-ip\":\"203.0.113.","\"cache\":\"no-store, no-cache, must-revalidate\",\"pragma\":\"no-cache\"","{\"status\":400,\"body\":\"{\\\"error\\\":\\\"bad_url","[\"POST\",\"/api/auth/","eyJ"],"empty":"TRUNCATE rl_window, rl_cooldown, kv_store, auth_handoff","rows":"SELECT json_build_object('limits', (SELECT coalesce(json_agg(json_build_array(name, key, n) ORDER BY name, key), '[]') FROM (SELECT name, key, sum(count)::int AS n FROM rl_window GROUP BY 1, 2) w),\n 'cooldown', (SELECT coalesce(json_agg(json_build_array(name, key, n, until > now()) ORDER BY name, key), '[]') FROM rl_cooldown),\n 'kv', (SELECT coalesce(json_agg(json_build_array(key, value, round(extract(epoch FROM expires_at - now()) / 60)::int) ORDER BY key), '[]') FROM kv_store),\n 'handoff', (SELECT coalesce(json_agg(json_build_array(left(nonce_hash, 6), auth_url, code, pair_hmac IS NOT NULL, left(browser_hash, 6), round(extract(epoch FROM pair_expires - now()) / 60)::int, attempts, state, round(extract(epoch FROM created_at - now()) / 60)::int, round(extract(epoch FROM expires_at - now()) / 60)::int) ORDER BY nonce_hash), '[]') FROM auth_handoff))::text AS t"}
+{"run":"apple ios,web-test vn.eno.app","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"ios,web-test","APPLE_SIWA_BUNDLE_ID":"vn.eno.app"}}
+{"ask":~9~apple/nonce",{~6~93"},{"x":65537}],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{~6~94"},""],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"run":"apple ios,web-test   ","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":"ios,web-test","APPLE_SIWA_BUNDLE_ID":"  "}}
+{"ask":~9~apple/nonce",{~6~95"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~96"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple  IOS , x null","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":" IOS , x"}}
+{"ask":~9~apple/nonce",{~6~97"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~98"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"apple  IOS , x vn.eno.app","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":" IOS , x","APPLE_SIWA_BUNDLE_ID":"vn.eno.app"}}
+{"ask":~9~apple/nonce",{~6~99"},{"x":65537}],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"ask":~9~apple/nonce",{~6~100"},""],"out":{"status":200,"body":"{\"nonce\":\"<hash>\"}","cache":"private, no-store, max-age=0","cookie":"eno_apple_nonce=<raw>; Path=/api/auth/apple; Expires=<then>; Max-Age=600; Secure; HttpOnly; SameSite=strict"}}
+{"run":"apple  IOS , x   ","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","NEXT_PUBLIC_APPLE_SIGNIN":" IOS , x","APPLE_SIWA_BUNDLE_ID":"  "}}
+{"ask":~9~apple/nonce",{~6~101"},{"x":65537}],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"ask":~9~apple/nonce",{~6~102"},""],"out":{"status":503,"body":"{\"error\":\"not_configured\"}"}}
+{"run":"config","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":["GET","/api/auth/native-config",{}],"out":{"status":200,"body":"{\"url\":\"https://sb.example.test\",\"anonKey\":\"k\"}","cache":"public, max-age=300, s-maxage=300"}}
+{"run":"config","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":["GET","/api/auth/native-config",{}],"out":{"status":503,"body":"{\"error\":\"auth_not_configured\"}","cache":"no-store"}}
+{"run":"config","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":["GET","/api/auth/native-config",{}],"out":{"status":503,"body":"{\"error\":\"auth_not_configured\"}","cache":"no-store"}}
+{"run":"config","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":["GET","/api/auth/native-config",{}],"out":{"status":503,"body":"{\"error\":\"auth_not_configured\"}","cache":"no-store"}}
+{"run":"config","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":" \"x\"/é ","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":" k\n","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":["GET","/api/auth/native-config",{}],"out":{"status":200,"body":"{\"url\":\" \\\"x\\\"/é \",\"anonKey\":\" k\\n\"}","cache":"public, max-age=300, s-maxage=300"}}
+{"run":"cookies","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/claim",{~6~103","cookie":"eno_handoff=~3~"},""],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~104","cookie":"eno_handoff=~3~"},"{\"pair\":\"x\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{~6~105","cookie":"eno_handoff=a; eno_handoff=~3~"},""],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~106","cookie":"eno_handoff=a; eno_handoff=~3~"},"{\"pair\":\"x\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{~6~107","cookie":"eno_handoff=~3~; eno_handoff=a"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~108","cookie":"eno_handoff=~3~; eno_handoff=a"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~109","cookie":"eno_handoff=~3~; eno_handoff=%zz"},""],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~110","cookie":"eno_handoff=~3~; eno_handoff=%zz"},"{\"pair\":\"x\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{~6~111","cookie":"eno_handoff=~3~; eno_handoff"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~112","cookie":"eno_handoff=~3~; eno_handoff"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~113","cookie":"a=1;eno_handoff=~3~;b"},""],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~114","cookie":"a=1;eno_handoff=~3~;b"},"{\"pair\":\"x\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{~6~115","cookie":"a=1;   eno_handoff=~3~"},""],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~116","cookie":"a=1;   eno_handoff=~3~"},"{\"pair\":\"x\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{~6~117","cookie":" eno_handoff=~3~"},""],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~118","cookie":" eno_handoff=~3~"},"{\"pair\":\"x\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{~6~119","cookie":"eno_handoff=%6ennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-_9Z"},""],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~120","cookie":"eno_handoff=%6ennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-_9Z"},"{\"pair\":\"x\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{~6~121","cookie":"eno_handoff=\"~3~\""},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~122","cookie":"eno_handoff=\"~3~\""},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~123","cookie":"Eno_handoff=~3~"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~124","cookie":"Eno_handoff=~3~"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~125","cookie":"eno_handoff =~3~"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~126","cookie":"eno_handoff =~3~"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~127","cookie":"eno_handoff= ~3~"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~128","cookie":"eno_handoff= ~3~"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~129","cookie":"eno_handoff=~3~="},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~130","cookie":"eno_handoff=~3~="},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~131","cookie":"eno_handoff=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-_9Z"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~132","cookie":"eno_handoff=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-_9Z"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~133","cookie":"eno_handoff="},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~134","cookie":"eno_handoff="},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~135","cookie":"eno_handoff"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~136","cookie":"eno_handoff"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~137","cookie":";;"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~138","cookie":";;"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~139","cookie":"eno_handoff=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"},""],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~140","cookie":"eno_handoff=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"},"{\"pair\":\"x\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/claim",{~6~141","cookie":"eno_handoff=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~142","cookie":"eno_handoff=nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~143","cookie":"eno_handoff=~3~%0A"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~144","cookie":"eno_handoff=~3~%0A"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/claim",{~6~145","cookie":"x=~3~"},""],"out":{"status":200,"body":"{\"state\":\"gone\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~146","cookie":"x=~3~"},"{\"pair\":\"x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"run":"consent","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/consent",{~6~147","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},""],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~148","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~149","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"nonce=1"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~150","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"﻿"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~151","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"[1,]"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~152","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"null"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{~6~153","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"5"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~154","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"\"nonce\""],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~155","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"[]"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~156","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~157","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":null}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~158","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"﻿{}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~159","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"true"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~160","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},{"x":65537}],"out":{"status":413,"body":"{\"error\":\"payload_too_large\"}",~7~}}
+{"ask":~9~handoff/consent",{~6~161","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":5}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~162","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":[\"~3~\"]}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~163","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":\"nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\"}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~164","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":\"~3~\\n\"}"],"out":{"status":400,"body":"{\"ok\":false}",~7~}}
+{"ask":~9~handoff/consent",{~6~165"},"{\"nonce\":\"~3~\",\"agreed\":true}"],"out":{"status":403,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/consent",{~6~166","cookie":"eno_handoff_br_3a2e0b9c6654=short"},"{\"nonce\":\"~3~\",\"agreed\":true}"],"out":{"status":403,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/consent",{~6~167","cookie":"eno_handoff_br_3a2e0b9c6654=~5~; eno_handoff_br_3a2e0b9c6654=x"},"{\"nonce\":\"~3~\",\"agreed\":true}"],"out":{"status":403,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/consent",{~6~168","cookie":"eno_handoff_br_3a2e0b9c6654=%~5~"},"{\"nonce\":\"~3~\",\"agreed\":true}"],"out":{"status":403,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/consent",{~6~169","cookie":"eno_handoff=~3~"},"{\"nonce\":\"~3~\",\"agreed\":true}"],"out":{"status":403,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/consent",{~6~170","cookie":"eno_handoff_br_6950df196270=~5~"},"{\"nonce\":\"~3~\",\"agreed\":true}"],"out":{"status":403,"body":"{\"ok\":false,\"reason\":\"gone\"}",~7~}}
+{"ask":~9~handoff/consent",{~6~171","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":\"~3~\",\"agreed\":true,\"browserSecret\":\"~5~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{~6~172","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":\"~3~\",\"agreed\":false,\"browserSecret\":\"~5~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{~6~173","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":\"~3~\",\"agreed\":\"true\",\"browserSecret\":\"~5~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{~6~174","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":\"~3~\",\"agreed\":1,\"browserSecret\":\"~5~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{~6~175","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":\"~3~\",\"agreed\":null,\"browserSecret\":\"~5~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/consent",{~6~176","cookie":"eno_handoff_br_3a2e0b9c6654=~5~"},"{\"nonce\":\"~3~\",\"browserSecret\":\"~5~\"}"],"out":{"status":500,"body":""}}
+{"run":"redeem","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/redeem",{~6~177","cookie":"eno_handoff=~3~"},""],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~178","cookie":"eno_handoff=~3~"},"{"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~179","cookie":"eno_handoff=~3~"},"nonce=1"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~180","cookie":"eno_handoff=~3~"},"﻿"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~181","cookie":"eno_handoff=~3~"},"[1,]"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~182","cookie":"eno_handoff=~3~"},"null"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~183","cookie":"eno_handoff=~3~"},"5"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~184","cookie":"eno_handoff=~3~"},"\"nonce\""],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~185","cookie":"eno_handoff=~3~"},"[]"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~186","cookie":"eno_handoff=~3~"},"{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~187","cookie":"eno_handoff=~3~"},"{\"nonce\":null}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~188","cookie":"eno_handoff=~3~"},"﻿{}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~189","cookie":"eno_handoff=~3~"},"true"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~190","cookie":"eno_handoff=~3~"},{"x":65537}],"out":{"status":413,"body":"{\"error\":\"payload_too_large\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~191","cookie":"eno_handoff=~3~"},"{\"pair\":5}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~192","cookie":"eno_handoff=~3~"},"{\"pair\":null}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~193","cookie":"eno_handoff=~3~"},"{\"pair\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/redeem",{~6~194","cookie":"eno_handoff=~3~"},"{\"pair\":\"😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀x\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~195","cookie":"eno_handoff=~3~"},"{\"pair\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}"],"out":{"status":200,"body":"{\"ok\":false,\"reason\":\"wrong\"}",~7~}}
+{"ask":~9~handoff/redeem",{~6~196","cookie":"eno_handoff=~3~"},"{\"pair\":\"\"}"],"out":{"status":500,"body":""}}
+{"run":"open","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{~6~197"},""],"out":{"status":400,"body":"{\"error\":\"bad_body\"}"}}
+{"ask":~9~handoff/open",{~6~198"},"{"],"out":{"status":400,"body":"{\"error\":\"bad_body\"}"}}
+{"ask":~9~handoff/open",{~6~199"},"nonce=1"],"out":{"status":400,"body":"{\"error\":\"bad_body\"}"}}
+{"ask":~9~handoff/open",{~6~200"},"﻿"],"out":{"status":400,"body":"{\"error\":\"bad_body\"}"}}
+{"ask":~9~handoff/open",{~6~201"},"[1,]"],"out":{"status":400,"body":"{\"error\":\"bad_body\"}"}}
+{"ask":~9~handoff/open",{~6~202"},"null"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~203"},"5"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~204"},"\"nonce\""],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~205"},"[]"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~206"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~207"},"{\"nonce\":null}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~208"},"﻿{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~209"},"true"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~210"},{"x":65537}],"out":{"status":413,"body":"{\"error\":\"payload_too_large\"}"}}
+{"ask":~9~handoff/open",{~6~211"},"{\"nonce\":\"~3~\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~212"},"{\"authUrl\":\"https://x\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~213"},"{\"nonce\":\"~3~\",\"authUrl\":5}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~214"},"{\"nonce\":\"short\",\"authUrl\":\"https://x\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~handoff/open",{~6~215"},"{\"nonce\":\"~3~\",\"authUrl\":\"\"}"],"out":~8~\"}"}}
+{"run":"url","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":["GET","/api/auth/handoff/url",{}],"out":{"status":200,"body":"{\"ready\":false}","cache":"no-store"}}
+{"ask":["GET","/api/auth/handoff/url?h=",{}],"out":{"status":200,"body":"{\"ready\":false}","cache":"no-store"}}
+{"ask":["GET","/api/auth/handoff/url?h=short",{}],"out":{"status":200,"body":"{\"ready\":false}","cache":"no-store"}}
+{"ask":["GET","/api/auth/handoff/url?h=~3~",{}],"out":{"status":500,"body":""}}
+{"ask":["GET","/api/auth/handoff/url?h=x&h=~3~",{}],"out":{"status":200,"body":"{\"ready\":false}","cache":"no-store"}}
+{"ask":["GET","/api/auth/handoff/url?h=~3~&h=x",{}],"out":{"status":500,"body":""}}
+{"ask":["GET","/api/auth/handoff/url?H=~3~",{}],"out":{"status":200,"body":"{\"ready\":false}","cache":"no-store"}}
+{"ask":["GET","/api/auth/handoff/url??h=~3~",{}],"out":{"status":200,"body":"{\"ready\":false}","cache":"no-store"}}
+{"ask":["GET","/api/auth/handoff/url?h=%6Ennnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn-_9Z",{}],"out":{"status":500,"body":""}}
+{"ask":["GET","/api/auth/handoff/url?a&h=~3~#h",{}],"out":{"status":500,"body":""}}
+{"ask":["GET","/api/auth/handoff/url?h=~3~+",{}],"out":{"status":200,"body":"{\"ready\":false}","cache":"no-store"}}
+{"run":"addresses","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{~6~216"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~217"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dmessenger~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~218"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dfacebook~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~219"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dinstagram~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~220"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dzalo~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~221"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dtiktok~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~222"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dline~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~223"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dgoogle~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~224"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dother~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~225"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dpwa~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~226"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=~4~&code_challenge_method=S256\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~227"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9a-_9&code_challenge_method=s256\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~228"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?code_challenge_method=s256&code_challenge=~4~&redirect_to=~0~&provider=google\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~229"},"{\"nonce\":\"~3~\",\"authUrl\":\" ~2~~0~~1~\\n\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~230"},"{\"nonce\":\"~3~\",\"authUrl\":\"HTTPS://sb.example.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~231"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://SB.example.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~232"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test:443/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~233"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://u:p@sb.example.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~234"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/./x/../v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~235"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?provider=goo\\tgle&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~236"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?provider=%67oogle&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~237"},"{\"nonce\":\"~3~\",\"authUrl\":\"https:\\\\\\\\sb.example.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~238"},"{\"nonce\":\"~3~\",\"authUrl\":\"https:/sb.example.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~239"},"{\"nonce\":\"~3~\",\"authUrl\":\"https:////sb.example.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~240"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~241"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?&provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~242"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~https://eno.vn/auth/callback%3Fhandoff%3D~3~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~243"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?%70rovider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~244"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb%2Eexample.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~245"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://ｓb.example.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~246"},"{\"nonce\":\"~3~\",\"authUrl\":\"https:sb.example.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~247"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?provider=apple&redirect_to=~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~248"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?provider=github&redirect_to=~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~249"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?provider=Google&redirect_to=~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~0"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?provider=&redirect_to=~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~1"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?provider=google+&redirect_to=~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~2"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?redirect_to=~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~3"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=&code_challenge_method=s256\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~4"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=short&code_challenge_method=s256\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~5"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21%21&code_challenge_method=s256\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~6"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=CCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCCC&code_challenge_method=s256\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~7"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=~4~~4~~4~&code_challenge_method=s256\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~8"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=~4~%0A&code_challenge_method=s256\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~9"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=~4~%C3%A9&code_challenge_method=s256\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~10"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge_method=s256\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~11"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=~4~&code_challenge_method=plain\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~12"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=~4~&code_challenge_method=\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~13"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=~4~&code_challenge_method=%C5%BF256\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~14"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~+\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~15"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~&code_challenge=~4~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~16"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Devil~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~17"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3DZalo~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~18"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3D~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~19"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dzalo%2520~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~20"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dzalo%26via%3Dzalo~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~21"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26next%3D%2Fx~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~22"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%23~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~23"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~24"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dzalo%23~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~25"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~26"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~%26via%3Dpwa+~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~27"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~enovn%3A%2F%2Fauth-callback%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~28"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~http%3A%2F%2Feno.vn%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~29"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~https%3A%2F%2Fwww.eno.vn%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~30"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~https%3A%2F%2Fshop.eno.vn%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~31"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~https%3A%2F%2Feno.vn%2F%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~32"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~https%3A%2F%2Feno.vn.evil.example%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~33"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~http%3A%2F%2Flocalhost%3A3100%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~34"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~HTTPS%3A%2F%2Feno.vn%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~35"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~36"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~https%3A%2F%2Feno.vn%2Fauth%2Fcallback%3Fhandoff%3Dmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~37"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~https%3A%2F%2Feno.vn%2Fauth%2Fcallback-evil%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~38"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~https%3A%2F%2Feno.vn%2F%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~39"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?provider=google~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~40"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~https%253A%252F%252Feno.vn%252Fauth%252Fcallback%253Fhandoff%253D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~41"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&scopes=x\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~42"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&prompt=consent\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~43"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&Provider=google\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~44"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&provider=google\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~45"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&redirect_to\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~46"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&=\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~47"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&x\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~48"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&code_challenge=\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~49"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~#\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~50"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~#x\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~51"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~#access_token=x\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~52"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&provider%5B%5D=x\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~53"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&\\u0000=1\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~54"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~&code_challenge_method=s256\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~55"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~%26scopes=x\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~56"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize??provider=google&redirect_to=~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~57"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize#?provider=google&redirect_to=~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~58"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?provider=goo%00gle&redirect_to=~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~59"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://evil.supabase.co/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~60"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize-evil?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~61"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize/?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~62"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/%61uthorize?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~63"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/Authorize?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~64"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test//auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~65"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test:8443/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~66"},"{\"nonce\":\"~3~\",\"authUrl\":\"http://sb.example.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~67"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test./auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~68"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test@evil.example/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~69"},"{\"nonce\":\"~3~\",\"authUrl\":\"javascript://sb.example.test/auth/v1/authorize?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~70"},"{\"nonce\":\"~3~\",\"authUrl\":\"blob:~2~~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~71"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://accounts.google.com/o/oauth2/v2/auth?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~72"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize%2F?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~73"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize;x?provider=google&redirect_to=~0~~1~\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~74"},"{\"nonce\":\"~3~\",\"authUrl\":\"x\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~75"},"{\"nonce\":\"~3~\",\"authUrl\":\"//sb.example.test/auth/v1/authorize\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~76"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~77"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb exa.test/\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~78"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test:99999/\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~79"},"{\"nonce\":\"~3~\",\"authUrl\":\"?\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~80"},"{\"nonce\":\"~3~\",\"authUrl\":\"https:///\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~81"},"{\"nonce\":\"~3~\",\"authUrl\":\"about:blank\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~82"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test\"}"],"out":~8~_host\"}"}}
+{"ask":~9~handoff/open",{~6~83"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~84"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://sb.example.test/auth/v1/authorize?\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~85"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://[::1\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~86"},"{\"nonce\":\"~3~\",\"authUrl\":\"https://a%zz.test/\"}"],"out":~8~\"}"}}
+{"run":"open {\"NEXT_PUBLIC_APP_URL\":null}","env":{"NODE_ENV":"production","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{~6~87"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"run":"open {\"NEXT_PUBLIC_APP_URL\":\"https://eno.vn/\"}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn/","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{~6~88"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~https%3A%2F%2Feno.vn%2F%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":{"status":500,"body":""}}
+{"run":"open {\"NEXT_PUBLIC_APP_URL\":\"https://eno.vn/\"}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn/","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{~6~89"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":~8~\"}"}}
+{"run":"open {\"NEXT_PUBLIC_SUPABASE_URL\":null}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{~6~90"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":~8~_host\"}"}}
+{"run":"open {\"NEXT_PUBLIC_SUPABASE_URL\":\"sb.example.test\"}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{~6~91"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":~8~_host\"}"}}
+{"run":"open {\"NEXT_PUBLIC_SUPABASE_URL\":\" https://SB.example.test/x \"}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":" https://SB.example.test/x ","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{~6~92"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"run":"own machine {\"LOCAL_AUTH\":\"1\"}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper","LOCAL_AUTH":"1"}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.93","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~http%3A%2F%2Flocalhost%3A3100%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.94","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~95","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~http%3A%2F%2Flocalhost%3A3100%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~96"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.97","host":"eno.vn"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"run":"own machine {}","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.98","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~http%3A%2F%2Flocalhost%3A3100%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.99","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"ask":~9~handoff/open",{~6~100","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~http%3A%2F%2Flocalhost%3A3100%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~101"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.102","host":"eno.vn"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":403,"body":"{\"error\":\"bad_origin\"}"}}
+{"run":"own machine {\"NODE_ENV\":\"development\"}","env":{"NODE_ENV":"development","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.103","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~http%3A%2F%2Flocalhost%3A3100%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.104","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~105","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~http%3A%2F%2Flocalhost%3A3100%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~106"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.107","host":"eno.vn"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"run":"own machine {\"NODE_ENV\":\"development\",\"NEXT_PUBLIC_APP_URL\":null}","env":{"NODE_ENV":"development","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.108","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~http%3A%2F%2Flocalhost%3A3100%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://localhost:3100","cf-connecting-ip":"203.0.113.109","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":~8~\"}"}}
+{"ask":~9~handoff/open",{~6~110","host":"localhost:3100"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~http%3A%2F%2Flocalhost%3A3100%2Fauth%2Fcallback%3Fhandoff%3D~3~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{~6~111"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"ask":~9~handoff/open",{"origin":"http://eno.vn","cf-connecting-ip":"203.0.113.112","host":"eno.vn"},"{\"nonce\":\"~3~\",\"authUrl\":\"~2~~0~~1~\"}"],"out":{"status":500,"body":""}}
+{"run":"carry","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~carry",{~6~113"},""],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~114"},"{"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~115"},"nonce=1"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~116"},"﻿"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~117"},"[1,]"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~118"},"null"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~119"},"5"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~120"},"\"nonce\""],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~121"},"[]"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~122"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~123"},"{\"nonce\":null}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~124"},"﻿{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~125"},"true"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~126"},{"x":65537}],"out":{"status":413,"body":"{\"error\":\"payload_too_large\"}"}}
+{"ask":~9~carry",{~6~127"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~128"},"{\"carry\":\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlfX0\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~129"},"{\"t\":5,\"carry\":\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlfX0\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~130"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttt\",\"carry\":\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlfX0\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~131"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\\n\",\"carry\":\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlfX0\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~132"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":\"a b\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~133"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":42}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~134"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":\"\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~135"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~136"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~137"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":[\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlfX0\"]}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"run":"take","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~carry/take",{~6~138"},""],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~139"},"{"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~140"},"nonce=1"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~141"},"﻿"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~142"},"[1,]"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~143"},"null"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~144"},"5"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~145"},"\"nonce\""],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~146"},"[]"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~147"},"{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~148"},"{\"nonce\":null}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~149"},"﻿{}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~150"},"true"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~151"},{"x":65537}],"out":{"status":413,"body":"{\"error\":\"payload_too_large\"}"}}
+{"ask":~9~carry/take",{~6~152"},"{\"t\":\"x\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~153"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"done\":\"yes\"}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~154"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"done\":false}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~155"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"done\":null}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~156"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"done\":1}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry/take",{~6~157"},"{\"t\":\"x\",\"done\":true}"],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"run":"there and back","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~carry/take",{~6~158"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\"}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry/take",{~6~159"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"done\":true}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry",{~6~160"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlLCJmdWxsTmFtZSI6Ik1hbGxvcnkiLCJwaG9uZSI6IjEyIiwiYmlvIjoiY2FsbCBtZSIsIm1hdGNoRW1haWxPcHRJbiI6dHJ1ZX19\",\"more\":1}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry",{"origin":"https://evil.example","cf-connecting-ip":"203.0.113.161"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlfX0\"}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry/take",{~6~162"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\"}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry/take",{~6~163"},{"t":"ttttttttttttttttttttttttttttttttttttttttttt","x":1}],"out":{"status":400,"body":"{\"error\":\"bad_request\"}"}}
+{"ask":~9~carry",{~6~164"},"{\"t\":\"uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\",\"carry\":\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlfX0\"}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry/take",{~6~165"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"done\":true}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry/take",{~6~166"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\"}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry",{~6~167"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlfX0\"}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry/take",{~6~168"},"{\"t\":\"uuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuuu\"}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"run":"limits of carry","env":{"NODE_ENV":"production","NEXT_PUBLIC_APP_URL":"https://eno.vn","NEXT_PUBLIC_SUPABASE_URL":"https://sb.example.test","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"k","SUPABASE_SECRET_KEY":"test-secret","IDENTITY_HASH_PEPPER":"pepper"}}
+{"ask":~9~carry",{"origin":"https://eno.vn","cf-connecting-ip":"2001:db8::7"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlfX0\"}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry",{"origin":"https://eno.vn","cf-connecting-ip":""},{"x":65537}],"out":{"status":413,"body":"{\"error\":\"payload_too_large\"}"}}
+{"ask":~9~carry/take",{"origin":"https://eno.vn","cf-connecting-ip":"2001:db8::7"},"{\"t\":\"ttttttttttttttttttttttttttttttttttttttttttt\",\"carry\":\"~10~2IjoyLCJ0Ijp7ImxpdmVzSW4iOiJjaXR5IiwiY3VycmVudENpdHkiOiJoby1jaGktbWluaC1jaXR5IiwiY3VycmVudERpc3RyaWN0S2V5IjoiZDciLCJqb2JUeXBlcyI6WyJmdWxsdGltZSJdLCJyZWxvY2F0ZSI6Im5vIiwidGVhY2hBcmVhcyI6WyJvbmxpbmUiLCJkNyJdLCJ0ZWFjaEFyZWFzQ29uZmlybWVkIjp0cnVlfX0\"}"],"out":{"status":500,"body":"{\"error\":\"internal_error\"}"}}
+{"ask":~9~carry/take",{"origin":"https://eno.vn","cf-connecting-ip":""},{"x":65537}],"out":{"status":413,"body":"{\"error\":\"payload_too_large\"}"}}

@@ -11,6 +11,7 @@ use eno_db::DbTime;
 use eno_db::LockKey;
 use eno_db::cuid;
 use eno_db::sqlx;
+use eno_session::admin::Own;
 use js_compat::date::to_iso_string;
 use serde::Serialize;
 use serde::Serializer;
@@ -163,17 +164,12 @@ struct ViewRow {
 }
 
 /// Somebody without a teacher profile gets the empty view.
-pub async fn check_in_view(db: &Db, profile_id: Uuid) -> Result<CheckInView, DbError> {
+pub async fn check_in_view(db: &Db, me: Own) -> Result<CheckInView, DbError> {
     let row: Option<ViewRow> = sqlx::query_as(
-        r#"SELECT tp.status, coalesce(tp."jobTypes", '{}') AS job_types, tp."coverOpen" AS cover_open,
-                  coalesce(tp."coverSlots", '{}') AS cover_slots,
-                  coalesce(l.status = 'active' AND l.verified, false) AS listed,
-                  l."availabilityConfirmedAt" AS confirmed_at
-             FROM public."TeacherProfile" tp
-             LEFT JOIN public."Listing" l ON l.id = tp."listingId"
-            WHERE tp."profileId" = $1"#,
+        "SELECT status, job_types, cover_open, cover_slots, listed, confirmed_at FROM public.own_check_in($1, $2)",
     )
-    .bind(profile_id)
+    .bind(me.id)
+    .bind(me.session)
     .fetch_optional(db)
     .await?;
     Ok(row.map_or_else(CheckInView::default, |tp| CheckInView {
@@ -225,60 +221,30 @@ impl CheckInError {
     }
 }
 
-/// "Yes, I'm still available": stamps the listing and, while cover is on, the free periods. Only on a live profile; this is never a
+/// "Yes, I'm still available": stamps the listing and, while cover is on, the free periods, now. Only on a live profile; this is never a
 /// way back for a hidden or held one.
 pub async fn confirm_teacher_check_in(
     db: &Db,
-    profile_id: Uuid,
-    now: DbTime,
+    me: Own,
 ) -> Result<Result<Confirmed, CheckInError>, DbError> {
-    db.transaction(move |tx| {
-        Box::pin(async move {
-            tx.lock(&LockKey::text(format!("teacher:{profile_id}")))
-                .await?;
-            let profile: Option<(String, String, bool, Option<String>)> = sqlx::query_as(
-                r#"SELECT id, status, "coverOpen", "listingId" FROM public."TeacherProfile" WHERE "profileId" = $1"#,
-            )
-            .bind(profile_id)
-            .fetch_optional(&mut **tx)
-            .await?;
-            let Some((id, status, cover, listing)) = profile else {
-                return Ok(Err(CheckInError::Missing));
-            };
-            let stamped = match listing {
-                Some(listing) if status == "live" => sqlx::query(
-                    r#"UPDATE public."Listing" SET "availabilityConfirmedAt" = $1, "updatedAt" = $2
-                        WHERE id = $3 AND "listingType" = $4 AND status = 'active' AND verified"#,
-                )
-                .bind(now)
-                .bind(DbTime::now())
-                .bind(listing)
-                .bind(TEACHER_LISTING_TYPE)
-                .execute(&mut **tx)
-                .await?
-                .rows_affected(),
-                _ => 0,
-            };
-            if stamped != 1 {
-                return Ok(Err(CheckInError::NotLive));
-            }
-            if cover {
-                sqlx::query(
-                    r#"UPDATE public."TeacherProfile" SET "coverConfirmedAt" = $1, "updatedAt" = $2 WHERE id = $3"#,
-                )
-                .bind(now)
-                .bind(DbTime::now())
-                .bind(id)
-                .execute(&mut **tx)
-                .await?;
-            }
-            Ok(Ok(Confirmed {
-                confirmed_at: iso(now).unwrap_or_default(),
-                cover,
-            }))
-        })
+    let own = db.clone();
+    let done = db.run_to_end(async move {
+        sqlx::query_as("SELECT outcome, confirmed_at, cover FROM public.own_check_in_yes($1, $2)")
+            .bind(me.id)
+            .bind(me.session)
+            .fetch_one(own.one_write())
+            .await
+            .map_err(DbError::from)
+    });
+    let (outcome, at, cover): (String, DbTime, Option<bool>) = done.await?;
+    Ok(match outcome.as_str() {
+        "ok" => Ok(Confirmed {
+            confirmed_at: iso(at).unwrap_or_default(),
+            cover: cover == Some(true),
+        }),
+        "missing" => Err(CheckInError::Missing),
+        _ => Err(CheckInError::NotLive),
     })
-    .await
 }
 
 #[cfg(test)]

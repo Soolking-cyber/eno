@@ -25,7 +25,7 @@ use eno_core::cx::{Cx, Error};
 use eno_db::{DbTime, cuid, sqlx};
 use eno_fetch::{Bounds, Fetch};
 use eno_guard::{ErrorCode, Json, Limit, code, exports};
-use eno_session::admin::Profile;
+use eno_session::admin::Own;
 use js_compat::{number::round, value::to_number};
 use serde::Serialize;
 use serde_json::{Value, json};
@@ -78,6 +78,17 @@ pub fn routes() -> Router<Cx> {
         screen,
         rates: RATES.into(),
     })
+}
+
+/// The GET alone: a review is written and taken back by Next.
+pub fn reads() -> Router<Cx> {
+    let auth = Auth::default();
+    let get = async move |State(cx): State<Cx>, RowId(id): RowId, request: Request| {
+        let door = Door::new(&cx, &auth, &request);
+        let answer = get(&cx, &door, &id).await;
+        door.answer(answer)
+    };
+    Router::new().route("/api/schools/{id}/review", exports().get(get).done())
 }
 
 pub(super) fn routes_with(rules: Rules) -> Router<Cx> {
@@ -138,19 +149,20 @@ macro_rules! mine {
 }
 
 async fn get(cx: &Cx, door: &Door, school: &str) -> Result<Response, Failure> {
-    let me = door.member(None).await?.id;
-    let review: Option<Mine> = sqlx::query_as(concat!(
-        "select ",
-        mine!(),
-        r#" from "SchoolReview" where "schoolId" = $1 and "profileId" = $2"#
-    ))
+    let me = door.member(None).await?;
+    let review: Option<Mine> = sqlx::query_as(
+        r#"SELECT id, "current", tenure, "leftYear", "showLeftYear", role, employment, district, pros, cons, advice, "goodTags", "badTags",
+                  "payAmount", "payCurrency", "payPeriod", status, "rejectReason", "updatedAt"
+             FROM public.own_school_review($1, $2, $3)"#,
+    )
+    .bind(me.id)
+    .bind(me.session)
     .bind(school)
-    .bind(me)
     .fetch_optional(&cx.db)
     .await?;
     let review = review.filter(|review| review.status != "removed");
     // Without a teacher profile the form offers to make one, instead of a save that would be refused.
-    let teacher = has_teacher_profile(&cx.db, me).await?;
+    let teacher = has_teacher_profile(&cx.db, me.id).await?;
     Ok(Json(json!({ "review": review, "teacher": teacher })).into_response())
 }
 
@@ -298,7 +310,7 @@ async fn post(
     let own = cx.clone();
     finish(
         &cx.db,
-        async move { write(&own, &rules, &me, id, sent).await },
+        async move { write(&own, &rules, me, id, sent).await },
     )
     .await
 }
@@ -306,7 +318,7 @@ async fn post(
 async fn write(
     cx: &Cx,
     rules: &Rules,
-    me: &Profile,
+    me: Own,
     school: String,
     sent: Sent,
 ) -> Result<Value, Failure> {

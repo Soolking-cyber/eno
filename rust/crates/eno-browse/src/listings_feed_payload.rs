@@ -9,9 +9,7 @@
 use std::fmt;
 use std::sync::Arc;
 
-use eno_ads::serve::{AdPick, HasId};
-#[cfg(not(test))]
-use eno_ads::serve::{ad_eligible_request, with_ad};
+use eno_ads::serve::{AdPick, HasId, ad_eligible_request, with_ad};
 use eno_ai::translate::localize_listing_titles;
 use eno_base::job_pay_param::JOBS_CATEGORY_SLUG;
 use eno_base::listing_where::ListingWhere;
@@ -45,8 +43,6 @@ use js_compat::json::as_javascript;
 use js_compat::url::Query;
 use serde::{Serialize, Serializer, ser::Error as _};
 use serde_json::Value;
-#[cfg(test)]
-use tests::stand_in::{ad_eligible_request, with_ad};
 
 pub use eno_listings::feed_query::{Clause, FeedError, Feeds, Tag, feed_order_by};
 
@@ -105,7 +101,11 @@ impl FeedCard {
     }
 }
 
-impl HasId for FeedCard {}
+impl HasId for FeedCard {
+    fn id(&self) -> &str {
+        Self::id(self)
+    }
+}
 
 /// The answer, in the order its keys are sent.
 #[derive(Clone, Debug, PartialEq, Serialize)]

@@ -51,6 +51,7 @@ pub enum Message {
 
 enum Out {
     Text(String),
+    Binary(Vec<u8>),
     Pong(Bytes),
     /// The code and nothing else, or nothing at all.
     Close(Option<u16>),
@@ -64,6 +65,11 @@ impl Talker {
     /// `ws.send(text)`
     pub fn text(&self, text: String) {
         self.say(Out::Text(text));
+    }
+
+    /// `ws.send(bytes)`
+    pub fn binary(&self, bytes: Vec<u8>) {
+        self.say(Out::Binary(bytes));
     }
 
     /// `ws.close()`: after what is still to be written.
@@ -198,6 +204,7 @@ async fn write(
         let last = matches!(out, Out::Close(_));
         let frame = match out {
             Out::Text(text) => frame(TEXT, text.as_bytes()),
+            Out::Binary(bytes) => frame(BINARY, &bytes),
             Out::Pong(body) => frame(PONG, &body),
             Out::Close(code) => match code {
                 Some(code) => frame(CLOSE, &code.to_be_bytes()),

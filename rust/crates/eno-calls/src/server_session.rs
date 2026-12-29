@@ -29,17 +29,14 @@ use sha2::{Digest, Sha256};
 use time::OffsetDateTime;
 use uuid::Uuid;
 
-#[cfg(not(test))]
-use crate::server_events::{box_event, broadcast, call_topic, ring_topic};
 use crate::{
     protocol::{
         CallEvent, MAX_SNAPSHOT_CANDIDATES_PER_NEG, MAX_SNAPSHOT_NEGOTIATIONS, ParseError, Payload,
         ResyncSnapshot, parse_snapshot,
     },
     server_config::{RelayProvider, SWEEP_FRESH_S},
+    server_events::{box_event, broadcast, call_topic, ring_topic},
 };
-#[cfg(test)]
-use tests::stand_ins::{box_event, broadcast, call_topic, ring_topic};
 
 /// Of every transaction here.
 const LIMIT: Duration = Duration::from_secs(10);

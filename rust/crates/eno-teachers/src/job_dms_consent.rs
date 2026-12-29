@@ -16,8 +16,9 @@ use eno_base::teachers_constants::HOME_HIDDEN_TEACHER_LISTING_IDS;
 use eno_base::teachers_job_dms_constants::{
     JOB_DM_DEFAULT_ON, JOB_DM_NOTICE_VERSION, JOB_DM_ON_VERSIONS,
 };
-use eno_db::sqlx::{self, PgConnection, Postgres};
+use eno_db::sqlx::{self, PgExecutor};
 use eno_db::{Db, DbError, DbTime, LockKey, Tx, TxOptions};
+use eno_session::admin::Own;
 use serde::Serialize;
 use uuid::Uuid;
 
@@ -98,100 +99,39 @@ fn state_of(row: Option<&ConsentRow>, teacher: bool, default_on: bool) -> JobDmS
     }
 }
 
-/// What a switch changes in the row.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Write {
-    /// ON, now, under the notice of today, not paused.
-    Grant,
-    /// The same grant with a new time, so that the answer that paused it is older and cannot pause it again.
-    LiftPause,
-    /// OFF, now. The last grant stays as it is.
-    Withdraw,
+#[derive(sqlx::FromRow)]
+struct OwnRow {
+    /// There is a row.
+    chosen: bool,
+    #[sqlx(flatten)]
+    row: ConsentRow,
+    teacher: bool,
+    may_start: bool,
 }
 
-/// `None`: the row says it already, and keeps the time at which it was first said.
-fn write_for(on: bool, stored: Option<&ConsentRow>) -> Option<Write> {
-    let own = |row: &ConsentRow| {
-        row.opt_in && row.notice_version.as_deref() == Some(JOB_DM_NOTICE_VERSION)
-    };
-    match (on, stored) {
-        (true, Some(row)) if own(row) => row.paused_at.map(|_| Write::LiftPause),
-        (true, _) => Some(Write::Grant),
-        (false, Some(row)) if !row.opt_in && row.withdrawn_at.is_some() => None,
-        (false, _) => Some(Write::Withdraw),
-    }
-}
-
-/// An upsert also where a row was read or none was: [`enrol_default_on`] takes no lock, and its row may have come in between.
-async fn save(
-    conn: &mut PgConnection,
-    id: Uuid,
-    write: Write,
-    now: DbTime,
-) -> Result<ConsentRow, DbError> {
-    let query = match write {
-        Write::Grant => sqlx::query_as(
-            r#"INSERT INTO "TeacherJobDmConsent" ("profileId", "optIn", "optInAt", "noticeVersion", "pausedAt", "updatedAt")
-               VALUES ($1, true, $2, $3, NULL, $2)
-               ON CONFLICT ("profileId") DO UPDATE SET "optIn" = true, "optInAt" = $2, "noticeVersion" = $3, "pausedAt" = NULL, "updatedAt" = $2
-               RETURNING "optIn", "optInAt", "noticeVersion", "withdrawnAt", "invitedAt", "pausedAt""#,
-        )
-        .bind(id)
-        .bind(now)
-        .bind(JOB_DM_NOTICE_VERSION),
-        Write::LiftPause => sqlx::query_as(
-            r#"UPDATE "TeacherJobDmConsent" SET "optInAt" = $2, "pausedAt" = NULL, "updatedAt" = $2 WHERE "profileId" = $1
-               RETURNING "optIn", "optInAt", "noticeVersion", "withdrawnAt", "invitedAt", "pausedAt""#,
-        )
-        .bind(id)
-        .bind(now),
-        Write::Withdraw => sqlx::query_as(
-            r#"INSERT INTO "TeacherJobDmConsent" ("profileId", "optIn", "withdrawnAt", "updatedAt") VALUES ($1, false, $2, $2)
-               ON CONFLICT ("profileId") DO UPDATE SET "optIn" = false, "withdrawnAt" = $2, "updatedAt" = $2
-               RETURNING "optIn", "optInAt", "noticeVersion", "withdrawnAt", "invitedAt", "pausedAt""#,
-        )
-        .bind(id)
-        .bind(now),
-    };
-    Ok(query.fetch_one(conn).await?)
-}
-
-async fn read_row<'e>(
-    db: impl sqlx::Executor<'e, Database = Postgres>,
-    id: Uuid,
-) -> Result<Option<ConsentRow>, DbError> {
-    Ok(sqlx::query_as(
-        r#"SELECT "optIn", "optInAt", "noticeVersion", "withdrawnAt", "invitedAt", "pausedAt" FROM "TeacherJobDmConsent" WHERE "profileId" = $1"#,
+async fn read_own(on: impl PgExecutor<'_>, me: Own) -> Result<JobDmState, DbError> {
+    let own: Option<OwnRow> = sqlx::query_as(
+        r#"SELECT chosen, "optIn", "optInAt", "noticeVersion", "withdrawnAt", "invitedAt", "pausedAt", teacher, may_start
+             FROM public.own_job_messages($1, $2, $3)"#,
     )
-    .bind(id)
-    .fetch_optional(db)
-    .await?)
-}
-
-/// Whether there is a teacher profile, live or hidden, and whether eno may switch it on.
-async fn read_teacher<'e>(
-    db: impl sqlx::Executor<'e, Database = Postgres>,
-    id: Uuid,
-) -> Result<(bool, bool), DbError> {
-    let found: Option<(bool, bool)> = sqlx::query_as(
-        r#"SELECT tp.status IN ('live', 'hidden'),
-                  coalesce(tp.status = 'live' AND l.status = 'active' AND l.verified AND tp."listingId" <> ALL($2), false)
-             FROM "TeacherProfile" tp LEFT JOIN "Listing" l ON l.id = tp."listingId" WHERE tp."profileId" = $1"#,
-    )
-    .bind(id)
+    .bind(me.id)
+    .bind(me.session)
     .bind(&HOME_HIDDEN_TEACHER_LISTING_IDS[..])
-    .fetch_optional(db)
+    .fetch_optional(on)
     .await?;
-    Ok(found.unwrap_or_default())
+    let Some(own) = own else {
+        return Ok(state_of(None, false, false));
+    };
+    let row = own.chosen.then_some(&own.row);
+    Ok(state_of(row, own.teacher, own.may_start))
 }
 
 /// The state of this account.
 ///
 /// # Errors
 /// The database's.
-pub async fn read_job_dm_state(db: &Db, id: Uuid) -> Result<JobDmState, DbError> {
-    let (row, (teacher, default_on)) = tokio::try_join!(read_row(db, id), read_teacher(db, id))?;
-    Ok(state_of(row.as_ref(), teacher, default_on))
+pub async fn read_job_dm_state(db: &Db, me: Own) -> Result<JobDmState, DbError> {
+    read_own(db, me).await
 }
 
 #[derive(Debug)]
@@ -236,7 +176,7 @@ fn options() -> TxOptions {
 /// See [`SetConsentError`]; nothing was written.
 pub async fn set_job_dm_consent(
     db: &Db,
-    id: Uuid,
+    me: Own,
     on: bool,
     shown: Option<&str>,
 ) -> Result<JobDmState, SetConsentError> {
@@ -245,18 +185,20 @@ pub async fn set_job_dm_consent(
     }
     db.transaction_with(options(), move |tx| {
         Box::pin(async move {
-            lock_job_dm_teacher(tx, id).await?;
-            let (teacher, default_on) = read_teacher(&mut **tx, id).await?;
-            if on && !teacher {
+            // It takes the lock of `lock_job_dm_teacher`, and keeps it until the state is read.
+            let set: bool =
+                sqlx::query_scalar("SELECT public.own_job_messages_set($1, $2, $3, $4)")
+                    .bind(me.id)
+                    .bind(me.session)
+                    .bind(on)
+                    .bind(on.then_some(JOB_DM_NOTICE_VERSION))
+                    .fetch_one(&mut **tx)
+                    .await
+                    .map_err(DbError::from)?;
+            if !set {
                 return Err(SetConsentError::NoTeacherProfile);
             }
-            let stored = read_row(&mut **tx, id).await?;
-            let row = match write_for(on, stored.as_ref()) {
-                // The time is read under the lock: an OFF that waited for a message is stamped after it.
-                Some(write) => Some(save(tx, id, write, DbTime::now()).await?),
-                None => stored,
-            };
-            Ok(state_of(row.as_ref(), teacher, default_on))
+            Ok(read_own(&mut **tx, me).await?)
         })
     })
     .await

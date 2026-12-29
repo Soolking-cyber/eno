@@ -480,6 +480,26 @@ methods = ["GET", "HEAD"]
 paths = ["/api/calls/config"]
 probe = "/api/calls/config"
 probe_has = '^\{"enabled":false,"video":false,"protocolVersion":[0-9]+,"userId":null\}$'
+# --- Uploads: they write files, and a visitor waits for each. ---
+# No probe: there is no GET, and `on` asks with a write the guard refuses. In the container only with the settings of
+# crates/eno-server/src/uploads.rs, `upload` also only with the photo process, 2 GB of memory and a model that reads photos. The two groups and Next share all that is
+# kept, so each can move alone and at any time.
+# Not here: `/api/upload/video/transcode`, which stays with Next and its ffmpeg, and the timer `/api/cron/listing-photos`, which calls Next
+# past nginx.
+[[group]]
+name = "upload"
+owner = "group-6"
+on = true
+methods = ["POST", "OPTIONS"]
+paths = ["/api/upload"]
+
+[[group]]
+name = "upload-video"
+owner = "group-6"
+on = true
+methods = ["POST", "OPTIONS"]
+paths = ["/api/upload/video/sign", "/api/upload/video/complete"]
+# --- end of the uploads ---
 
 # --- What a signed-in person writes, from harmless to important ---
 # Each group can go back alone: Next and Rust write the same rows under the same locks and count in the same limits. In the container they are
@@ -657,26 +677,103 @@ probe = "/api/mcp/search"
 probe_status = 405
 probe_has = '"message":"GET not supported; use POST\."'
 
-# --- Uploads: they write files, and a visitor waits for each. ---
-# No probe: there is no GET, and `on` asks with a write the guard refuses. In the container only with the settings of
-# crates/eno-server/src/uploads.rs, `upload` also only with the photo process, 2 GB of memory and a model that reads photos. The two groups and Next share all that is
-# kept, so each can move alone and at any time.
-# Not here: `/api/upload/video/transcode`, which stays with Next and its ffmpeg, and the timer `/api/cron/listing-photos`, which calls Next
-# past nginx.
+# --- Teachers, schools and the search of the assistants (group 9) ---
+# Tested against TypeScript: /ask in crates/eno-agents/src/routes/ask_tests.rs (the_route_answers_as_typescript). With the service's own login,
+# rust/db-tests/tests/teachers.rs: /ask finds neither a teacher nor the shop that is not shown (a_question_finds_goods_and_never_a_teacher); on
+# every other route of these groups a signed-in person who is not the owner sees and changes nothing (another_signed_in_person_sees_and_changes_nothing);
+# contact only for the school it is shared with, and not after a block, a suspension or the end of the session
+# (a_teachers_contact_is_for_the_school_they_share_it_with). Other methods of these addresses stay with Next (infra/vn-node/rs/test_route.py).
+# With Next stay: every route that asks a model or a voice; `/api/agent-search`, whose first answer lists the guides, and those change every day;
+# and what needs a key of its own: /api/teachers/dm-quota, /api/teachers/zalo and /api/schools/{id}/proof.
+# A question of another site's assistant (NLWeb): the public search, never a model. It shares the turns of the MCP servers; without one it goes on to Next.
 [[group]]
-name = "upload"
-owner = "group-6"
-on = true
-methods = ["POST", "OPTIONS"]
-paths = ["/api/upload"]
+name = "ask"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/ask"]
+probe = "/ask?q=apartment"
+probe_has = '"response_type":'
 
+# How many votes count, and the visitor's own.
 [[group]]
-name = "upload-video"
-owner = "group-6"
-on = true
+name = "schools-state"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/schools/state"]
+probe = "/api/schools/state?ids=no-such-school&reviews=no-such-review"
+probe_has = '"signedIn":'
+
+# The own suggestions, and the own review for its form. A review is written and taken back by Next, which refreshes the school's page.
+[[group]]
+name = "schools-own"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/schools/suggest", "/api/schools/{id}/review"]
+probe = "/api/schools/suggest"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# Votes, suggestions and words to the moderators. None is public before a moderator has read it, and none sends a message.
+[[group]]
+name = "schools-write"
+owner = "group-9"
+on = false
 methods = ["POST", "OPTIONS"]
-paths = ["/api/upload/video/sign", "/api/upload/video/complete"]
-# --- end of the uploads ---
+paths = ["/api/schools/suggest", "/api/schools/{id}/vote", "/api/schools/{id}/complaint", "/api/schools/reviews/{id}/vote", "/api/schools/reviews/{id}/report"]
+
+# What a teacher reads about the own profile.
+[[group]]
+name = "teachers-own"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/teachers/me/check-in", "/api/teachers/me/draft", "/api/teachers/me/cover-zalo", "/api/teachers/me/job-dms"]
+probe = "/api/teachers/me/check-in"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# "Still available", and the switch of the job messages.
+[[group]]
+name = "teachers-own-write"
+owner = "group-9"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/teachers/me/check-in", "/api/teachers/me/job-dms"]
+
+# The unfinished profile. Publishing one stays with Next and takes the same lock in the database.
+[[group]]
+name = "teacher-draft-write"
+owner = "group-9"
+on = false
+methods = ["PUT", "DELETE", "OPTIONS"]
+paths = ["/api/teachers/me/draft"]
+
+# What a school sees of a teacher who shares it in their chat; the phone and the address are read together with the line that says so.
+# Sharing and taking back stay with Next: they write into the chat.
+[[group]]
+name = "teacher-contact"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/teachers/contact", "/api/teachers/video-share"]
+probe = "/api/teachers/contact"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# Links of ten minutes to a private CV or video. They are in the container only with ENO_RS_PRIVATE_FILES_KEY.
+# Off until the owner has agreed to that key.
+[[group]]
+name = "teacher-files"
+owner = "group-9"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/teachers/cv", "/api/teachers/video", "/api/teachers/me/video"]
+probe = "/api/teachers/cv"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
 
 # --- The counters (launch wave L2) ---
 # Beacons: a page sends them and reads no answer, except the footer, which shows the four numbers of `site-stats`. No probe: there is no

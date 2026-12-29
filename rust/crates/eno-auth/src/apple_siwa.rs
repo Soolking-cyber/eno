@@ -15,7 +15,7 @@
 
 use std::{
     fmt,
-    sync::Arc,
+    sync::{Arc, OnceLock},
     time::{Duration, Instant},
 };
 
@@ -108,11 +108,12 @@ enum SigningKey {
     Unfit,
 }
 
-/// Read once at the start.
+/// Read once at the start; the key when the first client secret is asked for.
 pub struct AppleConfig {
     team_id: Option<String>,
     key_id: Option<String>,
-    key: Option<SigningKey>,
+    private_key: Option<String>,
+    key: OnceLock<Option<SigningKey>>,
     services_id: Option<String>,
     bundle_id: Option<String>,
     token_key: Option<[u8; 32]>,
@@ -139,18 +140,11 @@ impl AppleConfig {
             let value = config.get(name).map(trim);
             value.filter(|v| !v.is_empty()).map(str::to_owned)
         };
-        let key = env("APPLE_SIWA_PRIVATE_KEY").and_then(|raw| {
-            let key = signing_key(&raw);
-            if key.is_none() {
-                // It counts as missing, but a typo must not look like a value nobody set.
-                warn("[auth] apple_key_invalid", json!({}));
-            }
-            key
-        });
         Self {
             team_id: env("APPLE_SIWA_TEAM_ID"),
             key_id: env("APPLE_SIWA_KEY_ID"),
-            key,
+            private_key: env("APPLE_SIWA_PRIVATE_KEY"),
+            key: OnceLock::new(),
             services_id: env("APPLE_SIWA_SERVICES_ID"),
             bundle_id: env("APPLE_SIWA_BUNDLE_ID"),
             token_key: env("APPLE_TOKEN_ENC_KEY").and_then(|raw| token_key(&raw)),
@@ -159,6 +153,18 @@ impl AppleConfig {
             gotrue: env("NEXT_PUBLIC_SUPABASE_URL").zip(env("SUPABASE_SECRET_KEY")),
             apple: APPLE_ISSUER.to_owned(),
         }
+    }
+
+    fn signing_key(&self) -> Option<&SigningKey> {
+        let read = || {
+            let key = signing_key(self.private_key.as_deref()?);
+            if key.is_none() {
+                // It counts as missing, but a typo must not look like a value nobody set.
+                warn("[auth] apple_key_invalid", json!({}));
+            }
+            key
+        };
+        self.key.get_or_init(read).as_ref()
     }
 }
 
@@ -455,6 +461,18 @@ impl From<NoSecret> for AppleCallError {
     }
 }
 
+/// The private key is of a kind that cannot sign what Apple asks for.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub struct UnfitKey;
+
+impl fmt::Display for UnfitKey {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("APPLE_SIWA_PRIVATE_KEY cannot sign ES256")
+    }
+}
+
+impl std::error::Error for UnfitKey {}
+
 enum GoTrueUser {
     Found(Value),
     Gone,
@@ -509,7 +527,8 @@ impl Apple {
     /// Apple's client secret for `sub`, a JWT that lives five minutes.
     fn mint_client_secret(&self, sub: &str, now_ms: i64) -> Result<String, NoSecret> {
         let cfg = &*self.cfg;
-        let (Some(team), Some(kid), Some(key)) = (&cfg.team_id, &cfg.key_id, &cfg.key) else {
+        let (Some(team), Some(kid), Some(key)) = (&cfg.team_id, &cfg.key_id, cfg.signing_key())
+        else {
             return Err(NoSecret::Unconfigured);
         };
         if sub.is_empty() {
@@ -592,21 +611,23 @@ impl Apple {
     }
 
     /// Asks with a code Apple never issued: `invalid_grant` shows that the client itself was accepted.
-    pub async fn probe_client(&self, id: Option<&str>) -> ProbeResult {
+    ///
+    /// # Errors
+    /// The key cannot sign, so no question about any token can be asked: ⛔ the daily run must end before it counts attempts or gives up.
+    pub async fn probe_client(&self, id: Option<&str>) -> Result<ProbeResult, UnfitKey> {
         let Some(id) = id.filter(|id| !id.is_empty()) else {
-            return ProbeResult::Unconfigured;
+            return Ok(ProbeResult::Unconfigured);
         };
         if self.mint_client_secret(id, 0) == Err(NoSecret::Unfit) {
-            // Not "unreachable": the daily run must fail on it.
-            return ProbeResult::Unexpected;
+            return Err(UnfitKey);
         }
-        match self.ask_with_code(id, "probe").await {
+        Ok(match self.ask_with_code(id, "probe").await {
             Err(AppleCallError::InvalidGrant) => ProbeResult::Ok,
             Err(AppleCallError::InvalidClient) => ProbeResult::InvalidClient,
             Err(AppleCallError::Unconfigured) => ProbeResult::Unconfigured,
             Err(AppleCallError::Network | AppleCallError::Server) => ProbeResult::Unreachable,
             Ok(_) | Err(AppleCallError::Rejected) => ProbeResult::Unexpected,
-        }
+        })
     }
 
     /// Whether a refresh token is still good. Apple allows it once a day for a token, so only the erasure and the retry ask. It is the
@@ -1390,12 +1411,22 @@ pub struct AuthTablesProbe {
 
 /// Whether the reads above see GoTrue's tables. Each of them says "cannot tell" when it does not and goes on safely, so only this shows
 /// that a right was lost.
+///
+/// `apple_siwa_auth_tables` answers for `postgres`. ⛔ Whether this login may call the reader of a table is asked beside it: without that
+/// right a settle cannot see that a living account holds the Apple ID, and would revoke its authorization. A reader that is not there
+/// gives null.
 pub async fn probe_auth_tables(db: &Db) -> AuthTablesProbe {
     let mut out = AuthTablesProbe::default();
     let rows: Result<Vec<(String, Option<bool>)>, _> =
-        sqlx::query_as("SELECT name, readable FROM public.apple_siwa_auth_tables()")
-            .fetch_all(db)
-            .await;
+        sqlx::query_as(
+            "SELECT t.name, t.readable AND has_function_privilege(to_regprocedure(r.reader), 'EXECUTE')
+             FROM public.apple_siwa_auth_tables() t
+             JOIN (VALUES ('flow_state', 'public.apple_siwa_code_provider(text)'),
+                          ('identities', 'public.apple_siwa_identity(text, uuid)'),
+                          ('users', 'public.apple_siwa_auth_user(uuid)')) AS r(name, reader) ON r.name = t.name",
+        )
+        .fetch_all(db)
+        .await;
     match rows.map_err(DbError::from) {
         Ok(rows) => {
             for (name, _) in rows.iter().filter(|(_, readable)| *readable == Some(true)) {
@@ -1414,4 +1445,4 @@ pub async fn probe_auth_tables(db: &Db) -> AuthTablesProbe {
 
 #[cfg(test)]
 #[path = "apple_siwa_tests.rs"]
-mod tests;
+pub(crate) mod tests;

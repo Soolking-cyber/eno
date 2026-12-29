@@ -19,6 +19,7 @@ use uuid::Uuid;
 
 use super::id_vote::{Auth, Door, Failure, no_scope};
 use crate::queries::{SchoolReads, my_review_votes};
+use eno_session::admin::Own;
 
 /// Generous: the staff of a school, or everybody behind a phone company's address, share one.
 pub(super) const LIMIT: Limit = Limit {
@@ -58,11 +59,19 @@ async fn read(cx: &Cx, door: &Door, ip: &str, query: &Query) -> Result<Response,
     enforce(&cx.db, &LIMIT, ip).await?;
     let schools = ids(query, "ids");
     let reviews = ids(query, "reviews");
-    let me = door.caller()?.profile_id().await;
+    let caller = door.caller()?;
+    let me = caller.profile_id().await;
     let me = me.filter(|id| !id.is_empty()).map(Uuid::parse_str);
     let me = me
         .transpose()
         .map_err(|_| Error::Other("the token names no account".to_owned()))?;
+    let me = match me {
+        Some(id) => Some(Own {
+            id,
+            session: caller.session_id().await,
+        }),
+        None => None,
+    };
     let scope = no_scope(&cx.db);
     let reads = SchoolReads::new(&cx.db, &scope);
     let state = reads.live_state(&schools, me).await?;

@@ -44,6 +44,8 @@ pub struct SignIns {
     pub asked_who: AtomicUsize,
     /// What Next was handed for somebody's devices.
     pub pushed: Mutex<Vec<Value>>,
+    /// The files a link was made to.
+    pub signed: Mutex<Vec<String>>,
 }
 
 pub struct Stand {
@@ -175,6 +177,13 @@ pub async fn stand_in(mut stream: TcpStream, known: Arc<SignIns>, jwks: Value) {
                 json!({ "code": 403, "error_code": "session_not_found", "msg": "x" }),
             )
         }
+    } else if let Some(file) = path.strip_prefix("/storage/v1/object/sign/") {
+        // The storage server, which signs whatever it is asked to.
+        known.signed.lock().expect("lock").push(file.to_owned());
+        (
+            200,
+            json!({ "signedURL": format!("/object/sign/{file}?token=t") }),
+        )
     } else if path == "/api/internal/push" {
         (200, json!({ "ok": true }))
     } else {
@@ -218,6 +227,7 @@ pub fn server_with(stand: &Stand, more: &[(&str, &str)]) -> axum::Router {
         "HIDDEN_DESK_OWNER_EMAILS" => Some(email(DESK)),
         "NODE_ENV" => Some("production".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
+        "ENO_RS_PRIVATE_FILES_KEY" => Some("private files".to_owned()),
         name => std::env::var(name).ok(),
     };
     let guard = eno_guard::Guard::new(eno_server::settings(&env).expect("settings"));

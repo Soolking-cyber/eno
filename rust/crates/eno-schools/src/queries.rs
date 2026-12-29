@@ -26,6 +26,7 @@ use eno_db::{Db, DbError, DbTime, sqlx};
 use eno_listings::serialize::{
     BadImages, CARD_COLUMNS, CardRow, LISTING_FROM, safe_parse, serialize_listing_card,
 };
+use eno_session::admin::Own;
 use eno_trust::kyc_identity::verified_profile_ids;
 use indexmap::IndexMap;
 use serde::Serialize;
@@ -351,7 +352,7 @@ pub struct WriterFacts<'a> {
     pub enforcement_state: &'a str,
     pub trust_tier: &'a str,
     pub created_at: DbTime,
-    pub phone: Option<&'a str>,
+    pub has_phone: bool,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
@@ -394,7 +395,7 @@ fn eligibility(
     if p.enforcement_state != "good_standing" || p.trust_tier == "restricted" {
         return Err(WriteRefusal::AccountRestricted);
     }
-    if switches.require_phone && p.phone.is_none_or(str::is_empty) {
+    if switches.require_phone && !p.has_phone {
         return Err(WriteRefusal::PhoneRequired);
     }
     // Last: a restricted account is never sent off to make a profile first.
@@ -412,6 +413,27 @@ fn eligibility(
 
 fn db_error(error: sqlx::Error) -> Error {
     Error::Db(DbError::from(error))
+}
+
+/// Of each school or public review how many votes count, as the site runs the rules. Functions of the database say it
+/// (`scripts/rust-login-teachers.sql`), because the login may not read who voted, nor the accounts behind the votes.
+const SCHOOL_VOTES: &str = "SELECT id, up, down FROM public.school_vote_counts($1)";
+const REVIEW_VOTES: &str = "SELECT id, up, down FROM public.school_review_vote_counts($1)";
+
+async fn vote_counts(
+    db: &Db,
+    counts: &'static str,
+    ids: &[String],
+) -> Result<IndexMap<String, UpDown>, Error> {
+    let rows: Vec<(String, i64, i64)> = sqlx::query_as(counts)
+        .bind(ids)
+        .fetch_all(db)
+        .await
+        .map_err(db_error)?;
+    let counts = rows.into_iter();
+    Ok(counts
+        .map(|(id, up, down)| (id, UpDown { up, down }))
+        .collect())
 }
 
 struct VoteRow {
@@ -544,6 +566,9 @@ impl<'a> SchoolReads<'a> {
     ) -> Result<IndexMap<String, UpDown>, Error> {
         if school_ids.is_empty() {
             return Ok(IndexMap::new());
+        }
+        if self.switches == Switches::SITE {
+            return vote_counts(self.db, SCHOOL_VOTES, school_ids).await;
         }
         let sql = format!(
             r#"select v."schoolId", v."profileId", v.value from "SchoolVote" v
@@ -1090,6 +1115,9 @@ impl<'a> SchoolReads<'a> {
         if ids.is_empty() {
             return Ok(IndexMap::new());
         }
+        if self.switches == Switches::SITE {
+            return vote_counts(self.db, REVIEW_VOTES, &ids).await;
+        }
         let sql = format!(
             r#"select v."reviewId", v."profileId", v.value from "SchoolReviewVote" v
  join "SchoolReview" r on r.id = v."reviewId" join "School" s on s.id = r."schoolId" join "Profile" p on p.id = v."profileId"
@@ -1127,17 +1155,18 @@ impl<'a> SchoolReads<'a> {
     pub async fn live_state(
         &self,
         school_ids: &[String],
-        profile_id: Option<Uuid>,
+        me: Option<Own>,
     ) -> Result<LiveState, Error> {
         let ids = unique(school_ids, 400);
         let mine = async {
-            let Some(profile) = profile_id else {
+            let Some(me) = me else {
                 return Ok(Vec::new());
             };
             sqlx::query_as::<_, (String, i32)>(
-                r#"select "schoolId", value from "SchoolVote" where "profileId" = $1 and "schoolId" = any($2) order by "schoolId""#,
+                "SELECT id, value FROM public.own_school_votes($1, $2, $3)",
             )
-            .bind(profile)
+            .bind(me.id)
+            .bind(me.session)
             .bind(&ids)
             .fetch_all(self.db)
             .await
@@ -1145,7 +1174,7 @@ impl<'a> SchoolReads<'a> {
         };
         // The memo, not the fresh read of `is_counted_voter`: this runs on every page view.
         let verified = async {
-            let Some(profile) = profile_id else {
+            let Some(profile) = me.map(|me| me.id) else {
                 return Ok(None);
             };
             let counted = self.counted_voters(&[profile]).await?;
@@ -1306,7 +1335,7 @@ impl<'a> SchoolReads<'a> {
 /// # Errors
 /// A query that failed.
 pub async fn has_teacher_profile(db: &Db, profile_id: Uuid) -> Result<bool, Error> {
-    sqlx::query_scalar(r#"select exists (select 1 from "TeacherProfile" where "profileId" = $1)"#)
+    sqlx::query_scalar("SELECT public.has_teacher_profile($1)")
         .bind(profile_id)
         .fetch_one(db)
         .await
@@ -1320,17 +1349,17 @@ pub async fn has_teacher_profile(db: &Db, profile_id: Uuid) -> Result<bool, Erro
 pub async fn my_review_votes(
     db: &Db,
     review_ids: &[String],
-    profile_id: Uuid,
+    me: Own,
 ) -> Result<IndexMap<String, i32>, Error> {
     let asked = review_ids.get(..400).unwrap_or(review_ids);
-    let rows: Vec<(String, i32)> = sqlx::query_as(
-        r#"select "reviewId", value from "SchoolReviewVote" where "profileId" = $1 and "reviewId" = any($2) order by "reviewId""#,
-    )
-    .bind(profile_id)
-    .bind(asked)
-    .fetch_all(db)
-    .await
-    .map_err(db_error)?;
+    let rows: Vec<(String, i32)> =
+        sqlx::query_as("SELECT id, value FROM public.own_review_votes($1, $2, $3)")
+            .bind(me.id)
+            .bind(me.session)
+            .bind(asked)
+            .fetch_all(db)
+            .await
+            .map_err(db_error)?;
     Ok(rows.into_iter().collect())
 }
 
