@@ -25,7 +25,13 @@ struct Shelf<T> {
     running: HashMap<ListingWhere, Answer<T>>,
 }
 
-pub(super) struct Memo<T>(Arc<Mutex<Shelf<T>>>);
+pub(crate) struct Memo<T>(Arc<Mutex<Shelf<T>>>);
+
+impl<T> std::fmt::Debug for Memo<T> {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str("Memo")
+    }
+}
 
 impl<T> Default for Memo<T> {
     fn default() -> Self {
@@ -55,7 +61,7 @@ impl<T> Drop for Running<T> {
 
 impl<T: Clone + Send + Sync + 'static> Memo<T> {
     /// The answer for `key`; `read` only when there is none. `renew`: being asked for keeps it on the shelf.
-    pub(super) async fn get(
+    pub(crate) async fn get(
         &self,
         key: &ListingWhere,
         renew: bool,

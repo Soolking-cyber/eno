@@ -404,11 +404,14 @@ const READS: Record<string, string[]> = {
   'sitemap-listings': ['i18n.json'],
   'listings-map': ['district-words.json', 'feed.json', 'geo.json', 'geo-places.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'rever-buildings.json', 'school-logos.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   'brand-models': ['small-lists.json'],
+  'listings-feed': ['district-words.json', 'electronics-specs.json', 'feed.json', 'geo.json', 'geo-places.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'picker-provinces.json', 'rever-buildings.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
+  'listings-buildings': ['district-words.json', 'electronics-specs.json', 'feed.json', 'geo.json', 'geo-places.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'picker-provinces.json', 'rever-buildings.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
+  'brands': ['brand-icons.json', 'small-lists.json'], 'brand-logo': ['brand-icons.json'],
   // What a signed-in person reads.
   'notifications': [], 'conversations': [], 'conversations-unread': [], 'me': [], 'saved-listings': [],
   'dashboard': ['dispute-copy.json', 'i18n.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   // Launch wave L2.
-  'csp-report': [], 'signup-prompt': [], 'site-stats': [],
+  'csp-report': [], 'signup-prompt': [], 'site-stats': [], 'listing-view': ['small-lists.json'],
   'track-view': ['i18n.json', 'languages.json', 'language-names.json'],
   'track-outcome': ['i18n.json', 'languages.json', 'language-names.json'],
   'track-rental-journey': ['district-words.json', 'listings-districts.json'],

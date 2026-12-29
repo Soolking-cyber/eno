@@ -231,8 +231,15 @@ async fn build(
 fn not_found() -> Response {
     (
         StatusCode::NOT_FOUND,
-        // The type of the blob that Next keeps a cached answer in.
-        [(header::CONTENT_TYPE, "text/plain;charset=utf-8")],
+        [
+            // The type of the blob that Next keeps a cached answer in.
+            (header::CONTENT_TYPE, "text/plain;charset=utf-8"),
+            // An answer that names no time of its own gets the route's `revalidate`, and a year less that day for the old copy.
+            (
+                header::CACHE_CONTROL,
+                "s-maxage=86400, stale-while-revalidate=31449600",
+            ),
+        ],
         "Not Found",
     )
         .into_response()

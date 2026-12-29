@@ -9,18 +9,16 @@
 use std::fmt;
 use std::sync::Arc;
 
-use eno_ads::serve::{AdPick, HasId};
-#[cfg(not(test))]
-use eno_ads::serve::{ad_eligible_request, with_ad};
+use eno_ads::serve::{AdPick, AdServe, HasId, PickOpts, ad_eligible_request, with_ad};
 use eno_ai::translate::localize_listing_titles;
 use eno_base::job_pay_param::JOBS_CATEGORY_SLUG;
 use eno_base::listing_where::ListingWhere;
 use eno_base::province_match::PROVINCE_NAMES_EN;
 use eno_base::text_relevance::MatchClass;
 use eno_base::types::SerializedListingCard;
-use eno_core::cx::Cx;
+use eno_core::cx::{Cx, Error};
 use eno_core::edition_scope::RequestMemo;
-use eno_db::{BoxFuture, DbTime};
+use eno_db::{BoxFuture, DbError, DbTime, sqlx};
 use eno_listings::facet_counts::{
     FacetCountOptions, FacetCounts, FacetMemory, ReleaseKey, compute_facet_counts, released_params,
     subcategory_dimension, subcategory_drop_plan,
@@ -39,13 +37,12 @@ use eno_listings::related_rail::{
 };
 use eno_listings::semantic_rank::{Engine, SemanticArgs, SemanticRanker, VertexEngine};
 use eno_listings::serialize::{CardRow, serialize_listing_card};
+use eno_listings::trending_rail::{TRENDING_ORDER, pick_rail_ids};
 use indexmap::IndexMap;
 use js_compat::json::as_javascript;
 use js_compat::url::Query;
 use serde::{Serialize, Serializer, ser::Error as _};
 use serde_json::Value;
-#[cfg(test)]
-use tests::stand_in::{ad_eligible_request, with_ad};
 
 pub use eno_listings::feed_query::{Clause, FeedError, Feeds, Tag, feed_order_by};
 
@@ -73,6 +70,50 @@ pub trait Neighbours: Send + Sync + 'static {
         creatives: bool,
         preview: bool,
     ) -> BoxFuture<'a, AdPick>;
+}
+
+/// The public feed's own.
+struct Real {
+    cx: Cx,
+    ads: Arc<AdServe>,
+}
+
+impl Neighbours for Real {
+    fn rail_ids<'a>(
+        &'a self,
+        scoped: ListingWhere,
+        pool: i64,
+        take: usize,
+        exclude: &'a [String],
+    ) -> BoxFuture<'a, Result<Vec<String>, FeedError>> {
+        Box::pin(async move {
+            let pool = usize::try_from(pool).unwrap_or(0);
+            let ids = pick_rail_ids(
+                &self.cx,
+                &scoped,
+                &TRENDING_ORDER,
+                pool,
+                take,
+                Some(exclude),
+            );
+            ids.await.map_err(|error| match error {
+                Error::Db(error) => error.into(),
+                other => DbError::from(sqlx::Error::Protocol(other.to_string())).into(),
+            })
+        })
+    }
+
+    fn pick_ad<'a>(
+        &'a self,
+        feed: &'a ListingWhere,
+        lang: Option<&'a str>,
+        now: DbTime,
+        creatives: bool,
+        preview: bool,
+    ) -> BoxFuture<'a, AdPick> {
+        let o = PickOpts { creatives, preview };
+        Box::pin(self.ads.pick_ad(feed, lang, now, o))
+    }
 }
 
 #[derive(Clone, Copy, Debug, Default)]
@@ -104,7 +145,11 @@ impl FeedCard {
     }
 }
 
-impl HasId for FeedCard {}
+impl HasId for FeedCard {
+    fn id(&self) -> &str {
+        Self::id(self)
+    }
+}
 
 /// The answer, in the order its keys are sent.
 #[derive(Clone, Debug, PartialEq, Serialize)]
@@ -219,6 +264,20 @@ impl<E: Engine> fmt::Debug for FeedPayloads<E> {
 }
 
 impl FeedPayloads {
+    /// The public feed, with its rail and its ads. ⛔ `ads`: the process's one.
+    #[must_use]
+    pub fn public(cx: &Cx, feeds: Feeds, ads: Arc<AdServe>) -> Self {
+        let cx = cx.clone();
+        Self::new(
+            &cx,
+            feeds,
+            Arc::new(Real {
+                cx: cx.clone(),
+                ads,
+            }),
+        )
+    }
+
     #[must_use]
     pub fn new(cx: &Cx, feeds: Feeds, neighbours: Arc<dyn Neighbours>) -> Self {
         Self::with_engine(feeds, neighbours, VertexEngine(cx.clone()))

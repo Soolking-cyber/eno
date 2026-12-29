@@ -62,16 +62,19 @@ async fn every_name_takes_the_branch_of_the_typescript() {
             .as_str()
             .or((case["status"] == 404).then_some("text/plain;charset=utf-8"));
         assert_eq!(header(header::CONTENT_TYPE), kind, "{file}");
-        assert_eq!(
-            header(header::CACHE_CONTROL),
-            case["cache"].as_str(),
-            "{file}"
-        );
+        // Nor how long it is kept: Next adds that too, from `revalidate`.
+        let kept = case["cache"]
+            .as_str()
+            .or((case["status"] == 404).then_some(KEPT));
+        assert_eq!(header(header::CACHE_CONTROL), kept, "{file}");
         assert_eq!(text(answer).await, case["body"].as_str().unwrap(), "{file}");
         names += 1;
     }
     assert!(names > 45, "{names}");
 }
+
+/// What Next sends with a file that does not exist.
+const KEPT: &str = "s-maxage=86400, stale-while-revalidate=31449600";
 
 /// Nothing listens at the database's address.
 #[tokio::test]
@@ -107,6 +110,7 @@ async fn the_router_answers_404_and_500_and_keeps_no_failure() {
     };
     let missing = ask("/sitemaps/listings-200.xml").await;
     assert_eq!(missing.status(), StatusCode::NOT_FOUND);
+    assert_eq!(missing.headers()[header::CACHE_CONTROL], KEPT);
     assert_eq!(text(missing).await, "Not Found");
     for _ in 0..2 {
         let failed = ask("/sitemaps/listings-0.xml").await;

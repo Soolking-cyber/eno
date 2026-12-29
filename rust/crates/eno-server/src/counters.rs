@@ -1,4 +1,4 @@
-//! The counters: what a page sends without reading an answer, and the footer's four numbers.
+//! The counters: what a page sends without reading an answer, the footer's four numbers, and the views of a listing.
 //!
 //! They are here only where [`LIVE`] is `true` and everything they need is set. A counter that lacks a setting would still answer 204 and
 //! count nothing, so then none of them is mounted, `eno-route.sh on` refuses their groups, and the log names the setting. What else the
@@ -17,6 +17,7 @@ use eno_core::{
 };
 use eno_db::Db;
 use eno_fetch::Fetch;
+use eno_listings::routes::id_view;
 use eno_metrics::{
     page_visits_store::PageVisits,
     routes::{
@@ -132,6 +133,7 @@ impl Counters {
         };
         let scope = EditionScope::new(db.clone(), &self.edition);
         Ok(in_memory
+            .merge(id_view::routes())
             .merge(csp_report::routes())
             .merge(signup_prompt::routes())
             .merge(site_stats::routes(scope))

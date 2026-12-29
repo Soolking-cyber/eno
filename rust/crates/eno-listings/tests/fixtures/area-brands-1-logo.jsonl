@@ -14,8 +14,8 @@
 {"icon":null,"logo":"M0 0#","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>",96]}
 {"icon":null,"logo":"  <svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>\n","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>",96]}
-{"icon":null,"logo":"<?xml version=\"1.0\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>",96]}
-{"icon":null,"logo":"<!-- a --><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>",96]}
+{"icon":null,"logo":"<?xml version=\"1.0\"?>\n<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":null}
+{"icon":null,"logo":"<!-- a --><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"#f00\" d=\"M0 0\"/></svg>","q":"","out":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"#111827\" d=\"M0 0\"/></svg>",96]}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path FILL=\"red\" d=\"M0\"/></svg>","q":"","out":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"#111827\" d=\"M0\"/></svg>",96]}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"blue\"><path fill=\"none\" d=\"M0\"/></svg>","q":"","out":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"#111827\"><path fill=\"#111827\" d=\"M0\"/></svg>",96]}
@@ -28,21 +28,21 @@
 {"icon":null,"logo":"<svg/>","q":"","out":null}
 {"icon":null,"logo":"<svg","q":"","out":null}
 {"icon":null,"logo":"x<svg","q":"","out":null}
-{"icon":null,"logo":"<svgx><svg >","q":"","out":["<svg fill=\"#111827\" >",96]}
+{"icon":null,"logo":"<svgx><svg >","q":"","out":null}
 {"icon":null,"logo":"<svg-a></svg>","q":"","out":null}
 {"icon":null,"logo":"<SVG viewBox=\"0 0 1 1\"></SVG>","q":"","out":null}
-{"icon":null,"logo":"<SVG><svg></svg></SVG>","q":"","out":["<svg fill=\"#111827\"><svg></svg></SVG>",96]}
-{"icon":null,"logo":"é<p>ü<svg>ạ</svg>","q":"","out":["<svg fill=\"#111827\">ạ</svg>",96]}
+{"icon":null,"logo":"<SVG><svg></svg></SVG>","q":"","out":null}
+{"icon":null,"logo":"é<p>ü<svg>ạ</svg>","q":"","out":null}
 {"icon":null,"logo":"text <svg/>","q":"","out":null}
-{"icon":null,"logo":"<SVG ><svg/></SVG>","q":"","out":["<svg fill=\"#111827\" ><svg/></SVG>",96]}
-{"icon":null,"logo":"<svg/><SVG fill=\"x\">","q":"","out":["<SVG fill=\"#111827\">",96]}
+{"icon":null,"logo":"<SVG ><svg/></SVG>","q":"","out":null}
+{"icon":null,"logo":"<svg/><SVG fill=\"x\">","q":"","out":null}
 {"icon":null,"logo":"<svg a=\"1\"></svg>","q":"","out":["<svg fill=\"#111827\" a=\"1\"></svg>",96]}
 {"icon":null,"logo":"<svg﻿></svg>","q":"","out":["<svg fill=\"#111827\"﻿></svg>",96]}
 {"icon":null,"logo":"<svg></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><path d=\"M0 0h1v1z\"/></svg>",96]}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><use xlink=\"x\"/></svg>","q":"","out":null}
-{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><useful/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><useful/></svg>",96]}
-{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><use_x/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><use_x/></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><useful/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><use_x/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><use-x/></svg>","q":"","out":null}
 {"icon":null,"logo":"<!DOCTYPE svg><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":null}
 {"icon":null,"logo":"<!doctype x><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":null}
@@ -52,10 +52,10 @@
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><foreignObject/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><FOREIGNOBJECT ></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><image/></svg>","q":"","out":null}
-{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><images/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><images/></svg>",96]}
-{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><ſcript/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><ſcript/></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><images/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><ſcript/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">< use/></svg>","q":"","out":null}
-{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><use/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><use/></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><use/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" onload=\"a\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" onLoad\n =1><path d=\"M0 0h1v1z\"/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" onx=1><path d=\"M0 0h1v1z\"/></svg>","q":"","out":null}
@@ -68,12 +68,12 @@
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a data-src=\"x\"/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a xhref =1/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a HREF\n=\"x\"/></svg>","q":"","out":null}
-{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a hrefx=\"1\"/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a hrefx=\"1\"/></svg>",96]}
-{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a ſrc=\"1\"/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a ſrc=\"1\"/></svg>",96]}
-{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a srcſet=\"1\"/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a srcſet=\"1\"/></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a hrefx=\"1\"/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a ſrc=\"1\"/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a srcſet=\"1\"/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><style>a{}</style></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">< STYLE ></svg>","q":"","out":null}
-{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><styles/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><styles/></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><styles/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><?xml-stylesheet x?></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><g style=\"@IMPORT x\"/></svg>","q":"","out":null}
 {"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">&#x75;</svg>","q":"","out":null}
@@ -99,6 +99,33 @@
 {"icon":null,"logo":"","q":"","out":null}
 {"icon":null,"logo":"   ","q":"","out":null}
 {"icon":null,"logo":"\n","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect/><circle/><g><linearGradient id=\"a\"><stop/></linearGradient><radialGradient/></g></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rect/><circle/><g><linearGradient id=\"a\"><stop/></linearGradient><radialGradient/></g></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><lineargradient/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rdf:RDF><cc:Work><dc:format>x</dc:format></cc:Work></rdf:RDF></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rdf:RDF><cc:Work><dc:format>x</dc:format></cc:Work></rdf:RDF></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><rdf:a1/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><foo:path/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><animate/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><a/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><text>x</text></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><filter/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><sfw/><slices/><sliceSourceBounds/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><sfw/><slices/><sliceSourceBounds/></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><!-- note --></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">< / path></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\">< / path></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"></ path></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"></ path></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><//path></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><//path></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path/>a < b</svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" xmlns:svg=\"http://www.w3.org/2000/svg\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" xmlns:svg=\"http://www.w3.org/2000/svg\"><path d=\"M0 0h1v1z\"/></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" xmlns:dc=\"http://www.w3.org/2000/svg\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" XMLNS:x = 'HTTP://WWW.W3.ORG/2000/SVG/x'><path d=\"M0 0h1v1z\"/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" xmlns:svgx=\"http://www.w3.org/2000/svg\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" xmlns:svg.b=\"http://www.w3.org/2000/svg\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" xmlns:svg.b=\"http://www.w3.org/2000/svg\"><path d=\"M0 0h1v1z\"/></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" xmlns:ſvg=\"http://www.w3.org/2000/ſvg\"><path d=\"M0 0h1v1z\"/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" xmlns:ſvg=\"http://www.w3.org/2000/ſvg\"><path d=\"M0 0h1v1z\"/></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><sodipodi:namedview/><inkscape:grid/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><sodipodi:namedview/><inkscape:grid/></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><Path/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path/></svg>","q":"","out":null}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path /></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path /></svg>",96]}
+{"icon":null,"logo":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><symbol/><title/><desc/><metadata/><polygon/><polyline/><line/><ellipse/><clipPath/><mask/><defs/></svg>","q":"","out":["<svg fill=\"#111827\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><symbol/><title/><desc/><metadata/><polygon/><polyline/><line/><ellipse/><clipPath/><mask/><defs/></svg>",96]}
 {"icon":null,"logo":"M0 0h1v1z","q":"","out":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"#111827\" d=\"M0 0h1v1z\"/></svg>",96]}
 {"icon":null,"logo":"M0 0h1v1z","q":"c=","out":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"#111827\" d=\"M0 0h1v1z\"/></svg>",96]}
 {"icon":null,"logo":"M0 0h1v1z","q":"c=zz","out":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\"><path fill=\"#\" d=\"M0 0h1v1z\"/></svg>",96]}

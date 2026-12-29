@@ -69,6 +69,54 @@ static SVG_START: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"<svg[\
 static FILL: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r#"fill="[^"]*""#).ok());
 static SVG_TAG: LazyLock<Option<Regex>> = LazyLock::new(|| Regex::new(r"<svg\b").ok());
 
+/// What a logo is made of. The last three are an editor's own notes and draw nothing.
+const ELEMENTS: [&str; 22] = [
+    "svg",
+    "g",
+    "defs",
+    "symbol",
+    "title",
+    "desc",
+    "metadata",
+    "path",
+    "rect",
+    "circle",
+    "ellipse",
+    "line",
+    "polygon",
+    "polyline",
+    "linearGradient",
+    "radialGradient",
+    "stop",
+    "clipPath",
+    "mask",
+    "sfw",
+    "slices",
+    "sliceSourceBounds",
+];
+static ELEMENT: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"<\s*\/?\s*([^\s>/]+)").ok());
+static NOTE: LazyLock<Option<Regex>> =
+    LazyLock::new(|| Regex::new(r"^(?:rdf|cc|dc|inkscape|sodipodi):[A-Za-z]+$").ok());
+/// On the copy in lower case, like [`REFUSED`]: a prefix that is declared to be the drawing's own language.
+static DRAWING_PREFIX: LazyLock<Option<Regex>> = LazyLock::new(|| {
+    Regex::new(r#"xmlns:(?!svg\b)[\w.-]+\s*=\s*["']http:\/\/www\.w3\.org\/2000\/svg"#).ok()
+});
+
+/// Only drawing elements, and the notes of an editor, whose prefix the renderer passes over.
+fn draws_only(path: &str, low: &str) -> bool {
+    let (Some(element), Some(note), Some(prefix)) =
+        (ELEMENT.as_ref(), NOTE.as_ref(), DRAWING_PREFIX.as_ref())
+    else {
+        return false;
+    };
+    prefix.find(low).is_none()
+        && element.find_iter(path).all(|found| {
+            let name = found.group(1).and_then(|range| path.get(range));
+            name.is_some_and(|name| ELEMENTS.contains(&name) || note.find(name).is_some())
+        })
+}
+
 /// The blocklist: nothing that could make the renderer read something else. A pattern that did not compile refuses all.
 fn allowed(path: &str) -> bool {
     let low = path.to_ascii_lowercase();
@@ -76,6 +124,9 @@ fn allowed(path: &str) -> bool {
         return false;
     };
     if refused.iter().any(|pattern| pattern.find(&low).is_some()) || low.contains("&#") {
+        return false;
+    }
+    if !draws_only(path, &low) {
         return false;
     }
     url.find_iter(&low).all(|found| {

@@ -10,11 +10,13 @@ workspace = true
 [dependencies]
 axum = "0.8.9"
 eno-account = { path = "../eno-account" }
+eno-ads = { path = "../eno-ads" }
 eno-agents = { path = "../eno-agents" }
 eno-ai = { path = "../eno-ai" }
 eno-auth = { path = "../eno-auth" }
 eno-base = { path = "../eno-base" }
 eno-bridge = { path = "../eno-bridge" }
+eno-browse = { path = "../eno-browse" }
 eno-chat = { path = "../eno-chat" }
 eno-core = { path = "../eno-core" }
 eno-db = { path = "../eno-db" }
@@ -25,6 +27,7 @@ eno-listings = { path = "../eno-listings" }
 eno-metrics = { path = "../eno-metrics" }
 eno-pages = { path = "../eno-pages" }
 eno-partner = { path = "../eno-partner" }
+eno-photos = { path = "../eno-photos" }
 eno-schools = { path = "../eno-schools" }
 eno-session = { path = "../eno-session" }
 serde = { version = "1.0.230", features = ["derive"] }

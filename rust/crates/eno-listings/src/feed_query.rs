@@ -9,7 +9,7 @@
 #![warn(unused, clippy::all, clippy::todo)]
 
 mod listing_db;
-mod memo;
+pub(crate) mod memo;
 #[cfg(test)]
 pub(crate) mod tests;
 
@@ -59,6 +59,7 @@ use js_compat::text::{to_lower_case, trim, utf16_truncate};
 use js_compat::url::Query;
 use serde::Serialize;
 
+use crate::common_words::WordReads;
 use crate::feed_window;
 use crate::job_pay_first::{JobsHeadError, PaidJobs, PaidJobsError};
 use crate::map_area::{MapAreas, map_area_width};
@@ -537,6 +538,7 @@ impl Feeds {
                 districts: DistrictDirectory::new(cx.db.clone(), edition.clone()),
                 db: cx.db.clone(),
                 edition,
+                words: WordReads::new(cx.db.clone()),
             },
             map_areas: MapAreas::new(cx.db.clone()),
             counts: Memo::default(),

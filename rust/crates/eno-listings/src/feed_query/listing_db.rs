@@ -12,6 +12,7 @@ use eno_db::{BoxFuture, Db, DbErrorKind, DbTime, float15};
 use js_compat::url::Query;
 
 use super::{FeedError, FeedOptions, Feeds, Tag};
+use crate::common_words::{WordReads, read_from_rows, walked};
 use crate::facet_counts::{FacetSource, Group, read_categories, read_count, read_groups};
 use crate::feed_diversity::{
     self, Diversifiable, GOODS_CATEGORY_SLUGS, GOODS_SEAT_ROWS, SHARED_SEAT_SELLERS,
@@ -32,12 +33,34 @@ pub struct ListingDb {
     pub db: Db,
     pub edition: EditionScope,
     pub districts: DistrictDirectory,
+    pub words: WordReads,
 }
 
 /// `SELECT … WHERE …` over the listings called `l`.
 fn select(columns: &str, from: &str, r#where: &ListingWhere) -> QueryBuilder<Postgres> {
     let mut sql = QueryBuilder::new(format!("SELECT {columns} FROM {from} WHERE "));
     r#where.push_sql(&mut sql, "l");
+    sql
+}
+
+/// The first `take` rows after `skip`, chosen by their ids: only those few are read whole and joined, not every match on its way through the
+/// sorting.
+fn select_page(
+    columns: &str,
+    from: &str,
+    r#where: &ListingWhere,
+    order: &[ListingOrder],
+    skip: usize,
+    take: usize,
+) -> QueryBuilder<Postgres> {
+    let mut sql = QueryBuilder::new(format!(
+        r#"SELECT {columns} FROM {from} WHERE l.id IN (SELECT l.id FROM "Listing" l WHERE "#
+    ));
+    r#where.push_sql(&mut sql, "l");
+    push_order(&mut sql, "l", order);
+    sql.push(" LIMIT ").push_bind(row_count(take));
+    sql.push(" OFFSET ").push_bind(row_count(skip)).push(")");
+    push_order(&mut sql, "l", order);
     sql
 }
 
@@ -59,15 +82,22 @@ impl ListingDb {
         Ok(scope.and_onto(r#where))
     }
 
+    /// [`WordReads::suited`]
+    pub async fn suited(&self, r#where: ListingWhere, first: Option<usize>) -> ListingWhere {
+        self.words.suited(r#where, first).await
+    }
+
     /// `findFirst({ where, select: { id: true } })`: is there one?
     pub(super) async fn any(&self, r#where: &ListingWhere) -> Result<bool, FeedError> {
-        let mut sql = select("l.id", LISTING, r#where);
+        let r#where = self.suited(r#where.clone(), Some(1)).await;
+        let mut sql = select("l.id", LISTING, &r#where);
         sql.push(" LIMIT 1");
         let id: Option<String> = sql.build_query_scalar().fetch_optional(&self.db).await?;
         Ok(id.is_some())
     }
 
     pub(super) async fn count_all(&self, r#where: &ListingWhere) -> Result<i64, FeedError> {
+        let r#where = self.suited(r#where.clone(), None).await;
         Ok(read_count(&self.db, |sql| r#where.push_sql(sql, "")).await?)
     }
 
@@ -76,6 +106,7 @@ impl ListingDb {
         r#where: &ListingWhere,
     ) -> Result<Arc<[(String, i64)]>, FeedError> {
         let by = ["subcategorySlug"];
+        let r#where = self.suited(r#where.clone(), None).await;
         let groups = read_groups(&self.db, &by, &[], |sql| r#where.push_sql(sql, "")).await?;
         let named = groups.into_iter().filter_map(|group| {
             let slug = group.keys.into_iter().next().flatten()?;
@@ -89,7 +120,8 @@ impl ListingDb {
     /// # Errors
     /// The database's.
     pub async fn prices(&self, r#where: &ListingWhere) -> Result<Vec<PriceGroup>, FeedError> {
-        let mut sql = select("l.price, count(*)", LISTING, r#where);
+        let r#where = self.suited(r#where.clone(), None).await;
+        let mut sql = select("l.price, count(*)", LISTING, &r#where);
         sql.push(" GROUP BY l.price ORDER BY l.price");
         let groups: Vec<(f64, i64)> = sql.build_query_as().fetch_all(&self.db).await?;
         let groups = groups.into_iter().map(|(price, count)| PriceGroup {
@@ -120,10 +152,9 @@ impl ListingDb {
         skip: usize,
         take: usize,
     ) -> Result<Vec<CardRow>, FeedError> {
-        let mut sql = select(CARD_COLUMNS, LISTING_FROM, r#where);
-        push_order(&mut sql, "l", order);
-        sql.push(" LIMIT ").push_bind(row_count(take));
-        sql.push(" OFFSET ").push_bind(row_count(skip));
+        let first = walked(order, skip.saturating_add(take));
+        let r#where = self.suited(r#where.clone(), first).await;
+        let mut sql = select_page(CARD_COLUMNS, LISTING_FROM, &r#where, order, skip, take);
         Ok(sql.build_query_as().fetch_all(&self.db).await?)
     }
 }
@@ -141,7 +172,8 @@ impl PageSource for ListingDb {
 
     fn cards(&self, where_: ListingWhere) -> BoxFuture<'_, Result<Vec<CardRow>, FeedError>> {
         Box::pin(async move {
-            let mut sql = select(CARD_COLUMNS, LISTING_FROM, &where_);
+            // By their ids: no index of words is needed for these few.
+            let mut sql = select(CARD_COLUMNS, LISTING_FROM, &read_from_rows(where_));
             Ok(sql.build_query_as().fetch_all(&self.db).await?)
         })
     }
@@ -167,9 +199,8 @@ impl RankSource for ListingDb {
         take: usize,
     ) -> BoxFuture<'a, Result<Vec<RankRow>, FeedError>> {
         Box::pin(async move {
-            let mut sql = select(RANK_COLUMNS, RANK_FROM, &where_);
-            push_order(&mut sql, "l", order);
-            sql.push(" LIMIT ").push_bind(row_count(take));
+            let where_ = self.suited(where_, walked(order, take)).await;
+            let mut sql = select_page(RANK_COLUMNS, RANK_FROM, &where_, order, 0, take);
             Ok(sql.build_query_as().fetch_all(&self.db).await?)
         })
     }
@@ -314,6 +345,7 @@ impl FeedSource for ListingDb {
         take: usize,
     ) -> BoxFuture<'_, Result<Vec<SellerRank>, FeedError>> {
         Box::pin(async move {
+            let where_ = self.suited(where_, None).await;
             let mut sql = select(r#"l."sellerId", max(l."rankScore")"#, LISTING, &where_);
             sql.push(
                 r#" GROUP BY l."sellerId" ORDER BY max(l."rankScore") DESC, l."sellerId" DESC LIMIT "#,
@@ -325,7 +357,9 @@ impl FeedSource for ListingDb {
 
     fn best_rank(&self, where_: ListingWhere) -> BoxFuture<'_, Result<Option<f64>, FeedError>> {
         Box::pin(async move {
-            let mut sql = select(r#"max(l."rankScore")"#, LISTING, &where_);
+            let where_ = self.suited(where_, None).await;
+            // `+ 0`: of a few shops' rows, not down the order of all ranks until one of theirs comes.
+            let mut sql = select(r#"max(l."rankScore" + 0)"#, LISTING, &where_);
             Ok(sql.build_query_scalar().fetch_one(&self.db).await?)
         })
     }
@@ -348,6 +382,8 @@ impl Departures for ListingDb {
 
     fn count(&self, where_: ListingWhere, take: i64) -> BoxFuture<'_, Result<i64, FeedError>> {
         Box::pin(async move {
+            let first = usize::try_from(take).ok();
+            let where_ = self.suited(where_, first).await;
             let mut sql = QueryBuilder::new("SELECT count(*) FROM (");
             sql.push(r#"SELECT 1 FROM "Listing" l WHERE "#);
             where_.push_sql(&mut sql, "l");
@@ -381,6 +417,7 @@ impl StockSource for ListingDb {
 
     fn cheapest(&self, where_: ListingWhere) -> BoxFuture<'_, Result<Option<f64>, FeedError>> {
         Box::pin(async move {
+            let where_ = self.suited(where_, None).await;
             let mut sql = select("min(l.price)", LISTING, &where_);
             let price: Option<f64> = sql.build_query_scalar().fetch_one(&self.db).await?;
             Ok(price.map(float15))
@@ -433,14 +470,16 @@ impl FacetSource for RequestFeeds {
         present: Vec<&'static str>,
     ) -> BoxFuture<'_, Result<Vec<Group>, ScopeError>> {
         Box::pin(async move {
-            let db = &self.feeds.listings().db;
+            let listings = self.feeds.listings();
+            let (db, where_) = (&listings.db, listings.suited(where_, None).await);
             Ok(read_groups(db, by, &present, |sql| where_.push_sql(sql, "")).await?)
         })
     }
 
     fn count(&self, where_: ListingWhere) -> BoxFuture<'_, Result<i64, ScopeError>> {
         Box::pin(async move {
-            let db = &self.feeds.listings().db;
+            let listings = self.feeds.listings();
+            let (db, where_) = (&listings.db, listings.suited(where_, None).await);
             Ok(read_count(db, |sql| where_.push_sql(sql, "")).await?)
         })
     }

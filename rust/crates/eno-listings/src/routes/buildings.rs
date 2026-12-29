@@ -111,6 +111,7 @@ async fn pins(feeds: &Feeds, p: &Query) -> Result<Pins, FeedError> {
     // Teachers are left out, as `scopedListingWhere` does when nothing asks for them.
     let scope = listings.edition.scoped_listing(Some(&memo), false).await?;
     let scoped = scope.and_onto(ListingWhere::And(wanted));
+    let scoped = listings.suited(scoped, None).await;
     let mut sql = QueryBuilder::<Postgres>::new(
         r#"SELECT l."buildingKey" AS building, l."subcategorySlug" AS subcategory, count(*) AS count, min(l.price) AS min, max(l.price) AS max FROM "Listing" l WHERE "#,
     );

@@ -21,6 +21,11 @@ const V1_STATUS = ['src/app/api/v1/status/route.ts', ...['api/auth', 'api/discov
 /** Who asks, and what decides which threads a person is shown. */
 const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch'].map((name) => `src/lib/${name}.ts`)
 const THREADS = ['app-review-gates', 'edition', 'edition-scope', 'support-thread', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
+/** What the feed's filters, counts, order and cards are made of. */
+const FEED = [...CARDS, ...['answer', 'payload', 'query'].map((name) => `src/app/api/listings/feed-${name}.ts`), ...['keyword-rank', 'ranked-page', 'semantic-rank'].map((name) => `src/app/api/listings/${name}.ts`),
+  ...['ads/creative-gate', 'ads/review-jev', 'ads/serve', 'app-review-gates', 'attr-match', 'category-id', 'core/related-rail', 'core/trending-rail', 'district-canonical', 'district-match', 'district-query', 'district-slug', 'electronics-specs', 'facet-counts', 'facet-tokens', 'feed-diversity', 'feed-model',
+    'feed-window', 'fold', 'geo', 'geo-radius', 'hidden-sellers', 'home-facts', 'job-pay-first', 'job-pay-param', 'listing-condition', 'listing-ids', 'live-brands', 'map-area', 'map-points', 'multi-facet', 'posted-filter', 'price-histogram', 'province-match', 'ranking', 'ranking-formula',
+    'rental-homes', 'rental-places', 'rental-sheet', 'search-match', 'search-synonyms', 'spell-correct', 'taxonomy', 'teachers/card-proof', 'text-relevance', 'video-filter', 'ward-areas', 'word-drop'].map((name) => `src/lib/${name}.ts`)]
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
   '/.well-known/openai-apps-challenge': { route: 'api/well-known/openai-apps-challenge', rust: 'rust/crates/eno-server/src/documents.rs' },
@@ -94,6 +99,10 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/listings/map': { route: 'api/listings/map', rust: `${CRATES}/eno-schools/src/routes/listings_map.rs`, only: [...CARDS, 'src/app/api/listings/feed-query.ts',
     ...['app-review-gates', 'district-canonical', 'district-query', 'geo', 'geo-radius', 'listing-map-glyph', 'map-area', 'map-points', 'schools/job-logos', 'schools/job-match', 'schools/logic', 'search-match', 'search-synonyms', 'ward-areas'].map((name) => `src/lib/${name}.ts`)] },
   '/api/brands/{slug}/models': { route: 'api/brands/[slug]/models', rust: `${LISTINGS}/brands_slug_models.rs`, only: ['src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/eno-run-sellers.ts'] },
+  '/api/listings': { route: 'api/listings', rust: `${CRATES}/eno-browse/src/routes/listings.rs`, only: FEED },
+  '/api/listings/buildings': { route: 'api/listings/buildings', rust: `${LISTINGS}/buildings.rs`, only: [...FEED, 'src/lib/listing-map-glyph.ts'] },
+  '/api/brands': { route: 'api/brands', rust: `${LISTINGS}/brands.rs`, only: ['api/handler', 'brand-icons', 'brand-normalize', 'edition', 'edition-scope', 'eno-run-sellers'].map((name) => `src/lib/${name}.ts`) },
+  '/api/brands/{slug}/logo': { route: 'api/brands/[slug]/logo', rust: `${LISTINGS}/brands_slug_logo.rs`, only: ['src/lib/brand-icons.ts', 'src/lib/brand-normalize.ts'] },
   // What a signed-in person reads. `only`: the account code behind src/lib/admin.ts also makes and changes accounts.
   '/api/notifications': { route: 'api/notifications', rust: `${CRATES}/eno-account/src/routes/notifications.rs`, only: [...WHO, ...THREADS, 'src/lib/api/handler.ts', 'src/lib/notification-scope.ts', 'src/lib/unread.ts'] },
   '/api/conversations': { route: 'api/conversations', rust: `${CRATES}/eno-chat/src/routes/conversations.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'storefront-avatar', 'thread-kind', 'trips/dm-thread', 'utils', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
@@ -103,6 +112,7 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/saved-listings': { route: 'api/saved-listings', rust: `${LISTINGS}/saved_listings.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/listing-ids.ts', 'src/lib/saved-listings.ts'] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
+  '/api/listings/{id}/view': { route: 'api/listings/[id]/view', rust: `${LISTINGS}/id_view.rs`, only: ['admin', 'bot-ua', 'client-ip', 'listing-counters'].map((name) => `src/lib/${name}.ts`) },
   '/api/page-speed': { route: 'api/page-speed', rust: `${COUNTERS}/page_speed.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/rum/ops.ts', 'src/lib/rum/shared.ts', 'src/lib/rum/store.ts', 'src/lib/signup-prompt.ts'] },
   '/api/page-visits': { route: 'api/page-visits', rust: `${COUNTERS}/page_visits.rs`, only: ['src/lib/admin.ts', 'src/lib/bot-ua.ts', 'src/lib/client-ip.ts', 'src/lib/consent-value.ts', 'src/lib/page-visits/shared.ts', 'src/lib/page-visits/store.ts', 'src/lib/rum/store.ts', 'src/lib/storefront-host.ts'] },
   '/api/signup-prompt': { route: 'api/signup-prompt', rust: `${COUNTERS}/signup_prompt.rs` },

@@ -1,6 +1,7 @@
 //! `src/lib/ads/review-jev.ts`; unit `shared:lib/ads#4`, note `shared-lib_ads-4.md`.
 
 use crate::review_reasons::ReviewReasonCode;
+use eno_core::cx::Config;
 use serde::Serialize;
 use serde_json::Value;
 
@@ -130,12 +131,22 @@ pub fn ad_review_key(gemini_model: &str) -> String {
     todo!()
 }
 
+/// Judged before the thresholds were measured.
+#[must_use]
 pub fn is_provisional_review(m: &str) -> bool {
-    todo!()
+    m.contains("@provisional")
 }
 
+/// May an ad that was reviewed under this key be priced, booked or served here? `allow_provisional`: [`provisional_review_allowed`].
+#[must_use]
 pub fn review_counts_here(m: &str, allow_provisional: bool) -> bool {
-    todo!()
+    allow_provisional || !is_provisional_review(m)
+}
+
+/// For a preview only. ⚠️ Exactly "1": unlike `ADS_CREATIVE_OPEN` it is not trimmed.
+#[must_use]
+pub fn provisional_review_allowed(config: &Config) -> bool {
+    config.get("AD_REVIEW_ALLOW_PROVISIONAL") == Some("1")
 }
 
 pub fn jev_ad_questions() -> Value {

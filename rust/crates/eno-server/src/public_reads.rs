@@ -1,4 +1,5 @@
-//! Public addresses that only read: the first launch wave, and groups 1 and 2 of those that follow. All of them are in one router with one [`Cx`], so that each cache is there once.
+//! Public addresses that only read: the first launch wave, and groups 1, 2 and 2b of those that follow.
+//! All of them are in one router with one [`Cx`], so that each cache is there once.
 //!
 //! Without a database or without the edition of the site none of them is mounted, and then `eno-route.sh on` refuses their groups: an
 //! address here would only fail.
@@ -6,21 +7,30 @@
 use std::sync::Arc;
 
 use axum::Router;
+use eno_ads::serve::AdServe;
 use eno_agents::mcp_docs_tools::share_site_facts;
 use eno_base::edition::EditionConfig;
 use eno_bridge::Bridge;
+use eno_browse::{
+    listings_feed_answer::FeedAnswers, listings_feed_payload::FeedPayloads, routes::listings,
+};
 use eno_core::{
     cx::{Config, Cx},
     edition_scope::EditionScope,
 };
 use eno_db::Db;
 use eno_fetch::Fetch;
-use eno_listings::{feed_query::Feeds, routes::brands_slug_models, site_facts::SiteFactsCache};
+use eno_listings::{
+    feed_query::Feeds,
+    routes::{brands, brands_slug_logo, brands_slug_models, buildings},
+    site_facts::SiteFactsCache,
+};
 use eno_pages::routes::sitemaps_file;
+use eno_photos::Photos;
 use eno_schools::routes::listings_map;
 
 /// What these routes read through [`Config`], with the values of the Next container: absent there, absent here.
-const SETTINGS: [&str; 15] = [
+const SETTINGS: [&str; 17] = [
     "NEXT_PUBLIC_APP_URL",
     "NEXT_PUBLIC_SUPABASE_URL",
     "NEXT_PUBLIC_IMAGE_INTERNAL_ORIGIN",
@@ -37,6 +47,9 @@ const SETTINGS: [&str; 15] = [
     "VISA_SHOP_OWNER_EMAIL",
     // The typeahead's count of a product line is the feed's own.
     "NEXT_PUBLIC_APP_REVIEW_GATES",
+    // Which ads the feed may show.
+    "ADS_CREATIVE_OPEN",
+    "AD_REVIEW_ALLOW_PROVISIONAL",
     // Which ways to sign in are on is asked of the auth server.
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
 ];
@@ -45,6 +58,7 @@ pub struct Settings {
     config: Arc<Config>,
     edition: Result<EditionConfig, String>,
     bridge: Result<Bridge, String>,
+    photos: Option<Photos>,
 }
 
 impl Settings {
@@ -60,6 +74,9 @@ impl Settings {
         Self {
             config: Arc::new(config),
             edition: EditionConfig::from_env(&var),
+            photos: var("ENO_PHOTO_HELPER").map_or_else(Photos::installed, |program| {
+                Some(Photos::at(program.into()))
+            }),
             bridge: bridge(var),
         }
     }
@@ -106,13 +123,28 @@ impl Settings {
             all = all.merge(listing_reads());
             all = all.merge(sitemaps_file::listing_files());
             all = all.merge(brands_slug_models::routes(scope.clone()));
-            all = all.merge(listings_map::routes(Feeds::new(&cx, scope)));
+            all = all.merge(brands::routes(scope.clone()));
+            all = all.merge(feed(&cx, Feeds::new(&cx, scope)));
+        }
+        // Without the process that draws there is no logo to answer with, only errors.
+        match self.photos {
+            Some(photos) => all = all.merge(brands_slug_logo::routes(Arc::new(photos))),
+            None => tracing::error!("no photo process: the brand logos are not mounted"),
         }
         if sign_in {
             all = all.merge(eno_auth::routes::providers::routes());
         }
         Ok(Some(all.with_state(cx)))
     }
+}
+
+/// The feed and what shows the same rows: one [`Feeds`] for the three, so that their counts and their memory are one.
+fn feed(cx: &Cx, feeds: Feeds) -> Router<Cx> {
+    let ads = Arc::new(AdServe::new(cx));
+    let answers = FeedAnswers::new(FeedPayloads::public(cx, feeds.clone(), ads));
+    listings::reads(Arc::new(answers))
+        .merge(buildings::routes(feeds.clone()))
+        .merge(listings_map::routes(feeds))
 }
 
 /// None of these routes changes anything, so none asks Next to refresh a page. Until the two settings are there a wave that does gets a

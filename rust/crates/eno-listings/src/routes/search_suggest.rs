@@ -309,7 +309,7 @@ const WALKED: [&str; 20] = [
 ];
 
 /// How many rows are looked at to learn how common a word is. All a rare word loses, and most unfinished ones are rare.
-const SAMPLE: usize = 150;
+pub(crate) const SAMPLE: usize = 150;
 /// They stand behind so many others: the head of the list is often one shop's goods and says little about the rest.
 const BEHIND: usize = 1_000;
 /// With so many matches in the sample, walking until 40 are found is cheaper than collecting all.
@@ -356,17 +356,25 @@ pub fn push_walk(
 
 /// How many of the [`SAMPLE`] rows `filter` holds for.
 pub fn push_sample(q: &mut QueryBuilder<Postgres>, filter: &ListingWhere) {
-    let mut columns = BTreeSet::from(["id"]);
-    columns_of(filter, &mut columns);
     q.push("SELECT count(*)");
+    push_sampled(q, &[filter]);
+    q.push(" WHERE ");
+    filter.push_sql(q, "l");
+}
+
+/// ` FROM (…) l`: the [`SAMPLE`] rows, with the columns that `filters` read.
+pub(crate) fn push_sampled(q: &mut QueryBuilder<Postgres>, filters: &[&ListingWhere]) {
+    let mut columns = BTreeSet::from(["id"]);
+    filters
+        .iter()
+        .for_each(|filter| columns_of(filter, &mut columns));
     push_rows(q, &columns);
     // Without the id, which would have all of these rows sorted once more: which of two equal ones is counted matters to nobody.
     q.push(r#" ORDER BY l."rankScore" DESC"#);
     push_limit(q, SAMPLE);
     q.push(" OFFSET ");
     q.push_bind(i64::try_from(BEHIND).unwrap_or(i64::MAX));
-    q.push(") l WHERE ");
-    filter.push_sql(q, "l");
+    q.push(") l");
 }
 
 /// ` FROM (`: these columns of the live rows, not yet in an order.

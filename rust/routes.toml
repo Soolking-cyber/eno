@@ -402,6 +402,45 @@ paths = ["/api/brands/{slug}/models"]
 probe = "/api/brands/apple/models"
 probe_has = '"models":\[\{"model":'
 
+# The feed and search of the site and the apps, and what shows the same rows. It asks nobody but the database: without the settings of an outside
+# ranking, which Next must lack too, the words are ranked here. POST at the same address stays with Next.
+[[group]]
+name = "listings-feed"
+owner = "group-2b"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/listings"]
+probe = "/api/listings?limit=12"
+probe_has = '^\{"listings":\[\{"id":'
+
+[[group]]
+name = "listings-buildings"
+owner = "group-2b"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/listings/buildings"]
+probe = "/api/listings/buildings?category=rentals"
+probe_has = '"buildings":\[\{"key":'
+
+[[group]]
+name = "brands"
+owner = "group-2b"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/brands"]
+probe = "/api/brands?category=all"
+probe_has = '"iconPath":"'
+
+# Drawn by the photo process: only in a container of 2 GB.
+[[group]]
+name = "brand-logo"
+owner = "group-2b"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/brands/{slug}/logo"]
+probe = "/api/brands/samsung/logo"
+probe_has = '^content-type: image/png'
+
 # --- What a signed-in person reads ---
 # Only the reading: DELETE, POST and every address below these stay with Next, and so does `/api/conversations/{id}`, whose GET marks the
 # thread as read. They need the settings of crates/eno-server/src/own_reads.rs, and in Next the form of /api/internal/session that takes the
@@ -511,6 +550,14 @@ owner = "counters"
 on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/track/rental-journey"]
+
+# The views of a listing: one for a visitor in six hours. The mark that a visitor was counted is in the database, so both sides may count.
+[[group]]
+name = "listing-view"
+owner = "group-2b"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/listings/{id}/view"]
 
 # These two add up in memory and write every 30 seconds: Next and Rust may both count, but a reader may count twice in the half hour after a
 # switch. So switch once.

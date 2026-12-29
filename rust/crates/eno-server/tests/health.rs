@@ -113,6 +113,8 @@ fn everything() -> axum::Router {
         "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
         "ENO_RS_FAKE_SERVICES" => Some("http://127.0.0.1:1".to_owned()),
         "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
+        // Named only: no test here draws a logo.
+        "ENO_PHOTO_HELPER" => Some("eno-photo".to_owned()),
         _ => counters_env(name),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
@@ -384,8 +386,9 @@ fn the_fake_services_can_only_be_on_this_machine() {
     }
 }
 
-const WRITES: [&str; 9] = [
+const WRITES: [&str; 10] = [
     "/api/csp-report",
+    "/api/listings/{id}/view",
     "/api/page-speed",
     "/api/page-visits",
     "/api/signup-prompt",

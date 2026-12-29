@@ -37,7 +37,7 @@ use eno_core::{
     supabase_server_fetch::SupabaseHttp,
 };
 use eno_db::{BoxFuture, Db, DbError, DbTime, Window, sqlx};
-use eno_guard::{ApiError, ClientIp, Json, exports, read_bytes};
+use eno_guard::{ApiError, ClientIp, Json, exports, only_get, read_bytes};
 use eno_listings::apply_by::native_form_client;
 use eno_listings::listings::{
     CreateCategory, CreateError, CreateInput, CreateSeller, Created, create as create_listing,
@@ -103,14 +103,25 @@ pub fn routes<E: Engine>(answers: Arc<FeedAnswers<E>>) -> Router<Cx> {
     routes_with(answers, Arc::new(Core))
 }
 
-fn routes_with<E: Engine>(answers: Arc<FeedAnswers<E>>, core: Arc<dyn CreateCore>) -> Router<Cx> {
-    let own = Arc::new(Own {
+/// Only the feed: posting stays with Next.
+pub fn reads<E: Engine>(answers: Arc<FeedAnswers<E>>) -> Router<Cx> {
+    Router::new()
+        .route("/api/listings", only_get(get::<E>))
+        .layer(Extension(own(answers, Arc::new(Core))))
+}
+
+fn own<E: Engine>(answers: Arc<FeedAnswers<E>>, core: Arc<dyn CreateCore>) -> Arc<Own<E>> {
+    Arc::new(Own {
         answers,
         core,
         gates: OnceLock::new(),
         sign_in: OnceLock::new(),
         scope: OnceLock::new(),
-    });
+    })
+}
+
+fn routes_with<E: Engine>(answers: Arc<FeedAnswers<E>>, core: Arc<dyn CreateCore>) -> Router<Cx> {
+    let own = own(answers, core);
     Router::new()
         .route(
             "/api/listings",
