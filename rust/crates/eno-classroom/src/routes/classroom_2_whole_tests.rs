@@ -256,7 +256,10 @@ async fn whole_visits_as_in_typescript() {
             for wait in 0.. {
                 let left = sqlx::query_scalar::<_, Value>(AssertSqlSafe(left_sql.to_owned()));
                 let left = left.fetch_one(&mut sql).await.unwrap().to_string();
-                let left: Value = js_compat::json::parse(&norm_whole(&left)).unwrap();
+                // The one child of these visits.
+                let born = format!(r#""birthYear":{}"#, 2016 + years_since());
+                let left = norm_whole(&left).replace(&born, r#""birthYear":2016"#);
+                let left: Value = js_compat::json::parse(&left).unwrap();
                 if left == expected {
                     break;
                 }

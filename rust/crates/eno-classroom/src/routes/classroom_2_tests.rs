@@ -396,11 +396,16 @@ async fn raw(sql: &mut PgConnection, statement: String) {
     sqlx::raw_sql(statement).execute(sql).await.unwrap();
 }
 
-/// `@<ms>` is a time that far from now. A child stays as old as in 2026, when this was recorded.
+/// How many years ago this was recorded, by the calendar of Vietnam: a child stays as old as it was then.
+fn years_since() -> i64 {
+    let year = (DbTime::now().as_utc() + time::Duration::hours(7)).year();
+    i64::from(year) - 2026
+}
+
+/// `@<ms>` is a time that far from now.
 fn settle(row: &mut Value) {
     if let Some(born) = row["birthYear"].as_i64() {
-        let year = (DbTime::now().as_utc() + time::Duration::hours(7)).year();
-        row["birthYear"] = (born + i64::from(year) - 2026).into();
+        row["birthYear"] = (born + years_since()).into();
     }
     for value in row.as_object_mut().unwrap().values_mut() {
         let far = value.as_str().and_then(|text| text.strip_prefix('@'));
