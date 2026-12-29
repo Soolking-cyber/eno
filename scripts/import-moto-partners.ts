@@ -1,14 +1,14 @@
 /**
  * eno's motorbike rental partners (src/lib/moto-partners.ts) → their own storefronts: The Extra Mile's bikes, Saigon
  * Scooter Centre's one scooter listing, HIMOTO's six models + its rent-to-own plan (Hà Nội, 2026-11-30) and Dung Motorbikes'
- * seventeen listings (2026-12-25 and 26) and Xe Tốt Xuân Hạnh's eleven (2026-12-29), created ONCE.
+ * seventeen listings (2026-12-25 and 26) and Xe Tốt Xuân Hạnh's eleven and Phuong Nam Motobike's 25 bikes and 10 tours (2026-12-29, on the shop's own account), created ONCE.
  *
  * What is written and why: src/lib/moto-partners.ts. This file is the I/O around it, after scripts/import-car-partners.ts.
  *
  *   DRY (reads the research and the DB read-only; writes nothing, uploads nothing):
  *     set -a; . ~/eno.vn/.env; set +a; bun scripts/import-moto-partners.ts all
  *   WRITE (journal first):
- *     … scripts/import-moto-partners.ts <theextramile|saigonscootercentre|himoto|dungmotorbikes|xetotxuanhanh|all> --journal-dir <durable dir> --identity-gate on|off --apply
+ *     … scripts/import-moto-partners.ts <theextramile|saigonscootercentre|himoto|dungmotorbikes|xetotxuanhanh|phuong-nam-motobike|all> --journal-dir <durable dir> --identity-gate on|off --apply
  *   REFRESH (text + price only, on rows nobody edited since import — refreshUnedited below):
  *     … scripts/import-moto-partners.ts <handle|all> --refresh-unedited [--journal-dir <durable dir> --apply]
  *   --research-dir <dir>  defaults to ~/eno-moto-partners-2026-11-22 (<research>/data.json, photos/, photo-verdicts.json,
@@ -48,9 +48,10 @@ import { makeImageHost } from '../src/lib/host-product-image'
 import { HOST_EDGE, imageVerdict, measureImage } from '../src/lib/import-photo-check'
 import { enqueuePhotoChecks } from '../src/lib/listing-photo-queue'
 import {
-  DUNG_BIKES, EXTRA_MILE_BIKES, HIMOTO_MODELS, HIMOTO_OWN, MOTO_PARTNERS, SSC_SLUG, XUANHANH_LISTINGS, dungResearchProblem, extraMileResearchProblem, himotoResearchProblem,
+  DUNG_BIKES, EXTRA_MILE_BIKES, HIMOTO_MODELS, HIMOTO_OWN, MOTO_PARTNERS, PHUONGNAM_BIKES, PHUONGNAM_TOURS, SSC_SLUG, XUANHANH_LISTINGS, dungResearchProblem, extraMileResearchProblem, himotoResearchProblem,
+  motoRowCategory, phuongnamResearchProblem, phuongnamToursResearchProblem, stagePhuongNamBike, stagePhuongNamTour,
   motoPartnerSellerRefusal, sscResearchProblem, stageDungBike, stageExtraMileBike, stageHimotoModel, stageHimotoOwn, stageSscListing, stageXuanHanhListing, xuanhanhResearchProblem,
-  type DungResearch, type Fx, type HimotoResearch, type MotoPartner, type MotoPartnerRow, type MotoPartnerSeller, type ResearchBike, type XuanHanhResearch,
+  type DungResearch, type Fx, type HimotoResearch, type MotoPartner, type MotoPartnerRow, type MotoPartnerSeller, type PhuongNamResearch, type PhuongNamTourResearch, type ResearchBike, type XuanHanhResearch,
 } from '../src/lib/moto-partners'
 import { PARTNER_AVATAR_MIN_VISIBLE_PCT, renderPartnerAvatar } from '../src/lib/partner-avatar'
 import { isOnePhotoImport, minPhotosFor } from '../src/lib/publish-guard'
@@ -125,6 +126,11 @@ function itemsFor(p: MotoPartner, fx: Fx): Item[] {
     const problem = xuanhanhResearchProblem(data as unknown as XuanHanhResearch)
     if (problem) throw new Error(`the research disagrees — nothing written:\n  ${problem}`)
     return XUANHANH_LISTINGS.map((l) => ({ row: stageXuanHanhListing(l), folder: l.slug }))
+  }
+  if (p.handle === 'phuong-nam-motobike') {
+    const problem = phuongnamResearchProblem(data as unknown as PhuongNamResearch) ?? phuongnamToursResearchProblem(data as unknown as PhuongNamTourResearch)
+    if (problem) throw new Error(`the research disagrees — nothing written:\n  ${problem}`)
+    return [...PHUONGNAM_BIKES.map((b) => ({ row: stagePhuongNamBike(b, fx), folder: b.slug })), ...PHUONGNAM_TOURS.map((t) => ({ row: stagePhuongNamTour(t, fx), folder: `tour-${t.slug}` }))]
   }
   if (p.handle === 'saigonscootercentre') {
     const problem = sscResearchProblem(data.scooters)
@@ -236,13 +242,18 @@ async function main() {
   try {
     const fx = await readFx()
     console.log(`FX           ${fx.vndPerUsd} đ per US$ (${FX_URL}, updated ${fx.updated}) — every converted price this run uses it`)
-    const category = await db.category.findUnique({ where: { slug: 'rentals' }, select: { id: true } })
-    if (!category) throw new Error('no rentals category')
+    const categories = new Map((await db.category.findMany({ where: { slug: { in: ['rentals', 'tickets-travel'] } }, select: { id: true, slug: true } })).map((c) => [c.slug, c.id]))
+    const categoryIdOf = (row: MotoPartnerRow): string => {
+      const id = categories.get(motoRowCategory(row))
+      if (!id) throw new Error(`no ${motoRowCategory(row)} category`)
+      return id
+    }
 
     // Everything is checked for every shop before anything is written for any.
     const plans: { p: MotoPartner; v: Verdicts; seller: MotoPartnerSeller | null; createdAt: Date | null; avatarUrl: string | null; todo: Item[] }[] = []
     for (const p of partners) {
       const items = itemsFor(p, fx)
+      for (const i of items) categoryIdOf(i.row) // a missing category stops the run here, not between two writes
       const v = readVerdicts(p)
       const h = await db.handle.findUnique({ where: { handle: p.handle }, select: { sellerId: true } })
       const s = h?.sellerId ? await db.seller.findUnique({ where: { id: h.sellerId }, select: { id: true, ownerId: true, officialPartner: true, trustScore: true, location: true, avatarUrl: true, owner: { select: { email: true, createdAt: true } } } }) : null
@@ -310,7 +321,7 @@ async function main() {
           const now = new Date()
           const made = await db.listing.create({
             data: {
-              ...row, categoryId: category.id, sellerId: seller!.id,
+              ...row, categoryId: categoryIdOf(row), sellerId: seller!.id,
               // ⛔ `verified` is the publication gate (feed-query pins it), asked above; the badge is Seller.verified.
               status: 'active', verified: true,
               images: JSON.stringify(distinct),

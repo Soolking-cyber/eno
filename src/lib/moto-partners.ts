@@ -18,6 +18,9 @@
  * …and XE TỐT XUÂN HẠNH (owner, 2026-12-29: "https://chothuexemaysaigon.com/en/ … import 2 new partners properly"), a Phú Nhuận
  * shop ("Mr Hanh") with 17 models priced in đồng. Its section below.
  *
+ * …and PHUONG NAM MOTOBIKE (owner, 2026-12-29: "add to partner and add all offerings"), Hà Nội's Old Quarter. ⚠️ Its storefront is
+ * the shop's OWN account (it signed up itself that day), not an eno-held login: PartnerAccount below. Its section below.
+ *
  * Pure — the I/O is scripts/import-moto-partners.ts.
  *
  * ⛔ EVERY PRICE AND TERM IS THE SHOP'S OWN, READ OFF ITS SITE ON 2026-11-22 (research kept in
@@ -51,7 +54,7 @@ import { usdToVnd } from './honeycomb-listing'
 import { listingMoneyFor } from './taxonomy'
 import { formatMoneyFull } from './vnd'
 
-export type MotoPartnerHandle = 'theextramile' | 'saigonscootercentre' | 'himoto' | 'dungmotorbikes' | 'xetotxuanhanh'
+export type MotoPartnerHandle = 'theextramile' | 'saigonscootercentre' | 'himoto' | 'dungmotorbikes' | 'xetotxuanhanh' | 'phuong-nam-motobike'
 type Lang = 'en' | 'vi'
 
 const READ_EN = '22 November 2026'
@@ -803,13 +806,253 @@ export function xuanhanhResearchProblem(r: XuanHanhResearch | undefined): string
   return extra ? `xetotxuanhanh: ${extra.page} is in the research and in no listing` : null
 }
 
+// ── PHUONG NAM MOTOBIKE ────────────────────────────────────────────────────────────────────────────────────────────────────
+
+const PHUONGNAM_READ_EN = '29 December 2026'
+const PHUONGNAM_READ_VI = '29/12/2026'
+
+export type PhuongNamBike = {
+  /** The bike page's slug (phuongnammotobike.com/<slug>) = its research and photo folder; externalId `phuong-nam-motobike:<slug>`. */
+  slug: string
+  name: string
+  gears: 'automatic' | 'semi' | 'manual'
+  cc: number
+  /** US dollars, off the bike's own page. Where the page shows two day prices this is the HIGHER and `dayLow` the other. */
+  day: number
+  dayLow?: number
+  /** A day when you rent by the week, and by the month; `month` = a month's total, where the page prints that instead. */
+  week?: number
+  monthDay?: number
+  month?: number
+  /** Only where the page prints ONE amount. */
+  deposit?: number
+  /** 'full' = two helmets, raincoat, rope, phone holder, rack, tools, lock, map, roadside help; 'basic' = one helmet, lock, phone holder, rack, map. */
+  kit?: 'full' | 'basic'
+  /** Extra to return the bike in the south, in Da Nang, in Ha Giang. */
+  oneWay?: readonly [south: number, daNang: number, haGiang: number]
+}
+
+/**
+ * Cheapest first, one listing a bike page (the two NVX 155 pages say the same day price, so they are one).
+ * ⛔ SEVEN OF THESE PAGES SHOW TWO DAY PRICES (the headline and the table disagree, or two tables do): the card takes the higher, the text names
+ * both and prints no week or month from such a page. A renter is never quoted less here than the shop then asks.
+ * ⚠️ The 50 cc and Sirius pages print "10đ" and "11đ": dollars like every other page of the site (10 đồng is no price).
+ * ⛔ NOT HERE: Honda Air Blade 125, Honda Vario 160 and Yamaha XSR155. Their pages' only photos carry autodaily's, VnExpress's and
+ * another dealer's (Minh Long) watermark; they come in once the shop sends its own.
+ * One or two photos a page (owner, 2026-12-29: "add all offerings"): publish-guard.ts ONE_PHOTO_IMPORT_PREFIXES.
+ */
+export const PHUONGNAM_BIKES: readonly PhuongNamBike[] = [
+  { slug: 'honda-vision-rental-hanoi', name: 'Honda Vision 110', gears: 'automatic', cc: 110, day: 10 },
+  { slug: 'honda-lead-110cc', name: 'Honda Lead 110', gears: 'automatic', cc: 110, day: 10, dayLow: 6 },
+  { slug: 'honda-wave-100cc', name: 'Honda Wave 100', gears: 'semi', cc: 100, day: 10, month: 190, deposit: 300, kit: 'basic' },
+  { slug: 'honda-wave-110cc-2017', name: 'Honda Wave 110 (2017)', gears: 'semi', cc: 110, day: 10, dayLow: 8, deposit: 400, kit: 'basic' },
+  { slug: 'new-honda-wave-110cc-2019', name: 'Honda Wave 110 (2019)', gears: 'semi', cc: 110, day: 10, month: 220, deposit: 300, kit: 'basic' },
+  { slug: 'yamaha-jupiter', name: 'Yamaha Jupiter', gears: 'semi', cc: 110, day: 10, week: 8, monthDay: 6, deposit: 400, kit: 'basic', oneWay: [58, 80, 68] },
+  { slug: '50cc-motorbikes-for-rent-in-hanoi-174866', name: '50 cc scooter', gears: 'automatic', cc: 50, day: 10 },
+  { slug: 'honda-future-125cc', name: 'Honda Future 125', gears: 'semi', cc: 125, day: 11, week: 9, monthDay: 7, deposit: 400, kit: 'basic', oneWay: [58, 80, 68] },
+  { slug: 'new-honda-blade', name: 'Honda Blade 110', gears: 'semi', cc: 110, day: 11, week: 9, monthDay: 7, deposit: 400, kit: 'basic', oneWay: [58, 80, 68] },
+  { slug: 'honda-wave-rsx-fi-2018', name: 'Honda Wave RSX FI (2018)', gears: 'semi', cc: 110, day: 11, month: 200, deposit: 400, kit: 'basic' },
+  { slug: 'yamaha-sirius-fi-115cc-2019', name: 'Yamaha Sirius FI 115 (2019)', gears: 'semi', cc: 115, day: 11 },
+  { slug: 'honda-lead-125cc-for-rent', name: 'Honda Lead 125', gears: 'automatic', cc: 125, day: 12, week: 11, monthDay: 9, deposit: 800, oneWay: [58, 58, 50] },
+  { slug: 'new-yamaha-freegos-125cc', name: 'Yamaha FreeGo S 125 ABS', gears: 'automatic', cc: 125, day: 13, week: 12, monthDay: 10, deposit: 800, kit: 'full', oneWay: [70, 70, 75] },
+  { slug: 'yamaha-nvx-155', name: 'Yamaha NVX 155', gears: 'automatic', cc: 155, day: 20 },
+  { slug: 'yamaha-pg1', name: 'Yamaha PG-1', gears: 'semi', cc: 115, day: 20, dayLow: 15, deposit: 800 },
+  { slug: 'honda-xr150-mode-2022', name: 'Honda XR150 (2022)', gears: 'manual', cc: 150, day: 25, week: 20, monthDay: 20, oneWay: [80, 80, 65] },
+  { slug: 'honda-xr190l-27', name: 'Honda XR190L', gears: 'manual', cc: 190, day: 27, week: 25, monthDay: 25, deposit: 1000, kit: 'full', oneWay: [100, 95, 75] },
+  { slug: 'honda-cb150x', name: 'Honda CB150X', gears: 'manual', cc: 150, day: 35, dayLow: 29, kit: 'full', oneWay: [100, 95, 75] },
+  { slug: 'yamaha-wr155r-mode-2023', name: 'Yamaha WR155R (2023)', gears: 'manual', cc: 155, day: 35, week: 30, monthDay: 28, deposit: 1000, kit: 'full', oneWay: [80, 100, 85] },
+  { slug: 'yamaha-xmax-300cc', name: 'Yamaha XMAX 300', gears: 'automatic', cc: 300, day: 45, week: 40, monthDay: 30, kit: 'full', oneWay: [100, 95, 75] },
+  { slug: 'honda-cb500x-for-rent-mode-2021', name: 'Honda CB500X (2021)', gears: 'manual', cc: 500, day: 60, dayLow: 55, deposit: 1000, kit: 'full', oneWay: [100, 95, 75] },
+  { slug: 'honda-crf-250cc', name: 'Honda CRF 250', gears: 'manual', cc: 250, day: 60, dayLow: 55, deposit: 1000, kit: 'full' },
+  { slug: 'honda-crf-300l', name: 'Honda CRF 300L', gears: 'manual', cc: 300, day: 60, week: 55, monthDay: 45, kit: 'full', oneWay: [80, 100, 85] },
+  { slug: 'honda-nx500', name: 'Honda NX500', gears: 'manual', cc: 500, day: 60, week: 55, monthDay: 44, deposit: 1500, kit: 'full', oneWay: [100, 95, 75] },
+  { slug: 'honda-cb500x-2023', name: 'Honda CB500X (2023)', gears: 'manual', cc: 500, day: 65, dayLow: 55, deposit: 1500, kit: 'full', oneWay: [100, 95, 75] },
+]
+
+export function phuongnamTitle(b: PhuongNamBike, lang: Lang): string {
+  if (b.cc <= 50) return lang === 'en' ? '50 cc scooter rental in Hanoi' : 'Cho thuê xe máy 50 cc tại Hà Nội'
+  return lang === 'en' ? `${b.name} ${b.gears === 'automatic' ? 'scooter' : 'motorbike'} rental in Hanoi` : `Cho thuê xe máy ${b.name} tại Hà Nội`
+}
+
+export function phuongnamDescription(b: PhuongNamBike, fx: Fx, lang: Lang): string {
+  const en = lang === 'en'
+  const name = b.cc <= 50 ? (en ? '50 cc scooter' : 'xe máy 50 cc') : b.name
+  const gears = b.gears === 'automatic' ? (en ? 'automatic' : 'xe tay ga') : b.gears === 'semi' ? (en ? 'semi-automatic (gears, no clutch lever)' : 'xe số, không có tay côn') : (en ? 'manual, with a clutch' : 'xe côn tay')
+  const usd = (n: number) => fromUsd(n, fx, lang)
+  return [
+    en ? `${name} for rent from Phuong Nam Motobike in Hoàn Kiếm, Hanoi's Old Quarter. ${b.cc} cc, ${gears}. Message the shop here on eno with your dates to check the bike and book.`
+      : `Cho thuê ${name} tại Phuong Nam Motobike, Hoàn Kiếm, khu phố cổ Hà Nội. Xe ${b.cc} cc, ${gears}. Nhắn tin cho cửa hàng ngay trên eno kèm ngày thuê để hỏi xe và đặt xe.`,
+    section(en ? 'Price' : 'Giá thuê', bullets([
+      en ? `One day: ${usd(b.day)}.` : `Một ngày: ${usd(b.day)}.`,
+      ...(b.dayLow ? [en ? `The shop's page also shows ${usd(b.dayLow)} a day. Ask which price applies to your dates, and for its weekly and monthly prices.` : `Trang của cửa hàng cũng ghi ${usd(b.dayLow)} một ngày. Hãy hỏi giá áp dụng cho ngày thuê của bạn, và giá thuê tuần, thuê tháng.`] : []),
+      ...(b.week ? [en ? `By the week: ${usd(b.week)} a day.` : `Thuê theo tuần: ${usd(b.week)} một ngày.`] : []),
+      ...(b.monthDay ? [en ? `By the month: ${usd(b.monthDay)} a day.` : `Thuê theo tháng: ${usd(b.monthDay)} một ngày.`] : []),
+      ...(b.month ? [en ? `One month: ${usd(b.month)} in all.` : `Một tháng: trọn gói ${usd(b.month)}.`] : []),
+      b.deposit ? (en ? `Deposit: ${usd(b.deposit)}. Ask what else the shop accepts.` : `Đặt cọc: ${usd(b.deposit)}. Hãy hỏi cửa hàng còn nhận hình thức nào khác.`)
+        : (en ? 'A deposit applies: ask the shop how much it is and what it holds.' : 'Có đặt cọc: hỏi cửa hàng cọc bao nhiêu và giữ những gì.'),
+      fxLine(fx, lang),
+    ])),
+    ...(b.kit || b.oneWay ? [section(en ? 'From the shop' : 'Cửa hàng cho biết', bullets([
+      ...(b.kit === 'full' ? [
+        en ? 'Included: two helmets, a raincoat, a phone holder, a luggage rack with rope, basic tools, a lock and a map.' : 'Đã gồm hai mũ bảo hiểm, áo mưa, giá đỡ điện thoại, giá chở đồ kèm dây buộc, bộ dụng cụ cơ bản, khóa và bản đồ.',
+        en ? 'Roadside assistance, servicing and maintenance are included too.' : 'Đã gồm cả cứu hộ trên đường và bảo dưỡng xe.',
+      ] : []),
+      ...(b.kit === 'basic' ? [en ? 'Included: a helmet, a lock, a phone holder, a luggage rack and a map, and a riding lesson if you need one.' : 'Đã gồm mũ bảo hiểm, khóa, giá đỡ điện thoại, giá chở đồ và bản đồ, hướng dẫn chạy xe nếu cần.'] : []),
+      ...(b.oneWay ? [en ? `One way from Hanoi: ${usd(b.oneWay[0])} more to return the bike in the south, ${usd(b.oneWay[1])} in Da Nang, ${usd(b.oneWay[2])} in Ha Giang.`
+        : `Thuê một chiều từ Hà Nội: thêm ${usd(b.oneWay[0])} nếu trả xe ở miền Nam, ${usd(b.oneWay[1])} ở Đà Nẵng, ${usd(b.oneWay[2])} ở Hà Giang.`] : []),
+    ]))] : []),
+    section(en ? 'To ride it' : 'Điều kiện lái xe', bullets([
+      b.cc <= 50 ? (en ? 'Ask the shop whether this scooter needs a driving licence.' : 'Hãy hỏi cửa hàng xe này có cần bằng lái không.') : licenceLine(b.cc > 125 ? 'A' : 'A1', lang),
+    ])),
+    en ? `Prices and terms as Phuong Nam Motobike publishes them, read ${PHUONGNAM_READ_EN}.` : `Giá và điều kiện theo Phuong Nam Motobike công bố, cập nhật ${PHUONGNAM_READ_VI}.`,
+  ].join('\n\n')
+}
+
+/** data.json: every figure each page prints, so a page with two prices shows both. */
+export type PhuongNamResearch = { bikes?: { slug: string; head: number[]; day: number[]; week: number[]; monthDay: number[]; monthTotal: number[]; deposit: number[]; south: number[]; danang: number[]; hagiang: number[]; kit: string | null }[] }
+
+/** Every figure a listing prints against its own page, or the run stops. */
+export function phuongnamResearchProblem(r: PhuongNamResearch | undefined): string | null {
+  for (const b of PHUONGNAM_BIKES) {
+    const found = r?.bikes?.find((x) => x.slug === b.slug)
+    if (!found) return `phuong-nam-motobike: ${b.slug} is not in the research file`
+    const days = [...new Set([...found.head, ...found.day])].sort((x, y) => x - y)
+    // The two pages that print "10đ" and "11đ" give the research no dollar figure (PHUONGNAM_BIKES).
+    const mine = [...(b.dayLow ? [b.dayLow] : []), b.day]
+    if (days.length ? JSON.stringify(days) !== JSON.stringify(mine) : !['50cc-motorbikes-for-rent-in-hanoi-174866', 'yamaha-sirius-fi-115cc-2019'].includes(b.slug)) return `phuong-nam-motobike: ${b.slug} — the page shows ${days.join(' and ') || 'no price'} USD a day, this module says ${mine.join(' and ')}`
+    const one: [string, number | undefined, number[]][] = [['week', b.week, found.week], ['month (a day)', b.monthDay, found.monthDay], ['month', b.month, found.monthTotal], ['deposit', b.deposit, found.deposit.filter((n) => n >= 100)],
+      ['south', b.oneWay?.[0], found.south], ['Da Nang', b.oneWay?.[1], found.danang], ['Ha Giang', b.oneWay?.[2], found.hagiang]]
+    for (const [what, m, page] of one) if (m !== undefined && (page.length !== 1 || page[0] !== m)) return `phuong-nam-motobike: ${b.slug} ${what} — the page shows ${page.join(' and ') || 'none'}, this module says ${m}`
+    if (b.kit && b.kit !== found.kit) return `phuong-nam-motobike: ${b.slug} — what is included differs from the page`
+  }
+  return null
+}
+
+/** One guided tour of Phuong Nam Motobike (owner, 2026-12-29: "add tours too if with prices"). */
+export type PhuongNamTour = {
+  /** The tour page's slug; externalId `phuong-nam-motobike:tour-<slug>`, research photo folder `tour-<slug>`. */
+  slug: string
+  name: string
+  nameVi: string
+  days: number
+  /**
+   * US dollars a person. 'headline' = one price; 'group' = by group size, [from, to, price], ONE PERSON first; 'bike' = [trail bike, big bike].
+   * ⛔ The card shows what ONE person pays: on a 'group' page the headline is a bigger group's price, on the two 'bike' pages (185 and 550)
+   * it is lower than any price in the page's own list. A 'headline' page prints one price and no group sizes, so whether one person
+   * pays more is unknown: its text says "From" and to ask the shop.
+   */
+  price: { kind: 'headline'; usd: number } | { kind: 'group'; tiers: readonly (readonly [number, number, number])[] } | { kind: 'bike'; usd: readonly [number, number] }
+  route: string
+  routeVi: string
+  /** What the page says is included: 'group' and 'bike' pages share one list each; null = the page has no list. */
+  included: 'pg1' | 'city' | 'group-day' | 'group-night' | 'bike' | null
+}
+
+const ONE_DAY = [[1, 1, 135], [2, 2, 120], [3, 6, 100], [7, 10, 80], [11, 16, 75]] as const
+
+/** Shortest and cheapest first. ⚠️ Mai Chau prints "US$ 20" for 7 to 10 people, between 230 and 170: a slip, so that line is left out. */
+export const PHUONGNAM_TOURS: readonly PhuongNamTour[] = [
+  { slug: 'ha-noi-city-tour', name: 'Hanoi city day tour with a local guide', nameVi: 'Tour Hà Nội trong ngày cùng hướng dẫn viên', days: 1, price: { kind: 'headline', usd: 55 }, included: 'city',
+    route: 'Hoan Kiem Lake and the Old Quarter, the Ho Chi Minh Complex, the Temple of Literature, West Lake and Tran Quoc Pagoda, Train Street and a local market.',
+    routeVi: 'Hồ Hoàn Kiếm và phố cổ, khu di tích Chủ tịch Hồ Chí Minh, Văn Miếu, Hồ Tây và chùa Trấn Quốc, phố đường tàu và một khu chợ.' },
+  { slug: 'ha-noi-pg-1-motobike', name: 'Hanoi and Bat Trang by Yamaha PG-1, 1-day motorbike tour', nameVi: 'Tour xe máy Yamaha PG-1 Hà Nội và Bát Tràng, 1 ngày', days: 1, price: { kind: 'headline', usd: 65 }, included: 'pg1',
+    route: 'The Old Quarter and Hoan Kiem Lake, the Imperial Citadel of Thang Long, West Lake, Bat Trang pottery village and country roads.',
+    routeVi: 'Phố cổ và hồ Hoàn Kiếm, Hoàng thành Thăng Long, Hồ Tây, làng gốm Bát Tràng và đường làng ngoại thành.' },
+  { slug: '1-day-hanoi-city-tour-traditional-village', name: 'Hanoi and Bat Trang pottery village, 1-day motorbike tour', nameVi: 'Tour xe máy Hà Nội và làng gốm Bát Tràng, 1 ngày', days: 1, price: { kind: 'group', tiers: ONE_DAY }, included: 'group-day',
+    route: 'Bat Trang pottery village with a pottery class, the Museum of Ethnology, Tran Quoc Pagoda and Long Bien Bridge.',
+    routeVi: 'Làng gốm Bát Tràng và tự tay làm gốm, Bảo tàng Dân tộc học, chùa Trấn Quốc và cầu Long Biên.' },
+  { slug: 'motorbike-tour-1day-cuc-phuong-national-park-and-bai-dinh-pagoda', name: 'Cuc Phuong National Park and Bai Dinh Pagoda, 1-day motorbike tour', nameVi: 'Tour xe máy Vườn quốc gia Cúc Phương và chùa Bái Đính, 1 ngày', days: 1, price: { kind: 'group', tiers: ONE_DAY }, included: 'group-day',
+    route: 'Hanoi to Cuc Phuong National Park, Bai Dinh Pagoda, and back to Hanoi in the evening.',
+    routeVi: 'Từ Hà Nội đi Vườn quốc gia Cúc Phương, chùa Bái Đính, tối về lại Hà Nội.' },
+  { slug: 'motorbike-adventure-tour-mai-chau-2-day-1-night', name: 'Mai Chau motorbike tour, 2 days and 1 night', nameVi: 'Tour xe máy Mai Châu 2 ngày 1 đêm', days: 2, price: { kind: 'group', tiers: [[1, 1, 290], [2, 2, 260], [3, 6, 230], [11, 16, 170]] }, included: 'group-night',
+    route: 'Hanoi to Mai Chau and back, with one night on the way.', routeVi: 'Từ Hà Nội đi Mai Châu và về lại, nghỉ một đêm.' },
+  { slug: 'ninh-binh-motorbike-tour-2days-1-night', name: 'Ninh Binh motorbike tour, 2 days and 1 night', nameVi: 'Tour xe máy Ninh Bình 2 ngày 1 đêm', days: 2, price: { kind: 'group', tiers: [[1, 1, 290], [2, 2, 260], [3, 6, 230], [7, 10, 220], [11, 16, 170]] }, included: 'group-night',
+    route: 'Trang An, Am Tien Cave, Van Long and Cuc Phuong on day 1; Bai Dinh Pagoda, Mua Cave and Tam Coc on day 2.',
+    routeVi: 'Ngày 1: Tràng An, động Am Tiên, Vân Long và Cúc Phương. Ngày 2: chùa Bái Đính, hang Múa và Tam Cốc.' },
+  { slug: 'pu-luong-motorbike-tour-2-day-1-night', name: 'Pu Luong motorbike tour, 2 days and 1 night', nameVi: 'Tour xe máy Pù Luông 2 ngày 1 đêm', days: 2, price: { kind: 'group', tiers: [[1, 1, 290], [2, 2, 260], [3, 6, 230], [7, 10, 200], [11, 16, 170]] }, included: 'group-night',
+    route: 'Hanoi to Pu Luong through local villages, and back the next day.', routeVi: 'Từ Hà Nội đi Pù Luông qua các bản làng, hôm sau về lại.' },
+  { slug: 'ha-giang-loop-motorbike-3days-from-hanoi-185sd-person', name: 'Ha Giang Loop motorbike tour from Hanoi, 3 days', nameVi: 'Tour xe máy vòng cung Hà Giang từ Hà Nội, 3 ngày', days: 3, price: { kind: 'bike', usd: [360, 460] }, included: 'bike',
+    route: 'Hanoi to Quan Ba (330 km), then Yen Minh, Dong Van and the Ma Pi Leng Pass (about 200 km), then back to Hanoi (370 km).',
+    routeVi: 'Hà Nội đi Quản Bạ (330 km), tiếp theo Yên Minh, Đồng Văn và đèo Mã Pì Lèng (khoảng 200 km), rồi về Hà Nội (370 km).' },
+  { slug: 'honda-cb500x-motorbike-tour-7-days-6-nights-from-hanoi', name: 'Honda CB500X tour of Ha Giang, Cao Bang and Ba Be Lake, 7 days', nameVi: 'Tour Honda CB500X Hà Giang, Cao Bằng và hồ Ba Bể, 7 ngày', days: 7, price: { kind: 'headline', usd: 1330 }, included: null,
+    route: 'Hanoi, Ha Giang, Dong Van, the Ma Pi Leng Pass, Bao Lac, Cao Bang, Ban Gioc Waterfall, Ba Be Lake and back to Hanoi.',
+    routeVi: 'Hà Nội, Hà Giang, Đồng Văn, đèo Mã Pì Lèng, Bảo Lạc, Cao Bằng, thác Bản Giốc, hồ Ba Bể và về lại Hà Nội.' },
+  { slug: 'motorbike-tour-ha-giang-loop-cao-bang-loop-8-days-750-usdperson', name: 'Ha Giang and Cao Bang motorbike tour from Hanoi, 8 days', nameVi: 'Tour xe máy Hà Giang và Cao Bằng từ Hà Nội, 8 ngày', days: 8, price: { kind: 'bike', usd: [750, 1050] }, included: 'bike',
+    route: 'Hanoi, Vu Linh on Thac Ba Lake, Hoang Su Phi, Quan Ba, Lung Cu and Dong Van, the Ma Pi Leng Pass, Bao Lac, Trung Khanh, Ban Gioc Waterfall, Cao Bang and back to Hanoi.',
+    routeVi: 'Hà Nội, Vũ Linh bên hồ Thác Bà, Hoàng Su Phì, Quản Bạ, Lũng Cú và Đồng Văn, đèo Mã Pì Lèng, Bảo Lạc, Trùng Khánh, thác Bản Giốc, Cao Bằng và về lại Hà Nội.' },
+]
+
+/** What one person pays, in dollars: the card's price. */
+export const phuongnamTourUsd = (t: PhuongNamTour): number => (t.price.kind === 'headline' ? t.price.usd : t.price.kind === 'group' ? t.price.tiers[0][2] : t.price.usd[0])
+
+/** What the page lists as included and not, as each page prints it. */
+function phuongnamTourTerms(kind: NonNullable<PhuongNamTour['included']>, lang: Lang): [string, string] {
+  const en = lang === 'en'
+  switch (kind) {
+    case 'city': return en ? ['Included: an English-speaking guide, pick-up and drop-off in the Old Quarter, transport, lunch, water, coffee and the entrance tickets.', 'Not included: other drinks, tips, insurance and personal expenses.']
+      : ['Đã gồm hướng dẫn viên nói tiếng Anh, đón và trả khách ở phố cổ, xe đi lại, bữa trưa, nước uống, cà phê và vé tham quan.', 'Chưa gồm đồ uống khác, tiền tip, bảo hiểm và chi phí cá nhân.']
+    case 'pg1': return en ? ['Included: the Yamaha PG-1, helmet, fuel, an English-speaking guide or rider, lunch, water, coffee, the entrance tickets and basic travel insurance.', 'Not included: other drinks, tips, personal accident insurance and personal expenses.']
+      : ['Đã gồm xe Yamaha PG-1, mũ bảo hiểm, xăng, hướng dẫn viên hoặc người lái nói tiếng Anh, bữa trưa, nước uống, cà phê, vé tham quan và bảo hiểm du lịch cơ bản.', 'Chưa gồm đồ uống khác, tiền tip, bảo hiểm tai nạn cá nhân và chi phí cá nhân.']
+    case 'group-day': return en ? ['Included: a motorbike each, fuel, helmet, pads and gloves, an English-speaking guide, the meals in the plan and the entrance tickets.', 'Not included: insurance, drinks, tips and other transport.']
+      : ['Đã gồm mỗi người một xe máy, xăng, mũ bảo hiểm, đồ bảo hộ và găng tay, hướng dẫn viên nói tiếng Anh, các bữa ăn trong chương trình và vé tham quan.', 'Chưa gồm bảo hiểm, đồ uống, tiền tip và phương tiện khác.']
+    case 'group-night': return en ? ['Included: a motorbike each, fuel, helmet, pads and gloves, one night in a homestay or hotel (two to a room), an English-speaking guide, the meals in the plan and the entrance tickets.', 'Not included: insurance, drinks, tips and other transport.']
+      : ['Đã gồm mỗi người một xe máy, xăng, mũ bảo hiểm, đồ bảo hộ và găng tay, một đêm ở homestay hoặc khách sạn (hai người một phòng), hướng dẫn viên nói tiếng Anh, các bữa ăn trong chương trình và vé tham quan.', 'Chưa gồm bảo hiểm, đồ uống, tiền tip và phương tiện khác.']
+    case 'bike': return en ? ['Included: a guide on a motorbike, your bike, fuel and spare parts, shared rooms in hotels or homestays, meals on the road, and the entrance fees and permits.', 'Not included: helmet and protective gear (for rent), medical insurance, a single room, a support vehicle, tips, breakfast on the first day and dinner on the last.']
+      : ['Đã gồm hướng dẫn viên đi xe máy, xe của bạn, xăng và phụ tùng, phòng ở chung tại khách sạn hoặc homestay, các bữa ăn trên đường, vé tham quan và giấy phép.', 'Chưa gồm mũ bảo hiểm và đồ bảo hộ (có cho thuê), bảo hiểm y tế, phòng riêng, xe hỗ trợ, tiền tip, bữa sáng ngày đầu và bữa tối ngày cuối.']
+  }
+}
+
+export function phuongnamTourDescription(t: PhuongNamTour, fx: Fx, lang: Lang): string {
+  const en = lang === 'en'
+  const usd = (n: number) => fromUsd(n, fx, lang)
+  const people = (a: number, b: number) => (a === b ? (en ? (a === 1 ? 'One person' : 'Two people') : a === 1 ? 'Một người' : 'Hai người') : en ? `Group of ${a} to ${b}` : `Nhóm ${a} đến ${b} người`)
+  const price = t.price.kind === 'headline'
+    ? [en ? `From ${usd(t.price.usd)}. Ask the shop the price for the number of people in your group.` : `Từ ${usd(t.price.usd)}. Hãy hỏi cửa hàng giá theo số người trong nhóm.`]
+    : t.price.kind === 'group'
+      ? [...t.price.tiers.map(([a, b, p]) => (a === 1 ? `${people(a, b)}: ${usd(p)}.` : en ? `${people(a, b)}: ${usd(p)} each.` : `${people(a, b)}: ${usd(p)} mỗi người.`)),
+        en ? 'These prices are with a Honda Wave 110 or a 125 cc scooter. Bigger bikes cost more: ask the shop.' : 'Giá áp dụng khi đi Honda Wave 110 hoặc xe tay ga 125 cc. Xe lớn hơn tính thêm tiền, hãy hỏi cửa hàng.']
+      : [en ? `With a trail bike (Honda XR150L, CRF150L or Yamaha WR155): ${usd(t.price.usd[0])} each.` : `Đi xe địa hình (Honda XR150L, CRF150L hoặc Yamaha WR155): ${usd(t.price.usd[0])} mỗi người.`,
+        en ? `With a big bike (Kawasaki 300X or Honda CB500X): ${usd(t.price.usd[1])} each.` : `Đi xe phân khối lớn (Kawasaki 300X hoặc Honda CB500X): ${usd(t.price.usd[1])} mỗi người.`]
+  return [
+    en ? `${t.name}, run by Phuong Nam Motobike in Hoàn Kiếm, Hanoi. Message the shop here on eno with your dates and the number of people.`
+      : `${t.nameVi}, do Phuong Nam Motobike ở Hoàn Kiếm, Hà Nội tổ chức. Nhắn tin cho cửa hàng ngay trên eno kèm ngày đi và số người.`,
+    section(en ? 'Price' : 'Giá tour', bullets([...price, fxLine(fx, lang)])),
+    section(en ? 'Route' : 'Lịch trình', bullets([en ? t.route : t.routeVi])),
+    ...(t.included ? [section(en ? 'What you get' : 'Tour gồm gì', bullets(phuongnamTourTerms(t.included, lang)))] : []),
+    section(en ? 'Before you book' : 'Trước khi đặt', bullets([
+      ...(t.included ? [] : [en ? 'Ask what the price includes: rooms, meals, fuel and a guide.' : 'Hãy hỏi giá đã gồm những gì: phòng nghỉ, bữa ăn, xăng và hướng dẫn viên.']),
+      ...(t.included === 'city' ? [] : [en ? 'If you ride yourself, you need a licence valid in Vietnam for that bike.' : 'Nếu tự lái, bạn cần bằng lái có hiệu lực tại Việt Nam cho loại xe đó.']),
+      en ? 'Ask how cancelling and changing dates work.' : 'Hãy hỏi cách huỷ tour và đổi ngày.',
+    ])),
+    en ? `Prices and plan as Phuong Nam Motobike publishes them, read ${PHUONGNAM_READ_EN}.` : `Giá và chương trình theo Phuong Nam Motobike công bố, cập nhật ${PHUONGNAM_READ_VI}.`,
+  ].join('\n\n')
+}
+
+/** data.json `tours`: the headline, the group prices and the two bike prices each page prints. */
+export type PhuongNamTourResearch = { tours?: { slug: string; head: number | null; tiers: number[][]; byBike: number[] }[] }
+
+export function phuongnamToursResearchProblem(r: PhuongNamTourResearch | undefined): string | null {
+  for (const t of PHUONGNAM_TOURS) {
+    const found = r?.tours?.find((x) => x.slug === t.slug)
+    if (!found) return `phuong-nam-motobike: the tour ${t.slug} is not in the research file`
+    const ok = t.price.kind === 'headline' ? found.head === t.price.usd && !found.tiers.length && !found.byBike.length
+      : t.price.kind === 'bike' ? JSON.stringify(found.byBike) === JSON.stringify(t.price.usd)
+        // The one line left out on purpose is Mai Chau's "US$ 20" (PHUONGNAM_TOURS).
+        : JSON.stringify(found.tiers.filter(([, , p]) => p !== 20)) === JSON.stringify(t.price.tiers)
+    if (!ok) return `phuong-nam-motobike: the tour ${t.slug} — the page's prices ${JSON.stringify(found)} are not this module's ${JSON.stringify(t.price)}`
+  }
+  return null
+}
+
 // ── THE PARTNERS AND THEIR ROWS ────────────────────────────────────────────────────────────────────────────────────────────
 
 export type MotoPartner = {
   handle: MotoPartnerHandle
   name: string
-  /** eno-held login (support+<handle>@eno.vn); Cloudflare Email Routing sends it to eno's inbox. */
-  email: string
+  /** eno-held login (support+<handle>@eno.vn); Cloudflare Email Routing sends it to eno's inbox. Null = the shop's OWN account (`sellerId`). */
+  email: string | null
+  /** The storefront itself, where the shop holds the account: a handle can be renamed and re-claimed, this id cannot. */
+  sellerId?: string
   /** The storefront's address (Seller.location), as the shop's site prints it. Never in a listing text. */
   address: string
   /** Where its listings are: the city (as eno's rows spell it) and district of the pin below. */
@@ -881,6 +1124,20 @@ export const MOTO_PARTNERS: readonly MotoPartner[] = [
     pin: { lat: 10.7952, lng: 106.67602 },
     research: 'xuanhanh',
   },
+  {
+    handle: 'phuong-nam-motobike',
+    name: 'Phuong Nam Motobike',
+    // ⛔ The shop's own account (it signed up on 2026-12-29); its email stays out of this public repository.
+    email: null,
+    sellerId: 'cmy8dbsdh000901md4ls55o0t',
+    // Every page's footer: "70 Hang Ga, Hoan Kiem, Ha Noi" (read 2026-12-29).
+    address: '70 Hàng Gà, Hoàn Kiếm, Hà Nội',
+    city: 'Hà Nội',
+    district: 'Hoàn Kiếm',
+    // Phố Hàng Gà (photon, read 2026-12-29).
+    pin: { lat: 21.03407, lng: 105.84701 },
+    research: 'phuongnam',
+  },
 ]
 
 export const motoPartner = (handle: string): MotoPartner | undefined => MOTO_PARTNERS.find((p) => p.handle === handle)
@@ -895,8 +1152,8 @@ export type MotoPartnerRow = {
   priceUnit: string
   currency: string
   negotiable: false
-  listingType: 'rent'
-  subcategorySlug: 'motorbike-rental' | 'ebike-rental'
+  listingType: 'rent' | 'sell'
+  subcategorySlug: 'motorbike-rental' | 'ebike-rental' | 'tours'
   city: string
   district: string
   location: string
@@ -909,7 +1166,7 @@ export type MotoPartnerRow = {
 
 function row(p: MotoPartner, o: {
   slug: string; title: string; titleVi: string; description: string; descriptionVi: string; price: number; period: 'monthly' | 'daily'
-  periods: ('daily' | 'monthly')[]; subcategorySlug: MotoPartnerRow['subcategorySlug']; transmission: 'automatic' | 'manual' | null; words: string[]
+  periods: ('daily' | 'monthly')[]; subcategorySlug: 'motorbike-rental' | 'ebike-rental'; transmission: 'automatic' | 'manual' | null; words: string[]
   /** The day price the shop lists for a bike whose card is priced by the month (the hub's day figures read it). */
   dayPrice?: number
 }): MotoPartnerRow {
@@ -1008,6 +1265,38 @@ export function stageXuanHanhListing(l: XuanHanhListing): MotoPartnerRow {
   })
 }
 
+/** One Phuong Nam Motobike listing row, priced by the day at the higher of its page's prices. */
+export function stagePhuongNamBike(b: PhuongNamBike, fx: Fx): MotoPartnerRow {
+  const p = motoPartner('phuong-nam-motobike')!
+  return row(p, {
+    slug: b.slug, title: phuongnamTitle(b, 'en'), titleVi: phuongnamTitle(b, 'vi'),
+    description: phuongnamDescription(b, fx, 'en'), descriptionVi: phuongnamDescription(b, fx, 'vi'),
+    price: usdToVnd(b.day, fx.vndPerUsd), period: 'daily', periods: b.monthDay || b.month ? ['daily', 'monthly'] : ['daily'],
+    subcategorySlug: 'motorbike-rental', transmission: b.gears === 'automatic' ? 'automatic' : 'manual',
+    words: [b.name, 'Hanoi Hà Nội Hoàn Kiếm phố cổ old quarter thuê xe máy motorbike scooter rental', ...(b.oneWay ? ['one way một chiều phượt Hà Giang'] : [])],
+  })
+}
+
+/** One guided tour's row: filed under Travel › Tours, not Rentals (motoRowCategory), at what one person pays. */
+export function stagePhuongNamTour(t: PhuongNamTour, fx: Fx): MotoPartnerRow {
+  const p = motoPartner('phuong-nam-motobike')!
+  const unit = listingMoneyFor({ categorySlug: 'tickets-travel', listingType: 'sell' })
+  const tourDuration = t.days === 1 ? 'day-trip' : t.days <= 3 ? '2-3-days' : '4-plus-days'
+  return {
+    externalId: `${p.handle}:tour-${t.slug}`,
+    title: t.name, titleVi: t.nameVi,
+    description: phuongnamTourDescription(t, fx, 'en'), descriptionVi: phuongnamTourDescription(t, fx, 'vi'),
+    price: usdToVnd(phuongnamTourUsd(t), fx.vndPerUsd), priceUnit: unit.priceUnit, currency: '₫', negotiable: false,
+    listingType: 'sell', subcategorySlug: 'tours',
+    city: p.city, district: p.district, location: `${p.district}, ${p.city}`, ...p.pin,
+    attributes: JSON.stringify({ tourDuration }), facetTokens: buildFacetTokens({ tourDuration }),
+    searchText: buildSearchText([t.name, t.nameVi, p.name, p.district, 'tour xe máy motorbike tour Hanoi Hà Nội phượt']),
+  }
+}
+
+/** The category a row is filed under: a tour is Travel, everything else here is a rental. */
+export const motoRowCategory = (r: Pick<MotoPartnerRow, 'subcategorySlug'>): 'rentals' | 'tickets-travel' => (r.subcategorySlug === 'tours' ? 'tickets-travel' : 'rentals')
+
 /** What the research file says about a bike (data.json `bikes`), for the run's consistency check. */
 export type ResearchBike = {
   slug: string
@@ -1058,7 +1347,9 @@ export type MotoPartnerSeller = { id: string; ownerId: string | null; ownerEmail
 export function motoPartnerSellerRefusal(p: MotoPartner, seller: MotoPartnerSeller | null): string | null {
   if (!seller) return `no storefront with the handle "${p.handle}" — register it first: bun --env-file=.env scripts/register-partner-seller.mjs ${p.handle} --apply`
   if (!seller.ownerId) return `the "${p.handle}" storefront (${seller.id}) has no owning account — a renter's message would reach nobody`
-  if ((seller.ownerEmail ?? '').toLowerCase() !== p.email) return `the "${p.handle}" storefront (${seller.id}) is owned by ${seller.ownerEmail ?? 'an account with no email'}, not ${p.email}`
+  if (p.sellerId && seller.id !== p.sellerId) return `the "${p.handle}" handle now belongs to another storefront (${seller.id}), not ${p.sellerId}`
+  if (!p.email && !p.sellerId) return `"${p.handle}" names neither an email nor a storefront`
+  if (p.email && (seller.ownerEmail ?? '').toLowerCase() !== p.email) return `the "${p.handle}" storefront (${seller.id}) is owned by ${seller.ownerEmail ?? 'an account with no email'}, not ${p.email}`
   if (!seller.officialPartner) return `the "${p.handle}" storefront (${seller.id}) is not an official partner yet — run scripts/set-official-partner.mjs ${p.handle} --apply first`
   return null
 }
