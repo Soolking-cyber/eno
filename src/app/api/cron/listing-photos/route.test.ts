@@ -85,6 +85,7 @@ vi.mock('@/lib/core/category-rails', () => ({ homeCategoryRails: async () => [{ 
 vi.mock('@/lib/core/trending-rail', () => ({ trendingRailListings: async () => [] }))
 vi.mock('@/lib/core/business-rail', () => ({ topBusinessListings: async () => { throw new Error('rail down') } }))
 vi.mock('@/lib/listing-photo-check', () => ({ PHOTO_CHECK_EXEMPT: { categories: ['teachers'] } }))
+vi.mock('@/lib/core/listing-effects', () => ({ takeListingNotes: async () => 0 }))
 vi.mock('@/lib/log', () => ({ logError: (e: unknown) => { h.errors.push(e) } }))
 vi.mock('@/lib/listing-photo-hooks', () => ({
   photoRulesLive: () => process.env.PHOTO_RULES_WRITE === '1',

@@ -12,6 +12,7 @@ import { IN_APP_ONLY, inAppOnly } from '@/lib/in-app-listing'
 import { LISTING_REMOVED } from '@/lib/listing-removed'
 import { LISTING_CARD_SELECT } from '@/lib/serialize'
 import { homeCategoryRails } from '@/lib/core/category-rails'
+import { takeListingNotes } from '@/lib/core/listing-effects'
 import { trendingRailListings } from '@/lib/core/trending-rail'
 import { topBusinessListings } from '@/lib/core/business-rail'
 import { PHOTO_CHECK_EXEMPT } from '@/lib/listing-photo-check'
@@ -111,6 +112,9 @@ export const GET = route({ auth: 'cron', dryRun: true }, async ({ req, dryRun: a
   if ([...allow].some((s) => !/^[\w-]{1,64}$/.test(s))) throw new ApiError('bad_request', 400)
   const dryRun = askedDry || !photoRulesLive()
   const mode: Mode = dryRun ? 'dry' : 'write'
+
+  // No part of the photos: the hourly net under the notes the Rust service hands over itself (listing-effects.ts), before `busy` can end the run.
+  if (!askedDry) await takeListingNotes().catch((e) => logError(e, { op: 'listings.note' }))
 
   if ((await kv.set(runKey(mode), 1, { nx: true, ex: 900 })) === null) return { ok: true, skipped: 'busy', dryRun }
   try {
