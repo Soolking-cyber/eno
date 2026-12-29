@@ -312,7 +312,7 @@ async fn one_time_for_the_whole_row_of_the_message_switch() {
 }
 
 #[tokio::test]
-#[ignore = "needs shared:lib/teachers#9 and a throwaway database"]
+#[ignore = "needs a throwaway database"]
 async fn a_withdrawal_as_typescript() {
     let compared = on_equal_rows(true).await;
     assert!(compared >= 15, "{compared}");
@@ -320,7 +320,7 @@ async fn a_withdrawal_as_typescript() {
 
 /// A save of the profile holds the row with a new grant when the link is clicked: the withdrawal waits, and keeps the new grant.
 #[tokio::test]
-#[ignore = "needs shared:lib/teachers#9 and a throwaway database"]
+#[ignore = "needs a throwaway database"]
 async fn a_withdrawal_never_writes_old_evidence_over_a_save() {
     let url = database();
     let _one = ONE_AT_A_TIME.lock().await;
