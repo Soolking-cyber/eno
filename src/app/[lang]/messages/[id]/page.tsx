@@ -533,6 +533,8 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
   const { id } = useParams<{ id: string }>()
   const router = useRouter()
   const { user, loading, accountType } = useAuth()
+  // The realtime effect below goes by the account: a renewed sign-in brings a new `user` object, and that effect asks for the session (chat-context.tsx).
+  const accountId = user?.id ?? null
   const { lang, tr } = useLanguage()
   const locale = moneyLocale(lang) // offer amounts follow the viewer's language
   const { getCachedThread, cacheThread, prefetchThread, refreshUnread, refreshConvos, convos } = useChat()
@@ -1150,7 +1152,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
   // message paints the instant it's sent (the same socket the old widget used).
   // A slow poll + focus refetch stay as a backstop if the socket drops.
   useEffect(() => {
-    if (!user) return
+    if (!accountId) return
     // Opening the thread zeroes this conversation's unread server-side (the GET in
     // load()). Reconcile the inbox caches ONCE so the header Messages badge + the
     // conversation-list unread pill clear immediately, instead of staying stale for
@@ -1260,7 +1262,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
       document.removeEventListener('visibilitychange', onVis)
       window.removeEventListener('focus', onFocus)
     }
-  }, [user, load, fetchThread, id])
+  }, [accountId, load, fetchThread, id])
 
   // Messenger-standard scroll behavior. The pane (listRef) is the ONLY thing that
   // ever moves — never scrollIntoView, which scrolls every ancestor and yanked the

@@ -14,12 +14,13 @@ import { act, cleanup, render, renderHook } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const auth = vi.hoisted(() => ({ user: { id: 'u1' } as { id: string } | null }))
+const getSession = vi.hoisted(() => vi.fn(async (): Promise<{ data: { session: null } }> => ({ data: { session: null } })))
 vi.mock('sonner', () => ({ toast: Object.assign(vi.fn(() => 1), { error: vi.fn(), dismiss: vi.fn() }) }))
 vi.mock('./auth-context', () => ({ useAuth: () => auth }))
 vi.mock('./language-context', () => ({ useLanguage: () => ({ lang: 'en', tr: (en: string) => en }) }))
 vi.mock('@/lib/supabase/browser', () => ({
   createSupabaseBrowser: () => ({
-    auth: { getSession: async () => ({ data: { session: null } }) },
+    auth: { getSession },
     realtime: { setAuth: async () => {}, connect: () => {}, disconnect: () => {} },
     removeChannel: () => {},
   }),
@@ -545,5 +546,28 @@ describe('the conversations count broadcast by the notifications poll (F6)', () 
     expect(hook.result.current.unread).toBe(0)
     act(() => { window.dispatchEvent(new CustomEvent('eno:convo-unread', { detail: { unread: 4, me: 'u1' } })) })
     expect(hook.result.current.unread).toBe(4)
+  })
+})
+
+/** A computer whose clock is an hour fast: every question for the session renews it, and every renewal brings a new `user` object. */
+describe('a renewed sign-in of the same account', () => {
+  it('⛔ starts nothing again, so asking for the session cannot start itself', async () => {
+    const { f } = stubFetch(() => ({ body: { conversations: [] } }))
+    getSession.mockClear()
+    let rerender = () => {}
+    getSession.mockImplementation(async () => {
+      if (getSession.mock.calls.length < 20) { auth.user = { ...auth.user! }; queueMicrotask(() => rerender()) }
+      return { data: { session: null } }
+    })
+    const hook = renderHook(() => useChat(), { wrapper: ChatProvider })
+    rerender = () => act(() => hook.rerender())
+    for (let i = 0; i < 25; i++) await settle()
+    expect(getSession).toHaveBeenCalledTimes(1)
+    expect(pulls(f)).toBe(1)
+    auth.user = { id: 'u2' } // another account does start it again
+    rerender()
+    for (let i = 0; i < 25; i++) await settle()
+    expect(getSession).toHaveBeenCalledTimes(2)
+    expect(pulls(f)).toBe(2)
   })
 })
