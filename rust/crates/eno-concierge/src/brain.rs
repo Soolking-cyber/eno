@@ -14,7 +14,7 @@ use std::time::Duration;
 use eno_ai::claude_first::{Ai, CallOpts, GenRequest};
 use eno_base::gemini_model::GEMINI_MODEL;
 use eno_classroom::llm_openai::{OpenAiConfig, StreamReq, stream_json};
-use eno_classroom::tutor_ai::HEDGE_FIRST_MS;
+use eno_classroom::tutor_ai::{HEDGE_FIRST_MS, hedged_deltas};
 use futures_util::stream::{self, BoxStream, StreamExt, TryStreamExt};
 use js_compat::{json, segment, text};
 use regress::Regex;
@@ -26,12 +26,6 @@ use crate::guards::{PHONE_DIGITS, speakable, spoken_digits};
 use crate::i18n_index::digitize_runs;
 use crate::json_stream::{partial_text, top_level_members};
 use crate::types::ConciergeAction;
-
-// `hedged_deltas` has no body yet: the tests take one seat instead.
-#[cfg(not(test))]
-use eno_classroom::tutor_ai::hedged_deltas;
-#[cfg(test)]
-use tests::stand_in::hedged_deltas;
 
 #[cfg(test)]
 mod tests;

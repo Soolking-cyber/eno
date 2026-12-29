@@ -35,20 +35,6 @@ fn rows(kind: &str) -> Vec<&'static Value> {
     rows
 }
 
-pub(super) mod stand_in {
-    use super::*;
-
-    /// The hedge has its own unit; a turn only needs one of its seats.
-    pub fn hedged_deltas<E>(
-        mut make: impl FnMut(CancellationToken) -> BoxStream<'static, Result<String, E>>,
-        hedge: Duration,
-        outer: CancellationToken,
-    ) -> BoxStream<'static, Result<String, E>> {
-        assert_eq!(hedge, Duration::from_millis(2_500));
-        make(outer)
-    }
-}
-
 /// The guards the turn asks, on every sentence the TypeScript asked them of in these turns.
 #[test]
 fn the_guards_answer_as_in_typescript() {

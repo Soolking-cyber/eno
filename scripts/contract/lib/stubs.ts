@@ -54,6 +54,7 @@ const PRIVATE: Record<string, string[]> = {
   'lib/listing-photo-check.ts': ['ASK'],
   'lib/product-feed.ts': ['FEED_EXCLUDE_RULES'],
   'lib/publish-guard.ts': ['BANNED_WORDS'],
+  'lib/classroom/backgrounds-upload.ts': ['ASK'],
   'lib/classroom/notices.ts': ['PRACTICE_NOTICE_STILL_COVERED'],
   'lib/i18n/langs.ts': ['INTL_LOCALE', 'UI_ONLY_LISTING_FALLBACK'],
   'lib/i18n/place-names.ts': ['TONE_SWAPS', 'SAFE_SINGLE_EN', 'SAME_PLACE', 'ANY_CASE', 'FOLD_SAFE', 'RUN_TOGETHER_EN', 'NO_EN_TO_VI', 'AMBIGUOUS', 'AMBIGUOUS_UNMARKED', 'LOCATIVES', 'HONORIFICS', 'EN_PLACE_WORDS', 'ONE_READING_VI'],

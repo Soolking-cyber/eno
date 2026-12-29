@@ -482,6 +482,29 @@ async function mtJobRules() {
   }
 }
 
+/** What the tutor is told and must answer for one turn (eno-classroom: tutor_ai.rs). The rules are not exported: they are read off the question it makes. */
+async function classroomTutor() {
+  const { tutorAsk, TUTOR_INSTRUCTION, TUTOR_JSON_SCHEMA } = await import('../../../src/lib/classroom/tutor-ai')
+  const c = (o: Record<string, unknown>) => tutorAsk({
+    avatarName: 'Anna', persona: '', level: 'A2', band: 'adult', strictness: 'balanced', focusNote: '',
+    plan: { brief: '', focus: { goals: [], focusWords: [], recycle: [], drill: [] } }, workingOn: [], history: [],
+    learnerText: '', secondsLeft: 300, drillLeft: [], pace: { now: 'natural', slower: true, faster: true }, ...o,
+  } as Parameters<typeof tutorAsk>[0])
+  const line = (o: Record<string, unknown>, i: number) => c(o).contents[0].parts[0].text!.split('\n')[i]!
+  const each = (keys: string[], make: (k: string) => string) => Object.fromEntries(keys.map((k) => [k, make(k)]))
+  const bands = ['child-young', 'child', 'teen', 'adult']
+  return {
+    note: 'What the tutor is told and must answer for one turn (eno-classroom: tutor_ai.rs).',
+    instruction: TUTOR_INSTRUCTION,
+    bandRule: each(bands, (band) => line({ band }, 1)),
+    strictnessRule: each(['soft', 'balanced', 'strict'], (strictness) => line({ strictness }, 2)),
+    supportRule: { beginner: line({ level: 'A1' }, 4), asked: line({ level: 'B1' }, 4) },
+    paceWords: each(['slowest', 'gentle', 'natural', 'quick'], (now) => /^VOICE PACE: your voice is (.*)\. Possible: /.exec(line({ pace: { now, slower: true, faster: true } }, 5))![1]!),
+    schema: c({}).schema,
+    jsonSchema: TUTOR_JSON_SCHEMA,
+  }
+}
+
 /** What the model is told and must answer for a session's report, and the ready-made avatars (eno-classroom: feedback_ai.rs, library_avatars.rs). */
 async function classroomReport() {
   const { feedbackAsk } = await import('../../../src/lib/classroom/feedback-ai')
@@ -494,6 +517,12 @@ async function classroomReport() {
     schema: ask.schema,
     avatars: LIBRARY_AVATARS,
   }
+}
+
+/** What the two models are told and must answer for a room a teacher uploads (eno-classroom: backgrounds_upload.rs). */
+async function classroomRoomCheck() {
+  const m = await priv(import('../../../src/lib/classroom/backgrounds-upload'))
+  return { instruction: m.ROOM_CHECK_INSTRUCTION, ask: m.__contract.ASK, schema: m.ROOM_CHECK_SCHEMA }
 }
 
 /** The word lists and patterns of the advertising screen, as the classifier holds them. */
@@ -846,6 +875,8 @@ export async function tables(): Promise<Record<string, unknown>> {
     'llms-txt.json': await llmsTxt(),
     'mt-job.json': await mtJobRules(),
     'classroom-report.json': await classroomReport(),
+    'classroom-tutor.json': await classroomTutor(),
+    'classroom-room-check.json': await classroomRoomCheck(),
     'haga-partner.json': await hagaPartner(),
     'ad-banned.json': await adBanned(),
     'admin-macros.json': await adminMacros(),
