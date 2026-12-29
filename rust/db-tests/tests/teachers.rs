@@ -7,7 +7,6 @@ mod signed_in;
 
 use std::time::Instant;
 
-use eno_db::{Db, DbConfig};
 use serde_json::{Value, json};
 use signed_in::*;
 use sqlx::{AssertSqlSafe, Connection, Executor, PgConnection};
@@ -1017,9 +1016,8 @@ async fn the_login_for_private_files_only_reads_the_two_buckets() {
     }
 }
 
-/// What the read of a contact costs beside a plain read of the same person, for the notes of this group.
+/// What the reads cost through the whole server, for whoever reads the log. No time is too long here: the machine is not the server's.
 #[tokio::test(flavor = "multi_thread")]
-#[ignore = "a measurement"]
 async fn how_long_the_reads_take() {
     let _turn = TURN.lock().await;
     let mut test = seeded().await;
@@ -1048,5 +1046,4 @@ async fn how_long_the_reads_take() {
         took.sort_unstable();
         println!("{path}: p50 {} µs, p95 {} µs", took[100], took[190]);
     }
-    let _ = Db::open(&DbConfig::new(&common::url("eno_rust")).expect("url"));
 }
