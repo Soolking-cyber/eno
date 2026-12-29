@@ -50,6 +50,8 @@ export const PARTNER_SOURCES: Readonly<Record<string, PartnerSource>> = {
   dungmotorbikes: { hosts: ['dungmotorbikes.com'], home: 'https://dungmotorbikes.com/' },
   // Xe Tốt Xuân Hạnh (2026-12-29): each model's own page (src/lib/moto-partners.ts XUANHANH_LISTINGS).
   xetotxuanhanh: { hosts: ['chothuexemaysaigon.com'], home: 'https://chothuexemaysaigon.com/en/' },
+  // Phuong Nam Motobike (2026-12-29): each bike's own page.
+  'phuong-nam-motobike': { hosts: ['phuongnammotobike.com'], home: 'https://phuongnammotobike.com/our-services' },
   hagasmartech: { hosts: ['hagasmartech.com'], home: 'https://hagasmartech.com/' },
   // Ô Tô Lướt Sài Gòn (2026-12-07; used cars for sale): each car's own /xe/ page (data.json cars[].url in the research).
   otoluotsaigon: { hosts: ['otoluotsaigon.com'], home: 'https://www.otoluotsaigon.com/mua-ban-o-to' },

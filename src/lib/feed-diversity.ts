@@ -135,6 +135,7 @@ const MOTO_PARTNER_SELLER_IDS: readonly string[] = [
   'd1ae4a46-88c5-481b-99bc-62b5c082eee5', // HIMOTO (Hà Nội, 2026-11-30)
   '79c82b69-9db3-445c-a8d0-449dc30aa232', // Dung Motorbikes (2026-12-25)
   'ace843aa-2dd0-446b-a794-89b9e3ce38aa', // Xe Tốt Xuân Hạnh (2026-12-29)
+  'cmy8dbsdh000901md4ls55o0t', // Phuong Nam Motobike (2026-12-29)
 ]
 
 /**

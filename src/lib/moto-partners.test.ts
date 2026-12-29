@@ -5,7 +5,7 @@ import {
   extraMilePrice, extraMileResearchProblem, extraMileTitle, himotoDescription, himotoOwnDescription, himotoOwnTitle,
   himotoResearchProblem, himotoTitle, motoPartner, motoPartnerSellerRefusal, sscDescription, sscResearchProblem, sscTitle,
   stageExtraMileBike, stageHimotoModel, stageHimotoOwn, stageSscListing, type Fx, type HimotoResearch,
-  XUANHANH_LISTINGS, stageXuanHanhListing, xuanhanhDescription, xuanhanhResearchProblem,
+  PHUONGNAM_BIKES, PHUONGNAM_TOURS, motoRowCategory, phuongnamDescription, phuongnamTourDescription, phuongnamToursResearchProblem, stagePhuongNamTour, phuongnamResearchProblem, stagePhuongNamBike, XUANHANH_LISTINGS, stageXuanHanhListing, xuanhanhDescription, xuanhanhResearchProblem,
 } from './moto-partners'
 import { assertCleanTexts, isOnePhotoImport } from './publish-guard'
 import { richTextGroups } from './rich-text-blocks'
@@ -15,11 +15,13 @@ const FX: Fx = { vndPerUsd: 26_300, dayEn: '22 November 2026', dayVi: '22/11/202
 const bike = (slug: string) => EXTRA_MILE_BIKES.find((b) => b.slug === slug)!
 
 describe('the roster', () => {
-  it('every shop with a valid handle and an eno-held email for it', () => {
-    expect(MOTO_PARTNERS.map((p) => p.handle)).toEqual(['theextramile', 'saigonscootercentre', 'himoto', 'dungmotorbikes', 'xetotxuanhanh'])
+  it('every shop with a valid handle, and an eno-held email or its own pinned storefront', () => {
+    expect(MOTO_PARTNERS.map((p) => p.handle)).toEqual(['theextramile', 'saigonscootercentre', 'himoto', 'dungmotorbikes', 'xetotxuanhanh', 'phuong-nam-motobike'])
     for (const p of MOTO_PARTNERS) {
       expect(validateHandle(p.handle), p.handle).toBeNull()
-      expect(p.email).toBe(`support+${p.handle}@eno.vn`)
+      // Phuong Nam Motobike signed up itself: its storefront is pinned by id, and its own email is not in this public repository.
+      if (p.sellerId) expect(p.email, p.handle).toBeNull()
+      else expect(p.email).toBe(`support+${p.handle}@eno.vn`)
     }
   })
 
@@ -206,8 +208,8 @@ describe('HIMOTO', () => {
     const p = motoPartner('himoto')!
     expect(p).toMatchObject({ city: 'Hà Nội', district: 'Hoàn Kiếm', email: 'support+himoto@eno.vn' })
     expect(p.address).toMatch(/An Sinh.*Hà Nội$/)
-    // The two Ho Chi Minh City shops did not move.
-    expect(MOTO_PARTNERS.filter((x) => x.handle !== 'himoto').every((x) => x.city === 'Hồ Chí Minh')).toBe(true)
+    // Only Phuong Nam Motobike is in Hà Nội with it.
+    expect(MOTO_PARTNERS.filter((x) => x.handle !== 'himoto' && x.handle !== 'phuong-nam-motobike').every((x) => x.city === 'Hồ Chí Minh')).toBe(true)
   })
 
   it('the price page\'s six models, each with three or more year bands of six day-length prices that fall as the rental grows', () => {
@@ -409,5 +411,91 @@ describe('Xe Tốt Xuân Hạnh', () => {
     expect(en('honda-sh-150i')).toMatch(/class A \(formerly A2\)/)
     expect(en('candy-50')).toMatch(/without a driving licence/)
     expect(en('honda-vario')).toMatch(/class A1 up to 125 cc, class A \(formerly A2\) above it/)
+  })
+})
+
+// ── PHUONG NAM MOTOBIKE (owner 2026-12-29) ────────────────────────────────────────────────────────────────────────────────
+
+describe('Phuong Nam Motobike', () => {
+  const bike = (slug: string) => PHUONGNAM_BIKES.find((b) => b.slug === slug)!
+  const research = () => ({ bikes: PHUONGNAM_BIKES.map((b) => ({
+    slug: b.slug, head: [b.day], day: b.dayLow ? [b.dayLow] : [], week: b.week ? [b.week] : [], monthDay: b.monthDay ? [b.monthDay] : [], monthTotal: b.month ? [b.month] : [],
+    deposit: b.deposit ? [b.deposit] : [], south: b.oneWay ? [b.oneWay[0]] : [], danang: b.oneWay ? [b.oneWay[1]] : [], hagiang: b.oneWay ? [b.oneWay[2]] : [], kit: b.kit ?? null as string | null,
+  })) })
+
+  it('one listing a bike, cheapest first, each may carry one photo', () => {
+    expect(PHUONGNAM_BIKES).toHaveLength(25)
+    expect(PHUONGNAM_BIKES.map((b) => b.day)).toEqual([...PHUONGNAM_BIKES.map((b) => b.day)].sort((a, b) => a - b))
+    for (const b of PHUONGNAM_BIKES) {
+      expect(isOnePhotoImport(stagePhuongNamBike(b, FX).externalId), b.slug).toBe(true)
+      if (b.dayLow) { expect(b.dayLow, b.slug).toBeLessThan(b.day); expect(b.week ?? b.monthDay, b.slug).toBeUndefined() }
+    }
+  })
+
+  it('a moved price stops the run, and so does a page that starts to show two', () => {
+    expect(phuongnamResearchProblem(research())).toBeNull()
+    const moved = research(); moved.bikes.find((b) => b.slug === 'honda-nx500')!.head = [65]
+    expect(phuongnamResearchProblem(moved)).toMatch(/honda-nx500 .* 65 USD a day/)
+    const two = research(); two.bikes.find((b) => b.slug === 'honda-nx500')!.deposit = [1500, 2000]
+    expect(phuongnamResearchProblem(two)).toMatch(/honda-nx500 deposit/)
+    expect(phuongnamResearchProblem({ bikes: [] })).toMatch(/not in the research file/)
+  })
+
+  it('two prices on a page: the card takes the higher, the text names both', () => {
+    const v = stagePhuongNamBike(bike('honda-cb150x'), FX)
+    expect(v).toMatchObject({ externalId: 'phuong-nam-motobike:honda-cb150x', city: 'Hà Nội', district: 'Hoàn Kiếm', priceUnit: 'VND/day' })
+    expect(v.price).toBe(stagePhuongNamBike(bike('yamaha-wr155r-mode-2023'), FX).price) // 35 USD, not the table's 29
+    expect(v.description).toMatch(/The shop's page also shows [\d,]+ đ a day/)
+    expect(v.description).not.toMatch(/By the (week|month)/)
+  })
+
+  it.each(LANGS)('%s: clean text, no dollars, no contact details', (lang) => {
+    for (const b of PHUONGNAM_BIKES) {
+      const r = stagePhuongNamBike(b, FX)
+      const d = phuongnamDescription(b, FX, lang)
+      expect(() => assertCleanTexts([lang === 'en' ? r.title : r.titleVi, d]), b.slug).not.toThrow()
+      expect(richTextGroups(d).map((g) => g.kind), b.slug).toEqual(['p', 'h', 'ul', ...(b.kit || b.oneWay ? ['h', 'ul'] : []), 'h', 'ul', 'p'])
+      expect(d).not.toMatch(/US\$|\$\s?\d|passport|hộ chiếu|Hàng Gà|phuongnammotobike\.com|0984|0936/i)
+    }
+  })
+
+  it('ten tours under Travel › Tours, each at what ONE person pays where the page says it', () => {
+    expect(PHUONGNAM_TOURS).toHaveLength(10)
+    const t = (slug: string) => PHUONGNAM_TOURS.find((x) => x.slug === slug)!
+    const day = stagePhuongNamTour(t('1-day-hanoi-city-tour-traditional-village'), FX)
+    expect(day).toMatchObject({ listingType: 'sell', subcategorySlug: 'tours', priceUnit: 'VND', externalId: 'phuong-nam-motobike:tour-1-day-hanoi-city-tour-traditional-village' })
+    expect(day.price).toBeGreaterThan(stagePhuongNamTour(t('ha-noi-pg-1-motobike'), FX).price) // 135, not the page's "from 75"
+    expect(day.facetTokens).toContain('day-trip')
+    expect(motoRowCategory(day)).toBe('tickets-travel')
+    expect(motoRowCategory(stagePhuongNamBike(PHUONGNAM_BIKES[0], FX))).toBe('rentals')
+    expect(day.description).toMatch(/Group of 11 to 16: [\d,]+ đ each/)
+    // "US$ 20" for 7 to 10 people is a slip on the page: that line is left out.
+    expect(phuongnamTourDescription(t('motorbike-adventure-tour-mai-chau-2-day-1-night'), FX, 'en')).not.toMatch(/Group of 7 to 10/)
+  })
+
+  it('a tour whose page prices moved stops the run', () => {
+    const tours = () => PHUONGNAM_TOURS.map((t) => ({ slug: t.slug, head: t.price.kind === 'headline' ? t.price.usd : 1, tiers: t.price.kind === 'group' ? t.price.tiers.map((x) => [...x]) : [], byBike: t.price.kind === 'bike' ? [...t.price.usd] : [] }))
+    expect(phuongnamToursResearchProblem({ tours: tours() })).toBeNull()
+    const moved = tours(); moved.find((x) => x.slug === 'ha-noi-city-tour')!.head = 60
+    expect(phuongnamToursResearchProblem({ tours: moved })).toMatch(/ha-noi-city-tour/)
+    expect(phuongnamToursResearchProblem({ tours: [] })).toMatch(/not in the research file/)
+  })
+
+  it.each(LANGS)('%s: tour texts are clean, with no dollars and no contact details', (lang) => {
+    for (const t of PHUONGNAM_TOURS) {
+      const r = stagePhuongNamTour(t, FX)
+      const d = phuongnamTourDescription(t, FX, lang)
+      expect(() => assertCleanTexts([lang === 'en' ? r.title : r.titleVi, d]), t.slug).not.toThrow()
+      expect(richTextGroups(d).map((g) => g.kind), t.slug).toEqual(['p', 'h', 'ul', 'h', 'ul', ...(t.included ? ['h', 'ul'] : []), 'h', 'ul', 'p'])
+      expect(d).not.toMatch(/US\$|\$\s?\d|visa|passport|hộ chiếu|Hàng Gà|phuongnammotobike\.com|Gia Hung/i)
+    }
+  })
+
+  it('is written only on the shop\'s own storefront, whoever holds the handle', () => {
+    const p = MOTO_PARTNERS.find((x) => x.handle === 'phuong-nam-motobike')!
+    const own = { id: p.sellerId!, ownerId: 'o', ownerEmail: 'someone@example.com', officialPartner: true, trustScore: 65, location: null }
+    expect(motoPartnerSellerRefusal(p, own)).toBeNull()
+    expect(motoPartnerSellerRefusal(p, { ...own, id: 'another' })).toMatch(/belongs to another storefront/)
+    expect(motoPartnerSellerRefusal(p, { ...own, officialPartner: false })).toMatch(/not an official partner/)
   })
 })

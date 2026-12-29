@@ -672,10 +672,12 @@ export function assertHasLocation(input: { district?: string | null; lat?: numbe
  *    src/lib/car-partners.ts, held equal by its test). Not An Bình Tours: it is held for stock photos, not their count.
  *  · `dungmotorbikes:` — Dung Motorbikes' rentals (owner, 2026-12-26: "still post them with less photos" — three bikes whose
  *    pages have 1 or 2 photos, src/lib/moto-partners.ts, held equal by its test).
+ *  · `phuong-nam-motobike:` — Phuong Nam Motobike's rentals and tours (owner, 2026-12-29: "add all offerings", asked about bikes with fewer
+ *    than three photos — nearly every page has one or two).
  * A prefix here is an owner's decision for that source, never a convenience: anything else keeps the category's bar.
  * The edit page passes it to the wizard (ListingEditData.onePhotoImport), so the form asks for what the server asks for.
  */
-export const ONE_PHOTO_IMPORT_PREFIXES = ['fb:', 'hagasmartech:', 'fpt-internet:', 'karplus:', 'carbi:', 'ankhanhtravel:', 'quehuong:', 'dungmotorbikes:'] as const
+export const ONE_PHOTO_IMPORT_PREFIXES = ['fb:', 'hagasmartech:', 'fpt-internet:', 'karplus:', 'carbi:', 'ankhanhtravel:', 'quehuong:', 'dungmotorbikes:', 'phuong-nam-motobike:'] as const
 export const isOnePhotoImport = (externalId: string | null | undefined): boolean =>
   !!externalId && ONE_PHOTO_IMPORT_PREFIXES.some((p) => externalId.startsWith(p))
 
