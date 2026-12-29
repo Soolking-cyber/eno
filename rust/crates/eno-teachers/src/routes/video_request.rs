@@ -19,11 +19,10 @@ use eno_core::cx::Cx;
 use eno_db::{DbError, DbTime, Tx, TxOptions, cuid, sqlx};
 use eno_guard::{ApiError, Json, Limit, code, exports};
 use eno_messages::messages::{ConvoForSend, SendOpts, insert_message_with};
-use eno_session::admin::Profile;
 use serde::Serialize;
 
 use super::video::{
-    Door, Refusal, body_or_null, conversation_id, not_found, refuse_blocked, refuse_suspended,
+    Door, Me, Refusal, body_or_null, conversation_id, not_found, refuse_blocked, refuse_suspended,
     thread_of,
 };
 use crate::{
@@ -73,13 +72,13 @@ pub(super) fn for_send(convo: &ThreadConvo) -> ConvoForSend {
     }
 }
 
-async fn ask(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
+async fn ask(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
     let body = body_or_null(request).await;
     let id = conversation_id(&body);
     if id.is_empty() {
         return Err(ApiError::bad_request().into());
     }
-    let thread = thread_of(&cx, id).await?;
+    let thread = thread_of(&cx, me.own(), id).await?;
     let thread = thread
         .filter(|thread| thread.recruiter_user_id == me.id)
         .ok_or(not_found())?;

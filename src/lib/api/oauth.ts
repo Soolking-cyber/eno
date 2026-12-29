@@ -9,8 +9,8 @@ import { SITE_NAME } from '@/lib/edition'
 //
 // Signing key: derived via HKDF from SUPABASE_SECRET_KEY (always present) with a dedicated
 // context label, so it is cryptographically separate from Supabase's own JWTs and needs NO
-// new env var (which we can't provision). Tokens are stateless — revoking the underlying
-// key takes effect within TTL_SECONDS (standard bearer-token semantics), so keep TTL short.
+// new env var (which we can't provision). A token is not stored; resolveApiKey
+// looks up the key behind it on every call, so revoking the key ends its tokens at once.
 
 export const TOKEN_TTL_SECONDS = 3600
 

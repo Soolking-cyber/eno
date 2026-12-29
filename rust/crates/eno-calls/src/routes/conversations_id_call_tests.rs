@@ -230,14 +230,14 @@ pub(in super::super) mod stand_ins {
         Ok(fails("card")? != false)
     }
 
-    pub(in super::super) fn relay_configured(_: &Config, _: &RelayProvider) -> bool {
+    pub(in super::super) fn relay_configured(_: &Cx, _: RelayProvider) -> bool {
         say("configured cloudflare".to_owned());
         script("configured") != false
     }
 
     pub(in super::super) async fn mint_relay_credential(
         _: &Cx,
-        _: &RelayProvider,
+        _: RelayProvider,
         _: DbTime,
     ) -> Option<RelayGrant> {
         say("mint cloudflare".to_owned());
@@ -253,7 +253,7 @@ pub(in super::super) mod stand_ins {
 
     pub(in super::super) async fn revoke_relay_credential(
         _: &Cx,
-        _: &RelayProvider,
+        _: RelayProvider,
         handle: Option<&str>,
     ) {
         later(format!("revoke cloudflare {}", handle.unwrap_or("-")));

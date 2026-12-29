@@ -98,6 +98,9 @@ async function newPassword(exists) {
 const spec = Bun.TOML.parse(readFileSync(file, 'utf8'))
 const role = spec.role.name
 if (!/^[a-z][a-z0-9_]*$/.test(role)) throw new Error('role name')
+// A merge can keep both copies of an entry (the two for uploads once stood twice), and one that is then taken out would stay.
+const twice = [...(spec.functions ?? []), ...(spec.public_functions ?? [])].filter((f, i, all) => all.indexOf(f) !== i)
+if (twice.length) throw new Error(`stands twice in ${file}: ${twice}`)
 const tables = Object.entries(spec.tables ?? {})
 const id = (name) => pg.escapeIdentifier(name)
 const cols = (list) => list.map(id).join(', ')

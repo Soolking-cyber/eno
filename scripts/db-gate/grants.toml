@@ -63,6 +63,12 @@ functions = [
   "threads_begun_with(text, timestamp without time zone)",
   "standing_of(uuid[])",
   "identity_decisions_of(uuid[])",
+  # Uploads (scripts/rust-login-uploads.sql): a new photo goes on the list of files to delete, and off it when the visitor is told of it. No
+  # right on that list itself.
+  # The rest of what an upload asks is above: the counters, the shared table, Seller, Handle, desk_seller_ids(), people_with_address() and
+  # trust_basis_of().
+  "note_untold_photos(text[])",
+  "keep_told_photos(text[])",
   # What a signed-in person writes where the login has no right on the table (scripts/rust-login-own-writes.sql): the log of consents. It may add a
   # person's own choice to the chain and nothing else, and read how the switch of the price alerts stands.
   "own_price_alerts(text)",
@@ -88,6 +94,13 @@ functions = [
   "reportable_help_text(text, boolean)",
   "report_to_appeal(text)",
   "appeal_report(text, uuid, text, text)",
+  # Messages, reactions, additions to a report (scripts/rust-login-chat-writes.sql): the text a new message answers, whether a text was said
+  # already, whether a thread has a visa case, a lock on a message, and an addition to an own report, which cannot be read.
+  "send_message(text, text, uuid, uuid, text, boolean, double precision, text)",
+  "said_last(text, uuid, text)",
+  "has_visa_case(text)",
+  "hold_message(text, uuid)",
+  "supplement_report(text, text, uuid, text)",
   # Who calls with an API key, and what that key reads about its shop (scripts/rust-login-partner-keys.sql): the login has no right on the
   # keys, the shop's number or the webhooks. A key is found by the hash of what the caller showed. `api_key_used` writes the one column that
   # the shop's owner sees as "last used".
@@ -95,12 +108,6 @@ functions = [
   "api_key_used(text)",
   "shop_of_key(text)",
   "webhooks_of_key(text)",
-  # Uploads (scripts/rust-login-uploads.sql): a new photo goes on the list of files to delete, and off it when the visitor is told of it. No
-  # right on that list itself.
-  # The rest of what an upload asks is above: the counters, the shared table, Seller, Handle, desk_seller_ids(), people_with_address() and
-  # trust_basis_of().
-  "note_untold_photos(text[])",
-  "keep_told_photos(text[])",
   # The nightly jobs (scripts/rust-login-timers.sql): steps over rows this login may not read. They answer with a number, or with ids.
   "close_late_school_proofs(timestamp without time zone, text[])",
   "erase_school_proof_links(timestamp without time zone, text[])",
@@ -112,6 +119,43 @@ functions = [
   "drop_cover_number(text)",
   "set_price_badges()",
   "sweep_sign_in_records()",
+  # Teachers and schools (scripts/rust-login-teachers.sql). The login has no right on the tables of teachers, reviews, votes and reports. Every function
+  # that shows or writes something of one person wants that person's session too. What a school sees of a teacher: only its own
+  # thread, and the phone and the address only from teacher_contact(), which notes the lead in the same statement.
+  "own_check_in(uuid, uuid)",
+  "own_check_in_yes(uuid, uuid)",
+  "own_draft(uuid, uuid)",
+  "own_draft_save(uuid, uuid, jsonb, text, integer, uuid)",
+  "own_draft_drop(uuid, uuid, integer, uuid)",
+  "own_cover_zalo(uuid, uuid)",
+  "own_zalo_seen_by(uuid, uuid, bigint)",
+  "own_job_messages(uuid, uuid, text[])",
+  "own_job_messages_set(uuid, uuid, boolean, text)",
+  "own_video_file(uuid, uuid)",
+  "own_teacher_thread(uuid, uuid, text)",
+  "teacher_contact(uuid, uuid, text, text)",
+  "teacher_cv_file(uuid, uuid, text)",
+  # How many votes count, never whose; the own votes; and what a person writes about a school.
+  "school_vote_counts(text[])",
+  "school_review_vote_counts(text[])",
+  "own_school_votes(uuid, uuid, text[])",
+  "own_review_votes(uuid, uuid, text[])",
+  "own_school_standing(uuid, uuid)",
+  "own_school_review(uuid, uuid, text)",
+  "own_school_suggestions(uuid, uuid)",
+  "own_school_vote_set(uuid, uuid, text, integer)",
+  "school_review_for(uuid, uuid, text)",
+  "own_review_vote_set(uuid, uuid, text, integer)",
+  "own_school_suggest(uuid, uuid, text, text, text, text, text[], text, text, text)",
+  "own_school_report(uuid, uuid, text, boolean, text, text, text, text, text)",
+  # new-apple (scripts/rust-login-timers-2.sql): status and price of the new goods of three shops eno runs, and of nothing else.
+  "new_goods_links(text)",
+  "new_goods_sold(text[])",
+  "new_goods_back(text[])",
+  "new_goods_refused(text[])",
+  "new_goods_priced(text[], double precision[])",
+  "new_goods_confirmed(text, text[])",
+  "new_goods_digest()",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
@@ -208,7 +252,9 @@ delete = true
 
 # /api/listings/map: the logo of an employer's school. Without them the map answers without logos.
 [tables.School]
-select = ["id", "slug", "status"]
+select = ["id", "slug", "status",
+  # /api/schools: the public name and website, to say that a school is listed already; and which shop is the school's own.
+  "name", "website", "sellerId"]
 
 [tables.SchoolAlias]
 select = ["alias", "schoolId"]
@@ -297,9 +343,11 @@ update = ["offerStatus", "deletedAt"]
 update_if = "(((kind = 'offer'::text) AND (\"offerStatus\" = 'pending'::text)) OR ((kind = 'text'::text) AND (\"deletedAt\" IS NULL)))"
 update_to = "(((kind = 'offer'::text) AND (\"offerStatus\" = ANY (ARRAY['accepted'::text, 'declined'::text])) AND (\"deletedAt\" IS NULL)) OR ((kind = 'text'::text) AND (\"offerStatus\" IS NULL)))"
 
-# What others have set on a message goes with it.
+# What others have set on a message goes with it. POST /api/messages/{id}/reactions: one emoji of the list (src/lib/reactions.ts) for each person.
 [tables.MessageReaction]
-select = ["messageId"]
+select = ["messageId", "profileId", "emoji"]
+insert = ["id", "messageId", "profileId", "emoji", "createdAt"]
+insert_if = "(emoji = ANY (ARRAY['❤️'::text, '👍'::text, '😂'::text, '🤯'::text, '😭'::text, '😠'::text, '😍'::text, '🥰'::text, '🤣'::text, '🥳'::text, '🤩'::text, '🥺'::text, '🥹'::text, '😅'::text, '😊'::text, '😃'::text, '😁'::text, '😀'::text, '😉'::text, '😋'::text, '😛'::text, '😝'::text, '🤪'::text, '😘'::text, '😗'::text, '😇'::text, '😬'::text, '😟'::text, '😔'::text, '😤'::text, '🫠'::text, '🙈'::text, '🙉'::text, '🙊'::text, '👏'::text, '🙌'::text, '👋'::text, '💪'::text, '✌️'::text, '🤞'::text, '☝️'::text, '🔥'::text, '💯'::text, '👀'::text, '☀️'::text, '🐙'::text, '🐢'::text]))"
 delete = true
 
 # POST /api/report. Reading goes through the functions above; `preScreen` is only its place in the queue.

@@ -263,6 +263,7 @@ async fn dear_reads_leave_room_and_end(app: &Router, db: &Db) {
         let request = Request::post("/api/mcp/search").header("content-type", "application/json");
         searches.push(send("203.0.113.20", request, Body::from(body.to_string())));
     }
+    let question = send("203.0.113.31", Request::get("/ask?q=dear"), Body::empty());
     let counted = send(
         "203.0.113.30",
         Request::get("/api/search/suggest?q=dear"),
@@ -309,6 +310,7 @@ async fn dear_reads_leave_room_and_end(app: &Router, db: &Db) {
     for search in searches {
         assert_eq!(search.await.expect("task"), Some(200));
     }
+    assert_eq!(question.await.expect("task"), Some(429));
     let took = began.elapsed();
     assert!(took < Duration::from_secs(12), "{took:?}");
     held.rollback().await.expect("unlock");

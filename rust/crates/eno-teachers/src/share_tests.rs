@@ -24,7 +24,8 @@ fn states_as_the_typescript() {
             for path in [None, Some(""), Some("p")] {
                 for live in [true, false] {
                     for now in [2000, 999 + ASK_AGAIN_MS, 1000 + ASK_AGAIN_MS] {
-                        let got = teacher_video_state(share.as_ref(), on_request, path, live, now);
+                        let file = path.is_some_and(|path| !path.is_empty());
+                        let got = teacher_video_state(share.as_ref(), on_request, file, live, now);
                         let bits = [
                             got.available,
                             got.share_on,

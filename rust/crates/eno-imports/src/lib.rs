@@ -26,6 +26,7 @@ pub mod iphone_prices;
 pub mod new_apple_night;
 pub mod new_apple_read;
 pub mod new_apple_text;
+mod new_goods;
 pub mod nhatot_listing;
 pub mod robusta_coffee_price_vietnam_load_coffee_prices;
 pub mod routes;

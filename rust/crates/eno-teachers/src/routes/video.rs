@@ -23,11 +23,13 @@ use eno_core::{
     supabase_server_fetch::SupabaseHttp,
 };
 use eno_db::{BoxFuture, Db, DbError};
-use eno_guard::{ApiError, ClientIp, Json, Limit, code, enforce, exports, read_json_within};
+use eno_guard::{
+    ApiError, ClientIp, JSON_BODY_CAP, Json, Limit, code, enforce, exports, read_json_within,
+};
 use eno_messages::messages::SendError;
-use eno_session::admin::{Caller, PhoneCredit, Profile, put_set_cookies};
+use eno_session::admin::{Caller, Own, PhoneCredit, Profile, put_set_cookies};
 use eno_trust::{
-    enforcement::conversation_gate, trust::record_phone_verified, user_blocks::is_blocked_between,
+    enforcement::messaging_gate, trust::record_phone_verified, user_blocks::is_blocked_between,
 };
 use js_compat::url::Query;
 use serde::Serialize;
@@ -45,8 +47,6 @@ const WATCH: Limit = Limit {
     window_sec: 3600,
     strict: true,
 };
-/// As much of a body as Next hands over: a longer one is no JSON.
-const MAX_BODY: usize = 10 * 1024 * 1024;
 
 pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/teachers/video");
@@ -61,8 +61,8 @@ struct Link {
     expires_in: u32,
 }
 
-async fn watch(cx: Cx, me: Profile, request: Request) -> Result<Response, Refusal> {
-    let thread = asked_thread(&cx, request.uri()).await?;
+async fn watch(cx: Cx, me: Me, request: Request) -> Result<Response, Refusal> {
+    let thread = asked_thread(&cx, me.own(), request.uri()).await?;
     let thread = thread
         .filter(|thread| thread.recruiter_user_id == me.id)
         .ok_or(not_found())?;
@@ -115,21 +115,29 @@ pub(super) fn asked_for(uri: &Uri, name: &str) -> String {
 }
 
 /// The thread of `?conversationId=`.
-pub(super) async fn asked_thread(cx: &Cx, uri: &Uri) -> Result<Option<TeacherThread>, DbError> {
-    thread_of(cx, &asked_for(uri, "conversationId")).await
+pub(super) async fn asked_thread(
+    cx: &Cx,
+    me: Own,
+    uri: &Uri,
+) -> Result<Option<TeacherThread>, DbError> {
+    thread_of(cx, me, &asked_for(uri, "conversationId")).await
 }
 
 /// No row holds a NUL, and Postgres refuses a question with one (DECISIONS-2 27).
-pub(super) async fn thread_of(cx: &Cx, id: &str) -> Result<Option<TeacherThread>, DbError> {
+pub(super) async fn thread_of(
+    cx: &Cx,
+    me: Own,
+    id: &str,
+) -> Result<Option<TeacherThread>, DbError> {
     if id.is_empty() || id.contains('\0') {
         return Ok(None);
     }
-    teacher_thread(&cx.db, id).await
+    teacher_thread(&cx.db, me, id).await
 }
 
 /// `await req.json().catch(() => null)`, whatever the content type.
 pub(super) async fn body_or_null(request: Request) -> Value {
-    let body = read_json_within(request, MAX_BODY).await;
+    let body = read_json_within(request, JSON_BODY_CAP).await;
     body.unwrap_or_default()
 }
 
@@ -141,12 +149,10 @@ pub(super) fn conversation_id(body: &Value) -> &str {
 
 /// ⛔ Only a suspension counts: these threads exist already, so the limit on new ones does not.
 pub(super) async fn refuse_suspended(cx: &Cx, me: Uuid) -> Result<(), Refusal> {
-    match conversation_gate(&cx.db, me).await? {
-        Some(shut) if shut.error == "account_suspended" => {
-            Err(ApiError::new(code!("account_suspended"), StatusCode::FORBIDDEN).into())
-        }
-        _ => Ok(()),
+    if messaging_gate(&cx.db, me).await?.is_some() {
+        return Err(ApiError::new(code!("account_suspended"), StatusCode::FORBIDDEN).into());
     }
+    Ok(())
 }
 
 pub(super) async fn refuse_blocked(cx: &Cx, a: Uuid, b: Uuid) -> Result<(), Refusal> {
@@ -200,6 +206,57 @@ impl PhoneCredit for Credit {
     }
 }
 
+/// Who asks, as a route wants to know them.
+pub(super) trait Asking: Sized + Send + 'static {
+    /// `None`: a guest.
+    fn of(caller: &Caller) -> impl Future<Output = Result<Option<Self>, Error>> + Send;
+    fn id(&self) -> Uuid;
+}
+
+/// The whole row of the account, which the service's own login may not read: for routes that are still with Next.
+impl Asking for Profile {
+    async fn of(caller: &Caller) -> Result<Option<Self>, Error> {
+        caller.profile().await
+    }
+
+    fn id(&self) -> Uuid {
+        self.id
+    }
+}
+
+/// What a route knows of a person beside their session. Next notes that they were here.
+pub(super) struct Me {
+    pub(super) id: Uuid,
+    pub(super) email: Option<String>,
+    session: Option<Uuid>,
+}
+
+impl Me {
+    pub(super) const fn own(&self) -> Own {
+        Own {
+            id: self.id,
+            session: self.session,
+        }
+    }
+}
+
+impl Asking for Me {
+    async fn of(caller: &Caller) -> Result<Option<Self>, Error> {
+        let Some(account) = caller.account().await? else {
+            return Ok(None);
+        };
+        Ok(Some(Self {
+            id: account.id,
+            email: account.email,
+            session: caller.session_id().await,
+        }))
+    }
+
+    fn id(&self) -> Uuid {
+        self.id
+    }
+}
+
 type Answering = Pin<Box<dyn Future<Output = Response> + Send>>;
 
 /// `route()` for one address: who asks, then the limit, then the work.
@@ -227,18 +284,20 @@ impl Door {
         Some(Caller::new(cx, http, request.headers(), visitor))
     }
 
-    /// `auth: 'profile'`: the auth server is asked, and the account has its row.
-    pub(super) fn profile<F, W>(
+    /// `auth: 'profile'`: the auth server is asked, and the account has its row. `limit`: a `&'static Limit`, or `None` for a route that
+    /// declares none.
+    pub(super) fn profile<M, F, W>(
         &self,
-        limit: &'static Limit,
+        limit: impl Into<Option<&'static Limit>>,
         work: W,
     ) -> impl Fn(State<Cx>, Request) -> Answering + Clone + Send + Sync + 'static
     where
-        W: Fn(Cx, Profile, Request) -> F + Clone + Send + Sync + 'static,
+        M: Asking,
+        W: Fn(Cx, M, Request) -> F + Clone + Send + Sync + 'static,
         F: Future<Output = Result<Response, Refusal>> + Send + 'static,
     {
-        let door = self.clone();
-        move |State(cx), request| {
+        let (door, limit) = (self.clone(), limit.into());
+        move |State(cx), mut request: Request| {
             let (door, work) = (door.clone(), work.clone());
             Box::pin(async move {
                 let method = request.method().clone();
@@ -247,10 +306,14 @@ impl Door {
                     let error = "no sign-in with these settings".to_owned();
                     return door.unhandled(method.as_str(), error).into_response();
                 };
-                let caller = caller.with_credit(Arc::new(Credit(cx.db.clone())));
+                let caller = Arc::new(caller.with_credit(Arc::new(Credit(cx.db.clone()))));
+                // For a route that asks more about the visitor. ⛔ Never a second `Caller`: it could refresh the session twice.
+                request.extensions_mut().insert(Arc::clone(&caller));
                 let done = async {
-                    let me = caller.profile().await?.ok_or(ApiError::auth_required())?;
-                    limited(&cx, limit, &me.id.to_string()).await?;
+                    let me = M::of(&caller).await?.ok_or(ApiError::auth_required())?;
+                    if let Some(limit) = limit {
+                        limited(&cx, limit, &me.id().to_string()).await?;
+                    }
                     work(cx, me, request).await
                 };
                 let done = done.await;

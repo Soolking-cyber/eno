@@ -8,6 +8,7 @@
 use std::fmt;
 
 use eno_db::{Db, DbError, DbTime, sqlx};
+use eno_session::admin::Own;
 use uuid::Uuid;
 
 /// What `teacherVideoState` answers.
@@ -58,7 +59,8 @@ pub struct TeacherThread {
     pub share_on: bool,
     pub phone_shared: bool,
     pub profile_live: bool,
-    /// ⛔ For the server alone, never in an answer. Sign this very path: a second read could find another video, not shared.
+    /// ⛔ For the server alone, never in an answer, and there only for a school that may watch it now. Sign this very path: a second read could
+    /// find another video, not shared.
     pub private_video_path: Option<String>,
     pub has_phone: bool,
     pub video: VideoState,
@@ -85,6 +87,8 @@ struct Row {
     teacher_user_id: Uuid,
     full_name: String,
     video_on_request: bool,
+    has_video: bool,
+    /// Only for a school that may watch it.
     video_path: Option<String>,
     has_phone: bool,
     /// `None`: the contact details were never shared.
@@ -95,28 +99,22 @@ struct Row {
     revoked_at: Option<DbTime>,
 }
 
-/// `None` when there is no such conversation, or it is not one with the teacher of its listing.
+/// `None` when there is no such conversation, it is not one with the teacher of its listing, or `me` is neither of its two sides.
 ///
 /// # Errors
 /// The database's.
 pub async fn teacher_thread(
     db: &Db,
+    me: Own,
     conversation_id: &str,
 ) -> Result<Option<TeacherThread>, DbError> {
     let row: Option<Row> = sqlx::query_as(
-        r#"SELECT c.id, c."buyerProfileId", c."sellerId", l.id AS "listingId",
-                  l.status = 'active' AND l.verified AND tp.status = 'live' AS "listingLive",
-                  tp.id AS "teacherProfileId", tp."profileId" AS "teacherUserId", tp."fullName", tp."videoOnRequest", priv."videoPath",
-                  coalesce(priv.phone, '') <> '' AS "hasPhone", cs."phoneShared", cs."revokedAt" AS "contactRevokedAt",
-                  vs."requestedAt", vs."sharedAt", vs."revokedAt"
-             FROM "Conversation" c
-             JOIN "Listing" l ON l.id = c."listingId" AND l."listingType" = 'teacher'
-             JOIN "TeacherProfile" tp ON tp."listingId" = l.id AND tp."profileId" = c."sellerProfileId"
-             LEFT JOIN "TeacherPrivate" priv ON priv."teacherProfileId" = tp.id
-             LEFT JOIN "TeacherContactShare" cs ON cs."conversationId" = c.id
-             LEFT JOIN "TeacherVideoShare" vs ON vs."conversationId" = c.id
-            WHERE c.id = $1"#,
+        r#"SELECT id, "buyerProfileId", "sellerId", "listingId", "listingLive", "teacherProfileId", "teacherUserId", "fullName", "videoOnRequest",
+                  "hasVideo", "videoPath", "hasPhone", "phoneShared", "contactRevokedAt", "requestedAt", "sharedAt", "revokedAt"
+             FROM public.own_teacher_thread($1, $2, $3)"#,
     )
+    .bind(me.id)
+    .bind(me.session)
     .bind(conversation_id)
     .fetch_optional(db)
     .await?;
@@ -134,7 +132,7 @@ fn thread(row: Row, now_ms: i64) -> TeacherThread {
         video: teacher_video_state(
             Some(&video),
             Some(row.video_on_request),
-            row.video_path.as_deref(),
+            row.has_video,
             row.listing_live,
             now_ms,
         ),
@@ -161,17 +159,17 @@ fn thread(row: Row, now_ms: i64) -> TeacherThread {
 /// How long after a request the school may ask again.
 pub const ASK_AGAIN_MS: i64 = 86_400_000;
 
-/// `path`: `TeacherPrivate.videoPath`; `live`: the profile is on the site.
+/// `file`: there is one in `TeacherPrivate.videoPath`; `live`: the profile is on the site.
 #[must_use]
 pub fn teacher_video_state(
     vs: Option<&VideoShare>,
     on_request: Option<bool>,
-    path: Option<&str>,
+    file: bool,
     live: bool,
     now_ms: i64,
 ) -> VideoState {
     let share = vs.copied().unwrap_or_default();
-    let available = live && on_request == Some(true) && path.is_some_and(|path| !path.is_empty());
+    let available = live && on_request == Some(true) && file;
     let share_on = share.shared_at.is_some() && share.revoked_at.is_none();
     // `None` is before every moment: never revoked.
     let asked = share.requested_at.filter(|at| Some(*at) > share.revoked_at);

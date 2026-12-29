@@ -80,6 +80,17 @@ printf '#!/bin/sh\nexit 1\n' > "$T/bin/docker"
 check "Next's container away: nothing began, no mark" '! cron && [ ! -e "$W/run/school-proof-retention.open" ] && [ ! -e "$W/calls" ]'
 printf '#!/bin/sh\necho "se\\"cret"\n' > "$T/bin/docker"
 words(){ echo "{\"ok\":true,\"totalMissing\":$1,\"report\":{\"vi\":{\"missing\":$1,\"healed\":0}}}"; }
+# Rust's own counts are beside the night: one listing it would put back is not put back, as a person marked it sold.
+goods(){ echo "{\"sold\":$1,\"back\":0,\"hidden\":0,\"priced\":$2,\"before\":\"$3\",\"after\":\"$4\",\"night\":$5}"; }
+apple(){ echo "{\"results\":[{\"shop\":\"a\",\"priced\":$1,\"retired\":1,\"restored\":$2,\"staleSold\":1,\"retireHeld\":0,\"trusted\":true},{\"shop\":\"b\",\"priced\":1,\"retired\":0,\"restored\":0,\"staleSold\":0,\"retireHeld\":0,\"trusted\":true}]}"; }
+fresh; goods 2 3 x y "$(apple 2 1)" > "$W/would"; apple 2 0 > "$W/did"; goods 0 0 y y "$(apple 0 1)" > "$W/left"
+check "the night of the new goods" 'target compare new-apple'
+fresh; goods 2 3 x y "$(apple 2 1)" > "$W/would"; apple 1 0 > "$W/did"; goods 0 0 y y "$(apple 0 1)" > "$W/left"
+check "another number of prices does not fit" '! target compare new-apple'
+fresh; goods 2 3 x y "$(apple 2 1)" > "$W/would"; apple 2 0 > "$W/did"; goods 0 0 z z "$(apple 0 1)" > "$W/left"
+check "the same numbers with other rows do not fit" '! target compare new-apple && ! target on new-apple'
+fresh; goods 2 3 x y "$(apple 2 1)" > "$W/would"; apple 2 0 > "$W/did"; goods 1 0 y z "$(apple 0 1)" > "$W/left"
+check "nor do rows that Rust would change again" '! target compare new-apple'
 fresh; words 5 | tee "$W/would" "$W/left" > "$W/did"
 check "translations of which none succeeded do not fit" '! target compare warm-translations'
 fresh; words 5 | tee "$W/would" > "$W/did"; words 1 > "$W/left"

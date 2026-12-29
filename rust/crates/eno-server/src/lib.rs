@@ -8,6 +8,7 @@ mod own_reads;
 mod partner_reads;
 mod public_reads;
 mod serve;
+mod teachers;
 mod timers;
 mod to_next;
 mod uploads;

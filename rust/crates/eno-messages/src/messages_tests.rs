@@ -354,6 +354,7 @@ async fn call(db: &Db, case: &Value) -> Answer {
                 kind: PLAIN.into_iter().find(|k| k.as_str() == kind).unwrap(),
                 offer_amount: case["amount"].as_f64(),
                 reply_to_id: text(&case["reply"]),
+                session: None,
             };
             let writes: Vec<String> = case.get("before").map(word).unwrap_or_default();
             let (sent, notice) = send::<SendError, _>(

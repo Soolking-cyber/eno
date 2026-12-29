@@ -23,6 +23,12 @@ pub async fn watch<F: Future>(work: F) -> (F::Output, Option<Halt>) {
     SEEN.scope(Cell::new(None), watched).await
 }
 
+/// A read of this request got no place. The next ones are not made to wait for one: whoever answers instead asks them all again.
+pub(crate) fn gave_up() -> bool {
+    SEEN.try_with(|seen| seen.get() == Some(Halt::NoPlace))
+        .unwrap_or(false)
+}
+
 fn note(halt: Halt) {
     // Outside of a watched request nobody asks.
     let _ = SEEN.try_with(|seen| {

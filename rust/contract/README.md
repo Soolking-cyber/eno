@@ -14,6 +14,7 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `languages.json` | languages, folders, `/vi` rules | export |
 | `content-lists.json` | what grows with new guides and pages: reserved handles, pinned guide languages, guide redirects, the page lists taken out of patterns (`<page list N>`) | export |
 | `errors.json` | error codes; the exact answers of the shared `route()` wrapper | export |
+| `agents-md.json` | the words of `GET /agents.md`, with the site's address and the tool list left open | export |
 | `rate-limits.json` | every limiter call: bucket, key expression, limit, window, strict | export |
 | `rum.json` | what a page-speed beacon may name and measure: pages, metrics, places, limits. Rust holds them as constants, tests compare them | export |
 | `geo.json` | provinces, wards, curated districts and the numbers of the geo routes | export |
@@ -49,6 +50,9 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `district-words.json`, `job-listing.json` | the words by which a search is read as a district; the job boards, their places and the screen of a hiring post's text | export |
 | `llms-txt.json` | the long texts of `/llms.txt` and its section files, with the site's address left open. Its guides section changes with a guide carry | export |
 | `mt-job.json` | the patterns and word lists by which the daily listing translation judges a text and its translation | export |
+| `classroom-tutor.json` | what the tutor is told and must answer for one turn: instruction, rules, both shapes of the answer | export |
+| `classroom-room-check.json` | what the two models are told and must answer for a room picture that a teacher uploads | export |
+| `classroom-persona.json` | what the model is told when it drafts an avatar's persona, and the shape of its answer | export |
 | `classroom-report.json` | what the model is told before it writes the report of a practice session, the shape of its answer, and the ready-made avatars | export |
 | `concierge-brief.json` | what the concierge's model is told and the shape of its answer, for both brains (the order of the keys counts); the shelves it may open. The newest model year is `{MAX_YEAR}`, the server puts it in | export |
 | `promo-slides.json` | the slides of the home banner: where each leads, its picture for phones, the texts for it and the advertiser | export |
@@ -75,6 +79,15 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `ai-review-prompt.json` | what the AI is told before it reads the evidence of a reported case; the evidence follows it | export |
 | `concierge-guards.json` | the patterns and words no sentence of the concierge may hold, the asks it answers with a fixed line, those lines in every language, and its face | export |
 | `ad-review.json` | what the picture of a shop's own ad is judged by beside the rules for listings; its hash is part of the review key, so every character counts | export |
+| `a2a-card.json` | the A2A agent card, with the site's address, its name and the company left open | export |
+| `odp.json` | the ODP service document and the words of eno.vn's own offering, with the address, the prices and the days left open | export |
+| `ucp-mcp-tools.json` | the tools of `/api/ucp/mcp` | export |
+| `webmcp.json` | the fixed parts of `/webmcp.js` around the lines of the read tools | export |
+| `coffee-rows.json` | which line of the supplier's sheet belongs to which green-coffee listing | export |
+| `copy-rules.json` | the wording that running code refuses: retired claims and the words for teachers | export |
+| `trustpilot-invite.json` | the one bell that asks an account for a review on Trustpilot: words, link, first day and the most a run | export |
+| `zalo-invite.json` | the one-time "Zalo for urgent cover" invite: titles and texts, with the name left open | export |
+| `ad-offer.json` | a shop's own ads: what the review asks, why it refuses in both languages, the fixed texts of the offer and of its payment request, with the site's address left open. The hash of the questions is part of the review key, so the order of their keys counts too | export |
 | `job-dms-invite.json` | the bell that tells a teacher once about job messages in eno chat, in both languages | export |
 | `reported-content.json` | what the author of a removed review, comment or post is told, in both languages | export |
 | `call-telemetry-cases.json` | judged call measurements; `src/lib/calls/telemetry.contract.test.ts` holds the TypeScript to them too | recorded |

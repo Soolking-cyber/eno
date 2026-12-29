@@ -35,6 +35,7 @@ use serde_json::json;
 use super::*;
 use crate::routes::{video_request, video_share, zalo};
 use crate::search_visibility::set_teacher_search_hidden;
+use crate::test_people::{all_signed_in, own};
 
 const NOWHERE: &str = "postgresql://nobody@127.0.0.1:1/none";
 const IDS: &str = "00000000-0000-4000-8000-0000000000";
@@ -140,7 +141,7 @@ fn app(cx: &Cx) -> Router {
 /// Made here, so that no file holds text in the shape of a token.
 fn token(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
-    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub });
+    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub });
     let head = json!({ "alg": "HS256" });
     format!("{}.{}.{}", part(head), part(claims), part(json!("s")))
 }
@@ -332,7 +333,7 @@ static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(())
 
 fn database() -> String {
     let url = std::env::var("AREA_TEACHERS_3_DB").unwrap();
-    let mine = url.contains("@127.0.0.1:5571/eno_gate_u_");
+    let mine = url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_");
     assert!(mine, "not a throwaway database");
     url
 }
@@ -383,6 +384,8 @@ struct World {
 impl World {
     async fn new() -> Self {
         let url = database();
+        let mut admin = PgConnection::connect(&url).await.unwrap();
+        all_signed_in(&mut admin).await;
         let purged = Arc::default();
         let base = neighbours(Arc::clone(&purged));
         let cx = cx(&url, &base, true);
@@ -391,7 +394,7 @@ impl World {
             cx,
             base,
             purged,
-            admin: PgConnection::connect(&url).await.unwrap(),
+            admin,
         }
     }
 
@@ -512,7 +515,10 @@ async fn the_guard_takes_the_request_back() {
     let _turn = ONE_AT_A_TIME.lock().await;
     let mut world = World::new().await;
     seed(&mut world).await;
-    let thread = teacher_thread(&world.cx.db, "c1").await.unwrap().unwrap();
+    let thread = teacher_thread(&world.cx.db, own(uid(2)), "c1")
+        .await
+        .unwrap()
+        .unwrap();
     for id in ["m1", "m2"] {
         let sql = format!(
             r#"INSERT INTO "Message" (id, "conversationId", "senderProfileId", body) VALUES ('{id}', 'c1', '{}', 'b')"#,

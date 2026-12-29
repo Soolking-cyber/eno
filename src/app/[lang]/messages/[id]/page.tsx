@@ -1552,12 +1552,16 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
           refusalToast(teacherAwaitingReplyMessage(tr), { id: `chat-refusal:${id}` })
         } else {
           markFailed(tempId)
+          if (res.status === 401) toast.error(sessionOver())
         }
       }
     } catch {
       markFailed(tempId)
     }
   }
+
+  // Ended elsewhere while this page was open. What was typed stays in its failed bubble.
+  const sessionOver = () => tr('Your session may have expired. Sign in again, or try once more.', 'Phiên đăng nhập có thể đã hết hạn. Hãy đăng nhập lại hoặc thử lại lần nữa.')
 
   // On a failed send, keep the bubble and flip it to a tap-to-retry state instead of
   // silently dropping it (Vietnam's mobile networks drop requests often).
@@ -1650,7 +1654,7 @@ function ThreadView({ accountRef }: { accountRef: RefObject<string | null> }) {
           toast.error(tr('This conversation is closed — offers can’t be sent here.', 'Cuộc trò chuyện này đã đóng — không thể gửi đề nghị ở đây.'))
           void load()
         } else {
-          toast.error(tr('Offer not sent — please try again.', 'Chưa gửi được đề nghị — vui lòng thử lại.'))
+          toast.error(res.status === 401 ? sessionOver() : tr('Offer not sent — please try again.', 'Chưa gửi được đề nghị — vui lòng thử lại.'))
         }
       }
     } catch {

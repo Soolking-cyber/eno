@@ -247,13 +247,18 @@ async fn world(db: &Db, admin: &mut PgConnection, switches: Switches, rows: &str
 
     let school_ids = texts(&want["schoolIds"]);
     for (profile, state) in want["live"].as_object().unwrap() {
-        let profile = Uuid::parse_str(profile).ok();
+        let profile = match Uuid::parse_str(profile) {
+            Ok(id) => Some(signed_in(admin, id).await),
+            Err(_) => None,
+        };
         let got = reads.live_state(&school_ids, profile).await.unwrap();
         same(&format!("world {w} state {profile:?}"), &got, state);
     }
     for (profile, mine) in want["mine"].as_object().unwrap() {
         let id = Uuid::parse_str(profile).unwrap();
-        let got = my_review_votes(db, &review_ids, id).await.unwrap();
+        let got = my_review_votes(db, &review_ids, signed_in(admin, id).await)
+            .await
+            .unwrap();
         same("my votes", &got, mine);
         let teacher = has_teacher_profile(db, id).await.unwrap();
         same("teacher", &teacher, &want["teacher"][profile]);
@@ -359,11 +364,21 @@ macro_rules! worlds {
     };
 }
 
+/// The session has the person's own id.
+async fn signed_in(admin: &mut PgConnection, id: Uuid) -> Own {
+    let sql = "INSERT INTO auth.sessions (id, user_id) VALUES ($1, $1) ON CONFLICT DO NOTHING";
+    sqlx::query(sql).bind(id).execute(admin).await.unwrap();
+    Own {
+        id,
+        session: Some(id),
+    }
+}
+
 /// ⚠️ Both tests change the same tables: run them with `--test-threads=1`.
 fn database() -> String {
     let url = std::env::var("ENO_SCHOOLS_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not the throwaway database"
     );
     url
@@ -394,12 +409,13 @@ async fn reads_answer_as_typescript() {
     }
 }
 
-/// `school_review_facts()` of `scripts/rust-login-reads.sql` is written for these.
+/// `school_review_facts()` of `scripts/rust-login-reads.sql` and `counts_for_school()` of `scripts/rust-login-teachers.sql` are written for
+/// these.
 #[test]
 fn the_function_of_the_database_knows_the_switches_of_the_site() {
     let site = Switches::SITE;
     assert_eq!(site.eligible_account_age_days, 0);
-    assert!(!site.require_phone && !site.reviews_need_proof);
+    assert!(!site.require_phone && !site.reviews_need_proof && !site.votes_need_identity);
 }
 
 /// The most statements of `work` that ran at the same moment, each table a view that takes its time.
@@ -528,7 +544,7 @@ fn eligibility_answers_as_typescript() {
             enforcement_state: p["enforcementState"].as_str().unwrap(),
             trust_tier: p["trustTier"].as_str().unwrap(),
             created_at: time(p["createdAt"].as_str().unwrap()),
-            phone: p["phone"].as_str(),
+            has_phone: p["phone"].as_str().is_some_and(|phone| !phone.is_empty()),
         };
         let switches = if case["strict"] == true {
             Switches {

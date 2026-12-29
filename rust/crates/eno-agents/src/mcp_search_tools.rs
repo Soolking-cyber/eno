@@ -26,7 +26,7 @@ use eno_base::taxonomy::{TAXONOMY, is_postable_subcategory, migrate_legacy_categ
 use eno_browse::listings_feed_payload::{FeedBody, FeedPayloads, PayloadOptions};
 use eno_core::cx::{Cx, Error};
 use eno_core::edition_scope::{EditionScope, RequestMemo};
-use eno_db::{Db, DbError, DbTime};
+use eno_db::{Db, DbError, DbTime, watch};
 use eno_guard::Turns;
 use eno_imports::vehicle_rental_listing::redact_contact;
 use eno_listings::id_get_listing::listing_is_viewable;
@@ -38,6 +38,7 @@ use serde::Serialize;
 use serde_json::{Map, Value};
 use sqlx::postgres::PgRow;
 use sqlx::{Postgres, QueryBuilder, Row};
+use tokio::time::timeout;
 
 use crate::mcp_tool_types::{ToolError, ToolFailure};
 
@@ -53,7 +54,7 @@ const SEARCHES_OF_ONE: usize = 2;
 /// Long enough for the searches of an honest batch, one after the other.
 const SEARCH_WAIT: Duration = Duration::from_secs(8);
 /// For the whole search, which asks up to three questions one after the other. With [`SEARCH_WAIT`] below the 15 s that nginx waits.
-pub(crate) const SEARCH_LIMIT: Duration = Duration::from_secs(6);
+const SEARCH_LIMIT: Duration = Duration::from_secs(6);
 const NOT_FOUND: &str = "No live listing has that id.";
 /// `LISTING_TYPE`: what a row of this server can offer.
 const LISTING_TYPES: [&str; 6] = ["sell", "rent", "service", "job", "wanted", "free"];
@@ -562,6 +563,21 @@ fn internal(error: impl fmt::Display) -> SearchError {
     SearchError::Internal(Error::Other(error.to_string()))
 }
 
+/// A search with its limit. `None`: it took too long, or got no place in the pool. Whoever asked may come back later.
+pub(crate) async fn in_time(
+    search: impl Future<Output = Result<SearchOut, SearchError>>,
+) -> Option<Result<SearchOut, SearchError>> {
+    let (found, halt) = watch(timeout(SEARCH_LIMIT, search)).await;
+    match found {
+        Ok(Err(SearchError::Internal(error))) if halt.is_some() => {
+            tracing::warn!(%error, ?halt, "a search was stopped");
+        }
+        Ok(found) => return Some(found),
+        Err(_) => tracing::warn!(?halt, "a search took too long"),
+    }
+    None
+}
+
 /// `search_listings`.
 ///
 /// # Errors
@@ -583,7 +599,10 @@ pub async fn search_listings<E: Engine>(
         .feeds
         .build_feed_payload(&memo, &request.params, options)
         .await
-        .map_err(internal)?;
+        .map_err(|error| {
+            error.note();
+            internal(error)
+        })?;
     // A histogram is never asked: `histogram` is not among the parameters.
     let (cards, total) = match payload.body {
         FeedBody::Feed(page) => {

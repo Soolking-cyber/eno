@@ -75,15 +75,6 @@ pub(super) mod stand_in {
         stage(|s| s.warmed.push(json!(words)));
     }
 
-    pub(crate) fn ad_review_key(gemini: &str) -> String {
-        assert_eq!(gemini, KNOWN["gemini"]);
-        KNOWN["key"].as_str().unwrap().to_owned()
-    }
-
-    pub(crate) fn jev_ad_questions() -> Value {
-        KNOWN["questions"].clone()
-    }
-
     pub(crate) fn jev_ad_state(w: &AdWords<'_>) -> String {
         let words = json!({
             "advertiserName": w.advertiser_name, "legalName": w.legal_name, "headline": w.headline, "body": w.body, "permitRef": w.permit_ref,
@@ -95,46 +86,6 @@ pub(super) mod stand_in {
 
     pub(crate) fn class(key: AdQuestionKey) -> String {
         json!(key).as_str().unwrap().to_owned()
-    }
-
-    pub(crate) fn read_jev_answers(answers: Option<&Value>) -> Option<JevScores> {
-        let mut scores = [0.0; 32];
-        for (score, key) in scores.iter_mut().zip(AdQuestionKey::ALL) {
-            let said = answers?.get(class(key))?.get("noul")?.as_f64()?;
-            *score = Some(said).filter(|p| (0.0..=1.0).contains(p))?;
-        }
-        Some(JevScores(scores))
-    }
-
-    pub(crate) fn jev_ad_verdict(
-        scores: &JevScores,
-    ) -> (Vec<ReviewReasonCode>, Vec<AdQuestionKey>) {
-        let (mut refusals, mut permits) = (Vec::new(), Vec::new());
-        for (key, score) in AdQuestionKey::ALL.into_iter().zip(scores.0) {
-            let judged = &KNOWN["judged"][class(key)];
-            let threshold = &KNOWN["thresholds"][judged[0].as_str().unwrap()];
-            if score < threshold.as_f64().unwrap() {
-                continue;
-            }
-            if judged[1].is_null() {
-                permits.push(key);
-            } else {
-                refusals.push(serde_json::from_value(judged[1].clone()).unwrap());
-            }
-        }
-        (refusals, permits)
-    }
-
-    pub(crate) fn review_reason(code: ReviewReasonCode) -> ReviewReason {
-        static WORDS: LazyLock<HashMap<String, [&'static str; 3]>> = LazyLock::new(|| {
-            let kept = |s: &str| -> &'static str { Box::leak(s.to_owned().into_boxed_str()) };
-            let words = |v: &Value, lang: &str| kept(v[lang].as_str().unwrap());
-            let all = KNOWN["reasons"].as_object().unwrap().iter();
-            all.map(|(code, v)| (code.clone(), [kept(code), words(v, "en"), words(v, "vi")]))
-                .collect()
-        });
-        let [code, en, vi] = WORDS[json!(code).as_str().unwrap()];
-        ReviewReason { code, en, vi }
     }
 
     pub(crate) async fn moderate_listing(

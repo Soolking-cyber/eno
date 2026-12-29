@@ -43,8 +43,8 @@ use eno_core::{
 };
 use eno_db::{BoxFuture, Db, DbError, DbErrorKind, DbTime, TxOptions, Window, cuid, float15};
 use eno_guard::{
-    ApiError, ClientIp, ErrorCode, Json, Limit, code, enforce, error_text, exports, only_get,
-    read_json_within,
+    ApiError, ClientIp, ErrorCode, JSON_BODY_CAP, Json, Limit, code, enforce, error_text, exports,
+    only_get, read_json_within,
 };
 use eno_listings::service_deal_server::{thread_holds_deal, thread_holds_deal_tx};
 use eno_messages::{
@@ -102,8 +102,6 @@ const CREATE: Limit = Limit {
     window_sec: 3600,
     strict: false,
 };
-/// As much as Next hands over.
-const BODY_CAP: usize = 10 << 20;
 /// UTF-16 units.
 const MAX_TEXT: f64 = 2000.0;
 const MAX_AGENT_TEXT: f64 = 1800.0;
@@ -429,8 +427,8 @@ impl Conversations {
             ip: ip.map(|ClientIp(ip)| ip.to_string()),
             user_agent: user_agent(request.headers()),
         };
-        let body = read_json_within(request, BODY_CAP).await;
-        let body = body.map_err(|_| ApiError::bad_request())?;
+        let body = read_json_within(request, JSON_BODY_CAP).await;
+        let body = body.map_err(|fault| fault.or(code!("bad_request")))?;
         self.run(cx, writer, &body).await
     }
 
@@ -879,6 +877,7 @@ impl Opener<'_> {
             },
             offer_amount: offer,
             reply_to_id: None,
+            session: None,
         };
         if !self.listing.is_teacher() {
             return Ok(insert_message(self.cx, &convo, self.me, text, opts).await?);

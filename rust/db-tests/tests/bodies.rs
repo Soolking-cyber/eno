@@ -91,13 +91,15 @@ async fn no_route_reads_a_body_without_end() {
                 status != 404 || by != By::Nobody,
                 "{method} {path} is not there"
             );
-            let most = match &*path {
-                "/api/translate" => 1 << 20,
+            let most = match (&*method, &*path) {
+                (_, "/api/translate") => 1 << 20,
+                // A draft itself may have 64 KB.
+                ("PUT", "/api/teachers/me/draft") => 2 * JSON_BODY_CAP,
                 // It keeps nothing of a body that is no form; tests/uploads.rs has the forms.
-                "/api/upload" => SENT,
+                (_, "/api/upload") => SENT,
                 // Read to its end for Next, and not kept.
-                "/api/mcp" => SENT,
-                "/api/mcp/search" => 128 * 1024,
+                (_, "/api/mcp") => SENT,
+                (_, "/api/mcp/search") => 128 * 1024,
                 _ => JSON_BODY_CAP,
             };
             let read = read.load(Ordering::Relaxed);

@@ -1,5 +1,5 @@
-//! `serve.rs` on fixed rows, against what the TypeScript served from the same ones.
-//! `FEED_DB`: a throwaway database, whose tables are emptied. `ENO_ADS_SERVE_FULL`: the longer recording instead of the kept one.
+//! `serve.rs` and the whole offer on the rows of `oracle/db.ts`, against what the TypeScript served from the same ones.
+//! `FEED_DB="$(fleetdb shared-lib_ads-4)"`: its tables are emptied. `ENO_ADS_SERVE_FULL`: the longer recording instead of the kept one.
 #![allow(clippy::unwrap_used, clippy::panic)]
 
 #[path = "../../eno-listings/src/feed_query/seed.rs"]
@@ -12,11 +12,19 @@ use eno_listings::feed_query::{FeedOptions, Feeds};
 use js_compat::json;
 
 use super::*;
+use crate::{offer::ad_offer, x402_config::x402_config};
 
 fn sha(text: &str) -> String {
     let hash = digest(&SHA256, text.as_bytes());
     let hex: String = hash.as_ref().iter().map(|b| format!("{b:02x}")).collect();
     hex[..16].to_owned()
+}
+
+/// `Shop`s with equally many listings come in any order from TypeScript's query.
+fn sorted(mut offer: Value) -> Value {
+    let rows = offer["audience"][1].as_array_mut().unwrap();
+    rows.sort_by_key(|row| (-row[1].as_i64().unwrap(), row[0].to_string()));
+    offer
 }
 
 fn settings(of: &Value) -> Config {
@@ -33,6 +41,25 @@ fn settings(of: &Value) -> Config {
     Config::new(site.into_iter().chain(own))
 }
 
+async fn offer(cx: &Cx, now: DbTime) -> [Value; 2] {
+    let cfg = x402_config(&|name: &str| cx.config.get(name).map(str::to_owned)).unwrap();
+    let offer = ad_offer(cx, cfg.as_ref(), now).await.unwrap();
+    let audience = &offer.audience;
+    let by: Vec<Value> = audience
+        .by_category
+        .iter()
+        .map(|c| json!([c.category, c.listings]))
+        .collect();
+    let short = json!({
+        "available": offer.available, "price": offer.price, "prices": offer.prices, "status": offer.creative_ads["status"],
+        "note": offer.creative_ads["note"], "bank": offer.bank_transfer["available"],
+        "audience": [audience.public_listings, by, audience.running_ads],
+    });
+    let mut whole = json!(offer);
+    whole["audience"] = Value::Null;
+    [sorted(short), sha(&json::stringify(&whole).unwrap()).into()]
+}
+
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn as_in_typescript() {
@@ -40,7 +67,7 @@ async fn as_in_typescript() {
     let mut admin = PgConnection::connect(&std::env::var("FEED_DB").unwrap())
         .await
         .unwrap();
-    let kept = include_str!("../tests/fixtures/feed-ads.jsonl");
+    let kept = include_str!("../tests/fixtures/shared-lib_ads-4-db.jsonl");
     let full = std::env::var("ENO_ADS_SERVE_FULL").ok();
     let full = full.map(|path| std::fs::read_to_string(path).unwrap());
     let mut lines = full.as_deref().unwrap_or(kept).lines();
@@ -92,6 +119,11 @@ async fn as_in_typescript() {
                     AdEventState::Unknown => "unknown",
                 };
                 (json!(state), case[3].clone())
+            }
+            "offer" => {
+                let [short, whole] = offer(&cx, time(&case[1])).await;
+                let want = json!([sorted(case[2].clone()), case[3]]);
+                (json!([short, whole]), want)
             }
             "pick" => {
                 let words = given(1).to_owned();

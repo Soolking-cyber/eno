@@ -9,14 +9,14 @@ use axum::{
     response::Response,
 };
 use eno_core::cx::Cx;
-use eno_db::{Db, DbTime, sqlx};
+use eno_db::{Db, sqlx};
 use eno_guard::{Limit, code, exports};
-use eno_session::admin::Profile;
+use eno_session::admin::Own;
 use serde_json::Value;
-use uuid::Uuid;
 
 use super::id_vote::{
     Auth, Door, Failure, RowId, body_of, cleared, counted, finish, forbidden, gate, not_found,
+    set_vote,
 };
 
 pub(super) const LIMIT: Limit = Limit {
@@ -41,51 +41,44 @@ async fn post(cx: &Cx, door: &Door, id: String, request: Request) -> Result<Resp
     let me = door.member(Some(&LIMIT)).await?;
     let value = body_of(request, |f| f.vote()).await?;
     let db = cx.db.clone();
-    finish(&cx.db, async move { cast(&db, &me, &id, value).await }).await
+    finish(&cx.db, async move { cast(&db, me, &id, value).await }).await
 }
+
+const REVIEW_VOTE: &str = "SELECT public.own_review_vote_set($1, $2, $3, $4)";
 
 #[derive(sqlx::FromRow)]
 struct Review {
-    writer: Uuid,
-    status: String,
-    school: String,
-    owner: Option<Uuid>,
+    /// It and its school are public.
+    shown: bool,
+    /// The caller wrote it, or owns the school's shop.
+    own: bool,
+    of_own_school: bool,
 }
 
-async fn cast(db: &Db, me: &Profile, review: &str, value: i32) -> Result<Value, Failure> {
+async fn cast(db: &Db, me: Own, review: &str, value: i32) -> Result<Value, Failure> {
     let found: Option<Review> = sqlx::query_as(
-        r#"select r."profileId" as writer, r.status, s.status as school, o."ownerId" as owner from "SchoolReview" r
- join "School" s on s.id = r."schoolId" left join "Seller" o on o.id = s."sellerId" where r.id = $1"#,
+        "SELECT shown, own, of_own_school FROM public.school_review_for($1, $2, $3)",
     )
+    .bind(me.id)
+    .bind(me.session)
     .bind(review)
     .fetch_optional(db)
     .await?;
     let found = found.ok_or_else(not_found)?;
     // Taking it back is always allowed; casting needs a public review.
     if value == 0 {
-        sqlx::query(r#"delete from "SchoolReviewVote" where "reviewId" = $1 and "profileId" = $2"#)
-            .bind(review)
-            .bind(me.id)
-            .execute(db.one_write())
-            .await?;
+        set_vote(db, REVIEW_VOTE, me, review, 0).await?;
         return Ok(cleared());
     }
-    if found.status != "published" || found.school != "active" {
+    if !found.shown {
         return Err(not_found());
     }
-    if found.writer == me.id || found.owner == Some(me.id) {
+    if found.own || found.of_own_school {
         return Err(forbidden(code!("forbidden")));
     }
     let counts = gate(db, me).await?;
-    sqlx::query(
-        r#"insert into "SchoolReviewVote" ("reviewId", "profileId", value, "createdAt", "updatedAt") values ($1, $2, $3, $4, $4)
- on conflict ("reviewId", "profileId") do update set value = excluded.value, "updatedAt" = excluded."updatedAt""#,
-    )
-    .bind(review)
-    .bind(me.id)
-    .bind(value)
-    .bind(DbTime::now())
-    .execute(db.one_write())
-    .await?;
+    if !set_vote(db, REVIEW_VOTE, me, review, value).await? {
+        return Err(not_found());
+    }
     counted(db, me, value, counts).await
 }

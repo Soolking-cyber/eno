@@ -24,15 +24,17 @@ pub(crate) async fn tables() -> Tables {
     let app = std::env::var("TEACHERS_2_APP").unwrap_or_else(|_| url.clone());
     for url in [&url, &app] {
         assert!(
-            url.contains("@127.0.0.1:5571/eno_gate_u_"),
+            url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
             "not a throwaway database"
         );
     }
     let config = DbConfig::new(&app).unwrap().role_check(RoleCheck::Off);
+    let mut admin = PgConnection::connect(&url).await.unwrap();
+    crate::test_people::all_signed_in(&mut admin).await;
     Tables {
         _turn: turn,
         db: Db::connect(&config).await.unwrap(),
-        admin: PgConnection::connect(&url).await.unwrap(),
+        admin,
     }
 }
 

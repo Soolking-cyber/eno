@@ -1,0 +1,31 @@
+{
+ "name": "{{site}} marketplace search",
+ "description": "Finds what is for sale or rent in Vietnam on {{site}}, a classifieds marketplace for expats and locals, and returns live listings with VND prices and links. Read-only and public: it signs nobody in, contacts no seller and takes no payment. To act for a signed-in person, use the MCP server described at {{issuer}}/.well-known/mcp/server-card.json.",
+ "supportedInterfaces": [
+  {"url":"{{issuer}}/api/a2a","protocolBinding":"JSONRPC","protocolVersion":"1.0"},
+  {"url":"{{issuer}}/api/a2a","protocolBinding":"JSONRPC","protocolVersion":"0.3"}
+ ],
+ "provider": {"organization":"{{company}}","url":"{{issuer}}"},
+ "version": "1.0.0",
+ "documentationUrl": "{{issuer}}/developers",
+ "iconUrl": "{{issuer}}/icon-512.png",
+ "capabilities": {"streaming":false,"pushNotifications":false,"extendedAgentCard":false},
+ "defaultInputModes": ["text/plain","application/json"],
+ "defaultOutputModes": ["text/plain","application/json"],
+ "skills": [
+  {
+   "id": "find-listings",
+   "name": "Find listings",
+   "description": "Search what is for sale or rent in Vietnam on {{site}}: apartments and rooms, motorbikes and cars, electronics, furniture, jobs, services. Send the request as text in English or Vietnamese (a district in the words narrows to it), or as a data part with the search_listings fields (q, category, subcategory, province, type, condition, price_min, price_max, sort, lang, limit, offset). Returns up to 20 live listings with VND prices and each listing's page.",
+   "tags": ["marketplace","classifieds","vietnam","search","rentals","second-hand"],
+   "examples": ["2 bedroom apartment district 7 under 20 million","xe máy honda vision quận 3","{\"q\":\"macbook\",\"price_max\":25000000,\"sort\":\"price-low\"}"],
+   "inputModes": ["text/plain","application/json"],
+   "outputModes": ["text/plain","application/json"]
+  },
+  {"id":"listing-details","name":"Listing details","description":"One listing in full: title, price, the seller's description, photos, location and its page, where a person contacts the seller. Send the listing's page URL or id as text, or a data part {\"id\": \"...\"}.","tags":["marketplace","listing","details"],"examples":["{{issuer}}/listings/cmumdd7j604h49tq4ipbjg8w8","{\"id\":\"cmumdd7j604h49tq4ipbjg8w8\"}"],"inputModes":["text/plain","application/json"],"outputModes":["text/plain","application/json"]},
+  {"id":"categories","name":"Categories","description":"The categories and subcategories to search in, with their slugs (English and Vietnamese names). Send \"categories\" as text, or a data part {\"skill\": \"categories\"}.","tags":["marketplace","taxonomy"],"examples":["categories"],"inputModes":["text/plain","application/json"],"outputModes":["text/plain","application/json"]}
+ ],
+ "protocolVersion": "0.3.0",
+ "url": "{{issuer}}/api/a2a",
+ "preferredTransport": "JSONRPC"
+}

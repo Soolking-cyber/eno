@@ -405,6 +405,11 @@ async fn flip(
     }
 }
 
+/// An account in a log line (decision 13): enough to look its row up, not the id.
+pub(crate) fn masked(account: Uuid) -> String {
+    format!("{:08x}***", account.as_fields().0)
+}
+
 /// An answer that may have asked to stop: nothing is sent until the teacher says so. `false`: paused or off already, or switched on since.
 ///
 /// # Errors
@@ -420,7 +425,7 @@ pub async fn pause_job_dms(
     let pause = Flip::Pause;
     let paused = flip(db, teacher, operator, conversation, reply_at, now, pause).await?;
     if paused {
-        tracing::info!(profile_id = %teacher, "[job-dms] paused");
+        tracing::info!(profile_id = %masked(teacher), "[job-dms] paused");
     }
     Ok(paused)
 }
@@ -461,7 +466,7 @@ pub async fn honour_stop(
     let stop = Flip::Stop;
     let stopped = flip(db, teacher, operator, conversation, reply_at, now, stop).await?;
     if stopped {
-        tracing::info!(profile_id = %teacher, why = "stop_reply", "[job-dms] withdrawn");
+        tracing::info!(profile_id = %masked(teacher), why = "stop_reply", "[job-dms] withdrawn");
     }
     Ok(stopped)
 }

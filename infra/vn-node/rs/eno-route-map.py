@@ -23,7 +23,7 @@ METHODS = READS | {"POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
 ROOTS = ("/api/", "/.well-known/", "/feeds/", "/sitemaps/")
 # And the single files outside them that a Rust route answers, each by its whole address: never a prefix.
 FILES = frozenset("/robots.txt /ads.txt /app-ads.txt /openapi.json /schemamap.xml /app /auth.md /md/auth /pricing.md /md/pricing "
-                  "/feed.xml /schema-feed.jsonl /llms.txt /hcmc-teacher-cost-pay-index.csv".split())
+                  "/feed.xml /schema-feed.jsonl /llms.txt /hcmc-teacher-cost-pay-index.csv /ask".split())
 SEGMENT = r"[A-Za-z0-9_~-][A-Za-z0-9._~-]*"
 KEYS = {"name", "owner", "on", "methods", "paths", "probe", "probe_status", "probe_has"}
 

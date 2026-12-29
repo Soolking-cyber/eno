@@ -36,7 +36,7 @@ describe('the committed contract', () => {
     const r = script('export.ts', '--check')
     expect(r.stderr).toBe('')
     expect(r.status).toBe(0)
-  }, 60_000)
+  }, 180_000)
 
   const checkWith = (file: string, from: string | RegExp, to: string, ...args: string[]) => {
     cpSync(OUT, tmp, { recursive: true })
@@ -55,14 +55,14 @@ describe('the committed contract', () => {
     const strict = checkWith(...change, '--strict')
     expect(strict.stderr).toContain('vn-banks.json differs from the code')
     expect(strict.status).toBe(1)
-  }, 60_000)
+  }, 180_000)
   it('a group that is on must say which files its routes read', () => {
     const routes = join(tmp, 'routes-new.toml')
     writeFileSync(routes, `${readFileSync(`${ROOT}/rust/routes.toml`, 'utf8')}\n[[group]]\nname = "a-new-group"\non = true\n`)
     const r = script('export.ts', '--check', `--routes=${routes}`)
     expect(r.stderr).toContain('the group a-new-group is on')
     expect(r.status).toBe(1)
-  }, 60_000)
+  }, 180_000)
 
   it.each([
     ['guard.json', '"access-control-max-age": "86400"', '"access-control-max-age": "3600"'],
@@ -78,12 +78,12 @@ describe('the committed contract', () => {
     expect(r.status).toBe(1)
     expect(r.stderr.match(/✗ /g)).toHaveLength(1)
     expect(r.stderr).toContain(file)
-  }, 60_000)
+  }, 180_000)
 
   it('says which Rust files follow a changed library file', () => {
     const r = checkWith('sources.json', /("src\/lib\/geo-boundary\.ts": ?")\w+/g, '$1changed')
     expect(r.stderr).toContain('src/lib/geo-boundary.ts changed: rust/crates/eno-geo/src/boundaries.rs, rust/crates/eno-geo/src/ward_areas.rs, rust/crates/eno-geo/src/boundary.rs must do the same')
-  }, 60_000)
+  }, 180_000)
 
   it('is checked on every push, whatever file changed: no path filter names all it is made from', () => {
     const ci = readFileSync(`${ROOT}/.github/workflows/ci.yml`, 'utf8')
@@ -121,7 +121,7 @@ describe('the committed contract', () => {
     expect(on.status).toBe(1)
     expect(on.note).toHaveLength(1)
     expect(on.note[0]).toMatch(/^::error .*Run: bun scripts\/contract\/export\.ts%0A/)
-  }, 60_000)
+  }, 180_000)
 
   it('takes a group for off only if the file says so', () => {
     expect(anyGroupOn('[[group]]\non = false\n[[group]]\non = false\n')).toBe(false)

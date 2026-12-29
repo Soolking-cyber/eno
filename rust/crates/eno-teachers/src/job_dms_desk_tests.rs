@@ -46,12 +46,14 @@ impl Replay {
         let turn = TURN.lock().await;
         let url = std::env::var("JOB_DMS_1_DB").unwrap();
         assert!(
-            url.contains("@127.0.0.1:5571/eno_gate_u_"),
+            url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
             "not a throwaway database"
         );
         let login = std::env::var("JOB_DMS_1_LOGIN").unwrap_or_else(|_| url.clone());
         assert_eq!(login.split('@').nth(1), url.split('@').nth(1));
         let config = DbConfig::new(&login).unwrap().role_check(RoleCheck::Off);
+        let mut admin = PgConnection::connect(&url).await.unwrap();
+        crate::test_people::all_signed_in(&mut admin).await;
         let mut lines = recorded
             .lines()
             .map(|line| serde_json::from_str::<Value>(line).unwrap());
@@ -64,7 +66,7 @@ impl Replay {
                 storage: None,
                 config: Arc::default(),
             },
-            admin: PgConnection::connect(&url).await.unwrap(),
+            admin,
             url,
             head: lines.next().unwrap(),
             steps: lines.collect::<Vec<_>>().into_iter(),
@@ -90,6 +92,9 @@ impl Replay {
                 .await
                 .unwrap();
             other = Some(conn);
+        }
+        if let Some(id) = step[2][0].as_str().and_then(|id| id.parse().ok()) {
+            crate::test_people::sign_in(&mut self.admin, id).await;
         }
         Some(Case {
             call,

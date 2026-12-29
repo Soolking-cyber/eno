@@ -538,7 +538,7 @@ export const SPEC = {
         description: [
           'OAuth 2.0 client-credentials grant (RFC 6749 §4.4). `client_id` is the key prefix (the visible first 16 characters), `client_secret` is the full `eno_live_…` key.',
           'Credentials may be sent as HTTP Basic or as `client_id`/`client_secret` in the request body; `client_id` is optional in both forms and is verified against the key prefix when present.',
-          'The token is a bearer JWT valid for 3600 seconds and is accepted anywhere the raw key is. Tokens are stateless: revoking the underlying key takes effect within the token lifetime.',
+          'The token is a bearer JWT valid for 3600 seconds and is accepted anywhere the raw key is. Revoking the underlying key ends its tokens at once.',
           'There is no authorization endpoint, no refresh token, no PKCE and no `jwks_uri` — the tokens are signed symmetrically and are opaque to clients by contract. Do not parse one; treat it as a string.',
         ].join(' '),
         flows: {

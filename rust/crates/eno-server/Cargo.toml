@@ -24,6 +24,7 @@ eno-db = { path = "../eno-db" }
 eno-fetch = { path = "../eno-fetch" }
 eno-geo = { path = "../eno-geo" }
 eno-guard = { path = "../eno-guard" }
+eno-imports = { path = "../eno-imports" }
 eno-listings = { path = "../eno-listings" }
 eno-metrics = { path = "../eno-metrics" }
 eno-oauth = { path = "../eno-oauth" }

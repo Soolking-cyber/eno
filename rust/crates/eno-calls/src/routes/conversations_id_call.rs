@@ -299,7 +299,7 @@ async fn button(cx: &Cx, me: Uuid, id: &str) -> Result<Value, Refusal> {
     };
     let relay = audio
         .as_ref()
-        .is_ok_and(|permit| relay_configured(&cx.config, &permit.config.relay));
+        .is_ok_and(|permit| relay_configured(cx, permit.config.relay));
     // Only where a call is possible: somebody who is blocked learns nothing more about the other person than the thread shows.
     let peer = match callee {
         Some(callee) => Some(peer_card(&cx.db, Some(callee), Some(thread.buyer_profile_id)).await?),
@@ -332,7 +332,7 @@ fn take_back(cx: &Cx, provider: RelayProvider, handle: String) {
     let own = cx.clone();
     cx.db
         .spawn_tracked("calls.relay.revoke", AFTER, async move {
-            revoke_relay_credential(&own, &provider, Some(&handle)).await;
+            revoke_relay_credential(&own, provider, Some(&handle)).await;
         });
 }
 
@@ -373,7 +373,7 @@ async fn start(cx: &Cx, me: Uuid, id: &str, wish: Wish) -> Result<Value, Refusal
     if let Some(refusal) = call_limit_refusal(cx, me, callee, DbTime::now()).await? {
         return Err(refusal.into());
     }
-    let grant = mint_relay_credential(cx, &permit.config.relay, DbTime::now()).await;
+    let grant = mint_relay_credential(cx, permit.config.relay, DbTime::now()).await;
     let Some(grant) = grant else {
         return no(code!("relay_unavailable"), StatusCode::SERVICE_UNAVAILABLE);
     };
