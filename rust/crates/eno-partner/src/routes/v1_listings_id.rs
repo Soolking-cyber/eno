@@ -27,7 +27,7 @@ use eno_oauth::{
 use eno_trust::licence_check_copy::LISTING_CHANGED_COPY;
 use serde_json::{Map, Value, json};
 
-use super::listing_down::ByKey;
+use super::listing_down::{ByKey, too_many};
 use super::v1_listings::{
     Cores, Live, Takedown, bad_json, body_of, db_error, listing_id, no_listing, select, shown,
     with_detail,
@@ -221,6 +221,7 @@ async fn remove(
             });
             reply.ok(&answer, Some(&rate), StatusCode::OK)
         }
+        DeleteResult::Refused(Refusal { code: 429, .. }) => too_many(&reply),
         DeleteResult::Refused(Refusal { code, error, .. }) if code != 404 => {
             let status = StatusCode::from_u16(code).unwrap_or(StatusCode::INTERNAL_SERVER_ERROR);
             let message =

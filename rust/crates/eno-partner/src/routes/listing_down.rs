@@ -2,12 +2,14 @@
 //! (`src/lib/core/listing-effects.ts`).
 #![warn(unused, clippy::all, clippy::todo)]
 
+use axum::{http::StatusCode, response::Response};
 use eno_core::cx::{Cx, Error};
-use eno_db::{Db, DbError};
+use eno_db::{Db, DbError, RateLimit};
 use eno_listings::{
     delete_hold_copy::DeleteHoldReason,
     listings::{DeleteResult, Refusal},
 };
+use eno_oauth::respond::PartnerReply;
 use sqlx::{Postgres, query::QueryScalar};
 
 use super::v1_listings::{Refusable, Takedown};
@@ -27,11 +29,8 @@ impl Takedown for ByKey {
                 cx.bridge.take_listing_notes(&cx.db).await;
                 Ok(Ok(status.to_owned()))
             }
-            "gone" => Ok(Err(Refusal {
-                code: 404,
-                error: "not_found",
-                detail: None,
-            })),
+            "gone" => Ok(Err(refusal(404, "not_found"))),
+            "many" => Ok(Err(refusal(429, TOO_MANY))),
             other => Err(unexpected(other)),
         }
     }
@@ -42,6 +41,7 @@ impl Takedown for ByKey {
             .bind(id);
         let result = match &*done(cx, asked).await? {
             "gone" => return Ok(DeleteResult::NotFound),
+            "many" => return Ok(DeleteResult::Refused(refusal(429, TOO_MANY))),
             "deleted" => DeleteResult::Deleted,
             "account_suspended" => DeleteResult::Hidden(DeleteHoldReason::AccountSuspended),
             "account_held" => DeleteResult::Hidden(DeleteHoldReason::AccountHeld),
@@ -51,6 +51,30 @@ impl Takedown for ByKey {
         cx.bridge.take_listing_notes(&cx.db).await;
         Ok(result)
     }
+}
+
+const TOO_MANY: &str = "rate_limited";
+
+fn refusal(code: u16, error: &'static str) -> Refusal {
+    Refusal {
+        code,
+        error,
+        detail: None,
+    }
+}
+
+/// The answer to a shop that took down as many listings as `listing_may_fall` allows it in an hour.
+pub(super) fn too_many(reply: &PartnerReply) -> Response {
+    let rate = RateLimit {
+        success: false,
+        limit: 2000,
+        remaining: 0,
+        reset_sec: 3600,
+        window_sec: 3600,
+    };
+    let message = "A shop can take down 2,000 listings an hour through the API. Try again later.";
+    let status = StatusCode::TOO_MANY_REQUESTS;
+    reply.error(status, TOO_MANY, message, Some(&rate))
 }
 
 type Asked<'q> = QueryScalar<'q, Postgres, String, sqlx::postgres::PgArguments>;

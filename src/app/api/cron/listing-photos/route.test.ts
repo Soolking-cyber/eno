@@ -17,6 +17,7 @@ const h = vi.hoisted(() => ({
   homeIds: [] as string[],
   kv: new Map<string, unknown>(),
   errors: [] as unknown[],
+  notes: 'taken' as 'taken' | 'left' | 'throws',
   reads: 0,
 }))
 
@@ -85,7 +86,7 @@ vi.mock('@/lib/core/category-rails', () => ({ homeCategoryRails: async () => [{ 
 vi.mock('@/lib/core/trending-rail', () => ({ trendingRailListings: async () => [] }))
 vi.mock('@/lib/core/business-rail', () => ({ topBusinessListings: async () => { throw new Error('rail down') } }))
 vi.mock('@/lib/listing-photo-check', () => ({ PHOTO_CHECK_EXEMPT: { categories: ['teachers'] } }))
-vi.mock('@/lib/core/listing-effects', () => ({ takeListingNotes: async () => 0 }))
+vi.mock('@/lib/core/listing-effects', () => ({ catchUpOnNotes: async () => { if (h.notes === 'throws') throw new Error('notes'); return h.notes !== 'left' } }))
 vi.mock('@/lib/log', () => ({ logError: (e: unknown) => { h.errors.push(e) } }))
 vi.mock('@/lib/listing-photo-hooks', () => ({
   photoRulesLive: () => process.env.PHOTO_RULES_WRITE === '1',
@@ -146,7 +147,7 @@ function listing(id: string, o: Row = {}): Row {
 }
 
 beforeEach(() => {
-  Object.assign(h, { rows: [], results: {}, calls: [], done: [], pending: [], homeIds: [], errors: [], reads: 0 })
+  Object.assign(h, { rows: [], results: {}, calls: [], done: [], pending: [], homeIds: [], errors: [], notes: 'taken', reads: 0 })
   h.kv.clear(); h.tripped.clear()
 })
 afterEach(() => vi.unstubAllEnvs())
@@ -381,5 +382,16 @@ describe('/api/cron/listing-photos', () => {
     h.kv.set('listing-photo:run:dry', 1)
     expect((await call('?scope=backfill')).body).toEqual({ ok: true, skipped: 'busy', dryRun: true })
     expect(h.calls).toEqual([])
+  })
+
+  it('is red while notes about listings are left over, after its own work; a run asked to be dry leaves them alone', async () => {
+    for (const notes of ['left', 'throws'] as const) {
+      h.notes = notes
+      const { status, body } = await call('?scope=recent')
+      expect([status, body]).toEqual([500, expect.objectContaining({ ok: false, listingNotes: 'left', scope: 'recent' })])
+      expect((await call('?scope=recent&dryRun=1')).status).toBe(200)
+    }
+    h.kv.set('listing-photo:run:dry', 1)
+    expect((await call('?scope=recent')).status).toBe(500)
   })
 })

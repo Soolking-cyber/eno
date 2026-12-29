@@ -12,7 +12,7 @@ import { IN_APP_ONLY, inAppOnly } from '@/lib/in-app-listing'
 import { LISTING_REMOVED } from '@/lib/listing-removed'
 import { LISTING_CARD_SELECT } from '@/lib/serialize'
 import { homeCategoryRails } from '@/lib/core/category-rails'
-import { takeListingNotes } from '@/lib/core/listing-effects'
+import { catchUpOnNotes } from '@/lib/core/listing-effects'
 import { trendingRailListings } from '@/lib/core/trending-rail'
 import { topBusinessListings } from '@/lib/core/business-rail'
 import { PHOTO_CHECK_EXEMPT } from '@/lib/listing-photo-check'
@@ -43,7 +43,7 @@ export const maxDuration = 900
  * tripped, by ANY caller: this sweep, a seller's edit, the admin override, a bulk import) or any hold or strip past 100 in
  * one run writes nothing more, its rows queued for the next run. 500 `mass_hold` when the cap is hit or a tripped
  * storefront has not been reported yet (a kv mark, set then); later runs answer 200 and list it under `tripped` (still
- * writing nothing for it), so the cron is red once per trip, not every hour. ?allow=<sellerId>[,…] lifts the storefront's
+ * writing nothing for it), so the cron is red once per trip, not every hour. Also 500 while notes about listings are left over (listing-effects.ts). ?allow=<sellerId>[,…] lifts the storefront's
  * trip, and its mark.
  * Bounded by ?limit images (600; at most 5,000) and 780 s, and stops at a spent sweep lane (`stopped: 'budget'`, the
  * cursor before the rows it could not read); one run per mode at a time. Marketplace only (one database).
@@ -114,9 +114,12 @@ export const GET = route({ auth: 'cron', dryRun: true }, async ({ req, dryRun: a
   const mode: Mode = dryRun ? 'dry' : 'write'
 
   // No part of the photos: the hourly net under the notes the Rust service hands over itself (listing-effects.ts), before `busy` can end the run.
-  if (!askedDry) await takeListingNotes({ again: true }).catch((e) => logError(e, { op: 'listings.note' }))
+  // What it left undone makes the run red, once the photos are done.
+  const noted = askedDry || (await catchUpOnNotes().catch((e) => { logError(e, { op: 'listings.note' }); return false }))
+  const answer = <T extends object>(body: T, failed = false) =>
+    (failed || !noted ? NextResponse.json({ ...body, ...(noted ? {} : { ok: false, listingNotes: 'left' }) }, { status: 500 }) : body)
 
-  if ((await kv.set(runKey(mode), 1, { nx: true, ex: 900 })) === null) return { ok: true, skipped: 'busy', dryRun }
+  if ((await kv.set(runKey(mode), 1, { nx: true, ex: 900 })) === null) return answer({ ok: true, skipped: 'busy', dryRun })
   try {
     const start = Date.now()
     const run = makeRun({ dryRun, limit, deadline: start + BUDGET_MS, allow })
@@ -133,7 +136,7 @@ export const GET = route({ auth: 'cron', dryRun: true }, async ({ req, dryRun: a
       dryRun, scope: scope ?? 'timer', limit, listings: run.seen.size, images: run.images(), stopped: run.stopped(),
       outcomes: run.counts, storefronts: run.storefronts(), ...(recent ? { recent } : {}), ...(walk ? { walk } : {}),
     }
-    return massHold ? NextResponse.json(body, { status: 500 }) : body
+    return answer(body, massHold)
   } finally {
     await kv.del(runKey(mode)).catch((e) => logError(e, { op: 'listing-photos.release' }))
   }

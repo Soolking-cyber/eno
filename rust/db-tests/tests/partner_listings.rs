@@ -144,7 +144,7 @@ async fn notes() -> Value {
         .expect("notes")
 }
 
-const CLEAR: &str = r#"DELETE FROM listing_note; DELETE FROM "Report" WHERE id LIKE 'down-%';
+const CLEAR: &str = r#"DELETE FROM listing_note; DELETE FROM listing_down; DELETE FROM "Report" WHERE id LIKE 'down-%';
     DELETE FROM "Listing" WHERE id LIKE 'down-%'; DELETE FROM "Seller" WHERE id LIKE 'down-%';
     DELETE FROM "Profile" WHERE email LIKE '%@down.example.test'"#;
 
@@ -201,6 +201,7 @@ async fn a_key_takes_a_listing_of_its_shop_off_the_site() {
     removed(&on).await;
     held_back(&on).await;
     next_is_away(&on, &next).await;
+    not_too_many(&on).await;
     each_right_is_needed(&on).await;
     what_the_login_itself_may_do().await;
 
@@ -435,6 +436,45 @@ async fn next_is_away(on: &Router, next: &Next) {
     assert_eq!(notes().await, note);
 }
 
+/// An hour's worth for each shop, whatever its keys, and a record of what each listing was.
+async fn not_too_many(on: &Router) {
+    let fell = |id: &str| format!("SELECT jsonb_agg(jsonb_build_array(shop, was, became) ORDER BY id) AS fell FROM listing_down WHERE listing = '{id}'");
+    let each = json!([
+        ["down-shop", "active", "sold"],
+        ["down-shop", "sold", "hidden"],
+        ["down-shop", "hidden", "sold"],
+        ["down-shop", "sold", "removed"]
+    ]);
+    assert_eq!(value(&fell("down-a")).await["fell"], each);
+
+    run(r#"DELETE FROM listing_down; UPDATE "Listing" SET status = 'active' WHERE id = 'down-c';
+           INSERT INTO listing_down (shop, listing, was, became, at)
+           SELECT CASE WHEN n <= 1999 THEN 'down-shop' ELSE 'down-other' END, 'x', 'active', 'hidden', now() - interval '59 minutes'
+             FROM generate_series(1, 5000) AS n;
+           INSERT INTO listing_down (shop, listing, was, became, at) VALUES ('down-shop', 'x', 'active', 'hidden', now() - interval '61 minutes')"#)
+    .await;
+    assert_eq!(say(on, "down-c", "sold").await.0, 200);
+    notes().await;
+    let before = row("down-c").await;
+    let report = r#"INSERT INTO "Report" (id, "listingId", reason) VALUES ('down-r', 'down-c', 'x')"#;
+    for (status, body) in [
+        say(on, "down-c", "hidden").await,
+        delete(on, "down-c").await,
+        {
+            run(report).await;
+            delete(on, "down-c").await
+        },
+    ] {
+        assert!(status == 429 && body.contains("rate_limited"), "{body}");
+    }
+    run(r#"DELETE FROM "Report" WHERE id = 'down-r'"#).await;
+    assert_eq!((row("down-c").await, notes().await), (before, json!([])));
+    // The same again is no change.
+    assert_eq!(say(on, "down-c", "sold").await.0, 200);
+    notes().await;
+    run("DELETE FROM listing_down").await;
+}
+
 async fn each_right_is_needed(on: &Router) {
     let before = row("down-c").await;
     for (right, removal, answer) in [
@@ -496,6 +536,7 @@ async fn what_the_login_itself_may_do() {
     for call in [
         "public.listing_take_down('down-shop', 'down-c', 'sold')",
         "public.listing_remove('down-shop', 'down-c')",
+        "public.listing_may_fall('down-shop', 'down-c', 'active', 'sold')",
     ] {
         assert_eq!(refused(call).await, "42501", "{call}");
     }

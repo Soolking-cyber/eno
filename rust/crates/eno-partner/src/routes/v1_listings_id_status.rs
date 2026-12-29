@@ -29,7 +29,7 @@ use eno_trust::{
 use serde_json::json;
 
 use super::{
-    listing_down::ByKey,
+    listing_down::{ByKey, too_many},
     v1_listings::{Live, Takedown, bad_json, body_of, no_listing, text_of, with_detail},
     v1_listings_id::own,
 };
@@ -81,6 +81,7 @@ async fn post(
             let answer = json!({ "ok": true, "status": status });
             reply.ok(&answer, Some(&rate), StatusCode::OK)
         }
+        Err(refusal) if refusal.code == 429 => too_many(&reply),
         Err(refusal) => {
             let held = "This account is held or suspended, so its listings cannot be put back on sale right now.";
             // ⚠️ Also for a listing that was removed meanwhile, as in TypeScript.

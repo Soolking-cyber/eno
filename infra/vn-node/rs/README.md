@@ -135,8 +135,18 @@ A key takes a listing off the site: `partner-listing-status` (sold, hidden) and 
 `src/lib/core/listing-effects.ts` reads the table `listing_note`; `scripts/rust-login-partner-listings.sql`, run as `postgres` after `rust-login-partner-writes.sql`; `role.mjs --apply`.
 Each change leaves a row in `listing_note` in its own transaction, and Next takes the notes: it refreshes the pages, mends the
 search index and tells the shop's webhooks, once. Rust asks it before it answers the partner, and again for four minutes if it does not take them
-(`a listing that was taken down waits` in the log). After that the hourly `listing-photos` job of Next does. A group can go back at any time: what is
+(`a listing that was taken down waits` in the log). After that the hourly `listing-photos` job of Next does; it fails while something is left over. A group can go back at any time: what is
 noted is still taken. Switch both off before Next goes back to an older release.
+A shop can take down 2,000 listings an hour this way, with all its keys; more is a 429. `listing_down` keeps what each one was before.
+To undo that, ask as `postgres` what a shop's keys have hidden or marked as sold since a moment and nobody has changed after, and what it was:
+
+```sql
+SELECT l.id, d.was FROM (SELECT listing, (array_agg(was ORDER BY id))[1] AS was, max(at) AS at
+    FROM listing_down WHERE shop = '…' AND at >= '…' GROUP BY listing) d
+  JOIN "Listing" l ON l.id = d.listing WHERE l.status IN ('hidden', 'sold') AND l."updatedAt" <= d.at AT TIME ZONE 'UTC';
+```
+
+Put them back with `POST /api/v1/listings/{id}/status`, never with SQL: Next checks what a listing needs before it is on sale, and tells everybody.
 
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.

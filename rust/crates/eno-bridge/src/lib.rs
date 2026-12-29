@@ -122,7 +122,8 @@ impl Bridge {
 
     /// For a request, after a commit that left a note about a listing (`scripts/rust-login-partner-listings.sql`): Next takes all notes there
     /// are and does what follows. Never an error, as [`refresh`](Self::refresh). Until Next has taken the note the listing keeps its cached
-    /// page, so this is repeated for as long as Next may need to start again; after that Next takes the note in an hourly job.
+    /// page, so this is repeated for as long as Next may need to start again, whatever
+    /// it said, a refusal too; after that Next takes the note in an hourly job.
     pub async fn take_listing_notes(&self, db: &Db) {
         let Err(error) = self.ask_for_notes().await else {
             return;
@@ -133,9 +134,6 @@ impl Bridge {
         db.spawn_tracked("listing notes", limit, async move {
             let mut last = error;
             for pause in PAUSES_OF_NOTES {
-                if !last.passes() {
-                    break;
-                }
                 tokio::time::sleep(pause).await;
                 match bridge.ask_for_notes().await {
                     Ok(()) => return,
@@ -337,8 +335,7 @@ mod tests {
     #[tokio::test]
     async fn notes_are_asked_for_again_until_they_are_taken() {
         let config = eno_db::DbConfig::new("postgres://nobody@127.0.0.1:1/none").unwrap();
-        // A refusal that will not pass is not repeated.
-        for (statuses, calls) in [(&[200][..], 1), (&[503, 200], 2), (&[403, 200], 1)] {
+        for (statuses, calls) in [(&[200][..], 1), (&[503, 200], 2), (&[403, 200], 2)] {
             let db = Db::open(&config).unwrap();
             let (bridge, asked) = next(statuses).await;
             bridge.take_listing_notes(&db).await;

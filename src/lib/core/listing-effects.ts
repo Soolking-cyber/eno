@@ -5,6 +5,7 @@ import { bumpBrandCount } from '@/lib/brand'
 import { db } from '@/lib/db'
 import { reindexListing, reindexListingOrThrow, removeFromIndex, removeFromIndexOrThrow } from '@/lib/listing-index'
 import { logError } from '@/lib/log'
+import { kv } from '@/lib/ratelimit'
 import { revalidatePublicPath } from '@/lib/revalidate-lang'
 import { dispatchListingEvent } from '@/lib/webhooks'
 
@@ -43,64 +44,118 @@ export function listingChanged(c: ListingChange): void {
 }
 
 const NOTES_AT_ONCE = 500
+const RUN_KEY = 'listing-notes:run'
+/** Of a run that died; one at work renews it. Two at once would only be wasteful: `told` decides who tells the shop. */
+const RUN_S = 60
 
 /**
  * The notes of the Rust service: scripts/rust-login-partner-listings.sql writes one in the same transaction as the listing, so there is no
- * change without its note, however either server ends. Only inside a request. Answers how many there were.
+ * change without its note, however either server ends. Only inside a request. Answers how many were new.
  * ⛔ PAGES, THEN THE SHOP, THEN THE INDEX. Whoever sets `told` tells the shop, so a webhook leaves once and never waits for the index. The note
- * goes when the index is mended; until then `again`, the hourly job, tries that part, and nothing else, for a week.
+ * goes when the index is mended; until then catchUpOnNotes() tries that part, and nothing else.
  */
-export async function takeListingNotes({ again = false } = {}): Promise<number> {
-  // The table comes with the functions that write to it: until then there is nothing to take.
+export async function takeListingNotes(): Promise<number> {
+  if (!(await noteTable())) return 0
+  const fresh: bigint[] = []
+  for (let last = BigInt(0), taken = NOTES_AT_ONCE; taken === NOTES_AT_ONCE; ) {
+    const rows = await db.$queryRaw<Array<{ id: bigint; note: unknown }>>`
+      SELECT id, note FROM public.listing_note WHERE NOT fresh AND id > ${last} ORDER BY id LIMIT ${NOTES_AT_ONCE}`
+    for (const { id, note } of rows) {
+      last = id
+      try {
+        refreshPages(listingChange.parse(note))
+        fresh.push(id)
+      } catch (e) {
+        logError(e, { op: 'listings.note' }) // it stays, and the next run says so again
+      }
+    }
+    taken = rows.length
+  }
+  if (fresh.length) after(async () => {
+    await db.$executeRaw`UPDATE public.listing_note SET fresh = true WHERE id = ANY(${fresh}::bigint[])`
+    await finishNotes(false)
+  })
+  return fresh.length
+}
+
+/** The hourly job: what an earlier run left behind, for a week, and then what nobody came for. Answers false when something is still left. */
+export async function catchUpOnNotes(): Promise<boolean> {
+  if (!(await noteTable())) return true
+  const given = await db.$executeRaw`DELETE FROM public.listing_note WHERE written < now() - interval '7 days'`
+  if (given) logError(new Error(`${given} listing notes given up after a week`), { op: 'listings.note' })
+  await finishNotes(true, Date.now() + 60_000)
+  after(() => finishNotes(false)) // it may have stopped before the webhooks of a run that found it at work
+  await takeListingNotes()
+  const [{ late }] = await db.$queryRaw<Array<{ late: boolean }>>`
+    SELECT EXISTS (SELECT 1 FROM public.listing_note WHERE written < now() - interval '30 minutes' AND (fresh OR written < now() - interval '90 minutes')) AS late`
+  return !given && !late
+}
+
+/** It comes with the functions that write to it: until then there is nothing to take. */
+async function noteTable(): Promise<boolean> {
   const [there] = await db.$queryRaw<Array<{ yes: boolean }>>`SELECT to_regclass('public.listing_note') IS NOT NULL AS yes`
-  if (!there?.yes) return 0
-  if (again) {
-    const given = await db.$executeRaw`DELETE FROM public.listing_note WHERE written < now() - interval '7 days'`
-    if (given) logError(new Error(`${given} listing notes given up after a week`), { op: 'listings.note' })
-  }
-  const rows = await db.$queryRaw<Array<{ id: bigint; note: unknown; told: boolean }>>`
-    SELECT id, note, told FROM public.listing_note WHERE ${again} OR NOT told ORDER BY told, id LIMIT ${NOTES_AT_ONCE}`
-  const notes = rows.flatMap(({ id, note, told }) => {
-    try {
-      const change = listingChange.parse(note)
-      if (!told) refreshPages(change)
-      return [{ id, change, told }]
-    } catch (e) {
-      logError(e, { op: 'listings.note' }) // it stays, and the next run says so again
-      return []
-    }
-  })
-  if (notes.length) after(() => finishNotes(notes))
-  return rows.length
+  return !!there?.yes
 }
 
-type Note = { id: bigint; change: ListingChange; told: boolean }
+type Note = { id: bigint; listing: string; note: unknown; told: boolean }
 
-/** The notes for which `what` went well. The others stay for the next run. */
-async function each(notes: Note[], what: (n: Note) => Promise<unknown>): Promise<Note[]> {
-  const done: Note[] = []
-  for (const n of notes) {
+/**
+ * Until there is none left that this run has not tried; one run at a time. Whoever finds another at work may go, because the other looks once
+ * more after it has let go.
+ */
+async function finishNotes(all: boolean, until = Infinity): Promise<void> {
+  const tried: bigint[] = []
+  const left = () => db.$queryRaw<Note[]>`
+    SELECT id, note->>'id' AS listing, note, told FROM public.listing_note
+    WHERE fresh AND (${all} OR NOT told) AND id <> ALL(${tried}::bigint[]) ORDER BY id LIMIT ${NOTES_AT_ONCE}`
+  let failures = 0 // of the index, in a row: it is away, and the webhooks of the others do not wait for it
+  while (Date.now() < until && (await left()).length) {
+    if (!(await kv.set(RUN_KEY, 1, { nx: true, ex: RUN_S }))) return
     try {
-      await what(n)
-      done.push(n)
-    } catch (e) {
-      logError(e, { op: 'listings.note', listingId: n.change.id })
+      for (let notes = await left(); notes.length && Date.now() < until; notes = await left()) {
+        tried.push(...notes.map((n) => n.id))
+        await inTurn(notes, until, async (n) => { if (!n.told) await attempt(n, tellOnce) })
+        await inTurn(notes, until, async (n) => { if (failures < 3) failures = (await attempt(n, mendIndex)) ? 0 : failures + 1 })
+      }
+    } finally {
+      await kv.del(RUN_KEY)
     }
   }
-  return done
 }
 
-async function finishNotes(notes: Note[]): Promise<void> {
-  const told = await each(notes, async ({ id, change, told }) => {
-    if (told) return
-    // One that comes late must not be the last word about a listing that has changed again: that change tells the shop itself.
-    // edition-lint-allow: the id of a note about a listing that changed; nothing is rendered.
-    const now = change.kind === 'down' && (await db.listing.findUnique({ where: { id: change.id }, select: { status: true } }))
-    if (!(await db.$executeRaw`UPDATE public.listing_note SET told = true WHERE id = ${id} AND NOT told`)) return // another run was first
-    if (change.kind !== 'down' || (now && now.status === change.status)) await countAndTell(change)
-  })
-  await each(told, async ({ id, change }) => {
-    await (change.kind === 'deleted' ? removeFromIndexOrThrow : reindexListingOrThrow)(change.id)
-    await db.$executeRaw`DELETE FROM public.listing_note WHERE id = ${id}`
-  })
+/** Twenty listings at once, so that one slow webhook does not hold up the rest; the notes of one listing in their order. */
+async function inTurn(notes: Note[], until: number, what: (n: Note) => Promise<void>): Promise<void> {
+  const listings = [...Map.groupBy(notes, (n) => n.listing).values()]
+  for (let i = 0; i < listings.length && Date.now() < until; i += 20) {
+    await kv.set(RUN_KEY, 1, { ex: RUN_S })
+    await Promise.all(listings.slice(i, i + 20).map(async (ofOne) => { for (const n of ofOne) await what(n) }))
+  }
+}
+
+async function attempt(n: Note, what: (id: bigint, c: ListingChange) => Promise<unknown>): Promise<boolean> {
+  try {
+    await what(n.id, listingChange.parse(n.note))
+    return true
+  } catch (e) {
+    logError(e, { op: 'listings.note', note: String(n.id) })
+    return false
+  }
+}
+
+async function tellOnce(id: bigint, c: ListingChange): Promise<void> {
+  // A note that comes late must not be the last word about a listing that Next has changed since: that change told the shop itself. So the
+  // last note about the listing has to say what it is now; then every one before it is told too, in order, and none after a later one.
+  // edition-lint-allow: the id of a note about a listing that changed; nothing is rendered.
+  const [now] = c.kind === 'down' ? await db.$queryRaw<Array<{ same: boolean }>>`
+    SELECT l.status = (SELECT CASE n.note->>'kind' WHEN 'deleted' THEN 'removed' ELSE n.note->>'status' END FROM public.listing_note n
+      WHERE n.note->>'id' = l.id AND n.note->>'kind' <> 'again' ORDER BY n.id DESC LIMIT 1) AND NOT EXISTS (
+      SELECT 1 FROM public.listing_note n WHERE n.note->>'id' = l.id AND n.note->>'kind' <> 'again' AND n.id > ${id} AND n.told) AS same
+    FROM "Listing" l WHERE l.id = ${c.id}` : [{ same: true }]
+  if (!(await db.$executeRaw`UPDATE public.listing_note SET told = true WHERE id = ${id} AND NOT told`)) return // told already
+  if (now?.same) await countAndTell(c)
+}
+
+async function mendIndex(id: bigint, c: ListingChange): Promise<void> {
+  await (c.kind === 'deleted' ? removeFromIndexOrThrow : reindexListingOrThrow)(c.id)
+  await db.$executeRaw`DELETE FROM public.listing_note WHERE id = ${id} AND told`
 }
