@@ -105,6 +105,35 @@ functions = [
   "drop_cover_number(text)",
   "set_price_badges()",
   "sweep_sign_in_records()",
+  # Teachers and schools (scripts/rust-login-teachers.sql). The login has no right on the tables of teachers, reviews, votes and reports. Every function
+  # that shows or writes something of one person wants that person's session too. What a school sees of a teacher: only its own
+  # thread, and the phone and the address only from teacher_contact(), which notes the lead in the same statement.
+  "own_check_in(uuid, uuid)",
+  "own_check_in_yes(uuid, uuid)",
+  "own_draft(uuid, uuid)",
+  "own_draft_save(uuid, uuid, jsonb, text, integer, uuid)",
+  "own_draft_drop(uuid, uuid, integer, uuid)",
+  "own_cover_zalo(uuid, uuid)",
+  "own_zalo_seen_by(uuid, uuid, bigint)",
+  "own_job_messages(uuid, uuid, text[])",
+  "own_job_messages_set(uuid, uuid, boolean, text)",
+  "own_video_file(uuid, uuid)",
+  "own_teacher_thread(uuid, uuid, text)",
+  "teacher_contact(uuid, uuid, text, text)",
+  "teacher_cv_file(uuid, uuid, text)",
+  # How many votes count, never whose; the own votes; and what a person writes about a school.
+  "school_vote_counts(text[])",
+  "school_review_vote_counts(text[])",
+  "own_school_votes(uuid, uuid, text[])",
+  "own_review_votes(uuid, uuid, text[])",
+  "own_school_standing(uuid, uuid)",
+  "own_school_review(uuid, uuid, text)",
+  "own_school_suggestions(uuid, uuid)",
+  "own_school_vote_set(uuid, uuid, text, integer)",
+  "school_review_for(uuid, uuid, text)",
+  "own_review_vote_set(uuid, uuid, text, integer)",
+  "own_school_suggest(uuid, uuid, text, text, text, text, text[], text, text, text)",
+  "own_school_report(uuid, uuid, text, boolean, text, text, text, text, text)",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.
@@ -182,7 +211,9 @@ delete = true
 
 # /api/listings/map: the logo of an employer's school. Without them the map answers without logos.
 [tables.School]
-select = ["id", "slug", "status"]
+select = ["id", "slug", "status",
+  # /api/schools: the public name and website, to say that a school is listed already; and which shop is the school's own.
+  "name", "website", "sellerId"]
 
 [tables.SchoolAlias]
 select = ["alias", "schoolId"]
