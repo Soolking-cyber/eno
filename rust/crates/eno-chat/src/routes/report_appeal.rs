@@ -14,10 +14,10 @@ use axum::{
 };
 use eno_base::listing_image::listing_object_key;
 use eno_core::cx::{Cx, Error};
-use eno_db::{DbError, DbErrorKind, DbTime};
-use eno_guard::{ApiError, Json, Limit, code, enforce, exports, read_json_within};
+use eno_db::{Db, DbError, DbErrorKind, DbTime};
+use eno_guard::{ApiError, JSON_BODY_CAP, Json, Limit, code, enforce, exports, read_json_within};
 use eno_session::admin::Caller;
-use eno_trust::dispute::{Notice, WINDOW_MS, notify};
+use eno_trust::dispute::{Notice, notify};
 use js_compat::{
     json::stringify,
     text::{trim, utf16_len, utf16_truncate},
@@ -26,7 +26,7 @@ use js_compat::{
 use serde_json::{Value, json};
 use uuid::Uuid;
 
-use super::report::{Door, MAX_BODY, Stop, answer, storable};
+use super::report::{Door, Stop, answer, storable};
 
 pub(super) const PER_PERSON: Limit = Limit {
     bucket: "appeal",
@@ -69,38 +69,41 @@ async fn appeal(cx: &Cx, caller: &Caller, request: Request) -> Result<Response, 
     let me = caller.profile_id().await.filter(|me| !me.is_empty());
     let me = me.ok_or(ApiError::auth_required())?;
     enforce(&cx.db, &PER_PERSON, me).await?;
-    let body = read_json_within(request, MAX_BODY).await;
-    let body = body.map_err(|_| ApiError::bad_request())?;
+    let body = read_json_within(request, JSON_BODY_CAP).await;
+    let body = body.map_err(|fault| fault.or(code!("bad_request")))?;
     let host = cx.config.get("NEXT_PUBLIC_SUPABASE_URL");
     let appeal = Appeal::read(&body, host.unwrap_or_default())?;
 
-    let case = sqlx::query_as::<_, Decided>(
-        r#"SELECT "targetProfileId", "reporterProfileId", status, "appealedAt" FROM "Report" WHERE id = $1"#,
-    );
-    let case = case.bind(storable(&appeal.report));
-    let case = case.fetch_optional(&cx.db).await?;
-    let case = case.ok_or(ApiError::new(code!("not_found"), StatusCode::NOT_FOUND))?;
+    let case = Decided::read(&cx.db, &appeal.report).await?;
     // As texts: a session may name something that is no account.
-    if case
-        .target_profile_id
-        .map(|target| target.to_string())
-        .as_deref()
-        != Some(me)
-    {
-        return Err(ApiError::new(code!("forbidden"), StatusCode::FORBIDDEN).into());
-    }
+    let me = case.target_profile_id.filter(|own| own.to_string() == me);
+    let me = me.ok_or(ApiError::new(code!("forbidden"), StatusCode::FORBIDDEN))?;
     if case.status == "open" {
-        // Sent before, and nobody has looked at it yet.
-        if case.appealed_at.is_some() {
-            return Ok(Json(json!({ "ok": true, "already": true })).into_response());
-        }
-        // The dispute room is the place to answer an open case. An appeal would start its window again.
-        return Err(ApiError::new(code!("not_decided"), StatusCode::CONFLICT).into());
+        return case.already_open();
     }
     // To its end, also when the visitor leaves: the reporter must hear that the case is open again.
     let own = cx.clone();
-    let work = async move { reopen(&own, &appeal, case.reporter_profile_id).await };
+    let work = async move { reopen(&own, &appeal, me, case.reporter_profile_id).await };
     cx.db.run_to_end(work).await
+}
+
+impl Decided {
+    async fn read(db: &Db, report: &str) -> Result<Self, Stop> {
+        let case = sqlx::query_as::<_, Self>(
+            r#"SELECT "targetProfileId", "reporterProfileId", status, "appealedAt" FROM public.report_to_appeal($1)"#,
+        );
+        let case = case.bind(storable(report)).fetch_optional(db).await?;
+        Ok(case.ok_or(ApiError::new(code!("not_found"), StatusCode::NOT_FOUND))?)
+    }
+
+    fn already_open(&self) -> Result<Response, Stop> {
+        // Sent before, and nobody has looked at it yet.
+        if self.appealed_at.is_some() {
+            return Ok(Json(json!({ "ok": true, "already": true })).into_response());
+        }
+        // The dispute room is the place to answer an open case. An appeal would start its window again.
+        Err(ApiError::new(code!("not_decided"), StatusCode::CONFLICT).into())
+    }
 }
 
 pub(super) struct Appeal {
@@ -140,23 +143,31 @@ impl Appeal {
     }
 }
 
-async fn reopen(cx: &Cx, appeal: &Appeal, reporter: Option<Uuid>) -> Result<Response, Stop> {
-    let now = DbTime::now();
-    let opened = sqlx::query(
-        r#"UPDATE "Report" SET status = 'open', "appealNote" = $2, "appealImages" = $3, "appealedAt" = $4, "resolvedBy" = NULL,
-             "resolvedAt" = NULL, "decisionNote" = NULL, "evidenceUntil" = $5, "lastMessageAt" = $4 WHERE id = $1"#,
-    )
-    .bind(&appeal.report)
-    .bind(&appeal.note)
-    .bind(&appeal.images)
-    .bind(now)
-    .bind(DbTime::from_millis(now.millis() + WINDOW_MS))
-    .execute(cx.db.one_write())
-    .await
-    .map_err(DbError::from);
+async fn reopen(
+    cx: &Cx,
+    appeal: &Appeal,
+    me: Uuid,
+    reporter: Option<Uuid>,
+) -> Result<Response, Stop> {
+    let opened = sqlx::query_scalar::<_, bool>("SELECT public.appeal_report($1, $2, $3, $4)")
+        .bind(&appeal.report)
+        .bind(me)
+        .bind(&appeal.note)
+        .bind(&appeal.images)
+        .fetch_one(cx.db.one_write())
+        .await
+        .map_err(DbError::from);
     match opened {
-        Ok(done) if done.rows_affected() > 0 => {}
-        Ok(_) => return Err(Error::Other("the case has gone".to_owned()).into()),
+        Ok(true) => {}
+        // Opened since it was read, as a rule by the same appeal sent twice.
+        Ok(false) => {
+            let case = Decided::read(&cx.db, &appeal.report).await?;
+            return if case.status == "open" {
+                case.already_open()
+            } else {
+                Err(Error::Other("the case kept changing".to_owned()).into())
+            };
+        }
         // Nothing is written and nothing lapses: an appeal has no last day.
         Err(error) if error.kind() == DbErrorKind::UniqueViolation => {
             return Err(NEWER_REPORT_OPEN);

@@ -179,7 +179,7 @@ export const CONSTANT_SQL = {
   'rust/crates/eno-messages/src/partner_inbox.rs': { count: 2, seal: '8b5bef8c08a9', why: 'the condition of the shops eno runs, and a constant condition' },
   'rust/crates/eno-pages/src/page_reads.rs': { count: 4, seal: 'dd2aa4574886', why: 'pushes on lists' },
   'rust/crates/eno-pages/src/sitemaps_pages_xml_build.rs': { count: 12, seal: '34d984799c5a', why: 'an alias, columns by an enum and literal joints; the rest are pushes on lists' },
-  'rust/crates/eno-partner/src/routes/v1_listings.rs': { count: 1, seal: 'af7438cdfab8', why: "columns and tables of eno-listings, and the beginning of a condition that is `&'static str`" },
+  'rust/crates/eno-partner/src/routes/v1_listings.rs': { count: 1, seal: '05c78d07d758', why: "columns and tables of eno-listings, and the beginning of a condition that is `&'static str`" },
   'rust/crates/eno-schools/src/queries.rs': { count: 11, seal: 'd548c2d17b5a', why: 'conditions chosen by three switches of the settings, and CARD_COLUMNS' },
   'rust/crates/eno-teachers/src/match_emails.rs': { count: 2, seal: '31739519d224', why: 'the condition without parameters for a fixed alias, and a push on a list' },
   'rust/crates/eno-trust/src/business_verification_service.rs': { count: 1, seal: '2cfa80e27b10', why: 'the constant IDENTITY beside literal columns' },

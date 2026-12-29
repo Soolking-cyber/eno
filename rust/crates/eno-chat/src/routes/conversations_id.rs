@@ -80,6 +80,7 @@ use serde_json::Value;
 use sqlx::{AssertSqlSafe, FromRow};
 use uuid::Uuid;
 
+const PATH: &str = "/api/conversations/{id}";
 /// The newest messages of a thread; older ones are not sent.
 const MESSAGES: i64 = 200;
 const NEW_ACCOUNT_MS: i64 = 30 * 86_400_000;
@@ -103,8 +104,20 @@ pub fn routes_with(threads: Threads) -> Router<Cx> {
     mount(Arc::new(threads))
 }
 
+/// Only the DELETE.
+pub fn deletes() -> Router<Cx> {
+    let threads = Arc::new(Threads::default());
+    let delete = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Parts| {
+        delete(&threads, cx, id, request).await
+    };
+    Router::new().route(PATH, exports().delete(delete).done())
+}
+
 fn mount(threads: Arc<Threads>) -> Router<Cx> {
     let for_delete = threads.clone();
+    let delete = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Parts| {
+        delete(&for_delete, cx, id, request).await
+    };
     let get = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Parts| {
         let query = Query::parse(request.uri.query().unwrap_or_default());
         let is_on = |name: &str| query.get(name) == Some("1");
@@ -124,23 +137,24 @@ fn mount(threads: Arc<Threads>) -> Router<Cx> {
         };
         answer(&threads, &cx, &request, work).await
     };
-    let delete = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Parts| {
-        let headers = &request.headers;
-        let work = async move |cx: Cx, session: Arc<Caller>, me: Uuid| {
-            // ⛔ First: the tap waited five seconds for an undo, and the browser may have changed accounts by then.
-            if acting_account_mismatch(headers, Some(me)) {
-                return Err(Refusal::AccountChanged);
-            }
-            let db = cx.db.clone();
-            let hidden = db.run_to_end(async move { hide(&cx, &session, me, &id).await });
-            hidden
-                .await
-                .map(|()| StatusCode::NO_CONTENT.into_response())
-        };
-        answer(&for_delete, &cx, &request, work).await
-    };
     let route = exports().get(get).delete(delete).done();
-    Router::new().route("/api/conversations/{id}", route)
+    Router::new().route(PATH, route)
+}
+
+async fn delete(threads: &Threads, cx: Cx, id: String, request: Parts) -> Response {
+    let headers = &request.headers;
+    let work = async move |cx: Cx, session: Arc<Caller>, me: Uuid| {
+        // ⛔ First: the tap waited five seconds for an undo, and the browser may have changed accounts by then.
+        if acting_account_mismatch(headers, Some(me)) {
+            return Err(Refusal::AccountChanged);
+        }
+        let db = cx.db.clone();
+        let hidden = db.run_to_end(async move { hide(&cx, &session, me, &id).await });
+        hidden
+            .await
+            .map(|()| StatusCode::NO_CONTENT.into_response())
+    };
+    answer(threads, &cx, &request, work).await
 }
 
 /// `auth: 'userId'`, then the work, then what a refusal says.

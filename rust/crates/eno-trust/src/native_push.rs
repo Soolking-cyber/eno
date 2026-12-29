@@ -75,6 +75,15 @@ pub async fn send_native_push_to_profile(
 /// The number on the icon of the person's iPhones, without a sound or a line: for the routes that mark something read. Runs after the
 /// answer ([`Db::spawn_tracked`]). A failure is nobody's business: the next push carries the number too.
 pub async fn sync_badge_to_profile(cx: &Cx, profile_id: &str) {
+    if crate::push::by_next(&cx.config) {
+        let Ok(profile) = profile_uuid(profile_id) else {
+            return;
+        };
+        if let Err(error) = cx.bridge.sync_badge(profile).await {
+            tracing::error!(%error, "[push] Next did not take a badge");
+        }
+        return;
+    }
     let Some(apns) = Apns::from_config(&cx.config) else {
         return;
     };
@@ -323,11 +332,30 @@ impl Fcm {
             return End::Taken;
         }
         let answer = reply.json().await.unwrap_or(Value::Null);
-        let status = answer.get("error").and_then(|error| error.get("status"));
-        match status.and_then(Value::as_str) {
-            Some("NOT_FOUND" | "UNREGISTERED" | "INVALID_ARGUMENT") => End::Dead,
-            _ => End::Failed,
+        if fcm_token_is_dead(&answer) {
+            End::Dead
+        } else {
+            End::Failed
         }
+    }
+}
+
+/// `INVALID_ARGUMENT` alone does not say that the token is bad: a message that is too long gets it too.
+fn fcm_token_is_dead(answer: &Value) -> bool {
+    let at = |name: &str| answer.pointer(&format!("/error/{name}"));
+    match at("status").and_then(Value::as_str) {
+        Some("NOT_FOUND" | "UNREGISTERED") => true,
+        Some("INVALID_ARGUMENT") => {
+            let details = at("details").and_then(Value::as_array);
+            let violations = details
+                .into_iter()
+                .flatten()
+                .filter_map(|detail| detail.get("fieldViolations")?.as_array());
+            violations.flatten().any(|violation| {
+                violation.get("field").and_then(Value::as_str) == Some("message.token")
+            })
+        }
+        _ => false,
     }
 }
 

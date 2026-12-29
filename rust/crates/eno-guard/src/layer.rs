@@ -8,7 +8,26 @@ use axum::{
     response::{IntoResponse, Response},
 };
 
+use http_body_util::Limited;
+
 use crate::{By, Decision, Guard, JSON_BODY_CAP};
+
+/// The routes that may be sent more than [`JSON_BODY_CAP`]. No route gets more by its own limit alone: a small list of numbers in JSON already
+/// takes many times its size in memory.
+const LARGER: [(&str, usize); 4] = [
+    ("/api/translate", 1024 * 1024),
+    // Photos. The route has a smaller limit for each visitor.
+    ("/api/upload", 64 * 1024 * 1024),
+    // What is over 64 KB is Next's: it is read to its end, not kept, and handed on. As much as nginx lets through.
+    ("/api/mcp", 64 * 1024 * 1024),
+    // The route itself says what it answers to more than 64 KB.
+    ("/api/mcp/search", 128 * 1024),
+];
+
+fn most(path: &str) -> usize {
+    let own = LARGER.iter().find(|(larger, _)| *larger == path);
+    own.map_or(JSON_BODY_CAP, |(_, most)| *most)
+}
 
 /// The outermost layer. It must wrap the router as a service, not be a `Router::layer`: it changes the path the router matches.
 pub async fn guard(State(guard): State<Arc<Guard>>, mut request: Request, next: Next) -> Response {
@@ -35,7 +54,9 @@ pub async fn guard(State(guard): State<Arc<Guard>>, mut request: Request, next: 
                 request.extensions_mut().insert(ip);
                 // Checked, and of no use to a route: it must not reach a log or an outgoing call.
                 request.headers_mut().remove(guard.edge_header());
-                DefaultBodyLimit::max(JSON_BODY_CAP).apply(&mut request);
+                let most = most(request.uri().path());
+                DefaultBodyLimit::max(most).apply(&mut request);
+                let request = request.map(|body| Body::new(Limited::new(body, most)));
                 (next.run(request).await, headers)
             }
         },

@@ -263,6 +263,48 @@ impl<E: Engine> fmt::Debug for FeedPayloads<E> {
     }
 }
 
+/// The feed of a surface without ads: the rail alone.
+struct NoAds(Cx);
+
+impl Neighbours for NoAds {
+    fn rail_ids<'a>(
+        &'a self,
+        scoped: ListingWhere,
+        pool: i64,
+        take: usize,
+        exclude: &'a [String],
+    ) -> BoxFuture<'a, Result<Vec<String>, FeedError>> {
+        Box::pin(async move {
+            let pool = usize::try_from(pool).unwrap_or(0);
+            let picked =
+                pick_rail_ids(&self.0, &scoped, &TRENDING_ORDER, pool, take, Some(exclude));
+            picked.await.map_err(|error| match error {
+                Error::Db(error) => error.into(),
+                error => {
+                    tracing::error!(%error, "the rail was not chosen");
+                    FeedError::Stopped
+                }
+            })
+        })
+    }
+
+    fn pick_ad<'a>(
+        &'a self,
+        _: &'a ListingWhere,
+        _: Option<&'a str>,
+        _: DbTime,
+        _: bool,
+        _: bool,
+    ) -> BoxFuture<'a, AdPick> {
+        Box::pin(async {
+            AdPick {
+                listing: None,
+                creative: None,
+            }
+        })
+    }
+}
+
 impl FeedPayloads {
     /// The public feed, with its rail and its ads. ⛔ `ads`: the process's one.
     #[must_use]
@@ -276,6 +318,12 @@ impl FeedPayloads {
                 ads,
             }),
         )
+    }
+
+    /// For a caller that never asks for ads ([`PayloadOptions::ads`]).
+    #[must_use]
+    pub fn without_ads(cx: &Cx, feeds: Feeds) -> Self {
+        Self::new(cx, feeds, Arc::new(NoAds(cx.clone())))
     }
 
     #[must_use]
@@ -355,7 +403,8 @@ impl<E: Engine> FeedPayloads<E> {
         let resolved = me
             .feeds
             .resolve_feed_filters(Some(memo), p, now, o.no_commission);
-        let f = resolved.await?;
+        let mut f = resolved.await?;
+        f.suit_words(&me.listings.db).await;
         if f.histogram {
             let prices = me.listings.prices(&f.all()).await?;
             return Ok(FeedPayload {

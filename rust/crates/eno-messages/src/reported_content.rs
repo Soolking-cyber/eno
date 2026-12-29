@@ -144,9 +144,6 @@ struct ReviewRow {
     shop: String,
 }
 
-const REVIEW: &str = r#"SELECT r.rating, r.text, r.author, r."authorProfileId", s.name AS shop
-    FROM "Review" r JOIN "Seller" s ON s.id = r."sellerId" WHERE r.id = $1"#;
-
 /// A help comment with the title of its post, or a help post.
 #[derive(sqlx::FromRow)]
 #[sqlx(rename_all = "camelCase")]
@@ -158,31 +155,27 @@ struct HelpRow {
     display_name: Option<String>,
 }
 
-/// The state of its post does not matter.
-const COMMENT: &str = r#"SELECT p.title, c.body, c."authorName", c."authorProfileId", a."displayName"
-    FROM "ForumComment" c JOIN "ForumPost" p ON p.id = c."postId" LEFT JOIN "Profile" a ON a.id = c."authorProfileId"
-    WHERE c.id = $1 AND c.status = 'published'"#;
-
-/// ⛔ Not the eno team's own answers: they are edited, not moderated. A locked post is public too.
-const POST: &str = r#"SELECT p.title, p.body, p."authorName", p."authorProfileId", a."displayName"
-    FROM "ForumPost" p LEFT JOIN "Profile" a ON a.id = p."authorProfileId"
-    WHERE p.id = $1 AND p.status IN ('published', 'locked') AND NOT p.official"#;
-
 /// `describeReportedContent`; None when it is gone or cannot be reported.
 async fn describe(db: &Db, kind: ContentKind, id: &str) -> Result<Option<Described>, DbError> {
-    let sql = match kind {
+    let is_post = match kind {
         ContentKind::Review => {
-            let row = sqlx::query_as::<_, ReviewRow>(REVIEW).bind(id);
+            let row = sqlx::query_as::<_, ReviewRow>(
+                r#"SELECT rating, text, author, "authorProfileId", shop FROM public.reportable_review($1)"#,
+            );
+            let row = row.bind(id);
             let row = row.fetch_optional(db).await?;
             return Ok(row.map(|r| Described {
                 author: r.author_profile_id,
                 pointer: review_pointer(id, &r.shop, r.rating, &r.author, &r.text),
             }));
         }
-        ContentKind::HelpComment => COMMENT,
-        ContentKind::HelpPost => POST,
+        // ⛔ Not the eno team's own posts: they are edited, not moderated.
+        ContentKind::HelpComment | ContentKind::HelpPost => kind == ContentKind::HelpPost,
     };
-    let row = sqlx::query_as::<_, HelpRow>(sql).bind(id);
+    let row = sqlx::query_as::<_, HelpRow>(
+        r#"SELECT title, body, "authorName", "authorProfileId", "displayName" FROM public.reportable_help_text($1, $2)"#,
+    );
+    let row = row.bind(id).bind(is_post);
     let row = row.fetch_optional(db).await?;
     Ok(row.map(|r| {
         let by = member(r.display_name.as_deref(), r.author_name.as_deref());
@@ -209,18 +202,6 @@ macro_rules! about {
     };
 }
 
-const OWN_OPEN: &str = concat!(
-    r#"SELECT r.id FROM "Report" r WHERE r."reporterProfileId" = $1 AND r.status = 'open' AND "#,
-    about!("$2"),
-    r#" ORDER BY r."createdAt", r.id LIMIT 1"#
-);
-
-const OWN_REJECTED: &str = concat!(
-    r#"SELECT r."resolvedAt", r."createdAt" FROM "Report" r WHERE r."reporterProfileId" = $1 AND r.status = ANY($3) AND "#,
-    about!("$2"),
-    r#" ORDER BY r."createdAt" DESC, r.id DESC LIMIT 10"#
-);
-
 struct Filing {
     reporter: Uuid,
     token: String,
@@ -234,20 +215,18 @@ impl Filing {
     async fn save(self, tx: &mut Tx<'_>) -> Result<ContentReport, DbError> {
         let key = format!("report-content:{}:{}", self.reporter, self.token);
         tx.lock(&LockKey::text(key)).await?;
-        let open: Option<String> = sqlx::query_scalar(OWN_OPEN)
-            .bind(self.reporter)
-            .bind(&self.token)
-            .fetch_optional(&mut **tx)
-            .await?;
-        if let Some(open) = open {
-            return Ok(ContentReport::Duplicate(open));
+        let own: Vec<(String, String, Option<DbTime>, DbTime)> = sqlx::query_as(
+            r#"SELECT id, status, "resolvedAt", "createdAt" FROM public.own_reports_about_words($1, $2, $3)"#,
+        )
+        .bind(self.reporter)
+        .bind(&self.token)
+        .bind(REFILE_COOLDOWN_STATUSES)
+        .fetch_all(&mut **tx)
+        .await?;
+        if let Some((open, ..)) = own.iter().find(|(_, status, ..)| status == "open") {
+            return Ok(ContentReport::Duplicate(open.clone()));
         }
-        let rejected: Vec<(Option<DbTime>, DbTime)> = sqlx::query_as(OWN_REJECTED)
-            .bind(self.reporter)
-            .bind(&self.token)
-            .bind(REFILE_COOLDOWN_STATUSES)
-            .fetch_all(&mut **tx)
-            .await?;
+        let rejected: Vec<_> = own.iter().map(|(.., done, made)| (*done, *made)).collect();
         let now = DbTime::now();
         if refile_suppressed(&rejected, now.millis()) {
             return Ok(ContentReport::Suppressed);

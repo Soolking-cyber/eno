@@ -17,9 +17,9 @@ use eno_db::{DbError, DbTime, sqlx};
 use eno_fetch::{Bounds, Call, Redirects};
 use futures_util::{StreamExt, stream};
 use hkdf::Hkdf;
-use js_compat::base64;
+use js_compat::{base64, text::utf16_truncate};
 use serde::Serialize;
-use serde_json::{Map, json};
+use serde_json::{Map, Value, json};
 use sha2::Sha256;
 use url::Url;
 use uuid::Uuid;
@@ -82,6 +82,14 @@ impl Urgency {
     }
 }
 
+/// Set to `true` where every push leaves from Next (`eno_bridge`): then this service holds no key of a push service and reads no address of a
+/// device. The server sets it itself; it is no setting of the machine.
+pub const BY_NEXT: &str = "ENO_RS_PUSH_BY_NEXT";
+
+pub(crate) fn by_next(config: &Config) -> bool {
+    config.get(BY_NEXT) == Some("true")
+}
+
 /// How the push services treat it.
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct PushDelivery {
@@ -114,6 +122,53 @@ fn in_language(input: PushInput, locale: Option<&str>) -> PushPayload {
     }
 }
 
+/// In UTF-16 units. Next refuses more, and no device shows as much.
+const MOST_TITLE: usize = 200;
+const MOST_BODY: usize = 500;
+
+/// `PushInput` of `src/lib/push.ts`.
+fn as_said(input: &PushInput) -> Value {
+    let text = |text: &PushText, most: usize| match text {
+        PushText::Plain(text) => json!(utf16_truncate(text, most)),
+        PushText::Pair { vi, en } => {
+            json!({ "vi": utf16_truncate(vi, most), "en": utf16_truncate(en, most) })
+        }
+    };
+    let fields = [
+        ("title", Some(text(&input.title, MOST_TITLE))),
+        (
+            "body",
+            input.body.as_ref().map(|body| text(body, MOST_BODY)),
+        ),
+        ("url", input.url.as_ref().map(|url| json!(url))),
+        ("tag", input.tag.as_ref().map(|tag| json!(tag))),
+        ("badge", input.badge.map(|badge| json!(badge))),
+        ("silent", input.silent.map(|silent| json!(silent))),
+        ("ring", input.ring.map(|ring| json!(ring))),
+    ];
+    let fields = fields.into_iter();
+    let said = fields.filter_map(|(name, value)| Some((name.to_owned(), value?)));
+    Value::Object(said.collect())
+}
+
+/// `PushDelivery` of `src/lib/push.ts`.
+fn as_ordered(delivery: &PushDelivery) -> Value {
+    let mut said = Map::new();
+    if let Some(urgency) = delivery.urgency {
+        said.insert("urgency".to_owned(), json!(urgency.as_str()));
+    }
+    if let Some(ttl) = delivery.ttl_sec {
+        said.insert("ttlSec".to_owned(), json!(ttl));
+    }
+    if let Some(topic) = &delivery.topic {
+        said.insert("topic".to_owned(), json!(topic));
+    }
+    if delivery.skip_badge {
+        said.insert("skipBadge".to_owned(), json!(true));
+    }
+    Value::Object(said)
+}
+
 async fn payload_for(ctx: &Cx, id: Uuid, input: PushInput) -> PushPayload {
     let pair = |text: &PushText| matches!(text, PushText::Pair { .. });
     if !pair(&input.title) && !input.body.as_ref().is_some_and(pair) {
@@ -134,7 +189,8 @@ const SERVICE: Bounds = Bounds::new(Duration::from_secs(30), 64 * 1024);
 const AT_ONCE: usize = 4;
 
 /// To every device of the person; answers how many browsers' services took it. An address the service no longer knows is deleted. Without
-/// keys for the browsers only the apps are asked, and nobody waits here for the apps' services.
+/// keys for the browsers only the apps are asked, and nobody waits here for the apps' services. With [`BY_NEXT`] Next does all of it and this
+/// answers 0: call it once, after the commit.
 ///
 /// # Errors
 /// The database. A browser that cannot be reached is none.
@@ -144,6 +200,13 @@ pub async fn send_push_to_profile(
     input: PushInput,
     d: &PushDelivery,
 ) -> Result<u32, DbError> {
+    if by_next(&ctx.config) {
+        let handed = ctx.bridge.push(id, as_said(&input), as_ordered(d)).await;
+        if let Err(error) = handed {
+            tracing::error!(%error, "[push] Next did not take a push");
+        }
+        return Ok(0);
+    }
     let mut payload = payload_for(ctx, id, input).await;
     let (cx, native) = (ctx.clone(), json!(payload));
     ctx.db

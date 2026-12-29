@@ -15,6 +15,7 @@ pub mod native_promo_slides;
 pub mod native_widget;
 pub mod notifications;
 pub mod notifications_id;
+pub mod notifications_read;
 pub mod profile;
 pub mod profile_account_type;
 pub mod profile_digest_prefs;

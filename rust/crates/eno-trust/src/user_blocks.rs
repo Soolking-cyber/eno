@@ -92,14 +92,11 @@ pub async fn block_state_between(
     let Some((me, other)) = pair(ctx, me, other) else {
         return Ok(BlockState::None);
     };
-    let blockers: Vec<Uuid> = sqlx::query_scalar(
-        r#"SELECT "blockerProfileId" FROM "ForumUserBlock"
-            WHERE ("blockerProfileId" = $1 AND "blockedProfileId" = $2) OR ("blockerProfileId" = $2 AND "blockedProfileId" = $1)"#,
-    )
-    .bind(me)
-    .bind(other)
-    .fetch_all(&ctx.db)
-    .await?;
+    let blockers: Vec<Uuid> = sqlx::query_scalar("SELECT public.blocked_between($1, $2)")
+        .bind(me)
+        .bind(other)
+        .fetch_all(&ctx.db)
+        .await?;
     if blockers.is_empty()
         || is_staff_profile(ctx, me).await?
         || is_staff_profile(ctx, other).await?
@@ -153,12 +150,12 @@ pub async fn blocked_conversation_ids(ctx: &Cx, me: Uuid) -> Result<Vec<String>,
 }
 
 pub async fn is_staff_profile(ctx: &Cx, id: Uuid) -> Result<bool, DbError> {
-    let email: Option<Option<String>> =
-        sqlx::query_scalar(r#"SELECT email FROM "Profile" WHERE id = $1"#)
-            .bind(id)
-            .fetch_optional(&ctx.db)
-            .await?;
-    Ok(AdminEmails::from_config(&ctx.config).contains(email.flatten().as_deref()))
+    let staff: Option<Uuid> = sqlx::query_scalar("SELECT public.people_with_address($1, $2)")
+        .bind([id])
+        .bind(AdminEmails::from_config(&ctx.config).0)
+        .fetch_optional(&ctx.db)
+        .await?;
+    Ok(staff.is_some())
 }
 
 const HANDLE_CHARS: usize = 22;

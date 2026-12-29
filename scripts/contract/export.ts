@@ -410,6 +410,15 @@ const READS: Record<string, string[]> = {
   // What a signed-in person reads.
   'notifications': [], 'conversations': [], 'conversations-unread': [], 'me': [], 'saved-listings': [],
   'dashboard': ['dispute-copy.json', 'i18n.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
+  // What a signed-in person writes.
+  'saved-listings-write': [], 'notifications-read': [], 'notifications-delete': [], 'feedback': [], 'price-alerts': [], 'consent': [],
+  'typing': [], 'conversation-hide': [], 'message-unsend': [], 'offer-answer': [],
+  'report': ['dispute-copy.json', 'reported-content.json', 'i18n.json'], 'report-appeal': ['dispute-copy.json'],
+  // Partners and AI agents.
+  'openapi-sandbox': ['openapi-sandbox.json'], 'partner-shop': [], 'partner-webhooks': [], 'partner-analytics': [],
+  'partner-listings': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
+  'mcp': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-ad-tools.json', 'mcp-apps.json', 'mcp-docs-tools.json', 'mcp-messaging-tools.json', 'mcp-search.json', 'mcp-shop-tools.json', 'mcp-skills.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
+  'mcp-search': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-apps.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
   // Uploads.
   'upload': [], 'upload-video': [],
   // Launch wave L2.

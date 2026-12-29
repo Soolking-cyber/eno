@@ -18,6 +18,13 @@ const LISTINGS = 'rust/crates/eno-listings/src/routes'
 const CARDS = ['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'i18n/langs', 'import-sellers', 'in-app-listing', 'job-pay-label',
   'linked-seller', 'price-unit', 'rental-facts', 'serialize', 'stale', 'storefront-avatar', 'translate'].map((name) => `src/lib/${name}.ts`)
 const V1_STATUS = ['src/app/api/v1/status/route.ts', ...['api/auth', 'api/discovery-links', 'api/oauth', 'api/respond', 'client-ip', 'edition'].map((name) => `src/lib/${name}.ts`)]
+/** Who calls with an API key, and how the partner API answers. */
+const KEYS = ['api/auth', 'api/discovery-links', 'api/respond', 'client-ip'].map((name) => `src/lib/${name}.ts`)
+/** The search tools, which both MCP servers have, and what /api/mcp says. The tools that Rust hands on (chat, ads, documents) are in the exported lists. */
+const MCP_SEARCH = ['src/app/api/mcp/search/tools.ts', 'src/app/api/listings/feed-payload.ts', 'src/app/api/listings/feed-query.ts', 'src/app/[lang]/listings/[id]/(pdp)/get-listing.ts',
+  ...['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'goplus-listing', 'mcp/apps', 'price-unit', 'rental-facts', 'search-match', 'search-synonyms', 'serialize', 'strip-md', 'vehicle-rental-listing'].map((name) => `src/lib/${name}.ts`)]
+const MCP = [...MCP_SEARCH, ...KEYS, ...['api/publish-blocked-message', 'listing-analytics', 'listing-removed', 'mcp-registry', 'mcp/all-tools', 'mcp/arg-names', 'mcp/modern', 'mcp/read-capped', 'mcp/skills', 'mcp/surfaces', 'mcp/tool-types', 'mcp/tools', 'storefront-gone'].map((name) => `src/lib/${name}.ts`)]
+const V1_LISTING = ['api/pagination', 'listing-removed', 'price-unit', 'serialize', 'stale', 'storefront-avatar'].map((name) => `src/lib/${name}.ts`)
 /** Who asks, and what decides which threads a person is shown. */
 const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch'].map((name) => `src/lib/${name}.ts`)
 /** How the kinds of a photo and a clip are told, where they are kept, and whose they are. */
@@ -113,6 +120,31 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/me': { route: 'api/me', rust: `${CRATES}/eno-account/src/routes/me.rs`, only: [...WHO, 'src/lib/storefront.ts'] },
   '/api/dashboard': { route: 'api/dashboard', rust: `${CRATES}/eno-account/src/routes/dashboard.rs`, only: [...WHO, ...THREADS, ...['core/dashboard', 'enforcement-machine', 'kyc/identity', 'price-unit', 'rental-facts', 'report-detail', 'serialize', 'stale', 'tax-lookup', 'teachers/draft', 'trust', 'trust-math', 'unread', 'visa/records'].map((name) => `src/lib/${name}.ts`)] },
   '/api/saved-listings': { route: 'api/saved-listings', rust: `${LISTINGS}/saved_listings.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/listing-ids.ts', 'src/lib/saved-listings.ts'] },
+  // What a signed-in person writes.
+  '/api/notifications/read': { route: 'api/notifications/read', rust: `${CRATES}/eno-account/src/routes/notifications_read.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler', 'native-push', 'unread'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/notifications/{id}': { route: 'api/notifications/[id]', rust: `${CRATES}/eno-account/src/routes/notifications_id.rs`, only: [...WHO, 'src/lib/api/acting-account.ts', 'src/lib/api/handler.ts', 'src/lib/notification-scope.ts'] },
+  '/api/feedback': { route: 'api/feedback', rust: `${CRATES}/eno-account/src/routes/feedback.rs`, only: [...WHO, 'src/lib/client-ip.ts', 'src/lib/ratelimit.ts'] },
+  '/api/saved-listings/price-alerts': { route: 'api/saved-listings/price-alerts', rust: `${LISTINGS}/saved_listings_price_alerts.rs`, only: [...WHO, ...['api/acting-account', 'api/handler', 'compliance/audit', 'price-alerts', 'price-drop-rules', 'ratelimit'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/consent': { route: 'api/consent', rust: `${CRATES}/eno-account/src/routes/consent.rs`, only: [...WHO, ...['client-ip', 'compliance/audit', 'consent-value', 'edition', 'i18n/langs', 'ratelimit'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/conversations/{id}/typing': { route: 'api/conversations/[id]/typing', rust: `${CRATES}/eno-chat/src/routes/conversations_id_typing.rs`, only: [...WHO, ...THREADS, ...['ratelimit'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/conversations/{id}': { route: 'api/conversations/[id]', rust: `${CRATES}/eno-chat/src/routes/conversations_id.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/conversations/{id}/messages/{mid}': { route: 'api/conversations/[id]/messages/[mid]', rust: `${CRATES}/eno-chat/src/routes/conversations_id_messages_mid.rs`, only: [...WHO, ...THREADS, ...['api/handler'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/conversations/{id}/offer': { route: 'api/conversations/[id]/offer', rust: `${CRATES}/eno-chat/src/routes/conversations_id_offer.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler', 'enforcement', 'messages', 'native-push', 'push', 'review-seat-accounts', 'review-seat-listings'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/report': { route: 'api/report', rust: `${CRATES}/eno-chat/src/routes/report.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'dispute', 'enforcement-machine', 'native-push', 'push', 'report-refile', 'reported-content', 'reported-content-pointer', 'trust', 'trust-math'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/report/appeal': { route: 'api/report/appeal', rust: `${CRATES}/eno-chat/src/routes/report_appeal.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'dispute', 'listing-image', 'native-push', 'push'].map((name) => `src/lib/${name}.ts`)] },
+  // Partners and AI agents.
+  '/api/v1/sandbox/openapi.json': { route: 'api/v1/sandbox/openapi.json', rust: `${CRATES}/eno-partner/src/routes/v1_sandbox_openapi_json.rs`, only: [] },
+  '/api/v1/shop': { route: 'api/v1/shop', rust: `${CRATES}/eno-partner/src/routes/v1_shop.rs`, only: [...KEYS, 'src/lib/storefront-gone.ts'] },
+  '/api/v1/webhooks': { route: 'api/v1/webhooks', rust: `${CRATES}/eno-partner/src/routes/v1_webhooks.rs`, only: KEYS },
+  '/api/v1/listings': { route: 'api/v1/listings', rust: `${CRATES}/eno-partner/src/routes/v1_listings.rs`, only: [...KEYS, ...V1_LISTING] },
+  '/api/v1/listings/{id}': { route: 'api/v1/listings/[id]', rust: `${CRATES}/eno-partner/src/routes/v1_listings_id.rs`, only: [...KEYS, ...V1_LISTING] },
+  // Only the hand-over: both only write, and answer a GET with 405.
+  '/api/v1/listings/bulk': { route: 'api/v1/listings/bulk', rust: `${CRATES}/eno-server/src/partner_reads.rs`, only: [] },
+  '/api/v1/listings/sync': { route: 'api/v1/listings/sync', rust: `${CRATES}/eno-server/src/partner_reads.rs`, only: [] },
+  '/api/v1/analytics/summary': { route: 'api/v1/analytics/summary', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_summary.rs`, only: [...KEYS, 'src/lib/listing-removed.ts'] },
+  '/api/v1/analytics/listings': { route: 'api/v1/analytics/listings', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_listings.rs`, only: [...KEYS, 'src/lib/api/pagination.ts', 'src/lib/listing-analytics.ts', 'src/lib/listing-removed.ts'] },
+  '/api/mcp': { route: 'api/mcp', rust: `${AGENTS}/mcp.rs`, only: MCP },
+  '/api/mcp/search': { route: 'api/mcp/search', rust: `${AGENTS}/mcp_search.rs`, only: [...MCP_SEARCH, 'src/lib/mcp/read-capped.ts'] },
   // Uploads. `only`: the account code, and the notices and publishing behind src/lib/enforcement.ts.
   '/api/upload': { route: 'api/upload', rust: `${CRATES}/eno-account/src/routes/upload.rs`, only: [...WHO, ...FILES, ...['ai-guard', 'ai/claude-first', 'client-ip', 'edition', 'edition-scope', 'gemini', 'gemini-model', 'image-owner', 'listing-image', 'listing-photo-check', 'listing-photo-desk', 'listing-photo-hooks', 'listing-photo-refusal', 'listing-photo-verdict', 'review-seat-accounts', 'sharp-lazy', 'trips/dm-thread', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
   '/api/upload/video/sign': { route: 'api/upload/video/sign', rust: `${CRATES}/eno-account/src/routes/upload_video_sign.rs`, only: [...WHO, ...FILES, 'src/lib/enforcement.ts', 'src/lib/enforcement-machine.ts'] },

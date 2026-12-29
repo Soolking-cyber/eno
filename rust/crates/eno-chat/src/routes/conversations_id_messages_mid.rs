@@ -147,15 +147,15 @@ async fn recall(db: &Db, me: &str, id: String, mid: String) -> Result<(), Refusa
         let refusal = ApiError::new(code!("not_recallable"), StatusCode::CONFLICT);
         return Err(Refusal::Said(refusal));
     }
-    db.transaction(move |tx| Box::pin(async move { take_back(tx, &id, &mid).await }))
+    db.transaction(move |tx| Box::pin(async move { take_back(tx, sender, &id, &mid).await }))
         .await
         .map_err(Refusal::from)
 }
 
 /// The unread counters are left alone: nothing says whether this message was among those they count.
-async fn take_back(tx: &mut Tx<'_>, id: &str, mid: &str) -> Result<(), DbError> {
+async fn take_back(tx: &mut Tx<'_>, me: Uuid, id: &str, mid: &str) -> Result<(), DbError> {
     // Before the stamp: afterwards this message is not among the visible ones any more.
-    let previewed = newest(tx, id)
+    let previewed = newest(tx, me, id)
         .await?
         .is_some_and(|(newest, _)| newest == mid);
     // Two at once: the second waits for the row here and then finds it stamped.
@@ -184,7 +184,7 @@ async fn take_back(tx: &mut Tx<'_>, id: &str, mid: &str) -> Result<(), DbError> 
             .fetch_optional(&mut **tx)
             .await?;
     // A card has no text of its own: the inbox then shows its general line.
-    let line = newest(tx, id)
+    let line = newest(tx, me, id)
         .await?
         .map(|(_, body)| utf16_truncate(&body, PREVIEW))
         .filter(|line| !line.is_empty());
@@ -202,12 +202,10 @@ async fn take_back(tx: &mut Tx<'_>, id: &str, mid: &str) -> Result<(), DbError> 
     Ok(())
 }
 
-/// Id and text of the newest message that is not taken back.
-async fn newest(tx: &mut Tx<'_>, id: &str) -> Result<Option<(String, String)>, DbError> {
-    let newest = sqlx::query_as(
-        r#"SELECT id, body FROM "Message" WHERE "conversationId" = $1 AND "deletedAt" IS NULL ORDER BY "createdAt" DESC, id DESC LIMIT 1"#,
-    );
-    Ok(newest.bind(id).fetch_optional(&mut **tx).await?)
+/// Id and beginning of the newest message that is not taken back. `me` has written in the thread.
+async fn newest(tx: &mut Tx<'_>, me: Uuid, id: &str) -> Result<Option<(String, String)>, DbError> {
+    let newest = sqlx::query_as("SELECT id, line FROM public.newest_shown($1, $2)");
+    Ok(newest.bind(me).bind(id).fetch_optional(&mut **tx).await?)
 }
 
 #[cfg(test)]

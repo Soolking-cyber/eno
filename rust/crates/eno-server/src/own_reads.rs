@@ -1,10 +1,13 @@
-//! What a signed-in person reads about themselves: the bell, the inbox and its number, the account, the dashboard, the saved listings.
+//! What a signed-in person reads about themselves: the bell, the inbox and its number, the account, the dashboard, the saved listings. And the
+//! first of what they write: saving a listing, the bell, the price alerts, a word to eno, the choice in the cookie card, in a chat all but its
+//! messages, a report.
 //!
-//! They only read. What the same addresses write stays with Next, and so does a session: who asks is said by `eno_session::admin::Caller`,
-//! once for each request. Of a person nothing stays in memory but that the
-//! session was still on, for half a minute, and every answer names itself private.
+//! A session stays with Next: who asks is said by `eno_session::admin::Caller`, once for each request. Of a person nothing stays in memory
+//! but that the session was still on, for half a minute, and every answer names itself private. What a write sets off on a person's devices
+//! leaves from Next too, handed over once (`eno_trust::push::BY_NEXT`).
 //!
-//! Without one of [`NEEDED`] none is mounted, and then `eno-route.sh on` refuses their groups.
+//! Without one of [`NEEDED`] none is mounted, and then `eno-route.sh on` refuses their groups. An address that both reads and writes is here
+//! with both; its groups in routes.toml say which of them comes here.
 
 use std::sync::Arc;
 
@@ -22,6 +25,7 @@ use eno_core::{
 };
 use eno_db::Db;
 use eno_fetch::Fetch;
+use eno_trust::push::BY_NEXT;
 
 const NEXT: &str = "ENO_NEXT_URL";
 const NEXT_SECRET: &str = "ENO_INTERNAL_SECRET";
@@ -35,11 +39,12 @@ const NEEDED: [&str; 5] = [
     "NEXT_PUBLIC_SUPABASE_URL",
 ];
 /// Each as the Next container has it: absent there, absent here.
-const AS_NEXT: [&str; 8] = [
+const AS_NEXT: [&str; 9] = [
     "HIDDEN_DESK_OWNER_EMAILS",
     "ITINERARY_THREADS_ENABLED",
     "MARKETPLACE_ALLOWED_OWNER_EMAILS",
     "NEXT_PUBLIC_APP_REVIEW_GATES",
+    "NODE_ENV",
     "SUPABASE_INTERNAL_FETCH",
     "TRIP_DESK_OWNER_EMAIL",
     "VISA_SHOP_OWNER_EMAIL",
@@ -74,6 +79,7 @@ pub fn own_reads(var: impl Fn(&str) -> Option<String>) -> Result<OwnReads, Strin
             None => tracing::warn!(name, "not set: right only if Next has none either"),
         }
     }
+    values.push((BY_NEXT.to_owned(), "true".to_owned()));
     let config = Config::new(values);
     SupabaseHttp::new(&config)?.ok_or("the auth server is not set")?;
     Ok(OwnReads {
@@ -94,10 +100,23 @@ pub(crate) fn or_none(var: impl Fn(&str) -> Option<String>) -> Option<OwnReads> 
 
 impl OwnReads {
     pub(crate) fn routes(self, db: &Db) -> Router {
-        use eno_account::routes::{dashboard, me, notifications};
-        use eno_chat::routes::{conversations, conversations_unread};
-        use eno_listings::routes::saved_listings;
+        use eno_account::routes::{
+            consent, dashboard, feedback, me, notifications, notifications_id, notifications_read,
+        };
+        use eno_chat::routes::{
+            conversations, conversations_id, conversations_id_messages_mid, conversations_id_offer,
+            conversations_id_typing, conversations_unread, report, report_appeal,
+        };
+        use eno_listings::routes::{saved_listings, saved_listings_price_alerts};
 
+        // Anywhere else it answers 204 and records nothing, and a choice that nobody recorded cannot be made good.
+        let live = self.config.get("NODE_ENV") == Some("production");
+        let consent = if live {
+            consent::routes()
+        } else {
+            tracing::error!("NODE_ENV is not `production`: /api/consent is not mounted");
+            Router::new()
+        };
         let cx = Cx {
             db: db.clone(),
             fetch: self.fetch,
@@ -106,12 +125,23 @@ impl OwnReads {
             config: self.config,
         };
         Router::new()
-            .merge(notifications::reads())
+            .merge(notifications::routes())
+            .merge(notifications_id::routes())
+            .merge(notifications_read::routes())
             .merge(conversations::reads())
             .merge(conversations_unread::routes())
             .merge(me::routes())
             .merge(dashboard::routes())
-            .merge(saved_listings::reads())
+            .merge(saved_listings::routes())
+            .merge(saved_listings_price_alerts::routes())
+            .merge(feedback::posts())
+            .merge(conversations_id::deletes())
+            .merge(conversations_id_messages_mid::routes())
+            .merge(conversations_id_offer::routes())
+            .merge(conversations_id_typing::routes())
+            .merge(report::routes())
+            .merge(report_appeal::routes())
+            .merge(consent)
             .layer(map_response(kept_by_nobody))
             .with_state(cx)
     }

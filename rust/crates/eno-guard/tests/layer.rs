@@ -12,7 +12,7 @@ use axum::{
     response::{IntoResponse, Response},
     routing::{get, post},
 };
-use eno_guard::{ClientIp, Guard, Json, Secret, Settings, read_json};
+use eno_guard::{ClientIp, Guard, Json, Secret, Settings, code, read_json, read_json_within};
 use tower::{Layer, ServiceExt};
 
 const EDGE: (&str, &str) = ("x-eno-edge", "s3cret");
@@ -22,6 +22,12 @@ async fn seen(uri: Uri, headers: HeaderMap, Extension(ip): Extension<ClientIp>) 
 }
 async fn size(request: Request) -> Response {
     read_json(request).await.map(Json).into_response()
+}
+
+async fn larger(request: Request) -> Response {
+    let body = read_json_within(request, 64 << 20).await;
+    let body = body.map_err(|fault| fault.or(code!("bad_request")));
+    body.map(Json).into_response()
 }
 
 async fn ask(request: axum::http::request::Builder, body: impl Into<Body>) -> Response {
@@ -35,6 +41,9 @@ async fn ask(request: axum::http::request::Builder, body: impl Into<Body>) -> Re
             "/api/large",
             post(size).layer(DefaultBodyLimit::max(200_000)),
         )
+        .route("/api/larger", post(larger))
+        .route("/api/translate", post(larger))
+        .route("/api/upload", post(larger))
         .route("/privacy", get(|| async { "a page" }));
     let settings = Settings {
         edge_secret: Secret::new("s3cret"),
@@ -112,12 +121,16 @@ async fn security_headers_win_over_the_routes_own_and_vary_adds_up() {
 }
 
 #[tokio::test]
-async fn a_body_is_capped_unless_the_route_allows_more() {
+async fn a_body_is_capped_whatever_the_route_allows_unless_the_guard_lets_more_through() {
     for (path, bytes, status) in [
         ("/api/size", 65_536, StatusCode::OK),
         ("/api/size", 65_537, StatusCode::PAYLOAD_TOO_LARGE),
-        ("/api/large", 65_537, StatusCode::OK),
-        ("/api/large", 200_001, StatusCode::PAYLOAD_TOO_LARGE),
+        ("/api/large", 65_536, StatusCode::OK),
+        ("/api/large", 65_537, StatusCode::PAYLOAD_TOO_LARGE),
+        ("/api/larger", 65_537, StatusCode::PAYLOAD_TOO_LARGE),
+        ("/api/translate", 1_048_576, StatusCode::OK),
+        ("/api/translate", 1_048_577, StatusCode::PAYLOAD_TOO_LARGE),
+        ("/api/upload", 25 << 20, StatusCode::OK),
     ] {
         let body = format!("\"{}\"", "a".repeat(bytes - 2));
         let answer = ask(Request::post(path).header(EDGE.0, EDGE.1), body).await;

@@ -9,6 +9,10 @@
 #   insert = ["id", "name"]
 #   update = ["name"]
 #   delete = true
+#   insert_if = "(name <> ''::text)"   # which rows; also delete_if, select_if, and update_if (before) with update_to (after)
+#
+# Without a condition a right is for all rows. A condition is written the way the server gives it back, or `--apply` refuses it and shows that
+# form: `--check` compares the two texts.
 #
 # `sequences` lists the serial columns' sequences an INSERT needs.
 
@@ -59,6 +63,38 @@ functions = [
   "threads_begun_with(text, timestamp without time zone)",
   "standing_of(uuid[])",
   "identity_decisions_of(uuid[])",
+  # What a signed-in person writes where the login has no right on the table (scripts/rust-login-own-writes.sql): the log of consents. It may add a
+  # person's own choice to the chain and nothing else, and read how the switch of the price alerts stands.
+  "own_price_alerts(text)",
+  "audit_chain_head()",
+  "audit_append_choice(timestamp without time zone, text, text, text, text, jsonb, text, text)",
+  # The language and the name a notice to another person is written with, whether one of two people has blocked the other, whether a person
+  # has one of the addresses asked about, and what a new message does to the two inboxes.
+  "language_of(uuid)",
+  "called_in_a_notice(uuid)",
+  "blocked_between(uuid, uuid)",
+  "has_one_of_the_addresses(uuid, text[])",
+  "touch_thread(text)",
+  # The first 140 letters of the newest message of a thread, for somebody who has written in it.
+  "newest_shown(uuid, text)",
+  # "Is typing": the function looks itself whether the person is in the thread (scripts/messaging-realtime.mjs).
+  "broadcast_typing(text, uuid)",
+  # A report: whether this person may, what they have reported before, what they report; and the appeal of who was reported.
+  "own_reporting(uuid)",
+  "own_reports_about(uuid, text, text, uuid, text, text[])",
+  "own_reports_about_words(uuid, text, text[])",
+  "open_reports_on(text)",
+  "reportable_review(text)",
+  "reportable_help_text(text, boolean)",
+  "report_to_appeal(text)",
+  "appeal_report(text, uuid, text, text)",
+  # Who calls with an API key, and what that key reads about its shop (scripts/rust-login-partner-keys.sql): the login has no right on the
+  # keys, the shop's number or the webhooks. A key is found by the hash of what the caller showed. `api_key_used` writes the one column that
+  # the shop's owner sees as "last used".
+  "api_key_caller(text)",
+  "api_key_used(text)",
+  "shop_of_key(text)",
+  "webhooks_of_key(text)",
   # Uploads (scripts/rust-login-uploads.sql): a new photo goes on the list of files to delete, and off it when the visitor is told of it. No
   # right on that list itself.
   # The rest of what an upload asks is above: the counters, the shared table, Seller, Handle, desk_seller_ids(), people_with_address() and
@@ -125,6 +161,10 @@ select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "pr
   "identityMarkNotice", "engineCc", "salaryM"]
 # POST /api/listings/{id}/view adds one. No other column of a listing can be changed by this login.
 update = ["views"]
+
+# /api/v1/analytics/listings and the tool of the same name: how often each day a listing was seen and its seller contacted.
+[tables.ListingDailyStat]
+select = ["listingId", "day", "views", "leads"]
 
 [tables.Category]
 select = ["id", "slug", "name", "nameVi", "icon", "color"]
@@ -215,9 +255,65 @@ insert = ["session_id", "kind", "district", "band"]
 
 # Whether the caller has a chat about this listing (/api/track/outcome). No text of a chat.
 [tables.Conversation]
-select = ["id", "listingId", "sellerId", "buyerProfileId"]
+select = ["id", "listingId", "sellerId", "buyerProfileId",
+  # Group 5. The other side of a chat, for who may write in it; and the time that says that no newer message took the line in the inbox.
+  "sellerProfileId", "lastMessageAt"]
+# DELETE /api/conversations/{id} hides it from one side. DELETE …/messages/{mid} gives the inbox the line before.
+update = ["buyerDeletedAt", "sellerDeletedAt", "buyerUnread", "sellerUnread", "lastMessageText"]
 # --- end of the counters ---
 
+# --- What a signed-in person writes (group 5) ---
+# Each statement names the person of the session. No text of a notice, and no feedback, can be read.
+
+# POST /api/saved-listings: hearts set and taken back. Read: which of the ids are there, and how many, for the limit of 5,000.
+[tables.SavedListing]
+select = ["profileId", "listingId"]
+insert = ["profileId", "listingId", "createdAt"]
+delete = true
+
+# POST /api/notifications/read sets `read`. DELETE /api/notifications and /api/notifications/{id} take a notice away, but none of the two kinds that
+# say a person was already asked; `type` is read for that.
+[tables.Notification]
+# Added: the bell of an answered offer and of a report.
+select = ["id", "recipientId", "type", "read"]
+insert = ["id", "recipientId", "type", "title", "body", "actorName", "conversationId", "listingId", "url", "read", "createdAt"]
+insert_if = "(((type = 'offer'::text) AND (url IS NULL)) OR ((type = 'dispute'::text) AND (url ~ '^/disputes/[A-Za-z0-9_-]{1,64}$'::text)))"
+update = ["read"]
+delete = true
+delete_if = "(type <> ALL (ARRAY['trustpilot_invited'::text, 'job_apply_by_noticed'::text]))"
+
+# POST /api/feedback: only added. Reading it and closing it stay with Next.
+[tables.Feedback]
+insert = ["id", "kind", "message", "email", "profileId", "url", "userAgent", "status", "createdAt"]
+
+# POST /api/conversations/{id}/offer answers an open offer and writes a line about it. DELETE …/messages/{mid} takes a message back: the row
+# stays. A text cannot be changed, and be read only through newest_shown().
+[tables.Message]
+select = ["id", "conversationId", "senderProfileId", "kind", "offerAmount", "offerStatus", "deletedAt"]
+insert = ["id", "conversationId", "senderProfileId", "body", "kind", "createdAt"]
+insert_if = "((kind = 'text'::text) AND (\"offerAmount\" IS NULL) AND (\"offerStatus\" IS NULL) AND (\"metaJson\" IS NULL) AND (\"deletedAt\" IS NULL) AND (body ~ '^(✅ Đã chấp nhận · Offer accepted|❌ Đã từ chối · Offer declined)( — [0-9]{1,3}(,[0-9]{3})* đ)?$'::text))"
+update = ["offerStatus", "deletedAt"]
+update_if = "(((kind = 'offer'::text) AND (\"offerStatus\" = 'pending'::text)) OR ((kind = 'text'::text) AND (\"deletedAt\" IS NULL)))"
+update_to = "(((kind = 'offer'::text) AND (\"offerStatus\" = ANY (ARRAY['accepted'::text, 'declined'::text])) AND (\"deletedAt\" IS NULL)) OR ((kind = 'text'::text) AND (\"offerStatus\" IS NULL)))"
+
+# What others have set on a message goes with it.
+[tables.MessageReaction]
+select = ["messageId"]
+delete = true
+
+# POST /api/report. Reading goes through the functions above; `preScreen` is only its place in the queue.
+[tables.Report]
+select = ["id"]
+insert = ["id", "listingId", "conversationId", "reporterProfileId", "targetProfileId", "targetSellerId", "reason", "detail", "severity", "status", "evidenceUntil", "createdAt"]
+insert_if = "(status = 'open'::text)"
+update = ["preScreen"]
+update_if = "(status = 'open'::text)"
+update_to = "(status = 'open'::text)"
+
+# The first row of a report about a review or a help text says which.
+[tables.DisputeMessage]
+insert = ["id", "reportId", "senderRole", "body", "createdAt"]
+insert_if = "((\"senderRole\" = 'system'::text) AND (body ~ '^[[][[]reported (review|help-comment|help-post) [a-z0-9]{8,40}[]][]]'::text))"
 # --- The nightly jobs (group 7) ---
 # school-proof-retention, teacher-draft-retention: through functions, see above. warm-translations: Listing and Translation, as above. video-gc: Listing, and
 # the storage with a key of its own (scripts/rust-files-role.sql).

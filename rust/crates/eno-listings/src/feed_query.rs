@@ -52,19 +52,19 @@ use eno_core::category_id::{CategoryIds, category_where};
 use eno_core::cx::Cx;
 use eno_core::district_slug::DistrictDirectory;
 use eno_core::edition_scope::{EditionScope, RequestMemo, ScopeError};
-use eno_db::{DbError, DbTime};
+use eno_db::{Db, DbError, DbTime};
 use eno_trust::ugc_filter::ReviewGates;
 use js_compat::number::parse_int;
 use js_compat::text::{to_lower_case, trim, utf16_truncate};
 use js_compat::url::Query;
 use serde::Serialize;
 
-use crate::common_words::WordReads;
+use crate::common_words::{WordReads, suited};
 use crate::feed_window;
 use crate::job_pay_first::{JobsHeadError, PaidJobs, PaidJobsError};
 use crate::map_area::{MapAreas, map_area_width};
 use crate::model_pages::{MODEL_LINEAGE, model_spellings};
-use crate::serialize::{BadImages, serialize_listing_card};
+use crate::serialize::{BadImages, CARD_COLUMNS, SHELF_COLUMNS, serialize_listing_card};
 use memo::Memo;
 
 pub use listing_db::{ListingDb, RequestFeeds};
@@ -226,6 +226,20 @@ impl FeedFilters {
     pub fn without(&self, tags: &[Tag]) -> Vec<ListingWhere> {
         let kept = self.clauses.iter().filter(|c| !tags.contains(&c.tag));
         kept.map(|c| c.filter.clone()).collect()
+    }
+
+    /// The same filters, with the words read the way that suits how common they are ([`suited`]).
+    pub async fn suit_words(&mut self, db: &Db) {
+        let words = |c: &&mut Clause| c.tag == Tag::Text;
+        let asked = self
+            .clauses
+            .iter_mut()
+            .filter(words)
+            .map(|c| c.filter.clone());
+        let suited = suited(db, asked.collect()).await;
+        for (clause, filter) in self.clauses.iter_mut().filter(words).zip(suited) {
+            clause.filter = filter;
+        }
     }
 }
 
@@ -529,6 +543,16 @@ impl fmt::Debug for Feeds {
 impl Feeds {
     #[must_use]
     pub fn new(cx: &Cx, edition: EditionScope) -> Self {
+        Self::reading(cx, edition, CARD_COLUMNS)
+    }
+
+    /// For a surface that shows no teacher, whose login need not read the mark of a checked identity.
+    #[must_use]
+    pub fn without_teachers(cx: &Cx, edition: EditionScope) -> Self {
+        Self::reading(cx, edition, SHELF_COLUMNS)
+    }
+
+    fn reading(cx: &Cx, edition: EditionScope, cards: &'static str) -> Self {
         let gates = cx.config.get("NEXT_PUBLIC_APP_REVIEW_GATES");
         Self(Arc::new(Inner {
             gates: ReviewGates::parse(gates.unwrap_or_default()),
@@ -539,6 +563,7 @@ impl Feeds {
                 db: cx.db.clone(),
                 edition,
                 words: WordReads::new(cx.db.clone()),
+                cards,
             },
             map_areas: MapAreas::new(cx.db.clone()),
             counts: Memo::default(),

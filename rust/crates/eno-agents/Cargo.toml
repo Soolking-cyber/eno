@@ -43,3 +43,4 @@ uuid = { version = "1", features = ["serde"] }
 
 [dev-dependencies]
 eno-photos = { path = "../eno-photos" }
+tokio = { version = "1.55.0", features = ["test-util"] }
