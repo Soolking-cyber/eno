@@ -4,7 +4,7 @@ import { kv } from '@/lib/ratelimit'
 import { logWarn } from '@/lib/log'
 import { isStaffProfile } from '@/lib/user-blocks'
 import { SITE_NAME } from '@/lib/edition'
-import { SESSION_MINUTES } from './config'
+import { STAFF_SESSION_MINUTES } from './config'
 
 /**
  * THE GUIDE'S OWN EARS (owner, 2026-12-29: "replace eno apps assistant stt with it", then "open it for the admin account
@@ -46,7 +46,7 @@ export async function ownEars(session: { id: string; deadline: number }, profile
   if (!cfg) return null
   try {
     if (!(await isStaffProfile(profileId))) return null
-    if ((await kv.set(`concierge:ears:${session.id}`, 1, { nx: true, ex: SESSION_MINUTES * 60 + 60 })) !== 'OK') return null
+    if ((await kv.set(`concierge:ears:${session.id}`, 1, { nx: true, ex: STAFF_SESSION_MINUTES * 60 + 60 })) !== 'OK') return null
     const well = await fetch(`${cfg.url}/health`, { signal: AbortSignal.timeout(HEALTH_WAIT_MS), cache: 'no-store' })
     const free = well.ok ? ((await well.json()) as { free?: unknown }).free : 0
     if (typeof free !== 'number' || free < 1) { logWarn('[concierge] own ears are busy or not well: Soniox', { status: well.status }); return null }

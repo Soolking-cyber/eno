@@ -26,6 +26,7 @@ vi.mock('next/navigation', () => ({ usePathname: () => nav.path, useRouter: () =
 const { LanguageProvider } = await import('@/context/language-context')
 const { ConciergeHost } = await import('./concierge-host')
 const { askForHelp, openConcierge, setConciergeAvailable } = await import('@/lib/concierge/client')
+const { buildOf, guideAgain, watchWriting, writingDone } = await import('@/lib/concierge/stale-page')
 const { forgetAiConsentMemory, registerAiConsentAsker, setAiConsentAccount, writeAiConsent } = await import('@/lib/ai-consent')
 
 const BROWSER = 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Mobile Safari/537.36'
@@ -349,5 +350,75 @@ describe('`?guide=1`: the link that opens the guide', () => {
     await settle()
     expect(windowOpen()).toBe(false)
     expect(window.location.search).not.toContain('guide=')
+  })
+})
+
+describe('a page from before the last deploy (stale-page.ts)', () => {
+  const page = (id: string) => { const d = document.implementation.createHTMLDocument(''); const s = d.createElement('script'); s.textContent = `self.__next_f.push([1,"0:{\\"P\\":null,\\"b\\":\\"${id}\\"}\\n"])`; d.body.append(s); return d }
+  const NEW = '9fz3AFDObsPRamJ1Gsvn_', OLD = 'k2z3AFDObsPRamJ1Gsv-x'
+  const load = async (id: string) => {
+    const f = document.querySelector('iframe[data-concierge-window]') as HTMLIFrameElement
+    Object.defineProperty(f, 'contentDocument', { value: page(id), configurable: true })
+    await act(async () => { f.dispatchEvent(new Event('load')) })
+  }
+  let mine: HTMLScriptElement
+  beforeEach(() => { window.sessionStorage.clear(); mine = document.importNode(page(OLD).scripts[0]!, true); mine.type = 'text/plain'; document.body.append(mine) })
+  afterEach(() => mine.remove())
+
+  it('reads the build; one it cannot read is nobody’s fault', () => {
+    expect(buildOf(page(NEW))).toBe(NEW)
+    const reload = vi.spyOn(guideAgain, 'reload').mockImplementation(() => {})
+    for (const [a, b] of [[page(NEW), page(NEW)], [page(NEW), null], [document.implementation.createHTMLDocument(''), page(NEW)]] as const) expect(guideAgain.check(a, b)).toBe(false)
+    expect(reload).not.toHaveBeenCalled()
+  })
+  it('the window on an old page loads the page again, once for each build; on a current one it does not', async () => {
+    ua(BROWSER)
+    const reload = vi.spyOn(guideAgain, 'reload').mockImplementation(() => {})
+    mount(); setConciergeAvailable(true)
+    await act(async () => { openConcierge() })
+    await load(OLD)
+    expect(reload).not.toHaveBeenCalled()
+    await load(NEW)
+    await load(NEW)
+    expect(reload).toHaveBeenCalledTimes(1)
+    await load('zzz3AFDObsPRamJ1Gsvn_')
+    expect(reload).toHaveBeenCalledTimes(2)
+  })
+  it('⛔ never over something the person wrote or picked; a search, or a field that came filled, is not that', () => {
+    const reload = vi.spyOn(guideAgain, 'reload').mockImplementation(() => {})
+    const box = document.createElement('div')
+    box.innerHTML = '<form role="search"><input id="q"></form><input id="t" value="came filled"><select id="s"><option>a</option></select>'
+    document.body.append(box)
+    const stop = watchWriting(document), fire = (id: string, type: string) => document.getElementById(id)!.dispatchEvent(new Event(type, { bubbles: true }))
+    fire('q', 'input')
+    expect(guideAgain.check(page(OLD), page(NEW), '/')).toBe(true)
+    window.sessionStorage.clear(); reload.mockClear()
+    for (const [id, type] of [['t', 'input'], ['s', 'change']] as const) {
+      fire(id, type)
+      expect(guideAgain.check(page(OLD), page(NEW), '/')).toBe(false)
+      writingDone()
+    }
+    expect(guideAgain.check(page(OLD), page(NEW), '/vi/dashboard/account')).toBe(false)
+    const started = page(NEW); started.documentElement.setAttribute('data-guide-started', '')
+    expect(guideAgain.check(page(OLD), started, '/')).toBe(false)
+    expect(reload).not.toHaveBeenCalled()
+    stop(); box.remove()
+  })
+  it('a move that loads a new document in the middle of a talk brings the guide back; a soft one leaves nothing behind', () => {
+    guideAgain.moving()
+    expect(guideAgain.take()).toBe(true)
+    vi.useFakeTimers()
+    guideAgain.moving(); vi.advanceTimersByTime(9_000)
+    expect(guideAgain.take()).toBe(false)
+    vi.useRealTimers()
+  })
+  it('the page loaded for the guide opens it by itself', async () => {
+    ua(BROWSER)
+    vi.spyOn(guideAgain, 'reload').mockImplementation(() => {})
+    expect(guideAgain.check(page(OLD), page(NEW))).toBe(true)
+    mount()
+    await act(async () => { await Promise.resolve() })
+    await vi.waitFor(() => expect(windowOpen()).toBe(true))
+    expect(guideAgain.take()).toBe(false)
   })
 })

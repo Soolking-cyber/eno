@@ -13,6 +13,7 @@ import { isNativeAppClient, isNativeVoiceClient } from '@/lib/app-review-gates'
 import { subscribeAiConsent } from '@/lib/ai-consent'
 import { CONCIERGE_FRAME_ATTR } from '@/lib/concierge/frame-head'
 import { IS_SERVICES } from '@/lib/edition'
+import { guideAgain, watchWriting, writingDone } from '@/lib/concierge/stale-page'
 import { clearanceStyle, useConsentClearance } from '@/lib/consent-clearance'
 import {
   CONCIERGE_ASK_EVENT, CONCIERGE_FRAME_PATH, CONCIERGE_OPEN_EVENT, areaForGo, conciergeAvailable, dropGuideLink, guideLinkAsked,
@@ -149,6 +150,27 @@ export function ConciergeHost() {
     openConcierge()
   }, [loading, path, userId, identityLoaded, accountType, mayOpen, openSignIn, tr])
 
+  // Loaded again for the guide (stale-page.ts): it opens by itself as soon as this account's answer is known.
+  /** Until when that opening may still come: a late answer opens nothing. */
+  const again = useRef(0)
+  useEffect(() => { if (guideAgain.take()) again.current = Date.now() + 15_000; return watchWriting(document) }, [])
+  // Closed by hand or by a goodbye: nothing brings it back (a document that goes away runs no cleanup).
+  useEffect(() => { if (open) return () => guideAgain.moved() }, [open])
+  const lastPath = useRef(path)
+  useEffect(() => { if (lastPath.current !== path) { lastPath.current = path; writingDone() } }, [path])
+  useEffect(() => {
+    if (Date.now() > again.current || !userId) return
+    if (!conciergeAvailable()) { window.dispatchEvent(new Event(CONCIERGE_ASK_EVENT)); return }
+    again.current = 0
+    openConcierge()
+  }, [userId, mayOpen])
+  /** The window is up. A page of an older build is loaded again now, before anything is said. */
+  const onFrame = () => {
+    setSpeaking(false)
+    // No Start tap on a window that is about to go.
+    if (guideAgain.check(document, frame.current?.contentDocument) && frame.current) frame.current.style.pointerEvents = 'none'
+  }
+
   /**
    * ⛔ IN THE APPS, THE WINDOW NEVER OUTLIVES THE PERSON'S YES OR THE APP'S FOREGROUND (owner, 2026-10-29). The voice guide's
    * answer turned off in Settings (another tab or this one) closes it at once, microphone and all. So does the app going to
@@ -211,6 +233,7 @@ export function ConciergeHost() {
       window.dispatchEvent(new CustomEvent('eno:apply-url', { detail: { url: `${u.pathname}${u.search}` } }))
       return
     }
+    guideAgain.moving()
     router.push(`${u.pathname}${u.search}`)
   }, [router])
 
@@ -262,7 +285,7 @@ export function ConciergeHost() {
           <DialogPrimitive.Title className="sr-only">{name}</DialogPrimitive.Title>
           {/* A frame that (re)loads starts quiet: an unload with no goodbye never leaves the edge lit (commit review). */}
           {/* data-clarity-mask: Microsoft Clarity can read a same-origin frame from this page; the guide's words stay hidden (src/lib/clarity.ts). */}
-          <iframe ref={frame} src={CONCIERGE_FRAME_PATH} title={name} allow="microphone; autoplay" data-clarity-mask="true" className="size-full border-0" onLoad={() => setSpeaking(false)} {...{ [CONCIERGE_FRAME_ATTR]: '' }} />
+          <iframe ref={frame} src={CONCIERGE_FRAME_PATH} title={name} allow="microphone; autoplay" data-clarity-mask="true" className="size-full border-0" onLoad={onFrame} {...{ [CONCIERGE_FRAME_ATTR]: '' }} />
           <DialogPrimitive.Close
             render={<CloseButton size="sm" variant="overlay" label={tr('Close the guide', 'Đóng trợ lý')} className="absolute right-2 top-2" />}
           />

@@ -43,7 +43,7 @@ vi.mock('@/lib/log', () => ({ logError: h.logError }))
 vi.mock('@/lib/edition', () => ({ get IS_SERVICES() { return h.services } }))
 
 import {
-  DAILY_SECONDS, MIN_CHARGE_SECONDS, MIN_SESSION_SECONDS, MODE_KEY, SESSION_MINUTES, SITE_SESSIONS_PER_DAY, VOICE_GUIDE_IN_PRIVACY, conciergeOpenFor, endSession, liveSession, readConciergeMode,
+  DAILY_SECONDS, MIN_CHARGE_SECONDS, MIN_SESSION_SECONDS, MODE_KEY, SESSION_MINUTES, SITE_SESSIONS_PER_DAY, STAFF_SESSION_MINUTES, VOICE_GUIDE_IN_PRIVACY, conciergeOpenFor, endSession, liveSession, readConciergeMode,
   rememberOffer, resetConciergeModeCache, startSession, takeOffer,
 } from './config'
 
@@ -217,11 +217,11 @@ const hold = (id: string) => (h.store.get(`concierge:live:${id}`) as { id: strin
 const secondsKey = (id: string, day = '2026-10-27') => `concierge:seconds:${day}:${id}`
 
 describe('startSession — the eno team: no day counter (owner, 2026-10-28: "unlimited for admin")', () => {
-  it('a session of 15 minutes, stored with a TTL past its end — and no counter is touched', async () => {
-    expect(SESSION_MINUTES).toBe(15)
+  it('a session of an hour, stored with a TTL past its end — and no counter is touched', async () => {
+    expect([SESSION_MINUTES, STAFF_SESSION_MINUTES]).toEqual([15, 60])
     const s = await startSession('staff-1', T)
-    expect(s).toEqual({ id: expect.stringMatching(/^[A-Za-z0-9_-]{22}$/), profileId: 'staff-1', deadline: T + 15 * 60_000, startedAt: T })
-    expect(h.kv.set).toHaveBeenCalledWith(`concierge:session:${s!.id}`, s, { ex: 15 * 60 + 60 })
+    expect(s).toEqual({ id: expect.stringMatching(/^[A-Za-z0-9_-]{22}$/), profileId: 'staff-1', deadline: T + 60 * 60_000, startedAt: T })
+    expect(h.kv.set).toHaveBeenCalledWith(`concierge:session:${s!.id}`, s, { ex: 60 * 60 + 60 })
     expect(h.kv.incrby).not.toHaveBeenCalled()
   })
 

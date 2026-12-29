@@ -81,9 +81,11 @@ export async function conciergeOpenFor(profileId: string, opts: { ua: string | n
  * idle included) cannot outlive it. A new session, or the face reconnecting after the idle pause, needs a tap.
  */
 export const SESSION_MINUTES = 15
+/** The eno team's (owner, 2026-12-29: "should be persistent till i say bye"): an hour, then a new tap. */
+export const STAFF_SESSION_MINUTES = 60
 /**
  * WHO MAY TALK HOW LONG (owner, 2026-10-28: "unlimited for admin and 10 minutes per user per day"):
- *   · the eno team (isStaffProfile — ADMIN_EMAILS): no day counter at all; a session still ends at SESSION_MINUTES and a
+ *   · the eno team (isStaffProfile — ADMIN_EMAILS): no day counter at all; a session still ends at STAFF_SESSION_MINUTES and a
  *     new tap starts another;
  *   · everyone else: DAILY_SECONDS of live session a Vietnam day, ONE SESSION AT A TIME (an atomic hold per account,
  *     `concierge:live:<id>` — commit review: a second tab, or a start racing midnight, can never run beside the first).
@@ -164,8 +166,8 @@ export async function startSession(profileId: string, now = Date.now(), out: { c
   const id = randomBytes(16).toString('base64url')
   // ⛔ An unreadable staff check is NOT staff: the account gets the everyone-else limits (fail closed).
   if (await isStaffProfile(profileId).catch(() => false)) {
-    const s: ConciergeSession = { id, profileId, deadline: now + SESSION_MINUTES * 60_000, startedAt: now }
-    await kv.set(sessionKey(id), s, { ex: SESSION_MINUTES * 60 + 60 })
+    const s: ConciergeSession = { id, profileId, deadline: now + STAFF_SESSION_MINUTES * 60_000, startedAt: now }
+    await kv.set(sessionKey(id), s, { ex: STAFF_SESSION_MINUTES * 60 + 60 })
     return s
   }
   // The day the time comes out of, and how long is left of it: a start in its last seconds counts on the next day.
