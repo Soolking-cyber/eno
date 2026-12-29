@@ -427,32 +427,32 @@ async fn server() -> (String, Arc<Mutex<Vec<String>>>) {
 struct AnyPhoto;
 
 impl Grey for AnyPhoto {
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         Ok((0..72).collect())
     }
 }
 
 impl media::Pixels for AnyPhoto {
-    async fn on_white(&self, photo: &[u8], _: u32) -> Result<media::Normalized, String> {
+    async fn on_white(&self, photo: &[u8], _: u32) -> Result<media::Normalized, PhotoError> {
         Ok(media::Normalized {
             png: photo.to_vec(),
             width: 900,
             height: 600,
         })
     }
-    async fn grey(&self, _: &[u8], _: media::Region) -> Result<Vec<u8>, String> {
+    async fn grey(&self, _: &[u8], _: media::Region) -> Result<Vec<u8>, PhotoError> {
         Ok(vec![0; 16])
     }
-    async fn webp(&self, png: &[u8], _: u8) -> Result<Vec<u8>, String> {
+    async fn webp(&self, png: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
         Ok(png.to_vec())
     }
-    async fn small_webp(&self, photo: &[u8], _: u32, _: u8) -> Result<Vec<u8>, String> {
+    async fn small_webp(&self, photo: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
         Ok(photo.to_vec())
     }
 }
 
 impl ai_moderation::Pixels for AnyPhoto {
-    async fn thumbnail(&self, photo: &[u8]) -> Result<Vec<u8>, String> {
+    async fn thumbnail(&self, photo: &[u8]) -> Result<Vec<u8>, PhotoError> {
         Ok(photo.to_vec())
     }
 }

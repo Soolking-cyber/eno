@@ -1,6 +1,6 @@
 //! What a signed-in person reads about themselves: the bell, the inbox and its number, the account, the dashboard, the saved listings. And the
-//! first of what they write: saving a listing, the bell, the price alerts, a word to eno, the choice in the cookie card, in a chat all but its
-//! messages, a report.
+//! first of what they write: saving a listing, the bell, the price alerts, a word to eno, the choice in the cookie card, a chat but
+//! not its beginning, a report.
 //!
 //! A session stays with Next: who asks is said by `eno_session::admin::Caller`, once for each request. Of a person nothing stays in memory
 //! but that the session was still on, for half a minute, and every answer names itself private. What a write sets off on a person's devices
@@ -104,8 +104,10 @@ impl OwnReads {
             consent, dashboard, feedback, me, notifications, notifications_id, notifications_read,
         };
         use eno_chat::routes::{
-            conversations, conversations_id, conversations_id_messages_mid, conversations_id_offer,
-            conversations_id_typing, conversations_unread, report, report_appeal,
+            conversations, conversations_id, conversations_id_messages,
+            conversations_id_messages_mid, conversations_id_offer, conversations_id_typing,
+            conversations_unread, messages_id_reactions, report, report_appeal,
+            reports_id_supplement,
         };
         use eno_listings::routes::{saved_listings, saved_listings_price_alerts};
 
@@ -136,11 +138,14 @@ impl OwnReads {
             .merge(saved_listings_price_alerts::routes())
             .merge(feedback::posts())
             .merge(conversations_id::deletes())
+            .merge(conversations_id_messages::routes())
             .merge(conversations_id_messages_mid::routes())
+            .merge(messages_id_reactions::routes())
             .merge(conversations_id_offer::routes())
             .merge(conversations_id_typing::routes())
             .merge(report::routes())
             .merge(report_appeal::routes())
+            .merge(reports_id_supplement::routes())
             .merge(consent)
             .layer(map_response(kept_by_nobody))
             .with_state(cx)

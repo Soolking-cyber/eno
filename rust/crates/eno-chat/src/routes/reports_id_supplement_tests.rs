@@ -148,8 +148,11 @@ fn the_reported_side_reads_only_what_was_filed() {
     };
     let more = more.addition(1_798_189_559_999).unwrap();
     for (filed, reads) in [(None, None), (Some(""), None), (Some("old"), Some("old"))] {
-        let once = joined(filed, &more).unwrap();
-        let twice = joined(Some(&once), &more).unwrap();
+        let joined = |filed: &str| format!("{filed}\n\n{more}");
+        let once = filed
+            .filter(|filed| !filed.is_empty())
+            .map_or_else(|| more.clone(), joined);
+        let twice = joined(&once);
         assert_eq!((theirs(&once), theirs(&twice)), (reads, reads));
     }
 }
@@ -380,20 +383,20 @@ async fn answers_and_rows_as_typescript() {
     assert!(steps > 300);
 }
 
-/// TypeScript names no limit (decision 25).
+/// 64 KB, as every route here.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn a_long_body() {
     let (url, mut owner) = database().await;
     let cx = cx(&url, &auth_server());
     run(&mut owner, BASE).await;
-    for (size, text) in [
-        (10 << 20, r#"{"error":"missing_fields"}"#),
-        ((10 << 20) + 1, r#"{"error":"bad_request"}"#),
+    for (size, status, text) in [
+        (65_536, 400, r#"{"error":"missing_fields"}"#),
+        (65_537, 413, r#"{"error":"payload_too_large"}"#),
     ] {
         let body = [b"{}", &vec![b' '; size - 2][..]].concat();
         let got = ask(&cx, request("r2", Some(P), body)).await;
-        assert_eq!(got, (400, text.to_owned()), "{size}");
+        assert_eq!(got, (status, text.to_owned()), "{size}");
     }
 }
 

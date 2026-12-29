@@ -477,7 +477,7 @@ const WRITES: [&str; 12] = [
 ];
 
 /// What a signed-in person writes: the methods of the address, one that writes, and what a guest reads.
-const OWN_WRITES: [(&str, &str, &str, u16); 13] = [
+const OWN_WRITES: [(&str, &str, &str, u16); 16] = [
     (
         "/api/saved-listings",
         "GET, HEAD, OPTIONS, POST",
@@ -522,6 +522,14 @@ const OWN_WRITES: [(&str, &str, &str, u16); 13] = [
         401,
     ),
     ("/api/report", "OPTIONS, POST", "POST", 401),
+    (
+        "/api/conversations/{id}/messages",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    ("/api/messages/{id}/reactions", "OPTIONS, POST", "POST", 401),
+    ("/api/reports/{id}/supplement", "OPTIONS, POST", "POST", 401),
     ("/api/report/appeal", "OPTIONS, POST", "POST", 401),
 ];
 

@@ -15,7 +15,7 @@ impl Bridge {
     /// Next refused it, or gave no answer. For the log.
     pub async fn push(&self, to: Uuid, push: Value, delivery: Value) -> Result<(), BridgeError> {
         let body = json!({ "to": to, "push": push, "delivery": delivery });
-        self.hand_over(body).await
+        self.hand_over("push", body).await
     }
 
     /// Asks Next to set the number on the icon of this person's iPhones.
@@ -23,11 +23,30 @@ impl Bridge {
     /// # Errors
     /// As [`Bridge::push`].
     pub async fn sync_badge(&self, to: Uuid) -> Result<(), BridgeError> {
-        self.hand_over(json!({ "to": to })).await
+        self.hand_over("push", json!({ "to": to })).await
     }
 
-    async fn hand_over(&self, body: Value) -> Result<(), BridgeError> {
-        let call = Call::post(format!("{}/api/internal/push", self.base))
+    /// Tells Next of a message just saved, once and after the commit: the shop's welcome, the teacher's bell and the way back to WhatsApp are
+    /// its work. `before`: the time of the thread's last message until then, as TypeScript writes it.
+    ///
+    /// # Errors
+    /// As [`Bridge::push`].
+    pub async fn message_sent(&self, message: &str, before: &str) -> Result<(), BridgeError> {
+        self.hand_over("chat", json!({ "sent": message, "before": before }))
+            .await
+    }
+
+    /// Tells Next that an offer on a fixed price was refused. It counts them, and has done so when this returns.
+    ///
+    /// # Errors
+    /// As [`Bridge::push`].
+    pub async fn fixed_price_offer(&self, buyer: Uuid) -> Result<(), BridgeError> {
+        self.hand_over("chat", json!({ "fixedPriceOfferBy": buyer }))
+            .await
+    }
+
+    async fn hand_over(&self, door: &str, body: Value) -> Result<(), BridgeError> {
+        let call = Call::post(format!("{}/api/internal/{door}", self.base))
             .body("application/json", body.to_string())
             .secret(SECRET, &self.secret)
             .redirects(Redirects::HandBack);

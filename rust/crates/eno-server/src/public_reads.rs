@@ -92,6 +92,8 @@ impl Settings {
         }
         let scope = EditionScope::new(db.clone(), &edition);
         let facts = SiteFactsCache::new(db.clone(), scope.clone());
+        // The documentation tools read the same counts as /llms.txt.
+        share_site_facts(facts.clone());
         let cx = Cx {
             db: db.clone(),
             fetch: Fetch::public()?,

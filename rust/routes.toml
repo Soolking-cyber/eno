@@ -556,13 +556,37 @@ on = false
 methods = ["POST"]
 paths = ["/api/report/appeal"]
 
-# Yes or no to an offer. An offer is made by a message, which stays with Next; both take the same lock in the database.
+# Yes or no to an offer. An offer is made by a message; both take the same lock in the database.
 [[group]]
 name = "offer-answer"
 owner = "group-5"
 on = false
 methods = ["POST"]
 paths = ["/api/conversations/{id}/offer"]
+
+# A message or an offer: the heart of the chat. What follows it (the bell of an offer here; pushes, the shop's welcome, the teacher's bell and the
+# way back to WhatsApp in Next) needs Next with /api/internal/chat. This group and the next two need scripts/rust-login-chat-writes.sql.
+[[group]]
+name = "message-send"
+owner = "group-5b"
+on = false
+methods = ["POST"]
+paths = ["/api/conversations/{id}/messages"]
+
+[[group]]
+name = "reactions"
+owner = "group-5b"
+on = false
+methods = ["POST"]
+paths = ["/api/messages/{id}/reactions"]
+
+# More words and pictures from who filed a report that is still open.
+[[group]]
+name = "report-supplement"
+owner = "group-5b"
+on = false
+methods = ["POST"]
+paths = ["/api/reports/{id}/supplement"]
 
 # --- Uploads: they write files, and a visitor waits for each. ---
 # No probe: there is no GET, and `on` asks with a write the guard refuses. In the container only with the settings of

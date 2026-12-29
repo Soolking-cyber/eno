@@ -412,6 +412,7 @@ const files: Record<string, unknown> = {
   'mcp-shop-tools.json': await mcpShopTools(),
   ...await tables(),
   'rever-buildings.json': (await import('../../src/generated/rever-buildings')).REVER_BUILDINGS,
+  'delete-hold-copy.json': (await import('../../src/lib/delete-hold-copy')).DELETE_HOLD_COPY,
   'mt-words.json': mtWordsData,
   'sources.json': sources(),
 }
@@ -463,7 +464,7 @@ const READS: Record<string, string[]> = {
   'dashboard': ['dispute-copy.json', 'i18n.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   // What a signed-in person writes.
   'saved-listings-write': [], 'notifications-read': [], 'notifications-delete': [], 'feedback': [], 'price-alerts': [], 'consent': [],
-  'typing': [], 'conversation-hide': [], 'message-unsend': [], 'offer-answer': [],
+  'typing': [], 'conversation-hide': [], 'message-unsend': [], 'offer-answer': [], 'message-send': [], 'reactions': ['small-lists.json'], 'report-supplement': [],
   'report': ['dispute-copy.json', 'reported-content.json', 'i18n.json'], 'report-appeal': ['dispute-copy.json'],
   // Uploads.
   'upload': [], 'upload-video': [],

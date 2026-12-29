@@ -810,6 +810,9 @@ pub struct SendOpts {
     pub offer_amount: Option<f64>,
     /// The message this one answers. One of another thread, or one taken back, is left out without an error.
     pub reply_to_id: Option<String>,
+    /// The sender's own session, which the sign-in server still has. With it a text or an offer goes through `public.send_message`: the
+    /// service's login may write no other words in a person's name.
+    pub session: Option<Uuid>,
 }
 
 /// Nothing was written.
@@ -817,6 +820,11 @@ pub struct SendOpts {
 pub enum SendRefusal {
     /// A NUL in the text, which no row can hold (decision 27).
     BodyNul,
+    /// The sender's session has ended since the route looked.
+    NoSession,
+    /// Not in this thread, or one of the two has blocked the other since the route looked.
+    NotInThread,
+    Blocked,
     DealLineAuthor,
     DealLineBody,
     PartnerWelcomeAuthor,
@@ -844,6 +852,9 @@ impl SendRefusal {
     pub const fn code(self) -> &'static str {
         match self {
             Self::BodyNul => "message_body_nul",
+            Self::NoSession => "no_session",
+            Self::NotInThread => "forbidden",
+            Self::Blocked => "blocked",
             Self::DealLineAuthor => "deal_line_author_forbidden",
             Self::DealLineBody => "deal_line_body_invalid",
             Self::PartnerWelcomeAuthor => "partner_welcome_author_forbidden",
@@ -974,6 +985,7 @@ struct Draft {
     offer_amount: Option<f64>,
     meta_json: Option<String>,
     reply_to_id: Option<String>,
+    session: Option<Uuid>,
     /// A card's time and line in the inbox. A text has its own.
     at: DbTime,
     preview: String,
@@ -994,6 +1006,7 @@ impl Draft {
             offer_amount: None,
             meta_json: None,
             reply_to_id: None,
+            session: None,
             at: DbTime::now(),
             preview: String::new(),
             buyer_unread: i32::from(!from_buyer),
@@ -1089,18 +1102,83 @@ impl Draft {
         Ok(serialize_message(&row, self.sender))
     }
 
+    /// The offers before, the message and its thread in one.
+    async fn say(
+        &self,
+        conn: &mut PgConnection,
+        session: Uuid,
+    ) -> Result<SerializedMessage, SendError> {
+        let id = cuid();
+        let is_offer = self.kind == PlainKind::Offer.as_str();
+        let said: Said = sqlx::query_as(
+            "SELECT refused, at, quoted, words, sender, deleted FROM public.send_message($1, $2, $3, $4, $5, $6, $7, $8)",
+        )
+        .bind(&id)
+        .bind(&self.conversation_id)
+        .bind(self.sender)
+        .bind(session)
+        .bind(&self.body)
+        .bind(is_offer)
+        .bind(self.offer_amount)
+        .bind(&self.reply_to_id)
+        .fetch_one(conn)
+        .await
+        .map_err(DbError::from)?;
+        let at = match (said.refused.as_deref(), said.at) {
+            (None, Some(at)) => at,
+            (Some("no_session"), _) => return Err(SendRefusal::NoSession.into()),
+            (Some("blocked"), _) => return Err(SendRefusal::Blocked.into()),
+            _ => return Err(SendRefusal::NotInThread.into()),
+        };
+        let quoted = said.quoted.zip(said.sender);
+        let row = MessageRow {
+            id,
+            sender_profile_id: self.sender,
+            body: self.body.clone(),
+            created_at: at,
+            kind: self.kind.to_owned(),
+            offer_amount: self.offer_amount,
+            offer_status: is_offer.then(|| "pending".to_owned()),
+            meta_json: None,
+            deleted_at: None,
+            reactions: Vec::new(),
+            reply_to: quoted.map(|(id, sender_profile_id)| QuotedRow {
+                id,
+                body: said.words.unwrap_or_default(),
+                sender_profile_id,
+                deleted_at: said.deleted,
+            }),
+        };
+        Ok(serialize_message(&row, self.sender))
+    }
+
     /// Message first, thread second: the order of everything without a card. What the thread shows of it is read from the message itself.
-    async fn post(&self, conn: &mut PgConnection) -> Result<SerializedMessage, DbError> {
+    async fn post(&self, conn: &mut PgConnection) -> Result<SerializedMessage, SendError> {
+        if let Some(session) = self.session {
+            return self.say(conn, session).await;
+        }
         let sent = self.insert(conn).await?;
         let touched: bool = sqlx::query_scalar("SELECT public.touch_thread($1)")
             .bind(&sent.id)
             .fetch_one(conn)
-            .await?;
+            .await
+            .map_err(DbError::from)?;
         if !touched {
-            return Err(sqlx::Error::RowNotFound.into());
+            return Err(DbError::from(sqlx::Error::RowNotFound).into());
         }
         Ok(sent)
     }
+}
+
+/// What `public.send_message` says: why not, or when, and the message that was answered.
+#[derive(sqlx::FromRow)]
+struct Said {
+    refused: Option<String>,
+    at: Option<DbTime>,
+    quoted: Option<String>,
+    words: Option<String>,
+    sender: Option<Uuid>,
+    deleted: Option<DbTime>,
 }
 
 /// Sends a message without a card. Goes on to its end when the visitor leaves.
@@ -1176,6 +1254,9 @@ where
     let is_offer = opts.kind == PlainKind::Offer;
     let mut draft = Draft::new(convo, sender, opts.kind.as_str(), text);
     draft.reply_to_id = reply_to_id;
+    draft.session = opts
+        .session
+        .filter(|_| is_offer || opts.kind == PlainKind::Text);
     draft.offer_amount = opts.offer_amount.filter(|_| is_offer);
     let sent = db
         .transaction_with(tx, move |tx| {
@@ -1184,7 +1265,9 @@ where
                 if is_offer {
                     // One offer after the other: of two at the same moment, each would counter only what it can see.
                     tx.lock(&offers_lock(&draft.conversation_id)).await?;
-                    counter_open_offers(tx, &draft.conversation_id).await?;
+                    if draft.session.is_none() {
+                        counter_open_offers(tx, &draft.conversation_id).await?;
+                    }
                 }
                 Ok::<_, E>(draft.post(tx).await?)
             })
@@ -1265,7 +1348,7 @@ pub async fn insert_text_message(
         return Err(SendRefusal::BodyNul.into());
     }
     let draft = Draft::new(convo, sender, PlainKind::Text.as_str(), text);
-    Ok(draft.post(tx).await?)
+    draft.post(tx).await
 }
 
 /// Puts an offer's line into the bell of `to` and makes the push from it. The bell keeps both languages and English grouping, because the

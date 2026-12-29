@@ -22,14 +22,12 @@ use eno_core::{
     review_seat_listings::{SeatOpts, review_seat_meets_teacher},
     supabase_server_fetch::SupabaseHttp,
 };
-use eno_db::{BoxFuture, Db, DbError, DbTime, cuid};
+use eno_db::{Db, DbError, DbTime, cuid};
 use eno_guard::{
     ApiError, ClientIp, JSON_BODY_CAP, Json, Limit, code, enforce, exports, read_json_within,
 };
-use eno_session::admin::{Caller, PhoneCredit, put_set_cookies};
-use eno_trust::{
-    reactions::is_reaction_emoji, trust::record_phone_verified, user_blocks::is_blocked_between,
-};
+use eno_session::admin::{Caller, put_set_cookies};
+use eno_trust::{reactions::is_reaction_emoji, user_blocks::is_blocked_between};
 use js_compat::order::{Collation, LocaleOrder};
 use serde::Serialize;
 use uuid::Uuid;
@@ -55,7 +53,6 @@ pub fn routes() -> Router<Cx> {
         let Some(session) = session(&cx, &sign_in, &request) else {
             return ApiError::internal().into_response();
         };
-        let session = session.with_credit(Arc::new(Credit(cx.db.clone())));
         let path = request.uri().path().to_owned();
         let done = answer(&cx, &session, id, request).await;
         finish(&session, &path, done)
@@ -95,24 +92,15 @@ pub(super) fn finish<T: Serialize>(
     answer
 }
 
-/// What a phone confirmed after the account was made adds to its trust.
-struct Credit(Db);
-
-impl PhoneCredit for Credit {
-    fn record_phone_verified(&self, profile: Uuid) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move { record_phone_verified(&self.0, profile).await.map(drop) })
-    }
-}
-
 async fn answer(
     cx: &Cx,
     session: &Caller,
     id: String,
     request: Request,
 ) -> Result<Reactions, Refusal> {
-    let profile = session.profile().await.map_err(Refusal::Failed)?;
-    let me = profile.ok_or(ApiError::auth_required())?;
-    enforce(&cx.db, &LIMIT, &me.id.to_string()).await?;
+    let account = session.account().await.map_err(Refusal::Failed)?;
+    let me = account.ok_or(ApiError::auth_required())?.id;
+    enforce(&cx.db, &LIMIT, &me.to_string()).await?;
     let body = read_json_within(request, JSON_BODY_CAP).await;
     let body = body.map_err(|fault| fault.or(code!("bad_request")))?;
     let emoji = body.get("emoji").and_then(|emoji| emoji.as_str());
@@ -124,17 +112,11 @@ async fn answer(
         return Err(FORBIDDEN.into());
     }
     let (cx, db) = (cx.clone(), &cx.db);
-    db.run_to_end(async move { react(&cx, me.id, me.email.as_deref(), id, emoji).await })
+    db.run_to_end(async move { react(&cx, me, id, emoji).await })
         .await
 }
 
-async fn react(
-    cx: &Cx,
-    me: Uuid,
-    email: Option<&str>,
-    message: String,
-    emoji: String,
-) -> Result<Reactions, Refusal> {
+async fn react(cx: &Cx, me: Uuid, message: String, emoji: String) -> Result<Reactions, Refusal> {
     let people: Option<(Uuid, Option<Uuid>)> = sqlx::query_as(
         r#"SELECT c."buyerProfileId", c."sellerProfileId" FROM "Message" m JOIN "Conversation" c ON c.id = m."conversationId"
             WHERE m.id = $1 AND m."deletedAt" IS NULL"#,
@@ -147,10 +129,7 @@ async fn react(
     let blocked = is_blocked_between(cx, Some(buyer), seller).await?;
     // ⛔ An emoji on a teacher's message touches the teacher as an answer does.
     let other = if buyer == me { seller } else { Some(buyer) };
-    let opts = SeatOpts {
-        actor_email: Some(email),
-        ..SeatOpts::default()
-    };
+    let opts = SeatOpts::default();
     let meets_teacher = review_seat_meets_teacher(&cx.db, me, other, opts).await?;
     // Only a new reaction is refused: to take one's own back is always possible.
     let refused = if blocked {
@@ -162,13 +141,14 @@ async fn react(
     let of = message.clone();
     let done = cx.db.transaction(move |tx| {
         Box::pin(async move {
-            // ⚠️ It changes nothing and is no idle statement: it locks the row, so that the message is not taken back before the commit. A
-            // read would lock nothing, and the reaction would come back to light under a message that is gone.
-            let alive = sqlx::query(
-                r#"UPDATE "Message" SET "deletedAt" = NULL WHERE id = $1 AND "deletedAt" IS NULL"#,
-            );
-            let alive = alive.bind(&message).execute(&mut **tx).await?;
-            if alive.rows_affected() != 1 {
+            // It locks the row, so that the message is not taken back before the commit. A plain read would lock nothing, and the reaction
+            // would come back to light under a message that is gone.
+            let alive: bool = sqlx::query_scalar("SELECT public.hold_message($1, $2)")
+                .bind(&message)
+                .bind(me)
+                .fetch_one(&mut **tx)
+                .await?;
+            if !alive {
                 return Err(FORBIDDEN.into());
             }
             let same = sqlx::query(

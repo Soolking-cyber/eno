@@ -636,15 +636,12 @@ pub async fn opener_against(
     teacher: Option<Uuid>,
     text: Option<&str>,
 ) -> Result<OpenerCheck, DbError> {
-    let same: Option<bool> = sqlx::query_scalar(
-        r#"SELECT coalesce("senderProfileId" = $2 AND "deletedAt" IS NULL AND "body" = $3, false)
-           FROM "Message" WHERE "conversationId" = $1 ORDER BY "createdAt" DESC, "id" DESC LIMIT 1"#,
-    )
-    .bind(convo)
-    .bind(writer)
-    .bind(text)
-    .fetch_optional(db)
-    .await?;
+    let same: Option<bool> = sqlx::query_scalar("SELECT public.said_last($1, $2, $3)")
+        .bind(convo)
+        .bind(writer)
+        .bind(text)
+        .fetch_one(db)
+        .await?;
     let repeat = match teacher {
         Some(teacher) if same == Some(true) => !has_written(db, convo, teacher).await?,
         _ => same == Some(true),
@@ -722,8 +719,7 @@ pub async fn check_teacher_guard(
     let (answered, sent, same): (bool, i64, bool) = sqlx::query_as(
         r#"SELECT EXISTS (SELECT 1 FROM "Message" WHERE "conversationId" = $1 AND "senderProfileId" = $2),
                   (SELECT count(*) FROM "Message" WHERE "conversationId" = $1 AND "senderProfileId" = $3),
-                  coalesce((SELECT m."senderProfileId" = $3 AND m."deletedAt" IS NULL AND m."body" = $4 FROM "Message" m
-                            WHERE m."conversationId" = $1 ORDER BY m."createdAt" DESC, m."id" DESC LIMIT 1), false)"#,
+                  coalesce(public.said_last($1, $3, $4), false)"#,
     )
     .bind(convo)
     .bind(g.teacher)

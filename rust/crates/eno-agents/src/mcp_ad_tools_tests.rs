@@ -14,6 +14,7 @@ use eno_bridge::Bridge;
 use eno_core::cx::Config;
 use eno_db::{Db, DbConfig, DbTime, RoleCheck};
 use eno_fetch::{Fetch, HangUp};
+use eno_photos::PhotoError;
 use eno_trust::media::{Normalized, Region};
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 
@@ -288,47 +289,47 @@ fn a_null_payment_is_a_payment() {
 struct NoPhoto;
 
 impl eno_base::image_hash::Grey for NoPhoto {
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
-        Err("no photo".to_owned())
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
 }
 
 impl import_photo_check::Pixels for NoPhoto {
-    async fn header(&self, _: &[u8]) -> Result<Header, String> {
-        Err("no photo".to_owned())
+    async fn header(&self, _: &[u8]) -> Result<Header, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
-    async fn entropy(&self, _: &[u8]) -> Result<f64, String> {
-        Err("no photo".to_owned())
+    async fn entropy(&self, _: &[u8]) -> Result<f64, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
-    async fn thumbnail(&self, _: &[u8]) -> Result<Raw, String> {
-        Err("no photo".to_owned())
+    async fn thumbnail(&self, _: &[u8]) -> Result<Raw, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
-    async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, String> {
-        Err("no photo".to_owned())
+    async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
-        Err("no photo".to_owned())
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
 }
 
 impl ai_moderation::Pixels for NoPhoto {
-    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, String> {
-        Err("no photo".to_owned())
+    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
 }
 
 impl media::Pixels for NoPhoto {
-    async fn on_white(&self, _: &[u8], _: u32) -> Result<Normalized, String> {
-        Err("no photo".to_owned())
+    async fn on_white(&self, _: &[u8], _: u32) -> Result<Normalized, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
-    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, String> {
-        Err("no photo".to_owned())
+    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
-    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, String> {
-        Err("no photo".to_owned())
+    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
-    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, String> {
-        Err("no photo".to_owned())
+    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
+        Err(PhotoError::Unavailable("no photo".to_owned()))
     }
 }
 

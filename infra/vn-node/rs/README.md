@@ -118,6 +118,11 @@ What a signed-in person writes (`saved-listings-write`, `notifications-read`, `n
 `scripts/rust-login-own-writes.sql`, run as `postgres`, then `role.mjs --apply`. No key of a push service belongs in the settings file: Next sends every push, handed over once after the commit. `consent` answers 204 whatever became of the
 choice: after its `on`, make one choice and look for its line (`consent.recorded`) in `compliance_audit`.
 
+`message-send`, `reactions` and `report-supplement` are mounted with them too. Before the first `on` of any of the three, in this order: Next with
+`/api/internal/chat`, then `scripts/rust-login-chat-writes.sql`, run as `postgres` after the one above, then `role.mjs --apply`. What follows a
+message (the greeting of a partner, the bell of a teacher, the relay to WhatsApp) stays with Next, which hears of each message once, after the
+commit. The words of a message and of an addition go through a function that asks for the person's own session.
+
 ⛔ **Before the first `on` of `translate`:** the server's `eno-rs-location.conf` and `eno-rs-route.conf` must be the ones with
 `@eno_rs_write`, with `../nginx/eno-times.conf` in `conf.d` (writes have 240 s; a translation can take longer than the 15 s of a read). Then compare its answers with Next's, a few paid
 texts: a provider setting that is missing answers the source text with 200 and no other sign.

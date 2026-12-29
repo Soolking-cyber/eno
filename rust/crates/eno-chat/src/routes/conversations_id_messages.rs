@@ -42,7 +42,8 @@ use eno_core::{
 };
 use eno_db::{DbTime, TxOptions};
 use eno_guard::{
-    ApiError, ClientIp, ErrorCode, Json, Limit, code, enforce, exports, read_json_within,
+    ApiError, ClientIp, ErrorCode, JSON_BODY_CAP, Json, Limit, code, enforce, exports,
+    read_json_within,
 };
 use eno_messages::{
     messages::{
@@ -65,6 +66,7 @@ use eno_teachers::{
 use eno_trust::{
     enforcement::messaging_gate,
     offer_guard::record_fixed_price_offer_attempt,
+    push::by_next,
     ugc_filter::{UgcSurface, refuse_objectionable},
     user_blocks::is_blocked_between,
 };
@@ -92,8 +94,6 @@ const SEND: Limit = Limit {
     window_sec: 60,
     strict: false,
 };
-/// As much as Next hands over.
-const BODY_CAP: usize = 10 << 20;
 /// UTF-16 units.
 const MAX_TEXT: f64 = 2000.0;
 const MAX_ID: usize = 64;
@@ -196,7 +196,7 @@ impl ThreadMessages {
         let user_agent = request.headers().get(USER_AGENT);
         let user_agent =
             user_agent.map(|value| String::from_utf8_lossy(value.as_bytes()).into_owned());
-        let body = read_json_within(request, BODY_CAP).await;
+        let body = read_json_within(request, JSON_BODY_CAP).await;
         let attempt = Attempt {
             state: self.clone(),
             cx: cx.clone(),
@@ -204,7 +204,7 @@ impl ThreadMessages {
             session: Some(session.clone()),
             user_agent,
             id: id.to_owned(),
-            body: body.map_err(|_| ApiError::bad_request())?,
+            body: body.map_err(|fault| fault.or(code!("bad_request")))?,
         };
         attempt.run().await
     }
@@ -384,7 +384,11 @@ impl Attempt {
             tracing::error!(%error, op);
         }
         let (message, thread, wish) = sent?;
-        self.follow_up(thread, wish.text);
+        if by_next(&self.cx.config) {
+            tell_next(&self.cx, message.id.clone(), thread.last_message_at);
+        } else {
+            self.follow_up(thread, wish.text);
+        }
         Ok(Sent::Now(Box::new(message)))
     }
 
@@ -477,7 +481,7 @@ impl Attempt {
         if !takes_offers(negotiable, kind) {
             // Not for the seller, and not for a job or a wanted ad: an old page may still have shown the button.
             if is_buyer && !negotiable && !offerless_type(kind) {
-                record_fixed_price_offer_attempt(&self.cx.db, self.me).await;
+                count_fixed_price_offer(&self.cx, self.me).await;
             }
             return conflict(code!("not_negotiable"));
         }
@@ -510,6 +514,10 @@ impl Attempt {
             },
             offer_amount: wish.offer,
             reply_to_id: wish.reply_to.clone(),
+            session: match &self.session {
+                Some(session) => session.session_id().await,
+                None => None,
+            },
         };
         let sent = if to_teacher {
             // ⛔ The rule of `may_write_to_teacher` once more under the thread's lock: two messages at once both passed there.
@@ -538,6 +546,12 @@ impl Attempt {
         match sent {
             // PostgreSQL takes no NUL in a text (decision 27).
             Err(SendError::Refused(SendRefusal::BodyNul)) => bad(code!("bad_request")),
+            // What was looked at before has changed.
+            Err(SendError::Refused(SendRefusal::NoSession)) => {
+                Err(ApiError::auth_required().into())
+            }
+            Err(SendError::Refused(SendRefusal::Blocked)) => forbidden(code!("blocked")),
+            Err(SendError::Refused(SendRefusal::NotInThread)) => forbidden(code!("forbidden")),
             sent => Ok(sent?),
         }
     }
@@ -573,6 +587,33 @@ impl Attempt {
                 notify_teacher_of_message(&cx, teacher, &thread.id, listing).await;
             });
         }
+    }
+}
+
+/// The keys and the people's data that [`Attempt::follow_up`] needs are Next's, which reads from the row who gets what. It takes each message
+/// once, so asking again within a few seconds is safe.
+fn tell_next(cx: &Cx, message: String, before: DbTime) {
+    let bridge = cx.bridge.clone();
+    let tell = async move {
+        let before = before.to_string();
+        for wait in [2, 6, 0] {
+            let Err(error) = bridge.message_sent(&message, &before).await else {
+                return;
+            };
+            tracing::error!(%error, op = "messages.follow-up", "Next did not take a message");
+            tokio::time::sleep(Duration::from_secs(wait)).await;
+        }
+    };
+    cx.db.spawn_tracked("messages.follow-up", AFTER, tell);
+}
+
+/// Counted before the answer. ⛔ The trust score is written by one server.
+pub(super) async fn count_fixed_price_offer(cx: &Cx, buyer: Uuid) {
+    if !by_next(&cx.config) {
+        return record_fixed_price_offer_attempt(&cx.db, buyer).await;
+    }
+    if let Err(error) = cx.bridge.fixed_price_offer(buyer).await {
+        tracing::error!(%error, op = "messages.fixed-price offer", "Next did not count one");
     }
 }
 

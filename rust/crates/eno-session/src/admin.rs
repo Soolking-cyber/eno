@@ -778,6 +778,11 @@ impl Caller {
         claims.await.as_ref()
     }
 
+    /// The session of the token by which [`Self::claims`] knows the person.
+    pub async fn session_id(&self) -> Option<Uuid> {
+        session_id(&self.claims().await?.raw)
+    }
+
     /// Whether the auth server still knows the session of this token. When it cannot be asked the token counts, as in TypeScript.
     async fn is_on(&self, claims: &Claims) -> bool {
         let sub = claims.sub.as_deref();

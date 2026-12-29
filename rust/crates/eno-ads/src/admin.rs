@@ -205,6 +205,7 @@ async fn take_down(
     .bind(DbTime::now())
     .execute(&mut **tx)
     .await?;
+    // updatedAt: stays, as in TypeScript.
     sqlx::query(
         r#"UPDATE "ListingAd" SET "endsAt" = "startsAt" WHERE "creativeId" = $1 AND status = 'active' AND "startsAt" > $2"#,
     )

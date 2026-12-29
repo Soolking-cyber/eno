@@ -69,6 +69,7 @@ use eno_core::{
     urgent::{URGENT_DURATION_MS, UrgentGate, activate_urgent_gate, urgent_quota_free},
 };
 use eno_db::{BoxFuture, DbError, DbTime, cuid, float15, sqlx};
+use eno_photos::PhotoError;
 use eno_send::webhooks::{ListingEvent, dispatch_listing_event};
 use eno_trust::{
     ai_guard::PhotoCheckLane,
@@ -531,9 +532,9 @@ fn spawn_warm(cx: &Cx, texts: Vec<String>) {
 struct NoPhotos;
 
 impl Pixels for NoPhotos {
-    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         tracing::warn!("[ai-moderation] a photo was not judged: no photo library yet");
-        Err("no photo library".to_owned())
+        Err(PhotoError::Unavailable("no photo library".to_owned()))
     }
 }
 
@@ -819,6 +820,7 @@ pub async fn set_status(
     }
 
     let now = DbTime::now();
+    // updatedAt: is set below.
     let mut q: QueryBuilder<Postgres> = QueryBuilder::new(r#"UPDATE "Listing" AS l SET status = "#);
     q.push_bind(status.to_owned());
     q.push(r#", "updatedAt" = "#).push_bind(now);
@@ -971,6 +973,7 @@ pub async fn confirm(cx: &Cx, id: &str, profile_id: Uuid) -> Result<Result<bool,
     let posted: DbTime = found.try_get("postedAt").map_err(DbError::from)?;
     let bump = can_bump(posted.millis(), now.millis());
 
+    // updatedAt: is set below.
     let mut q: QueryBuilder<Postgres> = QueryBuilder::new(
         r#"UPDATE "Listing" AS l SET status = 'active', "availabilityConfirmedAt" = "#,
     );
@@ -2936,6 +2939,7 @@ async fn hide_instead(
         return Ok(DeleteResult::Refused(refusal));
     }
     // Raw, so that `updatedAt` stays. The listing is hidden already: a failure is only logged.
+    // updatedAt: stays, see above.
     let cleared = sqlx::query(
         r#"UPDATE "Listing" SET "identityMarkNotice" = NULL WHERE id = $1 AND "identityMarkNotice" IS NOT NULL"#,
     )

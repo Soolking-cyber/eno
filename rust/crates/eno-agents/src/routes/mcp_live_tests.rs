@@ -22,6 +22,7 @@ use eno_db::{BoxFuture, Db, DbConfig, DbTime, RoleCheck, sqlx};
 use eno_fetch::Fetch;
 use eno_guard::ClientIp;
 use eno_listings::feed_query::Feeds;
+use eno_photos::PhotoError;
 use eno_trust::media::{Normalized, Region};
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 use time::OffsetDateTime;
@@ -33,51 +34,51 @@ use super::*;
 #[derive(Debug)]
 struct NoPhoto;
 
-fn no_photo<T>() -> Result<T, String> {
-    Err("no photo here".to_owned())
+fn no_photo<T>() -> Result<T, PhotoError> {
+    Err(PhotoError::Unavailable("no photo here".to_owned()))
 }
 
 impl eno_base::image_hash::Grey for NoPhoto {
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         no_photo()
     }
 }
 
 impl import_photo_check::Pixels for NoPhoto {
-    async fn header(&self, _: &[u8]) -> Result<Header, String> {
+    async fn header(&self, _: &[u8]) -> Result<Header, PhotoError> {
         no_photo()
     }
-    async fn entropy(&self, _: &[u8]) -> Result<f64, String> {
+    async fn entropy(&self, _: &[u8]) -> Result<f64, PhotoError> {
         no_photo()
     }
-    async fn thumbnail(&self, _: &[u8]) -> Result<Raw, String> {
+    async fn thumbnail(&self, _: &[u8]) -> Result<Raw, PhotoError> {
         no_photo()
     }
-    async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, String> {
+    async fn on_white(&self, _: &[u8], _: u32, _: u32) -> Result<Vec<u8>, PhotoError> {
         no_photo()
     }
-    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn grey_9_by_8(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         no_photo()
     }
 }
 
 impl ai_moderation::Pixels for NoPhoto {
-    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, String> {
+    async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
         no_photo()
     }
 }
 
 impl media::Pixels for NoPhoto {
-    async fn on_white(&self, _: &[u8], _: u32) -> Result<Normalized, String> {
+    async fn on_white(&self, _: &[u8], _: u32) -> Result<Normalized, PhotoError> {
         no_photo()
     }
-    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, String> {
+    async fn grey(&self, _: &[u8], _: Region) -> Result<Vec<u8>, PhotoError> {
         no_photo()
     }
-    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, String> {
+    async fn webp(&self, _: &[u8], _: u8) -> Result<Vec<u8>, PhotoError> {
         no_photo()
     }
-    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, String> {
+    async fn small_webp(&self, _: &[u8], _: u32, _: u8) -> Result<Vec<u8>, PhotoError> {
         no_photo()
     }
 }
