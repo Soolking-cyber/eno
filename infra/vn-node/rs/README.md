@@ -132,6 +132,10 @@ with a key that Rust does not have. Rust then answers with nothing but `X-Accel-
 anything, and nginx sends the request to Next as it came. ⛔ The server's `eno-rs-location.conf` must have that location before the first `on`
 of such a group: nginx answers a handed request with 500 otherwise. `on` refuses without it.
 
+**A GET that spends a code** (`once = true` in `routes.toml`) goes to Rust alone, for up to 240 s: asked again, by Next or by the bridge, the
+sign-in would fail although it worked. Next gets the GET only when no connection to Rust was made, and then the bridge does not ask again. ⛔ The server's
+`eno-rs-location.conf` and `eno-rs-route.conf` must be the ones with `@eno_rs_once` before the first `on` of such a group; `on` refuses without.
+
 ⛔ **Before the first `on` of `translate`:** the server's `eno-rs-location.conf` and `eno-rs-route.conf` must be the ones with
 `@eno_rs_write`, with `../nginx/eno-times.conf` in `conf.d` (writes have 240 s; a translation can take longer than the 15 s of a read). Then compare its answers with Next's, a few paid
 texts: a provider setting that is missing answers the source text with 200 and no other sign.
