@@ -139,8 +139,8 @@ async fn a_person_reads_the_ads_of_their_own_shop() {
         "DELETE FROM auth.sessions WHERE user_id = '{ALPHA}'"
     ))
     .await;
-    let none = lists(&line.get(PATH, By::App(&ended)).await);
-    assert_eq!(none, (Vec::new(), Vec::new()));
+    let over = line.get(PATH, By::App(&ended)).await;
+    assert_eq!((over.status, over.body.as_str()), refused);
 
     for function in FUNCTIONS {
         for (word, link, status) in [("REVOKE", "FROM", 500), ("GRANT", "TO", 200)] {

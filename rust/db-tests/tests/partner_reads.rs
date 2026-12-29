@@ -579,4 +579,21 @@ async fn what_the_login_itself_may_ask() {
             assert_eq!(found, shops * rows, "{function} {key}");
         }
     }
+    // A key without the scope of the figures, whatever the service says.
+    for (scopes, rows) in [("listings:read analytics:readx", 0_i64), (ALL_SCOPES, 1)] {
+        run([format!(
+            r#"UPDATE "ApiKey" SET scopes = '{scopes}' WHERE id = 'part-alpha-key'"#
+        )])
+        .await;
+        for (function, each) in [("ad_of_key", 1), ("ad_hours_of_key", 2)] {
+            let sql = format!(
+                "SELECT count(*) FROM public.{function}('part-alpha-key', 'part-alpha-ad')"
+            );
+            let found: i64 = sqlx::query_scalar(AssertSqlSafe(sql))
+                .fetch_one(&mut db)
+                .await
+                .expect(function);
+            assert_eq!(found, rows * each, "{function} {scopes}");
+        }
+    }
 }

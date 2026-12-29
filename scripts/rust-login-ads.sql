@@ -46,14 +46,15 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
    ORDER BY a."createdAt" DESC, a.id LIMIT 20
 $$;
 
--- One ad of the shop of a key, and all its hours (eno-ads: stats.rs). A run is at most 90 days, 2,160 hours.
+-- One ad of the shop of a key that may read figures, and all its hours (eno-ads: stats.rs). A run is at most 90 days, 2,160 hours.
 CREATE OR REPLACE FUNCTION public.ad_of_key(key text, ad text)
 RETURNS TABLE (id text, "listingId" text, "creativeId" text, status text, "startsAt" timestamp(3), "endsAt" timestamp(3), amount text, asset text,
   impressions integer, clicks integer)
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
   SELECT a.id, a."listingId", a."creativeId", a.status, a."startsAt", a."endsAt", a.amount, a.asset, a.impressions, a.clicks
     FROM public."ApiKey" k JOIN public."ListingAd" a ON a."sellerId" = k."sellerId"
-   WHERE k.id = key AND k."revokedAt" IS NULL AND a.id = ad AND a.status NOT IN ('awaiting_transfer', 'cancelled')
+   WHERE k.id = key AND k."revokedAt" IS NULL AND 'analytics:read' = ANY (regexp_split_to_array(k.scopes, '\s+'))
+     AND a.id = ad AND a.status NOT IN ('awaiting_transfer', 'cancelled')
 $$;
 
 CREATE OR REPLACE FUNCTION public.ad_hours_of_key(key text, ad text)
@@ -61,7 +62,8 @@ RETURNS TABLE (bucket timestamp(3), impressions integer, clicks integer, invalid
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
   SELECT h.bucket, h.impressions, h.clicks, h.invalid, h."reachNew"
     FROM public."ApiKey" k JOIN public."ListingAd" a ON a."sellerId" = k."sellerId" JOIN public."AdStat" h ON h."adId" = a.id
-   WHERE k.id = key AND k."revokedAt" IS NULL AND a.id = ad AND a.status NOT IN ('awaiting_transfer', 'cancelled')
+   WHERE k.id = key AND k."revokedAt" IS NULL AND 'analytics:read' = ANY (regexp_split_to_array(k.scopes, '\s+'))
+     AND a.id = ad AND a.status NOT IN ('awaiting_transfer', 'cancelled')
    ORDER BY h.bucket LIMIT 2200
 $$;
 

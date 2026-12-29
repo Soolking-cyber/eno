@@ -16,7 +16,7 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use eno_core::{cx::Cx, supabase_server_fetch::SupabaseHttp};
-use eno_db::{Db, DbTime};
+use eno_db::{Db, DbTime, sqlx};
 use eno_guard::{ApiError, ClientIp, Json, only_get};
 use eno_session::admin::{Caller, put_set_cookies};
 use serde::Serialize;
@@ -82,7 +82,17 @@ async fn lists(db: &Db, caller: &Caller) -> Result<Lists, ApiError> {
         session: Some(caller.session().await.ok_or(ApiError::auth_required())?),
     };
     // TypeScript answers with empty lists where a table is missing. Here that is an error: a shop must not read that its ads are gone.
-    read(db, owner).await.map_err(|error| unhandled(&error))
+    let lists = read(db, owner).await.map_err(|error| unhandled(&error))?;
+    // Nothing at all is also what a session that has just ended reads, and that must not look like a shop without ads and orders.
+    if lists.ads.is_empty() && lists.orders.is_empty() {
+        let on = sqlx::query_scalar("SELECT EXISTS (SELECT 1 FROM public.own_account($1, $2))");
+        let on = on.bind(owner.person).bind(owner.session).fetch_one(db);
+        let on: bool = on.await.map_err(|error| unhandled(&error))?;
+        if !on {
+            return Err(ApiError::auth_required());
+        }
+    }
+    Ok(lists)
 }
 
 /// One after the other: a page that asks every ten seconds takes one place of the pool.
