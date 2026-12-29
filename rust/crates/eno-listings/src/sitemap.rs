@@ -197,6 +197,7 @@ static NO_TWINS: LazyLock<ViPilot> = LazyLock::new(|| ViPilot {
     retired: Vec::new(),
     families: Vec::new(),
     retired_families: Vec::new(),
+    row_families: Vec::new(),
     folders: Vec::new(),
     indexed_folders: Vec::new(),
     folder_missing: std::collections::HashMap::new(),

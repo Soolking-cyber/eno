@@ -280,7 +280,8 @@ fn now_ms() -> i64 {
         .map_or(0, |d| i64::try_from(d.as_millis()).unwrap_or(i64::MAX))
 }
 
-fn hash(t: &str) -> String {
+/// `Translation.hash`: the key a text is saved under.
+pub fn hash(t: &str) -> String {
     use fmt::Write as _;
     Sha1::digest(t.as_bytes())
         .iter()

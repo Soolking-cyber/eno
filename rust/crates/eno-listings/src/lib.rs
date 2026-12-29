@@ -42,6 +42,7 @@ pub mod listing_analytics;
 pub mod listing_counters;
 pub mod listing_head_server;
 pub mod listing_jsonld;
+pub mod listing_langs;
 pub mod listing_map_glyph;
 pub mod listing_owner;
 pub mod listing_tombstone_retention;

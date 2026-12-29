@@ -2,7 +2,7 @@
 
 use std::fmt::Write as _;
 
-use eno_base::edition::EditionConfig;
+use eno_base::{edition::EditionConfig, lang_pinned::VI_PILOT};
 use eno_db::{
     Db, DbConfig, RoleCheck,
     sqlx::{self, AssertSqlSafe, Connection, PgConnection},
@@ -57,7 +57,7 @@ async fn slices_as_typescript() {
     for line in RECORDED.lines() {
         let want: Value = serde_json::from_str(line).unwrap();
         let k = u32::try_from(want["k"].as_u64().unwrap()).unwrap();
-        let got = listing_entries(&db, &scope, "https://eno.vn", k)
+        let got = listing_entries(&db, &scope, "https://eno.vn", k, &VI_PILOT)
             .await
             .unwrap();
         assert_eq!(got.len() as u64, want["count"].as_u64().unwrap(), "k={k}");
@@ -72,8 +72,22 @@ async fn slices_as_typescript() {
 #[test]
 fn an_entry_has_milliseconds_and_no_escaping() {
     let at = DbTime::from_millis(1_767_225_600_000).unwrap();
+    let words = ListingWords {
+        id: "a&b".to_owned(),
+        title: String::new(),
+        title_vi: None,
+        description: None,
+        description_vi: None,
+        created_at: at,
+        seller_id: String::new(),
+    };
+    let row = Submitted {
+        words,
+        listing_type: "sell".to_owned(),
+        updated_at: at,
+    };
     assert_eq!(
-        entry("https://eno.vn/", "a&b", at),
+        row.entry("https://eno.vn//listings/a&b"),
         "  <url><loc>https://eno.vn//listings/a&b</loc><lastmod>2026-01-01T00:00:00.000Z</lastmod></url>\n"
     );
 }

@@ -185,6 +185,7 @@ async fn answers_as_the_typescript_get() {
         "School",
         "SchoolAwardYear",
         "SchoolAward",
+        "Translation",
     ];
     let all = tables.map(|t| format!("\"{t}\"")).join(", ");
     sqlx::query(sqlx::AssertSqlSafe(format!("TRUNCATE {all} CASCADE")))
