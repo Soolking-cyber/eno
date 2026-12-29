@@ -332,11 +332,30 @@ impl Fcm {
             return End::Taken;
         }
         let answer = reply.json().await.unwrap_or(Value::Null);
-        let status = answer.get("error").and_then(|error| error.get("status"));
-        match status.and_then(Value::as_str) {
-            Some("NOT_FOUND" | "UNREGISTERED" | "INVALID_ARGUMENT") => End::Dead,
-            _ => End::Failed,
+        if fcm_token_is_dead(&answer) {
+            End::Dead
+        } else {
+            End::Failed
         }
+    }
+}
+
+/// `INVALID_ARGUMENT` alone does not say that the token is bad: a message that is too long gets it too.
+fn fcm_token_is_dead(answer: &Value) -> bool {
+    let at = |name: &str| answer.pointer(&format!("/error/{name}"));
+    match at("status").and_then(Value::as_str) {
+        Some("NOT_FOUND" | "UNREGISTERED") => true,
+        Some("INVALID_ARGUMENT") => {
+            let details = at("details").and_then(Value::as_array);
+            let violations = details
+                .into_iter()
+                .flatten()
+                .filter_map(|detail| detail.get("fieldViolations")?.as_array());
+            violations.flatten().any(|violation| {
+                violation.get("field").and_then(Value::as_str) == Some("message.token")
+            })
+        }
+        _ => false,
     }
 }
 

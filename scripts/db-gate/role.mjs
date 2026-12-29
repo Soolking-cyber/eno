@@ -17,8 +17,9 @@
  *
  * How it fits row security, which is on for every table. The TypeScript app's login is not bound by it, so policies do not
  * apply to it. This role has no such right, and a table without a policy for it looks empty. So each command listed in
- * the file gets two things: a grant (which columns) and one policy for this role alone (`eno_rust_<command>`, all
- * rows). The policy is there because row security demands one; the limit is the grant. A table that is not listed is
+ * the file gets two things: a grant (which columns) and one policy for this role alone (`eno_rust_<command>`): all rows, or
+ * those of a condition in the file: `insert_if`, `delete_if`, `select_if`, and `update_if` (the row before) with `update_to` (the row
+ * after). It is written as the server gives it back, because `--check` compares the two texts; what --apply says shows that form. A table that is not listed is
  * shut twice: no grant, and no policy if somebody grants by mistake. Nothing changes for the other logins: a policy
  * `TO eno_rust` is not read for them. The planner removes `USING (true)`, so plans do not change (tested).
  */
@@ -103,10 +104,12 @@ const cols = (list) => list.map(id).join(', ')
 const COMMANDS = ['select', 'insert', 'update', 'delete']
 const wants = (t, cmd) => (cmd === 'delete' ? t.delete === true : (t[cmd]?.length ?? 0) > 0)
 const policyName = (cmd) => `${role}_${cmd}`
-const ROWS = { select: ['true', null], delete: ['true', null], insert: [null, 'true'], update: ['true', 'true'] }
+/** Which rows: USING, then WITH CHECK. */
+const rowsOf = (t, cmd) => (cmd === 'insert' ? [null, t.insert_if ?? 'true'] : [t[`${cmd}_if`] ?? 'true', cmd === 'update' ? t.update_to ?? 'true' : null])
+const CONDITIONS = { select_if: 'select', insert_if: 'insert', update_if: 'update', update_to: 'update', delete_if: 'delete' }
 /** A policy as one line, so a changed one is as different as a missing one. */
 const shape = (name, policy, cmd, using, check, permissive = 'PERMISSIVE', roles = role) => [name, policy, cmd, using, check, permissive, roles].join('/')
-const wantedPolicies = () => new Set(tables.flatMap(([name, t]) => COMMANDS.filter((c) => wants(t, c)).map((c) => shape(name, policyName(c), c, ...ROWS[c]))))
+const wantedPolicies = () => new Set(tables.flatMap(([name, t]) => COMMANDS.filter((c) => wants(t, c)).map((c) => shape(name, policyName(c), c, ...rowsOf(t, c)))))
 /** Every policy that names this role, or has a name of ours: open to everybody it reaches this login too. */
 const POLICIES = `SELECT tablename, policyname, lower(cmd) AS cmd, qual, with_check, permissive, array_to_string(roles, ',') AS roles
   FROM pg_policies WHERE schemaname = 'public' AND ($1 = ANY (roles) OR policyname IN ($1 || '_select', $1 || '_insert', $1 || '_update', $1 || '_delete')
@@ -123,8 +126,10 @@ const GRANTED = `WITH acl AS (
 const ATTRIBUTES = { rolsuper: [false, 'NOSUPERUSER'], rolcreatedb: [false, 'NOCREATEDB'], rolcreaterole: [false, 'NOCREATEROLE'], rolreplication: [false, 'NOREPLICATION'], rolbypassrls: [false, 'NOBYPASSRLS'], rolinherit: [false, 'NOINHERIT'], rolcanlogin: [true, 'LOGIN'] }
 
 for (const [name, t] of tables) {
-  const unknown = Object.keys(t).filter((k) => !COMMANDS.includes(k))
+  const unknown = Object.keys(t).filter((k) => !COMMANDS.includes(k) && !Object.hasOwn(CONDITIONS, k))
   if (unknown.length) throw new Error(`${name}: unknown key ${unknown}`)
+  for (const [key, cmd] of Object.entries(CONDITIONS)) if (key in t && (typeof t[key] !== 'string' || !t[key].trim() || !wants(t, cmd))) throw new Error(`${name}: ${key} is a condition for ${cmd}, which must be there`)
+  if (('update_if' in t) !== ('update_to' in t)) throw new Error(`${name}: update_if and update_to go together`)
   if ((wants(t, 'update') || wants(t, 'delete')) && !wants(t, 'select')) throw new Error(`${name}: update and delete need select, or no row is found`)
 }
 
@@ -164,8 +169,8 @@ function applySql(existing, attributes, granted, verifier) {
   for (const p of existing) if (!wanted.has(p.shape)) sql.push(`DROP POLICY ${id(p.policyname)} ON public.${id(p.tablename)}`)
   const have = new Set(existing.map((p) => p.shape))
   for (const [name, t] of tables)
-    for (const cmd of COMMANDS.filter((c) => wants(t, c) && !have.has(shape(name, policyName(c), c, ...ROWS[c])))) {
-      const [using, check] = ROWS[cmd]
+    for (const cmd of COMMANDS.filter((c) => wants(t, c) && !have.has(shape(name, policyName(c), c, ...rowsOf(t, c))))) {
+      const [using, check] = rowsOf(t, cmd)
       sql.push(`CREATE POLICY ${id(policyName(cmd))} ON public.${id(name)} FOR ${cmd.toUpperCase()} TO ${r}${using ? ` USING (${using})` : ''}${check ? ` WITH CHECK (${check})` : ''}`)
     }
   return sql
@@ -237,7 +242,7 @@ async function differences(client) {
 
   const have = await policies(client)
   const want = wantedPolicies()
-  for (const p of have) if (!want.has(p.shape)) out.push(`policy ${p.policyname} on ${p.tablename} is not the one in the file`)
+  for (const p of have) if (!want.has(p.shape)) out.push(`policy ${p.shape} is not the one in the file`)
   for (const w of want) if (!have.some((p) => p.shape === w)) out.push(`policy ${w} is missing`)
 
   // Somebody else's, so --apply leaves it alone; but it would hide rows from this login without an error.

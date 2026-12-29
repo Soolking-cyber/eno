@@ -61,6 +61,17 @@ async function fcmAccessToken(sa: Sa): Promise<string | null> {
   return j.access_token
 }
 
+/**
+ * ⛔ INVALID_ARGUMENT alone does not say the token is bad: a message that is too long gets it too. Only a complaint about `message.token`
+ * takes a device off the list.
+ */
+export function fcmTokenIsDead(answer: unknown): boolean {
+  const error = (answer as { error?: { status?: string; details?: { fieldViolations?: { field?: string }[] }[] } } | null)?.error
+  if (error?.status === 'NOT_FOUND' || error?.status === 'UNREGISTERED') return true
+  return error?.status === 'INVALID_ARGUMENT' && Array.isArray(error.details)
+    && error.details.some((d) => Array.isArray(d?.fieldViolations) && d.fieldViolations.some((v) => v?.field === 'message.token'))
+}
+
 /** Returns 'ok' | 'dead' | 'fail'. */
 async function sendFcm(projectId: string, accessToken: string, token: string, p: PushPayload, badge: number | null): Promise<'ok' | 'dead' | 'fail'> {
   const res = await fetch(`https://fcm.googleapis.com/v1/projects/${projectId}/messages:send`, {
@@ -79,9 +90,7 @@ async function sendFcm(projectId: string, accessToken: string, token: string, p:
     }),
   })
   if (res.ok) return 'ok'
-  const err = (await res.json().catch(() => null)) as { error?: { status?: string } } | null
-  const status = err?.error?.status
-  return status === 'NOT_FOUND' || status === 'UNREGISTERED' || status === 'INVALID_ARGUMENT' ? 'dead' : 'fail'
+  return fcmTokenIsDead(await res.json().catch(() => null)) ? 'dead' : 'fail'
 }
 
 // ─────────────────────────── iOS / APNs ───────────────────────────

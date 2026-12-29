@@ -21,7 +21,7 @@ LANGUAGE sql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS 
 $$;
 
 -- Adds a person's own choice to the log, and nothing else: a choice in the cookie card, or the switch of the price alerts by its own account.
--- The lock is the one of src/lib/compliance/audit.ts, and a line that does not follow the newest one is refused.
+-- Its subject is an account or the id of a consent (src/lib/consent-value.ts: in an old browser no uuid), its time is now, and what it says is short. The lock is the one of src/lib/compliance/audit.ts, and a line that does not follow the newest one is refused.
 CREATE OR REPLACE FUNCTION public.audit_append_choice(at timestamp, actor text, act text, about text, subject text, said jsonb, prev text, hash text)
 RETURNS void
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
@@ -29,6 +29,11 @@ BEGIN
   IF ((act = 'consent.recorded' AND about = 'consent')
       OR (act IN ('saved.price_alerts.on', 'saved.price_alerts.off') AND about = 'profile' AND actor = subject)) IS NOT TRUE THEN
     RAISE EXCEPTION 'not a choice of a person' USING ERRCODE = 'insufficient_privilege';
+  END IF;
+  IF (subject ~ CASE WHEN about = 'profile' THEN '^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$' ELSE '^[A-Za-z0-9_-]{8,64}$' END
+      AND length(coalesce(actor, '')) <= 64 AND octet_length(said::text) <= 2048
+      AND at BETWEEN (clock_timestamp() AT TIME ZONE 'UTC') - interval '5 minutes' AND (clock_timestamp() AT TIME ZONE 'UTC') + interval '5 minutes') IS NOT TRUE THEN
+    RAISE EXCEPTION 'not a line of this log' USING ERRCODE = 'invalid_parameter_value';
   END IF;
   IF (hash ~ '^[0-9a-f]{64}$') IS NOT TRUE THEN
     RAISE EXCEPTION 'not a hash' USING ERRCODE = 'invalid_parameter_value';
@@ -75,18 +80,25 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
     E'\t\n\u000B\f\r \u00A0\u1680\u2000\u2001\u2002\u2003\u2004\u2005\u2006\u2007\u2008\u2009\u200A\u2028\u2029\u202F\u205F\u3000\uFEFF')) = ANY (addresses))
 $$;
 
--- What a new message does to its thread (eno-messages: messages.rs): the time and the line in the inbox where they are given, and one more unread
--- for either side. `visa`: only a thread bound to this case. Whether there was such a thread. The line itself never comes back.
-CREATE OR REPLACE FUNCTION public.touch_thread(thread text, at timestamp, line text, for_buyer integer, for_seller integer, visa uuid) RETURNS boolean
+-- What a message without a card does to its thread (eno-messages: messages.rs): its time, the beginning of it as the line in the inbox (140
+-- UTF-16 units, as JavaScript counts them), and one more unread for the other side. Only a message this transaction has written. The greeting of
+-- a partner leaves time and line. One person on both sides has nothing unread. Whether there was such a message.
+DROP FUNCTION IF EXISTS public.touch_thread(text, timestamp, text, integer, integer, uuid);
+CREATE OR REPLACE FUNCTION public.touch_thread(message text) RETURNS boolean
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 BEGIN
-  IF (for_buyer IN (0, 1) AND for_seller IN (0, 1)) IS NOT TRUE THEN
-    RAISE EXCEPTION 'one message is one more' USING ERRCODE = 'invalid_parameter_value';
-  END IF;
   UPDATE public."Conversation" c
-     SET "lastMessageAt" = coalesce(at, c."lastMessageAt"), "lastMessageText" = coalesce(line, c."lastMessageText"),
-         "buyerUnread" = c."buyerUnread" + for_buyer, "sellerUnread" = c."sellerUnread" + for_seller
-   WHERE c.id = thread AND (visa IS NULL OR c."visaApplicationId" = visa);
+     SET "lastMessageAt" = CASE WHEN m.kind = 'partner_welcome' THEN c."lastMessageAt" ELSE m."createdAt" END,
+         "lastMessageText" = CASE WHEN m.kind = 'partner_welcome' THEN c."lastMessageText" ELSE (
+           SELECT coalesce(string_agg(cut.one, '' ORDER BY cut.place), '') FROM (
+             SELECT u.one, u.place, sum(CASE WHEN ascii(u.one) > 65535 THEN 2 ELSE 1 END) OVER (ORDER BY u.place) AS units
+               FROM string_to_table(left(m.body, 140), NULL) WITH ORDINALITY AS u(one, place)) cut
+            WHERE cut.units <= 140) END,
+         "buyerUnread" = c."buyerUnread" + CASE WHEN m."senderProfileId" = c."buyerProfileId" THEN 0 ELSE 1 END,
+         "sellerUnread" = c."sellerUnread"
+           + CASE WHEN m."senderProfileId" = c."buyerProfileId" AND c."sellerProfileId" IS DISTINCT FROM m."senderProfileId" THEN 1 ELSE 0 END
+    FROM public."Message" m
+   WHERE m.id = message AND m."metaJson" IS NULL AND m.xmin = pg_current_xact_id()::xid AND c.id = m."conversationId";
   RETURN FOUND;
 END $$;
 
@@ -147,14 +159,18 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
   SELECT r."targetProfileId", r."reporterProfileId", r.status, r."appealedAt" FROM public."Report" r WHERE r.id = which
 $$;
 
--- An appeal opens the case again (eno-chat: report_appeal.rs), and only for the side that was reported. Whether there was such a case.
-CREATE OR REPLACE FUNCTION public.appeal_report(which text, who uuid, note text, images text, at timestamp, until timestamp) RETURNS boolean
+-- An appeal opens a decided case again (eno-chat: report_appeal.rs), and only for the side that was reported. The window for the evidence is the
+-- one of src/lib/dispute.ts, 72 hours from now. Whether there was such a case.
+DROP FUNCTION IF EXISTS public.appeal_report(text, uuid, text, text, timestamp, timestamp);
+CREATE OR REPLACE FUNCTION public.appeal_report(which text, who uuid, note text, images text) RETURNS boolean
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
+DECLARE
+  at timestamp(3) := clock_timestamp() AT TIME ZONE 'UTC';
 BEGIN
   UPDATE public."Report" r
      SET status = 'open', "appealNote" = note, "appealImages" = images, "appealedAt" = at, "resolvedBy" = NULL, "resolvedAt" = NULL,
-         "decisionNote" = NULL, "evidenceUntil" = until, "lastMessageAt" = at
-   WHERE r.id = which AND r."targetProfileId" = who;
+         "decisionNote" = NULL, "evidenceUntil" = at + interval '72 hours', "lastMessageAt" = at
+   WHERE r.id = which AND r."targetProfileId" = who AND r.status <> 'open';
   RETURN FOUND;
 END $$;
 
@@ -170,8 +186,8 @@ $$;
 
 REVOKE ALL ON FUNCTION public.own_price_alerts(text), public.audit_chain_head(),
   public.audit_append_choice(timestamp, text, text, text, text, jsonb, text, text), public.language_of(uuid), public.called_in_a_notice(uuid),
-  public.own_reporting(uuid), public.blocked_between(uuid, uuid), public.has_one_of_the_addresses(uuid, text[]), public.touch_thread(text, timestamp, text, integer, integer, uuid),
+  public.own_reporting(uuid), public.blocked_between(uuid, uuid), public.has_one_of_the_addresses(uuid, text[]), public.touch_thread(text),
   public.own_reports_about(uuid, text, text, uuid, text, text[]), public.own_reports_about_words(uuid, text, text[]), public.open_reports_on(text),
   public.reportable_review(text), public.reportable_help_text(text, boolean), public.report_to_appeal(text),
-  public.appeal_report(text, uuid, text, text, timestamp, timestamp), public.newest_shown(uuid, text)
+  public.appeal_report(text, uuid, text, text), public.newest_shown(uuid, text)
   FROM PUBLIC, anon, authenticated, service_role;

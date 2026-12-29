@@ -17,7 +17,7 @@ use eno_db::{DbError, DbTime, sqlx};
 use eno_fetch::{Bounds, Call, Redirects};
 use futures_util::{StreamExt, stream};
 use hkdf::Hkdf;
-use js_compat::base64;
+use js_compat::{base64, text::utf16_truncate};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 use sha2::Sha256;
@@ -122,15 +122,24 @@ fn in_language(input: PushInput, locale: Option<&str>) -> PushPayload {
     }
 }
 
+/// In UTF-16 units. Next refuses more, and no device shows as much.
+const MOST_TITLE: usize = 200;
+const MOST_BODY: usize = 500;
+
 /// `PushInput` of `src/lib/push.ts`.
 fn as_said(input: &PushInput) -> Value {
-    let text = |text: &PushText| match text {
-        PushText::Plain(text) => json!(text),
-        PushText::Pair { vi, en } => json!({ "vi": vi, "en": en }),
+    let text = |text: &PushText, most: usize| match text {
+        PushText::Plain(text) => json!(utf16_truncate(text, most)),
+        PushText::Pair { vi, en } => {
+            json!({ "vi": utf16_truncate(vi, most), "en": utf16_truncate(en, most) })
+        }
     };
     let fields = [
-        ("title", Some(text(&input.title))),
-        ("body", input.body.as_ref().map(text)),
+        ("title", Some(text(&input.title, MOST_TITLE))),
+        (
+            "body",
+            input.body.as_ref().map(|body| text(body, MOST_BODY)),
+        ),
         ("url", input.url.as_ref().map(|url| json!(url))),
         ("tag", input.tag.as_ref().map(|tag| json!(tag))),
         ("badge", input.badge.map(|badge| json!(badge))),

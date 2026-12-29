@@ -199,8 +199,15 @@ pub async fn stand_in(mut stream: TcpStream, known: Arc<SignIns>, jwks: Value) {
 }
 
 pub fn server(stand: &Stand) -> axum::Router {
+    server_with(stand, &[])
+}
+
+/// With settings of the test's own.
+pub fn server_with(stand: &Stand, more: &[(&str, &str)]) -> axum::Router {
     let base = stand.base.clone();
+    let own = |name: &str| more.iter().find(|(known, _)| *known == name);
     let env = move |name: &str| match name {
+        name if own(name).is_some() => own(name).map(|(_, value)| (*value).to_owned()),
         "EDGE_SECRET" => Some("edge".to_owned()),
         "NEXT_PUBLIC_APP_REVIEW_GATES" => Some("ugc-safety".to_owned()),
         "NEXT_PUBLIC_APP_URL" => Some("https://eno.vn".to_owned()),

@@ -974,20 +974,15 @@ struct Draft {
     offer_amount: Option<f64>,
     meta_json: Option<String>,
     reply_to_id: Option<String>,
-    /// The thread's time and line in the inbox. `None` leaves both.
-    preview: Option<(DbTime, String)>,
+    /// A card's time and line in the inbox. A text has its own.
+    at: DbTime,
+    preview: String,
     buyer_unread: i32,
     seller_unread: i32,
 }
 
 impl Draft {
-    fn new(
-        convo: &ConvoForSend,
-        sender: Uuid,
-        kind: &'static str,
-        body: &str,
-        preview: &str,
-    ) -> Self {
+    fn new(convo: &ConvoForSend, sender: Uuid, kind: &'static str, body: &str) -> Self {
         let from_buyer = convo.buyer_profile_id == sender;
         // One person on both sides, who tries out their own desk: a counter would never go back to nothing.
         let alone = from_buyer && convo.seller_profile_id == Some(sender);
@@ -999,30 +994,33 @@ impl Draft {
             offer_amount: None,
             meta_json: None,
             reply_to_id: None,
-            preview: Some((DbTime::now(), cut_text(preview, PREVIEW))),
+            at: DbTime::now(),
+            preview: String::new(),
             buyer_unread: i32::from(!from_buyer),
             seller_unread: i32::from(from_buyer && !alone),
         }
     }
 
-    /// Says whether the thread is there and, when a case is named, still bound to that case.
+    /// For a card, which has no text of its own. Says whether the thread is there and, when a case is named, still bound to that case.
     async fn touch_thread(
         &self,
         conn: &mut PgConnection,
         case: Option<Uuid>,
     ) -> Result<bool, DbError> {
-        let (at, line) = self.preview.as_ref().map(|(at, line)| (at, line)).unzip();
-        Ok(
-            sqlx::query_scalar("SELECT public.touch_thread($1, $2, $3, $4, $5, $6)")
-                .bind(&self.conversation_id)
-                .bind(at)
-                .bind(line)
-                .bind(self.buyer_unread)
-                .bind(self.seller_unread)
-                .bind(case)
-                .fetch_one(conn)
-                .await?,
+        let touched = sqlx::query(
+            r#"UPDATE "Conversation"
+                  SET "lastMessageAt" = $2, "lastMessageText" = $3, "buyerUnread" = "buyerUnread" + $4, "sellerUnread" = "sellerUnread" + $5
+                WHERE "id" = $1 AND ($6::uuid IS NULL OR "visaApplicationId" = $6)"#,
         )
+        .bind(&self.conversation_id)
+        .bind(self.at)
+        .bind(&self.preview)
+        .bind(self.buyer_unread)
+        .bind(self.seller_unread)
+        .bind(case)
+        .execute(conn)
+        .await?;
+        Ok(touched.rows_affected() == 1)
     }
 
     async fn insert(&self, conn: &mut PgConnection) -> Result<SerializedMessage, DbError> {
@@ -1030,23 +1028,34 @@ impl Draft {
         // After the locks before it, so that messages stand in the order in which they got through.
         let now = DbTime::now();
         let offer = (self.kind == PlainKind::Offer.as_str()).then_some("pending");
-        sqlx::query(
-            r#"INSERT INTO "Message" ("id", "conversationId", "senderProfileId", "body", "kind", "offerAmount", "offerStatus", "metaJson",
-                                      "replyToId", "createdAt")
-               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)"#,
-        )
-        .bind(&id)
-        .bind(&self.conversation_id)
-        .bind(self.sender)
-        .bind(&self.body)
-        .bind(self.kind)
-        .bind(self.offer_amount)
-        .bind(offer)
-        .bind(&self.meta_json)
-        .bind(&self.reply_to_id)
-        .bind(now)
-        .execute(&mut *conn)
-        .await?;
+        let plain = self.offer_amount.is_none()
+            && offer.is_none()
+            && self.meta_json.is_none()
+            && self.reply_to_id.is_none();
+        let row = sqlx::query(if plain {
+            // This service's login may write no other column where nothing but such lines is written.
+            r#"INSERT INTO "Message" ("id", "conversationId", "senderProfileId", "body", "kind", "createdAt") VALUES ($1, $2, $3, $4, $5, $6)"#
+        } else {
+            r#"INSERT INTO "Message" ("id", "conversationId", "senderProfileId", "body", "kind", "createdAt", "offerAmount", "offerStatus",
+                                      "metaJson", "replyToId")
+               VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10)"#
+        });
+        let row = row
+            .bind(&id)
+            .bind(&self.conversation_id)
+            .bind(self.sender)
+            .bind(&self.body)
+            .bind(self.kind)
+            .bind(now);
+        let row = if plain {
+            row
+        } else {
+            row.bind(self.offer_amount)
+                .bind(offer)
+                .bind(&self.meta_json)
+                .bind(&self.reply_to_id)
+        };
+        row.execute(&mut *conn).await?;
         let quoted: Option<(String, String, Uuid, Option<DbTime>)> = match &self.reply_to_id {
             None => None,
             // Once more: it may have been taken back in the meantime.
@@ -1080,10 +1089,14 @@ impl Draft {
         Ok(serialize_message(&row, self.sender))
     }
 
-    /// Message first, thread second: the order of everything without a card.
+    /// Message first, thread second: the order of everything without a card. What the thread shows of it is read from the message itself.
     async fn post(&self, conn: &mut PgConnection) -> Result<SerializedMessage, DbError> {
         let sent = self.insert(conn).await?;
-        if !self.touch_thread(conn, None).await? {
+        let touched: bool = sqlx::query_scalar("SELECT public.touch_thread($1)")
+            .bind(&sent.id)
+            .fetch_one(conn)
+            .await?;
+        if !touched {
             return Err(sqlx::Error::RowNotFound.into());
         }
         Ok(sent)
@@ -1161,12 +1174,9 @@ where
         Some(id) => quotable(db, &convo.id, id).await?,
     };
     let is_offer = opts.kind == PlainKind::Offer;
-    let mut draft = Draft::new(convo, sender, opts.kind.as_str(), text, text);
+    let mut draft = Draft::new(convo, sender, opts.kind.as_str(), text);
     draft.reply_to_id = reply_to_id;
     draft.offer_amount = opts.offer_amount.filter(|_| is_offer);
-    if opts.kind == PlainKind::PartnerWelcome {
-        draft.preview = None;
-    }
     let sent = db
         .transaction_with(tx, move |tx| {
             Box::pin(async move {
@@ -1254,7 +1264,7 @@ pub async fn insert_text_message(
     if has_nul(text) {
         return Err(SendRefusal::BodyNul.into());
     }
-    let draft = Draft::new(convo, sender, PlainKind::Text.as_str(), text, text);
+    let draft = Draft::new(convo, sender, PlainKind::Text.as_str(), text);
     Ok(draft.post(tx).await?)
 }
 
@@ -1527,7 +1537,8 @@ pub async fn insert_visa_card(
     if matches!(&meta, VisaMeta::Checkout(card) if card.status == CheckoutStatus::Paid) {
         return Err(SendRefusal::VisaPaid.into());
     }
-    let mut draft = Draft::new(convo, sender, meta.kind(), "", preview);
+    let mut draft = Draft::new(convo, sender, meta.kind(), "");
+    draft.preview = cut_text(preview, PREVIEW);
     draft.meta_json = Some(json);
     db.transaction(move |tx| {
         Box::pin(async move {
@@ -1584,7 +1595,8 @@ pub async fn insert_trip_card(
             return Err(SendRefusal::TripTraveller.into());
         }
     }
-    let mut draft = Draft::new(convo, sender, meta.kind(), "", preview);
+    let mut draft = Draft::new(convo, sender, meta.kind(), "");
+    draft.preview = cut_text(preview, PREVIEW);
     draft.meta_json = Some(json);
     let traveller = convo.buyer_profile_id;
     db.transaction(move |tx| {

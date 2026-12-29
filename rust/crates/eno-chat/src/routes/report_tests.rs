@@ -388,22 +388,31 @@ async fn answers_and_rows_as_typescript() {
     assert!(steps > 400);
 }
 
-/// TypeScript names no limit (decision 25).
+/// TypeScript names no limit of its own here (decision 25); this service's is the one of the other routes.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn a_long_body() {
     let (url, mut owner) = database().await;
     let cx = cx(&url, &auth_server(), "");
     run(&mut owner, &format!("{BASE}{SESSIONS}")).await;
-    for (r, size, text) in [
-        ("report", 10 << 20, r#"{"error":"Invalid reason"}"#),
-        ("report", (10 << 20) + 1, r#"{"error":"Invalid body"}"#),
-        ("appeal", 10 << 20, r#"{"error":"missing_fields"}"#),
-        ("appeal", (10 << 20) + 1, r#"{"error":"bad_request"}"#),
+    let too_large = (413, r#"{"error":"payload_too_large"}"#);
+    for (r, size, (status, text)) in [
+        (
+            "report",
+            JSON_BODY_CAP,
+            (400, r#"{"error":"Invalid reason"}"#),
+        ),
+        ("report", JSON_BODY_CAP + 1, too_large),
+        (
+            "appeal",
+            JSON_BODY_CAP,
+            (400, r#"{"error":"missing_fields"}"#),
+        ),
+        ("appeal", JSON_BODY_CAP + 1, too_large),
     ] {
         let body = [b"{}", &vec![b' '; size - 2][..]].concat();
         let got = ask(&cx, request(r, Some(P), body)).await;
-        assert_eq!(got, (400, text.to_owned()), "{r} {size}");
+        assert_eq!(got, (status, text.to_owned()), "{r} {size}");
     }
 }
 
