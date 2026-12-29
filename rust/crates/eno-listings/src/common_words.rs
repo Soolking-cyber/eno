@@ -139,7 +139,9 @@ impl Question {
             // first / (both / sample) rows are walked.
             first.saturating_mul(sample) < collected.saturating_mul(shares.both)
         });
-        narrow || soon
+        // Words of most rows: the index of the texts leaves nothing out.
+        let everywhere = shares.words.saturating_mul(3) >= sample.saturating_mul(2);
+        narrow || soon || everywhere
     }
 }
 
@@ -231,10 +233,12 @@ mod tests {
         // A common one is walked to for a page, and collected for a count.
         assert!(free.reads_rows(shares(36, 150, 36), Some(600)));
         assert!(!free.reads_rows(shares(36, 150, 36), Some(9_000)));
-        assert!(!free.reads_rows(shares(150, 150, 150), None));
+        assert!(!free.reads_rows(shares(90, 150, 90), None));
+        // One that nearly every row has leaves nothing to an index.
+        assert!(free.reads_rows(shares(150, 150, 150), None));
         // Only a condition with an index of its own chooses the rows instead.
-        assert!(chosen.reads_rows(shares(150, 7, 7), None));
-        assert!(!free.reads_rows(shares(150, 7, 7), None));
+        assert!(chosen.reads_rows(shares(36, 7, 2), None));
+        assert!(!free.reads_rows(shares(36, 7, 2), None));
         assert!(!chosen.reads_rows(shares(36, 60, 30), None));
     }
 }
