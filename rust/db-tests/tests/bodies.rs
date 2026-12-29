@@ -96,7 +96,7 @@ async fn no_route_reads_a_body_without_end() {
                 // It keeps nothing of a body that is no form; tests/uploads.rs has the forms.
                 "/api/upload" => SENT,
                 // Read to its end for Next, and not kept.
-                "/api/mcp" => 10 << 20,
+                "/api/mcp" => SENT,
                 "/api/mcp/search" => 128 * 1024,
                 _ => JSON_BODY_CAP,
             };
