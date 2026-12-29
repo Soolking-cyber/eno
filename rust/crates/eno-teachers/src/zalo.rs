@@ -65,7 +65,7 @@ const SEEN_BY_SHOWN: i64 = 100;
 /// At most this many reveals in flight in one process: each holds a transaction's connection while it reads through the pool.
 const REVEAL_SLOTS: usize = 3;
 const SWEEP_PAGE: i64 = 200;
-const SWEEP_PAGES: usize = 100;
+const SWEEP_PAGES: i64 = 100;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "snake_case")]
@@ -472,22 +472,32 @@ pub async fn withdraw_zalo_for_cover_off(
     if cleared != 1 {
         return Ok(false);
     }
-    let reason = if a.by_sweep {
-        "sweep_cover_off"
-    } else {
-        "cover_off"
-    };
-    let detail = json!({"teacherProfileId": a.teacher_profile_id, "reason": reason});
-    audit(
+    note_cover_off(
         tx,
         a.profile_id,
+        a.teacher_profile_id,
         a.actor_ip,
-        "teacher.zalo.off",
-        &detail,
         a.by_sweep,
     )
     .await?;
     Ok(true)
+}
+
+async fn note_cover_off(
+    tx: &mut Tx<'_>,
+    profile_id: Uuid,
+    teacher_profile_id: &str,
+    actor_ip: Option<&str>,
+    by_sweep: bool,
+) -> Result<(), DbError> {
+    let reason = if by_sweep {
+        "sweep_cover_off"
+    } else {
+        "cover_off"
+    };
+    let detail = json!({"teacherProfileId": teacher_profile_id, "reason": reason});
+    let action = "teacher.zalo.off";
+    audit(tx, profile_id, actor_ip, action, &detail, by_sweep).await
 }
 
 /// A row of the compliance log, never with the number. A log busy for 2 s fails the save. The wait is put back afterwards: this can run
@@ -940,30 +950,12 @@ async fn reveal_in_tx(tx: &mut Tx<'_>, a: Ask) -> Result<Option<RevealResult>, D
 /// off is deleted. A number under an older notice stays while cover is on.
 pub async fn sweep_zalo(db: &Db, now: DbTime) -> Result<SweepZalo, DbError> {
     let today = vn_day_window(now).day;
-    let pool_keys_erased = sqlx::query(
-        r#"UPDATE "TeacherZaloReveal" SET "poolKey" = NULL WHERE "poolKey" IS NOT NULL AND "day" < $1"#,
-    )
-    .bind(&today)
-    .execute(db.one_write())
-    .await?
-    .rows_affected();
-    let counts_deleted = sqlx::query(
-        r#"DELETE FROM "TeacherZaloReveal" WHERE "teacherProfileId" IS NULL AND "day" < $1"#,
-    )
-    .bind(&today)
-    .execute(db.one_write())
-    .await?
-    .rows_affected();
+    let pool_keys_erased = erase_view_keys(db.one_write(), &today).await?;
+    let counts_deleted = drop_orphan_views(db.one_write(), &today).await?;
     let mut numbers_deleted = 0;
     // A page that clears none ends it: a row that stays is one whose cover was switched on meanwhile.
     for _ in 0..SWEEP_PAGES {
-        let off: Vec<(String, Uuid)> = sqlx::query_as(
-            r#"SELECT t."id", t."profileId" FROM "TeacherProfile" t JOIN "TeacherPrivate" p ON p."teacherProfileId" = t."id"
-               WHERE p."coverZalo" IS NOT NULL AND t."coverOpen" = false ORDER BY t."id" LIMIT $1"#,
-        )
-        .bind(SWEEP_PAGE)
-        .fetch_all(db)
-        .await?;
+        let off = numbers_to_drop(db, SWEEP_PAGE).await?;
         let page = off.len();
         let mut cleared = 0;
         for (teacher_profile_id, profile_id) in off {
@@ -986,6 +978,45 @@ pub async fn sweep_zalo(db: &Db, now: DbTime) -> Result<SweepZalo, DbError> {
     })
 }
 
+/// The counts of a sweep now, in a transaction that the caller takes back. The numbers are counted, not erased: each would also write an
+/// audit row, and wait for the lock of all of them.
+pub async fn rehearse_zalo(tx: &mut Tx<'_>, now: DbTime) -> Result<SweepZalo, DbError> {
+    let today = vn_day_window(now).day;
+    let most = SWEEP_PAGE * SWEEP_PAGES;
+    Ok(SweepZalo {
+        pool_keys_erased: erase_view_keys(&mut **tx, &today).await?,
+        counts_deleted: drop_orphan_views(&mut **tx, &today).await?,
+        numbers_deleted: numbers_to_drop(&mut **tx, most).await?.len() as u64,
+    })
+}
+
+// The rows are behind functions of scripts/rust-login-timers.sql: the service's login reads neither a number nor who looked at one.
+
+async fn erase_view_keys(e: impl PgExecutor<'_>, today: &str) -> Result<u64, DbError> {
+    let erased: i64 = sqlx::query_scalar("SELECT erase_cover_view_keys($1)")
+        .bind(today)
+        .fetch_one(e)
+        .await?;
+    Ok(erased.unsigned_abs())
+}
+
+async fn drop_orphan_views(e: impl PgExecutor<'_>, today: &str) -> Result<u64, DbError> {
+    let gone: i64 = sqlx::query_scalar("SELECT drop_orphan_cover_views($1)")
+        .bind(today)
+        .fetch_one(e)
+        .await?;
+    Ok(gone.unsigned_abs())
+}
+
+async fn numbers_to_drop(
+    e: impl PgExecutor<'_>,
+    most: i64,
+) -> Result<Vec<(String, Uuid)>, DbError> {
+    let off = sqlx::query_as("SELECT teacher, account FROM cover_numbers_to_drop($1)");
+    Ok(off.bind(most).fetch_all(e).await?)
+}
+
+/// Under the teacher's lock the function asks once more whether the cover is off, and writes the line of the audit log itself.
 async fn sweep_one(
     tx: &mut Tx<'_>,
     profile_id: Uuid,
@@ -993,19 +1024,11 @@ async fn sweep_one(
 ) -> Result<bool, DbError> {
     tx.lock(&LockKey::text(format!("teacher:{profile_id}")))
         .await?;
-    let open: Option<bool> =
-        sqlx::query_scalar(r#"SELECT "coverOpen" FROM "TeacherProfile" WHERE "id" = $1"#)
-            .bind(teacher_profile_id)
-            .fetch_optional(&mut **tx)
-            .await?;
-    let a = WithdrawZalo {
-        profile_id,
-        teacher_profile_id,
-        cover_open: open == Some(true),
-        actor_ip: None,
-        by_sweep: true,
-    };
-    withdraw_zalo_for_cover_off(tx, a).await
+    let cleared = sqlx::query_scalar("SELECT drop_cover_number($1)");
+    Ok(cleared
+        .bind(teacher_profile_id)
+        .fetch_one(&mut **tx)
+        .await?)
 }
 
 #[cfg(test)]

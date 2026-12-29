@@ -40,6 +40,8 @@ pub struct Db {
     /// One place fewer than the pool has: with every place in slow pages, a rate limit could not count and would let
     /// the requests pass that fill it.
     long: Arc<Semaphore>,
+    /// See [`Db::with_share`].
+    share: Option<Arc<Semaphore>>,
     /// How many wait at `long` now.
     queued: Arc<AtomicUsize>,
     tasks: TaskTracker,
@@ -76,10 +78,21 @@ impl Db {
             long: Arc::new(Semaphore::new(
                 config.max_connections.saturating_sub(1).max(1),
             )),
+            share: None,
             queued: Arc::default(),
             tasks: TaskTracker::new(),
             stopping: CancellationToken::new(),
         })
+    }
+
+    /// The same pool for callers who together hold at most `places` of it with page reads and transactions, however many questions they ask
+    /// at once. Each call makes a share of its own.
+    #[must_use]
+    pub fn with_share(&self, places: usize) -> Self {
+        Self {
+            share: Some(Arc::new(Semaphore::new(places))),
+            ..self.clone()
+        }
     }
 
     /// [`Db::open`], and one connection made at once: a wrong address or login is an error here.
@@ -100,6 +113,11 @@ impl Db {
     /// Waits at most `bounds.wait`, for a free place and for a connection to be made or questioned.
     pub(crate) async fn lease(&self, bounds: Bounds) -> Result<Lease, DbError> {
         let place = async {
+            // Before a place of all: those who wait here take none from the others.
+            let share = match &self.share {
+                Some(share) if !bounds.short => share.clone().acquire_owned().await.ok(),
+                _ => None,
+            };
             let long = if bounds.short {
                 None
             } else {
@@ -112,12 +130,12 @@ impl Db {
                     }
                 }
             };
-            self.pool.get().await.map(|slot| (slot, long))
+            self.pool.get().await.map(|slot| (slot, (share, long)))
         };
         match timeout(bounds.wait, place).await {
-            Ok(Ok((slot, long))) => Ok(Lease {
+            Ok(Ok((slot, places))) => Ok(Lease {
                 slot: Some(slot),
-                long,
+                places,
                 pool: self.pool.clone(),
                 dropped: End::Broken,
             }),
@@ -308,10 +326,13 @@ pub(crate) enum End {
     Broken,
 }
 
+/// In the caller's share, and among all page reads.
+type Places = (Option<OwnedSemaphorePermit>, Option<OwnedSemaphorePermit>);
+
 /// One connection, on loan.
 pub(crate) struct Lease {
     slot: Option<Object<Connector>>,
-    long: Option<OwnedSemaphorePermit>,
+    places: Places,
     pool: Pool<Connector>,
     /// What it means if nobody says how the work ended.
     dropped: End,
@@ -349,9 +370,9 @@ impl Lease {
                     drop(Object::take(slot));
                     return;
                 };
-                let long = self.long.take();
+                let places = std::mem::take(&mut self.places);
                 runtime.spawn(async move {
-                    let _until_settled = long;
+                    let _until_settled = places;
                     match ping(&mut slot.conn, SETTLE_LIMIT).await {
                         Ok(()) => slot.since = Instant::now(),
                         Err(_) => drop(Object::take(slot)),

@@ -2,6 +2,9 @@
 //!
 //! The nightly clean-up of the public `listing-videos` bucket. A video is uploaded before its listing exists, so an abandoned form
 //! leaves a file nobody points at. Whatever is older than a day and named by no `Listing.video` is deleted.
+//!
+//! Where it differs from TypeScript: a run that would delete too much deletes nothing and fails (see [`refusal`]), and so does one
+//! whose storage names fewer deleted files than it was asked for.
 
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -32,8 +35,13 @@ const MOST: u32 = 10_000;
 /// How many names one call to [`eno_fetch::storage::Bucket::remove`] puts into one delete.
 const A_DELETE: usize = 100;
 
+/// More than this many files in one night is not what abandoned forms leave.
+const MOST_ORPHANS: usize = 200;
+/// Up to here the orphans may outnumber the clips that listings show.
+const FEW_ORPHANS: usize = 20;
+
 #[derive(Debug, PartialEq, Serialize)]
-struct Done {
+pub struct Done {
     ok: bool,
     referenced: usize,
     removed: usize,
@@ -63,6 +71,24 @@ enum Outcome {
     Fail(Fail),
 }
 
+/// Why nothing is deleted at all. A login that may not see the listings gets no rows and no error, and then every clip looks like an orphan.
+fn refusal(referenced: usize, orphans: usize) -> Option<String> {
+    let why = if orphans == 0 {
+        return None;
+    } else if referenced == 0 {
+        "no listing shows a clip".to_owned()
+    } else if orphans > MOST_ORPHANS {
+        format!("more than {MOST_ORPHANS} in one run")
+    } else if orphans > FEW_ORPHANS && orphans > referenced {
+        format!("more than the {referenced} that listings show")
+    } else {
+        return None;
+    };
+    Some(format!(
+        "refused, nothing deleted: {orphans} files look abandoned, {why}"
+    ))
+}
+
 /// Whether the file is deleted. Every doubt keeps it: a name without a dot (a folder), a name a listing has, a birth that cannot be
 /// read, and the epoch itself.
 fn is_orphan(
@@ -84,7 +110,18 @@ fn is_orphan(
     born != 0.0 && born < cutoff_ms
 }
 
-async fn sweep(cx: &Cx) -> Result<Outcome, Error> {
+/// The answer of a run now, which deletes nothing.
+///
+/// # Errors
+/// The database or the storage did not answer as it should.
+pub async fn rehearse(cx: &Cx) -> Result<Done, Error> {
+    match sweep(cx, true).await? {
+        Outcome::Done(done) => Ok(done),
+        Outcome::Fail(fail) => Err(Error::Other(fail.error)),
+    }
+}
+
+async fn sweep(cx: &Cx, rehearsal: bool) -> Result<Outcome, Error> {
     let rows: Vec<String> = sqlx::query_scalar(VIDEOS_SQL)
         .fetch_all(&cx.db)
         .await
@@ -117,11 +154,24 @@ async fn sweep(cx: &Cx) -> Result<Outcome, Error> {
         }
     }
 
-    // One delete at a time here, so that an accepted one with an odd answer does not end the others.
-    for some in orphans.chunks(A_DELETE) {
-        match bucket.remove(some, &mut Vec::new()).await {
-            Ok(()) | Err(StorageError::BadAnswer) => {}
-            Err(error) => return Ok(Outcome::Fail(Fail::new(&error, Some(orphans.len())))),
+    if let Some(error) = refusal(referenced.len(), orphans.len()) {
+        tracing::error!("[video-gc] {error}");
+        let orphans = Some(orphans.len());
+        return Ok(Outcome::Fail(Fail { error, orphans }));
+    }
+
+    let doomed = if rehearsal { &[][..] } else { &orphans };
+    for some in doomed.chunks(A_DELETE) {
+        let mut gone = Vec::new();
+        if let Err(error) = bucket.remove(some, &mut gone).await {
+            return Ok(Outcome::Fail(Fail::new(&error, Some(orphans.len()))));
+        }
+        // A login without the right to a file gets no error, only a shorter list.
+        if gone.len() < some.len() {
+            let error = format!("only {} of {} files were deleted", gone.len(), some.len());
+            tracing::error!("[video-gc] {error}");
+            let orphans = Some(orphans.len());
+            return Ok(Outcome::Fail(Fail { error, orphans }));
         }
     }
     Ok(Outcome::Done(Done {
@@ -170,7 +220,7 @@ async fn video_gc(
     }
     let db = cx.db.clone();
     // A caller that hangs up must not stop the run: in Next the handler runs on.
-    let run = db.run_to_end(async move { sweep(&cx).await });
+    let run = db.run_to_end(async move { sweep(&cx, false).await });
     Ok(match run.await.map_err(|error| unhandled(&error))? {
         Outcome::Done(done) => Json(done).into_response(),
         Outcome::Fail(fail) => (StatusCode::INTERNAL_SERVER_ERROR, Json(fail)).into_response(),

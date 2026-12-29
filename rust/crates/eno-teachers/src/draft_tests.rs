@@ -238,10 +238,20 @@ async fn reads_and_the_retention_as_the_typescript_has_them() {
     let recorded = recorded();
     let mut t = tables().await;
     t.fill(&recorded["empty"], &recorded["readSeed"]).await;
+    // The recordings also sweep on days that are still to come.
+    let functions = include_str!("../../../../scripts/rust-login-timers.sql")
+        .lines()
+        .filter(|line| !line.ends_with("-- the clock"))
+        .collect::<Vec<_>>()
+        .join("\n");
+    let functions = sqlx::raw_sql(sqlx::AssertSqlSafe(functions));
+    functions.execute(&mut t.admin).await.unwrap();
     same_reads(&t, &recorded["read"]).await;
     for case in recorded["purged"].as_array().unwrap() {
         let now = DbTime::from_millis(case[0].as_i64().unwrap()).unwrap();
-        let gone = purge_stale_teacher_drafts(&t.db, now).await.unwrap();
+        let gone = purge_stale_teacher_drafts(t.db.one_write(), now)
+            .await
+            .unwrap();
         assert_eq!(json!(gone), case[1], "{case}");
     }
     let kept =
