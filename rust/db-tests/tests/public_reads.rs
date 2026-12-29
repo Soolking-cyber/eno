@@ -121,6 +121,13 @@ fn server() -> Router {
         // The catalogues for Google and Meta ask for these.
         "FEED_USER" => Some("reader".to_owned()),
         "FEED_PASSWORD" => Some("l1-pass".to_owned()),
+        "ADS_CREATIVE_OPEN" => Some("1".to_owned()),
+        // The counters, of which the views of a listing are one.
+        "ENO_RS_COUNT_BEACONS" => Some("true".to_owned()),
+        "ENO_NEXT_URL" => Some("http://127.0.0.1:1".to_owned()),
+        "ENO_INTERNAL_SECRET" => Some("i".repeat(64)),
+        "ADMIN_EMAILS" => Some("staff@l1.example.test".to_owned()),
+        "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" => Some("key".to_owned()),
         name => std::env::var(name).ok(),
     };
     let guard = eno_guard::Guard::new(eno_server::settings(env).expect("settings")).expect("guard");
@@ -181,11 +188,14 @@ async fn one_visitor_has_two_at_once(app: &Router) {
         .await
         .expect("lock");
     let mut waiting = Vec::new();
-    for target in ["/api/listings/map?q=one", "/api/category-rails"] {
+    for target in ["/api/listings/map?q=one", "/api/listings?q=one"] {
         waiting.push(tokio::spawn(from("203.0.113.9", target)));
     }
     tokio::time::sleep(Duration::from_millis(300)).await;
     let more = [
+        "/api/listings",
+        "/api/listings/buildings?category=rentals",
+        "/api/brands?category=all",
         "/api/listings/map",
         "/api/category-rails",
         "/api/brands/l1-brand/models",
@@ -280,9 +290,85 @@ async fn every_address_answers_with_the_rights_of_the_file() {
     assert_eq!((status, band.contains(r#""n":12"#)), (200, true), "{band}");
 
     shelves(&app).await;
+    feed(&app).await;
     each_right_is_needed(&app).await;
     one_visitor_has_two_at_once(&app).await;
+    each_right_of_the_feed_is_needed().await;
     places_and_listing_files(&app).await;
+    a_view_is_counted_once(&app).await;
+}
+
+async fn views_of(id: &str) -> (i32, bool) {
+    let mut owner = common::owner().await;
+    let sql =
+        r#"SELECT views, "updatedAt" > now() - interval '1 hour' FROM "Listing" WHERE id = $1"#;
+    let row: (i32, bool) = sqlx::query_as(sql)
+        .bind(id)
+        .fetch_one(&mut owner)
+        .await
+        .expect("views");
+    row
+}
+
+/// One view for a visitor and a listing, however many come at once, whichever server counts it; none for a crawler, a listing that is not
+/// shown, or one that is not there.
+async fn a_view_is_counted_once(app: &Router) {
+    let mut owner = common::owner().await;
+    let old =
+        r#"UPDATE "Listing" SET "updatedAt" = '2026-01-01' WHERE id IN ('l1-open', 'l1-draft')"#;
+    owner.execute(old).await.expect("an old edit");
+    let view = async |id: &str, visitor: &str, agent: &str| {
+        let request = Request::post(format!("/api/listings/{id}/view"))
+            .header("host", "eno.vn")
+            .header("origin", "https://eno.vn")
+            .header("x-eno-edge", "edge")
+            .header("cf-connecting-ip", visitor)
+            .header(header::USER_AGENT, agent);
+        let request = request.body(Body::empty()).expect("request");
+        let answer = app.clone().oneshot(request).await.expect("answer");
+        let status = answer.status().as_u16();
+        let body = to_bytes(answer.into_body(), 4096).await.expect("body");
+        (status, String::from_utf8(body.to_vec()).expect("text"))
+    };
+    const PHONE: &str = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) Safari/604.1";
+    let counted = |yes: bool| (200, format!(r#"{{"ok":true,"counted":{yes}}}"#));
+    let (before, _) = views_of("l1-open").await;
+    let one = visitor();
+    let many = futures_util::future::join_all((0..8).map(|_| view("l1-open", &one, PHONE))).await;
+    let new = many
+        .iter()
+        .filter(|answer| **answer == counted(true))
+        .count();
+    let old = many
+        .iter()
+        .filter(|answer| **answer == counted(false))
+        .count();
+    assert_eq!((new, old), (1, 7), "{many:?}");
+    assert_eq!(view("l1-open", &visitor(), PHONE).await, counted(true));
+    assert_eq!(
+        view("l1-open", &visitor(), "Googlebot/2.1").await,
+        counted(false)
+    );
+    owner
+        .execute(r#"DELETE FROM rl_window WHERE key LIKE '198.51.100.7:%'"#)
+        .await
+        .expect("no mark of a run before");
+    // Next was asked first: its mark is a row of the same limiter.
+    let seen = "198.51.100.7".to_owned();
+    sqlx::query("SELECT * FROM public.rl_check($1, $2, 1, 21600)")
+        .bind("listing-view")
+        .bind(format!("{seen}:l1-open"))
+        .fetch_all(&mut owner)
+        .await
+        .expect("a mark");
+    assert_eq!(view("l1-open", &seen, PHONE).await, counted(false));
+    // Not an edit: when the listing was last changed stays.
+    assert_eq!(views_of("l1-open").await, (before + 2, false));
+    let (draft, _) = views_of("l1-draft").await;
+    for hidden in ["l1-draft", "l1-nobody"] {
+        assert_eq!(view(hidden, &visitor(), PHONE).await, counted(false));
+    }
+    assert_eq!(views_of("l1-draft").await, (draft, false));
 }
 
 /// The rails of the home page and the typeahead, with every way a listing can be asked for.
@@ -340,6 +426,44 @@ async fn shelves(app: &Router) {
     }
 }
 
+/// The feed with every filter that reads a column of its own, the buildings and the brands.
+const FEED: [&str; 12] = [
+    "/api/listings?brand=l1-brand&limit=12",
+    "/api/listings?q=openrow",
+    "/api/listings?q=openrow&spell=1&sort=price-low",
+    "/api/listings?category=electronics&histogram=1",
+    "/api/listings?category=rentals&attr_bedrooms=2&range_areaM2=20-60",
+    "/api/listings?category=vehicles&range_year=2015-2020&range_mileageKm=0-90000",
+    "/api/listings?category=jobs&pay=stated",
+    "/api/listings?lat=10.7769&lng=106.7009&radiusKm=5&mapArea=8&brand=l1-brand",
+    "/api/listings?ids=l1-open,l1-desk,l1-draft",
+    "/api/listings/buildings?category=rentals",
+    "/api/brands?category=all",
+    "/api/brands?category=electronics&seller=l1-member",
+];
+
+async fn feed(app: &Router) {
+    for target in FEED {
+        let (status, body) = ask(app, target, false).await;
+        assert_eq!(status, 200, "{target}: {body}");
+        for mark in HIDDEN {
+            assert!(!body.contains(mark), "{target} shows {mark}");
+        }
+        assert!(
+            !body.contains(NAME_OF_NOBODY_ELSE) && !body.contains("@l1.example.test"),
+            "{target}"
+        );
+        let shows = ["brand=", "q=", "ids=", "pay="]
+            .iter()
+            .any(|with| target.contains(with));
+        assert_eq!(body.contains(OPEN), shows, "{target}: {body}");
+    }
+    for mark in HIDDEN {
+        let (status, body) = ask(app, &format!("/api/listings?q={mark}"), false).await;
+        assert_eq!((status, body.contains("l1-")), (200, false), "{body}");
+    }
+}
+
 /// Without any one of the columns that only the shelves read, an answer is another one: none was granted for nothing.
 async fn each_right_is_needed(app: &Router) {
     let mut owner = common::owner().await;
@@ -375,6 +499,101 @@ async fn each_right_is_needed(app: &Router) {
         }
     }
     assert_eq!(whole, answers().await, "the rights did not come back");
+}
+
+/// What reads the columns that only the feed and the brands need: two ads, one of them of no listing, two ranges, the catalogue.
+const WITH_ADS: [(&str, &str); 5] = [
+    ("/api/listings?brand=l1-brand&limit=12", r#""adId":"l1-ad""#),
+    (
+        "/api/listings?category=rentals&adc=1&limit=12",
+        "l1-headline",
+    ),
+    (
+        "/api/listings?category=jobs&range_salaryM=1-900",
+        "\"total\":0",
+    ),
+    (
+        "/api/listings?category=vehicles&range_engineCc=100-200",
+        "\"total\":0",
+    ),
+    ("/api/brands", r#""slug":"l1-brand""#),
+];
+
+async fn each_right_of_the_feed_is_needed() {
+    let mut owner = common::owner().await;
+    for sql in [
+        r#"DELETE FROM "ListingAd" WHERE id LIKE 'l1-%'"#,
+        r#"DELETE FROM "AdCreative" WHERE id LIKE 'l1-%'"#,
+        r#"UPDATE "Brand" SET "listingCount" = 9 WHERE slug = 'l1-brand'"#,
+        r#"INSERT INTO "AdCreative" (id, "sellerId", "legalName", "taxCode", "advertiserName", headline, body, "sourceLang", "imageUrl", "clickUrl",
+             "landingHost", "contentHash", status, reasons, scores, "reviewModel", "reviewedAt", "updatedAt")
+           VALUES ('l1-creative', 'l1-member', 'x', 'x', 'l1-advertiser', 'l1-headline', 'l1-body', 'en', 'https://db.example.test/ad.webp',
+             'https://ad.example.test/', 'ad.example.test', 'h', 'approved', '[]', '{}', 'm', now(), now())"#,
+        r#"INSERT INTO "ListingAd" (id, "listingId", "creativeId", "sellerId", "bookedByKeyId", via, status, "startsAt", "endsAt", amount, asset,
+             network, "payTo", "paymentId", "authFrom", "authNonce", "authValidBefore", signature, "payloadJson", "updatedAt")
+           SELECT id, listing, creative, 'l1-member', 'k', 'v', 'active', now() - interval '1 day', now() + interval '1 day', '1', 'a',
+             'n', 'p', id, 'f', id, '1', 's', '{}', now()
+             FROM (VALUES ('l1-ad', 'l1-open-2', NULL), ('l1-ad-2', NULL, 'l1-creative'), ('l1-ad-desk', 'l1-desk', NULL),
+               ('l1-ad-draft', 'l1-draft', NULL)) v (id, listing, creative)"#,
+    ] {
+        owner
+            .execute(sql)
+            .await
+            .unwrap_or_else(|error| panic!("{error}: {sql}"));
+    }
+    // A new server each time: one that has asked remembers its ads.
+    let answers = async || {
+        let app = server();
+        let mut all = Vec::new();
+        for (target, _) in WITH_ADS {
+            all.push(ask(&app, target, false).await);
+        }
+        all
+    };
+    let whole = answers().await;
+    for ((target, part), (status, body)) in WITH_ADS.iter().zip(&whole) {
+        assert_eq!(
+            (*status, body.contains(part)),
+            (200, true),
+            "{target}: {body}"
+        );
+    }
+    // Paid ads for a listing of a hidden desk and for a draft are there too, and are not drawn.
+    for (_, body) in &whole {
+        assert!(HIDDEN.iter().all(|mark| !body.contains(mark)), "{body}");
+        assert!(!body.contains("l1-ad-d"), "{body}");
+    }
+    assert_eq!(whole, answers().await, "the answers do not hold still");
+    for (table, columns) in [
+        ("Listing", "identityMarkNotice salaryM engineCc"),
+        ("Brand", "iconSlug logoPath listingCount"),
+        (
+            "ListingAd",
+            "id listingId creativeId status startsAt endsAt",
+        ),
+        (
+            "AdCreative",
+            "id status advertiserName headline body imageUrl clickUrl reviewModel",
+        ),
+    ] {
+        for column in columns.split(' ') {
+            let right = format!(r#"SELECT ("{column}") ON "{table}""#);
+            let taken = format!("REVOKE {right} FROM eno_rust");
+            owner.execute(AssertSqlSafe(taken)).await.expect("revoke");
+            let without = answers().await;
+            let back = format!("GRANT {right} TO eno_rust");
+            owner.execute(AssertSqlSafe(back)).await.expect("grant");
+            assert_ne!(whole, without, "{table}.{column} is not needed");
+        }
+    }
+    assert_eq!(whole, answers().await, "the rights did not come back");
+    for table in ["ListingAd", "AdCreative"] {
+        let sql = format!(r#"DELETE FROM "{table}" WHERE id LIKE 'l1-%'"#);
+        owner
+            .execute(AssertSqlSafe(sql))
+            .await
+            .expect("no ad for the others");
+    }
 }
 
 /// The cards of a place on the browse map, and the models of a brand.

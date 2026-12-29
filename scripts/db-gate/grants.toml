@@ -119,7 +119,12 @@ select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "pr
   # included, and what the listings are ranked and searched by.
   "negotiable", "previousPrice", "priceDropAt", "urgentUntil", "affiliateDiscountCode", "affiliateDiscountPercent", "lat", "lng", "video", "buildingKey", "marketPosition", "availabilityConfirmedAt", "engineL", "featured", "views", "savedCount", "contactCount", "sellerTrustScore", "rankScore", "searchText",
   # /sitemaps/listings-….xml: when an address was last changed.
-  "updatedAt"]
+  "updatedAt",
+  # /api/listings: which notice the mark of a checked identity on a teacher's card was agreed to under, by which the card shows it or not; and
+  # what two of its ranges and their counts filter by.
+  "identityMarkNotice", "engineCc", "salaryM"]
+# POST /api/listings/{id}/view adds one. No other column of a listing can be changed by this login.
+update = ["views"]
 
 [tables.Category]
 select = ["id", "slug", "name", "nameVi", "icon", "color"]
@@ -141,7 +146,16 @@ select = ["handle", "sellerId", "profileId"]
 
 # `id` orders the brands of the typeahead; a brand that is not `active` is not suggested.
 [tables.Brand]
-select = ["id", "slug", "name", "normalized", "status"]
+select = ["id", "slug", "name", "normalized", "status",
+  # /api/brands and the logos: what a brand is drawn with, and the order of the catalogue.
+  "iconSlug", "logoPath", "listingCount"]
+
+# /api/listings: the one paid ad of a first page, and what an advertiser's own card shows. Not who paid, how much, or a review's reasons.
+[tables.ListingAd]
+select = ["id", "listingId", "creativeId", "status", "startsAt", "endsAt"]
+
+[tables.AdCreative]
+select = ["id", "status", "advertiserName", "headline", "body", "imageUrl", "clickUrl", "reviewModel"]
 
 # Price bands, worked out by the nightly job.
 [tables.PriceStat]
