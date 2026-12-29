@@ -8,6 +8,7 @@ import { Prisma } from '@/generated/prisma/client'
 import { getGemini, GEMINI_MODEL } from '@/lib/gemini'
 import { quickThinking } from '@/lib/gemini-model'
 import { db } from '@/lib/db'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 import { safeFetch } from '@/lib/ssrf'
 import { refreshListingSurfaces } from '@/lib/listing-surfaces'
 import { PHOTO_HELD_NOTE } from '@/lib/listing-photo-hold'
@@ -67,6 +68,7 @@ export async function moderateListing(input: { title: string; description: strin
   // Fetch + downscale the images the buyer would see (public URLs). Cap at 4 to bound cost.
   const parts: { inlineData?: { mimeType: string; data: string }; text?: string }[] = []
   const downscale = async (raw: Buffer) => {
+    if (hasTooManyScans(raw)) throw new Error('jpeg_too_many_scans')
     const sharp = await getSharp()
     const buf = await sharp(raw, { limitInputPixels: 50_000_000 })
       .rotate()

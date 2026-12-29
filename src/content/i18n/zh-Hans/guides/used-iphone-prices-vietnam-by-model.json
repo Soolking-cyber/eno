@@ -1,11 +1,11 @@
 {
- "source": "b24afa6f1b4b951f",
+ "source": "311ddd64f2edef00",
  "strings": {
   "Used iPhone prices in Vietnam by model (December 2026)": "越南二手iPhone价格一览：按型号分列（2026年12月）",
   "Asking prices for used iPhones from the 11 to the 17 Pro Max on eno.vn on 13 December 2026, by storage, plus how battery, VN/A, Face ID and repairs move the price.": "eno.vn 2026年12月13日二手iPhone 11至17 Pro Max按容量划分的挂牌价，以及电池、VN/A、Face ID和维修对价格的影响。",
   "Used iPhone prices in Vietnam: iPhone 11 to iPhone 17 Pro Max, by model and storage": "越南二手iPhone价格：iPhone 11至iPhone 17 Pro Max，按型号和容量分列",
   "Used phones": "二手手机",
-  "On 13 December 2026, eno.vn had 363 used iPhone listings from the iPhone 11 to the iPhone 17 Pro Max in groups large enough to price, and asking prices rose with each generation and storage size. The iPhone 11 was the cheapest and the iPhone 17 Pro Max 512GB the most expensive. The table below gives every range. These are the prices sellers asked, not what the phones sold for.": "2026年12月13日，eno.vn上从iPhone 11到iPhone 17 Pro Max、数量足以定价的二手iPhone共有363条挂牌，挂牌价随机型代数和存储容量增加而上涨。iPhone 11最便宜，iPhone 17 Pro Max 512GB最贵。下表列出了所有价格区间。这些是卖家的挂牌价，不是成交价。",
+  "Used iPhone prices in Vietnam rise with each generation and storage size, from the iPhone 11 to the iPhone 17 Pro Max, across 363 listings on eno.vn on 13 December 2026. The iPhone 11 was the cheapest and the iPhone 17 Pro Max 512GB the most expensive. The table below gives every range. These are the prices sellers asked, not what the phones sold for.": "越南二手iPhone价格随机型代数和存储容量增加而上涨，从iPhone 11到iPhone 17 Pro Max皆是如此，依据是2026年12月13日eno.vn上的363条挂牌。iPhone 11最便宜，iPhone 17 Pro Max 512GB最贵。下表列出了所有价格区间。这些是卖家的挂牌价，不是成交价。",
   "On eno.vn on 13 December 2026, a used **iPhone 14 Pro Max 128GB** was listed at {{vnd:14990000-17390000}} (12 listings) and a **15 Pro Max 256GB** at {{vnd:19690000-23990000}} (35 listings).": "2026年12月13日，eno.vn上二手**iPhone 14 Pro Max 128GB**的挂牌价为{{vnd:14990000-17390000}}（12条挂牌），**15 Pro Max 256GB**为{{vnd:19690000-23990000}}（35条挂牌）。",
   "Condition labels move the price by roughly {{vnd:2000000}}. In one Ho Chi Minh City set of 14 Pro Max 128GB listings, phones marked 'scratches and dents' asked {{vnd:15390000-15690000}} and phones marked 'good condition' asked {{vnd:16890000-17390000}}.": "成色标签大致会让价格相差{{vnd:2000000}}。在Ho Chi Minh City一组14 Pro Max 128GB的挂牌中，标“有划痕和磕碰”的手机挂牌价为{{vnd:15390000-15690000}}，标“成色良好”的手机挂牌价为{{vnd:16890000-17390000}}。",
   "According to [Apple](https://support.apple.com/en-us/106348), batteries in the iPhone 14 and earlier are designed to keep 80% of their capacity at 500 full cycles. For the iPhone 15 and later the figure is 1,000 cycles.": "据[Apple](https://support.apple.com/en-us/106348)介绍，iPhone 14及更早机型的电池在500次完整充电循环后，设计上可保持80%的容量；iPhone 15及之后的机型则是1,000次循环。",

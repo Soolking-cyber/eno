@@ -30,7 +30,7 @@ const entries = [
   { slug: 'pictured', lang: 'en', label: 'Pictured', blurb: 'b', published: '2026-11-01', reviewed: '2026-11-01', reviewedDigest: 'x' },
   { slug: 'stale', lang: 'en', label: 'Stale', blurb: 'b', published: '2026-11-01', updated: '2026-11-03', reviewed: '2026-11-02', reviewedDigest: 'x' },
   // Live from 2026-11-10 only, the live-sentence tests' clock, so they crowd no other test's Keep reading.
-  ...['live-short', 'live-next', 'live-long', 'live-over', 'where-to-sell-used-items-vietnam'].map((slug) => ({ slug, lang: 'en', label: slug, blurb: 'b', published: '2026-11-10', reviewed: '2026-11-10', reviewedDigest: 'x' })),
+  ...['live-short', 'live-next', 'live-long', 'live-over', 'where-to-sell-used-items-vietnam', 'temple-of-literature-hanoi'].map((slug) => ({ slug, lang: 'en', label: slug, blurb: 'b', published: '2026-11-10', reviewed: '2026-11-10', reviewedDigest: 'x' })),
   { slug: 'live-vi', lang: 'vi', label: 'live-vi', blurb: 'b', published: '2026-11-10', reviewed: '2026-11-10', reviewedDigest: 'x' },
 ]
 
@@ -305,6 +305,14 @@ describe('the live sentence at the head of a guide\'s Google description (src/li
     const m = await libraryGuideMetadata('where-to-sell-used-items-vietnam', 'en')
     expect(m.description).toBe(GUIDE_SEARCH['where-to-sell-used-items-vietnam'].description)
     expect(liveLine).not.toHaveBeenCalled()
+  })
+
+  it('a search title alone (search-titles.ts) keeps the guide\'s own description and live sentence', async () => {
+    liveLine.mockResolvedValue(null)
+    const m = await libraryGuideMetadata('temple-of-literature-hanoi', 'en')
+    expect(String(m.title).startsWith(GUIDE_SEARCH['temple-of-literature-hanoi'].title)).toBe(true)
+    expect(m.description).toBe(withinResult('x', guide('temple-of-literature-hanoi').description).description)
+    expect(liveLine).toHaveBeenCalled()
   })
 
   it('a language-folder copy keeps its translated description', async () => {

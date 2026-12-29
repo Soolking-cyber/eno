@@ -1,4 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import sharp from 'sharp'
+import { jpegWithScans } from '@/test/jpeg-with-scans'
 
 const h = vi.hoisted(() => ({
   items: { findMany: vi.fn(), updateMany: vi.fn() },
@@ -6,12 +8,13 @@ const h = vi.hoisted(() => ({
   luna: vi.fn(),
   charge: vi.fn(async () => true),
   key: 'sk-test' as string | null,
+  photo: Buffer.alloc(0) as Buffer,
 }))
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/db', () => ({ db: { facebookImportItem: h.items, $executeRaw: h.execute } }))
 vi.mock('@/lib/ai-guard', () => ({ chargeAiGlobal: h.charge }))
 vi.mock('@/lib/gemini', () => ({ getGeminiVertex: () => null, GEMINI_MODEL: 'gemini-4-hydrogen' }))
-vi.mock('@/lib/ssrf', () => ({ safeFetch: vi.fn() }))
+vi.mock('@/lib/ssrf', () => ({ safeFetch: vi.fn(async () => new Response(new Uint8Array(h.photo))) }))
 vi.mock('@/lib/log', () => ({ logError: vi.fn(), logWarn: vi.fn() }))
 vi.mock('@/lib/classroom/llm-openai', () => ({ openAiConfig: () => (h.key ? { key: h.key, url: 'https://api.openai.com' } : null) }))
 vi.mock('./luna', () => ({ askLuna: h.luna }))
@@ -68,6 +71,16 @@ describe('sortPendingItems', () => {
     h.items.findMany.mockResolvedValue([item({ id: 'old', createdAt: new Date(Date.now() - 7 * 3600_000) })])
     await sortPendingItems()
     expect(h.items.updateMany.mock.calls[0][0].data).toMatchObject({ status: 'draft' })
+  })
+  it('a photo with more scans than a photo has is left out, and the text is still sorted', async () => {
+    const jpeg = await sharp({ create: { width: 48, height: 32, channels: 3, background: '#c87828' } }).jpeg().toBuffer()
+    h.items.findMany.mockResolvedValue([item({ raw: { ...raw, photos: ['https://x.test/1.jpg'] } })])
+    for (const [photo, shown] of [[jpeg, true], [jpegWithScans(jpeg, 300), false]] as const) {
+      h.luna.mockClear()
+      h.photo = photo
+      expect((await sortPendingItems()).sorted).toBe(1)
+      expect(h.luna.mock.calls[0].some((arg) => typeof arg === 'string' && arg.startsWith('/9j/'))).toBe(shown)
+    }
   })
   it('a failed call leaves the item raw for the next run', async () => {
     h.luna.mockRejectedValue(new Error('luna_500'))

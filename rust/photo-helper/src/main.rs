@@ -34,6 +34,7 @@ fn run() -> Result<(Answer, Vec<u8>), String> {
     // As sharp on the server: more threads cost memory and give the same pixels.
     app.concurrency_set(1);
     app.cache_set_max(0);
+    let memory = sandbox::Memory::open()?;
     // ⛔ Before a byte of the photo is read.
     sandbox::close()?;
 
@@ -61,7 +62,7 @@ fn run() -> Result<(Answer, Vec<u8>), String> {
     Ok(done.unwrap_or_else(|text| {
         // The head of an answer has a limit of its own.
         let short = text.chars().take(1000).collect();
-        let answer = if ours(&text) {
+        let answer = if ours(&text) || memory.may_have_run_out() {
             Answer::Broken(short)
         } else {
             Answer::Refused(short)
@@ -70,15 +71,18 @@ fn run() -> Result<(Answer, Vec<u8>), String> {
     }))
 }
 
-/// Whether the library ran into the limits of this process: that says nothing about the photo. ⚠️ A limit of the library's own, for a photo that
-/// claims too much, is the photo's fault, and sharp says the same.
+/// Whether the library says itself that it ran into the limits of this process: that says nothing about the photo. Not every decoder says so,
+/// which is why [`sandbox::Memory`] is asked too. ⚠️ A limit of the library's own, for a photo that claims too much, is the photo's fault, and
+/// sharp says the same.
 fn ours(text: &str) -> bool {
-    const LIMITS: [&str; 5] = [
+    const LIMITS: [&str; 7] = [
         "out of memory",
         "insufficient memory",
         "cannot allocate memory",
         "memory allocation error",
         "operation not permitted",
+        "unable to create thread",
+        "error creating thread",
     ];
     let text = text.to_ascii_lowercase();
     !text.contains("security limit") && LIMITS.iter().any(|limit| text.contains(limit))
@@ -94,6 +98,7 @@ mod tests {
             "vips_tracked: out of memory -- size == 144MB",
             "VipsJpeg: Insufficient memory (case 4)",
             "open: Operation not permitted",
+            "vips: Error creating thread: Resource temporarily unavailable",
         ] {
             assert!(ours(text), "{text}");
         }

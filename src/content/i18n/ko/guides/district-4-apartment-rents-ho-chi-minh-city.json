@@ -1,11 +1,11 @@
 {
- "source": "dc7647fa05afe4ea",
+ "source": "6b2642ec84677348",
  "strings": {
   "District 4 apartment rent in HCMC: medians by size (2026)": "호치민시(HCMC) 4군 아파트 임대료: 면적별 중앙값 (2026)",
   "District 4 apartment asking rents from the eno.vn Rent Index on 8 December 2026: median, middle half, 1- and 2-bedroom, per m², and how they compare with the city.": "2026년 12월 8일 eno.vn 임대 지수 기준 4군 아파트 희망 임대료: 중앙값, 중간 절반, 1베드룸·2베드룸, m²당 금액, 호치민시 전체와 비교.",
   "District 4 apartment rents in Ho Chi Minh City: median, by size and per m² (eno.vn Rent Index)": "호치민시 4군 아파트 임대료: 면적별 중앙값과 m²당 금액 (eno.vn 임대 지수)",
   "Rents by district": "지역별 임대료",
-  "On 8 December 2026, the eno.vn Rent Index put the median District 4 apartment asking rent at about four times the city-wide median, from 47 listings. Per square metre, District 4 was asked about 26% more than the city. One-bedrooms were about a third above the city's one-bedroom median, and two-bedrooms were close to it. These are asking prices on live eno.vn listings, recalculated daily, not signed leases.": "2026년 12월 8일 eno.vn 임대 지수에 따르면, 매물 47개 기준 4군 아파트 희망 임대료 중앙값은 호치민시 전체 중앙값의 약 4배였습니다. m²당으로 보면 4군의 희망 가격은 시 전체보다 약 26% 높았습니다. 1베드룸은 시 1베드룸 중앙값보다 약 3분의 1 높았고, 2베드룸은 거의 비슷했습니다. 이 수치는 eno.vn에 올라온 실시간 매물의 희망 가격이며 매일 다시 계산되고, 체결된 계약 금액은 아닙니다.",
+  "Apartment rent in District 4 is about four times the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 8 December 2026 (47 listings). Per square metre, District 4 was asked about 26% more than the city. One-bedrooms were about a third above the city's one-bedroom median, and two-bedrooms were close to it. These are asking prices on live eno.vn listings, recalculated daily, not signed leases.": "4군 아파트 월세는 2026년 12월 8일 eno.vn 임대 지수의 희망 가격 기준(매물 47개)으로 호치민시 전체 중앙값의 약 4배입니다. m²당으로 보면 4군의 희망 가격은 시 전체보다 약 26% 높았습니다. 1베드룸은 시 1베드룸 중앙값보다 약 3분의 1 높았고, 2베드룸은 거의 비슷했습니다. 이 수치는 eno.vn에 올라온 실시간 매물의 희망 가격이며 매일 다시 계산되고, 체결된 계약 금액은 아닙니다.",
   "On 8 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the median District 4 apartment at **{{vnd:21920000}} a month**, with a middle half of {{vnd:18820000-24815000}}, from 47 listings.": "2026년 12월 8일 [eno.vn 임대 지수](/hcmc-rent-index) 기준 4군 아파트 중앙값은 월 **{{vnd:21920000}}**이며, 중간 절반은 {{vnd:18820000-24815000}}, 매물 47개 기준입니다.",
   "On 8 December 2026 a District 4 one-bedroom had a median of {{vnd:13920000}} a month (11 listings), and a two-bedroom {{vnd:22950000}} (24 listings).": "2026년 12월 8일 4군 1베드룸의 중앙값은 월 {{vnd:13920000}}(매물 11개), 2베드룸은 {{vnd:22950000}}(매물 24개)이었습니다.",
   "On 8 December 2026 the District 4 median per m² was {{vnd:316000}} a month, against {{vnd:250000}} for the whole city.": "2026년 12월 8일 4군 m²당 중앙값은 월 {{vnd:316000}}으로, 시 전체의 {{vnd:250000}}과 비교됩니다.",

@@ -2,7 +2,7 @@
 //! neither its files, its memory, nor the network.
 
 #[cfg(target_os = "linux")]
-pub use linux::{close, limit};
+pub use linux::{Memory, close, limit};
 
 /// On a developer's Mac there is no sandbox. The server is Linux.
 #[cfg(not(target_os = "linux"))]
@@ -13,10 +13,23 @@ pub fn limit() -> Result<(), String> {
 pub fn close() -> Result<(), String> {
     Ok(())
 }
+#[cfg(not(target_os = "linux"))]
+pub struct Memory;
+#[cfg(not(target_os = "linux"))]
+impl Memory {
+    pub fn open() -> Result<Self, String> {
+        Ok(Self)
+    }
+    pub fn may_have_run_out(self) -> bool {
+        false
+    }
+}
 
 #[cfg(target_os = "linux")]
 mod linux {
     use std::collections::BTreeMap;
+    use std::fs::File;
+    use std::io::Read;
 
     use rustix::process::{Resource, Rlimit, getpid, setrlimit};
     use seccompiler::{
@@ -27,6 +40,41 @@ mod linux {
     /// Address space. The program and libvips take about 100 MB of it before a photo comes.
     const MEMORY: u64 = 1024 * 1024 * 1024;
     const CPU_SECONDS: u64 = 40;
+    /// Threads, of this user on the whole machine: the kernel counts them so, and only here is the count a limit. The service, its photo
+    /// processes and the other slot of a deploy stay far below it, and it is half of what the container may have (`pids_limit`), so the
+    /// service can always start its own.
+    const THREADS: u64 = 128;
+    /// The most a decoder of photos asks for in one piece: 50 million pixels, four channels of 16 bits. A drawing is painted tile by tile.
+    const ONE_PIECE: u64 = 400_000_000;
+
+    /// How much address space this process ever had, by the kernel's word. While a piece of the largest size would still have fitted, no
+    /// decoder can have been refused one, whatever its error says.
+    pub struct Memory(File);
+
+    impl Memory {
+        /// ⚠️ Before [`close`]: afterwards no file can be opened. The kernel writes the text when it is read.
+        pub fn open() -> Result<Self, String> {
+            let status = File::open("/proc/self/status");
+            status.map(Self).map_err(|error| format!("memory: {error}"))
+        }
+
+        /// Also true when nobody can say.
+        pub fn may_have_run_out(mut self) -> bool {
+            let mut status = String::new();
+            let read = self.0.read_to_string(&mut status);
+            let most = read.ok().and_then(|_| most_ever(&status));
+            most.is_none_or(|most| most + ONE_PIECE > MEMORY)
+        }
+    }
+
+    /// `VmPeak`, in bytes.
+    pub fn most_ever(status: &str) -> Option<u64> {
+        let line = status
+            .lines()
+            .find_map(|line| line.strip_prefix("VmPeak:"))?;
+        let kib: u64 = line.trim().strip_suffix("kB")?.trim().parse().ok()?;
+        kib.checked_mul(1024)
+    }
 
     /// Before libvips starts.
     pub fn limit() -> Result<(), String> {
@@ -46,6 +94,7 @@ mod linux {
         most(Resource::Core, 0)?;
         most(Resource::Fsize, 0)?;
         most(Resource::Nofile, 32)?;
+        most(Resource::Nproc, THREADS)?;
         // When the container is out of memory the kernel ends this process, never the service. (`Fsize` counts for files only.)
         std::fs::write("/proc/self/oom_score_adj", "1000")
             .map_err(|error| format!("oom_score_adj: {error}"))
@@ -164,6 +213,7 @@ mod tests {
         // Nobody listens on port 9; all else can be done.
         assert_eq!(before.iter().flatten().count(), 1, "{before:?}");
         super::limit().unwrap();
+        let (roomy, tight) = (super::Memory::open(), super::Memory::open());
         super::close().unwrap();
         assert_eq!(reach(), [Some(PermissionDenied); 7]);
         // What drawing needs still works, in every thread.
@@ -174,5 +224,23 @@ mod tests {
                 .sum::<u64>()
         });
         assert_eq!(sum.join().unwrap(), 50_000_000);
+        // The kernel still tells how much there was.
+        assert!(!roomy.unwrap().may_have_run_out());
+        drop(std::hint::black_box(Vec::<u8>::with_capacity(700_000_000)));
+        assert!(tight.unwrap().may_have_run_out());
+        // Threads, but not many of them at once.
+        let (hold, held) = std::sync::mpsc::channel::<()>();
+        let held = std::sync::Arc::new(std::sync::Mutex::new(held));
+        let more = || {
+            let held = held.clone();
+            let wait = move || drop(held.lock().map(|held| held.recv()));
+            thread::Builder::new().stack_size(64 * 1024).spawn(wait)
+        };
+        let many: Vec<_> = (0..1000).map_while(|_| more().ok()).collect();
+        assert!(many.len() < 128, "{}", many.len());
+        drop(hold);
+        for one in many {
+            one.join().unwrap();
+        }
     }
 }

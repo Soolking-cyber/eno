@@ -88,6 +88,12 @@ functions = [
   "reportable_help_text(text, boolean)",
   "report_to_appeal(text)",
   "appeal_report(text, uuid, text, text)",
+  # Uploads (scripts/rust-login-uploads.sql): a new photo goes on the list of files to delete, and off it when the visitor is told of it. No
+  # right on that list itself.
+  # The rest of what an upload asks is above: the counters, the shared table, Seller, Handle, desk_seller_ids(), people_with_address() and
+  # trust_basis_of().
+  "note_untold_photos(text[])",
+  "keep_told_photos(text[])",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.

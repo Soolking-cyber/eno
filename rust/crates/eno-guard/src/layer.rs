@@ -14,7 +14,11 @@ use crate::{By, Decision, Guard, JSON_BODY_CAP};
 
 /// The routes that may be sent more than [`JSON_BODY_CAP`]. No route gets more by its own limit alone: a small list of numbers in JSON already
 /// takes many times its size in memory.
-const LARGER: [(&str, usize); 1] = [("/api/translate", 1024 * 1024)];
+const LARGER: [(&str, usize); 2] = [
+    ("/api/translate", 1024 * 1024),
+    // Photos. The route has a smaller limit for each visitor.
+    ("/api/upload", 64 * 1024 * 1024),
+];
 
 fn most(path: &str) -> usize {
     let own = LARGER.iter().find(|(larger, _)| *larger == path);

@@ -1,5 +1,6 @@
 import 'server-only'
 import sharp from 'sharp'
+import { hasTooManyScans } from '@/lib/jpeg-scans'
 import { looksLikePdf } from '@/lib/teachers/cv-store'
 import { IMPORT_MAX_PDF_PAGES } from '@/lib/teachers/import-limits'
 
@@ -49,6 +50,7 @@ export async function readImportFile(raw: Uint8Array): Promise<ImportFile | Impo
     if (roughPdfPages(bytes) > IMPORT_MAX_PDF_PAGES) return 'import_too_long'
     return { kind: 'pdf', mimeType: 'application/pdf', data: bytes }
   }
+  if (hasTooManyScans(bytes)) return 'import_type'
   if (isJpeg(bytes) || isPng(bytes) || isWebp(bytes)) {
     try {
       // Re-encoded here: EXIF (a phone photo's GPS) never leaves the box, and a decompression bomb stops at the pixel cap.

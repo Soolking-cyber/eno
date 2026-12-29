@@ -296,7 +296,7 @@
   {"file":"src/lib/ucp/http.ts","kind":"window","bucket":"ucp-global","key":"'all'","limit":2400,"window":"1 m","strict":false},
   {"file":"src/lib/ucp/http.ts","kind":"window","bucket":"ucp-ip","key":"ip","limit":300,"window":"1 m","strict":false},
   {"file":"src/app/api/ucp/mcp/route.ts","kind":"window","bucket":"ucp-mcp-ip","key":"ip","limit":600,"window":"1 m","strict":false},
-  {"file":"src/app/api/upload/route.ts","kind":"window","bucket":"upload-ip","key":"ip","limit":30,"window":"1 h","strict":true},
+  {"file":"src/app/api/upload/route.ts","kind":"window","bucket":"upload-ip","key":"rateKeyForIp(clientIp(req))","limit":30,"window":"1 h","strict":true},
   {"file":"src/app/api/upload/route.ts","kind":"window","bucket":"upload-user","key":"profileId","limit":120,"window":"1 h","strict":false},
   {"file":"src/app/api/upload/video/complete/route.ts","kind":"window","bucket":"upload-video-complete","key":"route(): profile id","limit":60,"window":"1 h","strict":false},
   {"file":"src/app/api/upload/video/sign/route.ts","kind":"window","bucket":"upload-video-sign","key":"userId","limit":30,"window":"1 h","strict":true},

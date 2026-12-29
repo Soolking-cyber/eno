@@ -1,11 +1,11 @@
 {
- "source": "22735e6517f5984a",
+ "source": "7cbc78ca84056898",
  "strings": {
   "Nha Be apartment rent: medians by size (December 2026)": "Nha Be 公寓租金：按户型的中位数（2026年12月）",
   "Nha Be apartment rents on the eno.vn Rent Index, 9 December 2026: median, studio, 1- and 2-bedroom, rent per m², and how each compares with the city.": "eno.vn租金指数中的Nha Be公寓租金，2026年12月9日：中位数、开间、1居和2居、每平方米租金，以及各项与全市的比较。",
   "Apartment rents in Nha Be District, Ho Chi Minh City: median, by size and per m²": "胡志明市 Nha Be 区公寓租金：按户型和每平方米的中位数",
   "Rents by district": "按区域看租金",
-  "On 9 December 2026, the eno.vn Rent Index put the median asking rent for an apartment in Nha Be District about 13% above the Ho Chi Minh City median, from 184 listings. Studios in Nha Be asked more than the city's studio median. One- and two-bedroom apartments asked well below the city medians for their size. The eno.vn Rent Index is eno.vn's own daily count of median asking rents on homes listed on eno.vn.": "2026年12月9日，eno.vn 租金指数显示，Nha Be 区公寓挂牌租金的中位数比胡志明市中位数高约13%，基于184套房源。Nha Be 的开间挂牌租金高于全市开间中位数。一居和两居公寓的挂牌租金则明显低于全市同户型的中位数。eno.vn 租金指数是 eno.vn 自行统计的每日数据，统计的是 eno.vn 上发布房源的挂牌租金中位数。",
+  "Apartment rent in Nha Be is about 13% above the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 9 December 2026 (184 listings). Studios in Nha Be asked more than the city's studio median. One- and two-bedroom apartments asked well below the city medians for their size. The eno.vn Rent Index is eno.vn's own daily count of median asking rents on homes listed on eno.vn.": "Nha Be 区公寓租金比胡志明市中位数高约13%，这一结果来自2026年12月9日 eno.vn 租金指数的挂牌价（184套房源）。Nha Be 的开间挂牌租金高于全市开间中位数。一居和两居公寓的挂牌租金则明显低于全市同户型的中位数。eno.vn 租金指数是 eno.vn 自行统计的每日数据，统计的是 eno.vn 上发布房源的挂牌租金中位数。",
   "According to the [eno.vn Rent Index](/hcmc-rent-index), on 9 December 2026 the median asking rent for a Nha Be apartment was {{vnd:6200000}} a month, and the middle half ran from {{vnd:5000000}} to {{vnd:7200000}}. The figures come from 184 listings.": "根据[eno.vn 租金指数](/hcmc-rent-index)，2026年12月9日，Nha Be 公寓挂牌租金的中位数为每月{{vnd:6200000}}，中间一半的房源租金在{{vnd:5000000}}至{{vnd:7200000}}之间。数据来自184套房源。",
   "On 9 December 2026, a Nha Be studio had a median of {{vnd:5200000}} a month (128 listings). A one-bedroom had {{vnd:6200000}} (27 listings) and a two-bedroom had {{vnd:16260000}} (22 listings).": "2026年12月9日，Nha Be 开间的月租中位数为{{vnd:5200000}}（128套房源）。一居为{{vnd:6200000}}（27套房源），两居为{{vnd:16260000}}（22套房源）。",
   "On 9 December 2026, Nha Be's one-bedroom median was about 40% below the city's one-bedroom median of {{vnd:10300000}}. Its two-bedroom median was about 30% below the city's {{vnd:23105000}}.": "2026年12月9日，Nha Be 一居的中位数比全市一居中位数{{vnd:10300000}}低约40%。其两居中位数比全市的{{vnd:23105000}}低约30%。",

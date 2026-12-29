@@ -4,6 +4,7 @@
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { NextRequest } from 'next/server'
+import { jpegWithScans } from '@/test/jpeg-with-scans'
 
 const h = vi.hoisted(() => ({ sharpCalls: 0, modelCalls: 0 }))
 vi.mock('server-only', () => ({}))
@@ -58,5 +59,11 @@ describe.each(Object.keys(ROUTES) as (keyof typeof ROUTES)[])('/api/ai/%s', (rou
     }
     expect(h.sharpCalls).toBe(0)
     expect(h.modelCalls).toBe(0)
+  })
+
+  it('refuses a JPEG with more scans than a photo has, before sharp', async () => {
+    const res = await send(route, jpegWithScans(await photo().jpeg().toBuffer(), 300), 'image/jpeg')
+    expect([res.status, (await res.json()).error]).toEqual([400, 'decode_failed'])
+    expect(h.sharpCalls).toBe(0)
   })
 })

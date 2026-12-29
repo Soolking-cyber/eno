@@ -4,7 +4,7 @@
   "description": "Giá chào thuê căn hộ quận 3 TP.HCM theo eno.vn Rent Index ngày 8 tháng 12 năm 2026: trung vị, nửa giữa, studio, 1 phòng ngủ, mỗi m² và so với cả thành phố.",
   "h1": "Giá thuê căn hộ quận 3 TP.HCM: eno.vn Rent Index cho thấy điều gì",
   "eyebrow": "Dữ liệu eno.vn Rent Index",
-  "intro": "Ngày 8 tháng 12 năm 2026, eno.vn Rent Index ghi nhận trung vị giá chào thuê căn hộ quận 3 cao hơn trung vị TP. Hồ Chí Minh khoảng 49%, dựa trên 64 tin đăng ở quận 3. Studio cao hơn trung vị studio toàn thành phố khoảng một phần ba. Căn 1 phòng ngủ thấp hơn trung vị 1 phòng ngủ toàn thành phố khoảng 7%. eno.vn tính chỉ số từ giá chào thuê của các tin đăng đang hoạt động trên eno.vn, không phải hợp đồng đã ký, và cập nhật mỗi ngày. Mọi số liệu dưới đây tính đến ngày 8 tháng 12 năm 2026.",
+  "intro": "Giá thuê căn hộ Quận 3 cao hơn khoảng 49% so với mức giữa của thị trường TP.HCM, theo giá chào thuê trong Chỉ số giá thuê eno.vn ngày 8/12/2026 (64 tin đăng). Studio cao hơn trung vị studio toàn thành phố khoảng một phần ba. Căn 1 phòng ngủ thấp hơn trung vị 1 phòng ngủ toàn thành phố khoảng 7%. eno.vn tính chỉ số từ giá chào thuê của các tin đăng đang hoạt động trên eno.vn, không phải hợp đồng đã ký, và cập nhật mỗi ngày. Mọi số liệu dưới đây tính đến ngày 8 tháng 12 năm 2026.",
   "keyPoints": [
     "Ngày 8 tháng 12 năm 2026, trung vị giá chào thuê căn hộ quận 3 là {{vnd:8200000}} mỗi tháng, và nửa giữa các tin đăng chào thuê từ {{vnd:5875000-12525000}}, theo [eno.vn Rent Index](/hcmc-rent-index). Số liệu lấy từ 64 tin đăng.",
     "Studio ở quận 3 có trung vị {{vnd:6000000}} mỗi tháng (37 tin đăng), còn căn 1 phòng ngủ có trung vị {{vnd:9690000}} (15 tin đăng). Cả hai số liệu đều lấy từ bản chụp ngày 8 tháng 12 năm 2026.",
