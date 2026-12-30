@@ -57,7 +57,9 @@ const BEING_WRITTEN = ['idea', 'writing', 'draft', 'failed']
  */
 /** @type {Set<string>} */
 export const SUPERSEDED = new Set([
-  'f890f565d67b67f0', // thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm (Long Thanh airport is not open yet, 2026-12-30)
+  '37361db5c58bbac7', // thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm (translated again on 30 Dec from its new English; here with NĐ-CP, the Vietnamese listings link and the licence lines put right)
+  'dfa13f85fc5c60c2', // thue-xe-co-tai-xe-quan-2-quan-7 (Long Thanh airport is not open yet, 2026-12-30)
+  'd55f44136390b52d', // private-driver-and-car-rental-in-district-2-and-district-7 (Long Thanh airport is not open yet, 2026-12-30)
   '16885b0bd9932ce9', // binh-thanh-apartment-rents-ho-chi-minh-city (its first line answers the search, 2026-12-29)
   'd1b8cf6831b66993', // district-10-apartment-rents-ho-chi-minh-city (its first line answers the search, 2026-12-29)
   '3b337fbdf47e57c9', // district-12-apartment-rents-ho-chi-minh-city (its first line answers the search, 2026-12-29)
