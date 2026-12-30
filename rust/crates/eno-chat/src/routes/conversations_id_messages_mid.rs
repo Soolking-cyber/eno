@@ -78,6 +78,19 @@ impl From<sqlx::Error> for Refusal {
     }
 }
 
+/// [`for_user`], with the session for a function of the database, which looks it up again.
+pub(super) async fn for_session(
+    cx: &Cx,
+    auth: &Auth,
+    request: &Parts,
+    work: impl AsyncFnOnce(String, Option<Uuid>) -> Result<Response, Refusal>,
+) -> Response {
+    done_for(cx, auth, request, async |caller, me| {
+        work(me.to_owned(), caller.session().await).await
+    })
+    .await
+}
+
 /// `route({ auth: 'userId' })`: `work` gets the id of the account.
 pub(super) async fn for_user(
     cx: &Cx,
@@ -85,11 +98,20 @@ pub(super) async fn for_user(
     request: &Parts,
     work: impl AsyncFnOnce(String) -> Result<Response, Refusal>,
 ) -> Response {
+    done_for(cx, auth, request, async |_, me| work(me.to_owned()).await).await
+}
+
+async fn done_for(
+    cx: &Cx,
+    auth: &Auth,
+    request: &Parts,
+    work: impl AsyncFnOnce(&Caller, &str) -> Result<Response, Refusal>,
+) -> Response {
     let Some(caller) = caller(cx, auth, request) else {
         return ApiError::auth_required().into_response();
     };
     let done = match person(&caller).await {
-        Some(me) => work(me.to_owned()).await,
+        Some(me) => work(&caller, me).await,
         None => Err(Refusal::Said(ApiError::auth_required())),
     };
     let mut answer = done.unwrap_or_else(|refusal| match refusal {

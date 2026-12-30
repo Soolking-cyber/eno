@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { bumpBrandCount } from '@/lib/brand'
 import { db } from '@/lib/db'
 import { reindexListing, reindexListingOrThrow, removeFromIndex, removeFromIndexOrThrow } from '@/lib/listing-index'
-import { logError } from '@/lib/log'
+import { logError, logWarn } from '@/lib/log'
 import { kv } from '@/lib/ratelimit'
 import { revalidatePublicPath } from '@/lib/revalidate-lang'
 import { dispatchListingEvent } from '@/lib/webhooks'
@@ -55,18 +55,28 @@ const RUN_S = 60
  * goes when the index is mended; until then catchUpOnNotes() tries that part, and nothing else.
  */
 export async function takeListingNotes(): Promise<number> {
-  if (!(await noteTable())) return 0
+  return (await refreshNew()).fresh.length
+}
+
+/** Which notes had their pages refreshed now, which could be read but not refreshed, and which could not be read. */
+async function refreshNew(): Promise<{ fresh: bigint[]; stuck: bigint[]; unread: bigint[] }> {
   const fresh: bigint[] = []
+  const stuck: bigint[] = []
+  const unread: bigint[] = []
+  if (!(await noteTable())) return { fresh, stuck, unread }
   for (let last = BigInt(0), taken = NOTES_AT_ONCE; taken === NOTES_AT_ONCE; ) {
     const rows = await db.$queryRaw<Array<{ id: bigint; note: unknown }>>`
       SELECT id, note FROM public.listing_note WHERE NOT fresh AND id > ${last} ORDER BY id LIMIT ${NOTES_AT_ONCE}`
     for (const { id, note } of rows) {
       last = id
+      const read = listingChange.safeParse(note)
       try {
-        refreshPages(listingChange.parse(note))
+        if (!read.success) throw read.error
+        refreshPages(read.data)
         fresh.push(id)
       } catch (e) {
-        logError(e, { op: 'listings.note' }) // it stays, and the next run says so again
+        ;(read.success ? stuck : unread).push(id)
+        logError(e, { op: 'listings.note' }) // it stays, and the next run says so again, for a week
       }
     }
     taken = rows.length
@@ -75,12 +85,14 @@ export async function takeListingNotes(): Promise<number> {
     await db.$executeRaw`UPDATE public.listing_note SET fresh = true WHERE id = ANY(${fresh}::bigint[])`
     await finishNotes(false)
   })
-  return fresh.length
+  return { fresh, stuck, unread }
 }
 
 /**
  * The hourly job: what an earlier run left behind, and then what nobody came for. Answers false when something is still left. A note that was tried
- * once more and is a week old is given up. ⛔ Never one whose pages are not refreshed yet: a cached page would show the listing for weeks.
+ * once more and is a week old is given up. ⛔ Never one whose pages are not refreshed yet: a cached page would show the listing for weeks. After a week
+ * one whose pages still fail goes on without them, to the index and the shop; one that cannot be read is set aside for a person to look at: its row
+ * stays, as {"aside": the note}, and nobody takes it. Both say so once, as a warning.
  */
 export async function catchUpOnNotes(): Promise<boolean> {
   if (!(await noteTable())) return true
@@ -88,9 +100,15 @@ export async function catchUpOnNotes(): Promise<boolean> {
   const given = await db.$executeRaw`DELETE FROM public.listing_note WHERE fresh AND written < now() - interval '7 days' AND id = ANY(${tried}::bigint[])`
   if (given) logError(new Error(`${given} listing notes given up after a week`), { op: 'listings.note' })
   after(() => finishNotes(false)) // it may have stopped before the webhooks of a run that found it at work
-  await takeListingNotes()
+  const { stuck, unread } = await refreshNew()
+  const without = stuck.length ? await db.$executeRaw`UPDATE public.listing_note SET fresh = true
+    WHERE id = ANY(${stuck}::bigint[]) AND NOT fresh AND written < now() - interval '7 days'` : 0
+  if (without) logWarn(`[listings] after a week the pages of ${without} listing notes were not refreshed; the index and the shops are told without them`)
+  const aside = unread.length ? await db.$executeRaw`UPDATE public.listing_note SET note = jsonb_build_object('aside', note), fresh = true, told = true
+    WHERE id = ANY(${unread}::bigint[]) AND NOT fresh AND written < now() - interval '7 days'` : 0
+  if (aside) logWarn(`[listings] ${aside} listing notes set aside after a week: SELECT * FROM listing_note WHERE note ? 'aside'`)
   const [{ late }] = await db.$queryRaw<Array<{ late: boolean }>>`
-    SELECT EXISTS (SELECT 1 FROM public.listing_note WHERE written < now() - interval '30 minutes' AND (fresh OR written < now() - interval '90 minutes')) AS late`
+    SELECT EXISTS (SELECT 1 FROM public.listing_note WHERE note->'aside' IS NULL AND written < now() - interval '30 minutes' AND (fresh OR written < now() - interval '90 minutes')) AS late`
   return !given && !late
 }
 
@@ -111,7 +129,7 @@ async function finishNotes(all: boolean, until = Infinity): Promise<bigint[]> {
   const asked: bigint[] = []
   const left = () => db.$queryRaw<Note[]>`
     SELECT id, note->>'id' AS listing, note, told FROM public.listing_note
-    WHERE fresh AND (${all} OR NOT told) AND id <> ALL(${tried}::bigint[]) ORDER BY id LIMIT ${NOTES_AT_ONCE}`
+    WHERE fresh AND note->'aside' IS NULL AND (${all} OR NOT told) AND id <> ALL(${tried}::bigint[]) ORDER BY id LIMIT ${NOTES_AT_ONCE}`
   let failures = 0 // of the index, in a row: it is away, and the webhooks of the others do not wait for it
   while (Date.now() < until && (await left()).length) {
     if (!(await kv.set(RUN_KEY, 1, { nx: true, ex: RUN_S }))) return asked

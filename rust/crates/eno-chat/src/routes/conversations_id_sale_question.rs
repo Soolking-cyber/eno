@@ -17,18 +17,19 @@ use eno_core::{cx::Cx, edition_scope::EditionScope};
 use eno_db::{DbTime, sqlx};
 use eno_guard::{Json, only_get};
 use eno_listings::sale_loop::{SaleQuestion, open_sale_questions};
+use eno_session::admin::Own;
 use eno_trust::user_blocks::is_blocked_between;
 use serde::Serialize;
 use uuid::Uuid;
 
-use super::conversations_id_messages_mid::{Auth, Refusal, for_user};
+use super::conversations_id_messages_mid::{Auth, Refusal, for_session};
 
 type Scope = Arc<OnceLock<Result<EditionScope, String>>>;
 
 pub fn routes() -> Router<Cx> {
     let (auth, scope) = (Auth::default(), Scope::default());
     let get = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Parts| {
-        let ask = async |me: String| {
+        let ask = async |me: String, session: Option<Uuid>| {
             let scope = scope.get_or_init(|| {
                 let edition =
                     EditionConfig::from_env(|name| cx.config.get(name).map(str::to_owned))?;
@@ -37,10 +38,10 @@ pub fn routes() -> Router<Cx> {
             let scope = scope
                 .as_ref()
                 .map_err(|error| Refusal::failed(error.clone()))?;
-            let questions = questions(&cx, scope, &me, &id).await?;
+            let questions = questions(&cx, scope, &me, session, &id).await?;
             Ok(Json(Questions { questions }).into_response())
         };
-        for_user(&cx, &auth, &request, ask).await
+        for_session(&cx, &auth, &request, ask).await
     };
     Router::new().route("/api/conversations/{id}/sale-question", only_get(get))
 }
@@ -54,6 +55,7 @@ async fn questions(
     cx: &Cx,
     scope: &EditionScope,
     me: &str,
+    session: Option<Uuid>,
     id: &str,
 ) -> Result<Vec<SaleQuestion>, Refusal> {
     // No id has a NUL in it, and Postgres takes no text that does.
@@ -79,7 +81,8 @@ async fn questions(
     if is_blocked_between(cx, Some(buyer), owner).await? {
         return Ok(Vec::new());
     }
-    open_sale_questions(&cx.db, scope, buyer, &seller, owner, DbTime::now())
+    let me = Own { id: buyer, session };
+    open_sale_questions(&cx.db, scope, me, &seller, owner, DbTime::now())
         .await
         .map_err(Refusal::failed)
 }

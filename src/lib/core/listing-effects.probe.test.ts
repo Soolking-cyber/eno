@@ -17,8 +17,8 @@ vi.mock('@/lib/listing-index', () => {
   const mend = (what: string) => async (id: string) => { if (h.away) throw new Error('away'); h.said.push([what, id]) }
   return { reindexListing: mend('index'), removeFromIndex: mend('unindex'), reindexListingOrThrow: mend('index'), removeFromIndexOrThrow: mend('unindex') }
 })
-vi.mock('@/lib/log', () => ({ logError: (e: Error) => { h.said.push(['error', e.message]) } }))
-vi.mock('@/lib/revalidate-lang', () => ({ revalidatePublicPath: (path: string) => { h.said.push(['page', path]) } }))
+vi.mock('@/lib/log', () => ({ logError: (e: Error) => { h.said.push(['error', e.message]) }, logWarn: (text: string) => { h.said.push(['warn', text]) } }))
+vi.mock('@/lib/revalidate-lang', () => ({ revalidatePublicPath: (path: string) => { if (path.includes('broken')) throw new Error('broken'); h.said.push(['page', path]) } }))
 vi.mock('@/lib/webhooks', () => ({ dispatchListingEvent: async (event: string, id: string, _shop?: string, more?: { status: string }) => { h.said.push(['webhook', event, id, more?.status]) } }))
 
 describe.skipIf(!live)('listing notes on a real Postgres', () => {
@@ -124,6 +124,35 @@ describe.skipIf(!live)('listing notes on a real Postgres', () => {
     for (let n = 0; n < 45; n++) await note(down('hidden', `note-probe-${n}`), { age: 8, fresh: true, told: true }) // twenty at once
     expect(await catchUpOnNotes()).toBe(false)
     expect(await left()).toHaveLength(25)
+  })
+
+  it('sets aside what cannot be read after a week, says so once, and is green again', async () => {
+    const { catchUpOnNotes, takeListingNotes, db } = await load()
+    await note({ kind: 'up', id: ID }, { age: 8 })
+    await note({ kind: 'up', id: ID }, { age: 6 })
+    expect(await catchUpOnNotes()).toBe(false) // the younger one is still tried
+    const warned = all().filter(([what]) => what === 'warn')
+    expect(warned).toEqual([['warn', expect.stringContaining('1 listing notes set aside')]])
+    await db.$executeRaw`DELETE FROM public.listing_note WHERE written > now() - interval '7 days'`
+    expect(await catchUpOnNotes()).toBe(true)
+    expect(await takeListingNotes()).toBe(0)
+    await later()
+    expect(all()).toEqual([])
+    const kept = await db.$queryRaw<Array<{ id: string }>>`SELECT note->'aside'->>'id' AS id FROM public.listing_note`
+    expect(kept.map((n) => n.id)).toEqual([ID])
+  })
+
+  it('tells the index of a listing whose pages could not be refreshed for a week', async () => {
+    const { catchUpOnNotes, db } = await load()
+    await note(down('hidden', 'note-probe-broken'), { age: 8 })
+    await note(down('hidden', 'note-probe-broken'), { age: 6 })
+    expect(await catchUpOnNotes()).toBe(false)
+    expect(all().filter(([what]) => what === 'warn')).toHaveLength(1)
+    await catchUpOnNotes()
+    await later()
+    expect(all().map(([what, id]) => `${what} ${id}`)).toContain('index note-probe-broken')
+    const left = await db.$queryRaw<Array<{ fresh: boolean }>>`SELECT fresh FROM public.listing_note`
+    expect(left).toEqual([{ fresh: false }]) // the younger one waits for its pages
   })
 
   it('gives up nothing that it could not try, because another run is at work', async () => {

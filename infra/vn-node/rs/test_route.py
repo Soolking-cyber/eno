@@ -127,6 +127,22 @@ methods = ["PATCH"]
 paths = ["/api/seller"]
 
 [[group]]
+name = "guide"
+owner = "test"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/concierge/config"]
+probe = "/api/concierge/config"
+
+[[group]]
+name = "staff"
+owner = "test"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/listings/{id}/goplus-link"]
+probe = "/api/listings/probe/goplus-link"
+
+[[group]]
 name = "address"
 owner = "test"
 on = true
@@ -238,6 +254,7 @@ if [ -e {dir}/purge-fails ]; then echo '{{"success": false}}'; else rm -f {dir}/
 DOCKER = """#!/bin/bash
 echo "$*" >> {dir}/docker
 [ ! -e {dir}/docker-fails ] || exit 1
+if [ "$1" = run ] && [ -e {dir}/docker-slow ]; then rm {dir}/docker-slow; sleep 25; fi
 case "$*" in
   "inspect -f "*" eno-vn-app") echo sha256:serving; exit;;
   run*sha256:serving*listing-notes*) exit "$(cat {dir}/docker-serving 2>/dev/null || echo 0)";;
@@ -1487,7 +1504,7 @@ class Route(unittest.TestCase):
         fine = file.read_text()
         file.write_text(fine.replace("location @eno_rs_to_next {", "location @eno_rs_elsewhere {"))
         try:
-            for group in ("partner", "chat", "thread", "begin", "everyday", "cases", "person", "shop", "address", "down", "sold", "hidden", "review"):
+            for group in ("partner", "chat", "thread", "begin", "everyday", "cases", "person", "shop", "address", "down", "sold", "guide", "staff", "hidden", "review"):
                 said = self.switch("on", group, code=1)
                 self.assertIn("nginx has no location @eno_rs_to_next", said)
                 self.assertIn("nothing was changed", said)
@@ -1511,10 +1528,53 @@ class Route(unittest.TestCase):
                         (self.dir / f"docker-{image}").unlink()
             # Both have it: the next question is put to the Rust server, and the one of this stand has no such address.
             self.assertIn(f"127.0.0.1:{PORTS['3003']} does not have", self.switch("on", group, code=1))
+        # However long Docker takes, an `off` goes at once.
+        slow = self.dir / "docker-slow"
+        slow.touch()
+        switch = threading.Thread(target=self.run_script, args=("on", group))
+        switch.start()
+        self.until(lambda: not slow.exists())
+        before = time.monotonic()
+        self.switch("all-off", ENO_ROUTE_OFF_WAIT="60")
+        self.assertLess(time.monotonic() - before, 20)
+        switch.join(60)
         # Nobody else is asked for it.
         (self.dir / "docker").unlink()
         self.switch("on", "demo")
         self.assertFalse((self.dir / "docker").exists())
+
+    def test_an_all_off_that_goes_ahead_meanwhile_stays(self):
+        # Held at its first or second question of that kind (the look before the lock, the new map under it), or where it asks the other slot. With
+        # something on, and with nothing on: then the map of the `all-off` reads like the one before it.
+        for args, program, words, nth, before, locked in (
+            (["on", "demo-write"], "python3", "*demo,demo-write*", 1, "demo", True), (["on", "demo"], "python3", "*--on?demo*", 1, None, False),
+            (["on", "demo"], "python3", "*--on?demo*", 2, None, True), (["slot", "b"], "paste", "*", 1, "demo", True), (["slot", "b"], "paste", "*", 1, None, True)):
+            with self.subTest(args, before=before, locked=locked):
+                if before:
+                    self.switch("on", before)
+                hold, reached, calls = self.dir / "hold", self.dir / "reached", self.dir / "calls"
+                hold.touch()
+                self.script(f"bin/{program}", f"""#!/bin/bash
+case "$*" in {words}) echo >> {calls}; if [ "$(grep -c '' {calls})" = {nth} ]; then touch {reached}; while [ -e {hold} ]; do sleep 0.05; done; fi;; esac
+exec {shutil.which(program)} "$@"
+""")
+                said = []
+                switch = threading.Thread(target=lambda: said.append(self.run_script(*args)))
+                switch.start()
+                try:
+                    self.until(reached.exists)
+                    self.assertEqual("going on without its lock" in self.switch("all-off", ENO_ROUTE_OFF_WAIT="0"), locked)
+                    self.assertEqual((self.map.read_text(), switch.is_alive()), (self.off_map, True))
+                finally:
+                    hold.unlink()
+                    switch.join(60)
+                    for name in (f"bin/{program}", "reached", "calls"):
+                        (self.dir / name).unlink(missing_ok=True)
+                self.assertEqual(said[0].returncode, 1, said[0].stdout + said[0].stderr)
+                self.assertIn("an 'off' went ahead, and it stays; nothing was changed", said[0].stderr)
+                self.assertEqual((self.map.read_text(), self.who("GET", "/api/demo"), self.who("POST", "/api/demo")), (self.off_map, "next", "next"))
+                # It could not clear its own note while the other one held the lock.
+                self.switch("all-off")
 
     def test_a_probe_must_find_what_the_group_says(self):
         picky, through = self.dir / "requests.rust-a.picky", self.dir / "requests.rust-a.picky-nginx"

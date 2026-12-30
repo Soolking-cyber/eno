@@ -2007,7 +2007,7 @@
    "src/lib/admin.ts": "4a689c85d6862327",
    "src/lib/auth-policy.ts": "cceb80b368927c71",
    "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
-   "src/lib/core/listing-effects.ts": "e59c07c2012c9c02",
+   "src/lib/core/listing-effects.ts": "17a89c5f746d89ae",
    "src/lib/core/listing-tombstone.ts": "787a1b4f3f369df8",
    "src/lib/core/listings.ts#deleteHoldReason": "484a6022a588299b",
    "src/lib/core/listings.ts#deleteListingCore": "ab7d4fee909551a7",
@@ -2026,7 +2026,7 @@
    "src/lib/admin.ts": "4a689c85d6862327",
    "src/lib/auth-policy.ts": "cceb80b368927c71",
    "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
-   "src/lib/core/listing-effects.ts": "e59c07c2012c9c02",
+   "src/lib/core/listing-effects.ts": "17a89c5f746d89ae",
    "src/lib/core/listing-tombstone.ts": "787a1b4f3f369df8",
    "src/lib/core/listings.ts#deleteHoldReason": "484a6022a588299b",
    "src/lib/core/listings.ts#deleteListingCore": "ab7d4fee909551a7",
@@ -2047,7 +2047,7 @@
    "src/lib/api/acting-account.ts": "e76226e001f28061",
    "src/lib/auth-policy.ts": "cceb80b368927c71",
    "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
-   "src/lib/core/listing-effects.ts": "e59c07c2012c9c02",
+   "src/lib/core/listing-effects.ts": "17a89c5f746d89ae",
    "src/lib/core/listing-tombstone.ts": "787a1b4f3f369df8",
    "src/lib/core/listings.ts#deleteHoldReason": "484a6022a588299b",
    "src/lib/core/listings.ts#deleteListingCore": "ab7d4fee909551a7",
@@ -2057,6 +2057,73 @@
    "src/lib/listing-owner.ts": "e35ab93885774808",
    "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/concierge/config": {
+  "rust": "rust/crates/eno-concierge/src/routes/config.rs",
+  "files": {
+   "src/app/api/concierge/config/route.ts": "4ead5a373a63fe15",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/classroom/session-voice.ts": "4ce08322c266ceb9",
+   "src/lib/concierge/config.ts": "aa53717cd1e52cb5",
+   "src/lib/concierge/guide-assets.ts": "ccfdf4a4d4523fd6",
+   "src/lib/concierge/i18n/index.ts": "8da0d62f08d29e71",
+   "src/lib/concierge/start.ts": "3306c633b6a8ae6f",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/listings/{id}/goplus-link": {
+  "rust": "rust/crates/eno-imports/src/routes/listings_id_goplus_link.rs",
+  "files": {
+   "src/app/api/listings/[id]/goplus-link/route.ts": "ac72f25fa36fee08",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/conversations/{id}/sale-question": {
+  "rust": "rust/crates/eno-listings/src/sale_loop.rs",
+  "files": {
+   "src/app/api/conversations/[id]/sale-question/route.ts": "827eef5cfc812372",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/core/sale-loop.ts": "c97fdf79b427aa38",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/trade-loop.ts": "1fa69effb4146279",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
+ "/api/buy/{id}": {
+  "rust": "rust/crates/eno-imports/src/routes/buy_id.rs",
+  "files": {
+   "src/app/api/buy/[id]/route.ts": "22a13ea8f7d98bce",
+   "src/lib/accesstrade-crawl-feed.ts": "2cc73cb2805a5c59",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/affiliate-commission.ts": "a2cb30f0e47c5b3a",
+   "src/lib/bot-ua.ts": "609eadcf10974b2c",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/consent-value.ts": "94984b792e9dd77b",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/eno-run-partners.ts": "3305fecad1692577",
+   "src/lib/guide-tickets.ts": "ee906fad699482d7",
+   "src/lib/partner-buy.ts": "9903ed0bd6606d7b",
+   "src/lib/rum/ops.ts": "e2b9e7fd8e36e905",
+   "src/lib/rum/store.ts": "3e5fab819e482469",
+   "src/lib/shop-buy-link.ts": "8aee021d745265bc",
+   "src/lib/signup-prompt.ts": "ea097b24d2695947"
   }
  },
  "/api/push/subscribe": {

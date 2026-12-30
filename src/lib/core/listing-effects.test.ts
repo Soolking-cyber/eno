@@ -17,7 +17,7 @@ vi.mock('@/lib/db', () => ({ db: {
     const rows = [...h.notes].map(([id, note]) => ({ id, note, listing: (note as { id: string }).id, fresh: h.fresh.has(id), told: h.told.has(id) }))
     if (said.includes('to_regclass')) return [{ yes: h.table }]
     if (said.includes('NOT fresh')) return rows.filter((n) => !n.fresh && n.id > (args[0] as number)).slice(0, 500)
-    if (said.includes('WHERE fresh')) return rows.filter((n) => n.fresh && (args[0] || !n.told) && !(args[1] as number[]).includes(n.id)).slice(0, 500)
+    if (said.includes('WHERE fresh AND note')) return rows.filter((n) => n.fresh && (args[0] || !n.told) && !(args[1] as number[]).includes(n.id)).slice(0, 500)
     if (said.includes('AS late')) return [{ late: h.notes.size > 0 }]
     const [id, listing] = args as [number, string]
     const ofIt = rows.filter((n) => n.listing === listing)
@@ -36,7 +36,7 @@ vi.mock('@/lib/listing-index', () => {
   const orThrow = (what: string) => async (id: string) => { if (h.away) throw new Error('away'); h.said.push([what, id]) }
   return { reindexListing: say('index'), removeFromIndex: say('unindex'), reindexListingOrThrow: orThrow('index'), removeFromIndexOrThrow: orThrow('unindex') }
 })
-vi.mock('@/lib/log', () => ({ logError: (_: unknown, about: { op: string }) => { h.said.push(['error', about.op]) } }))
+vi.mock('@/lib/log', () => ({ logWarn: () => {}, logError: (_: unknown, about: { op: string }) => { h.said.push(['error', about.op]) } }))
 vi.mock('@/lib/revalidate-lang', () => ({ revalidatePublicPath: (path: string) => { if (path === h.broken) throw new Error('broken'); h.said.push(['page', path]) } }))
 vi.mock('@/lib/webhooks', () => ({ dispatchListingEvent: say('webhook') }))
 

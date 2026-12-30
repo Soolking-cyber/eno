@@ -184,8 +184,8 @@ BEGIN
   RETURN 'ok';
 END $$;
 
--- Deleted, or hidden while something is under investigation. The answers are those of listing_remove. At most 200 an hour for each shop, however they
--- were deleted: the rest is Next's to answer. The lock is this function's own and comes before all others, so nobody who holds one of them waits for it.
+-- Deleted, or hidden while something is under investigation. The answers are those of listing_remove. At most 200 an hour for each shop, by listing_down,
+-- which has no delete of Next's: the rest is Next's to answer. The lock is this function's own and comes before all others, so nobody who holds one of them waits for it.
 CREATE OR REPLACE FUNCTION public.own_listing_remove(who uuid, session uuid, listing text) RETURNS text
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 DECLARE mine text := public.own_shop_of(who, session);

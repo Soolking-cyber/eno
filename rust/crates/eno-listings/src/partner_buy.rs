@@ -37,14 +37,12 @@ pub fn partner_buy_url_of(row: Option<&PartnerBuyRow>) -> Option<String> {
 }
 
 macro_rules! row_sql {
-    ($url:literal, $link:literal) => {
+    ($url:literal) => {
         concat!(
             r#"SELECT l.status, l.verified, l."sellerId" AS seller_id, s."ownerId"::text AS owner_id,
                   s."officialPartner" AS official_partner, "#,
             $url,
-            r#" FROM "Listing" l JOIN "Seller" s ON s.id = l."sellerId" "#,
-            $link,
-            r#" WHERE l.id = $1
+            r#" FROM "Listing" l JOIN "Seller" s ON s.id = l."sellerId" WHERE l.id = $1
              AND ($2::text[] IS NULL OR l."sellerId" = ANY($2))
              AND ($3::text[] IS NULL OR l."sellerId" <> ALL($3))
              AND ($4::text IS NULL OR l."categoryId" <> $4)"#
@@ -61,12 +59,10 @@ async fn read_row(
 ) -> Result<Option<PartnerBuyRow>, DbError> {
     let seller = scope.seller.as_ref();
     let row = sqlx::query_as(if with_link {
-        row_sql!(
-            "p.url",
-            r#"LEFT JOIN "PartnerPurchaseLink" p ON p."listingId" = l.id"#
-        )
+        // Of the table of links the login reads this alone: a paid one, of a listing on sale (scripts/rust-login-buys.sql).
+        row_sql!("public.shop_buy_link(l.id) AS url")
     } else {
-        row_sql!("NULL::text AS url", "")
+        row_sql!("NULL::text AS url")
     })
     .bind(listing_id)
     .bind(seller.and_then(|seller| seller.r#in.as_deref()))
@@ -160,6 +156,16 @@ mod tests {
         })
     }
 
+    /// With the link only where the function of the database gives one: a paid one, of a partner's listing on sale.
+    fn told(v: &Value) -> Option<PartnerBuyRow> {
+        row(v).map(|row| {
+            let on_sale = row.verified && row.status == "active" && row.official_partner;
+            let paid = |url: &String| url.starts_with("https://") && is_commission_link(Some(url));
+            let url = row.url.clone().filter(|url| on_sale && paid(url));
+            PartnerBuyRow { url, ..row }
+        })
+    }
+
     #[test]
     fn only_a_commission_link_of_a_shop_eno_runs() {
         let recorded = recorded();
@@ -233,7 +239,7 @@ mod tests {
             };
             let read = read_row(&db, &scope, id, true).await.unwrap();
             found += usize::from(read.is_some());
-            assert_eq!(read, row(&case["row"]), "{case}");
+            assert_eq!(read, told(&case["row"]), "{case}");
         }
         assert!(found > 10);
 
@@ -255,7 +261,7 @@ mod tests {
                 let id = case["id"].as_str().unwrap();
                 let read = read_row(&db, &scope, id, true).await.unwrap();
                 found += usize::from(read.is_some());
-                assert_eq!(read, row(&case["row"]), "{} {id}", list["allowed"]);
+                assert_eq!(read, told(&case["row"]), "{} {id}", list["allowed"]);
             }
             assert!(found > 0);
         }

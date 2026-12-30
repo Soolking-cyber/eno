@@ -19,6 +19,7 @@ eno-bridge = { path = "../eno-bridge" }
 eno-browse = { path = "../eno-browse" }
 eno-calls = { path = "../eno-calls" }
 eno-chat = { path = "../eno-chat" }
+eno-concierge = { path = "../eno-concierge" }
 eno-core = { path = "../eno-core" }
 eno-db = { path = "../eno-db" }
 eno-fetch = { path = "../eno-fetch" }

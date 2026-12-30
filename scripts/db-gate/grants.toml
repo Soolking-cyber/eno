@@ -212,6 +212,10 @@ functions = [
   "own_listing_down(uuid, uuid, text, text)",
   "own_listing_sold(uuid, uuid, text, boolean, text, double precision)",
   "own_listing_remove(uuid, uuid, text)",
+  # What a shopper reads (scripts/rust-login-buys.sql): the paid link of a listing on sale, which its button opens; and the sales that wait for the
+  # answer of their buyer, by a live session.
+  "shop_buy_link(text)",
+  "own_sale_questions(uuid, uuid, text)",
   # new-apple (scripts/rust-login-timers-2.sql): status and price of the new goods of three shops eno runs, and of nothing else.
   "new_goods_links(text)",
   "new_goods_sold(text[])",

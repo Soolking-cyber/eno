@@ -780,6 +780,46 @@ dependencies = [
 ]
 
 [[package]]
+name = "eno-concierge"
+version = "0.0.0"
+dependencies = [
+ "aho-corasick",
+ "axum",
+ "eno-ai",
+ "eno-base",
+ "eno-bridge",
+ "eno-browse",
+ "eno-classroom",
+ "eno-core",
+ "eno-db",
+ "eno-fetch",
+ "eno-guard",
+ "eno-listings",
+ "eno-oauth",
+ "eno-photos",
+ "eno-rules",
+ "eno-session",
+ "eno-trust",
+ "futures-util",
+ "getrandom 0.4.4",
+ "indexmap",
+ "js-compat",
+ "memchr",
+ "regex-automata",
+ "regex-syntax",
+ "regress",
+ "serde",
+ "serde_json",
+ "sqlx",
+ "time",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "url",
+ "uuid",
+]
+
+[[package]]
 name = "eno-core"
 version = "0.0.0"
 dependencies = [
@@ -1243,6 +1283,7 @@ dependencies = [
  "eno-browse",
  "eno-calls",
  "eno-chat",
+ "eno-concierge",
  "eno-core",
  "eno-db",
  "eno-fetch",

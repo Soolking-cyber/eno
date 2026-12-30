@@ -1298,6 +1298,7 @@ dependencies = [
  "eno-browse",
  "eno-calls",
  "eno-chat",
+ "eno-concierge",
  "eno-core",
  "eno-db",
  "eno-fetch",

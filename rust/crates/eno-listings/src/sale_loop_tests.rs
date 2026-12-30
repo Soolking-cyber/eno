@@ -146,6 +146,14 @@ type Bell = (
     Option<String>,
 );
 
+/// The session of a person has the id of the person.
+fn live(id: Uuid) -> Own {
+    Own {
+        id,
+        session: Some(id),
+    }
+}
+
 async fn ask(db: &Db, admin: &mut PgConnection, a: Ask) -> Value {
     let pushes = Arc::new(Mutex::new(Vec::new()));
     let (sent, seen) = tokio::sync::oneshot::channel();
@@ -185,6 +193,9 @@ async fn ask(db: &Db, admin: &mut PgConnection, a: Ask) -> Value {
 #[ignore = "needs a throwaway database"]
 async fn the_same_answers_and_rows_as_typescript() {
     let (db, mut admin, head) = setup().await;
+    let sessions = r#"SET session_replication_role = replica; DELETE FROM auth.sessions;
+        INSERT INTO auth.sessions (id, user_id) SELECT id, id FROM "Profile"; SET session_replication_role = origin"#;
+    sqlx::raw_sql(sessions).execute(&mut admin).await.unwrap();
     let scope = scope(&db, "desk@example.test");
     let mut withdrawing = false;
     let mut count = 0;
@@ -217,7 +228,7 @@ async fn the_same_answers_and_rows_as_typescript() {
             }
             "open" => {
                 let (buyer, seller, owner, now): (Uuid, String, Option<Uuid>, i64) = args(&a);
-                let open = open_sale_questions(&db, &scope, buyer, &seller, owner, time(now));
+                let open = open_sale_questions(&db, &scope, live(buyer), &seller, owner, time(now));
                 let open = js_compat::json::stringify(&open.await.unwrap()).unwrap();
                 assert_eq!(open, js_compat::json::stringify(&expected).unwrap());
                 expected.clone()
@@ -284,6 +295,6 @@ async fn the_same_answers_and_rows_as_typescript() {
     let buyer = args(&head["profiles"][3]);
     let owner = args(&head["profiles"][1]);
     let now = time(1_797_760_800_000);
-    let open = open_sale_questions(&db, &lost, buyer, "s1", Some(owner), now).await;
+    let open = open_sale_questions(&db, &lost, live(buyer), "s1", Some(owner), now).await;
     assert_eq!(open.unwrap(), []);
 }

@@ -27,6 +27,7 @@ use eno_listings::routes::{
 };
 use serde::Serialize;
 use sqlx::{Postgres, QueryBuilder};
+use uuid::Uuid;
 
 use crate::goplus_listing::room_page_url;
 
@@ -49,6 +50,57 @@ pub fn routes() -> Router<Cx> {
     };
     let route = exports().get(get).done();
     Router::new().route("/api/listings/{id}/goplus-link", route)
+}
+
+/// Without the addresses, which this login may not read: whoever could be told one goes on to Next, everybody else reads `null`. That is the owner
+/// of a partner's shop, whatever the listing, and who may be an admin by the word of the token.
+pub fn for_most(to_next: fn() -> Response) -> Router<Cx> {
+    let door = Arc::new(Door::default());
+    let thrown = || ApiError::internal().into_response();
+    let get = async move |State(cx): State<Cx>, request: Request| {
+        let door = door.clone();
+        one_listing(cx, door, request, thrown, move |asked, _| async move {
+            Ok(null_for_most(&asked).await?.unwrap_or_else(to_next))
+        })
+        .await
+    };
+    let route = exports().get(get).done();
+    Router::new().route("/api/listings/{id}/goplus-link", route)
+}
+
+/// `None`: for Next, and then nothing was counted.
+async fn null_for_most(asked: &Asked) -> Result<Option<Response>, Failure> {
+    let caller = asked.caller()?;
+    if caller.needs_a_refresh() || caller.admin_by_claims().await {
+        return Ok(None);
+    }
+    if let Some(user) = caller
+        .profile_id()
+        .await
+        .and_then(|id| Uuid::parse_str(id).ok())
+    {
+        let partner: bool = sqlx::query_scalar(
+            r#"SELECT EXISTS (SELECT 1 FROM "Seller" WHERE "ownerId" = $1 AND "officialPartner")"#,
+        )
+        .bind(user)
+        .fetch_one(&asked.cx.db)
+        .await?;
+        if partner {
+            return Ok(None);
+        }
+    }
+    known_user(asked, &READS).await?;
+    let nothing = Answer {
+        url: None,
+        kind: None,
+    };
+    Ok(Some(
+        (
+            [(header::CACHE_CONTROL, "private, no-store")],
+            Json(nothing),
+        )
+            .into_response(),
+    ))
 }
 
 #[derive(sqlx::FromRow)]

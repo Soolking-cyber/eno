@@ -18,6 +18,7 @@ use eno_base::vnd::{MoneyLocale, format_money_full};
 use eno_core::cx::Error;
 use eno_core::edition_scope::{EditionScope, ScopeError};
 use eno_db::{Db, DbError, DbTime, Window, cuid, float15};
+use eno_session::admin::Own;
 use eno_trust::push::PushPayload;
 use js_compat::text::utf16_truncate;
 use serde::Serialize;
@@ -364,14 +365,15 @@ pub struct SaleQuestion {
     pub currency: String,
 }
 
-/// The questions of this seller to this buyer that the answer route would accept now, the latest sale first. `owner`: who has the shop.
+/// The questions of this seller to this buyer that the answer route would accept now, the latest sale first; none without a live session.
+/// `owner`: who has the shop.
 ///
 /// # Errors
 /// The scope of the edition could not be resolved, or the read failed.
 pub async fn open_sale_questions(
     db: &Db,
     scope: &EditionScope,
-    buyer: Uuid,
+    buyer: Own,
     seller_id: &str,
     owner: Option<Uuid>,
     now: DbTime,
@@ -389,21 +391,27 @@ pub async fn open_sale_questions(
             ScopeError::Desk(error) => Error::Other(error.to_string()),
             ScopeError::Db(error) => Error::Other(error.to_string()),
         })?;
-    let mut q = QueryBuilder::new("SELECT ");
-    q.push(SALE_FACTS_COLUMNS)
+    // What the function says of itself: a sale on eno to this person, without an answer.
+    let mut q = QueryBuilder::new(
+        r#"SELECT l.status, q.compliance AS "complianceStatus", 'eno' AS "soldChannel", "#,
+    );
+    q.push_bind(buyer.id)
         .push(
-            r#", l.id, l.title, l.currency, l."listingType", c.slug
- FROM "Listing" l JOIN "Category" c ON c.id = l."categoryId"
- WHERE l.status = 'sold' AND l."soldChannel" = 'eno' AND l."saleConfirmedAt" IS NULL AND l."saleDeclinedAt" IS NULL
- AND l."complianceStatus" <> 'taken_down' AND l."sellerId" = "#,
+            r#"::text AS "soldToProfileId", q.sold_at AS "soldAt", q.sale_price AS "salePrice",
+ NULL::timestamp(3) AS "saleConfirmedAt", NULL::timestamp(3) AS "saleDeclinedAt", q.history AS "saleBuyerHistory", q.prompted_at AS "saleConfirmPromptedAt",
+ l.id, l.title, l.currency, l."listingType", c.slug
+ FROM public.own_sale_questions("#,
         )
+        .push_bind(buyer.id)
+        .push(", ")
+        .push_bind(buyer.session)
+        .push(", ")
         .push_bind(seller_id)
-        .push(r#" AND l."soldToProfileId" = "#)
-        .push_bind(buyer);
+        .push(r#") q JOIN "Listing" l ON l.id = q.listing JOIN "Category" c ON c.id = l."categoryId" WHERE l.status = 'sold'"#);
     push_scope(&mut q, &scope);
-    q.push(r#" ORDER BY l."soldAt" DESC, l.id LIMIT 10"#);
+    q.push(r#" ORDER BY q.sold_at DESC, l.id LIMIT 10"#);
     let rows = q.build().fetch_all(db).await.map_err(DbError::from)?;
-    let (buyer, owner) = (buyer.to_string(), owner.to_string());
+    let (buyer, owner) = (buyer.id.to_string(), owner.to_string());
     let question = |row: &PgRow| -> sqlx::Result<Option<SaleQuestion>> {
         let (listing_type, category): (Option<String>, String) =
             (row.try_get("listingType")?, row.try_get("slug")?);

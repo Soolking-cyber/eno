@@ -6,8 +6,9 @@
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::{
+    collections::HashMap,
     net::IpAddr,
-    sync::{Arc, OnceLock},
+    sync::{Arc, Mutex, OnceLock, PoisonError},
 };
 
 use axum::{
@@ -47,6 +48,65 @@ pub fn routes(voice: SessionVoice) -> Router<Cx> {
     Router::new().route("/api/concierge/config", only_get(get))
 }
 
+/// The same where Next has the voice and its key: the answer alone, and [`WARM_MS`] after the last time the next request that would have warmed
+/// goes on to Next, which answers it and has the opening ready before anybody starts.
+pub fn answers(to_next: fn() -> Response) -> Router<Cx> {
+    let (auth, warmed) = (Auth::default(), Arc::new(Warmed::default()));
+    let get = async move |State(cx): State<Cx>, request: Request| {
+        let visit = Visit::new(&cx, &auth, &request);
+        if visit.caller().is_ok_and(Caller::needs_a_refresh) {
+            return to_next();
+        }
+        let ua = user_agent(request.headers());
+        let lang = spoken_language(asked(request.uri(), "lang").as_deref());
+        drop(request);
+        let open = opened(&cx, &visit, ua.as_deref()).await;
+        // In an app nothing is spoken yet: it only has the word lists made, once.
+        let native = is_native_app_ua(ua.as_deref());
+        let what = if native { "app" } else { lang.code() };
+        if matches!(open, Ok(true)) && warmed.due(what, now_ms()) {
+            return to_next();
+        }
+        visit.answer(open.map(told))
+    };
+    Router::new().route("/api/concierge/config", only_get(get))
+}
+
+/// How long Next keeps an opening (`LINE_KEEP_MS` of src/lib/classroom/session-voice.ts), and a little: asked a moment too early it would find the
+/// old one still there and make none.
+const WARM_MS: i64 = 10 * 60_000 + 5_000;
+
+/// When a request about each language last went on to Next. For the life of the process.
+#[derive(Default)]
+struct Warmed(Mutex<HashMap<&'static str, i64>>);
+
+impl Warmed {
+    /// Whether it is time again, and then it is noted.
+    fn due(&self, what: &'static str, now: i64) -> bool {
+        let mut last = self.0.lock().unwrap_or_else(PoisonError::into_inner);
+        let due = last.get(what).is_none_or(|at| now - at >= WARM_MS);
+        if due {
+            last.insert(what, now);
+        }
+        due
+    }
+}
+
+/// May this account open the guide now? Fails closed.
+async fn opened(cx: &Cx, visit: &Visit, ua: Option<&str>) -> Result<bool, ApiError> {
+    let me = visit.caller()?.profile_id().await;
+    let me = me
+        .filter(|id| !id.is_empty())
+        .ok_or(ApiError::auth_required())?;
+    Ok(concierge_open_for(cx, me, ua, false).await)
+}
+
+fn told(open: bool) -> Response {
+    let face = open.then(concierge_face);
+    let answer = Json(json!({ "open": open, "face": face }));
+    (NOT_KEPT, answer).into_response()
+}
+
 async fn get(
     cx: &Cx,
     visit: &Visit,
@@ -56,11 +116,7 @@ async fn get(
     let ua = user_agent(request.headers());
     let lang = spoken_language(asked(request.uri(), "lang").as_deref());
     drop(request);
-    let me = visit.caller()?.profile_id().await;
-    let me = me
-        .filter(|id| !id.is_empty())
-        .ok_or(ApiError::auth_required())?;
-    let open = concierge_open_for(cx, me, ua.as_deref(), false).await;
+    let open = opened(cx, visit, ua.as_deref()).await?;
     if open {
         // ⛔ Never for an app: there nobody has agreed yet when this is asked. The start makes it.
         if !is_native_app_ua(ua.as_deref()) {
@@ -68,9 +124,7 @@ async fn get(
         }
         warm_language_lists();
     }
-    let face = open.then(concierge_face);
-    let answer = Json(json!({ "open": open, "face": face }));
-    Ok((NOT_KEPT, answer).into_response())
+    Ok(told(open))
 }
 
 // ── Who asks and how a request ends ──
@@ -173,3 +227,18 @@ pub(super) fn text<'a>(of: &'a Value, name: &str, max: usize) -> Option<&'a str>
 #[cfg(test)]
 #[path = "concierge_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+mod warming {
+    use super::*;
+
+    #[test]
+    fn a_language_is_due_once_in_ten_minutes_and_a_little() {
+        let warmed = Warmed::default();
+        assert!(warmed.due("vi", 0));
+        assert!(!warmed.due("vi", 1) && warmed.due("en", 1));
+        assert!(!warmed.due("vi", 600_000) && !warmed.due("vi", WARM_MS - 1));
+        assert!(warmed.due("vi", WARM_MS));
+        assert!(!warmed.due("vi", WARM_MS + 1));
+    }
+}

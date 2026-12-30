@@ -100,7 +100,7 @@ fn cx(database: &str, auth: Option<&str>, gates: &str) -> Cx {
 /// A token only the auth server can judge (no key id), made here so that no key-shaped text is kept in a file.
 fn token(sub: &str, email: Option<&str>) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
-    let mut claims = json!({ "exp": 4_102_444_800_u64, "sub": sub });
+    let mut claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub });
     if let Some(email) = email {
         claims["email"] = email.into();
     }
@@ -362,7 +362,8 @@ async fn answers_and_rows_as_typescript() {
             "ugc-safety" => &safety,
             _ => &both,
         };
-        let seed = format!("{}{}{}", recorded.base, case.sql, recorded.same);
+        let live = r#"DELETE FROM auth.sessions; INSERT INTO auth.sessions (id, user_id) SELECT id, id FROM "Profile";"#;
+        let seed = format!("{}{}{}{live}", recorded.base, case.sql, recorded.same);
         run(&mut owner, fill(&seed, start)).await;
         assert_eq!(case.steps.len(), case.answers.len());
         for (step, answers) in case.steps.iter().zip(&case.answers) {

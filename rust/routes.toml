@@ -17,7 +17,8 @@
 #            ⛔ The route in Rust has a HEAD of its own that answers 405 and spends nothing. The addresses under /auth/ need it.
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
 #   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
-#            405 for one that only takes a POST and says so itself. 307 for a way back of a sign-in: without a code it leads home.
+#            405 for one that only takes a POST and says so itself. 307 for a way back of a sign-in: without a code it leads home. 302 for a
+#            button that leads to another site: without a listing it leads home.
 #   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
 #            also answers 200 when something behind it is broken.
 #
@@ -775,6 +776,53 @@ owner = "group-j5"
 on = true
 methods = ["DELETE"]
 paths = ["/api/listings/{id}"]
+
+# --- What pages ask for a signed-in person (group J6), most used first ---
+# May this person open the voice guide, and which pictures does it draw: no key, no token. Next has the voice, so every ten minutes one request for
+# each language goes on to it, which has the opening line ready (crates/eno-concierge/src/routes/config.rs).
+[[group]]
+name = "concierge-config"
+owner = "group-j6"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/concierge/config"]
+probe = "/api/concierge/config"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# The address of a partner's own page, for the staff and the owner of that shop. ⛔ Rust cannot read one: whoever could be told one goes on to Next, and
+# everybody else hears that there is none.
+[[group]]
+name = "staff-link"
+owner = "group-j6"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/listings/{id}/goplus-link"]
+probe = "/api/listings/probe/goplus-link"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# What a seller asks the buyer of a thread to confirm. Needs scripts/rust-login-buys.sql, as the next one.
+[[group]]
+name = "sale-question"
+owner = "group-j6"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/conversations/{id}/sale-question"]
+probe = "/api/conversations/probe/sale-question"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# "Buy at <shop>": counts the tap and sends the shopper on. Mounted where ENO_RS_COUNT_BEACONS is. The probe asks for an id that is none, which leads home.
+[[group]]
+name = "shop-buy"
+owner = "group-j6"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/buy/{id}"]
+probe = "/api/buy/probe"
+probe_status = 302
+probe_has = '^location: /$'
 
 # ⛔ The next two hold secrets: whoever has a device's address can send to it. A device belongs to the account that registered it last.
 [[group]]

@@ -209,30 +209,33 @@ gives_answer(){   # $1 = group, $2 = port
 
 # Rust hands some callers of these addresses on to Next. Without the location nginx answers them with 500, which no probe sees.
 can_hand_on(){   # $1 = the map, $2 = the group
-  grep -E "^  # route $2 /(ask |api/(v1/|mcp |conversations/[^ ]+/messages |conversations/\{id\} GET |conversations POST|listings/\{id\}(/(view|status|sold))? |saved-searches|profile/(digest-prefs|reminder-prefs|locale) |profile |seller |handle(/check)? |push/|blocks |disputes|schools/\{id\}/review (POST|DELETE)))" "$1" | grep -qvE 'openapi.json|/api/v1/status ' || return 0
+  grep -E "^  # route $2 /(ask |api/(v1/|mcp |conversations/[^ ]+/messages |conversations/\{id\} GET |conversations POST|listings/\{id\}(/(view|status|sold|goplus-link))? |concierge/config |saved-searches|profile/(digest-prefs|reminder-prefs|locale) |profile |seller |handle(/check)? |push/|blocks |disputes|schools/\{id\}/review (POST|DELETE)))" "$1" | grep -qvE 'openapi.json|/api/v1/status ' || return 0
   ${ENO_ROUTE_NGINX:-nginx} -T > "$WORK/nginx" 2>/dev/null && grep -q '^ *location @eno_rs_to_next {' "$WORK/nginx" \
     || { warn "nginx has no location @eno_rs_to_next: install eno-rs-location.conf first"; return 1; }
 }
 
 # A listing that Rust takes off the site leaves a note, and Next refreshes its pages (src/lib/core/listing-effects.ts). A Next without that address
 # leaves the notes where they are, and a cached page shows the listing for weeks. So the Next that serves must have it, and the one that a rollback brings back.
-next_takes_notes(){   # $1 = the map, $2 = the group
+# ⛔ Looked at before the map's lock is taken, for Docker may be slow and an `off` must not wait for it. The deploy's lock keeps the images as they are.
+next_takes_notes(){   # $1 = the group
   local image which rc address=/api/internal/listing-notes/route
-  grep -qE "^  # route $2 /api/listings/\{id\}(/(status|sold) |( [A-Z]+)* DELETE)" "$1" || return 0
+  routes map --port 3003 --on "$1" > "$WORK/alone" || return 1
+  grep -qE "^  # route $1 /api/listings/\{id\}(/(status|sold) |( [A-Z]+)* DELETE)" "$WORK/alone" || return 0
   for which in 'the Next that serves' 'eno-vn:prev, which a rollback brings back,'; do
     image=eno-vn:prev
-    [ "$which" != 'the Next that serves' ] || image=$(docker inspect -f '{{.Image}}' eno-vn-app) || { warn "cannot see which image serves (eno-vn-app)"; return 1; }
+    [ "$which" != 'the Next that serves' ] || image=$(at_most 5 docker inspect -f '{{.Image}}' eno-vn-app) || { warn "cannot see which image serves (eno-vn-app)"; return 1; }
     rc=0
     # 4 is our own word for no. Anything else is a look that failed.
-    $(command -v timeout >/dev/null && echo timeout -k 5 30) docker run --rm --network none --entrypoint bun "$image" \
+    at_most 30 docker run --rm --network none --entrypoint bun "$image" \
       -e "process.exit(require('./.next/server/app-paths-manifest.json')['$address'] ? 0 : 4)" > /dev/null 2>&1 || rc=$?
     case $rc in
       0) ;;
-      4) warn "$which does not take the notes of $2 (it has no ${address%/route}): deploy eno.vn once more, then switch $2 on"; return 1;;
+      4) warn "$which does not take the notes of $1 (it has no ${address%/route}): deploy eno.vn once more, then switch $1 on"; return 1;;
       *) warn "cannot look into $image (docker says $rc)"; return 1;;
     esac
   done
 }
+at_most(){ local s=$1; shift; if command -v timeout > /dev/null; then timeout -k 5 "$s" "$@"; else "$@"; fi; }
 
 # An nginx without the location would treat such a GET as any other and let Next ask again.
 can_ask_once(){   # $1 = the map
@@ -423,15 +426,21 @@ restore(){   # $1 = what went wrong
   die "$1; the previous map is back"
 }
 
+# `all-off` waits only so long for the lock, and `on` looks at the images without it. So $NEW goes in only where the map of the beginning still is.
 switch(){   # to $NEW
   # Without a good copy there would be nothing to go back to.
-  cp "$MAP" "$PREVIOUS.new" && mv -f "$PREVIOUS.new" "$PREVIOUS" || die "cannot save the present map; nothing was changed"
+  cp "$READ" "$PREVIOUS.new" && mv -f "$PREVIOUS.new" "$PREVIOUS" || die "cannot save the present map; nothing was changed"
+  # In this order: an `off` that is not seen by the first has either ended, and the second sees its map, or only now begins to wait for our lock.
   ! off_waits || die "an 'off' was asked for meanwhile; nothing was changed"
+  [ "$(ls -di "$MAP")" = "$READ_AS" ] || die "the map is not the one of a moment ago: an 'off' went ahead, and it stays; nothing was changed"
   # From here to the end of the proof an interrupt would leave a map that nobody has checked.
   trap '' HUP INT TERM
   { put_map "$NEW" && owe "$PREVIOUS" "$NEW" && reload; } || restore "not switched"
   RAN=1
 }
+# Every `off` installs a new file, also where nothing was on and the text stays the same. Held open, the old one's number cannot be given to a new one.
+READ='' READ_AS=''
+remember_map(){ READ=$WORK/read; { exec 6<"$MAP" && READ_AS=$(ls -di "$MAP") && cp "$MAP" "$READ"; } || die "cannot copy $MAP; nothing was changed"; }
 not_after_an_off(){ [ ! -f "$LOADED" ] || die "an 'off' before this one was not seen to work, and nginx may still run the map of before it: 'all-off' once more. Nothing was changed"; }
 
 rules(){ grep -v '^  # ' "$1"; }
@@ -449,7 +458,7 @@ turn_on(){
   [ "$(rules "$NEW")" = "$(rules "$MAP")" ] || die "routes.toml has changed for a group that is on here ($ON): switch that one off and on first"
   is_on "$1" || ON=${ON:+$ON,}$1
   routes map --port "$port" --on "$ON" > "$NEW" || die "nothing was changed"
-  can_hand_on "$NEW" "$1" && can_ask_once "$NEW" && next_takes_notes "$NEW" "$1" && has_routes "$NEW" "$port" && gives_answer "$1" "$port" || die "nothing was changed"
+  can_hand_on "$NEW" "$1" && can_ask_once "$NEW" && has_routes "$NEW" "$port" && gives_answer "$1" "$port" || die "nothing was changed"
   switch
   # All of them: whatever is on moves to the active container too, if it was not there already.
   prove_on "$1" "$port" && prove_moved "$NEW" "$port" "$1" || restore "$1 was not switched on"
@@ -541,6 +550,7 @@ to_slot(){
   local port
   port=$(port_of "$1") || die "slot a or b"
   not_after_an_off
+  [ ! -f "$MAP" ] || remember_map
   read_map
   # Only said: a rollback must work whatever the reason for it is. eno-rs-deploy.sh has written its record to be there already.
   [ -z "$ON" ] || fits_next "$(cat "$STATE_DIR/state.new" "$STATE_DIR/state" 2>/dev/null | awk -v slot="$1" '$2 == slot && !seen++ { print $3 }')" \
@@ -584,6 +594,8 @@ case $1 in
   on)
     exec 9>"$LOCK" || die "cannot open $LOCK"
     flock -n 9 || die "a deploy is running (holding $LOCK)"
+    [ ! -f "$MAP" ] || remember_map   # before the look: an `off` that ends while it lasts wins too
+    next_takes_notes "$2" || die "nothing was changed"
     lock_to_change refuse;;
   slot)
     # Inherited from eno-rs-deploy.sh, which holds the deploy's lock: the same open file, so this succeeds for it and for nobody else.

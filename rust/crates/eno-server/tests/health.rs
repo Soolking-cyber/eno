@@ -259,6 +259,15 @@ async fn a_ported_write_is_guarded_and_answers_methods_as_next_does() {
     }
 }
 
+/// The button to a shop is with the counters, for it counts. Without a listing it leads home, which is what its probe asks for.
+#[tokio::test]
+async fn the_button_to_a_shop_is_here_with_the_counters() {
+    let answer = ask(everything(), "GET", "/api/buy/probe").await;
+    assert_eq!(answer.status(), StatusCode::FOUND);
+    assert_eq!(answer.headers()["location"], "/");
+    assert_eq!(answer.headers()["cache-control"], "private, no-store");
+}
+
 /// A counter without its settings would answer 204 and count nothing, so with half of them none is here, and the rest of the server is.
 #[tokio::test]
 async fn the_counters_are_here_with_all_their_settings_or_not_at_all() {
@@ -310,6 +319,17 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
         ("/api/conversations", 401, r#"{"error":"auth_required"}"#),
         ("/api/conversations/unread", 200, r#"{"unread":0}"#),
         ("/api/saved-listings", 401, r#"{"error":"auth_required"}"#),
+        ("/api/concierge/config", 401, r#"{"error":"auth_required"}"#),
+        (
+            "/api/listings/probe/goplus-link",
+            401,
+            r#"{"error":"auth_required"}"#,
+        ),
+        (
+            "/api/conversations/probe/sale-question",
+            401,
+            r#"{"error":"auth_required"}"#,
+        ),
     ];
     for (path, status, body) in paths {
         let answer = ask(everything(), "GET", path).await;

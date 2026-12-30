@@ -17,6 +17,7 @@ use eno_core::{
 };
 use eno_db::Db;
 use eno_fetch::Fetch;
+use eno_imports::routes::buy_id;
 use eno_listings::routes::id_view;
 use eno_metrics::{
     page_visits_store::PageVisits,
@@ -122,10 +123,17 @@ impl Counters {
         let visits = PageVisits::new(db.clone()).map_err(|error| error.to_string())?;
         // One of each for the process: what waits in memory is written once.
         let rum = RumStore::new(db.clone());
+        let scope = EditionScope::new(db.clone(), &self.edition);
         let (who, config) = (&self.sessions, &self.config);
         let in_memory = Router::new()
             .merge(page_speed::routes(who.clone(), rum.clone(), config))
-            .merge(page_visits::routes(who.clone(), visits, rum, config));
+            .merge(page_visits::routes(
+                who.clone(),
+                visits,
+                rum.clone(),
+                config,
+            ))
+            .merge(buy_id::routes(who.clone(), scope.clone(), rum, config));
         let cx = Cx {
             db: db.clone(),
             fetch: self.fetch,
@@ -133,7 +141,6 @@ impl Counters {
             storage: None,
             config: self.config,
         };
-        let scope = EditionScope::new(db.clone(), &self.edition);
         Ok(in_memory
             .merge(id_view::routes(to_next))
             .merge(csp_report::routes())
@@ -172,6 +179,16 @@ impl page_visits::Who for Sessions {
     async fn admin_by_claims(&self, cx: &Cx, headers: &HeaderMap, ip: &str) -> page_visits::Told {
         let caller = self.caller(cx, headers, ip);
         page_visits::Told {
+            admin: caller.admin_by_claims().await,
+            cookies: caller.take_set_cookies(),
+        }
+    }
+}
+
+impl buy_id::Who for Sessions {
+    async fn admin_by_claims(&self, cx: &Cx, headers: &HeaderMap, ip: &str) -> buy_id::Told {
+        let caller = self.caller(cx, headers, ip);
+        buy_id::Told {
             admin: caller.admin_by_claims().await,
             cookies: caller.take_set_cookies(),
         }
