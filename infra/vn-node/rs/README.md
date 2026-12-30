@@ -146,6 +146,7 @@ The person and the shop (`handle-check`, `handle-claim`, `profile-edit`, `shop-e
 Before the first `on` of any: `scripts/rust-login-shop.sql`, run as `postgres` after `scripts/rust-login-teachers.sql`, then `role.mjs --apply`.
 `eno-route.sh` refuses them while nginx has no `@eno_rs_to_next`: Next answers a save with a new phone number or a field of the legal identity, whole.
 Each group can go back alone: both servers write the same rows, and a page that shows an old picture is refreshed by Next either way.
+The trust credit of a confirmed phone, which Next writes when it first sees the person after it, is not written by these four: it comes with their next request to Next. Their probes do not see a missing SQL function: `role.mjs --check` does.
 
 The views of a listing (`listing-view`) are mounted with the counters. `search-resolve`, `search-trending` and `search-log` are mounted with the
 public reads, and the last one only where `ENO_RS_COUNT_BEACONS` is `true`. An answer hides that a search could not be counted. So before the first `on` of any:

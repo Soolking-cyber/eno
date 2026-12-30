@@ -409,6 +409,24 @@ async fn an_address_has_one_owner_and_its_old_one_is_free() {
         1
     );
 
+    // And two spellings of one host, which the key of the table does not see: ten rounds of six.
+    for round in 0..10 {
+        test.sql("DELETE FROM rl_window").await;
+        let names = [format!("own_twin{round}"), format!("owntwin{round}")];
+        let sends = (0..6).map(|n| {
+            let who = if n % 2 == 0 { &alpha } else { &beta };
+            test.post(HANDLE, who, claim(&names[n % 2], "profile"))
+        });
+        let got = futures_util::future::join_all(sends).await;
+        assert!(
+            got.iter().all(|answer| [200, 409].contains(&answer.status)),
+            "{got:?}"
+        );
+        let rows = test.rows_of("handle").await;
+        let on_it = |row: &&String| names.iter().any(|name| row.contains(&format!("{name} ")));
+        assert_eq!(rows.iter().filter(on_it).count(), 1, "{rows:?}");
+    }
+
     // Six an hour, right or wrong.
     test.sql("DELETE FROM rl_window").await;
     for _ in 0..6 {

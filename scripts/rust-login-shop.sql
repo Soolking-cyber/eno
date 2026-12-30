@@ -88,6 +88,8 @@ BEGIN
     shop := (SELECT s.id FROM public."Seller" s WHERE s."ownerId" = who);
     IF shop IS NULL THEN RETURN 'no_shop'; END IF;
   END IF;
+  -- One claim at a time: the key of the table is the name, so it does not stop two spellings of one host in the same moment.
+  PERFORM pg_advisory_xact_lock(hashtext('own_handle_claim'));
   held := (SELECT h.handle FROM public."Handle" h WHERE CASE WHEN for_shop THEN h."sellerId" = shop ELSE h."profileId" = who END);
   IF held = wanted THEN RETURN 'claimed'; END IF;
   -- A block with an exception is a savepoint: when the name turns out to be taken, the old one is back.
