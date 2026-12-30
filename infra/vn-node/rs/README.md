@@ -149,6 +149,25 @@ Its `is_our_picture` holds the address of the storage, which must be `NEXT_PUBLI
 Each group can go back alone: both servers write the same rows, and a page that shows an old picture is refreshed by Next either way.
 The trust credit of a confirmed phone, which Next writes when it first sees the person after it, is not written by these four: it comes with their next request to Next. Their probes do not see a missing SQL function: `role.mjs --check` does.
 
+A listing of the own shop off the site (`listing-status`, `listing-sold`, `listing-delete`) is mounted with them too, and needs no setting of its own.
+Before the first `on` of any, in this order: a release of Next whose `src/lib/core/listing-effects.ts` reads the table `listing_note`;
+`scripts/rust-login-own-listings.sql`, run as `postgres` after `scripts/rust-login-teachers.sql`; `role.mjs --apply`, whose `--check` is what sees a
+missing function. Each change leaves a row in `listing_note` in its own transaction, and Next takes the notes: it refreshes the pages, mends the
+search index and tells the shop's webhooks, once. Rust asks it before it answers the seller, and again for four minutes if it does not take them
+(`a listing that was taken down waits` in the log). After that the hourly `listing-photos` job of Next does; it fails while something is left over. A group can go back at any time: what is
+noted is still taken. A webhook leaves at most once, as after a change by Next: one that fails is not sent again. Switch all three off before Next goes back to an older release.
+Next answers what puts a listing back on sale, a sale to a buyer on eno, teachers' profiles, and what comes after 2,000 changes of a shop in an
+hour. `listing_down` keeps what each listing was before.
+To undo changes, ask as `postgres` what was hidden or marked as sold in a shop since a moment, that nobody has changed after, and what it was:
+
+```sql
+SELECT l.id, d.was FROM (SELECT listing, (array_agg(was ORDER BY id))[1] AS was, max(at) AS at
+    FROM listing_down WHERE shop = '…' AND at >= '…' GROUP BY listing) d
+  JOIN "Listing" l ON l.id = d.listing WHERE l.status IN ('hidden', 'sold') AND l."updatedAt" <= d.at AT TIME ZONE 'UTC';
+```
+
+The seller puts them back, never SQL: Next checks what a listing needs before it is on sale, and tells everybody.
+
 The views of a listing (`listing-view`) are mounted with the counters. `search-resolve`, `search-trending` and `search-log` are mounted with the
 public reads, and the last one only where `ENO_RS_COUNT_BEACONS` is `true`. An answer hides that a search could not be counted. So before the first `on` of any:
 `scripts/rust-login-view-counter.sql` as `postgres`,

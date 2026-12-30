@@ -31,6 +31,7 @@
    {"match":"exact","path":"/api/mcp/pilot"},
    {"match":"exact","path":"/api/payments/stripe/webhook"},
    {"match":"exact","path":"/api/internal/chat"},
+   {"match":"exact","path":"/api/internal/listing-notes"},
    {"match":"exact","path":"/api/internal/purge"},
    {"match":"exact","path":"/api/internal/push"},
    {"match":"exact","path":"/api/internal/session"}

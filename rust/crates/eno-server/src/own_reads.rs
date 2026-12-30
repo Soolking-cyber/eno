@@ -127,8 +127,8 @@ impl OwnReads {
             reports_id_supplement,
         };
         use eno_listings::routes::{
-            handle, handle_check, saved_listings, saved_listings_price_alerts, saved_searches,
-            saved_searches_id,
+            handle, handle_check, own_takedown, saved_listings, saved_listings_price_alerts,
+            saved_searches, saved_searches_id,
         };
 
         // Anywhere else it answers 204 and records nothing, and a choice that nobody recorded cannot be made good.
@@ -188,6 +188,7 @@ impl OwnReads {
             .merge(seller::routes(to_next))
             .merge(handle::routes(to_next))
             .merge(handle_check::routes(to_next))
+            .merge(own_takedown::routes(to_next))
             .merge(push_subscribe::routes(to_next))
             .merge(push_unsubscribe::routes(to_next))
             .merge(push_subscription::routes(to_next))

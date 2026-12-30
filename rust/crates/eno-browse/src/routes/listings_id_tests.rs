@@ -14,7 +14,7 @@ use eno_db::{Db, DbConfig, RoleCheck};
 use eno_fetch::Fetch;
 use eno_guard::ClientIp;
 use eno_listings::routes::{
-    id_buyers, id_contact, id_sale_confirmation, id_save, id_sold, id_status,
+    id_buyers, id_contact, id_sale_confirmation, id_save, id_sold, id_status, own_takedown,
 };
 use js_compat::base64;
 use serde::Deserialize;
@@ -99,7 +99,7 @@ struct Person {
 }
 
 /// An auth server on this machine: the user of a token is the one its claims name. It is Next too, which gives whoever comes with an
-/// ended session one of [`BUYER`]'s that has not.
+/// ended session one of [`BUYER`]'s that has not, and knows whoever is shown to it.
 async fn auth_server() -> String {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
@@ -111,18 +111,23 @@ async fn auth_server() -> String {
             }
             let head = String::from_utf8_lossy(&got).into_owned();
             let (mut cookie, mut told) = (String::new(), None);
-            if head.starts_with("POST /api/internal/session ") {
-                assert!(head.contains(&session(BUYER, 1)), "{head}");
+            let shown = head.starts_with("POST /api/internal/session ");
+            if shown && head.contains(&session(BUYER, 1)) {
                 cookie = format!("Set-Cookie: {}; Path=/\r\n", session(BUYER, LATER));
                 told = Some(json!({ "userId": BUYER }));
             }
             let claims = head
                 .split_once("earer ")
+                .or_else(|| head.split_once(r#""access_token":""#))
                 .and_then(|(_, rest)| rest.split('.').nth(1))
                 .map(base64::decode_lenient)
                 .unwrap_or_default();
             let claims: Value = serde_json::from_slice(&claims).unwrap_or_default();
             let user = json!({ "id": claims["sub"], "email": claims["email"], "app_metadata": {} });
+            if shown && told.is_none() {
+                assert!(claims["sub"].is_string(), "{head}");
+                told = Some(json!({ "userId": claims["sub"] }));
+            }
             let user = told.unwrap_or(user);
             let (user, size) = (user.to_string(), user.to_string().len());
             let answer = format!(
@@ -152,11 +157,12 @@ fn token(id: &str) -> String {
         "somebody@example.test"
     };
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
-    let claims = json!({ "sub": id, "email": email, "exp": LATER });
+    // A session with the id of the person.
+    let claims = json!({ "sub": id, "email": email, "exp": LATER, "session_id": id });
     format!("{}.{}.c2ln", part(json!({ "alg": "HS256" })), part(claims))
 }
 
-fn server(url: &str, auth: &str, next: &str, fetch: &Fetch) -> (Router, Db) {
+fn with_settings(url: &str, auth: &str, next: &str, fetch: &Fetch) -> Cx {
     let settings = [
         ("NODE_ENV", "production"),
         ("NEXT_PUBLIC_SUPABASE_URL", auth),
@@ -171,15 +177,20 @@ fn server(url: &str, auth: &str, next: &str, fetch: &Fetch) -> (Router, Db) {
     ];
     let config = DbConfig::new(url).unwrap().role_check(RoleCheck::Off);
     let db = Db::open(&config).unwrap();
-    let cx = Cx {
-        db: db.clone(),
+    Cx {
+        db,
         fetch: fetch.clone(),
         bridge: Bridge::new(next, &"s".repeat(32)).unwrap(),
         storage: None,
         config: Arc::new(Config::new(
             settings.map(|(name, value)| (name.to_owned(), value.to_owned())),
         )),
-    };
+    }
+}
+
+fn server(url: &str, auth: &str, next: &str, fetch: &Fetch) -> (Router, Db) {
+    let cx = with_settings(url, auth, next, fetch);
+    let db = cx.db.clone();
     let routes = routes()
         .merge(id_buyers::routes())
         .merge(id_contact::routes())
@@ -189,6 +200,13 @@ fn server(url: &str, auth: &str, next: &str, fetch: &Fetch) -> (Router, Db) {
         .merge(id_status::routes())
         .merge(eno_imports::routes::listings_id_goplus_link::routes());
     (routes.with_state(cx), db)
+}
+
+/// What the service mounts: its login may write no listing.
+fn own_server(url: &str, auth: &str, fetch: &Fetch, to_next: fn() -> Response) -> (Router, Db) {
+    let cx = with_settings(url, auth, auth, fetch);
+    let db = cx.db.clone();
+    (own_takedown::routes(to_next).with_state(cx), db)
 }
 
 fn request(step: &Step) -> Request {
@@ -262,7 +280,7 @@ fn header_of(answer: &Response, name: &str) -> Option<String> {
 fn database() -> String {
     let url = std::env::var("AREA_LISTINGS_1_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not the throwaway database"
     );
     url
@@ -402,6 +420,98 @@ async fn answers_and_rows_as_typescript() {
         failed.len(),
         failed.join("\n")
     );
+}
+
+/// The same cases by the functions of the login that may not write a listing, with a live session: each step is answered as in TypeScript, or
+/// handed on with nothing changed, and then the routes above go on. The rows at the end are those of TypeScript.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn own_takedowns_are_as_in_typescript_or_left_to_next() {
+    const SESSIONS: &str = r#"DELETE FROM auth.sessions; INSERT INTO auth.users (id) SELECT id FROM "Profile" ON CONFLICT DO NOTHING;
+        INSERT INTO auth.sessions (id, user_id) SELECT id, id FROM "Profile"; DELETE FROM listing_note; DELETE FROM listing_down"#;
+    const HANDED: &str = "x-handed-on";
+    let url = database();
+    let auth = auth_server().await;
+    let mut owner = PgConnection::connect(&url).await.unwrap();
+    run(&mut owner, DESKS.to_owned()).await;
+    let fetch = Fetch::public().unwrap();
+    let (mut failed, mut cases, mut here, mut handed) = (Vec::new(), 0, 0, 0);
+    let ours = |step: &Step| {
+        matches!(
+            (&*step.m, &*step.r),
+            ("POST", "status" | "sold") | ("DELETE", "")
+        )
+    };
+    for line in CASES.iter().flat_map(|part| part.lines()) {
+        let case: Case = serde_json::from_str(line).unwrap();
+        if !case.steps.iter().any(ours) {
+            continue;
+        }
+        cases += 1;
+        let world = format!("{EMPTY};{WORLD}{};{SESSIONS}", case.sql.join(";"));
+        run(&mut owner, world).await;
+        for (at, (step, expected)) in case.steps.iter().zip(&case.answers).enumerate() {
+            if let Some(sql) = &step.sql {
+                run(&mut owner, sql.clone()).await;
+            }
+            let (whole, db) = server(&url, &auth, &auth, &fetch);
+            let mut answer = None;
+            if ours(step) {
+                let (own, db) = own_server(&url, &auth, &fetch, || {
+                    ([(HANDED, "yes")], Body::empty()).into_response()
+                });
+                let before = left(&mut owner).await;
+                let got = own.oneshot(request(step)).await.unwrap();
+                assert!(db.shutdown(Duration::from_secs(60)).await, "{}", case.name);
+                if got.headers().contains_key(HANDED) {
+                    handed += 1;
+                    assert_eq!(left(&mut owner).await, before, "{} step {at}", case.name);
+                } else {
+                    here += 1;
+                    answer = Some(got);
+                }
+            }
+            let answer = match answer {
+                Some(answer) => answer,
+                None => whole.oneshot(request(step)).await.unwrap(),
+            };
+            let status = answer.status().as_u16();
+            let body = to_bytes(answer.into_body(), 1 << 22).await.unwrap();
+            let body = comparable(str::from_utf8(&body).unwrap());
+            assert!(db.shutdown(Duration::from_secs(60)).await, "{}", case.name);
+            let expected = (expected.0, comparable(&expected.4));
+            if (status, &body) != (expected.0, &expected.1) {
+                let what = format!("{} step {at}", case.name);
+                failed.push((what, format!("{status} {body}\n   != {expected:?}")));
+            }
+        }
+        if let Some(sql) = &case.after {
+            run(&mut owner, sql.clone()).await;
+        }
+        let state: Value = serde_json::from_str(&left(&mut owner).await).unwrap();
+        for (table, got) in state.as_object().unwrap() {
+            let expected = &case.state[table];
+            if by_value(got) != by_value(expected) {
+                let what = format!("{} {table}", case.name);
+                failed.push((what, format!("{got}\n   != {expected}")));
+            }
+        }
+    }
+    println!("{cases} cases: {here} steps answered here, {handed} handed on");
+    assert_eq!((cases, here, handed), (79, 60, 85));
+    // The race of that case is a trigger within the change itself. Here the row is locked before it is read: rust/db-tests/tests/own_listings.rs.
+    failed.retain(|(what, _)| {
+        !ON_PURPOSE.contains(&&**what) && !what.starts_with("sold race takedown ")
+    });
+    let failed: Vec<_> = failed
+        .iter()
+        .map(|(w, how)| format!("{w}: {how}"))
+        .collect();
+    assert!(failed.is_empty(), "{}\n{}", failed.len(), failed.join("\n"));
+}
+
+async fn left(owner: &mut PgConnection) -> String {
+    sqlx::query_scalar(STATE).fetch_one(owner).await.unwrap()
 }
 
 type Words = (String, Option<String>, (u16, String), (u16, String));

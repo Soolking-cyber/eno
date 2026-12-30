@@ -29,6 +29,7 @@ pub mod id_sold;
 pub mod id_status;
 pub mod id_view;
 pub mod listing_images;
+pub mod own_takedown;
 pub mod price_guidance;
 pub mod publish_attempt;
 pub mod recommendations;

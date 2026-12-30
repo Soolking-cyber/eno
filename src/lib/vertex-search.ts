@@ -104,9 +104,24 @@ async function accessToken(now: number): Promise<string | null> {
   return t
 }
 
+class Refused extends Error {
+  constructor(readonly status: number) { super(`vertex-search ${status}`) }
+}
+
+/** Null when it failed: the callers' fallback path. */
 async function call(path: string, method: string, body?: unknown): Promise<any | null> {
   const t = await accessToken(Date.now())
   if (!t) return null
+  return send(t, path, method, body).catch(() => null) // logged there
+}
+
+async function callOrThrow(path: string, method: string, body?: unknown): Promise<any> {
+  const t = await accessToken(Date.now())
+  if (!t) throw new Error('vertex-search: no token')
+  return send(t, path, method, body)
+}
+
+async function send(t: string, path: string, method: string, body?: unknown): Promise<any> {
   try {
     const res = await fetch(`https://${HOST}/v1/${path}`, {
       method,
@@ -116,13 +131,13 @@ async function call(path: string, method: string, body?: unknown): Promise<any |
     })
     if (!res.ok) {
       console.error('[vertex-search]', method, path.split('?')[0], res.status, (await res.text()).slice(0, 300))
-      return null
+      throw new Refused(res.status)
     }
-    return res.json()
+    return await res.json()
   } catch (e) {
-    // Timeout/abort or network failure → the callers' existing null fallback path.
-    console.error('[vertex-search]', method, path.split('?')[0], e instanceof Error ? e.name : e)
-    return null
+    // Timeout/abort or network failure.
+    if (!(e instanceof Refused)) console.error('[vertex-search]', method, path.split('?')[0], e instanceof Error ? e.name : e)
+    throw e
   }
 }
 
@@ -297,14 +312,19 @@ export function listingToDoc(l: Record<string, any>): ListingDoc {
 }
 
 // Upsert one document (create or update). allowMissing makes PATCH create-if-absent.
+/** These two throw when it did not work: listing-index.ts says who hears of it. */
 export async function upsertListingDocument(doc: ListingDoc): Promise<void> {
   if (!vertexConfigured()) return
-  await call(`${DOC_PARENT}/documents/${encodeURIComponent(doc.id)}?allowMissing=true`, 'PATCH', { jsonData: JSON.stringify(doc) })
+  await callOrThrow(`${DOC_PARENT}/documents/${encodeURIComponent(doc.id)}?allowMissing=true`, 'PATCH', { jsonData: JSON.stringify(doc) })
 }
 
 export async function deleteListingDocument(id: string): Promise<void> {
   if (!vertexConfigured()) return
-  await call(`${DOC_PARENT}/documents/${encodeURIComponent(id)}`, 'DELETE')
+  try {
+    await callOrThrow(`${DOC_PARENT}/documents/${encodeURIComponent(id)}`, 'DELETE')
+  } catch (e) {
+    if (!(e instanceof Refused && e.status === 404)) throw e // not there is as good
+  }
 }
 
 // Bulk ingest — the documents:import API (inline, up to 100 docs/call) for backfill.

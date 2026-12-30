@@ -46,6 +46,8 @@ pub struct SignIns {
     pub pushed: Mutex<Vec<Value>>,
     /// The pages Next was asked to refresh.
     pub refreshed: Mutex<Vec<Value>>,
+    /// How often Next was asked to take the notes about listings.
+    pub noted: AtomicUsize,
     /// The files a link was made to.
     pub signed: Mutex<Vec<String>>,
 }
@@ -195,6 +197,9 @@ pub async fn stand_in(mut stream: TcpStream, known: Arc<SignIns>, jwks: Value) {
             200,
             json!({ "signedURL": format!("/object/sign/{file}?token=t") }),
         )
+    } else if path == "/api/internal/listing-notes" {
+        known.noted.fetch_add(1, Ordering::Relaxed);
+        (200, json!({ "ok": true }))
     } else if ["/api/internal/push", "/api/internal/chat"].contains(&path) {
         (200, json!({ "ok": true }))
     } else {

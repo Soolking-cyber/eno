@@ -444,11 +444,11 @@ describe('the edge pin and /api/internal', () => {
     const { readdirSync } = await import('node:fs')
     const { join } = await import('node:path')
     const routes = readdirSync(join(__dirname, 'app/api/internal'), { withFileTypes: true }).filter((entry) => entry.isDirectory()).map((entry) => entry.name)
-    expect(routes.sort()).toEqual(['chat', 'purge', 'push', 'session'])
+    expect(routes.sort()).toEqual(['chat', 'listing-notes', 'purge', 'push', 'session'])
     for (const name of routes) expect(await run(`/api/internal/${name}`), name).toBe(200)
   })
   it('⛔ not a neighbour, a longer path or another route', async () => {
-    for (const path of ['/api/internal', '/api/internal/', '/api/internal/other', '/api/internal/purge/x', '/api/internal/pushes', '/api/internal/chats', '/api/internal/sessions', '/api/internal/Purge', '/api/me', '/api/admin/listings']) {
+    for (const path of ['/api/internal', '/api/internal/', '/api/internal/other', '/api/internal/purge/x', '/api/internal/pushes', '/api/internal/chats', '/api/internal/listing-note', '/api/internal/listing-notes/x', '/api/internal/sessions', '/api/internal/Purge', '/api/me', '/api/admin/listings']) {
       expect(await run(path), path).toBe(403)
     }
   })

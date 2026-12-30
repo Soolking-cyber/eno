@@ -202,7 +202,7 @@ pub fn status_of(code: u16) -> StatusCode {
 
 /// The id of `/api/listings/{id}/…`; `None` where Next cannot decode the address. Postgres takes no NUL, so an id with one becomes the
 /// empty text, which no listing has.
-fn listing_id(request: &Request) -> Option<String> {
+pub(super) fn listing_id(request: &Request) -> Option<String> {
     let id = decode_component(request.uri().path().split('/').nth(3)?)?;
     Some(if id.contains('\0') { String::new() } else { id })
 }
@@ -362,7 +362,7 @@ async fn state(asked: &Asked) -> Result<Response, Failure> {
 }
 
 /// `String(body[name] || '')`
-fn text_or_empty(body: &Value, name: &str) -> String {
+pub(super) fn text_or_empty(body: &Value, name: &str) -> String {
     let value = body.get(name).filter(|value| truthy(Some(value)));
     value.map_or_else(String::new, |value| to_text(Some(value)))
 }

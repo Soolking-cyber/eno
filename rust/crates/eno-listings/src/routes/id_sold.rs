@@ -45,7 +45,7 @@ use crate::{
 
 /// How often the row is read again when it changed between the decision and the write.
 const MAX_ATTEMPTS: usize = 3;
-const MAX_PLATFORM_LEN: usize = 60;
+pub(super) const MAX_PLATFORM_LEN: usize = 60;
 
 pub fn routes() -> Router<Cx> {
     let door = Arc::new(Door::default());

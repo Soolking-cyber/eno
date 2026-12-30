@@ -8,6 +8,7 @@ import { districtPagesOf, revalidateTeacherPages } from '@/lib/teachers/revalida
 import { revalidatePublicPath } from '@/lib/revalidate-lang'
 import { db } from '@/lib/db'
 import { reindexListing, removeFromIndex } from '@/lib/listing-index'
+import { listingChanged } from '@/lib/core/listing-effects'
 import { recordEngagement } from '@/lib/trust'
 import { canBump } from '@/lib/stale'
 import { containsPhoneNumber } from '@/lib/phone'
@@ -371,6 +372,7 @@ async function licenceGateForRevive(row: LicenceReviveRow): Promise<{ blocked: b
   return { blocked: !cleared, desk, guard: true }
 }
 
+// ⛔ `sold` and `hidden` are also in SQL, for the Rust service: scripts/rust-login-own-listings.sql listing_take_down and own_listing_sold. Change both.
 export async function setStatusCore(
   listingId: string,
   status: string,
@@ -454,8 +456,7 @@ export async function setStatusCore(
   if (status === 'sold' && wasSold && soldMeta === undefined) {
     // Nothing to write — but a re-send is also how a caller repairs a sold row whose earlier purge
     // or search sync failed, so those still run.
-    revalidatePublicPath(`/listings/${listingId}`)
-    after(() => reindexListing(listingId))
+    listingChanged({ kind: 'again', id: listingId })
     return { ok: true, status }
   }
   // Sale attribution: stamp it when a listing is marked sold; CLEAR it on reactivate
@@ -531,15 +532,14 @@ export async function setStatusCore(
   // A REAL reactivation (sold/hidden → active) asks nobody any more. Not on an active → active re-send — the
   // partner sync's every-row 'active' — where the guard above proves there was nothing to clear.
   if (revive) after(() => withdrawSaleQuestions([listingId]))
-  revalidatePublicPath(`/listings/${listingId}`) // sold/hidden must drop from the cached page (it 404s non-active)
+  // Sold and hidden must drop from the cached page (it 404s non-active)
   // …and from the home page's cached lanes (since the 2026-11-14 redesign the category lanes are in the home ISR HTML).
   // Only a REAL takedown (live → sold/hidden), never a re-send or a revival: partner syncs re-send 'active' for every row,
   // and a purge on each would regenerate the hot home page almost constantly (commit review). A teacher's own purge
   // (teachers/revalidate.ts) already covers the home page, with its exact page list.
-  if (listingType !== TEACHER_LISTING_TYPE && prior?.status === 'active' && status !== 'active') revalidatePublicPath('/')
-  after(() => reindexListing(listingId)) // active → (re)index for AI search; sold/hidden → remove
+  const wasActive = listingType !== TEACHER_LISTING_TYPE && prior?.status === 'active' && status !== 'active'
+  listingChanged({ kind: 'down', id: listingId, status, wasActive }) // …active → (re)index for AI search; sold/hidden → remove; and the shop's partner webhooks
   if (status === 'active') after(() => recomputeRankScoreForListing(listingId)) // re-decay on re-activation
-  after(() => dispatchListingEvent('listing.status_changed', listingId, undefined, { status })) // notify the shop's partner webhooks
   // ⛔ A teacher's listing IS their profile (2026-09-30): a hide/relist from the dashboard keeps the
   // TeacherProfile in step, or /teachers/edit would say "live" for a hidden card (and vice versa).
   if (listingType === TEACHER_LISTING_TYPE && status !== 'sold') {
@@ -2125,6 +2125,7 @@ class DeleteRaced extends Error {}
  * video, location — PERSONAL_SCRUB_DATA) and whose photo and clip are purged: see `personal` below.
  * Tombstones in general are kept for the retention period and then scrubbed the same way
  * (src/lib/core/listing-tombstone-retention.ts).
+ * ⛔ A goods listing's delete is also in SQL, for the Rust service: scripts/rust-login-own-listings.sql listing_remove. Change both.
  */
 export async function deleteListingCore(listingId: string): Promise<DeleteListingResult> {
   const gone = await db.listing.findUnique({
@@ -2188,6 +2189,10 @@ export async function deleteListingCore(listingId: string): Promise<DeleteListin
     if (!still || still.status === LISTING_REMOVED) return { ok: false, code: 404, error: 'not_found' }
     return hideInsteadOfDelete(listingId, still.status, 'open_report')
   }
+  if (!personal) {
+    listingChanged({ kind: 'deleted', id: listingId, sellerId: gone.sellerId, brandSlug: gone.brandSlug }) // its page, the home page's lanes, AI search, the shop's partner webhooks
+    return { ok: true, deleted: true }
+  }
   if (gone.brandSlug) after(() => bumpBrandCount(gone.brandSlug!, -1))
   // ⚠️ A GOODS LISTING'S VIDEO IS NOT EVICTED ANY MORE: it is part of what was posted, kept with the
   // tombstone (the tombstone row still references it, so removeVideoIfOrphaned would find it
@@ -2206,11 +2211,10 @@ export async function deleteListingCore(listingId: string): Promise<DeleteListin
     })
   }
   revalidatePublicPath(`/listings/${listingId}`)
-  if (!personal) revalidatePublicPath('/') // a deleted listing leaves the home page's cached lanes too (a teacher's purge below covers it)
   // A teacher's card is on /c/teachers, their district page and the home shelf too — the scrubbed name and photo must
   // leave those within the edge cache's five minutes, not each page's ISR hours. (deleteTeacherProfile purges them again
   // after: harmless. A delete cannot loop — a second one is a 404.)
-  if (personal) await purgeTeacherPages(listingId, 'listings.delete', gone.teacherProfile)
+  await purgeTeacherPages(listingId, 'listings.delete', gone.teacherProfile)
   after(() => removeFromIndex(listingId)) // drop the deleted listing from AI search
   after(() => dispatchListingEvent('listing.deleted', listingId, gone.sellerId)) // the listing is gone — pass sellerId explicitly
   return { ok: true, deleted: true }

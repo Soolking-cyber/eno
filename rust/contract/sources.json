@@ -2000,6 +2000,53 @@
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
   }
  },
+ "/api/listings/{id}/status": {
+  "rust": "rust/crates/eno-listings/src/routes/own_takedown.rs",
+  "files": {
+   "src/app/api/listings/[id]/status/route.ts": "ad268e3eb23e9a28",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
+   "src/lib/core/listing-effects.ts": "84f157f4d10253c8",
+   "src/lib/core/listing-tombstone.ts": "787a1b4f3f369df8",
+   "src/lib/delete-hold-copy.ts": "9b8485d65a2141c3",
+   "src/lib/listing-owner.ts": "e35ab93885774808",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/listings/{id}/sold": {
+  "rust": "rust/crates/eno-listings/src/routes/own_takedown.rs",
+  "files": {
+   "src/app/api/listings/[id]/sold/route.ts": "914e64a1bc036360",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
+   "src/lib/core/listing-effects.ts": "84f157f4d10253c8",
+   "src/lib/core/listing-tombstone.ts": "787a1b4f3f369df8",
+   "src/lib/delete-hold-copy.ts": "9b8485d65a2141c3",
+   "src/lib/listing-owner.ts": "e35ab93885774808",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/trade-loop.ts": "1fa69effb4146279"
+  }
+ },
+ "/api/listings/{id}": {
+  "rust": "rust/crates/eno-listings/src/routes/own_takedown.rs",
+  "files": {
+   "src/app/api/listings/[id]/route.ts": "b1fe113c57277164",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/acting-account.ts": "e76226e001f28061",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/compliance/audit.ts": "9c1931d083fc23a1",
+   "src/lib/core/listing-effects.ts": "84f157f4d10253c8",
+   "src/lib/core/listing-tombstone.ts": "787a1b4f3f369df8",
+   "src/lib/delete-hold-copy.ts": "9b8485d65a2141c3",
+   "src/lib/listing-owner.ts": "e35ab93885774808",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
  "/api/push/subscribe": {
   "rust": "rust/crates/eno-account/src/routes/push_subscribe.rs",
   "files": {

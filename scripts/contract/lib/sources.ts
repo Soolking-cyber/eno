@@ -28,6 +28,8 @@ const MCP_SEARCH = ['src/app/api/mcp/search/tools.ts', 'src/app/api/listings/fee
   ...['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'goplus-listing', 'mcp/apps', 'price-unit', 'rental-facts', 'search-match', 'search-synonyms', 'serialize', 'strip-md', 'vehicle-rental-listing'].map((name) => `src/lib/${name}.ts`)]
 const MCP = [...MCP_SEARCH, ...KEYS, ...['api/publish-blocked-message', 'listing-analytics', 'listing-removed', 'mcp-registry', 'mcp/all-tools', 'mcp/arg-names', 'mcp/modern', 'mcp/read-capped', 'mcp/skills', 'mcp/surfaces', 'mcp/tool-types', 'mcp/tools', 'storefront-gone'].map((name) => `src/lib/${name}.ts`)]
 const V1_LISTING = ['api/pagination', 'listing-removed', 'price-unit', 'serialize', 'stale', 'storefront-avatar'].map((name) => `src/lib/${name}.ts`)
+/** A listing sold, hidden or deleted. src/lib/core/listings.ts, which changes often, says itself that scripts/rust-login-own-listings.sql follows it. */
+const TAKEDOWN = ['compliance/audit', 'core/listing-effects', 'core/listing-tombstone', 'delete-hold-copy', 'listing-owner'].map((name) => `src/lib/${name}.ts`)
 /** Who asks, and what decides which threads a person is shown. */
 const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch'].map((name) => `src/lib/${name}.ts`)
 /** How the kinds of a photo and a clip are told, where they are kept, and whose they are. */
@@ -198,6 +200,9 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/handle': { route: 'api/handle', rust: `${CRATES}/eno-listings/src/routes/handle.rs`, only: [...WHO, ...['api/handler', 'handle', 'handle-format', 'storefront', 'storefront-host'].map((name) => `src/lib/${name}.ts`)] },
   '/api/profile': { route: 'api/profile', rust: `${CRATES}/eno-account/src/routes/profile.rs`, only: [...WHO, ...['api/handler', 'feed-text', 'listing-image', 'phone', 'phone-unique', 'publish-guard', 'seller-pdp-refresh', 'storefront-avatar'].map((name) => `src/lib/${name}.ts`)] },
   '/api/seller': { route: 'api/seller', rust: `${CRATES}/eno-account/src/routes/seller.rs`, only: [...WHO, ...['api/handler', 'core/seller', 'feed-text', 'listing-image', 'phone', 'publish-guard'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/listings/{id}/status': { route: 'api/listings/[id]/status', rust: `${LISTINGS}/own_takedown.rs`, only: [...WHO, ...TAKEDOWN] },
+  '/api/listings/{id}/sold': { route: 'api/listings/[id]/sold', rust: `${LISTINGS}/own_takedown.rs`, only: [...WHO, ...TAKEDOWN, 'src/lib/trade-loop.ts'] },
+  '/api/listings/{id}': { route: 'api/listings/[id]', rust: `${LISTINGS}/own_takedown.rs`, only: [...WHO, ...TAKEDOWN, 'src/lib/api/acting-account.ts'] },
   '/api/push/subscribe': { route: 'api/push/subscribe', rust: `${CRATES}/eno-account/src/routes/push_subscribe.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/api/acting-account.ts', 'src/lib/ssrf.ts'] },
   '/api/push/unsubscribe': { route: 'api/push/unsubscribe', rust: `${CRATES}/eno-account/src/routes/push_unsubscribe.rs`, only: [...WHO, 'src/lib/api/handler.ts'] },
   '/api/push/subscription': { route: 'api/push/subscription', rust: `${CRATES}/eno-account/src/routes/push_subscription.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/ssrf.ts'] },

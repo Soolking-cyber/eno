@@ -747,6 +747,35 @@ on = true
 methods = ["PATCH"]
 paths = ["/api/seller"]
 
+# A listing of the own shop off the site (group J5), in the order from light to heavy. Next has the rest of these addresses, and Rust hands on to
+# it (crates/eno-listings/src/routes/own_takedown.rs): what puts a listing back on sale, a sale to a buyer on eno, teachers' profiles. Before the
+# first `on` of any: a release of Next that takes the notes in the table listing_note, then scripts/rust-login-own-listings.sql and the rights of
+# the role. Next does what follows from each change, once: page, search index, webhooks. Making and editing a listing are Next's.
+#
+# Hidden, or sold without a word.
+[[group]]
+name = "listing-status"
+owner = "group-j5"
+on = true
+methods = ["POST"]
+paths = ["/api/listings/{id}/status"]
+
+# Sold elsewhere, or to nobody that is named.
+[[group]]
+name = "listing-sold"
+owner = "group-j5"
+on = true
+methods = ["POST"]
+paths = ["/api/listings/{id}/sold"]
+
+# Deleted, or hidden while a report or the account is looked at.
+[[group]]
+name = "listing-delete"
+owner = "group-j5"
+on = true
+methods = ["DELETE"]
+paths = ["/api/listings/{id}"]
+
 # ⛔ The next two hold secrets: whoever has a device's address can send to it. A device belongs to the account that registered it last.
 [[group]]
 name = "push-browser"
