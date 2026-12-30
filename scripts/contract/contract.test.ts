@@ -13,7 +13,7 @@ import { parseJson, show } from './lib/json'
 import { withRegex } from './lib/next-rules'
 import { isLive, refusal } from './lib/safety'
 import { edgeExemptions, limitSites, parseText, type LimitSite } from './lib/source'
-import { fingerprint, rustPaths } from './lib/sources'
+import { fingerprint, fingerprintOf, rustPaths } from './lib/sources'
 import { startUpstream } from './lib/upstream'
 import { checkFile, Refused, runFile, type CaseFile } from './run'
 
@@ -99,7 +99,7 @@ describe('the committed contract', () => {
     // As GitHub reads it: the last pattern that fits decides.
     const runs = (file: string) => filter.reduce((on, p) => (matchesGlob(file, p.replace(/^!/, '')) ? !p.startsWith('!') : on), false)
     const sources = JSON.parse(readFileSync(`${ROOT}/rust/contract/sources.json`, 'utf8')) as Record<string, { files: Record<string, string> }>
-    const files = [...new Set(Object.values(sources).flatMap((s) => Object.keys(s.files))), 'src/data/vn-units.json']
+    const files = [...new Set(Object.values(sources).flatMap((s) => Object.keys(s.files).map((f) => f.split('#')[0]))), 'src/data/vn-units.json']
     expect(files.length).toBeGreaterThan(20)
     expect(files.filter((f) => !runs(f))).toEqual([])
     expect(runs('src/lib/guides/content.ts') || runs('docs/x.md')).toBe(false)
@@ -131,6 +131,14 @@ describe('the committed contract', () => {
   it('refuses a routes.toml whose paths it cannot read, instead of leaving them out', () => {
     expect(rustPaths('[[group]]\npaths = ["/api/a", "/api/b"]\n')).toEqual(['/api/a', '/api/b'])
     expect(() => rustPaths('[[group]]\npaths = [\n  "/api/a",\n]\n')).toThrow('on one line')
+  })
+
+  it('a fingerprint of one function sees that function alone, and one that is gone is an error', () => {
+    const print = (text: string) => fingerprintOf(parseText(text), 'f')
+    const f = 'export async function f(a: string) { return a }'
+    expect(print(`${f}\nconst other = 2`)).toBe(print(`// why\nconst other = 1\n${f}`))
+    expect(print(f.replace('{ return', '{ if (!a) throw a; return'))).not.toBe(print(f))
+    expect(() => print('const f = 1')).toThrow('has 0 functions f')
   })
 
   it('a fingerprint sees a new query parameter and changed places, not a comment', () => {

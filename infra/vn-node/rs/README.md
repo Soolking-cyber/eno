@@ -152,12 +152,13 @@ The trust credit of a confirmed phone, which Next writes when it first sees the 
 A listing of the own shop off the site (`listing-status`, `listing-sold`, `listing-delete`) is mounted with them too, and needs no setting of its own.
 Before the first `on` of any, in this order: a release of Next whose `src/lib/core/listing-effects.ts` reads the table `listing_note`;
 `scripts/rust-login-own-listings.sql`, run as `postgres` after `scripts/rust-login-teachers.sql`; `role.mjs --apply`, whose `--check` is what sees a
-missing function. Each change leaves a row in `listing_note` in its own transaction, and Next takes the notes: it refreshes the pages, mends the
+missing function. `eno-route.sh on` refuses the three unless the image that serves and `eno-vn:prev` both have `/api/internal/listing-notes`, so they
+go on after the second release of Next that has it. Each change leaves a row in `listing_note` in its own transaction, and Next takes the notes: it refreshes the pages, mends the
 search index and tells the shop's webhooks, once. Rust asks it before it answers the seller, and again for four minutes if it does not take them
 (`a listing that was taken down waits` in the log). After that the hourly `listing-photos` job of Next does; it fails while something is left over. A group can go back at any time: what is
 noted is still taken. A webhook leaves at most once, as after a change by Next: one that fails is not sent again. Switch all three off before Next goes back to an older release.
 Next answers what puts a listing back on sale, a sale to a buyer on eno, teachers' profiles, and what comes after 2,000 changes of a shop in an
-hour. `listing_down` keeps what each listing was before.
+hour, or 200 deletes. `listing_down` keeps what each listing was before.
 To undo changes, ask as `postgres` what was hidden or marked as sold in a shop since a moment, and what it was. `later` is true where the listing was
 changed once more after that, by anybody, or the same status was sent again: look at those one by one.
 

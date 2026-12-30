@@ -238,6 +238,11 @@ if [ -e {dir}/purge-fails ]; then echo '{{"success": false}}'; else rm -f {dir}/
 DOCKER = """#!/bin/bash
 echo "$*" >> {dir}/docker
 [ ! -e {dir}/docker-fails ] || exit 1
+case "$*" in
+  "inspect -f "*" eno-vn-app") echo sha256:serving; exit;;
+  run*sha256:serving*listing-notes*) exit "$(cat {dir}/docker-serving 2>/dev/null || echo 0)";;
+  run*eno-vn:prev*listing-notes*) exit "$(cat {dir}/docker-prev 2>/dev/null || echo 0)";;
+esac
 [ "$1" = stop ] && for name in "$@"; do case $name in eno-rs-*) kill -9 "$(cat {dir}/rust-${{name#eno-rs-}}.pid)";; esac; done
 """
 FLOCK = """#!/usr/bin/env perl
@@ -388,7 +393,7 @@ class Route(unittest.TestCase):
         (self.dir / "deployed").write_text(self.commits[2] + "\n")
         for name in ("map-still-loaded", "edge-purge-owed", "nginx-workers-old"):
             (self.dir / "run" / name).unlink(missing_ok=True)
-        for extra in ("docker", "docker-fails", "purges", "purge-fails", "conf.d/zz.conf", "requests.rust-a.404", "requests.rust-b.404", "requests.rust-a.read-only", "requests.rust-b.no-x",
+        for extra in ("docker", "docker-fails", "docker-serving", "docker-prev", "purges", "purge-fails", "conf.d/zz.conf", "requests.rust-a.404", "requests.rust-b.404", "requests.rust-a.read-only", "requests.rust-b.no-x",
                       "requests.hold", "requests.rust-a.trouble", "requests.rust-b.trouble", "requests.next.trouble", "requests.rust-a.picky", "requests.rust-b.picky", "requests.next.picky", "requests.rust-a.picky-nginx", "slow-nginx", "state/edge-purge-owed", "state/nginx-workers-old", "edge/answer"):
             (self.dir / extra).unlink(missing_ok=True)
         self.load(self.off_map)
@@ -1492,6 +1497,24 @@ class Route(unittest.TestCase):
         # The stub answers the wanted words only to a key.
         self.switch("on", "partner")
         self.assertEqual(self.on(), "partner")
+
+    def test_a_listing_is_taken_down_only_where_both_releases_of_next_take_the_note(self):
+        for group in ("down", "sold"):
+            for image, said in (("serving", "the Next that serves does not take the notes"), ("prev", "eno-vn:prev, which a rollback brings back, does not take the notes")):
+                for code, words in (("4", said), ("125", "cannot look into")):
+                    with self.subTest(group=group, image=image, code=code):
+                        (self.dir / f"docker-{image}").write_text(code)
+                        answer = self.switch("on", group, code=1)
+                        self.assertIn(words, answer)
+                        self.assertIn("nothing was changed", answer)
+                        self.assertEqual((self.on(), self.requests()), ("", []))
+                        (self.dir / f"docker-{image}").unlink()
+            self.switch("on", group)
+            self.switch("off", group)
+        # Nobody else is asked for it.
+        (self.dir / "docker").unlink()
+        self.switch("on", "demo")
+        self.assertFalse((self.dir / "docker").exists())
 
     def test_a_probe_must_find_what_the_group_says(self):
         picky, through = self.dir / "requests.rust-a.picky", self.dir / "requests.rust-a.picky-nginx"

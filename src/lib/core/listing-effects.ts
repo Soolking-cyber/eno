@@ -78,12 +78,15 @@ export async function takeListingNotes(): Promise<number> {
   return fresh.length
 }
 
-/** The hourly job: what an earlier run left behind, for a week, and then what nobody came for. Answers false when something is still left. */
+/**
+ * The hourly job: what an earlier run left behind, and then what nobody came for. Answers false when something is still left. A note that was tried
+ * once more and is a week old is given up. ⛔ Never one whose pages are not refreshed yet: a cached page would show the listing for weeks.
+ */
 export async function catchUpOnNotes(): Promise<boolean> {
   if (!(await noteTable())) return true
-  const given = await db.$executeRaw`DELETE FROM public.listing_note WHERE written < now() - interval '7 days'`
+  const tried = await finishNotes(true, Date.now() + 60_000)
+  const given = await db.$executeRaw`DELETE FROM public.listing_note WHERE fresh AND written < now() - interval '7 days' AND id = ANY(${tried}::bigint[])`
   if (given) logError(new Error(`${given} listing notes given up after a week`), { op: 'listings.note' })
-  await finishNotes(true, Date.now() + 60_000)
   after(() => finishNotes(false)) // it may have stopped before the webhooks of a run that found it at work
   await takeListingNotes()
   const [{ late }] = await db.$queryRaw<Array<{ late: boolean }>>`
@@ -101,26 +104,32 @@ type Note = { id: bigint; listing: string; note: unknown; told: boolean }
 
 /**
  * Until there is none left that this run has not tried; one run at a time. Whoever finds another at work may go, because the other looks once
- * more after it has let go.
+ * more after it has let go. Answers for which notes the index was asked.
  */
-async function finishNotes(all: boolean, until = Infinity): Promise<void> {
+async function finishNotes(all: boolean, until = Infinity): Promise<bigint[]> {
   const tried: bigint[] = []
+  const asked: bigint[] = []
   const left = () => db.$queryRaw<Note[]>`
     SELECT id, note->>'id' AS listing, note, told FROM public.listing_note
     WHERE fresh AND (${all} OR NOT told) AND id <> ALL(${tried}::bigint[]) ORDER BY id LIMIT ${NOTES_AT_ONCE}`
   let failures = 0 // of the index, in a row: it is away, and the webhooks of the others do not wait for it
   while (Date.now() < until && (await left()).length) {
-    if (!(await kv.set(RUN_KEY, 1, { nx: true, ex: RUN_S }))) return
+    if (!(await kv.set(RUN_KEY, 1, { nx: true, ex: RUN_S }))) return asked
     try {
       for (let notes = await left(); notes.length && Date.now() < until; notes = await left()) {
         tried.push(...notes.map((n) => n.id))
         await inTurn(notes, until, async (n) => { if (!n.told) await attempt(n, tellOnce) })
-        await inTurn(notes, until, async (n) => { if (failures < 3) failures = (await attempt(n, mendIndex)) ? 0 : failures + 1 })
+        await inTurn(notes, until, async (n) => {
+          if (failures >= 3) return
+          asked.push(n.id)
+          failures = (await attempt(n, mendIndex)) ? 0 : failures + 1
+        })
       }
     } finally {
       await kv.del(RUN_KEY)
     }
   }
+  return asked
 }
 
 /** Twenty listings at once, so that one slow webhook does not hold up the rest; the notes of one listing in their order. */

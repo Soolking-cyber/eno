@@ -72,6 +72,42 @@ async fn listing_row(test: &mut Test, id: &str) -> Value {
     row.bind(id).fetch_one(&mut test.owner).await.expect("row")
 }
 
+/// The own listing with everything on it that a delete takes off or must leave.
+async fn rich(test: &mut Test, status: &str) -> Value {
+    test.sql(&format!(
+        r#"UPDATE "Listing" SET status = '{status}', verified = true, featured = true, "identityHold" = true, "externalId" = 'their "7" ü',
+             "brandSlug" = 'acme', images = '["https://x.example.test/1.webp","https://x.example.test/2.webp"]', "soldAt" = NULL,
+             "updatedAt" = '2026-01-02' WHERE id = '{MINE}'"#
+    ))
+    .await;
+    listing_row(test, MINE).await
+}
+
+/// The seeded person has open reports and a state of their own, which keep a listing from being deleted.
+async fn unheld(test: &mut Test) {
+    test.sql(&format!(
+        r#"DELETE FROM "Report" WHERE "targetProfileId" = '{ALPHA}' OR "targetSellerId" = 'own-alphamark' OR "listingId" LIKE 'own-alphamark%';
+           UPDATE "Profile" SET "enforcementState" = 'good_standing' WHERE id = '{ALPHA}'"#
+    ))
+    .await;
+}
+
+/// The row is what it was but for these columns, and its new time, which is answered.
+async fn changed(test: &mut Test, mut before: Value, to: Value) -> Value {
+    let after = listing_row(test, MINE).await;
+    let at = after["updatedAt"].clone();
+    assert!(at.as_str() > before["updatedAt"].as_str(), "{at}");
+    before["updatedAt"] = at.clone();
+    for (column, value) in to.as_object().expect("columns") {
+        assert!(before.get(column).is_some(), "{column}");
+        let value = if value == "now" { &at } else { value };
+        assert_ne!(&before[column], value, "{column}");
+        before[column] = value.clone();
+    }
+    assert_eq!(after, before);
+    at
+}
+
 /// Taken out, as Next does.
 async fn notes(test: &mut Test) -> Value {
     let taken = "WITH gone AS (DELETE FROM listing_note RETURNING note, id)
@@ -195,6 +231,32 @@ async fn what_next_answers_is_handed_on_whole() {
     let answer = delete(&test, &who, MINE, "").await;
     is_next(&mut test, &before, answer, "many deleted").await;
 
+    // An hour's worth of deletes: the shop may still hide.
+    run(RESET.map(str::to_owned)).await;
+    test.sql(
+        "INSERT INTO listing_down (shop, listing, was, became, at)
+         SELECT 'own-alphamark', 'x', 'active', 'removed', now() - interval '59 minutes' FROM generate_series(1, 200)
+         UNION ALL SELECT 'own-betamark', 'x', 'active', 'removed', now() FROM generate_series(1, 200)",
+    )
+    .await;
+    let before = test.rows().await;
+    let answer = delete(&test, &who, MINE, "").await;
+    is_next(&mut test, &before, answer, "200 deleted").await;
+    let answer = status(&test, &who, MINE, "hidden").await;
+    assert_eq!(answer.status, 200, "{answer:?}");
+    asked(&test);
+    // The one before: it is still deleted here.
+    unheld(&mut test).await;
+    test.sql("DELETE FROM listing_down WHERE id = (SELECT min(id) FROM listing_down WHERE shop = 'own-alphamark')").await;
+    let answer = delete(&test, &who, MINE, "").await;
+    assert_eq!(said(&answer), (200, r#"{"ok":true}"#));
+    asked(&test);
+    test.sql(&format!(
+        r#"UPDATE "Listing" SET status = 'active' WHERE id = '{MINE}'"#
+    ))
+    .await;
+    let before = test.rows().await;
+
     // Unreadable is refused here, as in Next, and nothing is written.
     let path = format!("/api/listings/{MINE}/status");
     let answer = test.ask("POST", &path, By::App(&who), "", "{").await;
@@ -253,6 +315,48 @@ async fn hidden_and_sold_leave_one_note_each() {
         json!([down(MINE, "sold", false), down(MINE, "sold", false)])
     );
     assert_eq!(asked(&test), 3);
+    assert_eq!(listing_row(&mut test, THEIRS).await, theirs);
+    done().await;
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn the_whole_row_after_a_hide_a_sale_and_a_delete() {
+    let _turn = TURN.lock().await;
+    let mut test = seeded().await;
+    let who = test.stand.sign_in(ALPHA);
+    let theirs = listing_row(&mut test, THEIRS).await;
+
+    let before = rich(&mut test, "active").await;
+    assert_eq!(status(&test, &who, MINE, "hidden").await.status, 200);
+    changed(&mut test, before, json!({ "status": "hidden" })).await;
+    assert_eq!(notes(&mut test).await, json!([down(MINE, "hidden", true)]));
+
+    let before = rich(&mut test, "active").await;
+    assert_eq!(status(&test, &who, MINE, "sold").await.status, 200);
+    let sale = json!({ "status": "sold", "soldAt": "now" });
+    changed(&mut test, before, sale).await;
+    assert_eq!(notes(&mut test).await, json!([down(MINE, "sold", true)]));
+
+    let before = rich(&mut test, "hidden").await;
+    let body = json!({ "channel": "external", "platform": "Zalo", "salePrice": 5 });
+    assert_eq!(sold(&test, &who, MINE, body).await.status, 200);
+    let sale = json!({ "status": "sold", "soldAt": "now", "soldChannel": "external", "soldPlatform": "Zalo", "salePrice": 5 });
+    changed(&mut test, before, sale).await;
+    assert_eq!(notes(&mut test).await, json!([down(MINE, "sold", false)]));
+
+    // The record stays, with its photos and its brand.
+    let before = rich(&mut test, "active").await;
+    unheld(&mut test).await;
+    let answer = delete(&test, &who, MINE, "").await;
+    assert_eq!(said(&answer), (200, r#"{"ok":true}"#));
+    let gone = json!({ "status": "removed", "verified": false, "featured": false, "identityHold": false, "externalId": null });
+    changed(&mut test, before, gone).await;
+    let note =
+        json!({ "kind": "deleted", "id": MINE, "sellerId": "own-alphamark", "brandSlug": "acme" });
+    assert_eq!(notes(&mut test).await, json!([note]));
+    let detail = json!({ "by": "seller", "externalId": "their \"7\" ü", "reason": "seller_deleted", "priorStatus": "active", "priorVerified": true,
+        "sellerId": "own-alphamark" });
+    audited(&mut test, detail).await;
     assert_eq!(listing_row(&mut test, THEIRS).await, theirs);
     done().await;
 }
@@ -371,7 +475,8 @@ async fn deleted_once_or_hidden_under_a_report() {
     let audit = test.rows_of(&format!("audit {MINE}")).await;
     assert!(audit.last().expect("audit").ends_with(ALPHA), "{audit:?}");
     assert_eq!(asked(&test), 1);
-    audited(&mut test).await;
+    let detail = json!({ "by": "seller", "reason": "seller_deleted", "priorStatus": "hidden", "priorVerified": true, "sellerId": "own-alphamark" });
+    audited(&mut test, detail).await;
 
     // Gone is gone.
     let before = test.rows().await;
@@ -397,7 +502,7 @@ struct Line {
 }
 
 /// The last line of the audit is that of the delete, with the hash the service and Next give it, and the chain holds.
-async fn audited(test: &mut Test) {
+async fn audited(test: &mut Test, detail: Value) {
     let line = sqlx::query_as(
         r#"SELECT * FROM compliance_audit WHERE "subjectId" = $1 AND action = 'listing.removed' ORDER BY id DESC LIMIT 1"#,
     );
@@ -406,7 +511,6 @@ async fn audited(test: &mut Test) {
         .fetch_one(&mut test.owner)
         .await
         .expect("line");
-    let detail = json!({ "by": "seller", "reason": "seller_deleted", "priorStatus": "hidden", "priorVerified": true, "sellerId": "own-alphamark" });
     assert_eq!(line.detail, detail);
     let input = AuditInput {
         actor_type: ActorType::User,

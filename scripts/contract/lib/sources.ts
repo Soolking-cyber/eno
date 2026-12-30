@@ -28,8 +28,8 @@ const MCP_SEARCH = ['src/app/api/mcp/search/tools.ts', 'src/app/api/listings/fee
   ...['affiliate-commission', 'client-ip', 'detect-lang', 'edition', 'edition-scope', 'eno-run-sellers', 'goplus-listing', 'mcp/apps', 'price-unit', 'rental-facts', 'search-match', 'search-synonyms', 'serialize', 'strip-md', 'vehicle-rental-listing'].map((name) => `src/lib/${name}.ts`)]
 const MCP = [...MCP_SEARCH, ...KEYS, ...['api/publish-blocked-message', 'listing-analytics', 'listing-removed', 'mcp-registry', 'mcp/all-tools', 'mcp/arg-names', 'mcp/modern', 'mcp/read-capped', 'mcp/skills', 'mcp/surfaces', 'mcp/tool-types', 'mcp/tools', 'storefront-gone'].map((name) => `src/lib/${name}.ts`)]
 const V1_LISTING = ['api/pagination', 'listing-removed', 'price-unit', 'serialize', 'stale', 'storefront-avatar'].map((name) => `src/lib/${name}.ts`)
-/** A listing sold, hidden or deleted. src/lib/core/listings.ts, which changes often, says itself that scripts/rust-login-own-listings.sql follows it. */
-const TAKEDOWN = ['compliance/audit', 'core/listing-effects', 'core/listing-tombstone', 'delete-hold-copy', 'listing-owner'].map((name) => `src/lib/${name}.ts`)
+/** A listing sold, hidden or deleted: scripts/rust-login-own-listings.sql. Of src/lib/core/listings.ts, which changes often, only the functions it follows. */
+const TAKEDOWN = [...['setStatusCore', 'deleteHoldReason', 'deleteListingCore', 'hideInsteadOfDelete'].map((name) => `src/lib/core/listings.ts#${name}`), ...['compliance/audit', 'core/listing-effects', 'core/listing-tombstone', 'delete-hold-copy', 'listing-owner'].map((name) => `src/lib/${name}.ts`)]
 /** Who asks, and what decides which threads a person is shown. */
 const WHO = ['admin', 'auth-policy', 'supabase/server', 'supabase/server-fetch'].map((name) => `src/lib/${name}.ts`)
 /** How the kinds of a photo and a clip are told, where they are kept, and whose they are. */
@@ -250,7 +250,14 @@ export type Sources = Record<string, { rust: string; files: Record<string, strin
 
 /** The code without its comments and layout. */
 const print = ts.createPrinter({ removeComments: true })
-export const fingerprint = (file: ts.SourceFile): string => createHash('sha256').update(print.printFile(file)).digest('hex').slice(0, 16)
+const short = (text: string): string => createHash('sha256').update(text).digest('hex').slice(0, 16)
+export const fingerprint = (file: ts.SourceFile): string => short(print.printFile(file))
+/** Of one function of a file. */
+export function fingerprintOf(file: ts.SourceFile, name: string): string {
+  const found = file.statements.filter((s) => ts.isFunctionDeclaration(s) && s.name?.text === name)
+  if (found.length !== 1) throw new Error(`${relative(ROOT, file.fileName)} has ${found.length} functions ${name}: say in scripts/contract/lib/sources.ts what took its place`)
+  return short(print.printNode(ts.EmitHint.Unspecified, found[0], file))
+}
 
 /** Files this one runs code of; `import type` brings none. */
 function imported(file: ts.SourceFile): string[] {
@@ -267,6 +274,8 @@ function filesOf(route: string, only?: string[]): Record<string, string> {
   for (let file = open.pop(); file; file = open.pop()) {
     const name = relative(ROOT, file)
     if (found.has(name) || LEFT_OUT.some((r) => r.test(name))) continue
+    const [whole, one] = file.split('#')
+    if (one) { found.set(name, fingerprintOf(parse(whole), one)); continue }
     const source = parse(file)
     found.set(name, fingerprint(source))
     if (!only && !NOT_FOLLOWED.has(name)) open.push(...imported(source))

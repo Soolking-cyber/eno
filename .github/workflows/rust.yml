@@ -69,7 +69,7 @@ jobs:
           rust=true database=true photo=true
           if git fetch --quiet --depth=1 origin "$BASE" && files=$(git diff --name-only "$BASE" HEAD); then
             grep -qE '^(rust/|infra/vn-node/(rs|nginx|cron)/|\.github/workflows/rust\.yml$)' <<<"$files" || rust=false
-            $rust || grep -qE '^(scripts/db-gate/|scripts/[^/]*ddl|scripts/rust-[^/]*\.sql$|scripts/rate-limit-pg\.mjs$|src/lib/ratelimit\.ts$|prisma/schema\.prisma$)' <<<"$files" || database=false
+            $rust || grep -qE '^(scripts/db-gate/|scripts/[^/]*ddl|scripts/rust-[^/]*\.sql$|scripts/rate-limit-pg\.mjs$|src/lib/ratelimit\.ts$|src/lib/core/listing-effects|prisma/schema\.prisma$)' <<<"$files" || database=false
             # Another sharp is another libvips: the photo process has to be read against it again. And the image takes both packages by version.
             lock=$(git diff "$BASE" HEAD -- bun.lock)
             $rust || grep -qE '^[+-].*(sharp|simple-icons)' <<<"$lock" || photo=false
@@ -329,6 +329,12 @@ jobs:
           retention-days: 7   # for a part that is run again
       - if: matrix.part == 1
         run: bun scripts/db-gate/both-apps.mjs eno_gate_test
+      # Next's side of the notes that the listing functions write, on the same tables.
+      - if: matrix.part == 1
+        env:
+          DATABASE_URL: "postgresql://postgres@127.0.0.1:5517/eno_gate_test"
+          RACE_DB_TESTS: "1"
+        run: bun test --isolate ./src/lib/core/listing-effects.probe.test.ts
       - if: matrix.part == 1 && steps.crates.outputs.cache-hit != 'true'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:

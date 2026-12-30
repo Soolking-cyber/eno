@@ -214,6 +214,26 @@ can_hand_on(){   # $1 = the map, $2 = the group
     || { warn "nginx has no location @eno_rs_to_next: install eno-rs-location.conf first"; return 1; }
 }
 
+# A listing that Rust takes off the site leaves a note, and Next refreshes its pages (src/lib/core/listing-effects.ts). A Next without that address
+# leaves the notes where they are, and a cached page shows the listing for weeks. So the Next that serves must have it, and the one that a rollback brings back.
+next_takes_notes(){   # $1 = the map, $2 = the group
+  local image which rc address=/api/internal/listing-notes/route
+  grep -qE "^  # route $2 /api/listings/\{id\}(/(status|sold) |( [A-Z]+)* DELETE)" "$1" || return 0
+  for which in 'the Next that serves' 'eno-vn:prev, which a rollback brings back,'; do
+    image=eno-vn:prev
+    [ "$which" != 'the Next that serves' ] || image=$(docker inspect -f '{{.Image}}' eno-vn-app) || { warn "cannot see which image serves (eno-vn-app)"; return 1; }
+    rc=0
+    # 4 is our own word for no. Anything else is a look that failed.
+    $(command -v timeout >/dev/null && echo timeout -k 5 30) docker run --rm --network none --entrypoint bun "$image" \
+      -e "process.exit(require('./.next/server/app-paths-manifest.json')['$address'] ? 0 : 4)" > /dev/null 2>&1 || rc=$?
+    case $rc in
+      0) ;;
+      4) warn "$which does not take the notes of $2 (it has no ${address%/route}): deploy eno.vn once more, then switch $2 on"; return 1;;
+      *) warn "cannot look into $image (docker says $rc)"; return 1;;
+    esac
+  done
+}
+
 # An nginx without the location would treat such a GET as any other and let Next ask again.
 can_ask_once(){   # $1 = the map
   grep -q '" eno_rs_once;' "$1" || return 0
@@ -429,7 +449,7 @@ turn_on(){
   [ "$(rules "$NEW")" = "$(rules "$MAP")" ] || die "routes.toml has changed for a group that is on here ($ON): switch that one off and on first"
   is_on "$1" || ON=${ON:+$ON,}$1
   routes map --port "$port" --on "$ON" > "$NEW" || die "nothing was changed"
-  can_hand_on "$NEW" "$1" && can_ask_once "$NEW" && has_routes "$NEW" "$port" && gives_answer "$1" "$port" || die "nothing was changed"
+  can_hand_on "$NEW" "$1" && can_ask_once "$NEW" && next_takes_notes "$NEW" "$1" && has_routes "$NEW" "$port" && gives_answer "$1" "$port" || die "nothing was changed"
   switch
   # All of them: whatever is on moves to the active container too, if it was not there already.
   prove_on "$1" "$port" && prove_moved "$NEW" "$port" "$1" || restore "$1 was not switched on"

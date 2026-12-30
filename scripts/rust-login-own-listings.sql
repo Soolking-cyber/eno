@@ -184,13 +184,18 @@ BEGIN
   RETURN 'ok';
 END $$;
 
--- Deleted, or hidden while something is under investigation. The answers are those of listing_remove.
+-- Deleted, or hidden while something is under investigation. The answers are those of listing_remove. At most 200 an hour for each shop, however they
+-- were deleted: the rest is Next's to answer. The lock is this function's own and comes before all others, so nobody who holds one of them waits for it.
 CREATE OR REPLACE FUNCTION public.own_listing_remove(who uuid, session uuid, listing text) RETURNS text
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
-DECLARE shop text := public.own_shop_of(who, session);
+DECLARE mine text := public.own_shop_of(who, session);
 BEGIN
-  IF shop IS NULL THEN RETURN NULL; END IF;
-  RETURN public.listing_remove(shop, listing);
+  IF mine IS NULL THEN RETURN NULL; END IF;
+  PERFORM pg_advisory_xact_lock(hashtext('listing-delete:' || mine));
+  IF (SELECT count(*) FROM public.listing_down d WHERE d.shop = mine AND d.became = 'removed' AND d.at > clock_timestamp() - interval '1 hour') >= 200 THEN
+    RETURN 'many';
+  END IF;
+  RETURN public.listing_remove(mine, listing);
 END $$;
 
 REVOKE ALL ON FUNCTION public.listing_is_profile(text), public.listing_take_down(text, text, text), public.listing_remove(text, text),
