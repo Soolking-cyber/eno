@@ -1,0 +1,482 @@
+{
+  "slug": "dien-thoai-duoi-100-do",
+  "title": "Điện thoại dưới $100 ở Việt Nam: máy mới và cũ nên mua",
+  "description": "Điện thoại nào dưới $100 ở Việt Nam ngày 28 tháng 12 năm 2026: Redmi mới, giá Samsung Galaxy cũ, hạn cập nhật và cách thử gọi qua 4G trước khi mua.",
+  "h1": "Điện thoại dưới $100: ở Việt Nam mua được máy gì, mới hay cũ",
+  "eyebrow": "Điện thoại giá rẻ",
+  "intro": "Điện thoại dưới $100 mới vẫn có ở Việt Nam: ngày 28 tháng 12 năm 2026, nhà bán lẻ 24hStore niêm yết Xiaomi Redmi 14C và Redmi A5, đều là máy 4G, bộ nhớ 128GB, bảo hành 18 tháng. Muốn dùng Samsung ở tầm giá này thì phải mua máy cũ. Trước khi trả tiền, hãy xem máy còn được cập nhật bảo mật đến bao giờ và gọi thử: từ khi Việt Nam tắt 2G vào tháng 9 năm 2026, một số máy 4G vào mạng được nhưng không gọi được.",
+  "keyPoints": [
+    "**Máy mới đáng mua nhất:** Redmi A5 bản RAM 4GB, bộ nhớ 128GB, giá {{vnd:2390000}} tại [24hStore](https://24hstore.vn/xiaomi-redmi-series/xiaomi-redmi-a5-4gb-128gb-p12382) ngày 28 tháng 12 năm 2026.",
+    "**Máy mới 128GB rẻ nhất chúng tôi tìm được:** Redmi 14C, giá {{vnd:2140000}} tại [24hStore](https://24hstore.vn/xiaomi-redmi-series/xiaomi-redmi-14c-p10842) cùng ngày, nhưng ngừng cập nhật sớm hơn.",
+    "**Samsung thì phải mua máy cũ:** Galaxy A07 bị xước hoặc cấn có giá {{vnd:2190000}} tại [Điện Thoại Vui](https://dienthoaivui.com.vn/samsung-galaxy-a07-4gb-128gb-cu-xuoc-can) ngày 28 tháng 12 năm 2026.",
+    "**Cái bẫy:** Galaxy A12 vẫn được bán dạng máy cũ, nhưng không còn trong [danh sách cập nhật bảo mật của Samsung](https://security.samsungmobile.com/workScope.smsb), xem ngày 28 tháng 12 năm 2026.",
+    "**Cách thử:** lắp SIM của bạn vào máy và gọi một cuộc trước khi trả tiền. Theo [Tuổi Trẻ News](https://news.tuoitre.vn/why-your-4g-smartphone-could-lose-call-service-as-vietnam-shuts-down-2g-103260901183630326.htm), máy nhập khẩu nằm trong nhóm dễ bị mất khả năng gọi nhất."
+  ],
+  "sections": [
+    {
+      "id": "best-phone-under-100",
+      "title": "Điện thoại nào dưới $100 tốt nhất?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Với đa số người dùng ở Việt Nam, đó là Xiaomi Redmi A5 mới bản RAM 4GB, bộ nhớ 128GB. Máy vừa ngân sách, được bảo hành 18 tháng và dự kiến được cập nhật lâu hơn chiếc Redmi 14C rẻ hơn."
+        },
+        {
+          "type": "p",
+          "text": "Để quy ngân sách sang tiền Việt, chúng tôi dùng giá bán ra đô la Mỹ của ngân hàng Vietcombank tối ngày 28 tháng 12 năm 2026, theo [Webgia](https://webgia.com/ty-gia/vietcombank/). Tỷ giá khi đó là {{vnd:26160}} cho mỗi đơn vị ngoại tệ. Như vậy, mức trần của bài hướng dẫn này là khoảng {{vnd:2600000}}."
+        },
+        {
+          "type": "table",
+          "caption": "Máy Xiaomi mới trong hoặc sát ngân sách, giá xem tại 24hStore ngày 28 tháng 12 năm 2026; hạn cập nhật theo Comss, tháng 2 năm 2026",
+          "headers": [
+            "Điện thoại",
+            "RAM và bộ nhớ",
+            "Giá",
+            "Hết cập nhật",
+            "Hợp với ai"
+          ],
+          "rows": [
+            [
+              "[Redmi A5](https://24hstore.vn/xiaomi-redmi-series/xiaomi-redmi-a5-3gb-64gb-p12082)",
+              "3GB / 64GB",
+              "{{vnd:1890000}}",
+              "Tháng 4 năm 2029",
+              "Gọi, nhắn tin, xem bản đồ với ngân sách thấp nhất"
+            ],
+            [
+              "[Redmi 14C](https://24hstore.vn/xiaomi-redmi-series/xiaomi-redmi-14c-p10842)",
+              "4GB / 128GB",
+              "{{vnd:2140000}}",
+              "Tháng 9 năm 2028",
+              "Cần bộ nhớ lớn hơn với số tiền ít nhất"
+            ],
+            [
+              "[Redmi A5](https://24hstore.vn/xiaomi-redmi-series/xiaomi-redmi-a5-4gb-128gb-p12382)",
+              "4GB / 128GB",
+              "{{vnd:2390000}}",
+              "Tháng 4 năm 2029",
+              "Đa số người dùng: lựa chọn của chúng tôi"
+            ],
+            [
+              "[Redmi 15C](https://24hstore.vn/xiaomi-redmi-series)",
+              "4GB / 128GB",
+              "{{vnd:2690000}}",
+              "Tháng 8 năm 2031",
+              "Người có thể chi nhỉnh hơn ngân sách"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Các mốc hết cập nhật lấy từ [Comss](https://www.comss.ru/page.php?id=19645), trang đã đăng lại danh sách thời hạn hỗ trợ của Xiaomi ngày 19 tháng 2 năm 2026. Theo các mốc đó, Redmi 15C được cập nhật lâu hơn máy chúng tôi chọn hơn hai năm, với giá cao hơn {{vnd:300000}}. Nếu bạn định dùng lâu, khoản thêm này rất đáng."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao 24hStore hiện hai mức giá?"
+        },
+        {
+          "type": "p",
+          "text": "Con số thấp hơn trên các trang này có vẻ là giá khi bạn thu cũ đổi mới. Giá trong bảng là giá \"mua ngay\" (Giá Mua Ngay). Các trang không cho biết còn bao nhiêu máy, nên hãy gọi cho chi nhánh trước khi đến."
+        },
+        {
+          "type": "h3",
+          "text": "Ở tầm giá này bạn phải chịu thiếu gì?"
+        },
+        {
+          "type": "p",
+          "text": "Bạn phải chịu thiệt về tốc độ, độ nét màn hình và 5G. Redmi A5 và 14C đều có màn hình lớn 6,88 inch, nhưng độ phân giải chỉ HD+, và cả hai chỉ hỗ trợ đến 4G. Hai máy đều nhận thẻ microSD đến 1TB, nên bộ nhớ là hạn chế dễ khắc phục nhất về sau."
+        }
+      ]
+    },
+    {
+      "id": "samsung-smartphone-under-100",
+      "title": "Có điện thoại Samsung nào dưới $100 không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, nhưng ở các cửa hàng chúng tôi đã xem thì chỉ có máy cũ. Chiếc Galaxy mới rẻ nhất chúng tôi tìm được là A07 bản RAM 4GB, bộ nhớ 64GB, giá {{vnd:3390000}} tại [Thế Giới Di Động](https://www.thegioididong.com/dtdd-ram-4gb?p=tu-2-4-trieu) ngày 28 tháng 12 năm 2026."
+        },
+        {
+          "type": "table",
+          "caption": "Điện thoại Samsung Galaxy cũ trong ngân sách, giá cửa hàng xem ngày 28 tháng 12 năm 2026",
+          "headers": [
+            "Điện thoại",
+            "Tình trạng",
+            "Giá",
+            "Cửa hàng",
+            "Còn được Samsung cập nhật?"
+          ],
+          "rows": [
+            [
+              "Galaxy A07, 4GB / 128GB",
+              "Xước hoặc cấn",
+              "{{vnd:2190000}}",
+              "[Điện Thoại Vui](https://dienthoaivui.com.vn/samsung-galaxy-a07-4gb-128gb-cu-xuoc-can)",
+              "Có, hằng quý"
+            ],
+            [
+              "Galaxy A15, 4GB / 128GB",
+              "Trầy xước",
+              "{{vnd:2190000}}",
+              "[Điện Thoại Vui](https://dienthoaivui.com.vn/samsung-galaxy-a15-4gb-128gb-cu-tray-xuoc)",
+              "Có, hằng quý"
+            ],
+            [
+              "Galaxy A06 5G, 4GB / 128GB",
+              "Xước hoặc cấn",
+              "{{vnd:2290000}}",
+              "[CellphoneS](https://cellphones.com.vn/hang-cu/samsung/galaxy-a.html)",
+              "Có, hằng quý"
+            ],
+            [
+              "Galaxy A12, 6GB / 128GB",
+              "Tốt, nhưng đang chờ hàng",
+              "{{vnd:1590000}}",
+              "[CellphoneS](https://cellphones.com.vn/hang-cu/samsung/galaxy-a.html)",
+              "Không"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy xem cái mác Samsung khiến bạn tốn thêm gì. Galaxy A07 và A15 cũ đều đắt hơn Redmi 14C mới {{vnd:50000}}, và Điện Thoại Vui ghi bảo hành 6 tháng cho hai máy này, trong khi máy mới được 18 tháng. Hãy chọn Samsung cũ nếu bạn thích phần mềm của hãng hoặc cần 5G, chứ không phải để tiết kiệm."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Nên bỏ qua Galaxy A12 và A13",
+          "text": "Cả hai mẫu đều không có trong [danh sách điện thoại được cập nhật bảo mật của Samsung](https://security.samsungmobile.com/workScope.smsb), xem ngày 28 tháng 12 năm 2026. Giá rẻ không bù được điều đó với một chiếc máy chứa ứng dụng ngân hàng của bạn."
+        },
+        {
+          "type": "p",
+          "text": "Với các mẫu khác, hãy xem bài [giá Samsung cũ theo từng mẫu](/huong-dan/samsung-cu)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-buy",
+      "title": "Mua điện thoại giá rẻ ở đâu tại Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy mua máy mới ở nhà bán lẻ nếu muốn bảo hành dài nhất, còn nếu muốn Samsung thì mua máy cũ ở cửa hàng có ghi rõ bảo hành bằng văn bản. Mua của người bán cá nhân hợp với ai tự kiểm tra máy được."
+        },
+        {
+          "type": "table",
+          "caption": "Nơi mua điện thoại giá rẻ ở Việt Nam, giá xem ngày 28 tháng 12 năm 2026 nếu không ghi ngày khác",
+          "headers": [
+            "Nơi mua",
+            "Giá ghi nhận",
+            "Phù hợp nhất để",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[24hStore](https://24hstore.vn/xiaomi-redmi-series)",
+              "Máy Redmi mới từ {{vnd:1890000}}",
+              "Mua máy mới trong tầm ngân sách này",
+              "[Danh sách cửa hàng](https://24hstore.vn/lien-he) chỉ có ở TP. Hồ Chí Minh, gồm cả chi nhánh tại Vũng Tàu và Dĩ An, nay đều thuộc thành phố; không hiện tồn kho trên mạng"
+            ],
+            [
+              "[Thế Giới Di Động](https://www.thegioididong.com/dtdd-ram-4gb?p=tu-2-4-trieu)",
+              "Máy mới RAM 4GB từ {{vnd:2990000}} (Nubia A36 4GB/64GB, ngày 29 tháng 12 năm 2026)",
+              "Có nhiều hãng máy mới để chọn",
+              "Danh sách chúng tôi xem không có máy nào trong tầm ngân sách này"
+            ],
+            [
+              "[Điện Thoại Vui](https://dienthoaivui.com.vn/samsung-galaxy-a07-4gb-128gb-cu-xuoc-can)",
+              "Galaxy A07 cũ giá {{vnd:2190000}}",
+              "Mua máy cũ được đổi trong 30 ngày nếu lỗi phần cứng",
+              "Máy rẻ nhất có vết hao mòn thấy rõ"
+            ],
+            [
+              "[CellphoneS](https://cellphones.com.vn/hang-cu/xiaomi.html)",
+              "Redmi 15C cũ giá {{vnd:2590000}}",
+              "Mua máy cũ được phân loại theo tình trạng",
+              "Một số mẫu máy cũ ghi đang chờ hàng"
+            ],
+            [
+              "Chợ Tốt",
+              "Do từng người bán đặt",
+              "Gặp người bán gần bạn và trả giá",
+              "Có bảo hành hay không tùy người bán"
+            ],
+            [
+              "[eno.vn](/c/electronics) (trang của chúng tôi)",
+              "Do từng người bán đặt",
+              "Xem tin rao điện thoại bằng tiếng Anh",
+              "Không có giá cố định; tin dẫn liên kết sẽ đưa bạn sang trang gốc"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể xem [điện thoại của Điện Thoại Vui trên eno.vn](/sellers/cmtr9qva90000glq44fkjs18b), nhưng các mức giá ở trên được xem trên trang web riêng của cửa hàng."
+        },
+        {
+          "type": "p",
+          "text": "Nếu muốn so sánh thêm tin rao đồ cũ, hãy xem mục [điện thoại và đồ điện tử trên eno.vn](/c/electronics), kèm theo giá cửa hàng ở trên để đối chiếu. Người bán cá nhân đòi bằng giá cửa hàng mà không bảo hành là đang đòi quá cao. Hãy đọc [cách kiểm tra người bán trước khi trả tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien) trước khi chuyển tiền cọc."
+        }
+      ]
+    },
+    {
+      "id": "check-calls-work",
+      "title": "Làm sao biết điện thoại giá rẻ có gọi được ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Lắp SIM của bạn vào máy, bật VoLTE và gọi một cuộc trước khi trả tiền. VoLTE (voice over LTE) là công nghệ truyền cuộc gọi qua 4G, và càng quan trọng khi 2G không còn nữa."
+        },
+        {
+          "type": "p",
+          "text": "Theo [chính quyền tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong), các nhà mạng di động Việt Nam dự kiến tắt 2G trên toàn quốc từ ngày 15 tháng 9 năm 2026. Theo [Nhân Dân](https://nhandan.vn/bat-tinh-nang-volte-truoc-ngay-159-post988619.html) hồi tháng 9 năm 2026, Viettel chỉ giữ 4G và 5G, còn VinaPhone và MobiFone giữ thêm 3G."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Hỏi máy được bán lần đầu ở đâu",
+              "text": "Theo [chính quyền tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong), phần lớn điện thoại thông minh chính hãng bán tại Việt Nam trong những năm gần đây đã có sẵn và bật sẵn VoLTE. Máy xách tay thì có thể không."
+            },
+            {
+              "title": "Lắp SIM của chính bạn",
+              "text": "Phải là SIM 4G hoặc 5G. Theo cùng trang trên, các nhà mạng đổi SIM cũ không thu phí, theo chính sách riêng của từng công ty."
+            },
+            {
+              "title": "Bật VoLTE",
+              "text": "Mở Cài đặt, vào mục mạng di động rồi bật VoLTE. Tìm biểu tượng VoLTE hoặc HD Voice trên thanh trạng thái."
+            },
+            {
+              "title": "Gọi cho ai đó, rồi nhờ họ gọi lại",
+              "text": "Vào mạng được không chứng minh là gọi được. Nếu một trong hai cuộc gọi không thành, đừng mua máy cho đến khi cửa hàng của nhà mạng đã thử máy với SIM của bạn."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn vẫn chưa có SIM, hãy bắt đầu với [hướng dẫn SIM và eSIM Việt Nam](/esim-vietnam-guide)."
+        }
+      ]
+    },
+    {
+      "id": "ordering-from-abroad",
+      "title": "Có nên mang điện thoại dưới $100 từ nước ngoài về?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Thường là không. Nhiều mức giá thấp nhất ở Mỹ là của máy trả trước bị khóa theo một nhà mạng, và máy khóa mạng sẽ không nhận SIM Việt Nam cho đến khi được mở khóa."
+        },
+        {
+          "type": "p",
+          "text": "Theo [Benton Institute](https://www.benton.org/headlines/verizon-starts-requiring-365-days-paid-service-it-will-unlock-phones) hồi tháng 1 năm 2026, Verizon nay khóa máy mua qua thương hiệu TracFone của hãng trong 365 ngày, tăng từ 60 ngày, và khách hàng phải tự yêu cầu mở khóa. Điện thoại Galaxy của TracFone hay xuất hiện trong các video \"tốt nhất dưới $100\", nên hãy kiểm tra điều này trước."
+        },
+        {
+          "type": "p",
+          "text": "Lựa chọn hàng đầu của [Android Central](https://www.androidcentral.com/best-android-phone-under-100), cập nhật lần cuối vào tháng 11 năm 2025, là NUU N10. Trang đó nói máy dùng được với AT&T, T-Mobile và các thương hiệu chạy trên mạng của hai hãng này, nhưng không dùng được với Verizon, và khó có bản cập nhật sau này. Nhà sản xuất còn nói chặt hơn: [mục hỏi đáp của chính NUU](https://nuumobile.com/faq-page/), xem ngày 29 tháng 12 năm 2026, cho biết dòng N hiện tại không dùng được với AT&T, nên hãy hỏi nhà mạng của bạn trước khi đặt mua. Lựa chọn quốc tế của Android Central là Redmi A5, đúng chiếc máy bạn mua được ở Việt Nam kèm bảo hành trong nước."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao giờ có ít điện thoại dưới $100 đến vậy?"
+        },
+        {
+          "type": "p",
+          "text": "Chip nhớ đã đắt lên rất nhiều. Theo [Counterpoint Research](https://counterpointresearch.com/en/insights/us-smartphone-sales-fall-5-percent-q2-2026) hồi tháng 8 năm 2026, doanh số điện thoại thông minh dưới $100 tại Mỹ trong quý 2 năm 2026 giảm 64% so với một năm trước, do các hãng tăng giá hoặc ngừng cung cấp những mẫu này."
+        },
+        {
+          "type": "p",
+          "text": "Ở Việt Nam cũng có dấu hiệu như vậy. Thế Giới Di Động đã [ngừng kinh doanh Redmi A5 bản 3GB](https://www.thegioididong.com/dtdd/xiaomi-redmi-a5-3gb-64gb), giá niêm yết cuối là {{vnd:2740000}}, trong khi 24hStore vẫn còn bán. Nếu thấy một trong những mẫu cũ này giá tốt, đừng chắc rằng tháng sau máy vẫn còn."
+        }
+      ]
+    },
+    {
+      "id": "vietnam-smartphone-brands",
+      "title": "Hãng điện thoại nào phổ biến nhất ở Việt Nam?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xiaomi và Samsung dẫn đầu, mỗi hãng chiếm 27% lượng máy xuất xưởng trong quý 3 năm 2026. Apple chiếm 19%, OPPO 16% và vivo 6%, theo số liệu của Omdia được [VnEconomy](https://en.vneconomy.vn/xiaomi-takes-top-spot-in-vietnams-smartphone-market.htm) đăng hồi tháng 11 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Điều đó có ý nghĩa khi ngân sách eo hẹp. Máy của hãng phổ biến dễ tìm mua cũ hơn, và dễ so giá giữa các cửa hàng hơn. Các bài về [giá Xiaomi cũ](/huong-dan/xiaomi-cu) và [điện thoại rẻ nhất Việt Nam](/huong-dan/dien-thoai-gia-re-nhat-viet-nam) giới thiệu thêm nhiều mẫu."
+        },
+        {
+          "type": "p",
+          "text": "Nếu chỉ cần gọi và nhắn tin, một chiếc điện thoại phổ thông 4G rẻ hơn nhiều. Mobell M239 4G có giá {{vnd:430000}} tại [Thế Giới Di Động](https://www.thegioididong.com/dtdd-pho-thong) ngày 28 tháng 12 năm 2026. Máy này cũng cần thử gọi như trên."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài này chưa đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Thử camera và tốc độ.** Chúng tôi so sánh giá, bảo hành và hạn cập nhật, chứ không tự thử máy.",
+            "**iPhone.** Xem [giá iPhone cũ theo từng mẫu](/huong-dan/iphone-cu).",
+            "**Một chiếc máy nhập khẩu cụ thể có gọi được hay không.** Chỉ có thử bằng SIM của bạn, hoặc hỏi cửa hàng của nhà mạng, mới biết chắc.",
+            "**Tồn kho ở từng chi nhánh.** Các trang cửa hàng chúng tôi xem không hiển thị đáng tin cậy, nên hãy gọi trước."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Điện thoại cũ dưới $100 có hơn máy mới không?",
+      "a": "Thường là không, nếu bạn dùng Xiaomi cũng được. Ngày 28 tháng 12 năm 2026, Redmi 14C mới tại 24hStore rẻ hơn một chút so với Galaxy A07 hoặc A15 cũ bị trầy xước tại Điện Thoại Vui, và được bảo hành 18 tháng thay vì 6 tháng. Máy cũ đáng mua khi bạn muốn Samsung hoặc 5G ở tầm ngân sách này."
+    },
+    {
+      "q": "Có mua được điện thoại 5G dưới $100 không?",
+      "a": "Có, nhưng là máy cũ. Ngày 28 tháng 12 năm 2026, CellphoneS niêm yết Samsung Galaxy A06 5G bị xước hoặc cấn với giá trong tầm ngân sách này. Các máy mới chúng tôi tìm được trong ngân sách đều là 4G, đủ để gọi, xem bản đồ và video ở Việt Nam, nơi cả ba nhà mạng lớn đều có 4G."
+    },
+    {
+      "q": "Vì sao Gen Z mua điện thoại cục gạch?",
+      "a": "Chủ yếu để bớt thời gian nhìn màn hình. Những người mua trẻ được phỏng vấn trong một bài do The Star đăng vào tháng 12 năm 2026 nói họ muốn thoát khỏi thói lướt mạng gây nghiện, dành tâm trí nhiều hơn cho người xung quanh và phản ứng lại AI. Ở Việt Nam, hãy chọn điện thoại phổ thông có 4G và gọi thử, vì mạng 2G đã tắt."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Xiaomi Redmi A5 4GB/128GB",
+      "publisher": "24hStore",
+      "url": "https://24hstore.vn/xiaomi-redmi-series/xiaomi-redmi-a5-4gb-128gb-p12382"
+    },
+    {
+      "title": "Xiaomi Redmi 14C 4GB/128GB",
+      "publisher": "24hStore",
+      "url": "https://24hstore.vn/xiaomi-redmi-series/xiaomi-redmi-14c-p10842"
+    },
+    {
+      "title": "Xiaomi Redmi A5 3GB/64GB",
+      "publisher": "24hStore",
+      "url": "https://24hstore.vn/xiaomi-redmi-series/xiaomi-redmi-a5-3gb-64gb-p12082"
+    },
+    {
+      "title": "Xiaomi Redmi series price list",
+      "publisher": "24hStore",
+      "url": "https://24hstore.vn/xiaomi-redmi-series"
+    },
+    {
+      "title": "Contact page and store addresses",
+      "publisher": "24hStore",
+      "url": "https://24hstore.vn/lien-he"
+    },
+    {
+      "title": "Samsung Mobile Security: scope of security updates",
+      "publisher": "Samsung",
+      "url": "https://security.samsungmobile.com/workScope.smsb"
+    },
+    {
+      "title": "2G switch-off and the move to newer networks",
+      "publisher": "Ha Tinh provincial government",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/tat-song-2g-tung-buoc-hoan-tat-qua-trinh-hien-dai-hoa-ha-tang-vien-thong"
+    },
+    {
+      "title": "Turn on VoLTE before 15 September",
+      "publisher": "Nhân Dân",
+      "url": "https://nhandan.vn/bat-tinh-nang-volte-truoc-ngay-159-post988619.html"
+    },
+    {
+      "title": "Why your 4G smartphone could lose call service as Vietnam shuts down 2G",
+      "publisher": "Tuổi Trẻ News",
+      "url": "https://news.tuoitre.vn/why-your-4g-smartphone-could-lose-call-service-as-vietnam-shuts-down-2g-103260901183630326.htm"
+    },
+    {
+      "title": "Samsung Galaxy A07 4GB 128GB, used, scratched or dented",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/samsung-galaxy-a07-4gb-128gb-cu-xuoc-can"
+    },
+    {
+      "title": "Samsung Galaxy A15 4GB 128GB, used, scratched",
+      "publisher": "Điện Thoại Vui",
+      "url": "https://dienthoaivui.com.vn/samsung-galaxy-a15-4gb-128gb-cu-tray-xuoc"
+    },
+    {
+      "title": "Used Samsung Galaxy A phones",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/samsung/galaxy-a.html"
+    },
+    {
+      "title": "Used Xiaomi phones",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/xiaomi.html"
+    },
+    {
+      "title": "Phones with 4GB of RAM, 2 to 4 million đồng price filter",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd-ram-4gb?p=tu-2-4-trieu"
+    },
+    {
+      "title": "Xiaomi Redmi A5 3GB/64GB (discontinued)",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd/xiaomi-redmi-a5-3gb-64gb"
+    },
+    {
+      "title": "Basic phones",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd-pho-thong"
+    },
+    {
+      "title": "Vietcombank exchange rates",
+      "publisher": "Webgia",
+      "url": "https://webgia.com/ty-gia/vietcombank/"
+    },
+    {
+      "title": "Xiaomi, Redmi and Poco update end dates",
+      "publisher": "Comss",
+      "url": "https://www.comss.ru/page.php?id=19645"
+    },
+    {
+      "title": "US Smartphone Sales Fall 5% YoY in Q2 2026 as Pricing Pressure Squeezes Low-end Segment",
+      "publisher": "Counterpoint Research",
+      "url": "https://counterpointresearch.com/en/insights/us-smartphone-sales-fall-5-percent-q2-2026"
+    },
+    {
+      "title": "Xiaomi takes top spot in Vietnam's smartphone market",
+      "publisher": "VnEconomy",
+      "url": "https://en.vneconomy.vn/xiaomi-takes-top-spot-in-vietnams-smartphone-market.htm"
+    },
+    {
+      "title": "Best Android phones under $100",
+      "publisher": "Android Central",
+      "url": "https://www.androidcentral.com/best-android-phone-under-100"
+    },
+    {
+      "title": "Frequently Asked Questions",
+      "publisher": "NUU Mobile",
+      "url": "https://nuumobile.com/faq-page/"
+    },
+    {
+      "title": "Verizon starts requiring 365 days of paid service before it will unlock phones",
+      "publisher": "Benton Institute",
+      "url": "https://www.benton.org/headlines/verizon-starts-requiring-365-days-paid-service-it-will-unlock-phones"
+    },
+    {
+      "title": "Dumbphones offer Gen Z solution to 'AI fatigue'",
+      "publisher": "The Star",
+      "url": "https://www.thestar.com.my/tech/tech-news/2026/12/04/dumbphones-offer-gen-z-solution-to-039ai-fatigue039"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-29",
+  "images": {
+    "hero": {
+      "id": "cce99858e1f4936abcd4657877368f96d5a545be4213ea80e9a3f4d58c00974e",
+      "w": 1672,
+      "h": 941,
+      "alt": "Hình minh họa ba chiếc điện thoại thông minh bên tiền xu, hộp mở, mũi tên tái sử dụng, tấm khiên và ống nghe trên nền phố Việt Nam.",
+      "caption": "Chọn điện thoại mới hoặc cũ dưới $100 ở Việt Nam."
+    },
+    "figures": [
+      {
+        "id": "26879ae50f6d62192b5248435058e53e44e82f9aab7a858f98535053dadfe53a",
+        "w": 1448,
+        "h": 1086,
+        "after": "check-calls-work",
+        "alt": "Hình minh họa chiếc điện thoại đứng giữa quả địa cầu và ống nghe có dấu kiểm, bên dưới là thẻ SIM.",
+        "caption": "Hãy gọi thử trước khi trả tiền; vào được mạng chưa chắc đã gọi được."
+      }
+    ]
+  }
+}

@@ -507,6 +507,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'cach-tinh-tien-dien-phong-tro', lang: 'vi', published: '2026-12-29', reviewed: '2026-12-28', reviewedDigest: '887009cda9a12814', pair: 'how-to-calculate-electricity-bill-for-rented-room-vietnam' },
   { slug: 'pre-owned-meaning', lang: 'en', published: '2026-12-29', reviewed: '2026-12-29', reviewedDigest: 'e9f45550c92c04e0', pair: 'pre-owned-la-gi-dien-thoai-laptop-cu' },
   { slug: 'pre-owned-la-gi-dien-thoai-laptop-cu', lang: 'vi', published: '2026-12-29', reviewed: '2026-12-29', reviewedDigest: 'ec487fd180b5b187', pair: 'pre-owned-meaning' },
+  { slug: 'smartphone-under-100', lang: 'en', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '402324499a92a77b', pair: 'dien-thoai-duoi-100-do' },
+  { slug: 'dien-thoai-duoi-100-do', lang: 'vi', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '5c55c41fe480b564', pair: 'smartphone-under-100' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
