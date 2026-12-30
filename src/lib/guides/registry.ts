@@ -509,6 +509,12 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'pre-owned-la-gi-dien-thoai-laptop-cu', lang: 'vi', published: '2026-12-29', reviewed: '2026-12-29', reviewedDigest: 'ec487fd180b5b187', pair: 'pre-owned-meaning' },
   { slug: 'smartphone-under-100', lang: 'en', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '402324499a92a77b', pair: 'dien-thoai-duoi-100-do' },
   { slug: 'dien-thoai-duoi-100-do', lang: 'vi', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '5c55c41fe480b564', pair: 'smartphone-under-100' },
+  { slug: 'used-lenovo-laptop-prices-vietnam', lang: 'en', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '961103ae7b7f78f3', pair: 'laptop-lenovo-cu' },
+  { slug: 'rooms-for-rent-in-vietnam', lang: 'en', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: 'bd2d043752a2d800', pair: 'phong-tro-cho-thue' },
+  { slug: 'moving-an-altar-within-the-house', lang: 'en', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: 'fb46678f38123b52', pair: 'di-chuyen-ban-tho-trong-nha' },
+  { slug: 'laptop-lenovo-cu', lang: 'vi', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '85e46b0417f758b0', pair: 'used-lenovo-laptop-prices-vietnam' },
+  { slug: 'phong-tro-cho-thue', lang: 'vi', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '608042cf2d4dccbb', pair: 'rooms-for-rent-in-vietnam' },
+  { slug: 'di-chuyen-ban-tho-trong-nha', lang: 'vi', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '75f88a2a168d19b1', pair: 'moving-an-altar-within-the-house' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

@@ -1,0 +1,502 @@
+{
+  "slug": "laptop-lenovo-cu",
+  "title": "Giá laptop Lenovo cũ tại Việt Nam: mẫu máy, cách kiểm tra",
+  "description": "Giá laptop Lenovo cũ tại Việt Nam, xem ngày 29 tháng 12 năm 2026: ThinkPad, IdeaPad, LOQ, Legion, bảo hành của cửa hàng và cách kiểm tra trước khi trả tiền.",
+  "h1": "Laptop Lenovo cũ tại Việt Nam: giá bao nhiêu, nên mua mẫu nào và cần kiểm tra gì",
+  "eyebrow": "Laptop cũ",
+  "intro": "Laptop Lenovo cũ tốt cho việc văn phòng là ThinkPad T14 hoặc X1 Carbon dùng chip Intel Core từ thế hệ 8 trở lên, đời cũ nhất trong danh sách Windows 11 của Microsoft, cập nhật tháng 2 năm 2026. Để chơi game, hãy xem dòng LOQ và Legion của Lenovo; cần máy giá rẻ dùng ở nhà thì chọn IdeaPad. Các cửa hàng được so sánh ở đây ghi bảo hành từ 6 đến 24 tháng. Giá từng mẫu nằm trong các bảng dưới đây, đều xem ngày 29 tháng 12 năm 2026.",
+  "keyPoints": [
+    "**Xem chip trước:** chip Intel Core đời cũ nhất trong [danh sách Windows 11 của Microsoft](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-25h2-supported-intel-processors) là thế hệ 8. ThinkPad X250, X260 hay T460 đều cũ hơn mức đó.",
+    "**Ngân sách văn phòng:** ngày 29 tháng 12 năm 2026, [ICT Sài Gòn](https://ictsaigon.com.vn/laptop-lenovo-cu) rao {{vnd:5990000}} cho ThinkPad X13 Gen 1 và {{vnd:12500000}} cho T14 Gen 1, cả hai đều có RAM 16GB.",
+    "**Ngân sách chơi game:** 20 tin rao Legion 5 cũ tại TP. Hồ Chí Minh trên [Chợ Tốt](https://www.chotot.com/mua-ban-laptop-lenovo-legion-5-gia-tu-15-trieu-den-20-trieu-tp-ho-chi-minh-sfyhnY8XeyRTTu), khi tìm trong khoảng {{vnd:15000000-20000000}}, phần lớn là máy chip Ryzen 5 hoặc Ryzen 7 và RAM 16GB.",
+    "**So đúng mã sản phẩm đầy đủ:** cùng một mã LOQ, trong cùng một ngày, một chuỗi để giá {{vnd:18590000}} và ghi \"sắp về hàng\", còn chuỗi khác để giá {{vnd:24310000}}.",
+    "**Cái bẫy tốn kém:** Lenovo không có quy trình dịch vụ nào để gỡ mật khẩu supervisor đã quên. Phải thay bo mạch chủ và bạn phải trả phí."
+  ],
+  "sections": [
+    {
+      "id": "which-used-lenovo-laptop-should-i-buy",
+      "title": "Nên mua laptop Lenovo cũ nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chọn dòng máy theo công việc của bạn, rồi chọn chip đời mới nhất mà ngân sách cho phép. Các dòng này đều do Lenovo sản xuất nhưng hướng đến những người mua khác nhau, nên chỉ nói \"laptop Lenovo cũ\" mà không nêu dòng và đời máy thì chưa cho biết được gì nhiều."
+        },
+        {
+          "type": "table",
+          "caption": "Các dòng Lenovo trên thị trường máy cũ, kèm giá rao xem ngày 29 tháng 12 năm 2026",
+          "headers": [
+            "Dòng máy",
+            "Phù hợp nhất cho",
+            "Ví dụ và giá rao",
+            "Hạn chế chính"
+          ],
+          "rows": [
+            [
+              "ThinkPad T, X13 và L",
+              "Việc văn phòng, học tập, gõ văn bản",
+              "L14, i5-10310U, 16GB/256GB: {{vnd:8500000}} ([ICT Sài Gòn](https://ictsaigon.com.vn/laptop-lenovo-cu))",
+              "Thường đã hết bảo hành của hãng"
+            ],
+            [
+              "ThinkPad X1 Carbon",
+              "Mang theo hằng ngày",
+              "Gen 8, i7-10510U, 16GB/512GB: {{vnd:13490000}} ([ICT Sài Gòn](https://ictsaigon.com.vn/laptop-lenovo-cu))",
+              "Không nâng cấp được RAM"
+            ],
+            [
+              "IdeaPad",
+              "Dùng ở nhà và học tập",
+              "Slim 3 15AMN8, Ryzen 5 7520U, 16GB/512GB: {{vnd:12090000}} ([Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-lenovo))",
+              "Nhiều phiên bản chung một tên, nên cần xem mã máy"
+            ],
+            [
+              "LOQ",
+              "Chơi game trên máy đời gần đây",
+              "15IRX9 (83DV01ANVN), i5-13450HX, RTX 3050 6GB: {{vnd:24480000}} ([Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-lenovo))",
+              "Giá chênh lệch nhiều theo mã máy và tình trạng"
+            ],
+            [
+              "Legion",
+              "Chơi game, làm 3D và video",
+              "5 Pro 16ACH6H, Ryzen 7 5800H, RTX 3060: {{vnd:20900000}} ([Laptop Titan](https://laptoptitan.vn/lenovo-legion/))",
+              "Phải thử khi chạy nặng, vì ảnh không cho thấy độ nóng và tiếng quạt"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Chưa chắc chọn Lenovo? Hãy so sánh [laptop HP cũ và Lenovo cũ](/huong-dan/nen-mua-laptop-cu-hp-hay-lenovo). Nếu đang phân vân về kích thước, xem [laptop 14 inch so với 15,6 inch](/huong-dan/nen-mua-laptop-14-inch-hay-15-6-inch)."
+        },
+        {
+          "type": "h3",
+          "text": "Có nên mua ThinkPad đời cũ giá thật rẻ?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ nên nếu dùng cho việc nhẹ và bạn chấp nhận máy nằm ngoài danh sách Windows 11 của Microsoft. Tính đến tháng 12 năm 2026, [ICT Sài Gòn](https://ictsaigon.com.vn/laptop-lenovo-cu) rao X250 (i3-5010U) giá {{vnd:2000000}}, X260 (i5-6300U) giá {{vnd:3000000}} và T460 (i5-6200U) giá {{vnd:3500000}}. Các máy này dùng chip thế hệ 5 và 6."
+        },
+        {
+          "type": "p",
+          "text": "Windows 10 không phải giải pháp lâu dài. [Microsoft](https://support.microsoft.com/en-us/windows/windows-10-support-has-ended-on-october-14-2025-2ca8b313-1946-43d3-b55c-2b95b107f281) đã ngừng hỗ trợ vào ngày 14 tháng 10 năm 2025, và chương trình cập nhật bảo mật mở rộng cho người dùng cá nhân chỉ kéo dài đến ngày 12 tháng 10 năm 2027. Để biết thế hệ chip, hãy nhìn các chữ số sau dấu gạch ngang: i5-**8**250U là thế hệ 8, còn i5-**10**210U là thế hệ 10."
+        }
+      ]
+    },
+    {
+      "id": "used-lenovo-laptop-prices",
+      "title": "Laptop Lenovo cũ ở Việt Nam giá bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trên các trang chúng tôi xem ngày 29 tháng 12 năm 2026, ThinkPad văn phòng dùng được có giá từ khoảng {{vnd:6000000}}, còn máy chơi game từ khoảng {{vnd:13000000}}, là một chiếc LOQ bị trầy và cấn ghi \"sắp về hàng\" tại [CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo/loq.html). Đây là giá rao của từng người bán cụ thể, không phải giá trung bình của thị trường."
+        },
+        {
+          "type": "table",
+          "caption": "Giá rao ThinkPad cũ, xem ngày 29 tháng 12 năm 2026",
+          "headers": [
+            "Mẫu máy",
+            "Chip, RAM, ổ cứng",
+            "Giá rao",
+            "Người bán"
+          ],
+          "rows": [
+            [
+              "X13 Gen 1",
+              "i5-10210U, 16GB, 256GB",
+              "{{vnd:5990000}}",
+              "[ICT Sài Gòn](https://ictsaigon.com.vn/laptop-lenovo-cu)"
+            ],
+            [
+              "T480",
+              "Core i5, 8GB, 256GB",
+              "{{vnd:7000000}} chưa gồm VAT",
+              "[Laptops.vn](https://laptops.vn/thinkpad/)"
+            ],
+            [
+              "X1 Carbon Gen 7",
+              "i7, 16GB, 256GB",
+              "{{vnd:6400000-7900000}}",
+              "Ba tin của cửa hàng trên [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-lenovo-thinkpad-x1-carbon)"
+            ],
+            [
+              "X1 Carbon Gen 8",
+              "i5 hoặc i7, 8–16GB, 256–512GB",
+              "{{vnd:7900000-10000000}}",
+              "Năm tin rao trên [Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-lenovo-thinkpad-x1-carbon)"
+            ],
+            [
+              "T14 Gen 1",
+              "Core i5, 16GB, 256GB",
+              "{{vnd:10900000}} chưa gồm VAT",
+              "[Laptops.vn](https://laptops.vn/thinkpad/)"
+            ],
+            [
+              "T14 Gen 1",
+              "i7-10610U, 16GB, 256GB",
+              "{{vnd:12500000}}",
+              "[ICT Sài Gòn](https://ictsaigon.com.vn/laptop-lenovo-cu)"
+            ],
+            [
+              "T14s Gen 2",
+              "i7-1185G7, 16GB, 256GB",
+              "{{vnd:13500000}}",
+              "[ICT Sài Gòn](https://ictsaigon.com.vn/laptop-lenovo-cu)"
+            ],
+            [
+              "T14 Gen 4",
+              "Core i5, 16GB, 512GB",
+              "{{vnd:17900000}} chưa gồm VAT",
+              "[Laptops.vn](https://laptops.vn/thinkpad/)"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Hỏi xem giá đã gồm VAT chưa",
+          "text": "[Laptops.vn](https://laptops.vn/thinkpad/) cho biết giá của họ chưa gồm 8% VAT. Vì vậy, chiếc T14 Gen 1 giá {{vnd:10900000}} của họ sẽ là {{vnd:11772000}} khi tính VAT. Một số tin của ICT Sài Gòn đã gồm thuế này."
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao cùng một mẫu lại có hai giá?"
+        },
+        {
+          "type": "p",
+          "text": "Tình trạng máy và người bán đều làm giá thay đổi, nên hãy so theo mã sản phẩm đầy đủ chứ đừng chỉ so tên. Tính đến tháng 12 năm 2026, LOQ Essential 83S0000DVN loại \"tốt\" có giá {{vnd:18590000}} tại [CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo/loq.html), nơi máy được ghi \"sắp về hàng\", còn tại [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-lenovo) giá từ {{vnd:24310000}}."
+        },
+        {
+          "type": "p",
+          "text": "Vết trên vỏ máy cũng làm giá giảm. [CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo/loq.html) rao LOQ 83GS001SVN giá {{vnd:14490000}} cho loại \"cũ đẹp\" và {{vnd:12990000}} cho loại \"cũ xước cấn\", cả hai đều ghi \"sắp về hàng\". Nếu vết cấn nằm xa bản lề, cổng kết nối và màn hình, bạn tiết kiệm được {{vnd:1500000}} chỉ nhờ bớt kén ngoại hình."
+        },
+        {
+          "type": "callout",
+          "tone": "note",
+          "title": "Giá có thể thay đổi ngay trong ngày",
+          "text": "Khi chúng tôi mở lại [trang LOQ của CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo/loq.html) ngày 29 tháng 12 năm 2026, cả ba mức giá LOQ nêu trên đều đã tăng thêm {{vnd:200000}}, và một chiếc LOQ 83GS000FVN bị trầy, cấn được rao giá {{vnd:11790000}}. Cả bốn máy đều ghi \"sắp về hàng\". Hãy hỏi cửa hàng giá và ngày hàng về trước khi đến."
+        }
+      ]
+    },
+    {
+      "id": "can-i-upgrade-the-memory",
+      "title": "ThinkPad cũ có nâng cấp RAM sau này được không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Còn tùy đúng mẫu máy: T14 Gen 1 có một khe RAM, còn T14s Gen 1 và X1 Carbon Gen 8 không có khe nào. Chỉ một chữ cái trong tên máy đã quyết định chiếc máy 8GB có thể nâng lên 16GB hay không."
+        },
+        {
+          "type": "table",
+          "caption": "So sánh ba mẫu ThinkPad tương tự nhau, theo bảng thông số của Lenovo (bản Intel)",
+          "headers": [
+            "Mẫu máy",
+            "RAM",
+            "Trọng lượng thấp nhất",
+            "Pin khi còn mới"
+          ],
+          "rows": [
+            [
+              "[T14 Gen 1](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_Spec.html)",
+              "Một phần hàn chết, thêm một khe cắm: tối đa 48GB ở bản hàn sẵn 16GB, tối đa 40GB ở bản hàn sẵn 8GB",
+              "1,49 kg",
+              "50Wh"
+            ],
+            [
+              "[T14s Gen 1](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_Spec.html)",
+              "Hàn chết toàn bộ, bán ra với tối đa 32GB",
+              "1,27 kg",
+              "57Wh"
+            ],
+            [
+              "[X1 Carbon Gen 8](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_X1_Carbon_Gen_8/ThinkPad_X1_Carbon_Gen_8_Spec.html)",
+              "Hàn chết toàn bộ, bán ra với tối đa 16GB",
+              "1,09 kg",
+              "51Wh"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Với T14s hoặc X1 Carbon, hãy mua đủ dung lượng RAM bạn cần cho suốt thời gian dùng máy. Chúng tôi sẽ bỏ qua bản 8GB, trừ khi chỉ dùng để lướt web và làm tài liệu."
+        },
+        {
+          "type": "h3",
+          "text": "Màn hình T14 có giống nhau hết không?"
+        },
+        {
+          "type": "p",
+          "text": "Không. [Bảng thông số T14 Gen 1 của Lenovo](https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_Spec.html) có từ tấm nền TN 1366x768 độ sáng 220 nits đến Full HD 400 nits và 4K 500 nits. Tin rao thường chỉ ghi \"14 inch\", nên hãy hỏi độ phân giải và nhìn màn hình từ góc nghiêng."
+        }
+      ]
+    },
+    {
+      "id": "used-lenovo-laptop-near-me",
+      "title": "Mua laptop Lenovo cũ ở đâu gần bạn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Chọn chuỗi cửa hàng nếu muốn có chi nhánh để quay lại, cửa hàng chuyên ThinkPad hoặc máy chơi game nếu muốn nhiều lựa chọn, và sàn rao vặt nếu bạn tự kiểm tra máy được. Tại TP. Hồ Chí Minh, trong các cửa hàng chuyên dưới đây, hai nơi ở Bình Thạnh và một nơi ở Tân Bình."
+        },
+        {
+          "type": "table",
+          "caption": "Nơi mua laptop Lenovo cũ, theo trang của từng người bán, xem ngày 29 tháng 12 năm 2026",
+          "headers": [
+            "Nơi bán",
+            "Giá Lenovo ghi nhận",
+            "Phù hợp nhất cho",
+            "Bảo hành công bố",
+            "Điểm còn thiếu"
+          ],
+          "rows": [
+            [
+              "[Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-lenovo) (chuỗi)",
+              "{{vnd:6400000-31070000}}",
+              "IdeaPad và LOQ đời gần đây",
+              "Tháng đầu, chỉ với lỗi của nhà sản xuất: bảo hành, hoặc hoàn tiền nhưng giữ lại 10% giá trị hóa đơn. Sau đó tùy từng máy",
+              "Không có ThinkPad trong 20 mẫu chúng tôi thấy"
+            ],
+            [
+              "[CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo/ideapad.html) (chuỗi)",
+              "IdeaPad từ {{vnd:6590000}} (IdeaPad 3 15IAU7, bị trầy, sắp về hàng)",
+              "IdeaPad và LOQ phân loại theo tình trạng",
+              "6 tháng và đổi trong 30 ngày, theo [một trang IdeaPad](https://cellphones.com.vn/laptop-lenovo-ideapad-slim-5i-15ial7-82sf005hvn-cu-dep.html)",
+              "Một số tin không có giá, hết hàng hoặc chỉ ghi \"sắp về hàng\""
+            ],
+            [
+              "[ICT Sài Gòn](https://ictsaigon.com.vn/laptop-lenovo-cu), 232 Chu Văn An, Bình Thạnh",
+              "{{vnd:2000000-28500000}}; mẫu giá {{vnd:28500000}} đã hết hàng",
+              "ThinkPad văn phòng",
+              "6 tháng; đổi máy lỗi trong 7 ngày",
+              "Một số mẫu chỉ nhận đặt trước"
+            ],
+            [
+              "[Laptops.vn](https://laptops.vn/thinkpad/), 103/16 Nguyễn Hồng Đào, Tân Bình",
+              "Từ {{vnd:7000000}} chưa gồm VAT",
+              "ThinkPad và máy trạm đời mới hơn",
+              "Đầu trang ghi 12 tháng, mục hỏi đáp ghi 12 đến 24 tháng",
+              "Ghi thời hạn đổi máy cả 7 ngày lẫn 30 ngày"
+            ],
+            [
+              "[Laptop Titan](https://laptoptitan.vn/lenovo-legion/), 47/42/11 Bùi Đình Túy, Bình Thạnh",
+              "Legion từ {{vnd:14890000}}",
+              "Các mẫu Legion chơi game",
+              "Không ghi trên trang danh sách",
+              "Đề nghị khách gọi trước khi đến"
+            ],
+            [
+              "[Chợ Tốt](https://www.chotot.com/tags/mua-ban-laptop/laptop-lenovo-thinkpad-x1-carbon) (sàn rao vặt)",
+              "X1 Carbon {{vnd:5500000-24500000}}",
+              "So sánh nhiều người bán và thành phố",
+              "Do từng người bán quy định",
+              "Bạn tự kiểm tra máy và người bán"
+            ],
+            [
+              "[Đồ điện tử trên eno.vn](/c/electronics) (sàn của chúng tôi)",
+              "Do từng người bán đặt",
+              "Nhắn tin với người bán qua chat, có Trust Score trên tài khoản đăng tin trực tiếp",
+              "Do từng người bán quy định",
+              "Bạn tự kiểm tra máy và thỏa thuận thanh toán, giao hàng với người bán"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nếu không tự kiểm tra được laptop, hãy chọn cửa hàng có thời hạn đổi máy ghi bằng văn bản thay vì bất kỳ sàn rao vặt nào, kể cả sàn của chúng tôi. [CellphoneS](/sellers/cmt78nvif0000gpq48kvzmxjw) cũng là đối tác chính thức của eno.vn; việc mua hàng được hoàn tất trên trang web riêng của họ."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn sẵn sàng gặp người bán và tự kiểm tra theo các bước dưới đây, hãy xem [laptop và đồ điện tử khác trên eno.vn](/c/electronics). Bài [so sánh các cửa hàng đồ điện tử cũ](/huong-dan/mua-dien-thoai-laptop-cu-o-dau-uy-tin) giới thiệu thêm nhiều nơi."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Yêu cầu ghi rõ bảo hành cho đúng máy bạn mua",
+          "text": "Các trang của cùng một cửa hàng có thể ghi không khớp nhau. [Trang chung về Lenovo cũ của CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo.html) ghi 12 tháng, còn [một trang IdeaPad](https://cellphones.com.vn/laptop-lenovo-ideapad-slim-5i-15ial7-82sf005hvn-cu-dep.html) ghi 6 tháng. Hãy yêu cầu ghi trên biên nhận thời hạn bảo hành, thời hạn đổi máy và chế độ bảo hành pin."
+        }
+      ]
+    },
+    {
+      "id": "what-to-check-before-you-pay",
+      "title": "Cần kiểm tra gì trước khi trả tiền mua laptop Lenovo cũ?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra khóa mật khẩu, số sê-ri, pin và cấu hình chính xác, theo đúng thứ tự đó. Mục đầu tiên có thể khiến chiếc máy không đáng mua dù giá nào đi nữa."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Loại trừ mật khẩu BIOS",
+              "text": "Yêu cầu người bán khởi động lại máy và mở menu cài đặt BIOS trước mặt bạn. Nếu máy đòi mật khẩu supervisor mà không ai biết, hãy bỏ qua. [Hướng dẫn sử dụng của Lenovo](https://download.lenovo.com/manual/thinkpad_t14g5_t16g3_p14sg5/ug/html_en/en/What_to_do_if_you_forget_your_supervisor_password.html) cho biết không có quy trình dịch vụ nào gỡ được: phải thay bo mạch chủ, và bạn trả tiền linh kiện lẫn công thay."
+            },
+            {
+              "title": "Tra số sê-ri",
+              "text": "Đối chiếu nhãn dưới đáy máy với số hiển thị trong ứng dụng Vantage của Lenovo. Sau đó nhập số này tại pcsupport.lenovo.com/warrantylookup, địa chỉ được nêu trong [hướng dẫn sử dụng của Lenovo](https://download.lenovo.com/manual/thinkpad_x9_15/user_guide/en/Call_Lenovo.html). Nếu hai số khác nhau, hãy hỏi rõ lý do trước khi đi tiếp."
+            },
+            {
+              "title": "Đọc báo cáo pin",
+              "text": "Mở Command Prompt bằng quyền quản trị viên, gõ powercfg /batteryreport rồi mở tệp được lưu ra. Lấy dung lượng sạc đầy chia cho dung lượng thiết kế. Trong [ví dụ của PCWorld](https://www.pcworld.com/article/3303356/windows-has-a-hidden-report-that-shows-how-your-battery-has-aged.html), 40.000 trên 50.000 mWh nghĩa là pin còn 80%."
+            },
+            {
+              "title": "Đối chiếu tin rao với máy thật",
+              "text": "Trong phần cài đặt của Windows, mở trang \"About\" để kiểm tra chip và RAM. Kiểm tra cả dung lượng ổ cứng và độ phân giải màn hình. Với máy chơi game, hãy xác nhận đúng tên đầy đủ của chip đồ họa: Legion 5 được bán với nhiều loại, từ GTX 1650 trở lên."
+            },
+            {
+              "title": "Dùng thử 20 phút",
+              "text": "Gõ thử mọi phím, di núm trỏ màu đỏ trên ThinkPad, thử từng cổng kết nối, camera, loa và Wi-Fi. Mở và đóng bản lề thật chậm. Với Legion hoặc LOQ, hãy chạy một trò chơi hay video nặng và nghe tiếng quạt."
+            },
+            {
+              "title": "Thử xong mới trả tiền",
+              "text": "Đừng gửi tiền cọc để giữ chiếc laptop bạn chưa xem. Bài [cách kiểm tra người bán trước khi trả tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien) giải thích những gì cần tra cứu trước."
+            }
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Laptop cũ có còn được Lenovo bảo hành không?"
+        },
+        {
+          "type": "p",
+          "text": "Đôi khi còn, nhưng đừng trông chờ vào điều đó. [ICT Sài Gòn](https://ictsaigon.com.vn/laptop-lenovo-cu) cho biết máy cũ của họ thường đã hết bảo hành của hãng. [CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo/loq.html) cho biết máy ghi \"đã kích hoạt\" có thể vẫn còn thời hạn. Số sê-ri cho biết ngày hết hạn, và bài [so sánh bảo hành laptop theo hãng](/huong-dan/bao-hanh-apple-tai-viet-nam-va-cac-hang-dien-thoai-laptop) của chúng tôi giải thích thêm."
+        }
+      ]
+    },
+    {
+      "id": "what-this-guide-does-not-cover",
+      "title": "Những gì bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Giá trung bình thị trường. Chúng tôi không tìm thấy mức trung bình nào được công bố, nên mọi con số ở đây là giá rao của một người bán trong một ngày.",
+            "Địa chỉ cửa hàng tại Hà Nội và Đà Nẵng. Tin rao trên Chợ Tốt có người bán ở cả hai thành phố; hãy hỏi từng người về địa chỉ và bảo hành.",
+            "Giá cửa hàng thu mua laptop cũ của bạn. Xem bài [thanh lý đồ cũ tại Việt Nam](/huong-dan/thanh-ly-do-cu).",
+            "MacBook cũ, đã có [bài giá riêng theo từng mẫu](/huong-dan/macbook-cu)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Có mua trả góp laptop Lenovo cũ được không?",
+      "a": "Được, với một số mẫu. Trong tháng 12 năm 2026, CellphoneS hiển thị gói trả góp 0% trên nhiều tin IdeaPad cũ, còn Thế Giới Di Động cho biết gói 0% của họ chỉ áp dụng cho một số laptop cũ nhất định. Trước khi đồng ý, hãy hỏi cửa hàng cần giấy tờ gì và có cộng thêm phí nào không."
+    },
+    {
+      "q": "Đổi ý thì có trả lại laptop Lenovo cũ được không?",
+      "a": "Đừng mặc định là được. Thời hạn đổi máy mà CellphoneS và ICT Sài Gòn công bố áp dụng cho lỗi phần cứng, không phải cho trường hợp đổi ý. Tính đến tháng 12 năm 2026, Thế Giới Di Động chỉ hoàn tiền trong tháng đầu khi lỗi thuộc về nhà sản xuất, và giữ lại 10% giá trị hóa đơn. Từ tháng thứ hai, họ không nhận trả hàng."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Windows 11, version 25H2 supported Intel processors",
+      "publisher": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-25h2-supported-intel-processors"
+    },
+    {
+      "title": "Windows 10 support has ended on October 14, 2025",
+      "publisher": "Microsoft",
+      "url": "https://support.microsoft.com/en-us/windows/windows-10-support-has-ended-on-october-14-2025-2ca8b313-1946-43d3-b55c-2b95b107f281"
+    },
+    {
+      "title": "What to do if you forget your supervisor password",
+      "publisher": "Lenovo",
+      "url": "https://download.lenovo.com/manual/thinkpad_t14g5_t16g3_p14sg5/ug/html_en/en/What_to_do_if_you_forget_your_supervisor_password.html"
+    },
+    {
+      "title": "ThinkPad X9-15 Gen 1 User Guide: Call Lenovo",
+      "publisher": "Lenovo",
+      "url": "https://download.lenovo.com/manual/thinkpad_x9_15/user_guide/en/Call_Lenovo.html"
+    },
+    {
+      "title": "ThinkPad T14 Gen 1 (Intel) specifications",
+      "publisher": "Lenovo",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14_Gen_1_Intel/ThinkPad_T14_Gen_1_Intel_Spec.html"
+    },
+    {
+      "title": "ThinkPad T14s Gen 1 (Intel) specifications",
+      "publisher": "Lenovo",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_T14s_Gen_1_Intel/ThinkPad_T14s_Gen_1_Intel_Spec.html"
+    },
+    {
+      "title": "ThinkPad X1 Carbon Gen 8 specifications",
+      "publisher": "Lenovo",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/ThinkPad/ThinkPad_X1_Carbon_Gen_8/ThinkPad_X1_Carbon_Gen_8_Spec.html"
+    },
+    {
+      "title": "Used Lenovo laptops",
+      "publisher": "ICT Sài Gòn",
+      "url": "https://ictsaigon.com.vn/laptop-lenovo-cu"
+    },
+    {
+      "title": "ThinkPad laptops",
+      "publisher": "Laptops.vn",
+      "url": "https://laptops.vn/thinkpad/"
+    },
+    {
+      "title": "Used and returned Lenovo laptops",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/may-doi-tra/laptop-lenovo"
+    },
+    {
+      "title": "Used Lenovo laptops",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/laptop/lenovo.html"
+    },
+    {
+      "title": "Used Lenovo IdeaPad",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/laptop/lenovo/ideapad.html"
+    },
+    {
+      "title": "Used Lenovo LOQ",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/hang-cu/laptop/lenovo/loq.html"
+    },
+    {
+      "title": "Lenovo IdeaPad Slim 5i 15IAL7 82SF005HVN, used, good condition",
+      "publisher": "CellphoneS",
+      "url": "https://cellphones.com.vn/laptop-lenovo-ideapad-slim-5i-15ial7-82sf005hvn-cu-dep.html"
+    },
+    {
+      "title": "Used Lenovo Legion",
+      "publisher": "Laptop Titan",
+      "url": "https://laptoptitan.vn/lenovo-legion/"
+    },
+    {
+      "title": "Lenovo ThinkPad X1 Carbon listings",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/tags/mua-ban-laptop/laptop-lenovo-thinkpad-x1-carbon"
+    },
+    {
+      "title": "Used Lenovo Legion 5 listings in Ho Chi Minh City",
+      "publisher": "Chợ Tốt",
+      "url": "https://www.chotot.com/mua-ban-laptop-lenovo-legion-5-gia-tu-15-trieu-den-20-trieu-tp-ho-chi-minh-sfyhnY8XeyRTTu"
+    },
+    {
+      "title": "Windows has a hidden report that shows how your battery has aged",
+      "publisher": "PCWorld",
+      "url": "https://www.pcworld.com/article/3303356/windows-has-a-hidden-report-that-shows-how-your-battery-has-aged.html"
+    }
+  ],
+  "related": [],
+  "lastChecked": "2026-12-29",
+  "images": {
+    "hero": {
+      "id": "1e0033e115da8c7b99a011af9459c5702223c7f5cb4d3ea9186a889fb319b0b4",
+      "w": 1672,
+      "h": 941,
+      "alt": "Ba chiếc laptop minh họa với màn hình trừu tượng đặt cạnh một kính lúp và một chậu cây.",
+      "caption": "Chọn laptop cũ cho việc văn phòng, chơi game hay dùng ở nhà."
+    },
+    "figures": [
+      {
+        "id": "1bc43a9cc7ec91db92519f867b5127f42d9231aca1721c751b2f1c5651b26888",
+        "w": 1448,
+        "h": 1086,
+        "after": "what-to-check-before-you-pay",
+        "alt": "Một chiếc laptop minh họa được bao quanh bởi các biểu tượng pin, kính lúp, bàn phím và đầu cắm cáp.",
+        "caption": "Kiểm tra laptop cũ trước khi trả tiền."
+      }
+    ]
+  }
+}

@@ -1,0 +1,630 @@
+{
+  "slug": "phong-tro-cho-thue",
+  "title": "Phòng trọ cho thuê ở Việt Nam: giá, phí và hợp đồng",
+  "description": "Giá phòng trọ cho thuê theo thành phố và theo quận ở TP. Hồ Chí Minh, tiền điện, nước tính thêm, quy định đặt cọc và những điều hợp đồng thuê phòng phải có.",
+  "h1": "Phòng trọ cho thuê ở Việt Nam: giá bao nhiêu, phải trả thêm gì và ký thế nào cho an toàn",
+  "eyebrow": "Thuê phòng trọ",
+  "intro": "Phòng trọ cho thuê ở Việt Nam rẻ nhất tại các quận ngoại thành và đắt nhất ở trung tâm, tiền cọc bằng một đến hai tháng tiền thuê, điện nước tính thêm, theo trang tin đăng Phongtro123 vào tháng 12 năm 2026. Giá trên tin đăng hiếm khi là toàn bộ số tiền phải trả: điện, nước, gửi xe và phí dịch vụ thường tính riêng. Dưới đây là giá thuê theo thành phố, quận và loại phòng, mức trần pháp luật đặt ra cho tiền điện và những điều cần ghi vào hợp đồng.",
+  "keyPoints": [
+    "Tại TP. Hồ Chí Minh, phòng có gác ở khu cận trung tâm có giá khoảng {{vnd:2500000-4500000}} mỗi tháng, theo [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), tính đến tháng 12 năm 2026.",
+    "Chủ trọ bán lại điện không được thu tổng cộng nhiều hơn số tiền trên hóa đơn hằng tháng của công ty điện lực, theo [Cổng chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/quy-dinh-gia-ban-le-dien-sinh-hoat-119251209090437888.htm).",
+    "Từ ngày 25 tháng 5 năm 2026, thu tiền điện sinh hoạt của người thuê cao hơn quy định bị phạt {{vnd:20000000-30000000}}, theo Nghị định 133/2026, dẫn theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html).",
+    "Hợp đồng phải được lập thành văn bản, theo [Điều 163 Luật Nhà ở 2023](https://hethongphapluat.com/luat-nha-o-2023/dieu-163). Hãy xem phòng trước khi đặt bất kỳ khoản cọc nào.",
+    "Công dân Việt Nam ở ngoài xã nơi mình đăng ký hộ khẩu từ 30 ngày trở lên phải đăng ký tạm trú. Trước khi trả tiền, hãy hỏi chủ trọ có cung cấp giấy tờ hay không."
+  ],
+  "sections": [
+    {
+      "id": "room-prices-by-city",
+      "title": "Giá phòng trọ cho thuê ở Việt Nam là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn phòng có giá vài triệu đồng mỗi tháng, và TP. Hồ Chí Minh có mức trần cao nhất trong năm thành phố dưới đây. Phòng trọ thường là một phòng trong nhà dân hoặc trong dãy trọ xây riêng để cho thuê, do chủ nhà hoặc người quản lý cho thuê theo tháng."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê phòng theo thành phố, mỗi tháng. Nguồn: [Mogi](https://mogi.vn/thue-phong-tro-nha-tro), tính đến tháng 12 năm 2026. Đây là khoảng giá tham khảo của một trang tin đăng, không phải số liệu thống kê chính thức.",
+          "headers": [
+            "Thành phố",
+            "Giá thuê phòng mỗi tháng"
+          ],
+          "rows": [
+            [
+              "TP. Hồ Chí Minh",
+              "{{vnd:2000000-10000000}}"
+            ],
+            [
+              "Hà Nội",
+              "{{vnd:1800000-8000000}}"
+            ],
+            [
+              "Đà Nẵng",
+              "{{vnd:1500000-6000000}}"
+            ],
+            [
+              "Hải Phòng",
+              "{{vnd:1200000-5500000}}"
+            ],
+            [
+              "Cần Thơ",
+              "{{vnd:500000-5000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Gần các trường đại học, khoảng giá hẹp hơn: {{vnd:2500000-4500000}} ở TP. Hồ Chí Minh và {{vnd:2000000-4000000}} ở Hà Nội, theo [trang phòng trọ sinh viên của Mogi](https://mogi.vn/tag/phong-tro-nha-tro-sinh-vien), tính đến tháng 12 năm 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Mỗi loại phòng có giá bao nhiêu?"
+        },
+        {
+          "type": "p",
+          "text": "Ở TP. Hồ Chí Minh, giá tăng vọt khi bạn chuyển từ phòng có gác sang phòng studio đầy đủ nội thất."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê tại TP. Hồ Chí Minh theo loại phòng, mỗi tháng. Nguồn: [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), tính đến tháng 12 năm 2026.",
+          "headers": [
+            "Loại phòng",
+            "Giá thuê mỗi tháng",
+            "Phù hợp với ai"
+          ],
+          "rows": [
+            [
+              "Giường ký túc xá, hoặc phòng nhỏ ở quận ngoại thành",
+              "{{vnd:1500000-2500000}}",
+              "Người có ngân sách thấp nhất, chấp nhận kém riêng tư hơn hoặc đi lại xa hơn"
+            ],
+            [
+              "Phòng tầm trung có gác, khu cận trung tâm",
+              "{{vnd:2500000-4500000}}",
+              "Một người, hoặc hai người ở ghép"
+            ],
+            [
+              "Phòng studio hoặc căn hộ dịch vụ đầy đủ nội thất, khu trung tâm",
+              "{{vnd:4500000-8000000}}",
+              "Người muốn dọn vào ở ngay mà không phải mua đồ đạc"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Theo diện tích, cũng trang này đưa ra mức {{vnd:1000000-3000000}} cho phòng 10–15 m², {{vnd:3000000-5000000}} cho phòng 15–20 m² và {{vnd:5000000-10000000}} cho phòng từ 20 m² trở lên. Lần nào hỏi thuê cũng nên hỏi diện tích sàn, vì tin đăng phòng có gác có thể tính cả diện tích gác."
+        }
+      ]
+    },
+    {
+      "id": "ho-chi-minh-city-districts",
+      "title": "Quận nào ở TP. Hồ Chí Minh có phòng trọ rẻ hơn?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hóc Môn, Quận 12 và Bình Tân nằm trong số các khu rẻ hơn, còn Quận 1 và Quận 3 đắt nhất. Hai trang dưới đây đưa số khác nhau ở một số quận, nên hãy coi đó là khoảng để đối chiếu. Nếu một tin đăng thấp hơn nhiều so với cả hai khoảng giá, hãy hỏi lý do."
+        },
+        {
+          "type": "table",
+          "caption": "Giá chào thuê phòng theo tên quận cũ, mỗi tháng. Nguồn: bảng giá tháng 12 năm 2026 của [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), và [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh), xem ngày 29 tháng 12 năm 2026.",
+          "headers": [
+            "Quận",
+            "Phongtro123",
+            "Muaban.net"
+          ],
+          "rows": [
+            [
+              "Quận 1",
+              "{{vnd:3200000-10500000}}",
+              "{{vnd:5000000-12000000}}"
+            ],
+            [
+              "Quận 3",
+              "{{vnd:2700000-8500000}}",
+              "{{vnd:5000000-12000000}}"
+            ],
+            [
+              "Quận 5",
+              "{{vnd:2400000-7500000}}",
+              "{{vnd:4000000-8500000}}"
+            ],
+            [
+              "Quận 10",
+              "{{vnd:2400000-6600000}}",
+              "{{vnd:4000000-8500000}}"
+            ],
+            [
+              "Phú Nhuận",
+              "{{vnd:2300000-6600000}}",
+              "{{vnd:4500000-8000000}}"
+            ],
+            [
+              "Bình Thạnh",
+              "{{vnd:2600000-6900000}}",
+              "{{vnd:3500000-7500000}}"
+            ],
+            [
+              "Quận 7",
+              "{{vnd:2000000-7700000}}",
+              "{{vnd:3500000-7000000}}"
+            ],
+            [
+              "Tân Bình",
+              "{{vnd:2100000-6000000}}",
+              "{{vnd:3500000-7000000}}"
+            ],
+            [
+              "Quận 4",
+              "{{vnd:2500000-5900000}}",
+              "{{vnd:3000000-6000000}}"
+            ],
+            [
+              "Gò Vấp",
+              "{{vnd:2100000-6700000}}",
+              "{{vnd:2500000-5500000}}"
+            ],
+            [
+              "Tân Phú",
+              "{{vnd:1700000-6700000}}",
+              "{{vnd:2500000-5500000}}"
+            ],
+            [
+              "Thủ Đức",
+              "{{vnd:1500000-7300000}}",
+              "{{vnd:2500000-6500000}}"
+            ],
+            [
+              "Bình Tân",
+              "{{vnd:2200000-6300000}}",
+              "{{vnd:2000000-4500000}}"
+            ],
+            [
+              "Quận 12",
+              "{{vnd:1500000-5500000}}",
+              "{{vnd:2000000-4500000}}"
+            ],
+            [
+              "Hóc Môn",
+              "{{vnd:1300000-4300000}}",
+              "{{vnd:1500000-3000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng vẫn dùng các tên quận này, nhưng địa chỉ chính thức đã dùng tên phường mới từ tháng 7 năm 2025. Khi hẹn xem phòng, hãy hỏi cả hai. Để biết từng khu vực ra sao, xem [các quận ở TP. Hồ Chí Minh](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau)."
+        }
+      ]
+    },
+    {
+      "id": "hanoi-and-da-nang",
+      "title": "Giá phòng trọ ở Hà Nội và Đà Nẵng là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ở Hà Nội, các phường trung tâm đắt hơn Long Biên hay Kiến Hưng. Ở Đà Nẵng, Hải Châu đắt nhất trong các phường được liệt kê."
+        },
+        {
+          "type": "table",
+          "caption": "Giá thuê phòng tham khảo theo phường mới, mỗi tháng. Nguồn: trang [Hà Nội](https://mogi.vn/ha-noi/thue-phong-tro-nha-tro) và [Đà Nẵng](https://mogi.vn/da-nang/thue-phong-tro-nha-tro) của Mogi, tính đến tháng 12 năm 2026. Mogi cho biết giá thực tế có thể chênh 10–15%.",
+          "headers": [
+            "Thành phố",
+            "Phường",
+            "Giá thuê phòng mỗi tháng"
+          ],
+          "rows": [
+            [
+              "Hà Nội",
+              "Hoàn Kiếm",
+              "{{vnd:4000000-6500000}}"
+            ],
+            [
+              "Hà Nội",
+              "Ba Đình",
+              "{{vnd:3500000-6000000}}"
+            ],
+            [
+              "Hà Nội",
+              "Cầu Giấy",
+              "{{vnd:3000000-5500000}}"
+            ],
+            [
+              "Hà Nội",
+              "Thanh Xuân",
+              "{{vnd:2500000-5000000}}"
+            ],
+            [
+              "Hà Nội",
+              "Long Biên",
+              "{{vnd:2000000-4000000}}"
+            ],
+            [
+              "Hà Nội",
+              "Kiến Hưng",
+              "{{vnd:2000000-3800000}}"
+            ],
+            [
+              "Đà Nẵng",
+              "Hải Châu",
+              "{{vnd:1500000-3500000}}"
+            ],
+            [
+              "Đà Nẵng",
+              "Ngũ Hành Sơn",
+              "{{vnd:1200000-3000000}}"
+            ],
+            [
+              "Đà Nẵng",
+              "Cẩm Lệ",
+              "{{vnd:900000-2500000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Hãy kiểm tra ngày đăng của từng tin ở Đà Nẵng. Khi chúng tôi xem trang của Mogi ngày 29 tháng 12 năm 2026, trang vẫn còn hiển thị một số tin đăng từ năm 2025."
+        }
+      ]
+    },
+    {
+      "id": "bills-on-top",
+      "title": "Ngoài tiền phòng, bạn còn phải trả những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn sẽ phải trả riêng tiền điện, nước, internet, gửi xe và phí dịch vụ. Điện là khoản cần kiểm tra đầu tiên, vì pháp luật giới hạn số tiền chủ trọ được thu."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Điện:** một số chủ trọ ở TP. Hồ Chí Minh thu giá cố định {{vnd:3800-4000}} mỗi kWh, số khác thu {{vnd:4500-5000}}, theo [Znews](https://znews.vn/so-cong-thuong-tphcm-noi-gi-ve-gia-dien-nha-tro-5000-dongkwh-post1651510.html), tính đến tháng 5 năm 2026.",
+            "**Nước:** khoảng {{vnd:15000-25000}} mỗi m³ nếu có đồng hồ, hoặc {{vnd:80000-100000}} mỗi người một tháng nếu không có, theo [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), tính đến tháng 12 năm 2026.",
+            "**Gửi xe:** mỗi nơi một khác. Ngày 29 tháng 12 năm 2026, một tin đăng ở Bình Tân trên [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh) thu {{vnd:100000}} mỗi xe, trong khi một số phòng khác đã gồm phí này.",
+            "**Phí dịch vụ và internet:** chúng tôi không tìm thấy mức giá chuẩn. Hãy hỏi số tiền và phí đó gồm những gì."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Thu tiền điện theo giá cố định có đúng luật không?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ đúng nếu tổng số tiền thu không vượt quá hóa đơn. Khi người thuê không có hợp đồng mua điện riêng, tổng số tiền chủ trọ thu không được vượt quá hóa đơn tiền điện hằng tháng, theo [Cổng chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/quy-dinh-gia-ban-le-dien-sinh-hoat-119251209090437888.htm). Tiền điện cho máy bơm, đèn hành lang và camera phải thu thành khoản phí riêng có thỏa thuận, Sở Công Thương thành phố trả lời [Znews](https://znews.vn/so-cong-thuong-tphcm-noi-gi-ve-gia-dien-nha-tro-5000-dongkwh-post1651510.html) hồi tháng 5 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Số người chủ trọ kê khai sẽ làm thay đổi tiền điện. Với sinh viên và người lao động thuê chung một dãy, cứ bốn người thuê được tính là một hộ, nên mỗi người được hưởng một phần tư định mức của từng bậc giá. Một gia đình thuê ở cùng nhau được tính là một hộ. Nếu thời hạn thuê dưới 12 tháng và chủ trọ không kê khai được đầy đủ số người, toàn bộ điện được tính theo giá bậc 2."
+        },
+        {
+          "type": "table",
+          "caption": "Chúng tôi tính cho một phòng dùng 100 kWh mỗi tháng, chưa gồm VAT, theo biểu giá áp dụng từ ngày 1 tháng 11 năm 2026 do [Tổng công ty Điện lực miền Nam EVN](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054) công bố.",
+          "headers": [
+            "Cách tính tiền điện",
+            "Tiền cho 100 kWh"
+          ],
+          "rows": [
+            [
+              "Giá bậc thang chính thức, kê khai một người",
+              "{{vnd:249450}}"
+            ],
+            [
+              "Giá bậc thang chính thức, kê khai hai người",
+              "{{vnd:209500}}"
+            ],
+            [
+              "Tính toàn bộ theo bậc 2, {{vnd:2289}} mỗi kWh",
+              "{{vnd:228900}}"
+            ],
+            [
+              "Chủ trọ thu giá cố định {{vnd:4000}} mỗi kWh",
+              "{{vnd:400000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Để tự tính tiền điện của mình, hãy xem [cách tính tiền điện phòng trọ](/huong-dan/cach-tinh-tien-dien-phong-tro)."
+        }
+      ]
+    },
+    {
+      "id": "where-to-look",
+      "title": "Tìm phòng trọ cho thuê ở đâu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Nếu cần phòng cơ bản, hãy bắt đầu với các trang phòng trọ Việt Nam. Nếu tìm phòng studio hoặc căn hộ, hãy xem thêm eno.vn. Giá thuê trên tất cả các trang này đều là giá chào."
+        },
+        {
+          "type": "table",
+          "caption": "Nơi tìm phòng. Giá thuê lấy từ trang của chính từng nơi, xem ngày 29 tháng 12 năm 2026. Dòng eno.vn là trang của chính chúng tôi.",
+          "headers": [
+            "Trang",
+            "Giá thuê hiển thị",
+            "Phù hợp nhất để",
+            "Điều cần lưu ý"
+          ],
+          "rows": [
+            [
+              "[Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh)",
+              "{{vnd:1300000-10500000}} tại các quận ở TP. Hồ Chí Minh",
+              "Tìm phòng cơ bản và giường ký túc xá",
+              "Khoảng giá theo quận rất rộng, nên so thêm theo loại phòng và diện tích"
+            ],
+            [
+              "[Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh)",
+              "{{vnd:1500000-12000000}} tại các quận ở TP. Hồ Chí Minh",
+              "So sánh khu trung tâm với vùng ven",
+              "Điều kiện gửi xe và internet khác nhau tùy tin đăng"
+            ],
+            [
+              "[Mogi](https://mogi.vn/thue-phong-tro-nha-tro)",
+              "{{vnd:500000-10000000}} tại năm thành phố",
+              "So sánh các thành phố và phường mới trước khi chọn khu vực",
+              "Một số tin đã cũ, nên kiểm tra ngày đăng"
+            ],
+            [
+              "[Nhà cho thuê trên eno.vn](/c/rentals)",
+              "Do từng chủ nhà, môi giới hoặc đối tác đặt giá",
+              "Đọc tin đăng bằng tiếng Anh và nhắn tin cho người đăng qua khung chat",
+              "Hầu hết nhà ở TP. Hồ Chí Minh, một số ít ở Hà Nội và Đà Nẵng"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Nha Tot và Batdongsan.com.vn cũng có tin cho thuê phòng. Chúng tôi không đưa số liệu của hai trang này vì không đọc trang của họ khi viết bài. Các nhóm Facebook là một kênh phổ biến khác, nên hãy áp dụng các bước kiểm tra dưới đây trước khi chuyển tiền cho bất kỳ ai."
+        },
+        {
+          "type": "p",
+          "text": "Nếu ngân sách đủ cho một căn hộ khép kín, [Saigon Cribs](/saigoncribs), đối tác chính thức của eno.vn, có đăng căn hộ và nhà ở TP. Hồ Chí Minh. Nếu muốn ở chung để chia tiền nhà, xem [tìm người ở ghép hoặc phòng trong nhà ở chung](/huong-dan/tim-nguoi-o-ghep-thue-phong-tro-tphcm)."
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent-a-room",
+      "title": "Kiểm tra phòng thế nào trước khi đặt cọc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xem phòng, có mọi khoản phí bằng văn bản, rồi mới trả tiền. [Mogi](https://mogi.vn/thue-phong-tro-nha-tro) cảnh báo việc bị người chưa từng gặp yêu cầu chuyển khoản online là chiêu lừa đảo phổ biến."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Hỏi tổng chi phí hằng tháng",
+              "text": "Nhắn hỏi trước khi đến. Hỏi giá thuê, giá điện mỗi kWh, tiền nước, gửi xe, internet, phí dịch vụ và tiền cọc."
+            },
+            {
+              "title": "Đến xem tận nơi",
+              "text": "Thử vòi nước, ổ điện, khóa cửa và sóng điện thoại. Tìm vết nước trên tường và hỏi hàng xóm xem hẻm có bị ngập không."
+            },
+            {
+              "title": "Đi thử lối thoát ra ngoài",
+              "text": "Đi từ phòng ra đến lối thoát. Quyết định 23/2026 của TP. Hồ Chí Minh yêu cầu mọi phòng phải thông với lối thoát nạn và có ít nhất 4 m² diện tích sàn mỗi người, theo [Thị trường Tài chính Tiền tệ](https://thitruongtaichinhtiente.vn/tp-ho-chi-minh-ban-hanh-quy-dinh-moi-cho-nguoi-di-thue-nha-tro-82594.html). Quyết định này không áp dụng cho nơi có dưới 20 phòng và tòa nhà từ 7 tầng trở lên, nên với nhà nhỏ, bạn hãy tự kiểm tra lối thoát."
+            },
+            {
+              "title": "Kiểm tra ai là người cho thuê",
+              "text": "Yêu cầu giấy tờ chứng minh người đó sở hữu phòng hoặc được ủy quyền cho thuê. Tên trên hợp đồng phải trùng khớp."
+            },
+            {
+              "title": "Ghi lại hiện trạng ban đầu",
+              "text": "Chụp ảnh các hư hỏng có sẵn và cả hai đồng hồ điện, nước, rồi gửi ảnh cho chủ trọ ngay trong ngày."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Đừng trả tiền giữ chỗ cho phòng chưa xem",
+          "text": "Giá thấp và bị thúc ép chuyển tiền ngay hôm nay là lý do để dừng lại. Xem [tin cho thuê giả và lừa đảo tiền cọc](/huong-dan/lua-dao-thue-nha-dat-coc-cach-phong-tranh)."
+        }
+      ]
+    },
+    {
+      "id": "room-rental-contract",
+      "title": "Hợp đồng thuê phòng trọ cần có những gì?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hợp đồng cho thuê phòng trọ phải được lập thành văn bản và ghi rõ hai bên, phòng cho thuê, giá, phương thức thanh toán và thời hạn thuê, theo [Điều 163 Luật Nhà ở 2023](https://hethongphapluat.com/luat-nha-o-2023/dieu-163). Hợp đồng cũng phải nêu quyền và nghĩa vụ của mỗi bên, ngày có hiệu lực, ngày ký và có chữ ký của cả hai."
+        },
+        {
+          "type": "p",
+          "text": "Danh sách trong luật là quy định chung. Với phòng trọ, hãy bổ sung các điểm sau:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Giá điện và nước, chỉ số đồng hồ ban đầu, và từng khoản phí thêm kèm số tiền.",
+            "Tiền cọc, ngày hoàn trả và những khoản có thể bị khấu trừ.",
+            "Phải báo trước bao lâu khi muốn dọn đi hoặc thay đổi giá thuê.",
+            "Ai sửa chữa cái gì, và trong thời gian bao lâu.",
+            "Số người được ở, cùng quy định về khách, thú nuôi và giờ đóng cửa.",
+            "Cam kết của chủ trọ cung cấp giấy tờ để đăng ký địa chỉ chỗ ở."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Bạn có thể chép lại câu chữ từ [mẫu hợp đồng thuê phòng trọ song ngữ](/huong-dan/hop-dong-thue-phong-tro) của chúng tôi. Hãy giữ một bản đã ký."
+        },
+        {
+          "type": "h3",
+          "text": "Tiền cọc bao nhiêu, và khi nào bạn bị mất cọc?"
+        },
+        {
+          "type": "p",
+          "text": "Thông thường tiền cọc bằng một đến hai tháng tiền thuê, và phòng giá rẻ thường yêu cầu một tháng, theo [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), tính đến tháng 12 năm 2026. Theo [Điều 328 Bộ luật Dân sự](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-328), nếu hợp đồng được thực hiện thì tiền cọc được trả lại hoặc được trừ vào khoản bạn phải trả."
+        },
+        {
+          "type": "p",
+          "text": "Nếu bạn từ chối ký hoặc thực hiện hợp đồng, chủ trọ được giữ tiền cọc. Nếu chủ trọ từ chối, họ phải trả lại tiền cọc kèm một khoản tương đương, trừ khi hai bên có thỏa thuận khác. Để biết cách lấy lại cọc, xem [tiền cọc thuê nhà ở Việt Nam](/rental-deposit-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "temporary-residence",
+      "title": "Bạn có phải đăng ký tạm trú không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Có, nếu bạn là công dân Việt Nam ở ngoài xã, phường nơi mình đăng ký hộ khẩu từ 30 ngày trở lên, theo [Điều 27 của luật quy định việc đăng ký tạm trú](https://english.luatvietnam.vn/law-on-residence-2020-no-68-2020-qh14-195560-doc1.html). Đăng ký có thời hạn tối đa 2 năm và được gia hạn."
+        },
+        {
+          "type": "p",
+          "text": "Nộp tờ khai mẫu CT01 và giấy tờ chứng minh chỗ ở hợp pháp cho công an cấp xã, hoặc nộp trực tuyến. Kết quả có sau 3 ngày làm việc, theo [Bộ Công an](https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26356). Xem các bước tại [đăng ký tạm trú cho người thuê nhà](/huong-dan/dang-ky-tam-tru-cho-nguoi-thue-nha)."
+        },
+        {
+          "type": "p",
+          "text": "Không đăng ký đúng quy định, cá nhân có thể bị cảnh cáo hoặc phạt {{vnd:500000-1000000}}, theo Nghị định 282/2025, có hiệu lực từ ngày 15 tháng 12 năm 2025, dẫn theo [LuatVietnam](https://luatvietnam.vn/hanh-chinh/huong-dan-dang-ky-tam-tru-tren-vneid-de-tranh-bi-phat-tien-tu-15-12-2025-570-105675-article.html). Thủ tục với người thuê là người nước ngoài thì khác: xem [khai báo tạm trú cho người nước ngoài](/huong-dan/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những nội dung bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Giá thuê căn hộ:** xem [giá thuê căn hộ theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan).",
+            "**Biểu giá nước chính thức:** xem [giá nước sinh hoạt tại TP. Hồ Chí Minh](/huong-dan/gia-nuoc-sinh-hoat-tp-hcm-2026).",
+            "**Một dãy trọ cụ thể có đạt quy định phòng cháy hay không:** hãy hỏi Ủy ban nhân dân phường.",
+            "**Tranh chấp tiền cọc đang diễn ra:** luật sư có thể tư vấn dựa trên hợp đồng của bạn."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Chủ trọ có được buộc tôi dọn đi trước khi hết hợp đồng không?",
+      "a": "Chủ trọ chỉ được chấm dứt sớm hợp đồng thuê phòng theo các căn cứ nêu tại Điều 172 Luật Nhà ở 2023. Trong đó có việc không trả tiền thuê từ ba tháng trở lên mà không có lý do đã thỏa thuận, sử dụng phòng sai mục đích và cho thuê lại khi chưa được đồng ý. Chủ trọ phải báo trước ít nhất 30 ngày, trừ khi hai bên có thỏa thuận khác."
+    },
+    {
+      "q": "Chủ trọ tăng giá thuê thì tôi có được trả phòng sớm không?",
+      "a": "Bạn được chấm dứt sớm hợp đồng thuê phòng nếu mức tăng giá thuê bất hợp lý hoặc không được báo trước như đã thỏa thuận, theo Điều 172 Luật Nhà ở 2023. Điều luật này cũng áp dụng khi chủ trọ không sửa chữa hư hỏng nặng. Hãy báo trước ít nhất 30 ngày, trừ khi hợp đồng quy định khác."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Household electricity tariff from 1 November 2026",
+      "publisher": "EVN Southern Power Corporation",
+      "url": "https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054"
+    },
+    {
+      "title": "Rules on household retail electricity prices, including tenants",
+      "publisher": "Government policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-gia-ban-le-dien-sinh-hoat-119251209090437888.htm"
+    },
+    {
+      "title": "Temporary residence registration procedure",
+      "publisher": "Ministry of Public Security",
+      "url": "https://dichvucong.bocongan.gov.vn/bocongan/bothutuc/tthc?matt=26356"
+    },
+    {
+      "title": "Law on Residence 2020, No. 68/2020/QH14",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/law-on-residence-2020-no-68-2020-qh14-195560-doc1.html"
+    },
+    {
+      "title": "Housing Law 2023, Article 163: housing contracts",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-163"
+    },
+    {
+      "title": "Housing Law 2023, Article 172: ending a lease early",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2023/dieu-172"
+    },
+    {
+      "title": "Civil Code 2015, Article 328: deposits",
+      "publisher": "Hệ thống pháp luật",
+      "url": "https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-328"
+    },
+    {
+      "title": "Fines for landlords who overcharge for electricity from 25 May 2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html"
+    },
+    {
+      "title": "Registering temporary residence online, and the fines from 15 December 2025",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/hanh-chinh/huong-dan-dang-ky-tam-tru-tren-vneid-de-tranh-bi-phat-tien-tu-15-12-2025-570-105675-article.html"
+    },
+    {
+      "title": "Ho Chi Minh City's Department of Industry and Trade on rooming-house electricity prices",
+      "publisher": "Znews",
+      "url": "https://znews.vn/so-cong-thuong-tphcm-noi-gi-ve-gia-dien-nha-tro-5000-dongkwh-post1651510.html"
+    },
+    {
+      "title": "Ho Chi Minh City's new rules for rooming houses, Decision 23/2026",
+      "publisher": "Thị trường Tài chính Tiền tệ",
+      "url": "https://thitruongtaichinhtiente.vn/tp-ho-chi-minh-ban-hanh-quy-dinh-moi-cho-nguoi-di-thue-nha-tro-82594.html"
+    },
+    {
+      "title": "Rooms for rent in Ho Chi Minh City",
+      "publisher": "Phongtro123",
+      "url": "https://phongtro123.com/tinh-thanh/ho-chi-minh"
+    },
+    {
+      "title": "Rooms for rent in Ho Chi Minh City",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh"
+    },
+    {
+      "title": "Rooms for rent in Vietnam",
+      "publisher": "Mogi",
+      "url": "https://mogi.vn/thue-phong-tro-nha-tro"
+    },
+    {
+      "title": "Student rooms for rent",
+      "publisher": "Mogi",
+      "url": "https://mogi.vn/tag/phong-tro-nha-tro-sinh-vien"
+    },
+    {
+      "title": "Rooms for rent in Hanoi",
+      "publisher": "Mogi",
+      "url": "https://mogi.vn/ha-noi/thue-phong-tro-nha-tro"
+    },
+    {
+      "title": "Rooms for rent in Da Nang",
+      "publisher": "Mogi",
+      "url": "https://mogi.vn/da-nang/thue-phong-tro-nha-tro"
+    }
+  ],
+  "related": [
+    "where-to-live-in-ho-chi-minh-city-as-a-teacher",
+    "cost-of-living-in-ho-chi-minh-city-for-teachers",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-29",
+  "images": {
+    "hero": {
+      "id": "cf864440ae1062667a286f027f89e5e866d1bc103024ca2b7f5ecd47e2282621",
+      "w": 1672,
+      "h": 941,
+      "alt": "Mô hình cắt lớp một phòng trọ nằm giữa các tòa nhà đô thị, phía trước là chìa khóa, tiền xu và một tờ giấy trắng.",
+      "caption": "Phòng trọ cho thuê ở Việt Nam: giá, phí và hợp đồng."
+    },
+    "figures": [
+      {
+        "id": "9190344b3e9bd1de800843bf289a745c5ccb6474ad258d8b9728b59ef4333396",
+        "w": 1448,
+        "h": 1086,
+        "after": "bills-on-top",
+        "alt": "Một phòng trọ được bao quanh bởi các biểu tượng điện, nước, xe tay ga và dọn vệ sinh, mỗi biểu tượng đi kèm một chồng tiền xu.",
+        "caption": "Điện, nước, gửi xe và phí dịch vụ có thể cộng thêm vào tiền thuê."
+      },
+      {
+        "id": "d0e9f4ef359cff20237ba1ec16032ed771c1f35f61a0a6ece81a9bfd28129e92",
+        "w": 1448,
+        "h": 1086,
+        "after": "how-to-rent-a-room",
+        "alt": "Kính lúp làm nổi bật các mảng ẩm trong phòng, bên cạnh là chi tiết vòi nước, ổ điện và khóa cửa.",
+        "caption": "Kiểm tra phòng trước khi đặt cọc."
+      }
+    ]
+  }
+}
