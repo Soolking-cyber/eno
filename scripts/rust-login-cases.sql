@@ -33,13 +33,16 @@ LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
 $$;
 
 -- One case for one of its two sides; no row for everybody else. The chat it came from and the name of the other side go to the reporter alone, and
--- an address only where there is no name: the service masks it. `submitted`: this side has written its one statement.
+-- an address only where there is no name: the service masks it. ⛔ The reported side gets the text as it was filed, without what the reporter added
+-- later for the team (src/lib/report-detail.ts detailForReportedSide, the same pattern). `submitted`: this side has written its one statement.
 CREATE OR REPLACE FUNCTION public.own_case(who uuid, session uuid, which text)
 RETURNS TABLE (id text, side text, submitted boolean, reason text, detail text, status text, "listingId" text, "conversationId" text,
   "evidenceUntil" timestamp(3), "decisionNote" text, "sellerResponse" text, "sellerRespondedAt" timestamp(3), "appealNote" text, "appealImages" text,
   "appealedAt" timestamp(3), withdrawn boolean, "resolvedAt" timestamp(3), "createdAt" timestamp(3), shop text, person text, address text)
 LANGUAGE sql STABLE SECURITY DEFINER SET search_path = pg_catalog, pg_temp AS $$
-  SELECT r.id, own.side, EXISTS (SELECT 1 FROM public."DisputeMessage" m WHERE m."reportId" = r.id AND m."senderProfileId" = who), r.reason, r.detail,
+  SELECT r.id, own.side, EXISTS (SELECT 1 FROM public."DisputeMessage" m WHERE m."reportId" = r.id AND m."senderProfileId" = who), r.reason,
+         CASE WHEN own.side = 'reporter' THEN r.detail
+              ELSE regexp_replace(r.detail, '(^|\n\n)\[Update [0-9]{4}-[0-9]{2}-[0-9]{2} [0-9]{2}:[0-9]{2}\](\n.*)?$', '') END,
          r.status, r."listingId", CASE WHEN own.side = 'reporter' THEN r."conversationId" END, r."evidenceUntil",
          CASE WHEN r.status <> 'open' THEN r."decisionNote" END, r."sellerResponse", r."sellerRespondedAt", r."appealNote", r."appealImages", r."appealedAt",
          coalesce(r."resolvedBy" = 'withdrawn-by-reporter', false), r."resolvedAt", r."createdAt", s.name, p."displayName",

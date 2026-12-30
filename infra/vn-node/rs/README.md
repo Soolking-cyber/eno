@@ -136,8 +136,8 @@ The everyday settings (`saved-searches`, `saved-searches-write`, `saved-searches
 `@eno_rs_to_next`: a browser whose session is about to end is answered by Next. The service never reads the address or the key of a device: it
 hands them to a function that saves them, and Next sends every notice.
 
-Cases, blocks and the review of a school (`disputes`, `disputes-write`, `blocked-shops`, `school-review-write`) are mounted with them too, and need no
-setting of their own. Before the first `on` of any: `scripts/rust-login-cases.sql`, run as `postgres` after `scripts/rust-login-teachers.sql`, then
+Cases, blocks and the review of a school (`disputes`, `disputes-write`, `blocked-shops`, `school-review-write`) are mounted with them too;
+`blocked-shops` is answered only where `NEXT_PUBLIC_APP_REVIEW_GATES` in `eno-rs.env` names `ugc-safety`, as in the build of Next. Before the first `on` of any: `scripts/rust-login-cases.sql`, run as `postgres` after `scripts/rust-login-teachers.sql`, then
 `role.mjs --apply`. `eno-route.sh` refuses them while nginx has no `@eno_rs_to_next`: a session about to end, a room with a private picture and the
 list of blocks in the settings are answered by Next. The one statement of a side, a case taken back and a review are one row or one change in the
 database, whichever server writes, so each group can go back at any time. With Next stay the pictures of a case and every change of a block.

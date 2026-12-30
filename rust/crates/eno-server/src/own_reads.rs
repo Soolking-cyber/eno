@@ -16,6 +16,7 @@ use axum::{
     http::{HeaderValue, header},
     middleware::map_response,
     response::Response,
+    routing::get,
 };
 use eno_base::edition::EditionConfig;
 use eno_bridge::Bridge;
@@ -26,7 +27,7 @@ use eno_core::{
 };
 use eno_db::Db;
 use eno_fetch::{Fetch, storage::Storage};
-use eno_trust::push::BY_NEXT;
+use eno_trust::{push::BY_NEXT, user_blocks::blocking_on};
 
 use crate::{
     teachers,
@@ -144,6 +145,14 @@ impl OwnReads {
             );
             Router::new()
         };
+        // As Next was built. Without the gate the answer is that nobody has blocked anybody, and every page would show those shops again.
+        let blocks = if blocking_on(&self.config) {
+            eno_calls::routes::blocks::ids(to_next)
+        } else {
+            // `eno-route.sh on` refuses the group then, and one that is on already goes on to Next.
+            tracing::error!("no `ugc-safety` in the review gates: /api/blocks is left to Next");
+            Router::new().route("/api/blocks", get(async move || to_next()))
+        };
         let cx = Cx {
             db: db.clone(),
             fetch: self.fetch,
@@ -192,7 +201,7 @@ impl OwnReads {
             .merge(disputes_id::routes(to_next))
             .merge(disputes_id_messages::routes(to_next))
             .merge(disputes_id_withdraw::routes(to_next))
-            .merge(eno_calls::routes::blocks::ids(to_next))
+            .merge(blocks)
             .merge(consent)
             .merge(calls)
             .layer(map_response(kept_by_nobody))

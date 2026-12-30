@@ -29,7 +29,6 @@ use eno_trust::dispute::{OwnCase, Role, Stage, own_case, party_can_post, stage};
 use js_compat::{json, value::truthy};
 use serde::Serialize;
 use serde_json::{Map, Value};
-use uuid::Uuid;
 
 /// `to_next` hands the request on.
 pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
@@ -257,13 +256,13 @@ impl Door {
     }
 }
 
+/// ⛔ Not the token alone, as in TypeScript: a session that has ended is refused, or its list would be empty and its case not there.
 async fn person(caller: &Caller) -> Result<Own, Stop> {
-    let me = caller.profile_id().await.filter(|me| !me.is_empty());
-    let me = me.ok_or(ApiError::auth_required())?;
-    let me = Uuid::try_parse(me);
-    let id = me.map_err(|_| Error::Other("a session that names no account".to_owned()))?;
-    let session = caller.session_id().await;
-    Ok(Own { id, session })
+    let me = caller.account().await?;
+    Ok(Own {
+        id: me.ok_or(ApiError::auth_required())?.id,
+        session: caller.session_id().await,
+    })
 }
 
 pub(super) const fn not_found() -> ApiError {

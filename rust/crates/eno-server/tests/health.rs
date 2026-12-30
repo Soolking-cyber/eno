@@ -106,6 +106,7 @@ fn counters_env(name: &str) -> Option<String> {
         "NEXT_PUBLIC_SUPABASE_URL" => "http://127.0.0.1:1",
         "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY" => "public",
         "ENO_RS_CALLS_RELAY" => "none",
+        "NEXT_PUBLIC_APP_REVIEW_GATES" => "ugc-safety",
         _ => return None,
     };
     Some(value.to_owned())
@@ -122,6 +123,29 @@ fn everything() -> axum::Router {
         _ => uploads_env(name).or_else(|| sign_in_env(name)),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
+}
+
+/// Without the gate Rust would say that nobody has blocked anybody: then the shops to hide are Next's, and `eno-route.sh on`, which waits for
+/// the 401 of the probe, refuses.
+#[tokio::test]
+async fn the_hidden_shops_are_answered_only_with_their_gate() {
+    for (gates, status, next) in [
+        ("ios-hide-visa,ugc-safety", 401, None),
+        ("ios-hide-visa", 200, Some("@eno_rs_to_next")),
+    ] {
+        let env = |name: &str| match name {
+            "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
+            "NODE_ENV" => Some("production".to_owned()),
+            "NEXT_PUBLIC_APP_REVIEW_GATES" => Some(gates.to_owned()),
+            _ => counters_env(name),
+        };
+        let app = app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap();
+        let blocks = ask(app.clone(), "GET", "/api/blocks?only=ids").await;
+        assert_eq!(blocks.status(), status, "{gates}");
+        let to = blocks.headers().get("x-accel-redirect");
+        assert_eq!(to.map(|to| to.to_str().unwrap()), next, "{gates}");
+        assert_eq!(ask(app, "GET", "/api/disputes").await.status(), 401);
+    }
 }
 
 /// The same for uploads. The photo process is a file that is there, and no photo comes.

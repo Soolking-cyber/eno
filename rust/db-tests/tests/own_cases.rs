@@ -166,12 +166,14 @@ async fn a_case_is_read_by_its_two_sides_and_never_names_the_reporter() {
         "DELETE FROM auth.sessions WHERE user_id = '{OTHER}'"
     ))
     .await;
-    assert_eq!(said(&get(&test, CASE, &ended).await).0, 404);
-    assert_eq!(said(&test.post(WITHDRAW, &ended, json!({})).await).0, 404);
-    assert_eq!(
-        said(&get(&test, "/api/disputes", &ended).await),
-        (200, r#"{"cases":[]}"#)
-    );
+    let over = (401, r#"{"error":"auth_required"}"#);
+    for path in [CASE, "/api/disputes"] {
+        assert_eq!(said(&get(&test, path, &ended).await), over, "{path}");
+    }
+    for path in [SAY, WITHDRAW] {
+        let answer = test.post(path, &ended, words.clone()).await;
+        assert_eq!(said(&answer), over, "{path}");
+    }
     assert_eq!(test.rows().await, before);
     assert!(test.handed_over().await.is_empty());
 
@@ -564,18 +566,87 @@ async fn the_login_reads_no_case_without_the_persons_session() {
             "{file}: {refused}"
         );
     }
-    // The function looks at the window itself: the case may close between the route's look and the statement.
-    test.sql(r#"UPDATE "Report" SET "evidenceUntil" = now() - interval '1 minute' WHERE id = 'own-alphamark-open'"#)
+    // Each function looks itself, with a live session of its own: the service may ask for the wrong person, or too late.
+    let [wrong, reported] = [(BETA, 1), (ALPHA, 1)].map(|(who, n)| session_id(who, n));
+    let filed: String = one(
+        &mut service,
+        &format!("detail FROM public.own_case('{ALPHA}', '{reported}', 'own-alphamark-open')"),
+    )
+    .await;
+    assert_eq!(
+        filed, "filed",
+        "what the reporter added later is the team's"
+    );
+    test.sql(r#"INSERT INTO "DisputeMessage" (id, "reportId", "senderProfileId", "senderRole", body) VALUES ('own-said', 'own-alphamark-open', '00000000-0000-4000-8000-0000000000b1', 'respondent', 'secret')"#)
         .await;
-    let sql = format!(
-        "SELECT outcome FROM public.own_case_statement('{OTHER}', '{own}', 'own-alphamark-open', 'c{:0>24}', 'x', '{{}}')",
+    for (who, session, seen) in [(OTHER, &own, 1), (ALPHA, &reported, 1), (BETA, &wrong, 0)] {
+        let read = format!(
+            "count(*) FROM public.own_case_messages('{who}', '{session}', 'own-alphamark-open')"
+        );
+        assert_eq!(one::<i64>(&mut service, &read).await, seen, "{who}");
+    }
+    test.sql(r#"DELETE FROM "DisputeMessage" WHERE id = 'own-said'"#)
+        .await;
+    for (who, session) in [(ALPHA, &reported), (BETA, &wrong)] {
+        let write = format!(
+            "count(*) FROM public.own_case_withdraw('{who}', '{session}', 'own-alphamark-open')"
+        );
+        assert_eq!(one::<i64>(&mut service, &write).await, 0, "{who}");
+    }
+    assert_eq!(test.rows().await, before);
+    // The case may be decided, or its window end, between the route's look and the statement.
+    let state = "outcome FROM public.own_case_statement";
+    for (shut, open) in [
+        ("status = 'confirmed'", "status = 'open'"),
+        (
+            r#""evidenceUntil" = now() - interval '1 minute'"#,
+            r#""evidenceUntil" = now() + interval '1 day'"#,
+        ),
+    ] {
+        let set = |to: &str| format!(r#"UPDATE "Report" SET {to} WHERE id = 'own-alphamark-open'"#);
+        test.sql(&set(shut)).await;
+        let late = format!(
+            "{state}('{OTHER}', '{own}', 'own-alphamark-open', 'c{:0>24}', 'x', '{{}}')",
+            1
+        );
+        assert_eq!(one::<String>(&mut service, &late).await, "closed", "{shut}");
+        test.sql(&set(open)).await;
+    }
+    assert_eq!(test.rows().await, before);
+    // Somebody in good standing, but no teacher, whose review the route refuses before.
+    for sql in [
+        r#"INSERT INTO "School" (id, slug, name, kind, status, "updatedAt") VALUES ('own-school', 'own-school', 'S', 'international_school', 'active', now())"#.to_owned(),
+        format!(r#"UPDATE "Profile" SET "accountType" = 'individual', "createdAt" = now() - interval '1 year' WHERE id = '{OTHER}'"#),
+    ] {
+        test.sql(&sql).await;
+    }
+    let text = "twenty letters and a few more";
+    let said = json!({ "current": true, "tenure": "lt1", "showLeftYear": false, "role": "teacher", "employment": "full_time", "pros": text,
+        "cons": text, "goodTags": [], "badTags": [], "flags": [] });
+    let save = format!(
+        "count(*) FROM public.own_school_review_save('{OTHER}', '{own}', 'c{:0>24}', 'own-school', '{said}')",
         1
     );
-    let late: String = sqlx::query_scalar(AssertSqlSafe(sql))
-        .fetch_one(&mut service)
-        .await
-        .expect("late");
-    assert_eq!(late, "closed");
-    assert_eq!(test.rows().await, before);
+    assert_eq!(one::<i64>(&mut service, &save).await, 0);
+    // The same words are taken once the account is a teacher's.
+    test.sql(&format!(
+        r#"INSERT INTO "TeacherProfile" (id, "profileId", "listingId", status, "fullName", headline, nationality, "currentCity", "consentPublicAt", "updatedAt")
+           VALUES ('own-o', '{OTHER}', 'own-alphamark-saved', 'live', 'F', 'H', 'GB', 'x', now(), now())"#
+    ))
+    .await;
+    assert_eq!(one::<i64>(&mut service, &save).await, 1);
     done().await;
+}
+
+/// The one value of `SELECT <what>`, asked by the service's login.
+async fn one<T>(service: &mut PgConnection, what: &str) -> T
+where
+    T: Send + Unpin,
+    (T,): for<'r> sqlx::FromRow<'r, sqlx::postgres::PgRow>,
+{
+    sqlx::query_as::<_, (T,)>(AssertSqlSafe(format!("SELECT {what}")))
+        .fetch_one(service)
+        .await
+        .unwrap_or_else(|error| panic!("{what}: {error}"))
+        .0
 }

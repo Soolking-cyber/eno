@@ -29,6 +29,7 @@ use regress::Regex;
 use serde::Deserialize;
 use serde_json::json;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
+use uuid::Uuid;
 
 use super::*;
 use crate::routes::{
@@ -124,7 +125,9 @@ fn latin1(bytes: &[u8]) -> String {
 /// As `Bun.serve` in `oracle/route.ts`.
 fn answer(world: &mut World, (path, headers, body): &Asked) -> (u16, Value) {
     if path.starts_with("/auth/v1/") {
-        return (200, json!({ "id": P, "email": "p@example.test" }));
+        let token = headers["authorization"].split('.').nth(1).unwrap();
+        let claims: Value = serde_json::from_slice(&base64::decode_lenient(token)).unwrap();
+        return (200, json!({ "id": claims["sub"] }));
     }
     let said = |name: &str| headers.get(name).map(String::as_str);
     let key = said("apikey") == Some("k") && said("authorization") == Some("Bearer k");
