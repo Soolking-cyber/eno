@@ -57,6 +57,7 @@ const BEING_WRITTEN = ['idea', 'writing', 'draft', 'failed']
  */
 /** @type {Set<string>} */
 export const SUPERSEDED = new Set([
+  '45060fb0bfcfa742', // car-rental-with-driver-ho-chi-minh-city (an ASEAN licence, not nationality, on a short stay, 2026-12-30)
   '37361db5c58bbac7', // thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm (translated again on 30 Dec from its new English; here with NĐ-CP, the Vietnamese listings link and the licence lines put right)
   'dfa13f85fc5c60c2', // thue-xe-co-tai-xe-quan-2-quan-7 (Long Thanh airport is not open yet, 2026-12-30)
   'd55f44136390b52d', // private-driver-and-car-rental-in-district-2-and-district-7 (Long Thanh airport is not open yet, 2026-12-30)
