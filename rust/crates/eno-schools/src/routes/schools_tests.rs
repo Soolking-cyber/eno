@@ -248,7 +248,7 @@ impl Site {
             rates: rates.into(),
         };
         routes()
-            .merge(id_review::routes_with(rules))
+            .merge(id_review::routes_with(rules, handed_on))
             .merge(id_proof::routes())
             .merge(id_complaint::routes())
             .merge(reviews_id_vote::routes())
@@ -257,6 +257,11 @@ impl Site {
             .merge(suggest::routes_with(checked))
             .with_state(cx)
     }
+}
+
+/// Nobody here has a session that ends soon.
+fn handed_on() -> axum::response::Response {
+    axum::response::IntoResponse::into_response(axum::http::StatusCode::MISDIRECTED_REQUEST)
 }
 
 fn path(route: &str, id: &str) -> String {
@@ -508,6 +513,11 @@ async fn the_cookies_of_a_refreshed_session_are_on_every_answer() {
             let routes = site.routes(false, false);
             let (got, head, text) =
                 send_as(routes, method, &path(route, "a"), who, Some("{}")).await;
+            // These two are Next's then, cookies and all.
+            if route == "review" && method != "GET" {
+                assert_eq!((got, &*text), (421, ""), "{method}");
+                continue;
+            }
             assert_eq!(got, status, "{method} {route} {text}");
             let got: Vec<_> = head.get_all(header::SET_COOKIE).iter().collect();
             assert_eq!(got, [&*set], "{method} {route}");
@@ -688,6 +698,16 @@ async fn answers_rows_and_pages_as_typescript() {
         if theirs.0 == 500 && nul {
             theirs = (404, r#"{"error":"not_found"}"#.to_owned());
         }
+        // Meanwhile somebody else's request of the same person wrote the first review, or took it back. TypeScript has looked before, so it
+        // leaves the old page standing, or fails.
+        let mut pages_wanted = case["purged"].clone();
+        if route == "review" && case["hold"].is_array() {
+            match (case["m"].as_str().unwrap(), theirs.0) {
+                ("POST", 200) => pages_wanted = json!(["/schools", "/schools/alpha-school"]),
+                ("DELETE", 500) => theirs = (404, r#"{"error":"not_found"}"#.to_owned()),
+                _ => {}
+            }
+        }
         let mut ours = (u64::from(status), settled(&text));
         // No order was asked of the database for the caller's own votes, in either language.
         if route == "state" && status == 200 {
@@ -725,11 +745,19 @@ async fn answers_rows_and_pages_as_typescript() {
             }
             changes += 1;
         }
+        // The vote for the text that was replaced: TypeScript did not see it, and left it.
+        if let Some(votes) = rows["helpful"].as_array_mut()
+            && case["hold"].is_array()
+            && case["m"] == "POST"
+            && route == "review"
+        {
+            votes.retain(|vote| vote[0] != "rival");
+        }
         compared += 1;
         let mut note = String::new();
         if unsaved {
             assert_eq!(ours.0, 500);
-        } else if ours != theirs || case["headers"] != *headers || case["purged"] != pages {
+        } else if ours != theirs || case["headers"] != *headers || pages_wanted != pages {
             write!(note, "\n   got {ours:?} {headers} {pages}").unwrap();
         }
         for (table, theirs) in rows.as_object().unwrap() {

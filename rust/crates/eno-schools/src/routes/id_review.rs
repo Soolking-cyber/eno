@@ -21,7 +21,7 @@ use eno_base::{
         REVIEW_TEXT_MIN, ROLES, TENURES,
     },
 };
-use eno_core::cx::{Cx, Error};
+use eno_core::cx::Cx;
 use eno_db::{DbTime, cuid, sqlx};
 use eno_fetch::{Bounds, Fetch};
 use eno_guard::{ErrorCode, Json, Limit, code, exports};
@@ -73,25 +73,16 @@ pub(super) fn screen(texts: &[Option<&str>]) -> Option<ErrorCode> {
     })
 }
 
-pub fn routes() -> Router<Cx> {
-    routes_with(Rules {
+/// `to_next` hands a write on whose session must be refreshed.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    let rules = Rules {
         screen,
         rates: RATES.into(),
-    })
-}
-
-/// The GET alone: a review is written and taken back by Next.
-pub fn reads() -> Router<Cx> {
-    let auth = Auth::default();
-    let get = async move |State(cx): State<Cx>, RowId(id): RowId, request: Request| {
-        let door = Door::new(&cx, &auth, &request);
-        let answer = get(&cx, &door, &id).await;
-        door.answer(answer)
     };
-    Router::new().route("/api/schools/{id}/review", exports().get(get).done())
+    routes_with(rules, to_next)
 }
 
-pub(super) fn routes_with(rules: Rules) -> Router<Cx> {
+pub(super) fn routes_with(rules: Rules, to_next: fn() -> Response) -> Router<Cx> {
     let auth = Auth::default();
     let (for_post, for_delete) = (auth.clone(), auth.clone());
     let get = async move |State(cx): State<Cx>, RowId(id): RowId, request: Request| {
@@ -101,11 +92,17 @@ pub(super) fn routes_with(rules: Rules) -> Router<Cx> {
     };
     let post = async move |State(cx): State<Cx>, RowId(id): RowId, request: Request| {
         let door = Door::new(&cx, &for_post, &request);
+        if door.ends_soon() {
+            return to_next();
+        }
         let answer = post(&cx, &door, rules, id, request).await;
         door.answer(answer)
     };
     let delete = async move |State(cx): State<Cx>, RowId(id): RowId, request: Request| {
         let door = Door::new(&cx, &for_delete, &request);
+        if door.ends_soon() {
+            return to_next();
+        }
         let answer = delete(&cx, &door, id).await;
         door.answer(answer)
     };
@@ -137,15 +134,6 @@ struct Mine {
     status: String,
     reject_reason: Option<String>,
     updated_at: DbTime,
-}
-
-/// The columns of [`Mine`].
-macro_rules! mine {
-    () => {
-        r#"id, "current", tenure, "leftYear", "showLeftYear", role, employment, district, pros, cons, advice,
- coalesce("goodTags", '{}') as "goodTags", coalesce("badTags", '{}') as "badTags", "payAmount", "payCurrency", "payPeriod", status,
- "rejectReason", "updatedAt""#
-    };
 }
 
 async fn get(cx: &Cx, door: &Door, school: &str) -> Result<Response, Failure> {
@@ -349,113 +337,73 @@ async fn write(
         Some(pay) => Some(paid(cx, &rules.rates, pay).await?),
         None => None,
     };
-    let me = me.id;
-    let before: bool = sqlx::query_scalar(
-        r#"select exists (select 1 from "SchoolReview" where "schoolId" = $1 and "profileId" = $2)"#,
-    )
-    .bind(&school)
-    .bind(me)
-    .fetch_one(db)
-    .await?;
-    let in_school = school.clone();
+    let paid = paid.as_ref();
+    let said = json!({
+        "current": sent.current,
+        "tenure": sent.tenure,
+        "leftYear": sent.left_year.filter(|_| !sent.current),
+        "showLeftYear": sent.show_left_year && !sent.current,
+        "role": sent.role,
+        "employment": sent.employment,
+        "district": sent.district,
+        "pros": sent.pros,
+        "cons": sent.cons,
+        "advice": sent.advice,
+        "goodTags": sent.good_tags,
+        "badTags": sent.bad_tags,
+        "payAmount": paid.map(|p| p.amount),
+        "payCurrency": paid.map(|p| p.currency),
+        "payPeriod": paid.map(|p| p.period),
+        "payVnd": paid.map(|p| p.vnd),
+        "fxRate": paid.and_then(|p| p.rate),
+        "flags": flags,
+    });
     // The new text and the reset of its helpful votes land together or not at all.
-    let review = db
-        .transaction(move |tx| {
-            Box::pin(async move {
-                let now = DbTime::now();
-                let paid = paid.as_ref();
-                let saved: Mine = sqlx::query_as(SAVE)
-                    .bind(cuid())
-                    .bind(in_school)
-                    .bind(me)
-                    .bind(sent.current)
-                    .bind(sent.tenure)
-                    .bind(sent.left_year.filter(|_| !sent.current))
-                    .bind(sent.show_left_year && !sent.current)
-                    .bind(sent.role)
-                    .bind(sent.employment)
-                    .bind(sent.district)
-                    .bind(sent.pros)
-                    .bind(sent.cons)
-                    .bind(sent.advice)
-                    .bind(sent.good_tags)
-                    .bind(sent.bad_tags)
-                    .bind(paid.map(|p| p.amount))
-                    .bind(paid.map(|p| p.currency))
-                    .bind(paid.map(|p| p.period))
-                    .bind(paid.map(|p| p.vnd))
-                    .bind(paid.and_then(|p| p.rate))
-                    .bind(paid.and_then(|p| p.rate).map(|_| now))
-                    .bind(flags)
-                    .bind(now)
-                    .fetch_one(&mut **tx)
-                    .await?;
-                // ⛔ They judged the old text.
-                if before {
-                    sqlx::query(r#"delete from "SchoolReviewVote" where "reviewId" = $1"#)
-                        .bind(&saved.id)
-                        .execute(&mut **tx)
-                        .await?;
-                }
-                Ok::<_, Failure>(saved)
-            })
-        })
-        .await?;
+    let saved: Option<Saved> = sqlx::query_as(
+        r#"SELECT again, slug, id, "current", tenure, "leftYear", "showLeftYear", role, employment, district, pros, cons, advice, "goodTags",
+                  "badTags", "payAmount", "payCurrency", "payPeriod", status, "rejectReason", "updatedAt"
+             FROM public.own_school_review_save($1, $2, $3, $4, $5)"#,
+    )
+    .bind(me.id)
+    .bind(me.session)
+    .bind(cuid())
+    .bind(&school)
+    .bind(said)
+    .fetch_optional(db.one_write())
+    .await?;
+    // The school was closed, or the account lost its standing, since it was asked above.
+    let saved = saved.ok_or_else(not_found)?;
     // The old text leaves the cached page now. After any earlier review, not only a public one: a moderator may have approved it meanwhile.
-    if before {
-        let slug: Option<String> = sqlx::query_scalar(r#"select slug from "School" where id = $1"#)
-            .bind(&school)
-            .fetch_optional(db)
-            .await?;
-        if let Some(slug) = slug {
-            refresh(cx, &slug).await;
-        }
+    if saved.again {
+        refresh(cx, &saved.slug).await;
     }
-    Ok(json!({ "ok": true, "review": review, "countsNow": counts.counts_now }))
+    Ok(json!({ "ok": true, "review": saved.review, "countsNow": counts.counts_now }))
 }
 
-/// Edits included, a review goes back to the moderators, and what they or the school said about the old text goes.
-const SAVE: &str = concat!(
-    r#"insert into "SchoolReview" (id, "schoolId", "profileId", "current", tenure, "leftYear", "showLeftYear", role, employment, district,
- pros, cons, advice, "goodTags", "badTags", "payAmount", "payCurrency", "payPeriod", "payVnd", "fxRate", "fxDate", flags, status,
- "submittedAt", "createdAt", "updatedAt")
- values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, 'pending', $23, $23, $23)
- on conflict ("schoolId", "profileId") do update set "current" = excluded."current", tenure = excluded.tenure,
- "leftYear" = excluded."leftYear", "showLeftYear" = excluded."showLeftYear", role = excluded.role, employment = excluded.employment,
- district = excluded.district, pros = excluded.pros, cons = excluded.cons, advice = excluded.advice, "goodTags" = excluded."goodTags",
- "badTags" = excluded."badTags", "payAmount" = excluded."payAmount", "payCurrency" = excluded."payCurrency",
- "payPeriod" = excluded."payPeriod", "payVnd" = excluded."payVnd", "fxRate" = excluded."fxRate", "fxDate" = excluded."fxDate",
- flags = excluded.flags, status = excluded.status, "moderatedAt" = null, "moderatedBy" = null, "rejectReason" = null,
- "submittedAt" = excluded."submittedAt", "replyText" = null, "replyAt" = null, "updatedAt" = excluded."updatedAt"
- returning "#,
-    mine!()
-);
+#[derive(sqlx::FromRow)]
+struct Saved {
+    again: bool,
+    slug: String,
+    #[sqlx(flatten)]
+    review: Mine,
+}
 
 // ── DELETE ──
 
 async fn delete(cx: &Cx, door: &Door, school: String) -> Result<Response, Failure> {
-    let me = door.member(Some(&LIMIT_DELETE)).await?.id;
+    let me = door.member(Some(&LIMIT_DELETE)).await?;
     let own = cx.clone();
     finish(&cx.db, async move { remove(&own, me, &school).await }).await
 }
 
-async fn remove(cx: &Cx, me: Uuid, school: &str) -> Result<Value, Failure> {
-    let found: Option<(String, String)> = sqlx::query_as(
-        r#"select r.id, s.slug from "SchoolReview" r join "School" s on s.id = r."schoolId" where r."schoolId" = $1 and r."profileId" = $2"#,
-    )
-    .bind(school)
-    .bind(me)
-    .fetch_optional(&cx.db)
-    .await?;
-    let (review, slug) = found.ok_or_else(not_found)?;
-    let gone = sqlx::query(r#"delete from "SchoolReview" where id = $1"#)
-        .bind(review)
-        .execute(cx.db.one_write())
-        .await?;
-    // Taken back twice at once: the second is an error, as in TypeScript.
-    if gone.rows_affected() == 0 {
-        return Err(Error::Other("the review went away meanwhile".to_owned()).into());
-    }
-    refresh(cx, &slug).await;
+async fn remove(cx: &Cx, me: Own, school: &str) -> Result<Value, Failure> {
+    let slug: Option<String> =
+        sqlx::query_scalar("SELECT public.own_school_review_drop($1, $2, $3)")
+            .bind(me.id)
+            .bind(me.session)
+            .bind(school)
+            .fetch_one(cx.db.one_write())
+            .await?;
+    refresh(cx, &slug.ok_or_else(not_found)?).await;
     Ok(json!({ "ok": true }))
 }

@@ -2,6 +2,8 @@
 //!
 //! The room of one case, for one of its two parties.
 //!
+//! A room with a private picture is Next's to answer: only Next can make the links to them.
+//!
 //! ⛔ The reported side never learns who reported it: it gets no name and no link to the chat, where only one other person writes.
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -10,22 +12,23 @@ use std::sync::Arc;
 use axum::{
     Router,
     extract::{Path, Request, State},
-    response::IntoResponse,
+    response::{IntoResponse, Response},
 };
 use eno_core::cx::Cx;
 use eno_db::DbTime;
 use eno_guard::{Json, only_get};
+use eno_session::admin::Own;
 use eno_trust::dispute::{
-    Audience, Role, SIGNED_FOR_S, Stage, TimelineItem, counterparty_name, party_can_post,
-    party_has_submitted, stage, timeline,
+    Audience, Role, SIGNED_FOR_S, Stage, TimelineItem, WITHDRAWN, any_private_picture,
+    own_messages, party_can_post, stage, timeline,
 };
 use serde::Serialize;
-use uuid::Uuid;
 
-use super::disputes::{Ad, Door, Stop, WITHDRAWN, party};
+use super::disputes::{Ad, Door, Stop, party};
 
-pub fn routes() -> Router<Cx> {
-    let door = Arc::new(Door::default());
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    let door = Arc::new(Door::new(to_next));
     let get = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Request| {
         let work = async |me, _| Ok(Json(room(&cx, &id, me).await?).into_response());
         door.person(&cx, request, work).await
@@ -59,21 +62,19 @@ struct Room {
     content_case: bool,
 }
 
-async fn room(cx: &Cx, id: &str, me: Uuid) -> Result<Room, Stop> {
-    let (report, role) = party(cx, id, me).await?;
+async fn room(cx: &Cx, id: &str, me: Own) -> Result<Room, Stop> {
+    let case = party(cx, id, me).await?;
+    let (report, role, submitted) = (case.report, case.role, case.submitted);
+    let messages = own_messages(cx, me, &report.id).await?;
+    if any_private_picture(&messages) {
+        return Err(Stop::ToNext);
+    }
     let listing = match report.listing_id.as_deref().filter(|id| !id.is_empty()) {
         Some(id) => ad(cx, id).await?,
         None => None,
     };
-    let submitted = party_has_submitted(cx, &report.id, me).await?;
-    let timeline = timeline(cx, &report, SIGNED_FOR_S, Audience::Party(role)).await?;
-    let reporter = role == Role::Reporter;
-    let counterparty = if reporter {
-        let shop = report.target_seller_id.as_deref();
-        counterparty_name(cx, shop, report.target_profile_id).await?
-    } else {
-        None
-    };
+    let audience = Audience::Party(role);
+    let timeline = timeline(cx, &report, messages, SIGNED_FOR_S, audience).await;
     let open = report.status == "open";
     let now = DbTime::now();
     Ok(Room {
@@ -87,9 +88,9 @@ async fn room(cx: &Cx, id: &str, me: Uuid) -> Result<Room, Stop> {
         evidence_until: report.evidence_until,
         resolved_at: report.resolved_at,
         decision_note: report.decision_note.filter(|_| !open),
-        conversation_id: report.conversation_id.filter(|_| reporter),
+        conversation_id: report.conversation_id,
         listing,
-        counterparty,
+        counterparty: case.counterparty,
         content_case: timeline.iter().any(|item| item.about.is_some()),
         timeline,
         id: report.id,

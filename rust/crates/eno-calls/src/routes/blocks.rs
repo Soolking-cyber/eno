@@ -29,7 +29,7 @@ use eno_db::{BoxFuture, Db, DbError, DbTime, sqlx};
 use eno_guard::{
     ApiError, ClientIp, JSON_BODY_CAP, Json, Limit, code, enforce, exports, read_json_within,
 };
-use eno_session::admin::{Caller, PhoneCredit, put_set_cookies};
+use eno_session::admin::{Caller, Own, PhoneCredit, put_set_cookies};
 use eno_trust::{
     trust::record_phone_verified,
     user_blocks::{
@@ -62,19 +62,36 @@ pub fn routes() -> Router<Cx> {
     let known = Arc::new(Known::default());
     let for_post = Arc::clone(&known);
     let get = async move |State(cx): State<Cx>, request: Request| {
-        // With its question mark, because a second one belongs to the first name.
-        let query = request.uri().query().map(|query| format!("?{query}"));
-        let only = Query::parse(&query.unwrap_or_default());
-        let only_ids = only.get("only") == Some("ids");
+        let only_ids = only_ids(&request);
         let read = async |caller: &Caller, _| list(&cx, &known, caller, only_ids).await;
-        for_caller(&cx, &known, request, read).await
+        for_caller(&cx, &known, None, request, read).await
     };
     let post = async move |State(cx): State<Cx>, request: Request| {
         let write = async |caller: &Caller, request| change(&cx, caller, request).await;
-        for_caller(&cx, &for_post, request, write).await
+        for_caller(&cx, &for_post, None, request, write).await
     };
     let route = exports().get(get).post(post).done();
     Router::new().route("/api/blocks", route)
+}
+
+/// The shops to hide, which every page asks for. The list of the settings page goes on to Next by `to_next`: a handle needs the secret of
+/// the site, and a person without a name is shown by their address.
+pub fn ids(to_next: fn() -> Response) -> Router<Cx> {
+    let known = Arc::new(Known::default());
+    let get = async move |State(cx): State<Cx>, request: Request| {
+        if !only_ids(&request) {
+            return to_next();
+        }
+        let read = async |caller: &Caller, _| list(&cx, &known, caller, true).await;
+        for_caller(&cx, &known, Some(to_next), request, read).await
+    };
+    Router::new().route("/api/blocks", exports().get(get).done())
+}
+
+fn only_ids(request: &Request) -> bool {
+    // With its question mark, because a second one belongs to the first name.
+    let query = request.uri().query().map(|query| format!("?{query}"));
+    Query::parse(&query.unwrap_or_default()).get("only") == Some("ids")
 }
 
 /// What the settings say, read at the first request that needs it.
@@ -167,10 +184,11 @@ impl PhoneCredit for Credit {
     }
 }
 
-/// `route()` around one request.
+/// `route()` around one request. `to_next` takes one whose session must be refreshed.
 async fn for_caller(
     cx: &Cx,
     known: &Known,
+    to_next: Option<fn() -> Response>,
     request: Request,
     work: impl AsyncFnOnce(&Caller, Request) -> Result<Value, Stop>,
 ) -> Response {
@@ -189,6 +207,9 @@ async fn for_caller(
     // No sign-in record here: until sign-in moves, only Next writes it.
     let caller = Caller::new(cx, http, request.headers(), visitor)
         .with_credit(Arc::new(Credit(cx.db.clone())));
+    if let Some(to_next) = to_next.filter(|_| caller.needs_a_refresh()) {
+        return to_next();
+    }
     let mut answer = match work(&caller, request).await {
         Ok(answer) => Json(answer).into_response(),
         Err(Stop::Said(refusal)) => refusal.into_response(),
@@ -202,7 +223,7 @@ async fn for_caller(
 }
 
 async fn member(caller: &Caller) -> Result<Uuid, Stop> {
-    let profile = caller.profile().await?;
+    let profile = caller.account().await?;
     Ok(profile.ok_or(ApiError::auth_required())?.id)
 }
 
@@ -428,7 +449,11 @@ async fn end_calls(cx: &Cx, me: Uuid, person: Uuid) {
 
 /// The list of the settings page, and the ids that `hidden-sellers.ts` hides. `only_ids` leaves the list out.
 async fn list(cx: &Cx, known: &Known, caller: &Caller, only_ids: bool) -> Result<Value, Stop> {
-    let me = member(caller).await?;
+    let own = Own {
+        id: member(caller).await?,
+        session: caller.session_id().await,
+    };
+    let me = own.id;
     if !blocking_on(&cx.config) {
         return Ok(json!({ "enabled": false, "blocked": [], "hiddenSellerIds": [] }));
     }
@@ -437,7 +462,7 @@ async fn list(cx: &Cx, known: &Known, caller: &Caller, only_ids: bool) -> Result
         memo: RequestMemo::new(),
     };
     let hidden = async {
-        let ids = hidden_seller_ids_for(cx, me).await?;
+        let ids = hidden_seller_ids_for(cx, own).await?;
         shown.only(ids, |id| id).await
     };
     if only_ids {

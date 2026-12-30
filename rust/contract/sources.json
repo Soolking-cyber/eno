@@ -2291,6 +2291,78 @@
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
   }
  },
+ "/api/disputes": {
+  "rust": "rust/crates/eno-chat/src/routes/disputes.rs",
+  "files": {
+   "src/app/api/disputes/route.ts": "66f029b6b237a988",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/dispute.ts": "341bb25be400d895",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/disputes/{id}": {
+  "rust": "rust/crates/eno-chat/src/routes/disputes_id.rs",
+  "files": {
+   "src/app/api/disputes/[id]/route.ts": "0c2c740619d81398",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/dispute.ts": "341bb25be400d895",
+   "src/lib/report-detail.ts": "552c734004444291",
+   "src/lib/reported-content-pointer.ts": "f3574683bae67f04",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/utils.ts": "0f8790309af6e9b5"
+  }
+ },
+ "/api/disputes/{id}/messages": {
+  "rust": "rust/crates/eno-chat/src/routes/disputes_id_messages.rs",
+  "files": {
+   "src/app/api/disputes/[id]/messages/route.ts": "ed5866d11b243d76",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/core/storage-tombstones.ts": "43694730a1295938",
+   "src/lib/dispute.ts": "341bb25be400d895",
+   "src/lib/native-push.ts": "65d5c551af1d7ffc",
+   "src/lib/push.ts": "2597da6e40b24b4e",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/disputes/{id}/withdraw": {
+  "rust": "rust/crates/eno-chat/src/routes/disputes_id_withdraw.rs",
+  "files": {
+   "src/app/api/disputes/[id]/withdraw/route.ts": "246ceac961e6b15b",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/dispute.ts": "341bb25be400d895",
+   "src/lib/native-push.ts": "65d5c551af1d7ffc",
+   "src/lib/push.ts": "2597da6e40b24b4e",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
+  }
+ },
+ "/api/blocks": {
+  "rust": "rust/crates/eno-calls/src/routes/blocks.rs",
+  "files": {
+   "src/app/api/blocks/route.ts": "b051e5f57d07e230",
+   "src/lib/admin.ts": "4a689c85d6862327",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/app-review-gates.ts": "62456d5e0842a5f1",
+   "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/edition.ts": "a5a4253092b68304",
+   "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
+   "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
+   "src/lib/support-thread.ts": "caa41b9db4c7b6fb",
+   "src/lib/user-blocks.ts": "8ee304bd440258d4"
+  }
+ },
  "/ask": {
   "rust": "rust/crates/eno-agents/src/routes/ask.rs",
   "files": {
@@ -2353,7 +2425,9 @@
    "src/lib/admin.ts": "4a689c85d6862327",
    "src/lib/api/handler.ts": "ad1e69812ab57b9a",
    "src/lib/auth-policy.ts": "cceb80b368927c71",
+   "src/lib/publish-guard.ts": "8cf9742aed9ce267",
    "src/lib/schools/constants.ts": "ca5c345f1a5a6bab",
+   "src/lib/schools/logic.ts": "d443669f21575239",
    "src/lib/schools/queries.ts": "b28c676bc20fc1b3",
    "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"

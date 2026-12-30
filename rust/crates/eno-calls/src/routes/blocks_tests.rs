@@ -124,7 +124,7 @@ fn cx(database: &str, auth: Option<&str>, case: &Settings) -> Cx {
 fn token(who: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
     let head = part(json!({ "alg": "HS256" }));
-    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": who }));
+    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": who, "session_id": who }));
     format!("{head}.{claims}.c2ln")
 }
 
@@ -322,6 +322,32 @@ async fn ask(cx: &Cx, step: &Step) -> (u16, String, Option<String>) {
     (status, today(&body), wait.map(|_| "wait".to_owned()))
 }
 
+/// The answer of [`ids`].
+async fn mounted(cx: &Cx, step: &Step) -> (u16, String) {
+    let next = || StatusCode::MISDIRECTED_REQUEST.into_response();
+    let mut request = Request::builder().uri(format!("/api/blocks{}", step.q));
+    if let Some((name, value)) = step.who.as_deref().and_then(bearer) {
+        request = request.header(name, value);
+    }
+    let service = any_service(ids(next).with_state(cx.clone()));
+    let request = request.body(Body::empty()).unwrap();
+    let (head, body) = Handler::call(service, request, ()).await.into_parts();
+    let body = to_bytes(body, 1 << 20).await.unwrap();
+    let mut body = String::from_utf8(body.to_vec()).unwrap();
+    if step.tail > 0 && !body.is_empty() {
+        body = format!("{} {}", body.len(), &body[body.len() - step.tail..]);
+    }
+    (head.status.as_u16(), today(&body))
+}
+
+/// A session with the id of its person, as [`token`] names it.
+fn signs_in(who: Uuid) -> String {
+    format!(
+        "INSERT INTO auth.users (id) VALUES ('{who}') ON CONFLICT DO NOTHING;
+         INSERT INTO auth.sessions (id, user_id) VALUES ('{who}', '{who}') ON CONFLICT DO NOTHING"
+    )
+}
+
 /// The time of a block that a step has just made is `now`, as in the recording.
 fn today(body: &str) -> String {
     const KEY: &str = r#""blockedAt":""#;
@@ -347,7 +373,7 @@ fn database() -> String {
 }
 
 fn checked(url: String) -> String {
-    let throwaway = url.contains("@127.0.0.1:5571/eno_gate_u_");
+    let throwaway = url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_");
     assert!(throwaway, "not the throwaway database");
     url
 }
@@ -382,9 +408,13 @@ async fn answers_and_rows_as_typescript() {
     let auth = auth_server(None);
     // One at a time: the login may not have more connections than two containers need.
     let mut open: Option<(Settings, Cx)> = None;
-    let (mut steps, mut wrong) = (0, Vec::new());
+    let (mut steps, mut handed, mut ids, mut wrong) = (0, 0, 0, Vec::new());
     for line in full.as_deref().unwrap_or(CASES).lines() {
         let case: Case = serde_json::from_str(line).unwrap();
+        // The function wants the table, which every database has.
+        if case.name == r#"no "SellerBlock""# {
+            continue;
+        }
         let settings = Settings {
             gates: case.gates.clone().unwrap_or_else(|| SAFETY.to_owned()),
             key: case.key.unwrap_or(true),
@@ -419,7 +449,26 @@ async fn answers_and_rows_as_typescript() {
                     ask(&cx, step).await;
                 }
             }
+            if let Some(who) = step
+                .who
+                .as_deref()
+                .and_then(|who| Uuid::try_parse(who).ok())
+            {
+                run(&mut owner, &signs_in(who)).await;
+            }
             let got = ask(&cx, step).await;
+            if step.m == 'G' {
+                // The route that is mounted answers the same, or leaves it to Next.
+                let mounted = mounted(&cx, step).await;
+                if mounted.0 == 421 {
+                    let list = got.0 != 200 || step.tail > 0 || got.1.contains(r#""blocked""#);
+                    assert!(list && mounted.1.is_empty(), "{step:?}");
+                    handed += 1;
+                } else {
+                    assert_eq!(mounted, (got.0, got.1.clone()), "{step:?}");
+                    ids += 1;
+                }
+            }
             let after = ended(answer.after.len()).await;
             if let Some([_, back]) = &case.away {
                 run(&mut owner, back).await;
@@ -442,10 +491,16 @@ async fn answers_and_rows_as_typescript() {
             steps += 1;
         }
     }
-    println!("{steps} answers, {} wrong", wrong.len());
+    println!(
+        "{steps} answers, {handed} of them handed on, {} wrong",
+        wrong.len()
+    );
     wrong.truncate(12);
     assert!(wrong.is_empty(), "{}", wrong.join("\n\n"));
-    assert!(steps > 500, "{steps}");
+    assert!(
+        steps > 500 && handed > 50 && ids > 50,
+        "{steps} {handed} {ids}"
+    );
 }
 
 /// The visitor closes the page while the block waits for another one of the same two.

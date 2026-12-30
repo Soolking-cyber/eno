@@ -29,6 +29,7 @@ use eno_classroom::{
 use eno_core::cx::Cx;
 use eno_db::{BoxFuture, DbError};
 use eno_guard::{ApiError, Limit, code, exports};
+use eno_session::admin::Own;
 use eno_trust::user_blocks::hidden_seller_ids_for;
 use futures_util::{StreamExt, stream};
 use js_compat::{
@@ -269,7 +270,11 @@ async fn post(
     let session = heard(cx, Some(&said.session), &me.to_string(), ua.as_deref()).await?;
     // ⛔ Read again for every turn: a block made a second ago holds. Without the list no turn runs, and before the offer is taken, so a
     // failed read never spends the person's yes.
-    let hidden = hidden_seller_ids_for(cx, me).await.map_err(|error| {
+    let own = Own {
+        id: me,
+        session: visit.caller()?.session_id().await,
+    };
+    let hidden = hidden_seller_ids_for(cx, own).await.map_err(|error| {
         log_quiet(&error, "concierge.blocks");
         ApiError::new(code!("guide_busy"), StatusCode::SERVICE_UNAVAILABLE)
     })?;

@@ -14,7 +14,10 @@ use eno_fetch::storage::Storage;
 use js_compat::base64;
 use serde_json::Value;
 
-use crate::uploads::{RENEW, days_left};
+use crate::{
+    to_next::to_next,
+    uploads::{RENEW, days_left},
+};
 
 /// A login for the storage that only reads the two private buckets (`scripts/rust-private-files-role.sql`).
 const FILES_KEY: &str = "ENO_RS_PRIVATE_FILES_KEY";
@@ -74,7 +77,7 @@ pub(crate) fn routes(files: Option<&Storage>) -> Router<Cx> {
     let all = Router::new()
         .merge(state::routes())
         .merge(suggest::routes())
-        .merge(id_review::reads())
+        .merge(id_review::routes(to_next))
         .merge(id_vote::routes())
         .merge(id_complaint::routes())
         .merge(reviews_id_vote::routes())

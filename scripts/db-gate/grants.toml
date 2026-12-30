@@ -192,6 +192,16 @@ functions = [
   # The searches of today and yesterday (scripts/rate-limit-pg.mjs): one for a searcher, a term and a day, and the terms most asked for.
   "trend_log(text, text)",
   "trend_top(integer, integer, integer)",
+  # Cases, the shops a person's blocks hide, and the own review of a school (scripts/rust-login-cases.sql), by a live session. The login has no
+  # right on the text of a case. ⛔ Nothing tells the reported side who reported; a write names the account that hears of it, to the service.
+  "own_cases(uuid, uuid)",
+  "own_case(uuid, uuid, text)",
+  "own_case_messages(uuid, uuid, text)",
+  "own_case_statement(uuid, uuid, text, text, text, text[])",
+  "own_case_withdraw(uuid, uuid, text)",
+  "own_shops_to_hide(uuid, uuid, uuid[])",
+  "own_school_review_save(uuid, uuid, text, text, jsonb)",
+  "own_school_review_drop(uuid, uuid, text)",
   # new-apple (scripts/rust-login-timers-2.sql): status and price of the new goods of three shops eno runs, and of nothing else.
   "new_goods_links(text)",
   "new_goods_sold(text[])",

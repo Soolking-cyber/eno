@@ -136,6 +136,12 @@ The everyday settings (`saved-searches`, `saved-searches-write`, `saved-searches
 `@eno_rs_to_next`: a browser whose session is about to end is answered by Next. The service never reads the address or the key of a device: it
 hands them to a function that saves them, and Next sends every notice.
 
+Cases, blocks and the review of a school (`disputes`, `disputes-write`, `blocked-shops`, `school-review-write`) are mounted with them too, and need no
+setting of their own. Before the first `on` of any: `scripts/rust-login-cases.sql`, run as `postgres` after `scripts/rust-login-teachers.sql`, then
+`role.mjs --apply`. `eno-route.sh` refuses them while nginx has no `@eno_rs_to_next`: a session about to end, a room with a private picture and the
+list of blocks in the settings are answered by Next. The one statement of a side, a case taken back and a review are one row or one change in the
+database, whichever server writes, so each group can go back at any time. With Next stay the pictures of a case and every change of a block.
+
 The views of a listing (`listing-view`) are mounted with the counters. `search-resolve`, `search-trending` and `search-log` are mounted with the
 public reads, and the last one only where `ENO_RS_COUNT_BEACONS` is `true`. An answer hides that a search could not be counted. So before the first `on` of any:
 `scripts/rust-login-view-counter.sql` as `postgres`,

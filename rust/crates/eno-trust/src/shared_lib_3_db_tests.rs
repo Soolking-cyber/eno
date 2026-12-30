@@ -565,7 +565,7 @@ async fn blocks(cx: &Cx, op: &str, a: &Value) -> Value {
                 "state": state,
                 "by": profiles_blocked_by(cx, me).await.unwrap(),
                 "threads": blocked_conversation_ids(cx, me).await.unwrap(),
-                "hidden": hidden_seller_ids_for(cx, me).await.unwrap(),
+                "hidden": hidden_seller_ids_for(cx, eno_session::admin::Own { id: me, session: Some(me) }).await.unwrap(),
                 "staff": is_staff_profile(cx, me).await.unwrap(),
                 "shopOnly": is_shop_only_block(cx, other).await.unwrap(),
             })
@@ -730,7 +730,7 @@ async fn budgets(cx: &Cx, op: &str, a: &Value) -> Value {
 async fn rows_as_typescript() {
     let url = std::env::var("ENO_SHARED_LIB_3_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     let full = std::env::var("SHARED_LIB_3_FULL").ok();
@@ -745,6 +745,10 @@ async fn rows_as_typescript() {
         config: Arc::new(Config::new(settings)),
     };
     let mut admin = PgConnection::connect(&url).await.unwrap();
+    sqlx::raw_sql(crate::user_blocks::tests::ALL_SIGNED_IN)
+        .execute(&mut admin)
+        .await
+        .unwrap();
     let mut seen = BTreeMap::new();
     let mut wrong = Vec::new();
     for (at, line) in full.as_deref().unwrap_or(kept).lines().enumerate() {

@@ -490,6 +490,7 @@ const READS: Record<string, string[]> = {
   // What a signed-in person writes.
   'saved-listings-write': [], 'notifications-read': [], 'notifications-delete': [], 'feedback': [], 'price-alerts': [], 'consent': [],
   'typing': [], 'conversation-hide': [], 'message-unsend': [], 'offer-answer': [], 'message-send': [], 'thread-read': ['small-lists.json', 'taxonomy.json'], 'chat-begin': ['small-lists.json', 'taxonomy.json'], 'reactions': ['small-lists.json'], 'report-supplement': [],
+  'disputes': ['reported-content.json'], 'disputes-write': ['dispute-copy.json'], 'blocked-shops': [],
   'report': ['dispute-copy.json', 'reported-content.json', 'i18n.json'], 'report-appeal': ['dispute-copy.json'],
   'search-resolve': ['small-lists.json', 'taxonomy.json'], 'search-trending': ['search-synonyms.json', 'small-lists.json', 'taxonomy.json'], 'search-log': [],
   // Everyday settings of a signed-in person.
@@ -498,7 +499,7 @@ const READS: Record<string, string[]> = {
   'saved-searches-change': [], 'mail-switches': [], 'profile-language': ['i18n.json'], 'push-browser': [], 'push-app': [],
   // Teachers, schools and the search of the assistants.
   'ask': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
-  'schools-state': [], 'schools-own': [], 'schools-write': ['publish-words.json'],
+  'schools-state': [], 'schools-own': [], 'schools-write': ['publish-words.json'], 'school-review-write': ['publish-words.json'],
   'teachers-own': ['listings-districts.json', 'teacher-names.json', 'teacher-places.json'], 'teachers-own-write': [],
   'teacher-draft-write': ['listings-districts.json', 'teacher-names.json', 'teacher-places.json'],
   'teacher-contact': ['guard.json', 'seats-and-shelves.json'], 'teacher-files': ['guard.json', 'seats-and-shelves.json'],

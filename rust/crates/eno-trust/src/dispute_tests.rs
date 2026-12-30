@@ -27,15 +27,13 @@ const CASES: &str = include_str!("../tests/fixtures/shared-lib-10-dispute.jsonl"
 const NOW: i64 = 1_797_724_800_000;
 
 static PUSHES: Mutex<Vec<Value>> = Mutex::new(Vec::new());
-static CLEARED: Mutex<Vec<Value>> = Mutex::new(Vec::new());
 static ASKED: Mutex<Vec<Value>> = Mutex::new(Vec::new());
 
 fn held(list: &Mutex<Vec<Value>>) -> MutexGuard<'_, Vec<Value>> {
     list.lock().unwrap_or_else(PoisonError::into_inner)
 }
 
-/// The push would leave the computer; `clear_tombstones` notes what it is asked and can fail, as the recording needs. The real one is tested
-/// in `storage_tests.rs`.
+/// The push would leave the computer.
 pub(super) mod stand_in {
     use super::*;
 
@@ -55,14 +53,6 @@ pub(super) mod stand_in {
         let sent = json!([to, { "title": title, "body": body, "url": push.url, "tag": push.tag }]);
         held(&PUSHES).push(sent);
         Ok(1)
-    }
-
-    pub async fn clear_tombstones(_: &Cx, refs: &[TombstoneRef]) -> Result<f64, Error> {
-        held(&CLEARED).push(json!(refs));
-        if refs.iter().any(|file| file.path.contains("fail")) {
-            return Err(Error::Other("no".to_owned()));
-        }
-        Ok(refs.len() as f64)
     }
 }
 
@@ -206,7 +196,7 @@ impl Run {
         let app = std::env::var("SHARED_LIB_10_APP").unwrap_or_else(|_| url.clone());
         for url in [&url, &app] {
             assert!(
-                url.contains("@127.0.0.1:5571/eno_gate_u_"),
+                url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
                 "not the throwaway database"
             );
         }
@@ -296,6 +286,20 @@ fn case_of(value: &Value) -> ReportRef<'_> {
     }
 }
 
+/// `PARTY_SELECT`, for the owner of the database.
+const PARTY_REPORT: &str = r#"SELECT id, reason, detail, severity, status, "reporterProfileId", "targetProfileId", "targetSellerId", "listingId",
+    "conversationId", "evidenceUntil", "lastMessageAt", "decisionNote", "sellerResponse", "sellerRespondedAt",
+    "appealNote", "appealImages", "appealedAt", "resolvedBy", "resolvedAt", "createdAt"
+    FROM "Report" WHERE id = $1"#;
+
+/// A session with the id of its person.
+fn own(me: Uuid) -> Own {
+    Own {
+        id: me,
+        session: Some(me),
+    }
+}
+
 /// What the call answers, as the recording has it. A message that was written is `written` and its row.
 async fn answer(cx: &Cx, call: &str, args: &Value) -> Result<(Value, Option<Written>), DbError> {
     let text = |i: usize| args[i].as_str().unwrap();
@@ -316,15 +320,14 @@ async fn answer(cx: &Cx, call: &str, args: &Value) -> Result<(Value, Option<Writ
                 _ => Audience::Party(party(&args[1])),
             };
             let ttl = u32::try_from(args[2].as_u64().unwrap()).unwrap();
-            json!(timeline(cx, &report, ttl, audience).await?)
+            let messages = messages(cx, &report.id).await?;
+            json!(timeline(cx, &report, messages, ttl, audience).await)
         }
         "sign" => json!(sign_evidence_urls(cx, images(0), 600).await),
-        "load" => json!(load_for_party(cx, text(0), person(&args[1]).unwrap()).await?),
         "submitted" => {
             json!(party_has_submitted(cx, text(0), person(&args[1]).unwrap()).await?)
         }
         "respondent" => json!(respondent(cx, &case_of(&args[0])).await?),
-        "name" => json!(counterparty_name(cx, args[0].as_str(), person(&args[1])).await?),
         "add" => {
             let role = match text(2) {
                 "admin" => SenderRole::Admin,
@@ -340,17 +343,6 @@ async fn answer(cx: &Cx, call: &str, args: &Value) -> Result<(Value, Option<Writ
             };
             let row = add_message(cx, &case_of(&args[0]), &message, args[5] == true).await?;
             return Ok(written(Some(row)));
-        }
-        "once" => {
-            let images = images(4);
-            let statement = Statement {
-                sender: person(&args[1]).unwrap(),
-                role: party(&args[2]),
-                body: text(3),
-                images: &images,
-            };
-            let row = add_party_statement_once(cx, &case_of(&args[0]), &statement).await?;
-            return Ok(written(row));
         }
         other => panic!("{other}"),
     };
@@ -402,12 +394,35 @@ async fn the_same_cases_as_typescript() {
     let (mut checked, mut written) = (0, 0);
     for case in lines(&recording) {
         let (call, args) = (case["call"].as_str().unwrap(), &case["args"]);
+        // What a party reads and writes is the work of the database's functions: eno-chat, routes/disputes_tests.rs.
+        if matches!(call, "load" | "name") {
+            continue;
+        }
+        // A statement only leaves its row here, for the timelines after it.
+        if call == "once" {
+            for row in case["messages"].as_array().unwrap() {
+                sqlx::query(
+                    r#"INSERT INTO "DisputeMessage" (id, "reportId", "senderProfileId", "senderRole", body, images)
+                       VALUES ($1, $2, $3, $4, $5, $6)"#,
+                )
+                .bind(cuid())
+                .bind(row[0].as_str())
+                .bind(person(&row[1]))
+                .bind(row[2].as_str())
+                .bind(row[3].as_str())
+                .bind(row[4].as_str())
+                .execute(&mut run.admin)
+                .await
+                .unwrap();
+            }
+            said = run.ids("DisputeMessage").await;
+            continue;
+        }
         if call == "sql" {
             run.sql(args[0].as_str().unwrap()).await;
             continue;
         }
         held(&PUSHES).clear();
-        held(&CLEARED).clear();
         held(&ASKED).clear();
         let (out, row) = match answer(&run.cx, call, args).await {
             Ok(answer) => answer,
@@ -449,15 +464,10 @@ async fn the_same_cases_as_typescript() {
             tokio::time::sleep(Duration::from_millis(1)).await;
         }
         assert_eq!(sorted(held(&PUSHES).clone()), case["pushes"], "{case}");
-        assert_eq!(
-            Value::from(held(&CLEARED).clone()),
-            case["cleared"],
-            "{case}"
-        );
         assert_eq!(Value::from(held(&ASKED).clone()), case["asked"], "{case}");
         checked += 1;
     }
-    assert!(checked > 90 && written > 8, "{checked} {written}");
+    assert!(checked > 80 && written > 5, "{checked} {written}");
     eprintln!("{checked} calls compared, {written} messages written");
 
     one_statement_of_many(&mut run).await;
@@ -466,24 +476,17 @@ async fn the_same_cases_as_typescript() {
 
 /// Eight posts at the same moment, and the lock is the one the TypeScript takes.
 async fn one_statement_of_many(run: &mut Run) {
-    run.sql(r#"DELETE FROM "DisputeMessage" WHERE "reportId" = 'r1'"#)
-        .await;
     let sender = Uuid::from_u128(0x4000_8000_0000_0000_0001);
+    run.sql(&format!(
+        r#"DELETE FROM "DisputeMessage" WHERE "reportId" = 'r1';
+           UPDATE "Report" SET "reporterProfileId" = '{sender}', status = 'open', "evidenceUntil" = now() + interval '1 day' WHERE id = 'r1';
+           INSERT INTO auth.users (id) VALUES ('{sender}') ON CONFLICT DO NOTHING;
+           INSERT INTO auth.sessions (id, user_id) VALUES ('{sender}', '{sender}') ON CONFLICT DO NOTHING"#
+    ))
+    .await;
     let post = |cx: Cx| async move {
-        let report = ReportRef {
-            id: "r1",
-            reporter: Some(sender),
-            target: None,
-            target_seller: None,
-        };
-        let statement = Statement {
-            sender,
-            role: Role::Reporter,
-            body: "x",
-            images: &[],
-        };
-        let row = add_party_statement_once(&cx, &report, &statement).await;
-        usize::from(row.unwrap().is_some())
+        let stated = add_own_statement(&cx, own(sender), "r1", "x", &[]).await;
+        usize::from(matches!(stated.unwrap(), Stated::Made(_)))
     };
     let hold = format!("SELECT pg_advisory_lock(hashtext('dispute-stmt:r1:{sender}'))");
     run.sql(&hold).await;

@@ -901,6 +901,38 @@ on = true
 methods = ["POST"]
 paths = ["/api/reports/{id}/supplement"]
 
+# The cases of a person and the room of one. A room with a private picture is answered by Next, which has the key to its links.
+[[group]]
+name = "disputes"
+owner = "group-j3"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/disputes", "/api/disputes/{id}"]
+probe = "/api/disputes"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# The one statement of a side, and the reporter's taking the case back. The database keeps each to once; the other side hears of it from the
+# server that wrote it. The pictures (/evidence) are stored by Next.
+[[group]]
+name = "disputes-write"
+owner = "group-j3"
+on = false
+methods = ["POST"]
+paths = ["/api/disputes/{id}/messages", "/api/disputes/{id}/withdraw"]
+
+# The shops that a person's blocks hide, which every page asks for (`?only=ids`). The list of the settings page goes on to Next, and a block is
+# made and taken back there: its handles need a secret of the site, and a block ends calls.
+[[group]]
+name = "blocked-shops"
+owner = "group-j3"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/blocks"]
+probe = "/api/blocks?only=ids"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
 # --- Teachers, schools and the search of the assistants (group 9) ---
 # Tested against TypeScript: /ask in crates/eno-agents/src/routes/ask_tests.rs (the_route_answers_as_typescript). With the service's own login,
 # rust/db-tests/tests/teachers.rs: /ask finds neither a teacher nor the shop that is not shown (a_question_finds_goods_and_never_a_teacher); on
@@ -929,7 +961,7 @@ paths = ["/api/schools/state"]
 probe = "/api/schools/state?ids=no-such-school&reviews=no-such-review"
 probe_has = '"signedIn":'
 
-# The own suggestions, and the own review for its form. A review is written and taken back by Next, which refreshes the school's page.
+# The own suggestions, and the own review for its form.
 [[group]]
 name = "schools-own"
 owner = "group-9"
@@ -947,6 +979,14 @@ owner = "group-9"
 on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/schools/suggest", "/api/schools/{id}/vote", "/api/schools/{id}/complaint", "/api/schools/reviews/{id}/vote", "/api/schools/reviews/{id}/report"]
+
+# A review of a school, written anew or taken back; it waits for a moderator either way. Rust asks Next to refresh the pages of the school.
+[[group]]
+name = "school-review-write"
+owner = "group-j3"
+on = false
+methods = ["POST", "DELETE"]
+paths = ["/api/schools/{id}/review"]
 
 # What a teacher reads about the own profile.
 [[group]]

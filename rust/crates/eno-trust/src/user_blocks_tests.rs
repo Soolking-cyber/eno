@@ -113,7 +113,7 @@ async fn answer(cx: &Cx, op: &str, a: &Value) -> Value {
             json!({
                 "by": profiles_blocked_by(cx, me).await.unwrap(),
                 "threads": blocked_conversation_ids(cx, me).await.unwrap(),
-                "hidden": hidden_seller_ids_for(cx, me).await.unwrap(),
+                "hidden": hidden_seller_ids_for(cx, eno_session::admin::Own { id: me, session: Some(me) }).await.unwrap(),
                 "staff": is_staff_profile(cx, me).await.unwrap(),
             })
         }
@@ -132,7 +132,7 @@ async fn sort_bought(admin: &mut PgConnection, me: Option<Uuid>, lists: &mut Val
 }
 
 async fn run(admin: &mut PgConnection, sql: String) {
-    let done = sqlx::query(AssertSqlSafe(sql)).execute(admin).await;
+    let done = sqlx::raw_sql(AssertSqlSafe(sql)).execute(admin).await;
     done.unwrap();
 }
 
@@ -181,13 +181,24 @@ async fn left(admin: &mut PgConnection) -> Value {
     out
 }
 
+/// Everybody who has an account, now or later: `own_shops_to_hide` answers nobody else.
+pub(crate) const ALL_SIGNED_IN: &str = r#"
+    CREATE OR REPLACE FUNCTION public.test_signs_in() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER AS $$
+    BEGIN
+      INSERT INTO auth.users (id) VALUES (NEW.id) ON CONFLICT DO NOTHING;
+      INSERT INTO auth.sessions (id, user_id) VALUES (NEW.id, NEW.id) ON CONFLICT DO NOTHING;
+      RETURN NEW;
+    END $$;
+    DROP TRIGGER IF EXISTS test_signs_in ON public."Profile";
+    CREATE TRIGGER test_signs_in AFTER INSERT ON public."Profile" FOR EACH ROW EXECUTE FUNCTION public.test_signs_in()"#;
+
 /// `ENO_SHARED_LIB_64_DB="$(fleetdb shared-lib-64)"`: a throwaway database with the site's tables, which are emptied.
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn blocks_as_typescript() {
     let url = std::env::var("ENO_SHARED_LIB_64_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     let full = std::env::var("SHARED_LIB_64_FULL").ok();
@@ -198,6 +209,7 @@ async fn blocks_as_typescript() {
     let mut lines = text.lines().map(|line| serde_json::from_str(line).unwrap());
     let first: Value = lines.next().unwrap();
     let mut admin = PgConnection::connect(&url).await.unwrap();
+    run(&mut admin, ALL_SIGNED_IN.to_owned()).await;
     let mut compared = 0;
     for case in lines {
         let mut settings = first[if case["on"] == true { "on" } else { "off" }].clone();
@@ -227,6 +239,10 @@ async fn blocks_as_typescript() {
                 if op == "hide" {
                     gone.push(what);
                 }
+                continue;
+            }
+            // The function wants the table, which every database has.
+            if op == "lists" && gone.contains(&"shops") {
                 continue;
             }
             let (mut got, mut want) = (answer(&cx, op, &call[1]).await, want.clone());

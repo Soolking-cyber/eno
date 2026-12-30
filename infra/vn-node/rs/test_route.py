@@ -106,6 +106,28 @@ methods = ["POST"]
 paths = ["/api/push/subscribe"]
 
 [[group]]
+name = "cases"
+owner = "test"
+on = true
+methods = ["POST"]
+paths = ["/api/disputes/{id}/messages"]
+
+[[group]]
+name = "hidden"
+owner = "test"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/blocks"]
+probe = "/api/blocks?only=ids"
+
+[[group]]
+name = "review"
+owner = "test"
+on = true
+methods = ["DELETE"]
+paths = ["/api/schools/{id}/review"]
+
+[[group]]
 name = "callback"
 owner = "test"
 on = true
@@ -1425,7 +1447,7 @@ class Route(unittest.TestCase):
         fine = file.read_text()
         file.write_text(fine.replace("location @eno_rs_to_next {", "location @eno_rs_elsewhere {"))
         try:
-            for group in ("partner", "chat", "thread", "begin", "everyday"):
+            for group in ("partner", "chat", "thread", "begin", "everyday", "cases", "hidden", "review"):
                 said = self.switch("on", group, code=1)
                 self.assertIn("nginx has no location @eno_rs_to_next", said)
                 self.assertIn("nothing was changed", said)

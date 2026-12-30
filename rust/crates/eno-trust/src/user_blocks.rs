@@ -11,7 +11,7 @@ use eno_base::app_review_gates::{Gate, Gates};
 use eno_base::unsubscribe_token::derived_key;
 use eno_core::cx::{Config, Cx};
 use eno_db::{Db, DbError, DbTime, cuid, sqlx};
-use eno_session::admin::AdminEmails;
+use eno_session::admin::{AdminEmails, Own};
 use hmac::{Hmac, Mac};
 use js_compat::base64;
 use sha2::Sha256;
@@ -463,22 +463,14 @@ pub async fn is_shop_only_block(ctx: &Cx, owner_id: Option<Uuid>) -> Result<bool
 }
 
 /// The shops whose listings `me` does not see: the blocked shops, newest first, then those bought from that a blocked person runs.
-pub async fn hidden_seller_ids_for(ctx: &Cx, me: Uuid) -> Result<Vec<String>, DbError> {
+pub async fn hidden_seller_ids_for(ctx: &Cx, me: Own) -> Result<Vec<String>, DbError> {
     if !blocking_on(&ctx.config) {
         return Ok(Vec::new());
     }
-    let people = profiles_blocked_by(ctx, me).await?;
-    let mut shops = blocked_shops(&ctx.db, me).await?;
-    if !people.is_empty() {
-        let bought: Vec<String> = sqlx::query_scalar(
-            r#"SELECT DISTINCT "sellerId" FROM "Conversation" WHERE "buyerProfileId" = $1 AND "sellerProfileId" = ANY($2) ORDER BY 1"#,
-        )
-        .bind(me)
-        .bind(people)
-        .fetch_all(&ctx.db)
-        .await?;
-        shops.extend(bought);
-    }
+    let people = profiles_blocked_by(ctx, me.id).await?;
+    let shops = sqlx::query_scalar("SELECT public.own_shops_to_hide($1, $2, $3)");
+    let shops = shops.bind(me.id).bind(me.session).bind(people);
+    let mut shops: Vec<String> = shops.fetch_all(&ctx.db).await?;
     let mut seen = HashSet::new();
     shops.retain(|id| seen.insert(id.clone()));
     Ok(shops)
@@ -491,4 +483,4 @@ pub fn is_missing_table(e: &DbError) -> bool {
 
 #[cfg(test)]
 #[path = "user_blocks_tests.rs"]
-mod tests;
+pub(crate) mod tests;

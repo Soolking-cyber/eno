@@ -12,16 +12,17 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use eno_core::cx::Cx;
-use eno_db::DbTime;
 use eno_guard::{ApiError, Json, code, exports};
-use eno_trust::dispute::{Notice, Role, notify, respondent};
+use eno_session::admin::Own;
+use eno_trust::dispute::{Notice, Role, notify};
 use serde_json::json;
 use uuid::Uuid;
 
-use super::disputes::{Door, Stop, WITHDRAWN, conflict, party};
+use super::disputes::{Door, Stop, conflict, party};
 
-pub fn routes() -> Router<Cx> {
-    let door = Arc::new(Door::default());
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    let door = Arc::new(Door::new(to_next));
     let post = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Request| {
         let own = cx.clone();
         let work = async move |me, _| withdraw(own, &id, me).await;
@@ -31,26 +32,20 @@ pub fn routes() -> Router<Cx> {
     Router::new().route("/api/disputes/{id}/withdraw", post)
 }
 
-async fn withdraw(cx: Cx, id: &str, me: Uuid) -> Result<Response, Stop> {
-    let (report, role) = party(&cx, id, me).await?;
-    if role != Role::Reporter {
+async fn withdraw(cx: Cx, id: &str, me: Own) -> Result<Response, Stop> {
+    let case = party(&cx, id, me).await?;
+    if case.role != Role::Reporter {
         return Err(ApiError::new(code!("forbidden"), StatusCode::FORBIDDEN).into());
     }
+    let report = case.report.id;
     let db = cx.db.clone();
     db.run_to_end(async move {
-        // ⛔ Never without `appealedAt IS NULL`: an appeal opens a case that the team had confirmed, and whoever could close it then would
-        // wipe that decision. A scammer would press the victim to do it.
-        let closed = sqlx::query(
-            r#"UPDATE "Report" SET status = 'dismissed', "resolvedBy" = $3, "resolvedAt" = $4
-               WHERE id = $1 AND status = 'open' AND "reporterProfileId" = $2 AND "appealedAt" IS NULL"#,
-        );
-        let closed = closed.bind(&report.id).bind(me).bind(WITHDRAWN).bind(DbTime::now());
-        if closed.execute(cx.db.one_write()).await?.rows_affected() == 0 {
-            return Err(conflict(code!("already_resolved")).into());
-        }
-        let other = respondent(&cx, &report.parties()).await?;
-        if let Some(other) = other.filter(|other| *other != me) {
-            notify(&cx, other, &report.id, Notice::WithdrawnRespondent).await;
+        let closed = sqlx::query_scalar("SELECT other FROM public.own_case_withdraw($1, $2, $3)");
+        let closed = closed.bind(me.id).bind(me.session).bind(&report);
+        let closed: Option<Option<Uuid>> = closed.fetch_optional(cx.db.one_write()).await?;
+        let other = closed.ok_or(conflict(code!("already_resolved")))?;
+        if let Some(other) = other {
+            notify(&cx, other, &report, Notice::WithdrawnRespondent).await;
         }
         Ok(Json(json!({ "ok": true })).into_response())
     })

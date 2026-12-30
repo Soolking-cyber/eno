@@ -24,20 +24,16 @@ use eno_core::{
 };
 use eno_db::{DbError, DbTime};
 use eno_guard::{ApiError, ClientIp, ErrorCode, Json, code, only_get};
-use eno_session::admin::{Caller, put_set_cookies};
-use eno_trust::dispute::{
-    PartyReport, Role, Stage, load_for_party, party_can_post, party_has_submitted, stage,
-};
+use eno_session::admin::{Caller, Own, put_set_cookies};
+use eno_trust::dispute::{OwnCase, Role, Stage, own_case, party_can_post, stage};
 use js_compat::{json, value::truthy};
 use serde::Serialize;
 use serde_json::{Map, Value};
 use uuid::Uuid;
 
-/// `resolvedBy` of a case its reporter took back.
-pub(super) const WITHDRAWN: &str = "withdrawn-by-reporter";
-
-pub fn routes() -> Router<Cx> {
-    let door = Arc::new(Door::default());
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    let door = Arc::new(Door::new(to_next));
     let get = async move |State(cx): State<Cx>, request: Request| {
         let work = async |me, _| Ok(Json(cases(&cx, me).await?).into_response());
         door.person(&cx, request, work).await
@@ -70,60 +66,54 @@ struct Case {
 #[sqlx(rename_all = "camelCase")]
 struct Row {
     id: String,
+    reported: bool,
     reason: String,
     status: String,
+    withdrawn: bool,
     created_at: DbTime,
     evidence_until: Option<DbTime>,
     last_message_at: Option<DbTime>,
-    resolved_by: Option<String>,
-    reporter_profile_id: Option<Uuid>,
+    messages: i64,
     listing_id: Option<String>,
-    listing_title: Option<String>,
-    listing_images: Option<String>,
-    message_count: i64,
+    title: Option<String>,
+    images: Option<String>,
 }
 
 /// The newest hundred, the open ones among them first.
-async fn cases(cx: &Cx, me: Uuid) -> Result<Cases, DbError> {
-    let shop = sqlx::query_scalar(r#"SELECT id FROM "Seller" WHERE "ownerId" = $1"#).bind(me);
-    let shop: Option<String> = shop.fetch_optional(&cx.db).await?;
+async fn cases(cx: &Cx, me: Own) -> Result<Cases, DbError> {
     let rows: Vec<Row> = sqlx::query_as(
-        r#"SELECT r.id, r.reason, r.status, r."createdAt", r."evidenceUntil", r."lastMessageAt", r."resolvedBy", r."reporterProfileId",
-                  l.id AS "listingId", l.title AS "listingTitle", l.images AS "listingImages",
-                  (SELECT count(*) FROM "DisputeMessage" m WHERE m."reportId" = r.id) AS "messageCount"
-           FROM "Report" r LEFT JOIN "Listing" l ON l.id = r."listingId"
-           WHERE r."reporterProfileId" = $1 OR r."targetProfileId" = $1 OR r."targetSellerId" = $2
-           ORDER BY r."createdAt" DESC, r.id LIMIT 100"#,
+        r#"SELECT id, reported, reason, status, withdrawn, "createdAt", "evidenceUntil", "lastMessageAt", messages, "listingId", title, images
+             FROM public.own_cases($1, $2)"#,
     )
-    .bind(me)
-    .bind(shop)
+    .bind(me.id)
+    .bind(me.session)
     .fetch_all(&cx.db)
     .await?;
     let now = DbTime::now();
-    let mut cases: Vec<Case> = rows.into_iter().map(|row| row.case(me, now)).collect();
+    let mut cases: Vec<Case> = rows.into_iter().map(|row| row.case(now)).collect();
     // Stable: of two with the same last activity the newer case stands first.
     cases.sort_by_key(|case| (case.status != "open", Reverse(case.last_activity_at)));
     Ok(Cases { cases })
 }
 
 impl Row {
-    fn case(self, me: Uuid, now: DbTime) -> Case {
+    fn case(self, now: DbTime) -> Case {
         Case {
-            role: if self.reporter_profile_id == Some(me) {
+            role: if self.reported {
                 Role::Reporter
             } else {
                 Role::Respondent
             },
             stage: stage(&self.status, self.evidence_until, now),
-            withdrawn: self.resolved_by.as_deref() == Some(WITHDRAWN),
+            withdrawn: self.withdrawn,
             created_at: self.created_at,
             evidence_until: self.evidence_until,
             last_activity_at: self.last_message_at.unwrap_or(self.created_at),
-            message_count: self.message_count,
+            message_count: self.messages,
             listing: self
                 .listing_id
-                .zip(self.listing_title)
-                .map(|(id, title)| Ad::new(id, title, self.listing_images.as_deref())),
+                .zip(self.title)
+                .map(|(id, title)| Ad::new(id, title, self.images.as_deref())),
             id: self.id,
             reason: self.reason,
             status: self.status,
@@ -163,6 +153,8 @@ fn first_image(images: Option<&str>) -> Option<Value> {
 #[derive(Debug)]
 pub(super) enum Stop {
     Said(ApiError),
+    /// Only Next can answer. ⛔ Never once something was counted or written.
+    ToNext,
     /// For the log; the visitor reads `internal_error`.
     Failed(Error),
 }
@@ -205,17 +197,24 @@ pub(super) const fn too_often(code: ErrorCode) -> ApiError {
 }
 
 /// `route({ auth: 'userId' })`
-#[derive(Default)]
 pub(super) struct Door {
+    to_next: fn() -> Response,
     sign_in: OnceLock<Result<Option<SupabaseHttp>, String>>,
 }
 
 impl Door {
+    pub(super) fn new(to_next: fn() -> Response) -> Self {
+        Self {
+            to_next,
+            sign_in: OnceLock::new(),
+        }
+    }
+
     pub(super) async fn person<F>(
         &self,
         cx: &Cx,
         request: Request,
-        work: impl FnOnce(Uuid, Request) -> F,
+        work: impl FnOnce(Own, Request) -> F,
     ) -> Response
     where
         F: Future<Output = Result<Response, Stop>>,
@@ -223,6 +222,10 @@ impl Door {
         let Some(caller) = self.caller(cx, &request) else {
             return ApiError::auth_required().into_response();
         };
+        // ⛔ Before anything else: Next refreshes such a session, and with it does the whole request.
+        if caller.needs_a_refresh() {
+            return (self.to_next)();
+        }
         let (method, path) = (request.method().clone(), request.uri().path().to_owned());
         let done = match person(&caller).await {
             Ok(me) => work(me, request).await,
@@ -230,6 +233,7 @@ impl Door {
         };
         let mut answer = done.unwrap_or_else(|stop| match stop {
             Stop::Said(said) => said.into_response(),
+            Stop::ToNext => (self.to_next)(),
             Stop::Failed(error) => {
                 tracing::error!(%error, op = "route.unhandled", path, %method);
                 ApiError::internal().into_response()
@@ -253,31 +257,38 @@ impl Door {
     }
 }
 
-async fn person(caller: &Caller) -> Result<Uuid, Stop> {
+async fn person(caller: &Caller) -> Result<Own, Stop> {
     let me = caller.profile_id().await.filter(|me| !me.is_empty());
     let me = me.ok_or(ApiError::auth_required())?;
     let me = Uuid::try_parse(me);
-    Ok(me.map_err(|_| Error::Other("a session that names no account".to_owned()))?)
+    let id = me.map_err(|_| Error::Other("a session that names no account".to_owned()))?;
+    let session = caller.session_id().await;
+    Ok(Own { id, session })
+}
+
+pub(super) const fn not_found() -> ApiError {
+    ApiError::new(code!("not_found"), StatusCode::NOT_FOUND)
 }
 
 /// ⛔ A case that is not there and one that is somebody else's are the same answer, before every other check: nothing may tell a stranger
 /// that an id is real.
-pub(super) async fn party(cx: &Cx, id: &str, me: Uuid) -> Result<(PartyReport, Role), Stop> {
+pub(super) async fn party(cx: &Cx, id: &str, me: Own) -> Result<OwnCase, Stop> {
     // PostgreSQL takes no NUL in a text, so no case has one.
     let found = if id.contains('\0') {
         None
     } else {
-        load_for_party(cx, id, me).await?
+        own_case(cx, me, id).await?
     };
-    Ok(found.ok_or(ApiError::new(code!("not_found"), StatusCode::NOT_FOUND))?)
+    Ok(found.ok_or(not_found())?)
 }
 
 /// While the window is open, and until this side has written its one statement.
-pub(super) async fn may_write(cx: &Cx, report: &PartyReport, me: Uuid) -> Result<(), Stop> {
+pub(super) fn may_write(case: &OwnCase) -> Result<(), Stop> {
+    let report = &case.report;
     if !party_can_post(&report.status, report.evidence_until, DbTime::now()) {
         return Err(conflict(code!("window_closed")).into());
     }
-    if party_has_submitted(cx, &report.id, me).await? {
+    if case.submitted {
         return Err(conflict(code!("already_submitted")).into());
     }
     Ok(())

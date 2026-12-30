@@ -157,6 +157,11 @@ impl Door {
         caller.ok_or_else(|| Error::Other("no sign-in with these settings".to_owned()).into())
     }
 
+    /// ⛔ Asked before anything else by a route that can hand on: Next refreshes such a session, and with it does the whole request.
+    pub fn ends_soon(&self) -> bool {
+        self.caller.as_ref().is_some_and(Caller::needs_a_refresh)
+    }
+
     /// `auth: 'profile'` and then the limit, both before the body is read.
     pub async fn member(&self, limit: Option<&Limit>) -> Result<Own, Failure> {
         let caller = self.caller()?;

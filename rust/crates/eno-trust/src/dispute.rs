@@ -3,7 +3,7 @@
 //! Every report is a case: the reporter, the reported side and the review team write in one thread while the evidence window is open, then
 //! the team decides. It is the complaint procedure the law asks for, not a chat: the team is always a party.
 //!
-//! ⛔ The reported side never learns who reported. The reporter sees the public name of the other side ([`counterparty_name`]). A row of
+//! ⛔ The reported side never learns who reported. The reporter sees the public name of the other side ([`OwnCase::counterparty`]). A row of
 //! the team has no sender.
 
 #![warn(unused, clippy::all, clippy::todo)]
@@ -23,20 +23,19 @@ use eno_core::{
     cx::{Cx, Error},
     supabase_admin::{EVIDENCE_BUCKET, admin_storage},
 };
-use eno_db::{DbError, DbTime, LockKey, cuid};
+use eno_db::{DbError, DbTime, cuid};
+use eno_session::admin::Own;
 use js_compat::{json, text::utf16_len};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use sqlx::Row;
 #[cfg(test)]
-use tests::stand_in::{clear_tombstones, send_push_to_profile};
+use tests::stand_in::send_push_to_profile;
 use uuid::Uuid;
 
 #[cfg(not(test))]
-use crate::{push::send_push_to_profile, storage_tombstones::clear_tombstones};
-use crate::{
-    push::{PushDelivery, PushInput, PushText},
-    storage_tombstones::TombstoneRef,
-};
+use crate::push::send_push_to_profile;
+use crate::push::{PushDelivery, PushInput, PushText};
 
 /// Both sides have 72 hours for their evidence.
 pub const WINDOW_MS: i64 = 259_200_000;
@@ -48,6 +47,9 @@ pub const IMAGES_MAX: usize = 6;
 
 /// How long a party's links to the pictures work. The team's page never signs again and asks for six hours.
 pub const SIGNED_FOR_S: u32 = 3600;
+
+/// `resolvedBy` of a case its reporter took back.
+pub const WITHDRAWN: &str = "withdrawn-by-reporter";
 
 const HOUR_MS: i64 = 3_600_000;
 const PAGE: usize = 200;
@@ -173,15 +175,6 @@ pub struct NewMessage<'a> {
     pub images: &'a [String],
 }
 
-/// What one party has to say, once.
-#[derive(Clone, Copy, Debug)]
-pub struct Statement<'a> {
-    pub sender: Uuid,
-    pub role: Role,
-    pub body: &'a str,
-    pub images: &'a [String],
-}
-
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct Written {
     pub id: String,
@@ -221,42 +214,74 @@ async fn owner_of(cx: &Cx, seller: &str) -> Result<Option<Uuid>, DbError> {
     Ok(owner.flatten())
 }
 
-/// `partyRoleFor`: the reported side is the reported account, or the owner of the reported shop.
-async fn role_in(cx: &Cx, report: &ReportRef<'_>, me: Uuid) -> Result<Option<Role>, DbError> {
-    if report.reporter == Some(me) {
-        return Ok(Some(Role::Reporter));
-    }
-    if report.target == Some(me) {
-        return Ok(Some(Role::Respondent));
-    }
-    let Some(seller) = filled(report.target_seller) else {
-        return Ok(None);
-    };
-    let owner = owner_of(cx, seller).await?;
-    Ok((owner == Some(me)).then_some(Role::Respondent))
+/// A case as one of its two sides reads it.
+#[derive(Debug)]
+pub struct OwnCase {
+    /// Without the accounts of the two sides.
+    pub report: PartyReport,
+    pub role: Role,
+    /// This side has written its one statement.
+    pub submitted: bool,
+    /// The reported side, for the reporter alone.
+    pub counterparty: Option<String>,
 }
 
-/// `PARTY_SELECT`. ⛔ Without `internalNote`, which the login may not read either.
-const PARTY_REPORT: &str = r#"SELECT id, reason, detail, severity, status, "reporterProfileId", "targetProfileId", "targetSellerId", "listingId",
-    "conversationId", "evidenceUntil", "lastMessageAt", "decisionNote", "sellerResponse", "sellerRespondedAt",
-    "appealNote", "appealImages", "appealedAt", "resolvedBy", "resolvedAt", "createdAt"
-    FROM "Report" WHERE id = $1"#;
-
-/// `loadDisputeForParty`. None for a case that is not there and for a stranger: the caller answers both alike.
+/// `loadDisputeForParty`, `partyHasSubmitted` and `counterpartyName`. None for a case that is not there and for a stranger: the caller
+/// answers both alike.
 ///
 /// # Errors
 /// The database's.
-pub async fn load_for_party(
-    cx: &Cx,
-    id: &str,
-    me: Uuid,
-) -> Result<Option<(PartyReport, Role)>, DbError> {
-    let report = sqlx::query_as::<_, PartyReport>(PARTY_REPORT).bind(id);
-    let Some(report) = report.fetch_optional(&cx.db).await? else {
+pub async fn own_case(cx: &Cx, me: Own, id: &str) -> Result<Option<OwnCase>, DbError> {
+    let row = sqlx::query(
+        r#"SELECT id, side = 'reporter' AS reported, submitted, reason, detail, status, "listingId", "conversationId", "evidenceUntil",
+                  "decisionNote", "sellerResponse", "sellerRespondedAt", "appealNote", "appealImages", "appealedAt", withdrawn, "resolvedAt",
+                  "createdAt", shop, person, address
+             FROM public.own_case($1, $2, $3)"#,
+    );
+    let row = row.bind(me.id).bind(me.session).bind(id);
+    let Some(row) = row.fetch_optional(&cx.db).await? else {
         return Ok(None);
     };
-    let role = role_in(cx, &report.parties(), me).await?;
-    Ok(role.map(|role| (report, role)))
+    let withdrawn: bool = row.try_get("withdrawn")?;
+    let name = |column: &str| -> Result<Option<String>, sqlx::Error> {
+        let name: Option<String> = row.try_get(column)?;
+        Ok(name.filter(|name| !name.is_empty()))
+    };
+    let address = name("address")?;
+    Ok(Some(OwnCase {
+        role: if row.try_get("reported")? {
+            Role::Reporter
+        } else {
+            Role::Respondent
+        },
+        submitted: row.try_get("submitted")?,
+        counterparty: name("shop")?
+            .or(name("person")?)
+            .or_else(|| mask_email_handle(address.as_deref())),
+        report: PartyReport {
+            id: row.try_get("id")?,
+            reason: row.try_get("reason")?,
+            detail: row.try_get("detail")?,
+            severity: None,
+            status: row.try_get("status")?,
+            reporter_profile_id: None,
+            target_profile_id: None,
+            target_seller_id: None,
+            listing_id: row.try_get("listingId")?,
+            conversation_id: row.try_get("conversationId")?,
+            evidence_until: row.try_get("evidenceUntil")?,
+            last_message_at: None,
+            decision_note: row.try_get("decisionNote")?,
+            seller_response: row.try_get("sellerResponse")?,
+            seller_responded_at: row.try_get("sellerRespondedAt")?,
+            appeal_note: row.try_get("appealNote")?,
+            appeal_images: row.try_get("appealImages")?,
+            appealed_at: row.try_get("appealedAt")?,
+            resolved_by: withdrawn.then(|| WITHDRAWN.to_owned()),
+            resolved_at: row.try_get("resolvedAt")?,
+            created_at: row.try_get("createdAt")?,
+        },
+    }))
 }
 
 /// `disputeStage`
@@ -402,9 +427,10 @@ pub async fn sign_evidence_urls(cx: &Cx, images: Vec<String>, ttl_s: u32) -> Vec
     linked(images, &signed)
 }
 
-#[derive(sqlx::FromRow)]
+/// One row of the thread. ⛔ Whose account wrote it is not here.
+#[derive(Debug, sqlx::FromRow)]
 #[sqlx(rename_all = "camelCase")]
-struct Message {
+pub struct Message {
     id: String,
     sender_role: String,
     body: String,
@@ -443,25 +469,49 @@ impl Message {
     }
 }
 
-/// `disputeTimeline`: the whole case in the order of time. What older cases hold in columns of the report is shown as messages, and a
-/// decided case has its decision, which is no row of the thread.
+/// What was said in a case, the oldest first. For the team.
 ///
 /// # Errors
-/// The database's. Pictures that cannot be signed are left out.
+/// The database's.
+pub async fn messages(cx: &Cx, report: &str) -> Result<Vec<Message>, DbError> {
+    let messages = sqlx::query_as(
+        r#"SELECT id, "senderRole", body, images, "createdAt" FROM "DisputeMessage"
+           WHERE "reportId" = $1 ORDER BY "createdAt", id"#,
+    );
+    Ok(messages.bind(report).fetch_all(&cx.db).await?)
+}
+
+/// [`messages`] of an own case, for one of its two sides; none for everybody else.
+///
+/// # Errors
+/// The database's.
+pub async fn own_messages(cx: &Cx, me: Own, report: &str) -> Result<Vec<Message>, DbError> {
+    let messages = sqlx::query_as(
+        r#"SELECT id, "senderRole", body, images, "createdAt" FROM public.own_case_messages($1, $2, $3)"#,
+    );
+    let messages = messages.bind(me.id).bind(me.session).bind(report);
+    Ok(messages.fetch_all(&cx.db).await?)
+}
+
+/// Whether a picture lies in the private bucket, so that whoever shows it needs a link for it.
+#[must_use]
+pub fn any_private_picture(messages: &[Message]) -> bool {
+    let images = |message: &Message| parse_images(message.images.as_deref());
+    messages
+        .iter()
+        .flat_map(images)
+        .any(|image| !is_public(&image))
+}
+
+/// `disputeTimeline`: the whole case in the order of time. What older cases hold in columns of the report is shown as messages, and a
+/// decided case has its decision, which is no row of the thread. Pictures that cannot be signed are left out.
 pub async fn timeline(
     cx: &Cx,
     report: &PartyReport,
+    messages: Vec<Message>,
     ttl_s: u32,
     audience: Audience,
-) -> Result<Vec<TimelineItem>, DbError> {
-    let messages: Vec<Message> = sqlx::query_as(
-        r#"SELECT id, "senderRole", body, images, "createdAt" FROM "DisputeMessage"
-           WHERE "reportId" = $1 ORDER BY "createdAt", id"#,
-    )
-    .bind(&report.id)
-    .fetch_all(&cx.db)
-    .await?;
-
+) -> Vec<TimelineItem> {
     let from_report = |what: &str, role, body: &str, images, at| TimelineItem {
         id: format!("{what}-{}", report.id),
         kind: ItemKind::Message,
@@ -532,7 +582,7 @@ pub async fn timeline(
     }
     // Stable: a decision stands after the message of the same moment.
     items.sort_by_key(|item| item.at);
-    Ok(items)
+    items
 }
 
 /// What a person is told about a case, the keys of `DISPUTE_COPY`.
@@ -717,78 +767,49 @@ pub async fn add_message(
     Ok(written)
 }
 
-/// `addPartyStatementOnce`: a party's one statement. None when it has written before; of two at the same moment one is kept.
+/// What became of a statement.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum Stated {
+    /// Its id.
+    Made(String),
+    /// This side has written before.
+    Twice,
+    /// The case or its window has closed meanwhile.
+    Closed,
+    /// No such case, or not a side of it.
+    Missing,
+}
+
+/// `addPartyStatementOnce`: a party's one statement, and the notice to the other side. Of two at the same moment one is kept. The caller
+/// keeps [`BODY_MAX`], [`IMAGES_MAX`] and [`is_evidence_path`].
 ///
 /// # Errors
-/// The database's, and then nothing is stored. What comes after the statement (the clean-up list, the notice) only reaches the log.
-pub async fn add_party_statement_once(
+/// The database's, and then nothing is stored.
+pub async fn add_own_statement(
     cx: &Cx,
-    report: &ReportRef<'_>,
-    statement: &Statement<'_>,
-) -> Result<Option<Written>, DbError> {
-    let Statement {
-        sender,
-        role,
-        body,
-        images,
-    } = *statement;
-    let role = SenderRole::from(role);
-    // ⛔ The words of the TypeScript, so that the two apps wait for each other.
-    let lock = LockKey::text(format!("dispute-stmt:{}:{sender}", report.id));
-    let (id, body, column) = (
-        report.id.to_owned(),
-        body.to_owned(),
-        images_column(images)?,
+    me: Own,
+    report: &str,
+    body: &str,
+    images: &[String],
+) -> Result<Stated, DbError> {
+    let id = cuid();
+    let written = sqlx::query_as::<_, (String, Option<Uuid>)>(
+        "SELECT outcome, other FROM public.own_case_statement($1, $2, $3, $4, $5, $6)",
     );
-    let written = cx.db.transaction(move |tx| {
-        Box::pin(async move {
-            tx.lock(&lock).await?;
-            let has = sqlx::query_scalar(HAS_SUBMITTED).bind(&id).bind(sender);
-            let has: bool = has.fetch_one(&mut **tx).await?;
-            if has {
-                return Ok(None);
+    let written = written.bind(me.id).bind(me.session).bind(report);
+    let written = written.bind(&id).bind(body).bind(images);
+    let (outcome, other) = written.fetch_one(cx.db.one_write()).await?;
+    Ok(match outcome.as_str() {
+        "made" => {
+            if let Some(other) = other {
+                notify(cx, other, report, Notice::NewMessage).await;
             }
-            let written = Written {
-                id: cuid(),
-                created_at: DbTime::now(),
-            };
-            sqlx::query(INSERT)
-                .bind(&written.id)
-                .bind(&id)
-                .bind(sender)
-                .bind(role.as_str())
-                .bind(body)
-                .bind(column)
-                .bind(written.created_at)
-                .execute(&mut **tx)
-                .await?;
-            // The new row holds its report: it is there.
-            sqlx::query(TOUCH)
-                .bind(&id)
-                .bind(written.created_at)
-                .execute(&mut **tx)
-                .await?;
-            Ok::<_, DbError>(Some(written))
-        })
-    });
-    let Some(written) = written.await? else {
-        return Ok(None);
-    };
-    // The statement holds its pictures now: they leave the list of files to delete. If that fails, the sweep sees that they are in use.
-    let claimed = images.iter().take(IMAGES_MAX).map(|path| TombstoneRef {
-        bucket: EVIDENCE_BUCKET.to_owned(),
-        path: path.clone(),
-    });
-    let claimed: Vec<TombstoneRef> = claimed.collect();
-    if !claimed.is_empty()
-        && let Err(error) = clear_tombstones(cx, &claimed).await
-    {
-        log_failure(&error, "dispute.evidence.claim");
-    }
-    if let Err(error) = notify_others(cx, report, role, Some(sender)).await {
-        log_failure(&error, "dispute.statement.notify");
-    }
-    Ok(Some(written))
+            Stated::Made(id)
+        }
+        "twice" => Stated::Twice,
+        "closed" => Stated::Closed,
+        _ => Stated::Missing,
+    })
 }
 
 #[derive(sqlx::FromRow)]
@@ -867,35 +888,6 @@ async fn nudge(cx: &Cx, case: &Closing, now: DbTime) -> Result<bool, DbError> {
     }
     notify(cx, to, &case.id, Notice::WindowClosing).await;
     Ok(true)
-}
-
-/// `counterpartyName`: the reported side as the reporter saw it, the shop or the person. ⛔ The reporter is never named to the other side.
-///
-/// # Errors
-/// The database's.
-pub async fn counterparty_name(
-    cx: &Cx,
-    target_seller: Option<&str>,
-    target: Option<Uuid>,
-) -> Result<Option<String>, DbError> {
-    if let Some(seller) = filled(target_seller) {
-        let name = sqlx::query_scalar::<_, String>(r#"SELECT name FROM "Seller" WHERE id = $1"#);
-        let name = name.bind(seller).fetch_optional(&cx.db).await?;
-        if let Some(name) = name.filter(|name| !name.is_empty()) {
-            return Ok(Some(name));
-        }
-    }
-    let Some(target) = target else {
-        return Ok(None);
-    };
-    let person = sqlx::query_as::<_, (Option<String>, Option<String>)>(
-        r#"SELECT "displayName", email FROM "Profile" WHERE id = $1"#,
-    );
-    let person = person.bind(target).fetch_optional(&cx.db).await?;
-    let (name, email) = person.unwrap_or_default();
-    Ok(name
-        .filter(|name| !name.is_empty())
-        .or_else(|| mask_email_handle(email.as_deref())))
 }
 
 #[cfg(test)]

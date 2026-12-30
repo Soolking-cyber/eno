@@ -14,19 +14,18 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use eno_core::cx::Cx;
-use eno_db::DbTime;
-use eno_guard::{ApiError, Json, Limit, RateLimiter, code, exports, read_json_within};
-use eno_trust::dispute::{
-    BODY_MAX, IMAGES_MAX, Role, Statement, add_party_statement_once, is_evidence_path,
+use eno_guard::{
+    ApiError, JSON_BODY_CAP, Json, Limit, RateLimiter, code, exports, read_json_within,
 };
+use eno_session::admin::Own;
+use eno_trust::dispute::{BODY_MAX, IMAGES_MAX, Stated, add_own_statement, is_evidence_path};
 use js_compat::{
     text::{trim, utf16_truncate},
     value::{to_text, truthy},
 };
 use serde_json::{Value, json};
-use uuid::Uuid;
 
-use super::disputes::{Door, Stop, bad, conflict, log_failure, may_write, party, too_often};
+use super::disputes::{Door, Stop, bad, conflict, may_write, not_found, party, too_often};
 
 pub(super) const PER_PERSON: Limit = Limit {
     bucket: "dispute-message",
@@ -34,11 +33,9 @@ pub(super) const PER_PERSON: Limit = Limit {
     window_sec: 3600,
     strict: false,
 };
-/// As much as Next hands over.
-const MAX_BODY: usize = 10 << 20;
-
-pub fn routes() -> Router<Cx> {
-    let door = Arc::new(Door::default());
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    let door = Arc::new(Door::new(to_next));
     let post = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Request| {
         let own = cx.clone();
         let work = async move |me, request| write(own, &id, me, request).await;
@@ -48,31 +45,28 @@ pub fn routes() -> Router<Cx> {
     Router::new().route("/api/disputes/{id}/messages", post)
 }
 
-async fn write(cx: Cx, id: &str, me: Uuid, request: Request) -> Result<Response, Stop> {
-    let (report, role) = party(&cx, id, me).await?;
-    may_write(&cx, &report, me).await?;
-    if !cx.db.check(&PER_PERSON, &me.to_string()).await.allowed {
+async fn write(cx: Cx, id: &str, me: Own, request: Request) -> Result<Response, Stop> {
+    let case = party(&cx, id, me).await?;
+    may_write(&case)?;
+    if !cx.db.check(&PER_PERSON, &me.id.to_string()).await.allowed {
         return Err(too_often(code!("rate_limited")).into());
     }
-    let body = read_json_within(request, MAX_BODY).await;
+    let body = read_json_within(request, JSON_BODY_CAP).await;
     let body = body.map_err(|_| bad(code!("invalid_body")))?;
-    let (body, images) = statement(&body, &report.id)?;
+    let report = case.report.id;
+    let (body, images) = statement(&body, &report)?;
     // To its end, also when the visitor leaves: the statement cannot be sent again.
     let db = cx.db.clone();
     db.run_to_end(async move {
-        let statement = Statement {
-            sender: me,
-            role,
-            body: &body,
-            images: &images,
-        };
-        let written = add_party_statement_once(&cx, &report.parties(), &statement).await?;
-        let written = written.ok_or(conflict(code!("already_submitted")))?;
-        if role == Role::Respondent && report.seller_responded_at.is_none() {
-            responded(&cx, &report.id).await;
+        match add_own_statement(&cx, me, &report, &body, &images).await? {
+            Stated::Made(id) => {
+                let answer = json!({ "ok": true, "id": id });
+                Ok((StatusCode::CREATED, Json(answer)).into_response())
+            }
+            Stated::Twice => Err(conflict(code!("already_submitted")).into()),
+            Stated::Closed => Err(conflict(code!("window_closed")).into()),
+            Stated::Missing => Err(not_found().into()),
         }
-        let answer = json!({ "ok": true, "id": written.id });
-        Ok((StatusCode::CREATED, Json(answer)).into_response())
     })
     .await
 }
@@ -94,16 +88,4 @@ fn statement(body: &Value, report: &str) -> Result<(String, Vec<String>), ApiErr
         return Err(bad(code!("invalid_body")));
     }
     Ok((text, images))
-}
-
-/// Takes the case out of the team's list of buyers who wait. ⛔ Only the time: with `sellerResponse` too, the statement would be shown twice.
-async fn responded(cx: &Cx, report: &str) {
-    let done = sqlx::query(r#"UPDATE "Report" SET "sellerRespondedAt" = $2 WHERE id = $1"#);
-    let done = done.bind(report).bind(DbTime::now());
-    let op = "dispute.markSellerResponded";
-    match done.execute(cx.db.one_write()).await {
-        Ok(done) if done.rows_affected() > 0 => {}
-        Ok(_) => log_failure(&"the report is gone", op),
-        Err(error) => log_failure(&eno_db::DbError::from(error), op),
-    }
 }

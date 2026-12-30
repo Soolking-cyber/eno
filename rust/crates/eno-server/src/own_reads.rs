@@ -120,7 +120,8 @@ impl OwnReads {
         use eno_chat::routes::{
             conversations, conversations_id, conversations_id_messages,
             conversations_id_messages_mid, conversations_id_offer, conversations_id_typing,
-            conversations_unread, messages_id_reactions, report, report_appeal,
+            conversations_unread, disputes, disputes_id, disputes_id_messages,
+            disputes_id_withdraw, messages_id_reactions, report, report_appeal,
             reports_id_supplement,
         };
         use eno_listings::routes::{
@@ -187,6 +188,11 @@ impl OwnReads {
             .merge(report::routes())
             .merge(report_appeal::routes())
             .merge(reports_id_supplement::routes())
+            .merge(disputes::routes(to_next))
+            .merge(disputes_id::routes(to_next))
+            .merge(disputes_id_messages::routes(to_next))
+            .merge(disputes_id_withdraw::routes(to_next))
+            .merge(eno_calls::routes::blocks::ids(to_next))
             .merge(consent)
             .merge(calls)
             .layer(map_response(kept_by_nobody))

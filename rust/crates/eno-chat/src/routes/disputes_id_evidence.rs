@@ -21,6 +21,7 @@ use eno_core::{
 };
 use eno_db::DbTime;
 use eno_guard::{Json, Limit, RateLimiter, code, exports, read_bytes};
+use eno_session::admin::Own;
 use eno_trust::{
     dispute::{IMAGES_MAX, SIGNED_FOR_S, sign_evidence_urls},
     media::{
@@ -31,7 +32,6 @@ use eno_trust::{
 use memchr::{memchr, memmem};
 use serde::Serialize;
 use serde_json::json;
-use uuid::Uuid;
 
 use super::disputes::{Door, Stop, bad, log_failure, may_write, party, too_often};
 
@@ -49,9 +49,9 @@ const COUNTED_FOR: Duration = Duration::from_secs(8 * 24 * 3600);
 /// The pictures of one statement, and a frame around them.
 const MAX_BODY: usize = IMAGES_MAX * IMG_MAX_BYTES + 1024 * 1024;
 
-/// `pixels`: the photo process, `eno_photos::Photos`.
-pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
-    let door = Arc::new(Door::default());
+/// `pixels`: the photo process, `eno_photos::Photos`. `to_next` hands the request on.
+pub fn routes(pixels: impl Pixels + Send + 'static, to_next: fn() -> Response) -> Router<Cx> {
+    let door = Arc::new(Door::new(to_next));
     let pixels = Arc::new(pixels);
     let post = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Request| {
         let own = cx.clone();
@@ -77,11 +77,12 @@ async fn upload(
     cx: Cx,
     pixels: Arc<impl Pixels + Send + 'static>,
     id: &str,
-    me: Uuid,
+    me: Own,
     request: Request,
 ) -> Result<Response, Stop> {
-    let (report, _) = party(&cx, id, me).await?;
-    may_write(&cx, &report, me).await?;
+    let case = party(&cx, id, me).await?;
+    may_write(&case)?;
+    let (report, me) = (case.report, me.id);
     if !cx.db.check(&PER_PERSON, &me.to_string()).await.allowed {
         return Err(too_often(code!("rate_limited")).into());
     }
