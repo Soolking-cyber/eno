@@ -1509,8 +1509,8 @@ class Route(unittest.TestCase):
                         self.assertIn("nothing was changed", answer)
                         self.assertEqual((self.on(), self.requests()), ("", []))
                         (self.dir / f"docker-{image}").unlink()
-            self.switch("on", group)
-            self.switch("off", group)
+            # Both have it: the next question is put to the Rust server, and the one of this stand has no such address.
+            self.assertIn(f"127.0.0.1:{PORTS['3003']} does not have", self.switch("on", group, code=1))
         # Nobody else is asked for it.
         (self.dir / "docker").unlink()
         self.switch("on", "demo")
