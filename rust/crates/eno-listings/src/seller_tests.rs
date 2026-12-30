@@ -26,7 +26,7 @@ impl Run {
         let turn = ONE_AT_A_TIME.lock().await;
         let url = std::env::var("CORE6_DB").unwrap();
         assert!(
-            url.contains("@127.0.0.1:5571/eno_gate_u_"),
+            url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
             "not the throwaway database"
         );
         Self {
@@ -225,6 +225,88 @@ async fn the_same_edits_as_in_typescript() {
             json!({ "ok": false, "code": 400, "error": "Invalid body" })
         );
     }
+}
+
+/// The same recording for the shop of the person's own: the answer and the columns of TypeScript, or the save is Next's and nothing has changed.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn an_own_save_is_as_in_typescript_or_left_to_next() {
+    const ME: &str = "00000000-0000-4000-8000-000000000001";
+    let mut run = Run::start().await;
+    let mut cases = lines(include_str!(
+        "../tests/fixtures/shared-lib_core-6-seller.jsonl"
+    ));
+    run.all(&cases.next().unwrap()[1]).await;
+    run.sql(&format!(
+        "INSERT INTO auth.users (id) VALUES ('{ME}') ON CONFLICT DO NOTHING"
+    ))
+    .await;
+    run.sql(&format!(
+        "INSERT INTO auth.sessions (id, user_id) VALUES ('{ME}', '{ME}') ON CONFLICT DO NOTHING"
+    ))
+    .await;
+    let cx = run.cx(&[]);
+    let id = Uuid::parse_str(ME).unwrap();
+    let me = Own {
+        id,
+        session: Some(id),
+    };
+    let (mut same, mut of_next, mut badges, mut points) = (0, 0, 0, 0);
+    for case in cases {
+        let (shop, body) = (case[0].as_str().unwrap(), &case[1]);
+        // Another shop than the own one, and a body that the route refuses.
+        if case[2] != "s1" || body.is_null() {
+            continue;
+        }
+        run.sql(r#"DELETE FROM "TrustEvent""#).await;
+        run.sql(r#"DELETE FROM "Seller" WHERE id = 's1'"#).await;
+        run.sql(&seed(shop)).await;
+        let was = row(&mut run).await;
+        let got = save_own_shop(&cx, me, body).await.unwrap();
+        let diff = changed(&mut run, &was).await;
+        if got == OwnShop::ToNext {
+            assert_eq!(diff, json!({}), "{case}");
+            let badge = shop.starts_with("badge") && body.get("name").is_some();
+            if badge {
+                badges += 1;
+            } else if case[6] == 1 {
+                points += 1;
+            } else {
+                assert!(OF_NEXT.iter().any(|key| body.get(key).is_some()), "{case}");
+            }
+            of_next += 1;
+        } else {
+            assert_eq!(got, OwnShop::Said(case[3].clone()), "{case}");
+            assert_eq!(diff, case[4], "{case}");
+            assert_eq!((&case[5], &case[6]), (&json!([]), &json!(0)), "{case}");
+            same += 1;
+        }
+    }
+    println!(
+        "{same} as TypeScript, {of_next} left to Next: {badges} badges, {points} trust events"
+    );
+    assert!(same > 50 && badges > 0 && points > 0);
+
+    // Once the event is there, a full shop is saved here.
+    run.sql(r#"DELETE FROM "Seller" WHERE id = 's1'"#).await;
+    run.sql(&seed("full")).await;
+    let bio = json!({ "bio": "new" });
+    assert_eq!(save_own_shop(&cx, me, &bio).await.unwrap(), OwnShop::ToNext);
+    run.sql(&format!(r#"INSERT INTO "TrustEvent" (id, "subjectProfileId", type, delta, reason) VALUES ('t', '{ME}', 'engagement', 0, 'profile_complete')"#)).await;
+    let ok = OwnShop::Said(json!({ "ok": true }));
+    assert_eq!(save_own_shop(&cx, me, &bio).await.unwrap(), ok);
+    assert_eq!(row(&mut run).await["bio"], "new");
+    // An ended session, and nobody's shop.
+    let over = Own {
+        session: Some(Uuid::nil()),
+        ..me
+    };
+    assert_eq!(
+        save_own_shop(&cx, over, &bio).await.unwrap(),
+        OwnShop::Ended
+    );
+    run.sql(r#"DELETE FROM "Seller" WHERE id = 's1'"#).await;
+    assert_eq!(save_own_shop(&cx, me, &bio).await.unwrap(), OwnShop::None);
 }
 
 #[test]

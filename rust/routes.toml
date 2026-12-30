@@ -708,6 +708,45 @@ on = true
 methods = ["POST"]
 paths = ["/api/profile/locale"]
 
+# The person and the shop (group J4). The functions of scripts/rust-login-shop.sql write a name, a picture, a public text and an address, and
+# nothing else: a save with a new phone number or a field of the legal identity goes on to Next whole, and so do a new name of an approved shop
+# and the save that fills a shop out for the first time, which the trust score hears of. Making a shop is `/api/profile/account-type`, Next's.
+#
+# Whether an address (@handle) is free, asked while it is typed.
+[[group]]
+name = "handle-check"
+owner = "group-j4"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/handle/check"]
+probe = "/api/handle/check?h=alex"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# Claiming or changing the address of the person or of their shop. The old one is free at once and leads nowhere, whichever server answers.
+[[group]]
+name = "handle-claim"
+owner = "group-j4"
+on = true
+methods = ["POST"]
+paths = ["/api/handle"]
+
+# The person's name and picture.
+[[group]]
+name = "profile-edit"
+owner = "group-j4"
+on = true
+methods = ["PATCH"]
+paths = ["/api/profile"]
+
+# The shop's banner, picture and public words.
+[[group]]
+name = "shop-edit"
+owner = "group-j4"
+on = true
+methods = ["PATCH"]
+paths = ["/api/seller"]
+
 # ⛔ The next two hold secrets: whoever has a device's address can send to it. A device belongs to the account that registered it last.
 [[group]]
 name = "push-browser"

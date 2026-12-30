@@ -122,7 +122,7 @@ async fn ask(cx: &Cx, mut request: Request) -> (u16, HeaderMap, String) {
     let ip = ClientIp("203.0.113.9".into());
     request.extensions_mut().insert(ip);
     let all = routes()
-        .merge(profile::routes())
+        .merge(profile::routes(handed_on))
         .merge(profile_locale::routes(handed_on))
         .merge(profile_digest_prefs::routes(handed_on))
         .merge(profile_reminder_prefs::routes(handed_on));
@@ -371,7 +371,7 @@ async fn answers_and_rows_as_typescript() {
     let here = |text: &str| text.replace("https://supabase.eno.vn", &auth);
     let head: Head = serde_json::from_str(&here(&head)).unwrap();
     let shared = cx(&url, Some(&auth), &next);
-    let (mut count, mut other, mut wrong) = (0, 0, Vec::new());
+    let (mut count, mut other, mut handed, mut wrong) = (0, 0, 0, Vec::new());
     for line in lines {
         let line = here(&line);
         let case: Case = serde_json::from_str(&line).unwrap();
@@ -393,6 +393,22 @@ async fn answers_and_rows_as_typescript() {
             (case.status, case.text.clone()),
             head.starts[&case.seed].clone(),
         );
+        // Another number, or one that is refused: Next's, with nothing done here.
+        if status == 421 {
+            let sent = js_compat::json::parse_bytes(&latin1(&case.body)).unwrap();
+            assert!(
+                case.route.is_empty() && sent.get("phone").is_some(),
+                "{line}"
+            );
+            assert_eq!(text, "", "{line}");
+            let mut start = head.starts[&case.seed].clone();
+            start.sort();
+            assert_eq!(rows(&mut admin, &head.state).await, start, "{line}");
+            assert!(told.lock().unwrap().is_empty(), "{line}");
+            handed += 1;
+            count += 1;
+            continue;
+        }
         let instead = (case.status == 500).then(|| case.instead()).flatten();
         // Only the count of the limiter: here nothing is written before such a body is refused.
         let counts = |row: &&String| instead.is_none() || row.starts_with(r#"["R""#);
@@ -408,6 +424,10 @@ async fn answers_and_rows_as_typescript() {
         left.sort();
         // A language that could not be written: TypeScript logs that and says `ok`.
         if case.route == "locale" && case.seed == "noprofile" && case.status == 200 {
+            expected = (500, r#"{"error":"internal_error"}"#.to_owned());
+        }
+        // A trigger of this seed fails every write with the error of a number that is taken. A write without a number has no such reason.
+        if case.route.is_empty() && case.seed == "noprofile" && case.status == 409 {
             expected = (500, r#"{"error":"internal_error"}"#.to_owned());
         }
         if let Some(error) = instead {
@@ -454,7 +474,7 @@ async fn answers_and_rows_as_typescript() {
         "{} wrong of {count}: {first:#?}",
         wrong.len()
     );
-    println!("{count} cases, {other} of them not a 500 here");
+    println!("{count} cases, {other} of them not a 500 here, {handed} handed on");
     assert!(count > 800 && other > 20);
     assert!(shared.db.shutdown(Duration::from_secs(10)).await);
 }

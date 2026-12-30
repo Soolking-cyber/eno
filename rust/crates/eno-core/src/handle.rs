@@ -30,12 +30,18 @@ struct Rules {
 
 const REAL: Rules = Rules { log: log_error };
 
-/// Claims (or changes to) `raw` for one owner and frees the owner's previous name, in one transaction.
-/// `Taken` also means that another handle has its subdomain key.
-pub async fn claim_handle(db: &Db, owner: &HandleOwner, raw: &str) -> Result<String, HandleError> {
+/// The handle that `raw` asks for, if it may be one.
+pub fn wanted_handle(raw: &str) -> Result<String, HandleError> {
     let lowered = to_lower_case(trim(raw));
     let h = lowered.strip_prefix('@').unwrap_or(&lowered).to_owned();
     validate_handle(&h)?;
+    Ok(h)
+}
+
+/// Claims (or changes to) `raw` for one owner and frees the owner's previous name, in one transaction.
+/// `Taken` also means that another handle has its subdomain key.
+pub async fn claim_handle(db: &Db, owner: &HandleOwner, raw: &str) -> Result<String, HandleError> {
+    let h = wanted_handle(raw)?;
     let (owner, name) = (owner.clone(), h.clone());
     let done: Result<(), HandleError> = db
         .transaction(move |tx| {

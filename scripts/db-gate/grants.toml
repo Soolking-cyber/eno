@@ -202,6 +202,12 @@ functions = [
   "own_shops_to_hide(uuid, uuid, uuid[])",
   "own_school_review_save(uuid, uuid, text, text, jsonb)",
   "own_school_review_drop(uuid, uuid, text)",
+  # The own name and picture, the public words and pictures of the own shop, and the address of either (scripts/rust-login-shop.sql), by a live
+  # session. ⛔ None takes a phone or a field of the legal identity, or touches an approval or the trust score.
+  "own_phone_stands(uuid, uuid, text)",
+  "own_profile_save(uuid, uuid, text, boolean, text)",
+  "own_shop_save(uuid, uuid, jsonb)",
+  "own_handle_claim(uuid, uuid, boolean, text)",
   # new-apple (scripts/rust-login-timers-2.sql): status and price of the new goods of three shops eno runs, and of nothing else.
   "new_goods_links(text)",
   "new_goods_sold(text[])",

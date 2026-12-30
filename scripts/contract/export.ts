@@ -497,6 +497,7 @@ const READS: Record<string, string[]> = {
   'saved-searches': ['district-words.json', 'i18n.json', 'listings-districts.json', 'taxonomy.json'],
   'saved-searches-write': ['district-words.json', 'i18n.json', 'listings-districts.json', 'taxonomy.json'],
   'saved-searches-change': [], 'mail-switches': [], 'profile-language': ['i18n.json'], 'push-browser': [], 'push-app': [],
+  'handle-check': ['content-lists.json'], 'handle-claim': ['content-lists.json'], 'profile-edit': [], 'shop-edit': [],
   // Teachers, schools and the search of the assistants.
   'ask': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
   'schools-state': [], 'schools-own': [], 'schools-write': ['publish-words.json'], 'school-review-write': ['publish-words.json'],

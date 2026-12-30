@@ -1,7 +1,7 @@
 //! `src/app/api/seller/route.ts`; unit `area:seller#1`, note `area-seller-1.md`.
 //!
-//! A shop owner edits their own shop. What may be written is [`update_seller_core`]'s, which the partner API uses too. What the routes under
-//! `/api/seller/` share stands here as well.
+//! A shop owner edits the public words and pictures of their own shop, by the rules of the partner API. A save with a phone number or a field of the
+//! legal identity is Next's, whole. What the routes under `/api/seller/` share stands here as well.
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::{
@@ -22,17 +22,14 @@ use eno_core::{
     supabase_admin::BUSINESS_VERIFICATION_BUCKET,
     supabase_server_fetch::SupabaseHttp,
 };
-use eno_db::{BoxFuture, Db, DbError, DbTime};
+use eno_db::{Db, DbError, DbTime};
 use eno_guard::{
     ApiError, BodyFault, ClientIp, Json, Limit, code, enforce, error_text, exports,
     read_json_within,
 };
-use eno_listings::seller::update_seller_core;
-use eno_session::admin::{Caller, PhoneCredit, put_set_cookies};
-use eno_trust::{
-    storage_tombstones::{TombstoneReason, TombstoneRef, write_tombstones},
-    trust::record_phone_verified,
-};
+use eno_listings::seller::{OwnShop, save_own_shop};
+use eno_session::admin::{Caller, Own, put_set_cookies};
+use eno_trust::storage_tombstones::{TombstoneReason, TombstoneRef, write_tombstones};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 use uuid::Uuid;
@@ -42,20 +39,21 @@ const PATH: &str = "/api/seller";
 /// As much of a body as Next hands over: a longer one is no JSON.
 pub(super) const MAX_JSON: usize = 10 * 1024 * 1024;
 
-pub fn routes() -> Router<Cx> {
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
     let door = Arc::new(Door::new(PATH));
     let patch = async move |State(cx): State<Cx>, request: Request| {
         let own = cx.clone();
         let edit = |me, request| edit(own, me, request);
-        door.profile(&cx, request, edit).await
+        door.own(&cx, to_next, request, edit).await
     };
     Router::new().route(PATH, exports().patch(patch).done())
 }
 
 /// `PATCH /api/seller`
-async fn edit(cx: Cx, me: Uuid, request: Request) -> Result<Response, Refusal> {
+async fn edit(cx: Cx, me: Own, request: Request) -> Result<Response, Refusal> {
     // Before the body is read.
-    let seller = own_shop(&cx.db, me).await?;
+    own_shop(&cx.db, me.id).await?;
     // Any JSON will do, and what is no object changes nothing. A bare `null` is refused.
     let body = read_json_within(request, MAX_JSON).await;
     let Some(mut body) = body.ok().filter(|body| !body.is_null()) else {
@@ -63,9 +61,13 @@ async fn edit(cx: Cx, me: Uuid, request: Request) -> Result<Response, Refusal> {
     };
     leave_out_a_blank_number(&mut body);
     let db = cx.db.clone();
-    let done = db
-        .run_to_end(async move { update_seller_core(&cx, &seller, &me.to_string(), &body).await });
-    Ok(saved(&done.await?)?)
+    let done = db.run_to_end(async move { save_own_shop(&cx, me, &body).await });
+    match done.await? {
+        OwnShop::Said(said) => Ok(saved(&said)?),
+        OwnShop::ToNext => Err(Refusal::ToNext),
+        OwnShop::None => Err(no_storefront().into()),
+        OwnShop::Ended => Err(ApiError::auth_required().into()),
+    }
 }
 
 /// An editor of before sends a blank `idNumber` with every save: here only `null` clears it.
@@ -77,7 +79,7 @@ fn leave_out_a_blank_number(body: &mut Value) {
     }
 }
 
-/// The answer to what [`update_seller_core`] says: `{ ok: true }` or `{ ok: false, code, error }`, as in TypeScript.
+/// The answer to what `update_seller_core` says: `{ ok: true }` or `{ ok: false, code, error }`, as in TypeScript.
 fn saved(done: &Value) -> Result<Response, Error> {
     if done["ok"] == true {
         return Ok(Json(json!({ "ok": true })).into_response());
@@ -95,6 +97,8 @@ fn saved(done: &Value) -> Result<Response, Error> {
 /// Why a route here gives no answer of its own.
 pub(super) enum Refusal {
     Code(ApiError),
+    /// Only Next can do it, with the whole request. ⛔ Never once something was counted or written.
+    ToNext,
     /// Nobody expected it: it is logged, the visitor reads `internal_error`.
     Fault(Error),
 }
@@ -114,15 +118,6 @@ impl From<Error> for Refusal {
 impl From<DbError> for Refusal {
     fn from(error: DbError) -> Self {
         Self::Fault(error.into())
-    }
-}
-
-/// What a phone confirmed after the account was made adds to its trust.
-struct Credit(Db);
-
-impl PhoneCredit for Credit {
-    fn record_phone_verified(&self, profile: Uuid) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move { record_phone_verified(&self.0, profile).await.map(drop) })
     }
 }
 
@@ -182,12 +177,14 @@ impl Door {
         self.answer(&caller, &method, done)
     }
 
-    /// `auth: 'profile'`: the auth server is asked, and the account has its row.
-    async fn profile<F>(
+    /// `auth: 'profile'` for a route that knows of the person only who they are and with which session they ask. ⛔ A session about to end goes
+    /// to Next with the whole request before anything else, for Next refreshes it.
+    async fn own<F>(
         &self,
         cx: &Cx,
+        to_next: fn() -> Response,
         request: Request,
-        work: impl FnOnce(Uuid, Request) -> F,
+        work: impl FnOnce(Own, Request) -> F,
     ) -> Response
     where
         F: Future<Output = Result<Response, Refusal>>,
@@ -196,13 +193,22 @@ impl Door {
         let Some(caller) = self.caller(cx, &request) else {
             return ApiError::internal().into_response();
         };
-        let caller = caller.with_credit(Arc::new(Credit(cx.db.clone())));
+        if caller.needs_a_refresh() {
+            return to_next();
+        }
         let method = request.method().clone();
-        let done = match caller.profile().await {
-            Ok(Some(profile)) => work(profile.id, request).await,
+        let done = match caller.account().await {
+            Ok(Some(account)) => {
+                let session = caller.session_id().await;
+                let id = account.id;
+                work(Own { id, session }, request).await
+            }
             Ok(None) => Err(ApiError::auth_required().into()),
             Err(error) => Err(error.into()),
         };
+        if matches!(done, Err(Refusal::ToNext)) {
+            return to_next();
+        }
         self.answer(&caller, &method, done)
     }
 
@@ -215,6 +221,7 @@ impl Door {
         let mut answer = match done {
             Ok(answer) => answer,
             Err(Refusal::Code(error)) => error.into_response(),
+            Err(Refusal::ToNext) => ApiError::internal().into_response(),
             Err(Refusal::Fault(error)) => {
                 tracing::error!(op = "route.unhandled", %error, path = self.path, %method);
                 ApiError::internal().into_response()
@@ -232,8 +239,11 @@ pub(super) async fn own_shop(db: &Db, me: Uuid) -> Result<String, Refusal> {
         .fetch_optional(db)
         .await
         .map_err(DbError::from)?;
-    let none = ApiError::new(code!("no_storefront"), StatusCode::FORBIDDEN);
-    Ok(id.ok_or(none)?)
+    Ok(id.ok_or(no_storefront())?)
+}
+
+fn no_storefront() -> ApiError {
+    ApiError::new(code!("no_storefront"), StatusCode::FORBIDDEN)
 }
 
 /// What `body:` of `route()` answers for a body it cannot read.

@@ -62,6 +62,7 @@ scripts/rust-login-teachers.sql
 scripts/rust-login-everyday.sql
 scripts/rust-login-view-counter.sql
 scripts/rust-login-cases.sql
+scripts/rust-login-shop.sql
 scripts/rust-login-timers.sql
 scripts/rust-login-timers-2.sql
 scripts/rust-files-role.sql

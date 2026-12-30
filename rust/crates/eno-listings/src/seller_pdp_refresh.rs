@@ -108,7 +108,8 @@ async fn pages_of(ctx: &Cx, seller_id: &str) -> Result<Purge, DbError> {
     Ok(pages)
 }
 
-async fn purge_seller_pdps(ctx: &Cx, seller_id: &str, op: &str) {
+/// For a caller that knows already that these pages show something old.
+pub async fn purge_seller_pdps(ctx: &Cx, seller_id: &str, op: &str) {
     match pages_of(ctx, seller_id).await {
         Ok(pages) => ctx.bridge.refresh(&ctx.db, pages).await,
         Err(error) => log(error, op, "sellerId", seller_id),

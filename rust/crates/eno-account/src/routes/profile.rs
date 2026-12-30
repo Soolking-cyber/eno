@@ -1,6 +1,7 @@
 //! `src/app/api/profile/route.ts`; unit `area:profile#1`, note `area-profile-1.md`.
 //!
-//! The person changes their own name, photo or phone number. What the routes under `/api/profile/` share stands here too.
+//! The person changes their own name or photo. Another phone number is Next's to take, with the whole request; a form that sends the number the
+//! account has already changes nothing about it. What the routes under `/api/profile/` share stands here too.
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::{
@@ -24,12 +25,11 @@ use eno_base::{
 };
 use eno_core::{
     cx::{Cx, Error},
-    phone_unique::phone_taken_by_other,
     supabase_server_fetch::SupabaseHttp,
 };
-use eno_db::{BoxFuture, Db, DbError, DbErrorKind, DbTime, Window};
+use eno_db::{BoxFuture, Db, DbError, Window};
 use eno_guard::{ApiError, ClientIp, ErrorCode, Json, code, exports, read_json_within};
-use eno_listings::seller_pdp_refresh::{ProfilePicture, refresh_shop_picture_pdps};
+use eno_listings::seller_pdp_refresh::{ProfilePicture, purge_seller_pdps};
 use eno_session::admin::{Caller, Own, PhoneCredit, Profile, put_set_cookies};
 use eno_trust::trust::record_phone_verified;
 use js_compat::{
@@ -37,7 +37,6 @@ use js_compat::{
     value::{to_text, truthy},
 };
 use serde_json::{Value, json};
-use sqlx::{Postgres, QueryBuilder};
 use uuid::Uuid;
 
 /// The largest body that is read.
@@ -46,26 +45,32 @@ const MAX_NAME: f64 = 80.0;
 const MIN_NAME: usize = 2;
 const MIN_PHONE_DIGITS: usize = 9;
 
-pub fn routes() -> Router<Cx> {
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
     let auth = Auth::default();
     let patch = move |State(cx): State<Cx>, request: Request| {
         let auth = auth.clone();
-        async move { for_profile(cx, &auth, "/api/profile", request, patch_profile).await }
+        async move {
+            let own = cx.clone();
+            let work = async move |_, me, request| patch_profile(own, me, request).await;
+            for_own(cx, &auth, "/api/profile", to_next, request, work).await
+        }
     };
     Router::new().route("/api/profile", exports().patch(patch).done())
 }
 
-async fn patch_profile(asked: Asked) -> Result<Value, Refusal> {
-    let Asked {
-        cx,
-        profile,
-        request,
-        ..
-    } = asked;
+async fn patch_profile(cx: Cx, me: Own, request: Request) -> Result<Value, Refusal> {
     let body = read_body(request).await?;
-    // ⛔ With a number a limiter that is down refuses. Without one it lets a new name pass.
-    let (name, key) = ("profile-update", profile.id.to_string());
-    let limit = if body.get("phone").is_some() {
+    let phone = body.get("phone");
+    // ⛔ Before the limiter, which Next asks again.
+    if let Some(phone) = phone
+        && !stands(&cx.db, me, phone).await?
+    {
+        return Err(Refusal::ToNext);
+    }
+    // ⛔ With a number a limiter that is down refuses, as in Next. Without one it lets a new name pass.
+    let (name, key) = ("profile-update", me.id.to_string());
+    let limit = if phone.is_some() {
         let strict = cx.db.rate_limit_strict(name, &key, 20, Window::hours(1));
         strict.await
     } else {
@@ -76,14 +81,28 @@ async fn patch_profile(asked: Asked) -> Result<Value, Refusal> {
         let refused = ApiError::new(code!("rate_limited"), StatusCode::TOO_MANY_REQUESTS);
         return Err(refused.into());
     }
-    let change = Change::read(&cx, profile.id, &body).await?;
-    if change.is_empty() {
-        return Ok(json!({ "ok": true }));
+    let change = Change::read(&cx, &body)?;
+    // The number alone changes nothing but when the profile was saved last, as in Next.
+    if phone.is_some() || change.display_name.is_some() || change.avatar_url.is_some() {
+        let db = cx.db.clone();
+        db.run_to_end(async move { change.save(&cx, me).await })
+            .await?;
     }
-    let db = cx.db.clone();
-    db.run_to_end(async move { change.save(&cx, &profile).await })
-        .await?;
     Ok(json!({ "ok": true }))
+}
+
+/// Whether the number is the one the account has, so that Next would neither refuse nor change it.
+async fn stands(db: &Db, me: Own, phone: &Value) -> Result<bool, DbError> {
+    let Some(sent) = text(Some(phone)) else {
+        return Ok(false);
+    };
+    let sent = normalize_phone(&sent);
+    if truthy(Some(phone)) && digits(&sent).len() < MIN_PHONE_DIGITS {
+        return Ok(false);
+    }
+    let same = sqlx::query_scalar("SELECT public.own_phone_stands($1, $2, $3)");
+    let same = same.bind(me.id).bind(me.session).bind(sent);
+    Ok(same.fetch_one(db).await?)
 }
 
 /// None: the visitor did not send it. `Some(None)`: taken away.
@@ -91,11 +110,10 @@ async fn patch_profile(asked: Asked) -> Result<Value, Refusal> {
 struct Change {
     display_name: Option<String>,
     avatar_url: Option<Option<String>>,
-    phone: Option<Option<String>>,
 }
 
 impl Change {
-    async fn read(cx: &Cx, me: Uuid, body: &Value) -> Result<Self, Refusal> {
+    fn read(cx: &Cx, body: &Value) -> Result<Self, Refusal> {
         let mut change = Self::default();
         if let Some(value) = body.get("displayName") {
             let too_short = bad(code!("name_too_short"));
@@ -127,17 +145,6 @@ impl Change {
             }
             change.avatar_url = Some(url);
         }
-        if let Some(value) = body.get("phone") {
-            let bad_phone = bad(code!("bad_phone"));
-            let phone = normalize_phone(&text(Some(value)).ok_or(bad_phone)?);
-            if truthy(Some(value)) && digits(&phone).len() < MIN_PHONE_DIGITS {
-                return Err(bad_phone.into());
-            }
-            if !phone.is_empty() && phone_taken_by_other(&cx.db, &phone, Some(me)).await? {
-                return Err(phone_taken().into());
-            }
-            change.phone = Some(Some(phone).filter(|phone| !phone.is_empty()));
-        }
         // Postgres takes no NUL in a text.
         if change.display_name.as_deref().is_some_and(has_nul) {
             return Err(bad(code!("name_too_short")).into());
@@ -148,41 +155,20 @@ impl Change {
         Ok(change)
     }
 
-    fn is_empty(&self) -> bool {
-        self.display_name.is_none() && self.avatar_url.is_none() && self.phone.is_none()
-    }
-
-    async fn save(self, cx: &Cx, before: &Profile) -> Result<(), Refusal> {
-        let mut write = QueryBuilder::<Postgres>::new(r#"UPDATE "Profile" SET "updatedAt" = "#);
-        write.push_bind(DbTime::now());
-        if let Some(name) = self.display_name {
-            write.push(r#", "displayName" = "#).push_bind(name);
-        }
-        if let Some(url) = &self.avatar_url {
-            write.push(r#", "avatarUrl" = "#).push_bind(url.clone());
-        }
-        if let Some(phone) = self.phone {
-            write.push(", phone = ").push_bind(phone);
-        }
-        write.push(" WHERE id = ").push_bind(before.id);
-        let written = write.build().execute(cx.db.one_write()).await;
-        match written.map_err(DbError::from).and_then(one_row) {
-            // Another account took the number after the question above.
-            Err(error) if error.kind() == DbErrorKind::UniqueViolation => {
-                return Err(phone_taken().into());
-            }
-            written => written?,
-        }
+    async fn save(self, cx: &Cx, me: Own) -> Result<(), Refusal> {
+        let saved =
+            sqlx::query_scalar("SELECT shop FROM public.own_profile_save($1, $2, $3, $4, $5)");
+        let saved = saved.bind(me.id).bind(me.session).bind(self.display_name);
+        let saved = saved
+            .bind(self.avatar_url.is_some())
+            .bind(self.avatar_url.flatten());
+        let shop: Option<Option<String>> = saved.fetch_optional(cx.db.one_write()).await?;
         // The shop of a person shows this photo on its listing pages, and those are kept for 30 days.
-        if self.avatar_url.is_some_and(|url| url != before.avatar_url) {
-            refresh_shop_picture_pdps(cx, before.id, picture(before), "profile.photo").await;
+        if let Some(shop) = shop.ok_or(ApiError::auth_required())? {
+            purge_seller_pdps(cx, &shop, "profile.photo").await;
         }
         Ok(())
     }
-}
-
-fn phone_taken() -> ApiError {
-    ApiError::new(code!("phone_taken"), StatusCode::CONFLICT)
 }
 
 /// What the profile gave its shop to show before the write.
@@ -258,6 +244,8 @@ pub(super) enum Refusal {
     /// 400 with a text of its own that no list of codes holds.
     InvalidBody,
     Code(ApiError),
+    /// Only Next can do it, with the whole request. ⛔ Never once something was counted or written.
+    ToNext,
     /// Nobody expected it: it is logged, the visitor reads `internal_error`.
     Fault(Error),
 }
@@ -265,6 +253,12 @@ pub(super) enum Refusal {
 impl From<ApiError> for Refusal {
     fn from(error: ApiError) -> Self {
         Self::Code(error)
+    }
+}
+
+impl From<sqlx::Error> for Refusal {
+    fn from(error: sqlx::Error) -> Self {
+        DbError::from(error).into()
     }
 }
 
@@ -379,6 +373,8 @@ pub(super) async fn answered(
         Ok(body) => Json(body).into_response(),
         Err(Refusal::InvalidBody) => unlisted_error(StatusCode::BAD_REQUEST, "Invalid body"),
         Err(Refusal::Code(error)) => error.into_response(),
+        Err(Refusal::ToNext) if let Some(to_next) = to_next => return to_next(),
+        Err(Refusal::ToNext) => ApiError::internal().into_response(),
         Err(Refusal::Fault(error)) => {
             tracing::error!(op = "route.unhandled", %error, path, %method);
             ApiError::internal().into_response()

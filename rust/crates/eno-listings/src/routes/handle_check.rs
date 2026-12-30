@@ -29,17 +29,21 @@ const PER_CALLER: Limit = Limit {
     strict: false,
 };
 
-pub fn routes() -> Router<Cx> {
-    routes_for(ByCaller::default())
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    routes_for(ByCaller::default(), to_next)
 }
 
-pub(super) fn routes_for<W: Who>(who: W) -> Router<Cx> {
+pub(super) fn routes_for<W: Who>(who: W, to_next: fn() -> Response) -> Router<Cx> {
     let get = move |State(cx): State<Cx>,
                     Extension(ClientIp(ip)): Extension<ClientIp>,
                     RawQuery(query): RawQuery,
                     headers: HeaderMap| {
         let who = who.clone();
         async move {
+            if who.ends_soon(&cx, &headers, &ip) {
+                return to_next();
+            }
             let told = who.profile_id(&cx, &headers, &ip).await;
             let answer = match told.who.filter(|id| !id.is_empty()) {
                 Some(user) => check(&cx, &user, query.as_deref())

@@ -50,6 +50,11 @@ const ALL: [(&str, Method, &str); 8] = [
     ("hand_in", Method::POST, "/verification"),
 ];
 
+/// Where a request goes that Next answers.
+fn handed_on() -> Response {
+    StatusCode::MISDIRECTED_REQUEST.into_response()
+}
+
 /// The tests with a database share it.
 static ONE_AT_A_TIME: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
@@ -155,7 +160,7 @@ fn files(at: &str) -> Storage {
 /// Made here, so that no file holds text in the shape of a token.
 fn token(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
-    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub });
+    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub });
     format!(
         "{}.{}.{}",
         part(json!({ "alg": "HS256" })),
@@ -180,7 +185,7 @@ fn request(route: &str, sub: Option<&str>, body: impl Into<Body>) -> Request {
 }
 
 async fn ask(cx: &Cx, request: Request) -> (u16, HeaderMap, String) {
-    let all = routes()
+    let all = routes(handed_on)
         .merge(seller_identity_challenge::routes())
         .merge(seller_identity_documents::routes(Words))
         .merge(seller_identity_status::routes())
@@ -431,7 +436,7 @@ fn tidy(text: &str) -> String {
 async fn bench() -> (String, PgConnection) {
     let url = std::env::var("AREA_SELLER_1_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not the throwaway database"
     );
     let connection = PgConnection::connect(&url).await.unwrap();
@@ -465,7 +470,7 @@ async fn compare(core6: bool) -> usize {
     let takes = files(&server(|_| reply(200, &json!({ "Key": "k" }))));
     let fails = files(&server(|_| reply(500, &json!({ "error": "no" }))));
     let mut cx = cx(&url, Some(&auth));
-    let (mut count, mut wrong) = (0, Vec::new());
+    let (mut count, mut handed, mut wrong) = (0, 0, Vec::new());
     for file in [
         include_str!("../../tests/fixtures/area-seller-1-attempt.jsonl"),
         include_str!("../../tests/fixtures/area-seller-1-status.jsonl"),
@@ -490,12 +495,37 @@ async fn compare(core6: bool) -> usize {
                 "fail" => Some(fails.clone()),
                 _ => Some(takes.clone()),
             };
+            let signs_in = r#"INSERT INTO auth.users (id) SELECT id FROM "Profile" ON CONFLICT DO NOTHING;
+                   INSERT INTO auth.sessions (id, user_id) SELECT id, id FROM "Profile" ON CONFLICT DO NOTHING"#;
+            run(&mut admin, signs_in).await;
             case.expected();
+            let mut before: Vec<String> = sqlx::query_scalar(AssertSqlSafe(head.state.clone()))
+                .fetch_all(&mut admin)
+                .await
+                .unwrap();
             let (status, headers, text) = ask(&cx, case.request()).await;
             let name = format!(
                 "{} {} {:.200} +{} {:?}",
                 case.r#do, case.query, case.body, case.long, case.sql
             );
+            if status == 421 {
+                // A number or the legal identity, or the approval or the trust of the shop: Next's, with nothing done here.
+                before.sort();
+                let mut now: Vec<String> = sqlx::query_scalar(AssertSqlSafe(head.state.clone()))
+                    .fetch_all(&mut admin)
+                    .await
+                    .unwrap();
+                now.sort();
+                assert_eq!(
+                    (case.r#do.as_str(), &text),
+                    ("shop", &String::new()),
+                    "{name}"
+                );
+                assert_eq!(now, before, "{name}");
+                handed += 1;
+                count += 1;
+                continue;
+            }
             let mut extra = Vec::new();
             if let Some(kept) = headers.get(header::CACHE_CONTROL) {
                 extra.push(format!("cache-control: {}", kept.to_str().unwrap()));
@@ -531,7 +561,7 @@ async fn compare(core6: bool) -> usize {
     let first: Vec<_> = wrong.iter().take(12).collect();
     assert!(wrong.is_empty(), "{} wrong: {first:#?}", wrong.len());
     assert!(cx.db.shutdown(Duration::from_secs(10)).await);
-    println!("{count} cases");
+    println!("{count} cases, {handed} of them handed on");
     count
 }
 

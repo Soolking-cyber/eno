@@ -15,11 +15,12 @@ use eno_core::cx::{Cx, Error};
 use eno_core::phone_unique::phone_taken_by_other;
 use eno_db::sqlx::{self, Postgres, QueryBuilder};
 use eno_db::{DbError, DbErrorKind, DbTime};
+use eno_session::admin::Own;
 use eno_trust::trust::record_profile_complete;
 use js_compat::text::{trim, utf16_len};
 use js_compat::value::{to_text, truthy};
 use serde::{Deserialize, Serialize};
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 use uuid::Uuid;
 
 use crate::seller_pdp_refresh::refresh_seller_pdps;
@@ -213,25 +214,22 @@ where
         .map_err(|_| Error::Other("a shop's edit by nobody".to_owned()))?;
     match edit(cx, seller_id, profile, body, lookup).await {
         Ok(()) => Ok(json!({ "ok": true })),
-        Err(Stop::Refused(code)) => {
-            Ok(json!({ "ok": false, "code": code.status(), "error": code.as_str() }))
-        }
-        Err(Stop::BadBody) => Ok(json!({ "ok": false, "code": 400, "error": BAD_BODY })),
-        Err(Stop::Fault(error)) => Err(error),
+        Err(stop) => refused(stop),
     }
 }
 
-async fn edit<L, F>(
-    cx: &Cx,
-    seller_id: &str,
-    profile: Uuid,
-    body: &Value,
-    lookup: L,
-) -> Result<(), Stop>
-where
-    L: FnOnce(String) -> F + Send,
-    F: Future<Output = Option<TaxLookup>> + Send,
-{
+fn refused(stop: Stop) -> Result<Value, Error> {
+    match stop {
+        Stop::Refused(code) => {
+            Ok(json!({ "ok": false, "code": code.status(), "error": code.as_str() }))
+        }
+        Stop::BadBody => Ok(json!({ "ok": false, "code": 400, "error": BAD_BODY })),
+        Stop::Fault(error) => Err(error),
+    }
+}
+
+/// The public words and the pictures of the body.
+fn words_and_pictures(cx: &Cx, body: &Value) -> Result<Changes, Stop> {
     use SellerUpdateErrorCode as Code;
     let refuse = |code| Err(Stop::Refused(code));
     let mut data = Changes::default();
@@ -267,6 +265,98 @@ where
         }
         data.put_text(column, url);
     }
+    Ok(data)
+}
+
+/// Whether the public may read it.
+fn screen(data: &Changes) -> Result<(), Stop> {
+    use SellerUpdateErrorCode as Code;
+    let refuse = |code| Err(Stop::Refused(code));
+    // The public texts carry no phone number, and the name no other contact either.
+    let name = data.new_text("name");
+    if contains_phone_number(name) || contains_phone_number(data.new_text("bio")) {
+        return refuse(Code::NoPhoneInProfile);
+    }
+    if contains_contact_info(name) {
+        return refuse(Code::NoContactInName);
+    }
+    let has_nul = |cell: &Cell| matches!(cell, Cell::Text(Some(text)) if text.contains('\0'));
+    if data.0.iter().any(|(_, cell)| has_nul(cell)) {
+        return Err(Stop::BadBody);
+    }
+    Ok(())
+}
+
+/// What belongs to the legal identity or is a phone number: Next saves it, and all that comes with it.
+const OF_NEXT: [&str; 5] = ["phone", "legalName", "legalAddress", "idNumber", "taxCode"];
+
+/// How [`save_own_shop`] ended.
+#[derive(Debug, PartialEq, Eq)]
+pub enum OwnShop {
+    /// [`update_seller_core`]'s answer.
+    Said(Value),
+    /// Nothing was written: this save is Next's.
+    ToNext,
+    /// No shop, or a session that has ended.
+    None,
+    Ended,
+}
+
+/// The owner edits the public words and pictures, by their live session. The database hands back a save that would touch the approval or the
+/// trust of the account (scripts/rust-login-shop.sql). Call it as [`update_seller_core`].
+///
+/// # Errors
+/// The database's.
+pub async fn save_own_shop(cx: &Cx, me: Own, body: &Value) -> Result<OwnShop, Error> {
+    if OF_NEXT.iter().any(|key| body.get(key).is_some()) {
+        return Ok(OwnShop::ToNext);
+    }
+    let read = words_and_pictures(cx, body).and_then(|data| {
+        screen(&data)?;
+        Ok(data)
+    });
+    let data = match read {
+        Ok(data) => data,
+        Err(stop) => return Ok(OwnShop::Said(refused(stop)?)),
+    };
+    let ok = OwnShop::Said(json!({ "ok": true }));
+    if data.0.is_empty() {
+        return Ok(ok);
+    }
+    let said: Map<String, Value> = data
+        .0
+        .iter()
+        .map(|(column, _)| ((*column).to_owned(), json!(data.text(column).flatten())))
+        .collect();
+    let saved: Option<String> = sqlx::query_scalar("SELECT public.own_shop_save($1, $2, $3)")
+        .bind(me.id)
+        .bind(me.session)
+        .bind(Value::Object(said))
+        .fetch_one(cx.db.one_write())
+        .await
+        .map_err(DbError::from)?;
+    Ok(match saved.as_deref() {
+        Some("saved") => ok,
+        Some("next") => OwnShop::ToNext,
+        Some(_) => OwnShop::None,
+        None => OwnShop::Ended,
+    })
+}
+
+async fn edit<L, F>(
+    cx: &Cx,
+    seller_id: &str,
+    profile: Uuid,
+    body: &Value,
+    lookup: L,
+) -> Result<(), Stop>
+where
+    L: FnOnce(String) -> F + Send,
+    F: Future<Output = Option<TaxLookup>> + Send,
+{
+    use SellerUpdateErrorCode as Code;
+    let refuse = |code| Err(Stop::Refused(code));
+    let mut data = words_and_pictures(cx, body)?;
     // The number shown in a chat on request, never in public. One number belongs to one account.
     if let Some(sent) = body.get("phone") {
         let given = truthy(Some(sent));
@@ -320,18 +410,7 @@ where
         drop_moved_badge(cx, seller_id, &mut data).await?;
     }
 
-    // The public texts carry no phone number, and the name no other contact either.
-    let name = data.new_text("name");
-    if contains_phone_number(name) || contains_phone_number(data.new_text("bio")) {
-        return refuse(Code::NoPhoneInProfile);
-    }
-    if contains_contact_info(name) {
-        return refuse(Code::NoContactInName);
-    }
-    let has_nul = |cell: &Cell| matches!(cell, Cell::Text(Some(text)) if text.contains('\0'));
-    if data.0.iter().any(|(_, cell)| has_nul(cell)) {
-        return Err(Stop::BadBody);
-    }
+    screen(&data)?;
     if data.0.is_empty() {
         return Ok(());
     }

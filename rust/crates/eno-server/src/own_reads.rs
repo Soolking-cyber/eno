@@ -115,8 +115,9 @@ impl OwnReads {
     pub(crate) fn routes(self, db: &Db) -> Router {
         use eno_account::routes::{
             consent, dashboard, feedback, me, notifications, notifications_id, notifications_read,
-            profile_digest_prefs, profile_locale, profile_reminder_prefs, push_native_subscribe,
-            push_native_unsubscribe, push_subscribe, push_subscription, push_unsubscribe,
+            profile, profile_digest_prefs, profile_locale, profile_reminder_prefs,
+            push_native_subscribe, push_native_unsubscribe, push_subscribe, push_subscription,
+            push_unsubscribe, seller,
         };
         use eno_chat::routes::{
             conversations, conversations_id, conversations_id_messages,
@@ -126,7 +127,8 @@ impl OwnReads {
             reports_id_supplement,
         };
         use eno_listings::routes::{
-            saved_listings, saved_listings_price_alerts, saved_searches, saved_searches_id,
+            handle, handle_check, saved_listings, saved_listings_price_alerts, saved_searches,
+            saved_searches_id,
         };
 
         // Anywhere else it answers 204 and records nothing, and a choice that nobody recorded cannot be made good.
@@ -182,6 +184,10 @@ impl OwnReads {
             .merge(profile_digest_prefs::routes(to_next))
             .merge(profile_reminder_prefs::routes(to_next))
             .merge(profile_locale::routes(to_next))
+            .merge(profile::routes(to_next))
+            .merge(seller::routes(to_next))
+            .merge(handle::routes(to_next))
+            .merge(handle_check::routes(to_next))
             .merge(push_subscribe::routes(to_next))
             .merge(push_unsubscribe::routes(to_next))
             .merge(push_subscription::routes(to_next))

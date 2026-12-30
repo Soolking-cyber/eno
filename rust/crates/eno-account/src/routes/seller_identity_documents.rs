@@ -143,7 +143,7 @@ mod tests {
     fn without_the_photo_process_the_answer_is_try_again() {
         let status = |error| match told(Err(error)) {
             Err(Refusal::Code(error)) => Some(error.into_response().status()),
-            Ok(_) | Err(Refusal::Fault(_)) => None,
+            Ok(_) | Err(Refusal::ToNext | Refusal::Fault(_)) => None,
         };
         let gone = KycImageError::Unavailable("no free place".to_owned());
         assert_eq!(status(gone), Some(StatusCode::SERVICE_UNAVAILABLE));

@@ -44,6 +44,8 @@ pub struct SignIns {
     pub asked_who: AtomicUsize,
     /// What Next was handed for somebody's devices.
     pub pushed: Mutex<Vec<Value>>,
+    /// The pages Next was asked to refresh.
+    pub refreshed: Mutex<Vec<Value>>,
     /// The files a link was made to.
     pub signed: Mutex<Vec<String>>,
 }
@@ -156,6 +158,14 @@ pub async fn stand_in(mut stream: TcpStream, known: Arc<SignIns>, jwks: Value) {
         let body = got.split("\r\n\r\n").nth(1).expect("body");
         let body = serde_json::from_str(body).expect("json");
         known.pushed.lock().expect("lock").push(body);
+    }
+    if got.starts_with("POST /api/internal/purge ") {
+        while !got.ends_with('}') {
+            got.push(char::from(stream.read_u8().await.expect("body")));
+        }
+        let body = got.split("\r\n\r\n").nth(1).expect("body");
+        let body = serde_json::from_str(body).expect("json");
+        known.refreshed.lock().expect("lock").push(body);
     }
     let path = got.split(' ').nth(1).unwrap_or_default();
     let whose = |text: &str| {

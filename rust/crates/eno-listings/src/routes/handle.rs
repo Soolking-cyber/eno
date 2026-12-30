@@ -1,6 +1,7 @@
 //! `src/app/api/handle/route.ts`; unit `area:handle#1`, note `area-handle-1.md`.
 //!
-//! `POST {handle, target}`: claim or change the public @handle of the caller's own profile or shop. No id is ever taken from the body.
+//! `POST {handle, target}`: claim or change the public @handle of the caller's own profile or shop, by their live session
+//! (scripts/rust-login-shop.sql). No id is ever taken from the body.
 //! [`Who`] and [`ByCaller`] serve both route files of the unit.
 #![warn(unused, clippy::all, clippy::todo)]
 
@@ -18,13 +19,12 @@ use axum::{
 use eno_base::handle_format::HandleError;
 use eno_core::{
     cx::{Cx, Error},
-    handle::{HandleOwner, claim_handle},
+    handle::wanted_handle,
     supabase_server_fetch::SupabaseHttp,
 };
-use eno_db::{BoxFuture, Db, DbError, sqlx};
+use eno_db::{Db, DbError, sqlx};
 use eno_guard::{ApiError, ClientIp, Json, Limit, code, enforce, exports, read_bytes};
-use eno_session::admin::{Caller, PhoneCredit};
-use eno_trust::trust::record_phone_verified;
+use eno_session::admin::{Caller, Own};
 use js_compat::value::{to_text, truthy};
 use serde::Serialize;
 use serde_json::{Map, Value};
@@ -68,22 +68,17 @@ pub(super) trait Who: Clone + Send + Sync + 'static {
         ip: &str,
     ) -> impl Future<Output = Told<Option<String>>> + Send;
 
-    /// The id of `getCurrentProfile()`: asks the auth server, and the row is made if it is missing. An error is TypeScript's throw.
-    fn profile(
+    /// Whether Next must refresh the session, and with it do the whole request. Asks nobody.
+    fn ends_soon(&self, cx: &Cx, headers: &HeaderMap, ip: &str) -> bool;
+
+    /// Who `getCurrentProfile()` names, and the session they ask with: asks the auth server, and the row is made if it is missing. An error is
+    /// TypeScript's throw.
+    fn own(
         &self,
         cx: &Cx,
         headers: &HeaderMap,
         ip: &str,
-    ) -> impl Future<Output = Told<Result<Option<Uuid>, Error>>> + Send;
-}
-
-/// What a phone confirmed after the account was made adds to its trust.
-struct Credit(Db);
-
-impl PhoneCredit for Credit {
-    fn record_phone_verified(&self, profile: Uuid) -> BoxFuture<'_, Result<(), Error>> {
-        Box::pin(async move { record_phone_verified(&self.0, profile).await.map(drop) })
-    }
+    ) -> impl Future<Output = Told<Result<Option<Own>, Error>>> + Send;
 }
 
 /// A [`Caller`] for each request; what they share is the client of the auth server.
@@ -96,8 +91,7 @@ impl ByCaller {
         let http = self.0.get_or_init(|| SupabaseHttp::new(&cx.config));
         let http = http.as_ref().ok()?.as_ref()?;
         // No sign-in record here: until sign-in moves, only Next writes it.
-        let caller = Caller::new(cx, http, headers, ip.parse().ok());
-        Some(caller.with_credit(Arc::new(Credit(cx.db.clone()))))
+        Some(Caller::new(cx, http, headers, ip.parse().ok()))
     }
 }
 
@@ -114,12 +108,17 @@ impl Who for ByCaller {
         }
     }
 
-    async fn profile(
+    fn ends_soon(&self, cx: &Cx, headers: &HeaderMap, ip: &str) -> bool {
+        let caller = self.caller(cx, headers, ip);
+        caller.is_some_and(|caller| caller.needs_a_refresh())
+    }
+
+    async fn own(
         &self,
         cx: &Cx,
         headers: &HeaderMap,
         ip: &str,
-    ) -> Told<Result<Option<Uuid>, Error>> {
+    ) -> Told<Result<Option<Own>, Error>> {
         let Some(caller) = self.caller(cx, headers, ip) else {
             let error = Error::Other("no sign-in with these settings".to_owned());
             return Told {
@@ -127,27 +126,39 @@ impl Who for ByCaller {
                 cookies: Vec::new(),
             };
         };
-        let found = caller.profile().await;
+        let who = match caller.account().await {
+            Ok(Some(account)) => Ok(Some(Own {
+                id: account.id,
+                session: caller.session_id().await,
+            })),
+            Ok(None) => Ok(None),
+            Err(error) => Err(error),
+        };
         Told {
-            who: found.map(|found| found.map(|profile| profile.id)),
+            who,
             cookies: caller.take_set_cookies(),
         }
     }
 }
 
-pub fn routes() -> Router<Cx> {
-    routes_for(ByCaller::default())
+/// `to_next` hands the request on.
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
+    routes_for(ByCaller::default(), to_next)
 }
 
-pub(super) fn routes_for<W: Who>(who: W) -> Router<Cx> {
+pub(super) fn routes_for<W: Who>(who: W, to_next: fn() -> Response) -> Router<Cx> {
     let post = move |State(cx): State<Cx>,
                      Extension(ClientIp(ip)): Extension<ClientIp>,
                      request: Request| {
         let who = who.clone();
         async move {
-            let told = who.profile(&cx, &request.headers().clone(), &ip).await;
+            let headers = request.headers().clone();
+            if who.ends_soon(&cx, &headers, &ip) {
+                return to_next();
+            }
+            let told = who.own(&cx, &headers, &ip).await;
             let answer = match told.who {
-                Ok(Some(profile)) => claim(&cx, profile, request)
+                Ok(Some(me)) => claim(&cx, me, request)
                     .await
                     .unwrap_or_else(IntoResponse::into_response),
                 Ok(None) => ApiError::auth_required().into_response(),
@@ -203,8 +214,8 @@ struct Claimed {
     url: Option<String>,
 }
 
-async fn claim(cx: &Cx, profile: Uuid, request: Request) -> Result<Response, ApiError> {
-    limited(cx, &PER_PROFILE, &profile.to_string()).await?;
+async fn claim(cx: &Cx, me: Own, request: Request) -> Result<Response, ApiError> {
+    limited(cx, &PER_PROFILE, &me.id.to_string()).await?;
     // Whatever cannot be read is `{}`.
     let body = match read_bytes(request, MAX_BODY).await {
         Ok(bytes) => js_compat::json::parse_bytes(&bytes).ok(),
@@ -221,20 +232,27 @@ async fn claim(cx: &Cx, profile: Uuid, request: Request) -> Result<Response, Api
         return Err(ApiError::internal());
     };
     let shop = body.get("target").and_then(Value::as_str) == Some("seller");
-    let owner = if shop {
-        let id = shop_of(&cx.db, profile).await.map_err(thrown)?;
-        HandleOwner::Seller(
-            id.ok_or_else(|| ApiError::new(code!("no_shop"), StatusCode::BAD_REQUEST))?,
-        )
-    } else {
-        HandleOwner::Profile(profile)
-    };
-    let db = cx.db.clone();
-    let claimed = cx
+    // Asked before the name is looked at.
+    if shop && !has_shop(&cx.db, me.id).await.map_err(thrown)? {
+        return Err(no_shop());
+    }
+    let claimed = wanted_handle(&raw).map_err(refused)?;
+    let (db, wanted) = (cx.db.clone(), claimed.clone());
+    let done = cx
         .db
-        .run_to_end(async move { claim_handle(&db, &owner, &raw).await })
-        .await
-        .map_err(refused)?;
+        .run_to_end(async move {
+            let done = sqlx::query_scalar("SELECT public.own_handle_claim($1, $2, $3, $4)");
+            let done = done.bind(me.id).bind(me.session).bind(shop).bind(wanted);
+            Ok::<_, DbError>(done.fetch_one(db.one_write()).await?)
+        })
+        .await;
+    let done: Option<String> = done.map_err(|error| refused(error.into()))?;
+    match done.as_deref() {
+        Some("claimed") => {}
+        Some("no_shop") => return Err(no_shop()),
+        Some(_) => return Err(refused(HandleError::Taken)),
+        None => return Err(ApiError::auth_required()),
+    }
     // The handle is saved by now: a failed look for the link must not turn that into a 500.
     let url = if shop {
         shop_share_url(cx, &claimed).await.ok()
@@ -249,13 +267,13 @@ async fn claim(cx: &Cx, profile: Uuid, request: Request) -> Result<Response, Api
     .into_response())
 }
 
-async fn shop_of(db: &Db, profile: Uuid) -> Result<Option<String>, DbError> {
-    Ok(
-        sqlx::query_scalar(r#"SELECT "id" FROM "Seller" WHERE "ownerId" = $1"#)
-            .bind(profile)
-            .fetch_optional(db)
-            .await?,
-    )
+async fn has_shop(db: &Db, profile: Uuid) -> Result<bool, DbError> {
+    let has = sqlx::query_scalar(r#"SELECT EXISTS (SELECT 1 FROM "Seller" WHERE "ownerId" = $1)"#);
+    Ok(has.bind(profile).fetch_one(db).await?)
+}
+
+const fn no_shop() -> ApiError {
+    ApiError::new(code!("no_shop"), StatusCode::BAD_REQUEST)
 }
 
 /// `claimHandle`'s throw, by its message.
