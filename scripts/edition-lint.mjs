@@ -147,6 +147,7 @@ const ALLOW = new Map([
   ["src/lib/listing-index.ts", "Its listing read feeds a Vertex upsert/delete decision, guarded by the edition-INDEPENDENT isServicesDeskListing() \u2014 scopedListingWhere would be a no-op on the build that owns the desk"],
   ["src/lib/listing-owner.ts", "Seller is `where: { ownerId: profile.id }`; the listing read selects only sellerId to return a 403/404 boolean."],
   ["src/lib/mcp/tools.ts", "Every read keys on auth.sellerId from resolveApiKey(req) in api/mcp/route.ts:80 \u2014 the API key is never a tool argument, so a model-supplied id cann\u2026"],
+  ["src/lib/webmcp-tools.ts", "The Seller read is `where: { ownerId: profileId }` and selects only id; profileId is the session's own (api/webmcp, auth 'profile'), never a tool argument. The one listing read, the Saved list, takes visibleSavedWhere(), which is scopedListingWhere; every other tool runs an MCP handler (mcp/tools.ts above, mcp/messaging-tools.ts)."],
   ["src/lib/phone-unique.ts", "Return type is Promise<boolean>; the only disclosure is 'this number is already registered', which callers turn into a 409."],
   ["src/lib/profile.ts", "Every predicate is the authenticated Supabase user's own id (`where: { ownerId: profile.id }` where profile was upserted from user.id) or their ver\u2026"],
   ["src/lib/trust.ts", "Seller is `where: { ownerId: profileId }` and all listing reads key on that seller.id; the public caller passes the session profile (api/dashboard/\u2026"],
