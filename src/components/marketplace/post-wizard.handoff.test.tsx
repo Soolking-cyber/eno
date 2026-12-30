@@ -74,6 +74,16 @@ const mount = async (props: Record<string, unknown> = {}) => {
 const stored = () => JSON.parse(localStorage.getItem('eno-listing-draft') || 'null')
 
 describe('price hand-off in the post wizard', () => {
+  it('filled in by the AI assistant in the seller\'s browser: applied to an empty form, and the notice says who did it', async () => {
+    handoff({ source: 'browser-assistant', defects: 'Scratch on the back. '.repeat(40) })
+    await mount()
+    expect(screen.getByText('Filled in by your AI assistant')).toBeTruthy()
+    expect(screen.getByDisplayValue('iPhone 13 128GB')).toBeTruthy()
+    expect(stored().description).toBe('Scratch on the back. '.repeat(40).trim())
+    expect(screen.queryByText(/price helper/)).toBeNull()
+    expect(localStorage.getItem(HANDOFF_KEY)).toBeNull()
+  })
+
   it('direct posting: no hand-off, no notice, an empty form', async () => {
     await mount()
     expect(screen.queryByText('Filled in from the price helper')).toBeNull()

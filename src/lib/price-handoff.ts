@@ -24,6 +24,10 @@ export const HANDOFF_KEY = 'eno-price-handoff'
 export const HANDOFF_VERSION = 1
 export const HANDOFF_TTL_MS = 2 * 60 * 60_000
 export const HANDOFF_SOURCE = 'asking-price-calculator'
+/** The other way in (owner, 2026-12-31): the AI assistant in the seller's browser, asked to fill in the form (webmcp-script.ts fill_post_form
+ *  writes the same key). ⚠️ Not values the seller confirmed on a page, so the form's notice says who filled it in and asks for a check. */
+export const ASSISTANT_SOURCE = 'browser-assistant'
+export const ASSISTANT_TEXT_MAX = 1500
 /** The smallest amount a seller can post from here: below it the figure is a slip, not a price. */
 export const MIN_HANDOFF_VND = 1_000
 
@@ -32,7 +36,7 @@ const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
 
 export type PriceHandoff = {
   v: typeof HANDOFF_VERSION
-  source: typeof HANDOFF_SOURCE
+  source: typeof HANDOFF_SOURCE | typeof ASSISTANT_SOURCE
   savedAt: number
   /** The page language it was confirmed on: informational only, every value below is language-free. */
   lang: 'en' | 'vi'
@@ -43,7 +47,7 @@ export type PriceHandoff = {
   categorySlug: string
   subcategorySlug?: string
   title: string
-  /** Defects the seller listed, in their words (optional). */
+  /** Defects the seller listed, in their words (optional); from the assistant, the whole description. */
   defects?: string
 }
 
@@ -55,6 +59,7 @@ export type HandoffInput = {
   title: unknown
   defects?: unknown
   lang?: unknown
+  source?: PriceHandoff['source']
   /** The seller ticked "I confirm the price and condition". Without it nothing is built. */
   confirmed: unknown
 }
@@ -74,11 +79,12 @@ export function buildHandoff(input: HandoffInput, now: number): { ok: true; hand
   if (!SLUG.test(categorySlug) || (sub && !SLUG.test(sub))) return { ok: false, error: 'bad_category' }
   const title = clean(input.title, 120)
   if (title.length < 3) return { ok: false, error: 'bad_title' }
-  const defects = clean(input.defects, 500)
+  const source = input.source ?? HANDOFF_SOURCE
+  const defects = clean(input.defects, source === ASSISTANT_SOURCE ? ASSISTANT_TEXT_MAX : 500)
   return {
     ok: true,
     handoff: {
-      v: HANDOFF_VERSION, source: HANDOFF_SOURCE, savedAt: now, lang: input.lang === 'vi' ? 'vi' : 'en',
+      v: HANDOFF_VERSION, source, savedAt: now, lang: input.lang === 'vi' ? 'vi' : 'en',
       price, currency: 'VND', condition: input.condition as PriceHandoff['condition'],
       categorySlug, ...(sub ? { subcategorySlug: sub } : {}), title, ...(defects ? { defects } : {}),
     },
@@ -92,10 +98,10 @@ export function parseHandoff(raw: string | null | undefined, now: number): Price
   try { d = JSON.parse(raw) } catch { return null }
   if (!d || typeof d !== 'object' || Array.isArray(d)) return null
   const o = d as Record<string, unknown>
-  if (o.v !== HANDOFF_VERSION || o.source !== HANDOFF_SOURCE || o.currency !== 'VND') return null
+  if (o.v !== HANDOFF_VERSION || (o.source !== HANDOFF_SOURCE && o.source !== ASSISTANT_SOURCE) || o.currency !== 'VND') return null
   const savedAt = o.savedAt
   if (typeof savedAt !== 'number' || savedAt > now + 60_000 || now - savedAt >= HANDOFF_TTL_MS) return null
-  const built = buildHandoff({ price: o.price, condition: o.condition, categorySlug: o.categorySlug, subcategorySlug: o.subcategorySlug, title: o.title, defects: o.defects, lang: o.lang, confirmed: true }, savedAt)
+  const built = buildHandoff({ price: o.price, condition: o.condition, categorySlug: o.categorySlug, subcategorySlug: o.subcategorySlug, title: o.title, defects: o.defects, lang: o.lang, source: o.source, confirmed: true }, savedAt)
   return built.ok ? built.handoff : null
 }
 

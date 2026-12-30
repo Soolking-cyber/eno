@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { buildWebmcpScript, SITE_TEXT_ONLY_TOOLS, WEBMCP_DESCRIPTION_MAX, WEBMCP_DESCRIPTIONS, WEBMCP_HEADERS, WEBMCP_OUTPUTS, WEBMCP_TRIAL_TOKEN, WRITE_TOOLS, webmcpDescription, type WebMcpDescriptor } from './webmcp-script'
+import { HANDOFF_KEY, handoffFields, parseHandoff } from './price-handoff'
+import { buildWebmcpScript, FOR_SALE_CATEGORIES, SIGNED_IN_TOOLS, SITE_TEXT_ONLY_TOOLS, WEBMCP_DESCRIPTION_MAX, WEBMCP_DESCRIPTIONS, WEBMCP_HEADERS, WEBMCP_OUTPUTS, WEBMCP_TOOL_NAMES, WEBMCP_TRIAL_TOKEN, WRITE_TOOLS, webmcpDescription, type WebMcpDescriptor } from './webmcp-script'
 
 /**
  * WebMCP (/webmcp.js, built by src/lib/webmcp-script.ts from the search server's tool list, loaded by a plain <script src>
@@ -36,16 +37,22 @@ function okFetch() {
     return new Response(JSON.stringify({ jsonrpc: '2.0', id: 1, result }), { headers: { 'content-type': 'application/json' } })
   })
 }
+/** The requests that do something: every use also sends its count (/api/webmcp/used), which has its own test. */
+const real = (fetch: ReturnType<typeof vi.fn>) => (fetch.mock.calls as unknown as [string, RequestInit][]).filter(([u]) => u !== '/api/webmcp/used')
 const names = (registerTool: ReturnType<typeof vi.fn>) => registerTool.mock.calls.map((c) => c[0].name)
 const READS = ['search_listings', 'get_listing_details']
 const WRITES = WRITE_TOOLS.map((w) => w.tool.name)
 const ALL = [...READS, ...WRITES]
 const tool = (registerTool: ReturnType<typeof vi.fn>, name: string) => registerTool.mock.calls.find((c) => c[0].name === name)![0]
 
+/** One document serves every test here: a script's listeners go with its test. */
+const listeners: [string, () => void][] = []
+const listen = document.addEventListener.bind(document)
 /** A fresh document's run of the script built from `tools`. */
 function run(tools: WebMcpDescriptor[] = TOOLS) {
   delete (window as unknown as { __enoWebMcp?: boolean }).__enoWebMcp
   const source = buildWebmcpScript(tools)
+  vi.spyOn(document, 'addEventListener').mockImplementation(((type: string, fn: () => void) => { listeners.push([type, fn]); listen(type, fn) }) as typeof document.addEventListener)
   const start = () => new Function(source)()
   start()
   return { again: start }
@@ -59,6 +66,7 @@ afterEach(() => {
   vi.useRealTimers()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
+  for (const [type, fn] of listeners.splice(0)) document.removeEventListener(type, fn)
   delete (document as unknown as { modelContext?: unknown }).modelContext
   delete (navigator as unknown as { modelContext?: unknown }).modelContext
 })
@@ -81,7 +89,7 @@ describe('WebMCP script', () => {
     again() // the script run again in the same document: still once
     await vi.advanceTimersByTimeAsync(5 * 60_000) // the late checks fire too
     expect(names(registerTool)).toEqual(ALL)
-    expect(WRITES).toEqual(['update_saved_listings', 'start_seller_chat'])
+    expect(WRITES).toEqual(['update_saved_listings', 'start_seller_chat', 'fill_post_form'])
     expect(fetch).not.toHaveBeenCalled() // literal definitions: nothing fetched to register
     const tool = registerTool.mock.calls[0][0]
     // The WebMCP short form (Chrome's 500-character guidance), not the fixture's own text, for a tool that has one.
@@ -118,7 +126,7 @@ describe('WebMCP script', () => {
     run()
     const result = await registerTool.mock.calls[0][0].execute({ q: 'iphone' })
     expect(result).toEqual({ total: 1, listings: [{ id: 'abc', title: 'called search_listings', price: 5, price_unit: 'VND', listing_type: 'wanted', place: 'gần Quận 10 (Phường 12), Quận 1' }], page_url: `${location.origin}/listings/{id}`, next_offset: null, capped: false })
-    const [url, init] = fetch.mock.calls[0] as [string, RequestInit]
+    const [url, init] = real(fetch)[0]
     expect(url).toBe('/api/mcp/search')
     expect(init.credentials).toBe('omit')
     expect(JSON.parse(String(init.body))).toMatchObject({ method: 'tools/call', params: { name: 'search_listings', arguments: { q: 'iphone' } } })
@@ -273,7 +281,6 @@ describe('WebMCP script', () => {
   })
 
   describe('the two visitor tools: the visitor\'s own session, the page\'s own endpoints', () => {
-    type Call = [string, RequestInit]
     function siteFetch(answers: Record<string, { status: number; body: unknown }>) {
       return vi.fn(async (url: string, init: RequestInit) => {
         const a = answers[`${init.method} ${url}`] ?? { status: 404, body: { error: 'not_found' } }
@@ -290,12 +297,12 @@ describe('WebMCP script', () => {
       const saved = await tool(registerTool, 'update_saved_listings').execute({ listing_id: 'abc_1' })
       expect(saved.error).toBeUndefined()
       expect(saved.message).toContain('/listings/abc_1')
-      const calls = fetch.mock.calls as unknown as Call[]
+      const calls = real(fetch)
       expect(calls.map(([u, i]) => `${i.method} ${u}`)).toEqual(['GET /api/saved-listings', 'POST /api/saved-listings'])
       for (const [, i] of calls) expect(i.credentials).toBe('same-origin')
       expect(JSON.parse(String(calls[1][1].body))).toEqual({ uid: 'u-1', add: ['abc_1'] })
       await tool(registerTool, 'update_saved_listings').execute({ listing_id: 'abc_1', saved: false })
-      expect(JSON.parse(String((fetch.mock.calls as unknown as Call[])[3][1].body))).toEqual({ uid: 'u-1', remove: ['abc_1'] })
+      expect(JSON.parse(String(real(fetch)[3][1].body))).toEqual({ uid: 'u-1', remove: ['abc_1'] })
     })
 
     it('signed out: "sign in first", and nothing is written', async () => {
@@ -307,7 +314,7 @@ describe('WebMCP script', () => {
       const a = await tool(registerTool, 'update_saved_listings').execute({ listing_id: 'x' })
       const b = await tool(registerTool, 'start_seller_chat').execute({ listing_id: 'x', message: 'Is it still available?' })
       for (const r of [a, b]) expect(r.error).toMatch(/^Sign in/)
-      expect((fetch.mock.calls as unknown as Call[]).map(([u, i]) => `${i.method} ${u}`)).toEqual(['GET /api/saved-listings', 'POST /api/conversations'])
+      expect(real(fetch).map(([u, i]) => `${i.method} ${u}`)).toEqual(['GET /api/saved-listings', 'POST /api/conversations'])
     })
 
     it('start_seller_chat sends the agent flag (the route adds the 🤖 AI label and the contact rule) and links the chat', async () => {
@@ -319,7 +326,7 @@ describe('WebMCP script', () => {
       const r = await tool(registerTool, 'start_seller_chat').execute({ listing_id: 'abc', message: '  Is it still available?  ' })
       expect(r.error).toBeUndefined()
       expect(r.message).toContain('/messages/c-9')
-      const [, init] = (fetch.mock.calls as unknown as Call[])[0]
+      const [, init] = real(fetch)[0]
       expect(init.credentials).toBe('same-origin')
       expect(JSON.parse(String(init.body))).toEqual({ listingId: 'abc', message: 'Is it still available?', agent: 'webmcp' })
     })
@@ -335,6 +342,116 @@ describe('WebMCP script', () => {
       expect((await tool(registerTool, 'start_seller_chat').execute({ listing_id: 'a', message: 'hi' })).error).toBeTruthy()
       expect((await tool(registerTool, 'update_saved_listings').execute({ listing_id: 'a' })).error).toBeTruthy()
     })
+  })
+
+  describe('the signed-in visitor\'s own tools', () => {
+    const MINE = SIGNED_IN_TOOLS.map((t) => t.name)
+    const cookie = (v: string) => vi.spyOn(document, 'cookie', 'get').mockReturnValue(v)
+
+    it('are offered only while signed in, and taken back when the visitor signs out', async () => {
+      const registerTool = vi.fn()
+      withContext(registerTool)
+      cookie('NEXT_LOCALE=vi; xsb-a=1')
+      run()
+      expect(names(registerTool)).toEqual(ALL)
+      cookie('a=1; sb-ref-auth-token.0=x')
+      await vi.advanceTimersByTimeAsync(2_000)
+      expect(names(registerTool)).toEqual([...ALL, ...MINE])
+      const signal = registerTool.mock.calls.at(-1)![1].signal as AbortSignal
+      expect(signal.aborted).toBe(false)
+      cookie('a=1')
+      document.dispatchEvent(new Event('visibilitychange'))
+      expect(signal.aborted).toBe(true)
+      cookie('sb-ref-auth-token=x')
+      document.dispatchEvent(new Event('visibilitychange'))
+      expect(names(registerTool)).toEqual([...ALL, ...MINE, ...MINE])
+      expect(registerTool.mock.calls.at(-1)![1].signal.aborted).toBe(false)
+    })
+
+    it('fit Chrome\'s guidance, and each says whether it changes something', () => {
+      const registerTool = vi.fn()
+      withContext(registerTool)
+      cookie('sb-ref-auth-token=x')
+      run()
+      for (const name of [...MINE, 'fill_post_form']) {
+        const t = tool(registerTool, name)
+        expect(name.length, name).toBeLessThanOrEqual(30)
+        expect(t.title, name).toBeTruthy()
+        expect(t.description.length, name).toBeLessThanOrEqual(WEBMCP_DESCRIPTION_MAX)
+        for (const p of Object.values(t.inputSchema.properties) as { description: string }[]) expect(p.description.length, name).toBeLessThanOrEqual(150)
+        expect(t.annotations.untrustedContentHint, name).toBe(true)
+        if (MINE.includes(name)) expect(t.annotations.consequentialHint === true, name).toBe(!t.annotations.readOnlyHint)
+        expect(!!t.outputSchema, name).toBe(t.annotations.readOnlyHint)
+        expect(WEBMCP_TOOL_NAMES.has(name), name).toBe(true)
+      }
+      // ⛔ Never offered here (the owner was told): binding offers, deleting, ads, webhooks, bulk writes.
+      expect(names(registerTool).join(' ')).not.toMatch(/make_offer|accept|delete|promote|webhook|bulk|sync/)
+    })
+
+    it('call /api/webmcp with the visitor\'s session and pass its answer on; a refusal is { error }', async () => {
+      const answers = [{ status: 200, body: { chats: [], more: false } }, { status: 401, body: { error: 'auth_required' } }, { status: 429, body: { error: 'rate_limited' } }, { status: 502, body: {} }]
+      const fetch = vi.fn(async (url: string, _init: RequestInit) => {
+        if (url === '/api/webmcp/used') return new Response(null, { status: 204 })
+        const a = answers.shift()!
+        return new Response(JSON.stringify(a.body), { status: a.status })
+      })
+      vi.stubGlobal('fetch', fetch)
+      const registerTool = vi.fn()
+      withContext(registerTool)
+      cookie('sb-ref-auth-token=x')
+      run()
+      const chats = tool(registerTool, 'list_my_chats')
+      expect(await chats.execute({ unread_only: true })).toEqual({ chats: [], more: false })
+      const [url, init] = real(fetch)[0]
+      expect(url).toBe('/api/webmcp')
+      expect(init.credentials).toBe('same-origin')
+      expect(JSON.parse(String(init.body))).toEqual({ tool: 'list_my_chats', input: { unread_only: true } })
+      expect((await chats.execute({})).error).toMatch(/^Sign in/)
+      expect((await chats.execute({})).error).toContain('Too many')
+      // It may have been done before the failure: never "not done", or a message goes out twice.
+      expect((await chats.execute({})).error).toContain('not certain')
+    })
+  })
+
+  it('each use sends the tool\'s name to the daily count, without cookies and without the input; a failed count changes nothing', async () => {
+    const answer = okFetch()
+    const fetch = vi.fn((url: string, init: RequestInit) => (url === '/api/webmcp/used' ? Promise.reject(new Error('down')) : answer(url, init)))
+    vi.stubGlobal('fetch', fetch)
+    const registerTool = vi.fn()
+    withContext(registerTool)
+    run()
+    expect((await registerTool.mock.calls[0][0].execute({ q: 'secret' })).total).toBe(1)
+    const counts = fetch.mock.calls.filter(([u]) => u === '/api/webmcp/used')
+    expect(counts).toHaveLength(1)
+    expect(counts[0][1]).toMatchObject({ method: 'POST', credentials: 'omit', body: '{"tool":"search_listings"}' })
+  })
+
+  it('fill_post_form leaves what the post form itself accepts, publishes nothing, and refuses what the form would drop', async () => {
+    const kept = new Map<string, string>()
+    vi.stubGlobal('localStorage', { setItem: (k: string, v: string) => { kept.set(k, v) } })
+    vi.stubGlobal('fetch', okFetch())
+    const registerTool = vi.fn()
+    withContext(registerTool)
+    run()
+    const fill = tool(registerTool, 'fill_post_form')
+    const good = { title: 'iPhone 13 128GB', price: 7_500_000, condition: 'used', category: 'electronics', subcategory: 'phones-tablets', description: 'Scratch on the back. '.repeat(60) }
+    for (const bad of [{ title: 'x' }, { price: 7.5 }, { price: '7500000' }, { condition: 'broken' }, { category: 'jobs' }, { category: 'constructor' }, { subcategory: 'sofas' }, { category: 'rentals' }]) {
+      expect((await fill.execute({ ...good, ...bad })).error, JSON.stringify(bad)).toBeTruthy()
+    }
+    expect(kept.size).toBe(0)
+    const r = await fill.execute(good)
+    // From a Vietnamese page too: /vi/post does not exist.
+    expect(r.message).toContain(`${location.origin}/post.`)
+    history.replaceState(null, '', '/vi')
+    document.documentElement.lang = 'vi'
+    expect((await fill.execute(good)).message).toContain(`${location.origin}/post.`)
+    history.replaceState(null, '', '/')
+    document.documentElement.lang = ''
+    expect(FOR_SALE_CATEGORIES).toContain('electronics')
+    expect(FOR_SALE_CATEGORIES.filter((c) => ['pets', 'property', 'food-drink', 'rentals', 'jobs', 'services', 'teachers'].includes(c))).toEqual([])
+    const h = parseHandoff(kept.get(HANDOFF_KEY), Date.now())!
+    expect(h.source).toBe('browser-assistant')
+    expect(handoffFields(h)).toEqual({ categorySlug: 'electronics', subcategorySlug: 'phones-tablets', title: 'iPhone 13 128GB', price: '7500000', condition: 'used', defects: good.description.trim() })
   })
 
   it('⛔ keeps the shape ora.ai\'s reader credits: a local from document/navigator modelContext, then mc.registerTool on literal objects', () => {

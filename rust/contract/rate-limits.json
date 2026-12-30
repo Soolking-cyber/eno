@@ -329,6 +329,7 @@
   {"file":"src/app/api/visa/applications/[id]/route.svc.ts","kind":"window","bucket":"visa-update","key":"userId","limit":120,"window":"1 h","strict":true,"servicesOnly":true},
   {"file":"src/app/api/wallet/route.forum.svc.ts","kind":"window","bucket":"wallet-action","key":"route(): profile id","limit":6,"window":"1 h","strict":true,"servicesOnly":true},
   {"file":"src/lib/translate.ts","kind":"window","bucket":"warm-translate-global","key":"'global'","limit":500,"window":"1 h","strict":true},
+  {"file":"src/app/api/webmcp/route.ts","kind":"window","bucket":"webmcp-tool","key":"route(): profile id","limit":30,"window":"1 m","strict":true},
   {"file":"src/lib/calls/server/eligibility.ts","kind":"window","bucket":{"expr":"young ? 'calls:start:d:new' : 'calls:start:d'"},"key":"callerId","limit":{"expr":"young ? 5 : 30"},"window":"1 d","strict":true}
  ]
 }
