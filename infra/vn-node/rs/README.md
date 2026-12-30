@@ -284,6 +284,8 @@ Look first, and stop if an answer differs:
 Then:
 
 1. Deploy a Rust release (`eno-rs-deploy.sh --expect=<commit>`). It says that nginx has no route map yet.
+   Only a commit whose own CI is green can be deployed, and only a push that changes `rust/` or `infra/vn-node/{rs,nginx,cron}/` builds an image. If CI fails on
+   such a commit, the mend must change one of these folders too: otherwise the mended commit has no image and the failed one is refused.
 2. ⚠️ `sites-enabled/eno.conf` is a link: work on the file it names. `cp -p "$(readlink -f /etc/nginx/sites-enabled/eno.conf)" /root/eno.conf.before-rs`, then
    `install -m 644 ../nginx/eno-times.conf /etc/nginx/conf.d/`, `install -m 644 eno-rs-map.off.conf /etc/nginx/conf.d/eno-rs-map.conf` and `install -m 644 eno-rs-route.conf eno-rs-location.conf /etc/nginx/snippets/`.
 3. In the server `eno.vn www.eno.vn`: before `location / {` the line `include /etc/nginx/snippets/eno-rs-location.conf;`, and as the last line
