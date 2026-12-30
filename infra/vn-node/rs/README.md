@@ -144,6 +144,7 @@ database, whichever server writes, so each group can go back at any time. With N
 
 The person and the shop (`handle-check`, `handle-claim`, `profile-edit`, `shop-edit`) are mounted with them too, and need no setting of their own.
 Before the first `on` of any: `scripts/rust-login-shop.sql`, run as `postgres` after `scripts/rust-login-teachers.sql`, then `role.mjs --apply`.
+Its `is_our_picture` holds the address of the storage, which must be `NEXT_PUBLIC_SUPABASE_URL` of `eno-rs.env`: else each save of a picture is refused.
 `eno-route.sh` refuses them while nginx has no `@eno_rs_to_next`: Next answers a save with a new phone number or a field of the legal identity, whole.
 Each group can go back alone: both servers write the same rows, and a page that shows an old picture is refreshed by Next either way.
 The trust credit of a confirmed phone, which Next writes when it first sees the person after it, is not written by these four: it comes with their next request to Next. Their probes do not see a missing SQL function: `role.mjs --check` does.

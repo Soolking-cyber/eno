@@ -41,6 +41,12 @@ const RESET: [&str; 2] = [
 async fn seeded() -> Test {
     run(RESET.map(str::to_owned)).await;
     let mut test = Test::new(ROWS).await;
+    // The functions know the storage of the site by its address; here it is a stand-in.
+    test.sql(&format!(
+        "DO $$ BEGIN EXECUTE regexp_replace(pg_get_functiondef('public.is_our_picture(text)'::regprocedure), '''https?://[^/]+/', '''{}/', 'g'); END $$",
+        test.stand.base
+    ))
+    .await;
     test.sql(&format!(
         r#"UPDATE "Profile" SET phone = '{PHONE}', "accountType" = 'individual' WHERE id = '{ALPHA}'"#
     ))
@@ -275,6 +281,29 @@ async fn an_owner_dresses_the_own_shop_and_the_rest_is_next_s() {
     is_next(&mut test, SHOP, &alpha, &json!({ "name": "Another" })).await;
     let banner = json!({ "bannerUrl": null, "bannerMobileUrl": null });
     assert_eq!(said(&patch(&test, SHOP, &alpha, &banner).await), OK);
+    // ⛔ An approval that lands during a rename: the rename waits for it, sees it, and is Next's.
+    test.sql(r#"UPDATE "Seller" SET "verifiedIdentityHash" = NULL WHERE id = 'own-alphamark'"#)
+        .await;
+    let mut admin = PgConnection::connect(&common::url("postgres"))
+        .await
+        .expect("connect");
+    for sql in [
+        "BEGIN",
+        r#"UPDATE "Seller" SET "verifiedIdentityHash" = 'approved' WHERE id = 'own-alphamark'"#,
+    ] {
+        admin.execute(sql).await.expect(sql);
+    }
+    let named = test.rows_of("shop own-alphamark ").await;
+    let body = json!({ "name": "Another" });
+    let renames = patch(&test, SHOP, &alpha, &body);
+    let ends = async {
+        tokio::time::sleep(std::time::Duration::from_millis(400)).await;
+        admin.execute("COMMIT").await.expect("commit");
+    };
+    let (answer, ()) = tokio::join!(renames, ends);
+    assert_eq!(answer.header("x-accel-redirect"), ["@eno_rs_to_next"]);
+    let kept = named[0].replace("number|-|-", "number|approved|-");
+    assert_eq!(test.rows_of("shop own-alphamark ").await, [kept]);
     // ⛔ The save that fills the shop out is the trust score's, until its one event is there; so is every later one of a shop without it.
     let fills = json!({ "bio": "words", "location": "Huế", "avatarUrl": picture(&test, "logo") });
     is_next(&mut test, SHOP, &alpha, &fills).await;
@@ -427,6 +456,34 @@ async fn an_address_has_one_owner_and_its_old_one_is_free() {
         assert_eq!(rows.iter().filter(on_it).count(), 1, "{rows:?}");
     }
 
+    // Next holds its lock, and has claimed the other spelling, but not to the end: the claim here waits, then reads it.
+    test.sql("DELETE FROM rl_window").await;
+    let handles = include_str!("../../../src/lib/handle.ts");
+    let lock = handles.split("await tx.$executeRaw`").nth(1).expect("lock");
+    let lock = lock.split('`').next().expect("lock");
+    let mut next = PgConnection::connect(&common::url("postgres"))
+        .await
+        .expect("connect");
+    for sql in [
+        "BEGIN",
+        lock,
+        "INSERT INTO \"Handle\" (handle, \"sellerId\") VALUES ('own_across', 'own-other')",
+    ] {
+        next.execute(AssertSqlSafe(sql.to_owned()))
+            .await
+            .expect(sql);
+    }
+    let claims = test.post(HANDLE, &alpha, claim("ownacross", "seller"));
+    let ends = async {
+        tokio::time::sleep(std::time::Duration::from_millis(400)).await;
+        next.execute("COMMIT").await.expect("commit");
+    };
+    let (answer, ()) = tokio::join!(claims, ends);
+    assert_eq!(said(&answer), taken);
+    let across = test.rows_of("handle").await;
+    let across = across.iter().filter(|row| row.contains("across"));
+    assert_eq!(across.collect::<Vec<_>>(), ["handle own_across own-other"]);
+
     // Six an hour, right or wrong.
     test.sql("DELETE FROM rl_window").await;
     for _ in 0..6 {
@@ -549,6 +606,48 @@ async fn the_login_changes_nothing_without_the_persons_session() {
             refused.to_string().contains("not a shop"),
             "{body}: {refused}"
         );
+    }
+    // ⛔ A picture from elsewhere, or a second spelling of one of ours.
+    let ours = format!("{}/storage/v1/object/public/listings/", test.stand.base);
+    for (url, good) in [
+        (format!("{ours}a/b-1_c.webp"), true),
+        (format!("{ours}A.JPeG"), true),
+        ("https://x.test/a.webp".to_owned(), false),
+        (format!("https://x.test/?{ours}a.webp"), false),
+        (
+            ours.replace("/listings/", "/listing-videos/") + "a.webp",
+            false,
+        ),
+        (
+            ours.replace("/object/public/", "/object/sign/") + "a.webp",
+            false,
+        ),
+        (format!("{ours}a.webp?x"), false),
+        (format!("{ours}a.webp#x"), false),
+        (format!("{ours}a/../b.webp"), false),
+        (format!("{ours}a//b.webp"), false),
+        (format!("{ours}a%2Fb.webp"), false),
+        (format!("{ours}a.webp\n"), false),
+        (format!("{ours}a.svg"), false),
+        (format!("{ours}.webp"), false),
+    ] {
+        let mut tx = service.begin().await.expect("begin");
+        let mut calls = vec![format!(
+            "SELECT count(*) FROM public.own_profile_save('{ALPHA}', '{own}', NULL, true, '{url}')"
+        )];
+        for key in ["avatarUrl", "bannerUrl", "bannerMobileUrl"] {
+            let body = json!({ key: url });
+            calls.push(format!(
+                "SELECT count(public.own_shop_save('{ALPHA}', '{own}', '{body}'))"
+            ));
+        }
+        for sql in calls {
+            let mut point = tx.begin().await.expect("savepoint");
+            let done = point.execute(AssertSqlSafe(sql.clone())).await;
+            assert_eq!(done.is_ok(), good, "{sql}");
+            point.rollback().await.expect("rollback");
+        }
+        tx.rollback().await.expect("rollback");
     }
     for name in ["Own-new", "a", "own new", "own_"] {
         let sql = format!("SELECT public.own_handle_claim('{ALPHA}', '{own}', true, '{name}')");

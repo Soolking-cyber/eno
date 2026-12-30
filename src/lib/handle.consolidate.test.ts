@@ -17,6 +17,7 @@ vi.mock('./db', () => {
       },
     },
     $queryRaw: async () => [],
+    $executeRaw: async () => 0,
     $transaction: async (fn: (tx: unknown) => Promise<unknown>) => fn(db),
   }
   return { db }

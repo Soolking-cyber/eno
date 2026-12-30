@@ -10,6 +10,15 @@
 -- hold and which handles are reserved is the service's to check, with the lists of the site; here stand the shapes alone.
 -- Idempotent as long as no answer changes its columns. Prisma does not know them.
 
+-- A picture of the site's own public storage in its one spelling, as `isListingImageUrl` says it (src/lib/listing-image.ts): plain segments, an
+-- extension of a picture, no query and no escape. ⛔ The address is NEXT_PUBLIC_SUPABASE_URL of the site: one that moves its storage changes it here.
+CREATE OR REPLACE FUNCTION public.is_our_picture(url text) RETURNS boolean
+LANGUAGE sql IMMUTABLE SET search_path = pg_catalog, pg_temp AS $$
+  SELECT starts_with(url, 'https://sb.eno.vn/storage/v1/object/public/listings/')
+     AND substr(url, 1 + length('https://sb.eno.vn/storage/v1/object/public/listings/'))
+         ~ '^([A-Za-z0-9][A-Za-z0-9._-]*/)*[A-Za-z0-9][A-Za-z0-9._-]*[.]([Ww][Ee][Bb][Pp]|[Jj][Pp][Ee]?[Gg]|[Pp][Nn][Gg]|[Aa][Vv][Ii][Ff]|[Gg][Ii][Ff])$'
+$$;
+
 -- ── The person (eno-account: routes/profile.rs) ──
 
 -- Whether `sent` (E.164, or empty) is the number this account has already, and no other person's shop holds it: then a form that sends the number
@@ -27,7 +36,8 @@ LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path = pg_catalog, pg_temp
 DECLARE was record;
 BEGIN
   IF public.is_own_session(who, session) IS NOT TRUE THEN RETURN; END IF;
-  IF (photo_sent IS NOT NULL AND (new_name IS NULL OR length(new_name) BETWEEN 1 AND 80)) IS NOT TRUE THEN
+  IF (photo_sent IS NOT NULL AND (new_name IS NULL OR length(new_name) BETWEEN 1 AND 80)
+      AND (coalesce(photo, '') = '' OR public.is_our_picture(photo))) IS NOT TRUE THEN
     RAISE EXCEPTION 'not a profile' USING ERRCODE = 'invalid_parameter_value';
   END IF;
   SELECT p."avatarUrl" AS face, p."accountType" AS kind INTO was FROM public."Profile" p WHERE p.id = who FOR NO KEY UPDATE;
@@ -51,7 +61,8 @@ DECLARE s public."Seller";
 BEGIN
   IF public.is_own_session(who, session) IS NOT TRUE THEN RETURN NULL; END IF;
   IF (jsonb_typeof(said) = 'object' AND said <> '{}' AND said - ARRAY['name', 'bio', 'location', 'avatarUrl', 'bannerUrl', 'bannerMobileUrl'] = '{}'
-      AND NOT EXISTS (SELECT 1 FROM jsonb_each(said) e WHERE jsonb_typeof(e.value) NOT IN ('string', 'null') OR e.value = '""')
+      AND NOT EXISTS (SELECT 1 FROM jsonb_each(said) e WHERE jsonb_typeof(e.value) NOT IN ('string', 'null') OR e.value = '""'
+        OR (e.key IN ('avatarUrl', 'bannerUrl', 'bannerMobileUrl') AND e.value <> 'null' AND NOT public.is_our_picture(e.value #>> '{}')))
       AND (NOT said ? 'name' OR length(said ->> 'name') BETWEEN 1 AND 120)
       AND length(coalesce(said ->> 'bio', '')) <= 1000 AND length(coalesce(said ->> 'location', '')) <= 120) IS NOT TRUE THEN
     RAISE EXCEPTION 'not a shop' USING ERRCODE = 'invalid_parameter_value';
@@ -88,8 +99,9 @@ BEGIN
     shop := (SELECT s.id FROM public."Seller" s WHERE s."ownerId" = who);
     IF shop IS NULL THEN RETURN 'no_shop'; END IF;
   END IF;
-  -- One claim at a time: the key of the table is the name, so it does not stop two spellings of one host in the same moment.
-  PERFORM pg_advisory_xact_lock(hashtext('own_handle_claim'));
+  -- One claim at a time, here and in `claimHandle` of src/lib/handle.ts, which takes the same lock: the key of the table is the name, so it does not
+  -- stop two spellings of one host in the same moment.
+  PERFORM pg_advisory_xact_lock(hashtext('handle-claim'));
   held := (SELECT h.handle FROM public."Handle" h WHERE CASE WHEN for_shop THEN h."sellerId" = shop ELSE h."profileId" = who END);
   IF held = wanted THEN RETURN 'claimed'; END IF;
   -- A block with an exception is a savepoint: when the name turns out to be taken, the old one is back.
@@ -107,6 +119,6 @@ BEGIN
   RETURN 'claimed';
 END $$;
 
-REVOKE ALL ON FUNCTION public.own_phone_stands(uuid, uuid, text), public.own_profile_save(uuid, uuid, text, boolean, text),
+REVOKE ALL ON FUNCTION public.is_our_picture(text), public.own_phone_stands(uuid, uuid, text), public.own_profile_save(uuid, uuid, text, boolean, text),
   public.own_shop_save(uuid, uuid, jsonb), public.own_handle_claim(uuid, uuid, boolean, text)
   FROM PUBLIC, anon, authenticated, service_role;

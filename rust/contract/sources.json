@@ -1945,7 +1945,7 @@
    "src/lib/api/handler.ts": "ad1e69812ab57b9a",
    "src/lib/auth-policy.ts": "cceb80b368927c71",
    "src/lib/handle-format.ts": "bf1e30eb2cec077e",
-   "src/lib/handle.ts": "e2219d539e563af4",
+   "src/lib/handle.ts": "c4237aaaaa28e61f",
    "src/lib/storefront-host.ts": "63144ac26a191b22",
    "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
@@ -1959,7 +1959,7 @@
    "src/lib/api/handler.ts": "ad1e69812ab57b9a",
    "src/lib/auth-policy.ts": "cceb80b368927c71",
    "src/lib/handle-format.ts": "bf1e30eb2cec077e",
-   "src/lib/handle.ts": "e2219d539e563af4",
+   "src/lib/handle.ts": "c4237aaaaa28e61f",
    "src/lib/storefront-host.ts": "63144ac26a191b22",
    "src/lib/storefront.ts": "683d35dbeb3676ed",
    "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",

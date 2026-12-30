@@ -370,6 +370,8 @@ async fn answers_and_rows_as_typescript() {
     // One setting names the auth server and the storage: the photos of the recording lie at the stand-in too.
     let here = |text: &str| text.replace("https://supabase.eno.vn", &auth);
     let head: Head = serde_json::from_str(&here(&head)).unwrap();
+    // The functions know the storage of the site by its address.
+    run(&mut admin, &format!("DO $$ BEGIN EXECUTE regexp_replace(pg_get_functiondef('public.is_our_picture(text)'::regprocedure), '''https?://[^/]+/', '''{auth}/', 'g'); END $$")).await;
     let shared = cx(&url, Some(&auth), &next);
     let (mut count, mut other, mut handed, mut wrong) = (0, 0, 0, Vec::new());
     for line in lines {

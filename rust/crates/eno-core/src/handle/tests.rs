@@ -78,7 +78,7 @@ async fn op(db: &Db, op: &Value) -> Value {
 async fn the_same_answers_and_rows_as_typescript() {
     let url = std::env::var("SHARED_LIB_19_DB").unwrap();
     assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
         "not a throwaway database"
     );
     let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);

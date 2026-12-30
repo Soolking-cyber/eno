@@ -46,6 +46,11 @@ pub async fn claim_handle(db: &Db, owner: &HandleOwner, raw: &str) -> Result<Str
     let done: Result<(), HandleError> = db
         .transaction(move |tx| {
             Box::pin(async move {
+                // One claim at a time, as in `claimHandle`: two spellings of one host are two keys of the table.
+                sqlx::query("SELECT pg_advisory_xact_lock(hashtext('handle-claim'))")
+                    .execute(&mut **tx)
+                    .await
+                    .map_err(DbError::from)?;
                 let existing = held(&mut **tx, &owner).await?;
                 if existing.as_deref() == Some(name.as_str()) {
                     return Ok(());

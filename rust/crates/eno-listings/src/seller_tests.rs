@@ -29,11 +29,14 @@ impl Run {
             url.contains("@127.0.0.1:") && url.contains("/eno_gate_u_"),
             "not the throwaway database"
         );
-        Self {
+        let mut run = Self {
             admin: PgConnection::connect(&url).await.unwrap(),
             url,
             _turn: turn,
-        }
+        };
+        // The functions know the storage of the site by its address; the recordings have another.
+        run.sql("DO $$ BEGIN EXECUTE regexp_replace(pg_get_functiondef('public.is_our_picture(text)'::regprocedure), '''https?://[^/]+/', '''https://files.example/', 'g'); END $$").await;
+        run
     }
 
     pub(crate) async fn sql(&mut self, sql: &str) {

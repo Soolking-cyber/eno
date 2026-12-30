@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 /**
@@ -56,6 +57,8 @@ const h = vi.hoisted(() => ({
   /** ⚠️ Likewise the PAYLOAD: the exact `data` of every `handle.create`, so the owner key the route
    *  composed is pinned by shape rather than inferred from the stored row. */
   createData: [] as unknown[],
+  /** What a claim did inside its transaction, in order. */
+  steps: [] as string[],
   handles: [] as Array<{ handle: string; profileId: string | null; sellerId: string | null }>,
   /** Args of every `rl_check` call: [bucket, key, limit, windowSeconds]. */
   rlCalls: [] as unknown[][],
@@ -140,8 +143,12 @@ vi.mock('@/lib/db', () => {
         if (h.rlDown) throw new Error('rl_check unavailable')
         return [{ success: h.rlAllow, remaining: 0 }]
       },
-      $transaction: async (fn: (tx: { handle: typeof handle; $queryRaw: (q: { values: unknown[] }) => Promise<{ key: string }[]> }) => Promise<unknown>) =>
-        fn({ handle, $queryRaw: async (q: { values: unknown[] }) => subdomainKeys(q) }),
+      $transaction: async (fn: (tx: unknown) => Promise<unknown>) =>
+        fn({
+          handle: Object.fromEntries(Object.entries(handle).map(([name, call]) => [name, (args: never) => { h.steps.push(name); return call(args) }])),
+          $executeRaw: async (strings: TemplateStringsArray) => { h.steps.push(strings.join('?')) },
+          $queryRaw: async (q: { values: unknown[] }) => { h.steps.push('keys'); return subdomainKeys(q) },
+        }),
       seller: {
         findUnique: async ({ where }: Row) => {
           h.sellerWhere.push(where)
@@ -533,6 +540,16 @@ describe('POST /api/handle — claim outcomes', () => {
       expect(h.handles, wanted).toEqual([{ handle: held, profileId: 'other', sellerId: null }])
       expect(h.createData, wanted).toEqual([]) // refused before the write, not by the primary key
     }
+  })
+
+  it('⛔ a claim first takes the lock that the Rust service takes too, so two spellings cannot pass at once', async () => {
+    h.handles = [{ handle: 'alex', profileId: 'user-1', sellerId: null }]
+    h.steps = []
+    expect((await POST(post({ handle: 'alexander' }))).status).toBe(200)
+    const lock = "SELECT pg_advisory_xact_lock(hashtext('handle-claim'))"
+    expect(h.steps).toEqual([lock, 'findUnique', 'delete', 'keys', 'create'])
+    const sql = readFileSync('scripts/rust-login-shop.sql', 'utf8')
+    expect(sql.split(lock.replace('SELECT', 'PERFORM')).length - 1).toBe(1)
   })
 
   it('a hyphen is a different host, so it is a different name', async () => {

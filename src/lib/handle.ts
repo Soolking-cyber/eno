@@ -20,8 +20,9 @@ export { HANDLE_RE, validateHandle, slugifyHandle, isReservedHandle } from './ha
  * names for one host, and the primary key cannot see it. This read is what does.
  * ⚠️ EVERY handle, a person's too: a person's handle moves onto their shop in place
  * (`consolidateSellerHandle`), so a person holding `sdcstore` today is a shop claiming it tomorrow.
- * ⚠️ NOT RACE-PROOF. Two claims of `sdcstore` and `sdc_store` in the same instant both pass; a unique
- * index on `replace(handle, '_', '')` would close that, and needs the existing pairs gone first (the
+ * ⚠️ RACE-PROOF ONLY BEHIND THE LOCK `claimHandle` takes, which the Rust service takes too (`own_handle_claim`,
+ * scripts/rust-login-shop.sql): the key of the lock must be the same in both. A script that writes the table by itself is not behind it. A unique
+ * index on `replace(handle, '_', '')` would need no lock, and needs the existing pairs gone first (the
  * owner's read-only query in the I2b commit). A pair that slips through costs the subdomain, never the
  * wrong shop: `storefrontByLabel` serves nobody on a label two handles share, unless one IS the label.
  * ⚠️ A HYPHEN IS KEPT: `sdc-store` is a different host from `sdcstore`, so it is a different key.
@@ -71,6 +72,8 @@ export async function claimHandle(owner: HandleOwner, rawHandle: string): Promis
   if (err) throw new Error(err)
   try {
     await db.$transaction(async (tx) => {
+      // One claim at a time, on both servers, held to the end of the transaction. ⚠️ FIRST: each read below must see what the last claim wrote.
+      await tx.$executeRaw`SELECT pg_advisory_xact_lock(hashtext('handle-claim'))`
       // Same owner re-claiming their current name → no-op.
       const existing = await tx.handle.findUnique({ where: 'profileId' in owner ? { profileId: owner.profileId } : { sellerId: owner.sellerId } })
       if (existing?.handle === h) return
