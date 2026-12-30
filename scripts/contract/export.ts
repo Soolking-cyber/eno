@@ -361,14 +361,14 @@ async function agentsMd() {
   return { body: body.replace(list, () => '{TOOLS}').replaceAll(SITE_ORIGIN, '{SITE_ORIGIN}') }
 }
 
-/** The fixed parts of /webmcp.js: the script around the read tools' lines, the two write tools' lines, the short descriptions. */
+/** The fixed parts of /webmcp.js: the script around the read tools' lines, the two write tools' lines, the short descriptions and the answers. */
 async function webmcp() {
-  const { buildWebmcpScript, SITE_TEXT_ONLY_TOOLS, WEBMCP_DESCRIPTIONS } = await import('@/lib/webmcp-script')
+  const { buildWebmcpScript, SITE_TEXT_ONLY_TOOLS, WEBMCP_DESCRIPTIONS, WEBMCP_OUTPUTS } = await import('@/lib/webmcp-script')
   const empty = buildWebmcpScript([])
   const mark = '\n    register('
   const at = empty.indexOf(mark)
   const end = empty.indexOf('\n', empty.lastIndexOf(mark) + 1)
-  return { head: empty.slice(0, at), writes: empty.slice(at + 1, end), tail: empty.slice(end), descriptions: WEBMCP_DESCRIPTIONS, siteTextOnly: [...SITE_TEXT_ONLY_TOOLS] }
+  return { head: empty.slice(0, at), writes: empty.slice(at + 1, end), tail: empty.slice(end), descriptions: WEBMCP_DESCRIPTIONS, outputs: WEBMCP_OUTPUTS, siteTextOnly: [...SITE_TEXT_ONLY_TOOLS] }
 }
 
 async function electronicsSpecs() {

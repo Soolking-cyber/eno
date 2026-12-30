@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readFileSync } from 'node:fs'
-import { buildWebmcpScript, SITE_TEXT_ONLY_TOOLS, WEBMCP_DESCRIPTION_MAX, WEBMCP_DESCRIPTIONS, WEBMCP_HEADERS, WRITE_TOOLS, webmcpDescription, type WebMcpDescriptor } from './webmcp-script'
+import { buildWebmcpScript, SITE_TEXT_ONLY_TOOLS, WEBMCP_DESCRIPTION_MAX, WEBMCP_DESCRIPTIONS, WEBMCP_HEADERS, WEBMCP_OUTPUTS, WEBMCP_TRIAL_TOKEN, WRITE_TOOLS, webmcpDescription, type WebMcpDescriptor } from './webmcp-script'
 
 /**
  * WebMCP (/webmcp.js, built by src/lib/webmcp-script.ts from the search server's tool list, loaded by a plain <script src>
@@ -25,7 +25,14 @@ const TOOLS: WebMcpDescriptor[] = [
 function okFetch() {
   return vi.fn(async (_url: string, init: RequestInit) => {
     const body = JSON.parse(String(init.body)) as { params: { name: string } }
-    const result = { content: [{ type: 'text', text: `called ${body.params.name}` }], structuredContent: { ok: true } }
+    const row = { id: 'abc', title: `called ${body.params.name}`, price: 5, price_unit: 'VND', listing_type: 'wanted', location: 'gần Quận 10 (Phường 12)', district: 'Quận 1', city: 'Phường 12', image: 'x' }
+    const answers: Record<string, unknown> = {
+      search_listings: { total: 1, listings: [row], next_offset: null, capped: false },
+      get_listing_details: { listing: { ...row, description: 'd'.repeat(900), condition: null, images: ['1', '2', '3'], url: 'u' } },
+      list_categories: { categories: [{ slug: 'rentals', name: 'Rentals', name_vi: 'Thuê', subcategories: [{ slug: 'room', name: 'Room', name_vi: 'Phòng' }] }] },
+    }
+    const answer = answers[body.params.name]
+    const result = { content: [{ type: 'text', text: JSON.stringify(answer) }], structuredContent: answer }
     return new Response(JSON.stringify({ jsonrpc: '2.0', id: 1, result }), { headers: { 'content-type': 'application/json' } })
   })
 }
@@ -103,14 +110,14 @@ describe('WebMCP script', () => {
     expect(exempt).not.toMatch(/register\(\{"name":"list_categories"[^\n]*untrustedContentHint/)
   })
 
-  it('every call is a cookie-less tools/call on /api/mcp/search, answered with the server\'s result', async () => {
+  it('every call is a cookie-less tools/call on /api/mcp/search, answered with the server\'s result cut to what WEBMCP_OUTPUTS says', async () => {
     const fetch = okFetch()
     vi.stubGlobal('fetch', fetch)
     const registerTool = vi.fn()
     withContext(registerTool)
     run()
     const result = await registerTool.mock.calls[0][0].execute({ q: 'iphone' })
-    expect(result.content[0].text).toBe('called search_listings')
+    expect(result).toEqual({ total: 1, listings: [{ id: 'abc', title: 'called search_listings', price: 5, price_unit: 'VND', listing_type: 'wanted', place: 'gần Quận 10 (Phường 12), Quận 1' }], page_url: `${location.origin}/listings/{id}`, next_offset: null, capped: false })
     const [url, init] = fetch.mock.calls[0] as [string, RequestInit]
     expect(url).toBe('/api/mcp/search')
     expect(init.credentials).toBe('omit')
@@ -123,10 +130,40 @@ describe('WebMCP script', () => {
     withContext(registerTool)
     run()
     const result = await registerTool.mock.calls[0][0].execute({ q: 'x' })
-    expect(result.isError).toBe(true)
-    expect(result.content[0].text).toContain('rate limited')
+    expect(result.error).toContain('rate limited')
     vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline') }))
-    expect((await registerTool.mock.calls[1][0].execute({ id: 'x' })).isError).toBe(true)
+    expect((await registerTool.mock.calls[1][0].execute({ id: 'x' })).error).toContain('offline')
+    // The server's own refusal keeps its sentence.
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ jsonrpc: '2.0', id: 1, result: { content: [{ type: 'text', text: '{"error":{"code":"not_found","message":"No live listing has that id."}}' }], isError: true } }))))
+    expect(await registerTool.mock.calls[1][0].execute({ id: 'x' })).toEqual({ error: 'No live listing has that id.' })
+  })
+
+  it('the details are cut and carry no empty key; the categories are slugs', async () => {
+    vi.stubGlobal('fetch', okFetch())
+    const registerTool = vi.fn()
+    withContext(registerTool)
+    run([...TOOLS, { name: 'list_categories', description: 'x', inputSchema: {}, annotations: READ }])
+    const d = await tool(registerTool, 'get_listing_details').execute({ id: 'abc' })
+    expect(d).toMatchObject({ id: 'abc', place: 'gần Quận 10 (Phường 12), Quận 1', images: ['1', '2'], url: 'u' })
+    expect(d.description).toHaveLength(601)
+    expect(d).not.toHaveProperty('condition')
+    for (const k of Object.keys(d)) expect((WEBMCP_OUTPUTS.get_listing_details as { properties: object }).properties, k).toHaveProperty(k)
+    expect(await tool(registerTool, 'list_categories').execute({})).toEqual({ categories: { rentals: ['room'] } })
+  })
+
+  it('adds the origin trial token to the page once, and not where the API is there already or in a frame', () => {
+    const tokens = () => [...document.head.querySelectorAll<HTMLMetaElement>('meta[http-equiv="origin-trial"]')].map((m) => m.content)
+    document.head.innerHTML = ''
+    const { again } = run()
+    again()
+    expect(tokens()).toEqual([WEBMCP_TRIAL_TOKEN])
+    document.head.innerHTML = ''
+    withContext(vi.fn())
+    run()
+    expect(tokens()).toEqual([])
+    // Bound to eno.vn: a token of another site or trial does nothing, and nothing says so.
+    const raw = Buffer.from(WEBMCP_TRIAL_TOKEN, 'base64')
+    expect(JSON.parse(raw.subarray(69, 69 + raw.readUInt32BE(65)).toString())).toMatchObject({ origin: 'https://eno.vn:443', feature: 'WebMCP', isSubdomain: true })
   })
 
   it('a call that throws before it is sent (input that will not serialise) is a tool error; a "signal" that is not one is ignored', async () => {
@@ -136,19 +173,19 @@ describe('WebMCP script', () => {
     run()
     const circular: Record<string, unknown> = {}
     circular.self = circular
-    expect((await registerTool.mock.calls[0][0].execute(circular)).isError).toBe(true)
-    expect((await registerTool.mock.calls[0][0].execute({ q: 'x' }, { signal: 'not a signal' })).content[0].text).toBe('called search_listings')
+    expect((await registerTool.mock.calls[0][0].execute(circular)).error).toBeTruthy()
+    expect((await registerTool.mock.calls[0][0].execute({ q: 'x' }, { signal: 'not a signal' })).total).toBe(1)
   })
 
   it('an SSE answer the server keeps OPEN after its reply still resolves at once; a notification before it is skipped', async () => {
-    const reply = JSON.stringify({ jsonrpc: '2.0', id: 1, result: { content: [{ type: 'text', text: 'sse' }] } }, null, 2)
+    const reply = JSON.stringify({ jsonrpc: '2.0', id: 1, result: { content: [{ type: 'text', text: '{"total":7,"listings":[],"next_offset":null}' }] } }, null, 2)
     const sse = `event: message\ndata: {"jsonrpc":"2.0","method":"notifications/progress","params":{}}\n\nevent: message\n${reply.split('\n').map((l) => `data: ${l}`).join('\n')}\n\n`
     const body = new ReadableStream<Uint8Array>({ start(c) { c.enqueue(new TextEncoder().encode(sse)) /* never closed */ } })
     vi.stubGlobal('fetch', vi.fn(async () => new Response(body, { headers: { 'content-type': 'text/event-stream' } })))
     const registerTool = vi.fn()
     withContext(registerTool)
     run()
-    expect((await registerTool.mock.calls[0][0].execute({})).content[0].text).toBe('sse')
+    expect((await registerTool.mock.calls[0][0].execute({})).total).toBe(7)
   })
 
   it('a modelContext that appears a moment after load is still found (and used once)', async () => {
@@ -215,7 +252,7 @@ describe('WebMCP script', () => {
     run()
     const pending = registerTool.mock.calls[0][0].execute({ q: 'x' }, { signal: new AbortController().signal })
     await vi.advanceTimersByTimeAsync(10_000)
-    expect((await pending).isError).toBe(true)
+    expect((await pending).error).toContain('timed out')
   })
 
   it('⛔ never in a frame: inside an iframe the script does nothing at all', async () => {
@@ -251,8 +288,8 @@ describe('WebMCP script', () => {
       withContext(registerTool)
       run()
       const saved = await tool(registerTool, 'update_saved_listings').execute({ listing_id: 'abc_1' })
-      expect(saved.isError).toBe(false)
-      expect(saved.content[0].text).toContain('/listings/abc_1')
+      expect(saved.error).toBeUndefined()
+      expect(saved.message).toContain('/listings/abc_1')
       const calls = fetch.mock.calls as unknown as Call[]
       expect(calls.map(([u, i]) => `${i.method} ${u}`)).toEqual(['GET /api/saved-listings', 'POST /api/saved-listings'])
       for (const [, i] of calls) expect(i.credentials).toBe('same-origin')
@@ -269,7 +306,7 @@ describe('WebMCP script', () => {
       run()
       const a = await tool(registerTool, 'update_saved_listings').execute({ listing_id: 'x' })
       const b = await tool(registerTool, 'start_seller_chat').execute({ listing_id: 'x', message: 'Is it still available?' })
-      for (const r of [a, b]) { expect(r.isError).toBe(true); expect(r.content[0].text).toMatch(/^Sign in/) }
+      for (const r of [a, b]) expect(r.error).toMatch(/^Sign in/)
       expect((fetch.mock.calls as unknown as Call[]).map(([u, i]) => `${i.method} ${u}`)).toEqual(['GET /api/saved-listings', 'POST /api/conversations'])
     })
 
@@ -280,8 +317,8 @@ describe('WebMCP script', () => {
       withContext(registerTool)
       run()
       const r = await tool(registerTool, 'start_seller_chat').execute({ listing_id: 'abc', message: '  Is it still available?  ' })
-      expect(r.isError).toBe(false)
-      expect(r.content[0].text).toContain('/messages/c-9')
+      expect(r.error).toBeUndefined()
+      expect(r.message).toContain('/messages/c-9')
       const [, init] = (fetch.mock.calls as unknown as Call[])[0]
       expect(init.credentials).toBe('same-origin')
       expect(JSON.parse(String(init.body))).toEqual({ listingId: 'abc', message: 'Is it still available?', agent: 'webmcp' })
@@ -293,11 +330,10 @@ describe('WebMCP script', () => {
       withContext(registerTool)
       run()
       const r = await tool(registerTool, 'start_seller_chat').execute({ listing_id: 'abc', message: 'call 0901234567' })
-      expect(r.isError).toBe(true)
-      expect(r.content[0].text).toContain('phone numbers')
+      expect(r.error).toContain('phone numbers')
       vi.stubGlobal('fetch', vi.fn(async () => { throw new TypeError('offline') }))
-      expect((await tool(registerTool, 'start_seller_chat').execute({ listing_id: 'a', message: 'hi' })).isError).toBe(true)
-      expect((await tool(registerTool, 'update_saved_listings').execute({ listing_id: 'a' })).isError).toBe(true)
+      expect((await tool(registerTool, 'start_seller_chat').execute({ listing_id: 'a', message: 'hi' })).error).toBeTruthy()
+      expect((await tool(registerTool, 'update_saved_listings').execute({ listing_id: 'a' })).error).toBeTruthy()
     })
   })
 
@@ -347,7 +383,7 @@ describe('/webmcp.js — the route and the page that loads it', { timeout: 30_00
     const readOnly = listed.filter((t) => t.annotations?.readOnlyHint === true)
     expect(readOnly.length).toBeGreaterThan(0)
     // The server's own annotations, plus WebMCP's untrustedContentHint on the tools that answer with sellers' text.
-    // The description is the WebMCP one where the server's runs past Chrome's 500 (WEBMCP_DESCRIPTIONS), else the server's own.
+    // The description is the WebMCP one (WEBMCP_DESCRIPTIONS) where there is one, else the server's own.
     expect(registered).toEqual(readOnly.map((t) => ({
       name: t.name, description: webmcpDescription(t), inputSchema: t.inputSchema,
       annotations: SITE_TEXT_ONLY_TOOLS.has(t.name) ? t.annotations : { ...t.annotations, untrustedContentHint: true },
@@ -356,11 +392,12 @@ describe('/webmcp.js — the route and the page that loads it', { timeout: 30_00
     // visitor tools' too, and a short form exists only for a tool the server really lists.
     for (const c of registerTool.mock.calls) expect(c[0].description.length, c[0].name).toBeLessThanOrEqual(WEBMCP_DESCRIPTION_MAX)
     for (const name of Object.keys(WEBMCP_DESCRIPTIONS)) {
-      const server = readOnly.find((t) => t.name === name)
-      expect(server, name).toBeDefined()
-      // A short form only while the server's own text is past the cap: once it fits, the server's text is what agents read.
-      expect(server!.description.length, `${name}: drop its WebMCP short form`).toBeGreaterThan(WEBMCP_DESCRIPTION_MAX)
+      expect(readOnly.find((t) => t.name === name), name).toBeDefined()
     }
+    // Every read tool says what it answers, and the script cuts the server's answer to it: one without the other would lie.
+    expect(Object.keys(WEBMCP_OUTPUTS).sort()).toEqual(readOnly.map((t) => t.name).sort())
+    for (const c of registerTool.mock.calls) expect(c[0].title, c[0].name).toBeTruthy()
+    for (const [name, out] of Object.entries(WEBMCP_OUTPUTS)) expect(registerTool.mock.calls.find((c) => c[0].name === name)![0].outputSchema).toEqual(out)
     // The search short form names its filters: each must still be a parameter the server takes.
     const searchProps = Object.keys((readOnly.find((t) => t.name === 'search_listings')!.inputSchema as { properties: object }).properties)
     for (const p of ['q', 'category', 'subcategory', 'province', 'type', 'condition', 'offset']) expect(searchProps).toContain(p)

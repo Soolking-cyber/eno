@@ -36,6 +36,8 @@ struct Contract {
     writes: String,
     tail: String,
     descriptions: Map<String, Value>,
+    /// `WEBMCP_OUTPUTS`: what each read tool answers, as the script cuts it.
+    outputs: Map<String, Value>,
     site_text_only: Vec<String>,
 }
 
@@ -62,8 +64,13 @@ fn registration(tool: &Value) -> String {
     };
     let literal: Map<String, Value> = [
         ("name", name.cloned()),
+        ("title", tool.get("title").cloned()),
         ("description", description.cloned()),
         ("inputSchema", tool.get("inputSchema").cloned()),
+        (
+            "outputSchema",
+            text.and_then(|name| CONTRACT.outputs.get(name)).cloned(),
+        ),
         ("annotations", annotations),
     ]
     .into_iter()
@@ -132,7 +139,8 @@ mod tests {
 
     #[test]
     fn a_short_description_fits_chromes_cap() {
-        assert_eq!(CONTRACT.descriptions.len(), 2);
+        assert_eq!(CONTRACT.descriptions.len(), 3);
+        assert_eq!(CONTRACT.outputs.len(), 3);
         for text in CONTRACT.descriptions.values() {
             assert!(text.as_str().unwrap().encode_utf16().count() <= WEBMCP_DESCRIPTION_MAX);
         }
