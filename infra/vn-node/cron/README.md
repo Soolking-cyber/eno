@@ -31,7 +31,10 @@ every new listing of its three shops), Next must leave exactly that, and Rust th
 Nor does a night in which a shop hangs: Rust calls it a failed one, where Next divides the unreadable pages by all rows and may say it was good.
 
 `secondhand-showcase` is compared by two dry runs, so nothing is written: which listing each side would hide, and what each shop's rows say. ⛔ Rust may only
-hide what is too much on a shelf, and never below its size. When a second-hand shop comes back (`retired` in `src/lib/partner-stores.ts`), the job needs
+hide what is too much on a shelf, and never below its size. With every shelf within its size `compare` says "nothing to hide on either side": both
+read the same, and no choice was compared. The journal of a run, for the undo (`scripts/secondhand-showcase.ts --rollback`), is its kept answer in
+`/var/lib/eno/cron-journals`, whichever server ran; the same lines are in the log of the container: `eno-vn-app` for Next, for Rust `eno-rs-a` or
+`eno-rs-b`, whichever was live at that time, so look in both. A deploy replaces a container, log and all. When a second-hand shop comes back (`retired` in `src/lib/partner-stores.ts`), the job needs
 functions for its goods first: `off` before that change goes out, or its writes fail and the unit is red.
 
 `price-stats` holds the listings whose badge it sets for as long as the job itself does, about once more a night. Do not compare while a deploy runs.

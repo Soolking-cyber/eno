@@ -11,6 +11,8 @@
  *   bun scripts/secondhand-showcase.ts --rollback <journal> [--apply]    # undo a run: this CLI's journal or its
  *       -writes.jsonl, the box's kept answer (/var/lib/eno/cron-journals), or — when that answer was cut short — the
  *       container's log lines: docker logs eno-vn-app 2>&1 | grep '\[secondhand-showcase\] journal ' > writes.log
+ *       After a run by the Rust service (`eno-cron-target.sh status`) those lines are in the log of its container instead:
+ *       eno-rs-a or eno-rs-b, whichever was live at that time: look in both. A deploy replaces a container, log and all.
  *       (a log holding several runs needs --stamp '<the run's stamp>': only that run is undone)
  *
  * ⛔ DRY BY DEFAULT, AND PROVABLY: without --apply the database session itself is read-only (PGOPTIONS

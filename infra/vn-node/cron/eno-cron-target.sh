@@ -115,10 +115,13 @@ print("Rust after:", json.dumps(pick(left)), "as it should be" if through() else
 if "night" in would and job == "new-apple":
     # Shown, not asked for: one read may miss a page that another one got.
     print("Links confirmed: Rust", would.get("confirmed"), "Next", sum(r.get("stamped") or 0 for r in did["results"]))
+if job == "secondhand-showcase" and not would["journal"] and not did["journal"]:
+    open(f"{folder}/nothing", "w").close()
 sys.exit(0 if pick(would) == pick(did) and through() else 1)
 PY
   [ "$(release)" = "$RELEASE" ] || die "the Rust service was deployed meanwhile; once more"
-  echo "$RELEASE" > "$FITTED/$JOB"; echo "✓ $JOB: the same";;
+  echo "$RELEASE" > "$FITTED/$JOB"
+  if [ -e "$DIR/nothing" ]; then echo "✓ $JOB: nothing to hide on either side"; else echo "✓ $JOB: the same"; fi;;
 on)
   case $JOB in
     video-gc) die "$JOB stays with Next: the login of Rust for files deletes only clips of the last two hours (README.md)";;

@@ -784,6 +784,66 @@ async fn shelves() -> (Vec<String>, Vec<String>) {
     (ids("active").await, ids("hidden").await)
 }
 
+const SHELVES_SQL: &str = include_str!("../../../scripts/rust-login-timers-3.sql");
+
+/// Puts the function in the database as `sql` has it. Who may call it stays as it was.
+async fn put_function(sql: &str) {
+    let mut db = common::owner().await;
+    let done = sqlx::raw_sql(AssertSqlSafe(sql.to_owned()))
+        .execute(&mut db)
+        .await;
+    done.expect("function");
+}
+
+async fn service() -> PgConnection {
+    let db = PgConnection::connect(&common::url("eno_rust")).await;
+    db.expect("service")
+}
+
+/// Asks for one listing of the seed, as it was read.
+async fn hide_in(db: &mut PgConnection, listing: &str) -> Result<i64, String> {
+    let sql = format!(
+        "SELECT shelf_extra_hidden('t3-{listing}', '2026-02-01 00:00:00', (now() AT TIME ZONE 'utc')::timestamp)"
+    );
+    let hidden = sqlx::query_scalar(AssertSqlSafe(sql)).fetch_one(db).await;
+    hidden.map_err(|error| error.to_string())
+}
+
+/// A listing that was sold, with the time of its change as it was, on a shelf that is over its size: the answer, and its status.
+async fn hide_a_sold_one() -> (i64, String) {
+    seed_shelves(&[("a", "iTel", false, "esim", 4)]).await;
+    run([r#"UPDATE "Listing" SET status = 'sold' WHERE id = 't3-a-1'"#.to_owned()]).await;
+    let hidden = hide_in(&mut service().await, "a-1").await.expect("hide");
+    let mut db = common::owner().await;
+    let status = sqlx::query_scalar(r#"SELECT status FROM "Listing" WHERE id = 't3-a-1'"#);
+    (hidden, status.fetch_one(&mut db).await.expect("status"))
+}
+
+/// One too many, and two calls for two listings, the second before the first has committed: the second's answer, and how many stay on sale.
+async fn hide_two_at_once() -> (Option<i64>, usize) {
+    seed_shelves(&[("a", "iTel", false, "esim", 3)]).await;
+    let mut first = service().await;
+    first.execute("BEGIN").await.expect("begin");
+    assert_eq!(hide_in(&mut first, "a-3").await, Ok(1));
+    let second = tokio::spawn(async { hide_in(&mut service().await, "a-2").await });
+    let waiting = "pg_locks WHERE locktype = 'advisory' AND NOT granted AND database = (SELECT oid FROM pg_database WHERE datname = current_database())";
+    let mut turns = 0;
+    while !second.is_finished() && count(waiting).await == 0 {
+        turns += 1;
+        assert!(
+            turns < 500,
+            "the second call neither ends nor waits for the lock"
+        );
+        tokio::time::sleep(std::time::Duration::from_millis(20)).await;
+    }
+    first.execute("COMMIT").await.expect("commit");
+    let second = second.await.expect("second");
+    if let Err(error) = &second {
+        assert!(error.contains("not one too many"), "{error}");
+    }
+    (second.ok(), shelves().await.0.len())
+}
+
 #[tokio::test]
 async fn the_week_of_the_shelves_hides_only_what_is_too_much() {
     let _turn = TURN.lock().await;
@@ -889,10 +949,46 @@ async fn the_week_of_the_shelves_hides_only_what_is_too_much() {
     seed_shelves(&full).await;
     let would = site.rehearse(job).await;
     let ran = site.run(job).await;
+    assert_eq!(ran["caps"], would["caps"]);
+    let (left, gone) = shelves().await;
     assert_eq!(
-        (&ran["caps"], shelves().await.0.len()),
-        (&would["caps"], 10)
+        (left.len(), gone),
+        (10, ["k-2", "l-2"].map(String::from).to_vec())
     );
+
+    // Two things of the function that no case above would miss: each is taken out, and what it is there for then goes wrong.
+    assert_eq!(hide_a_sold_one().await, (0, "sold".to_owned()));
+    assert_eq!(hide_two_at_once().await, (None, 2));
+    let without = async |part: &str| {
+        assert_eq!(SHELVES_SQL.matches(part).count(), 1, "{part}");
+        put_function(&SHELVES_SQL.replace(part, "")).await;
+    };
+    // The first of the two is the one of the UPDATE.
+    put_function(&SHELVES_SQL.replacen(" AND l.status = 'active'", "", 1)).await;
+    assert_eq!(hide_a_sold_one().await, (1, "hidden".to_owned()));
+    without("  PERFORM pg_advisory_xact_lock(hashtext('shelf_extra_hidden'));\n").await;
+    assert_eq!(hide_two_at_once().await, (Some(1), 1));
+    put_function(SHELVES_SQL).await;
+
+    // Another level would count the shelf as it was before the wait.
+    seed_shelves(&shops).await;
+    for (level, may) in [
+        ("read committed", true),
+        ("repeatable read", false),
+        ("serializable", false),
+    ] {
+        let begin = format!("BEGIN ISOLATION LEVEL {level}");
+        service.execute(AssertSqlSafe(begin)).await.expect("begin");
+        let hidden = hide_in(&mut service, "a-1").await;
+        service.execute("ROLLBACK").await.expect("rollback");
+        match hidden {
+            Ok(rows) => assert!(may && rows == 1, "{level}"),
+            Err(error) => assert!(
+                !may && error.contains("only at read committed"),
+                "{level}: {error}"
+            ),
+        }
+    }
 
     // Without the right the run fails and hides nothing, and so does the rehearsal: a comparison cannot fit then.
     seed_shelves(&shops).await;

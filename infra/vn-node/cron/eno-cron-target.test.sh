@@ -94,6 +94,9 @@ check "nor do rows that Rust would change again" '! target compare new-apple'
 shelf(){ echo "{\"ok\":true,\"apply\":false,\"stamp\":\"$1\",\"totals\":{\"live\":0,\"capTrim\":1},\"shops\":[],\"caps\":[{\"shelf\":\"esim\",\"live\":11,\"trim\":[{\"id\":\"$2\"}],\"notes\":[]}],\"journal\":[{\"action\":\"trim\",\"listingId\":\"$2\",\"toStatus\":\"hidden\",\"toPrice\":0,\"fromUpdatedAt\":\"x\",\"reason\":\"esim cap\"}]}"; }
 fresh; shelf 1 a > "$W/would"; shelf 2 a > "$W/did"; shelf 3 a > "$W/left"
 check "the shelves: Next is asked for a dry run, and only for that" 'target compare secondhand-showcase && [ "$(grep ^3001 "$W/calls")" = "3001 secondhand-showcase?dryRun=1" ]'
+check "it says that both would hide the same" 'grep -qx "✓ secondhand-showcase: the same" "$W/said"'
+fresh; shelf 1 a | sed 's/"capTrim":1/"capTrim":0/; s/"trim":\[[^]]*\]/"trim":[]/; s/"journal":.*/"journal":[]}/' | tee "$W/would" "$W/left" > "$W/did"
+check "with nothing to hide it says that instead" 'target compare secondhand-showcase && grep -qx "✓ secondhand-showcase: nothing to hide on either side" "$W/said" && ! grep -q "the same" "$W/said"'
 fresh; shelf 1 a > "$W/would"; shelf 2 b > "$W/did"; shelf 3 a > "$W/left"
 check "another listing on the list does not fit" '! target compare secondhand-showcase && ! target on secondhand-showcase'
 fresh; shelf 1 a | sed 's/"ok":true/"ok":false,"refused":"x"/' | tee "$W/would" "$W/left" > "$W/did"
