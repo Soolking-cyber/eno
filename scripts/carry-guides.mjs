@@ -57,6 +57,7 @@ const BEING_WRITTEN = ['idea', 'writing', 'draft', 'failed']
  */
 /** @type {Set<string>} */
 export const SUPERSEDED = new Set([
+  'f890f565d67b67f0', // thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm (Long Thanh airport is not open yet, 2026-12-30)
   '16885b0bd9932ce9', // binh-thanh-apartment-rents-ho-chi-minh-city (its first line answers the search, 2026-12-29)
   'd1b8cf6831b66993', // district-10-apartment-rents-ho-chi-minh-city (its first line answers the search, 2026-12-29)
   '3b337fbdf47e57c9', // district-12-apartment-rents-ho-chi-minh-city (its first line answers the search, 2026-12-29)

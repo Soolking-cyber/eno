@@ -10,7 +10,7 @@
     "Lái ô tô không có giấy phép lái xe hợp lệ bị phạt {{vnd:18000000-20000000}}. Người lái không có bằng cũng đừng mong được bảo hiểm chi trả.",
     "Theo Rocket Car Rentals, tính đến tháng 11/2026, tiền cọc xe tự lái là {{vnd:13250000-26500000}} tùy xe, hoàn lại chậm nhất 30 ngày sau khi trả xe.",
     "Thuê xe có tài xế thường đã gồm xăng, phí cầu đường và gửi xe. Theo Saigon Car, tính đến tháng 11/2026, xe sedan chạy trọn ngày 10 tiếng có giá {{vnd:1500000}}, chưa gồm 8% VAT.",
-    "Từ Tân Sơn Nhất về Quận 1, xe công nghệ khoảng {{vnd:130000-170000}} và taxi đồng hồ khoảng {{vnd:150000-200000}}, theo Vietnam Airlines. Sân bay Long Thành dự kiến khai thác thương mại từ 0 giờ ngày 24/12/2026."
+    "Từ Tân Sơn Nhất về Quận 1, xe công nghệ khoảng {{vnd:130000-170000}} và taxi đồng hồ khoảng {{vnd:150000-200000}}, theo Vietnam Airlines. Sân bay Long Thành chưa mở cửa: đơn vị khai thác đề xuất lùi sang tháng 10/2027 và đang chờ phê duyệt."
   ],
   "sections": [
     {
@@ -399,7 +399,7 @@
         },
         {
           "type": "p",
-          "text": "Sân bay quốc tế Long Thành ở Đồng Nai dự kiến bắt đầu khai thác thương mại từ 0 giờ ngày 24/12/2026, theo [SGGP](https://en.sggp.org.vn/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post130656.html) ngày 30/10/2026, dẫn thông báo của Tổng công ty Cảng hàng không Việt Nam (ACV). Giai đoạn đầu dự kiến tối đa 366 chuyến mỗi tuần, gồm 322 chuyến nội địa và 44 chuyến quốc tế. Từ cuối tháng 12, hãy xem kỹ vé ghi sân bay nào trước khi đặt xe, và với nhóm đông thì xin báo giá cố định cho chặng Long Thành."
+          "text": "Sân bay quốc tế Long Thành ở Đồng Nai chưa đón khách. Theo [VnExpress](https://e.vnexpress.net/news/news/traffic/days-before-its-scheduled-opening-vietnam-s-long-thanh-airport-may-be-pushed-back-to-october-2027-5157758.html) tháng 12/2026, Tổng công ty Cảng hàng không Việt Nam (ACV) đề xuất lùi ngày khai thác sang tháng 10/2027 và đang chờ phê duyệt. Các chuyến nội địa sẽ chuyển sang trước, còn chuyến quốc tế vẫn ở Tân Sơn Nhất cho đến khi có lịch mới. Long Thành cách trung tâm khoảng 40 km, nên khi sân bay mở cửa, hãy xem kỹ vé ghi sân bay nào trước khi đặt xe. Với nhóm đông, nên xin báo giá cố định cho chặng này."
         }
       ]
     },
@@ -518,9 +518,9 @@
       "url": "https://www.vietnamairlines.com/es/en/useful-information/travel-guide/airport-ho-chi-minh-to-city"
     },
     {
-      "title": "Long Thanh airport set to begin commercial operations on December 24",
-      "publisher": "SGGP",
-      "url": "https://en.sggp.org.vn/long-thanh-airport-set-to-begin-commercial-operations-on-december-24-post130656.html"
+      "title": "Days before its scheduled opening, Vietnam's Long Thanh airport may be pushed back to October 2027",
+      "publisher": "VnExpress International",
+      "url": "https://e.vnexpress.net/news/news/traffic/days-before-its-scheduled-opening-vietnam-s-long-thanh-airport-may-be-pushed-back-to-october-2027-5157758.html"
     },
     {
       "title": "Using the roads in Việt Nam as a foreigner",
