@@ -19,7 +19,7 @@ use serde_json::{Value, json};
 use sqlx::{AssertSqlSafe, Connection, Executor, PgConnection};
 use tower::ServiceExt;
 
-const JOBS: &str = "new-apple,price-stats,school-proof-retention,teacher-draft-retention,video-gc, warm-translations";
+const JOBS: &str = "new-apple,price-stats,school-proof-retention,secondhand-showcase,teacher-draft-retention,video-gc, warm-translations";
 
 type Asked = Arc<Mutex<Vec<String>>>;
 
@@ -735,4 +735,170 @@ async fn the_night_of_the_new_goods_needs_exactly_its_rights() {
     let refused = site.get("new-apple/rehearsal", "word").await.0;
     run([format!("GRANT {right} TO eno_rust")]).await;
     assert_eq!(refused, 500);
+}
+
+fn shelf_owner() -> &'static str {
+    "00000000-0000-4000-8000-000000079001"
+}
+
+/// Two shops that sell eSIMs, one of rental cars, one with an owner under the name of a shop, and one the shelf does not know. `n` listings each, the
+/// first the oldest.
+async fn seed_shelves(shops: &[(&str, &str, bool, &str, usize)]) {
+    let mut sql = vec![
+        r#"DELETE FROM "Listing" WHERE "categoryId" = 't3-c'"#.to_owned(),
+        r#"DELETE FROM "Seller" WHERE id LIKE 't3-%'"#.to_owned(),
+        r#"DELETE FROM "Profile" WHERE email = 'shop@t3.example.test'"#.to_owned(),
+        r#"DELETE FROM "Category" WHERE id = 't3-c'"#.to_owned(),
+        r#"INSERT INTO "Category" (id, slug, name, "nameVi", icon, color) VALUES ('t3-c', 't3-things', 'T', 'T', 'x', 'x')"#.to_owned(),
+        format!(r#"INSERT INTO "Profile" (id, email, "unsubscribeToken", "updatedAt") VALUES ('{}', 'shop@t3.example.test', 't3', now())"#, shelf_owner()),
+    ];
+    for (shop, name, owned, shelf, n) in shops {
+        let owner = if *owned {
+            format!("'{}'", shelf_owner())
+        } else {
+            "NULL".to_owned()
+        };
+        sql.push(format!(
+            r#"INSERT INTO "Seller" (id, name, "ownerId") VALUES ('t3-{shop}', '{name}', {owner})"#
+        ));
+        sql.push(format!(
+            r#"INSERT INTO "Listing" (id, title, description, price, currency, condition, location, city, images, "categoryId", "subcategorySlug", "sellerId",
+                 status, verified, "listingType", "createdAt", "updatedAt")
+               SELECT 't3-{shop}-' || n, 'T', 'D', 5, '₫', 'new', 'Q1', 'HCMC', '[]', 't3-c', '{shelf}', 't3-{shop}', 'active', true, 'sell',
+                 '2026-01-01'::timestamp + n * interval '1 day', '2026-02-01' FROM generate_series(1, {n}) n"#
+        ));
+    }
+    run(sql).await;
+}
+
+/// The listings of the seed that are on sale, and when any of the others was changed.
+async fn shelves() -> (Vec<String>, Vec<String>) {
+    let mut db = common::owner().await;
+    let mut ids = async |status: &str| -> Vec<String> {
+        let sql = format!(
+            r#"SELECT substr(id, 4) FROM "Listing" WHERE "categoryId" = 't3-c' AND status = '{status}' ORDER BY id COLLATE "C""#
+        );
+        let rows = sqlx::query_scalar(AssertSqlSafe(sql)).fetch_all(&mut db);
+        rows.await.expect("shelves")
+    };
+    (ids("active").await, ids("hidden").await)
+}
+
+#[tokio::test]
+async fn the_week_of_the_shelves_hides_only_what_is_too_much() {
+    let _turn = TURN.lock().await;
+    let site = Site::start().await;
+    let job = "secondhand-showcase";
+    let shops = [
+        ("a", "iTel", false, "esim", 4),
+        ("b", "Viettel", false, "esim", 2),
+        ("c", "Mioto", false, "car-rental", 4),
+        ("d", "Wintel", true, "esim", 4),
+        ("e", "Somebody", false, "esim", 4),
+        ("f", "MobiFone", false, "phones-tablets", 4),
+    ];
+    seed_shelves(&shops).await;
+    let before = shelves().await;
+    let would = site.rehearse(job).await;
+    assert_eq!(shelves().await, before, "a rehearsal hid something");
+    assert!(site.asked().is_empty(), "a rehearsal refreshed a page");
+    // The newest go, and nothing of an owned shop, of one the shelf does not name, or of another shelf.
+    let gone = ["a-3", "a-4", "c-4"];
+    assert_eq!(would["totals"]["capTrim"], 3, "{would}");
+    let left = site.get(job, "word").await;
+    assert_eq!(left.0, 200, "{left:?}");
+    let ran = left.1;
+    assert_eq!(shelves().await.1, gone);
+    assert_eq!(
+        (&ran["caps"], &ran["totals"]),
+        (&would["caps"], &would["totals"])
+    );
+    let asked = site.asked().concat();
+    for page in ["/listings/t3-a-3", "/listings/t3-c-4"] {
+        assert!(asked.contains(page), "{page}: {asked}");
+    }
+    // The stamp of the journal is on the row: by it the undo finds it.
+    let mut db = common::owner().await;
+    let stamp: String =
+        sqlx::query_scalar(r#"SELECT "updatedAt"::text FROM "Listing" WHERE id = 't3-a-3'"#)
+            .fetch_one(&mut db)
+            .await
+            .expect("stamp");
+    let journal = &ran["journal"][0];
+    assert!(
+        journal["stamp"]
+            .as_str()
+            .expect("stamp")
+            .starts_with(&stamp),
+        "{journal} {stamp}"
+    );
+    assert_eq!(journal["fromUpdatedAt"], "2026-02-01 00:00:00");
+    assert_eq!(site.rehearse(job).await["totals"]["capTrim"], 0);
+
+    // The login itself: one listing at a time, as it was read, and never below the size of the shelf.
+    let mut service = PgConnection::connect(&common::url("eno_rust"))
+        .await
+        .expect("service");
+    let mut hide = async |listing: &str, seen: &str, stamp: &str| -> Option<i64> {
+        let sql = format!(
+            "SELECT shelf_extra_hidden('t3-{listing}', '{seen}', (now() AT TIME ZONE 'utc' + interval '{stamp}')::timestamp)"
+        );
+        match sqlx::query_scalar(AssertSqlSafe(sql))
+            .fetch_one(&mut service)
+            .await
+        {
+            Ok(hidden) => Some(hidden),
+            Err(error) => {
+                assert!(error.to_string().contains("not one too many"), "{error}");
+                None
+            }
+        }
+    };
+    let read = "2026-02-01 00:00:00";
+    seed_shelves(&shops).await;
+    for (listing, seen, stamp, hidden) in [
+        // Changed since it was read, or gone: nothing to do.
+        ("a-1", "2026-02-02 00:00:00", "0", Some(0)),
+        ("none", read, "0", Some(0)),
+        ("a-1", read, "1 hour", None),
+        ("b-1", read, "0", None),
+        ("d-4", read, "0", None),
+        ("e-4", read, "0", None),
+        ("f-4", read, "0", None),
+        ("a-1", read, "0", Some(1)),
+        ("a-1", read, "0", Some(0)),
+        ("a-2", read, "0", Some(1)),
+        ("a-3", read, "0", None),
+        ("c-1", read, "0", Some(1)),
+        ("c-2", read, "0", None),
+    ] {
+        assert_eq!(hide(listing, seen, stamp).await, hidden, "{listing} {seen}");
+    }
+    // Six shops with two each are twelve: two too many in all, though no shop has too many.
+    let six = ["iTel", "Local", "MobiFone", "SIM FPT", "Viettel", "Wintel"];
+    let marks = ["g", "h", "i", "j", "k", "l"];
+    let full: Vec<_> = marks
+        .into_iter()
+        .zip(six)
+        .map(|(mark, name)| (mark, name, false, "esim", 2))
+        .collect();
+    seed_shelves(&full).await;
+    for (listing, hidden) in [("g-1", Some(1)), ("h-1", Some(1)), ("i-1", None)] {
+        assert_eq!(hide(listing, read, "0").await, hidden, "{listing}");
+    }
+    seed_shelves(&full).await;
+    let would = site.rehearse(job).await;
+    let ran = site.run(job).await;
+    assert_eq!(
+        (&ran["caps"], shelves().await.0.len()),
+        (&would["caps"], 10)
+    );
+
+    // Without the right the run fails and hides nothing, and so does the rehearsal: a comparison cannot fit then.
+    seed_shelves(&shops).await;
+    let right = "EXECUTE ON FUNCTION public.shelf_extra_hidden(text, text, timestamp)";
+    site.needs(job, right).await;
+    assert_eq!(shelves().await, before);
+    seed_shelves(&[]).await;
+    site.asked();
 }

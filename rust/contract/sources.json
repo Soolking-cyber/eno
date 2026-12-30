@@ -3006,6 +3006,17 @@
    "src/lib/schools/employment.ts": "839408e5b4094e71"
   }
  },
+ "/api/cron/secondhand-showcase": {
+  "rust": "rust/crates/eno-imports/src/secondhand_showcase_run.rs",
+  "files": {
+   "src/app/api/cron/secondhand-showcase/route.ts": "f89bc1e60d111030",
+   "src/lib/api/dry-run.ts": "d3a8dd596b10a6a9",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/partner-stores.ts": "71053619137db3c7",
+   "src/lib/secondhand-showcase-run.ts": "18988423fdbddbde",
+   "src/lib/secondhand-showcase.ts": "15a2786e646ae485"
+  }
+ },
  "/api/cron/teacher-draft-retention": {
   "rust": "rust/crates/eno-teachers/src/routes/cron_teacher_draft_retention.rs",
   "files": {

@@ -44,6 +44,7 @@ enum Job {
     NewApple,
     PriceStats,
     SchoolProofRetention,
+    SecondhandShowcase,
     TeacherDraftRetention,
     VideoGc,
     WarmTranslations,
@@ -55,6 +56,7 @@ impl Job {
             "new-apple" => Self::NewApple,
             "price-stats" => Self::PriceStats,
             "school-proof-retention" => Self::SchoolProofRetention,
+            "secondhand-showcase" => Self::SecondhandShowcase,
             "teacher-draft-retention" => Self::TeacherDraftRetention,
             "video-gc" => Self::VideoGc,
             "warm-translations" => Self::WarmTranslations,
@@ -180,7 +182,9 @@ fn said<T: Serialize, E: std::fmt::Display>(job: Job, answer: Result<T, E>) -> R
 
 fn rehearsal(job: Job) -> Router<Cx> {
     use eno_ai::routes::cron_warm_translations as warm;
-    use eno_imports::new_apple_night::rehearse_new_apple;
+    use eno_imports::{
+        new_apple_night::rehearse_new_apple, routes::cron_secondhand_showcase as showcase,
+    };
     use eno_listings::routes::{cron_price_stats, cron_video_gc};
     use eno_teachers::routes::cron_teacher_draft_retention as drafts;
 
@@ -205,6 +209,10 @@ fn rehearsal(job: Job) -> Router<Cx> {
                 said::<_, Error>(job, counts)
             }),
         ),
+        Job::SecondhandShowcase => (
+            "/api/cron/secondhand-showcase/rehearsal",
+            only_get(async move |State(cx): State<Cx>| said(job, showcase::rehearse(&cx).await)),
+        ),
         Job::TeacherDraftRetention => (
             "/api/cron/teacher-draft-retention/rehearsal",
             only_get(async move |State(cx): State<Cx>| said(job, drafts::rehearse(&cx).await)),
@@ -228,6 +236,7 @@ fn routes_of(job: Job) -> Router<Cx> {
         Job::NewApple => eno_imports::routes::cron_new_apple::routes(),
         Job::PriceStats => eno_listings::routes::cron_price_stats::routes(),
         Job::SchoolProofRetention => eno_schools::routes::cron_school_proof_retention::routes(),
+        Job::SecondhandShowcase => eno_imports::routes::cron_secondhand_showcase::routes(),
         Job::TeacherDraftRetention => eno_teachers::routes::cron_teacher_draft_retention::routes(),
         Job::VideoGc => eno_listings::routes::cron_video_gc::routes(),
         Job::WarmTranslations => eno_ai::routes::cron_warm_translations::routes(),

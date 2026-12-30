@@ -67,6 +67,7 @@ scripts/rust-login-own-listings.sql
 scripts/rust-login-buys.sql
 scripts/rust-login-timers.sql
 scripts/rust-login-timers-2.sql
+scripts/rust-login-timers-3.sql
 scripts/rust-files-role.sql
 scripts/rust-private-files-role.sql
 scripts/rls-guard.sql

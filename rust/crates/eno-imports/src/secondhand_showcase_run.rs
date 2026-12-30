@@ -1225,6 +1225,26 @@ async fn set_status(
     Ok(done.rows_affected())
 }
 
+/// One too many on a capped shelf. The login of the service has no other way to change a listing in this job (scripts/rust-login-timers-3.sql): the
+/// writes for a second-hand shop, above and below, are refused to it, and today no such shop is live.
+async fn hide_extra(db: &Db, id: &str, stamp: &str, upd: &str) -> Result<u64, DbError> {
+    let done: i64 =
+        sqlx::query_scalar("SELECT public.shelf_extra_hidden($1, $2, $3::text::timestamp)")
+            .bind(id)
+            .bind(upd)
+            .bind(stamp)
+            .fetch_one(db.one_write())
+            .await?;
+    Ok(u64::try_from(done).unwrap_or(0))
+}
+
+/// Whether the database has the function of [`hide_extra`] and lets this login call it: asked for a listing that does not exist, it changes nothing.
+pub(crate) async fn may_hide(db: &Db) -> Result<(), DbError> {
+    hide_extra(db, "", "2000-01-01 00:00:00", "")
+        .await
+        .map(|_| ())
+}
+
 /// Hidden into the pool, in one transaction, so that a later week may bring it back.
 async fn hide_into_pool(db: &Db, id: String, stamp: String, upd: String) -> Result<u64, DbError> {
     db.transaction(move |tx| {
@@ -1593,7 +1613,7 @@ impl Writing<'_> {
                         break;
                     }
                     let stamp = self.stamp.clone();
-                    let write = set_status(db, "hidden", id, &stamp, upd);
+                    let write = hide_extra(db, id, &stamp, upd);
                     if !self.journaled(entry, write).await? {
                         self.skipped(&mut res.notes, "skipped, changed since the read", id);
                         continue;

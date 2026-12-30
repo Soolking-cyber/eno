@@ -224,6 +224,8 @@ functions = [
   "new_goods_priced(text[], double precision[])",
   "new_goods_confirmed(text, text[])",
   "new_goods_digest()",
+  # secondhand-showcase (scripts/rust-login-timers-3.sql): hides what is too much on the shelf of eSIMs or rental cars, never below its size.
+  "shelf_extra_hidden(text, text, timestamp without time zone)",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.

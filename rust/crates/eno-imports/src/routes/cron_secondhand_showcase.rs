@@ -29,7 +29,7 @@ use serde_json::{Map, Value};
 
 use crate::secondhand_showcase_run::{
     ApiRead, FeedFacts, JournalEntry, LiveRules, Row, RunOptions, RunResult, ShowcaseDeps,
-    TokioNap, fetch_api_honest, fetch_feed_facts, fetch_page_honest, run_showcase,
+    TokioNap, fetch_api_honest, fetch_feed_facts, fetch_page_honest, may_hide, run_showcase,
 };
 
 const PATH: &str = "/api/cron/secondhand-showcase";
@@ -221,6 +221,17 @@ fn mounted(run: Run) -> Router<Cx> {
         answer(run.clone(), cx, query, headers)
     };
     as_next_sends(without_head(Router::new().route(PATH, only_get(handler))))
+}
+
+/// What a run would do now, as its `?dryRun=1` says it: nothing is written. An error when the run could not write either.
+pub async fn rehearse(cx: &Cx) -> Result<RunResult, Error> {
+    may_hide(&cx.db).await?;
+    let opts = RunOptions {
+        apply: false,
+        budget: BUDGET,
+        ..RunOptions::default()
+    };
+    whole_run(cx.clone(), Arc::new(live_run), opts).await
 }
 
 /// HEAD is a 405 and starts nothing: Next would run the whole job for it (decision 4).

@@ -596,10 +596,11 @@ async fn private_files_are_here_with_their_login_or_not_at_all() {
     }
 }
 
-const JOBS: [&str; 6] = [
+const JOBS: [&str; 7] = [
     "new-apple",
     "price-stats",
     "school-proof-retention",
+    "secondhand-showcase",
     "teacher-draft-retention",
     "video-gc",
     "warm-translations",
@@ -645,8 +646,8 @@ async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
         }
         here
     };
-    let all = "new-apple,price-stats,school-proof-retention,teacher-draft-retention, video-gc,warm-translations";
-    assert_eq!(here(&env(all, "")).await.len(), 12);
+    let all = "new-apple,price-stats,school-proof-retention,secondhand-showcase,teacher-draft-retention, video-gc,warm-translations";
+    assert_eq!(here(&env(all, "")).await.len(), 14);
     assert!(here(&env("", "")).await.is_empty());
     assert!(here(&uploads_env).await.is_empty());
     let one = ["/api/cron/video-gc", "/api/cron/video-gc/rehearsal"];
@@ -685,7 +686,7 @@ async fn a_job_is_here_only_when_it_is_named_and_has_all_its_settings() {
             var.filter(|_| name != "ENO_RS_FAKE_SERVICES")
         }
     };
-    assert_eq!(here(&real(all)).await.len(), 8);
+    assert_eq!(here(&real(all)).await.len(), 10);
     let stay = refused(&real(all));
     assert_eq!(stay.len(), 2);
     for (job, error) in ["video-gc", "warm-translations"].into_iter().zip(stay) {

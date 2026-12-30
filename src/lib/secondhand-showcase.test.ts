@@ -1,5 +1,7 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
+  SHELF_CAPS,
   RETIRING_REASONS, RULE_DEPENDENT, classifyApiRow, classifyFeedRow, classifyProductPage, priceDecision, sameItem, sameItemScore,
   type FeedFacts, type PageRead, type Verdict,
 } from './secondhand-showcase'
@@ -181,4 +183,13 @@ describe('classifyProductPage — the only node, naming another address', () => 
     const html = `<script type="application/ld+json">${JSON.stringify({ '@type': 'Product', name: 'Related', url: 'https://g.example/p/9', offers: { availability: 'https://schema.org/OutOfStock', price: 1 } })}</script>`
     expect(classifyProductPage({ url: 'https://g.example/p/1', status: 200, finalUrl: 'https://g.example/p/1', html }, { domain: 'g.example' })).toEqual({ state: 'unknown', reason: 'product-elsewhere' })
   })
+})
+
+it('the shelves and their sizes in the database are those of SHELF_CAPS', () => {
+  // ⛔ After a change of SHELF_CAPS that file runs again too: until then the Rust service hides by the old sizes.
+  const body = readFileSync('scripts/rust-login-timers-3.sql', 'utf8').split('$$')[1]
+  const rows = [...body.matchAll(/\('([a-z-]+)', ARRAY\[([^\]]+)\], (\d+), (\d+)\)/g)]
+  expect(rows.map(([, shelf, shops, each, all]) => ({ shelf, sellers: shops.split(', ').map((name) => name.slice(1, -1)), perSeller: Number(each), total: Number(all) })))
+    .toEqual(SHELF_CAPS.map(({ shelf, sellers, perSeller, total }) => ({ shelf, sellers, perSeller, total })))
+  expect(SHELF_CAPS.every((cap) => cap.shelf === cap.subcategory)).toBe(true)
 })

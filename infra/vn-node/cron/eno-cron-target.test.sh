@@ -91,6 +91,13 @@ fresh; goods 2 3 x y "$(apple 2 1)" > "$W/would"; apple 2 0 > "$W/did"; goods 0 
 check "the same numbers with other rows do not fit" '! target compare new-apple && ! target on new-apple'
 fresh; goods 2 3 x y "$(apple 2 1)" > "$W/would"; apple 2 0 > "$W/did"; goods 1 0 y z "$(apple 0 1)" > "$W/left"
 check "nor do rows that Rust would change again" '! target compare new-apple'
+shelf(){ echo "{\"ok\":true,\"apply\":false,\"stamp\":\"$1\",\"totals\":{\"live\":0,\"capTrim\":1},\"shops\":[],\"caps\":[{\"shelf\":\"esim\",\"live\":11,\"trim\":[{\"id\":\"$2\"}],\"notes\":[]}],\"journal\":[{\"action\":\"trim\",\"listingId\":\"$2\",\"toStatus\":\"hidden\",\"toPrice\":0,\"fromUpdatedAt\":\"x\",\"reason\":\"esim cap\"}]}"; }
+fresh; shelf 1 a > "$W/would"; shelf 2 a > "$W/did"; shelf 3 a > "$W/left"
+check "the shelves: Next is asked for a dry run, and only for that" 'target compare secondhand-showcase && [ "$(grep ^3001 "$W/calls")" = "3001 secondhand-showcase?dryRun=1" ]'
+fresh; shelf 1 a > "$W/would"; shelf 2 b > "$W/did"; shelf 3 a > "$W/left"
+check "another listing on the list does not fit" '! target compare secondhand-showcase && ! target on secondhand-showcase'
+fresh; shelf 1 a | sed 's/"ok":true/"ok":false,"refused":"x"/' | tee "$W/would" "$W/left" > "$W/did"
+check "nor does the same refusal on both sides" '! target compare secondhand-showcase'
 fresh; words 5 | tee "$W/would" "$W/left" > "$W/did"
 check "translations of which none succeeded do not fit" '! target compare warm-translations'
 fresh; words 5 | tee "$W/would" > "$W/did"; words 1 > "$W/left"

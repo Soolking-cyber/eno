@@ -10,7 +10,7 @@
 
 ## Before the first job
 
-1. The rights of `scripts/db-gate/grants.toml`: `scripts/rust-login-timers.sql` and `scripts/rust-login-timers-2.sql`, then `role.mjs --apply`.
+1. The rights of `scripts/db-gate/grants.toml`: `scripts/rust-login-timers.sql`, `scripts/rust-login-timers-2.sql` and `scripts/rust-login-timers-3.sql`, then `role.mjs --apply`.
 2. In the settings of the Rust service: `ENO_RS_TIMERS` with the names of the jobs, commas between them, and `CRON_SECRET` as Next has it. A name it does
    not know, or a job that lacks a setting of its own, is left out alone; without a setting all jobs share (`CRON_SECRET`, the edition, the two for Next) none is mounted.
    The log of the start says which and why ("a job is not mounted", "no job is mounted"). `eno-rs-deploy.sh --again` reads them.
@@ -29,6 +29,10 @@ every new listing of its three shops), Next must leave exactly that, and Rust th
 
 `new-apple` reads the shops three times for one comparison, as slowly as every night: about ten minutes. A price that changes in between does not fit; compare again.
 Nor does a night in which a shop hangs: Rust calls it a failed one, where Next divides the unreadable pages by all rows and may say it was good.
+
+`secondhand-showcase` is compared by two dry runs, so nothing is written: which listing each side would hide, and what each shop's rows say. ⛔ Rust may only
+hide what is too much on a shelf, and never below its size. When a second-hand shop comes back (`retired` in `src/lib/partner-stores.ts`), the job needs
+functions for its goods first: `off` before that change goes out, or its writes fail and the unit is red.
 
 `price-stats` holds the listings whose badge it sets for as long as the job itself does, about once more a night. Do not compare while a deploy runs.
 
@@ -60,6 +64,7 @@ Or its keep-rule is asked inside a function of the database that runs as the own
 | `school-proof-retention`, `teacher-draft-retention` | the keep-rules are in functions; `outcome_session` goes by age alone, so a missing policy deletes nothing |
 | `price-stats` | everything it removes is made again by the next good run; it refuses when it sees no listing at all and there are bands |
 | `new-apple` | it deletes nothing. A listing goes off sale because its page says so, under a cap, or because no page confirmed it for a week; links come from a function, and the shop itself must be seen first: without the policy of `Seller` or `Listing` the night fails or finds nothing to do |
+| `secondhand-showcase` | it deletes nothing. The function counts the shelf itself, so rows the login does not see hide none too many |
 | `storage-tombstones`, `dead-stock` | **not yet**: they ask about eight tables whether anything still needs a file or a listing |
 | `listing-tombstone-retention` | **not yet**: an open report keeps the texts |
 
@@ -71,6 +76,7 @@ What a run that is cut off leaves: every statement is whole or not there. The ne
 | `school-proof-retention` | the later steps wait for the next night |
 | `teacher-draft-retention` | four sweeps on their own; a number and its line in the audit log are one transaction |
 | `new-apple` | the shops already done stay; the next night reads all of them again |
+| `secondhand-showcase` | what is hidden stays hidden and is in the log, for the undo; the next week hides the rest |
 | `video-gc` | the files of the calls that were answered are gone, all of them files nobody shows |
 | `warm-translations` | the languages already done stay. A translator is paid again only for what was not written |
 
@@ -87,25 +93,25 @@ Port: **ready** = may be named in `ENO_RS_TIMERS`, off; **written, stays with Ne
 | `video-gc` | 03:30 | clips no listing shows | written, stays with Next | rehearsal | a storage login that may delete old clips |
 | `weekly-digest` | none | answers and does nothing | missing | no | remove it instead |
 | `partner-stock` | not installed | answers "skipped" | missing | no | remove it instead |
-| `indexnow` | 01:30, 13:30 | tells Bing which addresses changed | missing | yes | reads the site's own sitemaps |
+| `indexnow` | 01:30, 13:30 | tells Bing which addresses changed | joined | yes | reads the site's own sitemaps |
 | `school-awards` | 17:10, not enabled | closes a year of awards, for good | joined | no | a rehearsal; once a year, so not around 1 January |
-| `calls-sweep` | every minute | ends calls nobody is in; missed-call notices | missing | no | a claim for the notice |
-| `classroom-sweep` | every 5 min | ends lessons, builds reports, erases seats | missing | no | a rehearsal |
-| `apple-revocations` | 09:15 | gives back Apple tokens of deleted accounts | missing | no | has a lock of its own in the shared table |
+| `calls-sweep` | every minute | ends calls nobody is in; missed-call notices | joined | no | a claim for the notice |
+| `classroom-sweep` | every 5 min | ends lessons, builds reports, erases seats | joined | no | a rehearsal |
+| `apple-revocations` | 09:15 | gives back Apple tokens of deleted accounts | joined | no | has a lock of its own in the shared table |
 | `identity-marks` | 17:05 | tick on a teacher's card | joined | yes | purges pages: the tag `listing-folders:<id>` |
 | `listing-tombstone-retention` | 08:00 | texts of removed listings after their time | joined | no | the rule for deleting, a rehearsal; nothing is due before autumn 2027 |
 | `storage-tombstones` | 09:00 | deletes files on the list, in every bucket | joined | no | the rule for deleting, a rehearsal, a storage login for more buckets, LIKE |
 | `dead-stock` | :05, :20, :35, :50 | deletes dead partner listings and their files | joined | yes | the same |
 | `business-verification-retention` | 07:30, by hand | scans of decided companies | joined | no | a rehearsal, private files |
 | `visa-retention` | 07:00 | papers of old visa requests | missing | no | whether eno.vn still needs it |
-| `coffee-prices` | 01:05, 08:05 | prices of 16 lots; a drop tells who saved it | missing | yes | the claim of price drops |
+| `coffee-prices` | 01:05, 08:05 | prices of 16 lots; a drop tells who saved it | joined | yes | the claim of price drops |
 | `affiliate-prices` | 20:00 | prices from a partner's feed | joined | no | a rehearsal |
 | `affiliate-crawl` | 21:31 | prices read from two shops, 27 min | joined | no | a rehearsal; longer than a deploy waits |
 | `new-apple` | 22:31 | prices and stock of new Apple devices | ready | rehearsal | |
-| `secondhand-showcase` | Mon 00:00 | swaps sold second-hand listings | joined | yes | keeps a journal of its answers |
+| `secondhand-showcase` | Mon 00:00 | hides what is too much on the shelves of eSIMs and rental cars; the second-hand shops are all retired | ready | yes | only while no second-hand shop is live |
 | `haga-sync` | 19:40 | creates, prices and closes a partner's listings | joined | yes | photos, LIKE; has a lock of its own |
 | `fb-import` | hourly | sorts imported drafts, deletes old ones | joined | no | a rehearsal, photos, a model reads |
-| `job-posts` | no timer: other programs POST to it | stores job posts for `teacher-job-dms` | missing | no | moves with that job |
+| `job-posts` | no timer: other programs POST to it | stores job posts for `teacher-job-dms` | joined | no | moves with that job |
 | `listing-photos` | :20 | reads photos, holds listings, tells sellers | joined | yes | photos, private columns, LIKE |
 | `teacher-photo-recheck` | by hand | reads teachers' photos again | missing (its rules are written) | yes | photos |
 | `video-reupload-ask` | by hand | asks sellers for a clip again | missing | yes | a claim before each message |
@@ -113,14 +119,14 @@ Port: **ready** = may be named in `ENO_RS_TIMERS`, off; **written, stays with Ne
 | `identity-reconcile` | 02:05 | trust after an identity check; notices | joined | yes | a claim for the notice |
 | `ads-reconcile` | every 10 min | settles or closes paid ads | joined | no | money: a claim for each payment |
 | `social-daily` | by hand | posts of the day | missing | no | a claim before each post |
-| `trustpilot-invite` | 03:15 | one notice an account | missing | yes | a claim before each message |
-| `job-dms-invite`, `cover-zalo-invite` | 03:00, by hand | one notice a teacher | joined, missing | yes | the same |
-| `teacher-job-dms` | every 30 min, 01:00–13:30 | messages teachers about jobs | missing | yes | the same |
-| `teacher-schools-ask` | 01:20 | message and email | missing | yes | the same, and its share of the day's emails |
+| `trustpilot-invite` | 03:15 | one notice an account | joined | yes | a claim before each message |
+| `job-dms-invite`, `cover-zalo-invite` | 03:00, by hand | one notice a teacher | joined | yes | the same |
+| `teacher-job-dms` | every 30 min, 01:00–13:30 | messages teachers about jobs | joined | yes | the same |
+| `teacher-schools-ask` | 01:20 | message and email | joined | yes | the same, and its share of the day's emails |
 | `teacher-message-emails`, `reply-reminders` | :07 :37, :22 :52 | emails about unread messages | joined | yes | the same |
 | `teacher-match-emails` | by hand, after a plan | emails with jobs | joined | no | the same |
 | `saved-search-alerts` | 05:00 | notices, emails, pushes | joined | no | the same: two runs at once tell twice. LIKE |
-| `daily-reminders`, `digest-daily` | 02:00, 01:45 | emails of the day | joined, missing | no | the same |
+| `daily-reminders`, `digest-daily` | 02:00, 01:45 | emails of the day | joined | no | the same |
 
 Photos, so with the photo process and two gigabytes: `listing-photos`, `teacher-photo-recheck`, `haga-sync`, `fb-import`.
 LIKE: under the login of the Rust service Postgres plans it without statistics. Measure each such statement as `eno_rust` first (`rust/crates/eno-listings/src/search_suggest.rs`).

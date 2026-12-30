@@ -7,7 +7,8 @@
 #
 # The timers call past nginx, so eno-route.sh moves none of them. `on` is one empty file, /opt/eno/rs/timers/<job>, that eno-cron.sh (written
 # by install-cron-timers.sh) looks for at each start; `off` takes it away. eno-cron.sh also keeps the two servers from doing one job at once.
-# ⚠️ `compare` is a real run in Next, out of turn. That is what the timer does every night, and for these jobs a second run finds little left.
+# ⚠️ `compare` is a real run in Next, out of turn. That is what the timer does every night, and for these jobs a second run finds little left. Only
+# for secondhand-showcase it is a dry run, and writes nothing.
 set -euo pipefail
 RS=${ENO_RS_STATE_DIR:-/opt/eno/rs}
 CRON=${ENO_CRON_SH:-/opt/eno/bin/eno-cron.sh}
@@ -19,6 +20,9 @@ COMMAND=${1:-}; JOB=${2:-}
 # Seconds for a run in Next, as its unit has it, and for a rehearsal: that of new-apple reads the shops first, as slowly as a night does.
 RUN=900; REHEARSAL=120
 [ "$JOB" != new-apple ] || { RUN=1200; REHEARSAL=1200; }
+# Its two sides are compared by what they would do, so Next is asked for its dry run and nothing is written. Long, should a second-hand shop be live again.
+ASK=$JOB
+[ "$JOB" != secondhand-showcase ] || { ASK="$JOB?dryRun=1"; RUN=1800; REHEARSAL=1800; }
 [ "$COMMAND" = status ] || [[ $JOB =~ ^[a-z]+(-[a-z]+)*$ ]] || die "$USAGE"
 
 port(){
@@ -59,11 +63,11 @@ compare)
   rehearse "$DIR/would"
   # Empty: it fits nothing yet, and from here on eno-cron.sh lets one call of this job in at a time.
   : > "$FITTED/$JOB"
-  "$CRON" "$JOB" eno.vn 3001 "$RUN" >/dev/null || die "the run in Next failed; its answer is in /tmp/eno-cron-$JOB.out"
-  cp "/tmp/eno-cron-$JOB.out" "$DIR/did"
+  "$CRON" "$ASK" eno.vn 3001 "$RUN" >/dev/null || die "the run in Next failed; its answer is in /tmp/eno-cron-$ASK.out"
+  cp "/tmp/eno-cron-$ASK.out" "$DIR/did"
   rehearse "$DIR/left"
   python3 - "$JOB" "$DIR" <<'PY' || die "$JOB: not the same. Rows may have changed in between; once more, then look for the reason"
-import json, sys
+import hashlib, json, sys
 job, folder = sys.argv[1:]
 would, did, left = (json.load(open(f"{folder}/{name}")) for name in ("would", "did", "left"))
 some = lambda *names: lambda a: {name: a[name] for name in names}
@@ -85,12 +89,19 @@ def goods(a):
     }
     said = {r.get("shop"): [r.get(n) for n in ("error", "skipped", "trusted", "retireHeld")] for r in results}
     return {**({name: a[name] for name in rows} if "night" in a else rows), "shops": said}
+# What a run would do, in its order: which listing, to which status and price, and why. The two minutes and the stamps of the runs are not in it.
+def shelves(a):
+    plan = [[e["action"], e["listingId"], e["toStatus"], e["toPrice"], e["fromUpdatedAt"], e["reason"]] for e in a["journal"]]
+    caps = {c["shelf"]: [c["live"], len(c["trim"]), c["notes"]] for c in a["caps"]}
+    shops = [[s["store"], s.get("skipped"), s["live"], s["notes"]] for s in a["shops"]]
+    return {"ok": a["ok"], "refused": a.get("refused"), **a["totals"], "caps": caps, "shops": shops, "plan": hashlib.sha256(json.dumps(plan).encode()).hexdigest()[:16]}
 drafts = some("deleted", "outcomeSessionsPurged", "signInRecordsPurged", "zalo")
 # What both must say, and what Rust must find once Next is through: nothing, or for the translations less than before, as some never succeed.
 jobs = {
     "new-apple": (goods, same),
     "price-stats": (some("segments", "fallback", "pruned", "positioned"), lambda: left["before"] == left["after"]),
     "school-proof-retention": (sweep, lambda: nothing(sweep)),
+    "secondhand-showcase": (shelves, lambda: would["ok"] is True and shelves(left) == shelves(would)),
     "teacher-draft-retention": (drafts, lambda: nothing(drafts)),
     "video-gc": (some("referenced", "removed"), lambda: left["removed"] == 0),
     "warm-translations": (missing, lambda: left["totalMissing"] < max(1, did["totalMissing"])),
