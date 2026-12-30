@@ -515,6 +515,8 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'laptop-lenovo-cu', lang: 'vi', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '85e46b0417f758b0', pair: 'used-lenovo-laptop-prices-vietnam' },
   { slug: 'phong-tro-cho-thue', lang: 'vi', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '608042cf2d4dccbb', pair: 'rooms-for-rent-in-vietnam' },
   { slug: 'di-chuyen-ban-tho-trong-nha', lang: 'vi', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '75f88a2a168d19b1', pair: 'moving-an-altar-within-the-house' },
+  { slug: 'brand-new-apartments-near-me-now', lang: 'en', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: '87d2f156699770a5', pair: 'can-ho-chung-cu-moi-ban-giao-cho-thue' },
+  { slug: 'can-ho-chung-cu-moi-ban-giao-cho-thue', lang: 'vi', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: 'd66281ad406531b1', pair: 'brand-new-apartments-near-me-now' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.
