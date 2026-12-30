@@ -158,12 +158,13 @@ search index and tells the shop's webhooks, once. Rust asks it before it answers
 noted is still taken. A webhook leaves at most once, as after a change by Next: one that fails is not sent again. Switch all three off before Next goes back to an older release.
 Next answers what puts a listing back on sale, a sale to a buyer on eno, teachers' profiles, and what comes after 2,000 changes of a shop in an
 hour. `listing_down` keeps what each listing was before.
-To undo changes, ask as `postgres` what was hidden or marked as sold in a shop since a moment, that nobody has changed after, and what it was:
+To undo changes, ask as `postgres` what was hidden or marked as sold in a shop since a moment, and what it was. `later` is true where the listing was
+changed once more after that, by anybody, or the same status was sent again: look at those one by one.
 
 ```sql
-SELECT l.id, d.was FROM (SELECT listing, (array_agg(was ORDER BY id))[1] AS was, max(at) AS at
+SELECT l.id, d.was, l."updatedAt" > d.at AT TIME ZONE 'UTC' AS later FROM (SELECT listing, (array_agg(was ORDER BY id))[1] AS was, max(at) AS at
     FROM listing_down WHERE shop = '…' AND at >= '…' GROUP BY listing) d
-  JOIN "Listing" l ON l.id = d.listing WHERE l.status IN ('hidden', 'sold') AND l."updatedAt" <= d.at AT TIME ZONE 'UTC';
+  JOIN "Listing" l ON l.id = d.listing WHERE l.status IN ('hidden', 'sold') ORDER BY later, l.id;
 ```
 
 The seller puts them back, never SQL: Next checks what a listing needs before it is on sale, and tells everybody.

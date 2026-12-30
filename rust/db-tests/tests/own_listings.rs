@@ -527,7 +527,7 @@ async fn the_login_itself_may_do_no_more() {
     }
     assert_eq!(test.rows().await, before);
 
-    // The time of a change is not after its line in listing_down, or the undo of the README would leave the listing out.
+    // The time of a change is not after its line in listing_down, or the undo of the README would call it changed since.
     for call in [
         format!("own_listing_sold('{ALPHA}', '{live}', '{MINE}', false, NULL, NULL)"),
         format!("own_listing_down('{ALPHA}', '{live}', '{MINE}', 'hidden')"),
