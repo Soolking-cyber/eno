@@ -902,10 +902,15 @@ methods = ["POST"]
 paths = ["/api/reports/{id}/supplement"]
 
 # The cases of a person and the room of one. A room with a private picture is answered by Next, which has the key to its links.
+# These two, blocked-shops and school-review-write are tested against TypeScript: disputes_tests.rs of crates/eno-chat, blocks_tests.rs of
+# crates/eno-calls, schools_tests.rs of crates/eno-schools. With the service's own login, rust/db-tests/tests/own_cases.rs: a stranger gets the 404 of
+# a case that is not there, the reported side never reads who reported, eight statements or six withdrawals at once are one with one notice, and a
+# browser whose session is about to end is handed on with nothing done. Every answer is `private, no-store` (crates/eno-server/tests/health.rs).
+# Another method of these addresses stays with Next (infra/vn-node/rs/test_route.py).
 [[group]]
 name = "disputes"
 owner = "group-j3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/disputes", "/api/disputes/{id}"]
 probe = "/api/disputes"
@@ -917,7 +922,7 @@ probe_has = '^\{"error":"auth_required"\}$'
 [[group]]
 name = "disputes-write"
 owner = "group-j3"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/disputes/{id}/messages", "/api/disputes/{id}/withdraw"]
 
@@ -926,7 +931,7 @@ paths = ["/api/disputes/{id}/messages", "/api/disputes/{id}/withdraw"]
 [[group]]
 name = "blocked-shops"
 owner = "group-j3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/blocks"]
 probe = "/api/blocks?only=ids"
@@ -984,7 +989,7 @@ paths = ["/api/schools/suggest", "/api/schools/{id}/vote", "/api/schools/{id}/co
 [[group]]
 name = "school-review-write"
 owner = "group-j3"
-on = false
+on = true
 methods = ["POST", "DELETE"]
 paths = ["/api/schools/{id}/review"]
 

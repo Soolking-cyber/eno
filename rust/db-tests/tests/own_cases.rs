@@ -403,6 +403,17 @@ async fn a_review_of_a_school_is_the_writers_and_waits_for_a_moderator() {
     let row = |text: &str| format!("review b1 pending {text} - 25000000");
     assert_eq!(test.rows_of("review").await, [row(FIRST)]);
 
+    // Six at once, and none is there yet: one review, by the unique key of the school and the person.
+    test.sql(r#"DELETE FROM "SchoolReview" WHERE "schoolId" = 'own-school'"#)
+        .await;
+    let sends = (0..6).map(|_| test.post(REVIEW, &writer, review(FIRST)));
+    let got = futures_util::future::join_all(sends).await;
+    assert!(got.iter().all(|answer| answer.status == 200), "{got:?}");
+    assert_eq!(test.rows_of("review").await, [row(FIRST)]);
+    // The hour has ten of them.
+    test.sql("DELETE FROM rl_window").await;
+    let before = asked();
+
     // Public, answered and voted for: a new text takes all of that away, and has its page refreshed.
     for sql in [
         r#"UPDATE "SchoolReview" SET id = 'own-review', status = 'published', "replyText" = 'thanks' WHERE "schoolId" = 'own-school'"#.to_owned(),
@@ -424,14 +435,12 @@ async fn a_review_of_a_school_is_the_writers_and_waits_for_a_moderator() {
         );
     }
     assert_eq!(test.rows_of("review").await, [row(SECOND)]);
-    assert_eq!(
-        said(&test.ask("DELETE", REVIEW, By::App(&writer), "", "").await),
-        (200, r#"{"ok":true}"#)
-    );
-    assert_eq!(
-        said(&test.ask("DELETE", REVIEW, By::App(&writer), "", "").await),
-        (404, NOTHING)
-    );
+    // Taken back four times at once: one of them did it, and the others find nothing.
+    let sends = (0..4).map(|_| test.ask("DELETE", REVIEW, By::App(&writer), "", ""));
+    let got = futures_util::future::join_all(sends).await;
+    let mut got: Vec<u16> = got.iter().map(|answer| answer.status).collect();
+    got.sort_unstable();
+    assert_eq!(got, [200, 404, 404, 404]);
     assert!(test.rows_of("review").await.is_empty());
     done().await;
 }
