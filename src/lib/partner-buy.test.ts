@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, expect, it, vi } from 'vitest'
 
 vi.mock('@/lib/db', () => ({ db: { listing: { findFirst: async () => null } } }))
@@ -39,4 +40,11 @@ describe('partnerBuyUrl', () => {
     expect(await partnerBuyUrl(null)).toBeNull()
     expect(await partnerBuyUrl('missing')).toBeNull()
   })
+})
+
+it('the database gives the Rust service links of exactly the shops that eno runs', () => {
+  // ⛔ A new pair goes into the SQL too, and that file runs again; until it has, Next answers for the new shop.
+  const [, body] = readFileSync('scripts/rust-login-buys.sql', 'utf8').split('FUNCTION public.shop_buy_link')
+  const pairs = [...body.split('$$')[1].matchAll(/\('([a-z0-9]+)', '([0-9a-f-]{36})'::uuid\)/g)].map(([, sellerId, owner]) => `${sellerId} ${owner}`)
+  expect(pairs).toEqual(ENO_RUN_PARTNERS.map((p) => `${p.sellerId} ${p.ownerProfileId}`))
 })

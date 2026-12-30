@@ -143,6 +143,22 @@ paths = ["/api/listings/{id}/goplus-link"]
 probe = "/api/listings/probe/goplus-link"
 
 [[group]]
+name = "question"
+owner = "test"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/conversations/{id}/sale-question"]
+probe = "/api/conversations/probe/sale-question"
+
+[[group]]
+name = "button"
+owner = "test"
+on = true
+methods = ["GET", "HEAD"]
+paths = ["/api/buy/{id}"]
+probe = "/api/buy/probe"
+
+[[group]]
 name = "address"
 owner = "test"
 on = true
@@ -1504,7 +1520,7 @@ class Route(unittest.TestCase):
         fine = file.read_text()
         file.write_text(fine.replace("location @eno_rs_to_next {", "location @eno_rs_elsewhere {"))
         try:
-            for group in ("partner", "chat", "thread", "begin", "everyday", "cases", "person", "shop", "address", "down", "sold", "guide", "staff", "hidden", "review"):
+            for group in ("partner", "chat", "thread", "begin", "everyday", "cases", "person", "shop", "address", "down", "sold", "guide", "staff", "question", "button", "hidden", "review"):
                 said = self.switch("on", group, code=1)
                 self.assertIn("nginx has no location @eno_rs_to_next", said)
                 self.assertIn("nothing was changed", said)

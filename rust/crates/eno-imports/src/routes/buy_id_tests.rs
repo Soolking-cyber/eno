@@ -136,13 +136,19 @@ impl App {
     async fn ask(&self, node_env: Option<&str>, request: Request<Body>) -> Response {
         let config = Config::new(node_env.map(|v| ("NODE_ENV".to_owned(), v.to_owned())));
         let (who, scope, rum) = (self.who.clone(), self.scope.clone(), self.rum.clone());
-        let routes = routes(who, scope, rum, &config).with_state(self.cx.clone());
+        let routes = routes(who, scope, rum, &config, || {
+            (StatusCode::IM_A_TEAPOT, "to Next").into_response()
+        })
+        .with_state(self.cx.clone());
         routes.oneshot(request).await.unwrap()
     }
 }
 
 /// The place it sends to. Everything else of the answer is always the same.
 async fn sent_to(response: Response) -> String {
+    if response.status() == StatusCode::IM_A_TEAPOT {
+        return "Next".to_owned();
+    }
     let (mut parts, body) = response.into_parts();
     assert_eq!(parts.status, StatusCode::FOUND);
     assert!(to_bytes(body, 1).await.unwrap().is_empty());
@@ -164,7 +170,7 @@ async fn sent_to(response: Response) -> String {
     to.to_str().unwrap().to_owned()
 }
 
-/// Tickets and ids that are none. A listing whose database is away goes to its own page.
+/// Tickets and ids that are none. A listing whose database is away is Next's.
 #[tokio::test]
 async fn without_a_database_and_without_counting() {
     let app = App::new(NO_DATABASE, Header::default());
@@ -181,7 +187,7 @@ async fn without_a_database_and_without_counting() {
     assert!(cases > 100, "{cases}");
     let request = Request::get("/api/buy/cmabc1234567890").extension(ClientIp(Arc::from("anon")));
     let response = app.ask(None, request.body(Body::empty()).unwrap()).await;
-    assert_eq!(sent_to(response).await, "/listings/cmabc1234567890");
+    assert_eq!(sent_to(response).await, "Next");
     assert_eq!(app.who.asked.load(Ordering::Relaxed), 0);
 }
 
@@ -259,7 +265,7 @@ async fn every_answer_and_every_count_of_typescript() {
         .execute(&mut sql)
         .await
         .unwrap();
-    let (mut cases, mut counted, mut wrong) = (0, 0, Vec::new());
+    let (mut cases, mut counted, mut handed, mut wrong) = (0, 0, 0, Vec::new());
     for step in steps() {
         let case = match step {
             Step::Sql { sql: text } => {
@@ -291,6 +297,14 @@ async fn every_answer_and_every_count_of_typescript() {
             .map(|op| (today.clone(), op.clone()))
             .collect();
         let asked = app.who.asked.load(Ordering::Relaxed);
+        // Handed on, uncounted: only what TypeScript, too, sent to the listing's own page.
+        let own_page = format!("/listings/{}", case.path);
+        let to = if to == "Next" && case.to == own_page {
+            handed += 1;
+            own_page
+        } else {
+            to
+        };
         if to != case.to || rows != expected || asked != case.asked {
             wrong.push(format!(
                 "{} {:?} {:?} {}: {to} {rows:?} {asked}, not {} {:?} {}",
@@ -298,6 +312,10 @@ async fn every_answer_and_every_count_of_typescript() {
             ));
         }
     }
-    assert!(cases > 230 && counted > 90, "{cases} {counted}");
+    println!("{cases} cases, {counted} counted, {handed} handed on");
+    assert!(
+        cases > 230 && counted > 90 && handed > 0,
+        "{cases} {counted} {handed}"
+    );
     assert!(wrong.is_empty(), "{} wrong: {wrong:#?}", wrong.len());
 }

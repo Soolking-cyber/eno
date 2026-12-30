@@ -133,7 +133,13 @@ impl Counters {
                 rum.clone(),
                 config,
             ))
-            .merge(buy_id::routes(who.clone(), scope.clone(), rum, config));
+            .merge(buy_id::routes(
+                who.clone(),
+                scope.clone(),
+                rum,
+                config,
+                to_next,
+            ));
         let cx = Cx {
             db: db.clone(),
             fetch: self.fetch,

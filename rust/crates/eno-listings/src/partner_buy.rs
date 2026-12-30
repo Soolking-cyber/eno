@@ -36,6 +36,13 @@ pub fn partner_buy_url_of(row: Option<&PartnerBuyRow>) -> Option<String> {
         .filter(|url| url.starts_with("https://") && is_commission_link(Some(url)))
 }
 
+/// On sale in the shop of an official partner, and yet no link to give: it has none, or eno has begun to run the shop and this program or the function of the
+/// database does not know that yet. Only Next can tell.
+pub fn lacks_its_link(row: &PartnerBuyRow) -> bool {
+    let on_sale = row.verified && row.status == "active" && row.official_partner;
+    on_sale && partner_buy_url_of(Some(row)).is_none()
+}
+
 macro_rules! row_sql {
     ($url:literal) => {
         concat!(
@@ -156,14 +163,44 @@ mod tests {
         })
     }
 
-    /// With the link only where the function of the database gives one: a paid one, of a partner's listing on sale.
+    /// With the link only where the function of the database gives one: a paid one, of a listing on sale in a shop that eno runs.
     fn told(v: &Value) -> Option<PartnerBuyRow> {
-        row(v).map(|row| {
-            let on_sale = row.verified && row.status == "active" && row.official_partner;
-            let paid = |url: &String| url.starts_with("https://") && is_commission_link(Some(url));
-            let url = row.url.clone().filter(|url| on_sale && paid(url));
-            PartnerBuyRow { url, ..row }
+        row(v).map(|row| PartnerBuyRow {
+            url: partner_buy_url_of(Some(&row)),
+            ..row
         })
+    }
+
+    #[test]
+    fn next_is_asked_where_one_of_the_two_does_not_know_the_shop() {
+        let link = |url: &str| Some(url.to_owned());
+        let paid = "https://go.isclix.com/x";
+        let known = PartnerBuyRow {
+            status: "active".to_owned(),
+            verified: true,
+            seller_id: "cmt78nvif0000gpq48kvzmxjw".to_owned(),
+            owner_id: link("a7dcc001-3521-4732-a07b-fda02d50b3b6"),
+            official_partner: true,
+            url: link(paid),
+        };
+        let with = |change: fn(&mut PartnerBuyRow)| {
+            let mut row = known.clone();
+            change(&mut row);
+            lacks_its_link(&row)
+        };
+        assert!(!lacks_its_link(&known));
+        assert!(with(|row| row.url = None));
+        // The database knows a shop that this program does not.
+        assert!(with(
+            |row| row.seller_id = "cm00000000000000000000new".to_owned()
+        ));
+        for other in [
+            with(|row| row.status = "sold".to_owned()),
+            with(|row| row.verified = false),
+            with(|row| row.official_partner = false),
+        ] {
+            assert!(!other);
+        }
     }
 
     #[test]

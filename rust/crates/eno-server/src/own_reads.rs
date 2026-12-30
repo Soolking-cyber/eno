@@ -201,7 +201,7 @@ impl OwnReads {
             .merge(messages_id_reactions::routes())
             .merge(conversations_id_offer::routes())
             .merge(conversations_id_typing::routes())
-            .merge(conversations_id_sale_question::routes())
+            .merge(conversations_id_sale_question::routes(to_next))
             .merge(eno_concierge::routes::config::answers(to_next))
             .merge(eno_imports::routes::listings_id_goplus_link::for_most(
                 to_next,

@@ -78,17 +78,26 @@ impl From<sqlx::Error> for Refusal {
     }
 }
 
-/// [`for_user`], with the session for a function of the database, which looks it up again.
+/// [`for_user`], with the session for a function of the database, which looks it up again. A session to refresh, and work that fails, are
+/// Next's: only for a read, which has changed nothing yet.
 pub(super) async fn for_session(
     cx: &Cx,
     auth: &Auth,
     request: &Parts,
+    to_next: fn() -> Response,
     work: impl AsyncFnOnce(String, Option<Uuid>) -> Result<Response, Refusal>,
 ) -> Response {
-    done_for(cx, auth, request, async |caller, me| {
-        work(me.to_owned(), caller.session().await).await
+    if caller(cx, auth, request).is_some_and(|caller| caller.needs_a_refresh()) {
+        return to_next();
+    }
+    let mut failed = false;
+    let answer = done_for(cx, auth, request, async |caller, me| {
+        let done = work(me.to_owned(), caller.session().await).await;
+        failed = matches!(done, Err(Refusal::Failed(_)));
+        done
     })
-    .await
+    .await;
+    if failed { to_next() } else { answer }
 }
 
 /// `route({ auth: 'userId' })`: `work` gets the id of the account.

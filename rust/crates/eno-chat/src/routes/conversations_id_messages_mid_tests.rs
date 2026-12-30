@@ -49,9 +49,12 @@ const UNREAD: &str = "/api/conversations/unread";
 
 /// A server on this machine that gives every request the same answer.
 fn server(status: &str, body: &str) -> String {
-    let size = body.len();
-    let answer =
-        format!("HTTP/1.1 {status}\r\nConnection: close\r\nContent-Length: {size}\r\n\r\n{body}");
+    let body = body.to_owned();
+    server_that(status, move |_| body.clone())
+}
+
+fn server_that(status: &str, says: impl Fn(&str) -> String + Send + 'static) -> String {
+    let status = status.to_owned();
     let listener = TcpListener::bind("127.0.0.1:0").unwrap();
     let base = format!("http://{}", listener.local_addr().unwrap());
     thread::spawn(move || {
@@ -62,15 +65,28 @@ fn server(status: &str, body: &str) -> String {
             while !got.ends_with(b"\r\n\r\n") && stream.read(&mut one).unwrap() == 1 {
                 got.push(one[0]);
             }
+            let body = says(&String::from_utf8_lossy(&got));
+            let size = body.len();
+            let answer = format!(
+                "HTTP/1.1 {status}\r\nConnection: close\r\nContent-Length: {size}\r\n\r\n{body}"
+            );
             stream.write_all(answer.as_bytes()).unwrap();
         }
     });
     base
 }
 
-/// It knows everybody.
+/// It knows everybody, each as the person their token names; whose name is no id, as A.
 fn auth_server() -> String {
-    server("200 OK", &json!({ "id": A }).to_string())
+    server_that("200 OK", |request| {
+        let sub = request.split_whitespace().find_map(|word| {
+            let claims = base64::decode_lenient(word.split('.').nth(1)?);
+            let claims: Value = serde_json::from_slice(&claims).ok()?;
+            claims["sub"].as_str()?.parse::<Uuid>().ok()
+        });
+        let id = sub.map_or_else(|| A.to_owned(), |sub| sub.to_string());
+        json!({ "id": id }).to_string()
+    })
 }
 
 /// The settings of the recording, and an auth server where there is one.
@@ -124,7 +140,9 @@ async fn send(
     }
     let request = request.body(Body::empty()).unwrap();
     let all = routes()
-        .merge(conversations_id_sale_question::routes())
+        .merge(conversations_id_sale_question::routes(|| {
+            ApiError::internal().into_response() // What Next says where the database fails it too.
+        }))
         .merge(conversations_id_typing::routes())
         .merge(conversations_unread::routes());
     let service = any_service(all.with_state(cx.clone()));
@@ -402,7 +420,12 @@ async fn answers_and_rows_as_typescript() {
                 .fetch_one(&mut owner)
                 .await
                 .unwrap();
+            // Asked each time, the auth server knows nobody by such an id: as a guest, where TypeScript fails.
+            let nobody = |who: &String| step.r == 'U' && Uuid::try_parse(who).is_err();
             let expected: Vec<_> = match &step.own {
+                _ if step.who.as_ref().is_some_and(nobody) => {
+                    vec![(200, r#"{"unread":0}"#.to_owned())]
+                }
                 Some((status, body)) => vec![(*status, fill(body, start))],
                 None => answers
                     .got

@@ -10,7 +10,7 @@ use axum::{
     Router,
     extract::{Path, State},
     http::request::Parts,
-    response::IntoResponse,
+    response::{IntoResponse, Response},
 };
 use eno_base::edition::EditionConfig;
 use eno_core::{cx::Cx, edition_scope::EditionScope};
@@ -26,7 +26,7 @@ use super::conversations_id_messages_mid::{Auth, Refusal, for_session};
 
 type Scope = Arc<OnceLock<Result<EditionScope, String>>>;
 
-pub fn routes() -> Router<Cx> {
+pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
     let (auth, scope) = (Auth::default(), Scope::default());
     let get = async move |State(cx): State<Cx>, Path(id): Path<String>, request: Parts| {
         let ask = async |me: String, session: Option<Uuid>| {
@@ -41,7 +41,7 @@ pub fn routes() -> Router<Cx> {
             let questions = questions(&cx, scope, &me, session, &id).await?;
             Ok(Json(Questions { questions }).into_response())
         };
-        for_session(&cx, &auth, &request, ask).await
+        for_session(&cx, &auth, &request, to_next, ask).await
     };
     Router::new().route("/api/conversations/{id}/sale-question", only_get(get))
 }

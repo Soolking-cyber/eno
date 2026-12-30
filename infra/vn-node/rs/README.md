@@ -174,7 +174,9 @@ What pages ask for a signed-in person (`concierge-config`, `staff-link`, `sale-q
 the counters, for it counts a tap. None needs a setting of its own. Before the first `on` of the last two: `scripts/rust-login-buys.sql`, run as
 `postgres` after `scripts/rust-login-teachers.sql`, then `role.mjs --apply`. `concierge-config` holds no key: Next has the voice of the guide, so one
 request for each language goes on to it every ten minutes and has the opening line ready. `staff-link` never tells an address: the owner of a
-partner's shop and the admins go on to Next. A tap is counted in memory and written every 30 seconds, as `page-speed` is, by whichever server had it.
+partner's shop and the admins go on to Next. Where `shop-buy` or
+`sale-question` cannot read what it needs (the file has not run, a right is missing, a partner's shop is new to one of the two), the request goes on to
+Next, uncounted: no shopper loses the shop's link. A tap is counted in memory and written every 30 seconds, as `page-speed` is, by whichever server had it.
 
 The views of a listing (`listing-view`) are mounted with the counters. `search-resolve`, `search-trending` and `search-log` are mounted with the
 public reads, and the last one only where `ENO_RS_COUNT_BEACONS` is `true`. An answer hides that a search could not be counted. So before the first `on` of any:

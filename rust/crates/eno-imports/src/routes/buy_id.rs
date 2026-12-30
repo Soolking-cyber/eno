@@ -34,7 +34,7 @@ use eno_core::{
 use eno_guard::{ClientIp, bare_500, only_get};
 use eno_listings::{
     guide_tickets::ticket_by_key,
-    partner_buy::{partner_buy_row, partner_buy_url_of},
+    partner_buy::{lacks_its_link, partner_buy_row, partner_buy_url_of},
     shop_buy_link::{BuyPlace, buy_place_of, with_sub_ids},
 };
 use js_compat::url::Query;
@@ -64,7 +64,14 @@ pub trait Who: Clone + Send + Sync + 'static {
 }
 
 /// `scope` and `rum` are the process's one of each. Taps count only where `NODE_ENV` is `production`.
-pub fn routes<W: Who>(who: W, scope: EditionScope, rum: RumStore, config: &Config) -> Router<Cx> {
+/// ⛔ Where the link cannot be read the request goes on `to_next`, before it is counted: a shopper without the link earns no commission.
+pub fn routes<W: Who>(
+    who: W,
+    scope: EditionScope,
+    rum: RumStore,
+    config: &Config,
+    to_next: fn() -> Response,
+) -> Router<Cx> {
     let production = config.get("NODE_ENV") == Some("production");
     let get = move |State(cx): State<Cx>,
                     Extension(ClientIp(ip)): Extension<ClientIp>,
@@ -87,7 +94,7 @@ pub fn routes<W: Who>(who: W, scope: EditionScope, rum: RumStore, config: &Confi
         let scope = scope.clone();
         async move {
             // Next counts a tap to its end when the shopper is gone already.
-            let work = async move { Ok::<_, Error>(buy(tap, &scope, &id, from).await) };
+            let work = async move { Ok::<_, Error>(buy(tap, &scope, &id, from, to_next).await) };
             db.run_to_end(work).await.unwrap_or_else(|error| {
                 lost(&error);
                 bare_500()
@@ -209,7 +216,13 @@ fn lost(error: &dyn std::fmt::Display) {
     log_error(error, ctx);
 }
 
-async fn buy<W: Who>(tap: Tap<W>, scope: &EditionScope, id: &str, from: BuyPlace) -> Response {
+async fn buy<W: Who>(
+    tap: Tap<W>,
+    scope: &EditionScope,
+    id: &str,
+    from: BuyPlace,
+    to_next: fn() -> Response,
+) -> Response {
     if let Some(ticket) = ticket_by_key(id) {
         let cookies = tap.count(from, ticket.key).await;
         let link = tracking_link(ticket.campaign_id, ticket.page).map_err(|e| e.to_string());
@@ -231,9 +244,12 @@ async fn buy<W: Who>(tap: Tap<W>, scope: &EditionScope, id: &str, from: BuyPlace
         Ok(row) => row,
         Err(error) => {
             lost(&error);
-            return go(&own_page, Vec::new());
+            return to_next();
         }
     };
+    if row.as_ref().is_some_and(lacks_its_link) {
+        return to_next();
+    }
     let (Some(url), Some(row)) = (partner_buy_url_of(row.as_ref()), row) else {
         return go(&own_page, Vec::new());
     };

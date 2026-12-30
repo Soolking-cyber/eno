@@ -4,7 +4,7 @@ import { z } from 'zod'
 import { bumpBrandCount } from '@/lib/brand'
 import { db } from '@/lib/db'
 import { reindexListing, reindexListingOrThrow, removeFromIndex, removeFromIndexOrThrow } from '@/lib/listing-index'
-import { logError, logWarn } from '@/lib/log'
+import { logError } from '@/lib/log'
 import { kv } from '@/lib/ratelimit'
 import { revalidatePublicPath } from '@/lib/revalidate-lang'
 import { dispatchListingEvent } from '@/lib/webhooks'
@@ -55,15 +55,15 @@ const RUN_S = 60
  * goes when the index is mended; until then catchUpOnNotes() tries that part, and nothing else.
  */
 export async function takeListingNotes(): Promise<number> {
-  return (await refreshNew()).fresh.length
+  return refreshNew()
 }
 
-/** Which notes had their pages refreshed now, which could be read but not refreshed, and which could not be read. */
-async function refreshNew(): Promise<{ fresh: bigint[]; stuck: bigint[]; unread: bigint[] }> {
+/** Refreshes the pages of every note that waits for it. Answers for how many it went well. */
+async function refreshNew(): Promise<number> {
   const fresh: bigint[] = []
   const stuck: bigint[] = []
   const unread: bigint[] = []
-  if (!(await noteTable())) return { fresh, stuck, unread }
+  if (!(await noteTable())) return 0
   for (let last = BigInt(0), taken = NOTES_AT_ONCE; taken === NOTES_AT_ONCE; ) {
     const rows = await db.$queryRaw<Array<{ id: bigint; note: unknown }>>`
       SELECT id, note FROM public.listing_note WHERE NOT fresh AND id > ${last} ORDER BY id LIMIT ${NOTES_AT_ONCE}`
@@ -76,7 +76,7 @@ async function refreshNew(): Promise<{ fresh: bigint[]; stuck: bigint[]; unread:
         fresh.push(id)
       } catch (e) {
         ;(read.success ? stuck : unread).push(id)
-        logError(e, { op: 'listings.note' }) // it stays, and the next run says so again, for a week
+        logError(e, { op: 'listings.note', note: String(id) }) // it stays, and every run tries it and says so again: a later release may read it
       }
     }
     taken = rows.length
@@ -85,30 +85,31 @@ async function refreshNew(): Promise<{ fresh: bigint[]; stuck: bigint[]; unread:
     await db.$executeRaw`UPDATE public.listing_note SET fresh = true WHERE id = ANY(${fresh}::bigint[])`
     await finishNotes(false)
   })
-  return { fresh, stuck, unread }
+  // Since when, for catchUpOnNotes(): by this and not by the note's age, for the job itself may have been away.
+  if (stuck.length) await db.$executeRaw`UPDATE public.listing_note SET note = note || jsonb_build_object('stuck', now())
+    WHERE id = ANY(${stuck}::bigint[]) AND note->'stuck' IS NULL`
+  if (unread.length) await db.$executeRaw`UPDATE public.listing_note SET note = note || jsonb_build_object('unread', now())
+    WHERE id = ANY(${unread}::bigint[]) AND note->'unread' IS NULL AND jsonb_typeof(note) = 'object'`
+  return fresh.length
 }
 
 /**
- * The hourly job: what an earlier run left behind, and then what nobody came for. Answers false when something is still left. A note that was tried
- * once more and is a week old is given up. ⛔ Never one whose pages are not refreshed yet: a cached page would show the listing for weeks. After a week
- * one whose pages still fail goes on without them, to the index and the shop; one that cannot be read is set aside for a person to look at: its row
- * stays, as {"aside": the note}, and nobody takes it. Both say so once, as a warning.
+ * The hourly job: what an earlier run left behind, and then what nobody came for. Answers false when something is still left. A note is given up
+ * only when its pages are done and the index has refused it for a week, since the first refusal.
+ * ⛔ NEVER ONE WHOSE PAGES ARE NOT REFRESHED: a listing that was sold or deleted would stay in the cache. Its row stays and every run tries the pages
+ * again, also for a note that cannot be read, which a later release may read. After a week of that the index and the shop are told without waiting
+ * for the pages, and once they are told the job no longer counts it as late; the log says it every hour.
  */
 export async function catchUpOnNotes(): Promise<boolean> {
   if (!(await noteTable())) return true
   const tried = await finishNotes(true, Date.now() + 60_000)
-  const given = await db.$executeRaw`DELETE FROM public.listing_note WHERE fresh AND written < now() - interval '7 days' AND id = ANY(${tried}::bigint[])`
+  const given = await db.$executeRaw`DELETE FROM public.listing_note WHERE fresh AND (note->>'away')::timestamptz < now() - interval '7 days' AND id = ANY(${tried}::bigint[])`
   if (given) logError(new Error(`${given} listing notes given up after a week`), { op: 'listings.note' })
   after(() => finishNotes(false)) // it may have stopped before the webhooks of a run that found it at work
-  const { stuck, unread } = await refreshNew()
-  const without = stuck.length ? await db.$executeRaw`UPDATE public.listing_note SET fresh = true
-    WHERE id = ANY(${stuck}::bigint[]) AND NOT fresh AND written < now() - interval '7 days'` : 0
-  if (without) logWarn(`[listings] after a week the pages of ${without} listing notes were not refreshed; the index and the shops are told without them`)
-  const aside = unread.length ? await db.$executeRaw`UPDATE public.listing_note SET note = jsonb_build_object('aside', note), fresh = true, told = true
-    WHERE id = ANY(${unread}::bigint[]) AND NOT fresh AND written < now() - interval '7 days'` : 0
-  if (aside) logWarn(`[listings] ${aside} listing notes set aside after a week: SELECT * FROM listing_note WHERE note ? 'aside'`)
+  await refreshNew()
   const [{ late }] = await db.$queryRaw<Array<{ late: boolean }>>`
-    SELECT EXISTS (SELECT 1 FROM public.listing_note WHERE note->'aside' IS NULL AND written < now() - interval '30 minutes' AND (fresh OR written < now() - interval '90 minutes')) AS late`
+    SELECT EXISTS (SELECT 1 FROM public.listing_note WHERE written < now() - interval '30 minutes' AND (fresh OR written < now() - interval '90 minutes')
+      AND (fresh OR (coalesce(CASE WHEN note->'indexed' IS NOT NULL THEN note->>'stuck' END, note->>'unread')::timestamptz < now() - interval '7 days') IS NOT TRUE)) AS late`
   return !given && !late
 }
 
@@ -129,7 +130,8 @@ async function finishNotes(all: boolean, until = Infinity): Promise<bigint[]> {
   const asked: bigint[] = []
   const left = () => db.$queryRaw<Note[]>`
     SELECT id, note->>'id' AS listing, note, told FROM public.listing_note
-    WHERE fresh AND note->'aside' IS NULL AND (${all} OR NOT told) AND id <> ALL(${tried}::bigint[]) ORDER BY id LIMIT ${NOTES_AT_ONCE}`
+    WHERE (fresh OR (note->'indexed' IS NULL AND (note->>'stuck')::timestamptz < now() - interval '7 days'))
+      AND (${all} OR NOT told) AND id <> ALL(${tried}::bigint[]) ORDER BY id LIMIT ${NOTES_AT_ONCE}`
   let failures = 0 // of the index, in a row: it is away, and the webhooks of the others do not wait for it
   while (Date.now() < until && (await left()).length) {
     if (!(await kv.set(RUN_KEY, 1, { nx: true, ex: RUN_S }))) return asked
@@ -140,7 +142,9 @@ async function finishNotes(all: boolean, until = Infinity): Promise<bigint[]> {
         await inTurn(notes, until, async (n) => {
           if (failures >= 3) return
           asked.push(n.id)
-          failures = (await attempt(n, mendIndex)) ? 0 : failures + 1
+          const mended = await attempt(n, mendIndex)
+          failures = mended ? 0 : failures + 1
+          if (!mended) await db.$executeRaw`UPDATE public.listing_note SET note = note || jsonb_build_object('away', now()) WHERE id = ${n.id} AND note->'away' IS NULL`
         })
       }
     } finally {
@@ -184,5 +188,7 @@ async function tellOnce(id: bigint, c: ListingChange): Promise<void> {
 
 async function mendIndex(id: bigint, c: ListingChange): Promise<void> {
   await (c.kind === 'deleted' ? removeFromIndexOrThrow : reindexListingOrThrow)(c.id)
-  await db.$executeRaw`DELETE FROM public.listing_note WHERE id = ${id} AND told`
+  await db.$executeRaw`DELETE FROM public.listing_note WHERE id = ${id} AND told AND fresh`
+  // Its pages still wait, so it stays; nobody else is told again before they are done.
+  await db.$executeRaw`UPDATE public.listing_note SET note = (note - 'away') || jsonb_build_object('indexed', true) WHERE id = ${id} AND told AND NOT fresh`
 }
