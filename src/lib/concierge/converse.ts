@@ -384,10 +384,21 @@ function picked(r: Reading, pick: string): { r: Reading; q: Question } | null {
 const NO_NAMES: Readonly<Record<string, string>> = {}
 
 const QUESTION_MS = 2_000
+/** A second count is a help, never a wait: without it the first one stands. */
+const soon = (n: Promise<number | null>): Promise<number | null> => {
+  let t: ReturnType<typeof setTimeout> | undefined
+  return Promise.race([n.catch(() => null), new Promise<null>((done) => { t = setTimeout(() => done(null), 800) })]).finally(() => clearTimeout(t))
+}
+// ⛔ Not "it" (IT jobs) nor "kia" (the car).
+const NO_NAME = /^(?:a|an|the|as|in|on|of|so|and|or|but|if|is|its|it's|i|im|i'm|you|your|youre|you're|we|were|we're|he|she|they|there|here|this|that|these|those|what|when|where|are|am|was|does|can|could|would|will|just|like|please|inside|within|around|anywhere|somewhere|area|um+|uh+|ah|oh|hmm+|yeah|yes|well|là|thì|mà|ạ|nhé|nha|ừ|à|đó|này|bạn|tôi|mình|đi)$/iu
+const TO_RENT: Readonly<Record<string, string>> = { motorbike: 'motorbike-rental', car: 'car-rental' }
+const BUY_OR_RENT = /(?:^|[^\p{L}\p{M}])(?:buy|buying|bought|purchase|sale|sell|selling|used|second[- ]?hand|(?:pre[- ]?)?owned|new|under|below|mua|bán|ban|cũ|cu|mới|dưới|rent|rental|rentals|renting|hire|thuê|thue|(?:по)?куп\p{L}*|прод\p{L}*|аренд\p{L}*)(?![\p{L}\p{M}])/iu
 export async function converse(talk: Talk, answer: Answer, { lang, names = NO_NAMES, look }: { lang: string; names?: Readonly<Record<string, string>>; look: Look }): Promise<Step> {
   const before = readingOf(talk.href)
   let asked = new Set(talk.asked ?? [])
   let r = before
+  /** What this answer is added to: nothing, for a new wish. */
+  let base = before
   let force: Question | null = null
   const lost: Step = { href: null, talk }
 
@@ -418,18 +429,32 @@ export async function converse(talk: Talk, answer: Answer, { lang, names = NO_NA
       if (p.q !== 'wider') asked.add(p.q)
     }
     if (h.as === 'more') { r = h.r; if (talk.asking && talk.asking !== 'wider' && (FILLS[talk.asking].some((k) => r.filters[k] !== before.filters[k]) || (talk.asking === 'area' && r.words !== before.words) || (!FILLS[talk.asking].length && (r.category !== before.category || r.subcategory !== before.subcategory)))) asked.add(talk.asking) }
-    if (h.as === 'new') { r = h.r; asked = new Set() }
+    if (h.as === 'new') { r = h.r; base = EMPTY; asked = new Set() }
   }
 
-  const view = viewOf(r, lang)
+  // A place, and beside it only words that name nothing ("As youre inside Hochimin City", misheard): they are no search. ⛔ Any word that
+  // could be a wish stays ("swimming pool"), and then nothing found is said.
+  if ('text' in answer && r.words !== base.words && !EDITION_BANNED.test(answer.text) && PLACE.some((k) => read(answer.text, names).filters[k])) {
+    const own = base.words && r.words.startsWith(base.words) ? r.words.slice(base.words.length) : r.words
+    if (own.trim() && own.trim().split(/\s+/).every((w) => NO_NAME.test(w))) r = { ...r, words: base.words }
+  }
+  let view = viewOf(r, lang)
   // Everything let go of again ("anywhere" after a district alone): the shelf of everything.
   if (!view) return lost
   // What the view really holds: a filter this shelf has not is gone from it.
   r = readingOf(view.href)
-  const total = await look.total(view.href)
-  const step = (asking: Question | null, ask: Asked | null): Step => ({ ...view, total, talk: { href: view.href, asked: [...asked], asking }, ask })
+  let total = await look.total(view.href)
+  const banned = EDITION_BANNED.test(r.words)
+  // "Motorbikes in Ho Chi Minh City", neither to buy nor to rent: the shelf that has them (81 to rent and a handful for sale, 2026-12-31).
+  if (total !== null && total <= FEW && !banned && 'text' in answer && !base.category && before.category !== 'vehicles' && r.category === 'vehicles' && TO_RENT[r.subcategory] && !r.words && Object.keys(r.filters).every((k) => PLACE.includes(k)) && !BUY_OR_RENT.test(answer.text.normalize('NFC'))) {
+    const rent = viewOf({ ...r, category: 'rentals', subcategory: TO_RENT[r.subcategory] }, lang)
+    const some = rent && (await soon(look.total(rent.href)))
+    if (rent && some && some > total * 3) { view = rent; total = some; r = readingOf(rent.href) }
+  }
+  const found = view
+  const step = (asking: Question | null, ask: Asked | null): Step => ({ ...found, total, talk: { href: found.href, asked: [...asked], asking }, ask })
   // ⛔ Nothing is asked on about what eno.vn does not offer.
-  if (total === null || EDITION_BANNED.test(r.words)) return step(null, null)
+  if (total === null || banned) return step(null, null)
   if (total === 0) {
     const options = await wider(r, lang, look)
     return options.length ? step('wider', { line: 'ask-wider', options }) : step(null, null)
@@ -439,7 +464,7 @@ export async function converse(talk: Talk, answer: Answer, { lang, names = NO_NA
   // ⛔ What was found never waits long for the next question: past this it is shown without one (the browser gives up at 5 s).
   let late: ReturnType<typeof setTimeout> | undefined
   const next = async (): Promise<Step> => {
-    const counts = await look.counts(view.href, due.includes('price'))
+    const counts = await look.counts(found.href, due.includes('price'))
     if (!counts) return step(null, null)
     let counted = 0
     for (const q of due) {

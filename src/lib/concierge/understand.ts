@@ -290,6 +290,19 @@ const CITY_NAMES: readonly [string, string][] = [
   [HCMC, 'saigon'], [HCMC, 'sài gòn'], [HCMC, 'sai gon'], ['01', 'hanoi'], ['01', 'ha noi'], ['48', 'danang'], ['48', 'da nang'], ['48', 'đà nẵng city'],
   ...VN_PROVINCES.map((p): [string, string] => [p.code, p.name.toLowerCase()]), [HCMC, 'ho chi minh'],
 ]
+/**
+ * A city as a speech reader spells it: "Hochimin City", "Ho Chi Min", "Hoshimin" (owner, 2026-12-31: motorbikes there were "not found", in
+ * District 1 of before). Said back to the names above; "anywhere in" and "the whole" before a place say nothing more.
+ */
+const HEARD_CITIES: readonly [RegExp, string][] = [
+  [/(^|[^\p{L}])h[oôồ]w?[\s-]?(?:ch|sh|t)[iíe]{1,2}[\s-]?m[iíe]{1,2}n[ghk]?(?:[\s-]?(?:city|sity|ct))?(?![\p{L}\p{M}])/giu, 'ho chi minh city'],
+  [/(^|[^\p{L}])(?:sa[iy]g[ou]+ng?|s[iy]gon|sai gong)(?:[\s-]city)?(?![\p{L}\p{M}])/giu, 'saigon'],
+  [/(^|[^\p{L}])ha[\s-]?no[iy](?:[\s-]city)?(?![\p{L}\p{M}])/giu, 'hanoi'],
+  [/(^|[^\p{L}])d[ae][\s-]?nang(?:[\s-]city)?(?![\p{L}\p{M}])/giu, 'danang'],
+]
+const ANYWHERE_IN = /(^|\s)(?:(?:anywhere|somewhere|everywhere|all over|inside)(?: (?:in|of|the))*|(?:in |of )?(?:the )?(?:whole|entire)(?: of)?)(?=\s+(?:in\s+)?(?:ho chi minh city|saigon|hanoi|danang)(?![\p{L}\p{M}]))/giu
+const THE_CITY_OF = /(^|\s)(?:thành phố|thanh pho|tp\.?)\s+(?=(?:ho chi minh city|saigon|hanoi|danang)(?![\p{L}\p{M}]))/giu
+const heard = (s: string): string => HEARD_CITIES.reduce((t, [re, name]) => t.replace(re, `$1${name}`), s).replace(ANYWHERE_IN, '$1in').replace(THE_CITY_OF, '$1')
 const BEFORE_PLACE = /(?:^|\s)(?:in|at|near|around|ở|tại|gần|khu vực|tỉnh|thành phố|tp)\s*$/iu
 function city(text: string): { code: string; text: string } | null {
   for (const [code, name] of CITY_NAMES) {
@@ -426,6 +439,7 @@ export function read(sentence: string, names: Readonly<Record<string, string>>):
   let category = ''
   let subcategory = ''
   let t = fromCyrillic(digits(sentence.normalize('NFC').replace(/[’]/g, "'").replace(/[?!…。？！"“”]+/g, ' ').replace(/\s+/g, ' ').trim()))
+  t = heard(t)
   const left = wanted(t)
   // Nothing but what is not wanted: the words as they are, and no filter from them.
   if (left !== t && !searchWords(left)) return { category, subcategory, filters, words: searchWords(t) }

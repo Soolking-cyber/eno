@@ -344,9 +344,9 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
         // `z-fab`: over the page and the tab bar, under every overlay and the cookie card. ⛔ The box takes no tap; its buttons do.
         'pointer-events-none fixed right-0 bottom-0 z-fab',
         // ⛔ ITS FEET STAND ON SOMETHING (owner, 2026-12-31: "looks like it walking on it"): the phone's tab bar, and the screen's edge
-        // while that bar has slid away or on a desktop, which has none. The picture is empty for its last 1/18th, under the feet.
+        // while that bar has slid away. A desktop has no bar: there it keeps its gap from the edge (owner, the same day). The picture is empty for its last 1/18th, under the feet.
         barGone ? '[--mascot-floor:-3.5px]' : '[--mascot-floor:calc(3.5rem+var(--tabbar-inset,0px)-3.5px)]',
-        'pc:[--mascot-floor:-4px]',
+        'pc:[--mascot-floor:1rem]',
         // The rise is a `translate`: a bar or the cookie card arriving is never a layout shift.
         'transition-[translate] duration-300 motion-reduce:transition-none',
         // The talk window IS the mascot; the keyboard and the app's page sheet have no room for it.

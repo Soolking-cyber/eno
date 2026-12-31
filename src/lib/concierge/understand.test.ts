@@ -128,6 +128,9 @@ const TABLE: [string, string][] = [
   ["I don't want an apartment in district 7, I want a house in district 3", 'rentals/house-rental district=d3'],
   ['căn hộ không ở quận 7 dưới 10 triệu', `${APT} priceMax=10000000`],
   ['trừ quận 1 căn hộ', APT],
+  // A city as a speech reader spells it.
+  ...['Hochimin City', 'Ho Chi Min', 'Hochiminh', 'Ho Chi Ming City', 'Hoshimin', 'Ho Chi Minh City', 'Saigong', 'anywhere in Ho Chi Minh', 'the whole Ho Chi Minh City'].map((c): [string, string] => [`apartment in ${c}`, `${APT} province=79`]),
+  ['apartment in Danang City', `${APT} province=48`], ['apartment in Ha Noy', `${APT} province=01`],
   ['apartment outside Binh Thanh', APT], ['apartment outside of Go Vap under 10 million', APT], ['house with outside space in district 7 under 20 million', 'rentals/house-rental district=d7 priceMax=20000000 q=outside space'],
   // ⛔ What is refused is never searched for.
   ["apartment, I don't want to live in district 1 or district 3", APT],

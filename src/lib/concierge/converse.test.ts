@@ -245,3 +245,43 @@ it('a slow question never holds back what was found', async () => {
   expect(s).toMatchObject({ href: APT, total: 50, ask: null })
   expect(Date.now() - from).toBeLessThan(4_000)
 })
+it('motorbikes in "Hochimin City" after District 1, half misheard: the city, and not the noise (owner, 2026-12-31)', async () => {
+  const d1: Talk = { href: `${BIKE}&district=d1`, asked: ['area'], asking: null }
+  for (const text of ['As youre inside Hochimin City', 'motorbikes in Hochimin City', 'look for motorbikes in Ho Chi Min', 'um you are in Saigon', 'ở thành phố Hồ Chí Minh nhé']) {
+    const s = await say(d1, text, look({ 'q=': 0 }))
+    expect(got(s), text).toBe(`${B} province=79`)
+    expect('total' in s && s.total, text).toBe(1000)
+  }
+  expect(got(await say({ href: `${BIKE}&district=d1&q=Vespa`, asked: ['area'], asking: null }, 'um you are in Hanoi', look()))).toBe(`${B} province=01 q=Vespa`)
+  // What was meant and is not there is still said: nothing else was named.
+  expect(await say(d1, 'with a sidecar', look({ 'q=': 0 }))).toMatchObject({ total: 0 })
+})
+it('a motorbike, neither to buy nor to rent: the shelf that has them', async () => {
+  const few = look({ 'category=vehicles': 1 })
+  expect(got(await say({}, 'motorbikes in Ho Chi Minh City', few))).toBe(`${B} province=79`)
+  expect(got(await say({}, 'buy a motorbike in Ho Chi Minh City', few))).toBe('vehicles/motorbike province=79')
+  expect(got(await say({}, 'motorbikes in Ho Chi Minh City'))).toBe('vehicles/motorbike province=79')
+})
+it('⛔ the noise is let go only beside a place of this answer, never for a banned word, a wish of its own or a new one', async () => {
+  const none = look({ 'q=': 0 })
+  expect(await say({}, 'apartment in district 7 with visa service', none)).toMatchObject({ total: 0, ask: null })
+  expect(await say({ href: `${APT}&district=d1`, asked: [], asking: null }, 'motorbikes with a sidecar', none)).toMatchObject({ total: 0 })
+  const few = look({ 'category=vehicles': 1 })
+  for (const buy of ['Any motorbikes in Ho Chi Minh City for sale?', 'motorbikes in Ho Chi Minh City up to 20 million', 'bán xe máy ở Hồ Chí Minh.']) expect(got(await say({}, buy, few)), buy).toContain('vehicles/motorbike')
+  expect(got(await say({ href: `${APT}&district=d1`, asked: [], asking: null }, 'actually a car in Hanoi', few))).not.toContain('d1')
+})
+it('⛔ a wish nobody has is not dropped as noise; a slow second count keeps the first', async () => {
+  const none = look({ 'q=': 0 })
+  for (const wish of ['apartment in district 7 with a swimming pool', 'motorbike with a sidecar in Hanoi', 'swimming pool apartment in district 7', 'pet friendly apartment in district 7', 'căn hộ hồ bơi quận 7', 'motorbike Vespa in Hanoi', 'mèo cái ở quận 7']) expect(await say({}, wish, none), wish).toMatchObject({ total: 0 })
+  const few = look({ 'category=vehicles': 1 })
+  for (const buy of ['pre-owned motorbike in Hanoi', 'motorbike Vespa in Hanoi']) expect(got(await say({}, buy, few)), buy).toContain('vehicles/')
+  // The rentals' count comes late: the first one stands.
+  const slow: Look = { total: (href) => (href.includes('category=vehicles') ? Promise.resolve(1) : new Promise((done) => { setTimeout(() => done(50), 1_200) })), counts: async () => null }
+  expect(got(await say({}, 'motorbikes in Ho Chi Minh City', slow))).toBe('vehicles/motorbike province=79')
+})
+it('said twice, the same misheard place is no search word either; "Kia" is a name', async () => {
+  const none = look({ 'q=': 0 })
+  const first = await say({ href: `${BIKE}&district=d1`, asked: ['area'], asking: null }, 'As youre inside Hochimin City', none)
+  expect(got(await say((first as { talk: Talk }).talk, 'As youre inside Hochimin City', none))).toBe(`${B} province=79`)
+  expect(got(await say({}, 'Kia car in Hanoi'))).toMatch(/Kia/i)
+})
