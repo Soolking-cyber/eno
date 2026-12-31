@@ -14,6 +14,7 @@ import { answerMascotCall, closeMascot, mascotSaid, noteMascotSaid, setMascotRoo
 import { MASCOT_CLIPS } from '@/lib/concierge/mascot-voice'
 import { typedTextHere } from '@/lib/concierge/typed-text'
 import { useConsentCard, useConsentClearance } from '@/lib/consent-clearance'
+import { useTabBarGone } from '@/lib/tab-bar-gone'
 import { variantOfLanguage } from '@/lib/lang-variant'
 import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { cn } from '@/lib/utils'
@@ -110,6 +111,8 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
   const { user, loading, openSignIn } = useAuth()
   const signedIn = loading ? null : !!user
   const clearance = useConsentClearance()
+  // Under the cookie card the bar holds still (globals.css `[data-consent-joined]`), and the bird stands over that card.
+  const barGone = useTabBarGone() && !clearance
   const cookieCard = useConsentCard()
   const { bar, lift, covered } = useSurroundings(path)
   const filling = isFormPath(path)
@@ -340,8 +343,10 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
       className={cn(
         // `z-fab`: over the page and the tab bar, under every overlay and the cookie card. ⛔ The box takes no tap; its buttons do.
         'pointer-events-none fixed right-0 bottom-0 z-fab',
-        // Just above the phone's tab bar, whether or not that has scrolled away; on a desktop in the corner itself.
-        '[--mascot-floor:calc(4rem+var(--tabbar-inset,0px))] pc:[--mascot-floor:1rem]',
+        // ⛔ ITS FEET STAND ON SOMETHING (owner, 2026-12-31: "looks like it walking on it"): the phone's tab bar, and the screen's edge
+        // while that bar has slid away or on a desktop, which has none. The picture is empty for its last 1/18th, under the feet.
+        barGone ? '[--mascot-floor:-3.5px]' : '[--mascot-floor:calc(3.5rem+var(--tabbar-inset,0px)-3.5px)]',
+        'pc:[--mascot-floor:-4px]',
         // The rise is a `translate`: a bar or the cookie card arriving is never a layout shift.
         'transition-[translate] duration-300 motion-reduce:transition-none',
         // The talk window IS the mascot; the keyboard and the app's page sheet have no room for it.
@@ -350,7 +355,7 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
       )}
       style={{
         // Above the floor, a pinned bar or the cookie card, whichever is highest, and never off the top of a short screen.
-        translate: `0 calc(-1 * min(max(var(--mascot-floor), ${bar + 8}px, ${clearance ? `var(--mascot-floor) + 1rem + ${clearance}px` : '0px'}), 100dvh - 9rem))`,
+        translate: `0 calc(-1 * min(max(var(--mascot-floor), ${bar ? `${bar - 3.5}px` : 'var(--mascot-floor)'}, ${clearance ? `var(--mascot-floor) + 1rem + ${clearance}px` : 'var(--mascot-floor)'}), 100dvh - 9rem))`,
       }}
     >
       {/* Always in the page, so a screen reader hears each line as it comes; polite, and focus never moves. */}

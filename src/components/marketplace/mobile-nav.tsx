@@ -10,6 +10,7 @@ import { preloadSignIn, useAuth } from '@/context/auth-context'
 import { useChat } from '@/context/chat-context'
 import { useVirtualKeyboard } from '@/hooks/use-virtual-keyboard'
 import { useHideOnScroll } from '@/hooks/use-hide-on-scroll'
+import { setTabBarGone } from '@/lib/tab-bar-gone'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -293,6 +294,7 @@ export function MobileNav() {
   // composer and the keyboard; a typing user doesn't need the tabs).
   const { open: keyboardOpen } = useVirtualKeyboard()
   const scrolledAway = useHideOnScroll()
+  useEffect(() => { setTabBarGone(scrolledAway); return () => setTabBarGone(false) }, [scrolledAway])
 
   // Don't apply the active-tab state until after mount. On a STATICALLY prerendered
   // page (the home feed), usePathname() in the build-time render can differ from the

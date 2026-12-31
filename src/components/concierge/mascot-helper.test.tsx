@@ -25,6 +25,7 @@ const { MascotHelper } = await import('./mascot-helper')
 await import('./mascot-helper-body') // loaded once here, so the helper's own import() is only a turn of the event loop
 const { callMascot, forgetMascotVisit, mascotSaid, reviveMascot, useMascotRoom, MASCOT_VISIT_KEY } = await import('@/lib/concierge/mascot-visit')
 const { setConsentCard, setConsentClearance } = await import('@/lib/consent-clearance')
+const { setTabBarGone } = await import('@/lib/tab-bar-gone')
 const { giveTyped } = await import('@/lib/concierge/typed-search')
 const { SPOKEN_LINES } = await import('@/lib/concierge/mascot-spoken')
 const { MASCOT_CLIPS } = await import('@/lib/concierge/mascot-voice')
@@ -102,13 +103,24 @@ describe('the entrance', () => {
     await pass(200)
     expect(bird()?.className.split(' ')).not.toContain('hidden')
   })
+  it('goes down with the tab bar and comes up with it, but not under the cookie card, which holds the bar', async () => {
+    await arrive()
+    const low = () => bird()!.className.includes('[--mascot-floor:-3.5px]')
+    expect(low()).toBe(false)
+    act(() => setTabBarGone(true))
+    expect(low()).toBe(true)
+    act(() => setConsentClearance(200))
+    expect(low()).toBe(false)
+    act(() => { setConsentClearance(0); setTabBarGone(false) })
+    expect(low()).toBe(false)
+  })
   it('stands on a bar pinned under it', async () => {
     const barEl = document.createElement('div')
     barEl.setAttribute('data-fab-clear', '')
     barEl.getBoundingClientRect = () => new DOMRect(0, window.innerHeight - 90, window.innerWidth, 90)
     document.body.append(barEl)
     await arrive()
-    expect(bird()?.style.translate).toContain('98px')
+    expect(bird()?.style.translate).toContain('86.5px')
     // A listing's contact card counts only where the page pins it.
     const contact = document.createElement('div')
     contact.id = 'contact'
@@ -116,11 +128,11 @@ describe('the entrance', () => {
     contact.getBoundingClientRect = () => new DOMRect(0, window.innerHeight - 130, window.innerWidth, 130)
     await act(async () => { document.body.append(contact) })
     await pass(200)
-    expect(bird()?.style.translate).toContain('98px')
+    expect(bird()?.style.translate).toContain('86.5px')
     contact.style.position = 'fixed'
     await act(async () => { window.dispatchEvent(new Event('resize')) })
     await pass(200)
-    expect(bird()?.style.translate).toContain('138px')
+    expect(bird()?.style.translate).toContain('126.5px')
   })
 })
 
@@ -131,7 +143,7 @@ describe('what else floats there', () => {
     card.getBoundingClientRect = () => new DOMRect(12, window.innerHeight - 150, window.innerWidth - 24, 70)
     document.body.append(card)
     await arrive()
-    expect(bird()?.style.translate).toContain('158px')
+    expect(bird()?.style.translate).toContain('146.5px')
     // The support button above the bird goes up with it (back-to-top.tsx): 150 − the floor's 56, over the bird's own 104.
     const room = renderHook(() => useMascotRoom())
     expect(room.result.current).toBe(198)
@@ -139,10 +151,10 @@ describe('what else floats there', () => {
     card.getBoundingClientRect = () => new DOMRect(0, window.innerHeight - 160, window.innerWidth - 190, 80)
     await act(async () => { window.dispatchEvent(new Event('resize')) })
     await pass(200)
-    expect(bird()?.style.translate).toContain('168px')
+    expect(bird()?.style.translate).toContain('156.5px')
     await act(async () => { card.remove() })
     await pass(200)
-    expect(bird()?.style.translate).not.toContain('168px')
+    expect(bird()?.style.translate).not.toContain('156.5px')
     for (const f of ['lang-suggestion-banner', 'install-hint']) {
       expect(readFileSync(`${process.cwd()}/src/components/marketplace/${f}.tsx`, 'utf8')).toMatch(/<div [^>]*data-mascot-clear=""/)
     }
