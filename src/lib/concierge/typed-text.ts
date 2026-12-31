@@ -11,6 +11,11 @@ export function watchTypedText(): () => void {
   document.addEventListener('input', onInput, true)
   return () => { document.removeEventListener('input', onInput, true); written.clear() }
 }
+/** Saved, on a form that keeps its values on screen: those are no longer unsent. Its caller names what it saved; another form's text stays. */
+export function textSaved(...values: (string | null | undefined)[]): void {
+  const saved = new Set(values.map((v) => v?.trim()))
+  for (const el of written) if (saved.has(el.value.trim())) written.delete(el)
+}
 export function typedTextHere(): boolean {
   for (const el of written) if (!el.isConnected) written.delete(el)
   return [...written].some((el) => el.value.trim())

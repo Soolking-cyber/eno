@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Mic } from '@/components/ui/icons'
 import { useLanguage } from '@/context/language-context'
 import { safeConciergeHref } from '@/lib/concierge/client'
+import { EDITION_BANNED } from '@/lib/concierge/guards'
 import { hearOnce, type NotHeard } from '@/lib/concierge/guest-ears'
 import type { MascotLine } from '@/lib/concierge/mascot-lines'
 import { mascotSpokenTo, noteSpokenTo } from '@/lib/concierge/mascot-visit'
@@ -126,7 +127,7 @@ export function useMascotSearch({ path, up, say, hush, show, mayLeave }: {
     if (got && !got.href) { setAsk({ at: 'sorry', why: 'unclear' }); return }
     // No answer from the rules (the network, a busy limiter): the words as they are, in the plain search.
     const view: View = got?.href ? { href: got.href, said: got.said ?? [], total: got.total ?? null }
-      : { href: explorerFallbackUrl(null, { q: sentence.slice(0, 200) }, variant), said: [{ en: `“${sentence}”`, vi: `“${sentence}”` }], total: null }
+      : { href: explorerFallbackUrl(null, { q: sentence.slice(0, 200) }, variant), said: EDITION_BANNED.test(sentence) ? [] : [{ en: `“${sentence}”`, vi: `“${sentence}”` }], total: null }
     open(view, got?.wider ?? null)
   }
 
@@ -188,6 +189,8 @@ export function useMascotSearch({ path, up, say, hush, show, mayLeave }: {
   const what = (said: Said[]) => said.map(part).join(', ')
   const answer = ({ said, total }: View): string => {
     const name = what(said)
+    // Not counted, and nothing it may name: it says no more than that.
+    if (!name && total === null) return tr('Search results', 'Kết quả tìm kiếm')
     if (!name) return total === 0 ? tr('Nothing yet for that.', 'Chưa có gì cho yêu cầu này.') : tr('Here is what I found.', 'Đây là kết quả.')
     return (total === 0 ? tr('Nothing yet for {what}.', 'Chưa có gì cho {what}.')
       : total === null ? tr('I searched for {what}.', 'Mình đã tìm {what}.')
@@ -203,7 +206,8 @@ export function useMascotSearch({ path, up, say, hush, show, mayLeave }: {
   const text = ask.at === 'question' ? tr('What are you looking for? A product, a rental or a service?', 'Bạn đang tìm gì? Mua đồ, thuê nhà, thuê xe hay tìm dịch vụ?')
     : ask.at === 'opening' ? tr('One moment…', 'Chờ chút nhé…')
       : ask.at === 'listening' ? tr("I'm listening…", 'Mình đang nghe…')
-        : ask.at === 'looking' ? tr('Searching for “{words}”…', 'Đang tìm “{words}”…').replace('{words}', ask.words)
+        : // ⛔ Never a word eno.vn may not say in the mascot's own mouth, not even as an echo (guards.ts).
+        ask.at === 'looking' ? (EDITION_BANNED.test(ask.words) ? tr('Searching…', 'Đang tìm…') : tr('Searching for “{words}”…', 'Đang tìm “{words}”…').replace('{words}', ask.words))
           : ask.at === 'answer' ? answer(ask.view) : sorry[ask.why]
 
   const shelves: { href: string; en: string; vi: string }[] = [
@@ -240,7 +244,7 @@ export function useMascotSearch({ path, up, say, hush, show, mayLeave }: {
           {(ask.at === 'question' || (ask.at === 'answer' && ask.view.total === 0 && !ask.wider)) && (
             <div className="flex flex-wrap gap-1.5">
               {shelves.map((s) => (
-                <Button key={s.href} size="sm" variant="secondary" onClick={() => { turn.current++; open({ href: localizedHref(s.href, variant), said: [{ en: s.en, vi: s.vi }], total: 1 }) }}>{tr(s.en, s.vi)}</Button>
+                <Button key={s.href} size="sm" variant="secondary" onClick={() => { turn.current++; open({ href: localizedHref(s.href, variant), said: [{ en: s.en, vi: s.vi }], total: null }) }}>{tr(s.en, s.vi)}</Button>
               ))}
             </div>
           )}

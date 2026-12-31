@@ -52,8 +52,13 @@ describe('who reads --consent-clearance', () => {
 
   it('every reader sets the variable on its own element', () => {
     const readers = files.filter((f) => src(f).includes('var(--consent-clearance'))
-    expect(readers.map((f) => f.split('/src/')[1]).sort()).toEqual(['components/concierge/concierge-host.tsx', 'components/marketplace/lang-suggestion-banner.tsx'])
-    for (const f of readers) expect(src(f), f).toMatch(/style=\{clearanceStyle\(/)
+    // globals.css reads it for one element, the voice window: that window sets the variable where it wears the rule's mark.
+    expect(readers.map((f) => f.split('/src/')[1]).sort()).toEqual(['app/globals.css', 'components/marketplace/lang-suggestion-banner.tsx'])
+    for (const f of readers.filter((f) => f.endsWith('.tsx'))) expect(src(f), f).toMatch(/style=\{clearanceStyle\(/)
+    const css = src(join(process.cwd(), 'src/app/globals.css'))
+    expect(css.split('var(--consent-clearance')).toHaveLength(2)
+    expect(css).toMatch(/\n\[data-concierge-popup\] \{[^}]*var\(--consent-clearance/)
+    expect(src(join(process.cwd(), 'src/components/concierge/concierge-host.tsx'))).toMatch(/style=\{clearanceStyle\(clearance\)\}\s+data-concierge-popup=""/)
   })
 
   it('nothing writes it on <html> (or any element by hand)', () => {

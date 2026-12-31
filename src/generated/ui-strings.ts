@@ -3812,6 +3812,7 @@ export const UI_STRINGS: string[] = [
   "Search instead for",
   "Search listings",
   "Search messages",
+  "Search results",
   "Search saved",
   "Search schools and centres",
   "Search suggestions",

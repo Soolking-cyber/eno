@@ -8,7 +8,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
  */
 vi.stubEnv('NEXT_PUBLIC_ENO_EDITION', 'marketplace')
 const { CONCIERGE_OPEN_EVENT, askForHelp, resetConciergeKnown, setConciergeAvailable, takePendingOpen } = await import('./client')
-const { watchTypedText } = await import('./typed-text')
+const { textSaved, typedTextHere, watchTypedText } = await import('./typed-text')
 const { answerMascotCall, closeMascot, useMascotCalled, useMascotClosed } = await import('./mascot-visit')
 describe('askForHelp — every "Ask eno AI" (owner, 2026-10-28: "opens avatar ai all across the app … the message one is fallback")', () => {
   const nav = () => ({ push: vi.fn() })
@@ -74,6 +74,20 @@ describe('askForHelp — every "Ask eno AI" (owner, 2026-10-28: "opens avatar ai
       expect(n.push).toHaveBeenCalledTimes(1)
       takePendingOpen('/')
     }
+    stop()
+    document.body.replaceChildren()
+  })
+  it('text a form saved and keeps on screen is no longer unsent; another field\'s is, and so is a later change', () => {
+    const stop = watchTypedText()
+    document.body.innerHTML = '<main><input id="a"><textarea id="b"></textarea></main>'
+    const write = (id: string, v: string) => { const el = document.querySelector<HTMLInputElement>(`#${id}`)!; el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })) }
+    write('a', 'Minh '); write('b', 'half a bio')
+    textSaved('Minh', null)
+    expect(typedTextHere()).toBe(true)
+    textSaved('half a bio')
+    expect(typedTextHere()).toBe(false)
+    write('a', 'Minh A')
+    expect(typedTextHere()).toBe(true)
     stop()
     document.body.replaceChildren()
   })

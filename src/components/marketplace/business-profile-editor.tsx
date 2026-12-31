@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import { Label } from '@/components/ui/label'
 import { Field, FieldControl, FieldDescription, FieldError } from '@/components/ui/field'
+import { textSaved } from '@/lib/concierge/typed-text'
 import { getInitials } from '@/lib/utils'
 import { compressImageFile, isUnsupportedPhoto, unsupportedPhotoCopy } from '@/lib/normalize-image'
 import { SELLER_INFO_NOTICE_SINCE } from '@/lib/seller-info'
@@ -168,6 +169,7 @@ export function BusinessProfileEditor({ seller, repName, onSaved }: { seller: Se
         }
         return
       }
+      textSaved(rep, name, bio, location, phone, legalName, legalAddress, taxCode, idNumber)
       if (idNumber !== '') {
         setNumberSaved(idNumber !== null)
         setIdNumber('')

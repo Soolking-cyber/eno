@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState, type ComponentType } from 'react'
 import { usePathname } from 'next/navigation'
+import { toast } from 'sonner'
 import { useAuth } from '@/context/auth-context'
+import { useLanguage } from '@/context/language-context'
 import { isMascotHiddenPath } from '@/lib/concierge/client'
 import { ENTER_AT_MS } from '@/lib/concierge/mascot-lines'
 import { answerMascotCall, useMascotCalled, useMascotClosed } from '@/lib/concierge/mascot-visit'
@@ -35,15 +37,18 @@ export function MascotHelper() {
   const [lost, setLost] = useState(false)
   const enterAt = useRef(0)
   const { user, loading, openSignIn } = useAuth()
+  const { tr } = useLanguage()
 
   useEffect(watchTypedText, [])
 
-  // No bird here to say it: the sign-in itself, once it is known that nobody is signed in.
+  // No bird here to say it: the sign-in itself, once it is known that nobody is signed in; to a member the line that keeps their text
+  // (client.ts calls the bird for a member only then), or the button would look dead.
   useEffect(() => {
     if (!called || loading || !(away || lost || onUcpHost())) return
     answerMascotCall()
     if (!user) openSignIn()
-  }, [called, loading, away, lost, user, openSignIn])
+    else toast(tr("I can help once you're done here.", 'Bạn làm xong ở đây rồi mình giúp nhé.'))
+  }, [called, loading, away, lost, user, openSignIn, tr])
 
   useEffect(() => {
     if (closed) { wasClosed.current = true; return }

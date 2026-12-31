@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Field, FieldLabel, FieldControl, FieldDescription } from '@/components/ui/field'
 import { CustomSelect } from '@/components/marketplace/custom-select'
+import { textSaved } from '@/lib/concierge/typed-text'
 import { VN_BANKS, bankByBin } from '@/lib/payments/vn-banks'
 import { SectionHeader } from '@/components/marketplace/section-header'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
@@ -132,6 +133,7 @@ export function PayoutClient({ embedded = false }: { embedded?: boolean } = {}) 
         setError(tr('That did not save. Check the numbers and try again.', 'Chưa lưu được. Vui lòng kiểm tra lại số và thử lại.'))
         return
       }
+      textSaved(accountNo, holder)
       setSaved(true)
       // ⚠️ THE ACCOUNT FIELD IS CLEARED ON SUCCESS, not left populated. It is write-only by design,
       // and leaving it on screen after saving quietly undoes that.

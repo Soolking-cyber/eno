@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Field, FieldControl, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field'
+import { textSaved } from '@/lib/concierge/typed-text'
 import { HANDLE_RE } from '@/lib/handle-format'
 import { storefrontSubdomainLabel } from '@/lib/storefront-host'
 // ⚠️ THE HOST IS PER-EDITION AND MUST NEVER BE TYPED OUT. One codebase is deployed twice, so a
@@ -87,6 +88,7 @@ export function HandleEditor({ target, initial, shareUrl, label }: { target: 'pr
         return
       }
       // A shop's claim answers with its new link; a person's does not, and falls back to the path.
+      textSaved(value)
       setCurrent(d.handle); setValue(d.handle); setLink(typeof d.url === 'string' ? d.url : null); setState('idle')
     } catch {
       setError(tr('Something went wrong — try again.', 'Có lỗi xảy ra — thử lại nhé.'))

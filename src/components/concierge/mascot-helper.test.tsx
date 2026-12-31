@@ -353,7 +353,7 @@ describe('"Search" in its bubble: the bird asks, hears and searches (mascot-sear
     await press()
     fireEvent.click(button('Products'))
     expect(at.push).toHaveBeenLastCalledWith('/?type=sell')
-    expect(said()).toBe('Here is what I found for Products.')
+    expect(said()).toBe('I searched for Products.') // ⛔ not counted: no "found"
     fireEvent.click(button('Search again'))
     const field = document.createElement('input')
     field.id = 'header-search-input'
@@ -367,6 +367,18 @@ describe('"Search" in its bubble: the bird asks, hears and searches (mascot-sear
     expect(asked.at(-1)!.body.text).toBe('rooms in district 1')
     expect(said()).toBe('Here is what I found for Rentals, District 1.')
     expect(giveTyped('again')).toBe(false) // one sentence; the next search is the person's own
+  })
+  it('⛔ a word eno.vn may not say is not echoed, while it searches nor when the rules do not answer', async () => {
+    await press()
+    fireEvent.click(button('Say it'))
+    let fail: (e: Error) => void = () => {}
+    vi.stubGlobal('fetch', () => new Promise((_, no) => { fail = no }))
+    await answers({ words: 'visa extension' })
+    expect(said()).toBe('Searching…')
+    await act(async () => { fail(new Error('offline')) })
+    await pass(0)
+    expect(said()).toBe('Search results')
+    expect(at.push).toHaveBeenCalledWith('/?q=visa+extension') // the search is still the person's own
   })
   it('nothing there and nothing wider: the three shelves again', async () => {
     reply = { ...home, total: 0 }

@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { Field, FieldControl, FieldDescription, FieldError } from '@/components/ui/field'
+import { textSaved } from '@/lib/concierge/typed-text'
 import { compressImageFile, isUnsupportedPhoto, unsupportedPhotoCopy } from '@/lib/normalize-image'
 import { Avatar } from '@/components/ui/avatar'
 
@@ -80,6 +81,7 @@ export function ProfileEditor({ profile, onSaved }: { profile: Profile; onSaved:
         }
         return
       }
+      textSaved(name, phone)
       setSaved(true); onSaved()
     } catch { setError(tr('Could not save. Try again.', 'Không lưu được. Thử lại.')) } finally { setSaving(false) }
   }

@@ -378,11 +378,23 @@ const BUYING_FROM = 300_000_000
 
 /**
  * ⛔ WHAT SOMEBODY DOES NOT WANT SETS NO FILTER ("not in district 1", "không muốn thuê"): the search cannot leave a thing out, so it is
- * let go up to the end of its clause, and the mascot names only what is left. First the smallest piece: the one place, the one quality.
+ * let go, and the mascot names only what is left. ⛔ Only its own thing goes: the place, the price and the rooms said after it stay
+ * ("without furniture in district 7 under 10 million"). First the smallest piece: the one quality.
  */
-const NOT_THERE = new RegExp(`(^|${EDGE})(?:but not in|not in|not|except(?: for)?|anywhere but|everywhere but|outside(?: of)?|trừ|ngoại trừ|không ở|không phải|ngoài)\\s+(?:in\\s+|ở\\s+)?(?:quận|district|q\\.?|d)\\s?\\d{1,2}(?![\\p{L}\\p{N}])`, 'giu')
 const NOT_SO = new RegExp(`(^|${EDGE})(?:(?:not|non|semi|partly|partially|part)[\\s-]*(?:too |so |very |fully )?(?:furnished|native(?: speakers?)?|cheap|expensive|new|used)|(?:không|chưa)(?: có| cần| quá)? (?:nội thất|rẻ|đắt|mới|bản ngữ))(?![\\p{L}\\p{M}])`, 'giu')
-const NOT_WANTED = new RegExp(`(^|${EDGE})(?:(?:i |we )?(?:don'?t|do not|does not|doesn'?t) (?:want|need|like)|not(?! (?:more|less|over|under|above|below|sure|only|far|too)(?![\\p{L}]))|no(?= [\\p{L}])(?! (?:more|less)(?![\\p{L}]))|without|except(?: for)?|excluding|other than|instead of|rather than|(?:anywhere|everywhere|anything) but|(?:tôi |mình )?không (?:muốn|phải|cần|thích|thuê|mua|ở)|ngoại trừ|trừ|đừng)(?![\\p{L}\\p{M}]).*?(?=$|[,;]|\\.\\s| but | nhưng | mà | chỉ |(?: i| we) (?:want|need)| (?:tôi|mình) (?:muốn|cần))`, 'giu')
+const NOT_WANTED = new RegExp(`(^|${EDGE})((?:but )?(?:(?:i |we )?(?:don'?t|do not|does not|doesn'?t) (?:want|need|like)|not(?! (?:more|less|over|under|above|below|sure|only|far|too)(?![\\p{L}]))|no(?= [\\p{L}])(?! (?:more|less)(?![\\p{L}]))|without|except(?: for)?|excluding|other than|instead of|rather than|outside(?: of)?|(?:anywhere|everywhere|anything) but|(?:tôi |mình )?không (?:muốn|phải|cần|thích|thuê|mua|ở|có)|khong (?:muon|can|co)|ngoại trừ|trừ|ngoài(?= (?:quận|q\\.?\\s?\\d))|đừng))(?![\\p{L}\\p{M}])`, 'iu')
+/** Where the clause of what is not wanted ends, whatever it was about. */
+const CLAUSE_END = /$|[,;]|\.\s| but | nhưng | mà | chỉ |(?: i| we) (?:want|need)| (?:tôi|mình) (?:muốn|cần)/iu
+/** What a sentence says next: a price, rooms, a place or another thing it should have. */
+const NEXT_PRICE = `\\s\\d+(?:[.,]\\d+)*\\s*${UNIT}(?![\\p{L}\\p{M}])|\\s(?:(?:for|at|and) )?(?:under|below|over|up to|less than|cheaper than|more than|max|for|from|between|about|around|dưới|duoi|trên|từ|tầm|khoảng|tối đa|không quá|giá)\\s+[$€]?\\d`
+const NEXT_THING = new RegExp(`${NEXT_PRICE}|\\s(?:with |có )?\\d+\\s*-?\\s*(?:bed|br|bdr|pn|phòng ngủ|phong ngu)|\\s(?:in|near|around|close to|ở|tại|gần)\\s|\\s(?:quận|quan|district)\\s?\\d|\\s[dq]\\.?\\s?\\d|\\s(?:with|có)\\s`, 'iu')
+/** The districts themselves are what is not wanted, one or a row of them: "not in district 1 or 3", "trừ quận 1", "don't want to live in d1". */
+const NO_DISTRICTS = /^(?:\s(?:to|live|living|stay|staying|be|being|rent|sống|thuê|mua|nhà))*(?:\s(?:in|near|around|at|ở|tại|gần)){0,2}\s(?:quận|quan|district|[dq])\.?\s?\d{1,2}(?:\s?(?:,|or|and|nor|hoặc|hay|và)\s?(?:(?:in|ở)\s)?(?:(?:quận|quan|district|[dq])\.?\s?)?\d{1,2}(?![\p{L}\p{M}\p{N}]|[.,]\d|\s?-?\s?(?:bed|phòng|pn|br|tr|mil|bil|ty|tỷ|tỉ|ng|k(?![\p{L}]))))*(?![\p{L}\p{N}])/iu
+/** Something that may be missing: only that thing goes. ⛔ Every other way of saying no lets go of ALL of its clause, a price too: a search that
+ *  is too wide is honest, one for what was refused is not. */
+const MAY_LACK = /(?:without|no|không (?:cần|có)|khong (?:can|co))$/iu
+/** The missing thing itself, its number included ("không cần 2 phòng ngủ"); a place is none. */
+const ITS_THING = /^\s(?!(?:in|near|around|at|ở|tại|gần)\s)(?:\d+\s)?\S+/iu
 const DEPOSIT = new RegExp(`(^|${EDGE})(?:(?:with |a )*${NUM}\\s*${UNIT}\\s+(?:deposit|tiền cọc|đặt cọc|cọc)|(?:deposit(?: of)?|tiền cọc|đặt cọc|cọc)\\s+${NUM}\\s*${UNIT})(?![\\p{L}\\p{M}])`, 'giu')
 /** "2-3 bedrooms": the shelf takes one number, and neither alone was said. */
 const SOME_BEDROOMS = /(^|[^\p{L}\p{N}.])[1-6]\s*(?:-|–|to|or|hoặc|hay|đến)\s*[1-6]\s*-?\s*(?:bed ?rooms?|beds?|br|bdr|pn|phòng ngủ|phong ngu)(?![\p{L}\p{N}])/giu
@@ -390,7 +402,16 @@ const DELIVERED = /(^|\s)(?:(?:with )?free (?:delivery|shipping|wifi|parking)|mi
 /** An amount that was not read as a price is no search word either ("500 usd", a second budget): no listing says it. "4k" is a television's. */
 const LEFT_OVER = new RegExp(`(^|${EDGE})(?:(?:under|over|from|to|about|around|dưới|trên|từ|đến|khoảng)\\s+)?(?:[$€]\\s?${NUM}|${NUM}\\s*(?:usd|\\$|€|euros?|dollars?|đô(?: la)?|triệu|trieu|tr|millions?|mil|tỷ|tỉ|billions?|nghìn|ngàn|thousand)|millions?|triệu)(?![\\p{L}\\p{M}\\p{N}])`, 'giu')
 function wanted(sentence: string): string {
-  const s = [NOT_THERE, NOT_SO, DEPOSIT, SOME_BEDROOMS, DELIVERED, NOT_WANTED].reduce((t, p) => t.replace(p, '$1 '), sentence)
+  // "don't want to pay more than 10 million" is a budget.
+  let s = sentence.replace(/(?:(?:don'?t|do not|doesn'?t) want to|can'?t|cannot|not) (?:pay|spend) (?:more than|over)(?= )|không (?:muốn |thể )?(?:trả|chi) (?:quá|hơn|trên)(?= )/giu, 'under')
+  s = [NOT_SO, DEPOSIT, SOME_BEDROOMS, DELIVERED].reduce((t, p) => t.replace(p, '$1 '), s)
+  for (let m = NOT_WANTED.exec(s); m; m = NOT_WANTED.exec(s)) {
+    const rest = s.slice(m.index + m[0].length), end = rest.search(CLAUSE_END), clause = rest.slice(0, end)
+    const districts = NO_DISTRICTS.exec(rest)?.[0].length
+    const own = MAY_LACK.test(m[2]) ? ITS_THING.exec(clause)?.[0].length : undefined
+    const next = own === undefined ? -1 : clause.slice(own).search(NEXT_THING)
+    s = `${s.slice(0, m.index + m[1].length)} ${rest.slice(districts ?? (next < 0 ? end : own! + next))}`
+  }
   return s.replace(/\s+/g, ' ').replace(/^[\s,;.]+/, '').trim()
 }
 
