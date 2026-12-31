@@ -67,7 +67,7 @@ export type GuideStream = {
 export type Guide = { stream: GuideStream; dispose: () => void }
 
 /**
- * Draw the guide in `el` (already sized) and wire its voice. Throws when the device cannot (no WebGL2 — three r186 needs it
+ * Draw the guide in `el` (already sized) and wire its voice. Throws when the device cannot (no WebGL2 — three r188 needs it
  * — no AudioWorklet, no Intl.Segmenter: TalkingHead's constructor makes one), or the model fails: the window then shows the
  * still portrait and plays the voice itself.
  */
@@ -127,6 +127,8 @@ export async function createGuide(el: HTMLElement, modelUrl: string, onLost: (wh
     step()
     // The model BEFORE the Start tap: showAvatar suspends and resumes the context, which must not undo the tap's unlock.
     // ⚠️ The shirt's blue is calibrated for TalkingHead's DEFAULT lights (make-shirt.mjs): keep them.
+    // three r188's ambient light also reflects (its migration guide, 187 → 188), so the shirt draws a little paler than it was
+    // calibrated on r186 (rendered side by side, 2026-12-31). Calibrate again before this renderer goes back on a page.
     await head.showAvatar({ url: modelUrl, body: 'F', avatarMood: 'happy' })
     step()
 

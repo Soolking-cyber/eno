@@ -23,7 +23,7 @@ eyelashes): https://static.makehumancommunity.org/assets/assetpacks.html. No att
 - **TalkingHead** 1.8.2 — Copyright (c) 2023-2024 Mika Suominen — https://github.com/met4citizen/TalkingHead
 - **HeadAudio** 1.0.0 (`/headaudio/headworklet-1.0.0.js` and `/headaudio/model-en-mixed-1.0.0.bin` are its files) —
   Copyright (c) 2025 Mika Suominen — https://github.com/met4citizen/HeadAudio
-- **three.js** 0.186.1 — Copyright © 2010-2026 three.js authors — https://github.com/mrdoob/three.js
+- **three.js** 0.188.0 — Copyright © 2010-2026 three.js authors — https://github.com/mrdoob/three.js
 
 Each is distributed under the MIT License:
 
