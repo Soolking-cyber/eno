@@ -3823,7 +3823,6 @@ export const UI_STRINGS: string[] = [
   "Searches and clicks",
   "Searching",
   "Searching all listings…",
-  "Searching for “{words}”…",
   "Searching…",
   "Seats",
   "Second-hand iPhone 17 prices today",

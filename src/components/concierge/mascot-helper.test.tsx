@@ -338,7 +338,7 @@ describe('"Search" in its bubble: the bird asks, hears and searches (mascot-sear
     await answers({ words: 'sofa' })
     await pass(0)
     expect(at.push).toHaveBeenLastCalledWith('/?q=sofa')
-    expect(said()).toBe('I searched for “sofa”.')
+    expect(said()).toBe('Search results')
     at.push.mockClear()
     reply = { ...home, href: '//evil.example/x' }
     fireEvent.click(button('Search again'))
@@ -423,7 +423,7 @@ describe('"Search" in its bubble: the bird asks, hears and searches (mascot-sear
     fireEvent.click(button('Search again')); fireEvent.click(button('Say it'))
     await answers({ words: 'my secret' })
     await pass(0)
-    expect(said()).toBe('I searched for “my secret”.')
+    expect(said()).toBe('Search results')
     expect([...at.tr].filter((s) => /secret|000/.test(s))).toEqual([])
   })
   it('⛔ the microphone closes with the bubble, the bird, a dialog, another page and a sign-in', async () => {
