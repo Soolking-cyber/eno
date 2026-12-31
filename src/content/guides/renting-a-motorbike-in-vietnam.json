@@ -1,12 +1,12 @@
 {
   "slug": "renting-a-motorbike-in-vietnam",
-  "title": "Motorbike rental Vietnam: prices, deposit, licence (2026)",
+  "title": "Motorbike rental Vietnam: prices, deposit, licence (2027)",
   "description": "Motorbike rental in Vietnam: dated prices for Hanoi, Da Nang and Ho Chi Minh City, plus deposits, passport practice, licence rules, fines and bike checks.",
-  "h1": "Scooter and motorbike rental in Vietnam: prices, deposits and what to check (2026)",
+  "h1": "Scooter and motorbike rental in Vietnam: prices, deposits and what to check (2027)",
   "eyebrow": "Getting around",
   "intro": "Yes, you can rent a motorbike in Vietnam, but riding it is legal only with a licence that covers the bike: a Vietnamese licence, or your home motorcycle licence plus a 1968-convention international driving permit. Motorbike rental in Vietnam costs less per day by the month. At one Saigon shop on 18 December 2026, a month cost about a third of 30 day rates. The usual deposit is a refundable cash sum or your passport, held until you return the bike.",
   "keyPoints": [
-    "On 18 December 2026, eno.vn's [Saigon motorbike page](/motorbike-rental-ho-chi-minh-city) put the middle half of all listed day prices at {{vnd:280000-550000}}, with a median of {{vnd:400000}}, and automatic scooters at {{vnd:2800000-7000000}} a month. The same day, [Saigon Motorcycles](https://saigonmotorcycles.com/rentals/) listed common city scooters at {{vnd:160000-300000}} a day and {{vnd:1500000-3500000}} a month.",
+    "On 29 December 2026, eno.vn's [Saigon motorbike page](/motorbike-rental-ho-chi-minh-city) put the middle half of all listed day prices at {{vnd:203000-450000}}, with a median of {{vnd:280000}}, and automatic scooters at {{vnd:2800000-7000000}} a month. On 18 December 2026, [Saigon Motorcycles](https://saigonmotorcycles.com/rentals/) listed common city scooters at {{vnd:160000-300000}} a day and {{vnd:1500000-3500000}} a month.",
     "Guides from December 2025 put a standard scooter in Hanoi and Da Nang at about {{vnd:100000-150000}} a day. According to [Moto World Explorer](https://www.motoworldexplorer.com/2026/11/da-nang-motorbike-rental-2026-prices.html), as of 28 November 2026, an automatic Honda Vision in Da Nang cost {{vnd:150000-200000}} a day and {{vnd:2500000-3000000}} a month.",
     "Renting by the month costs much less per day. On 18 December 2026, [Saigon Motorcycles](https://saigonmotorcycles.com/rentals/) listed a new Honda Airblade 125 at {{vnd:250000}} a day or {{vnd:2600000}} a month.",
     "The usual deposit is cash or your passport. According to [Motorbike Tour Expert](https://motorbiketourexpert.com/useful-blog/motorbike-rental-da-nang), as of December 2025, a refundable scooter deposit is usually {{vnd:1000000-3000000}}. [Saigon Motorcycles](https://saigonmotorcycles.com/rentals/) asked {{vnd:2000000}} for its city scooters on 18 December 2026.",
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 18 December 2026, a common automatic scooter in Saigon cost {{vnd:160000-300000}} a day at [Saigon Motorcycles](https://saigonmotorcycles.com/rentals/), according to its own price page. A month cost {{vnd:1500000-3500000}} there. On the same day, the [Saigon motorbike listings on eno.vn](/motorbike-rental-ho-chi-minh-city) put automatic scooters at {{vnd:100000-700000}} a day and {{vnd:2800000-7000000}} a month, according to the page's own summary. In guides dated December 2025, a standard scooter cost about {{vnd:100000-150000}} a day in Hanoi and Da Nang. A Da Nang guide dated 28 November 2026 gave higher day rates and the first monthly prices for that city."
+          "text": "On 18 December 2026, a common automatic scooter in Saigon cost {{vnd:160000-300000}} a day at [Saigon Motorcycles](https://saigonmotorcycles.com/rentals/), according to its own price page. A month cost {{vnd:1500000-3500000}} there. On 29 December 2026, the [Saigon motorbike listings on eno.vn](/motorbike-rental-ho-chi-minh-city) put the middle half of automatic scooter day prices at {{vnd:230000-425000}}, and monthly prices at {{vnd:2800000-7000000}}, according to the page's own summary. In guides dated December 2025, a standard scooter cost about {{vnd:100000-150000}} a day in Hanoi and Da Nang. A Da Nang guide dated 28 November 2026 gave higher day rates and the first monthly prices for that city."
         },
         {
           "type": "table",
@@ -34,9 +34,9 @@
           "rows": [
             [
               "Saigon",
-              "{{vnd:160000-300000}} a day, {{vnd:1500000-3500000}} a month ([Saigon Motorcycles](https://saigonmotorcycles.com/rentals/)); {{vnd:100000-700000}} a day, {{vnd:2800000-7000000}} a month ([eno.vn listings](/motorbike-rental-ho-chi-minh-city))",
+              "{{vnd:160000-300000}} a day, {{vnd:1500000-3500000}} a month ([Saigon Motorcycles](https://saigonmotorcycles.com/rentals/)); {{vnd:230000-425000}} a day for the middle half, {{vnd:2800000-7000000}} a month ([eno.vn listings](/motorbike-rental-ho-chi-minh-city))",
               "Honda Wave: {{vnd:170000}} a day, {{vnd:1600000}} a month ([Saigon Motorcycles](https://saigonmotorcycles.com/rentals/))",
-              "Honda XR150: {{vnd:650000}} a day, {{vnd:11730000}} a month ([Saigon Motorcycles](https://saigonmotorcycles.com/rentals/)); {{vnd:6000000}} a month ([eno.vn listings](/motorbike-rental-ho-chi-minh-city))"
+              "Honda XR150: {{vnd:650000}} a day, {{vnd:11710000}} a month ([Saigon Motorcycles](https://saigonmotorcycles.com/rentals/)); {{vnd:6000000}} a month ([eno.vn listings](/motorbike-rental-ho-chi-minh-city))"
             ],
             [
               "Hanoi",
@@ -106,8 +106,8 @@
               "Saigon",
               "Honda XR150 (manual)",
               "{{vnd:650000}}",
-              "{{vnd:4560000}} a week, {{vnd:11730000}} a month",
-              "[Saigon Motorcycles](https://saigonmotorcycles.com/rentals/), read 18 December 2026"
+              "{{vnd:4550000}} a week, {{vnd:11710000}} a month",
+              "[Saigon Motorcycles](https://saigonmotorcycles.com/rentals/), read 31 December 2026"
             ],
             [
               "Saigon",
@@ -384,11 +384,11 @@
         },
         {
           "type": "p",
-          "text": "[Báo Công lý reported on 22 October 2026](https://congly.vn/ha-noi-hoan-thien-va-mo-rong-vung-phat-thai-thap-544266.html) that a low-emission zone pilot runs in Hoan Kiem ward from 1 July 2026. The pilot is due to end on 31 December 2026. It covers the Old Quarter and the area around Hoan Kiem Lake, with motorbikes and cars kept out of the lakeside area from Friday evening to Sunday. In its report of 22 October 2026, Báo Công lý said formal fines had not yet been applied."
+          "text": "Hanoi's low-emission zone pilot entered its second phase on 1 January 2027 and runs to 31 December 2027 in parts of Hoan Kiem and Cua Nam wards, [according to Dân trí](https://dantri.com.vn/thoi-su/csgt-thong-bao-cap-phep-phuong-tien-vao-vung-phat-thai-thap-mo-rong-20261230162946454.htm) on 30 December 2026. In Area 1, the core around Hoan Kiem Lake that takes in part of the Old Quarter, all road vehicles, motorbikes included, are barred from 7pm to midnight every Friday, Saturday and Sunday. The first phase started on 1 July 2026, and [Báo Công lý reported on 22 October 2026](https://congly.vn/ha-noi-hoan-thien-va-mo-rong-vung-phat-thai-thap-544266.html) that formal fines had not yet been applied."
         },
         {
           "type": "p",
-          "text": "The plan [reported by Dân trí on 30 May 2026](https://dantri.com.vn/thoi-su/ha-noi-doi-phuong-an-du-kien-chua-cam-xe-may-xang-o-vung-loi-hoan-kiem-20260530140808961.htm) proposed barring all road vehicles from a core area of about 0.5 km² from 7pm to midnight on Fridays, Saturdays and Sundays. Wider phases were planned for 2027 and for 2028-2029."
+          "text": "Area 1 covers about 0.45 km², according to Dân trí. The zone is planned to widen to the whole area inside Ring Road 1 in 2028 and 2029, [according to Soha](https://soha.vn/ha-noi-mo-rong-vung-phat-thai-thap-tu-ngay-1-1-2027-198261229141544664.htm)."
         },
         {
           "type": "callout",
@@ -425,7 +425,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Motorbike rental in Ho Chi Minh City had the most published monthly prices of the three cities, and shops there rent to people staying for months. On 18 December 2026, [Saigon Motorcycles](https://saigonmotorcycles.com/rentals/) listed common city scooters at {{vnd:160000-300000}} a day and {{vnd:1500000-3500000}} a month. Older versions of a model cost less: it charged {{vnd:160000}} a day for a Nouvo 4 and {{vnd:220000}} for a Nouvo 6. The same day, [eno.vn's Saigon motorbike page](/motorbike-rental-ho-chi-minh-city) put automatic scooters at {{vnd:2800000-7000000}} a month, in a summary updated on 3 December 2026."
+          "text": "Motorbike rental in Ho Chi Minh City had the most published monthly prices of the three cities, and shops there rent to people staying for months. On 18 December 2026, [Saigon Motorcycles](https://saigonmotorcycles.com/rentals/) listed common city scooters at {{vnd:160000-300000}} a day and {{vnd:1500000-3500000}} a month. Older versions of a model cost less: it charged {{vnd:160000}} a day for a Nouvo 4 and {{vnd:220000}} for a Nouvo 6. On 29 December 2026, [eno.vn's Saigon motorbike page](/motorbike-rental-ho-chi-minh-city) put automatic scooters at {{vnd:2800000-7000000}} a month."
         },
         {
           "type": "p",
@@ -464,7 +464,7 @@
     },
     {
       "q": "How much to rent a scooter in Vietnam?",
-      "a": "Scooter rental prices in Vietnam depend on the city, the model and how long you rent for. Shop price pages and eno.vn listings for Saigon were read on 18 December 2026. At one Saigon shop, Saigon Motorcycles, a month cost about a third of 30 day rates. Da Nang had the lowest day rates in guides dated December 2025. The price table in the costs section above gives day and month figures by city and bike type, each with its source."
+      "a": "Scooter rental prices in Vietnam depend on the city, the model and how long you rent for. Shop price pages and eno.vn listings for Saigon were read on 18 and 29 December 2026. At one Saigon shop, Saigon Motorcycles, a month cost about a third of 30 day rates. Da Nang had the lowest day rates in guides dated December 2025. The price table in the costs section above gives day and month figures by city and bike type, each with its source."
     },
     {
       "q": "How much is the deposit to rent a motorbike in Vietnam?",
@@ -488,7 +488,7 @@
     },
     {
       "q": "Can I ride a scooter in Hanoi's Old Quarter at the weekend?",
-      "a": "Since 1 July 2026, a low-emission zone pilot in Hanoi's Hoan Kiem ward has kept motorbikes and cars out of the lakeside area from Friday evening to Sunday. The pilot is due to end on 31 December 2026. Reports differ on exactly which vehicles and hours are covered. Follow the signs at the zone's checkpoints, and ask the rental shop before you ride into the Old Quarter at the weekend."
+      "a": "Not in the core area on Friday, Saturday and Sunday evenings, unless the vehicle is permitted. Since 1 January 2027, all road vehicles, motorbikes included, are barred from Area 1 of Hanoi's low-emission zone, which takes in part of the Old Quarter, from 7pm to midnight every Friday, Saturday and Sunday. Follow the signs at the zone's boundary, and ask the rental shop where it starts before you ride in."
     }
   ],
   "sources": [
@@ -548,9 +548,14 @@
       "url": "https://congly.vn/ha-noi-hoan-thien-va-mo-rong-vung-phat-thai-thap-544266.html"
     },
     {
-      "title": "Hà Nội đổi phương án, dự kiến chưa cấm xe máy xăng ở vùng lõi Hoàn Kiếm",
+      "title": "CSGT thông báo cấp phép phương tiện vào vùng phát thải thấp mở rộng",
       "publisher": "Dân trí",
-      "url": "https://dantri.com.vn/thoi-su/ha-noi-doi-phuong-an-du-kien-chua-cam-xe-may-xang-o-vung-loi-hoan-kiem-20260530140808961.htm"
+      "url": "https://dantri.com.vn/thoi-su/csgt-thong-bao-cap-phep-phuong-tien-vao-vung-phat-thai-thap-mo-rong-20261230162946454.htm"
+    },
+    {
+      "title": "Hà Nội mở rộng vùng phát thải thấp từ ngày 1/1/2027",
+      "publisher": "Soha",
+      "url": "https://soha.vn/ha-noi-mo-rong-vung-phat-thai-thap-tu-ngay-1-1-2027-198261229141544664.htm"
     }
   ],
   "related": [
@@ -560,7 +565,7 @@
     "hanoi-vs-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-18",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "2094e29360898ccca47f9cd3117dc8be88c57a5c4f35bf08c3e53c9987e1866f",

@@ -387,14 +387,14 @@
             ],
             [
               "VNeID",
-              "Miễn phí từ ngày 1 tháng 4 năm 2026 đến ngày 31 tháng 12 năm 2026",
-              "[Người Quan Sát](https://nguoiquansat.vn/tin-vui-hang-trieu-nguoi-dan-duoc-mien-phi-lam-thu-tuc-nay-den-het-nam-2026-293940.html)"
+              "Chỉ còn miễn đến ngày 28 tháng 2 năm 2027, với tài khoản mức 2 đã liên kết năm mục. Chính sách miễn chung đã kết thúc ngày 31 tháng 12 năm 2026",
+              "[Tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/mien-giam-nhieu-khoan-phi-le-phi-cho-cong-dan-so)"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Lệ phí sau ngày 31 tháng 12 năm 2026 chưa được công bố trong các nguồn đã đọc cho hướng dẫn này. Hãy hỏi công an phường, hoặc kiểm tra trên VNeID trước khi nộp."
+          "text": "Tính đến ngày 31 tháng 12 năm 2026, chúng tôi không tìm thấy thông tin kéo dài chính sách miễn chung trên VNeID. Chính sách miễn hẹp hơn yêu cầu VNeID có giấy khai sinh, tài khoản ngân hàng hoặc ví điện tử, tài khoản an sinh xã hội, số điện thoại di động và sổ sức khỏe điện tử, theo [tỉnh Hà Tĩnh](https://hatinh.gov.vn/vi/bai-viet/mien-giam-nhieu-khoan-phi-le-phi-cho-cong-dan-so). Hãy kiểm tra số tiền trên màn hình trước khi nộp."
         },
         {
           "type": "h3",
@@ -416,7 +416,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Từ ngày 1 tháng 1 năm 2026, chủ nhà là cá nhân có tổng doanh thu cho thuê bất động sản từ {{vnd:1000000000}} một năm trở xuống không phải nộp thuế GTGT và thuế thu nhập cá nhân trên khoản đó. Đó là quy định của Nghị định 141/2026/ND-CP, ban hành ngày 29 tháng 4 năm 2026, sửa đổi Nghị định 68/2026/ND-CP, theo [Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm), tính đến tháng 5 năm 2026. Ngưỡng trước đó là {{vnd:500000000}} một năm, theo cùng nguồn."
+          "text": "Từ ngày 1 tháng 1 năm 2026, chủ nhà là cá nhân có tổng doanh thu cho thuê bất động sản từ {{vnd:1000000000}} một năm trở xuống không phải nộp thuế GTGT và thuế thu nhập cá nhân trên khoản đó. Đó là quy định của Nghị định 141/2026/ND-CP, ban hành ngày 29 tháng 4 năm 2026, sửa đổi Nghị định 68/2026/ND-CP, theo [Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm), tính đến tháng 5 năm 2026. Ngưỡng trước đó là {{vnd:500000000}} một năm, theo cùng nguồn. Với năm 2026 và 2027, thuế thu nhập cá nhân trên phần tiền thuê vượt mức đó được giảm 30% cho cá nhân cư trú thuế khi doanh thu cả năm không quá {{vnd:10000000000}}, theo [Nghị định 398/2026/NĐ-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm). Chủ nhà cho thuê thuộc diện được giảm, theo [Tạp chí Kinh tế - Tài chính](https://thuehaiquan.tapchikinhtetaichinh.vn/doanh-thu-cho-thue-nha-bao-nhieu-thi-phai-nop-thue-176236.html), tháng 12 năm 2026."
         },
         {
           "type": "table",
@@ -437,8 +437,8 @@
             [
               "Trên {{vnd:1000000000}}",
               "5% trên toàn bộ doanh thu",
-              "5% trên phần doanh thu vượt {{vnd:1000000000}}",
-              "[Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm)"
+              "5% trên phần doanh thu vượt {{vnd:1000000000}}, giảm 30% trong năm 2026 và 2027 nếu doanh thu cả năm không quá {{vnd:10000000000}}",
+              "[Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm), [Nghị định 398/2026/NĐ-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm)"
             ]
           ]
         },
@@ -534,15 +534,15 @@
       "a": "Câu trả lời phụ thuộc vào hợp đồng thuê ghi gì về việc rời đi sớm. Luật Nhà ở chỉ cho phép bên thuê chấm dứt hợp đồng sớm nếu chủ nhà không sửa chữa hư hỏng nặng, tăng giá thuê không hợp lý, hoặc bên thứ ba hạn chế việc sử dụng nhà của bên thuê. Rời đi vì lý do khác thường là vi phạm, nên điều khoản tiền cọc trong hợp đồng quyết định. Nếu hợp đồng không nói gì, hãy hỏi luật sư hoặc Ủy ban nhân dân phường."
     },
     {
-      "q": "Luật Nhà ở nào áp dụng cho hợp đồng thuê ký vào tháng 12 năm 2026?",
-      "a": "Hợp đồng thuê ký vào tháng 12 năm 2026 thuộc Luật Nhà ở 2023, Luật 27/2023/QH15, có hiệu lực từ ngày 1 tháng 8 năm 2024. Quốc hội đã thông qua Luật Nhà ở 56/2026/QH16 vào ngày 21 tháng 11 năm 2026. Theo LuatVietnam, luật này có hiệu lực từ ngày 1 tháng 7 năm 2027 và thay thế luật năm 2023. Hãy kiểm tra văn bản mới trước khi ký hoặc gia hạn hợp đồng thuê sau ngày đó."
+      "q": "Luật Nhà ở nào áp dụng cho hợp đồng thuê ký vào đầu năm 2027?",
+      "a": "Hợp đồng thuê ký trước ngày 1 tháng 7 năm 2027 thuộc Luật Nhà ở 2023, Luật 27/2023/QH15, có hiệu lực từ ngày 1 tháng 8 năm 2024. Quốc hội đã thông qua Luật Nhà ở 56/2026/QH16 vào ngày 21 tháng 11 năm 2026. Theo LuatVietnam, luật này có hiệu lực từ ngày 1 tháng 7 năm 2027 và thay thế luật năm 2023. Hãy kiểm tra văn bản mới trước khi ký hoặc gia hạn hợp đồng thuê sau ngày đó."
     },
     {
       "q": "Ai phải đăng ký địa chỉ phòng trọ với công an phường ở Việt Nam?",
       "a": "Theo Điều 27 đạo luật về nơi ở năm 2020, người thuê đăng ký địa chỉ phòng thuê khi ở đó từ 30 ngày trở lên, ngoài xã hoặc phường nơi mình đăng ký ở cố định. Người thuê nộp mẫu CT01 cùng hợp đồng thuê tại công an xã hoặc phường nơi có phòng, hoặc nộp trực tuyến qua Cổng Dịch vụ công quốc gia hoặc VNeID. Kết quả có trong 3 ngày làm việc, và việc đăng ký có thời hạn tối đa 2 năm."
     },
     {
-      "q": "Tôi cho thuê hai phòng trong nhà mình. Năm 2026 tôi có phải nộp thuế trên tiền thuê không?",
+      "q": "Tôi cho thuê hai phòng trong nhà mình. Năm 2027 tôi có phải nộp thuế trên tiền thuê không?",
       "a": "Theo Nghị định 141/2026/ND-CP, chủ nhà là cá nhân có tổng doanh thu cho thuê bất động sản trong năm bằng hoặc thấp hơn ngưỡng nêu ở phần thuế phía trên không phải nộp thuế GTGT và thuế thu nhập cá nhân, từ ngày 1 tháng 1 năm 2026. Theo einvoice, tính đến tháng 6 năm 2026, chủ nhà đó vẫn phải kê khai doanh thu cho thuê trên mẫu 01/BĐS, một hoặc hai lần mỗi năm. Cơ quan thuế địa phương có tiếng nói cuối cùng về trường hợp riêng của chủ nhà."
     }
   ],
@@ -641,6 +641,21 @@
       "title": "Rental deposits in Vietnam",
       "publisher": "eno.vn",
       "url": "https://eno.vn/rental-deposit-vietnam"
+    },
+    {
+      "title": "Miễn, giảm nhiều khoản phí, lệ phí cho công dân số",
+      "publisher": "Tỉnh Hà Tĩnh",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/mien-giam-nhieu-khoan-phi-le-phi-cho-cong-dan-so"
+    },
+    {
+      "title": "Nghị định 398/2026/NĐ-CP về giảm thuế thu nhập",
+      "publisher": "Cổng thông tin chính sách của Chính phủ",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm"
+    },
+    {
+      "title": "Doanh thu cho thuê nhà bao nhiêu thì phải nộp thuế?",
+      "publisher": "Tạp chí Kinh tế - Tài chính",
+      "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/doanh-thu-cho-thue-nha-bao-nhieu-thi-phai-nop-thue-176236.html"
     }
   ],
   "related": [
@@ -649,7 +664,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-14",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "716bf0d0bb1e987fe409dd1d6daf6b6c211071dc3fcf34581d336ec54d1493c6",

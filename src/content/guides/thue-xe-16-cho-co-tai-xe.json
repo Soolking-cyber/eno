@@ -7,7 +7,7 @@
   "intro": "Xe 16 chỗ có tài xế chở được khoảng 8 đến 12 người cùng đủ hành lý, xe 7 chỗ khoảng 4 đến 6 người, theo trang của các đơn vị cho thuê xe ở TP.HCM đọc ngày 13 tháng 12 năm 2026. Giá đã gồm tài xế và nhiên liệu, thường cả phí cầu đường. Phí đỗ xe, VAT, chi phí ăn nghỉ qua đêm của tài xế và giờ muộn thường tính thêm. Trước khi đặt cọc, hãy kiểm tra xe có được cấp phép chở khách thu tiền không. Bạn sẽ nhận ra qua biển số vàng và phù hiệu XE HỢP ĐỒNG (xe hợp đồng).",
   "keyPoints": [
     "Số người quyết định loại xe. Xe 7 chỗ hợp với khoảng 4–6 người, hành lý vừa phải. Xe 16 chỗ hợp với khoảng 8–12 người mang nhiều hành lý, hoặc nhiều người hơn nếu chỉ mang túi nhẹ, theo [Xe24h](https://xe24h.net/thue-xe-16-cho-di-san-bay/) (tháng 9 năm 2026).",
-    "Với xe Ford Transit 16 chỗ, [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) niêm yết {{vnd:800000}} cho chuyến đón sân bay Tân Sơn Nhất và {{vnd:1940000}} cho một ngày 8 giờ trong thành phố. Đây là giá tháng 11 năm 2026 của đơn vị này.",
+    "Với xe Ford Transit 16 chỗ, [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) niêm yết {{vnd:800000}} cho chuyến đón sân bay Tân Sơn Nhất và {{vnd:1940000}} cho một ngày 10 giờ trong thành phố. Đây là giá tháng 12 năm 2026 của đơn vị này.",
     "Với xe 7 chỗ, bảng giá tháng 12 năm 2026 của [Thuê Xe Đi Tỉnh](https://thuexeditinh.vn/thue-xe-7-cho/) ghi {{vnd:1400000-1600000}} cho một ngày trong thành phố và {{vnd:1800000-2000000}} cho chuyến đi Vũng Tàu trong ngày.",
     "Nhiên liệu và tài xế đã nằm trong mọi bảng giá được trích ở đây. Phí đỗ xe, phà, vé tham quan, VAT, giờ muộn cùng bữa ăn và chỗ ngủ của tài xế khi đi qua đêm thường tính thêm.",
     "Xe được phép chở khách thu tiền có biển số nền vàng và phù hiệu XE HỢP ĐỒNG dán trên kính chắn gió. Khi từ 8 hành khách trở lên thuê nguyên xe, phải ký hợp đồng bằng văn bản trước chuyến đi ([Nghị định 158/2024/ND-CP, Điều 7](https://luatvietnam.vn/giao-thong/kinh-doanh-van-tai-hanh-khach-theo-hop-dong-863-100554-article.html))."
@@ -73,7 +73,7 @@
         },
         {
           "type": "p",
-          "text": "Cả hai đều là xe 16 chỗ, và các đơn vị tính giá Solati cao hơn. Trong bảng giá tháng 11 năm 2026, [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) tính cho Solati cao hơn Transit khoảng {{vnd:250000}} mỗi chuyến trên hầu hết các tuyến. Hãy hỏi đơn vị cho thuê về mẫu xe và năm sản xuất, vì cả hai đều được ghi trong hợp đồng."
+          "text": "Cả hai đều là xe 16 chỗ, và các đơn vị tính giá Solati cao hơn. Trong bảng giá tháng 12 năm 2026, [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) tính cho Solati cao hơn Transit khoảng {{vnd:250000}} mỗi chuyến trên hầu hết các tuyến. Hãy hỏi đơn vị cho thuê về mẫu xe và năm sản xuất, vì cả hai đều được ghi trong hợp đồng."
         },
         {
           "type": "callout",
@@ -89,18 +89,18 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Từ TP.HCM, xe 16 chỗ có tài xế giá {{vnd:800000-1000000}} cho chuyến đón sân bay và {{vnd:1800000-2190000}} cho một ngày 8 giờ trong thành phố. Các con số này lấy từ bảng giá đọc ngày 13 tháng 12 năm 2026. Các chuyến đi tỉnh được tính theo tuyến và số ngày, nên Vũng Tàu và Đà Lạt mỗi nơi có dòng giá riêng."
+          "text": "Từ TP.HCM, xe 16 chỗ có tài xế giá {{vnd:800000-1000000}} cho chuyến đón sân bay và {{vnd:1800000-2190000}} cho một ngày 8 đến 10 giờ trong thành phố. Các con số này lấy từ bảng giá đọc ngày 31 tháng 12 năm 2026. Các chuyến đi tỉnh được tính theo tuyến và số ngày, nên Vũng Tàu và Đà Lạt mỗi nơi có dòng giá riêng."
         },
         {
           "type": "p",
-          "text": "Theo [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/), bảng giá được cập nhật vào tháng 11 năm 2026 và tính theo giá dầu diesel {{vnd:25000}} một lít. Theo [Thuê Xe Giá Rẻ Sài Gòn](https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html), bảng giá được đăng ngày 6 tháng 1 năm 2026. Trang đi Đà Lạt của [Xe Thiên Phương](https://www.xethienphuong.vn/thue-xe-tphcm/thue-xe-16-cho-tphcm/thue-xe-16-cho-di-da-lat) không ghi ngày, và các con số của chính trang này lệch nhau giữa các phần, nên hãy xem đó là một khoảng giá."
+          "text": "Theo [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/), bảng giá được cập nhật vào tháng 12 năm 2026 và tính theo giá dầu diesel {{vnd:25000}} một lít. Theo [Thuê Xe Giá Rẻ Sài Gòn](https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html), bảng giá được đăng ngày 6 tháng 1 năm 2026. Trang đi Đà Lạt của [Xe Thiên Phương](https://www.xethienphuong.vn/thue-xe-tphcm/thue-xe-16-cho-tphcm/thue-xe-16-cho-di-da-lat) không ghi ngày, và các con số của chính trang này lệch nhau giữa các phần, nên hãy xem đó là một khoảng giá."
         },
         {
           "type": "table",
-          "caption": "Xe 16 chỗ có tài xế, từ TP.HCM, theo giá từng đơn vị đăng (đọc ngày 13 tháng 12 năm 2026)",
+          "caption": "Xe 16 chỗ có tài xế, từ TP.HCM, theo giá từng đơn vị đăng (đọc ngày 31 tháng 12 năm 2026)",
           "headers": [
             "Chuyến đi",
-            "Haloca Travel (tháng 11/2026), Transit / Solati",
+            "Haloca Travel (tháng 12/2026), Transit / Solati",
             "Thuê Xe Giá Rẻ Sài Gòn (tháng 1/2026), Transit",
             "Đơn vị khác"
           ],
@@ -112,15 +112,15 @@
               "—"
             ],
             [
-              "Trong thành phố, nửa ngày (4 giờ)",
-              "{{vnd:1580000}} / {{vnd:1680000}} (40 km)",
-              "{{vnd:1500000}} (50 km)",
+              "Trong thành phố, nửa ngày",
+              "{{vnd:1580000}} / {{vnd:1680000}} (5 giờ, 50 km)",
+              "{{vnd:1500000}} (4 giờ, 50 km)",
               "—"
             ],
             [
-              "Trong thành phố, cả ngày (8 giờ)",
-              "{{vnd:1940000}} / {{vnd:2190000}} (80 km)",
-              "{{vnd:1800000}} (100 km)",
+              "Trong thành phố, cả ngày",
+              "{{vnd:1940000}} / {{vnd:2190000}} (10 giờ, 100 km)",
+              "{{vnd:1800000}} (8 giờ, 100 km)",
               "—"
             ],
             [
@@ -286,9 +286,9 @@
             ],
             [
               "VAT",
-              "Thêm 8%",
+              "Tính thêm. Trang ghi 8%, nhưng mức thuế là [10% từ ngày 1 tháng 1 năm 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html)",
               "Tính thêm theo ghi chú giá (phần hỏi đáp của họ lại nói ngược lại)",
-              "Thêm 8% hoặc 10%",
+              "Tính thêm. Trang ghi 8% hoặc 10%; mức thuế là [10% từ ngày 1 tháng 1 năm 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html)",
               "Thêm 10%"
             ]
           ]
@@ -326,7 +326,7 @@
             },
             {
               "title": "Tìm phù hiệu và dòng chữ trên xe",
-              "text": "Phù hiệu XE HỢP ĐỒNG nằm ở góc trên bên phải mặt trong kính chắn gió, bên dưới tem kiểm định. Dòng chữ XE HỢP ĐỒNG cũng phải được dán bằng chữ phản quang trên kính trước và kính sau ([Nghị định 158/2024, Điều 7](https://luatvietnam.vn/giao-thong/kinh-doanh-van-tai-hanh-khach-theo-hop-dong-863-100554-article.html))."
+              "text": "Phù hiệu XE HỢP ĐỒNG nằm ở góc trên bên phải mặt trong kính chắn gió, và từ ngày 1 tháng 1 năm 2027 ô tô không còn phải dán [tem kiểm định](https://suckhoedoisong.vn/tu-1-1-2027-bo-tem-dang-kiem-tren-kinh-lai-o-to-chu-xe-can-luu-y-gi-169261228102346752.htm) tại đó. Dòng chữ XE HỢP ĐỒNG cũng phải được dán bằng chữ phản quang trên kính trước và kính sau ([Nghị định 158/2024, Điều 7](https://luatvietnam.vn/giao-thong/kinh-doanh-van-tai-hanh-khach-theo-hop-dong-863-100554-article.html))."
             },
             {
               "title": "Ký hợp đồng trước chuyến đi",
@@ -375,7 +375,7 @@
               "[Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/)",
               "Xe 16 chỗ một ngày trong thành phố {{vnd:1940000}} (Transit)",
               "Nêu chi tiết phần đã gồm và phí giờ muộn",
-              "Tính thêm 8% VAT và chỗ ngủ của tài xế"
+              "Tính thêm VAT (10% từ năm 2027) và chỗ ngủ của tài xế"
             ],
             [
               "[Thuê Xe Giá Rẻ Sài Gòn](https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html)",
@@ -448,7 +448,7 @@
   "faqs": [
     {
       "q": "Thuê xe 16 chỗ có tài xế ở TP.HCM giá bao nhiêu?",
-      "a": "Giá xe 16 chỗ có tài xế ở TP.HCM phụ thuộc vào chuyến đi, mẫu xe và ngày đi. Hyundai Solati đắt hơn Ford Transit, và cuối tuần cùng ngày lễ giá cao hơn. Các đơn vị đăng giá riêng cho chuyến đón sân bay, một ngày 8 giờ trong thành phố, Vũng Tàu và Đà Lạt. Bảng giá trong hướng dẫn này cho thấy các mức giá đó, đọc ngày 13 tháng 12 năm 2026. Hãy luôn hỏi xem VAT, phí đỗ xe và bữa ăn của tài xế đã gồm chưa."
+      "a": "Giá xe 16 chỗ có tài xế ở TP.HCM phụ thuộc vào chuyến đi, mẫu xe và ngày đi. Hyundai Solati đắt hơn Ford Transit, và cuối tuần cùng ngày lễ giá cao hơn. Các đơn vị đăng giá riêng cho chuyến đón sân bay, một ngày trong thành phố, Vũng Tàu và Đà Lạt. Bảng giá trong hướng dẫn này cho thấy các mức giá đó, đọc ngày 31 tháng 12 năm 2026. Hãy luôn hỏi xem VAT, phí đỗ xe và bữa ăn của tài xế đã gồm chưa."
     },
     {
       "q": "Xe 16 chỗ chở được bao nhiêu người kèm hành lý?",
@@ -535,12 +535,22 @@
       "title": "Car rental in Ho Chi Minh City",
       "publisher": "eno.vn",
       "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
+    },
+    {
+      "title": "Từ 1/1/2027, bỏ tem đăng kiểm trên kính lái ô tô",
+      "publisher": "Sức khỏe & Đời sống",
+      "url": "https://suckhoedoisong.vn/tu-1-1-2027-bo-tem-dang-kiem-tren-kinh-lai-o-to-chu-xe-can-luu-y-gi-169261228102346752.htm"
     }
   ],
   "related": [
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-13",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "a796dc18569ae48b6e64c991e9079c24dc189c890b37fe38e8ec8f40ac93fa13",

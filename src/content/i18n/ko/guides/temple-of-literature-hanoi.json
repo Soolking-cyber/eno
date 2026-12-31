@@ -1,5 +1,5 @@
 {
- "source": "89e8a942b0baf83a",
+ "source": "3fadbe489c0c9e42",
  "strings": {
   "Vietnam Temple of Literature: Tickets, Hours and Tips": "베트남 문묘: 입장권, 운영 시간과 팁",
   "Temple of Literature in Hanoi: official day and night-tour ticket prices, opening hours, the route through its courtyards, dress rules and the quietest times.": "하노이 문묘: 공식 주간 및 야간 투어 입장권 가격, 운영 시간, 안뜰 관람 경로, 복장 규정, 가장 한적한 시간대.",
@@ -18,7 +18,7 @@
   "Hanoi, not Ho Chi Minh City": "하노이 (호찌민시 아님)",
   "The Temple of Literature is in Hanoi, not Ho Chi Minh City. If you are weighing up the two cities for a longer stay, start with [Vietnam cities compared](/guides/vietnam-cities-compared) or [Hanoi vs Ho Chi Minh City for teachers](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers).": "문묘는 호찌민시가 아니라 하노이에 있습니다. 장기 체류를 위해 두 도시를 놓고 고민 중이라면 [베트남 도시 비교](/guides/vietnam-cities-compared) 또는 [교사를 위한 하노이 대 호찌민시](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers)부터 보세요.",
   "How much are Temple of Literature tickets?": "문묘 입장권은 얼마인가요?",
-  "A standard day ticket costs {{vnd:70000}} and a priority ticket costs {{vnd:35000}}. Children under 16 get in free. These are the prices on the [official visitor information page](https://vanmieu.gov.vn/introduction/visitor-information) as of November 2026.": "주간 일반 입장권은 {{vnd:70000}}, 우대(할인) 입장권은 {{vnd:35000}}입니다. 16세 미만 어린이는 무료입니다. 이 가격은 2026년 11월 기준 [공식 방문객 안내 페이지](https://vanmieu.gov.vn/introduction/visitor-information)에 나와 있습니다.",
+  "A standard day ticket costs {{vnd:70000}} and a priority ticket costs {{vnd:35000}}. Children under 16 get in free. These are the prices on the [official visitor information page](https://vanmieu.gov.vn/introduction/visitor-information), read again on 31 December 2026, and no new price for 2027 had been published. Hanoi waived the standard ticket for one day only, 1 January 2027, according to [VnExpress](https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html).": "주간 일반 입장권은 {{vnd:70000}}, 우대(할인) 입장권은 {{vnd:35000}}입니다. 16세 미만 어린이는 무료입니다. 이 가격은 [공식 방문객 안내 페이지](https://vanmieu.gov.vn/introduction/visitor-information)에 나온 것으로, 2026년 12월 31일에 다시 확인했으며 2027년의 새 가격은 발표되지 않았습니다. [VnExpress](https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html)에 따르면 하노이는 2027년 1월 1일 단 하루 동안 일반 입장료를 면제했습니다.",
   "Temple of Literature day tickets, from vanmieu.gov.vn, checked 27 November 2026": "문묘 주간 입장권, vanmieu.gov.vn 기준, 2026년 11월 27일 확인",
   "Ticket": "입장권",
   "Price": "가격",
@@ -54,7 +54,7 @@
   "October to April": "10월부터 4월까지",
   "The most comfortable season; the days around Tet are busy": "가장 쾌적한 계절. 뗏 전후 며칠은 붐빔",
   "Tet closures": "뗏 연휴 휴관",
-  "Vietnam Tourism says the site closes on some public holidays, including several days around Tet. The official site publishes no holiday calendar. If you plan to go in late January or February, check vanmieu.gov.vn or ask your hotel first.": "Vietnam Tourism에 따르면 뗏 전후 며칠을 포함해 일부 공휴일에는 문묘가 문을 닫습니다. 공식 사이트에는 휴일 달력이 게시되어 있지 않습니다. 1월 말이나 2월에 방문할 계획이라면 먼저 vanmieu.gov.vn을 확인하거나 호텔에 문의하세요.",
+  "Vietnam Tourism says the site closes on some public holidays, including several days around Tet. The official site publishes no holiday calendar. Tết 2027 falls on 6 February. If you plan to go in late January or February, check vanmieu.gov.vn or ask your hotel first.": "Vietnam Tourism에 따르면 뗏 전후 며칠을 포함해 일부 공휴일에는 문묘가 문을 닫습니다. 공식 사이트에는 휴일 달력이 게시되어 있지 않습니다. 2027년 뗏(Tết)은 2월 6일입니다. 1월 말이나 2월에 방문할 계획이라면 먼저 vanmieu.gov.vn을 확인하거나 호텔에 문의하세요.",
   "What is the Van Mieu night tour and how do you book it?": "Van Mieu 야간 투어는 무엇이며, 어떻게 예약하나요?",
   "The night tour is a separate evening programme with its own ticket. It runs on Wednesday, Saturday and Sunday evenings and includes a 3D projection-mapping show called \"Tinh hoa đạo học\". The Vietnamese pages of the official site give the hours as 18:30 to 22:00, while the English home page says 18:00 to 22:00. Confirm the show time when you book.": "야간 투어는 별도의 티켓이 필요한 저녁 프로그램입니다. 수요일, 토요일, 일요일 저녁에 운영되며, ‘Tinh hoa đạo học’라는 3D 프로젝션 매핑 공연이 포함됩니다. 공식 사이트의 베트남어 페이지에는 시간이 18:30부터 22:00까지로 나와 있고, 영문 홈페이지에는 18:00부터 22:00까지로 나와 있습니다. 예약할 때 공연 시간을 확인하세요.",
   "The [official night tour page](https://vanmieu.gov.vn/experience/night-tour) lists more than the show: meeting a calligrapher, the doctoral stele of 1484, and printing a Khuê Văn Các woodblock onto dó paper. Ticket types depend on height, not age.": "[공식 야간 투어 페이지](https://vanmieu.gov.vn/experience/night-tour)에는 공연 말고도 서예가 만나기, 1484년 진사 비석, 그리고 dó 종이에 Khuê Văn Các 목판을 찍는 체험이 나와 있습니다. 티켓 종류는 나이가 아니라 키에 따라 달라집니다.",

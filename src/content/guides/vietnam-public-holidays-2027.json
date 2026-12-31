@@ -11,7 +11,7 @@
     "**13 paid holiday days** a year from 1 March 2027. **27 July** (War Invalids and Martyrs Day) is added from 2027. **24 November** (Vietnamese Culture Day) has been a paid day off since 2026.",
     "Foreign employees also get 1 day for their own traditional New Year and 1 day for their own National Day.",
     "In 2026 the main couriers GHN and GHTK stopped pickups and deliveries from 28 or 29 of the last lunar month until the 4th or 5th day of Tết. Expect a similar pause in 2027, and check each courier's 2027 notice.",
-    "This table was checked on 7 December 2026."
+    "This table was checked on 31 December 2026."
   ],
   "sections": [
     {
@@ -24,11 +24,11 @@
         },
         {
           "type": "p",
-          "text": "The 2027 announcement is **Notice 11483/TB-BNV**, issued on 9 October 2026, as reported by the [Ha Tinh provincial government portal](https://hatinh.gov.vn/vi/bai-viet/tet-nguyen-dan-2027-cong-chuc-vien-chuc-duoc-nghi-7-ngay-lien-tuc) and the [Government news portal](https://baochinhphu.vn/nghi-tet-am-lich-2027-keo-dai-7-ngay-nghi-quoc-khanh-4-ngay-102261010095648278.htm). The table below combines that notice with the fixed dates in the law. It was checked on 7 December 2026."
+          "text": "The 2027 announcement is **Notice 11483/TB-BNV**, issued on 9 October 2026, as reported by the [Ha Tinh provincial government portal](https://hatinh.gov.vn/vi/bai-viet/tet-nguyen-dan-2027-cong-chuc-vien-chuc-duoc-nghi-7-ngay-lien-tuc) and the [Government news portal](https://baochinhphu.vn/nghi-tet-am-lich-2027-keo-dai-7-ngay-nghi-quoc-khanh-4-ngay-102261010095648278.htm). The table below combines that notice with the fixed dates in the law. It was checked on 31 December 2026 against the [2027 holiday list on the Government's policy portal](https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm)."
         },
         {
           "type": "table",
-          "caption": "Vietnam public holidays 2027. Tết and National Day breaks are from Notice 11483/TB-BNV (Ministry of Home Affairs, 9 October 2026). Other dates are from the Labour Code as reported by CafeF and Tuoi Tre in November 2026. Checked 7 December 2026.",
+          "caption": "Vietnam public holidays 2027. Tết and National Day breaks are from Notice 11483/TB-BNV (Ministry of Home Affairs, 9 October 2026). Other dates are from the Labour Code as reported by CafeF and Tuoi Tre in November 2026. Checked 31 December 2026.",
           "headers": [
             "Holiday",
             "2027 date",
@@ -198,7 +198,7 @@
               "Home cleaning",
               "Busy from the start of the last lunar month. Hard to book even at higher prices, because many workers go home early",
               "[CafeF, 7 February 2026](https://cafef.vn/can-tet-gia-dich-vu-don-nha-theo-gio-tang-gap-3-van-kho-tim-188260207085231169.chn)",
-              "Book in December 2026 or early January 2027"
+              "Book in early January 2027"
             ],
             [
               "Removals and repairs",
@@ -287,7 +287,7 @@
             "Your own employer's Tết calendar. Only your employer's written notice sets it, so ask HR.",
             "School and university term dates. They follow the Ministry of Education's school-year plan, explained in [the teaching year in Vietnam](/teach-in-vietnam/the-teaching-year-in-vietnam).",
             "Pay for working on a public holiday. Your contract and the Labour Code set it, so ask your employer or a labour lawyer.",
-            "The 2027 courier and removal schedules. They were not published in the pages checked on 7 December 2026, so check each provider's notice in January 2027."
+            "The 2027 courier and removal schedules. We found no official GHN or GHTK notice for Tết 2027 as of 31 December 2026, so check each provider's notice in January 2027."
           ]
         }
       ]
@@ -383,6 +383,11 @@
       "title": "Lao động nước ngoài có được nghỉ Quốc khánh, Tết âm không?",
       "publisher": "Luat Duong Gia",
       "url": "https://luatduonggia.vn/?p=734494"
+    },
+    {
+      "title": "Lịch nghỉ Tết Dương lịch, Tết Nguyên đán, lịch nghỉ lễ 2027",
+      "publisher": "Cổng Xây dựng chính sách, pháp luật (Chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/lich-nghi-tet-nghi-le-2027-119261115134738791.htm"
     }
   ],
   "related": [
@@ -391,7 +396,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "d2584523e62a9ce172f8b92eeeed53acca642b9134e20886eb1d08b7643feadb",

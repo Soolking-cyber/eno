@@ -269,7 +269,7 @@
         },
         {
           "type": "p",
-          "text": "Một tin cho thuê phòng ở Quận 10 trên Muaban.net ngày 26 tháng 12 năm 2026 ghi giá điện {{vnd:4000}} mỗi kWh. Điện sinh hoạt có năm bậc giá từ ngày 1 tháng 11 năm 2026 theo Quyết định 2892/QĐ-BCT, và bậc cao nhất là {{vnd:3844}} mỗi kWh chưa gồm VAT, theo [báo Sài Gòn Giải Phóng](https://sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html) vào tháng 11 năm 2026. Cộng thêm VAT 8% áp dụng trong tháng 12 năm 2026, mức này là khoảng {{vnd:4152}}; thuế suất 8% [sẽ hết hiệu lực vào ngày 31 tháng 12 năm 2026](https://vov.vn/kinh-te/chinh-sach-giam-2-thue-gia-tri-gia-tang-sap-het-han-post1359820.vov) nếu không được gia hạn. Nếu gặp mức giá cố định như vậy, hãy yêu cầu xem hóa đơn: tiêu chí pháp lý là chủ nhà có thu cao hơn hóa đơn thực tế hay không."
+          "text": "Một tin cho thuê phòng ở Quận 10 trên Muaban.net ngày 26 tháng 12 năm 2026 ghi giá điện {{vnd:4000}} mỗi kWh. Điện sinh hoạt có năm bậc giá từ ngày 1 tháng 11 năm 2026 theo Quyết định 2892/QĐ-BCT, và bậc cao nhất là {{vnd:3844}} mỗi kWh chưa gồm VAT, theo [báo Sài Gòn Giải Phóng](https://sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html) vào tháng 11 năm 2026. Cộng thêm VAT 10% áp dụng từ ngày 1 tháng 1 năm 2027, mức này là khoảng {{vnd:4228}}. [Báo Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm) đưa tin vào tháng 12 năm 2026 rằng điện sinh hoạt trở lại mức thuế này. Nếu gặp mức giá cố định như vậy, hãy yêu cầu xem hóa đơn: tiêu chí pháp lý là chủ nhà có thu cao hơn hóa đơn thực tế hay không."
         }
       ]
     },
@@ -510,6 +510,11 @@
       "title": "Safety on eno.vn",
       "publisher": "eno.vn",
       "url": "https://eno.vn/safety"
+    },
+    {
+      "title": "Hết giảm thuế GTGT, giá hàng hóa tết áp lực tăng",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [

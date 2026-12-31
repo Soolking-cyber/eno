@@ -1,6 +1,6 @@
 {
   "slug": "luong-trung-binh-o-viet-nam-theo-thanh-pho-nganh-nghe",
-  "title": "Lương trung bình ở Việt Nam 2026: theo thành phố, nghề",
+  "title": "Lương trung bình ở Việt Nam 2027: theo thành phố, nghề",
   "description": "Lương trung bình chính thức ở Việt Nam quý 3/2026 theo ngành, thành phố, nghề; lương người nước ngoài tách riêng, so với tiền nhà, ăn, điện ở TP. Hồ Chí Minh.",
   "h1": "Lương trung bình ở Việt Nam: theo thành phố, theo nghề và đủ chi những gì ở TP. Hồ Chí Minh",
   "eyebrow": "Lương và chi phí sinh hoạt",
@@ -15,11 +15,11 @@
   "sections": [
     {
       "id": "how-much-is-the-salary-in-vietnam",
-      "title": "Lương ở Việt Nam năm 2026 là bao nhiêu?",
+      "title": "Lương ở Việt Nam năm 2027 là bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Người lao động ở Việt Nam có thu nhập trung bình {{vnd:9200000}} một tháng trong quý III năm 2026, theo [Cục Thống kê](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/), cơ quan nhà nước công bố số liệu lao động hằng quý. Mức này cao hơn {{vnd:823800}} so với một năm trước."
+          "text": "Người lao động ở Việt Nam có thu nhập trung bình {{vnd:9200000}} một tháng trong quý III năm 2026, theo [Cục Thống kê](https://www.nso.gov.vn/tin-tuc-thong-ke/2026/10/thong-cao-bao-chi-ve-tinh-hinh-lao-dong-viec-lam-quy-iii-va-9-thang-nam-2026/), cơ quan nhà nước công bố số liệu lao động hằng quý. Mức này cao hơn {{vnd:823800}} so với một năm trước. Tính đến ngày 31/12/2026, đây là thông cáo theo quý mới nhất. Theo Bộ Nội vụ, mức trung bình cả năm 2026 đạt {{vnd:9100000}}, theo tin của [VnExpress](https://vnexpress.net/thu-nhap-binh-quan-lao-dong-nam-2026-dat-9-1-trieu-dong-thang-5158337.html) ngày 21/12/2026."
         },
         {
           "type": "p",
@@ -95,7 +95,7 @@
         },
         {
           "type": "p",
-          "text": "Lương tối thiểu là mức sàn theo luật, quy định theo vùng. Ở Vùng I, gồm phần lớn TP. Hồ Chí Minh, mức này là khoảng {{vnd:5310000}} một tháng, theo [Việc Làm Tốt](https://www.vieclamtot.com/kinh-nghiem/luong-nhan-vien-phuc-vu-co-du-song.html) hồi tháng 4/2026. Mức này tăng lên {{vnd:5700000}} từ ngày 1/1/2027, theo [Tuổi Trẻ](https://tuoitre.vn/nguoi-lao-dong-nhung-khu-vuc-nao-tai-tphcm-co-luong-tang-2-lan-trong-nam-2027-100261110144510141.htm), căn cứ [Nghị định 399/2026/ND-CP](https://hdnd.hochiminhcity.gov.vn/tin-tuc/tin-tong-hop/tu-1-1-2027-muc-luong-toi-thieu-thang-tang-them-tu-310-000-390-000-dong)."
+          "text": "Lương tối thiểu là mức sàn theo luật, quy định theo vùng. Ở Vùng I, gồm phần lớn TP. Hồ Chí Minh, mức này là {{vnd:5700000}} một tháng, hay {{vnd:27400}} một giờ, từ ngày 1/1/2027, tăng từ {{vnd:5310000}} một tháng của năm 2026, theo [Tuổi Trẻ](https://tuoitre.vn/nguoi-lao-dong-nhung-khu-vuc-nao-tai-tphcm-co-luong-tang-2-lan-trong-nam-2027-100261110144510141.htm), căn cứ [Nghị định 399/2026/ND-CP](https://hdnd.hochiminhcity.gov.vn/tin-tuc/tin-tong-hop/tu-1-1-2027-muc-luong-toi-thieu-thang-tang-them-tu-310-000-390-000-dong)."
         },
         {
           "type": "callout",
@@ -662,6 +662,11 @@
       "title": "US dollar rate on 25 December 2026 (Vietnamese)",
       "publisher": "VTC News",
       "url": "https://vtcnews.vn/1-do-la-my-hom-nay-25-12-2026-bang-bao-nhieu-tien-viet-nam-ar1059633.html"
+    },
+    {
+      "title": "Thu nhập bình quân lao động năm 2026 đạt 9,1 triệu đồng/tháng",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/thu-nhap-binh-quan-lao-dong-nam-2026-dat-9-1-trieu-dong-thang-5158337.html"
     }
   ],
   "related": [
@@ -670,7 +675,7 @@
     "personal-income-tax-for-teachers-in-vietnam",
     "is-teaching-english-in-vietnam-worth-it"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "ff72936f7267be5c7b5e238004f4856e1c0411906c41898c4cf2bd453365e1da",

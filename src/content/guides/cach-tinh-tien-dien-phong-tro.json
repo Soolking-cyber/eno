@@ -4,9 +4,9 @@
   "description": "Cách tính tiền điện phòng trọ từ chỉ số công tơ: 5 bậc giá từ ngày 1 tháng 11 năm 2026, định mức 4 người, công tơ dùng chung và mức trần chủ nhà được thu.",
   "h1": "Cách tính hóa đơn tiền điện phòng trọ tại Việt Nam",
   "eyebrow": "Chi phí thuê nhà",
-  "intro": "Lấy chỉ số công tơ tháng này trừ chỉ số tháng trước, tính số kWh đó theo 5 bậc giá sinh hoạt áp dụng từ ngày 1 tháng 11 năm 2026 theo EVN, công ty điện lực nhà nước, rồi cộng VAT. Cứ 4 người thuê được kê khai dùng chung một định mức hộ, nên một người được một phần tư mỗi bậc. Nếu hợp đồng dưới 12 tháng và chủ nhà không kê khai được đủ người, toàn bộ kWh tính theo giá bậc 2. Chủ nhà đứng tên hợp đồng điện không được thu tổng cộng nhiều hơn hóa đơn của điện lực.",
+  "intro": "Lấy chỉ số công tơ tháng này trừ chỉ số tháng trước, tính số kWh đó theo 5 bậc giá sinh hoạt áp dụng từ ngày 1 tháng 11 năm 2026 theo EVN, công ty điện lực nhà nước, rồi cộng VAT 10%, mức áp dụng từ ngày 1 tháng 1 năm 2027. Cứ 4 người thuê được kê khai dùng chung một định mức hộ, nên một người được một phần tư mỗi bậc. Nếu hợp đồng dưới 12 tháng và chủ nhà không kê khai được đủ người, toàn bộ kWh tính theo giá bậc 2. Chủ nhà đứng tên hợp đồng điện không được thu tổng cộng nhiều hơn hóa đơn của điện lực.",
   "keyPoints": [
-    "**Công thức:** chỉ số mới trừ chỉ số cũ ra số kWh. Tính tiền theo từng bậc, rồi cộng VAT theo thuế suất in trên hóa đơn của điện lực.",
+    "**Công thức:** chỉ số mới trừ chỉ số cũ ra số kWh. Tính tiền theo từng bậc, rồi cộng VAT 10%, mức áp dụng từ ngày 1 tháng 1 năm 2027.",
     "**Giá điện:** {{vnd:1901-3844}} mỗi kWh chưa gồm VAT, theo [EVN Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), tính đến tháng 12 năm 2026.",
     "**Định mức:** 4 người được kê khai tính là 1 hộ. Người ở một mình có 25 kWh ở mức giá thấp nhất, không phải 100.",
     "**Điểm dễ nhầm:** với cùng lượng điện, người ở một mình dùng trên khoảng 66 kWh mỗi tháng sẽ trả ít hơn nếu tính một giá bậc 2 so với tính theo một phần tư định mức (theo phép tính của chúng tôi).",
@@ -38,7 +38,7 @@
             },
             {
               "title": "Cộng các phần và VAT",
-              "text": "Tổng các phần là {{vnd:441020}}. Cộng VAT 8% là {{vnd:476302}}; với 10% là {{vnd:485122}}."
+              "text": "Tổng các phần là {{vnd:441020}}. Cộng VAT 10% là {{vnd:485122}}. Với mức 8% đã kết thúc ngày 31 tháng 12 năm 2026, số này là {{vnd:476302}}."
             }
           ]
         },
@@ -127,11 +127,11 @@
         },
         {
           "type": "h3",
-          "text": "VAT là 8% hay 10%?"
+          "text": "VAT tiền điện năm 2027 là bao nhiêu?"
         },
         {
           "type": "p",
-          "text": "Hãy dùng thuế suất in trên hóa đơn của điện lực. Điện thuộc nhóm chịu VAT 10%, theo một công văn của Bộ Tài chính tháng 10 năm 2025 được [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html) đưa tin. Đợt giảm tạm thời từ 10% xuống 8% kết thúc vào ngày 31 tháng 12 năm 2026, theo một công văn của bộ ngày 22 tháng 12 năm 2026 được [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html) đưa tin. Bài viết đó không nêu tên mặt hàng điện, nên hãy xem dòng VAT trên hóa đơn tháng 1 của bạn."
+          "text": "Là 10% từ ngày 1 tháng 1 năm 2027. Điện thuộc nhóm chịu VAT 10%, theo một công văn của Bộ Tài chính tháng 10 năm 2025 được [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html) đưa tin. Đợt giảm tạm thời xuống 8% đã kết thúc vào ngày 31 tháng 12 năm 2026, theo một công văn của bộ ngày 22 tháng 12 năm 2026 được [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html) đưa tin, và [Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm) nêu điện sinh hoạt nằm trong nhóm trở lại mức 10%. Hóa đơn cho điện dùng trong tháng 12 năm 2026 có thể được lập trong tháng 1, nên hãy kiểm tra dòng VAT trên hóa đơn đó."
         }
       ]
     },
@@ -149,33 +149,33 @@
           "headers": [
             "Cách tính tiền cho phòng",
             "Chưa gồm VAT",
-            "Gồm VAT 8%"
+            "Gồm VAT 10%"
           ],
           "rows": [
             [
               "Kê khai 1 người",
               "{{vnd:422250}}",
-              "{{vnd:456030}}"
+              "{{vnd:464475}}"
             ],
             [
               "Kê khai 2 người",
               "{{vnd:354200}}",
-              "{{vnd:382536}}"
+              "{{vnd:389620}}"
             ],
             [
               "Kê khai 3 người",
               "{{vnd:314250}}",
-              "{{vnd:339390}}"
+              "{{vnd:345675}}"
             ],
             [
               "4 người, hoặc một gia đình",
               "{{vnd:304550}}",
-              "{{vnd:328914}}"
+              "{{vnd:335005}}"
             ],
             [
               "Kê khai không đủ người, hợp đồng dưới 12 tháng: tất cả theo bậc 2",
               "{{vnd:343350}}",
-              "{{vnd:370818}}"
+              "{{vnd:377685}}"
             ]
           ]
         },
@@ -216,15 +216,15 @@
           "items": [
             {
               "title": "Bắt đầu từ hóa đơn thực tế",
-              "text": "Lấy ví dụ một căn nhà có 10 người thuê được kê khai, tức 2.5 định mức, và 700 kWh trên công tơ tổng. Hóa đơn là {{vnd:1626300}} chưa gồm VAT và {{vnd:1756404}} gồm VAT 8%."
+              "text": "Lấy ví dụ một căn nhà có 10 người thuê được kê khai, tức 2.5 định mức, và 700 kWh trên công tơ tổng. Hóa đơn là {{vnd:1626300}} chưa gồm VAT và {{vnd:1788930}} gồm VAT 10%."
             },
             {
               "title": "Tìm giá trung bình",
-              "text": "{{vnd:1756404}} ÷ 700 kWh là khoảng {{vnd:2509}} mỗi kWh, đã gồm VAT."
+              "text": "{{vnd:1788930}} ÷ 700 kWh là khoảng {{vnd:2556}} mỗi kWh, đã gồm VAT."
             },
             {
               "title": "Nhân với lượng điện của phòng",
-              "text": "Phòng dùng 120 kWh phải trả khoảng {{vnd:301098}}."
+              "text": "Phòng dùng 120 kWh phải trả khoảng {{vnd:306674}}."
             },
             {
               "title": "So sánh các công tơ",
@@ -260,24 +260,24 @@
           ],
           "rows": [
             [
-              "Theo bậc với nửa định mức, VAT 8%",
-              "{{vnd:476302}}",
+              "Theo bậc với nửa định mức, VAT 10%",
+              "{{vnd:485122}}",
               "Không"
             ],
             [
-              "Tất cả theo bậc 2, VAT 8%",
-              "{{vnd:444982}}",
+              "Tất cả theo bậc 2, VAT 10%",
+              "{{vnd:453222}}",
               "Thấp hơn"
             ],
             [
               "Giá cố định {{vnd:3500}} mỗi kWh",
               "{{vnd:630000}}",
-              "{{vnd:153698}}"
+              "{{vnd:144878}}"
             ],
             [
               "Giá cố định {{vnd:4000}} mỗi kWh",
               "{{vnd:720000}}",
-              "{{vnd:243698}}"
+              "{{vnd:234878}}"
             ]
           ]
         },
@@ -285,7 +285,7 @@
           "type": "callout",
           "tone": "tip",
           "title": "Cách kiểm tra nhanh",
-          "text": "Bậc đắt nhất vào khoảng {{vnd:4152}} mỗi kWh gồm VAT 8%, hoặc {{vnd:4228}} với 10%. Giá cố định cao hơn mức đó là cao hơn giá điện sinh hoạt ở mọi mức sử dụng. Giá thấp hơn vẫn có thể là quá cao: hãy so với giá trung bình trên hóa đơn thực tế."
+          "text": "Bậc đắt nhất vào khoảng {{vnd:4228}} mỗi kWh gồm VAT 10%. Giá cố định cao hơn mức đó là cao hơn giá điện sinh hoạt ở mọi mức sử dụng. Giá thấp hơn vẫn có thể là quá cao: hãy so với giá trung bình trên hóa đơn thực tế."
         }
       ]
     },
@@ -314,7 +314,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy hỏi cách tính giá kWh và ghi câu trả lời vào hợp đồng thuê, vì phòng rẻ hơn nhưng giá điện cố định cao có thể tốn nhiều hơn mỗi tháng. Với 180 kWh, mức giá cố định {{vnd:4000}} trong bảng trên làm tiền thuê thực tế tăng thêm {{vnd:243698}} mỗi tháng."
+          "text": "Hãy hỏi cách tính giá kWh và ghi câu trả lời vào hợp đồng thuê, vì phòng rẻ hơn nhưng giá điện cố định cao có thể tốn nhiều hơn mỗi tháng. Với 180 kWh, mức giá cố định {{vnd:4000}} trong bảng trên làm tiền thuê thực tế tăng thêm {{vnd:234878}} mỗi tháng."
         },
         {
           "type": "ul",
@@ -426,6 +426,11 @@
       "title": "Chính thức áp dụng trở lại thuế GTGT 10% từ ngày 01/01/2027",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html"
+    },
+    {
+      "title": "Hết giảm thuế GTGT, giá hàng hóa tết áp lực tăng",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [
@@ -433,7 +438,7 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-27",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "8458c1d1bd0b10ab595ac8234125419ffd43a7a215e9cc4d20b5d2c940543a87",

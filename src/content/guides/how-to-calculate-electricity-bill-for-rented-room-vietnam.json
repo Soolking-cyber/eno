@@ -4,9 +4,9 @@
   "description": "Work out a rented room's electricity bill from the meter reading: the 5 price tiers from 1 November 2026, the 4-person quota, shared meters and the landlord's cap.",
   "h1": "How to calculate the electricity bill for a rented room in Vietnam",
   "eyebrow": "Renting costs",
-  "intro": "Subtract last month's meter reading from this month's, then price those kWh through the 5 household tiers in force since 1 November 2026, according to EVN, the state power company, and add VAT. Every 4 declared tenants share one household quota, so one person gets a quarter of each tier. If the lease is under 12 months and the landlord cannot declare everyone, all kWh are charged at tier 2. A landlord who holds the power contract may not collect more in total than the power company's bill.",
+  "intro": "Subtract last month's meter reading from this month's, then price those kWh through the 5 household tiers in force since 1 November 2026, according to EVN, and add 10% VAT, the rate from 1 January 2027. Every 4 declared tenants share one household quota, so one person gets a quarter of each tier. If the lease is under 12 months and the landlord cannot declare everyone, all kWh are charged at tier 2. A landlord who holds the power contract may not collect more in total than the power company's bill.",
   "keyPoints": [
-    "**The formula:** new reading minus old reading gives the kWh. Price them tier by tier, then add VAT at the rate printed on the power company's bill.",
+    "**The formula:** new reading minus old reading gives the kWh. Price them tier by tier, then add 10% VAT, the rate from 1 January 2027.",
     "**The prices:** {{vnd:1901-3844}} per kWh before VAT, according to [EVN Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), as of December 2026.",
     "**The quota:** 4 declared people count as 1 household. A person alone has 25 kWh at the lowest price, not 100.",
     "**The catch:** for the same use, a person alone who uses more than about 66 kWh a month pays less at the single tier 2 price than on a quarter quota (our arithmetic).",
@@ -38,7 +38,7 @@
             },
             {
               "title": "Add the slices and the VAT",
-              "text": "The slices total {{vnd:441020}}. With 8% VAT that is {{vnd:476302}}; with 10% it is {{vnd:485122}}."
+              "text": "The slices total {{vnd:441020}}. With 10% VAT that is {{vnd:485122}}. At the 8% rate that ended on 31 December 2026, it was {{vnd:476302}}."
             }
           ]
         },
@@ -127,11 +127,11 @@
         },
         {
           "type": "h3",
-          "text": "Is VAT 8% or 10%?"
+          "text": "How much VAT is on the bill in 2027?"
         },
         {
           "type": "p",
-          "text": "Use the rate printed on the power company's bill. Electricity belongs to the 10% VAT group, according to a Ministry of Finance letter of October 2025 reported by [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html). The temporary cut from 10% to 8% ends on 31 December 2026, according to a ministry letter of 22 December 2026 reported by [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html). That report does not name electricity, so read the VAT line on your January bill."
+          "text": "It is 10% from 1 January 2027. Electricity belongs to the 10% VAT group, according to a Ministry of Finance letter of October 2025 reported by [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html). The temporary cut to 8% ended on 31 December 2026, according to a ministry letter of 22 December 2026 reported by [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html), and [Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm) names household electricity among the items going back to 10%. A bill for December 2026 use may be dated in January, so check its VAT line."
         }
       ]
     },
@@ -149,33 +149,33 @@
           "headers": [
             "How the room is billed",
             "Before VAT",
-            "With 8% VAT"
+            "With 10% VAT"
           ],
           "rows": [
             [
               "1 person declared",
               "{{vnd:422250}}",
-              "{{vnd:456030}}"
+              "{{vnd:464475}}"
             ],
             [
               "2 people declared",
               "{{vnd:354200}}",
-              "{{vnd:382536}}"
+              "{{vnd:389620}}"
             ],
             [
               "3 people declared",
               "{{vnd:314250}}",
-              "{{vnd:339390}}"
+              "{{vnd:345675}}"
             ],
             [
               "4 people, or one family",
               "{{vnd:304550}}",
-              "{{vnd:328914}}"
+              "{{vnd:335005}}"
             ],
             [
               "Not fully declared, lease under 12 months: all at tier 2",
               "{{vnd:343350}}",
-              "{{vnd:370818}}"
+              "{{vnd:377685}}"
             ]
           ]
         },
@@ -216,15 +216,15 @@
           "items": [
             {
               "title": "Start from the real bill",
-              "text": "Take a house with 10 declared tenants, so 2.5 quotas, and 700 kWh on the main meter. The bill is {{vnd:1626300}} before VAT and {{vnd:1756404}} with 8% VAT."
+              "text": "Take a house with 10 declared tenants, so 2.5 quotas, and 700 kWh on the main meter. The bill is {{vnd:1626300}} before VAT and {{vnd:1788930}} with 10% VAT."
             },
             {
               "title": "Find the average price",
-              "text": "{{vnd:1756404}} ÷ 700 kWh is about {{vnd:2509}} per kWh, VAT included."
+              "text": "{{vnd:1788930}} ÷ 700 kWh is about {{vnd:2556}} per kWh, VAT included."
             },
             {
               "title": "Multiply by the room's use",
-              "text": "A room that used 120 kWh owes about {{vnd:301098}}."
+              "text": "A room that used 120 kWh owes about {{vnd:306674}}."
             },
             {
               "title": "Compare the meters",
@@ -260,24 +260,24 @@
           ],
           "rows": [
             [
-              "Tiers with half a quota, 8% VAT",
-              "{{vnd:476302}}",
+              "Tiers with half a quota, 10% VAT",
+              "{{vnd:485122}}",
               "None"
             ],
             [
-              "All at tier 2, 8% VAT",
-              "{{vnd:444982}}",
+              "All at tier 2, 10% VAT",
+              "{{vnd:453222}}",
               "Lower"
             ],
             [
               "Flat {{vnd:3500}} per kWh",
               "{{vnd:630000}}",
-              "{{vnd:153698}}"
+              "{{vnd:144878}}"
             ],
             [
               "Flat {{vnd:4000}} per kWh",
               "{{vnd:720000}}",
-              "{{vnd:243698}}"
+              "{{vnd:234878}}"
             ]
           ]
         },
@@ -285,7 +285,7 @@
           "type": "callout",
           "tone": "tip",
           "title": "A quick test",
-          "text": "The dearest tier comes to about {{vnd:4152}} per kWh with 8% VAT, or {{vnd:4228}} with 10%. A flat price above that is higher than the household tariff at any level of use. A lower one can still be too high: compare it with the average on the real bill."
+          "text": "The dearest tier comes to about {{vnd:4228}} per kWh with 10% VAT. A flat price above that is higher than the household tariff at any level of use. A lower one can still be too high: compare it with the average on the real bill."
         }
       ]
     },
@@ -314,7 +314,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ask how the kWh are priced and get the answer in the lease, because a cheaper room with a high flat price can cost more each month. At 180 kWh, the flat {{vnd:4000}} in the table above adds {{vnd:243698}} a month to the real rent."
+          "text": "Ask how the kWh are priced and get the answer in the lease, because a cheaper room with a high flat price can cost more each month. At 180 kWh, the flat {{vnd:4000}} in the table above adds {{vnd:234878}} a month to the real rent."
         },
         {
           "type": "ul",
@@ -426,6 +426,11 @@
       "title": "Chính thức áp dụng trở lại thuế GTGT 10% từ ngày 01/01/2027",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html"
+    },
+    {
+      "title": "Hết giảm thuế GTGT, giá hàng hóa tết áp lực tăng",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [
@@ -433,7 +438,7 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-27",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "8458c1d1bd0b10ab595ac8234125419ffd43a7a215e9cc4d20b5d2c940543a87",

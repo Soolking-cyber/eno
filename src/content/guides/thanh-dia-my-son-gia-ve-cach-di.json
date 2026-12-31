@@ -1,14 +1,14 @@
 {
   "slug": "thanh-dia-my-son-gia-ve-cach-di",
   "title": "Thánh địa Mỹ Sơn: giá vé, giờ mở cửa và cách đi",
-  "description": "Thánh địa Mỹ Sơn: giá vé đọc ngày 27/11/2026, mức phí mới năm 2026, giờ biểu diễn, xe buýt du lịch đang tạm dừng và có nên thuê hướng dẫn viên.",
+  "description": "Thánh địa Mỹ Sơn: giá vé hiện tại và mức tăng từ 2/4/2027, giờ biểu diễn, xe buýt du lịch đang tạm dừng và có nên thuê hướng dẫn viên.",
   "h1": "Thánh địa Mỹ Sơn: đi thế nào, mua vé gì và nên đi lúc nào",
   "eyebrow": "Du lịch Việt Nam",
   "intro": "Thánh địa Mỹ Sơn là quần thể đền tháp Chăm được UNESCO công nhận năm 1999, cách Hội An khoảng 35 km, mở cửa 06:00-18:00 hằng ngày theo cổng bán vé chính thức, tháng 11/2026. Xe buýt du lịch từ Hội An tạm dừng từ 15/9/2026, nên phần lớn du khách đi ô tô, xe máy hoặc theo tour.",
   "keyPoints": [
     "Khu di tích mở cửa **06:00-18:00**, bán vé đến 17:30, theo cổng bán vé chính thức của Mỹ Sơn, tháng 11/2026.",
-    "Ngày 27/11/2026, cổng bán vé ghi **{{vnd:100000}}** cho khách Việt Nam, **{{vnd:150000}}** cho khách nước ngoài và **{{vnd:30000}}** cho vé dịch vụ xe điện.",
-    "HĐND TP Đà Nẵng quy định phí tham quan Mỹ Sơn **{{vnd:40000}}**/người/lượt từ 21/2/2026 (Nghị quyết 02/2026/NQ-HĐND). Chưa trang nào giải thích mức phí này khớp với giá trên cổng bán vé ra sao, nên hãy hỏi lại ở quầy.",
+    "Ngày 31/12/2026, cổng bán vé ghi **{{vnd:100000}}** cho khách Việt Nam, **{{vnd:150000}}** cho khách nước ngoài và **{{vnd:30000}}** cho vé xe điện của trẻ từ 5 đến 15 tuổi. Vé chính đã gồm xe điện. Từ 2/4/2027, vé tăng lên **{{vnd:150000}}** cho khách Việt Nam và **{{vnd:200000}}** cho khách nước ngoài, theo [Báo Đà Nẵng](https://baodanang.vn/my-son-dieu-chinh-gia-ve-tham-quan-tu-ngay-2-4-2027-3363139.html).",
+    "Phí tham quan **{{vnd:40000}}**/người/lượt mà HĐND TP Đà Nẵng quy định từ 21/2/2026 (Nghị quyết 02/2026/NQ-HĐND) đã nằm trong giá vé, không thu thêm, theo [Tuổi Trẻ](https://tuoitre.vn/cong-bo-muc-gia-dich-vu-moi-khi-tham-quan-di-san-van-hoa-the-gioi-my-son-100261229151241968.htm) tháng 12/2026.",
     "Xe buýt du lịch **01DL** (Hội An - Mỹ Sơn - Cổng Trời Đông Giang) tạm dừng 6 tháng từ 15/9/2026.",
     "Nên đi sớm: cổng du lịch Đà Nẵng gợi ý đến khoảng 06:30-09:00, lúc trời mát và ánh sáng dịu."
   ],
@@ -37,11 +37,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Cổng bán vé chính thức niêm yết một mức cho khách Việt Nam, một mức cao hơn cho khách nước ngoài, cộng thêm vé dịch vụ xe điện. Giá vé đang thay đổi trong năm 2026, nên hãy xem lại trên cổng bán vé hoặc ở quầy vào ngày đi."
+          "text": "Cổng bán vé chính thức niêm yết một mức cho khách Việt Nam, một mức cao hơn cho khách nước ngoài. Vé chính đã gồm xe điện; trẻ từ 5 đến 15 tuổi mua vé dịch vụ riêng để đi xe. Giá vé tăng từ 2/4/2027, nên hãy xem lại trên cổng bán vé hoặc ở quầy vào ngày đi."
         },
         {
           "type": "table",
-          "caption": "Giá vé trên cổng bán vé Mỹ Sơn (mysonticketonline.vn), đọc ngày 27/11/2026. Cổng ghi giá đã gồm VAT.",
+          "caption": "Giá vé trên cổng bán vé Mỹ Sơn (mysonticketonline.vn), đọc ngày 31/12/2026. Cổng ghi giá đã gồm VAT.",
           "headers": [
             "Loại vé",
             "Giá",
@@ -76,25 +76,21 @@
         },
         {
           "type": "h3",
-          "text": "Năm 2026 phí tham quan Mỹ Sơn có thay đổi không?"
+          "text": "Năm 2027 giá vé Mỹ Sơn có tăng không?"
         },
         {
           "type": "p",
-          "text": "Có, ít nhất là trên văn bản. Ngày 11/2/2026, HĐND TP Đà Nẵng thông qua [Nghị quyết 02/2026/NQ-HĐND](https://danang.gov.vn/vi/w/quy-dinh-muc-thu-10000-40000-dong-luot-tham-quan-tai-hoi-an-my-son-va-cac-thap-co), quy định phí tham quan tháp cổ Mỹ Sơn là {{vnd:40000}}/người/lượt, áp dụng chung cho khách Việt Nam và nước ngoài, từ ngày 21/2/2026."
+          "text": "Có. Ngày 29/12/2026, Ban quản lý [công bố giá vé mới](https://baodanang.vn/my-son-dieu-chinh-gia-ve-tham-quan-tu-ngay-2-4-2027-3363139.html) áp dụng từ 2/4/2027: khách Việt Nam tăng từ {{vnd:100000}} lên {{vnd:150000}}, khách nước ngoài tăng từ {{vnd:150000}} lên {{vnd:200000}}."
         },
         {
           "type": "p",
-          "text": "Nghị quyết miễn phí cho trẻ em dưới 16 tuổi và học sinh, sinh viên; công dân Việt Nam từ 60 tuổi trở lên; công dân Việt Nam có giấy xác nhận khuyết tật; người hưởng chính sách ưu đãi văn hóa theo Quyết định 170/2003/QĐ-TTg; và khách ngoại giao."
-        },
-        {
-          "type": "p",
-          "text": "Cả trang của thành phố lẫn cổng bán vé đều không giải thích mức phí này liên quan thế nào với giá cao hơn mà cổng bán vé vẫn ghi ngày 27/11/2026. Có thể đây là hai khoản khác nhau, ví dụ phí nhà nước và giá dịch vụ. Riêng [Tuổi Trẻ](https://tuoitre.vn/my-son-ap-dung-ve-tham-quan-dong-gia-250-000-dong-2026013015533636.htm) đưa tin ngày 30/1/2026 rằng Ban quản lý dự kiến đề xuất giá vé đồng giá {{vnd:250000}} cho mọi du khách. Đề xuất này cần HĐND thành phố phê duyệt, và đến tháng 11/2026 chưa trang nào xác nhận nó đã được áp dụng."
+          "text": "Giá vé đã gồm phí tham quan {{vnd:40000}} theo [Nghị quyết 02/2026/NQ-HĐND](https://danang.gov.vn/vi/w/quy-dinh-muc-thu-10000-40000-dong-luot-tham-quan-tai-hoi-an-my-son-va-cac-thap-co), áp dụng chung cho khách Việt Nam và nước ngoài từ 21/2/2026. Phần còn lại chi cho xe điện, biểu diễn và các dịch vụ khác, và chỉ phần này tăng giá, theo [Tuổi Trẻ](https://tuoitre.vn/cong-bo-muc-gia-dich-vu-moi-khi-tham-quan-di-san-van-hoa-the-gioi-my-son-100261229151241968.htm). Nghị quyết miễn phí tham quan cho trẻ em dưới 16 tuổi và học sinh, sinh viên; công dân Việt Nam từ 60 tuổi trở lên; công dân Việt Nam có giấy xác nhận khuyết tật; người hưởng chính sách ưu đãi văn hóa theo Quyết định 170/2003/QĐ-TTg; và khách ngoại giao."
         },
         {
           "type": "callout",
           "tone": "warning",
           "title": "Hỏi rõ giá trước khi trả tiền",
-          "text": "Các công ty tour và blog cũ ghi giá khác nhau. Hãy xem tổng tiền cho cả nhóm trên [cổng bán vé](https://mysonticketonline.vn/information) hoặc hỏi ở quầy: đã gồm xe điện chưa, và con bạn hoặc người thân từ 60 tuổi trở lên có được miễn theo nghị quyết năm 2026 không."
+          "text": "Các công ty tour và blog cũ ghi giá khác nhau. Hãy xem tổng tiền cho cả nhóm trên [cổng bán vé](https://mysonticketonline.vn/information) hoặc hỏi ở quầy: con bạn hoặc người thân từ 60 tuổi trở lên có được miễn theo nghị quyết năm 2026 không."
         }
       ]
     },
@@ -248,7 +244,7 @@
           "items": [
             {
               "title": "Xem giá vé và giờ mở cửa",
-              "text": "Mở [cổng bán vé chính thức](https://mysonticketonline.vn/information) hôm trước ngày đi. Giá và phí đã thay đổi trong năm 2026."
+              "text": "Mở [cổng bán vé chính thức](https://mysonticketonline.vn/information) hôm trước ngày đi. Giá vé tăng từ 2/4/2027."
             },
             {
               "title": "Chọn phương tiện",
@@ -260,7 +256,7 @@
             },
             {
               "title": "Mua vé và đi xe điện",
-              "text": "Mua trực tuyến hoặc tại quầy, cầm vé hoặc thẻ vào cổng trên tay để soát, và dùng vé dịch vụ để đi xe điện vào khu tháp."
+              "text": "Mua trực tuyến hoặc tại quầy, cầm vé hoặc thẻ vào cổng trên tay để soát, rồi đi xe điện vào khu tháp. Vé chính đã gồm xe điện, còn trẻ từ 5 đến 15 tuổi dùng vé dịch vụ."
             },
             {
               "title": "Canh giờ xem biểu diễn",
@@ -295,8 +291,8 @@
       "a": "Thánh địa Mỹ Sơn nằm ở miền Trung Việt Nam, cách Hội An khoảng 35 km và cách trung tâm Đà Nẵng 45-50 km, theo cổng du lịch Đà Nẵng tháng 6/2026. Sau đợt sắp xếp tỉnh tháng 7/2025, cổng bán vé chính thức ghi địa chỉ là thôn Mỹ Sơn, xã Thu Bồn, TP Đà Nẵng; trước đây Mỹ Sơn thuộc huyện Duy Xuyên, Quảng Nam. Đây là quần thể đền tháp Chăm được UNESCO công nhận năm 1999."
     },
     {
-      "q": "Giá vé Thánh địa Mỹ Sơn 2026 bao nhiêu?",
-      "a": "Ngày 27/11/2026, cổng bán vé chính thức của Mỹ Sơn niêm yết một mức cho khách Việt Nam, một mức cao hơn cho khách nước ngoài và một vé dịch vụ xe điện riêng. Tháng 2/2026, HĐND TP Đà Nẵng còn quy định một mức phí tham quan chung cho mọi du khách. Hai mức này khớp với nhau thế nào chưa được công bố, nên hãy xem bảng giá trong bài và hỏi tổng tiền ở quầy trước khi trả."
+      "q": "Giá vé Thánh địa Mỹ Sơn 2027 bao nhiêu?",
+      "a": "Ngày 31/12/2026, cổng bán vé chính thức của Mỹ Sơn niêm yết một mức cho khách Việt Nam, một mức cao hơn cho khách nước ngoài. Vé chính đã gồm xe điện, còn trẻ từ 5 đến 15 tuổi mua vé xe điện riêng. Hai mức giá chính cùng tăng từ 2/4/2027. Giá hiện tại và giá mới có ở phần giá vé phía trên. Phí tham quan của TP Đà Nẵng đã nằm trong giá vé, nên hãy hỏi tổng tiền ở quầy trước khi trả."
     },
     {
       "q": "Người cao tuổi và trẻ em có được miễn vé Mỹ Sơn không?",
@@ -341,18 +337,23 @@
       "url": "https://danangfantasticity.com/en/kham-pha/kham-pha-my-son-that-de-gia-ve-khoang-cach-cach-di-tips-huu-ich"
     },
     {
-      "title": "Mỹ Sơn áp dụng vé tham quan đồng giá 250.000 đồng",
-      "publisher": "Tuổi Trẻ Online",
-      "url": "https://tuoitre.vn/my-son-ap-dung-ve-tham-quan-dong-gia-250-000-dong-2026013015533636.htm"
-    },
-    {
       "title": "Mỹ Sơn archaeological site",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/M%E1%BB%B9_S%C6%A1n_archaeological_site"
+    },
+    {
+      "title": "Mỹ Sơn điều chỉnh giá vé tham quan từ ngày 2/4/2027",
+      "publisher": "Báo Đà Nẵng",
+      "url": "https://baodanang.vn/my-son-dieu-chinh-gia-ve-tham-quan-tu-ngay-2-4-2027-3363139.html"
+    },
+    {
+      "title": "Công bố mức giá dịch vụ mới khi tham quan Di sản văn hóa thế giới Mỹ Sơn",
+      "publisher": "Tuổi Trẻ Online",
+      "url": "https://tuoitre.vn/cong-bo-muc-gia-dich-vu-moi-khi-tham-quan-di-san-van-hoa-the-gioi-my-son-100261229151241968.htm"
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-27",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "a4e68d6d7f7c2553962c91591de31038741063612b95a7fdd872e633b5b7fd14",

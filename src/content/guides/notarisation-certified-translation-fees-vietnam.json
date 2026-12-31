@@ -1,6 +1,6 @@
 {
   "slug": "notarisation-certified-translation-fees-vietnam",
-  "title": "Notarise documents in Vietnam: official fees (2026)",
+  "title": "Notarise documents in Vietnam: official fees (2027)",
   "description": "Official fees to certify a copy, a signature or a translation in Vietnam, from the Ministry of Finance circular in force, with where to go and what to bring.",
   "h1": "Notarisation and certified translation in Vietnam: the official fees per page and per signature",
   "eyebrow": "Documents and fees",
@@ -300,16 +300,16 @@
     },
     {
       "id": "changes-january-2027",
-      "title": "What changes on 1 January 2027?",
+      "title": "What changed on 1 January 2027?",
       "blocks": [
         {
           "type": "p",
-          "text": "An amended Law on Notarisation takes effect on 1 January 2027. The changes published so far concern which transactions need a notary, not the fees in the table above."
+          "text": "An amended Law on Notarisation took effect on 1 January 2027. The changes published so far concern which transactions need a notary, not the fees in the table above."
         },
         {
           "type": "ul",
           "items": [
-            "Six types of transaction [will no longer need notarising](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), according to the Ho Chi Minh City People's Council, and other laws will decide which ones do.",
+            "Six types of transaction [no longer need notarising](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), according to the Ho Chi Minh City People's Council, and other laws will decide which ones do.",
             "Notaries should [look up information in existing databases](https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html) before asking you for papers, according to Quang Ngai's Department of Justice. You may pay a data fee.",
             "Provinces may move the certification of transactions from People's Committees to notary offices. Call your ward first if you need a contract certified."
           ]
@@ -454,7 +454,7 @@
     "vietnam-work-permit-for-english-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "d036fc756bb16465d1e459507963f7048a815acf46be8a68c23a0bcc921315a2",

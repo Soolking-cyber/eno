@@ -1,5 +1,5 @@
 {
- "source": "f300d6a89a1a14a5",
+ "source": "4b9b8090153a35c8",
  "strings": {
   "Carbi car rental in HCMC: prices, deposit and documents": "Carbi 렌터카 HCMC: 요금, 보증금, 필요 서류",
   "Carbi car rental in Ho Chi Minh City: the day rate for all 13 self-drive cars, what the deposit terms leave open, the licence you need and how to book.": "Ho Chi Minh City의 Carbi 렌터카 안내: 셀프 드라이브 차량 13대 전체의 하루 요금, 보증금 조건에서 확인할 점, 필요한 면허와 예약 방법.",
@@ -127,7 +127,7 @@
   "Booking a private owner's car in an app": "개인 소유 차량을 앱으로 예약하려는 경우",
   "Asks for Vietnamese household papers": "베트남 세대 관련 서류를 요구함",
   "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), with driver": "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), 기사 포함",
-  "{{vnd:1500000-2500000}} for 4 to 7 seats, before 8% VAT": "4~7인승 {{vnd:1500000-2500000}}, 8% VAT 별도",
+  "{{vnd:1500000-2500000}} for 4 to 7 seats, before 10% VAT": "4~7인승 {{vnd:1500000-2500000}}, 10% VAT 별도",
   "None mentioned": "언급 없음",
   "Anyone without a valid licence": "유효한 면허가 없는 경우",
   "Limited to 10 hours and 100 km a day": "하루 10시간, 100 km로 제한",

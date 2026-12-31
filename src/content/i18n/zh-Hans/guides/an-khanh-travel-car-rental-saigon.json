@@ -1,7 +1,7 @@
 {
- "source": "81fee2224d12e320",
+ "source": "c0021b1babe59c3a",
  "strings": {
-  "An Khánh Travel car rental: prices, deposit, drivers (2026)": "An Khánh Travel 租车指南：价格、押金与带司机用车（2026）",
+  "An Khánh Travel car rental: prices, deposit, drivers (2027)": "An Khánh Travel 租车指南：价格、押金与带司机用车（2027）",
   "An Khánh Travel's day rates for 17 self-drive cars in Ho Chi Minh City, the deposit, late fees, licence rules, and what it leaves out about cars with a driver.": "An Khánh Travel 在胡志明市 17 辆自驾车的日租价、押金、超时费和驾照要求，以及它在带司机用车方面没有说明的内容。",
   "An Khánh Travel car rental in Ho Chi Minh City: prices, cars with a driver and terms": "胡志明市 An Khánh Travel 租车：价格、带司机用车与租赁条款",
   "Car rental": "租车",
@@ -52,7 +52,7 @@
   "Can you hire a car with a driver?": "可以租带司机的车吗？",
   "Yes, but only by asking for a quote. An Khánh Travel's [page on cars with a driver](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) promises a clean car, door-to-door pick-up and careful driving, and gives no price or limits as of December 2026. The rates in the table above do not include a driver.": "可以，但只能通过询价。An Khánh Travel 的[带司机用车页面](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe)承诺车辆干净、上门接送、驾驶谨慎，但截至 2026 年 12 月，没有给出价格或任何限制条件。上表中的价格不含司机。",
   "For a yardstick, another company in the city publishes its rates. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) lists these for a full day of 10 hours and 100 km, as of December 2026:": "作为参照，该市另一家公司公布了自己的价格。截至 2026 年 12 月，[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) 列出的全天（10 小时、100 公里）价格如下：",
-  "Saigon Car's published full-day rates with a driver, December 2026, before 8% VAT. These are not An Khánh Travel's prices.": "Saigon Car 公布的带司机全天价格，2026 年 12 月，未含 8% 增值税。这些不是 An Khánh Travel 的价格。",
+  "Saigon Car's published full-day rates with a driver, December 2026, before 10% VAT, the rate from 1 January 2027. These are not An Khánh Travel's prices.": "Saigon Car 公布的带司机全天价格，2026 年 12 月，未含 10% 增值税（自 2027 年 1 月 1 日起的税率）。这些不是 An Khánh Travel 的价格。",
   "Vehicle": "车型",
   "Passengers": "乘客人数",
   "Full day": "全天",

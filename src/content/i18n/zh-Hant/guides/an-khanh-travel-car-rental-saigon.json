@@ -1,7 +1,7 @@
 {
- "source": "81fee2224d12e320",
+ "source": "c0021b1babe59c3a",
  "strings": {
-  "An Khánh Travel car rental: prices, deposit, drivers (2026)": "An Khánh Travel租車：價格、押金與司機（2026）",
+  "An Khánh Travel car rental: prices, deposit, drivers (2027)": "An Khánh Travel租車：價格、押金與司機（2027）",
   "An Khánh Travel's day rates for 17 self-drive cars in Ho Chi Minh City, the deposit, late fees, licence rules, and what it leaves out about cars with a driver.": "整理An Khánh Travel在胡志明市17款自駕車的日租價、押金、逾時費與駕照規定，以及附司機包車服務未公開的資訊。",
   "An Khánh Travel car rental in Ho Chi Minh City: prices, cars with a driver and terms": "An Khánh Travel胡志明市租車：價格、附司機包車與租賃條件",
   "Car rental": "租車",
@@ -52,7 +52,7 @@
   "Can you hire a car with a driver?": "可以租附司機的車嗎？",
   "Yes, but only by asking for a quote. An Khánh Travel's [page on cars with a driver](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) promises a clean car, door-to-door pick-up and careful driving, and gives no price or limits as of December 2026. The rates in the table above do not include a driver.": "可以，但必須詢價。An Khánh Travel的[附司機包車頁面](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe)承諾車輛整潔、到府接送、駕駛謹慎，但截至2026年12月沒有列出價格或任何使用限制。上方表格的價格不含司機。",
   "For a yardstick, another company in the city publishes its rates. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) lists these for a full day of 10 hours and 100 km, as of December 2026:": "若要有個參考基準，當地另一家公司有公開價格。截至2026年12月，[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)列出的全日價格如下，全日以10小時、100公里計：",
-  "Saigon Car's published full-day rates with a driver, December 2026, before 8% VAT. These are not An Khánh Travel's prices.": "Saigon Car公開的附司機全日價格，2026年12月，未含8% VAT。這些不是An Khánh Travel的價格。",
+  "Saigon Car's published full-day rates with a driver, December 2026, before 10% VAT, the rate from 1 January 2027. These are not An Khánh Travel's prices.": "Saigon Car公開的附司機全日價格，2026年12月，未含10% VAT（2027年1月1日起的稅率）。這些不是An Khánh Travel的價格。",
   "Vehicle": "車型",
   "Passengers": "乘客人數",
   "Full day": "全日",

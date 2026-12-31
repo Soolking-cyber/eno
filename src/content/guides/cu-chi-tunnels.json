@@ -1,7 +1,7 @@
 {
   "slug": "cu-chi-tunnels",
-  "title": "Cu Chi Tunnels: Tickets, Getting There and Tours (2026)",
-  "description": "Cu Chi Tunnels in 2026: the foreign-visitor ticket since February, Ben Dinh or Ben Duoc, buses 13 and 79, taxi and speedboat costs, and what tours include.",
+  "title": "Cu Chi Tunnels: Tickets, Getting There and Tours (2027)",
+  "description": "Cu Chi Tunnels in 2027: the foreign-visitor ticket, Ben Dinh or Ben Duoc, buses 13 and 79, taxi and speedboat costs, and what tours include.",
   "h1": "Cu Chi Tunnels: how to plan your visit and compare ticket and tour options",
   "eyebrow": "Day trips from Saigon",
   "intro": "The Cu Chi Tunnels are about 55 to 70 km north-west of central Ho Chi Minh City and open from 7:00 to 17:00 every day. Most visitors go on a half-day tour to Ben Dinh or Ben Duoc. The foreign-visitor ticket went up on 1 February 2026 and is now two fees, a heritage fee and a guide-service fee. You can get there by tour coach, a private car, a speedboat on the Saigon River, or city buses 13 and 79, which take about 3 hours each way.",
@@ -33,11 +33,11 @@
     },
     {
       "id": "how-much-is-the-ticket",
-      "title": "How much is the Cu Chi Tunnels ticket in 2026?",
+      "title": "How much is the Cu Chi Tunnels ticket in 2027?",
       "blocks": [
         {
           "type": "p",
-          "text": "A foreign adult pays **{{vnd:135000}}**. That is a {{vnd:35000}} heritage fee plus a {{vnd:100000}} service-and-guide ticket, and it has applied since 1 February 2026. [Les Rives](https://lesrivesexperience.com/cu-chi-tunnels/) gives this as the price the site's management board has charged since that date, and [Saigon Adventure](https://saigonadventure.com/cu-chi-tunnels-tour-price) (prices checked August 2026) gives the same figure. Vietnamese adults pay only the {{vnd:35000}} heritage fee."
+          "text": "A foreign adult pays **{{vnd:135000}}**. That is a {{vnd:35000}} heritage fee plus a {{vnd:100000}} service-and-guide ticket, and it has applied since 1 February 2026. [Les Rives](https://lesrivesexperience.com/cu-chi-tunnels/) gives this as the price the site's management board has charged since that date, and [Saigon Adventure](https://saigonadventure.com/cu-chi-tunnels-tour-price) (prices checked August 2026) gives the same figure. Vietnamese adults pay only the {{vnd:35000}} heritage fee. No new price for 2027 had been published as of 31 December 2026."
         },
         {
           "type": "table",
@@ -172,8 +172,8 @@
             [
               "City bus 13 + 79 (Ben Duoc)",
               "About 2.5–3.5 hours",
-              "Free until 31 December 2026 under the city's free-bus scheme (since 1 October riders verify on boarding, e.g. with a bank card or the MultiGo app); about {{vnd:7000-10000}} a ride otherwise",
-              "Vietnam Airlines; Silverland, Nov 2026"
+              "Free until 31 December 2027 under the city's free-bus scheme, which the [People's Council extended](https://tienphong.vn/tphcm-mien-phi-ve-xe-buyt-cho-nguoi-dan-trong-nam-2027-post1901548.tpo) in December 2026 (since 1 October 2026 riders verify on boarding, e.g. with a bank card or the MultiGo app); about {{vnd:7000-10000}} a ride otherwise",
+              "Tien Phong, Dec 2026; Vietnam Airlines; Silverland, Nov 2026"
             ],
             [
               "Taxi or Grab",
@@ -388,6 +388,11 @@
       "title": "Việt Nam có \"ngôi làng trong lòng đất\" được trang du lịch lớn nhất thế giới vinh danh",
       "publisher": "CafeF",
       "url": "https://cafef.vn/viet-nam-co-ngoi-lang-trong-long-dat-duoc-trang-du-lich-lon-nhat-the-gioi-vinh-danh-diem-tham-quan-hang-dau-chau-a-188260610162656819.chn"
+    },
+    {
+      "title": "TPHCM miễn phí vé xe buýt cho người dân trong năm 2027",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/tphcm-mien-phi-ve-xe-buyt-cho-nguoi-dan-trong-nam-2027-post1901548.tpo"
     }
   ],
   "related": [
@@ -396,7 +401,7 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "0afb956de961e001408ec1f8182e464795ffc4eec75db99387b1057e3b819542",

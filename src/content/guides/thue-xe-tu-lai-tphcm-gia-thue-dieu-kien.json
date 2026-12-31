@@ -150,7 +150,7 @@
         },
         {
           "type": "p",
-          "text": "Dưới đây là một ví dụ về giá thuê xe có tài xế. Theo [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), tính đến tháng 12 năm 2026, xe sedan có tài xế giá {{vnd:1500000}} cho một ngày đầy đủ 10 giờ hoặc 100 km. SUV 7 chỗ giá {{vnd:1800000}} và xe van 16 chỗ giá {{vnd:2200000}}. Các mức giá này chưa gồm 8% VAT. Trang của Saigon Car cho biết giá đã gồm nhiên liệu, phí cầu đường, phí đỗ xe và tài xế nói được tiếng Anh. Mỗi giờ thêm có giá {{vnd:100000-300000}}, tùy loại xe."
+          "text": "Dưới đây là một ví dụ về giá thuê xe có tài xế. Theo [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), tính đến tháng 12 năm 2026, xe sedan có tài xế giá {{vnd:1500000}} cho một ngày đầy đủ 10 giờ hoặc 100 km. SUV 7 chỗ giá {{vnd:1800000}} và xe van 16 chỗ giá {{vnd:2200000}}. Các mức giá này chưa gồm VAT: trang của Saigon Car, xem ngày 31 tháng 12 năm 2026, ghi giá chưa gồm 10% VAT, mức áp dụng từ ngày 1 tháng 1 năm 2027. Trang này cho biết giá đã gồm nhiên liệu, phí cầu đường, phí đỗ xe và tài xế nói được tiếng Anh. Mỗi giờ thêm có giá {{vnd:100000-300000}}, tùy loại xe."
         },
         {
           "type": "table",
@@ -299,7 +299,7 @@
             [
               "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)",
               "Xe có tài xế",
-              "{{vnd:1500000}} một ngày đầy đủ cho sedan, cộng 8% VAT",
+              "{{vnd:1500000}} một ngày đầy đủ cho sedan, cộng 10% VAT",
               "Người không có bằng lái hợp lệ, nhóm đông, đưa đón sân bay",
               "Không có xe tự lái"
             ],
@@ -418,7 +418,7 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-12",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "d4a8ff77240cee9eed30c0bf86161971b03c08352b6aa481b62df82fad3e9310",

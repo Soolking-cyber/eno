@@ -1,14 +1,14 @@
 {
   "slug": "thue-cho-thue-nha-2026-cach-ke-khai",
-  "title": "Thuế cho thuê nhà ở Việt Nam 2026: mức thuế và hạn nộp",
-  "description": "Năm 2026, chủ nhà cho thuê khi nào phải nộp thuế, nộp bao nhiêu kèm ví dụ, kê khai mẫu nào chậm nhất 31 tháng 1 và đưa giấy tờ gì khi khách thuê cần hóa đơn.",
-  "h1": "Thuế cho thuê nhà ở Việt Nam năm 2026: khi nào phải nộp, nộp bao nhiêu và kê khai thế nào",
+  "title": "Thuế cho thuê nhà ở Việt Nam 2027: mức thuế và hạn nộp",
+  "description": "Năm 2027 chủ nhà cho thuê khi nào phải nộp thuế, được giảm 30% ra sao, khai gì trước hạn 1 tháng 2 và đưa giấy tờ gì khi khách thuê cần hóa đơn.",
+  "h1": "Thuế cho thuê nhà ở Việt Nam năm 2027: khi nào phải nộp, nộp bao nhiêu và kê khai thế nào",
   "eyebrow": "Thuế cho chủ nhà",
-  "intro": "Năm 2026, cá nhân cho thuê nhà ở Việt Nam nộp 5% thuế GTGT trên toàn bộ tiền thuê và 5% thuế TNCN trên phần vượt ngưỡng năm, còn bằng hoặc dưới ngưỡng thì không phải nộp, theo Nghị định 68/2026 và 141/2026. Chủ nhà dưới ngưỡng vẫn phải khai báo tiền thuê. Hạn tiếp theo là 31 tháng 1 năm 2027, rơi vào Chủ nhật nên theo quy định được chuyển sang thứ Hai, 1 tháng 2. Đây là thông tin chung, không phải tư vấn thuế.",
+  "intro": "Năm 2027, cũng như năm 2026, cá nhân cho thuê nhà ở Việt Nam nộp 5% thuế GTGT trên toàn bộ tiền thuê và 5% thuế TNCN trên phần vượt ngưỡng năm; bằng hoặc dưới ngưỡng thì không phải nộp. Khoản thuế TNCN của hai năm này được giảm 30% cho cá nhân cư trú thuế có doanh thu cả năm không quá 10 tỷ đồng. Chủ nhà dưới ngưỡng vẫn phải khai báo tiền thuê. Hạn khai tiền thuê năm 2026 là 31 tháng 1 năm 2027, một ngày Chủ nhật, nên chuyển sang thứ Hai, 1 tháng 2. Đây là thông tin chung, không phải tư vấn thuế.",
   "keyPoints": [
     "**Ngưỡng là {{vnd:1000000000}} tiền thuê một năm**, cộng gộp tất cả bất động sản của bạn, theo [Cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/huong-dan-trien-khai-nghi-dinh-so-141-2026-nd-cp-ve-chinh-sach-thue-doi-voi-ho-kinh-doanh-doanh-nghiep-119260502203430701.htm), tính đến tháng 5 năm 2026. Ngưỡng này áp dụng từ ngày 1 tháng 1 năm 2026.",
-    "**Vượt ngưỡng, thuế GTGT là 5% trên toàn bộ tiền thuê**, còn thuế thu nhập cá nhân là 5% chỉ trên phần vượt ngưỡng.",
-    "**Vượt ngưỡng một chút cũng tốn kém.** Theo tính toán của chúng tôi, tiền thuê {{vnd:1010000000}} một năm phải nộp {{vnd:51000000}} tiền thuế, trong khi {{vnd:1000000000}} thì không phải nộp gì.",
+    "**Vượt ngưỡng, thuế GTGT là 5% trên toàn bộ tiền thuê**, còn thuế thu nhập cá nhân là 5% chỉ trên phần vượt ngưỡng, được giảm 30% cho năm 2026 và 2027 nếu doanh thu cả năm không quá {{vnd:10000000000}}.",
+    "**Vượt ngưỡng một chút cũng tốn kém.** Theo tính toán của chúng tôi, tiền thuê {{vnd:1010000000}} một năm phải nộp {{vnd:50850000}} tiền thuế, trong khi {{vnd:1000000000}} thì không phải nộp gì.",
     "**Không phải nộp thuế không có nghĩa là không phải nộp tờ khai.** Chủ nhà dưới ngưỡng vẫn phải khai báo tiền thuê trong năm theo Mẫu 01/BĐS.",
     "**Chủ nhà không bắt buộc xuất hóa đơn điện tử cho tiền thuê** từ ngày 1 tháng 7 năm 2026, bất kể thu nhập bao nhiêu. Khách thuê là công ty sẽ dùng hợp đồng thuê và chứng từ thanh toán để thay thế."
   ],
@@ -23,20 +23,21 @@
         },
         {
           "type": "p",
-          "text": "Thuế cho thuê nhà ở Việt Nam chính là hai loại thuế này, được khai chung trên một tờ khai và do cơ quan thuế quản lý khu vực có bất động sản thu. Hai nghị định đặt ra quy định cho năm 2026:"
+          "text": "Thuế cho thuê nhà ở Việt Nam chính là hai loại thuế này, được khai chung trên một tờ khai và do cơ quan thuế quản lý khu vực có bất động sản thu. Ba nghị định đặt ra quy định cho năm 2026 và 2027:"
         },
         {
           "type": "ul",
           "items": [
             "**Nghị định 68/2026/ND-CP**, ngày 5 tháng 3 năm 2026, quy định ai khai, khai ở đâu và khi nào. Xem [bản Công báo chính thức bằng tiếng Việt](https://congbaocdn.chinhphu.vn/180507251028987904/2026/3/18/469047-1773796836_v1_1773803477_signed.pdf) hoặc [bản tiếng Anh](https://english.luatvietnam.vn/decreeno68-2026-nd-cpdatedmarch052026ofthegovernmentprovidingtaxpoliciesandtaxadministrationforbusinesshouseholdsandbusinessind-427630-doc1.html).",
-            "**Nghị định 141/2026/ND-CP**, ngày 29 tháng 4 năm 2026, nâng ngưỡng từ {{vnd:500000000}} lên {{vnd:1000000000}}, có hiệu lực từ ngày 1 tháng 1 năm 2026. Xem [trang của Chính phủ về nghị định](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm) hoặc [bản tiếng Anh](https://english.luatvietnam.vn/decree-no-141-2026-nd-cp-dated-april-29-2026-of-the-government-amending-and-supplementing-a-number-of-articles-of-decree-no-68-2026-nd-cp-providing-433387-doc1.html)."
+            "**Nghị định 141/2026/ND-CP**, ngày 29 tháng 4 năm 2026, nâng ngưỡng từ {{vnd:500000000}} lên {{vnd:1000000000}}, có hiệu lực từ ngày 1 tháng 1 năm 2026. Xem [trang của Chính phủ về nghị định](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-so-141-2026-nd-cp-nang-nguong-doanh-thu-khong-phai-chiu-thue-len-1-ty-dong-119260504154326455.htm) hoặc [bản tiếng Anh](https://english.luatvietnam.vn/decree-no-141-2026-nd-cp-dated-april-29-2026-of-the-government-amending-and-supplementing-a-number-of-articles-of-decree-no-68-2026-nd-cp-providing-433387-doc1.html).",
+            "**Nghị định 398/2026/NĐ-CP**, ngày 29 tháng 10 năm 2026, giảm 30% thuế thu nhập cá nhân từ kinh doanh cho năm 2026 và 2027, áp dụng với người cư trú có doanh thu cả năm không quá {{vnd:10000000000}}. Chủ nhà cho thuê thuộc diện được giảm, theo [Tạp chí Kinh tế - Tài chính](https://thuehaiquan.tapchikinhtetaichinh.vn/doanh-thu-cho-thue-nha-bao-nhieu-thi-phai-nop-thue-176236.html), tháng 12 năm 2026. Xem [trang của Chính phủ về nghị định](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm)."
           ]
         },
         {
           "type": "callout",
           "tone": "warning",
           "title": "Xem kỹ ngày đăng của mọi bài bạn đọc",
-          "text": "Các trang viết trước ngày 29 tháng 4 năm 2026, kể cả trang chính thức, vẫn ghi {{vnd:500000000}}. Các trang cũ hơn ghi {{vnd:100000000}}. Cả hai đều không phải ngưỡng của năm 2026."
+          "text": "Các trang viết trước ngày 29 tháng 4 năm 2026, kể cả trang chính thức, vẫn ghi {{vnd:500000000}}. Các trang cũ hơn ghi {{vnd:100000000}}. Cả hai đều không phải ngưỡng hiện hành."
         },
         {
           "type": "h3",
@@ -58,19 +59,19 @@
     },
     {
       "id": "how-much-tax",
-      "title": "Thuế cho thuê nhà ở Việt Nam năm 2026 là bao nhiêu?",
+      "title": "Thuế cho thuê nhà ở Việt Nam năm 2027 là bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Khi vượt ngưỡng, bạn nộp 5% thuế GTGT trên toàn bộ tiền thuê cả năm, cộng 5% thuế thu nhập cá nhân trên phần tiền thuê vượt {{vnd:1000000000}}. [Cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/chinh-sach-moi-ve-thue-voi-ho-ca-nhan-cho-thue-bat-dong-san-119260312092953897.htm) đăng cả hai công thức, nhưng dùng ngưỡng cũ. [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/huong-dan-ho-kinh-doanh-khai-thue-cho-thue-bat-dong-san-565-110866-article.html) đã đăng công thức thuế thu nhập với ngưỡng mới vào tháng 7 năm 2026."
+          "text": "Khi vượt ngưỡng, bạn nộp 5% thuế GTGT trên toàn bộ tiền thuê cả năm, cộng 5% thuế thu nhập cá nhân trên phần tiền thuê vượt {{vnd:1000000000}}. Với năm 2026 và 2027, bạn được giảm 30% khoản thuế thu nhập này (không giảm thuế GTGT) nếu doanh thu cả năm không quá {{vnd:10000000000}}. Bạn kê khai giảm thuế theo Mẫu số 01 của [Nghị định 398/2026](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm), nộp cùng tờ khai. Nếu đã khai thuế năm 2026 mà chưa tính giảm, bạn có thể khai bổ sung. [Cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/chinh-sach-moi-ve-thue-voi-ho-ca-nhan-cho-thue-bat-dong-san-119260312092953897.htm) đăng cả hai công thức, nhưng dùng ngưỡng cũ. [LuatVietnam](https://luatvietnam.vn/thue-phi-le-phi/huong-dan-ho-kinh-doanh-khai-thue-cho-thue-bat-dong-san-565-110866-article.html) đã đăng công thức thuế thu nhập với ngưỡng mới vào tháng 7 năm 2026."
         },
         {
           "type": "table",
-          "caption": "Ví dụ tính thuế cho tiền thuê trọn một năm dương lịch, do eno.vn tính theo thuế suất năm 2026",
+          "caption": "Ví dụ tính thuế cho tiền thuê trọn một năm dương lịch, do eno.vn tính theo thuế suất năm 2026 và 2027, đã giảm 30%",
           "headers": [
             "Tiền thuê cả năm",
             "Thuế GTGT (5% toàn bộ tiền thuê)",
-            "Thuế TNCN (5% phần vượt ngưỡng)",
+            "Thuế TNCN (5% phần vượt ngưỡng, giảm 30%)",
             "Tổng tiền thuế"
           ],
           "rows": [
@@ -89,26 +90,26 @@
             [
               "{{vnd:1010000000}}",
               "{{vnd:50500000}}",
-              "{{vnd:500000}}",
-              "{{vnd:51000000}}"
+              "{{vnd:350000}}",
+              "{{vnd:50850000}}"
             ],
             [
               "{{vnd:1080000000}} (hai căn giá {{vnd:60000000}} và {{vnd:30000000}} một tháng)",
               "{{vnd:54000000}}",
-              "{{vnd:4000000}}",
-              "{{vnd:58000000}}"
+              "{{vnd:2800000}}",
+              "{{vnd:56800000}}"
             ],
             [
               "{{vnd:1200000000}} (một căn giá {{vnd:100000000}} một tháng)",
               "{{vnd:60000000}}",
-              "{{vnd:10000000}}",
-              "{{vnd:70000000}}"
+              "{{vnd:7000000}}",
+              "{{vnd:67000000}}"
             ],
             [
               "{{vnd:1500000000}}",
               "{{vnd:75000000}}",
-              "{{vnd:25000000}}",
-              "{{vnd:100000000}}"
+              "{{vnd:17500000}}",
+              "{{vnd:92500000}}"
             ]
           ]
         },
@@ -118,7 +119,7 @@
         },
         {
           "type": "p",
-          "text": "Bạn có thể thu về ít hơn so với khi cho thuê rẻ hơn một chút. Khi đã vượt ngưỡng, thuế GTGT tính trên từng đồng tiền thuê, nên chủ nhà thu khoảng {{vnd:1055000000}} chỉ còn lại dưới {{vnd:1000000000}} một chút sau thuế. Nếu tổng tiền thuê của bạn sẽ rơi vào khoảng hẹp đó, hãy tính trước khi đồng ý tăng giá thuê hoặc ký hợp đồng mới."
+          "text": "Bạn có thể thu về ít hơn so với khi cho thuê rẻ hơn một chút. Khi đã vượt ngưỡng, thuế GTGT tính trên từng đồng tiền thuê, nên chủ nhà thu khoảng {{vnd:1054000000}} chỉ còn lại dưới {{vnd:1000000000}} một chút sau thuế. Nếu tổng tiền thuê của bạn sẽ rơi vào khoảng hẹp đó, hãy tính trước khi đồng ý tăng giá thuê hoặc ký hợp đồng mới."
         },
         {
           "type": "h3",
@@ -140,7 +141,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Chủ nhà khai, một hoặc hai lần mỗi năm, và tiền thuế nếu có phải nộp cùng hạn với tờ khai. Với tiền thuê năm 2026, hạn còn lại là 31 tháng 1 năm 2027."
+          "text": "Chủ nhà khai, một hoặc hai lần mỗi năm, và tiền thuế nếu có phải nộp cùng hạn với tờ khai. Với tiền thuê năm 2026, hạn còn lại là 31 tháng 1 năm 2027. Với tiền thuê năm 2027, bạn khai một lần chậm nhất 31 tháng 1 năm 2028, hoặc hai lần chậm nhất 31 tháng 7 năm 2027 và 31 tháng 1 năm 2028. Ngày 31 tháng 7 năm 2027 là thứ Bảy nên hạn này chuyển sang thứ Hai, 2 tháng 8."
         },
         {
           "type": "table",
@@ -195,7 +196,7 @@
           "items": [
             {
               "title": "Cộng tiền thuê cả năm",
-              "text": "Cộng tiền thuê của mọi căn bạn cho thuê từ ngày 1 tháng 1 đến ngày 31 tháng 12 năm 2026. Giữ lại hợp đồng thuê và sao kê ngân hàng để chứng minh con số này."
+              "text": "Cộng tiền thuê của mọi căn bạn cho thuê từ ngày 1 tháng 1 đến ngày 31 tháng 12 của năm bạn đang khai. Với kỳ khai sắp đến hạn, đó là năm 2026. Giữ lại hợp đồng thuê và sao kê ngân hàng để chứng minh con số này."
             },
             {
               "title": "Chọn cơ quan thuế",
@@ -307,7 +308,7 @@
         },
         {
           "type": "p",
-          "text": "Có một điểm cần kiểm tra. Điều khoản về thuế thu nhập trong Nghị định 68/2026/ND-CP viết cho cá nhân thuộc diện ở Việt Nam lâu dài theo luật thuế và không nhắc đến chủ nhà ngoài diện này. Nếu bạn ở Việt Nam dưới 183 ngày một năm, hãy đề nghị cơ quan thuế nơi có căn nhà xác nhận trường hợp của bạn bằng văn bản."
+          "text": "Có một điểm cần kiểm tra. Điều khoản về thuế thu nhập trong Nghị định 68/2026/ND-CP viết cho cá nhân thuộc diện ở Việt Nam lâu dài theo luật thuế và không nhắc đến chủ nhà ngoài diện này. Mức giảm 30% của Nghị định 398/2026 cũng chỉ dành cho cá nhân cư trú thuế. Nếu bạn ở Việt Nam dưới 183 ngày một năm, hãy đề nghị cơ quan thuế nơi có căn nhà xác nhận trường hợp của bạn bằng văn bản."
         },
         {
           "type": "p",
@@ -440,13 +441,23 @@
       "title": "Ho Chi Minh City Rent Index, 26 December 2026",
       "publisher": "eno.vn",
       "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Nghị định 398/2026/NĐ-CP về giảm thuế thu nhập",
+      "publisher": "Cổng thông tin chính sách của Chính phủ",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm"
+    },
+    {
+      "title": "Doanh thu cho thuê nhà bao nhiêu thì phải nộp thuế?",
+      "publisher": "Tạp chí Kinh tế - Tài chính",
+      "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/doanh-thu-cho-thue-nha-bao-nhieu-thi-phai-nop-thue-176236.html"
     }
   ],
   "related": [
     "personal-income-tax-for-teachers-in-vietnam",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "64e16f43ca27f76767e2cb6a475ac2d9d7908ccf93270768df54f80edd48345c",

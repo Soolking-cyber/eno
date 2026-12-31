@@ -398,7 +398,7 @@
         },
         {
           "type": "p",
-          "text": "Mức sàn theo luật thấp hơn nhiều so với tiền công trên thị trường. Mức này tăng lên {{vnd:27400}} một giờ ở Vùng I từ ngày 1 tháng 1 năm 2027 theo Nghị định 399/2026/ND-CP, theo [VietnamPlus](https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp), tháng 11 năm 2026. Mức này áp dụng cho người có hợp đồng lao động."
+          "text": "Mức sàn theo luật thấp hơn nhiều so với tiền công trên thị trường. Từ ngày 1 tháng 1 năm 2027, mức này là {{vnd:27400}} một giờ ở Vùng I, theo Nghị định 399/2026/ND-CP, theo [VietnamPlus](https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp), tháng 11 năm 2026. Mức này áp dụng cho người có hợp đồng lao động."
         },
         {
           "type": "callout",
@@ -553,7 +553,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "78104957a085f67af2fdef19ff92569aadbe73ffe520680ea8ace47374525b9f",

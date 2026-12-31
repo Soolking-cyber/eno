@@ -1,6 +1,6 @@
 {
   "slug": "can-ho-mini-tan-binh",
-  "title": "Căn hộ mini Tân Bình cho thuê: giá và các khoản phí (2026)",
+  "title": "Căn hộ mini Tân Bình cho thuê: giá và các khoản phí (2027)",
   "description": "Giá thuê căn hộ mini Tân Bình theo diện tích và phường, tổng chi phí mỗi tháng gồm điện, nước, phí dịch vụ và những điều cần kiểm tra trước khi trả tiền.",
   "h1": "Căn hộ mini cho thuê ở Tân Bình: chi phí mỗi tháng và những điều cần kiểm tra",
   "eyebrow": "Thuê nhà ở Tân Bình",
@@ -139,7 +139,7 @@
         },
         {
           "type": "p",
-          "text": "Nếu hợp đồng thuê dưới 12 tháng và chủ nhà không kê khai đủ số người ở, [toàn bộ công tơ được tính theo giá bậc hai](https://lsvn.vn/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-a166812.html), hiện là {{vnd:2289}} chưa gồm VAT. Với giá đó, 150 kWh tốn khoảng {{vnd:343000}}. Với giá {{vnd:4000}} mỗi kWh, số tiền là {{vnd:600000}}."
+          "text": "Nếu hợp đồng thuê dưới 12 tháng và chủ nhà không kê khai đủ số người ở, [toàn bộ công tơ được tính theo giá bậc hai](https://lsvn.vn/cach-tinh-tien-dien-sinh-hoat-cua-nguoi-thue-nha-tu-02-12-2025-a166812.html), hiện là {{vnd:2289}} chưa gồm VAT. Với giá đó, 150 kWh tốn khoảng {{vnd:343000}}, hoặc khoảng {{vnd:378000}} khi cộng [thuế GTGT 10% áp dụng từ ngày 1 tháng 1 năm 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html). Với giá {{vnd:4000}} mỗi kWh, số tiền là {{vnd:600000}}."
         },
         {
           "type": "p",
@@ -313,7 +313,7 @@
             },
             {
               "title": "Hỏi về thiết bị báo cháy tự động truyền tin",
-              "text": "Thời hạn chung cả nước là ngày 1 tháng 1 năm 2027, còn mục tiêu riêng của thành phố là ngày 15 tháng 10 năm 2026, cũng theo bài của VTC News. Hãy hỏi tòa nhà này có thuộc diện phải lắp không và đã lắp chưa."
+              "text": "Thời hạn đối với nhà ở tại thành phố trực thuộc trung ương, gồm TP. Hồ Chí Minh, là ngày 1 tháng 7 năm 2027, theo [Nghị định 105/2025/NĐ-CP](https://english.luatvietnam.vn/an-ninh-trat-tu/decree-105-2025-nd-cp-detail-law-on-fire-prevention-firefighting-rescue-and-salvage-400511-d1.html), còn mục tiêu riêng của thành phố là ngày 15 tháng 10 năm 2026, theo bài của VTC News. Hãy hỏi tòa nhà này có thuộc diện phải lắp không và đã lắp chưa."
             },
             {
               "title": "Đối chiếu chủ sở hữu với hợp đồng thuê",
@@ -480,6 +480,16 @@
       "title": "Apartments for rent in Tan Binh, December 2026",
       "publisher": "Muaban.net",
       "url": "https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-tan-binh-ho-chi-minh"
+    },
+    {
+      "title": "Nghị định 105/2025/NĐ-CP về phòng cháy, chữa cháy và cứu nạn, cứu hộ",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/an-ninh-trat-tu/decree-105-2025-nd-cp-detail-law-on-fire-prevention-firefighting-rescue-and-salvage-400511-d1.html"
+    },
+    {
+      "title": "Chính sách giảm 2% thuế GTGT hết hiệu lực từ 01/01/2027",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
     }
   ],
   "related": [
@@ -487,7 +497,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "03988c79a0f807bb90845b1a8a0e5f3ffe8317fe2988b440a3f8259271de5f19",

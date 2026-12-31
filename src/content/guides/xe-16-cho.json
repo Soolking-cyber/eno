@@ -7,7 +7,7 @@
   "intro": "A 16-seat van with a driver fits about 8 to 12 people with full luggage, and a 7-seat car about 4 to 6, according to Ho Chi Minh City rental operators' pages read on 13 December 2026. Their prices include the driver and fuel, and usually tolls. Parking, VAT, the driver's overnight costs and late hours are often extra. Before you pay a deposit, check that the van is licensed to carry paying passengers. You will know this if it has yellow number plates and an XE HỢP ĐỒNG (contract vehicle) badge.",
   "keyPoints": [
     "Group size decides the vehicle. A 7-seat car suits about 4–6 people with moderate luggage. A 16-seat van suits about 8–12 people with a lot of luggage, or more people if they carry light bags, according to [Xe24h](https://xe24h.net/thue-xe-16-cho-di-san-bay/) (September 2026).",
-    "For a 16-seat Ford Transit, [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) listed {{vnd:800000}} for a Tan Son Nhat airport transfer and {{vnd:1940000}} for an 8-hour city day. These were its November 2026 prices.",
+    "For a 16-seat Ford Transit, [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) listed {{vnd:800000}} for a Tan Son Nhat airport transfer and {{vnd:1940000}} for a 10-hour city day. These were its December 2026 prices.",
     "For a 7-seat car, a December 2026 table from [Thuê Xe Đi Tỉnh](https://thuexeditinh.vn/thue-xe-7-cho/) gave {{vnd:1400000-1600000}} for a city day and {{vnd:1800000-2000000}} for a day trip to Vung Tau.",
     "Fuel and the driver are included in every price list quoted here. Parking, ferry and entry tickets, VAT, late hours and the driver's meals and room on overnight trips are usually extra.",
     "A van that may legally carry paying passengers has yellow number plates and an XE HỢP ĐỒNG badge on the windscreen. When 8 or more passengers charter the whole vehicle, a written contract must be signed before the trip ([Decree 158/2024/ND-CP, Article 7](https://luatvietnam.vn/giao-thong/kinh-doanh-van-tai-hanh-khach-theo-hop-dong-863-100554-article.html))."
@@ -73,7 +73,7 @@
         },
         {
           "type": "p",
-          "text": "Both are 16-seat vans, and operators charge more for the Solati. In its November 2026 prices, [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) charged about {{vnd:250000}} more per trip for a Solati than for a Transit on most routes. Ask the operator for the model and the year of manufacture, because both are written on the contract."
+          "text": "Both are 16-seat vans, and operators charge more for the Solati. In its December 2026 prices, [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/) charged about {{vnd:250000}} more per trip for a Solati than for a Transit on most routes. Ask the operator for the model and the year of manufacture, because both are written on the contract."
         },
         {
           "type": "callout",
@@ -89,18 +89,18 @@
       "blocks": [
         {
           "type": "p",
-          "text": "From Ho Chi Minh City, a 16-seat van with a driver cost {{vnd:800000-1000000}} for an airport transfer and {{vnd:1800000-2190000}} for an 8-hour city day. These figures come from the price lists read on 13 December 2026. Out-of-town trips are priced by route and number of days, so Vung Tau and Da Lat each have their own rows."
+          "text": "From Ho Chi Minh City, a 16-seat van with a driver cost {{vnd:800000-1000000}} for an airport transfer and {{vnd:1800000-2190000}} for a city day of 8 to 10 hours. These figures come from the price lists read on 31 December 2026. Out-of-town trips are priced by route and number of days, so Vung Tau and Da Lat each have their own rows."
         },
         {
           "type": "p",
-          "text": "According to [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/), its prices were updated in November 2026 and assume diesel at {{vnd:25000}} a litre. According to [Thuê Xe Giá Rẻ Sài Gòn](https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html), its list was posted on 6 January 2026. [Xe Thiên Phương](https://www.xethienphuong.vn/thue-xe-tphcm/thue-xe-16-cho-tphcm/thue-xe-16-cho-di-da-lat) gives no date on its Da Lat page, and its own figures differ between sections, so treat them as a range."
+          "text": "According to [Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/), its prices were updated in December 2026 and assume diesel at {{vnd:25000}} a litre. According to [Thuê Xe Giá Rẻ Sài Gòn](https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html), its list was posted on 6 January 2026. [Xe Thiên Phương](https://www.xethienphuong.vn/thue-xe-tphcm/thue-xe-16-cho-tphcm/thue-xe-16-cho-di-da-lat) gives no date on its Da Lat page, and its own figures differ between sections, so treat them as a range."
         },
         {
           "type": "table",
-          "caption": "16-seat van with driver, from Ho Chi Minh City, as published by each operator (read 13 December 2026)",
+          "caption": "16-seat van with driver, from Ho Chi Minh City, as published by each operator (read 31 December 2026)",
           "headers": [
             "Trip",
-            "Haloca Travel (Nov 2026), Transit / Solati",
+            "Haloca Travel (Dec 2026), Transit / Solati",
             "Thuê Xe Giá Rẻ Sài Gòn (Jan 2026), Transit",
             "Others"
           ],
@@ -112,15 +112,15 @@
               "—"
             ],
             [
-              "City, half day (4 hours)",
-              "{{vnd:1580000}} / {{vnd:1680000}} (40 km)",
-              "{{vnd:1500000}} (50 km)",
+              "City, half day",
+              "{{vnd:1580000}} / {{vnd:1680000}} (5 hours, 50 km)",
+              "{{vnd:1500000}} (4 hours, 50 km)",
               "—"
             ],
             [
-              "City, full day (8 hours)",
-              "{{vnd:1940000}} / {{vnd:2190000}} (80 km)",
-              "{{vnd:1800000}} (100 km)",
+              "City, full day",
+              "{{vnd:1940000}} / {{vnd:2190000}} (10 hours, 100 km)",
+              "{{vnd:1800000}} (8 hours, 100 km)",
               "—"
             ],
             [
@@ -286,9 +286,9 @@
             ],
             [
               "VAT",
-              "8% extra",
+              "Extra. The page says 8%, but the rate is [10% from 1 January 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html)",
               "Extra in the price note (its FAQ contradicts this)",
-              "8% or 10% extra",
+              "Extra. The page says 8% or 10%; it is [10% from 1 January 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html)",
               "10% extra"
             ]
           ]
@@ -326,7 +326,7 @@
             },
             {
               "title": "Find the badge and the signs",
-              "text": "The XE HỢP ĐỒNG badge sits at the top right of the inside of the windscreen, below the inspection sticker. The words XE HỢP ĐỒNG must also be shown in reflective lettering on the front and rear glass ([Decree 158/2024, Article 7](https://luatvietnam.vn/giao-thong/kinh-doanh-van-tai-hanh-khach-theo-hop-dong-863-100554-article.html))."
+              "text": "The XE HỢP ĐỒNG badge sits at the top right of the inside of the windscreen, and from 1 January 2027 cars no longer need [an inspection sticker](https://suckhoedoisong.vn/tu-1-1-2027-bo-tem-dang-kiem-tren-kinh-lai-o-to-chu-xe-can-luu-y-gi-169261228102346752.htm) there. The words XE HỢP ĐỒNG must also be shown in reflective lettering on the front and rear glass ([Decree 158/2024, Article 7](https://luatvietnam.vn/giao-thong/kinh-doanh-van-tai-hanh-khach-theo-hop-dong-863-100554-article.html))."
             },
             {
               "title": "Sign a contract before the trip",
@@ -375,7 +375,7 @@
               "[Haloca Travel](https://halocatravel.com/thue-xe-16-cho-tphcm/)",
               "16-seat city day {{vnd:1940000}} (Transit)",
               "Inclusions and late-hour fees stated in detail",
-              "Charges 8% VAT and driver lodging on top"
+              "Charges VAT (10% from 2027) and driver lodging on top"
             ],
             [
               "[Thuê Xe Giá Rẻ Sài Gòn](https://thuexegiaresaigon.net/cho-thue-xe-16-cho.html)",
@@ -448,7 +448,7 @@
   "faqs": [
     {
       "q": "How much does it cost to rent a 16-seat van with a driver in Ho Chi Minh City?",
-      "a": "The price of a 16-seat van with a driver in Ho Chi Minh City depends on the trip, the model and the date. A Hyundai Solati costs more than a Ford Transit, and weekends and holidays cost more. Operators publish separate prices for an airport transfer, an 8-hour city day, Vung Tau and Da Lat. This guide's price table shows these prices, read on 13 December 2026. Always ask whether VAT, parking and the driver's meals are included."
+      "a": "The price of a 16-seat van with a driver in Ho Chi Minh City depends on the trip, the model and the date. A Hyundai Solati costs more than a Ford Transit, and weekends and holidays cost more. Operators publish separate prices for an airport transfer, a city day, Vung Tau and Da Lat. This guide's price table shows these prices, read on 31 December 2026. Always ask whether VAT, parking and the driver's meals are included."
     },
     {
       "q": "How many people can a 16-seat van carry with luggage?",
@@ -535,12 +535,22 @@
       "title": "Car rental in Ho Chi Minh City",
       "publisher": "eno.vn",
       "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
+    },
+    {
+      "title": "Từ 1/1/2027, bỏ tem đăng kiểm trên kính lái ô tô",
+      "publisher": "Sức khỏe & Đời sống",
+      "url": "https://suckhoedoisong.vn/tu-1-1-2027-bo-tem-dang-kiem-tren-kinh-lai-o-to-chu-xe-can-luu-y-gi-169261228102346752.htm"
     }
   ],
   "related": [
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-13",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "a796dc18569ae48b6e64c991e9079c24dc189c890b37fe38e8ec8f40ac93fa13",

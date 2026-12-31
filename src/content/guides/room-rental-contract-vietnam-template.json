@@ -387,14 +387,14 @@
             ],
             [
               "VNeID",
-              "Free from 1 April 2026 to 31 December 2026",
-              "[Người Quan Sát](https://nguoiquansat.vn/tin-vui-hang-trieu-nguoi-dan-duoc-mien-phi-lam-thu-tuc-nay-den-het-nam-2026-293940.html)"
+              "No fee only until 28 February 2027, for level-2 accounts with five items linked. The general waiver ended on 31 December 2026",
+              "[Ha Tinh province](https://hatinh.gov.vn/vi/bai-viet/mien-giam-nhieu-khoan-phi-le-phi-cho-cong-dan-so)"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The fee after 31 December 2026 was not published in the sources read for this guide. Ask the ward police, or check VNeID before you file."
+          "text": "As of 31 December 2026, we had found no extension of the general VNeID waiver. The narrower waiver requires your birth certificate, a bank or e-wallet account, your social security account, your mobile number and your electronic health book in VNeID, according to [Ha Tinh province](https://hatinh.gov.vn/vi/bai-viet/mien-giam-nhieu-khoan-phi-le-phi-cho-cong-dan-so). Check the amount on screen before you file."
         },
         {
           "type": "h3",
@@ -416,7 +416,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "From 1 January 2026, an individual landlord whose total property-rental revenue is {{vnd:1000000000}} a year or less pays no VAT and no personal income tax on it. That is the rule in Decree 141/2026/ND-CP, issued on 29 April 2026, which amends Decree 68/2026/ND-CP, according to [Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm), as of May 2026. The earlier threshold was {{vnd:500000000}} a year, according to the same source."
+          "text": "From 1 January 2026, an individual landlord whose total property-rental revenue is {{vnd:1000000000}} a year or less pays no VAT and no personal income tax on it. That is the rule in Decree 141/2026/ND-CP, issued on 29 April 2026, which amends Decree 68/2026/ND-CP, according to [Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm), as of May 2026. The earlier threshold was {{vnd:500000000}} a year, according to the same source. For 2026 and 2027, the income tax on rent above that figure is cut by 30% for tax residents when yearly revenue is no more than {{vnd:10000000000}}, under [Decree 398/2026/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm). Landlords qualify, according to [Tạp chí Kinh tế - Tài chính](https://thuehaiquan.tapchikinhtetaichinh.vn/doanh-thu-cho-thue-nha-bao-nhieu-thi-phai-nop-thue-176236.html), December 2026."
         },
         {
           "type": "table",
@@ -437,8 +437,8 @@
             [
               "Above {{vnd:1000000000}}",
               "5% of all revenue",
-              "5% of the revenue above {{vnd:1000000000}}",
-              "[Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm)"
+              "5% of the revenue above {{vnd:1000000000}}, less 30% in 2026 and 2027 if yearly revenue is no more than {{vnd:10000000000}}",
+              "[Người Đưa Tin](https://www.nguoiduatin.vn/ho-cho-thue-bat-dong-san-muc-doanh-thu-1-ty-dong-nam-tro-xuong-don-tin-vui-204260506151412037.htm), [Decree 398/2026/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm)"
             ]
           ]
         },
@@ -534,15 +534,15 @@
       "a": "The answer depends on what the rental contract says about leaving early. The Housing Law lets a tenant end a lease early only if the landlord fails to repair serious damage, raises the rent unreasonably, or a third party restricts the tenant's use of the home. Leaving for another reason is usually a breach, so the contract's deposit clause decides. If the contract says nothing, ask a lawyer or the ward People's Committee."
     },
     {
-      "q": "Which Housing Law applies to a rental contract signed in December 2026?",
-      "a": "A rental contract signed in December 2026 falls under the 2023 Housing Law, Law 27/2023/QH15, in force since 1 August 2024. The National Assembly passed Housing Law 56/2026/QH16 on 21 November 2026. According to LuatVietnam, that law takes effect on 1 July 2027 and replaces the 2023 law. Check the new text before signing or renewing a lease after that date."
+      "q": "Which Housing Law applies to a rental contract signed in early 2027?",
+      "a": "A rental contract signed before 1 July 2027 falls under the 2023 Housing Law, Law 27/2023/QH15, in force since 1 August 2024. The National Assembly passed Housing Law 56/2026/QH16 on 21 November 2026. According to LuatVietnam, that law takes effect on 1 July 2027 and replaces the 2023 law. Check the new text before signing or renewing a lease after that date."
     },
     {
       "q": "Who has to register the address of a rented room with the ward police in Vietnam?",
       "a": "Under Article 27 of the 2020 Law on Residence, the tenant registers the address of a rented room when living there for 30 days or more outside the commune or ward where they are permanently registered. The tenant files form CT01 with the rental contract at the commune or ward police where the room is, or online through the National Public Service Portal or VNeID. The result comes within 3 working days, and the registration lasts up to 2 years."
     },
     {
-      "q": "I rent out two rooms in my house. Do I have to pay tax on the rent in 2026?",
+      "q": "I rent out two rooms in my house. Do I have to pay tax on the rent in 2027?",
       "a": "Under Decree 141/2026/ND-CP, an individual landlord whose total property-rental revenue for the year is at or below the threshold in the tax section above pays no VAT and no personal income tax, from 1 January 2026. According to einvoice, as of June 2026, that landlord must still report the rental revenue on form 01/BĐS, once or twice a year. The local tax office has the final word on a landlord's own case."
     }
   ],
@@ -641,6 +641,21 @@
       "title": "Rental deposits in Vietnam",
       "publisher": "eno.vn",
       "url": "https://eno.vn/rental-deposit-vietnam"
+    },
+    {
+      "title": "Fees and charges waived or reduced for digital citizens",
+      "publisher": "Ha Tinh province",
+      "url": "https://hatinh.gov.vn/vi/bai-viet/mien-giam-nhieu-khoan-phi-le-phi-cho-cong-dan-so"
+    },
+    {
+      "title": "Decree 398/2026/ND-CP on the 30% income tax cut",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-398-2026-nd-cp-ve-giam-thue-thu-nhap-ca-nhan-thue-thu-nhap-doanh-nghiep-doi-voi-ca-nhan-va-doanh-nghiep-119261031044659307.htm"
+    },
+    {
+      "title": "Doanh thu cho thuê nhà bao nhiêu thì phải nộp thuế?",
+      "publisher": "Tạp chí Kinh tế - Tài chính",
+      "url": "https://thuehaiquan.tapchikinhtetaichinh.vn/doanh-thu-cho-thue-nha-bao-nhieu-thi-phai-nop-thue-176236.html"
     }
   ],
   "related": [
@@ -649,7 +664,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-14",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "716bf0d0bb1e987fe409dd1d6daf6b6c211071dc3fcf34581d336ec54d1493c6",

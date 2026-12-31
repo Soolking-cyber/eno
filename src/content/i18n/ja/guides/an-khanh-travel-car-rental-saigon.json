@@ -1,7 +1,7 @@
 {
- "source": "81fee2224d12e320",
+ "source": "c0021b1babe59c3a",
  "strings": {
-  "An Khánh Travel car rental: prices, deposit, drivers (2026)": "An Khánh Travelのレンタカー：料金・保証金・運転手（2026）",
+  "An Khánh Travel car rental: prices, deposit, drivers (2027)": "An Khánh Travelのレンタカー：料金・保証金・運転手（2027）",
   "An Khánh Travel's day rates for 17 self-drive cars in Ho Chi Minh City, the deposit, late fees, licence rules, and what it leaves out about cars with a driver.": "ホーチミン市のAn Khánh Travelのセルフドライブ車17台の1日料金、保証金、延滞料、免許の条件と、運転手付きの車について公開されていない点をまとめました。",
   "An Khánh Travel car rental in Ho Chi Minh City: prices, cars with a driver and terms": "ホーチミン市のAn Khánh Travelのレンタカー：料金、運転手付きの車、利用条件",
   "Car rental": "レンタカー",
@@ -52,7 +52,7 @@
   "Can you hire a car with a driver?": "運転手付きの車は借りられる？",
   "Yes, but only by asking for a quote. An Khánh Travel's [page on cars with a driver](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) promises a clean car, door-to-door pick-up and careful driving, and gives no price or limits as of December 2026. The rates in the table above do not include a driver.": "借りられますが、見積もりを依頼する必要があります。An Khánh Travelの[運転手付きの車のページ](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe)は、清潔な車、ドアツードアの送迎、丁寧な運転をうたっていますが、2026年12月時点で料金や利用上限の記載はありません。上の表の料金に運転手は含まれません。",
   "For a yardstick, another company in the city publishes its rates. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) lists these for a full day of 10 hours and 100 km, as of December 2026:": "目安として、料金を公開している市内の別会社を見てみましょう。[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)は、10時間・100 kmまでの1日料金を次のように掲載しています（2026年12月時点）。",
-  "Saigon Car's published full-day rates with a driver, December 2026, before 8% VAT. These are not An Khánh Travel's prices.": "Saigon Carが公開している運転手付きの1日料金（2026年12月、8%のVAT別）。An Khánh Travelの料金ではありません。",
+  "Saigon Car's published full-day rates with a driver, December 2026, before 10% VAT, the rate from 1 January 2027. These are not An Khánh Travel's prices.": "Saigon Carが公開している運転手付きの1日料金（2026年12月、10%のVAT別。10%は2027年1月1日からの税率）。An Khánh Travelの料金ではありません。",
   "Vehicle": "車種",
   "Passengers": "乗客数",
   "Full day": "1日",

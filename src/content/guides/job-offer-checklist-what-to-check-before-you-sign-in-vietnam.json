@@ -1,7 +1,7 @@
 {
   "slug": "job-offer-checklist-what-to-check-before-you-sign-in-vietnam",
   "title": "Job offer checklist: what to check before you sign in Vietnam",
-  "description": "Check a Vietnam job offer line by line: gross or net pay, insured salary, probation, leave, notice and work permit, with the legal limits in December 2026.",
+  "description": "Check a Vietnam job offer line by line: gross or net pay, insured salary, probation, leave, notice and work permit, with the legal limits for 2027.",
   "h1": "Job offer checklist: what to check before you sign in Vietnam",
   "eyebrow": "Job offers",
   "intro": "Before you sign a job offer in Vietnam, get seven things in writing: legal employer, gross or net pay, insured salary, probation, hours and leave, length and exit terms, and the work permit if you are foreign. The Labour Code caps probation at 60 days for most degree-level jobs, on at least 85% of the job's pay. It also bans employers from keeping your original papers or taking a deposit. Rules checked on 26 December 2026.",
@@ -10,7 +10,7 @@
     "**A short separate contract changes your pay slip.** On a contract under 3 months, 10% tax is withheld from each payment of {{vnd:5000000}} or more, according to a Ho Chi Minh City tax letter of September 2026 [reported by MAN](https://man.net.vn/cong-van-so-13510-ttphcm-qldn3-khau-tru-thue-tncn).",
     "**Never hand over original papers or a deposit.** Article 17 of the Labour Code bans employers from taking either. For keeping original papers, the fine is {{vnd:20000000-25000000}} for an individual employer and {{vnd:40000000-50000000}} for an organisation such as a company, and the papers must be returned, [Luật Nguyễn reports](https://luatnguyen.vn/van-ban-moi/giu-giay-to-goc-cua-nguoi-lao-dong-bi-phat-den-50-trieu-2953.html), under Decree 283/2026, in force since 10 September 2026.",
     "**Foreign hires sign the formal labour contract after the work permit is issued** and before the start date, under [Decree 393/2026](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), in force since 5 December 2026.",
-    "**Two rules change in early 2027:** minimum wages rise on 1 January, and 27 July becomes a paid holiday under [a law in force from 1 March](https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html)."
+    "**Two rules change in early 2027:** minimum wages rose on 1 January, and 27 July becomes a paid holiday under [a law in force from 1 March](https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html)."
   ],
   "sections": [
     {
@@ -95,7 +95,7 @@
         },
         {
           "type": "table",
-          "caption": "Our calculation of monthly take-home pay: tax resident, no dependants, whole salary insured, 2026 rates. The foreign column assumes social and health insurance at 9.5%.",
+          "caption": "Our calculation of monthly take-home pay: tax resident, no dependants, whole salary insured, rates in force on 1 January 2027. The foreign column assumes social and health insurance at 9.5%.",
           "headers": [
             "Gross a month",
             "Take-home, Vietnamese employee",
@@ -121,7 +121,7 @@
         },
         {
           "type": "p",
-          "text": "The table uses the 2026 personal deduction of {{vnd:15500000}} a month and tax bands from 5% to 35%, as set out in the same Hà Tĩnh calculator. Each registered dependant takes a further {{vnd:6200000}} a month off taxable income. If you are not a tax resident, employment income is taxed at a flat 20%, according to [PwC, as of September 2026](https://taxsummaries.pwc.com/vietnam/individual/taxes-on-personal-income)."
+          "text": "The table uses the personal deduction in force on 1 January 2027, {{vnd:15500000}} a month, and tax bands from 5% to 35%, as set out in the same Hà Tĩnh calculator. Each registered dependant takes a further {{vnd:6200000}} a month off taxable income. If you are not a tax resident, employment income is taxed at a flat 20%, according to [PwC, as of September 2026](https://taxsummaries.pwc.com/vietnam/individual/taxes-on-personal-income)."
         },
         {
           "type": "h3",
@@ -147,7 +147,7 @@
         },
         {
           "type": "p",
-          "text": "From 1 January 2027 the monthly minimum runs from {{vnd:4040000}} in Region 4 to {{vnd:5700000}} in Region 1, up from {{vnd:3700000}} and {{vnd:5310000}} in 2026, according to [VietnamPlus](https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp). Ask the employer which region your workplace falls in."
+          "text": "Since 1 January 2027 the monthly minimum has run from {{vnd:4040000}} in Region 4 to {{vnd:5700000}} in Region 1, up from {{vnd:3700000}} and {{vnd:5310000}} in 2026, according to [VietnamPlus](https://www.vietnamplus.vn/luong-toi-thieu-chinh-thuc-tang-tu-dau-nam-2027-muc-thap-nhat-la-404-trieu-dong-post1145853.vnp). Ask the employer which region your workplace falls in."
         }
       ]
     },
@@ -513,7 +513,7 @@
     "social-and-health-insurance-for-foreign-teachers-in-vietnam",
     "english-teacher-salary-in-vietnam"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "085b78e5d345b8ffc1cf8986cc1d8b30958c26cadfb1ffdffb8bd1bae1c781cd",

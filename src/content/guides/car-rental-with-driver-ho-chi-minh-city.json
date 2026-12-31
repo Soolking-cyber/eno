@@ -1,7 +1,7 @@
 {
   "slug": "car-rental-with-driver-ho-chi-minh-city",
-  "title": "HCMC car rental: 2026 day rates, self-drive or driver",
-  "description": "Renting a car in Ho Chi Minh City as a foreigner: which licences count, real 2026 day rates, deposits, damage waivers and airport runs, self-drive or with a driver.",
+  "title": "HCMC car rental: 2027 day rates, self-drive or driver",
+  "description": "Renting a car in Ho Chi Minh City as a foreigner: valid licences, 2027 day rates, deposits, damage waivers and airport runs, self-drive or with a driver.",
   "h1": "Car rental in Ho Chi Minh City: self-drive or with a driver, and what each really takes",
   "eyebrow": "Getting around",
   "intro": "Foreigners can rent a car in Ho Chi Minh City with or without a driver, but driving it yourself is legal only with a 1968-Convention international driving permit plus your home licence, or a Vietnamese licence. An ASEAN licence also counts on a short stay, for the classes it covers. A car with a driver needs no licence at all, and fuel, tolls and parking are usually in the price. Self-drive firms also hold a refundable deposit, and some keep it for weeks while they check for camera fines.",
@@ -9,7 +9,7 @@
     "Vietnam recognises only international driving permits issued under the **1968 Vienna Convention**. You must carry the permit with your home licence. Using the permit without the home licence is fined {{vnd:8000000-10000000}} under Decree 168/2024/ND-CP.",
     "Driving a car with no valid licence at all is fined {{vnd:18000000-20000000}}, and an unlicensed driver should not expect any insurance to pay out.",
     "Self-drive deposits vary widely between firms. [Xe Miền Nam](https://xemiennam.vn/thue-xe-tu-lai/) asks foreigners for USD 1,000, as of December 2026. Get the amount and the refund date in writing.",
-    "With a driver, fuel, tolls and parking are usually included. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) listed a sedan for a 10-hour day at {{vnd:1500000}} before 8% VAT, as of December 2026.",
+    "With a driver, fuel, tolls and parking are usually included. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) listed a sedan for a 10-hour day at {{vnd:1500000}} before 10% VAT, as of December 2026.",
     "For Tan Son Nhat, a metered taxi or Grab to District 1 costs roughly {{vnd:130000-200000}}, according to [Vietnam Airlines](https://www.vietnamairlines.com/es/en/useful-information/travel-guide/airport-ho-chi-minh-to-city), read in December 2026. Long Thanh airport, about 40 km away, is not open yet: its operator has proposed October 2027, with approval pending, according to [VnExpress](https://e.vnexpress.net/news/news/traffic/days-before-its-scheduled-opening-vietnam-s-long-thanh-airport-may-be-pushed-back-to-october-2027-5157758.html) in December 2026."
   ],
   "sections": [
@@ -184,15 +184,15 @@
     },
     {
       "id": "car-rental-prices-2026",
-      "title": "How much is car rental in Ho Chi Minh City in 2026?",
+      "title": "How much is car rental in Ho Chi Minh City in 2027?",
       "blocks": [
         {
           "type": "p",
-          "text": "Self-drive starts at about {{vnd:500000}} a weekday for a very small car, before fuel, tolls and parking. A car with a driver for a full city day starts at about {{vnd:1500000}}, including fuel, tolls and parking. Both figures are listed prices before 8% VAT from one operator each, read in December 2026. Prices rise at Tet and on public holidays, so get a written quote."
+          "text": "Self-drive starts at about {{vnd:500000}} a weekday for a very small car, before fuel, tolls and parking. A car with a driver for a full city day starts at about {{vnd:1500000}}, including fuel, tolls and parking. Both figures are listed prices before VAT from one operator each, read in December 2026. VAT is [10% from 1 January 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html), though Xe Miền Nam's page still said 8% on 31 December. Prices rise at Tet and on public holidays, so get a written quote."
         },
         {
           "type": "table",
-          "caption": "Self-drive prices per day in Ho Chi Minh City, before 8% VAT, according to [Xe Miền Nam](https://xemiennam.vn/thue-xe-tu-lai/), as of December 2026",
+          "caption": "Self-drive prices per day in Ho Chi Minh City, before VAT, according to [Xe Miền Nam](https://xemiennam.vn/thue-xe-tu-lai/), as of December 2026",
           "headers": [
             "Car",
             "Listed class",
@@ -240,7 +240,7 @@
         },
         {
           "type": "p",
-          "text": "Xe Miền Nam calls these reference prices, so confirm the rate for your dates. As of December 2026, it adds 8% VAT when it issues an invoice, and the renter pays for fuel, tolls and parking. Its page states no daily kilometre limit, so ask for that in writing."
+          "text": "Xe Miền Nam calls these reference prices, so confirm the rate for your dates. Its page, dated December 2026, says it adds 8% VAT when it issues an invoice, but the rate is [10% from 1 January 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html). The renter pays for fuel, tolls and parking. Its page states no daily kilometre limit, so ask for that in writing."
         },
         {
           "type": "p",
@@ -248,7 +248,7 @@
         },
         {
           "type": "table",
-          "caption": "Car with driver in Ho Chi Minh City, per vehicle, excluding 8% VAT, according to [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)'s price page, updated December 2026",
+          "caption": "Car with driver in Ho Chi Minh City, per vehicle, excluding 10% VAT, according to [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)'s price page, updated December 2026",
           "headers": [
             "Vehicle",
             "Full day (10 h / 100 km)",
@@ -284,7 +284,7 @@
         },
         {
           "type": "p",
-          "text": "According to [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), as of December 2026, those prices include fuel, tolls, parking and the driver. On multi-day trips, they also include the driver's meals and accommodation. An extra hour costs {{vnd:100000-300000}} and an extra kilometre {{vnd:10000-30000}}, depending on the vehicle. The page says its prices exclude 8% VAT, which applies if you need an invoice."
+          "text": "According to [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), as of December 2026, those prices include fuel, tolls, parking and the driver. On multi-day trips, they also include the driver's meals and accommodation. An extra hour costs {{vnd:100000-300000}} and an extra kilometre {{vnd:10000-30000}}, depending on the vehicle. The page says its prices exclude 10% VAT, which applies if you need an invoice."
         },
         {
           "type": "p",
@@ -392,7 +392,7 @@
             ],
             [
               "Pre-booked car with driver (Saigon Car)",
-              "{{vnd:300000-1000000}} before 8% VAT",
+              "{{vnd:300000-1000000}} before 10% VAT",
               "Fixed price; sedan {{vnd:300000}}, 7-seat SUV or MPV {{vnd:400000}}, Kia Sedona {{vnd:800000}}, Kia Carnival or 16-seat van {{vnd:1000000}}"
             ]
           ]
@@ -469,8 +469,8 @@
       "a": "Foreigners can rent a car in Ho Chi Minh City with a driver or self-drive. A car with a driver needs no licence from the passenger. To drive yourself, you need an international driving permit under the 1968 Vienna Convention plus your home licence, a Vietnamese licence, or, on a short stay only, a licence from an ASEAN country for the classes it covers. Self-drive firms also take a refundable deposit. Rocket Car Rentals advises a Vietnamese licence for stays over three months."
     },
     {
-      "q": "How much is car rental in Ho Chi Minh City in 2026?",
-      "a": "Car rental in Ho Chi Minh City in 2026 is cheapest self-drive in a very small car on a weekday, according to Xe Miền Nam's prices as of December 2026. A car with a driver from Saigon Car costs more per day, but its price includes fuel, tolls and parking for 10 hours and 100 km. With self-drive you pay those costs yourself and carry the damage risk. See the cost tables above for the December 2026 figures."
+      "q": "How much is car rental in Ho Chi Minh City in 2027?",
+      "a": "Car rental in Ho Chi Minh City in 2027 is cheapest self-drive in a very small car on a weekday, according to Xe Miền Nam's prices as of December 2026. A car with a driver from Saigon Car costs more per day, but its price includes fuel, tolls and parking for 10 hours and 100 km. With self-drive you pay those costs yourself and carry the damage risk. See the cost tables above for the December 2026 figures."
     },
     {
       "q": "How much is the deposit for a self-drive car in Ho Chi Minh City?",
@@ -560,6 +560,11 @@
       "title": "Công an TP.HCM hướng dẫn người dân nộp phạt vi phạm giao thông trực tuyến",
       "publisher": "Tạp chí điện tử Luật sư Việt Nam",
       "url": "https://lsvn.vn/cong-an-tp-hcm-huong-dan-nguoi-dan-nop-phat-vi-pham-giao-thong-truc-tuyen-a160597.html"
+    },
+    {
+      "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
     }
   ],
   "related": [
@@ -569,7 +574,7 @@
     "is-ho-chi-minh-city-safe",
     "cost-of-living-in-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-29",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "015b98b727740f09a9d17aaa67800625fa60c1e2fbd9b32d9d3336b650b3f012",

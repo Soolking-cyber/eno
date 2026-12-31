@@ -1,6 +1,6 @@
 {
   "slug": "esl-jobs-vietnam",
-  "title": "ESL Jobs in Vietnam: Pay, Rules and Where to Apply (2026)",
+  "title": "ESL Jobs in Vietnam: Pay, Rules and Where to Apply (2027)",
   "description": "ESL jobs in Vietnam, from adverts read on 26 December 2026: hourly pay, who hires in which city, and the teacher rules that change on 15 January 2027.",
   "h1": "ESL jobs in Vietnam: who is hiring, what they pay and what changes in January 2027",
   "eyebrow": "Teaching jobs",
@@ -41,12 +41,12 @@
               "Language centre, new teacher",
               "Up to {{vnd:500000}} an hour",
               "Full time; hours not stated",
-              "[ILA advert](https://vietnamteachingjobs.com/jobs/view/becoming-full-time-esl-teachers-at-ila-fast-track-your-career-for-expatriates-currently-in-vietnam), open until 1 January 2027"
+              "[ILA advert](https://vietnamteachingjobs.com/jobs/view/becoming-full-time-esl-teachers-at-ila-fast-track-your-career-for-expatriates-currently-in-vietnam), closing date 1 January 2027"
             ],
             [
               "Public school programme, Hanoi",
               "{{vnd:480000-550000}} an hour",
-              "60 hours a month guaranteed, in term time only",
+              "60 hours a month in the source's example; hours may be guaranteed in term time only",
               "[Eslbase](https://www.eslbase.com/teach-english/vietnam), as of December 2026"
             ],
             [
@@ -57,9 +57,9 @@
             ],
             [
               "International school",
-              "About {{vnd:52000000}} and {{vnd:68000000}} a month at two Ho Chi Minh City schools",
+              "About {{vnd:50000000-70000000}} a month for an experienced teacher in Ho Chi Minh City",
               "Usually for qualified schoolteachers",
-              "2026 survey reported by [Eslbase](https://www.eslbase.com/teach-english/vietnam), as of December 2026"
+              "[Eslbase](https://www.eslbase.com/teach-english/vietnam), as of December 2026"
             ]
           ]
         },
@@ -73,7 +73,7 @@
         },
         {
           "type": "p",
-          "text": "The public school example shows the catch. Sixty guaranteed hours at {{vnd:480000}} is {{vnd:28800000}} a month, and the guarantee stops when term does. Ask what you earn in the summer and over the Lunar New Year (Tết). The [salary guide](/teach-in-vietnam/english-teacher-salary-in-vietnam) goes further into pay by employer."
+          "text": "The public school example shows the catch. Sixty hours at {{vnd:480000}} is {{vnd:28800000}} a month, and if hours are only guaranteed in term time, that guarantee stops when term does. Ask what you earn in the summer and over the Lunar New Year (Tết). The [salary guide](/teach-in-vietnam/english-teacher-salary-in-vietnam) goes further into pay by employer."
         }
       ]
     },
@@ -436,7 +436,7 @@
     "teaching-job-scams-in-vietnam",
     "vietnam-work-permit-for-english-teachers"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "1ebff37fa4024f2e6119b690a33f56e1a835c286b911ffe2ad19df5f07ffc368",

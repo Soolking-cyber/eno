@@ -153,7 +153,7 @@
           "type": "callout",
           "tone": "note",
           "title": "Hỏi xem giá đã gồm VAT chưa",
-          "text": "[Laptops.vn](https://laptops.vn/thinkpad/) cho biết giá của họ chưa gồm 8% VAT. Vì vậy, chiếc T14 Gen 1 giá {{vnd:10900000}} của họ sẽ là {{vnd:11772000}} khi tính VAT. Một số tin của ICT Sài Gòn đã gồm thuế này."
+          "text": "[Laptops.vn](https://laptops.vn/thinkpad/) cho biết hồi tháng 12 năm 2026 rằng giá của họ chưa gồm VAT. Thuế suất là 10% [từ ngày 1 tháng 1 năm 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html), nên chiếc T14 Gen 1 giá {{vnd:10900000}} của họ sẽ là {{vnd:11990000}} khi tính VAT. Một số tin của ICT Sài Gòn đã gồm thuế này."
         },
         {
           "type": "h3",
@@ -476,6 +476,11 @@
       "title": "Windows has a hidden report that shows how your battery has aged",
       "publisher": "PCWorld",
       "url": "https://www.pcworld.com/article/3303356/windows-has-a-hidden-report-that-shows-how-your-battery-has-aged.html"
+    },
+    {
+      "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
     }
   ],
   "related": [],

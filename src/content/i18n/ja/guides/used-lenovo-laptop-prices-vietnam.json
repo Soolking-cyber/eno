@@ -1,5 +1,5 @@
 {
- "source": "6e1b8b068850595d",
+ "source": "666c659557379a1c",
  "strings": {
   "Used Lenovo laptop prices in Vietnam: models and checks": "ベトナムの中古Lenovoノートパソコン価格:機種と確認点",
   "Used Lenovo laptop prices in Vietnam, read on 29 December 2026: ThinkPad, IdeaPad, LOQ and Legion, with shop warranties and the checks to make before you pay.": "2026年12月29日に確認した、ベトナムの中古Lenovoノートパソコンの価格。ThinkPad、IdeaPad、LOQ、Legionの販売店保証と、支払い前の確認事項を紹介します。",
@@ -71,7 +71,7 @@
   "Core i5, 16GB, 512GB": "Core i5、16GB、512GB",
   "{{vnd:17900000}} before VAT": "{{vnd:17900000}}(VAT別)",
   "Ask whether VAT is included": "VAT込みかどうかを確認する",
-  "[Laptops.vn](https://laptops.vn/thinkpad/) says its prices exclude 8% VAT. Its T14 Gen 1 at {{vnd:10900000}} therefore comes to {{vnd:11772000}} with VAT. Some ICT Sài Gòn listings already include it.": "[Laptops.vn](https://laptops.vn/thinkpad/)は、表示価格に8%のVATが含まれないとしています。そのため、{{vnd:10900000}}のT14 Gen 1はVAT込みで{{vnd:11772000}}になります。ICT Sài Gònの掲載品には、すでに税込みのものもあります。",
+  "[Laptops.vn](https://laptops.vn/thinkpad/) said in December 2026 that its prices exclude VAT. The rate is 10% [from 1 January 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html), so its T14 Gen 1 at {{vnd:10900000}} comes to {{vnd:11990000}} with VAT. Some ICT Sài Gòn listings already include it.": "[Laptops.vn](https://laptops.vn/thinkpad/)は2026年12月に、表示価格にVATが含まれないとしていました。税率は[2027年1月1日から](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html)10%なので、{{vnd:10900000}}のT14 Gen 1はVAT込みで{{vnd:11990000}}になります。ICT Sài Gònの掲載品には、すでに税込みのものもあります。",
   "Why does the same model have two prices?": "同じ機種なのに価格が違うのはなぜ?",
   "Condition and seller both move the price, so compare the full product code and not just the name. As of December 2026, the LOQ Essential 83S0000DVN was {{vnd:18590000}} in \"good\" condition at [CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo/loq.html), where it was marked \"coming soon\" (sắp về hàng), and started at {{vnd:24310000}} at [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-lenovo).": "状態と販売者のどちらでも価格は変わるため、機種名だけでなく製品コード全体で比較しましょう。2026年12月時点で、LOQ Essential 83S0000DVNは、[CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo/loq.html)では状態「良好」が{{vnd:18590000}}で「近日入荷」(sắp về hàng)の表示、[Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-lenovo)では{{vnd:24310000}}からでした。",
   "Marks on the case also lower the price. [CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo/loq.html) listed the LOQ 83GS001SVN at {{vnd:14490000}} in good condition (cũ đẹp) and {{vnd:12990000}} with scratches and dents (cũ xước cấn), both marked \"coming soon\". If the dent is away from the hinge, ports and screen, that is {{vnd:1500000}} saved on looks.": "本体の傷も価格を下げます。[CellphoneS](https://cellphones.com.vn/hang-cu/laptop/lenovo/loq.html)に掲載されたLOQ 83GS001SVNは、美品(cũ đẹp)が{{vnd:14490000}}、傷やへこみのある品(cũ xước cấn)が{{vnd:12990000}}で、どちらも「近日入荷」でした。へこみがヒンジ、端子、画面から離れていれば、見た目を妥協するだけで{{vnd:1500000}}節約できます。",

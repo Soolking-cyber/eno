@@ -1,5 +1,5 @@
 {
- "source": "f300d6a89a1a14a5",
+ "source": "4b9b8090153a35c8",
  "strings": {
   "Carbi car rental in HCMC: prices, deposit and documents": "HCMC'de Carbi araç kiralama: fiyat, depozito ve belgeler",
   "Carbi car rental in Ho Chi Minh City: the day rate for all 13 self-drive cars, what the deposit terms leave open, the licence you need and how to book.": "Ho Chi Minh City'de Carbi araç kiralama: 13 şoförsüz aracın günlük fiyatı, depozito koşullarında açık kalan noktalar, gereken ehliyet ve rezervasyon.",
@@ -127,7 +127,7 @@
   "Booking a private owner's car in an app": "Uygulamadan şahıs aracı kiralamak isteyenler",
   "Asks for Vietnamese household papers": "Vietnam hane kayıt belgeleri isteniyor",
   "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), with driver": "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), şoförlü",
-  "{{vnd:1500000-2500000}} for 4 to 7 seats, before 8% VAT": "4 ila 7 koltuk için {{vnd:1500000-2500000}}, 8% KDV hariç",
+  "{{vnd:1500000-2500000}} for 4 to 7 seats, before 10% VAT": "4 ila 7 koltuk için {{vnd:1500000-2500000}}, 10% KDV hariç",
   "None mentioned": "Belirtilmiyor",
   "Anyone without a valid licence": "Geçerli ehliyeti olmayanlar",
   "Limited to 10 hours and 100 km a day": "Günde 10 saat ve 100 km ile sınırlı",

@@ -43,7 +43,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Vé thường giá {{vnd:70000}}, vé ưu tiên giá {{vnd:35000}}, và trẻ em dưới 16 tuổi được miễn vé. Đây là giá trên [trang thông tin tham quan chính thức](https://vanmieu.gov.vn/introduction/visitor-information), kiểm tra ngày 27/11/2026."
+          "text": "Vé thường giá {{vnd:70000}}, vé ưu tiên giá {{vnd:35000}}, và trẻ em dưới 16 tuổi được miễn vé. Đây là giá trên [trang thông tin tham quan chính thức](https://vanmieu.gov.vn/introduction/visitor-information), đọc lại ngày 31/12/2026, và đến ngày này chưa có giá mới cho năm 2027. Hà Nội chỉ miễn vé vào cổng thông thường trong một ngày là 1/1/2027, theo [VnExpress](https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html)."
         },
         {
           "type": "table",
@@ -151,7 +151,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Dịp Tết có thể đóng cửa",
-          "text": "Theo Vietnam Tourism, quanh Tết Nguyên đán di tích rất đông và có thể đóng cửa vài ngày. Trang chính thức không công bố lịch nghỉ lễ, nên nếu bạn đi vào cuối tháng 1 hoặc tháng 2, hãy kiểm tra trên vanmieu.gov.vn trước."
+          "text": "Theo Vietnam Tourism, quanh Tết Nguyên đán di tích rất đông và có thể đóng cửa vài ngày. Trang chính thức không công bố lịch nghỉ lễ, nên nếu bạn đi vào cuối tháng 1 hoặc tháng 2, hãy kiểm tra trên vanmieu.gov.vn trước. Mùng 1 Tết Đinh Mùi 2027 rơi vào ngày 6/2."
         }
       ]
     },
@@ -332,8 +332,8 @@
       "a": "Văn Miếu – Quốc Tử Giám ở số 58 phố Quốc Tử Giám, trung tâm Hà Nội, cách hồ Hoàn Kiếm khoảng 2–3 km về phía tây. Từ tháng 7/2025, địa chỉ chính thức của di tích thuộc phường Văn Miếu – Quốc Tử Giám, dù nhiều người vẫn gọi là quận Đống Đa. Tuyến buýt 38 dừng trước cổng, còn ga Cát Linh của metro tuyến 2A cách khoảng 700 m."
     },
     {
-      "q": "Giá vé Văn Miếu Quốc Tử Giám 2026 bao nhiêu?",
-      "a": "Theo trang chính thức vanmieu.gov.vn, tính đến tháng 11/2026, vé tham quan ban ngày Văn Miếu – Quốc Tử Giám có ba mức: vé thường, vé ưu tiên bằng nửa giá vé thường, và miễn vé cho trẻ em dưới 16 tuổi. Vé ưu tiên dành cho học sinh, sinh viên có thẻ, người từ 60 tuổi có CCCD và một số người khuyết tật. Giá cụ thể có trong bảng giá vé ở trên."
+      "q": "Giá vé Văn Miếu Quốc Tử Giám 2027 bao nhiêu?",
+      "a": "Theo trang chính thức vanmieu.gov.vn, đọc ngày 31/12/2026, vé tham quan ban ngày Văn Miếu – Quốc Tử Giám có ba mức: vé thường, vé ưu tiên bằng nửa giá vé thường, và miễn vé cho trẻ em dưới 16 tuổi. Vé ưu tiên dành cho học sinh, sinh viên có thẻ, người từ 60 tuổi có CCCD và một số người khuyết tật. Giá cụ thể có trong bảng giá vé ở trên."
     },
     {
       "q": "Văn Miếu mở cửa mấy giờ?",
@@ -391,10 +391,15 @@
       "title": "Temple of Literature in Hanoi: tickets, dress code and what to look at",
       "publisher": "Vietnam Tourism (vietnamtourism.com)",
       "url": "https://www.vietnamtourism.com/en/temple-of-literature-in-hanoi-tickets-dress-code-and-what-to-look-at"
+    },
+    {
+      "title": "17 điểm du lịch tại Hà Nội miễn phí vé vào cửa dịp Tết dương 2027",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html"
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-27",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "61606762227fc77864e2ce721d55775df68bcaa3002da91dc6138471c98b7fa2",

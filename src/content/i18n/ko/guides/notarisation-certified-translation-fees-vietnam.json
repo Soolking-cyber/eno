@@ -1,7 +1,7 @@
 {
- "source": "751ad84c6977766e",
+ "source": "f6ba832d4341255f",
  "strings": {
-  "Notarise documents in Vietnam: official fees (2026)": "베트남 서류 공증·인증: 공식 수수료 안내 (2026)",
+  "Notarise documents in Vietnam: official fees (2027)": "베트남 서류 공증·인증: 공식 수수료 안내 (2027)",
   "Official fees to certify a copy, a signature or a translation in Vietnam, from the Ministry of Finance circular in force, with where to go and what to bring.": "베트남에서 사본, 서명, 번역을 인증받을 때 내는 공식 수수료를 현행 재무부 시행규칙을 근거로 정리하고, 어디로 가서 무엇을 준비해야 하는지 안내합니다.",
   "Notarisation and certified translation in Vietnam: the official fees per page and per signature": "베트남의 공증과 번역 인증: 쪽당·서명당 공식 수수료",
   "Documents and fees": "서류와 수수료",
@@ -105,9 +105,9 @@
   "How do I legalise Vietnamese documents for use abroad?": "베트남 문서를 해외에서 쓰려면 어떻게 확인받나요?",
   "For a country that accepts Vietnam's apostille, apply to the Ministry of Foreign Affairs. The fee is {{vnd:30000}} an apostille, according to the ministry's [Decision 3240/QĐ-BNG of 10 September 2026](https://luatvietnam.vn/ngoai-giao/quyet-dinh-3240-qd-bng-2026-cong-bo-thu-tuc-hanh-chinh-cap-chung-nhan-apostille-447133-d1.html). One to four paper documents take 1 working day.": "베트남의 아포스티유를 인정하는 국가에서 쓸 문서라면 외교부에 신청하세요. 외교부의 [2026년 9월 10일 자 결정 3240/QĐ-BNG](https://luatvietnam.vn/ngoai-giao/quyet-dinh-3240-qd-bng-2026-cong-bo-thu-tuc-hanh-chinh-cap-chung-nhan-apostille-447133-d1.html)에 따르면 수수료는 아포스티유 한 건당 {{vnd:30000}}입니다. 종이 문서 한 건에서 네 건까지는 1근무일이 걸립니다.",
   "File at 40 Trần Phú, Hanoi, or at the Department of Foreign Affairs, 6 Alexandre de Rhodes, Ho Chi Minh City. You can submit a certified copy or certified translation as the document. Ask the receiving body abroad which form it wants before you pay for either.": "하노이는 40 Trần Phú, 호찌민시는 6 Alexandre de Rhodes에 있는 외무국에서 신청합니다. 인증 사본이나 인증받은 번역문을 신청 문서로 제출할 수 있습니다. 어느 쪽이든 비용을 내기 전에 해외의 제출처가 어떤 형식을 원하는지 물어보세요.",
-  "What changes on 1 January 2027?": "2027년 1월 1일부터 무엇이 바뀌나요?",
-  "An amended Law on Notarisation takes effect on 1 January 2027. The changes published so far concern which transactions need a notary, not the fees in the table above.": "개정 공증법이 2027년 1월 1일에 시행됩니다. 지금까지 공개된 변경 사항은 어떤 거래에 공증이 필요한지에 관한 것이며, 위 표의 수수료에 관한 것이 아닙니다.",
-  "Six types of transaction [will no longer need notarising](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), according to the Ho Chi Minh City People's Council, and other laws will decide which ones do.": "호찌민시 인민의회에 따르면 여섯 가지 유형의 거래는 [더 이상 공증이 필요하지 않으며](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), 어떤 거래에 공증이 필요한지는 다른 법률에서 정하게 됩니다.",
+  "What changed on 1 January 2027?": "2027년 1월 1일부터 무엇이 바뀌었나요?",
+  "An amended Law on Notarisation took effect on 1 January 2027. The changes published so far concern which transactions need a notary, not the fees in the table above.": "개정 공증법이 2027년 1월 1일에 시행되었습니다. 지금까지 공개된 변경 사항은 어떤 거래에 공증이 필요한지에 관한 것이며, 위 표의 수수료에 관한 것이 아닙니다.",
+  "Six types of transaction [no longer need notarising](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), according to the Ho Chi Minh City People's Council, and other laws will decide which ones do.": "호찌민시 인민의회에 따르면 여섯 가지 유형의 거래는 [더 이상 공증이 필요하지 않으며](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), 어떤 거래에 공증이 필요한지는 다른 법률에서 정하게 됩니다.",
   "Notaries should [look up information in existing databases](https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html) before asking you for papers, according to Quang Ngai's Department of Justice. You may pay a data fee.": "꽝응아이 사법국에 따르면 공증인은 서류를 요구하기 전에 [기존 데이터베이스에서 정보를 조회](https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html)해야 합니다. 데이터 이용료를 낼 수도 있습니다.",
   "Provinces may move the certification of transactions from People's Committees to notary offices. Call your ward first if you need a contract certified.": "각 성·시는 거래 인증 업무를 인민위원회에서 공증사무소로 옮길 수 있습니다. 계약 인증이 필요하다면 먼저 관할 동 인민위원회에 전화해 보세요.",
   "What this guide does not cover": "이 가이드에서 다루지 않는 내용",

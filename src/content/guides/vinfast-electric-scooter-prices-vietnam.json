@@ -6,7 +6,7 @@
   "eyebrow": "Electric scooters",
   "intro": "VinFast's electric scooter price list has 20 entries, in force since 2 December 2026 according to Báo Quốc tế; seven can be bought without the battery, which cuts the purchase price by 16% to 31%. You then pay a monthly battery fee. On the rates we checked, buying a new Evo Grand overtakes renting one in Hanoi in about the sixth month, before resale. Models limited to 50 km/h and 4 kW need no driving licence.",
   "keyPoints": [
-    "The list runs from {{vnd:9600000}} for an Amio or Amio S to {{vnd:65900000}} for a Rasad, battery and 8% VAT included, according to [Báo Quốc tế](https://baoquocte.vn/vinfast-cap-nhat-gia-ban-moi-cho-loat-xe-may-dien-trong-thang-12-2026-476417.html), as of December 2026.",
+    "The list runs from {{vnd:9600000}} for an Amio or Amio S to {{vnd:65900000}} for a Rasad, battery and 8% VAT included, according to [Báo Quốc tế](https://baoquocte.vn/vinfast-cap-nhat-gia-ban-moi-cho-loat-xe-may-dien-trong-thang-12-2026-476417.html), as of December 2026. VAT is [10% from 1 January 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html), and VinFast had published no 2027 list as of 31 December 2026.",
     "A rented battery costs {{vnd:175000}} a month for one or {{vnd:300000}} for two, according to the dealer [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien), read on 26 December 2026.",
     "At that fee, buying the battery takes about 26 to 33 months to pay for itself, but [V-Green](https://vgreen.net/vi/san-pham-dich-vu) requires a battery rental contract to use its swap cabinets.",
     "Evo Lite, Evo Grand Lite, Flazz, Flazz Max, ZGoo and the Amio models are sold below the 50 km/h line. Evo, Feliz II, Kyo, Viper, Kinet, Sadie and Rasad need a licence.",
@@ -23,7 +23,7 @@
         },
         {
           "type": "p",
-          "text": "VinFast publishes the figures in [its December 2026 price notice](https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026). That page refused our reader on 26 December 2026, so the prices below come from Báo Quốc tế's copy of the list. They include 8% VAT and leave out accessories."
+          "text": "VinFast publishes the figures in [its December 2026 price notice](https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026). We read that page on 31 December 2026, and its prices match Báo Quốc tế's copy of the list used below. They include 8% VAT and leave out accessories."
         },
         {
           "type": "table",
@@ -187,7 +187,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Check that the December price still applies",
-          "text": "Dân trí tied the cuts to a promotion ending on 19 December 2026. After that date, [Ngôi Sao](https://ngoisao.vn/cong-nghe/di-gi/bang-gia-xe-may-dien-vinfast-cuoi-thang-12-2026-giam-gia-loat-xe-may-dien-muc-cao-nhat-len-den-13-trieu-dong-d497991.html) (22 December) still printed the lower prices, and [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien) still showed most of them on 26 December. We found no VinFast statement on an extension, so get a dated quote."
+          "text": "Dân trí tied the cuts to a promotion ending on 19 December 2026. After that date, [Ngôi Sao](https://ngoisao.vn/cong-nghe/di-gi/bang-gia-xe-may-dien-vinfast-cuoi-thang-12-2026-giam-gia-loat-xe-may-dien-muc-cao-nhat-len-den-13-trieu-dong-d497991.html) (22 December) still printed the lower prices, and [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien) still showed most of them on 26 December. [VinFast's price notice](https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026) still showed the table's prices on 31 December, with 8% VAT included, while the rate is [10% from 1 January 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html). If the price before tax stays the same, the Sadie would be about {{vnd:52860000}} and the Rasad about {{vnd:67120000}}, [Tiền Phong](https://tienphong.vn/loat-chinh-sach-thue-uu-dai-oto-xe-may-sap-thay-doi-tu-ngay-112027-post1907905.tpo) estimated on 31 December 2026. Get a dated quote."
         }
       ]
     },
@@ -373,7 +373,7 @@
         },
         {
           "type": "table",
-          "caption": "Our calculation from the prices above. Buying includes the 2% registration fee and a plate, but not insurance, electricity or resale value.",
+          "caption": "Our calculation from the prices above, using the December 2026 scooter price with 8% VAT. Buying includes the 2% registration fee and a plate, but not insurance, electricity or resale value.",
           "headers": [
             "Length of use",
             "Rent an Evo Grand (2023–2025 bike, Hanoi)",
@@ -530,6 +530,21 @@
       "title": "Thuê xe máy điện tại Hồ Chí Minh",
       "publisher": "Izigo",
       "url": "https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/"
+    },
+    {
+      "title": "Cập nhật giá bán xe máy điện VinFast áp dụng từ ngày 02/12/2026",
+      "publisher": "VinFast",
+      "url": "https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026"
+    },
+    {
+      "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
+    },
+    {
+      "title": "Loạt chính sách thuế, ưu đãi ôtô, xe máy sắp thay đổi từ ngày 1/1/2027",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/loat-chinh-sach-thue-uu-dai-oto-xe-may-sap-thay-doi-tu-ngay-112027-post1907905.tpo"
     }
   ],
   "related": [
@@ -537,7 +552,7 @@
     "getting-around-ho-chi-minh-city",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-27",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "1c943122cb286d7d13073fff42413a8727284060bb07ccee951d6672c402e5cc",

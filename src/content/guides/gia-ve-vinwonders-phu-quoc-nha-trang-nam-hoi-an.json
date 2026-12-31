@@ -1,15 +1,15 @@
 {
   "slug": "gia-ve-vinwonders-phu-quoc-nha-trang-nam-hoi-an",
-  "title": "Giá vé VinWonders từng khu 2026: người lớn, trẻ em, cao tuổi",
+  "title": "Giá vé VinWonders từng khu 2027: người lớn, trẻ em, cao tuổi",
   "description": "Giá vé VinWonders tại từng khu ở Việt Nam: người lớn, trẻ em, người cao tuổi, giờ mở cửa, vé gồm những gì và công viên nước nào đóng cửa mùa đông này.",
   "h1": "Giá vé VinWonders tại Việt Nam: từng khu bao nhiêu tiền, mở cửa lúc nào và vé gồm những gì",
   "eyebrow": "Vé và vui chơi",
-  "intro": "Giá vé VinWonders tính theo chiều cao, không theo tuổi: người lớn từ 140 cm, trẻ em từ 100 cm ở hầu hết các khu, người cao tuổi từ 60 tuổi, theo VinWonders, tính đến tháng 12 năm 2026. Phú Quốc và Nha Trang đắt nhất. Vé người lớn tiêu chuẩn ở Nam Hội An thấp hơn hai nơi này khoảng 38%. VinWonders là thương hiệu công viên chủ đề của Vinpearl tại Việt Nam. Hai điều dễ gây bất ngờ: một số khu không giảm giá cho người cao tuổi, và hoạt động dưới nước gần Hà Nội đang tạm ngừng.",
+  "intro": "Giá vé VinWonders tính theo chiều cao, không theo tuổi: người lớn từ 140 cm, trẻ em từ 100 cm ở hầu hết các khu, người cao tuổi từ 60 tuổi, theo VinWonders, tính đến tháng 12 năm 2026. Phú Quốc và Nha Trang đắt nhất. Vé người lớn tiêu chuẩn ở Nam Hội An thấp hơn hai nơi này khoảng 43%. VinWonders là thương hiệu công viên chủ đề của Vinpearl tại Việt Nam. Hai điều dễ gây bất ngờ: một số khu không giảm giá cho người cao tuổi, và hoạt động dưới nước gần Hà Nội đang tạm ngừng.",
   "keyPoints": [
-    "Vé người lớn tiêu chuẩn là {{vnd:1050000}} ở cả Phú Quốc và Nha Trang, theo [VinWonders](https://vinwonders.com/en/offers/flash-sale-double-day/), tính đến tháng 12 năm 2026.",
+    "Vé người lớn tiêu chuẩn là {{vnd:1150000}} ở cả Phú Quốc và Nha Trang, theo [VinWonders](https://vinwonders.com/en/offers/flash-sale-double-day/), tính đến tháng 12 năm 2026.",
     "Người cao tuổi từ 60 tuổi trở lên trả giá vé trẻ em ở Phú Quốc, Nha Trang và Nam Hội An, nhưng trả đủ giá người lớn ở Vũ Yên và Cửa Hội, theo [trang ưu đãi của VinWonders](https://vinwonders.com/en/offers/flash-sale-double-day/), tính đến tháng 12 năm 2026.",
     "Các hoạt động dưới nước tại Wave Park & Water Park gần Hà Nội đã tạm ngừng từ ngày 2 tháng 11 năm 2026 cho đến khi có thông báo mới, theo [VinWonders](https://vinwonders.com/en/vinwonders-wave-park-water-park/).",
-    "Vào cửa muộn rẻ hơn ở hai khu, theo VinWonders, tính đến tháng 12 năm 2026: {{vnd:700000}} cho người lớn sau 4 giờ chiều ở [Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), và {{vnd:450000}} sau 2 giờ chiều ở [Nam Hội An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/).",
+    "Vào cửa muộn rẻ hơn ở hai khu, theo VinWonders, tính đến tháng 12 năm 2026: {{vnd:830000}} cho người lớn sau 4 giờ chiều ở [Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), và {{vnd:450000}} sau 2 giờ chiều ở [Nam Hội An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/).",
     "Vé tiêu chuẩn ở Nha Trang đã gồm cáp treo khứ hồi ra đảo. Zipline tính tiền riêng."
   ],
   "sections": [
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Vé người lớn tiêu chuẩn dao động từ {{vnd:200000}} ở Cửa Hội đến {{vnd:1050000}} ở Phú Quốc và Nha Trang. Đây là giá niêm yết trên các trang của chính VinWonders, xem ngày 26 tháng 12 năm 2026. Giá khi thanh toán có thể khác, và có thể thay đổi theo ngày bạn chọn."
+          "text": "Vé người lớn tiêu chuẩn dao động từ {{vnd:200000}} ở Cửa Hội đến {{vnd:1150000}} ở Phú Quốc và Nha Trang. Đây là giá niêm yết trên các trang của chính VinWonders, xem ngày 31 tháng 12 năm 2026. Giá khi thanh toán có thể khác, và có thể thay đổi theo ngày bạn chọn."
         },
         {
           "type": "table",
-          "caption": "Giá niêm yết tiêu chuẩn mỗi người, theo trang VinWonders dẫn ở từng dòng, xem ngày 26 tháng 12 năm 2026",
+          "caption": "Giá niêm yết tiêu chuẩn mỗi người, theo trang VinWonders dẫn ở từng dòng, xem ngày 31 tháng 12 năm 2026",
           "headers": [
             "Khu và trang chính thức",
             "Người lớn (từ 140 cm trở lên)",
@@ -33,15 +33,15 @@
           "rows": [
             [
               "[VinWonders Phú Quốc](https://vinwonders.com/en/vinwonders-phu-quoc-price-and-regulations/)",
-              "{{vnd:1050000}}",
-              "{{vnd:800000}}",
-              "{{vnd:800000}}"
+              "{{vnd:1150000}}",
+              "{{vnd:900000}}",
+              "{{vnd:900000}}"
             ],
             [
               "[VinWonders Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), gồm cáp treo khứ hồi",
-              "{{vnd:1050000}}",
-              "{{vnd:800000}}",
-              "{{vnd:800000}}"
+              "{{vnd:1150000}}",
+              "{{vnd:900000}}",
+              "{{vnd:900000}}"
             ],
             [
               "[VinWonders Nam Hội An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/)",
@@ -89,7 +89,7 @@
         },
         {
           "type": "p",
-          "text": "Với hai người lớn và một trẻ em cao từ 100 đến 140 cm, tổng giá niêm yết là {{vnd:2900000}} ở Phú Quốc hoặc Nha Trang, {{vnd:1750000}} ở Nam Hội An và {{vnd:1500000}} ở Vũ Yên."
+          "text": "Với hai người lớn và một trẻ em cao từ 100 đến 140 cm, tổng giá niêm yết là {{vnd:3200000}} ở Phú Quốc hoặc Nha Trang, {{vnd:1750000}} ở Nam Hội An và {{vnd:1500000}} ở Vũ Yên."
         },
         {
           "type": "h3",
@@ -97,7 +97,7 @@
         },
         {
           "type": "p",
-          "text": "Có lẽ các trang đó đã cũ. Một [ưu đãi VinWonders đăng vào tháng 2 năm 2026](https://vinwonders.com/en/offers/vinwonders-phu-quoc-ultimate-offers-for-wonder-trip/) vẫn ghi {{vnd:950000}} cho người lớn, nhưng thời gian đặt vé đã kết thúc ngày 30 tháng 6 năm 2026. Trang giá vé hiện tại và trang ưu đãi cho ngày 1 tháng 1 năm 2027 đều ghi {{vnd:1050000}}."
+          "text": "Có lẽ các trang đó đã cũ. VinWonders ghi {{vnd:1050000}} cho người lớn khi chúng tôi xem ngày 26 tháng 12 năm 2026, còn một [ưu đãi VinWonders đăng vào tháng 2 năm 2026](https://vinwonders.com/en/offers/vinwonders-phu-quoc-ultimate-offers-for-wonder-trip/) ghi {{vnd:950000}}. Ngày 31 tháng 12 năm 2026, trang giá vé hiện tại và trang ưu đãi cho ngày 1 tháng 1 năm 2027 đều ghi {{vnd:1150000}}."
         },
         {
           "type": "h3",
@@ -119,7 +119,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá vé vào cửa muộn, vé nhiều ngày và combo theo các trang giá vé của VinWonders, xem ngày 26 tháng 12 năm 2026",
+          "caption": "Giá vé vào cửa muộn, vé nhiều ngày và combo theo các trang giá vé của VinWonders, xem ngày 31 tháng 12 năm 2026",
           "headers": [
             "Loại vé",
             "Người lớn",
@@ -129,20 +129,20 @@
           "rows": [
             [
               "[Nha Trang sau 4 giờ chiều](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/), gồm cáp treo",
-              "{{vnd:700000}}",
-              "{{vnd:550000}}",
+              "{{vnd:830000}}",
+              "{{vnd:610000}}",
               "Bạn muốn chơi buổi tối và xem Tata Show, không cần công viên nước"
             ],
             [
               "[Nha Trang, 2 ngày](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/)",
-              "{{vnd:1350000}}",
-              "{{vnd:1050000}}",
-              "Bạn muốn quay lại: ngày thứ hai chỉ thêm {{vnd:300000}} cho người lớn"
+              "{{vnd:1610000}}",
+              "{{vnd:1260000}}",
+              "Bạn muốn quay lại: ngày thứ hai chỉ thêm {{vnd:460000}} cho người lớn"
             ],
             [
               "[Nha Trang, 3 ngày](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/)",
-              "{{vnd:1600000}}",
-              "{{vnd:1200000}}",
+              "{{vnd:1900000}}",
+              "{{vnd:1485000}}",
               "Bạn nghỉ gần đó cùng trẻ em"
             ],
             [
@@ -167,17 +167,13 @@
         },
         {
           "type": "p",
-          "text": "Các trang của chính VinWonders không thống nhất về giá vé riêng cho safari. [Thông báo giá vé tháng 1 năm 2026](https://vinwonders.com/en/wonderpedia/news/notice-of-adjustment-to-entrance-ticket-prices-at-vinpearl-safari-phu-quoc/) đưa ra mức {{vnd:850000}} cho người lớn và {{vnd:650000}} cho trẻ em hoặc người cao tuổi. [Trang ưu đãi cho ngày 1 tháng 1 năm 2027](https://vinwonders.com/en/offers/flash-sale-double-day/) lại ghi {{vnd:950000}} và {{vnd:710000}}. Hãy căn cứ vào giá khi thanh toán cho ngày bạn đi."
-        },
-        {
-          "type": "p",
-          "text": "Thông báo tháng 1 đó cũng có giá safari thấp hơn cho người dân địa phương, {{vnd:510000}} cho người lớn. Hãy gọi hotline 1900 6677 để hỏi ai được áp dụng và cần giấy tờ gì để chứng minh."
+          "text": "Với vé riêng cho safari, [trang giá vé safari](https://vinwonders.com/en/vinpearl-safari-phu-quoc-price-and-regulations/) và [trang ưu đãi cho ngày 1 tháng 1 năm 2027](https://vinwonders.com/en/offers/flash-sale-double-day/) của VinWonders ghi {{vnd:950000}} cho người lớn và {{vnd:710000}} cho trẻ em hoặc người cao tuổi, tính đến ngày 31 tháng 12 năm 2026. Một số trang cũ vẫn ghi {{vnd:850000}} và {{vnd:650000}}. Hãy căn cứ vào giá khi thanh toán cho ngày bạn đi."
         },
         {
           "type": "callout",
           "tone": "tip",
           "title": "Ưu đãi ngày 1 tháng 1 năm 2027",
-          "text": "[VinWonders](https://vinwonders.com/en/offers/flash-sale-double-day/) công bố các mã chỉ dùng khi mua vé trong ngày đó: giảm 15% vé tiêu chuẩn ở Phú Quốc và Nha Trang, giảm 30% ở Nam Hội An, giảm 15% vé vườn thú và trò chơi ở Vũ Yên, và giảm 30% một combo ở Cửa Hội. Mức giảm tối đa là {{vnd:300000}}. Mã dùng trên website hoặc ứng dụng của VinWonders, mỗi tài khoản một lần, và có thể hết sớm."
+          "text": "[VinWonders](https://vinwonders.com/en/offers/flash-sale-double-day/) tính đến ngày 31 tháng 12 năm 2026 công bố các mã chỉ dùng khi mua vé trong ngày 1 tháng 1 năm 2027: giảm 15% vé tiêu chuẩn ở Phú Quốc và Nha Trang, giảm 30% ở Nam Hội An, và giảm 15% vé vườn thú và trò chơi ở Vũ Yên. Mức giảm tối đa là {{vnd:300000}}. Mã dùng trên website hoặc ứng dụng của VinWonders, mỗi tài khoản một lần, và có thể hết sớm."
         }
       ]
     },
@@ -282,7 +278,7 @@
             [
               "Nam Hội An",
               "[Cả năm phân khu, gồm River Safari](https://vinwonders.com/en/offers/vinwonders-nam-hoi-an-ticket-prices/)",
-              "Xe điện: vé kèm xe điện đang có giá ưu đãi {{vnd:740000}}"
+              "Xe điện: vé kèm xe điện từng có giá ưu đãi {{vnd:740000}} trong năm 2026"
             ],
             [
               "Vũ Yên",
@@ -412,7 +408,7 @@
             },
             {
               "title": "Đăng nhập và nhập mã",
-              "text": "Muốn được giảm giá thành viên, bạn cần có tài khoản. VinWonders công bố mã WOW5 giảm 5% ở [Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/) và WONDERHOIAN5 giảm 5% ở [Nam Hội An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/), tính đến tháng 12 năm 2026."
+              "text": "Muốn được giảm giá thành viên, bạn cần có tài khoản. VinWonders công bố mức giảm đến 5% cho thành viên đặt trực tuyến ở [Nha Trang](https://vinwonders.com/en/vinwonders-nha-trang-price-and-regulations/) và mã WONDERHOIAN5 giảm 5% ở [Nam Hội An](https://vinwonders.com/en/vinwonders-nam-hoi-an-price-and-regulations/), tính đến tháng 12 năm 2026."
             },
             {
               "title": "Thanh toán và giữ xác nhận",
@@ -437,7 +433,7 @@
           "type": "callout",
           "tone": "note",
           "title": "Về giá \"từ\" trên eno.vn",
-          "text": "Ngày 26 tháng 12 năm 2026, tin đăng Phú Quốc trên eno.vn ghi \"từ {{vnd:250000}}\". Tin đăng gọi đó là vé người lớn thấp nhất và cho biết giá cuối cùng được xác định khi thanh toán. Đó không phải vé ngày tiêu chuẩn, loại mà VinWonders niêm yết ở mức {{vnd:1050000}}."
+          "text": "Ngày 26 tháng 12 năm 2026, tin đăng Phú Quốc trên eno.vn ghi \"từ {{vnd:250000}}\". Tin đăng gọi đó là vé người lớn thấp nhất và cho biết giá cuối cùng được xác định khi thanh toán. Đó không phải vé ngày tiêu chuẩn, loại mà VinWonders niêm yết ở mức {{vnd:1150000}}."
         }
       ]
     },
@@ -511,11 +507,6 @@
       "title": "VinWonders Phu Quoc: Price & Regulations, with two-day combo (Vietnamese)",
       "publisher": "VinWonders",
       "url": "https://vinwonders.com/vi/vinwonders-phu-quoc-price-and-regulations/"
-    },
-    {
-      "title": "Notice of adjustment to entrance ticket prices at Vinpearl Safari Phu Quoc",
-      "publisher": "VinWonders",
-      "url": "https://vinwonders.com/en/wonderpedia/news/notice-of-adjustment-to-entrance-ticket-prices-at-vinpearl-safari-phu-quoc/"
     },
     {
       "title": "Vinpearl Safari Phu Quoc ticket price",
@@ -596,10 +587,15 @@
       "title": "Notice of the 2026 water park opening at Wave Park & Water Park (Vietnamese)",
       "publisher": "VinWonders",
       "url": "https://vinwonders.com/vi/wonderpedia/news/thong-bao-mo-cua-cong-vien-nuoc-tai-vinwonders-wave-park-water-park/"
+    },
+    {
+      "title": "Vinpearl Safari Phu Quoc: Price & Regulations",
+      "publisher": "VinWonders",
+      "url": "https://vinwonders.com/en/vinpearl-safari-phu-quoc-price-and-regulations/"
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "a4789838980fe3be3844c622b74cd4207a79d56487a69e40e17a300f098b8227",

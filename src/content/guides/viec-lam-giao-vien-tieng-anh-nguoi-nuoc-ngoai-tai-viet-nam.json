@@ -1,6 +1,6 @@
 {
   "slug": "viec-lam-giao-vien-tieng-anh-nguoi-nuoc-ngoai-tai-viet-nam",
-  "title": "Việc làm ESL ở Việt Nam 2026: lương, quy định, nơi ứng tuyển",
+  "title": "Việc làm ESL ở Việt Nam 2027: lương, quy định, nơi ứng tuyển",
   "description": "Việc làm ESL ở Việt Nam qua tin tuyển dụng đọc ngày 26/12/2026: lương theo giờ, ai tuyển ở thành phố nào và quy định về giáo viên thay đổi từ 15/1/2027.",
   "h1": "Việc làm ESL ở Việt Nam: ai đang tuyển, trả bao nhiêu và điều gì thay đổi từ tháng 1/2027",
   "eyebrow": "Việc làm giảng dạy",
@@ -41,12 +41,12 @@
               "Trung tâm ngoại ngữ, giáo viên mới",
               "Lên đến {{vnd:500000}} một giờ",
               "Toàn thời gian; không nêu số giờ",
-              "[Tin tuyển dụng của ILA](https://vietnamteachingjobs.com/jobs/view/becoming-full-time-esl-teachers-at-ila-fast-track-your-career-for-expatriates-currently-in-vietnam), nhận hồ sơ đến 1/1/2027"
+              "[Tin tuyển dụng của ILA](https://vietnamteachingjobs.com/jobs/view/becoming-full-time-esl-teachers-at-ila-fast-track-your-career-for-expatriates-currently-in-vietnam), hạn nộp 1/1/2027"
             ],
             [
               "Chương trình tại trường công, Hà Nội",
               "{{vnd:480000-550000}} một giờ",
-              "Đảm bảo 60 giờ một tháng, chỉ trong học kỳ",
+              "60 giờ một tháng theo ví dụ của nguồn; số giờ có thể chỉ được đảm bảo trong học kỳ",
               "[Eslbase](https://www.eslbase.com/teach-english/vietnam), tính đến tháng 12/2026"
             ],
             [
@@ -57,9 +57,9 @@
             ],
             [
               "Trường quốc tế",
-              "Khoảng {{vnd:52000000}} và {{vnd:68000000}} một tháng tại hai trường ở TP. Hồ Chí Minh",
+              "Khoảng {{vnd:50000000-70000000}} một tháng với giáo viên có kinh nghiệm ở TP. Hồ Chí Minh",
               "Thường dành cho giáo viên phổ thông có bằng cấp chính quy",
-              "Khảo sát năm 2026 do [Eslbase](https://www.eslbase.com/teach-english/vietnam) dẫn lại, tính đến tháng 12/2026"
+              "[Eslbase](https://www.eslbase.com/teach-english/vietnam), tính đến tháng 12/2026"
             ]
           ]
         },
@@ -73,7 +73,7 @@
         },
         {
           "type": "p",
-          "text": "Ví dụ về trường công cho thấy điểm cần lưu ý. Sáu mươi giờ dạy được bảo đảm với mức {{vnd:480000}} mỗi giờ là {{vnd:28800000}} một tháng, và khoản bảo đảm này dừng lại khi học kỳ kết thúc. Hãy hỏi rõ bạn được trả bao nhiêu trong dịp hè và dịp Tết Nguyên đán. Bài [hướng dẫn về mức lương](/teach-in-vietnam/english-teacher-salary-in-vietnam) nói kỹ hơn về thu nhập theo từng loại đơn vị tuyển dụng."
+          "text": "Ví dụ về trường công cho thấy điểm cần lưu ý. Sáu mươi giờ dạy với mức {{vnd:480000}} mỗi giờ là {{vnd:28800000}} một tháng, và nếu số giờ chỉ được bảo đảm trong học kỳ thì khoản bảo đảm này dừng lại khi học kỳ kết thúc. Hãy hỏi rõ bạn được trả bao nhiêu trong dịp hè và dịp Tết Nguyên đán. Bài [hướng dẫn về mức lương](/teach-in-vietnam/english-teacher-salary-in-vietnam) nói kỹ hơn về thu nhập theo từng loại đơn vị tuyển dụng."
         }
       ]
     },
@@ -436,7 +436,7 @@
     "teaching-job-scams-in-vietnam",
     "vietnam-work-permit-for-english-teachers"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "1ebff37fa4024f2e6119b690a33f56e1a835c286b911ffe2ad19df5f07ffc368",

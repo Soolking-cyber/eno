@@ -10,7 +10,7 @@
     "bTaskee's own blog lists a refundable deposit, a uniform and a tool kit that add up to about {{vnd:1540000}}, according to [bTaskee](https://www.btaskee.com/kinh-nghiem-hay/cach-tim-viec-giup-viec-nha/), as of February 2026.",
     "For house cleaning, bTaskee asks for women aged 18-50 with a motorbike, a smartphone and at least 5 free hours a day, according to its [registration page](https://www.btaskee.com/en-VN/be-our-tasker/), read in December 2026.",
     "A family that employs you regularly must give you a written contract and may not keep your identity papers, under the [2019 Labour Code](https://hrspring.vn/van-ban-phap-luat/45-2019-qh14-333670/).",
-    "From 1 January 2027 the minimum wage in Region I, the top pay region, is {{vnd:27400}} an hour, according to [VietnamPlus](https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp), as of November 2026."
+    "Since 1 January 2027 the minimum wage in Region I, the top pay region, has been {{vnd:27400}} an hour, according to [VietnamPlus](https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp), as of November 2026."
   ],
   "sections": [
     {
@@ -398,7 +398,7 @@
         },
         {
           "type": "p",
-          "text": "The legal floor is far below market pay. It rises to {{vnd:27400}} an hour in Region I on 1 January 2027 under Decree 399/2026/ND-CP, according to [VietnamPlus](https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp), as of November 2026. It applies to people with labour contracts."
+          "text": "The legal floor is far below market pay. Since 1 January 2027 it has been {{vnd:27400}} an hour in Region I, under Decree 399/2026/ND-CP, according to [VietnamPlus](https://www.vietnamplus.vn/tang-luong-toi-thieu-tu-112027-doi-voi-nguoi-lao-dong-lam-viec-theo-hop-dong-post1145923.vnp), as of November 2026. It applies to people with labour contracts."
         },
         {
           "type": "callout",
@@ -553,7 +553,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "78104957a085f67af2fdef19ff92569aadbe73ffe520680ea8ace47374525b9f",

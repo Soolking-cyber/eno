@@ -150,7 +150,7 @@
         },
         {
           "type": "p",
-          "text": "Here is an example of a with-driver price. According to [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), as of December 2026, a sedan with a driver costs {{vnd:1500000}} for a full day of 10 hours or 100 km. A 7-seat SUV costs {{vnd:1800000}} and a 16-seat van costs {{vnd:2200000}}. These prices do not include 8% VAT. Saigon Car's page says its price includes fuel, tolls, parking and an English-speaking driver. An extra hour costs {{vnd:100000-300000}}, depending on the vehicle."
+          "text": "Here is an example of a with-driver price. According to [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), as of December 2026, a sedan with a driver costs {{vnd:1500000}} for a full day of 10 hours or 100 km. A 7-seat SUV costs {{vnd:1800000}} and a 16-seat van costs {{vnd:2200000}}. These prices do not include VAT: Saigon Car's page, read on 31 December 2026, excludes 10% VAT, the rate from 1 January 2027. Its page says its price includes fuel, tolls, parking and an English-speaking driver. An extra hour costs {{vnd:100000-300000}}, depending on the vehicle."
         },
         {
           "type": "table",
@@ -299,7 +299,7 @@
             [
               "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)",
               "Car with a driver",
-              "{{vnd:1500000}} a full day for a sedan, plus 8% VAT",
+              "{{vnd:1500000}} a full day for a sedan, plus 10% VAT",
               "People without a valid licence, groups, airport runs",
               "No self-drive option"
             ],
@@ -418,7 +418,7 @@
     "motorbike-licence-in-vietnam-for-foreigners",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-12",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "d4a8ff77240cee9eed30c0bf86161971b03c08352b6aa481b62df82fad3e9310",

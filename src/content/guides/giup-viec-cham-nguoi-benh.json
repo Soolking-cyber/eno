@@ -4,9 +4,9 @@
   "description": "Giá giúp việc chăm người bệnh theo ca, ngày và tháng tại nhà, bệnh viện ở Việt Nam; việc nào cần điều dưỡng có giấy phép; hợp đồng, nghỉ ngơi, bảo hiểm.",
   "h1": "Thuê người chăm người bệnh, người cao tuổi tại nhà ở Việt Nam: giá, công việc và hợp đồng",
   "eyebrow": "Chăm sóc tại nhà",
-  "intro": "Ở Việt Nam, bạn có thể thuê người chăm sóc theo ca 4, 8, 12 hoặc 24 giờ, hoặc ở lại nhà theo tháng. Nếu bạn trực tiếp thuê, Bộ luật Lao động 2019 yêu cầu hợp đồng bằng văn bản và báo trước 15 ngày khi chấm dứt. Người chăm sóc giúp tắm rửa, ăn uống, đi lại và bầu bạn. Tiêm, truyền dịch và các việc chuyên môn y tế khác thuộc về nhân viên có giấy phép. Giá dưới đây được xem ngày 26 tháng 12 năm 2026.",
+  "intro": "Ở Việt Nam, bạn có thể thuê người chăm sóc theo ca 4, 8, 12 hoặc 24 giờ, hoặc ở lại nhà theo tháng. Nếu bạn trực tiếp thuê, Bộ luật Lao động 2019 yêu cầu hợp đồng bằng văn bản và báo trước 15 ngày khi chấm dứt. Người chăm sóc giúp tắm rửa, ăn uống, đi lại và bầu bạn. Tiêm, truyền dịch và các việc chuyên môn y tế khác thuộc về nhân viên có giấy phép. Giá dưới đây được xem vào cuối tháng 12 năm 2026.",
   "keyPoints": [
-    "Chăm người bệnh tại nhà hoặc bệnh viện có giá {{vnd:9000000-12000000}} một tháng ở TP. Hồ Chí Minh, theo [Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tính đến tháng 11 năm 2026. Với người ở lại nhà, bạn còn lo thêm chỗ ăn, chỗ ngủ.",
+    "Chăm người bệnh tại nhà hoặc bệnh viện có giá {{vnd:9000000-14000000}} một tháng ở TP. Hồ Chí Minh, theo [Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tính đến tháng 11 năm 2026. Với người ở lại nhà, bạn còn lo thêm chỗ ăn, chỗ ngủ.",
     "Một ca 24 giờ được [SAN trên Medpro](https://medpro.vn/san-care) niêm yết giá {{vnd:1196000}}, xem ngày 26 tháng 12 năm 2026. Thuê theo ca hợp với nhu cầu vài ngày, không hợp với nhu cầu nhiều tháng.",
     "Một người ở lại nhà không thể trực mọi đêm. [Nghị định 145/2020](https://lawplayer.com/vn/act/vn-vbpl-152668) yêu cầu được nghỉ ít nhất 8 giờ mỗi ngày, trong đó có 6 giờ liên tục.",
     "Điều dưỡng phải có giấy phép hành nghề theo [Luật Khám bệnh, chữa bệnh](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-15-2023-qh15-kham-benh-chua-benh-119231127164453959.htm). Hãy yêu cầu xem giấy phép trước khi để bất kỳ ai tiêm.",
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Với các đơn vị dưới đây, một ca 12 giờ vào khoảng {{vnd:450000-700000}}, còn người chăm sóc do công ty môi giới giới thiệu vào khoảng {{vnd:8000000-12000000}} một tháng. Giúp việc chăm người bệnh là lao động giúp việc gia đình hoặc nhân viên hỗ trợ chăm sóc, không phải điều dưỡng."
+          "text": "Với các đơn vị dưới đây, một ca 12 giờ vào khoảng {{vnd:450000-700000}}, còn người chăm sóc do công ty môi giới giới thiệu vào khoảng {{vnd:8000000-14000000}} một tháng. Giúp việc chăm người bệnh là lao động giúp việc gia đình hoặc nhân viên hỗ trợ chăm sóc, không phải điều dưỡng."
         },
         {
           "type": "table",
-          "caption": "Giá niêm yết cho dịch vụ chăm sóc không mang tính y tế, xem ngày 26 tháng 12 năm 2026. Đây là số liệu của chính các đơn vị; báo giá cuối cùng tùy tình trạng người bệnh.",
+          "caption": "Giá niêm yết cho dịch vụ chăm sóc không mang tính y tế, xem từ ngày 26 đến 31 tháng 12 năm 2026. Đây là số liệu của chính các đơn vị; báo giá cuối cùng tùy tình trạng người bệnh.",
           "headers": [
             "Đơn vị và thời điểm",
             "Nơi chăm sóc",
@@ -36,18 +36,18 @@
               "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), tháng 11 năm 2026",
               "Tại nhà hoặc bệnh viện, TP. Hồ Chí Minh",
               "Chăm người bệnh, theo tháng",
-              "{{vnd:9000000-12000000}} một tháng",
-              "Mức giá chăm người bệnh mới hơn của công ty. Với người ở lại nhà, bạn còn lo chỗ ăn, chỗ ngủ"
+              "{{vnd:9000000-14000000}} một tháng",
+              "Khung giá chăm người bệnh của công ty. Ca bệnh viện 24/24 ở mức cao nhất. Với người ở lại nhà, bạn còn lo chỗ ăn, chỗ ngủ"
             ],
             [
-              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), tháng 8 năm 2026",
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), tháng 12 năm 2026",
               "Tại nhà, TP. Hồ Chí Minh",
               "Ở lại nhà, theo tháng",
               "{{vnd:9000000-11000000}} một tháng",
               "Chăm sóc dài hạn. Bạn còn lo chỗ ăn, chỗ ngủ. Hãy hỏi phí riêng của công ty là bao nhiêu"
             ],
             [
-              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), tháng 8 năm 2026",
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), tháng 12 năm 2026",
               "Tại nhà, TP. Hồ Chí Minh",
               "Ca ngày, 8–10 giờ",
               "{{vnd:9000000-10000000}} một tháng",
@@ -61,10 +61,10 @@
               "Người cao tuổi không mắc bệnh. Chăm người bệnh có giá cao hơn"
             ],
             [
-              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), tháng 8 năm 2026",
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), tháng 12 năm 2026",
               "Bệnh viện, TP. Hồ Chí Minh",
               "Cả ngày lẫn đêm",
-              "{{vnd:500000-800000}} một ngày, hoặc {{vnd:10000000-12000000}} một tháng",
+              "{{vnd:500000-800000}} một ngày, hoặc {{vnd:12000000-14000000}} một tháng",
               "Giá theo ngày cho đợt nằm viện 1–4 tuần. Ca nặng có giá cao hơn"
             ],
             [
@@ -96,7 +96,7 @@
         },
         {
           "type": "p",
-          "text": "Theo tháng, khi cần chăm sóc lâu hơn hai hoặc ba tuần. Ba mươi ca 24 giờ theo giá niêm yết của SAN là {{vnd:35880000}}, gấp khoảng ba đến bốn lần lương tháng của Cô Giúp Việc. Hai dịch vụ này không giống nhau: người ở lại nhà ngủ tại nhà bạn và phải được nghỉ ngơi, ăn uống và có ngày nghỉ."
+          "text": "Theo tháng, khi cần chăm sóc lâu hơn hai hoặc ba tuần. Ba mươi ca 24 giờ theo giá niêm yết của SAN là {{vnd:35880000}}, gấp khoảng hai rưỡi đến bốn lần lương tháng của Cô Giúp Việc. Hai dịch vụ này không giống nhau: người ở lại nhà ngủ tại nhà bạn và phải được nghỉ ngơi, ăn uống và có ngày nghỉ."
         },
         {
           "type": "h3",
@@ -242,7 +242,7 @@
           "items": [
             "**Công việc:** liệt kê từng việc chăm sóc, và ghi rõ có bao gồm nấu ăn, dọn dẹp cho những người khác trong nhà hay không. Điều 165 cấm giao việc ngoài hợp đồng.",
             "**Tiền lương:** ghi mức lương, ngày trả lương, tiền làm ngày lễ và ai trả tiền ăn. Tiền ăn và chỗ ở cộng lại không được vượt quá [50% mức lương theo công việc](https://luatvietnam.vn/lao-dong-tien-luong/giup-viec-gia-dinh-tien-luong-ngay-nghi-the-nao-562-21670-article.html).",
-            "**Lương tối thiểu:** ở Vùng I là {{vnd:5310000}} một tháng trong năm 2026, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-toi-thieu-vung-cao-nhat-350000-dong-tu-01-01-2026-186-105235-article.html). Mức này tăng lên {{vnd:5700000}} từ ngày 1 tháng 1 năm 2027 theo Nghị định 399/2026, theo [VTV](https://vtv.vn/chot-tang-luong-toi-thieu-vung-tu-1-1-2027-cao-nhat-57-trieu-dong-thang-100261103140409761.htm).",
+            "**Lương tối thiểu:** ở Vùng I là {{vnd:5700000}} một tháng từ ngày 1 tháng 1 năm 2027 theo Nghị định 399/2026/NĐ-CP, theo [VTV](https://vtv.vn/chot-tang-luong-toi-thieu-vung-tu-1-1-2027-cao-nhat-57-trieu-dong-thang-100261103140409761.htm). Năm 2026, mức này là {{vnd:5310000}}, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-toi-thieu-vung-cao-nhat-350000-dong-tu-01-01-2026-186-105235-article.html).",
             "**Giờ nghỉ:** ít nhất 8 giờ trong mỗi 24 giờ, trong đó có 6 giờ liên tục. Nếu không thể bố trí ngày nghỉ hằng tuần, phải cho nghỉ bình quân ít nhất 4 ngày một tháng.",
             "**Nghỉ phép:** [12 ngày có lương sau 12 tháng](https://luatvietnam.vn/lao-dong-tien-luong/giup-viec-gia-dinh-tien-luong-ngay-nghi-the-nao-562-21670-article.html), cộng thêm các ngày lễ, tết.",
             "**Thông báo:** báo cho Ủy ban nhân dân phường, xã [trong vòng 10 ngày](https://viettimes.vn/thue-nguoi-giup-viec-loat-hanh-vi-chu-nha-co-the-bi-xu-phat-tu-109-post204070.html) kể từ khi ký, và báo lại trong vòng 10 ngày kể từ khi chấm dứt hợp đồng."
@@ -367,7 +367,7 @@
     },
     {
       "q": "Công ty có thể cử người chăm sóc đến nhanh đến mức nào?",
-      "a": "Thường trong vòng một ngày với việc chăm ở bệnh viện hoặc ở lại nhà. Cô Giúp Việc ở TP. Hồ Chí Minh cho biết, tính đến tháng 8 năm 2026, ca bệnh viện được bố trí người trong vòng 24 giờ, còn ca ở lại nhà thường có người ngay trong ngày nếu sẵn người. Công ty cho biết ca ngày tại nhà thường mất 2–3 ngày làm việc."
+      "a": "Thường trong vòng một ngày với việc chăm ở bệnh viện hoặc ở lại nhà. Cô Giúp Việc ở TP. Hồ Chí Minh cho biết, tính đến tháng 12 năm 2026, ca bệnh viện được bố trí người trong vòng 24 giờ, còn ca ở lại nhà thường có người ngay trong ngày nếu sẵn người. Công ty cho biết ca ngày tại nhà thường mất 2–3 ngày làm việc."
     },
     {
       "q": "Người chăm sóc được thuê ngủ ở đâu trong bệnh viện?",
@@ -486,7 +486,7 @@
     "moving-to-vietnam-with-family-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "4ea8c76aee429b434b9518fb1372c25beb4a4888349b30ed31b14ad4ebd3c690",

@@ -4,14 +4,14 @@
   "description": "Năm bậc giá điện sinh hoạt EVN từ 1 tháng 11 năm 2026 trong một bảng, hóa đơn mẫu cho 100, 300 và 600 kWh, và số tiền người thuê trả khi chủ nhà thu giá cố định.",
   "h1": "Giá điện mỗi kWh ở Việt Nam: bậc giá sinh hoạt của EVN và chủ nhà được thu bao nhiêu",
   "eyebrow": "Hóa đơn và tiện ích",
-  "intro": "Từ ngày 1 tháng 11 năm 2026, giá điện sinh hoạt mỗi kWh tại Việt Nam chia thành năm bậc: 100 kWh đầu tiên trong tháng rẻ nhất, còn mỗi kWh trên 700 đắt nhất. Bộ Công Thương quy định các bậc này tại Quyết định 2892/QĐ-BCT, và VAT được cộng thêm. Chủ nhà không được thu quá hóa đơn của công ty điện lực. Các bậc giá dưới đây được tra trên trang biểu giá của Tổng công ty Điện lực miền Nam thuộc EVN ngày 25 tháng 12 năm 2026.",
+  "intro": "Từ ngày 1 tháng 11 năm 2026, giá điện sinh hoạt mỗi kWh tại Việt Nam chia thành năm bậc: 100 kWh đầu tiên trong tháng rẻ nhất, còn mỗi kWh trên 700 đắt nhất. Bộ Công Thương quy định các bậc này tại Quyết định 2892/QĐ-BCT, và được cộng thêm VAT 10%, mức áp dụng từ ngày 1 tháng 1 năm 2027. Chủ nhà không được thu quá hóa đơn của công ty điện lực. Các bậc giá dưới đây được tra trên trang biểu giá của Tổng công ty Điện lực miền Nam thuộc EVN ngày 31 tháng 12 năm 2026.",
   "keyPoints": [
     "Theo [Tổng công ty Điện lực miền Nam (EVNSPC)](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), tính đến tháng 12 năm 2026, điện sinh hoạt là {{vnd:1901}} mỗi kWh cho 100 kWh đầu và tăng lên {{vnd:3844}} mỗi kWh trên 700 kWh, chưa gồm VAT.",
     "Năm bậc giá được quy định tại **Quyết định 2892/QĐ-BCT** ngày 31 tháng 10 năm 2026 của Bộ Công Thương. Biểu giá này áp dụng từ ngày 1 tháng 11 năm 2026, thay cho biểu giá sáu bậc.",
-    "Hóa đơn mẫu trước VAT: 100 kWh hết {{vnd:190100}}, 300 kWh hết {{vnd:708400}} và 600 kWh hết {{vnd:1689000}}. Với giá cố định {{vnd:4000}} mỗi kWh, người thuê trả {{vnd:400000}}, {{vnd:1200000}} và {{vnd:2400000}}.",
+    "Hóa đơn mẫu đã gồm VAT 10%: 100 kWh hết {{vnd:209110}}, 300 kWh hết {{vnd:779240}} và 600 kWh hết {{vnd:1857900}}. Với giá cố định {{vnd:4000}} mỗi kWh, người thuê trả {{vnd:400000}}, {{vnd:1200000}} và {{vnd:2400000}}.",
     "Theo **Thông tư 60/2025/TT-BCT**, tổng số tiền chủ nhà thu không được vượt quá hóa đơn hằng tháng do công ty điện lực phát hành. Theo [Dân trí](https://dantri.com.vn/kinh-doanh/tu-hom-nay-chu-nha-tro-thu-sai-tien-dien-bi-phat-toi-30-trieu-dong-20260525111035211.htm), tính đến tháng 5 năm 2026, mức phạt khi thu quá là {{vnd:20000000-30000000}}.",
     "Khi những người thuê không phải là một hộ, cứ 4 người được kê khai thì dùng chung một định mức hộ. Nếu hợp đồng thuê dưới 12 tháng và chủ nhà không kê khai được đầy đủ số người, toàn bộ điện được tính theo giá bậc 2 là {{vnd:2289}} mỗi kWh.",
-    "Mức VAT tạm thời 8% kết thúc vào ngày 31 tháng 12 năm 2026. Theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html), tính đến tháng 12 năm 2026, hàng hóa đang chịu thuế 8% sẽ trở lại mức 10% từ ngày 1 tháng 1 năm 2027."
+    "VAT đối với điện sinh hoạt là 10% từ ngày 1 tháng 1 năm 2027, sau khi mức tạm thời 8% kết thúc vào ngày 31 tháng 12 năm 2026, theo [Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm) vào tháng 12 năm 2026."
   ],
   "sections": [
     {
@@ -24,12 +24,12 @@
         },
         {
           "type": "table",
-          "caption": "Các bậc giá điện sinh hoạt của EVN từ ngày 1 tháng 11 năm 2026 (Quyết định 2892/QĐ-BCT, ngày 31 tháng 10 năm 2026). Tra trên [trang biểu giá của Tổng công ty Điện lực miền Nam thuộc EVN](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054) ngày 25 tháng 12 năm 2026. Hai cột cuối do eno.vn tính, và mức VAT 8% kết thúc vào ngày 31 tháng 12 năm 2026.",
+          "caption": "Các bậc giá điện sinh hoạt của EVN từ ngày 1 tháng 11 năm 2026 (Quyết định 2892/QĐ-BCT, ngày 31 tháng 10 năm 2026). Tra trên [trang biểu giá của Tổng công ty Điện lực miền Nam thuộc EVN](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054) ngày 31 tháng 12 năm 2026. Hai cột cuối do eno.vn tính. VAT là 10% từ ngày 1 tháng 1 năm 2027.",
           "headers": [
             "Bậc",
             "Số kWh dùng trong tháng",
             "Giá mỗi kWh (trước VAT)",
-            "Giá mỗi kWh gồm VAT 8%",
+            "Giá mỗi kWh gồm VAT 10%",
             "Tiền điện khi dùng hết bậc (trước VAT)"
           ],
           "rows": [
@@ -37,35 +37,35 @@
               "1",
               "0–100",
               "{{vnd:1901}}",
-              "{{vnd:2053}}",
+              "{{vnd:2091}}",
               "{{vnd:190100}}"
             ],
             [
               "2",
               "101–200",
               "{{vnd:2289}}",
-              "{{vnd:2472}}",
+              "{{vnd:2518}}",
               "{{vnd:228900}}"
             ],
             [
               "3",
               "201–400",
               "{{vnd:2894}}",
-              "{{vnd:3126}}",
+              "{{vnd:3183}}",
               "{{vnd:578800}}"
             ],
             [
               "4",
               "401–700",
               "{{vnd:3456}}",
-              "{{vnd:3732}}",
+              "{{vnd:3802}}",
               "{{vnd:1036800}}"
             ],
             [
               "5",
               "701 trở lên",
               "{{vnd:3844}}",
-              "{{vnd:4152}}",
+              "{{vnd:4228}}",
               "không giới hạn trên"
             ]
           ]
@@ -94,7 +94,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Theo các bậc giá sinh hoạt của EVN, 100 kWh hết {{vnd:190100}}, 300 kWh hết {{vnd:708400}} và 600 kWh hết {{vnd:1689000}}, chưa gồm VAT. Theo [Công an Nhân dân](https://cand.vn/evn-chinh-thuc-cong-bo-bieu-gia-dien-sinh-hoat-sau-khi-giam-gia-dien-post826778.html), tính đến tháng 11 năm 2026, hóa đơn 100 và 300 kWh cũng ra đúng các tổng này. Hóa đơn 600 kWh do eno.vn tính."
+          "text": "Theo các bậc giá sinh hoạt của EVN, đã gồm VAT 10%, 100 kWh hết {{vnd:209110}}, 300 kWh hết {{vnd:779240}} và 600 kWh hết {{vnd:1857900}}. Trước VAT, ba tổng này là {{vnd:190100}}, {{vnd:708400}} và {{vnd:1689000}}. Theo [Công an Nhân dân](https://cand.vn/evn-chinh-thuc-cong-bo-bieu-gia-dien-sinh-hoat-sau-khi-giam-gia-dien-post826778.html), tính đến tháng 11 năm 2026, hóa đơn 100 và 300 kWh trước VAT cũng ra đúng các tổng này. Hóa đơn 600 kWh do eno.vn tính."
         },
         {
           "type": "table",
@@ -137,10 +137,10 @@
               "{{vnd:1689000}}"
             ],
             [
-              "**Tổng gồm VAT 8%**",
-              "{{vnd:205308}}",
-              "{{vnd:765072}}",
-              "{{vnd:1824120}}"
+              "**Tổng gồm VAT 10%**",
+              "{{vnd:209110}}",
+              "{{vnd:779240}}",
+              "{{vnd:1857900}}"
             ]
           ]
         },
@@ -150,7 +150,7 @@
         },
         {
           "type": "p",
-          "text": "Khi thu giá cố định, người thuê trả cùng một giá cho mọi kWh, nên người dùng ít điện chịu thiệt nhiều nhất tính theo tỷ lệ. Với {{vnd:4000}} mỗi kWh, 100 kWh tốn gần gấp đôi hóa đơn EVN gồm VAT 8%."
+          "text": "Khi thu giá cố định, người thuê trả cùng một giá cho mọi kWh, nên người dùng ít điện chịu thiệt nhiều nhất tính theo tỷ lệ. Với {{vnd:4000}} mỗi kWh, 100 kWh tốn gần gấp đôi hóa đơn EVN gồm VAT 10%."
         },
         {
           "type": "table",
@@ -163,10 +163,10 @@
           ],
           "rows": [
             [
-              "Hóa đơn EVN gồm VAT 8%",
-              "{{vnd:205308}}",
-              "{{vnd:765072}}",
-              "{{vnd:1824120}}"
+              "Hóa đơn EVN gồm VAT 10%",
+              "{{vnd:209110}}",
+              "{{vnd:779240}}",
+              "{{vnd:1857900}}"
             ],
             [
               "Giá cố định {{vnd:4000}} mỗi kWh",
@@ -182,21 +182,21 @@
             ],
             [
               "**Trả thêm ở mức {{vnd:4000}}**",
-              "{{vnd:194692}}",
-              "{{vnd:434928}}",
-              "{{vnd:575880}}"
+              "{{vnd:190890}}",
+              "{{vnd:420760}}",
+              "{{vnd:542100}}"
             ],
             [
               "**Trả thêm ở mức {{vnd:4500}}**",
-              "{{vnd:244692}}",
-              "{{vnd:584928}}",
-              "{{vnd:875880}}"
+              "{{vnd:240890}}",
+              "{{vnd:570760}}",
+              "{{vnd:842100}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Lấy hóa đơn EVN chia cho số kWh, bạn sẽ thấy mức giá cố định tương đương. Gồm VAT 8%, mức đó vào khoảng {{vnd:2053}} mỗi kWh khi dùng 100 kWh, {{vnd:2550}} khi dùng 300 kWh và {{vnd:3040}} khi dùng 600 kWh."
+          "text": "Lấy hóa đơn EVN chia cho số kWh, bạn sẽ thấy mức giá cố định tương đương. Gồm VAT 10%, mức đó vào khoảng {{vnd:2091}} mỗi kWh khi dùng 100 kWh, {{vnd:2597}} khi dùng 300 kWh và {{vnd:3097}} khi dùng 600 kWh."
         },
         {
           "type": "p",
@@ -208,11 +208,11 @@
         },
         {
           "type": "p",
-          "text": "Theo cách chúng tôi hiểu quy định, mức thuế là 8% đến ngày 31 tháng 12 năm 2026, sau đó là 10%. Theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html), tính đến tháng 10 năm 2025, Bộ Tài chính xếp điện vào nhóm hàng hóa thông thường chịu thuế 10%. [Nghị quyết 204/2025/QH15](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-giam-thue-gtgt-xuong-8-tu-ngay-01-7-2025-den-het-31-12-2026-186-102680-article.html) giảm mức đó xuống 8% đến hết năm 2026, và điện không nằm trong danh sách loại trừ."
+          "text": "Theo cách chúng tôi hiểu quy định, mức thuế là 10% từ ngày 1 tháng 1 năm 2027. Theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html), tính đến tháng 10 năm 2025, Bộ Tài chính xếp điện vào nhóm hàng hóa thông thường chịu thuế 10%. [Nghị quyết 204/2025/QH15](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-giam-thue-gtgt-xuong-8-tu-ngay-01-7-2025-den-het-31-12-2026-186-102680-article.html) đã giảm mức đó xuống 8% đến hết năm 2026, và điện không nằm trong danh sách loại trừ."
         },
         {
           "type": "p",
-          "text": "Việc giảm thuế kết thúc đúng kế hoạch. Theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html), tính đến tháng 12 năm 2026, Bộ Tài chính đã xác nhận trở lại mức 10% tại công văn 20931/BTC-CST ngày 22 tháng 12 năm 2026. Ở mức 10%, ba hóa đơn trên thành {{vnd:209110}}, {{vnd:779240}} và {{vnd:1857900}}. Bài viết không nêu đích danh điện, nên hãy kiểm tra dòng VAT trên hóa đơn tháng 1 của bạn."
+          "text": "Việc giảm thuế đã kết thúc vào ngày 31 tháng 12 năm 2026 đúng kế hoạch. Theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html), tính đến tháng 12 năm 2026, Bộ Tài chính đã xác nhận trở lại mức 10% tại công văn 20931/BTC-CST ngày 22 tháng 12 năm 2026. [Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm) nêu điện sinh hoạt nằm trong nhóm trở lại mức 10%. Hóa đơn cho điện dùng trong tháng 12 năm 2026 có thể được lập trong tháng 1, nên hãy kiểm tra dòng VAT trên hóa đơn đó."
         }
       ]
     },
@@ -303,7 +303,7 @@
         },
         {
           "type": "p",
-          "text": "Giá cố định chỉ đúng quy định nếu tổng số tiền thu nằm trong hóa đơn EVN. Bậc cao nhất hiện nay là {{vnd:3844}} mỗi kWh trước VAT, hay {{vnd:4152}} gồm VAT 8%. Giá cố định cao hơn mức đó thì luôn vượt hóa đơn, dù dùng bao nhiêu điện."
+          "text": "Giá cố định chỉ đúng quy định nếu tổng số tiền thu nằm trong hóa đơn EVN. Bậc cao nhất hiện nay là {{vnd:3844}} mỗi kWh trước VAT, hay {{vnd:4228}} gồm VAT 10%. Giá cố định cao hơn mức đó thì luôn vượt hóa đơn, dù dùng bao nhiêu điện."
         },
         {
           "type": "p",
@@ -396,7 +396,7 @@
           "type": "callout",
           "tone": "tip",
           "title": "Được kê khai không phải lúc nào cũng rẻ hơn",
-          "text": "Với một người thuê dùng 150 kWh, tính theo một phần tư định mức hết {{vnd:422250}} trước VAT. Cũng 150 kWh đó tính theo giá bậc 2 là {{vnd:343350}}. Hãy hỏi chủ nhà xem công ty điện lực áp dụng cách nào cho địa chỉ của bạn."
+          "text": "Với một người thuê dùng 150 kWh, tính theo một phần tư định mức hết {{vnd:464475}} gồm VAT 10%. Cũng 150 kWh đó tính theo giá bậc 2 là {{vnd:377685}}. Hãy hỏi chủ nhà xem công ty điện lực áp dụng cách nào cho địa chỉ của bạn."
         }
       ]
     },
@@ -406,11 +406,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Với 250 kWh mỗi tháng, căn hộ 1 phòng ngủ có đủ một định mức hộ hết {{vnd:563700}} trước VAT. Con số 250 kWh là ví dụ, không phải mức trung bình đo được, nên hãy dùng số kWh trên công tơ của bạn."
+          "text": "Với 250 kWh mỗi tháng, căn hộ 1 phòng ngủ có đủ một định mức hộ hết {{vnd:620070}} gồm VAT 10%, hay {{vnd:563700}} trước VAT. Con số 250 kWh là ví dụ, không phải mức trung bình đo được, nên hãy dùng số kWh trên công tơ của bạn."
         },
         {
           "type": "table",
-          "caption": "Hóa đơn tháng mẫu cho 250 kWh theo các bậc sinh hoạt, trước VAT. eno.vn tính theo giá tại Quyết định 2892/QĐ-BCT, tra ngày 25 tháng 12 năm 2026.",
+          "caption": "Hóa đơn tháng mẫu cho 250 kWh theo các bậc sinh hoạt, trước và sau VAT 10%. eno.vn tính theo giá tại Quyết định 2892/QĐ-BCT, tra ngày 31 tháng 12 năm 2026.",
           "headers": [
             "Bậc",
             "kWh",
@@ -443,10 +443,10 @@
               "{{vnd:563700}}"
             ],
             [
-              "**Tổng gồm VAT 8%**",
+              "**Tổng gồm VAT 10%**",
               "250",
               "gộp bậc 1 đến 3",
-              "{{vnd:608796}}"
+              "{{vnd:620070}}"
             ]
           ]
         },
@@ -460,7 +460,7 @@
         },
         {
           "type": "table",
-          "caption": "Cùng một căn hộ với năm cách tính tiền điện. Ba hàng đầu là giá trước VAT, do eno.vn tính theo Quyết định 2892/QĐ-BCT. Các mức giá cố định là khoảng giá ở Hà Nội do Dân trí nêu vào tháng 12 năm 2025, ghi đúng số tiền người thuê phải trả.",
+          "caption": "Cùng một căn hộ với năm cách tính tiền điện. Ba hàng đầu đã gồm VAT 10%, do eno.vn tính theo Quyết định 2892/QĐ-BCT. Các mức giá cố định là khoảng giá ở Hà Nội do Dân trí nêu vào tháng 12 năm 2025, ghi đúng số tiền người thuê phải trả.",
           "headers": [
             "Cách tính tiền điện",
             "200 kWh",
@@ -470,21 +470,21 @@
           "rows": [
             [
               "Bậc EVN, đủ một định mức hộ",
-              "{{vnd:419000}}",
-              "{{vnd:563700}}",
-              "{{vnd:997800}}"
+              "{{vnd:460900}}",
+              "{{vnd:620070}}",
+              "{{vnd:1097580}}"
             ],
             [
               "Bậc EVN, một người thuê với một phần tư định mức",
-              "{{vnd:604750}}",
-              "{{vnd:796950}}",
-              "{{vnd:1373550}}"
+              "{{vnd:665225}}",
+              "{{vnd:876645}}",
+              "{{vnd:1510905}}"
             ],
             [
               "Toàn bộ theo giá bậc 2 (hợp đồng dưới 12 tháng, không kê khai đủ người thuê)",
-              "{{vnd:457800}}",
-              "{{vnd:572250}}",
-              "{{vnd:915600}}"
+              "{{vnd:503580}}",
+              "{{vnd:629475}}",
+              "{{vnd:1007160}}"
             ],
             [
               "Giá cố định {{vnd:4000}} mỗi kWh",
@@ -660,6 +660,11 @@
       "title": "Bộ Tài chính trả lời kiến nghị bỏ thuế GTGT đối với giá điện",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html"
+    },
+    {
+      "title": "Hết giảm thuế GTGT, giá hàng hóa tết áp lực tăng",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [
@@ -667,7 +672,7 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-25",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "9760efb1c3550ddb4bcb8eee6b7c350d8da845e648be1c9ab4b06f9bcd2c7305",

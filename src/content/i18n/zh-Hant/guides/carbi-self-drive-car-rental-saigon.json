@@ -1,5 +1,5 @@
 {
- "source": "f300d6a89a1a14a5",
+ "source": "4b9b8090153a35c8",
  "strings": {
   "Carbi car rental in HCMC: prices, deposit and documents": "胡志明市 Carbi 租車：價格、押金與所需文件",
   "Carbi car rental in Ho Chi Minh City: the day rate for all 13 self-drive cars, what the deposit terms leave open, the licence you need and how to book.": "胡志明市 Carbi 租車指南：全部 13 輛自駕車的日租價、押金條款未寫明的部分、所需駕照，以及預訂方式。",
@@ -127,7 +127,7 @@
   "Booking a private owner's car in an app": "想用應用程式預訂私人車主車輛的人",
   "Asks for Vietnamese household papers": "要求提供越南戶籍文件",
   "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), with driver": "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)，附司機",
-  "{{vnd:1500000-2500000}} for 4 to 7 seats, before 8% VAT": "4 至 7 人座 {{vnd:1500000-2500000}}，未含 8% 加值稅",
+  "{{vnd:1500000-2500000}} for 4 to 7 seats, before 10% VAT": "4 至 7 人座 {{vnd:1500000-2500000}}，未含 10% 加值稅",
   "None mentioned": "未提及",
   "Anyone without a valid licence": "沒有有效駕照的人",
   "Limited to 10 hours and 100 km a day": "每日限 10 小時、100 公里",

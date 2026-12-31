@@ -1,7 +1,7 @@
 {
- "source": "751ad84c6977766e",
+ "source": "f6ba832d4341255f",
  "strings": {
-  "Notarise documents in Vietnam: official fees (2026)": "ベトナムで書類を公証・認証する:公式手数料(2026年版)",
+  "Notarise documents in Vietnam: official fees (2027)": "ベトナムで書類を公証・認証する:公式手数料(2027年版)",
   "Official fees to certify a copy, a signature or a translation in Vietnam, from the Ministry of Finance circular in force, with where to go and what to bring.": "ベトナムで写し・署名・翻訳の認証にかかる公式手数料を、現行の財政省通達に基づいて解説。手続きの窓口と持ち物も紹介します。",
   "Notarisation and certified translation in Vietnam: the official fees per page and per signature": "ベトナムの公証と認証翻訳:ページごと・署名ごとの公式手数料",
   "Documents and fees": "書類と手数料",
@@ -105,9 +105,9 @@
   "How do I legalise Vietnamese documents for use abroad?": "ベトナムの書類を外国で使うには、どう認証を受けますか?",
   "For a country that accepts Vietnam's apostille, apply to the Ministry of Foreign Affairs. The fee is {{vnd:30000}} an apostille, according to the ministry's [Decision 3240/QĐ-BNG of 10 September 2026](https://luatvietnam.vn/ngoai-giao/quyet-dinh-3240-qd-bng-2026-cong-bo-thu-tuc-hanh-chinh-cap-chung-nhan-apostille-447133-d1.html). One to four paper documents take 1 working day.": "ベトナムのアポスティーユを受け入れる国で使う場合は、外務省に申請します。同省の[2026年9月10日付の決定3240/QĐ-BNG](https://luatvietnam.vn/ngoai-giao/quyet-dinh-3240-qd-bng-2026-cong-bo-thu-tuc-hanh-chinh-cap-chung-nhan-apostille-447133-d1.html)によると、手数料はアポスティーユごとに{{vnd:30000}}です。紙の文書が1〜4通であれば、1営業日で交付されます。",
   "File at 40 Trần Phú, Hanoi, or at the Department of Foreign Affairs, 6 Alexandre de Rhodes, Ho Chi Minh City. You can submit a certified copy or certified translation as the document. Ask the receiving body abroad which form it wants before you pay for either.": "申請先は、ハノイの40 Trần Phú、またはホーチミン市の外務局(6 Alexandre de Rhodes)です。対象の文書として、認証済みの写しや認証翻訳を提出することもできます。どちらかに費用をかける前に、どの形式が必要か外国の提出先に確認してください。",
-  "What changes on 1 January 2027?": "2027年1月1日から何が変わる?",
-  "An amended Law on Notarisation takes effect on 1 January 2027. The changes published so far concern which transactions need a notary, not the fees in the table above.": "改正公証法が2027年1月1日に施行されます。これまでに公表された変更点は、どの取引に公証が必要かに関するもので、上の表の手数料に関するものではありません。",
-  "Six types of transaction [will no longer need notarising](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), according to the Ho Chi Minh City People's Council, and other laws will decide which ones do.": "ホーチミン市人民評議会によると、6種類の取引で[公証が不要になります](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026)。どの取引に公証が必要かは、他の法律で定められます。",
+  "What changed on 1 January 2027?": "2027年1月1日から何が変わった?",
+  "An amended Law on Notarisation took effect on 1 January 2027. The changes published so far concern which transactions need a notary, not the fees in the table above.": "改正公証法が2027年1月1日に施行されました。これまでに公表された変更点は、どの取引に公証が必要かに関するもので、上の表の手数料に関するものではありません。",
+  "Six types of transaction [no longer need notarising](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), according to the Ho Chi Minh City People's Council, and other laws will decide which ones do.": "ホーチミン市人民評議会によると、6種類の取引で[公証が不要になりました](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026)。どの取引に公証が必要かは、他の法律で定められます。",
   "Notaries should [look up information in existing databases](https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html) before asking you for papers, according to Quang Ngai's Department of Justice. You may pay a data fee.": "クアンガイ省司法局によると、公証人は書類の提出を求める前に[既存のデータベースで情報を検索する](https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html)ことになります。データ利用料がかかる場合があります。",
   "Provinces may move the certification of transactions from People's Committees to notary offices. Call your ward first if you need a contract certified.": "各省・市は、取引の認証を人民委員会から公証役場に移管できます。契約の認証が必要な場合は、先に街区へ電話で確認してください。",
   "What this guide does not cover": "このガイドで扱っていないこと",

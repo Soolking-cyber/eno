@@ -1,7 +1,7 @@
 {
- "source": "751ad84c6977766e",
+ "source": "f6ba832d4341255f",
  "strings": {
-  "Notarise documents in Vietnam: official fees (2026)": "越南文件公證與認證：官方規費一覽（2026）",
+  "Notarise documents in Vietnam: official fees (2027)": "越南文件公證與認證：官方規費一覽（2027）",
   "Official fees to certify a copy, a signature or a translation in Vietnam, from the Ministry of Finance circular in force, with where to go and what to bring.": "在越南辦理影本、簽名或翻譯認證的官方規費，依據現行有效的財政部通知整理，並說明該去哪裡辦、要帶什麼。",
   "Notarisation and certified translation in Vietnam: the official fees per page and per signature": "越南公證與翻譯認證：每頁與每份簽名文件的官方規費",
   "Documents and fees": "文件與規費",
@@ -105,9 +105,9 @@
   "How do I legalise Vietnamese documents for use abroad?": "越南文件要在國外使用，如何辦理認證？",
   "For a country that accepts Vietnam's apostille, apply to the Ministry of Foreign Affairs. The fee is {{vnd:30000}} an apostille, according to the ministry's [Decision 3240/QĐ-BNG of 10 September 2026](https://luatvietnam.vn/ngoai-giao/quyet-dinh-3240-qd-bng-2026-cong-bo-thu-tuc-hanh-chinh-cap-chung-nhan-apostille-447133-d1.html). One to four paper documents take 1 working day.": "如果使用國接受越南的海牙認證，請向越南外交部申請。依據該部[2026年9月10日第3240/QĐ-BNG號決定](https://luatvietnam.vn/ngoai-giao/quyet-dinh-3240-qd-bng-2026-cong-bo-thu-tuc-hanh-chinh-cap-chung-nhan-apostille-447133-d1.html)，每份海牙認證的規費為{{vnd:30000}}。一至四份紙本文件需要1個工作日。",
   "File at 40 Trần Phú, Hanoi, or at the Department of Foreign Affairs, 6 Alexandre de Rhodes, Ho Chi Minh City. You can submit a certified copy or certified translation as the document. Ask the receiving body abroad which form it wants before you pay for either.": "送件地點為河內的40 Trần Phú，或胡志明市外務廳，地址6 Alexandre de Rhodes。您可以用經認證的影本或經認證的譯文作為送件文件。付費辦理任何一種之前，請先向國外的收件單位確認需要哪種形式。",
-  "What changes on 1 January 2027?": "2027年1月1日起有哪些變更？",
-  "An amended Law on Notarisation takes effect on 1 January 2027. The changes published so far concern which transactions need a notary, not the fees in the table above.": "修訂後的《公證法》自2027年1月1日起生效。目前已公布的變更涉及哪些交易需要公證，而不是上方表格中的規費。",
-  "Six types of transaction [will no longer need notarising](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), according to the Ho Chi Minh City People's Council, and other laws will decide which ones do.": "據胡志明市人民議會說明，有六類交易[將不再需要公證](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026)，哪些交易需要公證則由其他法律規定。",
+  "What changed on 1 January 2027?": "2027年1月1日起有哪些變更？",
+  "An amended Law on Notarisation took effect on 1 January 2027. The changes published so far concern which transactions need a notary, not the fees in the table above.": "修訂後的《公證法》已自2027年1月1日起生效。目前已公布的變更涉及哪些交易需要公證，而不是上方表格中的規費。",
+  "Six types of transaction [no longer need notarising](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026), according to the Ho Chi Minh City People's Council, and other laws will decide which ones do.": "據胡志明市人民議會說明，有六類交易[不再需要公證](https://hdnd.hochiminhcity.gov.vn/tin-tuc/ban-phap-che/nhung-diem-moi-dang-chu-y-cua-luat-cong-chung-sua-doi-2026)，哪些交易需要公證則由其他法律規定。",
   "Notaries should [look up information in existing databases](https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html) before asking you for papers, according to Quang Ngai's Department of Justice. You may pay a data fee.": "據廣義省（Quang Ngai）司法廳說明，公證員應先[查詢現有資料庫中的資訊](https://stp.quangngai.gov.vn/danh-muc-cot-phai/tin-tuc/tong-ket-5-nam-xay-dung-khai-thac-tu-sach-phap-luat/quy-dinh-moi-ve-cong-chung-ap-dung-tu-ngay-01-01-2027.html)，再要求您提供文件。您可能需要支付資料查詢費。",
   "Provinces may move the certification of transactions from People's Committees to notary offices. Call your ward first if you need a contract certified.": "各省可能將交易認證業務從人民委員會移交給公證處。如果您需要認證合約，請先致電所在的坊確認。",
   "What this guide does not cover": "本指南未涵蓋的內容",

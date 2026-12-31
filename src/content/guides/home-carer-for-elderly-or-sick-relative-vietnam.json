@@ -4,9 +4,9 @@
   "description": "Carer prices per shift, day and month in Vietnam, at home and in hospital, what needs a licensed nurse, and the contract, rest and insurance rules.",
   "h1": "Hiring a home carer for a sick or elderly relative in Vietnam: prices, duties and contract",
   "eyebrow": "Care at home",
-  "intro": "In Vietnam you can hire a carer by the 4-, 8-, 12- or 24-hour shift, or live-in by the month. If you employ the carer yourself, the 2019 Labour Code requires a written contract and 15 days' notice to end it. A carer helps with washing, meals, moving and company. Injections, drips and other clinical work belong to licensed staff. Prices below were read on 26 December 2026.",
+  "intro": "In Vietnam you can hire a carer by the 4-, 8-, 12- or 24-hour shift, or live-in by the month. If you employ the carer yourself, the 2019 Labour Code requires a written contract and 15 days' notice to end it. A carer helps with washing, meals, moving and company. Injections, drips and other clinical work belong to licensed staff. Prices below were read in late December 2026.",
   "keyPoints": [
-    "Care of a sick person, at home or in hospital, costs {{vnd:9000000-12000000}} a month in Ho Chi Minh City, according to [Cô Giúp Việc](https://cogiupviec.com/bang-gia/), as of November 2026. For a live-in carer you also provide food and lodging.",
+    "Care of a sick person, at home or in hospital, costs {{vnd:9000000-14000000}} a month in Ho Chi Minh City, according to [Cô Giúp Việc](https://cogiupviec.com/bang-gia/), as of November 2026. For a live-in carer you also provide food and lodging.",
     "A single 24-hour shift is listed at {{vnd:1196000}} by [SAN on Medpro](https://medpro.vn/san-care), read on 26 December 2026. Shifts suit days, not months.",
     "One live-in carer cannot cover every night. [Decree 145/2020](https://lawplayer.com/vn/act/vn-vbpl-152668) requires at least 8 hours' rest a day, 6 of them in a row.",
     "Nurses need a practising licence under the [Law on Medical Examination and Treatment](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-15-2023-qh15-kham-benh-chua-benh-119231127164453959.htm). Ask to see it before anyone gives an injection.",
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Expect roughly {{vnd:450000-700000}} for a 12-hour shift from the providers below, and {{vnd:8000000-12000000}} a month for a carer placed by an agency. A home carer (giúp việc chăm người bệnh) is a domestic worker or care assistant, not a nurse."
+          "text": "Expect roughly {{vnd:450000-700000}} for a 12-hour shift from the providers below, and {{vnd:8000000-14000000}} a month for a carer placed by an agency. A home carer (giúp việc chăm người bệnh) is a domestic worker or care assistant, not a nurse."
         },
         {
           "type": "table",
-          "caption": "Published prices for non-medical care, read on 26 December 2026. These are the providers' own figures, and the final quote depends on the patient's condition.",
+          "caption": "Published prices for non-medical care, read from 26 to 31 December 2026. These are the providers' own figures, and the final quote depends on the patient's condition.",
           "headers": [
             "Provider and date",
             "Where",
@@ -36,18 +36,18 @@
               "[Cô Giúp Việc](https://cogiupviec.com/bang-gia/), November 2026",
               "Home or hospital, Ho Chi Minh City",
               "Care of a sick person, by the month",
-              "{{vnd:9000000-12000000}} a month",
-              "The firm's newer figure for care of the sick. For a live-in carer you also provide food and lodging"
+              "{{vnd:9000000-14000000}} a month",
+              "The firm's range for care of the sick. Round-the-clock hospital cover is at the top. For a live-in carer you also provide food and lodging"
             ],
             [
-              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), August 2026",
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), December 2026",
               "Home, Ho Chi Minh City",
               "Live-in, by the month",
               "{{vnd:9000000-11000000}} a month",
               "Long-term care. You also provide food and lodging. Ask what the agency's own fee is"
             ],
             [
-              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), August 2026",
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), December 2026",
               "Home, Ho Chi Minh City",
               "Day shift, 8–10 hours",
               "{{vnd:9000000-10000000}} a month",
@@ -61,10 +61,10 @@
               "An older person who is not ill. Care of a sick person costs more"
             ],
             [
-              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), August 2026",
+              "[Cô Giúp Việc](https://cogiupviec.com/cham-soc-nguoi-benh/), December 2026",
               "Hospital, Ho Chi Minh City",
               "Round the clock",
-              "{{vnd:500000-800000}} a day, or {{vnd:10000000-12000000}} a month",
+              "{{vnd:500000-800000}} a day, or {{vnd:12000000-14000000}} a month",
               "Daily rate for stays of 1–4 weeks. Heavy cases cost more"
             ],
             [
@@ -96,7 +96,7 @@
         },
         {
           "type": "p",
-          "text": "By the month, once care lasts more than two or three weeks. Thirty 24-hour shifts at SAN's listed price come to {{vnd:35880000}}, about three to four times Cô Giúp Việc's monthly wage. The two are not the same service: the live-in carer sleeps in your home and must be given rest, food and days off."
+          "text": "By the month, once care lasts more than two or three weeks. Thirty 24-hour shifts at SAN's listed price come to {{vnd:35880000}}, about two and a half to four times Cô Giúp Việc's monthly wage. The two are not the same service: the live-in carer sleeps in your home and must be given rest, food and days off."
         },
         {
           "type": "h3",
@@ -242,7 +242,7 @@
           "items": [
             "**Duties:** list each care task, and say whether cooking and cleaning for the rest of the family are included. Article 165 bans giving work outside the contract.",
             "**Pay:** state the wage, pay day, holiday pay, and who pays for meals. Meals and lodging together may not exceed [50% of the job wage](https://luatvietnam.vn/lao-dong-tien-luong/giup-viec-gia-dinh-tien-luong-ngay-nghi-the-nao-562-21670-article.html).",
-            "**Minimum wage:** in Region I it is {{vnd:5310000}} a month in 2026, according to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-toi-thieu-vung-cao-nhat-350000-dong-tu-01-01-2026-186-105235-article.html). It rises to {{vnd:5700000}} from 1 January 2027 under Decree 399/2026, according to [VTV](https://vtv.vn/chot-tang-luong-toi-thieu-vung-tu-1-1-2027-cao-nhat-57-trieu-dong-thang-100261103140409761.htm).",
+            "**Minimum wage:** in Region I it has been {{vnd:5700000}} a month since 1 January 2027 under Decree 399/2026, according to [VTV](https://vtv.vn/chot-tang-luong-toi-thieu-vung-tu-1-1-2027-cao-nhat-57-trieu-dong-thang-100261103140409761.htm). In 2026 it was {{vnd:5310000}}, according to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-tang-luong-toi-thieu-vung-cao-nhat-350000-dong-tu-01-01-2026-186-105235-article.html).",
             "**Rest:** at least 8 hours in every 24, with 6 in a row. If a weekly day off is not possible, give at least 4 days off a month on average.",
             "**Leave:** [12 paid days after 12 months](https://luatvietnam.vn/lao-dong-tien-luong/giup-viec-gia-dinh-tien-luong-ngay-nghi-the-nao-562-21670-article.html), plus public holidays.",
             "**Notification:** tell the ward or commune People's Committee [within 10 days](https://viettimes.vn/thue-nguoi-giup-viec-loat-hanh-vi-chu-nha-co-the-bi-xu-phat-tu-109-post204070.html) of signing, and again within 10 days of ending the contract."
@@ -367,7 +367,7 @@
     },
     {
       "q": "How quickly can an agency send a carer?",
-      "a": "Often within a day for hospital or live-in care. Cô Giúp Việc in Ho Chi Minh City says, as of August 2026, that hospital cases are matched within 24 hours and live-in home cases usually the same day if someone is available. It says day shifts at home usually take 2–3 working days."
+      "a": "Often within a day for hospital or live-in care. Cô Giúp Việc in Ho Chi Minh City says, as of December 2026, that hospital cases are matched within 24 hours and live-in home cases usually the same day if someone is available. It says day shifts at home usually take 2–3 working days."
     },
     {
       "q": "Where does a hired carer sleep in hospital?",
@@ -486,7 +486,7 @@
     "moving-to-vietnam-with-family-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "4ea8c76aee429b434b9518fb1372c25beb4a4888349b30ed31b14ad4ebd3c690",

@@ -43,7 +43,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "A standard day ticket costs {{vnd:70000}} and a priority ticket costs {{vnd:35000}}. Children under 16 get in free. These are the prices on the [official visitor information page](https://vanmieu.gov.vn/introduction/visitor-information) as of November 2026."
+          "text": "A standard day ticket costs {{vnd:70000}} and a priority ticket costs {{vnd:35000}}. Children under 16 get in free. These are the prices on the [official visitor information page](https://vanmieu.gov.vn/introduction/visitor-information), read again on 31 December 2026, and no new price for 2027 had been published. Hanoi waived the standard ticket for one day only, 1 January 2027, according to [VnExpress](https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html)."
         },
         {
           "type": "table",
@@ -143,7 +143,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Tet closures",
-          "text": "Vietnam Tourism says the site closes on some public holidays, including several days around Tet. The official site publishes no holiday calendar. If you plan to go in late January or February, check vanmieu.gov.vn or ask your hotel first."
+          "text": "Vietnam Tourism says the site closes on some public holidays, including several days around Tet. The official site publishes no holiday calendar. Tết 2027 falls on 6 February. If you plan to go in late January or February, check vanmieu.gov.vn or ask your hotel first."
         }
       ]
     },
@@ -392,13 +392,18 @@
       "title": "Temple of Literature in Hanoi: tickets, dress code and what to look at",
       "publisher": "Vietnam Tourism (vietnamtourism.com)",
       "url": "https://www.vietnamtourism.com/en/temple-of-literature-in-hanoi-tickets-dress-code-and-what-to-look-at"
+    },
+    {
+      "title": "17 điểm du lịch tại Hà Nội miễn phí vé vào cửa dịp Tết dương 2027",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html"
     }
   ],
   "related": [
     "hanoi-vs-ho-chi-minh-city-for-teachers",
     "the-teaching-year-in-vietnam"
   ],
-  "lastChecked": "2026-11-27",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "61606762227fc77864e2ce721d55775df68bcaa3002da91dc6138471c98b7fa2",

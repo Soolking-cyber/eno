@@ -1,7 +1,7 @@
 {
   "slug": "thu-moi-lam-viec-can-kiem-tra-gi-truoc-khi-ky",
   "title": "Thư mời làm việc tại Việt Nam: cần kiểm tra gì trước khi ký",
-  "description": "Soát kỹ thư mời làm việc tại Việt Nam: lương gross hay net, lương đóng bảo hiểm, thử việc, nghỉ phép, báo trước, giấy phép lao động và mức luật định tháng 12/2026.",
+  "description": "Soát thư mời làm việc tại Việt Nam: lương gross hay net, lương đóng bảo hiểm, thử việc, nghỉ phép, báo trước, giấy phép lao động và mức luật định năm 2027.",
   "h1": "Thư mời làm việc tại Việt Nam: cần kiểm tra gì trước khi ký",
   "eyebrow": "Thư mời làm việc",
   "intro": "Trước khi ký thư mời làm việc tại Việt Nam, hãy có văn bản ghi rõ bảy điều: pháp nhân tuyển dụng, lương gross hay net, lương đóng bảo hiểm, thử việc, giờ làm và nghỉ phép, thời hạn và điều kiện nghỉ việc, cùng giấy phép lao động nếu bạn là người nước ngoài. Bộ luật Lao động giới hạn thử việc tối đa 60 ngày với phần lớn công việc cần bằng đại học, hưởng ít nhất 85% lương của công việc đó. Luật cũng cấm giữ giấy tờ gốc hoặc thu tiền đặt cọc của bạn. Quy định được kiểm tra ngày 26 tháng 12 năm 2026.",
@@ -10,7 +10,7 @@
     "**Một hợp đồng riêng ngắn hạn sẽ làm thay đổi phiếu lương của bạn.** Với hợp đồng dưới 3 tháng, mỗi lần chi trả từ {{vnd:5000000}} trở lên bị khấu trừ 10% thuế, theo công văn tháng 9 năm 2026 của cơ quan thuế TP. Hồ Chí Minh [do MAN đăng tải](https://man.net.vn/cong-van-so-13510-ttphcm-qldn3-khau-tru-thue-tncn).",
     "**Không bao giờ giao giấy tờ gốc hoặc tiền đặt cọc.** Điều 17 Bộ luật Lao động cấm người sử dụng lao động nhận cả hai thứ này. Hành vi giữ giấy tờ gốc bị phạt {{vnd:20000000-25000000}} đối với người sử dụng lao động là cá nhân và {{vnd:40000000-50000000}} đối với tổ chức như công ty, đồng thời phải trả lại giấy tờ, [Luật Nguyễn cho biết](https://luatnguyen.vn/van-ban-moi/giu-giay-to-goc-cua-nguoi-lao-dong-bi-phat-den-50-trieu-2953.html), theo Nghị định 283/2026, có hiệu lực từ ngày 10 tháng 9 năm 2026.",
     "**Người lao động nước ngoài ký hợp đồng lao động chính thức sau khi được cấp giấy phép lao động** và trước ngày bắt đầu làm việc, theo [Nghị định 393/2026](https://phapluat.gov.vn/legal-documents/c65f2050-d8b1-11f1-b668-93562429f484), có hiệu lực từ ngày 5 tháng 12 năm 2026.",
-    "**Hai quy định thay đổi vào đầu năm 2027:** lương tối thiểu tăng từ ngày 1 tháng 1, và ngày 27 tháng 7 trở thành ngày nghỉ lễ hưởng lương theo [một luật có hiệu lực từ ngày 1 tháng 3](https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html)."
+    "**Hai quy định thay đổi vào đầu năm 2027:** lương tối thiểu đã tăng từ ngày 1 tháng 1, và ngày 27 tháng 7 trở thành ngày nghỉ lễ hưởng lương theo [một luật có hiệu lực từ ngày 1 tháng 3](https://luatvietnam.vn/legal-updates/law-no-52-2026-qh16-amending-the-labor-code-law-on-employment-law-on-gender-equality-and-others-issued-892-116666-article.html)."
   ],
   "sections": [
     {
@@ -95,7 +95,7 @@
         },
         {
           "type": "table",
-          "caption": "Lương thực nhận mỗi tháng do chúng tôi tính: đối tượng thuế nội địa, không người phụ thuộc, đóng bảo hiểm trên toàn bộ lương, mức 2026. Cột người nước ngoài giả định đóng bảo hiểm xã hội và y tế 9,5%.",
+          "caption": "Lương thực nhận mỗi tháng do chúng tôi tính: đối tượng thuế nội địa, không người phụ thuộc, đóng bảo hiểm trên toàn bộ lương, mức áp dụng ngày 1/1/2027. Cột người nước ngoài giả định đóng bảo hiểm xã hội và y tế 9,5%.",
           "headers": [
             "Lương gross mỗi tháng",
             "Thực nhận, người lao động Việt Nam",
@@ -121,7 +121,7 @@
         },
         {
           "type": "p",
-          "text": "Bảng này dùng mức giảm trừ bản thân năm 2026 là {{vnd:15500000}} mỗi tháng và các bậc thuế từ 5% đến 35%, như nêu trong cùng công cụ tính của Báo Hà Tĩnh. Mỗi người phụ thuộc đã đăng ký giúp giảm thêm {{vnd:6200000}} thu nhập tính thuế mỗi tháng. Nếu xét về thuế, bạn không được coi là người sinh sống tại Việt Nam (dù mang quốc tịch nào), thu nhập từ tiền lương chịu thuế suất cố định 20%, theo [PwC, tính đến tháng 9 năm 2026](https://taxsummaries.pwc.com/vietnam/individual/taxes-on-personal-income)."
+          "text": "Bảng này dùng mức giảm trừ bản thân áp dụng ngày 1/1/2027 là {{vnd:15500000}} mỗi tháng và các bậc thuế từ 5% đến 35%, như nêu trong cùng công cụ tính của Báo Hà Tĩnh. Mỗi người phụ thuộc đã đăng ký giúp giảm thêm {{vnd:6200000}} thu nhập tính thuế mỗi tháng. Nếu xét về thuế, bạn không được coi là người sinh sống tại Việt Nam (dù mang quốc tịch nào), thu nhập từ tiền lương chịu thuế suất cố định 20%, theo [PwC, tính đến tháng 9 năm 2026](https://taxsummaries.pwc.com/vietnam/individual/taxes-on-personal-income)."
         },
         {
           "type": "h3",
@@ -513,7 +513,7 @@
     "social-and-health-insurance-for-foreign-teachers-in-vietnam",
     "english-teacher-salary-in-vietnam"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "085b78e5d345b8ffc1cf8986cc1d8b30958c26cadfb1ffdffb8bd1bae1c781cd",

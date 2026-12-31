@@ -1,25 +1,25 @@
 {
   "slug": "tap-water-tiers-ho-chi-minh-city",
-  "title": "Water price per m³ in Ho Chi Minh City (2026)",
-  "description": "SAWACO's 2026 household water tiers for HCMC in one table, with VAT and the 30% drainage charge, what a landlord may bill and a worked bill for two people.",
-  "h1": "Water price per m³ in Ho Chi Minh City: SAWACO's 2026 tiers and what your landlord can bill",
+  "title": "Water price per m³ in Ho Chi Minh City (2027)",
+  "description": "SAWACO's 2027 household water tiers for HCMC in one table, with VAT and the 30% drainage charge, what a landlord may bill and a worked bill for two people.",
+  "h1": "Water price per m³ in Ho Chi Minh City: SAWACO's 2027 tiers and what your landlord can bill",
   "eyebrow": "Living in Saigon",
-  "intro": "Ho Chi Minh City bills household tap water in three tiers per person per month: up to 4 m³, 4 to 6 m³, and above 6 m³. According to SAWACO, these tiers stay unchanged from 1 January to 31 December 2026. On top of the water price come 5% VAT and a drainage charge of 30% of the water price, which carries 8% VAT. A landlord who resells water to tenants must price it at the household tiers, counting every four tenants as one household. Tiers read on 9 December 2026.",
+  "intro": "Ho Chi Minh City bills household tap water in three tiers per person per month: up to 4 m³, 4 to 6 m³, and above 6 m³. According to SAWACO's Ben Thanh Water, these prices are unchanged from 2026 and apply for all of 2027. On top of the water price come 5% VAT and a drainage charge of 30% of the water price, which carries 10% VAT from 1 January 2027. A landlord who resells water to tenants must price it at the household tiers, counting every four tenants as one household. Prices read on 31 December 2026.",
   "keyPoints": [
-    "Household tiers, per person per month: up to 4 m³ at {{vnd:6700}}, 4–6 m³ at {{vnd:12900}}, above 6 m³ at {{vnd:14400}} per m³, before VAT and fees, according to [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap), as of December 2026.",
-    "The prices come from Decision 25/2019/QĐ-UBND, and [SAWACO's 2026 notice](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D) keeps them unchanged from 1 January to 31 December 2026.",
-    "Two charges are added: 5% VAT on the water, and a drainage and wastewater charge of 30% of the water price with 8% VAT on it ([Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html), June 2026).",
-    "Two people using 10 m³ in a month pay about {{vnd:109096}} in total at SAWACO's 2026 prices (the worked bill is below).",
+    "Household tiers, per person per month: up to 4 m³ at {{vnd:6700}}, 4–6 m³ at {{vnd:12900}}, above 6 m³ at {{vnd:14400}} per m³, before VAT and fees, according to [SAWACO's 2027 notice from Ben Thanh Water](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf).",
+    "The prices come from Decision 25/2019/QĐ-UBND, and the [2027 notice from SAWACO's Ben Thanh Water](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf), dated 29 December 2026, keeps them unchanged from 1 January to 31 December 2027.",
+    "Two charges are added: 5% VAT on the water, and a drainage and wastewater charge of 30% of the water price with 10% VAT on it from 1 January 2027, up from 8% ([Ben Thanh Water, December 2026](https://benthanh.sawaco.com.vn/dich-vu-khach-hang/khach-hang-can-biet/thong-bao-ap-dung-muc-thue-suat-gia-tri-gia-tang-tien-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-tren-hoa-don-tien-nuoc-nam-2027.html)).",
+    "Two people using 10 m³ in a month pay about {{vnd:109572}} in total at SAWACO's 2027 prices (the worked bill is below).",
     "A landlord who buys water to supply tenants is billed at household tiers, with every 4 tenants counted as one household ([Circular 145/2025/TT-BTC](https://luatvietnam.vn/tai-nguyen/thong-tu-145-2025-tt-btc-huong-dan-dinh-gia-nuoc-sach-do-nha-nuoc-dinh-gia-423159-d1.html), Art 7(2), in force since 15 February 2026)."
   ],
   "sections": [
     {
       "id": "water-price-per-m3-in-hcmc",
-      "title": "What is the water price per m³ in HCMC in 2026?",
+      "title": "What is the water price per m³ in HCMC in 2027?",
       "blocks": [
         {
           "type": "p",
-          "text": "A household in Ho Chi Minh City pays {{vnd:6700}} per m³ for the first 4 m³ per person each month, {{vnd:12900}} for the next 2 m³ and {{vnd:14400}} for anything above 6 m³. VAT and a drainage charge are added on top. According to [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap), these were the current prices as of December 2026."
+          "text": "A household in Ho Chi Minh City pays {{vnd:6700}} per m³ for the first 4 m³ per person each month, {{vnd:12900}} for the next 2 m³ and {{vnd:14400}} for anything above 6 m³. VAT and a drainage charge are added on top. According to [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap), these base prices were current in December 2026. The Ben Thanh Water notice below keeps them for 2027."
         },
         {
           "type": "p",
@@ -27,35 +27,35 @@
         },
         {
           "type": "p",
-          "text": "[SAWACO's notice for 2026](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D) was posted on 26 December 2025. It applies from 1 January to 31 December 2026 and says the 2026 prices are unchanged from 2025. As of 9 December 2026, no price for 2027 had been published."
+          "text": "The [2027 notice from Ben Thanh Water](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf), a SAWACO member company, is dated 29 December 2026. It applies from 1 January to 31 December 2027 and lists the same household water prices as the [2026 notice](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D). The all-in price per m³ is slightly higher because VAT on the drainage charge is now 10%."
         },
         {
           "type": "table",
-          "caption": "Ho Chi Minh City household tap water tiers, 1 January to 31 December 2026, read on 9 December 2026. Base prices from [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap) under Decision 25/2019/QĐ-UBND. Drainage rate and VAT from [SGGP](https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html) and [Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html). The all-in column is eno.vn's own calculation, rounded.",
+          "caption": "Ho Chi Minh City household tap water tiers, 1 January to 31 December 2027. Prices, charges and all-in totals from [Ben Thanh Water's notice of 29 December 2026](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf), under Decision 25/2019/QĐ-UBND.",
           "headers": [
             "Use per person per month",
             "Water price per m³ (before VAT)",
             "Added on top",
-            "All-in per m³ (eno.vn calculation)"
+            "All-in per m³"
           ],
           "rows": [
             [
               "Up to 4 m³",
               "{{vnd:6700}}",
-              "5% VAT + drainage at 30% of the water price + 8% VAT on the drainage",
-              "about {{vnd:9206}}"
+              "5% VAT + drainage at 30% of the water price + 10% VAT on the drainage",
+              "{{vnd:9246}}"
             ],
             [
               "Above 4 m³, up to 6 m³",
               "{{vnd:12900}}",
               "Same as above",
-              "about {{vnd:17725}}"
+              "{{vnd:17802}}"
             ],
             [
               "Above 6 m³",
               "{{vnd:14400}}",
               "Same as above",
-              "about {{vnd:19786}}"
+              "{{vnd:19872}}"
             ]
           ]
         },
@@ -65,7 +65,7 @@
         },
         {
           "type": "p",
-          "text": "The all-in price is the water price plus 5% VAT, plus the drainage charge of 30% of the water price, plus 8% VAT on that drainage charge. For the first tier this is {{vnd:6700}} + {{vnd:335}} + {{vnd:2010}} + about {{vnd:161}}, which comes to about {{vnd:9206}} per m³. Your real bill rounds its own way, so treat the last column as a close estimate."
+          "text": "The all-in price is the water price plus 5% VAT, plus the drainage charge of 30% of the water price, plus 10% VAT on that drainage charge. For the first tier this is {{vnd:6700}} + {{vnd:335}} + {{vnd:2010}} + {{vnd:201}}, which comes to {{vnd:9246}} per m³. Your real bill may round its own way."
         },
         {
           "type": "h3",
@@ -83,21 +83,21 @@
       "blocks": [
         {
           "type": "p",
-          "text": "A Ho Chi Minh City water bill adds 5% VAT to the water itself. It also adds a drainage and wastewater treatment charge equal to 30% of the water price before VAT, and that charge carries 8% VAT. SAWACO's tariff page says the base prices exclude the 5% VAT and the drainage charge."
+          "text": "A Ho Chi Minh City water bill adds 5% VAT to the water itself. It also adds a drainage and wastewater treatment charge equal to 30% of the water price before VAT, and that charge carries 10% VAT from 1 January 2027. SAWACO's tariff page says the base prices exclude the 5% VAT and the drainage charge."
         },
         {
           "type": "ul",
           "items": [
-            "**Drainage and wastewater charge (giá dịch vụ thoát nước và xử lý nước thải)**: 30% of the water price. Decision 17/2021/QĐ-UBND of 1 June 2021 raised it step by step to 30% in 2025. According to [Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html) (12 June 2026), the city kept 30% for 2026. Water companies collect it on the city's behalf through the water bill.",
+            "**Drainage and wastewater charge (giá dịch vụ thoát nước và xử lý nước thải)**: 30% of the water price. Decision 17/2021/QĐ-UBND of 1 June 2021 raised it step by step to 30% in 2025, and the city kept that rate for 2026, according to [Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html) (12 June 2026). The [2027 notice](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf) still charges 30%. Water companies collect it on the city's behalf through the water bill.",
             "**VAT on the water**: 5%, according to [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap).",
-            "**VAT on the drainage charge**: 8%. [SAWACO's 2026 notice](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D) gives Decree 174/2025/ND-CP as the legal basis for the 8% rate."
+            "**VAT on the drainage charge**: 10% from 1 January 2027, up from 8%. [Ben Thanh Water's VAT notice](https://benthanh.sawaco.com.vn/dich-vu-khach-hang/khach-hang-can-biet/thong-bao-ap-dung-muc-thue-suat-gia-tri-gia-tang-tien-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-tren-hoa-don-tien-nuoc-nam-2027.html) of 29 December 2026 says the temporary reduction under Decree 174/2025/NĐ-CP ended on 31 December 2026."
           ]
         },
         {
           "type": "callout",
           "tone": "note",
           "title": "Business rate",
-          "text": "Water used for business is billed at a different rate. According to [SGGP](https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html) (March 2025), the business and service rate was {{vnd:21300}} per m³ before 5% VAT, and it applies to use above the household allowance at a home that is also a business. A landlord with a business meter pays more for water, but the tenant rule below still sets the price for water the landlord supplies to tenants."
+          "text": "Water used for business is billed at a different rate. The [2027 notice](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf) lists the business and service rate at {{vnd:21300}} per m³ before 5% VAT. According to [SGGP](https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html) (March 2025), it applies to use above the household allowance at a home that is also a business. A landlord with a business meter pays more for water, but the tenant rule below still sets the price for water the landlord supplies to tenants."
         }
       ]
     },
@@ -107,11 +107,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Two people who are both registered at the meter and use 10 m³ in a month pay about {{vnd:109096}} at SAWACO's 2026 prices. Their allowance in the first tier is 8 m³ (4 m³ each), the second tier covers the next 4 m³, and anything above 12 m³ falls into the third tier."
+          "text": "Two people who are both registered at the meter and use 10 m³ in a month pay {{vnd:109572}} at SAWACO's 2027 prices. Their allowance in the first tier is 8 m³ (4 m³ each), the second tier covers the next 4 m³, and anything above 12 m³ falls into the third tier."
         },
         {
           "type": "table",
-          "caption": "Worked water bill for two registered people using 10 m³ in one month, at SAWACO's 2026 prices (eno.vn calculation, read on 9 December 2026).",
+          "caption": "Worked water bill for two registered people using 10 m³ in one month, at SAWACO's 2027 prices (eno.vn calculation, prices read on 31 December 2026).",
           "headers": [
             "Line",
             "Calculation",
@@ -145,19 +145,19 @@
             ],
             [
               "VAT on drainage",
-              "8% of {{vnd:23820}}",
-              "about {{vnd:1906}}"
+              "10% of {{vnd:23820}}",
+              "{{vnd:2382}}"
             ],
             [
               "Total",
               "Water subtotal + VAT on water + drainage charge + VAT on drainage",
-              "about {{vnd:109096}}"
+              "{{vnd:109572}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The same two people would pay much more if nobody were registered at the meter. With no allowance, the first 8 m³ would not be billed at the lowest price. Higher use also raises the cost quickly: every m³ above 12 m³ costs about {{vnd:19786}} all-in, against about {{vnd:9206}} in the first tier."
+          "text": "The same two people would pay much more if nobody were registered at the meter. With no allowance, the first 8 m³ would not be billed at the lowest price. Higher use also raises the cost quickly: every m³ above 12 m³ costs {{vnd:19872}} all-in, against {{vnd:9246}} in the first tier."
         },
         {
           "type": "p",
@@ -255,19 +255,19 @@
   "faqs": [
     {
       "q": "How much is water per m3 in Ho Chi Minh City?",
-      "a": "Water in Ho Chi Minh City is billed in three household tiers per person per month: up to 4 m³, 4 to 6 m³, and above 6 m³. According to SAWACO, the tiers are unchanged for 1 January to 31 December 2026. Each m³ also carries 5% VAT and a drainage charge of 30% of the water price, with 8% VAT on that charge. The per-m³ prices are in the table above."
+      "a": "Water in Ho Chi Minh City is billed in three household tiers per person per month: up to 4 m³, 4 to 6 m³, and above 6 m³. According to SAWACO's Ben Thanh Water, the prices are unchanged for 1 January to 31 December 2027. Each m³ also carries 5% VAT and a drainage charge of 30% of the water price, with 10% VAT on that charge. The per-m³ prices are in the table above."
     },
     {
       "q": "Water bill in HCMC for 2 people per month?",
-      "a": "A water bill in HCMC for two registered people using 10 m³ a month is about the total shown in the worked bill above, at SAWACO's 2026 prices. The first 8 m³ fall in the cheapest tier, because each person has a 4 m³ allowance. The next 2 m³ are in the second tier. The total includes 5% VAT, the 30% drainage charge and 8% VAT on that charge."
+      "a": "A water bill in HCMC for two registered people using 10 m³ a month is about the total shown in the worked bill above, at SAWACO's 2027 prices. The first 8 m³ fall in the cheapest tier, because each person has a 4 m³ allowance. The next 2 m³ are in the second tier. The total includes 5% VAT, the 30% drainage charge and 10% VAT on that charge."
     },
     {
       "q": "I rent a room in Saigon and my landlord charges a flat water fee per person. Is that allowed?",
       "a": "A flat water fee per person is common in Saigon leases, and Circular 145/2025/TT-BTC does not set out how a landlord must split the bill between tenants. Under Article 7(2) of the circular, water a landlord buys for tenants is priced at household tiers, with every four tenants counted as one household. Compare the flat fee with SAWACO's all-in tier prices and ask to see the water company's bill."
     },
     {
-      "q": "Is the drainage fee on HCM water bills still 30% in 2026?",
-      "a": "Yes. The drainage and wastewater charge on Ho Chi Minh City water bills is 30% of the water price before VAT in 2026. Tuổi Trẻ/PLO reported in June 2026 that the city kept the 2025 rate under Decision 17/2021/QĐ-UBND. Water companies such as SAWACO's members collect the charge on the city's behalf, and 8% VAT is added to it."
+      "q": "Is the drainage fee on HCM water bills still 30% in 2027?",
+      "a": "Yes. The drainage and wastewater charge on Ho Chi Minh City water bills is 30% of the water price before VAT, according to the 2027 notice from Ben Thanh Water. The rate was set under Decision 17/2021/QĐ-UBND. Water companies such as SAWACO's members collect the charge on the city's behalf, and 10% VAT is added to it from 1 January 2027."
     },
     {
       "q": "Do foreigners pay a higher water price in Ho Chi Minh City?",
@@ -278,8 +278,8 @@
       "a": "A doubled water bill in a District 7 apartment, or anywhere in Ho Chi Minh City, often means nobody is registered at the meter. Without registered people, the allowance can fall to 0 m³ and all water is billed at higher tiers. Ask the landlord whether your residence was declared, and ask the water company named on the bill to register the allowance at that meter."
     },
     {
-      "q": "Will tap water prices in TP HCM go up in 2027?",
-      "a": "As of 9 December 2026, no tap water price for 2027 had been published for TP HCM. SAWACO's notice covers only 1 January to 31 December 2026 and keeps the 2025 prices. The household prices still come from Decision 25/2019/QĐ-UBND. Check SAWACO's customer service site in late December, when the notice for the next year is usually posted."
+      "q": "Did tap water prices in TP HCM go up in 2027?",
+      "a": "The household water prices did not go up. The 2027 notice from Ben Thanh Water, dated 29 December 2026, keeps 6,700 VND, 12,900 VND and 14,400 VND per m³ under Decision 25/2019/QĐ-UBND. The total bill rises slightly because VAT on the drainage charge went from 8% to 10% on 1 January 2027. In the first tier, the all-in price is now 9,246 VND per m³."
     }
   ],
   "sources": [
@@ -307,6 +307,16 @@
       "title": "Đơn giá nước sinh hoạt: Hộ gia đình tính theo định mức",
       "publisher": "Sài Gòn Giải Phóng",
       "url": "https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html"
+    },
+    {
+      "title": "Thông báo đơn giá nước sạch, dịch vụ thoát nước và xử lý nước thải từ ngày 01/01/2027 đến 31/12/2027",
+      "publisher": "SAWACO (Công ty Cổ phần Cấp nước Bến Thành)",
+      "url": "https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf"
+    },
+    {
+      "title": "Thông báo áp dụng mức thuế suất giá trị gia tăng tiền dịch vụ thoát nước và xử lý nước thải trên hóa đơn tiền nước năm 2027",
+      "publisher": "SAWACO (Công ty Cổ phần Cấp nước Bến Thành)",
+      "url": "https://benthanh.sawaco.com.vn/dich-vu-khach-hang/khach-hang-can-biet/thong-bao-ap-dung-muc-thue-suat-gia-tri-gia-tang-tien-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-tren-hoa-don-tien-nuoc-nam-2027.html"
     }
   ],
   "related": [
@@ -314,14 +324,14 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-09",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "eb998af8806c388c6396972b50362f9ab1a8e8db8c1d6ef32c92a569845f1cca",
       "w": 1672,
       "h": 941,
       "alt": "A large water droplet connects to a faucet above three rising water-filled blocks in a leafy urban neighborhood.",
-      "caption": "Household tap water pricing in Ho Chi Minh City in 2026."
+      "caption": "Household tap water pricing in Ho Chi Minh City in 2027."
     },
     "figures": [
       {

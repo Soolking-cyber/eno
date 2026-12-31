@@ -1,6 +1,6 @@
 {
   "slug": "dang-tin-cho-thue-can-ho-mien-phi",
-  "title": "Trang web đăng tin cho thuê nhà ở Việt Nam (2026)",
+  "title": "Trang web đăng tin cho thuê nhà ở Việt Nam (2027)",
   "description": "So sánh Batdongsan, Nhà Tốt, Muaban, nhóm Facebook và eno.vn cho chủ nhà: phí đăng tin, thời gian hiển thị, tin tiếng Anh, thuế và quy định 12 giờ.",
   "h1": "Trang web đăng tin cho thuê căn hộ ở Việt Nam: chỗ nào không mất phí, chỗ nào phải trả tiền",
   "eyebrow": "Chủ nhà",
@@ -46,7 +46,7 @@
             [
               "[Nhà Tốt (Chợ Tốt)](https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/)",
               "1 tin bất động sản cho mỗi cá nhân mỗi 365 ngày, ở bất kỳ danh mục bất động sản nào (từ ngày 22 tháng 12 năm 2023)",
-              "Các tin cho thuê tiếp theo: gói cơ bản giá {{vnd:31500-38200}} cho 15 ngày hoặc {{vnd:55600-67300}} cho 30 ngày, chưa gồm 8% thuế GTGT. Đẩy tin và gói hội viên tính thêm phí",
+              "Các tin cho thuê tiếp theo: gói cơ bản giá {{vnd:31500-38200}} cho 15 ngày hoặc {{vnd:55600-67300}} cho 30 ngày, chưa gồm thuế GTGT ([10% từ ngày 1 tháng 1 năm 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html)). Đẩy tin và gói hội viên tính thêm phí",
               "15 hoặc 30 ngày",
               "Chỉ một tin miễn phí mỗi năm"
             ],
@@ -103,7 +103,7 @@
         },
         {
           "type": "p",
-          "text": "Chuyên mục bất động sản của Chợ Tốt có tên Nhà Tốt. Nhà Tốt cho mỗi cá nhân một tin bất động sản miễn phí mỗi 365 ngày, tính chung cho mọi danh mục bất động sản và loại tin. Quy định này có hiệu lực từ ngày 22 tháng 12 năm 2023, theo [thông báo của Chợ Tốt](https://trogiup.chotot.com/thong-bao-cho-tot-nha-cap-nhat-co-che-thu-phi-dang-tin-doi-voi-nguoi-dung-ca-nhan/). Sau tin miễn phí, bạn trả tiền theo gói và thời gian hiển thị. Một tin cho thuê gói cơ bản giá {{vnd:31500-38200}} cho 15 ngày. Gói cao nhất giá {{vnd:160800-172500}} cho 30 ngày. Các mức giá này chưa gồm 8% thuế GTGT, theo [trang phí của Chợ Tốt](https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/), xem ngày 21 tháng 12 năm 2026."
+          "text": "Chuyên mục bất động sản của Chợ Tốt có tên Nhà Tốt. Nhà Tốt cho mỗi cá nhân một tin bất động sản miễn phí mỗi 365 ngày, tính chung cho mọi danh mục bất động sản và loại tin. Quy định này có hiệu lực từ ngày 22 tháng 12 năm 2023, theo [thông báo của Chợ Tốt](https://trogiup.chotot.com/thong-bao-cho-tot-nha-cap-nhat-co-che-thu-phi-dang-tin-doi-voi-nguoi-dung-ca-nhan/). Sau tin miễn phí, bạn trả tiền theo gói và thời gian hiển thị. Một tin cho thuê gói cơ bản giá {{vnd:31500-38200}} cho 15 ngày. Gói cao nhất giá {{vnd:160800-172500}} cho 30 ngày. Các mức giá này chưa gồm thuế GTGT, theo [trang phí của Chợ Tốt](https://trogiup.chotot.com/nguoi-ban/quy-dinh-phi-dang-tin-bat-dong-san-tren-cho-tot/), xem ngày 21 tháng 12 năm 2026. Thuế GTGT là [10% từ ngày 1 tháng 1 năm 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html)."
         },
         {
           "type": "h3",
@@ -258,7 +258,7 @@
     },
     {
       "q": "Nhà Tốt cho bao nhiêu tin miễn phí?",
-      "a": "Nhà Tốt là chuyên mục bất động sản của Chợ Tốt. Nhà Tốt cho mỗi tài khoản cá nhân một tin bất động sản miễn phí mỗi 365 ngày, tính chung cho mọi danh mục bất động sản và loại tin, theo trung tâm trợ giúp của Chợ Tốt, xem vào tháng 12 năm 2026. Quy định này áp dụng từ ngày 22 tháng 12 năm 2023. Mọi tin cho thuê tiếp theo trong cùng năm đều phải trả phí, hiển thị 15 hoặc 30 ngày và cộng thêm 8% thuế GTGT."
+      "a": "Nhà Tốt là chuyên mục bất động sản của Chợ Tốt. Nhà Tốt cho mỗi tài khoản cá nhân một tin bất động sản miễn phí mỗi 365 ngày, tính chung cho mọi danh mục bất động sản và loại tin, theo trung tâm trợ giúp của Chợ Tốt, xem vào tháng 12 năm 2026. Quy định này áp dụng từ ngày 22 tháng 12 năm 2023. Mọi tin cho thuê tiếp theo trong cùng năm đều phải trả phí, hiển thị 15 hoặc 30 ngày và cộng thêm thuế GTGT, 10% từ ngày 1 tháng 1 năm 2027."
     },
     {
       "q": "Muaban.net còn cho đăng tin miễn phí không?",
@@ -269,7 +269,7 @@
       "a": "Bạn có thể đăng tin tiếng Anh không mất phí trên eno.vn và trong các nhóm Facebook về nhà ở bằng tiếng Anh dành cho người nước ngoài. eno.vn là đơn vị xuất bản hướng dẫn này và có 23 ngôn ngữ. Batdongsan.com.vn và Nhà Tốt là các trang bất động sản tiếng Việt, thu phí sau phần miễn phí (nếu có). Nhiều chủ nhà đăng cùng một căn trên hai hoặc ba trang, với giá, diện tích và ảnh giống nhau ở mọi nơi."
     },
     {
-      "q": "Chủ nhà ở Việt Nam có phải nộp thuế cho thuê nhà năm 2026 không?",
+      "q": "Chủ nhà ở Việt Nam có phải nộp thuế cho thuê nhà năm 2027 không?",
       "a": "Theo Nghị định 141/2026/ND-CP, cá nhân không phải nộp thuế GTGT hay thuế thu nhập cá nhân trên doanh thu cho thuê đến ngưỡng hằng năm nêu trong phần thuế của hướng dẫn này. Cục Thuế cho biết điều này vào tháng 6 năm 2026, theo VietnamPlus. Chủ nhà vẫn phải thông báo doanh thu trong năm, cùng tài khoản ngân hàng dùng để nhận tiền, theo Mẫu 01/BĐS trước ngày 31 tháng 1 năm sau. Với năm 2026, hạn chót là ngày 31 tháng 1 năm 2027."
     },
     {
@@ -336,10 +336,15 @@
       "title": "Post a listing",
       "publisher": "eno.vn",
       "url": "https://eno.vn/post"
+    },
+    {
+      "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-21",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "0201da1a3a9c39ae9d87a27d50f043a77e4d64fd965e4854f7e19df2f5ee7fc8",

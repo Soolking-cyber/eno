@@ -1,14 +1,14 @@
 {
   "slug": "vietnam-used-car-market",
-  "title": "Vietnam used car market: size, trends and prices (2026)",
+  "title": "Vietnam used car market: size, trends and prices (2027)",
   "description": "Vietnam's used car market in figures: VAMA sales, police registration data, Mordor's forecast to 2031, and dated asking prices from eno.vn car listings.",
   "h1": "Vietnam's used car market: how big it is, how it is changing and what it means for buyers and sellers",
   "eyebrow": "Cars",
-  "intro": "Mordor Intelligence's 2026 report estimates Vietnam's used car market at US$11.6 billion in 2025 and forecasts US$25.14 billion by 2031. Those are a research firm's estimates, not official data. No government body publishes used-car sales. VAMA, the Vietnam Automobile Manufacturers' Association, counts new-car sales: 337,587 vehicles in January to November 2026. The traffic police count registered cars: 7.13 million at the end of June 2026.",
+  "intro": "Mordor Intelligence's 2026 report estimates Vietnam's used car market at US$11.6 billion in 2025 and forecasts US$25.14 billion by 2031. Those are a research firm's estimates, not official data. No government body publishes used-car sales. VAMA, the Vietnam Automobile Manufacturers' Association, counts new-car sales: 337,587 vehicles in January to November 2026. The traffic police count registered cars: 7.33 million as of 14 December 2026.",
   "keyPoints": [
     "No official body counts used-car sales in Vietnam. The headline size is an estimate: [Mordor Intelligence](https://www.mordorintelligence.com/industry-reports/vietnam-used-car-market) puts it at US$11.6 billion in 2025 and US$25.14 billion by 2031, a forecast growth rate of 13.76% a year.",
     "New-car sales are still rising over the year but fell at the end of 2026. VAMA's January to November 2026 total was up 3% to 337,587 vehicles, but its November sales were 32% lower than a year earlier, according to [Just Auto](https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html) (11 December 2026).",
-    "The fleet keeps growing. The Traffic Police Department counted 7,134,939 registered cars at the end of June 2026, with 369,210 cars registered in the first half of the year, as reported by [Diễn đàn Doanh nghiệp](https://diendandoanhnghiep.vn/viet-nam-co-them-hon-2-1-trieu-phuong-tien-trong-nua-dau-nam-2026-10181618.html). That registration count mixes new cars with used cars registered again after a sale.",
+    "The fleet keeps growing. Traffic Police figures show 7,331,516 registered cars as of 14 December 2026, with 653,560 newly registered in the 12 months to that date, as reported by [Đại biểu Nhân dân](https://daibieunhandan.vn/nam-2026-trung-binh-moi-ngay-viet-nam-co-them-gan-1-800-o-to-va-10-500-xe-may-dang-ky-moi-10447782.html). Police registration counts have mixed new cars with used cars registered again after a sale.",
     "Buyers have more choice in 7-seaters and lightly used cars. On 19 December 2026, most car listings on eno.vn were 2018–2026 family cars asking {{vnd:319000000-575000000}}, and a 2016 Mercedes-Benz C300 asked {{vnd:585000000}}.",
     "Sellers should report a sale straight away. On 15 December 2026, Vietnam's traffic police told sellers to declare a sold car in the VNeTraffic app, because camera fines go first to the registered owner."
   ],
@@ -68,7 +68,7 @@
         },
         {
           "type": "p",
-          "text": "Mordor names three main drivers. Used cars are getting cheaper relative to new ones. Lenders offer **loans of more than 80% of the value on used cars up to seven years old**. Online marketplaces are spreading into smaller cities. It also names the things holding the market back. A Euro 5 emissions rule applies to imported vehicles from 2027. Odometer readings are hard to verify and are sometimes tampered with. A carbon tax on older cars may come, and warranty and after-sales service are uneven."
+          "text": "Mordor names three main drivers. Used cars are getting cheaper relative to new ones. Lenders offer **loans of more than 80% of the value on used cars up to seven years old**. Online marketplaces are spreading into smaller cities. It also names the things holding the market back. Odometer readings are hard to verify and are sometimes tampered with. A carbon tax on older cars may come, and warranty and after-sales service are uneven."
         },
         {
           "type": "callout",
@@ -122,15 +122,15 @@
             ],
             [
               "Cars registered (Traffic Police Department)",
-              "369,210",
-              "Jan–Jun 2026",
-              "[Diễn đàn Doanh nghiệp](https://diendandoanhnghiep.vn/viet-nam-co-them-hon-2-1-trieu-phuong-tien-trong-nua-dau-nam-2026-10181618.html), 9 Jul 2026"
+              "653,560",
+              "15 Dec 2025–14 Dec 2026",
+              "[Đại biểu Nhân dân](https://daibieunhandan.vn/nam-2026-trung-binh-moi-ngay-viet-nam-co-them-gan-1-800-o-to-va-10-500-xe-may-dang-ky-moi-10447782.html), 15 Dec 2026"
             ],
             [
               "Cars on the register (Traffic Police Department)",
-              "7,134,939",
-              "End of June 2026",
-              "[Diễn đàn Doanh nghiệp](https://diendandoanhnghiep.vn/viet-nam-co-them-hon-2-1-trieu-phuong-tien-trong-nua-dau-nam-2026-10181618.html)"
+              "7,331,516",
+              "14 December 2026",
+              "[Đại biểu Nhân dân](https://daibieunhandan.vn/nam-2026-trung-binh-moi-ngay-viet-nam-co-them-gan-1-800-o-to-va-10-500-xe-may-dang-ky-moi-10447782.html)"
             ],
             [
               "Cars registered (Traffic Police Department)",
@@ -142,7 +142,7 @@
         },
         {
           "type": "p",
-          "text": "Ho Chi Minh City registered the most cars of any locality in the year to 14 December 2025, with 102,354. Hanoi came second with 88,165, according to [Báo Đầu tư](https://baodautu.vn/dong-tien-van-un-un-do-vao-mua-sam-o-to-d479615.html). The Traffic Police Department's figures for the year to 14 December 2026 were not published on any page we could open on 19 December 2026."
+          "text": "Ho Chi Minh City registered the most cars of any locality in the year to 14 December 2025, with 102,354. Hanoi came second with 88,165, according to [Báo Đầu tư](https://baodautu.vn/dong-tien-van-un-un-do-vao-mua-sam-o-to-d479615.html). In the year to 14 December 2026, 653,560 cars were newly registered nationwide, according to Traffic Police figures reported by [Đại biểu Nhân dân](https://daibieunhandan.vn/nam-2026-trung-binh-moi-ngay-viet-nam-co-them-gan-1-800-o-to-va-10-500-xe-may-dang-ky-moi-10447782.html), which gave no split by locality."
         },
         {
           "type": "h3",
@@ -158,7 +158,7 @@
         },
         {
           "type": "p",
-          "text": "Two experts quoted by [VietnamPlus](https://en.vietnamplus.vn/vietnams-auto-sales-head-for-700000-as-evs-reshape-market-post357341.vnp) on 17 December 2026 expect strong totals. Automotive expert The Dat expects about 650,000 to almost 700,000 vehicles in 2026. Thanh Le of the Otofun forum expects 15–20% growth in 2027. GlobalData forecast light-vehicle sales of 641,000 in 2026, according to [Just Auto](https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html). The Just Auto report also says the government will extend registration-fee exemptions for battery-electric cars from February 2027 to 2030."
+          "text": "Two experts quoted by [VietnamPlus](https://en.vietnamplus.vn/vietnams-auto-sales-head-for-700000-as-evs-reshape-market-post357341.vnp) on 17 December 2026 expect strong totals. Automotive expert The Dat expects about 650,000 to almost 700,000 vehicles in 2026. Thanh Le of the Otofun forum expects 15–20% growth in 2027. GlobalData forecast light-vehicle sales of 641,000 in 2026, according to [Just Auto](https://finance.yahoo.com/economy/articles/vietnam-market-plunges-32-november-102123589.html). Battery-electric cars pay a 0% first registration fee until the end of 2030 under Decree 202/2026/NĐ-CP, which takes effect on 1 March 2027, [VnExpress reported](https://vnexpress.net/oto-dien-duoc-mien-le-phi-truoc-ba-lan-dau-den-het-2030-5083519.html)."
         }
       ]
     },
@@ -434,11 +434,11 @@
     },
     {
       "q": "Why are cars so expensive in Vietnam?",
-      "a": "In Vietnam a buyer pays a registration fee and plate costs on top of a new car's price, and borrowing costs add more. BYD Vietnam's chief executive told VietnamPlus in December 2026 that selling prices and bank interest rates are the two main factors for buyers. Late in 2026 many brands covered up to 100% of the registration fee. Battery-electric cars keep registration-fee exemptions from February 2027 to 2030, according to Just Auto."
+      "a": "In Vietnam a buyer pays a registration fee and plate costs on top of a new car's price, and borrowing costs add more. BYD Vietnam's chief executive told VietnamPlus in December 2026 that selling prices and bank interest rates are the two main factors for buyers. Late in 2026 many brands covered up to 100% of the registration fee. Battery-electric cars pay a 0% first registration fee until the end of 2030."
     },
     {
       "q": "How many cars are there in Vietnam?",
-      "a": "Vietnam had 7,134,939 registered cars at the end of June 2026, according to Traffic Police Department figures reported by Diễn đàn Doanh nghiệp. In the first half of 2026, 369,210 cars were registered. In the year to 14 December 2025, 624,300 cars were registered, 27% more than a year earlier. Ho Chi Minh City registered the most cars, with 102,354."
+      "a": "Vietnam had 7,331,516 registered cars as of 14 December 2026, according to Traffic Police figures reported by Đại biểu Nhân dân. In the year to that date, 653,560 cars were newly registered. In the year to 14 December 2025, 624,300 cars were registered, 27% more than a year earlier. Ho Chi Minh City registered the most cars that year, with 102,354."
     },
     {
       "q": "I'm leaving Vietnam in two months. How do I sell my car so I'm not blamed for fines afterwards?",
@@ -494,6 +494,16 @@
       "title": "Các quy định về mua bán, cho tặng xe cũ mà người dân cần lưu ý",
       "publisher": "Tạp chí điện tử Luật sư Việt Nam",
       "url": "https://lsvn.vn/cac-quy-dinh-ve-mua-ban-cho-tang-xe-cu-ma-nguoi-dan-can-luu-y-a180221.html"
+    },
+    {
+      "title": "Năm 2026: Trung bình mỗi ngày Việt Nam có thêm gần 1.800 ô tô và 10.500 xe máy đăng ký mới",
+      "publisher": "Đại biểu Nhân dân",
+      "url": "https://daibieunhandan.vn/nam-2026-trung-binh-moi-ngay-viet-nam-co-them-gan-1-800-o-to-va-10-500-xe-may-dang-ky-moi-10447782.html"
+    },
+    {
+      "title": "Ôtô điện được miễn lệ phí trước bạ lần đầu đến hết 2030",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/oto-dien-duoc-mien-le-phi-truoc-ba-lan-dau-den-het-2030-5083519.html"
     }
   ],
   "related": [
@@ -501,7 +511,7 @@
     "leaving-vietnam-checklist-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-21",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "90994666451b7be9b3d79edc64860c22b2372a40716acdb0376672b29b750061",

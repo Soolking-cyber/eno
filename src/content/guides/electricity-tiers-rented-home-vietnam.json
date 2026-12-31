@@ -4,14 +4,14 @@
   "description": "EVN's five household tiers since 1 November 2026 in one table, worked bills for 100, 300 and 600 kWh, and what a landlord's flat rate costs a tenant.",
   "h1": "Electricity price per kWh in Vietnam: EVN's household tiers and what a landlord may bill you",
   "eyebrow": "Bills and utilities",
-  "intro": "The electricity price per kWh in Vietnam has had five household tiers since 1 November 2026: the first 100 kWh in a month are the cheapest, and every kWh above 700 is the dearest. The Ministry of Industry and Trade set them in Decision 2892/QĐ-BCT, and VAT is added on top. A landlord may not collect more than the power company's bill. The tiers below were read on EVN's Southern Power Corporation tariff page on 25 December 2026.",
+  "intro": "The electricity price per kWh in Vietnam has had five household tiers since 1 November 2026: the first 100 kWh in a month are the cheapest, and every kWh above 700 is the dearest. The Ministry of Industry and Trade set them in Decision 2892/QĐ-BCT, and 10% VAT, the rate from 1 January 2027, is added on top. A landlord may not collect more than the power company's bill. The tiers below were read on EVN's Southern Power Corporation tariff page on 31 December 2026.",
   "keyPoints": [
     "According to [EVN's Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), as of December 2026, household electricity costs {{vnd:1901}} per kWh for the first 100 kWh and rises to {{vnd:3844}} per kWh above 700 kWh, before VAT.",
     "The five tiers come from Ministry of Industry and Trade **Decision 2892/QĐ-BCT** of 31 October 2026. They apply from 1 November 2026 and replaced a six-tier tariff.",
-    "Worked bills before VAT: 100 kWh costs {{vnd:190100}}, 300 kWh costs {{vnd:708400}} and 600 kWh costs {{vnd:1689000}}. At a flat {{vnd:4000}} per kWh, a tenant pays {{vnd:400000}}, {{vnd:1200000}} and {{vnd:2400000}}.",
+    "Worked bills with 10% VAT: 100 kWh costs {{vnd:209110}}, 300 kWh costs {{vnd:779240}} and 600 kWh costs {{vnd:1857900}}. At a flat {{vnd:4000}} per kWh, a tenant pays {{vnd:400000}}, {{vnd:1200000}} and {{vnd:2400000}}.",
     "Under **Circular 60/2025/TT-BCT**, a landlord cannot collect more in total than the monthly bill issued by the power company. According to [Dân trí](https://dantri.com.vn/kinh-doanh/tu-hom-nay-chu-nha-tro-thu-sai-tien-dien-bi-phat-toi-30-trieu-dong-20260525111035211.htm), as of May 2026, the fine for overcharging is {{vnd:20000000-30000000}}.",
     "Where tenants are not one household, every 4 declared people share one household quota. If the lease is under 12 months and the landlord cannot declare everyone, all the electricity is billed at the tier 2 price of {{vnd:2289}} per kWh.",
-    "The temporary 8% VAT rate ends on 31 December 2026. According to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html), as of December 2026, goods now taxed at 8% return to 10% on 1 January 2027."
+    "VAT on household electricity is 10% from 1 January 2027, after the temporary 8% rate ended on 31 December 2026, according to [Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm) in December 2026."
   ],
   "sections": [
     {
@@ -24,12 +24,12 @@
         },
         {
           "type": "table",
-          "caption": "EVN household electricity tiers from 1 November 2026 (Decision 2892/QĐ-BCT, dated 31 October 2026). Read on [EVN's Southern Power Corporation tariff page](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054) on 25 December 2026. The last two columns are eno.vn's arithmetic, and the 8% VAT rate ends on 31 December 2026.",
+          "caption": "EVN household electricity tiers from 1 November 2026 (Decision 2892/QĐ-BCT, dated 31 October 2026). Read on [EVN's Southern Power Corporation tariff page](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054) on 31 December 2026. The last two columns are eno.vn's arithmetic. VAT is 10% from 1 January 2027.",
           "headers": [
             "Tier",
             "kWh used in the month",
             "Price per kWh (before VAT)",
-            "Price per kWh with 8% VAT",
+            "Price per kWh with 10% VAT",
             "Cost of the full band (before VAT)"
           ],
           "rows": [
@@ -37,35 +37,35 @@
               "1",
               "0–100",
               "{{vnd:1901}}",
-              "{{vnd:2053}}",
+              "{{vnd:2091}}",
               "{{vnd:190100}}"
             ],
             [
               "2",
               "101–200",
               "{{vnd:2289}}",
-              "{{vnd:2472}}",
+              "{{vnd:2518}}",
               "{{vnd:228900}}"
             ],
             [
               "3",
               "201–400",
               "{{vnd:2894}}",
-              "{{vnd:3126}}",
+              "{{vnd:3183}}",
               "{{vnd:578800}}"
             ],
             [
               "4",
               "401–700",
               "{{vnd:3456}}",
-              "{{vnd:3732}}",
+              "{{vnd:3802}}",
               "{{vnd:1036800}}"
             ],
             [
               "5",
               "701 and above",
               "{{vnd:3844}}",
-              "{{vnd:4152}}",
+              "{{vnd:4228}}",
               "no upper limit"
             ]
           ]
@@ -94,7 +94,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On EVN's household tiers, 100 kWh costs {{vnd:190100}}, 300 kWh costs {{vnd:708400}} and 600 kWh costs {{vnd:1689000}}, before VAT. According to [Công an Nhân dân](https://cand.vn/evn-chinh-thuc-cong-bo-bieu-gia-dien-sinh-hoat-sau-khi-giam-gia-dien-post826778.html), as of November 2026, the 100 and 300 kWh bills come to the same totals. The 600 kWh bill is eno.vn's arithmetic."
+          "text": "On EVN's household tiers with 10% VAT, 100 kWh costs {{vnd:209110}}, 300 kWh costs {{vnd:779240}} and 600 kWh costs {{vnd:1857900}}. Before VAT the totals are {{vnd:190100}}, {{vnd:708400}} and {{vnd:1689000}}. According to [Công an Nhân dân](https://cand.vn/evn-chinh-thuc-cong-bo-bieu-gia-dien-sinh-hoat-sau-khi-giam-gia-dien-post826778.html), as of November 2026, the 100 and 300 kWh bills come to the same totals before VAT. The 600 kWh bill is eno.vn's arithmetic."
         },
         {
           "type": "table",
@@ -137,10 +137,10 @@
               "{{vnd:1689000}}"
             ],
             [
-              "**Total with 8% VAT**",
-              "{{vnd:205308}}",
-              "{{vnd:765072}}",
-              "{{vnd:1824120}}"
+              "**Total with 10% VAT**",
+              "{{vnd:209110}}",
+              "{{vnd:779240}}",
+              "{{vnd:1857900}}"
             ]
           ]
         },
@@ -150,7 +150,7 @@
         },
         {
           "type": "p",
-          "text": "A tenant on a flat rate pays the same price for every kWh, so light users lose most in proportion. At {{vnd:4000}} per kWh, 100 kWh costs almost twice the EVN bill with 8% VAT."
+          "text": "A tenant on a flat rate pays the same price for every kWh, so light users lose most in proportion. At {{vnd:4000}} per kWh, 100 kWh costs almost twice the EVN bill with 10% VAT."
         },
         {
           "type": "table",
@@ -163,10 +163,10 @@
           ],
           "rows": [
             [
-              "EVN bill with 8% VAT",
-              "{{vnd:205308}}",
-              "{{vnd:765072}}",
-              "{{vnd:1824120}}"
+              "EVN bill with 10% VAT",
+              "{{vnd:209110}}",
+              "{{vnd:779240}}",
+              "{{vnd:1857900}}"
             ],
             [
               "Flat {{vnd:4000}} per kWh",
@@ -182,21 +182,21 @@
             ],
             [
               "**Extra paid at {{vnd:4000}}**",
-              "{{vnd:194692}}",
-              "{{vnd:434928}}",
-              "{{vnd:575880}}"
+              "{{vnd:190890}}",
+              "{{vnd:420760}}",
+              "{{vnd:542100}}"
             ],
             [
               "**Extra paid at {{vnd:4500}}**",
-              "{{vnd:244692}}",
-              "{{vnd:584928}}",
-              "{{vnd:875880}}"
+              "{{vnd:240890}}",
+              "{{vnd:570760}}",
+              "{{vnd:842100}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Divide the EVN bill by the kWh to see the flat rate that would match it. With 8% VAT that is about {{vnd:2053}} per kWh at 100 kWh, {{vnd:2550}} at 300 kWh and {{vnd:3040}} at 600 kWh."
+          "text": "Divide the EVN bill by the kWh to see the flat rate that would match it. With 10% VAT that is about {{vnd:2091}} per kWh at 100 kWh, {{vnd:2597}} at 300 kWh and {{vnd:3097}} at 600 kWh."
         },
         {
           "type": "p",
@@ -208,11 +208,11 @@
         },
         {
           "type": "p",
-          "text": "On our reading of the rules, the rate is 8% until 31 December 2026, then 10%. According to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html), as of October 2025, the Ministry of Finance classes electricity as an ordinary good taxed at 10%. [Resolution 204/2025/QH15](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-giam-thue-gtgt-xuong-8-tu-ngay-01-7-2025-den-het-31-12-2026-186-102680-article.html) cuts that rate to 8% until the end of 2026, and electricity is not among its listed exclusions."
+          "text": "On our reading of the rules, the rate is 10% from 1 January 2027. According to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html), as of October 2025, the Ministry of Finance classes electricity as an ordinary good taxed at 10%. [Resolution 204/2025/QH15](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-giam-thue-gtgt-xuong-8-tu-ngay-01-7-2025-den-het-31-12-2026-186-102680-article.html) cut that rate to 8% until the end of 2026, and electricity was not among its listed exclusions."
         },
         {
           "type": "p",
-          "text": "The cut ends as planned. According to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html), as of December 2026, the Ministry of Finance confirmed the return to 10% in letter 20931/BTC-CST of 22 December 2026. At 10%, the three bills become {{vnd:209110}}, {{vnd:779240}} and {{vnd:1857900}}. The report does not name electricity, so check the VAT line on your January bill."
+          "text": "The cut ended on 31 December 2026 as planned. According to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/chinh-thuc-ap-dung-tro-lai-thue-gtgt-10-tu-ngay-01-01-2027-doi-voi-hang-hoa-dich-vu-dang-duoc-giam-thue-186-117757-article.html), as of December 2026, the Ministry of Finance confirmed the return to 10% in letter 20931/BTC-CST of 22 December 2026. [Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm) names household electricity among the items going back to 10%. A bill for December 2026 use may be dated in January, so check its VAT line."
         }
       ]
     },
@@ -303,7 +303,7 @@
         },
         {
           "type": "p",
-          "text": "A flat rate is within the rule only if the total collected stays within the EVN bill. Today's top tier is {{vnd:3844}} per kWh before VAT, or {{vnd:4152}} with 8% VAT. A flat rate above that is higher than the bill at any level of use."
+          "text": "A flat rate is within the rule only if the total collected stays within the EVN bill. Today's top tier is {{vnd:3844}} per kWh before VAT, or {{vnd:4228}} with 10% VAT. A flat rate above that is higher than the bill at any level of use."
         },
         {
           "type": "p",
@@ -396,7 +396,7 @@
           "type": "callout",
           "tone": "tip",
           "title": "Being declared does not always cost less",
-          "text": "For one tenant using 150 kWh, the quarter quota works out at {{vnd:422250}} before VAT. The tier 2 price on the same 150 kWh is {{vnd:343350}}. Ask your landlord which method the power company uses for your address."
+          "text": "For one tenant using 150 kWh, the quarter quota works out at {{vnd:464475}} with 10% VAT. The tier 2 price on the same 150 kWh is {{vnd:377685}}. Ask your landlord which method the power company uses for your address."
         }
       ]
     },
@@ -406,11 +406,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "At 250 kWh a month, a 1-bedroom apartment with a full household quota costs {{vnd:563700}} before VAT. The 250 kWh is an example, not a measured average, so use the kWh on your own meter."
+          "text": "At 250 kWh a month, a 1-bedroom apartment with a full household quota costs {{vnd:620070}} with 10% VAT, or {{vnd:563700}} before VAT. The 250 kWh is an example, not a measured average, so use the kWh on your own meter."
         },
         {
           "type": "table",
-          "caption": "Worked monthly bill for 250 kWh on the household tiers, before VAT. eno.vn's arithmetic, using the prices in Decision 2892/QĐ-BCT, read on 25 December 2026.",
+          "caption": "Worked monthly bill for 250 kWh on the household tiers, before and with 10% VAT. eno.vn's arithmetic, using the prices in Decision 2892/QĐ-BCT, read on 31 December 2026.",
           "headers": [
             "Band",
             "kWh",
@@ -443,10 +443,10 @@
               "{{vnd:563700}}"
             ],
             [
-              "**Total with 8% VAT**",
+              "**Total with 10% VAT**",
               "250",
               "tiers 1 to 3 combined",
-              "{{vnd:608796}}"
+              "{{vnd:620070}}"
             ]
           ]
         },
@@ -460,7 +460,7 @@
         },
         {
           "type": "table",
-          "caption": "The same apartment billed five ways. The first three rows are before VAT and are eno.vn's arithmetic on Decision 2892/QĐ-BCT. The flat rates are the Hanoi range reported by Dân trí in December 2025, shown as the tenant would pay them.",
+          "caption": "The same apartment billed five ways. The first three rows include 10% VAT and are eno.vn's arithmetic on Decision 2892/QĐ-BCT. The flat rates are the Hanoi range reported by Dân trí in December 2025, shown as the tenant would pay them.",
           "headers": [
             "How the electricity is billed",
             "200 kWh",
@@ -470,21 +470,21 @@
           "rows": [
             [
               "EVN tiers, full household quota",
-              "{{vnd:419000}}",
-              "{{vnd:563700}}",
-              "{{vnd:997800}}"
+              "{{vnd:460900}}",
+              "{{vnd:620070}}",
+              "{{vnd:1097580}}"
             ],
             [
               "EVN tiers, one tenant on a quarter quota",
-              "{{vnd:604750}}",
-              "{{vnd:796950}}",
-              "{{vnd:1373550}}"
+              "{{vnd:665225}}",
+              "{{vnd:876645}}",
+              "{{vnd:1510905}}"
             ],
             [
               "Tier 2 on everything (lease under 12 months, tenants not all declared)",
-              "{{vnd:457800}}",
-              "{{vnd:572250}}",
-              "{{vnd:915600}}"
+              "{{vnd:503580}}",
+              "{{vnd:629475}}",
+              "{{vnd:1007160}}"
             ],
             [
               "Flat {{vnd:4000}} per kWh",
@@ -660,6 +660,11 @@
       "title": "Bộ Tài chính trả lời kiến nghị bỏ thuế GTGT đối với giá điện",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/tin-van-ban-moi/bo-tai-chinh-tra-loi-kien-nghi-bo-thue-gtgt-doi-voi-gia-dien-186-104807-article.html"
+    },
+    {
+      "title": "Hết giảm thuế GTGT, giá hàng hóa tết áp lực tăng",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [
@@ -667,7 +672,7 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-25",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "9760efb1c3550ddb4bcb8eee6b7c350d8da845e648be1c9ab4b06f9bcd2c7305",

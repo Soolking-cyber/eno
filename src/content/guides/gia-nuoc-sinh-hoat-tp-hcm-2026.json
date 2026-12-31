@@ -1,25 +1,25 @@
 {
   "slug": "gia-nuoc-sinh-hoat-tp-hcm-2026",
-  "title": "Giá nước sinh hoạt mỗi m³ tại TP HCM năm 2026",
-  "description": "Bảng giá nước sinh hoạt 2026 của SAWACO cho TP HCM: các bậc giá, thuế VAT, phí thoát nước 30%, chủ nhà được thu bao nhiêu và ví dụ hóa đơn hai người.",
-  "h1": "Giá nước mỗi m³ tại TP HCM: bậc giá SAWACO 2026 và chủ nhà được thu bao nhiêu",
+  "title": "Giá nước sinh hoạt mỗi m³ tại TP HCM năm 2027",
+  "description": "Bảng giá nước sinh hoạt 2027 của SAWACO cho TP HCM: các bậc giá, thuế VAT, phí thoát nước 30%, chủ nhà được thu bao nhiêu và ví dụ hóa đơn hai người.",
+  "h1": "Giá nước mỗi m³ tại TP HCM: bậc giá SAWACO 2027 và chủ nhà được thu bao nhiêu",
   "eyebrow": "Sống ở Saigon",
-  "intro": "TP HCM tính tiền nước sinh hoạt theo ba bậc cho mỗi người mỗi tháng: đến 4 m³, từ 4 đến 6 m³, và trên 6 m³. Theo SAWACO, các bậc này giữ nguyên từ 1 tháng 1 đến 31 tháng 12 năm 2026. Ngoài tiền nước còn có thuế VAT 5% và phí thoát nước bằng 30% giá nước, phí này chịu thuế VAT 8%. Chủ nhà bán lại nước cho người thuê phải tính theo bậc sinh hoạt, cứ bốn người thuê được tính là một hộ. Bậc giá được tra cứu ngày 9 tháng 12 năm 2026.",
+  "intro": "TP HCM tính tiền nước sinh hoạt theo ba bậc cho mỗi người mỗi tháng: đến 4 m³, từ 4 đến 6 m³, và trên 6 m³. Theo Cấp nước Bến Thành thuộc SAWACO, giá này không đổi so với năm 2026 và áp dụng từ 1 tháng 1 đến 31 tháng 12 năm 2027. Ngoài tiền nước còn có thuế VAT 5% và phí thoát nước bằng 30% giá nước, phí này chịu thuế VAT 10% từ ngày 1 tháng 1 năm 2027. Chủ nhà bán lại nước cho người thuê phải tính theo bậc sinh hoạt, cứ bốn người thuê được tính là một hộ. Giá được tra cứu ngày 31 tháng 12 năm 2026.",
   "keyPoints": [
-    "Bậc sinh hoạt, mỗi người mỗi tháng: đến 4 m³ giá {{vnd:6700}}, 4–6 m³ giá {{vnd:12900}}, trên 6 m³ giá {{vnd:14400}} mỗi m³, chưa gồm VAT và phí, theo [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap), tính đến tháng 12 năm 2026.",
-    "Giá được ban hành theo Quyết định 25/2019/QĐ-UBND, và [thông báo năm 2026 của SAWACO](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D) giữ nguyên từ 1 tháng 1 đến 31 tháng 12 năm 2026.",
-    "Thêm hai khoản: VAT 5% trên tiền nước, và phí thoát nước, xử lý nước thải bằng 30% giá nước cộng VAT 8% trên phí này ([Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html), tháng 6 năm 2026).",
-    "Hai người dùng 10 m³ trong một tháng trả khoảng {{vnd:109096}} tổng cộng theo giá SAWACO 2026 (hóa đơn mẫu bên dưới).",
+    "Bậc sinh hoạt, mỗi người mỗi tháng: đến 4 m³ giá {{vnd:6700}}, 4–6 m³ giá {{vnd:12900}}, trên 6 m³ giá {{vnd:14400}} mỗi m³, chưa gồm VAT và phí, theo [thông báo năm 2027 của Cấp nước Bến Thành thuộc SAWACO](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf).",
+    "Giá được ban hành theo Quyết định 25/2019/QĐ-UBND, và [thông báo năm 2027 của Cấp nước Bến Thành thuộc SAWACO](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf), đề ngày 29 tháng 12 năm 2026, giữ nguyên giá này từ 1 tháng 1 đến 31 tháng 12 năm 2027.",
+    "Thêm hai khoản: VAT 5% trên tiền nước, và phí thoát nước, xử lý nước thải bằng 30% giá nước cộng VAT 10% trên phí này từ ngày 1 tháng 1 năm 2027, thay cho 8% ([Cấp nước Bến Thành, tháng 12 năm 2026](https://benthanh.sawaco.com.vn/dich-vu-khach-hang/khach-hang-can-biet/thong-bao-ap-dung-muc-thue-suat-gia-tri-gia-tang-tien-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-tren-hoa-don-tien-nuoc-nam-2027.html)).",
+    "Hai người dùng 10 m³ trong một tháng trả khoảng {{vnd:109572}} tổng cộng theo giá SAWACO 2027 (hóa đơn mẫu bên dưới).",
     "Chủ nhà mua nước để cấp cho người thuê được tính theo bậc sinh hoạt, mỗi 4 người thuê tính là một hộ ([Thông tư 145/2025/TT-BTC](https://luatvietnam.vn/tai-nguyen/thong-tu-145-2025-tt-btc-huong-dan-dinh-gia-nuoc-sach-do-nha-nuoc-dinh-gia-423159-d1.html), Điều 7(2), có hiệu lực từ 15 tháng 2 năm 2026)."
   ],
   "sections": [
     {
       "id": "water-price-per-m3-in-hcmc",
-      "title": "Giá nước mỗi m³ tại TP HCM năm 2026 là bao nhiêu?",
+      "title": "Giá nước mỗi m³ tại TP HCM năm 2027 là bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Hộ gia đình tại TP HCM trả {{vnd:6700}} mỗi m³ cho 4 m³ đầu tiên mỗi người mỗi tháng, {{vnd:12900}} cho 2 m³ tiếp theo và {{vnd:14400}} cho phần trên 6 m³. Thuế VAT và phí thoát nước được cộng thêm. Theo [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap), đây là giá hiện hành tính đến tháng 12 năm 2026."
+          "text": "Hộ gia đình tại TP HCM trả {{vnd:6700}} mỗi m³ cho 4 m³ đầu tiên mỗi người mỗi tháng, {{vnd:12900}} cho 2 m³ tiếp theo và {{vnd:14400}} cho phần trên 6 m³. Thuế VAT và phí thoát nước được cộng thêm. Theo [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap), đây là giá hiện hành trong tháng 12 năm 2026. Thông báo của Cấp nước Bến Thành bên dưới giữ nguyên giá này cho năm 2027."
         },
         {
           "type": "p",
@@ -27,35 +27,35 @@
         },
         {
           "type": "p",
-          "text": "[Thông báo của SAWACO cho năm 2026](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D) được đăng ngày 26 tháng 12 năm 2025. Thông báo áp dụng từ 1 tháng 1 đến 31 tháng 12 năm 2026 và cho biết giá năm 2026 không đổi so với năm 2025. Tính đến ngày 9 tháng 12 năm 2026, chưa có giá nào cho năm 2027 được công bố."
+          "text": "[Thông báo năm 2027 của Cấp nước Bến Thành](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf), một công ty thành viên của SAWACO, đề ngày 29 tháng 12 năm 2026. Thông báo áp dụng từ 1 tháng 1 đến 31 tháng 12 năm 2027 và ghi giá nước sinh hoạt bằng với [thông báo năm 2026](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D). Giá tổng mỗi m³ tăng nhẹ vì VAT trên phí thoát nước nay là 10%."
         },
         {
           "type": "table",
-          "caption": "Bậc giá nước sinh hoạt hộ gia đình TP. Hồ Chí Minh, từ 1/1 đến 31/12/2026, đọc ngày 9/12/2026. Giá gốc: [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap) theo Quyết định 25/2019/QĐ-UBND. Phí thoát nước và VAT: [SGGP](https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html) và [Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html). Cột tổng do eno.vn tự tính, đã làm tròn.",
+          "caption": "Bậc giá nước sinh hoạt hộ gia đình TP. Hồ Chí Minh, từ 1/1 đến 31/12/2027. Giá nước, phí và giá tổng theo [thông báo ngày 29/12/2026 của Cấp nước Bến Thành](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf), căn cứ Quyết định 25/2019/QĐ-UBND.",
           "headers": [
             "Mức dùng mỗi người mỗi tháng",
             "Giá nước mỗi m³ (chưa VAT)",
             "Cộng thêm",
-            "Tổng mỗi m³ (eno.vn tính)"
+            "Tổng mỗi m³"
           ],
           "rows": [
             [
               "Đến 4 m³",
               "{{vnd:6700}}",
-              "VAT 5% + thoát nước 30% giá nước + VAT 8% trên phí thoát nước",
-              "khoảng {{vnd:9206}}"
+              "VAT 5% + thoát nước 30% giá nước + VAT 10% trên phí thoát nước",
+              "{{vnd:9246}}"
             ],
             [
               "Trên 4 m³, đến 6 m³",
               "{{vnd:12900}}",
               "Như trên",
-              "khoảng {{vnd:17725}}"
+              "{{vnd:17802}}"
             ],
             [
               "Trên 6 m³",
               "{{vnd:14400}}",
               "Như trên",
-              "khoảng {{vnd:19786}}"
+              "{{vnd:19872}}"
             ]
           ]
         },
@@ -65,7 +65,7 @@
         },
         {
           "type": "p",
-          "text": "Giá tổng mỗi m³ là giá nước cộng VAT 5%, cộng phí thoát nước bằng 30% giá nước, cộng VAT 8% trên phí thoát nước đó. Với bậc đầu tiên, đây là {{vnd:6700}} + {{vnd:335}} + {{vnd:2010}} + khoảng {{vnd:161}}, tổng khoảng {{vnd:9206}} mỗi m³. Hóa đơn thực tế làm tròn theo cách riêng, nên hãy xem cột cuối là ước tính sát."
+          "text": "Giá tổng mỗi m³ là giá nước cộng VAT 5%, cộng phí thoát nước bằng 30% giá nước, cộng VAT 10% trên phí thoát nước đó. Với bậc đầu tiên, đây là {{vnd:6700}} + {{vnd:335}} + {{vnd:2010}} + {{vnd:201}}, tổng là {{vnd:9246}} mỗi m³. Hóa đơn thực tế có thể làm tròn theo cách riêng."
         },
         {
           "type": "h3",
@@ -83,21 +83,21 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hóa đơn nước TP HCM cộng VAT 5% vào tiền nước. Hóa đơn cũng cộng phí thoát nước và xử lý nước thải bằng 30% giá nước trước VAT, và phí này chịu VAT 8%. Trang biểu giá của SAWACO cho biết giá gốc chưa gồm VAT 5% và phí thoát nước."
+          "text": "Hóa đơn nước TP HCM cộng VAT 5% vào tiền nước. Hóa đơn cũng cộng phí thoát nước và xử lý nước thải bằng 30% giá nước trước VAT, và phí này chịu VAT 10% từ ngày 1 tháng 1 năm 2027. Trang biểu giá của SAWACO cho biết giá gốc chưa gồm VAT 5% và phí thoát nước."
         },
         {
           "type": "ul",
           "items": [
-            "**Phí thoát nước và xử lý nước thải (giá dịch vụ thoát nước và xử lý nước thải)**: 30% giá nước. Quyết định 17/2021/QĐ-UBND ngày 1 tháng 6 năm 2021 tăng dần lên 30% vào năm 2025. Theo [Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html) (ngày 12 tháng 6 năm 2026), thành phố giữ mức 30% cho năm 2026. Các công ty nước thu khoản này thay mặt thành phố qua hóa đơn nước.",
+            "**Phí thoát nước và xử lý nước thải (giá dịch vụ thoát nước và xử lý nước thải)**: 30% giá nước. Quyết định 17/2021/QĐ-UBND ngày 1 tháng 6 năm 2021 tăng dần lên 30% vào năm 2025, và thành phố giữ mức đó cho năm 2026, theo [Tuổi Trẻ/PLO](https://tuoitre.vn/plo/tiep-tuc-thu-ho-gia-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-theo-quy-dinh-post912144.html) (ngày 12 tháng 6 năm 2026). [Thông báo năm 2027](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf) vẫn thu 30%. Các công ty nước thu khoản này thay mặt thành phố qua hóa đơn nước.",
             "**VAT trên tiền nước**: 5%, theo [SAWACO](https://cskh.sawaco.com.vn/ho_tro/hoi_dap).",
-            "**VAT trên phí thoát nước**: 8%. [Thông báo năm 2026 của SAWACO](https://cskh.sawaco.com.vn/News/Content?contentId=55uEdT5UBKI%3D&branchCode=KtSzxj0rfxc%3D) nêu Decree 174/2025/ND-CP làm căn cứ pháp lý cho mức 8%."
+            "**VAT trên phí thoát nước**: 10% từ ngày 1 tháng 1 năm 2027, thay cho 8%. [Thông báo thuế VAT của Cấp nước Bến Thành](https://benthanh.sawaco.com.vn/dich-vu-khach-hang/khach-hang-can-biet/thong-bao-ap-dung-muc-thue-suat-gia-tri-gia-tang-tien-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-tren-hoa-don-tien-nuoc-nam-2027.html) ngày 29 tháng 12 năm 2026 cho biết đợt giảm thuế tạm thời theo Nghị định 174/2025/NĐ-CP đã kết thúc vào ngày 31 tháng 12 năm 2026."
           ]
         },
         {
           "type": "callout",
           "tone": "note",
           "title": "Giá cho mục đích kinh doanh",
-          "text": "Nước dùng cho kinh doanh được tính theo mức khác. Theo [SGGP](https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html) (tháng 3 năm 2025), giá kinh doanh và dịch vụ là {{vnd:21300}} mỗi m³ trước VAT 5%, và áp dụng cho phần dùng vượt định mức sinh hoạt tại nhà vừa là cơ sở kinh doanh. Chủ nhà có đồng hồ kinh doanh trả tiền nước cao hơn, nhưng quy định về người thuê dưới đây vẫn quyết định giá cho nước chủ nhà cấp cho người thuê."
+          "text": "Nước dùng cho kinh doanh được tính theo mức khác. [Thông báo năm 2027](https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf) ghi giá kinh doanh và dịch vụ là {{vnd:21300}} mỗi m³ trước VAT 5%. Theo [SGGP](https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html) (tháng 3 năm 2025), giá này áp dụng cho phần dùng vượt định mức sinh hoạt tại nhà vừa là cơ sở kinh doanh. Chủ nhà có đồng hồ kinh doanh trả tiền nước cao hơn, nhưng quy định về người thuê dưới đây vẫn quyết định giá cho nước chủ nhà cấp cho người thuê."
         }
       ]
     },
@@ -107,11 +107,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hai người cùng đăng ký tại đồng hồ và dùng 10 m³ trong một tháng trả khoảng {{vnd:109096}} theo giá SAWACO 2026. Định mức bậc một của họ là 8 m³ (mỗi người 4 m³), bậc hai bao phủ 4 m³ tiếp theo, và phần trên 12 m³ rơi vào bậc ba."
+          "text": "Hai người cùng đăng ký tại đồng hồ và dùng 10 m³ trong một tháng trả {{vnd:109572}} theo giá SAWACO 2027. Định mức bậc một của họ là 8 m³ (mỗi người 4 m³), bậc hai bao phủ 4 m³ tiếp theo, và phần trên 12 m³ rơi vào bậc ba."
         },
         {
           "type": "table",
-          "caption": "Hóa đơn mẫu: hai người đã đăng ký, dùng 10 m³ trong một tháng, theo giá SAWACO 2026 (eno.vn tính, ngày 9 tháng 12 năm 2026).",
+          "caption": "Hóa đơn mẫu: hai người đã đăng ký, dùng 10 m³ trong một tháng, theo giá SAWACO 2027 (eno.vn tính, giá tra cứu ngày 31 tháng 12 năm 2026).",
           "headers": [
             "Khoản mục",
             "Cách tính",
@@ -145,19 +145,19 @@
             ],
             [
               "VAT trên phí thoát nước",
-              "8% của {{vnd:23820}}",
-              "khoảng {{vnd:1906}}"
+              "10% của {{vnd:23820}}",
+              "{{vnd:2382}}"
             ],
             [
               "Tổng cộng",
               "Tạm tính tiền nước + VAT trên tiền nước + phí thoát nước + VAT trên phí thoát nước",
-              "khoảng {{vnd:109096}}"
+              "{{vnd:109572}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Hai người này sẽ trả nhiều hơn nhiều nếu không ai đăng ký tại đồng hồ. Khi không có định mức, 8 m³ đầu tiên sẽ không được tính theo giá thấp nhất. Dùng nhiều hơn cũng làm chi phí tăng nhanh: mỗi m³ trên 12 m³ tốn khoảng {{vnd:19786}} tổng cộng, so với khoảng {{vnd:9206}} ở bậc đầu."
+          "text": "Hai người này sẽ trả nhiều hơn nhiều nếu không ai đăng ký tại đồng hồ. Khi không có định mức, 8 m³ đầu tiên sẽ không được tính theo giá thấp nhất. Dùng nhiều hơn cũng làm chi phí tăng nhanh: mỗi m³ trên 12 m³ tốn {{vnd:19872}} tổng cộng, so với {{vnd:9246}} ở bậc đầu."
         },
         {
           "type": "p",
@@ -255,19 +255,19 @@
   "faqs": [
     {
       "q": "Giá nước mỗi m3 ở TP HCM là bao nhiêu?",
-      "a": "Nước ở TP HCM được tính theo ba bậc cho mỗi người mỗi tháng: đến 4 m³, từ 4 đến 6 m³, và trên 6 m³. Theo SAWACO, các bậc này không đổi từ 1 tháng 1 đến 31 tháng 12 năm 2026. Mỗi m³ còn chịu VAT 5% và phí thoát nước bằng 30% giá nước, phí này chịu VAT 8%. Giá từng m³ có trong bảng ở trên."
+      "a": "Nước ở TP HCM được tính theo ba bậc cho mỗi người mỗi tháng: đến 4 m³, từ 4 đến 6 m³, và trên 6 m³. Theo Cấp nước Bến Thành thuộc SAWACO, giá không đổi từ 1 tháng 1 đến 31 tháng 12 năm 2027. Mỗi m³ còn chịu VAT 5% và phí thoát nước bằng 30% giá nước, phí này chịu VAT 10%. Giá từng m³ có trong bảng ở trên."
     },
     {
       "q": "Hóa đơn nước ở TP HCM cho 2 người mỗi tháng là bao nhiêu?",
-      "a": "Hóa đơn nước ở TP HCM cho hai người đã đăng ký dùng 10 m³ mỗi tháng khoảng bằng tổng số trong hóa đơn mẫu ở trên, theo giá SAWACO 2026. 8 m³ đầu thuộc bậc rẻ nhất, vì mỗi người có định mức 4 m³. 2 m³ tiếp theo thuộc bậc hai. Tổng gồm VAT 5%, phí thoát nước 30% và VAT 8% trên phí đó."
+      "a": "Hóa đơn nước ở TP HCM cho hai người đã đăng ký dùng 10 m³ mỗi tháng khoảng bằng tổng số trong hóa đơn mẫu ở trên, theo giá SAWACO 2027. 8 m³ đầu thuộc bậc rẻ nhất, vì mỗi người có định mức 4 m³. 2 m³ tiếp theo thuộc bậc hai. Tổng gồm VAT 5%, phí thoát nước 30% và VAT 10% trên phí đó."
     },
     {
       "q": "Tôi thuê phòng ở Saigon và chủ nhà thu phí nước cố định theo đầu người. Có được không?",
       "a": "Phí nước cố định theo đầu người khá phổ biến trong hợp đồng thuê ở Saigon, và Thông tư 145/2025/TT-BTC không quy định chủ nhà phải chia hóa đơn giữa người thuê thế nào. Theo Điều 7(2) của thông tư, nước chủ nhà mua cho người thuê được tính theo bậc sinh hoạt, cứ bốn người thuê là một hộ. Hãy so sánh phí cố định với giá theo bậc tổng của SAWACO và yêu cầu xem hóa đơn công ty nước."
     },
     {
-      "q": "Phí thoát nước trên hóa đơn nước TP HCM năm 2026 vẫn là 30% chứ?",
-      "a": "Đúng vậy. Phí thoát nước và xử lý nước thải trên hóa đơn nước TP HCM năm 2026 bằng 30% giá nước trước VAT. Tuổi Trẻ/PLO đưa tin vào tháng 6 năm 2026 rằng thành phố giữ mức năm 2025 theo Quyết định 17/2021/QĐ-UBND. Các công ty nước như thành viên của SAWACO thu khoản này thay thành phố, và VAT 8% được cộng thêm vào."
+      "q": "Phí thoát nước trên hóa đơn nước TP HCM năm 2027 vẫn là 30% chứ?",
+      "a": "Đúng vậy. Phí thoát nước và xử lý nước thải trên hóa đơn nước TP HCM bằng 30% giá nước trước VAT, theo thông báo năm 2027 của Cấp nước Bến Thành. Mức này được quy định theo Quyết định 17/2021/QĐ-UBND. Các công ty nước như thành viên của SAWACO thu khoản này thay thành phố, và VAT 10% được cộng thêm từ ngày 1 tháng 1 năm 2027."
     },
     {
       "q": "Người nước ngoài có phải trả giá nước cao hơn ở TP HCM không?",
@@ -278,8 +278,8 @@
       "a": "Hóa đơn nước tăng gấp đôi ở căn hộ tại Quận 7, hoặc bất kỳ nơi nào ở TP HCM, thường có nghĩa là không ai đăng ký tại đồng hồ. Khi không có người đã đăng ký, định mức có thể giảm xuống 0 m³ và toàn bộ nước bị tính theo bậc cao hơn. Hãy hỏi chủ nhà xem bạn đã được khai báo nơi ở chưa, và yêu cầu công ty nước ghi trên hóa đơn đăng ký định mức cho đồng hồ đó."
     },
     {
-      "q": "Giá nước máy ở TP HCM có tăng vào năm 2027 không?",
-      "a": "Tính đến ngày 9 tháng 12 năm 2026, chưa có giá nước máy nào cho năm 2027 được công bố cho TP HCM. Thông báo của SAWACO chỉ áp dụng từ 1 tháng 1 đến 31 tháng 12 năm 2026 và giữ giá năm 2025. Giá sinh hoạt vẫn dựa trên Quyết định 25/2019/QĐ-UBND. Hãy kiểm tra trang chăm sóc khách hàng của SAWACO vào cuối tháng 12, khi thông báo cho năm sau thường được đăng."
+      "q": "Giá nước máy ở TP HCM có tăng trong năm 2027 không?",
+      "a": "Giá nước sinh hoạt không tăng. Thông báo năm 2027 của Cấp nước Bến Thành, đề ngày 29 tháng 12 năm 2026, giữ mức 6.700 đồng, 12.900 đồng và 14.400 đồng mỗi m³ theo Quyết định 25/2019/QĐ-UBND. Tổng hóa đơn tăng nhẹ vì VAT trên phí thoát nước tăng từ 8% lên 10% vào ngày 1 tháng 1 năm 2027. Ở bậc đầu tiên, giá tổng nay là 9.246 đồng mỗi m³."
     }
   ],
   "sources": [
@@ -307,6 +307,16 @@
       "title": "Đơn giá nước sinh hoạt: Hộ gia đình tính theo định mức",
       "publisher": "Sài Gòn Giải Phóng",
       "url": "https://www.sggp.org.vn/don-gia-nuoc-sinh-hoat-ho-gia-dinh-tinh-theo-dinh-muc-post787873.html"
+    },
+    {
+      "title": "Thông báo đơn giá nước sạch, dịch vụ thoát nước và xử lý nước thải từ ngày 01/01/2027 đến 31/12/2027",
+      "publisher": "SAWACO (Công ty Cổ phần Cấp nước Bến Thành)",
+      "url": "https://benthanh.sawaco.com.vn/images/2026/th_ng_b_o_gi_n_c_2027_-_signed_5_.pdf"
+    },
+    {
+      "title": "Thông báo áp dụng mức thuế suất giá trị gia tăng tiền dịch vụ thoát nước và xử lý nước thải trên hóa đơn tiền nước năm 2027",
+      "publisher": "SAWACO (Công ty Cổ phần Cấp nước Bến Thành)",
+      "url": "https://benthanh.sawaco.com.vn/dich-vu-khach-hang/khach-hang-can-biet/thong-bao-ap-dung-muc-thue-suat-gia-tri-gia-tang-tien-dich-vu-thoat-nuoc-va-xu-ly-nuoc-thai-tren-hoa-don-tien-nuoc-nam-2027.html"
     }
   ],
   "related": [
@@ -314,14 +324,14 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-09",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "eb998af8806c388c6396972b50362f9ab1a8e8db8c1d6ef32c92a569845f1cca",
       "w": 1672,
       "h": 941,
       "alt": "Một giọt nước lớn nối với vòi nước phía trên ba khối đầy nước đang dâng lên trong khu phố nhiều cây xanh.",
-      "caption": "Giá nước sinh hoạt tại TP HCM năm 2026."
+      "caption": "Giá nước sinh hoạt tại TP HCM năm 2027."
     },
     "figures": [
       {

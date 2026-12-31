@@ -1,7 +1,7 @@
 {
- "source": "81fee2224d12e320",
+ "source": "c0021b1babe59c3a",
  "strings": {
-  "An Khánh Travel car rental: prices, deposit, drivers (2026)": "An Khánh Travel ကားငှား: ဈေး၊ စပေါ်၊ ယာဉ်မောင်း (2026)",
+  "An Khánh Travel car rental: prices, deposit, drivers (2027)": "An Khánh Travel ကားငှား: ဈေး၊ စပေါ်၊ ယာဉ်မောင်း (2027)",
   "An Khánh Travel's day rates for 17 self-drive cars in Ho Chi Minh City, the deposit, late fees, licence rules, and what it leaves out about cars with a driver.": "Ho Chi Minh City ရှိ An Khánh Travel ၏ ကိုယ်တိုင်မောင်းကား 17 စီး တစ်ရက်ဈေး၊ စပေါ်၊ နောက်ကျကြေး၊ လိုင်စင်စည်းမျဉ်း၊ ယာဉ်မောင်းပါကားအကြောင်း မဖော်ပြချက်များ။",
   "An Khánh Travel car rental in Ho Chi Minh City: prices, cars with a driver and terms": "Ho Chi Minh City ရှိ An Khánh Travel ကားငှားရမ်းခြင်း: ဈေးနှုန်း၊ ယာဉ်မောင်းပါကားနှင့် စည်းကမ်းချက်များ",
   "Car rental": "ကားငှားရမ်းခြင်း",
@@ -52,7 +52,7 @@
   "Can you hire a car with a driver?": "ယာဉ်မောင်းပါကား ငှားလို့ရသလား။",
   "Yes, but only by asking for a quote. An Khánh Travel's [page on cars with a driver](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) promises a clean car, door-to-door pick-up and careful driving, and gives no price or limits as of December 2026. The rates in the table above do not include a driver.": "ရသည်၊ သို့သော် ဈေးမေးမှသာ ရသည်။ An Khánh Travel ၏ [ယာဉ်မောင်းပါကား စာမျက်နှာ](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) တွင် သန့်ရှင်းသောကား၊ အိမ်တံခါးဝအရောက် အကြိုအပို့နှင့် ဂရုတစိုက်မောင်းနှင်မှုကို ကတိပေးထားသော်လည်း 2026 ခုနှစ် ဒီဇင်ဘာလအထိ ဈေးနှုန်း သို့မဟုတ် ကန့်သတ်ချက် ဖော်ပြမထားပါ။ အထက်ပါဇယားရှိ ဈေးနှုန်းများတွင် ယာဉ်မောင်းခ မပါဝင်ပါ။",
   "For a yardstick, another company in the city publishes its rates. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) lists these for a full day of 10 hours and 100 km, as of December 2026:": "နှိုင်းယှဉ်ရန်အတွက် မြို့တွင်းရှိ အခြားကုမ္ပဏီတစ်ခုက ဈေးနှုန်း ထုတ်ပြန်ထားသည်။ [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) သည် 10 နာရီနှင့် 100 km ပါသော တစ်နေ့လုံးငှားရမ်းခကို 2026 ခုနှစ် ဒီဇင်ဘာလတွင် အောက်ပါအတိုင်း ဖော်ပြထားသည်-",
-  "Saigon Car's published full-day rates with a driver, December 2026, before 8% VAT. These are not An Khánh Travel's prices.": "Saigon Car ထုတ်ပြန်ထားသော ယာဉ်မောင်းပါ တစ်နေ့လုံးဈေး၊ 2026 ခုနှစ် ဒီဇင်ဘာလ၊ 8% VAT မပါ။ An Khánh Travel ၏ ဈေးများ မဟုတ်ပါ။",
+  "Saigon Car's published full-day rates with a driver, December 2026, before 10% VAT, the rate from 1 January 2027. These are not An Khánh Travel's prices.": "Saigon Car ထုတ်ပြန်ထားသော ယာဉ်မောင်းပါ တစ်နေ့လုံးဈေး၊ 2026 ခုနှစ် ဒီဇင်ဘာလ၊ 10% VAT (2027 ခုနှစ် ဇန်နဝါရီ 1 ရက်မှစသော နှုန်း) မပါ။ An Khánh Travel ၏ ဈေးများ မဟုတ်ပါ။",
   "Vehicle": "ယာဉ်",
   "Passengers": "စီးနင်းသူ",
   "Full day": "တစ်နေ့လုံး",

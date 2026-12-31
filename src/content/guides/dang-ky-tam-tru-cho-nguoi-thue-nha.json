@@ -1,14 +1,14 @@
 {
   "slug": "dang-ky-tam-tru-cho-nguoi-thue-nha",
   "title": "Đăng ký tạm trú cho người thuê nhà ở Việt Nam",
-  "description": "Cách đăng ký tạm trú cho người thuê nhà trên VNeID hoặc cổng quốc gia: giấy tờ, chủ nhà đồng ý, lệ phí sau ngày 31 tháng 12 năm 2026, gia hạn và mức phạt.",
+  "description": "Cách đăng ký tạm trú cho người thuê nhà trên VNeID hoặc cổng quốc gia: giấy tờ, chủ nhà đồng ý, lệ phí năm 2027, gia hạn và mức phạt.",
   "h1": "Cách đăng ký tạm trú khi bạn thuê nhà ở Việt Nam",
   "eyebrow": "Thuê nhà và giấy tờ",
   "intro": "Công dân Việt Nam thuê nhà ngoài xã, phường nơi đăng ký hộ khẩu từ 30 ngày trở lên phải đăng ký tạm trú, trực tuyến hoặc tại công an cấp xã. Theo Law on Residence, công an có 3 ngày làm việc để giải quyết. Bạn cần tờ khai và giấy tờ chứng minh chỗ ở hợp pháp, thường là hợp đồng thuê nhà, không bắt buộc công chứng. Mỗi lần đăng ký có thời hạn tối đa 2 năm và được gia hạn. Nghĩa vụ đăng ký thuộc về người thuê, nhưng chủ nhà cũng có phần việc của mình.",
   "keyPoints": [
     "**Người thuê là người đăng ký.** Nghĩa vụ này áp dụng khi bạn sống ngoài xã, phường nơi đăng ký hộ khẩu từ 30 ngày trở lên, theo [Điều 27 của Law on Residence](https://english.luatvietnam.vn/law-no-68-2020-qh14-dated-november-13-2020-of-the-national-assembly-on-residence-195560-doc1.html).",
     "**Chỉ cần hợp đồng thông thường có chữ ký.** Giấy tờ thuê nhà dùng để đăng ký tạm trú không cần công chứng hay chứng thực, theo [cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-tai-cong-an-cap-xa-119261025112628378.htm), tính đến tháng 10 năm 2026, trong bài hướng dẫn dẫn Nghị định 58/2026.",
-    "**Chính sách miễn lệ phí thay đổi vào cuối tháng 12.** Mức miễn chung khi nộp hồ sơ trên VNeID áp dụng đến ngày 31 tháng 12 năm 2026, theo [cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-tai-cong-an-cap-xa-119261025112628378.htm). Một chính sách miễn hẹp hơn áp dụng đến ngày 28 tháng 2 năm 2027.",
+    "**Chính sách miễn lệ phí chung đã kết thúc.** Mức miễn chung khi nộp hồ sơ trên VNeID đã áp dụng đến ngày 31 tháng 12 năm 2026, theo [cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-tai-cong-an-cap-xa-119261025112628378.htm). Một chính sách miễn hẹp hơn áp dụng đến ngày 28 tháng 2 năm 2027.",
     "**Gia hạn trong 15 ngày cuối** của thời hạn đã đăng ký, theo [Điều 28](https://luatvietnam.vn/linh-vuc-khac/huong-dan-dang-ky-tam-tru-online-cho-nguoi-thue-tro-tren-vneid-883-113527-article.html).",
     "**Không đăng ký** có thể bị phạt cảnh cáo hoặc phạt tiền {{vnd:500000-1000000}} theo Nghị định 282/2025, có hiệu lực từ ngày 15 tháng 12 năm 2025, theo [cổng thông tin chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/muc-phat-hanh-vi-khong-thuc-hien-dung-quy-dinh-cua-phap-luat-ve-dang-ky-tam-tru-119251104164040733.htm)."
   ],
@@ -297,7 +297,7 @@
               "[VTV, tháng 4 năm 2026](https://vtv.vn/dang-ky-tam-tru-2026-quy-trinh-ho-so-va-le-phi-can-biet-100260415153707759.htm)"
             ],
             [
-              "Trên VNeID, từ ngày 1 tháng 4 đến ngày 31 tháng 12 năm 2026",
+              "Trên VNeID, từ ngày 1 tháng 4 đến ngày 31 tháng 12 năm 2026 (đã kết thúc)",
               "Không thu lệ phí",
               "[Cổng thông tin chính sách của Chính phủ, tháng 10 năm 2026](https://xaydungchinhsach.chinhphu.vn/huong-dan-thu-tuc-dang-ky-tam-tru-tai-cong-an-cap-xa-119261025112628378.htm)"
             ],
@@ -314,7 +314,7 @@
         },
         {
           "type": "p",
-          "text": "Hướng dẫn tháng 10 năm 2026 của LuatVietnam nêu mức lệ phí trực tuyến thông thường và chỉ nhắc đến chính sách miễn kèm năm mục, nên hãy kiểm tra số tiền trên màn hình trước khi nộp. Chúng tôi không tìm thấy thông tin nào về việc kéo dài chính sách miễn chung trên VNeID sau ngày 31 tháng 12 năm 2026."
+          "text": "Hướng dẫn tháng 10 năm 2026 của LuatVietnam nêu mức lệ phí trực tuyến thông thường và chỉ nhắc đến chính sách miễn kèm năm mục, nên hãy kiểm tra số tiền trên màn hình trước khi nộp. Tính đến ngày 31 tháng 12 năm 2026, chúng tôi không tìm thấy thông tin nào về việc kéo dài chính sách miễn chung trên VNeID."
         }
       ]
     },
@@ -493,7 +493,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "ba9487ced516dd28f58e227f0fcd750232a57214124cf3c927c584bf66a1f382",

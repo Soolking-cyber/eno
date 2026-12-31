@@ -6,7 +6,7 @@
   "eyebrow": "Xe máy điện",
   "intro": "Bảng giá xe máy điện VinFast có 20 mục, áp dụng từ ngày 2 tháng 12 năm 2026 theo Báo Quốc tế; bảy mục có thể mua không kèm pin, giúp giảm giá mua từ 16% đến 31%. Khi đó, bạn trả phí thuê pin hằng tháng. Theo các mức giá chúng tôi đã kiểm tra, mua Evo Grand mới bắt đầu lợi hơn thuê tại Hà Nội vào khoảng tháng thứ sáu, chưa tính tiền bán lại. Các mẫu giới hạn ở 50 km/h và 4 kW không cần bằng lái.",
   "keyPoints": [
-    "Giá trải từ {{vnd:9600000}} cho Amio hoặc Amio S đến {{vnd:65900000}} cho Rasad, đã gồm pin và 8% VAT, theo [Báo Quốc tế](https://baoquocte.vn/vinfast-cap-nhat-gia-ban-moi-cho-loat-xe-may-dien-trong-thang-12-2026-476417.html), tính đến tháng 12 năm 2026.",
+    "Giá trải từ {{vnd:9600000}} cho Amio hoặc Amio S đến {{vnd:65900000}} cho Rasad, đã gồm pin và 8% VAT, theo [Báo Quốc tế](https://baoquocte.vn/vinfast-cap-nhat-gia-ban-moi-cho-loat-xe-may-dien-trong-thang-12-2026-476417.html), tính đến tháng 12 năm 2026. VAT là [10% từ ngày 1 tháng 1 năm 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html), và đến ngày 31 tháng 12 năm 2026 VinFast chưa công bố bảng giá 2027.",
     "Thuê pin tốn {{vnd:175000}} mỗi tháng cho một pin hoặc {{vnd:300000}} cho hai pin, theo đại lý [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien), xem ngày 26 tháng 12 năm 2026.",
     "Với mức phí đó, mua pin mất khoảng 26 đến 33 tháng để hoàn vốn, nhưng [V-Green](https://vgreen.net/vi/san-pham-dich-vu) yêu cầu phải có hợp đồng thuê pin mới được dùng tủ đổi pin.",
     "Evo Lite, Evo Grand Lite, Flazz, Flazz Max, ZGoo và các mẫu Amio được bán với tốc độ dưới mốc 50 km/h. Evo, Feliz II, Kyo, Viper, Kinet, Sadie và Rasad cần bằng lái.",
@@ -23,7 +23,7 @@
         },
         {
           "type": "p",
-          "text": "VinFast công bố các con số này trong [thông báo giá tháng 12 năm 2026](https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026). Trang đó từ chối trình đọc của chúng tôi vào ngày 26 tháng 12 năm 2026, nên giá dưới đây lấy từ bản đăng lại bảng giá của Báo Quốc tế. Giá đã gồm 8% VAT và chưa gồm phụ kiện."
+          "text": "VinFast công bố các con số này trong [thông báo giá tháng 12 năm 2026](https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026). Chúng tôi đọc trang đó ngày 31 tháng 12 năm 2026, và giá trên trang khớp với bản đăng lại của Báo Quốc tế được dùng bên dưới. Giá đã gồm 8% VAT và chưa gồm phụ kiện."
         },
         {
           "type": "table",
@@ -187,7 +187,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Kiểm tra xem giá tháng 12 còn áp dụng không",
-          "text": "Dân trí cho biết đợt giảm giá gắn với chương trình khuyến mãi kết thúc ngày 19 tháng 12 năm 2026. Sau ngày đó, [Ngôi Sao](https://ngoisao.vn/cong-nghe/di-gi/bang-gia-xe-may-dien-vinfast-cuoi-thang-12-2026-giam-gia-loat-xe-may-dien-muc-cao-nhat-len-den-13-trieu-dong-d497991.html) (ngày 22 tháng 12) vẫn đăng mức giá thấp hơn, và [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien) vẫn hiển thị phần lớn các mức giá này vào ngày 26 tháng 12. Chúng tôi không tìm thấy thông báo gia hạn nào của VinFast, vì vậy hãy xin báo giá có ghi ngày."
+          "text": "Dân trí cho biết đợt giảm giá gắn với chương trình khuyến mãi kết thúc ngày 19 tháng 12 năm 2026. Sau ngày đó, [Ngôi Sao](https://ngoisao.vn/cong-nghe/di-gi/bang-gia-xe-may-dien-vinfast-cuoi-thang-12-2026-giam-gia-loat-xe-may-dien-muc-cao-nhat-len-den-13-trieu-dong-d497991.html) (ngày 22 tháng 12) vẫn đăng mức giá thấp hơn, và [VinFast Hùng Sơn](https://www.vinfasthungson.com/collections/xe-may-dien) vẫn hiển thị phần lớn các mức giá này vào ngày 26 tháng 12. [Thông báo giá của VinFast](https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026) ngày 31 tháng 12 vẫn hiển thị các mức giá trong bảng, đã gồm 8% VAT, trong khi mức thuế là [10% từ ngày 1 tháng 1 năm 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html). Nếu giá trước thuế không đổi, Sadie sẽ khoảng {{vnd:52860000}} và Rasad khoảng {{vnd:67120000}}, theo ước tính của [Tiền Phong](https://tienphong.vn/loat-chinh-sach-thue-uu-dai-oto-xe-may-sap-thay-doi-tu-ngay-112027-post1907905.tpo) ngày 31 tháng 12 năm 2026. Hãy xin báo giá có ghi ngày."
         }
       ]
     },
@@ -373,7 +373,7 @@
         },
         {
           "type": "table",
-          "caption": "Chúng tôi tính từ các mức giá ở trên. Chi phí mua gồm lệ phí trước bạ 2% và biển số, chưa gồm bảo hiểm, tiền điện hay giá trị bán lại.",
+          "caption": "Chúng tôi tính từ các mức giá ở trên, với giá xe tháng 12 năm 2026 đã gồm 8% VAT. Chi phí mua gồm lệ phí trước bạ 2% và biển số, chưa gồm bảo hiểm, tiền điện hay giá trị bán lại.",
           "headers": [
             "Thời gian sử dụng",
             "Thuê Evo Grand (xe đời 2023–2025, Hà Nội)",
@@ -530,6 +530,21 @@
       "title": "Thuê xe máy điện tại Hồ Chí Minh",
       "publisher": "Izigo",
       "url": "https://izigo.vn/thue-xe-may-dien-tai-ho-chi-minh/"
+    },
+    {
+      "title": "Cập nhật giá bán xe máy điện VinFast áp dụng từ ngày 02/12/2026",
+      "publisher": "VinFast",
+      "url": "https://vinfastauto.com/vn_vi/vinfast-cong-bo-gia-xe-may-dien-thang-12-2026"
+    },
+    {
+      "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
+    },
+    {
+      "title": "Loạt chính sách thuế, ưu đãi ôtô, xe máy sắp thay đổi từ ngày 1/1/2027",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/loat-chinh-sach-thue-uu-dai-oto-xe-may-sap-thay-doi-tu-ngay-112027-post1907905.tpo"
     }
   ],
   "related": [
@@ -537,7 +552,7 @@
     "getting-around-ho-chi-minh-city",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-27",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "1c943122cb286d7d13073fff42413a8727284060bb07ccee951d6672c402e5cc",

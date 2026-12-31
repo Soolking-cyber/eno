@@ -1,7 +1,7 @@
 {
   "slug": "thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm",
-  "title": "Thuê xe ô tô TP. Hồ Chí Minh 2026: tự lái hay có tài xế",
-  "description": "Người nước ngoài thuê ô tô ở TP. Hồ Chí Minh: bằng lái nào hợp lệ, giá theo ngày năm 2026, tiền cọc, đưa đón sân bay, tự lái hay có tài xế.",
+  "title": "Thuê xe ô tô TP. Hồ Chí Minh 2027: tự lái hay có tài xế",
+  "description": "Người nước ngoài thuê ô tô ở TP. Hồ Chí Minh: bằng lái nào hợp lệ, giá theo ngày năm 2027, tiền cọc, đưa đón sân bay, tự lái hay có tài xế.",
   "h1": "Thuê xe ô tô ở TP. Hồ Chí Minh: tự lái hay có tài xế, và mỗi cách thực sự cần gì",
   "eyebrow": "Đi lại",
   "intro": "Người nước ngoài có thể thuê xe ô tô ở TP. Hồ Chí Minh tự lái hoặc có tài xế, nhưng tự lái chỉ hợp pháp khi có bằng lái quốc tế theo Công ước 1968 kèm bằng gốc, hoặc bằng lái Việt Nam. Bằng ASEAN cũng được tính khi ở ngắn ngày, cho các hạng xe ghi trên bằng. Thuê xe có tài xế thì không cần bằng nào, giá thường gồm xăng, phí cầu đường và đỗ xe. Hãng cho thuê tự lái còn giữ tiền cọc có hoàn lại, có nơi giữ vài tuần để kiểm tra phạt nguội.",
@@ -9,7 +9,7 @@
     "Việt Nam chỉ công nhận giấy phép lái xe quốc tế cấp theo **Công ước Viên 1968**. Bạn phải mang theo giấy phép này cùng bằng gốc. Dùng giấy phép quốc tế mà không có bằng gốc bị phạt {{vnd:8000000-10000000}} theo Nghị định 168/2024/NĐ-CP.",
     "Lái ô tô mà không có bất kỳ bằng lái hợp lệ nào bị phạt {{vnd:18000000-20000000}}, và người lái không có bằng đừng mong bảo hiểm nào chi trả.",
     "Tiền cọc thuê xe tự lái chênh lệch nhiều giữa các hãng. [Xe Miền Nam](https://xemiennam.vn/thue-xe-tu-lai/) yêu cầu người nước ngoài cọc 1.000 USD, tính đến tháng 12/2026. Hãy yêu cầu ghi rõ số tiền và ngày hoàn cọc bằng văn bản.",
-    "Thuê xe có tài xế thì xăng, phí cầu đường và đỗ xe thường đã gồm trong giá. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) niêm yết xe sedan một ngày 10 giờ giá {{vnd:1500000}} chưa gồm VAT 8%, tính đến tháng 12/2026.",
+    "Thuê xe có tài xế thì xăng, phí cầu đường và đỗ xe thường đã gồm trong giá. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) niêm yết xe sedan một ngày 10 giờ giá {{vnd:1500000}} chưa gồm VAT 10%, tính đến tháng 12/2026.",
     "Từ Tân Sơn Nhất, đi taxi tính đồng hồ hoặc Grab về Quận 1 tốn khoảng {{vnd:130000-200000}}, theo [Vietnam Airlines](https://www.vietnamairlines.com/es/en/useful-information/travel-guide/airport-ho-chi-minh-to-city), đọc vào tháng 12/2026. Sân bay Long Thành, cách khoảng 40 km, chưa khai thác: đơn vị vận hành đã đề xuất mốc tháng 10/2027 và đang chờ phê duyệt, theo [VnExpress](https://e.vnexpress.net/news/news/traffic/days-before-its-scheduled-opening-vietnam-s-long-thanh-airport-may-be-pushed-back-to-october-2027-5157758.html) vào tháng 12/2026."
   ],
   "sections": [
@@ -184,15 +184,15 @@
     },
     {
       "id": "car-rental-prices-2026",
-      "title": "Giá thuê xe ô tô ở TP. Hồ Chí Minh năm 2026 là bao nhiêu?",
+      "title": "Giá thuê xe ô tô ở TP. Hồ Chí Minh năm 2027 là bao nhiêu?",
       "blocks": [
         {
           "type": "p",
-          "text": "Thuê tự lái có giá từ khoảng {{vnd:500000}} một ngày thường cho xe cỡ rất nhỏ, chưa gồm xăng, phí cầu đường và đỗ xe. Xe có tài xế chạy trọn một ngày trong thành phố có giá từ khoảng {{vnd:1500000}}, đã gồm xăng, phí cầu đường và đỗ xe. Cả hai đều là giá niêm yết chưa gồm VAT 8% của mỗi loại từ một đơn vị, đọc vào tháng 12/2026. Giá tăng vào dịp Tết và ngày lễ, nên hãy xin báo giá bằng văn bản."
+          "text": "Thuê tự lái có giá từ khoảng {{vnd:500000}} một ngày thường cho xe cỡ rất nhỏ, chưa gồm xăng, phí cầu đường và đỗ xe. Xe có tài xế chạy trọn một ngày trong thành phố có giá từ khoảng {{vnd:1500000}}, đã gồm xăng, phí cầu đường và đỗ xe. Cả hai đều là giá niêm yết chưa gồm VAT của mỗi loại từ một đơn vị, đọc vào tháng 12/2026. VAT là [10% từ ngày 1 tháng 1 năm 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html), dù trang của Xe Miền Nam ngày 31 tháng 12 vẫn ghi 8%. Giá tăng vào dịp Tết và ngày lễ, nên hãy xin báo giá bằng văn bản."
         },
         {
           "type": "table",
-          "caption": "Giá thuê xe tự lái theo ngày ở TP. Hồ Chí Minh, chưa gồm VAT 8%, theo [Xe Miền Nam](https://xemiennam.vn/thue-xe-tu-lai/), tính đến tháng 12/2026",
+          "caption": "Giá thuê xe tự lái theo ngày ở TP. Hồ Chí Minh, chưa gồm VAT, theo [Xe Miền Nam](https://xemiennam.vn/thue-xe-tu-lai/), tính đến tháng 12/2026",
           "headers": [
             "Xe",
             "Phân hạng niêm yết",
@@ -240,7 +240,7 @@
         },
         {
           "type": "p",
-          "text": "Xe Miền Nam gọi đây là giá tham khảo, vì vậy hãy xác nhận giá cho đúng ngày bạn thuê. Tính đến tháng 12/2026, hãng cộng thêm VAT 8% khi xuất hóa đơn, và người thuê trả tiền xăng, phí cầu đường và đỗ xe. Trang của hãng không nêu giới hạn số km mỗi ngày, nên hãy yêu cầu ghi rõ điều này bằng văn bản."
+          "text": "Xe Miền Nam gọi đây là giá tham khảo, vì vậy hãy xác nhận giá cho đúng ngày bạn thuê. Trang của hãng, đăng tháng 12/2026, ghi cộng thêm VAT 8% khi xuất hóa đơn, nhưng mức thuế là [10% từ ngày 1 tháng 1 năm 2027](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html). Người thuê trả tiền xăng, phí cầu đường và đỗ xe. Trang của hãng không nêu giới hạn số km mỗi ngày, nên hãy yêu cầu ghi rõ điều này bằng văn bản."
         },
         {
           "type": "p",
@@ -248,7 +248,7 @@
         },
         {
           "type": "table",
-          "caption": "Xe có tài xế ở TP. Hồ Chí Minh, giá mỗi xe, chưa gồm VAT 8%, theo trang giá của [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), cập nhật tháng 12/2026",
+          "caption": "Xe có tài xế ở TP. Hồ Chí Minh, giá mỗi xe, chưa gồm VAT 10%, theo trang giá của [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), cập nhật tháng 12/2026",
           "headers": [
             "Loại xe",
             "Cả ngày (10 giờ / 100 km)",
@@ -284,7 +284,7 @@
         },
         {
           "type": "p",
-          "text": "Theo [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), tính đến tháng 12/2026, các mức giá đó đã gồm xăng, phí cầu đường, đỗ xe và tài xế. Với chuyến đi nhiều ngày, giá còn gồm cả ăn uống và chỗ ở cho tài xế. Mỗi giờ phát sinh tính {{vnd:100000-300000}} và mỗi km phát sinh tính {{vnd:10000-30000}}, tùy loại xe. Trang này cho biết giá chưa gồm VAT 8%, khoản thuế áp dụng nếu bạn cần hóa đơn."
+          "text": "Theo [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), tính đến tháng 12/2026, các mức giá đó đã gồm xăng, phí cầu đường, đỗ xe và tài xế. Với chuyến đi nhiều ngày, giá còn gồm cả ăn uống và chỗ ở cho tài xế. Mỗi giờ phát sinh tính {{vnd:100000-300000}} và mỗi km phát sinh tính {{vnd:10000-30000}}, tùy loại xe. Trang này cho biết giá chưa gồm VAT 10%, khoản thuế áp dụng nếu bạn cần hóa đơn."
         },
         {
           "type": "p",
@@ -392,7 +392,7 @@
             ],
             [
               "Xe có tài xế đặt trước (Saigon Car)",
-              "{{vnd:300000-1000000}} chưa gồm VAT 8%",
+              "{{vnd:300000-1000000}} chưa gồm VAT 10%",
               "Giá cố định; sedan {{vnd:300000}}, SUV hoặc MPV 7 chỗ {{vnd:400000}}, Kia Sedona {{vnd:800000}}, Kia Carnival hoặc xe 16 chỗ {{vnd:1000000}}"
             ]
           ]
@@ -469,8 +469,8 @@
       "a": "Người nước ngoài có thể thuê ô tô ở TP. Hồ Chí Minh có tài xế hoặc tự lái. Đi xe có tài xế thì hành khách không cần bằng. Muốn tự lái, bạn cần giấy phép lái xe quốc tế theo Công ước Viên 1968 kèm bằng gốc, bằng lái Việt Nam, hoặc bằng của một nước ASEAN cho các hạng xe ghi trên bằng (chỉ khi ở ngắn ngày). Hãng cho thuê tự lái còn thu tiền cọc có hoàn lại. Rocket Car Rentals khuyên nên có bằng Việt Nam nếu ở hơn ba tháng."
     },
     {
-      "q": "Giá thuê xe ô tô ở TP. Hồ Chí Minh năm 2026 là bao nhiêu?",
-      "a": "Giá thuê xe ô tô ở TP. Hồ Chí Minh năm 2026 rẻ nhất là khi tự lái xe cỡ rất nhỏ vào ngày thường, theo bảng giá của Xe Miền Nam tính đến tháng 12/2026. Xe có tài xế của Saigon Car đắt hơn mỗi ngày, nhưng giá đã gồm xăng, phí cầu đường và đỗ xe cho 10 giờ và 100 km. Khi tự lái, bạn tự trả các khoản đó và chịu rủi ro hư hỏng xe. Xem các bảng giá ở trên để biết số liệu tháng 12/2026."
+      "q": "Giá thuê xe ô tô ở TP. Hồ Chí Minh năm 2027 là bao nhiêu?",
+      "a": "Giá thuê xe ô tô ở TP. Hồ Chí Minh năm 2027 rẻ nhất là khi tự lái xe cỡ rất nhỏ vào ngày thường, theo bảng giá của Xe Miền Nam tính đến tháng 12/2026. Xe có tài xế của Saigon Car đắt hơn mỗi ngày, nhưng giá đã gồm xăng, phí cầu đường và đỗ xe cho 10 giờ và 100 km. Khi tự lái, bạn tự trả các khoản đó và chịu rủi ro hư hỏng xe. Xem các bảng giá ở trên để biết số liệu tháng 12/2026."
     },
     {
       "q": "Tiền cọc thuê xe tự lái ở TP. Hồ Chí Minh là bao nhiêu?",
@@ -560,6 +560,11 @@
       "title": "Công an TP.HCM hướng dẫn người dân nộp phạt vi phạm giao thông trực tuyến",
       "publisher": "Tạp chí điện tử Luật sư Việt Nam",
       "url": "https://lsvn.vn/cong-an-tp-hcm-huong-dan-nguoi-dan-nop-phat-vi-pham-giao-thong-truc-tuyen-a160597.html"
+    },
+    {
+      "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
     }
   ],
   "related": [
@@ -569,7 +574,7 @@
     "is-ho-chi-minh-city-safe",
     "cost-of-living-in-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-29",
+  "lastChecked": "2026-12-31",
   "images": {
     "hero": {
       "id": "015b98b727740f09a9d17aaa67800625fa60c1e2fbd9b32d9d3336b650b3f012",

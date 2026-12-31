@@ -1,5 +1,5 @@
 {
- "source": "89e8a942b0baf83a",
+ "source": "3fadbe489c0c9e42",
  "strings": {
   "Vietnam Temple of Literature: Tickets, Hours and Tips": "越南文庙：门票、开放时间与参观贴士",
   "Temple of Literature in Hanoi: official day and night-tour ticket prices, opening hours, the route through its courtyards, dress rules and the quietest times.": "河内文庙：官方日票及夜间游览票价、开放时间、庭院参观路线、着装规定以及人流最少的时段。",
@@ -18,7 +18,7 @@
   "Hanoi, not Ho Chi Minh City": "河内，而非胡志明市",
   "The Temple of Literature is in Hanoi, not Ho Chi Minh City. If you are weighing up the two cities for a longer stay, start with [Vietnam cities compared](/guides/vietnam-cities-compared) or [Hanoi vs Ho Chi Minh City for teachers](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers).": "越南文庙位于河内，而非胡志明市。如果您正在比较这两座城市，考虑较长时间的生活或工作，可以先阅读[越南城市对比](/guides/vietnam-cities-compared)或[河内与胡志明市：教师视角](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers)。",
   "How much are Temple of Literature tickets?": "文庙门票多少钱？",
-  "A standard day ticket costs {{vnd:70000}} and a priority ticket costs {{vnd:35000}}. Children under 16 get in free. These are the prices on the [official visitor information page](https://vanmieu.gov.vn/introduction/visitor-information) as of November 2026.": "标准日票为{{vnd:70000}}，优先票为{{vnd:35000}}。16岁以下儿童免费。以上为截至2026年11月的[官方参观信息页面](https://vanmieu.gov.vn/introduction/visitor-information)价格。",
+  "A standard day ticket costs {{vnd:70000}} and a priority ticket costs {{vnd:35000}}. Children under 16 get in free. These are the prices on the [official visitor information page](https://vanmieu.gov.vn/introduction/visitor-information), read again on 31 December 2026, and no new price for 2027 had been published. Hanoi waived the standard ticket for one day only, 1 January 2027, according to [VnExpress](https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html).": "标准日票为{{vnd:70000}}，优先票为{{vnd:35000}}。16岁以下儿童免费。以上为[官方参观信息页面](https://vanmieu.gov.vn/introduction/visitor-information)公布的价格，于2026年12月31日再次查阅，当时尚未公布2027年的新价格。据[VnExpress](https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html)报道，河内仅在2027年1月1日这一天免收标准票费用。",
   "Temple of Literature day tickets, from vanmieu.gov.vn, checked 27 November 2026": "文庙日票，来源vanmieu.gov.vn，核查日期2026年11月27日",
   "Ticket": "票种",
   "Price": "价格",
@@ -54,7 +54,7 @@
   "October to April": "10月至次年4月",
   "The most comfortable season; the days around Tet are busy": "最舒适的季节；越南新年（Tết）前后人流较多",
   "Tet closures": "越南新年（Tết）期间闭馆",
-  "Vietnam Tourism says the site closes on some public holidays, including several days around Tet. The official site publishes no holiday calendar. If you plan to go in late January or February, check vanmieu.gov.vn or ask your hotel first.": "越南旅游局称，场地在部分公共假日闭馆，包括越南新年前后的数日。官网未公布假期日历。如果您计划在1月下旬或2月前往，请先查看vanmieu.gov.vn或向酒店咨询。",
+  "Vietnam Tourism says the site closes on some public holidays, including several days around Tet. The official site publishes no holiday calendar. Tết 2027 falls on 6 February. If you plan to go in late January or February, check vanmieu.gov.vn or ask your hotel first.": "越南旅游局称，场地在部分公共假日闭馆，包括越南新年前后的数日。官网未公布假期日历。2027年春节（Tết）为2月6日。如果您计划在1月下旬或2月前往，请先查看vanmieu.gov.vn或向酒店咨询。",
   "What is the Van Mieu night tour and how do you book it?": "文庙夜间游览是什么？如何预订？",
   "The night tour is a separate evening programme with its own ticket. It runs on Wednesday, Saturday and Sunday evenings and includes a 3D projection-mapping show called \"Tinh hoa đạo học\". The Vietnamese pages of the official site give the hours as 18:30 to 22:00, while the English home page says 18:00 to 22:00. Confirm the show time when you book.": "夜间游览是独立的晚间节目，需单独购票。它于每周三、周六和周日晚上举行，包括名为“Tinh hoa đạo học”的3D投影映射表演。官网越南语页面将时间写为18:30至22:00，而英文首页写为18:00至22:00。预订时请确认演出时间。",
   "The [official night tour page](https://vanmieu.gov.vn/experience/night-tour) lists more than the show: meeting a calligrapher, the doctoral stele of 1484, and printing a Khuê Văn Các woodblock onto dó paper. Ticket types depend on height, not age.": "[官方夜间游览页面](https://vanmieu.gov.vn/experience/night-tour)所列内容不止于演出：还包括与书法家见面、1484年的进士碑，以及在dó纸上印制Khuê Văn Các木版画。票种按身高而非年龄划分。",

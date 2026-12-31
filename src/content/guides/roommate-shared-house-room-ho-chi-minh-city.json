@@ -269,7 +269,7 @@
         },
         {
           "type": "p",
-          "text": "One District 10 room ad on Muaban.net on 26 December 2026 quoted {{vnd:4000}} per kWh. Household electricity has had five price tiers since 1 November 2026 under Decision 2892/QĐ-BCT, and the highest is {{vnd:3844}} per kWh before VAT, according to [Sài Gòn Giải Phóng newspaper](https://sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html) in November 2026. With the 8% VAT charged in December 2026, that is about {{vnd:4152}}; the 8% rate is [due to end on 31 December 2026](https://vov.vn/kinh-te/chinh-sach-giam-2-thue-gia-tri-gia-tang-sap-het-han-post1359820.vov) unless it is extended. If you see a flat rate like that, ask to see the bill: the legal test is whether the landlord charges more than the actual bill."
+          "text": "One District 10 room ad on Muaban.net on 26 December 2026 quoted {{vnd:4000}} per kWh. Household electricity has had five price tiers since 1 November 2026 under Decision 2892/QĐ-BCT, and the highest is {{vnd:3844}} per kWh before VAT, according to [Sài Gòn Giải Phóng newspaper](https://sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html) in November 2026. With the 10% VAT charged from 1 January 2027, that is about {{vnd:4228}}. [Thanh Niên newspaper](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm) reported in December 2026 that household electricity returns to that rate. If you see a flat rate like that, ask to see the bill: the legal test is whether the landlord charges more than the actual bill."
         }
       ]
     },
@@ -510,6 +510,11 @@
       "title": "Safety on eno.vn",
       "publisher": "eno.vn",
       "url": "https://eno.vn/safety"
+    },
+    {
+      "title": "Hết giảm thuế GTGT, giá hàng hóa tết áp lực tăng",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [

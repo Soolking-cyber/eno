@@ -1,11 +1,11 @@
 {
- "source": "e39717e2bc970557",
+ "source": "2746c5a3443518ce",
  "strings": {
-  "How to book a cleaning service in Ho Chi Minh City (2026)": "胡志明市如何预约清洁服务（2026）",
+  "How to book a cleaning service in Ho Chi Minh City (2027)": "胡志明市如何预约清洁服务（2027）",
   "Compare bTaskee, JupViec, UpClean and HCMC Cleaning Service on price, minimum booking, cancellation fees and Tet surcharges, then book in six steps.": "比较bTaskee、JupViec、UpClean和HCMC Cleaning Service的价格、最低起订、取消费用和春节加价，再按六个步骤完成预约。",
   "How to book a cleaning service in Ho Chi Minh City: prices, steps and cancellation terms": "胡志明市如何预约清洁服务：价格、步骤与取消条款",
   "Home services": "家政服务",
-  "To book a cleaning service in Ho Chi Minh City, use an app such as bTaskee for a 2 to 4 hour clean, or message a company such as UpClean for a fixed quote, ideally at least a day ahead. Check three things first: whether supplies are included, when you pay, and what a late cancellation costs. Before Tet, which falls on 6 February 2027, book earlier: UpClean adds 20% to visits from 26 January to 3 February unless the booking is confirmed before 1 January.": "在胡志明市预约清洁服务，2到4小时的保洁可以用bTaskee等应用下单；想要固定报价，可以发消息联系UpClean等公司，最好至少提前一天。先确认三件事：是否包含清洁用品、什么时候付款、临时取消要付多少钱。2027年春节是2月6日，节前要更早预约：UpClean对1月26日至2月3日的上门服务加收20%，除非预约在1月1日之前已确认。",
+  "To book a cleaning service in Ho Chi Minh City, use an app such as bTaskee for a 2 to 4 hour clean, or message a company such as UpClean for a fixed quote, ideally at least a day ahead. Check three things first: whether supplies are included, when you pay, and what a late cancellation costs. Before Tet, which falls on 6 February 2027, book earlier: UpClean adds 20% to visits from 26 January to 3 February unless the booking was confirmed before 1 January.": "在胡志明市预约清洁服务，2到4小时的保洁可以用bTaskee等应用下单；想要固定报价，可以发消息联系UpClean等公司，最好至少提前一天。先确认三件事：是否包含清洁用品、什么时候付款、临时取消要付多少钱。2027年春节是2月6日，节前要更早预约：UpClean对1月26日至2月3日的上门服务加收20%，除非预约在1月1日之前已确认。",
   "The lowest published price we found for a small flat is bTaskee's 2-hour clean at {{vnd:192000}} for about 55 m², according to [bTaskee](https://www.btaskee.com/en/home-cleaning), as of December 2026.": "我们找到的小户型最低公开价格是bTaskee的2小时保洁，约55 m²，价格为{{vnd:192000}}，数据来自[bTaskee](https://www.btaskee.com/en/home-cleaning)，截至2026年12月。",
   "A deep clean of an 80 m² flat is listed at {{vnd:600000}} by [bTaskee](https://btaskee.com/en/deep-cleaning) and works out at {{vnd:1200000}} at [UpClean's](https://upclean.vn/en/pricing) rate per m², as of December 2026.": "80 m²公寓的深度清洁，[bTaskee](https://btaskee.com/en/deep-cleaning)标价{{vnd:600000}}，按[UpClean](https://upclean.vn/en/pricing)的每m²单价计算则为{{vnd:1200000}}，截至2026年12月。",
   "Late cancellation can cost 30% of the booking at [UpClean](https://upclean.vn/en/policies/cancellation-refund) and up to 50% at [HCMC Cleaning Service](https://hcmclean.com/terms), according to their own terms, as of December 2026.": "根据各自的条款，临时取消在[UpClean](https://upclean.vn/en/policies/cancellation-refund)可能要付预约金额的30%，在[HCMC Cleaning Service](https://hcmclean.com/terms)最高可达50%，截至2026年12月。",
@@ -120,7 +120,7 @@
   "Can you hire the same cleaner privately?": "可以私下雇用同一位保洁员吗？",
   "Check the contract first. JupViec's [terms](https://www.jupviec.vn/dieu-khoan-su-dung.html) charge at least {{vnd:10000000}} per cleaner if you hire one directly during the service or within 3 months after it ends. If you want your own regular helper, read [what hiring a housekeeper involves](/guides/hiring-a-housekeeper-in-ho-chi-minh-city).": "先看合同。JupViec的[条款](https://www.jupviec.vn/dieu-khoan-su-dung.html)规定，在服务期间或服务结束后3个月内直接雇用其保洁员，每人至少收取{{vnd:10000000}}。如果您想自己固定请人，请看[雇用家政人员须知](/guides/hiring-a-housekeeper-in-ho-chi-minh-city)。",
   "When should you book a cleaner before Tet 2027?": "2027年春节前应该什么时候预约保洁？",
-  "Book by 31 December 2026 if you want UpClean in the last days before Tet at its normal price. Lunar New Year's Day is Saturday 6 February 2027.": "如果想在春节前最后几天以正常价格预约UpClean，请在2026年12月31日之前（含当日）预约。农历正月初一是2027年2月6日，星期六。",
+  "Book early. UpClean takes pre-Tet bookings until 3 February, and a visit in its last days before Tet costs more unless it was confirmed before 1 January 2027. Lunar New Year's Day is Saturday 6 February 2027.": "请尽早预约。UpClean接受春节前预约的截止日期为2月3日，其节前最后几天的上门服务价格更高，除非预约在2027年1月1日之前已确认。农历正月初一是2027年2月6日，星期六。",
   "**Up to 25 January:** visits are at listed prices.": "**1月25日及之前：**按标价收费。",
   "**26 January to 3 February:** 20% is added to the total, unless the booking was confirmed before 1 January.": "**1月26日至2月3日：**总价加收20%，除非预约在1月1日之前已确认。",
   "**4 to 9 February:** its teams are off.": "**2月4日至9日：**团队放假。",

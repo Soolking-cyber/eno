@@ -1,5 +1,5 @@
 {
- "source": "7e230af9c3ee1812",
+ "source": "6e72095348775895",
  "strings": {
   "Quê Hương car rental in HCMC: prices, terms, self-drive": "השכרת רכב Quê Hương בהו צ'י מין: מחירים ותנאים",
   "Quê Hương Group's self-drive day rates by car, what its listings say about delivery and licences, what to ask before booking, and when to hire a driver instead.": "מחירי ההשכרה היומיים של Quê Hương Group לרכב בנהיגה עצמית, מה נכתב במודעות על מסירה ורישיונות, מה לשאול לפני הזמנה, ומתי כדאי לשכור נהג.",
@@ -42,7 +42,7 @@
   "The listings do not say what the day rate includes. They do not mention fuel, a delivery charge, a daily kilometre limit, insurance or a deposit. Ask the shop about each of these in writing before you agree a price. Then the total you pay is clear before you sign.": "המודעות לא מפרטות מה כלול במחיר היומי. הן אינן מזכירות דלק, תשלום עבור מסירה, הגבלת קילומטרים ליום, ביטוח או פיקדון. שאלו את החנות על כל אחד מאלה בכתב לפני שמסכימים על מחיר. כך הסכום הכולל שתשלמו יהיה ברור לפני החתימה.",
   "Self-drive or with a driver: which should you choose?": "נהיגה עצמית או עם נהג: מה כדאי לבחור?",
   "Choose self-drive with Quê Hương only if you hold a licence that is valid in Vietnam and are happy to drive in the city's traffic. If not, hire a car with a driver. Quê Hương Group's eno.vn listings are all for self-drive cars, and none of them gives a price for a driver. If you want a driver, ask the shop in chat whether it can arrange one and what it would cost.": "בחרו בנהיגה עצמית עם Quê Hương רק אם יש לכם רישיון תקף בוייטנאם, ואתם מוכנים לנהוג בתנועה של העיר. אחרת, שכרו רכב עם נהג. כל המודעות של Quê Hương Group ב-eno.vn מיועדות לרכבים לנהיגה עצמית, ואף אחת מהן אינה מציגה מחיר לנהג. אם אתם רוצים נהג, שאלו בצ'אט את החנות אם היא יכולה לסדר אחד ומה זה יעלה.",
-  "Here is an example of a with-driver price. According to [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), as of December 2026, a sedan with a driver costs {{vnd:1500000}} for a full day of 10 hours or 100 km. A 7-seat SUV costs {{vnd:1800000}} and a 16-seat van costs {{vnd:2200000}}. These prices do not include 8% VAT. Saigon Car's page says its price includes fuel, tolls, parking and an English-speaking driver. An extra hour costs {{vnd:100000-300000}}, depending on the vehicle.": "הנה דוגמה למחיר עם נהג. לפי [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), נכון לדצמבר 2026, מסדאן עם נהג עולה {{vnd:1500000}} ליום מלא של 10 שעות או 100 ק״מ. רכב SUV עם 7 מושבים עולה {{vnd:1800000}}, וואן עם 16 מושבים עולה {{vnd:2200000}}. המחירים האלה אינם כוללים מע״מ של 8%. בדף של Saigon Car נכתב שהמחיר כולל דלק, אגרות כבישים, חניה ונהג דובר אנגלית. שעה נוספת עולה {{vnd:100000-300000}}, לפי הרכב.",
+  "Here is an example of a with-driver price. According to [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), as of December 2026, a sedan with a driver costs {{vnd:1500000}} for a full day of 10 hours or 100 km. A 7-seat SUV costs {{vnd:1800000}} and a 16-seat van costs {{vnd:2200000}}. These prices do not include VAT: Saigon Car's page, read on 31 December 2026, excludes 10% VAT, the rate from 1 January 2027. Its page says its price includes fuel, tolls, parking and an English-speaking driver. An extra hour costs {{vnd:100000-300000}}, depending on the vehicle.": "הנה דוגמה למחיר עם נהג. לפי [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), נכון לדצמבר 2026, מסדאן עם נהג עולה {{vnd:1500000}} ליום מלא של 10 שעות או 100 ק״מ. רכב SUV עם 7 מושבים עולה {{vnd:1800000}}, וואן עם 16 מושבים עולה {{vnd:2200000}}. המחירים האלה אינם כוללים מע״מ: הדף של Saigon Car, כפי שנקרא ב-31 בדצמבר 2026, אינו כולל מע״מ של 10%, השיעור החל ב-1 בינואר 2027. בדף של Saigon Car נכתב שהמחיר כולל דלק, אגרות כבישים, חניה ונהג דובר אנגלית. שעה נוספת עולה {{vnd:100000-300000}}, לפי הרכב.",
   "Self-drive with Quê Hương or a car with a driver, from the providers' own pages, read 11 December 2026": "נהיגה עצמית עם Quê Hương או רכב עם נהג, מהדפים של הספקים, נכון ל-11 בדצמבר 2026",
   "What you get": "מה מקבלים",
   "Self-drive (Quê Hương Group)": "נהיגה עצמית (Quê Hương Group)",
@@ -102,7 +102,7 @@
   "Self-drive only. Deposit and terms are set by each shop": "רק נהיגה עצמית. הפיקדון והתנאים נקבעים בידי כל חנות",
   "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)": "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)",
   "Car with a driver": "רכב עם נהג",
-  "{{vnd:1500000}} a full day for a sedan, plus 8% VAT": "{{vnd:1500000}} ליום מלא למסדאן, בתוספת 8% מע״מ",
+  "{{vnd:1500000}} a full day for a sedan, plus 10% VAT": "{{vnd:1500000}} ליום מלא למסדאן, בתוספת 10% מע״מ",
   "People without a valid licence, groups, airport runs": "אנשים ללא רישיון תקף, קבוצות, נסיעות משדה התעופה",
   "No self-drive option": "אין אפשרות נהיגה עצמית",
   "[Mioto](https://www.mioto.vn/)": "[Mioto](https://www.mioto.vn/)",

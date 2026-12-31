@@ -1,7 +1,7 @@
 {
- "source": "81fee2224d12e320",
+ "source": "c0021b1babe59c3a",
  "strings": {
-  "An Khánh Travel car rental: prices, deposit, drivers (2026)": "Sewa kereta An Khánh Travel: harga, deposit, pemandu (2026)",
+  "An Khánh Travel car rental: prices, deposit, drivers (2027)": "Sewa kereta An Khánh Travel: harga, deposit, pemandu (2027)",
   "An Khánh Travel's day rates for 17 self-drive cars in Ho Chi Minh City, the deposit, late fees, licence rules, and what it leaves out about cars with a driver.": "Kadar harian An Khánh Travel bagi 17 kereta pandu sendiri di Ho Chi Minh City, deposit, caj lewat, syarat lesen dan maklumat kereta berpemandu yang tiada.",
   "An Khánh Travel car rental in Ho Chi Minh City: prices, cars with a driver and terms": "Sewa kereta An Khánh Travel di Ho Chi Minh City: harga, kereta berpemandu dan syarat",
   "Car rental": "Sewa kereta",
@@ -52,7 +52,7 @@
   "Can you hire a car with a driver?": "Bolehkah anda menyewa kereta berpemandu?",
   "Yes, but only by asking for a quote. An Khánh Travel's [page on cars with a driver](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) promises a clean car, door-to-door pick-up and careful driving, and gives no price or limits as of December 2026. The rates in the table above do not include a driver.": "Boleh, tetapi hanya dengan meminta sebut harga. [Halaman kereta berpemandu](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) An Khánh Travel menjanjikan kereta yang bersih, khidmat ambil dan hantar dari pintu ke pintu serta pemanduan yang cermat, tetapi tidak memberikan harga atau had setakat Disember 2026. Kadar dalam jadual di atas tidak termasuk pemandu.",
   "For a yardstick, another company in the city publishes its rates. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) lists these for a full day of 10 hours and 100 km, as of December 2026:": "Sebagai perbandingan, sebuah syarikat lain di bandar raya ini menyiarkan kadarnya. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) menyenaraikan kadar berikut untuk sehari penuh selama 10 jam dan 100 km, setakat Disember 2026:",
-  "Saigon Car's published full-day rates with a driver, December 2026, before 8% VAT. These are not An Khánh Travel's prices.": "Kadar sehari penuh berpemandu Saigon Car, Disember 2026, sebelum VAT 8%. Ini bukan harga An Khánh Travel.",
+  "Saigon Car's published full-day rates with a driver, December 2026, before 10% VAT, the rate from 1 January 2027. These are not An Khánh Travel's prices.": "Kadar sehari penuh berpemandu Saigon Car, Disember 2026, sebelum VAT 10%, iaitu kadar mulai 1 Januari 2027. Ini bukan harga An Khánh Travel.",
   "Vehicle": "Kenderaan",
   "Passengers": "Penumpang",
   "Full day": "Sehari penuh",

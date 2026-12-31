@@ -1,5 +1,5 @@
 {
- "source": "7e230af9c3ee1812",
+ "source": "6e72095348775895",
  "strings": {
   "Quê Hương car rental in HCMC: prices, terms, self-drive": "Quê Hương 렌터카 호찌민시: 요금, 약관, 직접 운전",
   "Quê Hương Group's self-drive day rates by car, what its listings say about delivery and licences, what to ask before booking, and when to hire a driver instead.": "Quê Hương Group의 자가운전 일일 차량 요금, 매물 정보에 나온 배송 및 면허 조건, 예약 전 확인할 사항, 기사를 고용하는 편이 나은 경우를 안내합니다.",
@@ -42,7 +42,7 @@
   "The listings do not say what the day rate includes. They do not mention fuel, a delivery charge, a daily kilometre limit, insurance or a deposit. Ask the shop about each of these in writing before you agree a price. Then the total you pay is clear before you sign.": "게시 정보에는 일일 요금에 무엇이 포함되는지 나와 있지 않습니다. 연료비, 배달비, 하루 주행거리 제한, 보험, 보증금에 대한 언급도 없습니다. 가격에 동의하기 전에 매장에 각 항목을 서면으로 확인하세요. 그래야 계약서에 서명하기 전에 실제로 낼 총액을 알 수 있습니다.",
   "Self-drive or with a driver: which should you choose?": "직접 운전과 기사 동행, 무엇을 고를까요?",
   "Choose self-drive with Quê Hương only if you hold a licence that is valid in Vietnam and are happy to drive in the city's traffic. If not, hire a car with a driver. Quê Hương Group's eno.vn listings are all for self-drive cars, and none of them gives a price for a driver. If you want a driver, ask the shop in chat whether it can arrange one and what it would cost.": "베트남에서 유효한 면허가 있고 도시 교통에서 직접 운전하는 것이 괜찮을 때만 Quê Hương에서 직접 운전을 선택하세요. 그렇지 않다면 기사가 딸린 차량을 빌리세요. Quê Hương Group의 eno.vn 게시 정보는 모두 직접 운전 차량이며, 기사 요금은 하나도 나와 있지 않습니다. 기사를 원한다면 채팅으로 매장에 기사 배정이 가능한지, 비용은 얼마인지 물어보세요.",
-  "Here is an example of a with-driver price. According to [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), as of December 2026, a sedan with a driver costs {{vnd:1500000}} for a full day of 10 hours or 100 km. A 7-seat SUV costs {{vnd:1800000}} and a 16-seat van costs {{vnd:2200000}}. These prices do not include 8% VAT. Saigon Car's page says its price includes fuel, tolls, parking and an English-speaking driver. An extra hour costs {{vnd:100000-300000}}, depending on the vehicle.": "기사 동행 요금의 예를 보겠습니다. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)에 따르면 2026년 12월 기준, 기사가 딸린 세단은 10시간 또는 100km 기준 하루 종일 {{vnd:1500000}}입니다. 7인승 SUV는 {{vnd:1800000}}, 16인승 밴은 {{vnd:2200000}}입니다. 이 가격에는 8% 부가가치세가 포함되지 않습니다. Saigon Car 페이지에 따르면 가격에는 연료비, 통행료, 주차비, 영어가 가능한 기사가 포함됩니다. 추가 1시간은 차량에 따라 {{vnd:100000-300000}}입니다.",
+  "Here is an example of a with-driver price. According to [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/), as of December 2026, a sedan with a driver costs {{vnd:1500000}} for a full day of 10 hours or 100 km. A 7-seat SUV costs {{vnd:1800000}} and a 16-seat van costs {{vnd:2200000}}. These prices do not include VAT: Saigon Car's page, read on 31 December 2026, excludes 10% VAT, the rate from 1 January 2027. Its page says its price includes fuel, tolls, parking and an English-speaking driver. An extra hour costs {{vnd:100000-300000}}, depending on the vehicle.": "기사 동행 요금의 예를 보겠습니다. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)에 따르면 2026년 12월 기준, 기사가 딸린 세단은 10시간 또는 100km 기준 하루 종일 {{vnd:1500000}}입니다. 7인승 SUV는 {{vnd:1800000}}, 16인승 밴은 {{vnd:2200000}}입니다. 이 가격에는 부가가치세가 포함되지 않습니다. 2026년 12월 31일에 확인한 Saigon Car 페이지는 10% 부가가치세를 별도로 하며, 이는 2027년 1월 1일부터의 세율입니다. Saigon Car 페이지에 따르면 가격에는 연료비, 통행료, 주차비, 영어가 가능한 기사가 포함됩니다. 추가 1시간은 차량에 따라 {{vnd:100000-300000}}입니다.",
   "Self-drive with Quê Hương or a car with a driver, from the providers' own pages, read 11 December 2026": "Quê Hương 직접 운전 또는 Saigon Car 기사 동행, 각 업체 페이지 기준, 2026년 12월 11일 확인",
   "What you get": "제공 내용",
   "Self-drive (Quê Hương Group)": "직접 운전 (Quê Hương Group)",
@@ -102,7 +102,7 @@
   "Self-drive only. Deposit and terms are set by each shop": "직접 운전만 가능. 보증금과 약관은 업체마다 다름",
   "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)": "[Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/)",
   "Car with a driver": "기사 동행 차량",
-  "{{vnd:1500000}} a full day for a sedan, plus 8% VAT": "세단 하루 종일 {{vnd:1500000}}, 부가세 8% 별도",
+  "{{vnd:1500000}} a full day for a sedan, plus 10% VAT": "세단 하루 종일 {{vnd:1500000}}, 부가세 10% 별도",
   "People without a valid licence, groups, airport runs": "유효한 면허가 없는 사람, 단체, 공항 이동",
   "No self-drive option": "직접 운전 옵션 없음",
   "[Mioto](https://www.mioto.vn/)": "[Mioto](https://www.mioto.vn/)",

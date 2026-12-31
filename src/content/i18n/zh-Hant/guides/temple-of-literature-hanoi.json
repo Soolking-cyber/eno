@@ -1,5 +1,5 @@
 {
- "source": "89e8a942b0baf83a",
+ "source": "3fadbe489c0c9e42",
  "strings": {
   "Vietnam Temple of Literature: Tickets, Hours and Tips": "越南文廟：門票、開放時間與參觀建議",
   "Temple of Literature in Hanoi: official day and night-tour ticket prices, opening hours, the route through its courtyards, dress rules and the quietest times.": "河內文廟的官方日間與夜間導覽門票價格、開放時間、庭院參觀路線、服裝規定與最安靜的參觀時段。",
@@ -18,7 +18,7 @@
   "Hanoi, not Ho Chi Minh City": "在河內，不是胡志明市",
   "The Temple of Literature is in Hanoi, not Ho Chi Minh City. If you are weighing up the two cities for a longer stay, start with [Vietnam cities compared](/guides/vietnam-cities-compared) or [Hanoi vs Ho Chi Minh City for teachers](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers).": "越南文廟位於河內，而非胡志明市。如果你正在比較兩座城市，想長住一段時間，可以先閱讀 [越南城市比較](/guides/vietnam-cities-compared) 或 [教師在河內與胡志明市的選擇](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers)。",
   "How much are Temple of Literature tickets?": "越南文廟的門票多少錢？",
-  "A standard day ticket costs {{vnd:70000}} and a priority ticket costs {{vnd:35000}}. Children under 16 get in free. These are the prices on the [official visitor information page](https://vanmieu.gov.vn/introduction/visitor-information) as of November 2026.": "標準日間門票為 {{vnd:70000}}，優待門票為 {{vnd:35000}}。16歲以下兒童免費入場。以上為截至2026年11月的 [官方參觀資訊頁面](https://vanmieu.gov.vn/introduction/visitor-information) 所列價格。",
+  "A standard day ticket costs {{vnd:70000}} and a priority ticket costs {{vnd:35000}}. Children under 16 get in free. These are the prices on the [official visitor information page](https://vanmieu.gov.vn/introduction/visitor-information), read again on 31 December 2026, and no new price for 2027 had been published. Hanoi waived the standard ticket for one day only, 1 January 2027, according to [VnExpress](https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html).": "標準日間門票為 {{vnd:70000}}，優待門票為 {{vnd:35000}}。16歲以下兒童免費入場。以上為[官方參觀資訊頁面](https://vanmieu.gov.vn/introduction/visitor-information)所列價格，於2026年12月31日再次查閱，當時尚未公布2027年的新價格。根據 [VnExpress](https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html) 報導，河內僅在2027年1月1日這一天免收標準門票。",
   "Temple of Literature day tickets, from vanmieu.gov.vn, checked 27 November 2026": "越南文廟日間門票，資料來源 vanmieu.gov.vn，查核日期為2026年11月27日",
   "Ticket": "票種",
   "Price": "價格",
@@ -54,7 +54,7 @@
   "October to April": "10月至4月",
   "The most comfortable season; the days around Tet are busy": "最舒適的季節；農曆新年前後的日子特別繁忙",
   "Tet closures": "春節休館",
-  "Vietnam Tourism says the site closes on some public holidays, including several days around Tet. The official site publishes no holiday calendar. If you plan to go in late January or February, check vanmieu.gov.vn or ask your hotel first.": "越南旅遊局指出，園區在部分國定假日休館，包括農曆新年（Tết）前後數日。官方網站並未公布假日行事曆。如果您計劃於1月下旬或2月前往，請先查看 vanmieu.gov.vn 或詢問您的飯店。",
+  "Vietnam Tourism says the site closes on some public holidays, including several days around Tet. The official site publishes no holiday calendar. Tết 2027 falls on 6 February. If you plan to go in late January or February, check vanmieu.gov.vn or ask your hotel first.": "越南旅遊局指出，園區在部分國定假日休館，包括農曆新年（Tết）前後數日。官方網站並未公布假日行事曆。2027年的 Tết 是2月6日。如果您計劃於1月下旬或2月前往，請先查看 vanmieu.gov.vn 或詢問您的飯店。",
   "What is the Van Mieu night tour and how do you book it?": "越南文廟夜間導覽是什麼？如何預訂？",
   "The night tour is a separate evening programme with its own ticket. It runs on Wednesday, Saturday and Sunday evenings and includes a 3D projection-mapping show called \"Tinh hoa đạo học\". The Vietnamese pages of the official site give the hours as 18:30 to 22:00, while the English home page says 18:00 to 22:00. Confirm the show time when you book.": "夜間導覽是獨立的晚間節目，需另外購票。節目於週三、週六與週日晚上舉行，包括名為「Tinh hoa đạo học」的3D投影光雕秀。官方網站越南語頁面將時間列為18:30至22:00，英文首頁則寫為18:00至22:00。預訂時請確認表演時間。",
   "The [official night tour page](https://vanmieu.gov.vn/experience/night-tour) lists more than the show: meeting a calligrapher, the doctoral stele of 1484, and printing a Khuê Văn Các woodblock onto dó paper. Ticket types depend on height, not age.": "[官方夜間導覽頁面](https://vanmieu.gov.vn/experience/night-tour) 所列內容不只表演，還包括與書法家見面、1484年的博士碑，以及將「魁文閣」木刻印在紙（dó 紙）上。票種依身高而非年齡區分。",

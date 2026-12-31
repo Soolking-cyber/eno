@@ -1,5 +1,5 @@
 {
- "source": "89e8a942b0baf83a",
+ "source": "3fadbe489c0c9e42",
  "strings": {
   "Vietnam Temple of Literature: Tickets, Hours and Tips": "ベトナム文廟：チケット、営業時間、見学のコツ",
   "Temple of Literature in Hanoi: official day and night-tour ticket prices, opening hours, the route through its courtyards, dress rules and the quietest times.": "ハノイの文廟（Temple of Literature）について、公式の日中ツアーと夜間ツアーのチケット料金、営業時間、中庭の回り方、服装のルール、比較的空いている時間帯を紹介します。",
@@ -18,7 +18,7 @@
   "Hanoi, not Ho Chi Minh City": "ホーチミン市ではなくハノイ",
   "The Temple of Literature is in Hanoi, not Ho Chi Minh City. If you are weighing up the two cities for a longer stay, start with [Vietnam cities compared](/guides/vietnam-cities-compared) or [Hanoi vs Ho Chi Minh City for teachers](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers).": "文廟はホーチミン市ではなくハノイにあります。長期滞在で両都市を比較検討している場合は、[ベトナムの都市比較](/guides/vietnam-cities-compared)または[教師向け：ハノイとホーチミン市の比較](/teach-in-vietnam/hanoi-vs-ho-chi-minh-city-for-teachers)からご覧ください。",
   "How much are Temple of Literature tickets?": "文廟のチケットはいくらですか？",
-  "A standard day ticket costs {{vnd:70000}} and a priority ticket costs {{vnd:35000}}. Children under 16 get in free. These are the prices on the [official visitor information page](https://vanmieu.gov.vn/introduction/visitor-information) as of November 2026.": "通常の日中チケットは{{vnd:70000}}、優先チケットは{{vnd:35000}}です。16歳未満の子どもは無料です。これらの料金は、2026年11月時点の[公式の来場者情報ページ](https://vanmieu.gov.vn/introduction/visitor-information)に掲載されています。",
+  "A standard day ticket costs {{vnd:70000}} and a priority ticket costs {{vnd:35000}}. Children under 16 get in free. These are the prices on the [official visitor information page](https://vanmieu.gov.vn/introduction/visitor-information), read again on 31 December 2026, and no new price for 2027 had been published. Hanoi waived the standard ticket for one day only, 1 January 2027, according to [VnExpress](https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html).": "通常の日中チケットは{{vnd:70000}}、優先チケットは{{vnd:35000}}です。16歳未満の子どもは無料です。これらは[公式の来場者情報ページ](https://vanmieu.gov.vn/introduction/visitor-information)に掲載されている料金で、2026年12月31日に改めて確認しました。2027年の新料金は公表されていませんでした。[VnExpress](https://vnexpress.net/17-diem-du-lich-tai-ha-noi-mien-phi-ve-vao-cua-dip-tet-duong-2027-5161567.html)によると、ハノイは2027年1月1日の1日だけ、通常チケットを無料にしました。",
   "Temple of Literature day tickets, from vanmieu.gov.vn, checked 27 November 2026": "文廟の日中チケット（vanmieu.gov.vn、2026年11月27日確認）",
   "Ticket": "チケット",
   "Price": "料金",
@@ -54,7 +54,7 @@
   "October to April": "10月から4月",
   "The most comfortable season; the days around Tet are busy": "最も過ごしやすい季節。テトの前後は混雑する",
   "Tet closures": "テトの休館日",
-  "Vietnam Tourism says the site closes on some public holidays, including several days around Tet. The official site publishes no holiday calendar. If you plan to go in late January or February, check vanmieu.gov.vn or ask your hotel first.": "Vietnam Tourismによると、施設はテトの数日間を含む一部の祝日に閉まります。公式サイトは休日カレンダーを公開していません。1月下旬や2月に訪れる予定なら、vanmieu.gov.vnを確認するか、先にホテルに尋ねてください。",
+  "Vietnam Tourism says the site closes on some public holidays, including several days around Tet. The official site publishes no holiday calendar. Tết 2027 falls on 6 February. If you plan to go in late January or February, check vanmieu.gov.vn or ask your hotel first.": "Vietnam Tourismによると、施設はテトの数日間を含む一部の祝日に閉まります。公式サイトは休日カレンダーを公開していません。2027年のTếtは2月6日です。1月下旬や2月に訪れる予定なら、vanmieu.gov.vnを確認するか、先にホテルに尋ねてください。",
   "What is the Van Mieu night tour and how do you book it?": "文廟の夜間ツアーとは？予約方法は？",
   "The night tour is a separate evening programme with its own ticket. It runs on Wednesday, Saturday and Sunday evenings and includes a 3D projection-mapping show called \"Tinh hoa đạo học\". The Vietnamese pages of the official site give the hours as 18:30 to 22:00, while the English home page says 18:00 to 22:00. Confirm the show time when you book.": "夜間ツアーは、別のチケットが必要な夜のプログラムです。水曜、土曜、日曜の夜に行われ、「Tinh hoa đạo học」と呼ばれる3Dプロジェクションマッピングのショーが含まれます。公式サイトのベトナム語ページでは時間は18:30から22:00、英語のホームページでは18:00から22:00と記載されています。予約時にショーの時間を確認してください。",
   "The [official night tour page](https://vanmieu.gov.vn/experience/night-tour) lists more than the show: meeting a calligrapher, the doctoral stele of 1484, and printing a Khuê Văn Các woodblock onto dó paper. Ticket types depend on height, not age.": "[公式の夜間ツアーページ](https://vanmieu.gov.vn/experience/night-tour)には、ショー以外の内容も掲載されています。書道家との交流、1484年の博士碑、Khuê Văn Các の木版画を dó 紙に刷る体験などです。チケットの種類は年齢ではなく身長によって決まります。",

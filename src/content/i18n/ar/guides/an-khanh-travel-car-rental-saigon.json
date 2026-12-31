@@ -1,7 +1,7 @@
 {
- "source": "81fee2224d12e320",
+ "source": "c0021b1babe59c3a",
  "strings": {
-  "An Khánh Travel car rental: prices, deposit, drivers (2026)": "تأجير سيارات An Khánh Travel: أسعار وضمان وسائقون (2026)",
+  "An Khánh Travel car rental: prices, deposit, drivers (2027)": "تأجير سيارات An Khánh Travel: أسعار وضمان وسائقون (2027)",
   "An Khánh Travel's day rates for 17 self-drive cars in Ho Chi Minh City, the deposit, late fees, licence rules, and what it leaves out about cars with a driver.": "أسعار An Khánh Travel اليومية لـ 17 سيارة دون سائق في Ho Chi Minh City، والضمان ورسوم التأخير وشروط الرخصة، وما لا تذكره عن السيارات مع سائق.",
   "An Khánh Travel car rental in Ho Chi Minh City: prices, cars with a driver and terms": "تأجير السيارات من An Khánh Travel في Ho Chi Minh City: الأسعار والسيارات مع سائق والشروط",
   "Car rental": "تأجير السيارات",
@@ -52,7 +52,7 @@
   "Can you hire a car with a driver?": "هل يمكنك استئجار سيارة مع سائق؟",
   "Yes, but only by asking for a quote. An Khánh Travel's [page on cars with a driver](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) promises a clean car, door-to-door pick-up and careful driving, and gives no price or limits as of December 2026. The rates in the table above do not include a driver.": "نعم، ولكن بطلب عرض سعر فقط. تعد [صفحة السيارات مع سائق](https://ankhanhtravel.com/cho-thue-xe-co-tai-xe) لدى An Khánh Travel بسيارة نظيفة وتوصيل من الباب إلى الباب وقيادة حذرة، ولا تذكر سعرًا ولا حدودًا حتى ديسمبر 2026. والأسعار الواردة في الجدول أعلاه لا تشمل السائق.",
   "For a yardstick, another company in the city publishes its rates. [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) lists these for a full day of 10 hours and 100 km, as of December 2026:": "وللمقارنة، تنشر شركة أخرى في المدينة أسعارها. تعرض [Saigon Car](https://thuexesaigoncar.com/ho-chi-minh-city-private-car-rental/) الأسعار التالية ليوم كامل مدته 10 ساعات ومسافته 100 كم، حتى ديسمبر 2026:",
-  "Saigon Car's published full-day rates with a driver, December 2026, before 8% VAT. These are not An Khánh Travel's prices.": "أسعار Saigon Car المنشورة ليوم كامل مع سائق، ديسمبر 2026، قبل ضريبة القيمة المضافة 8%. هذه ليست أسعار An Khánh Travel.",
+  "Saigon Car's published full-day rates with a driver, December 2026, before 10% VAT, the rate from 1 January 2027. These are not An Khánh Travel's prices.": "أسعار Saigon Car المنشورة ليوم كامل مع سائق، ديسمبر 2026، قبل ضريبة القيمة المضافة 10%، وهي النسبة المطبقة اعتبارًا من 1 يناير 2027. هذه ليست أسعار An Khánh Travel.",
   "Vehicle": "المركبة",
   "Passengers": "الركاب",
   "Full day": "يوم كامل",
