@@ -4,7 +4,7 @@
   "description": "How the Vietnamese airport VAT refund works on a phone: who qualifies, the combined invoice you can only get at the till, the customs desk before you check in a bag, the 2,000,000 ₫ threshold, and what disqualifies a claim.",
   "h1": "Claiming the VAT refund on a phone bought in Vietnam",
   "eyebrow": "Buying guide",
-  "intro": "Vietnam refunds most of the VAT on goods a foreign passport holder carries out of the country — on a phone, 8% until 31 December 2026, then 10% unless the cut is extended — and claiming it on a phone is about as easy as it gets: high value, a serial number on the invoice, small enough for hand luggage. The scheme works. It is also narrower than people assume, and both of the usual reasons a claim fails happen long before the airport.",
+  "intro": "Vietnam refunds most of the VAT on goods a foreign passport holder carries out of the country — on a phone, 10% from 1 January 2027 (8% on invoices dated up to 31 December 2026) — and claiming it on a phone is about as easy as it gets: high value, a serial number on the invoice, small enough for hand luggage. The scheme works. It is also narrower than people assume, and both of the usual reasons a claim fails happen long before the airport.",
   "sections": [
     {
       "id": "who-qualifies",
@@ -20,7 +20,7 @@
         },
         {
           "type": "p",
-          "text": "Now the part that surprises people: **what lands in your hand is well below the VAT rate**, for three reasons. First, until 31 December 2026 a phone carries 8% VAT, not the usual 10%: a temporary cut (Decree 174/2025/NĐ-CP) that covers phones and tablets, back to 10% from 1 January 2027 unless it is extended. Second, the tax is charged on the pre-tax price, so as a share of the price you actually paid it is 8/108, about 7.4% — at 10%, one eleventh, roughly 9%. Third, you receive 85% of that tax; the remaining 15% is the service fee of the commercial bank operating the refund counter. Net, budget for about 6.3% of the figure on the till receipt through 2026, and about 7.7% at 10%. On a current flagship that is still a real sum, which is what the worth-it section below is about."
+          "text": "Now the part that surprises people: **what lands in your hand is well below the VAT rate**, for three reasons. First, the rate depends on the invoice date: a phone carries 10% VAT from 1 January 2027, and 8% on an invoice dated up to 31 December 2026, when the temporary cut for phones and tablets (Decree 174/2025/NĐ-CP) ended. Second, the tax is charged on the pre-tax price, so as a share of the price you actually paid it is one eleventh, roughly 9% — at 8%, it is 8/108, about 7.4%. Third, you receive 85% of that tax; the remaining 15% is the service fee of the commercial bank operating the refund counter. Net, budget for about 7.7% of the figure on the till receipt, or about 6.3% if the invoice is from 2026. On a current flagship that is still a real sum, which is what the worth-it section below is about."
         }
       ]
     },
@@ -91,7 +91,7 @@
         },
         {
           "type": "p",
-          "text": "At the floor itself the economics are marginal: a claim on exactly 2,000,000 ₫ returns somewhere around 125,000 ₫ through 2026 (about 155,000 ₫ at 10%), against forty-five minutes and two queues. The argument for doing it is that the refund scales with the purchase and the queue does not. On a mid-range handset it is a decent meal; on a current flagship it is a meaningful fraction of an accessory budget, and it costs the same three-quarters of an hour either way. Apple Vietnam’s prices for the current iPhones are on [the iPhone 18 price page](/iphone-18-vietnam) (the largest model’s on [the iPhone 18 Pro Max page](/iphone-18-pro-max-vietnam)), if you want to work the arithmetic against your own departure."
+          "text": "At the floor itself the economics are marginal: a claim on exactly 2,000,000 ₫ returns somewhere around 155,000 ₫ (about 125,000 ₫ on a 2026 invoice), against forty-five minutes and two queues. The argument for doing it is that the refund scales with the purchase and the queue does not. On a mid-range handset it is a decent meal; on a current flagship it is a meaningful fraction of an accessory budget, and it costs the same three-quarters of an hour either way. Apple Vietnam’s prices for the current iPhones are on [the iPhone 18 price page](/iphone-18-vietnam) (the largest model’s on [the iPhone 18 Pro Max page](/iphone-18-pro-max-vietnam)), if you want to work the arithmetic against your own departure."
         },
         {
           "type": "p",
@@ -134,7 +134,7 @@
     },
     {
       "q": "How much do you actually get back from the VAT refund in Vietnam?",
-      "a": "Less than the VAT rate. Until 31 December 2026 a phone carries 8% VAT (10% from 2027 unless the cut is extended). VAT is charged on the pre-tax price, so the tax is about 7.4% of what you paid (about 9% at 10%), and you receive 85% of that — the other 15% is the service fee of the bank running the counter. Expect about 6.3% of the price on the receipt through 2026, and about 7.7% at 10%."
+      "a": "Less than the VAT rate. A phone carries 10% VAT from 1 January 2027 (8% on an invoice dated up to 31 December 2026). VAT is charged on the pre-tax price, so the tax is about 9% of what you paid (about 7.4% at 8%), and you receive 85% of that — the other 15% is the service fee of the bank running the counter. Expect about 7.7% of the price on the receipt, or about 6.3% if the invoice is from 2026."
     },
     {
       "q": "What is the minimum spend for a VAT refund in Vietnam?",

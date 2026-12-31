@@ -20,7 +20,7 @@
         },
         {
           "type": "p",
-          "text": "Ngay cả với người đủ điều kiện, **số tiền nhận về thấp hơn hẳn thuế suất**. Đến hết 31/12/2026, điện thoại chịu thuế GTGT 8% thay vì 10% (mức giảm tạm thời theo Nghị định 174/2025/NĐ-CP, áp dụng cả cho điện thoại và máy tính bảng; từ 1/1/2027 trở lại 10% nếu không được gia hạn). Thuế tính trên giá chưa thuế, nên phần thuế nằm trong số tiền đã trả là 8/108, khoảng 7,4% (với mức 10% là khoảng một phần mười một, gần 9%). Người xuất cảnh nhận 85% số thuế đó; 15% còn lại là phí dịch vụ của ngân hàng thương mại đặt quầy hoàn thuế. Tính ra còn khoảng 6,3% giá ghi trên hóa đơn đến hết năm 2026, và khoảng 7,7% với mức 10%."
+          "text": "Ngay cả với người đủ điều kiện, **số tiền nhận về thấp hơn hẳn thuế suất**. Từ 1/1/2027, điện thoại chịu thuế GTGT 10%; hóa đơn đến hết 31/12/2026 là 8%, vì mức giảm tạm thời theo Nghị định 174/2025/NĐ-CP cho điện thoại và máy tính bảng kết thúc vào ngày đó. Thuế tính trên giá chưa thuế, nên phần thuế nằm trong số tiền đã trả là một phần mười một, khoảng 9% (với mức 8% là 8/108, khoảng 7,4%). Người xuất cảnh nhận 85% số thuế đó; 15% còn lại là phí dịch vụ của ngân hàng thương mại đặt quầy hoàn thuế. Tính ra còn khoảng 7,7% giá ghi trên hóa đơn, hoặc khoảng 6,3% nếu hóa đơn xuất trong năm 2026."
         },
         {
           "type": "p",
@@ -141,7 +141,7 @@
     },
     {
       "q": "Hoàn thuế VAT ở sân bay được bao nhiêu phần trăm?",
-      "a": "Ít hơn thuế suất. Đến hết 31/12/2026 điện thoại chịu thuế GTGT 8% (từ 2027 là 10% nếu mức giảm không được gia hạn). Thuế tính trên giá chưa thuế nên phần thuế trong số tiền đã trả khoảng 7,4% (với mức 10% là khoảng 9%), và người xuất cảnh chỉ nhận 85% số thuế đó — 15% còn lại là phí dịch vụ của ngân hàng đặt quầy. Thực nhận khoảng 6,3% giá trên hóa đơn đến hết năm 2026, khoảng 7,7% với mức 10%."
+      "a": "Ít hơn thuế suất. Từ 1/1/2027 điện thoại chịu thuế GTGT 10% (hóa đơn đến hết 31/12/2026 là 8%). Thuế tính trên giá chưa thuế nên phần thuế trong số tiền đã trả khoảng 9% (với mức 8% là khoảng 7,4%), và người xuất cảnh chỉ nhận 85% số thuế đó — 15% còn lại là phí dịch vụ của ngân hàng đặt quầy. Thực nhận khoảng 7,7% giá trên hóa đơn, hoặc khoảng 6,3% nếu hóa đơn xuất trong năm 2026."
     },
     {
       "q": "Mua điện thoại bao nhiêu tiền thì được hoàn thuế?",

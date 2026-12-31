@@ -1,5 +1,5 @@
 {
- "source": "586bf1b1a3f8381b",
+ "source": "dde86c7b43c15739",
  "strings": {
   "Ho Chi Minh City Rent Prices by District": "ホーチミン市の区別家賃相場",
   "Ho Chi Minh City Rent Prices by District, {month}": "ホーチミン市の区別家賃相場、{month}",
@@ -18,6 +18,8 @@
   "{name}: open teaching jobs | {site}": "{name}：募集中の教師の仕事 | {site}",
   "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "ホーチミン市の{name}で募集中の教師の仕事。教師からの口コミや給与報告は、まだありません。",
   "{name}: teacher reviews, pay and jobs | {site}": "{name}：教師の口コミ、給与、仕事 | {site}",
-  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "ホーチミン市の{name}について教師が語る内容：投票、良い点と悪い点、教師から報告された給与、募集中の仕事。"
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "ホーチミン市の{name}について教師が語る内容：投票、良い点と悪い点、教師から報告された給与、募集中の仕事。",
+  "Homes and Apartments for Rent in Vietnam | {site}": "ベトナムの賃貸マンション・アパート | {site}",
+  "Used Cars and Motorbikes for Sale in Vietnam | {site}": "ベトナムの中古車・中古バイク販売 | {site}"
  }
 }

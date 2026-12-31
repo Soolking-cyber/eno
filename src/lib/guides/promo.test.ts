@@ -1,6 +1,8 @@
 import { readdirSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
+import { DISTRICTS } from '@/components/marketplace/listings-explorer.constants'
 import { PARTNER_STRIP } from '@/lib/partner-strip'
+import { facetsFor } from '@/lib/taxonomy'
 import { guidePromo, titleKind, varied } from './promo'
 
 const slugs = readdirSync('src/content/guides').filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
@@ -45,7 +47,43 @@ describe('guidePromo — what a guide sells, under its intro (owner 2026-12-09)'
     expect(guidePromo('used-dell-24-inch-monitor')).toEqual({ topic: 'monitors', picks: [{ brand: 'dell' }, {}] })
     expect(guidePromo('second-hand-markets-in-district-1-and-binh-thanh')).toEqual({ topic: 'goods', action: 'post' })
     expect(guidePromo('renting-an-apartment-in-hanoi')).toEqual({ topic: 'homes-hanoi' })
-    expect(guidePromo('district-4-apartment-rents-ho-chi-minh-city')).toEqual({ topic: 'homes' })
+    expect(guidePromo('how-to-find-an-apartment-in-ho-chi-minh-city')).toEqual({ topic: 'homes' })
+  })
+
+  /** 78 housing guides opened on the same 24 to 54 million đ flats (2026-12-31): a studio guide must show studios, District 3's its own. */
+  it('a housing guide shows the homes it is about: its kind, its budget, its district, in both languages', () => {
+    const picks = (s: string) => guidePromo(s)?.picks
+    const flat = 'apartment-rental'
+    const studios = [{ sub: flat, attrs: { aptType: 'studio' }, priceMin: 2_000_000, priceMax: 10_000_000 }, {}]
+    for (const s of ['studio-apartment', 'can-ho-studio-la-gi-dien-tich-gia-thue', 'short-term-apartment-rental-ho-chi-minh-city', 'thue-can-ho-ngan-han-sai-gon-1-3-thang']) expect(picks(s), s).toEqual(studios)
+    expect(picks('district-3-apartment-rents-ho-chi-minh-city')).toEqual([{ sub: flat, district: 'd3' }, {}])
+    expect(picks('gia-thue-can-ho-quan-3-tphcm')).toEqual(picks('district-3-apartment-rents-ho-chi-minh-city'))
+    expect(picks('apartments-for-rent-in-thao-dien-and-district-7')).toEqual(picks('thue-can-ho-thao-dien-quan-7-gia-thue'))
+    expect(picks('cheap-apartments-in-vietnam')).toEqual(picks('can-ho-gia-re-o-viet-nam'))
+    // A whole number: District 12's guide is not District 1's.
+    expect(picks('district-12-apartment-rents-ho-chi-minh-city')![0].district).toBe('d12')
+    expect(picks('district-1-ho-chi-minh-city')![0].district).toBe('d1')
+  })
+
+  it('every district and facet a pick names is one the explorer has, and every housing pick falls back to the whole topic', () => {
+    const keys = new Set(DISTRICTS.map((d) => d.slug))
+    for (const s of slugs) {
+      const p = guidePromo(s)
+      if (p?.topic !== 'homes' || !p.picks) continue
+      expect(p.picks.at(-1), s).toEqual({})
+      for (const pick of p.picks) {
+        if (pick.district) expect(keys.has(pick.district), `${s} → ${pick.district}`).toBe(true)
+        for (const [k, v] of Object.entries(pick.attrs ?? {})) {
+          expect(facetsFor('rentals', pick.sub).find((f) => f.key === k)?.options.some((o) => o.value === v), `${s} → ${k}=${v}`).toBe(true)
+        }
+      }
+    }
+  })
+
+  it('a guide about hiring a car shows cars, though its address says "renting"', () => {
+    for (const s of ['renting-a-car-in-vietnam-mistakes-to-avoid', 'what-to-check-before-renting-a-car-in-vietnam', 'rental-car-classes-vietnam-seats-luggage-licence', 'thue-xe-co-tai-xe-quan-2-quan-7']) {
+      expect(guidePromo(s)?.topic, s).toBe('car-rental')
+    }
   })
 
   /** The offers are the guide's own (2026-12-14): every phone guide showed the same three iPhones, at 11 to 33 million đ. */

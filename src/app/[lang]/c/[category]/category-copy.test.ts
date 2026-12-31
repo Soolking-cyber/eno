@@ -664,6 +664,11 @@ describe('short descriptions and bare titles (SEO Site Checkup 2026-11-29)', () 
     expect(out.length).toBeLessThanOrEqual(155)
     expect(out === near || /The most listings are in [A-Z][^.]*\.$/.test(out)).toBe(true)
   })
+  it('/c/vehicles says what its searches say, whole, in both languages', () => {
+    const t = (lang: 'en' | 'vi') => categoryMetadata({ slug: 'vehicles', name: 'Vehicles', nameVi: 'Xe cộ' }, 'none', 'eno.vn', lang).title
+    expect(t('en')).toBe('Used Cars & Motorbikes for Sale in Vietnam | eno.vn')
+    expect(t('vi')).toBe('Mua bán ô tô, xe máy cũ ở Việt Nam | eno.vn')
+  })
   it('a category title names its first aisles while they fit, else the bare head', () => {
     expect(categoryTitle('electronics', 'Electronics in Vietnam', 'en', 'eno.vn')).toBe('Electronics in Vietnam: Phones, Laptops, TVs | eno.vn')
     expect(categoryTitle('no-such-category', 'Misc in Vietnam', 'en', 'eno.vn')).toBe('Misc in Vietnam | eno.vn')

@@ -38,6 +38,10 @@ export type GuidePick = {
   /** One aisle of a topic that holds several. */
   sub?: string
   city?: 'hanoi'
+  /** A Ho Chi Minh City district, by its explorer key (listings-explorer.constants.ts DISTRICTS). */
+  district?: string
+  /** Facet answers the listing must carry, as the explorer's own `attr_*` filters read them (attr-match.ts). */
+  attrs?: Readonly<Record<string, string>>
 }
 
 export type GuidePromo = {
@@ -113,7 +117,7 @@ const RULES: readonly Rule[] = [
   { test: /(^|-)(rent-car-motorbike-hanoi|thue-xe-may-o-to-tu-lai-ha-noi)(-|$)/, promo: { topic: 'motorbike-rental', picks: [{ city: 'hanoi' }] } },
   { test: w('honda-wave', 'motorbike-for-sale', 'motorbikes-for-sale', 'mua-xe-may', 'ban-xe-may', 'xe-may-cu'), promo: { topic: 'motorbikes' } },
   { test: w('toyota', 'camry', 'lexus', 'ford', 'hyundai', 'avante', 'mitsubishi', 'pajero', 'mazda', 'kia', 'car-for-sale', 'cars-for-sale', 'used-car', 'used-cars', 'mua-xe', 'o-to-cu'), promo: { topic: 'cars' } },
-  { test: w('car-rental', 'o-to-tu-lai', 'xe-o-to', 'rent-car', 'thue-xe-tu-lai', 'thue-o-to'), promo: { topic: 'car-rental' } },
+  { test: w('car-rental', 'rental-car', 'renting-a-car', 'thue-xe-co-tai-xe', 'o-to-tu-lai', 'xe-o-to', 'rent-car', 'thue-xe-tu-lai', 'thue-o-to'), promo: { topic: 'car-rental' } },
   // Not a bare "vinfast": a VinFast car guide is not a motorbike rental (the e-scooter guides say "xe-dien" or "scooter").
   { test: w('motorbike', 'motorbikes', 'scooter', 'xe-may', 'xe-dien', 'driving-permit', 'bang-lai'), promo: { topic: 'motorbike-rental' } },
   // ── renting out a home: the homes, and posting one free ──
@@ -127,12 +131,36 @@ const RULES: readonly Rule[] = [
 ]
 
 /**
+ * THE HOMES A HOUSING GUIDE IS ABOUT (2026-12-31). 78 guides shared one lane, by rank: a studio guide and "one to three months without a big
+ * deposit" opened on the same 24 to 54 million đ flats while 1,764 studios asked 3 to 10 million, so a reader (and an AI answer reading the
+ * page) saw nothing that fits. The kind the guide names comes before its district; a guide about renting in general keeps the whole topic.
+ * ⚠️ EVERY ONE ENDS ON `{}`: with too few of the right homes the lane is the one it was. Only apartments carry a type, so a type names the aisle.
+ */
+const FLAT = 'apartment-rental'
+const STUDIOS: readonly GuidePick[] = [{ sub: FLAT, attrs: { aptType: 'studio' }, priceMin: 2_000_000, priceMax: 10_000_000 }, {}]
+const CHEAP_HOMES: readonly GuidePick[] = [{ sub: FLAT, priceMin: 2_000_000, priceMax: 5_000_000 }, {}]
+const inDistrict = (district: string): readonly GuidePick[] => [{ sub: FLAT, district }, {}]
+const NAMED_DISTRICTS = ['binh-tan', 'binh-thanh', 'go-vap', 'phu-nhuan', 'tan-binh', 'tan-phu', 'nha-be', 'thu-duc']
+const HOME_PICKS: readonly { test: RegExp; picks: readonly GuidePick[] }[] = [
+  { test: w('rmit'), picks: [{ sub: FLAT, district: 'd7', priceMin: 2_000_000, priceMax: 8_000_000 }, {}] },
+  { test: w('studio', 'short-term', 'ngan-han'), picks: STUDIOS },
+  { test: w('cheap', 'gia-re', 'phong-tro', 'rooms', 'rented-room', 'roommate', 'room'), picks: CHEAP_HOMES },
+  { test: /(^|-)(1-bedroom|1-phong-ngu)-.*(district-1|quan-1)(-|$)/, picks: [{ sub: FLAT, district: 'd1', attrs: { bedrooms: '1', aptType: 'serviced' } }, { sub: FLAT, district: 'd1' }, {}] },
+  // Two areas in one guide: the first it names.
+  { test: w('thao-dien'), picks: inDistrict('d2') },
+  ...NAMED_DISTRICTS.map((d) => ({ test: w(d), picks: inDistrict(d) })),
+  // The whole number only (w): "district-1" is never "district-12".
+  ...Array.from({ length: 12 }, (_, i) => i + 1).map((n) => ({ test: w(`district-${n}`, `quan-${n}`), picks: inDistrict(`d${n}`) })),
+]
+
+/**
  * WHICH OF THE TOPIC'S LISTINGS — first match per topic, read from the same slug. A topic with no rule here shows whole.
  * ⚠️ A `{}` AT THE END IS A CHOICE: a reader shopping for a Lexus is served by the other used cars (same thing, honest heading);
  * a reader of a Samsung colour guide is not served by an iPhone, so that rule has none and the lane goes.
  * ⚠️ NO PRICE FOR THE WORD "CHEAP" ALONE: the number is the guide's own subject (a button phone after 2G, a budget phone).
  */
 const PICKS: Partial<Record<PromoTopic, readonly { test: RegExp; picks: readonly GuidePick[] }[]>> = {
+  homes: HOME_PICKS,
   // The brand or size the reader came for; any TV while there are too few of those.
   tvs: [
     { test: w('tcl'), picks: [{ brand: 'tcl' }, {}] },

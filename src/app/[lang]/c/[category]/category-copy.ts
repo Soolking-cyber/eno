@@ -461,7 +461,10 @@ export function categoryMetadata(
 ): { title: string; description: string } {
   if (cat.slug === 'teachers') return { title: teachersTitle(lang, siteName), description: teachersDescription(lang, live) }
   const name = lang === 'vi' ? cat.nameVi || cat.name : cat.name
-  const title = categoryTitle(cat.slug, lang === 'vi' ? `${name} ở Việt Nam` : `${name} in Vietnam`, lang, siteName)
+  // What the page's searches say ("cars for sale vietnam", "used cars for sale in vietnam": Search Console, 2026-12-31), where the aisles read "Motorbike, Bicycle, Car".
+  const title = cat.slug === 'vehicles'
+    ? firstThatFits(lang === 'vi' ? [`Mua bán ô tô, xe máy cũ ở Việt Nam | ${siteName}`] : [`Used Cars & Motorbikes for Sale in Vietnam | ${siteName}`])
+    : categoryTitle(cat.slug, lang === 'vi' ? `${name} ở Việt Nam` : `${name} in Vietnam`, lang, siteName)
   const lead = lang === 'vi' ? `Xem tin ${name.toLowerCase()} tại Việt Nam.` : `Browse ${name.toLowerCase()} for expats in Vietnam.`
   const tail =
     linked === 'none' ? REPORT_SENTENCE[lang]

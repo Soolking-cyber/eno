@@ -1,5 +1,5 @@
 {
- "source": "586bf1b1a3f8381b",
+ "source": "dde86c7b43c15739",
  "strings": {
   "Ho Chi Minh City Rent Prices by District": "胡志明市各郡租金价格",
   "Ho Chi Minh City Rent Prices by District, {month}": "{month} 胡志明市各郡租金价格",
@@ -18,6 +18,8 @@
   "{name}: open teaching jobs | {site}": "{name}：在招教师职位 | {site}",
   "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "胡志明市 {name} 的在招教师职位。目前还没有教师的评价或薪资报告。",
   "{name}: teacher reviews, pay and jobs | {site}": "{name}：教师评价、薪资与职位 | {site}",
-  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "教师们对胡志明市 {name} 的看法：投票结果、优点和缺点、教师报告的薪资，以及在招职位。"
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "教师们对胡志明市 {name} 的看法：投票结果、优点和缺点、教师报告的薪资，以及在招职位。",
+  "Homes and Apartments for Rent in Vietnam | {site}": "越南的房屋和公寓出租 | {site}",
+  "Used Cars and Motorbikes for Sale in Vietnam | {site}": "越南的二手车和二手摩托车出售 | {site}"
  }
 }

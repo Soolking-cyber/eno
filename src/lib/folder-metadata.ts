@@ -43,6 +43,9 @@ export async function folderMetadata(lang: string, md: Metadata): Promise<Metada
 
 const HEAD_OF = {
   category: [HEADS.categoryTitle, HEADS.categoryDescription],
+  // The words people search (Search Console, 2026-12-31): "снять квартиру во вьетнаме" met a title that said only "Аренда во Вьетнаме".
+  rentals: [HEADS.rentalsTitle, HEADS.categoryDescription],
+  vehicles: [HEADS.vehiclesTitle, HEADS.categoryDescription],
   place: [HEADS.placeTitle, HEADS.placeDescription],
   school: [HEADS.schoolTitle, HEADS.schoolDescription],
   schoolJobs: [HEADS.schoolJobsTitle, HEADS.schoolJobsDescription],
@@ -60,7 +63,9 @@ export async function folderHead(lang: string, md: Metadata, kind: keyof typeof 
   // Judged by the description: a title that is only names ("{name}: {place}") may read the same in every language.
   if (folderText(d, folder) === d) return md
   const v = { ...Object.fromEntries(Object.entries(values).map(([k, x]) => [k, folderText(x, folder)])), site: SITE_NAME }
-  const { title, description } = withinResult(folderText(t, folder, v), folderText(d, folder, v))
+  // A title of its own with no translation yet: the category's, never an English title over a translated page.
+  const own = (kind === 'rentals' || kind === 'vehicles') && folderText(t, folder) === t ? HEAD_OF.category[0] : t
+  const { title, description } = withinResult(folderText(own, folder, v), folderText(d, folder, v))
   return { ...md, title, description, ...(md.openGraph ? { openGraph: { ...md.openGraph, title, description } } : {}), ...(md.twitter ? { twitter: { ...md.twitter, title, description } } : {}) }
 }
 

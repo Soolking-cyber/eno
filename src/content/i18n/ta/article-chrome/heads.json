@@ -1,5 +1,5 @@
 {
- "source": "586bf1b1a3f8381b",
+ "source": "dde86c7b43c15739",
  "strings": {
   "Ho Chi Minh City Rent Prices by District": "மாவட்ட வாரியாக ஹோ சி மின் நகரம் வாடகை விலைகள்",
   "Ho Chi Minh City Rent Prices by District, {month}": "மாவட்ட வாரியாக ஹோ சி மின் நகரம் வாடகை விலைகள், {month}",
@@ -18,6 +18,8 @@
   "{name}: open teaching jobs | {site}": "{name}: தற்போது உள்ள ஆசிரியர் வேலைவாய்ப்புகள் | {site}",
   "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "{name}-இல் தற்போது உள்ள ஆசிரியர் வேலைவாய்ப்புகள், ஹோ சி மின் நகரம். ஆசிரியர்களிடமிருந்து இதுவரை மதிப்புரைகளோ ஊதிய அறிக்கைகளோ இல்லை.",
   "{name}: teacher reviews, pay and jobs | {site}": "{name}: ஆசிரியர் மதிப்புரைகள், ஊதியம் மற்றும் வேலைகள் | {site}",
-  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "ஹோ சி மின் நகரத்தில் {name} பற்றி ஆசிரியர்கள் என்ன சொல்கிறார்கள்: வாக்குகள், நல்லது மற்றும் கெட்டது எது, ஆசிரியர்கள் தெரிவித்த ஊதியம் மற்றும் தற்போது உள்ள வேலைவாய்ப்புகள்."
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "ஹோ சி மின் நகரத்தில் {name} பற்றி ஆசிரியர்கள் என்ன சொல்கிறார்கள்: வாக்குகள், நல்லது மற்றும் கெட்டது எது, ஆசிரியர்கள் தெரிவித்த ஊதியம் மற்றும் தற்போது உள்ள வேலைவாய்ப்புகள்.",
+  "Homes and Apartments for Rent in Vietnam | {site}": "வியட்நாமில் வாடகைக்கு வீடுகள், அபார்ட்மெண்ட்கள் | {site}",
+  "Used Cars and Motorbikes for Sale in Vietnam | {site}": "வியட்நாமில் பழைய கார்கள், பைக்குகள் விற்பனைக்கு | {site}"
  }
 }

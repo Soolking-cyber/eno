@@ -403,6 +403,14 @@ function bikeSections(data: VehicleHubData, lang: Lang): ArticleSection[] {
               ? 'Giá thấp nhất mỗi cửa hàng niêm yết cho các xe đang hiển thị ở đây. Tiền cọc, giấy tờ và phí giao xe do từng cửa hàng quy định: xem trang của từng xe hoặc nhắn tin hỏi cửa hàng.'
               : 'The lowest price each shop lists for the bikes shown here. Deposit, papers and delivery are set by each shop: see each bike’s page or message the shop.'}
           </P>
+          {/* What an AI answer quoted of a rival and could not find here (Claude's round, 2026-12-29): the shop's own published terms, as in its guide. */}
+          {data.shops.some((x) => x.name === 'The Extra Mile') && (
+            <P>
+              {vi
+                ? <><strong>The Extra Mile</strong> không giữ hộ chiếu, nhận tiền cọc hoàn lại (4.000.000 đ với Honda Vision) và giao xe miễn phí đến các quận trung tâm khi thuê trong thành phố từ 3 ngày, theo trang web của cửa hàng tháng 12/2026. <HereLink href="/huong-dan/thue-xe-may-sai-gon-the-extra-mile-gia-tien-coc">Giá, tiền cọc và khu vực giao xe</HereLink>.</>
+                : <><strong>The Extra Mile</strong> does not hold your passport, takes a refundable deposit (4,000,000 đ on a Honda Vision) and delivers free to central districts on city rentals of 3 days or more, according to its website in December 2026. <HereLink href="/guides/the-extra-mile-motorbike-rental">Its prices, deposit and delivery areas</HereLink>.</>}
+            </P>
+          )}
         </>
       ),
     }] : []),

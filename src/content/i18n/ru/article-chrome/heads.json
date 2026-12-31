@@ -1,5 +1,5 @@
 {
-  "source": "c4733d7e8904750c",
+  "source": "dde86c7b43c15739",
   "strings": {
     "Ho Chi Minh City Rent Prices by District": "Цены на аренду жилья в Хошимине по районам",
     "Ho Chi Minh City Rent Prices by District, {month}": "Цены на аренду жилья в Хошимине по районам, {month}",
@@ -18,6 +18,8 @@
     "{name}: open teaching jobs | {site}": "{name}: открытые вакансии для преподавателей | {site}",
     "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "Открытые вакансии для преподавателей в {name}, Хошимин. Отзывов и данных о зарплате от преподавателей пока нет.",
     "{name}: teacher reviews, pay and jobs | {site}": "{name}: отзывы преподавателей, зарплата и вакансии | {site}",
-    "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Что преподаватели говорят о {name}, Хошимин: голоса, плюсы и минусы, зарплата по данным преподавателей и открытые вакансии."
+    "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Что преподаватели говорят о {name}, Хошимин: голоса, плюсы и минусы, зарплата по данным преподавателей и открытые вакансии.",
+    "Homes and Apartments for Rent in Vietnam | {site}": "Аренда квартир и домов во Вьетнаме: снять жильё | {site}",
+    "Used Cars and Motorbikes for Sale in Vietnam | {site}": "Продажа б/у автомобилей и мотобайков во Вьетнаме | {site}"
   }
 }

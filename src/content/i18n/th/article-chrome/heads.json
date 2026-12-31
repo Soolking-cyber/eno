@@ -1,5 +1,5 @@
 {
- "source": "586bf1b1a3f8381b",
+ "source": "dde86c7b43c15739",
  "strings": {
   "Ho Chi Minh City Rent Prices by District": "ราคาค่าเช่าในนครโฮจิมินห์ แยกตามเขต",
   "Ho Chi Minh City Rent Prices by District, {month}": "ราคาค่าเช่าในนครโฮจิมินห์ แยกตามเขต, {month}",
@@ -18,6 +18,8 @@
   "{name}: open teaching jobs | {site}": "{name}: ตำแหน่งงานสอนที่เปิดรับ | {site}",
   "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "ตำแหน่งงานสอนที่เปิดรับที่ {name} นครโฮจิมินห์ ยังไม่มีรีวิวหรือรายงานเงินเดือนจากครู",
   "{name}: teacher reviews, pay and jobs | {site}": "{name}: รีวิวจากครู เงินเดือน และตำแหน่งงาน | {site}",
-  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "ครูพูดถึง {name} ในนครโฮจิมินห์อย่างไร: คะแนนโหวต สิ่งที่ดีและไม่ดี เงินเดือนที่ครูรายงาน และตำแหน่งงานที่เปิดรับ"
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "ครูพูดถึง {name} ในนครโฮจิมินห์อย่างไร: คะแนนโหวต สิ่งที่ดีและไม่ดี เงินเดือนที่ครูรายงาน และตำแหน่งงานที่เปิดรับ",
+  "Homes and Apartments for Rent in Vietnam | {site}": "เช่าบ้านและอพาร์ตเมนต์ในเวียดนาม | {site}",
+  "Used Cars and Motorbikes for Sale in Vietnam | {site}": "รถยนต์และมอเตอร์ไซค์มือสองในเวียดนาม | {site}"
  }
 }

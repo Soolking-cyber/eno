@@ -118,6 +118,21 @@ describe('a guide\'s live sentence, read with its lane', () => {
     expect(findMany).not.toHaveBeenCalled()
   })
 
+  it('a housing guide reads its own homes, and its See all opens the same ones (2026-12-31: a studio guide opened on 24 to 54 million đ flats)', async () => {
+    serve({ stats: [] })
+    const seeAll = async (slug: string) => ((await GuidePromoShelf({ promo: guidePromo(slug)!, slug })) as { props: { seeAll: string } }).props.seeAll
+    const studio = await seeAll('studio-apartment')
+    const where = JSON.stringify(findMany.mock.calls[0][0].where)
+    expect(where).toContain('aptType')
+    expect(where).toContain('"lte":10000000')
+    expect(studio).toBe('/?category=rentals&subcategory=apartment-rental&priceMin=2000000&priceMax=10000000&attr_aptType=studio')
+    findMany.mockClear()
+    const d3 = 'district-3-apartment-rents-ho-chi-minh-city'
+    const district = await seeAll(d3)
+    expect(JSON.stringify(findMany.mock.calls[0][0].where)).toContain('Quận 3')
+    expect(district).toBe('/?category=rentals&subcategory=apartment-rental&district=d3')
+  })
+
   it('no sentence without a lane, or without a brand name to print; the lane does not wait on the sentence', async () => {
     serve({ stats: nine, lane: 2, line: 0 })
     expect(await guideLiveLine(S26, 'en'), 'two cards: no lane').toBeNull()

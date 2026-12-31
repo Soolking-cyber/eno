@@ -4,6 +4,9 @@ import { scopedListingWhere } from '@/lib/edition-scope'
 import { LISTING_CARD_SELECT, serializeListingCard } from '@/lib/serialize'
 import { localizeListingTitles } from '@/lib/translate'
 import { provinceWhere } from '@/lib/province-match'
+import { attrWhere } from '@/lib/attr-match'
+import { districtMatchWhere } from '@/lib/district-match'
+import { DISTRICTS } from './listings-explorer.constants'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { PARTNER_STRIP, stripHref } from '@/lib/partner-strip'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
@@ -87,6 +90,12 @@ function pickWhere(t: TopicRead, p: GuidePick): object {
   if (p.priceMin !== undefined || p.priceMax !== undefined) and.push({ currency: '₫', price: { gte: p.priceMin ?? 1, lte: p.priceMax } })
   if (p.word) and.push(has(p.word))
   if (p.sub) and.push({ subcategorySlug: p.sub })
+  if (p.district) {
+    const match = DISTRICTS.find((x) => x.slug === p.district)?.match
+    // ⛔ An unknown key matches nothing, never everything (district-slug.ts): the lane goes on to its next pick.
+    and.push(match ? districtMatchWhere(match) : { id: { in: [] } })
+  }
+  for (const [k, v] of Object.entries(p.attrs ?? {})) and.push(attrWhere(k, v))
   for (const n of t.not ?? []) and.push({ NOT: has(n) })
   return and.length ? { AND: [t.where, ...and] } : t.where
 }
@@ -104,6 +113,8 @@ function pickHref(t: TopicRead, p: GuidePick): string {
   if (p.priceMin) q.set('priceMin', String(p.priceMin))
   if (p.priceMax) q.set('priceMax', String(p.priceMax))
   if (p.word) q.set('q', p.word)
+  if (p.district) q.set('district', p.district)
+  for (const [k, v] of Object.entries(p.attrs ?? {})) q.set(`attr_${k}`, v)
   if (p.city === 'hanoi') q.set('province', '01')
   else if (t.city) q.set('province', '79')
   return `/?${q.toString()}`

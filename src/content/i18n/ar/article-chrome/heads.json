@@ -1,5 +1,5 @@
 {
- "source": "586bf1b1a3f8381b",
+ "source": "dde86c7b43c15739",
  "strings": {
   "Ho Chi Minh City Rent Prices by District": "أسعار الإيجار في مدينة هو تشي منه حسب المنطقة",
   "Ho Chi Minh City Rent Prices by District, {month}": "أسعار الإيجار في مدينة هو تشي منه حسب المنطقة، {month}",
@@ -18,6 +18,8 @@
   "{name}: open teaching jobs | {site}": "{name}: وظائف تدريس شاغرة | {site}",
   "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "وظائف تدريس شاغرة في {name}، مدينة هو تشي منه. لا توجد مراجعات ولا تقارير رواتب من المعلمين حتى الآن.",
   "{name}: teacher reviews, pay and jobs | {site}": "{name}: مراجعات المعلمين والرواتب والوظائف | {site}",
-  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "ما يقوله المعلمون عن {name} في مدينة هو تشي منه: التصويتات، وما هو جيد وسيئ، والرواتب التي أبلغ عنها المعلمون، والوظائف الشاغرة."
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "ما يقوله المعلمون عن {name} في مدينة هو تشي منه: التصويتات، وما هو جيد وسيئ، والرواتب التي أبلغ عنها المعلمون، والوظائف الشاغرة.",
+  "Homes and Apartments for Rent in Vietnam | {site}": "منازل وشقق للإيجار في فيتنام | {site}",
+  "Used Cars and Motorbikes for Sale in Vietnam | {site}": "سيارات ودراجات نارية مستعملة للبيع في فيتنام | {site}"
  }
 }

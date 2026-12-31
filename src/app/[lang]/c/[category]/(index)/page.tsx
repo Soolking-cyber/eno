@@ -147,7 +147,7 @@ export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]
   // The English head counts its stock in the sentence, which no stored translation can match: a folder says it without the counts.
   const loaded = await loadCategory(category)
   if (!loaded) notFound()
-  const head = liveFolderOf(lang) ? await folderHead(lang, md, 'category', { name: loaded.cat.name }) : md
+  const head = liveFolderOf(lang) ? await folderHead(lang, md, loaded.cat.slug === 'rentals' || loaded.cat.slug === 'vehicles' ? loaded.cat.slug : 'category', { name: loaded.cat.name }) : md
   const lastPage = lastCategoryPage(await gridTotal(loaded.cat, loaded.live))
   // Past the last page: a 404 kept a minute, not this page's 6 h (category-pages-server.ts).
   if (page > lastPage) await pastLastPage()

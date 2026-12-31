@@ -1,5 +1,5 @@
 {
- "source": "586bf1b1a3f8381b",
+ "source": "dde86c7b43c15739",
  "strings": {
   "Ho Chi Minh City Rent Prices by District": "호찌민시 군별 임대료 시세",
   "Ho Chi Minh City Rent Prices by District, {month}": "호찌민시 군별 임대료 시세, {month}",
@@ -18,6 +18,8 @@
   "{name}: open teaching jobs | {site}": "{name}: 채용 중인 교사 일자리 | {site}",
   "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "호찌민시 {name}의 채용 중인 교사 일자리입니다. 아직 교사들의 후기나 급여 보고가 없습니다.",
   "{name}: teacher reviews, pay and jobs | {site}": "{name}: 교사 후기, 급여, 일자리 | {site}",
-  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "호찌민시 {name}에 대한 교사들의 이야기: 투표, 좋은 점과 나쁜 점, 교사들이 보고한 급여, 채용 중인 일자리."
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "호찌민시 {name}에 대한 교사들의 이야기: 투표, 좋은 점과 나쁜 점, 교사들이 보고한 급여, 채용 중인 일자리.",
+  "Homes and Apartments for Rent in Vietnam | {site}": "베트남의 주택·아파트 임대 | {site}",
+  "Used Cars and Motorbikes for Sale in Vietnam | {site}": "베트남의 중고차·중고 오토바이 매매 | {site}"
  }
 }

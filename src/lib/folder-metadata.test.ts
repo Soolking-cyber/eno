@@ -20,7 +20,16 @@ const values = { name: 'Rentals', place: 'District 1' }
 describe.each(LIVE_FOLDERS)('the head of a %s page', (lang) => {
   const strings = JSON.parse(readFileSync(`src/content/i18n/${lang}/article-chrome/heads.json`, 'utf8')).strings as Record<string, string>
 
-  it.each(['category', 'place', 'school', 'schoolJobs'] as const)('%s: the description is translated, and the title is the template’s', async (kind) => {
+  it('rentals and vehicles carry a title of their own, in the folder\'s words; without a translation, the category\'s', async () => {
+    dict.value = strings
+    const title = async (kind: 'rentals' | 'vehicles' | 'category') => (await folderHead(folderOf(lang), md, kind, values)).title
+    expect(await title('rentals')).not.toBe(await title('category'))
+    expect(await title('vehicles')).not.toBe(await title('category'))
+    dict.value = Object.fromEntries(Object.entries(strings).filter(([k]) => !/^(Homes and Apartments|Used Cars)/.test(k)))
+    expect(await title('rentals')).toBe(await title('category'))
+  })
+
+  it.each(['category', 'rentals', 'vehicles', 'place', 'school', 'schoolJobs'] as const)('%s: the description is translated, and the title is the template’s', async (kind) => {
     dict.value = strings
     const out = await folderHead(folderOf(lang), md, kind, values)
     // A title that is only names ("{name}: {place}") reads the same in both, and must not send the page back to English.

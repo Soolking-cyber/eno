@@ -10,6 +10,8 @@
   "coffeeDescription": "eno Trading's wholesale green Robusta listed on {site}, {day}: {low} – {high} per kg, {lowBag} – {highBag} per 60 kg bag. From one bag, by screen grade.",
   "coffeeDescriptionPlain": "Wholesale green Robusta from Đắk Lắk listed on {site}: prices per kg, per 60 kg bag and per tonne, by screen grade and defect ratio.",
   "categoryTitle": "{name} in Vietnam | {site}",
+  "rentalsTitle": "Homes and Apartments for Rent in Vietnam | {site}",
+  "vehiclesTitle": "Used Cars and Motorbikes for Sale in Vietnam | {site}",
   "categoryDescription": "{name} in Vietnam: live listings with prices, photos and locations on {site}. Filter by area and price.",
   "placeTitle": "{name}: {place} | {site}",
   "placeDescription": "{name}, {place}: live listings with prices, photos and locations on {site}. Filter by price.",

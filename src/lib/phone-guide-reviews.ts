@@ -23,8 +23,8 @@ export type PhoneGuideReview = {
 }
 
 export const PHONE_GUIDE_REVIEWS: readonly PhoneGuideReview[] = [
-  { slug: 'vat-refund-phone-vietnam', lang: 'en', pair: 'hoan-thue-vat-mua-dien-thoai', reviewedDigest: '0ec211de3f5bab02' },
-  { slug: 'hoan-thue-vat-mua-dien-thoai', lang: 'vi', pair: 'vat-refund-phone-vietnam', reviewedDigest: '02051e4935ecbca9' },
+  { slug: 'vat-refund-phone-vietnam', lang: 'en', pair: 'hoan-thue-vat-mua-dien-thoai', reviewedDigest: '45f2bf008c4370d3' },
+  { slug: 'hoan-thue-vat-mua-dien-thoai', lang: 'vi', pair: 'vat-refund-phone-vietnam', reviewedDigest: 'a845312347acc0d9' },
   { slug: 'best-place-to-buy-iphone-vietnam', lang: 'en', pair: 'mua-iphone-o-dau-uy-tin', reviewedDigest: '20998f7a8fd598a0' },
   { slug: 'mua-iphone-o-dau-uy-tin', lang: 'vi', pair: 'best-place-to-buy-iphone-vietnam', reviewedDigest: '3f40473d253a4aa3' },
   { slug: 'samsung-galaxy-buying-guide-vietnam', lang: 'en', pair: 'mua-samsung-galaxy-dong-nao', reviewedDigest: 'd29b35fce6ab2d6f' },
@@ -40,7 +40,7 @@ export const PHONE_GUIDE_REVIEWS: readonly PhoneGuideReview[] = [
   { slug: 'best-value-phones-vietnam', lang: 'en', pair: 'dien-thoai-tam-trung-dang-mua', reviewedDigest: 'a1ee5c15dd64d20a' },
   { slug: 'dien-thoai-tam-trung-dang-mua', lang: 'vi', pair: 'best-value-phones-vietnam', reviewedDigest: 'd53beaa03c3bb587' },
   { slug: 'chinh-hang-vs-xach-tay-vietnam', lang: 'en', pair: 'iphone-chinh-hang-va-xach-tay', reviewedDigest: 'a95612fd3afc3e69' },
-  { slug: 'iphone-chinh-hang-va-xach-tay', lang: 'vi', pair: 'chinh-hang-vs-xach-tay-vietnam', reviewedDigest: 'dea746f80103a34b' },
+  { slug: 'iphone-chinh-hang-va-xach-tay', lang: 'vi', pair: 'chinh-hang-vs-xach-tay-vietnam', reviewedDigest: '309bdd17c2ddbf0b' },
   { slug: 'iphone-18-vs-iphone-17-vietnam', lang: 'en', pair: 'co-nen-len-doi-iphone-18', reviewedDigest: 'b65e76eb883dda87' },
   { slug: 'co-nen-len-doi-iphone-18', lang: 'vi', pair: 'iphone-18-vs-iphone-17-vietnam', reviewedDigest: 'cb2f8301c3b96095' },
   { slug: 'iphone-vs-samsung-vietnam', lang: 'en', pair: 'nen-mua-iphone-hay-samsung', reviewedDigest: '0522098684546bed' },
@@ -49,7 +49,7 @@ export const PHONE_GUIDE_REVIEWS: readonly PhoneGuideReview[] = [
   { slug: 'dien-thoai-gap-nen-mua-loai-nao', lang: 'vi', pair: 'foldable-phones-vietnam', reviewedDigest: '8c79598328be0037' },
   { slug: 'esim-vietnam-guide', lang: 'en', pair: 'esim-viettel-vinaphone-mobifone', reviewedDigest: '13659107b2dcaee1' },
   { slug: 'esim-viettel-vinaphone-mobifone', lang: 'vi', pair: 'esim-vietnam-guide', reviewedDigest: 'ee542c14ec049f6e' },
-  { slug: 'ipad-buying-guide-vietnam', lang: 'en', pair: 'mua-ipad-loai-nao-tot', reviewedDigest: '04e4e1453160dc9b' },
+  { slug: 'ipad-buying-guide-vietnam', lang: 'en', pair: 'mua-ipad-loai-nao-tot', reviewedDigest: 'ebe04924086ee577' },
   { slug: 'mua-ipad-loai-nao-tot', lang: 'vi', pair: 'ipad-buying-guide-vietnam', reviewedDigest: 'ebc59747fa1d9af7' },
   { slug: 'phone-warranty-repair-vietnam', lang: 'en', pair: 'bao-hanh-sua-chua-dien-thoai', reviewedDigest: 'd70d758d28f3a5d9' },
   { slug: 'bao-hanh-sua-chua-dien-thoai', lang: 'vi', pair: 'phone-warranty-repair-vietnam', reviewedDigest: '9c736e81500d5c42' },

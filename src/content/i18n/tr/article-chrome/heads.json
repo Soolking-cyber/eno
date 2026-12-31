@@ -1,5 +1,5 @@
 {
- "source": "586bf1b1a3f8381b",
+ "source": "dde86c7b43c15739",
  "strings": {
   "Ho Chi Minh City Rent Prices by District": "Ho Chi Minh Şehri Bölgelere Göre Kira Fiyatları",
   "Ho Chi Minh City Rent Prices by District, {month}": "Ho Chi Minh Şehri Bölgelere Göre Kira Fiyatları, {month}",
@@ -18,6 +18,8 @@
   "{name}: open teaching jobs | {site}": "{name}: açık öğretmenlik ilanları | {site}",
   "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "Ho Chi Minh Şehri'ndeki {name} için açık öğretmenlik ilanları. Henüz öğretmenlerden yorum veya maaş bildirimi yok.",
   "{name}: teacher reviews, pay and jobs | {site}": "{name}: öğretmen yorumları, maaş ve ilanlar | {site}",
-  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Öğretmenlerin {name} hakkında söyledikleri, Ho Chi Minh Şehri: oylar, iyi ve kötü yönler, öğretmenlerin bildirdiği maaşlar ve açık ilanlar."
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Öğretmenlerin {name} hakkında söyledikleri, Ho Chi Minh Şehri: oylar, iyi ve kötü yönler, öğretmenlerin bildirdiği maaşlar ve açık ilanlar.",
+  "Homes and Apartments for Rent in Vietnam | {site}": "Vietnam'da Kiralık Ev ve Daire | {site}",
+  "Used Cars and Motorbikes for Sale in Vietnam | {site}": "Vietnam'da Satılık İkinci El Araba ve Motosiklet | {site}"
  }
 }

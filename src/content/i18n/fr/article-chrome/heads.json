@@ -1,5 +1,5 @@
 {
- "source": "586bf1b1a3f8381b",
+ "source": "dde86c7b43c15739",
  "strings": {
   "Ho Chi Minh City Rent Prices by District": "Prix des loyers à Hô-Chi-Minh-Ville par district",
   "Ho Chi Minh City Rent Prices by District, {month}": "Prix des loyers à Hô-Chi-Minh-Ville par district, {month}",
@@ -18,6 +18,8 @@
   "{name}: open teaching jobs | {site}": "{name} : postes d’enseignant à pourvoir | {site}",
   "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "Postes d’enseignant à pourvoir chez {name}, Hô-Chi-Minh-Ville. Aucun avis ni déclaration de salaire d’enseignants pour l’instant.",
   "{name}: teacher reviews, pay and jobs | {site}": "{name} : avis d’enseignants, salaires et offres | {site}",
-  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Ce que disent les enseignants de {name}, Hô-Chi-Minh-Ville : votes, points positifs et négatifs, salaires déclarés par les enseignants et postes à pourvoir."
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Ce que disent les enseignants de {name}, Hô-Chi-Minh-Ville : votes, points positifs et négatifs, salaires déclarés par les enseignants et postes à pourvoir.",
+  "Homes and Apartments for Rent in Vietnam | {site}": "Maisons et appartements à louer au Vietnam | {site}",
+  "Used Cars and Motorbikes for Sale in Vietnam | {site}": "Voitures et motos d'occasion à vendre au Vietnam | {site}"
  }
 }

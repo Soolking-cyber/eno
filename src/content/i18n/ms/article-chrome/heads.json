@@ -1,5 +1,5 @@
 {
- "source": "586bf1b1a3f8381b",
+ "source": "dde86c7b43c15739",
  "strings": {
   "Ho Chi Minh City Rent Prices by District": "Harga Sewa Bandar Raya Ho Chi Minh mengikut Daerah",
   "Ho Chi Minh City Rent Prices by District, {month}": "Harga Sewa Bandar Raya Ho Chi Minh mengikut Daerah, {month}",
@@ -18,6 +18,8 @@
   "{name}: open teaching jobs | {site}": "{name}: jawatan mengajar terbuka | {site}",
   "Open teaching jobs at {name}, Ho Chi Minh City. No reviews or pay reports from teachers yet.": "Jawatan mengajar terbuka di {name}, Bandar Raya Ho Chi Minh. Belum ada ulasan atau laporan gaji daripada guru.",
   "{name}: teacher reviews, pay and jobs | {site}": "{name}: ulasan guru, gaji dan jawatan | {site}",
-  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Apa kata guru tentang {name}, Bandar Raya Ho Chi Minh: undian, perkara yang baik dan buruk, gaji yang dilaporkan oleh guru dan jawatan terbuka."
+  "What teachers say about {name}, Ho Chi Minh City: votes, what is good and bad, pay reported by teachers and open jobs.": "Apa kata guru tentang {name}, Bandar Raya Ho Chi Minh: undian, perkara yang baik dan buruk, gaji yang dilaporkan oleh guru dan jawatan terbuka.",
+  "Homes and Apartments for Rent in Vietnam | {site}": "Rumah dan Apartmen untuk Disewa di Vietnam | {site}",
+  "Used Cars and Motorbikes for Sale in Vietnam | {site}": "Kereta dan Motosikal Terpakai untuk Dijual di Vietnam | {site}"
  }
 }
