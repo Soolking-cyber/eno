@@ -448,6 +448,11 @@ describe('listing and page', () => {
     expect(go({ kind: 'page', target: 'teacher-join' })).toMatchObject({ href: '/teachers/join', closes: true })
     expect(go({ kind: 'page', target: 'messages' })).toMatchObject({ href: '/messages', closes: true })
     expect(go({ kind: 'page', target: 'help' })).toEqual({ kind: 'page', href: '/help', label: 'Help center', closes: false })
+    // The person's own places (2026-12-31): opened, never changed.
+    expect(go({ kind: 'page', target: 'account' })).toEqual({ kind: 'page', href: '/dashboard/account', label: 'Account', closes: false })
+    expect(go({ kind: 'page', target: 'my-listings' })).toMatchObject({ href: '/dashboard/listings', closes: false })
+    expect(go({ kind: 'page', target: 'my-ads' })).toMatchObject({ href: '/dashboard/ads', closes: false })
+    expect(go({ kind: 'page', target: 'settings' })).toMatchObject({ href: '/dashboard/settings', closes: false })
     for (const t of ['admin', 'visa', 'constructor', '__proto__', 'toString', '']) expect(go({ kind: 'page', target: t })).toBeNull()
   })
 

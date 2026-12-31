@@ -132,6 +132,8 @@ async function openOnce(source: SttSource, on: {
    * (a noise it took back). Called on every answer; the page shows "Hearing you" from it.
    */
   activity?: (speaking: boolean) => void
+  /** The current utterance's words so far, final and still in progress, on every answer (the mascot shows them as they come). */
+  words?: (soFar: string) => void
 }, held: Held): Promise<LiveStt | 'refused' | null> {
   const checkReq = typeof source === 'string' ? () => fetch(`/api/classroom/sessions/${source}/stt-token`, { method: 'GET' }) : source.check
   const failedBecause = (what: string, note?: string) => noteFailure(source, what, note)
@@ -237,10 +239,10 @@ async function openOnce(source: SttSource, on: {
     lastHeardAt = Date.now()
     if (m.error_code) { failedBecause('error', `${m.error_code} ${m.error_type ?? ''}`.trim()); shutDown(true); return }
     // In-progress words of THIS utterance (by the audio clock) — with its final words so far, "the learner is speaking".
-    let pending = false
+    let coming = ''
     for (const t of m.tokens ?? []) {
       if (!t.is_final && typeof t.text === 'string' && t.text.trim() && t.text !== END && t.text !== FIN
-        && !(typeof t.start_ms === 'number' && t.start_ms < utterStartMs - 20)) { pending = true; break }
+        && !(typeof t.start_ms === 'number' && t.start_ms < utterStartMs - 20)) coming += t.text
     }
     for (const t of m.tokens ?? []) {
       if (!t.is_final || typeof t.text !== 'string') continue
@@ -263,7 +265,7 @@ async function openOnce(source: SttSource, on: {
       if (typeof t.end_ms === 'number') lastMs = t.end_ms
     }
     // (Not after the page paused for a turn this answer ended.)
-    if (streaming && !closed) on.activity?.(pending || finals.trim().length > 0)
+    if (streaming && !closed) { on.activity?.(!!coming || finals.trim().length > 0); if (coming || finals) on.words?.(finals + coming) }
   }
   const shutDown = (broke: boolean) => {
     if (closed) return

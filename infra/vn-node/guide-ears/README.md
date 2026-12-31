@@ -14,6 +14,11 @@ TinyASR (github.com/dkaraush/tinyasr, one pinned commit) on the VN box, in place
   oblige us to publish that program's source. Never push this image to a registry either.
 - **Two people at once** (`MAX_PEOPLE`), each with a reader on a thread of its own (`reader.ts`). A third is on Soniox. In December 2026 the guide had 1-5 talks
   a day, never more than 2 in an hour.
+- **A visitor without an account** (the mascot's "Say it", owner 2026-12-31): `POST /api/concierge/guest-ears` gives a key for one
+  answer. Its nonce starts with `g`, under the signature: heard 12 s at most, and only while a second place is free, so the last is always
+  a member's, and 700 messages (`GUEST_MESSAGES`): before that cap one guest's 190,000 tiny messages kept a reader busy past `LET_GO_MS`, which
+  ends the server. ⛔ Never Soniox. **Guests are heard only once this image is
+  built and started again:** `/health` says how many it takes (`guests`), and the site gives no key where it says nothing.
 - Nothing is stored; the log holds seconds and counts, never a word.
 - `/privacy`, the voice question and Settings name both listeners: this server, and Soniox when it is busy or down.
 

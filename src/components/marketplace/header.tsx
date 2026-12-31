@@ -47,10 +47,11 @@ import {
 import { RECENT_SEARCHES_KEY } from '@/lib/reco-signals'
 import { SITE_NAME } from '@/lib/edition'
 import { HEADER_SEARCH_INPUT_ID } from '@/lib/header-search'
+import { giveTyped, typedSearchClosed, typedSearchOpen } from '@/lib/concierge/typed-search'
 import { STROKE_NAV } from '@/lib/icon-tokens'
 // ⚠️ The rail's REAL open state, not a guess at it — see the logo's className below.
 import { useAccountPanel } from './account-panel'
-import { askForHelp } from '@/lib/concierge/client'
+import { askForHelp, helpStaysHere } from '@/lib/concierge/client'
 import { isComposingEnter } from '@/lib/ime-enter'
 
 // The typeahead listbox this bar owns. Static (one Header per page), and distinct
@@ -270,6 +271,12 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
   const [recentLocations, setRecentLocations] = useState<RecentLocation[]>([])
 
   const searchFormRef = useRef<HTMLFormElement>(null)
+  // The mascot waits for the sentence typed in the search it opened (typed-search.ts), as long as that search is open.
+  useEffect(() => {
+    if (!showSuggestions) return
+    typedSearchOpen()
+    return typedSearchClosed
+  }, [showSuggestions])
   // The panel hook's `release` (declared further down, where `panelOpen` is known), for the outside-press
   // handler registered above it. Synced in an effect beside the hook, never assigned during render.
   const releaseSearchRef = useRef<() => void>(() => {})
@@ -653,6 +660,8 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
   const submitSearch = (raw: string) => {
     committedRef.current = true
     const q = raw.trim()
+    // Typed in the search the mascot opened: it understands the sentence and moves the page itself (mascot-search.tsx).
+    if (giveTyped(q)) { cancelPhoneSearch(); return }
     if (onExplorer()) {
       window.dispatchEvent(new CustomEvent('eno:search', { detail: { query: q } }))
     } else {
@@ -691,10 +700,11 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
   }
   // The AI concierge — likewise the pill's ✨ (sm+) and the phone panel's first row: the VOICE guide's floating window for
   // the accounts its switch admits, on the explorer when asked from the messenger; the text assistant everywhere else and
-  // for everyone else (client.ts askForHelp — the one rule every "Ask eno AI" follows).
+  // for every other account; signed out, the mascot's sign-in line (client.ts askForHelp — the one rule every "Ask eno AI"
+  // follows).
   const openAi = () => {
-    releaseSearchPanel()
-    setShowSuggestions(false)
+    // Signed out, on a page being filled in or over a half-written message, nothing navigates (the bird answers): the panel's entry is popped, and the field let go so the keyboard does not hide the bird.
+    if (user && !helpStaysHere()) { releaseSearchPanel(); setShowSuggestions(false) } else cancelPhoneSearch()
     void askForHelp(router, variant)
   }
 
@@ -803,7 +813,8 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
         // scroll-down, slide back down + fade in on scroll-up (near the top = always shown).
         // ⛔ …but not below `sm` on the home page's lanes (`pinned`, owner-approved 2026-11-15 (build 8)): the media query
         // comes later in the sheet than the plain utilities, so there the bar stays where it is.
-        hidden && !phoneSearch ? cn('-translate-y-full opacity-0', pinned && 'max-sm:translate-y-0 max-sm:opacity-100') : 'translate-y-0 opacity-100',
+        // Never while somebody types in its field: the mascot's "Type instead" and the '/' key focus it on a scrolled page too.
+        hidden && !phoneSearch && !showSuggestions ? cn('-translate-y-full opacity-0', pinned && 'max-sm:translate-y-0 max-sm:opacity-100') : 'translate-y-0 opacity-100',
         phoneSearch && 'max-sm:z-overlay',
         // ⛔ NOT ON THE POST FLOW ON A PHONE (owner-approved 2026-11-16, hub Q22; the `post-bar` variant in globals.css):
         // the wizard's one 56px task bar (× + "Create a listing") stands in for this header there. Decided by the

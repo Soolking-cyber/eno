@@ -142,6 +142,20 @@ describe('streamTurn', () => {
     await t.done
   })
 
+  it('⛔ the reply moved to the box (the guide: one voice an answer): a voice already made ahead elsewhere is not used', async () => {
+    const asked: string[] = []
+    let boxed = false
+    const guide = Object.assign(async (text: string, _s: AbortSignal, o?: { ahead?: boolean; box?: boolean }) => {
+      asked.push(`${text}${o?.box ? '+box' : o?.ahead ? '+ahead' : ''}`)
+      // Soniox was slow for this one: the box says it, while the next one was already asked for ahead.
+      if (!o?.ahead) { await new Promise((r) => setTimeout(r, 5)); boxed = true }
+      return { rate: 16000, chunks: (async function* () { yield new Uint8Array(4) })() }
+    }, { ahead: () => (boxed ? 0 : 2), turnMs: 20, boxed: () => boxed }) as Speaker
+    const t = turn(brain({ kind: 'safety', harm: false }, { kind: 'say', text: 'A one.' }, { kind: 'say', text: 'B two.' }, { kind: 'final', reply: REPLY({ reply: 'A one. B two.' }), model: 'm', calls: 1 }), { speak: guide })
+    await collect(t.lines)
+    expect(asked).toEqual(['A one.', 'B two.+ahead', 'B two.+box'])
+    await t.done
+  })
   it('the CURRENT line\'s failed voice is not asked again (its own ask already had the box behind it)', async () => {
     const asked: string[] = []
     const fails = Object.assign(async (text: string, _s: AbortSignal, o?: { ahead?: boolean; box?: boolean }) => {

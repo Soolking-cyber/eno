@@ -11,15 +11,13 @@ import { GuideLineFlag } from './guide-line-flag'
 import { hapticTap } from '@/lib/haptics'
 import { cn } from '@/lib/utils'
 import { streamTo16k } from '@/lib/classroom/wav'
-import { audioNeedsGesture } from '@/components/classroom/session/avatar-stage'
-import { bufferFromPcm16, decodeLine, partPlayer, pcmFromBase64, resamplePcm16 } from '@/components/classroom/session/voice'
+import { bufferFromPcm16, decodeLine, partPlayer, pcmFromBase64 } from '@/components/classroom/session/voice'
 import { STARTED } from '@/lib/concierge/stale-page'
 import { useRecorder, type MicState } from '@/components/classroom/session/use-recorder'
 import { isFiller, openLiveStt, type LiveStt } from '@/components/classroom/session/live-stt'
 import { beginTrace, mark } from '@/components/classroom/session/trace'
 import { guidedPageLang, type ConciergeMessage } from '@/lib/concierge/client'
-import type { GuideFaceConfig } from '@/lib/concierge/guide-assets'
-import { FACE_PCM_RATE, GuideFace, type GuideHandle } from './guide-face'
+import { GuideFace, type Phase } from './guide-face'
 
 /**
  * THE VOICE CONCIERGE'S WINDOW — the page inside the floating frame (src/components/concierge/concierge-host.tsx). The
@@ -32,11 +30,8 @@ import { FACE_PCM_RATE, GuideFace, type GuideHandle } from './guide-face'
  * Differences, each deliberate: no clip path (the turn route takes words only — without live listening the chips still
  * work), no drills, no clock on screen (the session ends itself — config.ts), and the window CLOSES after IDLE_MS of
  * silence or at the session's end: the listening stream is billed while it is open, idle included.
- * The face is the guide drawn in this browser (guide-face.tsx — TalkingHead, since 2026-10-28; Spatius before): it plays
- * the guide's voice itself and needs no token.
+ * Blood selects the poses. The audio player owns playback and turn completion even when animation is disabled.
  */
-type Phase = 'intro' | 'connecting' | 'listening' | 'hearing' | 'thinking' | 'speaking' | 'mic_denied' | 'refused'
-
 type Line =
   | { kind: 'heard'; learnerText: string }
   | { kind: 'go'; href: string; label: string; closes: boolean }
@@ -49,7 +44,7 @@ type Line =
   | { kind: 'bye' }
   | { kind: 'end' }
 
-type Started = { session: string; deadline: number; face: GuideFaceConfig | null; opening: { text: string; audio: string | null } }
+type Started = { session: string; deadline: number; opening: { text: string; audio: string | null } }
 type HistoryItem = { role: 'user' | 'assistant'; text: string }
 
 /** How long one answer may take (the route runs 40 s at most). */
@@ -59,10 +54,6 @@ const PATIENCE_MS = 1_200
 /** Behind Soniox's own end-of-turn cap, the page's backstop (session-screen.tsx LIVE_BACKSTOP_MS, adults). */
 const LIVE_BACKSTOP_MS = 200
 const REPLY_GRACE_MS = 5_000
-const FACE_PREP_MS = 20_000
-const FACE_CONNECT_MS = 8_000
-const OPENING_PLAY_MS = 5_000
-const FACE_TALKOVER_GRACE_MS = 3_000
 const LIVE_CHUNK = 1_600
 const LIVE_WORDS_MS = 3_000
 const LIVE_TEXT_MAX_CHARS = 1_000
@@ -75,7 +66,7 @@ const START_WAIT_MS = 15_000
 /** How long each of eno's facts stays on the start screen. */
 const FACT_MS = 5_000
 
-const freshReply = (id: number) => ({ id, given: 0, lastGiven: false, played: false, audioMs: 0, startedAt: 0, toFace: false, armed: false })
+const freshReply = (id: number) => ({ id, given: 0, lastGiven: false, audioMs: 0, startedAt: 0, armed: false })
 
 /** The page under the window: its public path + query (same origin, so the frame may read it). */
 function parentHref(): string {
@@ -87,15 +78,13 @@ function toHost(m: ConciergeMessage): void {
   window.parent.postMessage(m, window.location.origin)
 }
 
-export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceConfig | null; open: boolean }) {
+export function ConciergeFrame({ open }: { open: boolean }) {
   const { tr, lang } = useLanguage()
   const [phase, setPhase] = useState<Phase>('intro')
   // While she talks the host lights the window's edge (concierge-host.tsx data-speaking); off again when this page goes.
   const talking = phase === 'speaking'
   useEffect(() => { toHost({ type: 'eno-concierge:speaking', on: talking }) }, [talking])
   useEffect(() => () => toHost({ type: 'eno-concierge:speaking', on: false }), [])
-  const [mode, setMode] = useState<'avatar' | 'voice'>(initialFace ? 'avatar' : 'voice')
-  const [prep, setPrep] = useState<'drawing' | 'ready'>(initialFace ? 'drawing' : 'ready')
   const [muted, setMuted] = useState(false)
   const [caption, setCaption] = useState('')
   const [heardLine, setHeardLine] = useState('')
@@ -145,15 +134,12 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
   const phaseRef = useRef(phase)
   phaseRef.current = phase
   const go = useCallback((p: Phase) => { phaseRef.current = p; setPhase(p) }, [])
-  const modeRef = useRef(mode)
-  modeRef.current = mode
   const mutedRef = useRef(muted)
   mutedRef.current = muted
   const session = useRef<Started | null>(null)
   const ctxRef = useRef<AudioContext | null>(null)
   const player = useRef<ReturnType<typeof partPlayer> | null>(null)
-  const stage = useRef<GuideHandle>(null)
-  const opening = useRef<AudioBuffer | null>(null)
+  const meter = useRef<AnalyserNode | null>(null)
   const reply = useRef(freshReply(0))
   const ended = useRef(false)
   const turnAbort = useRef<AbortController | null>(null)
@@ -174,10 +160,6 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
   const vadEnded = useRef(false)
   const held = useRef({ text: '', ms: 0 })
   const turnGen = useRef(0)
-  const faceLive = useRef(false)
-  const faceGone = useRef(!initialFace)
-  const openingSaid = useRef(false)
-  const openingAtFace = useRef<{ id: number; buffer: AudioBuffer; timer: ReturnType<typeof setTimeout> } | null>(null)
   const history = useRef<HistoryItem[]>([])
   const lastActivity = useRef(Date.now())
   /**
@@ -211,20 +193,6 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
   })
   const releaseRec = rec.release
 
-  const dropFace = useCallback(() => {
-    faceGone.current = true
-    faceLive.current = false
-    modeRef.current = 'voice'
-    setMode('voice')
-    setPrep('ready')
-  }, [])
-
-  useEffect(() => {
-    if (prep !== 'drawing') return
-    const t = setTimeout(() => { mark('face: not drawn in time — voice-only'); dropFace() }, FACE_PREP_MS)
-    return () => clearTimeout(t)
-  }, [dropFace, prep])
-
   const patience = useCallback(() => {
     const l = liveStt.current
     return l ? Math.max(PATIENCE_MS, l.maxDelayMs + LIVE_BACKSTOP_MS) : PATIENCE_MS
@@ -232,7 +200,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
 
   const listen = useCallback(() => {
     if (ended.current) return
-    // Every way an answer's voice finishes (the speakers, the face, the watchdog, nothing to say) comes back here.
+    // Every way a reply finishes (playback, the watchdog, nothing to say) comes back here.
     if (byeTurn.current && byeTurn.current === turnGen.current) { closeRef.current('goodbye'); return }
     go('listening')
     // Without its ears the window still offers something to tap after every answer (offerStarters keeps an answer's own).
@@ -244,7 +212,6 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
 
   const stopSpeaking = useCallback(() => {
     player.current?.stop()
-    stage.current?.interrupt()
   }, [])
 
   const armBargeIn = useCallback(() => {
@@ -254,27 +221,22 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
     rec.listen({ endMs: patience(), barge: true })
   }, [patience, rec])
 
-  /** Some of the guide's line — raw PCM from the voice server, or the opening — to the face when it is live, else the speakers. */
+  /** Schedule the opening and the streamed PCM through a single player. */
   const give = useCallback((audio: AudioBuffer | { pcm: Int16Array; rate: number }, last: boolean) => {
     if (ended.current) return
     const ctx = ctxRef.current
     if (!ctx) return
     const r = reply.current
-    // ⛔ Nothing after the reply's end: to the face, a send after its end flag starts a new reply over this one.
     if (r.lastGiven) { mark('audio after the reply ended — dropped'); return }
     touch()
-    if (r.given === 0) {
-      r.startedAt = performance.now()
-      r.toFace = modeRef.current === 'avatar' && faceLive.current
-      if (r.toFace) { const id = r.id; setTimeout(() => { if (reply.current.id === id) armBargeIn() }, FACE_TALKOVER_GRACE_MS) }
-    }
+    if (r.given === 0) r.startedAt = performance.now()
     if (phaseRef.current !== 'speaking') { go('speaking'); mark('first sound out') }
-    if (!r.toFace) armBargeIn()
+    armBargeIn()
     r.given += 1
     r.audioMs += audio instanceof AudioBuffer ? audio.duration * 1000 : (audio.pcm.length / audio.rate) * 1000
     if (last) {
       r.lastGiven = true
-      // ⛔ Never stuck on "talking": whatever the face or the speakers fail to report, the person's turn comes back.
+      // If playback never reports completion, still give the visitor their turn back.
       const id = r.id
       const left = r.audioMs - (performance.now() - r.startedAt)
       setTimeout(() => {
@@ -284,15 +246,16 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
         listen()
       }, Math.max(0, left) + REPLY_GRACE_MS)
     }
-    if (r.toFace) {
-      const ok = audio instanceof AudioBuffer ? stage.current?.speakPart(audio, last) : stage.current?.speakPcm(resamplePcm16(audio.pcm, audio.rate, FACE_PCM_RATE), last)
-      if (ok) return
-      r.toFace = false
-      armBargeIn()
-    }
     setWaiting(false)
     const buffer = audio instanceof AudioBuffer ? audio : bufferFromPcm16(ctx, audio.pcm, audio.rate)
-    player.current ??= partPlayer(ctx)
+    if (!player.current) {
+      // Optional output tap for the mouth. The microphone has its own graph.
+      try {
+        meter.current = ctx.createAnalyser()
+        meter.current.fftSize = 1024
+      } catch { meter.current = null }
+      player.current = partPlayer(ctx, meter.current)
+    }
     // ⛔ THIS reply's end only (pre-review, codex): a talked-over reply's late completion never hands back a newer one.
     const id = r.id
     void player.current.play(buffer).then(() => {
@@ -313,6 +276,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
     const ctx = ctxRef.current
     ctxRef.current = null
     player.current = null
+    meter.current = null
     void ctx?.close().catch(() => {})
   }, [releaseRec, stopSpeaking])
 
@@ -396,7 +360,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
     }
   }
 
-  /** The reply is over (its last frames came, or never will): close it once, so the face or the speakers hand the turn back. */
+  /** Once the final chunk arrives or the stream ends, hand the turn back exactly once. */
   const closeReply = () => {
     const ctx = ctxRef.current
     if (!ctx || ended.current || phaseRef.current === 'hearing' || reply.current.lastGiven) return
@@ -613,48 +577,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
 
   useEffect(() => { if (!notice) return; const t = setTimeout(() => setNotice(null), 4_000); return () => clearTimeout(t) }, [notice])
 
-  const openingToSpeakers = useCallback((id: number, why: string): boolean => {
-    const o = openingAtFace.current
-    if (!o || o.id !== id) return false
-    openingAtFace.current = null
-    clearTimeout(o.timer)
-    if (ended.current || reply.current.id !== id || reply.current.played || !reply.current.toFace) return false
-    mark(why)
-    stage.current?.interrupt()
-    dropFace()
-    reply.current = freshReply(id + 1)
-    give(o.buffer, true)
-    return true
-  }, [dropFace, give])
-
-  /** The opening line — ONE owner: the face when it is live, else the speakers; then the person's turn. */
-  const sayOpening = useCallback(() => {
-    if (ended.current || openingSaid.current) return
-    openingSaid.current = true
-    const b = opening.current
-    opening.current = null
-    if (!b) { setWaiting(false); listen(); return }
-    reply.current = freshReply(reply.current.id + 1)
-    give(b, true)
-    if (!reply.current.toFace) return
-    const id = reply.current.id
-    openingAtFace.current = { id, buffer: b, timer: setTimeout(() => { openingToSpeakers(id, 'face: the opening never started — the speakers say it') }, OPENING_PLAY_MS) }
-  }, [give, listen, openingToSpeakers])
-
-  const onPlaying = useCallback((on: boolean) => {
-    if (on) {
-      if (phaseRef.current !== 'speaking' || !reply.current.toFace) return
-      reply.current.played = true
-      const o = openingAtFace.current
-      if (o && o.id === reply.current.id) { clearTimeout(o.timer); openingAtFace.current = null }
-      setWaiting(false)
-      armBargeIn()
-      return
-    }
-    if (phaseRef.current === 'speaking' && reply.current.lastGiven && reply.current.played) { mark('face: done'); listen() }
-  }, [armBargeIn, listen])
-
-  /** The Start tap: the face's audio (inside this tap — iOS), the microphone, then the session, live listening and the face. */
+  /** Resume audio during the Start gesture (iOS), then open the microphone and session. */
   const begin = async () => {
     // ⛔ ONE START AT A TIME (pre-review, codex): a second tap while the first is starting would make a second session.
     if (starting.current || session.current) return
@@ -673,9 +596,6 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
     document.documentElement.setAttribute(STARTED, '')
     setRefusal(null)
     beginTrace('start')
-    const primed = modeRef.current === 'avatar' && !!stage.current?.prime()
-    if (primed) mark('face: audio started in the tap')
-    else if (modeRef.current === 'avatar' && audioNeedsGesture()) { mark('face: audio not started in the tap — voice-only'); dropFace() }
     try {
       const ctx = ctxRef.current ?? new AudioContext()
       ctxRef.current = ctx
@@ -734,28 +654,12 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
       else if (instead) setDeaf(false)
     }) }
     hear(false)
-    const audio = s.opening.audio ? decodeLine(ctx, s.opening.audio).catch(() => null) : Promise.resolve(null)
-    const withFace = modeRef.current === 'avatar' && !faceGone.current && !!s.face
-    // The drawn face opens its stream (no token: it is drawn in this browser) — bounded, like any start step.
-    const connected = withFace
-      ? await Promise.race([stage.current?.connect() ?? Promise.resolve(false), new Promise<boolean>((res) => setTimeout(() => res(false), FACE_CONNECT_MS))])
-      : false
-    opening.current = await audio
+    const audio = s.opening.audio ? await decodeLine(ctx, s.opening.audio).catch(() => null) : null
     if (ended.current) return
-    if (connected && modeRef.current === 'avatar' && !faceGone.current) { faceLive.current = true; mark('face: live') }
-    else if (withFace && !faceGone.current) { mark('face: not connected in time — voice-only'); dropFace() }
-    sayOpening()
+    if (!audio) { setWaiting(false); listen(); return }
+    reply.current = freshReply(reply.current.id + 1)
+    give(audio, true)
   }
-
-  const onFallback = useCallback(() => {
-    if (faceGone.current) return
-    mark('face: fell back to voice')
-    const o = openingAtFace.current
-    if (o && openingToSpeakers(o.id, 'face: failed before the opening sounded — the speakers say it')) return
-    const wasFace = reply.current.toFace
-    dropFace()
-    if (phaseRef.current === 'speaking' && wasFace) { stopSpeaking(); listen() }
-  }, [dropFace, listen, openingToSpeakers, stopSpeaking])
 
   const toggleMute = () => {
     hapticTap()
@@ -795,7 +699,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
       : notice ? tr('Something went wrong — try again.', 'Đã có lỗi — hãy thử lại.') : null
 
   const chatButton = (
-    <Button size="sm" variant="secondary" onClick={toChat}>{tr('Chat with eno AI', 'Chat với eno AI')}</Button>
+    <Button size="sm" variant="secondary" onClick={toChat} className="max-[176px]:whitespace-normal max-[176px]:px-1">{tr('Chat with eno AI', 'Chat với eno AI')}</Button>
   )
   /** The text assistant, one tap away (owner, 2026-10-28: "the message one is fallback") — a keyboard key, its words its name. */
   const typeInstead = tr('Prefer typing? Chat with eno AI', 'Muốn gõ chữ? Chat với eno AI')
@@ -810,11 +714,8 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
   }
   /** Nothing to retry: the account's day, or the site's, is used up — only the text assistant is offered. */
   const capped = phase === 'refused' && (refusal === 'limit_reached' || refusal === 'guide_busy')
-  /** The panel under the words: the page's own surface (white; the dark canvas in dark mode, where the white photo plate would
-   *  put light text on white), lifted by the plate's shadow. The controls over her picture keep the white plate (the ✕'s). */
-  // ⛔ NEVER OVER THE CAPSULE (commit review): the panel stops 3rem under the tile's top, below the controls, and scrolls
-  // inside if a long notice, a long translation or the landscape tile asks for more.
-  const PLATE = 'max-h-[calc(100%-3rem)] overflow-y-auto overscroll-contain rounded-xl bg-background p-2.5 shadow-plate'
+  // Reserve space above the scrollable panel for the controls and the mascot, even with long translations.
+  const PLATE = 'max-h-[calc(100%-3.25rem)] shrink-0 overflow-y-auto overscroll-contain rounded-xl bg-background p-2.5 shadow-plate'
   /** The five dots (Meta AI's meter): they ripple while she listens, fade in turn while she thinks or connects. */
   const dotsFor = phase === 'listening' || phase === 'hearing' ? 'listening' : phase === 'thinking' || (phase === 'connecting' && waiting) ? 'thinking' : null
   const intro = phase === 'intro' || phase === 'refused' || phase === 'mic_denied'
@@ -833,19 +734,12 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
    * edge lit while she talks (the host's data-speaking); the status words stay for screen readers (sr-only, polite).
    */
   return (
-    <div className="relative h-full w-full overflow-hidden">
-      <div className="absolute inset-0">
-        <GuideFace
-          ref={stage}
-          mode={mode}
-          face={initialFace}
-          name={tr('eno guide', 'Trợ lý eno')}
-          speaking={phase === 'speaking'}
-          onDrawn={() => setPrep('ready')}
-          onFallback={onFallback}
-          onPlaying={onPlaying}
-        />
-      </div>
+    <div className={cn(
+      'relative flex h-full w-full flex-col gap-1 overflow-hidden px-2 pb-2 max-[176px]:px-1',
+      // At high zoom the portrait and the two corner buttons need separate rows.
+      intro ? 'pt-1 max-[176px]:pt-10' : 'pt-10',
+    )}>
+      <GuideFace phase={phase} canHear={!muted && !deaf && !micDown} meter={meter} />
 
       <p className="sr-only" aria-live="polite">{phase === 'connecting' && waiting ? tr('Connecting…', 'Đang kết nối…') : status}</p>
 
@@ -864,7 +758,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
           </IconButton>
         )}
         {dotsFor && (
-          <span data-dots={muted && dotsFor === 'listening' ? undefined : dotsFor} aria-hidden className="flex h-7 items-center gap-1 px-1">
+          <span data-dots={muted && dotsFor === 'listening' ? undefined : dotsFor} aria-hidden className="flex h-7 items-center gap-1 px-1 max-[176px]:hidden">
             {[0, 1, 2, 3, 4].map((i) => <span key={i} className={cn('concierge-dot block size-1.5 rounded-full', muted && dotsFor === 'listening' ? 'bg-ink-4' : 'bg-brand')} />)}
           </span>
         )}
@@ -875,12 +769,12 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
       </div>
 
       {intro && (
-        <div className={cn('absolute inset-x-2 bottom-2 flex flex-col gap-2.5', PLATE)}>
-          <p key={phase === 'intro' ? fact % facts.length : phase} className="text-pretty text-t-meta text-muted-foreground">{message}</p>
+        <div className={cn(PLATE, 'flex flex-col gap-2.5 [@media(max-height:215px)]:gap-1 [@media(max-height:215px)]:px-2 [@media(max-height:215px)]:py-1.5 max-[176px]:gap-1 max-[176px]:p-1.5')}>
+          <p key={phase === 'intro' ? fact % facts.length : phase} className={cn('text-pretty text-t-meta text-muted-foreground', phase === 'intro' ? 'min-h-lh overflow-y-auto max-[176px]:leading-tight [@media(max-height:184px)]:leading-tight' : 'shrink-0')}>{message}</p>
           {capped ? chatButton : (
-            <Button variant="cta" disabled={prep !== 'ready'} onClick={() => void begin()} className="h-10 self-stretch rounded-xl px-3 text-t-card font-bold">
-              <Mic aria-hidden />
-              {prep !== 'ready' ? tr('Getting ready…', 'Đang chuẩn bị…') : tr('Start talking', 'Bắt đầu nói')}
+            <Button variant="cta" onClick={() => void begin()} className="h-10 shrink-0 self-stretch rounded-xl px-3 text-t-card font-bold max-[176px]:whitespace-normal max-[176px]:px-1">
+              <Mic aria-hidden className="max-[176px]:hidden" />
+              {tr('Start talking', 'Bắt đầu nói')}
             </Button>
           )}
           {phase !== 'intro' && !capped && chatButton}
@@ -888,7 +782,7 @@ export function ConciergeFrame({ face: initialFace, open }: { face: GuideFaceCon
       )}
 
       {live && (words || noticeText || chips.length > 0 || ((deaf || micDown) && phase !== 'hearing')) && (
-        <div className={cn('absolute inset-x-2 bottom-2 flex flex-col gap-2', PLATE)}>
+        <div className={cn('flex flex-col gap-2', PLATE)}>
           {noticeText && <p className="text-t-meta text-ink-3">{noticeText}</p>}
           {/* Without her ears the way out is said in words too, not only the blue key (commit review). */}
           {(deaf || micDown) && phase !== 'hearing' && <div>{chatButton}</div>}

@@ -1,7 +1,7 @@
 //! `src/lib/classroom/session-voice.ts`; unit `shared:lib/classroom#5`, note `shared-lib_classroom-5.md`.
 //!
-//! Who speaks each line: Soniox first, eno's own speech server ("the box") behind it. The voice guide (`first`) turns it round: the box first,
-//! Soniox for what the box cannot say. Everything kept here (rests, broken voices, made lines) lives in one process: make one [`SessionVoice`].
+//! Who speaks each line: Soniox first, eno's own speech server ("the box") behind it. `guide`: the voice guide's lines,
+//! which the box may also say in Vietnamese. `first`: the box first, Soniox for what it cannot say (no caller now). Everything kept here (rests, broken voices, made lines) lives in one process: make one [`SessionVoice`].
 //!
 //! The work runs in tasks of its own: a caller who leaves stops neither a line nor the count of a failure.
 #![warn(unused, clippy::all, clippy::todo)]
@@ -75,7 +75,9 @@ const GUIDE_LINE: SynthOpts = SynthOpts {
 #[derive(Clone, Copy, Debug, Default)]
 pub struct BoxOpts {
     pub busy_retry: Option<bool>,
-    /// The voice guide's: the box first for a line it can say.
+    /// The voice guide's lines: the box stands behind Soniox in Vietnamese too, and each line is marked as a guide's there.
+    pub guide: bool,
+    /// The box first for a line it can say. No caller since 2026-12-31, as in the TypeScript.
     pub first: bool,
 }
 
@@ -83,6 +85,8 @@ pub struct BoxOpts {
 pub enum VoiceRef<'a> {
     Id(&'a str),
     Tutor(&'a TutorVoice),
+    /// The mascot's, which no picker lists.
+    Voice(&'static Voice),
 }
 
 /// Read for every attempt: the pace changes inside a reply.
@@ -426,7 +430,7 @@ impl SessionVoice {
             return;
         }
         let v = self.voice_of(voice);
-        let cfg = self.box_for(style, opts.first).filter(|_| opts.first);
+        let cfg = self.box_for(style, opts).filter(|_| opts.first);
         if let Some(cfg) = cfg
             && self.box_up(lang_of(style))
         {
@@ -452,15 +456,12 @@ impl SessionVoice {
         opts: BoxOpts,
     ) -> Result<String, SpeechError> {
         let v = self.voice_of(voice);
-        let cfg = self.box_for(style, opts.first);
+        let cfg = self.box_for(style, opts);
         let (this, text, style) = (self.clone(), text.to_owned(), style.clone());
         let audio = run(async move {
             match cfg {
                 Some(cfg) if opts.first => this.guide_line(cfg, &text, &v, &style, wait).await,
-                cfg => {
-                    this.lesson_line(cfg, &text, &v, &style, wait, opts.busy_retry)
-                        .await
-                }
+                cfg => this.lesson_line(cfg, &text, &v, &style, wait, opts).await,
             }
         });
         Ok(js_compat::base64::encode(&audio.await?))
@@ -475,7 +476,7 @@ impl SessionVoice {
     ) -> Option<Arc<dyn Speaker>> {
         let v = self.voice_of(voice);
         let now = style();
-        let cfg = self.box_for(&now, opts.first);
+        let cfg = self.box_for(&now, opts);
         if cfg.is_none() && !self.engines.soniox_set_up() {
             return None;
         }
@@ -494,7 +495,8 @@ impl SessionVoice {
                 v,
                 style,
                 cfg,
-                busy_retry: opts.busy_retry,
+                opts,
+                boxed: Arc::default(),
             }),
         })
     }
@@ -508,11 +510,11 @@ impl SessionVoice {
 
     /// A tutor's own voice while it is in use and not broken here, else the stock voice.
     fn voice_of(&self, voice: VoiceRef<'_>) -> Spoken {
-        let (id, own) = match voice {
-            VoiceRef::Id(id) => (id, None),
-            VoiceRef::Tutor(tutor) => (tutor.stock.as_str(), tutor.own.as_deref()),
+        let (stock, own) = match voice {
+            VoiceRef::Id(id) => (self.engines.voice(id), None),
+            VoiceRef::Tutor(tutor) => (self.engines.voice(&tutor.stock), tutor.own.as_deref()),
+            VoiceRef::Voice(voice) => (voice, None),
         };
-        let stock = self.engines.voice(id);
         match own.filter(|own| !own.is_empty() && !self.broken(own, false)) {
             Some(own) => Spoken {
                 id: stock.id,
@@ -528,10 +530,10 @@ impl SessionVoice {
     }
 
     /// The box speaks English, and Vietnamese for the guide alone. Nothing else ever goes there.
-    fn box_for(&self, style: &VoiceStyle, first: bool) -> Option<LocalSpeechConfig> {
+    fn box_for(&self, style: &VoiceStyle, opts: BoxOpts) -> Option<LocalSpeechConfig> {
         match lang_of(style) {
             "en" => self.engines.box_config(),
-            "vi" if first => self.engines.box_config(),
+            "vi" if opts.first || opts.guide => self.engines.box_config(),
             _ => None,
         }
     }
@@ -745,7 +747,7 @@ impl SessionVoice {
         v: &Spoken,
         style: &VoiceStyle,
         wait: Duration,
-        busy_retry: Option<bool>,
+        opts: BoxOpts,
     ) -> Result<Bytes, SpeechError> {
         if self.soniox_up() {
             match in_time(self.soniox_whole(text, v, style), wait).await {
@@ -768,8 +770,8 @@ impl SessionVoice {
         }
         let cfg = cfg.ok_or(no_voice(503))?;
         let opts = SynthOpts {
-            busy_retry,
-            guide: false,
+            busy_retry: opts.busy_retry,
+            guide: opts.guide,
         };
         self.engines.box_line(&cfg, text, v.id, style, opts).await
     }
@@ -1011,7 +1013,9 @@ struct LessonSpeaker {
     v: Spoken,
     style: StyleFn,
     cfg: Option<LocalSpeechConfig>,
-    busy_retry: Option<bool>,
+    opts: BoxOpts,
+    /// The guide's reply was spoken by our own server once: its other voice says the rest too, one voice an answer.
+    boxed: Arc<AtomicBool>,
 }
 
 impl LessonSpeaker {
@@ -1025,10 +1029,11 @@ impl LessonSpeaker {
             return self.vietnamese(text, cancel, o.ahead).await;
         }
         // Its turn came after a voice made ahead failed: the box says it at once.
-        if o.boxed && self.cfg.is_some() {
+        let boxed = self.boxed();
+        if !o.ahead && (o.boxed || boxed) && self.cfg.is_some() {
             return self.on_box(text, cancel).await;
         }
-        if self.voices.soniox_up() {
+        if self.voices.soniox_up() && !boxed {
             // A line asked for ahead may queue behind the one being heard: that is never Soniox being slow.
             let budget = (self.cfg.is_some() && !o.ahead).then_some(SONIOX_FIRST_SOUND);
             let e = match self.on_soniox(text, cancel, budget).await {
@@ -1039,7 +1044,9 @@ impl LessonSpeaker {
             if cancel.is_cancelled() {
                 return Err(e);
             }
-            if !(o.ahead && e.status == 504) {
+            // Nor does a guide's line missing its short wait rest Soniox for the lessons.
+            let guide = self.opts.guide && self.cfg.is_some();
+            if !((o.ahead || guide) && e.status == 504) {
                 self.voices.soniox_failed(&e, "stream");
             }
             // A line asked for ahead is asked for again in its turn: the box only ever makes the line being heard.
@@ -1089,13 +1096,32 @@ impl LessonSpeaker {
     ) -> Result<VoiceStream, SpeechError> {
         let cfg = self.cfg.as_ref().ok_or(no_voice(503))?;
         let opts = SynthOpts {
-            busy_retry: self.busy_retry,
-            guide: false,
+            busy_retry: self.opts.busy_retry,
+            guide: self.opts.guide,
         };
         let (engines, style) = (&self.voices.engines, (self.style)());
-        engines
+        let made = engines
             .box_stream(cfg, text, self.v.id, &style, cancel.clone(), opts)
-            .await
+            .await?;
+        // From its first sound: a server that answers and then says nothing keeps no reply.
+        let chunks = if self.opts.guide {
+            let boxed = Arc::clone(&self.boxed);
+            let heard = made.chunks.inspect(move |chunk| {
+                if chunk.is_ok() {
+                    boxed.store(true, Ordering::Relaxed);
+                }
+            });
+            heard.boxed()
+        } else {
+            made.chunks
+        };
+        // The box's Vietnamese comes in bursts: some of it is held before the first sound.
+        let hold = (lang_of(&style) == "vi").then_some(VI_PREROLL_MS);
+        Ok(VoiceStream {
+            preroll_ms: hold.or(made.preroll_ms),
+            chunks,
+            ..made
+        })
     }
 
     /// One line of the tutor's Vietnamese help: Soniox only, the box speaks English. A refused voice or a slow line rests nothing, and the run
@@ -1154,11 +1180,15 @@ impl Speaker for LessonSpeaker {
     }
 
     fn ahead(&self) -> usize {
-        if self.voices.soniox_up() {
+        if self.voices.soniox_up() && !self.boxed() {
             SONIOX_AHEAD
         } else {
             0
         }
+    }
+
+    fn boxed(&self) -> bool {
+        self.boxed.load(Ordering::Relaxed)
     }
 
     fn turn_ms(&self) -> Option<u64> {

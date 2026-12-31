@@ -1,0 +1,180 @@
+/// Én, a pocket-sized blue bird. Model units span a 112-unit square.
+/// Y points up, Z faces the viewer. Each pose is a new solid model.
+namespace enoguide
+
+@derive(Copy, Eq)
+priv enum Surface { Plumage, Wing, Tuft, Foot }
+
+priv struct Part {
+    surface: Surface
+    x: f64
+    y: f64
+    z: f64
+    rx: f64
+    ry: f64
+    rz: f64
+    c: f64
+    s: f64
+    taper: f64
+    bow: f64 = 0.0
+}
+
+priv fn part(material: Surface, x: f64, y: f64, z: f64, rx: f64, ry: f64, rz: f64, tilt: f64, taper: f64) -> Part {
+    Part { surface: material, x, y, z, rx, ry, rz, c: std.f64.cos(tilt), s: std.f64.sin(tilt), taper }
+}
+
+priv struct Pose {
+    turn: f64 = 0.0
+    look: f64 = 0.0
+    pitch: f64 = 0.0
+    lean: f64 = 0.0
+    lift: f64 = 0.0
+    raise: f64 = 0.0
+    wave: f64 = 0.0
+    stride: f64 = 0.0
+    foot: f64 = 0.0
+    step: f64 = 0.0
+    mouth: f64 = 0.0
+    listen: bool = false
+    think: bool = false
+    blink: bool = false
+    happy: bool = false
+    icon: bool = false
+}
+
+priv fn pose(slot: u32) -> Pose {
+    let p = Pose { lean: 0.04 }
+    if slot == 48 { p.icon = true; p.lean = 0.0; return p }
+    if slot >= 12 && slot < 36 {
+        let dir = if slot < 24 { -1.0f64 } else { 1.0f64 }
+        let phase = (slot % 12).to_f64() * std.f64.PI / 6.0
+        // The planted foot moves back at constant speed while the wings
+        // follow a softer arc. Three frames span a quarter of a stride.
+        p.foot = 1.0 - ((slot % 12).to_f64() / 3.0 - 1.0).abs()
+        if p.foot < -1.0 { p.foot = -2.0 - p.foot }
+        p.stride = std.f64.sin(phase)
+        p.step = std.f64.cos(phase)
+        p.lift = 1.85 * sq(p.step)
+        p.lean = -0.07 * dir + 0.07 * p.stride
+        p.turn = 0.538 * dir + p.stride * 0.045
+        p.pitch = -0.03
+        return p
+    }
+    if slot >= 3 && slot <= 9 {
+        let reach: [f64; 7] = [0.24, 0.50, 0.79, 1.0, 1.0, 1.0, 1.0]
+        let sway: [f64; 7] = [0.0, 0.0, 0.0, -0.1, 0.55, 1.0, 0.90]
+        p.raise = reach[(slot - 3).to_u64()]
+        p.wave = sway[(slot - 3).to_u64()]
+        p.lean = (0.12 + 0.035 * p.wave) * p.raise
+        p.lift = 1.18 * p.raise
+        p.mouth = 0.66 * p.raise
+        p.happy = slot == 9
+    }
+    if slot == 10 || slot == 11 {
+        p.look = if slot == 10 { -1.0 } else { 1.0 }
+        p.turn = 0.2 * p.look
+        p.lean = p.turn * 0.25
+    }
+    if slot == 36 || slot == 37 || slot == 44 {
+        p.listen = true
+        p.lean = if slot == 36 { -0.15 } else { -0.275 }
+        p.turn = -0.11
+        p.pitch = 0.04
+    }
+    if slot == 38 || slot == 39 {
+        p.think = true
+        p.lean = 0.145
+        p.pitch = 0.12
+        p.look = if slot == 38 { -0.6 } else { 0.52 }
+    }
+    if (slot >= 40 && slot <= 43) || (slot >= 45 && slot <= 47) {
+        let mouths: [f64; 8] = [0.0, 0.34, 0.67, 1.0, 0.0, 0.45, 0.0, 0.95]
+        p.mouth = mouths[(slot - 40).to_u64()]
+        p.lean = -0.08 + 0.045 * p.mouth
+        p.lift = 0.5 * p.mouth
+    }
+    p.blink = slot == 1 || (slot >= 44 && slot <= 47)
+    p.happy = p.happy || slot == 2
+    p
+}
+
+/// The broad end of each wing stays at the shoulder. The tip sweeps
+/// forward to the cheek to listen and tucks in under the bill to think.
+priv fn wing(p: Pose, side: f64, cx: f64, cy: f64) -> Part {
+    let swing = -side * p.stride
+    let close = -side * p.turn
+    let right = side > 0.0
+    let base_x = cx + side * (32.2 - 23.1 * sq(p.turn))
+    let base_y = cy - 7.2 + side * p.lean * 14.0
+    let x = base_x + side * 3.5 + p.turn * 7.7 * swing
+    let y = base_y - 5.7 + 2.0 * swing.abs()
+    let z = 12.8 + 32.0 * close + 5.0 * swing
+    let tilt = side * 0.41 + std.f64.PI + p.turn * swing * 0.53
+    let length = 15.44
+    if right && p.raise > 0.0 {
+        let angle = 0.41 + p.raise * (2.10 + p.wave * 0.57)
+        tilt = angle + std.f64.PI
+        length += 4.5 * p.raise
+        x = base_x + 8.45 * std.f64.sin(angle) - 2.64 * std.f64.sin(p.raise * std.f64.PI)
+        y = base_y - 11.15 * std.f64.cos(angle) + 6.12 * p.raise
+        z += 7.5 * p.raise
+    }
+    if right && p.listen {
+        x = cx + 31.2
+        y = cy - 1.3
+        z = 24.8
+        tilt = 0.15
+        length = 16.2
+    }
+    if right && p.think {
+        x = cx + 16.2
+        y = cy - 14.7
+        z = 31.7
+        tilt = 1.20
+        length = 17.3
+    }
+    let flap = part(.Wing, x, y, z, 9.44, length, 9.42, tilt, 0.169)
+    flap.bow = 2.72 * side
+    flap
+}
+
+priv fn sculpture(p: Pose) -> Vec<Part> {
+    let pieces: Vec<Part> = []
+    if p.icon {
+        // A centred portrait for 20–24px search controls. The wing tips
+        // and feet would otherwise disappear into the edge of the icon.
+        pieces.push(part(.Plumage, 0.0, 49.7, 0.0, 51.2, 47.0, 47.0, 0.0, 0.04))
+        let feather = part(.Tuft, -6.3, 96.05, -0.9, 8.84, 18.58, 8.2, 1.07, 0.19)
+        feather.bow = -2.25
+        pieces.push(feather)
+        pieces.push(part(.Tuft, 8.9, 96.4, -3.7, 6.25, 11.5, 6.5, 0.29, 0.22))
+        return pieces
+    }
+    let cx = -p.lean * 8.9 - p.raise * 3.8
+    let cy = 50.4 + p.lift
+    for side in [-1.0f64, 1.0f64] {
+        // Left and right feet alternate support, each tracing half an arc.
+        let swing = side * p.foot
+        let up = if p.step * side > 0.0 { p.step * side * p.turn.abs() * 11.5 } else { 0.0 }
+        let reach = if p.turn < 0.0 { -12.3f64 } else { 12.3f64 }
+        let x = side * (11.3 - 5.4 * sq(p.turn)) + p.turn * 1.2 + reach * swing
+        let z = 8.95 - side * p.turn * 10.0 + swing * 9.0
+        let height = 5.84 + 3.0 * sq(p.turn)
+        let roll = 0.085 * side + p.turn * 0.39 * swing
+        pieces.push(part(.Foot, x, 6.74 + height + up, z, 9.18, height, 11.0, roll, 0.19))
+        pieces.push(wing(p, side, cx, cy))
+    }
+    let body = part(.Plumage, cx, cy, 0.0, 38.41, 39.13, 35.75, p.lean, 0.104)
+    // The swept feather follows the head a fraction behind each step.
+    let root_x = cx - body.s * 36.0 + 9.0 * p.turn
+    let root_y = cy + body.c * 38.0
+    let bend = p.lean + p.step * 0.095 + p.wave * 0.07
+    let crown = part(.Tuft, root_x - 5.98, root_y + 2.48, 1.2, 8.2, 17.18, 8.8, 0.93 + bend, 0.205)
+    crown.bow = -2.35
+    let quill = part(.Tuft, root_x + 7.12, root_y + 1.28, -3.0, 5.84, 11.32, 6.15, 0.27 + bend, 0.205)
+    quill.bow = -0.86
+    pieces.push(quill)
+    pieces.push(body)
+    pieces.push(crown)
+    pieces
+}

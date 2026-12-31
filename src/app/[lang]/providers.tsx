@@ -37,6 +37,7 @@ import { NativeBadge } from "@/components/native/native-badge";
 import { PwaBadge } from "@/components/native/pwa-badge";
 import { CallHost } from "@/components/calls/call-host";
 import { ConciergeHost } from "@/components/concierge/concierge-host";
+import { MascotHelper } from "@/components/concierge/mascot-helper";
 import { OutsideConciergeFrame } from "@/components/concierge/outside-frame";
 
 /** globals.css `@custom-variant pc` — the width and pointer at which <MobileNav> is `pc:hidden`. */
@@ -135,6 +136,8 @@ export function Providers({
                     <AppSheetHost />
                     {/* The voice concierge's floating window (2026-10-27): tiny until the ✨ opens it; the window itself is a frame. */}
                     <OutsideConciergeFrame><ConciergeHost /></OutsideConciergeFrame>
+                    {/* The mascot (2026-12-31): walks in 3-5 s after the page opens and stays until its ✕. A timer until then. */}
+                    <OutsideConciergeFrame><MascotHelper /></OutsideConciergeFrame>
                     {/* The app-wide navigation progress bar (FAST-2): a thin top line for a client navigation
                         still pending after 400ms — fast ones show nothing. Here because this layout never
                         unmounts, so one instance sees every navigation. Needs no provider; renders null when

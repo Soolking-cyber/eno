@@ -3,6 +3,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import { GuideMascot } from '@/components/concierge/mascot'
 import { ChevronLeft, Sparkles, Loader2 } from '@/components/ui/icons'
 import { STROKE_NAV } from '@/lib/icon-tokens'
 import { ChatSendButton, MessageBubble } from '@/components/marketplace/chat-parts'
@@ -235,9 +236,7 @@ export default function AiThreadPage() {
             rule as the regular thread; the href stays the cold-start fallback. */}
         {/* Back = nav chrome: h-6 at the platform weight, matching section-header's chevron. */}
         <Link href="/messages" onClick={onBack} aria-label={tr('Back', 'Quay lại')} className="text-muted-foreground hover:text-accent-foreground lg:hidden relative tap-44"><ChevronLeft className="h-6 w-6" strokeWidth={STROKE_NAV} aria-hidden /></Link>
-        {/* Chrome coin, not a solid disc (icon-language §5/§6): saturated brand is reserved
-            for user-state, so the AI identity rides the flat brand-50 coin like the Post chip. */}
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand"><Sparkles className="h-5 w-5" aria-hidden /></span>
+        <GuideMascot className="size-9" />
         <div className="min-w-0 flex-1">
           <div className="truncate text-sm font-bold text-foreground lg:text-base">{tr('eno AI', 'eno AI')}</div>
           <div className="truncate text-xs text-accent-foreground lg:text-sm">

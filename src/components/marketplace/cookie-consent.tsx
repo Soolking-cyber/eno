@@ -16,7 +16,7 @@ import {
 import { Mascot } from './mascot'
 import { useSiteHref } from './site-href'
 import { CONSENT_V2_KEY } from '@/lib/consent-value'
-import { setConsentClearance } from '@/lib/consent-clearance'
+import { setConsentCard, setConsentClearance } from '@/lib/consent-clearance'
 import { cn } from '@/lib/utils'
 import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { Button } from '@/components/ui/button'
@@ -329,6 +329,7 @@ export function CookieConsent() {
       setConsentClearance(h > 0 && below ? h + CLEARANCE_GAP_PX : 0)
     }
     write()
+    setConsentCard(readConsent() === null ? 'first' : 'again')
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(write) : null
     ro?.observe(el)
     // A tablet turned on its side moves the card between the two docks without resizing it.
@@ -337,6 +338,7 @@ export function CookieConsent() {
       ro?.disconnect()
       wide?.removeEventListener?.('change', write)
       setConsentClearance(0)
+      setConsentCard(null)
       popupRef.current = null
     }
   }, [atTop])

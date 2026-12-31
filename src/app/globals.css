@@ -2494,42 +2494,6 @@ html.native #prelaunch-banner {
 html.native #app-footer {
   display: none;
 }
-/* The AI guide's mark (ai-concierge.tsx GuideMark): its two sound waves pulse in turn, near then far, like a voice.
-   ⚠️ TWICE, NOT FOREVER (review, codex + opus): an endless pulse in the header is moving content with no way to stop it
-   (WCAG 2.2.2 — anything over 5 s) and a repaint on every frame of every page on a phone. So it speaks twice when the
-   page opens (3.6 s) and again for as long as a pointer or the keyboard is on its button. Reduced motion: still. */
-/* Full ink at both ends, so the last pulse lands where the wave rests — no jump (review, opus). */
-@keyframes guide-wave {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
-}
-.guide-wave {
-  animation: guide-wave 1.8s ease-in-out 2;
-}
-/* Hover only where a pointer really hovers: a phone keeps `:hover` on what was tapped, which would pulse for good
-   (review, codex + opus). The keyboard's focus is its own rule, everywhere. ⚠️ A NEW ANIMATION NAME, NOT A NEW COUNT:
-   raising the count on the finished one resumes it mid-pulse (a snap to 25 %, review opus); a new name starts at 0 %,
-   which is full ink — where the wave rests. */
-@keyframes guide-wave-live {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.25; }
-}
-@media (hover: hover) {
-  :is(button, a):hover .guide-wave {
-    animation-name: guide-wave-live;
-    animation-iteration-count: infinite;
-  }
-}
-:is(button, a):focus-visible .guide-wave {
-  animation-name: guide-wave-live;
-  animation-iteration-count: infinite;
-}
-.guide-wave-far {
-  animation-delay: 0.3s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .guide-wave { animation: none; }
-}
 /* The app's page sheet (src/lib/app-sheet.ts): a page inside it is the page alone. The app around it already shows
    the header, the tab bar and the floating controls; the `native` classes the head script copies in take the footer
    and the prelaunch banner (above). Keyed on a class only the sheet's own frame can set — never on a URL a link
@@ -5341,8 +5305,7 @@ body:has([data-concierge-frame]) .back-to-top-chevron {
 /* ── THE GUIDE'S WINDOW, PREMIUM (owner, 2026-11-16: "make it best looking one it should feel premium just like rest of the
    app"; references: FaceTime picture-in-picture, Siri's edge glow, Meta AI's voice dots; cook harness
    ~/eno-ui-climb-work.noindex/concierge). The light ground replaces the navy of 2026-10-27: a pale brand wash with a white key
-   light behind her head, so the blue eno shirt reads as the one blue. Only the CSS ground changes — TalkingHead's lights stay
-   (talking-guide.ts: the shirt's blue is calibrated for them). Dark mode keeps brand-deeper. */
+   light behind the guide. The mascot's own lighting is baked in by Blood. Dark mode keeps brand-deeper. */
 .concierge-ground {
   background:
     radial-gradient(70% 50% at 50% 28%, color-mix(in oklab, var(--background) 90%, transparent), transparent),
@@ -5352,6 +5315,41 @@ body:has([data-concierge-frame]) .back-to-top-chevron {
   background:
     radial-gradient(70% 50% at 50% 28%, color-mix(in oklab, var(--brand-deep) 70%, transparent), transparent),
     var(--brand-deeper);
+}
+/* Anchor the entire voice window, including Close and Start, inside the
+   visible screen. Trade bottom spacing for height on a short display. */
+[data-concierge-popup] {
+  --guide-edge: 0.75rem;
+  --guide-nav: 5rem;
+  --guide-portrait: 16rem;
+  --guide-top: max(env(safe-area-inset-top), var(--safe-area-inset-top, 0px));
+  --guide-foot: var(--kb-safe-bottom, 0px);
+  --guide-left: max(env(safe-area-inset-left), var(--safe-area-inset-left, 0px));
+  --guide-right: max(env(safe-area-inset-right), var(--safe-area-inset-right, 0px));
+  --guide-space: calc(var(--zoom-height, 100dvh) - var(--guide-top) - var(--guide-foot) - 1rem);
+  --guide-height: min(var(--guide-portrait), max(12rem, var(--guide-space) - var(--guide-nav)));
+  --guide-lift: clamp(0px, var(--guide-nav) + var(--consent-clearance, 0px), var(--guide-space) - var(--guide-height));
+  right: calc(var(--zoom-right, 0px) + var(--guide-right) + var(--guide-edge));
+  bottom: calc(var(--zoom-bottom, 0px) + var(--guide-foot) + 0.5rem + var(--guide-lift));
+  max-width: calc(var(--zoom-width, 100%) - var(--guide-left) - var(--guide-right) - 2 * var(--guide-edge));
+  height: min(var(--guide-height), var(--guide-space));
+}
+@media (min-width: 64rem) and (pointer: fine) {
+  [data-concierge-popup] {
+    --guide-edge: 1.5rem;
+    --guide-nav: 1rem;
+    --guide-portrait: 20rem;
+  }
+}
+@media (max-height: 480px) {
+  [data-concierge-popup] { --guide-portrait: 12rem; }
+}
+html.kb-open [data-concierge-popup] { --guide-nav: 0px; }
+/* The zoom rectangle already excludes the keyboard. */
+[data-concierge-popup][data-zoomed] {
+  --guide-foot: max(env(safe-area-inset-bottom), var(--safe-area-inset-bottom, 0px));
+  --guide-nav: 0px;
+  --guide-edge: 0.5rem;
 }
 /* While she talks the window's own edge lights in the one blue (the host's `data-speaking`): a crisp ring and a soft glow
    that breathes — never a haze over her face. Reduced motion: the ring alone, still. */

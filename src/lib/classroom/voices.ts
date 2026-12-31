@@ -46,6 +46,14 @@ export const VOICES: readonly Voice[] = [
   { id: 'Toby', name: 'Toby', accent: 'UK', gender: 'm', soniox: 'Freddie' },
 ]
 
+/**
+ * ⛔ THE MASCOT'S OWN VOICE, IN EVERY LANGUAGE (owner, 2026-12-31: "Pick a new voice that matches its character, in all
+ * languages"; he heard three and took this one): Soniox's Rina, "bright young … light, playful lift". Not a teacher's voice, so not in VOICES (the
+ * picker and the API refuse it); session-voice.ts takes it as it is. `id`: what eno's own speech server says it in when Soniox
+ * cannot — that server has no Rina. The clips are in this voice too: change it → run scripts/mascot-voice-clips.mjs.
+ */
+export const MASCOT_VOICE: Voice = { id: 'Zoey', name: 'eno', accent: 'UK', gender: 'f', soniox: 'Rina' }
+
 export const ACCENT_LABEL: Record<Accent, { en: string; vi: string }> = {
   US: { en: 'American', vi: 'Mỹ' },
   UK: { en: 'British', vi: 'Anh' },

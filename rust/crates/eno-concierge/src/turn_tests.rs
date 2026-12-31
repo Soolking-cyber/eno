@@ -242,6 +242,9 @@ impl Speaker for Voice {
     fn vi_turn_ms(&self) -> Option<u64> {
         Some(9)
     }
+    fn boxed(&self) -> bool {
+        true
+    }
 }
 
 fn start(a: &Value, deps: Arc<Scripted>, speak: Option<Arc<dyn Speaker>>) -> ConciergeStream {
@@ -496,6 +499,7 @@ fn the_padded_voice_keeps_the_speakers_own_limits() {
         (padded.ahead(), padded.turn_ms(), padded.vi_turn_ms()),
         (3, Some(7), Some(9))
     );
+    assert!(padded.boxed());
 }
 
 #[test]

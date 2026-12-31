@@ -14,6 +14,7 @@ import { SupportButton } from '@/components/marketplace/support-button'
 import { isPostFlowPath } from '@/lib/post-flow-path'
 import { isBrowseSurface } from '@/lib/browse-surface'
 import { scrollBehavior } from '@/lib/reduced-motion'
+import { useMascotRoom } from '@/lib/concierge/mascot-visit'
 import { useHideOnScroll } from '@/hooks/use-hide-on-scroll'
 import { MAX_OBSTACLE_HEIGHT, nextScrollDirection, planClearance, tapBox, TAP_FLOOR, YIELDED, type Box, type ClearancePlan, type Obstacle, type ScrollDir } from '@/lib/fab-clearance'
 
@@ -112,7 +113,9 @@ export function BackToTop() {
    * ⛔ ONE EXCEPTION, NOT IN THIS CLUSTER (owner-approved 2026-11-15 (build 8), cook r08 rentals): on /c/rentals and the rentals
    * feed the page's own Map control floats as one ink pill, bottom centre, once the head has scrolled away — only while the tab
    * bar shows (it rides the bar, so it is never over the cards while the reader scrolls down them), at `z-sticky` under every
-   * scrim and overlay. Its rule, and why it is not here: src/components/marketplace/map-float.ts. Nothing else floats there.
+   * scrim and overlay. Its rule, and why it is not here: src/components/marketplace/map-float.ts.
+   * ⛔ AND SINCE 2026-12-31 THE MASCOT (owner: always on screen until its ✕ — components/concierge/mascot-helper.tsx), on every
+   * page. It owns the corner; this cluster stands above it (`mascotRoom` below) and is otherwise unchanged.
    */
   const floatersOff = !desktop && isBrowseSurface(pathname)
   const supportAway = scrolledAway && !desktop
@@ -120,6 +123,8 @@ export function BackToTop() {
   const { rise, standDown } = plan
   const chevronYields = standDown || plan.chevron
   const supportYields = standDown || plan.support
+  /** How high the mascot stands in this corner: the cluster's resting place starts above it. 0 with no mascot. */
+  const mascotRoom = useMascotRoom()
   const column = useRef<HTMLDivElement>(null)
   // Whether anything is currently yielded or stood down — read by the scroll listener, which must
   // hand the controls back the moment the page moves without re-subscribing on every plan.
@@ -293,7 +298,7 @@ export function BackToTop() {
   // A fixed bar sliding in or out moves the cluster's resting place (`bottom`) — re-plan at rest. Not
   // a dependency of the effect above: `lift` changes on every frame of that slide, and re-subscribing
   // every listener per frame is churn for nothing (opus).
-  useEffect(() => { kick.current() }, [lift])
+  useEffect(() => { kick.current() }, [lift, mascotRoom])
 
   // Nothing visible → nothing to clear; drop the rise while hidden so the next reveal starts from the
   // resting place instead of a stale height.
@@ -386,8 +391,9 @@ export function BackToTop() {
           panelOpen && 'mobile:hidden',
         )}
         // Inline bottom (beats the classes) only while a bottom bar is on screen; the at-rest rise
-        // rides on top of it as a translate.
-        style={{ ...(lift ? { bottom: lift + 12 } : {}), translate: rise ? `0 ${-rise}px` : undefined, transitionTimingFunction: 'var(--ease-spring)' }}
+        // rides on top of it as a translate, and the mascot's height is a `transform`: never a layout shift, and the at-rest
+        // measurement above (which undoes `translate` alone) reads it as part of the resting place.
+        style={{ ...(lift ? { bottom: lift + 12 } : {}), transform: mascotRoom ? `translateY(${-mascotRoom}px)` : undefined, translate: rise ? `0 ${-rise}px` : undefined, transitionTimingFunction: 'var(--ease-spring)' }}
       >
         {/* Back to top — bare glyph, no circle: same treatment as the search-bar
             icons (quiet ink → brand blue on hover) with a subtle drop-shadow so it

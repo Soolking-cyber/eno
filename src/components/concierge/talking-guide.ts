@@ -1,13 +1,14 @@
 import { LIPS_MODEL_URL, LIPS_WORKLET_URL } from '@/lib/concierge/guide-assets'
 
 /**
- * THE GUIDE'S FACE, DRAWN IN THE VISITOR'S BROWSER — TalkingHead 1.8.2 (three.js; MIT) plays the guide's voice and moves
+ * Legacy renderer for the previous human portrait. The active guide uses packages/eno-mascot and the shared voice player.
+ * TalkingHead 1.8.2 (three.js; MIT) plays the guide's voice and moves
  * the avatar, HeadAudio 1.0.0 (MIT) reads the visemes off that AUDIO, so the mouth follows any of the languages the voice
  * speaks (owner, 2026-10-28: "find best free avatar from talking head lightweight one to become eno concierge"). It replaces
  * Spatius on the concierge: no token, no per-minute bill, no vendor in the loop. Every quirk below was read in the 1.8.2 /
  * 1.0.0 sources (~/eno-classroom-2026-10-25/concierge/avatar/workflow-result.json "recipe").
  *
- * ⛔ CLIENT-ONLY AND LAZY (guide-face.tsx imports this module inside an effect): HeadAudio's module runs `class … extends
+ * Keep this module lazy and client-only if reusing it. HeadAudio's module runs `class … extends
  * AudioWorkletNode` when it loads — a ReferenceError on the server — and three + TalkingHead are ~0.3 MB gzip that only an
  * open window needs.
  */

@@ -168,7 +168,8 @@ export function InstallHint() {
         '[html.kb-open_&]:hidden',
       )}
     >
-      <div className="pointer-events-auto mx-auto flex w-full max-w-sm items-center gap-3 rounded-2xl border border-foreground/10 bg-popover p-3.5 shadow-overlay animate-in fade-in slide-in-from-bottom-4 duration-300 ease-out-strong lg:max-w-md">
+      {/* `data-mascot-clear`: the walking helper stands above this card (concierge/mascot-helper-body.tsx BARS). */}
+      <div data-mascot-clear="" className="pointer-events-auto mx-auto flex w-full max-w-sm items-center gap-3 rounded-2xl border border-foreground/10 bg-popover p-3.5 shadow-overlay animate-in fade-in slide-in-from-bottom-4 duration-300 ease-out-strong lg:max-w-md">
         {/* ⚠️ A FILE SIZED FOR THIS 40px BOX (3x), NOT /icon-192.png THROUGH next/image. The optimizer
             no longer reads public/ files (image-loader.ts `servedAsIs`), so the 7.9 KB 192px PNG would
             reach the phone as-is; this AVIF is 1,471 B (WebP twin 1,660 B for Safari < 16.4) — the

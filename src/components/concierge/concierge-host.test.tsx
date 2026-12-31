@@ -25,7 +25,7 @@ vi.mock('next/navigation', () => ({ usePathname: () => nav.path, useRouter: () =
 
 const { LanguageProvider } = await import('@/context/language-context')
 const { ConciergeHost } = await import('./concierge-host')
-const { askForHelp, openConcierge, setConciergeAvailable } = await import('@/lib/concierge/client')
+const { askForHelp, openConcierge, resetConciergeKnown, setConciergeAvailable } = await import('@/lib/concierge/client')
 const { buildOf, guideAgain, watchWriting, writingDone } = await import('@/lib/concierge/stale-page')
 const { forgetAiConsentMemory, registerAiConsentAsker, setAiConsentAccount, writeAiConsent } = await import('@/lib/ai-consent')
 
@@ -60,6 +60,41 @@ afterEach(() => {
 })
 const ua = (s: string) => vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(s)
 const mount = () => render(<LanguageProvider><ConciergeHost /></LanguageProvider>)
+
+it('tracks a pinched and panned viewport only on the open guide', async () => {
+  ua(BROWSER)
+  const view = Object.assign(new EventTarget(), {
+    width: 180, height: 320, offsetLeft: 35, offsetTop: 90, scale: 2,
+  })
+  vi.stubGlobal('visualViewport', view)
+  try {
+    const page = mount()
+    await act(async () => { openConcierge() })
+    const popup = document.querySelector<HTMLElement>('[data-concierge-popup]')!
+    const value = (key: string) => popup.style.getPropertyValue(`--zoom-${key}`)
+    expect(popup.hasAttribute('data-zoomed')).toBe(true)
+    expect([value('width'), value('height')]).toEqual(['180px', '320px'])
+    expect(value('right')).toBe(`${window.innerWidth - 215}px`)
+    expect(value('bottom')).toBe(`${window.innerHeight - 410}px`)
+    view.offsetLeft = 67
+    view.offsetTop = 121
+    view.dispatchEvent(new Event('scroll'))
+    expect(value('right')).toBe(`${window.innerWidth - 247}px`)
+    expect(value('bottom')).toBe(`${window.innerHeight - 441}px`)
+    view.scale = 1
+    view.dispatchEvent(new Event('resize'))
+    expect(popup.hasAttribute('data-zoomed')).toBe(false)
+    expect(['width', 'height', 'right', 'bottom'].map(value)).toEqual(['', '', '', ''])
+    expect(windowOpen()).toBe(true)
+    page.unmount()
+    view.scale = 2
+    view.dispatchEvent(new Event('resize'))
+    view.dispatchEvent(new Event('scroll'))
+    expect(popup.hasAttribute('data-zoomed')).toBe(false)
+  } finally {
+    vi.unstubAllGlobals()
+  }
+})
 
 describe('in an app built for the guide', () => {
   it('no "yes" on this device: an open asked for any way but the notice never opens the window', async () => {
@@ -278,6 +313,24 @@ describe('`?guide=1`: the link that opens the guide', () => {
     expect(windowOpen()).toBe(true)
     expect(window.location.search).toBe('?utm_source=fbgroups&utm_campaign=gp5')
     expect(push).not.toHaveBeenCalled()
+  })
+
+  it('⛔ a tap while it is not known who is here waits: the account that turns out to be signed in gets its window, never the text chat', async () => {
+    window.history.replaceState({}, '', '/')
+    resetConciergeKnown()
+    Object.assign(auth, { user: null, loading: true })
+    vi.stubGlobal('fetch', vi.fn(() => Promise.resolve({ ok: true, json: () => Promise.resolve({ open: true }) })))
+    const push = vi.fn()
+    const { rerender } = mount()
+    const tap = askForHelp({ push }, 'en')
+    await settle()
+    expect(push).not.toHaveBeenCalled()
+    Object.assign(auth, { user: { id: ME }, loading: false })
+    rerender(<LanguageProvider><ConciergeHost /></LanguageProvider>)
+    await act(async () => { await tap })
+    await settle()
+    expect(push).not.toHaveBeenCalled()
+    expect(windowOpen()).toBe(true)
   })
 
   it('signed in, then out again on the same host: a later link still asks, the guard does not stick', async () => {

@@ -144,6 +144,10 @@ pub trait Speaker: Send + Sync {
     fn vi_turn_ms(&self) -> Option<u64> {
         None
     }
+    /// The reply has moved to our own server for good: a voice made ahead elsewhere is not used.
+    fn boxed(&self) -> bool {
+        false
+    }
 }
 
 /// The writing end of an answer's lines.
@@ -521,6 +525,10 @@ impl<L: From<TurnLine>> Voice<L> {
         let Asked { voice, ahead, own } = asked;
         if !ahead {
             return voice.await;
+        }
+        if speak.boxed() {
+            own.cancel();
+            return self.ask(speak, said, true).await;
         }
         let wait = if said.vi {
             speak.vi_turn_ms()

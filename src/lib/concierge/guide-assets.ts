@@ -1,4 +1,6 @@
 /**
+ * Legacy face fields remain in the config and start responses for older windows. Current clients use mascot-assets.ts.
+ *
  * THE GUIDE'S FACE FILES (owner, 2026-10-28: "find best free avatar from talking head lightweight one to become eno concierge
  * customize it to have eno shirt … and use it for eno.vn") — served from public/, drawn in the visitor's browser by
  * TalkingHead (src/components/concierge/talking-guide.ts). Nothing is billed per minute and no vendor sees the guide.

@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { VOICES, VOICE_SAMPLE_LINE } from './voices'
+import { MASCOT_VOICE, VOICES, VOICE_SAMPLE_LINE } from './voices'
 
 /**
  * ⛔ ONE LIST IN THREE FILES (voices.ts's header): the picker's allowlist, the speech server's own allowlist, and the voices
@@ -38,6 +38,11 @@ const SONIOX_VOICES_2026_10_27 = new Set(["Aarav", "Adrian", "Aiman", "Alessandr
 describe('each voice names the Soniox voice that speaks it (owner, 2026-10-27: "soniox voice turn on")', () => {
   it('every one exists at Soniox (review, opus: a wrong name would send every line to the box)', () => {
     for (const v of VOICES) expect(SONIOX_VOICES_2026_10_27.has(v.soniox), v.soniox).toBe(true)
+  })
+  it('⛔ the mascot\'s voice exists there too, and is no teacher\'s: the picker never lists it', () => {
+    expect(SONIOX_VOICES_2026_10_27.has(MASCOT_VOICE.soniox)).toBe(true)
+    expect(VOICES.map((v) => v.soniox)).not.toContain(MASCOT_VOICE.soniox)
+    expect(VOICES.map((v) => v.id)).toContain(MASCOT_VOICE.id) // what the speech server says it in
   })
   it('every picker voice has one, and no two share it', () => {
     const named = VOICES.map((v) => v.soniox)

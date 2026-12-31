@@ -54,6 +54,13 @@ pub static VOICES: [Voice; 9] = [
     voice("Toby", Accent::Uk, Gender::M, "Freddie"),
 ];
 
+/// The mascot's own voice, in every language it speaks: not in the picker's list. `id` is what the speech server says it in when Soniox
+/// cannot.
+pub static MASCOT_VOICE: Voice = Voice {
+    name: "eno",
+    ..voice("Zoey", Accent::Uk, Gender::F, "Rina")
+};
+
 const fn voice(id: &'static str, accent: Accent, gender: Gender, soniox: &'static str) -> Voice {
     Voice {
         id,

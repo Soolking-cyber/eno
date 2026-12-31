@@ -61,6 +61,10 @@ export const CONCIERGE_PAGES: Readonly<Record<string, { path: string; label: str
   schools: { path: '/schools', label: 'Saigon schools ranked by teachers', closes: false },
   saved: { path: '/saved', label: 'Saved', closes: false },
   home: { path: '/', label: 'Home', closes: false },
+  account: { path: '/dashboard/account', label: 'Account', closes: false },
+  'my-listings': { path: '/dashboard/listings', label: 'My listings', closes: false },
+  'my-ads': { path: '/dashboard/ads', label: 'My ads', closes: false },
+  settings: { path: '/dashboard/settings', label: 'Settings', closes: false },
 })
 
 const TEACHERS = 'teachers'

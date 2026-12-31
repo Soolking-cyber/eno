@@ -4,29 +4,23 @@ import { useLanguage } from '@/context/language-context'
 import { Button } from '@/components/ui/button'
 import { Tooltip } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
+import { GUIDE_MARK } from '@/lib/concierge/mascot-assets'
 
-/**
- * The AI guide's mark: Solar `user-speak-rounded` (linear) — a person with two sound waves — whose waves pulse as if it
- * were speaking (owner, 2026-10-29: "replace the ai icon with human with sound animation there is one on solar pack").
- * ⚠️ INLINE, NOT A SPRITE GLYPH: the icon sprite draws through `<use>`, whose shadow tree no class can reach, so its
- * waves could not be animated one by one. Same 24px box, `currentColor` and Solar's own 1.5 stroke as the sprite's
- * linear glyphs (the magnifier and Map beside it). The pulse is `guide-wave` in globals.css; reduced motion stills it.
- */
+/** The small, stationary search portrait has its own framing in Blood. */
 export function GuideMark({ className }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" aria-hidden className={className}>
-      <circle cx="10" cy="6" r="4" />
-      <ellipse cx="10" cy="17" rx="7" ry="4" />
-      <path className="guide-wave guide-wave-near" d="M17 4C17 4 18 4.6 18 6C18 7.4 17 8 17 8" />
-      <path className="guide-wave guide-wave-far" d="M19 2C19 2 21 3.2 21 6C21 8.8 19 10 19 10" />
-    </svg>
+    <span
+      aria-hidden="true" data-guide-mark=""
+      className={cn('block shrink-0 bg-contain bg-center bg-no-repeat', className)}
+      style={{ backgroundImage: `url("${GUIDE_MARK}")` }}
+    />
   )
 }
 
 /** The AI guide's button inside every search bar — left of the map from sm up, and on a phone the field's right end
  *  (owner, 2026-10-29: "on mobile visible inside search bar right side"). Pressing it asks for help (client.ts
- *  askForHelp): the voice guide for the accounts its switch admits, the "eno AI" chat for everyone else. `active` is
- *  driven by the route so the mark lights up while you're on that chat. */
+ *  askForHelp): the voice guide for the accounts its switch admits, the "eno AI" chat for every other account, the mascot's sign-in line when signed out. `active` is
+ *  driven by the route so the mark has a ring while you're on that chat. */
 export function AISearchButton({
   active, onClick, className, iconClassName = 'h-6 w-6',
 }: { active: boolean; onClick: () => void; className?: string; iconClassName?: string }) {
@@ -47,13 +41,8 @@ export function AISearchButton({
       aria-current={active ? 'page' : undefined}
       aria-label={tr('AI shopping assistant', 'Trợ lý mua sắm AI')}
       className={cn(
-        // Inactive = the search-bar icon standard (same as the magnifier + Map):
-        // quiet ink, turns brand-blue on hover — a colour move only (icon-language §8;
-        // scale-on-hover belongs to tile glyphs, not chrome).
-        // Active = LOCATION state (§5, "you are here" on /messages/ai): brand ink. The ✨ took a
-        // brand-100 wash in its body (WASH_ACTIVE); the guide mark is outlines only, with no
-        // body to wash. The old solid bg-primary chip + shadow was the user-state treatment
-        // shouting about mere location, and the one shadow in the bar.
+        // The portrait supplies its own colour. Keep the press feedback
+        // and active location distinct without enlarging the search field.
         // ⛔ `active:duration-[60ms]` IS THE POINT OF THE WHOLE LINE, AND LEAVING IT OFF MADE THIS
         // BUTTON WORSE. Naming `scale` gives the press an easing it never had — but it also puts
         // it in the 200ms bucket, and `active:scale-[0.96]` was INSTANT before, because
@@ -62,7 +51,7 @@ export function AISearchButton({
         // change advertised as press polish delayed the acknowledgement on the search bar's most
         // tapped control. Press goes down fast and comes back on the slow curve.
         'rounded-full transition-[color,background-color,scale] duration-200 active:duration-[60ms] tap-44 relative active:scale-[0.96]',
-        active ? 'text-accent-foreground' : 'text-ink-4 hover:text-accent-foreground',
+        active && 'ring-2 ring-brand',
         className,
       )}
     >

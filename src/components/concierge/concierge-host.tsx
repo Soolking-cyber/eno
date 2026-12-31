@@ -6,18 +6,17 @@ import { Dialog as DialogPrimitive } from '@base-ui/react/dialog'
 import { useAuth } from '@/context/auth-context'
 import { useLanguage } from '@/context/language-context'
 import { CloseButton } from '@/components/ui/close-button'
-import { explorerMounted } from '@/lib/explorer-presence'
 import { publicPathname } from '@/lib/lang-variant'
-import { peekWard, provinceByCode } from '@/lib/vn-areas'
 import { isNativeAppClient, isNativeVoiceClient } from '@/lib/app-review-gates'
 import { subscribeAiConsent } from '@/lib/ai-consent'
 import { CONCIERGE_FRAME_ATTR } from '@/lib/concierge/frame-head'
 import { IS_SERVICES } from '@/lib/edition'
+import { moveInPlace } from '@/lib/concierge/move'
 import { guideAgain, watchWriting, writingDone } from '@/lib/concierge/stale-page'
 import { clearanceStyle, useConsentClearance } from '@/lib/consent-clearance'
 import {
-  CONCIERGE_ASK_EVENT, CONCIERGE_FRAME_PATH, CONCIERGE_OPEN_EVENT, areaForGo, conciergeAvailable, dropGuideLink, guideLinkAsked,
-  isConciergeHiddenPath, openConcierge, resetConciergeKnown, safeConciergeHref, setConciergeAvailable, takePendingOpen, useConciergeAvailable,
+  CONCIERGE_ASK_EVENT, CONCIERGE_FRAME_PATH, CONCIERGE_OPEN_EVENT, conciergeAvailable, dropGuideLink, guideLinkAsked,
+  helpIsWaiting, isConciergeHiddenPath, openConcierge, resetConciergeKnown, safeConciergeHref, setConciergeAvailable, takePendingOpen, useConciergeAvailable,
   voiceAgreedHere, type ConciergeMessage,
 } from '@/lib/concierge/client'
 
@@ -30,19 +29,49 @@ const CONFIG_EVERY_MS = 5 * 60_000
  */
 const appCannotHear = () => isNativeAppClient() && !isNativeVoiceClient()
 
+// A fixed corner follows the layout viewport. Pinch zoom exposes only part
+// of it. Track that smaller rectangle on the open window alone and let CSS
+// own normal resizes, display cutouts, the keyboard and the consent bar.
+function followZoom(node: HTMLDivElement | null) {
+  const view = window.visualViewport
+  if (!node || !view) return
+  const sync = () => {
+    if (view.scale <= 1) {
+      if (node.hasAttribute('data-zoomed')) {
+        delete node.dataset.zoomed
+        for (const key of ['width', 'height', 'right', 'bottom']) node.style.removeProperty(`--zoom-${key}`)
+      }
+      return
+    }
+    const { width, height, offsetLeft, offsetTop } = view
+    const right = Math.max(0, window.innerWidth - width - offsetLeft)
+    const bottom = Math.max(0, window.innerHeight - height - offsetTop)
+    if (!node.hasAttribute('data-zoomed')) node.dataset.zoomed = ''
+    node.style.setProperty('--zoom-width', `${width}px`)
+    node.style.setProperty('--zoom-height', `${height}px`)
+    node.style.setProperty('--zoom-right', `${right}px`)
+    node.style.setProperty('--zoom-bottom', `${bottom}px`)
+  }
+  sync()
+  view.addEventListener('resize', sync)
+  view.addEventListener('scroll', sync)
+  return () => {
+    view.removeEventListener('resize', sync)
+    view.removeEventListener('scroll', sync)
+  }
+}
+
 /**
  * THE VOICE CONCIERGE'S FLOATING WINDOW — the host, mounted once in providers.tsx (owner, 2026-10-27: "a small square
  * floating window with close button … navigate through app seamlessly"). Tiny on purpose: it ships with every page.
  *
- * ⛔ THE WINDOW IS A SAME-ORIGIN FRAME (/concierge): the face (Spatius AvatarKit — ~9 MB, page-global statics, a WebGPU
- * hide for the page's life), the microphone, the live-listening socket and the voice all run in the frame's own document,
- * under the frame page's own security policy (next.config.ts adds the face's and the listening hosts there only). The
- * marketplace page keeps its policy and its globals; nothing in the window can break it.
+ * The microphone, live listening, audio player and animated portrait run in a same-origin frame (/concierge).
+ * Removing it ends their lifetime. The marketplace only loads the small walking sprite and Blood motion module.
  * ⛔ THE FRAME NEVER TOUCHES THIS PAGE: it posts `go` (a path the SERVER built from a validated action) and the host moves
  * the app — the explorer through its own events (it does not watch the URL), any other page through the router. A message
  * counts only from THIS host's frame, from this origin, in the expected shape, and the path is checked again here.
- * Opened by the ✨ "Ask eno AI" buttons for the accounts the switch admits (GET /api/concierge/config); everyone else keeps
- * the text assistant. Closed by ✕, Escape, an account change, or a page the window never floats over.
+ * Opened by the ✨ "Ask eno AI" buttons for the accounts the switch admits (GET /api/concierge/config); every other account keeps
+ * the text assistant, and signed out the mascot offers the sign-in (client.ts askForHelp). Closed by ✕, Escape, an account change, or a page the window never floats over.
  */
 export function ConciergeHost() {
   const clearance = useConsentClearance() // the consent bar's reach, on this window only (src/lib/consent-clearance.ts)
@@ -60,9 +89,11 @@ export function ConciergeHost() {
   // May this account open it? Asked once after the page settles, and again when the tab comes back to the front — at most
   // every CONFIG_EVERY_MS (review, opus: a phone that switches apps asked on every return). Never on eno.forum, which has
   // no guide (config.ts), nor in an app binary that cannot hear (appCannotHear): there ✨ stays the text assistant.
+  const undecided = loading && !userId
   useEffect(() => {
-    // Decided without asking: nobody signed in, eno.forum, an app binary without the guide — the ✨ goes to the text at once.
-    if (!userId || IS_SERVICES || appCannotHear()) { setConciergeAvailable(false); return }
+    if (undecided) return // not "nobody signed in": a tap meanwhile waits (client.ts askForHelp)
+    // Decided without asking: nobody signed in (the bird offers the sign-in), eno.forum, an app binary without the guide (the text).
+    if (!userId || IS_SERVICES || appCannotHear()) { setConciergeAvailable(false, !userId); return }
     // This account's answer is not known until it is asked (a ✨ tapped meanwhile waits for it — client.ts askForHelp).
     resetConciergeKnown()
     let cancelled = false
@@ -83,7 +114,7 @@ export function ConciergeHost() {
     document.addEventListener('visibilitychange', onVisible)
     // A ✨ tapped before the first look (client.ts askForHelp waits for the answer): asked now.
     window.addEventListener(CONCIERGE_ASK_EVENT, ask)
-    const t = window.setTimeout(ask, 1_500)
+    const t = window.setTimeout(ask, helpIsWaiting() ? 0 : 1_500)
     return () => {
       cancelled = true
       window.clearTimeout(t)
@@ -94,7 +125,7 @@ export function ConciergeHost() {
       setOpen(false)
     }
     // The language too: the guide speaks the app's (a switch re-asks, and a window open in the old language closes).
-  }, [userId, lang])
+  }, [undecided, userId, lang])
 
   /**
    * ⛔ THE WINDOW OPENS ONLY WHILE voiceAgreedHere HOLDS — the host is the one place the apps' "yes" is enforced (commit
@@ -219,20 +250,8 @@ export function ConciergeHost() {
 
   const go = useCallback((href: string) => {
     const u = new URL(href, window.location.origin)
-    const toExplorer = u.pathname === '/' || u.pathname === '/vi'
-    // On the explorer (same language) its own events, exactly as the header search: the AREA first (a stale "near you"
-    // circle would otherwise override the district), then the rest in the same task — one render, one history write.
-    if (toExplorer && explorerMounted() && publicPathname(window.location.pathname) === publicPathname(u.pathname)) {
-      // areaForGo: a place in the href replaces the area (its ward too — the explorer's own cached one), a page place the
-      // href dropped clears it, and no place on either side leaves the person's ward or "near you" alone.
-      const area = areaForGo(u.searchParams, new URLSearchParams(window.location.search))
-      if (area) {
-        const detail = { province: provinceByCode(area.province), ward: peekWard(area.province, area.ward), nearby: null }
-        window.dispatchEvent(new CustomEvent('eno:set-area', { detail }))
-      }
-      window.dispatchEvent(new CustomEvent('eno:apply-url', { detail: { url: `${u.pathname}${u.search}` } }))
-      return
-    }
+    // On the explorer (same language), its own events: no navigation.
+    if (moveInPlace(u)) return
     guideAgain.moving()
     router.push(`${u.pathname}${u.search}`)
   }, [router])
@@ -262,25 +281,15 @@ export function ConciergeHost() {
   return (
     <DialogPrimitive.Root open modal={false} disablePointerDismissal onOpenChange={(o) => { if (!o) setOpen(false) }}>
       <DialogPrimitive.Portal>
-        {/* ⚠️ GEOMETRY: above the phone's bottom band (the tab bar's 4.5rem + the safe area + a breath — the cookie bar's
-            arithmetic); on a desktop, the corner the support cluster yields. ⛔ Never `hidden` while the keyboard is up (pre-review,
-            codex): a hidden window would keep its microphone listening — it stays where it is, under the keyboard.
-            ⛔ IT RIDES ABOVE THE FIRST-VISIT CONSENT BAR (--consent-clearance, as lang-suggestion-banner.tsx): at 390x844 the bar,
-            four seconds in, covered the whole window, Start and ✕ included, until it was answered (measured 2026-11-02). Capped at
-            what keeps the top on screen (22rem + the safe area = the bottom offset + the window + a breath): a landscape phone keeps
-            its ✕, and answering the bar brings the window back down.
-            ⛔ A PORTRAIT TILE ON A LIGHT GROUND (owner, 2026-11-16: "make it best looking one it should feel premium just like rest
-            of the app"; references: FaceTime's picture-in-picture, Siri's edge glow, Meta AI's voice screen): 192×256 (3:4) on a
-            phone, 256×320 from pc, the app's floating-surface finish (hairline, shadow-overlay, rounded-2xl) — never the navy
-            square of 2026-10-27. The pale `brand-50` under the frame is what shows before it paints. While the guide talks the
-            edge lights in the one blue (`data-speaking`, set from the frame's `eno-concierge:speaking`). A landscape phone (under
-            480 px tall) keeps the old 192 px height, so the ✕ and the capsule stay on screen (commit review). */}
+        {/* globals.css keeps the complete window inside the visible area. The guide
+            stays mounted across rotations and zoom so speech and focus continue. */}
         <DialogPrimitive.Popup
+          ref={followZoom}
           aria-label={name}
           style={clearanceStyle(clearance)}
           data-concierge-popup=""
           data-speaking={speaking ? '' : undefined}
-          className="fixed bottom-[calc(5.5rem+max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))] right-3 z-fab h-64 w-48 [@media(max-height:480px)]:h-48 [@media(max-height:480px)]:-translate-y-[min(var(--consent-clearance,0px),max(0px,calc(100dvh-18rem-max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))))] -translate-y-[min(var(--consent-clearance,0px),max(0px,calc(100dvh-22rem-max(env(safe-area-inset-bottom),var(--safe-area-inset-bottom,0px)))))] overflow-hidden rounded-2xl border border-border bg-brand-50 shadow-overlay transition-[translate,border-color,box-shadow] duration-150 ease-out-strong dark:bg-brand-deeper pc:bottom-6 pc:right-6 pc:h-80 pc:w-64"
+          className="fixed z-fab w-48 overflow-hidden rounded-2xl border border-border bg-brand-50 shadow-overlay transition-[border-color,box-shadow] duration-150 ease-out-strong dark:bg-brand-deeper pc:w-64"
         >
           <DialogPrimitive.Title className="sr-only">{name}</DialogPrimitive.Title>
           {/* A frame that (re)loads starts quiet: an unload with no goodbye never leaves the edge lit (commit review). */}

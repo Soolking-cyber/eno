@@ -119,22 +119,21 @@ async fn lines_styles_and_face_as_the_typescript() {
         let (mouth, v) = voice(true, false);
         assert_eq!(audio(&v, *lang).await.as_deref(), Some("bXAz"));
         let asked = mouth.asked.lock().unwrap().clone();
-        let soniox = voice_by_id(CONCIERGE_VOICE).unwrap().soniox;
         assert_eq!(
             asked,
             vec![(
                 opening_line(*lang).to_owned(),
-                soniox.to_owned(),
+                CONCIERGE_VOICE.soniox.to_owned(),
                 row["style"].clone(),
             )]
         );
     }
-    assert_eq!(want["opts"], json!({"busyRetry": false, "first": true}));
+    assert_eq!(want["opts"], json!({"busyRetry": false, "guide": true}));
     assert_eq!(
         want["waitMs"],
         u64::try_from(OPENING_WAIT.as_millis()).unwrap()
     );
-    assert_eq!(want["voice"], CONCIERGE_VOICE);
+    assert_eq!(want["voice"], "Rina");
 }
 
 #[tokio::test]

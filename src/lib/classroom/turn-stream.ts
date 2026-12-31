@@ -79,8 +79,9 @@ export type VoiceStream = { rate: number; chunks: AsyncIterable<Uint8Array>; pau
 /** `turnMs`: how long a line made ahead may keep its turn waiting for its first sound before the box says it instead (the
  *  same wait a line asked for in its turn gets — session-voice.ts SONIOX_FIRST_SOUND_MS, when there is a box).
  *  `viTurnMs`: the same wait for a VIETNAMESE line — past it the line goes without a voice (no box speaks Vietnamese): its
- *  words stay on screen and the English reply after it is never held longer (commit review, codex). */
-export type Speaker = ((text: string, signal: AbortSignal, o?: { ahead?: boolean; box?: boolean; lang?: 'vi' }) => Promise<VoiceStream>) & { ahead?: () => number; turnMs?: number; viTurnMs?: number }
+ *  words stay on screen and the English reply after it is never held longer (commit review, codex).
+ *  `boxed()`: the reply has moved to the box for good (the guide: one voice an answer), so a voice made ahead elsewhere is not used. */
+export type Speaker = ((text: string, signal: AbortSignal, o?: { ahead?: boolean; box?: boolean; lang?: 'vi' }) => Promise<VoiceStream>) & { ahead?: () => number; turnMs?: number; viTurnMs?: number; boxed?: () => boolean }
 
 /** A line as said: `lang` 'vi' voiced in Vietnamese (English when absent); `help` — a sentence of the tutor's Vietnamese
  *  help (tutor-ai.ts `support`), never of the reply. */
@@ -365,7 +366,7 @@ export function voiceOf(q: Pick<LineQueue<TurnLine>, 'push'>, speak: Speaker | n
         let got: VoiceStream | null = null
         let slow = false
         try {
-          got = await (retry && wait ? Promise.race([ahead, new Promise<null>((r) => { late = setTimeout(() => { slow = true; r(null) }, wait) })]) : ahead)
+          if (!(retry && speak.boxed?.())) got = await (retry && wait ? Promise.race([ahead, new Promise<null>((r) => { late = setTimeout(() => { slow = true; r(null) }, wait) })]) : ahead)
         } catch (e) {
           if (gone.aborted || !retry) throw e
         } finally {

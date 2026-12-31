@@ -456,6 +456,10 @@ impl Speaker for Padded {
     fn vi_turn_ms(&self) -> Option<u64> {
         self.inner.vi_turn_ms()
     }
+
+    fn boxed(&self) -> bool {
+        self.inner.boxed()
+    }
 }
 
 type Chunks = BoxStream<'static, Result<Bytes, SpeechError>>;

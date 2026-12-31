@@ -76,6 +76,8 @@ REST API for the eno.vn marketplace. All routes live under `/api`. Unless noted,
 | Path | Methods | Auth | Rate limit | Purpose |
 |---|---|---|---|---|
 | `/api/search/resolve` | GET | none | 120/min per-IP, open (CDN 120s/swr600) | Intent resolver: does query name a brand/model? Returns facets to open, typo-tolerant, read-only. |
+| `/api/search/understand` | POST | none | 20/min per network, open | One said or typed sentence → `{ href, said[], total, wider }`: the results page to open, by plain rules (no AI). The mascot's search, website and apps. |
+| `/api/concierge/guest-ears` | POST | none | 6/min + 40/day per network, 120/day per IPv6 /48, 1,500/day for everyone, all strict | One-use key for one spoken answer (12 s) of a visitor without an account, on eno's own ears only; 503 `speech_unavailable`. |
 | `/api/search/suggest` | GET | none | 120/min per-IP, open (CDN 10s/swr30) | Instant typeahead over folded `searchText` (verified+active) + matching categories, trust-first. |
 | `/api/recommendations` | GET | none | none (private max-age 30) | "For You" recs from client-passed signals (cats/brands/terms), trust-ranked, trending fallback. |
 | `/api/category-rails` | GET | none | none (CDN 120s/swr300) | Home "browse by category" rails — demand-ranked, trust-first. |

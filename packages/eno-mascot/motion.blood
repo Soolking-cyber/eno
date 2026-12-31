@@ -1,0 +1,155 @@
+/// The page supplies a safe distance, a clock in ms and a state. No browser
+/// imports, allocation or timers. The low byte is the pose, the rest is how
+/// long the host can sleep. Slots correspond to the rig in sculpt.blood.
+namespace enoguide
+
+priv fn hold(frame: u32, ms: u32) -> u32 { frame | (ms << 8) }
+
+/// 0 rest, 1 hello, 2 walk left, 3 walk right, 4 listen, 5 think, 6 talk.
+@export("sample")
+pub fn sample(state: u32, elapsed: u32) -> u32 {
+    if state == 1 && elapsed < 1440 {
+        // Raise the wing once, wave twice and smile at the second peak.
+        let wave: [u32; 20] = [0, 3, 4, 5, 6, 7, 8, 8, 7, 6, 6, 7, 9, 9, 7, 6, 5, 4, 3, 0]
+        return hold(wave[(elapsed / 72).to_u64()], 72 - elapsed % 72)
+    }
+    if state == 2 || state == 3 {
+        let first: u32 = if state == 2 { 12 } else { 24 }
+        return hold(first + (elapsed / 52) % 12, 52 - elapsed % 52)
+    }
+    if state == 4 {
+        let t = elapsed % 3400
+        if t < 350 { return hold(36, 350 - t) }
+        if t < 2420 { return hold(37, 2420 - t) }
+        if t < 2540 { return hold(44, 2540 - t) }
+        return hold(37, 3400 - t)
+    }
+    if state == 5 {
+        let t = elapsed % 1700
+        if t < 980 { return hold(38, 980 - t) }
+        return hold(39, 1700 - t)
+    }
+    if state == 6 {
+        let talk: [u32; 14] = [40, 41, 42, 41, 40, 43, 42, 40, 40, 41, 42, 43, 45, 40]
+        return hold(talk[((elapsed / 92) % 14).to_u64()], 92 - elapsed % 92)
+    }
+    let t = elapsed % 9200
+    if t < 2700 { return hold(0, 2700 - t) }
+    if t < 2810 { return hold(1, 2810 - t) }
+    if t < 6530 { return hold(0, 6530 - t) }
+    if t < 7310 { return hold(10, 7310 - t) }
+    if t < 7430 { return hold(1, 7430 - t) }
+    hold(0, 9200 - t)
+}
+
+/// Complete full strides. The 28 px stride is calibrated for a 60 px figure.
+priv fn walk_ms(pixels: u32) -> u32 {
+    if pixels == 0 { return 0 }
+    let d = if pixels > 224 { 224u32 } else { pixels }
+    let steps = (d + 14) / 28
+    (if steps > 0 { steps } else { 1u32 }) * 624
+}
+
+/// Linear travel with a short ease at each end to keep the planted foot still.
+priv fn travel(elapsed: u32, duration: u32) -> f64 {
+    if duration == 0 || elapsed >= duration { return 1.0 }
+    let t = elapsed.to_f64() / duration.to_f64()
+    let ramp = 72.0 / duration.to_f64()
+    if t < ramp { return t * t / (2.0 * ramp * (1.0 - ramp)) }
+    if t > 1.0 - ramp {
+        let left = 1.0 - t
+        return 1.0 - left * left / (2.0 * ramp * (1.0 - ramp))
+    }
+    (t - 0.5 * ramp) / (1.0 - ramp)
+}
+
+/// One outing per new view. Arrive on foot, turn to the visitor and wave.
+/// Keeping all movement under five seconds lets the visitor read at rest.
+/// The upper byte is the offset from the right edge of the available strip.
+@export("roam")
+pub fn roam(ms: u32, room: u32, leftward: u32) -> u32 {
+    let distance = if room < 28 { 0u32 } else if room > 140 { 140u32 } else { room }
+    let duration = walk_ms(distance)
+    if ms < duration {
+        let fraction = travel(ms, duration)
+        let x = distance.to_f64() * (if leftward == 0 { 1.0 - fraction } else { fraction })
+        // The glance between facing forward and a full step avoids
+        // snapping from a three-quarter profile to a frontal face.
+        let walk = sample(if leftward == 0 { 3 } else { 2 }, ms)
+        let glance = if leftward == 0 { 11u32 } else { 10u32 }
+        let frame = if ms < 52 || ms >= duration - 52 { hold(glance, 52 - ms % 52) } else { walk }
+        return ((x + 0.5).to_u32() << 24) | frame
+    }
+    let age = ms - duration
+    let end = if leftward == 0 { 0u32 } else { distance << 24 }
+    if age < 1440 { return end | sample(1, age) }
+    end
+}
+
+/// Drive the mouth from the guide's output level, never the visitor's mic.
+/// The host measures RMS in thousandths, or uses the speaking cycle if no
+/// meter is available. A new opening or reply starts with a closed mouth.
+@export("speech")
+pub fn speech(ms: u32, rms: u32) -> u32 {
+    if ms % 3100 > 2980 {
+        // A blink never opens a quiet bill.
+        return hold(if rms < 11 { 46 } else if rms < 93 { 45 } else { 47 }, 64)
+    }
+    let frame = if rms < 11 { 40u32 } else if rms < 42 { 41u32 } else if rms < 93 { 42u32 } else { 43u32 }
+    hold(frame, 64)
+}
+
+test "the longest outing ends still and its whole path fits a narrow viewport" {
+    for space in [0u32, 16u32, 40u32, 96u32, 220u32] {
+        let last = space
+        for t in 0..5000u32 {
+            let v = roam(t, space, 0)
+            let back = roam(t, space, 1)
+            assert (back >> 24) <= space && (back & 255) < 48
+            let x = v >> 24
+            assert x <= last && x <= space
+            assert (v & 255) < 48
+            last = x
+        }
+        assert roam(4900, space, 0) == 0
+        assert (roam(4900, space, 1) & 0xFFFFFF) == 0
+    }
+}
+
+test "silence closes the mouth and louder syllables open it" {
+    assert speech(0, 0) & 255 == 40
+    assert speech(0, 130) & 255 == 43
+    assert speech(3000, 0) & 255 == 46
+    assert speech(3000, 130) & 255 == 47
+}
+
+test "every state gives a valid atlas slot and a positive delay" {
+    for state in 0..8u32 {
+        for t in 0..10_000u32 {
+            let code = sample(state, t)
+            assert (code & 255) < 48
+            assert (code >> 8) > 0
+        }
+    }
+}
+
+test "a walk cannot run past the free space on the page" {
+    assert walk_ms(0) == 0
+    assert walk_ms(112) == 2496
+    assert travel(0, 624) == 0.0
+    assert travel(624, 624) == 1.0
+    let at = 0.0f64
+    for t in 0..700u32 {
+        let next = travel(t, 624)
+        assert at <= next && next <= 1.0
+        at = next
+    }
+}
+
+test "a greeting folds the wing back down and the icon never enters the walk" {
+    assert sample(1, 900) & 255 == 9
+    assert sample(1, 1439) & 255 == 0
+    assert roam(0, 28, 1) & 255 == 10
+    assert roam(0, 28, 0) & 255 == 11
+    assert roam(4560, 140, 0) == 0
+}

@@ -2,12 +2,15 @@
 
 import { useSyncExternalStore } from 'react'
 import { isClassroomPath } from '@/lib/classroom/host'
+import { IS_SERVICES } from '@/lib/edition'
 import { isPostFlowPath } from '@/lib/post-flow-path'
 import { explorerFallbackUrl } from '@/lib/explorer-presence'
 import { hasViTwin, hereVariant } from '@/lib/lang-pinned'
 import { publicPathname } from '@/lib/lang-variant'
 import { aiConsentAskFirst, aiConsentCanAsk, askAiConsentAnswer, readAiConsent } from '@/lib/ai-consent'
 import { isNativeAppClient, isNativeVoiceClient } from '@/lib/app-review-gates'
+import { callMascot, reviveMascot } from '@/lib/concierge/mascot-visit'
+import { typedTextHere } from '@/lib/concierge/typed-text'
 
 /**
  * The voice concierge on the PAGE side — what the ✨ "Ask eno AI" buttons and the floating window's host share. The window
@@ -31,14 +34,50 @@ export function isConciergeHiddenPath(pathname: string | null | undefined): bool
     || /^\/(?:signin|auth|messages|admin|teachers\/join|teachers\/edit)(?:\/|$)/.test(pathname)
 }
 
+/**
+ * Pages the walking helper (mascot-helper.tsx) never stands on (owner, 2026-12-31): the admin, the classroom and the guide's own
+ * frame. Everywhere else it is always there; the window's longer list above is about the microphone.
+ */
+export const isMascotHiddenPath = (pathname: string): boolean =>
+  isConciergeFramePath(pathname) || isClassroomPath(pathname) || /^\/admin(?:\/|$)/.test(pathname)
+
+/**
+ * Pages somebody is FILLING IN (the website review, 2026-12-31): a listing being posted or edited, a teacher's profile, the first
+ * steps of an account, a school's review or suggestion. ⛔ The mascot never leads away from one: what is typed would be lost.
+ */
+export const isFormPath = (pathname: string): boolean =>
+  isPostFlowPath(pathname) || /^\/(?:teachers\/(?:join|edit)|onboard|schools\/(?:suggest|[^/]+\/review))(?:\/|$)/.test(pathname)
+
+/** The bird stands here to answer (eno.forum has none). */
+const birdHere = (): boolean => !IS_SERVICES && !isMascotHiddenPath(publicPathname(window.location.pathname))
+/** Asking for help on this page never leads off it, a page being filled in or a half-written message: the bird answers (askForHelp). */
+export const helpStaysHere = (): boolean => birdHere() && (isFormPath(publicPathname(window.location.pathname)) || typedTextHere())
+/** ⛔ Help that would open on another page leaves typed text where it is: the bird says "later" (its own tap, called from here). */
+function staysForTypedText(): boolean {
+  if (!birdHere() || !typedTextHere()) return false
+  callMascot()
+  return true
+}
+
+const TEXT_CHAT = '/messages/ai'
+const isTextChatPath = (pathname: string): boolean => pathname === TEXT_CHAT || pathname === `${TEXT_CHAT}/`
+/** The text assistant — already on its page, its own message field (a push to the page one is on does nothing). */
+function openTextChat(nav: { push: (href: string) => void }, mayLeave?: () => boolean): void {
+  if (isTextChatPath(publicPathname(window.location.pathname))) document.querySelector<HTMLElement>('.chat-composer textarea')?.focus()
+  else if (mayLeave?.() ?? !staysForTypedText()) nav.push(TEXT_CHAT)
+}
+
 /** May this account open the window now (GET /api/concierge/config, read by the host)? */
 let available = false
 /** Has the host decided, for this page's account (asked, or nobody signed in)? */
 let known = false
+/** Nobody is signed in; null until the host has said. */
+let signedOut: boolean | null = null
 const subs = new Set<() => void>()
 const knownWaiters = new Set<() => void>()
-export function setConciergeAvailable(v: boolean): void {
+export function setConciergeAvailable(v: boolean, nobody = false): void {
   known = true
+  signedOut = nobody
   const waiting = [...knownWaiters]
   knownWaiters.clear()
   waiting.forEach((f) => f())
@@ -54,6 +93,7 @@ export const conciergeAvailable = (): boolean => available
  */
 export function resetConciergeKnown(): void {
   known = false
+  signedOut = false
   pendingOpen = null
 }
 export function useConciergeAvailable(): boolean {
@@ -84,6 +124,8 @@ export function openConcierge(): void {
 }
 /** "Ask now": a tap that came before the host's first look (it waits for the page to settle) — the host asks at once. */
 export const CONCIERGE_ASK_EVENT = 'eno:concierge-ask'
+/** Somebody tapped before the host could ask (it did not know who is here): it asks at once. */
+export const helpIsWaiting = (): boolean => knownWaiters.size > 0
 /** Resolves once the host knows whether this account may open the window, or after `ms` (then: as unknown, the text). */
 function whenKnown(ms: number): Promise<void> {
   if (known) return Promise.resolve()
@@ -97,9 +139,8 @@ function whenKnown(ms: number): Promise<void> {
 
 /**
  * Pages the window never floats over that the person can LEAVE for it without losing anything — the messenger: asking for
- * help there opens the explorer with the guide over it. Every other such page (the post flow, sign-in, the classroom, the
- * admin, a teacher's profile form) keeps the text assistant: leaving would drop what is being filled in, or the page owns
- * the microphone.
+ * help there opens the explorer with the guide over it. Every other such page keeps the text assistant (sign-in, the
+ * classroom, the admin), or stays put (isFormPath).
  */
 const GUIDE_VIA_EXPLORER = /^\/messages(?:\/|$)/
 /**
@@ -127,19 +168,28 @@ export function takePendingOpen(path: string): boolean {
  * asked for assistance the message one is fallback"): the header's ✨ and its phone row, the inbox's eno AI row, and the
  * text assistant's own "Talk instead". The VOICE GUIDE when this account may use it — in place, or on the explorer from the
  * messenger (above); eno AI's TEXT chat otherwise, the fallback (`voiceOnly`: a caller already in that chat stays there).
+ * ⛔ SIGNED OUT, NEITHER (owner, 2026-12-31: the text chat "leads to sign in page again … just guide a person to sign in"): the bird
+ * says its sign-in line (mascot-visit.ts callMascot). Also when it is still not known who is here: the bird waits for that.
  * Waits briefly for the host's answer, so a tap before it never falls to the text by mistake (plan review, opus).
  * `variant`: the language the page is rendered in (the explorer twin it opens).
+ * `mayLeave`: asked before the app moves to another page for it; false keeps the person where they are (the mascot's own tap). Any other
+ * button: the same rule, the half-written text stays and the bird says so (staysForTypedText).
  */
 let helping = false
-export async function askForHelp(nav: { push: (href: string) => void }, variant: string, opts: { voiceOnly?: boolean } = {}): Promise<void> {
+export async function askForHelp(nav: { push: (href: string) => void }, variant: string, opts: { voiceOnly?: boolean; mayLeave?: () => boolean } = {}): Promise<void> {
   // One at a time: a second tap while the first waits for the host's answer is the same request (commit review, opus).
   if (helping) return
+  // ⛔ On a page being filled in every way to ask is the bird's own tap there: "later", and nothing typed is lost (the desktop header's
+  // button left /post and a listing's edit for the text chat).
+  if (birdHere() && isFormPath(publicPathname(window.location.pathname))) { callMascot(); return }
   helping = true
+  reviveMascot() // closed by its ✕ earlier in this visit: asking for help brings the bird back
   try {
     const asked = window.location.pathname
     await whenKnown(2_000)
     // ⛔ The person moved on while it waited (commit review, codex: a ✨ tap, then into the post flow — never pull them out).
     if (window.location.pathname !== asked) return
+    if (signedOut !== false) { callMascot(); return }
     const path = publicPathname(window.location.pathname)
     if (available) {
       /**
@@ -153,25 +203,26 @@ export async function askForHelp(nav: { push: (href: string) => void }, variant:
         // the text chat, as before; never a dead ✨, and never a stored "yes" that Settings could not take back (commit review,
         // codex + opus, rounds 1 and 2).
         if (!aiConsentAskFirst() || !aiConsentCanAsk()) {
-          if (!opts.voiceOnly) nav.push('/messages/ai')
+          if (!opts.voiceOnly) openTextChat(nav, opts.mayLeave)
           return
         }
         const answer = await askAiConsentAnswer('voice_guide')
         if (window.location.pathname !== asked) return
         if (answer !== 'on') {
-          if (answer === 'off' && !opts.voiceOnly) nav.push('/messages/ai')
+          if (answer === 'off' && !opts.voiceOnly) openTextChat(nav, opts.mayLeave)
           return
         }
       }
       if (!isConciergeHiddenPath(path)) { openConcierge(); return }
       if (GUIDE_VIA_EXPLORER.test(path)) {
+        if (!(opts.mayLeave?.() ?? !staysForTypedText())) return
         const to = explorerFallbackUrl(null, {}, hereVariant(variant))
         pendingOpen = { at: Date.now(), path: publicPathname(new URL(to, window.location.origin).pathname), from: path }
         nav.push(to)
         return
       }
     }
-    if (!opts.voiceOnly) nav.push('/messages/ai')
+    if (!opts.voiceOnly) openTextChat(nav, opts.mayLeave)
   } finally {
     helping = false
   }
@@ -234,7 +285,8 @@ export type ConciergeMessage =
  * for a Vietnamese reader). The server built the path; the host checks it again because a message is only data: a
  * relative same-origin path, nothing else. Null = ignore the message.
  */
-const PAGE_PATHS = ['/post', '/teachers/join', '/messages', '/help', '/safety', '/trust', '/hcmc-rent-index', '/teach-in-vietnam', '/schools', '/saved']
+const PAGE_PATHS = ['/post', '/teachers/join', '/messages', '/help', '/safety', '/trust', '/hcmc-rent-index', '/teach-in-vietnam', '/schools', '/saved',
+  '/dashboard/account', '/dashboard/listings', '/dashboard/ads', '/dashboard/settings']
 const LISTING_PATH = /^\/listings\/c[a-z0-9]{20,30}$/
 export function safeConciergeHref(href: unknown): string | null {
   if (typeof href !== 'string' || href.length > 2_000 || !href.startsWith('/') || href.startsWith('//') || href.includes('\\')) return null

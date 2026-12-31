@@ -171,6 +171,7 @@ describe('NAV-1: Back closes the phone search panel', () => {
   })
 
   it('an action that navigates releases first: AI opens its page and the entry is left for that push to replace', async () => {
+    h.auth.user = { id: 'u1' }
     await openPanel()
     // The host has decided (no voice guide here): askForHelp answers with the text assistant at once.
     setConciergeAvailable(false)
@@ -178,6 +179,15 @@ describe('NAV-1: Back closes the phone search panel', () => {
     await waitFor(() => expect(h.push).toHaveBeenCalledWith('/messages/ai'))
     await waitFor(() => expect(panel()).toBeNull())
     expect(mark()).toMatchObject({ released: true })
+  })
+
+  it('…signed out, AI goes nowhere (the mascot offers the sign-in): the entry is popped, no dead Back is left', async () => {
+    await openPanel()
+    setConciergeAvailable(false, true)
+    fireEvent.click(screen.getByRole('button', { name: 'Ask eno AI' }))
+    await waitFor(() => expect(panel()).toBeNull())
+    await waitFor(() => expect(mark()).toBeUndefined())
+    expect(h.push).not.toHaveBeenCalled()
   })
 
   it('from sm up the panel is a dropdown and keeps no entry', async () => {

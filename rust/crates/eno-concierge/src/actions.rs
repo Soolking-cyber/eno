@@ -62,7 +62,7 @@ const fn page(path: &'static str, label: &'static str, closes: bool) -> Concierg
 }
 
 /// `CONCIERGE_PAGES`: what a `page` action may open.
-pub const CONCIERGE_PAGES: [(&str, ConciergePage); 11] = [
+pub const CONCIERGE_PAGES: [(&str, ConciergePage); 15] = [
     ("post", page("/post", "Post a listing", true)),
     (
         "teacher-join",
@@ -86,6 +86,13 @@ pub const CONCIERGE_PAGES: [(&str, ConciergePage); 11] = [
     ),
     ("saved", page("/saved", "Saved", false)),
     ("home", page("/", "Home", false)),
+    ("account", page("/dashboard/account", "Account", false)),
+    (
+        "my-listings",
+        page("/dashboard/listings", "My listings", false),
+    ),
+    ("my-ads", page("/dashboard/ads", "My ads", false)),
+    ("settings", page("/dashboard/settings", "Settings", false)),
 ];
 
 /// A checked action: where the page goes, and what the caption says.

@@ -11,7 +11,8 @@ import { useChat } from '@/context/chat-context'
 import { MessagesGuestGate } from '@/components/marketplace/messages-guest-gate'
 import { PushOptInCard } from '@/components/marketplace/push-opt-in-card'
 import { DashboardFetchError, useSignInAgain } from '@/components/marketplace/dashboard-fetch-error'
-import { Search, Trash2, X, Sparkles, Check, Undo2, Tag, MoreHorizontal, AlertTriangle } from '@/components/ui/icons'
+import { GuideMascot } from '@/components/concierge/mascot'
+import { Search, Trash2, X, Check, Undo2, Tag, MoreHorizontal, AlertTriangle } from '@/components/ui/icons'
 import { Mascot } from './mascot'
 import { cn } from '@/lib/utils'
 import { isFocusVisible } from '@/lib/focus-visible'
@@ -185,23 +186,19 @@ export function ConversationList() {
         {/\/messages\/?$/.test(pathname ?? '') && <PushOptInCard surface="inbox" className="mb-2" />}
         {/* eno AI — pinned at the top; always available (a chat with the AI assistant). */}
         {/* ⚠️ A plain tap asks for help the way every "Ask eno AI" does (client.ts askForHelp — owner, 2026-10-28: the voice
-            guide first, this chat the fallback); a modified click (new tab, new window) still just follows the link. */}
+            guide first, this chat the fallback; signed out, the mascot's sign-in line); a modified click (new tab, new window) still just follows the link. */}
         <Link
           href="/messages/ai"
           scroll={false}
           onClick={(e) => {
             // …and in that chat already (a desktop's split view) the row stays the chat (commit review round 3, opus).
-            if (aiActive || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
+            if ((aiActive && !guest) || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return
             e.preventDefault()
             void askForHelp({ push: (href) => router.push(href, { scroll: false }) }, variantOfLanguage(lang))
           }}
           className={cn('mb-1 flex items-center gap-3 rounded-xl p-2.5 transition-colors active:bg-tint/60', aiActive ? 'bg-accent text-accent-foreground' : 'hover:bg-muted')}
         >
-          {/* The chrome coin (icon-language §6), not a solid disc: fully-saturated brand is
-              reserved for user-state (§5 — the unread badge in the rows below), so the
-              always-on AI avatar sits on the same flat brand-50 coin as the nav's Post chip. */}
-          {/* Open, the row is the open-thread tint (= brand-50), so the coin turns to the page colour to stay a coin. */}
-          <span className={cn('flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-brand', aiActive ? 'bg-background' : 'bg-brand-50')}><Sparkles className="h-5 w-5" aria-hidden /></span>
+          <GuideMascot className="size-11" />
           <div className="min-w-0 flex-1">
             <span className="block truncate text-sm font-bold text-foreground lg:text-base">{tr('eno AI', 'eno AI')}</span>
             <p className="truncate text-xs text-accent-foreground lg:text-sm">{tr('Ask anything — find products by chat', 'Hỏi bất cứ điều gì — tìm đồ bằng chat')}</p>

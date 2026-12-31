@@ -118,6 +118,16 @@ describe('/privacy — the voice guide (owner, 2026-10-28: "processor not import
   })
 })
 
+describe('/privacy — "Say it": one spoken answer without an account (owner, 2026-12-31)', () => {
+  it('who hears it, for how long, and that nobody else does — both languages, in the button\'s own words', async () => {
+    const en = await policy('marketplace')
+    for (const t of ['press “Say it” in eno’s helper', 'for 10 seconds at most', 'our own speech server in Vietnam to turn it into text. We do not record it, and we do not send it to anyone else.']) expect(en, t).toContain(t)
+    cleanup()
+    const vi = await policy('marketplace', 'vi')
+    for (const t of ['bấm “Nói đi” ở trợ lý của eno', 'tối đa 10 giây', 'Chúng tôi không ghi âm và không gửi giọng nói đó cho bất kỳ ai khác.']) expect(vi, t).toContain(t)
+  })
+})
+
 describe('/privacy — the Trustpilot invite (owner, 2026-11-17: one in-app note, nothing sent to Trustpilot)', () => {
   it('names the one ask, that Trustpilot gets nothing, and the record that stops a second ask — both languages', async () => {
     const en = await policy('marketplace')

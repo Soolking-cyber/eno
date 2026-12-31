@@ -32,9 +32,9 @@ const raw = async (status: number | string = 200, body: object = {}) => {
   vi.stubGlobal('WebSocket', FakeSocket)
   const fetched = vi.fn(async () => (status === 200 ? new Response(JSON.stringify(grant), { status }) : new Response(JSON.stringify(body), { status })))
   vi.stubGlobal('fetch', fetched)
-  const got = { utterances: [] as [string, number][], failed: 0, activity: [] as boolean[] }
+  const got = { utterances: [] as [string, number][], failed: 0, activity: [] as boolean[], words: [] as string[] }
   const l = await openLiveStt(session, {
-    utterance: (t, ms) => got.utterances.push([t, ms]), failed: () => { got.failed += 1 }, activity: (sp) => { got.activity.push(sp) },
+    utterance: (t, ms) => got.utterances.push([t, ms]), failed: () => { got.failed += 1 }, activity: (sp) => { got.activity.push(sp) }, words: (w) => { got.words.push(w) },
   })
   return { l, got, fetched }
 }
@@ -220,6 +220,7 @@ describe('openLiveStt — Soniox decides (owner, 2026-10-27: "let the stt decide
     ws.say({ tokens: [] }) // the noise it took back
     expect(got.activity).toEqual([false, true, true, false, true, false])
     expect(got.utterances).toEqual([['I want', 480]])
+    expect(got.words).toEqual(['I wa', 'I want', 'hm']) // the words so far, final and coming
     l!.pause()
     ws.say({ tokens: [{ text: 'late', is_final: false, start_ms: 2_000 }] })
     expect(got.activity).toHaveLength(6) // nothing after the page paused for its turn

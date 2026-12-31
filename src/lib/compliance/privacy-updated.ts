@@ -415,4 +415,6 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-31'
 // 2026-12-25: where the face sits in a teacher's photo — dated above. Retaken here.
 // 2026-12-30: eno's own ears in the voice guide — dated above. Retaken here.
 // 2026-12-31: the browser's own AI assistant — dated above. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '74822ba97fef9af2'
+// 2026-12-31 again (planned, the same deploy day): "Say it", one spoken answer of a visitor without an account, heard by our own server
+// alone (owner: the mascot searches for a signed-out person). ⛔ Deployed on a later Vietnamese day, re-date both. Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '10eb343f6aad7bbc'

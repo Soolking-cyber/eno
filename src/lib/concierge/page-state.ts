@@ -107,9 +107,9 @@ type Plan = { answer: PageState } | { key: string; read: () => Promise<PageState
  */
 export async function pageStateFor(
   href: string,
-  opts: { lang: string; timeoutMs?: number; cards?: number; rateMax?: number; hidden?: readonly string[] },
+  opts: { lang: string; timeoutMs?: number; cards?: number; rateMax?: number; hidden?: readonly string[]; /** A visitor without an account asked (api/search/understand): no paid ranking, and an error is logged by its name alone, never with their words. */ guest?: boolean },
 ): Promise<PageState> {
-  const plan = planFor(href, opts.lang, Math.min(Math.max(opts.cards ?? CARD_COUNT, 1), FIND_CARDS), opts.rateMax, opts.hidden)
+  const plan = planFor(href, opts.lang, Math.min(Math.max(opts.cards ?? CARD_COUNT, 1), FIND_CARDS), opts.rateMax, opts.hidden, opts.guest)
   if ('answer' in plan) return plan.answer
   const now = Date.now()
   let pending = fresh(plan.key, now)
@@ -162,7 +162,7 @@ function blockedOf(hidden: readonly string[] | undefined): { all: ReadonlySet<st
   return { all, param, key }
 }
 
-function planFor(href: string, lang: string, cards = CARD_COUNT, rateMax?: number, hidden?: readonly string[]): Plan {
+function planFor(href: string, lang: string, cards = CARD_COUNT, rateMax?: number, hidden?: readonly string[], guest = false): Plan {
   const url = pageUrl(href)
   if (!url) return { answer: other('', 'Page: unknown') }
   const blocked = blockedOf(hidden)
@@ -187,8 +187,8 @@ function planFor(href: string, lang: string, cards = CARD_COUNT, rateMax?: numbe
     return {
       // The request itself is the key: every URL the explorer reads the same way (another param order, a utm tag, a view)
       // is one entry. Its `lang` keeps the two languages' titles apart, its `xs` one viewer's blocks from everyone else.
-      key: `explorer ${params}${blocked.key ? ` blocked ${blocked.key}` : ''}`,
-      read: () => readExplorer(href, e, params, pageLang, cards, blocked.all),
+      key: `explorer ${params}${blocked.key ? ` blocked ${blocked.key}` : ''}${guest ? ' guest' : ''}`,
+      read: () => readExplorer(href, e, params, pageLang, cards, blocked.all, undefined, guest),
       meanwhile: explorerState(href, e, null, [], null),
     }
   }
@@ -311,7 +311,7 @@ function catalogFilters(e: Explorer): Record<string, string> {
 }
 
 async function readExplorer(
-  href: string, e: Explorer, params: URLSearchParams, lang: Lang, cards: number, blocked: ReadonlySet<string>, rateMax?: number,
+  href: string, e: Explorer, params: URLSearchParams, lang: Lang, cards: number, blocked: ReadonlySet<string>, rateMax?: number, guest = false,
 ): Promise<PageState | null> {
   /**
    * ⛔ `xs` carries at most MAX_HIDDEN_IN_QUERY of the viewer's blocked shops (the explorer's own cut): a row of one past
@@ -320,7 +320,7 @@ async function readExplorer(
    */
   const shown = (r: SerializedListingCard) => !blocked.has(r.sellerId)
   try {
-    let { body } = await buildFeedPayload(new URLSearchParams(params))
+    let { body } = await buildFeedPayload(new URLSearchParams(params), { noAi: guest })
     /**
      * ⛔ THE EXPLORER ASKS WITH `spell=1` WHENEVER THERE IS A SEARCH (listings-explorer.tsx `spellOn`): a search that finds
      * nothing is answered for its likely spelling, beside "Showing results for …". route.ts GET's rule, step for step, so
@@ -335,7 +335,7 @@ async function readExplorer(
       if (fixed && fixed !== fold(q)) {
         const retry = new URLSearchParams(params)
         retry.set('q', fixed)
-        const answer = (await buildFeedPayload(retry)).body
+        const answer = (await buildFeedPayload(retry, { noAi: guest })).body
         if (answer.total > 0) {
           body = answer
           corrected = fixed
@@ -366,7 +366,7 @@ async function readExplorer(
     const rows = Array.isArray(body.listings) ? (body.listings as SerializedListingCard[]).filter(shown).slice(0, cards) : []
     return explorerState(href, e, body.total, await describe(rows, lang), inferred, corrected, cards > CARD_COUNT ? FIND_SUMMARY_MAX : SUMMARY_MAX)
   } catch (err) {
-    logError(err, { op: 'concierge.page-state' })
+    logError(guest ? new Error((err as Error)?.name ?? 'unknown') : err, { op: 'concierge.page-state' })
     return null
   }
 }

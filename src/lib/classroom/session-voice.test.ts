@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { MASCOT_VOICE } from './voices'
 
 vi.mock('server-only', () => ({}))
 vi.mock('@/lib/log', () => ({ logWarn: vi.fn(), logError: vi.fn() }))
@@ -244,11 +245,63 @@ describe('speakLine (the opening line, the wizard\'s samples)', () => {
   })
 })
 
+describe('⛔ the mascot\'s one voice (`guide`; owner, 2026-12-31): Soniox\'s Rina in every language, the box only when Soniox cannot', () => {
+  const guide = { busyRetry: false, guide: true }
+  const go = () => new AbortController().signal
+  const speaker = (language?: string) => sv.speakerFor(MASCOT_VOICE, () => ({ ...style, language }), guide)!
+
+  it.each([undefined, 'vi', 'zh', 'hi'])('language %s: Soniox first, in Rina', async (language) => {
+    await speaker(language)('Hi.', go())
+    expect(h.calls).toEqual(['soniox-stream:Rina'])
+  })
+  it('Soniox refuses: the box, English and Vietnamese, as a guide line — Vietnamese with sound in hand; no box for Chinese', async () => {
+    h.sonioxFails = { status: 400 }
+    expect((await speaker()('Hi.', go())).prerollMs).toBeUndefined()
+    expect((await speaker('vi')('Chào.', go())).prerollMs).toBe(sv.VI_PREROLL_MS)
+    expect(h.boxLangs).toEqual(['en', 'vi'])
+    expect(h.boxOpts).toEqual([guide, guide])
+    await expect(speaker('zh')('你好。', go())).rejects.toMatchObject({ status: 400 })
+  })
+  it('⛔ one voice an answer: the box said a sentence, so it says the rest of that reply; the next reply is Rina\'s again', async () => {
+    const reply = speaker()
+    expect([reply.ahead!(), reply.boxed!()]).toEqual([sv.SONIOX_AHEAD, false])
+    h.sonioxFails = { status: 504 }
+    const one = await reply('One.', go())
+    expect(reply.boxed!()).toBe(false) // not a sound yet
+    for await (const c of one.chunks) void c
+    h.sonioxFails = null
+    h.calls.length = 0
+    await reply('Two.', go())
+    expect(h.calls).toEqual(['box-stream:Zoey'])
+    expect([reply.ahead!(), reply.boxed!()]).toEqual([0, true])
+    await expect(reply('Three.', go(), { ahead: true })).rejects.toMatchObject({ status: 503 })
+    h.calls.length = 0
+    await speaker()('Hi.', go())
+    expect(h.calls).toEqual(['soniox-stream:Rina'])
+  })
+  it('its slow lines never rest Soniox for the lessons', async () => {
+    h.sonioxFails = { status: 504 }
+    for (let i = 0; i < 3; i++) await speaker()('Hi.', go())
+    h.sonioxFails = null
+    h.calls.length = 0
+    await sv.speakerFor('Harper', () => style)!('Hello.', go())
+    expect(h.calls).toEqual(['soniox-stream:Grace'])
+  })
+  it('the opening: made ahead by Soniox in Rina, the box when it cannot', async () => {
+    sv.warmLine('Hello.', MASCOT_VOICE, style, guide)
+    expect(Buffer.from(await sv.speakLine('Hello.', MASCOT_VOICE, style, 2_500, guide), 'base64').toString()).toBe('mp3-from-soniox')
+    expect(h.calls).toEqual(['soniox-line:Rina'])
+    h.sonioxFails = { status: 400 }
+    await sv.speakLine('Bye.', MASCOT_VOICE, style, 2_500, guide)
+    expect(h.calls.at(-1)).toBe('box-line:Zoey')
+  })
+})
+
 /**
- * THE VOICE GUIDE TURNS IT ROUND (`first`; owner, 2026-10-29: "priority english and vietnamese rest use soniox"): its
+ * THE BOX FIRST (`first`; no caller since 2026-12-31; owner, 2026-10-29: "priority english and vietnamese rest use soniox"): its
  * English on the box FIRST, as a guide line; Soniox for what the box cannot say — and for the rest of that reply.
  */
-describe('the voice guide (`first`): English on the box first, Soniox the overflow', () => {
+describe('the box first (`first`): English on the box first, Soniox the overflow', () => {
   const guide = { busyRetry: false, first: true }
   const speaker = () => sv.speakerFor('Zoey', () => style, guide)!
   const go = () => new AbortController().signal

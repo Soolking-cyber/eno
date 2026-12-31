@@ -16,8 +16,12 @@ import type { VoiceStyle } from './pace'
  * Soniox must not cost each sentence its wait), then Soniox is tried again. A line that fails part-way through is not
  * re-spoken by the box (turn-stream.ts marks that part audio-failed; the captions carry it).
  *
- * ⛔ THE VOICE GUIDE TURNS IT ROUND (`first` — src/lib/concierge/start.ts only; owner, 2026-10-29: "priority english and
- * vietnamese rest use soniox"): its English goes to the BOX first, Soniox takes what the box cannot (guideSpeaker below).
+ * ⛔ THE VOICE GUIDE IS SONIOX FIRST TOO SINCE 2026-12-31 (owner: the mascot has one voice "in all languages" — voices.ts
+ * MASCOT_VOICE, `guide` below): the box says a line, English or Vietnamese, only when Soniox cannot.
+ *
+ * `first` — THE BOX FIRST — IS WHAT IT USED FROM 2026-10-29 TO THEN ("priority english and vietnamese rest use soniox").
+ * Nothing asks for it now; it stays, tested, as the way back should Soniox's bill or its service call for it. English goes to
+ * the BOX first, Soniox takes what the box cannot (guideSpeaker below).
  * Its Vietnamese too, on the server's own /vi/ routes (Bảo Trang, ZeroTTS int8; owner: "bao tran go") — a server without
  * them answers 404 and the line goes to Soniox. A lesson never sends Vietnamese to the box.
  */
@@ -66,10 +70,10 @@ function keptSonioxLine(text: string, v: Voice, style: VoiceStyle): Promise<Buff
 
 /** Start making a whole line now, for an ask that is about to come (session-start.ts warmOpening). Never throws. The
  *  guide's (`first`): made on the box and kept — Soniox makes it ahead instead only when the box cannot. */
-export function warmLine(text: string, voice: string | TutorVoice, style: VoiceStyle, boxOpts: BoxOpts = {}): void {
+export function warmLine(text: string, voice: AnyVoice, style: VoiceStyle, boxOpts: BoxOpts = {}): void {
   if (!text) return
   const v = voiceOf(voice)
-  const box = boxFor(style, boxOpts.first)
+  const box = boxFor(style, boxOpts)
   const ahead = () => sonioxLine(text, v, style).catch((e) => logWarn('[classroom] soniox line made ahead failed', { status: (e as { status?: number }).status ?? null }))
   if (boxOpts.first && box && boxUp(langOf(style))) {
     guideBoxWhole(box, text, v, style).catch(() => { if (sonioxUp()) void ahead() })
@@ -107,11 +111,14 @@ function sonioxFailed(e: unknown, what: string) {
 let slowLines = 0
 /** A voice as spoken: `stockSoniox` set when `soniox` is the teacher's OWN cloned voice (the stock one stands behind it). */
 type Spoken = Voice & { stockSoniox?: string }
+type AnyVoice = string | TutorVoice | Voice
 /**
  * The voice a line is said in. A tutor's (TutorVoice): the teacher's own while it is in use and not broken here, else the
- * stock voice. A plain id (the voice guide, a sample): that voice. An unknown id: the first voice, rather than failing.
+ * stock voice. A plain id (a sample): that voice. An unknown id: the first voice, rather than failing. A Voice (the mascot's,
+ * which no picker lists): itself.
  */
-function voiceOf(voice: string | TutorVoice): Spoken {
+function voiceOf(voice: AnyVoice): Spoken {
+  if (typeof voice !== 'string' && 'soniox' in voice) return voice
   const stock = voiceFor(typeof voice === 'string' ? voice : voice.stock) ?? VOICES[0]
   if (typeof voice === 'string' || !voice.own || broken(voice.own)) return stock
   return { ...stock, soniox: voice.own, stockSoniox: stock.soniox }
@@ -153,16 +160,17 @@ export function forgetVoiceLines(own: string) {
  *  English lines to the stock voice (plan review round 2, opus). */
 const viKey = (own: string) => `${own}|vi`
 /** eno's own speech server for a line in this language: English for every speaker; Vietnamese for the voice guide only
- *  (`first` — the server's /vi/ routes are the guide's: Bảo Trang, owner 2026-10-29). Nothing else ever goes there. */
-const boxFor = (style: VoiceStyle, first = false) => {
+ *  (`guide` / `first` — the server's /vi/ routes are the guide's, owner 2026-10-29). Nothing else ever goes there. */
+const boxFor = (style: VoiceStyle, opts: BoxOpts) => {
   const lang = style.language ?? 'en'
-  return lang === 'en' || (first && lang === 'vi') ? localSpeechConfig() : null
+  return lang === 'en' || ((opts.first || opts.guide) && lang === 'vi') ? localSpeechConfig() : null
 }
 const langOf = (style: VoiceStyle) => style.language ?? 'en'
 /** `busyRetry: false` — the voice concierge (src/lib/concierge/start.ts): on a full box it answers in words rather than
- *  queue a second try against the classroom's paid lessons (PLAN §10). `first` — the voice guide's: the box FIRST for a
- *  line it can say, Soniox for the rest (guideSpeaker). */
-type BoxOpts = { busyRetry?: boolean; first?: boolean }
+ *  queue a second try against the classroom's paid lessons (PLAN §10). `guide` — the voice guide's lines: Soniox first, the
+ *  box behind it in Vietnamese as well as English, each marked as a guide's there (speech-local.ts SynthOpts). `first` — the
+ *  box FIRST for a line it can say, Soniox for the rest (guideSpeaker); no caller since 2026-12-31. */
+type BoxOpts = { busyRetry?: boolean; guide?: boolean; first?: boolean }
 
 /**
  * One line in the avatar's voice → base64 audio for the page — MP3, or WAV for a child's louder voice (soniox-tts.ts); the
@@ -171,9 +179,9 @@ type BoxOpts = { busyRetry?: boolean; first?: boolean }
  * words without the voice (the captions still show them), never a broken session. A voice saved before 2026-10-26 speaks
  * as its counterpart (voices.ts voiceFor); an unknown one in the first voice, rather than failing.
  */
-export async function speakLine(text: string, voice: string | TutorVoice, style: VoiceStyle, waitMs = LINE_MAKE_MS, boxOpts: BoxOpts = {}): Promise<string> {
+export async function speakLine(text: string, voice: AnyVoice, style: VoiceStyle, waitMs = LINE_MAKE_MS, boxOpts: BoxOpts = {}): Promise<string> {
   const v = voiceOf(voice)
-  const box = boxFor(style, boxOpts.first)
+  const box = boxFor(style, boxOpts)
   if (boxOpts.first && box) return guideLine(text, v, style, box, waitMs)
   if (sonioxUp()) {
     let audio: Buffer | null = null
@@ -200,19 +208,30 @@ export async function speakLine(text: string, voice: string | TutorVoice, style:
  * (the tutor's `pace` comes before its first sentence — session-turn.ts). Null when neither Soniox nor the box is set up:
  * the words still reach the screen.
  */
-export function speakerFor(voice: string | TutorVoice, style: () => VoiceStyle, boxOpts: BoxOpts = {}): Speaker | null {
+export function speakerFor(voice: AnyVoice, style: () => VoiceStyle, boxOpts: BoxOpts = {}): Speaker | null {
   const v = voiceOf(voice)
   // ⛔ The box speaks English (and, for the guide alone, Vietnamese on its own route): a speaker in any other language has
   // NO box — no short first-sound budget that hands a slow line to it, no `o.box` turn, a Soniox failure leaves the words
   // (plan review, opus: an English box reading Vietnamese, or a slow line cut for a box that is not there).
-  const box = boxFor(style(), boxOpts.first)
+  const box = boxFor(style(), boxOpts)
   if (!sonioxConfig() && !box) return null
   if (boxOpts.first && box) return guideSpeaker(v, style, box)
+  /**
+   * ⛔ ONE VOICE AN ANSWER FOR THE GUIDE (owner, 2026-12-31; the website review the same day): the box has another voice, so once it
+   * has said a sentence it says the rest of this reply. Without it a slow Soniox went Rina, Zoey, Rina within one answer.
+   */
+  let boxed = false
+  const onBox = async (text: string, signal: AbortSignal): Promise<VoiceStream> => {
+    const made = await synthesizeStream(box!, text, v.id, style(), signal, fetch, boxOpts)
+    // From its first SOUND: a server that answers and then says nothing keeps no reply.
+    const voiced = boxOpts.guide ? { ...made, chunks: (async function* () { for await (const c of made.chunks) { boxed = true; yield c } })() } : made
+    return langOf(style()) === 'vi' ? { ...voiced, prerollMs: VI_PREROLL_MS } : voiced
+  }
   const speak: Speaker = async (text, signal, o) => {
     if (o?.lang === 'vi') return vietnameseLine(text, v, { ...style(), language: 'vi' }, signal, !!o.ahead)
     // Its turn came after a voice made ahead failed: the box says it at once when there is one (review, opus).
-    if (o?.box && box) return synthesizeStream(box, text, v.id, style(), signal, fetch, boxOpts)
-    if (sonioxUp()) {
+    if (box && !o?.ahead && (o?.box || boxed)) return onBox(text, signal)
+    if (sonioxUp() && !boxed) {
       try {
         // A line asked AHEAD is not waited for yet — a longer first-sound budget, so queueing behind the line being heard
         // is never read as Soniox being slow (review, opus).
@@ -231,8 +250,9 @@ export function speakerFor(voice: string | TutorVoice, style: () => VoiceStyle, 
         return voiced
       } catch (e) {
         if (signal.aborted) throw e // talked over: no one is waiting for this line
-        // An ahead line's slowness counts toward nothing; its other failures do.
-        if (!(o?.ahead && (e as { status?: number }).status === 504)) sonioxFailed(e, 'stream')
+        // An ahead line's slowness counts toward nothing; its other failures do. ⛔ Nor does a guide line's when the box can
+        // take it: missing that short wait never rests Soniox for the lessons (opus, 2026-10-29).
+        if (!((o?.ahead || (boxOpts.guide && box)) && (e as { status?: number }).status === 504)) sonioxFailed(e, 'stream')
         // A line asked for AHEAD never goes to the box: it is asked for again in its turn (turn-stream.ts), so the box
         // only ever makes the line being heard — one at a time.
         if (!box || o?.ahead) throw e
@@ -240,10 +260,11 @@ export function speakerFor(voice: string | TutorVoice, style: () => VoiceStyle, 
     }
     if (o?.ahead) throw new SpeechError(503, 'tts') // Soniox resting: the box says it in its turn
     if (!box) throw new SpeechError(503, 'tts')
-    return synthesizeStream(box, text, v.id, style(), signal, fetch, boxOpts)
+    return onBox(text, signal)
   }
   // Soniox makes speech at about real time: the reply's next sentences are voiced AHEAD (turn-stream.ts) — never on the box.
-  speak.ahead = () => (sonioxUp() ? SONIOX_AHEAD : 0)
+  speak.ahead = () => (sonioxUp() && !boxed ? SONIOX_AHEAD : 0)
+  speak.boxed = () => boxed
   // A line made ahead keeps its turn waiting no longer than one asked for now, when the box can take it.
   if (box) speak.turnMs = SONIOX_FIRST_SOUND_MS
   // …and a Vietnamese one no longer than one asked for now, box or not (vietnameseLine).

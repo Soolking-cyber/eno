@@ -1,0 +1,5 @@
+Package {
+    name: "enoguide"
+    version: "1.0.0"
+    ffi: Ffi { symbols: ["sample", "roam", "speech"] }
+}

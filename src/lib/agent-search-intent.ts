@@ -156,7 +156,7 @@ function cut(s: string, at: number, length: number): string {
   return `${s.slice(0, at).replace(LEAD, '$1')} ${s.slice(at + length)}`
 }
 
-function readPrice(s: string): PriceRead | null {
+export function readPrice(s: string): PriceRead | null {
   const t = holdNames(s).replace(TAIL, '$1')
   const words = RANGE_WORDS.exec(t)
   const full = words ? null : RANGE_FULL.exec(t)

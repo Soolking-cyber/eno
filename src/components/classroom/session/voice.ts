@@ -39,7 +39,7 @@ export function pcm16Of(buffer: AudioBuffer): ArrayBuffer {
 /** How far ahead the speakers start a voice that was not already playing. */
 const RESTART_CUSHION_S = 0.12
 
-export function partPlayer(ctx: AudioContext) {
+export function partPlayer(ctx: AudioContext, meter?: AnalyserNode | null) {
   let at = 0
   let live: AudioBufferSourceNode[] = []
   return {
@@ -48,6 +48,10 @@ export function partPlayer(ctx: AudioContext) {
       const src = ctx.createBufferSource()
       src.buffer = buffer
       src.connect(ctx.destination)
+      // Only the concierge supplies an analyser. It has no speaker connection of its own.
+      if (meter) {
+        try { src.connect(meter) } catch { /* An optional visualizer must never break playback. */ }
+      }
       // Nothing scheduled (the first part, or the voice ran dry): start a little later — a cushion against the next
       // part arriving a hair late (owner, 2026-10-28: "the ai voice is gittery"); back to back otherwise.
       const startAt = at > ctx.currentTime ? at : ctx.currentTime + RESTART_CUSHION_S

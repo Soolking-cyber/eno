@@ -64,6 +64,7 @@ fn style(s: &Value) -> VoiceStyle {
 fn opts(o: &Value) -> BoxOpts {
     BoxOpts {
         busy_retry: o["busyRetry"].as_bool(),
+        guide: o["guide"] == true,
         first: o["first"] == true,
     }
 }
@@ -645,6 +646,7 @@ async fn an_engine_that_panics_is_a_failure_and_its_line_is_not_kept() {
     fakes.change(&json!({ "soniox": false, "bl": { "ms": 0, "fail": "panic" } }));
     let first = BoxOpts {
         busy_retry: Some(false),
+        guide: false,
         first: true,
     };
     let (style, wait) = (natural(), Duration::from_millis(2_500));
@@ -709,6 +711,7 @@ async fn a_line_starts_inside_the_call() {
 
     let first = BoxOpts {
         busy_retry: None,
+        guide: false,
         first: true,
     };
     voices.warm_line(
@@ -734,4 +737,69 @@ async fn a_line_starts_inside_the_call() {
     say(&guide, SpeakOpts::default());
     assert_eq!(guide.ahead(), SONIOX_AHEAD);
     assert_eq!(asked(&trace), ["ss:Sloane:natural"]);
+}
+
+/// The mascot's voice: Soniox first in Vietnamese too, the box behind it, and slow lines of the guide rest nothing for the lessons.
+#[tokio::test(start_paused = true)]
+async fn the_guide_is_soniox_first_with_the_box_behind() {
+    let Scene {
+        voices,
+        fakes,
+        trace,
+    } = set_up();
+    let guide = BoxOpts {
+        busy_retry: Some(false),
+        guide: true,
+        first: false,
+    };
+    let mascot = VoiceRef::Voice(&crate::voices::MASCOT_VOICE);
+    let vi = || VoiceStyle {
+        language: Some("vi".to_owned()),
+        ..natural()
+    };
+    let say = async || {
+        let speaker = voices.speaker_for(mascot, Arc::new(vi), guide).unwrap();
+        speaker
+            .speak(
+                "Chào.".to_owned(),
+                CancellationToken::new(),
+                SpeakOpts::default(),
+            )
+            .await
+    };
+    assert_eq!(say().await.unwrap().preroll_ms, None);
+    assert_eq!(calls(&trace), ["ss:Rina"]);
+    fakes.change(&json!({ "ss": { "ms": 0, "fail": 504 } }));
+    for _ in 0..3 {
+        assert_eq!(say().await.unwrap().preroll_ms, Some(VI_PREROLL_MS));
+    }
+    assert!(voices.soniox_up());
+    // One voice an answer: the box said a sentence, so it says the rest of that reply; the next reply is Rina's again.
+    let one = |speaker: &Arc<dyn Speaker>, opts: SpeakOpts| {
+        speaker.speak("Chào.".to_owned(), CancellationToken::new(), opts)
+    };
+    let reply = voices.speaker_for(mascot, Arc::new(vi), guide).unwrap();
+    assert_eq!((reply.ahead(), reply.boxed()), (SONIOX_AHEAD, false));
+    let first = one(&reply, SpeakOpts::default()).await.unwrap();
+    assert!(!reply.boxed(), "not a sound yet");
+    assert!(first.chunks.count().await > 0);
+    fakes.change(&json!({ "ss": { "ms": 0 } }));
+    assert_eq!((reply.ahead(), reply.boxed()), (0, true));
+    let rest = one(&reply, SpeakOpts::default()).await.unwrap();
+    assert_eq!(rest.preroll_ms, Some(VI_PREROLL_MS));
+    let ahead = SpeakOpts {
+        ahead: true,
+        ..SpeakOpts::default()
+    };
+    assert!(one(&reply, ahead).await.is_err());
+    assert_eq!(say().await.unwrap().preroll_ms, None);
+    // A lesson's Vietnamese still has no box.
+    fakes.change(&json!({ "ss": { "ms": 0, "fail": 504 } }));
+    let lesson = voices.speaker_for(mascot, Arc::new(vi), BoxOpts::default());
+    let line = lesson.unwrap().speak(
+        "Chào.".to_owned(),
+        CancellationToken::new(),
+        SpeakOpts::default(),
+    );
+    assert!(line.await.is_err());
 }

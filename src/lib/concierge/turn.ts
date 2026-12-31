@@ -111,7 +111,7 @@ function withLookingPad(speak: Speaker | null, isLooking: (text: string) => bool
       })(),
     }
   }
-  return Object.assign(padded, { ahead: speak.ahead, turnMs: speak.turnMs, viTurnMs: speak.viTurnMs })
+  return Object.assign(padded, { ahead: speak.ahead, turnMs: speak.turnMs, viTurnMs: speak.viTurnMs, boxed: speak.boxed })
 }
 /**
  * The most one brain answer may take. ⛔ The OpenAI stream has no deadline after its first word (llm-openai.ts streamJson),

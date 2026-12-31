@@ -1,0 +1,166 @@
+/// Én's blue satin, ivory face and glazed eyes. Build-time shading only.
+namespace enoguide
+
+@derive(Copy)
+priv struct Color { r: f64, g: f64, b: f64 }
+priv fn rgb(r: f64, g: f64, b: f64) -> Color { Color { r, g, b } }
+priv fn sq(x: f64) -> f64 { x * x }
+priv fn clip(x: f64) -> f64 { if x < 0.0 { 0.0 } else if x > 1.0 { 1.0 } else { x } }
+priv fn smooth(x: f64) -> f64 {
+    let v = clip(x)
+    v * v * (3.0 - 2.0 * v)
+}
+priv fn blend(a: Color, b: Color, t: f64) -> Color {
+    let u = clip(t)
+    rgb(a.r + (b.r - a.r) * u, a.g + (b.g - a.g) * u, a.b + (b.b - a.b) * u)
+}
+priv fn dim(a: Color, k: f64) -> Color { rgb(a.r * k, a.g * k, a.b * k) }
+
+/// A softbox, blue skylight, a warm reflection to camera right and a thin
+/// edge light. Roll the brightness off before the saturated blue turns white.
+priv fn satin(kind: Surface, frost: bool, nx: f64, ny: f64, nz: f64, ao: f64) -> Color {
+    let key = clip(0.52 + 0.54 * (-0.48 * nx + 0.79 * ny + 0.38 * nz))
+    let edge = sq(1.0 - nz)
+    let box = sq(sq(clip(-0.39 * nx + 0.60 * ny + 0.70 * nz)))
+    let rim = sq(sq(clip(nx * 0.89 + ny * 0.43 + nz * 0.14)))
+    let floor = sq(clip(-ny - 0.32 * nz))
+    if frost {
+        let c = blend(rgb(157.0, 186.0, 226.0), rgb(254.0, 251.0, 242.0), smooth(key))
+        c = blend(c, rgb(255.0, 255.0, 255.0), 0.77 * box + 0.23 * floor)
+        return dim(blend(c, rgb(255.0, 241.0, 225.0), 0.64 * rim), 0.36 + 0.64 * ao)
+    }
+    if kind == .Foot {
+        let c = blend(rgb(231.0, 75.0, 7.0), rgb(255.0, 183.0, 24.0), smooth(key))
+        c = blend(c, rgb(255.0, 217.0, 93.0), 0.89 * box + 0.76 * rim)
+        c = blend(c, rgb(255.0, 252.0, 197.0), 0.44 * sq(sq(sq(box))))
+        return dim(c, 0.66 + 0.34 * ao)
+    }
+    let c = blend(rgb(7.0, 33.0, 121.0), rgb(1.0, 106.0, 237.0), smooth(1.10 * key))
+    let sky = sq(clip(0.20 - 0.15 * nx + 0.83 * ny + 0.23 * nz))
+    c = blend(c, rgb(28.0, 174.0, 255.0), sky * (if kind == .Wing { 0.71 } else { 1.0 }))
+    c = blend(c, rgb(60.0, 151.0, 255.0), 0.10 * edge + 0.39 * floor)
+    c = blend(c, rgb(155.0, 238.0, 255.0), 0.30 * sq(box) + 0.65 * sq(sq(rim)))
+    c = blend(c, rgb(228.0, 252.0, 255.0), 0.34 * sq(sq(sq(box))) + 0.38 * edge * key)
+    dim(c, (0.085 + 0.915 * ao) * (1.0 - 0.06 * edge))
+}
+
+priv fn eye(base: Color, x: f64, y: f64, p: Pose) -> Color {
+    let ink = rgb(5.0, 16.0, 46.0)
+    if p.blink || p.happy {
+        // Round-ended arcs keep the smile readable on the smallest phone.
+        let rise = if p.happy { 2.42f64 } else { 1.0f64 }
+        let radius = (sq(3.95) + sq(rise)) / (2.0 * rise)
+        let h = radius + (if p.happy { y - 1.28 } else { -y - 0.6 })
+        let distance = if x.abs() * (radius - rise) > 3.95 * h {
+            sq(x.abs() - 3.95) + sq(h - (radius - rise))
+        } else {
+            sq(std.f64.sqrt(sq(x) + sq(h)) - radius)
+        }
+        if distance < sq(1.39) { return blend(ink, rgb(42.0, 65.0, 106.0), 0.44 * clip(h - radius)) }
+        return dim(base, 1.0 - 0.10 * sq(clip(1.0 - (distance - 1.93) / 4.4)))
+    }
+    let u = x / 5.34
+    let v = y / 6.24
+    let r = sq(u) + sq(v)
+    if r >= 1.0 {
+        let socket = sq(clip(1.0 - 1.21 * (r - 1.0))) * (0.17 + 0.12 * v)
+        return dim(base, 1.0 - socket)
+    }
+    // The eye is a glazed dome with a deep blue iris, a narrow bezel
+    // and two reflections of the same lights in both eyes.
+    let dome = std.f64.sqrt(1.0 - r)
+    let iris = sq(u / 0.95) + sq((v - 0.16) / 0.90)
+    let c = blend(ink, rgb(24.0, 72.0, 150.0), 0.73 * sq(clip(-v)) + 0.18 * r)
+    c = blend(c, rgb(64.0, 162.0, 255.0), 0.84 * smooth((iris - 0.69) * 2.4) * clip(-v + 0.26))
+    c = blend(c, ink, smooth((r - 0.72) * 3.87))
+    let soft = clip(-u * 0.22 + v * 0.77 + 0.56 * dome)
+    c = blend(c, rgb(152.0, 212.0, 255.0), 0.47 * sq(sq(sq(soft))))
+    let gleam = sq((u + 0.29) / 0.291) + sq((v - 0.36) / 0.244)
+    let spark = sq((u - 0.24) / 0.106) + sq((v - 0.12) / 0.091)
+    c = blend(c, rgb(248.0, 255.0, 255.0), smooth(1.64 - 0.98 * spark))
+    blend(c, rgb(255.0, 255.0, 255.0), smooth(2.53 - 1.92 * gleam))
+}
+
+priv fn bill(base: Color, x: f64, y: f64, opening: f64) -> Color {
+    let u = x / 6.95
+    if u.abs() >= 1.0 { return base }
+    let round = std.f64.sqrt(1.0 - sq(u))
+    let bridge = 4.18 * round * (1.0 - 0.38 * sq(u))
+    let smile = -2.23 * sq(round)
+    let bottom = -(4.68 + 5.46 * opening) * round * (1.0 - 0.39 * sq(u))
+    if y > bridge { return base }
+    if y < bottom { return dim(base, 1.0 - 0.24 * sq(clip(1.0 - (bottom - y) / 3.9)) * round) }
+    if y > smile {
+        let h = (y - smile) / (bridge - smile)
+        let light = clip(0.21 + 1.01 * h - 0.16 * u - 0.35 * sq(u))
+        let c = blend(rgb(243.0, 104.0, 3.0), rgb(255.0, 214.0, 45.0), smooth(light))
+        let lamp = sq((u + 0.28) / 0.49) + sq((h - 0.73) / 0.29)
+        return blend(c, rgb(255.0, 251.0, 192.0), 0.59 * sq(clip(1.0 - lamp)))
+    }
+    let lip = bottom + 1.12 * sq(round)
+    if y < lip { return blend(rgb(240.0, 94.0, 5.0), rgb(255.0, 173.0, 19.0), 0.98 * round - 0.47 * (y - bottom)) }
+    if opening > 0.2 && y < lip + 3.2 * opening * (1.0 - sq(u / 0.74)) {
+        return blend(rgb(227.0, 70.0, 66.0), rgb(255.0, 155.0, 139.0), clip((y - lip) * 0.64))
+    }
+    blend(rgb(57.0, 13.0, 32.0), rgb(152.0, 47.0, 50.0), clip(-y / 7.0))
+}
+
+priv fn face(base: Color, x: f64, y: f64, p: Pose) -> Color {
+    let dx = (x - p.look * 2.6).abs() - 13.62
+    let dy = y - 3.15 - (if p.think { 2.4 } else { 0.0 })
+    let scale = if p.icon { 0.88f64 } else { 1.0f64 }
+    let cheek = sq((x.abs() - 19.27) / 6.34) + sq((y + 6.24) / 3.60)
+    let rosy = blend(base, rgb(255.0, 127.0, 125.0), 0.54 * smooth(1.06 - cheek))
+    if dx.abs() < 8.4 && dy.abs() < 9.5 {
+        rosy = eye(rosy, (if x < 0.0 { -dx } else { dx }) * scale, dy * scale, p)
+    }
+    bill(rosy, x * scale, (y + 1.63) * scale, p.mouth)
+}
+
+priv fn finish(part: Part, p: Pose, u: f64, v: f64, w: f64, nx: f64, ny: f64, nz: f64, ao: f64) -> Color {
+    if part.surface != .Plumage {
+        if part.surface == .Wing {
+            // Two feather ridges taper away towards the shoulder.
+            let side = if part.bow > 0.0 { 1.0f64 } else { -1.0f64 }
+            let sweep = u * side - 0.24 * sq(v + 0.4)
+            let fold = (sweep + 0.36) / 0.138
+            let other = (sweep - 0.18) / 0.136
+            let depth = smooth((v + 0.12) * 1.22) * clip(1.9 * w)
+            let dip = depth * (1.0 / (1.0 + sq(fold)) + 1.0 / (1.0 + sq(other)))
+            let slope = -0.58 * depth * side * (fold / sq(1.0 + sq(fold)) + other / sq(1.0 + sq(other)))
+            let ax = nx + part.c * slope
+            let ay = ny + part.s * slope
+            let unit = 1.0 / std.f64.sqrt(sq(ax) + sq(ay) + sq(nz))
+            return satin(.Wing, false, ax * unit, ay * unit, nz * unit, ao * (1.0 - 0.085 * dip))
+        }
+        let tint = satin(part.surface, false, nx, ny, nz, ao)
+        if part.surface == .Tuft { return blend(tint, rgb(51.0, 206.0, 255.0), 0.25 * clip(0.65 + v)) }
+        return tint
+    }
+    // Turn the face with the head. Roll the normal around the edge of
+    // the raised ivory heart, following the gradient of its two lobes.
+    let st = std.f64.sin(p.turn)
+    let ct = std.f64.cos(p.turn)
+    let horizontal = u * ct - w * st
+    let forward = w * ct + u * st
+    let x = horizontal * (if p.icon { 35.75 } else { part.rx })
+    let y = (v * std.f64.cos(p.pitch) - forward * std.f64.sin(p.pitch)) * (if p.icon { 33.05 } else { part.ry })
+    let arc = 1.0 + sq(x / 13.16)
+    let notch = 7.96 / sq(arc) * smooth(y / 13.0)
+    let hx = sq(x / 30.12)
+    let hy = sq((y - 1.8 + notch) / 23.96)
+    let inset = 1.0 - (hx + hy - 0.26 * hx * hy)
+    if forward < 0.0 || inset < 0.0 {
+        let shade = if forward < 0.0 { 0.0 } else { sq(clip(1.0 + 3.55 * inset)) * (0.31 - ny * 0.14) }
+        return satin(.Plumage, false, nx, ny, nz, ao * (1.0 - shade))
+    }
+    let gy = (y - 1.8 + notch) / 23.96 * (1.0 - 0.26 * hx)
+    let gx = x / 30.12 * (1.0 - 0.26 * hy) - gy * 4.0 * notch * x / (sq(13.16) * arc)
+    let bevel = 1.06 * sq(clip(1.0 - inset / 0.29))
+    let ax = nx + bevel * (part.c * gx * ct - part.s * gy)
+    let ay = ny + bevel * (part.c * gy + part.s * gx * ct)
+    let az = nz - bevel * (0.46 + st * gx)
+    let unit = 1.0 / std.f64.sqrt(sq(ax) + sq(ay) + sq(az))
+    let base = satin(.Plumage, true, ax * unit, ay * unit, clip(az * unit), ao)
+    face(base, x, y, p)
+}

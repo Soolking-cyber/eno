@@ -804,7 +804,8 @@ fn the_limits_are_those_of_the_contract() {
     let mut found = 0;
     for limit in all {
         let file = limit["file"].as_str().unwrap_or_default();
-        if !file.starts_with("src/app/api/concierge/") {
+        // A guest's one answer by voice is Next's alone (rust/routes.toml sends it nowhere else).
+        if !file.starts_with("src/app/api/concierge/") || file.contains("/guest-ears/") {
             continue;
         }
         let same = ours.iter().find(|l| limit["bucket"] == l.bucket).unwrap();

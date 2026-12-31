@@ -10,19 +10,21 @@ use eno_base::log::log_warn;
 use eno_classroom::pace::{NATURAL_VOICE, VoiceStyle};
 use eno_classroom::session_voice::{BoxOpts, SessionVoice, VoiceRef};
 use eno_classroom::turn_stream::Speaker;
+use eno_classroom::voices::{MASCOT_VOICE, Voice};
 use eno_core::cx::Cx;
 use serde_json::{Map, Value};
 
 use crate::guide_assets::{GUIDE_FACE, GuideFace};
 use crate::i18n_index::{SpokenLanguage, lines_for};
 
-/// The voice picker's Zoey.
-const CONCIERGE_VOICE: &str = "Zoey";
+/// Soniox's Rina in every language.
+static CONCIERGE_VOICE: &Voice = &MASCOT_VOICE;
 
-/// English and Vietnamese on eno's own speech server first; one attempt there, as a guide's line.
+/// Soniox first; eno's own speech server only for an English or Vietnamese line Soniox cannot say: one attempt there, as a guide's line.
 const GUIDE_VOICE: BoxOpts = BoxOpts {
     busy_retry: Some(false),
-    first: true,
+    guide: true,
+    first: false,
 };
 
 /// How long a start waits for the opening's voice.
@@ -45,7 +47,7 @@ pub fn opening_line(lang: SpokenLanguage) -> &'static str {
 #[must_use]
 pub fn concierge_speaker(v: &SessionVoice, lang: SpokenLanguage) -> Option<Arc<dyn Speaker>> {
     let style = Arc::new(move || style_for(lang));
-    v.speaker_for(VoiceRef::Id(CONCIERGE_VOICE), style, GUIDE_VOICE)
+    v.speaker_for(VoiceRef::Voice(CONCIERGE_VOICE), style, GUIDE_VOICE)
 }
 
 /// The face the window draws.
@@ -58,7 +60,7 @@ pub fn concierge_face() -> &'static GuideFace {
 pub fn warm_opening(v: &SessionVoice, lang: SpokenLanguage) {
     v.warm_line(
         opening_line(lang),
-        VoiceRef::Id(CONCIERGE_VOICE),
+        VoiceRef::Voice(CONCIERGE_VOICE),
         &style_for(lang),
         GUIDE_VOICE,
     );
@@ -71,7 +73,7 @@ pub async fn opening_audio(_cx: &Cx, v: &SessionVoice, lang: SpokenLanguage) -> 
 
 async fn audio(v: &SessionVoice, lang: SpokenLanguage) -> Option<String> {
     let style = style_for(lang);
-    let voice = VoiceRef::Id(CONCIERGE_VOICE);
+    let voice = VoiceRef::Voice(CONCIERGE_VOICE);
     let line = v.speak_line(opening_line(lang), voice, &style, OPENING_WAIT, GUIDE_VOICE);
     line.await
         .inspect_err(|e| {

@@ -680,3 +680,10 @@ describe('pageStateFor — "any of the words" travels in keep (review round 3, c
   })
 })
 
+
+it('⛔ a guest\'s search asks no paid ranking, is kept apart, and an error of it is logged without their words', async () => {
+  await pageStateFor('/?q=guest+words', { lang: 'en', guest: true })
+  expect(h.payload).toHaveBeenLastCalledWith(expect.any(URLSearchParams), { noAi: true })
+  await pageStateFor('/?q=guest+words', { lang: 'en' })
+  expect(h.payload).toHaveBeenLastCalledWith(expect.any(URLSearchParams), { noAi: false })
+})

@@ -312,7 +312,7 @@ describe('what the turn is given', () => {
     expect((await turnOf()).speak).toBeNull()
   })
 
-  it('the speech server configured: the guide\'s voice (Zoey) at the natural pace, one request per sentence', async () => {
+  it('no Soniox, the speech server configured: it says the line in its own voice (Zoey) at the natural pace, one request per sentence', async () => {
     vi.stubEnv('CLASSROOM_SPEECH_URL', 'http://127.0.0.1:8090')
     vi.stubEnv('CLASSROOM_SPEECH_KEY', 'k'.repeat(32))
     const asked: { url: string; body: Record<string, unknown> }[] = []

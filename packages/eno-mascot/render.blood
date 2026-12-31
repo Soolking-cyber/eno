@@ -1,0 +1,118 @@
+/// Build-time renderer only. Cast a parallel ray through each texel into the
+/// posed solid ellipsoids. The browser never runs this loop.
+namespace enoguide
+
+priv fn occlusion(parts: [Part], self_index: u64, x: f64, y: f64, z: f64, nx: f64, ny: f64, nz: f64) -> f64 {
+    let shade = 0.0f64
+    for i in 0..parts.len() {
+        if i == self_index { continue }
+        let piece = parts[i]
+        let dx = piece.x - x
+        let dy = piece.y - y
+        let dz = piece.z - z
+        let d2 = dx * dx + dy * dy + dz * dz + 0.1
+        let radius = (piece.rx + piece.ry + piece.rz) / 3.0
+        if d2 > 16.0 * sq(radius) { continue }
+        let toward = (dx * nx + dy * ny + dz * nz) / std.f64.sqrt(d2)
+        let sky = clip((dy - 0.42 * dx + 0.5 * dz) / std.f64.sqrt(d2))
+        shade += clip(sq(radius) / d2) * clip(toward + 0.40) * (0.31 + 0.31 * sky)
+
+        // Distance to the neighbouring ellipsoid in its own coordinates.
+        // A wide lamp has soft shadows that blur as the gap grows.
+        let v = (piece.c * dy - piece.s * dx) / piece.ry
+        if v.abs() > 2.1 { continue }
+        let width = piece.rx * (1.0 + piece.taper * v)
+        let u = (piece.c * dx + piece.s * dy + piece.bow * (sq(v) - 0.24)) / width
+        let w = dz / piece.rz
+        let gap = (std.f64.sqrt(sq(u) + sq(v) + sq(w)) - 1.0) * radius
+        shade += 0.255 * sq(clip(1.0 - gap / 5.0)) * clip(1.0 + toward)
+        let a = (-0.44 * piece.c + 0.72 * piece.s) / width
+        let b = (0.72 * piece.c + 0.44 * piece.s) / piece.ry
+        let c = 0.53 / piece.rz
+        let t = (a * u + b * v + c * w) / (sq(a) + sq(b) + sq(c))
+        if t > 0.0 {
+            let edge = std.f64.sqrt(sq(u - a * t) + sq(v - b * t) + sq(w - c * t))
+            let cover = clip(0.50 + (1.0 - edge) * radius / (t * 1.17 + 1.9))
+            shade += 0.6 * sq(cover) * clip(toward + 0.79)
+        }
+    }
+    1.0 / (1.0 + shade)
+}
+
+priv fn pixel(parts: [Part], pose_data: Pose, x: f64, y: f64) -> (Color, f64) {
+    let nearest = -100.0f64
+    let pick = 0u64
+    let u = 0.0f64
+    let v = 0.0f64
+    let w = 0.0f64
+    let wide = 1.0f64
+    for i in 0..parts.len() {
+        let piece = parts[i]
+        let dx = x - piece.x
+        let dy = y - piece.y
+        let local_y = (piece.c * dy - piece.s * dx) / piece.ry
+        if local_y.abs() >= 1.0 { continue }
+        let width = piece.rx * (1.0 - piece.taper * local_y)
+        let local_x = (piece.c * dx + piece.s * dy - piece.bow * (sq(local_y) - 0.24)) / width
+        let surface = 1.0 - sq(local_x) - sq(local_y)
+        if surface <= 0.0 { continue }
+        let root = std.f64.sqrt(surface)
+        let depth = piece.z + root * piece.rz
+        if depth > nearest {
+            pick = i
+            nearest = depth
+            u = local_x
+            v = local_y
+            w = root
+            wide = width
+        }
+    }
+    if nearest < -90.0 {
+        if pose_data.icon { return (rgb(0.0, 0.0, 0.0), 0.0) }
+        if y < 1.9 || y > 12.7 { return (rgb(0.0, 0.0, 0.0), 0.0) }
+        let shade = clip(1.0 - sq((x - 1.5) / 39.0) - sq((y - 7.3) / 5.4))
+        let contact = 0.0f64
+        for i in 0..parts.len() {
+            let foot = parts[i]
+            if foot.surface != .Foot { continue }
+            let weight = clip(1.0 - (foot.y - foot.ry - 6.74) / 7.0)
+            contact += weight * sq(clip(1.0 - sq((x - foot.x) / 14.6) - sq((y - 6.7) / 3.55)))
+        }
+        return (rgb(14.0, 43.0, 80.0), 0.11 * sq(shade) + 0.30 * contact)
+    }
+    let piece = parts[pick]
+    let gx = u / wide
+    let gy = (v + u * u * piece.rx * piece.taper / wide - 2.0 * piece.bow * v * gx) / piece.ry
+    let gz = w / piece.rz
+    let inv = 1.0 / std.f64.sqrt(gx * gx + gy * gy + gz * gz)
+    let nx = (piece.c * gx - piece.s * gy) * inv
+    let ny = (piece.s * gx + piece.c * gy) * inv
+    let nz = gz * inv
+    let ao = occlusion(parts, pick, x, y, nearest, nx, ny, nz)
+    (finish(piece, pose_data, u, v, w, nx, ny, nz, ao), 1.0)
+}
+
+priv fn channel(x: f64) -> u8 { (clip(x / 255.0) * 255.0 + 0.5).to_u8() }
+
+/// The 48 poses for both sprite sheets and one search icon. The packer
+/// downsamples the oversampled RGBA source once for each display size.
+pub fn main() needs { std.sys.Fs } fails { std.sys.IoError } {
+    let size = 512u64
+    let image = std.bytes.Bytes.with_capacity(size * size * 49 * 4)
+    for slot in 0..49u32 {
+        let p = pose(slot)
+        let objects = sculpture(p)
+        for row in 0..size {
+            let y = 112.0 - (row.to_f64() + 0.5) * 112.0 / size.to_f64()
+            for column in 0..size {
+                let x = (column.to_f64() + 0.5) * 112.0 / size.to_f64() - 56.0
+                let (c, alpha) = pixel(objects.view_of(), p, x, y)
+                image.push_byte(channel(c.r))
+                image.push_byte(channel(c.g))
+                image.push_byte(channel(c.b))
+                image.push_byte(channel(alpha * 255.0))
+            }
+        }
+    }
+    std.sys.Fs.write("target/poses.rgba", std.bytes.Bytes.into_vec(move image))?
+}
