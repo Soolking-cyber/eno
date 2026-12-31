@@ -3,7 +3,7 @@
  * `bun run lint:fast [paths…]`: the ESLint rules on oxlint (Rust), for the loop while editing. ESLint stays the gate
  * (`bun run lint`, CI): oxlint's JS plugins are alpha and a few Next rules have no oxlint version yet.
  *
- * base.json = the preset rules: `bunx @oxlint/migrate@1.99.0 eslint.config.mjs --output-file scripts/oxlint/base.json`, then delete its
+ * base.json = the preset rules: `bunx @oxlint/migrate@1.100.0 eslint.config.mjs --output-file scripts/oxlint/base.json`, then delete its
  * `react/jsx-no-literals` override (plugin.mjs has the exact one). Redo it when a preset rule or an ignore changes there.
  * `no-restricted-syntax` and `react/jsx-no-literals` (OWN) are read from eslint.config.mjs on every run.
  * oxlint has no `ignores` inside an override, so a later override puts back what the previous block set. That holds while each

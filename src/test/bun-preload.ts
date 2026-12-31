@@ -4,6 +4,9 @@
 //   server loads the real one (vitest.config.ts has the same alias and the why). ⛔ By mock.module, not the plugin's onResolve:
 //   Bun answers a built-in name before any plugin is asked (measured 2026-12-21: with onResolve the Agent was still Bun's).
 //   A test's own vi.mock('undici') still replaces it (llm-openai.test.ts does).
+// - jsdom stays on 31.2 (package.json `~31.2.0`): Bun 1.5.0's own jsdom environment reads jsdom's generated/idl/utils.js, which
+//   31.3.0 no longer has, so URL.createObjectURL of a File throws "undefined is not an object (evaluating 'getBlobImpl')"
+//   (measured 2026-12-31: 24 photo tests). Try again with the next Bun.
 // - the two test-only env values vitest's `test.env` sets. `@/` needs nothing here: Bun reads tsconfig.json's paths.
 import { createRequire } from 'node:module'
 import { fileURLToPath } from 'node:url'

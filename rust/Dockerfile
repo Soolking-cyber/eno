@@ -12,8 +12,8 @@ ADD --checksum=sha256:608d489355053a22215a3f6cf0f5741f907c3b5ff38b7fb5c9f4e84e82
     https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.5.tgz /libvips.tgz
 RUN tar -xzf /libvips.tgz -C / && mv /package /libvips
 # The logos of the brands, from the npm package of bun.lock: 4.6 MB that the repository does not hold.
-ADD --checksum=sha256:1c3449241d3069e6cdb778f64477ac7e4ebc5fff3e315a46b06d5386eceb42c1 \
-    https://registry.npmjs.org/simple-icons/-/simple-icons-16.41.0.tgz /simple-icons.tgz
+ADD --checksum=sha256:8f67a6ef3e7917bdc9cc72e8552eec07ffb5aeb3403e54e27134d17167301171 \
+    https://registry.npmjs.org/simple-icons/-/simple-icons-16.42.0.tgz /simple-icons.tgz
 RUN tar -xzf /simple-icons.tgz -C / && mv /package /simple-icons
 COPY rust-toolchain.toml ./
 RUN rustup toolchain install
