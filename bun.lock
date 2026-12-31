@@ -7,22 +7,22 @@
       "dependencies": {
         "@anthropic-ai/sdk": "^1.25.0",
         "@base-ui/react": "^1.10.0",
-        "@capacitor/action-sheet": "^8.1.1",
+        "@capacitor/action-sheet": "^8.1.2",
         "@capacitor/android": "8.4.3",
-        "@capacitor/app": "^8.1.2",
-        "@capacitor/browser": "8.0.4",
-        "@capacitor/camera": "8.2.1",
-        "@capacitor/core": "8.4.3",
-        "@capacitor/device": "^8.0.3",
-        "@capacitor/haptics": "^8.0.2",
+        "@capacitor/app": "^8.1.3",
+        "@capacitor/browser": "8.0.6",
+        "@capacitor/camera": "8.2.10",
+        "@capacitor/core": "8.7.2",
+        "@capacitor/device": "^8.0.4",
+        "@capacitor/haptics": "^8.0.3",
         "@capacitor/ios": "8.4.3",
-        "@capacitor/keyboard": "^8.0.6",
-        "@capacitor/preferences": "^8.0.1",
-        "@capacitor/push-notifications": "8.1.2",
-        "@capacitor/share": "8.0.1",
-        "@capacitor/splash-screen": "^8.0.2",
-        "@capacitor/status-bar": "8.0.3",
-        "@capacitor/text-zoom": "^8.0.1",
+        "@capacitor/keyboard": "^8.0.7",
+        "@capacitor/preferences": "^8.0.2",
+        "@capacitor/push-notifications": "8.1.4",
+        "@capacitor/share": "8.0.4",
+        "@capacitor/splash-screen": "^8.0.3",
+        "@capacitor/status-bar": "8.0.6",
+        "@capacitor/text-zoom": "^8.0.2",
         "@capawesome/capacitor-badge": "^8.0.4",
         "@google/genai": "^3.12.0",
         "@met4citizen/headaudio": "1.1.0",
@@ -71,7 +71,7 @@
       },
       "devDependencies": {
         "@axe-core/playwright": "^4.14.1",
-        "@capacitor/cli": "8.5.3",
+        "@capacitor/cli": "8.7.2",
         "@electric-sql/pglite": "^0.6.4",
         "@playwright/test": "^1.66.1",
         "@solar-icons/static": "2.8.0",
@@ -174,39 +174,39 @@
 
     "@cacheable/utils": ["@cacheable/utils@2.5.2", "", { "dependencies": { "hashery": "^3.0.2", "keyv": "^5.6.0" } }, "sha512-tg+/fHidqcD3cDa1n3CzrGjCVL9UzxP4UORvMgNtR1qSa3k95v8qkD3JfigHJwkoyec3ewI4pDlSIvWbs709pQ=="],
 
-    "@capacitor/action-sheet": ["@capacitor/action-sheet@8.1.1", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-yHuGSR/FS2dDr9oBmy+Ql+y7/i5XsUAlENx5oRND5NtzsNLLiFxpNPGLWV27aU9uf9ICjI92VzH93Zh0g2FL1A=="],
+    "@capacitor/action-sheet": ["@capacitor/action-sheet@8.1.2", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-dB2XsrPTHjaRVY8Q7iFpDis8AoOOloT8aGLQLf7pZpFdxViRZqrvySFnXntVPzpFV7PWnT+YzjhDM09wfuPetw=="],
 
     "@capacitor/android": ["@capacitor/android@8.4.3", "", { "peerDependencies": { "@capacitor/core": "^8.4.0" } }, "sha512-VICd1+E2u5uPvCb5hseoZr84u7/wi334BqayKyXvSLeqURn/iw7nCFEWK29RQNW2rxiW5l1vTVHQ2K6tAJkpTQ=="],
 
-    "@capacitor/app": ["@capacitor/app@8.1.2", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-uKBlsrXH0IdvUn69e/KKYbZ32A06pcrUdG8LWuZ/6y33YMXZXLEEdNSwl+jKS/SrsTWqnePs8EqSWaiQM3mUGA=="],
+    "@capacitor/app": ["@capacitor/app@8.1.3", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-l7s3dQeu2ot0c5elG8x9XROWt7fZbi7QumvrZTnh38h/4mdy3ZweLbi9V7gwH8EgkpzFd6iWrwXW5pFUrS+r1Q=="],
 
-    "@capacitor/browser": ["@capacitor/browser@8.0.4", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-ORZ4u/y+7aMuu6yVuk6SP529fUZyqcbnuHB1q5McpA3o2SYfVoi28iB8rsQjI2ad1qlKJd29ZUuGtspXLBDlWg=="],
+    "@capacitor/browser": ["@capacitor/browser@8.0.6", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-oNFPNRlu9Bw5hXvb0j+bUlOw8eE3NURoIhxGM87UmdMA+eMoPUL19OEKna0qRlELbrQ4hkZO06JIuwT5Aj6Txw=="],
 
-    "@capacitor/camera": ["@capacitor/camera@8.2.1", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-yq4TbVcv9Z91JLr7C5407s3rrXr/Dmk+Pr9FAVRn65s3Jg4iYabjwG4fVKUYlQL5TiUdBbZA3LiNAbUxJNcUkw=="],
+    "@capacitor/camera": ["@capacitor/camera@8.2.10", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-gW0l3X964/RsKsrqIItC4hnKM8hBdqhC02iuX2IrQL7vyPzteNPQ3IR8xz538SwygEXIj037RO3TnS6uBi9iaw=="],
 
-    "@capacitor/cli": ["@capacitor/cli@8.5.3", "", { "dependencies": { "@ionic/cli-framework-output": "^2.2.8", "@ionic/utils-subprocess": "^3.0.1", "@ionic/utils-terminal": "^2.3.5", "commander": "^12.1.0", "debug": "^4.4.0", "env-paths": "^2.2.0", "fs-extra": "^11.2.0", "kleur": "^4.1.5", "native-run": "^2.0.3", "open": "^8.4.0", "plist": "^3.1.0", "prompts": "^2.4.2", "rimraf": "^6.0.1", "semver": "^7.6.3", "tar": "^7.5.3", "tslib": "^2.8.1", "xcode": "^3.0.1", "xml2js": "^0.6.2" }, "bin": { "cap": "bin/capacitor", "capacitor": "bin/capacitor" } }, "sha512-/G6xwna+p4GS3lthSdWN3OThCH2F85O0Ukdy8rv3oAXvgEMeyFgPEIA3PMAS++IkHwUuBYBAKOQJnZfcrh1n0w=="],
+    "@capacitor/cli": ["@capacitor/cli@8.7.2", "", { "dependencies": { "@ionic/cli-framework-output": "^2.2.8", "@ionic/utils-subprocess": "^3.0.1", "@ionic/utils-terminal": "^2.3.5", "commander": "^12.1.0", "debug": "^4.4.0", "env-paths": "^2.2.0", "fs-extra": "^11.2.0", "kleur": "^4.1.5", "native-run": "^2.1.0", "open": "^8.4.0", "plist": "^3.1.0", "prompts": "^2.4.2", "rimraf": "^6.0.1", "semver": "^7.6.3", "tar": "^8.0.2", "tslib": "^2.8.1", "xcode": "^4.0.0", "xml2js": "^0.6.2" }, "bin": { "cap": "bin/capacitor", "capacitor": "bin/capacitor" } }, "sha512-mLRyzNS5lCsg7IygoxKryRSHniGs77Uw2UurXc63cve95oNfmba6KlMAfxY847VhIB96XQfuEZ6TRFhD6izreg=="],
 
-    "@capacitor/core": ["@capacitor/core@8.4.3", "", { "dependencies": { "tslib": "^2.1.0" } }, "sha512-5S04bZa2I9RabRaqhmwynR54Xkj9x/cKW8R6nXT5ZYg/3JkuOzyIEijIrb18Jra5bMT+f6HX7KonCyvNob6+0g=="],
+    "@capacitor/core": ["@capacitor/core@8.7.2", "", { "dependencies": { "tslib": "^2.1.0" } }, "sha512-0cVoop+A1cvGwkKUnZRAeqUHgNXXkwFfYTNQR+51Ar037+2M4GOq0dCeLOL7iqRHABogwsBaVDoMpJIn1knJHw=="],
 
-    "@capacitor/device": ["@capacitor/device@8.0.3", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-rliPCCZwxtjU6200jJNDAsQhioyozV3fGgiP+NgRqtDOI7i+Jdz+DYNwEup+3MGZZ4NEmkuFaBeWLM3T01vJRg=="],
+    "@capacitor/device": ["@capacitor/device@8.0.4", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-ah/TeAGRIEH3P6jFRdgZj417LBioCbyOkQa0QOxjd5YZMr3rhaAu+TuR7N/zFRXRZS6xBcxd4msf6MnWCIy71Q=="],
 
-    "@capacitor/haptics": ["@capacitor/haptics@8.0.2", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-c2hZzRR5Fk1tbTvhG1jhh2XBAf3EhnIerMIb2sl7Mt41Gxx1fhBJFDa0/BI1IbY4loVepyyuqNC9820/GZuoWQ=="],
+    "@capacitor/haptics": ["@capacitor/haptics@8.0.3", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-OTplhpycphYkCtcYTcW8NsvtpIuj++v7v9ZcHsCtK7KC5qnoEw3kCnYu07yU+BoBsUOyNEe0h+4i3QcA4+Rf1w=="],
 
     "@capacitor/ios": ["@capacitor/ios@8.4.3", "", { "peerDependencies": { "@capacitor/core": "^8.4.0" } }, "sha512-ziFt4WskFjUFgwCcudhxklcCFMCPNTUk1yVuwutw6xxCvUZzmiOJjVLjDrZ+3A1G02nV+oizUiGPff97htPRIg=="],
 
-    "@capacitor/keyboard": ["@capacitor/keyboard@8.0.6", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-Bbe+9V0qaT6dzEFJEK7BUWR01l2+vZE8FM5ITF/WgKtx+G6eGZ6d5+YiSMRJBAK0VGjdO59v8yiQ10Doa5KyvQ=="],
+    "@capacitor/keyboard": ["@capacitor/keyboard@8.0.7", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-FRNTa327FMv2BGxnXTjoIv5LBI5N0ITsFTGG53yF90zC+TdUBPUsB5IyH/73+Du4Xq0Xn42y5AbZ8FllshLiNg=="],
 
-    "@capacitor/preferences": ["@capacitor/preferences@8.0.1", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-T6no3ebi79XJCk91U3Jp/liJUwgBdvHR+s6vhvPkPxSuch7z3zx5Rv1bdWM6sWruNx+pViuEGqZvbfCdyBvcHQ=="],
+    "@capacitor/preferences": ["@capacitor/preferences@8.0.2", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-TPiMX0llV0buzwFXfEW/fZv1qxJY5fuqWBuJ/wGXOz8uszfjzMSSB9JK1H+QGJdBB1exrr1Xnez2CpC7g9+F0g=="],
 
-    "@capacitor/push-notifications": ["@capacitor/push-notifications@8.1.2", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-TQl4XxqJfNF+KbSYBFMXYYT5WXUaleVKXlByhh/8+KySMVNjp+l5OqAUoGe/sY1IAnGXEuUeCjA/WLZEVvGwrA=="],
+    "@capacitor/push-notifications": ["@capacitor/push-notifications@8.1.4", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-IX4xB+CW2TFnXLuPvhp6bqUc2sX7PEi3ePEu4A5lIyRaLU1p+XkU4qXE4oVy+CZVLoZidqyR7XixKmjNP/Cpyg=="],
 
-    "@capacitor/share": ["@capacitor/share@8.0.1", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-3cSBKBCJVon54rKDROP2rqGyeGks4pBh9TbaEk9S375Kbek/ZHe72N50zIa0Vn9Eac/SuhwgehO/mmA4CsUOiw=="],
+    "@capacitor/share": ["@capacitor/share@8.0.4", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-ylDnqKDdCPI/1oOVPDw9kXC513L86GpW14JIx1MZHpM8uQdNWEVL+POSd9CyySgeUuDBPDHO/8tFJVC73rKHDQ=="],
 
-    "@capacitor/splash-screen": ["@capacitor/splash-screen@8.0.2", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-0C6rYScr13WfAE9nPl4ScOQynmjFv9NT3Th+RZkD4ezYHmER6mcl1/lDYsv7jg3Rj3FOvLrlTlmNkUrr83kZzQ=="],
+    "@capacitor/splash-screen": ["@capacitor/splash-screen@8.0.3", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-OB2VUTdaUEw4ldFuncx+jtP4XMkmghN+tZSf5HxI9Q5I//ZEYLXGTnnWc0byY/1sXopF1jWce6g1H5FyUWIS+A=="],
 
-    "@capacitor/status-bar": ["@capacitor/status-bar@8.0.3", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-csSpfNeN49Hx9JaQBSJEIiEbOLtXg3kcc2IpScq2fu5L520h3AWEvsxoH8Srk1jxfRKepaJ4S4sqSC3foI4AgA=="],
+    "@capacitor/status-bar": ["@capacitor/status-bar@8.0.6", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-o3DIvCAwwcxgA5Snz89ku/obkxbD5upcSfExv2WKevEdFLRq13ewmgXjsQz7yeAkUgHjAvnROfjSmVaO/I+EKQ=="],
 
-    "@capacitor/text-zoom": ["@capacitor/text-zoom@8.0.1", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-hib9Srjme4DRmbzGYfwAWB5OIl0C3ihjXQNTpMMSVqBUxlHfm3O35H/In6FtNrbJ78ro13Zb0NDDK8o3kLPEnQ=="],
+    "@capacitor/text-zoom": ["@capacitor/text-zoom@8.0.2", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-pPYbug9FKYZStN7GLtlAGeVXb/d+Go5WupKL3A1f1U/ODqqealqYkAjBlir/evWGF4wbQkX1YX1I1neJOTpuQA=="],
 
     "@capawesome/capacitor-badge": ["@capawesome/capacitor-badge@8.0.4", "", { "peerDependencies": { "@capacitor/core": ">=8.0.0" } }, "sha512-ADqD0XvSxrry2B5ntLHJrrRKnjYqZjJANRbNpCnEwHn2zBeOt5KIqP6T2FZUod574fPCgXpfhQJWAacaYjNMXA=="],
 
@@ -1985,8 +1985,6 @@
     "@babel/helper-compilation-targets/lru-cache": ["lru-cache@5.1.1", "", { "dependencies": { "yallist": "^3.0.2" } }, "sha512-KpNARQA3Iwv+jTA0utUVVbrh+Jlrr1Fv0e56GGzAFOXN7dk/FviaDW8LHmK52DlcH4WP2n6gI8vN1aesBFgo9w=="],
 
     "@babel/helper-compilation-targets/semver": ["semver@6.3.2", "", { "bin": { "semver": "bin/semver.js" } }, "sha512-GYrCADwpu6yV5OAvchkQ27Z5wwMxWAEMg5NNWjyHh/5DboFFqbdbvYNIvZouQpxXyeMPoTOh0vdPYKlf0ZswdQ=="],
-
-    "@capacitor/core/tslib": ["tslib@2.8.1", "", {}, "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="],
 
     "@emnapi/runtime/tslib": ["tslib@2.8.1", "", {}, "sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w=="],
 

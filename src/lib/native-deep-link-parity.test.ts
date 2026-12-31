@@ -10,8 +10,12 @@ import attackTable from './deep-link-attack-table.json'
  * which links reach the WebView at all; src/lib/deep-link.ts canonicalAppPath decides again on the web. All three refuse
  * the same prefixes, check every decoded spelling, decode leniently and fail closed — a drift compiles fine and shows
  * only on a device, or never (GHSA-rvm3-566m-v7fv: a path under "/_" reaches Capacitor's HTTP proxy on ≤8.4.2).
- * It also pins Capacitor itself: 8.4.3 carries the complete fix, 8.5.x is deferred (#8623 double safe-area padding on
- * Android ≤14 with our CSS) — a caret range would float to 8.5.x on the next install without anyone deciding it.
+ * It also pins Capacitor's NATIVE half (ios, android): 8.4.3 carries the complete fix, and everything after it is deferred
+ * — from 8.5.2 on Android's SystemBars reserves the safe area twice on Android ≤14 unless MainActivity calls
+ * EdgeToEdge.enable() (#8623, still so in 8.7.2), and 8.5 rewires iOS's scene events. Both need a device pass, and only a
+ * new store build would carry them. A caret range would float there on the next install without anyone deciding it.
+ * The WEB half (@capacitor/core) moves on its own: the site serves it to every installed shell, over the bridge that
+ * shell already has. It must stay on major 8 only because the native plugins' peer range ties the two majors together.
  * ⚠️ This reads the native code; it cannot run it. `bun scripts/native-deep-link-check.mjs` EXECUTES both validators
  * (swift + a JDK, macOS) against the attack table — run it before every native release.
  */
@@ -89,9 +93,15 @@ describe('…and the web validator gives the same answer on every row of the sha
 })
 
 describe('Capacitor is pinned to the release that carries the GHSA-rvm3-566m-v7fv fix', () => {
-  it('package.json pins core, ios and android to exactly 8.4.3 — no range that could float to 8.5.x', () => {
+  it('package.json pins ios and android to exactly 8.4.3 — no range that could float to 8.5+', () => {
     const deps = JSON.parse(read('package.json')).dependencies as Record<string, string>
-    for (const name of ['@capacitor/core', '@capacitor/ios', '@capacitor/android']) expect(deps[name], name).toBe('8.4.3')
+    for (const name of ['@capacitor/ios', '@capacitor/android']) expect(deps[name], name).toBe('8.4.3')
+  })
+
+  it('the web core is an exact 8.x version, no older than the native half', () => {
+    const deps = JSON.parse(read('package.json')).dependencies as Record<string, string>
+    expect(deps['@capacitor/core']).toMatch(/^8\.\d+\.\d+$/)
+    expect(deps['@capacitor/core'].localeCompare(deps['@capacitor/ios'], 'en', { numeric: true })).toBeGreaterThanOrEqual(0)
   })
 
   it('the iOS Swift package manifest and its lockfile resolve the same release', () => {
