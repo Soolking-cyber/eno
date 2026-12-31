@@ -3,7 +3,7 @@ FROM oven/bun:1.5.0-slim@sha256:87bb0c95059d336a4f0eeb75385e4035a6027e7323ac0d91
 COPY fetch.ts SHA256SUMS /f/
 RUN bun /f/fetch.ts /t
 
-FROM rust:1.100.1-slim-trixie@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e AS lib
+FROM rust:1.101.0-slim-trixie@sha256:80ef3a39857119e38e07dec5b547e64e0834a0454a94786fd3b4addf82d18f97 AS lib
 COPY --from=files /t/Cargo.toml /t/LICENSE /b/
 COPY --from=files /t/src /b/src
 WORKDIR /b

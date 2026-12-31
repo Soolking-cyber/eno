@@ -4,7 +4,7 @@
 
 # The official image lags a new Rust release by days, so it only brings rustup and the C linker.
 # The compiler version comes from rust-toolchain.toml, the same file cargo reads everywhere else.
-FROM rust:1.100.1-slim-trixie@sha256:ad7ede69a91f2774ba938f9beeb7971568f056854f269b7be7b27cfb4d72062e AS build
+FROM rust:1.101.0-slim-trixie@sha256:80ef3a39857119e38e07dec5b547e64e0834a0454a94786fd3b4addf82d18f97 AS build
 WORKDIR /src
 # libvips with all its decoders in one file, from the npm package that sharp installs: the version of bun.lock, which the `photo` job of
 # rust.yml compares.

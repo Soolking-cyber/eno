@@ -264,8 +264,8 @@ jobs:
         part: [1, 2, 3, 4]
     services:
       postgres:
-        # 17.11. Empty, on this runner only, so it needs no password.
-        image: postgres@sha256:f4c66b820c6f974249089d3d16d86a3698eae11e8746eb6644b2271031e91232
+        # 17.12. Empty, on this runner only, so it needs no password.
+        image: postgres@sha256:00bac32e99d4924150fa2a55aa5ae7ef0cea493b04f9484af55219ca20152a57
         env:
           POSTGRES_HOST_AUTH_METHOD: trust
         ports: ['127.0.0.1:5517:5432']
