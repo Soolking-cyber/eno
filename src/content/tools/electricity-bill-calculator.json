@@ -22,8 +22,8 @@
     },
     {
       "a": {
-        "en": "Enter the VAT rate printed on an EVN electricity bill for the same month. The standard rate on electricity is 10%, and a temporary reduction to 8% is set to end on 31 December 2026, so the rate depends on the month you are checking.",
-        "vi": "Hãy nhập mức thuế GTGT in trên hóa đơn tiền điện EVN của cùng tháng. Thuế suất thông thường của tiền điện là 10%, còn mức giảm tạm thời xuống 8% dự kiến hết hạn vào ngày 31/12/2026, nên mức thuế tùy vào tháng bạn kiểm tra."
+        "en": "Enter the VAT rate printed on an EVN electricity bill for the same month. The rate on electricity is 10% from 1 January 2027. It was 8% up to 31 December 2026, under a temporary reduction, so the rate depends on the month you are checking.",
+        "vi": "Hãy nhập mức thuế GTGT in trên hóa đơn tiền điện EVN của cùng tháng. Thuế suất của tiền điện là 10% từ ngày 01/01/2027. Đến hết ngày 31/12/2026, thuế suất được giảm tạm thời xuống 8%, nên mức thuế tùy vào tháng bạn kiểm tra."
       },
       "q": {
         "en": "Which VAT rate should I enter?",
@@ -338,13 +338,13 @@
         "en": "VAT on electricity",
         "vi": "Thuế GTGT tiền điện"
       },
-      "default": 8
+      "default": 10
     }
   ],
   "example": {
     "inputs": {
       "kwh": 150,
-      "vat": 8,
+      "vat": 10,
       "landlordPrice": 3500
     }
   },
