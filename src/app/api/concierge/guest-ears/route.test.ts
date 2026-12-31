@@ -22,7 +22,7 @@ it('the grant the page\'s listener reads, never kept by a cache', async () => {
 it('⛔ every limit strict: a minute and a day for a network, a day for a /48 (never one IPv6 address of its 2^64), a day for everyone', async () => {
   await ask()
   expect(h.limited).toEqual([
-    ['guest-ears', 'v6:2001:db8:1:2', 6, '1 m', { strict: true }], ['guest-ears-day', 'v6:2001:db8:1:2', 40, '1 d', { strict: true }], ['guest-ears-wide', 'v6:2001:db8:1', 120, '1 d', { strict: true }], ['guest-ears-all', 'all', 1_500, '1 d', { strict: true }],
+    ['guest-ears', 'v6:2001:db8:1:2', 8, '1 m', { strict: true }], ['guest-ears-day', 'v6:2001:db8:1:2', 60, '1 d', { strict: true }], ['guest-ears-wide', 'v6:2001:db8:1', 180, '1 d', { strict: true }], ['guest-ears-all', 'all', 3_000, '1 d', { strict: true }],
   ])
   for (const [bucket, status] of [['guest-ears', 429], ['guest-ears-day', 429], ['guest-ears-wide', 429], ['guest-ears-all', 503]] as const) {
     h.refuse = bucket

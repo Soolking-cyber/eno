@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import vnUnits from '@/data/vn-units.json'
 import { buildFeedPayload } from '@/app/api/listings/feed-payload'
 import { districtAfterProvinceChange } from '@/components/marketplace/listings-explorer.constants'
+import type { Counts } from '@/lib/concierge/converse'
 import type { PageCard, PageState } from '@/lib/concierge/types'
 import { isHcmc } from '@/lib/city-short'
 import { db } from '@/lib/db'
@@ -17,6 +18,7 @@ import { HIDDEN_SELLERS_PARAM, MAX_HIDDEN_IN_QUERY, SELLER_ID_RE } from '@/lib/h
 import { pinnedVariant, stripViPrefix } from '@/lib/lang-pinned'
 import { conditionChoice } from '@/lib/listing-condition'
 import { logError } from '@/lib/log'
+import type { PriceHistogram } from '@/lib/price-histogram'
 import { priceUnitSuffix } from '@/lib/price-unit'
 import { HOMES_ONLY_PARAM } from '@/lib/rental-homes'
 import { LISTING_CARD_SELECT, serializeListingCard } from '@/lib/serialize'
@@ -139,9 +141,55 @@ export function rememberPageState(state: PageState, opts: { lang?: string; hidde
   if ('key' in plan) remember(plan.key, Promise.resolve(structuredClone(state)), Date.now())
 }
 
+/** How long a question waits for its quick answers: past it the results stand without a question. */
+const COUNTS_BUDGET_MS = 1_500
+const countsCache = new Map<string, { at: number; counts: Promise<Counts | null> }>()
+/**
+ * What an explorer view holds, for the mascot's questions (converse.ts): the feed's own facet counts, as the page's filters show
+ * them, and with `prices` its histogram (which has no price filter in it). A guest's read: no paid ranking, an error logged by its
+ * name alone. Null: no such view, or not in time.
+ */
+export async function viewCounts(href: string, lang: string, prices: boolean): Promise<Counts | null> {
+  const url = pageUrl(href)
+  if (!url || stripViPrefix(url.pathname) !== '/') return null
+  const params = feedParams(settle(url.search), lang === 'vi' ? 'vi' : 'en', 1)
+  const key = `${params} ${prices}`
+  const now = Date.now()
+  const hit = countsCache.get(key)
+  const counts = hit && now - hit.at < CACHE_MS ? hit.counts : readCounts(params, prices)
+  if (counts !== hit?.counts) {
+    countsCache.delete(key)
+    countsCache.set(key, { at: now, counts })
+    for (const oldest of countsCache.keys()) { if (countsCache.size <= CACHE_MAX) break; countsCache.delete(oldest) }
+    void counts.then((c) => { if (!c && countsCache.get(key)?.counts === counts) countsCache.delete(key) })
+  }
+  let timer: ReturnType<typeof setTimeout> | undefined
+  return Promise.race([counts, new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), COUNTS_BUDGET_MS) })]).finally(() => clearTimeout(timer))
+}
+type Facet = { values?: Record<string, number> } | undefined
+async function readCounts(params: URLSearchParams, prices: boolean): Promise<Counts | null> {
+  try {
+    const all = new URLSearchParams(params)
+    all.delete('facets')
+    const bins = new URLSearchParams(params)
+    bins.set('histogram', '1')
+    const [feed, histogram] = await Promise.all([buildFeedPayload(all, { noAi: true }), prices ? buildFeedPayload(bins, { noAi: true }) : null])
+    const f = (feed.body.facets ?? {}) as Record<string, Facet> & { attr?: Record<string, Facet> }
+    return {
+      facets: Object.fromEntries(['category', 'subcategory', 'area', 'province', 'condition'].map((k) => [k, f[k]?.values])),
+      attr: Object.fromEntries(Object.entries(f.attr ?? {}).map(([k, v]) => [k, v?.values])),
+      prices: histogram ? (histogram.body as unknown as PriceHistogram) : null,
+    }
+  } catch (err) {
+    logError(new Error((err as Error)?.name ?? 'unknown'), { op: 'concierge.view-counts' })
+    return null
+  }
+}
+
 /** Tests only — the cache is process-wide. */
 export function resetPageStateCache(): void {
   cache.clear()
+  countsCache.clear()
 }
 
 /**

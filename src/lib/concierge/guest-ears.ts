@@ -5,7 +5,7 @@ import { streamTo16k } from '@/lib/classroom/wav'
 
 /**
  * ONE ANSWER BY VOICE, for a visitor without an account (owner, 2026-12-31: mascot-search.tsx "Say it"). The microphone opens on that
- * press alone, streams to eno's OWN ears and closes at the first pause, after ONE_ANSWER_MS, or when the person stops it.
+ * press, or by itself after the bird's next question in a spoken conversation (mascot-search.tsx says when), streams to eno's OWN ears and closes at the first pause, after ONE_ANSWER_MS, or when the person stops it.
  * ⛔ Never Soniox: the key comes from POST /api/concierge/guest-ears, which knows no other listener (own-ears.ts guestEars).
  * The words are the caller's; nothing here keeps or logs them.
  */
@@ -68,6 +68,7 @@ export function hearOnce(lang: string, on: { listening: () => void; words: (soFa
       }
       // Closed while the browser was asking: the microphone it has just given goes back.
       if (over) { stream.getTracks().forEach((t) => t.stop()); return }
+      void ctx.resume() // opened by itself, not in a tap: iOS lets it run once the page has the microphone
       // From here, not from the first sound: a page part that never loads must not leave the microphone open.
       after(ONE_ANSWER_MS, () => (live ? lastWords() : end({ why: 'busy' })))
       await ctx.audioWorklet.addModule('/classroom/recorder-worklet.js?v=2')

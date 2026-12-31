@@ -10,6 +10,7 @@ vi.mock('@/lib/client-ip', () => ({ clientIp: () => '2001:db8:1:2:aaaa::1' }))
 vi.mock('@/lib/log', () => ({ logWarn: (...a: unknown[]) => { h.logged.push(a) }, logError: (...a: unknown[]) => { h.logged.push(a) }, logInfo: () => {} }))
 vi.mock('@/lib/i18n/ui-dict.server', () => ({ primeUiDict: async () => h.dict }))
 vi.mock('@/lib/concierge/page-state', () => ({
+  viewCounts: async () => ({ facets: { area: { d1: 3, d3: 2 } }, attr: {}, prices: null }),
   pageStateFor: async (href: string) => { h.asked.push(href); const t = h.totals[href]; if (t === undefined) return { total: 5 }; if (t === -1) throw new Error('down'); return { total: t } },
 }))
 const { POST } = await import('./route')
@@ -45,5 +46,18 @@ it('⛔ refuses what is no sentence, before anything is read, and an address tha
   expect(h.asked).toEqual([])
   h.ok = false
   expect((await ask({ text: 'sofa' })).status).toBe(429)
+  expect(h.asked).toEqual([])
+})
+it('a conversation: the question and its answers, the next step, a quick answer, the end', async () => {
+  h.totals = { '/?category=rentals&subcategory=apartment-rental': 50 }
+  const first = await (await ask({ talk: {}, text: 'apartment', lang: 'en' })).json()
+  expect(first).toMatchObject({ href: '/?category=rentals&subcategory=apartment-rental', total: 50, ask: { line: 'ask-area', options: [{ pick: 'district=d1', en: 'District 1', vi: 'Quận 1' }, { pick: 'district=d3' }] }, talk: { asking: 'area' } })
+  expect(await (await ask({ talk: first.talk, pick: 'district=d1' })).json()).toMatchObject({ href: D1, total: 5, ask: null })
+  expect(await (await ask({ talk: first.talk, text: 'district 1' })).json()).toMatchObject({ href: D1 })
+  expect(await (await ask({ talk: first.talk, text: "that's all" })).json()).toEqual({ end: true })
+  expect(await (await ask({ talk: first.talk, text: 'xyzzy blah blah blah blah blah' })).json()).toEqual({ href: null, talk: first.talk })
+})
+it('⛔ a conversation that is not ours is refused: a question unknown, both answers or none, a pick without one', async () => {
+  for (const bad of [{ talk: {} }, { talk: {}, text: 'a', pick: 'end' }, { pick: 'end' }, { talk: { asking: 'name' }, text: 'a' }, { talk: { href: 'x'.repeat(1_201) }, text: 'a' }]) expect((await ask(bad)).status).toBe(400)
   expect(h.asked).toEqual([])
 })

@@ -2,7 +2,8 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { ApiError, route } from '@/lib/api/handler'
 import { clientIp } from '@/lib/client-ip'
-import { pageStateFor } from '@/lib/concierge/page-state'
+import { converse, HREF_MAX, QUESTIONS } from '@/lib/concierge/converse'
+import { pageStateFor, viewCounts } from '@/lib/concierge/page-state'
 import { SENTENCE_MAX, understandSearch, type SearchView } from '@/lib/concierge/understand'
 import { primeUiDict } from '@/lib/i18n/ui-dict.server'
 import { liveFolderOf } from '@/lib/lang-pinned'
@@ -13,7 +14,15 @@ import { rateLimit } from '@/lib/ratelimit'
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
 
-const body = z.object({ text: z.string().trim().min(1).max(SENTENCE_MAX), lang: z.string().max(12).optional() })
+const question = z.enum(QUESTIONS)
+const body = z.object({
+  text: z.string().trim().min(1).max(SENTENCE_MAX).optional(),
+  /** A quick answer, as it was given out. */
+  pick: z.string().min(1).max(80).optional(),
+  /** What the last answer gave; `{}` begins a conversation. */
+  talk: z.object({ href: z.string().max(HREF_MAX).optional(), asked: z.array(question).max(QUESTIONS.length).optional(), asking: question.nullish() }).optional(),
+  lang: z.string().max(12).optional(),
+}).refine((b) => (b.talk ? (b.text === undefined) !== (b.pick === undefined) : b.text !== undefined && b.pick === undefined))
 /** The names are a help, never a wait. */
 const NAMES_WAIT_MS = 400
 
@@ -30,6 +39,7 @@ async function namesIn(lang: string): Promise<Readonly<Record<string, string>> |
  * 200 { href, said: [{en, vi}], total: number | null, wider: {href, said, total} | null } · `href` null: nothing to search for in it.
  * `total` is the results page's own count (page-state.ts); null: not counted in time. `wider`: only when total is 0, the nearest
  * search that has something.
+ * With `talk`: one step of the conversation (converse.ts, which says what comes back); `pick` is then a quick answer instead of `text`.
  * ⛔ POST, though it only reads: a sentence somebody SAID belongs in no address and so in no access log. It is not kept, nor logged here.
  */
 export const POST = route({ auth: 'public', body, maxBodyBytes: 4_096 }, async ({ body, req }) => {
@@ -37,9 +47,16 @@ export const POST = route({ auth: 'public', body, maxBodyBytes: 4_096 }, async (
   if (!(await rateLimit('search-understand', rateKeyForIp(clientIp(req)), 20, '1 m')).success) throw new ApiError('rate_limited', 429)
   const lang = body.lang ?? 'en'
   const answer = (o: object) => NextResponse.json(o, { headers: { 'cache-control': 'private, no-store' } })
-  const found = understandSearch(body.text, { lang, names: await namesIn(lang) })
+  const names = await namesIn(lang)
+  const count = async (v: Pick<SearchView, 'href'>) => (await pageStateFor(v.href, { lang, cards: 1, guest: true }).catch(() => { logWarn('[understand] not counted'); return null }))?.total ?? null
+  if (body.talk) {
+    const step = await converse(body.talk, body.pick !== undefined ? { pick: body.pick } : { text: body.text! }, {
+      lang, names, look: { total: (href) => count({ href }), counts: (href, prices) => viewCounts(href, lang, prices) },
+    })
+    return answer('said' in step ? { href: step.href, said: step.said, total: step.total, talk: step.talk, ask: step.ask } : step)
+  }
+  const found = understandSearch(body.text!, { lang, names })
   if (!found) return answer({ href: null })
-  const count = async (v: SearchView) => (await pageStateFor(v.href, { lang, cards: 1, guest: true }).catch(() => { logWarn('[understand] not counted'); return null }))?.total ?? null
   const total = await count(found)
   let wider: (SearchView & { total: number }) | null = null
   if (total === 0) {

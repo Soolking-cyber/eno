@@ -687,3 +687,18 @@ it('⛔ a guest\'s search asks no paid ranking, is kept apart, and an error of i
   await pageStateFor('/?q=guest+words', { lang: 'en' })
   expect(h.payload).toHaveBeenLastCalledWith(expect.any(URLSearchParams), { noAi: false })
 })
+
+it('what a view holds, for the mascot\'s questions: the filters\' own counts, and the prices in one more read', async () => {
+  const { viewCounts } = await import('@/lib/concierge/page-state')
+  h.payload.mockImplementation(async (p: URLSearchParams) => (p.get('histogram') ? { body: { total: 3, min: 1, max: 9, edges: [1, 5, 10], counts: [1, 2], atEdge: [0, 0, 0], atMin: 1, atMax: 1 } }
+    : { body: { total: 3, facets: { area: { values: { d1: 2 }, total: 2 }, attr: { bedrooms: { values: { 2: 3 } } } } } }))
+  const c = await viewCounts('/?category=rentals&subcategory=apartment-rental&district=d1', 'en', true)
+  expect(c).toMatchObject({ facets: { area: { d1: 2 } }, attr: { bedrooms: { 2: 3 } }, prices: { total: 3 } })
+  const asked = h.payload.mock.calls.slice(-2).map(([p]) => p as URLSearchParams)
+  expect(asked.map((p) => [p.get('facets'), p.get('histogram')])).toEqual([[null, null], ['0', '1']])
+  expect(h.payload).toHaveBeenLastCalledWith(expect.any(URLSearchParams), { noAi: true })
+  h.payload.mockRejectedValue(new Error('their words'))
+  expect(await viewCounts('/?q=guest+words', 'en', false)).toBeNull()
+  expect(JSON.stringify(h.logError.mock.calls.at(-1), (_k, v: unknown) => (v instanceof Error ? v.message : v))).not.toMatch(/words/)
+  expect(await viewCounts('/listings/abc', 'en', false)).toBeNull()
+})

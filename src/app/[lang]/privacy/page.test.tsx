@@ -118,13 +118,13 @@ describe('/privacy — the voice guide (owner, 2026-10-28: "processor not import
   })
 })
 
-describe('/privacy — "Say it": one spoken answer without an account (owner, 2026-12-31)', () => {
+describe('/privacy — "Say it": the spoken answers of a visitor without an account (owner, 2026-12-31)', () => {
   it('who hears it, for how long, and that nobody else does — both languages, in the button\'s own words', async () => {
     const en = await policy('marketplace')
-    for (const t of ['press “Say it” in eno’s helper', 'for 10 seconds at most', 'our own speech server in Vietnam to turn it into text. We do not record it, and we do not send it to anyone else.']) expect(en, t).toContain(t)
+    for (const t of ['press “Say it” in eno’s helper', 'for 10 seconds at most', 'opens the microphone again by itself for that answer, for up to 6 answers', 'press “Stop” or “That’s all”, say nothing, or leave or hide the page', 'our own speech server in Vietnam to turn it into text. We do not record it, and we do not send it to anyone else.']) expect(en, t).toContain(t)
     cleanup()
     const vi = await policy('marketplace', 'vi')
-    for (const t of ['bấm “Nói đi” ở trợ lý của eno', 'tối đa 10 giây', 'Chúng tôi không ghi âm và không gửi giọng nói đó cho bất kỳ ai khác.']) expect(vi, t).toContain(t)
+    for (const t of ['bấm “Nói đi” ở trợ lý của eno', 'tối đa 10 giây', 'tự mở lại micro cho câu trả lời đó, tối đa 6 câu trả lời', 'bấm “Dừng” hoặc “Vậy là đủ”', 'Chúng tôi không ghi âm và không gửi giọng nói đó cho bất kỳ ai khác.']) expect(vi, t).toContain(t)
   })
 })
 

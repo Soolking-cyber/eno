@@ -43,6 +43,10 @@ const BUBBLE_REACH_PX = 340
 const PC = '(min-width: 64rem) and (pointer: fine)'
 /** A clip is 13 s at most: one the phone paused or the network lost never leaves the bird talking. */
 const CLIP_MAX_MS = 20_000
+/** After its last word: a loudspeaker is a little behind, and the microphone must not hear the bird. */
+const CLIP_TAIL_MS = 250
+/** A question without a clip gets this long to be read before it listens. */
+const UNSPOKEN_MS = 1_200
 
 /** What the page puts in the bird's way: the height of a bar pinned under it, and whether a popup owns the screen. */
 function useSurroundings(path: string): { bar: number; lift: number; covered: boolean } {
@@ -168,27 +172,44 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
   const player = useRef<HTMLAudioElement | null>(null)
   /** The clip under way, so the end of an earlier one is nobody's. */
   const clip = useRef(0)
+  /** Who waits for its end, and is told when it is cut short. */
+  const after = useRef<((spoken: boolean) => void) | null>(null)
   const hush = useCallback(() => {
     clip.current++
     player.current?.pause()
     setTalking(false)
+    const f = after.current
+    after.current = null
+    f?.(false)
   }, [])
   // Khmer and the other languages with no clip: the bubble alone.
   const clips = MASCOT_CLIPS[lang.split('-')[0]]
   const clipOf = (line: BubbleLine | MascotLine) => (line === 'later' ? undefined : clips?.[line])
-  const say = (line: BubbleLine | MascotLine) => {
+  /** One line after the other. `then`: told once that all of it was said (or shown long enough to be read, without a clip), or false. */
+  const say = (lines: readonly (BubbleLine | MascotLine)[], then?: (spoken: boolean) => void) => {
     hush()
-    const url = clipOf(line)
-    if (!url) return
-    const audio = (player.current ??= new Audio())
+    after.current = then ?? null
     const mine = clip.current
-    const over = () => { if (clip.current === mine) hush() }
-    audio.src = url
-    audio.onended = over
-    audio.onerror = over
-    audio.onpause = () => { if (audio.paused) over() } // the last clip's pause can be told after this one began
-    setTalking(true)
-    void audio.play().catch(over)
+    const done = () => { if (clip.current !== mine) return; const f = after.current; after.current = null; hush(); f?.(true) }
+    const wait = (ms: number) => { setTalking(false); if (then) setTimeout(done, ms); else done() }
+    const urls = lines.map(clipOf).filter((u) => u !== undefined)
+    const next = (i: number) => {
+      if (clip.current !== mine) return
+      if (i >= urls.length) { wait(urls.length ? CLIP_TAIL_MS : UNSPOKEN_MS); return }
+      const audio = (player.current ??= new Audio())
+      let over = false
+      const on = () => { if (!over && clip.current === mine) { over = true; next(i + 1) } }
+      // A phone that will not play it: the words stand there to be read.
+      const failed = () => { if (!over && clip.current === mine) { over = true; wait(UNSPOKEN_MS) } }
+      audio.src = urls[i]
+      audio.onended = on
+      audio.onerror = failed
+      // Paused by the phone or the headset: over. The last clip's pause can be told after this one began, and a clip's own end pauses it.
+      audio.onpause = () => { if (audio.paused && !audio.ended && !over && clip.current === mine) hush() }
+      setTalking(true)
+      void audio.play().catch(failed)
+    }
+    next(0)
   }
   useEffect(() => {
     if (!talking) return
@@ -271,7 +292,7 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
     endSearch()
     if (!signedIn) {
       setBubble({ line: 'sign-in', asked: true })
-      say('sign-in')
+      say(['sign-in'])
       return
     }
     hide()
@@ -308,7 +329,7 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
   if (!here) return null
   const listen = line && clipOf(line) && (
     // No box of its own, so its mark stands under the text's left edge.
-    <Button size="none" variant="bare" className="min-h-8 gap-1 text-sm text-ink-3 hover:text-foreground" onClick={() => (talking ? hush() : say(line))}>
+    <Button size="none" variant="bare" className="min-h-8 gap-1 text-sm text-ink-3 hover:text-foreground" onClick={() => (talking ? hush() : say([line]))}>
       <Volume2 aria-hidden className="size-4" />
       {talking ? tr('Stop', 'Dừng') : tr('Listen', 'Nghe')}
     </Button>
@@ -349,7 +370,7 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
           onKeyDown={(e) => { if (e.key === 'Escape') dismiss() }}
         >
           {/* The float keeps the ✕'s corner free and no more: the lines under it use the whole width. */}
-          <p aria-hidden className="text-sm leading-tight before:float-right before:h-5 before:w-6">{shown}</p>
+          {(line === 'search' && asks.face) || <p aria-hidden className="text-sm leading-tight before:float-right before:h-5 before:w-6">{shown}</p>}
           <IconButton size="xs" aria-label={tr('Hide this message', 'Ẩn lời nhắn này')} className="absolute top-1 right-1 text-ink-4 hover:text-foreground" onClick={dismiss}>
             <XBare aria-hidden className="size-4" />
           </IconButton>

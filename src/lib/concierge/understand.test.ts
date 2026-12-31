@@ -17,6 +17,14 @@ const short = (text: string, lang = 'en', names?: Record<string, string>) => {
 
 const APT = 'rentals/apartment-rental'
 const TABLE: [string, string][] = [
+  // From the release's reviews: a price not to be passed, a home refused with its place, "outside" and "deposit" that refuse nothing.
+  ['apartment without paying more than 10 million in district 7', `${APT} district=d7 priceMax=10000000`],
+  ['I want a house, no apartments in district 1', 'rentals/house-rental'],
+  ['căn hộ, không cần phòng ở quận 7', APT],
+  ['house with outside space in district 7 under 20 million', 'rentals/house-rental district=d7 priceMax=20000000 q=outside space'],
+  ['apartment outside district 1 under 9 million', `${APT} priceMax=9000000`],
+  ['no deposit apartment in district 7', `${APT} district=d7`],
+  ['no smoking room under 4 million', 'rentals/room-rental priceMax=4000000'],
   // The owner's own four.
   ['cheap apartment in district 1', `${APT} district=d1 sort=price-low`],
   ['thuê xe máy ở quận 7', 'rentals/motorbike-rental district=d7'],
@@ -120,6 +128,7 @@ const TABLE: [string, string][] = [
   ["I don't want an apartment in district 7, I want a house in district 3", 'rentals/house-rental district=d3'],
   ['căn hộ không ở quận 7 dưới 10 triệu', `${APT} priceMax=10000000`],
   ['trừ quận 1 căn hộ', APT],
+  ['apartment outside Binh Thanh', APT], ['apartment outside of Go Vap under 10 million', APT], ['house with outside space in district 7 under 20 million', 'rentals/house-rental district=d7 priceMax=20000000 q=outside space'],
   // ⛔ What is refused is never searched for.
   ["apartment, I don't want to live in district 1 or district 3", APT],
   ['căn hộ không muốn ở quận 1 hoặc quận 3', APT],

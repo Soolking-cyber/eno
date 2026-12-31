@@ -251,32 +251,45 @@ describe('⛔ asked for by another button, signed out (client.ts askForHelp → 
   })
 })
 
-describe('"Search" in its bubble: the bird asks, hears and searches (mascot-search.tsx)', () => {
-  const asked: { url: string; body: { text: string; lang: string } }[] = []
+describe('"Search" in its bubble: the bird asks, hears, searches and asks on (mascot-search.tsx)', () => {
+  const asked: { url: string; body: Record<string, unknown> }[] = []
   let reply: unknown
-  const press = async () => {
+  /** Every clip plays to its end at once, or waits for `ends()`. */
+  let ends: () => Promise<void>
+  const press = async (hold = false) => {
     vi.stubGlobal('fetch', vi.fn(async (url: string, o: { body: string }) => { asked.push({ url, body: JSON.parse(o.body) }); if (reply instanceof Error) throw reply; return Response.json(reply) }))
+    let player: { onended: (() => void) | null } | null = null
+    ends = async () => { await act(async () => { player?.onended?.() }) }
+    vi.stubGlobal('Audio', class { onended: (() => void) | null = null; src = ''; paused = false; ended = false; play = async () => { played.push(this.src); player = { onended: () => this.onended?.() }; if (!hold) queueMicrotask(() => this.onended?.()) }; pause = () => {} })
     asked.length = 0
     const view = await arrive()
     fireEvent.click(button('Ask eno AI'))
     played.length = 0
     fireEvent.click(button('Search'))
+    await pass(0)
     return view
   }
+  const bubble = () => document.querySelector('[data-mascot-bubble=search]')
   const answers = (h: unknown) => act(async () => { at.hear.settle(h) })
-  const home = { href: '/?category=rentals&district=d1', said: [{ en: 'Rentals', vi: 'Cho thuê' }, { en: 'District 1', vi: 'Quận 1' }], total: 12, wider: null }
+  const speak = async (words: string) => { act(() => at.hear.on!.listening()); await answers({ words }); await pass(0) }
+  const clip = (l: keyof NonNullable<(typeof MASCOT_CLIPS)['en']>) => MASCOT_CLIPS.en![l]
+  const area = { line: 'ask-area', options: [{ pick: 'district=d1', en: 'District 1', vi: 'Quận 1' }, { pick: 'district=go-vap', en: 'Go Vap', vi: 'Gò Vấp' }] }
+  const talk = { href: '/?category=rentals', asked: ['kind'], asking: 'area' }
+  const home = { href: '/?category=rentals', said: [{ en: 'Rentals', vi: 'Cho thuê' }], total: 1200, talk, ask: area }
+  const done = { ...home, total: 4, ask: null }
 
   it('⛔ the text search stays shut and the microphone closed: the question, aloud, in the bubble', async () => {
     await press()
     expect(said()).toBe(words.search)
-    expect(played).toEqual([MASCOT_CLIPS.en!.search])
+    expect(played).toEqual([clip('search')])
+    await pass(5_000)
     expect(at.hear.calls).toBe(0)
     expect(at.push).not.toHaveBeenCalled()
-    expect(document.querySelector('[data-mascot-bubble=search]')?.textContent).toContain('It is not recorded.')
+    expect(bubble()?.textContent).toContain("Your voice goes to eno's own server while we talk. It is not recorded.")
     for (const name of ['Say it', 'Products', 'Rentals', 'Services', 'Type instead']) expect(button(name)).toBeTruthy()
     expect(mascotSaid()).toEqual(['sign-in'])
   })
-  it('"Say it": the words as they are heard, then the search by itself, then what was found', async () => {
+  it('"Say it": the words as they are heard, the search by itself, what was found and the next question with its quick answers', async () => {
     reply = home
     await press()
     const main = button('Say it')
@@ -287,86 +300,283 @@ describe('"Search" in its bubble: the bird asks, hears and searches (mascot-sear
     act(() => at.hear.on!.listening())
     expect(said()).toBe("I'm listening…")
     act(() => at.hear.on!.words('cheap apartment'))
-    expect(document.querySelector('[data-mascot-bubble=search]')?.textContent).toContain('cheap apartment')
+    expect(bubble()?.textContent).toContain('cheap apartment')
     expect(said()).toBe("I'm listening…") // a screen reader is not read every word back
-    await answers({ words: 'cheap apartment in district 1' })
+    await answers({ words: 'a place to rent' })
     await pass(0)
-    expect(asked).toEqual([{ url: '/api/search/understand', body: { text: 'cheap apartment in district 1', lang: 'en' } }])
-    expect(at.push).toHaveBeenCalledWith('/?category=rentals&district=d1')
-    expect(said()).toBe('Here is what I found for Rentals, District 1.')
-    expect(played.at(-1)).toBe(MASCOT_CLIPS.en!.found)
-    expect(document.activeElement).toBe(button('Search again')) // the same button all along
-    fireEvent.click(button('Search again'))
-    expect(said()).toBe(words.search)
-    expect(played.at(-1)).toBe(MASCOT_CLIPS.en!.search)
-    expect(document.querySelector('[data-mascot-bubble=search]')?.textContent).not.toContain('It is not recorded.')
+    expect(asked).toEqual([{ url: '/api/search/understand', body: { talk: {}, text: 'a place to rent', lang: 'en' } }])
+    expect(at.push).toHaveBeenCalledWith('/?category=rentals')
+    expect(said()).toBe('1,200 found: Rentals Which area?')
+    expect(played.slice(1)).toEqual([clip('found'), clip('ask-area')])
+    for (const name of ['District 1', 'Go Vap', "Doesn't matter", 'Type instead', "That's all"]) expect(button(name)).toBeTruthy()
+    expect(document.activeElement).toBe(button('Stop')) // the same button all along
+    expect(bubble()?.textContent).not.toContain('It is not recorded.')
   })
-  it('nothing there: said so, and the wider search is offered, not opened', async () => {
-    reply = { ...home, total: 0, wider: { href: '/?category=rentals', said: [{ en: 'Rentals', vi: 'Cho thuê' }], total: 90 } }
+  it('⛔ a spoken conversation listens again by itself, only once the bird is silent, and never after its last word', async () => {
+    reply = home
+    await press(true)
+    fireEvent.click(button('Say it'))
+    await speak('a place to rent')
+    expect(at.hear.calls).toBe(1)
+    await pass(3_000)
+    expect(at.hear.calls).toBe(1) // it still speaks: `found`
+    await ends(); await pass(3_000)
+    expect(at.hear.calls).toBe(1) // and the question
+    await ends()
+    expect(at.hear.calls).toBe(1) // a loudspeaker is a little behind
+    await pass(300)
+    expect(at.hear.calls).toBe(2)
+    await speak('district 1')
+    expect(asked.at(-1)!.body).toEqual({ talk, text: 'district 1', lang: 'en' })
+    expect(played.at(-1)).toBe(clip('ask-area')) // later the question alone, no "found" again
+    expect(played.filter((u) => u === clip('found'))).toHaveLength(1)
+    await ends(); await pass(300)
+    expect(at.hear.calls).toBe(3)
+    reply = done
+    await speak('kids')
+    expect(said()).toBe('4 found: Rentals Have a look. Tell me if you want something else.')
+    expect(played.at(-1)).toBe(clip('look'))
+    await ends(); await pass(5_000)
+    expect(at.hear.calls).toBe(3)
+    expect(button('Say it')).toBeTruthy()
+  })
+  it('⛔ it listens by itself for six answers and no more; a new press begins again', async () => {
+    reply = home
     await press()
     fireEvent.click(button('Say it'))
+    for (let i = 0; i < 8; i++) { if (at.hear.calls === i + 1) await speak('x'); await pass(1_000) }
+    expect(at.hear.calls).toBe(6)
+    fireEvent.click(button('Say it'))
+    await speak('x'); await pass(1_000)
+    expect(at.hear.calls).toBe(8)
+  })
+  it.each(['a tap', 'typed'])('⛔ %s: the next question is asked, the microphone stays shut', async (how) => {
+    reply = home
+    await press()
+    fireEvent.click(button('Say it'))
+    await speak('a place to rent')
+    if (how === 'a tap') fireEvent.click(button('Go Vap'))
+    else {
+      const field = document.createElement('input')
+      field.id = 'header-search-input'
+      field.getClientRects = () => [new DOMRect(0, 0, 10, 10)] as unknown as DOMRectList
+      document.body.append(field)
+      fireEvent.click(button('Type instead'))
+      expect(document.activeElement).toBe(field)
+      expect(document.querySelector('[data-mascot-bubble]')).toBeNull()
+      await act(async () => { expect(giveTyped('go vap')).toBe(true) })
+      expect(giveTyped('again')).toBe(false) // one sentence; the next search is the person's own
+    }
+    await pass(5_000)
+    expect(asked.at(-1)!.body).toEqual({ talk, lang: 'en', ...(how === 'a tap' ? { pick: 'district=go-vap' } : { text: 'go vap' }) }) // what was said before is kept
+    expect(said()).toContain('Which area?')
+    expect(at.hear.calls).toBe(1)
+  })
+  it('⛔ "Stop" while it asks, while it listens, one silence, "That\'s all", a page out of sight: it opens no more by itself', async () => {
+    reply = home
+    const begin = async () => { fireEvent.click(button('Say it')); await speak('x') }
+    await press(true)
+    await begin()
+    await pass(500)
+    fireEvent.click(button('Stop')) // it is still asking
+    await ends(); await pass(3_000)
+    expect(at.hear.calls).toBe(1)
+    expect(button('Say it')).toBeTruthy()
+    await begin(); await ends(); await pass(300)
+    expect(at.hear.calls).toBe(3)
+    act(() => at.hear.on!.listening())
+    fireEvent.click(button('Stop')) // what was heard so far is still searched
+    expect(at.hear.stopped).toBe(1)
+    await answers({ words: 'district 1' }); await pass(0); await ends(); await pass(3_000)
+    expect(at.hear.calls).toBe(3)
+    await begin(); await ends(); await pass(300)
+    await answers({ why: 'unheard' }); await pass(3_000)
+    expect(said()).toBe("I didn't hear anything. Say it again, or type. Which area?")
+    expect(button('District 1')).toBeTruthy()
+    expect(at.hear.calls).toBe(5)
+    await begin()
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+    await act(async () => { document.dispatchEvent(new Event('visibilitychange')) })
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false })
+    await ends(); await pass(3_000)
+    expect(at.hear.calls).toBe(6)
+    await begin()
+    fireEvent.click(button("That's all"))
+    expect(said()).toBe('Okay. Tap me any time.')
+    expect(played.at(-1)).toBe(clip('bye'))
+    await ends(); await pass(3_000)
+    expect(at.hear.calls).toBe(7)
+    await pass(6_000)
+    expect(bubble()).toBeNull()
+  })
+  it('"that\'s all" said aloud ends it the same way', async () => {
+    reply = { end: true }
+    await press()
+    fireEvent.click(button('Say it'))
+    await speak("that's all")
+    expect(said()).toBe('Okay. Tap me any time.')
+    expect(at.push).not.toHaveBeenCalled()
+  })
+  it('the ears are taken in the middle: the question and its quick answers stand without a word about it, tried again at the next', async () => {
+    reply = home
+    await press()
+    fireEvent.click(button('Say it'))
+    await speak('x'); await pass(300)
+    expect(at.hear.calls).toBe(2)
+    await answers({ why: 'busy' }); await pass(3_000)
+    expect(said()).toBe('1,200 found: Rentals Which area?')
+    expect(at.hear.calls).toBe(2)
+    fireEvent.click(button('District 1'))
+    await pass(1_000)
+    expect(at.hear.calls).toBe(3)
+  })
+  it('⛔ ears taken when "Say it" was pressed again: it says so, and a tap afterwards opens no microphone', async () => {
+    reply = home
+    await press()
+    fireEvent.click(button('Say it')); await speak('x'); await pass(300)
+    fireEvent.click(button('Stop')); await pass(500)
+    fireEvent.click(button('Say it')); await answers({ why: 'busy' })
+    expect(said()).toContain("I can't listen right now. You can type instead.")
+    const n = at.hear.calls
+    fireEvent.click(button('District 1')); await pass(1_000)
+    expect(at.hear.calls).toBe(n)
+  })
+  it('⛔ ears taken in the middle: no second try after "Stop", a hidden page or a dialog, and never more than six answers from one press', async () => {
+    reply = home
+    const busy = async () => { fireEvent.click(button('Say it')); await speak('x'); await pass(300) }
+    const tapped = async () => { const n = at.hear.calls; fireEvent.click(button('District 1')); await pass(1_000); return at.hear.calls - n }
+    await press()
+    await busy()
+    act(() => at.hear.on!.listening())
+    await pass(500)
+    fireEvent.click(button('Stop'))
+    await answers({ why: 'busy' })
+    expect(await tapped()).toBe(0)
+    await busy(); await answers({ why: 'busy' })
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+    await act(async () => { document.dispatchEvent(new Event('visibilitychange')) })
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false })
+    expect(await tapped()).toBe(0)
+    await busy(); await answers({ why: 'busy' })
+    const dialog = document.createElement('div')
+    dialog.dataset.slot = 'dialog-content'
+    await act(async () => { document.body.append(dialog) }); await pass(200)
+    await act(async () => { dialog.remove() }); await pass(200)
+    expect(await tapped()).toBe(0)
+    let heard = 0
+    fireEvent.click(button('Say it'))
+    for (let i = 0; i < 12; i++) {
+      const n = at.hear.calls
+      if (i === 4) { await answers({ why: 'busy' }); fireEvent.click(button('District 1')) } else { await speak('x'); heard++ }
+      await pass(1_000)
+      if (at.hear.calls === n) break
+    }
+    expect(heard).toBe(6)
+  })
+  it('⛔ hidden while it searches: the answer is not spoken', async () => {
+    await press()
+    fireEvent.click(button('Say it'))
+    let come: (r: unknown) => void = () => {}
+    vi.stubGlobal('fetch', () => new Promise((r) => { come = r }))
     await answers({ words: 'x' })
-    await pass(0)
-    expect(said()).toBe('Nothing yet for Rentals, District 1.')
-    expect(played.at(-1)).toBe(MASCOT_CLIPS.en!.none)
+    const n = played.length
+    Object.defineProperty(document, 'hidden', { configurable: true, value: true })
+    await act(async () => { come(Response.json(home)) }); await pass(0)
+    Object.defineProperty(document, 'hidden', { configurable: true, value: false })
+    await pass(3_000)
+    expect(played).toHaveLength(n)
+    expect(at.hear.calls).toBe(1)
+    expect(button('Say it')).toBeTruthy()
+  })
+  it('while it listens for an answer the question and its quick answers stay; one tapped closes the microphone', async () => {
+    reply = home
+    await press()
+    fireEvent.click(button('Say it'))
+    await speak('x'); await pass(300)
+    act(() => at.hear.on!.listening())
+    expect(said()).toBe("I'm listening…")
+    expect(bubble()?.textContent).toContain('Which area?')
+    fireEvent.click(button('Go Vap'))
+    expect(at.hear.cancelled).toBe(1)
+    await pass(3_000)
+    expect(asked.at(-1)!.body.pick).toBe('district=go-vap')
+    expect(at.hear.calls).toBe(2)
+  })
+  it('not understood: the question stands; one who speaks hears it again, one who types reads it', async () => {
+    reply = home
+    await press()
+    fireEvent.click(button('Say it'))
+    await speak('x'); await pass(300)
+    reply = { href: null, talk }
+    await speak('hm hm')
+    expect(said()).toBe("I didn't understand that. Say it again, or type. Which area?")
+    expect(played.at(-1)).toBe(clip('ask-area'))
+    await pass(300)
+    expect(at.hear.calls).toBe(3)
     expect(at.push).toHaveBeenCalledTimes(1)
-    fireEvent.click(button('See Rentals'))
-    expect(at.push).toHaveBeenLastCalledWith('/?category=rentals')
-    expect(said()).toBe('Here is what I found for Rentals.')
+  })
+  it('nothing there: said so, and what to let go of is offered, not done', async () => {
+    reply = { ...home, total: 0, ask: { line: 'ask-wider', options: [{ pick: 'wide=area', en: 'Any area', vi: 'Khu vực nào cũng được' }] } }
+    await press()
+    fireEvent.click(button('Say it'))
+    await speak('x')
+    expect(said()).toBe('Nothing yet for Rentals. Shall I look wider?')
+    expect(played.slice(1)).toEqual([clip('none'), clip('ask-wider')])
+    expect(screen.queryByRole('button', { name: "Doesn't matter" })).toBeNull()
+    reply = done
+    fireEvent.click(button('Any area'))
+    await pass(0)
+    expect(asked.at(-1)!.body.pick).toBe('wide=area')
+  })
+  it('nothing there and nothing wider: the three shelves again, each a new conversation', async () => {
+    reply = { ...home, total: 0, ask: null }
+    await press()
+    fireEvent.click(button('Say it'))
+    await speak('guitar')
+    expect(said()).toBe('Nothing yet for Rentals.')
+    for (const name of ['Products', 'Rentals', 'Services', 'Say it']) expect(button(name)).toBeTruthy()
+    fireEvent.click(button('Services'))
+    await pass(0)
+    expect(asked.at(-1)!.body).toEqual({ talk: {}, pick: 'category=services', lang: 'en' })
   })
   it.each([
     [{ why: 'denied' }, 'The microphone is off for this site. You can type instead.'], [{ why: 'busy' }, "I can't listen right now. You can type instead."],
     [{ why: 'unheard' }, "I didn't hear anything. Say it again, or type."], [{ why: 'unsupported' }, "I can't use a microphone here. You can type instead."],
-  ])('not heard (%o): one line, and both ways on', async (h, line) => {
+  ])('not heard (%o): one line, and every other way on', async (h, line) => {
     await press()
     fireEvent.click(button('Say it'))
     await answers(h)
     expect(said()).toBe(line)
-    expect(button('Say it')).toBeTruthy()
-    expect(button('Type instead')).toBeTruthy()
+    for (const name of ['Say it', 'Type instead', 'Products']) expect(button(name)).toBeTruthy()
     expect(at.push).not.toHaveBeenCalled()
   })
-  it('nothing to search for in it, no answer from the rules, an address that is not the site\'s own', async () => {
-    reply = { href: null }
+  it('no answer from the rules: first the words as they are, in a conversation the question stands; an address that is not the site\'s own', async () => {
+    reply = { href: null, talk: {} }
     await press()
     fireEvent.click(button('Say it'))
-    await answers({ words: 'hello' })
-    await pass(0)
+    await speak('hello')
     expect(said()).toBe("I didn't understand that. Say it again, or type.")
     reply = new Error('offline')
-    fireEvent.click(button('Say it'))
-    await answers({ words: 'sofa' })
+    fireEvent.click(button('Products'))
     await pass(0)
-    expect(at.push).toHaveBeenLastCalledWith('/?q=sofa')
-    expect(said()).toBe('Search results')
-    at.push.mockClear()
-    reply = { ...home, href: '//evil.example/x' }
-    fireEvent.click(button('Search again'))
+    expect(at.push).toHaveBeenLastCalledWith('/?type=sell')
+    expect(said()).toBe('Search results') // ⛔ not counted: no "found"
+    fireEvent.click(button("That's all")); fireEvent.click(button('Ask eno AI')); fireEvent.click(button('Search'))
     fireEvent.click(button('Say it'))
-    await answers({ words: 'sofa' })
+    await speak('sofa')
+    expect(at.push).toHaveBeenLastCalledWith('/?q=sofa')
+    reply = home
+    fireEvent.click(button('Say it'))
+    await speak('rent')
+    at.push.mockClear()
+    reply = new Error('offline')
+    fireEvent.click(button('District 1'))
+    await pass(0)
+    expect(said()).toBe('That did not go through. Please try again. Which area?')
+    reply = { ...home, href: '//evil.example/x' }
+    fireEvent.click(button('District 1'))
     await pass(0)
     expect(at.push).not.toHaveBeenCalled()
-    expect(said()).toBe("I didn't understand that. Say it again, or type.")
-  })
-  it('a shelf by a tap; "Type instead" opens the text search, and its sentence comes back here', async () => {
-    reply = home
-    await press()
-    fireEvent.click(button('Products'))
-    expect(at.push).toHaveBeenLastCalledWith('/?type=sell')
-    expect(said()).toBe('I searched for Products.') // ⛔ not counted: no "found"
-    fireEvent.click(button('Search again'))
-    const field = document.createElement('input')
-    field.id = 'header-search-input'
-    field.getClientRects = () => [new DOMRect(0, 0, 10, 10)] as unknown as DOMRectList
-    document.body.append(field)
-    fireEvent.click(button('Type instead'))
-    expect(document.activeElement).toBe(field)
-    expect(document.querySelector('[data-mascot-bubble]')).toBeNull()
-    await act(async () => { expect(giveTyped('rooms in district 1')).toBe(true) })
-    await pass(0)
-    expect(asked.at(-1)!.body.text).toBe('rooms in district 1')
-    expect(said()).toBe('Here is what I found for Rentals, District 1.')
-    expect(giveTyped('again')).toBe(false) // one sentence; the next search is the person's own
   })
   it('⛔ a word eno.vn may not say is not echoed, while it searches nor when the rules do not answer', async () => {
     await press()
@@ -379,14 +589,6 @@ describe('"Search" in its bubble: the bird asks, hears and searches (mascot-sear
     await pass(0)
     expect(said()).toBe('Search results')
     expect(at.push).toHaveBeenCalledWith('/?q=visa+extension') // the search is still the person's own
-  })
-  it('nothing there and nothing wider: the three shelves again', async () => {
-    reply = { ...home, total: 0 }
-    await press()
-    fireEvent.click(button('Say it'))
-    await answers({ words: 'guitar' })
-    await pass(0)
-    for (const name of ['Products', 'Rentals', 'Services', 'Search again']) expect(button(name)).toBeTruthy()
   })
   it('the second half of a double tap on "Say it" stops nothing; a press later does', async () => {
     await press()
@@ -413,18 +615,14 @@ describe('"Search" in its bubble: the bird asks, hears and searches (mascot-sear
   })
   it('⛔ another language: what the person said, and a price, are shown but never given to the translator', async () => {
     at.lang = 'ko'
-    reply = { ...home, said: [...home.said, { en: '“my secret”', vi: '“my secret”' }, { en: 'up to 10,000,000 đ', vi: 'đến 10.000.000 đ' }, { en: '4,000,000 đ to 6,000,000 đ', vi: 'từ 4.000.000 đ đến 6.000.000 đ' }, { en: '2 bedrooms', vi: '2 phòng ngủ' }] }
+    reply = { ...home, total: 9, said: [...home.said, { en: '“my secret”', vi: '“my secret”' }, { en: 'up to 10,000,000 đ', vi: 'đến 10.000.000 đ' }, { en: '4,000,000 đ to 6,000,000 đ', vi: 'từ 4.000.000 đ đến 6.000.000 đ' }, { en: '2 bedrooms', vi: '2 phòng ngủ' }],
+      ask: { line: 'ask-month', options: [{ pick: 'price=-5000000', en: 'Under 5M', vi: 'Dưới 5 tr', max: 5_000_000 }, { pick: 'price=20000000-', en: 'Over 20M', vi: 'Trên 20 tr', min: 20_000_000 }] } }
     await press()
     fireEvent.click(button('Say it'))
-    await answers({ words: 'my secret' })
-    await pass(0)
-    expect(said()).toBe('Here is what I found for Rentals, District 1, “my secret”, up to 10,000,000 đ, 4,000,000 đ – 6,000,000 đ, 2 bedrooms.')
-    reply = new Error('offline') // the words as they are, in the plain search
-    fireEvent.click(button('Search again')); fireEvent.click(button('Say it'))
-    await answers({ words: 'my secret' })
-    await pass(0)
-    expect(said()).toBe('Search results')
-    expect([...at.tr].filter((s) => /secret|000/.test(s))).toEqual([])
+    await speak('my secret')
+    expect(said()).toBe('9 found: Rentals, “my secret”, up to 10,000,000 đ, 4,000,000 đ – 6,000,000 đ, 2 bedrooms What is your budget a month?')
+    expect(bubble()?.querySelector('[data-mascot-options]')?.textContent).toMatch(/^≤ 500만.*≥ 2,?000만/)
+    expect([...at.tr].filter((s) => /secret|000|\dM/.test(s))).toEqual([])
   })
   it('⛔ the microphone closes with the bubble, the bird, a dialog, another page and a sign-in', async () => {
     const view = await press()
@@ -448,12 +646,30 @@ describe('"Search" in its bubble: the bird asks, hears and searches (mascot-sear
     at.user = { id: 'me' }
     view.rerender(<MascotHelper />)
     expect(at.hear.cancelled).toBe(1)
-    expect(document.querySelector('[data-mascot-bubble=search]')).toBeNull()
+    expect(bubble()).toBeNull()
     at.user = null
     view.rerender(<MascotHelper />)
     fireEvent.click(button('Ask eno AI')); fireEvent.click(button('Search')); listening()
     fireEvent.click(button('Close the helper'))
     expect(at.hear.cancelled).toBe(1)
+  })
+  it('⛔ its own way to the results does not end it; the person\'s own way to another page does', async () => {
+    reply = home
+    at.path = '/en/about'
+    const view = await press(true)
+    fireEvent.click(button('Say it'))
+    await speak('rent')
+    await ends(); await ends(); await pass(300)
+    expect(at.hear.calls).toBe(2)
+    at.path = '/en' // the results, slow to arrive
+    view.rerender(<MascotHelper />)
+    await pass(0)
+    expect(at.hear.cancelled).toBe(0)
+    await speak('district 1')
+    at.path = '/en/listings/1'
+    view.rerender(<MascotHelper />)
+    await ends(); await pass(3_000)
+    expect(at.hear.calls).toBe(2)
   })
   it('it goes by itself, never while it listens; over a half-written message it says "later"', async () => {
     await press()
@@ -466,7 +682,7 @@ describe('"Search" in its bubble: the bird asks, hears and searches (mascot-sear
     await answers({ why: 'unheard' })
     ;(document.activeElement as HTMLElement).blur()
     await pass(21_000)
-    expect(document.querySelector('[data-mascot-bubble=search]')).toBeNull()
+    expect(bubble()).toBeNull()
     const main = document.createElement('main')
     main.innerHTML = '<textarea></textarea>'
     document.body.append(main)
@@ -475,18 +691,39 @@ describe('"Search" in its bubble: the bird asks, hears and searches (mascot-sear
     fireEvent.click(button('Search'))
     expect(said()).toBe("I can help once you're done here.")
   })
-  it('in Vietnamese the question is the clip\'s words; a language without clips asks in writing', async () => {
-    at.lang = 'vi'
-    await arrive()
-    fireEvent.click(button('Hỏi eno AI'))
-    fireEvent.click(button('Tìm kiếm'))
-    expect(said()).toBe(SPOKEN_LINES.vi.search)
-    fireEvent.click(button('Ẩn lời nhắn này'))
-    cleanup()
+  it('every line on screen is its clip\'s words, English and Vietnamese; a language without clips asks in writing and then listens', async () => {
+    const lines = ['ask-what', 'ask-kind', 'ask-service', 'ask-area', 'ask-month', 'ask-budget', 'ask-rooms', 'ask-condition', 'ask-period', 'ask-wider', 'look', 'bye'] as const
+    for (const lang of ['en', 'vi'] as const) {
+      at.lang = lang
+      reply = { ...home, ask: { line: 'ask-area', options: area.options } }
+      vi.stubGlobal('fetch', async () => Response.json(reply))
+      await arrive()
+      fireEvent.click(button(lang === 'vi' ? 'Hỏi eno AI' : 'Ask eno AI')); fireEvent.click(button(lang === 'vi' ? 'Tìm kiếm' : 'Search'))
+      expect(said()).toBe(SPOKEN_LINES[lang].search)
+      for (const line of lines.slice(0, 10)) {
+        reply = { ...home, ask: { line, options: area.options } }
+        fireEvent.click(screen.queryByRole('button', { name: /^(Rentals|Thuê)$/ }) ?? button(lang === 'vi' ? 'Quận 1' : 'District 1'))
+        await pass(0)
+        expect(said()).toContain(SPOKEN_LINES[lang][line])
+      }
+      reply = done
+      fireEvent.click(button(lang === 'vi' ? 'Quận 1' : 'District 1')); await pass(0)
+      expect(said()).toContain(SPOKEN_LINES[lang].look)
+      fireEvent.click(button(lang === 'vi' ? 'Vậy là đủ' : "That's all"))
+      expect(said()).toBe(SPOKEN_LINES[lang].bye)
+      cleanup()
+    }
     at.lang = 'km'
+    reply = home
     await press()
     expect(played).toEqual([])
     expect(said()).toBe(words.search)
+    fireEvent.click(button('Say it'))
+    await speak('x')
+    await pass(1_000)
+    expect(at.hear.calls).toBe(1)
+    await pass(300)
+    expect(at.hear.calls).toBe(2)
   })
 })
 

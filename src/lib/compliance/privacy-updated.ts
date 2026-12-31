@@ -417,4 +417,6 @@ export const PRIVACY_TEXT_PUBLISHED: string = '2026-12-31'
 // 2026-12-31: the browser's own AI assistant — dated above. Retaken here.
 // 2026-12-31 again (planned, the same deploy day): "Say it", one spoken answer of a visitor without an account, heard by our own server
 // alone (owner: the mascot searches for a signed-out person). ⛔ Deployed on a later Vietnamese day, re-date both. Retaken here.
-export const PRIVACY_TEXT_FINGERPRINT = '10eb343f6aad7bbc'
+// The same, before any deploy: the answers of one conversation, the microphone opening again by itself after the bird's question
+// (owner: "it doesn't ask follow up questions"). Retaken here.
+export const PRIVACY_TEXT_FINGERPRINT = '4383a2a5a7cb7fe4'

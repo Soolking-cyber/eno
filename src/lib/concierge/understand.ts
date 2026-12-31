@@ -31,7 +31,7 @@ export type Said = { en: string; vi: string }
 export type SearchView = { href: string; said: Said[] }
 
 /** What the rules read, before it is an address. */
-type Reading = {
+export type Reading = {
   category: string
   subcategory: string
   /** Catalog keys and values (types.ts ConciergeAction.filters). */
@@ -79,7 +79,7 @@ const EN_NUMBER: Record<string, number> = {
   sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
 }
 const VI_NUMBER: Record<string, number> = { một: 1, mốt: 1, hai: 2, ba: 3, bốn: 4, tư: 4, năm: 5, lăm: 5, sáu: 6, bảy: 7, bẩy: 7, tám: 8, chín: 9 }
-function sayNumber(words: string): number | null {
+export function sayNumber(words: string): number | null {
   let total = 0
   const said = words.toLowerCase().normalize('NFC').split(/[\s-]+/).filter(Boolean)
   for (const w of said) {
@@ -98,7 +98,7 @@ const SPOKEN_DISTRICT = new RegExp(`(^|${EDGE})(quận|district)\\s+(mười m�
 const HALF = new RegExp(`(^|${EDGE})(?:(?:(\\d+|${EN_RUN}) and )?(?:a )?half (?:a )?)(million|billion)`, 'giu')
 const TENTHS = new RegExp(`(?<![\\d.,])(\\d+)\\s*(triệu|trieu|tr|tỷ|tỉ|ty)(?:(\\d{1,3})(?![\\p{L}\\p{N}])|\\s+(\\d{1,3}|${Object.keys(VI_NUMBER).join('|')})(?=\\s*(?:$|[,;/]|(?:một |mỗi |1 )?tháng|trở|đổ|quận|ở |tại )))`, 'giu')
 /** "mười lăm triệu" → "15 triệu", "two bedrooms" → "2 bedrooms", "quận bảy" → "quận 7": ears write numbers either way. */
-const digits = (s: string) => s
+export const digits = (s: string) => s
   .replace(HALF, (all, edge: string, n: string | undefined, unit: string) => { const v = n ? Number(n) || sayNumber(n) : 0; return v === null ? all : `${edge}${v + 0.5} ${unit}` })
   .replace(SPOKEN_DISTRICT, (all, edge: string, word: string, n: string) => { const v = /^nhất$/iu.test(n) ? 1 : sayNumber(n); return v ? `${edge}${word} ${v}` : all })
   .replace(SPOKEN_AMOUNT, (all, edge: string, n: string) => { const v = sayNumber(n); return v ? `${edge}${v}` : all })
@@ -117,7 +117,7 @@ const AMOUNT = `${NUM}\\s*${UNIT}(?![\\p{L}\\p{M}\\p{N}])`
 const at = (body: string) => new RegExp(`(^|${EDGE})(?:${body})`, 'giu')
 /** Bounds said in ways agent-search-intent.ts leaves alone, in the words it reads. Each needs an amount with its unit right after. */
 const BOUNDS: [RegExp, string][] = [
-  [at(`(?:no|not) more than|less than|cheaper than|up to|at most|maximum(?: of)?|within|(?:my |the )?budget(?: is| of)?(?: about| around)?|tối đa|toi da|không quá|khong qua|rẻ hơn|re hon|thấp hơn|ngân sách|(?:giá )?dưới`) , '$1under '],
+  [at(`(?:nothing|no|not|never) (?:over|above|more than)|không (?:trên|hơn|vượt(?: quá)?)|khong (?:tren|hon)|less than|cheaper than|up to|at most|maximum(?: of)?|within|(?:my |the )?budget(?: is| of)?(?: about| around)?|tối đa|toi da|không quá|khong qua|rẻ hơn|re hon|thấp hơn|ngân sách|(?:giá )?dưới`) , '$1under '],
   [at('more than|at least|minimum(?: of)?|starting (?:at|from)|tối thiểu|toi thieu|ít nhất|it nhat|cao hơn|(?:giá )?trên'), '$1over '],
 ]
 const AFTER_IT = new RegExp(`(${AMOUNT})\\s+(or less|or under|or below|max|maximum|trở xuống|tro xuong|đổ lại|do lai|or more|or above|trở lên|tro len)(?![\\p{L}\\p{M}])`, 'giu')
@@ -269,7 +269,7 @@ const ASKING_AT_ENDS = new Set('cho có một cái chiếc con người em anh c
 /** English asking words that are also Vietnamese ones without their marks: a place's syllable ("Hội An", "Can Gio") or, beside marks, any word. */
 const ALSO_VIETNAMESE = new Set('an can do to the so me on or is by hi la'.split(' '))
 const OF_A_PLACE = /\b(?:hoi|nghe|long|tan|binh|di|thuan) an\b|\ban (?:phu|khanh|giang|dong|hoi|thoi|binh|nhon|lac)\b|\bcan (?:tho|gio|giuoc|ho)\b/i
-function searchWords(text: string): string {
+export function searchWords(text: string): string {
   const vietnamese = plain(text) !== text || OF_A_PLACE.test(text)
   const all = text.normalize('NFC').replace(/(^|\s)(?:dịch vụ|dich vu)(?=\s|$)/giu, ' ').replace(/['’]/g, '').replace(/[^\p{L}\p{M}\p{N}.+-]+/gu, ' ').split(/\s+/)
     .map((w) => w.replace(/^[.+-]+|[.-]+$/g, '')).filter((w) => w && (!ASKING.has(w.toLowerCase()) || (vietnamese && ALSO_VIETNAMESE.has(w.toLowerCase()))))
@@ -382,7 +382,7 @@ const BUYING_FROM = 300_000_000
  * ("without furniture in district 7 under 10 million"). First the smallest piece: the one quality.
  */
 const NOT_SO = new RegExp(`(^|${EDGE})(?:(?:not|non|semi|partly|partially|part)[\\s-]*(?:too |so |very |fully )?(?:furnished|native(?: speakers?)?|cheap|expensive|new|used)|(?:không|chưa)(?: có| cần| quá)? (?:nội thất|rẻ|đắt|mới|bản ngữ))(?![\\p{L}\\p{M}])`, 'giu')
-const NOT_WANTED = new RegExp(`(^|${EDGE})((?:but )?(?:(?:i |we )?(?:don'?t|do not|does not|doesn'?t) (?:want|need|like)|not(?! (?:more|less|over|under|above|below|sure|only|far|too)(?![\\p{L}]))|no(?= [\\p{L}])(?! (?:more|less)(?![\\p{L}]))|without|except(?: for)?|excluding|other than|instead of|rather than|outside(?: of)?|(?:anywhere|everywhere|anything) but|(?:tôi |mình )?không (?:muốn|phải|cần|thích|thuê|mua|ở|có)|khong (?:muon|can|co)|ngoại trừ|trừ|ngoài(?= (?:quận|q\\.?\\s?\\d))|đừng))(?![\\p{L}\\p{M}])`, 'iu')
+const NOT_WANTED = new RegExp(`(^|${EDGE})((?:but )?(?:(?:i |we )?(?:don'?t|do not|does not|doesn'?t) (?:want|need|like)|not(?! (?:more|less|over|under|above|below|sure|only|far|too)(?![\\p{L}]))|no(?= [\\p{L}])(?! (?:more|less)(?![\\p{L}]))|without|except(?: for)?|excluding|other than|instead of|rather than|outside(?: of)?(?! (?:space|area|kitchen|toilet|bathroom|shower|terrace|patio|balcony|seating|seats?|parking|yard|garden|furniture|sofa|lights?|lighting|camera|tables?|chairs?|bench|unit|grill|stairs|doors?|play|toys?)(?![\\p{L}]))|(?:anywhere|everywhere|anything) but|(?:tôi |mình )?không (?:muốn|phải|cần|thích|thuê|mua|ở|có)|khong (?:muon|can|co)|ngoại trừ|trừ|ngoài(?= (?:quận|q\\.?\\s?\\d))|đừng))(?![\\p{L}\\p{M}])`, 'iu')
 /** Where the clause of what is not wanted ends, whatever it was about. */
 const CLAUSE_END = /$|[,;]|\.\s| but | nhưng | mà | chỉ |(?: i| we) (?:want|need)| (?:tôi|mình) (?:muốn|cần)/iu
 /** What a sentence says next: a price, rooms, a place or another thing it should have. */
@@ -393,6 +393,10 @@ const NO_DISTRICTS = /^(?:\s(?:to|live|living|stay|staying|be|being|rent|sống|
 /** Something that may be missing: only that thing goes. ⛔ Every other way of saying no lets go of ALL of its clause, a price too: a search that
  *  is too wide is honest, one for what was refused is not. */
 const MAY_LACK = /(?:without|no|không (?:cần|có)|khong (?:can|co))$/iu
+/** …but no homes there at all ("no apartments in district 1", "không cần phòng ở quận 7"): the place is refused with them. */
+const NO_HOMES_THERE = /^\s(?:more\s)?(?:apartments?|flats?|condos?|rooms?|houses?|homes?|studios?|villas?|places?|căn hộ|chung cư|nhà|phòng|phòng trọ|nhà trọ)\s(?:(?:in|at|near|around|under|below|over|ở|tại|gần|dưới|trên)\s|(?:quận|quan|district|[dq])\.?\s?\d)/iu
+/** "no deposit apartment": what stands after the missing thing is what is wanted. */
+const THE_HOME = /\s(?:apartments?|flats?|condos?|rooms?|houses?|studios?|motorbikes?|căn hộ|chung cư|phòng trọ|nhà nguyên căn)(?![\p{L}\p{M}])/iu
 /** The missing thing itself, its number included ("không cần 2 phòng ngủ"); a place is none. */
 const ITS_THING = /^\s(?!(?:in|near|around|at|ở|tại|gần)\s)(?:\d+\s)?\S+/iu
 const DEPOSIT = new RegExp(`(^|${EDGE})(?:(?:with |a )*${NUM}\\s*${UNIT}\\s+(?:deposit|tiền cọc|đặt cọc|cọc)|(?:deposit(?: of)?|tiền cọc|đặt cọc|cọc)\\s+${NUM}\\s*${UNIT})(?![\\p{L}\\p{M}])`, 'giu')
@@ -403,20 +407,21 @@ const DELIVERED = /(^|\s)(?:(?:with )?free (?:delivery|shipping|wifi|parking)|mi
 const LEFT_OVER = new RegExp(`(^|${EDGE})(?:(?:under|over|from|to|about|around|dưới|trên|từ|đến|khoảng)\\s+)?(?:[$€]\\s?${NUM}|${NUM}\\s*(?:usd|\\$|€|euros?|dollars?|đô(?: la)?|triệu|trieu|tr|millions?|mil|tỷ|tỉ|billions?|nghìn|ngàn|thousand)|millions?|triệu)(?![\\p{L}\\p{M}\\p{N}])`, 'giu')
 function wanted(sentence: string): string {
   // "don't want to pay more than 10 million" is a budget.
-  let s = sentence.replace(/(?:(?:don'?t|do not|doesn'?t) want to|can'?t|cannot|not) (?:pay|spend) (?:more than|over)(?= )|không (?:muốn |thể )?(?:trả|chi) (?:quá|hơn|trên)(?= )/giu, 'under')
+  let s = sentence.replace(/(?:(?:don'?t|do not|doesn'?t) want to|can'?t|cannot|not) (?:pay|spend) (?:more than|over)(?= )|without (?:paying|spending|going) (?:more than|over|above)(?= )|không (?:muốn |thể )?(?:trả|chi) (?:quá|hơn|trên)(?= )/giu, 'under')
   s = [NOT_SO, DEPOSIT, SOME_BEDROOMS, DELIVERED].reduce((t, p) => t.replace(p, '$1 '), s)
   for (let m = NOT_WANTED.exec(s); m; m = NOT_WANTED.exec(s)) {
     const rest = s.slice(m.index + m[0].length), end = rest.search(CLAUSE_END), clause = rest.slice(0, end)
     const districts = NO_DISTRICTS.exec(rest)?.[0].length
-    const own = MAY_LACK.test(m[2]) ? ITS_THING.exec(clause)?.[0].length : undefined
-    const next = own === undefined ? -1 : clause.slice(own).search(NEXT_THING)
+    const own = MAY_LACK.test(m[2]) && !NO_HOMES_THERE.test(clause) ? ITS_THING.exec(clause)?.[0].length : undefined
+    const after = own === undefined ? '' : clause.slice(own), home = /no$/i.test(m[2]) ? after.search(THE_HOME) : -1, thing = after.search(NEXT_THING)
+    const next = home < 0 ? thing : thing < 0 ? home : Math.min(home, thing)
     s = `${s.slice(0, m.index + m[1].length)} ${rest.slice(districts ?? (next < 0 ? end : own! + next))}`
   }
   return s.replace(/\s+/g, ' ').replace(/^[\s,;.]+/, '').trim()
 }
 
 /** `names`: the site's own strings in the reader's language, English → theirs (ui-dict.server.ts). */
-function read(sentence: string, names: Readonly<Record<string, string>>): Reading {
+export function read(sentence: string, names: Readonly<Record<string, string>>): Reading {
   const filters: Record<string, string> = {}
   let category = ''
   let subcategory = ''
@@ -524,9 +529,9 @@ function read(sentence: string, names: Readonly<Record<string, string>>): Readin
 /* ─── the address, and what it says ───────────────────────────────────────────────────────────── */
 
 const NOWHERE = { href: '/', kind: 'other', category: null, subcategory: null, filters: {}, search: '', total: null, cards: [], summary: '' } as const
-const TOP = ['type', 'district', 'province', 'priceMin', 'priceMax', 'sort'] as const
+const TOP = ['type', 'district', 'province', 'priceMin', 'priceMax', 'sort', 'condition'] as const
 
-function viewOf(r: Reading, lang: string): SearchView | null {
+export function viewOf(r: Reading, lang: string): SearchView | null {
   let q: URLSearchParams
   if (r.category) {
     const a = resolveAction(
@@ -568,6 +573,8 @@ function sayView(s: ExplorerUrlState): Said[] {
     const o = f.options.find((x) => x.value === value)
     if (o) add(key === 'furnishing' ? 'fully furnished' : o.label, key === 'furnishing' ? 'đầy đủ nội thất' : o.labelVi)
   }
+  if (s.condition === 'new') add('New', 'Mới')
+  else if (s.condition === 'used') add('Used', 'Đã sử dụng')
   const district = DISTRICTS.find((x) => x.slug === s.district && x.slug !== 'all')
   if (district) add(district.nameEn.replace(/ \(.*\)$/, ''), district.name.replace(/ \(.*\)$/, ''))
   const province = VN_PROVINCES.find((p) => p.code === s.province)

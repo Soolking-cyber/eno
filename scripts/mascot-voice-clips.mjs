@@ -64,7 +64,16 @@ const all = Object.entries(SPOKEN_LINES).flatMap(([lang, lines]) => Object.entri
 const due = all.filter((c) => !existsSync(c.file) || old?.voice !== MASCOT_VOICE.soniox || old.lines?.[c.lang]?.[c.line] !== c.text)
 if (due.length) await open()
 // Every clip made first, then all written: a run that fails part-way leaves the old set whole.
-for (const { file, mp3 } of await inThrees(due.map((c) => async () => ({ file: c.file, mp3: await speak(`${c.line}-${c.lang}`, c.lang, MASCOT_VOICE.soniox, c.text) })))) put(file, mp3)
+/** Soniox allows an account so many a minute: the one refused for that waits for the next. */
+async function patient(c, tries = 5) {
+  try { return await speak(`${c.line}-${c.lang}`, c.lang, MASCOT_VOICE.soniox, c.text) } catch (e) {
+    if (!tries || !/ 429 /.test(e.message)) throw e
+    await new Promise((r) => setTimeout(r, 20_000))
+    if (ws.readyState !== WebSocket.OPEN) await open()
+    return patient(c, tries - 1)
+  }
+}
+for (const { file, mp3 } of await inThrees(due.map((c) => async () => ({ file: c.file, mp3: await patient(c) })))) put(file, mp3)
 const stamped = Object.entries(SPOKEN_LINES).map(([lang, lines]) => {
   const urls = Object.keys(lines).map((line) => {
     const name = `${line}-${lang}.mp3`

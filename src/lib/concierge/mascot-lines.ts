@@ -7,9 +7,11 @@
  * choice (cookie-consent.tsx). ⛔ No sign-in offer while the card is up.
  */
 /** `search`: its question after "Search", and `found` / `none` its answer (mascot-search.tsx); never due by themselves, nor counted as said. */
-export type MascotLine = 'welcome' | 'cookies' | 'sign-in' | 'tap' | 'search' | 'found' | 'none'
+export type MascotLine = 'welcome' | 'cookies' | 'sign-in' | 'tap' | 'search' | 'found' | 'none' | AskLine
+/** The conversation after a search (converse.ts): its questions, and its last words. */
+export type AskLine = 'ask-what' | 'ask-kind' | 'ask-service' | 'ask-area' | 'ask-month' | 'ask-budget' | 'ask-rooms' | 'ask-condition' | 'ask-period' | 'ask-wider' | 'look' | 'bye'
 /** What the bubble can show. `later` answers a tap where help would cost what is being typed (client.ts isFormPath, `mayLeave`): never unprompted, no clip. */
-export type BubbleLine = Exclude<MascotLine, 'found' | 'none'> | 'later'
+export type BubbleLine = Exclude<MascotLine, 'found' | 'none' | AskLine> | 'later'
 
 /** Pages that already are the sign-in: an offer to sign in there says nothing. */
 const SIGN_IN_PAGES = /^\/(?:signin|auth|onboard|oauth)(?:\/|$)/
@@ -26,7 +28,7 @@ export function dueLine({ cookieCard, signedIn, path, filling, said }: {
   filling: boolean
   /** What this visit has already heard. */
   said: readonly MascotLine[]
-}): Exclude<MascotLine, 'search' | 'found' | 'none'> | null {
+}): Exclude<MascotLine, 'search' | 'found' | 'none' | AskLine> | null {
   const next = <L extends MascotLine>(line: L) => (said.includes(line) ? null : line)
   // ⛔ Only to a visitor who never answered: "they stay off unless you allow them" is untrue over an earlier yes.
   if (cookieCard) return cookieCard === 'first' ? next('cookies') : null
