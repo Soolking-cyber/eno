@@ -2,13 +2,15 @@
 #
 # ⚠️ THE MODELS ARE BAKED IN, NOT DOWNLOADED AT BOOT (mt-server's rule): a request path must not
 # depend on the box's egress to GitHub or Hugging Face. fetch_models.py pins every file by SHA-256.
-FROM python:3.12-slim AS models
+# Python 3.13: the last one with wheels of onnxruntime 1.23.2 and onnx 1.19.1. Newer ones write other int8 graphs, which fetch_models.py
+# refuses until the voice they make has been listened to.
+FROM python:3.13-slim AS models
 # onnx + onnxruntime only quantize here: the Vietnamese graphs leave this stage as int8 (fetch_models.py zerotts()).
 RUN pip install --no-cache-dir "huggingface_hub==2.3.0" "onnxruntime==1.23.2" "onnx==1.19.1" "numpy==2.5.4"
 COPY fetch_models.py /build/fetch_models.py
 RUN python -I /build/fetch_models.py
 
-FROM python:3.12-slim
+FROM python:3.13-slim
 # ⚠️ PINNED — the versions measured working: ptts on 2026-10-26 (English), ZeroTTS on 2026-10-29 (Vietnamese).
 # zerotts 0.1.5 is installed --no-deps from the exact wheel read before use (2026-10-29: numpy, onnxruntime, tokenizers,
 # scipy, soundfile — no network at run time, no pickle), checked by its SHA-256. sherpa-onnx (Parakeet, /stt) left the

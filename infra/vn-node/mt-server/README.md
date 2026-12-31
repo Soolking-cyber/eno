@@ -13,7 +13,7 @@ before changing anything here, and never swap in a non-commercial model.
 cd /opt/eno/app/infra/vn-node/mt-server
 docker build -t eno-mt:local .            # ~10 min: downloads + converts m2m100_418M
 # the model is already in the running image: take it from there, about a minute, same weights
-# docker pull python:3.12-slim && docker tag eno-mt:local eno-mt:prev
+# docker pull python:3.15-slim && docker tag eno-mt:local eno-mt:prev
 # docker build --build-context convert=docker-image://eno-mt:prev -t eno-mt:next .   (no --pull: it looks for eno-mt online)
 # run eno-mt:next under another name, translate something, then: docker tag eno-mt:next eno-mt:local, docker rm -f both, and docker run both as below
 docker run -d --name eno-mt --restart unless-stopped \
