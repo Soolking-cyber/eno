@@ -20,19 +20,32 @@ const CARD = '[data-sid], [data-card-root]'
  *   · at the top of a page it picks ONE place clear of every control in its column, its floor or a little higher, and keeps it: a bird
  *     that hops at every stop is a button that moves under the finger (fab-clearance.ts has the measurement);
  *   · further down, a control that comes to rest under it has the spot: the bird fades out and takes no pointer until the page moves.
+ *   · ⛔ on a phone that place is the opening's only: once the page has moved it is never chosen again, not even back at the top, and it
+ *     ends when the bird leaves with the tab bar: it comes back standing on the bar (owner, 2027-01-02: "jumps up when scrolled up"; measured in Safari's 390x664: it came back 72 px over the bar).
+ * `left`: gone with the tab bar. `phone`: no mouse-and-desk layout.
  * `floor`: what it stands on. ⛔ Another floor is another place to look at: the cookie card leaves with no scroll and no resize, and a
  * bird that had made way over it stayed unseen on a small phone (measured on the live site, 2027-01-01).
  * ⛔ Seen or gone, never seen and dead: a keyboard that stands on it keeps it there. The focus a finger left on it does not.
  * ⛔ A card and its heart are no obstacle: on a feed there is one at nearly every stop, and the bird was gone at 10 to 29 of 30 (measured
  * 2027-01-01), when "it does not disappear on scrolling" (owner). "See all", a pager, a filter are.
  */
-export function useClearSpot(walk: RefObject<HTMLElement | null>, on: boolean, held: boolean, path: string, floor: string): { rise: number; yields: boolean } {
+export function useClearSpot(walk: RefObject<HTMLElement | null>, on: boolean, held: boolean, path: string, floor: string, phone: boolean, left: boolean): { rise: number; yields: boolean } {
   const [at, setAt] = useState({ rise: 0, yields: false, path })
   // Another page: its floor again, until that page has been looked at.
   const now = at.path === path ? at : { rise: 0, yields: false, path }
   const rise = now.rise
   /** The last thing used was the keyboard. */
   const keyed = useRef(false)
+  /** The page that has moved under a phone's bird: no place is chosen there any more. */
+  const moved = useRef<string | null>(null)
+  useEffect(() => {
+    if (moved.current !== path) moved.current = null
+    // At the top the bar has not left this page: a new page opened before its bar came back.
+    if (!phone || !left || window.scrollY < TOP_PX) return
+    // Out of sight, so its way down to the bar is never seen.
+    moved.current = path
+    setAt((p) => (p.rise === 0 ? p : { rise: 0, yields: false, path }))
+  }, [phone, left, path])
   useEffect(() => {
     if (!on) return
     let timer: ReturnType<typeof setTimeout> | undefined
@@ -55,7 +68,8 @@ export function useClearSpot(walk: RefObject<HTMLElement | null>, on: boolean, h
       const box: Box = { left: right - el.offsetWidth, right, bottom: floor, top: floor - el.offsetHeight - ABOVE_PX }
       const obstacles = pageObstacles(box, CARD).filter((o) => o.left > box.left - WIDE_PX)
       const kept = keyed.current && root.contains(document.activeElement)
-      if (window.scrollY < TOP_PX) {
+      if (phone && window.scrollY >= TOP_PX) moved.current = path
+      if (window.scrollY < TOP_PX && !(phone && moved.current === path)) {
         const lift = clearanceLift(box, obstacles, Math.min(MAX_RISE_PX, Math.max(0, most - 3)), 0)
         give(lift === null ? { rise: 0, yields: !kept } : { rise: Math.ceil(lift), yields: false })
         return
@@ -96,7 +110,7 @@ export function useClearSpot(walk: RefObject<HTMLElement | null>, on: boolean, h
       window.removeEventListener('pointerup', lift, { capture: true })
       window.removeEventListener('pointercancel', lift, { capture: true })
     }
-  }, [walk, on, held, path, rise, floor])
+  }, [walk, on, held, path, rise, floor, phone])
   // Called for, or in the middle of an answer, it is seen whatever lies under it.
   return { rise, yields: now.yields && on && !held }
 }
