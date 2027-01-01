@@ -52,6 +52,8 @@ export type GuidePromo = {
   picks?: readonly GuidePick[]
   /** A second action under the lane: a free teacher profile, or posting a listing free (any, a teaching job, a home to rent out). */
   action?: 'join' | 'post' | 'post-job' | 'post-home'
+  /** Rentals pages by district and bedrooms (rental-size-pages.ts slugs) linked under the lane, each while it has enough homes. */
+  sizes?: readonly string[]
 }
 
 type Rule = { test: RegExp; promo: GuidePromo }
@@ -197,12 +199,37 @@ const PICKS: Partial<Record<PromoTopic, readonly { test: RegExp; picks: readonly
   ],
 }
 
+/**
+ * THE PAGES BY DISTRICT AND BEDROOMS A RENTING GUIDE'S READER GOES ON TO (2027-01-02), by the English slug and its Vietnamese pair. Under the
+ * lane and not in the guide's text: a changed text drops its translations to English.
+ */
+const SIZES: Readonly<Record<string, readonly string[]>> = (() => {
+  const d1 = '1-bedroom-district-1'
+  const d2 = '1-bedroom-district-2-thao-dien'
+  const d2Two = '2-bedroom-district-2-thao-dien'
+  const shortTerm = [d1, d2]
+  const websites = [d1, d2, d2Two]
+  const fairRent = [d1]
+  const thaoDien = [d2, d2Two, '2-bedroom-district-7']
+  return {
+    'short-term-apartment-rental-ho-chi-minh-city': shortTerm,
+    'thue-can-ho-ngan-han-sai-gon-1-3-thang': shortTerm,
+    'best-apartment-rental-websites-ho-chi-minh-city': websites,
+    'trang-web-thue-can-ho-tphcm-uy-tin': websites,
+    'is-15-million-dong-a-month-a-fair-price-for-a-1-bedroom-in-district-1': fairRent,
+    'gia-thue-can-ho-1-phong-ngu-quan-1-tphcm': fairRent,
+    'apartments-for-rent-in-thao-dien-and-district-7': thaoDien,
+    'thue-can-ho-thao-dien-quan-7-gia-thue': thaoDien,
+  }
+})()
+
 /** The product or service a guide is about, or null for a guide that sells nothing (see the header). */
 export function guidePromo(slug: string): GuidePromo | null {
   for (const r of RULES) {
     if (!r.test.test(slug)) continue
     const picks = r.promo.picks ?? (r.promo.topic ? PICKS[r.promo.topic]?.find((p) => p.test.test(slug))?.picks : undefined)
-    return picks ? { ...r.promo, picks } : r.promo
+    const sizes = r.promo.topic === 'homes' && Object.hasOwn(SIZES, slug) ? SIZES[slug] : undefined
+    return picks || sizes ? { ...r.promo, ...(picks && { picks }), ...(sizes && { sizes }) } : r.promo
   }
   return null
 }

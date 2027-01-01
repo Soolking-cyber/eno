@@ -430,6 +430,7 @@ const files: Record<string, unknown> = {
   'mcp-search.json': await mcpSearch(),
   'mcp-shop-tools.json': await mcpShopTools(),
   ...await tables(),
+  'rental-size-pages.json': { closedToForeigners: (await import('../../src/lib/goplus-seller')).GOPLUS_SELLER_ID, pages: (await import('../../src/lib/rental-size-pages')).RENTAL_SIZE_PAGES },
   'rever-buildings.json': (await import('../../src/generated/rever-buildings')).REVER_BUILDINGS,
   'delete-hold-copy.json': (await import('../../src/lib/delete-hold-copy')).DELETE_HOLD_COPY,
   'mt-words.json': mtWordsData,
@@ -455,7 +456,7 @@ const CONTENT = new Set(['content-lists.json', 'guides.json', 'teach-guides.json
 /** Files that every address needs, and by group of rust/routes.toml those that its routes read. A group that is on must stand here. */
 const EVERY = ['errors.json', 'fixed-answers.json', 'guard-cases.json', 'guard.json', 'http.json', 'languages.json', 'rate-limits.json', 'sources.json']
 const GEO = ['geo-cases.json', 'geo.json']
-const SITEMAP = ['guides.json', 'teach-guides.json', 'marketplace-guides.json', 'phone-guides.json', 'tools-registry.json', 'tools-content.json', 'help-topics.json', 'regulations-change-log.json', 'landing-targets.json', 'taxonomy.json', 'listings-districts.json', 'district-words.json', 'i18n.json']
+const SITEMAP = ['guides.json', 'teach-guides.json', 'marketplace-guides.json', 'phone-guides.json', 'tools-registry.json', 'tools-content.json', 'help-topics.json', 'regulations-change-log.json', 'landing-targets.json', 'taxonomy.json', 'listings-districts.json', 'district-words.json', 'i18n.json', 'rental-size-pages.json']
 /** A sitemap that is on lists what these hold: a guide carry without a new export is then an error, not a note. */
 const LISTED = new Set(['guides.json', 'teach-guides.json', 'marketplace-guides.json', 'phone-guides.json', 'tools-registry.json', 'tools-content.json'])
 /** What a partner's listing passes before it is stored: words, photos, models, translation, the search index. */

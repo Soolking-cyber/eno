@@ -1,0 +1,15 @@
+{
+ "closedToForeigners": "1f82663d-0bf3-4da0-9adf-91b1ae6a82a8",
+ "pages": [
+  {"slug":"1-bedroom-district-1","district":"d1","bedrooms":1},
+  {"slug":"1-bedroom-district-2-thao-dien","district":"d2","bedrooms":1},
+  {"slug":"1-bedroom-district-3","district":"d3","bedrooms":1},
+  {"slug":"1-bedroom-district-4","district":"d4","bedrooms":1},
+  {"slug":"1-bedroom-binh-thanh","district":"binh-thanh","bedrooms":1},
+  {"slug":"2-bedroom-district-1","district":"d1","bedrooms":2},
+  {"slug":"2-bedroom-district-2-thao-dien","district":"d2","bedrooms":2},
+  {"slug":"2-bedroom-district-4","district":"d4","bedrooms":2},
+  {"slug":"2-bedroom-district-7","district":"d7","bedrooms":2},
+  {"slug":"2-bedroom-binh-thanh","district":"binh-thanh","bedrooms":2}
+ ]
+}

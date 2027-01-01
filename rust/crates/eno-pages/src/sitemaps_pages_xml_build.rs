@@ -9,6 +9,7 @@
 use std::collections::{HashMap, HashSet};
 use std::fmt;
 
+use eno_base::attr_match::attr_needles;
 use eno_base::district_canonical;
 use eno_base::edition::Edition;
 use eno_base::expat_guides::{expat_guide_path, marketplace_guides};
@@ -46,6 +47,9 @@ use eno_listings::iphone_18_vietnam_lowest_prices::{
 use eno_listings::model_pages::{ModelPageLang, ModelPages, model_hub_path, model_page_path};
 use eno_listings::rent_index::DistrictRow;
 use eno_listings::rental_buildings::{RENTAL_BUILDINGS, building_rent_cells};
+use eno_listings::rental_size_pages::{
+    RENTAL_SIZE_PAGES, RentalSizePage, SizeRow, has_size_median,
+};
 use eno_listings::sitemap::{
     article_folder_entries, lang_url_entries, submitted_listing_filter, urlset_xml,
 };
@@ -299,6 +303,7 @@ pub(crate) struct Data {
     pub rental_districts: Vec<String>,
     pub rental_cities: Vec<String>,
     pub rental_buildings: Vec<String>,
+    pub rental_sizes: Vec<String>,
 }
 
 pub(crate) enum LandingRows {
@@ -650,6 +655,7 @@ pub(crate) fn assemble(
         .iter()
         .chain(&data.rental_cities)
         .chain(&data.rental_buildings)
+        .chain(&data.rental_sizes)
     {
         urls.extend(others.lang(&format!("/c/rentals/{slug}"), ""));
     }
@@ -975,6 +981,44 @@ async fn read_buildings(
         .collect())
 }
 
+/// `submittedRentalSizes` for one page: at the floor, with a median.
+async fn size_page_qualifies(
+    db: &eno_db::Db,
+    rentals: &str,
+    scope: &ListingScope,
+    page: &RentalSizePage,
+    district: &ListingWhere,
+) -> Result<bool, PagesSitemapError> {
+    let mut q = places_query(
+        r#"l."price", l."priceUnit", l."currency", l."sellerId""#,
+        rentals,
+        scope,
+    );
+    q.push(" AND ");
+    push_district(&mut q, district)?;
+    q.push(r#" AND l."subcategorySlug" = 'apartment-rental' AND l."sellerId" <> "#);
+    q.push_bind(RENTAL_SIZE_PAGES.closed_to_foreigners.clone());
+    let needles = attr_needles("bedrooms", &page.bedrooms.to_string());
+    let like = |texts: &[String]| texts.iter().map(|t| format!("%{t}%")).collect::<Vec<_>>();
+    q.push(r#" AND (l."attributes" LIKE ANY("#);
+    q.push_bind(like(&needles.attributes));
+    q.push(r#") OR l."facetTokens" LIKE ANY("#);
+    q.push_bind(like(&needles.tokens));
+    q.push("))");
+    let rows: Vec<(Option<f64>, Option<String>, Option<String>, String)> =
+        q.build_query_as().fetch_all(db).await?;
+    let rows: Vec<SizeRow> = rows
+        .into_iter()
+        .map(|(price, price_unit, currency, seller_id)| SizeRow {
+            price,
+            price_unit,
+            currency,
+            seller_id,
+        })
+        .collect();
+    Ok(indexable(i64::try_from(rows.len()).unwrap_or(i64::MAX)) && has_size_median(&rows))
+}
+
 /// Every read, in the order in which a failure of the TypeScript would show.
 async fn load(
     deps: &PagesSitemapDeps<'_>,
@@ -1117,6 +1161,18 @@ async fn load(
             }
         }
         data.rental_buildings = read_buildings(db, &rentals, &places).await?;
+        for page in &RENTAL_SIZE_PAGES.pages {
+            let district = deps
+                .districts
+                .scope(None, &page.district)
+                .await
+                .map_err(source)?;
+            if let Some(district) = district
+                && size_page_qualifies(db, &rentals, &places, page, &district).await?
+            {
+                data.rental_sizes.push(page.slug.clone());
+            }
+        }
     }
     Ok(data)
 }

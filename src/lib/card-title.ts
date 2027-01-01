@@ -1,6 +1,7 @@
 import { dropStatedPay, type JobPayLabel } from './job-pay-label'
 import { isImportSeller } from './import-sellers'
 import { isHcmc } from './city-short'
+import { GOPLUS_SELLER_ID } from './goplus-seller'
 import { PROVINCES } from '@/components/marketplace/listings-explorer.constants'
 
 /**
@@ -57,15 +58,10 @@ export function isTemplateTitleSeller(sellerId: string): boolean {
 }
 
 /**
- * GoPlus's prod storefront id. It is deliberately in neither import list (import-sellers.ts: the rooms are a partner's own), but its
- * titles ARE a template ("Duplex 20 m² · An Phu Dong Ward, District 12"), so only the location tail below applies to it.
- */
-const GOPLUS_SELLER_ID = '1f82663d-0bf3-4da0-9adf-91b1ae6a82a8'
-/**
  * GOPLUS'S LOCATION TAIL (2026-11-05). The card's info line right under it already prints the area, and this tail is what the one line
  * lost its end to: "Duplex 20 m² · An Phu D…". Facebook, Airbnb and Mercari print the item in the title and the place under it.
- * ⛔ GOPLUS ONLY. Other importers' tails can hold what the info line does not ("Căn hộ 3PN — Masteri An Phu, P. Thảo Điền": a building), so
- * they keep theirs. GoPlus's template is type · ward, district, so the last segment is only ever the place.
+ * ⛔ GOPLUS ONLY (goplus-seller.ts; deliberately in neither import list: the rooms are a partner's own). Other importers' tails can hold
+ * what the info line does not ("Căn hộ 3PN — Masteri An Phu, P. Thảo Điền": a building), so they keep theirs. GoPlus's template is type · ward, district, so the last segment is only ever the place.
  */
 const GOPLUS_LOCATION_TAIL = /\s*·\s*(?:[^·,]+ (?:Ward|Commune)|(?:Phường|Xã) [^·,]+)(?:, [^·]+)?$/u
 /**

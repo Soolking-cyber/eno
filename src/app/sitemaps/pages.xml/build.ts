@@ -34,6 +34,7 @@ import { districtScopeForSlug } from '@/lib/district-slug'
 import { RENTAL_PLACES } from '@/lib/rental-places'
 import { RENTAL_CITIES } from '@/lib/rental-cities'
 import { RENTAL_BUILDINGS, buildingRentCells } from '@/lib/rental-buildings'
+import { RENTAL_SIZE_PAGES, RENTAL_SIZE_RENT_SELECT, rentalSizeRents, rentalSizeWhere } from '@/lib/rental-size-pages'
 import { districtPageRows } from '@/lib/district-page-base'
 import { provinceWhere } from '@/lib/province-match'
 import { isIndexableCount } from '@/lib/index-floor'
@@ -172,6 +173,17 @@ async function submittedRentalBuildings(rentalsId: string): Promise<string[]> {
     const homes = rows.filter((r) => r.buildingKey === b.key)
     return isIndexableCount(homes.length) && buildingRentCells(homes).length > 0
   }).map((b) => b.slug)
+}
+
+/** The rentals pages by district and bedrooms (rental-size-pages.ts) `pages.xml` submits, by the buildings' rule: the floor and a median. */
+async function submittedRentalSizes(rentalsId: string): Promise<string[]> {
+  const places = await scopedListingWhere(districtPageRows({ id: rentalsId, slug: 'rentals' }))
+  const live = await Promise.all(RENTAL_SIZE_PAGES.map(async (p) => {
+    // edition-lint-allow: `places` IS `await scopedListingWhere(...)` just above; AND-ing the page's scope onto it cannot lose the edition clause.
+    const rows = await db.listing.findMany({ where: { AND: [places, rentalSizeWhere(p, await districtScopeForSlug(p.district))] }, select: RENTAL_SIZE_RENT_SELECT })
+    return isIndexableCount(rows.length) && rentalSizeRents(rows).median !== null ? p.slug : null
+  }))
+  return live.filter((s): s is string => s !== null)
 }
 
 async function submittedRentalsDistricts(index: RentIndex, rentalsId: string): Promise<string[]> {
@@ -848,6 +860,8 @@ export async function buildPagesSitemap(opts: { rentIndex: RentIndexMode }): Pro
     for (const slug of await submittedRentalCities(rentalsId)) urls.push(...langUrlEntries(hostUrl, `/c/rentals/${slug}`))
     // The building pages (owner, 2026-12-25), under the same freeze.
     for (const slug of await submittedRentalBuildings(rentalsId)) urls.push(...langUrlEntries(hostUrl, `/c/rentals/${slug}`))
+    // The pages by district and bedrooms (2027-01-02), under the same freeze.
+    for (const slug of await submittedRentalSizes(rentalsId)) urls.push(...langUrlEntries(hostUrl, `/c/rentals/${slug}`))
   }
 
   // Seller storefronts, each at its page's own canonical (`sellerLocs`, above): the handle's

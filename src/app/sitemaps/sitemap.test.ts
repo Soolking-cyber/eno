@@ -42,6 +42,7 @@ type Row = {
   model?: string | null
   brandSlug?: string | null
   currency?: string | null
+  priceUnit?: string | null
   /** A teacher listing's own video column and its profile row — what the search verdict reads (2026-10-20). */
   video?: string | null
   teacherProfile?: { fullName: string; bio: string; videoUrl: string | null; videoOnRequest: boolean; hideFromSearch: boolean } | null
@@ -342,6 +343,7 @@ vi.mock('@/lib/listing-langs-server', () => ({
 }))
 import { LISTINGS_PER_SITEMAP, langUrlEntries, listingSitemapCount, parseListingSitemapFile, sitemapViLists } from '@/lib/sitemap'
 import { FIXED_LANG, VI_PILOT_MARKETPLACE, hasViTwin, pinnedVariant } from '@/lib/lang-pinned'
+import { GOPLUS_SELLER_ID } from '@/lib/goplus-seller'
 import { MIN_INDEXABLE_LISTINGS } from '@/lib/index-floor'
 import { canonicalDistrictSlug, isCuratedDistrict } from '@/lib/district-canonical'
 import { storefrontCanonical } from '@/lib/storefront'
@@ -1221,6 +1223,21 @@ describe('the pages child: rentals district pages that carry the rent block (D3)
     expect(rentalsLocs(xml).filter((u) => !/\/(?:d\d+|ho-chi-minh-city)$/.test(u))).toEqual([`${HOST}/c/rentals/empire-city`])
     expect(xml).toContain(`<loc>${HOST}/vi/c/rentals/empire-city</loc>`)
     expect(lastmodOf(xml, `${HOST}/c/rentals/empire-city`)).toBeUndefined()
+  })
+
+  it('submits a page by district and bedrooms at the floor with a median, without the homes for Vietnamese tenants only (2027-01-02)', async () => {
+    h.rent = snap([rentRow('d2', 40, { br2: 12 })])
+    const flat = (bedrooms: string, over: Partial<Row> = {}) => ({ attributes: JSON.stringify({ bedrooms }), price: 20_000_000, priceUnit: 'VND/month', currency: '₫', ...over }) as Partial<Row>
+    h.rows = [
+      ...places(MIN_INDEXABLE_LISTINGS, 'Quận 2', flat('1')),
+      ...places(MIN_INDEXABLE_LISTINGS - 1, 'Quận 3', flat('1')),
+      ...places(MIN_INDEXABLE_LISTINGS + 10, 'Quận 3', flat('1', { sellerId: GOPLUS_SELLER_ID })),
+      // Ten homes, but no ten monthly rents: no median.
+      ...places(MIN_INDEXABLE_LISTINGS, 'Quận 7', flat('2', { priceUnit: null })),
+    ]
+    const xml = await (await pagesGET()).text()
+    expect(rentalsLocs(xml).filter((u) => u.includes('-bedroom-'))).toEqual([`${HOST}/c/rentals/1-bedroom-district-2-thao-dien`])
+    expect(xml).toContain(`<loc>${HOST}/vi/c/rentals/1-bedroom-district-2-thao-dien</loc>`)
   })
 
   it('submits d7 exactly once, undated, when its row has a publishable cell and the page is at the floor', async () => {

@@ -30,6 +30,7 @@ a guide or tool carry changes (`CONTENT` there) it always is.
 | `openapi.json`, `openapi-sandbox.json` | the partner API's OpenAPI documents, `SPEC` and `SANDBOX_SPEC` of `src/app/api/v1/openapi.json/route.ts`; served without the line breaks | export |
 | `language-names.json`, `i18n.json` | each language's names and locale; translation instructions, place names and portable words of `src/lib/i18n` | export |
 | `taxonomy.json` | categories, facets and their words; the newest model year is 0, the server puts it in | export |
+| `rental-size-pages.json` | the rentals pages by district and bedrooms, and the shop whose homes are for Vietnamese tenants only | export |
 | `rental-journey.json` | the districts a renter reads as near, by district | export |
 | `listings-districts.json`, `teacher-places.json`, `search-synonyms.json` | districts and their spellings; provinces, cities and cover areas; the words a search also means | export |
 | `guides-edition.json`, `guides.json`, `teach-guides.json` | the words no guide may have; the registries of the guides, without their bodies. They change with every guide carry | export |

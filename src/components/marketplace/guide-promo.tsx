@@ -12,6 +12,11 @@ import { PARTNER_STRIP, stripHref } from '@/lib/partner-strip'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { guidePromo, titleKind, varied, type GuidePick, type GuidePromo as Promo, type PromoTopic } from '@/lib/guides/promo'
 import { liveKind, liveLineArm, liveSentence, typicalBand, type LiveFact, type LiveSubject } from '@/lib/guides/live-line'
+import { districtScopeForSlug } from '@/lib/district-slug'
+import { districtLabel } from '@/lib/district-canonical'
+import { rentalsPlaceLabel } from '@/app/[lang]/c/[category]/category-copy'
+import { isIndexableCount } from '@/lib/index-floor'
+import { rentalSizePageForSlug, rentalSizeWhere } from '@/lib/rental-size-pages'
 import { guideModel, modelHubPath, modelPageName, modelPagePath, modelPagesWhere } from '@/lib/model-pages'
 import { SALE_LISTING_TYPE } from '@/lib/price-stat'
 import { GuidePromoLane } from './guide-promo-lane'
@@ -133,6 +138,17 @@ async function pricesFor(topic: PromoTopic, p: GuidePick, slug: string): Promise
   return (await modelPagesWhere(() => true, 1)).length ? { en: modelHubPath('en'), vi: modelHubPath('vi') } : undefined
 }
 
+/** The promo's pages by district and bedrooms, each only at the indexing floor by its own count: no link opens an empty or a `noindex` page. */
+async function sizeLinks(slugs: Promo['sizes']): Promise<LaneProps['sizes']> {
+  const links = await Promise.all((slugs ?? []).map(async (slug) => {
+    const page = rentalSizePageForSlug(slug)
+    if (!page) return null
+    const n = await db.listing.count({ where: await laneWhere({ category: { slug: 'rentals' }, ...rentalSizeWhere(page, await districtScopeForSlug(page.district)) }, false) })
+    return isIndexableCount(n) ? { href: `/c/rentals/${slug}`, bedrooms: page.bedrooms, place: rentalsPlaceLabel(page.district, districtLabel(page.district)) } : null
+  }))
+  return links.filter((l) => l !== null)
+}
+
 /** Cards per lane: three screens of a phone lane, one and a half of a desktop row. */
 const TAKE = 12
 /** Rows read for them: enough to find twelve different kinds under a shop that lists one thing fifty times. */
@@ -232,8 +248,8 @@ const loadPromoBy = cache(async (key: string, slug: string, withLive: boolean): 
       cards = [...cards, ...more.filter((c) => !has.has(c.id))].slice(0, TAKE)
       const floor = narrowed ? PICK_FLOOR : TOPIC_FLOOR
       if (cards.length >= floor) {
-        const [prices, live] = await Promise.all([pricesFor(promo.topic, pick, slug), withLive ? liveFactOrNone(promo.topic, t, pick, promo.picks, floor, slug) : null])
-        return { lane: { cards, topic: promo.topic, seeAll: pickHref(t, pick), action: promo.action, prices }, live }
+        const [prices, sizes, live] = await Promise.all([pricesFor(promo.topic, pick, slug), sizeLinks(promo.sizes), withLive ? liveFactOrNone(promo.topic, t, pick, promo.picks, floor, slug) : null])
+        return { lane: { cards, topic: promo.topic, seeAll: pickHref(t, pick), action: promo.action, prices, sizes }, live }
       }
     }
     // A thin topic: no lane, but an action still has its place (posting free is the product on a "where to sell" guide).

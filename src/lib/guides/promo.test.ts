@@ -3,7 +3,9 @@ import { describe, expect, it } from 'vitest'
 import { DISTRICTS } from '@/components/marketplace/listings-explorer.constants'
 import { PARTNER_STRIP } from '@/lib/partner-strip'
 import { facetsFor } from '@/lib/taxonomy'
+import { rentalSizePageForSlug } from '@/lib/rental-size-pages'
 import { guidePromo, titleKind, varied } from './promo'
+import { guideEntry } from './registry'
 
 const slugs = readdirSync('src/content/guides').filter((f) => f.endsWith('.json')).map((f) => f.slice(0, -5))
 
@@ -63,6 +65,16 @@ describe('guidePromo — what a guide sells, under its intro (owner 2026-12-09)'
     // A whole number: District 12's guide is not District 1's.
     expect(picks('district-12-apartment-rents-ho-chi-minh-city')![0].district).toBe('d12')
     expect(picks('district-1-ho-chi-minh-city')![0].district).toBe('d1')
+  })
+
+  it('the renting guides link pages by district and bedrooms that exist, the same in both languages', () => {
+    const own = slugs.filter((s) => guidePromo(s)?.sizes)
+    expect(own).toHaveLength(8)
+    for (const s of own) {
+      const sizes = guidePromo(s)!.sizes!
+      for (const x of sizes) expect(rentalSizePageForSlug(x), `${s} → ${x}`).not.toBeNull()
+      expect(guidePromo(guideEntry(s)!.pair!)?.sizes, s).toEqual(sizes)
+    }
   })
 
   it('every district and facet a pick names is one the explorer has, and every housing pick falls back to the whole topic', () => {

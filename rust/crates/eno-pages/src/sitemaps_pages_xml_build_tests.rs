@@ -215,6 +215,8 @@ fn data(v: &Value) -> Data {
         rental_districts: texts(&v["districts"]),
         rental_cities: texts(&v["cities"]),
         rental_buildings: texts(&v["buildings"]),
+        // The recording is older than these pages.
+        rental_sizes: Vec::new(),
     }
 }
 

@@ -83,6 +83,7 @@ pub mod rental_journey_capture;
 pub mod rental_journey_metrics;
 pub mod rental_journey_stock;
 pub mod rental_sheet;
+pub mod rental_size_pages;
 pub mod resolve_seller;
 pub mod response_rate;
 pub mod restock_screen;

@@ -9,7 +9,8 @@ import { liveLineArm, type LiveArm } from '@/lib/guides/live-line'
  */
 const findMany = vi.hoisted(() => vi.fn())
 const findFirst = vi.hoisted(() => vi.fn())
-vi.mock('@/lib/db', () => ({ db: { listing: { findMany }, brand: { findFirst }, handle: { findUnique: vi.fn() } } }))
+const count = vi.hoisted(() => vi.fn())
+vi.mock('@/lib/db', () => ({ db: { listing: { findMany, count }, brand: { findFirst }, handle: { findUnique: vi.fn() } } }))
 vi.mock('@/lib/edition-scope', () => ({ scopedListingWhere: async (w: object) => w }))
 vi.mock('@/lib/serialize', () => ({ LISTING_CARD_SELECT: {}, serializeListingCard: (l: object) => l }))
 vi.mock('@/lib/translate', () => ({ localizeListingTitles: async (l: object[]) => l }))
@@ -131,6 +132,19 @@ describe('a guide\'s live sentence, read with its lane', () => {
     const district = await seeAll(d3)
     expect(JSON.stringify(findMany.mock.calls[0][0].where)).toContain('Quận 3')
     expect(district).toBe('/?category=rentals&subcategory=apartment-rental&district=d3')
+  })
+
+  it('a renting guide links the pages by district and bedrooms that are at the floor, and no other guide counts one', async () => {
+    serve({ stats: [] })
+    count.mockImplementation(async (a: { where: object }) => (JSON.stringify(a.where).includes('bedrooms:1') ? 10 : 9))
+    const slug = 'apartments-for-rent-in-thao-dien-and-district-7'
+    const lane = (await GuidePromoShelf({ promo: guidePromo(slug)!, slug })) as { props: { sizes: { href: string; place: { en: string } }[] } }
+    expect(lane.props.sizes.map((s) => s.href)).toEqual(['/c/rentals/1-bedroom-district-2-thao-dien'])
+    // Named as the page names itself: District 2 (Thao Dien), never the district's wider "District 2 (Thu Duc)".
+    expect(lane.props.sizes[0].place.en).toBe('District 2 (Thao Dien)')
+    expect(count).toHaveBeenCalledTimes(3)
+    await GuidePromoShelf({ promo: guidePromo('serviced-apartment')!, slug: 'serviced-apartment' })
+    expect(count).toHaveBeenCalledTimes(3)
   })
 
   it('no sentence without a lane, or without a brand name to print; the lane does not wait on the sentence', async () => {

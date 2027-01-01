@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useLanguage } from '@/context/language-context'
 import { localizedHref, pinnedPair, pinnedVariant } from '@/lib/lang-pinned'
+import { Bilingual } from './bilingual'
 import { Button } from '@/components/ui/button'
 import type { SerializedListingCard } from '@/lib/types'
 import type { GuidePromo, PromoTopic } from '@/lib/guides/promo'
@@ -65,6 +66,7 @@ export function GuidePromoLane({
   seeAll: seeAllPlain,
   action,
   prices,
+  sizes = [],
   more,
   className = 'mt-8',
 }: {
@@ -76,6 +78,8 @@ export function GuidePromoLane({
   action?: GuidePromo['action']
   /** The price page to compare on (guide-promo.tsx pricesFor), by language: the pages exist in English and Vietnamese only. */
   prices?: { name?: string; en: string; vi: string }
+  /** The rentals pages by district and bedrooms the guide's reader goes on to (guide-promo.tsx sizeLinks). */
+  sizes?: { href: string; bedrooms: 1 | 2; place: { en: string; vi: string } }[]
   /** The second row, at the end of the guide (guide-promo.tsx GuideMoreShelf): its own short heading, so the page never says one twice. */
   more?: boolean
   className?: string
@@ -126,6 +130,17 @@ export function GuidePromoLane({
           <Link href={prices[lang]} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-accent-foreground hover:underline">
             {prices.name ? tr('{name} prices', 'Giá {name}').replace('{name}', () => prices.name!) : tr('Prices by model', 'Giá theo mẫu')}
           </Link>
+        </p>
+      )}
+      {sizes.length > 0 && (
+        <p className="mt-3 flex flex-wrap gap-x-5 text-sm">
+          {sizes.map((s) => (
+            <Link key={s.href} href={localizedHref(s.href, lang)} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-accent-foreground hover:underline">
+              {s.bedrooms === 1
+                ? <Bilingual en="1-bedroom apartments in {place}" vi="Căn hộ 1 phòng ngủ tại {place}" values={{ place: s.place.en }} valuesVi={{ place: s.place.vi }} />
+                : <Bilingual en="2-bedroom apartments in {place}" vi="Căn hộ 2 phòng ngủ tại {place}" values={{ place: s.place.en }} valuesVi={{ place: s.place.vi }} />}
+            </Link>
+          ))}
         </p>
       )}
       {button}

@@ -4,6 +4,7 @@ import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
 import { POSTING_IS_FREE } from '@/lib/site-identity'
 import { formatInteger, vndWords } from '@/lib/vnd'
 import type { RentCell, RentCellKind } from '@/lib/district-rent-cells'
+import type { RentalSizeRents } from '@/lib/rental-size-pages'
 import { firstThatFits, fitsDescription } from '@/lib/meta-description'
 import { LICENCE_CHECK_SUBCATEGORIES, POST_HIDDEN_ON_MARKETPLACE, SUBCATEGORIES, type SubcatDefLegacy } from '@/lib/taxonomy'
 
@@ -847,6 +848,50 @@ export function districtMetadata(f: DistrictFacts, lang: PageLang, siteName: str
     title: firstThatFits([`${f.category.name} in ${f.place.en}${city} | ${siteName}`, `${f.category.name} in ${f.place.en}${city}`, `${f.category.name} in ${f.place.en}`]),
     description: withTail(`${n} ${what} in ${f.place.en}${city}.`, tail),
   }
+}
+
+/* ── rentals by district and bedrooms (src/lib/rental-size-pages.ts) ───────────────────────────── */
+
+/** The H1 before the place. <RentalSizeHeading> renders these as literal `tr()` pairs; rental-size.test.tsx holds the two equal. */
+export const RENTAL_SIZE_H1: Record<1 | 2, Record<PageLang, string>> = {
+  1: { en: '1-bedroom apartments for rent in', vi: 'Cho thuê căn hộ 1 phòng ngủ tại' },
+  2: { en: '2-bedroom apartments for rent in', vi: 'Cho thuê căn hộ 2 phòng ngủ tại' },
+}
+/** The crumb and the chip; <RentalSizeName> renders them. */
+export const RENTAL_SIZE_LABEL: Record<1 | 2, Record<PageLang, string>> = {
+  1: { en: '1 bedroom', vi: '1 phòng ngủ' },
+  2: { en: '2 bedrooms', vi: '2 phòng ngủ' },
+}
+
+/**
+ * `<title>` + meta description of a size page: how many homes, what they ask (the page's own table, rounded by the caller) and one budget,
+ * each sentence only while the whole fits the result. The first budget of five homes or more: "1 home" says little about a district.
+ */
+export function rentalSizeMetadata(
+  f: { bedrooms: 1 | 2; place: { en: string; vi: string }; total: number; linked: LinkedTier; rents: RentalSizeRents },
+  lang: PageLang,
+  siteName: string,
+): { title: string; description: string } {
+  const vi = lang === 'vi'
+  const head = `${vi ? RENTAL_SIZE_H1[f.bedrooms].vi : `${f.bedrooms}-Bedroom Apartments for Rent in`} ${f.place[lang]}`
+  const city = `, ${HCMC_SHORT[lang]}`
+  const n = formatCountFull(f.total, lang)
+  const { lowest, median } = f.rents
+  const budget = f.rents.budgets.find((b) => b.n >= 5)
+  const words = (v: number) => vndWords(v, lang)
+  let description = vi
+    ? `${n} căn hộ ${f.bedrooms} phòng ngủ cho thuê tại ${f.place.vi}${city}.`
+    : `${n} ${f.bedrooms === 1 ? 'one' : 'two'}-bedroom ${f.total === 1 ? 'apartment' : 'apartments'} for rent in ${f.place.en}${city}.`
+  for (const s of [
+    lowest !== null && (vi
+      ? `Giá chào từ ${words(lowest)} mỗi tháng${median !== null ? `, trung vị ${words(median)}` : ''}.`
+      : `Asking rents from ${words(lowest)} a month${median !== null ? `, median ${words(median)}` : ''}.`),
+    budget && (vi ? `${formatCountFull(budget.n, lang)} căn từ ${words(budget.max)} trở xuống.` : `${formatCountFull(budget.n, lang)} ask ${words(budget.max)} or less.`),
+    rentalsLinkedSentence(f.linked, f.total, lang),
+  ]) {
+    if (s && fitsDescription(`${description} ${s}`)) description = `${description} ${s}`
+  }
+  return { title: firstThatFits([`${head}${city} | ${siteName}`, `${head}${city}`, head]), description }
 }
 
 /**

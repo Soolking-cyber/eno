@@ -8,6 +8,7 @@ import { cityBandCells, cityRentRows, publishableCells, type RentCell } from '@/
 import { rentIndexRetrySoon } from '@/lib/rent-index-retry'
 import { formatCalendarDay } from '@/lib/calendar-day'
 import { CityRent, DistrictRent } from './district-rent'
+import { RentalSizeBudgets, RentalSizeHeading, RentalSizeLede, RentalSizeName } from './rental-size'
 import { DistrictFilterRow, DistrictStripChips } from './district-filter-row'
 import { RentalPriceLinks } from '@/components/marketplace/rental-price-chips'
 import { liveRentalBands } from '@/lib/rental-price-bands'
@@ -37,7 +38,7 @@ import { staleBelowFloor } from '@/lib/stale-noindex'
 import { TEACHERS_CATEGORY_SLUG } from '@/lib/teachers/constants'
 import { localizedHref } from '@/lib/lang-pinned'
 import { folderIndexing, langAlternatesFor } from '@/lib/lang-alternates'
-import { HCMC_SHORT, crumbNames, districtMetadata, districtRentalsHeadline, homeFacts, linkedTier, listsHomesOnly, pageLang, rentalsPlaceLabel } from '../category-copy'
+import { HCMC_SHORT, RENTAL_SIZE_LABEL, crumbNames, districtMetadata, districtRentalsHeadline, homeFacts, linkedTier, listsHomesOnly, pageLang, rentalSizeMetadata, rentalsPlaceLabel } from '../category-copy'
 import { AreaChipsRow } from '../(index)/area-chips-row'
 import { loadRentalCityChips } from '../category-data'
 import { CategoryGuides, DistrictHeading, DistrictLede, OtherRentalsLink, PlaceName, RentalsDistrictHeading, RentIndexLink } from '../category-text'
@@ -61,6 +62,7 @@ import { GridDealsNote, GridLedeTail, GridWards, ReportNote } from '@/components
 import { topWards } from '@/lib/district-wards'
 import { HCMC_RENTAL_CITY, RENTAL_CITIES, dominantRentalCity, isRentalCitySlug, rentalCityForSlug, type RentalCity } from '@/lib/rental-cities'
 import { buildingRentCells, rentalBuildingForSlug } from '@/lib/rental-buildings'
+import { RENTAL_SIZE_PAGES, RENTAL_SIZE_RENT_SELECT, rentalSizePageForSlug, rentalSizeRents, rentalSizeWhere, type RentalSizePage } from '@/lib/rental-size-pages'
 import { matchesProvinceRow, provinceWhere } from '@/lib/province-match'
 import type { Prisma } from '@/generated/prisma/client'
 
@@ -86,6 +88,7 @@ export async function generateStaticParams() {
 
 /** Cards rendered into the HTML. Everything past it is reachable through the scoped query below. 24, not 48 (owner, 2026-11-26: "Trims + 24 cards" — Seobility flags a page over ~500 KB of HTML and a card costs 8–18 KB; the rest load as the reader scrolls). */
 const DISTRICT_PAGE_SIZE = CATEGORY_PAGE_SIZE
+const AREA_CHIP = 'relative shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold text-body hover:bg-accent hover:text-accent-foreground'
 /** Sibling "By area" chips. A category can carry hundreds of districts; a chip row cannot. */
 const SIBLING_DISTRICTS = 24
 
@@ -143,7 +146,10 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
   const cityPage = placesOnly ? RENTAL_CITIES.find((c) => c.slug === districtSlug) ?? null : null
   // A BUILDING PAGE (rental-buildings.ts): the feed's own `?building=` scope, on this same template.
   const building = placesOnly && !cityPage ? rentalBuildingForSlug(districtSlug) : null
-  const scope = cityPage ? provinceWhere(cityPage.province) : building ? { buildingKey: building.key } : await districtScopeForSlug(districtSlug)
+  // A SIZE PAGE (rental-size-pages.ts): a district's apartments of one bedroom count that a foreigner can rent.
+  const size = placesOnly && !cityPage && !building ? rentalSizePageForSlug(districtSlug) : null
+  const sizeScope = async (p: RentalSizePage) => rentalSizeWhere(p, await districtScopeForSlug(p.district))
+  const scope = cityPage ? provinceWhere(cityPage.province) : building ? { buildingKey: building.key } : size ? await sizeScope(size) : await districtScopeForSlug(districtSlug)
   if (!scope) return null
   const where = { AND: [base, scope] }
   /**
@@ -200,14 +206,14 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
    * else the city most of the scope's rows are stored under. It names the city after a district ("Tay Ho, Hanoi"), puts the
    * city page in the breadcrumb, and keeps the sibling chips inside the city: Tay Ho's siblings were District 7 and Go Vap.
    */
-  const city: RentalCity | null = cityPage ?? (placesOnly ? (building || isCuratedDistrict(districtSlug) ? HCMC_RENTAL_CITY : await dominantCity(where)) : null)
+  const city: RentalCity | null = cityPage ?? (placesOnly ? (building || size || isCuratedDistrict(districtSlug) ? HCMC_RENTAL_CITY : await dominantCity(where)) : null)
   /**
    * The siblings of a CITY page and of a Hanoi or Da Nang district come from that city. A curated HCMC district's stay the whole
    * category's, exactly as before (Opus gate, three rounds: a province filter there could drop a row stored without a city from
    * an existing chip — measured 0 such rows, but those pages were right and stay untouched).
    */
   const siblingCity = city && (cityPage || !isCuratedDistrict(districtSlug)) ? city : null
-  const [groups, linked, noindex, byLocation, byPrice] = await Promise.all([
+  const [groups, linked, noindex, byLocation, byPrice, sizes] = await Promise.all([
     // Sibling chips come from one aggregate over the whole category — over its city, on a city page or a non-HCMC district.
     db.listing.groupBy({
       by: ['district'],
@@ -242,6 +248,11 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
     // Which price buttons this place gets (rental-price-bands.ts liveRentalBands), over the homes the grid lists.
     // edition-lint-allow: `listed` is `where` AND the home aisles, as above.
     homesOnly ? db.listing.groupBy({ by: ['price'], where: listed, _count: { _all: true } }) : [],
+    // The size pages of this district at the indexing floor, each on its own page's count: the chips beside the district's.
+    Promise.all((placesOnly ? RENTAL_SIZE_PAGES.filter((p) => p.district === (size?.district ?? districtSlug)) : []).map(async (p) =>
+      // edition-lint-allow: `base` IS `await scopedListingWhere(..., { teachers: true })` above.
+      isIndexableCount(p === size ? total : await db.listing.count({ where: { AND: [base, await sizeScope(p)] } })) ? p : null,
+    )).then((all) => all.filter((p) => p !== null)),
   ])
   /**
    * ⚠️ MERGED BY CANONICAL SLUG (district-canonical.ts). Two stored spellings of one place ("Quận Củ
@@ -252,17 +263,19 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
   // ⛔ On rentals a stored district that names a CITY ("Hà Nội") is no sibling: its slug is a city page's (rental-cities.ts).
   const districts = mergeDistrictGroups(groups.map((g) => ({ district: g.district, count: g._count._all }))).filter((d) => !(placesOnly && isRentalCitySlug(d.slug)))
   // A curated place is named from DISTRICTS; anything else from a stored spelling in scope; a city page from its table.
-  const place = cityPage ? cityPage.label : building ? building.label : districtLabel(districtSlug, rows.find((r) => r.district)?.district ?? null)
+  const place = cityPage ? cityPage.label : building ? building.label : size ? RENTAL_SIZE_LABEL[size.bedrooms] : districtLabel(districtSlug, rows.find((r) => r.district)?.district ?? null)
   const linkedAll = linked.reduce((n, g) => n + g._count._all, 0)
   const linkedHomes = linked.reduce((n, g) => n + ((HOME_RENTAL_SUBCATS as readonly (string | null)[]).includes(g.subcategorySlug) ? g._count._all : 0), 0)
   return {
     cat, matched: rows, dealt, listed, total, linked: linkedTier(linkedAll, total), place, inHcmc: isCuratedDistrict(districtSlug), districts, noindex,
-    city, cityPage: !!cityPage, building,
+    city, cityPage: !!cityPage, building, size, sizes,
+    // edition-lint-allow: `listed` is `where` AND the home aisles, as the building's read below.
+    sizeRents: size ? rentalSizeRents(await db.listing.findMany({ where: listed, select: RENTAL_SIZE_RENT_SELECT })) : null,
     // The building's own medians (its page's rent block and description).
     // edition-lint-allow: `listed` is `where` AND the home aisles, where = { AND: [base, scope] } above.
     buildingRents: building ? buildingRentCells(await db.listing.findMany({ where: listed, select: { price: true, attributes: true }, take: 1000 })) : [],
     // The city named after a non-HCMC-curated district's name (title, H1); none on a city page, whose place is the city.
-    cityShort: !cityPage && !building && !isCuratedDistrict(districtSlug) && city ? city.short : null,
+    cityShort: !cityPage && !building && !size && !isCuratedDistrict(districtSlug) && city ? city.short : null,
     wards: topWards(byLocation.map((g) => ({ location: g.location, count: g._count._all }))),
     homes: homesOnly ? homes : null,
     priceBands: liveRentalBands(byPrice.map((g) => ({ price: g.price, count: g._count._all }))),
@@ -272,7 +285,7 @@ const load = cache(async (categorySlug: string, districtSlug: string) => {
      * RENTALS_PLACE_LABEL — "District 2 (Thao Dien)", "District 9"); the breadcrumb, chips and
      * JSON-LD keep `place`, the DISTRICTS label.
      */
-    searchPlace: cityPage ? cityPage.search : building ? building.search : placesOnly ? rentalsPlaceLabel(districtSlug, place) : place,
+    searchPlace: cityPage ? cityPage.search : building ? building.search : size ? rentalsPlaceLabel(size.district, districtLabel(size.district)) : placesOnly ? rentalsPlaceLabel(districtSlug, place) : place,
   }
 })
 
@@ -342,7 +355,7 @@ export async function generateMetadata(props: Parameters<typeof baseMetadata>[0]
   const { lang } = await props.params
   const md = await folderMetadata(lang, await baseMetadata(props))
   const { lang: copyLang, data, page, lastPage } = await resolve(props.params)
-  const head = liveFolderOf(lang) ? await folderHead(lang, md, 'place', { name: data.cat.name, place: data.searchPlace.en }) : md
+  const head = liveFolderOf(lang) ? await folderHead(lang, md, 'place', { name: data.cat.name, place: data.size ? `${RENTAL_SIZE_LABEL[data.size.bedrooms].en}, ${data.searchPlace.en}` : data.searchPlace.en }) : md
   // rel=prev/next on every page; from page 2 the canonical, hreflang and og:url are the page's own (src/lib/category-pages.ts).
   // Last: a folder Google may not index is `noindex, follow` with no hreflang (src/lib/lang-alternates.ts folderIndexing).
   return folderIndexing(lang, pagedCategoryHead(head, page, lastPage, copyLang))
@@ -357,7 +370,11 @@ async function baseMetadata({ params }: Props): Promise<Metadata> {
   // The Ho Chi Minh City page's own: the whole-city line of its table.
   const cityCells = data.cat.slug === 'rentals' && data.cityPage && data.city?.slug === HCMC_RENTAL_CITY.slug && data.homes && !IS_SERVICES ? await cityRentCells() : []
   // ⚠️ "— Trusted" IS GONE from the title: over linked stock it was a claim the page cannot make.
-  const { title, description } = districtMetadata(
+  const { title, description } = data.size && data.sizeRents ? rentalSizeMetadata({ bedrooms: data.size.bedrooms, place: data.searchPlace, total: data.total, linked: data.linked, rents: {
+    ...data.sizeRents,
+    lowest: data.sizeRents.lowest && roundForDisplay(data.sizeRents.lowest),
+    median: data.sizeRents.median && roundForDisplay(data.sizeRents.median),
+  } }, lang, SITE_NAME) : districtMetadata(
     {
       category: { slug: data.cat.slug, name: data.cat.name, nameVi: data.cat.nameVi }, place: data.searchPlace, inHcmc: data.inHcmc, city: data.cityShort,
       total: data.total, linked: data.linked, homes: data.homes, homesLinked: data.homesLinked,
@@ -448,8 +465,8 @@ async function cityRent() {
 }
 
 export default async function CategoryDistrictPage({ params }: Props) {
-  const { lang, seg, district, data, page } = await resolve(params)
-  const { cat, matched, dealt, listed, total, linked, place, districts, homes, homesLinked, searchPlace, wards, city, cityPage, cityShort, priceBands, building, buildingRents } = data
+  const { lang, seg, district, data, page, lastPage } = await resolve(params)
+  const { cat, matched, dealt, listed, total, linked, place, districts, homes, homesLinked, searchPlace, wards, city, cityPage, cityShort, priceBands, building, buildingRents, size, sizes, sizeRents } = data
   const rentals = cat.slug === 'rentals'
   const headline = rentals ? districtRentalsHeadline(homes) : null
   // What the grid lists: homes while there are any (D1), else every rental in scope.
@@ -459,18 +476,31 @@ export default async function CategoryDistrictPage({ params }: Props) {
   // and the linked page's scope matches every spelling it merges — except one that differs from a
   // curated spelling only in case or diacritics ("Quan 1"), which district-match.ts's exact LIKE
   // misses. So a chip that passes lands on a page that passes unless such rows make the difference.
-  const otherDistricts = districts.filter((d) => d.slug !== district && isIndexableCount(d.count)).slice(0, SIBLING_DISTRICTS)
+  const linkable = districts.filter((d) => isIndexableCount(d.count))
+  // A size page's district: the crumb over it and the first chip of its row, by the same floor.
+  const sizeDistrict = size ? linkable.find((d) => d.slug === size.district) ?? null : null
+  // …and the district's pages by bedrooms after it, this one always among them.
+  const sizeChips = size && !sizes.includes(size) ? [size, ...sizes] : sizes
+  const areaChip = (d: (typeof districts)[number]) => (
+    <Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, seg)} prefetch={false} />} className={AREA_CHIP}>
+      <PlaceName en={d.label.en} vi={d.label.vi} />
+      <span className="sr-only"> — <Bilingual en={cat.name} vi={cat.nameVi || cat.name} /></span>
+    </Badge>
+  )
+  const otherDistricts = districts.filter((d) => d.slug !== district && isIndexableCount(d.count)).filter((d) => d !== sizeDistrict).slice(0, SIBLING_DISTRICTS)
   // The explorer scoped to this page — the API resolves a slugified district name the same way this page
   // does (src/lib/district-slug.ts), so leaving here keeps the district — in the page's language (`/vi`
   // twin, A1-LANG). It also carries `homes=1` while the grid lists homes only (D1), which the explorer
   // reads too (explorer-url.ts `homesOnly`), so its filters and map open the same homes.
-  const homesQuery: Record<string, string> = homes ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}
+  const homesQuery: Record<string, string> = homes && !size ? { [HOMES_ONLY_PARAM.key]: HOMES_ONLY_PARAM.value } : {}
   // ⚠️ A CITY PAGE'S EXPLORER LINKS CARRY THE PROVINCE, NEVER `district=<city slug>` (which matches nothing): the vn-units code,
   // the explorer's own URL value (explorer-url.ts), which it sends to the feed as the name this page's scope reads.
-  const area: Record<string, string> = cityPage && city ? { province: city.code } : building ? { district: building.district, q: building.label.en } : { district }
+  const area: Record<string, string> = cityPage && city ? { province: city.code } : building ? { district: building.district, q: building.label.en }
+    : size ? { district: size.district, subcategory: 'apartment-rental', attr_bedrooms: String(size.bedrooms) } : { district }
   // ⛔ A HOMES PAGE'S PHONE HAS ONE CONTROL ROW (owner, 2026-12-23, hub question 60: "yes"), as /c/rentals has: Filters, the prices with
   // homes here, the sort pill, Map, the bedrooms. The "By area" row stays; the count is announced (Show more and the lede print it).
-  const phoneStrip = !!homes && listedTotal > 1
+  // A size page has no strip at all: it is not sorted or paged over the feed (rental-size-pages.ts).
+  const phoneStrip = !!homes && !size && listedTotal > 1
   const scopedExplorer = localizedHref(`/?${new URLSearchParams({ category: cat.slug, ...area, ...homesQuery }).toString()}`, seg)
   // The rent block (D2): rentals, in HCMC, on the marketplace. Otherwise, or on a miss, the plain link.
   // Started before the title localisation so a cold snapshot read overlaps it (review).
@@ -479,9 +509,9 @@ export default async function CategoryDistrictPage({ params }: Props) {
   const cityRentP = hcmcPage && page === 1 ? cityRent() : Promise.resolve(null)
   // The renting guides (src/lib/rental-guide-links.ts, owner 2026-12-21): an HCMC district's own guides first, then the library's.
   // HCMC only — the general guides are HCMC's — on eno.vn and in en|vi (a folder page has no Vietnamese pair to pick).
-  const hcmcRentals = rentals && total > 0 && !IS_SERVICES && !liveFolderOf(seg) && (data.inHcmc || !!building || (!!cityPage && city?.slug === HCMC_RENTAL_CITY.slug))
+  const hcmcRentals = rentals && total > 0 && !IS_SERVICES && !liveFolderOf(seg) && (data.inHcmc || !!building || !!size || (!!cityPage && city?.slug === HCMC_RENTAL_CITY.slug))
   const guides = hcmcRentals
-    ? rentalGuides(lang, { district: data.inHcmc ? district : building?.district, handWritten: guidesForCategory(cat.slug, lang, RENTAL_GUIDE_LIMIT) })
+    ? rentalGuides(lang, { district: data.inHcmc ? district : building?.district ?? size?.district, handWritten: guidesForCategory(cat.slug, lang, RENTAL_GUIDE_LIMIT) })
     : []
   // The city pages at the floor (cached per request; [] off rentals) — the breadcrumb's city link reads it.
   const cityPagesP = city && !cityPage ? loadRentalCityChips(cat.id, cat.slug) : Promise.resolve([])
@@ -494,8 +524,9 @@ export default async function CategoryDistrictPage({ params }: Props) {
     : await feedPageAfterHead(dealt, listed, [{ rankScore: 'desc' }, { id: 'desc' }], LISTING_CARD_SELECT, { offset: (page - 1) * DISTRICT_PAGE_SIZE, limit: DISTRICT_PAGE_SIZE }, { teachers: true })
   const listings = await localizeListingTitles(pageRows.map(serializeListingCard), pageTitleLang(seg))
   const [rent, cityPages, cityRents] = await Promise.all([rentP, cityPagesP, cityRentP])
-  // A building's figures are read by this render, so its day is this render's.
+  // A building's or a size's figures are read by this render, so its day is this render's.
   const asOfNow = new Date().toISOString()
+  const asOf = { en: formatCalendarDay(asOfNow, 'en'), vi: formatCalendarDay(asOfNow, 'vi'), iso: asOfNow }
   const hostUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://eno.vn'
   // All three crumb names follow the page's language, equal to the visible crumbs below (V2; the
   // Vietnamese rendering read Home / Rentals / Quận 1).
@@ -503,6 +534,9 @@ export default async function CategoryDistrictPage({ params }: Props) {
   // The city between the category and a district — never on the city page itself, and only a city page at the indexing floor (the
   // hub's own city chips, loadRentalCityChips): a crumb to a `noindex` page is a followed link to a page we asked Google to drop.
   const cityCrumb = !cityPage && city && cityPages.some((c) => c.slug === city.slug) ? city : null
+
+  // Rentals › City › District › Place: the levels between the category and this page, each a page at the floor.
+  const placeCrumbs = [...(cityCrumb ? [cityCrumb] : []), ...(sizeDistrict ? [sizeDistrict] : [])]
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -513,8 +547,8 @@ export default async function CategoryDistrictPage({ params }: Props) {
           { '@type': 'ListItem', position: 1, name: crumbs.home, item: hostUrl },
           { '@type': 'ListItem', position: 2, name: crumbs.category, item: `${hostUrl}/c/${cat.slug}` },
           // Rentals › City › District (rental-cities.ts): every district page links its city page.
-          ...(cityCrumb ? [{ '@type': 'ListItem', position: 3, name: cityCrumb.label[lang], item: `${hostUrl}/c/${cat.slug}/${cityCrumb.slug}` }] : []),
-          { '@type': 'ListItem', position: cityCrumb ? 4 : 3, name: place[lang], item: `${hostUrl}/c/${cat.slug}/${district}` },
+          ...placeCrumbs.map((c, i) => ({ '@type': 'ListItem', position: 3 + i, name: c.label[lang], item: `${hostUrl}/c/${cat.slug}/${c.slug}` })),
+          { '@type': 'ListItem', position: 3 + placeCrumbs.length, name: place[lang], item: `${hostUrl}/c/${cat.slug}/${district}` },
         ],
       },
       {
@@ -549,15 +583,23 @@ export default async function CategoryDistrictPage({ params }: Props) {
             <BreadcrumbSeparator className="text-line-strong">/</BreadcrumbSeparator>
             {cityCrumb && (
               <>
-                {/* A building's trail with its city is two lines on a phone, so the city shows from sm. */}
-                <BreadcrumbItem className={building ? 'max-sm:hidden' : undefined}>
+                {/* A building's or a size's trail with its city is two lines on a phone, so the city shows from sm. */}
+                <BreadcrumbItem className={building || size ? 'max-sm:hidden' : undefined}>
                   <BreadcrumbLink render={<Link href={localizedHref(`/c/${cat.slug}/${cityCrumb.slug}`, seg)} />} className="hover:text-accent-foreground"><PlaceName en={cityCrumb.label.en} vi={cityCrumb.label.vi} /></BreadcrumbLink>
                 </BreadcrumbItem>
-                <BreadcrumbSeparator className={cn('text-line-strong', building && 'max-sm:hidden')}>/</BreadcrumbSeparator>
+                <BreadcrumbSeparator className={cn('text-line-strong', (building || size) && 'max-sm:hidden')}>/</BreadcrumbSeparator>
+              </>
+            )}
+            {sizeDistrict && (
+              <>
+                <BreadcrumbItem>
+                  <BreadcrumbLink render={<Link href={localizedHref(`/c/${cat.slug}/${sizeDistrict.slug}`, seg)} />} className="hover:text-accent-foreground"><PlaceName en={sizeDistrict.label.en} vi={sizeDistrict.label.vi} /></BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-line-strong">/</BreadcrumbSeparator>
               </>
             )}
             <BreadcrumbItem>
-              <BreadcrumbPage className="font-medium"><PlaceName en={place.en} vi={place.vi} /></BreadcrumbPage>
+              <BreadcrumbPage className="font-medium">{size ? <RentalSizeName bedrooms={size.bedrooms} /> : <PlaceName en={place.en} vi={place.vi} />}</BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
@@ -568,20 +610,21 @@ export default async function CategoryDistrictPage({ params }: Props) {
         <h1 className="h-display text-foreground max-sm:[--text-display:var(--text-title)]">
           {/* The rentals H1 names the city the <title> names (", HCMC" / ", TP.HCM", districtMetadata): Seobility crawl 3 found the
               title's "HCMC" nowhere in the text of 43 district pages ("title words not in the body"). */}
-          {headline ? <RentalsDistrictHeading headline={headline} place={data.inHcmc ? { en: `${searchPlace.en}, ${HCMC_SHORT.en}`, vi: `${searchPlace.vi}, ${HCMC_SHORT.vi}` } : cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : (cityPage && city?.heading) || searchPlace} /> : <DistrictHeading name={cat.name} nameVi={cat.nameVi} place={cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : searchPlace} />}
+          {size ? <RentalSizeHeading bedrooms={size.bedrooms} place={{ en: `${searchPlace.en}, ${HCMC_SHORT.en}`, vi: `${searchPlace.vi}, ${HCMC_SHORT.vi}` }} />
+            : headline ? <RentalsDistrictHeading headline={headline} place={data.inHcmc ? { en: `${searchPlace.en}, ${HCMC_SHORT.en}`, vi: `${searchPlace.vi}, ${HCMC_SHORT.vi}` } : cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : (cityPage && city?.heading) || searchPlace} /> : <DistrictHeading name={cat.name} nameVi={cat.nameVi} place={cityShort ? { en: `${searchPlace.en}, ${cityShort.en}`, vi: `${searchPlace.vi}, ${cityShort.vi}` } : searchPlace} />}
         </h1>
         {/* Map and bedrooms at the top (rentals-03), scoped to this page. Filters rides the sort strip's end below, as on /c
             (2026-11-06 audit: on a phone Filters, Map and the bedroom chips took two rows over the grid); the row keeps it only
             where there is no strip to carry it (`sortable` is off at one listing). */}
-        <DistrictFilterRow categorySlug={cat.slug} area={area} homesOnly={!!homes} lang={lang} filters={listedTotal <= 1} phoneStrip={phoneStrip} />
-        {otherDistricts.length > 0 && (
+        <DistrictFilterRow categorySlug={cat.slug} area={area} homesOnly={!!homes && !size} lang={lang} filters={!!size || listedTotal <= 1} phoneStrip={phoneStrip} />
+        {(otherDistricts.length > 0 || sizeChips.length > 0) && (
           <AreaChipsRow>
             <span className="shrink-0 whitespace-nowrap text-xs font-semibold text-ink-4"><Tr text="By area:" /></span>
             {/* "All" first, as on /c (best-practice gap 2026-11-10): nothing on this row widened back to the whole city, only the
                 breadcrumb two lines up. A link — this page is a subset — in the resting look: the place beside it keeps the only
                 applied one (two blue chips side by side blurred which is applied, the Map-chip judges). No `homes`: /c is the
                 whole city. */}
-            <Badge size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}`, seg)} prefetch={false} />} className="relative shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold text-body hover:bg-accent hover:text-accent-foreground">
+            <Badge size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}`, seg)} prefetch={false} />} className={AREA_CHIP}>
               <Tr text="All" />
               {/* "All" names its category for screen readers and crawlers: the same "Tất cả" linked /vi/c/rentals and /vi/c/services
                   (Seobility crawl 7, identical anchor text). Likewise each place below. */}
@@ -590,15 +633,23 @@ export default async function CategoryDistrictPage({ params }: Props) {
             {/* 2026-11-06 audit: this page's own place leads the row in the applied look. The row named only the other areas,
                 so nothing on it said where the reader is. Not a link: it is this page (`aria-current`), as /c's "All" is there. It follows
                 "All" since 2026-11-10, still the only applied chip. */}
-            <Badge size="md" aria-current="page" className={cn('shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold', PILL_ON)}>
-              <PlaceName en={place.en} vi={place.vi} />
-            </Badge>
-            {otherDistricts.map((d) => (
-              <Badge key={d.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${d.slug}`, seg)} prefetch={false} />} className="relative shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold text-body hover:bg-accent hover:text-accent-foreground">
-                <PlaceName en={d.label.en} vi={d.label.vi} />
-                <span className="sr-only"> — <Bilingual en={cat.name} vi={cat.nameVi || cat.name} /></span>
+            {size ? sizeDistrict && areaChip(sizeDistrict) : (
+              <Badge size="md" aria-current="page" className={cn('shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold', PILL_ON)}>
+                <PlaceName en={place.en} vi={place.vi} />
+              </Badge>
+            )}
+            {/* The district's pages by bedrooms (rental-size-pages.ts) follow its chip in this row: no row of their own. */}
+            {sizeChips.map((p) => p === size ? (
+              <Badge key={p.slug} size="md" aria-current="page" className={cn('shrink-0 whitespace-nowrap px-3.5 py-1.5 font-semibold', PILL_ON)}>
+                <RentalSizeName bedrooms={p.bedrooms} />
+              </Badge>
+            ) : (
+              <Badge key={p.slug} size="md" interactive render={<Link href={localizedHref(`/c/${cat.slug}/${p.slug}`, seg)} prefetch={false} />} className={AREA_CHIP}>
+                <RentalSizeName bedrooms={p.bedrooms} />
+                <span className="sr-only"> — <PlaceName {...rentalsPlaceLabel(p.district, districtLabel(p.district))} /></span>
               </Badge>
             ))}
+            {otherDistricts.map(areaChip)}
           </AreaChipsRow>
         )}
 
@@ -614,7 +665,7 @@ export default async function CategoryDistrictPage({ params }: Props) {
               carried in `params`, so no interaction can drop it. */}
           <SellerListings
             listings={listings}
-            sortable={listedTotal > 1}
+            sortable={!size && listedTotal > 1}
             // The strip's Filters as the browse chip, as on /c ((index)/page.tsx; owner, 2026-10-18: the home's sort pill + Filters
             // chip), scoped like the row above it: the district, and homes while the grid is homes only. Drawn only with the strip.
             stripEnd={<CategoryFiltersLink slug={cat.slug} query={{ ...area, ...homesQuery }} className={cn(PILL_BOX, PILL_REST, 'py-0 hover:no-underline')} />}
@@ -629,7 +680,8 @@ export default async function CategoryDistrictPage({ params }: Props) {
             } : undefined}
             // Pinned under the header, as on /c (UI climb 2026-11-09).
             pinStrip
-            serverScope={{
+            // ⛔ None on a size page: no feed request says its scope (rental-size-pages.ts), so its next homes are a link, below.
+            serverScope={size ? undefined : {
               params: {
                 category: cat.slug,
                 // A city page pages over the province its scope reads (`provinceWhere(city.province)`, the feed's `?province=`).
@@ -644,6 +696,15 @@ export default async function CategoryDistrictPage({ params }: Props) {
               paging: { page, base: localizedHref(`/c/${cat.slug}/${district}`, seg) },
             }}
           />
+          {size && lastPage > 1 && (
+            <div className="flex justify-center gap-3 pt-6">
+              {([[page - 1, 'Previous page'], [page + 1, 'Next page']] as const).filter(([n]) => n >= 1 && n <= lastPage).map(([n, text]) => (
+                <Button key={text} asChild variant="outline" size="none" className="rounded-xl border-line-strong min-h-10 px-5 text-sm font-bold hover:bg-muted hover:text-foreground">
+                  <Link href={categoryPageHref(localizedHref(`/c/${cat.slug}/${district}`, seg), n)} prefetch={false}><Tr text={text} /></Link>
+                </Button>
+              ))}
+            </div>
+          )}
         </div>
         {homes && <OtherRentalsLink n={homes.offices} href={localizedHref(`/?${new URLSearchParams({ category: 'rentals', ...area, subcategory: 'office-rental' }).toString()}`, seg)} />}
 
@@ -654,11 +715,11 @@ export default async function CategoryDistrictPage({ params }: Props) {
         <p className="max-w-prose text-base leading-relaxed text-body">
           {/* ⚠️ THE SCOPE'S TRUE COUNT, NOT THE PAGE'S. This read `listings.length` — the survivors of
               a 600-row window — and announced them as the district's inventory. */}
-          <DistrictLede
+          {size ? <RentalSizeLede bedrooms={size.bedrooms} place={searchPlace} total={total} linked={linked} /> : <DistrictLede
             total={total} name={cat.name} nameVi={cat.nameVi} categorySlug={cat.slug} place={searchPlace} linked={linked}
             homes={homes} homesLinked={homesLinked} slug={district}
-            linkable={districts.filter((d) => isIndexableCount(d.count)).map((d) => d.slug)}
-          />
+            linkable={linkable.map((d) => d.slug)}
+          />}
           {/* Long enough to count as a paragraph (owner, 2026-11-26 — grid-about.tsx); teacher profiles are not listings. The
               page's own wards when it has three, so its words are its own (district-wards.ts), else the general sentence. */}
           {cat.slug !== TEACHERS_CATEGORY_SLUG && total > 0 && <>{' '}{wards.length >= 3 ? <GridWards wards={wards} /> : <GridLedeTail />}</>}
@@ -667,7 +728,8 @@ export default async function CategoryDistrictPage({ params }: Props) {
             the snapshot has a figure for this district; the plain link otherwise (and on eno.forum,
             where RentIndexLink renders nothing). */}
         {rentals && data.inHcmc && (rent ? <DistrictRent place={place} slug={district} cells={rent.cells} asOf={rent.asOf} /> : <RentIndexLink />)}
-        {building && buildingRents.length > 0 && <DistrictRent place={place} slug={district} cells={buildingRents} asOf={{ en: formatCalendarDay(asOfNow, 'en'), vi: formatCalendarDay(asOfNow, 'vi'), iso: asOfNow }} />}
+        {building && buildingRents.length > 0 && <DistrictRent place={place} slug={district} cells={buildingRents} asOf={asOf} />}
+        {size && sizeRents && <RentalSizeBudgets bedrooms={size.bedrooms} place={searchPlace} rents={sizeRents} asOf={asOf} />}
         {/* The HCMC city page: the index by district (the index is HCMC's), its link when the snapshot is missing. */}
         {hcmcPage && (cityRents && cityRents.rows.length > 1 ? <CityRent place={place} rows={cityRents.rows} asOf={cityRents.asOf} seg={seg} /> : <RentIndexLink />)}
         {cat.slug !== TEACHERS_CATEGORY_SLUG && total > 0 && <>
