@@ -16,7 +16,9 @@ pub(crate) type Asked = (String, String, String, Option<String>, Option<String>)
 static ANSWERS: LazyLock<Mutex<HashMap<String, (i64, String)>>> = LazyLock::new(Mutex::default);
 static ASKED: Mutex<Vec<Asked>> = Mutex::new(Vec::new());
 
-pub(super) fn api() -> &'static str {
+pub(super) fn api(config: &Config) -> &'static str {
+    assert_eq!(config.get(RELAY_API), None);
+    assert_eq!(CLOUDFLARE, "https://rtc.live.cloudflare.com/v1/turn/keys");
     static API: OnceLock<String> = OnceLock::new();
     API.get_or_init(|| {
         let listener = TcpListener::bind("127.0.0.1:0").unwrap();
@@ -89,7 +91,7 @@ pub(crate) fn forget(key: &str) {
 
 /// Reaches the stand-in and nothing else.
 pub(crate) fn fetch() -> Fetch {
-    Fetch::inside(HangUp::Fails, &[api()]).unwrap()
+    Fetch::inside(HangUp::Fails, &[api(&Config::default())]).unwrap()
 }
 
 fn cx(settings: &[(&str, &str)]) -> Cx {

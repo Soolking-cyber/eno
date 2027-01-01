@@ -55,7 +55,9 @@ scripts/rust-login-chat-writes.sql
 scripts/rust-login-threads.sql
 scripts/rust-login-partner-keys.sql
 scripts/rust-login-sign-in-helpers.sql
+scripts/rust-login-sign-in.sql
 scripts/rust-login-ads.sql
+scripts/rust-login-checkout.sql
 scripts/site-member-count.sql
 scripts/rust-login-uploads.sql
 scripts/rust-login-teachers.sql

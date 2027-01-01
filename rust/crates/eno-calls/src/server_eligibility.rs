@@ -13,7 +13,7 @@ use std::sync::Arc;
 
 use axum::http::StatusCode;
 use eno_base::calls_types::{CallEndReason, CallMedia};
-use eno_base::edition::{Edition, EditionConfig};
+use eno_base::edition::EditionConfig;
 use eno_base::rental_check_desk_ids::RENTAL_DESK_SELLER_IDS;
 use eno_base::support_thread::SUPPORT_SELLER_ID;
 use eno_base::teachers_constants::TEACHER_LISTING_TYPE;
@@ -25,8 +25,7 @@ use eno_core::review_seat_listings::{SeatOpts, review_seat_meets_teacher};
 use eno_core::thread_kind::{ThreadKind, thread_kind};
 use eno_db::{Db, DbError, DbTime, Window, sqlx};
 use eno_trust::enforcement::messaging_gate;
-use eno_trust::kyc_identity::has_verified_identity;
-use eno_trust::kyc_person_gate::KycConfig;
+use eno_trust::kyc_identity::verified_profile_ids;
 use eno_trust::user_blocks::{blocking_on, is_blocked_between, is_staff_profile};
 use serde::{Deserialize, Serialize};
 use time::Duration;
@@ -83,6 +82,7 @@ pub struct ConversationForCall {
     pub seller_profile_id: Option<Uuid>,
     pub seller_id: String,
     pub listing_id: Option<String>,
+    /// Whether there is one is all that counts here, and all that is read: then it is the thread's own id.
     pub visa_application_id: Option<String>,
     pub listing_type: Option<String>,
 }
@@ -93,7 +93,7 @@ pub async fn load_conversation_for_call(
 ) -> Result<Option<ConversationForCall>, DbError> {
     let convo = sqlx::query_as(
         r#"SELECT c.id, c."buyerProfileId", c."sellerProfileId", c."sellerId", c."listingId",
-                  c."visaApplicationId"::text AS "visaApplicationId", l."listingType"
+                  CASE WHEN public.has_visa_case(c.id) THEN c.id END AS "visaApplicationId", l."listingType"
              FROM "Conversation" c
              LEFT JOIN "Listing" l ON l.id = c."listingId"
             WHERE c.id = $1"#,
@@ -165,8 +165,9 @@ pub async fn thread_permit_refusal(
 
 /// A verified identity whose document does not say "under 18".
 async fn verified_adult(cx: &Cx, person: Uuid, now: DbTime) -> Result<bool, DbError> {
-    let settings = KycConfig::new(Edition::Marketplace, &cx.config);
-    if !has_verified_identity(&cx.db, &settings, person).await? {
+    // By the decisions alone: the login of this service may not read the papers. ⛔ All of them, a revoked one too.
+    let verified = verified_profile_ids(&cx.db, &[person], DbTime::now(), None).await?;
+    if !verified.contains(&person) {
         return Ok(false);
     }
     // The year in Vietnam. A year does not say whether the birthday was already, so the year of the 18th birthday counts as under 18.

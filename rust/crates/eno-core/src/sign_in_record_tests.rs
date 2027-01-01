@@ -105,6 +105,8 @@ async fn a_write_that_takes_too_long_is_given_up() {
         let sql = AssertSqlSafe(sql.as_str().unwrap().to_owned());
         sqlx::raw_sql(sql).execute(&mut admin).await.unwrap();
     }
+    let functions = include_str!("../../../../scripts/rust-login-sign-in.sql");
+    sqlx::raw_sql(functions).execute(&mut admin).await.unwrap();
     let slow = "CREATE FUNCTION slow_record() RETURNS trigger LANGUAGE plpgsql AS $$ BEGIN PERFORM pg_sleep(17); RETURN NEW; END $$;
         CREATE TRIGGER slow BEFORE INSERT ON public.sign_in_record FOR EACH ROW EXECUTE FUNCTION slow_record()";
     sqlx::raw_sql(slow).execute(&mut admin).await.unwrap();
@@ -159,6 +161,8 @@ async fn the_same_steps_leave_the_same_rows() {
         let sql = AssertSqlSafe(sql.as_str().unwrap().to_owned());
         sqlx::raw_sql(sql).execute(&mut admin).await.unwrap();
     }
+    let functions = include_str!("../../../../scripts/rust-login-sign-in.sql");
+    sqlx::raw_sql(functions).execute(&mut admin).await.unwrap();
     let state = head["state"].as_str().unwrap();
     let fresh = || SignInRecord::new(db.clone(), &Config::default());
     let mut record = fresh();

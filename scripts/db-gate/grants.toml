@@ -30,6 +30,8 @@ functions = [
   "desk_seller_ids(text[])",
   "teacher_shop_ids()",
   "live_teacher_search_facts()",
+  # /sitemap.xml and /sitemaps/pages.xml: what the public pages of schools show of their reviews.
+  "school_review_facts()",
   # Launch wave L2. The footer's heartbeat: one visitor of today, and the numbers back.
   "site_touch(text, bytea, interval)",
   # The footer's count of members (scripts/site-member-count.sql): it reads addresses, which this login may not.
@@ -133,6 +135,9 @@ functions = [
   "own_ads(uuid, uuid)",
   "own_ad_hours(uuid, uuid, text[], timestamp without time zone)",
   "own_ad_orders(uuid, uuid, timestamp without time zone)",
+  # The order behind a checkout of UCP (scripts/rust-login-checkout.sql), for who names that checkout: its state and what it costs.
+  "orders_of_checkout(text, text, timestamp without time zone)",
+  "order_of_checkout(text, text)",
   # The nightly jobs (scripts/rust-login-timers.sql): steps over rows this login may not read. They answer with a number, or with ids.
   "close_late_school_proofs(timestamp without time zone, text[])",
   "erase_school_proof_links(timestamp without time zone, text[])",
@@ -144,6 +149,11 @@ functions = [
   "drop_cover_number(text)",
   "set_price_badges()",
   "sweep_sign_in_records()",
+  # Signing in and out (scripts/rust-login-sign-in.sql): the record of sessions the law asks for, which this login may only add to, and whether an
+  # address or a number belongs to an official partner, yes or no.
+  "note_sign_in(uuid, uuid, timestamp with time zone, inet)",
+  "note_sign_out(uuid, uuid, timestamp with time zone, inet)",
+  "is_partner_account(text, text)",
   # Teachers and schools (scripts/rust-login-teachers.sql). The login has no right on the tables of teachers, reviews, votes and reports. Every function
   # that shows or writes something of one person wants that person's session too. What a school sees of a teacher: only its own
   # thread, and the phone and the address only from teacher_contact(), which notes the lead in the same statement.
@@ -216,6 +226,8 @@ functions = [
   # answer of their buyer, by a live session.
   "shop_buy_link(text)",
   "own_sale_questions(uuid, uuid, text)",
+  # Calls (scripts/calls-ddl.mjs): tells the phones of a call something, when the change it tells of is saved.
+  "broadcast_call_event(text, text, jsonb)",
   # new-apple (scripts/rust-login-timers-2.sql): status and price of the new goods of three shops eno runs, and of nothing else.
   "new_goods_links(text)",
   "new_goods_sold(text[])",
@@ -290,7 +302,9 @@ select = ["id", "name", "ownerId", "officialPartner", "avatarColor", "avatarUrl"
 
 # Whether the shop is a person or a company, by the account of its owner.
 [tables.Profile]
-select = ["id", "accountType"]
+select = ["id", "accountType",
+  # /api/calls/{id}: the picture of the other person, and since when they are here.
+  "avatarUrl", "createdAt"]
 
 # /api/me, /api/conversations: the public short name of a shop or a person, and whose it is.
 [tables.Handle]
@@ -400,7 +414,7 @@ delete = true
 # Added: the bell of an answered offer and of a report.
 select = ["id", "recipientId", "type", "read"]
 insert = ["id", "recipientId", "type", "title", "body", "actorName", "conversationId", "listingId", "url", "read", "createdAt"]
-insert_if = "(((type = 'offer'::text) AND (url IS NULL)) OR ((type = 'dispute'::text) AND (url ~ '^/disputes/[A-Za-z0-9_-]{1,64}$'::text)))"
+insert_if = "(((type = ANY (ARRAY['offer'::text, 'call_missed'::text])) AND (url IS NULL)) OR ((type = 'dispute'::text) AND (url ~ '^/disputes/[A-Za-z0-9_-]{1,64}$'::text)))"
 update = ["read"]
 delete = true
 delete_if = "(type <> ALL (ARRAY['trustpilot_invited'::text, 'job_apply_by_noticed'::text]))"
@@ -414,7 +428,7 @@ insert = ["id", "kind", "message", "email", "profileId", "url", "userAgent", "st
 [tables.Message]
 select = ["id", "conversationId", "senderProfileId", "kind", "offerAmount", "offerStatus", "deletedAt"]
 insert = ["id", "conversationId", "senderProfileId", "body", "kind", "createdAt"]
-insert_if = "((kind = 'text'::text) AND (\"offerAmount\" IS NULL) AND (\"offerStatus\" IS NULL) AND (\"metaJson\" IS NULL) AND (\"deletedAt\" IS NULL) AND (body ~ '^(✅ Đã chấp nhận · Offer accepted|❌ Đã từ chối · Offer declined)( — [0-9]{1,3}(,[0-9]{3})* đ)?$'::text))"
+insert_if = "((\"offerAmount\" IS NULL) AND (\"offerStatus\" IS NULL) AND (\"metaJson\" IS NULL) AND (\"deletedAt\" IS NULL) AND (((kind = 'text'::text) AND (body ~ '^(✅ Đã chấp nhận · Offer accepted|❌ Đã từ chối · Offer declined)( — [0-9]{1,3}(,[0-9]{3})* đ)?$'::text)) OR ((kind = 'call'::text) AND (body ~ '^📞 (Cuộc gọi · Call · ([0-9]+:)?[0-9]{1,2}:[0-9]{2}|Cuộc gọi nhỡ · Missed call|Cuộc gọi không kết nối được · Call didn''t connect)$'::text))))"
 update = ["offerStatus", "deletedAt"]
 update_if = "(((kind = 'offer'::text) AND (\"offerStatus\" = 'pending'::text)) OR ((kind = 'text'::text) AND (\"deletedAt\" IS NULL)))"
 update_to = "(((kind = 'offer'::text) AND (\"offerStatus\" = ANY (ARRAY['accepted'::text, 'declined'::text])) AND (\"deletedAt\" IS NULL)) OR ((kind = 'text'::text) AND (\"offerStatus\" IS NULL)))"
@@ -440,10 +454,62 @@ update_to = "(status = 'open'::text)"
 insert = ["id", "reportId", "senderRole", "body", "createdAt"]
 insert_if = "((\"senderRole\" = 'system'::text) AND (body ~ '^[[][[]reported (review|help-comment|help-post) [a-z0-9]{8,40}[]][]]'::text))"
 
+# --- The sitemaps of the pages ---
+# Which public pages there are and when each last changed: posts of the help centre, years of the school awards, shop links and price changes.
+[tables.ForumPost]
+select = ["id", "editedAt", "createdAt", "status", "communitySlug"]
+
+[tables.SchoolAward]
+select = ["year"]
+
+[tables.SchoolAwardYear]
+select = ["year", "finalisedAt"]
+
+[tables.PartnerPurchaseLink]
+select = ["listingId", "updatedAt"]
+
+[tables.PriceChange]
+select = ["id", "listingId", "oldPrice", "newPrice", "createdAt"]
+
 # --- Calls ---
-# /api/calls/config: the switch for calls, one row. Who changed it and when is not read. A call itself stays with Next: no right on its tables.
+# /api/calls/config: the switch for calls, one row. Who changed it and when is not read.
 [tables.call_config]
 select = ["id", "mode", "cohort", "video", "relay"]
+
+# /api/calls/ringing and /api/calls/{id}/…: a call from the ringing on. Whose it is, the route asks by the two ids of the row. Not read: the two hashes
+# that stay when an account is erased, and version 1's safety code. No right to begin a call.
+[tables.call_session]
+select = ["id", "conversation_id", "caller_id", "callee_id", "media", "state", "end_reason", "protocol_version", "relay_provider", "caller_tab", "callee_tab", "caller_hold", "caller_hold_seq", "callee_hold", "callee_hold_seq", "caller_relay_user", "callee_relay_user", "caller_caps", "callee_caps", "ringing_at", "accepted_at", "ready_at", "connected_at", "ended_at", "caller_heartbeat_at", "callee_heartbeat_at"]
+update = ["state", "end_reason", "callee_tab", "caller_commit", "callee_nonce", "caller_reveal", "caller_tag", "callee_tag", "caller_hold", "caller_hold_seq", "callee_hold", "callee_hold_seq", "caller_relay_user", "callee_relay_user", "caller_caps", "callee_caps", "accepted_at", "ready_at", "connected_at", "ended_at", "caller_heartbeat_at", "callee_heartbeat_at"]
+
+# Who is in which call.
+[tables.call_lock]
+select = ["profile_id", "call_id"]
+insert = ["profile_id", "call_id"]
+update = ["call_id", "taken_at"]
+delete = true
+
+# What the phones of a live call need to find each other. It goes when the call ends.
+[tables.call_negotiation]
+select = ["call_id", "neg_id", "offer_sdp", "offer_meta", "answer_sdp", "caller_candidates", "callee_candidates"]
+insert = ["call_id", "neg_id", "offer_sdp", "offer_meta", "answer_sdp", "caller_candidates", "callee_candidates"]
+update = ["offer_sdp", "offer_meta", "answer_sdp", "caller_candidates", "callee_candidates", "updated_at"]
+delete = true
+
+[tables.call_signal_key]
+select = ["call_id"]
+insert = ["call_id", "sender", "idem"]
+delete = true
+
+# Numbers about a call, added once and not read.
+[tables.call_telemetry]
+select = ["call_id", "role", "seq"]
+insert = ["call_id", "role", "seq", "payload"]
+
+# Whether a checked document says that somebody is under 18. Only the year of papers that stand; no name, no number.
+[tables.identity_verifications]
+select = ["id", "profileId", "status", "birthYear"]
+select_if = "(status = 'verified'::text)"
 
 # --- The nightly jobs (group 7) ---
 # school-proof-retention, teacher-draft-retention: through functions, see above. warm-translations: Listing and Translation, as above. video-gc: Listing, and

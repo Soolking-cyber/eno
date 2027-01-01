@@ -239,16 +239,12 @@ async fn blocked(tx: &mut Tx<'_>, blocking_on: bool, a: Uuid, b: Uuid) -> Result
     if !blocking_on {
         return Ok(false);
     }
-    let block: Option<i32> = sqlx::query_scalar(
-        r#"SELECT 1 FROM "ForumUserBlock"
-            WHERE ("blockerProfileId" = $1 AND "blockedProfileId" = $2) OR ("blockerProfileId" = $2 AND "blockedProfileId" = $1)
-            LIMIT 1"#,
-    )
-    .bind(a)
-    .bind(b)
-    .fetch_optional(&mut **tx)
-    .await?;
-    Ok(block.is_some())
+    let blockers: Vec<Uuid> = sqlx::query_scalar("SELECT public.blocked_between($1, $2)")
+        .bind(a)
+        .bind(b)
+        .fetch_all(&mut **tx)
+        .await?;
+    Ok(!blockers.is_empty())
 }
 
 /// The switch `ugc-safety`.

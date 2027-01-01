@@ -101,7 +101,7 @@ fn topic(call: Uuid) -> String {
 
 async fn display_name(db: &Db, person: Uuid) -> Result<String, DbError> {
     let profile: Option<(Option<String>, Option<String>)> =
-        sqlx::query_as(r#"SELECT "displayName", email FROM "Profile" WHERE id = $1"#)
+        sqlx::query_as("SELECT name, email FROM public.called_in_a_notice($1)")
             .bind(person)
             .fetch_optional(db)
             .await?;

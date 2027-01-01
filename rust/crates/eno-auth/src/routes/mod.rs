@@ -17,8 +17,14 @@ pub mod handoff_open;
 pub mod handoff_redeem;
 pub mod handoff_url;
 pub mod native_config;
+pub mod native_session;
+pub mod otp_channel;
+pub mod password;
 pub mod providers;
 pub mod signed_out;
+pub mod verify;
 
 #[cfg(test)]
 pub(crate) mod return_tests;
+#[cfg(test)]
+mod session_routes_tests;

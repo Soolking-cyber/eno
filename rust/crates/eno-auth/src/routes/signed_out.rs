@@ -3,7 +3,7 @@
 //! The address a person signs out from, for the record the law asks for. The sign-out button calls this just before the session ends, with
 //! the session's own token. It ends nothing itself, and only the token names the session: the body is never read.
 //!
-//! ⛔ Next answers this address until sign-in itself moves: before that the service's login may not write the record
+//! ⛔ Only after `scripts/rust-login-sign-in.sql` and its line in `grants.toml`: before that the service's login may not write the record
 //! ([`eno_core::sign_in_record`]), and every sign-out would be lost with nothing but a line in the log.
 
 #![warn(unused, clippy::all, clippy::todo)]
@@ -24,6 +24,8 @@ use eno_guard::{ApiError, ClientIp, Json, exports};
 use eno_session::admin::{Caller, put_set_cookies};
 use serde_json::json;
 
+use crate::native_auth::to_its_end;
+
 /// For all requests of the service.
 #[derive(Default)]
 struct Kept {
@@ -36,7 +38,11 @@ pub fn routes() -> Router<Cx> {
     let post = async move |State(cx): State<Cx>, request: Request| {
         let visitor = request.extensions().get::<ClientIp>();
         let visitor = visitor.and_then(|ClientIp(ip)| ip.parse().ok());
-        signed_out(&cx, &kept, request.headers(), visitor).await
+        let (kept, headers) = (Arc::clone(&kept), request.headers().clone());
+        let db = cx.db.clone();
+        // The page is on its way out: who has left by now has signed out all the same.
+        let work = async move { signed_out(&cx, &kept, &headers, visitor).await };
+        to_its_end(&db, work).await
     };
     Router::new().route("/api/auth/signed-out", exports().post(post).done())
 }

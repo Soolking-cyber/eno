@@ -22,10 +22,22 @@ use crate::server_config::RelayProvider;
 const LOGIN_LIVES_S: u32 = 2 * 3600 + 15 * 60;
 const BOUNDS: Bounds = Bounds::new(Duration::from_secs(4), 64 * 1024);
 
-/// Where Cloudflare makes and takes back logins. The tests have a server of their own.
+/// Where Cloudflare makes and takes back logins.
+const CLOUDFLARE: &str = "https://rtc.live.cloudflare.com/v1/turn/keys";
+/// Another address for that, on this machine. The server sets it itself where every outside service is a stand-in.
+pub const RELAY_API: &str = "ENO_RS_CALLS_RELAY_API";
+
+/// The settings of the relay, as the Next container has them.
+pub const RELAY_SETTINGS: [&str; 4] = [
+    "CF_TURN_KEY_ID",
+    "CF_TURN_KEY_API_TOKEN",
+    "CALLS_RELAY_EXTRA_RANGES",
+    "ENO_TURN_RELAY_IPS",
+];
+
 #[cfg(not(test))]
-fn api() -> &'static str {
-    "https://rtc.live.cloudflare.com/v1/turn/keys"
+fn api(config: &Config) -> &str {
+    config.get(RELAY_API).unwrap_or(CLOUDFLARE)
 }
 #[cfg(test)]
 use tests::api;
@@ -114,7 +126,7 @@ pub async fn mint_relay_credential(
     now: DbTime,
 ) -> Option<RelayGrant> {
     let (id, token) = key(&cx.config, provider)?;
-    let (api, id) = (api(), encode_component(id));
+    let (api, id) = (api(&cx.config), encode_component(id));
     let call = Call::post(format!("{api}/{id}/credentials/generate-ice-servers"))
         .bearer(token)
         .json(&json!({ "ttl": LOGIN_LIVES_S }));
@@ -207,7 +219,8 @@ pub async fn revoke_relay_credential(cx: &Cx, provider: RelayProvider, handle: O
     let Some((id, token)) = key(&cx.config, provider) else {
         return;
     };
-    let (api, id, handle) = (api(), encode_component(id), encode_component(handle));
+    let api = api(&cx.config);
+    let (id, handle) = (encode_component(id), encode_component(handle));
     let call = Call::post(format!("{api}/{id}/credentials/{handle}/revoke")).bearer(token);
     let provider = provider.as_str();
     match cx.fetch.send(call, BOUNDS).await {

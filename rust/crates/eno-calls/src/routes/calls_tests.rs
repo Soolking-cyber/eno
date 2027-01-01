@@ -1,4 +1,5 @@
-//! Answers, effects and rows recorded from TypeScript by `oracle/routes.ts`, for all ten routes. There the caller was mocked; here a token
+//! Answers, effects and rows recorded from TypeScript by `oracle/routes.ts`, for the nine routes of a call; `/api/calls/config` is compared in
+//! `rust/db-tests`. There the caller was mocked; here a token
 //! names the same person and a stand-in auth server accepts it.
 
 use std::{

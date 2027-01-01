@@ -37,6 +37,8 @@ const OUR_FAULT: [&str; 3] = [
 pub struct TurnstileCfg {
     /// None: not configured, and then every visitor passes.
     secret: Option<String>,
+    /// Cloudflare. The test of a whole route has a server of its own in its place.
+    url: String,
 }
 
 impl TurnstileCfg {
@@ -44,8 +46,12 @@ impl TurnstileCfg {
     #[must_use]
     pub fn new(config: &Config) -> Self {
         let secret = config.get("TURNSTILE_SECRET_KEY").map(trim);
+        let url = VERIFY_URL;
+        #[cfg(test)]
+        let url = config.get("TEST_TURNSTILE_URL").unwrap_or(url);
         Self {
             secret: secret.filter(|s| !s.is_empty()).map(str::to_owned),
+            url: url.to_owned(),
         }
     }
 }
@@ -72,13 +78,15 @@ pub async fn verify_turnstile(
     ip: Option<&str>,
     request_host: Option<&str>,
 ) -> bool {
-    live().verify(cfg, fetch, token, ip, request_host).await
+    live(&cfg.url)
+        .verify(cfg, fetch, token, ip, request_host)
+        .await
 }
 
 /// Cloudflare itself.
-fn live() -> Service<'static, fn(Option<&str>) -> bool> {
+fn live(url: &str) -> Service<'_, fn(Option<&str>) -> bool> {
     Service {
-        url: VERIFY_URL,
+        url,
         limit: LIMIT,
         is_live: is_production_eno_host,
     }

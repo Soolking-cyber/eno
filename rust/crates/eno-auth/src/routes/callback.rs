@@ -434,7 +434,7 @@ async fn strip(jar: &mut SessionJar, signed_in: &SignedIn, whose: &str) -> bool 
             .set_session(field("access_token"), field("refresh_token"))
             .await
         {
-            Ok(()) => return true,
+            Ok(_) => return true,
             Err(error) => {
                 let message = format!("[auth] {whose}_session_rewrite_failed");
                 say_failed(

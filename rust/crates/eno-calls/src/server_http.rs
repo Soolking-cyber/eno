@@ -11,13 +11,11 @@ use axum::body::Body;
 use axum::extract::Request;
 use axum::http::{HeaderMap, StatusCode, header::CONTENT_LENGTH};
 use eno_base::calls_types::{CallEndReason, CallRole, CallState};
-use eno_base::edition::Edition;
 use eno_base::utils::mask_email_handle;
-use eno_core::cx::{Config, Cx, Error};
+use eno_core::cx::{Cx, Error};
 use eno_db::{Db, DbError, DbTime, sqlx};
 use eno_guard::{ApiError, BodyFault, code, read_bytes};
-use eno_trust::kyc_identity::has_verified_identity;
-use eno_trust::kyc_person_gate::KycConfig;
+use eno_trust::kyc_identity::verified_profile_ids;
 use js_compat::{json, text::utf16_len};
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
@@ -82,6 +80,7 @@ pub async fn peer_card(
     peer: Option<Uuid>,
     buyer: Option<Uuid>,
 ) -> Result<PeerCard, Error> {
+    /// Name, address (only where there is no name), picture, since when.
     type Row = (Option<String>, Option<String>, Option<String>, DbTime);
 
     let Some(peer) = peer else {
@@ -95,17 +94,18 @@ pub async fn peer_card(
     };
     let profile = async {
         let row: Option<Row> = sqlx::query_as(
-            r#"SELECT "displayName", email, "avatarUrl", "createdAt" FROM "Profile" WHERE id = $1"#,
+            r#"SELECT c.name, c.email, p."avatarUrl", p."createdAt" FROM "Profile" p, public.called_in_a_notice(p.id) c WHERE p.id = $1"#,
         )
         .bind(peer)
         .fetch_optional(db)
         .await?;
         Ok::<_, DbError>(row)
     };
-    // The settings decide only which residence counts, and that is not asked here.
-    let settings = KycConfig::new(Edition::Marketplace, &Config::default());
+    // By the decisions alone: the login of this service may not read the papers. ⛔ All of them, a revoked one too.
+    let ids = [peer];
     let (profile, verified) =
-        tokio::try_join!(profile, has_verified_identity(db, &settings, peer))?;
+        tokio::try_join!(profile, verified_profile_ids(db, &ids, DbTime::now(), None))?;
+    let verified = verified.contains(&peer);
     let side = buyer.map(|buyer| if buyer == peer { "buyer" } else { "seller" });
     let (name, avatar_url, member_since) = match profile {
         Some((name, email, avatar, since)) => (

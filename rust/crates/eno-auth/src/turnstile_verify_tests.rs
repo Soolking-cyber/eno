@@ -257,7 +257,7 @@ async fn without_a_secret_or_a_token_nobody_is_asked() {
 /// Written out here: at another address the answer is no JSON, and then every visitor passes.
 #[test]
 fn a_route_asks_cloudflare_for_five_seconds_at_most() {
-    let live = live();
+    let live = live(VERIFY_URL);
     assert_eq!(
         live.url,
         "https://challenges.cloudflare.com/turnstile/v0/siteverify"
@@ -271,7 +271,7 @@ fn a_route_asks_cloudflare_for_five_seconds_at_most() {
 fn the_live_sites_are_the_ones_typescript_knows() {
     let kept = include_str!("../tests/fixtures/area-auth-3.json");
     let cases: Vec<Case> = serde_json::from_value(js_compat::json::parse(kept).unwrap()).unwrap();
-    let is_live = live().is_live;
+    let is_live = live(VERIFY_URL).is_live;
     assert!(is_live(Some("eno.vn")));
     assert!(!is_live(Some("localhost")));
     for (host, live) in cases.iter().flat_map(|case| &case.hosts) {

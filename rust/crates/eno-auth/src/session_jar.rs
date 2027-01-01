@@ -40,9 +40,7 @@ use serde_json::{Map, Value, json as value};
 use url::Url;
 use uuid::Uuid;
 
-use crate::{
-    apple_siwa::decode_jwt_payload, auth_finish::finish_sign_in, native_auth::cookie_line,
-};
+use crate::{auth_finish::finish_sign_in, native_auth::cookie_line};
 
 /// What the client of the TypeScript calls itself.
 const CLIENT: &str = "supabase-ssr/0.12.7 createServerClient";
@@ -613,28 +611,31 @@ impl SessionJar {
         }
     }
 
-    /// `setSession`: saves a session made anew of these two and the user, so without anything else that was in it.
-    pub async fn set_session(&mut self, access: &str, refresh: &str) -> Result<(), JarError> {
+    /// `setSession`: saves a session made anew of these two and the user, so without anything else that was in it. The answer is the user, null
+    /// when the auth server renewed the session and named none.
+    pub async fn set_session(&mut self, access: &str, refresh: &str) -> Result<Value, JarError> {
         if access.is_empty() || refresh.is_empty() {
             return Err(AuthError::SessionMissing.into());
         }
         let now = now_ms() / 1000.0;
-        let payload = decode_jwt_payload(access).ok_or(AuthError::Api {
+        let payload = claims_of(access).ok_or(AuthError::Api {
             status: 400,
             code: Some("invalid_jwt".to_owned()),
         })?;
         let ends = payload.get("exp").filter(|ends| truthy(Some(ends)));
         let left = to_number(ends) - now;
-        let Some(ends) = ends.filter(|_| left > 0.0) else {
-            return self.renew(refresh).await.map(|_| ());
+        // One that is no number is never over, as in `auth-js`: the auth server judges the token.
+        let Some(ends) = ends.filter(|_| left.is_nan() || left > 0.0) else {
+            let mut session = self.renew(refresh).await?;
+            return Ok(session["user"].take());
         };
         let user = self.user_of(access).await?;
         let session = value!({
-            "access_token": access, "refresh_token": refresh, "user": user, "token_type": "bearer",
+            "access_token": access, "refresh_token": refresh, "user": &user, "token_type": "bearer",
             "expires_in": left, "expires_at": ends,
         });
         self.save(&session);
-        Ok(())
+        Ok(user)
     }
 
     /// `refreshSession()`
@@ -754,6 +755,21 @@ impl SessionJar {
         }
         onboarding_of(cx, id).await?.ok_or_else(none)
     }
+}
+
+/// `decodeJWT` of `auth-js`, unverified: three parts of base64url, the first two of them JSON.
+fn claims_of(token: &str) -> Option<Value> {
+    let coded = |part: &&str| {
+        let good = |b: u8| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_');
+        part.len() % 4 != 1 && part.bytes().all(good)
+    };
+    let parts: Vec<&str> = token.split('.').collect();
+    let [head, claims, _] = parts[..] else {
+        return None;
+    };
+    let read = |part| json::parse(std::str::from_utf8(&base64::decode_lenient(part)).ok()?).ok();
+    read(head).filter(|_| parts.iter().all(coded))?;
+    read(claims).filter(|claims| !claims.is_null())
 }
 
 async fn onboarding_of(cx: &Cx, id: Uuid) -> Result<Option<OnboardingState>, DbError> {

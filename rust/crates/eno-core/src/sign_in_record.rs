@@ -2,9 +2,9 @@
 //!
 //! The log the law asks for (Decree 333/2026, Art 16.6): which address an account signed in and out from.
 //!
-//! ⛔ Nothing may call this before sign-in itself moves. Until then the TypeScript keeps the record, and Rust reaches it through
-//! `/api/internal/session` (decision 45). The login of this service has no grant on `sign_in_record` nor on the schema `auth`
-//! (decision 38), so every statement here is refused. A grant without a row rule would be worse: the sweep would find no rows and answer 0.
+//! ⛔ Only a route of sign-in itself writes it, after `scripts/rust-login-sign-in.sql` and its lines in `grants.toml`. For every other route the
+//! TypeScript keeps the record, and Rust reaches it through `/api/internal/session` (decision 45). The export below reads what the login may
+//! not (decision 38).
 //!
 //! ⛔ It never blocks or fails a request, and erasing an account leaves its rows here on purpose.
 
@@ -111,16 +111,9 @@ impl std::fmt::Display for WriteError {
     }
 }
 
-// The auth server's own time of the sign-in where the session is still there, the token's otherwise.
-const SIGN_IN: &str = "INSERT INTO public.sign_in_record (session_id, profile_id, signed_in_at, first_seen_ip)
-     VALUES ($1::uuid, $2::uuid, COALESCE((SELECT s.created_at FROM auth.sessions s WHERE s.id = $1::uuid), $3::timestamptz), $4::inet)
-     ON CONFLICT (session_id) DO NOTHING";
-
-// The row of the sign-in may not be there yet. The latest sign-out stands: after one that failed the person is still signed in.
-const SIGN_OUT: &str = "INSERT INTO public.sign_in_record (session_id, profile_id, signed_in_at, first_seen_ip, signed_out_at, sign_out_ip)
-     VALUES ($1::uuid, $2::uuid, COALESCE((SELECT s.created_at FROM auth.sessions s WHERE s.id = $1::uuid), $3::timestamptz), $4::inet, now(), $4::inet)
-     ON CONFLICT (session_id) DO UPDATE SET signed_out_at = now(), sign_out_ip = EXCLUDED.sign_out_ip
-       WHERE sign_in_record.profile_id = EXCLUDED.profile_id";
+// scripts/rust-login-sign-in.sql: the login has no right on the record nor on the sessions, whose own time of the sign-in goes before the token's.
+const SIGN_IN: &str = "SELECT public.note_sign_in($1::uuid, $2::uuid, $3::timestamptz, $4::inet)";
+const SIGN_OUT: &str = "SELECT public.note_sign_out($1::uuid, $2::uuid, $3::timestamptz, $4::inet)";
 
 async fn write(
     db: &Db,

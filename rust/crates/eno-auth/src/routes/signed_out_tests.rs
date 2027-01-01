@@ -106,10 +106,8 @@ async fn nobody_is_signed_in_without_an_auth_server() {
     }
 }
 
-/// `AUTH_2_DB="$(fleetdb area-auth-2)"`: a throwaway database with the site's tables. The record is made anew in it.
-#[tokio::test]
-#[ignore = "needs a throwaway database"]
-async fn the_rows_of_the_typescript() {
+/// A throwaway database whose record is made anew, and the first line of the recording.
+async fn new_record() -> (String, PgConnection, Value) {
     let url = std::env::var("AUTH_2_DB").unwrap();
     assert!(
         url.contains("@127.0.0.1:5571/eno_gate_u_"),
@@ -121,6 +119,27 @@ async fn the_rows_of_the_typescript() {
         let sql = AssertSqlSafe(sql.as_str().unwrap().to_owned());
         sqlx::raw_sql(sql).execute(&mut admin).await.unwrap();
     }
+    let functions = include_str!("../../../../../scripts/rust-login-sign-in.sql");
+    sqlx::raw_sql(functions).execute(&mut admin).await.unwrap();
+    (url, admin, head)
+}
+
+/// The rows of the record as the recording has them.
+async fn rows(admin: &mut PgConnection, head: &Value) -> Value {
+    let rows = AssertSqlSafe(head["state"].as_str().unwrap().to_owned());
+    let rows: String = sqlx::query_scalar(rows).fetch_one(admin).await.unwrap();
+    serde_json::from_str(&rows).unwrap()
+}
+
+/// One table for all of them, and it is made anew: one at a time.
+static TURN: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
+
+/// `AUTH_2_DB="$(fleetdb area-auth-2)"`: a throwaway database with the site's tables. The record is made anew in it.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn the_rows_of_the_typescript() {
+    let _turn = TURN.lock().await;
+    let (url, mut admin, head) = new_record().await;
     let service = Service::start();
     let on = routes().with_state(cx(Some(&service), &url, &[]));
     let off = routes().with_state(cx(Some(&service), &url, &[("SIGN_IN_RECORD", "0")]));
@@ -131,12 +150,7 @@ async fn the_rows_of_the_typescript() {
         tokio::time::sleep(Duration::from_millis(150)).await;
         let mut left = Value::Null;
         for _ in 0..50 {
-            let rows = AssertSqlSafe(head["state"].as_str().unwrap().to_owned());
-            let rows: String = sqlx::query_scalar(rows)
-                .fetch_one(&mut admin)
-                .await
-                .unwrap();
-            left = serde_json::from_str(&rows).unwrap();
+            left = rows(&mut admin, &head).await;
             if left == case["left"] {
                 break;
             }
@@ -144,4 +158,39 @@ async fn the_rows_of_the_typescript() {
         }
         assert_eq!(left, case["left"], "{case}");
     }
+}
+
+/// The button does not wait for this address, so the page is often gone before the auth server has spoken.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn who_has_left_by_then_has_signed_out_all_the_same() {
+    let _turn = TURN.lock().await;
+    let (url, mut admin, head) = new_record().await;
+    let service = Service::start();
+    let mut signs_out = cases("token").into_iter();
+    let case = signs_out.find(|case| case["status"] == 200).unwrap();
+    judges(&service, &case);
+    // In front of the auth server: holds the question until the visitor is gone.
+    let slow = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
+    let front = format!("http://{}", slow.local_addr().unwrap());
+    let settings = [("NEXT_PUBLIC_SUPABASE_URL", front.as_str())];
+    let routes = routes().with_state(cx(Some(&service), &url, &settings));
+    let visitor = tokio::spawn(async move { send(&routes, asks(&case)).await });
+    let (mut asked, _) = tokio::time::timeout(Duration::from_secs(10), slow.accept())
+        .await
+        .unwrap()
+        .unwrap();
+    visitor.abort();
+    assert!(visitor.await.unwrap_err().is_cancelled());
+    let behind = service.url.strip_prefix("http://").unwrap();
+    let mut behind = tokio::net::TcpStream::connect(behind).await.unwrap();
+    // A question that has broken off is an error here; the rows tell.
+    let _ = tokio::io::copy_bidirectional(&mut asked, &mut behind).await;
+    for _ in 0..50 {
+        if rows(&mut admin, &head).await != json!([]) {
+            return;
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    panic!("the sign-out was not written");
 }

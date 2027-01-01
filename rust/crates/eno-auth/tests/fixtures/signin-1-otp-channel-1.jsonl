@@ -1,0 +1,70 @@
+{"payloads":{"good":"{\"sub\":\"00000000-0000-4000-8000-000000000001\",\"exp\":4102444800}","old":"{\"sub\":\"00000000-0000-4000-8000-000000000001\",\"exp\":1000000000}","new":"{\"sub\":\"00000000-0000-4000-8000-000000000001\",\"exp\":4102444800,\"n\":2}","never":"{\"sub\":\"00000000-0000-4000-8000-000000000001\"}","text":"{\"sub\":\"00000000-0000-4000-8000-000000000001\",\"exp\":\"x\"}","zero":"{\"sub\":\"00000000-0000-4000-8000-000000000001\",\"exp\":0}","kept":"{\"sub\":\"00000000-0000-4000-8000-000000000001\",\"exp\":4102444800,\"k\":1}","null":"null","five":"5"},"words":["\"body\":\"{\\\"channel\\\":\\\"telegram\\\",\\\"configured\\\":{\\\"telegram\\\":true,\\\"whatsapp\\\":false,\\\"zalo\\\":true}}\"","\"body\":\"{\\\"channel\\\":null,\\\"configured\\\":{\\\"telegram\\\":true,\\\"whatsapp\\\":false,\\\"zalo\\\":true}}\"","\"headers\":{\"content-type\":\"application/json;charset=utf-8\"}","\"cf-connecting-ip\":\"198.51.100.10\"","/api/auth/otp-channel?phone="],"empty":"TRUNCATE rl_window, rl_cooldown, kv_store","rows":"SELECT json_build_object('limits', (SELECT coalesce(json_agg(json_build_array(name, key, n) ORDER BY name, key), '[]') FROM (SELECT name, key, sum(count)::int AS n FROM rl_window GROUP BY 1, 2) w),\n 'kv', (SELECT coalesce(json_agg(json_build_array(key, CASE WHEN key LIKE 'pwfail:%' THEN jsonb_build_array(value->'n', CASE WHEN (value->>'until')::float8 = 0 THEN 0 ELSE round(((value->>'until')::float8 - (value->>'startedAt')::float8) / 1000) END, round((extract(epoch FROM now()) * 1000 - (value->>'startedAt')::float8) / 60000)) ELSE value END, round(extract(epoch FROM expires_at - now()) / 60)::int) ORDER BY key), '[]') FROM kv_store))::text AS t"}
+{"run":"otp-channel: numbers","env":{"NODE_ENV":"production","NEXT_PUBLIC_SUPABASE_URL":"SERVER","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"pub-key","SUPABASE_SECRET_KEY":"test-secret","TURNSTILE_SECRET_KEY":"ts-secret","SUPABASE_INTERNAL_FETCH":"true"}}
+{"sql":"INSERT INTO kv_store (key, value, expires_at) VALUES ('otp-ch:84901234567', '\"telegram\"', now() + interval '10 minutes')"}
+{"sql":"INSERT INTO kv_store (key, value, expires_at) VALUES ('otp-ch:61455123456', '\"whatsapp\"', now() + interval '10 minutes')"}
+{"sql":"INSERT INTO kv_store (key, value, expires_at) VALUES ('otp-ch:8490123456', '\"sms\"', now() + interval '10 minutes')"}
+{"sql":"INSERT INTO kv_store (key, value, expires_at) VALUES ('otp-ch:84901234568', 'null', now() + interval '10 minutes')"}
+{"sql":"INSERT INTO kv_store (key, value, expires_at) VALUES ('otp-ch:84901234569', '{\"a\":[1.50]}', now() + interval '10 minutes')"}
+{"sql":"INSERT INTO kv_store (key, value, expires_at) VALUES ('otp-ch:84901234560', '\"\"', now() + interval '10 minutes')"}
+{"ask":["GET","/api/auth/otp-channel",{"cf-connecting-ip":"203.0.113.148"}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.148",1]],"kv":[0,["otp-ch:61455123456","whatsapp",10],["otp-ch:8490123456","sms",10],["otp-ch:84901234560","",10],["otp-ch:84901234567","telegram",10],["otp-ch:84901234568",null,10],["otp-ch:84901234569",{"a":[1.5]},10]]}}}
+{"ask":["GET","~W4~",{"cf-connecting-ip":"203.0.113.149"}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.149",1]]}}}
+{"ask":["GET","~W4~0901234567",{"cf-connecting-ip":"203.0.113.150"}],"out":{"status":200,~W0~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.150",1]]}}}
+{"ask":["GET","~W4~%2B84901234567",{"cf-connecting-ip":"203.0.113.151"}],"out":{"status":200,~W0~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.151",1]]}}}
+{"ask":["GET","~W4~+84901234567",{"cf-connecting-ip":"203.0.113.152"}],"out":{"status":200,~W0~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.152",1]]}}}
+{"ask":["GET","~W4~84%2090%20123%2045%2067",{"cf-connecting-ip":"203.0.113.153"}],"out":{"status":200,~W0~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.153",1]]}}}
+{"ask":["GET","~W4~901234567",{"cf-connecting-ip":"203.0.113.154"}],"out":{"status":200,~W0~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.154",1]]}}}
+{"ask":["GET","~W4~%2B61455123456",{"cf-connecting-ip":"203.0.113.155"}],"out":{"status":200,"body":"{\"channel\":\"whatsapp\",\"configured\":{\"telegram\":true,\"whatsapp\":false,\"zalo\":true}}",~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.155",1]]}}}
+{"ask":["GET","~W4~61455123456",{"cf-connecting-ip":"203.0.113.156"}],"out":{"status":200,"body":"{\"channel\":\"whatsapp\",\"configured\":{\"telegram\":true,\"whatsapp\":false,\"zalo\":true}}",~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.156",1]]}}}
+{"ask":["GET","~W4~0901234568",{"cf-connecting-ip":"203.0.113.157"}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.157",1]]}}}
+{"ask":["GET","~W4~0901234569",{"cf-connecting-ip":"203.0.113.158"}],"out":{"status":200,"body":"{\"channel\":{\"a\":[1.5]},\"configured\":{\"telegram\":true,\"whatsapp\":false,\"zalo\":true}}",~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.158",1]]}}}
+{"ask":["GET","~W4~0901234560",{"cf-connecting-ip":"203.0.113.159"}],"out":{"status":200,"body":"{\"channel\":\"\",\"configured\":{\"telegram\":true,\"whatsapp\":false,\"zalo\":true}}",~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.159",1]]}}}
+{"ask":["GET","~W4~090123456",{"cf-connecting-ip":"203.0.113.160"}],"out":{"status":200,"body":"{\"channel\":\"sms\",\"configured\":{\"telegram\":true,\"whatsapp\":false,\"zalo\":true}}",~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.160",1]]}}}
+{"ask":["GET","~W4~8490123456",{"cf-connecting-ip":"203.0.113.161"}],"out":{"status":200,"body":"{\"channel\":\"sms\",\"configured\":{\"telegram\":true,\"whatsapp\":false,\"zalo\":true}}",~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.161",1]]}}}
+{"ask":["GET","~W4~12345678",{"cf-connecting-ip":"203.0.113.162"}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.162",1]]}}}
+{"ask":["GET","~W4~abc",{"cf-connecting-ip":"203.0.113.163"}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.163",1]]}}}
+{"ask":["GET","/api/auth/otp-channel?Phone=0901234567",{"cf-connecting-ip":"203.0.113.164"}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.164",1]]}}}
+{"ask":["GET","~W4~x&phone=0901234567",{"cf-connecting-ip":"203.0.113.165"}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.165",1]]}}}
+{"ask":["GET","~W4~0901234567&phone=x",{"cf-connecting-ip":"203.0.113.166"}],"out":{"status":200,~W0~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.166",1]]}}}
+{"ask":["GET","~W4~%zz0901234567",{"cf-connecting-ip":"203.0.113.167"}],"out":{"status":200,~W0~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.167",1]]}}}
+{"ask":["GET","~W4~%EF%BC%90901234567",{"cf-connecting-ip":"203.0.113.168"}],"out":{"status":200,~W0~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.168",1]]}}}
+{"ask":["GET","/api/auth/otp-channel?a=b;phone=0901234567",{"cf-connecting-ip":"203.0.113.169"}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.169",1]]}}}
+{"run":"otp-channel: the address","env":{"NODE_ENV":"production","NEXT_PUBLIC_SUPABASE_URL":"SERVER","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"pub-key","SUPABASE_SECRET_KEY":"test-secret","TURNSTILE_SECRET_KEY":"ts-secret","SUPABASE_INTERNAL_FETCH":"true"}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","198.51.100.10",1]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",2]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",3]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",4]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",5]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",6]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",7]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",8]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",9]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",10]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",11]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",12]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",13]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",14]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",15]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",16]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",17]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",18]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",19]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",20]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",21]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",22]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",23]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",24]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",25]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",26]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",27]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",28]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",29]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",30]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":429,"body":"{\"channel\":null}",~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",31]]}}}
+{"ask":["GET","~W4~",{~W3~}],"out":{"status":429,"body":"{\"channel\":null}",~W2~,"rows":{"limits":[1,["otp-channel-read","198.51.100.10",32]]}}}
+{"run":"otp-channel: no database","env":{"NODE_ENV":"production","NEXT_PUBLIC_SUPABASE_URL":"SERVER","NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY":"pub-key","SUPABASE_SECRET_KEY":"test-secret","TURNSTILE_SECRET_KEY":"ts-secret","SUPABASE_INTERNAL_FETCH":"true"}}
+{"sql":"INSERT INTO kv_store (key, value, expires_at) VALUES ('otp-ch:84901234567', '\"telegram\"', now() + interval '10 minutes')"}
+{"down":"kv_get"}
+{"ask":["GET","~W4~0901234567",{"cf-connecting-ip":"203.0.113.202"}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.202",1]],"kv":[0,["otp-ch:84901234567","telegram",10]]}}}
+{"ask":["GET","/api/auth/otp-channel",{"cf-connecting-ip":"203.0.113.203"}],"out":{"status":200,~W1~,~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.203",1]]}}}
+{"down":"rl_check"}
+{"ask":["GET","~W4~0901234567",{"cf-connecting-ip":"203.0.113.204"}],"out":{"status":429,"body":"{\"channel\":null}",~W2~,"rows":{"limits":[0,["otp-channel-read","203.0.113.202",1],["otp-channel-read","203.0.113.203",1]],"kv":[0,["otp-ch:84901234567","telegram",10]]}}}
