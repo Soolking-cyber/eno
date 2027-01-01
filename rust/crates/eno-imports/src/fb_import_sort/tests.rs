@@ -82,9 +82,14 @@ fn a_shelf_without_posts_is_not_filed_one_level_up() {
 
 #[test]
 fn chips_as_the_typescript() {
+    // Recorded in 2026, when 2027 was the newest model year on sale and 2028 was refused: both move with the calendar.
+    let since = time::OffsetDateTime::now_utc().year() - 2026;
     let mut seen = 0;
     for line in CHIPS.lines() {
-        let case: Value = serde_json::from_str(line).unwrap();
+        let line = line
+            .replace("\"year\":2028", &format!("\"year\":{}", 2028 + since))
+            .replace("\"year\":2027", &format!("\"year\":{}", 2027 + since));
+        let case: Value = serde_json::from_str(&line).unwrap();
         let (category, sub) = (case["c"].as_str().unwrap(), case["s"].as_str());
         let facets = askable_facets_for(category, sub);
         let ranges = range_facets_for(category, sub);
