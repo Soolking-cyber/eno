@@ -143,6 +143,7 @@ async function sizeLinks(slugs: Promo['sizes']): Promise<LaneProps['sizes']> {
   const links = await Promise.all((slugs ?? []).map(async (slug) => {
     const page = rentalSizePageForSlug(slug)
     if (!page) return null
+    // edition-lint-allow: `laneWhere` IS `scopedListingWhere` (below), as in this file's other two reads.
     const n = await db.listing.count({ where: await laneWhere({ category: { slug: 'rentals' }, ...rentalSizeWhere(page, await districtScopeForSlug(page.district)) }, false) })
     return isIndexableCount(n) ? { href: `/c/rentals/${slug}`, bedrooms: page.bedrooms, place: rentalsPlaceLabel(page.district, districtLabel(page.district)) } : null
   }))
