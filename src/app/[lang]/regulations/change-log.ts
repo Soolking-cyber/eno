@@ -538,7 +538,7 @@ IS_MARKETPLACE
   vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V14_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V14}) được lưu tại ${V14_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V15, 'vi')}.`,
   en: `Amendments published on and in force from ${V14_SUPERSEDED.inForceEn}; the previous text (version ${V14}) is archived at ${V14_PATHS.regulations}. They: ${numbered(CHANGES_V15, 'en')}.`,
 },
-// VERSION 16's entry, in force on its deploy day, so one date. BOTH editions (CHANGES_V16). Dated through V15_SUPERSEDED.
+// VERSION 16's entry, immediate (the owner, asked: "now no need for notice"), so one date. BOTH editions (CHANGES_V16). Dated through V15_SUPERSEDED.
 {
   version: '16',
   vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V15_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V15}) được lưu tại ${V15_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V16, 'vi')}.`,
