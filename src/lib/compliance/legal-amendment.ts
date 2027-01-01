@@ -271,7 +271,8 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * each block of four listings from page two, in the list a row after every four, and about twice the places on the content pages.
  * CHANGES_V15 says so; version 14 is archived at /regulations/v14. The Terms and /privacy do not change; /legal/ranking and
  * /advertising-policy move with it.
- * ⛔ IMMEDIATE, like versions 8 to 14 — ⚠️ THE OWNER HAS NOT YET CONFIRMED THE TIMING: ask with the release. Scoped to version 15 — do
+ * ⛔ IMMEDIATE, like versions 8 to 14 — THE OWNER'S DECISION (2027-01-01, asked whether version 15 takes effect the same day without the 5 days'
+ * notice: "yes"). Scoped to version 15 — do
  * not copy the flag forward. It ships on 2027-01-01 ICT with LEGAL_AMENDMENT_IMMEDIATE=2027-01-01, or both dates here and
  * RANKING_DISCLOSURE_UPDATED are re-dated to the day it ships, with what repeats the day: rust compliance_legal_amendment.rs, the
  * contract (scripts/contract/export.ts), the four Rust fixtures that print it, and the tests of this record and its gate.

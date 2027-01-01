@@ -515,8 +515,8 @@ IS_MARKETPLACE
   vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V13_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V13}) được lưu tại ${V13_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V14, 'vi')}.`,
   en: `Amendments published on and in force from ${V13_SUPERSEDED.inForceEn}; the previous text (version ${V13}) is archived at ${V13_PATHS.regulations}. They: ${numbered(CHANGES_V14, 'en')}.`,
 },
-// VERSION 15's entry (owner, 2027-01-01: "double the amount of ads everywhere") — immediate pending the owner's word on the timing
-// (legal-amendment.ts), so one date. BOTH editions (CHANGES_V15). Dated through V14_SUPERSEDED: REGULATIONS_AMENDMENT's dates
+// VERSION 15's entry (owner, 2027-01-01: "double the amount of ads everywhere") — immediate (the owner, asked:
+// "yes"), so one date. BOTH editions (CHANGES_V15). Dated through V14_SUPERSEDED: REGULATIONS_AMENDMENT's dates
 // today, a literal once a version 16 re-uses that record (legal-archive.test.ts).
 {
   version: '15',
