@@ -1005,8 +1005,9 @@ async fn size_page_qualifies(
     q.push(r#") OR l."facetTokens" LIKE ANY("#);
     q.push_bind(like(&needles.tokens));
     q.push("))");
-    let rows: Vec<(Option<f64>, Option<String>, Option<String>, String)> =
-        q.build_query_as().fetch_all(db).await?;
+    // price, priceUnit, currency, sellerId
+    type Read = (Option<f64>, Option<String>, Option<String>, String);
+    let rows: Vec<Read> = q.build_query_as().fetch_all(db).await?;
     let rows: Vec<SizeRow> = rows
         .into_iter()
         .map(|(price, price_unit, currency, seller_id)| SizeRow {
