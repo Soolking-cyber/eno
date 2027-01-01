@@ -127,6 +127,14 @@ impl Others for Recorded<'_> {
             .collect()
     }
 
+    /// The tools of the day of the recording: `[slug, reviewed]`. A newer review changes the site, not this comparison.
+    fn tools(&self) -> Vec<(String, String)> {
+        list(&self.fixed["tools"])
+            .iter()
+            .map(|t| (text(&t[0]), text(&t[1])))
+            .collect()
+    }
+
     fn urlset(&self, entries: &[String]) -> String {
         format!(
             "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\" xmlns:xhtml=\"http://www.w3.org/1999/xhtml\">\n{}</urlset>",
@@ -321,6 +329,18 @@ fn the_site_lists_its_live_guides_in_order_with_their_last_day() {
         }
     }
     assert!(edited > 0 && as_published > 0, "{edited} {as_published}");
+}
+
+/// As with the guides: what the site itself hands over is held against the registry.
+#[test]
+fn the_site_lists_its_live_tools_with_their_review_day() {
+    let listed = Site { origin: "" }.tools();
+    let live = live_tools();
+    assert!(!listed.is_empty());
+    assert_eq!(listed.len(), live.len());
+    for ((slug, day), (tool, _)) in listed.iter().zip(live) {
+        assert_eq!((slug.as_str(), day.as_str()), (tool.slug, tool.reviewed));
+    }
 }
 
 #[test]

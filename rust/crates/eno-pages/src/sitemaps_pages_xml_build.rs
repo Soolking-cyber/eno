@@ -171,6 +171,8 @@ pub(crate) trait Others {
     fn phone_guides(&self) -> Vec<(String, String)>;
     /// `liveGuides(now)`: each guide's language, path and `updated ?? published`.
     fn library(&self, now_ms: i64) -> Vec<(Lang, String, String)>;
+    /// `liveTools()`: each tool's slug and `reviewed`.
+    fn tools(&self) -> Vec<(String, String)>;
     fn urlset(&self, entries: &[String]) -> String;
 }
 
@@ -213,6 +215,13 @@ impl Others for Site<'_> {
             )
         };
         live_guides(now_ms).into_iter().map(row).collect()
+    }
+
+    fn tools(&self) -> Vec<(String, String)> {
+        live_tools()
+            .into_iter()
+            .map(|(tool, _)| (tool.slug.to_owned(), tool.reviewed.to_owned()))
+            .collect()
     }
 
     fn urlset(&self, entries: &[String]) -> String {
@@ -535,8 +544,8 @@ pub(crate) fn assemble(
         urls.extend(others.lang(&format!("/{}", tool.as_str()), ""));
     }
     urls.extend(others.lang("/tools", ""));
-    for (tool, _) in live_tools() {
-        urls.extend(others.lang(&format!("/tools/{}", tool.slug), &lm(tool.reviewed)));
+    for (slug, reviewed) in others.tools() {
+        urls.extend(others.lang(&format!("/tools/{slug}"), &lm(&reviewed)));
     }
 
     let schools = data.schools.as_deref().unwrap_or_default();
