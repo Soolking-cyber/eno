@@ -294,7 +294,7 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
    */
   const tucked = barGone && !pc && !talking && !bubble?.asked
   /** A control of the page under it has the spot (use-clear-spot.ts); never in the middle of an answer. */
-  const { rise, yields } = useClearSpot(walk, here && !away && !covered && !tucked && line !== 'search', !!bubble?.asked || talking, path)
+  const { rise, yields } = useClearSpot(walk, here && !away && !covered && !tucked && line !== 'search', !!bubble?.asked || talking, path, `${clearance} ${bar} ${barGone} ${joined}`)
   const quiet = away || covered || tucked || yields
   const later = () => { heard(); hush(); giveBack.current = !!popup.current?.contains(document.activeElement); setBubble({ line: 'later', asked: true, path }) }
   /** ⛔ Help that opens on another page never takes typed text with it: the person hears "later" and stays. */

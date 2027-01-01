@@ -339,6 +339,26 @@ describe('⛔ the page\'s own controls (use-clear-spot.ts; measured 2027-01-01: 
     await pass(300)
     expect(t.faded()).toBe(true)
   })
+  it('⛔ the cookie card leaves, with no scroll and no resize: it looks again', async () => {
+    const t = await stage(H() - 110)
+    for (let y = 40; y < H(); y += 60) {
+      const b = document.createElement('button')
+      b.className = 'wall'
+      b.getBoundingClientRect = () => new DOMRect(window.innerWidth - 44, H() - y, 32, 32)
+      document.querySelector('main')!.append(b)
+    }
+    act(() => setConsentClearance(215))
+    await t.move(H() - 110, 0)
+    await pass(1_000)
+    expect(t.faded()).toBe(true)
+    const walls = document.querySelectorAll<HTMLElement>('.wall, #see')
+    for (const e of walls) e.getBoundingClientRect = () => new DOMRect(0, 0, 32, 32) // it stands elsewhere now
+    await pass(1_000)
+    expect(t.faded()).toBe(true) // nobody told it
+    act(() => setConsentClearance(0))
+    await pass(300)
+    expect(t.faded()).toBe(false)
+  })
   it('⛔ a card\'s heart is no reason to go', async () => {
     const t = await stage(100)
     const card = document.createElement('div')
