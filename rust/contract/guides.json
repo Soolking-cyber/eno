@@ -19,7 +19,7 @@
   {"slug":"hieu-truong-phai-biet-tieng-anh-thong-tu-94","lang":"vi","published":"2026-11-18","updated":"2026-12-03","released":"2026-11-18","reviewed":"2026-12-03","reviewedDigest":"f6accf755460944b","pair":"vietnam-school-leaders-english-requirements"},
   {"slug":"saigonmoving","lang":"en","published":"2026-11-18","updated":"2027-01-01","released":"2026-11-18","reviewed":"2027-01-01","reviewedDigest":"55d5fa505bdbeb02","pair":"dich-vu-chuyen-nha-tron-goi-tphcm"},
   {"slug":"tuyen-giao-vien-nuoc-ngoai","lang":"vi","published":"2026-11-18","updated":"2027-01-01","released":"2026-11-18","reviewed":"2027-01-01","reviewedDigest":"d990d5f4edb0bbed","pair":"hiring-foreign-teachers-work-permit-costs-vietnam"},
-  {"slug":"vietnam-school-leaders-english-requirements","lang":"en","published":"2026-11-18","updated":"2026-12-03","released":"2026-11-18","reviewed":"2026-12-03","reviewedDigest":"879ad5fb7620b374","pair":"hieu-truong-phai-biet-tieng-anh-thong-tu-94"},
+  {"slug":"vietnam-school-leaders-english-requirements","lang":"en","published":"2026-11-18","updated":"2026-12-31","released":"2026-11-18","reviewed":"2026-12-31","reviewedDigest":"3b98c6c76bd4103b","pair":"hieu-truong-phai-biet-tieng-anh-thong-tu-94"},
   {"slug":"mua-iphone-o-viet-nam-co-re-hon-khong","lang":"vi","published":"2026-11-19","updated":"2027-01-01","released":"2026-11-19","reviewed":"2027-01-01","reviewedDigest":"de5b60b961623e6f","pair":"iphone-price-in-vietnam-vs-abroad"},
   {"slug":"rent-your-apartment-to-foreigners-ho-chi-minh-city","lang":"en","published":"2026-11-19","updated":"2027-01-01","released":"2026-11-19","reviewed":"2027-01-01","reviewedDigest":"6a6483fc3a7a8791","pair":"cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm"},
   {"slug":"apartment-for-rent-in-tay-ho","lang":"en","published":"2026-11-19","updated":"2026-12-04","released":"2026-11-19","reviewed":"2027-01-01","reviewedDigest":"979f8292aa1deb0d","pair":"thue-can-ho-tay-ho"},
@@ -139,8 +139,8 @@
   {"slug":"trang-web-thue-nha-cho-nguoi-nuoc-ngoai","lang":"vi","published":"2026-11-29","updated":"2026-12-20","released":"2026-11-29","reviewed":"2027-01-01","reviewedDigest":"fdd40623c5b7dabe","pair":"vietnam-listings-in-your-language"},
   {"slug":"mitsubishi-pajero-v6-3-0-for-sale","lang":"en","published":"2026-11-29","updated":"2027-01-01","released":"2026-11-29","reviewed":"2027-01-01","reviewedDigest":"4b13e3b3c62e46f5","pair":"mua-ban-pajero-v6-3-0-cu"},
   {"slug":"mua-ban-pajero-v6-3-0-cu","lang":"vi","published":"2026-11-29","updated":"2027-01-01","released":"2026-11-29","reviewed":"2027-01-01","reviewedDigest":"325e0a2abd49db9b","pair":"mitsubishi-pajero-v6-3-0-for-sale"},
-  {"slug":"english-teaching-jobs-in-vietnam","lang":"en","published":"2026-11-30","updated":"2027-01-01","released":"2026-11-30","reviewed":"2027-01-01","reviewedDigest":"18af3518b27098a3","pair":"tim-viec-day-tieng-anh-o-viet-nam"},
-  {"slug":"tim-viec-day-tieng-anh-o-viet-nam","lang":"vi","published":"2026-11-30","updated":"2027-01-01","released":"2026-11-30","reviewed":"2027-01-01","reviewedDigest":"b840e37411e0c0b8","pair":"english-teaching-jobs-in-vietnam"},
+  {"slug":"english-teaching-jobs-in-vietnam","lang":"en","published":"2026-11-30","updated":"2027-01-01","released":"2026-11-30","reviewed":"2027-01-01","reviewedDigest":"9477b322fabaa6df","pair":"tim-viec-day-tieng-anh-o-viet-nam"},
+  {"slug":"tim-viec-day-tieng-anh-o-viet-nam","lang":"vi","published":"2026-11-30","updated":"2027-01-01","released":"2026-11-30","reviewed":"2027-01-01","reviewedDigest":"ff15ce41e7ec4017","pair":"english-teaching-jobs-in-vietnam"},
   {"slug":"mua-may-xay-thit","lang":"vi","published":"2026-11-30","updated":"2027-01-01","released":"2026-11-30","reviewed":"2027-01-01","reviewedDigest":"f0af91cf4902f3b2","pair":"meat-grinder-for-sale-vietnam"},
   {"slug":"germ-clothing","lang":"en","published":"2026-11-30","updated":"2027-01-01","released":"2026-11-30","reviewed":"2027-01-01","reviewedDigest":"1ed1b96556481c8d","pair":"mua-quan-ao-germe-o-dau"},
   {"slug":"vietnam-dialing-codes","lang":"en","published":"2026-11-30","updated":"2026-12-04","released":"2026-11-30","reviewed":"2026-12-04","reviewedDigest":"4c7df3e373834a0e","pair":"ma-vung-dien-thoai-ma-quoc-gia-viet-nam-84"},
@@ -490,6 +490,10 @@
   {"slug":"can-ho-chung-cu-moi-ban-giao-cho-thue","lang":"vi","published":"2026-12-30","reviewed":"2026-12-30","reviewedDigest":"d66281ad406531b1","pair":"brand-new-apartments-near-me-now"},
   {"slug":"f966-samsung","lang":"en","published":"2026-12-31","updated":"2027-01-01","released":"2026-12-31","reviewed":"2027-01-01","reviewedDigest":"b530e3b5a205db59","pair":"f966-samsung-la-may-gi"},
   {"slug":"f966-samsung-la-may-gi","lang":"vi","published":"2026-12-31","updated":"2027-01-01","released":"2026-12-31","reviewed":"2027-01-01","reviewedDigest":"d4f32f5ccce341ed","pair":"f966-samsung"},
+  {"slug":"xe-tot-xuan-hanh-motorbike-rental-ho-chi-minh-city","lang":"en","published":"2027-01-01","reviewed":"2026-12-31","reviewedDigest":"1e138dbf501920cd","pair":"thue-xe-may-gan-san-bay-tan-son-nhat"},
+  {"slug":"phuong-nam-motobike-rental-hanoi","lang":"en","published":"2027-01-01","reviewed":"2026-12-31","reviewedDigest":"4139dc81d2436201","pair":"thue-xe-may-phuong-nam-ha-noi"},
+  {"slug":"thue-xe-may-gan-san-bay-tan-son-nhat","lang":"vi","published":"2027-01-01","reviewed":"2026-12-31","reviewedDigest":"155399dcf89a7a08","pair":"xe-tot-xuan-hanh-motorbike-rental-ho-chi-minh-city"},
+  {"slug":"thue-xe-may-phuong-nam-ha-noi","lang":"vi","published":"2027-01-01","reviewed":"2026-12-31","reviewedDigest":"23ac53feefcbf6bd","pair":"phuong-nam-motobike-rental-hanoi"},
   {"slug":"muaban-net-alternative","lang":"en","published":"2026-11-19","updated":"2027-01-01","released":"2026-11-19","reviewed":"2027-01-01","reviewedDigest":"4cb2ec6245a8cfbf","pair":"thay-the-muaban-net-dang-tin-mien-phi"},
   {"slug":"thay-the-muaban-net-dang-tin-mien-phi","lang":"vi","published":"2026-11-19","updated":"2027-01-01","released":"2026-11-19","reviewed":"2027-01-01","reviewedDigest":"704df6743619ffd0","pair":"muaban-net-alternative"}
  ],
@@ -1694,6 +1698,10 @@
    "h1": "Apartment rent in Phu Nhuan, Ho Chi Minh City: median, studio to 2-bedroom and per m²",
    "description": "Phu Nhuan apartment asking rents from the eno.vn Rent Index for December 2026: median, studio, 1- and 2-bedroom, per m², compared with the city."
   },
+  "phuong-nam-motobike-rental-hanoi": {
+   "h1": "Phuong Nam Motobike in Hanoi's Old Quarter: rental bikes, prices and one-way returns",
+   "description": "Phuong Nam Motobike in Hanoi's Old Quarter: day, week and month prices for 25 bikes, deposits, one-way return fees, and the licence each engine size needs."
+  },
   "plumber-prices-ho-chi-minh-city": {
    "h1": "Plumber prices in Ho Chi Minh City: what common jobs cost and what to agree before work starts",
    "description": "Labour prices four Ho Chi Minh City firms publish for drains, leaks, taps, toilets, heaters and pumps, plus the extras to expect and who pays in a rental."
@@ -2122,6 +2130,10 @@
    "h1": "Dung Motorbikes, TP. Hồ Chí Minh: các loại xe, giá thuê theo ngày, theo tháng và thuê xe một chiều",
    "description": "Dung Motorbikes ở Quận 4: giá thuê ngày và tháng từng xe, trả xe một chiều tới tận Hà Nội, hạng bằng lái cho từng cỡ xe và những điều trang web chưa nêu."
   },
+  "thue-xe-may-gan-san-bay-tan-son-nhat": {
+   "h1": "Thuê xe máy gần sân bay Tân Sơn Nhất: xe, giá, tiền cọc và điều khoản của Xe Tốt Xuân Hạnh",
+   "description": "Xe Tốt Xuân Hạnh ở Phú Nhuận: giá thuê theo ngày và tháng, tiền cọc từng xe, bằng lái cần có theo phân khối và loại giấy tờ mà cửa hàng giữ lại."
+  },
   "thue-xe-may-himoto-ha-noi": {
    "h1": "Thuê xe máy HIMOTO ở Hà Nội: giá theo ngày và tháng, tiền cọc và bằng lái",
    "description": "HIMOTO cho thuê xe Honda và VinFast tại sáu cửa hàng ở Hà Nội. Xem giá theo ngày, theo tháng và đời xe, tiền cọc, phí trả muộn, bằng lái và cách đặt xe."
@@ -2129,6 +2141,10 @@
   "thue-xe-may-o-to-tu-lai-ha-noi": {
    "h1": "Thuê xe máy hoặc ô tô ở Hà Nội: giá theo ngày và tháng, tiền cọc và bằng lái cần có",
    "description": "Thuê xe máy ở Hà Nội: giá thuê ngày của đối tác eno.vn (1 tháng 1 năm 2027), giá US$ của các tiệm, giá tháng, tiền cọc, bằng A1 hoặc A và ô tô tự lái."
+  },
+  "thue-xe-may-phuong-nam-ha-noi": {
+   "h1": "Phuong Nam Motobike ở phố cổ Hà Nội: xe cho thuê, giá thuê và trả xe một chiều",
+   "description": "Phuong Nam Motobike ở phố cổ Hà Nội: giá thuê 25 xe theo ngày, tuần, tháng, tiền cọc, phí trả xe một chiều và bằng lái cần có cho từng phân khối."
   },
   "thue-xe-may-sai-gon-kinh-nghiem": {
    "h1": "Thuê xe máy ở Sài Gòn: giá thuê, tiền cọc và những điều cần kiểm tra trước khi nhận xe",
@@ -2445,6 +2461,10 @@
   "xe-may-dien-cu": {
    "h1": "Xe máy điện cũ tại Việt Nam: giá bán, cách kiểm tra pin và giấy tờ cần có",
    "description": "Giá rao xe máy điện cũ VinFast, Yadea, Dat Bike theo mẫu và đời xe, chi phí thay pin, cách nhận biết xe thuê pin, quy định về biển số và sang tên."
+  },
+  "xe-tot-xuan-hanh-motorbike-rental-ho-chi-minh-city": {
+   "h1": "Motorbike rental near Tan Son Nhat airport: Xe Tốt Xuân Hạnh's bikes, prices, deposits and terms",
+   "description": "Xe Tốt Xuân Hạnh in Phu Nhuan: prices by the day and month, the deposit for each bike, the licence each engine size needs, and which document the shop keeps."
   },
   "xem-imei-samsung-s8-tren-vo-hop": {
    "h1": "IMEI trên vỏ hộp Samsung Galaxy S8 nằm ở đâu, và cách kiểm tra có trùng với máy không",
