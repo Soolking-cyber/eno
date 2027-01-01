@@ -88,7 +88,7 @@ of the own test account first. What each of them may do:
 | `eno_rust_files` | the database API | nothing: only the login of the storage server, `supabase_storage_admin`, may become this role |
 
 At most: 3 photos a request from a guest and 8 from a person, 12 MB each and 64 MB together (`client_max_body_size`); 1 request of a person and 2 of an address in work, the next one waits; 136 MB of
-forms in memory, 38 of them of guests, and one form of more than 17 MB at a time, beside 34 MB of smaller ones; and 2 photo processes for all, of which guests, timers and logos hold one at most, and photos of more than about 25 megapixels one; 20 s for a step, 8 s for one of a guest. An address is
+forms in memory, those with a photo that a model reads (`ai-classify`, `ai-visual-search`) among them, 38 of them of guests, and one form of more than 17 MB at a time, beside 34 MB of smaller ones; and 2 photo processes for all, of which guests, timers and logos hold one at most, and photos of more than about 25 megapixels one; 20 s for a step, 8 s for one of a guest. An address is
 counted by its /64 if it is IPv6. After 95 s the answer is an error. A photo that takes too long or breaks its process is
 left out (`unavailable`) and the others are stored; when none could be made the answer is an error. Each photo is on the list of the nightly clean-up before it is stored and comes off it just
 before the visitor is told its address, so one that nobody was told of goes, whatever ended the request; only an
@@ -103,6 +103,15 @@ of this repository put there is WebP (photos, avatars, logos, banners, imports, 
 `MT_LOCAL_URL`, `MT_CHAT_URL`. The two `MT_` addresses must answer from the Rust container's network too.
 The route writes the table `"Translation"`: the login needs the rights of `grants.toml` (`role.mjs --apply`) before the group is on;
 `on` does not check them.
+The AI helpers (`ai-rephrase`, `ai-concierge`, `ai-classify`, `ai-visual-search`; `ai_helpers.rs`) pay for model calls too:
+- without one of these none is mounted, the log says which is missing, and `on` refuses: `ENO_NEXT_URL`, `ENO_INTERNAL_SECRET`, `NEXT_PUBLIC_ENO_EDITION`,
+  `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, and one of `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `GEMINI_PROJECT`, `GOOGLE_VERTEX_PROJECT`;
+- as Next has them, absent there, absent here: the settings of `translate`, `GEMINI_API_KEY`, `SUPABASE_INTERNAL_FETCH`, `HIDDEN_DESK_OWNER_EMAILS`,
+  `MARKETPLACE_ALLOWED_OWNER_EMAILS`, `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`, and for the search index of the chat `VERTEX_SEARCH_DATASTORE_ID`,
+  `VERTEX_SEARCH_ENGINE_ID`, `VERTEX_SEARCH_LOCATION`: without them the chat searches the database alone, and only the log of the start says so;
+- `ai-classify` and `ai-visual-search` also need the photo process and 2 GB of memory, as `upload` does. A photo has at most 12 MB. Their forms share the memory and the
+  turns of `upload`: one of a person at a time, whichever address it is for, and only until the photo is made small, not while the model works.
+Their limits are rows that Next counts in too, so each group can go back at any time.
 The reads of a signed-in person (`notifications`, `conversations`, `conversations-unread`, `me`, `dashboard`, `saved-listings`) need the
 rights of `grants.toml`, and before them `scripts/rust-login-own-rows.sql`, run as `postgres`. Their settings (`own_reads.rs`):
 - without one of these the routes are not mounted, the log says which is missing, and `on` refuses: `ENO_NEXT_URL` (the address of the Next
@@ -254,7 +263,7 @@ the uploads, never the same one); without it these routes are not in the contain
 
 `/ask` searches with the turns of the MCP servers: two at a time for one visitor (IPv6: the /64), four for all, on three places of the pool. A question
 that gets no turn in 8 s goes on to Next, before anything is counted, so the server needs `@eno_rs_to_next` for this group too. With Next stay: every
-route that asks a model or a voice, `/api/agent-search`, `/api/teachers/dm-quota`, `/api/teachers/zalo`, `/api/schools/{id}/proof`, and what writes into a chat.
+other route that asks a model or a voice, `/api/agent-search`, `/api/teachers/dm-quota`, `/api/teachers/zalo`, `/api/schools/{id}/proof`, and what writes into a chat.
 
 **A GET that spends a code** (`once = true` in `routes.toml`) goes to Rust alone, for up to 240 s: asked again, by Next or by the bridge, the
 sign-in would fail although it worked. Next gets the GET only when no connection to Rust was made, and then the bridge does not ask again. ⛔ The server's

@@ -59,6 +59,17 @@ const CALL = ['api/handler', 'calls/card-text', 'calls/protocol', 'calls/server/
 const MAY_CALL = ['calls/server/eligibility', 'edition-scope', 'enforcement', 'ios-hide-visa-server', 'rental-check/desk-ids', 'review-seat-listings', 'support-thread', 'teachers/constants', 'teachers/job-dms/constants', 'thread-kind'].map((name) => `src/lib/${name}.ts`)
 /** The site's address, its name and its company, for a document that names them. */
 const SITE = ['api/oauth', 'edition', 'site-legal'].map((name) => `src/lib/${name}.ts`)
+/** A question to a model: who may ask, and which model. */
+const AI = ['ai/claude-first', 'ai-guard', 'client-ip', 'gemini', 'gemini-model', 'ratelimit'].map((name) => `src/lib/${name}.ts`)
+/** The papers of a seller, and what is decided from them. */
+const IDENTITY = [...WHO, ...['api/handler', 'edition', 'identity/challenge', 'kyc/identity', 'kyc/person-gate', 'ratelimit'].map((name) => `src/lib/${name}.ts`)]
+const PAPERS = [...IDENTITY, ...['business-verification', 'business-verification-store', 'core/business-verification-service', 'tax-lookup'].map((name) => `src/lib/${name}.ts`)]
+/** What a partner writes: who may publish, what is refused, and what follows a change. */
+const V1_WRITE = ['ad-banned', 'ai-moderation', 'api/idempotency', 'api/publish-blocked-message', 'compliance/account-state', 'compliance/publish-block-response', 'compliance/seller-publish-gate', 'core/listing-effects', 'core/media', 'core/storage-tombstones', 'duplicate-guard', 'enforcement', 'feed-text', 'image-provenance', 'job-listing', 'licence-check-copy', 'licence-stamp', 'listing-condition', 'listing-guard', 'listing-image', 'listing-photo-pass', 'listing-photo-refusal', 'meta-capi', 'publish-guard', 'ranking', 'released-charge-copy', 'released-charge-gate', 'review-seat-accounts', 'ssrf', 'syndicate', 'translate', 'vertex-search', 'webhooks'].map((name) => `src/lib/${name}.ts`)
+const V1_MANY = [...V1_WRITE, 'src/lib/core/bulk.ts', 'src/lib/core/read-capped.ts', 'src/lib/image-hash-url.ts']
+/** What a teacher sets up for the classroom. */
+const CLASSROOM = [...WHO, 'src/lib/api/handler.ts', ...['avatar', 'config', 'constants', 'guards', 'http', 'persona', 'tutors', 'voices'].map((name) => `src/lib/classroom/${name}.ts`)]
+const OWN_VOICE = [...CLASSROOM, ...['audit', 'notices', 'own-voice', 'own-voice-script', 'pace', 'quiet-error', 'session-voice', 'soniox', 'soniox-tts', 'soniox-voices', 'speech-local', 'voice-stt', 'wav'].map((name) => `src/lib/classroom/${name}.ts`)]
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
   '/.well-known/openai-apps-challenge': { route: 'api/well-known/openai-apps-challenge', rust: 'rust/crates/eno-server/src/documents.rs' },
@@ -167,6 +178,39 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/upload': { route: 'api/upload', rust: `${CRATES}/eno-account/src/routes/upload.rs`, only: [...WHO, ...FILES, ...['ai-guard', 'ai/claude-first', 'client-ip', 'edition', 'edition-scope', 'gemini', 'gemini-model', 'image-owner', 'listing-image', 'listing-photo-check', 'listing-photo-desk', 'listing-photo-hooks', 'listing-photo-refusal', 'listing-photo-verdict', 'review-seat-accounts', 'sharp-lazy', 'trips/dm-thread', 'visa-shop'].map((name) => `src/lib/${name}.ts`)] },
   '/api/upload/video/sign': { route: 'api/upload/video/sign', rust: `${CRATES}/eno-account/src/routes/upload_video_sign.rs`, only: [...WHO, ...FILES, 'src/lib/enforcement.ts', 'src/lib/enforcement-machine.ts'] },
   '/api/upload/video/complete': { route: 'api/upload/video/complete', rust: `${CRATES}/eno-account/src/routes/upload_video_complete.rs`, only: [...WHO, ...FILES] },
+  // The encode itself is in eno-trust: src/video_transcode.rs.
+  '/api/upload/video/transcode': { route: 'api/upload/video/transcode', rust: `${CRATES}/eno-account/src/routes/upload_video_transcode.rs`, only: [...WHO, ...FILES, ...['core/video-transcode', 'job-semaphore', 'video-length'].map((name) => `src/lib/${name}.ts`)] },
+  // The account itself, and who a seller is.
+  '/api/business-intake': { route: 'api/business-intake', rust: `${CRATES}/eno-account/src/routes/business_intake.rs`, only: ['business-intake', 'client-ip', 'ratelimit'].map((name) => `src/lib/${name}.ts`) },
+  '/api/account': { route: 'api/account', rust: `${CRATES}/eno-account/src/routes/account.rs`, only: [...WHO, 'src/lib/listing-removed.ts', 'src/lib/serialize.ts'] },
+  '/api/profile/account-type': { route: 'api/profile/account-type', rust: `${CRATES}/eno-account/src/routes/profile_account_type.rs`, only: [...WHO, ...['api/handler', 'compliance/seller-publish-gate', 'core/first-onboarding', 'feed-text', 'handle', 'phone', 'phone-unique', 'publish-guard', 'seller-pdp-refresh', 'site-legal', 'trust'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/account/export': { route: 'api/account/export', rust: `${CRATES}/eno-account/src/routes/export.rs`, only: [...WHO, ...['compliance/declaration-text', 'kyc/export', 'ratelimit', 'service-deal-server', 'sign-in-record', 'teachers/draft', 'teachers/export', 'teachers/identity-mark', 'trust', 'user-blocks'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/account/delete': { route: 'api/account/delete', rust: `${CRATES}/eno-account/src/routes/delete.rs`, only: [...WHO, ...['app-review-gates', 'apple-signin', 'auth/apple-siwa', 'calls/server/finish', 'calls/server/session', 'compliance/audit', 'core/account-erasure', 'core/storage-purge', 'core/storage-tombstones', 'listing-photo-hold', 'outcome-store', 'ratelimit', 'sign-in-record', 'site-legal'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/seller/identity/status': { route: 'api/seller/identity/status', rust: `${CRATES}/eno-account/src/routes/seller_identity_status.rs`, only: [...IDENTITY, 'src/lib/compliance/recompute-verification.ts'] },
+  '/api/seller/identity/challenge': { route: 'api/seller/identity/challenge', rust: `${CRATES}/eno-account/src/routes/seller_identity_challenge.rs`, only: [...IDENTITY, 'src/lib/client-ip.ts', 'src/lib/compliance/declaration.ts'] },
+  '/api/seller/identity/documents': { route: 'api/seller/identity/documents', rust: `${CRATES}/eno-account/src/routes/seller_identity_documents.rs`, only: [...IDENTITY, ...['core/storage-tombstones', 'jpeg-scans', 'kyc/image', 'kyc/store', 'supabase-admin', 'visa/image-normalization'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/seller/identity/submit': { route: 'api/seller/identity/submit', rust: `${CRATES}/eno-account/src/routes/seller_identity_submit.rs`, only: [...IDENTITY, ...['compliance/derive-verification', 'compliance/recompute-verification', 'compliance/subject-hash', 'identity/verify-decision', 'kyc/passport-number', 'kyc/service', 'kyc/store', 'visa/mrz'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/seller/verification': { route: 'api/seller/verification', rust: `${CRATES}/eno-account/src/routes/seller_verification.rs`, only: PAPERS },
+  '/api/seller/verification/documents': { route: 'api/seller/verification/documents', rust: `${CRATES}/eno-account/src/routes/seller_verification_documents.rs`, only: [...PAPERS, 'src/lib/core/storage-tombstones.ts', 'src/lib/supabase-admin.ts'] },
+  // The AI helpers.
+  '/api/ai/rephrase': { route: 'api/ai/rephrase', rust: `${CRATES}/eno-concierge/src/routes/ai_rephrase.rs`, only: [...AI, 'src/lib/phone.ts', 'src/lib/strip-md.ts'] },
+  '/api/ai/visual-search': { route: 'api/ai/visual-search', rust: `${CRATES}/eno-concierge/src/routes/ai_visual_search.rs`, only: [...AI, 'src/lib/core/media.ts', 'src/lib/jpeg-scans.ts', 'src/lib/taxonomy.ts'] },
+  '/api/ai/classify': { route: 'api/ai/classify', rust: `${CRATES}/eno-concierge/src/routes/ai_classify.rs`, only: [...AI, 'src/lib/brand.ts', 'src/lib/core/media.ts', 'src/lib/jpeg-scans.ts', 'src/lib/phone.ts', 'src/lib/taxonomy.ts'] },
+  '/api/ai/concierge': { route: 'api/ai/concierge', rust: `${CRATES}/eno-concierge/src/routes/ai_concierge.rs`, only: [...AI, ...['brand', 'edition', 'edition-scope', 'electronics-specs', 'fold', 'i18n/placeholders', 'languages', 'search-match', 'serialize', 'taxonomy', 'translate', 'vertex-search'].map((name) => `src/lib/${name}.ts`)] },
+  // The classroom: what a teacher sets up.
+  '/api/classroom/tutors': { route: 'api/classroom/tutors', rust: `${CRATES}/eno-classroom/src/routes/tutors.rs`, only: [...CLASSROOM, 'src/lib/classroom/backgrounds-upload.ts', 'src/lib/classroom/own-voice.ts'] },
+  '/api/classroom/tutors/{id}': { route: 'api/classroom/tutors/[id]', rust: `${CRATES}/eno-classroom/src/routes/tutors_id.rs`, only: [...CLASSROOM, 'src/lib/classroom/backgrounds-upload.ts', 'src/lib/classroom/own-voice.ts'] },
+  '/api/classroom/avatar/persona-ai': { route: 'api/classroom/avatar/persona-ai', rust: `${CRATES}/eno-classroom/src/routes/avatar_persona_ai.rs`, only: [...CLASSROOM, ...AI, ...['ai', 'audit', 'notices', 'persona-ai'].map((name) => `src/lib/classroom/${name}.ts`), 'src/lib/teachers/bio-context.ts'] },
+  '/api/classroom/avatar/photo': { route: 'api/classroom/avatar/photo', rust: `${CRATES}/eno-classroom/src/routes/avatar_photo.rs`, only: [...CLASSROOM, ...['audit', 'likeness', 'notices'].map((name) => `src/lib/classroom/${name}.ts`)] },
+  '/api/classroom/backgrounds': { route: 'api/classroom/backgrounds', rust: `${CRATES}/eno-classroom/src/routes/backgrounds.rs`, only: [...CLASSROOM, ...AI, ...['backgrounds', 'backgrounds-upload'].map((name) => `src/lib/classroom/${name}.ts`), 'src/lib/jpeg-scans.ts', 'src/lib/sharp-lazy.ts'] },
+  '/api/classroom/backgrounds/{id}': { route: 'api/classroom/backgrounds/[id]', rust: `${CRATES}/eno-classroom/src/routes/backgrounds_id.rs`, only: CLASSROOM },
+  '/api/classroom/backgrounds/{id}/image': { route: 'api/classroom/backgrounds/[id]/image', rust: `${CRATES}/eno-classroom/src/routes/backgrounds_id_image.rs`, only: [...CLASSROOM, 'src/lib/user-blocks.ts'] },
+  '/api/classroom/own-voice': { route: 'api/classroom/own-voice', rust: `${CRATES}/eno-classroom/src/routes/own_voice.rs`, only: OWN_VOICE },
+  '/api/classroom/own-voice/recording': { route: 'api/classroom/own-voice/recording', rust: `${CRATES}/eno-classroom/src/routes/own_voice_recording.rs`, only: OWN_VOICE },
+  '/api/classroom/own-voice/sample': { route: 'api/classroom/own-voice/sample', rust: `${CRATES}/eno-classroom/src/routes/own_voice_sample.rs`, only: CLASSROOM },
+  '/api/classroom/own-voice/tutors': { route: 'api/classroom/own-voice/tutors', rust: `${CRATES}/eno-classroom/src/routes/own_voice_tutors.rs`, only: OWN_VOICE },
+  '/api/classroom/face': { route: 'api/classroom/face', rust: `${CRATES}/eno-classroom/src/routes/face.rs`, only: [...OWN_VOICE, ...['library-avatars', 'session-start', 'spatius'].map((name) => `src/lib/classroom/${name}.ts`)] },
+  '/api/classroom/voices/{id}/sample': { route: 'api/classroom/voices/[id]/sample', rust: `${CRATES}/eno-classroom/src/routes/voices_id_sample.rs`, only: OWN_VOICE },
   // What a signed-in person writes.
   '/api/notifications/read': { route: 'api/notifications/read', rust: `${CRATES}/eno-account/src/routes/notifications_read.rs`, only: [...WHO, ...THREADS, ...['api/acting-account', 'api/handler', 'native-push', 'unread'].map((name) => `src/lib/${name}.ts`)] },
   '/api/notifications/{id}': { route: 'api/notifications/[id]', rust: `${CRATES}/eno-account/src/routes/notifications_id.rs`, only: [...WHO, 'src/lib/api/acting-account.ts', 'src/lib/api/handler.ts', 'src/lib/notification-scope.ts'] },
@@ -189,13 +233,17 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/report/appeal': { route: 'api/report/appeal', rust: `${CRATES}/eno-chat/src/routes/report_appeal.rs`, only: [...WHO, ...THREADS, ...['api/handler', 'dispute', 'listing-image', 'native-push', 'push'].map((name) => `src/lib/${name}.ts`)] },
   // Partners and AI agents.
   '/api/v1/sandbox/openapi.json': { route: 'api/v1/sandbox/openapi.json', rust: `${CRATES}/eno-partner/src/routes/v1_sandbox_openapi_json.rs`, only: [] },
-  '/api/v1/shop': { route: 'api/v1/shop', rust: `${CRATES}/eno-partner/src/routes/v1_shop.rs`, only: [...KEYS, 'src/lib/storefront-gone.ts'] },
-  '/api/v1/webhooks': { route: 'api/v1/webhooks', rust: `${CRATES}/eno-partner/src/routes/v1_webhooks.rs`, only: KEYS },
-  '/api/v1/listings': { route: 'api/v1/listings', rust: `${CRATES}/eno-partner/src/routes/v1_listings.rs`, only: [...KEYS, ...V1_LISTING] },
-  '/api/v1/listings/{id}': { route: 'api/v1/listings/[id]', rust: `${CRATES}/eno-partner/src/routes/v1_listings_id.rs`, only: [...KEYS, ...V1_LISTING] },
+  '/api/v1/shop': { route: 'api/v1/shop', rust: `${CRATES}/eno-partner/src/routes/v1_shop.rs`, only: [...KEYS, ...['core/seller', 'feed-text', 'phone', 'phone-unique', 'publish-guard', 'storefront-gone', 'tax-lookup', 'trust'].map((name) => `src/lib/${name}.ts`)] },
+  '/api/v1/webhooks': { route: 'api/v1/webhooks', rust: `${CRATES}/eno-partner/src/routes/v1_webhooks.rs`, only: [...KEYS, 'src/lib/ssrf.ts', 'src/lib/webhook-endpoints.ts', 'src/lib/webhooks.ts'] },
+  '/api/v1/listings': { route: 'api/v1/listings', rust: `${CRATES}/eno-partner/src/routes/v1_listings.rs`, only: [...KEYS, ...V1_LISTING, ...V1_WRITE, 'src/lib/core/listings.ts#createListingCore'] },
+  '/api/v1/listings/{id}': { route: 'api/v1/listings/[id]', rust: `${CRATES}/eno-partner/src/routes/v1_listings_id.rs`, only: [...KEYS, ...V1_LISTING, ...V1_WRITE, ...TAKEDOWN, 'src/lib/core/listings.ts#updateListingCore'] },
   // Only the hand-over: both only write, and answer a GET with 405.
-  '/api/v1/listings/bulk': { route: 'api/v1/listings/bulk', rust: `${CRATES}/eno-server/src/partner_reads.rs`, only: [] },
-  '/api/v1/listings/sync': { route: 'api/v1/listings/sync', rust: `${CRATES}/eno-server/src/partner_reads.rs`, only: [] },
+  '/api/v1/listings/bulk': { route: 'api/v1/listings/bulk', rust: `${CRATES}/eno-partner/src/routes/v1_listings_bulk.rs`, only: [...KEYS, ...V1_MANY] },
+  '/api/v1/listings/sync': { route: 'api/v1/listings/sync', rust: `${CRATES}/eno-partner/src/routes/v1_listings_sync.rs`, only: [...KEYS, ...V1_MANY, 'src/lib/core/licence-check.ts', 'src/lib/core/sync.ts', 'src/lib/listing-removed.ts'] },
+  '/api/v1/listings/{id}/status': { route: 'api/v1/listings/[id]/status', rust: `${CRATES}/eno-partner/src/routes/v1_listings_id_status.rs`, only: [...KEYS, ...V1_WRITE, ...TAKEDOWN] },
+  '/api/v1/listings/{id}/confirm': { route: 'api/v1/listings/[id]/confirm', rust: `${CRATES}/eno-partner/src/routes/v1_listings_id_confirm.rs`, only: [...KEYS, ...V1_WRITE, 'src/lib/core/listings.ts#confirmCore'] },
+  '/api/v1/media': { route: 'api/v1/media', rust: `${CRATES}/eno-partner/src/routes/v1_media.rs`, only: [...KEYS, 'src/lib/core/media.ts', 'src/lib/jpeg-scans.ts'] },
+  '/api/v1/webhooks/{id}': { route: 'api/v1/webhooks/[id]', rust: `${CRATES}/eno-partner/src/routes/v1_webhooks_id.rs`, only: KEYS },
   '/api/v1/analytics/summary': { route: 'api/v1/analytics/summary', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_summary.rs`, only: [...KEYS, 'src/lib/listing-removed.ts'] },
   '/api/v1/analytics/listings': { route: 'api/v1/analytics/listings', rust: `${CRATES}/eno-partner/src/routes/v1_analytics_listings.rs`, only: [...KEYS, 'src/lib/api/pagination.ts', 'src/lib/listing-analytics.ts', 'src/lib/listing-removed.ts'] },
   '/api/v1/ads/{id}/stats': { route: 'api/v1/ads/[id]/stats', rust: `${CRATES}/eno-partner/src/routes/v1_ads_id_stats.rs`, only: [...KEYS, 'src/lib/ads/stats.ts'] },

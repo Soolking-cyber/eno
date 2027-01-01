@@ -118,10 +118,10 @@ pub(crate) fn or_none(var: impl Fn(&str) -> Option<String>) -> Option<OwnReads> 
 impl OwnReads {
     pub(crate) fn routes(self, db: &Db) -> Router {
         use eno_account::routes::{
-            consent, dashboard, feedback, me, notifications, notifications_id, notifications_read,
-            profile, profile_digest_prefs, profile_locale, profile_reminder_prefs,
-            push_native_subscribe, push_native_unsubscribe, push_subscribe, push_subscription,
-            push_unsubscribe, seller,
+            account, business_intake, consent, dashboard, feedback, me, notifications,
+            notifications_id, notifications_read, profile, profile_digest_prefs, profile_locale,
+            profile_reminder_prefs, push_native_subscribe, push_native_unsubscribe, push_subscribe,
+            push_subscription, push_unsubscribe, seller,
         };
         use eno_chat::routes::{
             conversations, conversations_id, conversations_id_messages,
@@ -184,6 +184,7 @@ impl OwnReads {
             .merge(conversations::routes(to_next))
             .merge(conversations_unread::routes())
             .merge(me::routes())
+            .merge(account::routes())
             .merge(dashboard::routes())
             .merge(saved_listings::routes())
             .merge(saved_listings_price_alerts::routes())
@@ -203,6 +204,8 @@ impl OwnReads {
             .merge(push_native_subscribe::routes(to_next))
             .merge(push_native_unsubscribe::routes(to_next))
             .merge(feedback::posts())
+            // The form of ucp.eno.vn: it asks for no session, only for the table that the line above writes.
+            .merge(business_intake::routes())
             .merge(conversations_id::routes(to_next))
             .merge(conversations_id_messages::routes(to_next))
             .merge(conversations_id_messages_mid::routes())
@@ -234,7 +237,7 @@ impl OwnReads {
 
 /// Refusals and failures too. Where Next names nothing this is more than it sends. Not what is handed on: nginx would keep this header beside
 /// that of Next.
-async fn kept_by_nobody(mut answer: Response) -> Response {
+pub(crate) async fn kept_by_nobody(mut answer: Response) -> Response {
     if is_to_next(&answer) {
         return answer;
     }

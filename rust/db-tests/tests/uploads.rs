@@ -1,5 +1,5 @@
 //! Uploads through the whole server, with the service's own login and exactly the rights of `scripts/db-gate/grants.toml`. The auth server,
-//! Next and the storage are one stand-in, and the photo process is a script.
+//! Next and the storage are one stand-in, and the photo process and ffmpeg are scripts.
 //!
 //! Each right the uploads brought or lean on is taken away once, to see that something fails without it.
 
@@ -48,6 +48,23 @@ esac
 printf 'RIFF\026\000\000\000WEBPVP8L\012\000\000\000/c@\014\000\000\000\000\000\000'
 "#;
 
+/// Makes what the clip says: an MP4 of a second, or nothing. Asked for the length of one, it tells it.
+const ENCODER: &str = r#"#!/bin/sh
+in=; prev=
+for last; do [ "$prev" = -i ] && in=$last; prev=$last; done
+case " $* " in *" -c:v "*) ;; *) echo '  Duration: 00:00:01.00, start' >&2; exit 1;; esac
+grep -q BROKEN "$in" && exit 1
+{ printf '\000\000\000\030ftypisom'; head -c 2000 /dev/zero; } >"$last"
+"#;
+
+/// A program in the folder for temporary files.
+fn script(name: &str, text: &str) -> String {
+    let program = std::env::temp_dir().join(format!("eno-{name}-{}", std::process::id()));
+    std::fs::write(&program, text).expect("write");
+    std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o700)).expect("mode");
+    program.display().to_string()
+}
+
 fn id(person: &str) -> String {
     format!("00000000-0000-4000-8000-0000000000{person}")
 }
@@ -87,15 +104,25 @@ async fn stand_in(
     };
     asked.lock().expect("lock").push(format!("{method} {path}"));
     if let Some(path) = path.strip_prefix("public/") {
-        let video = path.contains("1792300000001");
-        let bytes: &[u8] = if video {
-            b"\0\0\0\x18ftypmp42\0\0\0\0"
-        } else {
-            b"no video at all!"
+        let bytes: &[u8] = match path {
+            path if path.contains("1792300000001") => b"\0\0\0\x18ftypmp42\0\0\0\0",
+            path if path.contains("1792300000004") => b"BROKEN",
+            path if path.contains("1792300000005") => {
+                let clip = std::env::var("ENO_TEST_CLIP").expect("ENO_TEST_CLIP");
+                return std::fs::read(clip).expect("the clip").into_response();
+            }
+            _ => b"no video at all!",
         };
         return bytes.to_vec().into_response();
     }
     assert_eq!(head["apikey"], "files");
+    if method == Method::POST && path.starts_with("listing-videos/") {
+        assert_eq!(&body[4..8], b"ftyp");
+        assert_eq!(head["content-type"], "video/mp4");
+        if let Ok(keep) = std::env::var("ENO_TEST_MADE") {
+            std::fs::write(keep, &body).expect("keep");
+        }
+    }
     if let Some(path) = path.strip_prefix("upload/sign/") {
         return axum::Json(json!({ "url": format!("/object/upload/sign/{path}?token=T.T.T") }))
             .into_response();
@@ -117,9 +144,8 @@ impl Site {
         let base = format!("http://{}", listener.local_addr().expect("address"));
         let stand = Router::new().fallback(stand_in).with_state(asked.clone());
         tokio::spawn(async move { axum::serve(listener, stand).await });
-        let program = std::env::temp_dir().join(format!("eno-uploads-{}", std::process::id()));
-        std::fs::write(&program, PROGRAM).expect("write");
-        std::fs::set_permissions(&program, std::fs::Permissions::from_mode(0o700)).expect("mode");
+        let program = script("photos", PROGRAM);
+        let encoder = std::env::var("ENO_TEST_FFMPEG").unwrap_or_else(|_| script("clips", ENCODER));
         let env = move |name: &str| {
             let value = match name {
                 "EDGE_SECRET" => "edge",
@@ -133,7 +159,9 @@ impl Site {
                 // Set, or no photo is taken; what it would read is known here already.
                 "ANTHROPIC_API_KEY" => "nobody asks",
                 "ENO_RS_FAKE_SERVICES" | "ANTHROPIC_BASE_URL" => "http://127.0.0.1:1",
-                "ENO_PHOTO_HELPER" => return Some(program.display().to_string()),
+                "ENO_PHOTO_HELPER" => &program,
+                "FFMPEG_BIN" => &encoder,
+                "PATH" => return std::env::var("PATH").ok(),
                 "ADMIN_EMAILS" => "staff@up.example.test",
                 "HIDDEN_DESK_OWNER_EMAILS" => "desk@up.example.test",
                 _ => return None,
@@ -200,6 +228,31 @@ impl Site {
         assert_eq!(status, 200, "{said}");
         let refused = said["reasons"][0].as_str().unwrap_or("stored");
         refused.to_owned()
+    }
+
+    /// What the browser asks after it has sent a clip off, until there is an answer.
+    async fn encoded(&self, person: &str, clip: &str) -> (u16, Value) {
+        for _ in 0..600 {
+            let request = Request::get(format!("{CLIPS}?path={clip}"))
+                .header("host", "eno.vn")
+                .header("x-eno-edge", "edge")
+                .header("cf-connecting-ip", "203.0.113.9")
+                .header("authorization", format!("Bearer {}", token(person)));
+            let answer = self
+                .app
+                .clone()
+                .oneshot(request.body(Body::empty()).expect("request"))
+                .await
+                .expect("answer");
+            let status = answer.status().as_u16();
+            let said = to_bytes(answer.into_body(), 9999).await.expect("body");
+            let said: Value = serde_json::from_slice(&said).unwrap_or_default();
+            if said["status"] != "running" {
+                return (status, said);
+            }
+            tokio::time::sleep(Duration::from_millis(200)).await;
+        }
+        panic!("{clip} runs on");
     }
 
     async fn json(&self, path: &str, person: &str, body: Value) -> (u16, Value) {
@@ -538,6 +591,158 @@ async fn uploads_need_exactly_their_rights() {
     assert_eq!(complete("c1", 1).await, (200, 1));
     // What is no video is deleted.
     assert_eq!(complete("c1", 2).await, (415, 2));
+    encodes_need_exactly_their_rights(&site).await;
+}
+
+const CLIPS: &str = "/api/upload/video/transcode";
+
+fn clip(n: usize) -> String {
+    format!("179230000000{n}-abc123.mp4")
+}
+
+/// Nobody has sent these off, and c1 has uploaded them.
+async fn fresh_clips(ns: &[usize]) {
+    let owner = id("c1");
+    let mut rows = vec![
+        r#"DELETE FROM "Listing" WHERE id = 'up-clip'"#.to_owned(),
+        "SELECT kv_del(key) FROM kv_store WHERE key LIKE 'xc:179230000000%'".to_owned(),
+        "DELETE FROM rl_window WHERE name LIKE 'upload-video-transcode%'".to_owned(),
+    ];
+    for n in ns {
+        let clip = clip(*n);
+        rows.push(format!(
+            "SELECT kv_set('vown:{clip}', '\"{owner}\"'::jsonb, 3600, false)"
+        ));
+    }
+    run(rows).await;
+}
+
+/// The clip `n` of c1 is encoded, takes the place of the raw one, and is c1's.
+async fn is_encoded(site: &Site, n: usize, kind: &str) -> Value {
+    let raw = clip(n);
+    let ask = json!({ "path": raw, "kind": kind });
+    let sent = site.json(CLIPS, "c1", ask).await;
+    assert_eq!(sent, (202, json!({ "status": "running" })));
+    let (status, said) = site.encoded("c1", &raw).await;
+    assert_eq!((status, &said["status"]), (200, &json!("done")), "{said}");
+    assert!(said.get("fallback").is_none(), "{said}");
+    let url = said["url"].as_str().expect("url");
+    let made = url.rsplit('/').next().expect("name").to_owned();
+    // The outcome is told before the raw clip goes.
+    let wanted = [
+        format!("GET public/listing-videos/{raw}"),
+        format!("POST listing-videos/{made}"),
+        "DELETE listing-videos".to_owned(),
+    ];
+    let mut asked = Vec::new();
+    for _ in 0..50 {
+        asked.extend(site.asked());
+        if asked.len() >= wanted.len() {
+            break;
+        }
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    assert_eq!(asked, wanted);
+    let mut db = common::owner().await;
+    let owner: Value = sqlx::query_scalar("SELECT kv_get($1)")
+        .bind(format!("vown:{made}"))
+        .fetch_one(&mut db)
+        .await
+        .expect("whose");
+    assert_eq!(owner, id("c1"));
+    said
+}
+
+async fn encodes_need_exactly_their_rights(site: &Site) {
+    fresh_clips(&[1, 3, 4]).await;
+    site.asked();
+    let send = async |person: &str, body: Value| site.json(CLIPS, person, body).await;
+    let error = |status: u16, code: &str| (status, json!({ "error": code }));
+    let (one, broken) = (clip(1), clip(4));
+    let ask = json!({ "path": one });
+    // Not somebody else's, neither the encode nor the question what became of it.
+    assert_eq!(send("c2", ask.clone()).await, error(403, "forbidden"));
+    assert_eq!(site.encoded("c2", &one).await, error(404, "unknown"));
+    // Nor one that a listing shows.
+    let seen = r#"SELECT ("video") ON "Listing""#;
+    assert_eq!(
+        without(seen, send("c1", ask.clone())).await,
+        error(500, "transcode_failed")
+    );
+    let reads = "EXECUTE ON FUNCTION public.kv_get(text)";
+    assert_eq!(
+        without(reads, send("c1", ask.clone())).await,
+        error(403, "forbidden")
+    );
+    let counts = "EXECUTE ON FUNCTION public.rl_check(text, text, integer, integer)";
+    // An encode costs more than any other request: without its count there is none.
+    let (status, _) = without(counts, send("c1", ask.clone())).await;
+    assert!([429, 503].contains(&status), "{status}");
+    // Nothing of all this has touched a file.
+    assert_eq!(site.asked(), Vec::<String>::new());
+
+    // An intro video never runs while the visitor waits for the answer.
+    let writes = "EXECUTE ON FUNCTION public.kv_set(text, jsonb, integer, boolean)";
+    let intro = json!({ "path": one, "kind": "teacher_intro" });
+    assert_eq!(
+        without(writes, send("c1", intro)).await,
+        error(503, "retry")
+    );
+    assert!(site.asked().is_empty());
+    let done = is_encoded(site, 1, "listing").await;
+    // A second tap gets the same clip and starts nothing.
+    let again = send("c1", ask).await;
+    assert_eq!(again, (200, json!({ "url": done["url"] })));
+    assert!(site.asked().is_empty());
+    is_encoded(site, 3, "teacher_intro").await;
+
+    // Not every phone plays the raw one, so a failure is one. A new try takes its place, and deletes it for that.
+    let hevc = json!({ "path": broken, "hevc": true });
+    let failed = (200, json!({ "status": "failed" }));
+    let running = (202, json!({ "status": "running" }));
+    assert_eq!(send("c1", hevc.clone()).await, running);
+    assert_eq!(site.encoded("c1", &broken).await, failed);
+    let deletes = "EXECUTE ON FUNCTION public.kv_del(text)";
+    assert_eq!(
+        without(deletes, send("c1", hevc.clone())).await,
+        error(500, "transcode_failed")
+    );
+    // The claim of one try holds for fifteen seconds.
+    assert_eq!(send("c1", hevc.clone()).await, error(503, "retry"));
+    run([format!("SELECT kv_del('xc:{broken}:retry')")]).await;
+    assert_eq!(send("c1", hevc).await, running);
+    assert_eq!(site.encoded("c1", &broken).await, failed);
+    // The raw clip was read twice, and stays.
+    let read = format!("GET public/listing-videos/{broken}");
+    assert_eq!(site.asked(), [read.clone(), read]);
+
+    // The address of the own storage, as the stand-in has it.
+    let url = done["url"].as_str().expect("url");
+    let base = url.rsplit_once('/').expect("folder").0;
+    fresh_clips(&[1]).await;
+    run([format!(
+        r#"INSERT INTO "Listing" (id, title, description, price, "categoryId", "sellerId", location, city, images, video, "updatedAt")
+           SELECT 'up-clip', 'x', 'x', 1, id, 'up-c1', 'x', 'x', '[]', '{base}/{one}', now() FROM "Category" LIMIT 1"#
+    )])
+    .await;
+    let shown = send("c1", json!({ "path": one })).await;
+    assert_eq!(shown, error(409, "already_in_use"));
+    assert!(site.asked().is_empty());
+    fresh_clips(&[]).await;
+}
+
+/// `ENO_TEST_FFMPEG` is a real one and `ENO_TEST_CLIP` a clip; `ENO_TEST_MADE` keeps the last MP4 to look at.
+#[tokio::test]
+#[ignore = "needs an ffmpeg and a clip"]
+async fn a_real_clip_goes_through_the_route() {
+    assert!(std::env::var("ENO_TEST_FFMPEG").is_ok());
+    seed().await;
+    let site = Site::start().await;
+    for kind in ["listing", "teacher_intro"] {
+        fresh_clips(&[5]).await;
+        is_encoded(&site, 5, kind).await;
+    }
+    fresh_clips(&[]).await;
 }
 
 /// The database API takes a token of any role its login may become. Not of this one, whatever is granted to everybody.

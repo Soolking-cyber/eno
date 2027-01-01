@@ -458,6 +458,8 @@ const GEO = ['geo-cases.json', 'geo.json']
 const SITEMAP = ['guides.json', 'teach-guides.json', 'marketplace-guides.json', 'phone-guides.json', 'tools-registry.json', 'tools-content.json', 'help-topics.json', 'regulations-change-log.json', 'landing-targets.json', 'taxonomy.json', 'listings-districts.json', 'district-words.json', 'i18n.json']
 /** A sitemap that is on lists what these hold: a guide carry without a new export is then an error, not a note. */
 const LISTED = new Set(['guides.json', 'teach-guides.json', 'marketplace-guides.json', 'phone-guides.json', 'tools-registry.json', 'tools-content.json'])
+/** What a partner's listing passes before it is stored: words, photos, models, translation, the search index. */
+const PARTNER_WRITES = ['ad-banned.json', 'brand-icons.json', 'compliance-texts.json', 'delete-hold-copy.json', 'electronics-specs.json', 'enforcement-notices.json', 'feed.json', 'i18n.json', 'job-listing.json', 'language-names.json', 'listing-photo.json', 'listings-districts.json', 'moderation-prompt.json', 'mt-job.json', 'mt-words.json', 'partner-shops.json', 'partner-stores.json', 'price-rules.json', 'publish-refusals.json', 'publish-words.json', 'retired-imports.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json', 'vertex-search.json', 'watermark.json']
 const READS: Record<string, string[]> = {
   'canary': [], 'health': [], 'fx': [], 'translate': ['i18n.json'],
   'geo': GEO, 'geo-boundaries': GEO, 'geo-boundary': GEO, 'geo-ward-areas': GEO, 'geocode-search': GEO, 'geocode-suggest': GEO, 'reverse-geocode': GEO,
@@ -493,7 +495,7 @@ const READS: Record<string, string[]> = {
   'calls-config': ['calls-protocol.json'],
   'calls-reads': ['calls-protocol.json'], 'calls-writes': ['calls-protocol.json', 'chat-lines.json', 'seats-and-shelves.json'],
   // Uploads.
-  'upload': [], 'upload-video': [],
+  'upload': [], 'upload-video': [], 'upload-video-transcode': [],
   // What a signed-in person writes.
   'saved-listings-write': [], 'notifications-read': [], 'notifications-delete': [], 'feedback': [], 'price-alerts': [], 'consent': [],
   'typing': [], 'conversation-hide': [], 'message-unsend': [], 'offer-answer': [], 'message-send': [], 'thread-read': ['small-lists.json', 'taxonomy.json'], 'chat-begin': ['small-lists.json', 'taxonomy.json'], 'reactions': ['small-lists.json'], 'report-supplement': [],
@@ -519,6 +521,8 @@ const READS: Record<string, string[]> = {
   // Partners and AI agents.
   'openapi-sandbox': ['openapi-sandbox.json'], 'partner-shop': [], 'partner-webhooks': [], 'partner-analytics': [],
   'partner-listings': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
+  'partner-webhook-end': [], 'partner-webhook-new': [], 'partner-shop-edit': ['ad-banned.json', 'publish-words.json'], 'partner-media': ['watermark.json'],
+  'partner-changes': PARTNER_WRITES, 'partner-posts': PARTNER_WRITES,
   'mcp': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-ad-tools.json', 'mcp-apps.json', 'mcp-docs-tools.json', 'mcp-messaging-tools.json', 'mcp-search.json', 'mcp-shop-tools.json', 'mcp-skills.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
   'mcp-search': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-apps.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
   // The same server at two more addresses.
@@ -529,6 +533,19 @@ const READS: Record<string, string[]> = {
   'native-config': [], 'sign-in-carry': ['teacher-places.json'], 'handoff-url': [], 'handoff': [], 'apple-nonce': [],
   // Signing in by mail and with a password, and out.
   'otp-channel': [], 'signed-out': [], 'native-session': [], 'verify-code': [], 'email-link': ['email-sender.json'], 'password': [],
+  // The account itself, and who a seller is.
+  'business-intake': [], 'account-read': [], 'account-type': ['content-lists.json', 'publish-words.json'], 'account-export': ['compliance-texts.json'], 'account-delete': ['calls-protocol.json', 'chat-lines.json'],
+  'seller-identity-status': [], 'seller-verification': [], 'seller-identity-challenge': ['compliance-texts.json'], 'seller-verification-submit': [],
+  'seller-verification-documents': [], 'seller-identity-documents': [], 'seller-identity-submit': ['iso-alpha3.json', 'small-lists.json', 'taxonomy.json'],
+  // The AI helpers.
+  'ai-rephrase': [], 'ai-visual-search': ['taxonomy.json'], 'ai-classify': ['taxonomy.json'],
+  'ai-concierge': ['concierge-brief.json', 'concierge-guards.json', 'concierge-lexicon.json', 'electronics-specs.json', 'feed.json', 'i18n.json', 'language-names.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'vertex-search.json'],
+  // The classroom: what a teacher sets up.
+  'classroom-tutor-reads': ['classroom-constants.json', 'classroom-persona.json', 'classroom-report.json', 'classroom-texts.json'], 'classroom-tutor-new': ['classroom-constants.json', 'classroom-persona.json', 'classroom-report.json', 'classroom-texts.json', 'publish-words.json'], 'classroom-tutor-changes': ['classroom-constants.json', 'classroom-persona.json', 'classroom-report.json', 'classroom-texts.json', 'publish-words.json'],
+  'classroom-write-with-ai': ['classroom-constants.json', 'classroom-persona.json', 'classroom-texts.json', 'publish-words.json', 'teacher-places.json'], 'classroom-likeness': ['classroom-constants.json', 'classroom-texts.json'],
+  'classroom-room-upload': ['classroom-constants.json', 'classroom-room-check.json'], 'classroom-room-removal': [],
+  'classroom-own-voice': ['classroom-constants.json', 'classroom-texts.json'], 'classroom-own-voice-changes': ['classroom-constants.json', 'classroom-texts.json'], 'classroom-own-voice-writes': ['classroom-constants.json', 'classroom-texts.json'],
+  'classroom-face': ['classroom-constants.json', 'classroom-persona.json', 'classroom-report.json', 'classroom-texts.json'], 'classroom-voice-sample': ['classroom-constants.json'],
   // A shop's own ads with their figures.
   'own-ads': [],
   // Launch wave L2.

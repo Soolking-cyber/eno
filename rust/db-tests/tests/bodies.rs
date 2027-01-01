@@ -61,6 +61,9 @@ async fn no_route_reads_a_body_without_end() {
     run(["DELETE FROM rl_window".to_owned()]).await;
     let stand = Stand::start().await;
     let helper = std::env::current_exe().expect("this program");
+    let helper = helper.to_str().expect("its path");
+    // The encode of a clip looks for `nice` there.
+    let path = std::env::var("PATH").expect("PATH");
     let key = "5e".repeat(32);
     let more = [
         ("ENO_RS_COUNT_BEACONS", "true"),
@@ -69,7 +72,6 @@ async fn no_route_reads_a_body_without_end() {
         ("ENO_RS_SIGN_IN_HELPERS", "on"),
         ("ENO_RS_HANDOFF_PAIR_KEY", &key),
         ("ANTHROPIC_API_KEY", "nobody asks"),
-        ("ENO_PHOTO_HELPER", helper.to_str().expect("its path")),
         ("CF_TURN_KEY_ID", "nobody asks"),
         ("CF_TURN_KEY_API_TOKEN", "nobody asks"),
         ("ENO_RS_UCP_CHECKOUT", "on"),
@@ -79,6 +81,16 @@ async fn no_route_reads_a_body_without_end() {
         ("SUPABASE_SECRET_KEY", "nobody asks"),
         ("TURNSTILE_SECRET_KEY", "nobody asks"),
         ("RESEND_API_KEY", "nobody asks"),
+        ("ENO_PHOTO_HELPER", helper),
+        ("FFMPEG_BIN", helper),
+        ("PATH", &path),
+        ("ENO_RS_ACCOUNT", "type,export,delete"),
+        ("ENO_RS_ERASURE_FILES_KEY", "files"),
+        ("ENO_RS_CLASSROOM", "on"),
+        ("ENO_RS_PARTNER_WRITES", "on"),
+        ("ENO_RS_SELLER_IDENTITY", "on"),
+        ("ENO_RS_IDENTITY_FILES_KEY", "files"),
+        ("IDENTITY_HASH_PEPPER", "nobody asks"),
     ];
     let app = server_with(&stand, &more);
     let token = stand.sign_in(ALPHA);
@@ -118,6 +130,15 @@ async fn no_route_reads_a_body_without_end() {
                 ("PUT", "/api/teachers/me/draft") => 2 * JSON_BODY_CAP,
                 // It keeps nothing of a body that is no form; tests/uploads.rs has the forms.
                 (_, "/api/upload") => SENT,
+                // Forms with a photo or a paper, each for somebody the route knows.
+                (_, "/api/ai/classify" | "/api/ai/visual-search" | "/api/classroom/backgrounds") => {
+                    SENT
+                }
+                (_, path) if path.starts_with("/api/seller/") && path.ends_with("/documents") => {
+                    SENT
+                }
+                (_, "/api/ai/concierge" | "/api/ai/rephrase") => 1 << 20,
+                (_, "/api/classroom/own-voice/recording") => 6 << 20,
                 // Read to its end for Next, and not kept.
                 (_, path) if LONG_ONES_TO_NEXT.contains(&path) => SENT,
                 (_, "/api/mcp/search") => 128 * 1024,

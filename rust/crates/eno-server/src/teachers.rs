@@ -31,8 +31,21 @@ fn role(token: &str) -> Option<String> {
     Some(claims.get("role")?.as_str()?.to_owned())
 }
 
-/// The error names the setting, never a value.
 fn files(var: impl Fn(&str) -> Option<String>) -> Result<Storage, String> {
+    private_files(var, FILES_KEY, ROLE, "scripts/rust-private-files-role.sql")
+}
+
+/// A login for the storage: the token of `only` in the setting `name`, and of no other role. `script` makes the role and says how to renew
+/// the token.
+///
+/// # Errors
+/// The error names the setting, never a value.
+pub(crate) fn private_files(
+    var: impl Fn(&str) -> Option<String>,
+    name: &str,
+    only: &str,
+    script: &str,
+) -> Result<Storage, String> {
     let needed = |name: &str| {
         let value = var(name).filter(|value| !value.is_empty());
         value.ok_or_else(|| format!("{name} is not set"))
@@ -40,21 +53,18 @@ fn files(var: impl Fn(&str) -> Option<String>) -> Result<Storage, String> {
     let public = needed("NEXT_PUBLIC_SUPABASE_URL")?;
     // On a developer's machine the storage is a stand-in at an address the client for the outside refuses.
     let here = var("ENO_RS_FAKE_SERVICES").map(|_| public.as_str());
-    let key = needed(FILES_KEY)?;
+    let key = needed(name)?;
     let storage = Storage::new(&public, here, &key);
-    let storage = storage.map_err(|error| format!("{FILES_KEY}: {error}"))?;
-    let left = days_left(FILES_KEY, &key, DbTime::now().millis())?;
+    let storage = storage.map_err(|error| format!("{name}: {error}"))?;
+    let left = days_left(name, &key, DbTime::now().millis())?;
     if left.is_some_and(|days| days < 0) {
-        return Err(format!("{FILES_KEY} has ended"));
+        return Err(format!("{name} has ended"));
     }
-    if left.is_some() && role(&key).as_deref() != Some(ROLE) {
-        return Err(format!("{FILES_KEY} is not a token of {ROLE}"));
+    if left.is_some() && role(&key).as_deref() != Some(only) {
+        return Err(format!("{name} is not a token of {only}"));
     }
     if let Some(days) = left.filter(|days| *days < RENEW) {
-        tracing::error!(
-            days,
-            "{FILES_KEY} ends soon: scripts/rust-private-files-role.sql says how to renew it"
-        );
+        tracing::error!(days, "{name} ends soon: {script} says how to renew it");
     }
     Ok(storage)
 }

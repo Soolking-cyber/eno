@@ -9,6 +9,7 @@
 Exit 1, with the reason, when the file breaks a rule in its own header.
 """
 import argparse
+import functools
 import os
 import re
 import sys
@@ -131,15 +132,21 @@ def answers(file):
     return (found | READS if "GET" in found else found) or METHODS
 
 
+@functools.cache
+def of_next():
+    """Each route file of Next's with its address, `{}` for a part that varies. Read once: with many groups the walk was most of the time."""
+    app = REPO / "src/app"
+    return [(file, "/" + "/".join("{}" if s.startswith("[") else s for s in file.parent.relative_to(app).parts if not s.startswith("(")))
+            for file in app.glob("**/route.ts*")]
+
+
 def beside(paths, methods):
     """Next's own routes that a `{…}` of these paths would take with it, for a method they answer. Rust would answer 404 for them, and nginx
     does not go on to Next after a 404."""
-    app = REPO / "src/app"
     # `listings-{k}.xml` is a part of Next's `[file]`.
     plain = {"/" + "/".join("{}" if around(s) else s for s in segments(path)) for path in paths}
     found = set()
-    for file in app.glob("**/route.ts*"):
-        route = "/" + "/".join("{}" if s.startswith("[") else s for s in file.parent.relative_to(app).parts if not s.startswith("("))
+    for file, route in of_next():
         if route not in plain and any(overlap(route, path) for path in paths if "{" in path) and answers(file).intersection(methods):
             found.add(route)
     return sorted(found)

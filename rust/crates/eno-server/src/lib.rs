@@ -1,13 +1,19 @@
 //! The eno.vn axum service. Routes are added one group at a time; nginx decides which paths reach this process.
 
+mod account_steps;
+mod ai_helpers;
+mod beside;
 mod calls;
+mod classroom;
 mod counters;
 mod documents;
 mod health;
 mod mcp_split;
 mod own_reads;
 mod partner_reads;
+mod partner_writes;
 mod public_reads;
+mod seller_identity;
 mod serve;
 mod sign_in;
 mod sign_in_sessions;
@@ -33,10 +39,15 @@ use eno_guard::{Guard, Secret, Settings, as_next_sends, guard, not_here};
 use tower::Layer;
 use tower_http::catch_panic::CatchPanicLayer;
 
+pub use account_steps::{AccountSteps, account_steps};
+pub use ai_helpers::{AiHelpers, ai_helpers};
+pub use classroom::{Classroom, classroom};
 pub use counters::{Counters, counters};
 pub use health::probe;
 pub use own_reads::{OwnReads, own_reads};
 pub use partner_reads::{PartnerReads, partner_reads};
+pub use partner_writes::{PartnerWrites, partner_writes};
+pub use seller_identity::{SellerIdentity, seller_identity};
 pub use serve::{DRAIN_LIMIT, Stopped, listen_addr, serve};
 pub use sign_in::{SignInHelpers, sign_in_helpers};
 pub use sign_in_sessions::{SignInSessions, sign_in_sessions};
@@ -126,11 +137,16 @@ pub struct Pilot {
     counters: Option<Counters>,
     own: Option<OwnReads>,
     partner: Option<PartnerReads>,
+    partner_writes: Option<PartnerWrites>,
     uploads: Option<Uploads>,
+    helpers: Option<AiHelpers>,
+    classroom: Option<Classroom>,
     timers: Option<Timers>,
     sign_in: Option<SignInHelpers>,
     ucp_checkout: Option<UcpCheckout>,
     sessions: Option<SignInSessions>,
+    seller_identity: Option<SellerIdentity>,
+    account: Option<AccountSteps>,
 }
 
 /// `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has; it runs without either, and so does this.
@@ -152,11 +168,16 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
         counters: counters::or_none(&var),
         own: own_reads::or_none(&var),
         partner: partner_reads::or_none(&var),
+        partner_writes: partner_writes::or_none(&var),
         uploads: uploads::or_none(&var),
+        helpers: ai_helpers::or_none(&var),
+        classroom: classroom::or_none(&var),
         timers: timers::or_none(&var),
         sign_in: sign_in::or_none(&var),
         ucp_checkout: ucp_checkout::or_none(&var),
         sessions: sign_in_sessions::or_none(&var),
+        seller_identity: seller_identity::or_none(&var),
+        account: account_steps::or_none(&var),
     })
 }
 
@@ -207,8 +228,20 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
         if let Some(uploads) = pilot.uploads {
             ported = ported.merge(uploads.routes(db));
         }
+        if let Some(helpers) = pilot.helpers {
+            ported = ported.merge(helpers.routes(db));
+        }
+        if let Some(classroom) = pilot.classroom {
+            ported = ported.merge(classroom.routes(db));
+        }
         if let Some(timers) = pilot.timers {
             ported = ported.merge(timers.routes(db));
+        }
+        if let Some(identity) = pilot.seller_identity {
+            ported = ported.merge(identity.routes(db));
+        }
+        if let Some(account) = pilot.account {
+            ported = ported.merge(account.routes(db));
         }
         match pilot.sign_in.map(|sign_in| sign_in.routes(db)) {
             Some(Ok(sign_in)) => ported = ported.merge(sign_in),
@@ -229,6 +262,10 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
             Some(Ok(counters)) => ported = ported.merge(counters),
             Some(Err(error)) => tracing::error!(%error, "the counters are not mounted"),
             None => {}
+        }
+        // Last: they stand beside the reads.
+        if let Some(writes) = pilot.partner_writes {
+            ported = writes.beside(ported, db);
         }
     }
     let routes = guarded(

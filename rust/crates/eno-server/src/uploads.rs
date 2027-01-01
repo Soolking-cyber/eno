@@ -1,11 +1,11 @@
 //! What people upload: photos of a listing or a profile, and the clip of a listing.
 //!
-//! Turning a clip into MP4 stays with Next, with ffmpeg and its queue in memory: `/api/upload/video/transcode` reads who owns a clip from
-//! the shared table, whoever wrote it there. The check of all photos by timer stays too: it is called past nginx, so no switch here would
-//! move it.
+//! Turning a clip into MP4 takes an ffmpeg (`FFMPEG_BIN`), `nice`, a temporary folder and more memory: without one of them
+//! `/api/upload/video/transcode` alone is away and stays with Next. Who owns a clip and what became of it stand in the shared table. The check
+//! of all photos by timer stays too: it is called past nginx, so no switch here would move it.
 //!
-//! Without one of [`NEEDED`] none is mounted, and without the photo process, the memory for it or a model that reads photos no photo; `eno-route.sh on` then refuses
-//! their groups.
+//! Without one of [`NEEDED`] none is mounted, and without the photo process, the memory for it or a model that reads photos no photo; `eno-route.sh on`
+//! then refuses their groups.
 
 use std::{fs, path::Path, sync::Arc};
 
@@ -19,6 +19,7 @@ use eno_core::{
 use eno_db::{Db, DbTime};
 use eno_fetch::{Fetch, HangUp, storage::Storage};
 use eno_photos::Photos;
+use eno_trust::video_transcode::WorkDir;
 use js_compat::base64;
 use serde_json::Value;
 
@@ -59,7 +60,7 @@ const AS_NEXT: [&str; 17] = [
 ];
 
 /// One of them must be there, or a photo of a listing would be stored without a look at it, with a warning in the log of the start alone.
-const MODELS: [&str; 4] = [
+pub(crate) const MODELS: [&str; 4] = [
     "ANTHROPIC_API_KEY",
     "GEMINI_API_KEY",
     "GEMINI_PROJECT",
@@ -68,10 +69,16 @@ const MODELS: [&str; 4] = [
 
 /// The forms in memory and two photo processes at their limit, beside everything else the service does.
 const MEMORY: u64 = 2 << 30;
+/// The same with the encodes of clips at their limit, three of a listing and two intro videos, as phones film them: 0.6 GB for a 4K clip. ⚠️ An
+/// 8K clip takes up to 2 GB, so several at once do not fit: then an encode ends first (`first_to_go` in eno-trust) and nothing else.
+const MEMORY_WITH_CLIPS: u64 = 5 << 30;
+const FFMPEG: &str = "FFMPEG_BIN";
 
 /// What these routes need beside the database.
 pub struct Uploads {
     photos: Option<Photos>,
+    /// Whether this container can encode a clip.
+    clips: bool,
     storage: Storage,
     fetch: Fetch,
     bridge: Bridge,
@@ -114,9 +121,14 @@ pub fn uploads(var: impl Fn(&str) -> Option<String>) -> Result<Uploads, String> 
             None => tracing::warn!(name, "not set: right only if Next has none either"),
         }
     }
+    let limit = fs::read_to_string("/sys/fs/cgroup/memory.max").ok();
+    let ffmpeg = encoder(var(FFMPEG), var("PATH"), limit.as_deref())
+        .inspect_err(|error| tracing::warn!(%error, "the encode of clips is not mounted"))
+        .ok();
+    let clips = ffmpeg.is_some();
+    values.extend(ffmpeg.map(|program| (FFMPEG.to_owned(), program)));
     let config = Config::new(values);
     SupabaseHttp::new(&config)?.ok_or("the auth server is not set")?;
-    let limit = fs::read_to_string("/sys/fs/cgroup/memory.max").ok();
     let read = MODELS
         .iter()
         .any(|name| var(name).is_some_and(|value| !value.is_empty()));
@@ -132,6 +144,7 @@ pub fn uploads(var: impl Fn(&str) -> Option<String>) -> Result<Uploads, String> 
         .inspect_err(|error| tracing::error!(%error, "the upload of photos is not mounted"));
     Ok(Uploads {
         photos: photos.ok(),
+        clips,
         storage,
         fetch,
         bridge,
@@ -152,11 +165,8 @@ pub(crate) fn days_left(name: &str, key: &str, now: i64) -> Result<Option<i64>, 
 }
 
 /// `limit`: what the container may use, by the kernel's word. No file or `max` is no limit.
-fn photo_process(named: Option<String>, limit: Option<&str>) -> Result<Photos, String> {
-    let limit = limit.and_then(|limit| limit.trim().parse::<u64>().ok());
-    if let Some(limit) = limit.filter(|limit| *limit < MEMORY) {
-        return Err(format!("{limit} bytes of memory are less than {MEMORY}"));
-    }
+pub(crate) fn photo_process(named: Option<String>, limit: Option<&str>) -> Result<Photos, String> {
+    enough(limit, MEMORY)?;
     let photos = match named {
         Some(program) => Path::new(&program)
             .is_file()
@@ -164,6 +174,33 @@ fn photo_process(named: Option<String>, limit: Option<&str>) -> Result<Photos, S
         None => Photos::installed(),
     };
     photos.ok_or_else(|| "there is no photo process".to_owned())
+}
+
+fn enough(limit: Option<&str>, needed: u64) -> Result<(), String> {
+    let limit = limit.and_then(|limit| limit.trim().parse::<u64>().ok());
+    match limit.filter(|limit| *limit < needed) {
+        Some(limit) => Err(format!("{limit} bytes of memory are less than {needed}")),
+        None => Ok(()),
+    }
+}
+
+/// The ffmpeg of `named`, where everything an encode needs is there. `path`: where programs are looked for.
+fn encoder(
+    named: Option<String>,
+    path: Option<String>,
+    limit: Option<&str>,
+) -> Result<String, String> {
+    let program = named.filter(|program| Path::new(program).is_file());
+    let program = program.ok_or_else(|| format!("{FFMPEG} names no program"))?;
+    // An intro video is encoded under it.
+    let path = path.unwrap_or_default();
+    if !std::env::split_paths(&path).any(|folder| folder.join("nice").is_file()) {
+        return Err("there is no `nice`".to_owned());
+    }
+    WorkDir::new("xcode-", "video-transcode.rm")
+        .map_err(|error| format!("no temporary folder can be made: {error}"))?;
+    enough(limit, MEMORY_WITH_CLIPS)?;
+    Ok(program)
 }
 
 /// [`uploads`], where a setting that is missing is an error in the log.
@@ -175,7 +212,9 @@ pub(crate) fn or_none(var: impl Fn(&str) -> Option<String>) -> Option<Uploads> {
 
 impl Uploads {
     pub(crate) fn routes(self, db: &Db) -> Router {
-        use eno_account::routes::{upload, upload_video_complete, upload_video_sign};
+        use eno_account::routes::{
+            upload, upload_video_complete, upload_video_sign, upload_video_transcode,
+        };
 
         let cx = Cx {
             db: db.clone(),
@@ -184,7 +223,10 @@ impl Uploads {
             storage: Some(self.storage),
             config: self.config,
         };
-        let clips = upload_video_sign::routes().merge(upload_video_complete::routes());
+        let mut clips = upload_video_sign::routes().merge(upload_video_complete::routes());
+        if self.clips {
+            clips = clips.merge(upload_video_transcode::routes());
+        }
         let all = match self.photos {
             Some(photos) => clips.merge(upload::routes(photos.clone(), photos.for_guests())),
             None => clips,
@@ -196,7 +238,7 @@ impl Uploads {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
-    use super::{days_left, photo_process};
+    use super::{days_left, encoder, photo_process};
 
     #[test]
     fn the_key_of_the_storage_has_an_end() {
@@ -220,5 +262,21 @@ mod tests {
         assert!(photo_process(program(), Some("1073741824\n")).is_err());
         assert!(photo_process(Some("/no/such/program".to_owned()), None).is_err());
         assert!(photo_process(None, None).is_err());
+    }
+
+    #[test]
+    fn clips_need_ffmpeg_nice_and_five_gigabytes() {
+        let program = std::env::current_exe().unwrap().display().to_string();
+        let path = std::env::var("PATH").ok();
+        let there = |named: &str, path: &Option<String>, limit| {
+            encoder(Some(named.to_owned()), path.clone(), limit).is_ok()
+        };
+        for limit in [None, Some("max\n"), Some("5368709120\n")] {
+            assert!(there(&program, &path, limit), "{limit:?}");
+        }
+        assert!(!there(&program, &path, Some("2147483648\n")));
+        assert!(!there("/no/such/program", &path, None));
+        assert!(!there(&program, &Some("/no/such/folder".to_owned()), None));
+        assert!(encoder(None, path, None).is_err());
     }
 }

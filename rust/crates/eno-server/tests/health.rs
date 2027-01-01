@@ -5,8 +5,8 @@ use axum::{
 };
 use eno_guard::Guard;
 use eno_server::{
-    BUILD_SHA, Pilot, app, counters, database, own_reads, partner_reads, pilot, settings,
-    sign_in_helpers, ucp_checkout, uploads,
+    BUILD_SHA, Pilot, app, classroom, counters, database, own_reads, partner_reads, pilot,
+    settings, sign_in_helpers, ucp_checkout, uploads,
 };
 use tower::ServiceExt;
 
@@ -128,9 +128,24 @@ fn everything() -> axum::Router {
         "RESEND_API_KEY" | "SUPABASE_SECRET_KEY" | "TURNSTILE_SECRET_KEY" => {
             Some("nobody asks".to_owned())
         }
-        _ => uploads_env(name).or_else(|| sign_in_env(name)),
+        "ENO_RS_CLASSROOM" | "ENO_RS_PARTNER_WRITES" | "ENO_RS_SELLER_IDENTITY" => {
+            Some("on".to_owned())
+        }
+        "IDENTITY_HASH_PEPPER" | "ENO_RS_IDENTITY_FILES_KEY" => Some("nobody asks".to_owned()),
+        _ => uploads_env(name)
+            .or_else(|| sign_in_env(name))
+            .or_else(|| account_env(name)),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
+}
+
+/// The steps of an account, all named.
+fn account_env(name: &str) -> Option<String> {
+    match name {
+        "ENO_RS_ACCOUNT" => Some("type,export,delete".to_owned()),
+        "ENO_RS_ERASURE_FILES_KEY" | "SUPABASE_SECRET_KEY" => Some("nobody asks".to_owned()),
+        _ => counters_env(name),
+    }
 }
 
 /// Without the gate Rust would say that nobody has blocked anybody: then the shops to hide are Next's, and `eno-route.sh on`, which waits for
@@ -162,7 +177,10 @@ fn uploads_env(name: &str) -> Option<String> {
         "ENO_RS_FILES_KEY" => Some("files".to_owned()),
         "ENO_RS_PRIVATE_FILES_KEY" => Some("private files".to_owned()),
         "ANTHROPIC_API_KEY" => Some("nobody asks".to_owned()),
-        "ENO_PHOTO_HELPER" => Some(std::env::current_exe().unwrap().display().to_string()),
+        "ENO_PHOTO_HELPER" | "FFMPEG_BIN" => {
+            Some(std::env::current_exe().unwrap().display().to_string())
+        }
+        "PATH" => std::env::var("PATH").ok(),
         _ => counters_env(name),
     }
 }
@@ -245,6 +263,22 @@ async fn every_group_of_routes_toml_is_here_with_its_probe() {
         let answer = ask(app.clone(), "PROBE", path).await;
         assert_eq!(answer.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
         assert!(answer.headers().contains_key("allow"), "{path}");
+    }
+}
+
+/// nginx asks Next for the same after 15 s of silence, unless the group says `once`. A group that is not in the file yet is not looked for.
+#[test]
+fn a_slow_get_of_the_classroom_is_asked_once() {
+    let groups = include_str!("../../../routes.toml").split("[[group]]");
+    for group in groups.skip(1) {
+        let line = |start: &str| group.lines().find(|line| line.starts_with(start));
+        let paths = line("paths = ").unwrap();
+        let slow = SLOW_GETS
+            .iter()
+            .any(|path| paths.contains(&format!("\"{}\"", path.replace("probe", "{id}"))));
+        if slow && line("methods = ").unwrap().contains("\"GET\"") {
+            assert!(line("once = true").is_some(), "{paths}");
+        }
     }
 }
 
@@ -357,6 +391,7 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
         ("/api/notifications", 401, r#"{"error":"auth_required"}"#),
         ("/api/conversations", 401, r#"{"error":"auth_required"}"#),
         ("/api/conversations/unread", 200, r#"{"unread":0}"#),
+        ("/api/account", 200, r#"{"account":null}"#),
         ("/api/saved-listings", 401, r#"{"error":"auth_required"}"#),
         ("/api/concierge/config", 401, r#"{"error":"auth_required"}"#),
         (
@@ -672,10 +707,55 @@ async fn the_checkout_of_ucp_answers_its_methods_and_nothing_else() {
     assert_eq!(probe["messages"][0]["code"], "invalid_profile_url");
 }
 
-const UPLOADS: [&str; 3] = [
+/// Each step of an account waits until the switch names it; the deletion also for its keys.
+#[tokio::test]
+async fn a_step_of_an_account_is_here_only_when_it_is_named() {
+    let steps = [
+        ("type", "/api/profile/account-type"),
+        ("export", "/api/account/export"),
+        ("delete", "/api/account/delete"),
+    ];
+    for (switch, lacks) in [
+        ("", ""),
+        ("type", ""),
+        ("export", ""),
+        ("delete", ""),
+        ("type,export,delete", ""),
+        ("type,delete", "SUPABASE_SECRET_KEY"),
+        ("delete", "ENO_RS_ERASURE_FILES_KEY"),
+        ("everything", ""),
+    ] {
+        let env = |name: &str| match name {
+            _ if name == lacks => None,
+            "ENO_RS_ACCOUNT" => Some(switch.to_owned()),
+            "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
+            _ => account_env(name),
+        };
+        let app = app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap();
+        for (step, path) in steps {
+            let there = ask(app.clone(), "PROBE", path).await.status() != StatusCode::NOT_FOUND;
+            let named = lacks.is_empty() && switch.split(',').any(|word| word == step);
+            assert_eq!(there, named, "{path} with {switch} without {lacks}");
+        }
+        // The own reads do not wait for it.
+        let account = ask(app, "GET", "/api/account").await;
+        assert_eq!(account.status(), 200);
+    }
+    let app = everything();
+    let guest = ask(app.clone(), "GET", "/api/account/export").await;
+    assert_eq!(guest.status(), 401);
+    let guest = to_bytes(guest.into_body(), 4096).await.unwrap();
+    assert_eq!(guest, r#"{"error":"Unauthorized"}"#);
+    let guest = ask(app, "POST", "/api/account/delete").await;
+    let guest = to_bytes(guest.into_body(), 4096).await.unwrap();
+    assert_eq!(guest, r#"{"error":"Unauthorized"}"#);
+}
+
+const UPLOADS: [&str; 4] = [
     "/api/upload",
     "/api/upload/video/sign",
     "/api/upload/video/complete",
+    "/api/upload/video/transcode",
 ];
 
 /// Without a setting an upload would fail after the visitor has sent it. Without the photo process only the photos are away.
@@ -696,7 +776,7 @@ async fn the_uploads_are_here_with_all_their_settings_or_not_at_all() {
         }
         there
     };
-    assert_eq!(there(&with("")).await, [true; 3]);
+    assert_eq!(there(&with("")).await, [true; 4]);
     for missing in [
         "ENO_NEXT_URL",
         "ENO_INTERNAL_SECRET",
@@ -709,11 +789,14 @@ async fn the_uploads_are_here_with_all_their_settings_or_not_at_all() {
     ] {
         let error = uploads(with(missing)).err().unwrap();
         assert!(error.contains(missing), "{missing}: {error}");
-        assert_eq!(there(&with(missing)).await, [false; 3], "{missing}");
+        assert_eq!(there(&with(missing)).await, [false; 4], "{missing}");
     }
     for photos in ["ENO_PHOTO_HELPER", "ANTHROPIC_API_KEY"] {
-        assert_eq!(there(&with(photos)).await, [false, true, true], "{photos}");
+        let here = [false, true, true, true];
+        assert_eq!(there(&with(photos)).await, here, "{photos}");
     }
+    let here = [true, true, true, false];
+    assert_eq!(there(&with("FFMPEG_BIN")).await, here);
     let service_key = |name: &str| match name {
         "ENO_RS_FILES_KEY" => Some("sb_secret_x".to_owned()),
         _ => uploads_env(name),
@@ -723,6 +806,124 @@ async fn the_uploads_are_here_with_all_their_settings_or_not_at_all() {
         error.contains("ENO_RS_FILES_KEY") && !error.contains("sb_secret"),
         "{error}"
     );
+}
+
+const CLASSROOM: [(&str, &str); 13] = [
+    ("/api/classroom/avatar/persona-ai", "OPTIONS, POST"),
+    ("/api/classroom/avatar/photo", "DELETE, OPTIONS, POST"),
+    ("/api/classroom/backgrounds", "GET, HEAD, OPTIONS, POST"),
+    ("/api/classroom/backgrounds/probe", "DELETE, OPTIONS"),
+    (
+        "/api/classroom/backgrounds/probe/image",
+        "GET, HEAD, OPTIONS",
+    ),
+    ("/api/classroom/face", "GET, HEAD, OPTIONS"),
+    (
+        "/api/classroom/own-voice",
+        "DELETE, GET, HEAD, OPTIONS, POST",
+    ),
+    ("/api/classroom/own-voice/recording", "OPTIONS, POST"),
+    ("/api/classroom/own-voice/sample", "GET, HEAD, OPTIONS"),
+    ("/api/classroom/own-voice/tutors", "OPTIONS, POST"),
+    ("/api/classroom/tutors", "GET, HEAD, OPTIONS, POST"),
+    (
+        "/api/classroom/tutors/probe",
+        "DELETE, GET, HEAD, OPTIONS, PUT",
+    ),
+    ("/api/classroom/voices/probe/sample", "GET, HEAD, OPTIONS"),
+];
+
+/// The addresses of a partner's API key where it writes.
+const PARTNER: [(&str, &str); 10] = [
+    ("/api/v1/listings", "GET, HEAD, OPTIONS, POST"),
+    ("/api/v1/listings/bulk", "GET, HEAD, OPTIONS, POST"),
+    ("/api/v1/listings/sync", "GET, HEAD, OPTIONS, POST"),
+    ("/api/v1/listings/{id}", "DELETE, GET, HEAD, OPTIONS, PATCH"),
+    ("/api/v1/listings/{id}/status", "OPTIONS, POST"),
+    ("/api/v1/listings/{id}/confirm", "OPTIONS, POST"),
+    ("/api/v1/media", "OPTIONS, POST"),
+    ("/api/v1/shop", "GET, HEAD, OPTIONS, PATCH"),
+    ("/api/v1/webhooks", "GET, HEAD, OPTIONS, POST"),
+    ("/api/v1/webhooks/{id}", "DELETE, OPTIONS"),
+];
+
+/// Their GET may work for longer than the 15 s nginx gives a read: `once` in routes.toml, and that asks for a HEAD that does nothing.
+const SLOW_GETS: [&str; 2] = [
+    "/api/classroom/own-voice",
+    "/api/classroom/voices/probe/sample",
+];
+
+/// The classroom waits for its switch and every setting.
+#[tokio::test]
+async fn the_classroom_waits_for_its_switch_and_its_settings() {
+    let with = |changed: &'static str, to: Option<&'static str>| {
+        move |name: &str| match name {
+            _ if name == changed => to.map(str::to_owned),
+            "ENO_RS_CLASSROOM" => Some("on".to_owned()),
+            _ => uploads_env(name),
+        }
+    };
+    let server = |var: &dyn Fn(&str) -> Option<String>| {
+        let db = database(|_| Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()));
+        app(guard(), pilot(var).unwrap(), db.unwrap()).unwrap()
+    };
+    let whole = server(&with("nothing", None));
+    for (path, methods) in CLASSROOM {
+        let options = ask(whole.clone(), "OPTIONS", path).await;
+        assert_eq!(options.status(), 204, "{path}");
+        assert_eq!(options.headers()["allow"], methods, "{path}");
+        for method in methods.split(", ").filter(|m| *m != "OPTIONS") {
+            let nobody = ask(whole.clone(), method, path).await;
+            let nothing = method == "HEAD" && SLOW_GETS.contains(&path);
+            let status = if nothing { 405 } else { 401 };
+            assert_eq!(nobody.status(), status, "{method} {path}");
+        }
+    }
+    for (changed, to) in [
+        ("ENO_RS_CLASSROOM", None),
+        ("ENO_RS_CLASSROOM", Some("off")),
+        ("ENO_RS_CLASSROOM", Some("true")),
+        ("ENO_NEXT_URL", None),
+        ("ENO_INTERNAL_SECRET", None),
+        ("ADMIN_EMAILS", None),
+        ("NEXT_PUBLIC_APP_URL", None),
+        ("NEXT_PUBLIC_ENO_EDITION", None),
+        ("NEXT_PUBLIC_SUPABASE_URL", None),
+        ("NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY", None),
+    ] {
+        match classroom(with(changed, to)) {
+            Ok(found) => assert!(found.is_none() && to != Some("true"), "{changed}"),
+            Err(error) => assert!(error.contains(changed), "{changed}: {error}"),
+        }
+        let without = server(&with(changed, to));
+        for (path, _) in CLASSROOM {
+            let there = ask(without.clone(), "PROBE", path).await;
+            assert_eq!(there.status(), 404, "{path} with {changed} = {to:?}");
+        }
+    }
+}
+
+/// Only the upload of a room needs the photo process; the list of the rooms does not.
+#[tokio::test]
+async fn the_classroom_without_the_photo_process_has_all_but_the_upload() {
+    let var = |name: &str| match name {
+        "ENO_PHOTO_HELPER" => None,
+        "ENO_RS_CLASSROOM" => Some("on".to_owned()),
+        _ => uploads_env(name),
+    };
+    let db = database(|_| Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()));
+    let no_photos = app(guard(), pilot(var).unwrap(), db.unwrap()).unwrap();
+    for (path, methods) in CLASSROOM {
+        let there = ask(no_photos.clone(), "PROBE", path).await;
+        assert_eq!(there.status(), 405, "{path}");
+        let rooms = path == "/api/classroom/backgrounds";
+        let methods = if rooms { "GET, HEAD, OPTIONS" } else { methods };
+        assert_eq!(there.headers()["allow"], methods, "{path}");
+    }
+    let rooms = "/api/classroom/backgrounds";
+    let list = ask(no_photos.clone(), "GET", rooms).await;
+    assert_eq!(list.status(), 401);
+    assert_eq!(ask(no_photos, "POST", rooms).await.status(), 405);
 }
 
 /// Without a login for the private files there is no link to a CV or a video, and every other route of a teacher is there.
@@ -952,12 +1153,16 @@ fn the_fake_services_can_only_be_on_this_machine() {
     }
 }
 
-const WRITES: [&str; 18] = [
+const WRITES: [&str; 22] = [
     "/api/auth/email-link",
     "/api/auth/native-session",
     "/api/auth/password",
     "/api/auth/signed-out",
     "/api/auth/verify",
+    "/api/ai/classify",
+    "/api/ai/concierge",
+    "/api/ai/rephrase",
+    "/api/ai/visual-search",
     "/api/csp-report",
     "/api/listings/{id}/view",
     "/api/page-speed",
@@ -974,7 +1179,34 @@ const WRITES: [&str; 18] = [
 ];
 
 /// What a signed-in person writes: the methods of the address, one that writes, and what a guest reads.
-const OWN_WRITES: [(&str, &str, &str, u16); 50] = [
+const OWN_WRITES: [(&str, &str, &str, u16); 58] = [
+    (
+        "/api/seller/identity/challenge",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/seller/identity/documents",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    ("/api/seller/identity/submit", "OPTIONS, POST", "POST", 401),
+    (
+        "/api/seller/verification",
+        "GET, HEAD, OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    (
+        "/api/seller/verification/documents",
+        "OPTIONS, POST",
+        "POST",
+        401,
+    ),
+    ("/api/profile/account-type", "OPTIONS, POST", "POST", 401),
+    ("/api/account/delete", "OPTIONS, POST", "POST", 401),
     ("/api/listings/{id}/status", "OPTIONS, POST", "POST", 401),
     ("/api/listings/{id}/sold", "OPTIONS, POST", "POST", 401),
     ("/api/listings/{id}", "DELETE, OPTIONS", "DELETE", 401),
@@ -1000,6 +1232,7 @@ const OWN_WRITES: [(&str, &str, &str, u16); 50] = [
     ("/api/notifications/read", "OPTIONS, POST", "POST", 401),
     // A guest may send one: the limit refuses, because there is no database.
     ("/api/feedback", "OPTIONS, POST", "POST", 429),
+    ("/api/business-intake", "OPTIONS, POST", "POST", 429),
     ("/api/consent", "OPTIONS, POST", "POST", 204),
     (
         "/api/conversations/{id}/typing",
@@ -1183,6 +1416,28 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
             assert_eq!(refused.status(), StatusCode::FORBIDDEN);
             continue;
         }
+        // Sends a clip off, and tells what became of it: both to the one who uploaded it.
+        if path == "/api/upload/video/transcode" {
+            for method in ["OPTIONS", "PROBE"] {
+                let answer = ask(app.clone(), method, path).await;
+                let allow = "GET, HEAD, OPTIONS, POST";
+                assert_eq!(answer.headers()["allow"], allow, "{method}");
+            }
+            for method in ["GET", "POST"] {
+                let guest = ask(app.clone(), method, path).await;
+                assert_eq!(guest.status(), StatusCode::UNAUTHORIZED, "{method}");
+                let body = to_bytes(guest.into_body(), 4096).await.unwrap();
+                assert_eq!(body, r#"{"error":"auth_required"}"#, "{method}");
+            }
+            let foreign = Request::post(path)
+                .header("host", "eno.vn")
+                .header("x-eno-edge", SECRET)
+                .header("origin", "https://probe.invalid")
+                .body(Body::empty());
+            let refused = app.clone().oneshot(foreign.unwrap()).await.unwrap();
+            assert_eq!(refused.status(), StatusCode::FORBIDDEN);
+            continue;
+        }
         // The root of the partner API gives every other method a 404 of its own.
         if path == "/api/v1" {
             let probe = ask(app.clone(), "PROBE", path).await;
@@ -1191,6 +1446,33 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
             assert_eq!(probe.headers()["allow"], allow);
             let post = ask(app.clone(), "POST", path).await;
             assert_eq!(post.status(), StatusCode::NOT_FOUND);
+            continue;
+        }
+        // What a key writes too: tests/partner_writes.rs has the methods of each.
+        if let Some((_, methods)) = PARTNER.iter().find(|(own, _)| *own == path) {
+            for asked in ["OPTIONS", "PROBE"] {
+                let answer = ask(app.clone(), asked, path).await;
+                assert_eq!(answer.headers()["allow"], methods, "{asked} {path}");
+            }
+            for method in methods.split(", ").filter(|m| *m != "OPTIONS") {
+                let nobody = ask(app.clone(), method, path).await;
+                let handed_on = nobody.headers().contains_key("x-accel-redirect");
+                assert!(nobody.status() == 401 || handed_on, "{method} {path}");
+            }
+            continue;
+        }
+        // Each of its addresses has other methods beside the reading one.
+        if let Some((_, methods)) = CLASSROOM
+            .iter()
+            .find(|(own, _)| *own == path.replace("{id}", "probe"))
+        {
+            let probe = ask(app.clone(), "PROBE", path).await;
+            assert_eq!(probe.status(), StatusCode::METHOD_NOT_ALLOWED, "{path}");
+            assert_eq!(probe.headers()["allow"], methods, "{path}");
+            assert_eq!(probe.headers()["vary"], VARY, "{path}");
+            let nobody = ask(app.clone(), "GET", path).await;
+            let read = if methods.contains("GET") { 401 } else { 405 };
+            assert_eq!(nobody.status(), read, "{path}");
             continue;
         }
         let options = ask(app.clone(), "OPTIONS", path).await;

@@ -639,8 +639,7 @@ paths = ["/api/calls/{id}/accept", "/api/calls/{id}/decline", "/api/calls/{id}/e
 # No probe: there is no GET, and `on` asks with a write the guard refuses. In the container only with the settings of
 # crates/eno-server/src/uploads.rs, `upload` also only with the photo process, 2 GB of memory and a model that reads photos. The two groups and Next share all that is
 # kept, so each can move alone and at any time.
-# Not here: `/api/upload/video/transcode`, which stays with Next and its ffmpeg, and the timer `/api/cron/listing-photos`, which calls Next
-# past nginx.
+# Not here: the timer `/api/cron/listing-photos`, which calls Next past nginx.
 [[group]]
 name = "upload"
 owner = "group-6"
@@ -654,6 +653,18 @@ owner = "group-6"
 on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/upload/video/sign", "/api/upload/video/complete"]
+
+# The encode of a clip: a group of its own, because its GET and POST move together. In the container only where
+# crates/eno-server/src/uploads.rs finds an ffmpeg (FFMPEG_BIN), `nice`, a temporary folder and 5 GB of memory.
+[[group]]
+name = "upload-video-transcode"
+owner = "group-6"
+on = false
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/api/upload/video/transcode"]
+probe = "/api/upload/video/transcode"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
 # --- end of the uploads ---
 
 # --- What a signed-in person writes, from harmless to important ---
@@ -985,6 +996,58 @@ paths = ["/api/v1/analytics/summary", "/api/v1/analytics/listings"]
 probe = "/api/v1/analytics/summary"
 probe_status = 401
 probe_has = 'Invalid or revoked API key'
+
+# What a partner changes with an API key (crates/eno-server/src/partner_writes.rs). They need ENO_RS_PARTNER_WRITES=on beside
+# ENO_RS_PARTNER_KEYS=on, Next's settings for what follows a change, and rights that the login does not have yet. An access token is handed on to
+# Next, as with the reads. There is no GET of these to probe: `eno-route.sh` asks for the methods. In the order from light to heavy.
+[[group]]
+name = "partner-webhook-end"
+owner = "v1-writes"
+on = false
+methods = ["DELETE"]
+paths = ["/api/v1/webhooks/{id}"]
+
+[[group]]
+name = "partner-webhook-new"
+owner = "v1-writes"
+on = false
+methods = ["POST"]
+paths = ["/api/v1/webhooks"]
+
+[[group]]
+name = "partner-shop-edit"
+owner = "v1-writes"
+on = false
+methods = ["PATCH"]
+paths = ["/api/v1/shop"]
+
+# Needs the photo process, as the uploads do.
+[[group]]
+name = "partner-media"
+owner = "v1-writes"
+on = false
+methods = ["POST"]
+paths = ["/api/v1/media"]
+
+# A clip that a partner takes out is deleted here within two hours of its upload; later only Next's nightly `video-gc` can, so that job must go
+# on running.
+[[group]]
+name = "partner-changes"
+owner = "v1-writes"
+on = false
+methods = ["PATCH", "DELETE"]
+paths = ["/api/v1/listings/{id}"]
+
+# Pictures that a refused row leaves behind are deleted by the sweep of the storage tombstones, which must go on running with a login that may
+# delete.
+# `bulk` and `sync` take up to minutes of pictures in one request; eno-rs-location.conf gives a write 240 s. An idempotency key that Next has seen
+# is known here too, and the other way round: both keep the answers in the same table.
+[[group]]
+name = "partner-posts"
+owner = "v1-writes"
+on = false
+methods = ["POST"]
+paths = ["/api/v1/listings", "/api/v1/listings/{id}/status", "/api/v1/listings/{id}/confirm", "/api/v1/listings/bulk", "/api/v1/listings/sync"]
 
 # --- Steps of a sign-in that make no session (crates/eno-server/src/sign_in.rs) ---
 # In the container with ENO_RS_SIGN_IN_HELPERS=on and the key that eno-rs-keys.py derives. What begins at one server ends at the other. No GET
@@ -1487,3 +1550,266 @@ paths = ["/api/ucp/checkout-sessions/{id}"]
 probe = "/api/ucp/checkout-sessions/probe"
 probe_status = 400
 probe_has = '"code":"invalid_profile_url"'
+
+# --- The account itself: its form, its copy, its end (crates/eno-server/src/account_steps.rs) ---
+# The form of ucp.eno.vn for businesses. ⚠️ Its page stands on the host ucp.eno.vn and posts there, and only eno.vn is mapped: until that host is
+# too, this group moves nothing but posts to eno.vn itself. One row and no mail; nothing new for the login.
+[[group]]
+name = "business-intake"
+owner = "account"
+on = false
+methods = ["POST"]
+paths = ["/api/business-intake"]
+
+# The own account in short. A guest gets 200 and null, never 401. Nothing new for the login.
+[[group]]
+name = "account-read"
+owner = "account"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/account"]
+probe = "/api/account"
+probe_has = '^\{"account":null\}$'
+
+# A person or a business. ENO_RS_ACCOUNT names `type`; the login needs scripts/db-gate/account-type.toml.
+[[group]]
+name = "account-type"
+owner = "account"
+on = false
+methods = ["POST"]
+paths = ["/api/profile/account-type"]
+
+# The copy of everything about the person who asks. ENO_RS_ACCOUNT names `export`; a table the login may not read is a 500, never a gap:
+# first scripts/rust-login-account.sql and scripts/db-gate/account-export.toml.
+[[group]]
+name = "account-export"
+owner = "account"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/account/export"]
+probe = "/api/account/export"
+probe_status = 401
+probe_has = '^\{"error":"Unauthorized"\}$'
+
+# The deletion, which nobody can take back. ENO_RS_ACCOUNT names `delete`, and it is there only with its keys. After the owner's yes, and
+# after the sign-in: until then it stays with Next. First what scripts/db-gate/account-delete.toml names: without scripts/rust-login-sign-in.sql the
+# account goes and the record of the sign-out, which the law asks for, is lost.
+[[group]]
+name = "account-delete"
+owner = "account"
+on = false
+methods = ["POST"]
+paths = ["/api/account/delete"]
+
+# --- Who a seller is (crates/eno-server/src/seller_identity.rs) ---
+# In the container only with ENO_RS_SELLER_IDENTITY=on and the settings of crates/eno-server/src/seller_identity.rs.
+# ⛔ Papers of people. Each `on`, the rights of the role, the key for the bucket and the pepper are the owner's to allow. Next and Rust share the
+# rows, the challenges and the limits, so each group can move alone and go back alone. A write has no probe: see `translate`. The order
+# here is the order to switch on: what only reads, then what costs a row, then what stores a paper or files a case.
+[[group]]
+name = "seller-identity-status"
+owner = "seller-id"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/seller/identity/status"]
+probe = "/api/seller/identity/status"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+[[group]]
+name = "seller-verification"
+owner = "seller-id"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/seller/verification"]
+probe = "/api/seller/verification"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+[[group]]
+name = "seller-identity-challenge"
+owner = "seller-id"
+on = false
+methods = ["POST"]
+paths = ["/api/seller/identity/challenge"]
+
+[[group]]
+name = "seller-verification-submit"
+owner = "seller-id"
+on = false
+methods = ["POST"]
+paths = ["/api/seller/verification"]
+
+# With ENO_RS_IDENTITY_FILES_KEY.
+[[group]]
+name = "seller-verification-documents"
+owner = "seller-id"
+on = false
+methods = ["POST"]
+paths = ["/api/seller/verification/documents"]
+
+# With ENO_RS_IDENTITY_FILES_KEY, the photo process and 2 GB of memory.
+[[group]]
+name = "seller-identity-documents"
+owner = "seller-id"
+on = false
+methods = ["POST"]
+paths = ["/api/seller/identity/documents"]
+
+# With IDENTITY_HASH_PEPPER.
+[[group]]
+name = "seller-identity-submit"
+owner = "seller-id"
+on = false
+methods = ["POST"]
+paths = ["/api/seller/identity/submit"]
+
+# --- The AI helpers (crates/eno-server/src/ai_helpers.rs) ---
+# Each asks a model that costs money, so `on` proves the address by a write that the guard refuses, as for `translate`. Its strict limits are rows
+# that Next counts in too: a group can move alone and go back at any time. In the container only with the settings of that file; the two that
+# take a photo also only with the photo process and 2 GB of memory. No new right in the database.
+# Their forms share the memory and the turns of `upload` (`eno_guard::Hall`).
+# Tested against TypeScript: the recordings in crates/eno-concierge/src/routes/ai_*_tests.rs.
+# With the service's own login and a photo of 12 MB: rust/db-tests/tests/ai.rs.
+#
+# A description made better.
+[[group]]
+name = "ai-rephrase"
+owner = "ai"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/ai/rephrase"]
+
+# A photo to a few words to search for.
+[[group]]
+name = "ai-visual-search"
+owner = "ai"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/ai/visual-search"]
+
+# A photo to the fields of a listing. A guest may ask a few times a day.
+[[group]]
+name = "ai-classify"
+owner = "ai"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/ai/classify"]
+
+# The shopping chat: one question to a model, then the search index or the listings of the database.
+[[group]]
+name = "ai-concierge"
+owner = "ai"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/ai/concierge"]
+
+# --- the classroom: what a teacher sets up (crates/eno-server/src/classroom.rs) ---
+# Mounted where ENO_RS_CLASSROOM=on. ⛔ All of it goes on and off together with the sessions of the classroom and the voice
+# guide's start and turn: a session finds the opening line that /api/classroom/face had made in the memory of the same process, and a voice
+# that a teacher deletes has to leave the lines of the process that speaks.
+# Tested against TypeScript: crates/eno-classroom/src/routes/classroom_1_tests.rs (answers_and_rows_as_the_typescript), classroom_2_tests.rs
+# (tutors_as_in_typescript, samples_as_in_typescript).
+[[group]]
+name = "classroom-tutor-reads"
+owner = "classroom-2"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/classroom/tutors", "/api/classroom/tutors/{id}", "/api/classroom/backgrounds", "/api/classroom/backgrounds/{id}/image", "/api/classroom/own-voice/sample"]
+probe = "/api/classroom/tutors"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+[[group]]
+name = "classroom-tutor-new"
+owner = "classroom-2"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/classroom/tutors"]
+
+[[group]]
+name = "classroom-tutor-changes"
+owner = "classroom-2"
+on = false
+methods = ["PUT", "DELETE", "OPTIONS"]
+paths = ["/api/classroom/tutors/{id}"]
+
+# Asks a model and pays for it. Never repeated.
+[[group]]
+name = "classroom-write-with-ai"
+owner = "classroom-2"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/classroom/avatar/persona-ai"]
+
+[[group]]
+name = "classroom-likeness"
+owner = "classroom-2"
+on = false
+methods = ["POST", "DELETE", "OPTIONS"]
+paths = ["/api/classroom/avatar/photo"]
+
+# Up to 12 MB, opened by the photo process and looked at by two models.
+[[group]]
+name = "classroom-room-upload"
+owner = "classroom-2"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/classroom/backgrounds"]
+
+[[group]]
+name = "classroom-room-removal"
+owner = "classroom-2"
+on = false
+methods = ["DELETE", "OPTIONS"]
+paths = ["/api/classroom/backgrounds/{id}"]
+
+# How the voice stands. While it is being made the GET asks Soniox, up to 10 s for the voice and 10 s for its sample, and writes what it hears.
+# `once`: after 15 s nginx would let Next do the same beside it. A HEAD is a 405 here; Next runs the GET for it.
+[[group]]
+name = "classroom-own-voice"
+owner = "classroom-2"
+on = false
+once = true
+methods = ["GET", "HEAD"]
+paths = ["/api/classroom/own-voice"]
+probe = "/api/classroom/own-voice"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+[[group]]
+name = "classroom-own-voice-changes"
+owner = "classroom-2"
+on = false
+methods = ["POST", "DELETE", "OPTIONS"]
+paths = ["/api/classroom/own-voice"]
+
+[[group]]
+name = "classroom-own-voice-writes"
+owner = "classroom-2"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/classroom/own-voice/recording", "/api/classroom/own-voice/tutors"]
+
+[[group]]
+name = "classroom-face"
+owner = "classroom-2"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/classroom/face"]
+probe = "/api/classroom/face"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+# Waits 30 s for Soniox to speak the line and then asks our own speech server; a line is paid for. `once`, as for the own voice.
+[[group]]
+name = "classroom-voice-sample"
+owner = "classroom-2"
+on = false
+once = true
+methods = ["GET", "HEAD"]
+paths = ["/api/classroom/voices/{id}/sample"]
+probe = "/api/classroom/voices/probe/sample"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+# --- end of the classroom ---
