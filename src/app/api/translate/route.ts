@@ -12,11 +12,14 @@ import { SAVED_TEXTS_PER_CALL } from '@/lib/i18n/mt-saved'
 const MAX_BODY_BYTES = 1024 * 1024
 
 // Global daily ceiling on BILLABLE characters through this public endpoint. The per-request
-// (30k chars) and per-IP guards bound ONE caller; this bounds ALL of them together — worst
-// case ≈ $20/day at Google's $20/M chars instead of unbounded. Organic misses are tiny
-// (listing text is pre-warmed at post time; the UI dictionary is fully cached), and the
-// nightly warm-translations cron doesn't go through this route at all.
-const DAILY_CHAR_BUDGET = 1_000_000
+// (30k chars) and per-IP guards bound ONE caller; this bounds ALL of them together. Organic
+// misses are tiny (listing text is pre-warmed at post time; the UI dictionary is fully cached),
+// and the nightly warm-translations cron doesn't go through this route at all.
+// 200,000 since 2027-01-01 (owner), was 1,000,000: a robot had opened every listing in every
+// language. Measured: 7,286 characters on 30 Dec, 48,587 on 31 Dec with the robot. Past it a page
+// shows the saved translations and the original text for the rest, until the next UTC day.
+// ⚠️ The same number is in rust/crates/eno-ai/src/routes/translate.rs, which answers this address.
+const DAILY_CHAR_BUDGET = 200_000
 
 /** Charge `chars` against today's global budget. True = proceed. Fail-CLOSED on a backend
  *  error — consistent with the strict per-IP limiter below: no accounting, no paid calls. */

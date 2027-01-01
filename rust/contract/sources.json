@@ -3,7 +3,7 @@
  "/api/translate": {
   "rust": "rust/crates/eno-ai/src/routes/translate.rs",
   "files": {
-   "src/app/api/translate/route.ts": "b933e78ba009d714",
+   "src/app/api/translate/route.ts": "1758c1741f4dbaf6",
    "src/lib/ai/claude-first.ts": "4c4579b71548ff16",
    "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
    "src/lib/api/body.ts": "963ed424526f37ff",

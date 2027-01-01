@@ -310,7 +310,7 @@ async fn the_money_path() {
     reset_the_day().await;
     sqlx::query(
         "INSERT INTO kv_store(key, value, expires_at)
-         VALUES ('translate:chars:'||to_char(now() AT TIME ZONE 'UTC','YYYY-MM-DD'), '1000000', now() + interval '1 day')",
+         VALUES ('translate:chars:'||to_char(now() AT TIME ZONE 'UTC','YYYY-MM-DD'), '200000', now() + interval '1 day')",
     )
     .execute(&mut owner)
     .await

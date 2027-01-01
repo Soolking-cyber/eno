@@ -36,8 +36,8 @@ const MAX_BODY_BYTES: usize = 1024 * 1024;
 /// smaller ones, which never wait.
 const LARGE_AT_ONCE: usize = 4;
 const LARGE_WAIT: Duration = Duration::from_secs(3);
-/// Billable UTF-16 units a day through this public address, all callers together.
-const DAILY_CHAR_BUDGET: i64 = 1_000_000;
+/// Billable UTF-16 units a day through this public address, all callers together (src/app/api/translate/route.ts says why this many).
+const DAILY_CHAR_BUDGET: i64 = 200_000;
 const BUDGET_KEPT: Duration = Duration::from_secs(2 * 24 * 60 * 60);
 const MOST_TEXTS: usize = 1500;
 const MOST_NEW_TEXTS: usize = 250;
