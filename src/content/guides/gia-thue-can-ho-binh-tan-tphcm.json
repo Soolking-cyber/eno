@@ -1,16 +1,17 @@
 {
   "slug": "gia-thue-can-ho-binh-tan-tphcm",
   "title": "Giá thuê căn hộ Bình Tân: trung vị và giá mỗi m² (12/2026)",
-  "description": "Giá thuê căn hộ Bình Tân ngày 23/12/2026: trung vị, giá studio, giá mỗi m² so với toàn thành phố, cùng giá chào thuê căn từ 1 đến 3 phòng ngủ.",
+  "description": "Giá thuê căn hộ Bình Tân tháng 12/2026: trung vị, giá studio, giá mỗi m² so với toàn thành phố, cùng giá chào thuê căn từ 1 đến 3 phòng ngủ.",
   "h1": "Giá thuê căn hộ Bình Tân: trung vị, studio, căn lớn hơn và giá mỗi m²",
   "eyebrow": "Giá thuê theo quận",
-  "intro": "Giá chào thuê trung vị của căn hộ Bình Tân thấp hơn khoảng 35% so với trung vị của TP. Hồ Chí Minh vào ngày 23/12/2026, theo Chỉ số giá thuê eno.vn, tính từ 81 tin đăng. Phần lớn trong số đó là studio, nên con số này phản ánh các căn nhỏ. Căn một, hai và ba phòng ngủ có quá ít tin để tính trung vị, vì vậy bài viết nêu mức giá mà các trang bất động sản khác đăng cho những căn này trong cùng ngày.",
+  "intro": "Giá chào thuê trung vị của căn hộ Bình Tân thấp hơn khoảng 35% so với trung vị của TP. Hồ Chí Minh vào ngày 1/1/2027, theo Chỉ số giá thuê eno.vn, tính từ 81 tin đăng. Phần lớn trong số đó là studio, nên con số này phản ánh các căn nhỏ. Căn một, hai và ba phòng ngủ có quá ít tin để tính trung vị, vì vậy bài viết nêu mức giá mà các trang bất động sản khác đăng cho những căn này ngày 23/12/2026.",
   "keyPoints": [
-    "Ngày 23/12/2026, giá chào thuê trung vị của căn hộ Bình Tân là {{vnd:3600000}} một tháng, theo [Chỉ số giá thuê eno.vn](/hcmc-rent-index). Trung vị toàn thành phố là {{vnd:5500000}}.",
-    "Studio có cùng mức trung vị, {{vnd:3600000}} một tháng, vào ngày 23/12/2026. Loại này chiếm 75 trong 81 căn hộ Bình Tân được tính.",
-    "Tính theo mét vuông, trung vị của Bình Tân là {{vnd:178000}} một tháng vào ngày 23/12/2026, so với {{vnd:258000}} trên toàn thành phố, theo [Chỉ số giá thuê eno.vn](/hcmc-rent-index).",
+    "Ngày 1/1/2027, giá chào thuê trung vị của căn hộ Bình Tân là {{vnd:3600000}} một tháng, theo [Chỉ số giá thuê eno.vn](/hcmc-rent-index). Trung vị toàn thành phố là {{vnd:5500000}}.",
+    "Studio có cùng mức trung vị, {{vnd:3600000}} một tháng, vào ngày 1/1/2027. Loại này chiếm 75 trong 81 căn hộ Bình Tân được tính.",
+    "Tính theo mét vuông, trung vị của Bình Tân là {{vnd:178000}} một tháng vào ngày 1/1/2027, so với {{vnd:257000}} trên toàn thành phố, theo [Chỉ số giá thuê eno.vn](/hcmc-rent-index).",
     "Các căn hai phòng ngủ ở trang đầu mục [tin Bình Tân trên Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-quan-binh-tan-ho-chi-minh) chào giá {{vnd:8000000-11000000}} một tháng vào ngày 23/12/2026.",
-    "Đây là giá chào thuê, không phải giá trong hợp đồng đã ký. [Trang nhà cho thuê Bình Tân](/c/rentals/binh-tan) hiển thị các mức trung vị được tính lại mỗi ngày."
+    "Đây là giá chào thuê, không phải giá trong hợp đồng đã ký. [Trang nhà cho thuê Bình Tân](/c/rentals/binh-tan) hiển thị các mức trung vị được tính lại mỗi ngày.",
+    "Khoảng 80% căn hộ trong eno.vn Rent Index là tin của GoPlus, đối tác của eno.vn, được cập nhật lần cuối trên eno.vn vào ngày 16/12/2026 hoặc trước đó. Tin của các đối tác khác có từ tháng 11/2026 trở về trước. Một số căn có thể đã được thuê, nên hãy hỏi trước khi hẹn xem nhà."
   ],
   "sections": [
     {
@@ -19,11 +20,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Giá chào thuê trung vị là **{{vnd:3600000}} một tháng** vào ngày 23/12/2026, theo [Chỉ số giá thuê eno.vn](/hcmc-rent-index). Nửa số tin nằm ở khoảng giữa chào giá {{vnd:2800000-4500000}}. Trung vị là mức giá đứng giữa khi xếp tất cả giá thuê theo thứ tự, nên vài căn đắt tiền không kéo nó lên như với số trung bình."
+          "text": "Giá chào thuê trung vị là **{{vnd:3600000}} một tháng** vào ngày 1/1/2027, theo [Chỉ số giá thuê eno.vn](/hcmc-rent-index). Nửa số tin nằm ở khoảng giữa chào giá {{vnd:2800000-4500000}}. Trung vị là mức giá đứng giữa khi xếp tất cả giá thuê theo thứ tự, nên vài căn đắt tiền không kéo nó lên như với số trung bình."
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê mỗi tháng ở Bình Tân, [Chỉ số giá thuê eno.vn](/hcmc-rent-index) ngày 23/12/2026: 81 căn hộ, trong đó 75 studio. Giá mỗi m² tính từ 65 căn hộ và 62 studio có ghi diện tích.",
+          "caption": "Giá chào thuê mỗi tháng ở Bình Tân, [Chỉ số giá thuê eno.vn](/hcmc-rent-index) ngày 1/1/2027: 81 căn hộ, trong đó 75 studio. Giá mỗi m² tính từ 65 căn hộ và 62 studio có ghi diện tích.",
           "headers": [
             "Loại",
             "Giá thuê trung vị",
@@ -56,7 +57,7 @@
           "type": "callout",
           "tone": "note",
           "title": "Đây là số liệu của một ngày",
-          "text": "Mọi số liệu trong bảng đều tính đến ngày 23/12/2026. Để xem số liệu hôm nay, hãy mở [trang nhà cho thuê Bình Tân](/c/rentals/binh-tan), nơi các mức trung vị này được tính lại mỗi ngày."
+          "text": "Mọi số liệu trong bảng đều tính đến ngày 1/1/2027. Để xem số liệu hôm nay, hãy mở [trang nhà cho thuê Bình Tân](/c/rentals/binh-tan), nơi các mức trung vị này được tính lại mỗi ngày."
         }
       ]
     },
@@ -66,7 +67,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Có, nếu xét theo giá chào thuê. Ngày 23/12/2026, trung vị của Bình Tân thấp hơn khoảng 35% so với toàn thành phố, nhưng một phần chênh lệch đến từ loại nhà được đăng. Studio chiếm khoảng 93% số căn hộ Bình Tân được tính và khoảng 70% của toàn thành phố."
+          "text": "Có, nếu xét theo giá chào thuê. Ngày 1/1/2027, trung vị của Bình Tân thấp hơn khoảng 35% so với toàn thành phố, nhưng một phần chênh lệch đến từ loại nhà được đăng. Studio chiếm khoảng 93% số căn hộ Bình Tân được tính và khoảng 70% của toàn thành phố."
         },
         {
           "type": "p",
@@ -74,7 +75,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê trung vị mỗi tháng, tất cả căn hộ, ở Bình Tân và các quận huyện lân cận hoặc tương tự: [Chỉ số giá thuê eno.vn](/hcmc-rent-index) ngày 23/12/2026",
+          "caption": "Giá chào thuê trung vị mỗi tháng, tất cả căn hộ, ở Bình Tân và các quận huyện lân cận hoặc tương tự: [Chỉ số giá thuê eno.vn](/hcmc-rent-index) ngày 1/1/2027",
           "headers": [
             "Quận/huyện",
             "Giá thuê trung vị",
@@ -122,13 +123,13 @@
               "Tân Bình",
               "{{vnd:5800000}}",
               "{{vnd:238000}}",
-              "392"
+              "394"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Bình Tân có trung vị thấp nhất trong bảy quận huyện này vào ngày 23/12/2026, cả theo tháng lẫn theo mét vuông. Hãy thận trọng với số liệu của Bình Chánh và Quận 8 vì số căn được tính ở đó rất ít. Có bài viết riêng cho [Tân Phú](/huong-dan/gia-thue-can-ho-tan-phu-tphcm), [Quận 6](/huong-dan/gia-thue-can-ho-district-6-trung-vi) và [Quận 12](/huong-dan/gia-thue-can-ho-quan-12-tphcm)."
+          "text": "Bình Tân có trung vị thấp nhất trong bảy quận huyện này vào ngày 1/1/2027, cả theo tháng lẫn theo mét vuông. Hãy thận trọng với số liệu của Bình Chánh và Quận 8 vì số căn được tính ở đó rất ít. Có bài viết riêng cho [Tân Phú](/huong-dan/gia-thue-can-ho-tan-phu-tphcm), [Quận 6](/huong-dan/gia-thue-can-ho-district-6-trung-vi) và [Quận 12](/huong-dan/gia-thue-can-ho-quan-12-tphcm)."
         }
       ]
     },
@@ -200,7 +201,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trung vị là **{{vnd:178000}} mỗi m² một tháng** vào ngày 23/12/2026, theo [Chỉ số giá thuê eno.vn](/hcmc-rent-index). Mức này thấp hơn khoảng 31% so với {{vnd:258000}} của toàn thành phố. Con số chủ yếu phản ánh các studio nhỏ."
+          "text": "Trung vị là **{{vnd:178000}} mỗi m² một tháng** vào ngày 1/1/2027, theo [Chỉ số giá thuê eno.vn](/hcmc-rent-index). Mức này thấp hơn khoảng 31% so với {{vnd:257000}} của toàn thành phố. Con số chủ yếu phản ánh các studio nhỏ."
         },
         {
           "type": "p",
@@ -256,7 +257,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Điều đó tùy vào cỡ nhà bạn cần. Các tin đã xem trên Muaban.net, Mogi.vn và Homedy chủ yếu là căn hai phòng ngủ trong các tòa nhà có tên cụ thể, còn tin Bình Tân trên eno.vn phần lớn là studio vào ngày 23/12/2026."
+          "text": "Điều đó tùy vào cỡ nhà bạn cần. Các tin đã xem trên Muaban.net, Mogi.vn và Homedy chủ yếu là căn hai phòng ngủ trong các tòa nhà có tên cụ thể, còn tin Bình Tân trên eno.vn phần lớn là studio vào ngày 1/1/2027."
         },
         {
           "type": "table",
@@ -310,7 +311,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy so giá với trung vị, đi xem nhà, kiểm tra người ký hợp đồng rồi mới trả tiền. Khoản trả trước thông thường là một tháng tiền cọc cộng tiền thuê tháng đầu, theo [hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) của eno.vn, xem vào tháng 12/2026. Với trung vị studio Bình Tân ngày 23/12/2026, tổng cộng là {{vnd:7200000}}."
+          "text": "Hãy so giá với trung vị, đi xem nhà, kiểm tra người ký hợp đồng rồi mới trả tiền. Khoản trả trước thông thường là một tháng tiền cọc cộng tiền thuê tháng đầu, theo [hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) của eno.vn, xem vào tháng 12/2026. Với trung vị studio Bình Tân ngày 1/1/2027, tổng cộng là {{vnd:7200000}}."
         },
         {
           "type": "steps",
@@ -390,7 +391,7 @@
         {
           "type": "ul",
           "items": [
-            "**Nhà nguyên căn và phòng lẻ ở Bình Tân:** chỉ số không ghi nhận tin nào ở đây vào ngày 23/12/2026, nên không có số liệu để đưa ra.",
+            "**Nhà nguyên căn và phòng lẻ ở Bình Tân:** chỉ số không ghi nhận tin nào ở đây vào ngày 1/1/2027, nên không có số liệu để đưa ra.",
             "**Giá thuê đã chốt:** mọi mức giá ở đây đều là giá chào. Không nguồn nào được xem cho bài viết này công bố giá thuê đã ký ở Bình Tân.",
             "**Các quận khác:** xem [giá thuê trung bình ở TP. Hồ Chí Minh theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan).",
             "**Ngân sách đầy đủ hằng tháng:** xem [chi phí sinh hoạt ở TP. Hồ Chí Minh](/teach-in-vietnam/cost-of-living-in-ho-chi-minh-city-for-teachers)."
@@ -447,7 +448,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-23",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "0c919551374f2765140242f71b110c34aee771be0efb922c8547638e6e8337ed",

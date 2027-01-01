@@ -1,16 +1,17 @@
 {
   "slug": "furnished-apartments-for-rent-ho-chi-minh-city",
   "title": "Furnished apartment for rent in HCMC: rent by size (2026)",
-  "description": "Studio to 3-bedroom rents in Ho Chi Minh City from eno.vn's Rent Index on 18 December 2026, which districts fit each budget, and what 'furnished' includes.",
+  "description": "Studio to 3-bedroom rents in Ho Chi Minh City from eno.vn's Rent Index for December 2026, which districts fit each budget, and what 'furnished' includes.",
   "h1": "Furnished or unfurnished apartments for rent in Ho Chi Minh City: what each budget and size gets you",
   "eyebrow": "Renting in Saigon",
-  "intro": "Most rentals in Ho Chi Minh City come furnished, and the median asking rent roughly doubles with each step up in size: on 18 December 2026, eno.vn's HCMC Rent Index put a one-bedroom at about twice a studio. On the same day, a two-bedroom was about 2.4 times a one-bedroom. The district matters as much as the size. A studio in an inner district can cost less than a one-bedroom in Go Vap. Whether a home is fully furnished, basic furnished or unfurnished changes what you have to buy, and often the deposit too.",
+  "intro": "Most rentals in Ho Chi Minh City come furnished, and the median asking rent roughly doubles with each step up in size: on 1 January 2027, eno.vn's HCMC Rent Index put a one-bedroom at about twice a studio. On the same day, a two-bedroom was about 2.3 times a one-bedroom. The district matters as much as the size. A studio in an inner district can cost less than a one-bedroom in Go Vap. Whether a home is fully furnished, basic furnished or unfurnished changes what you have to buy, and often the deposit too.",
   "keyPoints": [
-    "On 18 December 2026, the [eno.vn HCMC Rent Index](/hcmc-rent-index) put median asking rents at {{vnd:4500000}} for a studio, {{vnd:9300000}} for a one-bedroom, {{vnd:21900000}} for a two-bedroom and {{vnd:53600000}} for three or more bedrooms.",
-    "On 18 December 2026, Go Vap, Tan Binh, Tan Phu and Phu Nhuan had the lowest two-bedroom medians of the districts the index published, from {{vnd:7000000}} to {{vnd:9800000}}. District 1, District 2 and Thu Duc City had two-bedroom medians of {{vnd:28000000}} or more: Thu Duc City {{vnd:28000000}}, District 2 {{vnd:30000000}} and District 1 {{vnd:35600000}}.",
+    "On 1 January 2027, the [eno.vn HCMC Rent Index](/hcmc-rent-index) put median asking rents at {{vnd:4500000}} for a studio, {{vnd:9500000}} for a one-bedroom, {{vnd:21900000}} for a two-bedroom and {{vnd:53000000}} for three or more bedrooms.",
+    "On 1 January 2027, Go Vap, Tan Binh, Tan Phu and Phu Nhuan had the lowest two-bedroom medians of the districts the index published, from {{vnd:7000000}} to {{vnd:9800000}}. District 1, District 2 and Thu Duc City had two-bedroom medians of {{vnd:28000000}} or more: Thu Duc City {{vnd:28000000}}, District 2 {{vnd:30000000}} and District 1 {{vnd:35600000}}.",
     "'Fully furnished' (full nội thất) usually means you can move in with a suitcase. 'Unfurnished' can mean an empty shell. No standard defines 'basic furnished', so ask for the item list.",
     "Vietnamese housing law does not require a landlord to furnish a home. It requires the home to be safe and to have working electricity, water and drainage.",
-    "A deposit of one month's rent is normal. Two months is common for furnished flats with an expensive list of contents."
+    "A deposit of one month's rent is normal. Two months is common for furnished flats with an expensive list of contents.",
+    "About 80% of the apartments in the eno.vn Rent Index come from GoPlus, an eno.vn partner, and were last updated on eno.vn on or before 16 December 2026. Listings from the other partners date from November 2026 or earlier. Some of these homes may already be rented, so ask before you plan a visit."
   ],
   "sections": [
     {
@@ -19,11 +20,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to the [eno.vn HCMC Rent Index](/hcmc-rent-index), on 18 December 2026 the median asking rent for an apartment was {{vnd:4500000}} a month for a studio and {{vnd:9300000}} for a one-bedroom. It was {{vnd:21900000}} for a two-bedroom and {{vnd:53600000}} for three or more bedrooms. The index is eno.vn's own count. It gives the median asking rent for homes listed on eno.vn, by district and type of home, and eno.vn updates it regularly."
+          "text": "According to the [eno.vn HCMC Rent Index](/hcmc-rent-index), on 1 January 2027 the median asking rent for an apartment was {{vnd:4500000}} a month for a studio and {{vnd:9500000}} for a one-bedroom. It was {{vnd:21900000}} for a two-bedroom and {{vnd:53000000}} for three or more bedrooms. The index is eno.vn's own count. It gives the median asking rent for homes listed on eno.vn, by district and type of home, and eno.vn updates it regularly."
         },
         {
           "type": "table",
-          "caption": "Median monthly asking rent for apartments in Ho Chi Minh City by size, with the middle half of asking rents, from the eno.vn HCMC Rent Index on 18 December 2026",
+          "caption": "Median monthly asking rent for apartments in Ho Chi Minh City by size, with the middle half of asking rents, from the eno.vn HCMC Rent Index on 1 January 2027",
           "headers": [
             "Size",
             "Median asking rent",
@@ -39,33 +40,33 @@
             ],
             [
               "One bedroom",
-              "{{vnd:9300000}}",
+              "{{vnd:9500000}}",
               "{{vnd:6500000-16700000}}",
               "{{vnd:310000}}"
             ],
             [
               "Two bedrooms",
               "{{vnd:21900000}}",
-              "{{vnd:10500000-32100000}}",
+              "{{vnd:10500000-32200000}}",
               "{{vnd:301000}}"
             ],
             [
               "Three or more bedrooms",
-              "{{vnd:53600000}}",
-              "{{vnd:38000000-78600000}}",
-              "{{vnd:413000}}"
+              "{{vnd:53000000}}",
+              "{{vnd:37600000-78600000}}",
+              "{{vnd:410000}}"
             ],
             [
               "All apartments",
               "{{vnd:5500000}}",
               "{{vnd:4000000-8500000}}",
-              "{{vnd:258000}}"
+              "{{vnd:257000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The 18 December 2026 snapshot pooled 5,093 apartment asking rents. These are asking prices, not signed leases. The index page says landlords and agents often agree a lower rent."
+          "text": "The 1 January 2027 snapshot pooled 5,127 apartment asking rents. These are asking prices, not signed leases. The index page says landlords and agents often agree a lower rent."
         },
         {
           "type": "h3",
@@ -73,7 +74,7 @@
         },
         {
           "type": "p",
-          "text": "The range is wide because a two-bedroom can be an older flat in Go Vap or a river-view unit in District 2. On 18 December 2026, the middle half of two-bedroom asking rents ran from {{vnd:10500000}} to {{vnd:32100000}}. For any size above a studio, the district tells you more about the rent than the city median does."
+          "text": "The range is wide because a two-bedroom can be an older flat in Go Vap or a river-view unit in District 2. On 1 January 2027, the middle half of two-bedroom asking rents ran from {{vnd:10500000}} to {{vnd:32200000}}. For any size above a studio, the district tells you more about the rent than the city median does."
         },
         {
           "type": "callout",
@@ -89,11 +90,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On a budget of {{vnd:4500000}} or less, a studio in the outer districts is the realistic option. Around {{vnd:7000000-12000000}} buys a one-bedroom in a central district or a two-bedroom in Tan Binh, Tan Phu or Phu Nhuan. In District 1, District 2 and Thu Duc City, two-bedroom medians were {{vnd:28000000-35600000}}. All figures below are medians from the [eno.vn HCMC Rent Index](/hcmc-rent-index) on 18 December 2026."
+          "text": "On a budget of {{vnd:4500000}} or less, a studio in the outer districts is the realistic option. Around {{vnd:7000000-12000000}} buys a one-bedroom in a central district or a two-bedroom in Tan Binh, Tan Phu or Phu Nhuan. In District 1, District 2 and Thu Duc City, two-bedroom medians were {{vnd:28000000-35600000}}. All figures below are medians from the [eno.vn HCMC Rent Index](/hcmc-rent-index) on 1 January 2027."
         },
         {
           "type": "table",
-          "caption": "Districts whose median apartment asking rent fell in each budget band, eno.vn HCMC Rent Index, 18 December 2026. A blank means no district published a median in that band; the index publishes a median only where it has at least 10 listings",
+          "caption": "Districts whose median apartment asking rent fell in each budget band, eno.vn HCMC Rent Index, 1 January 2027. A blank means no district published a median in that band; the index publishes a median only where it has at least 10 listings",
           "headers": [
             "Monthly budget",
             "Studio",
@@ -104,14 +105,14 @@
           "rows": [
             [
               "Up to {{vnd:4500000}}",
-              "Hoc Mon {{vnd:3000000}}, Binh Tan {{vnd:3600000}}, District 12 {{vnd:3800000}}, Go Vap {{vnd:4200000}}, District 8, Tan Phu and Binh Chanh {{vnd:4500000}}",
+              "Hoc Mon {{vnd:3000000}}, Binh Tan {{vnd:3600000}}, District 12 {{vnd:3800000}}, Go Vap {{vnd:4200000}}, Thu Duc City {{vnd:4300000}}, District 8, Tan Phu and Binh Chanh {{vnd:4500000}}",
               "—",
               "—",
               "—"
             ],
             [
               "{{vnd:4500000-7000000}}",
-              "Binh Thanh {{vnd:5400000}}, District 1 and District 3 {{vnd:5500000}}, District 7 {{vnd:5700000}}, Phu Nhuan {{vnd:5800000}}, District 10 {{vnd:6100000}}, District 4 {{vnd:6500000}}",
+              "District 6 {{vnd:4600000}}, Nha Be {{vnd:4700000}}, Tan Binh {{vnd:5000000}}, Binh Thanh {{vnd:5400000}}, District 1 and District 3 {{vnd:5500000}}, District 7 {{vnd:5700000}}, Phu Nhuan {{vnd:5800000}}, District 11 {{vnd:6000000}}, District 10 {{vnd:6100000}}, District 5 {{vnd:6400000}}, District 4 {{vnd:6500000}}",
               "Go Vap {{vnd:5800000}}, Nha Be {{vnd:6200000}}, Tan Binh {{vnd:6800000}}",
               "Go Vap {{vnd:7000000}}",
               "—"
@@ -119,8 +120,8 @@
             [
               "{{vnd:7000000-12000000}}",
               "—",
-              "Phu Nhuan {{vnd:7500000}}, District 5 and District 10 {{vnd:8700000}}, District 3 {{vnd:9000000}}, Binh Thanh {{vnd:9200000}}",
-              "Tan Phu {{vnd:8200000}}, Tan Binh {{vnd:8700000}}, Phu Nhuan {{vnd:9800000}}, Binh Thanh {{vnd:10300000}}",
+              "Phu Nhuan {{vnd:7500000}}, District 5 and District 10 {{vnd:8700000}}, District 3 {{vnd:9000000}}, Binh Thanh {{vnd:9700000}}",
+              "Tan Phu {{vnd:8200000}}, Tan Binh {{vnd:8700000}}, Phu Nhuan {{vnd:9800000}}, Binh Thanh {{vnd:10400000}}",
               "—"
             ],
             [
@@ -135,7 +136,7 @@
               "—",
               "—",
               "Thu Duc City {{vnd:28000000}}, District 2 {{vnd:30000000}}, District 1 {{vnd:35600000}}",
-              "District 7 {{vnd:27500000}}, Thu Duc City {{vnd:55000000}}, District 2 {{vnd:56700000}}, Binh Thanh {{vnd:59300000}}, District 1 {{vnd:64500000}}"
+              "District 7 {{vnd:27500000}}, Thu Duc City {{vnd:55000000}}, District 2 {{vnd:56700000}}, Binh Thanh {{vnd:58000000}}, District 1 {{vnd:64500000}}"
             ]
           ]
         },
@@ -149,7 +150,7 @@
         },
         {
           "type": "p",
-          "text": "On 18 December 2026, Go Vap was the only district with a published two-bedroom median under {{vnd:7500000}}. Tan Binh and Tan Phu were the next lowest. For more space at those rents, see the guides to [Tan Binh](/guides/tan-binh-apartment-rents-ho-chi-minh-city) and [Tan Phu](/guides/tan-phu-apartment-rents-ho-chi-minh-city). For the cheapest studios, see [District 12](/guides/district-12-apartment-rents-ho-chi-minh-city)."
+          "text": "On 1 January 2027, Go Vap was the only district with a published two-bedroom median under {{vnd:7500000}}. Tan Binh and Tan Phu were the next lowest. For more space at those rents, see the guides to [Tan Binh](/guides/tan-binh-apartment-rents-ho-chi-minh-city) and [Tan Phu](/guides/tan-phu-apartment-rents-ho-chi-minh-city). For low-priced studios, see [District 12](/guides/district-12-apartment-rents-ho-chi-minh-city)."
         },
         {
           "type": "h3",
@@ -157,7 +158,7 @@
         },
         {
           "type": "p",
-          "text": "On 18 December 2026, a one-bedroom in District 3, District 10 or Binh Thanh had a median of {{vnd:8700000-9200000}}. In District 1 the median was {{vnd:23000000}}. The district guides go deeper: [District 3](/guides/district-3-apartment-rents-ho-chi-minh-city), [District 10](/guides/district-10-apartment-rents-ho-chi-minh-city), [Binh Thanh](/guides/binh-thanh-apartment-rents-ho-chi-minh-city), [Phu Nhuan](/guides/phu-nhuan-apartment-rents-ho-chi-minh-city), [District 4](/guides/district-4-apartment-rents-ho-chi-minh-city) and [District 2](/guides/district-2-apartment-rents-ho-chi-minh-city). For every district side by side, see [apartments for rent in Ho Chi Minh City by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district)."
+          "text": "On 1 January 2027, a one-bedroom in District 3, District 10 or Binh Thanh had a median of {{vnd:8700000-9700000}}. In District 1 the median was {{vnd:23000000}}. The district guides go deeper: [District 3](/guides/district-3-apartment-rents-ho-chi-minh-city), [District 10](/guides/district-10-apartment-rents-ho-chi-minh-city), [Binh Thanh](/guides/binh-thanh-apartment-rents-ho-chi-minh-city), [Phu Nhuan](/guides/phu-nhuan-apartment-rents-ho-chi-minh-city), [District 4](/guides/district-4-apartment-rents-ho-chi-minh-city) and [District 2](/guides/district-2-apartment-rents-ho-chi-minh-city). For every district side by side, see [apartments for rent in Ho Chi Minh City by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district)."
         }
       ]
     },
@@ -314,7 +315,7 @@
           "type": "ul",
           "items": [
             "Rents district by district in detail: see [apartments for rent in Ho Chi Minh City by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district) and the district rent guides linked above.",
-            "Rooms and whole houses: on 18 December 2026 the Rent Index published no district median for rooms. See [house for rent in Vietnam](/guides/house-or-villa-for-rent-in-vietnam) for houses.",
+            "Rooms and whole houses: on 1 January 2027 the Rent Index published no district median for rooms. See [house for rent in Vietnam](/guides/house-or-villa-for-rent-in-vietnam) for houses.",
             "Hanoi and Da Nang: see [renting an apartment in Hanoi](/guides/renting-an-apartment-in-hanoi) and [housing in Vietnam for expats](/guides/housing-in-vietnam-for-expats)."
           ]
         }
@@ -324,7 +325,7 @@
   "faqs": [
     {
       "q": "How much is rent in Ho Chi Minh City?",
-      "a": "Rent in Ho Chi Minh City depends mostly on size and district. On 18 December 2026, eno.vn's HCMC Rent Index put the median one-bedroom asking rent at about twice the studio median. It put the two-bedroom median at about 2.4 times the one-bedroom median. Outer districts such as District 12 and Go Vap had the lowest medians. District 1, District 2 and Thu Duc City had the highest. The full figures are in the tables in this guide."
+      "a": "Rent in Ho Chi Minh City depends mostly on size and district. On 1 January 2027, eno.vn's HCMC Rent Index put the median one-bedroom asking rent at about twice the studio median. It put the two-bedroom median at about 2.3 times the one-bedroom median. Outer districts such as Hoc Mon, Binh Tan and District 12 had the lowest medians. District 1, District 2 and Thu Duc City had the highest. The full figures are in the tables in this guide."
     },
     {
       "q": "Are apartments in Ho Chi Minh City usually furnished?",
@@ -336,7 +337,7 @@
     },
     {
       "q": "How much is an apartment for rent in District 2, Ho Chi Minh City?",
-      "a": "District 2 (Thao Dien, now part of Thu Duc City) had some of the highest apartment rents in Ho Chi Minh City on 18 December 2026. On that day, eno.vn's HCMC Rent Index put the District 2 one-bedroom median close to the District 1 one-bedroom median. Both were more than twice the city-wide one-bedroom median. The District 2 rent guide on eno.vn has the figures by size."
+      "a": "District 2 (Thao Dien, now part of Thu Duc City) had some of the highest apartment rents in Ho Chi Minh City on 1 January 2027. On that day, eno.vn's HCMC Rent Index put the District 2 one-bedroom median close to the District 1 one-bedroom median. Both were more than twice the city-wide one-bedroom median. The District 2 rent guide on eno.vn has the figures by size."
     },
     {
       "q": "I'm moving to Saigon on a one-year contract with just a suitcase. Should I rent a furnished or unfurnished apartment?",
@@ -344,7 +345,7 @@
     },
     {
       "q": "My family needs a two-bedroom apartment in Ho Chi Minh City on a tighter budget. Which districts should we look at?",
-      "a": "For a cheaper two-bedroom apartment in Ho Chi Minh City, start with Go Vap, Tan Phu, Tan Binh and Phu Nhuan. On 18 December 2026, these had the lowest two-bedroom median asking rents among the districts eno.vn's HCMC Rent Index published. Go Vap was the lowest. Two-bedrooms in District 1, District 2 and Thu Duc City had medians about four to five times higher than Go Vap's."
+      "a": "For a cheaper two-bedroom apartment in Ho Chi Minh City, start with Go Vap, Tan Phu, Tan Binh and Phu Nhuan. On 1 January 2027, these had the lowest two-bedroom median asking rents among the districts eno.vn's HCMC Rent Index published. Go Vap was the lowest. Two-bedrooms in District 1, District 2 and Thu Duc City had medians about four to five times higher than Go Vap's."
     },
     {
       "q": "How do I find an apartment for rent near me in Ho Chi Minh City?",
@@ -393,7 +394,7 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-19",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "f3d64e17d2f6dd23a10ea08fdb6f7277ee32889bfe34f354390f9e0949656671",

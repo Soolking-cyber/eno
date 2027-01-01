@@ -99,7 +99,7 @@ export const GUIDE_SEARCH: Readonly<Record<string, SearchTitle>> = {
   '42-inch-tv-dimensions': { title: '42-inch TV dimensions in cm and inches: width and height', says: ['36.6 inches wide and 20.6 inches high (93 by 52 cm)'] }, // "42 inch tv dimensions" 8,100, "… in cm" 1,300
   // ── English rent guides: they said "medians by size", which nobody types ("apartment for rent" + a district: 40 to 260 a month)
   'binh-tan-apartment-rents-ho-chi-minh-city': { title: 'Binh Tan apartment rent: studio prices and rent per m²', says: ['studio rent and price per m²'] },
-  'binh-thanh-apartment-rents-ho-chi-minh-city': { title: 'Binh Thanh apartment rent: prices from studio to 3-bedroom', says: ['studios to 3-bedroom'] },
+  'binh-thanh-apartment-rents-ho-chi-minh-city': { title: 'Binh Thanh apartment rent: prices from studio to 3-bedroom', says: ['studio to 3-bedroom'] },
   'district-10-apartment-rents-ho-chi-minh-city': { title: 'District 10 apartment rent in HCMC: prices by size, per m²', says: ['studios, 1- and 2-bedrooms, price per m²'] },
   'district-12-apartment-rents-ho-chi-minh-city': { title: 'District 12 apartment rent in HCMC: studio price, per m²', says: ['studio and per m² figures'] },
   'district-2-apartment-rents-ho-chi-minh-city': { title: 'District 2 apartment rent in HCMC: prices by size, per m²', says: ['1- to 3-bedroom and per m²'] }, // "district 2 ho chi minh city" 4,400

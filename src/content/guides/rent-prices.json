@@ -1,15 +1,15 @@
 {
   "slug": "rent-prices",
   "title": "Average rent in Ho Chi Minh City by district (2026)",
-  "description": "Median asking rents for studios, one- and two-bedroom flats across Ho Chi Minh City's districts, dated 20 December 2026, plus deposits and how to check a price.",
+  "description": "Median asking rents for studios, one- and two-bedroom flats by Ho Chi Minh City district, for December 2026, plus deposits and how to check a price.",
   "h1": "Rent prices in Ho Chi Minh City: what a studio, one-bedroom or two-bedroom asks, district by district",
   "eyebrow": "Living in Saigon",
-  "intro": "The average rent in Ho Chi Minh City, given here as a median, depends mostly on district and size: on 20 December 2026 the eno.vn Rent Index put the median one-bedroom apartment at about twice the median studio. The Rent Index is run by eno.vn and gives median asking rents, by district and type of home, for homes listed on eno.vn. In that 20 December 2026 snapshot, District 2 asked the most and Hoc Mon and Binh Tan the least. The tables below give the figures.",
+  "intro": "The average rent in Ho Chi Minh City, given here as a median, depends mostly on district and size: on 1 January 2027 the eno.vn Rent Index put the median one-bedroom apartment at about twice the median studio. The Rent Index is run by eno.vn and gives median asking rents, by district and type of home, for homes listed on eno.vn. In that 1 January 2027 snapshot, District 2 asked the most and Hoc Mon and Binh Tan the least. The tables below give the figures.",
   "keyPoints": [
-    "On 20 December 2026 the eno.vn Rent Index put the city-wide median studio at {{vnd:4500000}} a month, a one-bedroom at {{vnd:9300000}} and a two-bedroom at {{vnd:21920000}}.",
-    "District matters more than anything else. On 20 December 2026 a one-bedroom's median asking rent was {{vnd:24900000}} in District 2 and {{vnd:23000000}} in District 1, against {{vnd:5800000}} in Go Vap.",
-    "Rents did not double in a month. Between the 19 November and 20 December 2026 snapshots, the index's share of studios fell and more large flats in District 1 and District 2 were listed, so the two- and three-bedroom medians moved with that mix.",
-    "These are **asking** prices. The index notes that negotiated rents are often lower.",
+    "On 1 January 2027 the eno.vn Rent Index put the city-wide median studio at {{vnd:4500000}} a month, a one-bedroom at {{vnd:9500000}} and a two-bedroom at {{vnd:21920000}}.",
+    "District matters more than anything else. On 1 January 2027 a one-bedroom's median asking rent was {{vnd:24900000}} in District 2 and {{vnd:23000000}} in District 1, against {{vnd:5800000}} in Go Vap.",
+    "Rents did not double. Between the 19 November 2026 and 1 January 2027 snapshots, the index's share of studios fell and more large flats in District 1 and District 2 were listed, so the two- and three-bedroom medians moved with that mix.",
+    "These are **asking** prices. The index notes that negotiated rents are often lower. About 80% of the apartments in the eno.vn Rent Index come from GoPlus, an eno.vn partner, and were last updated on eno.vn on or before 16 December 2026. Listings from the other partners date from November 2026 or earlier. Some of these homes may already be rented, so ask before you plan a visit.",
     "Expect to pay a deposit on top. One month's rent is the norm on a residential lease, and two months is usual for serviced and well-furnished flats, according to [eno.vn's deposit guide](/rental-deposit-vietnam) (updated 27 September 2026).",
     "Rents nationally barely moved in October 2026. The National Statistics Office recorded a 0.22% month-on-month fall in house rent."
   ],
@@ -20,11 +20,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to the eno.vn Rent Index snapshot of 20 December 2026, the median asking rent for an apartment in Ho Chi Minh City was {{vnd:5500000}} a month. On that day the median studio asked {{vnd:4500000}}, a one-bedroom {{vnd:9300000}} and a two-bedroom {{vnd:21920000}}. The size of the home and the district change the answer far more than anything else."
+          "text": "According to the eno.vn Rent Index snapshot of 1 January 2027, the median asking rent for an apartment in Ho Chi Minh City was {{vnd:5500000}} a month. On that day the median studio asked {{vnd:4500000}}, a one-bedroom {{vnd:9500000}} and a two-bedroom {{vnd:21920000}}. The size of the home and the district change the answer far more than anything else."
         },
         {
           "type": "p",
-          "text": "The [eno.vn Rent Index](/hcmc-rent-index) is published by eno.vn. It gives median asking rents for the homes listed on eno.vn, broken down by district and type of home, and is recalculated regularly. Its 20 December 2026 snapshot counted 5,094 apartments, and most of them were studios: 3,561 of the 5,094. That is why the city-wide apartment median sits so close to the studio figure."
+          "text": "The [eno.vn Rent Index](/hcmc-rent-index) is published by eno.vn. It gives median asking rents for the homes listed on eno.vn, broken down by district and type of home, and is recalculated regularly. Its 1 January 2027 snapshot counted 5,127 apartments, and most of them were studios: 3,571 of the 5,127. That is why the city-wide apartment median sits so close to the studio figure."
         },
         {
           "type": "p",
@@ -32,7 +32,7 @@
         },
         {
           "type": "table",
-          "caption": "Median monthly asking rent for apartments in Ho Chi Minh City by number of bedrooms, [eno.vn Rent Index](/hcmc-rent-index), snapshot of 20 December 2026",
+          "caption": "Median monthly asking rent for apartments in Ho Chi Minh City by number of bedrooms, [eno.vn Rent Index](/hcmc-rent-index), snapshot of 1 January 2027",
           "headers": [
             "Type",
             "Median asking rent",
@@ -48,37 +48,37 @@
             ],
             [
               "1 bedroom",
-              "{{vnd:9300000}}",
-              "{{vnd:6500000-16680000}}",
+              "{{vnd:9500000}}",
+              "{{vnd:6500000-16695000}}",
               "{{vnd:310000}}"
             ],
             [
               "2 bedrooms",
               "{{vnd:21920000}}",
-              "{{vnd:10500000-32123000}}",
+              "{{vnd:10500000-32245000}}",
               "{{vnd:301000}}"
             ],
             [
               "3+ bedrooms",
-              "{{vnd:53570000}}",
-              "{{vnd:38000000-78640000}}",
-              "{{vnd:413000}}"
+              "{{vnd:53000000}}",
+              "{{vnd:37640000-78640000}}",
+              "{{vnd:410000}}"
             ]
           ]
         },
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Rents did not double in a month",
-          "text": "The two- and three-bedroom medians are far higher than in the 19 November 2026 snapshot, and nobody should read that as a rent rise. In November, 4,541 of the 5,133 apartments in the index were studios. On 20 December 2026 it was 3,561 of 5,094, and more large flats in District 1 and District 2 were listed. The two- and three-bedroom medians moved with that mix of listings, not with the market."
+          "title": "Rents did not double",
+          "text": "The two- and three-bedroom medians are far higher than in the 19 November 2026 snapshot, and nobody should read that as a rent rise. In November, 4,541 of the 5,133 apartments in the index were studios. On 1 January 2027 it was 3,571 of 5,127, and more large flats in District 1 and District 2 were listed. The two- and three-bedroom medians moved with that mix of listings, not with the market."
         },
         {
           "type": "p",
-          "text": "The middle half matters as much as the median. Half of all one-bedroom listings on 20 December 2026 asked between {{vnd:6500000}} and {{vnd:16680000}} a month. A flat priced inside that band is ordinary for the city. A flat priced well above it needs a reason, such as a newer building, a pool and gym, a river view or a central street."
+          "text": "The middle half matters as much as the median. Half of all one-bedroom listings on 1 January 2027 asked between {{vnd:6500000}} and {{vnd:16695000}} a month. A flat priced inside that band is ordinary for the city. A flat priced well above it needs a reason, such as a newer building, a pool and gym, a river view or a central street."
         },
         {
           "type": "p",
-          "text": "In the index, \"studio\" covers studios and one-bedroom duplex rooms, and serviced and mini apartments are counted in their bedroom band. Studios got their own band on 21 October 2026, so one-bedroom figures from before that date are not comparable with today's. Houses are a different market. On 20 December 2026 the index had only 67 houses, with a median of {{vnd:65000000}} a month, so treat that figure as indicative only."
+          "text": "In the index, \"studio\" covers studios and one-bedroom duplex rooms, and serviced and mini apartments are counted in their bedroom band. Studios got their own band on 21 October 2026, so one-bedroom figures from before that date are not comparable with today's. Houses are a different market. On 1 January 2027 the index had only 68 houses, with a median of {{vnd:62150000}} a month, so treat that figure as indicative only."
         }
       ]
     },
@@ -88,11 +88,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 20 December 2026 the most expensive area on the eno.vn Rent Index was District 2 (part of Thu Duc City, including Thao Dien), followed by District 1 and Thu Duc City as a whole, then District 4 and District 9. On the same day the cheapest were Hoc Mon, Binh Tan and District 12. Studios in the inner districts, such as District 1, 3, 4 and 10, asked medians of {{vnd:5500000-6500000}}, against {{vnd:4200000}} in Go Vap and {{vnd:3800000}} in District 12."
+          "text": "On 1 January 2027 the most expensive area on the eno.vn Rent Index was District 2 (part of Thu Duc City, including Thao Dien), followed by District 1 and Thu Duc City as a whole, then District 4 and District 9. On the same day the cheapest were Hoc Mon, Binh Tan and District 12. Studios in the inner districts, such as District 1, 3, 4 and 10, asked medians of {{vnd:5500000-6500000}}, against {{vnd:4200000}} in Go Vap and {{vnd:3800000}} in District 12."
         },
         {
           "type": "table",
-          "caption": "Median monthly asking rent by district, [eno.vn Rent Index](/hcmc-rent-index), snapshot of 20 December 2026 (a dash means fewer than 10 listings, below the index's publishing threshold)",
+          "caption": "Median monthly asking rent by district, [eno.vn Rent Index](/hcmc-rent-index), snapshot of 1 January 2027 (a dash means fewer than 10 listings, below the index's publishing threshold)",
           "headers": [
             "District",
             "Studio median",
@@ -146,7 +146,7 @@
             [
               "Binh Thanh",
               "{{vnd:5400000}}",
-              "{{vnd:9200000}}",
+              "{{vnd:9700000}}",
               "{{vnd:5700000}}",
               "{{vnd:4700000-7500000}}"
             ],
@@ -203,11 +203,11 @@
         },
         {
           "type": "p",
-          "text": "In District 1 and District 2 the all-apartments median sits far above the studio figure. On 20 December 2026 more large flats were listed in both, so compare a flat there with its own bedroom band, not with the all-apartments median."
+          "text": "In District 1 and District 2 the all-apartments median sits far above the studio figure. Both had more large flats in the 1 January 2027 snapshot than in the 19 November 2026 one, so compare a flat there with its own bedroom band, not with the all-apartments median."
         },
         {
           "type": "p",
-          "text": "The best-covered areas on 20 December 2026 were Binh Thanh (1,002 apartments), Go Vap (997) and Thu Duc City (692, of which 499 were in District 2), so their figures are the most solid. Inside each area, prices vary by building and street. The [full index](/hcmc-rent-index) has every district, including Districts 5, 6, 8, 9 and 11, Tan Phu, Binh Chanh and Nha Be."
+          "text": "The best-covered areas on 1 January 2027 were Binh Thanh (1,007 apartments), Go Vap (997) and Thu Duc City (692, of which 499 were in District 2), so their figures are the most solid. Inside each area, prices vary by building and street. The [full index](/hcmc-rent-index) has every district, including Districts 5, 6, 8, 9 and 11, Tan Phu, Binh Chanh and Nha Be."
         },
         {
           "type": "callout",
@@ -295,11 +295,11 @@
             },
             {
               "title": "Place the price in the middle half",
-              "text": "If the district has no figure for your bedroom band (a dash), use the city-wide band. On 20 December 2026 that was {{vnd:6500000-16680000}} for a one-bedroom."
+              "text": "If the district has no figure for your bedroom band (a dash), use the city-wide band. On 1 January 2027 that was {{vnd:6500000-16695000}} for a one-bedroom."
             },
             {
               "title": "Work out the price per square metre",
-              "text": "Divide the monthly rent by the floor area. On 20 December 2026 the city-wide median was {{vnd:310000}} per m² for a one-bedroom and {{vnd:301000}} for a two-bedroom. A big flat can look expensive and still be fair value for its size."
+              "text": "Divide the monthly rent by the floor area. On 1 January 2027 the city-wide median was {{vnd:310000}} per m² for a one-bedroom and {{vnd:301000}} for a two-bedroom. A big flat can look expensive and still be fair value for its size."
             },
             {
               "title": "Ask what is included",
@@ -321,19 +321,19 @@
   "faqs": [
     {
       "q": "How much is rent in Ho Chi Minh City?",
-      "a": "Rent in Ho Chi Minh City depends on size and district. On 20 December 2026 the eno.vn Rent Index put the median one-bedroom apartment at about twice the median studio, and the median two-bedroom at more than twice a one-bedroom, partly because more large flats were listed. District 2, Thu Duc City and District 1 asked the most for a one-bedroom on that date, and Go Vap and Nha Be the least. The exact medians are in the tables on this page."
+      "a": "Rent in Ho Chi Minh City depends on size and district. On 1 January 2027 the eno.vn Rent Index put the median one-bedroom apartment at about twice the median studio, and the median two-bedroom at more than twice a one-bedroom, partly because the index held more large flats than in November 2026. District 2, Thu Duc City and District 1 asked the most for a one-bedroom on that date, and Go Vap and Nha Be the least. The exact medians are in the tables on this page."
     },
     {
       "q": "Which district in Ho Chi Minh City has the cheapest rent?",
-      "a": "On the eno.vn Rent Index snapshot of 20 December 2026, Hoc Mon, Binh Tan and District 12 had the lowest median apartment rents in Ho Chi Minh City. Go Vap, Binh Chanh and District 8 followed closely. For a one-bedroom, Go Vap and Nha Be were the cheapest on that date, well below District 1, District 3 and District 2."
+      "a": "On the eno.vn Rent Index snapshot of 1 January 2027, Hoc Mon, Binh Tan and District 12 had the lowest median apartment rents in Ho Chi Minh City. Go Vap, Binh Chanh and District 8 followed closely. For a one-bedroom, Go Vap and Nha Be were the cheapest on that date, well below District 1, District 3 and District 2."
     },
     {
       "q": "Which district in Ho Chi Minh City has the most expensive rent?",
-      "a": "On the eno.vn Rent Index snapshot of 20 December 2026, District 2 (Thu Duc, including Thao Dien) had the highest median apartment rent in Ho Chi Minh City, followed by District 1 and Thu Duc City as a whole. More large flats were listed in District 1 and District 2 that day, which pushes their figures up. For one-bedroom apartments on the same date, District 2 also asked the most, ahead of Thu Duc City and District 1."
+      "a": "On the eno.vn Rent Index snapshot of 1 January 2027, District 2 (Thu Duc, including Thao Dien) had the highest median apartment rent in Ho Chi Minh City, followed by District 1 and Thu Duc City as a whole. The index held more large flats in District 1 and District 2 than in November 2026, which pushes their figures up. For one-bedroom apartments on the same date, District 2 also asked the most, ahead of Thu Duc City and District 1."
     },
     {
       "q": "I saw the two-bedroom median on the eno.vn Rent Index jump in December 2026. Did rents in Ho Chi Minh City go up?",
-      "a": "Rents in Ho Chi Minh City did not double in a month. The eno.vn Rent Index reports the median of the homes listed, so its figures move when the mix of listings changes. In the 19 November 2026 snapshot 4,541 of 5,133 apartments were studios; on 20 December 2026 it was 3,561 of 5,094, and more large flats in District 1 and District 2 were listed. The two- and three-bedroom medians moved with that mix, not with the market."
+      "a": "Rents in Ho Chi Minh City did not double. The eno.vn Rent Index reports the median of the homes listed, so its figures move when the mix of listings changes. In the 19 November 2026 snapshot 4,541 of 5,133 apartments were studios; on 1 January 2027 it was 3,571 of 5,127, and more large flats in District 1 and District 2 were listed. The two- and three-bedroom medians moved with that mix, not with the market."
     },
     {
       "q": "Are rental prices going up in Vietnam?",
@@ -385,7 +385,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-20",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "05721273e29cab2ca7be0dd3c730955b6e21c0c693c2f4936e08e55c33df06a4",

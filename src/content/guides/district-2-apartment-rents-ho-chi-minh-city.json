@@ -1,16 +1,17 @@
 {
   "slug": "district-2-apartment-rents-ho-chi-minh-city",
   "title": "District 2 apartment rent in HCMC: medians (Dec 2026)",
-  "description": "District 2 (Thu Duc) apartment rents from the eno.vn Rent Index on 10 December 2026: median, middle half, 1- to 3-bedroom and per m², against the city median.",
+  "description": "District 2 (Thu Duc) apartment rents from the eno.vn Rent Index for December 2026: median, middle half, 1- to 3-bedroom and per m², vs the city median.",
   "h1": "District 2 apartment rent in Ho Chi Minh City: medians by size and per m²",
   "eyebrow": "Rents by district",
-  "intro": "Apartment rent in District 2 (Thu Duc City) is about six times the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 10 December 2026 (499 listings). Most of that gap comes from the types of homes listed: the index had no District 2 studios. Comparing the same size, a two-bedroom asked about 30% more than the city's two-bedroom median. The Rent Index is eno.vn's daily median of asking prices on its live listings, not signed leases.",
+  "intro": "Apartment rent in District 2 (Thu Duc City) is about six times the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 1 January 2027 (499 listings). Most of that gap comes from the types of homes listed: the index had no District 2 studios. Comparing the same size, a two-bedroom asked about 37% more than the city's two-bedroom median. The Rent Index is eno.vn's daily median of asking prices on its live listings, not signed leases.",
   "keyPoints": [
-    "On 10 December 2026 the median asking rent for a District 2 apartment was {{vnd:33520000}} a month from 499 listings, according to the [eno.vn Rent Index](/hcmc-rent-index). The city-wide median was {{vnd:5500000}} from 4,389 listings.",
-    "On 10 December 2026 the middle half of District 2 apartment listings asked {{vnd:24875000}} to {{vnd:46800000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index).",
-    "Comparing the same size on 10 December 2026, District 2 asked about 2.5 times the city median for a one-bedroom, about 30% more for a two-bedroom and about 5% more for three or more bedrooms ([eno.vn Rent Index](/hcmc-rent-index)).",
-    "The index counted no District 2 studios on 10 December 2026, so it published no District 2 studio median. The city had 2,945 studios in the same snapshot.",
-    "For the median asking rent per m² on 10 December 2026 ({{vnd:384000}} a month in District 2, {{vnd:250000}} city-wide) and for today's figures, see [District 2 rentals](/c/rentals/d2). That page shows the same medians, recalculated every day."
+    "On 1 January 2027 the median asking rent for a District 2 apartment was {{vnd:33520000}} a month from 499 listings, according to the [eno.vn Rent Index](/hcmc-rent-index). The city-wide median was {{vnd:5500000}} from 5,127 listings.",
+    "On 1 January 2027 the middle half of District 2 apartment listings asked {{vnd:24875000}} to {{vnd:46800000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index).",
+    "Comparing the same size on 1 January 2027, District 2 asked about 2.6 times the city median for a one-bedroom, about 37% more for a two-bedroom and about 7% more for three or more bedrooms ([eno.vn Rent Index](/hcmc-rent-index)).",
+    "The index counted no District 2 studios on 1 January 2027, so it published no District 2 studio median. The city had 3,571 studios in the same snapshot.",
+    "For the median asking rent per m² on 1 January 2027 ({{vnd:384000}} a month in District 2, {{vnd:257000}} city-wide) and for today's figures, see [District 2 rentals](/c/rentals/d2). That page shows the same medians, recalculated every day.",
+    "About 80% of the apartments in the eno.vn Rent Index come from GoPlus, an eno.vn partner, and were last updated on eno.vn on or before 16 December 2026. Listings from the other partners date from November 2026 or earlier. Some of these homes may already be rented, so ask before you plan a visit."
   ],
   "sections": [
     {
@@ -19,15 +20,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 10 December 2026, the median asking rent for a District 2 apartment was **{{vnd:33520000}} a month**, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of the 499 listings asked between {{vnd:24875000}} and {{vnd:46800000}} a month."
+          "text": "On 1 January 2027, the median asking rent for a District 2 apartment was **{{vnd:33520000}} a month**, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of the 499 listings asked between {{vnd:24875000}} and {{vnd:46800000}} a month."
         },
         {
           "type": "p",
-          "text": "The table below breaks that figure down by bedroom count. It also gives the median asking rent per square metre, which shows what you pay for the space whatever the layout. All figures come from the [eno.vn Rent Index](/hcmc-rent-index) data for District 2, as read on 10 December 2026. The Rent Index page explains the method and offers the data as a download. Not every listing gives a floor area, so the per-m² column uses fewer listings (shown in brackets)."
+          "text": "The table below breaks that figure down by bedroom count. It also gives the median asking rent per square metre, which shows what you pay for the space whatever the layout. All figures come from the [eno.vn Rent Index](/hcmc-rent-index) data for District 2, as read on 1 January 2027. The Rent Index page explains the method and offers the data as a download. Not every listing gives a floor area, so the per-m² column uses fewer listings (shown in brackets)."
         },
         {
           "type": "table",
-          "caption": "District 2 (Thu Duc) apartment asking rents, eno.vn Rent Index snapshot of 10 December 2026: 499 apartments (72 one-bedroom, 253 two-bedroom, 160 with three or more bedrooms). Studios are left out because the snapshot had none in District 2.",
+          "caption": "District 2 (Thu Duc) apartment asking rents, eno.vn Rent Index snapshot of 1 January 2027: 499 apartments (72 one-bedroom, 253 two-bedroom, 160 with three or more bedrooms). Studios are left out because the snapshot had none in District 2.",
           "headers": [
             "Type",
             "Listings",
@@ -74,7 +75,7 @@
           "type": "callout",
           "tone": "note",
           "title": "These figures are from one day",
-          "text": "The numbers on this page are from the snapshot of 10 December 2026. The [District 2 rentals page](/c/rentals/d2) shows the same medians, recalculated every day. Use it for today's numbers, and the [Rent Index](/hcmc-rent-index) for every district."
+          "text": "The rent figures on this page are from the snapshot of 1 January 2027. The [District 2 rentals page](/c/rentals/d2) shows the same medians, recalculated every day. Use it for today's numbers, and the [Rent Index](/hcmc-rent-index) for every district."
         }
       ]
     },
@@ -84,7 +85,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 10 December 2026, District 2 listings were mostly two- and three-bedroom apartments, with few one-bedrooms and no studios, according to the [eno.vn Rent Index](/hcmc-rent-index). This mix is why the overall median is so much higher than the city's."
+          "text": "On 1 January 2027, District 2 listings were mostly two- and three-bedroom apartments, with few one-bedrooms and no studios, according to the [eno.vn Rent Index](/hcmc-rent-index). This mix is why the overall median is so much higher than the city's."
         },
         {
           "type": "h3",
@@ -92,7 +93,7 @@
         },
         {
           "type": "p",
-          "text": "A one-bedroom apartment in District 2 had a median asking rent of {{vnd:24875000}} a month on 10 December 2026, from 72 listings, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half asked {{vnd:19340000}} to {{vnd:28490000}}. Its median per m² was {{vnd:406000}} a month, the highest of the three sizes, because a small unit still carries the cost of the building and its facilities."
+          "text": "A one-bedroom apartment in District 2 had a median asking rent of {{vnd:24875000}} a month on 1 January 2027, from 72 listings, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half asked {{vnd:19340000}} to {{vnd:28490000}}. Its median per m² was {{vnd:406000}} a month, the highest of the three sizes, because a small unit still carries the cost of the building and its facilities."
         },
         {
           "type": "h3",
@@ -100,7 +101,7 @@
         },
         {
           "type": "p",
-          "text": "The index counted no District 2 studios on 10 December 2026, so it published no District 2 studio median. The index shows a median only for a type with at least 10 listings. In the same snapshot, the city as a whole had 2,945 studios with a median of {{vnd:4500000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index)."
+          "text": "The index counted no District 2 studios on 1 January 2027, so it published no District 2 studio median. The index shows a median only for a type with at least 10 listings. In the same snapshot, the city as a whole had 3,571 studios with a median of {{vnd:4500000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index)."
         },
         {
           "type": "h3",
@@ -108,7 +109,7 @@
         },
         {
           "type": "p",
-          "text": "On 10 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index), a District 2 two-bedroom had a median of {{vnd:30000000}} a month from 253 listings. The figure for three or more bedrooms was {{vnd:56720000}} from 160 listings. Three-bedroom asking rents varied most: the middle half ran from {{vnd:40000000}} to {{vnd:81543000}}. The size of the home, the building and the floor make a big difference at this level."
+          "text": "On 1 January 2027, according to the [eno.vn Rent Index](/hcmc-rent-index), a District 2 two-bedroom had a median of {{vnd:30000000}} a month from 253 listings. The figure for three or more bedrooms was {{vnd:56720000}} from 160 listings. Three-bedroom asking rents varied most: the middle half ran from {{vnd:40000000}} to {{vnd:81543000}}. The size of the home, the building and the floor make a big difference at this level."
         }
       ]
     },
@@ -118,11 +119,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 10 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index), the median District 2 apartment asked about 6.1 times the city-wide median. The gap shrinks sharply when you compare the same size: about 2.5 times for a one-bedroom, about 1.3 times for a two-bedroom and about 1.05 times for three or more bedrooms."
+          "text": "On 1 January 2027, according to the [eno.vn Rent Index](/hcmc-rent-index), the median District 2 apartment asked about 6.1 times the city-wide median. The gap shrinks sharply when you compare the same size: about 2.6 times for a one-bedroom, about 1.4 times for a two-bedroom and about 1.07 times for three or more bedrooms."
         },
         {
           "type": "table",
-          "caption": "District 2 against all of Ho Chi Minh City, median asking rent a month, eno.vn Rent Index snapshot of 10 December 2026 (listing counts in brackets)",
+          "caption": "District 2 against all of Ho Chi Minh City, median asking rent a month, eno.vn Rent Index snapshot of 1 January 2027 (listing counts in brackets)",
           "headers": [
             "Type",
             "District 2",
@@ -133,38 +134,38 @@
             [
               "All apartments",
               "{{vnd:33520000}} (499)",
-              "{{vnd:5500000}} (4,389)",
+              "{{vnd:5500000}} (5,127)",
               "about 6.1"
             ],
             [
               "1 bedroom",
               "{{vnd:24875000}} (72)",
-              "{{vnd:10000000}} (518)",
-              "about 2.5"
+              "{{vnd:9500000}} (587)",
+              "about 2.6"
             ],
             [
               "2 bedrooms",
               "{{vnd:30000000}} (253)",
-              "{{vnd:22820000}} (605)",
-              "about 1.3"
+              "{{vnd:21920000}} (639)",
+              "about 1.4"
             ],
             [
               "3+ bedrooms",
               "{{vnd:56720000}} (160)",
-              "{{vnd:54140000}} (272)",
-              "about 1.05"
+              "{{vnd:53000000}} (277)",
+              "about 1.07"
             ],
             [
               "Per m², all apartments",
               "{{vnd:384000}} (452)",
-              "{{vnd:250000}} (4,125)",
+              "{{vnd:257000}} (4,586)",
               "about 1.5"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The headline ratio is large because studios made up 2,945 of the city's 4,389 apartment listings, and District 2 had none. A low-priced studio pulls the city median down, so comparing \"all apartments\" mostly compares different kinds of home. The fairer comparisons are the rows for each bedroom count and the per-m² row. On 10 December 2026, District 2 asked about 54% more per square metre than the city as a whole."
+          "text": "The headline ratio is large because studios made up 3,571 of the city's 5,127 apartment listings, and District 2 had none. A low-priced studio pulls the city median down, so comparing \"all apartments\" mostly compares different kinds of home. The fairer comparisons are the rows for each bedroom count and the per-m² row. On 1 January 2027, District 2 asked about 49% more per square metre than the city as a whole."
         },
         {
           "type": "p",
@@ -185,13 +186,13 @@
           "items": [
             "**Median, not average.** Half the listings ask less and half ask more, so a few very expensive homes do not pull the figure up.",
             "**Minimum of 10 listings.** The index publishes a district median only for a type with at least 10 listings. Below that it shows a dash, which is why this guide has no District 2 studio row.",
-            "**Per m²** uses only the listings that give a floor area: 452 of the 499 District 2 apartments on 10 December 2026.",
+            "**Per m²** uses only the listings that give a floor area: 452 of the 499 District 2 apartments on 1 January 2027.",
             "**Sources change.** According to the [Rent Index page](/hcmc-rent-index), the 10 December 2026 snapshot used listings from four official eno.vn partners (GoPlus, Housing Saigon, JHouse and Saigon Cribs) and from eno.vn members. Later snapshots may draw on different sources."
           ]
         },
         {
           "type": "p",
-          "text": "Listings are added and removed every day, so the counts move. On the day this guide was checked, the [District 2 rentals page](/c/rentals/d2) showed 554 live listings, apartments and houses together, while the snapshot quoted here counted 499 apartments and 53 houses. The index data is free to cite with a link to [/hcmc-rent-index](/hcmc-rent-index)."
+          "text": "Listings are added and removed every day, so the counts move. On 10 December 2026, the [District 2 rentals page](/c/rentals/d2) showed 554 live listings, apartments and houses together, while the index snapshot of that day counted 499 apartments and 53 houses. The index data is free to cite with a link to [/hcmc-rent-index](/hcmc-rent-index)."
         }
       ]
     },
@@ -294,23 +295,23 @@
   "faqs": [
     {
       "q": "What is the average rent for an apartment in District 2?",
-      "a": "The eno.vn Rent Index reports a median, not an average, so a few very expensive homes do not pull the figure up. On 10 December 2026, the median asking rent for a District 2 apartment was about six times the Ho Chi Minh City median, from 499 listings, according to eno.vn. The exact figures, the middle half and the price per square metre are in the table at the top of this guide."
+      "a": "The eno.vn Rent Index reports a median, not an average, so a few very expensive homes do not pull the figure up. On 1 January 2027, the median asking rent for a District 2 apartment was about six times the Ho Chi Minh City median, from 499 listings, according to eno.vn. The exact figures, the middle half and the price per square metre are in the table at the top of this guide."
     },
     {
       "q": "How much is a 1BR apartment for rent in District 2?",
-      "a": "On 10 December 2026, a one-bedroom apartment in District 2 had a median asking rent about 2.5 times the city-wide one-bedroom median, from 72 listings, according to the eno.vn Rent Index. The table above gives the middle half of those listings and the median price per square metre. These are asking prices on eno.vn listings, so the rent in a signed lease can be lower."
+      "a": "On 1 January 2027, a one-bedroom apartment in District 2 had a median asking rent about 2.6 times the city-wide one-bedroom median, from 72 listings, according to the eno.vn Rent Index. The table above gives the middle half of those listings and the median price per square metre. These are asking prices on eno.vn listings, so the rent in a signed lease can be lower."
     },
     {
       "q": "Can I rent a studio apartment in District 2?",
-      "a": "The eno.vn Rent Index counted no studio apartments in District 2 on 10 December 2026, so it publishes no District 2 studio median. The index shows a median only for 10 or more listings. In the same snapshot, studios made up 2,945 of the 4,389 apartments listed across Ho Chi Minh City. Most of the studios on offer that day were outside District 2."
+      "a": "The eno.vn Rent Index counted no studio apartments in District 2 on 1 January 2027, so it publishes no District 2 studio median. The index shows a median only for 10 or more listings. In the same snapshot, studios made up 3,571 of the 5,127 apartments listed across Ho Chi Minh City. Most of the studios on offer that day were outside District 2."
     },
     {
       "q": "I'm moving to Saigon with two children and want a 3-bedroom in District 2. What should I budget?",
-      "a": "On 10 December 2026, a District 2 apartment with three or more bedrooms had a median asking rent only about 5% above the city-wide median for that size, according to the eno.vn Rent Index, from 160 listings. Asking rents for three-bedroom homes varied widely, so your budget depends on the building and the floor area. The table above gives the median, the middle half and the price per square metre."
+      "a": "On 1 January 2027, a District 2 apartment with three or more bedrooms had a median asking rent only about 7% above the city-wide median for that size, according to the eno.vn Rent Index, from 160 listings. Asking rents for three-bedroom homes varied widely, so your budget depends on the building and the floor area. The table above gives the median, the middle half and the price per square metre."
     },
     {
       "q": "I already live in Thu Duc. Where can I see today's District 2 apartment rents near me?",
-      "a": "The eno.vn District 2 rentals page, at eno.vn/c/rentals/d2, lists apartments and houses for rent in District 2. It shows median asking rents by number of bedrooms, recalculated every day. The figures in this guide come from the eno.vn Rent Index snapshot of 10 December 2026. Use the rentals page for current numbers and to message a landlord or agent about a home."
+      "a": "The eno.vn District 2 rentals page, at eno.vn/c/rentals/d2, lists apartments and houses for rent in District 2. It shows median asking rents by number of bedrooms, recalculated every day. The rent figures in this guide come from the eno.vn Rent Index snapshot of 1 January 2027. Use the rentals page for current numbers and to message a landlord or agent about a home."
     },
     {
       "q": "Is District 2 still a district in Ho Chi Minh City?",
@@ -343,7 +344,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-10",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "02e91d9e8b71891f41735c0c864ef538bc6628bec251bc7366b9b729add8d9eb",

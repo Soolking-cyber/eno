@@ -4,13 +4,14 @@
   "description": "A studio apartment is one main room plus its own bathroom. Typical sizes, Vietnam's 25 m² apartment minimum, and Saigon studio rents by district.",
   "h1": "What is a studio apartment, how big is it, and what does one cost in Ho Chi Minh City?",
   "eyebrow": "Renting a home",
-  "intro": "A studio apartment is a self-contained home where one main room is used for living, sleeping and cooking, with its own bathroom; Wikipedia gives typical sizes of 20 to 40 square metres in Australia and Austria. In Vietnam, the national standard for apartment buildings sets a minimum usable area of 25 square metres per apartment. On 9 December 2026, the eno.vn Rent Index put the median Ho Chi Minh City studio at less than half the median one-bedroom rent.",
+  "intro": "A studio apartment is a self-contained home where one main room is used for living, sleeping and cooking, with its own bathroom; Wikipedia gives typical sizes of 20 to 40 square metres in Australia and Austria. In Vietnam, the national standard for apartment buildings sets a minimum usable area of 25 square metres per apartment. On 1 January 2027, the eno.vn Rent Index put the median Ho Chi Minh City studio at less than half the median one-bedroom rent.",
   "keyPoints": [
     "A **studio apartment** has one main room for living, sleeping and cooking. The bathroom is separate. If the bathroom is shared, the British name is a **bedsit**.",
     "\"Studio flat\" is the British name for the same thing. In the US it is also called an **efficiency apartment**, and in Canada a **bachelor apartment**.",
     "Vietnam's apartment building standard, QCVN 04:2021/BXD, requires at least 25 m² of usable area, one room and one bathroom per apartment, according to [ACC Group's summary](https://accgroup.vn/quy-chuan-ky-thuat-quoc-gia-qcvn-042021-bxd-ve-nha-chung-cu).",
-    "On 9 December 2026, the [eno.vn Rent Index](/hcmc-rent-index) put the median asking rent for a studio in Ho Chi Minh City at {{vnd:4500000}} a month. The median one-bedroom was {{vnd:10300000}}.",
-    "On 9 December 2026, district studio medians ran from {{vnd:2700000}} in Binh Tan to {{vnd:6400000}} in Phu Nhuan. These are asking prices, not signed rents."
+    "On 1 January 2027, the [eno.vn Rent Index](/hcmc-rent-index) put the median asking rent for a studio in Ho Chi Minh City at {{vnd:4500000}} a month. The median one-bedroom was {{vnd:9500000}}.",
+    "On 1 January 2027, studio medians in the districts in the table below ran from {{vnd:3600000}} in Binh Tan to {{vnd:6400000}} in District 5. These are asking prices, not signed rents.",
+    "About 80% of the apartments in the eno.vn Rent Index come from GoPlus, an eno.vn partner, and were last updated on eno.vn on or before 16 December 2026. Listings from the other partners date from November 2026 or earlier. Some of these homes may already be rented, so ask before you plan a visit."
   ],
   "sections": [
     {
@@ -187,7 +188,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 9 December 2026, the [eno.vn Rent Index](/hcmc-rent-index) put the median asking rent for a studio in Ho Chi Minh City at {{vnd:4500000}} a month. On the same day, the median one-bedroom was {{vnd:10300000}} a month. Both are asking prices from listings, not rents people actually signed."
+          "text": "On 1 January 2027, the [eno.vn Rent Index](/hcmc-rent-index) put the median asking rent for a studio in Ho Chi Minh City at {{vnd:4500000}} a month. On the same day, the median one-bedroom was {{vnd:9500000}} a month. Both are asking prices from listings, not rents people actually signed."
         },
         {
           "type": "p",
@@ -195,7 +196,7 @@
         },
         {
           "type": "table",
-          "caption": "Median asking rent a month by district, studios and one-bedrooms, from the [eno.vn Rent Index](/hcmc-rent-index) snapshot of 9 December 2026. A dash means fewer than 10 listings.",
+          "caption": "Median asking rent a month by district, studios and one-bedrooms, from the [eno.vn Rent Index](/hcmc-rent-index) snapshot of 1 January 2027. A dash means fewer than 10 listings.",
           "headers": [
             "District (old name)",
             "Studio",
@@ -204,18 +205,18 @@
           "rows": [
             [
               "District 1",
-              "{{vnd:5800000}}",
+              "{{vnd:5500000}}",
               "{{vnd:23000000}}"
             ],
             [
               "District 3",
-              "{{vnd:6000000}}",
-              "{{vnd:9700000}}"
+              "{{vnd:5500000}}",
+              "{{vnd:9000000}}"
             ],
             [
               "District 5",
-              "{{vnd:5200000}}",
-              "{{vnd:9800000}}"
+              "{{vnd:6400000}}",
+              "{{vnd:8700000}}"
             ],
             [
               "District 7 (Phu My Hung)",
@@ -224,22 +225,22 @@
             ],
             [
               "District 10",
-              "{{vnd:6000000}}",
-              "{{vnd:8900000}}"
+              "{{vnd:6100000}}",
+              "{{vnd:8700000}}"
             ],
             [
               "Binh Thanh",
-              "{{vnd:5500000}}",
-              "{{vnd:10000000}}"
+              "{{vnd:5400000}}",
+              "{{vnd:9700000}}"
             ],
             [
               "Phu Nhuan",
-              "{{vnd:6400000}}",
+              "{{vnd:5800000}}",
               "{{vnd:7500000}}"
             ],
             [
               "Tan Binh",
-              "{{vnd:4900000}}",
+              "{{vnd:5000000}}",
               "{{vnd:6800000}}"
             ],
             [
@@ -250,7 +251,7 @@
             [
               "Thu Duc City",
               "{{vnd:4300000}}",
-              "{{vnd:24400000}}"
+              "{{vnd:23700000}}"
             ],
             [
               "District 12",
@@ -259,14 +260,14 @@
             ],
             [
               "Binh Tan",
-              "{{vnd:2700000}}",
+              "{{vnd:3600000}}",
               "—"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Of the districts in this table, Phu Nhuan had the highest studio median and Binh Tan the lowest on 9 December 2026, according to the eno.vn Rent Index. Since July 2025, official addresses use new ward names instead of districts. Listings and the index still use the old district names shown here."
+          "text": "Of the districts in this table, District 5 had the highest studio median and Binh Tan the lowest on 1 January 2027, according to the eno.vn Rent Index. Since July 2025, official addresses use new ward names instead of districts. Listings and the index still use the old district names shown here."
         },
         {
           "type": "h3",
@@ -274,7 +275,7 @@
         },
         {
           "type": "p",
-          "text": "On 9 December 2026, the median one-bedroom in Ho Chi Minh City was more than double the median studio, according to the eno.vn Rent Index. The gap depends a lot on the area. In Tan Binh and Phu Nhuan, the one-bedroom median was close to the studio median. In District 1 and Thu Duc City, it was several times higher. For larger homes and more districts, see [rent prices by district](/guides/rent-prices) and the [full index](/hcmc-rent-index)."
+          "text": "On 1 January 2027, the median one-bedroom in Ho Chi Minh City was more than double the median studio, according to the eno.vn Rent Index. The gap depends a lot on the area. In Tan Binh and Phu Nhuan, the one-bedroom median was about a third above the studio median. In District 1 and Thu Duc City, it was several times higher. For larger homes and more districts, see [rent prices by district](/guides/rent-prices) and the [full index](/hcmc-rent-index)."
         },
         {
           "type": "callout",
@@ -289,7 +290,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The main disadvantage is that everything happens in one room. You sleep where you cook, eat and work, and you have nowhere to close a door on the rest of the home. The main advantage is cost: on 9 December 2026, the Ho Chi Minh City studio median was less than half the one-bedroom median, according to the [eno.vn Rent Index](/hcmc-rent-index)."
+          "text": "The main disadvantage is that everything happens in one room. You sleep where you cook, eat and work, and you have nowhere to close a door on the rest of the home. The main advantage is cost: on 1 January 2027, the Ho Chi Minh City studio median was less than half the one-bedroom median, according to the [eno.vn Rent Index](/hcmc-rent-index)."
         },
         {
           "type": "table",
@@ -404,7 +405,7 @@
     },
     {
       "q": "What is the average studio apartment cost in Ho Chi Minh City?",
-      "a": "On 9 December 2026, the eno.vn Rent Index put the median asking rent for a Ho Chi Minh City studio at less than half the median one-bedroom rent. Among districts with enough listings, Binh Tan had the lowest studio median and Phu Nhuan the highest. The district figures are in the costs table above. They are asking prices, not signed rents, and bills come on top."
+      "a": "On 1 January 2027, the eno.vn Rent Index put the median asking rent for a Ho Chi Minh City studio at less than half the median one-bedroom rent. Among the districts in the costs table above, Binh Tan had the lowest studio median and District 5 the highest. They are asking prices, not signed rents, and bills come on top."
     },
     {
       "q": "What's the difference between a studio and a flat?",
@@ -420,7 +421,7 @@
     },
     {
       "q": "I'm moving to Ho Chi Minh City alone to teach. Is a studio apartment enough for me?",
-      "a": "A studio apartment in Ho Chi Minh City suits one person who is out most of the day and wants lower rent. On 9 December 2026, the eno.vn Rent Index put the median studio at less than half the median one-bedroom. If you plan lessons at home, work online in the evenings or will often have a partner staying, a one-bedroom gives you a door between work and sleep."
+      "a": "A studio apartment in Ho Chi Minh City suits one person who is out most of the day and wants lower rent. On 1 January 2027, the eno.vn Rent Index put the median studio at less than half the median one-bedroom. If you plan lessons at home, work online in the evenings or will often have a partner staying, a one-bedroom gives you a door between work and sleep."
     },
     {
       "q": "I'm looking at Danang apartments. Are studio rents there the same as in Saigon?",
@@ -428,7 +429,7 @@
     },
     {
       "q": "What are the disadvantages of living in a studio apartment?",
-      "a": "The main disadvantages of a studio apartment are that you sleep, cook, eat and work in the same room, and that it has little storage. Cooking smells reach your bed and clothes, and guests have no private space. The main advantage is lower rent: in Ho Chi Minh City on 9 December 2026, the median studio cost less than half the median one-bedroom, according to the eno.vn Rent Index."
+      "a": "The main disadvantages of a studio apartment are that you sleep, cook, eat and work in the same room, and that it has little storage. Cooking smells reach your bed and clothes, and guests have no private space. The main advantage is lower rent: in Ho Chi Minh City on 1 January 2027, the median studio cost less than half the median one-bedroom, according to the eno.vn Rent Index."
     }
   ],
   "sources": [
@@ -464,7 +465,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-09",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "75de9d6f8068d64487897752ee9e778c5fc7689bfb8a09250d392a274b5c8778",

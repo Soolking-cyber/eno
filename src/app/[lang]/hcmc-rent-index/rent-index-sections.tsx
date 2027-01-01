@@ -575,11 +575,12 @@ export function Methodology({ index, locale, snapshot }: { index: RentIndex | nu
           {/* ⛔ THE NOVEMBER SOURCES AND GOPLUS'S 14 DAYS, DATED LIKE 16/20 OCTOBER (2026-12-07, before the index was pitched
               to the press): each partner's first listing (Saigon Cribs 18 Nov, Housing Saigon 21 Nov, JHouse 25 Nov) and the
               GoPlus fresh-only import's first run (1 Dec, 4249b319b: a GoPlus room is published only while GoPlus edited it
-              within 14 days). The teacher index's December edition is a series break for the same reason. */}
+              within 14 days). ⛔ That import is off since 16 December 2026 and nothing else applies the 14 days, so the line says so
+              (2027-01-01); re-word it if GoPlus is ever imported again. The teacher index's December edition is a series break for the same reason. */}
           <li>
             <Bilingual
-              en="Between 18 and 25 November 2026 eno.vn added listings from three partner agencies: Saigon Cribs, Housing Saigon and JHouse. From 1 December 2026 a GoPlus listing counts only while GoPlus has updated it in the last 14 days. Figures from before these dates are not comparable with later ones."
-              vi="Từ ngày 18 đến 25/11/2026, eno.vn bổ sung tin đăng của ba đơn vị đối tác: Saigon Cribs, Housing Saigon và JHouse. Từ ngày 1/12/2026, tin của GoPlus chỉ được tính khi GoPlus đã cập nhật tin đó trong 14 ngày gần nhất. Số liệu trước các mốc này không so sánh được với số liệu sau đó."
+              en="Between 18 and 25 November 2026 eno.vn added listings from three partner agencies: Saigon Cribs, Housing Saigon and JHouse. From 1 December 2026 eno.vn imported a GoPlus listing only while GoPlus had updated it in the last 14 days. Figures from before these dates are not comparable with later ones."
+              vi="Từ ngày 18 đến 25/11/2026, eno.vn bổ sung tin đăng của ba đơn vị đối tác: Saigon Cribs, Housing Saigon và JHouse. Từ ngày 1/12/2026, eno.vn chỉ nhập tin của GoPlus khi GoPlus đã cập nhật tin đó trong 14 ngày gần nhất. Số liệu trước các mốc này không so sánh được với số liệu sau đó."
             />
           </li>
           {/* ⛔ DECEMBER'S MIX, DATED LIKE THE LINES ABOVE AND IN THE PAST TENSE (owner, 2026-12-18: "disclose, don't cap"; the
@@ -595,8 +596,14 @@ export function Methodology({ index, locale, snapshot }: { index: RentIndex | nu
               posts). The words claim those shares only, never a cause. */}
           <li>
             <Bilingual
-              en="In December 2026 most listings in the index came from one partner: GoPlus grew from a few hundred listings in November to 81% of the listings counted on 18 December 2026, mostly studios and one-bedroom flats. That day it had almost every studio and about two thirds of the 1-bedroom listings, so the city-wide figures for all apartments, studios and 1 bedroom, and each district's studio figure, mostly reflected its listings; the figures for 2 bedrooms, 3 or more bedrooms and houses depended much less on it. Apart from the 1 December rule above, no rule changed up to 18 December 2026."
-              vi="Trong tháng 12/2026, phần lớn tin trong chỉ số đến từ một đối tác: GoPlus tăng từ vài trăm tin trong tháng 11 lên 81% số tin được tính ngày 18/12/2026, chủ yếu là studio và căn hộ 1 phòng ngủ. Vào ngày đó, GoPlus có gần như toàn bộ tin studio và khoảng hai phần ba tin 1 phòng ngủ, nên số liệu toàn thành phố của căn hộ chung, studio và 1 phòng ngủ, cùng số liệu studio của từng quận, chủ yếu phản ánh tin của GoPlus; số liệu 2 phòng ngủ, từ 3 phòng ngủ và nhà nguyên căn ít phụ thuộc vào nguồn này hơn nhiều. Ngoài quy tắc ngày 1/12 ở trên, không có quy tắc nào thay đổi cho đến ngày 18/12/2026."
+              en="In December 2026 most listings in the index came from one partner: GoPlus grew from a few hundred listings in November to 81% of the listings counted on 18 December 2026, mostly studios and one-bedroom flats. That day it had almost every studio and about two thirds of the 1-bedroom listings, so the city-wide figures for all apartments, studios and 1 bedroom, and each district's studio figure, mostly reflected its listings; the figures for 2 bedrooms, 3 or more bedrooms and houses depended much less on it. Apart from the 1 December rule above and the end of GoPlus imports on 16 December, no rule changed up to 18 December 2026."
+              vi="Trong tháng 12/2026, phần lớn tin trong chỉ số đến từ một đối tác: GoPlus tăng từ vài trăm tin trong tháng 11 lên 81% số tin được tính ngày 18/12/2026, chủ yếu là studio và căn hộ 1 phòng ngủ. Vào ngày đó, GoPlus có gần như toàn bộ tin studio và khoảng hai phần ba tin 1 phòng ngủ, nên số liệu toàn thành phố của căn hộ chung, studio và 1 phòng ngủ, cùng số liệu studio của từng quận, chủ yếu phản ánh tin của GoPlus; số liệu 2 phòng ngủ, từ 3 phòng ngủ và nhà nguyên căn ít phụ thuộc vào nguồn này hơn nhiều. Ngoài quy tắc ngày 1/12 ở trên và việc ngừng nhập tin từ GoPlus ngày 16/12, không có quy tắc nào thay đổi cho đến ngày 18/12/2026."
+            />
+          </li>
+          <li>
+            <Bilingual
+              en="eno.vn stopped importing from GoPlus on 16 December 2026, so its listings in later figures are as they stood that day or earlier, and some of those homes may already be rented."
+              vi="Ngày 16/12/2026, eno.vn ngừng nhập tin từ GoPlus, nên tin của GoPlus trong các số liệu sau đó giữ nguyên như ngày 16/12 hoặc trước đó, và một số căn có thể đã được thuê."
             />
           </li>
           <li><Tr text="Districts 2 and 9 were merged into Thu Duc City in 2021, but many listings still use the old names. They get their own rows and are also counted in Thu Duc City, so the district rows do not add up to the city total." /></li>

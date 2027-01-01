@@ -4,13 +4,13 @@
   "description": "HCMC had 22 districts until July 2025, and 168 wards have replaced them. What each main district is like, studio to 2-bed rents, the map and how to find your ward.",
   "h1": "Ho Chi Minh City districts: what the old names mean now, and where to stay or rent",
   "eyebrow": "Living in Saigon",
-  "intro": "Ho Chi Minh City had 22 districts before 1 July 2025: 16 urban districts, 5 rural districts and Thu Duc City. Since then 168 wards, communes and one special zone have officially replaced them. Listings and locals still use the old names, such as District 1 and Thu Duc. This guide explains what each old name covers today and what the main districts are like to live in. Their rents come from the eno.vn Rent Index snapshot of 21 December 2026.",
+  "intro": "Ho Chi Minh City had 22 districts before 1 July 2025: 16 urban districts, 5 rural districts and Thu Duc City. Since then 168 wards, communes and one special zone have officially replaced them. Listings and locals still use the old names, such as District 1 and Thu Duc. This guide explains what each old name covers today and what the main districts are like to live in. Their rents come from the eno.vn Rent Index snapshot of 1 January 2027.",
   "keyPoints": [
     "From 2021 until mid-2025 Ho Chi Minh City had **22 districts**: 16 urban districts (quận), 5 rural districts (huyện) and Thu Duc City, according to [VnExpress](https://vnexpress.net/7-lan-tach-nhap-dia-gioi-o-tp-hcm-4232566.html).",
     "Since **1 July 2025** Ho Chi Minh City has two tiers of local government: the city, and **168 wards, communes and one special zone** below it. Districts no longer exist officially, but listings still use the old district names.",
     "Your lease and any official form use the **new ward name**. Thao Dien, for example, is now part of An Khanh ward. Most of District 1 is now Saigon, Ben Thanh, Tan Dinh and Cau Ong Lanh wards. To find your own ward, see **What district am I in?** below.",
-    "On **21 December 2026** the [eno.vn Rent Index](/hcmc-rent-index) put the median apartment asking rent at {{vnd:26000000}} in District 1, {{vnd:33500000}} in District 2, {{vnd:7000000}} in District 3, {{vnd:7000000}} in District 7 and {{vnd:4400000}} in Go Vap.",
-    "\"Mon district\" is **Hoc Mon**, a former rural district on the north-west edge of the city. Its area is now split into communes. On 21 December 2026 the eno.vn Rent Index had 20 apartment listings there, all studios, with a median of {{vnd:3000000}}.",
+    "On **1 January 2027** the [eno.vn Rent Index](/hcmc-rent-index) put the median apartment asking rent at {{vnd:26000000}} in District 1, {{vnd:33500000}} in District 2, {{vnd:7000000}} in District 3, {{vnd:7000000}} in District 7 and {{vnd:4400000}} in Go Vap. About 80% of the apartments in the eno.vn Rent Index come from GoPlus, an eno.vn partner, and were last updated on eno.vn on or before 16 December 2026. Listings from the other partners date from November 2026 or earlier. Some of these homes may already be rented, so ask before you plan a visit.",
+    "\"Mon district\" is **Hoc Mon**, a former rural district on the north-west edge of the city. Its area is now split into communes. On 1 January 2027 the eno.vn Rent Index had 20 apartment listings there, all studios, with a median of {{vnd:3000000}}.",
     "Since the 2025 merger the city also covers the former **Binh Duong and Ba Ria-Vung Tau** provinces. An address that says \"Ho Chi Minh City\" can therefore be a long way from the centre."
   ],
   "sections": [
@@ -196,7 +196,7 @@
         },
         {
           "type": "table",
-          "caption": "Median apartment asking rent a month by size, eno.vn Rent Index snapshot of 21 December 2026. A dash means fewer than 10 listings, the index's minimum for a median.",
+          "caption": "Median apartment asking rent a month by size, eno.vn Rent Index snapshot of 1 January 2027. A dash means fewer than 10 listings, the index's minimum for a median.",
           "headers": [
             "District in listings",
             "Studio",
@@ -243,8 +243,8 @@
             [
               "[Binh Thanh](/c/rentals/binh-thanh)",
               "{{vnd:5400000}}",
-              "{{vnd:9200000}}",
-              "{{vnd:10300000}}"
+              "{{vnd:9700000}}",
+              "{{vnd:10400000}}"
             ],
             [
               "[Phu Nhuan](/c/rentals/phu-nhuan)",
@@ -284,7 +284,7 @@
         },
         {
           "type": "p",
-          "text": "District 1 is the city centre. [Vietcetera](https://vietcetera.com/en/a-guide-to-ho-chi-minh-citys-districts-understanding-the-city) calls it the city's business hub, and [Vietnam Airlines](https://www.vietnamairlines.com/go/en/plan-book/travel/travel-guide/districts-in-ho-chi-minh) calls it the commercial and cultural hub. It suits people whose work and social life are in the centre, and a first month while you look around. Metro Line 1 starts at Ben Thanh. On 21 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put a District 1 studio at {{vnd:5500000}}, a one-bedroom at {{vnd:23000000}} and a two-bedroom at {{vnd:35600000}}. Browse [District 1 rentals](/c/rentals/d1)."
+          "text": "District 1 is the city centre. [Vietcetera](https://vietcetera.com/en/a-guide-to-ho-chi-minh-citys-districts-understanding-the-city) calls it the city's business hub, and [Vietnam Airlines](https://www.vietnamairlines.com/go/en/plan-book/travel/travel-guide/districts-in-ho-chi-minh) calls it the commercial and cultural hub. It suits people whose work and social life are in the centre, and a first month while you look around. Metro Line 1 starts at Ben Thanh. On 1 January 2027 the [eno.vn Rent Index](/hcmc-rent-index) put a District 1 studio at {{vnd:5500000}}, a one-bedroom at {{vnd:23000000}} and a two-bedroom at {{vnd:35600000}}. Browse [District 1 rentals](/c/rentals/d1)."
         },
         {
           "type": "h3",
@@ -292,7 +292,7 @@
         },
         {
           "type": "p",
-          "text": "Thao Dien is the part of old District 2 that most listings mean. It is now in An Khánh ward of Thu Duc. Vietcetera describes its streets as full of bars, restaurants, galleries, schools and spas. It also says many families live in District 2 because of the international schools there. Thao Dien and An Phu stations are on Metro Line 1. On 21 December 2026 the eno.vn Rent Index had no District 2 studio listings, and it put a one-bedroom at {{vnd:24900000}} and a two-bedroom at {{vnd:30000000}}. Browse [District 2 rentals](/c/rentals/d2)."
+          "text": "Thao Dien is the part of old District 2 that most listings mean. It is now in An Khánh ward of Thu Duc. Vietcetera describes its streets as full of bars, restaurants, galleries, schools and spas. It also says many families live in District 2 because of the international schools there. Thao Dien and An Phu stations are on Metro Line 1. On 1 January 2027 the eno.vn Rent Index had no District 2 studio listings, and it put a one-bedroom at {{vnd:24900000}} and a two-bedroom at {{vnd:30000000}}. Browse [District 2 rentals](/c/rentals/d2)."
         },
         {
           "type": "h3",
@@ -300,7 +300,7 @@
         },
         {
           "type": "p",
-          "text": "District 3 sits just west and north of District 1. Vietnam Airlines describes it as a quieter alternative to District 1 that is still central, with French colonial buildings and tree-lined streets. On 21 December 2026 the eno.vn Rent Index put a District 3 studio at {{vnd:5500000}} and a one-bedroom at {{vnd:9000000}}. It had only 9 two-bedroom listings, too few for a median. Browse [District 3 rentals](/c/rentals/d3)."
+          "text": "District 3 sits just west and north of District 1. Vietnam Airlines describes it as a quieter alternative to District 1 that is still central, with French colonial buildings and tree-lined streets. On 1 January 2027 the eno.vn Rent Index put a District 3 studio at {{vnd:5500000}} and a one-bedroom at {{vnd:9000000}}. It had only 9 two-bedroom listings, too few for a median. Browse [District 3 rentals](/c/rentals/d3)."
         },
         {
           "type": "h3",
@@ -308,7 +308,7 @@
         },
         {
           "type": "p",
-          "text": "District 4 lies south of District 1, across the canal. Vietnam Airlines says it was once known as a working-class area and is now known for its food. Vietcetera says co-working spaces there are drawing freelancers and start-up founders. On 21 December 2026 the eno.vn Rent Index put a District 4 studio at {{vnd:6500000}}, a one-bedroom at {{vnd:13800000}} and a two-bedroom at {{vnd:22800000}}. Browse [District 4 rentals](/c/rentals/d4)."
+          "text": "District 4 lies south of District 1, across the canal. Vietnam Airlines says it was once known as a working-class area and is now known for its food. Vietcetera says co-working spaces there are drawing freelancers and start-up founders. On 1 January 2027 the eno.vn Rent Index put a District 4 studio at {{vnd:6500000}}, a one-bedroom at {{vnd:13800000}} and a two-bedroom at {{vnd:22800000}}. Browse [District 4 rentals](/c/rentals/d4)."
         },
         {
           "type": "h3",
@@ -316,7 +316,7 @@
         },
         {
           "type": "p",
-          "text": "District 7, with the planned Phu My Hung area, is south of the centre. Vietcetera says it attracts families, foreigners and locals, that life there moves more slowly, and that its main drawback is the distance from the centre. Vietnam Airlines notes its wide, clean streets and green spaces. On 21 December 2026 the eno.vn Rent Index put a District 7 studio at {{vnd:5700000}} and a two-bedroom at {{vnd:16800000}}. It had only 8 one-bedroom listings, too few for a median. Browse [District 7 rentals](/c/rentals/d7)."
+          "text": "District 7, with the planned Phu My Hung area, is south of the centre. Vietcetera says it attracts families, foreigners and locals, that life there moves more slowly, and that its main drawback is the distance from the centre. Vietnam Airlines notes its wide, clean streets and green spaces. On 1 January 2027 the eno.vn Rent Index put a District 7 studio at {{vnd:5700000}} and a two-bedroom at {{vnd:16800000}}. It had only 8 one-bedroom listings, too few for a median. Browse [District 7 rentals](/c/rentals/d7)."
         },
         {
           "type": "h3",
@@ -324,7 +324,7 @@
         },
         {
           "type": "p",
-          "text": "District 10 lies west of District 3. Vietnam Airlines describes it as everyday Saigon life, with many students and a lot of street food. On 21 December 2026 the eno.vn Rent Index put a District 10 studio at {{vnd:6100000}}, a one-bedroom at {{vnd:8700000}} and a two-bedroom at {{vnd:18600000}}. Browse [District 10 rentals](/c/rentals/d10)."
+          "text": "District 10 lies west of District 3. Vietnam Airlines describes it as everyday Saigon life, with many students and a lot of street food. On 1 January 2027 the eno.vn Rent Index put a District 10 studio at {{vnd:6100000}}, a one-bedroom at {{vnd:8700000}} and a two-bedroom at {{vnd:18600000}}. Browse [District 10 rentals](/c/rentals/d10)."
         },
         {
           "type": "h3",
@@ -332,7 +332,7 @@
         },
         {
           "type": "p",
-          "text": "Binh Thanh is north-east of District 1, on the river. Vietnam Airlines says it mixes working-class communities with luxury residential areas. Vietcetera describes it as very local and a little rough around the edges, and says new developments there are drawing foreigners because it is close to District 2. On 21 December 2026 the eno.vn Rent Index put a Binh Thanh studio at {{vnd:5400000}}, a one-bedroom at {{vnd:9200000}} and a two-bedroom at {{vnd:10300000}}. Browse [Binh Thanh rentals](/c/rentals/binh-thanh)."
+          "text": "Binh Thanh is north-east of District 1, on the river. Vietnam Airlines says it mixes working-class communities with luxury residential areas. Vietcetera describes it as very local and a little rough around the edges, and says new developments there are drawing foreigners because it is close to District 2. On 1 January 2027 the eno.vn Rent Index put a Binh Thanh studio at {{vnd:5400000}}, a one-bedroom at {{vnd:9700000}} and a two-bedroom at {{vnd:10400000}}. Browse [Binh Thanh rentals](/c/rentals/binh-thanh)."
         },
         {
           "type": "h3",
@@ -340,7 +340,7 @@
         },
         {
           "type": "p",
-          "text": "Phu Nhuan lies between District 3 and the airport. Vietnam Airlines calls it a residential area popular with locals, with cafés and street food in its alleys. Vietcetera mentions its restaurant street, Phan Xich Long. On 21 December 2026 the eno.vn Rent Index put a Phu Nhuan studio at {{vnd:5800000}}, a one-bedroom at {{vnd:7500000}} and a two-bedroom at {{vnd:9800000}}. Browse [Phu Nhuan rentals](/c/rentals/phu-nhuan)."
+          "text": "Phu Nhuan lies between District 3 and the airport. Vietnam Airlines calls it a residential area popular with locals, with cafés and street food in its alleys. Vietcetera mentions its restaurant street, Phan Xich Long. On 1 January 2027 the eno.vn Rent Index put a Phu Nhuan studio at {{vnd:5800000}}, a one-bedroom at {{vnd:7500000}} and a two-bedroom at {{vnd:9800000}}. Browse [Phu Nhuan rentals](/c/rentals/phu-nhuan)."
         },
         {
           "type": "h3",
@@ -348,7 +348,7 @@
         },
         {
           "type": "p",
-          "text": "Tan Binh surrounds Tan Son Nhat. Vietcetera calls it the country's busiest airport. One of the new wards here is even named Tân Sơn Nhất. Tan Binh is convenient if you fly often or work in the north-west of the city. On 21 December 2026 the eno.vn Rent Index put a Tan Binh studio at {{vnd:5000000}}, a one-bedroom at {{vnd:6800000}} and a two-bedroom at {{vnd:8700000}}. Browse [Tan Binh rentals](/c/rentals/tan-binh)."
+          "text": "Tan Binh surrounds Tan Son Nhat. Vietcetera calls it the country's busiest airport. One of the new wards here is even named Tân Sơn Nhất. Tan Binh is convenient if you fly often or work in the north-west of the city. On 1 January 2027 the eno.vn Rent Index put a Tan Binh studio at {{vnd:5000000}}, a one-bedroom at {{vnd:6800000}} and a two-bedroom at {{vnd:8700000}}. Browse [Tan Binh rentals](/c/rentals/tan-binh)."
         },
         {
           "type": "h3",
@@ -356,7 +356,7 @@
         },
         {
           "type": "p",
-          "text": "Go Vap is north of Phu Nhuan and Tan Binh. Vietnam Airlines describes it as a fast-growing area that mixes new development with traditional life. Of the 11 districts in the table, Go Vap had the lowest studio, one-bedroom and two-bedroom medians on 21 December 2026. That day the eno.vn Rent Index put a Go Vap studio at {{vnd:4200000}}, a one-bedroom at {{vnd:5800000}} and a two-bedroom at {{vnd:7000000}}. Browse [Go Vap rentals](/c/rentals/go-vap)."
+          "text": "Go Vap is north of Phu Nhuan and Tan Binh. Vietnam Airlines describes it as a fast-growing area that mixes new development with traditional life. Of the 11 districts in the table, Go Vap had the lowest studio, one-bedroom and two-bedroom medians on 1 January 2027. That day the eno.vn Rent Index put a Go Vap studio at {{vnd:4200000}}, a one-bedroom at {{vnd:5800000}} and a two-bedroom at {{vnd:7000000}}. Browse [Go Vap rentals](/c/rentals/go-vap)."
         },
         {
           "type": "h3",
@@ -364,7 +364,7 @@
         },
         {
           "type": "p",
-          "text": "Thu Duc City is the large eastern area formed in 2021 from Districts 2 and 9 and the old Thu Duc district. Vietnam Airlines presents it as a technology hub with international schools, modern apartment complexes and a strong foreign presence. Metro Line 1 runs through it to Suoi Tien. On 21 December 2026 the eno.vn Rent Index put a Thu Duc City studio at {{vnd:4300000}}, a one-bedroom at {{vnd:23700000}} and a two-bedroom at {{vnd:28000000}}. Those figures include District 2 listings. Browse [Thu Duc rentals](/c/rentals/thu-duc)."
+          "text": "Thu Duc City is the large eastern area formed in 2021 from Districts 2 and 9 and the old Thu Duc district. Vietnam Airlines presents it as a technology hub with international schools, modern apartment complexes and a strong foreign presence. Metro Line 1 runs through it to Suoi Tien. On 1 January 2027 the eno.vn Rent Index put a Thu Duc City studio at {{vnd:4300000}}, a one-bedroom at {{vnd:23700000}} and a two-bedroom at {{vnd:28000000}}. Those figures include District 2 listings. Browse [Thu Duc rentals](/c/rentals/thu-duc)."
         }
       ]
     },
@@ -374,11 +374,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "District 1 and District 3 are the easiest places to start. Everything is close, and Ben Thanh station is at the start of Metro Line 1. You pay for that, especially in District 1. On 21 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the median apartment asking rent at {{vnd:26000000}} in District 1 and {{vnd:7000000}} in District 3, against a citywide apartment median of {{vnd:5500000}}."
+          "text": "District 1 and District 3 are the easiest places to start. Everything is close, and Ben Thanh station is at the start of Metro Line 1. You pay for that, especially in District 1. On 1 January 2027 the [eno.vn Rent Index](/hcmc-rent-index) put the median apartment asking rent at {{vnd:26000000}} in District 1 and {{vnd:7000000}} in District 3, against a citywide apartment median of {{vnd:5500000}}."
         },
         {
           "type": "p",
-          "text": "District 1 is now four wards: Sài Gòn, Bến Thành, Tân Định and Cầu Ông Lãnh. It suits a first month, or anyone whose work and social life are in the centre. District 3 sits right beside it to the west and north, with Bàn Cờ, Xuân Hòa and Nhiêu Lộc wards. It is still central and usually a little quieter. On 21 December 2026 the index put its one-bedroom median well below District 1's (see the table above)."
+          "text": "District 1 is now four wards: Sài Gòn, Bến Thành, Tân Định and Cầu Ông Lãnh. It suits a first month, or anyone whose work and social life are in the centre. District 3 sits right beside it to the west and north, with Bàn Cờ, Xuân Hòa and Nhiêu Lộc wards. It is still central and usually a little quieter. On 1 January 2027 the index put its one-bedroom median well below District 1's (see the table above)."
         },
         {
           "type": "p",
@@ -392,11 +392,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Choose District 1 if you want the city centre on your doorstep. Choose District 2 (Thao Dien and An Phu, now part of Thu Duc) if you want newer apartment blocks across the river, with a metro link back to the centre. On 21 December 2026 District 2's median apartment asking rent in the [eno.vn Rent Index](/hcmc-rent-index) was higher than District 1's, but their one-bedroom medians were close. So the choice is mostly about location and daily routine."
+          "text": "Choose District 1 if you want the city centre on your doorstep. Choose District 2 (Thao Dien and An Phu, now part of Thu Duc) if you want newer apartment blocks across the river, with a metro link back to the centre. On 1 January 2027 District 2's median apartment asking rent in the [eno.vn Rent Index](/hcmc-rent-index) was higher than District 1's, but their one-bedroom medians were close. So the choice is mostly about location and daily routine."
         },
         {
           "type": "table",
-          "caption": "District 1 and District 2 compared. Rents: eno.vn Rent Index snapshot of 21 December 2026. Stations: Tuoi Tre News station list",
+          "caption": "District 1 and District 2 compared. Rents: eno.vn Rent Index snapshot of 1 January 2027. Stations: Tuoi Tre News station list",
           "headers": [
             "What you get",
             "District 1",
@@ -472,7 +472,7 @@
         },
         {
           "type": "table",
-          "caption": "Median apartment asking rent a month, eastern and southern areas, eno.vn Rent Index snapshot of 21 December 2026",
+          "caption": "Median apartment asking rent a month, eastern and southern areas, eno.vn Rent Index snapshot of 1 January 2027",
           "headers": [
             "Area in listings",
             "Median apartment asking rent"
@@ -500,7 +500,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Read a median for what it is",
-          "text": "On 21 December 2026 the District 2 median was above District 1's, and District 7's was the same as District 3's. That reflects which homes happened to be listed with each tag, not a fixed price order between areas. The index uses asking prices, not signed leases, and its page says negotiated rents are often lower. Compare homes of the same size and type, not district averages."
+          "text": "On 1 January 2027 the District 2 median was above District 1's, and District 7's was the same as District 3's. That reflects which homes happened to be listed with each tag, not a fixed price order between areas. The index uses asking prices, not signed leases, and its page says negotiated rents are often lower. Compare homes of the same size and type, not district averages."
         }
       ]
     },
@@ -514,7 +514,7 @@
         },
         {
           "type": "table",
-          "caption": "Median apartment asking rent a month, inner districts, eno.vn Rent Index snapshot of 21 December 2026",
+          "caption": "Median apartment asking rent a month, inner districts, eno.vn Rent Index snapshot of 1 January 2027",
           "headers": [
             "Area in listings",
             "Position",
@@ -560,7 +560,7 @@
         },
         {
           "type": "p",
-          "text": "On 21 December 2026 District 4's median was far above its neighbours'. As with District 2, that is the mix of listings talking: more than half of District 4's counted listings that day were one- and two-bedroom flats, not studios. District 5 is now Chợ Quán, An Đông and Chợ Lớn wards. District 4 is Vĩnh Hội, Khánh Hội and Xóm Chiếu."
+          "text": "On 1 January 2027 District 4's median was far above the others in this table. As with District 2, that is the mix of listings talking: more than half of District 4's counted listings that day were one- and two-bedroom flats, not studios. District 5 is now Chợ Quán, An Đông and Chợ Lớn wards. District 4 is Vĩnh Hội, Khánh Hội and Xóm Chiếu."
         },
         {
           "type": "p",
@@ -574,16 +574,16 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hoc Mon, the \"mon district\" people search for, is one of the former rural districts on the city's north-western edge. Cu Chi lies beyond it, Binh Chanh is to the south-west and Can Gio is on the coast to the south-east. Since 1 July 2025 these areas have mostly been communes (xã) rather than wards. They are far from the centre, and few of their apartments were listed on eno.vn on 21 December 2026. Living there suits you mainly if your work is out there too."
+          "text": "Hoc Mon, the \"mon district\" people search for, is one of the former rural districts on the city's north-western edge. Cu Chi lies beyond it, Binh Chanh is to the south-west and Can Gio is on the coast to the south-east. Since 1 July 2025 these areas have mostly been communes (xã) rather than wards. They are far from the centre, and few of their apartments were listed on eno.vn on 1 January 2027. Living there suits you mainly if your work is out there too."
         },
         {
           "type": "ul",
           "items": [
-            "**Hoc Mon:** now communes including Hóc Môn, Bà Điểm and Xuân Thới Sơn. On 21 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) had 20 apartment listings there, all studios, with a median of {{vnd:3000000}}. [Hoc Mon rentals](/c/rentals/hoc-mon).",
-            "**Binh Chanh:** now communes including Bình Chánh, Hưng Long and Bình Hưng. On 21 December 2026 the index had 16 apartment listings there, all studios, with a median of {{vnd:4500000}}. [Binh Chanh rentals](/c/rentals/binh-chanh).",
-            "**Nha Be:** south of District 7. Median apartment asking rent {{vnd:5700000}} on 21 December 2026. [Nha Be rentals](/c/rentals/nha-be).",
-            "**Cu Chi:** now seven communes, including Củ Chi, Tân An Hội and An Nhơn Tây. The index gave no figure on 21 December 2026.",
-            "**Can Gio:** coastal communes including Cần Giờ, and Thạnh An island, which Resolution 1685 left unchanged. The index gave no figure on 21 December 2026."
+            "**Hoc Mon:** now communes including Hóc Môn, Bà Điểm and Xuân Thới Sơn. On 1 January 2027 the [eno.vn Rent Index](/hcmc-rent-index) had 20 apartment listings there, all studios, with a median of {{vnd:3000000}}. [Hoc Mon rentals](/c/rentals/hoc-mon).",
+            "**Binh Chanh:** now communes including Bình Chánh, Hưng Long and Bình Hưng. On 1 January 2027 the index had 16 apartment listings there, all studios, with a median of {{vnd:4500000}}. [Binh Chanh rentals](/c/rentals/binh-chanh).",
+            "**Nha Be:** south of District 7. Median apartment asking rent {{vnd:5700000}} on 1 January 2027. [Nha Be rentals](/c/rentals/nha-be).",
+            "**Cu Chi:** now seven communes, including Củ Chi, Tân An Hội and An Nhơn Tây. The index gave no figure on 1 January 2027.",
+            "**Can Gio:** coastal communes including Cần Giờ, and Thạnh An island, which Resolution 1685 left unchanged. The index gave no figure on 1 January 2027."
           ]
         },
         {
@@ -659,7 +659,7 @@
     },
     {
       "q": "What is Hoc Mon district in Ho Chi Minh City?",
-      "a": "Hoc Mon is a former rural district on the north-western edge of Ho Chi Minh City, between the inner districts and Cu Chi. Since 1 July 2025 Hoc Mon has had no district government. Its area is split into communes, including Hóc Môn, Bà Điểm and Xuân Thới Sơn. Rental listings still say Hoc Mon. On 21 December 2026 the eno.vn Rent Index had 20 Hoc Mon apartment listings, all studios."
+      "a": "Hoc Mon is a former rural district on the north-western edge of Ho Chi Minh City, between the inner districts and Cu Chi. Since 1 July 2025 Hoc Mon has had no district government. Its area is split into communes, including Hóc Môn, Bà Điểm and Xuân Thới Sơn. Rental listings still say Hoc Mon. On 1 January 2027 the eno.vn Rent Index had 20 Hoc Mon apartment listings, all studios."
     },
     {
       "q": "I'm moving to Ho Chi Minh City for work. Which district is best for foreigners to live in?",
@@ -746,7 +746,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-21",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "a7b2beaf582dc0b5e23fb915db91ef1e57fca1e84b89a290ee98727539fa7739",

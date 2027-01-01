@@ -1,16 +1,17 @@
 {
   "slug": "cac-quan-tphcm-nen-thue-nha-o-dau",
   "title": "Các quận TP.HCM: người mới đến nên ở và thuê nhà ở đâu?",
-  "description": "Tên quận cũ ở TP.HCM nay là phường nào sau ngày 1/7/2025, cách đọc bản đồ thành phố, và giá thuê căn hộ từng khu theo eno.vn Rent Index ngày 23/11/2026.",
+  "description": "Tên quận cũ ở TP.HCM nay là phường nào sau ngày 1/7/2025, cách đọc bản đồ thành phố, và giá thuê căn hộ từng khu theo eno.vn Rent Index tháng 12/2026.",
   "h1": "Các quận TP.HCM: tên quận cũ nay là phường nào, và người mới đến nên ở hay thuê nhà ở đâu",
   "eyebrow": "Sống ở Sài Gòn",
-  "intro": "Từ ngày 1/7/2025, TP.HCM không còn quận, huyện; thành phố có 168 đơn vị cấp xã gồm 113 phường, 54 xã và đặc khu Côn Đảo. Dù vậy, tin cho thuê nhà và người dân vẫn dùng tên cũ như Quận 1, Quận 7 hay Thủ Đức. Bài này giải thích mỗi tên quận cũ nay ứng với phường nào, cách đọc bản đồ thành phố và giá thuê căn hộ từng khu theo eno.vn Rent Index ngày 23/11/2026.",
+  "intro": "Từ ngày 1/7/2025, TP.HCM không còn quận, huyện; thành phố có 168 đơn vị cấp xã gồm 113 phường, 54 xã và đặc khu Côn Đảo. Dù vậy, tin cho thuê nhà và người dân vẫn dùng tên cũ như Quận 1, Quận 7 hay Thủ Đức. Bài này giải thích mỗi tên quận cũ nay ứng với phường nào, cách đọc bản đồ thành phố và giá thuê căn hộ từng khu theo eno.vn Rent Index ngày 1/1/2027.",
   "keyPoints": [
     "Từ **1/7/2025**, TP.HCM chỉ còn hai cấp chính quyền: thành phố và **168 phường, xã, đặc khu** (Nghị quyết 1685/NQ-UBTVQH15). Tên quận cũ không còn giá trị hành chính nhưng vẫn được dùng trong tin cho thuê.",
     "Hợp đồng thuê và giấy tờ chính thức ghi **tên phường mới**. Ví dụ, Thảo Điền nay thuộc phường An Khánh. Quận 1 cũ nay là các phường Sài Gòn, Bến Thành, Tân Định và Cầu Ông Lãnh.",
-    "Theo eno.vn Rent Index ngày **23/11/2026**, giá chào thuê căn hộ trung vị là {{vnd:11000000}} ở Quận 1, {{vnd:8000000}} ở Quận 3, {{vnd:14000000}} ở Quận 7 và {{vnd:4900000}} ở Gò Vấp.",
-    "**Huyện Hóc Môn** cũ ở rìa tây bắc thành phố, nay chia thành các xã như Hóc Môn, Bà Điểm và Xuân Thới Sơn. Theo eno.vn Rent Index ngày 23/11/2026, giá chào thuê căn hộ ở đây thuộc nhóm thấp nhất.",
-    "Từ khi sáp nhập năm 2025, TP.HCM bao gồm cả **Bình Dương và Bà Rịa - Vũng Tàu** cũ. Vì vậy, một địa chỉ ghi \"TP. Hồ Chí Minh\" có thể nằm rất xa trung tâm."
+    "Theo eno.vn Rent Index ngày **1/1/2027**, giá chào thuê căn hộ trung vị là {{vnd:26000000}} ở Quận 1, {{vnd:7000000}} ở Quận 3, {{vnd:7000000}} ở Quận 7 và {{vnd:4400000}} ở Gò Vấp.",
+    "**Huyện Hóc Môn** cũ ở rìa tây bắc thành phố, nay chia thành các xã như Hóc Môn, Bà Điểm và Xuân Thới Sơn. Theo eno.vn Rent Index ngày 1/1/2027, giá chào thuê căn hộ ở đây thuộc nhóm thấp nhất.",
+    "Từ khi sáp nhập năm 2025, TP.HCM bao gồm cả **Bình Dương và Bà Rịa - Vũng Tàu** cũ. Vì vậy, một địa chỉ ghi \"TP. Hồ Chí Minh\" có thể nằm rất xa trung tâm.",
+    "Khoảng 80% căn hộ trong eno.vn Rent Index là tin của GoPlus, đối tác của eno.vn, được cập nhật lần cuối trên eno.vn vào ngày 16/12/2026 hoặc trước đó. Tin của các đối tác khác có từ tháng 11/2026 trở về trước. Một số căn có thể đã được thuê, nên hãy hỏi trước khi hẹn xem nhà."
   ],
   "sections": [
     {
@@ -114,7 +115,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Với người mới đến, Quận 1 và Quận 3 là nơi dễ bắt đầu nhất. Mọi thứ đều gần, và ga Bến Thành là đầu tuyến metro số 1. Đổi lại, giá thuê cao hơn. Theo eno.vn Rent Index ngày 23/11/2026, giá chào thuê căn hộ trung vị là {{vnd:11000000}} ở Quận 1 và {{vnd:8000000}} ở Quận 3. Mức trung vị chung cho căn hộ toàn thành phố cùng ngày là {{vnd:4600000}}."
+          "text": "Với người mới đến, Quận 1 và Quận 3 là nơi dễ bắt đầu nhất. Mọi thứ đều gần, và ga Bến Thành là đầu tuyến metro số 1. Đổi lại, giá thuê cao hơn. Theo eno.vn Rent Index ngày 1/1/2027, giá chào thuê căn hộ trung vị là {{vnd:26000000}} ở Quận 1 và {{vnd:7000000}} ở Quận 3. Mức trung vị chung cho căn hộ toàn thành phố cùng ngày là {{vnd:5500000}}."
         },
         {
           "type": "p",
@@ -122,7 +123,7 @@
         },
         {
           "type": "p",
-          "text": "Quận 3 nằm sát phía tây và phía bắc Quận 1, nay gồm các phường Bàn Cờ, Xuân Hòa và Nhiêu Lộc. Khu này vẫn ở trung tâm nhưng thường yên hơn. Theo eno.vn Rent Index ngày 23/11/2026, giá chào thuê ở Quận 3 cũng thấp hơn Quận 1 một bậc. Bạn có thể xem nhà theo tên quận cũ trong mục [nhà cho thuê](/c/rentals)."
+          "text": "Quận 3 nằm sát phía tây và phía bắc Quận 1, nay gồm các phường Bàn Cờ, Xuân Hòa và Nhiêu Lộc. Khu này vẫn ở trung tâm nhưng thường yên hơn. Theo eno.vn Rent Index ngày 1/1/2027, giá chào thuê ở Quận 3 cũng thấp hơn Quận 1 nhiều. Bạn có thể xem nhà theo tên quận cũ trong mục [nhà cho thuê](/c/rentals)."
         }
       ]
     },
@@ -152,7 +153,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê căn hộ trung vị mỗi tháng ở phía đông và phía nam, theo eno.vn Rent Index ngày 23/11/2026",
+          "caption": "Giá chào thuê căn hộ trung vị mỗi tháng ở phía đông và phía nam, theo eno.vn Rent Index ngày 1/1/2027",
           "headers": [
             "Khu trong tin đăng",
             "Giá chào thuê căn hộ trung vị"
@@ -160,11 +161,11 @@
           "rows": [
             [
               "Quận 2 (Thủ Đức)",
-              "{{vnd:34800000}}"
+              "{{vnd:33500000}}"
             ],
             [
               "Quận 7 (Phú Mỹ Hưng)",
-              "{{vnd:14000000}}"
+              "{{vnd:7000000}}"
             ],
             [
               "Quận 9 (Thủ Đức)",
@@ -172,7 +173,7 @@
             ],
             [
               "TP. Thủ Đức, mọi tin đăng",
-              "{{vnd:8000000}}"
+              "{{vnd:26000000}}"
             ]
           ]
         },
@@ -180,7 +181,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Đừng đọc giá trung vị như bảng giá",
-          "text": "Theo eno.vn Rent Index ngày 23/11/2026, giá trung vị ở Quận 2 cao hơn Quận 1 rất nhiều. Con số này phản ánh những căn tình cờ được đăng với tên Quận 2 vào thời điểm đó. Nó không có nghĩa là Thảo Điền đắt gấp ba trung tâm. Chỉ số dùng giá chào thuê chứ không phải giá trên hợp đồng đã ký, và trang chỉ số ghi rằng chủ nhà, môi giới thường đồng ý mức thấp hơn. Hãy so những căn cùng diện tích và cùng loại, đừng so giá trung bình giữa các quận."
+          "text": "Theo eno.vn Rent Index ngày 1/1/2027, giá trung vị ở Quận 2 cao hơn Quận 1. Con số này phản ánh những căn tình cờ được đăng với tên Quận 2 vào thời điểm đó. Nó không có nghĩa là Thảo Điền lúc nào cũng đắt hơn trung tâm. Chỉ số dùng giá chào thuê chứ không phải giá trên hợp đồng đã ký, và trang chỉ số ghi rằng chủ nhà, môi giới thường đồng ý mức thấp hơn. Hãy so những căn cùng diện tích và cùng loại, đừng so giá trung bình giữa các quận."
         }
       ]
     },
@@ -194,7 +195,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê căn hộ trung vị mỗi tháng ở các quận nội thành, theo eno.vn Rent Index ngày 23/11/2026",
+          "caption": "Giá chào thuê căn hộ trung vị mỗi tháng ở các quận nội thành, theo eno.vn Rent Index ngày 1/1/2027",
           "headers": [
             "Khu trong tin đăng",
             "Vị trí",
@@ -204,43 +205,43 @@
             [
               "Bình Thạnh",
               "Đông bắc Quận 1, ven sông",
-              "{{vnd:6300000}}"
+              "{{vnd:5700000}}"
             ],
             [
               "Phú Nhuận",
               "Giữa Quận 3 và sân bay",
-              "{{vnd:5500000}}"
+              "{{vnd:6500000}}"
             ],
             [
               "Tân Bình",
               "Quanh sân bay Tân Sơn Nhất",
-              "{{vnd:6000000}}"
+              "{{vnd:5800000}}"
             ],
             [
               "Gò Vấp",
               "Phía bắc Phú Nhuận và Tân Bình",
-              "{{vnd:4900000}}"
+              "{{vnd:4400000}}"
             ],
             [
               "Quận 10",
               "Phía tây Quận 3",
-              "{{vnd:7200000}}"
+              "{{vnd:6500000}}"
             ],
             [
               "Quận 5",
               "Phía tây, khu Chợ Lớn",
-              "{{vnd:6500000}}"
+              "{{vnd:8000000}}"
             ],
             [
               "Quận 4",
               "Phía nam Quận 1, bên kia kênh",
-              "{{vnd:20200000}}"
+              "{{vnd:20100000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Theo eno.vn Rent Index ngày 23/11/2026, giá trung vị ở Quận 4 cao hơn Quận 1. Cũng như Quận 2, đó là do cơ cấu tin đăng lúc ấy, không phải mặt bằng giá chung của Quận 4."
+          "text": "Theo eno.vn Rent Index ngày 1/1/2027, giá trung vị ở Quận 4 cao hơn nhiều so với các quận còn lại trong bảng. Cũng như Quận 2, đó là do cơ cấu tin đăng lúc ấy, không phải mặt bằng giá chung của Quận 4."
         },
         {
           "type": "p",
@@ -259,9 +260,9 @@
         {
           "type": "ul",
           "items": [
-            "**Hóc Môn:** nay gồm các xã như Hóc Môn, Bà Điểm, Xuân Thới Sơn. Theo eno.vn Rent Index ngày 23/11/2026, giá chào thuê căn hộ trung vị ở đây là {{vnd:3400000}}.",
-            "**Bình Chánh:** nay gồm các xã như Bình Chánh, Hưng Long, Bình Hưng. Theo eno.vn Rent Index ngày 23/11/2026, giá chào thuê căn hộ trung vị là {{vnd:3900000}}.",
-            "**Nhà Bè:** phía nam Quận 7. Theo eno.vn Rent Index ngày 23/11/2026, giá chào thuê căn hộ trung vị là {{vnd:3600000}}.",
+            "**Hóc Môn:** nay gồm các xã như Hóc Môn, Bà Điểm, Xuân Thới Sơn. Theo eno.vn Rent Index ngày 1/1/2027, giá chào thuê căn hộ trung vị ở đây là {{vnd:3000000}}.",
+            "**Bình Chánh:** nay gồm các xã như Bình Chánh, Hưng Long, Bình Hưng. Theo eno.vn Rent Index ngày 1/1/2027, giá chào thuê căn hộ trung vị là {{vnd:4500000}}.",
+            "**Nhà Bè:** phía nam Quận 7. Theo eno.vn Rent Index ngày 1/1/2027, giá chào thuê căn hộ trung vị là {{vnd:5700000}}.",
             "**Củ Chi:** nay gồm bảy xã mới: Củ Chi, Tân An Hội, Thái Mỹ, An Nhơn Tây, Nhuận Đức, Phú Hòa Đông và Bình Mỹ. Số tin đăng quá ít nên chỉ số không đưa ra con số.",
             "**Cần Giờ:** các xã ven biển như xã Cần Giờ, cùng xã đảo Thạnh An, nơi được Nghị quyết 1685 giữ nguyên. Số tin đăng quá ít nên chỉ số không đưa ra con số."
           ]
@@ -331,7 +332,7 @@
   "faqs": [
     {
       "q": "Huyện Hóc Môn ở đâu, giờ thuộc xã nào?",
-      "a": "Huyện Hóc Môn cũ nằm ở rìa tây bắc TP.HCM, giữa các quận nội thành và Củ Chi. Từ ngày 1/7/2025, Hóc Môn không còn chính quyền cấp huyện. Địa bàn cũ được chia thành các xã, trong đó có xã Hóc Môn, Bà Điểm và Xuân Thới Sơn. Tin cho thuê vẫn ghi \"Hóc Môn\". Theo eno.vn Rent Index ngày 23/11/2026, giá chào thuê căn hộ ở Hóc Môn thuộc nhóm thấp nhất thành phố."
+      "a": "Huyện Hóc Môn cũ nằm ở rìa tây bắc TP.HCM, giữa các quận nội thành và Củ Chi. Từ ngày 1/7/2025, Hóc Môn không còn chính quyền cấp huyện. Địa bàn cũ được chia thành các xã, trong đó có xã Hóc Môn, Bà Điểm và Xuân Thới Sơn. Tin cho thuê vẫn ghi \"Hóc Môn\". Theo eno.vn Rent Index ngày 1/1/2027, giá chào thuê căn hộ ở Hóc Môn thuộc nhóm thấp nhất thành phố."
     },
     {
       "q": "TP.HCM hiện có bao nhiêu quận?",
@@ -392,7 +393,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-24",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "a7b2beaf582dc0b5e23fb915db91ef1e57fca1e84b89a290ee98727539fa7739",

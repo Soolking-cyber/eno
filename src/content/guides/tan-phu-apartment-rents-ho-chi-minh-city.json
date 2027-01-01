@@ -1,16 +1,17 @@
 {
   "slug": "tan-phu-apartment-rents-ho-chi-minh-city",
   "title": "Tan Phu apartment rent: medians by type (December 2026)",
-  "description": "Tan Phu District apartment rents from the eno.vn Rent Index on 8 December 2026: the median, the middle half, studios, rent per m² and the city median.",
+  "description": "Tan Phu District apartment rents from the eno.vn Rent Index for December 2026: the median, the middle half, studios, rent per m² and the city median.",
   "h1": "Apartment rents in Tan Phu District, Ho Chi Minh City: median, studio and per m²",
   "eyebrow": "Rents by district",
-  "intro": "Apartment rent in Tan Phu is about 14% below the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 8 December 2026 (60 listings). Tan Phu studios had the same median as studios across the whole city. The eno.vn Rent Index is run by eno.vn, a classifieds marketplace. It takes the median asking rent of the homes listed on eno.vn, by district and type of home. The figures on this page are from 8 December 2026. The index recalculates them every day.",
+  "intro": "Apartment rent in Tan Phu is about 13% below the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 1 January 2027 (100 listings). Tan Phu studios had the same median as studios across the whole city. The eno.vn Rent Index is run by eno.vn, a classifieds marketplace. It takes the median asking rent of the homes listed on eno.vn, by district and type of home. The figures on this page are from 1 January 2027. The index recalculates them every day.",
   "keyPoints": [
-    "On 8 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) gave a median asking rent of {{vnd:4750000}} a month for a Tan Phu apartment. The middle half ran from {{vnd:3700000}} to {{vnd:5850000}}, from 60 listings.",
-    "On 8 December 2026 the Tan Phu studio median was {{vnd:4500000}} a month, from 46 listings. That was the same as the city-wide studio median on that day.",
-    "On 8 December 2026 Tan Phu apartments asked a median of {{vnd:220000}} per m² a month. The city median was {{vnd:250000}} per m².",
-    "On 8 December 2026 Tan Phu had too few 1-bedroom (7), 2-bedroom (5) and 3+ bedroom (0) listings for a figure. The index needs at least 10 listings.",
-    "These are asking prices on live eno.vn listings, not signed leases. For today's numbers, see [Tan Phu rentals](/c/rentals/tan-phu), where the medians are recalculated every day."
+    "On 1 January 2027 the [eno.vn Rent Index](/hcmc-rent-index) gave a median asking rent of {{vnd:4800000}} a month for a Tan Phu apartment. The middle half ran from {{vnd:4000000}} to {{vnd:5850000}}, from 100 listings.",
+    "On 1 January 2027 the Tan Phu studio median was {{vnd:4500000}} a month, from 83 listings. That was the same as the city-wide studio median on that day.",
+    "On 1 January 2027 Tan Phu apartments asked a median of {{vnd:217000}} per m² a month. The city median was {{vnd:257000}} per m².",
+    "On 1 January 2027 Tan Phu had too few 1-bedroom (5) and 3+ bedroom (0) listings for a figure, as the index needs at least 10. The 2-bedroom count was exactly 10, with a median of {{vnd:8150000}} a month.",
+    "These are asking prices on live eno.vn listings, not signed leases. For today's numbers, see [Tan Phu rentals](/c/rentals/tan-phu), where the medians are recalculated every day.",
+    "About 80% of the apartments in the eno.vn Rent Index come from GoPlus, an eno.vn partner, and were last updated on eno.vn on or before 16 December 2026. Listings from the other partners date from November 2026 or earlier. Some of these homes may already be rented, so ask before you plan a visit."
   ],
   "sections": [
     {
@@ -19,11 +20,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 8 December 2026 the median asking rent for an apartment in Tan Phu District was {{vnd:4750000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of asking rents ran from {{vnd:3700000}} to {{vnd:5850000}}. The median is the middle asking rent: half of the listings asked less and half asked more. The middle half is the range between the 25th and 75th percentiles. Studios made up most of the listings."
+          "text": "On 1 January 2027 the median asking rent for an apartment in Tan Phu District was {{vnd:4800000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of asking rents ran from {{vnd:4000000}} to {{vnd:5850000}}. The median is the middle asking rent: half of the listings asked less and half asked more. The middle half is the range between the 25th and 75th percentiles. Studios made up most of the listings."
         },
         {
           "type": "table",
-          "caption": "Tan Phu District apartment asking rents, eno.vn Rent Index snapshot of 8 December 2026: 60 apartment listings, of which 46 were studios. Source: the CSV file of the [eno.vn Rent Index](/hcmc-rent-index).",
+          "caption": "Tan Phu District apartment asking rents, eno.vn Rent Index snapshot of 1 January 2027: 100 apartment listings, of which 83 were studios. Source: the CSV file of the [eno.vn Rent Index](/hcmc-rent-index).",
           "headers": [
             "Type (listings)",
             "Tan Phu median a month",
@@ -33,30 +34,30 @@
           ],
           "rows": [
             [
-              "All apartments (60)",
-              "{{vnd:4750000}}",
-              "{{vnd:3700000-5850000}}",
-              "{{vnd:220000}}",
+              "All apartments (100)",
+              "{{vnd:4800000}}",
+              "{{vnd:4000000-5850000}}",
+              "{{vnd:217000}}",
               "{{vnd:5500000}}"
             ],
             [
-              "Studio (46)",
+              "Studio (83)",
               "{{vnd:4500000}}",
-              "{{vnd:3275000-5250000}}",
-              "{{vnd:218000}}",
+              "{{vnd:3900000-5500000}}",
+              "{{vnd:219000}}",
               "{{vnd:4500000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "On 8 December 2026 the [eno.vn Rent Index](/hcmc-rent-index) had 7 Tan Phu 1-bedroom listings, 5 2-bedroom listings and no 3+ bedroom listings. Each of those types is below the index's floor of 10 listings, so this page gives no figure for them. The per m² medians count only listings that stated a floor area: 57 of the 60 apartments and all 46 studios."
+          "text": "On 1 January 2027 the [eno.vn Rent Index](/hcmc-rent-index) had 5 Tan Phu 1-bedroom listings, 10 2-bedroom listings and no 3+ bedroom listings. The 1-bedroom and 3+ bedroom types are below the index's floor of 10 listings, so there is no figure for them. The 2-bedroom count just reached the floor: a median of {{vnd:8150000}} a month, with a middle half of {{vnd:6600000-12575000}}. Only 8 of those 10 listings stated a floor area, so there is no per m² figure for them. The per m² medians count only listings that stated a floor area: 86 of the 100 apartments and 74 of the 83 studios."
         },
         {
           "type": "callout",
           "tone": "note",
           "title": "Rounded figures on the index page",
-          "text": "The [eno.vn Rent Index page](/hcmc-rent-index) rounds rents to the nearest {{vnd:100000}}. On 8 December 2026 that page showed the Tan Phu apartment median as {{vnd:4800000}} and the middle half as {{vnd:3700000-5900000}}. This guide quotes the index's CSV file, which gives figures to the nearest {{vnd:1000}}."
+          "text": "The [eno.vn Rent Index page](/hcmc-rent-index) rounds rents to the nearest {{vnd:100000}}. For 1 January 2027, the Tan Phu apartment median is {{vnd:4800000}} and the middle half rounds to {{vnd:4000000-5900000}}. This guide quotes the index's CSV file, which gives figures to the nearest {{vnd:1000}}."
         }
       ]
     },
@@ -66,7 +67,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 8 December 2026 Tan Phu apartments were cheaper than the city as a whole, but studios cost the same. According to the [eno.vn Rent Index](/hcmc-rent-index), the city-wide median apartment asking rent was {{vnd:5500000}} a month, from 4,132 listings. The Tan Phu median of {{vnd:4750000}} was about 14% lower. Per m², Tan Phu was about 12% lower: {{vnd:220000}} against {{vnd:250000}}."
+          "text": "On 1 January 2027 Tan Phu apartments were cheaper than the city as a whole, but studios cost the same. According to the [eno.vn Rent Index](/hcmc-rent-index), the city-wide median apartment asking rent was {{vnd:5500000}} a month, from 5,127 listings. The Tan Phu median of {{vnd:4800000}} was about 13% lower. Per m², Tan Phu was about 16% lower: {{vnd:217000}} against {{vnd:257000}}."
         },
         {
           "type": "h3",
@@ -74,11 +75,11 @@
         },
         {
           "type": "p",
-          "text": "The mix of homes explains most of the gap. On 8 December 2026, 46 of the 60 Tan Phu apartment listings were studios, about 77%. Across the city, 2,750 of the 4,132 apartment listings were studios, about 67%. The city also had many large, expensive homes, so its middle half stretched to {{vnd:10285000}} at the top. In Tan Phu the top of the middle half was {{vnd:5850000}}."
+          "text": "The mix of homes explains most of the gap. On 1 January 2027, 83 of the 100 Tan Phu apartment listings were studios, about 83%. Across the city, 3,571 of the 5,127 apartment listings were studios, about 70%. The city also had many large, expensive homes, so its middle half stretched to {{vnd:8500000}} at the top. In Tan Phu the top of the middle half was {{vnd:5850000}}."
         },
         {
           "type": "table",
-          "caption": "Ho Chi Minh City apartment asking rents by type, eno.vn Rent Index snapshot of 8 December 2026. Source: the CSV file of the [eno.vn Rent Index](/hcmc-rent-index).",
+          "caption": "Ho Chi Minh City apartment asking rents by type, eno.vn Rent Index snapshot of 1 January 2027. Source: the CSV file of the [eno.vn Rent Index](/hcmc-rent-index).",
           "headers": [
             "Type",
             "Listings",
@@ -89,44 +90,44 @@
           "rows": [
             [
               "All apartments",
-              "4,132",
+              "5,127",
               "{{vnd:5500000}}",
-              "{{vnd:3900000-10285000}}",
-              "{{vnd:250000}}"
+              "{{vnd:4000000-8500000}}",
+              "{{vnd:257000}}"
             ],
             [
               "Studio",
-              "2,750",
+              "3,571",
               "{{vnd:4500000}}",
-              "{{vnd:3300000-5600000}}",
-              "{{vnd:233000}}"
+              "{{vnd:3600000-5700000}}",
+              "{{vnd:240000}}"
             ],
             [
               "1-bedroom",
-              "484",
-              "{{vnd:10400000}}",
-              "{{vnd:6500000-18950000}}",
+              "587",
+              "{{vnd:9500000}}",
+              "{{vnd:6500000-16695000}}",
               "{{vnd:310000}}"
             ],
             [
               "2-bedroom",
-              "578",
-              "{{vnd:23720000}}",
-              "{{vnd:12200000-33715000}}",
-              "{{vnd:302000}}"
+              "639",
+              "{{vnd:21920000}}",
+              "{{vnd:10500000-32245000}}",
+              "{{vnd:301000}}"
             ],
             [
               "3+ bedroom",
-              "271",
-              "{{vnd:54140000}}",
-              "{{vnd:38000000-79070000}}",
-              "{{vnd:417000}}"
+              "277",
+              "{{vnd:53000000}}",
+              "{{vnd:37640000-78640000}}",
+              "{{vnd:410000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The city-wide 1-bedroom, 2-bedroom and 3+ bedroom figures are not Tan Phu figures. City medians for those types include central districts with much higher rents, so a Tan Phu home of the same type may ask less. On 8 December 2026 Tan Phu did not have enough listings to say how much less. For rents district by district, see [rent prices in Ho Chi Minh City by district](/guides/rent-prices)."
+          "text": "The city-wide 1-bedroom, 2-bedroom and 3+ bedroom figures are not Tan Phu figures. City medians for those types include central districts with much higher rents. On 1 January 2027 the Tan Phu 2-bedroom median of {{vnd:8150000}}, from only 10 listings, was far below the city's {{vnd:21920000}}. Tan Phu did not have enough 1-bedroom or 3+ bedroom listings to compare those sizes. For rents district by district, see [rent prices in Ho Chi Minh City by district](/guides/rent-prices)."
         }
       ]
     },
@@ -136,7 +137,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 8 December 2026 a Tan Phu studio had a median asking rent of {{vnd:4500000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of studio asking rents ran from {{vnd:3275000}} to {{vnd:5250000}}. Studios asked a median of {{vnd:218000}} per m² a month. That is a little below the city studio median of {{vnd:233000}} per m² on the same day."
+          "text": "On 1 January 2027 a Tan Phu studio had a median asking rent of {{vnd:4500000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of studio asking rents ran from {{vnd:3900000}} to {{vnd:5500000}}. Studios asked a median of {{vnd:219000}} per m² a month. That is a little below the city studio median of {{vnd:240000}} per m² on the same day."
         },
         {
           "type": "h3",
@@ -144,7 +145,7 @@
         },
         {
           "type": "p",
-          "text": "No. On 8 December 2026 the index had 7 Tan Phu 1-bedroom listings, and a district figure needs at least 10. Seven asking prices are too few for a median you can rely on. For 1-bedroom asking prices, look at the 1-bedroom homes listed on [Tan Phu rentals](/c/rentals/tan-phu). Check them against the city 1-bedroom median in the table above. Keep in mind that the city figure includes central districts."
+          "text": "No. On 1 January 2027 the index had 5 Tan Phu 1-bedroom listings, and a district figure needs at least 10. Five asking prices are too few for a median you can rely on. For 1-bedroom asking prices, look at the 1-bedroom homes listed on [Tan Phu rentals](/c/rentals/tan-phu). Check them against the city 1-bedroom median in the table above. Keep in mind that the city figure includes central districts."
         },
         {
           "type": "h3",
@@ -152,7 +153,7 @@
         },
         {
           "type": "p",
-          "text": "The middle half shows the asking rents most listings fell between. On 8 December 2026 half of Tan Phu studio listings asked between {{vnd:3275000}} and {{vnd:5250000}} a month. A quarter asked less and a quarter asked more. A studio asking near the bottom of that range is cheap for Tan Phu on that day. Before you agree to it, check what the rent includes and the deposit terms. The guides on [renting an apartment as a foreigner](/renting-an-apartment-vietnam-foreigner) and [rental deposits](/rental-deposit-vietnam) cover those checks."
+          "text": "The middle half shows the asking rents most listings fell between. On 1 January 2027 half of Tan Phu studio listings asked between {{vnd:3900000}} and {{vnd:5500000}} a month. A quarter asked less and a quarter asked more. A studio asking near the bottom of that range is cheap for Tan Phu on that day. Before you agree to it, check what the rent includes and the deposit terms. The guides on [renting an apartment as a foreigner](/renting-an-apartment-vietnam-foreigner) and [rental deposits](/rental-deposit-vietnam) cover those checks."
         }
       ]
     },
@@ -178,7 +179,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Figures move from day to day",
-          "text": "Every figure on this page is from the snapshot of 8 December 2026. In a district with 60 listings, a few new or removed listings can move the median. For the current figures, see [Tan Phu rentals](/c/rentals/tan-phu), where the same medians are recalculated every day. The [Rent Index](/hcmc-rent-index) shows every district."
+          "text": "Every rent figure on this page is from the snapshot of 1 January 2027. In a district with 100 listings, a few new or removed listings can move the median. For the current figures, see [Tan Phu rentals](/c/rentals/tan-phu), where the same medians are recalculated every day. The [Rent Index](/hcmc-rent-index) shows every district."
         }
       ]
     },
@@ -188,7 +189,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Go to [Tan Phu rentals on eno.vn](/c/rentals/tan-phu). The page lists the Tan Phu homes currently for rent on eno.vn. It also shows the district's medians as of the day you open it. On 8 December 2026 the index counted 60 Tan Phu homes, all apartments."
+          "text": "Go to [Tan Phu rentals on eno.vn](/c/rentals/tan-phu). The page lists the Tan Phu homes currently for rent on eno.vn. It also shows the district's medians as of the day you open it. On 1 January 2027 the index counted 100 Tan Phu homes, all apartments."
         },
         {
           "type": "steps",
@@ -272,7 +273,7 @@
         {
           "type": "ul",
           "items": [
-            "Houses and rooms in Tan Phu: on 8 December 2026 the index had no listings of either type there. See [rentals](/c/rentals) for other areas.",
+            "Houses and rooms in Tan Phu: on 1 January 2027 the index had no listings of either type there. See [rentals](/c/rentals) for other areas.",
             "Signed rents, or what you can negotiate. The index records asking prices only.",
             "Rents in other districts: see [rent prices by district](/guides/rent-prices) and the [Rent Index](/hcmc-rent-index).",
             "A full monthly budget: see the [cost of living in Ho Chi Minh City](/teach-in-vietnam/cost-of-living-in-ho-chi-minh-city-for-teachers)."
@@ -284,23 +285,23 @@
   "faqs": [
     {
       "q": "What is the average apartment rent in Tan Phu?",
-      "a": "On 8 December 2026 the eno.vn Rent Index put the median asking rent for a Tan Phu District apartment about 14% below the Ho Chi Minh City median. The median came from 60 listings, most of them studios. The exact figures are in the table near the top of this page. The Tan Phu rentals page on eno.vn shows the same medians, recalculated every day."
+      "a": "On 1 January 2027 the eno.vn Rent Index put the median asking rent for a Tan Phu District apartment about 13% below the Ho Chi Minh City median. The median came from 100 listings, most of them studios. The exact figures are in the table near the top of this page. The Tan Phu rentals page on eno.vn shows the same medians, recalculated every day."
     },
     {
       "q": "How much is a studio apartment for rent in Tan Phu?",
-      "a": "On 8 December 2026 the median asking rent for a Tan Phu studio was the same as the median for studios across Ho Chi Minh City, according to the eno.vn Rent Index. The median came from 46 Tan Phu studio listings. This page gives the median and the middle half of asking rents. Asking prices are not signed rents, and they change daily."
+      "a": "On 1 January 2027 the median asking rent for a Tan Phu studio was the same as the median for studios across Ho Chi Minh City, according to the eno.vn Rent Index. The median came from 83 Tan Phu studio listings. This page gives the median and the middle half of asking rents. Asking prices are not signed rents, and they change daily."
     },
     {
       "q": "Is there a median rent for 1-bedroom apartments in Tan Phu?",
-      "a": "No. On 8 December 2026 the eno.vn Rent Index had only 7 Tan Phu 1-bedroom listings, 5 2-bedroom listings and no 3+ bedroom listings. The index gives a district figure only when a type has at least 10 listings. Look at the individual 1-bedroom listings on the Tan Phu rentals page on eno.vn, and compare them with the city-wide 1-bedroom median."
+      "a": "No. On 1 January 2027 the eno.vn Rent Index had only 5 Tan Phu 1-bedroom listings, 10 2-bedroom listings and no 3+ bedroom listings. The index gives a district figure only when a type has at least 10 listings, so only the 2-bedrooms reached that floor. Look at the individual 1-bedroom listings on the Tan Phu rentals page on eno.vn, and compare them with the city-wide 1-bedroom median."
     },
     {
       "q": "Is Tan Phu cheaper than the rest of Ho Chi Minh City for apartments?",
-      "a": "For apartments overall, yes, on 8 December 2026. The eno.vn Rent Index put the Tan Phu apartment median about 14% below the city median, and rent per m² about 12% lower. Tan Phu studios had the same median as studios citywide. Much of the gap came from Tan Phu's listings: about 77% were studios, against about 67% citywide."
+      "a": "For apartments overall, yes, on 1 January 2027. The eno.vn Rent Index put the Tan Phu apartment median about 13% below the city median, and rent per m² about 16% lower. Tan Phu studios had the same median as studios citywide. Much of the gap came from Tan Phu's listings: about 83% were studios, against about 70% citywide."
     },
     {
       "q": "I'm moving to Ho Chi Minh City on a modest budget. Is a studio in Tan Phu realistic?",
-      "a": "On 8 December 2026 Tan Phu had 46 studio listings on eno.vn, enough for the eno.vn Rent Index to give a median. Half of those studios asked within a fairly narrow middle range, shown in the table on this page. Studios were the most common apartment type listed in Tan Phu. Check today's listings and medians on the Tan Phu rentals page before you set a budget."
+      "a": "On 1 January 2027 Tan Phu had 83 studio listings on eno.vn, enough for the eno.vn Rent Index to give a median. Half of those studios asked within a fairly narrow middle range, shown in the table on this page. Studios were the most common apartment type listed in Tan Phu. Check today's listings and medians on the Tan Phu rentals page before you set a budget."
     },
     {
       "q": "Are the Rent Index figures what tenants actually pay in Tan Phu?",
@@ -338,7 +339,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-08",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "67362394250ebca29a7fc79968fd00fa637b22f1213f62b5e1781dde13f49c5b",

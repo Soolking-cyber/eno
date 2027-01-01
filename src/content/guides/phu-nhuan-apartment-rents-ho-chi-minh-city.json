@@ -1,16 +1,17 @@
 {
   "slug": "phu-nhuan-apartment-rents-ho-chi-minh-city",
   "title": "Phu Nhuan apartment rent: medians by type (Dec 2026)",
-  "description": "Phu Nhuan apartment asking rents from the eno.vn Rent Index on 9 December 2026: median, studio, 1- and 2-bedroom, per m², and how they compare with the city.",
+  "description": "Phu Nhuan apartment asking rents from the eno.vn Rent Index for December 2026: median, studio, 1- and 2-bedroom, per m², compared with the city.",
   "h1": "Apartment rent in Phu Nhuan, Ho Chi Minh City: median, studio to 2-bedroom and per m²",
   "eyebrow": "Rents by district",
-  "intro": "Apartment rent in Phu Nhuan is about 27% above the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 9 December 2026 (197 listings). Studios made up 145 of those listings and asked about 42% more than the city's studio median. One- and two-bedroom apartments in Phu Nhuan asked less than the city medians for those sizes. These are asking prices on eno.vn listings, not signed leases.",
+  "intro": "Apartment rent in Phu Nhuan is about 18% above the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 1 January 2027 (238 listings). Studios made up 176 of those listings and asked about 29% more than the city's studio median. One- and two-bedroom apartments in Phu Nhuan asked less than the city medians for those sizes. These are asking prices on eno.vn listings, not signed leases.",
   "keyPoints": [
-    "On 9 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index), the median asking rent for a Phu Nhuan apartment was {{vnd:7000000}} a month (197 listings), against {{vnd:5500000}} for the whole city (4,253 listings).",
-    "On 9 December 2026, Phu Nhuan's medians were {{vnd:6400000}} for a studio (145 listings), {{vnd:7500000}} for a one-bedroom (25) and {{vnd:9000000}} for a two-bedroom (25), according to the [eno.vn Rent Index](/hcmc-rent-index).",
-    "On 9 December 2026 the index had no Phu Nhuan apartment with three or more bedrooms, so it gives no figure for that size here.",
-    "On 9 December 2026, the median asking rent per square metre for a Phu Nhuan apartment was {{vnd:281000}} a month, against {{vnd:250000}} for the city, according to the [eno.vn Rent Index](/hcmc-rent-index).",
-    "The figures here are as of 9 December 2026. For today's medians, see [Phu Nhuan rentals](/c/rentals/phu-nhuan), where they are recalculated every day."
+    "On 1 January 2027, according to the [eno.vn Rent Index](/hcmc-rent-index), the median asking rent for a Phu Nhuan apartment was {{vnd:6500000}} a month (238 listings), against {{vnd:5500000}} for the whole city (5,127 listings).",
+    "On 1 January 2027, Phu Nhuan's medians were {{vnd:5800000}} for a studio (176 listings), {{vnd:7500000}} for a one-bedroom (36) and {{vnd:9800000}} for a two-bedroom (23), according to the [eno.vn Rent Index](/hcmc-rent-index).",
+    "On 1 January 2027 the index had only 1 Phu Nhuan apartment with three or more bedrooms, so it gives no figure for that size here.",
+    "On 1 January 2027, the median asking rent per square metre for a Phu Nhuan apartment was {{vnd:281000}} a month, against {{vnd:257000}} for the city, according to the [eno.vn Rent Index](/hcmc-rent-index).",
+    "The figures here are as of 1 January 2027. For today's medians, see [Phu Nhuan rentals](/c/rentals/phu-nhuan), where they are recalculated every day.",
+    "About 80% of the apartments in the eno.vn Rent Index come from GoPlus, an eno.vn partner, and were last updated on eno.vn on or before 16 December 2026. Listings from the other partners date from November 2026 or earlier. Some of these homes may already be rented, so ask before you plan a visit."
   ],
   "sections": [
     {
@@ -19,7 +20,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 9 December 2026, the median asking rent for an apartment in Phu Nhuan was **{{vnd:7000000}} a month**, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of the 197 listings asked between {{vnd:5500000}} and {{vnd:8200000}} a month."
+          "text": "On 1 January 2027, the median asking rent for an apartment in Phu Nhuan was **{{vnd:6500000}} a month**, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half of the 238 listings asked between {{vnd:5000000}} and {{vnd:8500000}} a month."
         },
         {
           "type": "p",
@@ -27,7 +28,7 @@
         },
         {
           "type": "table",
-          "caption": "Phu Nhuan apartment asking rents, eno.vn Rent Index snapshot of 9 December 2026: 197 apartments (145 studios, 25 one-bedroom, 25 two-bedroom). Apartments with 3 or more bedrooms: 0 listings, left out. Per m² figures use listings that gave a floor area (196 overall, 24 two-bedroom).",
+          "caption": "Phu Nhuan apartment asking rents, eno.vn Rent Index snapshot of 1 January 2027: 238 apartments (176 studios, 36 one-bedroom, 23 two-bedroom). Apartments with 3 or more bedrooms: 1 listing, left out. Per m² figures use listings that gave a floor area (222 overall, 20 two-bedroom).",
           "headers": [
             "Type",
             "Listings",
@@ -38,31 +39,31 @@
           "rows": [
             [
               "All apartments",
-              "197",
-              "{{vnd:7000000}}",
-              "{{vnd:5500000-8200000}}",
+              "238",
+              "{{vnd:6500000}}",
+              "{{vnd:5000000-8500000}}",
               "{{vnd:281000}}"
             ],
             [
               "Studio",
-              "145",
-              "{{vnd:6400000}}",
-              "{{vnd:5000000-7700000}}",
-              "{{vnd:300000}}"
+              "176",
+              "{{vnd:5800000}}",
+              "{{vnd:4675000-7050000}}",
+              "{{vnd:289000}}"
             ],
             [
               "1-bedroom",
-              "25",
+              "36",
               "{{vnd:7500000}}",
-              "{{vnd:6500000-9200000}}",
-              "{{vnd:250000}}"
+              "{{vnd:6800000-8800000}}",
+              "{{vnd:325000}}"
             ],
             [
               "2-bedroom",
-              "25",
-              "{{vnd:9000000}}",
-              "{{vnd:8500000-12000000}}",
-              "{{vnd:224000}}"
+              "23",
+              "{{vnd:9800000}}",
+              "{{vnd:8650000-13500000}}",
+              "{{vnd:223000}}"
             ]
           ]
         },
@@ -72,7 +73,7 @@
         },
         {
           "type": "p",
-          "text": "On 9 December 2026, a one-bedroom apartment in Phu Nhuan had a median asking rent of {{vnd:7500000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The figure comes from 25 listings, and half of them asked between {{vnd:6500000}} and {{vnd:9200000}}. The index counts studios in their own band, so a one-bedroom here is a flat with a separate bedroom."
+          "text": "On 1 January 2027, a one-bedroom apartment in Phu Nhuan had a median asking rent of {{vnd:7500000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The figure comes from 36 listings, and half of them asked between {{vnd:6800000}} and {{vnd:8800000}}. The index counts studios in their own band, so a one-bedroom here is a flat with a separate bedroom."
         },
         {
           "type": "h3",
@@ -80,7 +81,7 @@
         },
         {
           "type": "p",
-          "text": "On 9 December 2026 the index had no Phu Nhuan apartment with three or more bedrooms. The index publishes a median only when at least 10 listings are behind it, so a type with fewer listings shows a dash and its count. Across the whole city on the same day, the median for three or more bedrooms was {{vnd:54140000}} a month from 271 listings, according to the [eno.vn Rent Index](/hcmc-rent-index). Most of those listings were in other districts, so that figure says little about Phu Nhuan."
+          "text": "On 1 January 2027 the index had only 1 Phu Nhuan apartment with three or more bedrooms. The index publishes a median only when at least 10 listings are behind it, so a type with fewer listings shows a dash and its count. Across the whole city on the same day, the median for three or more bedrooms was {{vnd:53000000}} a month from 277 listings, according to the [eno.vn Rent Index](/hcmc-rent-index). Most of those listings were in other districts, so that figure says little about Phu Nhuan."
         }
       ]
     },
@@ -90,11 +91,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "For apartments as a whole, yes: on 9 December 2026 Phu Nhuan's median asking rent was about 27% above the city median, according to the [eno.vn Rent Index](/hcmc-rent-index). Size by size, the picture splits: Phu Nhuan studios asked more than the city's studios, while Phu Nhuan one- and two-bedroom flats asked less."
+          "text": "For apartments as a whole, yes: on 1 January 2027 Phu Nhuan's median asking rent was about 18% above the city median, according to the [eno.vn Rent Index](/hcmc-rent-index). Size by size, the picture splits: Phu Nhuan studios asked more than the city's studios, while Phu Nhuan one- and two-bedroom flats asked less."
         },
         {
           "type": "table",
-          "caption": "Phu Nhuan against Ho Chi Minh City, median asking rent a month, eno.vn Rent Index snapshot of 9 December 2026 (listings in brackets).",
+          "caption": "Phu Nhuan against Ho Chi Minh City, median asking rent a month, eno.vn Rent Index snapshot of 1 January 2027 (listings in brackets).",
           "headers": [
             "Type",
             "Phu Nhuan",
@@ -104,39 +105,39 @@
           "rows": [
             [
               "All apartments",
-              "{{vnd:7000000}} (197)",
-              "{{vnd:5500000}} (4,253)",
-              "about 27% higher"
+              "{{vnd:6500000}} (238)",
+              "{{vnd:5500000}} (5,127)",
+              "about 18% higher"
             ],
             [
               "Studio",
-              "{{vnd:6400000}} (145)",
-              "{{vnd:4500000}} (2,864)",
-              "about 42% higher"
+              "{{vnd:5800000}} (176)",
+              "{{vnd:4500000}} (3,571)",
+              "about 29% higher"
             ],
             [
               "1-bedroom",
-              "{{vnd:7500000}} (25)",
-              "{{vnd:10300000}} (487)",
-              "about 27% lower"
+              "{{vnd:7500000}} (36)",
+              "{{vnd:9500000}} (587)",
+              "about 21% lower"
             ],
             [
               "2-bedroom",
-              "{{vnd:9000000}} (25)",
-              "{{vnd:23105000}} (582)",
-              "about 61% lower"
+              "{{vnd:9800000}} (23)",
+              "{{vnd:21920000}} (639)",
+              "about 55% lower"
             ],
             [
               "Per m², all apartments",
               "{{vnd:281000}}",
-              "{{vnd:250000}}",
-              "about 12% higher"
+              "{{vnd:257000}}",
+              "about 9% higher"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The reason for the split is the mix of homes. The city's one- and two-bedroom medians include District 1, where on 9 December 2026 the index put a two-bedroom at {{vnd:36100000}} a month. Phu Nhuan's listings were mostly studios: 145 of 197, or about 74%. So Phu Nhuan's overall median mostly tells you what a studio costs there."
+          "text": "The reason for the split is the mix of homes. The city's one- and two-bedroom medians include District 1, where on 1 January 2027 the index put a two-bedroom at {{vnd:35550000}} a month. Phu Nhuan's listings were mostly studios: 176 of 238, or about 74%. So Phu Nhuan's overall median mostly tells you what a studio costs there."
         },
         {
           "type": "h3",
@@ -144,11 +145,11 @@
         },
         {
           "type": "p",
-          "text": "On 9 December 2026, Phu Nhuan's overall median sat above Binh Thanh, Tan Binh and Go Vap and below District 3, according to the [eno.vn Rent Index](/hcmc-rent-index). The table uses the old district names, which the index still uses."
+          "text": "On 1 January 2027, Phu Nhuan's overall median sat above Binh Thanh, Tan Binh and Go Vap and below District 3, according to the [eno.vn Rent Index](/hcmc-rent-index). The table uses the old district names, which the index still uses."
         },
         {
           "type": "table",
-          "caption": "Median asking rent a month by district, eno.vn Rent Index snapshot of 9 December 2026 (listings in brackets). A dash means fewer than 10 listings.",
+          "caption": "Median asking rent a month by district, eno.vn Rent Index snapshot of 1 January 2027 (listings in brackets). A dash means fewer than 10 listings.",
           "headers": [
             "District",
             "All apartments",
@@ -159,45 +160,45 @@
           "rows": [
             [
               "Phu Nhuan",
-              "{{vnd:7000000}} (197)",
-              "{{vnd:6400000}} (145)",
-              "{{vnd:7500000}} (25)",
-              "{{vnd:9000000}} (25)"
+              "{{vnd:6500000}} (238)",
+              "{{vnd:5800000}} (176)",
+              "{{vnd:7500000}} (36)",
+              "{{vnd:9800000}} (23)"
             ],
             [
               "Binh Thanh",
-              "{{vnd:5900000}} (753)",
-              "{{vnd:5500000}} (536)",
-              "{{vnd:10000000}} (121)",
-              "{{vnd:11200000}} (65)"
+              "{{vnd:5700000}} (1,007)",
+              "{{vnd:5400000}} (784)",
+              "{{vnd:9700000}} (107)",
+              "{{vnd:10400000}} (80)"
             ],
             [
               "Tan Binh",
-              "{{vnd:5600000}} (225)",
-              "{{vnd:4900000}} (155)",
-              "{{vnd:6800000}} (42)",
-              "{{vnd:8500000}} (23)"
+              "{{vnd:5800000}} (394)",
+              "{{vnd:5000000}} (271)",
+              "{{vnd:6800000}} (74)",
+              "{{vnd:8650000}} (42)"
             ],
             [
               "District 3",
-              "{{vnd:8200000}} (64)",
-              "{{vnd:6000000}} (37)",
-              "{{vnd:9690000}} (15)",
-              "– (7)"
+              "{{vnd:7000000}} (114)",
+              "{{vnd:5500000}} (75)",
+              "{{vnd:9000000}} (25)",
+              "– (9)"
             ],
             [
               "Go Vap",
-              "{{vnd:4400000}} (748)",
-              "{{vnd:4200000}} (663)",
-              "{{vnd:5750000}} (40)",
-              "{{vnd:7200000}} (39)"
+              "{{vnd:4400000}} (997)",
+              "{{vnd:4200000}} (891)",
+              "{{vnd:5800000}} (57)",
+              "{{vnd:7000000}} (45)"
             ],
             [
               "District 1",
-              "{{vnd:30470000}} (234)",
-              "{{vnd:5800000}} (47)",
-              "{{vnd:23000000}} (78)",
-              "{{vnd:36100000}} (53)"
+              "{{vnd:26000000}} (260)",
+              "{{vnd:5500000}} (72)",
+              "{{vnd:23000000}} (80)",
+              "{{vnd:35550000}} (54)"
             ]
           ]
         },
@@ -213,15 +214,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 9 December 2026, the median asking rent per square metre for a Phu Nhuan apartment was {{vnd:281000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The figure comes from the 196 listings that gave a floor area."
+          "text": "On 1 January 2027, the median asking rent per square metre for a Phu Nhuan apartment was {{vnd:281000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The figure comes from the 222 listings that gave a floor area."
         },
         {
           "type": "p",
-          "text": "In Phu Nhuan, a square metre cost less the bigger the flat. Studios asked a median {{vnd:300000}} per m², one-bedrooms {{vnd:250000}} and two-bedrooms {{vnd:224000}}. A small studio packs a kitchen and bathroom into fewer square metres, so each metre costs more."
+          "text": "In Phu Nhuan, one-bedrooms asked the most per square metre: a median {{vnd:325000}} per m², against {{vnd:289000}} for studios and {{vnd:223000}} for two-bedrooms."
         },
         {
           "type": "table",
-          "caption": "Median asking rent per m² a month, all apartments, eno.vn Rent Index snapshot of 9 December 2026 (listings with a floor area in brackets).",
+          "caption": "Median asking rent per m² a month, all apartments, eno.vn Rent Index snapshot of 1 January 2027 (listings with a floor area in brackets).",
           "headers": [
             "Area",
             "Median per m² a month"
@@ -229,31 +230,31 @@
           "rows": [
             [
               "District 1",
-              "{{vnd:451000}} (231)"
-            ],
-            [
-              "District 3",
-              "{{vnd:295000}} (63)"
+              "{{vnd:443000}} (243)"
             ],
             [
               "Phu Nhuan",
-              "{{vnd:281000}} (196)"
+              "{{vnd:281000}} (222)"
+            ],
+            [
+              "District 3",
+              "{{vnd:278000}} (90)"
             ],
             [
               "Binh Thanh",
-              "{{vnd:280000}} (749)"
+              "{{vnd:275000}} (986)"
             ],
             [
               "Ho Chi Minh City",
-              "{{vnd:250000}} (3,974)"
+              "{{vnd:257000}} (4,586)"
             ],
             [
               "Tan Binh",
-              "{{vnd:238000}} (162)"
+              "{{vnd:238000}} (291)"
             ],
             [
               "Go Vap",
-              "{{vnd:230000}} (733)"
+              "{{vnd:225000}} (954)"
             ]
           ]
         },
@@ -277,7 +278,7 @@
           "type": "ul",
           "items": [
             "**Asking prices, not leases.** No signed contract goes into the figures.",
-            "**Daily.** The medians are recalculated once a day, so the figures on this page are as of 9 December 2026 only.",
+            "**Daily.** The medians are recalculated once a day, so the figures on this page are as of 1 January 2027 only.",
             "**At least 10 listings.** A type with fewer than 10 listings shows a dash and its count, which is why Phu Nhuan has no three-bedroom figure here.",
             "**Middle half.** The range in the tables runs from the 25th to the 75th percentile: half of all asking prices fell inside it.",
             "**What is left out.** Offices, vehicle hire and nightly stays are excluded, and a monthly price must fall between {{vnd:1000000}} and {{vnd:500000000}} to count.",
@@ -288,7 +289,7 @@
           "type": "callout",
           "tone": "note",
           "title": "Older figures are not comparable",
-          "text": "The 9 December 2026 snapshot was made under the index's rules version 5. The [index page](/hcmc-rent-index) says its figures are not comparable with snapshots made under earlier rules, or with snapshots from before the source changes of October and November 2026. Listing counts also move from day to day."
+          "text": "The 1 January 2027 snapshot was made under the index's rules version 5. The [index page](/hcmc-rent-index) says its figures are not comparable with snapshots made under earlier rules, or with snapshots from before the source changes of October and November 2026. Listing counts also move from day to day."
         },
         {
           "type": "p",
@@ -345,7 +346,7 @@
           "items": [
             {
               "title": "Check today's medians",
-              "text": "Open [Phu Nhuan rentals](/c/rentals/phu-nhuan) and note the median for the size you want. The figures on this page are as of 9 December 2026 and will have moved."
+              "text": "Open [Phu Nhuan rentals](/c/rentals/phu-nhuan) and note the median for the size you want. The figures on this page are as of 1 January 2027 and will have moved."
             },
             {
               "title": "Look at other districts",
@@ -374,7 +375,7 @@
         {
           "type": "ul",
           "items": [
-            "**Houses and rooms in Phu Nhuan.** On 9 December 2026 the index had no Phu Nhuan houses or rooms, so it gave no figure for them. For houses, see [house for rent in Vietnam](/guides/house-or-villa-for-rent-in-vietnam).",
+            "**Houses and rooms in Phu Nhuan.** On 1 January 2027 the index had no Phu Nhuan houses or rooms, so it gave no figure for them. For houses, see [house for rent in Vietnam](/guides/house-or-villa-for-rent-in-vietnam).",
             "**Signed rents.** The index measures asking prices only. What a landlord will accept after negotiation is not published anywhere this guide could check.",
             "**Bills and running costs.** Electricity, water and management fees come on top of rent; see [electricity prices for renters](/guides/electricity-tiers-rented-home-vietnam).",
             "**Choosing a district to live in.** For that, see [where to live in Ho Chi Minh City](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
@@ -386,27 +387,27 @@
   "faqs": [
     {
       "q": "What is the average apartment rent in Phu Nhuan?",
-      "a": "The median asking rent for an apartment in Phu Nhuan was about 27% above the Ho Chi Minh City median on 9 December 2026, according to the eno.vn Rent Index, which counted 197 Phu Nhuan apartments that day. The median is the middle asking price on live eno.vn listings, not a signed rent. The exact figures, the middle half and the price per square metre are in the tables on this page."
+      "a": "The median asking rent for an apartment in Phu Nhuan was about 18% above the Ho Chi Minh City median on 1 January 2027, according to the eno.vn Rent Index, which counted 238 Phu Nhuan apartments that day. The median is the middle asking price on live eno.vn listings, not a signed rent. The exact figures, the middle half and the price per square metre are in the tables on this page."
     },
     {
       "q": "How much is a 1 bedroom apartment in Phu Nhuan?",
-      "a": "A one-bedroom apartment in Phu Nhuan had a median asking rent about 27% below the city-wide one-bedroom median on 9 December 2026, according to the eno.vn Rent Index, from 25 listings. The city median is pulled up by District 1 and other expensive areas. The index counts studios separately, so a one-bedroom here means a flat with a separate bedroom. The figure in đồng is in the table above."
+      "a": "A one-bedroom apartment in Phu Nhuan had a median asking rent about 21% below the city-wide one-bedroom median on 1 January 2027, according to the eno.vn Rent Index, from 36 listings. The city median is pulled up by District 1 and other expensive areas. The index counts studios separately, so a one-bedroom here means a flat with a separate bedroom. The figure in đồng is in the table above."
     },
     {
       "q": "Is Phu Nhuan cheaper than Binh Thanh to rent?",
-      "a": "Phu Nhuan rent compared with Binh Thanh depends on the size of the flat. On 9 December 2026, according to the eno.vn Rent Index, Phu Nhuan studios had a higher median asking rent than Binh Thanh studios. Phu Nhuan one-bedroom and two-bedroom apartments had lower medians than Binh Thanh's. Per square metre, the two districts were almost level that day."
+      "a": "Phu Nhuan rent compared with Binh Thanh depends on the size of the flat. On 1 January 2027, according to the eno.vn Rent Index, Phu Nhuan studios had a higher median asking rent than Binh Thanh studios. Phu Nhuan one-bedroom and two-bedroom apartments had lower medians than Binh Thanh's. Per square metre, the two districts were almost level that day."
     },
     {
       "q": "I'm moving to Saigon next month and want a studio in Phu Nhuan. What should I expect to pay?",
-      "a": "A studio in Phu Nhuan had a median asking rent about 42% above the Ho Chi Minh City studio median on 9 December 2026, according to the eno.vn Rent Index. Studios were 145 of the 197 Phu Nhuan apartments listed that day. Half of those studios asked within the middle-half range shown in the table above. Asking prices are often negotiated down before signing."
+      "a": "A studio in Phu Nhuan had a median asking rent about 29% above the Ho Chi Minh City studio median on 1 January 2027, according to the eno.vn Rent Index. Studios were 176 of the 238 Phu Nhuan apartments listed that day. Half of those studios asked within the middle-half range shown in the table above. Asking prices are often negotiated down before signing."
     },
     {
       "q": "I found a 2-bedroom in Phu Nhuan priced above the median. How can I tell if the rent is fair?",
-      "a": "To judge a Phu Nhuan two-bedroom, compare its asking rent with the middle half in the eno.vn Rent Index table. On 9 December 2026, half of the 25 Phu Nhuan two-bedroom listings asked within that range. Then divide the rent by the floor area and compare the result with the two-bedroom median per square metre. A higher price can be fair for a newer building or a serviced flat."
+      "a": "To judge a Phu Nhuan two-bedroom, compare its asking rent with the middle half in the eno.vn Rent Index table. On 1 January 2027, half of the 23 Phu Nhuan two-bedroom listings asked within that range. Then divide the rent by the floor area and compare the result with the two-bedroom median per square metre. A higher price can be fair for a newer building or a serviced flat."
     },
     {
       "q": "Where can I see today's apartment rent figures for Phu Nhuan?",
-      "a": "Today's Phu Nhuan apartment rent figures are on the Phu Nhuan rentals page on eno.vn, which shows the studio, one-bedroom and two-bedroom medians recalculated every day, above the listings. This guide quotes the eno.vn Rent Index as it stood on 9 December 2026, so its figures will drift. The Ho Chi Minh City Rent Index page on eno.vn shows every district side by side."
+      "a": "Today's Phu Nhuan apartment rent figures are on the Phu Nhuan rentals page on eno.vn, which shows the studio, one-bedroom and two-bedroom medians recalculated every day, above the listings. This guide quotes the eno.vn Rent Index as it stood on 1 January 2027, so its figures will drift. The Ho Chi Minh City Rent Index page on eno.vn shows every district side by side."
     },
     {
       "q": "What wards are in Phu Nhuan now?",
@@ -415,7 +416,7 @@
   ],
   "sources": [
     {
-      "title": "HCMC Rent Index data (CSV), snapshot of 9 December 2026",
+      "title": "HCMC Rent Index data (CSV), snapshot of 1 January 2027",
       "publisher": "eno.vn",
       "url": "https://eno.vn/hcmc-rent-index.csv"
     },
@@ -440,7 +441,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-09",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "d38daf6617cc666f088b79fb3532ab7a099dd676606b22207df1db98da7ec9a4",

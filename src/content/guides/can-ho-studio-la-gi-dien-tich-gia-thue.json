@@ -4,13 +4,14 @@
   "description": "Căn hộ studio gồm một phòng chính và phòng tắm riêng. Diện tích phổ biến, chuẩn tối thiểu 25 m² tại Việt Nam và giá thuê studio ở TP.HCM theo quận.",
   "h1": "Căn hộ studio là gì, diện tích bao nhiêu và giá thuê ở TP.HCM là bao nhiêu?",
   "eyebrow": "Thuê nhà ở",
-  "intro": "Căn hộ studio là nơi ở khép kín, trong đó một phòng chính dùng để sinh hoạt, ngủ và nấu ăn, cùng với phòng tắm riêng. Wikipedia ghi diện tích thường gặp là từ 20 đến 40 m² ở Úc và Áo. Tại Việt Nam, tiêu chuẩn quốc gia cho nhà chung cư quy định diện tích sử dụng tối thiểu là 25 m² cho mỗi căn hộ. Ngày 9 tháng 12 năm 2026, Chỉ số Giá thuê eno.vn ghi nhận giá thuê trung vị của studio ở TP.HCM chưa đến một nửa giá trung vị của căn hộ một phòng ngủ.",
+  "intro": "Căn hộ studio là nơi ở khép kín, trong đó một phòng chính dùng để sinh hoạt, ngủ và nấu ăn, cùng với phòng tắm riêng. Wikipedia ghi diện tích thường gặp là từ 20 đến 40 m² ở Úc và Áo. Tại Việt Nam, tiêu chuẩn quốc gia cho nhà chung cư quy định diện tích sử dụng tối thiểu là 25 m² cho mỗi căn hộ. Ngày 1 tháng 1 năm 2027, Chỉ số Giá thuê eno.vn ghi nhận giá thuê trung vị của studio ở TP.HCM chưa đến một nửa giá trung vị của căn hộ một phòng ngủ.",
   "keyPoints": [
     "Một **căn hộ studio** có một phòng chính để sinh hoạt, ngủ và nấu ăn. Phòng tắm tách riêng. Nếu phòng tắm dùng chung, tên tiếng Anh là **bedsit**.",
     "\"Studio flat\" là tên tiếng Anh (Anh) của cùng loại hình này. Ở Mỹ, nó còn được gọi là **efficiency apartment**, còn ở Canada là **bachelor apartment**.",
     "Tiêu chuẩn nhà chung cư của Việt Nam, QCVN 04:2021/BXD, yêu cầu diện tích sử dụng tối thiểu 25 m², một phòng và một phòng tắm cho mỗi căn hộ, theo [tóm tắt của ACC Group](https://accgroup.vn/quy-chuan-ky-thuat-quoc-gia-qcvn-042021-bxd-ve-nha-chung-cu).",
-    "Ngày 9 tháng 12 năm 2026, [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) ghi nhận giá thuê rao trung vị của một studio ở TP.HCM là {{vnd:4500000}} mỗi tháng. Căn hộ một phòng ngủ có giá trung vị là {{vnd:10300000}}.",
-    "Ngày 9 tháng 12 năm 2026, giá trung vị studio theo quận dao động từ {{vnd:2700000}} ở Bình Tân đến {{vnd:6400000}} ở Phú Nhuận. Đây là giá rao, không phải giá thuê đã ký."
+    "Ngày 1 tháng 1 năm 2027, [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) ghi nhận giá thuê rao trung vị của một studio ở TP.HCM là {{vnd:4500000}} mỗi tháng. Căn hộ một phòng ngủ có giá trung vị là {{vnd:9500000}}.",
+    "Ngày 1 tháng 1 năm 2027, giá trung vị studio ở các quận trong bảng bên dưới dao động từ {{vnd:3600000}} ở Bình Tân đến {{vnd:6400000}} ở Quận 5. Đây là giá rao, không phải giá thuê đã ký.",
+    "Khoảng 80% căn hộ trong eno.vn Rent Index là tin của GoPlus, đối tác của eno.vn, được cập nhật lần cuối trên eno.vn vào ngày 16/12/2026 hoặc trước đó. Tin của các đối tác khác có từ tháng 11/2026 trở về trước. Một số căn có thể đã được thuê, nên hãy hỏi trước khi hẹn xem nhà."
   ],
   "sections": [
     {
@@ -187,7 +188,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ngày 9 tháng 12 năm 2026, [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) ghi nhận giá thuê rao trung vị của studio ở TP.HCM là {{vnd:4500000}} mỗi tháng. Cùng ngày, giá trung vị của căn một phòng ngủ là {{vnd:10300000}} mỗi tháng. Cả hai đều là giá rao từ tin đăng, không phải giá thuê mà người ta thực sự đã ký."
+          "text": "Ngày 1 tháng 1 năm 2027, [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) ghi nhận giá thuê rao trung vị của studio ở TP.HCM là {{vnd:4500000}} mỗi tháng. Cùng ngày, giá trung vị của căn một phòng ngủ là {{vnd:9500000}} mỗi tháng. Cả hai đều là giá rao từ tin đăng, không phải giá thuê mà người ta thực sự đã ký."
         },
         {
           "type": "p",
@@ -195,7 +196,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá thuê rao trung vị mỗi tháng theo quận, studio và một phòng ngủ, từ [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) bản chụp ngày 9 tháng 12 năm 2026. Dấu gạch ngang nghĩa là có ít hơn 10 tin đăng.",
+          "caption": "Giá thuê rao trung vị mỗi tháng theo quận, studio và một phòng ngủ, từ [Chỉ số Giá thuê eno.vn](/hcmc-rent-index) bản chụp ngày 1 tháng 1 năm 2027. Dấu gạch ngang nghĩa là có ít hơn 10 tin đăng.",
           "headers": [
             "Quận (tên cũ)",
             "Studio",
@@ -204,18 +205,18 @@
           "rows": [
             [
               "Quận 1",
-              "{{vnd:5800000}}",
+              "{{vnd:5500000}}",
               "{{vnd:23000000}}"
             ],
             [
               "Quận 3",
-              "{{vnd:6000000}}",
-              "{{vnd:9700000}}"
+              "{{vnd:5500000}}",
+              "{{vnd:9000000}}"
             ],
             [
               "Quận 5",
-              "{{vnd:5200000}}",
-              "{{vnd:9800000}}"
+              "{{vnd:6400000}}",
+              "{{vnd:8700000}}"
             ],
             [
               "Quận 7 (Phú Mỹ Hưng)",
@@ -224,22 +225,22 @@
             ],
             [
               "Quận 10",
-              "{{vnd:6000000}}",
-              "{{vnd:8900000}}"
+              "{{vnd:6100000}}",
+              "{{vnd:8700000}}"
             ],
             [
               "Bình Thạnh",
-              "{{vnd:5500000}}",
-              "{{vnd:10000000}}"
+              "{{vnd:5400000}}",
+              "{{vnd:9700000}}"
             ],
             [
               "Phú Nhuận",
-              "{{vnd:6400000}}",
+              "{{vnd:5800000}}",
               "{{vnd:7500000}}"
             ],
             [
               "Tân Bình",
-              "{{vnd:4900000}}",
+              "{{vnd:5000000}}",
               "{{vnd:6800000}}"
             ],
             [
@@ -250,7 +251,7 @@
             [
               "TP. Thủ Đức",
               "{{vnd:4300000}}",
-              "{{vnd:24400000}}"
+              "{{vnd:23700000}}"
             ],
             [
               "Quận 12",
@@ -259,14 +260,14 @@
             ],
             [
               "Bình Tân",
-              "{{vnd:2700000}}",
+              "{{vnd:3600000}}",
               "—"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Trong các quận của bảng này, Phú Nhuận có giá trung vị studio cao nhất và Bình Tân thấp nhất vào ngày 9 tháng 12 năm 2026, theo Chỉ số Giá thuê eno.vn. Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới thay cho quận. Tin đăng và chỉ số vẫn dùng tên quận cũ như hiển thị ở đây."
+          "text": "Trong các quận của bảng này, Quận 5 có giá trung vị studio cao nhất và Bình Tân thấp nhất vào ngày 1 tháng 1 năm 2027, theo Chỉ số Giá thuê eno.vn. Từ tháng 7 năm 2025, địa chỉ chính thức dùng tên phường mới thay cho quận. Tin đăng và chỉ số vẫn dùng tên quận cũ như hiển thị ở đây."
         },
         {
           "type": "h3",
@@ -274,7 +275,7 @@
         },
         {
           "type": "p",
-          "text": "Ngày 9 tháng 12 năm 2026, giá trung vị căn một phòng ngủ ở TP.HCM cao hơn gấp đôi studio, theo Chỉ số Giá thuê eno.vn. Chênh lệch phụ thuộc nhiều vào khu vực. Ở Tân Bình và Phú Nhuận, giá trung vị căn một phòng ngủ gần bằng studio. Ở Quận 1 và TP. Thủ Đức, nó cao gấp vài lần. Với nhà lớn hơn và nhiều quận hơn, xem [giá thuê theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan) và [chỉ số đầy đủ](/hcmc-rent-index)."
+          "text": "Ngày 1 tháng 1 năm 2027, giá trung vị căn một phòng ngủ ở TP.HCM cao hơn gấp đôi studio, theo Chỉ số Giá thuê eno.vn. Chênh lệch phụ thuộc nhiều vào khu vực. Ở Tân Bình và Phú Nhuận, giá trung vị căn một phòng ngủ cao hơn studio khoảng một phần ba. Ở Quận 1 và TP. Thủ Đức, nó cao gấp vài lần. Với nhà lớn hơn và nhiều quận hơn, xem [giá thuê theo quận](/huong-dan/gia-thue-nha-tphcm-theo-quan) và [chỉ số đầy đủ](/hcmc-rent-index)."
         },
         {
           "type": "callout",
@@ -289,7 +290,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Nhược điểm chính là mọi thứ diễn ra trong một phòng. Bạn ngủ ở chỗ nấu ăn, ăn uống và làm việc, và không có chỗ nào để đóng cửa ngăn phần còn lại của nhà. Lợi thế chính là chi phí: ngày 9 tháng 12 năm 2026, giá trung vị studio ở TP.HCM chưa đến một nửa giá trung vị căn một phòng ngủ, theo [Chỉ số Giá thuê eno.vn](/hcmc-rent-index)."
+          "text": "Nhược điểm chính là mọi thứ diễn ra trong một phòng. Bạn ngủ ở chỗ nấu ăn, ăn uống và làm việc, và không có chỗ nào để đóng cửa ngăn phần còn lại của nhà. Lợi thế chính là chi phí: ngày 1 tháng 1 năm 2027, giá trung vị studio ở TP.HCM chưa đến một nửa giá trung vị căn một phòng ngủ, theo [Chỉ số Giá thuê eno.vn](/hcmc-rent-index)."
         },
         {
           "type": "table",
@@ -404,7 +405,7 @@
     },
     {
       "q": "Chi phí trung bình của căn hộ studio ở TP.HCM là bao nhiêu?",
-      "a": "Ngày 9 tháng 12 năm 2026, Chỉ số Giá thuê eno.vn ghi nhận giá thuê rao trung vị của studio ở TP.HCM chưa đến một nửa giá trung vị căn một phòng ngủ. Trong số các quận có đủ tin đăng, Bình Tân có giá trung vị studio thấp nhất và Phú Nhuận cao nhất. Số liệu theo quận nằm trong bảng chi phí ở trên. Đây là giá rao, không phải giá thuê đã ký, và hóa đơn còn tính thêm."
+      "a": "Ngày 1 tháng 1 năm 2027, Chỉ số Giá thuê eno.vn ghi nhận giá thuê rao trung vị của studio ở TP.HCM chưa đến một nửa giá trung vị căn một phòng ngủ. Trong số các quận ở bảng chi phí phía trên, Bình Tân có giá trung vị studio thấp nhất và Quận 5 cao nhất. Đây là giá rao, không phải giá thuê đã ký, và hóa đơn còn tính thêm."
     },
     {
       "q": "Studio khác gì với flat?",
@@ -420,7 +421,7 @@
     },
     {
       "q": "Tôi chuyển đến TP.HCM một mình để dạy học. Căn hộ studio có đủ cho tôi không?",
-      "a": "Căn hộ studio ở TP.HCM hợp với một người hay đi vắng phần lớn thời gian trong ngày và muốn tiền thuê thấp hơn. Ngày 9 tháng 12 năm 2026, Chỉ số Giá thuê eno.vn ghi nhận giá trung vị studio chưa đến một nửa căn một phòng ngủ. Nếu bạn dự định dạy tại nhà, làm việc trực tuyến vào buổi tối, hoặc thường có bạn đời ở lại, căn một phòng ngủ sẽ có cửa ngăn giữa nơi làm việc và nơi ngủ."
+      "a": "Căn hộ studio ở TP.HCM hợp với một người hay đi vắng phần lớn thời gian trong ngày và muốn tiền thuê thấp hơn. Ngày 1 tháng 1 năm 2027, Chỉ số Giá thuê eno.vn ghi nhận giá trung vị studio chưa đến một nửa căn một phòng ngủ. Nếu bạn dự định dạy tại nhà, làm việc trực tuyến vào buổi tối, hoặc thường có bạn đời ở lại, căn một phòng ngủ sẽ có cửa ngăn giữa nơi làm việc và nơi ngủ."
     },
     {
       "q": "Tôi đang xem căn hộ ở Đà Nẵng. Giá studio ở đó có giống Sài Gòn không?",
@@ -428,7 +429,7 @@
     },
     {
       "q": "Sống trong căn hộ studio có những nhược điểm gì?",
-      "a": "Nhược điểm chính của căn hộ studio là bạn ngủ, nấu ăn, ăn uống và làm việc trong cùng một phòng, và có ít chỗ lưu trữ. Mùi nấu ăn lan tới giường và quần áo, còn khách không có không gian riêng. Lợi thế chính là tiền thuê thấp hơn: ở TP.HCM ngày 9 tháng 12 năm 2026, giá trung vị studio chưa đến một nửa căn một phòng ngủ, theo Chỉ số Giá thuê eno.vn."
+      "a": "Nhược điểm chính của căn hộ studio là bạn ngủ, nấu ăn, ăn uống và làm việc trong cùng một phòng, và có ít chỗ lưu trữ. Mùi nấu ăn lan tới giường và quần áo, còn khách không có không gian riêng. Lợi thế chính là tiền thuê thấp hơn: ở TP.HCM ngày 1 tháng 1 năm 2027, giá trung vị studio chưa đến một nửa căn một phòng ngủ, theo Chỉ số Giá thuê eno.vn."
     }
   ],
   "sources": [
@@ -464,7 +465,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-09",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "75de9d6f8068d64487897752ee9e778c5fc7689bfb8a09250d392a274b5c8778",

@@ -1,16 +1,17 @@
 {
   "slug": "gia-thue-can-ho-go-vap-tphcm",
   "title": "Giá thuê căn hộ Gò Vấp: trung vị theo cỡ căn (12/2026)",
-  "description": "Giá thuê căn hộ Gò Vấp theo eno.vn Rent Index ngày 23 tháng 12 năm 2026: trung vị studio, 1 và 2 phòng ngủ, giá mỗi m², các quận lân cận và chung cư cụ thể.",
+  "description": "Giá thuê căn hộ Gò Vấp theo eno.vn Rent Index tháng 12/2026: trung vị studio, 1 và 2 phòng ngủ, giá mỗi m², các quận lân cận và chung cư cụ thể.",
   "h1": "Giá thuê căn hộ Gò Vấp: giá trung vị theo cỡ căn và theo m²",
   "eyebrow": "Dữ liệu giá thuê",
-  "intro": "Giá thuê căn hộ Gò Vấp có trung vị thấp hơn khoảng 20% so với toàn TP. Hồ Chí Minh, theo eno.vn Rent Index ngày 23 tháng 12 năm 2026, tính trên 997 căn hộ đăng cho thuê trong quận. Gần chín phần mười trong số đó là studio, nên con số chung chủ yếu phản ánh các căn nhỏ. Căn hai phòng ngủ trong các chung cư được nêu tên thường rao cao hơn hẳn trung vị của quận. Các bảng dưới đây có cả hai nhóm giá.",
+  "intro": "Giá thuê căn hộ Gò Vấp có trung vị thấp hơn khoảng 20% so với toàn TP. Hồ Chí Minh, theo eno.vn Rent Index ngày 1 tháng 1 năm 2027, tính trên 997 căn hộ đăng cho thuê trong quận. Gần chín phần mười trong số đó là studio, nên con số chung chủ yếu phản ánh các căn nhỏ. Căn hai phòng ngủ trong các chung cư được nêu tên thường rao cao hơn hẳn trung vị của quận. Các bảng dưới đây có cả hai nhóm giá.",
   "keyPoints": [
-    "Giá thuê chào trung vị của căn hộ Gò Vấp là {{vnd:4400000}} mỗi tháng, nửa ở giữa nằm trong khoảng từ {{vnd:3600000}} đến {{vnd:5500000}}, theo [eno.vn Rent Index](/hcmc-rent-index) ngày 23 tháng 12 năm 2026.",
-    "Theo cỡ căn, trung vị ngày 23 tháng 12 năm 2026 là {{vnd:4200000}} cho studio, {{vnd:5800000}} cho căn 1 phòng ngủ và {{vnd:7000000}} cho căn 2 phòng ngủ, theo [eno.vn Rent Index](/hcmc-rent-index).",
-    "Căn càng lớn thì chênh lệch với toàn thành phố càng rộng: ngày 23 tháng 12 năm 2026, studio ở Gò Vấp thấp hơn trung vị thành phố khoảng 7%, căn 1 phòng ngủ khoảng 38% và căn 2 phòng ngủ khoảng 68%, tính từ [eno.vn Rent Index](/hcmc-rent-index).",
+    "Giá thuê chào trung vị của căn hộ Gò Vấp là {{vnd:4400000}} mỗi tháng, nửa ở giữa nằm trong khoảng từ {{vnd:3600000}} đến {{vnd:5500000}}, theo [eno.vn Rent Index](/hcmc-rent-index) ngày 1 tháng 1 năm 2027.",
+    "Theo cỡ căn, trung vị ngày 1 tháng 1 năm 2027 là {{vnd:4200000}} cho studio, {{vnd:5800000}} cho căn 1 phòng ngủ và {{vnd:7000000}} cho căn 2 phòng ngủ, theo [eno.vn Rent Index](/hcmc-rent-index).",
+    "Căn càng lớn thì chênh lệch với toàn thành phố càng rộng: ngày 1 tháng 1 năm 2027, studio ở Gò Vấp thấp hơn trung vị thành phố khoảng 7%, căn 1 phòng ngủ khoảng 39% và căn 2 phòng ngủ khoảng 68%, tính từ [eno.vn Rent Index](/hcmc-rent-index).",
     "Điều cần cân nhắc là tòa nhà. [Homedy](https://homedy.com/cho-thue-can-ho-quan-go-vap-tp-ho-chi-minh) đưa ra mức {{vnd:8000000-13000000}} một tháng cho căn hộ 2 phòng ngủ ở Gò Vấp trong phần tóm tắt của chính trang này, xem ngày 23 tháng 12 năm 2026, còn các tin đăng riêng lẻ xem cùng ngày có giá từ {{vnd:7500000}} đến {{vnd:14000000}}.",
-    "Đây là giá chào tại một ngày, không phải giá trên hợp đồng đã ký. Trung vị hôm nay có trên [trang cho thuê Gò Vấp](/c/rentals/go-vap)."
+    "Đây là giá chào tại một ngày, không phải giá trên hợp đồng đã ký. Trung vị hôm nay có trên [trang cho thuê Gò Vấp](/c/rentals/go-vap).",
+    "Khoảng 80% căn hộ trong eno.vn Rent Index là tin của GoPlus, đối tác của eno.vn, được cập nhật lần cuối trên eno.vn vào ngày 16/12/2026 hoặc trước đó. Tin của các đối tác khác có từ tháng 11/2026 trở về trước. Một số căn có thể đã được thuê, nên hãy hỏi trước khi hẹn xem nhà."
   ],
   "sections": [
     {
@@ -19,11 +20,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Giá thuê chào trung vị là {{vnd:4400000}} mỗi tháng, tức {{vnd:225000}} mỗi m², theo [eno.vn Rent Index](/hcmc-rent-index) ngày 23 tháng 12 năm 2026. Trung vị là mức giá nằm chính giữa: một nửa số căn hộ rao thấp hơn và một nửa rao cao hơn. Vài căn đắt tiền có thể kéo số trung bình lên, nhưng hầu như không làm trung vị thay đổi."
+          "text": "Giá thuê chào trung vị là {{vnd:4400000}} mỗi tháng, tức {{vnd:225000}} mỗi m², theo [eno.vn Rent Index](/hcmc-rent-index) ngày 1 tháng 1 năm 2027. Trung vị là mức giá nằm chính giữa: một nửa số căn hộ rao thấp hơn và một nửa rao cao hơn. Vài căn đắt tiền có thể kéo số trung bình lên, nhưng hầu như không làm trung vị thay đổi."
         },
         {
           "type": "table",
-          "caption": "Giá thuê chào theo tháng ở Quận Gò Vấp, số liệu eno.vn Rent Index chốt ngày 23 tháng 12 năm 2026: 997 căn hộ, gồm 891 studio, 57 căn một phòng ngủ và 45 căn hai phòng ngủ",
+          "caption": "Giá thuê chào theo tháng ở Quận Gò Vấp, số liệu eno.vn Rent Index chốt ngày 1 tháng 1 năm 2027: 997 căn hộ, gồm 891 studio, 57 căn một phòng ngủ và 45 căn hai phòng ngủ",
           "headers": [
             "Loại căn",
             "Trung vị Gò Vấp",
@@ -51,7 +52,7 @@
               "{{vnd:5800000}}",
               "{{vnd:4700000-7500000}}",
               "{{vnd:200000}}",
-              "{{vnd:9300000}}"
+              "{{vnd:9500000}}"
             ],
             [
               "2 phòng ngủ",
@@ -70,7 +71,7 @@
           "type": "callout",
           "tone": "note",
           "title": "Bạn cần số liệu hôm nay?",
-          "text": "Số liệu trong bài này tính đến ngày 23 tháng 12 năm 2026 và được giữ cố định. [Trang cho thuê Gò Vấp](/c/rentals/go-vap) hiển thị cùng các trung vị này, được tính lại mỗi ngày, ngay cạnh các căn đang cho thuê."
+          "text": "Số liệu trong bài này tính đến ngày 1 tháng 1 năm 2027 và được giữ cố định. [Trang cho thuê Gò Vấp](/c/rentals/go-vap) hiển thị cùng các trung vị này, được tính lại mỗi ngày, ngay cạnh các căn đang cho thuê."
         },
         {
           "type": "h3",
@@ -78,7 +79,7 @@
         },
         {
           "type": "p",
-          "text": "Trung vị căn 1 phòng ngủ là {{vnd:5800000}} mỗi tháng vào ngày 23 tháng 12 năm 2026, nửa ở giữa nằm trong khoảng từ {{vnd:4700000}} đến {{vnd:7500000}}, theo [eno.vn Rent Index](/hcmc-rent-index). Mức này cao hơn trung vị studio {{vnd:1600000}}. Con số dựa trên 57 tin đăng, so với 891 tin của studio, nên có thể biến động nhiều hơn giữa các lần chốt số liệu."
+          "text": "Trung vị căn 1 phòng ngủ là {{vnd:5800000}} mỗi tháng vào ngày 1 tháng 1 năm 2027, nửa ở giữa nằm trong khoảng từ {{vnd:4700000}} đến {{vnd:7500000}}, theo [eno.vn Rent Index](/hcmc-rent-index). Mức này cao hơn trung vị studio {{vnd:1600000}}. Con số dựa trên 57 tin đăng, so với 891 tin của studio, nên có thể biến động nhiều hơn giữa các lần chốt số liệu."
         }
       ]
     },
@@ -88,15 +89,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Có, nếu xét theo trung vị. Ngày 23 tháng 12 năm 2026, con số cho tất cả căn hộ ở Gò Vấp là {{vnd:4400000}} mỗi tháng, so với {{vnd:5500000}} trên toàn thành phố, theo [eno.vn Rent Index](/hcmc-rent-index). Tính theo m², chênh lệch nhỏ hơn, khoảng 13%."
+          "text": "Có, nếu xét theo trung vị. Ngày 1 tháng 1 năm 2027, con số cho tất cả căn hộ ở Gò Vấp là {{vnd:4400000}} mỗi tháng, so với {{vnd:5500000}} trên toàn thành phố, theo [eno.vn Rent Index](/hcmc-rent-index). Tính theo m², chênh lệch nhỏ hơn, khoảng 12%."
         },
         {
           "type": "p",
-          "text": "Với studio, vị trí ít tạo ra khác biệt: trung vị Gò Vấp chỉ thấp hơn toàn thành phố {{vnd:300000}} mỗi tháng. Chênh lệch nằm ở các căn lớn hơn. Trên toàn thành phố, nửa ở giữa của căn 2 phòng ngủ trải từ {{vnd:10500000}} đến {{vnd:32000000}} trong cùng số liệu, nên trung vị thành phố bao gồm cả một phân khúc căn hộ đắt hơn nhiều."
+          "text": "Với studio, vị trí ít tạo ra khác biệt: trung vị Gò Vấp chỉ thấp hơn toàn thành phố {{vnd:300000}} mỗi tháng. Chênh lệch nằm ở các căn lớn hơn. Trên toàn thành phố, nửa ở giữa của căn 2 phòng ngủ trải từ {{vnd:10500000}} đến {{vnd:32245000}} trong cùng số liệu, nên trung vị thành phố bao gồm cả một phân khúc căn hộ đắt hơn nhiều."
         },
         {
           "type": "table",
-          "caption": "Giá thuê chào trung vị theo tháng ở Gò Vấp và các quận lân cận, số liệu eno.vn Rent Index chốt ngày 23 tháng 12 năm 2026. Dấu gạch ngang nghĩa là có dưới 10 tin đăng",
+          "caption": "Giá thuê chào trung vị theo tháng ở Gò Vấp và các quận lân cận, số liệu eno.vn Rent Index chốt ngày 1 tháng 1 năm 2027. Dấu gạch ngang nghĩa là có dưới 10 tin đăng",
           "headers": [
             "Quận",
             "Tất cả căn hộ",
@@ -130,8 +131,8 @@
               "Bình Thạnh",
               "{{vnd:5700000}}",
               "{{vnd:5400000}}",
-              "{{vnd:9200000}}",
-              "{{vnd:10250000}}"
+              "{{vnd:9700000}}",
+              "{{vnd:10400000}}"
             ],
             [
               "Tân Bình",
@@ -151,7 +152,7 @@
         },
         {
           "type": "p",
-          "text": "Trong bảng này, Tân Bình là nơi có giá căn 1 phòng ngủ gần nhất: trung vị cao hơn Gò Vấp {{vnd:1000000}} mỗi tháng. Lên Bình Thạnh thì chênh {{vnd:3400000}}. Mỗi quận có trang riêng: [Tân Bình](/huong-dan/gia-thue-can-ho-tan-binh-tphcm), [Bình Thạnh](/huong-dan/gia-thue-can-ho-binh-thanh-theo-dien-tich), [Phú Nhuận](/huong-dan/gia-thue-can-ho-phu-nhuan-tphcm), [Tân Phú](/huong-dan/gia-thue-can-ho-tan-phu-tphcm) và [Quận 12](/huong-dan/gia-thue-can-ho-quan-12-tphcm)."
+          "text": "Trong bảng này, Tân Bình là nơi có giá căn 1 phòng ngủ gần nhất: trung vị cao hơn Gò Vấp {{vnd:1000000}} mỗi tháng. Lên Bình Thạnh thì chênh {{vnd:3900000}}. Mỗi quận có trang riêng: [Tân Bình](/huong-dan/gia-thue-can-ho-tan-binh-tphcm), [Bình Thạnh](/huong-dan/gia-thue-can-ho-binh-thanh-theo-dien-tich), [Phú Nhuận](/huong-dan/gia-thue-can-ho-phu-nhuan-tphcm), [Tân Phú](/huong-dan/gia-thue-can-ho-tan-phu-tphcm) và [Quận 12](/huong-dan/gia-thue-can-ho-quan-12-tphcm)."
         }
       ]
     },
@@ -358,7 +359,7 @@
           "items": [
             {
               "title": "Chọn đúng mốc so sánh",
-              "text": "Dùng trung vị của chỉ số cho studio hoặc căn nhỏ, và bảng chung cư cho căn hộ chung cư. Căn 1 phòng ngủ trên {{vnd:7500000}} thuộc nhóm một phần tư đắt nhất vào ngày 23 tháng 12 năm 2026, vì vậy hãy hỏi phần chênh đó đổi lại được gì."
+              "text": "Dùng trung vị của chỉ số cho studio hoặc căn nhỏ, và bảng chung cư cho căn hộ chung cư. Căn 1 phòng ngủ trên {{vnd:7500000}} thuộc nhóm một phần tư đắt nhất vào ngày 1 tháng 1 năm 2027, vì vậy hãy hỏi phần chênh đó đổi lại được gì."
             },
             {
               "title": "Kiểm tra giá mỗi m²",
@@ -403,7 +404,7 @@
     },
     {
       "q": "Tôi có thể trích dẫn các số liệu giá thuê Gò Vấp này không?",
-      "a": "Có. Bạn có thể trích dẫn eno.vn Rent Index nếu ghi nguồn và dẫn link đến trang của chỉ số. Hãy nêu ngày chốt số liệu, 23 tháng 12 năm 2026, và nói rõ đây là giá thuê chào, vì các trung vị được tính lại hằng ngày."
+      "a": "Có. Bạn có thể trích dẫn eno.vn Rent Index nếu ghi nguồn và dẫn link đến trang của chỉ số. Hãy nêu ngày chốt số liệu, 1 tháng 1 năm 2027, và nói rõ đây là giá thuê chào, vì các trung vị được tính lại hằng ngày."
     }
   ],
   "sources": [
@@ -449,7 +450,7 @@
     "getting-around-ho-chi-minh-city",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-24",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "a1b7739812608bd7a5925459e30becd11b8fcb3482bc85d64400d9af0ff0d6f7",

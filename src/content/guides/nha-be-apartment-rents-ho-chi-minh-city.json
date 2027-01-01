@@ -1,17 +1,17 @@
 {
   "slug": "nha-be-apartment-rents-ho-chi-minh-city",
   "title": "Nha Be apartment rent: medians by size (December 2026)",
-  "description": "Nha Be apartment rents on the eno.vn Rent Index, 9 December 2026: median, studio, 1- and 2-bedroom, rent per m², and how each compares with the city.",
+  "description": "Nha Be apartment rents on the eno.vn Rent Index, December 2026: median, studio, 1- and 2-bedroom, rent per m², and how each compares with the city.",
   "h1": "Apartment rents in Nha Be District, Ho Chi Minh City: median, by size and per m²",
   "eyebrow": "Rents by district",
-  "intro": "Apartment rent in Nha Be is about 13% above the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 9 December 2026 (184 listings). Studios in Nha Be asked more than the city's studio median. One- and two-bedroom apartments asked well below the city medians for their size. The eno.vn Rent Index is eno.vn's own daily count of median asking rents on homes listed on eno.vn.",
+  "intro": "Apartment rent in Nha Be is about 4% above the middle of the Ho Chi Minh City market, according to asking prices in the eno.vn Rent Index on 1 January 2027 (191 listings). Studios in Nha Be asked slightly more than the city's studio median. One- and two-bedroom apartments asked well below the city medians for their size. The eno.vn Rent Index is eno.vn's own daily count of median asking rents on homes listed on eno.vn.",
   "keyPoints": [
-    "According to the [eno.vn Rent Index](/hcmc-rent-index), on 9 December 2026 the median asking rent for a Nha Be apartment was {{vnd:6200000}} a month, and the middle half ran from {{vnd:5000000}} to {{vnd:7200000}}. The figures come from 184 listings.",
-    "On 9 December 2026, a Nha Be studio had a median of {{vnd:5200000}} a month (128 listings). A one-bedroom had {{vnd:6200000}} (27 listings) and a two-bedroom had {{vnd:16260000}} (22 listings).",
-    "On 9 December 2026, Nha Be's one-bedroom median was about 40% below the city's one-bedroom median of {{vnd:10300000}}. Its two-bedroom median was about 30% below the city's {{vnd:23105000}}.",
-    "On 9 December 2026, Nha Be apartments had a median asking rent of {{vnd:260000}} per m² a month. The city median was {{vnd:250000}}.",
-    "On 9 December 2026, Nha Be had 7 apartments with three or more bedrooms. The index publishes no median for fewer than 10 listings, so this guide gives no 3-bedroom figure.",
-    "These are asking prices, not signed leases. For today's figures, see [Nha Be rentals on eno.vn](/c/rentals/nha-be). That page shows the same medians, recalculated every day."
+    "According to the [eno.vn Rent Index](/hcmc-rent-index), on 1 January 2027 the median asking rent for a Nha Be apartment was {{vnd:5700000}} a month, and the middle half ran from {{vnd:4700000}} to {{vnd:6700000}}. The figures come from 191 listings.",
+    "On 1 January 2027, a Nha Be studio had a median of {{vnd:4700000}} a month (125 listings). A one-bedroom had {{vnd:6200000}} (36 listings) and a two-bedroom had {{vnd:15940000}} (23 listings).",
+    "On 1 January 2027, Nha Be's one-bedroom median was about 35% below the city's one-bedroom median of {{vnd:9500000}}. Its two-bedroom median was about 27% below the city's {{vnd:21920000}}.",
+    "On 1 January 2027, Nha Be apartments had a median asking rent of {{vnd:260000}} per m² a month. The city median was {{vnd:257000}}.",
+    "On 1 January 2027, Nha Be had 7 apartments with three or more bedrooms. The index publishes no median for fewer than 10 listings, so this guide gives no 3-bedroom figure.",
+    "These are asking prices, not signed leases. For today's figures, see [Nha Be rentals on eno.vn](/c/rentals/nha-be). That page shows the same medians, recalculated every day. About 80% of the apartments in the eno.vn Rent Index come from GoPlus, an eno.vn partner, and were last updated on eno.vn on or before 16 December 2026. Listings from the other partners date from November 2026 or earlier. Some of these homes may already be rented, so ask before you plan a visit."
   ],
   "sections": [
     {
@@ -20,7 +20,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to the [eno.vn Rent Index](/hcmc-rent-index), as of 9 December 2026, the median asking rent for an apartment in Nha Be District was **{{vnd:6200000}} a month**. The middle half of listings asked between {{vnd:5000000}} and {{vnd:7200000}}. The figures come from 184 apartment listings."
+          "text": "According to the [eno.vn Rent Index](/hcmc-rent-index), as of 1 January 2027, the median asking rent for an apartment in Nha Be District was **{{vnd:5700000}} a month**. The middle half of listings asked between {{vnd:4700000}} and {{vnd:6700000}}. The figures come from 191 apartment listings."
         },
         {
           "type": "p",
@@ -28,7 +28,7 @@
         },
         {
           "type": "table",
-          "caption": "Nha Be District apartment asking rents, [eno.vn Rent Index](/hcmc-rent-index) snapshot of 9 December 2026. It covers 184 apartment listings: 128 studios, 27 one-bedroom and 22 two-bedroom. Apartments with 3 or more bedrooms (7 listings) are left out because there were fewer than 10. Rent per m² uses only listings that gave a floor area.",
+          "caption": "Nha Be District apartment asking rents, [eno.vn Rent Index](/hcmc-rent-index) snapshot of 1 January 2027. It covers 191 apartment listings: 125 studios, 36 one-bedroom and 23 two-bedroom. Apartments with 3 or more bedrooms (7 listings) are left out because there were fewer than 10. Rent per m² uses only listings that gave a floor area.",
           "headers": [
             "Type",
             "Listings",
@@ -39,30 +39,30 @@
           "rows": [
             [
               "All apartments",
-              "184",
-              "{{vnd:6200000}}",
-              "{{vnd:5000000-7200000}}",
-              "{{vnd:260000}} (114 with area)"
+              "191",
+              "{{vnd:5700000}}",
+              "{{vnd:4700000-6700000}}",
+              "{{vnd:260000}} (166 with area)"
             ],
             [
               "Studio",
-              "128",
-              "{{vnd:5200000}}",
-              "{{vnd:4700000-6550000}}",
-              "{{vnd:235000}} (66 with area)"
+              "125",
+              "{{vnd:4700000}}",
+              "{{vnd:4500000-5800000}}",
+              "{{vnd:235000}} (109 with area)"
             ],
             [
               "1-bedroom",
-              "27",
+              "36",
               "{{vnd:6200000}}",
-              "{{vnd:6200000}} at both ends",
-              "{{vnd:310000}} (26 with area)"
+              "{{vnd:6200000-6525000}}",
+              "{{vnd:310000}} (35 with area)"
             ],
             [
               "2-bedroom",
-              "22",
-              "{{vnd:16260000}}",
-              "{{vnd:9685000-19408000}}",
+              "23",
+              "{{vnd:15940000}}",
+              "{{vnd:8200000-18765000}}",
               "{{vnd:240000}} (15 with area)"
             ],
             [
@@ -76,13 +76,13 @@
         },
         {
           "type": "p",
-          "text": "About 70% of the Nha Be listings on 9 December 2026 were studios. This means the all-apartments median is close to the studio and one-bedroom figures. If you need two bedrooms, use the 2-bedroom row instead."
+          "text": "About 65% of the Nha Be listings on 1 January 2027 were studios. This means the all-apartments median is close to the studio and one-bedroom figures. If you need two bedrooms, use the 2-bedroom row instead."
         },
         {
           "type": "callout",
           "tone": "note",
-          "title": "These figures are as of 9 December 2026",
-          "text": "Everything on this page was read from the index on 9 December 2026. [Nha Be rentals on eno.vn](/c/rentals/nha-be) shows the same medians, recalculated every day. Check there for today's numbers. The [Rent Index page](/hcmc-rent-index) has every district."
+          "title": "These figures are as of 1 January 2027",
+          "text": "The rent figures on this page were read from the index on 1 January 2027. [Nha Be rentals on eno.vn](/c/rentals/nha-be) shows the same medians, recalculated every day. Check there for today's numbers. The [Rent Index page](/hcmc-rent-index) has every district."
         }
       ]
     },
@@ -92,11 +92,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "It depends on the size. According to the [eno.vn Rent Index](/hcmc-rent-index), as of 9 December 2026, Nha Be studios asked about 16% more than the city's studio median. Nha Be one-bedrooms asked about 40% less than the city's one-bedroom median, and two-bedrooms about 30% less."
+          "text": "It depends on the size. According to the [eno.vn Rent Index](/hcmc-rent-index), as of 1 January 2027, Nha Be studios asked about 4% more than the city's studio median. Nha Be one-bedrooms asked about 35% less than the city's one-bedroom median, and two-bedrooms about 27% less."
         },
         {
           "type": "table",
-          "caption": "Nha Be District against all of Ho Chi Minh City, median asking rents from the [eno.vn Rent Index](/hcmc-rent-index), snapshot of 9 December 2026. Listings: Nha Be 184 apartments, city 4,253 apartments.",
+          "caption": "Nha Be District against all of Ho Chi Minh City, median asking rents from the [eno.vn Rent Index](/hcmc-rent-index), snapshot of 1 January 2027. Listings: Nha Be 191 apartments, city 5,127 apartments.",
           "headers": [
             "Type",
             "Nha Be median a month",
@@ -107,37 +107,37 @@
           "rows": [
             [
               "All apartments",
-              "{{vnd:6200000}}",
+              "{{vnd:5700000}}",
               "{{vnd:5500000}}",
               "{{vnd:260000}}",
-              "{{vnd:250000}}"
+              "{{vnd:257000}}"
             ],
             [
               "Studio",
-              "{{vnd:5200000}}",
+              "{{vnd:4700000}}",
               "{{vnd:4500000}}",
               "{{vnd:235000}}",
-              "{{vnd:233000}}"
+              "{{vnd:240000}}"
             ],
             [
               "1-bedroom",
               "{{vnd:6200000}}",
-              "{{vnd:10300000}}",
+              "{{vnd:9500000}}",
               "{{vnd:310000}}",
               "{{vnd:310000}}"
             ],
             [
               "2-bedroom",
-              "{{vnd:16260000}}",
-              "{{vnd:23105000}}",
+              "{{vnd:15940000}}",
+              "{{vnd:21920000}}",
               "{{vnd:240000}}",
-              "{{vnd:302000}}"
+              "{{vnd:301000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The city's middle half for all apartments was wider than Nha Be's on 9 December 2026. The city ran from {{vnd:3900000}} to {{vnd:9700000}}. Nha Be ran from {{vnd:5000000}} to {{vnd:7200000}}. Nha Be's listings were bunched more tightly around the median, with fewer very cheap studios and fewer large luxury flats."
+          "text": "The city's middle half for all apartments was wider than Nha Be's on 1 January 2027. The city ran from {{vnd:4000000}} to {{vnd:8500000}}. Nha Be ran from {{vnd:4700000}} to {{vnd:6700000}}. Nha Be's listings were bunched more tightly around the median, with fewer very cheap studios and fewer large luxury flats."
         },
         {
           "type": "p",
@@ -151,7 +151,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to the [eno.vn Rent Index](/hcmc-rent-index), as of 9 December 2026, a Nha Be studio had a median asking rent of {{vnd:5200000}} a month. A one-bedroom had {{vnd:6200000}} and a two-bedroom had {{vnd:16260000}}. Each size behaves differently, so read the detail before you set a budget."
+          "text": "According to the [eno.vn Rent Index](/hcmc-rent-index), as of 1 January 2027, a Nha Be studio had a median asking rent of {{vnd:4700000}} a month. A one-bedroom had {{vnd:6200000}} and a two-bedroom had {{vnd:15940000}}. Each size behaves differently, so read the detail before you set a budget."
         },
         {
           "type": "h3",
@@ -159,7 +159,7 @@
         },
         {
           "type": "p",
-          "text": "On 9 December 2026, the median Nha Be studio asked {{vnd:5200000}} a month, from 128 listings. The middle half asked between {{vnd:4700000}} and {{vnd:6550000}}. Studios were the largest group in the district, so this is the steadiest figure on the page."
+          "text": "On 1 January 2027, the median Nha Be studio asked {{vnd:4700000}} a month, from 125 listings. The middle half asked between {{vnd:4500000}} and {{vnd:5800000}}. Studios were the largest group in the district, so this is the steadiest figure on the page."
         },
         {
           "type": "h3",
@@ -167,7 +167,7 @@
         },
         {
           "type": "p",
-          "text": "On 9 December 2026, the median Nha Be one-bedroom asked {{vnd:6200000}} a month, from 27 listings. The 25th and 75th percentiles were both {{vnd:6200000}}. This means at least half of those 27 listings asked exactly that rent. A cluster like that can shift fast when a batch of listings comes or goes, so check [today's Nha Be figures](/c/rentals/nha-be) before you rely on it."
+          "text": "On 1 January 2027, the median Nha Be one-bedroom asked {{vnd:6200000}} a month, from 36 listings. The 25th percentile was also {{vnd:6200000}}, and the 75th was {{vnd:6525000}}. This means at least a quarter of those 36 listings asked exactly that rent. A cluster like that can shift fast when a batch of listings comes or goes, so check [today's Nha Be figures](/c/rentals/nha-be) before you rely on it."
         },
         {
           "type": "h3",
@@ -175,7 +175,7 @@
         },
         {
           "type": "p",
-          "text": "On 9 December 2026, the median Nha Be two-bedroom asked {{vnd:16260000}} a month, from 22 listings. The middle half ran from {{vnd:9685000}} to {{vnd:19408000}}, a wide range for a small sample. On that day, many of the two- and three-bedroom listings on [eno.vn's Nha Be rentals page](/c/rentals/nha-be) were in one project, Celesta Rise. A single building with many listings can set the two-bedroom median."
+          "text": "On 1 January 2027, the median Nha Be two-bedroom asked {{vnd:15940000}} a month, from 23 listings. The middle half ran from {{vnd:8200000}} to {{vnd:18765000}}, a wide range for a small sample. On 9 December 2026, many of the two- and three-bedroom listings on [eno.vn's Nha Be rentals page](/c/rentals/nha-be) were in one project, Celesta Rise. A single building with many listings can set the two-bedroom median."
         },
         {
           "type": "p",
@@ -189,15 +189,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to the [eno.vn Rent Index](/hcmc-rent-index), as of 9 December 2026, the median asking rent for a Nha Be apartment was {{vnd:260000}} per m² a month. This figure is based on the 114 listings that gave a floor area. The city median was {{vnd:250000}} per m², from 3,974 listings with an area."
+          "text": "According to the [eno.vn Rent Index](/hcmc-rent-index), as of 1 January 2027, the median asking rent for a Nha Be apartment was {{vnd:260000}} per m² a month. This figure is based on the 166 listings that gave a floor area. The city median was {{vnd:257000}} per m², from 4,586 listings with an area."
         },
         {
           "type": "p",
-          "text": "Rent per m² lets you compare a listing against the district whatever its size. On 9 December 2026, the Nha Be medians per m² were {{vnd:235000}} for studios, {{vnd:310000}} for one-bedrooms and {{vnd:240000}} for two-bedrooms. To check a listing, divide its monthly rent by its floor area and compare the result with the row for its size."
+          "text": "Rent per m² lets you compare a listing against the district whatever its size. On 1 January 2027, the Nha Be medians per m² were {{vnd:235000}} for studios, {{vnd:310000}} for one-bedrooms and {{vnd:240000}} for two-bedrooms. To check a listing, divide its monthly rent by its floor area and compare the result with the row for its size."
         },
         {
           "type": "p",
-          "text": "The per-m² figures use fewer listings than the monthly medians. Only 66 of the 128 studios and 15 of the 22 two-bedrooms gave an area on 9 December 2026. The two-bedroom figure per m² rests on 15 listings, so treat it as a rough guide."
+          "text": "The per-m² figures use fewer listings than the monthly medians. Area was given by 109 of the 125 studios but only 15 of the 23 two-bedrooms on 1 January 2027. The two-bedroom figure per m² rests on 15 listings, so treat it as a rough guide."
         }
       ]
     },
@@ -213,9 +213,9 @@
           "type": "ul",
           "items": [
             "**Median and middle half.** The median is the middle asking rent. The middle half runs from the 25th to the 75th percentile.",
-            "**Minimum of 10 listings.** The index publishes a median only when at least 10 listings sit behind it. Below that, it shows a dash and the count. That is why Nha Be's 3+ bedroom row is empty for 9 December 2026.",
+            "**Minimum of 10 listings.** The index publishes a median only when at least 10 listings sit behind it. Below that, it shows a dash and the count. That is why Nha Be's 3+ bedroom row is empty for 1 January 2027.",
             "**Sources of the snapshot.** The index page said the 9 December 2026 snapshot drew on GoPlus, Housing Saigon, JHouse, Saigon Cribs and listings posted by eno.vn members. The figures were pooled and not broken down by source.",
-            "**Open data.** Every district's figures can be downloaded as a CSV file from the [Rent Index page](/hcmc-rent-index), which also explains the method. Each row carries its snapshot time and rules version. The Nha Be rows in this guide come from the snapshot taken at 15:39 UTC on 9 December 2026."
+            "**Open data.** Every district's figures can be downloaded as a CSV file from the [Rent Index page](/hcmc-rent-index), which also explains the method. Each row carries its snapshot time and rules version. The Nha Be rows in this guide come from the snapshot taken at 20:19 UTC on 31 December 2026, which is 1 January 2027 in Vietnam."
           ]
         },
         {
@@ -255,7 +255,7 @@
         {
           "type": "ul",
           "items": [
-            "**Houses and rooms in Nha Be.** On 9 December 2026 the index had no house or room listings for the district. For checks on renting a whole house, see [house or villa for rent in Vietnam](/guides/house-or-villa-for-rent-in-vietnam).",
+            "**Houses and rooms in Nha Be.** On 1 January 2027 the index had no house or room listings for the district. For checks on renting a whole house, see [house or villa for rent in Vietnam](/guides/house-or-villa-for-rent-in-vietnam).",
             "**Buying prices.** This guide covers asking rents only, not the sale price of apartments in Nha Be.",
             "**Signed rents.** The index does not record what tenants agreed in the end. Only the landlord or agent can tell you the lowest rent they will accept.",
             "**Other districts.** See the [Rent Index](/hcmc-rent-index) and [apartments for rent by district](/guides/apartments-for-rent-ho-chi-minh-city-by-district)."
@@ -267,15 +267,15 @@
   "faqs": [
     {
       "q": "What is the average rent for an apartment in Nha Be?",
-      "a": "According to the eno.vn Rent Index, the median asking rent for an apartment in Nha Be District was about 13% above the Ho Chi Minh City median on 9 December 2026. That figure came from 184 Nha Be apartment listings. The figures in đồng, with the middle half for each size, are in the table at the top of this guide. eno.vn's Nha Be rentals page shows the same medians, recalculated every day."
+      "a": "According to the eno.vn Rent Index, the median asking rent for an apartment in Nha Be District was about 4% above the Ho Chi Minh City median on 1 January 2027. That figure came from 191 Nha Be apartment listings. The figures in đồng, with the middle half for each size, are in the table at the top of this guide. eno.vn's Nha Be rentals page shows the same medians, recalculated every day."
     },
     {
       "q": "How much is a 1 bedroom apartment in Nha Be?",
-      "a": "A one-bedroom apartment in Nha Be District had a median asking rent about 40% below the city's one-bedroom median on 9 December 2026, according to the eno.vn Rent Index. The figure came from 27 listings. At least half of those listings asked exactly the same rent, so the Nha Be one-bedroom figure is narrow and could move quickly. The đồng figure is in the table above."
+      "a": "A one-bedroom apartment in Nha Be District had a median asking rent about 35% below the city's one-bedroom median on 1 January 2027, according to the eno.vn Rent Index. The figure came from 36 listings. At least a quarter of those listings asked exactly the same rent. The middle half is narrow, and the median could move quickly. The đồng figure is in the table above."
     },
     {
       "q": "Is rent in Nha Be cheaper than the rest of Ho Chi Minh City?",
-      "a": "Rent in Nha Be District depends on the size of the apartment. On 9 December 2026, the eno.vn Rent Index showed Nha Be studios asking about 16% more than the city's studio median. Nha Be one-bedrooms asked about 40% less than the city median and two-bedrooms about 30% less. Studios made up about 70% of Nha Be listings, which pushed the overall Nha Be median above the city's."
+      "a": "Rent in Nha Be District depends on the size of the apartment. On 1 January 2027, the eno.vn Rent Index showed Nha Be studios asking about 4% more than the city's studio median. Nha Be one-bedrooms asked about 35% less than the city median and two-bedrooms about 27% less. Studios made up about 65% of Nha Be listings, against about 70% across the city."
     },
     {
       "q": "Are eno.vn Rent Index figures what tenants actually pay?",
@@ -283,19 +283,19 @@
     },
     {
       "q": "Why is there no 3 bedroom rent figure for Nha Be?",
-      "a": "The eno.vn Rent Index publishes a median only when at least 10 listings sit behind it. On 9 December 2026, Nha Be District had 7 apartments with three or more bedrooms listed, so the index showed a dash for that size. A 3-bedroom median for Nha Be will appear on the index page once there are 10 or more such listings."
+      "a": "The eno.vn Rent Index publishes a median only when at least 10 listings sit behind it. On 1 January 2027, Nha Be District had 7 apartments with three or more bedrooms listed, so the index showed a dash for that size. A 3-bedroom median for Nha Be will appear on the index page once there are 10 or more such listings."
     },
     {
       "q": "I'm moving to Ho Chi Minh City for work and was told to look at Nha Be. What should I budget for a studio there?",
-      "a": "A Nha Be studio had a median asking rent about 16% above the Ho Chi Minh City studio median on 9 December 2026, according to the eno.vn Rent Index. The figure came from 128 Nha Be studio listings. The đồng figure and the middle-half range are in the table above. Budget separately for the deposit and the monthly bills, which are not part of the asking rent."
+      "a": "A Nha Be studio had a median asking rent about 4% above the Ho Chi Minh City studio median on 1 January 2027, according to the eno.vn Rent Index. The figure came from 125 Nha Be studio listings. The đồng figure and the middle-half range are in the table above. Budget separately for the deposit and the monthly bills, which are not part of the asking rent."
     },
     {
       "q": "My partner and I want a two-bedroom apartment in Nha Be. Which rent figure should we look at?",
-      "a": "Use the two-bedroom row, not the all-apartments median, which is mostly studios. On 9 December 2026, the eno.vn Rent Index put the Nha Be two-bedroom median about 30% below the city's two-bedroom median. That median came from only 22 listings. The middle half was wide, and per square metre Nha Be two-bedrooms asked about a fifth less than the city median."
+      "a": "Use the two-bedroom row, not the all-apartments median, which is mostly studios. On 1 January 2027, the eno.vn Rent Index put the Nha Be two-bedroom median about 27% below the city's two-bedroom median. That median came from only 23 listings. The middle half was wide, and per square metre Nha Be two-bedrooms asked about a fifth less than the city median."
     },
     {
       "q": "Where can I find today's apartment rents in Nha Be?",
-      "a": "eno.vn's Nha Be rentals page, at eno.vn/c/rentals/nha-be, shows the median asking rents for Nha Be District, recalculated every day, next to the listings themselves. The eno.vn Rent Index page, at eno.vn/hcmc-rent-index, has every district of Ho Chi Minh City. The figures in this guide are as of 9 December 2026."
+      "a": "eno.vn's Nha Be rentals page, at eno.vn/c/rentals/nha-be, shows the median asking rents for Nha Be District, recalculated every day, next to the listings themselves. The eno.vn Rent Index page, at eno.vn/hcmc-rent-index, has every district of Ho Chi Minh City. The rent figures in this guide are as of 1 January 2027."
     }
   ],
   "sources": [
@@ -320,7 +320,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-10",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "a3b18420222654437dab3c9ef0356e1dca9028575007b358cbe1662377b3ee24",

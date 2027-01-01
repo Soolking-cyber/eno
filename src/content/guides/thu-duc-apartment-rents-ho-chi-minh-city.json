@@ -1,16 +1,17 @@
 {
   "slug": "thu-duc-apartment-rents-ho-chi-minh-city",
   "title": "Thu Duc apartment rent: medians by size (December 2026)",
-  "description": "Thu Duc apartment rent on 22 December 2026: medians for studios to three-bedrooms and per m², and why the overall figure mostly describes the old District 2.",
+  "description": "Thu Duc apartment rent for December 2026: medians for studios to three-bedrooms and per m², and why the overall figure mostly describes the old District 2.",
   "h1": "Thu Duc apartment rent: what studios to three-bedrooms cost, and where",
   "eyebrow": "Rents by area",
-  "intro": "Thu Duc apartment rent depends on which part you mean: on 22 December 2026 the eno.vn Rent Index counted 692 apartments here, and 72% of them were in the old District 2. That day the median one-bedroom asked about 5.5 times as much as the median studio, largely because the two sit in different areas. The tables below split the rents by size, by area and per square metre.",
+  "intro": "Thu Duc apartment rent depends on which part you mean: on 1 January 2027 the eno.vn Rent Index counted 692 apartments here, and 72% of them were in the old District 2. That day the median one-bedroom asked about 5.5 times as much as the median studio, largely because the two sit in different areas. The tables below split the rents by size, by area and per square metre.",
   "keyPoints": [
-    "On 22 December 2026 the median asking rent for a Thu Duc apartment was {{vnd:26000000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half ran from {{vnd:12500000}} to {{vnd:39970000}}.",
-    "By size on 22 December 2026, the index medians were {{vnd:4300000}} for a studio, {{vnd:23720000}} for a one-bedroom, {{vnd:28000000}} for a two-bedroom and {{vnd:55000000}} for three bedrooms or more.",
-    "The catch: on 22 December 2026 none of the 149 studios counted was filed under District 2 or District 9, while 72 of the 85 one-bedrooms were in District 2.",
-    "A two-bedroom asked a median of {{vnd:30000000}} in the old District 2 and {{vnd:14140000}} in the old District 9 on 22 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index).",
-    "These are asking rents, not signed ones. The index does not say whether management fees or bills are included, so ask for both in writing."
+    "On 1 January 2027 the median asking rent for a Thu Duc apartment was {{vnd:26000000}} a month, according to the [eno.vn Rent Index](/hcmc-rent-index). The middle half ran from {{vnd:12500000}} to {{vnd:39970000}}.",
+    "By size on 1 January 2027, the index medians were {{vnd:4300000}} for a studio, {{vnd:23720000}} for a one-bedroom, {{vnd:28000000}} for a two-bedroom and {{vnd:55000000}} for three bedrooms or more.",
+    "The catch: on 1 January 2027 none of the 149 studios counted was filed under District 2 or District 9, while 72 of the 85 one-bedrooms were in District 2.",
+    "A two-bedroom asked a median of {{vnd:30000000}} in the old District 2 and {{vnd:14140000}} in the old District 9 on 1 January 2027, according to the [eno.vn Rent Index](/hcmc-rent-index).",
+    "These are asking rents, not signed ones. The index does not say whether management fees or bills are included, so ask for both in writing.",
+    "About 80% of the apartments in the eno.vn Rent Index come from GoPlus, an eno.vn partner, and were last updated on eno.vn on or before 16 December 2026. Listings from the other partners date from November 2026 or earlier. Some of these homes may already be rented, so ask before you plan a visit."
   ],
   "sections": [
     {
@@ -19,7 +20,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The median asking rent was {{vnd:26000000}} a month on 22 December 2026, across 692 apartments, according to the [eno.vn Rent Index](/hcmc-rent-index). The index is eno.vn's own record of asking rents for homes listed on the site, by district and type of home."
+          "text": "The median asking rent was {{vnd:26000000}} a month on 1 January 2027, across 692 apartments, according to the [eno.vn Rent Index](/hcmc-rent-index). The index is eno.vn's own record of asking rents for homes listed on the site, by district and type of home."
         },
         {
           "type": "p",
@@ -27,7 +28,7 @@
         },
         {
           "type": "table",
-          "caption": "Thu Duc apartments, monthly asking rent on 22 December 2026. Source: [eno.vn Rent Index](/hcmc-rent-index)",
+          "caption": "Thu Duc apartments, monthly asking rent on 1 January 2027. Source: [eno.vn Rent Index](/hcmc-rent-index)",
           "headers": [
             "Size",
             "Median",
@@ -83,11 +84,11 @@
         },
         {
           "type": "p",
-          "text": "On 22 December 2026 it was for one-bedrooms and two-bedrooms, but hardly at all for studios and large apartments. The overall Thu Duc median was 4.7 times the city's that day, mainly because studios made up most of the city's listings and only about a fifth of Thu Duc's."
+          "text": "On 1 January 2027 it was for one-bedrooms and two-bedrooms, but studios and large apartments asked about the same as in the whole city. The overall Thu Duc median was 4.7 times the city's that day, mainly because studios made up most of the city's listings and only about a fifth of Thu Duc's."
         },
         {
           "type": "table",
-          "caption": "Median monthly asking rent, Thu Duc and the whole city, 22 December 2026. Source: [eno.vn Rent Index](/hcmc-rent-index)",
+          "caption": "Median monthly asking rent, Thu Duc and the whole city, 1 January 2027. Source: [eno.vn Rent Index](/hcmc-rent-index)",
           "headers": [
             "Size",
             "Thu Duc",
@@ -102,7 +103,7 @@
             [
               "1 bedroom",
               "{{vnd:23720000}}",
-              "{{vnd:9300000}}"
+              "{{vnd:9500000}}"
             ],
             [
               "2 bedrooms",
@@ -112,7 +113,7 @@
             [
               "3 or more bedrooms",
               "{{vnd:55000000}}",
-              "{{vnd:53570000}}"
+              "{{vnd:53000000}}"
             ],
             [
               "All apartments",
@@ -122,7 +123,7 @@
             [
               "All apartments, per m²",
               "{{vnd:348000}}",
-              "{{vnd:258000}}"
+              "{{vnd:257000}}"
             ]
           ]
         }
@@ -134,11 +135,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Mostly the old District 2, which includes Thao Dien and An Phu. It supplied 499 of the 692 apartments on 22 December 2026, so the Thu Duc median says little about rents near the universities or in Hiep Binh."
+          "text": "Mostly the old District 2, which includes Thao Dien and An Phu. It supplied 499 of the 692 apartments on 1 January 2027, so the Thu Duc median says little about rents near the universities or in Hiep Binh."
         },
         {
           "type": "table",
-          "caption": "Thu Duc apartments by old district, median monthly asking rent on 22 December 2026. A dash means fewer than 10 homes, too few for a median. Source: [eno.vn Rent Index](/hcmc-rent-index)",
+          "caption": "Thu Duc apartments by old district, median monthly asking rent on 1 January 2027. A dash means fewer than 10 homes, too few for a median. Source: [eno.vn Rent Index](/hcmc-rent-index)",
           "headers": [
             "Measure",
             "Old District 2",
@@ -233,7 +234,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The median one-bedroom asked {{vnd:23720000}} a month on 22 December 2026, according to the [eno.vn Rent Index](/hcmc-rent-index), but 72 of the 85 homes behind it were in the old District 2. For Thu Duc addresses on its own site, [Mogi](https://mogi.vn/ho-chi-minh/quan-thu-duc/thue-can-ho) put one-bedrooms of 40–50 m² at {{vnd:4000000-8000000}} when we read it that day."
+          "text": "The median one-bedroom asked {{vnd:23720000}} a month on 1 January 2027, according to the [eno.vn Rent Index](/hcmc-rent-index), but 72 of the 85 homes behind it were in the old District 2. For Thu Duc addresses on its own site, [Mogi](https://mogi.vn/ho-chi-minh/quan-thu-duc/thue-can-ho) put one-bedrooms of 40–50 m² at {{vnd:4000000-8000000}} when we read it on 22 December 2026."
         },
         {
           "type": "p",
@@ -353,7 +354,7 @@
         },
         {
           "type": "p",
-          "text": "In the old District 2, a deposit of one month on the median two-bedroom means {{vnd:60000000}} due at the start, counting the first month's rent, at the index's 22 December 2026 figure."
+          "text": "In the old District 2, a deposit of one month on the median two-bedroom means {{vnd:60000000}} due at the start, counting the first month's rent, at the index's 1 January 2027 figure."
         }
       ]
     },
@@ -442,11 +443,11 @@
           "items": [
             {
               "title": "Work out the rent per m²",
-              "text": "Divide the monthly rent by the floor area. On 22 December 2026 the index median was {{vnd:384000}} in the old District 2 and {{vnd:204000}} in the old District 9."
+              "text": "Divide the monthly rent by the floor area. On 1 January 2027 the index median was {{vnd:384000}} in the old District 2 and {{vnd:204000}} in the old District 9."
             },
             {
               "title": "Compare it with homes of the same size",
-              "text": "On 22 December 2026 a Thu Duc studio had a median of {{vnd:215000}} per m² and a one-bedroom {{vnd:406000}}. One overall figure would mislead you on both."
+              "text": "On 1 January 2027 a Thu Duc studio had a median of {{vnd:215000}} per m² and a one-bedroom {{vnd:406000}}. One overall figure would mislead you on both."
             },
             {
               "title": "Ask for the full monthly cost",
@@ -476,7 +477,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Each figure is the median monthly asking rent of the homes counted on the day of the snapshot, here 22 December 2026. The [index page](/hcmc-rent-index) sets out the rules and names the sources behind each snapshot."
+          "text": "Each figure is the median monthly asking rent of the homes counted on the day of the snapshot, here 1 January 2027. The [index page](/hcmc-rent-index) sets out the rules and names the sources behind each snapshot."
         },
         {
           "type": "ul",
@@ -508,7 +509,7 @@
   "faqs": [
     {
       "q": "Is apartment rent in Thu Duc higher than in District 7?",
-      "a": "It depends on the part of Thu Duc. On 22 December 2026 the eno.vn Rent Index median for a two-bedroom apartment was higher in the old District 2 than in District 7, and lower in the old District 9 than in District 7. The District 7 and District 9 figures rest on only 17 and 20 homes, so treat them as approximate."
+      "a": "It depends on the part of Thu Duc. On 1 January 2027 the eno.vn Rent Index median for a two-bedroom apartment was higher in the old District 2 than in District 7, and lower in the old District 9 than in District 7. The District 7 and District 9 figures rest on only 17 and 20 homes, so treat them as approximate."
     },
     {
       "q": "Can I rent an apartment in Thu Duc for less than 12 months?",
@@ -578,7 +579,7 @@
     "getting-around-ho-chi-minh-city",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-22",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "1f6a1af4e026a4cf145cf5810edb1f4c50501d9bc7ad28fc1f945adc077bdd9c",
