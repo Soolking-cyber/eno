@@ -1,4 +1,5 @@
-//! Against `oracle/e2e.ts`: every UCP route with nothing replaced, the same requests on the same rows, REST and MCP.
+//! Against `oracle/e2e.ts` and `oracle/listings.ts`: every UCP route with nothing replaced, the same requests on the same rows, REST and MCP.
+//! The second asks for an ad on every kind of listing, those that no ad may run on among them.
 #![allow(clippy::unwrap_used)]
 
 use std::collections::BTreeMap;
@@ -21,6 +22,7 @@ use crate::ucp_http::tests::{assert_answer, catalog, rows, sql, throwaway};
 struct Names {
     seen: Vec<String>,
     id: Regex,
+    unseen: Regex,
     time: Regex,
 }
 
@@ -41,11 +43,10 @@ impl Names {
 
     fn fill(&self, text: &str) -> String {
         let mut text = text.to_owned();
-        for at in 0..10 {
-            let id = self.seen.get(at).map_or("chk_none", String::as_str);
+        for (at, id) in self.seen.iter().enumerate() {
             text = text.replace(&format!("{{chk{at}}}"), id);
         }
-        text
+        self.unseen.replace_all(&text, "chk_none")
     }
 }
 
@@ -59,24 +60,41 @@ fn hex(text: &str) -> String {
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn every_route_as_typescript_on_the_same_rows() {
-    let cx = throwaway();
-    let recorded: Vec<Value> = [
+    let routes = [
         include_str!("../../tests/fixtures/ucp-routes-1.jsonl"),
         include_str!("../../tests/fixtures/ucp-routes-2.jsonl"),
         include_str!("../../tests/fixtures/ucp-routes-3.jsonl"),
-    ]
-    .into_iter()
-    .flat_map(rows)
-    .collect();
+    ];
+    let listings = [
+        include_str!("../../tests/fixtures/ucp-routes-listings-1.jsonl"),
+        include_str!("../../tests/fixtures/ucp-routes-listings-2.jsonl"),
+    ];
+    let seen = replay(&routes).await;
+    assert!(seen > 110, "{seen}");
+    let seen = replay(&listings).await;
+    assert!(seen > 80, "{seen}");
+}
+
+async fn replay(files: &[&str]) -> usize {
+    let cx = throwaway();
+    // With `AREA_UCP_1_LOGIN` (`name:password`, a login made by `role.mjs`) the routes have the rights of `grants.toml` and no more.
+    let service = std::env::var("AREA_UCP_1_LOGIN").map_or_else(
+        |_| cx.clone(),
+        |login| {
+            let url = std::env::var("AREA_UCP_1_DB").unwrap();
+            crate::ucp_http::tests::cx(&url.replacen("//postgres@", &format!("//{login}@"), 1))
+        },
+    );
+    let recorded: Vec<Value> = files.iter().flat_map(|file| rows(file)).collect();
     sql(
         &cx,
-        r#"TRUNCATE "Listing", "Seller", "Profile", "Category", "Brand", kv_store, rl_window CASCADE"#,
+        r#"TRUNCATE "ListingAd", "Listing", "Seller", "Profile", "Category", "Brand", kv_store, rl_window CASCADE"#,
     )
     .await;
     for statement in recorded[0]["seed"].as_array().unwrap() {
         sql(&cx, statement.as_str().unwrap()).await;
     }
-    let catalog = catalog(&cx);
+    let catalog = catalog(&service);
     let router = Router::new()
         .merge(ucp_catalog_search::routes(Arc::clone(&catalog)))
         .merge(ucp_catalog_lookup::routes(Arc::clone(&catalog)))
@@ -89,16 +107,17 @@ async fn every_route_as_typescript_on_the_same_rows() {
         .merge(ucp_handlers_vietqr::routes())
         .merge(ucp_handlers_vietqr_schema_json::routes())
         .layer(Extension(ClientIp("off-edge".into())))
-        .with_state(cx.clone());
+        .with_state(service);
     let mut names = Names {
         seen: Vec::new(),
         id: Regex::new("chk_[A-Za-z0-9_-]{10,}").unwrap(),
+        unseen: Regex::new(r"\{chk\d+\}").unwrap(),
         time: Regex::new(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z").unwrap(),
     };
     let mut seen = 0;
     for row in &recorded[1..] {
         if let Some(text) = row["sql"].as_str() {
-            sql(&cx, text).await;
+            sql(&cx, &names.fill(text)).await;
             continue;
         }
         if let Some(keyed) = row["keyed"].as_str() {
@@ -149,6 +168,6 @@ async fn every_route_as_typescript_on_the_same_rows() {
         assert_answer(got, &wanted, &Value::Null, &about).await;
         seen += 1;
     }
-    assert!(seen > 110, "{seen}");
     sql(&cx, "TRUNCATE rl_window, kv_store").await;
+    seen
 }

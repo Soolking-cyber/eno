@@ -2,17 +2,12 @@
 #![warn(clippy::all, clippy::todo)]
 
 use axum::Router;
-use eno_core::cx::Cx;
 use eno_guard::only_get;
 
 use crate::webmcp_script::webmcp_js;
 
-pub fn routes() -> Router<Cx> {
-    group()
-}
-
-/// Apart from [`routes`] so that a test needs no [`Cx`].
-fn group<S: Clone + Send + Sync + 'static>() -> Router<S> {
+/// Needs nothing of the server: the script is the same for everybody.
+pub fn routes<S: Clone + Send + Sync + 'static>() -> Router<S> {
     Router::new().route("/webmcp.js", only_get(webmcp_js))
 }
 
@@ -36,7 +31,7 @@ mod tests {
             .uri(address)
             .body(Body::empty())
             .unwrap();
-        let answer = group::<()>().oneshot(request).await.unwrap();
+        let answer = routes::<()>().oneshot(request).await.unwrap();
         let (parts, body) = answer.into_parts();
         let body = to_bytes(body, usize::MAX).await.unwrap().to_vec();
         (parts.status, parts.headers, body)

@@ -28,8 +28,13 @@ pub(super) mod stand_in {
         LOG.lock().unwrap().push(context.into());
     }
 
-    /// The row itself, as in `oracle/mocks.ts`.
+    /// The setting of [`context`]: the target of an ad is the listing's row itself, as in `oracle/mocks.ts`. Every other test has the real one.
+    pub(super) const ROW_IS_TARGET: &str = "TEST_ROW_IS_TARGET";
+
     pub(crate) async fn ad_target(cx: &Cx, id: &str) -> Result<Option<AdTarget>, cx::Error> {
+        if cx.config.get(ROW_IS_TARGET).is_none() {
+            return crate::ucp_ad_item::ad_target(cx, id).await;
+        }
         let row: Option<(String, String, String)> = sqlx::query_as(
             r#"SELECT id, title, images FROM "Listing" WHERE id = $1 AND status = 'active' AND verified"#,
         )
@@ -330,23 +335,28 @@ async fn admin(url: &str) -> PgConnection {
     admin
 }
 
-/// The service's side of the database. With `ENO_UCP_CHECKOUT_LOGIN` (`name:password`, from `oracle/role.sh`) it has the rights
-/// that `grants.toml` gives and no more; else it is the owner.
+fn owner(url: &str) -> DbConfig {
+    DbConfig::new(url).unwrap().role_check(RoleCheck::Off)
+}
+
+/// The database as the platforms' calls have it. With `ENO_UCP_CHECKOUT_LOGIN` (`name:password`, a login made by `role.mjs`) it has the
+/// rights that `grants.toml` gives and no more; else it is the owner.
 fn service(url: &str) -> DbConfig {
     let Ok(login) = std::env::var("ENO_UCP_CHECKOUT_LOGIN") else {
-        return DbConfig::new(url).unwrap().role_check(RoleCheck::Off);
+        return owner(url);
     };
     let (name, _) = login.split_once(':').unwrap();
     eprintln!("as {name}");
     DbConfig::new(&url.replacen("//postgres@", &format!("//{login}@"), 1)).unwrap()
 }
 
-async fn context(url: &str, env: &Map<String, Value>) -> Cx {
+async fn context(db: DbConfig, env: &Map<String, Value>) -> Cx {
     let env = env
         .iter()
-        .map(|(k, v)| (k.clone(), v.as_str().unwrap().to_owned()));
+        .map(|(k, v)| (k.clone(), v.as_str().unwrap().to_owned()))
+        .chain([(stand_in::ROW_IS_TARGET.to_owned(), "on".to_owned())]);
     Cx {
-        db: Db::connect(&service(url)).await.unwrap(),
+        db: Db::connect(&db).await.unwrap(),
         fetch: Fetch::public().unwrap(),
         bridge: Bridge::new("http://127.0.0.1:9", &"b".repeat(32)).unwrap(),
         storage: None,
@@ -387,7 +397,9 @@ async fn checkouts_as_in_typescript() {
         }
         let mut env = head["env"].as_object().unwrap().clone();
         env.extend(scenario["env"].as_object().cloned().unwrap_or_default());
-        let cx = context(&url, &env).await;
+        let cx = context(service(&url), &env).await;
+        // The pay page, which makes orders, is not among the calls of a platform.
+        let page = context(owner(&url), &env).await;
         let mut before = Vec::new();
         let mut last = "chk_no".to_owned();
         for step in scenario["steps"].as_array().unwrap() {
@@ -405,7 +417,9 @@ async fn checkouts_as_in_typescript() {
             let shown = shown.unwrap_or((String::new(), "week".to_owned()));
             let now = at(step["ms"].as_i64().unwrap_or(0));
             let name = format!("{} {}", scenario["name"], step["call"]);
-            let out = norm.of(&act(&cx, &step["call"], now, &mut last, &shown).await);
+            let pays = step["call"][0] == "pay" || step["call"][0] == "summary";
+            let cx = if pays { &page } else { &cx };
+            let out = norm.of(&act(cx, &step["call"], now, &mut last, &shown).await);
             assert_eq!(brief(&out), step["out"], "{name}\n{out}");
             let logs = std::mem::take(&mut *stand_in::LOG.lock().unwrap());
             let none = json!([]);
@@ -422,6 +436,7 @@ async fn checkouts_as_in_typescript() {
             steps += 1;
         }
         assert!(cx.db.shutdown(Duration::from_secs(20)).await);
+        assert!(page.db.shutdown(Duration::from_secs(20)).await);
         scenarios += 1;
     }
     for sql in head["reset"].as_array().unwrap() {
@@ -445,7 +460,7 @@ async fn one_slot_one_winner() {
         }
     }
     run(&mut admin, AS_THEIR_OWNER).await;
-    let cx = context(&url, head["env"].as_object().unwrap()).await;
+    let cx = context(owner(&url), head["env"].as_object().unwrap()).await;
     let now = at(0);
     let body = json!({ "line_items": [{ "item": { "id": "ad:l1:week" } }] });
     let orders = r#"SELECT count(*) FROM "ListingAd" WHERE "payloadJson"->>'ucpCheckout' = $1"#;

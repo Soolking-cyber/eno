@@ -30,18 +30,25 @@ use eno_fetch::Fetch;
 use eno_guard::{Turns, busy, come_again, in_turn};
 use eno_listings::{
     feed_query::Feeds,
-    routes::{brands, brands_slug_logo, brands_slug_models, buildings},
+    routes::{brands, brands_slug_logo, brands_slug_models, buildings, listing_images},
     site_facts::SiteFactsCache,
 };
-use eno_pages::routes::sitemaps_file;
+use eno_pages::{
+    routes::{sitemap_xml, sitemaps_file, sitemaps_pages_xml, sitemaps_vi_xml},
+    sitemaps_vi_xml_build::SitemapReads,
+};
 use eno_photos::Photos;
 use eno_schools::routes::listings_map;
 use tokio::time::timeout;
 
-use crate::{counters::LIVE, mcp_split::all_but_reads, to_next::to_next};
+use crate::{
+    counters::LIVE,
+    mcp_split::{Server, all_but_reads},
+    to_next::to_next,
+};
 
 /// What these routes read through [`Config`], with the values of the Next container: absent there, absent here.
-const SETTINGS: [&str; 17] = [
+const SETTINGS: [&str; 19] = [
     "NEXT_PUBLIC_APP_URL",
     "NEXT_PUBLIC_SUPABASE_URL",
     "NEXT_PUBLIC_IMAGE_INTERNAL_ORIGIN",
@@ -63,6 +70,10 @@ const SETTINGS: [&str; 17] = [
     "AD_REVIEW_ALLOW_PROVISIONAL",
     // Which ways to sign in are on is asked of the auth server.
     "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY",
+    // What `/<key>.txt` answers.
+    "INDEXNOW_KEY",
+    // Where `/listing-images` asks the storage: inside the server's network, or at its public address.
+    "LISTING_IMAGES_INTERNAL",
 ];
 
 pub struct Settings {
@@ -126,6 +137,11 @@ impl Settings {
         let facts = SiteFactsCache::new(db.clone(), scope.clone());
         // The documentation tools read the same counts as /llms.txt.
         share_site_facts(facts.clone());
+        // Without it every address of a picture would be refused.
+        let pictures = self.config.get("NEXT_PUBLIC_SUPABASE_URL").is_some();
+        if !pictures {
+            tracing::error!("the storage is not set: /listing-images is not mounted");
+        }
         let cx = Cx {
             db: db.clone(),
             fetch: Fetch::public()?,
@@ -135,8 +151,10 @@ impl Settings {
         };
         let mut all = routes(facts).merge(status_reads());
         if desks {
+            let places = db.with_share(LISTING_PLACES);
+            all = all.merge(sitemaps(&cx, &places, &edition));
             let dear = Cx {
-                db: db.with_share(LISTING_PLACES).with_limit(STATEMENT),
+                db: places.with_limit(STATEMENT),
                 ..cx.clone()
             };
             // What they ask about sellers counts in their share too.
@@ -151,7 +169,6 @@ impl Settings {
                 .layer(from_fn_with_state(turns.clone(), or_next))
                 .merge(counted.layer(from_fn(or_busy)));
             all = all.merge(reads.layer(from_fn_with_state(turns, in_turn)));
-            all = all.merge(sitemaps_file::listing_files());
             all = all.merge(mcp);
         }
         // Without the process that draws there is no logo to answer with, only errors.
@@ -162,8 +179,25 @@ impl Settings {
         if sign_in {
             all = all.merge(eno_auth::routes::providers::routes());
         }
+        if pictures {
+            all = all.merge(listing_images::routes());
+        }
         Ok(Some(all.with_state(cx)))
     }
+}
+
+/// `/sitemap.xml` and every file under `/sitemaps/`. Each document is built at its first question and then kept for a day. Which
+/// addresses go here is `rust/routes.toml`'s to say: the guides in them are those of this image's `rust/contract`. A build has the usual
+/// time for a statement: nobody waits for it but the first visitor after a start, and he is Next's when nginx has waited long enough.
+fn sitemaps(cx: &Cx, places: &Db, edition: &EditionConfig) -> Router<Cx> {
+    let db = places.with_share(SITEMAP_PLACES);
+    let scope = EditionScope::new(db.clone(), edition);
+    let reads = SitemapReads::new(Cx { db, ..cx.clone() }, scope);
+    Router::new()
+        .merge(sitemap_xml::routes(&reads))
+        .merge(sitemaps_pages_xml::routes(&reads))
+        .merge(sitemaps_vi_xml::routes(&reads))
+        .merge(sitemaps_file::routes(&reads))
 }
 
 /// The feed, the building pins, which count what it finds, and the brands.
@@ -195,11 +229,35 @@ fn search(cx: &Cx, edition: &EditionConfig) -> SearchDeps {
 }
 
 fn mcp(search: SearchDeps, keys: bool) -> Router<Cx> {
-    use eno_agents::routes::{mcp, mcp_search};
+    use eno_agents::routes::{
+        mcp::{self, At},
+        mcp_search,
+    };
 
-    let split = from_fn_with_state(keys, all_but_reads);
-    let signed_in = mcp::reads(search.clone()).layer(split);
-    signed_in.merge(mcp_search::reads(search))
+    let signed_in = |at| {
+        let split = from_fn_with_state(Server::SignedIn { at, keys }, all_but_reads);
+        mcp::reads(at, search.clone()).layer(split)
+    };
+    At::ALL
+        .map(signed_in)
+        .into_iter()
+        .fold(mcp_search::reads(search.clone()), Router::merge)
+}
+
+/// The MCP server of the documentation, and what each of the servers says about itself: no listing is read for any of them.
+fn mcp_documents() -> Router<Cx> {
+    use eno_agents::routes::{
+        mcp_ads_server_card, mcp_clients_grok, mcp_clients_grok_build, mcp_docs,
+        mcp_docs_server_card, mcp_search_server_card,
+    };
+
+    Router::new()
+        .merge(mcp_docs::routes().layer(from_fn_with_state(Server::Docs, all_but_reads)))
+        .merge(mcp_docs_server_card::routes())
+        .merge(mcp_ads_server_card::routes())
+        .merge(mcp_search_server_card::routes())
+        .merge(mcp_clients_grok::routes())
+        .merge(mcp_clients_grok_build::routes())
 }
 
 /// None of these routes changes anything, so none asks Next to refresh a page. Until the two settings are there a wave that does gets a
@@ -218,7 +276,8 @@ fn routes(facts: SiteFactsCache) -> Router<Cx> {
     use eno_listings::routes::price_guidance;
     use eno_pages::routes::{
         feed_xml, feeds_chatgpt, feeds_chatgpt_jsonl_gz, feeds_facebook_catalog,
-        feeds_facebook_rentals, feeds_google_shopping, schema_feed_jsonl, teacher_cost_csv,
+        feeds_facebook_rentals, feeds_google_shopping, indexnow_key_file, schema_feed_jsonl,
+        teacher_cost_csv,
     };
 
     Router::new()
@@ -233,7 +292,9 @@ fn routes(facts: SiteFactsCache) -> Router<Cx> {
         .merge(feeds_google_shopping::routes())
         .merge(price_guidance::routes())
         .merge(native_widget::routes())
+        .merge(indexnow_key_file::routes())
         .merge(well_known())
+        .merge(mcp_documents())
 }
 
 /// What the partner API says about itself.
@@ -243,9 +304,11 @@ fn status_reads() -> Router<Cx> {
     Router::new().merge(v1::routes()).merge(v1_status::routes())
 }
 
-/// What all public reads of listings and the searches of assistants hold of the pool together. One place is only for counters, so three
-/// are left for the reads of everybody who is signed in.
+/// What all public reads of listings, the sitemaps and the searches of assistants hold of the pool together. One place is only for
+/// counters, so three are left for the reads of everybody who is signed in.
 const LISTING_PLACES: usize = 8;
+/// What the sitemaps may hold of [`LISTING_PLACES`]: one document is built at a time, and asks up to two questions at once.
+const SITEMAP_PLACES: usize = 2;
 /// For one of their statements, the wait for a place included. The usual ones take a tenth of a second.
 const STATEMENT: Duration = Duration::from_secs(8);
 /// For the whole answer after the wait for a turn: with [`WAIT`] below the 15 s after which nginx would ask Next the same dear question.
@@ -319,21 +382,24 @@ fn listing_reads(counts: bool) -> Router<Cx> {
         .merge(search_trending::routes(counts))
 }
 
-/// The guard gives each public spelling its route here. `openai-apps-challenge` is in [`crate::documents`]; `agent-card`, `ai-catalog` and
-/// `ucp` are not written yet and stay with Next.
+/// The guard gives each public spelling its route here. `openai-apps-challenge` is in [`crate::documents`].
 fn well_known() -> Router<Cx> {
     use eno_agents::routes::{
-        well_known_aasa, well_known_api_catalog, well_known_http_message_signatures_directory,
-        well_known_mcp_server_card, well_known_muse_challenge,
-        well_known_oauth_authorization_server, well_known_oauth_protected_resource,
-        well_known_oauth_protected_resource_mcp, well_known_oauth_protected_resource_mcp_ads,
+        well_known_aasa, well_known_agent_card, well_known_ai_catalog, well_known_api_catalog,
+        well_known_http_message_signatures_directory, well_known_mcp_server_card,
+        well_known_muse_challenge, well_known_oauth_authorization_server,
+        well_known_oauth_protected_resource, well_known_oauth_protected_resource_mcp,
+        well_known_oauth_protected_resource_mcp_ads,
         well_known_oauth_protected_resource_mcp_chatgpt,
         well_known_oauth_protected_resource_mcp_pilot, well_known_oauth_protected_resource_origin,
-        well_known_poppy,
+        well_known_poppy, well_known_ucp,
     };
 
     Router::new()
         .merge(well_known_aasa::routes())
+        .merge(well_known_agent_card::routes())
+        .merge(well_known_ai_catalog::routes())
+        .merge(well_known_ucp::routes())
         .merge(well_known_api_catalog::routes())
         .merge(well_known_http_message_signatures_directory::routes())
         .merge(well_known_mcp_server_card::routes())
@@ -351,7 +417,9 @@ fn well_known() -> Router<Cx> {
 #[cfg(test)]
 #[allow(clippy::unwrap_used)]
 mod tests {
+    use axum::body::Body;
     use eno_db::{DbConfig, RoleCheck};
+    use tower::ServiceExt;
 
     use super::*;
 
@@ -366,5 +434,34 @@ mod tests {
         });
         assert!(settings.routes(&db, false).unwrap().is_some());
         assert!(eno_agents::mcp_docs_tools::site_facts_shared());
+    }
+
+    /// `OPTIONS` is answered by a route alone, and builds nothing.
+    #[tokio::test]
+    async fn the_sitemaps_and_the_pictures_are_mounted() {
+        let nobody = "postgres://nobody@127.0.0.1:9/none";
+        let nobody = DbConfig::new(nobody).unwrap().role_check(RoleCheck::Off);
+        let db = Db::open(&nobody).unwrap();
+        let settings = Settings::new(|name| match name {
+            "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
+            "HIDDEN_DESK_OWNER_EMAILS" => Some("desk@example.test".to_owned()),
+            "NEXT_PUBLIC_SUPABASE_URL" => Some("http://127.0.0.1:9".to_owned()),
+            _ => None,
+        });
+        let router = eno_guard::as_next_sends(settings.routes(&db, false).unwrap().unwrap());
+        for path in [
+            "/sitemap.xml",
+            "/sitemaps/pages.xml",
+            "/sitemaps/vi.xml",
+            "/sitemaps/ko.xml",
+            "/sitemaps/bing-folders.xml",
+            "/sitemaps/listings-0.xml",
+            "/listing-images",
+        ] {
+            let request = Request::builder().method(Method::OPTIONS).uri(path);
+            let request = request.body(Body::empty()).unwrap();
+            let answer = router.clone().oneshot(request).await.unwrap();
+            assert_eq!(answer.status(), StatusCode::NO_CONTENT, "{path}");
+        }
     }
 }

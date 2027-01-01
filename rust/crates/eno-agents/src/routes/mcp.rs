@@ -143,12 +143,23 @@ pub enum At {
 }
 
 impl At {
+    pub const ALL: [Self; 3] = [Self::Main, Self::Chatgpt, Self::Ads];
+
+    fn path(self) -> &'static str {
+        match self {
+            Self::Main => "/api/mcp",
+            Self::Chatgpt => "/api/mcp/chatgpt",
+            Self::Ads => MCP_ADS_PATH,
+        }
+    }
+
     fn ads(self) -> bool {
         self == Self::Ads
     }
 
     /// Tools this address does not have.
-    fn hides(self, name: &str) -> bool {
+    #[must_use]
+    pub fn hides(self, name: &str) -> bool {
         match self {
             Self::Ads => ADS_HIDDEN_TOOLS.contains(&name),
             Self::Main | Self::Chatgpt => AD_BUYING_TOOLS.contains(&name),
@@ -168,11 +179,8 @@ impl At {
 
     /// `WWW-Authenticate`: where the sign-in is found, and what it asks for.
     fn challenge(self, issuer: &str) -> String {
-        let (path, extra) = match self {
-            Self::Main => ("/api/mcp", ""),
-            Self::Chatgpt => ("/api/mcp/chatgpt", ""),
-            Self::Ads => (MCP_ADS_PATH, " ads:write"),
-        };
+        let path = self.path();
+        let extra = if self.ads() { " ads:write" } else { "" };
         format!(
             "Bearer resource_metadata=\"{issuer}/.well-known/oauth-protected-resource{path}\", scope=\"listings:read listings:write analytics:read messages:read messages:write{extra}\""
         )
@@ -654,8 +662,17 @@ fn rate_headers(limit: i32, remaining: i32) -> Rate {
 
 /// A refusal written as `new Response(JSON.stringify(…))`: the content type has no charset.
 fn plain(status: StatusCode, id: Option<&Value>, code: i32, message: &str) -> Response {
-    let kind = [(header::CONTENT_TYPE, "application/json")];
-    (status, CORS, kind, error(id, code, message).to_string()).into_response()
+    // An id may be a number, and JavaScript spells one in its own way.
+    match js_compat::json::stringify(&error(id, code, message)) {
+        Ok(body) => {
+            let kind = [(header::CONTENT_TYPE, "application/json")];
+            (status, CORS, kind, body).into_response()
+        }
+        Err(failure) => {
+            tracing::error!(error = %failure, "[mcp] a refusal cannot be written");
+            bare_500()
+        }
+    }
 }
 
 fn challenged(mut response: Response, challenge: &str) -> Response {
@@ -925,9 +942,9 @@ pub fn routes<P: AdPixels>(deps: Arc<McpDeps<P>>) -> Router<Cx> {
     Router::new().route("/api/mcp", methods(At::Main, deps))
 }
 
-/// The address where only the tools of [`PUBLIC_READS`] and [`SHOP_READS`] are run. ⛔ Calls of the others must be kept away.
-pub fn reads(search: SearchDeps) -> Router<Cx> {
-    Router::new().route("/api/mcp", methods_with(At::Main, Reads(search)))
+/// An address where only the tools of [`PUBLIC_READS`] and [`SHOP_READS`] are run. ⛔ Calls of the others must be kept away.
+pub fn reads(at: At, search: SearchDeps) -> Router<Cx> {
+    Router::new().route(at.path(), methods_with(at, Reads(search)))
 }
 
 /// GET, POST and OPTIONS as they answer at one address.

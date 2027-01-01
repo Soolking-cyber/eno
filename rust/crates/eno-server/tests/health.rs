@@ -6,7 +6,7 @@ use axum::{
 use eno_guard::Guard;
 use eno_server::{
     BUILD_SHA, Pilot, app, counters, database, own_reads, partner_reads, pilot, settings,
-    sign_in_helpers, uploads,
+    sign_in_helpers, ucp_checkout, uploads,
 };
 use tower::ServiceExt;
 
@@ -120,6 +120,14 @@ fn everything() -> axum::Router {
         "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
         "NODE_ENV" => Some("production".to_owned()),
         "ENO_RS_PARTNER_KEYS" => Some("on".to_owned()),
+        "ENO_RS_UCP_CHECKOUT" | "HIDDEN_DESK_OWNER_EMAILS" => checkout_env(name),
+        "CF_TURN_KEY_ID" | "CF_TURN_KEY_API_TOKEN" => Some("nobody asks".to_owned()),
+        "ENO_RS_SIGN_IN" => Some("on".to_owned()),
+        "SUPABASE_INTERNAL_FETCH" => Some("true".to_owned()),
+        "ENO_RS_OTP_CHANNELS" => Some("none".to_owned()),
+        "RESEND_API_KEY" | "SUPABASE_SECRET_KEY" | "TURNSTILE_SECRET_KEY" => {
+            Some("nobody asks".to_owned())
+        }
         _ => uploads_env(name).or_else(|| sign_in_env(name)),
     };
     app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap()
@@ -166,6 +174,37 @@ async fn ask(app: axum::Router, method: &str, path: &str) -> axum::response::Res
         .header("x-eno-edge", SECRET)
         .body(Body::empty());
     app.oneshot(request.unwrap()).await.unwrap()
+}
+
+/// A catalogue is longer than what other addresses take: it goes on to Next whoever sends it, through the guard and its limit on every body.
+#[tokio::test]
+async fn a_long_body_to_an_mcp_server_goes_on_to_next() {
+    let app = everything();
+    let key = format!("Bearer eno_live_{}", "a1".repeat(16));
+    for path in [
+        "/api/mcp",
+        "/api/mcp/ads",
+        "/api/mcp/chatgpt",
+        "/api/mcp/docs",
+    ] {
+        for credential in [None, Some(&*key), Some("Bearer aaaa.bbbb")] {
+            for size in [65_537, 11 << 20] {
+                let mut request = Request::post(path)
+                    .header("host", "eno.vn")
+                    .header("x-eno-edge", SECRET)
+                    .header("content-type", "application/json");
+                if let Some(credential) = credential {
+                    request = request.header("authorization", credential);
+                }
+                let request = request.body(Body::from(" ".repeat(size))).unwrap();
+                let answer = app.clone().oneshot(request).await.unwrap();
+                let about = format!("{path} {size} {}", credential.is_some());
+                assert_eq!(answer.status(), StatusCode::OK, "{about}");
+                let to = answer.headers().get("x-accel-redirect");
+                assert_eq!(to.unwrap(), "@eno_rs_to_next", "{about}");
+            }
+        }
+    }
 }
 
 /// The addresses of a group: `paths` in routes.toml, on one line.
@@ -393,6 +432,31 @@ async fn the_reads_of_signed_in_people_are_here_with_all_their_settings_or_not_a
     }
 }
 
+/// The key of the relay makes the login of an answer and takes it back at the end. Without it no address of a call is here, and all others are.
+#[tokio::test]
+async fn a_call_is_here_only_with_the_key_of_the_relay() {
+    let there = async |missing: &str| {
+        let env = |name: &str| match name {
+            _ if name == missing => None,
+            "CF_TURN_KEY_ID" | "CF_TURN_KEY_API_TOKEN" => Some("nobody asks".to_owned()),
+            "ENO_RS_DATABASE_URL" => Some("postgres://eno_rust@127.0.0.1:1/x".to_owned()),
+            _ => counters_env(name),
+        };
+        let app = app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap();
+        assert_eq!(ask(app.clone(), "GET", "/api/me").await.status(), 200);
+        let mut there = Vec::new();
+        for path in ["ringing", "x", "x/state", "x/accept", "x/end"] {
+            let path = format!("/api/calls/{path}");
+            there.push(ask(app.clone(), "PROBE", &path).await.status() != StatusCode::NOT_FOUND);
+        }
+        there
+    };
+    assert_eq!(there("").await, [true; 5]);
+    for missing in ["CF_TURN_KEY_ID", "CF_TURN_KEY_API_TOKEN"] {
+        assert_eq!(there(missing).await, [false; 5], "{missing}");
+    }
+}
+
 /// A key's reads save when it was last used, so they have a switch of their own.
 #[test]
 fn the_reads_of_partners_wait_for_their_switch() {
@@ -513,6 +577,99 @@ async fn the_steps_of_a_sign_in_wait_for_their_switch_and_their_key() {
     assert_eq!(url.status(), 200);
     let url = to_bytes(url.into_body(), 4096).await.unwrap();
     assert_eq!(url, r#"{"ready":false}"#);
+}
+
+/// The checkout of UCP: each address with the methods it answers.
+const CHECKOUT: [(&str, &[&str]); 4] = [
+    ("/api/ucp/checkout-sessions", &["POST"]),
+    ("/api/ucp/checkout-sessions/probe", &["GET", "HEAD", "PUT"]),
+    ("/api/ucp/checkout-sessions/probe/cancel", &["POST"]),
+    ("/api/ucp/checkout-sessions/probe/complete", &["POST"]),
+];
+
+fn checkout_env(name: &str) -> Option<String> {
+    let value = match name {
+        "ENO_RS_UCP_CHECKOUT" => "on",
+        "ENO_RS_DATABASE_URL" => "postgres://eno_rust@127.0.0.1:1/x",
+        "HIDDEN_DESK_OWNER_EMAILS" => "desk@example.com",
+        "NEXT_PUBLIC_APP_URL" => "https://eno.vn",
+        "NEXT_PUBLIC_ENO_EDITION" => "marketplace",
+        _ => return None,
+    };
+    Some(value.to_owned())
+}
+
+/// It waits for its switch and every setting, and a mistake there takes nothing else away.
+#[tokio::test]
+async fn the_checkout_of_ucp_waits_for_its_switch() {
+    let with = |changed: &'static str, to: Option<&'static str>| {
+        move |name: &str| match name {
+            _ if name == changed => to.map(str::to_owned),
+            _ => checkout_env(name),
+        }
+    };
+    for (changed, to, there) in [
+        ("nothing", None, true),
+        ("ENO_RS_UCP_CHECKOUT", None, false),
+        ("ENO_RS_UCP_CHECKOUT", Some("off"), false),
+        ("ENO_RS_UCP_CHECKOUT", Some("true"), false),
+        ("HIDDEN_DESK_OWNER_EMAILS", None, false),
+        ("HIDDEN_DESK_OWNER_EMAILS", Some(" , "), false),
+        ("NEXT_PUBLIC_APP_URL", Some(""), false),
+        ("NEXT_PUBLIC_ENO_EDITION", Some("services"), false),
+    ] {
+        let env = with(changed, to);
+        let server = app(guard(), pilot(env).unwrap(), database(env).unwrap()).unwrap();
+        for (path, _) in CHECKOUT {
+            let found = ask(server.clone(), "PROBE", path).await.status() != StatusCode::NOT_FOUND;
+            assert_eq!(found, there, "{path} with {changed} = {to:?}");
+        }
+        assert_eq!(ask(server, "PROBE", "/api/translate").await.status(), 405);
+    }
+    for (changed, to) in [
+        ("ENO_RS_UCP_CHECKOUT", Some("true")),
+        ("NEXT_PUBLIC_APP_URL", None),
+        ("NEXT_PUBLIC_ENO_EDITION", None),
+    ] {
+        let error = ucp_checkout(with(changed, to)).err().unwrap();
+        assert!(error.contains(changed), "{error}");
+    }
+    assert!(ucp_checkout(|_| None).unwrap().is_none());
+}
+
+/// A platform that does not name itself is refused before anything is read, so a question of a stranger is a probe that costs nothing.
+#[tokio::test]
+async fn the_checkout_of_ucp_answers_its_methods_and_nothing_else() {
+    let server = app(
+        guard(),
+        pilot(checkout_env).unwrap(),
+        database(checkout_env).unwrap(),
+    )
+    .unwrap();
+    for (path, methods) in CHECKOUT {
+        for method in ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"] {
+            let answer = ask(server.clone(), method, path).await;
+            let status = if methods.contains(&method) { 400 } else { 405 };
+            assert_eq!(answer.status(), status, "{method} {path}");
+        }
+        for method in methods.iter().filter(|m| ["POST", "PUT"].contains(m)) {
+            let foreign = Request::builder().method(*method).uri(path);
+            let foreign = foreign
+                .header("host", "eno.vn")
+                .header("origin", "https://probe.invalid");
+            let foreign = foreign.body(Body::empty()).unwrap();
+            let answer = server.clone().oneshot(foreign).await.unwrap();
+            assert_eq!(answer.status(), StatusCode::FORBIDDEN, "{method} {path}");
+        }
+        let options = ask(server.clone(), "OPTIONS", path).await;
+        assert_eq!(options.status(), 204, "{path}");
+        let allowed = &options.headers()["access-control-allow-methods"];
+        assert_eq!(allowed, "GET, POST, PUT, OPTIONS");
+    }
+    let probe = ask(server.clone(), "GET", CHECKOUT[1].0).await;
+    let probe = to_bytes(probe.into_body(), 4096).await.unwrap();
+    let probe: serde_json::Value = serde_json::from_slice(&probe).unwrap();
+    assert_eq!(probe["messages"][0]["code"], "invalid_profile_url");
 }
 
 const UPLOADS: [&str; 3] = [
@@ -719,6 +876,7 @@ async fn a_route_that_lacks_what_it_needs_is_not_here() {
             "/pricing.md",
             "/md/pricing",
             "/api/native/promo-slides",
+            "/webmcp.js",
         ];
         let expected = if free.contains(&path) { 405 } else { 404 };
         assert_eq!(answer.status(), expected, "{path}");
@@ -794,7 +952,12 @@ fn the_fake_services_can_only_be_on_this_machine() {
     }
 }
 
-const WRITES: [&str; 13] = [
+const WRITES: [&str; 18] = [
+    "/api/auth/email-link",
+    "/api/auth/native-session",
+    "/api/auth/password",
+    "/api/auth/signed-out",
+    "/api/auth/verify",
     "/api/csp-report",
     "/api/listings/{id}/view",
     "/api/page-speed",
@@ -811,7 +974,7 @@ const WRITES: [&str; 13] = [
 ];
 
 /// What a signed-in person writes: the methods of the address, one that writes, and what a guest reads.
-const OWN_WRITES: [(&str, &str, &str, u16); 44] = [
+const OWN_WRITES: [(&str, &str, &str, u16); 50] = [
     ("/api/listings/{id}/status", "OPTIONS, POST", "POST", 401),
     ("/api/listings/{id}/sold", "OPTIONS, POST", "POST", 401),
     ("/api/listings/{id}", "DELETE, OPTIONS", "DELETE", 401),
@@ -957,6 +1120,12 @@ const OWN_WRITES: [(&str, &str, &str, u16); 44] = [
     ("/api/push/subscription", "OPTIONS, POST", "POST", 401),
     ("/api/push/native-subscribe", "OPTIONS, POST", "POST", 401),
     ("/api/push/native-unsubscribe", "OPTIONS, POST", "POST", 401),
+    ("/api/calls/{id}/accept", "OPTIONS, POST", "POST", 401),
+    ("/api/calls/{id}/decline", "OPTIONS, POST", "POST", 401),
+    ("/api/calls/{id}/end", "OPTIONS, POST", "POST", 401),
+    ("/api/calls/{id}/heartbeat", "OPTIONS, POST", "POST", 401),
+    ("/api/calls/{id}/signal", "OPTIONS, POST", "POST", 401),
+    ("/api/calls/{id}/telemetry", "OPTIONS, POST", "POST", 401),
 ];
 
 /// Another website is refused before the route runs, and a guest before anything is written.
@@ -991,6 +1160,10 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
     for path in ported() {
         let own = OWN_WRITES.iter().any(|(own, ..)| *own == path);
         if own || WRITES.contains(&path) || steps().any(|step| step == path) {
+            continue;
+        }
+        // A test of its own.
+        if path.starts_with("/api/ucp/checkout-sessions") {
             continue;
         }
         // Reads the terms, and counts a search that was sent off.
@@ -1032,7 +1205,9 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
             assert_eq!(headers["access-control-allow-origin"], "*");
             continue;
         }
-        let mcp = path.starts_with("/api/mcp") && !path.contains("server-card");
+        let mcp = path.starts_with("/api/mcp")
+            && !path.contains("server-card")
+            && !path.contains("/clients/");
         // Some answer OPTIONS themselves.
         let (name, methods) = if path.ends_with("api-catalog") {
             ("access-control-allow-methods", "GET, HEAD, OPTIONS")

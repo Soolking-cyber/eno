@@ -44,6 +44,7 @@ async fn ask(request: axum::http::request::Builder, body: impl Into<Body>) -> Re
         .route("/api/larger", post(larger))
         .route("/api/translate", post(larger))
         .route("/api/upload", post(larger))
+        .route("/api/calls/{id}/signal", post(larger))
         .route("/privacy", get(|| async { "a page" }));
     let settings = Settings {
         edge_secret: Secret::new("s3cret"),
@@ -131,6 +132,12 @@ async fn a_body_is_capped_whatever_the_route_allows_unless_the_guard_lets_more_t
         ("/api/translate", 1_048_576, StatusCode::OK),
         ("/api/translate", 1_048_577, StatusCode::PAYLOAD_TOO_LARGE),
         ("/api/upload", 25 << 20, StatusCode::OK),
+        ("/api/calls/c1/signal", 294_912, StatusCode::OK),
+        (
+            "/api/calls/c1/signal",
+            294_913,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
     ] {
         let body = format!("\"{}\"", "a".repeat(bytes - 2));
         let answer = ask(Request::post(path).header(EDGE.0, EDGE.1), body).await;

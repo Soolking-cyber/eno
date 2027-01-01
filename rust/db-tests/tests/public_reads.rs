@@ -758,6 +758,23 @@ const PLACES: [&str; 2] = [
     "/api/brands/l1-brand/models",
 ];
 
+/// The schools are dated through a function of the database. A sitemap that may not call it leaves them out and still answers 200.
+async fn the_schools_of_the_sitemap_need_their_right() {
+    const SCHOOL: &str = "/schools/abc-english<";
+    const FILE: &str = "/sitemaps/pages.xml";
+    let (status, whole) = ask(&server().0, FILE, false).await;
+    assert_eq!((status, whole.contains(SCHOOL)), (200, true));
+    let mut owner = common::owner().await;
+    let right = "EXECUTE ON FUNCTION school_review_facts()";
+    let taken = format!("REVOKE {right} FROM eno_rust");
+    owner.execute(AssertSqlSafe(taken)).await.expect("revoke");
+    // A server of its own, which has no copy yet.
+    let (status, without) = ask(&server().0, FILE, false).await;
+    let back = format!("GRANT {right} TO eno_rust");
+    owner.execute(AssertSqlSafe(back)).await.expect("grant");
+    assert_eq!((status, without.contains(SCHOOL)), (200, false));
+}
+
 async fn places_and_listing_files(app: &Router) {
     let (status, map) = ask(app, "/api/listings/map?brand=l1-brand", false).await;
     assert_eq!(status, 200, "{map}");
@@ -784,11 +801,18 @@ async fn places_and_listing_files(app: &Router) {
     for id in ["l1-desk", "l1-desk-flat", "l1-draft"] {
         assert!(!submitted.contains(&format!("/listings/{id}<")), "{id}");
     }
-    // Next has the files that name guides and landing pages.
+    // The files that name guides and landing pages, and the root.
     for file in ["pages", "vi", "ko", "bing-folders"] {
-        let (status, _) = ask(app, &format!("/sitemaps/{file}.xml"), false).await;
-        assert_eq!(status, 404, "{file}");
+        let (status, xml) = ask(app, &format!("/sitemaps/{file}.xml"), false).await;
+        assert_eq!((status, xml.contains("<urlset")), (200, true), "{file}");
     }
+    let (status, root) = ask(app, "/sitemap.xml", false).await;
+    assert_eq!(status, 200, "{root}");
+    assert!(root.contains("<loc>https://"), "{root}");
+    for id in ["l1-desk", "l1-desk-flat", "l1-draft"] {
+        assert!(!root.contains(&format!("/listings/{id}<")), "{id}");
+    }
+    the_schools_of_the_sitemap_need_their_right().await;
     let mut owner = common::owner().await;
     // Both are kept once they are made, so each question goes to a server of its own.
     let answers = async || {

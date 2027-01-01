@@ -18,7 +18,7 @@
 #   probe    a GET of the group that answers 200, asked through nginx after every switch. Needed when methods has GET.
 #   probe_status  401 for a route that refuses a guest: the probe carries no session, and `probe_has` then says how the refusal reads.
 #            405 for one that only takes a POST and says so itself. 307 for a way back of a sign-in: without a code it leads home. 302 for a
-#            button that leads to another site: without a listing it leads home.
+#            button that leads to another site: without a listing it leads home. 400 for one that first asks who calls, and the probe names nobody.
 #   probe_has  what one line of that answer must match, headers (names in lower case) or body, as `grep -E` reads it. For a route that
 #            also answers 200 when something behind it is broken.
 #
@@ -308,6 +308,36 @@ paths = ["/.well-known/api-catalog", "/.well-known/http-message-signatures-direc
 probe = "/.well-known/api-catalog"
 probe_has = '"linkset":'
 
+# Three cards for agents. Fixed for a release: no database is read.
+[[group]]
+name = "well-known-cards"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/.well-known/agent-card.json", "/.well-known/agent.json", "/.well-known/ai-catalog.json"]
+probe = "/.well-known/agent-card.json"
+probe_has = '"skills":'
+
+# The shop's profile for UCP clients. The addresses it names are other groups' or Next's.
+[[group]]
+name = "well-known-ucp"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/.well-known/ucp"]
+probe = "/.well-known/ucp"
+probe_has = '"ucp":'
+
+# The script of the browser agent's tools.
+[[group]]
+name = "webmcp-js"
+owner = "launch-l1"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/webmcp.js"]
+probe = "/webmcp.js"
+probe_has = 'registerTool'
+
 # --- Public reads that follow the launch waves ---
 # What the partner API says about itself, by its own address and by its root. Any other method of the root stays with Next.
 [[group]]
@@ -410,6 +440,42 @@ methods = ["GET", "HEAD"]
 paths = ["/sitemaps/listings-{k}.xml"]
 probe = "/sitemaps/listings-0.xml"
 probe_has = "<loc>https://eno[.]vn/listings/"
+
+# ⛔ Before any of the three sitemap groups is on: their documents hold the guides of the Rust image's rust/contract, and a guide carry
+# that does not rebuild the image leaves them behind Next's. `eno-route.sh on` only asks this at the switch.
+
+# The whole sitemap, or the index of the files once the site is large.
+[[group]]
+name = "sitemap-root"
+owner = "group-2"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/sitemap.xml"]
+probe = "/sitemap.xml"
+probe_has = "<loc>https://eno[.]vn/"
+
+# The pages that are not listings, their Vietnamese cut, one file for each live language folder, and Bing's. A language folder that
+# goes live later is Next's until it is added here.
+[[group]]
+name = "sitemap-pages"
+owner = "group-2"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/sitemaps/pages.xml", "/sitemaps/vi.xml", "/sitemaps/ru.xml", "/sitemaps/ko.xml", "/sitemaps/fr.xml", "/sitemaps/zh-hans.xml", "/sitemaps/zh-hant.xml", "/sitemaps/ja.xml", "/sitemaps/km.xml", "/sitemaps/ms.xml", "/sitemaps/th.xml", "/sitemaps/hi.xml", "/sitemaps/fil.xml", "/sitemaps/id.xml", "/sitemaps/lo.xml", "/sitemaps/de.xml", "/sitemaps/pl.xml", "/sitemaps/ta.xml", "/sitemaps/es.xml", "/sitemaps/my.xml", "/sitemaps/tr.xml", "/sitemaps/ar.xml", "/sitemaps/he.xml", "/sitemaps/bing-folders.xml"]
+probe = "/sitemaps/pages.xml"
+probe_has = "<loc>https://eno[.]vn/"
+
+# A public picture of a listing, for a direct visitor. Next's image optimizer asks Next's own route inside its process, which stays.
+# Without `key` the answer is a 400 that nothing keeps: no object of the storage is sure to stay.
+[[group]]
+name = "listing-images"
+owner = "group-2"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/listing-images"]
+probe = "/listing-images"
+probe_status = 400
+probe_has = "cache-control: no-store"
 
 # The places of the browse map.
 [[group]]
@@ -544,6 +610,31 @@ methods = ["GET", "HEAD"]
 paths = ["/api/calls/config"]
 probe = "/api/calls/config"
 probe_has = '^\{"enabled":false,"video":false,"protocolVersion":[0-9]+,"userId":null\}$'
+
+# --- A call, from the ringing on (group calls) ---
+# In the container only with the key of the relay (crates/eno-server/src/calls.rs) and the rights of a call (scripts/db-gate/grants.toml).
+# Compared with TypeScript: calls_tests.rs of crates/eno-calls, and with the service's own login rust/db-tests/tests/own_calls.rs.
+# ⛔ Both groups go on together, and off together: a call is one conversation of these addresses. Next may begin a call, end one after a block
+# and sweep meanwhile, since all of it is in the database.
+# `/api/calls/config` is a group of its own.
+[[group]]
+name = "calls-reads"
+owner = "calls"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/calls/ringing", "/api/calls/{id}", "/api/calls/{id}/state"]
+except = ["/api/calls/config"]
+probe = "/api/calls/ringing"
+probe_status = 401
+probe_has = '^\{"error":"auth_required"\}$'
+
+[[group]]
+name = "calls-writes"
+owner = "calls"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/calls/{id}/accept", "/api/calls/{id}/decline", "/api/calls/{id}/end", "/api/calls/{id}/heartbeat", "/api/calls/{id}/signal", "/api/calls/{id}/telemetry"]
+
 # --- Uploads: they write files, and a visitor waits for each. ---
 # No probe: there is no GET, and `on` asks with a write the guard refuses. In the container only with the settings of
 # crates/eno-server/src/uploads.rs, `upload` also only with the photo process, 2 GB of memory and a model that reads photos. The two groups and Next share all that is
@@ -941,6 +1032,65 @@ on = true
 methods = ["POST"]
 paths = ["/api/auth/apple/nonce"]
 
+# --- Signing in by mail and with a password (crates/eno-server/src/sign_in_sessions.rs) ---
+# In the container with ENO_RS_SIGN_IN=on, ENO_NEXT_URL and ENO_INTERNAL_SECRET. A session made at one server is good at the other: the cookies, the
+# limits, the failures of a password and the note of the app a code went to are the same. Of the rows only counters are written here, by the
+# functions of scripts/rust-login-sign-in.sql and those that were there.
+# Tested against TypeScript: the recordings in crates/eno-auth/src/routes/session_routes_tests.rs, handoff_routes_tests.rs (the mail) and
+# signed_out_tests.rs.
+
+# Which apps can get a code, for the sign-in form. Needs ENO_RS_OTP_CHANNELS, the apps for which Next has keys, or `none`.
+[[group]]
+name = "otp-channel"
+owner = "sign-in"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/auth/otp-channel"]
+probe = "/api/auth/otp-channel"
+probe_has = '^\{"channel":null,"configured":\{"telegram":(true|false),'
+
+# The address a person signs out from, for the record the law asks for. ⛔ Not before scripts/rust-login-sign-in.sql and `role.mjs --apply`: a note
+# that cannot be written is only a line in the log.
+[[group]]
+name = "signed-out"
+owner = "sign-in"
+on = false
+methods = ["POST"]
+paths = ["/api/auth/signed-out"]
+
+# The session of an app as cookies for its web pages.
+[[group]]
+name = "native-session"
+owner = "sign-in"
+on = false
+methods = ["POST"]
+paths = ["/api/auth/native-session"]
+
+# The code of a mail. ⚠️ Nobody asks this address on eno.vn: the site and the apps ask sb.eno.vn/auth/v1/verify, and eno.conf sends that to Next by a
+# location of its own. This group moves nothing until that location goes by the map too. Needs SUPABASE_INTERNAL_FETCH=true.
+[[group]]
+name = "verify-code"
+owner = "sign-in"
+on = false
+methods = ["POST"]
+paths = ["/api/auth/verify"]
+
+# The two below need secrets of the site: SUPABASE_SECRET_KEY and TURNSTILE_SECRET_KEY, and the mail RESEND_API_KEY and the MAIL_ lines of Next.
+# Without them they are not in the container and `on` refuses.
+[[group]]
+name = "email-link"
+owner = "sign-in"
+on = false
+methods = ["POST"]
+paths = ["/api/auth/email-link"]
+
+[[group]]
+name = "password"
+owner = "sign-in"
+on = false
+methods = ["POST"]
+paths = ["/api/auth/password"]
+
 # The MCP servers. Their tool lists are registered with OpenAI, Google and others: names, texts, schemas and addresses stay as they are.
 # Rust answers the protocol, the search tools and, with ENO_RS_PARTNER_KEYS, what an API key reads of its shop. It hands on to Next
 # (crates/eno-server/src/mcp_split.rs): access tokens, every tool that saves, the chats, the ads, and `search_docs` and `get_doc`, whose
@@ -964,6 +1114,58 @@ paths = ["/api/mcp/search"]
 probe = "/api/mcp/search"
 probe_status = 405
 probe_has = '"message":"GET not supported; use POST\."'
+
+# The addresses of the ChatGPT app and of the agents that buy ads: the server of `mcp` with other tools in its list. Rust hands on what it
+# hands on there: access tokens, every tool that saves, the chats and every ad tool of a caller with a credential.
+[[group]]
+name = "mcp-chatgpt"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/api/mcp/chatgpt"]
+probe = "/api/mcp/chatgpt"
+probe_status = 401
+probe_has = '^www-authenticate: Bearer .*/api/mcp/chatgpt"'
+
+[[group]]
+name = "mcp-ads"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/api/mcp/ads"]
+probe = "/api/mcp/ads"
+probe_status = 401
+probe_has = '^www-authenticate: Bearer .*/api/mcp/ads"'
+
+# The documentation server: Rust answers the protocol, Next `search_docs` and `get_doc`.
+[[group]]
+name = "mcp-docs"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/api/mcp/docs"]
+probe = "/api/mcp/docs"
+probe_status = 405
+probe_has = '"message":"GET not supported; use POST\."'
+
+[[group]]
+name = "mcp-cards"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD", "OPTIONS"]
+paths = ["/api/mcp/ads/server-card", "/api/mcp/docs/server-card", "/api/mcp/search/server-card"]
+probe = "/api/mcp/search/server-card"
+probe_has = '"name":"vn\.eno/search"'
+
+# Who Grok and Grok Build are, as the sign-in reads it.
+[[group]]
+name = "mcp-clients"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/mcp/clients/grok", "/api/mcp/clients/grok-build"]
+probe = "/api/mcp/clients/grok"
+probe_has = '"client_id":'
 
 # A message or an offer: the heart of the chat. What follows it (the bell of an offer here; pushes, the shop's welcome, the teacher's bell and the
 # way back to WhatsApp in Next) needs Next with /api/internal/chat. This group and the next two need scripts/rust-login-chat-writes.sql.
@@ -1264,3 +1466,24 @@ paths = ["/api/v1/ads/{id}/stats"]
 probe = "/api/v1/ads/probe/stats"
 probe_status = 401
 probe_has = 'Invalid or revoked API key'
+
+# The checkout of UCP (rust/crates/eno-server/src/ucp_checkout.rs): quotes for an ad on a listing. It is paid on a page of Next. Both apps keep
+# sessions, keys and budgets in the same rows, so each group can go on and back alone. Before the first: `ENO_RS_UCP_CHECKOUT=on` and its settings,
+# scripts/rust-login-checkout.sql as `postgres`, then `role.mjs --apply`. No probe reaches the two functions of that file.
+[[group]]
+name = "ucp-checkout"
+owner = "agents"
+on = false
+methods = ["POST", "OPTIONS"]
+paths = ["/api/ucp/checkout-sessions", "/api/ucp/checkout-sessions/{id}/cancel", "/api/ucp/checkout-sessions/{id}/complete"]
+
+# The probe names no platform, so it is refused before a row is read.
+[[group]]
+name = "ucp-checkout-session"
+owner = "agents"
+on = false
+methods = ["GET", "HEAD", "PUT", "OPTIONS"]
+paths = ["/api/ucp/checkout-sessions/{id}"]
+probe = "/api/ucp/checkout-sessions/probe"
+probe_status = 400
+probe_has = '"code":"invalid_profile_url"'

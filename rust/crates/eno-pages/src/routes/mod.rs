@@ -10,6 +10,7 @@ pub mod feeds_chatgpt_jsonl_gz;
 pub mod feeds_facebook_catalog;
 pub mod feeds_facebook_rentals;
 pub mod feeds_google_shopping;
+pub mod indexnow_key_file;
 pub mod openapi_json;
 pub mod robots_txt;
 pub mod schema_feed_jsonl;

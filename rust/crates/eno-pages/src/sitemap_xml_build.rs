@@ -3,10 +3,8 @@
 //! The children of the sitemap index, and `/sitemap.xml` itself: one flat `<urlset>` while the site is small, the index once it
 //! is not. The addresses, the bytes of both forms and the predicate of the count belong to `lib/sitemap.ts`.
 
-use crate::sitemaps_file_build::{SitemapError, listing_sitemap_entries};
-use crate::sitemaps_pages_xml_build::{
-    PagesSitemapDeps, PagesSitemapError, RentIndexMode, build_pages_sitemap,
-};
+use crate::sitemaps_file_build::{SitemapError, listing_entries};
+use crate::sitemaps_pages_xml_build::PagesSitemapError;
 use eno_base::lang_pinned::VI_PILOT;
 use eno_core::cx::Cx;
 use eno_core::edition_scope::{EditionScope, ScopeError};
@@ -85,24 +83,26 @@ fn children(host: &str, submitted: u64) -> IndexChildren {
     IndexChildren { submitted, locs }
 }
 
+/// `buildRootSitemap`. `pages` gives the entries of `pages.xml`, built in its `'require'` mode.
+///
+/// # Errors
+/// The count, `pages` or a listing slice fails.
 pub async fn build_root_sitemap(
-    deps: &PagesSitemapDeps<'_>,
+    cx: &Cx,
+    scope: &EditionScope,
+    pages: impl Future<Output = Result<Vec<String>, PagesSitemapError>>,
 ) -> Result<RootSitemap, RootSitemapError> {
-    let children = sitemap_index_children(deps.cx, deps.scope)
+    let children = sitemap_index_children(cx, scope)
         .await
         .map_err(RootSitemapError::Count)?;
     let submitted = children.submitted;
-    let pages = async {
-        build_pages_sitemap(deps, RentIndexMode::Require)
-            .await
-            .map(|pages| pages.entries)
-            .map_err(RootSitemapError::Pages)
-    };
+    let pages = async { pages.await.map_err(RootSitemapError::Pages) };
+    let host = sitemap::site_origin(&cx.config);
     let listings = async {
         let mut entries = Vec::new();
         for k in 0..listing_sitemap_count(submitted) {
             let k = u32::try_from(k).unwrap_or(u32::MAX);
-            let slice = listing_sitemap_entries(deps.cx, k, &VI_PILOT).await;
+            let slice = listing_entries(&cx.db, scope, &host, k, &VI_PILOT).await;
             entries.extend(slice.map_err(RootSitemapError::Listings)?);
         }
         Ok(entries)

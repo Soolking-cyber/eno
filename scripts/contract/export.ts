@@ -455,6 +455,9 @@ const CONTENT = new Set(['content-lists.json', 'guides.json', 'teach-guides.json
 /** Files that every address needs, and by group of rust/routes.toml those that its routes read. A group that is on must stand here. */
 const EVERY = ['errors.json', 'fixed-answers.json', 'guard-cases.json', 'guard.json', 'http.json', 'languages.json', 'rate-limits.json', 'sources.json']
 const GEO = ['geo-cases.json', 'geo.json']
+const SITEMAP = ['guides.json', 'teach-guides.json', 'marketplace-guides.json', 'phone-guides.json', 'tools-registry.json', 'tools-content.json', 'help-topics.json', 'regulations-change-log.json', 'landing-targets.json', 'taxonomy.json', 'listings-districts.json', 'district-words.json', 'i18n.json']
+/** A sitemap that is on lists what these hold: a guide carry without a new export is then an error, not a note. */
+const LISTED = new Set(['guides.json', 'teach-guides.json', 'marketplace-guides.json', 'phone-guides.json', 'tools-registry.json', 'tools-content.json'])
 const READS: Record<string, string[]> = {
   'canary': [], 'health': [], 'fx': [], 'translate': ['i18n.json'],
   'geo': GEO, 'geo-boundaries': GEO, 'geo-boundary': GEO, 'geo-ward-areas': GEO, 'geocode-search': GEO, 'geocode-suggest': GEO, 'reverse-geocode': GEO,
@@ -469,6 +472,8 @@ const READS: Record<string, string[]> = {
   'price-guidance': ['taxonomy.json'],
   'shop-feeds': ['product-feed.json', 'taxonomy.json', 'partner-shops.json', 'small-lists.json', 'i18n.json', 'district-words.json', 'listings-districts.json'],
   'well-known-oauth': [], 'well-known-mcp': [], 'well-known-apple': [], 'well-known-files': [],
+  'well-known-cards': ['a2a-card.json', 'mcp-ad-tools.json', 'mcp-docs-tools.json', 'mcp-messaging-tools.json', 'mcp-search.json', 'mcp-shop-tools.json'],
+  'well-known-ucp': [], 'webmcp-js': ['mcp-search.json', 'webmcp.json'],
   // Public reads that follow the launch waves.
   'v1-status': [], 'v1-root': [], 'auth-providers': [],
   'category-rails': ['feed.json', 'i18n.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
@@ -476,6 +481,7 @@ const READS: Record<string, string[]> = {
   'recommendations': ['feed.json', 'i18n.json', 'small-lists.json', 'taxonomy.json'],
   'search-suggest': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
   'sitemap-listings': ['i18n.json'],
+  'sitemap-root': SITEMAP, 'sitemap-pages': SITEMAP, 'listing-images': [],
   'listings-map': ['district-words.json', 'feed.json', 'geo.json', 'geo-places.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'rever-buildings.json', 'school-logos.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   'brand-models': ['small-lists.json'],
   'listings-feed': ['district-words.json', 'electronics-specs.json', 'feed.json', 'geo.json', 'geo-places.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'picker-provinces.json', 'rever-buildings.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
@@ -485,6 +491,7 @@ const READS: Record<string, string[]> = {
   'notifications': [], 'conversations': [], 'conversations-unread': [], 'me': [], 'saved-listings': [],
   'dashboard': ['dispute-copy.json', 'i18n.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
   'calls-config': ['calls-protocol.json'],
+  'calls-reads': ['calls-protocol.json'], 'calls-writes': ['calls-protocol.json', 'chat-lines.json', 'seats-and-shelves.json'],
   // Uploads.
   'upload': [], 'upload-video': [],
   // What a signed-in person writes.
@@ -506,13 +513,22 @@ const READS: Record<string, string[]> = {
   'teachers-own': ['listings-districts.json', 'teacher-names.json', 'teacher-places.json'], 'teachers-own-write': [],
   'teacher-draft-write': ['listings-districts.json', 'teacher-names.json', 'teacher-places.json'],
   'teacher-contact': ['guard.json', 'seats-and-shelves.json'], 'teacher-files': ['guard.json', 'seats-and-shelves.json'],
+  // The checkout of UCP: whether a listing can be advertised is the public detail of the assistants and the feed's own filter.
+  'ucp-checkout': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
+  'ucp-checkout-session': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
   // Partners and AI agents.
   'openapi-sandbox': ['openapi-sandbox.json'], 'partner-shop': [], 'partner-webhooks': [], 'partner-analytics': [],
   'partner-listings': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
   'mcp': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-ad-tools.json', 'mcp-apps.json', 'mcp-docs-tools.json', 'mcp-messaging-tools.json', 'mcp-search.json', 'mcp-shop-tools.json', 'mcp-skills.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
   'mcp-search': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-apps.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
+  // The same server at two more addresses.
+  'mcp-chatgpt': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-ad-tools.json', 'mcp-apps.json', 'mcp-docs-tools.json', 'mcp-messaging-tools.json', 'mcp-search.json', 'mcp-shop-tools.json', 'mcp-skills.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
+  'mcp-ads': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-ad-tools.json', 'mcp-apps.json', 'mcp-docs-tools.json', 'mcp-messaging-tools.json', 'mcp-search.json', 'mcp-shop-tools.json', 'mcp-skills.json', 'model-lineage.json', 'search-synonyms.json', 'small-lists.json', 'taxonomy.json'],
+  'mcp-docs': ['mcp-docs-tools.json'], 'mcp-cards': [], 'mcp-clients': [],
   // Steps of a sign-in that make no session.
   'native-config': [], 'sign-in-carry': ['teacher-places.json'], 'handoff-url': [], 'handoff': [], 'apple-nonce': [],
+  // Signing in by mail and with a password, and out.
+  'otp-channel': [], 'signed-out': [], 'native-session': [], 'verify-code': [], 'email-link': ['email-sender.json'], 'password': [],
   // A shop's own ads with their figures.
   'own-ads': [],
   // Launch wave L2.
@@ -548,7 +564,7 @@ for (const [name, value] of Object.entries(files)) {
   if (!check) { writeFileSync(path, text); console.log(`wrote ${relative(ROOT, path)} (${text.length} bytes)`); continue }
   const had = existsSync(path) ? readFileSync(path, 'utf8') : ''
   if (had === text) continue
-  if (!strict && CONTENT.has(name) && had) { console.log(`· ${name}: new content since the last export; not a rule`); continue }
+  if (!strict && CONTENT.has(name) && had && !(LISTED.has(name) && groupsOn.some((g) => g === 'sitemap-root' || g === 'sitemap-pages'))) { console.log(`· ${name}: new content since the last export; not a rule`); continue }
   if (!strict && !SERVED.has(name) && had) { console.log(`· ${name}: differs from the code; no address of the Rust service reads it yet`); continue }
   // The list of guides with a page of their own grows with a carry; the rest of the file is a rule.
   const rules = (s: string) => JSON.stringify({ ...JSON.parse(s), guidesSection: '' })

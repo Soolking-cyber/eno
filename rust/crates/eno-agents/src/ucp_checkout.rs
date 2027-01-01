@@ -14,11 +14,11 @@ use std::time::Duration;
 
 use eno_ads::{
     bank::{
-        BANK_VIA, BankOrderStatus, BankOrderView, NewOrder, OrderRefusalCode, create_bank_order,
+        BankOrderStatus, BankOrderView, NewOrder, OrderRefusalCode, create_bank_order,
         get_bank_order, order_status, payable,
     },
     bank_config::bank_config,
-    bank_periods::{BANK_ORDER_DAYS, BankPeriod},
+    bank_periods::{BANK_AWAITING, BANK_ORDER_DAYS, BankPeriod},
     book::{AdError, AdRow},
 };
 use eno_base::log::ErrorInfo;
@@ -39,7 +39,7 @@ use crate::{
     ucp_agent::{CHECKOUT_VERSION, UCP_CHECKOUT},
     ucp_vietqr_handler::{payment_refusal, vietqr_checkout_handlers},
 };
-// In the tests the target is the listing's row: the public detail that `ad_target` reads has tests of its own. The log is caught.
+// In the tests the log is caught, and only the replay of the scenarios takes a listing's row for the target; the routes ask the real `ad_target`.
 #[cfg(test)]
 use tests::stand_in::{ad_target, log_error};
 
@@ -335,11 +335,13 @@ async fn load(db: &Db, id: &str, profile: &str) -> Result<Option<Session>, DbErr
     Ok(session.filter(|s| s.profile == profile))
 }
 
-macro_rules! select_ad {
-    ($rest:literal) => {
+/// An order as a row of the ads. The functions of `scripts/rust-login-checkout.sql` give what a checkout looks at, and that is all this login
+/// may read of an order: the rest is blank.
+macro_rules! select_order {
+    ($from:literal) => {
         concat!(
-            r#"SELECT id, "listingId", "creativeId", "sellerId", "bookedByKeyId", via, status, "startsAt", "endsAt", "durationSec", amount, asset, network, "payTo", "paymentId", "authFrom", "authNonce", "authValidBefore", signature, "payloadJson", "txHash", "settlementJson", "failReason", impressions, clicks, "createdAt", "updatedAt" FROM "ListingAd" "#,
-            $rest
+            r#"SELECT id, NULL::text AS "listingId", NULL::text AS "creativeId", "sellerId", '' AS "bookedByKeyId", 'bank' AS via, status, NULL::timestamp AS "startsAt", NULL::timestamp AS "endsAt", 0 AS "durationSec", amount, '' AS asset, '' AS network, '' AS "payTo", '' AS "paymentId", '' AS "authFrom", '' AS "authNonce", '' AS "authValidBefore", '' AS signature, jsonb_build_object('period', period) AS "payloadJson", NULL::text AS "txHash", NULL::jsonb AS "settlementJson", "failReason", 0 AS impressions, 0 AS clicks, "createdAt", "createdAt" AS "updatedAt" FROM "#,
+            $from
         )
     };
 }
@@ -351,18 +353,18 @@ async fn orders_made_by(
     s: &Session,
     awaiting: Option<&str>,
 ) -> Result<Vec<AdRow>, AdError> {
-    let rows: Vec<AdRow> = sqlx::query_as(select_ad!(
-        r#"WHERE "listingId" = $1 AND via = $2 AND "createdAt" >= $3 AND "payloadJson" #> '{ucpCheckout}' = to_jsonb($4::text)
-             AND ($5::text IS NULL OR ("sellerId" = $5 AND status = 'awaiting_transfer'))
-           ORDER BY "createdAt" DESC, id LIMIT 5"#
+    let mut rows: Vec<AdRow> = sqlx::query_as(select_order!(
+        r#"public.orders_of_checkout($1, $2, $3) ORDER BY "createdAt" DESC, id"#
     ))
-    .bind(&s.listing_id)
-    .bind(BANK_VIA)
-    .bind(moment(&s.created_at)?)
     .bind(&s.id)
-    .bind(awaiting)
+    .bind(&s.listing_id)
+    .bind(moment(&s.created_at)?)
     .fetch_all(db)
     .await?;
+    if let Some(seller) = awaiting {
+        rows.retain(|ad| ad.seller_id == seller && ad.status == BANK_AWAITING);
+    }
+    rows.truncate(5);
     Ok(rows)
 }
 
@@ -391,11 +393,12 @@ async fn current_link(db: &Db, s: &Session, now: DbTime) -> Result<Option<Link>,
     Ok(Some(healed))
 }
 
-async fn order_of(db: &Db, link: Option<&Link>) -> Result<Option<AdRow>, DbError> {
+async fn order_of(db: &Db, id: &str, link: Option<&Link>) -> Result<Option<AdRow>, DbError> {
     let Some(order) = link.and_then(Link::order) else {
         return Ok(None);
     };
-    let row = sqlx::query_as(select_ad!("WHERE id = $1"))
+    let row = sqlx::query_as(select_order!("public.order_of_checkout($1, $2)"))
+        .bind(id)
         .bind(&order.order_id)
         .fetch_optional(db)
         .await?;
@@ -638,7 +641,7 @@ pub async fn get_checkout(
         return Ok(None);
     };
     let link = current_link(&cx.db, &s, now).await?;
-    let order = order_of(&cx.db, link.as_ref()).await?;
+    let order = order_of(&cx.db, id, link.as_ref()).await?;
     Ok(Some(view(cx, &s, link.as_ref(), order.as_ref(), now)))
 }
 
@@ -681,7 +684,7 @@ async fn update(
                     "This checkout can no longer change: its order exists or it was canceled.";
                 error_message("checkout_locked", "unrecoverable", content)
             };
-            let order = order_of(db, Some(link)).await?;
+            let order = order_of(db, id, Some(link)).await?;
             let view = view(cx, &s, Some(link), order.as_ref(), now);
             return Ok(Some(with_message(view, said)));
         }
@@ -731,7 +734,7 @@ pub async fn complete_checkout(
         return Ok(None);
     };
     let link = current_link(&cx.db, &s, now).await?;
-    let order = order_of(&cx.db, link.as_ref()).await?;
+    let order = order_of(&cx.db, id, link.as_ref()).await?;
     let (link, order) = (link.as_ref(), order.as_ref());
     let view = view(cx, &s, link, order, now);
     if !payable_now(link, order, now) {
@@ -780,7 +783,7 @@ async fn cancel(
             return Ok(None);
         };
         let link = current_link(db, &s, now).await?;
-        let order = order_of(db, link.as_ref()).await?;
+        let order = order_of(db, id, link.as_ref()).await?;
         let shown = view(cx, &s, link.as_ref(), order.as_ref(), now);
         let refuse = |view: Reply, severity: &str, content: &str| {
             let said = error_message("cancel_not_allowed", severity, content);

@@ -352,9 +352,23 @@ enum Said {
 }
 
 async fn call(on: &Router, letter: Option<&str>, tool: &str, arguments: Value) -> Said {
+    call_at("/api/mcp", on, letter, tool, arguments).await
+}
+
+async fn call_at(
+    path: &str,
+    on: &Router,
+    letter: Option<&str>,
+    tool: &str,
+    arguments: Value,
+) -> Said {
     let params = json!({ "name": tool, "arguments": arguments });
     let body = json!({ "jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": params });
-    let request = Request::post("/api/mcp").header("content-type", "application/json");
+    let mut request = Request::post(path).header("content-type", "application/json");
+    // The documents are not for those who come past the edge.
+    if path == "/api/mcp/docs" {
+        request = request.header("x-eno-edge", "edge");
+    }
     let credential = letter.map(|letter| format!("Bearer {}", key(letter)));
     let answer = send(
         on,
@@ -367,7 +381,10 @@ async fn call(on: &Router, letter: Option<&str>, tool: &str, arguments: Value) -
         assert_eq!((answer.status, answer.body.as_str()), (200, ""), "{tool}");
         return Said::ByNext;
     }
-    let said: Value = serde_json::from_str(&answer.body).expect("json");
+    let said: Value = serde_json::from_str(&answer.body).unwrap_or_else(|_| {
+        let (status, body) = (answer.status, &answer.body);
+        panic!("{path} {letter:?} {tool}: {status} {body}")
+    });
     let part = said.get("result").or(said.get("error")).cloned();
     Said::Here((answer.status, part.expect("a result or an error")))
 }
@@ -464,6 +481,45 @@ async fn the_tools_of_an_agent(on: &Router) {
         let said = call(on, None, tool, json!({ "query": "x" })).await;
         assert_eq!(said, Said::ByNext, "{tool}");
     }
+    // The addresses beside it: the same shop, the same tools handed on, and other names that nobody knows there.
+    for path in ["/api/mcp/chatgpt", "/api/mcp/ads"] {
+        let mine = found(call_at(path, on, Some("a"), "get_shop", json!({})).await).to_string();
+        assert!(
+            mine.contains("alpha") && !mine.contains("beta"),
+            "{path}: {mine}"
+        );
+        let query = json!({ "q": "thing", "limit": 20 });
+        let public = found(call_at(path, on, None, "search_listings", query).await).to_string();
+        assert!(
+            public.contains("alpha thing") && !public.contains("gamma"),
+            "{path}: {public}"
+        );
+        for tool in ["create_listing", "send_message", "list_ads", "get_ad_offer"] {
+            let said = call_at(path, on, Some("a"), tool, json!({})).await;
+            assert_eq!(said, Said::ByNext, "{path} {tool}");
+        }
+        for letter in [None, Some("a")] {
+            let said = call_at(path, on, letter, "search_docs", json!({ "query": "x" })).await;
+            assert_eq!(
+                said == Said::ByNext,
+                path.ends_with("chatgpt"),
+                "{path}: {said:?}"
+            );
+        }
+        let Said::Here((status, _)) = call_at(path, on, None, "get_shop", json!({})).await else {
+            panic!("{path}")
+        };
+        assert_eq!(status, 401, "{path}");
+    }
+    let said = call_at(
+        "/api/mcp/docs",
+        on,
+        None,
+        "search_docs",
+        json!({ "query": "x" }),
+    )
+    .await;
+    assert_eq!(said, Said::ByNext);
     let after = written().await;
     let changed: Vec<&str> = before
         .iter()

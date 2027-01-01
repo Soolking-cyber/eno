@@ -1,4 +1,4 @@
-//! The four addresses with their real tools and the real cores behind them, against what the TypeScript routes answered on the same
+//! The five addresses with their real tools and the real cores behind them, against what the TypeScript routes answered on the same
 //! rows, and the rows both left (`oracle/live.ts`).
 #![allow(clippy::unwrap_used, clippy::panic)]
 
@@ -30,7 +30,7 @@ use time::OffsetDateTime;
 use tower::ServiceExt;
 
 use super::*;
-use crate::routes::mcp::{PUBLIC_READS, SHOP_READS};
+use crate::routes::mcp::{At, PUBLIC_READS, SHOP_READS};
 
 /// No photo of the recording is opened: the test has no way to the internet.
 #[derive(Debug)]
@@ -319,8 +319,14 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
         let scope = EditionScope::new(cx.db.clone(), &edition.unwrap());
         let feeds = Feeds::without_teachers(&cx, scope.clone());
         let search = SearchDeps::new(&cx, scope, FeedPayloads::without_ads(&cx, feeds));
-        crate::routes::mcp::reads(search.clone())
-            .merge(crate::routes::mcp_search::reads(search))
+        At::ALL
+            .into_iter()
+            .map(|at| crate::routes::mcp::reads(at, search.clone()))
+            .fold(
+                crate::routes::mcp_search::reads(search.clone()),
+                Router::merge,
+            )
+            .merge(crate::routes::mcp_docs::routes())
             .layer(Extension(ClientIp("1.2.3.4".into())))
             .with_state(cx.clone())
     };
@@ -338,6 +344,9 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
         include_str!("../../tests/fixtures/mcp_live-1.jsonl"),
         include_str!("../../tests/fixtures/mcp_live-2.jsonl"),
         include_str!("../../tests/fixtures/mcp_live-3.jsonl"),
+        include_str!("../../tests/fixtures/mcp_live-4.jsonl"),
+        include_str!("../../tests/fixtures/mcp_live-5.jsonl"),
+        include_str!("../../tests/fixtures/mcp_live-6.jsonl"),
     ];
     let (mut seen, mut closed, mut plain) = (0, false, Plain::new());
     let mut headers = Value::Null;
@@ -378,19 +387,33 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
         if !key.is_empty() {
             request = request.header("authorization", format!("Bearer eno_live_{key:Z<32}"));
         }
+        for (name, value) in case
+            .get("sent")
+            .and_then(Value::as_object)
+            .into_iter()
+            .flatten()
+        {
+            request = request.header(name, value.as_str().unwrap());
+        }
         let body = Body::from(plain.with_days(text("text")));
         let asked: Value = serde_json::from_str(text("text")).unwrap_or_default();
+        let at = At::ALL.into_iter().find(|at| at.path() == text("path"));
         let ours = |call: &Value| {
             let tool = call["params"]["name"].as_str();
-            let known =
-                tool.is_some_and(|name| PUBLIC_READS.contains(&name) || SHOP_READS.contains(&name));
-            call["method"] != "tools/call" || known
+            let known = tool.is_some_and(|name| {
+                PUBLIC_READS.contains(&name)
+                    || SHOP_READS.contains(&name)
+                    || at.is_some_and(|at| at.hides(name))
+            });
+            // Without a key every other tool is only a name, but for those of the documents.
+            let docs = tool.is_some_and(|name| DocsTool::by_name(name).is_some());
+            call["method"] != "tools/call" || known || key.is_empty() && at.is_some() && !docs
         };
         let all_ours = match &asked {
             Value::Array(calls) => calls.iter().all(ours),
             one => ours(one),
         };
-        let here = all_ours && ["/api/mcp", "/api/mcp/search"].contains(&text("path"));
+        let here = all_ours || text("path").ends_with("/docs");
         by_reads += usize::from(here);
         let answer = if here { &reads } else { &router }
             .clone()
@@ -425,5 +448,5 @@ async fn the_real_tools_answer_as_typescript_on_the_same_rows() {
         seen += 1;
     }
     assert!(wrong.is_empty(), "{}:\n{}", wrong.len(), wrong.join("\n"));
-    assert!(seen > 200 && closed && by_reads > 40, "{seen} {by_reads}");
+    assert!(seen > 400 && closed && by_reads > 250, "{seen} {by_reads}");
 }

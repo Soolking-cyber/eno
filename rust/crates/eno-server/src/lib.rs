@@ -1,5 +1,6 @@
 //! The eno.vn axum service. Routes are added one group at a time; nginx decides which paths reach this process.
 
+mod calls;
 mod counters;
 mod documents;
 mod health;
@@ -9,9 +10,11 @@ mod partner_reads;
 mod public_reads;
 mod serve;
 mod sign_in;
+mod sign_in_sessions;
 mod teachers;
 mod timers;
 mod to_next;
+mod ucp_checkout;
 mod uploads;
 
 use std::{any::Any, sync::Arc};
@@ -36,7 +39,9 @@ pub use own_reads::{OwnReads, own_reads};
 pub use partner_reads::{PartnerReads, partner_reads};
 pub use serve::{DRAIN_LIMIT, Stopped, listen_addr, serve};
 pub use sign_in::{SignInHelpers, sign_in_helpers};
+pub use sign_in_sessions::{SignInSessions, sign_in_sessions};
 pub use timers::{Timers, timers};
+pub use ucp_checkout::{UcpCheckout, ucp_checkout};
 pub use uploads::{Uploads, uploads};
 
 /// Set by the image build. `dev` on a developer's machine.
@@ -124,6 +129,8 @@ pub struct Pilot {
     uploads: Option<Uploads>,
     timers: Option<Timers>,
     sign_in: Option<SignInHelpers>,
+    ucp_checkout: Option<UcpCheckout>,
+    sessions: Option<SignInSessions>,
 }
 
 /// `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has; it runs without either, and so does this.
@@ -148,13 +155,15 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
         uploads: uploads::or_none(&var),
         timers: timers::or_none(&var),
         sign_in: sign_in::or_none(&var),
+        ucp_checkout: ucp_checkout::or_none(&var),
+        sessions: sign_in_sessions::or_none(&var),
     })
 }
 
 /// Pages and documents that are files of their own in Next: no database and no outside service.
 fn documents_of_next() -> Router {
     use eno_account::routes::native_promo_slides;
-    use eno_agents::routes::{md_auth, md_pricing};
+    use eno_agents::routes::{md_auth, md_pricing, webmcp_js};
     use eno_pages::routes::{ads_txt, app, app_ads_txt, openapi_json, robots_txt, schemamap_xml};
     use eno_partner::routes::{v1_openapi_json, v1_sandbox_openapi_json};
 
@@ -169,6 +178,7 @@ fn documents_of_next() -> Router {
         .merge(app::routes())
         .merge(md_auth::routes())
         .merge(md_pricing::routes())
+        .merge(webmcp_js::routes())
         .merge(native_promo_slides::routes())
 }
 
@@ -206,6 +216,14 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
                 tracing::error!(%error, "the steps of a sign-in are not mounted");
             }
             None => {}
+        }
+        match pilot.ucp_checkout.map(|checkout| checkout.routes(db)) {
+            Some(Ok(checkout)) => ported = ported.merge(checkout),
+            Some(Err(error)) => tracing::error!(%error, "the checkout of UCP is not mounted"),
+            None => {}
+        }
+        if let Some(sessions) = pilot.sessions {
+            ported = ported.merge(sessions.routes(db));
         }
         match pilot.counters.map(|counters| counters.routes(db)) {
             Some(Ok(counters)) => ported = ported.merge(counters),

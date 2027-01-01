@@ -18,6 +18,14 @@ use tower::ServiceExt;
 const PIECE: usize = 4096;
 const SENT: usize = 12 << 20;
 
+/// Next answers a long body here.
+const LONG_ONES_TO_NEXT: [&str; 4] = [
+    "/api/mcp",
+    "/api/mcp/ads",
+    "/api/mcp/chatgpt",
+    "/api/mcp/docs",
+];
+
 /// Method and path of each route that may be sent something.
 fn writes() -> Vec<(String, String)> {
     let table: &str = include_str!("../../routes.toml");
@@ -62,6 +70,15 @@ async fn no_route_reads_a_body_without_end() {
         ("ENO_RS_HANDOFF_PAIR_KEY", &key),
         ("ANTHROPIC_API_KEY", "nobody asks"),
         ("ENO_PHOTO_HELPER", helper.to_str().expect("its path")),
+        ("CF_TURN_KEY_ID", "nobody asks"),
+        ("CF_TURN_KEY_API_TOKEN", "nobody asks"),
+        ("ENO_RS_UCP_CHECKOUT", "on"),
+        ("ENO_RS_SIGN_IN", "on"),
+        ("ENO_RS_OTP_CHANNELS", "none"),
+        ("SUPABASE_INTERNAL_FETCH", "true"),
+        ("SUPABASE_SECRET_KEY", "nobody asks"),
+        ("TURNSTILE_SECRET_KEY", "nobody asks"),
+        ("RESEND_API_KEY", "nobody asks"),
     ];
     let app = server_with(&stand, &more);
     let token = stand.sign_in(ALPHA);
@@ -88,7 +105,8 @@ async fn no_route_reads_a_body_without_end() {
                 request = request.header(name, value);
             }
             let request = request.body(Body::from_stream(pieces)).expect("request");
-            let status = app.clone().oneshot(request).await.expect("answer").status();
+            let answer = app.clone().oneshot(request).await.expect("answer");
+            let status = answer.status();
             // A guest is asked to sign in before anything is looked up.
             assert!(
                 status != 404 || by != By::Nobody,
@@ -101,8 +119,10 @@ async fn no_route_reads_a_body_without_end() {
                 // It keeps nothing of a body that is no form; tests/uploads.rs has the forms.
                 (_, "/api/upload") => SENT,
                 // Read to its end for Next, and not kept.
-                (_, "/api/mcp") => SENT,
+                (_, path) if LONG_ONES_TO_NEXT.contains(&path) => SENT,
                 (_, "/api/mcp/search") => 128 * 1024,
+                // What one phone of a call tells the other.
+                (_, path) if path.ends_with("/signal") => 3 * 96 * 1024,
                 _ => JSON_BODY_CAP,
             };
             let read = read.load(Ordering::Relaxed);
@@ -110,6 +130,15 @@ async fn no_route_reads_a_body_without_end() {
                 read <= most + 2 * PIECE,
                 "{method} {path} {by:?}: {read}, {status}"
             );
+            // What is Next's is read whole and handed on: a limit on the way would answer instead of it.
+            if LONG_ONES_TO_NEXT.contains(&&*path) {
+                let to = answer.headers().get("x-accel-redirect");
+                assert!(
+                    to.is_some_and(|to| to == "@eno_rs_to_next"),
+                    "{path} {by:?}: {status}"
+                );
+                assert_eq!((status.as_u16(), read), (200, SENT), "{path} {by:?}");
+            }
             println!("{method} {path} {status} {read}");
         }
     }

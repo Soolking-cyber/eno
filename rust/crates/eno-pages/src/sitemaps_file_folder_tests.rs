@@ -20,6 +20,7 @@ use serde_json::Value;
 use super::*;
 use crate::sitemap_xml_build::{RootForm, build_root_sitemap};
 use crate::sitemaps_file_build::listing_entries;
+use crate::sitemaps_pages_xml_build::{PagesSitemapDeps, RentIndexMode, build_pages_sitemap};
 
 /// What the TypeScript answered (`w/shared-app_sitemaps_file_-1/oracle/pure.ts`).
 pub(crate) const RECORDED: &str =
@@ -204,20 +205,10 @@ fn the_files_cut_from_a_whole_pages_xml() {
     }
 }
 
-/// The same from the rows, through `build_pages_sitemap`. `SITEMAPS_FILE_WHOLE_DB` is a database of `fleetdb` of its own.
-/// The files of listings read the edition where the server does: NEXT_PUBLIC_ENO_EDITION=marketplace and HIDDEN_DESK_OWNER_EMAILS=support@eno.forum.
-#[tokio::test]
-#[ignore = "needs a throwaway database"]
-async fn the_files_built_from_rows() {
-    let url = std::env::var("SITEMAPS_FILE_WHOLE_DB").unwrap();
-    assert!(
-        url.contains("@127.0.0.1:5571/eno_gate_u_"),
-        "not a throwaway database"
-    );
-    let db = Db::open(&DbConfig::new(&url).unwrap().role_check(RoleCheck::Off)).unwrap();
+/// The rows of these recordings, one after the other, and no others.
+async fn fill(url: &str, recordings: &[&Value]) {
     // `Db` takes reads only outside a transaction.
-    let mut rows = PgConnection::connect(&url).await.unwrap();
-    let (recorded, files) = whole();
+    let mut rows = PgConnection::connect(url).await.unwrap();
     // Parents first.
     let tables = [
         "Category",
@@ -229,6 +220,8 @@ async fn the_files_built_from_rows() {
         "ForumPost",
         "Listing",
         "PriceChange",
+        "PartnerPurchaseLink",
+        "TeacherProfile",
         "School",
         "SchoolAwardYear",
         "SchoolAward",
@@ -239,16 +232,26 @@ async fn the_files_built_from_rows() {
         .execute(&mut rows)
         .await
         .unwrap();
-    for t in tables {
+    for (tables_of, t) in recordings
+        .iter()
+        .flat_map(|recording| tables.map(|t| (*recording, t)))
+    {
+        // A recording names the tables it has rows of.
+        let Some(recorded) = tables_of.get(t) else {
+            continue;
+        };
         let sql = format!(
             r#"INSERT INTO "{t}" SELECT * FROM json_populate_recordset(NULL::"{t}", $1::text::json)"#
         );
         sqlx::query(AssertSqlSafe(sql))
-            .bind(recorded["tables"][t].to_string())
+            .bind(recorded.to_string())
             .execute(&mut rows)
             .await
             .unwrap();
     }
+}
+
+fn marketplace(db: Db) -> (Cx, EditionConfig) {
     let config = Config::new(
         [
             ("NEXT_PUBLIC_APP_URL", "https://eno.vn"),
@@ -259,12 +262,79 @@ async fn the_files_built_from_rows() {
     );
     let edition = EditionConfig::from_env(|name| config.get(name).map(str::to_owned)).unwrap();
     let cx = Cx {
-        db: db.clone(),
+        db,
         fetch: Fetch::public().unwrap(),
         bridge: Bridge::new("http://127.0.0.1:1", &"b".repeat(32)).unwrap(),
         storage: None,
         config: Arc::new(config),
     };
+    (cx, edition)
+}
+
+/// `oracle/more.ts`: a coffee price that changed, teachers whom search may and may not list, and new iPhones whose shop link was and was
+/// not confirmed in time, over the rows of the whole recording. `SITEMAPS_FILE_WHOLE_DB` as below.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn prices_teachers_and_new_phones_as_typescript() {
+    let url = std::env::var("SITEMAPS_FILE_WHOLE_DB").unwrap();
+    assert!(
+        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        "not a throwaway database"
+    );
+    let db = Db::open(&DbConfig::new(&url).unwrap().role_check(RoleCheck::Off)).unwrap();
+    let (recorded, _) = whole();
+    let more = include_bytes!("../tests/fixtures/sitemaps-more-rows.json.gz");
+    let more: Value = serde_json::from_str(&unzip(more)).unwrap();
+    fill(&url, &[&recorded["tables"], &more["tables"]]).await;
+    let (cx, edition) = marketplace(db.clone());
+    let scope = EditionScope::new(db.clone(), &edition);
+    let rent_index = RentIndexLoader::new(db.clone(), Arc::new(scope.clone()));
+    let deps = PagesSitemapDeps {
+        cx: &cx,
+        scope: &scope,
+        rent_index: &rent_index,
+        model_pages: &ModelPages::new(db.clone(), scope.clone()),
+        districts: &DistrictDirectory::new(db.clone(), scope.clone()),
+        now: DbTime::from_millis(recorded["now"].as_i64().unwrap()).unwrap(),
+    };
+    let pages = build_pages_sitemap(&deps, RentIndexMode::Require).await;
+    let listings = listing_entries(&db, &scope, "https://eno.vn", 0, &VI_PILOT).await;
+    let listings = urlset_xml(&listings.unwrap(), "listings-0.xml");
+    for (ours, theirs) in [(pages.unwrap().xml, "pages"), (listings, "listings")] {
+        // The rent snapshot takes its time from the clock.
+        let lines = |xml: &str| {
+            let lines = xml.lines().map(|line| match line.split_once("<lastmod>") {
+                Some((page, _)) if page.contains("/hcmc-rent-index<") => page.to_owned(),
+                _ => line.to_owned(),
+            });
+            let mut lines: Vec<String> = lines.collect();
+            lines.sort_unstable();
+            lines
+        };
+        let (ours, theirs) = (lines(&ours), lines(more[theirs].as_str().unwrap()));
+        let missing: Vec<_> = theirs.iter().filter(|line| !ours.contains(line)).collect();
+        let own: Vec<_> = ours.iter().filter(|line| !theirs.contains(line)).collect();
+        assert!(
+            missing.is_empty() && own.is_empty(),
+            "missing {missing:#?}, own {own:#?}"
+        );
+        assert_eq!(ours.len(), theirs.len());
+    }
+}
+
+/// The same from the rows, through `build_pages_sitemap`. `SITEMAPS_FILE_WHOLE_DB` is a database of `fleetdb` of its own.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn the_files_built_from_rows() {
+    let url = std::env::var("SITEMAPS_FILE_WHOLE_DB").unwrap();
+    assert!(
+        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        "not a throwaway database"
+    );
+    let db = Db::open(&DbConfig::new(&url).unwrap().role_check(RoleCheck::Off)).unwrap();
+    let (recorded, files) = whole();
+    fill(&url, &[&recorded["tables"]]).await;
+    let (cx, edition) = marketplace(db.clone());
     let scope = EditionScope::new(db.clone(), &edition);
     let rent_index = RentIndexLoader::new(db.clone(), Arc::new(scope.clone()));
     let now = DbTime::from_millis(recorded["now"].as_i64().unwrap()).unwrap();
@@ -276,16 +346,24 @@ async fn the_files_built_from_rows() {
         districts: &DistrictDirectory::new(db.clone(), scope.clone()),
         now,
     };
+    let pages = async || {
+        let built = build_pages_sitemap(&deps, RentIndexMode::Require).await;
+        built.map(|pages| pages.entries)
+    };
     for (file, urls, hash) in files {
         let origin = "https://eno.vn";
         let mut xml = match file.as_str() {
-            BING_FOLDERS_FILE => build_bing_folder_sitemap(&deps, &VI_PILOT).await.unwrap(),
+            BING_FOLDERS_FILE => {
+                let pages = pages().await.unwrap();
+                let built = bing_folder_document(&pages, &db, &scope, origin, &VI_PILOT).await;
+                built.unwrap()
+            }
             "listings-0.xml" => {
                 let entries = listing_entries(&db, &scope, origin, 0, &VI_PILOT).await;
                 urlset_xml(&entries.unwrap(), &file)
             }
             "sitemap.xml" => {
-                let root = build_root_sitemap(&deps).await.unwrap();
+                let root = build_root_sitemap(&cx, &scope, pages()).await.unwrap();
                 assert_eq!(root.form, RootForm::Urlset);
                 root.xml
             }
@@ -295,9 +373,10 @@ async fn the_files_built_from_rows() {
                 let entries = bing_listing_entries(&db, &scope, origin, &few).await;
                 entries.unwrap().concat()
             }
-            _ => build_folder_sitemap(&deps, folder(&file), &VI_PILOT)
-                .await
-                .unwrap(),
+            _ => {
+                let pages = pages().await.unwrap();
+                folder_document(&pages, folder(&file), origin, &VI_PILOT).unwrap()
+            }
         };
         // The rent snapshot takes its time from the clock.
         let RentIndexLookup::Known(index) = rent_index.load(StaleMode::ServeStale).await else {

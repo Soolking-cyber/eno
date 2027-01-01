@@ -46,6 +46,19 @@ const SHARED = ['api/handler', 'enforcement', 'review-seat-accounts', 'teachers/
 const CARRY = ['src/components/teachers/teacher-form-rules.ts', 'src/lib/api/handler.ts', 'src/lib/auth/carry.ts']
 const HANDOFF = ['api/body', 'auth/handoff', 'client-ip', 'ratelimit'].map((name) => `src/lib/${name}.ts`)
 const CRON = ['src/lib/api/dry-run.ts', 'src/lib/api/handler.ts']
+const UCP_CHECKOUT = [...MCP_SEARCH, ...['ads/bank', 'ads/bank-config', 'ads/bank-periods', 'ads/book', 'api/oauth', 'mcp/read-capped', 'ssrf', 'ucp/ad-item', 'ucp/agent', 'ucp/checkout', 'ucp/checkout-http', 'ucp/idempotency', 'ucp/vietqr-handler'].map((name) => `src/lib/${name}.ts`)]
+/** How the sitemap of the pages is made. The guides, tools and help texts it lists are content: READS in ../export.ts. */
+const SITEMAP_PAGES = ['src/app/sitemaps/pages.xml/build.ts', 'src/app/[lang]/hcmc-rent-index/load-rent-index.ts', 'src/app/[lang]/iphone-18-vietnam/lowest-prices.ts', 'src/app/[lang]/robusta-coffee-price-vietnam/load-coffee-prices.ts', 'src/components/marketplace/seo-landing-where.ts',
+  ...['housing-vietnam-expats', 'jobs-vietnam-expats', 'moving-sales-vietnam', 'wholesale-green-coffee-vietnam'].map((name) => `src/app/[lang]/${name}/landing-target.ts`),
+  ...['district-canonical', 'district-page-base', 'district-rent-cells', 'district-slug', 'edition', 'edition-scope', 'index-floor', 'lang-pinned', 'model-pages', 'province-match', 'rent-tools/registry', 'rental-buildings', 'rental-cities', 'rental-places', 'retired-categories', 'schools/queries', 'sitemap', 'storefront', 'teacher-cost-index', 'teacher-cost-index-editions', 'teachers/constants', 'vehicle-hubs'].map((name) => `src/lib/${name}.ts`)]
+/** The files of /sitemaps/[file] that are cut from the pages: one for each live language folder, and Bing's. */
+const SITEMAP_FOLDERS = ['ru', 'ko', 'fr', 'zh-hans', 'zh-hant', 'ja', 'km', 'ms', 'th', 'hi', 'fil', 'id', 'lo', 'de', 'pl', 'ta', 'es', 'my', 'tr', 'ar', 'he', 'bing-folders']
+/** A call from the ringing on: the row, who may do what with it, and the line it leaves in the chat. */
+const CALL = ['api/handler', 'calls/card-text', 'calls/protocol', 'calls/server/cards', 'calls/server/config', 'calls/server/events', 'calls/server/finish', 'calls/server/http', 'calls/server/relay', 'calls/server/session', 'calls/types', 'kyc/identity', 'user-blocks'].map((name) => `src/lib/${name}.ts`)
+/** Who may be in a call, asked anew while it goes on. */
+const MAY_CALL = ['calls/server/eligibility', 'edition-scope', 'enforcement', 'ios-hide-visa-server', 'rental-check/desk-ids', 'review-seat-listings', 'support-thread', 'teachers/constants', 'teachers/job-dms/constants', 'thread-kind'].map((name) => `src/lib/${name}.ts`)
+/** The site's address, its name and its company, for a document that names them. */
+const SITE = ['api/oauth', 'edition', 'site-legal'].map((name) => `src/lib/${name}.ts`)
 /** Every address of rust/routes.toml: its route under src/app, and the Rust file that answers instead. */
 const PORTED: Record<string, { route: string; rust: string; only?: string[] }> = {
   '/.well-known/openai-apps-challenge': { route: 'api/well-known/openai-apps-challenge', rust: 'rust/crates/eno-server/src/documents.rs' },
@@ -53,6 +66,11 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/geo/boundaries': { route: 'api/geo/boundaries', rust: `${GEO}/boundaries.rs` },
   '/api/geo/ward-areas': { route: 'api/geo/ward-areas', rust: `${GEO}/ward_areas.rs` },
   '/api/geo/boundary': { route: 'api/geo/boundary', rust: `${GEO}/boundary.rs` },
+  // The checkout of UCP: what a call of a platform runs. The pay page is Next's.
+  '/api/ucp/checkout-sessions': { route: 'api/ucp/checkout-sessions', rust: `${AGENTS}/ucp_checkout_sessions.rs`, only: UCP_CHECKOUT },
+  '/api/ucp/checkout-sessions/{id}': { route: 'api/ucp/checkout-sessions/[id]', rust: `${AGENTS}/ucp_checkout_sessions_id.rs`, only: UCP_CHECKOUT },
+  '/api/ucp/checkout-sessions/{id}/cancel': { route: 'api/ucp/checkout-sessions/[id]/cancel', rust: `${AGENTS}/ucp_checkout_sessions_id_cancel.rs`, only: UCP_CHECKOUT },
+  '/api/ucp/checkout-sessions/{id}/complete': { route: 'api/ucp/checkout-sessions/[id]/complete', rust: `${AGENTS}/ucp_checkout_sessions_id_complete.rs`, only: UCP_CHECKOUT },
   '/api/fx': { route: 'api/fx', rust: `${GEO}/fx.rs` },
   '/api/translate': { route: 'api/translate', rust: 'rust/crates/eno-ai/src/routes/translate.rs' },
   '/api/geocode/suggest': { route: 'api/geocode/suggest', rust: `${GEO}/suggest.rs` },
@@ -95,6 +113,12 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/.well-known/poppy.json': { route: 'api/well-known/poppy', rust: `${CRATES}/eno-agents/src/routes/well_known_poppy.rs` },
   '/.well-known/apple-app-site-association': { route: 'api/well-known/aasa', rust: `${CRATES}/eno-agents/src/routes/well_known_aasa.rs` },
   '/.well-known/muse-challenge/bdbd554b70789a33184fa5931210498ed27535f6a3524a4c77fff7d4df019627': { route: 'api/well-known/muse-challenge', rust: `${CRATES}/eno-agents/src/routes/well_known_muse_challenge.rs` },
+  // What the two cards say of the tools is in a2a-card.json and the mcp-*.json files of rust/contract.
+  '/.well-known/agent-card.json': { route: 'api/well-known/agent-card', rust: `${AGENTS}/well_known_agent_card.rs`, only: SITE },
+  '/.well-known/agent.json': { route: 'api/well-known/agent-card', rust: `${AGENTS}/well_known_agent_card.rs`, only: SITE },
+  '/.well-known/ai-catalog.json': { route: 'api/well-known/ai-catalog', rust: `${AGENTS}/well_known_ai_catalog.rs`, only: [...SITE, ...['api/auth', 'mcp-registry', 'mcp/all-tools', 'mcp/surfaces'].map((name) => `src/lib/${name}.ts`)] },
+  '/.well-known/ucp': { route: 'api/well-known/ucp', rust: `${CRATES}/eno-agents/src/ucp_catalog.rs`, only: ['api/oauth', 'edition', 'ucp/agent', 'ucp/catalog', 'ucp/vietqr-handler'].map((name) => `src/lib/${name}.ts`) },
+  '/webmcp.js': { route: 'webmcp.js', rust: `${CRATES}/eno-agents/src/webmcp_script.rs`, only: ['src/lib/webmcp-script.ts'] },
   '/api/native/widget': { route: 'api/native/widget', rust: `${CRATES}/eno-listings/src/native_surfaces.rs` },
   '/api/price-guidance': { route: 'api/price-guidance', rust: `${CRATES}/eno-listings/src/routes/price_guidance.rs` },
   '/api/feeds/chatgpt': { route: 'api/feeds/chatgpt', rust: `${FEEDS}_chatgpt.rs` },
@@ -118,6 +142,11 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/auth/providers': { route: 'api/auth/providers', rust: `${CRATES}/eno-auth/src/routes/providers.rs`, only: ['src/lib/auth/facebook.ts', 'src/lib/facebook-signin.ts'] },
   '/sitemaps/listings-{k}.xml': { route: 'sitemaps/[file]', rust: `${CRATES}/eno-pages/src/sitemaps_file_build.rs`, only: ['src/app/sitemaps/[file]/build.ts',
     ...['detect-lang', 'duplicate-import', 'edition', 'edition-scope', 'i18n/langs', 'lang-pinned', 'listing-langs', 'listing-langs-server', 'sitemap', 'teachers/search-floor', 'teachers/search-index', 'thin-import', 'translate'].map((name) => `src/lib/${name}.ts`)] },
+  '/sitemap.xml': { route: 'sitemap.xml', rust: `${CRATES}/eno-pages/src/sitemap_xml_build.rs`, only: ['src/app/sitemap.xml/build.ts', 'src/app/sitemaps/[file]/build.ts', ...SITEMAP_PAGES] },
+  '/sitemaps/pages.xml': { route: 'sitemaps/pages.xml', rust: `${CRATES}/eno-pages/src/sitemaps_pages_xml_build.rs`, only: SITEMAP_PAGES },
+  '/sitemaps/vi.xml': { route: 'sitemaps/vi.xml', rust: `${CRATES}/eno-pages/src/sitemaps_vi_xml_build.rs`, only: ['src/app/sitemaps/vi.xml/build.ts', ...SITEMAP_PAGES] },
+  ...Object.fromEntries(SITEMAP_FOLDERS.map((name) => [`/sitemaps/${name}.xml`, { route: 'sitemaps/[file]', rust: `${CRATES}/eno-pages/src/sitemaps_file_folder.rs`, only: ['src/app/sitemaps/[file]/build.ts', 'src/app/sitemaps/[file]/folder.ts', ...SITEMAP_PAGES] }])),
+  '/listing-images': { route: 'listing-images', rust: `${LISTINGS}/listing_images.rs`, only: ['src/lib/listing-image.ts'] },
   '/api/listings/map': { route: 'api/listings/map', rust: `${CRATES}/eno-schools/src/routes/listings_map.rs`, only: [...CARDS, 'src/app/api/listings/feed-query.ts',
     ...['app-review-gates', 'district-canonical', 'district-query', 'geo', 'geo-radius', 'listing-map-glyph', 'map-area', 'map-points', 'schools/job-logos', 'schools/job-match', 'schools/logic', 'search-match', 'search-synonyms', 'ward-areas'].map((name) => `src/lib/${name}.ts`)] },
   '/api/brands/{slug}/models': { route: 'api/brands/[slug]/models', rust: `${LISTINGS}/brands_slug_models.rs`, only: ['src/lib/edition.ts', 'src/lib/edition-scope.ts', 'src/lib/eno-run-sellers.ts'] },
@@ -172,6 +201,14 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/v1/ads/{id}/stats': { route: 'api/v1/ads/[id]/stats', rust: `${CRATES}/eno-partner/src/routes/v1_ads_id_stats.rs`, only: [...KEYS, 'src/lib/ads/stats.ts'] },
   '/api/mcp': { route: 'api/mcp', rust: `${AGENTS}/mcp.rs`, only: MCP },
   '/api/mcp/search': { route: 'api/mcp/search', rust: `${AGENTS}/mcp_search.rs`, only: [...MCP_SEARCH, 'src/lib/mcp/read-capped.ts'] },
+  '/api/mcp/chatgpt': { route: 'api/mcp/chatgpt', rust: `${AGENTS}/mcp.rs`, only: ['src/app/api/mcp/route.ts', ...MCP] },
+  '/api/mcp/ads': { route: 'api/mcp/ads', rust: `${AGENTS}/mcp.rs`, only: ['src/app/api/mcp/route.ts', ...MCP] },
+  '/api/mcp/docs': { route: 'api/mcp/docs', rust: `${AGENTS}/mcp_docs.rs`, only: ['src/lib/client-ip.ts', 'src/lib/edition.ts', 'src/lib/mcp/docs-tools.ts'] },
+  '/api/mcp/ads/server-card': { route: 'api/mcp/ads/server-card', rust: `${AGENTS}/mcp_ads_server_card.rs` },
+  '/api/mcp/docs/server-card': { route: 'api/mcp/docs/server-card', rust: `${AGENTS}/mcp_docs_server_card.rs` },
+  '/api/mcp/search/server-card': { route: 'api/mcp/search/server-card', rust: `${AGENTS}/mcp_search_server_card.rs` },
+  '/api/mcp/clients/grok': { route: 'api/mcp/clients/grok', rust: `${AGENTS}/mcp_clients_grok.rs` },
+  '/api/mcp/clients/grok-build': { route: 'api/mcp/clients/grok-build', rust: `${AGENTS}/mcp_clients_grok_build.rs` },
   // Teachers, schools and the search of the assistants.
   '/ask': { route: 'ask', rust: `${AGENTS}/ask.rs`, only: [...MCP_SEARCH, 'src/lib/agent-search-intent.ts', 'src/lib/nlweb.ts'] },
   '/api/schools/state': { route: 'api/schools/state', rust: `${SCHOOLS}/state.rs`, only: [...WHO, 'src/lib/api/handler.ts', ...['schools/constants', 'schools/queries'].map((name) => `src/lib/${name}.ts`)] },
@@ -207,6 +244,16 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/listings/{id}/goplus-link': { route: 'api/listings/[id]/goplus-link', rust: `${CRATES}/eno-imports/src/routes/listings_id_goplus_link.rs`, only: [...WHO, 'src/lib/api/handler.ts'] },
   '/api/conversations/{id}/sale-question': { route: 'api/conversations/[id]/sale-question', rust: `${CRATES}/eno-listings/src/sale_loop.rs`, only: [...WHO, ...THREADS, 'src/lib/api/handler.ts', 'src/lib/core/sale-loop.ts', 'src/lib/trade-loop.ts'] },
   '/api/buy/{id}': { route: 'api/buy/[id]', rust: `${CRATES}/eno-imports/src/routes/buy_id.rs`, only: ['accesstrade-crawl-feed', 'admin', 'affiliate-commission', 'bot-ua', 'client-ip', 'consent-value', 'edition-scope', 'eno-run-partners', 'guide-tickets', 'partner-buy', 'rum/ops', 'rum/store', 'shop-buy-link', 'signup-prompt'].map((name) => `src/lib/${name}.ts`) },
+  // A call, from the ringing on. Beginning one is Next's.
+  '/api/calls/ringing': { route: 'api/calls/ringing', rust: `${CRATES}/eno-calls/src/routes/ringing.rs`, only: [...WHO, ...CALL] },
+  '/api/calls/{id}': { route: 'api/calls/[id]', rust: `${CRATES}/eno-calls/src/routes/id.rs`, only: [...WHO, ...CALL] },
+  '/api/calls/{id}/state': { route: 'api/calls/[id]/state', rust: `${CRATES}/eno-calls/src/routes/id_state.rs`, only: [...WHO, ...CALL] },
+  '/api/calls/{id}/accept': { route: 'api/calls/[id]/accept', rust: `${CRATES}/eno-calls/src/routes/id_accept.rs`, only: [...WHO, ...CALL, ...MAY_CALL] },
+  '/api/calls/{id}/decline': { route: 'api/calls/[id]/decline', rust: `${CRATES}/eno-calls/src/routes/id_decline.rs`, only: [...WHO, ...CALL] },
+  '/api/calls/{id}/end': { route: 'api/calls/[id]/end', rust: `${CRATES}/eno-calls/src/routes/id_end.rs`, only: [...WHO, ...CALL] },
+  '/api/calls/{id}/heartbeat': { route: 'api/calls/[id]/heartbeat', rust: `${CRATES}/eno-calls/src/routes/id_heartbeat.rs`, only: [...WHO, ...CALL, ...MAY_CALL, 'src/lib/calls/server/telemetry-store.ts', 'src/lib/calls/telemetry.ts'] },
+  '/api/calls/{id}/signal': { route: 'api/calls/[id]/signal', rust: `${CRATES}/eno-calls/src/routes/id_signal.rs`, only: [...WHO, ...CALL, 'src/lib/calls/sdp-guard.ts', 'src/lib/calls/server/signal.ts'] },
+  '/api/calls/{id}/telemetry': { route: 'api/calls/[id]/telemetry', rust: `${CRATES}/eno-calls/src/routes/id_telemetry.rs`, only: [...WHO, ...CALL, 'src/lib/calls/server/telemetry-store.ts', 'src/lib/calls/telemetry.ts'] },
   '/api/push/subscribe': { route: 'api/push/subscribe', rust: `${CRATES}/eno-account/src/routes/push_subscribe.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/api/acting-account.ts', 'src/lib/ssrf.ts'] },
   '/api/push/unsubscribe': { route: 'api/push/unsubscribe', rust: `${CRATES}/eno-account/src/routes/push_unsubscribe.rs`, only: [...WHO, 'src/lib/api/handler.ts'] },
   '/api/push/subscription': { route: 'api/push/subscription', rust: `${CRATES}/eno-account/src/routes/push_subscription.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/ssrf.ts'] },
@@ -222,6 +269,13 @@ const PORTED: Record<string, { route: string; rust: string; only?: string[] }> =
   '/api/auth/handoff/consent': { route: 'api/auth/handoff/consent', rust: `${AUTH}/handoff_consent.rs`, only: HANDOFF },
   '/api/auth/handoff/redeem': { route: 'api/auth/handoff/redeem', rust: `${AUTH}/handoff_redeem.rs`, only: HANDOFF },
   '/api/auth/apple/nonce': { route: 'api/auth/apple/nonce', rust: `${AUTH}/apple_nonce.rs`, only: ['src/lib/apple-signin.ts', 'src/lib/auth/apple-siwa.ts', 'src/lib/auth/google-oauth.ts', 'src/lib/client-ip.ts', 'src/lib/ratelimit.ts'] },
+  // Signing in by mail and with a password, and out.
+  '/api/auth/otp-channel': { route: 'api/auth/otp-channel', rust: `${AUTH}/otp_channel.rs`, only: ['src/lib/client-ip.ts', 'src/lib/otp-channels.ts', 'src/lib/phone.ts', 'src/lib/ratelimit.ts'] },
+  '/api/auth/signed-out': { route: 'api/auth/signed-out', rust: `${AUTH}/signed_out.rs`, only: [...WHO, 'src/lib/api/handler.ts', 'src/lib/client-ip.ts', 'src/lib/sign-in-record.ts'] },
+  '/api/auth/native-session': { route: 'api/auth/native-session', rust: `${AUTH}/native_session.rs`, only: ['src/lib/api/body.ts', 'src/lib/client-ip.ts', 'src/lib/ratelimit.ts', 'src/lib/supabase/server.ts', 'src/lib/supabase/server-fetch.ts'] },
+  '/api/auth/verify': { route: 'api/auth/verify', rust: `${AUTH}/verify.rs`, only: ['src/lib/api/body.ts', 'src/lib/api/handler.ts', 'src/lib/client-ip.ts', 'src/lib/ratelimit.ts', 'src/lib/supabase/server-fetch.ts'] },
+  '/api/auth/email-link': { route: 'api/auth/email-link', rust: `${AUTH}/email_link.rs`, only: ['src/lib/api/body.ts', 'src/lib/api/handler.ts', 'src/lib/auth-origin.ts', 'src/lib/auth/link-signature.ts', 'src/lib/client-ip.ts', 'src/lib/edition.ts', 'src/lib/email-alias.ts', 'src/lib/emails/layout.ts', 'src/lib/emails/sign-in-code.ts', 'src/lib/emails/sign-in-link.ts', 'src/lib/mail.ts', 'src/lib/ratelimit.ts', 'src/lib/supabase-admin.ts', 'src/lib/turnstile-verify.ts', 'src/lib/url.ts'] },
+  '/api/auth/password': { route: 'api/auth/password', rust: `${AUTH}/password.rs`, only: ['src/lib/api/body.ts', 'src/lib/api/handler.ts', 'src/lib/client-ip.ts', 'src/lib/email-alias.ts', 'src/lib/phone.ts', 'src/lib/ratelimit.ts', 'src/lib/supabase/server.ts', 'src/lib/supabase/server-fetch.ts', 'src/lib/turnstile-verify.ts'] },
   // The counters (launch wave L2). `only` where a route asks who is signed in: the account code behind src/lib/admin.ts is not followed.
   '/api/csp-report': { route: 'api/csp-report', rust: `${COUNTERS}/csp_report.rs` },
   '/api/listings/{id}/view': { route: 'api/listings/[id]/view', rust: `${LISTINGS}/id_view.rs`, only: ['admin', 'bot-ua', 'client-ip', 'listing-counters'].map((name) => `src/lib/${name}.ts`) },

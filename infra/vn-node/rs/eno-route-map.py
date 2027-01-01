@@ -23,7 +23,8 @@ METHODS = READS | {"POST", "PUT", "PATCH", "DELETE", "OPTIONS"}
 ROOTS = ("/api/", "/.well-known/", "/feeds/", "/sitemaps/")
 # And the single files outside them that a Rust route answers, each by its whole address: never a prefix.
 FILES = frozenset("/robots.txt /ads.txt /app-ads.txt /openapi.json /schemamap.xml /app /auth.md /md/auth /pricing.md /md/pricing "
-                  "/feed.xml /schema-feed.jsonl /llms.txt /hcmc-teacher-cost-pay-index.csv /ask".split())
+                  "/feed.xml /schema-feed.jsonl /llms.txt /hcmc-teacher-cost-pay-index.csv /ask /webmcp.js "
+                  "/sitemap.xml /listing-images".split())
 # The way back of a sign-in, by its whole address too. Such a GET spends a code that is good once, so its group says `once`.
 SIGN_IN = frozenset("/auth/callback /auth/confirm /auth/google/start /auth/google/callback "
                     "/auth/facebook/connect/start /auth/facebook/connect/callback".split())
@@ -115,8 +116,8 @@ def check(group):
             re.compile(has)
         except re.error as error:
             raise Refused(f"{name}: `probe_has` {has!r} is no expression: {error}")
-    if "probe_status" in group and (group["probe_status"] not in (302, 307, 401, 405) or probe is None or has is None):
-        raise Refused(f"{name}: `probe_status` is 401, the refusal of a guest, 405, of a GET, 307, the way on from a sign-in without its code, or 302, the way of a button to another site, beside a probe and the words of `probe_has`; without it 200")
+    if "probe_status" in group and (group["probe_status"] not in (302, 307, 400, 401, 405) or probe is None or has is None):
+        raise Refused(f"{name}: `probe_status` is 401, the refusal of a guest, 400, of a GET that names nothing or nobody, 405, of a GET, 307, the way on from a sign-in without its code, or 302, the way of a button to another site, beside a probe and the words of `probe_has`; without it 200")
     if not probes(group):
         raise Refused(f"{name}: no request could prove that a switch worked")
 

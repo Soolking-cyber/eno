@@ -202,14 +202,34 @@ The steps of a sign-in that make no session (`native-config`, `sign-in-carry`, `
 `on` tries neither the key nor the rights: ask the container itself for one hand-off first. Another address of the auth server than
 `https://sb.eno.vn` must be changed in that SQL file too. Before Next goes back to a release without `handoffPairKey()`, switch `handoff` off.
 
+Signing in itself (`otp-channel`, `signed-out`, `native-session`, `verify-code`, `email-link`, `password`) has the switch `ENO_RS_SIGN_IN=on`. Before
+it, `scripts/rust-login-sign-in.sql`, run as `postgres`, and then `role.mjs --apply`. All of them need `ENO_NEXT_URL`, `ENO_INTERNAL_SECRET` and the three
+public settings above; `verify-code` also `SUPABASE_INTERNAL_FETCH=true`, `otp-channel` also `ENO_RS_OTP_CHANNELS` (the apps Next has keys for, or `none`),
+the mail and the password the secrets that `crates/eno-server/src/sign_in_sessions.rs` names. As Next has them, absent there, absent here: `SIGN_IN_RECORD`
+and the `MAIL_` lines.
+
+A call (`calls-reads` and `calls-writes`, always both) is mounted with the reads of a signed-in person and only with `CF_TURN_KEY_ID` and
+`CF_TURN_KEY_API_TOKEN`. As Next has them: `CALLS_RELAY_EXTRA_RANGES`, `ENO_TURN_RELAY_IPS`. `role.mjs --apply` before it.
+
+The sitemaps of the pages (`sitemap-root`, `sitemap-pages`) need `role.mjs --apply`: most of its rights, when missing, only leave lines or days out, and the
+answer is still 200. `listing-images` needs `NEXT_PUBLIC_SUPABASE_URL`, and `LISTING_IMAGES_INTERNAL` as Next has it.
+
 The figures of ads (`own-ads` with the reads of a signed-in person, `partner-ad-figures` with those of an API key) need
 `scripts/rust-login-ads.sql`, run as `postgres`, and then `role.mjs --apply`. No probe reaches those functions, so look at one shop that has an
 ad right after the `on`. Next counts the views and clicks and writes them down every ten seconds: a figure is up to so much older here.
 ⛔ `partner-ad-figures` also needs `ad_of_key(text, text)` and `ad_hours_of_key(text, text)` in `scripts/db-gate/grants.toml`, where they do not stand
 yet: without them it answers every key with 500, and `on` does not see that.
 
+The checkout of UCP (`ucp-checkout`, `ucp-checkout-session`) has the switch `ENO_RS_UCP_CHECKOUT=on`; without it its routes are not mounted. Before it,
+`scripts/rust-login-checkout.sql`, run as `postgres`, and then `role.mjs --apply`. It needs `NEXT_PUBLIC_APP_URL`, `NEXT_PUBLIC_ENO_EDITION` and
+`HIDDEN_DESK_OWNER_EMAILS`. As Next has them, absent there, absent here: `ADS_BANK_ACCOUNT`, `ADS_BANK_ACCOUNT_NAME`, `ADS_BANK_BIN`,
+`MARKETPLACE_ALLOWED_OWNER_EMAILS`, `NEXT_PUBLIC_APP_REVIEW_GATES`, `TRIP_DESK_OWNER_EMAIL`, `VISA_SHOP_OWNER_EMAIL`. Without the account a checkout names no
+way to pay. Paying is on a page of Next, for both apps.
+
 `mcp` and `mcp-search` need what the listing reads need. Without `ENO_RS_PARTNER_KEYS=on` Rust answers only strangers at `/api/mcp` and hands
 everybody with a credential on; with it, also what an API key reads of its shop there.
+`mcp-chatgpt` and `mcp-ads` are the same server at two more addresses and need the same. `mcp-docs` answers the protocol and hands
+`search_docs` and `get_doc` on; `mcp-cards` and `mcp-clients` are documents that read nothing.
 
 **What Rust hands on.** Some of these addresses are Rust's for some callers and Next's for others: an access token, for example, is checked
 with a key that Rust does not have. Rust then answers with nothing but `X-Accel-Redirect: @eno_rs_to_next`, before it has counted or read

@@ -6,7 +6,7 @@ use std::{collections::BTreeMap, sync::Arc};
 use axum::{
     Extension, Router,
     body::{Body, to_bytes},
-    http::{Request, header},
+    http::{Request, StatusCode, header},
 };
 use eno_base::publish_guard::{PublishBlockCode, PublishBlocked};
 use eno_bridge::Bridge;
@@ -22,7 +22,7 @@ use serde::Deserialize as _;
 use serde_json::{Map, Value, json};
 use tower::ServiceExt;
 
-use super::{At, Public, PublicFailure, ToolInfo, Tools, all_ended, methods_with};
+use super::{At, Public, PublicFailure, ToolInfo, Tools, all_ended, methods_with, plain};
 use crate::mcp_tool_types::{ToolAnswer, ToolError, ToolFailure};
 use crate::routes::mcp_search::routes_with as search_with;
 
@@ -345,6 +345,28 @@ async fn pages_and_preflights_as_typescript() {
         compared += 1;
     }
     assert!(compared > 60, "{compared}");
+}
+
+/// The refusal that asks for a sign-in has the caller's id as JavaScript writes it.
+#[tokio::test]
+async fn the_id_of_a_call_without_a_credential_as_typescript() {
+    let mut compared = 0;
+    for row in recorded() {
+        let want = row["body"].as_str().unwrap();
+        let sent = row["b"].as_str().unwrap_or_default();
+        if row["status"] != 401 || sent.starts_with('[') || !want.contains("This tool needs you") {
+            continue;
+        }
+        let sent = js_compat::json::parse(sent).unwrap();
+        let said: Value = serde_json::from_str(want).unwrap();
+        let text = said["error"]["message"].as_str().unwrap();
+        let answer = plain(StatusCode::UNAUTHORIZED, sent.get("id"), -32001, text);
+        assert_eq!(answer.headers()[header::CONTENT_TYPE], "application/json");
+        let body = to_bytes(answer.into_body(), usize::MAX).await.unwrap();
+        assert_eq!(body, want, "case {}", row["n"]);
+        compared += 1;
+    }
+    assert!(compared > 30, "{compared}");
 }
 
 async fn counts(db: &Db) -> BTreeMap<(String, String), i64> {

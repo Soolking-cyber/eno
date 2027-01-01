@@ -20,6 +20,8 @@ use crate::{
 
 /// The routes outside `/api` that are rewritten to and that this service has: `/auth.md` and `/pricing.md`.
 const DOCUMENTS: [&str; 2] = ["/md/auth", "/md/pricing"];
+/// The destination of the rewrite of `src/lib/indexnow-key.ts`, as `rust/contract/http.json` has it.
+const INDEXNOW_KEY_FILE: &str = "/api/indexnow-key?k=:key";
 
 /// What differs between servers. Both values must be the ones the Next container has.
 #[derive(Debug, Default)]
@@ -165,10 +167,18 @@ impl Guard {
             }
         }
         for rewrite in &self.rewrites {
-            if rewrite.rule.matches(&asked).is_some() {
+            if let Some(params) = rewrite.rule.matches(&asked) {
                 // A document Rust may serve is rewritten to one fixed address, under `/api` or one of [`DOCUMENTS`]. The rest
                 // lead to pages and their Markdown, or build a new query, which is Next's work.
                 let to = &rewrite.destination;
+                // The IndexNow key file, `/<key>.txt`: the one rewrite with a query of its own that Rust answers. The key is
+                // letters, digits and `-`, and takes the place of the visitor's query, which its route never reads.
+                if to == INDEXNOW_KEY_FILE {
+                    return Decision::Allow {
+                        target: fill(to, &params),
+                        headers: extra,
+                    };
+                }
                 return if (to.starts_with("/api/") || DOCUMENTS.contains(&to.as_str()))
                     && !to.contains([':', '?'])
                 {

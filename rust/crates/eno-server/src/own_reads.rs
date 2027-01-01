@@ -30,7 +30,7 @@ use eno_fetch::{Fetch, storage::Storage};
 use eno_trust::{push::BY_NEXT, user_blocks::blocking_on};
 
 use crate::{
-    teachers,
+    calls, teachers,
     to_next::{is_to_next, to_next},
 };
 
@@ -65,6 +65,8 @@ pub struct OwnReads {
     config: Arc<Config>,
     /// The private files of teachers. For their routes alone.
     files: Option<Storage>,
+    /// What a call needs. For its routes alone.
+    relay: Option<calls::Relay>,
 }
 
 /// The error names the setting, never a value.
@@ -92,12 +94,14 @@ pub fn own_reads(var: impl Fn(&str) -> Option<String>) -> Result<OwnReads, Strin
     if let Some(relay) = var(RELAY_OF_NEXT).filter(|relay| RELAYS.contains(&relay.as_str())) {
         values.push((RELAY_OF_NEXT.to_owned(), relay));
     }
+    let relay = calls::relay_or_none(&var, &values);
     let config = Config::new(values);
     SupabaseHttp::new(&config)?.ok_or("the auth server is not set")?;
     Ok(OwnReads {
         fetch: Fetch::public()?,
         bridge,
         config: Arc::new(config),
+        relay,
         files: teachers::files_or_none(var),
     })
 }
@@ -139,7 +143,7 @@ impl OwnReads {
             tracing::error!("NODE_ENV is not `production`: /api/consent is not mounted");
             Router::new()
         };
-        let calls = if self.config.get(RELAY_OF_NEXT).is_some() {
+        let calls_on = if self.config.get(RELAY_OF_NEXT).is_some() {
             eno_calls::routes::config::routes()
         } else {
             tracing::error!(
@@ -161,6 +165,10 @@ impl OwnReads {
             bridge: self.bridge,
             storage: None,
             config: self.config,
+        };
+        let calls = match self.relay {
+            Some(relay) => calls::routes(relay, &cx),
+            None => Router::new(),
         };
         let teachers = teachers::routes(self.files.as_ref()).with_state(Cx {
             storage: self.files,
@@ -215,10 +223,11 @@ impl OwnReads {
             .merge(disputes_id_withdraw::routes(to_next))
             .merge(blocks)
             .merge(consent)
-            .merge(calls)
+            .merge(calls_on)
             .layer(map_response(kept_by_nobody))
             .with_state(cx)
             .merge(teachers)
+            .merge(calls)
             .layer(map_response(kept_by_nobody))
     }
 }

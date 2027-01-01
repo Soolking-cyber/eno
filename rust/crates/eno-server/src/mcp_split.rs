@@ -1,4 +1,4 @@
-//! Which requests to `/api/mcp` are answered here, and which are handed on to Next ([`crate::to_next`]).
+//! Which requests to the MCP servers are answered here, and which are handed on to Next ([`crate::to_next`]).
 
 use axum::{
     body::{Body, Bytes},
@@ -7,7 +7,7 @@ use axum::{
     middleware::Next,
     response::Response,
 };
-use eno_agents::routes::mcp::{PUBLIC_READS, SHOP_READS};
+use eno_agents::routes::mcp::{At, PUBLIC_READS, SHOP_READS};
 use eno_oauth::auth::carries_api_key;
 use http_body_util::BodyExt;
 use serde_json::Value;
@@ -20,9 +20,17 @@ const BODY_MAX: usize = 64 * 1024;
 /// These need no credential either, but answer from documents that change without a release of Rust.
 const DOCS_TOOLS: [&str; 2] = ["get_doc", "search_docs"];
 
-/// `/api/mcp`: `keys` says whether an API key is answered here at all.
+/// The server that is asked.
+#[derive(Clone, Copy)]
+pub(crate) enum Server {
+    /// `/api/mcp` and the addresses beside it that take a credential. `keys` says whether an API key is answered here at all.
+    SignedIn { at: At, keys: bool },
+    /// `/api/mcp/docs`, which asks nobody who they are.
+    Docs,
+}
+
 pub(crate) async fn all_but_reads(
-    State(keys): State<bool>,
+    State(server): State<Server>,
     request: Request,
     next: Next,
 ) -> Response {
@@ -40,11 +48,15 @@ pub(crate) async fn all_but_reads(
         }
     };
     let keyed = parts.headers.contains_key(header::AUTHORIZATION);
-    if keyed && !(keys && carries_api_key(&parts.headers)) {
+    if let Server::SignedIn { keys, .. } = server
+        && keyed
+        && !(keys && carries_api_key(&parts.headers))
+    {
         return to_next();
     }
     // JavaScript reads numbers and depths that `js_compat` does not, so what is no JSON here is not refused here.
-    let ours = tools_called(&body).is_some_and(|names| names.iter().all(|name| ours(name, keyed)));
+    let ours = tools_called(&body)
+        .is_some_and(|names| names.iter().all(|name| server.answers(name, keyed)));
     if !ours {
         return to_next();
     }
@@ -68,12 +80,20 @@ async fn small(mut body: Body) -> Result<Option<Bytes>, axum::Error> {
     Ok(fits.then(|| kept.into()))
 }
 
-/// Without a credential every other tool only gets the way to sign in, or that it is unknown.
-fn ours(name: &str, keyed: bool) -> bool {
-    if keyed {
-        PUBLIC_READS.contains(&name) || SHOP_READS.contains(&name)
-    } else {
-        !DOCS_TOOLS.contains(&name)
+impl Server {
+    /// Whether a call of this tool stays here.
+    fn answers(self, name: &str, keyed: bool) -> bool {
+        let docs = DOCS_TOOLS.contains(&name);
+        match self {
+            // The ads address does not have them, and says so to everybody.
+            Self::SignedIn { at, .. } if docs => at.hides(name),
+            Self::SignedIn { .. } if keyed => {
+                PUBLIC_READS.contains(&name) || SHOP_READS.contains(&name)
+            }
+            // Without a credential every other tool only gets the way to sign in, or that it is unknown.
+            Self::SignedIn { .. } => true,
+            Self::Docs => !docs,
+        }
     }
 }
 

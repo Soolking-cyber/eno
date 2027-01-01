@@ -151,3 +151,37 @@ async fn a_visitor_who_leaves_does_not_stop_the_build() {
     assert_eq!(&*copy.get().await.unwrap(), "copy 1");
     assert_eq!(builds.load(Ordering::SeqCst), 1);
 }
+
+/// Every file asked for at once, as a crawler does after a start: one build of `pages.xml` for all of them, and its failure is theirs too.
+#[tokio::test(start_paused = true)]
+async fn files_asked_at_the_same_time_share_one_build_of_the_pages() {
+    let (entries, builds) = (PagesEntries::default(), AtomicUsize::new(0));
+    let entry = |n: usize| vec![format!("build {n}")];
+    let ask = async |fail: bool| {
+        let build = || async {
+            let n = builds.fetch_add(1, Ordering::SeqCst);
+            tokio::time::sleep(Duration::from_secs(5)).await;
+            if fail {
+                Err(failure("away".to_owned()))
+            } else {
+                Ok(entry(n))
+            }
+        };
+        let got = entries.get(build).await;
+        got.map(|entries| entries.to_vec())
+            .map_err(|e| e.to_string())
+    };
+    let away = Err("away".to_owned());
+    let (a, b, c) = tokio::join!(ask(true), ask(true), ask(true));
+    assert_eq!([&a, &b, &c], [&away; 3]);
+    assert_eq!(builds.load(Ordering::SeqCst), 1);
+    // The failure was not kept.
+    let (a, b, c) = tokio::join!(ask(false), ask(false), ask(true));
+    assert_eq!([a, b, c], [Ok(entry(1)), Ok(entry(1)), Ok(entry(1))]);
+    // Counted from the start of the build.
+    tokio::time::advance(PAGES_KEPT - Duration::from_secs(6)).await;
+    assert_eq!(ask(true).await, Ok(entry(1)));
+    tokio::time::advance(Duration::from_secs(1)).await;
+    assert_eq!(ask(false).await, Ok(entry(2)));
+    assert_eq!(builds.load(Ordering::SeqCst), 3);
+}

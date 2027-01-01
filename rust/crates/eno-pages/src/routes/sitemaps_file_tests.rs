@@ -6,9 +6,9 @@ use axum::{
     body::{Body, to_bytes},
     http::Request,
 };
-use eno_base::lang_pinned::VI_PILOT;
+use eno_base::{edition::EditionConfig, lang_pinned::VI_PILOT};
 use eno_bridge::Bridge;
-use eno_core::cx::Config;
+use eno_core::{cx::Config, edition_scope::EditionScope};
 use eno_db::{Db, DbConfig, RoleCheck};
 use eno_fetch::Fetch;
 use serde_json::Value;
@@ -87,23 +87,14 @@ async fn the_router_answers_404_and_500_and_keeps_no_failure() {
         storage: None,
         config: Arc::new(Config::new([])),
     };
-    let listings: Router = listing_files().with_state(cx.clone());
-    for (file, status) in [
-        ("listings-0", 500),
-        ("listings-200", 404),
-        ("ko", 404),
-        ("bing-folders", 404),
-        ("pages", 404),
-    ] {
-        let request = Request::builder().uri(format!("/sitemaps/{file}.xml"));
-        let answer = listings
-            .clone()
-            .oneshot(request.body(Body::empty()).unwrap())
-            .await
-            .unwrap();
-        assert_eq!(answer.status().as_u16(), status, "{file}");
-    }
-    let router: Router = routes().with_state(cx);
+    let marketplace = |name: &str| match name {
+        "NEXT_PUBLIC_ENO_EDITION" => Some("marketplace".to_owned()),
+        "HIDDEN_DESK_OWNER_EMAILS" => Some("desk@example.test".to_owned()),
+        _ => None,
+    };
+    let edition = EditionConfig::from_env(marketplace).unwrap();
+    let scope = EditionScope::new(cx.db.clone(), &edition);
+    let router: Router = routes(&SitemapReads::new(cx.clone(), scope)).with_state(cx);
     let ask = async |uri: &str| {
         let request = Request::builder().uri(uri).body(Body::empty()).unwrap();
         router.clone().oneshot(request).await.unwrap()
@@ -113,9 +104,11 @@ async fn the_router_answers_404_and_500_and_keeps_no_failure() {
     assert_eq!(missing.headers()[header::CACHE_CONTROL], KEPT);
     assert_eq!(text(missing).await, "Not Found");
     for _ in 0..2 {
-        let failed = ask("/sitemaps/listings-0.xml").await;
-        assert_eq!(failed.status(), StatusCode::INTERNAL_SERVER_ERROR);
-        assert!(!failed.headers().contains_key(header::CACHE_CONTROL));
+        for file in ["listings-0", "ko", "bing-folders"] {
+            let failed = ask(&format!("/sitemaps/{file}.xml")).await;
+            assert_eq!(failed.status(), StatusCode::INTERNAL_SERVER_ERROR, "{file}");
+            assert!(!failed.headers().contains_key(header::CACHE_CONTROL));
+        }
     }
 }
 

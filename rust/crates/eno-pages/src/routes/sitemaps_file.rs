@@ -7,13 +7,13 @@
 use std::{
     collections::HashMap,
     future::Future,
-    sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError},
+    sync::{Arc, Mutex, MutexGuard, PoisonError},
     time::Duration,
 };
 
 use axum::{
     Router,
-    extract::{Path, State},
+    extract::Path,
     http::{StatusCode, header},
     response::{IntoResponse, Response},
 };
@@ -21,22 +21,19 @@ use eno_base::{
     edition::Edition,
     lang_pinned::{FolderLang, ViPilot},
 };
-use eno_core::{cx::Cx, district_slug::DistrictDirectory, edition_scope::EditionScope};
-use eno_db::DbTime;
+use eno_core::cx::Cx;
 use eno_guard::{bare_500, only_get};
-use eno_listings::{
-    hcmc_rent_index_load_rent_index::RentIndexLoader,
-    model_pages::ModelPages,
-    sitemap::{parse_listing_sitemap_file, sitemap_vi_lists, urlset_xml, xml_response},
+use eno_listings::sitemap::{
+    parse_listing_sitemap_file, sitemap_vi_lists, urlset_xml, xml_response,
 };
 use tokio::{sync::OwnedMutexGuard, time::Instant};
 
 use crate::{
-    sitemaps_file_build::{SitemapError, edition, listing_sitemap_entries},
+    sitemaps_file_build::{SitemapError, listing_entries},
     sitemaps_file_folder::{
-        BING_FOLDERS_FILE, build_bing_folder_sitemap, build_folder_sitemap, folder_sitemap_file,
+        BING_FOLDERS_FILE, bing_folder_document, folder_document, folder_sitemap_file,
     },
-    sitemaps_pages_xml_build::PagesSitemapDeps,
+    sitemaps_vi_xml_build::SitemapReads,
 };
 
 /// `revalidate`.
@@ -154,44 +151,10 @@ impl Slot {
     }
 }
 
-/// What `pages.xml` is built through, made once for the process.
-struct Reads {
-    cx: Cx,
-    scope: EditionScope,
-    rent_index: RentIndexLoader,
-    model_pages: ModelPages,
-    districts: DistrictDirectory,
-}
-
-impl Reads {
-    fn new(cx: &Cx) -> Result<Self, SitemapError> {
-        let scope = EditionScope::new(cx.db.clone(), &edition()?);
-        Ok(Self {
-            cx: cx.clone(),
-            rent_index: RentIndexLoader::new(cx.db.clone(), Arc::new(scope.clone())),
-            model_pages: ModelPages::new(cx.db.clone(), scope.clone()),
-            districts: DistrictDirectory::new(cx.db.clone(), scope.clone()),
-            scope,
-        })
-    }
-
-    fn deps(&self) -> PagesSitemapDeps<'_> {
-        PagesSitemapDeps {
-            cx: &self.cx,
-            scope: &self.scope,
-            rent_index: &self.rent_index,
-            model_pages: &self.model_pages,
-            districts: &self.districts,
-            now: DbTime::now(),
-        }
-    }
-}
-
 /// One of these for each process.
-#[derive(Default)]
 struct Children {
     slots: Mutex<HashMap<String, Arc<Slot>>>,
-    reads: OnceLock<Arc<Reads>>,
+    reads: Arc<SitemapReads>,
 }
 
 impl Children {
@@ -199,32 +162,29 @@ impl Children {
         let mut slots = self.slots.lock().unwrap_or_else(PoisonError::into_inner);
         Arc::clone(slots.entry(file.to_owned()).or_default())
     }
-
-    fn reads(&self, cx: &Cx) -> Result<Arc<Reads>, SitemapError> {
-        if let Some(reads) = self.reads.get() {
-            return Ok(Arc::clone(reads));
-        }
-        let reads = Arc::new(Reads::new(cx)?);
-        Ok(Arc::clone(self.reads.get_or_init(|| reads)))
-    }
 }
 
 async fn build(
-    children: Arc<Children>,
-    cx: Cx,
+    reads: &SitemapReads,
     child: Child,
-    file: String,
-    lists: &'static ViPilot,
+    file: &str,
+    lists: &ViPilot,
 ) -> Result<String, SitemapError> {
+    let origin = reads.origin();
+    let (db, scope) = (&reads.cx.db, &reads.scope);
     match child {
-        Child::Bing => build_bing_folder_sitemap(&children.reads(&cx)?.deps(), lists).await,
-        Child::Folder(folder) => {
-            build_folder_sitemap(&children.reads(&cx)?.deps(), folder, lists).await
+        Child::Bing => {
+            let pages = reads.pages().await.map_err(SitemapError::Pages)?;
+            bing_folder_document(&pages, db, scope, &origin, lists).await
         }
-        Child::Listings(k) => Ok(urlset_xml(
-            &listing_sitemap_entries(&cx, k, lists).await?,
-            &file,
-        )),
+        Child::Folder(folder) => {
+            let pages = reads.pages().await.map_err(SitemapError::Pages)?;
+            folder_document(&pages, folder, &origin, lists)
+        }
+        Child::Listings(k) => {
+            let entries = listing_entries(db, scope, &origin, k, lists).await?;
+            Ok(urlset_xml(&entries, file))
+        }
     }
 }
 
@@ -245,41 +205,33 @@ fn not_found() -> Response {
         .into_response()
 }
 
-async fn answer(children: Arc<Children>, cx: Cx, file: String, all: bool) -> Response {
-    let edition = Edition::parse(cx.config.get("NEXT_PUBLIC_ENO_EDITION"));
+async fn answer(children: Arc<Children>, file: String) -> Response {
+    let edition = Edition::parse(children.reads.cx.config.get("NEXT_PUBLIC_ENO_EDITION"));
     let lists = sitemap_vi_lists(edition.unwrap_or(Edition::Marketplace));
-    let child = child(&file, lists).filter(|child| all || matches!(child, Child::Listings(_)));
-    let Some(child) = child else {
+    let Some(child) = child(&file, lists) else {
         return not_found();
     };
-    let slot = children.slot(&file);
+    let (slot, reads) = (children.slot(&file), Arc::clone(&children.reads));
     let name = file.clone();
-    match slot
-        .get(&file, move || build(children, cx, child, name, lists))
-        .await
-    {
+    let build = move || async move {
+        let built = build(&reads, child, &name, lists);
+        reads.in_turn(built).await
+    };
+    match slot.get(&file, build).await {
         Some(xml) => xml_response(String::from(&*xml)),
         None => bare_500(),
     }
 }
 
 /// Nothing of the request but the file name is read. `pages.xml` and `vi.xml` are static routes, which win over this one.
-pub fn routes() -> Router<Cx> {
-    router(true)
-}
-
-/// The listing files alone: the others hold what the repository says, which changes with every published guide.
-pub fn listing_files() -> Router<Cx> {
-    router(false)
-}
-
-fn router(all: bool) -> Router<Cx> {
-    let children = Arc::new(Children::default());
+pub fn routes(reads: &Arc<SitemapReads>) -> Router<Cx> {
+    let children = Arc::new(Children {
+        slots: Mutex::default(),
+        reads: Arc::clone(reads),
+    });
     Router::new().route(
         "/sitemaps/{file}",
-        only_get(move |State(cx): State<Cx>, Path(file): Path<String>| {
-            answer(Arc::clone(&children), cx, file, all)
-        }),
+        only_get(move |Path(file): Path<String>| answer(Arc::clone(&children), file)),
     )
 }
 

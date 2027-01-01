@@ -2,23 +2,25 @@
 //!
 //! `/sitemaps/vi.xml` is the Vietnamese pages of `/sitemaps/pages.xml`: a filter of its entries, never a list of its own.
 //!
-//! Here too is what stands in for Next's 24 h ISR for both addresses ([`LastGood`]): the last good document is served, an old
-//! one is rebuilt behind the answer, a failed rebuild leaves it in place, and a failure is never kept as an answer.
+//! Here too are what all sitemaps are built through ([`SitemapReads`]) and what stands in for Next's 24 h ISR ([`LastGood`]): the
+//! last good document is served, an old one is rebuilt behind the answer, a failed rebuild leaves it in place, and a failure is never
+//! kept as an answer.
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::{
     future::Future,
     pin::Pin,
-    sync::{Arc, Mutex, MutexGuard, OnceLock, PoisonError},
+    sync::{Arc, Mutex, MutexGuard, PoisonError},
     time::Duration,
 };
 
 use axum::{
+    Router,
     http::StatusCode,
     response::{IntoResponse, Response},
 };
 use eno_base::{
-    edition::{Edition, EditionConfig},
+    edition::Edition,
     lang_pinned::{RenderLang, ViPilot, pinned_variant},
     lang_variant::LangVariant,
 };
@@ -28,12 +30,16 @@ use eno_core::{
     edition_scope::EditionScope,
 };
 use eno_db::DbTime;
+use eno_guard::only_get;
 use eno_listings::{
     hcmc_rent_index_load_rent_index::RentIndexLoader,
     model_pages::ModelPages,
     sitemap::{site_origin, sitemap_vi_lists, urlset_xml, xml_response},
 };
-use tokio::{sync::OwnedMutexGuard, time::Instant};
+use tokio::{
+    sync::{OnceCell, OwnedMutexGuard},
+    time::Instant,
+};
 use url::Url;
 
 use crate::sitemaps_pages_xml_build::{
@@ -41,7 +47,7 @@ use crate::sitemaps_pages_xml_build::{
 };
 
 /// `revalidate` of both routes.
-pub const SITEMAP_REVALIDATE_SECS: u64 = 86_400;
+const SITEMAP_REVALIDATE_SECS: u64 = 86_400;
 
 /// After a failed rebuild Next keeps the old copy for at most this long before it tries again.
 const RETRY_SECS: u64 = 30;
@@ -88,21 +94,12 @@ pub fn vi_sitemap_entries(
 }
 
 /// The document of `vi.xml` from the entries of `pages.xml`.
-fn vi_document(entries: &[String], origin: &str) -> Result<String, PagesSitemapError> {
+pub(crate) fn vi_document(entries: &[String], origin: &str) -> Result<String, PagesSitemapError> {
     // The server is the marketplace and no other edition.
     let lists = sitemap_vi_lists(Edition::Marketplace);
     let kept = vi_sitemap_entries(entries, origin, lists)
         .map_err(|error| failure(format!("vi.xml: the site's address: {error}")))?;
     Ok(urlset_xml(&kept, "vi.xml"))
-}
-
-/// `buildViSitemap`: the whole builder again, in the `'require'` mode of `pages.xml`.
-///
-/// # Errors
-/// As [`build_pages_sitemap`]; also a `NEXT_PUBLIC_APP_URL` that is no address.
-pub async fn build_vi_sitemap(deps: &PagesSitemapDeps<'_>) -> Result<String, PagesSitemapError> {
-    let pages = build_pages_sitemap(deps, RentIndexMode::Require).await?;
-    vi_document(&pages.entries, &site_origin(&deps.cx.config))
 }
 
 fn failure(message: String) -> PagesSitemapError {
@@ -214,97 +211,147 @@ impl LastGood {
     }
 }
 
-/// What the builder reads through, made once for the process.
-struct Reads {
-    cx: Cx,
-    scope: EditionScope,
+/// How long the entries of one build serve the other files. As long as a crawler takes to fetch all of them: what is cut from entries this
+/// old is then kept for [`SITEMAP_REVALIDATE_SECS`].
+const PAGES_KEPT: Duration = Duration::from_secs(600);
+
+/// A failure is its words: everybody who waited for the build logs it.
+type Entries = Result<Arc<[String]>, String>;
+
+struct Taken {
+    started: Instant,
+    entries: Arc<OnceCell<Entries>>,
+}
+
+/// The entries of `pages.xml`, which the root and every folder file are cut from.
+#[derive(Default)]
+struct PagesEntries {
+    taken: Mutex<Option<Taken>>,
+}
+
+impl PagesEntries {
+    fn taken(&self) -> MutexGuard<'_, Option<Taken>> {
+        self.taken.lock().unwrap_or_else(PoisonError::into_inner)
+    }
+
+    /// Those of a build that began at most [`PAGES_KEPT`] ago, or else of `build`. Callers at the same time share one build, and its failure;
+    /// a failure is not kept.
+    async fn get<F, Fut>(&self, build: F) -> Result<Arc<[String]>, PagesSitemapError>
+    where
+        F: FnOnce() -> Fut,
+        Fut: Future<Output = Result<Vec<String>, PagesSitemapError>>,
+    {
+        let cell = {
+            let mut taken = self.taken();
+            match &*taken {
+                Some(kept) if kept.started.elapsed() < PAGES_KEPT => Arc::clone(&kept.entries),
+                _ => {
+                    let entries = Arc::default();
+                    *taken = Some(Taken {
+                        started: Instant::now(),
+                        entries: Arc::clone(&entries),
+                    });
+                    entries
+                }
+            }
+        };
+        let read = || async {
+            let built = build().await;
+            built.map(Arc::from).map_err(|error| error.to_string())
+        };
+        let entries = cell.get_or_init(read).await.clone();
+        if entries.is_err() {
+            let mut taken = self.taken();
+            if taken
+                .as_ref()
+                .is_some_and(|kept| Arc::ptr_eq(&kept.entries, &cell))
+            {
+                *taken = None;
+            }
+        }
+        entries.map_err(failure)
+    }
+}
+
+/// What every sitemap is built through. ⛔ One for the process: the rent snapshot in it dates `/hcmc-rent-index` and picks the district
+/// pages, as the one `unstable_cache` entry does for all of them in Next.
+pub struct SitemapReads {
+    pub(crate) cx: Cx,
+    pub(crate) scope: EditionScope,
     rent_index: RentIndexLoader,
     model_pages: ModelPages,
     districts: DistrictDirectory,
+    pages: PagesEntries,
+    /// Held by the one document that is built now: somebody who asks for all files at once starts one build after the other.
+    turn: tokio::sync::Mutex<()>,
 }
 
-impl Reads {
-    fn new(cx: &Cx) -> Result<Self, PagesSitemapError> {
-        let edition = EditionConfig::from_env(|name| cx.config.get(name).map(str::to_owned))
-            .map_err(|error| failure(format!("the sitemaps: {error}")))?;
-        let scope = EditionScope::new(cx.db.clone(), &edition);
-        Ok(Self {
-            cx: cx.clone(),
+impl SitemapReads {
+    /// `cx` and `scope` ask the same share of the pool. A build asks at most two questions at once.
+    #[must_use]
+    pub fn new(cx: Cx, scope: EditionScope) -> Arc<Self> {
+        Arc::new(Self {
             rent_index: RentIndexLoader::new(cx.db.clone(), Arc::new(scope.clone())),
             model_pages: ModelPages::new(cx.db.clone(), scope.clone()),
             districts: DistrictDirectory::new(cx.db.clone(), scope.clone()),
+            pages: PagesEntries::default(),
+            turn: tokio::sync::Mutex::default(),
+            cx,
             scope,
         })
     }
 
-    fn deps(&self) -> PagesSitemapDeps<'_> {
-        PagesSitemapDeps {
-            cx: &self.cx,
-            scope: &self.scope,
-            rent_index: &self.rent_index,
-            model_pages: &self.model_pages,
-            districts: &self.districts,
-            now: DbTime::now(),
-        }
-    }
-}
-
-/// The two documents. Each has its own copy, as each route has its own ISR entry.
-pub(crate) struct Sitemaps {
-    pub(crate) pages: Arc<LastGood>,
-    pub(crate) vi: Arc<LastGood>,
-}
-
-impl Sitemaps {
-    fn new(reads: Reads) -> Self {
-        let reads = Arc::new(reads);
-        let of_pages = Arc::clone(&reads);
-        Self {
-            pages: LastGood::new(
-                "Failed to generate sitemaps/pages.xml (the last good copy stays served):",
-                Box::new(move || {
-                    let reads = Arc::clone(&of_pages);
-                    Box::pin(async move {
-                        let built =
-                            build_pages_sitemap(&reads.deps(), RentIndexMode::Require).await?;
-                        Ok(built.xml)
-                    })
-                }),
-            ),
-            vi: LastGood::new(
-                "Failed to generate sitemaps/vi.xml (the last good copy stays served):",
-                Box::new(move || {
-                    let reads = Arc::clone(&reads);
-                    Box::pin(async move { build_vi_sitemap(&reads.deps()).await })
-                }),
-            ),
-        }
+    /// `siteOrigin()`.
+    pub(crate) fn origin(&self) -> String {
+        site_origin(&self.cx.config)
     }
 
-    /// The process's copies; the first caller's [`Cx`] is the one they are built with.
-    pub(crate) fn of(cx: &Cx) -> Result<&'static Self, PagesSitemapError> {
-        static SITEMAPS: OnceLock<Sitemaps> = OnceLock::new();
-        if let Some(made) = SITEMAPS.get() {
-            return Ok(made);
-        }
-        let reads = Reads::new(cx)?;
-        Ok(SITEMAPS.get_or_init(|| Self::new(reads)))
+    /// The entries of `pages.xml`, never without the rent snapshot.
+    pub(crate) async fn pages(&self) -> Result<Arc<[String]>, PagesSitemapError> {
+        let build = || async {
+            let deps = PagesSitemapDeps {
+                cx: &self.cx,
+                scope: &self.scope,
+                rent_index: &self.rent_index,
+                model_pages: &self.model_pages,
+                districts: &self.districts,
+                now: DbTime::now(),
+            };
+            let built = build_pages_sitemap(&deps, RentIndexMode::Require).await;
+            built.map(|pages| pages.entries)
+        };
+        self.pages.get(build).await
     }
 
-    /// One after the other; the second is tried although the first failed.
-    async fn fill(&self) -> Result<(), PagesSitemapError> {
-        let pages = self.pages.get().await;
-        let vi = self.vi.get().await;
-        pages.and(vi).map(drop)
+    /// `build`, once no other document is being built.
+    pub(crate) async fn in_turn<T>(&self, build: impl Future<Output = T>) -> T {
+        let _turn = self.turn.lock().await;
+        build.await
     }
-}
 
-/// Builds both bodies. Called at start, before the slot takes traffic, and again after a failure.
-///
-/// # Errors
-/// The first of the two that has no copy. It is logged.
-pub async fn fill_sitemaps(s: &Cx) -> Result<(), PagesSitemapError> {
-    Sitemaps::of(s)?.fill().await
+    /// The route of one document, with the copy that it serves. `message` is what it logs when `build` fails.
+    pub(crate) fn route<F, Fut>(
+        self: &Arc<Self>,
+        path: &str,
+        message: &'static str,
+        build: F,
+    ) -> Router<Cx>
+    where
+        F: Fn(Arc<Self>) -> Fut + Send + Sync + 'static,
+        Fut: Future<Output = Result<String, PagesSitemapError>> + Send + 'static,
+    {
+        let reads = Arc::clone(self);
+        let build: Build = Box::new(move || {
+            let (reads, built) = (Arc::clone(&reads), build(Arc::clone(&reads)));
+            Box::pin(async move { reads.in_turn(built).await })
+        });
+        let copy = LastGood::new(message, build);
+        let get = move || {
+            let copy = Arc::clone(&copy);
+            async move { copy.answer().await }
+        };
+        Router::new().route(path, only_get(get))
+    }
 }
 
 #[cfg(test)]

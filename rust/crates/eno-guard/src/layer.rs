@@ -14,7 +14,7 @@ use crate::{By, Decision, Guard, JSON_BODY_CAP};
 
 /// The routes that may be sent more than [`JSON_BODY_CAP`]. No route gets more by its own limit alone: a small list of numbers in JSON already
 /// takes many times its size in memory.
-const LARGER: [(&str, usize); 5] = [
+const LARGER: [(&str, usize); 8] = [
     // The unfinished profile alone may have 64 KB; what is sent holds blank answers and the place in the form too.
     ("/api/teachers/me/draft", 2 * JSON_BODY_CAP),
     ("/api/translate", 1024 * 1024),
@@ -22,11 +22,26 @@ const LARGER: [(&str, usize); 5] = [
     ("/api/upload", 64 * 1024 * 1024),
     // What is over 64 KB is Next's: it is read to its end, not kept, and handed on. As much as nginx lets through.
     ("/api/mcp", 64 * 1024 * 1024),
+    ("/api/mcp/ads", 64 * 1024 * 1024),
+    ("/api/mcp/chatgpt", 64 * 1024 * 1024),
+    ("/api/mcp/docs", 64 * 1024 * 1024),
     // The route itself says what it answers to more than 64 KB.
     ("/api/mcp/search", 128 * 1024),
 ];
 
+/// What one phone of a call tells the other: 96 K characters, each of up to three bytes. The route has the same limit of its own.
+const SIGNAL: usize = 3 * 96 * 1024;
+
+fn is_signal(path: &str) -> bool {
+    let call = path.strip_prefix("/api/calls/");
+    let call = call.and_then(|rest| rest.strip_suffix("/signal"));
+    call.is_some_and(|id| !id.is_empty() && !id.contains('/'))
+}
+
 fn most(path: &str) -> usize {
+    if is_signal(path) {
+        return SIGNAL;
+    }
     let own = LARGER.iter().find(|(larger, _)| *larger == path);
     own.map_or(JSON_BODY_CAP, |(_, most)| *most)
 }
@@ -109,4 +124,24 @@ fn as_next_writes(status: StatusCode, mut headers: HeaderMap, body: String) -> R
 pub fn not_here() -> Response {
     let no_store = [(header::CACHE_CONTROL, HeaderValue::from_static("no-store"))];
     (StatusCode::NOT_FOUND, no_store).into_response()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{JSON_BODY_CAP, SIGNAL, most};
+
+    #[test]
+    fn only_the_signal_of_a_call_may_be_this_long() {
+        assert_eq!(most("/api/calls/c1/signal"), SIGNAL);
+        for path in [
+            "/api/calls",
+            "/api/calls/signal",
+            "/api/calls//signal",
+            "/api/calls/a/b/signal",
+            "/api/calls/c1/signal/",
+            "/api/calls/c1/telemetry",
+        ] {
+            assert_eq!(most(path), JSON_BODY_CAP, "{path}");
+        }
+    }
 }

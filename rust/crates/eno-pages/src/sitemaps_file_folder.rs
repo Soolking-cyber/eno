@@ -8,12 +8,13 @@ use eno_base::lang_pinned::{
     FolderLang, RenderLang, ViPilot, folder_indexed, folder_of, folder_path, folder_prefixed,
     has_folder_twin, live_folder_of, pinned_variant,
 };
-use eno_listings::sitemap::{site_origin, urlset_xml};
+use eno_core::edition_scope::EditionScope;
+use eno_db::Db;
+use eno_listings::sitemap::urlset_xml;
 use indexmap::IndexMap;
 use url::Url;
 
 use crate::sitemaps_file_build::{SitemapError, bing_listing_entries};
-use crate::sitemaps_pages_xml_build::{PagesSitemapDeps, RentIndexMode, build_pages_sitemap};
 
 pub const BING_FOLDERS_FILE: &str = "bing-folders.xml";
 
@@ -124,39 +125,34 @@ pub fn bing_folder_entries(
     Ok(out.into_values().collect())
 }
 
-/// `buildFolderSitemap`, with the site's lists.
+/// `buildFolderSitemap`, from the entries of `pages.xml`.
 ///
 /// # Errors
-/// `pages.xml` cannot be built (an unknown rent snapshot included), or the site's address is none.
-pub async fn build_folder_sitemap(
-    deps: &PagesSitemapDeps<'_>,
+/// The site's address is none.
+pub fn folder_document(
+    pages: &[String],
     folder: FolderLang,
+    origin: &str,
     lists: &ViPilot,
 ) -> Result<String, SitemapError> {
-    let pages = build_pages_sitemap(deps, RentIndexMode::Require)
-        .await
-        .map_err(SitemapError::Pages)?;
-    let origin = site_origin(&deps.cx.config);
-    let kept = folder_sitemap_entries(&pages.entries, folder, &origin, lists)
-        .map_err(SitemapError::Origin)?;
+    let kept =
+        folder_sitemap_entries(pages, folder, origin, lists).map_err(SitemapError::Origin)?;
     Ok(urlset_xml(&kept, &format!("{}.xml", folder_of(folder))))
 }
 
-/// `buildBingFolderSitemap`, with the site's lists.
+/// `buildBingFolderSitemap`, from the entries of `pages.xml`.
 ///
 /// # Errors
-/// As [`build_folder_sitemap`].
-pub async fn build_bing_folder_sitemap(
-    deps: &PagesSitemapDeps<'_>,
+/// The site's address is none, or the listings cannot be read.
+pub async fn bing_folder_document(
+    pages: &[String],
+    db: &Db,
+    scope: &EditionScope,
+    origin: &str,
     lists: &ViPilot,
 ) -> Result<String, SitemapError> {
-    let pages = build_pages_sitemap(deps, RentIndexMode::Require)
-        .await
-        .map_err(SitemapError::Pages)?;
-    let origin = site_origin(&deps.cx.config);
-    let mut kept =
-        bing_folder_entries(&pages.entries, &origin, lists).map_err(SitemapError::Origin)?;
-    kept.extend(bing_listing_entries(&deps.cx.db, deps.scope, &origin, lists).await?);
+    let mut kept = bing_folder_entries(pages, origin, lists).map_err(SitemapError::Origin)?;
+    kept.extend(bing_listing_entries(db, scope, origin, lists).await?);
     Ok(urlset_xml(&kept, BING_FOLDERS_FILE))
 }
 

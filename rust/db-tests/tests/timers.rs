@@ -685,10 +685,17 @@ async fn the_night_of_the_new_goods_needs_exactly_its_rights() {
 
     let mut db = common::owner().await;
     for (what, right) in [
-        (r#"'"PartnerPurchaseLink"'"#, "SELECT, INSERT, UPDATE"),
+        (r#"'"PartnerPurchaseLink"'"#, "INSERT, UPDATE"),
+        // The sitemap asks when a link last changed, and nobody where it leads.
+        (r#"'"PartnerPurchaseLink"', 'url'"#, "SELECT"),
         (r#"'"Listing"'"#, "INSERT, UPDATE"),
     ] {
-        let sql = format!("SELECT has_any_column_privilege('eno_rust', {what}, '{right}')");
+        let asked = if what.contains(',') {
+            "has_column_privilege"
+        } else {
+            "has_any_column_privilege"
+        };
+        let sql = format!("SELECT {asked}('eno_rust', {what}, '{right}')");
         let may: bool = sqlx::query_scalar(AssertSqlSafe(sql))
             .fetch_one(&mut db)
             .await
