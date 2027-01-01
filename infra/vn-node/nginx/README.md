@@ -53,6 +53,7 @@ rows of the table: **identical as of that date. It is a check, not a guarantee**
 | repo | on the box |
 | --- | --- |
 | `eno.conf` | `/etc/nginx/sites-enabled/eno.conf` (a regular file on the box today; the Deploy steps write it to `sites-available/` and symlink it) |
+| `eno-translate-limit.conf` | `/etc/nginx/conf.d/eno-translate-limit.conf` — `POST /api/translate`: 600 at once, then 1 a second, per network (IPv4 /24, IPv6 /64). Live since 2027-01-01; undo = remove the file, `nginx -t`, reload |
 | `partner.eno.vn.conf` | `/etc/nginx/sites-enabled/partner.eno.vn.conf`: the static B2B profile |
 | `../cloudflared/eno-tunnel.conf` | `/etc/nginx/sites-enabled/eno-tunnel.conf`: the Cloudflare Tunnel listener (`../cloudflared/README.md`) |
 | `eno-header-buffers.conf` | `/etc/nginx/conf.d/eno-header-buffers.conf`: the request header limit, 16k (http level) |
