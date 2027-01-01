@@ -13,13 +13,14 @@ use axum::{
     http::{HeaderMap, StatusCode, header},
     response::Response,
 };
-use eno_core::cx::{Cx, Error};
+use eno_core::cx::Cx;
 use eno_db::RateLimit;
 use eno_guard::{BodyFault, ClientIp, bare_500, exports, read_bytes};
 use eno_oauth::{
     auth::resolve_api_key,
     respond::{PartnerApi, PartnerReply, or_500},
 };
+use eno_photos::for_one_request;
 use eno_trust::media::{
     IMG_MAX_BYTES, ImageType, Pixels, PutOptions, img_allowed, sniff_image_type,
     store_listing_image,
@@ -40,7 +41,7 @@ const OTHER_BYTES: &str = "The bytes are not a JPEG, PNG or WebP image.";
 /// ⚠️ Also when the storage failed, as in TypeScript.
 const NOT_STORED: &str = "Could not decode/process the image.";
 
-/// `pixels`: the photo process (package P1). ⚠️ Nothing in the workspace implements it yet, so the server hands it in.
+/// `pixels`: the photo process, which the server hands in.
 pub fn routes(pixels: impl Pixels + Send + 'static) -> Router<Cx> {
     let pixels = Arc::new(pixels);
     let post = async move |cx: State<Cx>, api: PartnerApi, ip: Extension<ClientIp>, r: Request| {
@@ -91,8 +92,7 @@ async fn keep(
             path_prefix: "api/",
             before_upload: None,
         };
-        let url = store_listing_image(&cx, &*pixels, &photo, true, how).await?;
-        Ok::<_, Error>(url)
+        for_one_request(store_listing_image(&cx, &*pixels, &photo, true, how)).await
     });
     let answer = stored.await.map(|url| match url {
         Some(url) => reply.ok(&json!({ "url": url }), Some(rate), StatusCode::OK),

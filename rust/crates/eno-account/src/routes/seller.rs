@@ -12,6 +12,7 @@ use std::{
 
 use axum::{
     Router,
+    body::Bytes,
     extract::{Request, State},
     http::{HeaderValue, Method, StatusCode, header},
     response::{IntoResponse, Response},
@@ -24,20 +25,21 @@ use eno_core::{
 };
 use eno_db::{Db, DbError, DbTime};
 use eno_guard::{
-    ApiError, BodyFault, ClientIp, Json, Limit, code, enforce, error_text, exports,
-    read_json_within,
+    ANSWER_WITHIN, ApiError, BodyFault, ClientIp, Entered, Hall, Json, Limit, code, enforce,
+    error_text, exports, read_bytes, read_json_within, weight,
 };
 use eno_listings::seller::{OwnShop, save_own_shop};
 use eno_session::admin::{Caller, Own, put_set_cookies};
 use eno_trust::storage_tombstones::{TombstoneReason, TombstoneRef, write_tombstones};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
+use tokio::{sync::AcquireError, time::timeout};
 use uuid::Uuid;
 
 const PATH: &str = "/api/seller";
 
 /// As much of a body as Next hands over: a longer one is no JSON.
-pub(super) const MAX_JSON: usize = 10 * 1024 * 1024;
+const MAX_JSON: usize = 10 * 1024 * 1024;
 
 /// `to_next` hands the request on.
 pub fn routes(to_next: fn() -> Response) -> Router<Cx> {
@@ -147,7 +149,8 @@ impl Door {
         Some(Caller::new(cx, http, request.headers(), visitor))
     }
 
-    /// `auth: 'userId'`: the token is enough, and its `sub` is the key of the limit.
+    /// `auth: 'userId'`: the `sub` of the token is the key of the limit. The auth server is asked too: these are papers of people, and a
+    /// session that was ended opens nothing here.
     pub(super) async fn person<F>(
         &self,
         cx: &Cx,
@@ -159,7 +162,7 @@ impl Door {
         F: Future<Output = Result<Response, Refusal>>,
     {
         // `getCurrentProfileId()` never throws: without a sign-in service nobody is signed in.
-        let Some(caller) = self.caller(cx, &request) else {
+        let Some(caller) = self.caller(cx, &request).map(Caller::asking_each_time) else {
             return ApiError::auth_required().into_response();
         };
         let method = request.method().clone();
@@ -253,6 +256,34 @@ pub(super) fn unread(fault: BodyFault) -> Refusal {
 
 pub(super) fn invalid_body() -> Refusal {
     ApiError::new(code!("invalid_body"), StatusCode::BAD_REQUEST).into()
+}
+
+/// `internal_error` with 503: what failed is ours, and a second try may go well.
+pub(super) fn try_again() -> Refusal {
+    ApiError::new(code!("internal_error"), StatusCode::SERVICE_UNAVAILABLE).into()
+}
+
+/// The body of an upload, of at most `most` bytes, once there is room for it: the large forms of all routes share one, and a person has one of them
+/// in it at a time. ⛔ [`Entered`] is kept for as long as anything of the body is in memory.
+pub(super) async fn large_body(
+    me: Uuid,
+    request: Request,
+    most: usize,
+) -> Result<(Result<Bytes, BodyFault>, Entered), Refusal> {
+    let room = weight(request.headers(), most);
+    let who = me.to_string();
+    let read = async {
+        let entered = Hall::of_all().enter(&who, false, room).await?;
+        Ok::<_, AcquireError>((read_bytes(request, most).await, entered))
+    };
+    match timeout(ANSWER_WITHIN, read).await {
+        Ok(Ok(read)) => Ok(read),
+        Ok(Err(error)) => Err(Error::Other(error.to_string()).into()),
+        Err(_) => {
+            tracing::error!("an upload of a seller found no room or did not arrive in time");
+            Err(try_again())
+        }
+    }
 }
 
 /// JSON that no cache may keep.

@@ -45,6 +45,18 @@ async fn ask(request: axum::http::request::Builder, body: impl Into<Body>) -> Re
         .route("/api/translate", post(larger))
         .route("/api/upload", post(larger))
         .route("/api/calls/{id}/signal", post(larger))
+        .route("/api/seller/identity/documents", post(larger))
+        .route("/api/seller/verification", post(larger))
+        .route("/api/seller/verification/documents", post(larger))
+        .route("/api/ai/classify", post(larger))
+        .route("/api/ai/visual-search", post(larger))
+        .route("/api/ai/concierge", post(larger))
+        .route("/api/ai/rephrase", post(larger))
+        .route("/api/v1/listings", post(larger))
+        .route("/api/v1/listings/{id}", post(larger))
+        .route("/api/v1/listings/{id}/status", post(larger))
+        .route("/api/v1/media", post(larger))
+        .route("/api/v1/shop", post(larger))
         .route("/privacy", get(|| async { "a page" }));
     let settings = Settings {
         edge_secret: Secret::new("s3cret"),
@@ -138,6 +150,72 @@ async fn a_body_is_capped_whatever_the_route_allows_unless_the_guard_lets_more_t
             294_913,
             StatusCode::PAYLOAD_TOO_LARGE,
         ),
+        ("/api/seller/identity/documents", 25 << 20, StatusCode::OK),
+        (
+            "/api/seller/identity/documents",
+            (25 << 20) + 1,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
+        (
+            "/api/seller/verification/documents",
+            (15 << 20) + 65_536,
+            StatusCode::OK,
+        ),
+        (
+            "/api/seller/verification/documents",
+            (15 << 20) + 65_537,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
+        (
+            "/api/seller/verification",
+            65_537,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
+        ("/api/ai/classify", 13 << 20, StatusCode::OK),
+        (
+            "/api/ai/classify",
+            (13 << 20) + 1,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
+        ("/api/ai/visual-search", 13 << 20, StatusCode::OK),
+        (
+            "/api/ai/visual-search",
+            (13 << 20) + 1,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
+        ("/api/ai/concierge", 1 << 20, StatusCode::OK),
+        (
+            "/api/ai/concierge",
+            (1 << 20) + 1,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
+        ("/api/ai/rephrase", 1 << 20, StatusCode::OK),
+        (
+            "/api/ai/rephrase",
+            (1 << 20) + 1,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
+        ("/api/v1/listings", 10 << 20, StatusCode::OK),
+        (
+            "/api/v1/listings",
+            (10 << 20) + 1,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
+        ("/api/v1/listings/bulk", 10 << 20, StatusCode::OK),
+        ("/api/v1/listings/sync", 10 << 20, StatusCode::OK),
+        ("/api/v1/listings/c1", 10 << 20, StatusCode::OK),
+        (
+            "/api/v1/listings/c1",
+            (10 << 20) + 1,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
+        (
+            "/api/v1/listings/c1/status",
+            65_537,
+            StatusCode::PAYLOAD_TOO_LARGE,
+        ),
+        ("/api/v1/media", 13 << 20, StatusCode::OK),
+        ("/api/v1/shop", 10 << 20, StatusCode::OK),
     ] {
         let body = format!("\"{}\"", "a".repeat(bytes - 2));
         let answer = ask(Request::post(path).header(EDGE.0, EDGE.1), body).await;

@@ -24,6 +24,7 @@ use eno_bridge::Bridge;
 use eno_core::cx::Config;
 use eno_db::{Db, DbConfig, RoleCheck, sqlx};
 use eno_fetch::{Fetch, HangUp, storage::Storage};
+use eno_guard::ROOM_OF_GUESTS;
 use eno_photos::PhotoError;
 use eno_trust::media::{Normalized, Region};
 use eno_trust::video_transcode::WorkDir;
@@ -182,7 +183,7 @@ fn a_form_takes_room_by_its_size_and_the_largest_fits() {
         assert_eq!(weight(&headers, guest), 37);
         assert_eq!(weight(&headers, person), 64);
     }
-    assert!(weight(&HeaderMap::new(), person) as usize <= LARGEST);
+    assert!(weight(&HeaderMap::new(), person) as usize * MIB <= LARGEST_FORM);
     assert!(weight(&HeaderMap::new(), guest) as usize <= ROOM_OF_GUESTS);
 }
 
@@ -445,57 +446,6 @@ async fn an_answer_comes_before_the_proxy_gives_up() {
     assert!(ONE_REQUEST + Duration::from_secs(15) < ANSWER_WITHIN);
 }
 
-/// The third request of one address waits, holds no room, and keeps nobody else out.
-#[tokio::test]
-async fn two_uploads_of_one_visitor_at_a_time() {
-    let hall = Hall::new();
-    let first = hall.enter("a", true, 20).await.unwrap();
-    let second = hall.enter("a", true, 1).await.unwrap();
-    let soon = Duration::from_millis(50);
-    assert!(
-        tokio::time::timeout(soon, hall.enter("a", true, 1))
-            .await
-            .is_err()
-    );
-    assert_eq!(hall.of_guests.available_permits(), ROOM_OF_GUESTS - 21);
-    drop(hall.enter("b", true, 10).await.unwrap());
-    drop(first);
-    drop(hall.enter("a", true, 1).await.unwrap());
-    drop(second);
-    drop(hall.enter("c", true, 1).await.unwrap());
-    assert_eq!(hall.turns.lock().unwrap().len(), 1);
-}
-
-/// Somebody signed in sends the largest forms there are, and a second person does too: everybody else goes on.
-#[tokio::test]
-async fn large_forms_keep_nobody_else_waiting() {
-    let hall = Hall::new();
-    let soon = Duration::from_millis(50);
-    let largest = u32::try_from(max_body(FILES_OF_PERSON) / MIB).unwrap();
-    let _first = hall.enter("a", false, largest).await.unwrap();
-    let mut next = Box::pin(hall.enter("a", false, 1));
-    let mut second = Box::pin(hall.enter("b", false, largest));
-    assert!(tokio::time::timeout(soon, &mut next).await.is_err());
-    assert!(tokio::time::timeout(soon, &mut second).await.is_err());
-    // Beside them there is room for two more, whoever came first.
-    let small = u32::try_from(LARGE).unwrap();
-    let c = tokio::time::timeout(soon, hall.enter("c", false, small)).await;
-    let d = tokio::time::timeout(soon, hall.enter("d", false, small)).await;
-    assert!(c.unwrap().is_ok() && d.unwrap().is_ok());
-}
-
-/// Two guests with the largest form: the second waits, and a person's form of any size does not.
-#[tokio::test]
-async fn guests_have_a_room_of_their_own() {
-    let hall = Hall::new();
-    let _first = hall.enter("a", true, 37).await.unwrap();
-    let soon = Duration::from_millis(50);
-    let second = hall.enter("b", true, 37);
-    assert!(tokio::time::timeout(soon, second).await.is_err());
-    let person = tokio::time::timeout(soon, hall.enter("c", false, 64)).await;
-    drop(person.unwrap().unwrap());
-}
-
 /// Made here, so that no file holds text in the shape of a token.
 fn token(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
@@ -647,6 +597,20 @@ struct Case {
     left: Vec<String>,
 }
 
+/// Photos of one form are stored side by side, so which one the storage meets first is not the same every time.
+fn any_order_of_photos(mut asks: Vec<Value>) -> Vec<Value> {
+    let photo = |ask: &Value| {
+        ask[0] == "POST"
+            && ask[1]
+                .as_str()
+                .is_some_and(|path| path.contains("/object/listings/"))
+    };
+    for side_by_side in asks.chunk_by_mut(|a, b| photo(a) && photo(b)) {
+        side_by_side.sort_by_key(Value::to_string);
+    }
+    asks
+}
+
 struct Bench {
     url: String,
     admin: PgConnection,
@@ -761,8 +725,12 @@ impl Bench {
         }
         let left = self.left(head).await;
         let asks = std::mem::take(&mut self.world.lock().unwrap().asks);
-        let ours = json!([answers, asks, left]);
-        let theirs = json!([case.answers, case.asks, case.left]);
+        let ours = json!([answers, any_order_of_photos(asks), left]);
+        let theirs = json!([
+            case.answers,
+            any_order_of_photos(case.asks.clone()),
+            case.left
+        ]);
         (ours != theirs).then(|| format!("{}\n ours   {ours}\n theirs {theirs}", case.name))
     }
 }

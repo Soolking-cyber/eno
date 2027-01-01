@@ -99,6 +99,9 @@ pub enum Fit {
     Within,
     /// `fit: 'fill'`
     Stretch,
+    /// `fit: 'cover', position: 'attention'`: small ones are enlarged, and what is too much is cut off where the least is to be seen.
+    /// Only with [`Draw::on_white`]: of a picture that is still transparent sharp would look at other pixels.
+    Fill,
     /// `fit: 'contain'` on white
     FrameWhite,
     /// `fit: 'contain'` on nothing

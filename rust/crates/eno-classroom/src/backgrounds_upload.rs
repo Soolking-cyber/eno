@@ -3,7 +3,7 @@
 //! A room a teacher uploads for behind their tutors. Children see it, so ⛔ it is looked at before it is kept, by two models that both have
 //! to agree, and no answer refuses it. What is looked at is what students see: the same crop is stored and checked.
 //!
-//! The pixels are the work of the photo process (package P1, libvips), behind [`RoomPixels`]: ⚠️ nothing in the workspace implements it yet.
+//! The pixels are the work of the photo process (libvips), behind [`RoomPixels`].
 
 // Done: the skeleton's exceptions of the crate end here.
 #![warn(unused, clippy::all, clippy::todo)]
@@ -15,6 +15,7 @@ use axum::body::Bytes;
 use eno_ai::claude_first::{Ai, AiError, CallOpts, GenRequest};
 use eno_base::gemini_model::{FLASH_LITE_MODEL, GEMINI_MODEL};
 use eno_db::{BoxFuture, Db, DbError};
+use eno_photos::{PhotoError, Photos};
 use js_compat::{base64, json as js_json};
 use serde::{Deserialize, Serialize};
 use serde_json::{Map, Value, json};
@@ -52,29 +53,54 @@ pub struct Size {
     pub height: u32,
 }
 
-/// What the photo process has to do. An error is the text of the library; no answer carries metadata.
+/// What the photo process has to do. No answer carries metadata.
 pub trait RoomPixels: Send + Sync {
     /// `sharp(photo, { failOn: 'error', limitInputPixels: 40_000_000 }).rotate().resize(size, { fit: 'cover', position: 'attention' })
-    /// .flatten({ background: '#ffffff' }).png()`; small pictures are enlarged.
-    fn crop(&self, photo: Bytes, size: Size) -> BoxFuture<'_, Result<Bytes, String>>;
+    /// .flatten({ background: '#ffffff' }).png()`; small pictures are enlarged,
+    /// but one longer than about 11 to 1 is refused.
+    fn crop(&self, photo: Bytes, size: Size) -> BoxFuture<'_, Result<Bytes, PhotoError>>;
     /// `sharp(crop).resize(size).webp({ quality })`
-    fn webp(&self, crop: Bytes, size: Size, quality: u8) -> BoxFuture<'_, Result<Bytes, String>>;
+    fn webp(
+        &self,
+        crop: Bytes,
+        size: Size,
+        quality: u8,
+    ) -> BoxFuture<'_, Result<Bytes, PhotoError>>;
     /// `sharp(crop).resize(size).jpeg({ quality })`
-    fn jpeg(&self, crop: Bytes, size: Size, quality: u8) -> BoxFuture<'_, Result<Bytes, String>>;
+    fn jpeg(
+        &self,
+        crop: Bytes,
+        size: Size,
+        quality: u8,
+    ) -> BoxFuture<'_, Result<Bytes, PhotoError>>;
+}
+
+/// The smaller pictures have the shape of the crop, so "within" is all of it.
+impl RoomPixels for Photos {
+    fn crop(&self, photo: Bytes, size: Size) -> BoxFuture<'_, Result<Bytes, PhotoError>> {
+        Box::pin(async move { Ok(self.cut_to(&photo, size.width, size.height).await?.into()) })
+    }
+    fn webp(
+        &self,
+        crop: Bytes,
+        size: Size,
+        quality: u8,
+    ) -> BoxFuture<'_, Result<Bytes, PhotoError>> {
+        let within = (size.width, size.height);
+        Box::pin(async move { Ok(self.webp_within(&crop, within, quality).await?.into()) })
+    }
+    fn jpeg(
+        &self,
+        crop: Bytes,
+        size: Size,
+        quality: u8,
+    ) -> BoxFuture<'_, Result<Bytes, PhotoError>> {
+        let within = (size.width, size.height);
+        Box::pin(async move { Ok(self.jpeg_within(&crop, within, quality).await?.into()) })
+    }
 }
 
 pub type PhotoProcess = Arc<dyn RoomPixels>;
-
-/// Not a picture, or `background_too_detailed`.
-#[derive(Clone, Debug, PartialEq, Eq, thiserror::Error)]
-#[error("{0}")]
-pub struct NotAnImage(pub String);
-
-impl From<String> for NotAnImage {
-    fn from(why: String) -> Self {
-        Self(why)
-    }
-}
 
 /// The picture to store, its small one, and the JPEG the check reads.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -87,11 +113,11 @@ pub struct PreparedBackground {
 /// One crop, three pictures of it. A picture full of detail is written again with less quality, then smaller, until the table takes it.
 ///
 /// # Errors
-/// When the bytes are no picture, or no attempt was small enough.
+/// Refused when the bytes are no picture or no attempt was small enough (`background_too_detailed`); unavailable when nobody looked.
 pub async fn prepare_background(
     photos: &PhotoProcess,
     bytes: Bytes,
-) -> Result<PreparedBackground, NotAnImage> {
+) -> Result<PreparedBackground, PhotoError> {
     let crop = photos.crop(bytes, FULL).await?;
     let mut image = photos.webp(crop.clone(), FULL, 80).await?;
     for (size, quality) in [(FULL, 65), (FULL, 50), (FULL, 35), (SMALLER, 35)] {
@@ -101,7 +127,7 @@ pub async fn prepare_background(
         image = photos.webp(crop.clone(), size, quality).await?;
     }
     if image.len() > MAX_IMAGE_BYTES {
-        return Err(NotAnImage("background_too_detailed".to_owned()));
+        return Err(PhotoError::refused("background_too_detailed"));
     }
     let (thumb, check) = tokio::try_join!(
         photos.webp(crop.clone(), THUMB, 72),

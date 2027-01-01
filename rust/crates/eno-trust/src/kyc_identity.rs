@@ -235,12 +235,10 @@ fn residence_from(
     )))
 }
 
-pub async fn has_verified_identity(
-    db: &Db,
-    cfg: &KycConfig,
-    profile: Uuid,
-) -> Result<bool, DbError> {
-    Ok(read_verified_identity(db, cfg, profile).await?.is_some())
+/// The same as [`read_verified_identity`] finding somebody, without reading who it is.
+pub async fn has_verified_identity(db: &Db, _: &KycConfig, profile: Uuid) -> Result<bool, DbError> {
+    let verified = verified_profile_ids(db, &[profile], DbTime::now(), None).await?;
+    Ok(verified.contains(&profile))
 }
 
 /// Which of these people are verified at `now`. With `as_of`, by the decisions made until then; a revocation counts whenever it came.

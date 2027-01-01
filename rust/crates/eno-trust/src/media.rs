@@ -475,18 +475,24 @@ pub fn is_canonical_video_url(url: &str, cfg: &Config) -> bool {
         .is_some_and(|(folder, name)| folder.ends_with("/listing-videos") && is_video_path(name))
 }
 
-/// Deletes the video of a listing. The nightly clean-up takes what is missed, so what the storage answers is not looked at.
-pub async fn remove_listing_video_by_url(storage: Option<&Storage>, url: Option<&str>) {
+/// Deletes the video of a listing. `false` when the storage did not name it as deleted: it was gone already, or it is older than this service's
+/// login may delete, or the storage failed. The nightly clean-up takes what is still there.
+pub async fn remove_listing_video_by_url(storage: Option<&Storage>, url: Option<&str>) -> bool {
     let Some(path) = url.and_then(video_path_from_url) else {
-        return;
+        return false;
     };
-    match admin_storage(storage) {
+    let mut gone = Vec::new();
+    let done = match admin_storage(storage) {
         Ok(storage) => {
             let bucket = storage.bucket(LISTING_VIDEOS_BUCKET);
-            let _ = bucket.remove(&[path], &mut Vec::new()).await;
+            bucket.remove(&[path], &mut gone).await.map_err(Error::from)
         }
-        Err(error) => tracing::error!(%error, "[media] remove video"),
+        Err(error) => Err(error),
+    };
+    if let Err(error) = done {
+        tracing::error!(%error, "[media] remove video");
     }
+    !gone.is_empty()
 }
 
 #[cfg(test)]

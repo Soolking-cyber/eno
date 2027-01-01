@@ -9,6 +9,7 @@ pub mod cron_storage_tombstones;
 pub mod cron_trustpilot_invite;
 pub mod dashboard;
 pub mod delete;
+pub mod export;
 pub mod feedback;
 pub mod me;
 pub mod native_promo_slides;

@@ -193,6 +193,19 @@ const CASES: [&str; 11] = [
     include_str!("../../tests/fixtures/area-ai-1-concierge-11.jsonl"),
 ];
 
+/// The page sends the whole talk with every turn; only the last twelve count.
+#[tokio::test]
+async fn a_long_talk_is_read() {
+    let mut turns = vec![json!({ "role": "user", "content": "x".repeat(10_000) }); 30];
+    turns.push(json!({ "role": "user", "content": "hello" }));
+    let body = json!({ "lang": "en", "messages": turns });
+    let asked = json_body(Request::new(Body::from(body.to_string())), asked).await;
+    let asked = asked.unwrap().ok().unwrap();
+    let last = asked.messages.last().unwrap();
+    assert_eq!((asked.messages.len(), last.content.as_str()), (12, "hello"));
+    assert_eq!(asked.messages[0].content.len(), TURN_MAX);
+}
+
 #[tokio::test]
 async fn answers_and_asks_as_the_typescript() {
     let mut prompts = Prompts::default();

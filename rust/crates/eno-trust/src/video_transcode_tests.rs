@@ -117,6 +117,39 @@ async fn without_a_program_or_with_our_settings() {
 }
 
 #[test]
+fn an_encode_is_marked_as_the_first_to_go() {
+    let dir = WorkDir::new("xt-", "test").unwrap();
+    let own = dir.file("77");
+    fs::create_dir(&own).unwrap();
+    let mark = own.join("oom_score_adj");
+    fs::write(&mark, "0\n").unwrap();
+    first_to_go(&dir.file(""), 77);
+    assert_eq!(fs::read_to_string(mark).unwrap(), "1000");
+    // One that has ended already: nothing is written, and nothing fails.
+    first_to_go(&dir.file(""), 78);
+    assert!(!dir.file("78").exists());
+}
+
+/// Behind `nice` too: the mark stays when one program becomes another.
+#[tokio::test]
+#[cfg_attr(not(target_os = "linux"), ignore = "needs the /proc of Linux")]
+async fn a_running_encode_carries_its_mark() {
+    let (dir, ffmpeg) = stand_in();
+    let (input, seen) = (dir.file("in"), dir.file("seen"));
+    fs::write(&input, "").unwrap();
+    let script = format!(
+        "#!/bin/sh\nfor _ in 1 2 3 4 5 6 7 8 9 10; do\n  read -r mark </proc/$$/oom_score_adj\n  [ \"$mark\" = 1000 ] && break\n  sleep 0.2\ndone\necho \"$mark\" >>'{}'\n",
+        seen.display()
+    );
+    fs::write(&ffmpeg, script).unwrap();
+    for kind in KINDS {
+        transcode_to_mp4(&ffmpeg, &input, kind).await;
+    }
+    let seen = fs::read_to_string(seen).unwrap();
+    assert!(seen.starts_with("1000\n1000\n"), "{seen}");
+}
+
+#[test]
 fn a_folder_goes_with_its_value() {
     let dir = WorkDir::new("xt-", "test").unwrap();
     let path = dir.file("");

@@ -45,9 +45,10 @@ Photos that take long (more than 25 megapixels, or fewer with many scans, 16 bit
 | `small_webp` | 50,000,000 | warning | turned, inside, alpha kept, WebP |
 | `small_jpeg` | 50,000,000 | warning | turned, inside 512 or 640, black where nothing is, JPEG 80 |
 | `for_check` | 40,000,000 | error | turned, inside 768, on white, JPEG 82 |
+| `cut_to` | 40,000,000 | error | turned, on white, exactly 1080 × 1920, cut where libvips finds the least to look at, enlarged if small, PNG. Refused where it would be over 40,000,000 pixels before the cut (longer than about 11 to 1), which sharp makes |
 | `for_import` | 25,000,000 | error | turned, inside 2000, on white, JPEG 85 |
 | `probe_document`, `document` | 40,000,000 | error | turned, on white, inside 2400 or framed 800 × 1200, JPEG 4:4:4 by mozjpeg |
-| `document_again`, `grey`, `webp` | sharp's own | warning | of a picture made here a moment ago |
+| `document_again`, `grey`, `webp`, `webp_within`, `jpeg_within` | sharp's own | warning | of a picture made here a moment ago |
 | `logo` | sharp's own | warning | SVG at 384 dpi, framed, PNG |
 
 A logo with `<text>` in it: neither side has a font. The image of the site installs none, and the process here can open none. Both then draw the same

@@ -230,8 +230,15 @@ fn bucket(host: &str, status: u64) -> (Storage, impl FnOnce() -> Option<(String,
             if asked.len() < end + 4 + length {
                 continue;
             }
+            let deleted;
             let (status, body) = match status {
-                200 if head.starts_with("DELETE") => ("200 OK", "[]"),
+                200 if head.starts_with("DELETE") => {
+                    let asked: Value = serde_json::from_slice(&asked[end + 4..]).unwrap();
+                    deleted = json!([{ "name": asked["prefixes"][0] }]).to_string();
+                    ("200 OK", deleted.as_str())
+                }
+                // A login that may not delete the file.
+                204 => ("200 OK", "[]"),
                 200 => ("200 OK", r#"{"Id":"1","Key":"k"}"#),
                 _ => (
                     "400 Bad Request",
@@ -383,15 +390,33 @@ async fn stores_what_the_typescript_stores() {
                 .collect();
             assert_eq!(json!(remembered), expected["remembered"], "{case}");
         } else {
-            remove_listing_video_by_url(Some(&storage), case["remove"].as_str()).await;
+            let gone = remove_listing_video_by_url(Some(&storage), case["remove"].as_str()).await;
             let asked = asked().map_or(Value::Null, |(head, body)| {
                 let mut first = head.split(' ');
                 json!({ "method": first.next(), "path": first.next(), "text": String::from_utf8(body).unwrap() })
             });
             assert_eq!(asked, expected["asked"], "{case}");
+            assert_eq!(gone, case["code"] == 200 && !asked.is_null(), "{case}");
         }
     }
     assert_eq!(rows.len(), 38);
+}
+
+#[tokio::test]
+async fn a_video_the_storage_keeps_is_not_called_deleted() {
+    let url =
+        "https://files.example/storage/v1/object/public/listing-videos/1700000000000-abcdef.mp4";
+    for (answer, gone) in [(200, true), (204, false), (400, false)] {
+        let (storage, asked) = bucket("https://files.example", answer);
+        assert_eq!(
+            remove_listing_video_by_url(Some(&storage), Some(url)).await,
+            gone,
+            "{answer}"
+        );
+        let (head, body) = asked().unwrap();
+        assert!(head.starts_with("DELETE /storage/v1/object/listing-videos "));
+        assert_eq!(body, br#"{"prefixes":["1700000000000-abcdef.mp4"]}"#);
+    }
 }
 
 #[tokio::test]
@@ -409,7 +434,8 @@ async fn without_a_storage_it_is_an_error_and_not_a_lost_photo() {
     let pixels = Replay { row, broken: "" };
     let error = store_evidence_image(None, &pixels, b"photo", "r").await;
     assert_eq!(error.unwrap_err().to_string(), expected);
-    remove_listing_video_by_url(None, Some("/storage/v1/object/public/listing-videos/x")).await;
+    let url = "/storage/v1/object/public/listing-videos/x";
+    assert!(!remove_listing_video_by_url(None, Some(url)).await);
 }
 
 #[test]

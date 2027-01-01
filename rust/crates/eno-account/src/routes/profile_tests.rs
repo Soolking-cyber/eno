@@ -27,7 +27,8 @@ use serde::Deserialize;
 use sqlx::{AssertSqlSafe, Connection, PgConnection};
 
 use super::super::{
-    profile, profile::has_no_text, profile_digest_prefs, profile_locale, profile_reminder_prefs,
+    account::tests::Bench, profile, profile::has_no_text, profile_digest_prefs, profile_locale,
+    profile_reminder_prefs,
 };
 use super::*;
 
@@ -338,8 +339,25 @@ fn head() -> Head {
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn answers_and_rows_as_typescript() {
+    compared(false).await;
+}
+
+/// The account type once more, with the rights that are asked for and no others. The four routes beside it have theirs.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn the_account_type_with_the_listed_rights() {
+    compared(true).await;
+}
+
+async fn compared(narrow: bool) {
+    const LOGIN: &str = "eno_account_type";
+    const RIGHTS: &str = include_str!("../../../../../scripts/db-gate/account-type.toml");
     let _alone = ONE_AT_A_TIME.lock().await;
-    let (url, mut admin) = bench().await;
+    let (mut url, mut admin) = bench().await;
+    if narrow {
+        let mut bench = Bench(PgConnection::connect(&url).await.unwrap());
+        url = bench.login(&url, LOGIN, RIGHTS).await;
+    }
     let mut head = HEAD.to_owned();
     let mut lines: Vec<String> = [
         include_str!("../../tests/fixtures/area-profile-1-patch-1.jsonl"),
@@ -377,6 +395,9 @@ async fn answers_and_rows_as_typescript() {
     for line in lines {
         let line = here(&line);
         let case: Case = serde_json::from_str(&line).unwrap();
+        if narrow && case.route != "account-type" {
+            continue;
+        }
         run(&mut admin, &head.empty).await;
         run(&mut admin, &head.seeds[&case.seed]).await;
         // As the auth server says it: without the plus, and confirmed while phones could be.
@@ -477,8 +498,11 @@ async fn answers_and_rows_as_typescript() {
         wrong.len()
     );
     println!("{count} cases, {other} of them not a 500 here, {handed} handed on");
-    assert!(count > 800 && other > 20);
+    assert!(count > if narrow { 100 } else { 800 } && (narrow || other > 20));
     assert!(shared.db.shutdown(Duration::from_secs(10)).await);
+    if narrow {
+        Bench(admin).forget(LOGIN).await;
+    }
 }
 
 /// No page or app sends these.

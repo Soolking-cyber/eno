@@ -11,6 +11,7 @@ use axum::{Router, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
 use eno_db::DbTime;
 use eno_guard::{Limit, only_get};
+use eno_session::admin::Account;
 use js_compat::url::Query;
 use serde::Serialize;
 
@@ -27,7 +28,7 @@ const WARM: Duration = Duration::from_secs(15);
 /// `lines`: the voice lines the process keeps, where the start then finds the opening.
 pub fn routes(lines: SessionVoice) -> Router<Cx> {
     let door = Door::new("/api/classroom/face");
-    let get = door.profile(Some(&LIMIT), move |asked| look(lines.clone(), asked));
+    let get = door.account(Some(&LIMIT), move |asked| look(lines.clone(), asked));
     Router::new().route(door.path, only_get(get))
 }
 
@@ -51,7 +52,7 @@ fn target(query: &Query) -> Option<StartTarget> {
     Some(StartTarget::Seat(seat?.to_owned()))
 }
 
-async fn look(lines: SessionVoice, asked: Asked) -> Result<Response, Refusal> {
+async fn look(lines: SessionVoice, asked: Asked<Account>) -> Result<Response, Refusal> {
     let target = target(&asked.query()).ok_or(bad_request())?;
     let id = match &target {
         StartTarget::Seat(id) => Some(id),

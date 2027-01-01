@@ -1,6 +1,9 @@
 #![allow(clippy::unwrap_used, clippy::panic)]
 
-use std::sync::{Arc, Mutex};
+use std::{
+    sync::{Arc, Mutex},
+    time::Duration,
+};
 
 use axum::{
     Router, body::Body, body::to_bytes, extract::Request, handler::Handler, response::Response,
@@ -27,10 +30,11 @@ use serde_json::{Value, json};
 use tokio::{
     io::{AsyncReadExt, AsyncWriteExt},
     net::TcpListener,
-    sync::Mutex as AsyncMutex,
+    sync::{Mutex as AsyncMutex, Semaphore},
+    time::timeout,
 };
 
-use super::{answer, routes};
+use super::{MAX_BODY, answer, place, routes};
 
 /// The tests with a database share it.
 pub(in crate::routes) static DATABASE: AsyncMutex<()> = AsyncMutex::const_new(());
@@ -150,6 +154,8 @@ pub(in crate::routes) const SIGNED_OUT: &str = r#"{"error":"auth_required"}"#;
 /// The model: it keeps what it was asked and answers the script. No script is a failure.
 pub(in crate::routes) struct Stub {
     say: Option<String>,
+    /// It answers only once there is a permit.
+    may: Arc<Semaphore>,
     pub asked: Arc<Mutex<Vec<Value>>>,
 }
 
@@ -174,7 +180,10 @@ impl GeminiApi for Stub {
                 message: "down".to_owned(),
             }),
         };
-        Box::pin(async move { out })
+        Box::pin(async move {
+            let _may = self.may.acquire().await;
+            out
+        })
     }
 
     fn generate_content_stream<'a>(
@@ -197,9 +206,17 @@ impl GeminiApi for Stub {
 
 /// Without an Anthropic key the client hands the request to Gemini as it is.
 pub(in crate::routes) fn model(say: Option<&str>) -> (Ai, Arc<Mutex<Vec<Value>>>) {
+    slow_model(say, Arc::new(Semaphore::new(1)))
+}
+
+pub(in crate::routes) fn slow_model(
+    say: Option<&str>,
+    may: Arc<Semaphore>,
+) -> (Ai, Arc<Mutex<Vec<Value>>>) {
     let asked = Arc::<Mutex<Vec<Value>>>::default();
     let stub = Stub {
         say: say.map(str::to_owned),
+        may,
         asked: asked.clone(),
     };
     let ai = claude_first(&AiEnv::default(), Some(Arc::new(stub)), CLAUDE_MODEL).unwrap();
@@ -275,6 +292,65 @@ async fn a_refused_caller_is_answered_before_the_body_is_read() {
         (401, r#"{"error":"auth_required"}"#)
     );
     assert!(asked.lock().unwrap().is_empty());
+}
+
+/// Next takes a long body and the route cuts the text itself.
+#[tokio::test]
+async fn a_long_body_is_read_up_to_a_megabyte() {
+    let long = |size: usize| {
+        let frame = r#"{"text":""}"#.len();
+        json!({ "text": "x".repeat(size - frame) }).to_string()
+    };
+    for (size, status, asks) in [
+        (100_000, 200, 1),
+        (MAX_BODY, 200, 1),
+        (MAX_BODY + 1, 400, 0),
+    ] {
+        let (ai, asked) = model(Some("better"));
+        let request = Request::new(Body::from(long(size)));
+        let (got, _) = read(answer(&ai, async { Ok(()) }, request).await).await;
+        assert_eq!((got, asked.lock().unwrap().len()), (status, asks), "{size}");
+    }
+}
+
+#[tokio::test(start_paused = true)]
+async fn only_a_few_large_bodies_are_in_memory() {
+    let named = |length: Option<usize>| {
+        let length = length.map(|length| ("content-length".parse().unwrap(), length.into()));
+        length.into_iter().collect::<axum::http::HeaderMap>()
+    };
+    let large = Semaphore::new(1);
+    let first = place(&large, &named(None)).await.unwrap();
+    assert!(first.is_some());
+    for length in [0, eno_guard::JSON_BODY_CAP, MAX_BODY + 1] {
+        assert!(place(&large, &named(Some(length))).await.unwrap().is_none());
+    }
+    let refused = place(&large, &named(Some(MAX_BODY))).await.unwrap_err();
+    assert_eq!(refused.status(), 503);
+    drop(first);
+    let next = place(&large, &named(Some(MAX_BODY))).await.unwrap();
+    assert!(next.is_some());
+}
+
+/// While the model works, nothing of the body is there and its place is free: more of them reach it than there are places.
+#[tokio::test]
+async fn a_model_keeps_no_large_body_in_memory() {
+    let may = Arc::new(Semaphore::new(0));
+    let (ai, asked) = slow_model(Some("better"), may.clone());
+    let one = || {
+        let body = json!({ "text": "x".repeat(100_000) }).to_string();
+        answer(&ai, async { Ok(()) }, Request::new(Body::from(body)))
+    };
+    let all = async { tokio::join!(one(), one(), one(), one()) };
+    let see = async {
+        while asked.lock().unwrap().len() < 4 {
+            tokio::time::sleep(Duration::from_millis(5)).await;
+        }
+        may.add_permits(4);
+    };
+    let done = timeout(Duration::from_secs(2), async { tokio::join!(all, see) });
+    let ((a, b, c, d), ()) = done.await.unwrap();
+    assert!([a, b, c, d].iter().all(|answer| answer.status() == 200));
 }
 
 #[tokio::test]

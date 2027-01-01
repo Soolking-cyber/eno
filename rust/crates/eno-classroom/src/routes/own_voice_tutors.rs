@@ -8,6 +8,7 @@ use axum::{Router, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
 use eno_db::{Db, DbError, DbTime, sqlx};
 use eno_guard::{Limit, code, exports};
+use eno_session::admin::Account;
 use serde_json::{Value, json};
 
 use super::me::{
@@ -25,7 +26,7 @@ const MAX_BODY: usize = 4_096;
 
 pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/classroom/own-voice/tutors");
-    let post = door.profile(Some(&LIMIT), switch);
+    let post = door.account(Some(&LIMIT), switch);
     Router::new().route(door.path, exports().post(post).done())
 }
 
@@ -40,7 +41,7 @@ fn tutor_ids(value: Option<&Value>) -> Option<Vec<String>> {
     (ids.len() <= most).then_some(ids)
 }
 
-async fn switch(asked: Asked) -> Result<Response, Refusal> {
+async fn switch(asked: Asked<Account>) -> Result<Response, Refusal> {
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Any).await?;
     let body = read_capped(asked.request, MAX_BODY).await?;
     let ids = tutor_ids(body.get("tutorIds"));

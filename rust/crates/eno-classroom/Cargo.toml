@@ -17,6 +17,7 @@ eno-core = { path = "../eno-core" }
 eno-db = { path = "../eno-db" }
 eno-fetch = { path = "../eno-fetch" }
 eno-guard = { path = "../eno-guard" }
+eno-photos = { path = "../eno-photos" }
 eno-rules = { path = "../eno-rules" }
 eno-send = { path = "../eno-send" }
 eno-session = { path = "../eno-session" }

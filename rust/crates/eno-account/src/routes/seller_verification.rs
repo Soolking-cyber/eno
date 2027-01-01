@@ -17,7 +17,9 @@ use eno_base::{
 };
 use eno_core::cx::{Cx, Error};
 use eno_db::DbTime;
-use eno_guard::{ApiError, Json, Limit, code, error_text, exports, read_json_within};
+use eno_guard::{
+    ApiError, JSON_BODY_CAP, Json, Limit, code, error_text, exports, read_json_within,
+};
 use eno_trust::{
     business_verification_service::{
         OwnCase, SubmitError, load_own_verification, own_verification_view, submit_verification,
@@ -29,7 +31,7 @@ use serde::Serialize;
 use serde_json::{Value, json};
 use uuid::Uuid;
 
-use super::seller::{Door, MAX_JSON, Refusal, own_shop};
+use super::seller::{Door, Refusal, own_shop};
 
 const PATH: &str = "/api/seller/verification";
 const LIMIT: Limit = Limit {
@@ -124,8 +126,8 @@ async fn show(cx: Cx, me: Uuid) -> Result<Response, Refusal> {
 /// `POST /api/seller/verification`
 async fn submit(cx: Cx, me: Uuid, request: Request) -> Result<Response, Refusal> {
     let seller = own_shop(&cx.db, me).await?;
-    // Without a clear yes, whatever was sent. A bare `null` is refused.
-    let body = read_json_within(request, MAX_JSON).await;
+    // Without a clear yes, whatever was sent. A bare `null` is refused, and so is more than the guard lets through: the page sends one word.
+    let body = read_json_within(request, JSON_BODY_CAP).await;
     if !body.is_ok_and(|body| body.get("consent") == Some(&Value::Bool(true))) {
         let error = ApiError::new(code!("consent_required"), StatusCode::BAD_REQUEST);
         return Err(error.into());

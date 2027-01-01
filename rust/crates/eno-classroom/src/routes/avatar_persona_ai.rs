@@ -19,6 +19,7 @@ use eno_base::{errors::NoticeChanged, log::log_warn};
 use eno_core::cx::{Cx, Error};
 use eno_db::{Db, DbError, DbTime, sqlx};
 use eno_guard::{ApiError, Limit, RateLimiter, code, exports};
+use eno_session::admin::Account;
 use eno_teachers::bio_context::{TeacherBioRequest, teacher_bio_request};
 use eno_trust::ai_guard::charge_ai_teacher_reserve;
 use serde_json::{Map, Value, json};
@@ -52,7 +53,7 @@ pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/classroom/avatar/persona-ai");
     // One for the process.
     let ai = Arc::<OnceLock<GeminiClients>>::default();
-    let post = door.profile(None, move |asked| write(ai.clone(), asked));
+    let post = door.account(None, move |asked| write(ai.clone(), asked));
     Router::new().route(door.path, exports().post(post).done())
 }
 
@@ -73,7 +74,10 @@ struct Wish {
     body: Map<String, Value>,
 }
 
-async fn write(ai: Arc<OnceLock<GeminiClients>>, asked: Asked) -> Result<Response, Refusal> {
+async fn write(
+    ai: Arc<OnceLock<GeminiClients>>,
+    asked: Asked<Account>,
+) -> Result<Response, Refusal> {
     let (cx, me) = (asked.cx, asked.me.id);
     let ai = ai.get_or_init(|| GeminiClients::new(AiEnv::new(cx.config.clone())));
     let ai = ai.get_gemini_vertex().ok_or_else(unavailable)?.clone();

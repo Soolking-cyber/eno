@@ -14,6 +14,7 @@ use axum::{
 use eno_core::cx::Cx;
 use eno_db::sqlx;
 use eno_guard::{Limit, code, only_get};
+use eno_session::admin::Account;
 use eno_trust::user_blocks::is_staff_profile;
 use uuid::Uuid;
 
@@ -23,11 +24,11 @@ const LIMIT: Limit = plain("classroom-background-image", 600, HOUR);
 
 pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/classroom/backgrounds/{id}/image");
-    let get = door.profile(Some(&LIMIT), show);
+    let get = door.account(Some(&LIMIT), show);
     Router::new().route(door.path, only_get(get))
 }
 
-async fn show(mut asked: Asked) -> Result<Response, Refusal> {
+async fn show(mut asked: Asked<Account>) -> Result<Response, Refusal> {
     let unknown = not_found(code!("background_not_found"));
     let id = asked.param().await.filter(|id| !id.is_empty());
     let id = id.filter(|id| !too_long(id)).ok_or(unknown)?;

@@ -15,6 +15,12 @@ use tokio::net::{TcpListener, TcpStream};
 use tokio::sync::MutexGuard;
 
 use super::*;
+use crate::routes::{
+    account::tests::Bench,
+    delete::tests::{APPLE, RECORD, RIGHTS},
+};
+
+const LOGIN: &str = "eno_account_erase";
 
 const PERSON: &str = "00000000-0000-4000-8000-000000000001";
 
@@ -241,6 +247,7 @@ impl Outside for Noted {
 }
 
 struct Run {
+    /// Of the login that erases.
     url: String,
     admin: PgConnection,
     how: Arc<Mutex<Value>>,
@@ -267,6 +274,17 @@ impl Run {
             host,
             _turn: turn,
         }
+    }
+
+    /// From here on the rights that are asked for, and no others.
+    async fn narrow(&mut self) {
+        let mut bench = Bench(PgConnection::connect(&self.url).await.unwrap());
+        // The auth server's own column, which the function for the record names and no throwaway database has.
+        let theirs = "ALTER TABLE auth.sessions ADD COLUMN IF NOT EXISTS created_at timestamptz";
+        for sql in [theirs, RECORD, APPLE] {
+            bench.run(sql).await;
+        }
+        self.url = bench.login(&self.url, LOGIN, RIGHTS).await;
     }
 
     fn cx(&self, more: &[(&str, &str)], storage: bool) -> Cx {
@@ -362,13 +380,26 @@ fn answer(outcome: &EraseOutcome) -> Value {
 #[ignore = "needs a throwaway database"]
 async fn the_same_erasures_as_in_typescript() {
     // One reason is cut through an emoji.
-    assert_eq!(replay("erase").await, (63, 1));
+    assert_eq!(replay("erase", false).await, (63, 1));
+}
+
+/// Every table, file and call again: a right that is not listed would leave something of a person behind or undo the erasure.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn the_same_erasures_with_the_listed_rights() {
+    assert_eq!(replay("erase", true).await, (63, 1));
 }
 
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn a_live_call_ends_with_the_account_as_in_typescript() {
-    assert_eq!(replay("live").await, (3, 0));
+    assert_eq!(replay("live", false).await, (3, 0));
+}
+
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_live_call_ends_with_the_listed_rights() {
+    assert_eq!(replay("live", true).await, (3, 0));
 }
 
 /// The tokens come from `UPDATE … RETURNING`, whose order neither side defines: the clients of one settlement are sorted.
@@ -383,8 +414,11 @@ fn in_order(mut calls: Value) -> Value {
 }
 
 /// How many cases, and how many of them have a reason cut through an emoji.
-async fn replay(kind: &str) -> (usize, usize) {
+async fn replay(kind: &str, narrow: bool) -> (usize, usize) {
     let mut run = Run::start().await;
+    if narrow {
+        run.narrow().await;
+    }
     let [sql, show, untouched, plain, calls] = world();
     let (sql, show) = (sql, show.as_str().unwrap().to_owned());
     let cx = run.cx(&[("SUPABASE_SECRET_KEY", "login")], true);

@@ -12,6 +12,7 @@ use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::net::TcpListener;
 
 use super::*;
+use crate::categories::tests::as_login;
 
 const PURE: &str = include_str!("../tests/fixtures/shared-lib_core-4-pure.jsonl");
 const CASES: [&str; 6] = [
@@ -348,9 +349,16 @@ async fn every_call_as_the_typescript() {
         run(&mut admin, "drop table if exists _b").await;
         run(&mut admin, r#"create table _b as select * from "Listing""#).await;
         let (base, paths) = next().await;
-        let cx = cx(&url, &base, &case["env"]);
         let args = line(&case["args"].to_string().replace("@D+30", &d30));
         let kind = case["fn"].as_str().unwrap();
+        // The other two are no group of their own.
+        let login = match kind {
+            "confirm" => as_login(&url, "confirm"),
+            "update" => as_login(&url, "edit"),
+            "create" => as_login(&url, "create"),
+            _ => url.clone(),
+        };
+        let cx = cx(&login, &base, &case["env"]);
         let answer = windowed(call(&cx, &mut admin, kind, &args).await);
         assert!(cx.db.shutdown(Duration::from_secs(60)).await, "{name}");
         let rows: String =

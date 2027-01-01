@@ -63,6 +63,12 @@ async fn ask(
         "small_jpeg_512" => Made::Bytes(photos.small_jpeg(photo, 512).await?),
         "small_jpeg_640" => Made::Bytes(photos.small_jpeg(photo, 640).await?),
         "for_check" => Made::Picture(photos.for_check(photo).await?),
+        "cut_to" => Made::Bytes(photos.cut_to(photo, 1080, 1920).await?),
+        "cut_wide" => Made::Bytes(photos.cut_to(photo, 700, 200).await?),
+        "webp_within" => Made::Bytes(photos.webp_within(photo, (1080, 1920), 80).await?),
+        "webp_within_720" => Made::Bytes(photos.webp_within(photo, (720, 1280), 35).await?),
+        "webp_within_288" => Made::Bytes(photos.webp_within(photo, (288, 512), 72).await?),
+        "jpeg_within" => Made::Bytes(photos.jpeg_within(photo, (432, 768), 82).await?),
         "for_import" => Made::Bytes(photos.for_import(photo).await?),
         "document" => Made::Picture(photos.document(photo, (2400, 2400), false, 90).await?),
         "document_framed" => Made::Picture(photos.document(photo, (800, 1200), true, 90).await?),
@@ -123,6 +129,13 @@ async fn every_step_gives_what_sharp_gives() {
             }
             (Err(PhotoError::Unavailable(fault)), _) => {
                 wrong.push(format!("{name}: not a word about the photo, {fault}"));
+            }
+            // Our own rule: sharp enlarges a line until it fills a room, however many pixels that takes.
+            (Err(PhotoError::Refused(text)), None)
+                if text == "Enlarged image exceeds pixel limit"
+                    && name == "cut_to of jpeg-thin.jpg" =>
+            {
+                refused += 1;
             }
             (Err(text), None) => wrong.push(format!("{name}: refused, {text}")),
             (Ok(_), Some(theirs)) => wrong.push(format!("{name}: sharp refuses it, {theirs}")),

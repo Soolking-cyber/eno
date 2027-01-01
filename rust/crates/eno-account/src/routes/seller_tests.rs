@@ -443,6 +443,14 @@ async fn bench() -> (String, PgConnection) {
     (url, connection)
 }
 
+/// `AREA_SELLER_1_LOGIN` may name the same database with a login that has the rights of `oracle/grants-more.toml` and no others.
+fn login(owner: &str) -> String {
+    let login = std::env::var("AREA_SELLER_1_LOGIN").unwrap_or_else(|_| owner.to_owned());
+    let place = |url: &str| url.split_once('@').unwrap().1.to_owned();
+    assert_eq!(place(&login), place(owner));
+    login
+}
+
 async fn run(connection: &mut PgConnection, sql: &str) {
     let sql = sqlx::raw_sql(AssertSqlSafe(sql.to_owned()));
     sql.execute(connection).await.unwrap();
@@ -469,7 +477,7 @@ async fn compare(core6: bool) -> usize {
     let auth = server(move |_| reply(200, &json!({ "id": *who.lock().unwrap() })));
     let takes = files(&server(|_| reply(200, &json!({ "Key": "k" }))));
     let fails = files(&server(|_| reply(500, &json!({ "error": "no" }))));
-    let mut cx = cx(&url, Some(&auth));
+    let mut cx = cx(&login(&url), Some(&auth));
     let (mut count, mut handed, mut wrong) = (0, 0, Vec::new());
     for file in [
         include_str!("../../tests/fixtures/area-seller-1-attempt.jsonl"),
@@ -589,7 +597,7 @@ async fn a_visitor_who_leaves_has_still_sent_the_paper() {
     ));
     run(&mut admin, &head.empty).await;
     let auth = server(|_| reply(200, &json!({ "id": P })));
-    let mut cx = cx(&url, Some(&auth));
+    let mut cx = cx(&login(&url), Some(&auth));
     cx.storage = Some(files(&server(|_| {
         thread::sleep(Duration::from_millis(1500));
         reply(200, &json!({ "Key": "k" }))
@@ -606,6 +614,20 @@ async fn a_visitor_who_leaves_has_still_sent_the_paper() {
             .unwrap();
     assert_eq!(papers, [1]);
     run(&mut admin, &head.empty).await;
+}
+
+/// One upload of a person is in memory at a time, and its room is free again only when it is let go.
+#[tokio::test]
+async fn an_upload_waits_for_the_one_before() {
+    let soon = Duration::from_millis(50);
+    let me = Uuid::from_u128(7);
+    let read = |body: &'static str| large_body(me, Request::new(Body::from(body)), 3);
+    let (body, room) = read("abc").await.ok().unwrap();
+    assert_eq!(body, Ok(Bytes::from("abc")));
+    assert!(tokio::time::timeout(soon, read("abc")).await.is_err());
+    drop(room);
+    let (body, _room) = read("abcd").await.ok().unwrap();
+    assert_eq!(body, Err(BodyFault::TooLarge));
 }
 
 #[test]

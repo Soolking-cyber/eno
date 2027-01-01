@@ -7,12 +7,13 @@
 use std::{
     net::IpAddr,
     sync::{Arc, OnceLock},
+    time::Duration,
 };
 
 use axum::{
     Router,
     extract::{Request, State},
-    http::StatusCode,
+    http::{HeaderMap, StatusCode, header},
     response::{IntoResponse, Response},
 };
 use eno_ai::{
@@ -25,7 +26,9 @@ use eno_base::{
     strip_md::strip_markdown,
 };
 use eno_core::{cx::Cx, supabase_server_fetch::SupabaseHttp};
-use eno_guard::{ClientIp, Json, bare_500, error_text, exports, read_bytes};
+use eno_guard::{
+    ClientIp, JSON_BODY_CAP, Json, MIB, bare_500, busy, error_text, exports, read_bytes,
+};
 use eno_session::admin::{Caller, put_set_cookies};
 use eno_trust::ai_guard::ai_guard;
 use js_compat::{
@@ -33,12 +36,20 @@ use js_compat::{
     value::{to_text, truthy},
 };
 use serde_json::{Map, Value, json};
+use tokio::{
+    sync::{Semaphore, SemaphorePermit},
+    time::timeout,
+};
 
 const PATH: &str = "/api/ai/rephrase";
 /// In UTF-16 units, as `slice` counts.
 const MAX_IN: usize = 5000;
-/// Next's proxy keeps no more of a body than this. A longer one is answered as one that cannot be read.
-pub(super) const MAX_BODY: usize = 10 * 1024 * 1024;
+/// A tenth of what Next keeps of a body: once parsed, JSON takes twenty times its bytes and more. The talk of the chat, which its page sends
+/// whole with every turn, is far below it. A longer one is answered as one that cannot be read.
+const MAX_BODY: usize = MIB;
+/// Bodies above [`JSON_BODY_CAP`] that are in memory at once, those of the chat too. Each only until its few words are taken out of it.
+static LARGE: Semaphore = Semaphore::const_new(2);
+const LARGE_WAIT: Duration = Duration::from_secs(3);
 
 /// What a route keeps for the life of the process.
 pub(super) struct Door {
@@ -99,11 +110,34 @@ pub(super) fn string_or_empty(value: Option<&Value>) -> Option<String> {
     }
 }
 
-/// `await req.json()`; `Err` is what the route answers for a body it cannot read.
-pub(super) async fn json_body(request: Request) -> Result<Value, Box<Response>> {
+/// `await req.json()`, and what `take` needs of it: the rest is gone before a model is asked. `Err` is what the route answers for a body it
+/// cannot read.
+pub(super) async fn json_body<T>(
+    request: Request,
+    take: impl FnOnce(&Value) -> T,
+) -> Result<T, Box<Response>> {
     let bad = || Box::new(error_text(StatusCode::BAD_REQUEST, "bad_request"));
+    let _place = place(&LARGE, request.headers()).await?;
     let bytes = read_bytes(request, MAX_BODY).await.map_err(|_| bad())?;
-    js_compat::json::parse_bytes(&bytes).map_err(|_| bad())
+    let body = js_compat::json::parse_bytes(&bytes).map_err(|_| bad())?;
+    Ok(take(&body))
+}
+
+/// A place for a large body before any of it is read. `None` for a small one. A body that does not say its length counts as large; one that
+/// says too much is refused by the reader without being read.
+async fn place<'a>(
+    large: &'a Semaphore,
+    headers: &HeaderMap,
+) -> Result<Option<SemaphorePermit<'a>>, Box<Response>> {
+    let length = headers.get(header::CONTENT_LENGTH);
+    let length = length.and_then(|value| value.to_str().ok()?.parse::<usize>().ok());
+    if length.is_some_and(|length| length <= JSON_BODY_CAP || length > MAX_BODY) {
+        return Ok(None);
+    }
+    match timeout(LARGE_WAIT, large.acquire()).await {
+        Ok(Ok(place)) => Ok(Some(place)),
+        _ => Err(Box::new(busy())),
+    }
 }
 
 /// `clients` are the process's; [`Cx`] has no place for them.
@@ -129,6 +163,16 @@ pub(super) fn unavailable() -> Response {
     error_text(StatusCode::SERVICE_UNAVAILABLE, "ai_unavailable")
 }
 
+/// The text to make better, and whether in Vietnamese. `None` where the route throws, as for a property of `null`.
+fn asked(body: &Value) -> Option<(String, bool)> {
+    if body.is_null() {
+        return None;
+    }
+    let text = string_or_empty(body.get("text"))?;
+    let vietnamese = body.get("lang").and_then(Value::as_str) == Some("vi");
+    Some((utf16_truncate(trim(&text), MAX_IN), vietnamese))
+}
+
 async fn answer(
     ai: &Ai,
     gate: impl Future<Output = Result<(), Box<Response>>>,
@@ -137,22 +181,14 @@ async fn answer(
     if let Err(refused) = gate.await {
         return *refused;
     }
-    let body = match json_body(request).await {
-        Ok(body) => body,
+    let (text, vietnamese) = match json_body(request, asked).await {
+        Ok(Some(asked)) => asked,
+        Ok(None) => return bare_500(),
         Err(refused) => return *refused,
     };
-    // Reading a property of `null` throws.
-    if body.is_null() {
-        return bare_500();
-    }
-    let Some(text) = string_or_empty(body.get("text")) else {
-        return bare_500();
-    };
-    let text = utf16_truncate(trim(&text), MAX_IN);
     if utf16_len(&text) < 3 {
         return error_text(StatusCode::BAD_REQUEST, "too_short");
     }
-    let vietnamese = body.get("lang").and_then(Value::as_str) == Some("vi");
     let language = if vietnamese { "Vietnamese" } else { "English" };
     let failed = || error_text(StatusCode::BAD_GATEWAY, "ai_failed");
     let out = match ai

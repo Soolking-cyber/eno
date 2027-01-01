@@ -16,6 +16,7 @@ use tokio::net::TcpListener;
 use tokio::sync::MutexGuard;
 
 use super::*;
+use crate::categories::tests::as_login;
 
 const PUBLIC: &str = "https://files.example/storage/v1/object/public/listings/";
 /// Written short in the fixtures.
@@ -72,7 +73,8 @@ impl Run {
             ("NEXT_PUBLIC_SUPABASE_URL", "https://files.example"),
         ];
         let settings = settings.iter().chain(more);
-        let config = DbConfig::new(&self.url).unwrap().role_check(RoleCheck::Off);
+        let url = as_login(&self.url, "bulk");
+        let config = DbConfig::new(&url).unwrap().role_check(RoleCheck::Off);
         Cx {
             db: Db::open(&config).unwrap(),
             fetch: Fetch::inside(HangUp::Fails, &[server]).unwrap(),
@@ -157,14 +159,15 @@ impl Outside for Noted<'_> {
         })
     }
 
-    fn remove<'a>(&'a self, paths: &'a [String]) -> BoxFuture<'a, Result<(), Error>> {
+    fn remove<'a>(&'a self, paths: &'a [String]) -> BoxFuture<'a, Result<Vec<String>, Error>> {
         self.say(json!(["remove", "listings", paths]));
         let stuck = paths.iter().any(|path| path.contains("stuck"));
         Box::pin(async move {
             if stuck {
                 return Err(Error::Other("storage down".to_owned()));
             }
-            Ok(())
+            // TypeScript has the full key: what it asks for is gone.
+            Ok(paths.to_vec())
         })
     }
 
@@ -374,8 +377,8 @@ async fn pictures_are_settled_as_in_typescript() {
 }
 
 /// Answers by the path: `/ok`, `/404`, `/empty`, `/long` (says more than the cap), `/hop` (goes on to `/ok`), `/loop`; the storage's
-/// `DELETE` and `POST`. It returns the heads and bodies it was sent.
-async fn server() -> (String, Arc<Mutex<Vec<String>>>) {
+/// `POST` and `DELETE`, of which it deletes only the first `deletes` files a call and names those. It returns the heads and bodies it was sent.
+async fn server(deletes: usize) -> (String, Arc<Mutex<Vec<String>>>) {
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let url = format!("http://{}", listener.local_addr().unwrap());
     let seen = Arc::new(Mutex::new(Vec::new()));
@@ -401,6 +404,13 @@ async fn server() -> (String, Arc<Mutex<Vec<String>>>) {
             }
             let text = String::from_utf8_lossy(&request).into_owned();
             let path = text.split(' ').nth(1).unwrap().to_owned();
+            let gone = text.starts_with("DELETE ").then(|| {
+                let (_, body) = text.split_once("\r\n\r\n").unwrap();
+                let body: Value = serde_json::from_str(body).unwrap();
+                let names = body["prefixes"].as_array().unwrap().iter().take(deletes);
+                Value::from_iter(names.map(|name| json!({ "name": name }))).to_string()
+            });
+            let gone = gone.unwrap_or_else(|| "[]".to_owned());
             log.lock().unwrap().push(text);
             let reply = match path.as_str() {
                 "/ok" => "200 OK\r\ncontent-length: 5\r\n\r\nphoto".to_owned(),
@@ -409,8 +419,10 @@ async fn server() -> (String, Arc<Mutex<Vec<String>>>) {
                 "/hop" => "302 Found\r\nlocation: /ok\r\ncontent-length: 0\r\n\r\n".to_owned(),
                 "/loop" => "302 Found\r\nlocation: /loop\r\ncontent-length: 0\r\n\r\n".to_owned(),
                 "/404" => "404 Not Found\r\ncontent-length: 2\r\n\r\nno".to_owned(),
-                _ => "200 OK\r\ncontent-type: application/json\r\ncontent-length: 2\r\n\r\n[]"
-                    .to_owned(),
+                _ => format!(
+                    "200 OK\r\ncontent-type: application/json\r\ncontent-length: {}\r\n\r\n{gone}",
+                    gone.len()
+                ),
             };
             let reply = format!(
                 "HTTP/1.1 {}",
@@ -465,11 +477,12 @@ async fn a_picture_is_fetched_stored_and_removed() {
     let mut run = Run::start().await;
     let (setup, _) = fixture();
     run.all(&setup[1]).await;
-    let (url, seen) = server().await;
+    let (url, seen) = server(usize::MAX).await;
     let cx = run.cx(&url, &[]);
     let live = Live {
         cx: &cx,
         pixels: AnyPhoto,
+        later: AnyPhoto,
     };
     for (path, want) in [
         ("/ok", Some("photo")),
@@ -546,4 +559,59 @@ async fn a_picture_is_fetched_stored_and_removed() {
     assert_eq!(run.json(TOMBSTONES).await, json!([]));
     // The checks after the answer end by themselves.
     assert!(cx.db.shutdown(Duration::from_secs(20)).await);
+}
+
+/// The login of this service may not delete a photo: the storage answers 200 and names none. The sweep must still know of the file.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_picture_the_storage_keeps_stays_on_the_list() {
+    let mut run = Run::start().await;
+    let (setup, _) = fixture();
+    run.all(&setup[1]).await;
+    for deletes in [0, 1] {
+        run.all(&setup[2]).await;
+        run.sql(r#"DELETE FROM "StorageTombstone""#).await;
+        let (url, _) = server(deletes).await;
+        let cx = run.cx(&url, &[]);
+        let live = Live {
+            cx: &cx,
+            pixels: AnyPhoto,
+            later: AnyPhoto,
+        };
+        let mut ours = Vec::new();
+        for _ in 0..2 {
+            let photo = rehost(&cx, &live, &format!("{url}/ok"), None).await;
+            ours.push(photo.unwrap());
+        }
+        discard(&cx, &live, &ours).await;
+        let mut kept: Vec<&str> = ours[deletes..]
+            .iter()
+            .map(|url| url.strip_prefix(PUBLIC).unwrap())
+            .collect();
+        kept.sort_unstable();
+        let kept: Vec<Value> = kept
+            .into_iter()
+            .map(|path| json!(["listings", path, "listing_image_rehost_pending"]))
+            .collect();
+        assert_eq!(run.json(TOMBSTONES).await, json!(kept), "{deletes}");
+
+        // The same through a row that is refused for its photos: a flat needs more than one.
+        run.sql(r#"DELETE FROM "StorageTombstone""#).await;
+        let seller = BulkSeller {
+            id: "s1".to_owned(),
+            owner_id: Some(Uuid::parse_str("00000000-0000-4000-8000-000000000001").unwrap()),
+            trust_tier: "standard".to_owned(),
+            trust_score: 70,
+        };
+        let row = BulkRow(json!({
+            "category_slug": "rentals", "title": "Quiet apartment by the park", "description": "Two rooms", "price": 9_000_000,
+            "image_urls": format!("{url}/ok"),
+        }));
+        let done = import(&cx, &live, &seller, &[row], None).await.unwrap();
+        let why = done.results[0].error.as_deref().unwrap();
+        assert!(why.contains("photos from different angles"), "{why}");
+        let left = run.json(TOMBSTONES).await;
+        assert_eq!(left.as_array().unwrap().len(), 1 - deletes, "{left}");
+        assert!(cx.db.shutdown(Duration::from_secs(20)).await);
+    }
 }

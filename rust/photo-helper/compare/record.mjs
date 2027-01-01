@@ -149,6 +149,8 @@ const steps = {
   small_jpeg_512: (b) => sized(sharp(b, LISTING).rotate().resize(inside(512)).jpeg({ quality: 80 })),
   small_jpeg_640: (b) => sized(sharp(b, LISTING).rotate().resize(inside(640)).jpeg({ quality: 80 })),
   for_check: (b) => sized(sharp(b, CHECKED).rotate().resize(768, 768, { fit: 'inside', withoutEnlargement: true }).flatten({ background: '#ffffff' }).jpeg({ quality: 82 })),
+  cut_to: (b) => sized(sharp(b, CHECKED).rotate().resize(1080, 1920, { fit: 'cover', position: 'attention' }).flatten({ background: '#ffffff' }).png()),
+  cut_wide: (b) => sized(sharp(b, CHECKED).rotate().resize(700, 200, { fit: 'cover', position: 'attention' }).flatten({ background: '#ffffff' }).png()),
   for_import: (b) => sized(sharp(b, FILE).rotate().resize(inside(2000)).flatten({ background: '#ffffff' }).jpeg({ quality: 85 })),
   document: (b) => sized(sharp(b, CHECKED).rotate().flatten({ background: '#fff' }).resize({ ...inside(2400), background: '#fff' }).jpeg(fine(90))),
   document_framed: (b) => sized(sharp(b, CHECKED).rotate().flatten({ background: '#fff' }).resize({ width: 800, height: 1200, fit: 'contain', background: '#fff', withoutEnlargement: false }).jpeg(fine(90))),
@@ -161,6 +163,13 @@ const later = {
   grey_outside: (b, w, h) => sized(sharp(b).extract({ left: w, top: h, width: 5, height: 5 }).greyscale().raw()),
   webp: (b) => sized(sharp(b).webp({ quality: 82 })),
   grey_9_by_8: steps.grey_9_by_8,
+}
+/** The room behind a tutor, as src/lib/classroom/backgrounds-upload.ts makes it from its own crop. */
+const laterOfARoom = {
+  webp_within: (b) => sized(sharp(b).webp({ quality: 80 })),
+  webp_within_720: (b) => sized(sharp(b).resize(720, 1280).webp({ quality: 35 })),
+  webp_within_288: (b) => sized(sharp(b).resize(288, 512).webp({ quality: 72 })),
+  jpeg_within: (b) => sized(sharp(b).resize(768, 768, { fit: 'inside' }).jpeg({ quality: 82 })),
 }
 const laterOfADocument = {
   document_again: (b) => sized(sharp(b).jpeg(fine(84))),
@@ -183,7 +192,7 @@ for (const [picture, bytes] of Object.entries(pictures)) {
     // Only drawings are logos.
     if (step.startsWith('logo') && !/svg|drawing/.test(picture) && !picture.startsWith('png-')) continue
     const made = await record(picture, file, step, () => run(bytes))
-    const then = { on_white: later, document: laterOfADocument }[step]
+    const then = { on_white: later, document: laterOfADocument, cut_to: laterOfARoom }[step]
     if (!then || !made.bytes) continue
     const own = cases.at(-1).made, [w, h] = made.size
     for (const [name, next] of Object.entries(then)) await record(`${step} of ${picture}`, own, name, () => next(made.bytes, w, h))

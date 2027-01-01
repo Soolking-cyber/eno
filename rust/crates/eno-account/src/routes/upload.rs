@@ -5,9 +5,8 @@
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::{
-    collections::HashMap,
     sync::{
-        Arc, Mutex, PoisonError, Weak,
+        Arc, Weak,
         atomic::{AtomicBool, Ordering::Relaxed},
     },
     time::Duration,
@@ -23,7 +22,8 @@ use axum::{
 use eno_core::cx::{Cx, Error};
 use eno_db::{BoxFuture, sqlx};
 use eno_guard::{
-    ClientIp, Json, Limit, RateLimiter, error_text, exports, rate_key_for_ip, read_bytes,
+    ANSWER_WITHIN, ClientIp, Hall, Json, LARGEST_FORM, Limit, MIB, RateLimiter, error_text,
+    exports, rate_key_for_ip, read_bytes, weight,
 };
 use eno_photos::ONE_REQUEST;
 use eno_trust::{
@@ -44,7 +44,6 @@ use memchr::{memchr, memmem};
 use serde::Serialize;
 use serde_json::json;
 use tokio::{
-    sync::{AcquireError, OwnedSemaphorePermit, Semaphore},
     task::spawn_blocking,
     time::{Instant, timeout_at},
 };
@@ -69,32 +68,16 @@ const PER_GUEST: Limit = Limit {
 /// ⛔ Fewer for a guest.
 const FILES_OF_PERSON: usize = 8;
 const FILES_OF_GUEST: usize = 3;
-const MIB: usize = 1024 * 1024;
-/// How many MiB of forms are in work at a time; the next one waits, and nginx holds it. A form is there twice
-/// while it is put together. One person takes half of it at most.
-const ROOM: usize = 34;
-/// A form of more MiB than this is in work one at a time, beside that room: it never stands in the queue of the others.
-const LARGE: usize = ROOM / 2;
-/// The largest form nginx lets through (`client_max_body_size`).
-const LARGEST: usize = 64;
-/// The same for whoever is not signed in, beside the other: a full one keeps no signed-in person waiting.
-const ROOM_OF_GUESTS: usize = 38;
-/// How many requests of one address; its next one waits.
-const OF_ONE_ADDRESS: usize = 2;
-/// And of one person, who then has one of the two photo processes at most. The site's own pages send one after the other.
-const OF_ONE_PERSON: usize = 1;
-/// For the whole request. Later nobody would hear the answer: the proxy in front gives up after 100 s.
-const ANSWER_WITHIN: Duration = Duration::from_secs(95);
 const CHECK_DEADLINE: Duration = Duration::from_secs(8);
 const AT_ONCE: usize = 4;
 
 /// The most the route promises that many files, and a frame around them, if nginx lets it through. (Next cuts a form at 10 MB.)
 const fn max_body(files: usize) -> usize {
     let promised = files * IMG_MAX_BYTES + MIB;
-    if promised < LARGEST * MIB {
+    if promised < LARGEST_FORM {
         promised
     } else {
-        LARGEST * MIB
+        LARGEST_FORM
     }
 }
 
@@ -102,7 +85,6 @@ const fn max_body(files: usize) -> usize {
 pub fn routes<P: Pixels + Send + 'static>(pixels: P, for_guests: P) -> Router<Cx> {
     let door = Arc::new(Door::default());
     let (pixels, for_guests) = (Arc::new(pixels), Arc::new(for_guests));
-    let hall = Arc::new(Hall::new());
     let post = async move |State(cx): State<Cx>,
                            Extension(ClientIp(ip)): Extension<ClientIp>,
                            request: Request| {
@@ -111,7 +93,7 @@ pub fn routes<P: Pixels + Send + 'static>(pixels: P, for_guests: P) -> Router<Cx
         let answer = async {
             let me = profile_id(caller.as_ref()).await;
             let pixels = if me.is_some() { pixels } else { for_guests };
-            take(cx, pixels, &hall, me, &rate_key_for_ip(&ip), request, began).await
+            take(cx, pixels, me, &rate_key_for_ip(&ip), request, began).await
         };
         let answer = in_time(began, answer).await.unwrap_or_else(|error| {
             tracing::error!(%error, "[POST /api/upload]");
@@ -131,58 +113,9 @@ async fn in_time<T>(
     answer.unwrap_or_else(late)
 }
 
-/// Who is in work, and with how much.
-struct Hall {
-    room: Arc<Semaphore>,
-    large: Arc<Semaphore>,
-    of_guests: Arc<Semaphore>,
-    turns: Mutex<HashMap<String, Weak<Semaphore>>>,
-}
-
-type Permit = OwnedSemaphorePermit;
-/// A turn, and the room or the place of a large form.
-type Entered = (Permit, Permit);
-
-impl Hall {
-    fn new() -> Self {
-        Self {
-            room: Arc::new(Semaphore::new(ROOM)),
-            large: Arc::new(Semaphore::new(1)),
-            of_guests: Arc::new(Semaphore::new(ROOM_OF_GUESTS)),
-            turns: Mutex::default(),
-        }
-    }
-
-    /// Of one person or address first: whoever waits for a turn takes no room from the others.
-    async fn enter(&self, who: &str, guest: bool, mib: u32) -> Result<Entered, AcquireError> {
-        let turn = self.turns_of(who, guest).acquire_owned().await?;
-        let (room, takes) = if guest {
-            (&self.of_guests, mib)
-        } else if mib as usize > LARGE {
-            (&self.large, 1)
-        } else {
-            (&self.room, mib)
-        };
-        Ok((turn, room.clone().acquire_many_owned(takes).await?))
-    }
-
-    fn turns_of(&self, who: &str, guest: bool) -> Arc<Semaphore> {
-        let mut turns = self.turns.lock().unwrap_or_else(PoisonError::into_inner);
-        if let Some(own) = turns.get(who).and_then(Weak::upgrade) {
-            return own;
-        }
-        turns.retain(|_, own| own.strong_count() > 0);
-        let turns_at_once = if guest { OF_ONE_ADDRESS } else { OF_ONE_PERSON };
-        let own = Arc::new(Semaphore::new(turns_at_once));
-        turns.insert(who.to_owned(), Arc::downgrade(&own));
-        own
-    }
-}
-
 async fn take(
     cx: Cx,
     pixels: Arc<impl Pixels + Send + 'static>,
-    hall: &Hall,
     me: Option<String>,
     // The key of an address: a visitor holds a whole /64.
     ip: &str,
@@ -213,7 +146,7 @@ async fn take(
         None => FILES_OF_GUEST,
     };
     let who = me.as_deref().unwrap_or(ip);
-    let taken = hall
+    let taken = Hall::of_all()
         .enter(who, me.is_none(), weight(request.headers(), max_body(most)))
         .await
         .map_err(|error| Error::Other(error.to_string()))?;
@@ -246,14 +179,6 @@ async fn take(
     let answer = done.await;
     drop(there);
     Ok(Json(answer?).into_response())
-}
-
-/// The MiB of its room a form takes: what it says of its size, else the most it may have.
-fn weight(headers: &HeaderMap, limit: usize) -> u32 {
-    let said = headers.get(header::CONTENT_LENGTH);
-    let said = said.and_then(|size| size.to_str().ok()?.parse().ok());
-    let size = said.map_or(limit, |size: usize| size.min(limit));
-    u32::try_from(size.div_ceil(MIB)).unwrap_or(u32::MAX)
 }
 
 #[derive(Debug, Serialize, PartialEq, Eq)]

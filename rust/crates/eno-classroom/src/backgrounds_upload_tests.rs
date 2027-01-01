@@ -140,13 +140,13 @@ struct Sizes {
 }
 
 impl Sizes {
-    fn answer(&self, asked: String, size: usize) -> BoxFuture<'_, Result<Bytes, String>> {
+    fn answer(&self, asked: String, size: usize) -> BoxFuture<'_, Result<Bytes, PhotoError>> {
         let mut all = self.asked.lock().unwrap();
         all.push(asked);
         let failed = all.len() == self.fail;
         Box::pin(async move {
             if failed {
-                return Err("unsupported image format".to_owned());
+                return Err(PhotoError::refused("unsupported image format"));
             }
             Ok(vec![0; size].into())
         })
@@ -154,10 +154,15 @@ impl Sizes {
 }
 
 impl RoomPixels for Sizes {
-    fn crop(&self, _: Bytes, size: Size) -> BoxFuture<'_, Result<Bytes, String>> {
+    fn crop(&self, _: Bytes, size: Size) -> BoxFuture<'_, Result<Bytes, PhotoError>> {
         self.answer(format!("crop {}x{}", size.width, size.height), 1)
     }
-    fn webp(&self, crop: Bytes, size: Size, quality: u8) -> BoxFuture<'_, Result<Bytes, String>> {
+    fn webp(
+        &self,
+        crop: Bytes,
+        size: Size,
+        quality: u8,
+    ) -> BoxFuture<'_, Result<Bytes, PhotoError>> {
         assert_eq!(crop.len(), 1);
         let steps = [(1080, 80), (1080, 65), (1080, 50), (1080, 35), (720, 35)];
         let step = steps.iter().position(|step| *step == (size.width, quality));
@@ -169,7 +174,12 @@ impl RoomPixels for Sizes {
         let asked = format!("webp {}x{} {quality}", size.width, size.height);
         self.answer(asked, bytes)
     }
-    fn jpeg(&self, crop: Bytes, size: Size, quality: u8) -> BoxFuture<'_, Result<Bytes, String>> {
+    fn jpeg(
+        &self,
+        crop: Bytes,
+        size: Size,
+        quality: u8,
+    ) -> BoxFuture<'_, Result<Bytes, PhotoError>> {
         assert_eq!(crop.len(), 1);
         let asked = format!("jpeg {}x{} {quality}", size.width, size.height);
         self.answer(asked, 10)
@@ -221,7 +231,7 @@ async fn the_pictures_of_the_typescript() {
         let photos: PhotoProcess = sizes.clone();
         let ours = match prepare_background(&photos, Bytes::from_static(b"photo")).await {
             Ok(made) => json!([made.image.len(), made.thumb.len(), made.check.len()]),
-            Err(NotAnImage(why)) => json!(why),
+            Err(why) => json!(why.to_string()),
         };
         assert_eq!(ours, case[2], "{line}");
         let theirs = case[3].as_array().unwrap().iter();

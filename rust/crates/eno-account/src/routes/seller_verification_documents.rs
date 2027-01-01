@@ -14,7 +14,7 @@ use axum::{
 };
 use eno_core::cx::{Cx, Error};
 use eno_db::DbTime;
-use eno_guard::{ApiError, BodyFault, Json, Limit, code, exports, read_bytes};
+use eno_guard::{ApiError, BodyFault, Json, Limit, code, exports};
 use eno_trust::{
     business_verification_service::{append_verification_doc, get_or_create_draft},
     business_verification_store::{
@@ -27,7 +27,7 @@ use memchr::{memchr, memmem};
 use serde_json::json;
 use uuid::Uuid;
 
-use super::seller::{Door, Refusal, invalid_body, own_shop, tombstone};
+use super::seller::{Door, Refusal, invalid_body, large_body, own_shop, tombstone};
 
 const PATH: &str = "/api/seller/verification/documents";
 const LIMIT: Limit = Limit {
@@ -53,7 +53,8 @@ async fn add(cx: Cx, me: Uuid, request: Request) -> Result<Response, Refusal> {
     let seller = own_shop(&cx.db, me).await?;
     let content_type = request.headers().get(header::CONTENT_TYPE);
     let content_type = content_type.map(|kind| kind.as_bytes().to_vec());
-    let body = match read_bytes(request, MAX_FORM).await {
+    let (body, taken) = large_body(me, request, MAX_FORM).await?;
+    let body = match body {
         Ok(body) => body,
         Err(BodyFault::TooLarge) => return Err(too_large()),
         Err(_) => return Err(invalid_body()),
@@ -74,7 +75,10 @@ async fn add(cx: Cx, me: Uuid, request: Request) -> Result<Response, Refusal> {
     let paper = body.slice_ref(paper);
     // It goes on if the visitor leaves: a stored paper must not stay without its case or its note for the sweep.
     let db = cx.db.clone();
-    let kept = db.run_to_end(async move { keep(&cx, me, &seller, kind, paper, mime).await });
+    let kept = db.run_to_end(async move {
+        let _taken = taken;
+        keep(&cx, me, &seller, kind, paper, mime).await
+    });
     match kept.await? {
         Kept::Yes => {
             let answer = json!({ "ok": true, "kind": kind });

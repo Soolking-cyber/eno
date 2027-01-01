@@ -10,6 +10,7 @@ use axum::{Router, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
 use eno_db::Db;
 use eno_guard::{Limit, code, exports};
+use eno_session::admin::Account;
 use serde::Serialize;
 use serde_json::json;
 
@@ -33,8 +34,8 @@ pub(super) const MAX_BODY: usize = 16_000;
 
 pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/classroom/tutors");
-    let get = door.profile(None, list);
-    let post = door.profile(Some(&LIMIT), make);
+    let get = door.account(None, list);
+    let post = door.account(Some(&LIMIT), make);
     Router::new().route(door.path, exports().get(get).post(post).done())
 }
 
@@ -84,7 +85,7 @@ struct Listed {
     own_voice: bool,
 }
 
-async fn list(asked: Asked) -> Result<Response, Refusal> {
+async fn list(asked: Asked<Account>) -> Result<Response, Refusal> {
     let db = &asked.cx.db;
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Any).await?;
     let tutors = list_tutors(db, &teacher.id).await?;
@@ -143,7 +144,7 @@ fn refused(code: eno_guard::ErrorCode) -> Refusal {
     eno_guard::ApiError::new(code, StatusCode::BAD_REQUEST).into()
 }
 
-async fn make(asked: Asked) -> Result<Response, Refusal> {
+async fn make(asked: Asked<Account>) -> Result<Response, Refusal> {
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Checked).await?;
     let db = asked.cx.db;
     // A new tutor has no likeness, so it cannot start with that look.

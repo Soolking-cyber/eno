@@ -38,7 +38,7 @@ use eno_core::{
 };
 use eno_db::{Db, DbTime, Window};
 use eno_guard::{Json, bare_500, error_text, exports};
-use eno_listings::serialize::{LISTING_COLUMNS, LISTING_FROM, ListingRow, serialize_listing};
+use eno_listings::serialize::{LISTING_FROM, ListingRow, RAIL_COLUMNS, serialize_listing};
 use eno_trust::ai_guard::ai_guard;
 use js_compat::{
     text::{to_lower_case, trim, trim_start, utf16_len, utf16_slice, utf16_truncate},
@@ -728,7 +728,15 @@ async fn fallback_search<W: World>(
 }
 
 /// One turn after the gate: the answer of the route, or `None` for its 400.
-async fn turn<W: World>(world: &W, body: &Value) -> Result<Option<Value>, Thrown> {
+/// What a turn needs of its body.
+struct Asked {
+    reader: Reader,
+    reply_in: &'static str,
+    use_ai: bool,
+    messages: Vec<Msg>,
+}
+
+fn asked(body: &Value) -> Result<Asked, Thrown> {
     if body.is_null() {
         return Err(Thrown("the body is null".to_owned()));
     }
@@ -740,19 +748,31 @@ async fn turn<W: World>(world: &W, body: &Value) -> Result<Option<Value>, Thrown
         (Some(_), Some(code)) => code,
         _ => lang,
     };
-    let reader = Reader {
-        vietnamese,
-        ui: ui.to_owned(),
-    };
-    let reply_in = match language {
-        Some(language) => language_name(language),
-        None if reader.vietnamese => "Vietnamese",
-        None => "English",
-    };
-    // Only the literal `false` switches the models off.
-    let use_ai = body.get("ai") != Some(&Value::Bool(false));
-    let messages = messages_of(body.get("messages"))
-        .ok_or_else(|| Thrown("messages is no list".to_owned()))?;
+    Ok(Asked {
+        reader: Reader {
+            vietnamese,
+            ui: ui.to_owned(),
+        },
+        reply_in: match language {
+            Some(language) => language_name(language),
+            None if vietnamese => "Vietnamese",
+            None => "English",
+        },
+        // Only the literal `false` switches the models off.
+        use_ai: body.get("ai") != Some(&Value::Bool(false)),
+        messages: messages_of(body.get("messages"))
+            .ok_or_else(|| Thrown("messages is no list".to_owned()))?,
+    })
+}
+
+async fn turn<W: World>(world: &W, asked: Asked) -> Result<Option<Value>, Thrown> {
+    let Asked {
+        reader,
+        reply_in,
+        use_ai,
+        messages,
+    } = asked;
+    let vietnamese = reader.vietnamese;
     let Some(last) = messages.iter().rev().find(|m| m.user) else {
         return Ok(None);
     };
@@ -910,11 +930,12 @@ async fn answer(
     if let Err(refused) = gate.await {
         return *refused;
     }
-    let body = match json_body(request).await {
-        Ok(body) => body,
+    let done = match json_body(request, asked).await {
+        Ok(Ok(asked)) => turn(world, asked).await,
+        Ok(Err(thrown)) => Err(thrown),
         Err(refused) => return *refused,
     };
-    match turn(world, &body).await {
+    match done {
         Ok(Some(reply)) => Json(reply).into_response(),
         Ok(None) => error_text(axum::http::StatusCode::BAD_REQUEST, "bad_request"),
         Err(Thrown(error)) => {
@@ -971,10 +992,9 @@ fn push_live(q: &mut QueryBuilder<Postgres>, scope: &ListingScope) {
     }
 }
 
+/// Without the photo of a shop's owner: the include of the route asks for the account type alone, and the service's login may not read more.
 fn select() -> QueryBuilder<Postgres> {
-    QueryBuilder::new(format!(
-        "SELECT {LISTING_COLUMNS} FROM {LISTING_FROM} WHERE "
-    ))
+    QueryBuilder::new(format!("SELECT {RAIL_COLUMNS} FROM {LISTING_FROM} WHERE "))
 }
 
 async fn rung_rows(
@@ -1163,13 +1183,8 @@ impl World for Site {
     }
 }
 
-/// The route's include has no photo of the shop's owner, only the account type.
 fn shown(row: &ListingRow, now: DbTime) -> Result<Value, Thrown> {
-    let mut row = row.clone();
-    if let Some(owner) = &mut row.owner {
-        owner.avatar_url = None;
-    }
-    let listing = serialize_listing(&row, now).map_err(thrown)?;
+    let listing = serialize_listing(row, now).map_err(thrown)?;
     serde_json::to_value(listing).map_err(thrown)
 }
 

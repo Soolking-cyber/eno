@@ -26,6 +26,14 @@ pub(crate) async fn no_database() -> Db {
 }
 
 /// What the server hands a handler, with these settings.
+/// The database as one group of routes sees it: with `GROUP_LOGINS`, by the login of that name and the group's. Without it by the owner's.
+pub(crate) fn as_login(url: &str, group: &str) -> String {
+    match std::env::var("GROUP_LOGINS") {
+        Ok(logins) => url.replace("//postgres@", &format!("//{logins}{group}@")),
+        Err(_) => url.to_owned(),
+    }
+}
+
 pub(crate) fn cx(db: Db, settings: &[(&str, &str)]) -> Cx {
     let settings = settings
         .iter()

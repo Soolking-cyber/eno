@@ -5,7 +5,7 @@
 //! ⛔ What is a storage path, a document or another person's account never leaves: the private video is a yes or no, the CV its file name,
 //! a school that saw the Zalo number its name, and of an identity check only the columns named in [`identity_verification_export_of`].
 //!
-//! The caller, `/api/account/export`, stays in TypeScript (decision 58). ⛔ TypeScript gives every column of `TeacherProfile` by itself; a
+//! The caller is `eno-account/src/routes/export.rs`. ⛔ TypeScript gives every column of `TeacherProfile` by itself; a
 //! new one must be added to [`TeacherColumns`] by hand, and `every_column_of_the_table_is_given` fails until it is.
 #![warn(unused, clippy::all, clippy::todo)]
 

@@ -2,7 +2,8 @@
 //! tools and the model were stand-ins; here a token carries the same account, and a server on this machine is the auth server and the model.
 //!
 //! `AREA_CLASSROOM_1_DB="$(fleetdb area-classroom-1)"`: a throwaway database with the site's tables. `AREA_CLASSROOM_1_FULL`: the whole
-//! recording, unpacked.
+//! recording, unpacked. `AREA_CLASSROOM_1_APP_DB`: the login of the service, with `AREA_CLASSROOM_1_PARTS=8,9,…` for the files it has the
+//! rights for.
 #![allow(clippy::panic, clippy::unwrap_used)]
 
 use std::{
@@ -26,6 +27,7 @@ use eno_db::{
     sqlx::{AssertSqlSafe, Connection, PgConnection},
 };
 use eno_fetch::Fetch;
+use eno_photos::PhotoError;
 use futures_util::FutureExt;
 use js_compat::{base64, json as js_json, json::mend_surrogates};
 use serde::Deserialize;
@@ -142,14 +144,17 @@ fn uid(n: u8) -> String {
 struct Model {
     draft: Mutex<Value>,
     asked: Mutex<Vec<Value>>,
+    /// The pictures of rooms it was shown.
+    shown: Mutex<Vec<Vec<u8>>>,
 }
 
 /// The facts of a room, from the word in the picture.
-fn seen_in(body: &Value) -> Option<(u16, String)> {
+fn seen_in(model: &Model, body: &Value) -> Option<(u16, String)> {
     let parts = body["messages"][0]["content"].as_array()?;
     let picture = parts.iter().find(|part| part["type"] == "image")?;
     let bytes = base64::decode_lenient(picture["source"]["data"].as_str()?);
-    let word = String::from_utf8(bytes).ok()?;
+    let word = String::from_utf8_lossy(&bytes).into_owned();
+    model.shown.lock().unwrap().push(bytes);
     if word.ends_with("down") {
         return Some((400, String::new()));
     }
@@ -161,7 +166,7 @@ fn seen_in(body: &Value) -> Option<(u16, String)> {
 }
 
 fn answer_of(model: &Model, body: &Value) -> (u16, String) {
-    if let Some(room) = seen_in(body) {
+    if let Some(room) = seen_in(model, body) {
         return room;
     }
     let asked = body.to_string();
@@ -286,9 +291,9 @@ fn neighbours(model: Arc<Model>) -> String {
 /// Pictures are words here: `IMG …` is one, anything else is none.
 struct Words;
 
-type Drawn<'a> = futures_util::future::BoxFuture<'a, Result<Bytes, String>>;
+type Drawn<'a> = futures_util::future::BoxFuture<'a, Result<Bytes, PhotoError>>;
 
-fn drawn(bytes: Result<Bytes, String>) -> Drawn<'static> {
+fn drawn(bytes: Result<Bytes, PhotoError>) -> Drawn<'static> {
     Box::pin(async move { bytes })
 }
 
@@ -298,7 +303,10 @@ impl RoomPixels for Words {
         drawn(if known {
             Ok(photo)
         } else {
-            Err("no image".to_owned())
+            Err(match &photo[..] {
+                b"BUSY" => PhotoError::Unavailable("no free place".to_owned()),
+                _ => PhotoError::refused("no image"),
+            })
         })
     }
 
@@ -347,7 +355,10 @@ fn cx_with(database: &str, base: &str, signs_in: bool, ai: bool, more: &[(&str, 
 }
 
 fn app(cx: &Cx) -> Router {
-    let photos: PhotoProcess = Arc::new(Words);
+    app_with(cx, Arc::new(Words))
+}
+
+fn app_with(cx: &Cx, photos: PhotoProcess) -> Router {
     let lines = SessionVoice::new(cx.clone());
     let all = [
         avatar_persona_ai::routes(),
@@ -377,7 +388,7 @@ fn app(cx: &Cx) -> Router {
 /// Made here, so that no file holds text in the shape of a token.
 fn token(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
-    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub });
+    let claims = json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub });
     let head = json!({ "alg": "HS256" });
     format!("{}.{}.{}", part(head), part(claims), part(json!("s")))
 }
@@ -704,6 +715,17 @@ fn recording(body: String) -> Body {
     wav.into()
 }
 
+/// The sessions that the tokens name: the row of an account is read for a session that is still on.
+async fn sign_in(admin: &mut PgConnection) {
+    for statement in [
+        r#"INSERT INTO auth.users (id) SELECT format('00000000-0000-4000-8000-0000000000%s', lpad(n::text, 2, '0'))::uuid
+           FROM generate_series(0, 99) n ON CONFLICT DO NOTHING"#,
+        "INSERT INTO auth.sessions (id, user_id) SELECT id, id FROM auth.users ON CONFLICT DO NOTHING",
+    ] {
+        run(admin, statement).await;
+    }
+}
+
 struct World {
     app: Router,
     /// The same without any model.
@@ -716,7 +738,13 @@ struct World {
 
 impl World {
     async fn new() -> Self {
+        Self::with(Arc::new(Words)).await
+    }
+
+    async fn with(photos: PhotoProcess) -> Self {
         let url = database();
+        let mut admin = PgConnection::connect(&url).await.unwrap();
+        sign_in(&mut admin).await;
         let model = Arc::<Model>::default();
         let base = neighbours(model.clone());
         // `oracle/role.sh` sets the login of the service here.
@@ -729,11 +757,11 @@ impl World {
             &[("SONIOX_API_KEY", &"k".repeat(20))],
         );
         Self {
-            app: app(&cx(&own, &base, true, true)),
+            app: app_with(&cx(&own, &base, true, true), photos),
             alone: app(&cx(&own, &base, true, false)),
             hearing: app(&hearing),
             model,
-            admin: PgConnection::connect(&url).await.unwrap(),
+            admin,
         }
     }
 
@@ -872,10 +900,15 @@ async fn answers_and_rows_as_the_typescript() {
         steps = replay(&mut world, &whole, &mut wrong).await;
         assert!(steps > 700, "{steps}");
     } else {
-        for recorded in RECORDED {
-            steps += replay(&mut world, recorded, &mut wrong).await;
+        // Some of the files, by their number: a login that has the rights of these addresses only.
+        let some = std::env::var("AREA_CLASSROOM_1_PARTS").ok();
+        for (n, recorded) in RECORDED.iter().enumerate() {
+            let named = |parts: &String| parts.split(',').any(|part| part == n.to_string());
+            if some.as_ref().is_none_or(named) {
+                steps += replay(&mut world, recorded, &mut wrong).await;
+            }
         }
-        assert!(steps > 600, "{steps}");
+        assert!(some.is_some() || steps > 600, "{steps}");
     }
     assert!(
         wrong.is_empty(),
@@ -884,6 +917,99 @@ async fn answers_and_rows_as_the_typescript() {
         wrong.join("\n")
     );
     println!("{steps} steps");
+}
+
+/// Nobody looked at the picture, so the teacher is not told that it is none. Next has the tools in its own process and cannot be there.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_busy_photo_process_is_no_bad_photo() {
+    let _turn = ONE_AT_A_TIME.lock().await;
+    let mut world = World::new().await;
+    let mut lines = RECORDED[8].lines();
+    let head: Head = serde_json::from_str(lines.next().unwrap()).unwrap();
+    let first: Step = serde_json::from_str(&mend_surrogates(lines.next().unwrap())).unwrap();
+    for sql in &first.sql {
+        run(&mut world.admin, &head.sql[*sql]).await;
+    }
+    crate::config::reset_classroom_config_cache();
+    for (photo, status, code) in [
+        ("BUSY", 503, "background_check_unavailable"),
+        ("no picture", 400, "background_not_image"),
+    ] {
+        let upload = request(Method::POST, "backgrounds", Some(&uid(1)), photo);
+        let (got, _, text) = send(&world.app, upload).await;
+        assert_eq!((got, text), (status, format!(r#"{{"error":"{code}"}}"#)));
+    }
+}
+
+/// The whole upload with the real photo process: what is stored, and what the models see, are the bytes sharp made of the same photo
+/// (`photo-helper/compare/record.mjs`). `ENO_PHOTO_HELPER` and `ENO_PHOTO_CASES` as in `eno-photos/tests/as_sharp.rs`.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_room_through_the_real_photo_process() {
+    #[derive(Deserialize)]
+    struct Case {
+        picture: String,
+        file: String,
+        step: String,
+        made: Option<String>,
+    }
+    let given = |name: &str| std::env::var_os(name).map(std::path::PathBuf::from);
+    let (Some(program), Some(folder)) = (given("ENO_PHOTO_HELPER"), given("ENO_PHOTO_CASES"))
+    else {
+        eprintln!("no photo process given: nothing was tested");
+        return;
+    };
+    let read = |file: &str| std::fs::read(folder.join(file)).unwrap();
+    let cases: Vec<Case> = serde_json::from_slice(&read("cases.json")).unwrap();
+    let made = |file: &str, step: &str| {
+        let case = cases.iter().find(|c| c.file == file && c.step == step);
+        case.and_then(|case| case.made.clone())
+    };
+    let _turn = ONE_AT_A_TIME.lock().await;
+    let mut world = World::with(Arc::new(eno_photos::Photos::at(program))).await;
+    let mut lines = RECORDED[8].lines();
+    let head: Head = serde_json::from_str(lines.next().unwrap()).unwrap();
+    let first: Step = serde_json::from_str(&mend_surrogates(lines.next().unwrap())).unwrap();
+    for sql in &first.sql {
+        run(&mut world.admin, &head.sql[*sql]).await;
+    }
+    crate::config::reset_classroom_config_cache();
+    let empty = r#"DELETE FROM "ClassroomBackground""#;
+    for name in [
+        "jpeg-12mp.jpg",
+        "jpeg-cmyk.jpg",
+        "turned-6.jpg",
+        "png-clear.png",
+        "webp.webp",
+        "avif.avif",
+        "film.gif",
+    ] {
+        run(&mut world.admin, empty).await;
+        world.model.shown.lock().unwrap().clear();
+        let case = cases.iter().find(|c| c.picture == name).unwrap();
+        let crop = made(&case.file, "cut_to").unwrap();
+        let sharp = |step: &str| read(&made(&crop, step).unwrap());
+        let upload = request(Method::POST, "backgrounds", Some(&uid(1)), read(&case.file));
+        let (status, _, text) = send(&world.app, upload).await;
+        assert_eq!(status, 201, "{name}: {text}");
+        let rows = sqlx::query_as(r#"SELECT image, thumb FROM "ClassroomBackground""#);
+        let rows: Vec<(Vec<u8>, Vec<u8>)> = rows.fetch_all(&mut world.admin).await.unwrap();
+        let [(image, thumb)] = &rows[..] else {
+            panic!("{name}: {} rooms", rows.len());
+        };
+        assert!(*image == sharp("webp_within"), "{name}: the picture");
+        assert!(*thumb == sharp("webp_within_288"), "{name}: the small one");
+        let shown = world.model.shown.lock().unwrap();
+        assert_eq!(shown.len(), 2, "{name}: both models look");
+        let seen = sharp("jpeg_within");
+        assert!(shown.iter().all(|jpeg| *jpeg == seen), "{name}: the check");
+    }
+    run(&mut world.admin, empty).await;
+    let none = request(Method::POST, "backgrounds", Some(&uid(1)), "no picture");
+    let (status, _, text) = send(&world.app, none).await;
+    let refused = r#"{"error":"background_not_image"}"#;
+    assert_eq!((status, text.as_str()), (400, refused));
 }
 
 /// A NUL or a broken escape in an id is an unknown id; Next answers 500 or 400 there (DECISIONS-2 27).

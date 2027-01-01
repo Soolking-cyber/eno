@@ -27,7 +27,7 @@ use eno_guard::{
     ApiError, BodyFault, ClientIp, ErrorCode, Json, Limit, code, enforce, error_text, only_get,
     read_bytes,
 };
-use eno_session::admin::{Caller, PhoneCredit, Profile, put_set_cookies};
+use eno_session::admin::{Account, Caller, PhoneCredit, Profile, put_set_cookies};
 use eno_trust::trust::record_phone_verified;
 use js_compat::{text::utf16_len, url::Query};
 use serde::Serialize;
@@ -160,15 +160,15 @@ impl PhoneCredit for Credit {
     }
 }
 
-/// A request whose visitor is known and within the limit.
-pub(super) struct Asked {
+/// A request whose visitor is known and within the limit. `P`: what was read of the visitor's row.
+pub(super) struct Asked<P = Profile> {
     pub cx: Cx,
-    pub me: Profile,
+    pub me: P,
     pub caller: Arc<Caller>,
     pub request: Request,
 }
 
-impl Asked {
+impl<P> Asked<P> {
     pub(super) async fn param(&mut self) -> Option<String> {
         param(&mut self.request).await
     }
@@ -189,6 +189,30 @@ pub(super) async fn param(request: &mut Request) -> Option<String> {
         return None;
     };
     (!has_nul(&id)).then_some(id)
+}
+
+/// What a door reads of the visitor's row.
+pub(super) trait Known: Send + Sized + 'static {
+    fn of(caller: &Caller) -> BoxFuture<'_, Result<Option<Self>, Error>>;
+    fn id(&self) -> Uuid;
+}
+
+impl Known for Profile {
+    fn of(caller: &Caller) -> BoxFuture<'_, Result<Option<Self>, Error>> {
+        Box::pin(caller.profile())
+    }
+    fn id(&self) -> Uuid {
+        self.id
+    }
+}
+
+impl Known for Account {
+    fn of(caller: &Caller) -> BoxFuture<'_, Result<Option<Self>, Error>> {
+        Box::pin(caller.account())
+    }
+    fn id(&self) -> Uuid {
+        self.id
+    }
 }
 
 type Answering = Pin<Box<dyn Future<Output = Response> + Send>>;
@@ -230,6 +254,33 @@ impl Door {
         W: Fn(Asked) -> F + Clone + Send + Sync + 'static,
         F: Future<Output = Done> + Send + 'static,
     {
+        self.known(limit, work)
+    }
+
+    /// The same for a route that needs of the row only what [`Account`] names. The login of the service has no right on the row itself; Next
+    /// notes that the person was here.
+    pub(super) fn account<F, W>(
+        &self,
+        limit: Option<&'static Limit>,
+        work: W,
+    ) -> impl Fn(State<Cx>, Request) -> Answering + Clone + Send + Sync + 'static
+    where
+        W: Fn(Asked<Account>) -> F + Clone + Send + Sync + 'static,
+        F: Future<Output = Done> + Send + 'static,
+    {
+        self.known(limit, work)
+    }
+
+    fn known<P, F, W>(
+        &self,
+        limit: Option<&'static Limit>,
+        work: W,
+    ) -> impl Fn(State<Cx>, Request) -> Answering + Clone + Send + Sync + 'static
+    where
+        P: Known,
+        W: Fn(Asked<P>) -> F + Clone + Send + Sync + 'static,
+        F: Future<Output = Done> + Send + 'static,
+    {
         let door = self.clone();
         move |State(cx), request| {
             let (door, work) = (door.clone(), work.clone());
@@ -243,9 +294,9 @@ impl Door {
                 let caller = Arc::new(caller);
                 let own = caller.clone();
                 let done = async {
-                    let me = own.profile().await?.ok_or(ApiError::auth_required())?;
+                    let me = P::of(&own).await?.ok_or(ApiError::auth_required())?;
                     if let Some(limit) = limit {
-                        limited(&cx, limit, &me.id.to_string()).await?;
+                        limited(&cx, limit, &me.id().to_string()).await?;
                     }
                     let asked = Asked {
                         cx,

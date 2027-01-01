@@ -21,8 +21,11 @@ use tokio::{sync::Semaphore, task::JoinSet};
 const MAX_FAILURES: i32 = 15;
 /// The head of the answer is all that is read.
 const DELIVERY: Bounds = Bounds::new(Duration::from_secs(8), 0);
-/// Places in the database, and deliveries of a batch, at once.
+/// Places in the database at once.
 const PLACES: usize = 4;
+/// Of a batch, told to every address at the same time. ⛔ Not fewer: 200 listings at an address that never answers would take longer than the work
+/// after an answer may, and what is left then is never sent, to the shop's other addresses neither.
+const LISTINGS_AT_ONCE: usize = 20;
 /// Not the cause: a shop reads this, and could use it to look around our network.
 const UNREACHABLE: &str = "delivery failed (unreachable or blocked)";
 
@@ -227,21 +230,29 @@ async fn deliver(cx: &Cx, hook: &Arc<Hook>, message: &Message, database: &Semaph
     }
 }
 
-/// Every message to every hook, `at_once` of them at the same time.
-async fn deliver_all(cx: &Cx, hooks: &[Arc<Hook>], messages: Vec<Message>, at_once: usize) {
+/// Every message to every hook, all at the same time.
+async fn deliver_all(cx: &Cx, hooks: &[Arc<Hook>], messages: Vec<Message>) {
     let database = Arc::new(Semaphore::new(PLACES));
     let mut deliveries = JoinSet::new();
     for message in messages.into_iter().map(Arc::new) {
         for hook in hooks {
-            if deliveries.len() >= at_once {
-                deliveries.join_next().await;
-            }
             let (cx, hook) = (cx.clone(), hook.clone());
             let (message, database) = (message.clone(), database.clone());
             deliveries.spawn(async move { deliver(&cx, &hook, &message, &database).await });
         }
     }
     while deliveries.join_next().await.is_some() {}
+}
+
+async fn deliver_batch(cx: &Cx, hooks: &[Arc<Hook>], event: ListingEvent, listing_ids: &[String]) {
+    for ids in listing_ids.chunks(LISTINGS_AT_ONCE) {
+        let messages = ids.iter().map(|id| Message {
+            event,
+            listing_id: id.clone(),
+            extra: Map::new(),
+        });
+        deliver_all(cx, hooks, messages.collect()).await;
+    }
 }
 
 /// Tells every address of the listing's shop, all at the same time. `seller_id` when the listing may be gone already; else it is looked
@@ -272,11 +283,11 @@ pub async fn dispatch_listing_event(
             .cloned()
             .unwrap_or_default(),
     };
-    deliver_all(cx, &hooks, vec![message], hooks.len()).await;
+    deliver_all(cx, &hooks, vec![message]).await;
 }
 
-/// The same event for many listings of one shop, whose addresses are read once. Four deliveries at a time: a large import may take
-/// minutes, so give [`eno_db::Db::spawn_tracked`] a limit that fits.
+/// The same event for many listings of one shop, whose addresses are read once. Twenty listings at a time, each round as long as one delivery
+/// may take: give [`eno_db::Db::spawn_tracked`] a limit that fits.
 pub async fn dispatch_listing_events_batch(
     cx: &Cx,
     event: &ListingEvent,
@@ -287,12 +298,7 @@ pub async fn dispatch_listing_events_batch(
         return;
     }
     let hooks = load_hooks(cx, seller_id).await;
-    let messages = listing_ids.iter().map(|id| Message {
-        event: *event,
-        listing_id: id.clone(),
-        extra: Map::new(),
-    });
-    deliver_all(cx, &hooks, messages.collect(), PLACES).await;
+    deliver_batch(cx, &hooks, *event, listing_ids).await;
 }
 
 #[cfg(test)]

@@ -14,7 +14,7 @@ use axum::{
 };
 use eno_core::cx::{Cx, Error};
 use eno_db::DbTime;
-use eno_guard::{ApiError, BodyFault, Limit, code, exports, read_bytes};
+use eno_guard::{ApiError, BodyFault, Limit, code, exports};
 use eno_trust::{
     identity_challenge::has_live_challenge,
     kyc_image::{KYC_MAX_INTAKE_BYTES, KycImageError, KycImageKind},
@@ -25,7 +25,7 @@ use eno_trust::{
 use serde_json::json;
 use uuid::Uuid;
 
-use super::seller::{Door, Refusal, invalid_body, tombstone, unkept};
+use super::seller::{Door, Refusal, invalid_body, large_body, tombstone, try_again, unkept};
 
 const PATH: &str = "/api/seller/identity/documents";
 const LIMIT: Limit = Limit {
@@ -65,7 +65,8 @@ async fn take(
     let kind = kind.and_then(|(_, kind)| KycImageKind::parse(&kind));
     let kind = kind.ok_or_else(invalid_body)?;
     let too_large = ApiError::new(code!("file_too_large"), StatusCode::PAYLOAD_TOO_LARGE);
-    let photo = match read_bytes(request, KYC_MAX_INTAKE_BYTES).await {
+    let (photo, taken) = large_body(me, request, KYC_MAX_INTAKE_BYTES).await?;
+    let photo = match photo {
         Ok(photo) if !photo.is_empty() => photo,
         Ok(_) | Err(BodyFault::TooLarge) => return Err(too_large.into()),
         Err(_) => return Err(invalid_body()),
@@ -74,6 +75,9 @@ async fn take(
     let db = cx.db.clone();
     let stored = db
         .run_to_end(async move {
+            // Declared before the photo, so let go after it.
+            let _taken = taken;
+            let photo = photo;
             eno_photos::for_one_request(store(&cx, &*pixels, me, kind, &photo)).await
         })
         .await?;
@@ -88,10 +92,7 @@ fn told(stored: Result<Option<StoredKycImage>, KycImageError>) -> Result<Respons
             json!({ "path": photo.path, "width": photo.width, "height": photo.height, "sha256": photo.sha256 }),
         )),
         // The storage, or the photo process: try again.
-        Ok(None) | Err(KycImageError::Unavailable(_)) => {
-            let refused = StatusCode::SERVICE_UNAVAILABLE;
-            Err(ApiError::new(code!("internal_error"), refused).into())
-        }
+        Ok(None) | Err(KycImageError::Unavailable(_)) => Err(try_again()),
         Err(refused) => Err(retake(&refused).into()),
     }
 }

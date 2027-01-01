@@ -400,6 +400,43 @@ async fn run(cx: &Cx, admin: &mut PgConnection, server: &StandIn, case: Case, li
     assert_eq!(sorted(ours.collect()), sorted(theirs.collect()), "{line}");
 }
 
+/// Addresses that never answer do not hold up the others, nor the rest of the batch.
+#[tokio::test]
+async fn an_address_that_works_hears_of_every_listing_beside_two_that_hang() {
+    let server = StandIn::start(answer).await;
+    let config = DbConfig::new("postgresql://postgres@127.0.0.1:1/none").unwrap();
+    let cx = Cx {
+        db: Db::open(&config.role_check(RoleCheck::Off)).unwrap(),
+        fetch: Fetch::inside(HangUp::Fails, &[&server.base]).unwrap(),
+        bridge: Bridge::new("http://127.0.0.1:1", &"x".repeat(32)).unwrap(),
+        storage: None,
+        config: Arc::default(),
+    };
+    let hooks = ["wait/1", "wait/2", "s/200"].map(|path| {
+        Arc::new(Hook {
+            id: path.to_owned(),
+            url: format!("{}/{path}", server.base),
+            secret: generate_webhook_secret(),
+            events: "*".to_owned(),
+        })
+    });
+    let ids: Vec<String> = (0..LISTINGS_AT_ONCE).map(|n| format!("l{n}")).collect();
+    // Less than one delivery that hangs takes.
+    let batch = deliver_batch(&cx, &hooks, ListingEvent::Created, &ids);
+    let ended = tokio::time::timeout(Duration::from_secs(5), batch).await;
+    assert!(ended.is_err(), "nothing hung");
+    let asked = server.asked();
+    let heard = asked.iter().filter(|asked| asked.path == "POST /s/200");
+    let mut heard: Vec<String> = heard
+        .map(|asked| {
+            let body: Value = serde_json::from_str(&asked.body).unwrap();
+            body["data"]["listing_id"].as_str().unwrap().to_owned()
+        })
+        .collect();
+    heard.sort_by_key(|id| id[1..].parse::<usize>().unwrap());
+    assert_eq!(heard, ids);
+}
+
 /// The fifteenth failure in a row switches the endpoint off, but not when a delivery arrives between the count and the switch: a trigger
 /// stands in for it.
 #[tokio::test]

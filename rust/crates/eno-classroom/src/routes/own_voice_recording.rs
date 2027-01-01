@@ -9,6 +9,7 @@ use axum::{Router, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
 use eno_db::DbTime;
 use eno_guard::{Limit, exports};
+use eno_session::admin::Account;
 
 use super::{
     me::{Asked, DAY, Door, Refusal, bad_request, bytes_of, has_nul, no_store, plain, too_long},
@@ -23,11 +24,11 @@ const LIMIT: Limit = plain("classroom-voice-recording", 10, DAY);
 
 pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/classroom/own-voice/recording");
-    let post = door.profile(Some(&LIMIT), take);
+    let post = door.account(Some(&LIMIT), take);
     Router::new().route(door.path, exports().post(post).done())
 }
 
-async fn take(asked: Asked) -> Result<Response, Refusal> {
+async fn take(asked: Asked<Account>) -> Result<Response, Refusal> {
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Checked).await?;
     let query = asked.query();
     let id = query.get("id").unwrap_or_default();

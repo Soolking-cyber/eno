@@ -19,6 +19,14 @@ use super::{
     *,
 };
 const P: &str = "00000000-0000-4000-8000-00000000abcd";
+/// How a sign-in and a sign-out are written down.
+pub(crate) const RECORD: &str = include_str!("../../../../../scripts/rust-login-sign-in.sql");
+pub(crate) const RIGHTS: &str = include_str!("../../../../../scripts/db-gate/account-delete.toml");
+/// One of the functions of Sign in with Apple reads `auth.flow_state`, which no throwaway database has.
+pub(crate) const APPLE: &str = concat!(
+    "CREATE TABLE IF NOT EXISTS auth.flow_state (auth_code text, provider_type text, user_id uuid);",
+    include_str!("../../../eno-auth/tests/sql/apple_siwa_functions.sql")
+);
 
 /// What was asked, in its order.
 type Events = Arc<Mutex<Vec<Value>>>;
@@ -134,8 +142,11 @@ async fn the_answers_and_rows_of_the_typescript() {
     let _alone = ONE_AT_A_TIME.lock().await;
     let (mut bench, url) = Bench::open().await;
     bench
-        .run("CREATE TABLE IF NOT EXISTS auth.sessions (id uuid PRIMARY KEY, created_at timestamptz); DELETE FROM auth.sessions")
+        .run("CREATE TABLE IF NOT EXISTS auth.sessions (id uuid PRIMARY KEY, created_at timestamptz);
+              ALTER TABLE auth.sessions ADD COLUMN IF NOT EXISTS created_at timestamptz;
+              DELETE FROM auth.sessions")
         .await;
+    bench.run(RECORD).await;
     for case in cases() {
         bench
             .run(r#"DELETE FROM "Listing"; DELETE FROM "Seller"; DELETE FROM "Profile"; DELETE FROM rl_window; DELETE FROM public.sign_in_record"#)
@@ -295,8 +306,10 @@ async fn it_runs_to_its_end_without_the_visitor() {
     let (mut bench, url) = Bench::open().await;
     bench
         .run(r#"CREATE TABLE IF NOT EXISTS auth.sessions (id uuid PRIMARY KEY, created_at timestamptz);
+                ALTER TABLE auth.sessions ADD COLUMN IF NOT EXISTS created_at timestamptz;
                 DELETE FROM "Listing"; DELETE FROM "Seller"; DELETE FROM "Profile"; DELETE FROM rl_window; DELETE FROM public.sign_in_record"#)
         .await;
+    bench.run(RECORD).await;
     let row =
         json!({ "id": P, "unsubscribeToken": "t1", "updatedAt": "2020-01-01", "trustScore": 100 });
     bench.put("Profile", &row).await;
@@ -327,13 +340,32 @@ async fn it_runs_to_its_end_without_the_visitor() {
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn a_deletion_from_end_to_end() {
+    whole(false).await;
+}
+
+/// The same with the rights that are asked for and no others: the record of the sign-out, which the law asks for, is there too.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn a_deletion_with_the_listed_rights() {
+    whole(true).await;
+}
+
+async fn whole(narrow: bool) {
+    const LOGIN: &str = "eno_account_delete";
     let _alone = ONE_AT_A_TIME.lock().await;
     let whole = include_str!("../../tests/fixtures/area-account-1-whole.json");
     let whole: Value = serde_json::from_str(whole).unwrap();
     let list = |name: &str| whole[name].as_array().unwrap();
-    let (mut bench, url) = Bench::open().await;
+    let (mut bench, mut url) = Bench::open().await;
     for sql in list("world") {
         bench.run(sql.as_str().unwrap()).await;
+    }
+    bench.run(RECORD).await;
+    // Without a row there the auth server itself is asked whether somebody is gone, as in the recording.
+    bench.run("DELETE FROM auth.users").await;
+    if narrow {
+        bench.run(APPLE).await;
+        url = bench.login(&url, LOGIN, RIGHTS).await;
     }
     for table in list("rows") {
         for row in table[1].as_array().unwrap() {
@@ -411,4 +443,5 @@ async fn a_deletion_from_end_to_end() {
         assert_eq!(json!([status, body, asked, now]), *answer, "{step}");
     }
     assert!(cx.db.shutdown(Duration::from_secs(10)).await);
+    bench.forget(LOGIN).await;
 }

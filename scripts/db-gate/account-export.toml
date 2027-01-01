@@ -1,0 +1,106 @@
+# What GET /api/account/export needs beyond grants.toml. First, as postgres: scripts/rust-login-account.sql.
+#
+# ⛔ Prepared, not in force: nothing reads this file but the tests. These rights go into grants.toml with the change that switches the group on, after
+# the owner's yes. A table that is there already gets the columns of both; of a command that is widened here the condition there is dropped, or
+# replaced by the one here. role.mjs gives each command its policy, so no right hides rows.
+
+functions = [
+  "own_sign_in_methods(uuid, uuid)",
+  "own_sign_ins(uuid, uuid)",
+  "own_sign_in_log(uuid, uuid)",
+]
+
+# Read by every answer; then the visit is noted, and the credit for a phone confirmed later, which moves the score of the shop too.
+[tables.Profile]
+select = ["id", "email", "displayName", "avatarUrl", "avatarColor", "phone", "locale", "accountType", "businessName", "trustScore", "trustTier", "positiveInteractions", "falseReportStrikes", "reportCooldownUntil", "enforcementState", "enforcementUntil", "goodStandingSince", "dailyReminderOptIn", "availabilitySkips", "weeklyDigestOptIn", "unsubscribeToken", "attrSource", "attrMedium", "attrCampaign", "attrReferrer", "attrLandingAt", "tosAcceptedAt", "tosVersion", "lastSeenAt", "createdAt", "updatedAt", "verificationStatus", "verificationTier", "verificationMethod", "verifiedAt", "documentExpiresAt", "complianceFlag", "complianceFlaggedAt", "sellingIntentAt", "verificationPromptCount", "lastVerificationPromptAt", "verificationNudgeOptOut"]
+update = ["lastSeenAt", "goodStandingSince", "trustScore", "trustTier", "updatedAt"]
+
+[tables.TrustEvent]
+select = ["id", "subjectProfileId", "type", "delta", "reason", "actorId", "reportId", "createdAt"]
+insert = ["id", "subjectProfileId", "type", "delta", "reason", "actorId", "reportId", "createdAt"]
+
+[tables.Seller]
+select = ["id", "ownerId", "claimedAt", "avatarUrl", "name", "avatarColor", "rating", "reviewCount", "verified", "verifiedSeller", "officialPartner", "bannerUrl", "bannerMobileUrl", "affiliateDiscountCode", "affiliateDiscountPercent", "trustScore", "trustTier", "memberSince", "responseRate", "responseTime", "responseMetricAt", "location", "bio", "phone", "legalName", "legalAddress", "idNumber", "taxCode", "identityUpdatedAt", "taxCheckedAt", "taxRegisteredName", "taxActive", "verifiedIdentityHash", "verifiedAt", "verifiedUntil", "verifiedBy"]
+update = ["trustScore", "trustTier"]
+
+# Without `soldToProfileId`.
+[tables.Listing]
+select = ["id", "title", "titleVi", "description", "descriptionVi", "price", "priceUnit", "currency", "negotiable", "previousPrice", "affiliateUrl", "affiliateDiscountCode", "affiliateDiscountPercent", "priceDropAt", "lowestNotifiedPrice", "priceDropNotifiedAt", "urgentUntil", "location", "district", "city", "lat", "lng", "condition", "images", "video", "categoryId", "subcategorySlug", "listingType", "brandSlug", "model", "sellerId", "sellerTrustScore", "rankScore", "rankTrustComponent", "rankDemandComponent", "rankRecencyComponent", "rankFormulaVersion", "rankComputedAt", "complianceStatus", "takenDownAt", "takedownOrderId", "externalId", "buildingKey", "verified", "identityHold", "identityMarkNotice", "verificationMethod", "verifiedAt", "verifiedBy", "verificationNotes", "searchText", "facetTokens", "status", "marketPosition", "availabilityConfirmedAt", "soldChannel", "soldPlatform", "soldAt", "salePrice", "saleConfirmedAt", "saleDeclinedAt", "saleBuyerHistory", "saleConfirmPromptedAt", "postedAt", "views", "savedCount", "featured", "attributes", "year", "mileageKm", "engineL", "engineCc", "areaM2", "salaryM", "contactCount", "createdAt", "updatedAt"]
+update = ["sellerTrustScore", "rankScore"]
+
+[tables.Handle]
+select = ["handle", "profileId", "sellerId", "createdAt"]
+
+[tables.SavedSearch]
+select = ["id", "profileId", "label", "params", "notify", "lastNotifiedAt", "createdAt"]
+
+[tables.Notification]
+select = ["id", "recipientId", "type", "title", "body", "actorName", "conversationId", "listingId", "url", "read", "createdAt"]
+
+[tables.Review]
+select = ["id", "sellerId", "author", "rating", "text", "authorProfileId", "listingId", "conversationId", "basis", "createdAt"]
+
+[tables.Conversation]
+select = ["id", "listingId", "buyerProfileId", "sellerProfileId", "createdAt"]
+
+[tables.Message]
+select = ["id", "conversationId", "senderProfileId", "body", "createdAt"]
+
+[tables.SavedListing]
+select = ["profileId", "listingId", "createdAt"]
+
+[tables.School]
+select = ["id", "slug", "name", "status"]
+
+[tables.SchoolVote]
+select = ["profileId", "schoolId", "value", "createdAt", "updatedAt"]
+
+[tables.SchoolVoteEvent]
+select = ["id", "profileId", "schoolId", "value", "at"]
+
+[tables.SchoolReview]
+select = ["id", "profileId", "schoolId", "current", "tenure", "leftYear", "showLeftYear", "role", "employment", "district", "pros", "cons", "advice", "goodTags", "badTags", "payAmount", "payCurrency", "payPeriod", "status", "rejectReason", "submittedAt"]
+
+[tables.SchoolReviewVote]
+select = ["profileId", "reviewId", "value", "createdAt"]
+
+[tables.SchoolEmployment]
+select = ["id", "profileId", "schoolId", "method", "status", "linkedinUrl", "rejectReason", "decidedAt", "createdAt"]
+
+[tables.SchoolReport]
+select = ["id", "reporterProfileId", "schoolId", "kind", "reason", "detail", "contactEmail", "status", "createdAt"]
+
+[tables.SchoolSuggestion]
+select = ["id", "profileId", "schoolId", "name", "kind", "website", "districts", "note", "status", "rejectReason", "createdAt"]
+
+# eno-teachers: export.rs. The next five are read only for somebody with a teacher profile.
+[tables.TeacherProfile]
+select = ["id", "profileId", "listingId", "status", "fullName", "headline", "bio", "photoUrl", "videoUrl", "videoOnRequest", "videoVersion", "nationality", "nativeSpeaker", "languages", "currentCity", "currentDistrict", "preferredCities", "openToOnline", "availableFrom", "jobTypes", "ageGroups", "subjects", "yearsExperience", "livesIn", "currentProvince", "currentDistrictKey", "teachAreas", "teachAreasConfirmedAt", "teachLanguages", "englishLevel", "experienceBand", "situationVersion", "experience", "degreeLevel", "degreeMajor", "degreeInstitution", "degreeYear", "certificates", "expectedSalaryM", "consentPublicAt", "staffContactOptIn", "matchEmailOptIn", "consentAt", "lastMatchedAt", "consentPublicVersion", "matchEmailOptInAt", "matchEmailNoticeVersion", "matchEmailWithdrawnAt", "staffContactOptInAt", "staffContactNoticeVersion", "staffContactWithdrawnAt", "coverOpen", "coverSlots", "coverAreas", "coverRateVnd", "coverConfirmedAt", "coverConsentAt", "coverConsentVersion", "coverWithdrawnAt", "identityMarkOn", "identityMarkAt", "identityMarkNoticeVersion", "identityMarkWithdrawnAt", "hideFromSearch", "createdAt", "updatedAt"]
+
+[tables.TeacherPrivate]
+select = ["teacherProfileId", "phone", "email", "cvFileName", "videoPath", "updatedAt", "coverZalo", "coverZaloAt", "coverZaloVersion", "coverZaloWithdrawnAt", "coverZaloInvitedAt"]
+
+[tables.TeacherVideoShare]
+select = ["conversationId", "requestedAt", "sharedAt", "revokedAt"]
+
+[tables.TeacherJobMatch]
+select = ["id", "teacherProfileId", "listingId", "score", "reasons", "concerns", "decision", "modelVersions", "staffStatus", "createdAt", "emailedAt"]
+
+[tables.TeacherZaloReveal]
+select = ["id", "teacherProfileId", "viewerProfileId", "viewerName", "grantAt", "revealedAt"]
+
+[tables.TeacherDraft]
+select = ["profileId", "data", "step", "createdAt", "updatedAt"]
+
+[tables.compliance_audit]
+select = ["id", "actorId", "action", "occurredAt", "detail"]
+
+# Never a name, a number of a document or the evidence.
+[tables.identity_verifications]
+select = ["id", "profileId", "tier", "method", "status", "submittedAt", "decidedAt", "declarationVersion", "declarationHash", "declaredAt", "declarationIp"]
+
+[tables.DealConfirmation]
+select = ["id", "conversationId", "listingId", "kind", "confirmedAt", "revokedAt", "declinedAt", "confirmCount", "reviewId", "createdAt", "buyerProfileId", "sellerProfileId"]
+
+[tables.DealConfirmationEvent]
+select = ["id", "conversationId", "listingId", "action", "createdAt", "actorProfileId", "buyerProfileId", "sellerId"]

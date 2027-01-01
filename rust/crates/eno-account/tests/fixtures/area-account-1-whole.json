@@ -1,7 +1,7 @@
 {
- "x": "eRzEi2rtxhS5L3ySjQYelSWNGyeKtylHb53t2mk7exM",
- "y": "BLS78GV4ErS6IqxrJOedvM_XrXtUxtSdmehasmyRNJM",
- "signature": "yd9tv4qecjyRol4Ligkpi75fDTalbjFWN3ns0NHqLUbuRR8CIRLyhOKvo-Cv9dKjst-JMlg2L6CIbNMJtKmLPw",
+ "x": "Ra6Lrlu-yEd_W0Z3SG0BGn2L17ifWTRPMh5voRntm4k",
+ "y": "Ol-Rdj5paqvPC4BfH1tovKBXgRQDGZSkaXbPkO9IvZs",
+ "signature": "6DYcqfUVsoKvUgU29IEtUt2qpiXwAbX_XI30Uh5sMsInkKy-yhxpvX-gjS7_PPkMfcliZA6BqfcyQZ17UkmdNQ",
  "claims": {
   "sub": "00000000-0000-4000-8000-00000000abcd",
   "session_id": "00000000-0000-4000-8000-0000000000aa",
@@ -18,7 +18,8 @@
   }
  },
  "world": [
-  "CREATE TABLE IF NOT EXISTS auth.sessions (id uuid PRIMARY KEY, created_at timestamptz)",
+  "CREATE TABLE IF NOT EXISTS auth.sessions (id uuid PRIMARY KEY)",
+  "ALTER TABLE auth.sessions ADD COLUMN IF NOT EXISTS created_at timestamptz",
   "DELETE FROM auth.sessions",
   "DELETE FROM \"Conversation\"",
   "DELETE FROM \"Listing\"",

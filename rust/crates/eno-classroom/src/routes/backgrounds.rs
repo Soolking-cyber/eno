@@ -12,7 +12,9 @@ use eno_ai::{claude_first::AiEnv, gemini::GeminiClients};
 use eno_base::log::log_warn;
 use eno_core::cx::Cx;
 use eno_db::{Db, DbError, DbTime, Tx, cuid, sqlx};
-use eno_guard::{ApiError, Limit, RateLimiter, code, exports};
+use eno_guard::{ApiError, Limit, RateLimiter, code, exports, only_get};
+use eno_photos::PhotoError;
+use eno_session::admin::Account;
 use serde::Serialize;
 use serde_json::{Map, Value, json};
 
@@ -39,12 +41,20 @@ const MAX_UPLOAD: usize = 12 * 1024 * 1024;
 
 type Tools = Arc<(PhotoProcess, OnceLock<GeminiClients>)>;
 
+const PATH: &str = "/api/classroom/backgrounds";
+
+/// Where no photo process can open an upload: the list needs none.
+pub fn only_list() -> Router<Cx> {
+    let get = Door::new(PATH).account(None, list);
+    Router::new().route(PATH, only_get(get))
+}
+
 pub fn routes(photos: PhotoProcess) -> Router<Cx> {
-    let door = Door::new("/api/classroom/backgrounds");
-    let get = door.profile(None, list);
+    let door = Door::new(PATH);
+    let get = door.account(None, list);
     // One for the process.
     let tools = Arc::new((photos, OnceLock::new()));
-    let post = door.profile(Some(&LIMIT), move |asked| upload(tools.clone(), asked));
+    let post = door.account(Some(&LIMIT), move |asked| upload(tools.clone(), asked));
     Router::new().route(door.path, exports().get(get).post(post).done())
 }
 
@@ -75,7 +85,7 @@ async fn rooms_of(db: &Db, teacher: &str) -> Result<Vec<Room>, DbError> {
     Ok(rows.into_iter().map(room).collect())
 }
 
-async fn list(asked: Asked) -> Result<Response, Refusal> {
+async fn list(asked: Asked<Account>) -> Result<Response, Refusal> {
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Any).await?;
     let rooms = rooms_of(&asked.cx.db, &teacher.id).await?;
     let answer = json!({
@@ -99,7 +109,7 @@ fn unchecked() -> Refusal {
     ApiError::new(code, StatusCode::SERVICE_UNAVAILABLE).into()
 }
 
-async fn upload(tools: Tools, asked: Asked) -> Result<Response, Refusal> {
+async fn upload(tools: Tools, asked: Asked<Account>) -> Result<Response, Refusal> {
     let (cx, me) = (asked.cx, asked.me.id);
     let teacher = require_teacher(&cx, me, Open::Checked).await?.id;
     let bytes = bytes_of(asked.request, MAX_UPLOAD).await?;
@@ -122,14 +132,20 @@ async fn check_and_keep(
     let count = sqlx::query_scalar(COUNT).bind(&teacher);
     room_for(count.fetch_one(&cx.db).await?)?;
     let (photos, clients) = &**tools;
-    let prepared = prepare_background(photos, bytes).await;
-    // No picture, or one too full of detail to fit: either way, "try another photo".
-    let not_image = ApiError::new(code!("background_not_image"), StatusCode::BAD_REQUEST);
+    let prepared = eno_photos::for_one_request(prepare_background(photos, bytes)).await;
     let PreparedBackground {
         image,
         thumb,
         check,
-    } = prepared.map_err(|_| not_image)?;
+    } = prepared.map_err(|error| match error {
+        // No picture, or one too full of detail to fit: either way, "try another photo".
+        PhotoError::Refused(_) => {
+            let code = code!("background_not_image");
+            ApiError::new(code, StatusCode::BAD_REQUEST).into()
+        }
+        // Nobody looked at it, so nothing is said about it.
+        PhotoError::Unavailable(_) => unchecked(),
+    })?;
     let clients = clients.get_or_init(|| GeminiClients::new(AiEnv::new(cx.config.clone())));
     let ai = clients.get_gemini_vertex().ok_or_else(unchecked)?;
     if !cx.db.check(&CHECKS, "all").await.allowed {

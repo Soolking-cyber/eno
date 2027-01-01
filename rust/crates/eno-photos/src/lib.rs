@@ -342,6 +342,51 @@ impl Photos {
         self.draw(CHECKED, how, photo).await
     }
 
+    /// `rotate().resize(width, height, { fit: 'cover', position: 'attention' }).flatten({ background: '#ffffff' }).png()`: the room behind a
+    /// tutor, cut to a screen around what there is to see. A small photo is enlarged.
+    pub async fn cut_to(
+        &self,
+        photo: &[u8],
+        width: u32,
+        height: u32,
+    ) -> Result<Vec<u8>, PhotoError> {
+        let how = Draw {
+            turn: true,
+            on_white: true,
+            resize: resize(width, height, Fit::Fill),
+            ..Draw::to(Format::Png)
+        };
+        Ok(self.draw(CHECKED, how, photo).await?.bytes)
+    }
+
+    /// `resize(..inside `width` by `height`, never enlarged..).webp({ quality })` of a picture made by [`Photos::cut_to`].
+    pub async fn webp_within(
+        &self,
+        png: &[u8],
+        (width, height): (u32, u32),
+        quality: u8,
+    ) -> Result<Vec<u8>, PhotoError> {
+        let how = Draw {
+            resize: resize(width, height, Fit::Within),
+            ..Draw::to(Format::Webp(quality))
+        };
+        Ok(self.draw(OWN, how, png).await?.bytes)
+    }
+
+    /// The same as `jpeg({ quality })`.
+    pub async fn jpeg_within(
+        &self,
+        png: &[u8],
+        (width, height): (u32, u32),
+        quality: u8,
+    ) -> Result<Vec<u8>, PhotoError> {
+        let how = Draw {
+            resize: resize(width, height, Fit::Within),
+            ..Draw::to(Format::Jpeg(quality))
+        };
+        Ok(self.draw(OWN, how, png).await?.bytes)
+    }
+
     /// The photo of a CV: at most 2000 pixels a side, on white, JPEG 85.
     pub async fn for_import(&self, photo: &[u8]) -> Result<Vec<u8>, PhotoError> {
         let how = Draw {

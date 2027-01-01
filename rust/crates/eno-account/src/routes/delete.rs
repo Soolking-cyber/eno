@@ -283,4 +283,4 @@ fn too_many() -> Response {
 
 #[cfg(test)]
 #[path = "delete_tests.rs"]
-mod tests;
+pub(crate) mod tests;

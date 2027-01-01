@@ -8,6 +8,7 @@ use axum::{Router, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
 use eno_db::{DbError, sqlx};
 use eno_guard::{code, exports};
+use eno_session::admin::Account;
 use serde_json::json;
 
 use super::me::{Asked, Door, Refusal, no_store, not_found};
@@ -15,11 +16,11 @@ use crate::guards::{Open, require_teacher};
 
 pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/classroom/backgrounds/{id}");
-    let delete = door.profile(None, remove);
+    let delete = door.account(None, remove);
     Router::new().route(door.path, exports().delete(delete).done())
 }
 
-async fn remove(mut asked: Asked) -> Result<Response, Refusal> {
+async fn remove(mut asked: Asked<Account>) -> Result<Response, Refusal> {
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Any).await?;
     let unknown = not_found(code!("background_not_found"));
     let id = asked.param().await.ok_or(unknown)?;

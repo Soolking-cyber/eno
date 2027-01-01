@@ -4,7 +4,10 @@
 //! answer cannot put an unknown slug on a listing. A guest may ask a few times a day.
 #![warn(unused, clippy::all, clippy::todo)]
 
-use std::sync::{Arc, LazyLock};
+use std::{
+    sync::{Arc, LazyLock},
+    time::Duration,
+};
 
 use axum::{
     Extension, Router,
@@ -23,7 +26,10 @@ use eno_base::{
     taxonomy::{CategoryDef, FacetDef, TAXONOMY, category_has_brand, is_postable_category},
 };
 use eno_core::cx::Cx;
-use eno_guard::{ClientIp, Json, bare_500, error_text, exports, read_bytes};
+use eno_guard::{
+    ClientIp, Entered, Hall, Json, MIB, bare_500, error_text, exports, rate_key_for_ip, read_bytes,
+    weight,
+};
 use eno_photos::PhotoError;
 use eno_trust::{
     ai_guard::ai_guard_or_guest,
@@ -38,11 +44,16 @@ use js_compat::{
 use memchr::{memchr, memmem};
 use serde::Serialize;
 use serde_json::{Map, Value, json};
+use tokio::{task::spawn_blocking, time::timeout};
 
-use super::ai_rephrase::{Door, MAX_BODY, finished, profile_id, string_or_empty, unavailable};
+use super::ai_rephrase::{Door, finished, profile_id, string_or_empty, unavailable};
 
 const PATH: &str = "/api/ai/classify";
-const MAX_BYTES: usize = 12 * 1024 * 1024;
+const MAX_BYTES: usize = 12 * MIB;
+/// The photo that the route promises to take, and the frame around it. (Next cuts a form at 10 MB.)
+const MAX_FORM: usize = MAX_BYTES + MIB;
+/// For room among the forms in memory. After it the answer is the one for a photo process without a place.
+const ROOM_WAIT: Duration = Duration::from_secs(30);
 
 /// ⛔ Without Moving Sale: a photo shows an item, never why it is sold. A seller who is moving picks it.
 static PHOTO_CATEGORIES: LazyLock<Vec<&'static CategoryDef>> = LazyLock::new(|| {
@@ -71,28 +82,36 @@ static TAXONOMY_TEXT: LazyLock<String> = LazyLock::new(|| {
     lines.join("\n")
 });
 
-/// `pixels`: the photo process, `eno_photos::Photos`.
+/// `pixels`: the photo process, `eno_photos::Photos`; `for_guests` is what somebody signed out may have of it.
 /// `clients` are the process's; [`Cx`] has no place for them.
-pub fn routes(pixels: impl Pixels + Send + 'static, clients: Arc<GeminiClients>) -> Router<Cx> {
+pub fn routes<P: Pixels + Send + 'static>(
+    pixels: P,
+    for_guests: P,
+    clients: Arc<GeminiClients>,
+) -> Router<Cx> {
     let door = Arc::new(Door::new(clients));
-    let pixels = Arc::new(pixels);
+    let pixels = Arc::new((pixels, for_guests));
     let post =
         async move |State(cx): State<Cx>, Extension(ip): Extension<ClientIp>, request: Request| {
             let Some(ai) = door.ai() else {
                 return unavailable();
             };
             let caller = door.caller(&cx, &request);
-            let gate = async {
-                let me = profile_id(caller.as_ref()).await;
-                ai_guard_or_guest(&cx.db, me.as_deref(), &ip, "classify", 40).await
+            let me = profile_id(caller.as_ref()).await;
+            let pixels = match me {
+                Some(_) => &pixels.0,
+                None => &pixels.1,
             };
-            let response = eno_photos::for_one_request(answer(ai, &*pixels, gate, request)).await;
+            let who = Who::new(me.as_deref(), &ip);
+            let gate = ai_guard_or_guest(&cx.db, me.as_deref(), &ip, "classify", 40);
+            let work = answer(ai, pixels, gate, &who, request);
+            let response = eno_photos::for_one_request(work).await;
             finished(caller.as_ref(), response)
         };
     Router::new().route(PATH, exports().post(post).done())
 }
 
-fn refused(error: &str) -> Response {
+pub(super) fn refused(error: &str) -> Response {
     error_text(StatusCode::BAD_REQUEST, error)
 }
 
@@ -106,59 +125,39 @@ async fn answer(
     ai: &Ai,
     pixels: &impl Pixels,
     gate: impl Future<Output = Result<(), Box<Response>>>,
+    who: &Who,
     request: Request,
 ) -> Response {
     if let Err(refused) = gate.await {
         return *refused;
     }
     // `req.formData()` throws for what is no form, and the route does not catch it.
-    let headers = request.headers().clone();
-    let Ok(body) = read_bytes(request, MAX_BODY).await else {
-        tracing::error!("[ai/classify] the body could not be read");
-        return bare_500();
+    let failed = || error_text(StatusCode::BAD_GATEWAY, "ai_failed");
+    let (form, room) = match form_of(request, who).await {
+        Ok(form) => form,
+        Err(NoForm::Unread) => {
+            tracing::error!("[ai/classify] a body that is no form");
+            return bare_500();
+        }
+        Err(NoForm::NoRoom) => return failed(),
     };
-    let Some(form) = Form::read(&headers, &body) else {
-        tracing::error!("[ai/classify] a body that is no form");
-        return bare_500();
+    let file = match form.photo() {
+        Ok(file) => file,
+        Err(error) => return refused(error),
     };
-    let Some(Field::File(file)) = form.get("file") else {
-        return refused("no_file");
-    };
-    if file.bytes.is_empty() {
-        return refused("empty_file");
-    }
-    if file.bytes.len() > MAX_BYTES {
-        return refused("too_big");
-    }
     // A file is no text: `String(file)` is never "vi".
-    let vietnamese = matches!(form.get("lang"), Some(Field::Text(lang)) if lang == "vi");
+    let vietnamese = matches!(&form.lang, Some(Field::Text(lang)) if lang == "vi");
     let language = if vietnamese { "Vietnamese" } else { "English" };
 
-    // ⛔ The bytes, not the label, before the photo process sees one.
-    if sniff_image_type(&file.bytes).is_none() {
-        let head: String = file
-            .bytes
-            .iter()
-            .take(8)
-            .map(|b| format!("{b:02x}"))
-            .collect();
-        tracing::warn!(kind = file.kind, head, "[ai/classify] rejected bytes");
-        return decode_failed(&file.kind);
-    }
-    let jpeg = match pixels.thumbnail(&file.bytes).await {
+    let jpeg = match small_jpeg(pixels, file, "ai/classify").await {
         Ok(jpeg) => jpeg,
-        Err(PhotoError::Unavailable(error)) => {
-            tracing::error!(error, "[ai/classify] no photo process");
-            return error_text(StatusCode::BAD_GATEWAY, "ai_failed");
-        }
-        Err(PhotoError::Refused(error)) => {
-            let size = file.bytes.len();
-            tracing::error!(kind = file.kind, size, error, "[ai/classify] decode failed");
-            return decode_failed(&file.kind);
-        }
+        Err(Unusable::Photo) => return decode_failed(&file.kind),
+        Err(Unusable::NotRead) => return failed(),
     };
+    // ⛔ A model takes up to a minute and a half: neither the photo nor the next visitor waits for it.
+    drop((form, room));
 
-    let request = request_of(&base64::encode(&jpeg), language);
+    let request = request_of(&jpeg, language);
     let parsed = match ai.generate_content(&request, &CallOpts::default()).await {
         Ok(out) => read_reply(&out.text),
         Err(error) => Err(format!("{error:?}")),
@@ -167,7 +166,7 @@ async fn answer(
         Ok(parsed) => parsed,
         Err(error) => {
             tracing::error!(error, "[ai/classify]");
-            return error_text(StatusCode::BAD_GATEWAY, "ai_failed");
+            return failed();
         }
     };
     match resolve(&parsed) {
@@ -176,8 +175,81 @@ async fn answer(
     }
 }
 
+/// Whose form it is, as `/api/upload` counts them.
+pub(super) struct Who {
+    key: String,
+    guest: bool,
+}
+
+impl Who {
+    pub(super) fn new(profile: Option<&str>, ip: &ClientIp) -> Self {
+        Self {
+            key: profile.map_or_else(|| rate_key_for_ip(&ip.0), str::to_owned),
+            guest: profile.is_none(),
+        }
+    }
+}
+
+/// Why there is no form.
+pub(super) enum NoForm {
+    /// Cut off, too long, or no form at all: where `req.formData()` throws.
+    Unread,
+    /// Too many other photos are in memory: nothing of this one was read.
+    NoRoom,
+}
+
+/// `await req.formData()` once there is room for it. ⛔ The room is kept for as long as anything of the form is.
+pub(super) async fn form_of(request: Request, who: &Who) -> Result<(Form, Entered), NoForm> {
+    let mib = weight(request.headers(), MAX_FORM);
+    let room = timeout(ROOM_WAIT, Hall::of_all().enter(&who.key, who.guest, mib)).await;
+    let Ok(Ok(room)) = room else {
+        tracing::error!("[ai] no room for a photo");
+        return Err(NoForm::NoRoom);
+    };
+    let headers = request.headers().clone();
+    let body = read_bytes(request, MAX_FORM).await;
+    let body = body.map_err(|_| NoForm::Unread)?;
+    // A large one takes a while, and other requests share this thread.
+    let read = spawn_blocking(move || Form::read(&headers, &body).map(|form| (form, room))).await;
+    read.ok().flatten().ok_or(NoForm::Unread)
+}
+
+/// Why the model does not get to see a photo.
+pub(super) enum Unusable {
+    Photo,
+    /// The photo process has no place or failed: nothing is known about the photo.
+    NotRead,
+}
+
+/// The photo as the model sees it, in base64: 512 pixels at most, JPEG.
+pub(super) async fn small_jpeg(
+    pixels: &impl Pixels,
+    file: &File,
+    route: &'static str,
+) -> Result<String, Unusable> {
+    let (kind, size) = (&file.kind, file.bytes.len());
+    // ⛔ The bytes, not the label, before the photo process sees one. `Photos` itself refuses a JPEG with too many scans.
+    if sniff_image_type(&file.bytes).is_none() {
+        let head = file.bytes.iter().take(8);
+        let head: String = head.map(|b| format!("{b:02x}")).collect();
+        tracing::warn!(kind, head, "[{route}] rejected bytes");
+        return Err(Unusable::Photo);
+    }
+    match pixels.thumbnail(&file.bytes).await {
+        Ok(jpeg) => Ok(base64::encode(&jpeg)),
+        Err(PhotoError::Unavailable(error)) => {
+            tracing::error!(error, "[{route}] no photo process");
+            Err(Unusable::NotRead)
+        }
+        Err(PhotoError::Refused(error)) => {
+            tracing::error!(kind, size, error, "[{route}] decode failed");
+            Err(Unusable::Photo)
+        }
+    }
+}
+
 /// The model's JSON, without the code fence it sometimes puts around it. An empty answer is an empty object.
-fn read_reply(text: &str) -> Result<Value, String> {
+pub(super) fn read_reply(text: &str) -> Result<Value, String> {
     let mut txt = trim(text);
     if let Some(rest) = txt.strip_prefix("```") {
         let json = rest
@@ -221,7 +293,7 @@ fn nothing() -> Map<String, Value> {
 }
 
 /// `(value || '').trim().slice(0, max) || null`. `None` where JavaScript throws: what is truthy and no text has no `trim`.
-fn short(value: Option<&Value>, max: usize) -> Option<Option<String>> {
+pub(super) fn short(value: Option<&Value>, max: usize) -> Option<Option<String>> {
     let text = match value {
         Some(Value::String(text)) => text.as_str(),
         other if !truthy(other) => "",
@@ -409,43 +481,66 @@ Return ONLY JSON."#
 
 /// A file of a form.
 #[derive(Debug)]
-struct File {
+pub(super) struct File {
     /// `file.type`; empty when nobody can say.
     kind: String,
     bytes: Bytes,
 }
 
 #[derive(Debug)]
-enum Field {
+pub(super) enum Field {
     Text(String),
     File(File),
 }
 
-#[derive(Debug)]
-struct Form(Vec<(String, Field)>);
+/// Of the fields the two that are asked for, the first of each name: a body may name millions.
+#[derive(Debug, Default)]
+pub(super) struct Form {
+    file: Option<Field>,
+    lang: Option<Field>,
+}
 
 impl Form {
     /// None where Bun throws.
-    fn read(headers: &HeaderMap, body: &Bytes) -> Option<Self> {
+    pub(super) fn read(headers: &HeaderMap, body: &Bytes) -> Option<Self> {
         let kind = headers.get(header::CONTENT_TYPE)?.as_bytes();
         let small = kind.to_ascii_lowercase();
         let says = |what: &[u8]| memmem::find(&small, what).is_some();
         if says(b"application/x-www-form-urlencoded") {
             let text = String::from_utf8_lossy(body);
             let text = text.strip_prefix('\u{feff}').unwrap_or(&text);
-            let fields = url::form_urlencoded::parse(text.as_bytes()).into_owned();
-            return Some(Self(fields.map(|(n, v)| (n, Field::Text(v))).collect()));
+            let mut form = Self::default();
+            for (name, value) in url::form_urlencoded::parse(text.as_bytes()) {
+                if let Some(empty) = form.empty(name.as_bytes()) {
+                    *empty = Some(Field::Text(value.into_owned()));
+                }
+            }
+            return Some(form);
         }
         if !says(b"multipart/form-data") {
             return None;
         }
-        multipart(boundary(kind)?, body).map(Self)
+        multipart(boundary(kind)?, body)
     }
 
-    /// `form.get(name)`: the first of that name.
-    fn get(&self, name: &str) -> Option<&Field> {
-        let found = self.0.iter().find(|(known, _)| known == name);
-        found.map(|(_, field)| field)
+    /// Where a field of this name goes, if it is asked for and is the first.
+    fn empty(&mut self, name: &[u8]) -> Option<&mut Option<Field>> {
+        let place = match name {
+            b"file" => &mut self.file,
+            b"lang" => &mut self.lang,
+            _ => return None,
+        };
+        place.is_none().then_some(place)
+    }
+
+    /// The first part named `file`, or the refusal: a text, nothing in it, over 12 MB.
+    pub(super) fn photo(&self) -> Result<&File, &'static str> {
+        match &self.file {
+            Some(Field::File(file)) if file.bytes.is_empty() => Err("empty_file"),
+            Some(Field::File(file)) if file.bytes.len() > MAX_BYTES => Err("too_big"),
+            Some(Field::File(file)) => Ok(file),
+            _ => Err("no_file"),
+        }
     }
 }
 
@@ -481,10 +576,10 @@ fn boundary(kind: &[u8]) -> Option<&[u8]> {
     (bare.len() <= 72).then_some(bare)
 }
 
-fn multipart(boundary: &[u8], body: &Bytes) -> Option<Vec<(String, Field)>> {
+fn multipart(boundary: &[u8], body: &Bytes) -> Option<Form> {
     let end = memmem::rfind(body, &[b"--", boundary, b"--"].concat())?;
     let line = [b"--", boundary, b"\r\n"].concat();
-    let mut fields = Vec::new();
+    let mut form = Form::default();
     for part in pieces(&body[..end], &line).skip(1) {
         let (head, value) = part.split_at(memmem::find(part, b"\r\n\r\n")?);
         let mut said = Head::default();
@@ -496,22 +591,20 @@ fn multipart(boundary: &[u8], body: &Bytes) -> Option<Vec<(String, Field)>> {
                 said.kind = media_type(&value[1..]);
             }
         }
-        if said.name.is_empty() {
+        let Some(empty) = form.empty(said.name) else {
             continue;
-        }
+        };
         let value = &value[4..];
         let value = value.strip_suffix(b"\r\n").unwrap_or(value);
-        let field = match said.file {
+        *empty = Some(match said.file {
             None => Field::Text(String::from_utf8_lossy(value).into_owned()),
             Some(name) => Field::File(File {
                 kind: file_type(said.kind, name, value),
                 bytes: body.slice_ref(value),
             }),
-        };
-        let name = String::from_utf8_lossy(said.name).into_owned();
-        fields.push((name, field));
+        });
     }
-    Some(fields)
+    Some(form)
 }
 
 /// `bytes.trim()` of the characters in `set`, at both ends.
@@ -635,4 +728,4 @@ impl<'a> Head<'a> {
 
 #[cfg(test)]
 #[path = "ai_classify_tests.rs"]
-mod tests;
+pub(super) mod tests;

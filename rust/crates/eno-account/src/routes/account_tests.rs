@@ -3,6 +3,7 @@
 #![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
 
 use std::{
+    collections::{BTreeMap, BTreeSet},
     io::{Read, Write},
     net::TcpListener,
     sync::Mutex,
@@ -19,7 +20,7 @@ use eno_core::cx::Config;
 use eno_db::{DbConfig, RoleCheck};
 use eno_fetch::Fetch;
 use js_compat::base64;
-use serde_json::{Value, json};
+use serde_json::{Map, Value, json};
 use sqlx::{AssertSqlSafe, Connection, PgConnection, SqlSafeStr};
 use tower::ServiceExt;
 
@@ -28,6 +29,7 @@ use super::*;
 pub(in crate::routes) const NOWHERE: &str = "postgresql://postgres@127.0.0.1:1/none";
 const CLOSED: &str = "http://127.0.0.1:1";
 const P: &str = "00000000-0000-4000-8000-00000000abcd";
+const SESSION: &str = "00000000-0000-4000-8000-0000000000aa";
 
 /// The tests with a database share it.
 pub(in crate::routes) static ONE_AT_A_TIME: tokio::sync::Mutex<()> =
@@ -124,7 +126,7 @@ pub(in crate::routes) async fn send(routes: &Router, request: Request) -> (u16, 
 async fn ask(cx: &Cx, method: Method, way: Option<&str>) -> (u16, HeaderMap, String) {
     let mut request = Request::builder().method(method).uri(PATH);
     if let Some(way) = way {
-        let (name, value) = signed_in(way, &json!({ "sub": P }));
+        let (name, value) = signed_in(way, &json!({ "sub": P, "session_id": SESSION }));
         request = request.header(name, value);
     }
     let request = request.body(Body::empty()).unwrap();
@@ -132,7 +134,7 @@ async fn ask(cx: &Cx, method: Method, way: Option<&str>) -> (u16, HeaderMap, Str
 }
 
 /// The owner's connection to the throwaway database: it is emptied.
-pub(in crate::routes) struct Bench(PgConnection);
+pub(crate) struct Bench(pub(crate) PgConnection);
 
 impl Bench {
     /// `AREA_ACCOUNT_1_DB` is `W/bin/fleetdb area-account-1`.
@@ -143,7 +145,7 @@ impl Bench {
         (Self(PgConnection::connect(&url).await.unwrap()), url)
     }
 
-    pub(in crate::routes) async fn run(&mut self, sql: impl Into<String>) {
+    pub(crate) async fn run(&mut self, sql: impl Into<String>) {
         let sql = sqlx::raw_sql(AssertSqlSafe(sql.into()));
         sql.execute(&mut self.0).await.unwrap();
     }
@@ -175,12 +177,156 @@ impl Bench {
         }
     }
 
+    /// `role.mjs --apply` for a login of the tests: exactly the rights of `grants.toml` with those of `more`, and a policy for each. The
+    /// database's address for this login. [`Bench::forget`] takes it away.
+    pub(crate) async fn login(&mut self, url: &str, name: &str, more: &str) -> String {
+        self.forget(name).await;
+        let mut all = format!(
+            "CREATE ROLE {name} LOGIN NOINHERIT PASSWORD 'throwaway'; GRANT USAGE ON SCHEMA public TO {name};"
+        );
+        for (table, rights) in merged(more) {
+            let names = |what: &str| rights.get(what).map(names).unwrap_or_default();
+            if table.is_empty() {
+                for function in names("functions") {
+                    all += &format!("GRANT EXECUTE ON FUNCTION public.{function} TO {name};");
+                }
+                for sequence in names("sequences") {
+                    all += &format!(r#"GRANT USAGE ON SEQUENCE public."{sequence}" TO {name};"#);
+                }
+            }
+            for command in ["select", "insert", "update", "delete"] {
+                let Some(right) = rights.get(command) else {
+                    continue;
+                };
+                let columns: Vec<String> =
+                    names(command).iter().map(|c| format!(r#""{c}""#)).collect();
+                let columns = match right {
+                    Value::Array(_) => format!("({})", columns.join(", ")),
+                    _ => String::new(),
+                };
+                let rows = |which: &str| {
+                    let rows = rights
+                        .get(which)
+                        .map_or("true", |rows| rows.as_str().unwrap());
+                    rows.to_owned()
+                };
+                let which = match command {
+                    "insert" => format!("WITH CHECK ({})", rows("insert_if")),
+                    "update" => format!(
+                        "USING ({}) WITH CHECK ({})",
+                        rows("update_if"),
+                        rows("update_to")
+                    ),
+                    _ => format!("USING ({})", rows(&format!("{command}_if"))),
+                };
+                all += &format!(
+                    r#"GRANT {command} {columns} ON public."{table}" TO {name};
+                       CREATE POLICY {name}_{command} ON public."{table}" FOR {command} TO {name} {which};"#
+                );
+            }
+        }
+        self.run(all).await;
+        let theirs = url.replacen("postgres@", &format!("{name}:throwaway@"), 1);
+        assert_ne!(url, theirs);
+        theirs
+    }
+
+    pub(crate) async fn forget(&mut self, name: &str) {
+        self.run(format!(
+            "DO $$ BEGIN IF to_regrole('{name}') IS NOT NULL THEN DROP OWNED BY {name}; DROP ROLE {name}; END IF; END $$"
+        ))
+        .await;
+    }
+
     pub(in crate::routes) async fn show(&mut self, table: &Value) {
         if let Some(table) = table.as_str() {
             self.run(format!(r#"ALTER TABLE x_broken RENAME TO "{table}""#))
                 .await;
         }
     }
+}
+
+fn names(list: &Value) -> Vec<String> {
+    serde_json::from_value(list.clone()).unwrap_or_default()
+}
+
+type Rights = BTreeMap<String, Map<String, Value>>;
+
+/// The tables of a file of rights, and under "" what stands before them. Its values are written as JSON writes them, but for remarks and the
+/// comma after the last one of a list.
+fn rights(text: &str) -> Rights {
+    let mut out = Rights::new();
+    let mut table = String::new();
+    let mut lines = text
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty() && !line.starts_with('#'));
+    while let Some(line) = lines.next() {
+        if let Some(name) = line
+            .strip_prefix('[')
+            .and_then(|line| line.strip_suffix(']'))
+        {
+            table = name.trim_start_matches("tables.").replace('"', "");
+            continue;
+        }
+        let (key, value) = line.split_once(" = ").unwrap();
+        let mut value = value.to_owned();
+        while value.starts_with('[') && !value.ends_with(']') {
+            value += lines.next().unwrap();
+        }
+        let value = serde_json::from_str(&value.replace(",]", "]")).unwrap();
+        out.entry(table.clone())
+            .or_default()
+            .insert(key.to_owned(), value);
+    }
+    out
+}
+
+/// `grants.toml` with `more`: the columns of both. A command that is widened loses its condition, or gets the one of `more`.
+fn merged(more: &str) -> Rights {
+    let mut all = rights(include_str!("../../../../../scripts/db-gate/grants.toml"));
+    for (table, rights) in rights(more) {
+        let mine = all.entry(table).or_default();
+        for command in ["insert", "update", "delete", "select"] {
+            if rights.contains_key(command) {
+                mine.remove(&format!("{command}_if"));
+                mine.remove(&format!("{command}_to"));
+            }
+        }
+        for (key, value) in rights {
+            let value = match mine.get(&key) {
+                Some(before) if value.is_array() => {
+                    let both = names(before).into_iter().chain(names(&value));
+                    json!(both.collect::<BTreeSet<_>>())
+                }
+                _ => value,
+            };
+            mine.insert(key, value);
+        }
+    }
+    all
+}
+
+#[test]
+fn the_rights_of_both_files_are_one_list() {
+    let more = r#"
+functions = [
+  "own_sign_ins(uuid, uuid)",
+]
+[tables.Report]
+select = ["status"]
+update = ["listingId"]
+"#;
+    let all = merged(more);
+    let functions = names(&all[""]["functions"]);
+    for name in ["own_sign_ins(uuid, uuid)", "own_account(uuid, uuid)"] {
+        assert!(functions.iter().any(|function| function == name), "{name}");
+    }
+    let report = &all["Report"];
+    assert_eq!(names(&report["select"]), ["id", "status"]);
+    assert_eq!(names(&report["update"]), ["listingId", "preScreen"]);
+    assert!(!report.contains_key("update_if") && !report.contains_key("update_to"));
+    assert!(report.contains_key("insert_if"));
 }
 
 /// The recording kept here, or the whole one: `AREA_ACCOUNT_1_FULL` is a folder with the unpacked files of `oracle/full`.
@@ -237,14 +383,35 @@ async fn only_get_is_exported() {
 #[tokio::test]
 #[ignore = "needs a throwaway database"]
 async fn the_answers_of_the_typescript() {
+    answers(false).await;
+}
+
+/// This route asks for no right that `grants.toml` does not give.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn the_same_answers_with_the_rights_of_today() {
+    answers(true).await;
+}
+
+async fn answers(narrow: bool) {
+    const LOGIN: &str = "eno_account_read";
     let _alone = ONE_AT_A_TIME.lock().await;
-    let (mut bench, url) = Bench::open().await;
+    let (mut bench, mut url) = Bench::open().await;
+    if narrow {
+        url = bench.login(&url, LOGIN, "").await;
+    }
     let mut cases = recorded(
         "account",
         include_str!("../../tests/fixtures/area-account-1-account.jsonl"),
     );
     let categories = cases.remove(0);
     assert!(cases.len() >= 30);
+    bench
+        .run(format!(
+            "INSERT INTO auth.users (id) VALUES ('{P}') ON CONFLICT DO NOTHING;
+             INSERT INTO auth.sessions (id, user_id) VALUES ('{SESSION}', '{P}') ON CONFLICT DO NOTHING"
+        ))
+        .await;
     let says = Arc::new(Mutex::new(0));
     let heard = Arc::clone(&says);
     let auth = server(move |_| (*heard.lock().unwrap(), json!({ "id": P })));
@@ -280,5 +447,6 @@ async fn the_answers_of_the_typescript() {
             case["name"]
         );
     }
+    bench.forget(LOGIN).await;
     println!("{} cases", cases.len());
 }

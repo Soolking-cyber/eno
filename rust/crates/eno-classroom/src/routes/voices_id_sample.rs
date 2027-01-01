@@ -13,7 +13,8 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use eno_core::cx::Cx;
-use eno_guard::{ApiError, Limit, code, only_get};
+use eno_guard::{ApiError, Limit, code, only_get, without_head};
+use eno_session::admin::Account;
 use js_compat::base64;
 
 use super::me::{Asked, Door, HOUR, Refusal, not_found, plain};
@@ -27,13 +28,15 @@ use crate::{
 const LIMIT: Limit = plain("classroom-voice-sample", 60, HOUR);
 
 /// `lines`: the voice lines the process keeps.
+///
+/// A GET may make the line for half a minute, so its group says `once` in routes.toml. That asks for a HEAD that makes nothing.
 pub fn routes(lines: SessionVoice) -> Router<Cx> {
     let door = Door::new("/api/classroom/voices/{id}/sample");
-    let get = door.profile(Some(&LIMIT), move |asked| play(lines.clone(), asked));
-    Router::new().route(door.path, only_get(get))
+    let get = door.account(Some(&LIMIT), move |asked| play(lines.clone(), asked));
+    without_head(Router::new().route(door.path, only_get(get)))
 }
 
-async fn play(lines: SessionVoice, mut asked: Asked) -> Result<Response, Refusal> {
+async fn play(lines: SessionVoice, mut asked: Asked<Account>) -> Result<Response, Refusal> {
     let id = asked.param().await;
     require_teacher(&asked.cx, asked.me.id, Open::Any).await?;
     let voice = id.as_deref().and_then(voice_by_id);

@@ -1,0 +1,124 @@
+# What POST /api/account/delete needs beyond grants.toml. First, as postgres: scripts/rust-login-sign-in.sql (the record of the sign-out, which the law asks for:
+# without it the account goes and the record is lost), rust/crates/eno-auth/tests/sql/apple_siwa_functions.sql, and broadcast_call_event() of the calls.
+#
+# ⛔ Prepared, not in force: nothing reads this file but the tests. These rights go into grants.toml with the change that switches the group on, after
+# the owner's yes. A table that is there already gets the columns of both; of a command that is widened here the condition there is dropped, or
+# replaced by the one here. role.mjs gives each command its policy, so no right hides rows.
+
+functions = [
+  "note_sign_in(uuid, uuid, timestamp with time zone, inet)",
+  "note_sign_out(uuid, uuid, timestamp with time zone, inet)",
+  "broadcast_call_event(text, text, jsonb)",
+  "apple_siwa_auth_user(uuid)",
+  "apple_siwa_identity(text, uuid)",
+  "apple_siwa_code_provider(text)",
+  "apple_siwa_auth_tables()",
+]
+sequences = ["compliance_audit_id_seq"]
+
+# Read by every answer; then the visit is noted, and the credit for a phone confirmed later, which moves the score of the shop too.
+[tables.Profile]
+select = ["id", "email", "displayName", "avatarUrl", "avatarColor", "phone", "locale", "accountType", "businessName", "trustScore", "trustTier", "positiveInteractions", "falseReportStrikes", "reportCooldownUntil", "enforcementState", "enforcementUntil", "goodStandingSince", "dailyReminderOptIn", "availabilitySkips", "weeklyDigestOptIn", "unsubscribeToken", "attrSource", "attrMedium", "attrCampaign", "attrReferrer", "attrLandingAt", "tosAcceptedAt", "tosVersion", "lastSeenAt", "createdAt", "updatedAt", "verificationStatus", "verificationTier", "verificationMethod", "verifiedAt", "documentExpiresAt", "complianceFlag", "complianceFlaggedAt", "sellingIntentAt", "verificationPromptCount", "lastVerificationPromptAt", "verificationNudgeOptOut"]
+update = ["lastSeenAt", "goodStandingSince", "trustScore", "trustTier", "updatedAt"]
+delete = true
+
+[tables.TrustEvent]
+select = ["id", "subjectProfileId", "type", "delta", "reason", "actorId", "reportId", "createdAt"]
+insert = ["id", "subjectProfileId", "type", "delta", "reason", "actorId", "reportId", "createdAt"]
+
+# An open one stops the deletion; a settled one outlives its listing.
+[tables.Report]
+select = ["id", "status", "targetProfileId", "targetSellerId", "listingId"]
+update = ["listingId"]
+
+[tables.Review]
+select = ["authorProfileId", "sellerId"]
+update = ["author"]
+delete = true
+
+[tables.Seller]
+select = ["id", "ownerId", "avatarUrl", "bannerUrl", "bannerMobileUrl", "trustScore", "trustTier", "responseRate", "responseMetricAt"]
+update = ["trustScore", "trustTier"]
+delete = true
+
+[tables.Listing]
+select = ["id", "sellerId", "status", "verified", "sellerTrustScore", "images", "video"]
+update = ["sellerTrustScore", "rankScore"]
+delete = true
+
+[tables.SellerVerification]
+select = ["id", "sellerId", "documents"]
+
+[tables.ApiKey]
+select = ["profileId", "sellerId", "prefix"]
+delete = true
+
+[tables.TeacherProfile]
+select = ["id", "profileId", "listingId", "currentDistrictKey", "currentDistrict"]
+
+[tables.TeacherPrivate]
+select = ["teacherProfileId", "cvPath", "videoPath"]
+
+[tables.identity_verifications]
+select = ["id", "profileId", "evidence", "status"]
+update = ["fullName", "nationality", "residenceCountry", "residenceSource", "evidence"]
+
+[tables.compliance_audit]
+select = ["id", "action", "subjectType", "subjectId", "detail", "rowHash"]
+insert = ["occurredAt", "actorType", "actorId", "actorIp", "action", "subjectType", "subjectId", "detail", "legalBasis", "prevHash", "rowHash"]
+
+# The files of the account, for the sweep.
+[tables.StorageTombstone]
+select = ["bucket", "path", "reason", "notBefore"]
+insert = ["id", "bucket", "path", "reason", "notBefore"]
+update = ["reason", "notBefore", "lastError", "attempts"]
+delete = true
+
+[tables.DealConfirmation]
+select = ["buyerProfileId", "sellerProfileId"]
+delete = true
+
+[tables.DealConfirmationEvent]
+select = ["actorProfileId", "buyerProfileId"]
+update = ["actorProfileId", "buyerProfileId"]
+
+# Sign in with Apple: taken back, or queued for the daily retry.
+[tables.apple_siwa_token]
+select = ["user_id", "client_id", "apple_sub", "token_enc", "updated_at", "queued_at", "next_attempt_at", "attempts", "last_error"]
+update = ["updated_at", "queued_at", "next_attempt_at", "attempts", "last_error"]
+delete = true
+
+# A call that runs ends first; then its rows forget the person. Down to `Notification` as the calls ask for it themselves.
+[tables.call_session]
+select = ["id", "conversation_id", "caller_id", "callee_id", "media", "state", "end_reason", "protocol_version", "relay_provider", "caller_tab", "callee_tab", "caller_hold", "caller_hold_seq", "callee_hold", "callee_hold_seq", "caller_relay_user", "callee_relay_user", "caller_caps", "callee_caps", "ringing_at", "accepted_at", "ready_at", "connected_at", "ended_at", "caller_heartbeat_at", "callee_heartbeat_at"]
+update = ["state", "end_reason", "callee_tab", "caller_commit", "callee_nonce", "caller_reveal", "caller_tag", "callee_tag", "caller_hold", "caller_hold_seq", "callee_hold", "callee_hold_seq", "caller_relay_user", "callee_relay_user", "caller_caps", "callee_caps", "accepted_at", "ready_at", "connected_at", "ended_at", "caller_heartbeat_at", "callee_heartbeat_at", "caller_id", "callee_id"]
+
+[tables.call_lock]
+select = ["profile_id", "call_id"]
+delete = true
+
+[tables.call_negotiation]
+select = ["call_id"]
+delete = true
+
+[tables.call_signal_key]
+select = ["call_id"]
+delete = true
+
+# The rank of a listing asks when its teacher was last here.
+[tables.Message]
+select = ["senderProfileId", "createdAt"]
+insert = ["id", "conversationId", "senderProfileId", "body", "kind", "createdAt"]
+insert_if = "((\"offerAmount\" IS NULL) AND (\"offerStatus\" IS NULL) AND (\"metaJson\" IS NULL) AND (\"deletedAt\" IS NULL) AND (((kind = 'text'::text) AND (body ~ '^(✅ Đã chấp nhận · Offer accepted|❌ Đã từ chối · Offer declined)( — [0-9]{1,3}(,[0-9]{3})* đ)?$'::text)) OR ((kind = 'call'::text) AND (body ~ '^📞 (Cuộc gọi · Call · ([0-9]+:)?[0-9]{1,2}:[0-9]{2}|Cuộc gọi nhỡ · Missed call|Cuộc gọi không kết nối được · Call didn''t connect)$'::text))))"
+
+[tables.Notification]
+insert = ["id", "recipientId", "type", "title", "body", "actorName", "conversationId", "read", "createdAt"]
+insert_if = "(((type = ANY (ARRAY['offer'::text, 'call_missed'::text])) AND (url IS NULL)) OR ((type = 'dispute'::text) AND (url ~ '^/disputes/[A-Za-z0-9_-]{1,64}$'::text)))"
+
+[tables.call_consent]
+select = ["granter_id", "grantee_id"]
+delete = true
+
+[tables.call_config]
+select = ["cohort"]
+update = ["cohort"]

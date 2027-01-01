@@ -7,7 +7,8 @@
 use axum::{Router, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
 use eno_db::DbTime;
-use eno_guard::{ApiError, Limit, code, exports};
+use eno_guard::{ApiError, Limit, code, exports, without_head};
+use eno_session::admin::Account;
 use serde::Serialize;
 
 use super::me::{Asked, DAY, Door, Refusal, no_store, plain};
@@ -21,15 +22,16 @@ use crate::{
 const SCRIPTS: Limit = plain("classroom-voice-script", 30, DAY);
 
 /// `lines`: the voice lines the process keeps. A deleted voice leaves them too.
+///
+/// A GET asks Soniox while a voice is made, twice 10 s at the longest, so its group says `once` in routes.toml. That asks for a HEAD that
+/// asks nobody.
 pub fn routes(lines: SessionVoice) -> Router<Cx> {
     let door = Door::new("/api/classroom/own-voice");
-    let get = door.profile(None, show);
-    let delete = door.profile(None, move |asked| forget(lines.clone(), asked));
-    let post = door.profile(Some(&SCRIPTS), new_script);
-    Router::new().route(
-        door.path,
-        exports().get(get).post(post).delete(delete).done(),
-    )
+    let get = door.account(None, show);
+    let delete = door.account(None, move |asked| forget(lines.clone(), asked));
+    let post = door.account(Some(&SCRIPTS), new_script);
+    let methods = exports().get(get).post(post).delete(delete).done();
+    without_head(Router::new().route(door.path, methods))
 }
 
 /// `{ "voice": … }`
@@ -46,7 +48,7 @@ struct Shown {
     notice_version: &'static str,
 }
 
-async fn show(asked: Asked) -> Result<Response, Refusal> {
+async fn show(asked: Asked<Account>) -> Result<Response, Refusal> {
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Any).await?;
     // ⛔ One after the other: the view may ask Soniox and write.
     let voice = voice_view(&asked.cx, &teacher.id, DbTime::now()).await?;
@@ -58,7 +60,7 @@ async fn show(asked: Asked) -> Result<Response, Refusal> {
     Ok(no_store(StatusCode::OK, shown))
 }
 
-async fn new_script(asked: Asked) -> Result<Response, Refusal> {
+async fn new_script(asked: Asked<Account>) -> Result<Response, Refusal> {
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Checked).await?;
     if !voice_open_for(&asked.cx, asked.me.id).await? {
         return Err(ApiError::new(code!("classroom_closed"), StatusCode::FORBIDDEN).into());
@@ -67,7 +69,7 @@ async fn new_script(asked: Asked) -> Result<Response, Refusal> {
     Ok(no_store(StatusCode::CREATED, Voice { voice }))
 }
 
-async fn forget(lines: SessionVoice, asked: Asked) -> Result<Response, Refusal> {
+async fn forget(lines: SessionVoice, asked: Asked<Account>) -> Result<Response, Refusal> {
     let Asked { cx, me, .. } = asked;
     let teacher = require_teacher(&cx, me.id, Open::Any).await?;
     let account = me.id.to_string();

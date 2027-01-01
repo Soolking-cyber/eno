@@ -12,6 +12,7 @@ use axum::{
 use eno_core::cx::Cx;
 use eno_db::sqlx;
 use eno_guard::{Limit, code, only_get};
+use eno_session::admin::Account;
 
 use super::me::{Asked, Door, HOUR, Refusal, never_kept, not_found, plain};
 use crate::guards::{Open, require_teacher};
@@ -20,11 +21,11 @@ const LIMIT: Limit = plain("classroom-own-voice-sample", 120, HOUR);
 
 pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/classroom/own-voice/sample");
-    let get = door.profile(Some(&LIMIT), play);
+    let get = door.account(Some(&LIMIT), play);
     Router::new().route(door.path, only_get(get))
 }
 
-async fn play(asked: Asked) -> Result<Response, Refusal> {
+async fn play(asked: Asked<Account>) -> Result<Response, Refusal> {
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Any).await?;
     let sample: Option<Option<Vec<u8>>> = sqlx::query_scalar(
         r#"SELECT sample FROM "ClassroomVoice" WHERE "teacherProfileId" = $1 AND status = 'ready'"#,

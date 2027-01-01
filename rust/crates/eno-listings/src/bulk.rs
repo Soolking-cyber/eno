@@ -7,8 +7,8 @@
 //! ⛔ A picture fetched from elsewhere is stored before the listing that will hold it, so its tombstone is written before the picture. The
 //! row then claims its pictures, or discards them when it is refused; what neither reaches, the sweep deletes.
 //!
-//! ⛔ No picture can be converted before the photo process (package P1, [`NoPhotoProcess`]): until then every picture from elsewhere counts
-//! as one that could not be fetched. No route that imports moves to Rust before that.
+//! ⛔ Without the photo process ([`NoPhotoProcess`]) every picture from elsewhere counts as one that could not be fetched. No route that
+//! imports is mounted then.
 #![warn(unused, clippy::all, clippy::todo)]
 
 use std::collections::{HashMap, HashSet};
@@ -47,7 +47,7 @@ use eno_core::review_seat_listings::owner_is_review_seat;
 use eno_core::supabase_admin::{LISTINGS_BUCKET, admin_storage};
 use eno_db::{BoxFuture, DbError, DbTime, Window, cuid, sqlx};
 use eno_fetch::{Bounds, Call, Redirects};
-use eno_photos::PhotoError;
+use eno_photos::{PhotoError, Photos};
 use eno_trust::ai_guard::PhotoCheckLane;
 use eno_trust::ai_moderation::{self, moderate_listing_by_id};
 use eno_trust::compliance_seller_publish_gate::{Decision, seller_publish_decision};
@@ -165,7 +165,8 @@ trait Outside: Sync {
         photo: Vec<u8>,
         before: BeforeUpload<'a>,
     ) -> BoxFuture<'a, Result<Option<String>, Error>>;
-    fn remove<'a>(&'a self, paths: &'a [String]) -> BoxFuture<'a, Result<(), Error>>;
+    /// The names that are really gone. ⛔ The storage does not call it an error when its login may not delete a file: it leaves the name out.
+    fn remove<'a>(&'a self, paths: &'a [String]) -> BoxFuture<'a, Result<Vec<String>, Error>>;
     fn guard<'a>(
         &'a self,
         seller: &'a str,
@@ -175,18 +176,15 @@ trait Outside: Sync {
     fn after(&self, texts: Vec<String>, ids: Vec<String>);
 }
 
-/// ⚠️ In the place of the photo process (package P1), which converts pictures. Its value goes here when it is there.
+/// Where the photo process is not installed: on a developer's machine, and in a test.
 #[derive(Clone, Copy, Debug)]
 struct NoPhotoProcess;
 
 impl NoPhotoProcess {
     fn none<T>() -> Result<T, PhotoError> {
-        tracing::error!(
-            op = "bulk.photo-process",
-            "the photo process is not there yet"
-        );
+        tracing::error!(op = "bulk.photo-process", "there is no photo process");
         Err(PhotoError::Unavailable(
-            "the photo process is not there yet".to_owned(),
+            "there is no photo process".to_owned(),
         ))
     }
 }
@@ -221,12 +219,35 @@ impl ai_moderation::Pixels for NoPhotoProcess {
 struct Live<'c, P> {
     cx: &'c Cx,
     pixels: P,
+    /// The same process for the checks after the answer.
+    later: P,
 }
 
-fn live(cx: &Cx) -> Live<'_, NoPhotoProcess> {
+/// `$work` with what an import does outside the database, by the photo process of the site or without one.
+macro_rules! with_live {
+    ($cx:expr, |$live:ident| $work:expr) => {
+        match Photos::installed() {
+            Some(photos) => {
+                let $live = Live {
+                    cx: $cx,
+                    pixels: photos.clone(),
+                    later: photos.for_timers(),
+                };
+                $work
+            }
+            None => {
+                let $live = without_photos($cx);
+                $work
+            }
+        }
+    };
+}
+
+fn without_photos(cx: &Cx) -> Live<'_, NoPhotoProcess> {
     Live {
         cx,
         pixels: NoPhotoProcess,
+        later: NoPhotoProcess,
     }
 }
 
@@ -257,10 +278,12 @@ impl<P: media::Pixels + ai_moderation::Pixels + Clone + Send + 'static> Outside 
         })
     }
 
-    fn remove<'a>(&'a self, paths: &'a [String]) -> BoxFuture<'a, Result<(), Error>> {
+    fn remove<'a>(&'a self, paths: &'a [String]) -> BoxFuture<'a, Result<Vec<String>, Error>> {
         Box::pin(async move {
             let bucket = admin_storage(self.cx.storage.as_ref())?.bucket(LISTINGS_BUCKET);
-            Ok(bucket.remove(paths, &mut Vec::new()).await?)
+            let mut gone = Vec::new();
+            bucket.remove(paths, &mut gone).await?;
+            Ok(gone)
         })
     }
 
@@ -299,7 +322,7 @@ impl<P: media::Pixels + ai_moderation::Pixels + Clone + Send + 'static> Outside 
                     .await;
             },
         );
-        let (cx, pixels) = (self.cx.clone(), self.pixels.clone());
+        let (cx, pixels) = (self.cx.clone(), self.later.clone());
         db.spawn_tracked(
             "bulk.checks",
             FOUR_LISTINGS.saturating_mul(rounds),
@@ -325,7 +348,7 @@ impl<P: media::Pixels + ai_moderation::Pixels + Clone + Send + 'static> Outside 
 ///
 /// The caller settles what is new: [`claim_rehosted_images`] once a listing holds it, else [`discard_rehosted_images`].
 pub async fn rehost_listing_image(cx: &Cx, url: &str, seller: Option<&str>) -> Option<String> {
-    rehost(cx, &live(cx), url, seller).await
+    with_live!(cx, |live| rehost(cx, &live, url, seller).await)
 }
 
 fn storage_address(cx: &Cx) -> &str {
@@ -424,11 +447,12 @@ pub async fn claim_rehosted_images(cx: &Cx, fresh: &[String]) {
     }
 }
 
-/// No listing will hold these new pictures: they are deleted at once. If that fails, the sweep does it.
+/// No listing will hold these new pictures: they are deleted at once. What the storage does not name as deleted keeps its tombstone, and the
+/// sweep deletes it.
 ///
 /// ⛔ Only what this very call stored: any other address may be the photo of a live listing.
 pub async fn discard_rehosted_images(cx: &Cx, fresh: &[String]) {
-    discard(cx, &live(cx), fresh).await;
+    discard(cx, &without_photos(cx), fresh).await;
 }
 
 async fn discard(cx: &Cx, outside: &impl Outside, fresh: &[String]) {
@@ -437,8 +461,20 @@ async fn discard(cx: &Cx, outside: &impl Outside, fresh: &[String]) {
         return;
     }
     let done = async {
-        outside.remove(&paths).await?;
-        clear_tombstones(cx, &refs(&paths)).await
+        let gone = outside.remove(&paths).await?;
+        let (gone, left): (Vec<String>, Vec<String>) =
+            paths.into_iter().partition(|path| gone.contains(path));
+        if !left.is_empty() {
+            tracing::info!(
+                op = "bulk.rehost.discard",
+                files = left.len(),
+                "left to the sweep"
+            );
+        }
+        if gone.is_empty() {
+            return Ok(());
+        }
+        clear_tombstones(cx, &refs(&gone)).await.map(drop)
     };
     if let Err(error) = done.await {
         tracing::error!(op = "bulk.rehost.discard", %error);
@@ -568,7 +604,7 @@ pub async fn bulk_import_core(
     rows: &[BulkRow],
     decision: Option<Decision>,
 ) -> Result<BulkOutcome, Error> {
-    import(cx, &live(cx), s, rows, decision).await
+    with_live!(cx, |live| import(cx, &live, s, rows, decision).await)
 }
 
 /// The answer when no row is looked at.

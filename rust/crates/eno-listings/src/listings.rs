@@ -69,7 +69,7 @@ use eno_core::{
     urgent::{URGENT_DURATION_MS, UrgentGate, activate_urgent_gate, urgent_quota_free},
 };
 use eno_db::{BoxFuture, DbError, DbTime, cuid, float15, sqlx};
-use eno_photos::PhotoError;
+use eno_photos::{PhotoError, Photos};
 use eno_send::webhooks::{ListingEvent, dispatch_listing_event};
 use eno_trust::{
     ai_guard::PhotoCheckLane,
@@ -528,19 +528,24 @@ fn spawn_warm(cx: &Cx, texts: Vec<String>) {
         });
 }
 
-/// Until the photo process (P1) is there, no photo can be shown to the model.
+/// Without the photo process no photo can be shown to the model: it judges the words.
 struct NoPhotos;
 
 impl Pixels for NoPhotos {
     async fn thumbnail(&self, _: &[u8]) -> Result<Vec<u8>, PhotoError> {
-        tracing::warn!("[ai-moderation] a photo was not judged: no photo library yet");
-        Err(PhotoError::Unavailable("no photo library".to_owned()))
+        tracing::warn!("[ai-moderation] a photo was not judged: there is no photo process");
+        Err(PhotoError::Unavailable("no photo process".to_owned()))
     }
 }
 
 async fn moderate(cx: &Cx, id: &str) {
     let clients = GeminiClients::new(AiEnv::new(cx.config.clone()));
-    moderate_listing_by_id(cx, clients.get_gemini(), &NoPhotos, id).await;
+    let ai = clients.get_gemini();
+    // Nobody waits for this one, so it never takes the last free place.
+    match Photos::installed().map(Photos::for_timers) {
+        Some(photos) => moderate_listing_by_id(cx, ai, &photos, id).await,
+        None => moderate_listing_by_id(cx, ai, &NoPhotos, id).await,
+    }
 }
 
 /// The takedown checks, then the photo pass, which may release a photo-held row: a hold they write ends that first.
@@ -2178,7 +2183,7 @@ struct Edited {
     cas: bool,
 }
 
-/// `removeVideoIfOrphaned`: only when no listing names the clip any more.
+/// `removeVideoIfOrphaned`: only when no listing names the clip any more. Next's `video-gc` takes a clip that this login may not delete.
 async fn remove_video_if_orphaned(cx: &Cx, url: &str) {
     let named: Result<i64, _> =
         sqlx::query_scalar(r#"SELECT count(*) FROM "Listing" WHERE video = $1"#)
@@ -2186,7 +2191,11 @@ async fn remove_video_if_orphaned(cx: &Cx, url: &str) {
             .fetch_one(&cx.db)
             .await;
     match named {
-        Ok(0) => remove_listing_video_by_url(cx.storage.as_ref(), Some(url)).await,
+        Ok(0) => {
+            if !remove_listing_video_by_url(cx.storage.as_ref(), Some(url)).await {
+                tracing::info!("[listings] an old clip is left to the nightly clean-up");
+            }
+        }
         Ok(_) => {}
         Err(error) => {
             tracing::error!(error = %DbError::from(error), "[listings] video eviction check");

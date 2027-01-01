@@ -6,8 +6,8 @@
 
 use std::{
     ffi::{OsStr, OsString},
-    fs::{DirBuilder, remove_dir_all},
-    io,
+    fs::{DirBuilder, OpenOptions, remove_dir_all},
+    io::{self, Write},
     os::unix::fs::DirBuilderExt,
     path::{Path, PathBuf},
     process::Stdio,
@@ -204,9 +204,30 @@ fn program(name: impl AsRef<OsStr>) -> Command {
     command
 }
 
+/// When the memory of the container ends, the kernel ends this program and not the service, nor a photo process, which carries the same mark
+/// and is smaller: an 8K clip takes some 2 GB, and the encode it loses is an outcome like any other that failed. `proc`: `/proc`, which only
+/// Linux has. The mark stays when `nice` becomes ffmpeg.
+fn first_to_go(proc: &Path, pid: u32) {
+    let mark = proc.join(pid.to_string()).join("oom_score_adj");
+    let marked = OpenOptions::new()
+        .write(true)
+        .truncate(true)
+        .open(mark)
+        .and_then(|mut file| file.write_all(b"1000"));
+    match marked {
+        // It has ended already.
+        Err(error) if error.kind() == io::ErrorKind::NotFound => {}
+        Err(error) => tracing::warn!(%error, "[transcode] an encode without its mark"),
+        Ok(()) => {}
+    }
+}
+
 /// None when it did not start or was killed.
 async fn exit_code(mut command: Command, wall: Duration) -> Option<i32> {
     let mut child = command.spawn().ok()?;
+    if let Some(pid) = child.id() {
+        first_to_go(Path::new("/proc"), pid);
+    }
     if let Ok(ended) = timeout(wall, child.wait()).await {
         return ended.ok()?.code();
     }

@@ -10,6 +10,7 @@ use libvips::{
 
 /// sharp's `limitInputChannels`
 const MOST_BANDS: i32 = 5;
+const TOO_THIN: &str = "Enlarged image exceeds pixel limit";
 
 type Vips<T> = libvips::Result<T>;
 
@@ -146,7 +147,10 @@ fn shrinks(width: i32, height: i32, to: Option<Resize>) -> (f64, f64) {
     };
     let (width, height) = (f64::from(width), f64::from(height));
     let (mut across, mut down) = (width / f64::from(to.width), height / f64::from(to.height));
-    if to.fit != Fit::Stretch {
+    if to.fit == Fit::Fill {
+        across = across.min(down);
+        down = across;
+    } else if to.fit != Fit::Stretch {
         across = across.max(down);
         down = across;
     }
@@ -328,6 +332,14 @@ fn arrange(
         return Err("Input SVG image exceeds 32767x32767 pixel limit".to_owned());
     }
     let shrink = shrinks(image.get_width(), image.get_height(), resize);
+    // ⛔ Not in sharp. A line of 5000 by 9 that has to fill a room would first become two thousand million pixels.
+    if resize.is_some_and(|to| to.fit == Fit::Fill) {
+        let across = f64::from(image.get_width()) / shrink.0;
+        let down = f64::from(image.get_height()) / shrink.1;
+        if across * down > job.most_pixels as f64 {
+            return Err(TOO_THIN.to_owned());
+        }
+    }
     let image = to_srgb(app, image).and_then(|(image, wide)| {
         let image = paint(image, how, shrink, (angle, flop))?;
         to_output(image, wide)
@@ -422,6 +434,14 @@ fn paint(
     {
         image = frame(image, side_of(width), side_of(height), fit)?;
     }
+    if let Some(Resize {
+        width,
+        height,
+        fit: Fit::Fill,
+    }) = how.resize
+    {
+        image = crop(image, side_of(width), side_of(height))?;
+    }
     if premultiplied {
         image = ops::cast(&ops::unpremultiply(&image)?, depth)?;
     }
@@ -443,6 +463,19 @@ fn scale_of(image: &VipsImage) -> Vips<f64> {
     } else {
         1.0
     })
+}
+
+/// `smartcrop` to at most `width` by `height`, where libvips finds the most to look at.
+fn crop(image: VipsImage, width: i32, height: i32) -> Vips<VipsImage> {
+    let (own_width, own_height) = (image.get_width(), image.get_height());
+    if (own_width, own_height) == (width, height) {
+        return Ok(image);
+    }
+    // It looks at the picture before it cuts, and the decoder gives its rows only once.
+    let image = VipsImage::image_copy_memory(image)?;
+    let (width, height) = (width.min(own_width), height.min(own_height));
+    // `attention` is what libvips does unasked. ⛔ Not by its options: the bindings hand it two numbers where it writes the place it found.
+    ops::smartcrop(&image, width, height)
 }
 
 /// `embed` in the middle of `width` by `height`.

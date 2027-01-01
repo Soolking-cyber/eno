@@ -9,6 +9,7 @@ use axum::{Router, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
 use eno_db::{DbError, DbTime, sqlx};
 use eno_guard::{Limit, code, exports};
+use eno_session::admin::Account;
 use serde_json::json;
 
 use super::me::{Asked, DAY, Door, Refusal, conflict, no_store, one_row, plain};
@@ -26,14 +27,14 @@ const LIMIT: Limit = plain("classroom-photo", 10, DAY);
 
 pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/classroom/avatar/photo");
-    let post = door.profile(Some(&LIMIT), async |_: Asked| {
+    let post = door.account(Some(&LIMIT), async |_: Asked<Account>| {
         Err(conflict(code!("look_invalid")).into())
     });
-    let delete = door.profile(None, take_back);
+    let delete = door.account(None, take_back);
     Router::new().route(door.path, exports().post(post).delete(delete).done())
 }
 
-async fn take_back(asked: Asked) -> Result<Response, Refusal> {
+async fn take_back(asked: Asked<Account>) -> Result<Response, Refusal> {
     let (cx, me) = (asked.cx, asked.me.id);
     let teacher = require_teacher(&cx, me, Open::Any).await?;
     let tutor = match likeness_tutor(&cx.db, &teacher.id).await? {

@@ -8,6 +8,7 @@ use axum::{Router, http::StatusCode, response::Response};
 use eno_core::cx::Cx;
 use eno_db::{Db, DbError, sqlx};
 use eno_guard::{ApiError, code, exports};
+use eno_session::admin::Account;
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -26,9 +27,9 @@ use crate::{
 
 pub fn routes() -> Router<Cx> {
     let door = Door::new("/api/classroom/tutors/{id}");
-    let get = door.profile(None, read);
-    let put = door.profile(Some(&LIMIT), save);
-    let delete = door.profile(None, archive);
+    let get = door.account(None, read);
+    let put = door.account(Some(&LIMIT), save);
+    let delete = door.account(None, archive);
     let methods = exports().get(get).put(put).delete(delete);
     Router::new().route(door.path, methods.done())
 }
@@ -77,7 +78,7 @@ async fn students_of(db: &Db, id: &str) -> Result<i64, DbError> {
     Ok(count.bind(id).fetch_one(db).await?)
 }
 
-async fn read(mut asked: Asked) -> Result<Response, Refusal> {
+async fn read(mut asked: Asked<Account>) -> Result<Response, Refusal> {
     let id = asked.param().await;
     let (cx, me) = (asked.cx, asked.me.id);
     let db = &cx.db;
@@ -102,7 +103,7 @@ async fn read(mut asked: Asked) -> Result<Response, Refusal> {
     Ok(no_store(StatusCode::OK, answer))
 }
 
-async fn save(mut asked: Asked) -> Result<Response, Refusal> {
+async fn save(mut asked: Asked<Account>) -> Result<Response, Refusal> {
     let id = asked.param().await;
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Checked).await?;
     let db = asked.cx.db;
@@ -119,7 +120,7 @@ async fn save(mut asked: Asked) -> Result<Response, Refusal> {
 }
 
 /// ⛔ Whatever the switch of the classroom says: tidying up is always open.
-async fn archive(mut asked: Asked) -> Result<Response, Refusal> {
+async fn archive(mut asked: Asked<Account>) -> Result<Response, Refusal> {
     let id = asked.param().await;
     let teacher = require_teacher(&asked.cx, asked.me.id, Open::Any).await?;
     let id = id.ok_or(unknown())?;

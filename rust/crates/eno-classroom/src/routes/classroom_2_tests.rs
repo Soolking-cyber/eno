@@ -62,7 +62,7 @@ fn person(n: u64) -> String {
 fn bearer(sub: &str) -> String {
     let part = |value: Value| base64::encode_url(value.to_string().as_bytes());
     let head = part(json!({ "alg": "HS256" }));
-    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub }));
+    let claims = part(json!({ "exp": 4_102_444_800_u64, "sub": sub, "session_id": sub }));
     format!("Bearer {head}.{claims}.c2ln")
 }
 
@@ -514,6 +514,15 @@ impl Recording {
         let url = database();
         let site = Site::new(&url);
         let mut sql = PgConnection::connect(&url).await.unwrap();
+        // The row of an account is read for a session that is still on.
+        for n in 1..=5 {
+            let id = person(n);
+            let sign_in = format!(
+                "INSERT INTO auth.users (id) VALUES ('{id}') ON CONFLICT DO NOTHING;
+                 INSERT INTO auth.sessions (id, user_id) VALUES ('{id}', '{id}') ON CONFLICT DO NOTHING"
+            );
+            raw(&mut sql, sign_in).await;
+        }
         // The limits of the routes would count the cases.
         raw(&mut sql, "TRUNCATE rl_window".to_owned()).await;
         let mut wrong = Vec::new();

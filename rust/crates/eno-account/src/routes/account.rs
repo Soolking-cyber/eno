@@ -21,7 +21,7 @@ use eno_core::{
 };
 use eno_db::{BoxFuture, Db, DbError, DbTime};
 use eno_guard::{ClientIp, Json, bare_500, only_get};
-use eno_listings::serialize::{LISTING_COLUMNS, LISTING_FROM, ListingRow, serialize_listing};
+use eno_listings::serialize::{LISTING_FROM, ListingRow, RAIL_COLUMNS, serialize_listing};
 use eno_session::admin::{Caller, PhoneCredit, put_set_cookies};
 use eno_trust::trust::record_phone_verified;
 use serde::Serialize;
@@ -123,7 +123,7 @@ pub fn routes() -> Router<Cx> {
 }
 
 async fn account_of(db: &Db, caller: &Caller) -> Result<Option<Account>, Error> {
-    let Some(profile) = caller.profile().await? else {
+    let Some(profile) = caller.account().await? else {
         return Ok(None);
     };
     let seller: Option<Shop> =
@@ -151,7 +151,7 @@ async fn account_of(db: &Db, caller: &Caller) -> Result<Option<Account>, Error> 
 /// Every listing but the removed ones, sold, hidden and held ones too, the newest first. One whose pictures are no list fails them all.
 async fn listings_of(db: &Db, seller: &str) -> Result<Vec<SerializedListing>, Error> {
     let mut query = QueryBuilder::new(format!(
-        r#"SELECT {LISTING_COLUMNS} FROM {LISTING_FROM} WHERE l."sellerId" = "#
+        r#"SELECT {RAIL_COLUMNS} FROM {LISTING_FROM} WHERE l."sellerId" = "#
     ));
     query.push_bind(seller).push(" AND l.status <> ");
     query.push_bind(LISTING_REMOVED);
@@ -172,4 +172,4 @@ async fn listings_of(db: &Db, seller: &str) -> Result<Vec<SerializedListing>, Er
 
 #[cfg(test)]
 #[path = "account_tests.rs"]
-pub(super) mod tests;
+pub(crate) mod tests;

@@ -1,0 +1,50 @@
+# What POST /api/profile/account-type needs beyond grants.toml.
+#
+# ⛔ Prepared, not in force: nothing reads this file but the tests. These rights go into grants.toml with the change that switches the group on, after
+# the owner's yes. A table that is there already gets the columns of both; of a command that is widened here the condition there is dropped, or
+# replaced by the one here. role.mjs gives each command its policy, so no right hides rows.
+
+functions = [
+]
+
+# Read by every answer; then the visit is noted, and the credit for a phone confirmed later, which moves the score of the shop too.
+[tables.Profile]
+select = ["id", "email", "displayName", "avatarUrl", "avatarColor", "phone", "locale", "accountType", "businessName", "trustScore", "trustTier", "positiveInteractions", "falseReportStrikes", "reportCooldownUntil", "enforcementState", "enforcementUntil", "goodStandingSince", "dailyReminderOptIn", "availabilitySkips", "weeklyDigestOptIn", "unsubscribeToken", "attrSource", "attrMedium", "attrCampaign", "attrReferrer", "attrLandingAt", "tosAcceptedAt", "tosVersion", "lastSeenAt", "createdAt", "updatedAt", "verificationStatus", "verificationTier", "verificationMethod", "verifiedAt", "documentExpiresAt", "complianceFlag", "complianceFlaggedAt", "sellingIntentAt", "verificationPromptCount", "lastVerificationPromptAt", "verificationNudgeOptOut"]
+update = ["lastSeenAt", "goodStandingSince", "trustScore", "trustTier", "updatedAt", "displayName", "phone", "accountType", "businessName", "tosAcceptedAt", "tosVersion", "attrSource", "attrMedium", "attrCampaign", "attrReferrer", "attrLandingAt"]
+
+[tables.TrustEvent]
+select = ["id", "subjectProfileId", "type", "delta", "reason", "actorId", "reportId", "createdAt"]
+insert = ["id", "subjectProfileId", "type", "delta", "reason", "actorId", "reportId", "createdAt"]
+
+# A new shop, or a guest's with the confirmed number.
+[tables.Seller]
+select = ["id", "name", "ownerId", "phone", "legalName", "legalAddress", "idNumber", "avatarUrl", "trustScore", "trustTier", "responseRate", "responseMetricAt"]
+insert = ["id", "name", "ownerId", "phone", "legalName", "legalAddress", "idNumber", "identityUpdatedAt", "responseRate", "trustScore", "trustTier", "memberSince"]
+update = ["name", "ownerId", "claimedAt", "phone", "legalName", "legalAddress", "idNumber", "identityUpdatedAt", "trustScore", "trustTier"]
+
+[tables.Handle]
+select = ["handle", "profileId", "sellerId"]
+insert = ["handle", "profileId", "sellerId", "createdAt"]
+update = ["profileId", "sellerId"]
+delete = true
+
+# Those of a claimed shop are held while the account may not publish.
+[tables.Listing]
+select = ["id", "sellerId", "status", "verified", "sellerTrustScore", "identityHold"]
+update = ["verified", "identityHold", "updatedAt", "sellerTrustScore", "rankScore"]
+
+[tables.identity_verifications]
+select = ["id", "profileId", "tier", "method", "status", "submittedAt", "decidedAt", "documentExpiresAt", "assuranceLevel"]
+
+# A business that becomes a person loses its keys and webhooks.
+[tables.ApiKey]
+select = ["sellerId", "revokedAt"]
+update = ["revokedAt"]
+
+[tables.WebhookEndpoint]
+select = ["sellerId", "enabled"]
+update = ["enabled"]
+
+# The rank of a listing asks when its teacher was last here.
+[tables.Message]
+select = ["senderProfileId", "createdAt"]

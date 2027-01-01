@@ -56,6 +56,7 @@ scripts/rust-login-threads.sql
 scripts/rust-login-partner-keys.sql
 scripts/rust-login-sign-in-helpers.sql
 scripts/rust-login-sign-in.sql
+scripts/rust-login-account.sql
 scripts/rust-login-ads.sql
 scripts/rust-login-checkout.sql
 scripts/site-member-count.sql
@@ -72,4 +73,5 @@ scripts/rust-login-timers-2.sql
 scripts/rust-login-timers-3.sql
 scripts/rust-files-role.sql
 scripts/rust-private-files-role.sql
+scripts/rust-identity-files-role.sql
 scripts/rls-guard.sql
