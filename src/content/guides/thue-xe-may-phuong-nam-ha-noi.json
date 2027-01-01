@@ -1,0 +1,634 @@
+{
+  "slug": "thue-xe-may-phuong-nam-ha-noi",
+  "title": "Thuê xe máy Hà Nội Phuong Nam Motobike: giá, trả xe khác nơi",
+  "description": "Phuong Nam Motobike ở phố cổ Hà Nội: giá thuê 25 xe theo ngày, tuần, tháng, tiền cọc, phí trả xe một chiều và bằng lái cần có cho từng phân khối.",
+  "h1": "Phuong Nam Motobike ở phố cổ Hà Nội: xe cho thuê, giá thuê và trả xe một chiều",
+  "eyebrow": "Thuê xe máy",
+  "intro": "Thuê xe máy Hà Nội ở Phuong Nam Motobike, bạn có 25 xe máy và xe tay ga từ 50 đến 500 cc để chọn, tại Hoàn Kiếm, khu phố cổ. Xe nào cũng có giá thuê ngày và 14 xe có ghi phí trả xe một chiều, theo các tin đăng của tiệm trên eno.vn, xem ngày 30 tháng 12 năm 2026. Bảy tin đăng ghi hai giá ngày khác nhau và chín tin không ghi số tiền cọc, nên hãy chốt cả hai khoản qua chat trước khi đi.",
+  "keyPoints": [
+    "Giá ngày chính từ {{vnd:260000}} cho xe 50 đến 110 cc tới {{vnd:1690000}} cho Honda CB500X đời 2023, theo [tin đăng của tiệm trên eno.vn](/phuong-nam-motobike) ngày 30 tháng 12 năm 2026.",
+    "**Bảy xe ghi hai giá ngày.** Hãy hỏi giá nào áp dụng cho những ngày bạn thuê.",
+    "Trả xe ở Đà Nẵng, miền Nam hoặc Hà Giang phải trả thêm {{vnd:1300000-2600000}}, và chỉ 14 trong số 25 tin đăng có ghi khoản này.",
+    "Xe trên 125 cc cần bằng lái hạng A, xe đến 125 cc cần hạng A1, theo [Điều 57 luật trật tự, an toàn giao thông đường bộ](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). Vì vậy mọi xe cào cào 150 cc đều thuộc hạng A.",
+    "Tiền cọc được ghi từ {{vnd:7790000}} đến {{vnd:38960000}}. Hãy đề nghị cọc tiền mặt và giữ lại hộ chiếu."
+  ],
+  "sections": [
+    {
+      "id": "where-is-phuong-nam-motobike-in-hanoi",
+      "title": "Phuong Nam Motobike ở đâu tại Hà Nội?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phuong Nam Motobike là tiệm cho thuê xe máy tại 70 Hàng Gà, Hoàn Kiếm, trong khu phố cổ Hà Nội, theo [website của tiệm](https://phuongnammotobike.com/), xem ngày 30 tháng 12 năm 2026. Tiệm cũng là đối tác chính thức của eno.vn, bạn có thể xem xe và nhắn tin cho tiệm tại [gian hàng trên eno.vn](/phuong-nam-motobike)."
+        },
+        {
+          "type": "p",
+          "text": "Cả tin đăng lẫn những trang chúng tôi đã đọc trên website của tiệm đều không ghi giờ mở cửa. Hãy hẹn giờ nhận xe qua chat, và hẹn cả giờ trả xe nếu bạn còn phải kịp tàu hoặc chuyến bay."
+        }
+      ]
+    },
+    {
+      "id": "phuong-nam-motobike-prices",
+      "title": "Giá thuê xe theo ngày, tuần và tháng là bao nhiêu?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phần lớn xe đến 125 cc có giá {{vnd:260000-340000}} một ngày, xe 150 đến 190 cc giá {{vnd:520000-910000}}, còn xe 250 đến 500 cc giá {{vnd:1170000-1690000}}. Ngoại lệ là Yamaha PG-1 115 cc, giá {{vnd:520000}}. Đây là giá ngày chính trên [tin đăng của tiệm trên eno.vn](/phuong-nam-motobike) ngày 30 tháng 12 năm 2026."
+        },
+        {
+          "type": "p",
+          "text": "Giá tuần và giá tháng là giá **mỗi ngày** khi thuê với thời hạn đó, trừ khi bảng ghi \"tổng cộng\". Tiệm định giá bằng đô la Mỹ và tin đăng quy đổi theo tỷ giá ngày 29 tháng 12 năm 2026, nên số tiền đồng chỉ là con số xấp xỉ."
+        },
+        {
+          "type": "table",
+          "caption": "Xe đến 125 cc: giá trên tin đăng của Phuong Nam Motobike tại eno.vn, xem ngày 30 tháng 12 năm 2026",
+          "headers": [
+            "Xe",
+            "Một ngày",
+            "Thuê tuần, mỗi ngày",
+            "Thuê tháng, mỗi ngày",
+            "Tiền cọc"
+          ],
+          "rows": [
+            [
+              "Xe tay ga 50 cc (số tự động)",
+              "{{vnd:260000}}",
+              "Không ghi",
+              "Không ghi",
+              "Hỏi tiệm"
+            ],
+            [
+              "Honda Vision 110 (số tự động)",
+              "{{vnd:260000}}",
+              "Không ghi",
+              "Không ghi",
+              "Hỏi tiệm"
+            ],
+            [
+              "Honda Lead 110 (số tự động)",
+              "{{vnd:260000}} hoặc {{vnd:160000}}",
+              "Không ghi",
+              "Không ghi",
+              "Hỏi tiệm"
+            ],
+            [
+              "Honda Wave 100",
+              "{{vnd:260000}}",
+              "Không ghi",
+              "{{vnd:4940000}} tổng cộng",
+              "{{vnd:7790000}}"
+            ],
+            [
+              "Honda Wave 110 (2017)",
+              "{{vnd:260000}} hoặc {{vnd:210000}}",
+              "Không ghi",
+              "Không ghi",
+              "{{vnd:10390000}}"
+            ],
+            [
+              "Honda Wave 110 (2019)",
+              "{{vnd:260000}}",
+              "Không ghi",
+              "{{vnd:5710000}} tổng cộng",
+              "{{vnd:7790000}}"
+            ],
+            [
+              "Yamaha Jupiter 110",
+              "{{vnd:260000}}",
+              "{{vnd:210000}}",
+              "{{vnd:160000}}",
+              "{{vnd:10390000}}"
+            ],
+            [
+              "Honda Wave RSX FI 110 (2018)",
+              "{{vnd:290000}}",
+              "Không ghi",
+              "{{vnd:5190000}} tổng cộng",
+              "{{vnd:10390000}}"
+            ],
+            [
+              "Honda Blade 110",
+              "{{vnd:290000}}",
+              "{{vnd:230000}}",
+              "{{vnd:180000}}",
+              "{{vnd:10390000}}"
+            ],
+            [
+              "Honda Future 125",
+              "{{vnd:290000}}",
+              "{{vnd:230000}}",
+              "{{vnd:180000}}",
+              "{{vnd:10390000}}"
+            ],
+            [
+              "Yamaha Sirius FI 115 (2019)",
+              "{{vnd:290000}}",
+              "Không ghi",
+              "Không ghi",
+              "Hỏi tiệm"
+            ],
+            [
+              "Honda Lead 125 (số tự động)",
+              "{{vnd:310000}}",
+              "{{vnd:290000}}",
+              "{{vnd:230000}}",
+              "{{vnd:20780000}}"
+            ],
+            [
+              "Yamaha FreeGo S 125 ABS (số tự động)",
+              "{{vnd:340000}}",
+              "{{vnd:310000}}",
+              "{{vnd:260000}}",
+              "{{vnd:20780000}}"
+            ],
+            [
+              "Yamaha PG-1 (115 cc)",
+              "{{vnd:520000}} hoặc {{vnd:390000}}",
+              "Không ghi",
+              "Không ghi",
+              "{{vnd:20780000}}"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Xe từ 150 đến 500 cc: giá trên tin đăng của Phuong Nam Motobike tại eno.vn, xem ngày 30 tháng 12 năm 2026",
+          "headers": [
+            "Xe",
+            "Một ngày",
+            "Thuê tuần, mỗi ngày",
+            "Thuê tháng, mỗi ngày",
+            "Tiền cọc"
+          ],
+          "rows": [
+            [
+              "Yamaha NVX 155 (số tự động)",
+              "{{vnd:520000}}",
+              "Không ghi",
+              "Không ghi",
+              "Hỏi tiệm"
+            ],
+            [
+              "Honda XR150 (2022)",
+              "{{vnd:650000}}",
+              "{{vnd:520000}}",
+              "{{vnd:520000}}",
+              "Hỏi tiệm"
+            ],
+            [
+              "Honda XR190L",
+              "{{vnd:700000}}",
+              "{{vnd:650000}}",
+              "{{vnd:650000}}",
+              "{{vnd:25970000}}"
+            ],
+            [
+              "Honda CB150X",
+              "{{vnd:910000}} hoặc {{vnd:750000}}",
+              "Không ghi",
+              "Không ghi",
+              "Hỏi tiệm"
+            ],
+            [
+              "Yamaha WR155R (2023)",
+              "{{vnd:910000}}",
+              "{{vnd:780000}}",
+              "{{vnd:730000}}",
+              "{{vnd:25970000}}"
+            ],
+            [
+              "Yamaha XMAX 300 (số tự động)",
+              "{{vnd:1170000}}",
+              "{{vnd:1040000}}",
+              "{{vnd:780000}}",
+              "Hỏi tiệm"
+            ],
+            [
+              "Honda CRF 250",
+              "{{vnd:1560000}} hoặc {{vnd:1430000}}",
+              "Không ghi",
+              "Không ghi",
+              "{{vnd:25970000}}"
+            ],
+            [
+              "Honda CRF 300L",
+              "{{vnd:1560000}}",
+              "{{vnd:1430000}}",
+              "{{vnd:1170000}}",
+              "Hỏi tiệm"
+            ],
+            [
+              "Honda CB500X (2021)",
+              "{{vnd:1560000}} hoặc {{vnd:1430000}}",
+              "Không ghi",
+              "Không ghi",
+              "{{vnd:25970000}}"
+            ],
+            [
+              "Honda NX500",
+              "{{vnd:1560000}}",
+              "{{vnd:1430000}}",
+              "{{vnd:1140000}}",
+              "{{vnd:38960000}}"
+            ],
+            [
+              "Honda CB500X (2023)",
+              "{{vnd:1690000}} hoặc {{vnd:1430000}}",
+              "Không ghi",
+              "Không ghi",
+              "{{vnd:38960000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Vì sao một số xe ghi hai giá ngày?"
+        },
+        {
+          "type": "p",
+          "text": "Tin đăng không giải thích. Tin chỉ ghi rằng bạn cần hỏi giá nào áp dụng cho những ngày mình thuê. Điều này áp dụng với Honda Lead 110, Wave 110 (2017), CB150X, CRF 250, cả hai mẫu CB500X và Yamaha PG-1. Hãy lấy giá ngày, số ngày thuê và tổng tiền trong cùng một tin nhắn."
+        },
+        {
+          "type": "h3",
+          "text": "Thuê theo tháng thì xe nào rẻ nhất?"
+        },
+        {
+          "type": "p",
+          "text": "Theo giá được ghi, đó là Yamaha Jupiter: 30 ngày theo mức giá tháng là {{vnd:4800000}}, thấp hơn một chút so với Honda Wave 100 giá {{vnd:4940000}} tổng cộng. Nếu cần xe số tự động, 30 ngày với Honda Lead 125 là {{vnd:6900000}}."
+        }
+      ]
+    },
+    {
+      "id": "what-is-included",
+      "title": "Xe nào kèm mũ bảo hiểm, áo mưa, baga và cứu hộ dọc đường?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Trong 25 tin đăng, mười tin ghi bộ đồ đi kèm đầy đủ, bảy tin ghi bộ rút gọn hơn và tám tin không ghi gì. Sự khác biệt này không đi theo giá: Honda XR150 và Yamaha NVX 155 nằm trong số xe không có danh sách."
+        },
+        {
+          "type": "table",
+          "caption": "Những món đi kèm theo từng nhóm tin đăng, xem ngày 30 tháng 12 năm 2026",
+          "headers": [
+            "Đồ đi kèm được ghi",
+            "Xe"
+          ],
+          "rows": [
+            [
+              "**Đầy đủ:** hai mũ bảo hiểm, áo mưa, giá đỡ điện thoại, baga kèm dây ràng, dụng cụ cơ bản, khóa, bản đồ, cứu hộ dọc đường, bảo dưỡng và bảo trì",
+              "Yamaha FreeGo S 125, WR155R và XMAX 300; Honda CB150X, XR190L, CRF 250, CRF 300L, NX500, CB500X (2021 và 2023)"
+            ],
+            [
+              "**Rút gọn:** một mũ bảo hiểm, khóa, giá đỡ điện thoại, baga, bản đồ và một buổi hướng dẫn lái nếu bạn cần. Không nhắc đến áo mưa hay cứu hộ dọc đường",
+              "Honda Wave 100, Wave 110 (2017 và 2019), Wave RSX FI, Blade 110 và Future 125; Yamaha Jupiter"
+            ],
+            [
+              "**Không ghi gì:** hãy hỏi từng món",
+              "Xe tay ga 50 cc; Honda Vision 110, Lead 110, Lead 125 và XR150; Yamaha Sirius FI, PG-1 và NVX 155"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-way-returns",
+      "title": "Có trả xe được ở Đà Nẵng, miền Nam hoặc Hà Giang không?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Được, với 14 xe có ghi phí trả xe một chiều trong tin đăng. Phí này trả thêm ngoài tiền thuê và tùy theo cả loại xe lẫn nơi trả."
+        },
+        {
+          "type": "table",
+          "caption": "Phí một chiều cộng thêm vào tiền thuê, theo tin đăng của tiệm trên eno.vn, xem ngày 30 tháng 12 năm 2026",
+          "headers": [
+            "Xe",
+            "Đà Nẵng",
+            "Miền Nam",
+            "Hà Giang"
+          ],
+          "rows": [
+            [
+              "Honda Lead 125",
+              "{{vnd:1510000}}",
+              "{{vnd:1510000}}",
+              "{{vnd:1300000}}"
+            ],
+            [
+              "Yamaha FreeGo S 125",
+              "{{vnd:1820000}}",
+              "{{vnd:1820000}}",
+              "{{vnd:1950000}}"
+            ],
+            [
+              "Honda Blade 110, Honda Future 125, Yamaha Jupiter",
+              "{{vnd:2080000}}",
+              "{{vnd:1510000}}",
+              "{{vnd:1770000}}"
+            ],
+            [
+              "Honda XR150",
+              "{{vnd:2080000}}",
+              "{{vnd:2080000}}",
+              "{{vnd:1690000}}"
+            ],
+            [
+              "Yamaha WR155R, Honda CRF 300L",
+              "{{vnd:2600000}}",
+              "{{vnd:2080000}}",
+              "{{vnd:2210000}}"
+            ],
+            [
+              "Honda CB150X, XR190L, NX500, CB500X (2021 và 2023), Yamaha XMAX 300",
+              "{{vnd:2470000}}",
+              "{{vnd:2600000}}",
+              "{{vnd:1950000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ví dụ, thuê XR150 bảy ngày theo giá tuần là {{vnd:3640000}}. Nếu trả xe ở Đà Nẵng, tổng tiền là {{vnd:5720000}}, chưa tính các khoản phát sinh."
+        },
+        {
+          "type": "p",
+          "text": "Với năm trong số các xe này, phí trả ở Đà Nẵng cao hơn ở miền Nam, dù Đà Nẵng gần Hà Nội hơn. Tin đăng không nêu thành phố hay địa chỉ cụ thể cho \"miền Nam\", nên hãy hỏi rõ bạn giao xe ở đâu, ai kiểm tra xe và tiền cọc được hoàn lại bằng cách nào."
+        }
+      ]
+    },
+    {
+      "id": "licence-by-engine-size",
+      "title": "Mỗi phân khối cần bằng lái hạng nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xe đến 125 cc cần hạng A1 và xe trên 125 cc cần hạng A, theo [Điều 57 Luật 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). Giấy phép lái xe quốc tế được chấp nhận nếu do một nước thành viên Công ước Viên 1968 cấp. Giấy phép phải bao gồm loại xe đó, và bạn phải mang theo bằng lái do nước mình cấp."
+        },
+        {
+          "type": "table",
+          "caption": "Bằng lái, độ tuổi tối thiểu và mức phạt theo phân khối, theo Luật 36/2024/QH15 và Nghị định 168/2024/NĐ-CP, xem ngày 30 tháng 12 năm 2026",
+          "headers": [
+            "Động cơ",
+            "Bằng lái",
+            "Tuổi tối thiểu",
+            "Mức phạt khi lái không có bằng"
+          ],
+          "rows": [
+            [
+              "Đến 50 cc, vận tốc thiết kế từ 50 km/h trở xuống",
+              "Không cần",
+              "16 ([Điều 59](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59))",
+              "Không áp dụng"
+            ],
+            [
+              "Đến 125 cc",
+              "A1",
+              "18 ([Điều 59](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59))",
+              "{{vnd:2000000-4000000}} ([Nghị định 168, Điều 18](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm))"
+            ],
+            [
+              "Trên 125 cc",
+              "A",
+              "18 ([Điều 59](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59))",
+              "{{vnd:6000000-8000000}} ([Nghị định 168, Điều 18](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm))"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Xe tay ga 50 cc có cần bằng lái không?"
+        },
+        {
+          "type": "p",
+          "text": "Không, nếu về mặt pháp lý đó là xe gắn máy. [Điều 34](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-34) định nghĩa đây là xe có động cơ không quá 50 cc và vận tốc thiết kế không quá 50 km/h. [Điều 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) vẫn yêu cầu bạn phải hiểu quy tắc giao thông và điều khiển được xe. Tin đăng chỉ ghi là cần hỏi, nên hãy hỏi xe được đăng ký theo loại nào."
+        },
+        {
+          "type": "p",
+          "text": "Về các quy định rộng hơn, xem [bằng lái xe máy cho người nước ngoài](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) và [giấy phép lái xe quốc tế tại Việt Nam](/huong-dan/bang-lai-xe-quoc-te-lai-xe-o-viet-nam)."
+        }
+      ]
+    },
+    {
+      "id": "which-bike-to-choose",
+      "title": "Xe nào hợp đi phố, chạy cung Hà Giang hoặc chở hai người?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Gợi ý của chúng tôi là xe tay ga 110 đến 125 cc để đi trong Hà Nội, xe cào cào 150 đến 190 cc cho cung Hà Giang, và xe có ghi kèm hai mũ bảo hiểm nếu đi hai người. Hãy bắt đầu từ hạng bằng bạn đang có, vì bằng lái loại bỏ nhiều xe hơn là giá thuê."
+        },
+        {
+          "type": "table",
+          "caption": "Gợi ý của chúng tôi, dựa trên tin đăng của tiệm xem ngày 30 tháng 12 năm 2026",
+          "headers": [
+            "Nhu cầu",
+            "Xe nên hỏi",
+            "Bằng lái",
+            "Điểm cần lưu ý"
+          ],
+          "rows": [
+            [
+              "Đi trong phố",
+              "Honda Vision 110 hoặc Lead 125",
+              "A1",
+              "Cả hai tin đăng đều không ghi có kèm mũ bảo hiểm"
+            ],
+            [
+              "Cung Hà Giang, đã quen lái côn tay",
+              "Honda XR150 hoặc XR190L",
+              "A",
+              "XR150 rẻ hơn, nhưng chỉ tin đăng XR190L ghi có mũ bảo hiểm và cứu hộ dọc đường"
+            ],
+            [
+              "Cung Hà Giang, với bằng A1",
+              "Honda Future 125 hoặc Blade 110",
+              "A1",
+              "Xe số không có tay côn, công suất thấp so với đường dốc, và không nhắc đến cứu hộ dọc đường"
+            ],
+            [
+              "Hai người, đi trong và quanh Hà Nội",
+              "Yamaha FreeGo S 125",
+              "A1",
+              "Xe duy nhất đến 125 cc có ghi kèm hai mũ bảo hiểm"
+            ],
+            [
+              "Hai người, đi đường dài",
+              "Honda NX500 hoặc CB500X",
+              "A",
+              "Tiền cọc cao nhất, lên đến {{vnd:38960000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Có nên chạy xe từ Hà Nội lên cung Hà Giang không?"
+        },
+        {
+          "type": "p",
+          "text": "Chỉ nên nếu bạn muốn đi thêm quãng đường. Riêng cung Hà Giang đã dài khoảng 350 km và phần lớn người chạy mất ba hoặc bốn ngày, theo [trang du lịch vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide), xem vào tháng 12 năm 2026. Tour ba ngày từ Hà Nội của chính tiệm có tổng quãng đường khoảng 900 km."
+        },
+        {
+          "type": "p",
+          "text": "Cũng theo trang này, việc tự lái chỉ phù hợp với người đã có kinh nghiệm chạy đường núi hoặc địa hình. Trang cảnh báo về sỏi rời, sương mù dày và đá lở, chủ yếu từ tháng 5 đến tháng 9. Trả xe ở Hà Giang giúp bạn khỏi phải chạy về Hà Nội. Xem [cẩm nang cung Hà Giang](/huong-dan/kinh-nghiem-di-ha-giang-loop-cung-duong-gia-tour-bang-lai) để biết đường đi."
+        }
+      ]
+    },
+    {
+      "id": "deposit-insurance-and-papers",
+      "title": "Cần chốt những gì trước khi đặt cọc?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hãy chốt bằng văn bản về tiền cọc, khoản bảo vệ khi xe hư hỏng và giấy tờ xe, vì tin đăng còn thiếu thông tin ở cả ba điểm. Chín tin không ghi số tiền cọc và không tin nào chúng tôi đọc giải thích về bảo hiểm."
+        },
+        {
+          "type": "p",
+          "text": "Website riêng của tiệm cho biết thêm hai chi tiết. [Trang chủ](https://phuongnammotobike.com/) ghi tiền cọc của một số xe là hộ chiếu hoặc tiền mặt. **Hãy chọn tiền mặt và giữ lại hộ chiếu**, đồng thời lấy biên nhận ghi rõ số tiền và điều kiện hoàn cọc."
+        },
+        {
+          "type": "p",
+          "text": "[Trang về Yamaha XMAX 300 của tiệm](https://phuongnammotobike.com/yamaha-xmax-300cc) ghi gói bảo vệ hư hỏng tùy chọn giá US$5 đến US$15 một ngày, tùy phân khối. Trang đó cũng ghi hai mức cọc tiền mặt khác nhau cho cùng một xe. Hãy hỏi gói này chi trả những gì, không chi trả những gì và có áp dụng cho xe của bạn không."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Xác nhận giá qua chat",
+              "text": "Gửi ngày thuê và tên xe. Hỏi giá ngày, tổng tiền, tiền cọc và phí trả xe một chiều nếu có."
+            },
+            {
+              "title": "Yêu cầu giấy tờ xe",
+              "text": "Bạn phải mang theo giấy đăng ký xe, hoặc bản sao chứng thực, và giấy chứng nhận bảo hiểm trách nhiệm dân sự bắt buộc của xe, theo [Điều 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56). Đối chiếu giấy đăng ký với biển số và số khung."
+            },
+            {
+              "title": "Kiểm tra và quay video xe",
+              "text": "Thử phanh, đèn, còi và kiểm tra lốp. Quay lại mọi vết xước khi có người của tiệm ở đó."
+            },
+            {
+              "title": "Đặt cọc sau cùng",
+              "text": "Trả tiền tại tiệm, sau khi đã kiểm tra xe và có biên nhận. Đừng bao giờ đặt cọc qua đường link."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Kiểm tra cả bảo hiểm du lịch của bạn",
+          "text": "Hãy hỏi công ty bảo hiểm của bạn xem họ có chi trả khi bạn lái xe phân khối này không và yêu cầu bằng lái nào. Giấy chứng nhận bảo hiểm bắt buộc đi kèm xe bảo hiểm trách nhiệm của chủ xe đối với người khác, không bảo hiểm thương tích của chính bạn."
+        }
+      ]
+    },
+    {
+      "id": "tours-and-other-options",
+      "title": "Phuong Nam Motobike có tổ chức tour không, khi nào nên chọn tiệm khác?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Tiệm có đăng một số tour xe máy; trước khi đặt, hãy hỏi giấy phép tổ chức tour và chính xác tour bao gồm những gì."
+        },
+        {
+          "type": "p",
+          "text": "Hãy tìm nơi khác nếu bạn muốn thuê xe máy điện, hoặc muốn xem giờ mở cửa và đầy đủ điều khoản được công bố trước khi đến. [Bài về HIMOTO](/huong-dan/thue-xe-may-himoto-ha-noi) giới thiệu một tiệm ở Hà Nội có các mẫu xe điện, còn bài [thuê xe máy ở Hà Nội](/huong-dan/thue-xe-may-o-to-tu-lai-ha-noi) nêu giá và tiền cọc tại Rentabike, Tigit và những nơi khác."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "Những gì bài này không đề cập",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Xe nào còn trống vào ngày bạn cần: hãy hỏi [tiệm trên eno.vn](/phuong-nam-motobike).",
+            "Tình trạng xe hay chất lượng dịch vụ: chúng tôi đọc tin đăng và website của tiệm, chứ chưa thuê xe ở đó.",
+            "Mua xe thay vì thuê: xem bài [mua xe máy cũ ở Việt Nam](/huong-dan/mua-xe-may-cu-o-dau)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Phuong Nam Motobike ở Hà Nội có xe tay ga số tự động không?",
+      "a": "Có. Bảy trong số 25 xe cho thuê là xe số tự động: một xe tay ga 50 cc, Honda Vision 110, Lead 110 và Lead 125, cùng Yamaha FreeGo S 125, NVX 155 và XMAX 300. NVX và XMAX trên 125 cc nên cần bằng lái hạng A."
+    },
+    {
+      "q": "Dùng giấy phép lái xe quốc tế của Mỹ, Canada hay Úc có lái được ở Hà Nội không?",
+      "a": "Chỉ riêng giấy phép đó thì không được. Luật Việt Nam chấp nhận giấy phép quốc tế do các nước thành viên Công ước Viên 1968 cấp. Danh sách của Liên Hợp Quốc, xem ngày 30 tháng 12 năm 2026, không có Mỹ, Canada, Úc hay New Zealand. Vương quốc Anh, Pháp và Đức có trong danh sách."
+    },
+    {
+      "q": "Tôi có cần biết đi xe côn tay không?",
+      "a": "Phần lớn xe phân khối nhỏ thì không cần. Xe tay ga là số tự động, còn Honda Wave, Blade, Future và Yamaha Jupiter, Sirius, PG-1 là xe số bán tự động, có sang số nhưng không có tay côn. Các mẫu Honda XR, CRF, CB, NX và Yamaha WR155R dùng côn tay."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Phuong Nam Motobike: Hanoi motorbike rental",
+      "publisher": "Phuong Nam Motobike",
+      "url": "https://phuongnammotobike.com/"
+    },
+    {
+      "title": "Yamaha XMAX 300cc rental",
+      "publisher": "Phuong Nam Motobike",
+      "url": "https://phuongnammotobike.com/yamaha-xmax-300cc"
+    },
+    {
+      "title": "Law 36/2024/QH15 on Road Traffic Order and Safety, Article 57: driving licences",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Law 36/2024/QH15, Article 56: conditions for drivers",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56"
+    },
+    {
+      "title": "Law 36/2024/QH15, Article 59: age of drivers",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59"
+    },
+    {
+      "title": "Law 36/2024/QH15, Article 34: types of road vehicle",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-34"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP on road traffic penalties, full text",
+      "publisher": "Government of Vietnam (xaydungchinhsach.chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Convention on Road Traffic, Vienna, 8 November 1968: status",
+      "publisher": "United Nations Treaty Collection",
+      "url": "https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en"
+    },
+    {
+      "title": "Ha Giang Loop: the honest 2026 guide",
+      "publisher": "vietnamtourism.com",
+      "url": "https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "hanoi-vs-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-30",
+  "images": {
+    "hero": {
+      "id": "72d27844e0755578e97daa0abf7d6a304fb0e4061dfa6853ab1079364c62f41f",
+      "w": 1672,
+      "h": 941,
+      "alt": "Xe tay ga và mô tô xếp dọc một con phố Hà Nội được vẽ cách điệu, phía trước là mũ bảo hiểm và túi du lịch.",
+      "caption": "Các lựa chọn thuê xe máy ở Hà Nội."
+    },
+    "figures": [
+      {
+        "id": "7c20813fdc4c0b1c05d69a0b57534e02fe8b99d4f8dd6526b7c9477f25b3cfca",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-bike-to-choose",
+        "alt": "Ba chiếc xe vẽ cách điệu bên cạnh nhà cửa thành phố, núi non và một đôi mũ bảo hiểm cùng hành lý.",
+        "caption": "Chọn xe để đi phố, chạy đường núi hoặc chở hai người."
+      }
+    ]
+  }
+}

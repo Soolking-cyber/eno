@@ -48,7 +48,7 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'hieu-truong-phai-biet-tieng-anh-thong-tu-94', lang: 'vi', published: '2026-11-18', updated: '2026-12-03', released: '2026-11-18', reviewed: '2026-12-03', reviewedDigest: 'f6accf755460944b', pair: 'vietnam-school-leaders-english-requirements' },
   { slug: 'saigonmoving', lang: 'en', published: '2026-11-18', updated: '2026-12-07', released: '2026-11-18', reviewed: '2026-12-07', reviewedDigest: '8e9999149bb81dd8', pair: 'dich-vu-chuyen-nha-tron-goi-tphcm' },
   { slug: 'tuyen-giao-vien-nuoc-ngoai', lang: 'vi', published: '2026-11-18', updated: '2026-12-25', released: '2026-11-18', reviewed: '2026-12-25', reviewedDigest: 'e5cfbd0c0ca50a49', pair: 'hiring-foreign-teachers-work-permit-costs-vietnam' },
-  { slug: 'vietnam-school-leaders-english-requirements', lang: 'en', published: '2026-11-18', updated: '2026-12-03', released: '2026-11-18', reviewed: '2026-12-03', reviewedDigest: '879ad5fb7620b374', pair: 'hieu-truong-phai-biet-tieng-anh-thong-tu-94' },
+  { slug: 'vietnam-school-leaders-english-requirements', lang: 'en', published: '2026-11-18', updated: '2026-12-31', released: '2026-11-18', reviewed: '2026-12-31', reviewedDigest: '3b98c6c76bd4103b', pair: 'hieu-truong-phai-biet-tieng-anh-thong-tu-94' },
   { slug: 'mua-iphone-o-viet-nam-co-re-hon-khong', lang: 'vi', published: '2026-11-19', updated: '2026-12-02', released: '2026-11-19', reviewed: '2026-12-02', reviewedDigest: '6450a0fcb12abffb', pair: 'iphone-price-in-vietnam-vs-abroad' },
   { slug: 'rent-your-apartment-to-foreigners-ho-chi-minh-city', lang: 'en', published: '2026-11-19', updated: '2026-12-03', released: '2026-11-19', reviewed: '2026-12-03', reviewedDigest: '37e0c262d222a994', pair: 'cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm' },
   { slug: 'apartment-for-rent-in-tay-ho', lang: 'en', published: '2026-11-19', updated: '2026-12-04', released: '2026-11-19', reviewed: '2026-12-04', reviewedDigest: 'f6e579831cd16a49', pair: 'thue-can-ho-tay-ho' },
@@ -519,6 +519,10 @@ export const GUIDES: readonly GuideEntry[] = [
   { slug: 'can-ho-chung-cu-moi-ban-giao-cho-thue', lang: 'vi', published: '2026-12-30', reviewed: '2026-12-30', reviewedDigest: 'd66281ad406531b1', pair: 'brand-new-apartments-near-me-now' },
   { slug: 'f966-samsung', lang: 'en', published: '2026-12-31', reviewed: '2026-12-31', reviewedDigest: '824e2f00ecd837ae', pair: 'f966-samsung-la-may-gi' },
   { slug: 'f966-samsung-la-may-gi', lang: 'vi', published: '2026-12-31', reviewed: '2026-12-31', reviewedDigest: '836cde457edb80d3', pair: 'f966-samsung' },
+  { slug: 'xe-tot-xuan-hanh-motorbike-rental-ho-chi-minh-city', lang: 'en', published: '2027-01-01', reviewed: '2026-12-31', reviewedDigest: '1e138dbf501920cd', pair: 'thue-xe-may-gan-san-bay-tan-son-nhat' },
+  { slug: 'phuong-nam-motobike-rental-hanoi', lang: 'en', published: '2027-01-01', reviewed: '2026-12-31', reviewedDigest: '4139dc81d2436201', pair: 'thue-xe-may-phuong-nam-ha-noi' },
+  { slug: 'thue-xe-may-gan-san-bay-tan-son-nhat', lang: 'vi', published: '2027-01-01', reviewed: '2026-12-31', reviewedDigest: '155399dcf89a7a08', pair: 'xe-tot-xuan-hanh-motorbike-rental-ho-chi-minh-city' },
+  { slug: 'thue-xe-may-phuong-nam-ha-noi', lang: 'vi', published: '2027-01-01', reviewed: '2026-12-31', reviewedDigest: '23ac53feefcbf6bd', pair: 'phuong-nam-motobike-rental-hanoi' },
   // </generated-guides>
   // ⚠️ NOT FROM REACH, SO OUTSIDE THE GENERATED BLOCK: the owner approved this text in chat on 2026-11-19 ("blog post in eno.vn deploy so when someone searches
   // for muaban.net alternative on google we pop up"), after reading it. scripts/carry-guides.mjs owns only the block above and never reads or rewrites these lines.

@@ -1,0 +1,634 @@
+{
+  "slug": "phuong-nam-motobike-rental-hanoi",
+  "title": "Phuong Nam Motobike Hanoi: bikes, prices, one-way returns",
+  "description": "Phuong Nam Motobike in Hanoi's Old Quarter: day, week and month prices for 25 bikes, deposits, one-way return fees, and the licence each engine size needs.",
+  "h1": "Phuong Nam Motobike in Hanoi's Old Quarter: rental bikes, prices and one-way returns",
+  "eyebrow": "Motorbike rental",
+  "intro": "Phuong Nam Motobike in Hanoi rents 25 motorbikes and scooters, from 50 to 500 cc, in Hoan Kiem, the Old Quarter. Every bike has a day price and 14 have a stated fee for a one-way return, according to its eno.vn listings, read on 30 December 2026. Seven listings show two different day prices, and nine give no deposit amount, so settle both in chat before you go.",
+  "keyPoints": [
+    "Main day prices run from {{vnd:260000}} for a 50 to 110 cc bike to {{vnd:1690000}} for a 2023 Honda CB500X, according to [the shop's eno.vn listings](/phuong-nam-motobike) on 30 December 2026.",
+    "**Seven bikes show two day prices.** Ask which one applies to your dates.",
+    "Leaving the bike in Da Nang, the south or Ha Giang adds {{vnd:1300000-2600000}}, and only 14 of the 25 listings state it.",
+    "Above 125 cc you need a class A licence, up to 125 cc class A1, under [Article 57 of the road traffic law](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). That puts every 150 cc trail bike in class A.",
+    "Stated deposits run from {{vnd:7790000}} to {{vnd:38960000}}. Offer cash and keep your passport."
+  ],
+  "sections": [
+    {
+      "id": "where-is-phuong-nam-motobike-in-hanoi",
+      "title": "Where is Phuong Nam Motobike in Hanoi?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Phuong Nam Motobike is a motorbike rental shop at 70 Hang Ga, Hoan Kiem, in Hanoi's Old Quarter, according to [its own website](https://phuongnammotobike.com/), read on 30 December 2026. It is also an official eno.vn partner, and you can see its bikes and message it at [its shop on eno.vn](/phuong-nam-motobike)."
+        },
+        {
+          "type": "p",
+          "text": "Neither its listings nor the pages we read on its website give opening hours. Agree a pick-up time in chat, and a return time too if you have a train or flight to catch."
+        }
+      ]
+    },
+    {
+      "id": "phuong-nam-motobike-prices",
+      "title": "How much does a bike cost by the day, week and month?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Most bikes up to 125 cc cost {{vnd:260000-340000}} a day, a 150 to 190 cc bike {{vnd:520000-910000}}, and a 250 to 500 cc bike {{vnd:1170000-1690000}}. The exception is the 115 cc Yamaha PG-1, at {{vnd:520000}}. These are the main day prices on [the shop's eno.vn listings](/phuong-nam-motobike) on 30 December 2026."
+        },
+        {
+          "type": "p",
+          "text": "Week and month prices are the price **per day** at that length of rental, unless the table says \"in total\". The shop sets prices in US dollars and the listings convert them at the 29 December 2026 rate, so the amounts in đồng are approximate."
+        },
+        {
+          "type": "table",
+          "caption": "Bikes up to 125 cc: prices on Phuong Nam Motobike's eno.vn listings, read 30 December 2026",
+          "headers": [
+            "Bike",
+            "One day",
+            "Week, per day",
+            "Month, per day",
+            "Deposit"
+          ],
+          "rows": [
+            [
+              "50 cc scooter (automatic)",
+              "{{vnd:260000}}",
+              "Not stated",
+              "Not stated",
+              "Ask"
+            ],
+            [
+              "Honda Vision 110 (automatic)",
+              "{{vnd:260000}}",
+              "Not stated",
+              "Not stated",
+              "Ask"
+            ],
+            [
+              "Honda Lead 110 (automatic)",
+              "{{vnd:260000}} or {{vnd:160000}}",
+              "Not stated",
+              "Not stated",
+              "Ask"
+            ],
+            [
+              "Honda Wave 100",
+              "{{vnd:260000}}",
+              "Not stated",
+              "{{vnd:4940000}} in total",
+              "{{vnd:7790000}}"
+            ],
+            [
+              "Honda Wave 110 (2017)",
+              "{{vnd:260000}} or {{vnd:210000}}",
+              "Not stated",
+              "Not stated",
+              "{{vnd:10390000}}"
+            ],
+            [
+              "Honda Wave 110 (2019)",
+              "{{vnd:260000}}",
+              "Not stated",
+              "{{vnd:5710000}} in total",
+              "{{vnd:7790000}}"
+            ],
+            [
+              "Yamaha Jupiter 110",
+              "{{vnd:260000}}",
+              "{{vnd:210000}}",
+              "{{vnd:160000}}",
+              "{{vnd:10390000}}"
+            ],
+            [
+              "Honda Wave RSX FI 110 (2018)",
+              "{{vnd:290000}}",
+              "Not stated",
+              "{{vnd:5190000}} in total",
+              "{{vnd:10390000}}"
+            ],
+            [
+              "Honda Blade 110",
+              "{{vnd:290000}}",
+              "{{vnd:230000}}",
+              "{{vnd:180000}}",
+              "{{vnd:10390000}}"
+            ],
+            [
+              "Honda Future 125",
+              "{{vnd:290000}}",
+              "{{vnd:230000}}",
+              "{{vnd:180000}}",
+              "{{vnd:10390000}}"
+            ],
+            [
+              "Yamaha Sirius FI 115 (2019)",
+              "{{vnd:290000}}",
+              "Not stated",
+              "Not stated",
+              "Ask"
+            ],
+            [
+              "Honda Lead 125 (automatic)",
+              "{{vnd:310000}}",
+              "{{vnd:290000}}",
+              "{{vnd:230000}}",
+              "{{vnd:20780000}}"
+            ],
+            [
+              "Yamaha FreeGo S 125 ABS (automatic)",
+              "{{vnd:340000}}",
+              "{{vnd:310000}}",
+              "{{vnd:260000}}",
+              "{{vnd:20780000}}"
+            ],
+            [
+              "Yamaha PG-1 (115 cc)",
+              "{{vnd:520000}} or {{vnd:390000}}",
+              "Not stated",
+              "Not stated",
+              "{{vnd:20780000}}"
+            ]
+          ]
+        },
+        {
+          "type": "table",
+          "caption": "Bikes from 150 to 500 cc: prices on Phuong Nam Motobike's eno.vn listings, read 30 December 2026",
+          "headers": [
+            "Bike",
+            "One day",
+            "Week, per day",
+            "Month, per day",
+            "Deposit"
+          ],
+          "rows": [
+            [
+              "Yamaha NVX 155 (automatic)",
+              "{{vnd:520000}}",
+              "Not stated",
+              "Not stated",
+              "Ask"
+            ],
+            [
+              "Honda XR150 (2022)",
+              "{{vnd:650000}}",
+              "{{vnd:520000}}",
+              "{{vnd:520000}}",
+              "Ask"
+            ],
+            [
+              "Honda XR190L",
+              "{{vnd:700000}}",
+              "{{vnd:650000}}",
+              "{{vnd:650000}}",
+              "{{vnd:25970000}}"
+            ],
+            [
+              "Honda CB150X",
+              "{{vnd:910000}} or {{vnd:750000}}",
+              "Not stated",
+              "Not stated",
+              "Ask"
+            ],
+            [
+              "Yamaha WR155R (2023)",
+              "{{vnd:910000}}",
+              "{{vnd:780000}}",
+              "{{vnd:730000}}",
+              "{{vnd:25970000}}"
+            ],
+            [
+              "Yamaha XMAX 300 (automatic)",
+              "{{vnd:1170000}}",
+              "{{vnd:1040000}}",
+              "{{vnd:780000}}",
+              "Ask"
+            ],
+            [
+              "Honda CRF 250",
+              "{{vnd:1560000}} or {{vnd:1430000}}",
+              "Not stated",
+              "Not stated",
+              "{{vnd:25970000}}"
+            ],
+            [
+              "Honda CRF 300L",
+              "{{vnd:1560000}}",
+              "{{vnd:1430000}}",
+              "{{vnd:1170000}}",
+              "Ask"
+            ],
+            [
+              "Honda CB500X (2021)",
+              "{{vnd:1560000}} or {{vnd:1430000}}",
+              "Not stated",
+              "Not stated",
+              "{{vnd:25970000}}"
+            ],
+            [
+              "Honda NX500",
+              "{{vnd:1560000}}",
+              "{{vnd:1430000}}",
+              "{{vnd:1140000}}",
+              "{{vnd:38960000}}"
+            ],
+            [
+              "Honda CB500X (2023)",
+              "{{vnd:1690000}} or {{vnd:1430000}}",
+              "Not stated",
+              "Not stated",
+              "{{vnd:38960000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Why do some bikes show two day prices?"
+        },
+        {
+          "type": "p",
+          "text": "The listings do not explain it. They only say to ask which price applies to your dates. This affects the Honda Lead 110, Wave 110 (2017), CB150X, CRF 250 and both CB500X models, and the Yamaha PG-1. Get the day price, the number of days and the total in one chat message."
+        },
+        {
+          "type": "h3",
+          "text": "Which bike costs least for a month?"
+        },
+        {
+          "type": "p",
+          "text": "On the stated prices, the Yamaha Jupiter: 30 days at its monthly rate comes to {{vnd:4800000}}, just under the Honda Wave 100 at {{vnd:4940000}} in total. For an automatic, 30 days on the Honda Lead 125 comes to {{vnd:6900000}}."
+        }
+      ]
+    },
+    {
+      "id": "what-is-included",
+      "title": "Which bikes include helmets, a raincoat, a rack and roadside help?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Ten of the 25 listings state the full kit, seven state a shorter one, and eight say nothing. The gap does not follow price: the Honda XR150 and Yamaha NVX 155 are among those with no list."
+        },
+        {
+          "type": "table",
+          "caption": "What each group of listings says is included, read 30 December 2026",
+          "headers": [
+            "Stated kit",
+            "Bikes"
+          ],
+          "rows": [
+            [
+              "**Full:** two helmets, raincoat, phone holder, luggage rack with rope, basic tools, lock, map, roadside assistance, servicing and maintenance",
+              "Yamaha FreeGo S 125, WR155R and XMAX 300; Honda CB150X, XR190L, CRF 250, CRF 300L, NX500, CB500X (2021 and 2023)"
+            ],
+            [
+              "**Shorter:** one helmet, lock, phone holder, luggage rack, map, and a riding lesson if you need one. No raincoat or roadside help is mentioned",
+              "Honda Wave 100, Wave 110 (2017 and 2019), Wave RSX FI, Blade 110 and Future 125; Yamaha Jupiter"
+            ],
+            [
+              "**Nothing stated:** ask for each item",
+              "50 cc scooter; Honda Vision 110, Lead 110, Lead 125 and XR150; Yamaha Sirius FI, PG-1 and NVX 155"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "one-way-returns",
+      "title": "Can you return the bike in Da Nang, the south or Ha Giang?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, on the 14 bikes whose listing states a one-way fee. You pay it on top of the rental, and it depends on both the bike and the drop-off place."
+        },
+        {
+          "type": "table",
+          "caption": "One-way fee added to the rental, from the shop's eno.vn listings, read 30 December 2026",
+          "headers": [
+            "Bike",
+            "Da Nang",
+            "The south",
+            "Ha Giang"
+          ],
+          "rows": [
+            [
+              "Honda Lead 125",
+              "{{vnd:1510000}}",
+              "{{vnd:1510000}}",
+              "{{vnd:1300000}}"
+            ],
+            [
+              "Yamaha FreeGo S 125",
+              "{{vnd:1820000}}",
+              "{{vnd:1820000}}",
+              "{{vnd:1950000}}"
+            ],
+            [
+              "Honda Blade 110, Honda Future 125, Yamaha Jupiter",
+              "{{vnd:2080000}}",
+              "{{vnd:1510000}}",
+              "{{vnd:1770000}}"
+            ],
+            [
+              "Honda XR150",
+              "{{vnd:2080000}}",
+              "{{vnd:2080000}}",
+              "{{vnd:1690000}}"
+            ],
+            [
+              "Yamaha WR155R, Honda CRF 300L",
+              "{{vnd:2600000}}",
+              "{{vnd:2080000}}",
+              "{{vnd:2210000}}"
+            ],
+            [
+              "Honda CB150X, XR190L, NX500, CB500X (2021 and 2023), Yamaha XMAX 300",
+              "{{vnd:2470000}}",
+              "{{vnd:2600000}}",
+              "{{vnd:1950000}}"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "For example, seven days on the XR150 at its weekly rate is {{vnd:3640000}}. Leaving it in Da Nang brings the total to {{vnd:5720000}}, before any extras."
+        },
+        {
+          "type": "p",
+          "text": "On five of these bikes Da Nang costs more than the south, although it is closer to Hanoi. The listings do not name the city or address for \"the south\", so ask exactly where you hand the bike over, who checks it, and how your deposit comes back."
+        }
+      ]
+    },
+    {
+      "id": "licence-by-engine-size",
+      "title": "What licence do you need for each engine size?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You need class A1 up to 125 cc and class A above 125 cc, under [Article 57 of Law 36/2024/QH15](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). An international driving permit counts if a member country of the 1968 Vienna Convention issued it. It must cover that type of bike, and you must carry your home licence with it."
+        },
+        {
+          "type": "table",
+          "caption": "Licence, minimum age and fine by engine size, from Law 36/2024/QH15 and Decree 168/2024/ND-CP, read 30 December 2026",
+          "headers": [
+            "Engine",
+            "Licence",
+            "Minimum age",
+            "Fine for riding without it"
+          ],
+          "rows": [
+            [
+              "Up to 50 cc, with a design speed of 50 km/h or less",
+              "None",
+              "16 ([Article 59](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59))",
+              "Not applicable"
+            ],
+            [
+              "Up to 125 cc",
+              "A1",
+              "18 ([Article 59](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59))",
+              "{{vnd:2000000-4000000}} ([Decree 168, Article 18](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm))"
+            ],
+            [
+              "Above 125 cc",
+              "A",
+              "18 ([Article 59](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59))",
+              "{{vnd:6000000-8000000}} ([Decree 168, Article 18](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm))"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Does the 50 cc scooter need a licence?"
+        },
+        {
+          "type": "p",
+          "text": "Not if it is legally a moped (xe gắn máy). [Article 34](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-34) defines that as an engine of no more than 50 cc and a design speed of no more than 50 km/h. [Article 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) still requires you to know the traffic rules and be able to handle it. The listing only says to ask, so ask how the scooter is registered."
+        },
+        {
+          "type": "p",
+          "text": "For the wider rules, see [motorbike licences for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) and [international driving permits in Vietnam](/guides/international-driving-permit-vietnam)."
+        }
+      ]
+    },
+    {
+      "id": "which-bike-to-choose",
+      "title": "Which bike suits the city, the Ha Giang Loop or two people?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Our suggestion is a 110 to 125 cc automatic for Hanoi, a 150 to 190 cc trail bike for the Ha Giang Loop, and a bike with two stated helmets for two people. Start from the licence you hold, because it rules out more bikes than price does."
+        },
+        {
+          "type": "table",
+          "caption": "Our suggestions, based on the shop's listings read 30 December 2026",
+          "headers": [
+            "Use",
+            "Bikes to ask about",
+            "Licence",
+            "The catch"
+          ],
+          "rows": [
+            [
+              "City riding",
+              "Honda Vision 110 or Lead 125",
+              "A1",
+              "Neither listing says a helmet is included"
+            ],
+            [
+              "Ha Giang Loop, with clutch experience",
+              "Honda XR150 or XR190L",
+              "A",
+              "The XR150 costs less, but only the XR190L listing states helmets and roadside help"
+            ],
+            [
+              "Ha Giang Loop, on an A1 licence",
+              "Honda Future 125 or Blade 110",
+              "A1",
+              "Semi-automatic and low-powered for steep roads, and roadside help is not mentioned"
+            ],
+            [
+              "Two people, in and around Hanoi",
+              "Yamaha FreeGo S 125",
+              "A1",
+              "The only bike up to 125 cc with two helmets stated"
+            ],
+            [
+              "Two people, long distance",
+              "Honda NX500 or CB500X",
+              "A",
+              "The highest deposits, up to {{vnd:38960000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Should you ride to the Ha Giang Loop from Hanoi?"
+        },
+        {
+          "type": "p",
+          "text": "Only if you want the extra distance. The loop itself is about 350 km and most riders take three or four days, according to [the travel site vietnamtourism.com](https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide), read in December 2026. The shop's own three-day tour from Hanoi adds up to about 900 km."
+        },
+        {
+          "type": "p",
+          "text": "The same site says riding it yourself suits only people with mountain or off-road experience. It warns of loose gravel, thick fog, and rockslides mainly from May to September. Returning the bike in Ha Giang saves you the ride back to Hanoi. See [the Ha Giang Loop guide](/guides/ha-giang-loop-tour) for the route."
+        }
+      ]
+    },
+    {
+      "id": "deposit-insurance-and-papers",
+      "title": "What should you settle before paying a deposit?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Settle the deposit, damage cover and the bike's papers in writing, because the listings leave gaps on all three. Nine listings give no deposit amount, and none we read explains insurance."
+        },
+        {
+          "type": "p",
+          "text": "The shop's own site adds two details. [Its home page](https://phuongnammotobike.com/) gives the deposit on several bikes as a passport or cash. **Choose cash and keep your passport**, and get a receipt with the amount and the refund conditions."
+        },
+        {
+          "type": "p",
+          "text": "[Its Yamaha XMAX 300 page](https://phuongnammotobike.com/yamaha-xmax-300cc) lists optional damage cover at US$5 to US$15 a day, depending on engine size. That page also shows two different cash deposits for the same bike. Ask what the cover pays for, what it leaves out, and whether it applies to your bike."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Confirm the price in chat",
+              "text": "Send your dates and the bike's name. Ask for the day price, the total, the deposit and any one-way fee."
+            },
+            {
+              "title": "Ask for the papers",
+              "text": "You must carry the bike's registration, or a certified copy, and its compulsory liability insurance certificate, under [Article 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56). Check the registration against the plate and chassis number."
+            },
+            {
+              "title": "Check and film the bike",
+              "text": "Test the brakes, lights, horn and tyres. Film every scratch with someone from the shop present."
+            },
+            {
+              "title": "Pay the deposit last",
+              "text": "Pay at the shop, after the checks and against a receipt. Never pay a deposit through a link."
+            }
+          ]
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Check your own travel insurance too",
+          "text": "Ask your insurer whether it covers you on this engine size, and what licence it expects. The compulsory certificate that comes with a bike covers the owner's liability to others, not your own injuries."
+        }
+      ]
+    },
+    {
+      "id": "tours-and-other-options",
+      "title": "Does Phuong Nam Motobike run tours, and when is another shop a better fit?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It lists some motorbike tours; before booking one, ask for its tour licence and exactly what is included."
+        },
+        {
+          "type": "p",
+          "text": "Look elsewhere if you want an electric scooter, or posted opening hours and full terms before you visit. [HIMOTO's guide](/guides/himoto-motorbike-rental-hanoi) covers a Hanoi shop with electric models, and [motorbike rental in Hanoi](/guides/rent-car-motorbike-hanoi) sets out prices and deposits at Rentabike, Tigit and others."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "Which bikes are available on your dates: ask [the shop on eno.vn](/phuong-nam-motobike).",
+            "The condition of the bikes or the quality of service: we read the listings and the shop's website, and did not rent from it.",
+            "Buying a bike instead of renting: see [buying a used motorbike in Vietnam](/guides/buy-used-motorbike-vietnam)."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does Phuong Nam Motobike have automatic scooters in Hanoi?",
+      "a": "Yes. Seven of its 25 rental bikes are automatic: a 50 cc scooter, the Honda Vision 110, Lead 110 and Lead 125, and the Yamaha FreeGo S 125, NVX 155 and XMAX 300. The NVX and XMAX are above 125 cc, so they need a class A licence."
+    },
+    {
+      "q": "Can I ride in Hanoi with a US, Canadian or Australian international driving permit?",
+      "a": "Not on that permit alone. Vietnam's law accepts international permits issued by members of the 1968 Vienna Convention. The UN's list, read on 30 December 2026, does not include the United States, Canada, Australia or New Zealand. The United Kingdom, France and Germany are on it."
+    },
+    {
+      "q": "Do I need to know how to use a clutch?",
+      "a": "Not for most of the smaller bikes. The scooters are automatic, and the Honda Wave, Blade and Future and the Yamaha Jupiter, Sirius and PG-1 are semi-automatic, with gears but no clutch lever. The Honda XR, CRF, CB and NX models and the Yamaha WR155R have a manual clutch."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Phuong Nam Motobike: Hanoi motorbike rental",
+      "publisher": "Phuong Nam Motobike",
+      "url": "https://phuongnammotobike.com/"
+    },
+    {
+      "title": "Yamaha XMAX 300cc rental",
+      "publisher": "Phuong Nam Motobike",
+      "url": "https://phuongnammotobike.com/yamaha-xmax-300cc"
+    },
+    {
+      "title": "Law 36/2024/QH15 on Road Traffic Order and Safety, Article 57: driving licences",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Law 36/2024/QH15, Article 56: conditions for drivers",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56"
+    },
+    {
+      "title": "Law 36/2024/QH15, Article 59: age of drivers",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59"
+    },
+    {
+      "title": "Law 36/2024/QH15, Article 34: types of road vehicle",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-34"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP on road traffic penalties, full text",
+      "publisher": "Government of Vietnam (xaydungchinhsach.chinhphu.vn)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm"
+    },
+    {
+      "title": "Convention on Road Traffic, Vienna, 8 November 1968: status",
+      "publisher": "United Nations Treaty Collection",
+      "url": "https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en"
+    },
+    {
+      "title": "Ha Giang Loop: the honest 2026 guide",
+      "publisher": "vietnamtourism.com",
+      "url": "https://vietnamtourism.com/en/ha-giang-loop-the-honest-2026-guide"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "hanoi-vs-ho-chi-minh-city-for-teachers"
+  ],
+  "lastChecked": "2026-12-30",
+  "images": {
+    "hero": {
+      "id": "72d27844e0755578e97daa0abf7d6a304fb0e4061dfa6853ab1079364c62f41f",
+      "w": 1672,
+      "h": 941,
+      "alt": "Scooters and motorcycles line a stylized Hanoi street, with helmets and a travel bag in the foreground.",
+      "caption": "Motorbike rental choices in Hanoi."
+    },
+    "figures": [
+      {
+        "id": "7c20813fdc4c0b1c05d69a0b57534e02fe8b99d4f8dd6526b7c9477f25b3cfca",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-bike-to-choose",
+        "alt": "Three stylized bikes appear beside city buildings, mountains, and a pair of helmets with luggage.",
+        "caption": "Choosing a bike for city trips, mountain routes or two people."
+      }
+    ]
+  }
+}

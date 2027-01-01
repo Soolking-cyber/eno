@@ -1,0 +1,578 @@
+{
+  "slug": "xe-tot-xuan-hanh-motorbike-rental-ho-chi-minh-city",
+  "title": "Motorbike rental near Tan Son Nhat airport: Xe Tốt Xuân Hạnh",
+  "description": "Xe Tốt Xuân Hạnh in Phu Nhuan: prices by the day and month, the deposit for each bike, the licence each engine size needs, and which document the shop keeps.",
+  "h1": "Motorbike rental near Tan Son Nhat airport: Xe Tốt Xuân Hạnh's bikes, prices, deposits and terms",
+  "eyebrow": "Motorbike rental",
+  "intro": "Xe Tốt Xuân Hạnh rents motorbikes about 1.5 km from Tan Son Nhat airport, in Phu Nhuan, from 50cc scooters to the Honda SH 150i, according to the shop's website in December 2026. You must be 18 or older and show an original photo ID. Rent is paid at pickup, with a refundable deposit that depends on the bike. Before you book, settle two things: whether your licence covers the engine, and which document the shop will hold.",
+  "keyPoints": [
+    "The lowest day price is {{vnd:100000}}, for a Honda Wave 110 or Yamaha Sirius 110, according to [the shop's eno.vn listings](/xetotxuanhanh), read on 30 December 2026.",
+    "Deposits start at {{vnd:500000}} for the smallest bikes and {{vnd:5000000}} for the Honda SH 150i. The listings say the deposit comes back in full when the bike returns in the same condition.",
+    "**The catch:** [the shop's website](https://chothuexemaysaigon.com/en/) says it keeps one original document during the rental. For a foreign renter that may mean a passport, so ask for a cash-only deposit before you book.",
+    "For most of its bikes, a rental of about three weeks costs as much as a full month. Ask for the monthly rate from around day 18.",
+    "A class A1 licence issued since 2025 covers bikes up to 125 cc. The SH 150i, Exciter and Raider need class A."
+  ],
+  "sections": [
+    {
+      "id": "where-is-the-shop",
+      "title": "Where is Xe Tốt Xuân Hạnh, and how far is it from the airport?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The shop is at 95/38 Nguyen Van Troi, Phu Nhuan, about 1.5 km from Tan Son Nhat airport, according to [its airport page](https://chothuexemaysaigon.com/en/motorbike-rental-tan-binh-tan-son-nhat-airport), read in December 2026. It is a motorbike rental business that says it has rented bikes since 2017. It is also an official eno.vn partner, with [its own shop page on eno.vn](/xetotxuanhanh)."
+        },
+        {
+          "type": "p",
+          "text": "Its eno.vn listings give no opening hours, but [the shop's website](https://chothuexemaysaigon.com/en/) states 7:00 to 20:00 every day, public holidays included. If you land in the evening, agree the handover in writing first."
+        },
+        {
+          "type": "h3",
+          "text": "Will the shop deliver to Tan Son Nhat airport?"
+        },
+        {
+          "type": "p",
+          "text": "Yes, on request and for a fee. The eno.vn listings give no figure and say the shop tells you the fee before you confirm. [Its airport page](https://chothuexemaysaigon.com/en/motorbike-rental-tan-binh-tan-son-nhat-airport) quoted {{vnd:25000-40000}} for Tan Binh, the airport's area, in December 2026, and said delivery is free for long rentals. Treat that as a guide and ask for the fee to your address."
+        }
+      ]
+    },
+    {
+      "id": "prices-and-deposits",
+      "title": "How much does it cost to rent a motorbike here?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Prices run from {{vnd:100000}} to {{vnd:500000}} a day for one or two days, and fall from the third day. The monthly price is also quoted per day, so multiply it by the days in your month."
+        },
+        {
+          "type": "table",
+          "caption": "Price per day and starting deposit, according to [Xe Tốt Xuân Hạnh's eno.vn listings](/xetotxuanhanh), read on 30 December 2026. They match [the shop's own price list](https://chothuexemaysaigon.com/en/motorbike-rental-prices-saigon).",
+          "headers": [
+            "Bike",
+            "1–2 days",
+            "3–25 days",
+            "By the month, per day",
+            "Deposit from"
+          ],
+          "rows": [
+            [
+              "Honda Wave 110, Yamaha Sirius 110",
+              "{{vnd:100000}}",
+              "{{vnd:80000}}",
+              "{{vnd:50000}}",
+              "{{vnd:500000}}"
+            ],
+            [
+              "Kymco Candy 50, Levia 50",
+              "{{vnd:150000}}",
+              "{{vnd:120000}}",
+              "{{vnd:80000}}",
+              "{{vnd:500000}}"
+            ],
+            [
+              "Yamaha Nouvo 4",
+              "{{vnd:140000}}",
+              "{{vnd:120000}}",
+              "{{vnd:60000}}",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "Yamaha Nouvo 5",
+              "{{vnd:200000}}",
+              "{{vnd:150000}}",
+              "{{vnd:100000}}",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "Yamaha Nouvo 6",
+              "{{vnd:250000}}",
+              "{{vnd:200000}}",
+              "{{vnd:120000}}",
+              "{{vnd:2000000}}"
+            ],
+            [
+              "Honda Vision, Honda Lead 125",
+              "{{vnd:200000}}",
+              "{{vnd:150000}}",
+              "{{vnd:100000}}",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "Honda Air Blade",
+              "{{vnd:250000}}",
+              "{{vnd:200000}}",
+              "{{vnd:120000}}",
+              "{{vnd:1000000}}"
+            ],
+            [
+              "Yamaha Exciter 135-150",
+              "{{vnd:250000}}",
+              "{{vnd:200000}}",
+              "{{vnd:120000}}",
+              "{{vnd:3000000}}"
+            ],
+            [
+              "Suzuki Raider",
+              "{{vnd:300000}}",
+              "{{vnd:250000}}",
+              "{{vnd:200000}}",
+              "{{vnd:3000000}}"
+            ],
+            [
+              "Honda Vario",
+              "{{vnd:300000}}",
+              "{{vnd:250000}}",
+              "{{vnd:150000}}",
+              "{{vnd:3000000}}"
+            ],
+            [
+              "Vespa Primavera, Piaggio Liberty",
+              "{{vnd:300000}}",
+              "{{vnd:250000}}",
+              "{{vnd:150000}}",
+              "{{vnd:3000000}}"
+            ],
+            [
+              "Honda SH Mode",
+              "{{vnd:350000}}",
+              "{{vnd:300000}}",
+              "{{vnd:175000}}",
+              "{{vnd:3000000}}"
+            ],
+            [
+              "Honda SH 150i",
+              "{{vnd:500000}}",
+              "{{vnd:400000}}",
+              "{{vnd:250000}}",
+              "{{vnd:5000000}}"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "When is the monthly price cheaper?"
+        },
+        {
+          "type": "p",
+          "text": "Sooner than most people expect: often from about the third week. A Honda Vision for 25 days at the 3–25 day price comes to {{vnd:3750000}}, while 30 days at the monthly price comes to {{vnd:3000000}}. The two cost the same at 20 days."
+        },
+        {
+          "type": "p",
+          "text": "For the Wave, Sirius and SH 150i, a month is cheaper from day 19. The listings do not say what 26 to 29 days costs, or whether you can pay for a month and return early, so ask both."
+        },
+        {
+          "type": "table",
+          "caption": "What the rent adds up to, before any delivery fee. Our sums from the prices above.",
+          "headers": [
+            "Bike",
+            "2 days",
+            "7 days",
+            "30 days"
+          ],
+          "rows": [
+            [
+              "Honda Wave 110",
+              "{{vnd:200000}}",
+              "{{vnd:560000}}",
+              "{{vnd:1500000}}"
+            ],
+            [
+              "Kymco Candy 50",
+              "{{vnd:300000}}",
+              "{{vnd:840000}}",
+              "{{vnd:2400000}}"
+            ],
+            [
+              "Honda Vision",
+              "{{vnd:400000}}",
+              "{{vnd:1050000}}",
+              "{{vnd:3000000}}"
+            ],
+            [
+              "Honda Air Blade",
+              "{{vnd:500000}}",
+              "{{vnd:1400000}}",
+              "{{vnd:3600000}}"
+            ],
+            [
+              "Honda SH 150i",
+              "{{vnd:1000000}}",
+              "{{vnd:2800000}}",
+              "{{vnd:7500000}}"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rental-terms",
+      "title": "What are the rental terms?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "You pay the rent and deposit when you collect the bike, and the deposit is returned if the bike comes back in the same condition. These are the terms in [the shop's eno.vn listings](/xetotxuanhanh), read on 30 December 2026:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Late return:** more than 4 hours late counts as one more day.",
+            "**Helmets:** one is included, or two if you carry a passenger. You can ask for a raincoat or phone holder.",
+            "**Breakdown in Ho Chi Minh City:** the shop swaps the bike at no extra cost.",
+            "**Breakdown outside the city:** call the shop before any repair. [Its FAQ page](https://chothuexemaysaigon.com/cau-hoi-thuong-gap-khi-thue-xe-may-sai-gon) says it will not cover repairs made without telling it first.",
+            "**Lunar New Year (Tết) and public holidays:** no extra charge. [The shop's home page](https://chothuexemaysaigon.com/) adds that on the first three days of the new year you collect and return the bike at the shop."
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Will the shop keep my passport?"
+        },
+        {
+          "type": "p",
+          "text": "It may ask to. The listings say to ask which document it keeps, while [its website](https://chothuexemaysaigon.com/en/) says it holds one original during the rental and does not accept photocopies. It names a passport as the document foreign renters bring."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Settle this before you travel to the shop",
+          "text": "The UK government tells travellers not to use a passport as a deposit when hiring a vehicle, according to [GOV.UK's Vietnam advice](https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security), read in December 2026. Ask whether a larger cash deposit can replace the document. If the answer is no, choose a shop that keeps no originals."
+        }
+      ]
+    },
+    {
+      "id": "licence-by-engine-size",
+      "title": "Can I rent a motorbike in Vietnam, and which licence do I need?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Yes, a foreigner can rent one, but having the bike does not make riding it legal: your licence must cover its engine size. Class A1 covers up to 125 cc and class A covers anything larger, under [Article 57 of the 2024 road traffic law](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57). Both have a minimum age of 18, under [Article 59](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59)."
+        },
+        {
+          "type": "table",
+          "caption": "Licence for each bike. Classes from [Article 57](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57); bike details from [the shop's listings](/xetotxuanhanh), December 2026.",
+          "headers": [
+            "Bikes",
+            "Licence",
+            "What to check"
+          ],
+          "rows": [
+            [
+              "Candy 50, Levia 50",
+              "None, according to the shop",
+              "[Article 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) still requires moped riders to know the traffic rules and be able to ride"
+            ],
+            [
+              "Wave 110, Sirius 110, Vision, Lead 125",
+              "A1",
+              "Your licence must be for motorbikes, not only cars"
+            ],
+            [
+              "Air Blade, Vario, Nouvo, Vespa Primavera, Liberty, SH Mode",
+              "A1 up to 125 cc, A above it",
+              "Ask for the engine size on the registration certificate"
+            ],
+            [
+              "Exciter 135-150, Raider, SH 150i",
+              "A",
+              "A new A1 is not enough"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A Vietnamese A1 issued before 2025 and not yet exchanged still covers bikes from 50 cc to under 175 cc, under [Article 89](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-89)."
+        },
+        {
+          "type": "h3",
+          "text": "Does an international driving permit work?"
+        },
+        {
+          "type": "p",
+          "text": "Only one issued under the 1968 Vienna Convention, covering the right motorbike class and carried with your home licence. The UK, France and Germany are parties to that convention. The United States, Canada, Australia, New Zealand, Japan, India and Ireland are not on [the UN's list](https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en), read in December 2026. Our guides to [international permits](/guides/international-driving-permit-vietnam) and [getting a local licence](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) cover the other cases."
+        },
+        {
+          "type": "h3",
+          "text": "What is the fine for riding without the right licence?"
+        },
+        {
+          "type": "p",
+          "text": "It is {{vnd:2000000-4000000}} for a bike up to 125 cc and {{vnd:6000000-8000000}} above that, under [Article 18 of Decree 168/2024](https://hethongphapluat.com/nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-trong-linh-vuc-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe/dieu-18), read in December 2026. The decree was amended from 15 August 2026, and [the government's summary of the changes](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-238-2026-nd-cp-sua-doi-quy-dinh-xu-phat-vi-pham-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe-119260630142033452.htm) lists none to these fines."
+        }
+      ]
+    },
+    {
+      "id": "which-bike",
+      "title": "Which bike suits you?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For most riders with an A1 licence, the Honda Vision or Lead 125 is the simplest choice: an automatic scooter, a low starting deposit and no doubt about the licence class."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**City riding:** the Vision. It has a 109.5 cc engine and weighs under 100 kg, according to the Honda figures in our [scooter comparison](/guides/scooter-models-vietnam-engine-fuel-seat-height).",
+            "**With a passenger:** the Lead 125 costs the same as the Vision and has a larger engine. The Air Blade costs more, and its 160 version needs class A. Ask for the second helmet.",
+            "**A long rental on a small budget:** the Wave or Sirius, at {{vnd:50000}} a day by the month. You change gear by foot, so try one first if you have only ridden automatics.",
+            "**No motorbike licence:** the 50cc Candy or Levia is the only petrol option the shop says needs none. Ask your insurer whether it would cover you.",
+            "**Better left to experienced riders:** the Exciter and Raider have manual gears and need class A."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "how-to-rent",
+      "title": "How to rent a motorbike from the shop, step by step",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Agree the bike, the total and the document question in writing first, then check the bike before you pay."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Match the bike to your licence",
+              "text": "Use the table above. For models sold in several engine sizes, ask for the exact cc."
+            },
+            {
+              "title": "Message the shop",
+              "text": "Open the bike on [the shop's eno.vn page](/xetotxuanhanh) and send your dates. Ask for the total rent, the deposit and the delivery fee."
+            },
+            {
+              "title": "Ask what it will keep",
+              "text": "Get a written answer on which document it holds, and whether cash can replace it."
+            },
+            {
+              "title": "Check the bike and its papers",
+              "text": "Film the bodywork, and test the brakes, lights and tyres. [Article 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) requires you to carry the registration and compulsory insurance certificates, so ask for both."
+            },
+            {
+              "title": "Pay and get a receipt",
+              "text": "The contract or receipt should show the deposit, the return date and time, and the bike's condition. Take the hotline number."
+            },
+            {
+              "title": "Return it on time",
+              "text": "Go through your video with the staff, and collect your deposit and any document before you leave."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "not-stated",
+      "title": "What does the shop not say about insurance and damage?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "We found nothing on insurance in its eno.vn listings or on the website pages we read on 30 December 2026. Ask these questions before you sign:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Is the compulsory third-party certificate valid for my whole rental? Riding without one carries a fine of {{vnd:200000-300000}}, under [Article 18 of Decree 168/2024](https://hethongphapluat.com/nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-trong-linh-vuc-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe/dieu-18).",
+            "What do I owe if the bike is stolen or badly damaged? [The shop's policy page](https://chothuexemaysaigon.com/chinh-sach-va-quy-dinh) makes you responsible for loss or damage that is your fault, but gives no amounts.",
+            "Who pays for oil changes and worn parts on a monthly rental?"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "other-shops",
+      "title": "Where else can I rent a motorbike in Ho Chi Minh City?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Two other shops publish enough to compare on the same bike, a Honda Vision. Pick by what matters most to you: distance from the airport, the price for your dates, or keeping your passport."
+        },
+        {
+          "type": "table",
+          "caption": "Honda Vision rental at three shops, in alphabetical order. Totals worked out from each shop's published prices, read in December 2026. Model years differ.",
+          "headers": [
+            "Shop",
+            "2 days",
+            "30 days",
+            "Deposit",
+            "Suits, and limits"
+          ],
+          "rows": [
+            [
+              "[Motorent](https://thuexemaymotorent.vn/bang-gia)",
+              "{{vnd:320000}} (key lock)",
+              "{{vnd:2700000}} (key lock)",
+              "{{vnd:1000000}}",
+              "Photographs your documents and [keeps no originals](https://thuexemaymotorent.vn/). Asks foreigners for an international permit. Its branches are in former Tan Phu and Nha Be."
+            ],
+            [
+              "[The Extra Mile](/theextramile)",
+              "{{vnd:560000}}",
+              "{{vnd:2800000}}",
+              "{{vnd:4000000}}, per [our guide](/guides/the-extra-mile-motorbike-rental)",
+              "Rents are from [its city price page](https://theextramile.co/city-rental-prices/). It [holds no personal documents](https://theextramile.co/faqs/) and sells a damage waiver, which excludes theft. Riders must be 21, and rentals start at 2 days."
+            ],
+            [
+              "[Xe Tốt Xuân Hạnh](/xetotxuanhanh)",
+              "{{vnd:400000}}",
+              "{{vnd:3000000}}",
+              "{{vnd:1000000}}",
+              "About 1.5 km from the airport, and rents from age 18. Its website says it keeps one original document."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Choose another shop if you will not leave an original document or want a published damage waiver. To compare more bikes, see [motorbike rental in Ho Chi Minh City](/motorbike-rental-ho-chi-minh-city) on eno.vn, where you can message a shop from its listing."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this guide does not cover",
+      "blocks": [
+        {
+          "type": "ul",
+          "items": [
+            "**Renting in Da Nang, Hanoi or elsewhere:** see [motorbike rental in Vietnam](/guides/renting-a-motorbike-in-vietnam).",
+            "**Electric scooters:** this shop's listings are all petrol bikes. See [electric scooters by the month](/guides/renting-an-electric-scooter-by-the-month-in-ho-chi-minh-city-where-do-i-go).",
+            "**The condition of the bikes:** we read the shop's listings and website, and did not rent or inspect a bike."
+          ]
+        }
+      ]
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Can tourists rent a motorbike in Vietnam?",
+      "a": "Yes. Xe Tốt Xuân Hạnh rents to foreigners aged 18 or older who show an original passport. To ride legally above 50cc, a visitor normally needs an international driving permit issued under the 1968 Vienna Convention for the right motorbike class, carried with their home licence. A car-only licence does not cover a motorbike."
+    },
+    {
+      "q": "Can I reserve a bike before I land?",
+      "a": "Yes. The FAQ page of Xe Tốt Xuân Hạnh says booking ahead needs no deposit, but a small booking deposit holds a specific bike. It says this matters most at the Lunar New Year, when bikes run out. Send your flight number and landing time, and get the handover place confirmed in writing."
+    },
+    {
+      "q": "Can I return the motorbike at Tan Son Nhat airport?",
+      "a": "Yes, by arrangement. The airport page of Xe Tốt Xuân Hạnh says staff can collect the bike there if you tell the shop in advance. Agree the time and any fee beforehand, and make sure your deposit and any document the shop holds are handed back at the same moment."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Motorbike rental in Tan Binh and Tan Son Nhat airport",
+      "publisher": "Xe Tốt Xuân Hạnh",
+      "url": "https://chothuexemaysaigon.com/en/motorbike-rental-tan-binh-tan-son-nhat-airport"
+    },
+    {
+      "title": "Motorbike rental prices in Saigon",
+      "publisher": "Xe Tốt Xuân Hạnh",
+      "url": "https://chothuexemaysaigon.com/en/motorbike-rental-prices-saigon"
+    },
+    {
+      "title": "Motorbike Rental in Saigon (Ho Chi Minh City)",
+      "publisher": "Xe Tốt Xuân Hạnh",
+      "url": "https://chothuexemaysaigon.com/en/"
+    },
+    {
+      "title": "Home page (Vietnamese), with rental conditions and new year handover",
+      "publisher": "Xe Tốt Xuân Hạnh",
+      "url": "https://chothuexemaysaigon.com/"
+    },
+    {
+      "title": "Frequently asked questions about renting a motorbike in Saigon (Vietnamese)",
+      "publisher": "Xe Tốt Xuân Hạnh",
+      "url": "https://chothuexemaysaigon.com/cau-hoi-thuong-gap-khi-thue-xe-may-sai-gon"
+    },
+    {
+      "title": "Policies and regulations (Vietnamese)",
+      "publisher": "Xe Tốt Xuân Hạnh",
+      "url": "https://chothuexemaysaigon.com/chinh-sach-va-quy-dinh"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 57: licence classes",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-57"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 59: ages",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-59"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 56: conditions and papers for drivers",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56"
+    },
+    {
+      "title": "Law on Road Traffic Order and Safety 2024, Article 89: older licences",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-89"
+    },
+    {
+      "title": "Decree 168/2024/ND-CP, Article 18: licence and insurance fines",
+      "publisher": "Hệ thống Pháp luật",
+      "url": "https://hethongphapluat.com/nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-trong-linh-vuc-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe/dieu-18"
+    },
+    {
+      "title": "Decree 238/2026/ND-CP amending the road traffic fines (Vietnamese summary)",
+      "publisher": "Government of Vietnam, Xây dựng chính sách",
+      "url": "https://xaydungchinhsach.chinhphu.vn/nghi-dinh-so-238-2026-nd-cp-sua-doi-quy-dinh-xu-phat-vi-pham-giao-thong-duong-bo-tru-diem-phuc-hoi-diem-giay-phep-lai-xe-119260630142033452.htm"
+    },
+    {
+      "title": "Convention on Road Traffic, Vienna, 8 November 1968: status",
+      "publisher": "United Nations Treaty Collection",
+      "url": "https://treaties.un.org/pages/ViewDetailsIII.aspx?src=TREATY&mtdsg_no=XI-B-19&chapter=11&Temp=mtdsg3&clang=_en"
+    },
+    {
+      "title": "Vietnam travel advice: safety and security",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security"
+    },
+    {
+      "title": "Price list (Vietnamese)",
+      "publisher": "Motorent",
+      "url": "https://thuexemaymotorent.vn/bang-gia"
+    },
+    {
+      "title": "Home page (Vietnamese), with documents and branches",
+      "publisher": "Motorent",
+      "url": "https://thuexemaymotorent.vn/"
+    },
+    {
+      "title": "City rental prices",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/city-rental-prices/"
+    },
+    {
+      "title": "FAQs",
+      "publisher": "The Extra Mile",
+      "url": "https://theextramile.co/faqs/"
+    },
+    {
+      "title": "Motorbike rental in Ho Chi Minh City",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/motorbike-rental-ho-chi-minh-city"
+    }
+  ],
+  "related": [
+    "motorbike-licence-in-vietnam-for-foreigners",
+    "getting-around-ho-chi-minh-city",
+    "your-first-weeks-in-ho-chi-minh-city",
+    "is-ho-chi-minh-city-safe"
+  ],
+  "lastChecked": "2026-12-30",
+  "images": {
+    "hero": {
+      "id": "211fa40a02d60d3e5efe2675ad030f66c9e3ff6e8f35e6c017b22a930e2ee92d",
+      "w": 1672,
+      "h": 941,
+      "alt": "A stylized scooter, helmet and travel bag stand before an imagined airport terminal and city skyline.",
+      "caption": "Motorbike rental near Tan Son Nhat airport, illustrated conceptually."
+    },
+    "figures": [
+      {
+        "id": "d490f10943be61fefef7a31c66077fa79a7baf5dd4b4f8b34107133b869ac808",
+        "w": 1448,
+        "h": 1086,
+        "after": "which-bike",
+        "alt": "Three stylized scooters of different sizes stand side by side above a helmet on a cream background.",
+        "caption": "A conceptual comparison of motorbike sizes when choosing a rental."
+      }
+    ]
+  }
+}
