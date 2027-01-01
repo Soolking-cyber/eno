@@ -1,5 +1,5 @@
 {
- "source": "c00000b617d4fb59",
+ "source": "aee0181065215e7e",
  "strings": {
   "Private driver and car rental in District 2 and District 7": "第2郡與第7郡的私人司機與租車：價格、應用程式與預訂方式",
   "How to rent a car with a driver in Thao Dien or Phu My Hung: Grab and Xanh SM hourly packages, private operators, self-drive and trips to Long Thanh.": "在 Thao Dien 或 Phu My Hung 租車附司機：Grab 與 Xanh SM 按小時套裝、私人業者、自駕，以及前往 Long Thanh 的行程。",
@@ -14,7 +14,7 @@
   "How much does it cost to rent a car with a driver in District 2 or District 7?": "在第2郡或第7郡租車附司機要多少錢？",
   "On the two big apps, a 4-seat car with a driver costs about {{vnd:350000-430000}} for 2 hours and {{vnd:1200000-1250000}} for 8 hours. That is the published package price as of December 2026, from [Grab](https://www.grab.com/vn/en/grabcar-2-hours-rental-package/) and [Xanh SM](https://www.greensm.com/vn-vi/green-tour). Neither app charges a different price for District 2 or District 7, because both apps price by hours and kilometres, not by district.": "在兩大應用程式上，4 座車附司機的價格約為 2 小時 {{vnd:350000-430000}}、8 小時 {{vnd:1200000-1250000}}。這是截至 2026 年 12 月、來自 [Grab](https://www.grab.com/vn/en/grabcar-2-hours-rental-package/) 與 [Xanh SM](https://www.greensm.com/vn-vi/green-tour) 的公告套裝價格。兩個應用程式都不會因第2郡或第7郡而收取不同價格，因為兩者都是依小時與公里計價，而非依郡計價。",
   "**GrabCar Rent** is Grab's hourly car-with-driver service. Grab says it runs in Ho Chi Minh City, Da Nang and Hanoi. **Green SM Tour** is the package service with a dedicated driver from Xanh SM, the electric taxi company that calls itself Green SM on some pages. Both apps show you the fare before you confirm.": "**GrabCar Rent** 是 Grab 的按小時附司機租車服務。Grab 表示該服務在胡志明市、峴港與河內營運。**Green SM Tour** 是 Xanh SM 提供的套裝服務，附專屬司機；Xanh SM 是電動計程車公司，部分頁面自稱 Green SM。兩個應用程式都會在你確認前顯示車資。",
-  "Hourly car-with-driver packages in Ho Chi Minh City, from Grab's package pages and Xanh SM's Green SM Tour page, read on 11 December 2026 (km = maximum distance included)": "胡志明市按小時附司機的套裝，來自 Grab 套裝頁面與 Xanh SM Green SM Tour 頁面，讀取於 2026 年 12 月 11 日（公里 = 包含的最長里程）",
+  "Hourly car-with-driver packages in Ho Chi Minh City, from Grab's package pages and Xanh SM's Green SM Tour page, read on 1 January 2027 (km = maximum distance included)": "胡志明市按小時附司機的套裝，來自 Grab 套裝頁面與 Xanh SM Green SM Tour 頁面，讀取於 2027 年 1 月 1 日（公里 = 包含的最長里程）",
   "Package": "套裝",
   "Grab, 4-seat": "Grab，4 座",
   "Green SM Car": "Green SM Car",
@@ -39,10 +39,10 @@
   "According to [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/), as of December 2026, a 7-seat car for 8 hours costs {{vnd:1300000}}. The app shows the distance limit for the 7-seat package when you book.": "根據 [Grab](https://www.grab.com/vn/en/grabcar-7-seats-8-hours-rental-package/)，截至 2026 年 12 月，7 座車 8 小時的費用為 {{vnd:1300000}}。預訂時，應用程式會顯示 7 座套裝的距離上限。",
   "What costs extra on top of the package?": "套裝之外還要另外付費的項目有哪些？",
   "Extra kilometres, extra time, parking and airport entry fees cost extra. For a 4-seat Grab car, each kilometre over the limit costs {{vnd:12000}}, according to [Grab's 4-hour package page](https://www.grab.com/vn/en/grabcar-4-seats-4-hour-rental-package/) as of December 2026. Grab's package pages list overtime at {{vnd:40000}} an hour after the package ends. Grab's [main Rent page](https://www.grab.com/vn/en/transport/rent/) gives {{vnd:20000}} per 5 minutes for overtime the driver agrees to. Check the figure the app shows you.": "超出的公里數、超時、停車費與機場進入費需另外付費。Grab 4 座車每超出 1 公里收 {{vnd:12000}}，依據 [Grab 4 小時套裝頁面](https://www.grab.com/vn/en/grabcar-4-seats-4-hour-rental-package/)，截至 2026 年 12 月。Grab 的套裝頁面列出套裝結束後每小時超時費為 {{vnd:40000}}。Grab 的 [主要租車頁面](https://www.grab.com/vn/en/transport/rent/) 則列出司機同意的超時費為每 5 分鐘 {{vnd:20000}}。請以應用程式顯示的金額為準。",
-  "Xanh SM charges {{vnd:1000}} a minute for waiting beyond the package time, according to [Xanh SM](https://www.greensm.com/vn-vi/green-tour) as of December 2026. If you use fewer kilometres than the package includes, you still pay the full package price. Tips are not included in either app's fare.": "根據 [Xanh SM](https://www.greensm.com/vn-vi/green-tour)，截至 2026 年 12 月，超過套裝時間的等待費為每分鐘 {{vnd:1000}}。若實際使用的公里數少於套裝包含的里程，仍需支付完整的套裝價格。兩個應用程式的車資都不包含小費。",
+  "Xanh SM charges {{vnd:1000}} a minute for waiting beyond the package time, according to [Xanh SM](https://www.greensm.com/vn-vi/green-tour) as of December 2026. If you use fewer kilometres than the package includes, you still pay the full package price. Tips are not included in either app's fare. Green SM Tour prices do not apply on public holidays or at Tet, when the price posted in the car applies, according to [Xanh SM](https://www.greensm.com/vn-vi/green-tour). Check that price before you book a car for Tet in February 2027.": "根據 [Xanh SM](https://www.greensm.com/vn-vi/green-tour)，截至 2026 年 12 月，超過套裝時間的等待費為每分鐘 {{vnd:1000}}。若實際使用的公里數少於套裝包含的里程，仍需支付完整的套裝價格。兩個應用程式的車資都不包含小費。根據 [Xanh SM](https://www.greensm.com/vn-vi/green-tour)，Green SM Tour 的價格不適用於國定假日或春節（Tet），屆時以車內張貼的價格為準。在預訂 2027 年 2 月春節用車前，請先確認該價格。",
   "How much do private driver companies charge?": "私人司機公司收費多少？",
   "Private operators usually publish their prices in US dollars per car, and the final price needs a written quote. The figures below are in dollars because that is how the operators list them.": "私人業者通常以美元按車輛公布價格，最終價格需要書面報價。以下價格以美元列出，因為業者就是這樣標示的。",
-  "Published car-with-driver prices from two Ho Chi Minh City operators, in US dollars per car, read on 11 December 2026": "兩家胡志明市業者公布的附司機車輛價格，以美元按車計，讀取於 2026 年 12 月 11 日",
+  "Published car-with-driver prices from two Ho Chi Minh City operators, in US dollars per car, read on 1 January 2027": "兩家胡志明市業者公布的附司機車輛價格，以美元按車計，讀取於 2027 年 1 月 1 日",
   "Operator and service": "業者與服務",
   "4-seat": "4 座",
   "7-seat": "7 座",

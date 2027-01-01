@@ -1,13 +1,13 @@
 {
   "slug": "thay-the-muaban-net-dang-tin-mien-phi",
-  "title": "Thay thế Muaban.net: nơi đăng tin miễn phí năm 2026",
-  "description": "Muaban.net chỉ cho mỗi tài khoản 10 tin miễn phí, sau đó thu phí theo ngày. So sánh các nơi đăng tin rao vặt miễn phí: eno.vn, Chợ Tốt và Facebook.",
+  "title": "Thay thế Muaban.net: nơi đăng tin miễn phí năm 2027",
+  "description": "Từ 4/1/2027 Muaban.net chỉ còn bất động sản. Việc làm, xe cộ chuyển đi đâu và nơi đăng tin miễn phí: eno.vn, Chợ Tốt, Facebook.",
   "h1": "Thay thế Muaban.net: đăng tin rao vặt miễn phí ở đâu tại Việt Nam?",
   "eyebrow": "Mua bán",
-  "intro": "Muaban.net nay chỉ cho mỗi tài khoản 10 tin thường miễn phí, mỗi chuyên mục 1 tin; đăng nhiều hơn thì phải trả phí theo ngày. Nếu bạn muốn tiếp tục đăng tin miễn phí, eno.vn hiện cho đăng tin, xem tin và nhắn tin không mất phí, ở mọi chuyên mục: cho thuê nhà, việc làm, đồ cũ, xe cộ và dịch vụ. Chợ Tốt miễn phí ở nhiều chuyên mục nhưng thu phí bất động sản, xe cộ và điện thoại, còn các nhóm Facebook miễn phí nhưng khó tìm kiếm.",
+  "intro": "Từ ngày 4/1/2027, Muaban.net chỉ còn bất động sản. Việc làm, xe cộ và dịch vụ chuyển sang website riêng, còn đồ điện tử, đồ gia dụng, mặt hàng sở thích và thời trang ngưng hẳn. Muốn đăng tin miễn phí, eno.vn hiện cho đăng tin, xem tin và nhắn tin không mất phí: cho thuê nhà, việc làm, đồ cũ, xe cộ và dịch vụ. Chợ Tốt miễn phí ở nhiều chuyên mục nhưng thu phí bất động sản, xe cộ và điện thoại, còn các nhóm Facebook miễn phí nhưng khó tìm kiếm.",
   "keyPoints": [
     "**eno.vn**: hiện đăng tin, xem tin và nhắn tin đều miễn phí, không có phí đăng tin, và thu 0% khi bạn tự bán.",
-    "**Muaban.net**: 10 tin thường miễn phí mỗi tài khoản, sau đó từ {{vnd:3000}}/ngày mỗi tin, mua tối thiểu 15 ngày.",
+    "**Muaban.net**: từ 4/1/2027 chỉ còn bất động sản, từ {{vnd:3000}}/ngày mỗi tin, mua tối thiểu 15 ngày. 10 tin miễn phí mỗi tài khoản đã tạm dừng từ ngày 2/11/2026.",
     "**Chợ Tốt**: đa số chuyên mục miễn phí; bất động sản từ {{vnd:31500}}, ô tô và xe máy từ {{vnd:21000}} mỗi tin được duyệt.",
     "**Các nhóm Facebook**: miễn phí, nhưng nhóm chỉ là bảng tin: bài đăng trôi đi và không lọc được theo giá hay khu vực."
   ],
@@ -18,11 +18,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Muaban.net có năm loại tin: Nổi Bật, VIPS, VIP 1, VIP 2 và tin thường, giá từ {{vnd:3000}}/ngày mỗi tin, đã gồm VAT. Tin thường phải mua tối thiểu 15 ngày, và gói đăng tin giúp giảm giá còn từ {{vnd:1000}} mỗi tin một ngày."
+          "text": "Từ ngày 4/1/2027, Muaban.net chỉ còn bất động sản, theo [thông báo của trang](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/). Việc làm chuyển sang vieclam.net, xe máy sang muaxemay.net, ô tô sang muaoto.net, đối tác và cộng đồng sang thongbao.net, dịch vụ sang dichvu365.vn. Đồ điện tử, điện máy và đồ gia dụng, sở thích và mặt hàng khác, thời trang và mỹ phẩm ngưng hoạt động và không chuyển đi đâu."
         },
         {
           "type": "p",
-          "text": "Phần miễn phí khá ít: 10 tin thường miễn phí mỗi tài khoản, mỗi chuyên mục 1 tin, hiển thị 10 ngày và được miễn phí lại sau mỗi 30 ngày nếu đã xác thực email. Ai đăng nhiều hơn số đó thì phải trả phí cho mỗi ngày tin hiển thị."
+          "text": "Với bất động sản, Muaban.net có năm loại tin: Nổi Bật, VIPS, VIP 1, VIP 2 và tin thường, giá từ {{vnd:3000}}/ngày, đã gồm VAT, mua tối thiểu 15 ngày; gói đăng tin từ {{vnd:1000}} mỗi tin một ngày. 10 tin miễn phí mỗi tài khoản đã tạm dừng từ ngày 2/11/2026, theo [trang tin miễn phí](https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/), trong thời gian đó tin mới tính theo bảng giá."
         }
       ]
     },
@@ -32,7 +32,7 @@
       "blocks": [
         {
           "type": "table",
-          "caption": "Phí đăng tin theo công bố của từng trang, kiểm tra ngày 19/11/2026.",
+          "caption": "Phí đăng tin theo công bố của từng trang, kiểm tra ngày 1/1/2027.",
           "headers": [
             "Trang",
             "Phí đăng tin",
@@ -46,8 +46,8 @@
             ],
             [
               "Muaban.net",
-              "10 tin thường miễn phí; sau đó từ {{vnd:3000}}/ngày, tối thiểu 15 ngày",
-              "Bất động sản, ô tô, xe máy"
+              "Tin miễn phí tạm dừng từ 2/11/2026; từ {{vnd:3000}}/ngày, tối thiểu 15 ngày",
+              "Từ 4/1/2027 chỉ còn bất động sản"
             ],
             [
               "Chợ Tốt",
@@ -129,7 +129,7 @@
     },
     {
       "q": "Muaban.net hiện thu phí bao nhiêu?",
-      "a": "Mỗi tài khoản được 10 tin thường miễn phí, mỗi chuyên mục 1 tin, hiển thị 10 ngày và được miễn phí lại sau mỗi 30 ngày nếu đã xác thực email. Ngoài số đó, tin thường có giá từ 3.000 đ/ngày và phải mua tối thiểu 15 ngày; tin VIP đắt hơn. Xem bảng giá của Muaban.net để biết mức mới nhất."
+      "a": "Từ ngày 4/1/2027, Muaban.net chỉ còn bất động sản. 10 tin thường miễn phí, mỗi chuyên mục 1 tin, đã tạm dừng từ ngày 2/11/2026 nên tin mới tính theo bảng giá: tin thường có giá từ 3.000 đ/ngày và phải mua tối thiểu 15 ngày; tin VIP đắt hơn. Xem bảng giá của Muaban.net để biết mức mới nhất."
     },
     {
       "q": "Chợ Tốt có miễn phí không?",
@@ -169,10 +169,20 @@
       "title": "Quy chế hoạt động eno.vn",
       "publisher": "eno.vn",
       "url": "https://eno.vn/regulations"
+    },
+    {
+      "title": "Tặng 10 tin miễn phí cho khách hàng sử dụng Muaban.net",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/"
+    },
+    {
+      "title": "Thông báo Muaban.net thay đổi hệ thống website",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/"
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-19",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "9b59a1f2f8a63e908a8fbe3d6dadaf5f790545b70acc5e48b4094ab74084f12a",

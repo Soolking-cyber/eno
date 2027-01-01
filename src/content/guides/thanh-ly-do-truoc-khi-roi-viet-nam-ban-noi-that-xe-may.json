@@ -94,7 +94,7 @@
         },
         {
           "type": "table",
-          "caption": "Nơi bán đồ gia dụng ở Việt Nam, đọc trên trang của từng đơn vị ngày 16 tháng 12 năm 2026",
+          "caption": "Nơi bán đồ gia dụng ở Việt Nam, đọc trên trang của từng đơn vị ngày 16 tháng 12 năm 2026, riêng phí Chợ Tốt và thông báo của Muaban.net đọc ngày 1 tháng 1 năm 2027",
           "headers": [
             "Kênh",
             "Chi phí đăng bài",
@@ -110,15 +110,15 @@
             ],
             [
               "Chợ Tốt ([Chợ Tốt](https://www.chotot.com/kinh-nghiem/co-do-tot-ban-la-chot.html))",
-              "Đăng ký bằng số điện thoại hoặc tài khoản Facebook, Google, Apple, rồi xác minh bằng mã SMS",
+              "Đăng ký bằng số điện thoại hoặc tài khoản Facebook, Google, Apple, rồi xác minh bằng mã SMS. Cá nhân được đăng hai tin không mất phí mỗi 180 ngày ở các mục nội thất, đồ gia dụng và đồ điện tử, sau đó {{vnd:6000-15000}} mỗi tin được duyệt, chưa gồm VAT; xe máy được một tin, sau đó từ {{vnd:21000}} ([bảng phí Chợ Tốt](https://trogiup.chotot.com/nguoi-ban/quy-dinh-dang-tin-doi-voi-cac-chuyen-muc-co-thu-phi/))",
               "Đồ gia dụng, xe máy, người mua trong nước khắp thành phố",
               "Tin đăng và trò chuyện đều bằng tiếng Việt"
             ],
             [
-              "Muaban.net ([Muaban.net](https://muaban.net/wiki/?p=760))",
-              "Mỗi danh mục được đăng một tin không mất phí; tin trả phí từ {{vnd:3000}} một ngày, tối thiểu 10 ngày, theo phần hỏi đáp của Muaban.net cập nhật tháng 7 năm 2025",
-              "Đồ gia dụng và đồ điện tử cho người mua Việt Nam",
-              "Tin đăng không mất phí chỉ giới hạn một tin cho mỗi danh mục"
+              "Muaban.net ([Muaban.net](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/))",
+              "Từ 4/1/2027 chỉ còn bất động sản, tin đồ gia dụng bị gỡ ([thông báo](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/))",
+              "Chỉ tin bất động sản",
+              "Không còn chỗ cho nội thất, đồ gia dụng hay đồ điện tử"
             ],
             [
               "eno.vn (sàn rao vặt của chính trang này)",
@@ -391,14 +391,14 @@
       "url": "https://fptshop.com.vn/thu-cu-doi-moi/samsung"
     },
     {
-      "title": "Tôi có được đăng tin miễn phí trên Muaban.net không?",
-      "publisher": "Muaban.net",
-      "url": "https://muaban.net/wiki/?p=760"
-    },
-    {
       "title": "Có đồ tốt, bán là chốt",
       "publisher": "Chợ Tốt",
       "url": "https://www.chotot.com/kinh-nghiem/co-do-tot-ban-la-chot.html"
+    },
+    {
+      "title": "Quy định đăng tin đối với chuyên mục có thu phí trên Chợ Tốt",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/nguoi-ban/quy-dinh-dang-tin-doi-voi-cac-chuyen-muc-co-thu-phi/"
     },
     {
       "title": "Cách Marketplace hoạt động",
@@ -414,6 +414,11 @@
       "title": "Thu Mua Đồ Cũ",
       "publisher": "Yellow Pages Vietnam",
       "url": "https://yellowpages.vn/tgcls/10488920/Thu-Mua-Đồ-Cũ.html?i=0"
+    },
+    {
+      "title": "Thông báo Muaban.net thay đổi hệ thống website",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/"
     }
   ],
   "related": [
@@ -421,7 +426,7 @@
     "banking-and-sending-money-home-from-vietnam",
     "motorbike-licence-in-vietnam-for-foreigners"
   ],
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "805c605ab901ae2a3e0ff63de1c3fc8f65c4d6668aa5d7bbfa3a6eed12da3f31",

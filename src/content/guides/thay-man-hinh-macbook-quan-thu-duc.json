@@ -10,7 +10,7 @@
     "Theo bảng giá TopCare (AASP do Thế Giới Di Động vận hành) cập nhật ngày 14/10/2026, thay màn MacBook Air M1 hết {{vnd:11100000}}, còn MacBook Pro 16 inch từ 2021 trở đi hết {{vnd:22800000}}. Đây là giá riêng của TopCare, nơi không có chi nhánh ở Thủ Đức. CareS không đăng giá và có thể tính khác.",
     "Theo điều khoản sửa chữa của Apple, linh kiện thay tại Apple hoặc trung tâm ủy quyền được bảo hành **90 ngày**. Trang hỗ trợ của Apple ghi thêm: hoặc trong thời hạn còn lại của bảo hành Apple, tùy thời hạn nào dài hơn. Theo trang sửa Mac của Apple, các trung tâm ủy quyền tự quyết định phí. AASP báo giá ước tính sau khi kiểm tra máy.",
     "Bảo hành 1 năm của Apple không áp dụng cho màn vỡ do rơi, va đập hay vào nước. Máy đã sửa ở nơi không được Apple ủy quyền cũng có thể mất bảo hành cho phần hư hỏng do lần sửa đó gây ra.",
-    "Điện Thoại Vui, chuỗi sửa chữa thuộc nhóm CellphoneS, có bảng giá thay màn MacBook theo từng đời máy. Theo bảng giá đọc ngày 3/12/2026, MacBook Air M1 A2337 có giá **{{vnd:4500000-5700000}}** cho màn rời (chỉ thay tấm nền, loại GenALap A+ hoặc GenALap Pro) và {{vnd:7800000}} cho nguyên khung (cả cụm). Về bảo hành, từng mục giá ghi 6 tháng, phần hỏi đáp ghi 6 đến 12 tháng. Theo CellphoneS, Điện Thoại Vui trở thành trung tâm bảo hành ủy quyền Apple từ tháng 11/2021, nhưng bạn cần tra trên trang của Apple xem từng chi nhánh có được ủy quyền không."
+    "Điện Thoại Vui, chuỗi sửa chữa thuộc nhóm CellphoneS, có bảng giá thay màn MacBook theo từng đời máy. Theo bảng giá đọc ngày 1/1/2027, MacBook Air M1 A2337 có giá **{{vnd:4500000-5800000}}** cho màn rời (chỉ thay tấm nền, loại GenALap A+ hoặc GenALap Pro) và {{vnd:7800000}} cho nguyên khung (cả cụm). Về bảo hành, từng mục giá ghi 6 tháng, phần hỏi đáp ghi 6 đến 12 tháng. Theo CellphoneS, Điện Thoại Vui trở thành trung tâm bảo hành ủy quyền Apple từ tháng 11/2021, nhưng bạn cần tra trên trang của Apple xem từng chi nhánh có được ủy quyền không."
   ],
   "sections": [
     {
@@ -139,11 +139,11 @@
         },
         {
           "type": "p",
-          "text": "Điện Thoại Vui có bảng giá thay màn MacBook theo từng đời máy và từng loại màn. Theo [bảng giá thay màn hình MacBook của Điện Thoại Vui](https://dienthoaivui.com.vn/sua-chua-macbook/thay-man-hinh-macbook), đọc ngày 3/12/2026, MacBook Air M1 (A2337) có giá {{vnd:4500000-5700000}} cho màn rời và {{vnd:7800000}} cho nguyên khung. Trang chia hai loại: màn rời, tức chỉ thay tấm nền, và nguyên khung, tức thay cả cụm màn. Các mức giá dưới đây là màn GenALap A+ hoặc Pro; vài mục khác không ghi loại màn. Trang không giải thích hai tên này. Trang ghi giá đã gồm VAT và có xuất hóa đơn điện tử."
+          "text": "Điện Thoại Vui có bảng giá thay màn MacBook theo từng đời máy và từng loại màn. Theo [bảng giá thay màn hình MacBook của Điện Thoại Vui](https://dienthoaivui.com.vn/sua-chua-macbook/thay-man-hinh-macbook), đọc ngày 1/1/2027, MacBook Air M1 (A2337) có giá {{vnd:4500000-5800000}} cho màn rời và {{vnd:7800000}} cho nguyên khung. Trang chia hai loại: màn rời, tức chỉ thay tấm nền, và nguyên khung, tức thay cả cụm màn. Các mức giá dưới đây là màn GenALap A+ hoặc Pro; vài mục khác không ghi loại màn. Trang không giải thích hai tên này. Trang ghi giá đã gồm VAT và có xuất hóa đơn điện tử."
         },
         {
           "type": "table",
-          "caption": "Giá thay màn MacBook tại Điện Thoại Vui (TP.HCM), theo bảng giá của Điện Thoại Vui đọc ngày 3/12/2026",
+          "caption": "Giá thay màn MacBook tại Điện Thoại Vui (TP.HCM), theo bảng giá của Điện Thoại Vui đọc ngày 1/1/2027",
           "headers": [
             "Đời máy (mã máy)",
             "Loại màn",
@@ -158,7 +158,7 @@
             [
               "MacBook Air M1 2020 (A2337)",
               "Màn rời, GenALap Pro",
-              "{{vnd:5700000}}"
+              "{{vnd:5800000}}"
             ],
             [
               "MacBook Air M1 2020 (A2337)",
@@ -168,7 +168,7 @@
             [
               "MacBook Air M2 2022 13 inch (A2681)",
               "Màn rời, GenALap Pro",
-              "{{vnd:5800000}}"
+              "{{vnd:5800000-5900000}}"
             ],
             [
               "MacBook Air M2 2022 13 inch (A2681)",
@@ -178,12 +178,12 @@
             [
               "MacBook Air M4 2025 13 inch (A3240)",
               "Màn rời, GenALap Pro",
-              "{{vnd:5800000}}"
+              "{{vnd:5900000}}"
             ],
             [
               "MacBook Pro M1 2020 13 inch (A2338)",
               "Màn rời, GenALap A+ / GenALap Pro",
-              "{{vnd:5700000}} / {{vnd:6900000}}"
+              "{{vnd:5900000}} / {{vnd:7200000}}"
             ],
             [
               "MacBook Pro M1 2020 13 inch (A2338)",
@@ -193,7 +193,7 @@
             [
               "MacBook Pro 14 inch 2021 (A2442)",
               "Màn rời, GenALap A+ / GenALap Pro",
-              "{{vnd:9800000}} / {{vnd:10800000}}"
+              "{{vnd:10000000}} / {{vnd:10800000}}"
             ],
             [
               "MacBook Pro 14 inch 2021/2022 (A2442)",
@@ -480,7 +480,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-03",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "2a4060180de0c7797d850a3666dfd388ceed125175e63c4f48f79486370aa77d",

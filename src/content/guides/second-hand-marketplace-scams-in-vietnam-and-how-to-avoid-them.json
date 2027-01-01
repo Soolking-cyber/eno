@@ -7,7 +7,7 @@
   "intro": "To avoid second-hand marketplace scams in Vietnam, pay no deposit before you have seen the item, and distrust prices at half or a third of new, the pattern Hung Yen police described in July 2026. If your banking app warns you about the recipient, stop. According to the State Bank of Vietnam, customers had paused or cancelled transfers about 3.6 million times after such warnings by 20 December 2026.",
   "keyPoints": [
     "**The deposit is the scam.** Police describe sellers who take a deposit or full payment, then block you and delete the post, according to [Hung Yen police, July 2026](https://cafef.vn/thong-bao-quan-trong-toi-nguoi-hay-mua-hang-online-188260710213836326.chn).",
-    "**Cho Tot no longer holds your money.** Its [operating rules](https://trogiup.chotot.com/nguoi-mua/quy-che-hoat-dong-san-giao-dich-thuong-mai-dien-tu-tren-website-cho-tot), read on 26 December 2026, mark both its deposit and guaranteed payment features as discontinued.",
+    "**Cho Tot no longer holds your money.** Its [operating rules](https://trogiup.chotot.com/nguoi-mua/quy-che-hoat-dong-san-giao-dich-thuong-mai-dien-tu-tren-website-cho-tot), read on 1 January 2027, mark both its deposit and guaranteed payment features as discontinued.",
     "**Sellers are targets too.** A screenshot of a transfer proves nothing: hand over the item only when the money shows in your own account.",
     "**With vehicles, a real owner and a real bike or car are not enough.** Check that the account you pay belongs to the owner on the registration.",
     "**Call your bank first, then go to the police.** Anyone who later offers to recover the money for a fee is probably running a second scam."
@@ -171,7 +171,7 @@
         },
         {
           "type": "p",
-          "text": "Be wary of large holding deposits as well. [Police in Nam Do Son ward, Hai Phong](https://cafef.vn/cong-an-phat-canh-bao-khan-nguoi-dan-mua-o-to-xe-may-can-dac-biet-chu-y-188261114144840366.chn) said in November 2026 that vehicle scammers usually ask for 20% to 50% of the value, then add transport, paperwork or customs fees. Some also forge vehicle papers and identity cards, so a photo of documents is not proof. See [buying a used motorbike](/guides/buy-used-motorbike-vietnam) for the papers."
+          "text": "Be wary of large holding deposits as well. [Police in Nam Do Son ward, Hai Phong](https://cafef.vn/cong-an-phat-canh-bao-khan-nguoi-dan-mua-o-to-xe-may-can-dac-biet-chu-y-188261114144840366.chn) said in November 2026 that vehicle scammers usually ask for 20% to 50% of the value, then add transport, paperwork or customs fees. Some also forge vehicle papers and identity cards, so a photo of documents is not proof. See [buying a used motorbike](/guides/buy-used-motorbike-vietnam) for the papers. Banks are also expected to add a 24-hour wait from 1 March 2027 for large online transfers to a new recipient, above {{vnd:400000000}} unless you set your own limit ([VOV](https://vov.vn/kinh-te/chuyen-tien-tren-400-trieu-phai-cho-24-gio-ngan-hang-nha-nuoc-noi-gi-post1318391.vov))."
         }
       ]
     },
@@ -181,11 +181,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Of the four compared here, only Shopee publishes a buyer guarantee with a refund window that we could confirm for Vietnam. On the other three, treat the deal as a private sale and pay at handover."
+          "text": "Of the four compared here, only Shopee publishes a buyer guarantee with a refund window that we could confirm for Vietnam. On the other three, treat the deal as a private sale and pay at handover. From 1 January 2027, marketplaces with online ordering must also verify their sellers' identity electronically, under Decree 248/2026 ([Tilleke & Gibbins](https://www.tilleke.com/insights/vietnam-issues-new-requirements-for-e-commerce-platforms/)). A verified identity does not make a deal safe."
         },
         {
           "type": "table",
-          "caption": "Payment protection on four marketplaces, from each one's own pages, read on 26 December 2026",
+          "caption": "Payment protection on four marketplaces, from each one's own pages, read on 1 January 2027",
           "headers": [
             "Marketplace",
             "Best for",
@@ -410,6 +410,16 @@
       "title": "Safety",
       "publisher": "eno.vn",
       "url": "https://eno.vn/safety"
+    },
+    {
+      "title": "Vietnam Issues New Requirements for E-Commerce Platforms",
+      "publisher": "Tilleke & Gibbins",
+      "url": "https://www.tilleke.com/insights/vietnam-issues-new-requirements-for-e-commerce-platforms/"
+    },
+    {
+      "title": "Chuyển tiền trên 400 triệu phải chờ 24 giờ: Ngân hàng Nhà nước nói gì?",
+      "publisher": "VOV",
+      "url": "https://vov.vn/kinh-te/chuyen-tien-tren-400-trieu-phai-cho-24-gio-ngan-hang-nha-nuoc-noi-gi-post1318391.vov"
     }
   ],
   "related": [
@@ -419,7 +429,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "abb28959ac86d33ffb8e731a7c85ee078d1aa32c7921bd9f04b4dac6a607ec1d",

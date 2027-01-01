@@ -4,9 +4,9 @@
   "description": "Giá phòng trọ cho thuê theo thành phố và theo quận ở TP. Hồ Chí Minh, tiền điện, nước tính thêm, quy định đặt cọc và những điều hợp đồng thuê phòng phải có.",
   "h1": "Phòng trọ cho thuê ở Việt Nam: giá bao nhiêu, phải trả thêm gì và ký thế nào cho an toàn",
   "eyebrow": "Thuê phòng trọ",
-  "intro": "Phòng trọ cho thuê ở Việt Nam rẻ nhất tại các quận ngoại thành và đắt nhất ở trung tâm, tiền cọc bằng một đến hai tháng tiền thuê, điện nước tính thêm, theo trang tin đăng Phongtro123 vào tháng 12 năm 2026. Giá trên tin đăng hiếm khi là toàn bộ số tiền phải trả: điện, nước, gửi xe và phí dịch vụ thường tính riêng. Dưới đây là giá thuê theo thành phố, quận và loại phòng, mức trần pháp luật đặt ra cho tiền điện và những điều cần ghi vào hợp đồng.",
+  "intro": "Phòng trọ cho thuê ở Việt Nam rẻ nhất tại các quận ngoại thành và đắt nhất ở trung tâm, tiền cọc bằng một đến hai tháng tiền thuê, điện nước tính thêm, theo trang tin đăng Phongtro123 vào tháng 1 năm 2027. Giá trên tin đăng hiếm khi là toàn bộ số tiền phải trả: điện, nước, gửi xe và phí dịch vụ thường tính riêng. Dưới đây là giá thuê theo thành phố, quận và loại phòng, mức trần pháp luật đặt ra cho tiền điện và những điều cần ghi vào hợp đồng.",
   "keyPoints": [
-    "Tại TP. Hồ Chí Minh, phòng có gác ở khu cận trung tâm có giá khoảng {{vnd:2500000-4500000}} mỗi tháng, theo [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), tính đến tháng 12 năm 2026.",
+    "Tại TP. Hồ Chí Minh, phòng có gác ở khu cận trung tâm có giá khoảng {{vnd:2500000-4500000}} mỗi tháng, theo [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), xem ngày 1 tháng 1 năm 2027.",
     "Chủ trọ bán lại điện không được thu tổng cộng nhiều hơn số tiền trên hóa đơn hằng tháng của công ty điện lực, theo [Cổng chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/quy-dinh-gia-ban-le-dien-sinh-hoat-119251209090437888.htm).",
     "Từ ngày 25 tháng 5 năm 2026, thu tiền điện sinh hoạt của người thuê cao hơn quy định bị phạt {{vnd:20000000-30000000}}, theo Nghị định 133/2026, dẫn theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html).",
     "Hợp đồng phải được lập thành văn bản, theo [Điều 163 Luật Nhà ở 2023](https://hethongphapluat.com/luat-nha-o-2023/dieu-163). Hãy xem phòng trước khi đặt bất kỳ khoản cọc nào.",
@@ -23,7 +23,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê phòng theo thành phố, mỗi tháng. Nguồn: [Mogi](https://mogi.vn/thue-phong-tro-nha-tro), tính đến tháng 12 năm 2026. Đây là khoảng giá tham khảo của một trang tin đăng, không phải số liệu thống kê chính thức.",
+          "caption": "Giá chào thuê phòng theo thành phố, mỗi tháng. Nguồn: [Mogi](https://mogi.vn/thue-phong-tro-nha-tro), xem ngày 1 tháng 1 năm 2027. Đây là khoảng giá tham khảo của một trang tin đăng, không phải số liệu thống kê chính thức.",
           "headers": [
             "Thành phố",
             "Giá thuê phòng mỗi tháng"
@@ -53,7 +53,7 @@
         },
         {
           "type": "p",
-          "text": "Gần các trường đại học, khoảng giá hẹp hơn: {{vnd:2500000-4500000}} ở TP. Hồ Chí Minh và {{vnd:2000000-4000000}} ở Hà Nội, theo [trang phòng trọ sinh viên của Mogi](https://mogi.vn/tag/phong-tro-nha-tro-sinh-vien), tính đến tháng 12 năm 2026."
+          "text": "Gần các trường đại học, khoảng giá hẹp hơn: {{vnd:2500000-4500000}} ở TP. Hồ Chí Minh và {{vnd:2000000-4000000}} ở Hà Nội, theo [trang phòng trọ sinh viên của Mogi](https://mogi.vn/tag/phong-tro-nha-tro-sinh-vien), xem ngày 1 tháng 1 năm 2027."
         },
         {
           "type": "h3",
@@ -65,7 +65,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá thuê tại TP. Hồ Chí Minh theo loại phòng, mỗi tháng. Nguồn: [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), tính đến tháng 12 năm 2026.",
+          "caption": "Giá thuê tại TP. Hồ Chí Minh theo loại phòng, mỗi tháng. Nguồn: [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), xem ngày 1 tháng 1 năm 2027.",
           "headers": [
             "Loại phòng",
             "Giá thuê mỗi tháng",
@@ -105,7 +105,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê phòng theo tên quận cũ, mỗi tháng. Nguồn: bảng giá tháng 12 năm 2026 của [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), và [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh), xem ngày 29 tháng 12 năm 2026.",
+          "caption": "Giá chào thuê phòng theo tên quận cũ, mỗi tháng. Nguồn: bảng giá tháng 1 năm 2027 của [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), và [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh), cả hai xem ngày 1 tháng 1 năm 2027.",
           "headers": [
             "Quận",
             "Phongtro123",
@@ -205,7 +205,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá thuê phòng tham khảo theo phường mới, mỗi tháng. Nguồn: trang [Hà Nội](https://mogi.vn/ha-noi/thue-phong-tro-nha-tro) và [Đà Nẵng](https://mogi.vn/da-nang/thue-phong-tro-nha-tro) của Mogi, tính đến tháng 12 năm 2026. Mogi cho biết giá thực tế có thể chênh 10–15%.",
+          "caption": "Giá thuê phòng tham khảo theo phường mới, mỗi tháng. Nguồn: trang [Hà Nội](https://mogi.vn/ha-noi/thue-phong-tro-nha-tro) và [Đà Nẵng](https://mogi.vn/da-nang/thue-phong-tro-nha-tro) của Mogi, xem ngày 1 tháng 1 năm 2027. Mogi cho biết giá thực tế có thể chênh 10–15%.",
           "headers": [
             "Thành phố",
             "Phường",
@@ -277,7 +277,7 @@
           "type": "ul",
           "items": [
             "**Điện:** một số chủ trọ ở TP. Hồ Chí Minh thu giá cố định {{vnd:3800-4000}} mỗi kWh, số khác thu {{vnd:4500-5000}}, theo [Znews](https://znews.vn/so-cong-thuong-tphcm-noi-gi-ve-gia-dien-nha-tro-5000-dongkwh-post1651510.html), tính đến tháng 5 năm 2026.",
-            "**Nước:** khoảng {{vnd:15000-25000}} mỗi m³ nếu có đồng hồ, hoặc {{vnd:80000-100000}} mỗi người một tháng nếu không có, theo [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), tính đến tháng 12 năm 2026.",
+            "**Nước:** khoảng {{vnd:15000-25000}} mỗi m³ nếu có đồng hồ, hoặc {{vnd:80000-100000}} mỗi người một tháng nếu không có, theo [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), xem ngày 1 tháng 1 năm 2027.",
             "**Gửi xe:** mỗi nơi một khác. Ngày 29 tháng 12 năm 2026, một tin đăng ở Bình Tân trên [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh) thu {{vnd:100000}} mỗi xe, trong khi một số phòng khác đã gồm phí này.",
             "**Phí dịch vụ và internet:** chúng tôi không tìm thấy mức giá chuẩn. Hãy hỏi số tiền và phí đó gồm những gì."
           ]
@@ -322,7 +322,7 @@
         },
         {
           "type": "p",
-          "text": "Để tự tính tiền điện của mình, hãy xem [cách tính tiền điện phòng trọ](/huong-dan/cach-tinh-tien-dien-phong-tro)."
+          "text": "Hóa đơn điện còn cộng thuế VAT, [trở lại mức 10% từ ngày 1 tháng 1 năm 2027](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm), nên dòng tính theo bậc 2 là {{vnd:251790}} sau thuế. Để tự tính tiền điện của mình, hãy xem [cách tính tiền điện phòng trọ](/huong-dan/cach-tinh-tien-dien-phong-tro)."
         }
       ]
     },
@@ -454,7 +454,7 @@
         },
         {
           "type": "p",
-          "text": "Thông thường tiền cọc bằng một đến hai tháng tiền thuê, và phòng giá rẻ thường yêu cầu một tháng, theo [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), tính đến tháng 12 năm 2026. Theo [Điều 328 Bộ luật Dân sự](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-328), nếu hợp đồng được thực hiện thì tiền cọc được trả lại hoặc được trừ vào khoản bạn phải trả."
+          "text": "Thông thường tiền cọc bằng một đến hai tháng tiền thuê, và phòng giá rẻ thường yêu cầu một tháng, theo [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), xem ngày 1 tháng 1 năm 2027. Theo [Điều 328 Bộ luật Dân sự](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-328), nếu hợp đồng được thực hiện thì tiền cọc được trả lại hoặc được trừ vào khoản bạn phải trả."
         },
         {
           "type": "p",
@@ -591,6 +591,11 @@
       "title": "Rooms for rent in Da Nang",
       "publisher": "Mogi",
       "url": "https://mogi.vn/da-nang/thue-phong-tro-nha-tro"
+    },
+    {
+      "title": "Thuế VAT trở lại 10% từ ngày 1/1/2027, gồm cả điện sinh hoạt",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [
@@ -599,7 +604,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-29",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "cf864440ae1062667a286f027f89e5e866d1bc103024ca2b7f5ecd47e2282621",

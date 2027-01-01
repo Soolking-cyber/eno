@@ -6,7 +6,7 @@
   "eyebrow": "Used electronics",
   "intro": "A used MacBook in Vietnam is worth buying from the M1 chip (2020) onwards: Intel models cannot run macOS 27, released on 14 September 2026, according to MacRumors. Below are asking prices by model, memory and storage, read on eno.vn on 26 December 2026, next to shop prices and what dealers pay. Before you pay, check four things on the machine itself: Activation Lock, company management, battery condition and the serial number.",
   "keyPoints": [
-    "**Air M1, 256GB:** {{vnd:13490000-15490000}} depending on cosmetic grade, according to [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu/macbook-air-cu), as of 26 December 2026.",
+    "**Air M1, 256GB:** {{vnd:13690000-15690000}} depending on cosmetic grade, according to [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu/macbook-air-cu), as of 1 January 2027.",
     "**Memory costs more than storage.** In the eno.vn listings read on 26 December 2026, going from 8GB to 16GB on a 15-inch Air M2 added {{vnd:4640000}}, while going from 256GB to 512GB added {{vnd:2270000}}.",
     "**No Intel MacBook is on Apple's list for macOS 27.** The oldest supported models are the [M1 machines from 2020](https://support.apple.com/en-us/127255).",
     "**A worn battery changes the price.** An authorised replacement for an Air M1 costs {{vnd:4600000}}, according to [TopCare's price list](https://www.thegioididong.com/hoi-dap/bang-gia-thay-pin-macbook-1580948), as of 14 October 2026.",
@@ -205,7 +205,7 @@
         },
         {
           "type": "table",
-          "caption": "Shop prices from [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) (26 December 2026), market ranges from [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook) (28 November 2026), dealer buy-in guide prices from [Thu Mua Đồ Cũ Top 1](https://thumuadocutop1.com/bang-gia-thu-mua-macbook-cu/) in Ho Chi Minh City (November 2026)",
+          "caption": "Shop prices from [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) (26 December 2026; the Air M1 price 1 January 2027), market ranges from [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook) (28 November 2026), dealer buy-in guide prices from [Thu Mua Đồ Cũ Top 1](https://thumuadocutop1.com/bang-gia-thu-mua-macbook-cu/) in Ho Chi Minh City (November 2026)",
           "headers": [
             "Model",
             "Shop price",
@@ -215,7 +215,7 @@
           "rows": [
             [
               "Air M1, 256GB",
-              "{{vnd:13490000-15490000}}",
+              "{{vnd:13690000-15690000}}",
               "{{vnd:10000000-15500000}}",
               "{{vnd:7000000-9500000}} (8GB)"
             ],
@@ -269,7 +269,7 @@
           "type": "callout",
           "tone": "tip",
           "title": "Compare the MacBook Neo before buying an M1",
-          "text": "A used MacBook Neo (2026, 8GB / 256GB) in good condition was {{vnd:15690000}} at [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) on 26 December 2026, close to its {{vnd:15490000}} for a clean 2020 Air M1. The Neo is about six years newer, so its battery is likely to have far less wear."
+          "text": "A used MacBook Neo (2026, 8GB / 256GB) in good condition was {{vnd:15890000}} at [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) on 1 January 2027, close to its {{vnd:15690000}} for a clean 2020 Air M1. The Neo is about six years newer, so its battery is likely to have far less wear."
         }
       ]
     },
@@ -390,7 +390,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Deduct the full repair price, because a damaged screen can cost most of what an older Air is worth. An authorised Air M1 screen is {{vnd:11100000}}, about 72% of the {{vnd:15490000}} shop price for a clean one."
+          "text": "Deduct the full repair price, because a damaged screen can cost most of what an older Air is worth. An authorised Air M1 screen is {{vnd:11100000}}, about 71% of the {{vnd:15690000}} shop price for a clean one."
         },
         {
           "type": "table",
@@ -449,7 +449,7 @@
         },
         {
           "type": "table",
-          "caption": "Places to buy a used MacBook, read on 26 December 2026; prices are examples for the unit named",
+          "caption": "Places to buy a used MacBook, read on 26 December 2026 (Thế Giới Di Động and Điện Thoại Vui on 1 January 2027); prices are examples for the unit named",
           "headers": [
             "Where",
             "Example price",
@@ -460,14 +460,14 @@
           "rows": [
             [
               "[Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook)",
-              "Air M4 15-inch, 16GB / 256GB: from {{vnd:24250000}}",
+              "Air M4 15-inch, 16GB / 256GB: from {{vnd:24700000}}",
               "1 month; a refund for a technical fault costs 10% of the invoice",
               "Recent models",
               "No returns from the second month"
             ],
             [
               "[Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu)",
-              "Air M1, 256GB: {{vnd:13490000-15490000}}",
+              "Air M1, 256GB: {{vnd:13690000-15690000}}",
               "6 months on used units, 12 on \"activated\" ones; 30-day exchange for hardware faults",
               "Choosing by cosmetic grade",
               "Many units marked \"coming soon\""

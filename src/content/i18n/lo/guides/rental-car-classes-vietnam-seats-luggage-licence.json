@@ -1,5 +1,5 @@
 {
- "source": "b63f3a661cf9118e",
+ "source": "0700e073d754f0c6",
  "strings": {
   "Self-drive car rental in Vietnam: car classes and licences": "ເຊົ່າລົດຂັບເອງໃນຫວຽດນາມ: ປະເພດລົດ ແລະ ໃບຂັບຂີ່",
   "Seats, luggage, rental models and the licence each needs, from small hatchback to 16-seat van, with the 18-seat catch and what foreign drivers must carry.": "ບ່ອນນັ່ງ, ກະເປົາ, ລຸ້ນລົດເຊົ່າ ແລະ ໃບຂັບຂີ່ທີ່ຕ້ອງໃຊ້ ແຕ່ແຮັດແບັກນ້ອຍຫາລົດຕູ້ 16 ບ່ອນ, ຂໍ້ຄວນລະວັງ 18 ບ່ອນ ແລະ ເອກະສານທີ່ຄົນຂັບຕ່າງຊາດຕ້ອງພົກ.",
@@ -79,7 +79,7 @@
   "A shop handing you the keys does not make your licence valid. If yours does not qualify, hire a car with a driver, who then needs the right licence instead of you.": "ການທີ່ຮ້ານມອບກະແຈລົດໃຫ້ທ່ານ ບໍ່ໄດ້ເຮັດໃຫ້ໃບຂັບຂີ່ຂອງທ່ານຖືກຕ້ອງ. ຖ້າໃບຂັບຂີ່ຂອງທ່ານບໍ່ເຂົ້າເງື່ອນໄຂ, ໃຫ້ເຊົ່າລົດພ້ອມຄົນຂັບ, ເຊິ່ງຄົນຂັບຈະເປັນຜູ້ຕ້ອງມີໃບຂັບຂີ່ທີ່ຖືກຕ້ອງແທນທ່ານ.",
   "What does it cost to rent a car in Vietnam by class?": "ຄ່າເຊົ່າລົດໃນຫວຽດນາມແຕ່ລະປະເພດເທົ່າໃດ?",
   "In Ho Chi Minh City, the smallest hatchbacks start around {{vnd:700000}} a day, and common 7-seaters cost around {{vnd:1000000}}. These are advertised prices and rise around weekends, holidays and Tet.": "ໃນ Ho Chi Minh City, ລົດແຮັດແບັກຂະໜາດນ້ອຍທີ່ສຸດເລີ່ມຕົ້ນປະມານ {{vnd:700000}} ຕໍ່ມື້, ແລະ ລົດ 7 ບ່ອນນັ່ງທົ່ວໄປລາຄາປະມານ {{vnd:1000000}}. ນີ້ແມ່ນລາຄາທີ່ໂຄສະນາ ແລະ ຈະສູງຂຶ້ນໃນຊ່ວງທ້າຍອາທິດ, ວັນພັກ ແລະ ບຸນ Tet.",
-  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026.": "ລາຄາໂຄສະນາເຊົ່າລົດຂັບເອງຕໍ່ມື້ໃນ Ho Chi Minh City. ຖັນລາຄາທຳອິດ: ຕາຕະລາງຂອງ [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) ລົງເດືອນທັນວາ 2026. ຖັນທີສອງ: ລົດທີ່ສະແດງໃນ [ໜ້າເຊົ່າລົດຂອງ eno.vn ເອງ](/car-rental-ho-chi-minh-city) ແລະ ໃນ [ໜ້າ eno.vn ຂອງ Quê Hương Group](/quehuong) ວັນທີ 26 ທັນວາ 2026.",
+  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026. From 4 January 2027, Muaban.net lists property only ([notice](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).": "ລາຄາໂຄສະນາເຊົ່າລົດຂັບເອງຕໍ່ມື້ໃນ Ho Chi Minh City. ຖັນລາຄາທຳອິດ: ຕາຕະລາງຂອງ [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) ລົງເດືອນທັນວາ 2026. ຖັນທີສອງ: ລົດທີ່ສະແດງໃນ [ໜ້າເຊົ່າລົດຂອງ eno.vn ເອງ](/car-rental-ho-chi-minh-city) ແລະ ໃນ [ໜ້າ eno.vn ຂອງ Quê Hương Group](/quehuong) ວັນທີ 26 ທັນວາ 2026. ຕັ້ງແຕ່ວັນທີ 4 ມັງກອນ 2027, Muaban.net ລົງປະກາດສະເພາະອະສັງຫາລິມະຊັບເທົ່ານັ້ນ ([ແຈ້ງການ](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).",
   "Muaban.net": "Muaban.net",
   "eno.vn listings": "ປະກາດໃນ eno.vn",
   "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)": "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)",

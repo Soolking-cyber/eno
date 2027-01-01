@@ -219,7 +219,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá thuê tự lái mỗi ngày ở TP. Hồ Chí Minh. Cột giá đầu: bảng của [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43), tháng 12 năm 2026. Cột sau: xe trên [trang thuê xe của eno.vn](/car-rental-ho-chi-minh-city) và [trang eno.vn của Quê Hương Group](/quehuong), 26 tháng 12 năm 2026.",
+          "caption": "Giá thuê tự lái mỗi ngày ở TP. Hồ Chí Minh. Cột giá đầu: bảng của [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43), tháng 12 năm 2026. Cột sau: xe trên [trang thuê xe của eno.vn](/car-rental-ho-chi-minh-city) và [trang eno.vn của Quê Hương Group](/quehuong), 26 tháng 12 năm 2026. Từ ngày 4/1/2027, Muaban.net chỉ còn bất động sản ([thông báo](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).",
           "headers": [
             "Hạng xe",
             "Muaban.net",
@@ -417,6 +417,11 @@
       "title": "Car rental in Ho Chi Minh City",
       "publisher": "eno.vn",
       "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "Thông báo Muaban.net thay đổi hệ thống website",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/"
     }
   ],
   "related": [

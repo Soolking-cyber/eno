@@ -1,13 +1,13 @@
 {
   "slug": "thue-can-ho-o-ha-noi",
-  "title": "Thuê căn hộ Hà Nội: khu vực, giá thuê và lưu ý (2026)",
-  "description": "Giá thuê căn hộ Hà Nội theo từng quận, đọc ngày 1/12/2026. So sánh chung cư, nhà nguyên căn, căn hộ dịch vụ, kèm hợp đồng, tiền cọc và nồm ẩm.",
+  "title": "Thuê căn hộ Hà Nội: khu vực, giá thuê và lưu ý (2027)",
+  "description": "Giá thuê căn hộ Hà Nội theo từng quận, đọc ngày 1/1/2027. So sánh chung cư, nhà nguyên căn, căn hộ dịch vụ, kèm hợp đồng, tiền cọc và nồm ẩm.",
   "h1": "Người nước ngoài thuê căn hộ ở Hà Nội: khu vực, giá thuê và những điều cần kiểm tra",
   "eyebrow": "Thuê nhà Hà Nội",
   "intro": "Người nước ngoài thuê căn hộ ở Hà Nội chủ yếu chọn sáu khu: Tây Hồ, Ba Đình, Cầu Giấy, Hoàn Kiếm, Đống Đa và Nam Từ Liêm. Trong đó Tây Hồ và Ba Đình đắt nhất. Với cùng số tiền, Cầu Giấy, Đống Đa và Nam Từ Liêm cho diện tích rộng hơn. Ngay trong một quận, giá thuê cũng chênh nhau rất nhiều. Trước khi ký, hãy kiểm tra nhà sưởi ấm thế nào vào mùa đông và có bị nồm vào mùa xuân không.",
   "keyPoints": [
-    "Giá chào thuê chênh rất lớn trong cùng một quận. Theo bảng giá tháng 12/2026 của Thuecanho123 (đọc ngày 1/12/2026), căn hộ Tây Hồ được chào {{vnd:9000000-60000000}} một tháng, Nam Từ Liêm {{vnd:5500000-55000000}}.",
-    "Theo Numbeo (cập nhật ngày 26/11/2026), căn hộ một phòng ngủ ở trung tâm Hà Nội có giá trung bình {{vnd:11220900}} một tháng, ngoài trung tâm là {{vnd:7198889}}.",
+    "Giá chào thuê chênh rất lớn trong cùng một quận. Theo bảng giá tháng 1/2027 của Thuecanho123 (đọc ngày 1/1/2027), căn hộ Tây Hồ được chào {{vnd:9000000-60000000}} một tháng, Nam Từ Liêm {{vnd:5500000-55000000}}.",
+    "Theo Numbeo (cập nhật ngày 31/12/2026), căn hộ một phòng ngủ ở trung tâm Hà Nội có giá trung bình {{vnd:11133791}} một tháng, ngoài trung tâm là {{vnd:6600000}}.",
     "Hà Nội có mùa đông lạnh và ít nhà có sưởi trung tâm. Khi xem nhà, hãy bật thử chế độ sưởi của điều hòa hai chiều.",
     "Nồm ẩm thường kéo dài từ giữa tháng 2 đến đầu tháng 4, độ ẩm có lúc vượt 90%. Khi xem nhà, hãy tìm vết mốc và hỏi có máy hút ẩm không.",
     "Từ ngày 1/7/2025, địa chỉ chính thức dùng tên phường mới. Tin đăng thường vẫn ghi tên quận cũ, nên hãy tìm theo cả hai tên."
@@ -76,7 +76,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Theo Numbeo, cập nhật ngày 26/11/2026, căn hộ một phòng ngủ có nội thất ở trung tâm Hà Nội có giá trung bình khoảng {{vnd:11220900}} một tháng. Ngoài trung tâm, Numbeo ghi khoảng {{vnd:7198889}}. Cũng theo Numbeo cùng ngày cập nhật, căn ba phòng ngủ có giá khoảng {{vnd:22383968}} ở trung tâm và {{vnd:14148795}} ngoài trung tâm."
+          "text": "Theo Numbeo, cập nhật ngày 31/12/2026, căn hộ một phòng ngủ có nội thất ở trung tâm Hà Nội có giá trung bình khoảng {{vnd:11133791}} một tháng. Ngoài trung tâm, Numbeo ghi khoảng {{vnd:6600000}}. Cũng theo Numbeo cùng ngày cập nhật, căn ba phòng ngủ có giá khoảng {{vnd:25016667}} ở trung tâm và {{vnd:14409091}} ngoài trung tâm."
         },
         {
           "type": "p",
@@ -84,7 +84,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê căn hộ một tháng theo khu vực. Bảng giá Thuecanho123 (ghi tháng 12/2026) và khoảng giá phổ biến của Homedy, cả hai đọc ngày 1/12/2026",
+          "caption": "Giá chào thuê căn hộ một tháng theo khu vực. Bảng giá Thuecanho123 (ghi tháng 1/2027) và khoảng giá phổ biến của Homedy, cả hai đọc ngày 1/1/2027",
           "headers": [
             "Khu vực",
             "Thuecanho123: từ thấp nhất đến cao nhất",
@@ -141,7 +141,7 @@
         },
         {
           "type": "p",
-          "text": "Theo Numbeo, cập nhật ngày 26/11/2026, các khoản tiện ích cơ bản cho căn hộ 85 m² hết khoảng {{vnd:2018732}} một tháng, gồm điện, sưởi, làm mát, nước và rác. Chung cư thường thu thêm phí quản lý, và gửi xe máy có thể tính riêng. Trước khi so sánh hai căn, hãy hỏi rõ giá chào đã gồm những khoản nào."
+          "text": "Theo Numbeo, cập nhật ngày 31/12/2026, các khoản tiện ích cơ bản cho căn hộ 85 m² hết khoảng {{vnd:2201740}} một tháng, gồm điện, sưởi, làm mát, nước và rác. Chung cư thường thu thêm phí quản lý, và gửi xe máy có thể tính riêng. Trước khi so sánh hai căn, hãy hỏi rõ giá chào đã gồm những khoản nào."
         }
       ]
     },
@@ -203,7 +203,7 @@
             "**Tìm theo cả quận cũ và phường mới:** có căn chỉ hiện ra khi bạn gõ đúng một trong hai tên.",
             "**Tin của môi giới:** giá chào thường cao hơn tin chính chủ. Hỏi ai trả phí môi giới trước khi đi xem nhà.",
             "**Không chuyển tiền trước khi xem nhà:** đọc [cách kiểm tra người bán uy tín trước khi chuyển tiền](/huong-dan/kiem-tra-nguoi-ban-uy-tin-truoc-khi-chuyen-tien). Nếu chủ nhà đòi đặt cọc giữ chỗ, hãy kiểm tra theo đúng các bước đó.",
-            "**Trên eno.vn:** GoPlus, một đối tác chính thức của eno.vn, đăng nhà cho thuê trong [mục cho thuê](/c/rentals) và có gian hàng [GoPlus](/goplus). Muốn biết căn nào còn trống, nhắn trực tiếp cho GoPlus hoặc người đăng trong khung chat của eno.vn."
+            "**Trên eno.vn:** GoPlus, một đối tác chính thức của eno.vn, đăng nhà cho thuê trong [mục cho thuê](/c/rentals) và có gian hàng [GoPlus](/goplus). GoPlus chỉ cho khách là người Việt Nam thuê. Muốn biết căn nào còn trống, nhắn trực tiếp cho GoPlus hoặc người đăng trong khung chat của eno.vn."
           ]
         },
         {
@@ -302,7 +302,7 @@
   "faqs": [
     {
       "q": "Giá thuê căn hộ ở Hà Nội bao nhiêu một tháng?",
-      "a": "Giá thuê căn hộ ở Hà Nội phụ thuộc rất nhiều vào khu vực và tòa nhà. Theo Numbeo, cập nhật ngày 26/11/2026, căn một phòng ngủ ở trung tâm Hà Nội trung bình hơn mười một triệu đồng một tháng, ngoài trung tâm hơn bảy triệu. Tây Hồ và Ba Đình đắt nhất, Cầu Giấy, Đống Đa và Nam Từ Liêm rẻ hơn. Bảng giá theo từng quận có trong bài."
+      "a": "Giá thuê căn hộ ở Hà Nội phụ thuộc rất nhiều vào khu vực và tòa nhà. Theo Numbeo, cập nhật ngày 31/12/2026, căn một phòng ngủ ở trung tâm Hà Nội trung bình hơn mười một triệu đồng một tháng, ngoài trung tâm khoảng 6,6 triệu. Tây Hồ và Ba Đình đắt nhất, Cầu Giấy, Đống Đa và Nam Từ Liêm rẻ hơn. Bảng giá theo từng quận có trong bài."
     },
     {
       "q": "Người nước ngoài thường thuê nhà ở quận nào Hà Nội?",
@@ -374,7 +374,7 @@
   "related": [
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-01",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "76c1fbbb77639d1d719364c8f45a67de4dfd9d577064721cdf8a25271e28b5c3",

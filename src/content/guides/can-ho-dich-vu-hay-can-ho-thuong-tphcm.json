@@ -312,7 +312,7 @@
         },
         {
           "type": "p",
-          "text": "Từ 1/11/2026, điện sinh hoạt tính theo biểu giá 5 bậc (trước đây 6 bậc), theo Quyết định 2892/QĐ-BCT của Bộ Công Thương. Theo [SGGP](https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html), tính đến tháng 11/2026 giá thấp nhất là {{vnd:1901}} mỗi kWh và cao nhất là {{vnd:3844}} mỗi kWh, chưa gồm thuế giá trị gia tăng. Mỗi mức giá chỉ áp cho số kWh nằm trong bậc của nó, nên tháng nào dùng nhiều điện thì giá bình quân mỗi kWh cao hơn."
+          "text": "Từ 1/11/2026, điện sinh hoạt tính theo biểu giá 5 bậc (trước đây 6 bậc), theo Quyết định 2892/QĐ-BCT của Bộ Công Thương. Theo [SGGP](https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html), tính đến tháng 11/2026 giá thấp nhất là {{vnd:1901}} mỗi kWh và cao nhất là {{vnd:3844}} mỗi kWh, chưa gồm thuế giá trị gia tăng. Mỗi mức giá chỉ áp cho số kWh nằm trong bậc của nó, nên tháng nào dùng nhiều điện thì giá bình quân mỗi kWh cao hơn. Từ ngày 1/1/2027, thuế giá trị gia tăng cộng thêm vào tiền điện sinh hoạt trở lại 10% vì mức 8% tạm thời đã hết hiệu lực, theo [Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm)."
         },
         {
           "type": "h3",
@@ -398,7 +398,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trước khi trả bất kỳ khoản tiền nào, hãy yêu cầu ghi bằng văn bản mọi khoản đã gồm trong giá thuê, điều kiện tiền cọc và thời hạn báo trước. Theo Luật Nhà ở 2023, hợp đồng thuê nhà phải lập thành văn bản nhưng không bắt buộc công chứng, trừ khi các bên muốn. Thông tin này theo [Thư viện Nhà đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html), dẫn Điều 163 và 164."
+          "text": "Trước khi trả bất kỳ khoản tiền nào, hãy yêu cầu ghi bằng văn bản mọi khoản đã gồm trong giá thuê, điều kiện tiền cọc và thời hạn báo trước. Theo Luật Nhà ở 2023, hợp đồng thuê nhà phải lập thành văn bản nhưng không bắt buộc công chứng, trừ khi các bên muốn. Thông tin này theo [Thư viện Nhà đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html), dẫn Điều 163 và 164. Từ ngày 1/7/2027, [Luật Nhà ở mới](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm) số 56/2026/QH16 được áp dụng thay thế: hợp đồng thuê vẫn phải lập thành văn bản (Điều 119), còn loại hợp đồng về nhà ở nào phải công chứng sẽ do Chính phủ quy định (Điều 120)."
         },
         {
           "type": "steps",
@@ -472,7 +472,7 @@
     },
     {
       "q": "Hợp đồng thuê căn hộ tp HCM có cần công chứng không?",
-      "a": "Hợp đồng thuê căn hộ ở TP.HCM không bắt buộc công chứng. Theo Điều 164 Luật Nhà ở 2023, hợp đồng thuê nhà chỉ cần công chứng hoặc chứng thực khi các bên muốn. Điều 163 yêu cầu hợp đồng lập thành văn bản, có họ tên và địa chỉ các bên, mô tả căn nhà, giá thuê, phương thức thanh toán, thời hạn thuê, quyền và nghĩa vụ của mỗi bên."
+      "a": "Hợp đồng thuê căn hộ ở TP.HCM không bắt buộc công chứng. Theo Điều 164 Luật Nhà ở 2023, hợp đồng thuê nhà chỉ cần công chứng hoặc chứng thực khi các bên muốn. Điều 163 yêu cầu hợp đồng lập thành văn bản, có họ tên và địa chỉ các bên, mô tả căn nhà, giá thuê, phương thức thanh toán, thời hạn thuê, quyền và nghĩa vụ của mỗi bên. Từ ngày 1/7/2027, một Luật Nhà ở mới thay thế luật này. Luật mới vẫn yêu cầu hợp đồng bằng văn bản và giao Chính phủ quy định loại hợp đồng về nhà ở nào phải công chứng."
     },
     {
       "q": "Tiền điện căn hộ thuê ở HCM tính thế nào?",
@@ -523,6 +523,16 @@
       "title": "Thị trường căn hộ dịch vụ TP.HCM giữ nhịp ổn định, nguồn cung hạng sang chờ bứt phá từ năm 2028",
       "publisher": "Báo Pháp Luật Việt Nam",
       "url": "https://doanhnhan.baophapluat.vn/thi-truong-can-ho-dich-vu-tp-hcm-giu-nhip-on-dinh-nguon-cung-hang-sang-cho-but-pha-tu-nam-2028.html"
+    },
+    {
+      "title": "TOÀN VĂN: Luật Nhà ở",
+      "publisher": "Government Portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
+    },
+    {
+      "title": "Hết giảm thuế GTGT, giá hàng hóa tết áp lực tăng",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [],

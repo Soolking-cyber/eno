@@ -4,11 +4,11 @@
   "description": "Samsung Z Fold 7 cũ giá bao nhiêu tại các cửa hàng Việt Nam theo tình trạng và dung lượng, so với máy mới ra sao và vì sao màn hình trong quyết định có nên mua.",
   "h1": "Samsung Z Fold 7 cũ tại Việt Nam: giá theo tình trạng, bảo hành và những điều cần kiểm tra",
   "eyebrow": "Điện thoại cũ",
-  "intro": "Samsung Z Fold 7 cũ còn đẹp tại Việt Nam rẻ hơn máy mới khoảng một phần ba, khi so giá bản 256GB của CellphoneS ngày 23 tháng 12 năm 2026 với giá máy mới của Hoàng Hà Mobile ngày 8 tháng 12. Máy cấn móp rẻ hơn, còn máy vẫn còn bảo hành Samsung thì đắt hơn nhiều. Rủi ro chính là màn hình gập bên trong: một lần thay có thể tốn hơn số tiền bạn tiết kiệm được, nên bảo hành màn hình của cửa hàng quan trọng không kém giá bán.",
+  "intro": "Samsung Z Fold 7 cũ còn đẹp tại Việt Nam rẻ hơn máy mới khoảng 30% đến 40%, khi so giá bản 256GB cũ của CellphoneS ngày 1 tháng 1 năm 2027 với giá máy mới tại Thế Giới Di Động và Hoàng Hà Mobile. Máy cấn móp rẻ hơn, còn máy vẫn còn bảo hành Samsung thì đắt hơn nhiều. Rủi ro chính là màn hình gập bên trong: một lần thay có thể tốn bằng hoặc hơn số tiền bạn tiết kiệm được, nên bảo hành màn hình của cửa hàng quan trọng không kém giá bán.",
   "keyPoints": [
-    "Máy 256GB còn đẹp có giá {{vnd:23800000}} tại [CellphoneS](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-dep.html) ngày 23 tháng 12 năm 2026. Bản 512GB có giá {{vnd:29390000}}.",
-    "Máy 256GB mới có giá {{vnd:35990000}} tại [Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/gia-z-fold-8/), theo bài cập nhật giá ngày 8 tháng 12 năm 2026 của cửa hàng.",
-    "[Điện Thoại Vui](https://dienthoaivui.com.vn/thay-man-hinh-samsung-galaxy-z-fold-7) niêm yết giá thay màn hình trong là {{vnd:16500000}} ngày 23 tháng 12 năm 2026. Số tiền này lớn hơn mức chênh giữa giá máy cũ và máy mới nêu trên.",
+    "Máy 256GB còn đẹp có giá {{vnd:24090000}} tại [CellphoneS](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-dep.html) ngày 1 tháng 1 năm 2027. Bản 512GB có giá {{vnd:29690000}}.",
+    "Máy 256GB mới có giá online {{vnd:34710000}} tại [Thế Giới Di Động](https://www.thegioididong.com/dtdd/samsung-galaxy-z-fold7) ngày 1 tháng 1 năm 2027, và {{vnd:40990000}} tại [Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/gia-z-fold-8/) theo bài cập nhật giá ngày 30 tháng 12 năm 2026.",
+    "[Điện Thoại Vui](https://dienthoaivui.com.vn/thay-man-hinh-samsung-galaxy-z-fold-7) niêm yết giá thay màn hình trong là {{vnd:16500000}} ngày 1 tháng 1 năm 2027. Số tiền này cao hơn khoản {{vnd:10620000}} tiết kiệm được khi mua máy cũ so với giá máy mới ở Thế Giới Di Động, và gần bằng khoản {{vnd:16900000}} so với Hoàng Hà Mobile.",
     "Máy mở bán rộng rãi từ ngày 25 tháng 7 năm 2025, còn bảo hành điện thoại của Samsung Việt Nam là 12 tháng kể từ khi kích hoạt, nên nhiều máy cũ chỉ còn bảo hành của cửa hàng.",
     "Máy xách tay Hàn Quốc không phải lúc nào cũng rẻ hơn, và một cửa hàng chúng tôi xem chỉ bảo hành loại này 3 tháng thay vì 6."
   ],
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ngày 23 tháng 12 năm 2026, các trang cửa hàng chúng tôi xem niêm yết Galaxy Z Fold 7 256GB cũ từ {{vnd:21599000}} đến {{vnd:34990000}}. Tình trạng máy, dung lượng và thời hạn bảo hành còn lại giải thích phần lớn mức chênh này."
+          "text": "Ngày 1 tháng 1 năm 2027, các trang cửa hàng chúng tôi xem niêm yết Galaxy Z Fold 7 256GB cũ từ {{vnd:21599000}} đến {{vnd:34990000}}. Tình trạng máy, dung lượng và thời hạn bảo hành còn lại giải thích phần lớn mức chênh này."
         },
         {
           "type": "p",
@@ -27,7 +27,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá Galaxy Z Fold 7 cũ trên trang của từng cửa hàng, xem ngày 23 tháng 12 năm 2026",
+          "caption": "Giá Galaxy Z Fold 7 cũ trên trang của từng cửa hàng, xem ngày 1 tháng 1 năm 2027",
           "headers": [
             "Cửa hàng",
             "Máy và tình trạng",
@@ -38,25 +38,25 @@
             [
               "[CellphoneS](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-dep.html)",
               "256GB, còn đẹp",
-              "{{vnd:23800000}}",
+              "{{vnd:24090000}}",
               "6 tháng, gồm cả màn hình"
             ],
             [
               "[CellphoneS](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-12gb-512gb-cu-dep.html)",
               "512GB, còn đẹp",
-              "{{vnd:29390000}}",
+              "{{vnd:29690000}}",
               "6 tháng, gồm cả màn hình"
             ],
             [
               "[Điện Thoại Vui](https://dienthoaivui.com.vn/samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-tray-xuoc)",
               "256GB, thân máy trầy xước nhẹ",
-              "{{vnd:22800000}}",
+              "{{vnd:23090000}}",
               "6 tháng"
             ],
             [
               "[Điện Thoại Vui](https://dienthoaivui.com.vn/samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-xuoc-can)",
               "256GB, cấn móp nhỏ, kính trước bị xước",
-              "{{vnd:21800000}}",
+              "{{vnd:22090000}}",
               "6 tháng"
             ],
             [
@@ -74,7 +74,7 @@
             [
               "[Hoàng Hà Mobile](https://hoanghamobile.com/kho-san-pham-cu/dien-thoai/samsung-galaxy-z-fold7)",
               "256GB, loại 95% đến 99%",
-              "{{vnd:22990000-34990000}}",
+              "{{vnd:22790000-34990000}}",
               "Tùy từng máy"
             ],
             [
@@ -87,7 +87,7 @@
         },
         {
           "type": "p",
-          "text": "Trang của Đức Huy Mobile cập nhật lần cuối ngày 9 tháng 11 năm 2026, nên hãy hỏi lại cửa hàng để xác nhận giá. Hàng cũ được bán theo từng máy, thường chỉ có ở một chi nhánh. Hãy gọi trước khi đến và hỏi số IMEI (số nhận dạng gồm 15 chữ số của điện thoại) của đúng chiếc máy đó."
+          "text": "Hàng cũ được bán theo từng máy, thường chỉ có ở một chi nhánh. Hãy gọi trước khi đến và hỏi số IMEI (số nhận dạng gồm 15 chữ số của điện thoại) của đúng chiếc máy đó."
         },
         {
           "type": "h3",
@@ -95,7 +95,7 @@
         },
         {
           "type": "p",
-          "text": "Tại CellphoneS, máy 512GB còn đẹp đắt hơn máy 256GB {{vnd:5590000}} vào ngày 23 tháng 12 năm 2026. Máy càng xuống mã thì mức chênh càng nhỏ: [máy 512GB xước cấn](https://cellphones.com.vn/hang-cu/samsung/galaxy-z/z7-series.html) của cửa hàng có giá {{vnd:24240000}}, so với {{vnd:21800000}} của bản 256GB."
+          "text": "Tại CellphoneS, máy 512GB còn đẹp đắt hơn máy 256GB {{vnd:5600000}} vào ngày 1 tháng 1 năm 2027."
         }
       ]
     },
@@ -157,7 +157,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Có, nếu bạn mua được ở gần mức giá thấp và cửa hàng bảo hành cả màn hình trong. Ở gần mức giá cao nhất của máy cũ thì không đáng, vì máy mới chỉ đắt hơn một chút."
+          "text": "Có, nếu bạn mua được ở gần mức giá thấp và cửa hàng bảo hành cả màn hình trong. Ở gần mức giá cao nhất của máy cũ thì không đáng, vì một chiếc Z Fold 8 mới chỉ đắt hơn khoảng {{vnd:5000000}}."
         },
         {
           "type": "table",
@@ -170,24 +170,29 @@
           "rows": [
             [
               "Z Fold 7 cũ, còn đẹp",
-              "{{vnd:23800000}}",
-              "[CellphoneS](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-dep.html), ngày 23 tháng 12 năm 2026"
+              "{{vnd:24090000}}",
+              "[CellphoneS](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-dep.html), ngày 1 tháng 1 năm 2027"
+            ],
+            [
+              "Z Fold 7 mới, giá online",
+              "{{vnd:34710000}}",
+              "[Thế Giới Di Động](https://www.thegioididong.com/dtdd/samsung-galaxy-z-fold7), ngày 1 tháng 1 năm 2027"
             ],
             [
               "Z Fold 7 mới",
-              "{{vnd:35990000}}",
-              "[Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/gia-z-fold-8/), ngày 8 tháng 12 năm 2026"
+              "{{vnd:40990000}}",
+              "[Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/gia-z-fold-8/), ngày 30 tháng 12 năm 2026"
             ],
             [
               "Z Fold 8 mới",
               "{{vnd:39990000}}",
-              "[Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/gia-z-fold-8/), ngày 8 tháng 12 năm 2026"
+              "[Hoàng Hà Mobile](https://hoanghamobile.com/tin-tuc/gia-z-fold-8/), ngày 30 tháng 12 năm 2026"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Theo các mức giá này, mua máy cũ tiết kiệm được {{vnd:12190000}}. Tại [Điện Thoại Vui](https://dienthoaivui.com.vn/thay-man-hinh-samsung-galaxy-z-fold-7), màn hình trong có giá {{vnd:16500000}} ngày 23 tháng 12 năm 2026, còn màn hình ngoài là {{vnd:3500000}}. Đó là giá của cửa hàng cho đúng loại linh kiện thay thế mà họ niêm yết, bảo hành 6 tháng. Hãy hỏi trung tâm bảo hành Samsung để có báo giá riêng của hãng."
+          "text": "Mua máy cũ tiết kiệm được {{vnd:10620000}} so với giá online của Thế Giới Di Động và {{vnd:16900000}} so với giá của Hoàng Hà Mobile. Tại [Điện Thoại Vui](https://dienthoaivui.com.vn/thay-man-hinh-samsung-galaxy-z-fold-7), màn hình trong có giá {{vnd:16500000}} ngày 1 tháng 1 năm 2027, còn màn hình ngoài là {{vnd:3500000}}. Đó là giá của cửa hàng cho đúng loại linh kiện thay thế mà họ niêm yết, bảo hành 6 tháng. Hãy hỏi trung tâm bảo hành Samsung để có báo giá riêng của hãng. Giá Z Fold 7 mới trên [trang đó](https://hoanghamobile.com/tin-tuc/gia-z-fold-8/) là {{vnd:35990000}} ngày 8 tháng 12 và {{vnd:40990000}} ngày 30 tháng 12, cao hơn Z Fold 8 mới tại đây {{vnd:1000000}}."
         },
         {
           "type": "h3",
@@ -195,7 +200,7 @@
         },
         {
           "type": "p",
-          "text": "Hãy dè chừng khi giá đã sát giá máy mới. Chiếc máy cũ đắt nhất trên [trang của Hoàng Hà Mobile](https://hoanghamobile.com/kho-san-pham-cu/dien-thoai/samsung-galaxy-z-fold7) có giá {{vnd:34990000}} ngày 23 tháng 12 năm 2026, bảo hành đến ngày 29 tháng 4 năm 2027. Mức này chỉ thấp hơn {{vnd:1000000}} so với giá máy mới ngày 8 tháng 12 của chính cửa hàng."
+          "text": "Hãy dè chừng khi giá đã sát giá máy mới. Chiếc máy cũ đắt nhất trên [trang của Hoàng Hà Mobile](https://hoanghamobile.com/kho-san-pham-cu/dien-thoai/samsung-galaxy-z-fold7) có giá {{vnd:34990000}} ngày 1 tháng 1 năm 2027, bảo hành đến ngày 29 tháng 4 năm 2027. Mức này thấp hơn {{vnd:6000000}} so với giá máy mới ngày 30 tháng 12 của chính cửa hàng, và thấp hơn Z Fold 8 mới tại đây {{vnd:5000000}}, nhưng cao hơn {{vnd:280000}} so với Z Fold 7 mới bán online tại Thế Giới Di Động cùng ngày."
         }
       ]
     },
@@ -209,11 +214,11 @@
         },
         {
           "type": "p",
-          "text": "Z Fold 7 mở bán rộng rãi từ ngày 25 tháng 7 năm 2025, theo [Samsung](https://www.samsung.com/hk_en/news/product/galaxy-z-fold7-raising-the-bar-for-smartphones). Vì vậy, tính đến ngày 23 tháng 12 năm 2026, mọi máy đã kích hoạt hơn một năm đều hết bảo hành tiêu chuẩn."
+          "text": "Z Fold 7 mở bán rộng rãi từ ngày 25 tháng 7 năm 2025, theo [Samsung](https://www.samsung.com/hk_en/news/product/galaxy-z-fold7-raising-the-bar-for-smartphones). Vì vậy, tính đến ngày 1 tháng 1 năm 2027, mọi máy đã kích hoạt hơn một năm đều hết bảo hành tiêu chuẩn."
         },
         {
           "type": "p",
-          "text": "Hãy xem cả ngày ghi trên tin bán. Ba máy trên [trang hàng cũ của Hoàng Hà Mobile](https://hoanghamobile.com/kho-san-pham-cu/dien-thoai/samsung-galaxy-z-fold7) vẫn ghi ngày hết bảo hành là 20 tháng 8, 19 tháng 9 và 1 tháng 10 năm 2026 khi chúng tôi xem ngày 23 tháng 12. Hai trong số đó có giá {{vnd:32990000}}."
+          "text": "Hãy xem cả ngày ghi trên tin bán. Ba máy trên [trang hàng cũ của Hoàng Hà Mobile](https://hoanghamobile.com/kho-san-pham-cu/dien-thoai/samsung-galaxy-z-fold7) vẫn ghi ngày hết bảo hành là 20 tháng 8, 19 tháng 9 và 1 tháng 10 năm 2026 khi chúng tôi xem ngày 1 tháng 1 năm 2027. Hai trong số đó có giá {{vnd:32990000}}."
         },
         {
           "type": "h3",
@@ -225,7 +230,7 @@
         },
         {
           "type": "p",
-          "text": "Cũng có khi bạn chẳng tiết kiệm được gì. Máy Hàn Quốc 256GB của Min Mobile có giá {{vnd:23990000}} ngày 23 tháng 12 năm 2026, nhỉnh hơn máy 256GB cũ đẹp của CellphoneS, mà chỉ được bảo hành phần cứng 3 tháng thay vì 6."
+          "text": "Cũng có khi bạn tiết kiệm được rất ít. Máy Hàn Quốc 256GB của Min Mobile có giá {{vnd:23990000}} ngày 1 tháng 1 năm 2027, chỉ thấp hơn máy 256GB cũ đẹp của CellphoneS {{vnd:100000}}, mà chỉ được bảo hành phần cứng 3 tháng thay vì 6."
         }
       ]
     },
@@ -284,7 +289,7 @@
         },
         {
           "type": "table",
-          "caption": "Nơi tìm mua, kèm giá máy cũ 256GB xem ngày 23 tháng 12 năm 2026. Dòng eno.vn là của chính trang này.",
+          "caption": "Nơi tìm mua, kèm giá máy cũ 256GB xem ngày 1 tháng 1 năm 2027. Dòng eno.vn là của chính trang này.",
           "headers": [
             "Nơi mua",
             "Giá",
@@ -294,13 +299,13 @@
           "rows": [
             [
               "[CellphoneS](https://cellphones.com.vn/hang-cu/samsung/galaxy-z/z7-series.html)",
-              "{{vnd:21800000-23800000}}",
+              "{{vnd:22090000-24090000}}",
               "Người muốn có nhiều loại tình trạng, đổi máy trong 30 ngày nếu lỗi phần cứng",
               "Máy cũ có thể đã thay linh kiện"
             ],
             [
               "[Hoàng Hà Mobile](https://hoanghamobile.com/kho-san-pham-cu/dien-thoai/samsung-galaxy-z-fold7)",
-              "{{vnd:22990000-34990000}}",
+              "{{vnd:22790000-34990000}}",
               "Người muốn chọn đúng một chiếc máy có ngày bảo hành riêng",
               "Một số ngày bảo hành ghi trên trang đã qua"
             ],
@@ -361,7 +366,7 @@
     },
     {
       "q": "Z Fold 7 cũ có kèm sạc và hộp không?",
-      "a": "Tùy cửa hàng. Ngày 23 tháng 12 năm 2026, Điện Thoại Vui ghi Z Fold 7 cũ của họ không kèm phụ kiện, còn CellphoneS ghi máy 256GB cũ có hộp và cáp sạc. Tại Hoàng Hà Mobile, một số máy được bán đủ hộp, số khác chỉ có thân máy."
+      "a": "Tùy cửa hàng. Ngày 1 tháng 1 năm 2027, Điện Thoại Vui ghi Z Fold 7 cũ của họ không kèm phụ kiện, còn CellphoneS ghi máy 256GB cũ có kèm cáp sạc. Tại Hoàng Hà Mobile, một số máy được bán đủ hộp, số khác chỉ có thân máy."
     }
   ],
   "sources": [
@@ -411,7 +416,7 @@
       "url": "https://hoanghamobile.com/kho-san-pham-cu/dien-thoai/samsung-galaxy-z-fold7"
     },
     {
-      "title": "Z Fold 8 price list, updated 8 December 2026",
+      "title": "Z Fold 8 price list, updated 30 December 2026",
       "publisher": "Hoàng Hà Mobile",
       "url": "https://hoanghamobile.com/tin-tuc/gia-z-fold-8/"
     },
@@ -444,10 +449,15 @@
       "title": "Samsung Galaxy Z Fold7 5G, used, Korean version, 12GB 256GB",
       "publisher": "Min Mobile",
       "url": "https://minmobile.net/samsung-galaxy-z-fold7-5g-cu-han-quoc-12gb-256gb"
+    },
+    {
+      "title": "Samsung Galaxy Z Fold7 5G 12GB 256GB, new",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd/samsung-galaxy-z-fold7"
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-23",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "77c317a536d0acf2f8c5169565eba488a55819246263a1ae7be9fad7e619a115",

@@ -251,7 +251,7 @@
         },
         {
           "type": "p",
-          "text": "Sailings between Asia and Europe can take longer when ships avoid the Red Sea. According to SEKO Logistics, as of September 2026, rerouting away from the Red Sea adds about 10-14 days. Ask the mover which route its sailing takes and whether its door-to-door estimate allows for that."
+          "text": "Sailings between Asia and Europe can take longer when ships avoid the Red Sea. According to SEKO Logistics, as of September 2026, rerouting away from the Red Sea adds about 10-14 days. Some ships are now returning to the Suez Canal: [Maersk said on 16 November 2026](https://www.maersk.com/news/articles/2026/11/16/structural-changes-ae1-ae2-ae3-gemini-trans-suez) that three of its Asia–Europe services are moving back to it, the last from 14 January, as long as the Red Sea stays stable. Ask the mover which route its sailing takes and whether its door-to-door estimate allows for that."
         },
         {
           "type": "h3",
@@ -451,6 +451,11 @@
       "title": "How much do international removals cost? 2026 UK price guide",
       "publisher": "Fantastic Services",
       "url": "https://www.fantasticservices.com/cost-guides/removals/international-removals/"
+    },
+    {
+      "title": "Structural changes to AE1, AE2 and AE3: return to the Suez route, 16 November 2026",
+      "publisher": "Maersk",
+      "url": "https://www.maersk.com/news/articles/2026/11/16/structural-changes-ae1-ae2-ae3-gemini-trans-suez"
     }
   ],
   "related": [
@@ -458,7 +463,7 @@
     "banking-and-sending-money-home-from-vietnam",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "480f8379957698fe8424908a2f19a2cdf6e540f9869fd35171375525be94569a",

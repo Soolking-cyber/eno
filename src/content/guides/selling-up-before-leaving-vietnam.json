@@ -94,7 +94,7 @@
         },
         {
           "type": "table",
-          "caption": "Where to sell household goods in Vietnam, as read on each provider's pages on 16 December 2026",
+          "caption": "Where to sell household goods in Vietnam, as read on each provider's pages on 16 December 2026, with Chợ Tốt fees and Muaban.net's notice read on 1 January 2027",
           "headers": [
             "Channel",
             "Cost to post",
@@ -110,15 +110,15 @@
             ],
             [
               "Chợ Tốt ([Chợ Tốt](https://www.chotot.com/kinh-nghiem/co-do-tot-ban-la-chot.html))",
-              "Sign up with a phone number or Facebook, Google or Apple, then verify by SMS code",
+              "Sign up with a phone number or Facebook, Google or Apple, then verify by SMS code. For individuals, two listings per 180 days cost nothing in furniture, appliances and electronics categories, then {{vnd:6000-15000}} per approved listing before VAT; motorbikes get one, then from {{vnd:21000}} ([Chợ Tốt fees](https://trogiup.chotot.com/nguoi-ban/quy-dinh-dang-tin-doi-voi-cac-chuyen-muc-co-thu-phi/))",
               "Appliances, motorbikes, local buyers across the city",
               "Listings and chat are in Vietnamese"
             ],
             [
-              "Muaban.net ([Muaban.net](https://muaban.net/wiki/?p=760))",
-              "One listing in each category at no charge; paid listings from {{vnd:3000}} a day, for at least 10 days, according to Muaban.net's FAQ as updated in July 2025",
-              "Appliances and electronics for Vietnamese buyers",
-              "The listing that costs nothing is limited to one per category"
+              "Muaban.net ([Muaban.net](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/))",
+              "Property only from 4 January 2027; household listings are removed ([notice](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/))",
+              "Property ads only",
+              "No place for furniture, appliances or electronics"
             ],
             [
               "eno.vn (this site's own marketplace)",
@@ -391,14 +391,14 @@
       "url": "https://fptshop.com.vn/thu-cu-doi-moi/samsung"
     },
     {
-      "title": "Tôi có được đăng tin miễn phí trên Muaban.net không?",
-      "publisher": "Muaban.net",
-      "url": "https://muaban.net/wiki/?p=760"
-    },
-    {
       "title": "Có đồ tốt, bán là chốt",
       "publisher": "Chợ Tốt",
       "url": "https://www.chotot.com/kinh-nghiem/co-do-tot-ban-la-chot.html"
+    },
+    {
+      "title": "Quy định đăng tin đối với chuyên mục có thu phí trên Chợ Tốt",
+      "publisher": "Chợ Tốt",
+      "url": "https://trogiup.chotot.com/nguoi-ban/quy-dinh-dang-tin-doi-voi-cac-chuyen-muc-co-thu-phi/"
     },
     {
       "title": "Cách Marketplace hoạt động",
@@ -414,6 +414,11 @@
       "title": "Thu Mua Đồ Cũ",
       "publisher": "Yellow Pages Vietnam",
       "url": "https://yellowpages.vn/tgcls/10488920/Thu-Mua-Đồ-Cũ.html?i=0"
+    },
+    {
+      "title": "Notice: Muaban.net website changes from 4 January 2027 (Vietnamese)",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/"
     }
   ],
   "related": [
@@ -421,7 +426,7 @@
     "banking-and-sending-money-home-from-vietnam",
     "motorbike-licence-in-vietnam-for-foreigners"
   ],
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "805c605ab901ae2a3e0ff63de1c3fc8f65c4d6668aa5d7bbfa3a6eed12da3f31",

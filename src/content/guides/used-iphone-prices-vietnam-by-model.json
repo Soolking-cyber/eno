@@ -408,11 +408,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On eno.vn on 13 December 2026, a used iPhone 14 Pro Max 128GB asked {{vnd:14990000-17390000}}. A 12 Pro Max 128GB asked {{vnd:10490000-11790000}} and a 15 Pro Max 256GB asked {{vnd:19690000-23990000}}. A chain store's posted price for the same phones usually fell inside those ranges, near the top. The table puts eno.vn's ranges next to the single used price each Pro Max had at CellphoneS on the same day."
+          "text": "On eno.vn on 13 December 2026, a used iPhone 14 Pro Max 128GB asked {{vnd:14990000-17390000}}. A 12 Pro Max 128GB asked {{vnd:10490000-11790000}} and a 15 Pro Max 256GB asked {{vnd:19690000-23990000}}. A chain store's posted price for the same phones usually fell inside those ranges, near the top. The table puts eno.vn's ranges next to the single used price each Pro Max had at CellphoneS on 1 January 2027."
         },
         {
           "type": "table",
-          "caption": "Used iPhone Pro Max prices: eno.vn asking prices read on 13 December 2026, and CellphoneS used prices from its table dated 13/12/2026.",
+          "caption": "Used iPhone Pro Max prices: eno.vn asking prices read on 13 December 2026, and CellphoneS used prices from its table dated 1 January 2027.",
           "headers": [
             "Model",
             "Storage",
@@ -424,91 +424,91 @@
               "iPhone 12 Pro Max",
               "128GB",
               "{{vnd:10490000-11790000}}",
-              "{{vnd:11590000}}"
+              "{{vnd:11790000}}"
             ],
             [
               "iPhone 12 Pro Max",
               "256GB",
               "{{vnd:11590000-14090000}}",
-              "{{vnd:12590000}}"
+              "{{vnd:12790000}}"
             ],
             [
               "iPhone 13 Pro Max",
               "128GB",
               "{{vnd:11090000-13090000}}",
-              "{{vnd:13090000}}"
+              "{{vnd:13290000}}"
             ],
             [
               "iPhone 13 Pro Max",
               "256GB",
               "{{vnd:13090000-15590000}}",
-              "{{vnd:14090000}}"
+              "{{vnd:14290000}}"
             ],
             [
               "iPhone 14 Pro Max",
               "128GB",
               "{{vnd:14990000-17390000}}",
-              "{{vnd:16890000}}"
+              "{{vnd:17090000}}"
             ],
             [
               "iPhone 14 Pro Max",
               "256GB",
               "{{vnd:17190000-20690000}}",
-              "{{vnd:18890000}}"
+              "{{vnd:19090000}}"
             ],
             [
               "iPhone 14 Pro Max",
               "512GB",
               "{{vnd:18890000-21990000}}",
-              "{{vnd:19890000}}"
+              "{{vnd:20090000}}"
             ],
             [
               "iPhone 15 Pro Max",
               "256GB",
               "{{vnd:19690000-23990000}}",
-              "{{vnd:21690000}}"
+              "{{vnd:21990000}}"
             ],
             [
               "iPhone 15 Pro Max",
               "512GB",
               "{{vnd:22690000-23690000}}",
-              "{{vnd:23690000}}"
+              "{{vnd:23990000}}"
             ],
             [
               "iPhone 15 Pro Max",
               "1TB",
               "{{vnd:23190000-24690000}}",
-              "{{vnd:24690000}}"
+              "{{vnd:24990000}}"
             ],
             [
               "iPhone 16 Pro Max",
               "256GB",
               "{{vnd:22490000-28290000}}",
-              "{{vnd:25690000}}"
+              "{{vnd:25990000}}"
             ],
             [
               "iPhone 16 Pro Max",
               "512GB",
               "{{vnd:25000000-28490000}}",
-              "{{vnd:28190000}}"
+              "{{vnd:28490000}}"
             ],
             [
               "iPhone 17 Pro Max",
               "256GB",
               "{{vnd:27990000-34990000}}",
-              "{{vnd:29990000}}"
+              "{{vnd:30290000}}"
             ],
             [
               "iPhone 17 Pro Max",
               "512GB",
               "{{vnd:33790000-39990000}}",
-              "{{vnd:36290000}}"
+              "{{vnd:36690000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The CellphoneS figures come from the [CellphoneS used iPhone page](https://cellphones.com.vn/hang-cu/iphone.html), whose price table is dated 13 December 2026. Each figure is one shop price with a shop warranty. The eno.vn figures are ranges from several sellers, and the phones are in different conditions."
+          "text": "The CellphoneS figures come from the [CellphoneS used iPhone page](https://cellphones.com.vn/hang-cu/iphone.html), whose price table is dated 1 January 2027. Each figure is one shop price with a shop warranty. The eno.vn figures are ranges from several sellers, and the phones are in different conditions."
         },
         {
           "type": "h3",

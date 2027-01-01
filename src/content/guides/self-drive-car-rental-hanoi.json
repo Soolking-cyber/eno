@@ -6,7 +6,7 @@
   "eyebrow": "Cars and drivers",
   "intro": "Thuê xe tự lái Hà Nội means renting a car you drive yourself, booked through apps such as Mioto, 8Car and Sigo or from a local garage, usually by the 24-hour day. You need a licence that is valid in Vietnam, an ID document and a deposit or collateral. A VinFast VF 3 is among the cheapest cars listed (see the costs below). A foreign home licence on its own is not enough: under Circular 108/2026/TT-BCA you must exchange it for a Vietnamese licence, unless a treaty Vietnam has joined applies to you.",
   "keyPoints": [
-    "Day rates vary by model and by host. In December 2026, 8Car listed a 2026 **VinFast VF 3** in Ba Đình at {{vnd:450000}} a day ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)) and a 2025 VF 3 in Từ Liêm at {{vnd:500000}} a day ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308)).",
+    "Day rates vary by model and by host. On 1 January 2027, 8Car listed a 2026 **VinFast VF 3** in Ba Đình at {{vnd:450000}} a day ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)) and a 2025 VF 3 in Từ Liêm at {{vnd:500000}} a day ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308)).",
     "Fuel or charging is almost never included. You return the car at the charge or fuel level you collected it at, or you pay the owner the difference.",
     "Expect to leave a deposit or collateral. One 8Car host asks for {{vnd:15000000}} or a motorbike of equal value. Local garages quoted by VinWonders ask {{vnd:30000000-50000000}}.",
     "A foreign national licence must be exchanged for a Vietnamese licence ([Circular 108/2026/TT-BCA, Art. 18(7)](https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html)). Vietnam recognises only international permits issued under the 1968 Vienna Convention.",
@@ -23,7 +23,7 @@
         },
         {
           "type": "table",
-          "caption": "Self-drive day rates in Hanoi, from the listings and articles named (read on 20 December 2026)",
+          "caption": "Self-drive day rates in Hanoi, from the listings and articles named (read on 20 December 2026; 8Car listings again on 1 January 2027)",
           "headers": [
             "Car",
             "Listed price",
@@ -35,13 +35,13 @@
               "VinFast VF 3 (2026, electric, 4 seats), Ba Đình",
               "{{vnd:450000}} a day; {{vnd:250000}} for 4 hours",
               "[8Car listing](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)",
-              "Live listing, December 2026"
+              "Live listing, January 2027"
             ],
             [
               "VinFast VF 3 (2025), Từ Liêm",
               "{{vnd:500000}} a day; monthly from {{vnd:9500000}}",
               "[8Car listing](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308)",
-              "Live listing, December 2026"
+              "Live listing, January 2027"
             ],
             [
               "VinFast VF 5",
@@ -69,7 +69,7 @@
         },
         {
           "type": "p",
-          "text": "At Tết and on public holidays, yes: holiday rates are separate from normal rates. At weekends, it depends on the host. The garage prices quoted by [VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/) state that they do not apply on public holidays or at Tết. One of its daily price tables also lists a weekend surcharge of {{vnd:100000}}, written as per hour per car, so ask the host how it is charged. The two 8Car VF 3 listings in the table above mention no weekend or holiday price. Book a car for the [Tết holiday](/guides/vietnam-public-holidays-2027) early, and get the holiday or weekend price in writing."
+          "text": "At Tết and on public holidays, yes: holiday rates are separate from normal rates. At weekends, it depends on the host. The garage prices quoted by [VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/) state that they do not apply on public holidays or at Tết. One of its daily price tables also lists a weekend surcharge of {{vnd:100000}}, written as per hour per car, so ask the host how it is charged. The two 8Car VF 3 listings in the table above mention no weekend or holiday price. Tết 2027 begins on Saturday 6 February, and public-sector staff are off from 4 to 10 February ([Báo Chính phủ](https://baochinhphu.vn/nghi-tet-am-lich-2027-keo-dai-7-ngay-nghi-quoc-khanh-4-ngay-102261010095648278.htm)). Book a car for the [Tết holiday](/guides/vietnam-public-holidays-2027) early, and get the holiday or weekend price in writing."
         },
         {
           "type": "h3",
@@ -165,7 +165,7 @@
         },
         {
           "type": "p",
-          "text": "Since July 2025, official Hanoi addresses use new ward names. Listings still use the old district names, such as Ba Đình, Từ Liêm and Hà Đông."
+          "text": "Since July 2025, official Hanoi addresses use new ward names. Listings still use the old district names, such as Ba Đình, Từ Liêm and Hà Đông. From 1 January 2027, a low-emission zone covers parts of Hoan Kiem and Cua Nam wards. Cars below emission level 4 may not enter it. In the walking-street and night-market core by Hoàn Kiếm Lake, cars are also barred from 19:00 to 24:00 on Friday, Saturday and Sunday ([An ninh Thủ đô](https://anninhthudo.vn/tu-1-1-2027-cam-xe-may-cong-nghe-chay-xang-va-xe-tai-tu-35-tan-diesel-vao-vung-phat-thai-thap-post682163.antd)). Ask the owner whether the car may enter before you drive there."
         }
       ]
     },
@@ -365,12 +365,22 @@
       "title": "Thuê xe tự lái trên MoMo cùng Mioto",
       "publisher": "MoMo",
       "url": "https://momo.vn/thue-xe-tu-lai"
+    },
+    {
+      "title": "Nghỉ Tết Âm lịch 2027 kéo dài 7 ngày, nghỉ Quốc khánh 4 ngày",
+      "publisher": "Báo Chính phủ",
+      "url": "https://baochinhphu.vn/nghi-tet-am-lich-2027-keo-dai-7-ngay-nghi-quoc-khanh-4-ngay-102261010095648278.htm"
+    },
+    {
+      "title": "Từ 1-1-2027: Cấm xe máy công nghệ chạy xăng và xe tải từ 3,5 tấn diesel vào Vùng phát thải thấp",
+      "publisher": "An ninh Thủ đô",
+      "url": "https://anninhthudo.vn/tu-1-1-2027-cam-xe-may-cong-nghe-chay-xang-va-xe-tai-tu-35-tan-diesel-vao-vung-phat-thai-thap-post682163.antd"
     }
   ],
   "related": [
     "motorbike-licence-in-vietnam-for-foreigners"
   ],
-  "lastChecked": "2026-12-21",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "3fbd79704dabe424e8a3c411af00f893bdd5b4f55ac8249335eeca157c470d15",

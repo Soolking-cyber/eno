@@ -1,13 +1,13 @@
 {
   "slug": "scooter-hire-near-me",
-  "title": "Scooter hire near me: Vietnam shops, prices, delivery (2026)",
+  "title": "Scooter hire near me: Vietnam shops, prices, delivery (2027)",
   "description": "Ten scooter hire shops in Ho Chi Minh City, Hanoi, Da Nang and Hoi An: who delivers, day and month prices, deposits, and the licence check to make first.",
   "h1": "Scooter hire near me in Vietnam: who delivers, what it costs and what to check",
   "eyebrow": "Scooter hire",
-  "intro": "Scooter hire near you in Vietnam often means delivery to your address: of the 10 shops in four cities we checked on 26 December 2026, eight publish a delivery service. So compare the delivery area, the deposit and the minimum hire before the distance. Check your licence first: above 50cc, a foreign rider needs one that Vietnam recognises for motorbikes, whatever the shop says.",
+  "intro": "Scooter hire near you in Vietnam often means delivery to your address: of the 10 shops in four cities we checked on 1 January 2027, eight publish a delivery service. So compare the delivery area, the deposit and the minimum hire before the distance. Check your licence first: above 50cc, a foreign rider needs one that Vietnam recognises for motorbikes, whatever the shop says.",
   "keyPoints": [
     "**Typical price:** an ordinary automatic scooter costs about {{vnd:100000-200000}} a day across Vietnam, according to [Anh Khoa](https://hoianit.com/how-much-to-rent-a-motorbike-in-vietnam), a Hoi An hire shop, as of December 2026.",
-    "**A month can cost far less than 30 single days:** [VietRide](https://www.vietride.vn/) in Ho Chi Minh City listed a Honda Vision at {{vnd:200000}} for one day, {{vnd:1000000}} for a week and {{vnd:1600000}} for one month on 26 December 2026.",
+    "**A month can cost far less than 30 single days:** [VietRide](https://www.vietride.vn/) in Ho Chi Minh City listed a Honda Vision at {{vnd:200000}} for one day, {{vnd:1000000}} for a week and {{vnd:1600000}} for one month on 1 January 2027.",
     "**Short hires have limits:** VietRide has a 3-day minimum, and [The Extra Mile](https://theextramile.co/faqs/) has a 2-day minimum and delivers only for 3 days or more, as of December 2026.",
     "**The licence is your problem, not the shop's:** riding a bike of up to 125cc without a valid licence carries a fine of {{vnd:2000000-4000000}} under [Decree 168/2024/ND-CP](https://xaydungchinhsach.chinhphu.vn/toan-van-nghi-dinh-168-2024-nd-cp-quy-dinh-xu-phat-vi-pham-hanh-chinh-ve-trat-tu-an-toan-giao-thong-duong-bo-119241231164556785.htm), and police can hold the bike.",
     "**Keep your passport:** [UK government travel advice](https://www.gov.uk/foreign-travel-advice/vietnam/safety-and-security) says not to use it as a deposit. Several shops below need only a photo or a copy."
@@ -31,7 +31,7 @@
         },
         {
           "type": "table",
-          "caption": "Scooter hire in Ho Chi Minh City, from each shop's own pages and eno.vn, read on 26 December 2026",
+          "caption": "Scooter hire in Ho Chi Minh City, from each shop's own pages and eno.vn, read on 1 January 2027",
           "headers": [
             "Shop",
             "Example price",
@@ -97,7 +97,7 @@
         },
         {
           "type": "table",
-          "caption": "Scooter hire in Hanoi, Da Nang and Hoi An, from each shop's own pages, read on 26 December 2026",
+          "caption": "Scooter hire in Hanoi, Da Nang and Hoi An, from each shop's own pages, read on 1 January 2027",
           "headers": [
             "Shop",
             "Example day price",
@@ -145,7 +145,7 @@
         },
         {
           "type": "p",
-          "text": "HIMOTO is also an official eno.vn partner, and we have a separate guide to [HIMOTO's prices and deposit](/guides/himoto-motorbike-rental-hanoi). For more on the capital, see [motorbike rental in Hanoi](/guides/rent-car-motorbike-hanoi)."
+          "text": "HIMOTO is also an official eno.vn partner, and we have a separate guide to [HIMOTO's prices and deposit](/guides/himoto-motorbike-rental-hanoi). For more on the capital, see [motorbike rental in Hanoi](/guides/rent-car-motorbike-hanoi). Hiring in central Hanoi? In the walking-street and night-market core by Hoàn Kiếm Lake, motorbikes are barred from 19:00 to 24:00 on Friday, Saturday and Sunday. From 1 January 2027, petrol motorbikes used for app rides or deliveries are also barred from a wider low-emission zone ([VnExpress](https://vnexpress.net/ha-noi-cam-xe-om-cong-nghe-chay-xang-vao-vung-phat-thai-thap-5158880.html))."
         }
       ]
     },
@@ -163,7 +163,7 @@
         },
         {
           "type": "table",
-          "caption": "Honda Vision hire by length, from the shops' own price lists, read on 26 December 2026. Model years differ, so compare the bike as well as the price.",
+          "caption": "Honda Vision hire by length, from the shops' own price lists, read on 1 January 2027. Model years differ, so compare the bike as well as the price.",
           "headers": [
             "Shop",
             "1 day",
@@ -481,6 +481,11 @@
       "title": "Motorbike rental in Ho Chi Minh City",
       "publisher": "eno.vn",
       "url": "https://eno.vn/motorbike-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "Hà Nội cấm xe ôm công nghệ chạy xăng vào vùng phát thải thấp",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/ha-noi-cam-xe-om-cong-nghe-chay-xang-vao-vung-phat-thai-thap-5158880.html"
     }
   ],
   "related": [
@@ -489,7 +494,7 @@
     "is-ho-chi-minh-city-safe",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "1825f393f71486cd9b5d9a265a408b5c1c8f4b806beccc2bc576d2ac597cccbb",

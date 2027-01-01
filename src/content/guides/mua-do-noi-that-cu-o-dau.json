@@ -1,7 +1,7 @@
 {
   "slug": "mua-do-noi-that-cu-o-dau",
   "title": "Mua đồ nội thất cũ ở đâu? Cửa hàng thanh lý hay chợ mạng",
-  "description": "So sánh cửa hàng thanh lý, chợ đồ cũ, ký gửi và Chợ Tốt, Facebook Marketplace, Muaban.net khi mua đồ nội thất cũ: giá có ngày, mẹo tránh lừa cọc.",
+  "description": "So sánh cửa hàng thanh lý, chợ đồ cũ, ký gửi và Chợ Tốt, Facebook Marketplace khi mua đồ nội thất cũ: giá có ngày, mẹo tránh lừa cọc.",
   "h1": "Mua đồ nội thất cũ ở đâu: cửa hàng thanh lý, ký gửi hay chợ mạng?",
   "eyebrow": "Nhà cửa và nội thất",
   "intro": "Ở Việt Nam, bạn có thể mua đồ nội thất cũ ở 4 nơi: cửa hàng thanh lý, chợ đồ cũ, cửa hàng ký gửi (khá hiếm) và chợ mạng như Chợ Tốt, Facebook Marketplace. Cửa hàng cho bạn xem tận mắt nhiều món trong một lần đi. Chợ mạng có nhiều lựa chọn hơn và giá thường mềm hơn, nhưng bạn phải tự kiểm tra từng món và không được nền tảng bảo vệ.",
@@ -27,7 +27,7 @@
         },
         {
           "type": "table",
-          "caption": "So sánh các cách mua đồ nội thất cũ ở Việt Nam (nguồn ở cuối bài, kiểm tra ngày 30/11/2026)",
+          "caption": "So sánh các cách mua đồ nội thất cũ ở Việt Nam (nguồn ở cuối bài, kiểm tra ngày 30/11/2026; Muaban.net ngày 1/1/2027)",
           "headers": [
             "Nơi mua",
             "Bạn mua của ai",
@@ -54,7 +54,7 @@
               "Hiếm với nội thất, điều kiện mỗi nơi khác nhau"
             ],
             [
-              "Chợ mạng (Chợ Tốt, Facebook Marketplace, Muaban.net)",
+              "Chợ mạng (Chợ Tốt, Facebook Marketplace)",
               "Chủ đồ, hoặc cửa hàng đăng tin",
               "Nhiều lựa chọn nhất, giá rao thường thấp",
               "Lừa cọc, lừa chuyển khoản; nền tảng không đứng ra bảo vệ"
@@ -123,11 +123,11 @@
     },
     {
       "id": "cho-tot-facebook-muaban",
-      "title": "Mua đồ nội thất cũ trên Chợ Tốt, Facebook hay Muaban.net?",
+      "title": "Mua đồ nội thất cũ trên Chợ Tốt hay Facebook?",
       "blocks": [
         {
           "type": "p",
-          "text": "Chợ Tốt có mục nội thất nhiều tin nhất trong các trang chúng tôi xem. Facebook Marketplace và các nhóm Facebook là nơi nhiều người thanh lý đồ khi chuyển nhà hoặc về nước. Trên cả ba trang, bạn giao dịch trực tiếp với người bán và nền tảng không bảo đảm giao dịch."
+          "text": "Chợ Tốt có mục nội thất nhiều tin nhất trong các trang chúng tôi xem. Facebook Marketplace và các nhóm Facebook là nơi nhiều người thanh lý đồ khi chuyển nhà hoặc về nước. Trên cả hai, bạn giao dịch trực tiếp với người bán và nền tảng không bảo đảm giao dịch. Muaban.net đang rời mảng này: [từ ngày 4/1/2027](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/) trang chỉ còn bất động sản và gỡ toàn bộ tin đồ nội thất, đồ gia dụng."
         },
         {
           "type": "p",
@@ -135,7 +135,7 @@
         },
         {
           "type": "table",
-          "caption": "Chợ mạng mua đồ nội thất cũ, kiểm tra ngày 30/11/2026",
+          "caption": "Chợ mạng mua đồ nội thất cũ, kiểm tra ngày 30/11/2026 (Muaban.net ngày 1/1/2027)",
           "headers": [
             "Trang",
             "Chúng tôi thấy gì",
@@ -154,7 +154,7 @@
             ],
             [
               "Muaban.net",
-              "15 kết quả trong mục nội thất, ngoại thất TP.HCM, nhiều tin ghi giá thỏa thuận",
+              "Đóng mục đồ gia dụng: tin đồ nội thất bị gỡ từ ngày 4/1/2027",
               "Có bài hướng dẫn an toàn khi giao dịch"
             ],
             [
@@ -277,7 +277,7 @@
   "faqs": [
     {
       "q": "Mua đồ nội thất cũ ở đâu uy tín?",
-      "a": "Đồ nội thất cũ được bán ở cửa hàng thanh lý, chợ đồ cũ và trên chợ mạng như Chợ Tốt, Facebook Marketplace, Muaban.net. Cửa hàng thanh lý thu mua đứt, thường sửa lại và có nơi giao hàng, nhưng giá đã cộng lời. Chợ mạng cho mua thẳng của chủ đồ, nhiều lựa chọn và giá rao thấp hơn, nhưng không nền tảng nào bảo đảm giao dịch. Nơi uy tín là nơi cho bạn xem đồ trước và trả tiền khi nhận."
+      "a": "Đồ nội thất cũ được bán ở cửa hàng thanh lý, chợ đồ cũ và trên chợ mạng như Chợ Tốt và Facebook Marketplace. Cửa hàng thanh lý thu mua đứt, thường sửa lại và có nơi giao hàng, nhưng giá đã cộng lời. Chợ mạng cho mua thẳng của chủ đồ, nhiều lựa chọn và giá rao thấp hơn, nhưng không nền tảng nào bảo đảm giao dịch. Nơi uy tín là nơi cho bạn xem đồ trước và trả tiền khi nhận."
     },
     {
       "q": "Mua đồ cũ trên Chợ Tốt có an toàn không?",
@@ -359,10 +359,15 @@
       "title": "Bán đồ cũ, lãi trăm triệu",
       "publisher": "VnExpress",
       "url": "https://vnexpress.net/ban-do-cu-lai-tram-trieu-2936510.html"
+    },
+    {
+      "title": "Thông báo Muaban.net thay đổi hệ thống website",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/"
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-30",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "8821ac7d8fbe5ac340a1d150819ab57314a24308d1dd59fc63fcffaf87ed73a7",

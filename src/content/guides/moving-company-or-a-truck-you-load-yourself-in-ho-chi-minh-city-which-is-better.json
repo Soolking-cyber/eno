@@ -6,7 +6,7 @@
   "eyebrow": "Moving house",
   "intro": "In Ho Chi Minh City, a truck you load yourself is cheaper for a room or studio that fits into a 1-tonne truck (4 cubic metres). For a full flat, stairs, a narrow alley or furniture that must be taken apart, a moving company is usually the better choice. App trucks such as Lalamove come with a driver but no packing or dismantling. A moving company surveys the home, packs it, takes furniture apart and carries everything.",
   "keyPoints": [
-    "According to Lalamove's Ho Chi Minh City price page, read on 7 December 2026, a 1-tonne truck carries **4 cubic metres** and a 3-hour all-inclusive booking costs {{vnd:1069200}}.",
+    "According to Lalamove's Ho Chi Minh City price page, read on 1 January 2027, a 1-tonne truck carries **4 cubic metres** and a 3-hour all-inclusive booking costs {{vnd:1069200}}.",
     "Lalamove supplies no cartons or tape and does not take furniture apart, according to its FAQ. You pack everything before the driver arrives.",
     "Light trucks are kept out of the inner city from 6:00 to 9:00 and from 16:00 to 20:00, according to Giao Hàng Nhanh (May 2026). Vans under 950 kg and pickups can drive at any hour, according to the HCMC Department of Construction (March 2026).",
     "Lalamove charges a waiting fee after the first 15 minutes, and cancelling once the driver is on the way costs 50% of the fare.",
@@ -80,11 +80,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to Lalamove's Ho Chi Minh City price page, read on 7 December 2026, a 3-hour all-inclusive booking costs {{vnd:702000}} for a 500 kg truck and {{vnd:1069200}} for a 1-tonne truck. A 2-tonne truck costs {{vnd:1371600}}. These prices include VAT. A short trip can also be booked by distance, at a base fare plus a rate per kilometre."
+          "text": "According to Lalamove's Ho Chi Minh City price page, read on 1 January 2027, a 3-hour all-inclusive booking costs {{vnd:702000}} for a 500 kg truck and {{vnd:1069200}} for a 1-tonne truck. A 2-tonne truck costs {{vnd:1371600}}. These prices include VAT. A short trip can also be booked by distance, at a base fare plus a rate per kilometre."
         },
         {
           "type": "table",
-          "caption": "Lalamove truck sizes and fares in Ho Chi Minh City, VAT included (Lalamove vehicle and price pages, read 7 December 2026)",
+          "caption": "Lalamove truck sizes and fares in Ho Chi Minh City, VAT included (Lalamove vehicle and price pages, fares read 1 January 2027)",
           "headers": [
             "Vehicle",
             "Load space",
@@ -136,7 +136,7 @@
         },
         {
           "type": "p",
-          "text": "Moving companies in Saigon quote each move after a survey, based on how much you have, the distance, the floors and access to the street. One example is [Saigon Moving](/saigonmoving), an official eno.vn partner. On 7 December 2026 its eno.vn storefront listed full-package home moving in Ho Chi Minh City at {{vnd:1250000}}. That price varies by move, so ask for a quote for your own home. For how full-package prices are built, see [the full-package moving guide](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm) (in Vietnamese)."
+          "text": "Moving companies in Saigon quote each move after a survey, based on how much you have, the distance, the floors and access to the street. One example is [Saigon Moving](/saigonmoving), an official eno.vn partner. On 1 January 2027 its eno.vn storefront listed full-package home moving in Ho Chi Minh City at {{vnd:1250000}}. The listing says that is the price of its smallest move, in an 800 kg van for the first 10 km with loading and unloading. The price varies by move, so ask for a quote for your own home. For how full-package prices are built, see [the full-package moving guide](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm) (in Vietnamese)."
         }
       ]
     },
@@ -176,7 +176,7 @@
         },
         {
           "type": "p",
-          "text": "In practice, a 1-tonne or 2-tonne truck moving between inner areas such as District 1, District 3 or Binh Thanh should load between 9:00 and 16:00, or in the evening after 20:00. A mover plans these hours for you. If you book an app truck, choose a pickup time that lets the truck arrive after 9:00 and finish before 16:00. Giao Hàng Nhanh notes that the hours can change by decision of the city authorities, so check before a holiday move."
+          "text": "In practice, a 1-tonne or 2-tonne truck moving between inner areas such as District 1, District 3 or Binh Thanh should load between 9:00 and 16:00, or in the evening after 20:00. A mover plans these hours for you. If you book an app truck, choose a pickup time that lets the truck arrive after 9:00 and finish before 16:00. Giao Hàng Nhanh notes that the hours can change by decision of the city authorities, so check before a holiday move. A draft decision would also bar trucks over 1 tonne from 6:00 to 22:00, [Tuổi Trẻ reported](https://tuoitre.vn/tphcm-de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-den-22h-100260825165139228.htm) on 25 August 2026. In the reports we read on 1 January 2027, we found none saying it had been signed."
         },
         {
           "type": "p",
@@ -203,7 +203,7 @@
           "items": [
             {
               "title": "Measure what you have",
-              "text": "Add up the large pieces. A 1-tonne truck's space is 210×140×150 cm. A 2-tonne truck's is 320×170×150 cm. A sofa or wardrobe that is too big decides the truck size, not the weight."
+              "text": "Add up the large pieces. A 1-tonne truck's space is 210×140×150 cm. A 2-tonne truck's is 320×170×150 cm. A sofa or wardrobe that is too big decides the truck size, not the weight. Lalamove's [price page](https://www.lalamove.com/en-vn/all-vehicle-pricing-detail), read on 1 January 2027, lists different boxes for the same weights: 300×160×160 cm for 1 tonne and 430×190×200 cm for 2 tonnes. Ask which box will come before you count on the larger one."
             },
             {
               "title": "Pack and take things apart beforehand",
@@ -292,7 +292,7 @@
     },
     {
       "q": "How much does Saigon moving cost?",
-      "a": "Saigon moving costs depend on how much you have, the distance, the floors and access to the street. App truck fares are shown in the Lalamove app by vehicle and distance. Moving companies quote after a survey. See the costs above for Lalamove's December 2026 fares and one mover's listed price, and always get a written, itemised quote before paying a deposit."
+      "a": "Saigon moving costs depend on how much you have, the distance, the floors and access to the street. App truck fares are shown in the Lalamove app by vehicle and distance. Moving companies quote after a survey. See the costs above for Lalamove's January 2027 fares and one mover's listed price, and always get a written, itemised quote before paying a deposit."
     },
     {
       "q": "Can I cancel a Lalamove truck booking for free in HCM?",
@@ -324,6 +324,11 @@
       "title": "Giờ cấm tải TPHCM",
       "publisher": "Giao Hàng Nhanh (GHN)",
       "url": "https://ghn.vn/blogs/thong-tin-giao-hang/gio-cam-tai-tphcm"
+    },
+    {
+      "title": "TP.HCM đề xuất cấm xe tải trên 1 tấn vào nội thành từ 6h đến 22h",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tphcm-de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-den-22h-100260825165139228.htm"
     }
   ],
   "related": [
@@ -332,7 +337,7 @@
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "44f7e9f5990ac4e647458181982cd3885492377dbe660168884a8cd6a44d35bc",

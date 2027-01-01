@@ -27,7 +27,7 @@
         },
         {
           "type": "table",
-          "caption": "Gói xe có tài xế theo giờ tại TP.HCM, từ trang của Grab và Xanh SM, xem ngày 11 tháng 12 năm 2026 (km = quãng đường tối đa)",
+          "caption": "Gói xe có tài xế theo giờ tại TP.HCM, từ trang của Grab và Xanh SM, xem ngày 1 tháng 1 năm 2027 (km = quãng đường tối đa)",
           "headers": [
             "Gói",
             "Grab, 4 chỗ",
@@ -87,7 +87,7 @@
         },
         {
           "type": "p",
-          "text": "Xanh SM tính {{vnd:1000}} mỗi phút chờ vượt quá thời gian của gói, theo [Xanh SM](https://www.greensm.com/vn-vi/green-tour) tính đến tháng 12 năm 2026. Nếu bạn đi ít km hơn mức gói bao gồm, bạn vẫn trả đủ giá gói. Tiền boa không nằm trong giá cước của cả hai ứng dụng."
+          "text": "Xanh SM tính {{vnd:1000}} mỗi phút chờ vượt quá thời gian của gói, theo [Xanh SM](https://www.greensm.com/vn-vi/green-tour) tính đến tháng 12 năm 2026. Nếu bạn đi ít km hơn mức gói bao gồm, bạn vẫn trả đủ giá gói. Tiền boa không nằm trong giá cước của cả hai ứng dụng. Giá Green SM Tour không áp dụng cho ngày lễ, ngày Tết, khi đó tính theo giá niêm yết trên xe, theo [Xanh SM](https://www.greensm.com/vn-vi/green-tour). Hãy kiểm tra giá này trước khi đặt xe cho dịp Tết vào tháng 2 năm 2027."
         },
         {
           "type": "h3",
@@ -99,7 +99,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá xe có tài xế do hai nhà xe ở TP.HCM niêm yết, bằng đô la Mỹ mỗi xe, xem ngày 11 tháng 12 năm 2026",
+          "caption": "Giá xe có tài xế do hai nhà xe ở TP.HCM niêm yết, bằng đô la Mỹ mỗi xe, xem ngày 1 tháng 1 năm 2027",
           "headers": [
             "Nhà xe và dịch vụ",
             "4 chỗ",
@@ -403,7 +403,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-13",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "6fbd5b40b2f5b0d8beb796af24507f677787628f3be1d75812c90f3ac55bb77c",

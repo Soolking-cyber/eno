@@ -306,7 +306,7 @@
           "items": [
             "**Car:** {{vnd:2000000}} a month, according to Infocanho, as of December 2026. Ask whether a space is available now.",
             "**Motorbike:** {{vnd:200000}} a month according to Infocanho, as of December 2026. Người Mua Nhà gave {{vnd:250000}} in August 2024.",
-            "**Electricity:** from {{vnd:1901}} to {{vnd:3844}} per kWh before VAT, in five tiers, according to [EVN's Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), in force since 1 November 2026. By our calculation, 500 kWh in a month comes to {{vnd:1343400}} before VAT.",
+            "**Electricity:** from {{vnd:1901}} to {{vnd:3844}} per kWh before VAT, in five tiers, according to [EVN's Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), in force since 1 November 2026. By our calculation, 500 kWh in a month comes to {{vnd:1343400}} before VAT. Since 1 January 2027 VAT on electricity is 10% again, up from 8% ([Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm)), so that is {{vnd:1477740}} with VAT.",
             "**Water and internet:** ask for a recent bill for each and whose name the account is in."
           ]
         },
@@ -514,6 +514,11 @@
       "title": "Cẩm nang thuê căn hộ Sunwah Pearl Bình Thạnh: Các khoản phí cư dân cần lưu ý bên cạnh tiền thuê nhà",
       "publisher": "Premier Realty",
       "url": "https://premierrealty.vn/cam-nang-thue-can-ho-sunwah-pearl-binh-thanh-cac-khoan-phi-cu-dan-can-luu-y-ben-canh-tien-thue-nha/"
+    },
+    {
+      "title": "Hết giảm thuế GTGT, giá hàng hóa tết áp lực tăng",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [

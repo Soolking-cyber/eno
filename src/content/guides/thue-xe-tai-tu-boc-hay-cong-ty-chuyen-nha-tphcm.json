@@ -6,7 +6,7 @@
   "eyebrow": "Chuyển nhà",
   "intro": "Ở TP.HCM, xe tải tự bốc hàng rẻ hơn cho một phòng hoặc căn studio vừa với xe tải 1 tấn (4 mét khối). Với cả căn hộ, cầu thang, hẻm nhỏ hoặc đồ đạc phải tháo rời, công ty chuyển nhà thường là lựa chọn tốt hơn. Xe tải qua ứng dụng như Lalamove có tài xế nhưng không đóng gói hay tháo dỡ đồ. Công ty chuyển nhà sẽ khảo sát nhà, đóng gói, tháo đồ nội thất và bốc vác toàn bộ.",
   "keyPoints": [
-    "Theo trang giá của Lalamove tại TP.HCM, xem ngày 7 tháng 12 năm 2026, xe tải 1 tấn chở được **4 mét khối** và gói đặt 3 giờ trọn gói có giá {{vnd:1069200}}.",
+    "Theo trang giá của Lalamove tại TP.HCM, xem ngày 1 tháng 1 năm 2027, xe tải 1 tấn chở được **4 mét khối** và gói đặt 3 giờ trọn gói có giá {{vnd:1069200}}.",
     "Theo câu hỏi thường gặp của Lalamove, hãng không cung cấp thùng carton hay băng keo và không tháo đồ nội thất. Bạn phải đóng gói mọi thứ trước khi tài xế đến.",
     "Theo Giao Hàng Nhanh (tháng 5 năm 2026), xe tải nhẹ không được vào nội thành từ 6:00 đến 9:00 và từ 16:00 đến 20:00. Theo Sở Xây dựng TP.HCM (tháng 3 năm 2026), xe van dưới 950 kg và xe bán tải có thể chạy mọi giờ.",
     "Lalamove tính phí chờ sau 15 phút đầu tiên, và hủy khi tài xế đã trên đường đi sẽ mất 50% cước.",
@@ -80,11 +80,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Theo trang giá của Lalamove tại TP.HCM, xem ngày 7 tháng 12 năm 2026, gói đặt 3 giờ trọn gói có giá {{vnd:702000}} cho xe tải 500 kg và {{vnd:1069200}} cho xe tải 1 tấn. Xe tải 2 tấn có giá {{vnd:1371600}}. Các giá này đã bao gồm VAT. Chuyến ngắn cũng có thể đặt theo quãng đường, gồm cước cơ bản cộng phí theo kilômét."
+          "text": "Theo trang giá của Lalamove tại TP.HCM, xem ngày 1 tháng 1 năm 2027, gói đặt 3 giờ trọn gói có giá {{vnd:702000}} cho xe tải 500 kg và {{vnd:1069200}} cho xe tải 1 tấn. Xe tải 2 tấn có giá {{vnd:1371600}}. Các giá này đã bao gồm VAT. Chuyến ngắn cũng có thể đặt theo quãng đường, gồm cước cơ bản cộng phí theo kilômét."
         },
         {
           "type": "table",
-          "caption": "Kích thước và giá xe tải Lalamove tại TP.HCM, đã gồm VAT (trang xe và trang giá của Lalamove, xem ngày 7 tháng 12 năm 2026)",
+          "caption": "Kích thước và giá xe tải Lalamove tại TP.HCM, đã gồm VAT (trang xe và trang giá của Lalamove, xem ngày 1 tháng 1 năm 2027)",
           "headers": [
             "Loại xe",
             "Không gian chở",
@@ -136,7 +136,7 @@
         },
         {
           "type": "p",
-          "text": "Các công ty chuyển nhà ở Sài Gòn báo giá từng lần chuyển sau khảo sát, dựa trên khối lượng đồ, quãng đường, số tầng và khả năng tiếp cận đường. Một ví dụ là [Saigon Moving](/saigonmoving), đối tác chính thức của eno.vn. Ngày 7 tháng 12 năm 2026, gian hàng trên eno.vn của đơn vị này niêm yết dịch vụ chuyển nhà trọn gói tại TP.HCM với giá {{vnd:1250000}}. Giá này thay đổi theo từng lần chuyển, nên hãy yêu cầu báo giá cho nhà của bạn. Về cách xây dựng giá trọn gói, xem [hướng dẫn chuyển nhà trọn gói](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm) (bằng tiếng Việt)."
+          "text": "Các công ty chuyển nhà ở Sài Gòn báo giá từng lần chuyển sau khảo sát, dựa trên khối lượng đồ, quãng đường, số tầng và khả năng tiếp cận đường. Một ví dụ là [Saigon Moving](/saigonmoving), đối tác chính thức của eno.vn. Ngày 1 tháng 1 năm 2027, gian hàng trên eno.vn của đơn vị này niêm yết dịch vụ chuyển nhà trọn gói tại TP.HCM với giá {{vnd:1250000}}. Theo tin đăng, đó là giá của lần chuyển nhỏ nhất, bằng xe 800 kg trong 10 km đầu, có bốc xếp. Giá này thay đổi theo từng lần chuyển, nên hãy yêu cầu báo giá cho nhà của bạn. Về cách xây dựng giá trọn gói, xem [hướng dẫn chuyển nhà trọn gói](/huong-dan/dich-vu-chuyen-nha-tron-goi-tphcm) (bằng tiếng Việt)."
         }
       ]
     },
@@ -176,7 +176,7 @@
         },
         {
           "type": "p",
-          "text": "Trong thực tế, xe tải 1 tấn hoặc 2 tấn chuyển giữa các khu nội thành như Quận 1, Quận 3 hoặc Bình Thạnh nên bốc hàng từ 9:00 đến 16:00, hoặc buổi tối sau 20:00. Công ty chuyển nhà sẽ lên kế hoạch các giờ này cho bạn. Nếu bạn đặt xe tải qua ứng dụng, hãy chọn giờ lấy hàng để xe đến sau 9:00 và xong trước 16:00. Giao Hàng Nhanh lưu ý giờ có thể thay đổi theo quyết định của chính quyền thành phố, nên hãy kiểm tra trước dịp lễ."
+          "text": "Trong thực tế, xe tải 1 tấn hoặc 2 tấn chuyển giữa các khu nội thành như Quận 1, Quận 3 hoặc Bình Thạnh nên bốc hàng từ 9:00 đến 16:00, hoặc buổi tối sau 20:00. Công ty chuyển nhà sẽ lên kế hoạch các giờ này cho bạn. Nếu bạn đặt xe tải qua ứng dụng, hãy chọn giờ lấy hàng để xe đến sau 9:00 và xong trước 16:00. Giao Hàng Nhanh lưu ý giờ có thể thay đổi theo quyết định của chính quyền thành phố, nên hãy kiểm tra trước dịp lễ. Một dự thảo còn cấm xe tải trên 1 tấn từ 6:00 đến 22:00, [Tuổi Trẻ đưa tin](https://tuoitre.vn/tphcm-de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-den-22h-100260825165139228.htm) ngày 25 tháng 8 năm 2026. Trong các bài báo đọc ngày 1 tháng 1 năm 2027, chúng tôi chưa thấy bài nào cho biết dự thảo đã được ký."
         },
         {
           "type": "p",
@@ -203,7 +203,7 @@
           "items": [
             {
               "title": "Đo những gì bạn có",
-              "text": "Cộng lại các món đồ lớn. Không gian xe tải 1 tấn là 210×140×150 cm. Của xe tải 2 tấn là 320×170×150 cm. Ghế sofa hay tủ quần áo quá lớn sẽ quyết định cỡ xe, không phải trọng lượng."
+              "text": "Cộng lại các món đồ lớn. Không gian xe tải 1 tấn là 210×140×150 cm. Của xe tải 2 tấn là 320×170×150 cm. Ghế sofa hay tủ quần áo quá lớn sẽ quyết định cỡ xe, không phải trọng lượng. [Trang giá](https://www.lalamove.com/en-vn/all-vehicle-pricing-detail) của Lalamove, xem ngày 1 tháng 1 năm 2027, ghi thùng xe khác cho cùng tải trọng: 300×160×160 cm với xe 1 tấn và 430×190×200 cm với xe 2 tấn. Hãy hỏi xe nào sẽ đến trước khi trông vào thùng lớn hơn."
             },
             {
               "title": "Đóng gói và tháo đồ trước",
@@ -292,7 +292,7 @@
     },
     {
       "q": "Chuyển nhà ở Sài Gòn tốn bao nhiêu?",
-      "a": "Chi phí chuyển nhà ở Sài Gòn phụ thuộc vào khối lượng đồ, quãng đường, số tầng và khả năng tiếp cận đường. Giá xe tải qua ứng dụng hiển thị trong app Lalamove theo loại xe và quãng đường. Công ty chuyển nhà báo giá sau khảo sát. Xem các mức giá của Lalamove tháng 12 năm 2026 và giá niêm yết của một công ty chuyển nhà ở trên, và luôn yêu cầu báo giá bằng văn bản, chi tiết từng khoản, trước khi đặt cọc."
+      "a": "Chi phí chuyển nhà ở Sài Gòn phụ thuộc vào khối lượng đồ, quãng đường, số tầng và khả năng tiếp cận đường. Giá xe tải qua ứng dụng hiển thị trong app Lalamove theo loại xe và quãng đường. Công ty chuyển nhà báo giá sau khảo sát. Xem các mức giá của Lalamove tháng 1 năm 2027 và giá niêm yết của một công ty chuyển nhà ở trên, và luôn yêu cầu báo giá bằng văn bản, chi tiết từng khoản, trước khi đặt cọc."
     },
     {
       "q": "Tôi có thể hủy đặt xe tải Lalamove tại TP.HCM mà không mất phí không?",
@@ -324,6 +324,11 @@
       "title": "Giờ cấm tải TPHCM",
       "publisher": "Giao Hàng Nhanh (GHN)",
       "url": "https://ghn.vn/blogs/thong-tin-giao-hang/gio-cam-tai-tphcm"
+    },
+    {
+      "title": "TP.HCM đề xuất cấm xe tải trên 1 tấn vào nội thành từ 6h đến 22h",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tphcm-de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-den-22h-100260825165139228.htm"
     }
   ],
   "related": [
@@ -332,7 +337,7 @@
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "44f7e9f5990ac4e647458181982cd3885492377dbe660168884a8cd6a44d35bc",

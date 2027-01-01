@@ -84,7 +84,7 @@
         },
         {
           "type": "p",
-          "text": "Nhiều tiệm vẫn đòi giữ căn cước, nhưng bạn có lý do pháp lý để từ chối. Luật Căn cước 2023 cấm thuê, cho thuê, cầm cố, nhận cầm cố thẻ căn cước và cấm giữ thẻ căn cước trái quy định của pháp luật. Theo [báo Pháp Luật TP.HCM](https://tuoitre.vn/plo/9-hanh-vi-bi-nghiem-cam-khi-su-dung-the-can-cuoc-vi-pham-co-the-bi-phat-toi-6-trieu-dong-post874612.html), nhóm hành vi cầm cố, nhận cầm cố thẻ bị phạt {{vnd:4000000-6000000}} theo Nghị định 144/2021/NĐ-CP. Bạn có thể cho tiệm chụp hoặc photo căn cước để đối chiếu rồi cọc bằng tiền."
+          "text": "Nhiều tiệm vẫn đòi giữ căn cước, nhưng bạn có lý do pháp lý để từ chối. Luật Căn cước 2023 cấm thuê, cho thuê, cầm cố, nhận cầm cố thẻ căn cước và cấm giữ thẻ căn cước trái quy định của pháp luật. Theo [Tạp chí Luật sư Việt Nam](https://lsvn.vn/tang-muc-phat-voi-cac-vi-pham-lien-quan-den-can-cuoc-a165531.html) (5/11/2025), nhóm hành vi cầm cố, nhận cầm cố thẻ bị phạt {{vnd:8000000-10000000}} theo khoản 4 Điều 11 Nghị định 282/2025/NĐ-CP, áp dụng từ ngày 15/12/2025. Bạn có thể cho tiệm chụp hoặc photo căn cước để đối chiếu rồi cọc bằng tiền."
         },
         {
           "type": "ul",
@@ -118,7 +118,7 @@
         },
         {
           "type": "p",
-          "text": "Theo [Điều 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56), khi chạy xe bạn phải mang theo **giấy đăng ký xe**, **bằng lái** và **giấy chứng nhận bảo hiểm trách nhiệm dân sự bắt buộc**. Nếu giấy tờ đã được tích hợp vào tài khoản định danh điện tử (VNeID) thì có thể xuất trình qua đó. Có điều bằng lái nằm trong VNeID của bạn, còn giấy đăng ký xe thuê đứng tên chủ xe, nên bạn vẫn phải xin tiệm giấy tờ xe."
+          "text": "Theo [Điều 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56), khi chạy xe bạn phải mang theo **giấy đăng ký xe**, **bằng lái** và **giấy chứng nhận bảo hiểm trách nhiệm dân sự bắt buộc**. Nếu giấy tờ đã được tích hợp vào tài khoản định danh điện tử (VNeID) thì có thể xuất trình qua đó. Có điều bằng lái nằm trong VNeID của bạn, còn giấy đăng ký xe thuê đứng tên chủ xe, nên bạn vẫn phải xin tiệm giấy tờ xe. Từ ngày 1/7/2027, TP.HCM còn bắt đầu kiểm định khí thải xe máy. Theo [Dân trí](https://dantri.com.vn/thoi-su/chu-xe-may-tai-tphcm-co-18-thang-de-kiem-dinh-khi-thai-20261229151647583.htm) (29/12/2026), chủ xe có thời hạn đến hết ngày 31/12/2028, và việc xử phạt bắt đầu từ ngày 1/1/2029."
         },
         {
           "type": "p",
@@ -343,14 +343,19 @@
       "url": "https://cafef.vn/tat-ca-nguoi-dan-dang-di-xe-may-chu-y-muc-boi-thuong-bao-hiem-bat-buoc-moi-nhat-2026-188260728055117848.chn"
     },
     {
-      "title": "9 hành vi bị nghiêm cấm khi sử dụng thẻ căn cước, vi phạm có thể bị phạt tới 6 triệu đồng",
-      "publisher": "Pháp Luật TP.HCM",
-      "url": "https://tuoitre.vn/plo/9-hanh-vi-bi-nghiem-cam-khi-su-dung-the-can-cuoc-vi-pham-co-the-bi-phat-toi-6-trieu-dong-post874612.html"
+      "title": "Tăng mức phạt với các vi phạm liên quan đến căn cước",
+      "publisher": "Tạp chí Luật sư Việt Nam",
+      "url": "https://lsvn.vn/tang-muc-phat-voi-cac-vi-pham-lien-quan-den-can-cuoc-a165531.html"
     },
     {
       "title": "112 trở thành số điện thoại khẩn cấp quốc gia",
       "publisher": "VOH",
       "url": "https://voh.com.vn/xa-hoi/112-tro-thanh-so-dien-thoai-khan-cap-quoc-gia-619717.html"
+    },
+    {
+      "title": "Chủ xe máy tại TPHCM có 18 tháng để kiểm định khí thải",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/thoi-su/chu-xe-may-tai-tphcm-co-18-thang-de-kiem-dinh-khi-thai-20261229151647583.htm"
     }
   ],
   "related": [
@@ -360,7 +365,7 @@
     "is-ho-chi-minh-city-safe",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-24",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "3c735eb3691d9d361211dd55b4179b904466cad461a46380a4a0c55e71401d46",

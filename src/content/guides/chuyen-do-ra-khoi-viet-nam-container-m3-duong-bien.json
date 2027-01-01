@@ -251,7 +251,7 @@
         },
         {
           "type": "p",
-          "text": "Các chuyến giữa châu Á và châu Âu có thể lâu hơn khi tàu tránh Biển Đỏ. Theo SEKO Logistics, tính đến tháng 9 năm 2026, việc đổi tuyến tránh Biển Đỏ làm thêm khoảng 10-14 ngày. Hãy hỏi đơn vị chuyển nhà tàu của họ đi tuyến nào và ước tính từ cửa đến cửa có tính đến điều đó hay không."
+          "text": "Các chuyến giữa châu Á và châu Âu có thể lâu hơn khi tàu tránh Biển Đỏ. Theo SEKO Logistics, tính đến tháng 9 năm 2026, việc đổi tuyến tránh Biển Đỏ làm thêm khoảng 10-14 ngày. Một số tàu nay đang quay lại kênh đào Suez: [Maersk thông báo ngày 16/11/2026](https://www.maersk.com/news/articles/2026/11/16/structural-changes-ae1-ae2-ae3-gemini-trans-suez) rằng ba tuyến Á–Âu của hãng chuyển về đi qua kênh này, tuyến cuối từ ngày 14/1, với điều kiện Biển Đỏ tiếp tục ổn định. Hãy hỏi đơn vị chuyển nhà tàu của họ đi tuyến nào và ước tính từ cửa đến cửa có tính đến điều đó hay không."
         },
         {
           "type": "h3",
@@ -451,6 +451,11 @@
       "title": "How much do international removals cost? 2026 UK price guide",
       "publisher": "Fantastic Services",
       "url": "https://www.fantasticservices.com/cost-guides/removals/international-removals/"
+    },
+    {
+      "title": "Structural changes to AE1, AE2 and AE3: return to the Suez route, 16 November 2026",
+      "publisher": "Maersk",
+      "url": "https://www.maersk.com/news/articles/2026/11/16/structural-changes-ae1-ae2-ae3-gemini-trans-suez"
     }
   ],
   "related": [
@@ -458,7 +463,7 @@
     "banking-and-sending-money-home-from-vietnam",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "480f8379957698fe8424908a2f19a2cdf6e540f9869fd35171375525be94569a",

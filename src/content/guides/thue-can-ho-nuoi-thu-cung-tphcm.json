@@ -143,7 +143,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Luật Việt Nam không cấm nuôi chó, mèo trong căn hộ. Bạn có được nuôi hay không phụ thuộc vào nội quy tòa nhà nếu là chung cư, và vào chủ nhà nếu là nhà riêng hoặc tòa nhà tư nhân nhỏ. [VOH đưa tin vào tháng 11 năm 2025](https://voh.com.vn/xa-hoi/6-hanh-vi-bi-nghiem-cam-trong-quan-ly-su-dung-nha-chung-cu-636748.html) về danh sách hành vi bị cấm trong nhà chung cư tại khoản 8 Điều 3 Luật Nhà ở 2023, có hiệu lực từ ngày 1 tháng 8 năm 2024. Danh sách này gồm chăn, thả gia súc, gia cầm và giết mổ gia súc. Nó không nhắc đến vật nuôi như chó hay mèo."
+          "text": "Luật Việt Nam không cấm nuôi chó, mèo trong căn hộ. Bạn có được nuôi hay không phụ thuộc vào nội quy tòa nhà nếu là chung cư, và vào chủ nhà nếu là nhà riêng hoặc tòa nhà tư nhân nhỏ. [VOH đưa tin vào tháng 11 năm 2025](https://voh.com.vn/xa-hoi/6-hanh-vi-bi-nghiem-cam-trong-quan-ly-su-dung-nha-chung-cu-636748.html) về danh sách hành vi bị cấm trong nhà chung cư tại khoản 8 Điều 3 Luật Nhà ở 2023, có hiệu lực từ ngày 1 tháng 8 năm 2024. Danh sách này gồm chăn, thả gia súc, gia cầm và giết mổ gia súc. Nó không nhắc đến vật nuôi như chó hay mèo. [Luật Nhà ở mới](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm) số 56/2026/QH16 có hiệu lực từ ngày 1/7/2027. Danh sách hành vi bị cấm trong nhà chung cư (Điều 3) của luật mới không còn nhắc đến gia súc, gia cầm, và cũng không nhắc đến chó hay mèo, nên theo cách chúng tôi hiểu, nội quy tòa nhà vẫn quyết định việc nuôi thú cưng."
         },
         {
           "type": "h3",
@@ -366,7 +366,7 @@
     },
     {
       "q": "Nuôi chó, mèo trong căn hộ ở Việt Nam có hợp pháp không?",
-      "a": "Nuôi chó, mèo trong căn hộ ở Việt Nam là hợp pháp. Theo VOH đưa tin tháng 11 năm 2025, Luật Nhà ở 2023 cấm chăn, thả hoặc giết mổ gia súc, gia cầm trong nhà chung cư, và không nêu tên chó hay mèo. Nội quy từng tòa nhà quyết định có cho nuôi thú cưng hay không, còn ở nhà riêng thì chủ nhà quyết định. Người nuôi phải tiêm phòng dại cho chó, mèo."
+      "a": "Nuôi chó, mèo trong căn hộ ở Việt Nam là hợp pháp. Theo VOH đưa tin tháng 11 năm 2025, Luật Nhà ở 2023 cấm chăn, thả hoặc giết mổ gia súc, gia cầm trong nhà chung cư, và không nêu tên chó hay mèo. Nội quy từng tòa nhà quyết định có cho nuôi thú cưng hay không, còn ở nhà riêng thì chủ nhà quyết định. Người nuôi phải tiêm phòng dại cho chó, mèo. Luật Nhà ở mới có hiệu lực từ ngày 1/7/2027, và danh sách hành vi bị cấm trong nhà chung cư của luật này không nhắc đến gia súc, gia cầm, chó hay mèo."
     },
     {
       "q": "Người nước ngoài có được thuê nhà ở Việt Nam không?",
@@ -425,6 +425,11 @@
       "title": "Renting an Apartment in Vietnam as a Foreigner",
       "publisher": "eno.vn",
       "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    },
+    {
+      "title": "TOÀN VĂN: Luật Nhà ở",
+      "publisher": "Government Portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
     }
   ],
   "related": [

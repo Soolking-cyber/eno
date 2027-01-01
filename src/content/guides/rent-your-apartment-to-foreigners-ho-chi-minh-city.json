@@ -10,7 +10,7 @@
     "On 19 November 2026 the [eno.vn Rent Index](/hcmc-rent-index) put the citywide median asking rent at {{vnd:7800000}} a month for a one-bedroom apartment and {{vnd:9800000}} for a two-bedroom.",
     "No law sets the deposit. It is agreed between you and the tenant. One month's rent paid at signing is the usual convention, and the lease should say how the deposit is returned.",
     "Since 1 January 2026 (Decree 141/2026/ND-CP), individuals with rental income up to {{vnd:1000000000}} a year pay no VAT or personal income tax on it. They must still report the income and the account the rent is paid into.",
-    "The landlord must declare the foreign tenant's stay to the **ward police** (Công an phường) or the local police post within **12 hours** of arrival, or 24 hours in remote areas. A building manager only does this on the owner's behalf.",
+    "The landlord must declare the foreign tenant's stay to the **ward police** (Công an phường) or the local police post online as soon as the tenant arrives, or on paper within **12 hours** of arrival (24 in remote areas). A building manager only does this on the owner's behalf.",
     "Listing a home for rent on eno.vn is free. Write the listing in English and give the rent in đồng."
   ],
   "sections": [
@@ -144,7 +144,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The lease must be in writing, and Article 163 of the 2023 Housing Law lists what it must contain. According to [Article 164 of the Housing Law 2023](https://hethongphapluat.com/luat-nha-o-2023/dieu-164), a lease of a home does not need to be notarised or certified unless the parties want it. The lease takes effect on the date the parties agree. If they agree no date, it takes effect on the signing date."
+          "text": "The lease must be in writing, and Article 163 of the 2023 Housing Law lists what it must contain. According to [Article 164 of the Housing Law 2023](https://hethongphapluat.com/luat-nha-o-2023/dieu-164), a lease of a home does not need to be notarised or certified unless the parties want it. The lease takes effect on the date the parties agree. If they agree no date, it takes effect on the signing date. A [new Housing Law](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm), No. 56/2026/QH16, replaces the 2023 law on 1 July 2027. A lease must still be in writing, its contents follow the Civil Code and the Law on Real Estate Business, and the Government will decide which housing contracts must be notarised."
         },
         {
           "type": "p",
@@ -219,11 +219,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The landlord does. The owner must declare a foreign tenant's stay to the ward police (Công an phường) or the local police post within 12 hours of the tenant's arrival, or within 24 hours in remote areas. A building manager only does this on the owner's behalf. The tenant does not declare the stay."
+          "text": "The landlord does. The owner must declare a foreign tenant's stay to the ward police (Công an phường) or the local police post: online as soon as the tenant arrives, or on paper within 12 hours of arrival (24 in remote areas). A building manager only does this on the owner's behalf. The tenant does not declare the stay."
         },
         {
           "type": "p",
-          "text": "According to [DH Tax Law, April 2026](https://www.dhtaxlaw.com.vn/ca-nhan-cho-nguoi-nuoc-ngoai-thue-nha-co-phai-dang-ky-kinh-doanh-khong-co-can-thong-bao-tai-khoan-ngan-hang-khong?lang=vn), the landlord makes the declaration to the police of the ward or commune where the property is, online or on a paper declaration form. The 12-hour deadline is set by law, not by the lease."
+          "text": "According to [DH Tax Law, April 2026](https://www.dhtaxlaw.com.vn/ca-nhan-cho-nguoi-nuoc-ngoai-thue-nha-co-phai-dang-ky-kinh-doanh-khong-co-can-thong-bao-tai-khoan-ngan-hang-khong?lang=vn), the landlord makes the declaration to the police of the ward or commune where the property is, online or on a paper declaration form. The 12-hour deadline is set by law, not by the lease. Since 24 July 2026, Circular 87/2026/TT-BCA also requires an online declaration to be made [as soon as the tenant arrives](https://congan.thainguyen.gov.vn/tin-tuc/cai-cach-hanh-chinh/mot-so-quy-dinh-moi-ve-viec-khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-4743.html)."
         },
         {
           "type": "p",
@@ -233,7 +233,7 @@
           "type": "ol",
           "items": [
             "Take a copy of the tenant's passport at signing so you can declare as soon as the tenant arrives.",
-            "If the building management declares for you, confirm with them before move-in day that it will be done within the 12 hours.",
+            "If the building management declares for you, confirm with them before move-in day that it will be done in time: online on arrival, or on paper within 12 hours (24 in remote areas).",
             "No law requires you to give the tenant a copy or photo of the confirmation, but it is good practice. Tenants use the registered address for utility accounts, deliveries, access cards, and bank and school paperwork."
           ]
         },
@@ -253,7 +253,7 @@
         },
         {
           "type": "p",
-          "text": "Below the threshold you must still report your rental income for the year on form 01/BĐS, set out in Circular 50/2026/TT-BTC of 13 May 2026. The same form reports the bank account or e-wallet you receive rent into. You report the account only once, the first time you notify the tax office of it. If you let two or more properties, attach schedule 01/BK-BĐS, set out in Circular 18/2026/TT-BTC of 5 March 2026."
+          "text": "Below the threshold you must still report your rental income for the year on form 01/BĐS, set out in Circular 50/2026/TT-BTC of 13 May 2026. The same form reports the bank account or e-wallet you receive rent into. You report the account only once, the first time you notify the tax office of it. If you let two or more properties, attach schedule 01/BK-BĐS, set out in Circular 18/2026/TT-BTC of 5 March 2026. For 2026 rent, 31 January 2027 is a Sunday, so [the deadline moves to Monday 1 February 2027](https://thuonggiaonline.vn/nhung-moc-thoi-han-nop-ho-so-thue-ho-kinh-doanh-can-luu-y-dau-nam-2027-post576500.html)."
         },
         {
           "type": "p",
@@ -315,7 +315,7 @@
             },
             {
               "title": "Sign, hand over and declare",
-              "text": "Sign the lease, take the deposit by bank transfer and hand over the flat with the signed inventory. Then declare the tenant's stay to the ward police within 12 hours of arrival. Sending the tenant a copy of the confirmation is good practice."
+              "text": "Sign the lease, take the deposit by bank transfer and hand over the flat with the signed inventory. Then declare the tenant's stay to the ward police: online as soon as the tenant arrives, or on paper within 12 hours (24 in remote areas). Sending the tenant a copy of the confirmation is good practice."
             }
           ]
         },
@@ -337,7 +337,7 @@
     },
     {
       "q": "Can I rent my apartment to a foreigner in Ho Chi Minh City?",
-      "a": "Yes. A Vietnamese owner can rent an apartment in Ho Chi Minh City to a foreign tenant under a written lease. Under Article 164 of the 2023 Housing Law, the lease does not need a notary unless both sides want one. The landlord must also declare the foreign tenant's stay to the ward police or the local police post within 12 hours of arrival, or 24 hours in remote areas."
+      "a": "Yes. A Vietnamese owner can rent an apartment in Ho Chi Minh City to a foreign tenant under a written lease. Under Article 164 of the 2023 Housing Law, the lease does not need a notary unless both sides want one. The landlord must also declare the foreign tenant's stay to the ward police or the local police post: online as soon as the tenant arrives, or on paper within 12 hours (24 in remote areas)."
     },
     {
       "q": "Does a rental contract with a foreigner in Vietnam need to be notarised?",
@@ -349,7 +349,7 @@
     },
     {
       "q": "Who registers a foreign tenant, the landlord or the tenant?",
-      "a": "In Vietnam the landlord registers a foreign tenant, not the tenant. The property owner declares the tenant's stay to the ward police (Công an phường) or the local police post within 12 hours of arrival, or 24 hours in remote areas, online or on a paper form. A building manager only does this on the owner's behalf. Giving the tenant a copy of the confirmation is good practice, because tenants use the registered address for utilities and banks."
+      "a": "In Vietnam the landlord registers a foreign tenant, not the tenant. The property owner declares the tenant's stay to the ward police (Công an phường) or the local police post: online as soon as the tenant arrives, or on a paper form within 12 hours (24 in remote areas). A building manager only does this on the owner's behalf. Giving the tenant a copy of the confirmation is good practice, because tenants use the registered address for utilities and banks."
     },
     {
       "q": "Do landlords pay tax on renting an apartment to foreigners in Vietnam?",
@@ -391,6 +391,21 @@
       "title": "Renting an Apartment in Vietnam as a Foreigner",
       "publisher": "eno.vn",
       "url": "https://eno.vn/renting-an-apartment-vietnam-foreigner"
+    },
+    {
+      "title": "TOÀN VĂN: Luật Nhà ở",
+      "publisher": "Government Portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
+    },
+    {
+      "title": "Một số quy định mới về việc khai báo tạm trú cho người nước ngoài",
+      "publisher": "Công an tỉnh Thái Nguyên (Thái Nguyên Police)",
+      "url": "https://congan.thainguyen.gov.vn/tin-tuc/cai-cach-hanh-chinh/mot-so-quy-dinh-moi-ve-viec-khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-4743.html"
+    },
+    {
+      "title": "Những mốc thời hạn nộp hồ sơ thuế hộ kinh doanh cần lưu ý đầu năm 2027",
+      "publisher": "Thương Gia",
+      "url": "https://thuonggiaonline.vn/nhung-moc-thoi-han-nop-ho-so-thue-ho-kinh-doanh-can-luu-y-dau-nam-2027-post576500.html"
     }
   ],
   "related": [
@@ -398,7 +413,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-19",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "9a886cc2eea93852a59a99b3b6421662edefc9d4c0ad80f374718b9d5d73e165",

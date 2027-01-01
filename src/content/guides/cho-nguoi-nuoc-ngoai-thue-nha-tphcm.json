@@ -10,7 +10,8 @@
     "Theo Báo Điện tử Chính phủ (12/6/2026), từ 1/1/2026 cá nhân có doanh thu cho thuê từ {{vnd:1000000000}} một năm trở xuống không phải nộp thuế GTGT và thuế TNCN, nhưng vẫn phải thông báo doanh thu với cơ quan thuế.",
     "Tiền thuê và tiền cọc nên ghi bằng đồng Việt Nam. Ngoại tệ chỉ được dùng trong những trường hợp pháp luật ngoại hối cho phép.",
     "Theo eno.vn Rent Index ngày 10/11/2026, giá chào thuê trung vị của căn hộ 1 phòng ngủ trên toàn TP.HCM là {{vnd:7300000}} một tháng.",
-    "Đăng tin cho thuê trên eno.vn là miễn phí. Khi có khách nước ngoài vào ở, chủ nhà phải khai báo với công an, xem [hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner)."
+    "Đăng tin cho thuê trên eno.vn là miễn phí. Khi có khách nước ngoài vào ở, chủ nhà phải khai báo với công an, xem [hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner).",
+    "Nếu doanh thu cho thuê năm 2026 của bạn từ {{vnd:1000000000}} trở xuống, hãy gửi thông báo doanh thu (mẫu 01/BĐS) cho cơ quan thuế chậm nhất ngày **31/1/2027**, theo [Báo Pháp luật Việt Nam](https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.html) (tháng 12/2026). Ngày đó là Chủ nhật nên nộp ngày 1/2/2027 vẫn đúng hạn."
   ],
   "sections": [
     {
@@ -19,7 +20,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hợp đồng thuê nhà phải **lập thành văn bản** và không bắt buộc công chứng hay chứng thực. Điều 163 Luật Nhà ở 2023 yêu cầu hợp đồng về nhà ở có dạng văn bản, theo [Báo Pháp luật Việt Nam](https://baophapluat.vn/co-bat-buoc-phai-lap-hop-dong-thue-nha-bang-van-ban.html). Khoản 2 [Điều 164](https://hethongphapluat.com/luat-nha-o-2023/dieu-164) cho phép hợp đồng thuê không công chứng, trừ khi hai bên muốn công chứng."
+          "text": "Hợp đồng thuê nhà phải **lập thành văn bản** và không bắt buộc công chứng hay chứng thực. Điều 163 Luật Nhà ở 2023 yêu cầu hợp đồng về nhà ở có dạng văn bản, theo [Báo Pháp luật Việt Nam](https://baophapluat.vn/co-bat-buoc-phai-lap-hop-dong-thue-nha-bang-van-ban.html). Khoản 2 [Điều 164](https://hethongphapluat.com/luat-nha-o-2023/dieu-164) cho phép hợp đồng thuê không công chứng, trừ khi hai bên muốn công chứng. [Luật Nhà ở](https://luatvietnam.vn/tin-van-ban-moi/tu-01-7-2027-duoc-su-dung-can-ho-chung-cu-de-cho-thue-luu-tru-neu-du-dieu-kien-186-117044-article.html) mới (số 56/2026/QH16) có hiệu lực từ ngày 1/7/2027 và thay thế luật năm 2023, vì vậy hãy xem lại quy định nếu bạn ký hợp đồng từ ngày đó."
         },
         {
           "type": "p",
@@ -165,7 +166,7 @@
         },
         {
           "type": "p",
-          "text": "Theo [Xây dựng chính sách - Chính phủ](https://xaydungchinhsach.chinhphu.vn/chinh-sach-moi-ve-thue-voi-ho-ca-nhan-cho-thue-bat-dong-san-119260312092953897.htm) (8/5/2026), khi doanh thu vượt ngưỡng, thuế GTGT bằng 5% trên **toàn bộ doanh thu**, còn thuế TNCN bằng 5% trên **phần doanh thu vượt ngưỡng**. Bài này viết khi ngưỡng còn là {{vnd:500000000}}, trước khi Nghị định 141/2026 nâng ngưỡng. Các bài của Chính phủ đọc ngày 12/11/2026 chưa nói rõ hai loại thuế này tính thế nào theo ngưỡng mới, vì vậy khi doanh thu gần hoặc vượt ngưỡng, bạn nên hỏi cơ quan thuế nơi có nhà."
+          "text": "Theo [Xây dựng chính sách - Chính phủ](https://xaydungchinhsach.chinhphu.vn/chinh-sach-moi-ve-thue-voi-ho-ca-nhan-cho-thue-bat-dong-san-119260312092953897.htm) (8/5/2026), khi doanh thu vượt ngưỡng, thuế GTGT bằng 5% trên **toàn bộ doanh thu**, còn thuế TNCN bằng 5% trên **phần doanh thu vượt ngưỡng**. Bài này viết khi ngưỡng còn là {{vnd:500000000}}, trước khi Nghị định 141/2026 nâng ngưỡng. Hướng dẫn của Cục Thuế, được [CafeBiz](https://cafebiz.vn/nguoi-cho-thue-nha-doanh-thu-tren-1-ty-luu-y-cuc-thue-huong-dan-chi-tiet-cach-tinh-thue-sau-176260528170815723.chn) đăng ngày 28/5/2026, áp dụng đúng hai mức này cho ngưỡng mới. Khi doanh thu gần hoặc vượt ngưỡng, bạn nên hỏi cơ quan thuế nơi có nhà."
         },
         {
           "type": "h3",
@@ -174,7 +175,7 @@
         {
           "type": "ul",
           "items": [
-            "Thông báo một lần: chậm nhất 31/1 năm sau.",
+            "Thông báo một lần: chậm nhất 31/1 năm sau. Với doanh thu năm 2026, hạn là ngày **31/1/2027** ([Báo Pháp luật Việt Nam](https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.html)). Ngày đó là Chủ nhật nên [hạn nộp chuyển sang thứ Hai, 1/2/2027](https://thuonggiaonline.vn/nhung-moc-thoi-han-nop-ho-so-thue-ho-kinh-doanh-can-luu-y-dau-nam-2027-post576500.html).",
             "Thông báo hai lần: lần đầu chậm nhất 31/7 năm tính thuế, lần hai chậm nhất 31/1 năm sau.",
             "Nộp điện tử qua ứng dụng eTax Mobile hoặc dichvucong.gdt.gov.vn. Người cao tuổi, người khuyết tật và một số trường hợp đặc biệt khác được nộp trực tiếp tại Trung tâm phục vụ hành chính công cấp xã.",
             "Có từ hai nhà cho thuê trở lên thì nộp kèm bảng kê 01/BK-BĐS. Doanh thu được cộng từ tất cả hợp đồng trong năm, theo [VOV2](https://vov2.vov.vn/phap-luat/cho-thue-nha-bat-dong-san-khai-thue-the-nao-tu-112026-57510.vov2)."
@@ -322,7 +323,7 @@
     },
     {
       "q": "Cho người nước ngoài thuê nhà có phải đóng thuế không?",
-      "a": "Chủ nhà cho người nước ngoài thuê nhà nộp thuế như khi cho người Việt thuê. Theo Báo Điện tử Chính phủ (12/6/2026), từ 1/1/2026 doanh thu cho thuê không vượt ngưỡng của Nghị định 141/2026/NĐ-CP thì không nộp thuế GTGT và TNCN, nhưng vẫn phải thông báo doanh thu. Theo trang Xây dựng chính sách (8/5/2026), vượt ngưỡng thì GTGT là 5% toàn bộ doanh thu, TNCN là 5% phần vượt. Bài đó viết trước khi ngưỡng được nâng, nên hỏi cơ quan thuế về cách tính mới."
+      "a": "Chủ nhà cho người nước ngoài thuê nhà nộp thuế như khi cho người Việt thuê. Theo Báo Điện tử Chính phủ (12/6/2026), từ 1/1/2026 doanh thu cho thuê không vượt ngưỡng của Nghị định 141/2026/NĐ-CP thì không nộp thuế GTGT và TNCN, nhưng vẫn phải thông báo doanh thu. Theo trang Xây dựng chính sách (8/5/2026), vượt ngưỡng thì GTGT là 5% toàn bộ doanh thu, TNCN là 5% phần vượt. Hướng dẫn của Cục Thuế đăng ngày 28/5/2026 áp dụng cách tính này cho ngưỡng mới."
     },
     {
       "q": "Chủ nhà có phải khai báo khi cho người nước ngoài thuê nhà không?",
@@ -376,6 +377,21 @@
       "title": "Có được phép đặt cọc bằng vàng, ngoại tệ hay séc không?",
       "publisher": "Tạp chí Luật sư Việt Nam",
       "url": "https://lsvn.vn/co-duoc-phep-dat-coc-bang-vang-ngoai-te-hay-sec-khong-1705289712-a139985.html"
+    },
+    {
+      "title": "Từ 01/7/2027, được sử dụng căn hộ chung cư để cho thuê lưu trú nếu đủ điều kiện",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-7-2027-duoc-su-dung-can-ho-chung-cu-de-cho-thue-luu-tru-neu-du-dieu-kien-186-117044-article.html"
+    },
+    {
+      "title": "Cho thuê bất động sản doanh thu từ 1 tỷ đồng trở xuống không phải nộp thuế, hạn thông báo trước ngày 31/1/2027",
+      "publisher": "Báo Pháp luật Việt Nam",
+      "url": "https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.html"
+    },
+    {
+      "title": "Người cho thuê nhà doanh thu trên 1 tỷ lưu ý: Cục Thuế hướng dẫn chi tiết cách tính thuế",
+      "publisher": "CafeBiz",
+      "url": "https://cafebiz.vn/nguoi-cho-thue-nha-doanh-thu-tren-1-ty-luu-y-cuc-thue-huong-dan-chi-tiet-cach-tinh-thue-sau-176260528170815723.chn"
     }
   ],
   "related": [
@@ -383,7 +399,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-12",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "012b976a7705010074e056b74420e4f2cc85fa2f08f7260939509a9bd710417f",

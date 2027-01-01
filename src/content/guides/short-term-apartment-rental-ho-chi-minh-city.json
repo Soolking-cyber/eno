@@ -49,9 +49,9 @@
             ],
             [
               "Landlord's flat on a short lease",
-              "Often 1 month's rent on short terms, against 2–3 months on long leases, according to [LivinginVietnam](https://www.livinginvietnam.com/short-term-apartments-rent-ho-chi-minh-city/) (December 2026)",
+              "Varies by property, according to [LivinginVietnam](https://www.livinginvietnam.com/short-term-apartments-rent-ho-chi-minh-city/) (read 1 January 2027). Ask for a written quote.",
               "Whatever the lease says. Vietnamese law sets no single figure, so put the notice period in writing.",
-              "Most short-term landlords include electricity, water and Wi-Fi, according to [LivinginVietnam](https://www.livinginvietnam.com/short-term-apartments-rent-ho-chi-minh-city/). Confirm this for each flat."
+              "Varies by property, according to [LivinginVietnam](https://www.livinginvietnam.com/short-term-apartments-rent-ho-chi-minh-city/). Ask whether electricity, water, internet and cleaning are included for your dates."
             ],
             [
               "Listings on eno.vn (eno.vn's own classifieds, [Rentals](/c/rentals))",
@@ -63,7 +63,7 @@
         },
         {
           "type": "p",
-          "text": "If you are staying 12 months or longer, a standard lease on an ordinary flat usually costs less each month. The [serviced apartment vs regular apartment guide](/guides/serviced-apartment-vs-apartment-ho-chi-minh-city) compares the two side by side. To browse homes listed on eno.vn, start at [Rentals](/c/rentals). GoPlus, an official eno.vn partner, has its own storefront at [/goplus](/goplus) and answers questions about its listings in eno.vn chat."
+          "text": "If you are staying 12 months or longer, a standard lease on an ordinary flat usually costs less each month. The [serviced apartment vs regular apartment guide](/guides/serviced-apartment-vs-apartment-ho-chi-minh-city) compares the two side by side. To browse homes listed on eno.vn, start at [Rentals](/c/rentals). GoPlus, an official eno.vn partner, has its own storefront at [/goplus](/goplus) and answers questions about its listings in eno.vn chat. GoPlus rents to Vietnamese tenants only."
         }
       ]
     },
@@ -111,7 +111,7 @@
         },
         {
           "type": "p",
-          "text": "Individual hosts can still charge extra for electricity, laundry or cleaning in their house rules. Read the listing's rules before you book, not after you arrive."
+          "text": "Individual hosts can still charge extra for electricity, laundry or cleaning in their house rules. Read the listing's rules before you book, not after you arrive. Apartment buildings have their own rules too. In Ho Chi Minh City, [Decision 19/2026/QD-UBND](https://tuoitre.vn/nld/tphcm-chinh-thuc-cho-phep-dich-vu-luu-tru-ngan-han-trong-chung-cu-nhung-se-quan-ly-chat-196260415101606793.htm), in force since 25 April 2026, requires a flat let for short tourist stays to be registered as tourist accommodation and used in line with its approved function. From 1 July 2027, the new [Housing Law 2026](https://luatvietnam.vn/tin-van-ban-moi/tu-01-7-2027-duoc-su-dung-can-ho-chung-cu-de-cho-thue-luu-tru-neu-du-dieu-kien-186-117044-article.html) also lets owners lease a flat for lodging if they meet security and order conditions. Ask the host whether the building allows your stay."
         }
       ]
     },
@@ -121,7 +121,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Yes. Some owners let furnished flats for one to three months, usually with a deposit of 1 month's rent, according to [LivinginVietnam](https://www.livinginvietnam.com/short-term-apartments-rent-ho-chi-minh-city/) as of December 2026. The same page says the minimum is typically one month, and most short-term landlords include electricity, water and Wi-Fi. HomeSearch says flats in high-rise buildings let for 12 months usually ask for 2 months."
+          "text": "Yes. Some owners let furnished flats for one to three months. [LivinginVietnam](https://www.livinginvietnam.com/short-term-apartments-rent-ho-chi-minh-city/) said on 1 January 2027 that the minimum stay depends on the building, owner and dates, and that the deposit, utilities and cleaning vary by property, so ask for a written quote for your exact dates. Some of its listings state a minimum of 1 month. HomeSearch says flats in high-rise buildings let for 12 months usually ask for 2 months."
         },
         {
           "type": "h3",
@@ -297,7 +297,7 @@
     },
     {
       "q": "Can I rent an apartment in Ho Chi Minh City for one month?",
-      "a": "Yes, you can rent an apartment in Ho Chi Minh City for one month. Serviced apartments and Airbnb monthly stays of 28 nights or more are built for stays of this length. LivinginVietnam says in December 2026 that the minimum for short-term flats is typically one month. Ordinary flats in high-rise buildings are often let on 12-month leases, according to HomeSearch in June 2026, so ask the landlord before you plan around one."
+      "a": "Yes, you can rent an apartment in Ho Chi Minh City for one month. Serviced apartments and Airbnb monthly stays of 28 nights or more are built for stays of this length. LivinginVietnam said on 1 January 2027 that the minimum stay depends on the building, owner and dates, and some of its listings state one month. Ordinary flats in high-rise buildings are often let on 12-month leases, according to HomeSearch in June 2026, so ask the landlord before you plan around one."
     },
     {
       "q": "How does paying for a monthly Airbnb stay in Ho Chi Minh City work?",
@@ -360,6 +360,16 @@
       "title": "Short-Term Apartments in Ho Chi Minh City",
       "publisher": "LivinginVietnam",
       "url": "https://www.livinginvietnam.com/short-term-apartments-rent-ho-chi-minh-city/"
+    },
+    {
+      "title": "TPHCM chính thức cho phép dịch vụ lưu trú ngắn hạn trong chung cư nhưng sẽ quản lý chặt",
+      "publisher": "Người Lao Động",
+      "url": "https://tuoitre.vn/nld/tphcm-chinh-thuc-cho-phep-dich-vu-luu-tru-ngan-han-trong-chung-cu-nhung-se-quan-ly-chat-196260415101606793.htm"
+    },
+    {
+      "title": "Từ 01/7/2027, được sử dụng căn hộ chung cư để cho thuê lưu trú nếu đủ điều kiện",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-7-2027-duoc-su-dung-can-ho-chung-cu-de-cho-thue-luu-tru-neu-du-dieu-kien-186-117044-article.html"
     }
   ],
   "related": [
@@ -367,7 +377,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "cost-of-living-in-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-16",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "2fe9f0618b6886b7db36cdebf6c46bbe28812bbf3e083dd42b9be9a8c2d24bb0",

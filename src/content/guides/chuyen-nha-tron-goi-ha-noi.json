@@ -1,12 +1,12 @@
 {
   "slug": "chuyen-nha-tron-goi-ha-noi",
-  "title": "Chuyển nhà trọn gói Hà Nội: bảng giá và giờ xe tải (2026)",
+  "title": "Chuyển nhà trọn gói Hà Nội: bảng giá và giờ xe tải (2027)",
   "description": "Chuyển nhà trọn gói Hà Nội: bảng giá xe tải và bốc xếp của hai đơn vị, giờ xe tải 2026 trong Vành đai 3.5 và những điều cần kiểm tra trước khi ký.",
   "h1": "Chuyển nhà trọn gói Hà Nội: chi phí bao nhiêu và khi nào xe tải được chạy",
   "eyebrow": "Chuyển nhà",
   "intro": "Chuyển nhà trọn gói ở Hà Nội nghĩa là một đơn vị lo đóng gói, bốc xếp, chở và lắp lại đồ đạc cho bạn. Hà Nội chỉ cho xe tải từ 2 tấn trở lên vào nội thành từ 21:00 đến 06:00. Quy định này là Quyết định 01/2026, có hiệu lực từ 15 tháng 1 năm 2026. Đơn vị chuyển nhà tính giá theo cỡ xe, quãng đường và bốc xếp; Bảo An và Kiến Vàng công bố bảng giá, xem ở phần chi phí. Xe nhẹ hơn có thể chạy ban ngày, ngoài giờ cao điểm 06:00–09:00 và 16:00–19:30.",
   "keyPoints": [
-    "Chuyển nhà trọn gói ở Hà Nội được tính theo ba phần: cước xe (cước khởi điểm cộng giá mỗi km), phí bốc xếp và các khoản phát sinh như thùng carton, tháo điều hòa. Tính đến tháng 12 năm 2026, [bảng giá của Bảo An](https://chuyennhatrongoibaoan.vn/) bắt đầu từ {{vnd:159000}} cho 4 km đầu của xe 500 kg.",
+    "Chuyển nhà trọn gói ở Hà Nội được tính theo ba phần: cước xe (cước khởi điểm cộng giá mỗi km), phí bốc xếp và các khoản phát sinh như thùng carton, tháo điều hòa. Tính đến tháng 1 năm 2027, [bảng giá của Bảo An](https://chuyennhatrongoibaoan.vn/) bắt đầu từ {{vnd:159000}} cho 4 km đầu của xe 500 kg.",
     "Trong vùng hạn chế của Hà Nội, nay mở rộng tới Vành đai 3.5, xe tải từ 2 tấn trở lên chỉ được chạy từ 21:00 đến 06:00, theo [Quyết định 01/2026/QĐ-UBND do LSVN đưa tin](https://lsvn.vn/tu-15-01-ha-noi-cam-xe-tai-tu-02-tan-hoat-dong-trong-noi-do-vao-ban-ngay-a168267.html), có hiệu lực từ 15 tháng 1 năm 2026.",
     "Xe tải dưới 2 tấn được chạy ban ngày nhưng không vào giờ cao điểm 06:00–09:00 và 16:00–19:30. Từ 30 tháng 4 năm 2026, xe bán tải được chạy cả ngày lẫn đêm theo [Quyết định 52/2026](https://luatvietnam.vn/tin-van-ban-moi/quyet-dinh-52-2026-qd-ubnd-ha-noi-cho-phep-xe-ban-tai-hoat-dong-ca-ngay-tu-30-4-2026-186-108731-article.html).",
     "Hãy lấy báo giá sau khi khảo sát nhà bạn, và lấy bằng văn bản. Báo giá cần ghi cỡ xe, bốc xếp ở cả hai đầu, vật liệu đóng gói, phụ phí cầu thang hoặc ngõ nhỏ và mức đền bù nếu hư hỏng đồ.",
@@ -41,11 +41,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hầu hết đơn vị chuyển nhà ở Hà Nội tính cước xe cộng phí bốc xếp. Cước xe gồm cước khởi điểm cho vài km đầu, sau đó tính theo km. Các khoản như thùng carton, tháo điều hòa, cầu thang và ngõ hẹp được cộng thêm. Hai đơn vị công bố bảng giá tại Hà Nội. Cả hai bảng đều không ghi ngày, và đều được xem vào 17 tháng 12 năm 2026."
+          "text": "Hầu hết đơn vị chuyển nhà ở Hà Nội tính cước xe cộng phí bốc xếp. Cước xe gồm cước khởi điểm cho vài km đầu, sau đó tính theo km. Các khoản như thùng carton, tháo điều hòa, cầu thang và ngõ hẹp được cộng thêm. Hai đơn vị công bố bảng giá tại Hà Nội. Cả hai bảng đều không ghi ngày, và đều được xem vào 1 tháng 1 năm 2027."
         },
         {
           "type": "table",
-          "caption": "Bảo An, Hà Nội: cước xe và bốc xếp theo cỡ xe (nguồn: chuyennhatrongoibaoan.vn, xem 17 tháng 12 năm 2026; bảng không ghi ngày)",
+          "caption": "Bảo An, Hà Nội: cước xe và bốc xếp theo cỡ xe (nguồn: chuyennhatrongoibaoan.vn, xem 1 tháng 1 năm 2027; bảng không ghi ngày)",
           "headers": [
             "Xe",
             "Cước khởi điểm (4 km đầu)",
@@ -93,7 +93,7 @@
         },
         {
           "type": "table",
-          "caption": "Kiến Vàng, Hà Nội: cước xe theo cỡ xe (kienvangchuyennha.com.vn/bang-gia, xem 17 tháng 12 năm 2026; không ghi ngày, không có phí bốc xếp)",
+          "caption": "Kiến Vàng, Hà Nội: cước xe theo cỡ xe (kienvangchuyennha.com.vn/bang-gia, xem 1 tháng 1 năm 2027; không ghi ngày, không có phí bốc xếp)",
           "headers": [
             "Xe",
             "Cước khởi điểm (10 km đầu)",
@@ -168,7 +168,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trong vùng hạn chế của Hà Nội, xe tải từ 2 tấn trở lên chỉ được chạy từ 21:00 đến 06:00. Xe tải dưới 2 tấn được chạy ban ngày, nhưng không vào giờ cao điểm 06:00–09:00 và 16:00–19:30. Các quy định này nằm trong Quyết định 01/2026/QĐ-UBND, có hiệu lực từ 15 tháng 1 năm 2026, [theo LSVN đưa tin](https://lsvn.vn/tu-15-01-ha-noi-cam-xe-tai-tu-02-tan-hoat-dong-trong-noi-do-vao-ban-ngay-a168267.html). Quyết định mở rộng vùng này ra tới Vành đai 3.5. Như vậy hầu như mọi chuyến chuyển nhà giữa các khu trung tâm như Ba Đình, Đống Đa, Cầu Giấy, Tây Hồ và Thanh Xuân đều nằm trong vùng."
+          "text": "Trong vùng hạn chế của Hà Nội, xe tải từ 2 tấn trở lên chỉ được chạy từ 21:00 đến 06:00. Xe tải dưới 2 tấn được chạy ban ngày, nhưng không vào giờ cao điểm 06:00–09:00 và 16:00–19:30. Các quy định này nằm trong Quyết định 01/2026/QĐ-UBND, có hiệu lực từ 15 tháng 1 năm 2026, [theo LSVN đưa tin](https://lsvn.vn/tu-15-01-ha-noi-cam-xe-tai-tu-02-tan-hoat-dong-trong-noi-do-vao-ban-ngay-a168267.html). Quyết định mở rộng vùng này ra tới Vành đai 3.5. Như vậy hầu như mọi chuyến chuyển nhà giữa các khu trung tâm như Ba Đình, Đống Đa, Cầu Giấy, Tây Hồ và Thanh Xuân đều nằm trong vùng. Từ ngày 1 tháng 1 năm 2027 còn có vùng phát thải thấp tại một phần phường Hoàn Kiếm và Cửa Nam: xe tải chạy xăng, dầu có khối lượng toàn bộ trên 3,5 tấn bị cấm vào, và các xe chạy xăng, dầu khác phải đạt khí thải mức 4 ([Tuổi Trẻ](https://tuoitre.vn/tu-1-1-2027-ha-noi-mo-rong-vung-phat-thai-thap-xe-cong-nghe-chay-xang-bi-cam-luu-thong-100261222131016702.htm))."
         },
         {
           "type": "table",
@@ -218,7 +218,7 @@
         },
         {
           "type": "table",
-          "caption": "Các cách chuyển nhà ở Hà Nội, theo thông tin từng bên công bố (xem 17 tháng 12 năm 2026)",
+          "caption": "Các cách chuyển nhà ở Hà Nội, theo thông tin từng bên công bố (xem 1 tháng 1 năm 2027)",
           "headers": [
             "Lựa chọn",
             "Giá",
@@ -252,9 +252,9 @@
             ],
             [
               "[Saigon Moving](/saigonmoving) trên eno.vn (đối tác chính thức của eno.vn)",
-              "Trang dịch vụ hiển thị {{vnd:1250000}} ngày 17 tháng 12 năm 2026; giá thay đổi theo từng lần chuyển",
+              "Trang dịch vụ hiển thị {{vnd:1250000}} ngày 1 tháng 1 năm 2027; giá thay đổi theo từng lần chuyển",
               "Chuyển nhà trọn gói tại TP. Hồ Chí Minh",
-              "Trang dịch vụ chỉ nêu TP. Hồ Chí Minh và không nói gói gồm những gì"
+              "Trang dịch vụ chỉ nêu TP. Hồ Chí Minh; đây là giá cho chuyến nhỏ nhất, xe van 800 kg trong 10 km đầu"
             ]
           ]
         },
@@ -353,11 +353,11 @@
   "faqs": [
     {
       "q": "Chuyển nhà trọn gói ở Hà Nội giá bao nhiêu?",
-      "a": "Chuyển nhà trọn gói ở Hà Nội được tính gồm cước xe (cước khởi điểm cộng giá mỗi km), phí bốc xếp hai đầu và các khoản phát sinh như thùng carton, việc tháo lắp điều hòa. Bảo An và Kiến Vàng công bố bảng giá tại Hà Nội, xem vào tháng 12 năm 2026. Ví dụ tính ở phần chi phí cho chuyến 10 km bằng xe 1,25 tấn. Cầu thang, ngõ hẹp và thời gian chờ được báo giá sau khi khảo sát."
+      "a": "Chuyển nhà trọn gói ở Hà Nội được tính gồm cước xe (cước khởi điểm cộng giá mỗi km), phí bốc xếp hai đầu và các khoản phát sinh như thùng carton, việc tháo lắp điều hòa. Bảo An và Kiến Vàng công bố bảng giá tại Hà Nội, xem vào tháng 1 năm 2027. Ví dụ tính ở phần chi phí cho chuyến 10 km bằng xe 1,25 tấn. Cầu thang, ngõ hẹp và thời gian chờ được báo giá sau khi khảo sát."
     },
     {
       "q": "Xe tải chuyển nhà được vào nội thành Hà Nội lúc mấy giờ?",
-      "a": "Theo Quyết định 01/2026 của Hà Nội, có hiệu lực từ 15 tháng 1 năm 2026, xe tải từ 2 tấn trở lên chỉ được chạy trong vùng hạn chế từ 21:00 đến 06:00. Xe tải dưới 2 tấn được chạy mọi lúc trừ 06:00 đến 09:00 và 16:00 đến 19:30. Từ 30 tháng 4 năm 2026, xe bán tải được chạy mọi giờ. Vùng này nay tới Vành đai 3.5."
+      "a": "Theo Quyết định 01/2026 của Hà Nội, có hiệu lực từ 15 tháng 1 năm 2026, xe tải từ 2 tấn trở lên chỉ được chạy trong vùng hạn chế từ 21:00 đến 06:00. Xe tải dưới 2 tấn được chạy mọi lúc trừ 06:00 đến 09:00 và 16:00 đến 19:30. Từ 30 tháng 4 năm 2026, xe bán tải được chạy mọi giờ. Vùng này nay tới Vành đai 3.5. Từ ngày 1 tháng 1 năm 2027, vùng phát thải thấp tại một phần phường Hoàn Kiếm và Cửa Nam còn cấm xe tải chạy xăng, dầu có khối lượng toàn bộ trên 3,5 tấn."
     },
     {
       "q": "Đơn vị chuyển nhà ở Hà Nội có khảo sát nhà trước khi báo giá không?",
@@ -411,13 +411,18 @@
       "title": "Từ 30/4, Hà Nội cho phép xe bán tải hoạt động 24/24 giờ",
       "publisher": "Báo Nhân Dân",
       "url": "https://nhandan.vn/tu-304-ha-noi-cho-phep-xe-ban-tai-hoat-dong-2424-gio-post959472.html"
+    },
+    {
+      "title": "Từ 1-1-2027, Hà Nội mở rộng vùng phát thải thấp, xe công nghệ chạy xăng bị cấm lưu thông",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tu-1-1-2027-ha-noi-mo-rong-vung-phat-thai-thap-xe-cong-nghe-chay-xang-bi-cam-luu-thong-100261222131016702.htm"
     }
   ],
   "related": [
     "hanoi-vs-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-21",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "05c59c312a79446646f48c43a521022116954efdaa999c9bd1197d2de9f80fc0",

@@ -112,7 +112,7 @@
         },
         {
           "type": "p",
-          "text": "[Article 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) lists what you must carry: the **vehicle registration certificate**, the **licence** for that class of vehicle, and the **compulsory civil liability insurance certificate**. Documents linked to an electronic identification account (VNeID) can be shown that way instead. Your licence may be in your own VNeID, but a rented bike is registered to its owner, so you still need its papers from the shop."
+          "text": "[Article 56](https://hethongphapluat.com/luat-trat-tu-an-toan-giao-thong-duong-bo-2024/dieu-56) lists what you must carry: the **vehicle registration certificate**, the **licence** for that class of vehicle, and the **compulsory civil liability insurance certificate**. Documents linked to an electronic identification account (VNeID) can be shown that way instead. Your licence may be in your own VNeID, but a rented bike is registered to its owner, so you still need its papers from the shop. From 1 July 2027, motorbikes in Ho Chi Minh City also start emissions testing. According to [Dân trí](https://dantri.com.vn/thoi-su/chu-xe-may-tai-tphcm-co-18-thang-de-kiem-dinh-khi-thai-20261229151647583.htm) (29 December 2026), owners have until 31 December 2028, and penalties start on 1 January 2029."
         },
         {
           "type": "p",
@@ -433,6 +433,11 @@
       "title": "112 trở thành số điện thoại khẩn cấp quốc gia",
       "publisher": "VOH",
       "url": "https://voh.com.vn/xa-hoi/112-tro-thanh-so-dien-thoai-khan-cap-quoc-gia-619717.html"
+    },
+    {
+      "title": "Chủ xe máy tại TPHCM có 18 tháng để kiểm định khí thải",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/thoi-su/chu-xe-may-tai-tphcm-co-18-thang-de-kiem-dinh-khi-thai-20261229151647583.htm"
     }
   ],
   "related": [
@@ -442,7 +447,7 @@
     "is-ho-chi-minh-city-safe",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-08",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "3c735eb3691d9d361211dd55b4179b904466cad461a46380a4a0c55e71401d46",

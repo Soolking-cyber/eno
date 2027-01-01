@@ -27,7 +27,7 @@
         },
         {
           "type": "table",
-          "caption": "Asking prices in Ho Chi Minh City ads on [Chợ Tốt](https://xe.chotot.com/tags/xe-tay-ga-50cc-tp-hcm) and [Muaban.net](https://muaban.net/tags/xe-may-50cc-cu-gia-re-tphcm), read on 25 December 2026. Sellers' own figures, not sale prices; no bike was inspected.",
+          "caption": "Asking prices in Ho Chi Minh City ads on [Chợ Tốt](https://xe.chotot.com/tags/xe-tay-ga-50cc-tp-hcm) and [Muaban.net](https://muaban.net/tags/xe-may-50cc-cu-gia-re-tphcm), read on 25 December 2026. Sellers' own figures, not sale prices; no bike was inspected. From 4 January 2027, Muaban.net's motorbike ads move to muaxemay.net ([notice](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).",
           "headers": [
             "Model",
             "Older examples",
@@ -248,7 +248,7 @@
         },
         {
           "type": "p",
-          "text": "The tax can be zero for now. Circular 117/2026 cuts it by 100% for used motorcycles from 15 August 2026 to 28 February 2027, according to [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/neu-dang-co-y-dinh-mua-o-to-xe-may-cu-nen-mua-ngay-truoc-ngay-01-3-2027-883-112271-article.html). You must declare online with a level 2 electronic identity account, and the seller must have the required information in the VNeID app. The text says \"motorcycle\" (xe mô tô), so ask the tax office whether it applies your moped the same way."
+          "text": "The tax can be zero for now. Circular 117/2026 cuts it by 100% for used motorcycles from 15 August 2026 to 28 February 2027, according to [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/neu-dang-co-y-dinh-mua-o-to-xe-may-cu-nen-mua-ngay-truoc-ngay-01-3-2027-883-112271-article.html). You must declare online with a level 2 electronic identity account, and the seller must have the required information in the VNeID app. The text says \"motorcycle\" (xe mô tô), so ask the tax office whether it applies your moped the same way. The cut is for Vietnamese citizens, [LuatVietnam says](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html), so a foreign buyer should ask the tax office what they will pay."
         },
         {
           "type": "p",
@@ -272,7 +272,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Start with the two large classifieds sites to learn the price range, then see bikes in person. Choose a dealer instead if you want a new bike with a known history."
+          "text": "Start with online classified ads to learn the price range, then see bikes in person. Choose a dealer instead if you want a new bike with a known history."
         },
         {
           "type": "table",
@@ -291,7 +291,7 @@
               "Mileage is missing from most ads"
             ],
             [
-              "[Muaban.net](https://muaban.net/tags/xe-may-50cc-cu-gia-re-tphcm)",
+              "[Muaban.net](https://muaban.net/tags/xe-may-50cc-cu-gia-re-tphcm) (moves to muaxemay.net on 4 January 2027)",
               "{{vnd:4500000-29000000}} on the first page",
               "Older Cub, Dream and Wave-style bikes",
               "Many ads do not state the year"
@@ -455,6 +455,16 @@
       "title": "Motorbike rental in Ho Chi Minh City",
       "publisher": "eno.vn",
       "url": "https://eno.vn/motorbike-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "Từ 15/8/2026, người dân đăng ký xe mô tô từ lần 2 được miễn 100% lệ phí trước bạ",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html"
+    },
+    {
+      "title": "Notice: Muaban.net website changes from 4 January 2027 (Vietnamese)",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/"
     }
   ],
   "related": [

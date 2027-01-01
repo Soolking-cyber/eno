@@ -4,11 +4,11 @@
   "description": "So sánh Hà Nội, TP.HCM, Đà Nẵng, Hải Phòng, Cần Thơ và Huế theo dân số, khí hậu, giá thuê nhà, chi phí và việc làm, theo bản đồ hành chính mới từ 2025.",
   "h1": "So sánh các thành phố Việt Nam: dân số, khí hậu, chi phí, việc làm và nhà ở",
   "eyebrow": "Chọn thành phố",
-  "intro": "Từ ngày 1/7/2025, Việt Nam có 6 thành phố trực thuộc trung ương: Hà Nội, TP.HCM, Hải Phòng, Đà Nẵng, Cần Thơ và Huế, trong đó TP.HCM lớn nhất với khoảng 14 triệu dân. Với phần lớn người chuyển đến sống và làm việc, lựa chọn thực tế nằm giữa TP.HCM, Hà Nội và Đà Nẵng. Ba nơi này khác nhau chủ yếu ở khí hậu, nhịp sống và số lượng việc làm, còn giá sinh hoạt hằng ngày khá gần nhau.",
+  "intro": "Từ ngày 20/9/2026, Việt Nam có 9 thành phố trực thuộc trung ương: Hà Nội, TP.HCM, Hải Phòng, Đà Nẵng, Cần Thơ, Huế, Đồng Nai, Quảng Ninh và Bắc Ninh, trong đó TP.HCM lớn nhất với khoảng 14 triệu dân. Với phần lớn người chuyển đến sống và làm việc, lựa chọn thực tế nằm giữa TP.HCM, Hà Nội và Đà Nẵng. Ba nơi này khác nhau chủ yếu ở khí hậu, nhịp sống và số lượng việc làm, còn giá sinh hoạt hằng ngày khá gần nhau.",
   "keyPoints": [
-    "Ngày 12/6/2025, Quốc hội thông qua nghị quyết giảm từ 63 xuống 34 tỉnh thành: 28 tỉnh và **6 thành phố trực thuộc trung ương**. TP.HCM nhập Bình Dương và Bà Rịa - Vũng Tàu, Đà Nẵng nhập Quảng Nam, Hải Phòng nhập Hải Dương, Cần Thơ nhập Sóc Trăng và Hậu Giang.",
+    "Ngày 12/6/2025, Quốc hội thông qua nghị quyết giảm từ 63 xuống 34 tỉnh thành: 28 tỉnh và **6 thành phố trực thuộc trung ương**. TP.HCM nhập Bình Dương và Bà Rịa - Vũng Tàu, Đà Nẵng nhập Quảng Nam, Hải Phòng nhập Hải Dương, Cần Thơ nhập Sóc Trăng và Hậu Giang. Năm 2026, Đồng Nai, Quảng Ninh và Bắc Ninh lên thành phố, nên từ ngày 20/9/2026 cả nước có [9 thành phố trực thuộc trung ương](https://chinhsachcuocsong.vnanet.vn/9-thanh-pho-truc-thuoc-trung-uong-tu-20-9-2026/96569.html).",
     "Theo VietNamNet (tháng 6/2025), TP.HCM sau sáp nhập có khoảng 14 triệu dân. Hà Nội đứng thứ hai, với 8.718.000 người theo số liệu Vietnam Briefing công bố.",
-    "Theo Numbeo (cập nhật ngày 25-26/11/2026), căn hộ 1 phòng ngủ ở trung tâm có giá thuê trung bình khoảng {{vnd:15900000}} một tháng ở TP.HCM và {{vnd:11200000}} ở Hà Nội. Ở ngoài trung tâm, giá thuê hai nơi gần như ngang nhau.",
+    "Theo Numbeo (cập nhật ngày 31/12/2026), căn hộ 1 phòng ngủ ở trung tâm có giá thuê trung bình khoảng {{vnd:17200000}} một tháng ở TP.HCM và {{vnd:11100000}} ở Hà Nội. Ở ngoài trung tâm, giá thuê hai nơi khá gần nhau.",
     "Khí hậu khác nhau rõ rệt: Hà Nội có bốn mùa, TP.HCM nóng quanh năm và mưa từ tháng 5 đến tháng 10, còn Đà Nẵng và Huế mưa nhiều, có thể có bão từ tháng 9 đến tháng 11.",
     "TP.HCM và Hà Nội có nhiều việc làm và nhiều lựa chọn nhà ở nhất. Các thành phố nhỏ hơn có thể dễ sống hơn nhưng ít cơ hội việc làm, nên hãy tìm được việc trước rồi mới chọn nơi ở."
   ],
@@ -19,15 +19,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Thành phố lớn nhất Việt Nam là TP.HCM, sau đó đến Hà Nội. Bốn thành phố trực thuộc trung ương còn lại là Hải Phòng, Cần Thơ, Đà Nẵng và Huế. Quốc hội thông qua bản đồ hành chính hiện nay vào ngày 12/6/2025, giảm từ 63 xuống còn 34 đơn vị cấp tỉnh. Theo VietnamPlus, chính quyền các địa phương mới [được yêu cầu chính thức hoạt động từ ngày 1/7/2025](https://en.vietnamplus.vn/vietnam-now-has-34-provincial-level-administrative-units-post320870.vnp)."
+          "text": "Thành phố lớn nhất Việt Nam là TP.HCM, sau đó đến Hà Nội. Hải Phòng, Cần Thơ, Đà Nẵng và Huế cũng trực thuộc trung ương từ đợt sắp xếp năm 2025. Năm 2026 có thêm Đồng Nai (30/4), Quảng Ninh (1/9) và Bắc Ninh (20/9), đều từ cả tỉnh lên thành phố. Quốc hội thông qua bản đồ hành chính hiện nay vào ngày 12/6/2025, giảm từ 63 xuống còn 34 đơn vị cấp tỉnh. Theo VietnamPlus, chính quyền các địa phương mới [được yêu cầu chính thức hoạt động từ ngày 1/7/2025](https://en.vietnamplus.vn/vietnam-now-has-34-provincial-level-administrative-units-post320870.vnp)."
         },
         {
           "type": "p",
-          "text": "Theo Cục Du lịch Quốc gia Việt Nam, 6 thành phố gồm [Hà Nội và Huế (giữ nguyên) cùng 4 thành phố hình thành sau sáp nhập](https://vietnam.travel/things-to-do/vietnam%E2%80%99s-new-provincial-system-34-names-you-should-know/) là Hải Phòng, Đà Nẵng, TP.HCM và Cần Thơ. Số dân trong bảng dưới đây tính toàn bộ người sống trong địa giới mới của mỗi thành phố, kể cả các xã nông thôn, nên không phản ánh quy mô khu đô thị."
+          "text": "Theo Cục Du lịch Quốc gia Việt Nam, 6 thành phố của đợt sắp xếp năm 2025 gồm [Hà Nội và Huế (giữ nguyên) cùng 4 thành phố hình thành sau sáp nhập](https://vietnam.travel/things-to-do/vietnam%E2%80%99s-new-provincial-system-34-names-you-should-know/) là Hải Phòng, Đà Nẵng, TP.HCM và Cần Thơ. Số dân trong bảng dưới đây tính toàn bộ người sống trong địa giới mới của mỗi thành phố, kể cả các xã nông thôn, nên không phản ánh quy mô khu đô thị."
         },
         {
           "type": "table",
-          "caption": "6 thành phố trực thuộc trung ương, theo số liệu Vietnam Briefing công bố khi nghị quyết sáp nhập được thông qua (tháng 6/2025)",
+          "caption": "6 thành phố trực thuộc trung ương của đợt sắp xếp năm 2025, theo số liệu Vietnam Briefing công bố khi nghị quyết sáp nhập được thông qua (tháng 6/2025)",
           "headers": [
             "Thành phố",
             "Sáp nhập với",
@@ -75,7 +75,7 @@
         },
         {
           "type": "p",
-          "text": "Các nguồn đưa ra số liệu hơi khác nhau. Theo [VietNamNet](https://vietnamnet.vn/en/which-province-is-now-the-largest-smallest-richest-in-vietnam-2411398.html) (tháng 6/2025), TP.HCM có khoảng 14 triệu dân, còn Huế là thành phố ít dân nhất với hơn 1,4 triệu người. Vì vậy, chỉ nên xem số dân là con số gần đúng. Xét về diện tích, Đà Nẵng hiện là thành phố rộng nhất trong 6 thành phố, vì đã nhập cả tỉnh Quảng Nam."
+          "text": "Các nguồn đưa ra số liệu hơi khác nhau. Theo [VietNamNet](https://vietnamnet.vn/en/which-province-is-now-the-largest-smallest-richest-in-vietnam-2411398.html) (tháng 6/2025), TP.HCM có khoảng 14 triệu dân, còn Huế là thành phố ít dân nhất với hơn 1,4 triệu người. Vì vậy, chỉ nên xem số dân là con số gần đúng. Xét về diện tích, Đà Nẵng là thành phố rộng nhất trong 6 thành phố này, vì đã nhập cả tỉnh Quảng Nam."
         },
         {
           "type": "callout",
@@ -136,7 +136,7 @@
             [
               "Huế",
               "Miền Trung",
-              "Cố đô, ít dân nhất trong 6 thành phố, yên tĩnh",
+              "Cố đô, ít dân nhất trong 6 thành phố ở bảng này, yên tĩnh",
               "Người muốn nhịp sống chậm, chi phí thấp"
             ]
           ]
@@ -201,11 +201,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Chi phí sinh hoạt hằng ngày ở TP.HCM, Hà Nội và Đà Nẵng khá gần nhau. Khác biệt lớn nhất nằm ở giá thuê căn hộ trung tâm, cao nhất ở TP.HCM. Numbeo là trang tổng hợp giá do người dùng tự nhập. Theo Numbeo, cập nhật ngày 25-26/11/2026, mức giá trung bình như sau."
+          "text": "Chi phí sinh hoạt hằng ngày ở TP.HCM, Hà Nội và Đà Nẵng khá gần nhau. Khác biệt lớn nhất nằm ở giá thuê căn hộ trung tâm, cao nhất ở TP.HCM. Numbeo là trang tổng hợp giá do người dùng tự nhập. Theo Numbeo, cập nhật ngày 31/12/2026, mức giá trung bình như sau."
         },
         {
           "type": "table",
-          "caption": "Giá trung bình do người dùng nhập trên Numbeo; Hà Nội cập nhật ngày 26/11/2026, TP.HCM và Đà Nẵng ngày 25/11/2026",
+          "caption": "Giá trung bình do người dùng nhập trên Numbeo; Hà Nội, TP.HCM và Đà Nẵng cùng cập nhật ngày 31/12/2026",
           "headers": [
             "Khoản chi",
             "TP.HCM",
@@ -215,15 +215,15 @@
           "rows": [
             [
               "Căn hộ 1 phòng ngủ, trung tâm (một tháng)",
-              "khoảng {{vnd:15900000}}",
-              "khoảng {{vnd:11200000}}",
-              "khoảng {{vnd:14300000}}"
+              "khoảng {{vnd:17200000}}",
+              "khoảng {{vnd:11100000}}",
+              "khoảng {{vnd:16500000}}"
             ],
             [
               "Căn hộ 1 phòng ngủ, ngoài trung tâm (một tháng)",
-              "khoảng {{vnd:7700000}}",
-              "khoảng {{vnd:7200000}}",
-              "khoảng {{vnd:9200000}}"
+              "khoảng {{vnd:7800000}}",
+              "khoảng {{vnd:6600000}}",
+              "khoảng {{vnd:9600000}}"
             ],
             [
               "Một bữa ở quán ăn bình dân",
@@ -233,15 +233,15 @@
             ],
             [
               "Điện, nước, rác cho căn hộ 85 m² (một tháng)",
-              "khoảng {{vnd:2400000}}",
               "khoảng {{vnd:2000000}}",
+              "khoảng {{vnd:2200000}}",
               "khoảng {{vnd:2000000}}"
             ],
             [
               "Internet cáp quang (một tháng)",
-              "khoảng {{vnd:260000}}",
-              "khoảng {{vnd:230000}}",
-              "khoảng {{vnd:230000}}"
+              "khoảng {{vnd:250000}}",
+              "khoảng {{vnd:240000}}",
+              "khoảng {{vnd:260000}}"
             ]
           ]
         },
@@ -249,7 +249,7 @@
           "type": "callout",
           "tone": "warning",
           "title": "Đọc số liệu Đà Nẵng cẩn thận",
-          "text": "Số liệu Numbeo là trung bình của những gì người truy cập tự nhập. Trên trang Đà Nẵng, giá thuê căn hộ 1 phòng ngủ ở trung tâm dao động từ {{vnd:10000000}} đến khoảng {{vnd:28700000}}. Một số bình luận trên trang này hồi tháng 5 và tháng 7/2026 còn cho rằng dữ liệu đã cũ. Trước khi quyết định, hãy xem tin cho thuê thực tế ở đúng khu bạn định ở."
+          "text": "Số liệu Numbeo là trung bình của những gì người truy cập tự nhập. Trên trang Đà Nẵng, giá thuê căn hộ 1 phòng ngủ ở trung tâm dao động từ {{vnd:12000000}} đến khoảng {{vnd:28900000}}. Một số bình luận trên trang này hồi tháng 5 và tháng 7/2026 còn cho rằng dữ liệu đã cũ. Trước khi quyết định, hãy xem tin cho thuê thực tế ở đúng khu bạn định ở."
         },
         {
           "type": "p",
@@ -313,7 +313,7 @@
           "type": "ul",
           "items": [
             "Mức lương theo từng thành phố, vì lương tùy nhà tuyển dụng và không được công bố đầy đủ ở mọi nơi. Với nghề dạy tiếng Anh ở TP.HCM, xem [lương giáo viên tiếng Anh TP.HCM](/huong-dan/luong-giao-vien-tieng-anh-tphcm).",
-            "Cuộc sống ở các tỉnh ngoài 6 thành phố, như Khánh Hòa hay Lâm Đồng. Hãy hỏi trực tiếp nhà tuyển dụng hoặc người đang sống ở đó.",
+            "Cuộc sống ở các tỉnh, thành ngoài 6 thành phố trên, như Khánh Hòa, Lâm Đồng hay Đồng Nai. Hãy hỏi trực tiếp nhà tuyển dụng hoặc người đang sống ở đó.",
             "So sánh chi tiết từng khu ở TP.HCM. Xem [các quận TP.HCM](/huong-dan/cac-quan-tphcm-nen-thue-nha-o-dau)."
           ]
         }
@@ -323,19 +323,19 @@
   "faqs": [
     {
       "q": "Việt Nam có bao nhiêu thành phố trực thuộc trung ương?",
-      "a": "Việt Nam có 6 thành phố trực thuộc trung ương: Hà Nội, TP.HCM, Hải Phòng, Đà Nẵng, Cần Thơ và Huế. Danh sách này áp dụng từ ngày 1/7/2025, sau khi Quốc hội thông qua việc sắp xếp tỉnh thành ngày 12/6/2025. Hà Nội và Huế giữ nguyên địa giới, còn TP.HCM, Hải Phòng, Đà Nẵng và Cần Thơ được hình thành từ việc sáp nhập với các tỉnh lân cận."
+      "a": "Việt Nam có 9 thành phố trực thuộc trung ương từ ngày 20/9/2026: Hà Nội, TP.HCM, Hải Phòng, Đà Nẵng, Cần Thơ, Huế, Đồng Nai, Quảng Ninh và Bắc Ninh. Sáu thành phố đầu có từ đợt sắp xếp ngày 1/7/2025, ba thành phố sau lên từ cả tỉnh trong năm 2026. Hà Nội và Huế giữ nguyên địa giới, còn TP.HCM, Hải Phòng, Đà Nẵng và Cần Thơ được hình thành từ việc sáp nhập với các tỉnh lân cận."
     },
     {
       "q": "Thành phố lớn nhất Việt Nam là thành phố nào?",
-      "a": "Thành phố lớn nhất Việt Nam về dân số là TP.HCM. Theo VietNamNet (tháng 6/2025), sau khi sáp nhập Bình Dương và Bà Rịa - Vũng Tàu, TP.HCM có khoảng 14 triệu dân. Hà Nội đứng thứ hai với khoảng 8,7 triệu người. Về diện tích, Đà Nẵng hiện là thành phố rộng nhất trong 6 thành phố trực thuộc trung ương, vì đã nhập cả tỉnh Quảng Nam."
+      "a": "Thành phố lớn nhất Việt Nam về dân số là TP.HCM. Theo VietNamNet (tháng 6/2025), sau khi sáp nhập Bình Dương và Bà Rịa - Vũng Tàu, TP.HCM có khoảng 14 triệu dân. Hà Nội đứng thứ hai với khoảng 8,7 triệu người. Về diện tích, Đà Nẵng là thành phố rộng nhất trong 6 thành phố của đợt sắp xếp năm 2025, vì đã nhập cả tỉnh Quảng Nam."
     },
     {
       "q": "Việt Nam hiện có bao nhiêu tỉnh thành?",
-      "a": "Việt Nam hiện có 34 đơn vị hành chính cấp tỉnh, gồm 28 tỉnh và 6 thành phố trực thuộc trung ương. Quốc hội thông qua việc giảm từ 63 xuống 34 tỉnh thành ngày 12/6/2025, và chính quyền mới hoạt động từ ngày 1/7/2025. Cùng lúc đó, cấp quận, huyện bị bỏ, nên địa chỉ chính thức hiện chỉ còn tỉnh hoặc thành phố, rồi đến phường hoặc xã."
+      "a": "Việt Nam hiện có 34 đơn vị hành chính cấp tỉnh, gồm 25 tỉnh và 9 thành phố trực thuộc trung ương từ ngày 20/9/2026. Quốc hội thông qua việc giảm từ 63 xuống 34 tỉnh thành ngày 12/6/2025, và chính quyền mới hoạt động từ ngày 1/7/2025. Cùng lúc đó, cấp quận, huyện bị bỏ, nên địa chỉ chính thức hiện chỉ còn tỉnh hoặc thành phố, rồi đến phường hoặc xã."
     },
     {
       "q": "Sống ở Hà Nội có rẻ hơn TP.HCM không?",
-      "a": "Sống ở Hà Nội rẻ hơn TP.HCM một chút, chủ yếu ở tiền thuê căn hộ trung tâm. Theo số liệu Numbeo cập nhật tháng 11/2026, căn hộ 1 phòng ngủ ở trung tâm Hà Nội có giá thuê trung bình thấp hơn đáng kể so với trung tâm TP.HCM. Ở ngoài trung tâm, giá thuê hai thành phố khá gần nhau, và tiền ăn bình dân, điện nước, internet cũng tương đương."
+      "a": "Sống ở Hà Nội rẻ hơn TP.HCM một chút, chủ yếu ở tiền thuê căn hộ trung tâm. Theo số liệu Numbeo cập nhật tháng 12/2026, căn hộ 1 phòng ngủ ở trung tâm Hà Nội có giá thuê trung bình thấp hơn đáng kể so với trung tâm TP.HCM. Ở ngoài trung tâm, giá thuê hai thành phố khá gần nhau, và tiền ăn bình dân, điện nước, internet cũng tương đương."
     },
     {
       "q": "Nên sống ở thành phố nào ở Việt Nam?",
@@ -343,7 +343,7 @@
     },
     {
       "q": "Đà Nẵng có phải thành phố lớn không?",
-      "a": "Đà Nẵng là một trong 6 thành phố trực thuộc trung ương của Việt Nam, với khoảng 2,8 triệu dân trong địa giới mới, theo Vietnam Briefing (tháng 6/2025). Phần lớn số dân này sống ở vùng Quảng Nam cũ, tỉnh đã nhập vào Đà Nẵng năm 2025. Khu đô thị trung tâm của Đà Nẵng nhỏ hơn nhiều so với Hà Nội hay TP.HCM, dù Đà Nẵng rộng nhất về diện tích."
+      "a": "Đà Nẵng là một trong 9 thành phố trực thuộc trung ương của Việt Nam, với khoảng 2,8 triệu dân trong địa giới mới, theo Vietnam Briefing (tháng 6/2025). Phần lớn số dân này sống ở vùng Quảng Nam cũ, tỉnh đã nhập vào Đà Nẵng năm 2025. Khu đô thị trung tâm của Đà Nẵng nhỏ hơn nhiều so với Hà Nội hay TP.HCM, dù Đà Nẵng rộng hơn về diện tích."
     },
     {
       "q": "Mùa mưa ở các thành phố Việt Nam vào tháng mấy?",
@@ -385,6 +385,11 @@
       "title": "Cost of Living in Da Nang",
       "publisher": "Numbeo",
       "url": "https://www.numbeo.com/cost-of-living/in/Da-Nang?displayCurrency=VND"
+    },
+    {
+      "title": "9 thành phố trực thuộc Trung ương (từ 20/9/2026)",
+      "publisher": "Thông tấn xã Việt Nam (Chính sách và Cuộc sống)",
+      "url": "https://chinhsachcuocsong.vnanet.vn/9-thanh-pho-truc-thuoc-trung-uong-tu-20-9-2026/96569.html"
     }
   ],
   "related": [
@@ -394,7 +399,7 @@
     "getting-around-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "8425a93291eb5106fabeb6b7079ee847d49616ad126913f4c9557839c5be5771",

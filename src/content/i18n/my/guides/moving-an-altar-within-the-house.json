@@ -1,5 +1,5 @@
 {
- "source": "3bb39579f6e2bd1b",
+ "source": "7ed6f90c1a5581fd",
  "strings": {
   "Moving an altar within the house: steps, prayer and dates": "အိမ်တွင်း ပူဇော်စင်ရွှေ့ခြင်း- အဆင့်၊ ဆုတောင်းစာ၊ ရက်",
   "How to move a family altar to another spot at home: one tray of offerings, a prayer you can fill in, the order of the move, and why calendars disagree on dates.": "အိမ်တွင်း မိသားစုပူဇော်စင် နေရာရွှေ့နည်း- ပူဇော်ပွဲတစ်ပွဲ၊ ဖြည့်သုံးနိုင်သော ဆုတောင်းစာ၊ ရွှေ့ရမည့်အစဉ်နှင့် ပြက္ခဒိန်များ ရက်မတူရသည့်အကြောင်း။",
@@ -60,7 +60,7 @@
   "For a temporary shift of 1 to 2 metres during repairs; no full savoury tray": "ပြုပြင်နေစဉ် 1 မှ 2 မီတာ ယာယီရွှေ့ရန်အတွက်၊ အသားဟင်းပွဲ အပြည့်အစုံ မလို",
   "Buy the flowers and fruit on the day or the evening before. If that means several trips across Ho Chi Minh City and you have no bike, you can compare [motorbike rentals in the city](/motorbike-rental-ho-chi-minh-city), including those from [The Extra Mile](/theextramile) and [Saigon Scooter Centre](/saigonscootercentre), both official eno.vn partners. Use the bike for the shopping only: a new altar or cabinet needs a van.": "ပန်းနှင့် သစ်သီးကို အခမ်းအနားနေ့ သို့မဟုတ် မတိုင်မီ ညနေတွင် ဝယ်ပါ။ Ho Chi Minh City အနှံ့ အကြိမ်ကြိမ် သွားရမည်ဖြစ်ပြီး ဆိုင်ကယ်မရှိပါက [မြို့တွင်း ဆိုင်ကယ်ငှားဝန်ဆောင်မှုများ](/motorbike-rental-ho-chi-minh-city) ကို နှိုင်းယှဉ်ကြည့်နိုင်ပြီး eno.vn ၏ တရားဝင်မိတ်ဖက် နှစ်ခုဖြစ်သော [The Extra Mile](/theextramile) နှင့် [Saigon Scooter Centre](/saigonscootercentre) တို့၏ ဆိုင်ကယ်များလည်း ပါဝင်သည်။ ဆိုင်ကယ်ကို ဈေးဝယ်ရန်သာ သုံးပါ- ပူဇော်စင် သို့မဟုတ် ဗီရိုအသစ်အတွက် ဗန်ကား လိုပါသည်။",
   "Which day is good for moving an altar?": "ပူဇော်စင်ရွှေ့ရန် မည်သည့်ရက် ကောင်းသနည်း",
-  "No single day is agreed on. Folk custom looks for an auspicious day (ngày hoàng đạo) that does not clash with the householder's birth year, but calendars calculate it differently. With 2026 almost over, these are the January 2027 days that three calendars gave for setting up an altar.": "အားလုံးသဘောတူသည့် ရက်တစ်ရက်တည်း မရှိပါ။ ရိုးရာဓလေ့အရ အိမ်ထောင်ဦးစီး၏ မွေးနှစ်နှင့် မဆန့်ကျင်သော ရက်ကောင်းရက်မြတ် (ngày hoàng đạo) ကို ရှာသော်လည်း ပြက္ခဒိန်များ တွက်ချက်ပုံ ကွဲပြားသည်။ 2026 ခုနှစ် ကုန်ခါနီးပြီဖြစ်၍ ပြက္ခဒိန်သုံးခုက ပူဇော်စင်တည်ရန် ဖော်ပြထားသော 2027 ခုနှစ် ဇန်နဝါရီလ ရက်များမှာ အောက်ပါအတိုင်း ဖြစ်သည်။",
+  "No single day is agreed on. Folk custom looks for an auspicious day (ngày hoàng đạo) that does not clash with the householder's birth year, but calendars calculate it differently. These are the January 2027 days that three calendars gave for setting up an altar.": "အားလုံးသဘောတူသည့် ရက်တစ်ရက်တည်း မရှိပါ။ ရိုးရာဓလေ့အရ အိမ်ထောင်ဦးစီး၏ မွေးနှစ်နှင့် မဆန့်ကျင်သော ရက်ကောင်းရက်မြတ် (ngày hoàng đạo) ကို ရှာသော်လည်း ပြက္ခဒိန်များ တွက်ချက်ပုံ ကွဲပြားသည်။ ပြက္ခဒိန်သုံးခုက ပူဇော်စင်တည်ရန် ဖော်ပြထားသော 2027 ခုနှစ် ဇန်နဝါရီလ ရက်များမှာ အောက်ပါအတိုင်း ဖြစ်သည်။",
   "January 2027 altar days in three online calendars, read on 29 December 2026": "အွန်လိုင်းပြက္ခဒိန် သုံးခုမှ 2027 ခုနှစ် ဇန်နဝါရီလ ပူဇော်စင်ရက်များ၊ 2026 ခုနှစ် ဒီဇင်ဘာ 29 ရက်တွင် ဖတ်ခဲ့သည်",
   "Date": "ရက်စွဲ",
   "Lunar date": "လပြက္ခဒိန်ရက်",

@@ -91,7 +91,7 @@
         },
         {
           "type": "p",
-          "text": "Về mặt pháp lý, cả hai đều là hợp đồng thuê nhà ở. Theo Luật Nhà ở 2023, hợp đồng thuê nhà phải lập thành văn bản (Điều 163). Hợp đồng không cần công chứng trừ khi các bên muốn (Điều 164), theo [Thư viện Nhà đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html). Điều 163 cũng quy định hợp đồng phải nêu giá thuê, cách thanh toán, thời hạn thuê và quyền, nghĩa vụ của mỗi bên."
+          "text": "Về mặt pháp lý, cả hai đều là hợp đồng thuê nhà ở. Theo Luật Nhà ở 2023, hợp đồng thuê nhà phải lập thành văn bản (Điều 163). Hợp đồng không cần công chứng trừ khi các bên muốn (Điều 164), theo [Thư viện Nhà đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html). Điều 163 cũng quy định hợp đồng phải nêu giá thuê, cách thanh toán, thời hạn thuê và quyền, nghĩa vụ của mỗi bên. [Luật Nhà ở mới](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm) số 56/2026/QH16 thay thế Luật Nhà ở 2023 từ ngày 1/7/2027. Luật mới vẫn yêu cầu hợp đồng bằng văn bản (Điều 119), nhưng giao Chính phủ quy định loại hợp đồng về nhà ở nào phải công chứng (Điều 120)."
         },
         {
           "type": "h3",
@@ -115,7 +115,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trên eno.vn ngày 13 tháng 12 năm 2026, studio dịch vụ ở TP.HCM có giá chào {{vnd:6810000-30850000}} một tháng, căn 1 phòng ngủ {{vnd:9690000-24600000}}. Khoảng hai phần ba số tin chào {{vnd:9500000-17000000}}. Bảng dưới là khoảng giá của từng quận trong các tin dịch vụ trên eno.vn hôm đó. Đây là các tin riêng của eno.vn, đọc bằng cách tìm trong danh mục cho thuê với từ khóa tiếng Anh \"serviced\" và lấy các tin có chữ \"serviced\". Loại \"Dịch vụ / mini\" trên eno.vn còn có khoảng 570 căn GoPlus ở TP.HCM. Tin của các căn này không nêu dịch vụ đi kèm và nhiều căn chào giá thấp hơn, nên không tính ở đây. Hãy hỏi GoPlus xem giá thuê gồm những gì."
+          "text": "Trên eno.vn ngày 13 tháng 12 năm 2026, studio dịch vụ ở TP.HCM có giá chào {{vnd:6810000-30850000}} một tháng, căn 1 phòng ngủ {{vnd:9690000-24600000}}. Khoảng hai phần ba số tin chào {{vnd:9500000-17000000}}. Bảng dưới là khoảng giá của từng quận trong các tin dịch vụ trên eno.vn hôm đó. Đây là các tin riêng của eno.vn, đọc bằng cách tìm trong danh mục cho thuê với từ khóa tiếng Anh \"serviced\" và lấy các tin có chữ \"serviced\". Loại \"Dịch vụ / mini\" trên eno.vn còn có khoảng 570 căn GoPlus ở TP.HCM. GoPlus chỉ cho khách là người Việt Nam thuê. Tin của các căn này không nêu dịch vụ đi kèm và nhiều căn chào giá thấp hơn, nên không tính ở đây. Hãy hỏi GoPlus xem giá thuê gồm những gì."
         },
         {
           "type": "table",
@@ -425,6 +425,11 @@
       "title": "Hợp đồng thuê nhà có cần phải công chứng không?",
       "publisher": "Thư viện Nhà đất",
       "url": "https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html"
+    },
+    {
+      "title": "TOÀN VĂN: Luật Nhà ở",
+      "publisher": "Government Portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
     }
   ],
   "related": [

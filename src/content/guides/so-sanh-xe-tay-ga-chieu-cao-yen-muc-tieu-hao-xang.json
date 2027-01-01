@@ -244,11 +244,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Khi mua mới, các mẫu xe xăng ở đây có giá niêm yết từ {{vnd:17957455}} cho Wave Alpha đến {{vnd:66361091}} cho bản SH Mode cao nhất. Đây là giá bán lẻ đề xuất của hãng, tra cứu vào tháng 12 năm 2026. Đại lý tự định giá bán, nên hãy hỏi giá lăn bánh trọn gói, gồm cả đăng ký và biển số."
+          "text": "Khi mua mới, các mẫu xe xăng ở đây có giá niêm yết từ {{vnd:18290000}} cho Wave Alpha đến {{vnd:67590000}} cho bản SH Mode cao nhất. Đây là giá bán lẻ đề xuất của hãng, tra cứu ngày 1 tháng 1 năm 2027. Đại lý tự định giá bán, nên hãy hỏi giá lăn bánh trọn gói, gồm cả đăng ký và biển số. Từ ngày 1 tháng 1 năm 2027, [thuế VAT trở lại 10%](https://tuoitre.vn/chinh-sach-giam-thue-vat-ket-thuc-nhieu-xe-may-co-the-tang-gia-tu-thang-1-2027-100261229084901717.htm) với xe máy điện và xe đến 125 cc, và giá niêm yết của hầu hết mẫu Honda thuộc nhóm này ở đây đã cao hơn hồi tháng 12. Hãy kiểm tra lại các báo giá cũ, gồm cả giá xe điện bên dưới."
         },
         {
           "type": "table",
-          "caption": "Giá xe mới theo phiên bản. Honda, Yamaha: giá đề xuất, đọc 25 tháng 12 năm 2026. VinFast: theo báo chí, vào thời điểm ghi trong bảng.",
+          "caption": "Giá xe mới theo phiên bản. Honda, Yamaha: giá đề xuất, đọc 1 tháng 1 năm 2027. VinFast: theo báo chí, vào thời điểm ghi trong bảng.",
           "headers": [
             "Mẫu xe",
             "Giá xe mới",
@@ -257,22 +257,22 @@
           "rows": [
             [
               "Wave Alpha, gồm cả bản Cổ điển",
-              "{{vnd:17957455-19037455}}",
+              "{{vnd:18290000-19390000}}",
               "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
             ],
             [
               "Vision",
-              "{{vnd:31506545-36808363}}",
+              "{{vnd:32090000-37490000}}",
               "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
             ],
             [
               "Lead ABS",
-              "{{vnd:39753818-45841091}}",
+              "{{vnd:40490000-46690000}}",
               "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
             ],
             [
               "Air Blade 125, gồm cả các bản Marvel",
-              "{{vnd:42404727-48099273}}",
+              "{{vnd:43190000-48890000}}",
               "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
             ],
             [
@@ -282,7 +282,7 @@
             ],
             [
               "SH Mode 125",
-              "{{vnd:59684727-66361091}}",
+              "{{vnd:60790000-67590000}}",
               "[Honda Vietnam](https://www.honda.com.vn/xe-may/bang-gia)"
             ],
             [
@@ -319,7 +319,7 @@
         },
         {
           "type": "p",
-          "text": "Với xe máy điện, hãy kiểm tra giá được báo đã gồm pin hay chưa. Về giá xe cũ và giấy tờ sở hữu, xem [mua xe máy cũ ở Việt Nam](/huong-dan/mua-xe-may-cu-o-dau)."
+          "text": "Với xe máy điện, hãy kiểm tra giá được báo đã gồm pin hay chưa. Về giá xe cũ và giấy tờ sở hữu, xem [mua xe máy cũ ở Việt Nam](/huong-dan/mua-xe-may-cu-o-dau). Tại TP. Hồ Chí Minh và Hà Nội, [kiểm định khí thải xe máy đang lưu hành](https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html) bắt đầu từ ngày 1 tháng 7 năm 2027, nên hãy hỏi năm sản xuất trước khi mua xe xăng đời cũ."
         }
       ]
     },
@@ -514,14 +514,19 @@
       "url": "https://baohatinh.vn/tv/vinfast-evo-grand-lite-xe-may-dien-khong-can-bang-lai-gia-tu-167-trieu-dong-44313.html"
     },
     {
-      "title": "Honda and VinFast face off in Vietnam's motorbike market",
-      "publisher": "Zing News",
-      "url": "https://tech.zingnews.vn/honda-vinfast-doi-dau-tren-thi-truong-xe-may-viet-post1655241.html"
-    },
-    {
       "title": "Vietnam's motorbike sales pass 2 million, petrol models still growing",
       "publisher": "VietnamPlus",
       "url": "https://www.vietnamplus.vn/doanh-so-xe-may-viet-nam-vuot-2-trieu-chiec-xe-xang-van-tang-truong-post1141075.vnp"
+    },
+    {
+      "title": "VAT cut ends: many motorbikes may cost more from January 2027 (Vietnamese)",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/chinh-sach-giam-thue-vat-ket-thuc-nhieu-xe-may-co-the-tang-gia-tu-thang-1-2027-100261229084901717.htm"
+    },
+    {
+      "title": "New rules for cars and motorbikes from 2027 (Vietnamese)",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html"
     }
   ],
   "related": [
@@ -530,7 +535,7 @@
     "is-ho-chi-minh-city-safe",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "6c02c908e8c8d8b6fd089fcb536e9697da12d83c88aba8296d27b26de84f54d0",

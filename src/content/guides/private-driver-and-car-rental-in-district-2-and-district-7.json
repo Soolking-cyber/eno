@@ -27,7 +27,7 @@
         },
         {
           "type": "table",
-          "caption": "Hourly car-with-driver packages in Ho Chi Minh City, from Grab's package pages and Xanh SM's Green SM Tour page, read on 11 December 2026 (km = maximum distance included)",
+          "caption": "Hourly car-with-driver packages in Ho Chi Minh City, from Grab's package pages and Xanh SM's Green SM Tour page, read on 1 January 2027 (km = maximum distance included)",
           "headers": [
             "Package",
             "Grab, 4-seat",
@@ -87,7 +87,7 @@
         },
         {
           "type": "p",
-          "text": "Xanh SM charges {{vnd:1000}} a minute for waiting beyond the package time, according to [Xanh SM](https://www.greensm.com/vn-vi/green-tour) as of December 2026. If you use fewer kilometres than the package includes, you still pay the full package price. Tips are not included in either app's fare."
+          "text": "Xanh SM charges {{vnd:1000}} a minute for waiting beyond the package time, according to [Xanh SM](https://www.greensm.com/vn-vi/green-tour) as of December 2026. If you use fewer kilometres than the package includes, you still pay the full package price. Tips are not included in either app's fare. Green SM Tour prices do not apply on public holidays or at Tet, when the price posted in the car applies, according to [Xanh SM](https://www.greensm.com/vn-vi/green-tour). Check that price before you book a car for Tet in February 2027."
         },
         {
           "type": "h3",
@@ -99,7 +99,7 @@
         },
         {
           "type": "table",
-          "caption": "Published car-with-driver prices from two Ho Chi Minh City operators, in US dollars per car, read on 11 December 2026",
+          "caption": "Published car-with-driver prices from two Ho Chi Minh City operators, in US dollars per car, read on 1 January 2027",
           "headers": [
             "Operator and service",
             "4-seat",
@@ -403,7 +403,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "moving-to-vietnam-with-family-as-a-teacher"
   ],
-  "lastChecked": "2026-12-13",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "6fbd5b40b2f5b0d8beb796af24507f677787628f3be1d75812c90f3ac55bb77c",

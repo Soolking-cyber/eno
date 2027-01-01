@@ -91,7 +91,7 @@
         },
         {
           "type": "p",
-          "text": "In law, both are home leases. Under the 2023 Housing Law, a home lease must be in writing (Article 163). It does not need notarising unless the parties want it (Article 164), according to [Thư viện Nhà đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html). Article 163 also says the contract must state the price, the payment terms, the lease term and each side's rights and duties."
+          "text": "In law, both are home leases. Under the 2023 Housing Law, a home lease must be in writing (Article 163). It does not need notarising unless the parties want it (Article 164), according to [Thư viện Nhà đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html). Article 163 also says the contract must state the price, the payment terms, the lease term and each side's rights and duties. A [new Housing Law](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm), No. 56/2026/QH16, replaces the 2023 law on 1 July 2027. It still requires a written contract (Article 119), but leaves it to the Government to say which housing contracts must be notarised (Article 120)."
         },
         {
           "type": "h3",
@@ -115,7 +115,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On eno.vn on 13 December 2026, serviced studios in Ho Chi Minh City were asking {{vnd:6810000-30850000}} a month and one-bedrooms {{vnd:9690000-24600000}}. About two in three of the ads asked {{vnd:9500000-17000000}}. The table shows each district's range among the serviced listings on eno.vn that day. These are eno.vn's own listings, read by searching the rentals category for \"serviced\". The \"Serviced / mini\" type on eno.vn also holds about 570 GoPlus flats in Ho Chi Minh City. Their ads do not say what services are included and many ask less, so they are not counted here. Ask GoPlus what comes with the rent."
+          "text": "On eno.vn on 13 December 2026, serviced studios in Ho Chi Minh City were asking {{vnd:6810000-30850000}} a month and one-bedrooms {{vnd:9690000-24600000}}. About two in three of the ads asked {{vnd:9500000-17000000}}. The table shows each district's range among the serviced listings on eno.vn that day. These are eno.vn's own listings, read by searching the rentals category for \"serviced\". The \"Serviced / mini\" type on eno.vn also holds about 570 GoPlus flats in Ho Chi Minh City. GoPlus rents to Vietnamese tenants only. Their ads do not say what services are included and many ask less, so they are not counted here. Ask GoPlus what comes with the rent."
         },
         {
           "type": "table",
@@ -425,6 +425,11 @@
       "title": "Hợp đồng thuê nhà có cần phải công chứng không?",
       "publisher": "Thư viện Nhà đất",
       "url": "https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html"
+    },
+    {
+      "title": "TOÀN VĂN: Luật Nhà ở",
+      "publisher": "Government Portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
     }
   ],
   "related": [

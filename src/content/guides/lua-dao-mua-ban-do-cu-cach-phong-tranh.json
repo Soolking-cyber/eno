@@ -7,7 +7,7 @@
   "intro": "Để tránh bị lừa khi mua bán đồ cũ ở Việt Nam, đừng đặt cọc trước khi xem hàng và hãy cảnh giác với mức giá chỉ bằng một nửa hay một phần ba giá mới, chiêu mà Công an Hưng Yên nêu hồi tháng 7/2026. Nếu ứng dụng ngân hàng cảnh báo về người nhận, hãy dừng lại. Theo Ngân hàng Nhà nước Việt Nam, tính đến ngày 20/12/2026, khách hàng đã tạm dừng hoặc hủy chuyển tiền khoảng 3,6 triệu lượt sau những cảnh báo như vậy.",
   "keyPoints": [
     "**Khoản đặt cọc chính là cái bẫy.** Công an mô tả những người bán nhận cọc hoặc nhận đủ tiền rồi chặn liên lạc và xóa bài đăng, theo [Công an Hưng Yên, tháng 7/2026](https://cafef.vn/thong-bao-quan-trong-toi-nguoi-hay-mua-hang-online-188260710213836326.chn).",
-    "**Cho Tot không còn giữ tiền hộ bạn.** [Quy chế hoạt động](https://trogiup.chotot.com/nguoi-mua/quy-che-hoat-dong-san-giao-dich-thuong-mai-dien-tu-tren-website-cho-tot) của sàn, xem ngày 26/12/2026, ghi rõ cả tính năng đặt cọc lẫn thanh toán đảm bảo đều đã ngừng.",
+    "**Cho Tot không còn giữ tiền hộ bạn.** [Quy chế hoạt động](https://trogiup.chotot.com/nguoi-mua/quy-che-hoat-dong-san-giao-dich-thuong-mai-dien-tu-tren-website-cho-tot) của sàn, xem ngày 1/1/2027, ghi rõ cả tính năng đặt cọc lẫn thanh toán đảm bảo đều đã ngừng.",
     "**Người bán cũng là mục tiêu.** Ảnh chụp màn hình chuyển khoản không chứng minh được gì: chỉ giao hàng khi tiền đã hiện trong tài khoản của chính bạn.",
     "**Với xe cộ, chủ xe thật và xe thật vẫn chưa đủ.** Hãy kiểm tra xem tài khoản bạn chuyển tiền vào có đúng là của chủ xe đứng tên trên đăng ký không.",
     "**Gọi ngân hàng trước, rồi đến công an.** Ai đó về sau đề nghị lấy lại tiền giúp bạn để thu phí thì nhiều khả năng đang lừa bạn lần hai."
@@ -171,7 +171,7 @@
         },
         {
           "type": "p",
-          "text": "Cũng hãy cảnh giác với các khoản cọc giữ xe lớn. [Công an phường Nam Đồ Sơn, Hải Phòng](https://cafef.vn/cong-an-phat-canh-bao-khan-nguoi-dan-mua-o-to-xe-may-can-dac-biet-chu-y-188261114144840366.chn) cho biết vào tháng 11/2026 rằng kẻ lừa đảo bán xe thường đòi 20% đến 50% giá trị, rồi thêm phí vận chuyển, giấy tờ hoặc hải quan. Một số còn làm giả giấy tờ xe và căn cước, nên ảnh chụp giấy tờ không phải là bằng chứng. Về giấy tờ, xem bài [mua xe máy cũ](/huong-dan/mua-xe-may-cu-o-dau)."
+          "text": "Cũng hãy cảnh giác với các khoản cọc giữ xe lớn. [Công an phường Nam Đồ Sơn, Hải Phòng](https://cafef.vn/cong-an-phat-canh-bao-khan-nguoi-dan-mua-o-to-xe-may-can-dac-biet-chu-y-188261114144840366.chn) cho biết vào tháng 11/2026 rằng kẻ lừa đảo bán xe thường đòi 20% đến 50% giá trị, rồi thêm phí vận chuyển, giấy tờ hoặc hải quan. Một số còn làm giả giấy tờ xe và căn cước, nên ảnh chụp giấy tờ không phải là bằng chứng. Về giấy tờ, xem bài [mua xe máy cũ](/huong-dan/mua-xe-may-cu-o-dau). Ngoài ra, từ ngày 1/3/2027, ngân hàng dự kiến áp dụng thời gian chờ 24 giờ với khoản chuyển trực tuyến lớn cho người nhận mới, trên {{vnd:400000000}} nếu bạn không tự đặt hạn mức khác ([VOV](https://vov.vn/kinh-te/chuyen-tien-tren-400-trieu-phai-cho-24-gio-ngan-hang-nha-nuoc-noi-gi-post1318391.vov))."
         }
       ]
     },
@@ -181,11 +181,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trong bốn sàn được so sánh ở đây, chỉ Shopee công bố chính sách đảm bảo cho người mua kèm thời hạn hoàn tiền mà chúng tôi xác nhận được là áp dụng cho Việt Nam. Với ba sàn còn lại, hãy coi đó là giao dịch cá nhân và trả tiền khi nhận hàng."
+          "text": "Trong bốn sàn được so sánh ở đây, chỉ Shopee công bố chính sách đảm bảo cho người mua kèm thời hạn hoàn tiền mà chúng tôi xác nhận được là áp dụng cho Việt Nam. Với ba sàn còn lại, hãy coi đó là giao dịch cá nhân và trả tiền khi nhận hàng. Từ ngày 1/1/2027, sàn thương mại điện tử có chức năng đặt hàng còn phải xác thực điện tử danh tính người bán, theo Nghị định 248/2026/NĐ-CP ([Tilleke & Gibbins](https://www.tilleke.com/insights/vietnam-issues-new-requirements-for-e-commerce-platforms/)). Người bán đã xác thực danh tính chưa có nghĩa là giao dịch an toàn."
         },
         {
           "type": "table",
-          "caption": "Bảo vệ thanh toán trên bốn sàn, theo trang của chính từng sàn, xem ngày 26/12/2026",
+          "caption": "Bảo vệ thanh toán trên bốn sàn, theo trang của chính từng sàn, xem ngày 1/1/2027",
           "headers": [
             "Sàn",
             "Phù hợp nhất với",
@@ -410,6 +410,16 @@
       "title": "Safety",
       "publisher": "eno.vn",
       "url": "https://eno.vn/safety"
+    },
+    {
+      "title": "Vietnam Issues New Requirements for E-Commerce Platforms",
+      "publisher": "Tilleke & Gibbins",
+      "url": "https://www.tilleke.com/insights/vietnam-issues-new-requirements-for-e-commerce-platforms/"
+    },
+    {
+      "title": "Chuyển tiền trên 400 triệu phải chờ 24 giờ: Ngân hàng Nhà nước nói gì?",
+      "publisher": "VOV",
+      "url": "https://vov.vn/kinh-te/chuyen-tien-tren-400-trieu-phai-cho-24-gio-ngan-hang-nha-nuoc-noi-gi-post1318391.vov"
     }
   ],
   "related": [
@@ -419,7 +429,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "abb28959ac86d33ffb8e731a7c85ee078d1aa32c7921bd9f04b4dac6a607ec1d",

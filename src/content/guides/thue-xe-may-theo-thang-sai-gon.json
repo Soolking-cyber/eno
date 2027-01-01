@@ -1,12 +1,12 @@
 {
   "slug": "thue-xe-may-theo-thang-sai-gon",
-  "title": "Thuê xe máy theo tháng ở Sài Gòn: nên thuê ở đâu (2026)",
+  "title": "Thuê xe máy theo tháng ở Sài Gòn: nên thuê ở đâu (2027)",
   "description": "Thuê xe máy theo tháng ở Sài Gòn: so sánh sáu cửa hàng về giá, tiền cọc, khu vực và bằng lái, kèm giới hạn km và quy định trả sớm cần xem trước khi trả tiền.",
   "h1": "Thuê xe máy theo tháng ở Sài Gòn: so sánh cửa hàng, giá và điều khoản",
   "eyebrow": "Thuê xe máy",
-  "intro": "Để thuê xe máy theo tháng ở Sài Gòn, hãy so sánh VietRide, The Extra Mile, VIETMOTO, 247 Motorbikes, Saigon Motorcycles và Mr Hanh, sáu cửa hàng có đăng giá tháng trên trang của mình vào ngày 26 tháng 12 năm 2026. VietRide và Saigon Motorcycles hợp với xe tay ga đi lại giá rẻ, The Extra Mile có xe mới hoặc lớn hơn, VIETMOTO có xe điện hay xe 50cc, còn 247 Motorbikes giao xe đến địa chỉ ở trung tâm. Trước khi trả tiền, hãy xem tiền cọc, giới hạn km và điều gì xảy ra nếu bạn trả xe sớm.",
+  "intro": "Để thuê xe máy theo tháng ở Sài Gòn, hãy so sánh VietRide, The Extra Mile, VIETMOTO, 247 Motorbikes, Saigon Motorcycles và Mr Hanh, sáu cửa hàng có đăng giá tháng trên trang của mình vào ngày 1 tháng 1 năm 2027. VietRide và Saigon Motorcycles hợp với xe tay ga đi lại giá rẻ, The Extra Mile có xe mới hoặc lớn hơn, VIETMOTO có xe điện hay xe 50cc, còn 247 Motorbikes giao xe đến địa chỉ ở trung tâm. Trước khi trả tiền, hãy xem tiền cọc, giới hạn km và điều gì xảy ra nếu bạn trả xe sớm.",
   "keyPoints": [
-    "Cùng một mẫu xe, giá chênh nhiều tùy cửa hàng và đời xe: Honda Vision có giá {{vnd:1600000}} một tháng tại [VietRide](https://vietride.vn/motorbikes/) và {{vnd:2800000}} tại [The Extra Mile](https://theextramile.co/city-rental-prices/), theo trang của từng cửa hàng ngày 26 tháng 12 năm 2026.",
+    "Cùng một mẫu xe, giá chênh nhiều tùy cửa hàng và đời xe: Honda Vision có giá {{vnd:1600000}} một tháng tại [VietRide](https://vietride.vn/motorbikes/) và {{vnd:2800000}} tại [The Extra Mile](https://theextramile.co/city-rental-prices/), theo trang của từng cửa hàng ngày 1 tháng 1 năm 2027.",
     "Hợp đồng thuê trong thành phố của The Extra Mile cho đi khoảng 1.500 km một tháng và không được ra ngoài thành phố, theo [trang hỏi đáp của cửa hàng](https://theextramile.co/faq) vào tháng 12 năm 2026.",
     "VietRide trả lại tiền cọc nhưng không hoàn tiền thuê chưa dùng nếu bạn trả xe sớm, theo [trang về trả xe sớm của cửa hàng](https://vietride.vn/guides/exchange-and-early-return/) vào tháng 12 năm 2026.",
     "Mỗi nơi xử lý tiền cọc một kiểu: 247 Motorbikes và The Extra Mile không giữ hộ chiếu, VIETMOTO nhận hộ chiếu thay cho tiền mặt, còn Mr Hanh giữ một giấy tờ gốc.",
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Sáu cửa hàng có đăng giá tháng trên trang web của mình khi chúng tôi đọc vào ngày 26 tháng 12 năm 2026. Bảng còn có một dòng cho eno.vn, nơi đăng bài hướng dẫn này và là trang rao vặt, không phải cửa hàng cho thuê. Các dòng xếp theo thứ tự bảng chữ cái."
+          "text": "Sáu cửa hàng có đăng giá tháng trên trang web của mình khi chúng tôi đọc vào ngày 1 tháng 1 năm 2027. Bảng còn có một dòng cho eno.vn, nơi đăng bài hướng dẫn này và là trang rao vặt, không phải cửa hàng cho thuê. Các dòng xếp theo thứ tự bảng chữ cái."
         },
         {
           "type": "table",
-          "caption": "Các lựa chọn thuê xe máy theo tháng ở TP. Hồ Chí Minh, theo trang của từng bên, đọc ngày 26 tháng 12 năm 2026",
+          "caption": "Các lựa chọn thuê xe máy theo tháng ở TP. Hồ Chí Minh, theo trang của từng bên, đọc ngày 1 tháng 1 năm 2027",
           "headers": [
             "Lựa chọn",
             "Giá tháng",
@@ -41,7 +41,7 @@
             ],
             [
               "[eno.vn](/motorbike-rental-ho-chi-minh-city) (trang của chúng tôi)",
-              "{{vnd:2800000-7000000}} ở các tin có giá tháng",
+              "{{vnd:1200000-7000000}} ở các tin có giá tháng",
               "Do từng cửa hàng quy định",
               "Xem tin của nhiều cửa hàng và nhắn tin cho cửa hàng qua khung chat",
               "Không tự cho thuê xe; bạn thỏa thuận việc thanh toán và giao xe với cửa hàng"
@@ -85,7 +85,7 @@
         },
         {
           "type": "p",
-          "text": "The Extra Mile cũng là đối tác chính thức của eno.vn, và bạn có thể nhắn tin cho họ từ [gian hàng trên eno.vn](/theextramile). Hãy so sánh hai trang trước khi chốt: ngày 26 tháng 12 năm 2026, Honda ADV 160 đời 2026 có giá {{vnd:6400000}} một tháng trên trang giá của cửa hàng và {{vnd:7000000}} trên eno.vn. Hãy yêu cầu cửa hàng xác nhận giá bằng văn bản."
+          "text": "The Extra Mile cũng là đối tác chính thức của eno.vn, và bạn có thể nhắn tin cho họ từ [gian hàng trên eno.vn](/theextramile). Hãy so sánh hai trang trước khi chốt: ngày 1 tháng 1 năm 2027, Honda ADV 160 đời 2026 có giá {{vnd:6400000}} một tháng trên trang giá của cửa hàng và {{vnd:7000000}} trên eno.vn. Hãy yêu cầu cửa hàng xác nhận giá bằng văn bản."
         }
       ]
     },
@@ -116,11 +116,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Honda Vision, một trong số ít mẫu xe được nhiều cửa hàng báo giá, có giá từ {{vnd:1600000}} đến khoảng {{vnd:3000000}} một tháng vào ngày 26 tháng 12 năm 2026. Đời xe giải thích một phần mức chênh, nên hãy hỏi năm sản xuất và xin ảnh của đúng chiếc xe đó."
+          "text": "Honda Vision, một trong số ít mẫu xe được nhiều cửa hàng báo giá, có giá từ {{vnd:1600000}} đến khoảng {{vnd:3000000}} một tháng vào ngày 1 tháng 1 năm 2027. Đời xe giải thích một phần mức chênh, nên hãy hỏi năm sản xuất và xin ảnh của đúng chiếc xe đó."
         },
         {
           "type": "table",
-          "caption": "Giá thuê Honda Vision một tháng, theo trang giá của từng cửa hàng, ngày 26 tháng 12 năm 2026",
+          "caption": "Giá thuê Honda Vision một tháng, theo trang giá của từng cửa hàng, ngày 1 tháng 1 năm 2027",
           "headers": [
             "Cửa hàng",
             "Xe theo mô tả",
@@ -182,7 +182,7 @@
         },
         {
           "type": "table",
-          "caption": "Vị trí từng cửa hàng và thông tin giao xe, đọc ngày 26 tháng 12 năm 2026",
+          "caption": "Vị trí từng cửa hàng và thông tin giao xe, đọc ngày 1 tháng 1 năm 2027",
           "headers": [
             "Khu vực",
             "Cửa hàng và địa chỉ",
@@ -267,7 +267,7 @@
         },
         {
           "type": "table",
-          "caption": "Điều khoản hợp đồng do ba trong số các cửa hàng công bố, đọc ngày 26 tháng 12 năm 2026",
+          "caption": "Điều khoản hợp đồng do ba trong số các cửa hàng công bố, đọc ngày 1 tháng 1 năm 2027",
           "headers": [
             "Điều khoản",
             "The Extra Mile",
@@ -283,7 +283,7 @@
             ],
             [
               "Trả xe sớm",
-              "[Hoàn 50% cho thời gian còn lại](https://theextramile.co/faq); không hoàn nếu chỉ còn một ngày",
+              "[Hoàn 50% tiền thuê cho mỗi ngày trọn vẹn chưa dùng](https://theextramile.co/faq)",
               "[Không hoàn tiền thuê](https://vietride.vn/guides/exchange-and-early-return/); trả lại tiền cọc",
               "Không ghi; hãy hỏi"
             ],
@@ -317,7 +317,7 @@
         },
         {
           "type": "p",
-          "text": "Chưa, và xe cá nhân thuê trong vài tháng tới có lẽ không bị ảnh hưởng. Theo dự thảo của thành phố, vùng phát thải thấp sẽ được thí điểm ở khu trung tâm và Thủ Thiêm từ tháng 7 năm 2027, còn tiêu chuẩn khí thải cho xe máy cá nhân áp dụng từ 2029, theo [VietNamNet](https://vietnamnet.vn/en/hcm-city-to-restrict-high-emission-vehicles-from-center-in-2027-2549421.html) vào tháng 8 năm 2026. Xe giao hàng và xe công nghệ sẽ có hạn sớm hơn, vào năm 2028."
+          "text": "Hiện chưa, và xe cá nhân thuê trong vài tháng tới có lẽ không bị ảnh hưởng. Dự thảo mới hơn của thành phố bỏ phương án thí điểm vùng phát thải thấp ở khu trung tâm và Thủ Thiêm, và chỉ lập vùng này tại Côn Đảo từ năm 2028, theo [Dân trí](https://dantri.com.vn/thoi-su/thay-doi-lon-trong-chuyen-doi-xe-dien-o-tphcm-sau-chi-dao-khong-bat-buoc-20261221204312895.htm) ngày 21 tháng 12 năm 2026. Hội đồng nhân dân thành phố chưa biểu quyết dự thảo. Riêng việc kiểm định khí thải xe máy bắt đầu tại thành phố từ ngày 1 tháng 7 năm 2027, và xử phạt từ ngày 1 tháng 1 năm 2029 ([Dân trí](https://dantri.com.vn/thoi-su/chu-xe-may-tai-tphcm-co-18-thang-de-kiem-dinh-khi-thai-20261229151647583.htm))."
         }
       ]
     },
@@ -482,9 +482,9 @@
       "url": "https://chothuexemaysaigon.com/en/"
     },
     {
-      "title": "HCM City to restrict high-emission vehicles from center in 2027",
-      "publisher": "VietNamNet",
-      "url": "https://vietnamnet.vn/en/hcm-city-to-restrict-high-emission-vehicles-from-center-in-2027-2549421.html"
+      "title": "Thay đổi lớn trong chuyển đổi xe điện ở TPHCM sau chỉ đạo \"không bắt buộc\"",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/thoi-su/thay-doi-lon-trong-chuyen-doi-xe-dien-o-tphcm-sau-chi-dao-khong-bat-buoc-20261221204312895.htm"
     },
     {
       "title": "Scooter & Motorbike Rental in Saigon (HCMC)",
@@ -495,6 +495,11 @@
       "title": "HCMC Rent Index",
       "publisher": "eno.vn",
       "url": "https://eno.vn/hcmc-rent-index"
+    },
+    {
+      "title": "Chủ xe máy tại TPHCM có 18 tháng để kiểm định khí thải",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/thoi-su/chu-xe-may-tai-tphcm-co-18-thang-de-kiem-dinh-khi-thai-20261229151647583.htm"
     }
   ],
   "related": [
@@ -503,7 +508,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "cost-of-living-in-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "19bf5f57fdf0f2e8bb4d8dd15499d991f8847b46ee2522f95a433f8d35d3800b",

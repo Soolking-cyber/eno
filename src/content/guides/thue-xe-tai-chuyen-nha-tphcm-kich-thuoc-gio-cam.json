@@ -1,15 +1,15 @@
 {
   "slug": "thue-xe-tai-chuyen-nha-tphcm-kich-thuoc-gio-cam",
-  "title": "Xe tải chuyển nhà TP.HCM: kích thước và giờ cấm (2026)",
+  "title": "Xe tải chuyển nhà TP.HCM: kích thước và giờ cấm (2027)",
   "description": "Kích thước thùng, thể tích (m³) và nhà phù hợp với xe tải 500 kg đến 2,5 tấn tại TP.HCM, cùng giờ xe tải vào nội thành theo Quyết định 23/2018/QĐ-UBND.",
   "h1": "Xe tải chuyển nhà tại TP.HCM: kích thước, phù hợp với gì và khi nào xe được vào nội thành",
   "eyebrow": "Chuyển nhà",
-  "intro": "Chuyển nhà tại TP.HCM thường dùng xe tải nhẹ từ 500 kg đến 2,5 tấn, và Quyết định 23/2018/QĐ-UBND cấm các xe này vào nội thành từ 6:00 đến 9:00 và từ 16:00 đến 20:00. Phòng trọ thường vừa một xe 500 kg. Căn hộ nhỏ thường cần xe từ 1 đến 1,5 tấn. Một dự thảo sẽ cấm xe trên 1 tấn từ 6:00 đến 22:00. Tính đến ngày 7 tháng 12 năm 2026, chúng tôi chưa thấy báo cáo nào cho biết dự thảo đã được ký.",
+  "intro": "Chuyển nhà tại TP.HCM thường dùng xe tải nhẹ từ 500 kg đến 2,5 tấn, và Quyết định 23/2018/QĐ-UBND cấm các xe này vào nội thành từ 6:00 đến 9:00 và từ 16:00 đến 20:00. Phòng trọ thường vừa một xe 500 kg. Căn hộ nhỏ thường cần xe từ 1 đến 1,5 tấn. Một dự thảo sẽ cấm xe trên 1 tấn từ 6:00 đến 22:00. Tính đến ngày 1 tháng 1 năm 2027, chúng tôi chưa thấy báo cáo nào cho biết dự thảo đã được ký.",
   "keyPoints": [
     "Theo Quyết định 23/2018/QĐ-UBND, được sửa đổi bởi Quyết định 23/2019/QĐ-UBND, xe tải đến 2,5 tấn không được vào nội thành từ **6:00 đến 9:00** hoặc **16:00 đến 20:00**. Xe trên 2,5 tấn bị cấm từ **6:00 đến 22:00**.",
     "Xe bán tải và xe van chở dưới 950 kg nằm ngoài quyết định. Sở Xây dựng TP.HCM cho biết vào tháng 3 năm 2026 rằng tài xế vẫn phải tuân theo biển cấm xe tải trên từng tuyến đường.",
     "Xe tải 500 kg có khoảng 3,2–3,5 m³ không gian, đủ cho một phòng trọ. Xe 1,5 tấn có khoảng 7,5–9,3 m³, đủ cho một căn hộ nhỏ. Kích thước khác nhau giữa các hãng, nên hãy hỏi kích thước lòng thùng.",
-    "Một dự thảo quyết định sẽ cấm xe trên 1 tấn vào nội thành từ 6:00 đến 22:00. Xe từ 1 tấn trở xuống sẽ bị cấm từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Tính đến ngày 7 tháng 12 năm 2026, chúng tôi chưa thấy báo cáo nào cho biết dự thảo đã được ký.",
+    "Một dự thảo quyết định sẽ cấm xe trên 1 tấn vào nội thành từ 6:00 đến 22:00. Xe từ 1 tấn trở xuống sẽ bị cấm từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Tính đến ngày 1 tháng 1 năm 2027, chúng tôi chưa thấy báo cáo nào cho biết dự thảo đã được ký.",
     "Nội thành là khu vực bên trong vòng đường tạo bởi Quốc lộ 1 cũ, Xa lộ Hà Nội, Mai Chí Thọ, Đồng Văn Cống, Võ Chí Công, cầu Phú Mỹ và Nguyễn Văn Linh."
   ],
   "sections": [
@@ -93,7 +93,7 @@
         },
         {
           "type": "table",
-          "caption": "Giờ xe tải vào nội thành TP.HCM theo Quyết định 23/2018/QĐ-UBND (đã sửa bởi 23/2019/QĐ-UBND), xem ngày 7 tháng 12 năm 2026",
+          "caption": "Giờ xe tải vào nội thành TP.HCM theo Quyết định 23/2018/QĐ-UBND (đã sửa bởi 23/2019/QĐ-UBND), xem ngày 1 tháng 1 năm 2027",
           "headers": [
             "Phương tiện",
             "Không được vào nội thành",
@@ -157,11 +157,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Có, một thay đổi đã được lên kế hoạch nhưng chưa có hiệu lực khi chúng tôi kiểm tra ngày 7 tháng 12 năm 2026. Sở Xây dựng thành phố đã soạn thảo một quyết định mới của UBND. Theo dự thảo, xe tải trên 1 tấn sẽ không được vào nội thành từ 6:00 đến 22:00. Điều này sẽ bao gồm các xe chuyển nhà 1,5 tấn và 2,5 tấn."
+          "text": "Có, một thay đổi đã được lên kế hoạch nhưng chưa có hiệu lực khi chúng tôi kiểm tra ngày 1 tháng 1 năm 2027. Sở Xây dựng thành phố đã soạn thảo một quyết định mới của UBND. Theo dự thảo, xe tải trên 1 tấn sẽ không được vào nội thành từ 6:00 đến 22:00. Điều này sẽ bao gồm các xe chuyển nhà 1,5 tấn và 2,5 tấn."
         },
         {
           "type": "p",
-          "text": "VnExpress đưa tin về dự thảo đầu tiên vào ngày 14 tháng 5 năm 2026. [Thanh Niên đưa tin về dự thảo đã điều chỉnh](https://thanhnien.vn/de-xuat-siet-thoi-gian-mo-rong-loai-xe-tai-han-che-vao-noi-do-tphcm-185260826074347515.htm) vào ngày 26 tháng 8 năm 2026. Bản điều chỉnh giữ xe từ 1 tấn trở xuống ngoài nội thành từ 6:00 đến 9:00 và chuyển lệnh cấm buổi chiều sớm hơn, thành 15:00–20:00. Theo [Tuổi Trẻ](https://tuoitre.vn/tphcm-de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-den-22h-100260825165139228.htm) ngày 25 tháng 8 năm 2026, sở đã đề nghị UBND ban hành quyết định trong tháng 9 năm 2026. Trong các báo chúng tôi đọc ngày 7 tháng 12 năm 2026, chúng tôi không thấy báo nào nói quyết định đã được ký."
+          "text": "VnExpress đưa tin về dự thảo đầu tiên vào ngày 14 tháng 5 năm 2026. [Thanh Niên đưa tin về dự thảo đã điều chỉnh](https://thanhnien.vn/de-xuat-siet-thoi-gian-mo-rong-loai-xe-tai-han-che-vao-noi-do-tphcm-185260826074347515.htm) vào ngày 26 tháng 8 năm 2026. Bản điều chỉnh giữ xe từ 1 tấn trở xuống ngoài nội thành từ 6:00 đến 9:00 và chuyển lệnh cấm buổi chiều sớm hơn, thành 15:00–20:00. Theo [Tuổi Trẻ](https://tuoitre.vn/tphcm-de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-den-22h-100260825165139228.htm) ngày 25 tháng 8 năm 2026, sở đã đề nghị UBND ban hành quyết định trong tháng 9 năm 2026. Trong các báo chúng tôi đọc ngày 1 tháng 1 năm 2027, chúng tôi không thấy báo nào nói quyết định đã được ký, nên bước sang năm 2027 các khung giờ hiện hành vẫn áp dụng."
         },
         {
           "type": "table",
@@ -169,7 +169,7 @@
           "headers": [
             "Xe tải",
             "Quy định hiện hành (Quyết định 23/2018, đã sửa đổi)",
-            "Dự thảo (chưa có hiệu lực ngày 7 tháng 12 năm 2026)"
+            "Dự thảo (chưa có hiệu lực ngày 1 tháng 1 năm 2027)"
           ],
           "rows": [
             [
@@ -280,7 +280,7 @@
     },
     {
       "q": "Xe tải trên 1 tấn có bị cấm ở TP.HCM không?",
-      "a": "Chưa, tính đến ngày 7 tháng 12 năm 2026. Sở Xây dựng TP.HCM đã soạn một quyết định sẽ cấm xe tải trên 1 tấn vào nội thành từ 6:00 đến 22:00. Sở đề nghị ban hành quyết định vào tháng 9 năm 2026. Trong các báo chúng tôi đọc ngày 7 tháng 12 năm 2026, chúng tôi không thấy báo nào nói đã được ký. Ngưỡng 2,5 tấn của Quyết định 23/2018/QĐ-UBND vẫn còn hiệu lực."
+      "a": "Chưa, tính đến ngày 1 tháng 1 năm 2027. Sở Xây dựng TP.HCM đã soạn một quyết định sẽ cấm xe tải trên 1 tấn vào nội thành từ 6:00 đến 22:00. Sở đề nghị ban hành quyết định vào tháng 9 năm 2026. Trong các báo chúng tôi đọc ngày 1 tháng 1 năm 2027, chúng tôi không thấy báo nào nói đã được ký. Ngưỡng 2,5 tấn của Quyết định 23/2018/QĐ-UBND vẫn còn hiệu lực."
     },
     {
       "q": "Xe bán tải hoặc xe van có được chạy ở TP.HCM trong giờ cấm xe tải không?",
@@ -357,7 +357,7 @@
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "d74b1ce7fd45353ba3ce584c065ab3f4be1ecf2acca253a3df3fed7704c48747",

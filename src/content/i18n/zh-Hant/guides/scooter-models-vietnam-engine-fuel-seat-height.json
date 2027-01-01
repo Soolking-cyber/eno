@@ -1,5 +1,5 @@
 {
- "source": "8e81e50acf5f24bf",
+ "source": "608e7cd899d1e01e",
  "strings": {
   "Scooter models in Vietnam: engine, fuel use, seat height": "越南速克達車款比較：排氣量、油耗、座高",
   "Eleven scooters and motorbikes sold in Vietnam in one table: engine size, fuel use or range, seat height, weight and licence class, with the maker's page for each.": "一張表看懂越南販售的 11 款速克達與機車：排氣量、油耗或續航里程、座高、車重與駕照類別，並附上各車款的原廠頁面。",
@@ -103,8 +103,8 @@
   "It covers more than a new one. An A1 from before 1 January 2025 is exchanged for a class A limited to bikes under 175 cc or 14 kW, according to the [Ha Tinh provincial portal](https://hatinh.gov.vn/vi/bai-viet/giay-phep-lai-xe-cap-truoc-112025-thi-duoc-cap-doi-lai-nhu-the-nao). That includes every model in the table.": "它的適用範圍比新制 A1 更廣。根據 [Ha Tinh 省入口網站](https://hatinh.gov.vn/vi/bai-viet/giay-phep-lai-xe-cap-truoc-112025-thi-duoc-cap-doi-lai-nhu-the-nao)，2025 年 1 月 1 日以前核發的 A1，換照時會換成限騎 175 cc 或 14 kW 以下機車的 A 級駕照。表中所有車款都在這個範圍內。",
   "A foreign licence or international permit is a separate question, and the answer depends on the country that issued it. Our guide to the [motorbike licence for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners) covers it.": "外國駕照或國際駕照是另一個問題，答案取決於核發國家。詳情請看我們的[外國人機車駕照](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners)指南。",
   "How much do motor scooters cost in Vietnam?": "在越南買一台速克達要多少錢？",
-  "New, the petrol models here are listed from {{vnd:17957455}} for a Wave Alpha to {{vnd:66361091}} for the top SH Mode. These are the makers' suggested retail prices, read in December 2026. Dealers set their own, so ask for the full on-road price with registration and plates.": "本文燃油車款的新車定價，從 Wave Alpha 的 {{vnd:17957455}} 到最高階 SH Mode 的 {{vnd:66361091}}。這些是原廠建議零售價，查閱時間為 2026 年 12 月。經銷商會自行定價，因此請詢問含登記與車牌費用的完整落地價。",
-  "New prices by version. Honda and Yamaha: suggested retail prices read 25 December 2026. VinFast: press reports with the dates shown.": "各版本新車價格。Honda 與 Yamaha：2026 年 12 月 25 日查閱的建議零售價。VinFast：媒體報導，日期如表中所示。",
+  "New, the petrol models here are listed from {{vnd:18290000}} for a Wave Alpha to {{vnd:67590000}} for the top SH Mode. These are the makers' suggested retail prices, read on 1 January 2027. Dealers set their own, so ask for the full on-road price with registration and plates. On 1 January 2027 [VAT went back to 10%](https://tuoitre.vn/chinh-sach-giam-thue-vat-ket-thuc-nhieu-xe-may-co-the-tang-gia-tu-thang-1-2027-100261229084901717.htm) on electric motorbikes and on engines up to 125 cc, and Honda's list prices for most such models here are higher than in December. Check older quotes, including the electric ones below.": "本文燃油車款的新車定價，從 Wave Alpha 的 {{vnd:18290000}} 到最高階 SH Mode 的 {{vnd:67590000}}。這些是原廠建議零售價，查閱時間為 2027 年 1 月 1 日。經銷商會自行定價，因此請詢問含登記與車牌費用的完整落地價。2027 年 1 月 1 日，電動機車與 125 cc 以下引擎車款的[增值稅恢復為 10%](https://tuoitre.vn/chinh-sach-giam-thue-vat-ket-thuc-nhieu-xe-may-co-the-tang-gia-tu-thang-1-2027-100261229084901717.htm)，本文中多數此類車款的 Honda 定價也比 12 月時高。請重新確認先前取得的報價，包括下方的電動車款。",
+  "New prices by version. Honda and Yamaha: suggested retail prices read 1 January 2027. VinFast: press reports with the dates shown.": "各版本新車價格。Honda 與 Yamaha：2027 年 1 月 1 日查閱的建議零售價。VinFast：媒體報導，日期如表中所示。",
   "New price": "新車價格",
   "Source": "資料來源",
   "Wave Alpha, including the Classic version": "Wave Alpha，含 Classic 版",
@@ -128,7 +128,7 @@
   "Feliz II": "Feliz II",
   "{{vnd:24900000}} without a battery, {{vnd:30500000}} with one": "不含電池 {{vnd:24900000}}，含一顆電池 {{vnd:30500000}}",
   "[Ha Tinh Newspaper](https://baohatinh.vn/tv/vinfast-feliz-ii-2026-xe-may-dien-gia-tu-249-trieu-dong-di-chuyen-156-km-32213.html), March 2026": "[Ha Tinh Newspaper](https://baohatinh.vn/tv/vinfast-feliz-ii-2026-xe-may-dien-gia-tu-249-trieu-dong-di-chuyen-156-km-32213.html)，2026 年 3 月",
-  "With an electric scooter, check whether the quoted price includes the battery. For second-hand prices and the ownership papers, see [buying a used motorbike in Vietnam](/guides/buy-used-motorbike-vietnam).": "購買電動速克達時，請確認報價是否包含電池。二手車價格與車籍文件，請看[在越南購買二手機車](/guides/buy-used-motorbike-vietnam)。",
+  "With an electric scooter, check whether the quoted price includes the battery. For second-hand prices and the ownership papers, see [buying a used motorbike in Vietnam](/guides/buy-used-motorbike-vietnam). In Ho Chi Minh City and Hanoi, [emissions inspection of motorbikes in use](https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html) starts on 1 July 2027, so ask the year of manufacture before you buy an older petrol bike.": "購買電動速克達時，請確認報價是否包含電池。二手車價格與車籍文件，請看[在越南購買二手機車](/guides/buy-used-motorbike-vietnam)。在胡志明市和河內，[使用中機車的排放檢驗](https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html)將於 2027 年 7 月 1 日開始實施，因此購買較舊的燃油機車前，請先詢問出廠年份。",
   "Which scooter should you choose?": "該選哪一款速克達？",
   "For city riding on an A1 licence, start with the Vision: it has close to the lowest seat, weighs under 95 kg in most versions and needs no gear changes. Choose something else if one of these fits you better.": "如果你持 A1 駕照、主要在市區騎乘，可以先考慮 Vision：座高接近最低，多數版本不到 95 kg，而且不必換檔。如果下列某一項更符合你的需求，就選別款。",
   "**Lowest petrol purchase price and fuel use:** Wave Alpha, if you are happy changing gears.": "**燃油車中購車價與油耗最低：**Wave Alpha，前提是你不介意打檔。",

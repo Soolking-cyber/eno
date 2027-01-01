@@ -4,13 +4,13 @@
   "description": "Giá chào thuê căn hộ theo quận, hợp đồng song ngữ, tiền cọc, khai báo khách thuê và thuế cho thuê nhà 2026 khi chủ nhà ở TP.HCM cho người nước ngoài thuê.",
   "h1": "Cho người nước ngoài thuê căn hộ ở TP.HCM: giá thuê, hợp đồng, tiền cọc và đăng tin",
   "eyebrow": "Cho thuê nhà",
-  "intro": "Muốn cho người nước ngoài thuê căn hộ ở TP.HCM, chủ nhà cần hợp đồng bằng văn bản (Luật Nhà ở 2023 không bắt buộc công chứng), tiền cọc do hai bên thỏa thuận, khai báo khách thuê với Công an phường trong 12 giờ và một tin đăng bằng tiếng Anh. Từ ngày 1/1/2026, Nghị định 141/2026/NĐ-CP nâng ngưỡng doanh thu cho thuê được miễn thuế GTGT và thuế TNCN. Dù thuộc diện miễn, chủ nhà vẫn phải khai báo doanh thu với cơ quan thuế.",
+  "intro": "Muốn cho người nước ngoài thuê căn hộ ở TP.HCM, chủ nhà cần hợp đồng bằng văn bản (Luật Nhà ở 2023 không bắt buộc công chứng), tiền cọc do hai bên thỏa thuận, khai báo khách thuê với Công an phường (trực tuyến ngay khi khách đến, bản giấy trong 12 giờ, vùng xa 24) và một tin đăng bằng tiếng Anh. Từ ngày 1/1/2026, Nghị định 141/2026/NĐ-CP nâng ngưỡng doanh thu cho thuê được miễn thuế GTGT và thuế TNCN. Dù thuộc diện miễn, chủ nhà vẫn phải khai báo doanh thu với cơ quan thuế.",
   "keyPoints": [
     "Hợp đồng thuê nhà phải **lập thành văn bản**. Theo Điều 164 Luật Nhà ở 2023, hợp đồng thuê không phải công chứng hay chứng thực, trừ khi các bên muốn.",
     "Ngày 19/11/2026, [Chỉ số giá thuê của eno.vn](/hcmc-rent-index) ghi nhận giá chào thuê trung vị toàn thành phố là {{vnd:7800000}}/tháng cho căn hộ 1 phòng ngủ và {{vnd:9800000}}/tháng cho căn 2 phòng ngủ.",
     "Pháp luật không ấn định mức cọc. Thông lệ là cọc 1 tháng tiền nhà khi ký, cộng tiền thuê tháng đầu trả trước. Điều kiện hoàn cọc nên ghi rõ trong hợp đồng.",
     "Từ ngày 1/1/2026 (Nghị định 141/2026/NĐ-CP), cá nhân có doanh thu cho thuê từ {{vnd:1000000000}}/năm trở xuống không nộp thuế GTGT và thuế TNCN. Dù vậy, vẫn phải khai doanh thu và tài khoản nhận tiền thuê theo mẫu 01/BĐS.",
-    "Chủ nhà phải báo cho **Công an phường** (hoặc đồn, trạm Công an) nơi có căn nhà biết người nước ngoài đến ở trong vòng **12 giờ** kể từ khi khách đến, 24 giờ ở vùng sâu, vùng xa, nộp trực tiếp hoặc trực tuyến. Khách thuê không tự khai. Ban quản lý tòa nhà chỉ làm thay khi chủ nhà nhờ.",
+    "Chủ nhà phải báo cho **Công an phường** (hoặc đồn, trạm Công an) nơi có căn nhà biết người nước ngoài đến ở: trực tuyến ngay khi khách đến, hoặc nộp phiếu giấy trong vòng **12 giờ** kể từ khi khách đến (24 giờ ở vùng sâu, vùng xa). Khách thuê không tự khai. Ban quản lý tòa nhà chỉ làm thay khi chủ nhà nhờ.",
     "Đăng tin cho thuê nhà trên eno.vn hiện không mất phí. Tin nên viết bằng tiếng Anh và ghi giá bằng đồng."
   ],
   "sections": [
@@ -121,7 +121,7 @@
             "**Biên bản bàn giao đồ đạc.** Với căn hộ có nội thất, liệt kê từng món kèm tình trạng, tốt nhất có ảnh chụp.",
             "**Tiền điện minh bạch.** Giá điện sinh hoạt tính theo bậc thang. Khách được dặn rằng đơn giá điện do chủ nhà tự đặt là có thể thương lượng. Tính theo đồng hồ và khớp với hóa đơn của ngành điện giúp tạo lòng tin.",
             "**Phí tòa nhà ghi trên giấy.** Ghi rõ ai trả phí quản lý (tính theo m² mỗi tháng) và phí giữ xe máy, ô tô. Nếu khách có xe, hãy xác nhận còn chỗ đậu.",
-            "**Khai báo khách thuê.** Khách được dặn hỏi ai sẽ khai báo. Câu trả lời đúng là: chủ nhà báo cho Công an phường biết người nước ngoài đến ở trong vòng 12 giờ kể từ khi khách đến. Trả lời mập mờ ở điểm này dễ làm khách ngại."
+            "**Khai báo khách thuê.** Khách được dặn hỏi ai sẽ khai báo. Câu trả lời đúng là: chủ nhà báo cho Công an phường biết người nước ngoài đến ở: trực tuyến ngay khi khách đến, hoặc bằng giấy trong vòng 12 giờ (24 giờ ở vùng sâu, vùng xa). Trả lời mập mờ ở điểm này dễ làm khách ngại."
           ]
         },
         {
@@ -136,7 +136,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hợp đồng thuê nhà phải lập thành văn bản nhưng không bắt buộc công chứng. Theo [Điều 164 Luật Nhà ở 2023](https://hethongphapluat.com/luat-nha-o-2023/dieu-164), hợp đồng thuê nhà ở không phải công chứng, chứng thực, trừ trường hợp các bên có nhu cầu. Hợp đồng có hiệu lực vào thời điểm hai bên thỏa thuận. Nếu không thỏa thuận, hợp đồng có hiệu lực từ lúc ký."
+          "text": "Hợp đồng thuê nhà phải lập thành văn bản nhưng không bắt buộc công chứng. Theo [Điều 164 Luật Nhà ở 2023](https://hethongphapluat.com/luat-nha-o-2023/dieu-164), hợp đồng thuê nhà ở không phải công chứng, chứng thực, trừ trường hợp các bên có nhu cầu. Hợp đồng có hiệu lực vào thời điểm hai bên thỏa thuận. Nếu không thỏa thuận, hợp đồng có hiệu lực từ lúc ký. Từ ngày 1/7/2027, [Luật Nhà ở mới](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm) số 56/2026/QH16 thay thế Luật Nhà ở 2023. Hợp đồng thuê vẫn phải lập thành văn bản, nội dung theo Bộ luật Dân sự và Luật Kinh doanh bất động sản, còn loại hợp đồng về nhà ở phải công chứng do Chính phủ quy định."
         },
         {
           "type": "p",
@@ -166,7 +166,7 @@
             "**Bảng chi phí:** giá thuê đã gồm những gì, từng khoản phát sinh tính thế nào.",
             "**Biên bản bàn giao** có chữ ký và ảnh chụp, làm phụ lục hợp đồng.",
             "**Địa chỉ** chép đúng như trên giấy tờ nhà. Giấy tờ cấp trước ngày 1/7/2025 vẫn ghi phường và quận cũ.",
-            "**Bản sao hộ chiếu** của khách, lấy ngay khi ký, vì bạn cần nó để báo cho Công an phường biết người nước ngoài đến ở trong vòng 12 giờ kể từ khi khách đến."
+            "**Bản sao hộ chiếu** của khách, lấy ngay khi ký, vì bạn cần nó để báo cho Công an phường biết người nước ngoài đến ở: trực tuyến ngay khi khách đến, hoặc bằng giấy trong vòng 12 giờ (24 giờ ở vùng sâu, vùng xa)."
           ]
         }
       ]
@@ -207,15 +207,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Chủ nhà khai báo, không phải khách thuê. Chủ nhà phải báo cho Công an phường, xã hoặc đồn, trạm Công an nơi có căn nhà biết người nước ngoài đến ở, trong vòng 12 giờ kể từ khi khách đến; ở vùng sâu, vùng xa, thời hạn là 24 giờ. Chủ nhà có thể nộp trực tiếp hoặc trực tuyến."
+          "text": "Chủ nhà khai báo, không phải khách thuê. Chủ nhà phải báo cho Công an phường, xã hoặc đồn, trạm Công an nơi có căn nhà biết người nước ngoài đến ở: trực tuyến ngay khi khách đến, hoặc bằng phiếu giấy trong vòng 12 giờ kể từ khi khách đến; ở vùng sâu, vùng xa, thời hạn nộp phiếu giấy là 24 giờ."
         },
         {
           "type": "p",
-          "text": "Theo [Công ty Luật Trường Minh Ngọc (13/3/2026)](https://truongminhngoclawfirm.com/cho-nguoi-nuoc-ngoai-thue-nha-tai-viet-nam-can-luu-y-dieu-gi), người trực tiếp quản lý nơi khách đến ở gửi thông tin cho Công an xã, phường hoặc đồn, trạm Công an nơi đó trong thời hạn 12 giờ, 24 giờ ở vùng sâu, vùng xa, kể từ khi người nước ngoài đến. Ban quản lý tòa nhà chỉ khai báo thay khi chủ nhà nhờ. Hợp đồng thuê không thay đổi được ai khai báo hay thời hạn khai báo."
+          "text": "Theo [Công ty Luật Trường Minh Ngọc (13/3/2026)](https://truongminhngoclawfirm.com/cho-nguoi-nuoc-ngoai-thue-nha-tai-viet-nam-can-luu-y-dieu-gi), người trực tiếp quản lý nơi khách đến ở gửi thông tin cho Công an xã, phường hoặc đồn, trạm Công an nơi đó trong thời hạn 12 giờ, 24 giờ ở vùng sâu, vùng xa, kể từ khi người nước ngoài đến. Ban quản lý tòa nhà chỉ khai báo thay khi chủ nhà nhờ. Hợp đồng thuê không thay đổi được ai khai báo hay thời hạn khai báo. Từ ngày 24/7/2026, Thông tư 87/2026/TT-BCA còn yêu cầu khai báo trực tuyến [ngay khi khách đến ở](https://congan.thainguyen.gov.vn/tin-tuc/cai-cach-hanh-chinh/mot-so-quy-dinh-moi-ve-viec-khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-4743.html)."
         },
         {
           "type": "p",
-          "text": "Để kịp hạn 12 giờ, chủ nhà nên:"
+          "text": "Để khai báo kịp hạn, chủ nhà nên:"
         },
         {
           "type": "ol",
@@ -244,7 +244,7 @@
         },
         {
           "type": "p",
-          "text": "Dưới ngưỡng, bạn vẫn phải khai doanh thu cho thuê theo **mẫu 01/BĐS** (Thông tư 50/2026/TT-BTC). Trên cùng mẫu này, bạn thông báo số tài khoản ngân hàng hoặc ví điện tử dùng để nhận tiền thuê. Việc thông báo tài khoản chỉ cần làm một lần nếu tài khoản đó chưa từng khai báo hoặc chưa ghi trong hợp đồng thuê. Nếu cho thuê từ hai bất động sản trở lên, kèm **bảng kê 01/BK-BĐS** (Thông tư 18/2026/TT-BTC)."
+          "text": "Dưới ngưỡng, bạn vẫn phải khai doanh thu cho thuê theo **mẫu 01/BĐS** (Thông tư 50/2026/TT-BTC). Trên cùng mẫu này, bạn thông báo số tài khoản ngân hàng hoặc ví điện tử dùng để nhận tiền thuê. Việc thông báo tài khoản chỉ cần làm một lần nếu tài khoản đó chưa từng khai báo hoặc chưa ghi trong hợp đồng thuê. Nếu cho thuê từ hai bất động sản trở lên, kèm **bảng kê 01/BK-BĐS** (Thông tư 18/2026/TT-BTC). Với tiền thuê năm 2026, ngày 31/1/2027 là Chủ nhật nên [hạn nộp chuyển sang thứ Hai, 1/2/2027](https://thuonggiaonline.vn/nhung-moc-thoi-han-nop-ho-so-thue-ho-kinh-doanh-can-luu-y-dau-nam-2027-post576500.html)."
         },
         {
           "type": "p",
@@ -306,7 +306,7 @@
             },
             {
               "title": "Ký, bàn giao và khai báo",
-              "text": "Ký hợp đồng, nhận cọc bằng chuyển khoản, bàn giao kèm biên bản có chữ ký. Trong vòng 12 giờ kể từ khi khách đến ở, báo cho Công an phường nơi có căn nhà biết người nước ngoài đến ở, trực tiếp hoặc trực tuyến."
+              "text": "Ký hợp đồng, nhận cọc bằng chuyển khoản, bàn giao kèm biên bản có chữ ký. Báo cho Công an phường nơi có căn nhà biết người nước ngoài đến ở: trực tuyến ngay khi khách đến, hoặc bằng giấy trong vòng 12 giờ (24 giờ ở vùng sâu, vùng xa)."
             }
           ]
         }
@@ -328,7 +328,7 @@
     },
     {
       "q": "Cho người nước ngoài thuê nhà thì ai phải khai báo với công an phường?",
-      "a": "Chủ nhà phải báo cho Công an phường, xã hoặc đồn, trạm Công an nơi có căn nhà biết người nước ngoài đến ở, không phải khách thuê. Thời hạn là 12 giờ kể từ khi khách đến, 24 giờ ở vùng sâu, vùng xa, nộp trực tiếp hoặc trực tuyến. Ban quản lý tòa nhà chỉ khai báo thay khi chủ nhà nhờ, và hợp đồng thuê không thay đổi nghĩa vụ này. Chủ nhà nên lấy bản sao hộ chiếu của khách khi ký hợp đồng."
+      "a": "Chủ nhà phải báo cho Công an phường, xã hoặc đồn, trạm Công an nơi có căn nhà biết người nước ngoài đến ở, không phải khách thuê. Khai trực tuyến phải làm ngay khi khách đến; phiếu giấy phải nộp trong 12 giờ kể từ khi khách đến, 24 giờ ở vùng sâu, vùng xa. Ban quản lý tòa nhà chỉ khai báo thay khi chủ nhà nhờ, và hợp đồng thuê không thay đổi nghĩa vụ này. Chủ nhà nên lấy bản sao hộ chiếu của khách khi ký hợp đồng."
     },
     {
       "q": "Cho người nước ngoài thuê nhà có phải nộp thuế không?",
@@ -379,6 +379,21 @@
       "title": "Help centre",
       "publisher": "eno.vn",
       "url": "https://eno.vn/help"
+    },
+    {
+      "title": "TOÀN VĂN: Luật Nhà ở",
+      "publisher": "Cổng Thông tin điện tử Chính phủ (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
+    },
+    {
+      "title": "Một số quy định mới về việc khai báo tạm trú cho người nước ngoài",
+      "publisher": "Công an tỉnh Thái Nguyên",
+      "url": "https://congan.thainguyen.gov.vn/tin-tuc/cai-cach-hanh-chinh/mot-so-quy-dinh-moi-ve-viec-khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-4743.html"
+    },
+    {
+      "title": "Những mốc thời hạn nộp hồ sơ thuế hộ kinh doanh cần lưu ý đầu năm 2027",
+      "publisher": "Thương Gia",
+      "url": "https://thuonggiaonline.vn/nhung-moc-thoi-han-nop-ho-so-thue-ho-kinh-doanh-can-luu-y-dau-nam-2027-post576500.html"
     }
   ],
   "related": [
@@ -386,7 +401,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-19",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "9a886cc2eea93852a59a99b3b6421662edefc9d4c0ad80f374718b9d5d73e165",

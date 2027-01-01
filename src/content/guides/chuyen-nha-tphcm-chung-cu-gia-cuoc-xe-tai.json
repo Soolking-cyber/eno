@@ -8,7 +8,7 @@
   "keyPoints": [
     "Theo Điều 172 Luật Nhà ở 2023, bên chấm dứt hợp đồng thuê sớm phải báo trước cho bên kia ít nhất **30 ngày báo trước** trừ khi hợp đồng có quy định khác. Người thuê chỉ được tự chấm dứt hợp đồng trong 3 trường hợp.",
     "Theo mức giá thông thường của Saigon Moving tính đến tháng 11 năm 2026, từ bảng giá của họ trên eno.vn, gói chuyển nhỏ nhất có giá {{vnd:1250000}}: xe van 800 kg cho 10 km đầu cộng bốc xếp ở cả hai đầu.",
-    "Dự thảo của thành phố được Tuổi Trẻ đưa tin ngày 28 tháng 8 năm 2026 sẽ cấm xe tải và xe chuyên dùng chở trên 1 tấn vào khu vực hạn chế nội thành từ 6:00 đến 22:00. Dự thảo chưa có hiệu lực, vì vậy hãy hỏi đơn vị chuyển nhà họ sẽ áp dụng khung giờ nào.",
+    "Dự thảo của thành phố được Tuổi Trẻ đưa tin ngày 28 tháng 8 năm 2026 sẽ cấm xe tải và xe chuyên dùng chở trên 1 tấn vào khu vực hạn chế nội thành từ 6:00 đến 22:00. Tính đến ngày 1 tháng 1 năm 2027, chúng tôi chưa thấy tin nào cho biết dự thảo đã được ký, nên quy định hiện hành vẫn áp dụng: xe tải đến 2,5 tấn không được vào nội thành từ 6:00 đến 9:00 và từ 16:00 đến 20:00, còn xe trên 2,5 tấn không được vào từ 6:00 đến 22:00.",
     "Mỗi tòa chung cư có quy định riêng về chuyển nhà. Hãy đăng ký việc chuyển nhà với ban quản lý ở **cả hai** đầu và đặt trước thang máy.",
     "FPT chỉ chuyển dịch vụ internet đến địa chỉ trong cùng tỉnh hoặc thành phố. Phí phụ thuộc vào chi nhánh và thời gian bạn đã sử dụng dịch vụ."
   ],
@@ -62,7 +62,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Nếu bạn chấm dứt hợp đồng thuê sớm, mặc định là **báo trước ít nhất 30 ngày** trừ khi hợp đồng quy định thời hạn khác. Quy định này đến từ Điều 172 Luật Nhà ở 2023, [được tóm tắt bởi LuatVietnam](https://luatvietnam.vn/dat-dai-nha-o/cham-dut-hop-dong-thue-nha-567-25888-article.html). Bên nào không thông báo đúng cách phải bồi thường mọi thiệt hại do vi phạm gây ra. Điều luật không yêu cầu thông báo phải bằng văn bản, nhưng thông báo bằng văn bản sẽ có ghi nhận ngày tháng."
+          "text": "Nếu bạn chấm dứt hợp đồng thuê sớm, mặc định là **báo trước ít nhất 30 ngày** trừ khi hợp đồng quy định thời hạn khác. Quy định này đến từ Điều 172 Luật Nhà ở 2023, [được tóm tắt bởi LuatVietnam](https://luatvietnam.vn/dat-dai-nha-o/cham-dut-hop-dong-thue-nha-567-25888-article.html). Bên nào không thông báo đúng cách phải bồi thường mọi thiệt hại do vi phạm gây ra. Điều luật không yêu cầu thông báo phải bằng văn bản, nhưng thông báo bằng văn bản sẽ có ghi nhận ngày tháng. [Luật Nhà ở mới](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm) số 56/2026/QH16 có hiệu lực từ ngày 1/7/2027 và giao Chính phủ quy định các trường hợp đơn phương chấm dứt hợp đồng thuê nhà ở (Điều 122), nên hãy ghi rõ thời hạn báo trước và điều kiện trả nhà sớm trong hợp đồng thuê mới."
         },
         {
           "type": "h3",
@@ -216,7 +216,7 @@
         },
         {
           "type": "p",
-          "text": "Xe tải nhỏ của ứng dụng có thể đủ để chở thùng hàng và vài món đồ nội thất, nhưng có giới hạn về kích thước. Theo [trang của Grab về dịch vụ xe tải và xe van GrabExpress](https://www.grab.com/vn/en/blog/driver/grabexpress-taivan/), đọc ngày 2 tháng 12 năm 2026, mỗi chuyến chở tối đa 500 kg (1.6 × 1.2 × 1.2 m) hoặc 1,000 kg (2 × 1.5 × 1.5 m). Mỗi kiện hàng không được nặng quá 50 kg. Giá cước có thể tăng khi nhu cầu cao, và việc bốc xếp sẽ tốn thêm phí. Phí cầu đường và phí đỗ xe không nằm trong giá cước. Tủ quần áo, tủ lạnh hoặc khung giường thường cần đơn vị chuyển nhà có nhân công đi kèm."
+          "text": "Xe tải nhỏ của ứng dụng có thể đủ để chở thùng hàng và vài món đồ nội thất, nhưng có giới hạn về kích thước. Theo [trang của Grab về dịch vụ xe tải và xe van GrabExpress](https://www.grab.com/vn/en/blog/driver/grabexpress-taivan/), đọc ngày 1 tháng 1 năm 2027, mỗi chuyến chở tối đa 500 kg (1.6 × 1.2 × 1.2 m) hoặc 1,000 kg (2 × 1.5 × 1.5 m). Mỗi kiện hàng không được nặng quá 50 kg. Giá cước có thể tăng khi nhu cầu cao, và việc bốc xếp sẽ tốn thêm phí. Phí cầu đường và phí đỗ xe không nằm trong giá cước. Tủ quần áo, tủ lạnh hoặc khung giường thường cần đơn vị chuyển nhà có nhân công đi kèm."
         }
       ]
     },
@@ -230,7 +230,7 @@
         },
         {
           "type": "p",
-          "text": "Đến ngày đó, dự thảo chưa được ban hành, và điều luật không xác định khu vực hạn chế. Chúng tôi không thể xác nhận khung giờ hiện hành từ trang chính thức. Các xe tải 1.4 tấn, 1.9 tấn và 2 tấn thường dùng cho căn hộ đều trên 1 tấn. Hãy hỏi đơn vị chuyển nhà họ sẽ dùng khung giờ nào cho tuyến đường của bạn. Sau đó, đối chiếu khung giờ đó với giờ chuyển nhà của tòa nhà, vì xe chạy buổi tối sẽ vô dụng nếu thang máy chỉ được đặt vào buổi sáng."
+          "text": "Đến ngày đó, dự thảo chưa được ban hành, và tính đến ngày 1 tháng 1 năm 2027 chúng tôi chưa thấy tin nào cho biết dự thảo đã được ký. Quy định hiện hành là [Quyết định 23/2018/QĐ-UBND](https://english.luatvietnam.vn/decision-no-23-2018-qd-ubnd-dated-july-19-2018-of-the-peoples-committee-of-ho-chi-minh-city-on-the-restriction-of-cargo-vehicles-and-trucks-and-gra-169430-doc2.html), được sửa đổi năm 2019: xe tải đến 2,5 tấn không được vào nội thành từ 6:00 đến 9:00 và từ 16:00 đến 20:00, còn xe trên 2,5 tấn không được vào từ 6:00 đến 22:00. Các xe tải 1.4 tấn, 1.9 tấn và 2 tấn thường dùng cho căn hộ đều trên 1 tấn. Hãy hỏi đơn vị chuyển nhà họ sẽ dùng khung giờ nào cho tuyến đường của bạn. Sau đó, đối chiếu khung giờ đó với giờ chuyển nhà của tòa nhà, vì xe chạy buổi tối sẽ vô dụng nếu thang máy chỉ được đặt vào buổi sáng."
         }
       ]
     },
@@ -270,7 +270,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Internet thường đi theo bạn, còn điện thường gắn với căn hộ. Với FPT, bạn chỉ có thể chuyển dịch vụ đến địa chỉ trong cùng tỉnh hoặc thành phố. Theo [hướng dẫn thủ tục của FPT](https://fpt.vn/en/personal/support/information-support/procedure-guides), đọc ngày 2 tháng 12 năm 2026, người nước ngoài mang theo hộ chiếu và hợp đồng (nếu có). Việc chuyển dịch vụ có thể miễn phí hoặc tính phí, tùy chi nhánh và thời gian bạn đã sử dụng dịch vụ. Trang này có mẫu đơn đổi địa điểm, và cho biết đường dây nóng và cửa hàng của FPT sẽ trả lời các thắc mắc về phí. Với nhà mạng khác, hãy hỏi trực tiếp họ. Chúng tôi chưa kiểm tra quy định của họ."
+          "text": "Internet thường đi theo bạn, còn điện thường gắn với căn hộ. Với FPT, bạn chỉ có thể chuyển dịch vụ đến địa chỉ trong cùng tỉnh hoặc thành phố. Theo [hướng dẫn thủ tục của FPT](https://fpt.vn/en/personal/support/information-support/procedure-guides), đọc ngày 1 tháng 1 năm 2027, người nước ngoài mang theo hộ chiếu và hợp đồng (nếu có). Việc chuyển dịch vụ có thể miễn phí hoặc tính phí, tùy chi nhánh và thời gian bạn đã sử dụng dịch vụ. Trang này có mẫu đơn đổi địa điểm, và cho biết đường dây nóng và cửa hàng của FPT sẽ trả lời các thắc mắc về phí. Với nhà mạng khác, hãy hỏi trực tiếp họ. Chúng tôi chưa kiểm tra quy định của họ."
         },
         {
           "type": "p",
@@ -366,7 +366,7 @@
     },
     {
       "q": "Xe tải có được chạy ban ngày ở TP HCM không?",
-      "a": "Xe tải bị hạn chế ở trung tâm TP HCM, và một quy định nghiêm ngặt hơn đã được đề xuất năm 2026. Tuổi Trẻ đưa tin ngày 28 tháng 8 năm 2026 rằng dự thảo của thành phố sẽ cấm xe tải và xe chuyên dùng chở trên 1 tấn vào khu vực hạn chế từ 6:00 đến 22:00. Xe tải và xe chuyên dùng chở từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Dự thảo chưa có hiệu lực, vì vậy hãy hỏi đơn vị chuyển nhà họ dùng khung giờ nào."
+      "a": "Xe tải bị hạn chế ở trung tâm TP HCM, và một quy định nghiêm ngặt hơn đã được đề xuất năm 2026. Tuổi Trẻ đưa tin ngày 28 tháng 8 năm 2026 rằng dự thảo của thành phố sẽ cấm xe tải và xe chuyên dùng chở trên 1 tấn vào khu vực hạn chế từ 6:00 đến 22:00. Xe tải và xe chuyên dùng chở từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Tính đến ngày 1 tháng 1 năm 2027, chúng tôi chưa thấy tin nào cho biết dự thảo đã được ký. Theo quy định hiện hành, xe tải đến 2,5 tấn không được vào nội thành từ 6:00 đến 9:00 và từ 16:00 đến 20:00, còn xe trên 2,5 tấn không được vào từ 6:00 đến 22:00."
     },
     {
       "q": "Tôi có cần báo cho ban quản lý tòa nhà trước khi chuyển khỏi căn hộ ở TP HCM không?",
@@ -374,7 +374,7 @@
     },
     {
       "q": "Tôi có thể chuyển internet FPT đến địa chỉ mới ở TP HCM không?",
-      "a": "Có. FPT chỉ chuyển đường truyền internet đến địa chỉ mới trong cùng tỉnh hoặc thành phố. Theo hướng dẫn thủ tục của FPT, đọc ngày 2 tháng 12 năm 2026, khách hàng nước ngoài mang theo hộ chiếu và hợp đồng dịch vụ, nếu có. FPT cho biết việc chuyển đường truyền có thể miễn phí hoặc tính phí, tùy chi nhánh và thời gian dịch vụ đã được sử dụng. Đường dây nóng và cửa hàng của FPT sẽ trả lời thắc mắc về phí."
+      "a": "Có. FPT chỉ chuyển đường truyền internet đến địa chỉ mới trong cùng tỉnh hoặc thành phố. Theo hướng dẫn thủ tục của FPT, đọc ngày 1 tháng 1 năm 2027, khách hàng nước ngoài mang theo hộ chiếu và hợp đồng dịch vụ, nếu có. FPT cho biết việc chuyển đường truyền có thể miễn phí hoặc tính phí, tùy chi nhánh và thời gian dịch vụ đã được sử dụng. Đường dây nóng và cửa hàng của FPT sẽ trả lời thắc mắc về phí."
     },
     {
       "q": "Phường mới của Thảo Điền ở TP HCM là gì?",
@@ -421,6 +421,16 @@
       "title": "EVN thông tin về việc thực hiện chính sách giá điện từ ngày 1/11/2026",
       "publisher": "Giáo dục Việt Nam",
       "url": "https://giaoduc.net.vn/evn-thong-tin-ve-viec-thuc-hien-chinh-sach-gia-dien-tu-ngay-1112026-post263825.gd"
+    },
+    {
+      "title": "Decision No. 23/2018/QD-UBND of the People's Committee of Ho Chi Minh City on the restriction of cargo vehicles and trucks in the inner city",
+      "publisher": "Ho Chi Minh City People's Committee (text on LuatVietnam)",
+      "url": "https://english.luatvietnam.vn/decision-no-23-2018-qd-ubnd-dated-july-19-2018-of-the-peoples-committee-of-ho-chi-minh-city-on-the-restriction-of-cargo-vehicles-and-trucks-and-gra-169430-doc2.html"
+    },
+    {
+      "title": "Toàn văn Luật Nhà ở số 56/2026/QH16",
+      "publisher": "Cổng Thông tin điện tử Chính phủ",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
     }
   ],
   "related": [
@@ -430,7 +440,7 @@
     "leaving-vietnam-checklist-for-teachers",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-06",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "48b0cbe4f7fd8a8112da29a3e6d763bd8036ac94a1858ddafe97802081e76700",

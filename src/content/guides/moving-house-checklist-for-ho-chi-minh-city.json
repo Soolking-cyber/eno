@@ -1,15 +1,15 @@
 {
   "slug": "moving-house-checklist-for-ho-chi-minh-city",
-  "title": "Moving house checklist for Ho Chi Minh City (2026)",
+  "title": "Moving house checklist for Ho Chi Minh City (2027)",
   "description": "A dated checklist for moving house in HCMC: notice to your landlord, mover and Grab van costs, truck hours, lift bookings, internet and electricity.",
   "h1": "Moving house in Ho Chi Minh City: a checklist from notice to first night",
   "eyebrow": "Living in Saigon",
-  "intro": "To move house in Ho Chi Minh City, start at least 30 days ahead: give your landlord written notice, book a mover or an app van, reserve the lifts in both buildings, and arrange internet and electricity before moving day. The steps below follow that order and give mover prices as of 7 December 2026.",
+  "intro": "To move house in Ho Chi Minh City, start at least 30 days ahead: give your landlord written notice, book a mover or an app van, reserve the lifts in both buildings, and arrange internet and electricity before moving day. The steps below follow that order and give mover prices as of 1 January 2027.",
   "keyPoints": [
     "The law requires a tenant who ends a lease alone to give **at least 30 days' notice**, unless the contract says otherwise, according to LuatVietnam (Housing Law 2023, Article 172).",
     "Moving rates are priced by truck size, distance and porters: Saigon Express lists a 500 kg truck at {{vnd:400000}} for the first 10 km, excluding VAT (page updated 19 September 2026).",
-    "A GrabExpress 500 kg van takes at most 1.6 × 1.2 × 1.2 m of cargo, with no single package over 50 kg, according to Grab (read 7 December 2026).",
-    "A tighter inner-city truck ban (over 1 tonne barred 6:00–22:00) was only a draft on 28 August 2026, according to Tuoi Tre. Ask your mover which hours it uses.",
+    "A GrabExpress 500 kg van takes at most 1.6 × 1.2 × 1.2 m of cargo, with no single package over 50 kg, according to Grab (read 1 January 2027).",
+    "Trucks up to 2.5 tonnes are barred from the inner city 6:00–9:00 and 16:00–20:00, and heavier trucks 6:00–22:00. A tighter draft (over 1 tonne barred 6:00–22:00) had no reported signature on 1 January 2027.",
     "FPT moves internet service only within the same province or city, and the fee depends on the branch and how long you have been a customer, according to FPT Telecom."
   ],
   "sections": [
@@ -126,7 +126,7 @@
         },
         {
           "type": "p",
-          "text": "Saigon Moving lists one full-package home move, based in Binh Thanh, at {{vnd:1250000}} on its eno.vn storefront, as of 7 December 2026. Saigon Moving is a home-moving company and an official eno.vn partner. The listing does not say what the package includes, so ask in chat on [the Saigon Moving storefront](/saigonmoving) before you book. Prices vary by move. Other movers are in eno.vn's [services category](/c/services)."
+          "text": "Saigon Moving lists one full-package home move, based in Binh Thanh, at {{vnd:1250000}} on its eno.vn storefront, as of 1 January 2027. Saigon Moving is a home-moving company and an official eno.vn partner. According to the listing, the package covers a survey, packing materials, taking apart and wrapping furniture, loading, a truck sized to the load and unloading, with furniture put back in place on request, and {{vnd:1250000}} is its smallest move: an 800 kg van for the first 10 km plus loading and unloading at both ends. Ask for your total in chat on [the Saigon Moving storefront](/saigonmoving) before you book. Prices vary by move. Other movers are in eno.vn's [services category](/c/services)."
         },
         {
           "type": "callout",
@@ -142,7 +142,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "A Grab van works for a studio or a room with boxes, a mattress and a few small items. It does not work for large furniture. According to Grab Vietnam, as of 7 December 2026, the 500 kg van takes cargo up to 1.6 × 1.2 × 1.2 m in total, and the 1,000 kg van takes up to 2 × 1.5 × 1.5 m."
+          "text": "A Grab van works for a studio or a room with boxes, a mattress and a few small items. It does not work for large furniture. According to Grab Vietnam, as of 1 January 2027, the 500 kg van takes cargo up to 1.6 × 1.2 × 1.2 m in total, and the 1,000 kg van takes up to 2 × 1.5 × 1.5 m."
         },
         {
           "type": "p",
@@ -150,7 +150,7 @@
         },
         {
           "type": "table",
-          "caption": "Grab van or moving company in Ho Chi Minh City (Grab Vietnam and SEC Group pages, read 7 December 2026)",
+          "caption": "Grab van or moving company in Ho Chi Minh City (Grab Vietnam and SEC Group pages, read 1 January 2027)",
           "headers": [
             "Need",
             "GrabExpress van",
@@ -187,11 +187,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Your mover knows which truck hours apply to its vehicle on your route, so ask which time window it will use. Then check that window against the lift rules in both buildings."
+          "text": "Under [Decision 23/2018/QĐ-UBND](https://english.luatvietnam.vn/decision-no-23-2018-qd-ubnd-dated-july-19-2018-of-the-peoples-committee-of-ho-chi-minh-city-on-the-restriction-of-cargo-vehicles-and-trucks-and-gra-169430-doc2.html), as amended in 2019, trucks up to 2.5 tonnes may not enter the inner city from 6:00 to 9:00 or from 16:00 to 20:00, and trucks over 2.5 tonnes from 6:00 to 22:00. Street signs can be stricter, so ask your mover which time window it will use. Then check that window against the lift rules in both buildings."
         },
         {
           "type": "p",
-          "text": "In August 2026 the city's Department of Construction proposed stricter rules. According to Tuoi Tre, as of 28 August 2026, the draft would bar trucks carrying over 1 tonne from the restricted inner-city area from 6:00 to 22:00. Trucks of 1 tonne or less would be restricted from 6:00 to 9:00 and from 15:00 to 20:00. On that date the rule was a draft waiting for the People's Committee, not a rule in force."
+          "text": "In August 2026 the city's Department of Construction proposed stricter rules. According to Tuoi Tre, as of 28 August 2026, the draft would bar trucks carrying over 1 tonne from the restricted inner-city area from 6:00 to 22:00. Trucks of 1 tonne or less would be restricted from 6:00 to 9:00 and from 15:00 to 20:00. On that date the rule was a draft waiting for the People's Committee, not a rule in force. As of 1 January 2027 we found no report that it was signed."
         },
         {
           "type": "h3",
@@ -215,7 +215,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Give at least 30 days' written notice, unless your contract sets a different period. According to LuatVietnam, Article 172 of the Housing Law 2023 sets this 30-day rule for a party that ends a lease on its own."
+          "text": "Give at least 30 days' written notice, unless your contract sets a different period. According to LuatVietnam, Article 172 of the Housing Law 2023 sets this 30-day rule for a party that ends a lease on its own. A [new Housing Law](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm), No. 56/2026/QH16, takes effect on 1 July 2027 and leaves it to the Government to set when one side may end a home lease on its own (Article 122), so write the notice period and exit terms into your new lease."
         },
         {
           "type": "p",
@@ -241,7 +241,7 @@
         },
         {
           "type": "p",
-          "text": "Call FPT on 1900 6600, or visit an FPT store with the contract owner's ID or passport and the contract. According to FPT Telecom, as of 7 December 2026, a location change is possible only within the same province or city. The fee depends on the branch and how long you have used the service, and the move may be free. If someone else goes for you, they need their own ID and the owner's."
+          "text": "Call FPT on 1900 6600, or visit an FPT store with the contract owner's ID or passport and the contract. According to FPT Telecom, as of 1 January 2027, a location change is possible only within the same province or city. The fee depends on the branch and how long you have used the service, and the move may be free. If someone else goes for you, they need their own ID and the owner's."
         },
         {
           "type": "h3",
@@ -313,7 +313,7 @@
     },
     {
       "q": "Is there a truck ban for moving house in Ho Chi Minh City?",
-      "a": "Ho Chi Minh City restricts trucks in the inner city at certain hours. On 28 August 2026, Tuoi Tre reported a draft rule that would bar trucks carrying over 1 tonne from the restricted area from 6:00 to 22:00. Lighter trucks would be restricted at morning and evening peak hours. That rule was a draft, not in force. Ask your moving company which hours it uses on your route."
+      "a": "Ho Chi Minh City restricts trucks in the inner city at certain hours. Trucks up to 2.5 tonnes may not enter from 6:00 to 9:00 or from 16:00 to 20:00, and heavier trucks from 6:00 to 22:00. On 28 August 2026, Tuoi Tre reported a draft rule that would bar trucks carrying over 1 tonne from the restricted area from 6:00 to 22:00. Lighter trucks would be restricted at morning and evening peak hours. We found no report on 1 January 2027 that the draft was signed. Ask your moving company which hours it uses on your route."
     },
     {
       "q": "How much notice do I give my landlord in Saigon?",
@@ -329,7 +329,7 @@
     },
     {
       "q": "What is Saigon Moving on eno.vn?",
-      "a": "Saigon Moving is a home-moving company in Ho Chi Minh City and an official eno.vn partner. Its eno.vn storefront lists a full-package home move based in Binh Thanh. The listing does not say what the package includes, and the final price varies with each move. Send Saigon Moving photos of your furniture and both addresses in eno.vn chat, and ask for a written quote."
+      "a": "Saigon Moving is a home-moving company in Ho Chi Minh City and an official eno.vn partner. Its eno.vn storefront lists a full-package home move based in Binh Thanh. The listing says the package covers a survey, packing materials, taking apart and wrapping furniture, loading, a truck sized to the load and unloading, with furniture put back in place on request. The final price varies with each move. Send Saigon Moving photos of your furniture and both addresses in eno.vn chat, and ask for a written quote."
     },
     {
       "q": "Do tenants in Ho Chi Minh City pay the normal electricity price?",
@@ -371,6 +371,16 @@
       "title": "Đảm bảo người thuê nhà sử dụng điện đúng giá quy định",
       "publisher": "Sài Gòn Giải Phóng",
       "url": "https://www.sggp.org.vn/dam-bao-nguoi-thue-nha-su-dung-dien-dung-gia-quy-dinh-post797260.html"
+    },
+    {
+      "title": "Decision No. 23/2018/QD-UBND of the People's Committee of Ho Chi Minh City on the restriction of cargo vehicles and trucks in the inner city",
+      "publisher": "Ho Chi Minh City People's Committee (text on LuatVietnam)",
+      "url": "https://english.luatvietnam.vn/decision-no-23-2018-qd-ubnd-dated-july-19-2018-of-the-peoples-committee-of-ho-chi-minh-city-on-the-restriction-of-cargo-vehicles-and-trucks-and-gra-169430-doc2.html"
+    },
+    {
+      "title": "Toàn văn Luật Nhà ở số 56/2026/QH16",
+      "publisher": "Cổng Thông tin điện tử Chính phủ",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
     }
   ],
   "related": [
@@ -379,7 +389,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "3f853b6bf80ea5551c278044d920f6cee00deb01656e81c2bef349b19dc2b5c7",

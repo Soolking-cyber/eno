@@ -116,7 +116,7 @@
             },
             {
               "title": "Người mua nộp lệ phí trước bạ",
-              "text": "Với xe máy cũ, lệ phí trước bạ là 1% giá tính lệ phí, mức này giảm dần theo tuổi xe, theo [LuatVietnam](https://luatvietnam.vn/hanh-chinh/thu-tuc-sang-ten-xe-may-570-19682-article.html) (bài viết tháng 12 năm 2024). Người mua nộp khoản này, không phải bạn."
+              "text": "Với xe máy cũ, lệ phí trước bạ là 1% giá tính lệ phí, mức này giảm dần theo tuổi xe, theo [LuatVietnam](https://luatvietnam.vn/hanh-chinh/thu-tuc-sang-ten-xe-may-570-19682-article.html) (bài viết tháng 12 năm 2024). Người mua nộp khoản này, không phải bạn. Từ ngày 15 tháng 8 năm 2026 đến ngày 28 tháng 2 năm 2027, công dân Việt Nam mua xe máy cũ có thể được giảm khoản này về 0 khi khai trực tuyến, mỗi năm một lần và trong một mức trần. Một điều kiện là thông tin quyền sở hữu của bạn, người bán, đã được tích hợp trên VNeID, [theo LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html)."
             },
             {
               "title": "Người mua đăng ký xe",
@@ -208,7 +208,7 @@
         },
         {
           "type": "p",
-          "text": "Hãy hạ giá nếu giấy đăng ký không đứng tên bạn, nếu biển số thuộc tỉnh khác, hoặc nếu xe có lỗi đã biết. Người mua sẽ kiểm tra đúng những điều này, như [hướng dẫn mua xe máy cũ](/huong-dan/mua-xe-may-cu-o-dau) đã giải thích."
+          "text": "Hãy hạ giá nếu giấy đăng ký không đứng tên bạn, nếu biển số thuộc tỉnh khác, hoặc nếu xe có lỗi đã biết. Người mua sẽ kiểm tra đúng những điều này, như [hướng dẫn mua xe máy cũ](/huong-dan/mua-xe-may-cu-o-dau) đã giải thích. Ở TP. Hồ Chí Minh, người mua còn phải cân nhắc năm sản xuất: việc kiểm định khí thải bắt đầu từ ngày 1 tháng 7 năm 2027 và xe máy phải đạt Mức 2 từ ngày 1 tháng 1 năm 2028, [theo VnExpress](https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html)."
         }
       ]
     },
@@ -223,7 +223,7 @@
         {
           "type": "ul",
           "items": [
-            "**Chạy thử:** ngồi sau cùng người mua, hoặc chụp ảnh giấy tờ tùy thân của họ và để họ giữ thẻ. Đừng giữ thẻ căn cước của người mua làm tin: Luật Căn cước 2023 (Luật 26/2023/QH15, Điều 7) cấm giữ trái phép thẻ căn cước của người khác và nhận cầm cố thẻ căn cước. Cầm cố thẻ căn cước bị phạt {{vnd:4000000-6000000}} theo Điều 10 Nghị định 144/2021, theo [PLO](https://tuoitre.vn/plo/cam-co-the-can-cuoc-co-the-bi-phat-tu-4-den-6-trieu-dong-post800234.html) (tháng 7 năm 2024).",
+            "**Chạy thử:** ngồi sau cùng người mua, hoặc chụp ảnh giấy tờ tùy thân của họ và để họ giữ thẻ. Đừng giữ thẻ căn cước của người mua làm tin: Luật Căn cước 2023 (Luật 26/2023/QH15, Điều 7) cấm giữ trái phép thẻ căn cước của người khác và nhận cầm cố thẻ căn cước. Cầm cố thẻ căn cước bị phạt {{vnd:8000000-10000000}} theo khoản 4 Điều 11 Nghị định 282/2025, theo [Tạp chí Luật sư Việt Nam](https://lsvn.vn/tang-muc-phat-voi-cac-vi-pham-lien-quan-den-can-cuoc-a165531.html) (tháng 11 năm 2025).",
             "**Chuyển khoản:** mở ứng dụng ngân hàng của bạn và kiểm tra tiền đã vào chưa. Ảnh chụp màn hình không phải là bằng chứng.",
             "**Tiền mặt:** đếm tiền trước mặt người mua, tại ngân hàng hoặc quán cà phê thay vì ngoài đường.",
             "**Giấy mua bán:** ghi rõ tên và số căn cước hoặc số hộ chiếu của cả hai bên, biển số, số khung, số máy, giá bán, ngày và giờ. Mỗi bên giữ một bản.",
@@ -275,7 +275,7 @@
     },
     {
       "q": "Ai nộp lệ phí trước bạ khi bán xe máy cũ ở Việt Nam?",
-      "a": "Khi bán xe máy cũ ở Việt Nam, người mua nộp lệ phí trước bạ khi đăng ký xe. Theo LuatVietnam, lệ phí với xe máy cũ là 1% giá tính lệ phí, mức này giảm dần theo tuổi xe. Việc của người bán là nộp hồ sơ thu hồi đăng ký cũ trong vòng 30 ngày kể từ ngày ký giấy mua bán."
+      "a": "Khi bán xe máy cũ ở Việt Nam, người mua nộp lệ phí trước bạ khi đăng ký xe. Theo LuatVietnam, lệ phí với xe máy cũ là 1% giá tính lệ phí, mức này giảm dần theo tuổi xe. Việc của người bán là nộp hồ sơ thu hồi đăng ký cũ trong vòng 30 ngày kể từ ngày ký giấy mua bán. Từ ngày 15 tháng 8 năm 2026 đến ngày 28 tháng 2 năm 2027, người mua là công dân Việt Nam có thể được giảm lệ phí về 0 nếu đáp ứng các điều kiện trên VNeID, trong đó có thông tin quyền sở hữu của người bán."
     }
   ],
   "sources": [
@@ -325,9 +325,19 @@
       "url": "https://vnexpress.net/xe-may-cu-e-khach-vi-bien-so-dinh-danh-4646247.html"
     },
     {
-      "title": "Cầm cố thẻ căn cước có thể bị phạt từ 4 đến 6 triệu đồng",
-      "publisher": "PLO (Pháp Luật TP.HCM)",
-      "url": "https://tuoitre.vn/plo/cam-co-the-can-cuoc-co-the-bi-phat-tu-4-den-6-trieu-dong-post800234.html"
+      "title": "Tăng mức phạt với các vi phạm liên quan đến căn cước",
+      "publisher": "Tạp chí Luật sư Việt Nam",
+      "url": "https://lsvn.vn/tang-muc-phat-voi-cac-vi-pham-lien-quan-den-can-cuoc-a165531.html"
+    },
+    {
+      "title": "Từ 15/8/2026, người dân đăng ký xe mô tô từ lần 2 được miễn 100% lệ phí trước bạ",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html"
+    },
+    {
+      "title": "Các quy định mới về ôtô, xe máy hiệu lực từ 2027",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html"
     }
   ],
   "related": [
@@ -336,7 +346,7 @@
     "getting-around-ho-chi-minh-city",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-12-18",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "8591c91ca362a12ba1c2e45380882c64c8b2fbe1b05473afef7d800591922436",

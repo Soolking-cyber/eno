@@ -1,5 +1,5 @@
 {
- "source": "dbf2093ab1d7f051",
+ "source": "592b0cf9ebc0993a",
  "strings": {
   "Sunwah Pearl apartments for rent: rents, towers and fees": "Sunwah Pearl公寓出租：租金、楼栋与费用",
   "Sunwah Pearl rents by size against the Binh Thanh median, how White, Silver and Golden House differ, what net rent leaves out, and checks before you sign.": "按户型看Sunwah Pearl租金与Binh Thanh中位数的差距，White、Silver和Golden House三栋楼有何不同，净租金不含哪些费用，以及签约前要核实什么。",
@@ -99,7 +99,7 @@
   "What do parking and electricity cost?": "停车费和电费是多少？",
   "**Car:** {{vnd:2000000}} a month, according to Infocanho, as of December 2026. Ask whether a space is available now.": "**汽车：**据Infocanho，截至2026年12月为每月{{vnd:2000000}}。请问清目前是否有空车位。",
   "**Motorbike:** {{vnd:200000}} a month according to Infocanho, as of December 2026. Người Mua Nhà gave {{vnd:250000}} in August 2024.": "**摩托车：**据Infocanho，截至2026年12月为每月{{vnd:200000}}。Người Mua Nhà在2024年8月给出的是{{vnd:250000}}。",
-  "**Electricity:** from {{vnd:1901}} to {{vnd:3844}} per kWh before VAT, in five tiers, according to [EVN's Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), in force since 1 November 2026. By our calculation, 500 kWh in a month comes to {{vnd:1343400}} before VAT.": "**电费：**据[EVN旗下的南方电力总公司](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054)，每kWh为{{vnd:1901}}到{{vnd:3844}}（不含增值税），分五档计价，自2026年11月1日起执行。按我们的计算，一个月用电500 kWh，不含增值税为{{vnd:1343400}}。",
+  "**Electricity:** from {{vnd:1901}} to {{vnd:3844}} per kWh before VAT, in five tiers, according to [EVN's Southern Power Corporation](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), in force since 1 November 2026. By our calculation, 500 kWh in a month comes to {{vnd:1343400}} before VAT. Since 1 January 2027 VAT on electricity is 10% again, up from 8% ([Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm)), so that is {{vnd:1477740}} with VAT.": "**电费：**据[EVN旗下的南方电力总公司](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054)，每kWh为{{vnd:1901}}到{{vnd:3844}}（不含增值税），分五档计价，自2026年11月1日起执行。按我们的计算，一个月用电500 kWh，不含增值税为{{vnd:1343400}}。自2027年1月1日起，电费增值税从8%恢复为10%（[Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm)），因此含增值税为{{vnd:1477740}}。",
   "**Water and internet:** ask for a recent bill for each and whose name the account is in.": "**水费和网费：**请对方各提供一张近期账单，并问清账户登记在谁名下。",
   "Should you pay the landlord's tax?": "房东的税该由您来付吗？",
   "Only if you agreed to it, and first ask whether any is due. Under Decree 141/2026/ND-CP, an individual whose rental income totals {{vnd:1000000000}} a year or less owes no VAT or personal income tax on it, though they must still declare it, [Nhân Dân reported in June 2026](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html).": "只有您同意过才需要付，而且要先问清是否真有应缴的税。据[Nhân Dân 2026年6月报道](https://nhandan.vn/doanh-thu-cho-thue-bat-dong-san-duoi-1-ty-dongnam-van-phai-ke-khai-post968810.html)，根据第141/2026/ND-CP号法令，个人全年租金收入合计不超过{{vnd:1000000000}}的，无需为此缴纳增值税或个人所得税，但仍须申报。",

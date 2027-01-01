@@ -7,7 +7,7 @@
   "intro": "Những lỗi tốn kém nhất khi chuyển nhà ở TP HCM là báo trả nhà ít hơn 30 ngày, đặt xe tải cho khung giờ có thể không được vào nội thành, và bỏ qua việc đăng ký chuyển đến ở cả hai tòa nhà. Xe app giới hạn mỗi kiện 50 kg. Điều hòa, internet và địa chỉ phường mới cũng dễ sai. Từ ngày 1 tháng 7 năm 2025, thành phố dùng tên phường thay cho quận, nên hãy cho đơn vị chuyển nhà cả tên phường mới lẫn tên quận cũ.",
   "keyPoints": [
     "Điều 172 Luật Nhà ở 2023 yêu cầu **ít nhất 30 ngày báo trước bằng văn bản** để chấm dứt hợp đồng thuê sớm, trừ khi hợp đồng quy định thời hạn khác.",
-    "Giờ xe tải trong nội thành vẫn theo Quyết định 23/2018, sửa đổi năm 2019. Một dự thảo đưa tin ngày 25 tháng 8 năm 2026 sẽ cấm xe tải trên 1 tấn hoạt động từ **6:00 đến 22:00**. Đến ngày 7 tháng 12 năm 2026, dự thảo này chưa được xác nhận có hiệu lực.",
+    "Giờ xe tải trong nội thành vẫn theo Quyết định 23/2018, sửa đổi năm 2019. Một dự thảo đưa tin ngày 25 tháng 8 năm 2026 sẽ cấm xe tải trên 1 tấn hoạt động từ **6:00 đến 22:00**. Đến ngày 1 tháng 1 năm 2027, dự thảo này chưa được xác nhận có hiệu lực.",
     "GrabExpress Truck/Van giới hạn mỗi kiện **50 kg** và toàn bộ hàng trong kích thước 2 x 1,5 x 1,5 m với gói 1.000 kg. Tủ lạnh nặng hoặc tủ quần áo lớn có thể vượt các giới hạn này.",
     "Đăng ký chuyển đi với ban quản lý ở **cả hai** tòa nhà, và đặt trước thang máy dịch vụ cùng khung giờ nhân viên chuyển nhà được làm việc.",
     "Điều hòa có trong biên bản kiểm kê của hợp đồng thuê thuộc về chủ nhà. Nếu máy là của bạn, tháo và lắp lại là một công việc riêng với chi phí riêng.",
@@ -80,7 +80,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Bạn cần báo ít nhất 30 ngày bằng văn bản, trừ khi hợp đồng quy định khác. Điều 172 Luật Nhà ở 2023 của Việt Nam (Luật 27/2023/QH15) đặt thời hạn này cho bên chấm dứt hợp đồng thuê sớm, và hợp đồng có thể quy định thời hạn khác. [Tóm tắt của LuatVietnam về các quy định chấm dứt](https://luatvietnam.vn/dat-dai-nha-o/cham-dut-hop-dong-thue-nha-567-25888-article.html) có trích dẫn điều luật này."
+          "text": "Bạn cần báo ít nhất 30 ngày bằng văn bản, trừ khi hợp đồng quy định khác. Điều 172 Luật Nhà ở 2023 của Việt Nam (Luật 27/2023/QH15) đặt thời hạn này cho bên chấm dứt hợp đồng thuê sớm, và hợp đồng có thể quy định thời hạn khác. [Tóm tắt của LuatVietnam về các quy định chấm dứt](https://luatvietnam.vn/dat-dai-nha-o/cham-dut-hop-dong-thue-nha-567-25888-article.html) có trích dẫn điều luật này. [Luật Nhà ở mới](https://hethongphapluat.com/luat-nha-o-2026.html) số 56/2026/QH16 có hiệu lực từ ngày 1/7/2027. Điều 122 giao Chính phủ quy định khi nào một bên được đơn phương chấm dứt hợp đồng thuê, nên nếu hợp đồng của bạn kéo dài qua ngày đó, hãy ghi rõ thời hạn báo trước và điều khoản chấm dứt sớm."
         },
         {
           "type": "p",
@@ -100,11 +100,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Không phải lúc nào cũng được. Câu trả lời phụ thuộc vào tải trọng xe và giờ trong ngày. TP HCM hạn chế xe tải ở khu nội thành theo giờ theo Quyết định 23/2018/QĐ-UBND, được sửa đổi bởi Quyết định 23/2019. Theo [Nhân Dân, đưa tin từ Sở Xây dựng thành phố ngày 26 tháng 3 năm 2026](https://nhandan.vn/thanh-pho-ho-chi-minh-khong-cam-xe-ban-tai-xe-van-duoi-950kg-vao-noi-do-post951118.html), xe chở dưới 950 kg không thuộc diện hạn chế đó. Tài xế vẫn phải tuân thủ biển cấm xe tải trên từng tuyến đường."
+          "text": "Không phải lúc nào cũng được. Câu trả lời phụ thuộc vào tải trọng xe và giờ trong ngày. TP HCM hạn chế xe tải ở khu nội thành theo giờ theo Quyết định 23/2018/QĐ-UBND, được sửa đổi bởi Quyết định 23/2019. Theo [Nhân Dân, đưa tin từ Sở Xây dựng thành phố ngày 26 tháng 3 năm 2026](https://nhandan.vn/thanh-pho-ho-chi-minh-khong-cam-xe-ban-tai-xe-van-duoi-950kg-vao-noi-do-post951118.html), xe chở dưới 950 kg không thuộc diện hạn chế đó. Tài xế vẫn phải tuân thủ biển cấm xe tải trên từng tuyến đường. Theo [Quyết định 23/2018](https://english.luatvietnam.vn/decision-no-23-2018-qd-ubnd-dated-july-19-2018-of-the-peoples-committee-of-ho-chi-minh-city-on-the-restriction-of-cargo-vehicles-and-trucks-and-gra-169430-doc2.html) đã sửa đổi, xe tải đến 2,5 tấn không được vào từ 6:00 đến 9:00 và từ 16:00 đến 20:00, còn xe nặng hơn không được vào từ 6:00 đến 22:00."
         },
         {
           "type": "p",
-          "text": "Một quy định thay thế đang được soạn thảo. Theo [Tuổi Trẻ ngày 25 tháng 8 năm 2026](https://tuoitre.vn/tphcm-de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-den-22h-100260825165139228.htm), Sở Xây dựng đề xuất thành phố ban hành quy định này trong tháng 9 năm 2026. Chúng tôi chưa thấy quy định này được ban hành khi kiểm tra ngày 7 tháng 12 năm 2026."
+          "text": "Một quy định thay thế đang được soạn thảo. Theo [Tuổi Trẻ ngày 25 tháng 8 năm 2026](https://tuoitre.vn/tphcm-de-xuat-cam-xe-tai-tren-1-tan-vao-noi-thanh-tu-6h-den-22h-100260825165139228.htm), Sở Xây dựng đề xuất thành phố ban hành quy định này trong tháng 9 năm 2026. Trong các bài báo đọc ngày 1 tháng 1 năm 2027, chúng tôi chưa thấy bài nào cho biết quy định đã được ký, nên khung giờ hiện hành vẫn áp dụng khi bước sang năm 2027."
         },
         {
           "type": "table",
@@ -112,7 +112,7 @@
           "headers": [
             "Phương tiện",
             "Đang có hiệu lực (Quyết định 23/2018, sửa đổi 2019)",
-            "Dự thảo (chưa xác nhận có hiệu lực ngày 7 tháng 12 năm 2026)"
+            "Dự thảo (chưa xác nhận có hiệu lực ngày 1 tháng 1 năm 2027)"
           ],
           "rows": [
             [
@@ -196,7 +196,7 @@
         },
         {
           "type": "p",
-          "text": "Saigon Moving là công ty chuyển nhà có trụ sở ở Bình Thạnh và là đối tác chính thức của eno.vn. Ngày 7 tháng 12 năm 2026, [trang của Saigon Moving trên eno.vn](/saigonmoving) niêm yết dịch vụ chuyển nhà trọn gói ở TP HCM với giá {{vnd:1250000}}. Giá thay đổi theo từng lần chuyển. Trước khi đặt, hãy hỏi gói bao gồm những gì: quãng đường, số người bốc xếp, cầu thang hoặc số tầng, và việc tháo điều hòa. Các đơn vị khác quảng cáo trong [dịch vụ trên eno.vn](/c/services)."
+          "text": "Saigon Moving là công ty chuyển nhà có trụ sở ở Bình Thạnh và là đối tác chính thức của eno.vn. Ngày 1 tháng 1 năm 2027, [trang của Saigon Moving trên eno.vn](/saigonmoving) niêm yết dịch vụ chuyển nhà trọn gói ở TP HCM với giá {{vnd:1250000}}. Theo tin đăng, đó là giá của lần chuyển nhỏ nhất, bằng xe 800 kg trong 10 km đầu, có bốc xếp. Giá thay đổi theo từng lần chuyển. Trước khi đặt, hãy hỏi gói bao gồm những gì: quãng đường, số người bốc xếp, cầu thang hoặc số tầng, và việc tháo điều hòa. Các đơn vị khác quảng cáo trong [dịch vụ trên eno.vn](/c/services)."
         },
         {
           "type": "h3",
@@ -424,11 +424,11 @@
   "faqs": [
     {
       "q": "Có lệnh cấm xe tải khi chuyển nhà ở TP HCM không?",
-      "a": "TP HCM hạn chế xe tải ở khu nội thành theo giờ theo Quyết định 23/2018 của Ủy ban Nhân dân Thành phố, được sửa đổi năm 2019. Một dự thảo được Tuổi Trẻ đưa tin ngày 25 tháng 8 năm 2026 sẽ đưa xe tải trên 1 tấn ra khỏi khu vực hạn chế từ 6:00 đến 22:00 hằng ngày. Dự thảo đó chưa được xác nhận ban hành khi hướng dẫn này được kiểm tra ngày 7 tháng 12 năm 2026. Hãy hỏi đơn vị chuyển nhà về giờ và tuyến đường áp dụng cho xe của họ."
+      "a": "TP HCM hạn chế xe tải ở khu nội thành theo giờ theo Quyết định 23/2018 của Ủy ban Nhân dân Thành phố, được sửa đổi năm 2019. Một dự thảo được Tuổi Trẻ đưa tin ngày 25 tháng 8 năm 2026 sẽ đưa xe tải trên 1 tấn ra khỏi khu vực hạn chế từ 6:00 đến 22:00 hằng ngày. Dự thảo đó chưa được xác nhận ban hành khi hướng dẫn này được kiểm tra ngày 1 tháng 1 năm 2027. Hãy hỏi đơn vị chuyển nhà về giờ và tuyến đường áp dụng cho xe của họ."
     },
     {
       "q": "Saigon Moving là gì?",
-      "a": "Saigon Moving là công ty chuyển nhà có trụ sở ở Bình Thạnh và là đối tác chính thức của eno.vn. Trang niêm yết trên eno.vn của họ cung cấp dịch vụ chuyển nhà trọn gói ở TP HCM. Giá hiển thị ở đó được kiểm tra ngày 7 tháng 12 năm 2026 (xem các chi phí ở trên). Trang niêm yết không nói gói bao gồm những gì. Trước khi đặt, hãy hỏi Saigon Moving về quãng đường, số người bốc xếp, số tầng và việc tháo điều hòa."
+      "a": "Saigon Moving là công ty chuyển nhà có trụ sở ở Bình Thạnh và là đối tác chính thức của eno.vn. Trang niêm yết trên eno.vn của họ cung cấp dịch vụ chuyển nhà trọn gói ở TP HCM. Giá hiển thị ở đó được kiểm tra ngày 1 tháng 1 năm 2027 (xem các chi phí ở trên). Đó là giá của lần chuyển nhỏ nhất, bằng xe 800 kg trong 10 km đầu, có bốc xếp. Trước khi đặt, hãy hỏi Saigon Moving về quãng đường, số người bốc xếp, số tầng và việc tháo điều hòa."
     },
     {
       "q": "Tôi có thể dùng Grab để chuyển nhà ở TP HCM không?",
@@ -486,6 +486,16 @@
       "title": "Bảng giá di dời máy lạnh",
       "publisher": "Thegioididong",
       "url": "https://www.thegioididong.com/hoi-dap/bang-gia-di-doi-may-lanh-1603390"
+    },
+    {
+      "title": "Luật Nhà ở số 56/2026/QH16",
+      "publisher": "Hệ Thống Pháp Luật",
+      "url": "https://hethongphapluat.com/luat-nha-o-2026.html"
+    },
+    {
+      "title": "Decision 23/2018/QD-UBND on the restriction of cargo vehicles and trucks in Ho Chi Minh City",
+      "publisher": "LuatVietnam",
+      "url": "https://english.luatvietnam.vn/decision-no-23-2018-qd-ubnd-dated-july-19-2018-of-the-peoples-committee-of-ho-chi-minh-city-on-the-restriction-of-cargo-vehicles-and-trucks-and-gra-169430-doc2.html"
     }
   ],
   "related": [
@@ -494,7 +504,7 @@
     "leaving-vietnam-checklist-for-teachers",
     "cost-of-living-in-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-08",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "5c92cb49b5d4730fbeb387ac5672c28a48099cda326d6f56c125df63216bd0ce",

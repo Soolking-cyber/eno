@@ -6,7 +6,7 @@
   "eyebrow": "Ô tô và tài xế",
   "intro": "Thuê xe tự lái Hà Nội là thuê ô tô để tự cầm lái, đặt qua ứng dụng như Mioto, 8Car, Sigo hoặc tại garage địa phương, thường tính theo ngày 24 giờ. Bạn cần bằng lái hợp lệ tại Việt Nam, giấy tờ tùy thân và tiền cọc hoặc tài sản thế chấp. VinFast VF 3 thuộc nhóm xe rẻ nhất được niêm yết (xem chi phí bên dưới). Chỉ có bằng lái nước ngoài là chưa đủ: theo Thông tư 108/2026/TT-BCA, bạn phải đổi sang bằng lái Việt Nam, trừ khi thuộc diện áp dụng điều ước mà Việt Nam đã tham gia.",
   "keyPoints": [
-    "Giá thuê theo ngày khác nhau tùy mẫu xe và tùy chủ xe. Vào tháng 12 năm 2026, 8Car niêm yết một chiếc **VinFast VF 3** đời 2026 ở Ba Đình với giá {{vnd:450000}} một ngày ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)) và một chiếc VF 3 đời 2025 ở Từ Liêm với giá {{vnd:500000}} một ngày ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308)).",
+    "Giá thuê theo ngày khác nhau tùy mẫu xe và tùy chủ xe. Ngày 1 tháng 1 năm 2027, 8Car niêm yết một chiếc **VinFast VF 3** đời 2026 ở Ba Đình với giá {{vnd:450000}} một ngày ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)) và một chiếc VF 3 đời 2025 ở Từ Liêm với giá {{vnd:500000}} một ngày ([8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308)).",
     "Tiền xăng hoặc tiền sạc gần như không bao giờ được tính sẵn. Bạn trả xe với mức pin hoặc mức xăng như lúc nhận, nếu không thì phải bù phần chênh lệch cho chủ xe.",
     "Hãy chuẩn bị tiền cọc hoặc tài sản thế chấp. Một chủ xe trên 8Car yêu cầu {{vnd:15000000}} hoặc một xe máy có giá trị tương đương. Các garage địa phương mà VinWonders dẫn ra yêu cầu {{vnd:30000000-50000000}}.",
     "Bằng lái quốc gia của người nước ngoài phải được đổi sang bằng lái Việt Nam ([Thông tư 108/2026/TT-BCA, Điều 18(7)](https://luatvietnam.vn/giao-thong/thong-tu-108-2026-tt-bca-quy-dinh-sat-hach-cap-giay-phep-lai-xe-va-giay-phep-lai-xe-quoc-te-438989-d1.html)). Việt Nam chỉ công nhận giấy phép lái xe quốc tế cấp theo Công ước Viên 1968.",
@@ -23,7 +23,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá thuê xe tự lái theo ngày ở Hà Nội, theo các tin đăng và bài viết nêu tên (xem ngày 20 tháng Mười Hai năm 2026)",
+          "caption": "Giá thuê xe tự lái theo ngày ở Hà Nội, theo các tin đăng và bài viết nêu tên (xem ngày 20 tháng Mười Hai năm 2026; tin trên 8Car xem lại ngày 1 tháng 1 năm 2027)",
           "headers": [
             "Xe",
             "Giá niêm yết",
@@ -35,13 +35,13 @@
               "VinFast VF 3 (2026, xe điện, 4 chỗ), Ba Đình",
               "{{vnd:450000}}/ngày; {{vnd:250000}} cho 4 giờ",
               "[Tin đăng trên 8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-329)",
-              "Tin đang đăng, tháng Mười Hai năm 2026"
+              "Tin đang đăng, tháng Một năm 2027"
             ],
             [
               "VinFast VF 3 (2025), Từ Liêm",
               "{{vnd:500000}}/ngày; thuê tháng từ {{vnd:9500000}}",
               "[Tin đăng trên 8Car](https://8car.vn/thue-xe-tu-lai/ha-noi/vinfast-vf3-308)",
-              "Tin đang đăng, tháng Mười Hai năm 2026"
+              "Tin đang đăng, tháng Một năm 2027"
             ],
             [
               "VinFast VF 5",
@@ -69,7 +69,7 @@
         },
         {
           "type": "p",
-          "text": "Vào dịp Tết và các ngày lễ thì có: giá ngày lễ được tính riêng, khác với giá thường. Vào cuối tuần thì tùy chủ xe. Bảng giá của các garage mà [VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/) dẫn ra có ghi rõ là không áp dụng vào ngày lễ hay dịp Tết. Một trong các bảng giá theo ngày của trang này còn ghi phụ phí cuối tuần {{vnd:100000}}, kèm cách tính theo giờ cho mỗi xe, vì vậy hãy hỏi chủ xe xem khoản này được tính thế nào. Hai tin cho thuê VF 3 trên 8Car trong bảng ở trên không nhắc đến giá cuối tuần hay ngày lễ. Hãy đặt xe sớm cho [kỳ nghỉ Tết](/huong-dan/ngay-nghi-le-viet-nam-2027-tet) và yêu cầu ghi rõ giá ngày lễ hoặc cuối tuần bằng văn bản."
+          "text": "Vào dịp Tết và các ngày lễ thì có: giá ngày lễ được tính riêng, khác với giá thường. Vào cuối tuần thì tùy chủ xe. Bảng giá của các garage mà [VinWonders](https://vinwonders.com/vi/wonderpedia/news/thue-xe-tu-lai-ha-noi/) dẫn ra có ghi rõ là không áp dụng vào ngày lễ hay dịp Tết. Một trong các bảng giá theo ngày của trang này còn ghi phụ phí cuối tuần {{vnd:100000}}, kèm cách tính theo giờ cho mỗi xe, vì vậy hãy hỏi chủ xe xem khoản này được tính thế nào. Hai tin cho thuê VF 3 trên 8Car trong bảng ở trên không nhắc đến giá cuối tuần hay ngày lễ. Tết 2027 bắt đầu vào thứ Bảy ngày 6 tháng 2, công chức, viên chức nghỉ từ ngày 4 đến ngày 10 tháng 2 ([Báo Chính phủ](https://baochinhphu.vn/nghi-tet-am-lich-2027-keo-dai-7-ngay-nghi-quoc-khanh-4-ngay-102261010095648278.htm)). Hãy đặt xe sớm cho [kỳ nghỉ Tết](/huong-dan/ngay-nghi-le-viet-nam-2027-tet) và yêu cầu ghi rõ giá ngày lễ hoặc cuối tuần bằng văn bản."
         },
         {
           "type": "h3",
@@ -165,7 +165,7 @@
         },
         {
           "type": "p",
-          "text": "Từ tháng Bảy năm 2025, địa chỉ chính thức ở Hà Nội dùng tên phường mới. Các tin đăng vẫn dùng tên quận cũ như Ba Đình, Từ Liêm và Hà Đông."
+          "text": "Từ tháng Bảy năm 2025, địa chỉ chính thức ở Hà Nội dùng tên phường mới. Các tin đăng vẫn dùng tên quận cũ như Ba Đình, Từ Liêm và Hà Đông. Từ ngày 1 tháng 1 năm 2027, vùng phát thải thấp bao gồm một phần phường Hoàn Kiếm và phường Cửa Nam. Ô tô chưa đạt khí thải mức 4 không được vào vùng này. Tại khu lõi phố đi bộ và chợ đêm quanh hồ Hoàn Kiếm, ô tô còn bị cấm từ 19:00 đến 24:00 các ngày thứ Sáu, thứ Bảy và Chủ nhật ([An ninh Thủ đô](https://anninhthudo.vn/tu-1-1-2027-cam-xe-may-cong-nghe-chay-xang-va-xe-tai-tu-35-tan-diesel-vao-vung-phat-thai-thap-post682163.antd)). Hãy hỏi chủ xe xem xe có được vào không trước khi lái đến đó."
         }
       ]
     },
@@ -365,12 +365,22 @@
       "title": "Thuê xe tự lái trên MoMo cùng Mioto",
       "publisher": "MoMo",
       "url": "https://momo.vn/thue-xe-tu-lai"
+    },
+    {
+      "title": "Nghỉ Tết Âm lịch 2027 kéo dài 7 ngày, nghỉ Quốc khánh 4 ngày",
+      "publisher": "Báo Chính phủ",
+      "url": "https://baochinhphu.vn/nghi-tet-am-lich-2027-keo-dai-7-ngay-nghi-quoc-khanh-4-ngay-102261010095648278.htm"
+    },
+    {
+      "title": "Từ 1-1-2027: Cấm xe máy công nghệ chạy xăng và xe tải từ 3,5 tấn diesel vào Vùng phát thải thấp",
+      "publisher": "An ninh Thủ đô",
+      "url": "https://anninhthudo.vn/tu-1-1-2027-cam-xe-may-cong-nghe-chay-xang-va-xe-tai-tu-35-tan-diesel-vao-vung-phat-thai-thap-post682163.antd"
     }
   ],
   "related": [
     "motorbike-licence-in-vietnam-for-foreigners"
   ],
-  "lastChecked": "2026-12-21",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "3fbd79704dabe424e8a3c411af00f893bdd5b4f55ac8249335eeca157c470d15",

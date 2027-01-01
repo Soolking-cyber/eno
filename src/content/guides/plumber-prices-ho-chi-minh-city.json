@@ -1,6 +1,6 @@
 {
   "slug": "plumber-prices-ho-chi-minh-city",
-  "title": "Plumber prices in Ho Chi Minh City: common jobs (2026)",
+  "title": "Plumber prices in Ho Chi Minh City: common jobs (2027)",
   "description": "Labour prices four Ho Chi Minh City firms publish for drains, leaks, taps, toilets, heaters and pumps, plus the extras to expect and who pays in a rental.",
   "h1": "Plumber prices in Ho Chi Minh City: what common jobs cost and what to agree before work starts",
   "eyebrow": "Home repairs",
@@ -22,7 +22,7 @@
         },
         {
           "type": "table",
-          "caption": "Published prices per job, read on 26 December 2026. Sources: [Thợ Việt](https://thoviet.com.vn/bang-gia-dich-vu-tho-viet), [1Fix](https://1fix.vn/bang-gia-sua-dien-nuoc), [Hưng Thịnh](https://diennuochungthinh.com/tho-sua-ong-nuoc-tai-nha/), [Thanh Phong](https://suachuanhathanhphong.com/tho-sua-ong-nuoc/). The order is not a ranking.",
+          "caption": "Published prices per job, read on 1 January 2027 (Hưng Thịnh on 26 December 2026). Sources: [Thợ Việt](https://thoviet.com.vn/bang-gia-dich-vu-tho-viet), [1Fix](https://1fix.vn/bang-gia-sua-dien-nuoc), [Hưng Thịnh](https://diennuochungthinh.com/tho-sua-ong-nuoc-tai-nha/), [Thanh Phong](https://suachuanhathanhphong.com/tho-sua-ong-nuoc/). The order is not a ranking.",
           "headers": [
             "Job",
             "Thợ Việt (list for December 2026)",
@@ -98,7 +98,7 @@
         },
         {
           "type": "p",
-          "text": "The columns are not a perfect match. 1Fix reports what completed jobs cost, while the others publish reference prices. Thanh Phong does not separate parts from labour, which may explain some of its higher figures."
+          "text": "The columns are not a perfect match. 1Fix reports what completed jobs cost, while the others publish reference prices. Thanh Phong does not separate parts from labour, which may explain some of its higher figures. On 1 January 2027, Hưng Thịnh's page address led to a new page that no longer lists most of these prices, so confirm its column by phone."
         },
         {
           "type": "h3",
@@ -185,7 +185,7 @@
         },
         {
           "type": "p",
-          "text": "Of the firms compared here, only 1Fix publishes these supplements. These are the amounts on [its price page](https://1fix.vn/bang-gia-sua-dien-nuoc), updated on 26 December 2026:"
+          "text": "Of the firms compared here, only 1Fix publishes these supplements. These are the amounts on [its price page](https://1fix.vn/bang-gia-sua-dien-nuoc), updated on 31 December 2026:"
         },
         {
           "type": "ul",
@@ -198,7 +198,7 @@
         },
         {
           "type": "p",
-          "text": "The same page says unexpected extras averaged about {{vnd:550000-650000}} on the orders that had them. Decayed pipe found behind a wall is one of its examples."
+          "text": "The same page says unexpected extras averaged about {{vnd:550000-650000}} on the orders that had them. Decayed pipe found behind a wall is one of its examples. Ask about tax too: [1Fix's plumbing page](https://1fix.vn/dich-vu-sua-ong-nuoc-tai-nha) says its prices exclude VAT and materials, and VAT returned to 10% on 1 January 2027, [when the temporary 8% rate ended](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html)."
         }
       ]
     },
@@ -358,7 +358,7 @@
   "faqs": [
     {
       "q": "Can a plumber in Ho Chi Minh City give me a VAT invoice?",
-      "a": "Some firms can, but ask before the work starts. Gọi Thợ 24/7 says it issues a VAT invoice on request, and Thợ Việt says the same on its water heater page. 1Fix says the prices on its plumbing page do not include VAT, so ask whether the total you were quoted is before or after tax."
+      "a": "Some firms can, but ask before the work starts. Gọi Thợ 24/7 says it issues a VAT invoice on request, and Thợ Việt says the same on its water heater page. 1Fix says the prices on its plumbing page do not include VAT, so ask whether the total you were quoted is before or after tax. The temporary VAT cut to 8% ended on 1 January 2027, and the standard rate is 10% again."
     }
   ],
   "sources": [
@@ -456,6 +456,11 @@
       "title": "Drain unblocking prices 2026 and low-price traps",
       "publisher": "Alo Thông Tắc",
       "url": "https://alothongtac.com/gia-thong-cong-nghet/"
+    },
+    {
+      "title": "From 1 January 2027 the 2% VAT cut ends (letter 21279/BTC-CST)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
     }
   ],
   "related": [
@@ -463,7 +468,7 @@
     "where-to-live-in-ho-chi-minh-city-as-a-teacher",
     "cost-of-living-in-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "19218edf360007e95462e0f4658d9290cbdccaafaaed0dbd4fadd6836ed6491c",

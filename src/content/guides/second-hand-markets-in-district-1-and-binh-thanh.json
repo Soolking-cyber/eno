@@ -130,7 +130,7 @@
         },
         {
           "type": "p",
-          "text": "Ba Chieu is a full neighbourhood market, not only a used-goods market. In July 2025, Phap Luat TP.HCM reported that it was built in 1942 and has 8 sections, nearly 800 traders and more than 40 kinds of goods, from fresh food and fabric to used goods. Since July 2025 it has been in Gia Dinh ward, which was formed from the old Binh Thanh wards 1, 2, 7 and 17."
+          "text": "Ba Chieu is a full neighbourhood market, not only a used-goods market. In July 2025, Phap Luat TP.HCM reported that it was built in 1942 and has 8 sections, nearly 800 traders and more than 40 kinds of goods, from fresh food and fabric to used goods. Since July 2025 it has been in Gia Dinh ward, which was formed from the old Binh Thanh wards 1, 2, 7 and 17. Expect shut stalls: 349 of its 1,369 stalls had stopped trading by September 2026, according to [Tuổi Trẻ](https://tuoitre.vn/cho-ba-chieu-khoang-1-4-sap-ngung-kinh-doanh-ban-quan-ly-cho-len-ke-hoach-thay-doi-100260913172117204.htm), and [Dân trí](https://dantri.com.vn/kinh-doanh/tro-lai-loat-cho-e-khach-o-tphcm-can-tet-sap-dong-khach-den-nhung-it-mua-20261225003823775.htm) reported in late December 2026 that few had reopened. Neither report says how the second-hand clothing stalls are doing."
         },
         {
           "type": "h3",
@@ -302,6 +302,16 @@
       "url": "https://tuoitre.vn/plo/phuong-gia-dinh-voi-dau-an-ky-uc-tu-lang-co-cho-xua-post861038.html"
     },
     {
+      "title": "Chợ Bà Chiểu: Khoảng 1/4 sạp ngừng kinh doanh, ban quản lý chợ lên kế hoạch thay đổi",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/cho-ba-chieu-khoang-1-4-sap-ngung-kinh-doanh-ban-quan-ly-cho-len-ke-hoach-thay-doi-100260913172117204.htm"
+    },
+    {
+      "title": "Trở lại loạt chợ ế khách ở TPHCM cận Tết: Sạp đóng, khách đến nhưng ít mua",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/kinh-doanh/tro-lai-loat-cho-e-khach-o-tphcm-can-tet-sap-dong-khach-den-nhung-it-mua-20261225003823775.htm"
+    },
+    {
       "title": "Chợ đồ si Sài Gòn",
       "publisher": "Xanh SM",
       "url": "https://www.greensm.com/vn-vi/news/cho-do-si-sai-gon"
@@ -337,7 +347,7 @@
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "8db57d902e06fea5415d68f960991a45a770f5a850ee6560d364d17db6682e87",

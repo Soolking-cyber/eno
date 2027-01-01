@@ -1,5 +1,5 @@
 {
- "source": "b63f3a661cf9118e",
+ "source": "0700e073d754f0c6",
  "strings": {
   "Self-drive car rental in Vietnam: car classes and licences": "ベトナムのレンタカー：自分で運転する車のクラスと必要な免許",
   "Seats, luggage, rental models and the licence each needs, from small hatchback to 16-seat van, with the 18-seat catch and what foreign drivers must carry.": "小型ハッチバックから16人乗りバンまで、クラス別の座席数、荷物の量、レンタル車種、必要な免許を紹介。18人乗りの落とし穴と、外国人ドライバーが携帯すべきものも解説します。",
@@ -79,7 +79,7 @@
   "A shop handing you the keys does not make your licence valid. If yours does not qualify, hire a car with a driver, who then needs the right licence instead of you.": "店が鍵を渡してくれたからといって、免許が有効になるわけではありません。自分の免許が条件を満たさない場合は、運転手付きの車を借りましょう。その場合、適切な免許が必要なのはあなたではなく運転手です。",
   "What does it cost to rent a car in Vietnam by class?": "ベトナムのレンタカー料金はクラス別にいくら？",
   "In Ho Chi Minh City, the smallest hatchbacks start around {{vnd:700000}} a day, and common 7-seaters cost around {{vnd:1000000}}. These are advertised prices and rise around weekends, holidays and Tet.": "Ho Chi Minh Cityでは、最も小さいハッチバックが1日{{vnd:700000}}前後から、一般的な7人乗りが{{vnd:1000000}}前後です。これらは広告に掲載された料金で、週末、祝日、テトの前後には上がります。",
-  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026.": "Ho Chi Minh Cityの1日の広告料金（運転手なし）。左の料金列：[Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43)の2026年12月付の表。右：2026年12月26日の[eno.vnのレンタカーページ](/car-rental-ho-chi-minh-city)と[Quê Hương Groupのeno.vnページ](/quehuong)の掲載車。",
+  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026. From 4 January 2027, Muaban.net lists property only ([notice](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).": "Ho Chi Minh Cityの1日の広告料金（運転手なし）。左の料金列：[Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43)の2026年12月付の表。右：2026年12月26日の[eno.vnのレンタカーページ](/car-rental-ho-chi-minh-city)と[Quê Hương Groupのeno.vnページ](/quehuong)の掲載車。2027年1月4日以降、Muaban.netは不動産のみを掲載します（[お知らせ](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)）。",
   "Muaban.net": "Muaban.net",
   "eno.vn listings": "eno.vnの掲載",
   "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)": "{{vnd:700000}}（Hyundai i10）、{{vnd:800000}}（Kia Morning）",

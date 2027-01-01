@@ -1,5 +1,5 @@
 {
- "source": "b63f3a661cf9118e",
+ "source": "0700e073d754f0c6",
  "strings": {
   "Self-drive car rental in Vietnam: car classes and licences": "استئجار سيارة بدون سائق في فيتنام: الفئات والرخص",
   "Seats, luggage, rental models and the licence each needs, from small hatchback to 16-seat van, with the 18-seat catch and what foreign drivers must carry.": "المقاعد والأمتعة والطرازات والرخصة اللازمة لكل فئة، من الهاتشباك الصغيرة إلى فان 16 مقعدًا، مع استثناء الـ18 مقعدًا وما يجب أن يحمله السائق الأجنبي.",
@@ -79,7 +79,7 @@
   "A shop handing you the keys does not make your licence valid. If yours does not qualify, hire a car with a driver, who then needs the right licence instead of you.": "تسليم مكتب التأجير المفاتيح لك لا يجعل رخصتك صالحة. وإذا لم تكن رخصتك مستوفية للشروط، فاستأجر سيارة مع سائق، وعندها يكون هو المطالَب بحمل الرخصة المناسبة بدلًا منك.",
   "What does it cost to rent a car in Vietnam by class?": "كم تبلغ تكلفة استئجار سيارة في فيتنام بحسب الفئة؟",
   "In Ho Chi Minh City, the smallest hatchbacks start around {{vnd:700000}} a day, and common 7-seaters cost around {{vnd:1000000}}. These are advertised prices and rise around weekends, holidays and Tet.": "في مدينة هو تشي منه، تبدأ أسعار أصغر سيارات الهاتشباك من نحو {{vnd:700000}} في اليوم، وتبلغ تكلفة سيارات 7 مقاعد الشائعة نحو {{vnd:1000000}}. هذه أسعار معلنة، وهي ترتفع في عطلات نهاية الأسبوع والأعياد ورأس السنة القمرية (Tet).",
-  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026.": "أسعار يومية معلنة دون سائق في هو تشي منه، ديسمبر 2026: جدول [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43)، ثم [صفحة eno.vn للتأجير](/car-rental-ho-chi-minh-city) و[صفحة Quê Hương Group على eno.vn](/quehuong) في 26 ديسمبر 2026.",
+  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026. From 4 January 2027, Muaban.net lists property only ([notice](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).": "أسعار يومية معلنة دون سائق في هو تشي منه، ديسمبر 2026: جدول [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43)، ثم [صفحة eno.vn للتأجير](/car-rental-ho-chi-minh-city) و[صفحة Quê Hương Group على eno.vn](/quehuong) في 26 ديسمبر 2026. اعتبارًا من 4 يناير 2027، يقتصر ما يعرضه Muaban.net على العقارات فقط ([الإشعار](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).",
   "Muaban.net": "Muaban.net",
   "eno.vn listings": "إعلانات eno.vn",
   "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)": "{{vnd:700000}} (Hyundai i10)، {{vnd:800000}} (Kia Morning)",

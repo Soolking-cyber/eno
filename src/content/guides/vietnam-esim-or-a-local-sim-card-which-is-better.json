@@ -1,12 +1,12 @@
 {
   "slug": "vietnam-esim-or-a-local-sim-card-which-is-better",
   "title": "Best eSIM for Vietnam: travel eSIM or a local SIM card?",
-  "description": "Travel eSIM or local SIM in Vietnam: December 2026 prices from Nomad, Airalo and Holafly against Viettel and MobiFone, with networks, data caps and ID checks.",
+  "description": "Travel eSIM or local SIM in Vietnam: January 2027 prices from Nomad, Airalo and Holafly against Viettel and MobiFone, with networks, data caps and ID checks.",
   "h1": "Vietnam eSIM or a local SIM card: which is better for your trip?",
   "eyebrow": "Phone and data",
-  "intro": "The best eSIM for Vietnam on a short trip is a small travel data plan (3 GB for 30 days is US$6, says Nomad, December 2026); for a month or more, a local line is better. A local line gives you far more data and a Vietnamese number, but you must register it with your passport and a face check. Viettel and MobiFone also sell local lines as eSIMs, so you do not need a plastic card to get local prices.",
+  "intro": "The best eSIM for Vietnam on a short trip is a small travel data plan (3 GB for 30 days is US$6, says Nomad, January 2027); for a month or more, a local line is better. A local line gives you far more data and a Vietnamese number, but you must register it with your passport and a face check. Viettel and MobiFone also sell local lines as eSIMs, so you do not need a plastic card to get local prices.",
   "keyPoints": [
-    "**Short trip, light use:** a travel eSIM is the simpler choice. [Nomad](https://www.nomadesim.com/vietnam-esim) listed 3 GB for 30 days at US$6 on 25 December 2026.",
+    "**Short trip, light use:** a travel eSIM is the simpler choice. [Nomad](https://www.nomadesim.com/vietnam-esim) listed 3 GB for 30 days at US$6 on 1 January 2027.",
     "**A month, or heavy use:** a local line is the better choice. [Viettel's guide](https://shop.viettel.vn/tin-tuc/chi-tiet/viettel-esim-for-vietnam-daily-5gb-for-30-days-guide/16287392/), dated 20 November 2025, lists 5 GB a day for 30 days at {{vnd:150000}}, before the SIM price.",
     "**The catch with travel eSIMs:** Airalo, Holafly and Nomad all name VinaPhone or its parent VNPT as their network, while Viettel scores highest for coverage.",
     "**The catch with local lines:** if you move the SIM to another phone, outgoing calls and texts stop within 2 hours until you repeat the face check, under [Circular 08/2026/TT-BKHCN](https://luatvietnam.vn/dan-su/thong-tu-08-2026-tt-bkhcn-huong-dan-xac-thuc-thong-tin-thue-bao-di-dong-mat-dat-430575-d1.html).",
@@ -81,7 +81,7 @@
         },
         {
           "type": "table",
-          "caption": "Travel eSIMs for Vietnam. Nomad, Airalo unlimited and Holafly prices were read on the sellers' own pages on 25 December 2026. Airalo fixed-data and Saily prices come from a tracker dated 13 October 2026.",
+          "caption": "Travel eSIMs for Vietnam. Nomad, Airalo unlimited and Holafly prices were read on the sellers' own pages on 1 January 2027. Airalo fixed-data and Saily prices come from a tracker dated 13 October 2026.",
           "headers": [
             "Seller",
             "Fixed data",
@@ -233,7 +233,7 @@
         },
         {
           "type": "p",
-          "text": "This is where the choice of eSIM matters. [Airalo](https://www.airalo.com/vietnam-esim?currency=USD) lists VNPT, VinaPhone's parent company. [Holafly](https://esim.holafly.com/esim-vietnam/) lists only VinaPhone. [Nomad](https://www.nomadesim.com/vietnam-esim) names VinaPhone and says its eSIMs often offer more than one network. Three different brands can therefore put you on the same signal."
+          "text": "This is where the choice of eSIM matters. [Airalo](https://www.airalo.com/vietnam-esim?currency=USD) lists VNPT, VinaPhone's parent company. [Holafly](https://esim.holafly.com/esim-vietnam/) lists only VinaPhone. [Nomad](https://www.nomadesim.com/vietnam-esim) names Vietnamobile and VinaPhone, and says its eSIM often comes with more than one network. All three brands can therefore put you on the same signal."
         },
         {
           "type": "p",
@@ -373,7 +373,7 @@
     },
     {
       "q": "Is Airalo eSIM good for Vietnam?",
-      "a": "Airalo suits a short trip around the main cities. Its Vietnam plans use the VNPT (VinaPhone) network and do not include a Vietnamese phone number. Its unlimited 7-day plan cost US$22 on Airalo's site on 25 December 2026. For remote mountain areas, a Viettel line is the safer choice because Viettel has the highest coverage score."
+      "a": "Airalo suits a short trip around the main cities. Its Vietnam plans use the VNPT (VinaPhone) network and do not include a Vietnamese phone number. Its unlimited 7-day plan cost US$22 on Airalo's site on 1 January 2027. For remote mountain areas, a Viettel line is the safer choice because Viettel has the highest coverage score."
     },
     {
       "q": "Can I keep my home number while using a Vietnam eSIM?",
@@ -483,7 +483,7 @@
     "banking-and-sending-money-home-from-vietnam",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-25",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "458c1edc6cf957f27bdbc8d36d800c59e6cdabbcfbd90c36f1aa64c5f55f665c",

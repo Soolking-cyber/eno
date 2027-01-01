@@ -1,5 +1,5 @@
 {
- "source": "b63f3a661cf9118e",
+ "source": "0700e073d754f0c6",
  "strings": {
   "Self-drive car rental in Vietnam: car classes and licences": "越南自駕租車指南：車型級別與所需駕照",
   "Seats, luggage, rental models and the licence each needs, from small hatchback to 16-seat van, with the 18-seat catch and what foreign drivers must carry.": "從小型掀背車到16人座廂型車，一次看懂各級別的座位數、行李空間、常見出租車款與所需駕照，以及18人座的陷阱和外國駕駛人必須攜帶的證件。",
@@ -79,7 +79,7 @@
   "A shop handing you the keys does not make your licence valid. If yours does not qualify, hire a car with a driver, who then needs the right licence instead of you.": "店家願意把鑰匙交給你，不代表你的駕照就有效。如果你的駕照不符規定，請改租附司機的車，這時需要持有合格駕照的就是司機，而不是你。",
   "What does it cost to rent a car in Vietnam by class?": "在越南租各級別的車要多少錢？",
   "In Ho Chi Minh City, the smallest hatchbacks start around {{vnd:700000}} a day, and common 7-seaters cost around {{vnd:1000000}}. These are advertised prices and rise around weekends, holidays and Tet.": "在胡志明市，最小的掀背車每日約{{vnd:700000}}起，常見的7人座車約{{vnd:1000000}}。以上為廣告價格，週末、假日和越南農曆新年前後會上漲。",
-  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026.": "胡志明市自駕租車每日廣告價。第一個價格欄：[Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43)2026年12月價目表。第二欄：2026年12月26日[eno.vn租車頁面](/car-rental-ho-chi-minh-city)與[Quê Hương Group的eno.vn頁面](/quehuong)所列車輛。",
+  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026. From 4 January 2027, Muaban.net lists property only ([notice](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).": "胡志明市自駕租車每日廣告價。第一個價格欄：[Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43)2026年12月價目表。第二欄：2026年12月26日[eno.vn租車頁面](/car-rental-ho-chi-minh-city)與[Quê Hương Group的eno.vn頁面](/quehuong)所列車輛。自2027年1月4日起，Muaban.net僅刊登房地產資訊（[公告](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)）。",
   "Muaban.net": "Muaban.net",
   "eno.vn listings": "eno.vn刊登",
   "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)": "{{vnd:700000}}（Hyundai i10）、{{vnd:800000}}（Kia Morning）",

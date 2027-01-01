@@ -116,7 +116,7 @@
             },
             {
               "title": "Buyer pays the registration fee",
-              "text": "For a used motorbike, the registration fee (lệ phí trước bạ) is 1% of a taxable value that falls with age, according to [LuatVietnam](https://luatvietnam.vn/hanh-chinh/thu-tuc-sang-ten-xe-may-570-19682-article.html) (article of December 2024). The buyer pays it, not you."
+              "text": "For a used motorbike, the registration fee (lệ phí trước bạ) is 1% of a taxable value that falls with age, according to [LuatVietnam](https://luatvietnam.vn/hanh-chinh/thu-tuc-sang-ten-xe-may-570-19682-article.html) (article of December 2024). The buyer pays it, not you. From 15 August 2026 to 28 February 2027, a Vietnamese citizen buying a used motorbike can have it cut to zero by filing online, once a year and up to a cap. One condition is that your ownership details as seller are linked in the VNeID app, [LuatVietnam says](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html)."
             },
             {
               "title": "Buyer registers the bike",
@@ -208,7 +208,7 @@
         },
         {
           "type": "p",
-          "text": "Lower your price if the card is not in your name, if the plate is from another province, or if there are known faults. Buyers will check exactly these things, as the [guide to buying a used motorbike](/guides/buy-used-motorbike-vietnam) explains."
+          "text": "Lower your price if the card is not in your name, if the plate is from another province, or if there are known faults. Buyers will check exactly these things, as the [guide to buying a used motorbike](/guides/buy-used-motorbike-vietnam) explains. In Ho Chi Minh City, buyers also have the year of manufacture to weigh: emission inspection starts on 1 July 2027 and motorbikes must meet Level 2 from 1 January 2028, [VnExpress reports](https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html)."
         }
       ]
     },
@@ -223,7 +223,7 @@
         {
           "type": "ul",
           "items": [
-            "**Test rides:** ride along on the back, or photograph the buyer's ID and let them keep the card. Do not hold the buyer's ID card as security: the Law on Identification 2023 (Law 26/2023/QH15, Article 7) forbids unlawfully holding another person's ID card and taking one as a pledge. Pledging an ID card is fined {{vnd:4000000-6000000}} under Article 10 of Decree 144/2021, according to [PLO](https://tuoitre.vn/plo/cam-co-the-can-cuoc-co-the-bi-phat-tu-4-den-6-trieu-dong-post800234.html) (July 2024).",
+            "**Test rides:** ride along on the back, or photograph the buyer's ID and let them keep the card. Do not hold the buyer's ID card as security: the Law on Identification 2023 (Law 26/2023/QH15, Article 7) forbids unlawfully holding another person's ID card and taking one as a pledge. Pledging an ID card is fined {{vnd:8000000-10000000}} under Article 11(4) of Decree 282/2025, according to [Tạp chí Luật sư Việt Nam](https://lsvn.vn/tang-muc-phat-voi-cac-vi-pham-lien-quan-den-can-cuoc-a165531.html) (November 2025).",
             "**Bank transfer:** open your banking app and check that the money has arrived. A screenshot is not proof.",
             "**Cash:** count it in front of the buyer, and do it at a bank or a café rather than on the street.",
             "**Sale paper:** write down both names and ID or passport numbers, the plate, frame and engine numbers, the price, the date and the time. Each of you keeps a copy.",
@@ -275,7 +275,7 @@
     },
     {
       "q": "Who pays the registration fee when selling a used motorbike in Vietnam?",
-      "a": "When a used motorbike is sold in Vietnam, the buyer pays the registration fee (lệ phí trước bạ) on registering it. LuatVietnam put the fee for a used motorbike at 1% of a taxable value that falls with the bike's age. The seller's job is to file the revocation of the old registration within 30 days of the sale paper."
+      "a": "When a used motorbike is sold in Vietnam, the buyer pays the registration fee (lệ phí trước bạ) on registering it. LuatVietnam put the fee for a used motorbike at 1% of a taxable value that falls with the bike's age. The seller's job is to file the revocation of the old registration within 30 days of the sale paper. From 15 August 2026 to 28 February 2027, a Vietnamese citizen buyer can have the fee cut to zero if the VNeID conditions are met, including on the seller's ownership details."
     }
   ],
   "sources": [
@@ -325,9 +325,19 @@
       "url": "https://vnexpress.net/xe-may-cu-e-khach-vi-bien-so-dinh-danh-4646247.html"
     },
     {
-      "title": "Cầm cố thẻ căn cước có thể bị phạt từ 4 đến 6 triệu đồng",
-      "publisher": "PLO (Pháp Luật TP.HCM)",
-      "url": "https://tuoitre.vn/plo/cam-co-the-can-cuoc-co-the-bi-phat-tu-4-den-6-trieu-dong-post800234.html"
+      "title": "Tăng mức phạt với các vi phạm liên quan đến căn cước",
+      "publisher": "Tạp chí Luật sư Việt Nam",
+      "url": "https://lsvn.vn/tang-muc-phat-voi-cac-vi-pham-lien-quan-den-can-cuoc-a165531.html"
+    },
+    {
+      "title": "Từ 15/8/2026, người dân đăng ký xe mô tô từ lần 2 được miễn 100% lệ phí trước bạ",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html"
+    },
+    {
+      "title": "Các quy định mới về ôtô, xe máy hiệu lực từ 2027",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html"
     }
   ],
   "related": [
@@ -336,7 +346,7 @@
     "getting-around-ho-chi-minh-city",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-12-18",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "8591c91ca362a12ba1c2e45380882c64c8b2fbe1b05473afef7d800591922436",

@@ -1,5 +1,5 @@
 {
- "source": "b63f3a661cf9118e",
+ "source": "0700e073d754f0c6",
  "strings": {
   "Self-drive car rental in Vietnam: car classes and licences": "เช่ารถขับเองในเวียดนาม: ประเภทรถและใบขับขี่ที่ต้องใช้",
   "Seats, luggage, rental models and the licence each needs, from small hatchback to 16-seat van, with the 18-seat catch and what foreign drivers must carry.": "ที่นั่ง สัมภาระ รุ่นรถเช่า และใบขับขี่ที่ต้องใช้ ตั้งแต่แฮตช์แบ็กเล็กถึงรถตู้ 16 ที่นั่ง ระวังรุ่น 18 ที่นั่ง และสิ่งที่คนขับต่างชาติต้องพก",
@@ -79,7 +79,7 @@
   "A shop handing you the keys does not make your licence valid. If yours does not qualify, hire a car with a driver, who then needs the right licence instead of you.": "การที่ร้านยอมส่งกุญแจให้ไม่ได้ทำให้ใบขับขี่ของคุณใช้ได้ตามกฎหมาย หากใบขับขี่ของคุณไม่เข้าเกณฑ์ ให้เช่ารถพร้อมคนขับ ซึ่งคนขับจะเป็นผู้ที่ต้องมีใบขับขี่ถูกประเภทแทนคุณ",
   "What does it cost to rent a car in Vietnam by class?": "ค่าเช่ารถในเวียดนามแต่ละประเภทราคาเท่าไร?",
   "In Ho Chi Minh City, the smallest hatchbacks start around {{vnd:700000}} a day, and common 7-seaters cost around {{vnd:1000000}}. These are advertised prices and rise around weekends, holidays and Tet.": "ใน Ho Chi Minh City รถแฮตช์แบ็กขนาดเล็กที่สุดเริ่มต้นราว {{vnd:700000}} ต่อวัน และรถ 7 ที่นั่งรุ่นยอดนิยมอยู่ที่ราว {{vnd:1000000}} ราคาเหล่านี้เป็นราคาตามประกาศ และจะสูงขึ้นช่วงสุดสัปดาห์ วันหยุด และเทศกาล Tet",
-  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026.": "ราคาเช่าขับเองต่อวันตามประกาศใน Ho Chi Minh City คอลัมน์ราคาแรก: ตาราง [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) ธันวาคม 2026 คอลัมน์ที่สอง: รถบน[หน้ารถเช่าของ eno.vn](/car-rental-ho-chi-minh-city) และ[หน้า Quê Hương Group บน eno.vn](/quehuong) ณ 26 ธันวาคม 2026",
+  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026. From 4 January 2027, Muaban.net lists property only ([notice](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).": "ราคาเช่าขับเองต่อวันตามประกาศใน Ho Chi Minh City คอลัมน์ราคาแรก: ตาราง [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) ธันวาคม 2026 คอลัมน์ที่สอง: รถบน[หน้ารถเช่าของ eno.vn](/car-rental-ho-chi-minh-city) และ[หน้า Quê Hương Group บน eno.vn](/quehuong) ณ 26 ธันวาคม 2026 ตั้งแต่ 4 มกราคม 2027 Muaban.net จะลงประกาศเฉพาะอสังหาริมทรัพย์เท่านั้น ([ประกาศแจ้ง](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/))",
   "Muaban.net": "Muaban.net",
   "eno.vn listings": "ประกาศบน eno.vn",
   "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)": "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)",

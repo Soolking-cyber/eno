@@ -1,13 +1,13 @@
 {
   "slug": "man-hinh-dell-24-inch-cu",
   "title": "Màn hình Dell 24 inch cũ: chọn mã, giá và cách kiểm tra",
-  "description": "Màn hình Dell 24 inch cũ: phân biệt P2419H, U2419H, S2421HN, U2421E, giá máy cũ ở HACOM và CellphoneS tháng 11/2026, cách tra Service Tag và kiểm tra điểm chết.",
+  "description": "Màn hình Dell 24 inch cũ: phân biệt P2419H, U2419H, S2421HN, U2421E, giá máy cũ ở HACOM và CellphoneS tháng 1/2027, tra Service Tag và kiểm tra điểm chết.",
   "h1": "Màn hình Dell 24 inch cũ: mã nào là mã nào, cửa hàng bán giá bao nhiêu và cần kiểm tra gì trước khi mua",
   "eyebrow": "Đồ điện tử cũ",
   "intro": "Màn hình Dell 24 inch cũ phần lớn là tấm nền IPS 23,8 inch như P2419H, U2419H hay S2421HN, và tháng 11/2026 các cửa hàng ở Việt Nam bán lại kèm bảo hành 3 đến 6 tháng. Trước khi nhắn người bán, hãy xem chữ cái trong mã máy và Service Tag trên nhãn sau lưng màn hình. Chữ cái cho biết cổng kết nối, tần số quét và máy có sạc được laptop hay không.",
   "keyPoints": [
     "Màn hình Dell loại 24 inch có đường chéo vùng hiển thị là **60,47 cm (23,8 inch)**, theo trang thông số của Dell cho mẫu P2425H. Con số 24 là cách gọi làm tròn theo cỡ màn hình.",
-    "Ngày 29/11/2026, máy cũ ở HACOM và CellphoneS có giá từ {{vnd:2290000}} (S2421HN) đến {{vnd:3990000}} (U2421E). Ngày 29/11/2026, U2424H mới ở CellphoneS giá {{vnd:4890000}}.",
+    "Ngày 1/1/2027, máy cũ ở HACOM và CellphoneS có giá niêm yết từ {{vnd:2299000}} (P2419H) đến {{vnd:4090000}} (U2421E), và không tin nào trong số đó ghi rõ còn hàng. U2424H mới ở CellphoneS giá {{vnd:5190000}}.",
     "Theo Dell, màn hình sản xuất từ năm 2016 có **Service Tag** trên nhãn sau lưng và trong menu OSD, tra được trên trang hỗ trợ của Dell. Máy sản xuất trước 2016 chỉ có số serial.",
     "Theo quy định điểm ảnh của Dell, trong thời gian bảo hành, chỉ một điểm sáng cũng đủ để được thay màn hình. Phần lớn các mẫu được chấp nhận tối đa 5 điểm ảnh phụ (subpixel) tối.",
     "Chỉ một số mẫu sạc được laptop. Cổng USB-C của U2421E cấp 90 W, còn cổng USB-C của P2425H chỉ truyền dữ liệu, tối đa 15 W, theo Dell."
@@ -95,11 +95,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Theo trang của HACOM và CellphoneS, ngày 29/11/2026 màn hình Dell 24 inch cũ có giá từ {{vnd:2290000}} đến {{vnd:3990000}}, kèm bảo hành cửa hàng 3 đến 6 tháng. Ngày 29/11/2026, nhiều mã trong số này đang tạm hết hàng, nên hãy coi đây là giá tham chiếu, không phải hàng có sẵn để mua ngay."
+          "text": "Theo trang của HACOM và CellphoneS, ngày 1/1/2027 màn hình Dell 24 inch cũ có giá từ {{vnd:2299000}} đến {{vnd:4090000}}, kèm bảo hành cửa hàng 3 đến 6 tháng. HACOM ghi hai mã của mình là ngừng kinh doanh, còn máy cũ ở CellphoneS đang tạm hết hàng, nên hãy coi đây là giá tham chiếu, không phải hàng có sẵn để mua ngay."
         },
         {
           "type": "table",
-          "caption": "Giá màn hình Dell 24 inch ở cửa hàng, đọc trên trang HACOM và CellphoneS ngày 29/11/2026 (đã gồm VAT)",
+          "caption": "Giá màn hình Dell 24 inch ở cửa hàng, đọc trên trang HACOM và CellphoneS ngày 1/1/2027 (đã gồm VAT)",
           "headers": [
             "Mã và tình trạng",
             "Cửa hàng",
@@ -110,25 +110,25 @@
             [
               "S2421HN, cũ",
               "CellphoneS",
-              "{{vnd:2290000}} (tạm hết hàng)",
+              "{{vnd:2390000}} (tạm hết hàng)",
               "6 tháng"
             ],
             [
               "P2419H, cũ, không vỏ hộp",
               "HACOM",
-              "{{vnd:2299000}} (đặt trước, giao sau)",
+              "{{vnd:2299000}} (trang ghi ngừng kinh doanh)",
               "3 tháng"
             ],
             [
               "U2419H, cũ",
               "HACOM",
-              "{{vnd:3499000}} (đặt trước, giao sau)",
+              "{{vnd:3499000}} (trang ghi ngừng kinh doanh)",
               "3 tháng"
             ],
             [
               "U2421E, cũ",
               "CellphoneS",
-              "{{vnd:3990000}} (tạm hết hàng)",
+              "{{vnd:4090000}} (tạm hết hàng)",
               "6 tháng"
             ],
             [
@@ -140,7 +140,7 @@
             [
               "U2424H, mới",
               "CellphoneS",
-              "{{vnd:4890000}}",
+              "{{vnd:5190000}}",
               "36 tháng (chính hãng)"
             ]
           ]
@@ -367,7 +367,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "3dc4b0ab5e9d1249cec9fad4b65f013f4bdc0fa8720520549d71bdc204c2a97e",

@@ -6,7 +6,7 @@
   "eyebrow": "Tickets and travel",
   "intro": "Vinpearl Theatre Ocean City is on the third floor of Vincom Mega Mall Ocean City, east of Hanoi. It stages one 75-minute show, Đất Nước Thiên Hùng Ca (The Grand Epic of Vietnam), Thursday to Sunday at 19:30. The show opened on 10 July 2026. Ticket prices depend on the seat class and on whether you go on a weekday or at the weekend. Children under 1 metre tall cannot get in, and tickets cannot be refunded.",
   "keyPoints": [
-    "The show is **Đất Nước Thiên Hùng Ca**, in English **The Grand Epic of Vietnam**. It runs from 19:30 to 20:45, Thursday to Sunday, with no interval, according to the theatre's official site as of November 2026.",
+    "The show is **Đất Nước Thiên Hùng Ca**, in English **The Grand Epic of Vietnam**. It runs from 19:30 to 20:45, Thursday to Sunday, with no interval, according to the theatre's official site as of 1 January 2027.",
     "The theatre has five seat classes. Adult tickets on the official site run from {{vnd:400000}} on Thursday and Friday up to {{vnd:1200000}} for the best seats at the weekend. Child tickets cost half.",
     "Children **under 1 metre** cannot get in. Children from 1 to 1.4 metres pay the child price, and anyone 1.4 metres or taller pays the adult price.",
     "Tickets **cannot be changed or refunded**, and the doors close 15 minutes after the show starts. Arrive at least 30 minutes early.",
@@ -31,7 +31,7 @@
         },
         {
           "type": "p",
-          "text": "The show tells about 4,000 years of Vietnamese history in six chapters, according to [the theatre's official site](https://vinpearl-theatre.vinwonders.com/) as of November 2026. The same site says more than 100 artists and actors take part, and that the production has 12 stage effects and 8 \"WOW Moments\". Dân Trí reported that the show uses stage effects seen in Vietnam for the first time, but it did not describe them."
+          "text": "The show tells about 4,000 years of Vietnamese history in six chapters, according to [the theatre's official site](https://vinpearl-theatre.vinwonders.com/) as of 1 January 2027. The same site says more than 100 artists and actors take part, and that the production has 12 stage effects and 8 \"WOW Moments\". Dân Trí reported that the show uses stage effects seen in Vietnam for the first time, but it did not describe them. Since 6 December 2026 the show has had a new scene, according to [VinWonders' audience guide](https://vinwonders.com/vi/wonderpedia/news/cam-nang-thong-tin-danh-cho-khan-gia-dat-nuoc-thien-hung-ca/), with modern trains, automated factories, drones, dancers performing with robots and a rocket launch."
         },
         {
           "type": "callout",
@@ -47,7 +47,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The show runs **Thursday to Sunday every week, from 19:30 to 20:45**, according to [the theatre's official site](https://vinpearl-theatre.vinwonders.com/) as of November 2026. There are no shows from Monday to Wednesday. The show lasts about 75 minutes with no interval. [VinWonders' audience guide](https://vinwonders.com/vi/wonderpedia/news/cam-nang-thong-tin-danh-cho-khan-gia-dat-nuoc-thien-hung-ca/) says that if you have to step out, staff will bring you back in at a suitable moment."
+          "text": "The show runs **Thursday to Sunday every week, from 19:30 to 20:45**, according to [the theatre's official site](https://vinpearl-theatre.vinwonders.com/) as of 1 January 2027. There are no shows from Monday to Wednesday. The show lasts about 75 minutes with no interval. [VinWonders' audience guide](https://vinwonders.com/vi/wonderpedia/news/cam-nang-thong-tin-danh-cho-khan-gia-dat-nuoc-thien-hung-ca/) says that if you have to step out, staff will bring you back in at a suitable moment."
         },
         {
           "type": "p",
@@ -99,7 +99,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The price depends on the seat class and the day. Adult tickets run from {{vnd:400000}} (Non Sông Gấm Vóc, Thursday or Friday) to {{vnd:1200000}} (Lạc Hồng, Saturday or Sunday), according to [the theatre's official site](https://vinpearl-theatre.vinwonders.com/) as of November 2026. Child tickets cost half the adult price."
+          "text": "The price depends on the seat class and the day. Adult tickets run from {{vnd:400000}} (Non Sông Gấm Vóc, Thursday or Friday) to {{vnd:1200000}} (Lạc Hồng, Saturday or Sunday), according to [the theatre's official site](https://vinpearl-theatre.vinwonders.com/) as of 1 January 2027. Child tickets cost half the adult price."
         },
         {
           "type": "p",
@@ -107,7 +107,7 @@
         },
         {
           "type": "table",
-          "caption": "Ticket prices by seat class, from vinpearl-theatre.vinwonders.com as read on 24 November 2026",
+          "caption": "Ticket prices by seat class, from vinpearl-theatre.vinwonders.com as read on 1 January 2027",
           "headers": [
             "Seat class",
             "Adult Thu–Fri",
@@ -266,7 +266,7 @@
         },
         {
           "type": "p",
-          "text": "The show ends at 20:45. Check the time of the last VinBus back in the VinBus app before you leave, because VinWonders does not publish return times on its pages. If the last bus is too early, a Green SM ride is the simple option. If you are visiting from another city and need mobile data for the apps, see our [eSIM guide for Vietnam](/esim-vietnam-guide)."
+          "text": "The show ends at 20:45. Check the time of the last VinBus back in the VinBus app before you leave, because VinWonders does not publish return times on its pages. If the last bus is too early, a Green SM ride is the simple option. VinWonders' audience guide also sells show tickets with a return shuttle from central Hanoi from {{vnd:455000}}, as read on 1 January 2027. It gives no pick-up point or time, so ask before you book. If you are visiting from another city and need mobile data for the apps, see our [eSIM guide for Vietnam](/esim-vietnam-guide)."
         }
       ]
     },
@@ -316,7 +316,7 @@
     },
     {
       "q": "How much are tickets for Đất Nước Thiên Hùng Ca?",
-      "a": "Tickets for Đất Nước Thiên Hùng Ca at Vinpearl Theatre Ocean City are priced by five seat classes, from Non Sông Gấm Vóc up to Lạc Hồng. The Thursday and Friday price is lower than the Saturday and Sunday price, and child tickets cost half the adult price. The full price table from the official site, as read in November 2026, is in the ticket section of this guide."
+      "a": "Tickets for Đất Nước Thiên Hùng Ca at Vinpearl Theatre Ocean City are priced by five seat classes, from Non Sông Gấm Vóc up to Lạc Hồng. The Thursday and Friday price is lower than the Saturday and Sunday price, and child tickets cost half the adult price. The full price table from the official site, as read on 1 January 2027, is in the ticket section of this guide."
     },
     {
       "q": "Can children watch the show at Vinpearl Theatre Ocean City?",
@@ -358,7 +358,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-24",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "364161e8b908a80988f8bfae8bb2ee5b062751b18c36ae79a3fce5532a7eca23",

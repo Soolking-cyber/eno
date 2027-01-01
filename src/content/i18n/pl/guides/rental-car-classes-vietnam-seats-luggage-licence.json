@@ -1,5 +1,5 @@
 {
- "source": "b63f3a661cf9118e",
+ "source": "0700e073d754f0c6",
  "strings": {
   "Self-drive car rental in Vietnam: car classes and licences": "Wynajem aut bez kierowcy w Wietnamie: klasy i prawo jazdy",
   "Seats, luggage, rental models and the licence each needs, from small hatchback to 16-seat van, with the 18-seat catch and what foreign drivers must carry.": "Miejsca, bagaż, modele i wymagane prawo jazdy: od małego hatchbacka po 16-osobowego vana, pułapka 18 miejsc i dokumenty dla kierowców z zagranicy.",
@@ -79,7 +79,7 @@
   "A shop handing you the keys does not make your licence valid. If yours does not qualify, hire a car with a driver, who then needs the right licence instead of you.": "To, że wypożyczalnia wyda Ci kluczyki, nie oznacza, że Twoje prawo jazdy jest ważne. Jeśli nie spełnia wymogów, wynajmij auto z kierowcą: wtedy to on musi mieć właściwe uprawnienia, nie Ty.",
   "What does it cost to rent a car in Vietnam by class?": "Ile kosztuje wynajem samochodu w Wietnamie w poszczególnych klasach?",
   "In Ho Chi Minh City, the smallest hatchbacks start around {{vnd:700000}} a day, and common 7-seaters cost around {{vnd:1000000}}. These are advertised prices and rise around weekends, holidays and Tet.": "W Ho Chi Minh City najmniejsze hatchbacki kosztują od około {{vnd:700000}} za dzień, a popularne auta 7-osobowe około {{vnd:1000000}}. To ceny z ogłoszeń; rosną w okolicach weekendów, świąt i Tet.",
-  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026.": "Ceny z ogłoszeń za dzień bez kierowcy, Ho Chi Minh City. [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43): tabela z grudnia 2026. eno.vn: auta ze [strony wynajmu eno.vn](/car-rental-ho-chi-minh-city) i [strony Quê Hương Group na eno.vn](/quehuong), 26 grudnia 2026.",
+  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026. From 4 January 2027, Muaban.net lists property only ([notice](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).": "Ceny z ogłoszeń za dzień bez kierowcy, Ho Chi Minh City. [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43): tabela z grudnia 2026. eno.vn: auta ze [strony wynajmu eno.vn](/car-rental-ho-chi-minh-city) i [strony Quê Hương Group na eno.vn](/quehuong), 26 grudnia 2026. Od 4 stycznia 2027 Muaban.net zamieszcza wyłącznie ogłoszenia nieruchomości ([komunikat](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).",
   "Muaban.net": "Muaban.net",
   "eno.vn listings": "Oferty na eno.vn",
   "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)": "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)",

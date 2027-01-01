@@ -219,7 +219,7 @@
         },
         {
           "type": "table",
-          "caption": "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026.",
+          "caption": "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026. From 4 January 2027, Muaban.net lists property only ([notice](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).",
           "headers": [
             "Class",
             "Muaban.net",
@@ -417,6 +417,11 @@
       "title": "Car rental in Ho Chi Minh City",
       "publisher": "eno.vn",
       "url": "https://eno.vn/car-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "Notice: Muaban.net website changes from 4 January 2027 (Vietnamese)",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/"
     }
   ],
   "related": [

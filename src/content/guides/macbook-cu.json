@@ -6,7 +6,7 @@
   "eyebrow": "Đồ điện tử cũ",
   "intro": "MacBook cũ tại Việt Nam đáng mua từ chip M1 (2020) trở đi: theo MacRumors, máy Intel không chạy được macOS 27, phát hành ngày 14 tháng 9 năm 2026. Dưới đây là giá rao theo đời máy, RAM và ổ cứng, đọc trên eno.vn ngày 26 tháng 12 năm 2026, đặt cạnh giá cửa hàng và giá thu mua. Trước khi trả tiền, hãy kiểm tra bốn điều ngay trên máy: Khóa kích hoạt (Activation Lock), quyền quản lý của công ty, tình trạng pin và số sê-ri.",
   "keyPoints": [
-    "**Air M1, 256GB:** {{vnd:13490000-15490000}} tùy hạng ngoại hình, theo [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu/macbook-air-cu), tính đến ngày 26 tháng 12 năm 2026.",
+    "**Air M1, 256GB:** {{vnd:13690000-15690000}} tùy hạng ngoại hình, theo [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu/macbook-air-cu), tính đến ngày 1 tháng 1 năm 2027.",
     "**Nâng RAM tốn hơn nâng ổ cứng.** Trong các tin đăng trên eno.vn đọc ngày 26 tháng 12 năm 2026, từ 8GB lên 16GB trên Air M2 15 inch tốn thêm {{vnd:4640000}}, còn từ 256GB lên 512GB tốn thêm {{vnd:2270000}}.",
     "**Không có MacBook Intel nào trong danh sách hỗ trợ macOS 27 của Apple.** Đời cũ nhất được hỗ trợ là [các máy M1 năm 2020](https://support.apple.com/en-us/127255).",
     "**Pin chai làm thay đổi giá máy.** Thay pin chính hãng cho Air M1 tốn {{vnd:4600000}}, theo [bảng giá của TopCare](https://www.thegioididong.com/hoi-dap/bang-gia-thay-pin-macbook-1580948), tính đến ngày 14 tháng 10 năm 2026.",
@@ -205,7 +205,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá cửa hàng từ [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) (26 tháng 12 năm 2026), khoảng giá thị trường từ [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook) (28 tháng 11 năm 2026), giá thu mua tham khảo từ [Thu Mua Đồ Cũ Top 1](https://thumuadocutop1.com/bang-gia-thu-mua-macbook-cu/) tại TP. Hồ Chí Minh (tháng 11 năm 2026)",
+          "caption": "Giá cửa hàng từ [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) (26 tháng 12 năm 2026; giá Air M1 ngày 1 tháng 1 năm 2027), khoảng giá thị trường từ [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook) (28 tháng 11 năm 2026), giá thu mua tham khảo từ [Thu Mua Đồ Cũ Top 1](https://thumuadocutop1.com/bang-gia-thu-mua-macbook-cu/) tại TP. Hồ Chí Minh (tháng 11 năm 2026)",
           "headers": [
             "Đời máy",
             "Giá cửa hàng",
@@ -215,7 +215,7 @@
           "rows": [
             [
               "Air M1, 256GB",
-              "{{vnd:13490000-15490000}}",
+              "{{vnd:13690000-15690000}}",
               "{{vnd:10000000-15500000}}",
               "{{vnd:7000000-9500000}} (8GB)"
             ],
@@ -269,7 +269,7 @@
           "type": "callout",
           "tone": "tip",
           "title": "So sánh với MacBook Neo trước khi mua máy M1",
-          "text": "Một chiếc MacBook Neo cũ (2026, 8GB / 256GB) tình trạng tốt có giá {{vnd:15690000}} tại [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) ngày 26 tháng 12 năm 2026, gần bằng mức {{vnd:15490000}} của một chiếc Air M1 2020 đẹp cũng tại đây. Neo mới hơn khoảng sáu năm, nên pin nhiều khả năng ít chai hơn hẳn."
+          "text": "Một chiếc MacBook Neo cũ (2026, 8GB / 256GB) tình trạng tốt có giá {{vnd:15890000}} tại [Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu) ngày 1 tháng 1 năm 2027, gần bằng mức {{vnd:15690000}} của một chiếc Air M1 2020 đẹp cũng tại đây. Neo mới hơn khoảng sáu năm, nên pin nhiều khả năng ít chai hơn hẳn."
         }
       ]
     },
@@ -390,7 +390,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy trừ toàn bộ chi phí sửa, vì thay một màn hình hỏng có thể ngốn gần hết giá trị của một chiếc Air đời cũ. Màn hình chính hãng cho Air M1 có giá {{vnd:11100000}}, khoảng 72% mức {{vnd:15490000}} mà cửa hàng bán một chiếc máy đẹp."
+          "text": "Hãy trừ toàn bộ chi phí sửa, vì thay một màn hình hỏng có thể ngốn gần hết giá trị của một chiếc Air đời cũ. Màn hình chính hãng cho Air M1 có giá {{vnd:11100000}}, khoảng 71% mức {{vnd:15690000}} mà cửa hàng bán một chiếc máy đẹp."
         },
         {
           "type": "table",
@@ -449,7 +449,7 @@
         },
         {
           "type": "table",
-          "caption": "Các nơi mua MacBook cũ, đọc ngày 26 tháng 12 năm 2026; giá là ví dụ cho chiếc máy được nêu",
+          "caption": "Các nơi mua MacBook cũ, đọc ngày 26 tháng 12 năm 2026 (Thế Giới Di Động và Điện Thoại Vui đọc ngày 1 tháng 1 năm 2027); giá là ví dụ cho chiếc máy được nêu",
           "headers": [
             "Nơi mua",
             "Giá ví dụ",
@@ -460,14 +460,14 @@
           "rows": [
             [
               "[Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/laptop-apple-macbook)",
-              "Air M4 15 inch, 16GB / 256GB: từ {{vnd:24250000}}",
+              "Air M4 15 inch, 16GB / 256GB: từ {{vnd:24700000}}",
               "1 tháng; trả máy hoàn tiền do lỗi kỹ thuật mất phí 10% hóa đơn",
               "Các đời máy gần đây",
               "Không nhận trả máy từ tháng thứ hai"
             ],
             [
               "[Điện Thoại Vui](https://dienthoaivui.com.vn/may-cu/macbook-cu)",
-              "Air M1, 256GB: {{vnd:13490000-15490000}}",
+              "Air M1, 256GB: {{vnd:13690000-15690000}}",
               "6 tháng với máy cũ, 12 tháng với máy \"đã kích hoạt\"; đổi máy trong 30 ngày nếu lỗi phần cứng",
               "Chọn máy theo hạng ngoại hình",
               "Nhiều máy ghi \"sắp về hàng\""

@@ -290,7 +290,7 @@
             [
               "When",
               "If you stay 30 days or more outside the commune or ward of your permanent address",
-              "Within 12 hours of moving in, as our [renting guide](/renting-an-apartment-vietnam-foreigner) explains"
+              "Online as soon as you arrive, or on paper within 12 hours (24 in remote areas), as our [declaration guide](/guides/temporary-residence-declaration-foreign-tenants-vietnam) explains"
             ],
             [
               "Papers",
@@ -310,7 +310,7 @@
         },
         {
           "type": "p",
-          "text": "Registration can also affect your bills. If the landlord cannot declare how many people live there, all the electricity is charged at the third step, {{vnd:2894}} per kWh before VAT, according to [Báo Văn Hóa](https://baovanhoa.vn/gia-dien-giam-nguoi-thue-tro-co-duoc-giam-tien-dien.html)."
+          "text": "Registration can also affect your bills. If the lease is under 12 months and the landlord cannot declare how many people live there, all the electricity is charged at the second step, {{vnd:2289}} per kWh before VAT, under [Circular 60/2025/TT-BCT](https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html), Article 12."
         }
       ]
     },
@@ -327,7 +327,7 @@
           "items": [
             "**Route 34:** every 12 to 15 minutes, between Saigon Bus Station and District 8 Bus Station.",
             "**Route 102:** every 15 to 20 minutes, between Saigon Bus Station and Mien Tay Bus Station.",
-            "**Bus fares:** routes that start and end within Ho Chi Minh City are due to cost passengers nothing from 1 January to 31 December 2027, according to [Báo Xây dựng](https://baoxaydung.vn/tphcm-mien-ve-xe-buyt-toan-thanh-pho-trong-nam-2027-19226120915351604.htm) in December 2026.",
+            "**Bus fares:** from 1 January to 31 December 2027, routes that start and end within Ho Chi Minh City cost passengers nothing, according to [Báo Xây dựng](https://baoxaydung.vn/tphcm-mien-ve-xe-buyt-toan-thanh-pho-trong-nam-2027-19226120915351604.htm). You still verify each ride when boarding, for example with a bank card or e-wallet, [Bnews reported on 31 December 2026](https://bnews.vn/tp-hcm-mien-phi-xe-buyt-tu-ngay-1-1-2027-huong-dan-di-xe-mien-phi-dip-tet-duong-lich/469436.html).",
             "**RMIT shuttle:** one weekday bus from Phu My Hung at 8:00 am, returning at 5:15 pm. Turtle Lake, in the centre, has more departures. Each bus takes 28 people, first come, first served, and you must show your RMIT ID.",
             "**Motorbike:** students enter the campus motorbike park with their student card. Ask about any fee, and about parking at the room.",
             "**Bicycle:** the transport page says nothing about bicycle parking, so ask campus security before you buy one."
@@ -521,6 +521,21 @@
       "title": "Homes for rent",
       "publisher": "eno.vn",
       "url": "https://eno.vn/c/rentals"
+    },
+    {
+      "title": "Thông tư 60/2025/TT-BCT quy định về thực hiện giá bán điện",
+      "publisher": "Bộ Công Thương (text on Hệ thống Pháp luật)",
+      "url": "https://hethongphapluat.com/thong-tu-60-2025-tt-bct-quy-dinh-ve-thuc-hien-gia-ban-dien-do-bo-truong-bo-cong-thuong-ban-hanh.html"
+    },
+    {
+      "title": "TP.HCM miễn phí xe buýt từ ngày 1/1/2027",
+      "publisher": "Bnews (TTXVN)",
+      "url": "https://bnews.vn/tp-hcm-mien-phi-xe-buyt-tu-ngay-1-1-2027-huong-dan-di-xe-mien-phi-dip-tet-duong-lich/469436.html"
+    },
+    {
+      "title": "Declaring temporary residence for a foreigner in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/guides/temporary-residence-declaration-foreign-tenants-vietnam"
     }
   ],
   "related": [

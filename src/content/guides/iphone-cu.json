@@ -408,11 +408,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Trên eno.vn ngày 13 tháng 12 năm 2026, iPhone 14 Pro Max 128GB cũ được đăng giá {{vnd:14990000-17390000}}. Bản 12 Pro Max 128GB có giá {{vnd:10490000-11790000}} và bản 15 Pro Max 256GB có giá {{vnd:19690000-23990000}}. Giá niêm yết tại chuỗi cho cùng những máy này thường nằm trong các khoảng đó, gần mức cao nhất. Bảng đặt khoảng giá của eno.vn cạnh mức giá máy cũ duy nhất mà mỗi bản Pro Max có tại CellphoneS cùng ngày."
+          "text": "Trên eno.vn ngày 13 tháng 12 năm 2026, iPhone 14 Pro Max 128GB cũ được đăng giá {{vnd:14990000-17390000}}. Bản 12 Pro Max 128GB có giá {{vnd:10490000-11790000}} và bản 15 Pro Max 256GB có giá {{vnd:19690000-23990000}}. Giá niêm yết tại chuỗi cho cùng những máy này thường nằm trong các khoảng đó, gần mức cao nhất. Bảng đặt khoảng giá của eno.vn cạnh mức giá máy cũ duy nhất mà mỗi bản Pro Max có tại CellphoneS ngày 1 tháng 1 năm 2027."
         },
         {
           "type": "table",
-          "caption": "Giá iPhone Pro Max cũ: giá chào bán trên eno.vn đọc ngày 13 tháng 12 năm 2026, và giá máy cũ của CellphoneS theo bảng ghi ngày 13/12/2026.",
+          "caption": "Giá iPhone Pro Max cũ: giá chào bán trên eno.vn đọc ngày 13 tháng 12 năm 2026, và giá máy cũ của CellphoneS theo bảng ghi ngày 01/01/2027.",
           "headers": [
             "Dòng máy",
             "Dung lượng",
@@ -424,91 +424,91 @@
               "iPhone 12 Pro Max",
               "128GB",
               "{{vnd:10490000-11790000}}",
-              "{{vnd:11590000}}"
+              "{{vnd:11790000}}"
             ],
             [
               "iPhone 12 Pro Max",
               "256GB",
               "{{vnd:11590000-14090000}}",
-              "{{vnd:12590000}}"
+              "{{vnd:12790000}}"
             ],
             [
               "iPhone 13 Pro Max",
               "128GB",
               "{{vnd:11090000-13090000}}",
-              "{{vnd:13090000}}"
+              "{{vnd:13290000}}"
             ],
             [
               "iPhone 13 Pro Max",
               "256GB",
               "{{vnd:13090000-15590000}}",
-              "{{vnd:14090000}}"
+              "{{vnd:14290000}}"
             ],
             [
               "iPhone 14 Pro Max",
               "128GB",
               "{{vnd:14990000-17390000}}",
-              "{{vnd:16890000}}"
+              "{{vnd:17090000}}"
             ],
             [
               "iPhone 14 Pro Max",
               "256GB",
               "{{vnd:17190000-20690000}}",
-              "{{vnd:18890000}}"
+              "{{vnd:19090000}}"
             ],
             [
               "iPhone 14 Pro Max",
               "512GB",
               "{{vnd:18890000-21990000}}",
-              "{{vnd:19890000}}"
+              "{{vnd:20090000}}"
             ],
             [
               "iPhone 15 Pro Max",
               "256GB",
               "{{vnd:19690000-23990000}}",
-              "{{vnd:21690000}}"
+              "{{vnd:21990000}}"
             ],
             [
               "iPhone 15 Pro Max",
               "512GB",
               "{{vnd:22690000-23690000}}",
-              "{{vnd:23690000}}"
+              "{{vnd:23990000}}"
             ],
             [
               "iPhone 15 Pro Max",
               "1TB",
               "{{vnd:23190000-24690000}}",
-              "{{vnd:24690000}}"
+              "{{vnd:24990000}}"
             ],
             [
               "iPhone 16 Pro Max",
               "256GB",
               "{{vnd:22490000-28290000}}",
-              "{{vnd:25690000}}"
+              "{{vnd:25990000}}"
             ],
             [
               "iPhone 16 Pro Max",
               "512GB",
               "{{vnd:25000000-28490000}}",
-              "{{vnd:28190000}}"
+              "{{vnd:28490000}}"
             ],
             [
               "iPhone 17 Pro Max",
               "256GB",
               "{{vnd:27990000-34990000}}",
-              "{{vnd:29990000}}"
+              "{{vnd:30290000}}"
             ],
             [
               "iPhone 17 Pro Max",
               "512GB",
               "{{vnd:33790000-39990000}}",
-              "{{vnd:36290000}}"
+              "{{vnd:36690000}}"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Các con số của CellphoneS lấy từ [trang iPhone cũ của CellphoneS](https://cellphones.com.vn/hang-cu/iphone.html), có bảng giá ghi ngày 13 tháng 12 năm 2026. Mỗi con số là một mức giá của cửa hàng, kèm bảo hành của cửa hàng. Các con số của eno.vn là khoảng giá từ nhiều người bán, và máy ở các tình trạng khác nhau."
+          "text": "Các con số của CellphoneS lấy từ [trang iPhone cũ của CellphoneS](https://cellphones.com.vn/hang-cu/iphone.html), có bảng giá ghi ngày 1 tháng 1 năm 2027. Mỗi con số là một mức giá của cửa hàng, kèm bảo hành của cửa hàng. Các con số của eno.vn là khoảng giá từ nhiều người bán, và máy ở các tình trạng khác nhau."
         },
         {
           "type": "h3",

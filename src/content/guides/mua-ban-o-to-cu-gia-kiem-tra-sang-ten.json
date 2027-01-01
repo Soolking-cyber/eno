@@ -10,7 +10,8 @@
     "Người mua ô tô cũ nộp **lệ phí trước bạ 2%**. Giá tính lệ phí là giá trị xe mới do cơ quan thuế quy định, giảm dần theo tuổi xe: 70% với xe trên 1 năm đến 3 năm tuổi, theo [Nghị định 10/2022/ND-CP](https://moit.gov.vn/tin-tuc/phat-trien-cong-nghiep/chinh-phu-ban-hanh-nghi-dinh-moi-ve-le-phi-truoc-ba.html) và [Thông tư 13/2022/TT-BTC](https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html).",
     "**Người bán** phải làm thủ tục thu hồi đăng ký trong vòng **30 ngày** kể từ khi ký giấy tờ chuyển nhượng, và giữ giấy chứng nhận đăng ký cùng biển số đến lúc đó. Người bán không giao chúng cho người mua ([Báo Luật sư, tháng Mười năm 2026](https://lsvn.vn/cac-quy-dinh-ve-mua-ban-cho-tang-xe-cu-ma-nguoi-dan-can-luu-y-a180221.html)).",
     "Từ 8 tháng Sáu năm 2026, Thông tư 37/2026/TT-BCA cho phép dữ liệu chuyển nhượng điện tử trên Cổng dịch vụ công thay cho giấy tờ chuyển nhượng bản giấy, nếu tình trạng hôn nhân của chủ xe đã được cập nhật trong Cơ sở dữ liệu quốc gia về dân cư ([VietNamNet](https://vietnamnet.vn/en/vehicle-registration-records-to-go-digital-on-vneid-vnetraffic-from-june-8-2522468.html)).",
-    "Trước khi trả tiền, hãy kiểm tra dấu hiệu xe từng bị ngập nước: gỉ sét ở bu lông dây an toàn và bản lề nắp capo, bùn đất trong hốc lốp dự phòng, đèn bị mờ hơi nước ([Pháp Luật TP.HCM](https://tuoitre.vn/plo/khi-mua-o-to-cu-can-kiem-tra-cac-vi-tri-nay-de-biet-xe-tung-bi-ngap-nuoc-chua-post654347.html))."
+    "Trước khi trả tiền, hãy kiểm tra dấu hiệu xe từng bị ngập nước: gỉ sét ở bu lông dây an toàn và bản lề nắp capo, bùn đất trong hốc lốp dự phòng, đèn bị mờ hơi nước ([Pháp Luật TP.HCM](https://tuoitre.vn/plo/khi-mua-o-to-cu-can-kiem-tra-cac-vi-tri-nay-de-biet-xe-tung-bi-ngap-nuoc-chua-post654347.html)).",
+    "Từ ngày 15 tháng Tám năm 2026 đến ngày 28 tháng Hai năm 2027, công dân Việt Nam khai trực tuyến được giảm 50% lệ phí trước bạ khi mua ô tô con cũ đến chín chỗ, nếu đáp ứng các điều kiện trên VNeID ([LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/neu-dang-co-y-dinh-mua-o-to-xe-may-cu-nen-mua-ngay-truoc-ngay-01-3-2027-883-112271-article.html))."
   ],
   "sections": [
     {
@@ -213,11 +214,11 @@
         },
         {
           "type": "h3",
-          "text": "Tem đăng kiểm còn hạn không?"
+          "text": "Xe còn hạn đăng kiểm không?"
         },
         {
           "type": "p",
-          "text": "Xem giấy chứng nhận kiểm định và tem dán trên kính chắn gió, kiểm tra ngày hết hạn. Nếu xe sắp đến hạn đăng kiểm, bạn sẽ phải mang xe đến trung tâm đăng kiểm ngay sau khi mua. Quy định về đăng kiểm đã được sửa đổi năm 2026, nên hãy hỏi trung tâm đăng kiểm về chu kỳ hiện hành."
+          "text": "Từ ngày 1 tháng Một năm 2027, trung tâm đăng kiểm không còn dán tem trên kính lái, nên hãy xem giấy chứng nhận kiểm định điện tử và ngày hết hạn, [theo VietnamPlus](https://www.vietnamplus.vn/tu-ngay-112027-se-dung-in-va-bo-dan-tem-kiem-dinh-tren-kinh-lai-xe-oto-post1156853.vnp). Tại TP. Hồ Chí Minh và Hà Nội, ô tô sản xuất từ năm 2017 đến 2021 còn phải đạt khí thải Mức 4 thay vì Mức 3 ở kỳ đăng kiểm tiếp theo, [theo Tuổi Trẻ](https://tuoitre.vn/tu-1-1-2027-siet-khi-thai-o-to-doi-2017-2021-co-phai-di-dang-kiem-lai-ngay-100261223131733062.htm). Nếu xe sắp đến hạn đăng kiểm, bạn sẽ phải mang xe đến trung tâm đăng kiểm ngay sau khi mua."
         },
         {
           "type": "h3",
@@ -338,7 +339,7 @@
         },
         {
           "type": "p",
-          "text": "Tuổi xe được tính từ năm sản xuất đến năm kê khai lệ phí, theo [Thông tư 13/2022/TT-BTC](https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html). Ví dụ, một chiếc xe đời 2023 kê khai năm 2026, có giá xe mới trong bảng giá của cơ quan thuế là {{vnd:600000000}}. Xe này bị tính lệ phí trên 70% giá trị đó, nên lệ phí là {{vnd:8400000}}. Cơ quan thuế áp dụng bảng giá và văn bản quy định hiện hành, nên hãy hỏi họ con số chính xác cho xe của bạn. Ô tô điện từng có quy định lệ phí trước bạ riêng, nên hãy hỏi cơ quan thuế trước khi mua VinFast hoặc một xe chạy pin khác."
+          "text": "Tuổi xe được tính từ năm sản xuất đến năm kê khai lệ phí, theo [Thông tư 13/2022/TT-BTC](https://english.luatvietnam.vn/circular-no-13-2022-tt-btc-dated-february-28-2022-of-the-ministry-of-finance-detailing-a-number-of-articles-of-the-governments-decree-no-10-2022-n-217539-Doc1.html). Ví dụ, một chiếc xe đời 2024 kê khai năm 2027, có giá xe mới trong bảng giá của cơ quan thuế là {{vnd:600000000}}. Xe này bị tính lệ phí trên 70% giá trị đó, nên lệ phí là {{vnd:8400000}}. Cơ quan thuế áp dụng bảng giá và văn bản quy định hiện hành, nên hãy hỏi họ con số chính xác cho xe của bạn. Ô tô điện từng có quy định lệ phí trước bạ riêng, nên hãy hỏi cơ quan thuế trước khi mua VinFast hoặc một xe chạy pin khác. Từ ngày 15 tháng Tám năm 2026 đến ngày 28 tháng Hai năm 2027, lệ phí trong ví dụ này có thể giảm một nửa, còn {{vnd:4200000}}, cho công dân Việt Nam mua ô tô con đến chín chỗ. Người mua cần tài khoản VNeID mức độ 2, phải khai trực tuyến, được hưởng mỗi năm một lần trong một mức trần, và thông tin quyền sở hữu của người bán phải được tích hợp trên VNeID, [theo LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/neu-dang-co-y-dinh-mua-o-to-xe-may-cu-nen-mua-ngay-truoc-ngay-01-3-2027-883-112271-article.html)."
         },
         {
           "type": "ul",
@@ -395,7 +396,7 @@
     },
     {
       "q": "Phí sang tên ô tô cũ ở Việt Nam là bao nhiêu?",
-      "a": "Người mua ô tô cũ ở Việt Nam nộp lệ phí trước bạ 2% theo Nghị định 10/2022/ND-CP. Giá tính lệ phí là giá trị xe mới do cơ quan thuế quy định, giảm theo tuổi xe: 70% với xe trên 1 năm đến 3 năm tuổi, và 20% với xe trên 10 năm tuổi. Ngoài ra còn lệ phí cấp giấy chứng nhận đăng ký, biển số và phí công chứng. Xem phần chi phí ở trên để có ví dụ tính cụ thể."
+      "a": "Người mua ô tô cũ ở Việt Nam nộp lệ phí trước bạ 2% theo Nghị định 10/2022/ND-CP. Giá tính lệ phí là giá trị xe mới do cơ quan thuế quy định, giảm theo tuổi xe: 70% với xe trên 1 năm đến 3 năm tuổi, và 20% với xe trên 10 năm tuổi. Ngoài ra còn lệ phí cấp giấy chứng nhận đăng ký, biển số và phí công chứng. Xem phần chi phí ở trên để có ví dụ tính cụ thể. Từ ngày 15 tháng Tám năm 2026 đến ngày 28 tháng Hai năm 2027, công dân Việt Nam đủ điều kiện và khai trực tuyến được giảm 50% lệ phí trước bạ với ô tô con đến chín chỗ."
     },
     {
       "q": "Tôi mua ô tô cũ của một người bán cá nhân ở TP. Hồ Chí Minh. Ai phải lo giấy tờ?",
@@ -450,12 +451,27 @@
       "title": "Thủ tục sang tên xe ô tô: Hồ sơ, quy trình và chi phí cần biết",
       "publisher": "VETC",
       "url": "https://vetc.com.vn/cuu-ho/thu-tuc-sang-ten-xe-o-to"
+    },
+    {
+      "title": "Nếu đang có ý định mua ô tô, xe máy cũ, nên mua ngay trước ngày 01/3/2027",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/neu-dang-co-y-dinh-mua-o-to-xe-may-cu-nen-mua-ngay-truoc-ngay-01-3-2027-883-112271-article.html"
+    },
+    {
+      "title": "Từ ngày 1/1/2027 sẽ dừng in và bỏ dán tem kiểm định trên kính lái xe ôtô",
+      "publisher": "VietnamPlus",
+      "url": "https://www.vietnamplus.vn/tu-ngay-112027-se-dung-in-va-bo-dan-tem-kiem-dinh-tren-kinh-lai-xe-oto-post1156853.vnp"
+    },
+    {
+      "title": "Từ 1-1-2027 siết khí thải: Ô tô đời 2017-2021 có phải đi đăng kiểm lại ngay?",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tu-1-1-2027-siet-khi-thai-o-to-doi-2017-2021-co-phai-di-dang-kiem-lai-ngay-100261223131733062.htm"
     }
   ],
   "related": [
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-20",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "9b616540fc5ab1b4af41d9f75b8eb4c4059cdd7b32bc3968a7be1cd461035180",

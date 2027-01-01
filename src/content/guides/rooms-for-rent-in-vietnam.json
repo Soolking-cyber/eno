@@ -4,9 +4,9 @@
   "description": "Room rents by city and by Ho Chi Minh City district, the electricity and water charges on top, deposit rules, and what a room rental contract must say.",
   "h1": "Rooms for rent in Vietnam: what they cost, what is added on top, and how to sign safely",
   "eyebrow": "Renting a room",
-  "intro": "Rooms for rent in Vietnam cost least in outer districts and most in the centre, with a deposit of one to two months' rent and utilities on top, according to the listings site Phongtro123 in December 2026. The advertised rent is rarely the full bill: electricity, water, parking and service fees are usually separate. Below are rents by city, district and room type, the legal limit on electricity charges, and what to put in the contract.",
+  "intro": "Rooms for rent in Vietnam cost least in outer districts and most in the centre, with a deposit of one to two months' rent and utilities on top, according to the listings site Phongtro123 in January 2027. The advertised rent is rarely the full bill: electricity, water, parking and service fees are usually separate. Below are rents by city, district and room type, the legal limit on electricity charges, and what to put in the contract.",
   "keyPoints": [
-    "In Ho Chi Minh City, a room with a loft in a semi-central area runs about {{vnd:2500000-4500000}} a month, according to [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), as of December 2026.",
+    "In Ho Chi Minh City, a room with a loft in a semi-central area runs about {{vnd:2500000-4500000}} a month, according to [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), checked on 1 January 2027.",
     "A landlord who resells electricity may not collect more in total than the power company's monthly bill, according to the [Government policy portal](https://xaydungchinhsach.chinhphu.vn/quy-dinh-gia-ban-le-dien-sinh-hoat-119251209090437888.htm).",
     "Overcharging tenants for household electricity has carried a fine of {{vnd:20000000-30000000}} since 25 May 2026, under Decree 133/2026, according to [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-25-5-2026-chu-nha-thu-tien-dien-cua-nguoi-thue-cao-hon-quy-dinh-bi-phat-den-30-trieu-dong-186-108536-article.html).",
     "The contract must be in writing, under [Article 163 of the Housing Law 2023](https://hethongphapluat.com/luat-nha-o-2023/dieu-163). See the room before you pay any deposit.",
@@ -23,7 +23,7 @@
         },
         {
           "type": "table",
-          "caption": "Asking rents for rooms by city, a month. Source: [Mogi](https://mogi.vn/thue-phong-tro-nha-tro), as of December 2026. These are a listings site's reference ranges, not official statistics.",
+          "caption": "Asking rents for rooms by city, a month. Source: [Mogi](https://mogi.vn/thue-phong-tro-nha-tro), checked on 1 January 2027. These are a listings site's reference ranges, not official statistics.",
           "headers": [
             "City",
             "Room rent a month"
@@ -53,7 +53,7 @@
         },
         {
           "type": "p",
-          "text": "Near universities the range is narrower: {{vnd:2500000-4500000}} in Ho Chi Minh City and {{vnd:2000000-4000000}} in Hanoi, according to [Mogi's student rooms page](https://mogi.vn/tag/phong-tro-nha-tro-sinh-vien), as of December 2026."
+          "text": "Near universities the range is narrower: {{vnd:2500000-4500000}} in Ho Chi Minh City and {{vnd:2000000-4000000}} in Hanoi, according to [Mogi's student rooms page](https://mogi.vn/tag/phong-tro-nha-tro-sinh-vien), checked on 1 January 2027."
         },
         {
           "type": "h3",
@@ -65,7 +65,7 @@
         },
         {
           "type": "table",
-          "caption": "Ho Chi Minh City rents by room type, a month. Source: [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), as of December 2026.",
+          "caption": "Ho Chi Minh City rents by room type, a month. Source: [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), checked on 1 January 2027.",
           "headers": [
             "Type",
             "Rent a month",
@@ -105,7 +105,7 @@
         },
         {
           "type": "table",
-          "caption": "Asking rents for rooms by old district name, a month. Sources: [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), December 2026 table, and [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh), read on 29 December 2026.",
+          "caption": "Asking rents for rooms by old district name, a month. Sources: [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), January 2027 table, and [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh), both read on 1 January 2027.",
           "headers": [
             "District",
             "Phongtro123",
@@ -205,7 +205,7 @@
         },
         {
           "type": "table",
-          "caption": "Reference room rents by new ward, a month. Sources: Mogi's [Hanoi](https://mogi.vn/ha-noi/thue-phong-tro-nha-tro) and [Da Nang](https://mogi.vn/da-nang/thue-phong-tro-nha-tro) pages, as of December 2026. Mogi says actual rents can differ by 10–15%.",
+          "caption": "Reference room rents by new ward, a month. Sources: Mogi's [Hanoi](https://mogi.vn/ha-noi/thue-phong-tro-nha-tro) and [Da Nang](https://mogi.vn/da-nang/thue-phong-tro-nha-tro) pages, checked on 1 January 2027. Mogi says actual rents can differ by 10–15%.",
           "headers": [
             "City",
             "Ward",
@@ -277,7 +277,7 @@
           "type": "ul",
           "items": [
             "**Electricity:** some Ho Chi Minh City landlords charge a flat {{vnd:3800-4000}} per kWh, and others {{vnd:4500-5000}}, according to [Znews](https://znews.vn/so-cong-thuong-tphcm-noi-gi-ve-gia-dien-nha-tro-5000-dongkwh-post1651510.html), as of May 2026.",
-            "**Water:** about {{vnd:15000-25000}} per m³ on a meter, or {{vnd:80000-100000}} a person a month without one, according to [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), as of December 2026.",
+            "**Water:** about {{vnd:15000-25000}} per m³ on a meter, or {{vnd:80000-100000}} a person a month without one, according to [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), checked on 1 January 2027.",
             "**Parking:** it varies. On 29 December 2026 one Binh Tan advert on [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-nha-tro-phong-tro-ho-chi-minh) asked {{vnd:100000}} a vehicle, while other rooms included it.",
             "**Service fee and internet:** we found no standard rate. Ask for the amount and what it covers."
           ]
@@ -322,7 +322,7 @@
         },
         {
           "type": "p",
-          "text": "To work out your own bill, use [how to calculate electricity for a rented room](/guides/how-to-calculate-electricity-bill-for-rented-room-vietnam)."
+          "text": "Power bills add VAT, which is [10% again from 1 January 2027](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm), so the tier 2 row comes to {{vnd:251790}} with tax. To work out your own bill, use [how to calculate electricity for a rented room](/guides/how-to-calculate-electricity-bill-for-rented-room-vietnam)."
         }
       ]
     },
@@ -454,7 +454,7 @@
         },
         {
           "type": "p",
-          "text": "One to two months' rent is usual, and cheap rooms often ask for one, according to [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), as of December 2026. Under [Article 328 of the Civil Code](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-328), a deposit is returned or set against what you owe if the contract is carried out."
+          "text": "One to two months' rent is usual, and cheap rooms often ask for one, according to [Phongtro123](https://phongtro123.com/tinh-thanh/ho-chi-minh), checked on 1 January 2027. Under [Article 328 of the Civil Code](https://hethongphapluat.com/bo-luat-dan-su-2015/dieu-328), a deposit is returned or set against what you owe if the contract is carried out."
         },
         {
           "type": "p",
@@ -591,6 +591,11 @@
       "title": "Rooms for rent in Da Nang",
       "publisher": "Mogi",
       "url": "https://mogi.vn/da-nang/thue-phong-tro-nha-tro"
+    },
+    {
+      "title": "VAT returns to 10% from 1 January 2027, including household electricity",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [
@@ -599,7 +604,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-29",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "cf864440ae1062667a286f027f89e5e866d1bc103024ca2b7f5ecd47e2282621",

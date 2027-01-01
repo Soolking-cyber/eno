@@ -1,14 +1,14 @@
 {
   "slug": "types-of-samsung-phones",
-  "title": "Types of Samsung phones: Galaxy S, Z, A and M (2026)",
-  "description": "Samsung's Galaxy S, Z, A and M phones explained, with December 2026 prices in Vietnam, years of updates, and the cases where the newer model is the worse buy.",
+  "title": "Types of Samsung phones: Galaxy S, Z, A and M (2027)",
+  "description": "Samsung's Galaxy S, Z, A and M phones explained, with January 2027 prices in Vietnam, years of updates, and the cases where the newer model is the worse buy.",
   "h1": "Types of Samsung phones in Vietnam: which Galaxy line is which, and what each costs",
   "eyebrow": "Samsung phones",
   "intro": "Samsung phones in Vietnam come in three main lines: Galaxy S (flagships), Galaxy Z (foldables) and Galaxy A (budget to mid-range), according to Samsung Vietnam's website in December 2026. A fourth line, Galaxy M, exists, but the retailer Thế Giới Di Động says Samsung Vietnam currently shows no M models for direct sale. Galaxy Note and Galaxy J are discontinued, so you will only meet them second-hand.",
   "keyPoints": [
     "**Three lines to choose from:** S for cameras and speed, Z for folding screens, A for everyday use at the lowest prices.",
     "**The number tells you the tier:** in a Galaxy A57, the 5 is the level within the A line and the 7 is the generation.",
-    "**Newer is not always better value:** on 26 December 2026 [Thế Giới Di Động](https://www.thegioididong.com/dtdd-samsung) priced the Galaxy A18 8GB/128GB at {{vnd:8290000}} and the higher-tier A26 5G 8GB/256GB at {{vnd:7400000}}.",
+    "**Newer is not always better value:** on 1 January 2027 [Thế Giới Di Động](https://www.thegioididong.com/dtdd-samsung) priced the Galaxy A18 8GB/128GB at {{vnd:8270000}} and the higher-tier A26 5G 8GB/256GB at {{vnd:7970000}}.",
     "**Updates last six or seven years on the 2026 phones we checked:** up to seven on the S26 and Z8 families, up to six on the A37 and A57.",
     "**Warranty is 12 months** for phones, according to [Samsung Vietnam](https://www.samsung.com/vn/support/warranty/), as of December 2026. A phone first sold abroad gets more limited cover."
   ],
@@ -23,7 +23,7 @@
         },
         {
           "type": "table",
-          "caption": "Samsung phone lines and prices at [Thế Giới Di Động](https://www.thegioididong.com/dtdd-samsung), read on 26 December 2026. The page showed 20 of its 25 Samsung phones, one version of each.",
+          "caption": "Samsung phone lines and prices at [Thế Giới Di Động](https://www.thegioididong.com/dtdd-samsung), read on 1 January 2027. The page showed 20 of its 24 Samsung phones, one version of each; the Z Flip8 price is from its Galaxy Z page.",
           "headers": [
             "Line",
             "What it is",
@@ -34,20 +34,20 @@
             [
               "**Galaxy S**",
               "Flagship phones: the strongest cameras and performance in a normal shape",
-              "S26, S26+, S26 Ultra, S26 FE, S25 Ultra, S25 FE",
-              "{{vnd:13230000-32810000}}"
+              "S26, S26+, S26 Ultra, S26 FE, S25, S25 Ultra, S25 FE",
+              "{{vnd:13020000-33520000}}"
             ],
             [
               "**Galaxy Z**",
               "Folding phones: the Fold opens like a small tablet, the Flip folds down to pocket size",
               "Z Flip8, Z Fold8, Z Fold8 Ultra",
-              "{{vnd:26630000-48550000}}"
+              "{{vnd:27170000-49040000}}"
             ],
             [
               "**Galaxy A**",
               "Budget to upper mid-range phones for everyday use",
               "A07, A07s, A08, A17, A18, A26, A27, A37, A57",
-              "{{vnd:3390000-15290000}}"
+              "{{vnd:3690000-15960000}}"
             ],
             [
               "**Galaxy M**",
@@ -112,7 +112,7 @@
         },
         {
           "type": "table",
-          "caption": "Sizes from [Samsung](https://www.samsung.com/za/smartphones/galaxy-s26/), [Wikipedia](https://en.wikipedia.org/wiki/Samsung_Galaxy_S26) and [Gigazine](https://gigazine.net/gsc_news/en/20260723-samsung-galaxy-z-fold8-ultra-fold8-flip8/). Prices from [Thế Giới Di Động](https://www.thegioididong.com/dtdd-samsung), 26 December 2026, for 256GB versions.",
+          "caption": "Sizes from [Samsung](https://www.samsung.com/za/smartphones/galaxy-s26/), [Wikipedia](https://en.wikipedia.org/wiki/Samsung_Galaxy_S26) and [Gigazine](https://gigazine.net/gsc_news/en/20260723-samsung-galaxy-z-fold8-ultra-fold8-flip8/). Prices from [Thế Giới Di Động](https://www.thegioididong.com/dtdd-samsung), 1 January 2027, for 256GB versions (Z Flip8 from its [Galaxy Z page](https://www.thegioididong.com/dtdd-samsung-galaxy-z)).",
           "headers": [
             "Model",
             "Main screen",
@@ -126,49 +126,49 @@
               "6.3 inches",
               "167 g",
               "4,300 mAh",
-              "{{vnd:22890000}}"
+              "{{vnd:22930000}}"
             ],
             [
               "S26+",
               "6.7 inches",
               "190 g",
               "4,900 mAh",
-              "{{vnd:24270000}}"
+              "{{vnd:23700000}}"
             ],
             [
               "S26 FE",
               "6.7 inches",
               "193 g",
               "4,900 mAh",
-              "{{vnd:20790000}}"
+              "{{vnd:20750000}}"
             ],
             [
               "S26 Ultra",
               "6.9 inches",
               "214 g",
               "5,000 mAh",
-              "{{vnd:32810000}}"
+              "{{vnd:33520000}}"
             ],
             [
               "Z Flip8",
               "6.9 inches",
               "180 g",
               "4,300 mAh",
-              "{{vnd:26630000}}"
+              "{{vnd:27170000}}"
             ],
             [
               "Z Fold8",
               "7.6 inches",
               "201 g",
               "4,800 mAh",
-              "{{vnd:40930000}}"
+              "{{vnd:40900000}}"
             ],
             [
               "Z Fold8 Ultra",
               "8 inches",
               "215 g",
               "5,000 mAh",
-              "{{vnd:48550000}}"
+              "{{vnd:49040000}}"
             ]
           ]
         },
@@ -188,11 +188,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Compare the tier and the storage before the release year, because the newest A phone is sometimes the weaker deal. These are the versions [Thế Giới Di Động](https://www.thegioididong.com/dtdd-samsung) showed on 26 December 2026."
+          "text": "Compare the tier and the storage before the release year, because the newest A phone is sometimes the weaker deal. These are the versions [Thế Giới Di Động](https://www.thegioididong.com/dtdd-samsung) showed on 1 January 2027."
         },
         {
           "type": "table",
-          "caption": "Galaxy A prices at Thế Giới Di Động, 26 December 2026, lowest first",
+          "caption": "Galaxy A prices at Thế Giới Di Động, 1 January 2027, lowest first",
           "headers": [
             "Model",
             "Memory and storage",
@@ -204,75 +204,75 @@
               "A07",
               "4GB/64GB",
               "Budget",
-              "{{vnd:3390000}}"
+              "{{vnd:3690000}}"
             ],
             [
               "A07s",
               "4GB/64GB",
               "Budget",
-              "{{vnd:3770000}}"
+              "{{vnd:3760000}}"
             ],
             [
               "A08",
-              "4GB/128GB",
+              "4GB/64GB",
               "Budget",
-              "{{vnd:5030000}}"
+              "{{vnd:4780000}}"
             ],
             [
               "A17",
               "4GB/128GB",
               "Budget",
-              "{{vnd:5120000}}"
+              "{{vnd:5110000}}"
             ],
             [
               "A07 5G",
               "6GB/128GB",
               "Budget",
-              "{{vnd:6290000}}"
+              "{{vnd:6150000}}"
             ],
             [
               "A17 5G",
               "8GB/128GB",
               "Budget",
-              "{{vnd:7380000}}"
+              "{{vnd:7520000}}"
             ],
             [
               "**A26 5G**",
               "**8GB/256GB**",
               "Mid-range",
-              "{{vnd:7400000}}"
+              "{{vnd:7970000}}"
             ],
             [
               "A18",
               "8GB/128GB",
               "Budget",
-              "{{vnd:8290000}}"
+              "{{vnd:8270000}}"
             ],
             [
               "A27",
-              "8GB/128GB",
+              "6GB/128GB",
               "Mid-range",
-              "{{vnd:9170000}}"
+              "{{vnd:8710000}}"
             ],
             [
               "A37",
               "8GB/256GB",
               "Mid-range",
-              "{{vnd:13690000}}"
+              "{{vnd:13660000}}"
             ],
             [
               "A57 5G",
               "12GB/256GB",
               "Upper mid-range",
-              "{{vnd:15290000}}"
+              "{{vnd:15960000}}"
             ]
           ]
         },
         {
           "type": "ul",
           "items": [
-            "**The A26 5G stands out.** It cost {{vnd:20000}} more than the A17 5G, with twice the storage and a higher tier. It also cost less than the newer A18 and A27, which had half its storage.",
-            "**An older flagship can undercut an A57.** The S25 FE 8GB/128GB was {{vnd:13230000}} at the same shop, below the A57 12GB/256GB. You give up storage and memory to get a phone from the S line.",
+            "**The A26 5G stands out.** It cost {{vnd:450000}} more than the A17 5G, with twice the storage and a higher tier. It also cost less than the newer A18 and A27, which had half its storage.",
+            "**An older flagship can undercut an A57.** The S25 FE 8GB/128GB was {{vnd:13020000}} at the same shop, below the A57 12GB/256GB. You give up storage and memory to get a phone from the S line.",
             "**Be careful with 64GB.** Thế Giới Di Động suggests at least 8GB of memory and 128GB of storage for long-term use. The cheapest A07 has half of each."
           ]
         },
@@ -408,11 +408,11 @@
         },
         {
           "type": "p",
-          "text": "The percentages can mislead because the list prices went up. Samsung raised the S26 Ultra 256GB from about {{vnd:37000000}} to about {{vnd:41000000}}, according to [Znews](https://znews.vn/samsung-tang-gia-loat-dien-thoai-o-viet-nam-cao-nhat-4-trieu-moi-may-post1689384.html), as of October 2026. A shop's 19% off the new list price is only about 11% below the launch price."
+          "text": "The percentages can mislead because the list prices went up. Samsung raised the S26 Ultra 256GB from about {{vnd:37000000}} to about {{vnd:41000000}}, according to [Znews](https://znews.vn/samsung-tang-gia-loat-dien-thoai-o-viet-nam-cao-nhat-4-trieu-moi-may-post1689384.html), as of October 2026. A shop's 19% off the new list price is only about 9% below the launch price."
         },
         {
           "type": "table",
-          "caption": "Places to buy a Samsung phone, checked 26 December 2026. eno.vn is the publisher of this guide.",
+          "caption": "Places to buy a Samsung phone, prices checked 1 January 2027. eno.vn is the publisher of this guide.",
           "headers": [
             "Where",
             "S26 Ultra 256GB",
@@ -428,13 +428,13 @@
             ],
             [
               "[Thế Giới Di Động](https://www.thegioididong.com/dtdd-samsung)",
-              "{{vnd:32810000}}",
+              "{{vnd:33520000}}",
               "Comparing many new models on one page",
               "No Galaxy M listed"
             ],
             [
               "[CellphoneS](https://cellphones.com.vn/mobile/samsung.html)",
-              "{{vnd:31990000}}",
+              "{{vnd:33490000}}",
               "A second price for new models",
               "Shows several prices per phone, so check the version"
             ],
@@ -466,7 +466,7 @@
             "**Used prices by condition:** see [used Samsung Z Fold 7 prices](/guides/used-samsung-z-fold-7-price-in-vietnam) for one model in detail.",
             "**Colours:** see the [Galaxy S26 Ultra colours](/guides/samsung-galaxy-s26-ultra-colors), including the two exclusives.",
             "**Samsung TVs and home appliances:** they have their own ranges and warranty terms, which Samsung Vietnam's hotline can explain.",
-            "**Prices after 26 December 2026:** promotions change often, so check the shop's page on the day you buy."
+            "**Prices after 1 January 2027:** promotions change often, so check the shop's page on the day you buy."
           ]
         }
       ]
@@ -475,7 +475,7 @@
   "faqs": [
     {
       "q": "What is the cheapest Samsung phone in Vietnam?",
-      "a": "The Galaxy A07 4GB/64GB was the lowest-priced of the 20 Samsung phones shown by Thế Giới Di Động on 26 December 2026. Its 64GB of storage fills quickly, so compare it with a 128GB model such as the A08 or A17. The prices are in the Galaxy A table above."
+      "a": "The Galaxy A07 4GB/64GB was the lowest-priced of the 20 Samsung phones shown by Thế Giới Di Động on 1 January 2027. Its 64GB of storage fills quickly, so compare it with a 128GB model such as the A17. The prices are in the Galaxy A table above."
     },
     {
       "q": "Is the Samsung Galaxy A57 waterproof?",
@@ -524,6 +524,11 @@
       "url": "https://www.thegioididong.com/dtdd-samsung"
     },
     {
+      "title": "Samsung Galaxy Z phones: prices",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd-samsung-galaxy-z"
+    },
+    {
       "title": "Samsung phones: prices and range",
       "publisher": "CellphoneS",
       "url": "https://cellphones.com.vn/mobile/samsung.html"
@@ -570,7 +575,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "0bc94649f87a8ca1b05c5672b797661fe7ca1cc4474499f432c65b12270d24d3",

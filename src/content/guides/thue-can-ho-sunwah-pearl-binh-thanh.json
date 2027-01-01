@@ -306,7 +306,7 @@
           "items": [
             "**Ô tô:** {{vnd:2000000}} một tháng, theo Infocanho, tính đến tháng 12 năm 2026. Hãy hỏi hiện còn chỗ đậu không.",
             "**Xe máy:** {{vnd:200000}} một tháng theo Infocanho, tính đến tháng 12 năm 2026. Người Mua Nhà ghi {{vnd:250000}} vào tháng 8 năm 2024.",
-            "**Điện:** từ {{vnd:1901}} đến {{vnd:3844}} mỗi kWh chưa gồm thuế GTGT, chia năm bậc, theo [Tổng công ty Điện lực miền Nam của EVN](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), áp dụng từ ngày 1 tháng 11 năm 2026. Theo cách tính của chúng tôi, dùng 500 kWh một tháng hết {{vnd:1343400}} chưa gồm thuế GTGT.",
+            "**Điện:** từ {{vnd:1901}} đến {{vnd:3844}} mỗi kWh chưa gồm thuế GTGT, chia năm bậc, theo [Tổng công ty Điện lực miền Nam của EVN](https://evnspc.vn/CMS_BieuGiaDien?categoryId=F02-MNU201904-00000054), áp dụng từ ngày 1 tháng 11 năm 2026. Theo cách tính của chúng tôi, dùng 500 kWh một tháng hết {{vnd:1343400}} chưa gồm thuế GTGT. Từ ngày 1/1/2027, thuế VAT với tiền điện trở lại 10%, thay vì 8% ([Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm)), nên số đó là {{vnd:1477740}} gồm VAT.",
             "**Nước và internet:** xin xem hóa đơn gần đây của từng khoản và hỏi ai đứng tên tài khoản."
           ]
         },
@@ -514,6 +514,11 @@
       "title": "Cẩm nang thuê căn hộ Sunwah Pearl Bình Thạnh: Các khoản phí cư dân cần lưu ý bên cạnh tiền thuê nhà",
       "publisher": "Premier Realty",
       "url": "https://premierrealty.vn/cam-nang-thue-can-ho-sunwah-pearl-binh-thanh-cac-khoan-phi-cu-dan-can-luu-y-ben-canh-tien-thue-nha/"
+    },
+    {
+      "title": "Hết giảm thuế GTGT, giá hàng hóa tết áp lực tăng",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [

@@ -1,26 +1,26 @@
 {
   "slug": "teaching-teachers-jobs",
-  "title": "Teaching jobs in Vietnam: who hires, pay and how (2026)",
-  "description": "Who is hiring teachers in Vietnam in December 2026, what 2026 job ads paid per hour, the new work permit decree, and where to search and apply safely.",
+  "title": "Teaching jobs in Vietnam: who hires, pay and how (2027)",
+  "description": "Who is hiring teachers in Vietnam in January 2027, what job ads pay per hour, the new work permit decree, and where to search and apply safely.",
   "h1": "Teaching jobs in Vietnam: who is hiring, what they pay and how to apply",
   "eyebrow": "Finding a teaching job",
-  "intro": "Yes, schools and language centres in Vietnam are hiring foreign teachers in December 2026, mostly in Ho Chi Minh City and Hanoi. New work permits now follow Decree 393/2026/ND-CP, which has been in force since 5 December 2026. Most jobs are teaching English at language centres or through agencies that place teachers in public schools. International schools hire subject teachers. The usual minimum is a bachelor's degree plus a 120-hour TEFL, TESOL or CELTA certificate.",
+  "intro": "Yes, schools and language centres in Vietnam are hiring foreign teachers in January 2027, mostly in Ho Chi Minh City and Hanoi. New work permits now follow Decree 393/2026/ND-CP, which has been in force since 5 December 2026. Most jobs are teaching English at language centres or through agencies that place teachers in public schools. International schools hire subject teachers. The usual minimum is a bachelor's degree plus a 120-hour TEFL, TESOL or CELTA certificate.",
   "keyPoints": [
     "Vietnam's rules on foreign workers changed on **5 December 2026**. Decree 393/2026/ND-CP replaced Decree 219/2025/ND-CP, according to the [Ministry of Industry and Trade's institute](https://vioit.moit.gov.vn/ftas/tin-tuc/su-kien/rut-ngan-thoi-gian-giai-quyet-thu-tuc-mo-rong-cac-truong-hop-khong-thuoc-dien-cap-giay-phep-lao-dong-406.145.html). Work permits issued under the old decree stay valid until they expire.",
     "Under Decree 393, the usual way to qualify as an \"expert\" is **a bachelor's degree plus at least 2 years of relevant experience**. The decree also adds a separate category for teaching and research experts.",
-    "Job ads we read in 2026 offered up to {{vnd:500000-525000}} an hour at language centres and in public-school programmes. Many ads give no pay figure at all.",
+    "English teaching ads open on 1 January 2027 offered up to {{vnd:800000}} an hour, and ILA offered new teachers up to {{vnd:500000}}. Many ads give no pay figure at all.",
     "Most job ads ask for a bachelor's degree and a 120-hour TEFL, TESOL or CELTA certificate. Non-native speakers are usually asked for C1 level or IELTS 7.5.",
     "A real employer never asks you for a fee or deposit to get a job. Check the employer before you send scans of your documents."
   ],
   "sections": [
     {
       "id": "are-teachers-being-hired-in-vietnam",
-      "title": "Are teachers being hired in Vietnam in 2026?",
+      "title": "Are teachers being hired in Vietnam in 2027?",
       "blocks": [
         {
           "p": "",
           "type": "p",
-          "text": "Yes. In December 2026, language centres, public-school placement agencies and international schools are still advertising for foreign teachers. On 15 December 2026, [eno.vn's teaching jobs page](/jobs-vietnam-expats) showed live postings in Ho Chi Minh City, in Hanoi and in other provinces, with apply-by dates in the second half of December."
+          "text": "Yes. On 1 January 2027, [eno.vn's teaching jobs page](/jobs-vietnam-expats) listed 33 teaching job postings: 19 in Ho Chi Minh City, 6 in Hanoi, 1 in Da Nang and 7 elsewhere in Vietnam, with apply-by dates from 1 to 15 January."
         },
         {
           "type": "p",
@@ -42,7 +42,7 @@
         },
         {
           "type": "table",
-          "caption": "Main kinds of teaching job in Vietnam, from 2026 job ads and employer pages read on 15 December 2026",
+          "caption": "Main kinds of teaching job in Vietnam, from job ads and employer pages read in December 2026 and on 1 January 2027",
           "headers": [
             "Type",
             "Who you work for",
@@ -52,9 +52,9 @@
           "rows": [
             [
               "Language centre",
-              "A chain or independent centre, e.g. [ILA](https://www.expat.com/en/jobs/asia/vietnam/ho-chi-minh-city/115-language-teacher/707651-ila-is-looking-for-full-time-part-time-esl-teacher.html)",
+              "A chain or independent centre, e.g. [ILA](https://www.eslboards.com/job/eslefl-teachers-in-vietnam-over-70-centres-and-30-years-of-experience-8579)",
               "Evenings and weekends",
-              "A degree, a 120-hour TEFL/TESOL/CELTA, and IELTS 7.5 for non-native speakers"
+              "A degree and a 120-hour TEFL/TESOL/CELTA. ILA's current ad asks for native English"
             ],
             [
               "Public-school programme",
@@ -96,11 +96,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Most centre and public-school jobs pay by the hour. The 2026 ads we read offered up to about {{vnd:500000-525000}} an hour. Your actual rate depends on your experience, your qualifications and whether the figure is gross or net."
+          "text": "Most centre and public-school jobs pay by the hour. The ads we read that were open on 1 January 2027 offered up to {{vnd:800000}} an hour. Your actual rate depends on your experience, your qualifications and whether the figure is gross or net."
         },
         {
           "type": "table",
-          "caption": "Hourly pay in 2026 English teaching ads, as stated by each employer",
+          "caption": "Hourly pay in English teaching ads open on 1 January 2027, as stated by each employer",
           "headers": [
             "Employer and job",
             "Pay stated",
@@ -108,25 +108,30 @@
           ],
           "rows": [
             [
-              "[ILA](https://www.expat.com/en/jobs/asia/vietnam/ho-chi-minh-city/115-language-teacher/707651-ila-is-looking-for-full-time-part-time-esl-teacher.html), full- or part-time ESL teacher, several cities",
-              "Average up to {{vnd:500000}} an hour for new teachers, and a sign-on bonus of up to {{vnd:10000000}}",
-              "Posted about two weeks before 15 December 2026"
+              "Language Link, on [VietnamTeachingJobs](https://vietnamteachingjobs.com/), secondary ESL teacher, Hanoi",
+              "Up to {{vnd:800000}} an hour",
+              "Posted 18 December 2026, open to 2 March 2027"
             ],
             [
-              "[DTP Education Solutions](https://vietnamteachingjobs.com/jobs/view/full-time-english-teacher-public-schools-hcm-binh-duong-vung-tau-sep-2026-start/), public schools, September 2026 start",
-              "Up to {{vnd:525000}} an hour, gross",
-              "Expired 26 June 2026"
+              "[Sakura Schools](https://vietnamteachingjobs.com/jobs/view/hanoi-vietnam-english-teacher-sakura-schools-november-2026-start), full-time English teacher, Hanoi, February 2027 start",
+              "{{vnd:600000-650000}} an hour, before tax",
+              "Open to 31 January 2027"
             ],
             [
-              "[XPERT English](https://vietnamteachingjobs.com/jobs/view/teachers-for-the-new-school-year-2026-2027/), public schools in the former Binh Duong",
-              "Up to {{vnd:500000}} an hour",
-              "Expired 8 July 2026"
+              "[VUS](https://vietnamteachingjobs.com/jobs/view/expat-esl-teachers-wanted-in-vietnam-join-us-now-1), ESL teacher, Ho Chi Minh City",
+              "US$17 to US$20 an hour",
+              "Posted 1 January 2027"
+            ],
+            [
+              "[ILA](https://www.eslboards.com/job/eslefl-teachers-in-vietnam-over-70-centres-and-30-years-of-experience-8579), full- or part-time ESL teacher, several cities",
+              "Up to {{vnd:500000}} an hour for new teachers",
+              "Posted 25 December 2026, apply before 26 January 2027"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "According to ILA's own ad on expat.com, as of late November 2026, new teachers there earn an average of up to {{vnd:500000}} an hour. \"Up to\" is the top of the range, so expect to start lower if you have no experience. Many ads give no figure at all, and some say only \"competitive\". In those cases, ask for the hourly rate in writing and ask whether it is gross or net."
+          "text": "According to [ILA's own ad on ESL Boards](https://www.eslboards.com/job/eslefl-teachers-in-vietnam-over-70-centres-and-30-years-of-experience-8579), posted on 25 December 2026, new teachers there earn up to {{vnd:500000}} an hour. \"Up to\" is the top of the range, so expect to start lower if you have no experience. Many ads give no figure at all, and some say only \"competitive\". In those cases, ask for the hourly rate in writing and ask whether it is gross or net."
         },
         {
           "type": "p",
@@ -140,7 +145,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "To teach legally in Vietnam you need a work permit, which your employer applies for. Since 5 December 2026, work permits follow **Decree 393/2026/ND-CP**. The usual qualifying route is a bachelor's degree plus at least 2 years of relevant work experience. On top of that, employers almost always ask for a 120-hour TEFL, TESOL or CELTA certificate."
+          "text": "To teach legally in Vietnam you need a work permit, which your employer applies for. Since 5 December 2026, work permits follow **Decree 393/2026/ND-CP**. The usual qualifying route is a bachelor's degree plus at least 2 years of relevant work experience. On top of that, employers almost always ask for a 120-hour TEFL, TESOL or CELTA certificate. From 15 January 2027 [Decree 411/2026](https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html) adds education rules. As we read it, a foreign language teacher at a general school or language centre needs a bachelor's degree. Native speakers also need a recognised teaching certificate. Others need a pedagogy certificate or 2 years' teaching at general schools or continuing-education centres, plus at least Level 4 (B2) in the language they teach ([FDVN law firm](https://fdvn.vn/quy-dinh-ve-dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-cac-co-so-giao-duc-o-viet-nam-tu-ngay-15-01-2027/)). People who took a full-time university, master's or doctoral degree abroad taught in that language, with a recognised diploma, are exempt from the B2 requirement."
         },
         {
           "type": "p",
@@ -202,7 +207,7 @@
               "Not focused on Vietnam. Also sells courses"
             ],
             [
-              "Employers' own careers pages and ads, e.g. [ILA on expat.com](https://www.expat.com/en/jobs/asia/vietnam/ho-chi-minh-city/115-language-teacher/707651-ila-is-looking-for-full-time-part-time-esl-teacher.html)",
+              "Employers' own careers pages and ads, e.g. [ILA on ESL Boards](https://www.eslboards.com/job/eslefl-teachers-in-vietnam-over-70-centres-and-30-years-of-experience-8579)",
               "Applying costs nothing",
               "Applying straight to a chain you already know about",
               "Shows one employer at a time"
@@ -285,16 +290,16 @@
   ],
   "faqs": [
     {
-      "q": "Are there any teachers hiring in Vietnam in 2026?",
-      "a": "Yes, language centres, public-school placement agencies and international schools in Vietnam are still hiring foreign teachers in December 2026. Most of the jobs are in Ho Chi Minh City and Hanoi. On 15 December 2026, eno.vn's teaching jobs page listed postings in both cities and in other provinces. The biggest hiring wave in Vietnam is for the school year that starts in August and September."
+      "q": "Are there any teachers hiring in Vietnam in 2027?",
+      "a": "Yes, language centres, public-school placement agencies and international schools in Vietnam are still hiring foreign teachers in January 2027. Most of the jobs are in Ho Chi Minh City and Hanoi. On 1 January 2027, eno.vn's teaching jobs page listed 33 postings, including 19 in Ho Chi Minh City and 6 in Hanoi. The biggest hiring wave in Vietnam is for the school year that starts in August and September."
     },
     {
       "q": "How much do English teachers earn in Vietnam?",
-      "a": "English teachers at Vietnamese language centres and in public-school programmes are usually paid by the hour. 2026 job ads from ILA, DTP Education and XPERT English gave upper limits that you can see in the pay table above. New teachers usually start below the top of the advertised range. Many ads state no pay figure at all, so always ask for the hourly rate in writing and whether it is gross or net."
+      "a": "English teachers at Vietnamese language centres and in public-school programmes are usually paid by the hour. Job ads from Language Link, Sakura Schools, VUS and ILA that were open on 1 January 2027 state the hourly figures in the pay table above. New teachers usually start below the top of the advertised range. Many ads state no pay figure at all, so always ask for the hourly rate in writing and whether it is gross or net."
     },
     {
       "q": "What do I need to teach in Vietnam?",
-      "a": "To teach in Vietnam you need a work permit, which your employer applies for under Decree 393/2026/ND-CP, in force since 5 December 2026. The usual route is a bachelor's degree plus at least 2 years of relevant experience. Employers almost always also want a 120-hour TEFL, TESOL or CELTA certificate. Non-native speakers are usually asked for C1 level or IELTS 7.5."
+      "a": "To teach in Vietnam you need a work permit, which your employer applies for under Decree 393/2026/ND-CP, in force since 5 December 2026. The usual route is a bachelor's degree plus at least 2 years of relevant experience. Employers almost always also want a 120-hour TEFL, TESOL or CELTA certificate. Non-native speakers are usually asked for C1 level or IELTS 7.5. From 15 January 2027, as we read it, Decree 411/2026 adds education rules for foreign language teachers at general schools and language centres, including a bachelor's degree."
     },
     {
       "q": "Is 27 too old to be a teacher in Vietnam?",
@@ -325,14 +330,19 @@
       "url": "https://honai.dongnai.gov.vn/vi/news/thong-bao/nhung-diem-moi-cua-nghi-dinh-so-393-2026-nd-cp-cua-chinh-phu-quy-dinh-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-805.html"
     },
     {
-      "title": "ILA is looking for Full-time/Part-time ESL Teachers across Vietnam",
-      "publisher": "Expat.com (ILA Vietnam)",
-      "url": "https://www.expat.com/en/jobs/asia/vietnam/ho-chi-minh-city/115-language-teacher/707651-ila-is-looking-for-full-time-part-time-esl-teacher.html"
+      "title": "ESL/EFL Teachers in Vietnam, over 70 centres",
+      "publisher": "ESL Boards (ILA Vietnam)",
+      "url": "https://www.eslboards.com/job/eslefl-teachers-in-vietnam-over-70-centres-and-30-years-of-experience-8579"
     },
     {
-      "title": "Full-time English Teacher, Public Schools HCM, Binh Duong, Vung Tau (Sep 2026 start)",
-      "publisher": "Vietnam Teaching Jobs (DTP Education Solutions)",
-      "url": "https://vietnamteachingjobs.com/jobs/view/full-time-english-teacher-public-schools-hcm-binh-duong-vung-tau-sep-2026-start/"
+      "title": "English teacher, Sakura Schools (Feb 2027 start)",
+      "publisher": "Vietnam Teaching Jobs (Sakura Schools Vietnam)",
+      "url": "https://vietnamteachingjobs.com/jobs/view/hanoi-vietnam-english-teacher-sakura-schools-november-2026-start"
+    },
+    {
+      "title": "Expat ESL Teachers Wanted in Vietnam! Join us now!",
+      "publisher": "Vietnam Teaching Jobs (VUS The English Center)",
+      "url": "https://vietnamteachingjobs.com/jobs/view/expat-esl-teachers-wanted-in-vietnam-join-us-now-1"
     },
     {
       "title": "Teachers for the New School Year 2026–2027",
@@ -363,6 +373,16 @@
       "title": "Saigon schools, ranked by teachers",
       "publisher": "eno.vn",
       "url": "https://eno.vn/schools"
+    },
+    {
+      "title": "Điều kiện, tiêu chuẩn đối với người nước ngoài làm việc tại cơ sở giáo dục mầm non, phổ thông (Nghị định 411/2026/NĐ-CP)",
+      "publisher": "Tạp chí Luật sư Việt Nam",
+      "url": "https://lsvn.vn/dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-co-so-giao-duc-mam-non-pho-thong-a183140.html"
+    },
+    {
+      "title": "Quy định về điều kiện, tiêu chuẩn đối với người nước ngoài làm việc tại các cơ sở giáo dục ở Việt Nam từ ngày 15/01/2027",
+      "publisher": "FDVN law firm",
+      "url": "https://fdvn.vn/quy-dinh-ve-dieu-kien-tieu-chuan-doi-voi-nguoi-nuoc-ngoai-lam-viec-tai-cac-co-so-giao-duc-o-viet-nam-tu-ngay-15-01-2027/"
     }
   ],
   "related": [
@@ -373,7 +393,7 @@
     "vietnam-work-permit-for-english-teachers",
     "teaching-job-scams-in-vietnam"
   ],
-  "lastChecked": "2026-12-15",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "c9894b05a8e7369c260d4207c12cd745a73022b35069032dda1af89eb716355b",

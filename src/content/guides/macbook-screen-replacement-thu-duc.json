@@ -10,7 +10,7 @@
     "According to the TopCare price list (an authorised provider run by Thế Giới Di Động) updated on 14 October 2026, a MacBook Air M1 screen costs {{vnd:11100000}} and a 16-inch MacBook Pro from 2021 onwards costs {{vnd:22800000}}. The same page says a MacBook screen replacement usually takes a few days to 1–2 weeks. TopCare has no Thu Duc branch, and CareS does not publish its prices.",
     "Under Apple's repair terms, parts fitted by Apple or an authorised provider are covered for **90 days**. Apple Support adds that the cover lasts 90 days or the rest of your Apple warranty, whichever is longer. Apple says authorised providers set their own fees and give an estimate after inspecting the Mac.",
     "Apple's one-year limited warranty does not cover a screen cracked by a drop, impact or liquid. It also excludes damage caused by repairs from anyone other than Apple or an authorised provider.",
-    "Dien Thoai Vui is a repair chain in the CellphoneS group. CellphoneS says it became an Apple authorised service provider in November 2021, but check each branch's status on Apple's site. Its Thu Duc page, dated 15 October 2025, lists MacBook screen replacement **from {{vnd:3000000}}** and links to a price list by model. On 3 December 2026 that list priced a MacBook Air M1 (A2337) panel at {{vnd:4500000-5700000}} and a whole assembly at {{vnd:7800000}}, all GenALap-branded screens. It showed 6 months on each listing and 6 to 12 months in its questions and answers."
+    "Dien Thoai Vui is a repair chain in the CellphoneS group. CellphoneS says it became an Apple authorised service provider in November 2021, but check each branch's status on Apple's site. Its Thu Duc page, dated 15 October 2025, lists MacBook screen replacement **from {{vnd:3000000}}** and links to a price list by model. On 1 January 2027 that list priced a MacBook Air M1 (A2337) panel at {{vnd:4500000-5800000}} and a whole assembly at {{vnd:7800000}}, all GenALap-branded screens. It showed 6 months on each listing and 6 to 12 months in its questions and answers."
   ],
   "sections": [
     {
@@ -159,7 +159,7 @@
         },
         {
           "type": "table",
-          "caption": "MacBook screen prices at Dien Thoai Vui, from its price list by model (read on 3 December 2026)",
+          "caption": "MacBook screen prices at Dien Thoai Vui, from its price list by model (read on 1 January 2027)",
           "headers": [
             "Model",
             "Screen type and brand",
@@ -176,7 +176,7 @@
             [
               "MacBook Air M1 2020 (A2337)",
               "Panel only, GenALap Pro",
-              "{{vnd:5700000}}",
+              "{{vnd:5800000}}",
               "6 months"
             ],
             [
@@ -188,7 +188,7 @@
             [
               "MacBook Air M2 2022 (A2681)",
               "Panel only, GenALap Pro",
-              "{{vnd:5800000}}",
+              "{{vnd:5800000-5900000}}",
               "6 months"
             ],
             [
@@ -200,7 +200,7 @@
             [
               "MacBook Pro 14-inch 2021 (A2442)",
               "Panel only, GenALap A+",
-              "{{vnd:9800000}}",
+              "{{vnd:10000000}}",
               "6 months"
             ],
             [
@@ -512,7 +512,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-06",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "2a4060180de0c7797d850a3666dfd388ceed125175e63c4f48f79486370aa77d",

@@ -6,7 +6,7 @@
   "eyebrow": "Vé và du lịch",
   "intro": "Vinpearl Theatre Ocean City ở tầng 3 Vincom Mega Mall Ocean City (Văn Giang, Hưng Yên) và diễn show Đất Nước Thiên Hùng Ca dài 75 phút, từ thứ Năm đến Chủ nhật lúc 19:30. Show công diễn lần đầu ngày 10/7/2026. Giá vé tùy hạng ghế và tùy ngày trong tuần hay cuối tuần. Trẻ dưới 1 mét không được vào xem, và vé đã mua không được hoàn.",
   "keyPoints": [
-    "Show duy nhất của nhà hát là **Đất Nước Thiên Hùng Ca**, diễn 19:30–20:45 từ thứ Năm đến Chủ nhật, không nghỉ giữa giờ. Thông tin theo trang chính thức của nhà hát, đọc tháng 11/2026.",
+    "Show duy nhất của nhà hát là **Đất Nước Thiên Hùng Ca**, diễn 19:30–20:45 từ thứ Năm đến Chủ nhật, không nghỉ giữa giờ. Thông tin theo trang chính thức của nhà hát, đọc ngày 1/1/2027.",
     "Có 5 hạng ghế. Theo trang chính thức, vé người lớn từ {{vnd:400000}} (thứ Năm, thứ Sáu) đến {{vnd:1200000}} (ghế Lạc Hồng cuối tuần). Vé trẻ em bằng một nửa giá vé người lớn.",
     "Trẻ **dưới 1 mét** không được bán vé. Trẻ từ 1 đến dưới 1,4 mét mua vé trẻ em, từ 1,4 mét trở lên mua vé người lớn.",
     "Vé **không đổi, không hoàn**. Cửa khán phòng đóng 15 phút sau giờ diễn, nên hãy đến trước ít nhất 30 phút.",
@@ -31,7 +31,7 @@
         },
         {
           "type": "p",
-          "text": "Show kể lại khoảng 4.000 năm lịch sử Việt Nam qua 6 chương. Theo trang chính thức của nhà hát, đọc tháng 11/2026, show có hơn 100 nghệ sĩ và diễn viên tham gia, 12 hiệu ứng sân khấu và 8 \"WOW Moments\". Dân Trí đưa tin show dùng những hiệu ứng sân khấu lần đầu xuất hiện ở Việt Nam, nhưng bài báo không mô tả cụ thể đó là hiệu ứng gì."
+          "text": "Show kể lại khoảng 4.000 năm lịch sử Việt Nam qua 6 chương. Theo trang chính thức của nhà hát, đọc ngày 1/1/2027, show có hơn 100 nghệ sĩ và diễn viên tham gia, 12 hiệu ứng sân khấu và 8 \"WOW Moments\". Dân Trí đưa tin show dùng những hiệu ứng sân khấu lần đầu xuất hiện ở Việt Nam, nhưng bài báo không mô tả cụ thể đó là hiệu ứng gì. Từ ngày 6/12/2026, show có thêm một trường đoạn mới, theo [cẩm nang khán giả của VinWonders](https://vinwonders.com/vi/wonderpedia/news/cam-nang-thong-tin-danh-cho-khan-gia-dat-nuoc-thien-hung-ca/), với tàu hiện đại, nhà máy tự động hóa, drone, nghệ sĩ múa cùng robot và cảnh phóng tên lửa."
         },
         {
           "type": "callout",
@@ -47,7 +47,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Giá vé tùy hạng ghế và tùy ngày. Theo [trang chính thức của nhà hát](https://vinpearl-theatre.vinwonders.com/), đọc ngày 24/11/2026, vé người lớn rẻ nhất là {{vnd:400000}} (hạng Non Sông Gấm Vóc, ngày thường) và đắt nhất là {{vnd:1200000}} (hạng Lạc Hồng, cuối tuần). Vé trẻ em luôn bằng một nửa giá vé người lớn."
+          "text": "Giá vé tùy hạng ghế và tùy ngày. Theo [trang chính thức của nhà hát](https://vinpearl-theatre.vinwonders.com/), đọc ngày 1/1/2027, vé người lớn rẻ nhất là {{vnd:400000}} (hạng Non Sông Gấm Vóc, ngày thường) và đắt nhất là {{vnd:1200000}} (hạng Lạc Hồng, cuối tuần). Vé trẻ em luôn bằng một nửa giá vé người lớn."
         },
         {
           "type": "p",
@@ -55,7 +55,7 @@
         },
         {
           "type": "table",
-          "caption": "Bảng giá vé Đất Nước Thiên Hùng Ca theo hạng ghế, từ vinpearl-theatre.vinwonders.com, đọc ngày 24/11/2026",
+          "caption": "Bảng giá vé Đất Nước Thiên Hùng Ca theo hạng ghế, từ vinpearl-theatre.vinwonders.com, đọc ngày 1/1/2027",
           "headers": [
             "Hạng ghế",
             "Người lớn T5–T6",
@@ -125,7 +125,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Show diễn **thứ Năm đến Chủ nhật hằng tuần, từ 19:30 đến 20:45**. Theo trang chính thức và cẩm nang khán giả, đọc tháng 11/2026, show dài khoảng 75 phút và không nghỉ giữa giờ. Từ thứ Hai đến thứ Tư không có suất diễn."
+          "text": "Show diễn **thứ Năm đến Chủ nhật hằng tuần, từ 19:30 đến 20:45**. Theo trang chính thức và cẩm nang khán giả, đọc ngày 1/1/2027, show dài khoảng 75 phút và không nghỉ giữa giờ. Từ thứ Hai đến thứ Tư không có suất diễn."
         },
         {
           "type": "p",
@@ -133,7 +133,7 @@
         },
         {
           "type": "table",
-          "caption": "Thông tin chính về show, theo trang chính thức của nhà hát và cẩm nang khán giả VinWonders (tháng 11/2026)",
+          "caption": "Thông tin chính về show, theo trang chính thức của nhà hát và cẩm nang khán giả VinWonders (đọc ngày 1/1/2027)",
           "headers": [
             "Mục",
             "Chi tiết"
@@ -266,7 +266,7 @@
         },
         {
           "type": "p",
-          "text": "Show kết thúc lúc 20:45. Các trang của VinWonders không ghi giờ chuyến VinBus cuối chiều về, nên hãy xem trên ứng dụng VinBus trước khi đi. Nếu chuyến cuối quá sớm, đặt Green SM là cách đơn giản nhất. Nếu bạn ở tỉnh khác ra và cần thêm dữ liệu di động để dùng các ứng dụng này, xem [hướng dẫn SIM và eSIM ở Việt Nam](/esim-vietnam-guide) (tiếng Anh)."
+          "text": "Show kết thúc lúc 20:45. Các trang của VinWonders không ghi giờ chuyến VinBus cuối chiều về, nên hãy xem trên ứng dụng VinBus trước khi đi. Nếu chuyến cuối quá sớm, đặt Green SM là cách đơn giản nhất. Cẩm nang khán giả của VinWonders cũng bán vé show kèm xe đưa đón khứ hồi từ trung tâm Hà Nội, giá từ {{vnd:455000}}, đọc ngày 1/1/2027. Trang không ghi điểm đón và giờ xe, nên hãy hỏi trước khi đặt. Nếu bạn ở tỉnh khác ra và cần thêm dữ liệu di động để dùng các ứng dụng này, xem [hướng dẫn SIM và eSIM ở Việt Nam](/esim-vietnam-guide) (tiếng Anh)."
         }
       ]
     },
@@ -317,7 +317,7 @@
     },
     {
       "q": "Giá vé Đất Nước Thiên Hùng Ca bao nhiêu?",
-      "a": "Vé show Đất Nước Thiên Hùng Ca tại Vinpearl Theatre Ocean City chia thành 5 hạng ghế, từ Non Sông Gấm Vóc đến Lạc Hồng. Giá thứ Năm và thứ Sáu thấp hơn giá thứ Bảy và Chủ nhật, còn vé trẻ em bằng một nửa giá vé người lớn. Bảng giá đầy đủ theo trang chính thức, đọc ngày 24/11/2026, nằm ở phần giá vé của bài này."
+      "a": "Vé show Đất Nước Thiên Hùng Ca tại Vinpearl Theatre Ocean City chia thành 5 hạng ghế, từ Non Sông Gấm Vóc đến Lạc Hồng. Giá thứ Năm và thứ Sáu thấp hơn giá thứ Bảy và Chủ nhật, còn vé trẻ em bằng một nửa giá vé người lớn. Bảng giá đầy đủ theo trang chính thức, đọc ngày 1/1/2027, nằm ở phần giá vé của bài này."
     },
     {
       "q": "Trẻ em có được xem show Đất Nước Thiên Hùng Ca không?",
@@ -359,7 +359,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-24",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "364161e8b908a80988f8bfae8bb2ee5b062751b18c36ae79a3fce5532a7eca23",

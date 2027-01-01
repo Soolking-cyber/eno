@@ -1,13 +1,13 @@
 {
   "slug": "mua-may-xay-thit",
-  "title": "Máy xay thịt: chọn loại nào, giá và cách kiểm tra (2026)",
-  "description": "Máy xay thịt cối dao hay máy đùn công nghiệp: giá niêm yết ngày 29/11/2026, chọn công suất, dung tích, kiểm tra máy cũ và hỏi gì trước khi trả tiền.",
+  "title": "Máy xay thịt: chọn loại nào, giá và cách kiểm tra (2027)",
+  "description": "Máy xay thịt cối dao hay máy đùn công nghiệp: giá niêm yết ngày 1/1/2027, chọn công suất, dung tích, kiểm tra máy cũ và hỏi gì trước khi trả tiền.",
   "h1": "Mua máy xay thịt: chọn đúng loại, so giá và kiểm tra máy trước khi trả tiền",
   "eyebrow": "Đồ gia dụng bếp",
-  "intro": "Gia đình nên chọn máy xay thịt cối dao 300–500W, cối khoảng 2 lít; quán ăn cần máy đùn cối số 12 từ 750W trở lên. Theo trang bán của Điện Máy Xanh và META.vn ngày 29/11/2026, phần lớn máy gia đình nằm ở nhóm giá thấp nhất, còn máy công nghiệp đắt hơn nhiều lần (xem bảng giá bên dưới). Với máy cũ, hãy cắm điện chạy thử, xem dao, cối và hỏi rõ bảo hành trước khi chuyển tiền.",
+  "intro": "Gia đình nên chọn máy xay thịt cối dao 300–500W, cối khoảng 2 lít; quán ăn cần máy đùn cối số 12 từ 750W trở lên. Theo trang bán của Điện Máy Xanh và META.vn ngày 1/1/2027, phần lớn máy gia đình nằm ở nhóm giá thấp nhất, còn máy công nghiệp đắt hơn nhiều lần (xem bảng giá bên dưới). Với máy cũ, hãy cắm điện chạy thử, xem dao, cối và hỏi rõ bảo hành trước khi chuyển tiền.",
   "keyPoints": [
-    "Ngày 29/11/2026, META.vn liệt kê 93 máy xay thịt, trong đó 63 máy có giá từ {{vnd:200000-1000000}}.",
-    "Máy xay thịt cối số 12 cho quán ăn (750W) có giá niêm yết {{vnd:4550000-5890000}} tại META.vn ngày 29/11/2026.",
+    "Ngày 1/1/2027, META.vn liệt kê 94 máy xay thịt, trong đó 64 máy có giá từ {{vnd:200000-1000000}}.",
+    "Máy xay thịt cối số 12 cho quán ăn (750W) có giá niêm yết {{vnd:4550000-5890000}} tại META.vn ngày 1/1/2027.",
     "Xem đơn vị năng suất: Lintop LMM-12-1 ghi 120 kg/giờ, còn Hayato HMM-12H ghi 200 kg/ngày, hai con số này không so trực tiếp với nhau được.",
     "Máy cũ thường không còn bảo hành hãng, và vết nứt, vết xước trên cối là chỗ vi khuẩn dễ bám, theo FPT Shop.",
     "Không chuyển tiền trước khi thấy máy chạy. Hãy hẹn ở nơi có ổ điện để thử máy với một ít thịt hoặc nước đá."
@@ -73,11 +73,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Máy gia đình phổ biến có giá niêm yết khoảng {{vnd:290000-1008000}}, máy cối 12 cho quán ăn khoảng {{vnd:4550000-5890000}}. Đây là giá trên trang bán của Điện Máy Xanh và META.vn mà chúng tôi đọc ngày 29/11/2026. Giá khuyến mãi đổi thường xuyên, nên hãy xem lại trước khi mua."
+          "text": "Máy gia đình phổ biến có giá niêm yết khoảng {{vnd:290000-1224000}}, máy cối 12 cho quán ăn khoảng {{vnd:4550000-5890000}}. Đây là giá trên trang bán của Điện Máy Xanh và META.vn mà chúng tôi đọc ngày 1/1/2027. Giá khuyến mãi đổi thường xuyên, nên hãy xem lại trước khi mua."
         },
         {
           "type": "table",
-          "caption": "Giá niêm yết một số máy xay thịt, theo Điện Máy Xanh và META.vn, ngày 29/11/2026",
+          "caption": "Giá niêm yết một số máy xay thịt, theo Điện Máy Xanh và META.vn, ngày 1/1/2027 (Elmich: 29/11/2026)",
           "headers": [
             "Mẫu",
             "Công suất",
@@ -97,14 +97,14 @@
               "Sunhouse SHD5403",
               "300W",
               "1,8 lít",
-              "{{vnd:294000}}",
+              "{{vnd:399000}}",
               "Điện Máy Xanh"
             ],
             [
               "Bear QSJ-B02Q1",
               "300W",
               "2 lít",
-              "{{vnd:300000}}",
+              "{{vnd:410000}}",
               "Điện Máy Xanh"
             ],
             [
@@ -118,14 +118,14 @@
               "Philips HR1502/00",
               "500W",
               "2 lít",
-              "{{vnd:831000}}",
+              "{{vnd:850000}}",
               "Điện Máy Xanh"
             ],
             [
               "Philips HR1503/00",
               "500W",
               "2 lít",
-              "{{vnd:1008000}}",
+              "{{vnd:1224000}}",
               "Điện Máy Xanh"
             ],
             [
@@ -160,7 +160,7 @@
         },
         {
           "type": "p",
-          "text": "Theo bộ lọc giá trên META.vn ngày 29/11/2026, 63 trong 93 máy xay thịt có giá {{vnd:200000-1000000}}, và chỉ có 5 máy trong khoảng {{vnd:10000000-20000000}}. Cùng một mẫu, giá ở hai chuỗi có thể chênh nhau: Philips HR1502/00 là {{vnd:831000}} ở Điện Máy Xanh và {{vnd:850000}} ở META.vn trong cùng ngày."
+          "text": "Theo bộ lọc giá trên META.vn ngày 1/1/2027, 64 trong 94 máy xay thịt có giá {{vnd:200000-1000000}}, và chỉ có 5 máy trong khoảng {{vnd:10000000-20000000}}. Cùng một mẫu, giá ở hai chuỗi có thể chênh nhau: Philips HR1502/00 là {{vnd:850000}} ở Điện Máy Xanh và {{vnd:949000}} ở META.vn trong cùng ngày."
         },
         {
           "type": "callout",
@@ -359,7 +359,7 @@
     },
     {
       "q": "Máy xay thịt giá bao nhiêu?",
-      "a": "Giá máy xay thịt tùy loại. Theo bộ lọc giá trên META.vn ngày 29/11/2026, 63 trong 93 máy xay thịt nằm ở các nhóm giá thấp, chủ yếu là máy cối dao gia đình. Máy đùn công nghiệp cối 12 cho quán ăn đắt hơn nhiều lần. Bảng giá theo từng mẫu ở Điện Máy Xanh và META.vn nằm trong mục \"Máy xay thịt giá bao nhiêu\" của bài."
+      "a": "Giá máy xay thịt tùy loại. Theo bộ lọc giá trên META.vn ngày 1/1/2027, 64 trong 94 máy xay thịt nằm ở các nhóm giá thấp, chủ yếu là máy cối dao gia đình. Máy đùn công nghiệp cối 12 cho quán ăn đắt hơn nhiều lần. Bảng giá theo từng mẫu ở Điện Máy Xanh và META.vn nằm trong mục \"Máy xay thịt giá bao nhiêu\" của bài."
     },
     {
       "q": "Máy xay thịt công nghiệp cối 12 xay được bao nhiêu kg một giờ?",
@@ -430,7 +430,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "66cf65e0bc18a56bacc487e3d613954ccaca28dd2f3fc32c7b9ad1f71ff588a8",

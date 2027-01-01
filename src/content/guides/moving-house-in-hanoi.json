@@ -1,12 +1,12 @@
 {
   "slug": "moving-house-in-hanoi",
-  "title": "Moving house in Hanoi: full-package movers, prices (2026)",
+  "title": "Moving house in Hanoi: full-package movers, prices (2027)",
   "description": "Full-package moving in Hanoi: two movers' published truck and loading rates, the 2026 truck hours inside Ring Road 3.5, and what to check before you sign.",
   "h1": "Full-package house moves in Hanoi: what they cost and when trucks can run",
   "eyebrow": "Moving house",
   "intro": "A full-package move in Hanoi (chuyển nhà trọn gói) means one mover packs, carries, drives and reassembles your home, and Hanoi lets trucks of 2 tonnes or more into the inner city only from 21:00 to 06:00. That rule is Decision 01/2026, in force since 15 January 2026. Movers price by truck size, distance and loading, and Bảo An and Kiến Vàng publish rate tables, shown in the costs section. Lighter trucks may run by day outside the 06:00–09:00 and 16:00–19:30 peaks.",
   "keyPoints": [
-    "A full-package move in Hanoi is priced in three parts: a truck fare (an opening fare plus a rate per km), a loading fee, and extras such as boxes and air-conditioner removal. As of December 2026, [Bảo An's table](https://chuyennhatrongoibaoan.vn/) starts at {{vnd:159000}} for a 500 kg truck's first 4 km.",
+    "A full-package move in Hanoi is priced in three parts: a truck fare (an opening fare plus a rate per km), a loading fee, and extras such as boxes and air-conditioner removal. As of January 2027, [Bảo An's table](https://chuyennhatrongoibaoan.vn/) starts at {{vnd:159000}} for a 500 kg truck's first 4 km.",
     "Inside Hanoi's restricted zone, which now reaches Ring Road 3.5, trucks of 2 tonnes or more may run only from 21:00 to 06:00, according to [Decision 01/2026/QĐ-UBND as reported by LSVN](https://lsvn.vn/tu-15-01-ha-noi-cam-xe-tai-tu-02-tan-hoat-dong-trong-noi-do-vao-ban-ngay-a168267.html), in force since 15 January 2026.",
     "Trucks under 2 tonnes may run in the daytime but not in the peak hours of 06:00–09:00 and 16:00–19:30. Since 30 April 2026, pickups may run around the clock under [Decision 52/2026](https://luatvietnam.vn/tin-van-ban-moi/quyet-dinh-52-2026-qd-ubnd-ha-noi-cho-phep-xe-ban-tai-hoat-dong-ca-ngay-tu-30-4-2026-186-108731-article.html).",
     "Get the quote after a survey of your home, and get it in writing. It should list truck size, loading at both ends, packing materials, stairs or alley surcharges and what the mover pays if something breaks.",
@@ -41,11 +41,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Most Hanoi movers charge a truck fare plus a loading fee. The truck fare is an opening fare for the first few kilometres, then a rate per km. Extras such as boxes, air-conditioner removal, stairs and narrow alleys come on top. Two movers publish their Hanoi tables. Neither table carries a date, and both were read on 17 December 2026."
+          "text": "Most Hanoi movers charge a truck fare plus a loading fee. The truck fare is an opening fare for the first few kilometres, then a rate per km. Extras such as boxes, air-conditioner removal, stairs and narrow alleys come on top. Two movers publish their Hanoi tables. Neither table carries a date, and both were read on 1 January 2027."
         },
         {
           "type": "table",
-          "caption": "Bảo An, Hanoi: truck fare and loading fee by truck size (source: chuyennhatrongoibaoan.vn, read 17 December 2026; the table is undated)",
+          "caption": "Bảo An, Hanoi: truck fare and loading fee by truck size (source: chuyennhatrongoibaoan.vn, read 1 January 2027; the table is undated)",
           "headers": [
             "Truck",
             "Opening fare (first 4 km)",
@@ -93,7 +93,7 @@
         },
         {
           "type": "table",
-          "caption": "Kiến Vàng, Hanoi: truck fare by truck size (source: kienvangchuyennha.com.vn/bang-gia, read 17 December 2026; the table is undated and lists no separate loading fee)",
+          "caption": "Kiến Vàng, Hanoi: truck fare by truck size (source: kienvangchuyennha.com.vn/bang-gia, read 1 January 2027; the table is undated and lists no separate loading fee)",
           "headers": [
             "Truck",
             "Opening fare (first 10 km)",
@@ -168,7 +168,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Inside Hanoi's restricted zone, trucks of 2 tonnes or more may run only from 21:00 to 06:00. Trucks under 2 tonnes may run in the daytime, but not in the peak hours of 06:00–09:00 and 16:00–19:30. These rules come from Decision 01/2026/QĐ-UBND, in force since 15 January 2026, [as reported by LSVN](https://lsvn.vn/tu-15-01-ha-noi-cam-xe-tai-tu-02-tan-hoat-dong-trong-noi-do-vao-ban-ngay-a168267.html). The decision extended the zone out to Ring Road 3.5. That puts almost every move between central areas such as Ba Đình, Đống Đa, Cầu Giấy, Tây Hồ and Thanh Xuân inside it."
+          "text": "Inside Hanoi's restricted zone, trucks of 2 tonnes or more may run only from 21:00 to 06:00. Trucks under 2 tonnes may run in the daytime, but not in the peak hours of 06:00–09:00 and 16:00–19:30. These rules come from Decision 01/2026/QĐ-UBND, in force since 15 January 2026, [as reported by LSVN](https://lsvn.vn/tu-15-01-ha-noi-cam-xe-tai-tu-02-tan-hoat-dong-trong-noi-do-vao-ban-ngay-a168267.html). The decision extended the zone out to Ring Road 3.5. That puts almost every move between central areas such as Ba Đình, Đống Đa, Cầu Giấy, Tây Hồ and Thanh Xuân inside it. Since 1 January 2027 there is also a low-emission zone in parts of Hoàn Kiếm and Cửa Nam wards: petrol and diesel trucks with a total weight above 3.5 tonnes are banned there, and other petrol and diesel vehicles must meet emission level 4 ([Tuổi Trẻ](https://tuoitre.vn/tu-1-1-2027-ha-noi-mo-rong-vung-phat-thai-thap-xe-cong-nghe-chay-xang-bi-cam-luu-thong-100261222131016702.htm))."
         },
         {
           "type": "table",
@@ -218,7 +218,7 @@
         },
         {
           "type": "table",
-          "caption": "Ways to move house in Hanoi, as published by each provider (read 17 December 2026)",
+          "caption": "Ways to move house in Hanoi, as published by each provider (read 1 January 2027)",
           "headers": [
             "Option",
             "Price",
@@ -252,9 +252,9 @@
             ],
             [
               "[Saigon Moving](/saigonmoving) on eno.vn (eno.vn's official partner)",
-              "Its listing showed {{vnd:1250000}} on 17 December 2026; prices vary by move",
+              "Its listing showed {{vnd:1250000}} on 1 January 2027; prices vary by move",
               "Full-package home moves in Ho Chi Minh City",
-              "Its listing names only Ho Chi Minh City and does not say what the package includes"
+              "Its listing names only Ho Chi Minh City; the price is for its smallest move, an 800 kg van for the first 10 km"
             ]
           ]
         },
@@ -353,11 +353,11 @@
   "faqs": [
     {
       "q": "How much does a full-package move in Hanoi cost?",
-      "a": "A full-package move in Hanoi is priced as a truck fare (an opening fare plus a rate per km), a loading fee for both ends, and extras such as boxes and air-conditioner work. Bảo An and Kiến Vàng publish Hanoi rate tables, read in December 2026. The worked example in the costs section shows a 10 km move with a 1.25-tonne truck. Stairs, narrow alleys and waiting time are priced after a survey."
+      "a": "A full-package move in Hanoi is priced as a truck fare (an opening fare plus a rate per km), a loading fee for both ends, and extras such as boxes and air-conditioner work. Bảo An and Kiến Vàng publish Hanoi rate tables, read in January 2027. The worked example in the costs section shows a 10 km move with a 1.25-tonne truck. Stairs, narrow alleys and waiting time are priced after a survey."
     },
     {
       "q": "What time can moving trucks enter inner Hanoi?",
-      "a": "Under Hanoi's Decision 01/2026, in force since 15 January 2026, trucks of 2 tonnes or more may run inside the restricted zone only from 21:00 to 06:00. Trucks under 2 tonnes may run at any time except 06:00 to 09:00 and 16:00 to 19:30. Since 30 April 2026, pickups may run at any hour. The zone now reaches Ring Road 3.5."
+      "a": "Under Hanoi's Decision 01/2026, in force since 15 January 2026, trucks of 2 tonnes or more may run inside the restricted zone only from 21:00 to 06:00. Trucks under 2 tonnes may run at any time except 06:00 to 09:00 and 16:00 to 19:30. Since 30 April 2026, pickups may run at any hour. The zone now reaches Ring Road 3.5. Since 1 January 2027, a low-emission zone in parts of Hoàn Kiếm and Cửa Nam wards also bans petrol and diesel trucks with a total weight above 3.5 tonnes."
     },
     {
       "q": "Do Hanoi movers survey my home before giving a price?",
@@ -411,13 +411,18 @@
       "title": "Từ 30/4, Hà Nội cho phép xe bán tải hoạt động 24/24 giờ",
       "publisher": "Báo Nhân Dân",
       "url": "https://nhandan.vn/tu-304-ha-noi-cho-phep-xe-ban-tai-hoat-dong-2424-gio-post959472.html"
+    },
+    {
+      "title": "Từ 1-1-2027, Hà Nội mở rộng vùng phát thải thấp, xe công nghệ chạy xăng bị cấm lưu thông",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tu-1-1-2027-ha-noi-mo-rong-vung-phat-thai-thap-xe-cong-nghe-chay-xang-bi-cam-luu-thong-100261222131016702.htm"
     }
   ],
   "related": [
     "hanoi-vs-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-21",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "05c59c312a79446646f48c43a521022116954efdaa999c9bd1197d2de9f80fc0",

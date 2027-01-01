@@ -1,15 +1,15 @@
 {
   "slug": "chuyen-nha-tphcm-checklist-chi-phi-xe-tai",
-  "title": "Checklist chuyển nhà ở TP. Hồ Chí Minh (2026)",
+  "title": "Checklist chuyển nhà ở TP. Hồ Chí Minh (2027)",
   "description": "Checklist theo mốc thời gian khi chuyển nhà ở TP. Hồ Chí Minh: báo chủ nhà, chi phí xe tải và Grab, giờ xe tải, đặt thang máy, internet và điện.",
   "h1": "Chuyển nhà ở TP. Hồ Chí Minh: checklist từ lúc báo chủ nhà đến đêm đầu tiên",
   "eyebrow": "Sống ở Saigon",
-  "intro": "Muốn chuyển nhà ở TP. Hồ Chí Minh, hãy bắt đầu ít nhất 30 ngày trước: báo chủ nhà bằng văn bản, đặt xe tải hoặc xe qua ứng dụng, đặt trước thang máy ở cả hai tòa nhà, và thu xếp internet và điện trước ngày chuyển. Các bước dưới đây theo đúng thứ tự đó và đưa ra giá dịch vụ chuyển nhà tính đến ngày 7 tháng 12 năm 2026.",
+  "intro": "Muốn chuyển nhà ở TP. Hồ Chí Minh, hãy bắt đầu ít nhất 30 ngày trước: báo chủ nhà bằng văn bản, đặt xe tải hoặc xe qua ứng dụng, đặt trước thang máy ở cả hai tòa nhà, và thu xếp internet và điện trước ngày chuyển. Các bước dưới đây theo đúng thứ tự đó và đưa ra giá dịch vụ chuyển nhà tính đến ngày 1 tháng 1 năm 2027.",
   "keyPoints": [
     "Luật yêu cầu người thuê nhà tự chấm dứt hợp đồng phải báo trước **ít nhất 30 ngày**, trừ khi hợp đồng có quy định khác, theo LuatVietnam (Luật Nhà ở 2023, Điều 172).",
     "Giá chuyển nhà được tính theo kích cỡ xe, quãng đường và số nhân công khuân vác: Saigon Express niêm yết xe 500 kg ở mức {{vnd:400000}} cho 10 km đầu, chưa gồm VAT (trang cập nhật ngày 19 tháng 9 năm 2026).",
-    "Xe GrabExpress 500 kg chở tối đa hàng kích thước 1,6 × 1,2 × 1,2 m, và không kiện nào nặng quá 50 kg, theo Grab (đọc ngày 7 tháng 12 năm 2026).",
-    "Lệnh cấm xe tải nội thành chặt hơn (cấm xe trên 1 tấn từ 6:00–22:00) mới chỉ là dự thảo vào ngày 28 tháng 8 năm 2026, theo Tuổi Trẻ. Hãy hỏi đơn vị chuyển nhà của bạn họ áp dụng khung giờ nào.",
+    "Xe GrabExpress 500 kg chở tối đa hàng kích thước 1,6 × 1,2 × 1,2 m, và không kiện nào nặng quá 50 kg, theo Grab (đọc ngày 1 tháng 1 năm 2027).",
+    "Xe tải đến 2,5 tấn bị cấm vào nội thành 6:00–9:00 và 16:00–20:00, xe nặng hơn bị cấm 6:00–22:00. Dự thảo chặt hơn (cấm xe trên 1 tấn từ 6:00–22:00) chưa có tin được ký tính đến ngày 1 tháng 1 năm 2027.",
     "FPT chỉ chuyển dịch vụ internet trong cùng tỉnh hoặc thành phố, và phí phụ thuộc vào chi nhánh cùng thời gian bạn đã là khách hàng, theo FPT Telecom."
   ],
   "sections": [
@@ -126,7 +126,7 @@
         },
         {
           "type": "p",
-          "text": "Saigon Moving niêm yết một gói chuyển nhà trọn gói, có trụ sở ở Bình Thạnh, với giá {{vnd:1250000}} trên gian hàng eno.vn của họ, tính đến ngày 7 tháng 12 năm 2026. Saigon Moving là công ty chuyển nhà và là đối tác chính thức của eno.vn. Niêm yết không nói gói bao gồm những gì, nên hãy hỏi qua chat tại [gian hàng Saigon Moving](/saigonmoving) trước khi đặt. Giá thay đổi theo từng lần chuyển. Các đơn vị khác có ở [danh mục dịch vụ](/c/services) của eno.vn."
+          "text": "Saigon Moving niêm yết một gói chuyển nhà trọn gói, có trụ sở ở Bình Thạnh, với giá {{vnd:1250000}} trên gian hàng eno.vn của họ, tính đến ngày 1 tháng 1 năm 2027. Saigon Moving là công ty chuyển nhà và là đối tác chính thức của eno.vn. Theo tin đăng, gói gồm khảo sát, vật liệu đóng gói, tháo rời và bọc nội thất, bốc xếp, xe tải phù hợp và dỡ hàng, kèm xếp lại đồ đạc khi có yêu cầu; {{vnd:1250000}} là giá chuyến nhỏ nhất: xe van 800 kg cho 10 km đầu cộng bốc xếp hai đầu. Hãy hỏi tổng giá qua chat tại [gian hàng Saigon Moving](/saigonmoving) trước khi đặt. Giá thay đổi theo từng lần chuyển. Các đơn vị khác có ở [danh mục dịch vụ](/c/services) của eno.vn."
         },
         {
           "type": "callout",
@@ -142,7 +142,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Xe Grab phù hợp với căn studio hoặc phòng chỉ có vài thùng, nệm và vài món nhỏ. Xe không chở được đồ nội thất lớn. Theo Grab Vietnam, tính đến ngày 7 tháng 12 năm 2026, xe 500 kg chở tổng hàng tối đa 1,6 × 1,2 × 1,2 m, còn xe 1.000 kg chở tối đa 2 × 1,5 × 1,5 m."
+          "text": "Xe Grab phù hợp với căn studio hoặc phòng chỉ có vài thùng, nệm và vài món nhỏ. Xe không chở được đồ nội thất lớn. Theo Grab Vietnam, tính đến ngày 1 tháng 1 năm 2027, xe 500 kg chở tổng hàng tối đa 1,6 × 1,2 × 1,2 m, còn xe 1.000 kg chở tối đa 2 × 1,5 × 1,5 m."
         },
         {
           "type": "p",
@@ -150,7 +150,7 @@
         },
         {
           "type": "table",
-          "caption": "Xe Grab hay công ty chuyển nhà tại TP. Hồ Chí Minh (trang Grab Vietnam và SEC Group, đọc ngày 7 tháng 12 năm 2026)",
+          "caption": "Xe Grab hay công ty chuyển nhà tại TP. Hồ Chí Minh (trang Grab Vietnam và SEC Group, đọc ngày 1 tháng 1 năm 2027)",
           "headers": [
             "Nhu cầu",
             "Xe GrabExpress",
@@ -191,7 +191,7 @@
         },
         {
           "type": "p",
-          "text": "Tháng 8 năm 2026, Sở Xây dựng thành phố đề xuất các quy định chặt hơn. Theo Tuổi Trẻ, tính đến ngày 28 tháng 8 năm 2026, dự thảo sẽ cấm xe chở trên 1 tấn vào khu vực nội thành bị hạn chế từ 6:00 đến 22:00. Xe từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Vào ngày đó, quy định mới chỉ là dự thảo chờ Ủy ban Nhân dân thông qua, chưa có hiệu lực."
+          "text": "Theo [Quyết định 23/2018/QĐ-UBND](https://english.luatvietnam.vn/decision-no-23-2018-qd-ubnd-dated-july-19-2018-of-the-peoples-committee-of-ho-chi-minh-city-on-the-restriction-of-cargo-vehicles-and-trucks-and-gra-169430-doc2.html), được sửa đổi năm 2019, xe tải đến 2,5 tấn không được vào nội thành từ 6:00 đến 9:00 và từ 16:00 đến 20:00, còn xe trên 2,5 tấn không được vào từ 6:00 đến 22:00. Biển báo trên đường có thể chặt hơn. Tháng 8 năm 2026, Sở Xây dựng thành phố đề xuất các quy định chặt hơn. Theo Tuổi Trẻ, tính đến ngày 28 tháng 8 năm 2026, dự thảo sẽ cấm xe chở trên 1 tấn vào khu vực nội thành bị hạn chế từ 6:00 đến 22:00. Xe từ 1 tấn trở xuống sẽ bị hạn chế từ 6:00 đến 9:00 và từ 15:00 đến 20:00. Vào ngày đó, quy định mới chỉ là dự thảo chờ Ủy ban Nhân dân thông qua, chưa có hiệu lực. Tính đến ngày 1 tháng 1 năm 2027, chúng tôi chưa thấy tin nào cho biết dự thảo đã được ký."
         },
         {
           "type": "h3",
@@ -215,7 +215,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy báo bằng văn bản ít nhất 30 ngày, trừ khi hợp đồng quy định thời hạn khác. Theo LuatVietnam, Điều 172 của Luật Nhà ở 2023 đặt quy định 30 ngày này cho bên tự chấm dứt hợp đồng thuê."
+          "text": "Hãy báo bằng văn bản ít nhất 30 ngày, trừ khi hợp đồng quy định thời hạn khác. Theo LuatVietnam, Điều 172 của Luật Nhà ở 2023 đặt quy định 30 ngày này cho bên tự chấm dứt hợp đồng thuê. [Luật Nhà ở mới](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm) số 56/2026/QH16 có hiệu lực từ ngày 1/7/2027 và giao Chính phủ quy định các trường hợp đơn phương chấm dứt hợp đồng thuê nhà ở (Điều 122), nên hãy ghi rõ thời hạn báo trước và điều kiện trả nhà sớm trong hợp đồng thuê mới."
         },
         {
           "type": "p",
@@ -241,7 +241,7 @@
         },
         {
           "type": "p",
-          "text": "Gọi FPT theo số 1900 6600, hoặc đến cửa hàng FPT với giấy tờ tùy thân của chủ hợp đồng hoặc hộ chiếu, cùng hợp đồng. Theo FPT Telecom, tính đến ngày 7 tháng 12 năm 2026, chỉ có thể đổi địa điểm trong cùng tỉnh hoặc thành phố. Phí phụ thuộc vào chi nhánh và thời gian bạn đã sử dụng dịch vụ, và việc chuyển có thể miễn phí. Nếu người khác đi thay bạn, họ cần giấy tờ tùy thân của chính họ và của chủ hợp đồng."
+          "text": "Gọi FPT theo số 1900 6600, hoặc đến cửa hàng FPT với giấy tờ tùy thân của chủ hợp đồng hoặc hộ chiếu, cùng hợp đồng. Theo FPT Telecom, tính đến ngày 1 tháng 1 năm 2027, chỉ có thể đổi địa điểm trong cùng tỉnh hoặc thành phố. Phí phụ thuộc vào chi nhánh và thời gian bạn đã sử dụng dịch vụ, và việc chuyển có thể miễn phí. Nếu người khác đi thay bạn, họ cần giấy tờ tùy thân của chính họ và của chủ hợp đồng."
         },
         {
           "type": "h3",
@@ -313,7 +313,7 @@
     },
     {
       "q": "Có lệnh cấm xe tải khi chuyển nhà ở TP. Hồ Chí Minh không?",
-      "a": "TP. Hồ Chí Minh hạn chế xe tải ở nội thành vào một số giờ nhất định. Ngày 28 tháng 8 năm 2026, Tuổi Trẻ đưa tin về một dự thảo sẽ cấm xe chở trên 1 tấn vào khu vực hạn chế từ 6:00 đến 22:00. Xe nhẹ hơn sẽ bị hạn chế vào giờ cao điểm sáng và chiều. Quy định đó mới là dự thảo, chưa có hiệu lực. Hãy hỏi công ty chuyển nhà họ dùng khung giờ nào trên tuyến của bạn."
+      "a": "TP. Hồ Chí Minh hạn chế xe tải ở nội thành vào một số giờ nhất định. Xe tải đến 2,5 tấn không được vào từ 6:00 đến 9:00 và từ 16:00 đến 20:00, xe nặng hơn không được vào từ 6:00 đến 22:00. Ngày 28 tháng 8 năm 2026, Tuổi Trẻ đưa tin về một dự thảo sẽ cấm xe chở trên 1 tấn vào khu vực hạn chế từ 6:00 đến 22:00. Xe nhẹ hơn sẽ bị hạn chế vào giờ cao điểm sáng và chiều. Tính đến ngày 1 tháng 1 năm 2027, chúng tôi chưa thấy tin nào cho biết dự thảo đã được ký. Hãy hỏi công ty chuyển nhà họ dùng khung giờ nào trên tuyến của bạn."
     },
     {
       "q": "Tôi phải báo chủ nhà ở Saigon trước bao lâu?",
@@ -329,7 +329,7 @@
     },
     {
       "q": "Saigon Moving trên eno.vn là gì?",
-      "a": "Saigon Moving là công ty chuyển nhà tại TP. Hồ Chí Minh và là đối tác chính thức của eno.vn. Gian hàng eno.vn của họ niêm yết một gói chuyển nhà trọn gói có trụ sở ở Bình Thạnh. Niêm yết không nói rõ gói gồm những gì, và giá cuối cùng thay đổi theo từng lần chuyển. Hãy gửi cho Saigon Moving ảnh đồ đạc và cả hai địa chỉ qua chat của eno.vn, rồi yêu cầu báo giá bằng văn bản."
+      "a": "Saigon Moving là công ty chuyển nhà tại TP. Hồ Chí Minh và là đối tác chính thức của eno.vn. Gian hàng eno.vn của họ niêm yết một gói chuyển nhà trọn gói có trụ sở ở Bình Thạnh. Theo tin đăng, gói gồm khảo sát, vật liệu đóng gói, tháo rời và bọc nội thất, bốc xếp, xe tải phù hợp và dỡ hàng, kèm xếp lại đồ đạc khi có yêu cầu. Giá cuối cùng thay đổi theo từng lần chuyển. Hãy gửi cho Saigon Moving ảnh đồ đạc và cả hai địa chỉ qua chat của eno.vn, rồi yêu cầu báo giá bằng văn bản."
     },
     {
       "q": "Người thuê nhà ở TP. Hồ Chí Minh có trả giá điện sinh hoạt thông thường không?",
@@ -371,6 +371,16 @@
       "title": "Đảm bảo người thuê nhà sử dụng điện đúng giá quy định",
       "publisher": "Sài Gòn Giải Phóng",
       "url": "https://www.sggp.org.vn/dam-bao-nguoi-thue-nha-su-dung-dien-dung-gia-quy-dinh-post797260.html"
+    },
+    {
+      "title": "Decision No. 23/2018/QD-UBND of the People's Committee of Ho Chi Minh City on the restriction of cargo vehicles and trucks in the inner city",
+      "publisher": "Ho Chi Minh City People's Committee (text on LuatVietnam)",
+      "url": "https://english.luatvietnam.vn/decision-no-23-2018-qd-ubnd-dated-july-19-2018-of-the-peoples-committee-of-ho-chi-minh-city-on-the-restriction-of-cargo-vehicles-and-trucks-and-gra-169430-doc2.html"
+    },
+    {
+      "title": "Toàn văn Luật Nhà ở số 56/2026/QH16",
+      "publisher": "Cổng Thông tin điện tử Chính phủ",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
     }
   ],
   "related": [
@@ -379,7 +389,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "3f853b6bf80ea5551c278044d920f6cee00deb01656e81c2bef349b19dc2b5c7",

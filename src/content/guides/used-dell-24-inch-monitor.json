@@ -1,13 +1,13 @@
 {
   "slug": "used-dell-24-inch-monitor",
   "title": "Used Dell 24-Inch Monitor: Models, Prices, Checks",
-  "description": "Used Dell 24-inch monitors in Vietnam: which model is which, shop resale prices from November 2026, and how to check the service tag, ports and pixels.",
+  "description": "Used Dell 24-inch monitors in Vietnam: which model is which, shop resale prices from January 2027, and how to check the service tag, ports and pixels.",
   "h1": "Used Dell 24-inch monitors: the models, what shops charge and what to check before you buy",
   "eyebrow": "Used electronics",
   "intro": "Most used Dell 24-inch monitors are 23.8-inch IPS screens such as the P2419H, U2419H and S2421HN, and Vietnamese shops reselling them in November 2026 gave 3 to 6 months' warranty. Check the model letters and the service tag on the back label before you message a seller. The letters tell you the ports, the refresh rate and whether the monitor can charge a laptop.",
   "keyPoints": [
     "Dell's 24-inch class has a **60.47 cm (23.8-inch)** viewable diagonal, according to Dell's own spec page for the P2425H. \"24\" is the size class in Dell's own product name (\"Dell 24 Monitor\"), rounded up from 23.8.",
-    "On 27 November 2026, used units at HACOM and CellphoneS were priced from {{vnd:2290000}} (S2421HN) to {{vnd:3990000}} (U2421E). A new U2424H was {{vnd:4890000}} at CellphoneS.",
+    "On 1 January 2027, used units at HACOM and CellphoneS were listed from {{vnd:2299000}} (P2419H) to {{vnd:4090000}} (U2421E), and none of those listings was plainly in stock. A new U2424H was {{vnd:5190000}} at CellphoneS.",
     "Monitors made since 2016 have a **Service Tag** on the rear label and in the on-screen menu, and you can look it up on Dell's support site. According to Dell, monitors made before 2016 have only a serial number.",
     "Under Dell's pixel guidelines, a single bright pixel gets a covered monitor's panel replaced during warranty. Up to 5 dark subpixels count as normal on most models.",
     "Only some models charge a laptop. The U2421E's USB-C port supplies 90 W, but Dell says the P2425H's USB-C port is data only, with up to 15 W."
@@ -95,11 +95,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 27 November 2026, Vietnamese shops priced used Dell 24-inch monitors from {{vnd:2290000}} to {{vnd:3990000}}, with 3 to 6 months of shop warranty. Several of these listings were out of stock, so treat the prices as a benchmark, not as stock you can buy today."
+          "text": "On 1 January 2027, Vietnamese shops listed used Dell 24-inch monitors from {{vnd:2299000}} to {{vnd:4090000}}, with 3 to 6 months of shop warranty. HACOM marked its two listings as discontinued and CellphoneS showed its used units as out of stock, so treat the prices as a benchmark, not as stock you can buy today."
         },
         {
           "type": "table",
-          "caption": "Shop prices for Dell 24-inch monitors, as read on the retailers' pages on 27 November 2026 (VAT included)",
+          "caption": "Shop prices for Dell 24-inch monitors, as read on the retailers' pages on 1 January 2027 (VAT included)",
           "headers": [
             "Model and condition",
             "Shop",
@@ -110,37 +110,37 @@
             [
               "S2421HN, used",
               "CellphoneS",
-              "{{vnd:2290000}} (out of stock)",
+              "{{vnd:2390000}} (out of stock)",
               "6 months"
             ],
             [
               "P2419H, used, no box",
               "HACOM",
-              "{{vnd:2299000}}",
+              "{{vnd:2299000}} (marked discontinued)",
               "3 months"
             ],
             [
               "U2419H, used",
               "HACOM",
-              "{{vnd:3499000}}",
+              "{{vnd:3499000}} (marked discontinued)",
               "3 months"
             ],
             [
               "U2421E, used",
               "CellphoneS",
-              "{{vnd:3990000}} (out of stock)",
+              "{{vnd:4090000}} (out of stock)",
               "6 months"
             ],
             [
               "P2423D, used",
               "CellphoneS",
-              "Price on request",
+              "Price on request (out of stock)",
               "6 months"
             ],
             [
               "U2424H, new",
               "CellphoneS",
-              "{{vnd:4890000}}",
+              "{{vnd:5190000}}",
               "36 months (manufacturer)"
             ]
           ]
@@ -363,7 +363,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-27",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "3dc4b0ab5e9d1249cec9fad4b65f013f4bdc0fa8720520549d71bdc204c2a97e",

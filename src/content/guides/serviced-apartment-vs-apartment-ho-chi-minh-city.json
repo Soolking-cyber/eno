@@ -308,7 +308,7 @@
         },
         {
           "type": "p",
-          "text": "Household electricity has been billed on a five-tier tariff since 1 November 2026, under Decision 2892/QĐ-BCT of the Ministry of Industry and Trade. According to [SGGP](https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html), as of November 2026 the tiers run from {{vnd:1901}} a kWh at the lowest to {{vnd:3844}} a kWh at the top, before VAT. Each price applies only to the kWh used within its own tier, so a heavy month costs more per unit."
+          "text": "Household electricity has been billed on a five-tier tariff since 1 November 2026, under Decision 2892/QĐ-BCT of the Ministry of Industry and Trade. According to [SGGP](https://www.sggp.org.vn/chi-tiet-gia-ban-le-dien-ap-dung-tu-ngay-1-11-2026-post880092.html), as of November 2026 the tiers run from {{vnd:1901}} a kWh at the lowest to {{vnd:3844}} a kWh at the top, before VAT. Each price applies only to the kWh used within its own tier, so a heavy month costs more per unit. From 1 January 2027 the VAT added on top of household electricity is 10% again, as the temporary 8% rate has ended, according to [Thanh Niên](https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm)."
         },
         {
           "type": "h3",
@@ -386,7 +386,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Get every inclusion, the deposit terms and the notice period in writing before you pay anything. Under the 2023 Housing Law a home lease must be in writing, but it does not have to be notarised unless the parties want it, according to [Thư viện Nhà đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html), citing Articles 163 and 164."
+          "text": "Get every inclusion, the deposit terms and the notice period in writing before you pay anything. Under the 2023 Housing Law a home lease must be in writing, but it does not have to be notarised unless the parties want it, according to [Thư viện Nhà đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html), citing Articles 163 and 164. From 1 July 2027 a [new Housing Law](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm), No. 56/2026/QH16, applies instead: a lease must still be in writing (Article 119), and the Government is to say which housing contracts must be notarised (Article 120)."
         },
         {
           "type": "steps",
@@ -464,7 +464,7 @@
     },
     {
       "q": "Does an apartment lease in tp HCM need to be notarised?",
-      "a": "An apartment lease in Ho Chi Minh City does not have to be notarised. Under Article 164 of Vietnam's 2023 Housing Law, a home lease needs notarisation only if the parties want it. Article 163 requires the lease to be in writing, with the parties' names, a description of the home, the price, the payment terms, the lease term, and both sides' rights and duties."
+      "a": "An apartment lease in Ho Chi Minh City does not have to be notarised. Under Article 164 of Vietnam's 2023 Housing Law, a home lease needs notarisation only if the parties want it. Article 163 requires the lease to be in writing, with the parties' names, a description of the home, the price, the payment terms, the lease term, and both sides' rights and duties. A new Housing Law replaces that law on 1 July 2027. It keeps the written contract and leaves it to the Government to say which housing contracts must be notarised."
     },
     {
       "q": "How is electricity charged in a rented apartment in Ho Chi Minh City?",
@@ -515,6 +515,16 @@
       "title": "Thị trường căn hộ dịch vụ TP.HCM giữ nhịp ổn định, nguồn cung hạng sang chờ bứt phá từ năm 2028",
       "publisher": "Báo Pháp Luật Việt Nam",
       "url": "https://doanhnhan.baophapluat.vn/thi-truong-can-ho-dich-vu-tp-hcm-giu-nhip-on-dinh-nguon-cung-hang-sang-cho-but-pha-tu-nam-2028.html"
+    },
+    {
+      "title": "TOÀN VĂN: Luật Nhà ở",
+      "publisher": "Government Portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
+    },
+    {
+      "title": "Hết giảm thuế GTGT, giá hàng hóa tết áp lực tăng",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/het-giam-thue-gtgt-gia-hang-hoa-tet-ap-luc-tang-185261229000316518.htm"
     }
   ],
   "related": [

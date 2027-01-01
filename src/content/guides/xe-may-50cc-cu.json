@@ -27,7 +27,7 @@
         },
         {
           "type": "table",
-          "caption": "Giá rao tại TP. Hồ Chí Minh trên [Chợ Tốt](https://xe.chotot.com/tags/xe-tay-ga-50cc-tp-hcm) và [Muaban.net](https://muaban.net/tags/xe-may-50cc-cu-gia-re-tphcm), đọc ngày 25 tháng 12 năm 2026. Đây là giá người bán tự đưa ra, không phải giá chốt; chưa xe nào được kiểm tra.",
+          "caption": "Giá rao tại TP. Hồ Chí Minh trên [Chợ Tốt](https://xe.chotot.com/tags/xe-tay-ga-50cc-tp-hcm) và [Muaban.net](https://muaban.net/tags/xe-may-50cc-cu-gia-re-tphcm), đọc ngày 25 tháng 12 năm 2026. Đây là giá người bán tự đưa ra, không phải giá chốt; chưa xe nào được kiểm tra. Từ ngày 4/1/2027, tin xe máy của Muaban.net chuyển sang muaxemay.net ([thông báo](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).",
           "headers": [
             "Mẫu xe",
             "Xe đời cũ hơn",
@@ -248,7 +248,7 @@
         },
         {
           "type": "p",
-          "text": "Hiện lệ phí trước bạ có thể bằng không. Thông tư 117/2026 giảm 100% khoản này cho xe mô tô cũ từ ngày 15 tháng 8 năm 2026 đến ngày 28 tháng 2 năm 2027, theo [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/neu-dang-co-y-dinh-mua-o-to-xe-may-cu-nen-mua-ngay-truoc-ngay-01-3-2027-883-112271-article.html). Bạn phải khai trực tuyến bằng tài khoản định danh điện tử mức độ 2, và người bán phải có đủ thông tin cần thiết trong ứng dụng VNeID. Văn bản ghi \"xe mô tô\", nên hãy hỏi cơ quan thuế xem xe gắn máy của bạn có được áp dụng tương tự không."
+          "text": "Hiện lệ phí trước bạ có thể bằng không. Thông tư 117/2026 giảm 100% khoản này cho xe mô tô cũ từ ngày 15 tháng 8 năm 2026 đến ngày 28 tháng 2 năm 2027, theo [LuatVietnam](https://luatvietnam.vn/linh-vuc-khac/neu-dang-co-y-dinh-mua-o-to-xe-may-cu-nen-mua-ngay-truoc-ngay-01-3-2027-883-112271-article.html). Bạn phải khai trực tuyến bằng tài khoản định danh điện tử mức độ 2, và người bán phải có đủ thông tin cần thiết trong ứng dụng VNeID. Văn bản ghi \"xe mô tô\", nên hãy hỏi cơ quan thuế xem xe gắn máy của bạn có được áp dụng tương tự không. Mức giảm dành cho công dân Việt Nam, [theo LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html), nên người mua là người nước ngoài hãy hỏi cơ quan thuế xem mình phải nộp bao nhiêu."
         },
         {
           "type": "p",
@@ -272,7 +272,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy bắt đầu với hai trang rao vặt lớn để nắm khoảng giá, rồi đi xem xe trực tiếp. Nếu muốn xe mới có nguồn gốc rõ ràng, hãy chọn đại lý."
+          "text": "Hãy bắt đầu với các tin rao vặt trên mạng để nắm khoảng giá, rồi đi xem xe trực tiếp. Nếu muốn xe mới có nguồn gốc rõ ràng, hãy chọn đại lý."
         },
         {
           "type": "table",
@@ -291,7 +291,7 @@
               "Phần lớn tin không ghi số km đã chạy"
             ],
             [
-              "[Muaban.net](https://muaban.net/tags/xe-may-50cc-cu-gia-re-tphcm)",
+              "[Muaban.net](https://muaban.net/tags/xe-may-50cc-cu-gia-re-tphcm) (chuyển sang muaxemay.net từ 4/1/2027)",
               "{{vnd:4500000-29000000}} ở trang đầu",
               "Tìm xe đời cũ kiểu Cub, Dream và Wave",
               "Nhiều tin không ghi năm sản xuất"
@@ -455,6 +455,16 @@
       "title": "Motorbike rental in Ho Chi Minh City",
       "publisher": "eno.vn",
       "url": "https://eno.vn/motorbike-rental-ho-chi-minh-city"
+    },
+    {
+      "title": "Từ 15/8/2026, người dân đăng ký xe mô tô từ lần 2 được miễn 100% lệ phí trước bạ",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html"
+    },
+    {
+      "title": "Thông báo Muaban.net thay đổi hệ thống website",
+      "publisher": "Muaban.net",
+      "url": "https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/"
     }
   ],
   "related": [

@@ -1,5 +1,5 @@
 {
- "source": "b63f3a661cf9118e",
+ "source": "0700e073d754f0c6",
  "strings": {
   "Self-drive car rental in Vietnam: car classes and licences": "베트남 셀프 드라이브 렌터카: 차급별 좌석과 필요 면허",
   "Seats, luggage, rental models and the licence each needs, from small hatchback to 16-seat van, with the 18-seat catch and what foreign drivers must carry.": "소형 해치백부터 16인승 승합차까지 차급별 좌석, 적재 공간, 렌터카 모델, 필요한 면허를 정리했습니다. 18인승 차량의 함정과 외국인 운전자가 지참할 서류도 확인하세요.",
@@ -79,7 +79,7 @@
   "A shop handing you the keys does not make your licence valid. If yours does not qualify, hire a car with a driver, who then needs the right licence instead of you.": "업체가 차 열쇠를 내준다고 해서 면허가 유효해지는 것은 아닙니다. 본인의 면허가 요건에 맞지 않으면 기사 포함 차량을 이용하세요. 그러면 본인 대신 기사가 맞는 면허를 갖추면 됩니다.",
   "What does it cost to rent a car in Vietnam by class?": "베트남 렌터카 비용은 차급별로 얼마일까요?",
   "In Ho Chi Minh City, the smallest hatchbacks start around {{vnd:700000}} a day, and common 7-seaters cost around {{vnd:1000000}}. These are advertised prices and rise around weekends, holidays and Tet.": "호찌민시에서 가장 작은 해치백은 하루 약 {{vnd:700000}}부터이고, 흔한 7인승은 약 {{vnd:1000000}}입니다. 이는 광고에 표시된 가격이며 주말, 공휴일, 뗏(베트남 설) 무렵에는 오릅니다.",
-  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026.": "호찌민시 셀프 드라이브 하루 광고 가격. 첫 번째 가격 열: 2026년 12월 자 [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) 표. 두 번째: 2026년 12월 26일 [eno.vn 렌터카 페이지](/car-rental-ho-chi-minh-city)와 [Quê Hương Group의 eno.vn 페이지](/quehuong)에 표시된 차량.",
+  "Advertised self-drive prices per day in Ho Chi Minh City. First price column: [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) table dated December 2026. Second: cars shown on [eno.vn's own car rental page](/car-rental-ho-chi-minh-city) and on [Quê Hương Group's eno.vn page](/quehuong) on 26 December 2026. From 4 January 2027, Muaban.net lists property only ([notice](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).": "호찌민시 셀프 드라이브 하루 광고 가격. 첫 번째 가격 열: 2026년 12월 자 [Muaban.net](https://muaban.net/cho-thue-o-to-ho-chi-minh-l59-c43) 표. 두 번째: 2026년 12월 26일 [eno.vn 렌터카 페이지](/car-rental-ho-chi-minh-city)와 [Quê Hương Group의 eno.vn 페이지](/quehuong)에 표시된 차량. 2027년 1월 4일부터 Muaban.net은 부동산 매물만 게시합니다([공지](https://muaban.net/wiki/thong-bao-thay-doi-he-thong-website/)).",
   "Muaban.net": "Muaban.net",
   "eno.vn listings": "eno.vn 매물",
   "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)": "{{vnd:700000}} (Hyundai i10), {{vnd:800000}} (Kia Morning)",

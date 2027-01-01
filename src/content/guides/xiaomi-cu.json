@@ -7,7 +7,7 @@
   "intro": "Xiaomi cũ tại Việt Nam có giá khoảng một nửa máy mới: ngày 26 tháng 12 năm 2026, Thế Giới Di Động niêm yết Xiaomi 13, 14, 15 và 17 cũ thấp hơn giá mới từ 44% đến 58%. Cùng một mẫu, nơi khác có thể rẻ hơn nhiều, và một lý do là có những máy được sản xuất cho thị trường Trung Quốc. Hãy xác định bạn đang xem phiên bản nào trước, rồi kiểm tra tài khoản Xiaomi, bootloader, pin và màn hình.",
   "keyPoints": [
     "Xiaomi 15 cũ thường được rao {{vnd:7920000-9680000}} trên [Chợ Tốt](https://www.chotot.com/mua-ban-dien-thoai-xiaomi-sdmd15) và có giá từ {{vnd:11790000}} tại [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/dtdd-xiaomi), đều xem ngày 26 tháng 12 năm 2026.",
-    "Hãy xem giá máy mới trước khi mua máy cũ. [HungMobile](https://hungmobile.vn/dien-thoai/xiaomi) niêm yết Xiaomi 17T Pro mới, chính hãng, bảo hành 18 tháng ở mức {{vnd:16790000}} vào ngày 26 tháng 12 năm 2026.",
+    "Hãy xem giá máy mới trước khi mua máy cũ. [HungMobile](https://hungmobile.vn/dien-thoai/xiaomi) niêm yết Xiaomi 17T Pro mới, chính hãng, bảo hành 18 tháng ở mức {{vnd:16890000}} vào ngày 1 tháng 1 năm 2027.",
     "Điện thoại Xiaomi tại Việt Nam được bảo hành 18 tháng tính từ ngày người đầu tiên mua máy, riêng pin chỉ 6 tháng, theo [Xiaomi Việt Nam](https://www.mi.com/vn/support/warranty/?v=miphone), xem vào tháng 12 năm 2026.",
     "Máy đang bật Tìm thiết bị sẽ bị khóa sau khi khôi phục cài đặt gốc và chỉ mở được bằng mật khẩu của tài khoản đã liên kết, theo [Xiaomi](https://trust.mi.com/docs/miui-security-white-paper-global/2/5). Hãy yêu cầu người bán đăng xuất ngay trước mặt bạn.",
     "Xiaomi 13 hết nhận bản cập nhật bảo mật vào tháng 3 năm 2028, còn Xiaomi 15 vào tháng 3 năm 2031, theo [Trendblog](https://trendblog.net/xiaomi-redmi-poco-realme-tecno-security-update-end-dates/), tính đến ngày 8 tháng 12 năm 2026."
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Xiaomi 13 trên Chợ Tốt vào khoảng {{vnd:4500000-5500000}}, còn Xiaomi 17 Ultra tại chuỗi cửa hàng có thể lên đến {{vnd:25580000}}. Mọi mức giá dưới đây được xem ngày 26 tháng 12 năm 2026. Đây là giá rao bán, không phải giá giao dịch thực tế."
+          "text": "Xiaomi 13 trên Chợ Tốt vào khoảng {{vnd:4500000-5500000}}, còn Xiaomi 17 Ultra tại chuỗi cửa hàng có thể lên đến {{vnd:25580000}}. Mọi mức giá dưới đây được xem ngày 26 tháng 12 năm 2026. Đây là giá rao bán, không phải giá giao dịch thực tế. Đến ngày 1/1/2027, [Thế Giới Di Động](https://www.thegioididong.com/may-doi-tra/dtdd-xiaomi) đã tăng giá khởi điểm của Xiaomi 15 cũ từ {{vnd:11790000}} lên {{vnd:12010000}}, và của 15T cũ từ {{vnd:6980000}} lên {{vnd:7110000}}."
         },
         {
           "type": "table",
@@ -667,7 +667,7 @@
         },
         {
           "type": "p",
-          "text": "Chỉ đúng khi không nơi nào bán máy mới rẻ hơn. [HungMobile](https://hungmobile.vn/dien-thoai/xiaomi) niêm yết 17T Pro mới, chính hãng ở mức {{vnd:16790000}} và 17T mới, chính hãng ở mức {{vnd:12990000}} vào ngày 26 tháng 12 năm 2026; riêng 17T Pro thấp hơn hẳn giá mới trong bảng. Máy cũ rao cao hơn mức đó thì không đáng mua."
+          "text": "Chỉ đúng khi không nơi nào bán máy mới rẻ hơn. [HungMobile](https://hungmobile.vn/dien-thoai/xiaomi) niêm yết 17T Pro mới, chính hãng ở mức {{vnd:16890000}} và 17T mới, chính hãng ở mức {{vnd:12990000}} vào ngày 1 tháng 1 năm 2027; riêng 17T Pro thấp hơn hẳn giá mới trong bảng. Máy cũ rao cao hơn mức đó thì không đáng mua."
         },
         {
           "type": "p",

@@ -143,7 +143,7 @@
             "**Phiếu kiểm tra**: những hạng mục nào đã kiểm tra và những gì đã được sửa hoặc thay.",
             "**Số km**: so sánh đồng hồ km với con số trong tin và với sổ bảo dưỡng nếu có. Một tin ngày 7 tháng 12 năm 2026 không ghi số km nào.",
             "**Xe điện**: các tin VinFast VF8 và Limo Green không có thông tin về pin. Hãy hỏi về tình trạng pin và cách sạc xe trước khi đặt cọc.",
-            "**Giấy tờ**: yêu cầu xem giấy đăng ký xe và kiểm tra thông tin có khớp với xe không (xem phần tiếp theo)."
+            "**Giấy tờ**: yêu cầu xem giấy đăng ký xe và kiểm tra thông tin có khớp với xe không (xem phần tiếp theo). Hỏi cả ngày hết hạn đăng kiểm. Từ ngày 1 tháng 1 năm 2027, xe sản xuất từ năm 2017 đến 2021 tại TP. Hồ Chí Minh phải [đạt khí thải Mức 4](https://tuoitre.vn/tu-1-1-2027-siet-khi-thai-o-to-doi-2017-2021-co-phai-di-dang-kiem-lai-ngay-100261223131733062.htm) ở lần đăng kiểm tiếp theo."
           ]
         },
         {
@@ -164,7 +164,7 @@
         },
         {
           "type": "p",
-          "text": "Trước khi thanh toán, hãy yêu cầu showroom đưa danh sách bằng văn bản các chi phí bao tên bao gồm. Danh sách gồm lệ phí đăng ký, phí biển số và giấy chứng nhận, và phí công chứng. Như vậy sẽ không có khoản nào bị cộng thêm vào cuối."
+          "text": "Trước khi thanh toán, hãy yêu cầu showroom đưa danh sách bằng văn bản các chi phí bao tên bao gồm. Danh sách gồm lệ phí đăng ký, phí biển số và giấy chứng nhận, và phí công chứng. Như vậy sẽ không có khoản nào bị cộng thêm vào cuối. Đến hết ngày 28 tháng 2 năm 2027, người mua là công dân Việt Nam nộp hồ sơ trực tuyến có thể được [giảm 50% lệ phí trước bạ](https://luatvietnam.vn/linh-vuc-khac/neu-dang-co-y-dinh-mua-o-to-xe-may-cu-nen-mua-ngay-truoc-ngay-01-3-2027-883-112271-article.html) với ô tô cũ đến 9 chỗ, nên hãy hỏi ai được hưởng phần giảm này khi mua giá bao tên."
         },
         {
           "type": "h3",
@@ -327,6 +327,16 @@
       "title": "Thủ tục đăng ký xe từ ngày 01/01/2025",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/giao-thong/thu-tuc-dang-ky-xe-tu-ngay-01-01-2025-863-100334-article.html"
+    },
+    {
+      "title": "Registration fee cut on used cars and motorbikes until 28 February 2027 (Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/linh-vuc-khac/neu-dang-co-y-dinh-mua-o-to-xe-may-cu-nen-mua-ngay-truoc-ngay-01-3-2027-883-112271-article.html"
+    },
+    {
+      "title": "Tighter emission level for 2017-2021 cars from 1 January 2027 (Vietnamese)",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tu-1-1-2027-siet-khi-thai-o-to-doi-2017-2021-co-phai-di-dang-kiem-lai-ngay-100261223131733062.htm"
     }
   ],
   "related": [

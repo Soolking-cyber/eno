@@ -1,15 +1,15 @@
 {
   "slug": "rent-car-motorbike-hanoi",
-  "title": "Motorbike rental in Hanoi: prices, deposits, licence (2026)",
-  "description": "Hanoi motorbike rental: eno.vn partner day rates (14 Dec 2026), shops' US$ prices, monthly rates, deposits, the A1 or A licence and self-drive cars.",
+  "title": "Motorbike rental in Hanoi: prices, deposits, licence (2027)",
+  "description": "Hanoi motorbike rental: eno.vn partner day rates (1 Jan 2027), shops' US$ prices, monthly rates, deposits, the A1 or A licence and self-drive cars.",
   "h1": "Renting a motorbike or car in Hanoi: daily and monthly prices, deposits and the licence you need",
   "eyebrow": "Getting around Hanoi",
-  "intro": "In Hanoi you can rent a motorbike by the day from shops such as HIMOTO, an official eno.vn partner that lists a Honda Wave Alpha, Vision and Air Blade on eno.vn (read 14 December 2026). Rentabike Vietnam lists US$5 to US$55 a day and Tigit Motorbikes US$10 to US$60 for one day, by bike (read 14 December 2026). To ride, a visitor needs a 1968-convention international driving permit and a home licence that covers motorbikes. Self-drive cars and cars with a driver are compared below.",
+  "intro": "In Hanoi you can rent a motorbike by the day from shops such as HIMOTO, an official eno.vn partner that lists a Honda Wave Alpha, Vision and Air Blade on eno.vn (read 1 January 2027). Rentabike Vietnam lists US$5 to US$55 a day and Tigit Motorbikes US$10 to US$60 for one day, by bike (read 1 January 2027). To ride, a visitor needs a 1968-convention international driving permit and a home licence that covers motorbikes. Self-drive cars and cars with a driver are compared below.",
   "keyPoints": [
     "Article 57(8) of the 2024 Road Traffic Law says that to ride or drive yourself in Vietnam as a visitor, you must carry a **1968 Vienna Convention international driving permit together with your national licence**, valid for the vehicle class. See [our IDP guide](/guides/international-driving-permit-vietnam).",
     "Motorbikes up to 125 cc need class A1, and bigger bikes need class A. Under Article 57(1) of the same law, a car with up to 8 passenger seats needs class B.",
     "According to [Sigo's Hanoi page](https://www.sigo.vn/thue-xe-tu-lai-ha-noi), as of December 2026, a 4-seat self-drive car costs about {{vnd:500000-1200000}} a day on weekdays. Weekend and holiday prices can be 30-80% higher.",
-    "HIMOTO, an official eno.vn partner, lists Hanoi day rates on eno.vn from {{vnd:130000}} (Honda Wave Alpha) to {{vnd:200000}} (VinFast e-scooters). It also lists a rent-to-own plan at {{vnd:1200000}} a month for 6 to 24 months (listings read 14 December 2026). [Rentabike Vietnam](https://rentabikevn.com/) and [Tigit Motorbikes](https://tigitmotorbikes.com/prices) price in US dollars, and Tigit's rate per day falls for 7, 14 and 30-day rentals.",
+    "HIMOTO, an official eno.vn partner, lists Hanoi day rates on eno.vn from {{vnd:130000}} (Honda Wave Alpha) to {{vnd:200000}} (VinFast e-scooters) for rentals of 1 to 4 days with older model years, and less per day for longer. It also lists a rent-to-own plan from {{vnd:1200000}} a month for 6 to 24 months (listings read 1 January 2027). [Rentabike Vietnam](https://rentabikevn.com/) and [Tigit Motorbikes](https://tigitmotorbikes.com/prices) price in US dollars, and Tigit's rate per day falls for 7, 14 and 30-day rentals.",
     "Deposits vary widely between providers. They can be a card pre-authorisation, cash, a motorbike with its papers, or your passport held until you return the bike. Never pay anything before you have seen the vehicle and the contract."
   ],
   "sections": [
@@ -33,10 +33,10 @@
           ],
           "rows": [
             [
-              "**HIMOTO**: motorbike and e-scooter rental shop, an official eno.vn partner. Its listings give Hoan Kiem, Hanoi",
+              "**HIMOTO**: motorbike and e-scooter rental shop, an official eno.vn partner. Its listings give Hoan Kiem, Hanoi, and name six pick-up shops",
               "Visitors and residents who want a scooter by the day, or a monthly rent-to-own plan",
               "Listings shown in 23 languages on eno.vn, and chat is translated",
-              "Day rates from {{vnd:130000}} (Wave Alpha) to {{vnd:200000}} (VinFast e-scooters). Rent-to-own {{vnd:1200000}} a month for 6 to 24 months. Deposit not stated in the listings",
+              "Day rates for 1 to 4 days from {{vnd:130000}} (Wave Alpha) to {{vnd:200000}} (VinFast e-scooters), less for longer. Deposit {{vnd:1000000-3000000}}. Rent-to-own from {{vnd:1200000}} a month for 6 to 24 months (read 1 January 2027)",
               "eno.vn chat on each listing at [/himoto](/himoto)"
             ],
             [
@@ -92,7 +92,7 @@
         },
         {
           "type": "p",
-          "text": "Daily rates change with the season and the model, so treat these as the providers' published prices on the day we read them. Ask the provider for the current price before you book. The US-dollar shops list large touring and dual-sport bikes. HIMOTO's listings are scooters, small Hondas and VinFast e-scooters."
+          "text": "Daily rates change with the season and the model, so treat these as the providers' published prices on the day we read them. Ask the provider for the current price before you book. The US-dollar shops list large touring and dual-sport bikes. HIMOTO's listings are scooters, small Hondas and VinFast e-scooters. From 1 January 2027, Hanoi's low-emission zone in parts of Hoan Kiem and Cua Nam wards bars petrol motorbikes used for app-based rides or deliveries. In the walking-street and night-market core by Hoàn Kiếm Lake, motorbikes and cars are also barred from 19:00 to 24:00 on Friday, Saturday and Sunday, so plan where you collect and park ([An ninh Thủ đô](https://anninhthudo.vn/tu-1-1-2027-cam-xe-may-cong-nghe-chay-xang-va-xe-tai-tu-35-tan-diesel-vao-vung-phat-thai-thap-post682163.antd))."
         }
       ]
     },
@@ -102,11 +102,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On HIMOTO's eno.vn listings, read on 14 December 2026, a Honda Wave Alpha costs {{vnd:130000}} a day, a Vision or Air Blade {{vnd:160000}} and a VinFast e-scooter {{vnd:200000}}. On the websites of Rentabike Vietnam and Tigit Motorbikes, read the same day, small scooters and Hondas cost US$5 to US$15 a day. Large adventure bikes cost more, and at Tigit the price per day falls the longer you rent."
+          "text": "On HIMOTO's eno.vn listings, read on 1 January 2027, a rental of 1 to 4 days starts at {{vnd:130000}} a day for a Honda Wave Alpha, {{vnd:160000}} for a Vision or Air Blade and {{vnd:200000}} for a VinFast e-scooter. Newer model years cost more. On the websites of Rentabike Vietnam and Tigit Motorbikes, read the same day, small scooters and Hondas cost US$5 to US$15 a day. Large adventure bikes cost more, and at Tigit the price per day falls the longer you rent."
         },
         {
           "type": "table",
-          "caption": "Prices from HIMOTO's eno.vn listings, read 14 December 2026, and from Rentabike's and Tigit's own websites, read 14 December 2026",
+          "caption": "Prices from HIMOTO's eno.vn listings, read 1 January 2027, and from Rentabike's and Tigit's own websites, read 1 January 2027",
           "headers": [
             "Shop",
             "Day rates shown",
@@ -116,9 +116,9 @@
           "rows": [
             [
               "HIMOTO (official eno.vn partner, Hoan Kiem)",
-              "Wave Alpha {{vnd:130000}}; Vision, Air Blade {{vnd:160000}}; VinFast Feliz 2025, Evo Grand, Evo 200 Lite {{vnd:200000}} a day",
-              "Rent-to-own {{vnd:1200000}} a month, 6 to 24 months",
-              "Not stated in the listings. Ask HIMOTO in eno.vn chat"
+              "1 to 4 days, from: Wave Alpha {{vnd:130000}}; Vision, Air Blade {{vnd:160000}}; VinFast Feliz 2025, Evo Grand, Evo 200 Lite {{vnd:200000}} a day",
+              "Lower day rates from 5 days; a Wave Alpha from {{vnd:60000}} a day at 26 to 30 days. Rent-to-own from {{vnd:1200000}} a month, 6 to 24 months",
+              "Wave Alpha {{vnd:1000000}}; Vision, Air Blade from {{vnd:2000000}}; VinFast {{vnd:2000000}}"
             ],
             [
               "[Rentabike Vietnam](https://rentabikevn.com/rental-package/long-term-rental/)",
@@ -144,7 +144,7 @@
         },
         {
           "type": "p",
-          "text": "Yes, at the shops that publish longer rates. According to [Tigit's price page](https://tigitmotorbikes.com/prices), as of December 2026, a Honda Blade costs US$10 for one day and US$8.15 a day on a 30-day rental. HIMOTO's eno.vn listings show a monthly rent-to-own plan, not a monthly rental rate. The listings read on 14 December 2026 gave no buyout terms, so ask HIMOTO in chat what happens at the end of the plan."
+          "text": "Yes, at the shops that publish longer rates. According to [Tigit's price page](https://tigitmotorbikes.com/prices), as of January 2027, a Honda Blade costs US$10 for one day and US$8.15 a day on a 30-day rental. HIMOTO's listings, read on 1 January 2027, take an older Wave Alpha from {{vnd:130000}} a day for 1 to 4 days down to {{vnd:60000}} for 26 to 30 days. Its rent-to-own plan is different: once the whole plan is paid on time, the bike is yours. Hand it back midway without buying it and you lose the deposit."
         },
         {
           "type": "h3",
@@ -152,7 +152,7 @@
         },
         {
           "type": "p",
-          "text": "At Tigit, yes. According to [Tigit's price page](https://tigitmotorbikes.com/prices), as of December 2026, a Honda XR 150 costs US$23 for one day when you start and finish at different offices, and US$18 when you return it to the same office. [Rentabike's terms](https://rentabikevn.com/rental-terms/) accept only cash deposits for one-way rentals and refund them by bank transfer. For a wider look at shops, deposits and handover checks across the country, see [motorbike rental in Vietnam](/guides/renting-a-motorbike-in-vietnam)."
+          "text": "At Tigit, yes. According to [Tigit's price page](https://tigitmotorbikes.com/prices), as of January 2027, a Honda XR 150 costs US$68 for one day when you start and finish at different offices, and US$18 when you return it to the same office. [Rentabike's terms](https://rentabikevn.com/rental-terms/) accept only cash deposits for one-way rentals and refund them by bank transfer. For a wider look at shops, deposits and handover checks across the country, see [motorbike rental in Vietnam](/guides/renting-a-motorbike-in-vietnam)."
         },
         {
           "type": "callout",
@@ -192,7 +192,7 @@
         },
         {
           "type": "p",
-          "text": "A car with a driver is usually priced per trip, not per day. [Hanoi Car Rental's prices](https://hanoicarrental.com.vn/) are per car and are given as starting prices. As of December 2026, it lists Hanoi to Ninh Binh from US$59, Hanoi to Mai Chau from US$91 and Hanoi to Sapa from US$125."
+          "text": "A car with a driver is usually priced per trip, not per day. [Hanoi Car Rental's prices](https://hanoicarrental.com.vn/) are per car and are given as starting prices. As of January 2027, it lists Hanoi to Ninh Binh from US$59, Hanoi to Mai Chau from US$91 and Hanoi to Sapa from US$125."
         }
       ]
     },
@@ -265,7 +265,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Yes. On 14 December 2026, HIMOTO, an official eno.vn partner, had 7 Hanoi rental listings on eno.vn at [/himoto](/himoto), all giving Hoan Kiem as the location. They were a Honda Wave Alpha at {{vnd:130000}} a day, Honda Vision and Air Blade scooters at {{vnd:160000}} a day, three VinFast e-scooters at {{vnd:200000}} a day, and a rent-to-own plan at {{vnd:1200000}} a month for 6 to 24 months. The listings did not state a deposit. You message HIMOTO in the chat on the listing, which is translated, and each deal is between you and HIMOTO."
+          "text": "Yes. On 1 January 2027, HIMOTO, an official eno.vn partner, had 7 Hanoi rental listings on eno.vn at [/himoto](/himoto), all giving Hoan Kiem as the location and naming six pick-up shops. They were a Honda Wave Alpha from {{vnd:130000}} a day, Honda Vision and Air Blade scooters from {{vnd:160000}} a day, three VinFast e-scooters from {{vnd:200000}} a day, and a rent-to-own plan from {{vnd:1200000}} a month for 6 to 24 months. For daily rental the listings state deposits of {{vnd:1000000-3000000}}, by bike and model year. You message HIMOTO in the chat on the listing, which is translated, and each deal is between you and HIMOTO."
         },
         {
           "type": "p",
@@ -292,7 +292,7 @@
   "faqs": [
     {
       "q": "How much does it cost to rent a motorbike in Hanoi per day?",
-      "a": "On 14 December 2026, HIMOTO, an official eno.vn partner, listed a Honda Wave Alpha, Vision, Air Blade and three VinFast e-scooters for rent by the day in Hanoi, priced in đồng; the figures are in this guide's price table. On the same day, Rentabike Vietnam priced bikes from US$5 a day for a Honda Cub to US$55 for a Honda CB 500X. Tigit Motorbikes priced one day from US$10 for a Honda Blade to US$60 for a CB 500X."
+      "a": "On 1 January 2027, HIMOTO, an official eno.vn partner, listed a Honda Wave Alpha, Vision, Air Blade and three VinFast e-scooters for rent by the day in Hanoi, priced in đồng; the figures are in this guide's price table. On the same day, Rentabike Vietnam priced bikes from US$5 a day for a Honda Cub to US$55 for a Honda CB 500X. Tigit Motorbikes priced one day from US$10 for a Honda Blade to US$60 for a CB 500X."
     },
     {
       "q": "How much does it cost to rent a car in Hanoi per day?",
@@ -308,7 +308,7 @@
     },
     {
       "q": "I'm moving to Hanoi for a year. Is it cheaper to rent a motorbike by the month?",
-      "a": "At shops that publish longer rates, renting a motorbike in Hanoi for longer costs less per day. Tigit Motorbikes lists separate 7, 14 and 30-day rates, and its daily price falls as the rental gets longer. Rentabike Vietnam offers long-term expat rentals with a deposit of one month's rent. On 14 December 2026, HIMOTO listed a rent-to-own plan on eno.vn for 6 to 24 months. Ask HIMOTO what happens at the end of the plan."
+      "a": "At shops that publish longer rates, renting a motorbike in Hanoi for longer costs less per day. Tigit Motorbikes lists separate 7, 14 and 30-day rates, and its daily price falls as the rental gets longer. Rentabike Vietnam offers long-term expat rentals with a deposit of one month's rent. On 1 January 2027, HIMOTO's eno.vn listings showed lower day rates for longer rentals, and a rent-to-own plan for 6 to 24 months. The plan's listing says the bike is yours once the whole plan is paid on time."
     },
     {
       "q": "Can I rent a car with a driver in Hanoi?",
@@ -320,7 +320,7 @@
     },
     {
       "q": "What deposit do Hanoi rental shops ask for?",
-      "a": "Deposits at Hanoi rental shops depend on the provider. Tigit Motorbikes places a pre-authorisation of US$100 per bike at booking and US$50 at pickup. For tourist rentals, Rentabike Vietnam holds cash or a passport, and it asks expats for one month's rent. Sigo's Hanoi page lists either a motorbike with its papers or a cash sum for self-drive cars. On 14 December 2026, HIMOTO's eno.vn listings did not state a deposit."
+      "a": "Deposits at Hanoi rental shops depend on the provider. Tigit Motorbikes places a pre-authorisation of US$100 per bike at booking and US$50 at pickup. For tourist rentals, Rentabike Vietnam holds cash or a passport, and it asks expats for one month's rent. Sigo's Hanoi page lists either a motorbike with its papers or a cash sum for self-drive cars. On 1 January 2027, HIMOTO's eno.vn listings stated deposits of about 1 to 3 million đồng for daily rental, by bike and model year."
     }
   ],
   "sources": [
@@ -378,13 +378,18 @@
       "title": "Safety",
       "publisher": "eno.vn",
       "url": "https://eno.vn/safety"
+    },
+    {
+      "title": "Từ 1-1-2027: Cấm xe máy công nghệ chạy xăng và xe tải từ 3,5 tấn diesel vào Vùng phát thải thấp",
+      "publisher": "An ninh Thủ đô",
+      "url": "https://anninhthudo.vn/tu-1-1-2027-cam-xe-may-cong-nghe-chay-xang-va-xe-tai-tu-35-tan-diesel-vao-vung-phat-thai-thap-post682163.antd"
     }
   ],
   "related": [
     "motorbike-licence-in-vietnam-for-foreigners",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-14",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "ecf7a01bdb8b0139da7a5c1d535919de8a254570a74c664a80e9080d365ef4c3",

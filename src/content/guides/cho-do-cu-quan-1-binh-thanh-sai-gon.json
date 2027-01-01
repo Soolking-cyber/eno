@@ -130,7 +130,7 @@
         },
         {
           "type": "p",
-          "text": "Chợ Bà Chiểu là một khu chợ dân sinh đầy đủ, không chỉ bán đồ cũ. Tháng 7 năm 2025, Pháp Luật TP.HCM đưa tin chợ được xây năm 1942, có 8 khu, gần 800 tiểu thương và hơn 40 loại hàng, từ thực phẩm tươi, vải đến đồ cũ. Từ tháng 7 năm 2025, chợ thuộc phường Gia Định, được hình thành từ các phường 1, 2, 7 và 17 cũ của Bình Thạnh."
+          "text": "Chợ Bà Chiểu là một khu chợ dân sinh đầy đủ, không chỉ bán đồ cũ. Tháng 7 năm 2025, Pháp Luật TP.HCM đưa tin chợ được xây năm 1942, có 8 khu, gần 800 tiểu thương và hơn 40 loại hàng, từ thực phẩm tươi, vải đến đồ cũ. Từ tháng 7 năm 2025, chợ thuộc phường Gia Định, được hình thành từ các phường 1, 2, 7 và 17 cũ của Bình Thạnh. Bạn sẽ thấy nhiều sạp đóng cửa: theo [Tuổi Trẻ](https://tuoitre.vn/cho-ba-chieu-khoang-1-4-sap-ngung-kinh-doanh-ban-quan-ly-cho-len-ke-hoach-thay-doi-100260913172117204.htm), đến tháng 9 năm 2026 có 349 trong 1.369 sạp đã ngừng kinh doanh, và cuối tháng 12 năm 2026 [Dân trí](https://dantri.com.vn/kinh-doanh/tro-lai-loat-cho-e-khach-o-tphcm-can-tet-sap-dong-khach-den-nhung-it-mua-20261225003823775.htm) cho biết ít sạp mở lại. Cả hai bài đều không cho biết các quầy quần áo cũ hiện ra sao."
         },
         {
           "type": "h3",
@@ -302,6 +302,16 @@
       "url": "https://tuoitre.vn/plo/phuong-gia-dinh-voi-dau-an-ky-uc-tu-lang-co-cho-xua-post861038.html"
     },
     {
+      "title": "Chợ Bà Chiểu: Khoảng 1/4 sạp ngừng kinh doanh, ban quản lý chợ lên kế hoạch thay đổi",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/cho-ba-chieu-khoang-1-4-sap-ngung-kinh-doanh-ban-quan-ly-cho-len-ke-hoach-thay-doi-100260913172117204.htm"
+    },
+    {
+      "title": "Trở lại loạt chợ ế khách ở TPHCM cận Tết: Sạp đóng, khách đến nhưng ít mua",
+      "publisher": "Dân trí",
+      "url": "https://dantri.com.vn/kinh-doanh/tro-lai-loat-cho-e-khach-o-tphcm-can-tet-sap-dong-khach-den-nhung-it-mua-20261225003823775.htm"
+    },
+    {
       "title": "Chợ đồ si Sài Gòn",
       "publisher": "Xanh SM",
       "url": "https://www.greensm.com/vn-vi/news/cho-do-si-sai-gon"
@@ -337,7 +347,7 @@
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-07",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "8db57d902e06fea5415d68f960991a45a770f5a850ee6560d364d17db6682e87",

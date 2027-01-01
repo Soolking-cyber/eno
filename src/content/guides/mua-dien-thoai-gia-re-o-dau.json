@@ -1,15 +1,15 @@
 {
   "slug": "mua-dien-thoai-gia-re-o-dau",
   "title": "Mua điện thoại giá rẻ ở đâu? Giá và lưu ý VoLTE (2026)",
-  "description": "Giá máy phổ thông 4G, smartphone giá rẻ, iPhone mới và cũ tại các chuỗi lớn tháng 11/2026, cùng cách check VoLTE sau khi tắt sóng 2G.",
+  "description": "Giá máy phổ thông 4G, smartphone giá rẻ, iPhone mới và cũ tại các chuỗi lớn đọc ngày 1/1/2027, cùng cách check VoLTE sau khi tắt sóng 2G.",
   "h1": "Mua điện thoại giá rẻ ở đâu: giá từng loại, máy cũ có bảo hành và cách check VoLTE sau tắt 2G",
   "eyebrow": "Sống ở Việt Nam",
   "intro": "Điện thoại rẻ nhất ở Việt Nam là máy phổ thông 4G và smartphone Android phổ thông bán tại các chuỗi lớn. Từ 15/9/2026 sóng 2G đã tắt, nên máy không có VoLTE có thể mất cuộc gọi, tùy nhà mạng và máy có chuyển sang 3G được hay không. Smartphone Android giá rẻ đáng tiền, còn iPhone mới thì không rẻ. Máy cũ ở mục máy đổi trả của các chuỗi hoặc trên Chợ Tốt rẻ hơn, nhưng phải thử kỹ trước khi trả tiền.",
   "keyPoints": [
-    "Ngày 22/11/2026, máy mới rẻ nhất chúng tôi tìm thấy là Mobell M139 4G giá {{vnd:250000}} (Điện Máy Chợ Lớn), còn smartphone mới rẻ nhất là TCL 60R 5G giá {{vnd:2990000}} (FPT Shop).",
+    "Ngày 1/1/2027, máy mới rẻ nhất tại các chuỗi lớn chúng tôi kiểm tra là Mobell M139 4G giá {{vnd:250000}} (Điện Máy Chợ Lớn), còn smartphone mới rẻ nhất là Nubia A36 4GB/64GB giá {{vnd:2930000}} (Thế Giới Di Động); bản 128GB rẻ nhất là TCL 60R 5G giá {{vnd:2990000}} (FPT Shop).",
     "Việt Nam tắt sóng 2G toàn quốc từ 15/9/2026. Máy không có VoLTE có thể vẫn vào mạng nhưng **mất cuộc gọi**, tùy nhà mạng và máy có chuyển sang 3G được hay không.",
     "Viettel chỉ còn 4G và 5G. VinaPhone và MobiFone vẫn chạy cả 3G, và 3G dự kiến dừng từ tháng 9/2028.",
-    "iPhone mới không rẻ: Apple Việt Nam bán iPhone 17 256GB giá {{vnd:28999000}} vào ngày 22/11/2026.",
+    "iPhone mới không rẻ: Apple Việt Nam bán iPhone 17 256GB giá {{vnd:29536000}} vào ngày 1/1/2027.",
     "Máy đổi trả của Thế Giới Di Động có bảo hành hoặc đổi trả trong tháng đầu. Mua của người bán cá nhân trên Chợ Tốt thì không có."
   ],
   "sections": [
@@ -19,11 +19,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Điện thoại mới ở Việt Nam có giá từ vài trăm nghìn đồng cho máy phổ thông 4G đến vài chục triệu đồng cho iPhone mới. Smartphone Android giá rẻ nằm ở phần thấp của khoảng giá này. Bảng dưới đây lấy giá từ chính website của các chuỗi, đọc ngày 22/11/2026."
+          "text": "Điện thoại mới ở Việt Nam có giá từ vài trăm nghìn đồng cho máy phổ thông 4G đến vài chục triệu đồng cho iPhone mới. Smartphone Android giá rẻ nằm ở phần thấp của khoảng giá này. Bảng dưới đây lấy giá từ chính website của các chuỗi, đọc ngày 1/1/2027."
         },
         {
           "type": "table",
-          "caption": "Mức giá điện thoại mới theo loại máy, theo website các chuỗi bán lẻ ngày 22/11/2026",
+          "caption": "Mức giá điện thoại mới theo loại máy, theo website các chuỗi bán lẻ ngày 1/1/2027",
           "headers": [
             "Loại máy",
             "Giá",
@@ -33,25 +33,25 @@
           "rows": [
             [
               "Máy phổ thông 4G (nghe gọi, nhắn tin)",
-              "{{vnd:250000-1100000}}",
+              "{{vnd:250000-1220000}}",
               "Mobell M139 4G, Nokia 220 4G",
               "Điện Máy Chợ Lớn, Thế Giới Di Động"
             ],
             [
               "Smartphone phổ thông",
-              "{{vnd:2990000-4190000}}",
-              "TCL 60R 5G, Samsung Galaxy A07",
+              "{{vnd:2930000-4190000}}",
+              "Nubia A36, TCL 60R 5G, Samsung Galaxy A07",
               "FPT Shop"
             ],
             [
               "Smartphone tầm trung",
-              "{{vnd:4690000-5990000}}",
+              "{{vnd:5490000-6200000}}",
               "Xiaomi Redmi Note 15 6GB/128GB, Samsung Galaxy A17 8GB/128GB",
               "FPT Shop"
             ],
             [
               "iPhone 17 256GB mới",
-              "{{vnd:28490000-28999000}}",
+              "{{vnd:28890000-29536000}}",
               "iPhone 17",
               "CellphoneS, Apple Việt Nam"
             ]
@@ -59,7 +59,7 @@
         },
         {
           "type": "p",
-          "text": "Giá ở các chuỗi đổi hằng tuần theo khuyến mãi, và phần lớn sản phẩm hiện giá giảm bên cạnh giá niêm yết cao hơn. **Nên so giá ở hai, ba chuỗi trước khi mua.** Cùng ngày 22/11/2026, Xiaomi Redmi Note 15 6GB/128GB có giá {{vnd:4690000}} ở FPT Shop nhưng {{vnd:4890000}} ở Điện Máy Chợ Lớn."
+          "text": "Giá ở các chuỗi đổi hằng tuần theo khuyến mãi, và phần lớn sản phẩm hiện giá giảm bên cạnh giá niêm yết cao hơn. **Nên so giá ở hai, ba chuỗi trước khi mua.** Ngày 22/11/2026, Xiaomi Redmi Note 15 6GB/128GB có giá {{vnd:4690000}} ở FPT Shop nhưng {{vnd:4890000}} ở Điện Máy Chợ Lớn. Thuế VAT với hàng đang chịu mức 8% [đã trở lại 10% từ ngày 1/1/2027](https://tuoitre.vn/tu-1-1-2027-thue-vat-doi-voi-hang-hoa-dich-vu-tro-lai-muc-10-100261226130239484.htm), và iPhone 17 256GB tại Apple Việt Nam tăng từ {{vnd:28999000}} (22/11/2026) lên {{vnd:29536000}} (1/1/2027)."
         }
       ]
     },
@@ -69,11 +69,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Theo website các chuỗi ngày 22/11/2026, máy mới rẻ nhất là máy phổ thông 4G của Mobell, Masstel và Nokia. Smartphone rẻ nhất là TCL 60R 5G và Nubia V70 Design. Muốn xem kỹ phân khúc thấp nhất, đọc thêm [điện thoại rẻ nhất Việt Nam 2026](/huong-dan/dien-thoai-gia-re-nhat-viet-nam)."
+          "text": "Theo website các chuỗi ngày 1/1/2027, máy mới rẻ nhất là máy phổ thông 4G của Mobell, Masstel và Nokia. Smartphone rẻ nhất chúng tôi tìm thấy là [Nubia A36](https://www.thegioididong.com/dtdd-nubia) 64GB giá {{vnd:2930000}}. Với bộ nhớ 128GB, rẻ nhất là TCL 60R 5G, sau đó là [Nubia A76](https://fptshop.com.vn/dien-thoai/nubia-a76) giá {{vnd:3390000}}. Hôm đó trang TCL 60R và trang A76 chỉ có mục để lại thông tin liên hệ, không có nút mua, nên hãy hỏi cửa hàng còn hàng không trước khi đến. Muốn xem kỹ phân khúc thấp nhất, đọc thêm [điện thoại rẻ nhất Việt Nam 2026](/huong-dan/dien-thoai-gia-re-nhat-viet-nam)."
         },
         {
           "type": "table",
-          "caption": "Điện thoại mới giá rẻ nhất tại các chuỗi, theo giá niêm yết ngày 22/11/2026",
+          "caption": "Điện thoại mới giá rẻ nhất tại các chuỗi, theo giá niêm yết ngày 1/1/2027",
           "headers": [
             "Mẫu máy",
             "Loại",
@@ -90,26 +90,26 @@
             [
               "Mobell M239 4G",
               "Phổ thông 4G",
-              "{{vnd:430000}}",
+              "{{vnd:460000}}",
               "Thế Giới Di Động"
             ],
             [
               "Masstel IZI 10 4G",
               "Phổ thông 4G",
-              "{{vnd:430000}}",
+              "{{vnd:440000}}",
               "Thế Giới Di Động"
             ],
             [
               "Nokia 110 4G Pro",
               "Phổ thông 4G",
-              "{{vnd:770000}} / {{vnd:850000}}",
-              "Điện Máy Chợ Lớn / Thế Giới Di Động"
+              "{{vnd:930000}}",
+              "Thế Giới Di Động"
             ],
             [
               "Nokia 220 4G",
               "Phổ thông 4G",
-              "{{vnd:980000}} / {{vnd:1100000}}",
-              "Điện Máy Chợ Lớn / Thế Giới Di Động"
+              "{{vnd:1220000}}",
+              "Thế Giới Di Động"
             ],
             [
               "TCL 60R 5G 4GB/128GB",
@@ -118,15 +118,15 @@
               "FPT Shop"
             ],
             [
-              "Nubia V70 Design 8GB/128GB",
+              "Nubia A76 4GB/128GB",
               "Smartphone",
-              "{{vnd:3390000}} (niêm yết {{vnd:4190000}})",
-              "FPT Shop"
+              "{{vnd:3390000}}",
+              "[FPT Shop](https://fptshop.com.vn/dien-thoai/nubia-a76)"
             ],
             [
               "Xiaomi Redmi A7 3GB/64GB",
               "Smartphone",
-              "{{vnd:3690000}} (niêm yết {{vnd:3890000}}); suất flash sale {{vnd:3180000}}, giới hạn 10 suất",
+              "{{vnd:3990000}} (niêm yết {{vnd:4090000}})",
               "FPT Shop"
             ],
             [
@@ -145,13 +145,13 @@
         },
         {
           "type": "p",
-          "text": "Với Xiaomi Redmi A7, ngày 22/11/2026 trang sản phẩm của FPT Shop ghi giá {{vnd:3690000}}, còn thẻ sản phẩm trên trang danh sách hiện {{vnd:3180000}}. Mức thấp hơn là suất flash sale giới hạn 10 suất, nên đừng tính trước là sẽ mua được giá đó."
+          "text": "Với Xiaomi Redmi A7, ngày 1/1/2027 trang sản phẩm của FPT Shop ghi giá {{vnd:3990000}}, còn thẻ sản phẩm trên trang danh sách hiện {{vnd:3290000}}. Hãy xem giá trên trang sản phẩm trước khi mua."
         },
         {
           "type": "callout",
           "tone": "warning",
           "title": "Máy phổ thông rẻ nhất có thể không có 4G",
-          "text": "Ngày 21/11/2026, máy phổ thông rẻ nhất trong danh sách của Thế Giới Di Động là Mobell M179 giá {{vnd:410000}}, và tên máy không ghi 4G. Trong 19 máy phổ thông trên trang đó, chỉ 12 máy có chữ 4G trong tên, và không máy nào ghi VoLTE. **Hãy nhờ cửa hàng lắp SIM của bạn vào và gọi thử trước khi trả tiền.**"
+          "text": "Ngày 1/1/2027, một trong những máy phổ thông rẻ nhất trong danh sách của Thế Giới Di Động là Mobell M179 giá {{vnd:440000}}, và tên máy không ghi 4G. Trong 20 máy phổ thông trên trang đó, chỉ 13 máy có chữ 4G trong tên, và không máy nào ghi VoLTE. **Hãy nhờ cửa hàng lắp SIM của bạn vào và gọi thử trước khi trả tiền.**"
         },
         {
           "type": "p",
@@ -208,11 +208,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "iPhone mới ở Việt Nam không rẻ, còn iPhone cũ rẻ hơn nhiều. Theo [cửa hàng trực tuyến của Apple Việt Nam](https://www.apple.com/vn/shop/buy-iphone/iphone-17) ngày 22/11/2026, iPhone 17 có giá {{vnd:28999000}} bản 256GB và {{vnd:35499000}} bản 512GB, đã gồm thuế. Cùng ngày, CellphoneS bán iPhone 17 256GB giá {{vnd:28490000}}. iPhone 17 Pro 256GB có giá {{vnd:31990000}} ở cả CellphoneS và Thế Giới Di Động."
+          "text": "iPhone mới ở Việt Nam không rẻ, còn iPhone cũ rẻ hơn nhiều. Theo [cửa hàng trực tuyến của Apple Việt Nam](https://www.apple.com/vn/shop/buy-iphone/iphone-17) ngày 1/1/2027, iPhone 17 có giá {{vnd:29536000}} bản 256GB và {{vnd:36156000}} bản 512GB, đã gồm thuế. Cùng ngày, CellphoneS bán iPhone 17 256GB giá {{vnd:28890000}}. iPhone 17 Pro 256GB có giá {{vnd:32590000}} ở cả CellphoneS và Thế Giới Di Động."
         },
         {
           "type": "p",
-          "text": "Với {{vnd:31990000}} của một chiếc iPhone 17 Pro 256GB, bạn mua được 10 chiếc TCL 60R 5G ở FPT Shop và còn dư {{vnd:2090000}}. So giá iPhone trong nước với nước ngoài có lời không, xem [mua iPhone ở Việt Nam có rẻ hơn không](/huong-dan/mua-iphone-o-viet-nam-co-re-hon-khong)."
+          "text": "Với {{vnd:32590000}} của một chiếc iPhone 17 Pro 256GB, bạn mua được 10 chiếc TCL 60R 5G ở FPT Shop và còn dư {{vnd:2690000}}. So giá iPhone trong nước với nước ngoài có lời không, xem [mua iPhone ở Việt Nam có rẻ hơn không](/huong-dan/mua-iphone-o-viet-nam-co-re-hon-khong)."
         },
         {
           "type": "table",
@@ -266,7 +266,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Mục “máy đổi trả” của Thế Giới Di Động bán máy cũ có bảo hành của cửa hàng. Đó là máy thu cũ, máy trưng bày và hàng thanh lý. Ngày 21/11/2026, trang này bán Masstel IZI 10 từ {{vnd:150000}} và Nokia 220 4G từ {{vnd:440000}}, trong khi giá máy mới là {{vnd:430000}} và {{vnd:1100000}}. Giá thực tế thay đổi theo tình trạng máy và thời hạn bảo hành còn lại."
+          "text": "Mục “máy đổi trả” của Thế Giới Di Động bán máy cũ có bảo hành của cửa hàng. Đó là máy thu cũ, máy trưng bày và hàng thanh lý. Ngày 1/1/2027, trang này bán Masstel IZI 10 từ {{vnd:150000}} và Nokia 220 4G từ {{vnd:500000}}, trong khi giá máy mới là {{vnd:440000}} và {{vnd:1220000}}. Giá thực tế thay đổi theo tình trạng máy và thời hạn bảo hành còn lại."
         },
         {
           "type": "ul",
@@ -354,7 +354,7 @@
     },
     {
       "q": "Điện thoại rẻ nhất hiện nay giá bao nhiêu?",
-      "a": "Điện thoại mới rẻ nhất ngày 22/11/2026 là máy phổ thông Mobell M139 4G ở Điện Máy Chợ Lớn, giá khuyến mãi. Smartphone mới rẻ nhất là TCL 60R 5G 4GB/128GB ở FPT Shop, tiếp theo là Nubia V70 Design, Xiaomi Redmi A7, POCO C81 Pro và Samsung Galaxy A07. Giá cụ thể có trong bảng phía trên và đổi theo khuyến mãi, nên hãy xem lại trang cửa hàng vào ngày mua."
+      "a": "Điện thoại mới rẻ nhất tại các chuỗi lớn chúng tôi kiểm tra ngày 1/1/2027 là máy phổ thông Mobell M139 4G ở Điện Máy Chợ Lớn, giá khuyến mãi. Smartphone mới rẻ nhất là Nubia A36 4GB/64GB ở Thế Giới Di Động, tiếp theo là TCL 60R 5G 4GB/128GB ở FPT Shop, Nubia A76, POCO C81 Pro, Xiaomi Redmi A7 và Samsung Galaxy A07. Giá cụ thể có trong bảng phía trên và đổi theo khuyến mãi, nên hãy xem lại trang cửa hàng vào ngày mua."
     },
     {
       "q": "Điện thoại 4G có gọi được sau khi tắt 2G không?",
@@ -362,7 +362,7 @@
     },
     {
       "q": "Mua iPhone ở Việt Nam có rẻ không?",
-      "a": "iPhone mới ở Việt Nam không rẻ: ngày 22/11/2026, Apple Việt Nam và CellphoneS bán iPhone 17 256GB với giá gần gấp mười lần smartphone 5G rẻ nhất ở FPT Shop. iPhone cũ rẻ hơn nhiều. Kenh14 đưa giá iPhone 15 128GB cũ vào đầu tháng 11/2026, và Chợ Tốt có các đời cũ hơn rẻ hơn nữa. Giá cụ thể nằm trong bảng iPhone phía trên."
+      "a": "iPhone mới ở Việt Nam không rẻ: ngày 1/1/2027, Apple Việt Nam và CellphoneS bán iPhone 17 256GB với giá gần gấp mười lần smartphone 5G rẻ nhất ở FPT Shop. iPhone cũ rẻ hơn nhiều. Kenh14 đưa giá iPhone 15 128GB cũ vào đầu tháng 11/2026, và Chợ Tốt có các đời cũ hơn rẻ hơn nữa. Giá cụ thể nằm trong bảng iPhone phía trên."
     },
     {
       "q": "Mua điện thoại cũ trên Chợ Tốt có an toàn không?",
@@ -448,10 +448,20 @@
       "title": "Mua bán điện thoại TP Hồ Chí Minh",
       "publisher": "Chợ Tốt",
       "url": "https://www.chotot.com/mua-ban-dien-thoai-tp-ho-chi-minh"
+    },
+    {
+      "title": "Từ 1-1-2027, thuế VAT đối với hàng hóa, dịch vụ trở lại mức 10%",
+      "publisher": "Tuổi Trẻ",
+      "url": "https://tuoitre.vn/tu-1-1-2027-thue-vat-doi-voi-hang-hoa-dich-vu-tro-lai-muc-10-100261226130239484.htm"
+    },
+    {
+      "title": "Nubia A76",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/dien-thoai/nubia-a76"
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-22",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "a40e0b918d2836a0655d28910a2c4b2ee978738734e6797059d230590d498a98",
