@@ -1,5 +1,5 @@
 {
- "source": "a2807c7ba75da4de",
+ "source": "f70d40fb248babf9",
  "strings": {
   "HP Pavilion Laptop 14-ce3xxx: Specs, Listings and Checks": "HP Pavilion Laptop 14-ce3xxx: 사양, 매물, 점검 방법",
   "How to identify an HP Pavilion 14-ce3xxx, which Vietnamese shops still list it, the RAM and SSD slots to confirm, and how to read its battery report before you pay.": "HP Pavilion 14-ce3xxx를 식별하는 방법, 아직 판매 목록에 올려 둔 베트남 매장, 확인해야 할 RAM 및 SSD 슬롯, 결제 전에 배터리 리포트를 읽는 방법을 설명합니다.",
@@ -48,12 +48,12 @@
   "A label can come from a different chassis after a repair. If the label says 14-ce3 but Windows shows an older processor, believe the processor.": "수리 후에는 라벨이 다른 섀시에서 옮겨 온 것일 수 있습니다. 라벨에 14-ce3라고 적혀 있어도 Windows에 더 오래된 프로세서가 표시된다면 프로세서 정보를 믿으세요.",
   "Where can I buy an HP Pavilion 14-ce3xxx in Vietnam?": "베트남에서 HP Pavilion 14-ce3xxx는 어디서 살 수 있나요?",
   "Big retailers have stopped selling the 14-ce3xxx, so in practice you will buy one used, from a private seller or a secondhand laptop shop. On 26 November 2026, both major chain pages checked for this guide showed no stock.": "대형 유통업체들은 14-ce3xxx 판매를 중단했습니다. 그래서 실제로는 개인 판매자나 중고 노트북 판매점에서 중고로 사게 됩니다. 이 가이드를 위해 확인한 두 대형 체인 페이지는 2026년 11월 26일 기준으로 모두 재고가 없었습니다.",
-  "Status of 14-ce3xxx pages at Vietnamese retailers, checked 26 November 2026": "2026년 11월 26일에 확인한 베트남 판매처의 14-ce3xxx 페이지 상태",
+  "Status of 14-ce3xxx pages at Vietnamese retailers, checked 26 November 2026; CellphoneS row rechecked 1 January 2027": "2026년 11월 26일에 확인한 베트남 판매처의 14-ce3xxx 페이지 상태. CellphoneS 행은 2027년 1월 1일에 다시 확인",
   "Retailer": "판매처",
   "What the page showed": "페이지 표시 내용",
   "Marked \"Ngưng kinh doanh\" (discontinued), with no price": "“Ngưng kinh doanh”(단종)으로 표시되어 있으며 가격은 없음",
-  "\"Tạm hết hàng\" (temporarily out of stock), listed at {{vnd:11990000}}, reduced from {{vnd:13490000}}": "“Tạm hết hàng”(일시 품절)으로 표시되어 있고, 가격은 {{vnd:11990000}}이며 {{vnd:13490000}}에서 인하된 가격임",
-  "According to CellphoneS, as of November 2026, that listed price is for a new 14-ce3013TU, which it does not have in stock. Treat it as an upper limit. A used unit from 2019 should cost clearly less, and no source read for this guide publishes used prices, so compare several current listings for the same product number.": "CellphoneS에 따르면 2026년 11월 기준 이 표시 가격은 신품 14-ce3013TU의 가격이며, CellphoneS에는 해당 제품의 재고가 없습니다. 이 가격을 상한선으로 보세요. 2019년 출시된 중고 제품은 이보다 확실히 저렴할 것입니다. 이 가이드를 위해 읽은 자료 중에는 중고 가격을 공개한 곳이 없으므로, 같은 제품 번호의 현재 매물 여러 개를 비교하세요.",
+  "\"Tạm hết hàng\" (temporarily out of stock), with no price shown on 1 January 2027": "“Tạm hết hàng”(일시 품절)으로 표시되어 있고, 2027년 1월 1일에는 가격이 표시되지 않음",
+  "CellphoneS listed a new 14-ce3013TU at {{vnd:11990000}}, reduced from {{vnd:13490000}}, on 26 November 2026, but on 1 January 2027 [its page](https://cellphones.com.vn/laptop-hp-pavilion-14-ce3013tu.html) showed no price and no stock. Treat the old figure as an upper limit. A used unit from 2019 should cost clearly less, and no source read for this guide publishes used prices, so compare several current listings for the same product number.": "CellphoneS는 2026년 11월 26일에 신품 14-ce3013TU를 {{vnd:13490000}}에서 인하된 {{vnd:11990000}}에 올려 두었지만, 2027년 1월 1일에는 [해당 페이지](https://cellphones.com.vn/laptop-hp-pavilion-14-ce3013tu.html)에 가격도 재고도 표시되지 않았습니다. 이전 가격을 상한선으로 보세요. 2019년 출시된 중고 제품은 이보다 확실히 저렴할 것입니다. 이 가이드를 위해 읽은 자료 중에는 중고 가격을 공개한 곳이 없으므로, 같은 제품 번호의 현재 매물 여러 개를 비교하세요.",
   "You can find secondhand laptops on eno.vn in [Electronics](/c/electronics), where you message the seller in the app. Message the seller before you meet, ask for a photo of the base label and a screenshot of the battery report described below, and read [eno.vn's safety advice](/safety) before you hand over money.": "eno.vn에서는 [전자제품](/c/electronics) 카테고리에서 중고 노트북을 찾을 수 있으며, 앱에서 판매자에게 메시지를 보낼 수 있습니다. 만나기 전에 판매자에게 메시지를 보내 본체 라벨 사진과 아래에서 설명하는 배터리 리포트 스크린샷을 요청하세요. 돈을 건네기 전에 [eno.vn 안전 수칙](/safety)을 읽어 보세요.",
   "If you are open to other brands, [HP vs Lenovo for a used laptop](/guides/hp-vs-lenovo-used-laptop) compares the business models that often sell at similar prices.": "다른 브랜드도 괜찮다면, [중고 노트북 HP 대 레노버 비교](/guides/hp-vs-lenovo-used-laptop)에서 비슷한 가격에 팔리는 경우가 많은 비즈니스용 모델을 비교합니다.",
   "Which specs should I confirm with the seller?": "판매자에게 어떤 사양을 확인해야 하나요?",

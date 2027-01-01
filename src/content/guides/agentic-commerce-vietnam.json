@@ -202,7 +202,7 @@
             [
               "Big marketplaces (for example Shopee, TikTok Shop)",
               "Open a seller account, list products, follow platform rules",
-              "Fees per order, set by category; Shopee changed fixed and transaction fees and TikTok Shop changed commission from 9 May 2026, according to [Sapo](https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026)",
+              "Fees per order, set by category; Shopee changed fixed and transaction fees and TikTok Shop changed commission from 9 May 2026, according to [Sapo](https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026). From 1 January 2027, VAT on Shopee's seller fees is 10% again, up from 8%, so fees that include VAT rise slightly, according to [TukiGroup](https://tukigroup.vn/muc-thue-suat-thue-gtgt-ap-dung-tren-cac-loai-phi-cua-shopee-tu-ngay-01-01-2027/)",
               "Shops whose buyers already shop on these platforms",
               "Fee tables change; check the platform's seller centre before you set prices"
             ],
@@ -395,10 +395,15 @@
       "title": "Cập nhật phí sàn TMĐT tháng 5/2026",
       "publisher": "Sapo",
       "url": "https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026"
+    },
+    {
+      "title": "CẬP NHẬT MỨC THUẾ SUẤT THUẾ GTGT ÁP DỤNG TRÊN CÁC LOẠI PHÍ CỦA SHOPEE TỪ NGÀY 01/01/2027",
+      "publisher": "TukiGroup",
+      "url": "https://tukigroup.vn/muc-thue-suat-thue-gtgt-ap-dung-tren-cac-loai-phi-cua-shopee-tu-ngay-01-01-2027/"
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-15",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "22125bf818e5f9adcbe9b7312c2ee0654a9681667a634b58c247478200d079a1",

@@ -1,12 +1,12 @@
 {
   "slug": "dung-motorbikes-rental-ho-chi-minh-city",
-  "title": "Dung Motorbikes in Ho Chi Minh City: bikes and prices (2026)",
+  "title": "Dung Motorbikes in Ho Chi Minh City: bikes and prices (2027)",
   "description": "Dung Motorbikes in District 4: day and month prices for each bike, one-way returns as far as Hanoi, the licence each size needs, and what its site leaves out.",
   "h1": "Dung Motorbikes, Ho Chi Minh City: bikes, day and month prices, and one-way rentals",
   "eyebrow": "Motorbike rental",
-  "intro": "Dung Motorbikes is a rental, sales and repair shop at 01 Nguyen Huu Hao Street, District 4, Ho Chi Minh City, listing bikes from 50 to 300 cc on 25 December 2026. It rents by the day or month, with one-way returns in Nha Trang, Da Nang, Hoi An, Hue and Hanoi. A new licence for bikes over 125 cc must be class A, whatever the shop's older guide says. The deposit amount, one-way fee and opening hours are not published, so ask first.",
+  "intro": "Dung Motorbikes is a rental, sales and repair shop at 01 Nguyen Huu Hao Street, District 4, Ho Chi Minh City, listing bikes from 50 to 500 cc on 1 January 2027. It rents by the day or month, with one-way returns in Nha Trang, Da Nang, Hoi An, Hue and Hanoi. A new licence for bikes over 125 cc must be class A, whatever the shop's older guide says. The deposit amount, one-way fee and opening hours are not published, so ask first.",
   "keyPoints": [
-    "On 25 December 2026 [Dung Motorbikes' shop on eno.vn](/dungmotorbikes) listed day rates from {{vnd:160000}} for a 110 cc Honda Wave to {{vnd:730000}} for a Honda CB300R.",
+    "On 1 January 2027 [Dung Motorbikes' shop on eno.vn](/dungmotorbikes) listed day rates from {{vnd:160000}} for a 110 cc Honda Wave to {{vnd:1300000}} for a Honda CB500X.",
     "The month price beats paying by the day only after about 20 to 28 days, depending on the bike.",
     "The 150 and 155 cc bikes need a class A licence under [the law in force since 1 January 2025](https://english.luatvietnam.vn/an-ninh-trat-tu/law-on-road-traffic-order-and-safety-2024-no-36-2024-qh15-360844-d1.html), unless you hold a Vietnamese A1 or A2 issued before then.",
     "The shop accepts either a passport or money sent through an online payment service as the deposit, according to [its home page](https://dungmotorbikes.com/) as of December 2026. Leave money and keep your passport, and ask whether cash is accepted too.",
@@ -37,11 +37,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Day rates run from {{vnd:160000}} to {{vnd:730000}}, and month rates from {{vnd:3900000}} to {{vnd:15590000}}. These are the prices in [Dung Motorbikes' shop on eno.vn](/dungmotorbikes), an official eno.vn partner, on 25 December 2026."
+          "text": "Day rates run from {{vnd:160000}} to {{vnd:1300000}}, and month rates from {{vnd:3890000}} to {{vnd:15590000}}. These are the prices in [Dung Motorbikes' shop on eno.vn](/dungmotorbikes), an official eno.vn partner, on 1 January 2027."
         },
         {
           "type": "table",
-          "caption": "Dung Motorbikes rental prices in its shop on eno.vn, 25 December 2026, with the class a new licence needs under Law 36/2024/QH15",
+          "caption": "Dung Motorbikes rental prices in its shop on eno.vn, 1 January 2027, with the class a new licence needs under Law 36/2024/QH15",
           "headers": [
             "Bike",
             "Gears",
@@ -76,6 +76,13 @@
               "Manual",
               "{{vnd:210000}}",
               "{{vnd:4680000}}",
+              "A1"
+            ],
+            [
+              "Detech Win 120",
+              "Manual",
+              "{{vnd:180000}}",
+              "{{vnd:3890000}}",
               "A1"
             ],
             [
@@ -121,6 +128,13 @@
               "A"
             ],
             [
+              "Yamaha FZ 150",
+              "Manual",
+              "{{vnd:260000}}",
+              "{{vnd:6490000}}",
+              "A"
+            ],
+            [
               "Honda XR 150",
               "Manual",
               "{{vnd:340000}}",
@@ -139,6 +153,13 @@
               "Manual",
               "{{vnd:730000}}",
               "{{vnd:15590000}}",
+              "A"
+            ],
+            [
+              "Honda CB500X",
+              "Manual",
+              "{{vnd:1300000}}",
+              "Not listed",
               "A"
             ]
           ]
@@ -173,7 +194,7 @@
         },
         {
           "type": "p",
-          "text": "Its own site also shows a Honda CB500X, which is not in the price table above. The [manual bikes page](https://dungmotorbikes.com/motobike/manual/) priced it at US$50 a day as of December 2026. The same page shows a Yamaha FZ 150 and a Detech Win 120. Confirm that any of these is available before you plan around it."
+          "text": "Yes. Its shop on eno.vn lists a Honda CB500X at {{vnd:1300000}} a day, with no month price, as read on 1 January 2027. It needs a class A licence. The shop's [manual bikes page](https://dungmotorbikes.com/motobike/manual/) priced it at US$50 a day. Confirm that it is available before you plan around it."
         }
       ]
     },
@@ -529,7 +550,7 @@
     "getting-around-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "a4ef8056df5422a2bd0276fbec44e5991017aff179990f7babe3e7c24e0b1a41",

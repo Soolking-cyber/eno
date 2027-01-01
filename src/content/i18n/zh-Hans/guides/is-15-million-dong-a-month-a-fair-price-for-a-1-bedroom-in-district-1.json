@@ -1,5 +1,5 @@
 {
- "source": "772f4a3523b99476",
+ "source": "89160d7ae077101f",
  "strings": {
   "Fair rent for a one-bedroom in District 1, HCMC (2026)": "胡志明市1郡一居室租金是否合理（2026）",
   "Renting in Saigon": "西贡租房",
@@ -48,7 +48,7 @@
   "All of Nguyen Cu Trinh, Cau Kho and Co Giang, plus the rest of Cau Ong Lanh": "整个Nguyen Cu Trinh坊、Cau Kho坊和Co Giang坊，加上Cau Ong Lanh坊的其余部分",
   "What does the price include, and what comes on top?": "价格包含什么，还要另付什么？",
   "In most cases, the rent covers only the flat. According to [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/), electricity, water and internet are almost never included. Visreal also says the building's management fee is charged per square metre each month and is only sometimes included.": "多数情况下，租金只包含房子本身。据[Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/)称，电费、水费和网费几乎从不包含在内。Visreal还表示，楼栋物业管理费按每平方米每月收取，只有部分情况下包含在租金里。",
-  "**Tax:** according to [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/), a landlord who passes the rental tax on adds about 10% (5% personal income tax and 5% VAT). Ask whether the rent you were quoted includes tax.": "**税费：**据[Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/)介绍，把租赁税转嫁给租客的房东会多收约10%（5%个人所得税加5%增值税）。请问清楚报给你的租金是否含税。",
+  "**Tax:** according to [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/), a landlord who passes the rental tax on adds about 10% (5% personal income tax and 5% VAT). Ask whether the rent you were quoted includes tax. No rental tax is due in 2027 if the landlord's yearly rent from all properties is {{vnd:1000000000}} or less (see [rental income tax for landlords](/guides/landlord-rental-income-tax-vietnam-2026)).": "**税费：**据[Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/)介绍，把租赁税转嫁给租客的房东会多收约10%（5%个人所得税加5%增值税）。请问清楚报给你的租金是否含税。如果房东全部房产的年租金收入为{{vnd:1000000000}}或以下，则2027年无需缴纳租赁税（见[房东租金收入所得税](/guides/landlord-rental-income-tax-vietnam-2026)）。",
   "**Electricity:** the tariff is tiered, so a flat with air conditioning running all day costs much more each month. See [electricity tiers for renters](/guides/electricity-tiers-rented-home-vietnam).": "**电费：**电价实行阶梯计价，所以空调整天开着的房子每月费用会高得多。参见[租客的电价阶梯](/guides/electricity-tiers-rented-home-vietnam)。",
   "**Water:** see [water prices per m³ in Ho Chi Minh City](/guides/tap-water-tiers-ho-chi-minh-city).": "**水费：**参见[胡志明市每立方米水价](/guides/tap-water-tiers-ho-chi-minh-city)。",
   "**Deposit:** usually paid before you move in. See [rental deposits in Vietnam](/rental-deposit-vietnam) for how to get it back.": "**押金：**通常在入住前支付。如何拿回押金，参见[越南租房押金](/rental-deposit-vietnam)。",

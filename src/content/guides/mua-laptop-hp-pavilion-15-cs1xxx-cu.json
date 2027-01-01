@@ -210,7 +210,7 @@
         },
         {
           "type": "p",
-          "text": "Điều này quan trọng vì nhiều máy 15-cs1 xuất xưởng với Windows 10 Home, mà [Microsoft đã ngừng hỗ trợ Windows 10 từ ngày 14/10/2025](https://www.microsoft.com/en-us/windows/end-of-support). Hãy hỏi máy đã lên Windows 11 chưa và Windows đã kích hoạt chưa (Settings > System > Activation). Máy đã xóa trắng, không có hệ điều hành là một món hàng khác hẳn: [bài về laptop DOS không kèm Windows](/huong-dan/laptop-free-dos-co-nen-mua) giải thích điều đó có nghĩa gì với bạn."
+          "text": "Điều này quan trọng vì nhiều máy 15-cs1 xuất xưởng với Windows 10 Home, mà [Microsoft đã ngừng hỗ trợ Windows 10 từ ngày 14/10/2025](https://www.microsoft.com/en-us/windows/end-of-support). Hãy hỏi máy đã lên Windows 11 chưa và Windows đã kích hoạt chưa (Settings > System > Activation). Máy đã xóa trắng, không có hệ điều hành là một món hàng khác hẳn: [bài về laptop DOS không kèm Windows](/huong-dan/laptop-free-dos-co-nen-mua) giải thích điều đó có nghĩa gì với bạn. Máy còn chạy Windows 10 vẫn có thể nhận bản cập nhật bảo mật đến ngày 12/10/2027 qua chương trình [Extended Security Updates](https://www.microsoft.com/en-us/windows/extended-security-updates) dành cho người dùng cá nhân của Microsoft."
         }
       ]
     },
@@ -266,7 +266,7 @@
         },
         {
           "type": "p",
-          "text": "Hai yếu tố ảnh hưởng giá nhiều nhất là có card rời NVIDIA hay không và có SSD hay không. Mua ở cửa hàng thường kèm bảo hành mà mua của cá nhân không có. Theo trang sản phẩm, tính đến tháng 11/2026, Điện Thoại Vui bảo hành 6 tháng cho máy cs3011TU ở trên. Laptop Cũ Bình Dương bảo hành phần cứng 3 tháng cho máy cs1xxx của họ và cho đổi máy trong 30 ngày đầu."
+          "text": "Hai yếu tố ảnh hưởng giá nhiều nhất là có card rời NVIDIA hay không và có SSD hay không. Mua ở cửa hàng thường kèm bảo hành mà mua của cá nhân không có. Theo trang sản phẩm, tính đến tháng 11/2026, Điện Thoại Vui bảo hành 6 tháng cho máy cs3011TU ở trên. Laptop Cũ Bình Dương bảo hành phần cứng 3 tháng cho máy cs1xxx của họ và cho đổi máy trong 30 ngày đầu. Ngày 1/1/2027, [cùng trang Chợ Tốt đó](https://www.chotot.com/mua-ban-laptop-hp-pavilion-15-cu-gia-tu-5-trieu-den-10-trieu-sf83IaNUYzLQUb) có tin 15-cs giá từ {{vnd:5000000}} đến {{vnd:7900000}}, phần lớn là máy cs3 đời thứ 10. Máy đời thứ 8 duy nhất là 15-cs2058TX (i7-8565U, 8GB, 250GB) giá {{vnd:5500000}} tại TP. Hồ Chí Minh. Cùng ngày, [Điện Thoại Vui](https://dienthoaivui.com.vn/laptop-hp-pavilion-15-cs3011tu-8qn96pa-cu-dep) bán máy cs3011TU giá {{vnd:5690000-6690000}} tùy ngoại hình."
         },
         {
           "type": "p",
@@ -413,10 +413,15 @@
       "title": "HP Pavilion 15 (CS1xxx) i5-8265U/8GB/1TB/MX130/Win10",
       "publisher": "Laptop Cũ Bình Dương",
       "url": "https://laptopcubinhduong.vn/hp-pavilion-15-cs1xxx-i5-8265u/"
+    },
+    {
+      "title": "Windows 10 Consumer Extended Security Updates (ESU)",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/windows/extended-security-updates"
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "f41c24374944b1445a1ccb5773afa71946c4544c29d22ab0f63a0141f586cfa4",

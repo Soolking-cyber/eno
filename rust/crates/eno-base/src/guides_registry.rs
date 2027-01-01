@@ -236,20 +236,23 @@ mod tests {
         }
     }
 
-    /// The hand-written entries and the unlisted pair, which no carry touches.
+    /// A hand-written entry, with the day of its last edit, and the unlisted pair.
     #[test]
     fn entries_no_carry_touches() {
         let e = guide_entry("muaban-net-alternative").unwrap();
         assert_eq!(guide_path(e.slug, e.lang), "/guides/muaban-net-alternative");
         let dates = guide_dates(e);
-        assert_eq!((dates.published, dates.updated), ("2026-11-19", None));
+        assert_eq!(
+            (dates.published, dates.updated),
+            ("2026-11-19", Some("2027-01-01"))
+        );
         assert_ne!(guide_label(e.slug), e.slug);
         assert!(!guide_blurb(e.slug).is_empty());
         for slug in ["goplus-rentals-ho-chi-minh-city", "goplus-thue-nha"] {
             assert!(!is_guide_listed(slug), "{slug}");
         }
-        // 2026-12-26T00:00:00Z
-        let live = live_guides(1_798_243_200_000);
+        // 2027-12-31T00:00:00Z
+        let live = live_guides(1_830_211_200_000);
         assert!(live.iter().any(|x| x.slug == e.slug));
         assert!(live.iter().all(|x| is_guide_listed(x.slug)));
     }

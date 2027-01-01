@@ -1,5 +1,5 @@
 {
- "source": "0ac6a9d686c9149f",
+ "source": "f767d8470ccddf36",
  "strings": {
   "Furniture shops in District 7 and Binh Thanh, HCMC (2026)": "胡志明市第7郡與Binh Thanh郡家具店指南（2026）",
   "Showroom addresses, opening hours, sofa and bed prices and delivery terms for furniture shops in District 7 and Binh Thanh, checked in December 2026.": "整理第7郡與Binh Thanh郡家具店的展示中心地址、營業時間、沙發與床的價格及配送條件，資料於2026年12月查核。",
@@ -9,7 +9,7 @@
   "**District 7 has the big names.** JYSK is at 360-362 Nguyen Van Linh and opens 9:00 to 21:00, according to [JYSK's store list](https://jysk.vn/he-thong-cua-hang), as of December 2026.": "**第7郡以大品牌為主。**根據[JYSK門市列表](https://jysk.vn/he-thong-cua-hang)，截至2026年12月，JYSK位於360-362 Nguyen Van Linh，營業時間為9:00至21:00。",
   "**Binh Thanh has the independents.** An Mộc is at 516A Pham Van Dong and Nhà Decor at 69/52 Nguyen Gia Tri, both with long daily hours.": "**Binh Thanh郡以獨立店家為主。**An Mộc位於516A Pham Van Dong，Nhà Decor位於69/52 Nguyen Gia Tri，兩家每天的營業時間都很長。",
   "**Free delivery depends on your address.** [An Mộc's delivery policy](https://anmoc.vn/pages/chinh-sach-giao-hang-va-van-chuyen) covers Binh Thanh on orders from {{vnd:5000000}}, but District 7 pays by size and quantity.": "**能否免運費要看你的地址。**依照[An Mộc的配送政策](https://anmoc.vn/pages/chinh-sach-giao-hang-va-van-chuyen)，Binh Thanh郡訂單滿{{vnd:5000000}}即免運費，第7郡則依尺寸和數量計費。",
-  "**Check the tax line.** [An Mộc's December 2026 prices](https://anmoc.vn/collections/phong-khach) exclude VAT.": "**留意是否含稅。**[An Mộc 2026年12月的標價](https://anmoc.vn/collections/phong-khach)不含VAT（增值稅）。",
+  "**Check the tax line.** [An Mộc's December 2026 prices](https://anmoc.vn/collections/phong-khach) exclude VAT, which is 10% from 1 January 2027.": "**留意是否含稅。**[An Mộc 2026年12月的標價](https://anmoc.vn/collections/phong-khach)不含VAT（增值稅），而自2027年1月1日起VAT稅率為10%。",
   "**Inspect on the doorstep.** [Nhà Decor](https://nhadecor.vn/chinh-sach/kiem-hang/) wants faults reported within 24 hours, and [Nhà Xinh](https://nhaxinh.com/doi-tra-hang/) takes return requests within 3 days.": "**收貨時當場檢查。**[Nhà Decor](https://nhadecor.vn/chinh-sach/kiem-hang/)要求在24小時內回報瑕疵，[Nhà Xinh](https://nhaxinh.com/doi-tra-hang/)則受理3天內提出的退貨申請。",
   "Which furniture shops are in District 7?": "第7郡有哪些家具店？",
   "JYSK, Nhà Xinh, Nhà Decor, Truong Thang and Hưng Phát Sài Gòn all list a District 7 showroom. JYSK is the simplest starting point for flat-pack basics, and Nhà Xinh for higher-priced designer pieces.": "JYSK、Nhà Xinh、Nhà Decor、Truong Thang和Hưng Phát Sài Gòn都列有第7郡的展示中心。想買自行組裝的基本款家具，從JYSK開始逛最省事；想找價位較高的設計款，則可以去Nhà Xinh。",
@@ -92,7 +92,7 @@
   "Large leather sofas pass {{vnd:200000000}}": "大型皮沙發超過{{vnd:200000000}}",
   "MOHO, order online ([homepage](https://moho.com.vn/))": "MOHO，線上訂購（[首頁](https://moho.com.vn/)）",
   "Its head office is outside both districts; sets that add other pieces are left out here": "總公司不在這兩個郡；搭配其他家具的套組未列入此處",
-  "Ask whether a sofa price is for real leather, and whether a bed price includes the mattress. If you need a VAT invoice, ask for the total with tax before comparing shops.": "請問清楚沙發報價是否為真皮，床的價格是否含床墊。如果需要VAT發票，請先問含稅總價，再比較各家店。",
+  "Ask whether a sofa price is for real leather, and whether a bed price includes the mattress. If you need a VAT invoice, ask for the total with tax before comparing shops. From 1 January 2027, VAT on furniture is 10% again after the temporary cut to 8% ended ([LuatVietnam](https://luatvietnam.vn/legal-updates/official-dispatch-21279-btc-cst-2-vat-cut-ends-on-january-1-2027-892-117902-article.html)), so a {{vnd:11000000}} sofa listed without tax comes to {{vnd:12100000}}.": "請問清楚沙發報價是否為真皮，床的價格是否含床墊。如果需要VAT發票，請先問含稅總價，再比較各家店。自2027年1月1日起，暫時調降至8%的措施結束，家具的VAT恢復為10%（[LuatVietnam](https://luatvietnam.vn/legal-updates/official-dispatch-21279-btc-cst-2-vat-cut-ends-on-january-1-2027-892-117902-article.html)），因此標價未含稅的 {{vnd:11000000}} 沙發，含稅後為 {{vnd:12100000}}。",
   "Who delivers to District 7 and Binh Thanh, and what does it cost?": "哪些店配送到第7郡和Binh Thanh郡？運費多少？",
   "All the shops below deliver, but the charge depends on your district, the order value and access to your building.": "以下店家都提供配送，但費用取決於你所在的郡、訂單金額，以及你住的大樓是否方便搬運。",
   "Published delivery terms, read on 26 December 2026": "各店公布的配送條件，2026年12月26日查閱",

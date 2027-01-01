@@ -1,5 +1,5 @@
 {
- "source": "d400b72728380982",
+ "source": "4dbb8ce3f29b8ce7",
  "strings": {
   "F966 Samsung: which phone it is, versions and prices": "F966 Samsung คือรุ่นไหน มีเวอร์ชันอะไร ราคาเท่าไร",
   "F966 is Samsung's model code for the Galaxy Z Fold7. See what the letter after it means, new and used prices in Vietnam, and the warranty catch on imported phones.": "F966 คือรหัสรุ่น Galaxy Z Fold7 ของ Samsung ดูความหมายของอักษรต่อท้าย ราคามือหนึ่งและมือสองในเวียดนาม และข้อควรระวังเรื่องประกันเครื่องนำเข้า",
@@ -57,7 +57,7 @@
   "Open Settings, then About phone: the model number and the IMEI, the phone's 15-digit identity number, are both there. [Samsung's support page](https://www.samsung.com/sg/support/mobile-devices/how-to-find-the-imei-model-number-and-serial-number-for-samsung-galaxy-device/) says they are also printed on the box and the back of the phone. If the screen, box and back do not match, ask why before you pay.": "เปิดการตั้งค่า แล้วเข้าเกี่ยวกับโทรศัพท์ จะพบทั้งหมายเลขรุ่นและ IMEI ซึ่งเป็นหมายเลขประจำเครื่อง 15 หลัก [หน้าช่วยเหลือของ Samsung](https://www.samsung.com/sg/support/mobile-devices/how-to-find-the-imei-model-number-and-serial-number-for-samsung-galaxy-device/) ระบุว่าหมายเลขเหล่านี้พิมพ์ไว้บนกล่องและด้านหลังเครื่องด้วย ถ้าข้อมูลบนหน้าจอ กล่อง และด้านหลังเครื่องไม่ตรงกัน ให้ถามหาสาเหตุก่อนจ่ายเงิน",
   "What is the F966 Samsung price in Vietnam?": "F966 Samsung ราคาเท่าไรในเวียดนาม",
   "A new 256GB F966 cost {{vnd:34990000-40990000}} at the four shops below on 30 December 2026. Used 256GB phones in the table cost {{vnd:23090000-24090000}}.": "F966 มือหนึ่ง 256GB ราคา {{vnd:34990000-40990000}} ที่สี่ร้านด้านล่างเมื่อ 30 ธันวาคม 2026 ส่วนเครื่องมือสอง 256GB ในตารางราคา {{vnd:23090000-24090000}}",
-  "F966 256GB prices read on each shop's own page on 30 December 2026": "ราคา F966 256GB จากหน้าเว็บของแต่ละร้าน ตรวจสอบเมื่อ 30 ธันวาคม 2026",
+  "F966 256GB prices read on each shop's own page on 30 December 2026 (Thế Giới Di Động again on 1 January 2027)": "ราคา F966 256GB จากหน้าเว็บของแต่ละร้าน ตรวจสอบเมื่อ 30 ธันวาคม 2026 (Thế Giới Di Động ตรวจสอบอีกครั้งเมื่อ 1 มกราคม 2027)",
   "Shop": "ร้าน",
   "Condition": "สภาพ",
   "Price": "ราคา",
@@ -68,7 +68,7 @@
   "[Đức Huy Mobile](https://www.duchuymobile.com/samsung-galaxy-z-fold-7)": "[Đức Huy Mobile](https://www.duchuymobile.com/samsung-galaxy-z-fold-7)",
   "Official; length not stated": "ประกันศูนย์ ไม่ระบุระยะเวลา",
   "[Thế Giới Di Động](https://www.thegioididong.com/dtdd/samsung-galaxy-z-fold7)": "[Thế Giới Di Động](https://www.thegioididong.com/dtdd/samsung-galaxy-z-fold7)",
-  "{{vnd:35080000}}, offer to 31 December": "{{vnd:35080000}} ข้อเสนอถึง 31 ธันวาคม",
+  "{{vnd:34710000}} on 1 January 2027, offer to 3 January": "{{vnd:34710000}} เมื่อ 1 มกราคม 2027 ข้อเสนอถึง 3 มกราคม",
   "[Hoàng Hà Mobile](https://hoanghamobile.com/dien-thoai/samsung-galaxy-z-fold7)": "[Hoàng Hà Mobile](https://hoanghamobile.com/dien-thoai/samsung-galaxy-z-fold7)",
   "[CellphoneS](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-dep.html)": "[CellphoneS](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-dep.html)",
   "Used, good": "มือสอง สภาพดี",

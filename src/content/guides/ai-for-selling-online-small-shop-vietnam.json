@@ -272,7 +272,7 @@
           "rows": [
             [
               "Chatbots",
-              "The provider must design the system so that people can tell they are dealing with AI ([AI Law 134/2025/QH15](https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html), Article 11, in force 1 March 2026)",
+              "The provider must design the system so that people can tell they are dealing with AI ([AI Law 134/2025/QH15](https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html), Article 11, in force 1 March 2026); a system already running before that date has until 1 March 2027 to comply, or 1 September 2027 in health, education and finance (Article 35)",
               "Say it in the first line: \"This is an automatic assistant\""
             ],
             [
@@ -510,7 +510,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "74069ce2d42b1bc8536aa78f106ecb365f02787aad8acd3a0dba47cdff02df75",

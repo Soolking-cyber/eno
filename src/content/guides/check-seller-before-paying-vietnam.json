@@ -1,7 +1,7 @@
 {
   "slug": "check-seller-before-paying-vietnam",
   "title": "How to check a seller is legit in Vietnam before you pay",
-  "description": "Seller badges on Shopee, Lazada, Chợ Tốt, Alibaba and Yellow Pages, plus the government business register and eno.vn trust labels, checked November 2026.",
+  "description": "Seller badges on Shopee, Lazada, Chợ Tốt, Alibaba and Yellow Pages, plus the government business register and eno.vn trust labels, checked January 2027.",
   "h1": "How to check a seller in Vietnam before you pay: badges, business records and the scams to watch for",
   "eyebrow": "Buying safely",
   "intro": "To check a seller in Vietnam, look at what the platform knows about them: shop labels, ratings, account age and identity checks. For a company, look it up on the national business registration portal. Then see the item or room in person before any money moves. Each platform's labels mean something different, and none of them guarantees your deal, so read what each one actually checks.",
@@ -54,11 +54,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Every platform gives its badge to sellers who meet its own test, and the tests are different. Some check performance (ratings, reply rates), some check brand authorisation, and some check only that a company confirmed its own details. The two tables below describe each option from its own published pages, as read on 29 November 2026."
+          "text": "Every platform gives its badge to sellers who meet its own test, and the tests are different. Some check performance (ratings, reply rates), some check brand authorisation, and some check only that a company confirmed its own details. The two tables below describe each option from its own published pages, as read on 1 January 2027. From 1 January 2027, marketplaces with online ordering must also verify sellers' identity electronically, under Decree 248/2026 ([Tilleke & Gibbins](https://www.tilleke.com/insights/vietnam-issues-new-requirements-for-e-commerce-platforms/)), though a verified identity is not a guarantee."
         },
         {
           "type": "table",
-          "caption": "Seller-checking options in Vietnam: what each is and its seller labels (from each option's own pages, read 29 November 2026)",
+          "caption": "Seller-checking options in Vietnam: what each is and its seller labels (from each option's own pages, read 1 January 2027)",
           "headers": [
             "Option",
             "What it is",
@@ -81,7 +81,7 @@
             [
               "**Chợ Tốt** (chotot.com)",
               "Classifieds site, launched in 2012 by its own account",
-              "Its home page shows no seller-verification label. A 2022 Chợ Tốt article describes a **Thanh toán đảm bảo** (guaranteed payment) option: a 10% deposit, full payment or cash on delivery, in a promotion that ran until 31 October 2022. Check the current terms in the app.",
+              "Its home page shows no seller-verification label. Its [operating rules](https://trogiup.chotot.com/nguoi-mua/quy-che-hoat-dong-san-giao-dich-thuong-mai-dien-tu-tren-website-cho-tot), read on 1 January 2027, require sellers to verify a phone number and mark the deposit and guaranteed payment features as discontinued.",
               "Secondhand goods, vehicles and property between individuals"
             ],
             [
@@ -106,7 +106,7 @@
         },
         {
           "type": "table",
-          "caption": "Languages, costs and how you reach the seller (from each option's own pages, read 29 November 2026)",
+          "caption": "Languages, costs and how you reach the seller (from each option's own pages, read 1 January 2027)",
           "headers": [
             "Option",
             "Languages",
@@ -237,11 +237,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "eno.vn gives each seller one trust label, worked out from their real record on the site. Official partner shops show a partner badge instead. The trust badges article in [eno.vn's help centre](/help) sets out the rules. As read on 29 November 2026, the score is recalculated daily and cannot be bought."
+          "text": "eno.vn gives each seller one trust label, worked out from their real record on the site. Official partner shops show a partner badge instead. The trust badges article in [eno.vn's help centre](/help) sets out the rules. As read on 1 January 2027, the score is recalculated daily and cannot be bought."
         },
         {
           "type": "table",
-          "caption": "eno.vn trust labels, according to eno.vn's help centre, as read on 29 November 2026",
+          "caption": "eno.vn trust labels, according to eno.vn's help centre, as read on 1 January 2027",
           "headers": [
             "Label",
             "What it means"
@@ -319,7 +319,7 @@
     },
     {
       "q": "What does the Trusted label mean on eno.vn?",
-      "a": "The Trusted label on eno.vn means the seller has a trust score of 85 or more, at least 3 completed deals in the past year, enough account age or reviews from different buyers, and a clean record for 90 days, according to eno.vn's help centre as of November 2026. The label describes past behaviour and does not guarantee a particular deal."
+      "a": "The Trusted label on eno.vn means the seller has a trust score of 85 or more, at least 3 completed deals in the past year, enough account age or reviews from different buyers, and a clean record for 90 days, according to eno.vn's help centre as of January 2027. The label describes past behaviour and does not guarantee a particular deal."
     },
     {
       "q": "What is an official partner on eno.vn?",
@@ -358,9 +358,14 @@
       "url": "https://www.chotot.com/"
     },
     {
-      "title": "Bán qua Thanh toán đảm bảo cùng Chợ Tốt",
+      "title": "Quy chế hoạt động website cung cấp dịch vụ thương mại điện tử Chợ Tốt",
       "publisher": "Chợ Tốt",
-      "url": "https://www.chotot.com/kinh-nghiem/ban-qua-thanh-toan-dam-bao-cung-cho-tot.html"
+      "url": "https://trogiup.chotot.com/nguoi-mua/quy-che-hoat-dong-san-giao-dich-thuong-mai-dien-tu-tren-website-cho-tot"
+    },
+    {
+      "title": "Vietnam Issues New Requirements for E-Commerce Platforms",
+      "publisher": "Tilleke & Gibbins",
+      "url": "https://www.tilleke.com/insights/vietnam-issues-new-requirements-for-e-commerce-platforms/"
     }
   ],
   "related": [
@@ -369,7 +374,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-12-06",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "987991341a38d7a53c9ea55d2ec8ddc3dda01a4fb9ec76e4c58abde8be2366ab",

@@ -85,7 +85,7 @@
         },
         {
           "type": "p",
-          "text": "In November 2024, Viet Nam News reported the city's fare decision. Single trips cost {{vnd:7000-20000}} in cash depending on distance, a one-day pass {{vnd:40000}} and a monthly pass {{vnd:300000}}. Check the fares at the station, because they can change."
+          "text": "In November 2024, Viet Nam News reported the city's fare decision. Single trips cost {{vnd:7000-20000}} in cash depending on distance, a one-day pass {{vnd:40000}} and a monthly pass {{vnd:300000}}. Check the fares at the station, because they can change. City buses are cheaper than that in 2027: from 1 January to 31 December, passengers pay no fare on bus routes that run entirely inside Ho Chi Minh City, according to [VietNamNet](https://vietnamnet.vn/en/ho-chi-minh-city-extends-free-bus-travel-for-all-passengers-through-2027-2583587.html). You still verify each ride when boarding, with a bank card, an e-wallet, contactless payment or the QR code on a Vietnamese ID card, [Bnews reported on 31 December 2026](https://bnews.vn/tp-hcm-mien-phi-xe-buyt-tu-ngay-1-1-2027-huong-dan-di-xe-mien-phi-dip-tet-duong-lich/469436.html). This does not make the metro free."
         },
         {
           "type": "h3",
@@ -232,7 +232,7 @@
             },
             {
               "title": "Ask about availability",
-              "text": "To ask whether a home is still free, message the landlord, agent or partner in eno.vn chat. Listings marked Official partner come from GoPlus, an official eno.vn partner, which answers its own listings in eno.vn chat. On a linked listing, the button opens the original posting on its source site, where you contact the poster."
+              "text": "To ask whether a home is still free, message the landlord, agent or partner in eno.vn chat. Listings marked Official partner come from GoPlus, an official eno.vn partner, which answers its own listings in eno.vn chat. GoPlus rents to Vietnamese tenants only. On a linked listing, the button opens the original posting on its source site, where you contact the poster."
             }
           ]
         },
@@ -423,6 +423,16 @@
       "title": "A Post-Merger Guide To Ho Chi Minh City: Understanding The City",
       "publisher": "Vietcetera",
       "url": "https://vietcetera.com/en/a-post-merger-guide-to-ho-chi-minh-city-understanding-the-city"
+    },
+    {
+      "title": "Ho Chi Minh City extends free bus travel for all passengers through 2027",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/ho-chi-minh-city-extends-free-bus-travel-for-all-passengers-through-2027-2583587.html"
+    },
+    {
+      "title": "TP.HCM miễn phí xe buýt từ ngày 1/1/2027",
+      "publisher": "Bnews (TTXVN)",
+      "url": "https://bnews.vn/tp-hcm-mien-phi-xe-buyt-tu-ngay-1-1-2027-huong-dan-di-xe-mien-phi-dip-tet-duong-lich/469436.html"
     }
   ],
   "related": [

@@ -1,13 +1,13 @@
 {
   "slug": "laptop-free-dos-co-nen-mua",
-  "title": "Laptop DOS không kèm Windows có nên mua? (2026)",
-  "description": "Laptop cài sẵn DOS thiếu gì, cài Windows 11 cần gì, key Windows 11 Home ở Thế Giới Di Động, Meta.vn, FPT Shop giá bao nhiêu (11/2026) và khi nào mua mới lợi.",
+  "title": "Laptop DOS không kèm Windows có nên mua? (2027)",
+  "description": "Laptop cài sẵn DOS thiếu gì, cài Windows 11 cần gì, key Windows 11 Home ở Thế Giới Di Động, Meta.vn, FPT Shop giá bao nhiêu (1/2027) và khi nào mua mới lợi.",
   "h1": "Laptop bán kèm DOS thay vì Windows: mua để tiết kiệm hay tự rước thêm việc?",
   "eyebrow": "Mua laptop",
   "intro": "Laptop Free DOS là máy bán ra không kèm Windows, nên bạn phải tự cài Windows 11 hoặc Linux và tự mua bản quyền Windows. Máy chỉ thật sự rẻ hơn khi khoản chênh với bản cài sẵn Windows lớn hơn giá key Windows 11 Home (xem bảng giá bên dưới), hoặc khi bạn dùng Linux. Để cài, bạn cần một USB từ 8 GB, mạng internet và khoảng một đến hai tiếng.",
   "keyPoints": [
     "**FreeDOS không phải Windows miễn phí.** Đây là hệ điều hành mã nguồn mở tương thích DOS của dự án FreeDOS. Nó chỉ chạy được phần mềm và game DOS cũ, không chạy được trình duyệt, Zoom hay Office.",
-    "Ngày 25/11/2026, theo giá gốc chưa tính khuyến mãi, key Windows 11 Home cho một máy được ba nhà bán lẻ Việt Nam niêm yết ở mức {{vnd:3890000-4890000}}. Laptop Free DOS chỉ lợi hơn khi rẻ hơn bản Windows quá giá key bạn sẽ trả.",
+    "Ngày 1/1/2027, theo giá gốc chưa tính khuyến mãi, key Windows 11 Home cho một máy được ba nhà bán lẻ Việt Nam niêm yết ở mức {{vnd:3890000-4890000}}. Laptop Free DOS chỉ lợi hơn khi rẻ hơn bản Windows quá giá key bạn sẽ trả.",
     "Theo Microsoft, **bạn phải có bản quyền thì mới cài được Windows 11**. Tải bộ cài thì không mất tiền, nhưng kích hoạt thì phải trả.",
     "Lần thiết lập đầu tiên, Windows 11 Home đòi có internet và tài khoản Microsoft. Máy cũng phải có TPM 2.0, Secure Boot, RAM 4 GB và bộ nhớ 64 GB.",
     "Đừng cài Windows 10, vì Microsoft đã ngừng hỗ trợ từ ngày 14/10/2025.",
@@ -91,11 +91,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Nếu bạn cần Windows, số tiền thật sự tiết kiệm được bằng khoản chênh giữa hai bản máy trừ đi giá key Windows 11 Home. Ngày 25/11/2026, theo giá gốc chưa tính khuyến mãi, ba nhà bán lẻ dưới đây niêm yết key này ở mức {{vnd:3890000-4890000}} cho một máy. Nếu bản Free DOS chỉ rẻ hơn bản Windows chưa tới giá key bạn sẽ trả thì tính cả tiền key, bạn còn tốn hơn, chưa kể phải tự cài."
+          "text": "Nếu bạn cần Windows, số tiền thật sự tiết kiệm được bằng khoản chênh giữa hai bản máy trừ đi giá key Windows 11 Home. Ngày 1/1/2027, theo giá gốc chưa tính khuyến mãi, ba nhà bán lẻ dưới đây niêm yết key này ở mức {{vnd:3890000-4890000}} cho một máy. Nếu bản Free DOS chỉ rẻ hơn bản Windows chưa tới giá key bạn sẽ trả thì tính cả tiền key, bạn còn tốn hơn, chưa kể phải tự cài."
         },
         {
           "type": "table",
-          "caption": "Giá key Windows 11 Home cho một máy, theo trang sản phẩm của từng nhà bán lẻ ngày 25/11/2026",
+          "caption": "Giá key Windows 11 Home cho một máy, theo trang sản phẩm của từng nhà bán lẻ ngày 1/1/2027",
           "headers": [
             "Nhà bán lẻ",
             "Tên sản phẩm",
@@ -106,7 +106,7 @@
             [
               "[Thế Giới Di Động](https://www.thegioididong.com/phan-mem/microsoft-windows-11-home-64-bit-chinh-hang)",
               "Microsoft Windows 11 Home 64-bit chính hãng",
-              "{{vnd:4890000}} (giá gốc). Ví dụ khuyến mãi: ngày 25/11/2026 trang bán {{vnd:3490000}}, ghi áp dụng đến 23:59 ngày 30/11",
+              "{{vnd:4890000}} (giá gốc). Ví dụ khuyến mãi: ngày 1/1/2027 trang bán {{vnd:3490000}}, ghi áp dụng đến 23:59 ngày 3/1",
               "Bản quyền vĩnh viễn cho 1 thiết bị"
             ],
             [
@@ -147,7 +147,7 @@
         },
         {
           "type": "table",
-          "caption": "Nên chọn bản Free DOS hay bản cài sẵn Windows (giá key theo niêm yết ngày 25/11/2026, theo giá gốc, chưa tính khuyến mãi)",
+          "caption": "Nên chọn bản Free DOS hay bản cài sẵn Windows (giá key theo niêm yết ngày 1/1/2027, theo giá gốc, chưa tính khuyến mãi)",
           "headers": [
             "Trường hợp của bạn",
             "Nên chọn",
@@ -334,7 +334,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-25",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "e2db3361909e81638a0dbb2f1cb507cb8a1b6b2b945799cc122bd987dbe87017",

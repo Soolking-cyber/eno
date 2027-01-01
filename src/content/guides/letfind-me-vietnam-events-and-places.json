@@ -4,9 +4,9 @@
   "description": "How LetFind.me works in Vietnam: the events page filters, city and area guides, excursions, the concierge question form, and what to check before you go.",
   "h1": "LetFind.me in Vietnam: how to find events, places and answers from a local concierge",
   "eyebrow": "Living in Vietnam",
-  "intro": "LetFind.me is a travel and living guide to Vietnam, Uzbekistan, Cambodia and Brazil, and its own site listed 23 Vietnamese cities on 14 December 2026. The site has an events page, city and area guides, excursions and a concierge you can ask questions for free. LetFind.me started in Russian. Its FAQ says the English pages are translated automatically, so a few labels are still in Russian.",
+  "intro": "LetFind.me is a travel and living guide to Vietnam and six other countries, and its own site listed 23 Vietnamese cities on 1 January 2027. The site has an events page, city and area guides, excursions and a concierge you can ask questions for free. LetFind.me started in Russian. Its FAQ says the English pages are translated automatically, so a few labels are still in Russian.",
   "keyPoints": [
-    "LetFind.me covers Vietnam, Uzbekistan, Cambodia and Brazil. Its [home page](https://letfind.me/en/) listed 23 Vietnamese cities, 171 places and 61 excursions on 14 December 2026.",
+    "LetFind.me covers seven countries: Vietnam, Uzbekistan, Cambodia, Laos, Malaysia, the Philippines and Brazil. Its [home page](https://letfind.me/en/) listed 23 Vietnamese cities and 171 places on 1 January 2027.",
     "The [events page](https://letfind.me/en/vietnam/billboard/today/) filters by city, by day (Today, Tomorrow, Weekend, 7 days, This month, All dates) and by kind: nightlife, festivals, holidays, concerts and stage, and exhibitions.",
     "The [concierge form](https://letfind.me/en/vietnam/concierge/) is free. You choose where the answer goes: Telegram, WhatsApp, Instagram, Facebook, email or Zalo.",
     "On 14 December 2026 many event listings on LetFind.me did not show a ticket price. Confirm the date, time and price with the organiser or venue before you go.",
@@ -19,15 +19,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "LetFind.me is an online guide to travelling and living in Vietnam, Uzbekistan, Cambodia and Brazil, run by the LetFind team. It has events, places, excursions, topic guides and a concierge who answers questions. The headline on its [English home page](https://letfind.me/en/) calls it a guide \"to countries where it's good to live and relax\"."
+          "text": "LetFind.me is an online guide to travelling and living in Vietnam, Uzbekistan, Cambodia, Laos, Malaysia, the Philippines and Brazil, run by the LetFind team. It has events, places, excursions, topic guides and a concierge who answers questions."
         },
         {
           "type": "p",
-          "text": "Vietnam is the largest section. According to [LetFind.me](https://letfind.me/en/), as of 14 December 2026, the site covered 23 Vietnamese cities with 171 places and 61 excursions. It covered 12 cities in Uzbekistan, 5 in Cambodia and Florianópolis in Brazil. The home page listed Argentina and Laos as coming soon."
+          "text": "Vietnam is the largest section. According to [LetFind.me](https://letfind.me/en/), as of 1 January 2027, the site covered 23 Vietnamese cities with 171 places. It covered 12 cities in Uzbekistan, 5 each in Cambodia and Malaysia, 2 each in Laos and the Philippines, and Florianópolis in Brazil. Argentina was marked as coming soon."
         },
         {
           "type": "p",
-          "text": "LetFind.me started as a Russian-language site, and [letfind.me](https://letfind.me/) still opens in Russian. You can choose English with the language switch in the header. LetFind.me and eno.vn have agreed to mention each other on their sites, and nobody paid for this article. This guide describes only what LetFind.me's own pages showed when we read them on 14 December 2026."
+          "text": "LetFind.me started as a Russian-language site, and [letfind.me](https://letfind.me/) still opens in Russian. You can choose English with the language switch in the header. LetFind.me and eno.vn have agreed to mention each other on their sites, and nobody paid for this article. This guide describes only what LetFind.me's own pages showed when we read them on 14 December 2026 and 1 January 2027."
         },
         {
           "type": "table",
@@ -96,26 +96,26 @@
         },
         {
           "type": "p",
-          "text": "On 14 December 2026 the city filter offered All of Vietnam, Da Nang, Hoi An, Nha Trang, Phu Quoc, Ho Chi Minh City, Hanoi, Hue, Vung Tau, Dalat and Mui Ne. That is 10 of the 23 cities in the guide. For any other city, choose All of Vietnam."
+          "text": "On 1 January 2027 the city filter offered All of Vietnam, Da Nang, Hoi An, Nha Trang, Phu Quoc, Ho Chi Minh City, Hanoi, Hue, Quy Nhon, Vung Tau, Dalat, Mui Ne and Can Tho. That is 12 of the 23 cities in the guide. For any other city, choose All of Vietnam."
         },
         {
           "type": "table",
-          "caption": "Kinds of event on LetFind.me's events page and what each covers, as described on letfind.me/en/vietnam/billboard/today/ on 14 December 2026",
+          "caption": "Kinds of event on LetFind.me's events page and what each covers, as described on letfind.me/en/vietnam/billboard/today/ on 1 January 2027",
           "headers": [
             "Kind of event",
             "What it covers",
-            "Example listed in December 2026"
+            "Example listed on 1 January 2027"
           ],
           "rows": [
             [
               "Nightlife",
               "Bars, DJ sets and parties",
-              "Live music at a Phu Quoc sports bar, 20:00–22:00 on several dates, 16–25 December"
+              "GORILLA GLUE & LIL NAKUR concert, 717 Beer Club, Nha Trang, 19 January, 20:00–00:00"
             ],
             [
               "Festivals",
               "Music, culture and big gatherings",
-              "11th Da Lat – Lam Dong Flower Festival 2026, 12–31 December"
+              "Can Tho River Festival, 30 December 2026 to 4 January 2027"
             ],
             [
               "Holidays",
@@ -171,15 +171,15 @@
         },
         {
           "type": "p",
-          "text": "The [excursions page](https://letfind.me/en/vietnam/excursions/) lists tours by subject: History, Traveling around the country and Neighboring countries. You can also filter by author. On 14 December 2026 the list ran to about 7 pages."
+          "text": "The [excursions page](https://letfind.me/en/vietnam/excursions/) listed 78 tours in 8 cities on 1 January 2027, with prices in đồng. You can filter by city and by length or type: one day, 2 to 3 days, or on the water."
         },
         {
           "type": "p",
-          "text": "LetFind.me says each tour comes with its route, price and what is included. Confirm the price before you book. To ask about a tour, use the concierge form (see the next section) or LetFind.me's \"Write to Us\" link. eno.vn lists tickets in its own [tickets and travel category](/c/tickets-travel), if you want to compare."
+          "text": "LetFind.me says one-day tours need no prepayment: you pay the organiser on the day. Sea tours need a 10% prepayment, refunded if you cancel by 18:00 the day before. Confirm the price and terms before you book. To ask about a tour, use the concierge form (see the next section) or LetFind.me's \"Write to Us\" link. eno.vn lists tickets in its own [tickets and travel category](/c/tickets-travel), if you want to compare."
         },
         {
           "type": "table",
-          "caption": "Main parts of LetFind.me's Vietnam section and what each is for, from letfind.me/en/vietnam/ on 14 December 2026",
+          "caption": "Main parts of LetFind.me's Vietnam section and what each is for, from letfind.me/en/vietnam/ on 1 January 2027",
           "headers": [
             "Section",
             "Use it for",
@@ -189,7 +189,7 @@
             [
               "Events and parties",
               "What's on today, this week, festivals, nightlife",
-              "10 cities in the filter"
+              "12 cities in the filter"
             ],
             [
               "City pages",
@@ -296,7 +296,7 @@
         {
           "type": "ul",
           "items": [
-            "LetFind.me's sections for Uzbekistan, Cambodia and Brazil. Use the country menu on [letfind.me/en/](https://letfind.me/en/).",
+            "LetFind.me's sections for its six other countries. Use the country menu on [letfind.me/en/](https://letfind.me/en/).",
             "Prices and terms for LetFind.me's paid services, such as transfers, private events and the VIP card. Ask LetFind.me directly, because we did not check them.",
             "Whether an individual event is still happening. Only its organiser or venue can confirm that.",
             "Listings for rentals, jobs, second-hand goods and local services: LetFind.me is for places and events, while [eno.vn](/) is for those listings, in English and Vietnamese, and free to post."
@@ -308,11 +308,11 @@
   "faqs": [
     {
       "q": "What is letfind.me in Vietnam?",
-      "a": "LetFind.me is a travel and living guide to Vietnam, Uzbekistan, Cambodia and Brazil. Its Vietnam section covered 23 cities on 14 December 2026, according to LetFind.me. It has an events page, city and area guides, excursions, topic guides and a free concierge. LetFind.me started as a Russian-language site, and its English pages are translated automatically."
+      "a": "LetFind.me is a travel and living guide to Vietnam, Uzbekistan, Cambodia, Laos, Malaysia, the Philippines and Brazil. Its Vietnam section covered 23 cities on 1 January 2027, according to LetFind.me. It has an events page, city and area guides, excursions, topic guides and a free concierge. LetFind.me started as a Russian-language site, and its English pages are translated automatically."
     },
     {
       "q": "How do I find events in Vietnam today on LetFind.me?",
-      "a": "Open LetFind.me's events page, \"Where to go today\", and choose Today. Then pick a city and a kind of event: nightlife, festivals, holidays, concerts and stage, or exhibitions. On 14 December 2026 the city filter offered 10 cities, including Ho Chi Minh City, Hanoi and Da Nang, plus All of Vietnam. All times are Vietnam time (UTC+7)."
+      "a": "Open LetFind.me's events page, \"Where to go today\", and choose Today. Then pick a city and a kind of event: nightlife, festivals, holidays, concerts and stage, or exhibitions. On 1 January 2027 the city filter offered 12 cities, including Ho Chi Minh City, Hanoi and Da Nang, plus All of Vietnam. All times are Vietnam time (UTC+7)."
     },
     {
       "q": "Is the LetFind.me concierge free?",
@@ -374,7 +374,7 @@
     "getting-around-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-14",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "e42637b0d1b084a6722c303d33a588e4fef974b30252cea69c8d97fb63a885d4",

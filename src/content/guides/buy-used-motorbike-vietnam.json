@@ -10,7 +10,8 @@
     "Before you pay, the name on the registration card must match the seller's ID, or the seller must have the papers linking them to that owner. The frame number, engine number and plate on the card must match the bike.",
     "Under [Circular 79/2024/TT-BCA](https://caselaw.vn/van-ban-phap-luat/411972-thong-tu-so-79-2024-tt-bca-ngay-15-11-2024-cua-bo-truong-bo-cong-an-quy-dinh-ve-cap-thu-hoi-chung-nhan-dang-ky-xe-bien-so-xe-co-gioi-xe-may-chuyen-dung), the seller keeps the card and plate. The seller has 30 days from the date of the sale papers to apply to cancel the registration.",
     "Since 8 June 2026 (Circular 37/2026/TT-BCA), an electronic transfer record on the public service portal can replace the paper transfer document. This applies only when the owner's marital status is already in the national population database, [according to the Hà Tĩnh provincial portal](https://hatinh.gov.vn/vi/bai-viet/vneid-vnetraffic-chuan-bi-bo-sung-thong-tin-quan-trong-tu-thang-sau).",
-    "If you cannot find the owner on the card, the registration office gives you a slip that lets you use the bike for 30 days. During that time it contacts the owner and checks the stolen-vehicle records. If nobody disputes the claim, it issues the revocation certificate you need for the transfer."
+    "If you cannot find the owner on the card, the registration office gives you a slip that lets you use the bike for 30 days. During that time it contacts the owner and checks the stolen-vehicle records. If nobody disputes the claim, it issues the revocation certificate you need for the transfer.",
+    "From 15 August 2026 to 28 February 2027, a Vietnamese citizen who files online can have the registration tax on a used motorbike cut to zero, if the VNeID conditions are met ([LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html))."
   ],
   "sections": [
     {
@@ -153,7 +154,7 @@
           "type": "ul",
           "items": [
             "Ask the seller to show the bike on the stolen-vehicle and registration records if they can. If they cannot, the police check during the transfer will catch a problem, but only after you have paid.",
-            "Test the bike cold. Check that it starts, that the brakes and lights work, and that there is no smoke or oil leak.",
+            "Test the bike cold. Check that it starts, that the brakes and lights work, and that there is no smoke or oil leak. In Ho Chi Minh City and Hanoi, check the year of manufacture too: emission inspection starts on 1 July 2027 and motorbikes must meet Level 2 from 1 January 2028, [VnExpress reports](https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html).",
             "Write a dated sale paper with both names, ID numbers, the plate, the frame and engine numbers, and the price. Both of you sign it."
           ]
         },
@@ -186,7 +187,7 @@
             },
             {
               "title": "Pay the registration tax",
-              "text": "Pay the registration tax (lệ phí trước bạ) on the bike and keep the receipt, because the registration dossier needs it. The amount depends on the bike's taxable value. Ask the registration office or tax office for the current figure."
+              "text": "Pay the registration tax (lệ phí trước bạ) on the bike, or claim the reduction, and keep the proof for your file. The normal rate for a used motorbike is 1% of its taxable value. From 15 August 2026 to 28 February 2027 it can be cut to zero for a Vietnamese citizen with a level 2 VNeID account who files online, once a year and up to a cap. Your VNeID details and the seller's ownership record must be linked in the app, [according to LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html)."
             },
             {
               "title": "Register the bike in your name",
@@ -201,7 +202,7 @@
         {
           "type": "callout",
           "tone": "note",
-          "text": "The registration fee and registration tax change from time to time, and the sources read for this guide do not agree on the current amounts. Ask the police office that will register your bike for its current fees before you go. The police office has the final word on the dossier."
+          "text": "Plate and registration fees change from time to time. Ask the police office that will register your bike for its current fees before you go. The police office has the final word on the dossier."
         }
       ]
     },
@@ -266,7 +267,7 @@
           "items": [
             "Whether you need a licence to ride the bike, and how foreigners get one: see [motorbike licence in Vietnam for foreigners](/teach-in-vietnam/motorbike-licence-in-vietnam-for-foreigners).",
             "Whether a foreigner can register a bike in their own name, and which documents a foreigner needs. The sources read for this guide do not settle this, so ask the police office where you will register.",
-            "Current registration fees and registration-tax amounts. Ask the registration office or tax office.",
+            "Current plate and registration-certificate fees. Ask the registration office.",
             "Selling your bike when you leave: see [selling up before you leave Vietnam](/selling-up-before-you-leave-vietnam)."
           ]
         }
@@ -343,6 +344,16 @@
       "title": "Mua bán xe máy Hà Nội",
       "publisher": "Chợ Tốt Xe",
       "url": "https://xe.chotot.com/mua-ban-xe-may-ha-noi"
+    },
+    {
+      "title": "Từ 15/8/2026, người dân đăng ký xe mô tô từ lần 2 được miễn 100% lệ phí trước bạ",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html"
+    },
+    {
+      "title": "Các quy định mới về ôtô, xe máy hiệu lực từ 2027",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html"
     }
   ],
   "related": [
@@ -351,7 +362,7 @@
     "your-first-weeks-in-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-21",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "f05facb4ce649b2b50cb01fdc22bc6866ec9c43d2657db32f997de796cbbee98",

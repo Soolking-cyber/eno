@@ -144,7 +144,7 @@
         {
           "type": "ul",
           "items": [
-            "**Thuế:** theo [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/), chủ nhà chuyển thuế cho thuê sang người thuê sẽ cộng thêm khoảng 10% (5% thuế thu nhập cá nhân và 5% VAT). Hãy hỏi xem giá bạn được báo đã gồm thuế chưa.",
+            "**Thuế:** theo [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/), chủ nhà chuyển thuế cho thuê sang người thuê sẽ cộng thêm khoảng 10% (5% thuế thu nhập cá nhân và 5% VAT). Hãy hỏi xem giá bạn được báo đã gồm thuế chưa. Năm 2027, chủ nhà không phải nộp thuế cho thuê nếu tổng tiền thuê cả năm từ mọi tài sản không quá {{vnd:1000000000}} (xem [thuế cho thuê nhà](/huong-dan/thue-cho-thue-nha-2026-cach-ke-khai)).",
             "**Điện:** biểu giá tính theo bậc, nên căn hộ bật máy lạnh cả ngày sẽ tốn nhiều hơn hẳn mỗi tháng. Xem [giá điện theo bậc cho người thuê nhà](/huong-dan/gia-dien-sinh-hoat-moi-kwh-viet-nam-cho-nguoi-thue).",
             "**Nước:** xem [giá nước mỗi m³ ở TP. Hồ Chí Minh](/huong-dan/gia-nuoc-sinh-hoat-tp-hcm-2026).",
             "**Tiền cọc:** thường đóng trước khi dọn vào. Xem [tiền cọc thuê nhà ở Việt Nam](/rental-deposit-vietnam) để biết cách lấy lại."
@@ -387,6 +387,11 @@
       "title": "Rentals",
       "publisher": "eno.vn",
       "url": "https://eno.vn/c/rentals"
+    },
+    {
+      "title": "Guidance on implementing Decree 141/2026/ND-CP (Vietnamese)",
+      "publisher": "Government of Vietnam, policy portal",
+      "url": "https://xaydungchinhsach.chinhphu.vn/huong-dan-trien-khai-nghi-dinh-so-141-2026-nd-cp-ve-chinh-sach-thue-doi-voi-ho-kinh-doanh-doanh-nghiep-119260502203430701.htm"
     }
   ],
   "related": [

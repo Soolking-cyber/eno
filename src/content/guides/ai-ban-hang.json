@@ -272,7 +272,7 @@
           "rows": [
             [
               "Chatbot",
-              "Nhà cung cấp phải thiết kế hệ thống sao cho người dùng nhận biết được mình đang tương tác với AI ([Luật Trí tuệ nhân tạo 134/2025/QH15](https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html), Điều 11, có hiệu lực ngày 1 tháng 3 năm 2026)",
+              "Nhà cung cấp phải thiết kế hệ thống sao cho người dùng nhận biết được mình đang tương tác với AI ([Luật Trí tuệ nhân tạo 134/2025/QH15](https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html), Điều 11, có hiệu lực ngày 1 tháng 3 năm 2026); hệ thống đã hoạt động trước ngày đó có thời hạn đến ngày 1 tháng 3 năm 2027 để tuân thủ, riêng y tế, giáo dục và tài chính là ngày 1 tháng 9 năm 2027 (Điều 35)",
               "Nói ngay ở dòng đầu: \"Đây là trợ lý tự động\""
             ],
             [
@@ -510,7 +510,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "74069ce2d42b1bc8536aa78f106ecb365f02787aad8acd3a0dba47cdff02df75",

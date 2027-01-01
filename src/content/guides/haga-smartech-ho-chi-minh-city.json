@@ -1,10 +1,10 @@
 {
   "slug": "haga-smartech-ho-chi-minh-city",
   "title": "HAGA Smartech, Ho Chi Minh City: prices, repairs, warranty",
-  "description": "What HAGA Smartech in Thao Dien sells and repairs, its December 2026 prices for laptops, iPhones and Apple Watch, and where its warranty terms differ.",
+  "description": "What HAGA Smartech in Thao Dien sells and repairs, its prices for laptops, iPhones and Apple Watch, and where its warranty terms differ.",
   "h1": "HAGA Smartech in Ho Chi Minh City: smartwatches, laptops, repairs, prices and warranty",
   "eyebrow": "Phones and laptops",
-  "intro": "HAGA Smartech is a device shop and repair service at 18 Nguyen Van Huong, Thao Dien, Ho Chi Minh City, open seven days a week, with a 6-month warranty on pre-owned phones, laptops and Apple Watches. It sells new and pre-owned devices, takes trade-ins and repairs Apple, Samsung and laptop hardware. Repair cover runs from none on glass to 12 months on DINO iPhone screens and 12–24 months on MacBook and iMac SSDs. Prices and terms here were read on 26 December 2026.",
+  "intro": "HAGA Smartech is a device shop and repair service at 18 Nguyen Van Huong, Thao Dien, Ho Chi Minh City, open seven days a week, with a 6-month warranty on pre-owned phones, laptops and Apple Watches. It sells new and pre-owned devices, takes trade-ins and repairs Apple, Samsung and laptop hardware. Repair cover runs from none on glass to 12 months on DINO iPhone screens and 12–24 months on MacBook and iMac SSDs. iPhone repair price lists were read on 1 January 2027, device listings on 26 December 2026.",
   "keyPoints": [
     "**Where and when:** 18 Nguyen Van Huong, An Khanh ward (Thao Dien). Monday to Saturday 7:00–21:00 with a 12:00–13:00 lunch break, Sunday 7:00–17:30, according to [HAGA Smartech](https://hagasmartech.com), as of December 2026.",
     "**Pre-owned devices:** 6 months' warranty, and an exchange can be considered for a covered fault within 30 days of purchase, according to [HAGA's warranty policy](https://hagasmartech.com/chinh-sach-bao-hanh-bao-tri), as of December 2026.",
@@ -198,7 +198,7 @@
         },
         {
           "type": "p",
-          "text": "Glass replacement runs from {{vnd:1030000}} for a Series 5 to {{vnd:2270000}} for a Series 11, according to [HAGA's Apple Watch repair page](https://hagasmartech.com/dich-vu-sua-chua/apple-watch/), as of December 2026. A third-party (OEM) battery is {{vnd:1030000}} for an SE and {{vnd:1520000}} for a Series 9. The page shows no price for the Ultra, Series 12 or SE 3."
+          "text": "Glass replacement runs from {{vnd:1050000}} for a Series 5 to {{vnd:2310000}} for a Series 11, according to [HAGA's Apple Watch repair page](https://hagasmartech.com/dich-vu-sua-chua/apple-watch/), as of January 2027. A third-party (OEM) battery is {{vnd:1050000}} for an SE and {{vnd:1550000}} for a Series 9. The page shows no price for the Ultra, Series 12 or SE 3."
         }
       ]
     },
@@ -208,11 +208,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The cost depends on the model and on which grade of part you choose. HAGA says it checks the device without charge and agrees the price before starting work."
+          "text": "The cost depends on the model and on which grade of part you choose. HAGA says it checks the device without charge and agrees the price before starting work. HAGA's January 2027 iPhone price lists include VAT, which [went back to 10% on 1 January 2027](https://vov2.vov.vn/phap-luat/tu-ngay-112027-mot-so-hang-hoa-dich-vu-tro-lai-muc-thue-vat-10-62392.vov2) on goods and services that had the reduced rate."
         },
         {
           "type": "table",
-          "caption": "iPhone screens and batteries, VAT included, according to HAGA's [screen](https://hagasmartech.com/bang-gia-thay-man-hinh-iphone) and [battery](https://hagasmartech.com/bang-gia-thay-pin-iphone) price lists, updated December 2026 and read 26 December 2026",
+          "caption": "iPhone screens and batteries, VAT included, according to HAGA's [screen](https://hagasmartech.com/bang-gia-thay-man-hinh-iphone) and [battery](https://hagasmartech.com/bang-gia-thay-pin-iphone) price lists, updated January 2027 and read 1 January 2027",
           "headers": [
             "Model",
             "DINO Soft OLED screen",
@@ -224,44 +224,44 @@
             [
               "iPhone 11",
               "Not offered",
-              "{{vnd:2690000}}",
-              "{{vnd:1100000}}",
+              "{{vnd:1430000}}",
+              "{{vnd:1120000}}",
               "Ask"
             ],
             [
               "iPhone 13",
               "Not offered",
-              "{{vnd:3600000}}",
-              "{{vnd:1000000}}",
-              "{{vnd:2800000}}"
+              "{{vnd:3670000}}",
+              "{{vnd:1020000}}",
+              "{{vnd:2850000}}"
             ],
             [
               "iPhone 14 Pro Max",
-              "{{vnd:3900000}}",
-              "{{vnd:12500000}}",
-              "{{vnd:1500000}}",
-              "{{vnd:2900000}}"
+              "{{vnd:3970000}}",
+              "{{vnd:12730000}}",
+              "{{vnd:1530000}}",
+              "{{vnd:2950000}}"
             ],
             [
               "iPhone 15",
-              "{{vnd:3500000}}",
-              "{{vnd:9500000}}",
-              "{{vnd:1400000}}",
-              "{{vnd:2900000}}"
+              "{{vnd:3560000}}",
+              "{{vnd:9680000}}",
+              "{{vnd:1430000}}",
+              "{{vnd:2950000}}"
             ],
             [
               "iPhone 16 Pro Max",
-              "{{vnd:6300000}}",
-              "{{vnd:13000000}}",
-              "{{vnd:1800000}}",
-              "{{vnd:2900000}}"
+              "{{vnd:6420000}}",
+              "{{vnd:13240000}}",
+              "{{vnd:1830000}}",
+              "{{vnd:2950000}}"
             ],
             [
               "iPhone 17 Pro Max",
-              "{{vnd:7900000}}",
-              "{{vnd:13900000}}",
+              "{{vnd:8050000}}",
+              "{{vnd:14160000}}",
               "Ask",
-              "{{vnd:3500000}}"
+              "{{vnd:3560000}}"
             ]
           ]
         },
@@ -590,12 +590,17 @@
       "title": "Smartwatches",
       "publisher": "Hoàng Hà Mobile",
       "url": "https://hoanghamobile.com/dong-ho"
+    },
+    {
+      "title": "Từ ngày 1/1/2027, một số hàng hóa, dịch vụ trở lại mức thuế VAT 10% (VAT back to 10%)",
+      "publisher": "VOV2",
+      "url": "https://vov2.vov.vn/phap-luat/tu-ngay-112027-mot-so-hang-hoa-dich-vu-tro-lai-muc-thue-vat-10-62392.vov2"
     }
   ],
   "related": [
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "846cac90abf0d0780e7677c8b9b0b375c01b134653c5cc9c18ccd974890f5d52",

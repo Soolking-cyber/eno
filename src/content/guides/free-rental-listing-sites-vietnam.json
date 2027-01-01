@@ -10,7 +10,7 @@
     "**Batdongsan.com.vn** says that every listing on the site is paid. A normal listing runs for 10, 15 or 30 days, according to [its help centre](https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang), read 21 December 2026.",
     "**Muaban.net** gave 1 free listing per category every 30 days. Since 2 November 2026 that scheme has been under adjustment, and new listings use the price list meanwhile, according to [Muaban.net](https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/).",
     "**Tax:** under Decree 141/2026/ND-CP, an individual with yearly rental revenue up to {{vnd:1000000000}} pays no VAT or personal income tax on it. You must still notify your 2026 revenue by 31 January 2027 ([VietnamPlus](https://www.vietnamplus.vn/cho-thue-bat-dong-san-duoi-1-ty-dong-mot-nam-van-phai-thong-bao-doanh-thu-post1116174.vnp), 12 June 2026).",
-    "**A foreign tenant** must be declared to the local police within 12 hours of moving in. The owner or building manager does this, not the tenant ([eno.vn's renting guide](/renting-an-apartment-vietnam-foreigner))."
+    "**A foreign tenant** must be declared to the local police as soon as they arrive if you file online, or within 12 hours on paper (24 in remote areas). The owner or building manager does this, not the tenant ([eno.vn's declaration guide](/guides/temporary-residence-declaration-foreign-tenants-vietnam))."
   ],
   "sections": [
     {
@@ -182,7 +182,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "A landlord who rents to a foreigner has two duties. The first is to declare the foreign tenant's stay to the local police within 12 hours of the tenant moving in. The second is to notify the year's rental revenue to the tax office, even when no tax is due."
+          "text": "A landlord who rents to a foreigner has two duties. The first is to declare the foreign tenant's stay to the local police when the tenant arrives. The second is to notify the year's rental revenue to the tax office, even when no tax is due."
         },
         {
           "type": "h3",
@@ -190,7 +190,7 @@
         },
         {
           "type": "p",
-          "text": "The owner, or a building manager acting for the owner, makes the residence declaration, not the tenant. It is due within 12 hours of the tenant moving in, or 24 hours in remote areas, and it is mostly done online, according to [eno.vn's renting guide](/renting-an-apartment-vietnam-foreigner). Agree in writing who will make the declaration, and give the tenant a copy of the confirmation."
+          "text": "The owner, or a building manager acting for the owner, makes the residence declaration, not the tenant. Online, it is due as soon as the tenant arrives. On paper, it is due within 12 hours, or 24 hours in remote areas, according to [eno.vn's declaration guide](/guides/temporary-residence-declaration-foreign-tenants-vietnam). Agree in writing who will make the declaration, and give the tenant a copy of the confirmation."
         },
         {
           "type": "h3",
@@ -274,7 +274,7 @@
     },
     {
       "q": "My new tenant is a foreigner. Do I need to register them with the police?",
-      "a": "Yes. A landlord in Vietnam must declare a foreign tenant's stay to the local police within 12 hours of the tenant moving in, or 24 hours in remote areas. The owner, or a building manager acting for the owner, makes the declaration, not the tenant, and it is mostly done online. Agree before signing who will make the declaration, and give the tenant a copy of the confirmation."
+      "a": "Yes. A landlord in Vietnam must declare a foreign tenant's stay to the local police: online as soon as the tenant arrives, or on paper within 12 hours, or 24 hours in remote areas. The owner, or a building manager acting for the owner, makes the declaration, not the tenant, and it is mostly done online. Agree before signing who will make the declaration, and give the tenant a copy of the confirmation."
     },
     {
       "q": "How long does a rental listing stay up on Chợ Tốt?",
@@ -341,6 +341,11 @@
       "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
+    },
+    {
+      "title": "Declaring temporary residence for a foreigner in Vietnam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/guides/temporary-residence-declaration-foreign-tenants-vietnam"
     }
   ],
   "related": [],

@@ -1,13 +1,13 @@
 {
   "slug": "honda-wave-s-for-sale",
   "title": "Honda Wave S for sale: how to buy a used one in Vietnam",
-  "description": "The Honda Wave S is no longer sold new. Used Wave asking prices in HCMC (November 2026), checks on the frame number and loans, and the 2026 transfer steps.",
+  "description": "The Honda Wave S is no longer sold new. Used Wave asking prices in HCMC (January 2027), checks on the frame number and loans, and the 2026 transfer steps.",
   "h1": "Honda Wave S for sale: finding a used one, checking it and transferring the papers",
   "eyebrow": "Buying a motorbike",
-  "intro": "As of 29 November 2026, Honda Vietnam does not sell the Wave S new, so any Honda Wave S for sale is a used bike that has to be transferred into your name. Asking prices for a used Wave S in Ho Chi Minh City are well below the price of a new Wave Alpha 110. Before you pay, match the frame and engine numbers to the registration card, check that no loan is secured on the bike, and agree with the seller when they will cancel the old registration.",
+  "intro": "As of 1 January 2027, Honda Vietnam does not sell the Wave S new, so any Honda Wave S for sale is a used bike that has to be transferred into your name. Asking prices for a used Wave S in Ho Chi Minh City are well below the price of a new Wave Alpha 110. Before you pay, match the frame and engine numbers to the registration card, check that no loan is secured on the bike, and agree with the seller when they will cancel the old registration.",
   "keyPoints": [
-    "On 29 November 2026, Honda Vietnam's product list showed three Wave models: the Wave Alpha classic edition, the Wave Alpha 110 and the Wave RSX. **The Wave S is only available used.**",
-    "According to Chợ Tốt Xe on 29 November 2026, used Honda Wave bikes of every generation listed in Ho Chi Minh City had an average asking price of {{vnd:7580000-8220000}}. The two Wave S listings that day were cheaper than that.",
+    "On 1 January 2027, Honda Vietnam's product list showed three Wave models: the Wave Alpha classic edition, the Wave Alpha 110 and the Wave RSX. **The Wave S is only available used.**",
+    "According to Chợ Tốt Xe on 1 January 2027, used Honda Wave bikes of every generation listed in Ho Chi Minh City had an average asking price of {{vnd:7580000-8220000}}. The four Wave S listings we saw there that day asked {{vnd:7500000-10500000}}.",
     "A transfer takes two steps. First the seller **cancels the old registration** and plate, then you register the bike in your name (Article 17, Circular 79/2024/TT-BCA).",
     "You pay a **1% registration fee** on a used motorbike. According to PLO (June 2026), an individual who doesn't register a bike after buying it can be fined {{vnd:800000-1000000}}.",
     "Before you pay, search the frame number on the Ministry of Justice's secured-transactions registry to check that no bank holds the bike as security."
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "No. On 29 November 2026, [Honda Vietnam's motorbike range](https://www.honda.com.vn/xe-may/san-pham) listed three Wave models: the Wave Alpha classic edition, the Wave Alpha 110 and the Wave RSX. The Wave S was not on the list, so every Wave S on sale is a used bike."
+          "text": "No. On 1 January 2027, [Honda Vietnam's motorbike range](https://www.honda.com.vn/xe-may/san-pham) listed three Wave models: the Wave Alpha classic edition, the Wave Alpha 110 and the Wave RSX. The Wave S was not on the list, so every Wave S on sale is a used bike."
         },
         {
           "type": "p",
@@ -29,7 +29,7 @@
           "type": "callout",
           "tone": "note",
           "title": "If you would rather buy new",
-          "text": "According to honda.com.vn on 29 November 2026, the Wave Alpha 110 has a 109.2 cm³ engine and a recommended retail price of {{vnd:18841091}} in matte black. Of the models Honda still sells new, it is the closest to a Wave S."
+          "text": "According to honda.com.vn on 1 January 2027, the Wave Alpha 110 has a 109.2 cm³ engine and a recommended retail price of {{vnd:19190000}} in matte black. Of the models Honda still sells new, it is the closest to a Wave S."
         }
       ]
     },
@@ -39,15 +39,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Used Wave S bikes are usually listed below the average for used Wave models as a whole. According to Chợ Tốt Xe on 29 November 2026, the average asking price for a used Honda Wave was {{vnd:7580000-8220000}} in Ho Chi Minh City and {{vnd:7970000-8630000}} nationwide. Those averages include every Wave generation, including the newer Alpha and RSX."
+          "text": "Do not count on a Wave S being cheaper than other used Waves. According to Chợ Tốt Xe on 1 January 2027, the average asking price for a used Honda Wave was {{vnd:7580000-8220000}} in Ho Chi Minh City and {{vnd:8160000-8840000}} nationwide. Those averages include every Wave generation, including the newer Alpha and RSX."
         },
         {
           "type": "p",
-          "text": "On the same day, only two Chợ Tốt Xe listings had \"Wave S\" in the title. Two listings are too few to call a market price, so use them as a reference point. Compare them with listings on other sites and with bikes offered to you through friends."
+          "text": "On the same day, four of the newest Chợ Tốt Xe listings in Ho Chi Minh City had \"Wave S\" in the title, asking {{vnd:7500000-10500000}}. Four listings are too few to call a market price, so use them as a reference point. Compare them with listings on other sites and with bikes offered to you through friends."
         },
         {
           "type": "table",
-          "caption": "Used Honda Wave asking prices and new prices for comparison. Sources: Chợ Tốt Xe and honda.com.vn, read 29 November 2026; CafeF citing VTC News, 4 November 2026",
+          "caption": "Used Honda Wave asking prices and new prices for comparison. Sources: Chợ Tốt Xe and honda.com.vn, read 1 January 2027",
           "headers": [
             "Bike",
             "Where",
@@ -57,39 +57,39 @@
           "rows": [
             [
               "Used Honda Wave, all generations (average)",
-              "Ho Chi Minh City, 2,359 used listings",
+              "Ho Chi Minh City, 2,420 used listings",
               "{{vnd:7580000-8220000}}",
-              "Chợ Tốt Xe, 29 Nov 2026"
+              "Chợ Tốt Xe, 1 Jan 2027"
             ],
             [
               "Used Honda Wave, all generations (average)",
-              "Nationwide, 4,734 used listings",
-              "{{vnd:7970000-8630000}}",
-              "Chợ Tốt Xe, 29 Nov 2026"
+              "Nationwide, 4,800 used listings",
+              "{{vnd:8160000-8840000}}",
+              "Chợ Tốt Xe, 1 Jan 2027"
             ],
             [
-              "Wave S, red/silver/black, 2017",
-              "District 7, Ho Chi Minh City",
-              "{{vnd:4000000}}",
-              "One Chợ Tốt Xe listing, 29 Nov 2026"
+              "Wave S, black, 2012",
+              "Thu Duc, Ho Chi Minh City",
+              "{{vnd:7500000}}",
+              "One Chợ Tốt Xe listing, 1 Jan 2027"
             ],
             [
-              "Wave S, red, 2010",
-              "Son Tra, Da Nang",
-              "{{vnd:5300000}}",
-              "One Chợ Tốt Xe listing, 29 Nov 2026"
+              "Wave S, black/silver, 2011",
+              "Tan Phu, Ho Chi Minh City",
+              "{{vnd:10500000}}",
+              "One Chợ Tốt Xe listing, 1 Jan 2027"
             ],
             [
               "New Wave Alpha 110, matte black",
               "Recommended retail price",
-              "{{vnd:18841091}}",
-              "honda.com.vn, 29 Nov 2026"
+              "{{vnd:19190000}}",
+              "honda.com.vn, 1 Jan 2027"
             ],
             [
-              "New Wave RSX, three versions",
+              "New Wave RSX",
               "Recommended retail price",
-              "{{vnd:22130182-25664727}}",
-              "CafeF citing VTC News, 4 Nov 2026"
+              "{{vnd:22540000-26140000}}",
+              "honda.com.vn, 1 Jan 2027"
             ]
           ]
         },
@@ -103,7 +103,7 @@
         },
         {
           "type": "p",
-          "text": "Sellers and listings still use the old district names, such as District 7, Go Vap and Binh Thanh. Since 1 July 2025, official addresses have used new ward names. For example, the District 7 Wave S listing above also gave its ward as Tân Mỹ."
+          "text": "Sellers and listings still use the old district names, such as District 7, Go Vap and Binh Thanh. Since 1 July 2025, official addresses have used new ward names. For example, a Wave S listed in District 12 on 1 January 2027 also gave its ward as Tân Thới Hiệp."
         }
       ]
     },
@@ -190,7 +190,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The Wave S is a simple bike, so a few minutes of starting it and riding it shows most problems. View it with the engine cold, because a bike warmed up before you arrive can hide hard starting."
+          "text": "The Wave S is a simple bike, so a few minutes of starting it and riding it shows most problems. View it with the engine cold, because a bike warmed up before you arrive can hide hard starting. In Ho Chi Minh City and Hanoi, check the year of manufacture too: emission inspection of motorbikes starts on 1 July 2027, and from 1 January 2028 they must meet at least Level 2 ([VnExpress](https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html))."
         },
         {
           "type": "ul",
@@ -250,7 +250,7 @@
         },
         {
           "type": "p",
-          "text": "The Ha Tinh portal (July 2026) also describes a waiver that runs from 15 August 2026 to 28 February 2027. Buyers with a level-2 VNeID account who declare and pay electronically pay no registration fee on a used motorbike. The waiver can be used once a year and is capped. Ask the tax office whether your case qualifies before you pay."
+          "text": "The Ha Tinh portal (July 2026) also describes a waiver that runs from 15 August 2026 to 28 February 2027. Vietnamese citizens with a level-2 VNeID account who declare and pay electronically pay no registration fee on a used motorbike. The waiver can be used once a year and is capped. Foreign buyers do not qualify, [according to LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html). Ask the tax office whether your case qualifies before you pay."
         },
         {
           "type": "callout",
@@ -279,11 +279,11 @@
   "faqs": [
     {
       "q": "Is the Honda Wave S still in production?",
-      "a": "The Honda Wave S was not in Honda Vietnam's current motorbike range when honda.com.vn was checked on 29 November 2026. The Wave models still sold new are the Wave Alpha classic edition, the Wave Alpha 110 and the Wave RSX. A Honda Wave S can therefore only be bought used, through classified sites or people you know, and the buyer then has to transfer the registration."
+      "a": "The Honda Wave S was not in Honda Vietnam's current motorbike range when honda.com.vn was checked on 1 January 2027. The Wave models still sold new are the Wave Alpha classic edition, the Wave Alpha 110 and the Wave RSX. A Honda Wave S can therefore only be bought used, through classified sites or people you know, and the buyer then has to transfer the registration."
     },
     {
       "q": "How much is a used Honda Wave S in Vietnam?",
-      "a": "According to Chợ Tốt Xe on 29 November 2026, used Honda Wave S bikes were listed below the average asking price for all used Wave models in Ho Chi Minh City. Only two listings named the Wave S that day: a 2017 bike in District 7 and a 2010 bike in Da Nang. The price table in this guide gives the figures. A used Wave S's price depends mostly on its papers and engine condition."
+      "a": "According to Chợ Tốt Xe on 1 January 2027, used Honda Wave S bikes were not listed below the average asking price for all used Wave models in Ho Chi Minh City. The four Wave S listings we saw there that day were bikes from 2011 to 2014, asking from about the average to well above it. The price table in this guide gives figures. A used Wave S's price depends mostly on its papers and engine condition."
     },
     {
       "q": "What papers should I check when buying a used Wave S?",
@@ -295,7 +295,7 @@
     },
     {
       "q": "What is the registration fee on a used motorbike in Vietnam?",
-      "a": "The registration fee (lệ phí trước bạ) on a used motorbike in Vietnam, meaning one registered for the second time or later, is 1%, according to the Ha Tinh provincial government portal in July 2026. A bike first registered at 2% in another province can be charged 5% when transferred to a buyer in Ho Chi Minh City or Hanoi. The same portal says buyers who declare and pay electronically through VNeID between 15 August 2026 and 28 February 2027 can have the fee on a used motorbike waived once a year."
+      "a": "The registration fee (lệ phí trước bạ) on a used motorbike in Vietnam, meaning one registered for the second time or later, is 1%, according to the Ha Tinh provincial government portal in July 2026. A bike first registered at 2% in another province can be charged 5% when transferred to a buyer in Ho Chi Minh City or Hanoi. The same portal says Vietnamese citizens who declare and pay electronically through VNeID between 15 August 2026 and 28 February 2027 can have the fee on a used motorbike waived once a year."
     },
     {
       "q": "Is there a fine for not transferring a used motorbike in Vietnam?",
@@ -353,21 +353,31 @@
       "url": "https://xe.chotot.com/mua-ban-xe-may-honda-wave-sdmb1mm22"
     },
     {
-      "title": "Bảng giá xe máy Honda tháng 11/2026 mới nhất",
-      "publisher": "CafeF",
-      "url": "https://cafef.vn/bang-gia-xe-may-honda-thang-11-2026-moi-nhat-188261103234132817.chn"
+      "title": "Wave RSX",
+      "publisher": "Honda Việt Nam",
+      "url": "https://www.honda.com.vn/xe-may/san-pham/wave-rsx"
     },
     {
       "title": "Giá xe Wave S 110 mới – Tình yêu một thời của người Việt",
       "publisher": "Mua Bán",
       "url": "https://muaban.net/blog/wave-s-110-61264/"
+    },
+    {
+      "title": "Từ 15/8/2026, người dân đăng ký xe mô tô từ lần 2 được miễn 100% lệ phí trước bạ",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html"
+    },
+    {
+      "title": "Các quy định mới về ôtô, xe máy hiệu lực từ 2027",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html"
     }
   ],
   "related": [
     "motorbike-licence-in-vietnam-for-foreigners",
     "getting-around-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "acd40614d06d2728b5cdfa5aa8b4f0c739e184b51f4ba128e353d21852d3a5ae",

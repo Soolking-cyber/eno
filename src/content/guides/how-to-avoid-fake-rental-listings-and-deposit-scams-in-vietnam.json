@@ -238,7 +238,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Call your bank first, then go to the police with your evidence. The sooner the bank hears about it, the more it may be able to do. [VOV](https://vov.vn/kinh-te/lat-tay-chieu-lua-dao-thue-nha-tren-mang-xa-hoi-post1346937.vov) and [muaban.net](https://muaban.net/blog/lua-dao-cho-thue-phong-tro-21984/) both give this order. Recovery is not guaranteed."
+          "text": "Call your bank first, then go to the police with your evidence. The sooner the bank hears about it, the more it may be able to do. [VOV](https://vov.vn/kinh-te/lat-tay-chieu-lua-dao-thue-nha-tren-mang-xa-hoi-post1346937.vov) and [muaban.net](https://muaban.net/blog/lua-dao-cho-thue-phong-tro-21984/) both give this order. Recovery is not guaranteed. The new Penal Code, in force from 1 March 2027, raises the usual threshold for criminal fraud from {{vnd:2000000}} to {{vnd:5000000}}. Changes that favour offenders can already apply since 3 December 2026 ([Hung Yen police](https://congan.hungyen.gov.vn/bo-luat-hinh-su-nam-2026-nhung-diem-moi-nguoi-dan-can-biet-c243634.html)), so the police will tell you which threshold applies. Report a smaller loss anyway, as it can still bring an administrative penalty and an order to return the money."
         },
         {
           "type": "steps",
@@ -374,6 +374,11 @@
       "title": "Rental deposits in Vietnam",
       "publisher": "eno.vn",
       "url": "https://eno.vn/rental-deposit-vietnam"
+    },
+    {
+      "title": "Bộ luật Hình sự năm 2026: Những điểm mới người dân cần biết",
+      "publisher": "Hung Yen Provincial Police",
+      "url": "https://congan.hungyen.gov.vn/bo-luat-hinh-su-nam-2026-nhung-diem-moi-nguoi-dan-can-biet-c243634.html"
     }
   ],
   "related": [
@@ -383,7 +388,7 @@
     "teaching-job-scams-in-vietnam",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-12-21",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "4002cae951768b2ee530b80596841a00e9515624350bbc4da10d12c8585b933a",

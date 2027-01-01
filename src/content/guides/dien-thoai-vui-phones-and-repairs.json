@@ -6,8 +6,8 @@
   "eyebrow": "Buying a phone",
   "intro": "Điện Thoại Vui is a Vietnamese chain that sells used phones and repairs phones and laptops, and its own policy, read on 25 December 2026, gives used phones a 6-month warranty. Its hotline is 1800 2064 and its website is dienthoaivui.com.vn. The catch is the return fee: handing back a used phone in the first 30 days costs 15% of its current price. Prices by model and condition, repair costs and store addresses are below.",
   "keyPoints": [
-    "Every one of the 24 phones we could read in [Điện Thoại Vui's shop on eno.vn](/sellers/cmtr9qva90000glq44fkjs18b) on 25 December 2026 was used, from {{vnd:6490000}} for an iPhone 11 Pro to {{vnd:35090000}} for an iPhone 17 Pro Max 512GB.",
-    "Accepting scratches and dents took {{vnd:3000000}} off an iPhone 17 Pro Max 256GB, compared with one in good condition, in the same listings on 25 December 2026.",
+    "Every one of the 24 phones we could read in [Điện Thoại Vui's shop on eno.vn](/sellers/cmtr9qva90000glq44fkjs18b) on 1 January 2027 was used, from {{vnd:6590000}} for an iPhone 11 Pro to {{vnd:35490000}} for an iPhone 17 Pro Max 512GB.",
+    "An iPhone 17 Pro Max 256GB with scratches and dents was {{vnd:1500000}} cheaper than one with scratches only, in [the shop on eno.vn](/sellers/cmtr9qva90000glq44fkjs18b) on 1 January 2027.",
     "The standard used-phone warranty is 6 months and includes the power circuit and screen, according to [Điện Thoại Vui's warranty policy](https://dienthoaivui.com.vn/chinh-sach-bao-hanh), as of December 2026.",
     "Water damage, drops and a broken warranty seal are excluded. Drop and water cover is a separate paid package, according to [Điện Thoại Vui](https://dienthoaivui.com.vn/chinh-sach-bao-hanh-may-cu-mo-rong), as of December 2026.",
     "The eno.vn listings do not state a warranty, battery health or what is in the box, so get all three in writing before you pay."
@@ -46,11 +46,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "In its eno.vn shop, a used iPhone 17 Pro Max 256GB costs {{vnd:26990000-29990000}} depending on wear. Scratches usually save about {{vnd:1000000}} or a little more, and dents save more again."
+          "text": "In its eno.vn shop on 1 January 2027, a used iPhone 17 Pro Max 256GB cost {{vnd:28790000}} with scratches and {{vnd:27290000}} with scratches and dents. The same day, [the shop's own used-phone page](https://dienthoaivui.com.vn/may-cu/dien-thoai-cu) asked {{vnd:30290000}} for one in good condition."
         },
         {
           "type": "table",
-          "caption": "Asking prices for used phones in [Điện Thoại Vui's shop on eno.vn](/sellers/cmtr9qva90000glq44fkjs18b), read on 25 December 2026. \"Not seen\" means none was among the 24 listings we could read, out of 80.",
+          "caption": "Asking prices for used phones in [Điện Thoại Vui's shop on eno.vn](/sellers/cmtr9qva90000glq44fkjs18b), read on 1 January 2027. \"Not seen\" means none was among the 24 listings we could read, out of 84.",
           "headers": [
             "Model",
             "Good condition",
@@ -60,69 +60,69 @@
           "rows": [
             [
               "iPhone 17 Pro Max 256GB",
-              "{{vnd:29990000}}",
-              "{{vnd:28490000}}",
-              "{{vnd:26990000}}"
+              "Not seen",
+              "{{vnd:28790000}}",
+              "{{vnd:27290000}}"
             ],
             [
               "iPhone 17 Pro Max 512GB",
               "Not seen",
-              "{{vnd:35090000}}",
-              "{{vnd:33790000}}"
+              "{{vnd:35490000}}",
+              "{{vnd:34190000}}"
             ],
             [
               "iPhone 17 Pro 256GB",
-              "{{vnd:28990000}}",
-              "{{vnd:27990000}}",
+              "Not seen",
+              "{{vnd:28290000}}",
               "Not seen"
             ],
             [
               "iPhone 17 256GB",
-              "{{vnd:22890000}}",
-              "{{vnd:21890000}}",
+              "Not seen",
+              "{{vnd:22190000}}",
               "Not seen"
             ],
             [
               "iPhone 15 Pro Max 1TB",
-              "{{vnd:24690000}}",
-              "{{vnd:23690000}}",
+              "{{vnd:24990000}}",
+              "Not seen",
               "Not seen"
             ],
             [
-              "iPhone 14 Pro 256GB",
-              "{{vnd:16890000}}",
+              "iPhone 14 Pro 512GB",
               "Not seen",
-              "Not seen"
+              "Not seen",
+              "{{vnd:16090000}}"
             ],
             [
               "iPhone 14 Plus 128GB",
               "Not seen",
-              "{{vnd:12190000}}",
+              "{{vnd:12390000}}",
               "Not seen"
             ],
             [
               "iPhone 11 Pro 256GB",
               "Not seen",
               "Not seen",
-              "{{vnd:6490000}}"
+              "{{vnd:6590000}}"
             ],
             [
               "Samsung Galaxy S26 Ultra 256GB",
-              "{{vnd:24490000}}",
+              "{{vnd:24790000}}",
               "Not seen",
               "Not seen"
             ],
             [
               "Samsung Galaxy S25 Ultra 256GB",
               "Not seen",
-              "Not seen",
+              "{{vnd:18790000}}",
               "{{vnd:17490000}}"
             ],
             [
               "Samsung Galaxy Z Fold 7 256GB",
               "Not seen",
-              "{{vnd:22800000}}",
-              "{{vnd:21800000}}"
+              "{{vnd:23090000}}",
+              "Not seen"
             ]
           ]
         },
@@ -188,7 +188,7 @@
         },
         {
           "type": "p",
-          "text": "On a phone currently priced at {{vnd:29990000}}, that 15% comes to about {{vnd:4500000}}. Test everything at the counter, because changing your mind the next day is expensive."
+          "text": "On a phone currently priced at {{vnd:30290000}}, that 15% comes to about {{vnd:4500000}}. Test everything at the counter, because changing your mind the next day is expensive."
         },
         {
           "type": "h3",
@@ -306,11 +306,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "On 25 December 2026, Điện Thoại Vui and CellphoneS asked the same price for a used iPhone 17 Pro Max 256GB in good condition. Between shops like these, compare the return terms and the actual phone, because the price may not decide it."
+          "text": "On 1 January 2027, Điện Thoại Vui and CellphoneS asked the same price for a used iPhone 17 Pro Max 256GB in good condition. Between shops like these, compare the return terms and the actual phone, because the price may not decide it."
         },
         {
           "type": "table",
-          "caption": "Used-phone terms from each shop's own pages, read on 25 December 2026, except Hoàng Hà Mobile's return fee, which its page lists for phones generally. The CellphoneS price is from [its used-phone page](https://cellphones.com.vn/hang-cu/dien-thoai.html). The last row is eno.vn's own.",
+          "caption": "Used-phone terms from each shop's own pages, read on 25 December 2026, except Hoàng Hà Mobile's return fee, which its page lists for phones generally. Prices read on 1 January 2027: Điện Thoại Vui's from [its used-phone page](https://dienthoaivui.com.vn/may-cu/dien-thoai-cu), CellphoneS's from [its used iPhone page](https://cellphones.com.vn/hang-cu/iphone.html). The last row is eno.vn's own.",
           "headers": [
             "Where",
             "iPhone 17 Pro Max 256GB, good",
@@ -321,14 +321,14 @@
           "rows": [
             [
               "Điện Thoại Vui",
-              "{{vnd:29990000}}",
+              "{{vnd:30290000}}",
               "[6 months](https://dienthoaivui.com.vn/chinh-sach-bao-hanh)",
               "Buying from a chain that also does repairs",
               "15% fee on returns within 30 days"
             ],
             [
               "CellphoneS",
-              "{{vnd:29990000}}",
+              "{{vnd:30290000}}",
               "[6 months, or 12 months on activated phones](https://cellphones.com.vn/chinh-sach-bao-hanh-hang-cu)",
               "A nearly new activated phone with longer cover",
               "Its warranty page gives no return fee, so ask"
@@ -467,7 +467,7 @@
         {
           "type": "ul",
           "items": [
-            "**The other 56 listings.** We could read 24 of the 80 on eno.vn, so check [the shop itself](/sellers/cmtr9qva90000glq44fkjs18b) for tablets, cheaper phones and other models.",
+            "**The other 60 listings.** We could read 24 of the 84 on eno.vn, so check [the shop itself](/sellers/cmtr9qva90000glq44fkjs18b) for tablets, cheaper phones and other models.",
             "**The quality of a particular phone or repair.** We read the shop's published terms and did not test its work.",
             "**MacBook repair costs.** See [MacBook screen replacement in Thu Duc](/guides/macbook-screen-replacement-thu-duc).",
             "**SIM cards and phone numbers.** See [the Vietnam eSIM guide](/esim-vietnam-guide)."
@@ -537,9 +537,9 @@
       "url": "https://cellphones.com.vn/chinh-sach-bao-hanh-hang-cu"
     },
     {
-      "title": "Điện thoại cũ (used phones)",
+      "title": "iPhone cũ (used iPhones)",
       "publisher": "CellphoneS",
-      "url": "https://cellphones.com.vn/hang-cu/dien-thoai.html"
+      "url": "https://cellphones.com.vn/hang-cu/iphone.html"
     },
     {
       "title": "Chính sách bảo hành (warranty policy, from 29 September 2025)",
@@ -550,7 +550,7 @@
   "related": [
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "56af983765e086532f11e05c05eff6dd81e4a5be903661bee9efc3574adb9667",

@@ -1,5 +1,5 @@
 {
- "source": "a2807c7ba75da4de",
+ "source": "f70d40fb248babf9",
  "strings": {
   "HP Pavilion Laptop 14-ce3xxx: Specs, Listings and Checks": "HP Pavilion ノートPC 14-ce3xxx：スペック、販売情報と確認項目",
   "How to identify an HP Pavilion 14-ce3xxx, which Vietnamese shops still list it, the RAM and SSD slots to confirm, and how to read its battery report before you pay.": "HP Pavilion 14-ce3xxxの見分け方、ベトナムでまだ掲載している販売店、確認すべきRAMとSSDのスロット、購入前のバッテリーレポートの読み方を解説します。",
@@ -48,12 +48,12 @@
   "A label can come from a different chassis after a repair. If the label says 14-ce3 but Windows shows an older processor, believe the processor.": "修理後は、ラベルが別の筐体のものになっている場合があります。ラベルに14-ce3と書かれていても、Windowsに古いプロセッサーが表示されている場合は、プロセッサーの表示を信用してください。",
   "Where can I buy an HP Pavilion 14-ce3xxx in Vietnam?": "ベトナムで HP Pavilion 14-ce3xxxはどこで買えますか？",
   "Big retailers have stopped selling the 14-ce3xxx, so in practice you will buy one used, from a private seller or a secondhand laptop shop. On 26 November 2026, both major chain pages checked for this guide showed no stock.": "大手販売店では14-ce3xxxの取り扱いが終わっているため、実際には中古品を個人の販売者か中古PC店から購入することになります。2026年11月26日、このガイドのために確認した大手チェーン2社のページには、いずれも在庫がありませんでした。",
-  "Status of 14-ce3xxx pages at Vietnamese retailers, checked 26 November 2026": "2026年11月26日に確認した、ベトナムの販売店における14-ce3xxxのページの状況",
+  "Status of 14-ce3xxx pages at Vietnamese retailers, checked 26 November 2026; CellphoneS row rechecked 1 January 2027": "2026年11月26日に確認した、ベトナムの販売店における14-ce3xxxのページの状況（CellphoneSの行は2027年1月1日に再確認）",
   "Retailer": "販売店",
   "What the page showed": "ページの表示内容",
   "Marked \"Ngưng kinh doanh\" (discontinued), with no price": "「販売終了」（原文：Ngưng kinh doanh）と表示、価格なし",
-  "\"Tạm hết hàng\" (temporarily out of stock), listed at {{vnd:11990000}}, reduced from {{vnd:13490000}}": "「一時在庫切れ」（原文：Tạm hết hàng）と表示、{{vnd:11990000}}で掲載（{{vnd:13490000}}から値下げ）",
-  "According to CellphoneS, as of November 2026, that listed price is for a new 14-ce3013TU, which it does not have in stock. Treat it as an upper limit. A used unit from 2019 should cost clearly less, and no source read for this guide publishes used prices, so compare several current listings for the same product number.": "CellphoneSによると、2026年11月時点で、この掲載価格は新品の14-ce3013TUのものであり、同社では在庫がありません。上限の目安として考えてください。2019年製の中古品はこれより明らかに安いはずです。このガイドの作成に使った情報源で中古価格を掲載しているものはないため、同じ製品番号の現在の掲載情報をいくつか比べてください。",
+  "\"Tạm hết hàng\" (temporarily out of stock), with no price shown on 1 January 2027": "「一時在庫切れ」（原文：Tạm hết hàng）と表示、2027年1月1日時点で価格の表示なし",
+  "CellphoneS listed a new 14-ce3013TU at {{vnd:11990000}}, reduced from {{vnd:13490000}}, on 26 November 2026, but on 1 January 2027 [its page](https://cellphones.com.vn/laptop-hp-pavilion-14-ce3013tu.html) showed no price and no stock. Treat the old figure as an upper limit. A used unit from 2019 should cost clearly less, and no source read for this guide publishes used prices, so compare several current listings for the same product number.": "CellphoneSは2026年11月26日時点で、新品の14-ce3013TUを{{vnd:11990000}}（{{vnd:13490000}}から値下げ）で掲載していましたが、2027年1月1日には[同社のページ](https://cellphones.com.vn/laptop-hp-pavilion-14-ce3013tu.html)に価格も在庫も表示されていませんでした。以前の価格は上限の目安として考えてください。2019年製の中古品はこれより明らかに安いはずです。このガイドの作成に使った情報源で中古価格を掲載しているものはないため、同じ製品番号の現在の掲載情報をいくつか比べてください。",
   "You can find secondhand laptops on eno.vn in [Electronics](/c/electronics), where you message the seller in the app. Message the seller before you meet, ask for a photo of the base label and a screenshot of the battery report described below, and read [eno.vn's safety advice](/safety) before you hand over money.": "eno.vnでは、中古のノートPCを[電子機器](/c/electronics)のカテゴリで探せます。アプリで販売者にメッセージを送れます。会う前に販売者へメッセージを送り、底面ラベルの写真と、後述するバッテリーレポートのスクリーンショットを求めてください。お金を渡す前に、[eno.vnの安全に関するアドバイス](/safety)もお読みください。",
   "If you are open to other brands, [HP vs Lenovo for a used laptop](/guides/hp-vs-lenovo-used-laptop) compares the business models that often sell at similar prices.": "他のブランドも検討するなら、[中古ノートPCはHPとLenovoのどちらがよいか](/guides/hp-vs-lenovo-used-laptop)で、同程度の価格で売られることが多いビジネス向けモデルを比較しています。",
   "Which specs should I confirm with the seller?": "販売者にどの仕様を確認すべきですか？",

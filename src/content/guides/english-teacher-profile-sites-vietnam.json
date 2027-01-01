@@ -37,7 +37,7 @@
           "rows": [
             [
               "**eno.vn** ([teacher directory](/c/teachers), [cover teachers](/teachers/cover))",
-              "A classifieds marketplace for expats and locals in Vietnam, with public teacher profiles and a cover-teaching directory. On 29 November 2026 the directory showed 195 teacher profiles.",
+              "A classifieds marketplace for expats and locals in Vietnam, with public teacher profiles and a cover-teaching directory. On 1 January 2027 the directory showed 208 teacher profiles.",
               "Teachers who want schools, centres and other members to message them, and teachers who want cover lessons in Ho Chi Minh City",
               "23 interface languages. Chat is machine-translated into all 23. Listings posted since 2 December 2026 are machine-translated into all 23, and older listings into 11"
             ],
@@ -153,7 +153,7 @@
         },
         {
           "type": "p",
-          "text": "On a profile site, a school sees your summary before your CV. An eno.vn teacher profile shows your subjects, the ages you have taught, your experience, where you live and can teach, and your qualifications, which you type in rather than upload. The [teacher directory](/c/teachers) lists each profile with a photo, a rate or \"Rate on request\", a short line such as \"TEFL · 5–10 yrs\", and a location or \"Not in Vietnam yet\". Some profiles have an intro video."
+          "text": "On a profile site, a school sees your summary before your CV. An eno.vn teacher profile shows your subjects, the ages you have taught, your experience, where you live and can teach, and your qualifications, which you type in rather than upload. The [teacher directory](/c/teachers) lists each profile with a photo, a rate or \"Rate on request\", a short line such as \"TEFL · 5–10 yrs\", and a location or \"Not in Vietnam yet\". Some profiles have an intro video. List your degree, certificates and experience clearly on your profile. As we read it, [Decree 411/2026](https://luatvietnam.vn/giao-duc/dieu-kien-doi-voi-giao-vien-nuoc-ngoai-giang-day-tai-cac-lop-ngoai-ngu-tu-15-01-2027-la-gi-886-117185-article.html) asks native speakers teaching in language classes for a degree and a teaching certificate from 15 January 2027. Others need a relevant degree plus a teaching-skills certificate or 2 years of school teaching, or a doctorate or professor's title, and usually B2 in the teaching language. Teachers already working can continue until their current work permit or exemption paper ends, but a contract extended from 15 January 2027 must meet the new standards."
         },
         {
           "type": "h3",
@@ -355,6 +355,11 @@
       "title": "Indeed dành cho Nhà tuyển dụng",
       "publisher": "Indeed",
       "url": "https://vn.indeed.com/hire?hl=vi"
+    },
+    {
+      "title": "Conditions for foreign teachers in language classes from 15 January 2027 (in Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-duc/dieu-kien-doi-voi-giao-vien-nuoc-ngoai-giang-day-tai-cac-lop-ngoai-ngu-tu-15-01-2027-la-gi-886-117185-article.html"
     }
   ],
   "related": [

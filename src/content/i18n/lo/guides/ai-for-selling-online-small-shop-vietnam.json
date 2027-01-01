@@ -1,5 +1,5 @@
 {
- "source": "626bce76a0d33c56",
+ "source": "0b7480786a49e1f7",
  "strings": {
   "AI for selling online in Vietnam: 7 jobs to hand over": "ໃຊ້ AI ຂາຍເຄື່ອງອອນລາຍໃນຫວຽດນາມ: 7 ວຽກທີ່ມອບໃຫ້ໄດ້",
   "What AI can do for a small shop in Vietnam, what each tool costs on its own price page, the rules for chatbots and AI photos, and three jobs to keep.": "AI ຊ່ວຍຮ້ານນ້ອຍໃນຫວຽດນາມເຮັດຫຍັງໄດ້, ລາຄາຈາກໜ້າເວັບຂອງແຕ່ລະເຄື່ອງມື, ກົດສຳລັບແຊັດບອດ ແລະ ຮູບ AI, ແລະ ສາມວຽກທີ່ຄວນເຮັດເອງ.",
@@ -99,7 +99,7 @@
   "What the rule says": "ກົດລະບຽບວ່າແນວໃດ",
   "What to do": "ສິ່ງທີ່ຕ້ອງເຮັດ",
   "Chatbots": "ແຊັດບອດ",
-  "The provider must design the system so that people can tell they are dealing with AI ([AI Law 134/2025/QH15](https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html), Article 11, in force 1 March 2026)": "ຜູ້ໃຫ້ບໍລິການຕ້ອງອອກແບບລະບົບໃຫ້ຄົນຮູ້ໄດ້ວ່າກຳລັງຕິດຕໍ່ກັບ AI ([ກົດໝາຍ AI 134/2025/QH15](https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html), ມາດຕາ 11, ມີຜົນບັງຄັບໃຊ້ 1 ມີນາ 2026)",
+  "The provider must design the system so that people can tell they are dealing with AI ([AI Law 134/2025/QH15](https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html), Article 11, in force 1 March 2026); a system already running before that date has until 1 March 2027 to comply, or 1 September 2027 in health, education and finance (Article 35)": "ຜູ້ໃຫ້ບໍລິການຕ້ອງອອກແບບລະບົບໃຫ້ຄົນຮູ້ໄດ້ວ່າກຳລັງຕິດຕໍ່ກັບ AI ([ກົດໝາຍ AI 134/2025/QH15](https://luatnguyen.vn/van-ban-phap-luat/luat-tri-tue-nhan-tao-so-134-2025-qh15-3751.html), ມາດຕາ 11, ມີຜົນບັງຄັບໃຊ້ 1 ມີນາ 2026); ລະບົບທີ່ເປີດໃຊ້ງານຢູ່ແລ້ວກ່อນວັນທີດັ່ງກ່າວ ມີເວລາຮອດວັນທີ 1 ມີນາ 2027 ເພື່ອປະຕິບັດຕາມ, ຫຼື ວັນທີ 1 ກັນຍາ 2027 ສຳລັບຂະແໜງສາທາລະນະສຸກ, ການສຶກສາ ແລະ ການເງິນ (ມາດຕາ 35)",
   "Say it in the first line: \"This is an automatic assistant\"": "ບອກໄວ້ໃນແຖວທຳອິດ: “ນີ້ແມ່ນຜູ້ຊ່ວຍອັດຕະໂນມັດ”",
   "AI pictures and video": "ຮູບ ແລະ ວິດີໂອ AI",
   "Give clear notice if content could mislead people about whether it is real. Label content that imitates a real person or recreates a real event ([Decree 142/2026/ND-CP](https://lsvn.vn/thong-bao-va-gan-nhan-nhan-biet-noi-dung-do-ai-tao-ra-the-nao-a172678.html), Article 18, in force 1 May 2026)": "ແຈ້ງໃຫ້ຊັດເຈນ ຖ້າເນື້ອຫາອາດເຮັດໃຫ້ຄົນເຂົ້າໃຈຜິດວ່າເປັນຂອງຈິງຫຼືບໍ່. ຕິດປ້າຍເນື້ອຫາທີ່ຮຽນແບບຄົນຈິງ ຫຼື ຈຳລອງເຫດການຈິງ ([ດຳລັດ 142/2026/ND-CP](https://lsvn.vn/thong-bao-va-gan-nhan-nhan-biet-noi-dung-do-ai-tao-ra-the-nao-a172678.html), ມາດຕາ 18, ມີຜົນບັງຄັບໃຊ້ 1 ພຶດສະພາ 2026)",

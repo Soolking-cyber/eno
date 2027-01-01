@@ -113,7 +113,7 @@
         },
         {
           "type": "table",
-          "caption": "Status of 14-ce3xxx pages at Vietnamese retailers, checked 26 November 2026",
+          "caption": "Status of 14-ce3xxx pages at Vietnamese retailers, checked 26 November 2026; CellphoneS row rechecked 1 January 2027",
           "headers": [
             "Retailer",
             "Model",
@@ -128,13 +128,13 @@
             [
               "CellphoneS",
               "14-ce3013TU (8QN72PA)",
-              "\"Tạm hết hàng\" (temporarily out of stock), listed at {{vnd:11990000}}, reduced from {{vnd:13490000}}"
+              "\"Tạm hết hàng\" (temporarily out of stock), with no price shown on 1 January 2027"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "According to CellphoneS, as of November 2026, that listed price is for a new 14-ce3013TU, which it does not have in stock. Treat it as an upper limit. A used unit from 2019 should cost clearly less, and no source read for this guide publishes used prices, so compare several current listings for the same product number."
+          "text": "CellphoneS listed a new 14-ce3013TU at {{vnd:11990000}}, reduced from {{vnd:13490000}}, on 26 November 2026, but on 1 January 2027 [its page](https://cellphones.com.vn/laptop-hp-pavilion-14-ce3013tu.html) showed no price and no stock. Treat the old figure as an upper limit. A used unit from 2019 should cost clearly less, and no source read for this guide publishes used prices, so compare several current listings for the same product number."
         },
         {
           "type": "p",
@@ -347,7 +347,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "af0342f57f14be663caba88e14b81ae831655ec383d5b4084a1a5ad6291168e2",

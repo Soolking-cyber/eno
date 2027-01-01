@@ -1,5 +1,5 @@
 {
- "source": "0ac6a9d686c9149f",
+ "source": "f767d8470ccddf36",
  "strings": {
   "Furniture shops in District 7 and Binh Thanh, HCMC (2026)": "Ho Chi Minh시 7군·Binh Thanh군 가구점 가이드 (2026)",
   "Showroom addresses, opening hours, sofa and bed prices and delivery terms for furniture shops in District 7 and Binh Thanh, checked in December 2026.": "7군과 Binh Thanh군 가구점의 쇼룸 주소, 영업시간, 소파·침대 가격, 배송 조건을 2026년 12월 기준으로 확인해 정리했습니다.",
@@ -9,7 +9,7 @@
   "**District 7 has the big names.** JYSK is at 360-362 Nguyen Van Linh and opens 9:00 to 21:00, according to [JYSK's store list](https://jysk.vn/he-thong-cua-hang), as of December 2026.": "**7군에는 유명 브랜드가 모여 있습니다.** [JYSK 매장 목록](https://jysk.vn/he-thong-cua-hang)에 따르면 2026년 12월 기준 JYSK는 360-362 Nguyen Van Linh에 있으며 9:00부터 21:00까지 영업합니다.",
   "**Binh Thanh has the independents.** An Mộc is at 516A Pham Van Dong and Nhà Decor at 69/52 Nguyen Gia Tri, both with long daily hours.": "**Binh Thanh군에는 개인 매장이 많습니다.** An Mộc은 516A Pham Van Dong, Nhà Decor는 69/52 Nguyen Gia Tri에 있으며 두 곳 모두 매일 늦게까지 영업합니다.",
   "**Free delivery depends on your address.** [An Mộc's delivery policy](https://anmoc.vn/pages/chinh-sach-giao-hang-va-van-chuyen) covers Binh Thanh on orders from {{vnd:5000000}}, but District 7 pays by size and quantity.": "**무료 배송 여부는 주소에 따라 다릅니다.** [An Mộc의 배송 정책](https://anmoc.vn/pages/chinh-sach-giao-hang-va-van-chuyen)에 따르면 Binh Thanh군은 {{vnd:5000000}} 이상 주문 시 무료지만, 7군은 크기와 수량에 따라 배송비를 냅니다.",
-  "**Check the tax line.** [An Mộc's December 2026 prices](https://anmoc.vn/collections/phong-khach) exclude VAT.": "**세금 포함 여부를 확인하세요.** [An Mộc의 2026년 12월 가격](https://anmoc.vn/collections/phong-khach)에는 VAT가 포함되어 있지 않습니다.",
+  "**Check the tax line.** [An Mộc's December 2026 prices](https://anmoc.vn/collections/phong-khach) exclude VAT, which is 10% from 1 January 2027.": "**세금 포함 여부를 확인하세요.** [An Mộc의 2026년 12월 가격](https://anmoc.vn/collections/phong-khach)에는 VAT가 포함되어 있지 않으며, VAT는 2027년 1월 1일부터 10%입니다.",
   "**Inspect on the doorstep.** [Nhà Decor](https://nhadecor.vn/chinh-sach/kiem-hang/) wants faults reported within 24 hours, and [Nhà Xinh](https://nhaxinh.com/doi-tra-hang/) takes return requests within 3 days.": "**문 앞에서 바로 검수하세요.** [Nhà Decor](https://nhadecor.vn/chinh-sach/kiem-hang/)는 하자를 24시간 이내에 알려야 하고, [Nhà Xinh](https://nhaxinh.com/doi-tra-hang/)은 3일 이내에 반품 요청을 받습니다.",
   "Which furniture shops are in District 7?": "7군에는 어떤 가구점이 있나요?",
   "JYSK, Nhà Xinh, Nhà Decor, Truong Thang and Hưng Phát Sài Gòn all list a District 7 showroom. JYSK is the simplest starting point for flat-pack basics, and Nhà Xinh for higher-priced designer pieces.": "JYSK, Nhà Xinh, Nhà Decor, Truong Thang, Hưng Phát Sài Gòn이 모두 7군 쇼룸을 안내하고 있습니다. 기본적인 조립식 가구라면 JYSK부터, 가격대가 높은 디자이너 가구라면 Nhà Xinh부터 둘러보는 것이 가장 간단합니다.",
@@ -92,7 +92,7 @@
   "Large leather sofas pass {{vnd:200000000}}": "대형 가죽 소파는 {{vnd:200000000}}을 넘음",
   "MOHO, order online ([homepage](https://moho.com.vn/))": "MOHO, 온라인 주문 ([홈페이지](https://moho.com.vn/))",
   "Its head office is outside both districts; sets that add other pieces are left out here": "본사는 두 군 밖에 있음. 다른 가구가 포함된 세트는 여기서 제외",
-  "Ask whether a sofa price is for real leather, and whether a bed price includes the mattress. If you need a VAT invoice, ask for the total with tax before comparing shops.": "소파 가격이 천연 가죽 기준인지, 침대 가격에 매트리스가 포함되는지 물어보세요. VAT 세금계산서가 필요하다면 매장을 비교하기 전에 세금을 포함한 총액을 요청하세요.",
+  "Ask whether a sofa price is for real leather, and whether a bed price includes the mattress. If you need a VAT invoice, ask for the total with tax before comparing shops. From 1 January 2027, VAT on furniture is 10% again after the temporary cut to 8% ended ([LuatVietnam](https://luatvietnam.vn/legal-updates/official-dispatch-21279-btc-cst-2-vat-cut-ends-on-january-1-2027-892-117902-article.html)), so a {{vnd:11000000}} sofa listed without tax comes to {{vnd:12100000}}.": "소파 가격이 천연 가죽 기준인지, 침대 가격에 매트리스가 포함되는지 물어보세요. VAT 세금계산서가 필요하다면 매장을 비교하기 전에 세금을 포함한 총액을 요청하세요. 2027년 1월 1일부터는 8%로의 한시적 인하가 끝나 가구 VAT가 다시 10%가 되므로([LuatVietnam](https://luatvietnam.vn/legal-updates/official-dispatch-21279-btc-cst-2-vat-cut-ends-on-january-1-2027-892-117902-article.html)), 세금 별도로 표시된 {{vnd:11000000}}짜리 소파는 {{vnd:12100000}}이 됩니다.",
   "Who delivers to District 7 and Binh Thanh, and what does it cost?": "7군과 Binh Thanh군에 배송하는 곳은 어디이고, 비용은 얼마인가요?",
   "All the shops below deliver, but the charge depends on your district, the order value and access to your building.": "아래 매장은 모두 배송하지만, 비용은 지역, 주문 금액, 건물 진입 여건에 따라 달라집니다.",
   "Published delivery terms, read on 26 December 2026": "공개된 배송 조건, 2026년 12월 26일 확인",

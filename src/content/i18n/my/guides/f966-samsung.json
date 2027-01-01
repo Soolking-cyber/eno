@@ -1,5 +1,5 @@
 {
- "source": "d400b72728380982",
+ "source": "4dbb8ce3f29b8ce7",
  "strings": {
   "F966 Samsung: which phone it is, versions and prices": "F966 Samsung: ဘယ်ဖုန်းလဲ၊ ဗားရှင်းနှင့် ဈေးနှုန်း",
   "F966 is Samsung's model code for the Galaxy Z Fold7. See what the letter after it means, new and used prices in Vietnam, and the warranty catch on imported phones.": "F966 သည် Samsung ၏ Galaxy Z Fold7 မော်ဒယ်ကုဒ်ဖြစ်သည်။ နောက်ဆက်အက္ခရာ၏ အဓိပ္ပာယ်၊ ဗီယက်နမ်ရှိ အသစ်/အဟောင်း ဈေးနှုန်းနှင့် တင်သွင်းဖုန်း အာမခံ သတိထားချက်။",
@@ -57,7 +57,7 @@
   "Open Settings, then About phone: the model number and the IMEI, the phone's 15-digit identity number, are both there. [Samsung's support page](https://www.samsung.com/sg/support/mobile-devices/how-to-find-the-imei-model-number-and-serial-number-for-samsung-galaxy-device/) says they are also printed on the box and the back of the phone. If the screen, box and back do not match, ask why before you pay.": "Settings ကိုဖွင့်ပြီး About phone သို့ ဝင်ပါ။ မော်ဒယ်နံပါတ်နှင့် ဖုန်း၏ 15 လုံးပါ သီးသန့်မှတ်ပုံတင်နံပါတ်ဖြစ်သော IMEI နှစ်ခုစလုံးကို ထိုနေရာတွင် တွေ့ရမည်။ [Samsung ၏ အကူအညီစာမျက်နှာ](https://www.samsung.com/sg/support/mobile-devices/how-to-find-the-imei-model-number-and-serial-number-for-samsung-galaxy-device/) အရ ၎င်းတို့ကို ဘူးနှင့် ဖုန်းနောက်ကျောတွင်လည်း ရိုက်နှိပ်ထားသည်။ မျက်နှာပြင်၊ ဘူးနှင့် နောက်ကျောတို့ရှိ နံပါတ်များ မကိုက်ညီပါက ငွေမချေမီ အကြောင်းရင်းကို မေးပါ။",
   "What is the F966 Samsung price in Vietnam?": "ဗီယက်နမ်တွင် F966 Samsung ဈေးဘယ်လောက်လဲ။",
   "A new 256GB F966 cost {{vnd:34990000-40990000}} at the four shops below on 30 December 2026. Used 256GB phones in the table cost {{vnd:23090000-24090000}}.": "2026 ခုနှစ် ဒီဇင်ဘာ 30 ရက်တွင် အောက်ပါ ဆိုင်လေးဆိုင်၌ 256GB F966 အသစ်၏ ဈေးမှာ {{vnd:34990000-40990000}} ဖြစ်သည်။ ဇယားပါ 256GB တစ်ပတ်ရစ်ဖုန်းများ၏ ဈေးမှာ {{vnd:23090000-24090000}} ဖြစ်သည်။",
-  "F966 256GB prices read on each shop's own page on 30 December 2026": "2026 ခုနှစ် ဒီဇင်ဘာ 30 ရက်တွင် ဆိုင်တစ်ဆိုင်ချင်း၏ စာမျက်နှာမှ ကြည့်ရှုထားသော F966 256GB ဈေးနှုန်းများ",
+  "F966 256GB prices read on each shop's own page on 30 December 2026 (Thế Giới Di Động again on 1 January 2027)": "2026 ခုနှစ် ဒီဇင်ဘာ 30 ရက်တွင် ဆိုင်တစ်ဆိုင်ချင်း၏ စာမျက်နှာမှ ကြည့်ရှုထားသော F966 256GB ဈေးနှုန်းများ (Thế Giới Di Động ကို 2027 ခုနှစ် ဇန်နဝါရီ 1 ရက်တွင် ထပ်မံကြည့်ရှုထားသည်)",
   "Shop": "ဆိုင်",
   "Condition": "အခြေအနေ",
   "Price": "ဈေးနှုန်း",
@@ -68,7 +68,7 @@
   "[Đức Huy Mobile](https://www.duchuymobile.com/samsung-galaxy-z-fold-7)": "[Đức Huy Mobile](https://www.duchuymobile.com/samsung-galaxy-z-fold-7)",
   "Official; length not stated": "တရားဝင်; ကာလ မဖော်ပြထားပါ",
   "[Thế Giới Di Động](https://www.thegioididong.com/dtdd/samsung-galaxy-z-fold7)": "[Thế Giới Di Động](https://www.thegioididong.com/dtdd/samsung-galaxy-z-fold7)",
-  "{{vnd:35080000}}, offer to 31 December": "{{vnd:35080000}}၊ ဒီဇင်ဘာ 31 ရက်အထိ ကမ်းလှမ်းဈေး",
+  "{{vnd:34710000}} on 1 January 2027, offer to 3 January": "2027 ခုနှစ် ဇန်နဝါရီ 1 ရက်တွင် {{vnd:34710000}}၊ ဇန်နဝါရီ 3 ရက်အထိ ကမ်းလှမ်းဈေး",
   "[Hoàng Hà Mobile](https://hoanghamobile.com/dien-thoai/samsung-galaxy-z-fold7)": "[Hoàng Hà Mobile](https://hoanghamobile.com/dien-thoai/samsung-galaxy-z-fold7)",
   "[CellphoneS](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-dep.html)": "[CellphoneS](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-7-5g-12gb-256gb-cu-dep.html)",
   "Used, good": "တစ်ပတ်ရစ်၊ အခြေအနေကောင်း",

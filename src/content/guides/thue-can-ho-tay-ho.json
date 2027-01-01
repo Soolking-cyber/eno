@@ -10,7 +10,7 @@
     "Tòa nhà và diện tích quyết định giá nhiều nhất. Ngày 19/11/2026, trên Muaban.net, căn 1 phòng ngủ 45 m² ở Sun Grand City, Thụy Khuê chào {{vnd:17000000}}, căn 2 phòng ngủ 81 m² ở tòa CT13B đường Võ Chí Công chào {{vnd:11000000}}, còn căn 3 phòng ngủ 115 m² ở Ciputra chào {{vnd:20000000}}.",
     "Từ ngày 1/7/2025, quận Tây Hồ cũ được chia vào các phường **Tây Hồ**, **Phú Thượng**, **Hồng Hà**, **Ba Đình**, **Xuân Đỉnh** và **Nghĩa Đô** (Nghị quyết 1656/NQ-UBTVQH15). Khi ghi địa chỉ vào hợp đồng, hãy chép đúng y như trên giấy tờ của chủ nhà về căn hộ: giấy tờ cấp trước ngày 1/7/2025 vẫn ghi phường và quận cũ.",
     "Nhiều tin của công ty môi giới nhắm tới khách nước ngoài báo giá bằng đô la Mỹ và thường không nói rõ tiền thuê gồm những gì. Hãy hỏi bằng văn bản về phí quản lý, internet, dọn phòng, điện và nước.",
-    "Ngày 19/11/2026, eno.vn có 96 tin cho thuê ở Hà Nội của GoPlus, một đối tác chính thức của eno.vn, đăng ngày 12/11/2026. 25 tin trong số đó ở phường Tây Hồ, ví dụ một studio 22 m² giá {{vnd:4800000}} một tháng, cọc một tháng. Xem các tin này trên [trang của GoPlus](/goplus) hoặc trong mục [nhà cho thuê](/c/rentals)."
+    "Ngày 19/11/2026, eno.vn có 96 tin cho thuê ở Hà Nội của GoPlus, một đối tác chính thức của eno.vn, đăng ngày 12/11/2026. GoPlus chỉ cho khách là người Việt Nam thuê. 25 tin trong số đó ở phường Tây Hồ, ví dụ một studio 22 m² giá {{vnd:4800000}} một tháng, cọc một tháng. Xem các tin này trên [trang của GoPlus](/goplus) hoặc trong mục [nhà cho thuê](/c/rentals)."
   ],
   "sections": [
     {
@@ -232,7 +232,7 @@
             },
             {
               "title": "Thống nhất việc chủ nhà báo công an phường",
-              "text": "Nếu người thuê là người nước ngoài, chủ nhà phải báo cho công an phường nơi có căn hộ biết người nước ngoài đến ở trong vòng 12 giờ (24 giờ ở vùng sâu, vùng xa) kể từ khi người thuê đến, làm trực tiếp hoặc qua mạng, theo Điều 33 Luật số 47/2014/QH13, được sửa đổi bởi [Luật số 23/2023/QH15](https://apolatlegal.com/wp-content/uploads/2025/07/Law-23_2023_QH15.doc) (có hiệu lực từ ngày 15/8/2023). Thống nhất ai làm và làm khi nào trước khi dọn vào. Xem thêm bài [thuê căn hộ cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) (tiếng Anh)."
+              "text": "Nếu người thuê là người nước ngoài, chủ nhà phải báo cho công an phường nơi có căn hộ biết người nước ngoài đến ở, làm trực tiếp hoặc qua mạng: khai qua mạng ngay khi người thuê đến (Thông tư 87/2026/TT-BCA), còn phiếu giấy nộp trong vòng 12 giờ (24 giờ ở vùng sâu, vùng xa). Nghĩa vụ khai báo theo Điều 33 Luật số 47/2014/QH13, được sửa đổi bởi [Luật số 23/2023/QH15](https://apolatlegal.com/wp-content/uploads/2025/07/Law-23_2023_QH15.doc) (có hiệu lực từ ngày 15/8/2023). Thống nhất ai làm và làm khi nào trước khi dọn vào. Xem thêm bài [thuê căn hộ cho người nước ngoài](/renting-an-apartment-vietnam-foreigner) (tiếng Anh)."
             },
             {
               "title": "Chụp ảnh căn hộ lúc nhận nhà",
@@ -254,7 +254,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Có. Ngày 19/11/2026, [GoPlus](/goplus), một đối tác chính thức của eno.vn, có 96 tin cho thuê ở Hà Nội trên eno.vn, đăng ngày 12/11/2026. 25 tin trong số đó ở phường Tây Hồ. Ví dụ, một studio 22 m² ở phường Tây Hồ chào {{vnd:4800000}} một tháng, cọc một tháng. Cùng ngày, tin rẻ nhất trên Muaban.net là căn 25 m² ở Thụy Khuê giá {{vnd:5000000}}. Các tin Tây Hồ này có trên [trang của GoPlus](/goplus) và trong mục [nhà cho thuê trên eno.vn](/c/rentals)."
+          "text": "Có. Ngày 19/11/2026, [GoPlus](/goplus), một đối tác chính thức của eno.vn, có 96 tin cho thuê ở Hà Nội trên eno.vn, đăng ngày 12/11/2026. 25 tin trong số đó ở phường Tây Hồ. GoPlus chỉ cho khách là người Việt Nam thuê. Ví dụ, một studio 22 m² ở phường Tây Hồ chào {{vnd:4800000}} một tháng, cọc một tháng. Cùng ngày, tin rẻ nhất trên Muaban.net là căn 25 m² ở Thụy Khuê giá {{vnd:5000000}}. Các tin Tây Hồ này có trên [trang của GoPlus](/goplus) và trong mục [nhà cho thuê trên eno.vn](/c/rentals)."
         },
         {
           "type": "p",
@@ -290,7 +290,7 @@
     },
     {
       "q": "Có thuê được căn hộ Tây Hồ trên eno.vn không?",
-      "a": "Có. Ngày 19/11/2026, eno.vn có 96 tin cho thuê ở Hà Nội của GoPlus, một đối tác chính thức của eno.vn, đăng ngày 12/11/2026, trong đó 25 tin ở phường Tây Hồ, ví dụ một studio 22 m² cọc một tháng. Với nhà của GoPlus, hỏi GoPlus trong khung chat eno.vn. Với căn khác, nhắn cho chủ nhà hoặc môi giới qua chat eno.vn để hỏi căn còn trống không; nút của tin liên kết mở tin gốc trên trang nguồn."
+      "a": "Có. Ngày 19/11/2026, eno.vn có 96 tin cho thuê ở Hà Nội của GoPlus, một đối tác chính thức của eno.vn, đăng ngày 12/11/2026, trong đó 25 tin ở phường Tây Hồ, ví dụ một studio 22 m² cọc một tháng. GoPlus chỉ cho khách là người Việt Nam thuê. Với nhà của GoPlus, hỏi GoPlus trong khung chat eno.vn. Với căn khác, nhắn cho chủ nhà hoặc môi giới qua chat eno.vn để hỏi căn còn trống không; nút của tin liên kết mở tin gốc trên trang nguồn."
     },
     {
       "q": "Kinh nghiệm thuê nhà ở Tây Hồ cần kiểm tra gì trước khi ký?",

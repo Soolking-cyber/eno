@@ -178,7 +178,7 @@
         {
           "type": "callout",
           "tone": "tip",
-          "text": "Kỳ khai giảng tháng 9 và tháng 1 là lúc nhiều trung tâm cùng tuyển. Nên chốt giáo viên trước ít nhất hai tháng để kịp hợp pháp hóa giấy tờ và lấy lý lịch tư pháp. Xem [lịch năm học ở Việt Nam](/teach-in-vietnam/the-teaching-year-in-vietnam)."
+          "text": "Kỳ khai giảng tháng 9 và tháng 1 là lúc nhiều trung tâm cùng tuyển. Nên chốt giáo viên trước ít nhất hai tháng để kịp hợp pháp hóa giấy tờ và lấy lý lịch tư pháp. Xem [lịch năm học ở Việt Nam](/teach-in-vietnam/the-teaching-year-in-vietnam). Nếu giáo viên bắt đầu làm việc trong tháng 2/2027, hãy tính cả kỳ nghỉ Tết: công chức nghỉ từ ngày 4/2 đến hết ngày 10/2/2027 ([Báo Chính phủ](https://baochinhphu.vn/nghi-tet-am-lich-2027-keo-dai-7-ngay-nghi-quoc-khanh-4-ngay-102261010095648278.htm)), và đó không phải ngày làm việc, nên cần nộp hồ sơ sớm hơn."
         }
       ]
     },
@@ -192,7 +192,7 @@
         },
         {
           "type": "p",
-          "text": "Tại TP.HCM, lệ phí cấp giấy phép lao động là {{vnd:0}} khi nộp hồ sơ trực tuyến, theo nghị quyết HĐND thành phố ngày 29/9/2025 ([VnEconomy](https://vneconomy.vn/tpho-chi-minh-mien-5-loai-le-phi-khi-lam-thu-tuc-hanh-chinh-truc-tuyen.htm)); nộp hồ sơ giấy là {{vnd:600000}}. Mức phí do HĐND thành phố quyết định và có thể thay đổi, nên hãy xem lại mức phí trên cổng dịch vụ công khi nộp."
+          "text": "Tại TP.HCM, lệ phí cấp giấy phép lao động là {{vnd:0}} khi nộp hồ sơ trực tuyến, theo nghị quyết HĐND thành phố ngày 29/9/2025 ([VnEconomy](https://vneconomy.vn/tpho-chi-minh-mien-5-loai-le-phi-khi-lam-thu-tuc-hanh-chinh-truc-tuyen.htm)); nộp hồ sơ giấy là {{vnd:600000}}. Theo VnEconomy, nghị quyết không quy định thời điểm hết hiệu lực. Mức phí do HĐND thành phố quyết định và có thể thay đổi, nên hãy xem lại mức phí trên cổng dịch vụ công khi nộp."
         },
         {
           "type": "table",
@@ -409,6 +409,11 @@
       "title": "Nghị định 393/2026/NĐ-CP về người lao động nước ngoài làm việc tại Việt Nam",
       "publisher": "EY",
       "url": "https://www.ey.com/content/dam/ey-unified-site/ey-com/vi-vn/technical/tax/documents/ey-decree-393-about-foreign-worker-working-in-vietnam-vi.pdf"
+    },
+    {
+      "title": "Nghỉ Tết Âm lịch 2027 kéo dài 7 ngày, nghỉ Quốc khánh 4 ngày",
+      "publisher": "Báo Chính phủ",
+      "url": "https://baochinhphu.vn/nghi-tet-am-lich-2027-keo-dai-7-ngay-nghi-quoc-khanh-4-ngay-102261010095648278.htm"
     }
   ],
   "related": [
@@ -418,7 +423,7 @@
     "getting-your-degree-authenticated-for-vietnam",
     "english-teaching-contracts-in-vietnam"
   ],
-  "lastChecked": "2026-12-24",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "481c9b98f7ab329d5a732495d6bbe1a21f0d048ed5278f6b518168fafc693935",

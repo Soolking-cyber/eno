@@ -10,7 +10,7 @@
     "**Batdongsan.com.vn** cho biết mọi tin đăng trên trang đều phải trả phí. Tin thường hiển thị 10, 15 hoặc 30 ngày, theo [trung tâm trợ giúp của trang](https://trogiup.batdongsan.com.vn/docs/cau-hoi-lien-quan-den-tin-dang), xem ngày 21 tháng 12 năm 2026.",
     "**Muaban.net** từng cho 1 tin miễn phí cho mỗi danh mục mỗi 30 ngày. Từ ngày 2 tháng 11 năm 2026, chương trình này đang được điều chỉnh và tin mới tạm áp dụng bảng giá, theo [Muaban.net](https://muaban.net/wiki/huong-dan-dang-tin-mien-phi/).",
     "**Thuế:** theo Nghị định 141/2026/ND-CP, cá nhân có doanh thu cho thuê mỗi năm đến {{vnd:1000000000}} không phải nộp thuế GTGT hay thuế thu nhập cá nhân trên khoản này. Bạn vẫn phải thông báo doanh thu năm 2026 trước ngày 31 tháng 1 năm 2027 ([VietnamPlus](https://www.vietnamplus.vn/cho-thue-bat-dong-san-duoi-1-ty-dong-mot-nam-van-phai-thong-bao-doanh-thu-post1116174.vnp), ngày 12 tháng 6 năm 2026).",
-    "**Người thuê là người nước ngoài** phải được khai báo với công an địa phương trong vòng 12 giờ kể từ khi dọn vào. Việc này do chủ nhà hoặc ban quản lý tòa nhà thực hiện, không phải người thuê ([hướng dẫn thuê nhà của eno.vn](/renting-an-apartment-vietnam-foreigner))."
+    "**Người thuê là người nước ngoài** phải được khai báo với công an địa phương ngay khi đến nếu khai online, hoặc trong vòng 12 giờ nếu nộp bản giấy (24 giờ ở vùng sâu, vùng xa). Việc này do chủ nhà hoặc ban quản lý tòa nhà thực hiện, không phải người thuê ([hướng dẫn khai báo tạm trú của eno.vn](/huong-dan/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai))."
   ],
   "sections": [
     {
@@ -182,7 +182,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Chủ nhà cho người nước ngoài thuê có hai nghĩa vụ. Thứ nhất là khai báo người thuê nước ngoài với công an địa phương trong vòng 12 giờ kể từ khi người thuê dọn vào. Thứ hai là thông báo doanh thu cho thuê trong năm cho cơ quan thuế, kể cả khi không phải nộp thuế."
+          "text": "Chủ nhà cho người nước ngoài thuê có hai nghĩa vụ. Thứ nhất là khai báo người thuê nước ngoài với công an địa phương khi người thuê đến ở. Thứ hai là thông báo doanh thu cho thuê trong năm cho cơ quan thuế, kể cả khi không phải nộp thuế."
         },
         {
           "type": "h3",
@@ -190,7 +190,7 @@
         },
         {
           "type": "p",
-          "text": "Chủ nhà, hoặc ban quản lý tòa nhà thay mặt chủ nhà, là người khai báo, không phải người thuê. Hạn khai báo là trong vòng 12 giờ kể từ khi người thuê dọn vào, hoặc 24 giờ ở vùng sâu vùng xa, và phần lớn được làm trực tuyến, theo [hướng dẫn thuê nhà của eno.vn](/renting-an-apartment-vietnam-foreigner). Hãy thỏa thuận bằng văn bản ai sẽ khai báo, và đưa người thuê một bản xác nhận."
+          "text": "Chủ nhà, hoặc ban quản lý tòa nhà thay mặt chủ nhà, là người khai báo, không phải người thuê. Nếu khai online, hạn là ngay khi người thuê đến. Nếu nộp bản giấy, hạn là 12 giờ, hoặc 24 giờ ở vùng sâu vùng xa, theo [hướng dẫn khai báo tạm trú của eno.vn](/huong-dan/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai). Hãy thỏa thuận bằng văn bản ai sẽ khai báo, và đưa người thuê một bản xác nhận."
         },
         {
           "type": "h3",
@@ -274,7 +274,7 @@
     },
     {
       "q": "Người thuê mới của tôi là người nước ngoài. Tôi có phải khai báo với công an không?",
-      "a": "Có. Chủ nhà ở Việt Nam phải khai báo người thuê nước ngoài với công an địa phương trong vòng 12 giờ kể từ khi người thuê dọn vào, hoặc 24 giờ ở vùng sâu vùng xa. Chủ nhà, hoặc ban quản lý tòa nhà thay mặt chủ nhà, là người khai báo, không phải người thuê, và phần lớn được làm trực tuyến. Hãy thỏa thuận trước khi ký ai sẽ khai báo, và đưa người thuê một bản xác nhận."
+      "a": "Có. Chủ nhà ở Việt Nam phải khai báo người thuê nước ngoài với công an địa phương: khai online ngay khi người thuê đến, hoặc nộp bản giấy trong vòng 12 giờ, hoặc 24 giờ ở vùng sâu vùng xa. Chủ nhà, hoặc ban quản lý tòa nhà thay mặt chủ nhà, là người khai báo, không phải người thuê, và phần lớn được làm trực tuyến. Hãy thỏa thuận trước khi ký ai sẽ khai báo, và đưa người thuê một bản xác nhận."
     },
     {
       "q": "Tin cho thuê trên Chợ Tốt hiển thị bao lâu?",
@@ -341,6 +341,11 @@
       "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
+    },
+    {
+      "title": "Khai báo tạm trú cho người nước ngoài tại Việt Nam",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/huong-dan/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai"
     }
   ],
   "related": [],

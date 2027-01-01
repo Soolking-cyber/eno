@@ -1,13 +1,13 @@
 {
   "slug": "freedos-laptop",
-  "title": "Laptop with DOS, no Windows: worth it? (2026)",
-  "description": "What a DOS-only laptop leaves out, what Windows 11 setup needs, what a licence cost at Vietnamese shops in November 2026, and when the saving is worth it.",
+  "title": "Laptop with DOS, no Windows: worth it? (2027)",
+  "description": "What a DOS-only laptop leaves out, what Windows 11 setup needs, what a licence cost at Vietnamese shops on 1 January 2027, and when the saving is worth it.",
   "h1": "Laptops sold with DOS instead of Windows: a sensible buy or extra work?",
   "eyebrow": "Buying a laptop",
   "intro": "A laptop with FreeDOS comes without Windows. FreeDOS is a free, text-only DOS system, so you install Windows 11 or Linux yourself and, for Windows, pay for a licence separately. The saving is only real if the gap between the shop's two prices is bigger than the list price of a Windows 11 Home key (see the costs below), or if you will use Linux. Setting the laptop up takes an 8 GB USB stick, an internet connection and an hour or two of your time.",
   "keyPoints": [
     "**FreeDOS is not a free copy of Windows.** It is an open-source, DOS-compatible system from the FreeDOS Project, and it runs old DOS programs, not a browser, Zoom or Office.",
-    "On 25 November 2026, three Vietnamese retailers listed a Windows 11 Home key for one device at {{vnd:3890000-4890000}} before promotions. A FreeDOS laptop only saves you money if its price gap beats the price of the key you would actually buy.",
+    "On 1 January 2027, three Vietnamese retailers listed a Windows 11 Home key for one device at {{vnd:3890000-4890000}} before promotions. A FreeDOS laptop only saves you money if its price gap beats the price of the key you would actually buy.",
     "Microsoft says you **need a licence to install Windows 11**. Downloading the installer is free, but activating Windows is not.",
     "Windows 11 Home needs internet and a Microsoft account during first setup, plus TPM 2.0, Secure Boot, 4 GB of memory and 64 GB of storage.",
     "Do not install Windows 10. Microsoft ended its support on 14 October 2025.",
@@ -95,16 +95,16 @@
       "blocks": [
         {
           "type": "p",
-          "text": "If you want Windows, the saving is the shop's price gap minus the cost of a Windows 11 Home key. On 25 November 2026, three Vietnamese retailers listed that key at {{vnd:3890000-4890000}} for one device before promotions. If a FreeDOS laptop is cheaper than its Windows twin by less than the price of the key you will buy, it costs you more once you add the key, and you still have to do the setup yourself."
+          "text": "If you want Windows, the saving is the shop's price gap minus the cost of a Windows 11 Home key. On 1 January 2027, three Vietnamese retailers listed that key at {{vnd:3890000-4890000}} for one device before promotions. If a FreeDOS laptop is cheaper than its Windows twin by less than the price of the key you will buy, it costs you more once you add the key, and you still have to do the setup yourself."
         },
         {
           "type": "table",
-          "caption": "Windows 11 Home licences for one device, as listed on each retailer's own page on 25 November 2026",
+          "caption": "Windows 11 Home licences for one device, as listed on each retailer's own page on 1 January 2027",
           "headers": [
             "Retailer",
             "Product as listed",
             "List price",
-            "Price shown on 25 November 2026",
+            "Price shown on 1 January 2027",
             "Form"
           ],
           "rows": [
@@ -112,7 +112,7 @@
               "Thế Giới Di Động",
               "Microsoft Windows 11 Home 64-bit chính hãng",
               "{{vnd:4890000}}",
-              "{{vnd:3490000}} (sale price, valid to 30 November)",
+              "{{vnd:3490000}} (sale price, valid to 3 January)",
               "Activation key, one device, perpetual"
             ],
             [
@@ -133,7 +133,7 @@
         },
         {
           "type": "p",
-          "text": "Promotions can bring the key lower for a while, but do not build your sums on one unless it is still running the day you buy. As a dated example, Thế Giới Di Động's page showed {{vnd:3490000}} on 25 November 2026 for a sale it said ran to 30 November, against its list price of {{vnd:4890000}}."
+          "text": "Promotions can bring the key lower for a while, but do not build your sums on one unless it is still running the day you buy. As a dated example, Thế Giới Di Động's page showed {{vnd:3490000}} on 1 January 2027 for a sale it said ran to 3 January, against its list price of {{vnd:4890000}}."
         },
         {
           "type": "p",
@@ -159,7 +159,7 @@
         },
         {
           "type": "table",
-          "caption": "FreeDOS or Windows version: which suits which buyer (licence list prices as listed on 25 November 2026)",
+          "caption": "FreeDOS or Windows version: which suits which buyer (licence list prices as listed on 1 January 2027)",
           "headers": [
             "Your situation",
             "Better choice",
@@ -261,7 +261,7 @@
     },
     {
       "q": "Is a FreeDOS laptop cheaper than the Windows version?",
-      "a": "A FreeDOS laptop is usually listed for less than the same model with Windows, because the shop does not pay for a Windows licence. The saving only counts if the gap is bigger than the list price of a Windows 11 Home key, which Vietnamese retailers listed on 25 November 2026 (see the costs table in this guide). Compare the exact same model, processor, memory and storage, not two laptops that look similar."
+      "a": "A FreeDOS laptop is usually listed for less than the same model with Windows, because the shop does not pay for a Windows licence. The saving only counts if the gap is bigger than the list price of a Windows 11 Home key, which Vietnamese retailers listed on 1 January 2027 (see the costs table in this guide). Compare the exact same model, processor, memory and storage, not two laptops that look similar."
     },
     {
       "q": "Can I install Windows 11 on a FreeDOS laptop?",
@@ -342,7 +342,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-25",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "e2db3361909e81638a0dbb2f1cb507cb8a1b6b2b945799cc122bd987dbe87017",

@@ -4,13 +4,13 @@
   "description": "Asking prices for a used 2019 Lexus RX 350 in Vietnam, the recalls to check by VIN, the 2% transfer fee and the 30-day deadline for transferring ownership.",
   "h1": "2019 Lexus RX 350 for sale in Vietnam: what listings ask and what to check before you pay",
   "eyebrow": "Buying a used car",
-  "intro": "The 2019 Lexus RX 350 cars for sale on Bonbanh, a Vietnamese car site, were all imported and mostly in Hanoi: 15 listings on 29 November 2026, showing 44,000 to 116,000 km. Ho Chi Minh City had fewer, mostly the longer RX 350L. Before you pay, check the recalls against the VIN, the import route and the ownership-transfer papers.",
+  "intro": "The 2019 Lexus RX 350 cars for sale on Bonbanh, a Vietnamese car site, were all imported and mostly in Hanoi: 9 listings on 1 January 2027, showing 69,000 to 116,000 km. Ho Chi Minh City had fewer, mostly the longer RX 350L. Before you pay, check the recalls against the VIN, the import route and the ownership-transfer papers.",
   "keyPoints": [
-    "On 29 November 2026 Bonbanh had 15 listings for a 2019 RX 350, asking {{vnd:2150000000-2590000000}}. Mileage ran from 44,000 to 116,000 km.",
+    "On 1 January 2027 Bonbanh had 9 listings for a 2019 RX 350, asking {{vnd:2150000000-2590000000}}. Mileage ran from 69,000 to 116,000 km.",
     "Three recalls cover RX 350s of this period: a transmission software fix, low-pressure fuel pumps and, in the US, a 2025 fuel pump campaign for the 2019 RX 350L. Ask a Lexus dealer to check the VIN.",
     "For a car's second and later registrations, the registration fee is **2%** of the official taxable value, the same across the country (Decree 10/2022/ND-CP).",
     "The buyer has **30 days** from signing the sale papers to register the car in their name. The seller must also deregister the car within 30 days (Circular 79/2024/TT-BCA).",
-    "Until 28 February 2027, people with a level-2 VNeID account who file electronically can get the car registration fee cut by 50%. Conditions and a cap apply."
+    "Until 28 February 2027, Vietnamese citizens with a level-2 VNeID account who file electronically can get the car registration fee cut by 50%. Conditions and a cap apply."
   ],
   "sections": [
     {
@@ -19,15 +19,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "According to Bonbanh, on 29 November 2026 its 15 listings for a 2019 Lexus RX 350 asked between {{vnd:2150000000}} and {{vnd:2590000000}}. Every one was marked as an imported car (xe nhập khẩu). Most were in Hanoi, with a few in Ha Nam and Lao Cai."
+          "text": "According to Bonbanh, on 1 January 2027 its 9 listings for a 2019 Lexus RX 350 asked between {{vnd:2150000000}} and {{vnd:2590000000}}. Every one was marked as an imported car (xe nhập khẩu). Most were in Hanoi, with one in Ha Nam and one in Lao Cai."
         },
         {
           "type": "p",
-          "text": "According to Oto.com.vn, on 29 November 2026 its three 2019 RX 350 listings, all in Hanoi, asked {{vnd:2399000000-2550000000}}. On the same day, Bonbanh's Ho Chi Minh City page for 2019 RX models had four listings. Three were the longer RX 350L, at {{vnd:2679000000-2699000000}}, and one was an RX 300 at {{vnd:1780000000}}."
+          "text": "According to Oto.com.vn, on 1 January 2027 it had four 2019 RX 350 listings: three in Hanoi asking {{vnd:2399000000-2550000000}} and one in Ho Chi Minh City asking {{vnd:2300000000}}. On the same day, Bonbanh's Ho Chi Minh City page for 2019 RX models had five listings, all the longer RX 350L, at {{vnd:2599000000-2679000000}}."
         },
         {
           "type": "table",
-          "caption": "2019 Lexus RX asking prices on Vietnamese listing sites, as read on 29 November 2026 (Bonbanh, Oto.com.vn)",
+          "caption": "2019 Lexus RX asking prices on Vietnamese listing sites, as read on 1 January 2027 (Bonbanh, Oto.com.vn)",
           "headers": [
             "Model and where",
             "Listings",
@@ -37,9 +37,9 @@
           "rows": [
             [
               "RX 350, mostly Hanoi (Bonbanh)",
-              "15",
+              "9",
               "{{vnd:2150000000-2590000000}}",
-              "44,000–116,000 km"
+              "69,000–116,000 km"
             ],
             [
               "RX 350, Hanoi (Oto.com.vn)",
@@ -49,21 +49,15 @@
             ],
             [
               "RX 350L, Ho Chi Minh City (Bonbanh)",
-              "3",
-              "{{vnd:2679000000-2699000000}}",
+              "5",
+              "{{vnd:2599000000-2679000000}}",
               "54,000–58,154 km"
-            ],
-            [
-              "RX 300, Ho Chi Minh City (Bonbanh)",
-              "1",
-              "{{vnd:1780000000}}",
-              "90,000 km"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "These are asking prices, not sale prices, and dealers often list the same car more than once. Several Bonbanh ads with the same 90,000 km reading and nearly identical prices look like one stock car posted repeatedly. Higher mileage did not mean a lower price: the three dearest cars showed 110,000–116,000 km, though the cheapest also showed 110,000 km."
+          "text": "These are asking prices, not sale prices, and dealers often list the same car more than once. Two Bonbanh ads with the same 69,000 km reading, the same description and nearly identical prices look like one car posted twice. Higher mileage did not mean a lower price: the dearest car showed 114,000 km and the cheapest 110,000 km."
         },
         {
           "type": "callout",
@@ -159,7 +153,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Check that the identity numbers, papers and service history agree before you look at the paint and trim. Then test the faults these recalls describe."
+          "text": "Check that the identity numbers, papers and service history agree before you look at the paint and trim. Then test the faults these recalls describe. From 2027 a car built in 2019 is more than 7 years past its build year, so a non-commercial one with up to 8 passenger seats is inspected every 12 months, not every 24 ([Circular 30/2026/TT-BXD](https://luatvietnam.vn/giao-thong/thong-tu-30-2026-tt-bxd-quy-dinh-kiem-dinh-va-chung-nhan-an-toan-xe-co-gioi-438970-d1.html))."
         },
         {
           "type": "ol",
@@ -188,7 +182,7 @@
         },
         {
           "type": "p",
-          "text": "As a rough illustration only, 2% of a taxable value of {{vnd:2000000000}} would be {{vnd:40000000}}. The real taxable value of a seven-year-old car will be lower than that."
+          "text": "As a rough illustration only, 2% of a taxable value of {{vnd:2000000000}} would be {{vnd:40000000}}. The real taxable value of an eight-year-old car will be lower than that."
         },
         {
           "type": "steps",
@@ -203,7 +197,7 @@
             },
             {
               "title": "Pay the registration fee",
-              "text": "Declare and pay the 2% fee. From 15 August 2026 to 28 February 2027, people with a level-2 VNeID account who file electronically can get 50% off. According to Ha Tinh's provincial portal (14 July 2026), the cut is limited to once a year, capped at five times the base salary (about {{vnd:12650000}}), and requires the vehicle and tax details to be linked in VNeID."
+              "text": "Declare and pay the 2% fee. From 15 August 2026 to 28 February 2027, Vietnamese citizens with a level-2 VNeID account who file electronically can get 50% off. According to Ha Tinh's provincial portal (14 July 2026), the cut is limited to once a year, capped at five times the base salary (about {{vnd:12650000}}), and requires the vehicle and tax details to be linked in VNeID."
             },
             {
               "title": "Register in your name",
@@ -256,7 +250,7 @@
   "faqs": [
     {
       "q": "How much is a 2019 Lexus RX 350 in Vietnam?",
-      "a": "A used 2019 Lexus RX 350 was listed on Bonbanh in late November 2026 at prices shown in the price table above. All 15 listings were imported cars, mostly in Hanoi, with 44,000 to 116,000 km on the odometer. Asking prices are not sale prices, and dealers often post the same car several times, so compare cars by VIN and service history as well as price."
+      "a": "A used 2019 Lexus RX 350 was listed on Bonbanh on 1 January 2027 at prices shown in the price table above. All 9 listings were imported cars, mostly in Hanoi, with 69,000 to 116,000 km on the odometer. Asking prices are not sale prices, and dealers often post the same car several times, so compare cars by VIN and service history as well as price."
     },
     {
       "q": "Is a 2019 Lexus RX 350 affected by the fuel pump recall?",
@@ -264,11 +258,11 @@
     },
     {
       "q": "What is the difference between the Lexus RX 350 and RX 350L?",
-      "a": "The Lexus RX 350L is the longer, three-row version of the five-seat Lexus RX 350, and Vietnamese ads often list the two under the same heading. In Ho Chi Minh City in late November 2026, most 2019 RX listings on Bonbanh were for the RX 350L, not the RX 350. Check the model on the registration certificate, not only the ad title."
+      "a": "The Lexus RX 350L is the longer, three-row version of the five-seat Lexus RX 350, and Vietnamese ads often list the two under the same heading. On 1 January 2027, all five 2019 RX listings on Bonbanh's Ho Chi Minh City page were for the RX 350L, not the RX 350. Check the model on the registration certificate, not only the ad title."
     },
     {
       "q": "What is the registration fee for buying a used car in Vietnam?",
-      "a": "The registration fee (lệ phí trước bạ) for a used car of nine seats or fewer is 2% of the car's taxable value from the second registration on. That rate is applied uniformly nationwide under Decree 10/2022/ND-CP. The taxable value comes from the official price table, not from the sale price. From 15 August 2026 to 28 February 2027, level-2 VNeID users who file electronically can get 50% off, with a cap."
+      "a": "The registration fee (lệ phí trước bạ) for a used car of nine seats or fewer is 2% of the car's taxable value from the second registration on. That rate is applied uniformly nationwide under Decree 10/2022/ND-CP. The taxable value comes from the official price table, not from the sale price. From 15 August 2026 to 28 February 2027, Vietnamese citizens with a level-2 VNeID account who file electronically can get 50% off, with a cap."
     },
     {
       "q": "How long do you have to transfer a used car into your name in Vietnam?",
@@ -338,13 +332,18 @@
       "title": "Mua bán xe Lexus RX 350 năm 2019",
       "publisher": "Oto.com.vn",
       "url": "https://oto.com.vn/mua-ban-xe-lexus-rx-350-nam-2019"
+    },
+    {
+      "title": "Thông tư 30/2026/TT-BXD quy định kiểm định và chứng nhận an toàn xe cơ giới",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-thong/thong-tu-30-2026-tt-bxd-quy-dinh-kiem-dinh-va-chung-nhan-an-toan-xe-co-gioi-438970-d1.html"
     }
   ],
   "related": [
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "f9f5e20b2d5a364a7dfdb10f76924b62d2ba8b0fe2ee1c85336c1771cf32b272",

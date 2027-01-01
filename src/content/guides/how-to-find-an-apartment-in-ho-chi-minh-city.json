@@ -312,11 +312,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Flats in old apartment blocks are often cheaper and closer to the centre. The catch is that many of these blocks are still waiting for a safety inspection or are due for redevelopment, so ask about the building's status before you sign. According to Báo Đại biểu Nhân dân on 14 September 2026, Ho Chi Minh City had 220 old apartment blocks needing inspection."
+          "text": "Flats in old apartment blocks are often cheaper and closer to the centre. The catch is that many of these blocks are still waiting for a safety inspection or are due for redevelopment, so ask about the building's status before you sign. The city finished reviewing and inspecting them in October 2026 and found 64 old apartment complexes, with 106 blocks and 8,577 flats, that must be vacated and demolished, [VietnamBiz reported](https://vietnambiz.vn/hon-8500-can-ho-tai-64-chung-cu-cu-o-tp-hcm-thuoc-dien-phai-thao-do-2026103010115848.htm) on 30 October 2026."
         },
         {
           "type": "p",
-          "text": "The same report said that 72 of those blocks, or 32.72%, had been inspected by mid-July 2026. The city's renovation plan covers its area before the 2025 merger and targets 467 apartment blocks built before 1975 or between 1975 and 1994."
+          "text": "According to Báo Đại biểu Nhân dân on 14 September 2026, the city's renovation plan covers its area before the 2025 merger and targets 467 apartment blocks built before 1975 or between 1975 and 1994."
         },
         {
           "type": "h3",
@@ -345,7 +345,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Under the Housing Law 2023, a residential lease must be in writing (Article 163). It does not need to be notarised or certified unless both parties want that (Article 164). According to [Thư Viện Nhà Đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html), the lease must contain the items below."
+          "text": "Under the Housing Law 2023, a residential lease must be in writing (Article 163). It does not need to be notarised or certified unless both parties want that (Article 164). A [new Housing Law](https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm), No. 56/2026/QH16, replaces this law on 1 July 2027: a lease must still be in writing, its contents follow the Civil Code and the Law on Real Estate Business, and the Government will decide which housing contracts must be notarised. According to [Thư Viện Nhà Đất](https://thuviennhadat.vn/phap-ly-nha-dat/hop-dong-thue-nha-co-can-phai-cong-chung-khong-635090.html), the lease must contain the items below."
         },
         {
           "type": "ul",
@@ -406,7 +406,7 @@
     },
     {
       "q": "Is it safe to rent an old apartment in Ho Chi Minh City?",
-      "a": "Old apartment blocks in Ho Chi Minh City are often cheaper and central, but tenants should check the building's status before signing. According to Báo Đại biểu Nhân dân on 14 September 2026, the city had 220 old apartment blocks needing inspection, and only 72 had been inspected by mid-July 2026. Ask the building management for the inspection result and any relocation plans."
+      "a": "Old apartment blocks in Ho Chi Minh City are often cheaper and central, but tenants should check the building's status before signing. According to VietnamBiz on 30 October 2026, the city finished inspecting its old blocks that month and found 64 old apartment complexes, with 8,577 flats, that must be vacated and demolished. Ask the building management for the inspection result and any relocation plans."
     },
     {
       "q": "Does an apartment lease in Vietnam need to be notarised?",
@@ -441,6 +441,16 @@
       "title": "Xã Hóc Môn mới gồm các xã nào sau sắp xếp ĐVHC TPHCM?",
       "publisher": "Thư Viện Nhà Đất",
       "url": "https://thuviennhadat.vn/phap-ly-nha-dat/xa-hoc-mon-moi-gom-cac-xa-nao-sau-sap-xep-dvhc-tphcm-691868.html"
+    },
+    {
+      "title": "Hơn 8.500 căn hộ tại 64 chung cư cũ ở TP HCM thuộc diện phải tháo dỡ",
+      "publisher": "VietnamBiz",
+      "url": "https://vietnambiz.vn/hon-8500-can-ho-tai-64-chung-cu-cu-o-tp-hcm-thuoc-dien-phai-thao-do-2026103010115848.htm"
+    },
+    {
+      "title": "TOÀN VĂN: Luật Nhà ở",
+      "publisher": "Government Portal (Xây dựng chính sách)",
+      "url": "https://xaydungchinhsach.chinhphu.vn/toan-van-luat-nha-o-119261217183935185.htm"
     }
   ],
   "related": [

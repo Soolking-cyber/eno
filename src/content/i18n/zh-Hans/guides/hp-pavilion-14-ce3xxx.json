@@ -1,5 +1,5 @@
 {
- "source": "a2807c7ba75da4de",
+ "source": "f70d40fb248babf9",
  "strings": {
   "HP Pavilion Laptop 14-ce3xxx: Specs, Listings and Checks": "HP Pavilion 笔记本 14-ce3xxx：规格、在售信息与检查",
   "How to identify an HP Pavilion 14-ce3xxx, which Vietnamese shops still list it, the RAM and SSD slots to confirm, and how to read its battery report before you pay.": "如何识别 HP Pavilion 14-ce3xxx，越南哪些商店仍在售卖，需要确认的内存与 SSD 插槽，以及付款前如何查看电池报告。",
@@ -48,12 +48,12 @@
   "A label can come from a different chassis after a repair. If the label says 14-ce3 but Windows shows an older processor, believe the processor.": "维修后，标签可能来自不同的机身。如果标签写的是 14-ce3，但 Windows 显示的是较老的处理器，请以处理器为准。",
   "Where can I buy an HP Pavilion 14-ce3xxx in Vietnam?": "在越南哪里可以买到 HP Pavilion 14-ce3xxx？",
   "Big retailers have stopped selling the 14-ce3xxx, so in practice you will buy one used, from a private seller or a secondhand laptop shop. On 26 November 2026, both major chain pages checked for this guide showed no stock.": "大型零售商已停止销售 14-ce3xxx，因此实际上你只能购买二手机，可以从个人卖家或二手笔记本店购买。2026 年 11 月 26 日，本指南核查的两个主要连锁零售商页面均显示无货。",
-  "Status of 14-ce3xxx pages at Vietnamese retailers, checked 26 November 2026": "越南零售商 14-ce3xxx 页面状态，核查日期为 2026 年 11 月 26 日",
+  "Status of 14-ce3xxx pages at Vietnamese retailers, checked 26 November 2026; CellphoneS row rechecked 1 January 2027": "越南零售商 14-ce3xxx 页面状态，核查日期为 2026 年 11 月 26 日；CellphoneS 一行于 2027 年 1 月 1 日重新核查",
   "Retailer": "零售商",
   "What the page showed": "页面显示内容",
   "Marked \"Ngưng kinh doanh\" (discontinued), with no price": "标注为“已停止经营”（已停产），没有价格",
-  "\"Tạm hết hàng\" (temporarily out of stock), listed at {{vnd:11990000}}, reduced from {{vnd:13490000}}": "标注为“暂时缺货”，标价 {{vnd:11990000}}，原价 {{vnd:13490000}}",
-  "According to CellphoneS, as of November 2026, that listed price is for a new 14-ce3013TU, which it does not have in stock. Treat it as an upper limit. A used unit from 2019 should cost clearly less, and no source read for this guide publishes used prices, so compare several current listings for the same product number.": "据 CellphoneS 称，截至 2026 年 11 月，该标价针对的是全新的 14-ce3013TU，而它目前并无库存。请将其视为价格上限。2019 年的二手机应明显便宜，而且本指南所参考的任何来源都没有公布二手价格，因此请比较同一产品编号下的多条当前商品信息。",
+  "\"Tạm hết hàng\" (temporarily out of stock), with no price shown on 1 January 2027": "标注为“暂时缺货”（\"Tạm hết hàng\"），2027 年 1 月 1 日未显示价格",
+  "CellphoneS listed a new 14-ce3013TU at {{vnd:11990000}}, reduced from {{vnd:13490000}}, on 26 November 2026, but on 1 January 2027 [its page](https://cellphones.com.vn/laptop-hp-pavilion-14-ce3013tu.html) showed no price and no stock. Treat the old figure as an upper limit. A used unit from 2019 should cost clearly less, and no source read for this guide publishes used prices, so compare several current listings for the same product number.": "2026 年 11 月 26 日，CellphoneS 将全新的 14-ce3013TU 标价为 {{vnd:11990000}}，原价 {{vnd:13490000}}，但在 2027 年 1 月 1 日，[其页面](https://cellphones.com.vn/laptop-hp-pavilion-14-ce3013tu.html)未显示价格，也没有库存。请将旧标价视为价格上限。2019 年的二手机应明显便宜，而且本指南所参考的任何来源都没有公布二手价格，因此请比较同一产品编号下的多条当前商品信息。",
   "You can find secondhand laptops on eno.vn in [Electronics](/c/electronics), where you message the seller in the app. Message the seller before you meet, ask for a photo of the base label and a screenshot of the battery report described below, and read [eno.vn's safety advice](/safety) before you hand over money.": "你可以在 eno.vn 的[电子产品](/c/electronics)分类中找到二手笔记本，并通过应用与卖家联系。在见面前先与卖家沟通，索要机底标签照片以及下文所述电池报告的截图，并在付款前阅读 [eno.vn 的安全建议](/safety)。",
   "If you are open to other brands, [HP vs Lenovo for a used laptop](/guides/hp-vs-lenovo-used-laptop) compares the business models that often sell at similar prices.": "如果你也考虑其他品牌，[二手笔记本 HP 与联想对比](/guides/hp-vs-lenovo-used-laptop)比较了价格相近、经常成交的商务机型。",
   "Which specs should I confirm with the seller?": "购买前应与卖家确认哪些配置？",

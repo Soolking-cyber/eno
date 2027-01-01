@@ -9,7 +9,7 @@
     "**Quận 7 có các tên tuổi lớn.** JYSK ở 360-362 Nguyễn Văn Linh, mở cửa 9:00 đến 21:00, theo [danh sách cửa hàng của JYSK](https://jysk.vn/he-thong-cua-hang), tính đến tháng 12 năm 2026.",
     "**Bình Thạnh có các cửa hàng độc lập.** An Mộc ở 516A Phạm Văn Đồng và Nhà Decor ở 69/52 Nguyễn Gia Trí, cả hai đều mở cửa nhiều giờ mỗi ngày.",
     "**Có được giao miễn phí hay không là tùy địa chỉ của bạn.** [Chính sách giao hàng của An Mộc](https://anmoc.vn/pages/chinh-sach-giao-hang-va-van-chuyen) áp dụng cho Bình Thạnh với đơn từ {{vnd:5000000}}, còn Quận 7 phải trả phí theo kích thước và số lượng.",
-    "**Xem kỹ phần thuế.** [Giá tháng 12 năm 2026 của An Mộc](https://anmoc.vn/collections/phong-khach) chưa gồm VAT.",
+    "**Xem kỹ phần thuế.** [Giá tháng 12 năm 2026 của An Mộc](https://anmoc.vn/collections/phong-khach) chưa gồm VAT, thuế này là 10% từ ngày 1/1/2027.",
     "**Kiểm hàng ngay tại cửa.** [Nhà Decor](https://nhadecor.vn/chinh-sach/kiem-hang/) yêu cầu báo lỗi trong vòng 24 giờ, còn [Nhà Xinh](https://nhaxinh.com/doi-tra-hang/) nhận yêu cầu trả hàng trong vòng 3 ngày."
   ],
   "sections": [
@@ -203,7 +203,7 @@
         },
         {
           "type": "p",
-          "text": "Hãy hỏi giá sofa có phải là giá cho da thật không, và giá giường đã gồm nệm chưa. Nếu cần hóa đơn VAT, hãy hỏi tổng giá đã gồm thuế trước khi so sánh các cửa hàng."
+          "text": "Hãy hỏi giá sofa có phải là giá cho da thật không, và giá giường đã gồm nệm chưa. Nếu cần hóa đơn VAT, hãy hỏi tổng giá đã gồm thuế trước khi so sánh các cửa hàng. Từ ngày 1/1/2027, thuế VAT với đồ nội thất trở lại 10% sau khi hết đợt giảm tạm thời còn 8% ([LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html)), nên một bộ sofa {{vnd:11000000}} niêm yết chưa thuế sẽ thành {{vnd:12100000}}."
         }
       ]
     },
@@ -536,11 +536,6 @@
       "url": "https://www.chotot.com/mua-ban-ban-ghe-quan-7-tp-ho-chi-minh"
     },
     {
-      "title": "Tables, chairs and sofas in Binh Thanh",
-      "publisher": "Chợ Tốt",
-      "url": "https://www.chotot.com/mua-ban-ban-ghe-quan-binh-thanh-tp-ho-chi-minh"
-    },
-    {
       "title": "New ward names in the old Binh Thanh District",
       "publisher": "Thư Viện Nhà Đất",
       "url": "https://thuviennhadat.vn/phap-luat/cac-phuong-cua-quan-binh-thanh-doi-ten-thanh-gi-sau-sap-nhap-689539.html"
@@ -549,6 +544,11 @@
       "title": "District 7 wards after the merger",
       "publisher": "Batdongsan.com.vn",
       "url": "https://wiki.batdongsan.com.vn/wiki/quan-7-841176"
+    },
+    {
+      "title": "Công văn 21279/BTC-CST: Từ 01/01/2027, chính sách giảm 2% thuế GTGT hết hiệu lực",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-01-01-2027-chinh-sach-giam-2-thue-gtgt-het-hieu-luc-186-117869-article.html"
     }
   ],
   "related": [

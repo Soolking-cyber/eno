@@ -1,6 +1,6 @@
 {
   "slug": "lua-dao-viec-lam-cach-nhan-biet-va-phong-tranh",
-  "title": "Lừa đảo việc làm ở Việt Nam và cách phòng tránh (2026)",
+  "title": "Lừa đảo việc làm ở Việt Nam và cách phòng tránh (2027)",
   "description": "Các chiêu lừa đảo việc làm công an cảnh báo năm 2026, điều nhà tuyển dụng được phép yêu cầu, cách kiểm tra công ty và việc cần làm nếu đã lỡ trả tiền.",
   "h1": "Lừa đảo việc làm ở Việt Nam: cách nhận biết, kiểm tra nhà tuyển dụng và xử lý nhanh",
   "eyebrow": "Tìm việc an toàn",
@@ -126,7 +126,7 @@
         },
         {
           "type": "p",
-          "text": "Đó có thể là một doanh nghiệp có thật nhưng làm sai quy định. Lương thử việc phải bằng ít nhất 85% mức lương của công việc đó, theo Điều 26 [Bộ luật Lao động](https://english.luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-179015-d1.html). Mỗi công việc chỉ được thử việc một lần. Thời gian tối đa là 180 ngày với người quản lý doanh nghiệp, 60 ngày với công việc cần trình độ cao đẳng trở lên, 30 ngày với công việc cần trình độ trung cấp và công việc kỹ thuật, và 6 ngày làm việc với công việc khác."
+          "text": "Đó có thể là một doanh nghiệp có thật nhưng làm sai quy định. Lương thử việc phải bằng ít nhất 85% mức lương của công việc đó, theo Điều 26 [Bộ luật Lao động](https://english.luatvietnam.vn/lao-dong/bo-luat-lao-dong-2019-179015-d1.html). Mỗi công việc chỉ được thử việc một lần. Thời gian tối đa là 180 ngày với người quản lý doanh nghiệp, 60 ngày với công việc cần trình độ cao đẳng trở lên, 30 ngày với công việc cần trình độ trung cấp và công việc kỹ thuật, và 6 ngày làm việc với công việc khác. Từ ngày 1/1/2027, lương tối thiểu tháng theo hợp đồng lao động là {{vnd:5700000}} ở vùng I và {{vnd:5080000}} ở vùng II, theo Nghị định 399/2026/NĐ-CP ([Vietnam Briefing](https://www.vietnam-briefing.com/news/vietnam-minimum-wage-2027-january-1.html/))."
         },
         {
           "type": "h3",
@@ -189,7 +189,7 @@
         },
         {
           "type": "p",
-          "text": "Quy định vừa thay đổi trong tháng này. Nghị định 393/2026 thay thế Nghị định 219/2025 từ ngày 5 tháng 12 năm 2026, theo [Công an Lâm Đồng](https://congan.lamdong.gov.vn/nhung-diem-moi-cua-nghi-dinh-so-3932026ndcp-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-N11629.aspx). Người tuyển dụng viện dẫn nghị định cũ có thể chỉ là chưa cập nhật, nhưng hãy hỏi họ nộp hồ sơ theo quy định nào."
+          "text": "Quy định vừa thay đổi gần đây. Nghị định 393/2026 thay thế Nghị định 219/2025 từ ngày 5 tháng 12 năm 2026, theo [Công an Lâm Đồng](https://congan.lamdong.gov.vn/nhung-diem-moi-cua-nghi-dinh-so-3932026ndcp-ve-nguoi-lao-dong-nuoc-ngoai-lam-viec-tai-viet-nam-N11629.aspx). Người tuyển dụng viện dẫn nghị định cũ có thể chỉ là chưa cập nhật, nhưng hãy hỏi họ nộp hồ sơ theo quy định nào."
         },
         {
           "type": "h3",
@@ -417,6 +417,11 @@
       "title": "Jobs in Vietnam for expats",
       "publisher": "eno.vn",
       "url": "https://eno.vn/jobs-vietnam-expats"
+    },
+    {
+      "title": "Vietnam Minimum Wage 2027: new rates from January 1",
+      "publisher": "Vietnam Briefing",
+      "url": "https://www.vietnam-briefing.com/news/vietnam-minimum-wage-2027-january-1.html/"
     }
   ],
   "related": [
@@ -426,7 +431,7 @@
     "vietnam-work-permit-for-english-teachers",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "8e6d1024676649ebf0a17ea2c96a01d9cf24b1dd83e195332e3ab042b6c95d6e",

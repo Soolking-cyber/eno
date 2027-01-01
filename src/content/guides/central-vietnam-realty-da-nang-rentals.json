@@ -4,11 +4,11 @@
   "description": "Central Vietnam Realty (CVR) in Da Nang: its rents by home type and district, its lease terms, its office and phone, and its shop on eno.vn.",
   "h1": "Central Vietnam Realty (CVR): what it rents in Da Nang, what it costs and how to reach it",
   "eyebrow": "Renting in Da Nang",
-  "intro": "Central Vietnam Realty (CVR) is a Da Nang estate agency at 333 Chuong Duong Street, Ngu Hanh Son. According to its own website, read in December 2026, it rents and sells homes and commercial property in Da Nang, Hoi An and Hue. CVR's 24 listings on eno.vn, read on 8 December 2026, are mostly furnished apartments in Son Tra, Ngu Hanh Son and Hai Chau, priced by the month. Deposits are not stated in those listings. CVR is an official eno.vn partner.",
+  "intro": "Central Vietnam Realty (CVR) is a Da Nang estate agency at 333 Chuong Duong Street, Ngu Hanh Son. According to its own website, read in December 2026, it rents and sells homes and commercial property in Da Nang, Hoi An and Hue. CVR's 98 listings on eno.vn, read on 1 January 2027, are mostly apartments, houses and villas in Ngu Hanh Son, Son Tra and Hai Chau, priced by the month. Only three of them state a deposit. CVR is an official eno.vn partner.",
   "keyPoints": [
     "**What CVR is:** a Da Nang estate agency run by Cat Viet Rong Limited Company. It works in Da Nang, Hoi An, Hue and other parts of central Vietnam, according to [its website](https://cvr.com.vn/) in December 2026.",
-    "**Rents:** in the 24 listings on [CVR's eno.vn shop](/cvr) on 8 December 2026, one-bedroom flats cost {{vnd:12370000-22690000}} a month and two-bedroom flats cost {{vnd:15850000-43820000}} a month.",
-    "**Terms:** an 8-bedroom villa and a serviced one-bedroom ask for at least 3 months. The villa listing offers a better price for a longer contract. None of the listings read on 8 December 2026 states a deposit, so ask for the deposit amount in writing.",
+    "**Rents:** in the 98 listings on [CVR's eno.vn shop](/cvr) on 1 January 2027, one-bedroom flats cost {{vnd:12370000-36090000}} a month and two-bedroom flats cost {{vnd:15470000-74760000}} a month.",
+    "**Terms:** where listings for homes state a minimum stay, it runs from 3 months to 1 year. Only three of the 98 listings state a deposit: one month's rent on two of them, and two months' rent plus six months in advance on the third. Ask for the amount in writing.",
     "**Contact:** on eno.vn, message CVR in chat, because its listings do not show a phone number. Its [contact page](https://cvr.com.vn/contact/) gives an office line and a hotline on WhatsApp and Zalo.",
     "**Currency:** [CVR says](https://cvr.com.vn/) its US dollar prices are a guide only. All deals are paid in đồng."
   ],
@@ -37,11 +37,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "In the 24 listings on [CVR's eno.vn shop](/cvr) on 8 December 2026, furnished one-bedroom flats cost {{vnd:12370000-22690000}} a month. Two-bedroom flats cost {{vnd:15850000-43820000}} a month. Every listing gives a monthly price in đồng. The table groups those 24 listings by type of home."
+          "text": "In the 98 listings on [CVR's eno.vn shop](/cvr) on 1 January 2027, one-bedroom flats cost {{vnd:12370000-36090000}} a month. Two-bedroom flats cost {{vnd:15470000-74760000}} a month. Every listing gives a monthly price in đồng. The table groups those 98 listings by type of home or space."
         },
         {
           "type": "table",
-          "caption": "Central Vietnam Realty rents by type of home, from the 24 listings on its eno.vn shop, 8 December 2026",
+          "caption": "Central Vietnam Realty rents by type of home, from the 98 listings on its eno.vn shop, 1 January 2027",
           "headers": [
             "Type of home",
             "Districts",
@@ -51,33 +51,33 @@
           "rows": [
             [
               "Studio",
-              "Ngu Hanh Son",
-              "42 m²",
-              "{{vnd:16760000}}"
+              "Hai Chau, Son Tra, Ngu Hanh Son",
+              "30–55 m²",
+              "{{vnd:12890000-20370000}}"
             ],
             [
               "1-bedroom flat or serviced flat",
-              "Hai Chau, Son Tra",
-              "40–60 m²",
-              "{{vnd:12370000-22690000}}"
+              "Hai Chau, Son Tra, Ngu Hanh Son, Hoi An",
+              "40–100 m²",
+              "{{vnd:12370000-36090000}}"
             ],
             [
               "2-bedroom flat",
-              "Hai Chau, Son Tra, Ngu Hanh Son",
-              "65–100 m²",
-              "{{vnd:15850000-43820000}}"
+              "Hai Chau, Son Tra, Ngu Hanh Son, Cam Le",
+              "65–107 m²",
+              "{{vnd:15470000-74760000}}"
             ],
             [
-              "3-bedroom flat (Blooming Tower)",
-              "Hai Chau",
-              "129 m²",
-              "{{vnd:27840000}}"
+              "3-bedroom flat",
+              "Hai Chau, Son Tra, Hoa Vang",
+              "80–200 m²",
+              "{{vnd:27840000-128900000}}"
             ],
             [
-              "8-bedroom villa",
-              "Son Tra",
-              "600 m²",
-              "{{vnd:72180000}}"
+              "House or villa, 2 to 8 bedrooms",
+              "Hai Chau, Son Tra, Ngu Hanh Son, Cam Le, Thanh Khe, Hoi An",
+              "72–1,000 m²",
+              "{{vnd:18050000-283570000}}"
             ],
             [
               "Office",
@@ -99,7 +99,7 @@
         },
         {
           "type": "p",
-          "text": "Rents for the same size of flat varied by district in these 24 listings on 8 December 2026. In Hai Chau, two one-bedroom flats cost {{vnd:12370000-12890000}} a month, and a 65 m² two-bedroom cost {{vnd:15850000}}. In Son Tra, near the beach, one-bedroom flats cost {{vnd:16370000-22690000}} and two-bedroom flats cost {{vnd:19330000-30930000}}. In Ngu Hanh Son, two-bedroom flats ran from {{vnd:16370000}} at FPT Plaza 2 to {{vnd:43820000}}. Several two-bedroom flats at The Ocean Suites, a beachfront building, cost {{vnd:28360000-33510000}}."
+          "text": "Rents for flats with the same number of bedrooms varied by district on 1 January 2027. In Hai Chau, one-bedroom flats cost {{vnd:12370000-25520000}} a month and two-bedroom flats cost {{vnd:15850000-37640000}}. In Son Tra, near the beach, one-bedroom flats cost {{vnd:16370000-36090000}} and two-bedroom flats cost {{vnd:19330000-64450000}}. In Ngu Hanh Son, two-bedroom flats ran from {{vnd:15470000}} to {{vnd:74760000}}. Several two-bedroom flats at The Ocean Suites, a beachfront building, cost {{vnd:28360000-33510000}}."
         },
         {
           "type": "h3",
@@ -107,13 +107,13 @@
         },
         {
           "type": "p",
-          "text": "In some CVR listings, the price in the description is different from the price field. On 8 December 2026, the villa listing showed {{vnd:72180000}} in the price field, but its description said {{vnd:70000000}}. The Blooming Tower listing showed {{vnd:27840000}}, but its description said {{vnd:28000000}}. [CVR's website](https://cvr.com.vn/) says US dollar prices are a guide only and all deals are paid in đồng. Before you sign, ask CVR which đồng figure the contract will use."
+          "text": "In some CVR listings, the price in the description is different from the price field. On 1 January 2027, the villa listing showed {{vnd:72180000}} in the price field, but its description said {{vnd:70000000}}. The Blooming Tower listing showed {{vnd:27840000}}, but its description said {{vnd:28000000}}. [CVR's website](https://cvr.com.vn/) says US dollar prices are a guide only and all deals are paid in đồng. Before you sign, ask CVR which đồng figure the contract will use."
         },
         {
           "type": "callout",
           "tone": "note",
           "title": "Prices change",
-          "text": "These figures come from CVR's own eno.vn listings as they read on 8 December 2026. Some listings show a posting date of 23 November, but their descriptions give earlier dates from September to November 2026. Ask CVR whether the home is still available and whether the price still applies."
+          "text": "These figures come from CVR's own eno.vn listings as they read on 1 January 2027. Their posting dates run from November 2025 to November 2026. Ask CVR whether the home is still available and whether the price still applies."
         }
       ]
     },
@@ -123,11 +123,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "CVR's eno.vn listings give only a few terms. Some ask for a minimum stay of 3 months, some say longer contracts are preferred or cheaper, and none of the listings read on 8 December 2026 states a deposit. The table lists what each listing said."
+          "text": "CVR's eno.vn listings give only a few terms. Some ask for a minimum stay of 3 months, 6 months or 1 year, some prefer longer contracts, and only three of the 98 listings read on 1 January 2027 state a deposit. The table lists what some listings said."
         },
         {
           "type": "table",
-          "caption": "Terms stated in Central Vietnam Realty's eno.vn listings, read 8 December 2026",
+          "caption": "Terms stated in Central Vietnam Realty's eno.vn listings, read 1 January 2027",
           "headers": [
             "Listing",
             "Minimum stay",
@@ -157,19 +157,19 @@
               "2-bedroom flat, The Ocean Suites, Ngu Hanh Son",
               "Not stated",
               "Furnished; Wi-Fi; cable TV; parking",
-              "Not stated"
+              "1 month's rent; rent paid every 3 months"
             ],
             [
-              "Commercial space, The Panoma, Ngu Hanh Son",
-              "Not stated",
-              "Basement parking; 24-hour security",
-              "Not stated"
+              "2-bedroom flat, FPT Plaza 2, Ngu Hanh Son",
+              "6 months",
+              "Furnished; no pets",
+              "1 month; rent paid every 3 months"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Bills are not mentioned in these listings. Before you agree, ask CVR whether electricity, water, internet and the building management fee are included in the rent. Get the answer written into the contract. [What is a lease?](/guides/what-is-a-lease) explains what the landlord and the tenant are each responsible for."
+          "text": "Few listings say which bills are covered: some include the management fee and others leave it out. Before you agree, ask CVR whether electricity, water, internet and the building management fee are included in the rent. Get the answer written into the contract. [What is a lease?](/guides/what-is-a-lease) explains what the landlord and the tenant are each responsible for."
         },
         {
           "type": "h3",
@@ -177,7 +177,7 @@
         },
         {
           "type": "p",
-          "text": "None of the CVR listings read on 8 December 2026 states a deposit, so ask CVR for the amount before your viewing. Every listing gives the same warning: visit the home in person and check the owner's papers before you pay a deposit. Never pay to hold a home through a link or by bank transfer before a viewing. [Rental deposits in Vietnam](/rental-deposit-vietnam) explains the usual deposit amounts and how to get your money back."
+          "text": "Of the 98 listings read on 1 January 2027, three state a deposit: a flat at FPT Plaza 2 and one at The Ocean Suites ask one month's rent, and a one-bedroom at Sun Ponte asks two months' rent plus six months' rent in advance. For any other home, ask CVR for the amount before your viewing. Every listing gives the same warning: visit the home in person and check the owner's papers before you pay a deposit. Never pay to hold a home through a link or by bank transfer before a viewing. [Rental deposits in Vietnam](/rental-deposit-vietnam) explains the usual deposit amounts and how to get your money back."
         }
       ]
     },
@@ -203,7 +203,7 @@
               "[CVR's shop on eno.vn](/cvr) (eno.vn's own)",
               "Monthly prices in đồng, districts, sizes and features for each listing",
               "Looking at CVR's homes side by side; asking about a home in chat",
-              "No phone number; deposit not stated in the listings read"
+              "No phone number; most listings state no deposit"
             ],
             [
               "[CVR's website](https://cvr.com.vn/)",
@@ -262,7 +262,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "CVR's eno.vn listings, read on 8 December 2026, are furnished flats, a villa and commercial space in Da Nang. The flats in those 24 listings cost {{vnd:12370000-43820000}} a month. They suit people who want a furnished home or business space in Hai Chau, Son Tra or Ngu Hanh Son. These listings do not offer the following:"
+          "text": "CVR's eno.vn listings, read on 1 January 2027, are flats, houses, villas and business space in Da Nang, including Hoi An. The flats cost {{vnd:12370000-128900000}} a month. They suit people who want a home or business space there. These listings do not offer the following:"
         },
         {
           "type": "ul",
@@ -283,7 +283,7 @@
           "type": "ul",
           "items": [
             "**Buying property from CVR.** Its website lists homes and land for sale, but this guide covers renting only. Ask CVR directly about buying.",
-            "**CVR's homes in Hoi An and Hue.** None of the eno.vn listings read on 8 December 2026 were in those cities. Ask CVR what it has there.",
+            "**CVR's homes in Hue.** None of the eno.vn listings read on 1 January 2027 were in Hue. Ask CVR what it has there.",
             "**Agency fees for tenants.** Neither CVR's website nor its listings state a fee for tenants. Ask CVR before you view a home.",
             "**Checking a landlord before you pay.** See [how to check a seller before paying](/guides/check-seller-before-paying-vietnam)."
           ]
@@ -298,7 +298,7 @@
     },
     {
       "q": "Where is Central Vietnam Realty in Vietnam?",
-      "a": "Central Vietnam Realty is in Da Nang, in central Vietnam. Its office is at 333 Chuong Duong Street, Ngu Hanh Son, according to its own website in December 2026. Central Vietnam Realty says it also works in Hoi An and Hue. Its rental listings on eno.vn, read on 8 December 2026, were in Hai Chau, Son Tra, Ngu Hanh Son and Thanh Khe, all in Da Nang."
+      "a": "Central Vietnam Realty is in Da Nang, in central Vietnam. Its office is at 333 Chuong Duong Street, Ngu Hanh Son, according to its own website in December 2026. Central Vietnam Realty says it also works in Hoi An and Hue. Its rental listings on eno.vn, read on 1 January 2027, were mostly in Ngu Hanh Son, Son Tra and Hai Chau, with some in Hoi An, Cam Le, Thanh Khe and Hoa Vang."
     },
     {
       "q": "Who owns Central Vietnam Realty?",
@@ -306,15 +306,15 @@
     },
     {
       "q": "How much is a 2-bedroom apartment from Central Vietnam Realty in Da Nang?",
-      "a": "Central Vietnam Realty's two-bedroom flats on eno.vn ranged widely on 8 December 2026. The lower prices were in Hai Chau and at FPT Plaza 2 in Ngu Hanh Son. The higher prices were for beachfront flats in Ngu Hanh Son, such as at The Ocean Suites. All are monthly prices in đồng. The exact figures for each district are in the price section of this guide."
+      "a": "Central Vietnam Realty's two-bedroom flats on eno.vn ranged widely on 1 January 2027. The lowest prices were in Hai Chau and in Ngu Hanh Son, including FPT Plaza 2. The highest were in Ngu Hanh Son and Son Tra. All are monthly prices in đồng. The exact figures for each district are in the price section of this guide."
     },
     {
       "q": "Does Central Vietnam Realty ask for a deposit?",
-      "a": "None of the Central Vietnam Realty listings on eno.vn read on 8 December 2026 states a deposit amount, so ask Central Vietnam Realty in chat before you view a home. Every listing advises visiting in person and checking the owner's papers before paying a deposit. The listings also warn never to pay to hold a home through a link or a bank transfer. Make sure the contract states the deposit and how you get it back."
+      "a": "Most Central Vietnam Realty listings on eno.vn state no deposit, so ask Central Vietnam Realty in chat before you view a home. On 1 January 2027 only three of 98 stated one: one month's rent on two of them, and two months' rent plus six months in advance on the third. Every listing advises visiting in person and checking the owner's papers before paying a deposit. The listings also warn never to pay to hold a home through a link or a bank transfer. Make sure the contract states the deposit and how you get it back."
     },
     {
       "q": "I'm moving to Da Nang for a job in January. Can I rent a furnished flat from Central Vietnam Realty for just three months?",
-      "a": "Some Central Vietnam Realty listings accept a three-month stay. On 8 December 2026, the serviced one-bedroom flat in Son Tra on eno.vn listed a minimum of 3 months, with cleaning once a week. The Son Tra villa also listed a 3-month minimum, with a better price for a longer contract. Other listings prefer long contracts or state no minimum. Message Central Vietnam Realty in eno.vn chat and ask about the specific flat."
+      "a": "Some Central Vietnam Realty listings accept a three-month stay. On 1 January 2027, the serviced one-bedroom flat in Son Tra on eno.vn listed a minimum of 3 months, with cleaning once a week. The Son Tra villa also listed a 3-month minimum, with a better price for a longer contract. Other listings ask for 6 months or a year, prefer long contracts, or state no minimum. Message Central Vietnam Realty in eno.vn chat and ask about the specific flat."
     },
     {
       "q": "I found a Central Vietnam Realty flat on eno.vn. How do I check it is still available and book a viewing?",
@@ -341,7 +341,7 @@
   "related": [
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-09",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "60debc3b30f720e1ca0bbe6ca381b76c726f04db2ea070645c36dd55f2e14ba0",

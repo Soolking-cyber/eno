@@ -1,14 +1,14 @@
 {
   "slug": "danh-gia-noi-lam-viec-giao-vien-tphcm",
-  "title": "Đánh giá trường, trung tâm ở TP.HCM từ giáo viên (2026)",
-  "description": "Chưa trường nào ở TP.HCM đạt Teachers' Choice 2026. Giáo viên chấm nơi làm việc theo lương, giờ dạy, hợp đồng, giấy phép lao động; bình chọn trước 31/12.",
+  "title": "Đánh giá trường, trung tâm ở TP.HCM từ giáo viên (2027)",
+  "description": "Chưa trường nào ở TP.HCM được ghi nhận đạt Teachers' Choice 2026. Giáo viên chấm lương, giờ dạy, hợp đồng, giấy phép lao động; cách bình chọn cho 2027.",
   "h1": "Trường nào ở TP.HCM tốt để làm việc? Giáo viên đánh giá nơi làm thế nào và cách bạn tự đánh giá",
   "eyebrow": "Chọn nơi làm việc",
-  "intro": "Tính đến 24/11/2026, chưa trường nào ở TP.HCM đạt Teachers' Choice 2026: cả 172 nơi tuyển dụng trong danh bạ trường của eno.vn đều chưa có lượt bình chọn, và chỉ phiếu bầu trong năm 2026 được tính. Teachers' Choice là bảng ghi nhận hằng năm của eno.vn về những nơi giáo viên khuyên nên làm. Kết quả được ghi nhận khi năm khép lại, tức tháng 1/2027. Trong lúc chờ, hãy tự kiểm tra một trường qua lương có trả đúng hạn không, giờ dạy, hợp đồng, việc hỗ trợ giấy phép lao động và cách quản lý.",
+  "intro": "Chưa trường nào ở TP.HCM có xếp hạng do giáo viên bình chọn. Đợt bình chọn Teachers' Choice 2026 đã đóng ngày 31/12/2026. Ngày 1/1/2027, trang kết quả ghi phiếu đang được kiểm và chưa nêu trường nào đạt chuẩn trong 172 nơi tuyển dụng của danh bạ trường trên eno.vn. Bình chọn 2027 mở đến hết 31/12/2027. Hiện giờ, hãy tự kiểm tra một trường qua lương có trả đúng hạn không, giờ dạy, hợp đồng, việc hỗ trợ giấy phép lao động và cách quản lý.",
   "keyPoints": [
-    "Tính đến 24/11/2026, **chưa trường nào đạt** Teachers' Choice 2026. Mọi trường trong danh bạ eno.vn đều hiện 'No votes yet' (chưa có lượt bình chọn).",
-    "Để đạt chuẩn, một nơi cần **bình chọn của ít nhất 10 giáo viên**, số phiếu khuyên nên làm nhiều hơn số phiếu không khuyên, và **ít nhất 3 bài đánh giá**, tất cả trong năm 2026 theo giờ Sài Gòn.",
-    "Chỉ phiếu bầu và bài đánh giá trong năm 2026 được tính, nên hạn cuối là **hết ngày 31/12/2026**. Kết quả được ghi nhận khi năm khép lại và không thay đổi về sau.",
+    "Ngày 1/1/2027, trang kết quả **chưa ghi nhận trường nào đạt** Teachers' Choice 2026, phiếu vẫn đang được kiểm. Mọi trường trong danh bạ eno.vn đều hiện 'No votes yet' (chưa có lượt bình chọn).",
+    "Để đạt chuẩn, một nơi cần **bình chọn của ít nhất 10 giáo viên**, số phiếu khuyên nên làm nhiều hơn số phiếu không khuyên, và **ít nhất 3 bài đánh giá**, tất cả trong cùng một năm theo giờ Sài Gòn.",
+    "Bình chọn năm 2026 đã đóng hết ngày 31/12/2026. **Bình chọn 2027 mở đến hết ngày 31/12/2027**, theo giờ Sài Gòn, kết quả có đầu tháng 1/2028. Phiếu của các năm trước không được chuyển sang.",
     "Phải đăng nhập mới bình chọn hay đánh giá được. Tài khoản doanh nghiệp không được bình chọn, và tài khoản của chính trường không được tự bình chọn cho trường mình.",
     "Mỗi bài đánh giá do người viết kể về trải nghiệm của chính họ, và **người kiểm duyệt đọc từng bài trước khi đăng**. Bài hữu ích nhất nói rõ lương và cách trả, giờ dạy và sĩ số, hợp đồng và giấy phép lao động, cùng cách quản lý và đào tạo."
   ],
@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hiện chưa có câu trả lời do giáo viên bình chọn. Theo trang [danh bạ trường của eno.vn](/schools), tính đến 24/11/2026 chưa trường nào đạt Teachers' Choice 2026 và trường nào cũng hiện 'No votes yet'. Một trang trống không nói lên điều gì về nơi tuyển dụng đó, dù tốt hay xấu."
+          "text": "Hiện chưa có câu trả lời do giáo viên bình chọn. Ngày 1/1/2027, [trang kết quả 2026](/schools/awards/2026) chưa ghi nhận trường nào đạt chuẩn, phiếu vẫn đang được kiểm, và mọi trường trong [danh bạ trường của eno.vn](/schools) đều hiện 'No votes yet'. Một trang trống không nói lên điều gì về nơi tuyển dụng đó, dù tốt hay xấu."
         },
         {
           "type": "p",
@@ -39,11 +39,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Theo trang /schools của eno.vn, tính đến 24/11/2026, danh bạ có 172 nơi tuyển dụng ở TP.HCM, chia làm 5 loại, trong đó có 36 trường quốc tế. Teachers' Choice có một hạng mục cho mỗi loại hình, nên trường quốc tế chỉ được so với trường quốc tế, trung tâm ngoại ngữ chỉ so với trung tâm ngoại ngữ."
+          "text": "Theo trang /schools của eno.vn, tính đến 1/1/2027, danh bạ có 172 nơi tuyển dụng ở TP.HCM, chia làm 5 loại, trong đó có 36 trường quốc tế. Teachers' Choice có một hạng mục cho mỗi loại hình, nên trường quốc tế chỉ được so với trường quốc tế, trung tâm ngoại ngữ chỉ so với trung tâm ngoại ngữ."
         },
         {
           "type": "table",
-          "caption": "Các nơi tuyển dụng trong danh bạ trường eno.vn theo loại hình, đọc trên /schools ngày 24/11/2026",
+          "caption": "Các nơi tuyển dụng trong danh bạ trường eno.vn theo loại hình, đọc trên /schools ngày 1/1/2027",
           "headers": [
             "Loại hình",
             "Số nơi",
@@ -158,15 +158,15 @@
     },
     {
       "id": "teachers-choice-2026-hoat-dong-the-nao",
-      "title": "Teachers' Choice 2026 hoạt động thế nào?",
+      "title": "Teachers' Choice 2027 hoạt động thế nào?",
       "blocks": [
         {
           "type": "p",
-          "text": "Teachers' Choice 2026 là bảng ghi nhận hằng năm của eno.vn về những nơi giáo viên khuyên nên làm, mỗi loại hình một hạng mục. Chỉ phiếu bầu và bài đánh giá trong năm 2026, theo giờ Sài Gòn, được tính, nên hạn cuối là hết ngày 31/12/2026. Theo trang /schools của eno.vn, tính đến 24/11/2026, kết quả được ghi nhận khi năm khép lại, tức vào tháng 1/2027."
+          "text": "Teachers' Choice là bảng ghi nhận hằng năm của eno.vn về những nơi giáo viên khuyên nên làm, mỗi loại hình một hạng mục. Với năm 2027, chỉ phiếu bầu và bài đánh giá trong năm 2027, theo giờ Sài Gòn, được tính. Bình chọn mở đến hết ngày 31/12/2027 và kết quả có đầu tháng 1/2028, theo [trang giải 2027](/schools/awards/2027) đọc ngày 1/1/2027. Phiếu của các năm trước không được chuyển sang."
         },
         {
           "type": "table",
-          "caption": "Luật của Teachers' Choice 2026, theo trang /schools của eno.vn đọc ngày 24/11/2026",
+          "caption": "Luật của Teachers' Choice 2027, theo các trang /schools và /schools/awards/2027 của eno.vn đọc ngày 1/1/2027",
           "headers": [
             "Quy định",
             "eno.vn ghi gì"
@@ -182,7 +182,7 @@
             ],
             [
               "Ngưỡng đạt chuẩn",
-              "Bình chọn của ít nhất 10 giáo viên, phiếu lên nhiều hơn phiếu xuống, và ít nhất 3 bài đánh giá, tất cả trong năm theo giờ Sài Gòn"
+              "Bình chọn của ít nhất 10 giáo viên, phiếu lên nhiều hơn phiếu xuống, và ít nhất 3 bài đánh giá, tất cả trong năm 2027 theo giờ Sài Gòn"
             ],
             [
               "Hạng mục",
@@ -205,8 +205,8 @@
         {
           "type": "callout",
           "tone": "warning",
-          "title": "Chưa có trường nào thắng",
-          "text": "Tính đến 24/11/2026, mọi trường trong danh bạ đều hiện 'No votes yet', nên chưa trường nào có đủ 10 lượt bình chọn và chưa trường nào đạt chuẩn. Kết quả chỉ được ghi nhận khi năm khép lại, nên trước tháng 1/2027 không thể có trường nào là 'Teachers' Choice 2026'. Nơi nào tự quảng cáo như vậy trước thời điểm đó là không đúng."
+          "title": "Chưa có trường nào thắng giải 2027",
+          "text": "Bình chọn 2027 mới mở, và ngày 1/1/2027 [trang giải 2027](/schools/awards/2027) chưa nêu nơi nào đạt chuẩn. Cùng ngày, [trang kết quả 2026](/schools/awards/2026) ghi phiếu đang được kiểm và cũng chưa nêu nơi nào."
         },
         {
           "type": "h3",
@@ -293,7 +293,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "ILA Vietnam, VUS The English Center và Apollo English đều có trong nhóm trung tâm ngoại ngữ của [danh bạ](/schools), và người từng làm ở đó có thể bình chọn, đánh giá ngay trên trang của từng nơi. Tính đến 24/11/2026, cả ba, giống mọi trường khác, đều hiện 'No votes yet'."
+          "text": "ILA Vietnam, VUS The English Center và Apollo English đều có trong nhóm trung tâm ngoại ngữ của [danh bạ](/schools), và người từng làm ở đó có thể bình chọn, đánh giá ngay trên trang của từng nơi. Tính đến 1/1/2027, cả ba, giống mọi trường khác, đều hiện 'No votes yet'."
         },
         {
           "type": "p",
@@ -320,27 +320,27 @@
   "faqs": [
     {
       "q": "Trường nào ở TP.HCM tốt để giáo viên làm việc?",
-      "a": "Hiện chưa có danh sách do giáo viên bình chọn về trường tốt để làm việc ở TP.HCM. Tính đến 24/11/2026, chưa nơi nào trong 172 nơi tuyển dụng của danh bạ trường eno.vn đạt Teachers' Choice 2026, và trường nào cũng chưa có lượt bình chọn. Trước khi có kết quả vào tháng 1/2027, hãy tự kiểm tra trường có trả lương đúng hạn, cho đủ giờ đã hứa, có hợp đồng bằng văn bản, làm giấy phép lao động và hỗ trợ giáo viên hay không."
+      "a": "Hiện chưa có danh sách do giáo viên bình chọn về trường tốt để làm việc ở TP.HCM. Tính đến 1/1/2027, chưa nơi nào trong 172 nơi tuyển dụng của danh bạ trường eno.vn được ghi nhận đạt Teachers' Choice 2026, và trường nào cũng chưa có lượt bình chọn. Bình chọn 2027 mở đến hết ngày 31/12/2027. Hiện giờ, hãy tự kiểm tra trường có trả lương đúng hạn, cho đủ giờ đã hứa, có hợp đồng bằng văn bản, làm giấy phép lao động và hỗ trợ giáo viên hay không."
     },
     {
       "q": "Đánh giá trường quốc tế ở TP.HCM từ giáo viên xem ở đâu?",
-      "a": "Danh bạ trường của eno.vn có 36 trường quốc tế ở TP.HCM, nơi người từng làm hoặc từng phỏng vấn có thể bình chọn và người từng làm có thể viết đánh giá. Tính đến 24/11/2026, mọi trường trong danh bạ đều chưa có lượt bình chọn, nên chưa có đánh giá nào để tham khảo. Danh bạ chấm trường dưới góc nhìn người đi làm; phụ huynh tìm học phí và chương trình nên xem bài trường quốc tế TP.HCM của eno.vn."
+      "a": "Danh bạ trường của eno.vn có 36 trường quốc tế ở TP.HCM, nơi người từng làm hoặc từng phỏng vấn có thể bình chọn và người từng làm có thể viết đánh giá. Tính đến 1/1/2027, mọi trường trong danh bạ đều chưa có lượt bình chọn, nên chưa có đánh giá nào để tham khảo. Danh bạ chấm trường dưới góc nhìn người đi làm; phụ huynh tìm học phí và chương trình nên xem bài trường quốc tế TP.HCM của eno.vn."
     },
     {
       "q": "VUS, ILA có review từ giáo viên không?",
-      "a": "VUS The English Center và ILA Vietnam đều có trong nhóm trung tâm ngoại ngữ của danh bạ trường eno.vn ở TP.HCM. Người từng làm ở đó có thể viết đánh giá, và người kiểm duyệt đọc từng bài trước khi đăng. Tính đến 24/11/2026, cả VUS và ILA, giống mọi trường trong danh bạ, đều chưa có lượt bình chọn, nên hãy xem lại trang của từng trung tâm trước khi dựa vào đó."
+      "a": "VUS The English Center và ILA Vietnam đều có trong nhóm trung tâm ngoại ngữ của danh bạ trường eno.vn ở TP.HCM. Người từng làm ở đó có thể viết đánh giá, và người kiểm duyệt đọc từng bài trước khi đăng. Tính đến 1/1/2027, cả VUS và ILA, giống mọi trường trong danh bạ, đều chưa có lượt bình chọn, nên hãy xem lại trang của từng trung tâm trước khi dựa vào đó."
     },
     {
-      "q": "Ai được bình chọn Teachers' Choice 2026?",
-      "a": "Theo trang danh bạ trường của eno.vn, ai đã đăng nhập eno.vn đều có thể bình chọn Teachers' Choice 2026 cho trường ở TP.HCM mà mình từng làm hoặc từng phỏng vấn, mỗi tài khoản một phiếu lên hoặc xuống cho mỗi trường. Tài khoản doanh nghiệp không được bình chọn, và tài khoản của chính trường không được tự bình chọn hay tự đánh giá trường mình."
+      "q": "Ai được bình chọn Teachers' Choice 2027?",
+      "a": "Theo trang danh bạ trường của eno.vn, ai đã đăng nhập eno.vn đều có thể bình chọn Teachers' Choice 2027 cho trường ở TP.HCM mà mình từng làm hoặc từng phỏng vấn, mỗi tài khoản một phiếu lên hoặc xuống cho mỗi trường. Tài khoản doanh nghiệp không được bình chọn, và tài khoản của chính trường không được tự bình chọn hay tự đánh giá trường mình."
     },
     {
-      "q": "Khi nào có kết quả Teachers' Choice 2026?",
-      "a": "Teachers' Choice 2026 chỉ tính phiếu bầu và bài đánh giá trong năm 2026 theo giờ Sài Gòn, nên hạn cuối là hết ngày 31/12/2026. Theo danh bạ trường của eno.vn, kết quả được ghi nhận khi năm khép lại và không thay đổi về sau, tức vào tháng 1/2027. Tính đến 24/11/2026, mọi trường trong danh bạ đều chưa có lượt bình chọn, nên chưa trường nào đạt chuẩn ở hạng mục nào."
+      "q": "Khi nào có kết quả Teachers' Choice 2027?",
+      "a": "Teachers' Choice 2027 chỉ tính phiếu bầu và bài đánh giá trong năm 2027 theo giờ Sài Gòn, nên hạn cuối là hết ngày 31/12/2027, và eno.vn cho biết kết quả có đầu tháng 1/2028. Bình chọn năm 2026 đã đóng hết ngày 31/12/2026. Ngày 1/1/2027, phiếu đó đang được kiểm và chưa trường nào được ghi nhận đạt chuẩn ở hạng mục nào."
     },
     {
-      "q": "Trường cần bao nhiêu lượt bình chọn để đạt Teachers' Choice 2026?",
-      "a": "Một trường đạt Teachers' Choice 2026 khi có bình chọn của ít nhất 10 giáo viên, số phiếu khuyên nên làm nhiều hơn số phiếu không khuyên, và có ít nhất 3 bài đánh giá, tất cả trong năm 2026 theo giờ Sài Gòn. Các trường đạt chuẩn được xếp hạng trong loại hình của mình theo cận dưới của khoảng tin cậy 95% về tỉ lệ phiếu lên, cùng điểm số eno.vn dùng cho thứ tự Top rated."
+      "q": "Trường cần bao nhiêu lượt bình chọn để đạt Teachers' Choice 2027?",
+      "a": "Một trường đạt Teachers' Choice 2027 khi có bình chọn của ít nhất 10 giáo viên, số phiếu khuyên nên làm nhiều hơn số phiếu không khuyên, và có ít nhất 3 bài đánh giá, tất cả trong năm 2027 theo giờ Sài Gòn. Các trường đạt chuẩn được xếp hạng trong loại hình của mình theo cận dưới của khoảng tin cậy 95% về tỉ lệ phiếu lên, cùng điểm số eno.vn dùng cho thứ tự Top rated."
     },
     {
       "q": "Trường có xóa được đánh giá xấu trên eno.vn không?",
@@ -376,6 +376,16 @@
       "title": "Decree No. 393/2026/ND-CP on foreign workers working in Vietnam issued",
       "publisher": "LuatVietnam",
       "url": "https://luatvietnam.vn/legal-updates/decree-no-393-2026-nd-cp-on-foreign-workers-working-in-vietnam-issued-892-114284-article.html"
+    },
+    {
+      "title": "Teachers' Choice 2026",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/schools/awards/2026"
+    },
+    {
+      "title": "Teachers' Choice 2027",
+      "publisher": "eno.vn",
+      "url": "https://eno.vn/schools/awards/2027"
     }
   ],
   "related": [
@@ -386,7 +396,7 @@
     "vietnam-work-permit-for-english-teachers",
     "finding-a-teaching-job-in-vietnam"
   ],
-  "lastChecked": "2026-11-24",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "90ad6660d7381621372c6423f311aa545005942d9d03a58829a66f40aebfee07",

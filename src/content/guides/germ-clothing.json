@@ -1,13 +1,13 @@
 {
   "slug": "germ-clothing",
   "title": "Germ Clothing for Sale: Where to Look and What to Check",
-  "description": "Which Germ you mean, where Germe, GERMs and band merch are sold, what the official shops listed in November 2026, and how to check a resale listing first.",
+  "description": "Which Germ you mean, where Germe, GERMs and band merch are sold, what the official shops listed in January 2027, and how to check a resale listing first.",
   "h1": "Germ clothing for sale: which label you mean, where it is sold and how to check a listing",
   "eyebrow": "Buying secondhand",
-  "intro": "Germ clothing can mean any of four unrelated names, and for shoppers in Vietnam it usually means Germe, a Hanoi women's label that offered 7-day exchanges on its own site as of November 2026. Find out which label a listing means, check it against the official shop, and pay only at handover.",
+  "intro": "Germ clothing can mean any of four unrelated names, and for shoppers in Vietnam it usually means Germe, a Hanoi women's label that offered 7-day exchanges on its own site as of January 2027. Find out which label a listing means, check it against the official shop, and pay only at handover.",
   "keyPoints": [
     "**Germe** is a Vietnamese women's label. Its site lists three shops, at 188 Bà Triệu, 73 Tràng Thi and 237 Cầu Giấy in Hanoi, open 08:30–21:30 every day as of November 2026.",
-    "According to Germe's site, as of November 2026, tops cost about {{vnd:350000-579000}} and jackets and coats about {{vnd:589000-799000}}. Use these prices to judge a resale price.",
+    "According to Germe's site, as of January 2027, tops cost about {{vnd:290000-619000}} and jackets, coats and capes about {{vnd:299000-1350000}}. Use these prices to judge a resale price.",
     "Germe offers **exchanges within 7 days** on its own orders; its site says nothing about refunds. A private resale is a deal between you and the seller only.",
     "**GERMs** is a Japanese-language label selling \"urban art wear\". Every item in its shop was marked sold out when we checked on 29 November 2026.",
     "Merch for the bands **Germs** and **Germ** on Merchbar was only records and CDs on 29 November 2026, all on a waitlist. Second-hand shirts are the only option.",
@@ -84,7 +84,7 @@
         },
         {
           "type": "table",
-          "caption": "Germe prices on germe.com.vn, as listed on 29 November 2026",
+          "caption": "Germe prices on germe.com.vn, on the product pages we read on 1 January 2027",
           "headers": [
             "Category",
             "Price range on the official site"
@@ -92,23 +92,23 @@
           "rows": [
             [
               "Shirts and tops",
-              "{{vnd:350000-579000}}"
+              "{{vnd:290000-619000}}"
             ],
             [
               "Jackets and coats",
-              "{{vnd:589000-799000}}"
+              "{{vnd:299000-1350000}}"
             ],
             [
               "Skirts",
-              "{{vnd:399000-459000}} (one skirt on sale at {{vnd:307300}}, down from {{vnd:439000}})"
+              "{{vnd:389000-479000}} (one skirt on sale at {{vnd:340000}}, down from {{vnd:425000}})"
             ],
             [
               "Dresses",
-              "{{vnd:799000}} (the example listed)"
+              "{{vnd:499000-829000}}"
             ],
             [
               "Trousers and shorts",
-              "{{vnd:419000-499000}}"
+              "{{vnd:439000}} (the shorts listed)"
             ]
           ]
         },
@@ -126,7 +126,7 @@
         },
         {
           "type": "p",
-          "text": "As of November 2026, Germe's site named these collections: **EVEIL** (autumn/winter), **PETALIA**, **SORRELE** and a daily-wear line. If a seller names one, find the same piece on the official site. Then compare the cut, colour and details with the seller's photos."
+          "text": "As of January 2027, Germe's site named these collections: **NUMIA** (Christmas), **EVEIL** (autumn/winter), **PETALIA** and **SORRELE**. If a seller names one, find the same piece on the official site. Then compare the cut, colour and details with the seller's photos."
         }
       ]
     },
@@ -259,7 +259,7 @@
     },
     {
       "q": "How much does Germe clothing cost?",
-      "a": "Germe's own website, as of November 2026, prices tops at the low end of its range and dresses and coats at the top. The guide's price table gives each category's range from the official site. Use those official prices as a ceiling when judging a secondhand Germe listing: a used piece should sell below the price of the same item new."
+      "a": "Germe's own website, as of January 2027, prices tops at the low end of its range and coats and capes at the top. The guide's price table gives each category's range from the official site. Use those official prices as a ceiling when judging a secondhand Germe listing: a used piece should sell below the price of the same item new."
     },
     {
       "q": "Is the GERMs online shop still selling clothes?",
@@ -302,7 +302,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "a90e98ef5f1933b440914a3b94574b30e01298c93d84b5bdcbd9ee336d26b515",

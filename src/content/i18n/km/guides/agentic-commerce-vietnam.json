@@ -1,5 +1,5 @@
 {
- "source": "b60e6fdc5f4fe29d",
+ "source": "b6a99c9498ee6eaf",
  "strings": {
   "Agentic commerce in Vietnam: what works for a small shop": "ពាណិជ្ជកម្មភ្នាក់ងារ AI នៅវៀតណាម៖ អ្វីដែលហាងតូចអាចប្រើបាន",
   "What agentic commerce means for a small shop in Vietnam, what AI assistants can and cannot do here in December 2026, and a checklist for one afternoon.": "ពាណិជ្ជកម្មភ្នាក់ងារ AI សម្រាប់ហាងតូចនៅវៀតណាម៖ អ្វីដែលជំនួយការ AI ធ្វើបាន និងមិនបាននៅខែធ្នូ 2026 និងបញ្ជីត្រួតពិនិត្យមួយរសៀល។",
@@ -84,7 +84,7 @@
   "For ChatGPT, the store must sell to US customers, according to [Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt)": "សម្រាប់ ChatGPT ហាងត្រូវលក់ដល់អតិថិជនអាមេរិក តាម [Shopify](https://help.shopify.com/en/manual/online-sales-channels/agentic-storefronts/chatgpt)",
   "Big marketplaces (for example Shopee, TikTok Shop)": "ទីផ្សារធំៗ (ឧទាហរណ៍ Shopee, TikTok Shop)",
   "Open a seller account, list products, follow platform rules": "បើកគណនីអ្នកលក់ ដាក់ទំនិញលក់ និងអនុវត្តតាមច្បាប់របស់វេទិកា",
-  "Fees per order, set by category; Shopee changed fixed and transaction fees and TikTok Shop changed commission from 9 May 2026, according to [Sapo](https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026)": "ថ្លៃសេវាក្នុងមួយការបញ្ជាទិញ កំណត់តាមប្រភេទ។ Shopee បានផ្លាស់ប្តូរថ្លៃថេរ និងថ្លៃប្រតិបត្តិការ ហើយ TikTok Shop បានផ្លាស់ប្តូរកម្រៃជើងសារចាប់ពី 9 ឧសភា 2026 តាម [Sapo](https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026)",
+  "Fees per order, set by category; Shopee changed fixed and transaction fees and TikTok Shop changed commission from 9 May 2026, according to [Sapo](https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026). From 1 January 2027, VAT on Shopee's seller fees is 10% again, up from 8%, so fees that include VAT rise slightly, according to [TukiGroup](https://tukigroup.vn/muc-thue-suat-thue-gtgt-ap-dung-tren-cac-loai-phi-cua-shopee-tu-ngay-01-01-2027/)": "ថ្លៃសេវាក្នុងមួយការបញ្ជាទិញ កំណត់តាមប្រភេទ។ Shopee បានផ្លាស់ប្តូរថ្លៃថេរ និងថ្លៃប្រតិបត្តិការ ហើយ TikTok Shop បានផ្លាស់ប្តូរកម្រៃជើងសារចាប់ពី 9 ឧសភា 2026 តាម [Sapo](https://www.sapo.vn/blog/cap-nhat-phi-san-tmdt-thang-5-2026)។ ចាប់ពីថ្ងៃទី 1 មករា 2027 អាករលើតម្លៃបន្ថែម (VAT) លើថ្លៃសេវាអ្នកលក់របស់ Shopee គឺ 10% ម្តងទៀត ដោយកើនពី 8% ដូច្នេះថ្លៃសេវាដែលរួមបញ្ចូល VAT កើនឡើងបន្តិច តាម [TukiGroup](https://tukigroup.vn/muc-thue-suat-thue-gtgt-ap-dung-tren-cac-loai-phi-cua-shopee-tu-ngay-01-01-2027/)",
   "Shops whose buyers already shop on these platforms": "ហាងដែលអ្នកទិញរបស់ខ្លួនទិញទំនិញលើវេទិកាទាំងនេះរួចហើយ",
   "Fee tables change; check the platform's seller centre before you set prices": "តារាងថ្លៃសេវាផ្លាស់ប្តូរ សូមពិនិត្យមជ្ឈមណ្ឌលអ្នកលក់របស់វេទិកា មុនពេលកំណត់តម្លៃ",
   "eno for business ([/ucp](/ucp)), eno.vn's own service": "eno for business ([/ucp](/ucp)) ជាសេវារបស់ eno.vn ផ្ទាល់",

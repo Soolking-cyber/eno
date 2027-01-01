@@ -11,7 +11,7 @@
     "Theo [trang học phí của ISHCMC](https://www.ishcmc.com/admission/tuition-fees), đọc ngày 11/12/2026, học phí lớp 1-12 đã gồm phí phát triển {{vnd:67500000}} một năm. Học sinh mới lớp 1-12 vẫn đóng phí nhập học {{vnd:50000000}}.",
     "Theo Nghị định 86/2018/NĐ-CP, học sinh Việt Nam học chương trình nước ngoài tại trường có vốn đầu tư nước ngoài phải ít hơn 50% tổng số học sinh.",
     "Nghị định 360/2026/NĐ-CP yêu cầu trường thành lập trước 17/9/2026 phải đổi tên trong 12 tháng nếu chữ \"quốc tế\" trong tên có thể gây hiểu nhầm. Vì vậy, tên trường không cho biết trường thuộc loại hình nào.",
-    "Đợt bình chọn Teachers' Choice năm 2026 của giáo viên trên [danh bạ trường học của eno.vn](/schools) đóng ngày 31/12/2026 và hiện chưa có kết quả."
+    "Đợt bình chọn Teachers' Choice năm 2026 của giáo viên trên [danh bạ trường học của eno.vn](/schools) đã đóng ngày 31/12/2026, và đến ngày 1/1/2027 chưa công bố kết quả."
   ],
   "sections": [
     {
@@ -116,7 +116,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Ở 5 trường đăng biểu phí 2026-2027 thẳng trên web, học phí năm thấp nhất là {{vnd:196350000}} (Pre-Nursery, Nursery học nửa ngày ở ABCIS). Mức cao nhất là {{vnd:1055300000}} (lớp 11-12 ở ISHCMC). Mọi số liệu dưới đây lấy từ trang học phí của chính trường, đọc ngày 11/12/2026."
+          "text": "Ở 5 trường đăng biểu phí 2026-2027 thẳng trên web, học phí năm thấp nhất là {{vnd:196350000}} (Pre-Nursery, Nursery học nửa ngày ở ABCIS). Mức cao nhất là {{vnd:1055300000}} (lớp 11-12 ở ISHCMC). Mọi số liệu dưới đây lấy từ trang học phí của chính trường, đọc ngày 11/12/2026. Ngày 1/1/2027, eno.vn xem lại trang của ISHCMC, TAS, ABCIS và BVIS: số học phí 2026-2027 không đổi và chưa có học phí 2027-2028, còn trang của [Trường Quốc tế Canada (CIS)](https://cis.edu.vn/vi/tuyen-sinh/hoc-phi) đã đăng biểu phí 2027-2028."
         },
         {
           "type": "table",
@@ -150,7 +150,7 @@
               "[ABCIS](https://www.theabcis.com/admission/school-fees/)",
               "{{vnd:196350000}} (Pre-Nursery, Nursery học nửa ngày)",
               "{{vnd:837930000}} (Year 12-13)",
-              "Học phí năm là mức đóng một lần, trước hoặc đúng ngày 1/8/2026, rẻ hơn khoảng 10% so với đóng 3 đợt. Phí đăng ký {{vnd:14500000-38400000}}, không hoàn. Thi IGCSE {{vnd:4800000}} một môn."
+              "Học phí năm là mức đóng một lần, trước hoặc đúng ngày 1/8/2026, rẻ hơn khoảng 10% so với đóng 3 đợt. Hạn này đã qua, nên hãy hỏi trường mức phí cho học sinh nhập học lúc này. Phí đăng ký {{vnd:14500000-38400000}}, không hoàn. Thi IGCSE {{vnd:4800000}} một môn."
             ],
             [
               "[BVIS](https://www.nordangliaeducation.com/vi/bvis-hcmc/admissions/tuition-fees)",
@@ -378,7 +378,7 @@
           "items": [
             "**Kiểm định và thanh tra**: CIS, WASC, NEASC, IB và thanh tra BSO đánh giá trường theo bộ tiêu chuẩn đã công bố. Ví dụ, ABCIS có báo cáo thanh tra BSO năm 2024 trên trang của trường. Hãy xin bản báo cáo đầy đủ, đừng chỉ đọc phần trích dẫn trên trang chủ.",
             "**Giáo viên từng làm ở trường**: [danh bạ trường học của eno.vn](/schools) liệt kê các trường quốc tế, trường song ngữ và trung tâm ngoại ngữ ở TP.HCM. Giáo viên từng làm việc hoặc phỏng vấn ở trường nào thì có thể bình chọn và viết nhận xét cho trường đó. Mỗi nhận xét được kiểm duyệt trước khi đăng. Phần lớn trường hiện còn ít hoặc chưa có nhận xét nào.",
-            "**Bảng xếp hạng Teachers' Choice trên eno.vn**: đợt bình chọn năm 2026 của giáo viên đóng ngày 31/12/2026 và hiện chưa có kết quả.",
+            "**Bảng xếp hạng Teachers' Choice trên eno.vn**: đợt bình chọn năm 2026 của giáo viên đã đóng ngày 31/12/2026, và ngày 1/1/2027 phiếu vẫn đang được kiểm ([trang năm 2026](/schools/awards/2026)).",
             "**Tham quan trường**: dự một buổi học, hỏi sĩ số lớp, tỷ lệ giáo viên nghỉ việc mỗi năm và cách trường hỗ trợ tiếng Anh (EAL) cho học sinh mới."
           ]
         },
@@ -498,7 +498,7 @@
     },
     {
       "q": "Trường quốc tế tốt nhất TP.HCM là trường nào?",
-      "a": "Không có bảng xếp hạng chính thức nào cho trường quốc tế ở TP.HCM. Trường phù hợp tùy vào hệ chương trình con cần (IB, Anh hay Mỹ), khu vực gia đình sống và ngân sách. Trên danh bạ trường học của eno.vn, đợt bình chọn Teachers' Choice năm 2026 dành cho giáo viên đóng ngày 31/12/2026 và hiện chưa có kết quả. Hãy so sánh kiểm định và học phí, rồi tham quan trường trước khi quyết định."
+      "a": "Không có bảng xếp hạng chính thức nào cho trường quốc tế ở TP.HCM. Trường phù hợp tùy vào hệ chương trình con cần (IB, Anh hay Mỹ), khu vực gia đình sống và ngân sách. Trên danh bạ trường học của eno.vn, đợt bình chọn Teachers' Choice năm 2026 dành cho giáo viên đã đóng ngày 31/12/2026, và đến ngày 1/1/2027 chưa công bố kết quả. Hãy so sánh kiểm định và học phí, rồi tham quan trường trước khi quyết định."
     },
     {
       "q": "Trường mầm non quốc tế ở TP.HCM nhận trẻ từ mấy tuổi?",
@@ -628,7 +628,7 @@
     "international-school-jobs-in-vietnam",
     "healthcare-and-health-insurance-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-11",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "735290450ef505d9271e21aedb55a25c0d0aed654ebe4fd859f1403c9bc140e5",

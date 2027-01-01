@@ -6,8 +6,8 @@
   "eyebrow": "Phones and laptops",
   "intro": "CellphoneS is a Vietnamese electronics chain with 184 stores, according to its own store page in December 2026, selling phones, laptops, tablets, audio and home electronics. New phones and laptops with a manufacturer's hardware fault can be exchanged within 30 days. Changing your mind costs 20% of the price in that period. Stores in Ho Chi Minh City, Hanoi and Da Nang list opening hours of 8:00 to 22:00 every day.",
   "keyPoints": [
-    "The iPhone 18 Pro Max 256GB is {{vnd:41290000}} in black. Silver appears at both {{vnd:41290000}} in the page text and {{vnd:41490000}} in the colour picker, and the other two colours are {{vnd:41490000}}, according to [CellphoneS](https://cellphones.com.vn/iphone-18-pro-max.html), as of 26 December 2026.",
-    "The lowest MacBook Air M5 price we read was {{vnd:34290000}}, for the 13-inch with 16GB, 512GB and a 70W charger, according to [CellphoneS](https://cellphones.com.vn/laptop/mac/macbook-air/m5.html), as of 26 December 2026.",
+    "The iPhone 18 Pro Max 256GB was {{vnd:40590000}} in all four colours, according to [CellphoneS](https://cellphones.com.vn/iphone-18-pro-max.html), as of 1 January 2027.",
+    "The lowest MacBook Air M5 price we read was {{vnd:34890000}}, for a 13-inch version with 16GB and 512GB whose name does not include a charger, according to [CellphoneS](https://cellphones.com.vn/laptop/mac/macbook-air/m5.html), as of 1 January 2027.",
     "Returning a phone or laptop in the first 30 days costs 20% of its current price, or of what you paid if that was lower, according to the [CellphoneS warranty policy](https://cellphones.com.vn/chinh-sach-bao-hanh), read in December 2026.",
     "Check an Apple device for scratches, dust and dead pixels before you leave the counter. Cosmetic faults reported later fall outside the 30-day exchange, under the [CellphoneS Apple unboxing policy](https://cellphones.com.vn/chinh-sach-khui-hop-apple).",
     "For an order above {{vnd:30000000}}, you must transfer the full price, or at least the part above that figure, according to the [CellphoneS delivery policy](https://cellphones.com.vn/chinh-sach-giao-hang), read in December 2026."
@@ -41,11 +41,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The new phones we checked ran from {{vnd:7290000}} for a Samsung Galaxy A17 5G to {{vnd:77690000}} for an iPhone 18 Pro Max 2TB. These are the prices on CellphoneS's own product pages, read on 26 December 2026. CellphoneS sets them and can change them."
+          "text": "The new phones we checked ran from {{vnd:7590000}} for a Samsung Galaxy A17 5G to {{vnd:77690000}} for an iPhone 18 Pro Max 2TB. These are the prices on CellphoneS's own product pages, read on 1 January 2027. CellphoneS sets them and can change them."
         },
         {
           "type": "table",
-          "caption": "New phones on CellphoneS's own product pages, lowest price shown in the colour picker, read on 26 December 2026",
+          "caption": "New phones on CellphoneS's own product pages, lowest price shown in the colour picker, read on 1 January 2027",
           "headers": [
             "Phone",
             "Storage",
@@ -55,37 +55,37 @@
             [
               "[Samsung Galaxy A17 5G](https://cellphones.com.vn/dien-thoai-samsung-galaxy-a17-5g.html)",
               "128GB",
-              "{{vnd:7290000}}"
+              "{{vnd:7590000}}"
             ],
             [
               "[Samsung Galaxy S26 5G](https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26.html)",
               "256GB",
-              "{{vnd:22490000}}"
+              "{{vnd:23490000}}"
             ],
             [
               "[Samsung Galaxy S26 Plus 5G](https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-plus.html)",
               "256GB",
-              "{{vnd:23590000}} (blue only; other colours show no price)"
+              "{{vnd:23590000}} (blue and white only; other colours show no price)"
             ],
             [
               "[Samsung Galaxy S26 Ultra 5G](https://cellphones.com.vn/dien-thoai-samsung-galaxy-s26-ultra.html)",
               "256GB",
-              "{{vnd:32490000}} (the page text says {{vnd:31490000}})"
+              "{{vnd:33490000}} (the page text says {{vnd:31490000}})"
             ],
             [
               "[Samsung Galaxy Z Fold8 5G](https://cellphones.com.vn/dien-thoai-samsung-galaxy-z-fold-8.html)",
               "256GB",
-              "{{vnd:38990000}}"
+              "{{vnd:41770000}}"
             ],
             [
               "[iPhone 18 Pro](https://cellphones.com.vn/iphone-18-pro.html)",
               "256GB",
-              "{{vnd:38690000}}"
+              "{{vnd:37590000}}"
             ],
             [
               "[iPhone 18 Pro Max](https://cellphones.com.vn/iphone-18-pro-max.html)",
               "256GB",
-              "{{vnd:41290000}}"
+              "{{vnd:40590000}}"
             ]
           ]
         },
@@ -101,15 +101,15 @@
       "blocks": [
         {
           "type": "p",
-          "text": "It starts at {{vnd:41290000}} for 256GB. At that size the price tables of the three chains below are within {{vnd:200000}} of each other. At 1TB the gap is much wider."
+          "text": "It starts at {{vnd:40590000}} for 256GB. On 1 January 2027, CellphoneS, the top of FPT Shop's page and Thế Giới Di Động's [iPhone list](https://www.thegioididong.com/dtdd-iphone) all showed that figure. Apple Vietnam's prices in the table below are about 1.85% higher than on 26 December 2026; VAT went back to 10% on 1 January 2027, [Dân Trí reports](https://dantri.com.vn/kinh-doanh/bo-tai-chinh-chi-dao-trien-khai-muc-thue-vat-10-tu-dau-nam-2027-20261226123803597.htm)."
         },
         {
           "type": "p",
-          "text": "There is one catch at FPT Shop. The top of its page shows {{vnd:39990000}} for the 256GB phone in burgundy, and its trade-in section gives the same figure as the trade-in price. Ask FPT Shop which price applies without a trade-in."
+          "text": "There is one catch at FPT Shop. The top of its page showed {{vnd:40590000}} for the 256GB phone in burgundy, while its price table further down gave {{vnd:39990000}}. Ask FPT Shop which price applies."
         },
         {
           "type": "table",
-          "caption": "iPhone 18 Pro Max prices on each seller's own page, read on 26 December 2026",
+          "caption": "iPhone 18 Pro Max prices on each seller's own page, read on 1 January 2027; Thế Giới Di Động's 512GB, 1TB and 2TB figures were read on 26 December 2026",
           "headers": [
             "Seller",
             "256GB",
@@ -120,31 +120,31 @@
           "rows": [
             [
               "[CellphoneS](https://cellphones.com.vn/iphone-18-pro-max.html)",
-              "{{vnd:41290000-41490000}}",
-              "{{vnd:47990000}}",
+              "{{vnd:40590000}}",
+              "{{vnd:46990000}}",
               "{{vnd:58190000-58790000}}",
               "{{vnd:77690000-78290000}}"
             ],
             [
               "[FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-18-pro-max)",
-              "{{vnd:41490000}} in its price table; {{vnd:39990000}} at the top of the page",
-              "{{vnd:47990000}}",
-              "{{vnd:58790000}}",
-              "{{vnd:77990000}}"
+              "{{vnd:40590000}} at the top of the page; {{vnd:39990000}} in its price table",
+              "{{vnd:46490000}}",
+              "{{vnd:58490000}}",
+              "{{vnd:76990000}}"
             ],
             [
               "[Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-18-pro-max)",
-              "{{vnd:41490000}}",
+              "{{vnd:40590000}}",
               "{{vnd:47990000}}",
               "{{vnd:60490000}}",
               "{{vnd:77990000}}"
             ],
             [
               "[Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-18-pro)",
-              "{{vnd:41999000}}",
-              "{{vnd:48499000}}",
-              "{{vnd:61499000}}",
-              "{{vnd:80999000}}"
+              "{{vnd:42777000}}",
+              "{{vnd:49397000}}",
+              "{{vnd:62637000}}",
+              "{{vnd:82497000}}"
             ]
           ]
         },
@@ -154,11 +154,11 @@
         },
         {
           "type": "p",
-          "text": "CellphoneS prices some colours separately. Black is the lower price at 256GB, 1TB and 2TB. All four colours cost the same at 512GB."
+          "text": "CellphoneS prices some colours separately. Black is the lower price at 1TB and 2TB. All four colours cost the same at 256GB and 512GB."
         },
         {
           "type": "p",
-          "text": "The 256GB price for silver is not consistent on the [CellphoneS page](https://cellphones.com.vn/iphone-18-pro-max.html). On 26 December 2026 a line in the text gave {{vnd:41290000}}, while the colour picker showed {{vnd:41490000}}. Confirm the silver price before you order."
+          "text": "The text on the [CellphoneS page](https://cellphones.com.vn/iphone-18-pro-max.html) gave a different 256GB figure: a line dated 30 December 2026 said {{vnd:39990000}}, while the price table showed {{vnd:40590000}}. Confirm the price before you order."
         },
         {
           "type": "h3",
@@ -180,11 +180,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "The 13-inch starts at {{vnd:34290000}} and the 15-inch at {{vnd:40390000}}, according to [CellphoneS](https://cellphones.com.vn/laptop/mac/macbook-air/m5.html), as of 26 December 2026."
+          "text": "The 13-inch starts at {{vnd:34890000}} and the 15-inch at {{vnd:41190000}}, according to [CellphoneS](https://cellphones.com.vn/laptop/mac/macbook-air/m5.html), as of 1 January 2027."
         },
         {
           "type": "table",
-          "caption": "Selected new MacBook Air M5 models at [CellphoneS](https://cellphones.com.vn/laptop/mac/macbook-air/m5.html), read on 26 December 2026",
+          "caption": "Selected new MacBook Air M5 models at [CellphoneS](https://cellphones.com.vn/laptop/mac/macbook-air/m5.html), read on 1 January 2027",
           "headers": [
             "Model",
             "Memory and storage",
@@ -193,40 +193,40 @@
           ],
           "rows": [
             [
-              "13-inch, 8-core GPU, 70W charger",
+              "13-inch, 8-core GPU",
               "16GB, 512GB",
-              "{{vnd:34290000}}",
-              "{{vnd:36590000}}"
+              "{{vnd:34890000}}",
+              "{{vnd:36690000}}"
             ],
             [
               "13-inch, 10-core GPU, 70W charger",
               "24GB, 512GB",
-              "{{vnd:39990000}}",
-              "{{vnd:41490000}}"
+              "{{vnd:40790000}}",
+              "{{vnd:42290000}}"
             ],
             [
               "13-inch, 10-core GPU, 70W charger",
               "16GB, 1TB",
-              "{{vnd:40890000}}",
-              "{{vnd:44250000}}"
+              "{{vnd:42790000}}",
+              "{{vnd:45090000}}"
             ],
             [
               "15-inch, 10-core GPU",
               "16GB, 512GB",
-              "{{vnd:40390000}}",
-              "{{vnd:41990000}}"
+              "{{vnd:41190000}}",
+              "{{vnd:42790000}}"
             ],
             [
               "15-inch, 10-core GPU",
               "24GB, 1TB",
-              "{{vnd:51990000}}",
-              "{{vnd:55750000}}"
+              "{{vnd:54990000}}",
+              "{{vnd:56790000}}"
             ],
             [
               "15-inch, 10-core GPU, 70W charger",
               "32GB, 1TB",
-              "{{vnd:58990000}}",
-              "{{vnd:61250000}}"
+              "{{vnd:60190000}}",
+              "{{vnd:62390000}}"
             ]
           ]
         },
@@ -234,7 +234,7 @@
           "type": "callout",
           "tone": "tip",
           "title": "Compare the charger versions",
-          "text": "The same 13-inch 16GB, 512GB model appears twice. On 26 December 2026 the version named with a 70W charger was {{vnd:34290000}}, while the one without that label was {{vnd:34890000}}. Open both before you order."
+          "text": "The same 13-inch 16GB, 512GB model appears twice. On 1 January 2027 the version named with a 70W charger was {{vnd:35590000}}, while the one without that label was {{vnd:34890000}}. Open both before you order."
         },
         {
           "type": "p",
@@ -610,6 +610,16 @@
       "title": "Product warranty and return policy",
       "publisher": "Thế Giới Di Động",
       "url": "https://www.thegioididong.com/chinh-sach-bao-hanh-san-pham"
+    },
+    {
+      "title": "Bộ Tài chính chỉ đạo triển khai mức thuế VAT 10% từ đầu năm 2027",
+      "publisher": "Dân Trí",
+      "url": "https://dantri.com.vn/kinh-doanh/bo-tai-chinh-chi-dao-trien-khai-muc-thue-vat-10-tu-dau-nam-2027-20261226123803597.htm"
+    },
+    {
+      "title": "Điện thoại iPhone",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd-iphone"
     }
   ],
   "related": [
@@ -617,7 +627,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "23dac3ddf91a0757f0f17cbe94cf3a703cb8c89cb629b015a45f8b56cde14ce5",

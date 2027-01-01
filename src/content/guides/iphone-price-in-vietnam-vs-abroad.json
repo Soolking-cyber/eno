@@ -8,8 +8,8 @@
   "keyPoints": [
     "According to [The Mac Index](https://themacindex.com/vn/products/iphone-17), as read on 12 December 2026, Vietnam ranks **34th of 36 countries** for the iPhone 17 256GB and 34th of 39 for the iPhone 18 Pro 256GB. Japan is the cheapest for the iPhone 17.",
     "According to [The Mac Index](https://themacindex.com/vn/products/iphone-18-pro), as read on 12 December 2026, the US price of an iPhone 18 Pro 256GB is about 13% below Vietnam's, even with about 8% sales tax added.",
-    "According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17), as of 13 December 2026, an iPhone 17 256GB costs {{vnd:28999000}}, with all taxes included. On 12 December 2026, [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-18-pro) listed the iPhone 18 Pro 256GB at {{vnd:38999000}}.",
-    "According to [Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-air), the iPhone Air 256GB cost {{vnd:22990000}} in Ho Chi Minh City on 11 December 2026. That is about a third below Apple's price. The chains take far less off the iPhone 17 and iPhone 18 Pro.",
+    "According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17), on 1 January 2027 an iPhone 17 256GB cost {{vnd:29536000}}, with all taxes included, and an [iPhone 18 Pro 256GB](https://www.apple.com/vn/shop/buy-iphone/iphone-18-pro) cost {{vnd:39722000}}.",
+    "According to [Thế Giới Di Động's product page](https://www.thegioididong.com/dtdd/iphone-air), the iPhone Air 256GB was {{vnd:23590000}} in Ho Chi Minh City on 1 January 2027; its [iPhone list page](https://www.thegioididong.com/dtdd-apple-iphone) showed {{vnd:22990000}}. That is about a third below Apple's price, but the product page marked it temporarily sold out there that day. The chains take far less off the iPhone 17 and iPhone 18 Pro.",
     "**VN/A** is the model code for iPhones sold for the Vietnamese market. These phones are repaired under warranty at Apple-authorised service centres in Vietnam. Apple may limit warranty service on an imported phone to the country where it was first sold.",
     "Foreign passport holders, overseas Vietnamese included, get back **85% of the VAT** they paid. The shop must issue a VAT refund invoice of at least {{vnd:2000000}}, dated no more than 60 days before you leave Vietnam."
   ],
@@ -166,11 +166,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Apple Vietnam charges one national price that includes all taxes, and delivery is free on all orders. The table shows prices on Apple's Vietnamese online store. According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17), as of 13 December 2026, the iPhone 17 costs {{vnd:28999000}} for 256GB and {{vnd:35499000}} for 512GB. According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-air), as of 13 December 2026, the iPhone Air costs {{vnd:34999000}} for 256GB, {{vnd:41499000}} for 512GB and {{vnd:54499000}} for 1TB. The iPhone 18 Pro and iPhone 18 Pro Max prices were read on [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-18-pro) on 12 December 2026."
+          "text": "Apple Vietnam charges one national price that includes all taxes, and delivery is free on all orders. The table shows prices on Apple's Vietnamese online store. According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-17), as of 1 January 2027, the iPhone 17 costs {{vnd:29536000}} for 256GB and {{vnd:36156000}} for 512GB. According to [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-air), as of 1 January 2027, the iPhone Air costs {{vnd:35648000}} for 256GB, {{vnd:42268000}} for 512GB and {{vnd:55508000}} for 1TB. The iPhone 18 Pro and iPhone 18 Pro Max prices were read on [Apple Vietnam](https://www.apple.com/vn/shop/buy-iphone/iphone-18-pro) on 1 January 2027. These prices are about 1.9% higher than the ones we read in December 2026, and VAT [went back from 8% to 10%](https://luatvietnam.vn/legal-updates/official-dispatch-21279-btc-cst-2-vat-cut-ends-on-january-1-2027-892-117902-article.html) on 1 January 2027. The Mac Index rankings above used the December prices."
         },
         {
           "type": "table",
-          "caption": "Apple Store online Vietnam prices, all taxes included: iPhone 17 and iPhone Air read on apple.com/vn on 13 December 2026, iPhone 18 Pro and iPhone 18 Pro Max on 12 December 2026",
+          "caption": "Apple Store online Vietnam prices, all taxes included, read on apple.com/vn on 1 January 2027",
           "headers": [
             "Model",
             "256GB",
@@ -181,31 +181,31 @@
           "rows": [
             [
               "iPhone 17",
-              "{{vnd:28999000}}",
-              "{{vnd:35499000}}",
+              "{{vnd:29536000}}",
+              "{{vnd:36156000}}",
               "Not offered",
               "Not offered"
             ],
             [
               "iPhone Air",
-              "{{vnd:34999000}}",
-              "{{vnd:41499000}}",
-              "{{vnd:54499000}}",
+              "{{vnd:35648000}}",
+              "{{vnd:42268000}}",
+              "{{vnd:55508000}}",
               "Not offered"
             ],
             [
               "iPhone 18 Pro",
-              "{{vnd:38999000}}",
-              "{{vnd:45499000}}",
-              "{{vnd:58499000}}",
-              "{{vnd:77999000}}"
+              "{{vnd:39722000}}",
+              "{{vnd:46342000}}",
+              "{{vnd:59582000}}",
+              "{{vnd:79442000}}"
             ],
             [
               "iPhone 18 Pro Max",
-              "{{vnd:41999000}}",
-              "{{vnd:48499000}}",
-              "{{vnd:61499000}}",
-              "{{vnd:80999000}}"
+              "{{vnd:42777000}}",
+              "{{vnd:49397000}}",
+              "{{vnd:62637000}}",
+              "{{vnd:82497000}}"
             ]
           ]
         },
@@ -221,11 +221,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Yes, but only slightly on most models. The iPhone Air is the exception, at about a third below Apple's price. The table shows prices read on each chain's own page in December 2026."
+          "text": "Yes, but only slightly on most models. The iPhone Air is the exception, at about a third below Apple's price. The table shows prices read on each chain's own page on 1 January 2027."
         },
         {
           "type": "table",
-          "caption": "256GB prices at Vietnamese chains compared with Apple Vietnam, read on each chain's page, 11–12 December 2026",
+          "caption": "256GB prices at Vietnamese chains compared with Apple Vietnam, read on each chain's page on 1 January 2027",
           "headers": [
             "Model",
             "Apple Vietnam",
@@ -235,27 +235,27 @@
           "rows": [
             [
               "iPhone 17",
-              "{{vnd:28999000}}",
-              "{{vnd:28490000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-17))",
+              "{{vnd:29536000}}",
+              "{{vnd:28990000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-17))",
               "About 2%"
             ],
             [
               "iPhone 18 Pro",
-              "{{vnd:38999000}}",
-              "{{vnd:38690000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-18-series), product card)",
-              "Under 1%"
+              "{{vnd:39722000}}",
+              "{{vnd:37590000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-18-series), product card)",
+              "About 5%"
             ],
             [
               "iPhone Air",
-              "{{vnd:34999000}}",
-              "{{vnd:22990000}} ([Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-air), Ho Chi Minh City price)",
+              "{{vnd:35648000}}",
+              "{{vnd:23590000}} ([Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-air), product page)",
               "About a third"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Chain prices move with each promotion. Thế Giới Di Động says its iPhone Air price applies after you pick the direct-discount offer. It also says the offer runs until 31 December and prices can differ between provinces. FPT Shop's iPhone 18 page showed a higher figure in its price table than on the product card, so check the price on the day. Even at these prices, an iPhone 17 or iPhone 18 Pro bought from a chain still costs more than the US price with tax, according to The Mac Index's figures above."
+          "text": "Chain prices move with each promotion. Thế Giới Di Động said its list was updated on 31 December 2026 and that prices can change with stock and promotions. [FPT Shop's iPhone 18 Pro page](https://fptshop.com.vn/dien-thoai/iphone-18-pro) showed different figures in different places, with one offer running to 3 January, so check the price on the day. Even at these prices, an iPhone 17 or iPhone 18 Pro bought from a chain still costs more than the US price with tax, according to The Mac Index's figures above."
         }
       ]
     },
@@ -477,7 +477,7 @@
     },
     {
       "q": "Which iPhone is cheapest at Vietnamese shops right now?",
-      "a": "The iPhone Air had the biggest discount at Vietnamese shops in December 2026. Thế Giới Di Động listed the iPhone Air 256GB in Ho Chi Minh City at about a third below Apple Vietnam's price on 11 December 2026, after its direct-discount offer. On the iPhone 17 and iPhone 18 Pro, FPT Shop took only about 2% and under 1% off Apple's price."
+      "a": "The iPhone Air had the biggest discount at Vietnamese shops on 1 January 2027. Thế Giới Di Động listed the iPhone Air 256GB at about a third below Apple Vietnam's price. On the same day, FPT Shop took about 2% off Apple's price for the iPhone 17 and about 5% off for the iPhone 18 Pro."
     },
     {
       "q": "Is it worth buying an iPhone in Vietnam to take home?",
@@ -536,6 +536,11 @@
       "url": "https://vietnamlawmagazine.vn/electronic-vat-refund-process-for-foreign-visitors-standardised-80117.html"
     },
     {
+      "title": "Official Dispatch 21279/BTC-CST: 2% VAT cut ends on January 1, 2027",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/legal-updates/official-dispatch-21279-btc-cst-2-vat-cut-ends-on-january-1-2027-892-117902-article.html"
+    },
+    {
       "title": "iPhone 17 prices by country",
       "publisher": "The Mac Index",
       "url": "https://themacindex.com/vn/products/iphone-17"
@@ -561,16 +566,26 @@
       "url": "https://fptshop.com.vn/dien-thoai/iphone-18-series"
     },
     {
-      "title": "Điện thoại iPhone Air",
+      "title": "iPhone 18 Pro",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/dien-thoai/iphone-18-pro"
+    },
+    {
+      "title": "Điện thoại iPhone",
       "publisher": "Thế Giới Di Động",
-      "url": "https://www.thegioididong.com/dtdd/iphone-air"
+      "url": "https://www.thegioididong.com/dtdd-apple-iphone"
     },
     {
       "title": "So sánh iPhone VN/A với iPhone LL/A: nên mua loại nào?",
       "publisher": "Điện Máy Xanh",
       "url": "https://www.dienmayxanh.com/kinh-nghiem-hay/so-sanh-iphone-vn-a-voi-iphone-ll-a-nen-mua-loai-1457009"
+    },
+    {
+      "title": "iPhone Air 256GB",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd/iphone-air"
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-13"
+  "lastChecked": "2027-01-01"
 }

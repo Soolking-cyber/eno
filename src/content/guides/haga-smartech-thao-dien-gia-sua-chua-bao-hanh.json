@@ -1,10 +1,10 @@
 {
   "slug": "haga-smartech-thao-dien-gia-sua-chua-bao-hanh",
   "title": "HAGA Smartech, TP. Hồ Chí Minh: giá, sửa chữa, bảo hành",
-  "description": "HAGA Smartech ở Thảo Điền bán và sửa những gì, giá laptop, iPhone và Apple Watch tháng 12 năm 2026, cùng những điểm chưa khớp trong điều khoản bảo hành.",
+  "description": "HAGA Smartech ở Thảo Điền bán và sửa những gì, giá laptop, iPhone và Apple Watch, cùng những điểm chưa khớp trong điều khoản bảo hành.",
   "h1": "HAGA Smartech ở TP. Hồ Chí Minh: đồng hồ thông minh, laptop, sửa chữa, giá và bảo hành",
   "eyebrow": "Điện thoại và laptop",
-  "intro": "HAGA Smartech là cửa hàng bán và sửa thiết bị tại 18 Nguyễn Văn Hưởng, Thảo Điền, TP. Hồ Chí Minh, mở cửa cả tuần, bảo hành 6 tháng cho điện thoại, laptop và Apple Watch cũ. Cửa hàng bán máy mới và máy cũ, nhận thu cũ đổi mới, sửa phần cứng Apple, Samsung và laptop. Bảo hành sửa chữa đi từ không có với mặt kính đến 12 tháng với màn hình iPhone DINO và 12–24 tháng với SSD MacBook, iMac. Giá và điều khoản trong bài được đọc ngày 26 tháng 12 năm 2026.",
+  "intro": "HAGA Smartech là cửa hàng bán và sửa thiết bị tại 18 Nguyễn Văn Hưởng, Thảo Điền, TP. Hồ Chí Minh, mở cửa cả tuần, bảo hành 6 tháng cho điện thoại, laptop và Apple Watch cũ. Cửa hàng bán máy mới và máy cũ, nhận thu cũ đổi mới, sửa phần cứng Apple, Samsung và laptop. Bảo hành sửa chữa đi từ không có với mặt kính đến 12 tháng với màn hình iPhone DINO và 12–24 tháng với SSD MacBook, iMac. Bảng giá sửa iPhone đọc ngày 1 tháng 1 năm 2027, giá máy đọc ngày 26 tháng 12 năm 2026.",
   "keyPoints": [
     "**Địa chỉ và giờ mở cửa:** 18 Nguyễn Văn Hưởng, phường An Khánh (Thảo Điền). Thứ Hai đến thứ Bảy 7:00–21:00, nghỉ trưa 12:00–13:00, Chủ nhật 7:00–17:30, theo [HAGA Smartech](https://hagasmartech.com), tính đến tháng 12 năm 2026.",
     "**Máy cũ:** bảo hành 6 tháng, và có thể được xem xét đổi máy nếu gặp lỗi thuộc diện bảo hành trong vòng 30 ngày kể từ khi mua, theo [chính sách bảo hành của HAGA](https://hagasmartech.com/chinh-sach-bao-hanh-bao-tri), tính đến tháng 12 năm 2026.",
@@ -198,7 +198,7 @@
         },
         {
           "type": "p",
-          "text": "Thay mặt kính có giá từ {{vnd:1030000}} cho Series 5 đến {{vnd:2270000}} cho Series 11, theo [trang sửa Apple Watch của HAGA](https://hagasmartech.com/dich-vu-sua-chua/apple-watch/), tính đến tháng 12 năm 2026. Pin của bên thứ ba (OEM) giá {{vnd:1030000}} cho SE và {{vnd:1520000}} cho Series 9. Trang này không ghi giá cho Ultra, Series 12 và SE 3."
+          "text": "Thay mặt kính có giá từ {{vnd:1050000}} cho Series 5 đến {{vnd:2310000}} cho Series 11, theo [trang sửa Apple Watch của HAGA](https://hagasmartech.com/dich-vu-sua-chua/apple-watch/), tính đến tháng 1 năm 2027. Pin của bên thứ ba (OEM) giá {{vnd:1050000}} cho SE và {{vnd:1550000}} cho Series 9. Trang này không ghi giá cho Ultra, Series 12 và SE 3."
         }
       ]
     },
@@ -208,11 +208,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Chi phí tùy vào đời máy và loại linh kiện bạn chọn. HAGA cho biết cửa hàng kiểm tra máy không tính phí và thống nhất giá trước khi bắt tay vào sửa."
+          "text": "Chi phí tùy vào đời máy và loại linh kiện bạn chọn. HAGA cho biết cửa hàng kiểm tra máy không tính phí và thống nhất giá trước khi bắt tay vào sửa. Bảng giá iPhone tháng 1 năm 2027 đã gồm VAT; thuế này [trở lại mức 10% từ ngày 1 tháng 1 năm 2027](https://vov2.vov.vn/phap-luat/tu-ngay-112027-mot-so-hang-hoa-dich-vu-tro-lai-muc-thue-vat-10-62392.vov2) với hàng hóa, dịch vụ từng được giảm."
         },
         {
           "type": "table",
-          "caption": "Màn hình và pin iPhone, đã gồm VAT, theo bảng giá [màn hình](https://hagasmartech.com/bang-gia-thay-man-hinh-iphone) và [pin](https://hagasmartech.com/bang-gia-thay-pin-iphone) của HAGA, cập nhật tháng 12 năm 2026, đọc ngày 26 tháng 12 năm 2026",
+          "caption": "Màn hình và pin iPhone, đã gồm VAT, theo bảng giá [màn hình](https://hagasmartech.com/bang-gia-thay-man-hinh-iphone) và [pin](https://hagasmartech.com/bang-gia-thay-pin-iphone) của HAGA, cập nhật tháng 1 năm 2027, đọc ngày 1 tháng 1 năm 2027",
           "headers": [
             "Đời máy",
             "Màn hình DINO Soft OLED",
@@ -224,44 +224,44 @@
             [
               "iPhone 11",
               "Không có",
-              "{{vnd:2690000}}",
-              "{{vnd:1100000}}",
+              "{{vnd:1430000}}",
+              "{{vnd:1120000}}",
               "Hỏi cửa hàng"
             ],
             [
               "iPhone 13",
               "Không có",
-              "{{vnd:3600000}}",
-              "{{vnd:1000000}}",
-              "{{vnd:2800000}}"
+              "{{vnd:3670000}}",
+              "{{vnd:1020000}}",
+              "{{vnd:2850000}}"
             ],
             [
               "iPhone 14 Pro Max",
-              "{{vnd:3900000}}",
-              "{{vnd:12500000}}",
-              "{{vnd:1500000}}",
-              "{{vnd:2900000}}"
+              "{{vnd:3970000}}",
+              "{{vnd:12730000}}",
+              "{{vnd:1530000}}",
+              "{{vnd:2950000}}"
             ],
             [
               "iPhone 15",
-              "{{vnd:3500000}}",
-              "{{vnd:9500000}}",
-              "{{vnd:1400000}}",
-              "{{vnd:2900000}}"
+              "{{vnd:3560000}}",
+              "{{vnd:9680000}}",
+              "{{vnd:1430000}}",
+              "{{vnd:2950000}}"
             ],
             [
               "iPhone 16 Pro Max",
-              "{{vnd:6300000}}",
-              "{{vnd:13000000}}",
-              "{{vnd:1800000}}",
-              "{{vnd:2900000}}"
+              "{{vnd:6420000}}",
+              "{{vnd:13240000}}",
+              "{{vnd:1830000}}",
+              "{{vnd:2950000}}"
             ],
             [
               "iPhone 17 Pro Max",
-              "{{vnd:7900000}}",
-              "{{vnd:13900000}}",
+              "{{vnd:8050000}}",
+              "{{vnd:14160000}}",
               "Hỏi cửa hàng",
-              "{{vnd:3500000}}"
+              "{{vnd:3560000}}"
             ]
           ]
         },
@@ -590,12 +590,17 @@
       "title": "Smartwatches",
       "publisher": "Hoàng Hà Mobile",
       "url": "https://hoanghamobile.com/dong-ho"
+    },
+    {
+      "title": "Từ ngày 1/1/2027, một số hàng hóa, dịch vụ trở lại mức thuế VAT 10% (VAT back to 10%)",
+      "publisher": "VOV2",
+      "url": "https://vov2.vov.vn/phap-luat/tu-ngay-112027-mot-so-hang-hoa-dich-vu-tro-lai-muc-thue-vat-10-62392.vov2"
     }
   ],
   "related": [
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "846cac90abf0d0780e7677c8b9b0b375c01b134653c5cc9c18ccd974890f5d52",

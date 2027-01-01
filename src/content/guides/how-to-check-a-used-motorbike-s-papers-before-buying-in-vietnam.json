@@ -260,7 +260,7 @@
           "type": "ul",
           "items": [
             "**Time:** the police have 2 working days from a complete file to issue the certificate after a change of owner, under [Circular 62/2026](https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html), signed on 18 May 2026.",
-            "**Tax:** the rate is 1% from a motorbike's second registration tax payment onwards, according to the [government's policy portal on Decree 175/2025](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm), in force since 1 July 2025. Ask the tax office what value it applies the rate to.",
+            "**Tax:** the rate is 1% from a motorbike's second registration tax payment onwards, according to the [government's policy portal on Decree 175/2025](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm), in force since 1 July 2025. Ask the tax office what value it applies the rate to. From 15 August 2026 to 28 February 2027, a Vietnamese citizen who files online can have it [cut to zero](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html) once a year, up to a cap, if the VNeID conditions are met.",
             "**Notary:** the circular's list of transfer papers does not mention notarisation. Ask the registration office what it accepts before you sign."
           ]
         },
@@ -289,7 +289,7 @@
         {
           "type": "ul",
           "items": [
-            "**Engine and mechanical checks.** Take a mechanic you chose, not one the seller suggests.",
+            "**Engine and mechanical checks.** Take a mechanic you chose, not one the seller suggests. In Ho Chi Minh City and Hanoi, ask the year of manufacture too: motorbike [emission inspection starts on 1 July 2027](https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html), and bikes must meet Level 2 from 1 January 2028.",
             "**Plate and certificate fees.** We did not confirm the current amounts today. Ask the registration office.",
             "**A disputed or possibly stolen bike you already own.** Speak to the police or a lawyer.",
             "**Selling your bike.** See [selling a used motorbike in Ho Chi Minh City](/guides/sell-used-motorbike-ho-chi-minh-city)."
@@ -398,6 +398,16 @@
       "title": "Safety on eno.vn",
       "publisher": "eno.vn",
       "url": "https://eno.vn/safety"
+    },
+    {
+      "title": "Registration fee on used motorbikes cut to zero from 15 August 2026 (Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html"
+    },
+    {
+      "title": "New rules for cars and motorbikes from 2027 (Vietnamese)",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html"
     }
   ],
   "related": [
@@ -405,7 +415,7 @@
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-24",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "0e665ebe6ef7d90384dc765ac0b24fc2dd1035b7fce24ea5c1feb419a95f0d14",

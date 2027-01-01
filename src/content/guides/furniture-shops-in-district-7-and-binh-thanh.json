@@ -9,7 +9,7 @@
     "**District 7 has the big names.** JYSK is at 360-362 Nguyen Van Linh and opens 9:00 to 21:00, according to [JYSK's store list](https://jysk.vn/he-thong-cua-hang), as of December 2026.",
     "**Binh Thanh has the independents.** An Mộc is at 516A Pham Van Dong and Nhà Decor at 69/52 Nguyen Gia Tri, both with long daily hours.",
     "**Free delivery depends on your address.** [An Mộc's delivery policy](https://anmoc.vn/pages/chinh-sach-giao-hang-va-van-chuyen) covers Binh Thanh on orders from {{vnd:5000000}}, but District 7 pays by size and quantity.",
-    "**Check the tax line.** [An Mộc's December 2026 prices](https://anmoc.vn/collections/phong-khach) exclude VAT.",
+    "**Check the tax line.** [An Mộc's December 2026 prices](https://anmoc.vn/collections/phong-khach) exclude VAT, which is 10% from 1 January 2027.",
     "**Inspect on the doorstep.** [Nhà Decor](https://nhadecor.vn/chinh-sach/kiem-hang/) wants faults reported within 24 hours, and [Nhà Xinh](https://nhaxinh.com/doi-tra-hang/) takes return requests within 3 days."
   ],
   "sections": [
@@ -203,7 +203,7 @@
         },
         {
           "type": "p",
-          "text": "Ask whether a sofa price is for real leather, and whether a bed price includes the mattress. If you need a VAT invoice, ask for the total with tax before comparing shops."
+          "text": "Ask whether a sofa price is for real leather, and whether a bed price includes the mattress. If you need a VAT invoice, ask for the total with tax before comparing shops. From 1 January 2027, VAT on furniture is 10% again after the temporary cut to 8% ended ([LuatVietnam](https://luatvietnam.vn/legal-updates/official-dispatch-21279-btc-cst-2-vat-cut-ends-on-january-1-2027-892-117902-article.html)), so a {{vnd:11000000}} sofa listed without tax comes to {{vnd:12100000}}."
         }
       ]
     },
@@ -536,11 +536,6 @@
       "url": "https://www.chotot.com/mua-ban-ban-ghe-quan-7-tp-ho-chi-minh"
     },
     {
-      "title": "Tables, chairs and sofas in Binh Thanh",
-      "publisher": "Chợ Tốt",
-      "url": "https://www.chotot.com/mua-ban-ban-ghe-quan-binh-thanh-tp-ho-chi-minh"
-    },
-    {
       "title": "New ward names in the old Binh Thanh District",
       "publisher": "Thư Viện Nhà Đất",
       "url": "https://thuviennhadat.vn/phap-luat/cac-phuong-cua-quan-binh-thanh-doi-ten-thanh-gi-sau-sap-nhap-689539.html"
@@ -549,6 +544,11 @@
       "title": "District 7 wards after the merger",
       "publisher": "Batdongsan.com.vn",
       "url": "https://wiki.batdongsan.com.vn/wiki/quan-7-841176"
+    },
+    {
+      "title": "Official Dispatch 21279/BTC-CST: 2% VAT cut ends on January 1, 2027",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/legal-updates/official-dispatch-21279-btc-cst-2-vat-cut-ends-on-january-1-2027-892-117902-article.html"
     }
   ],
   "related": [

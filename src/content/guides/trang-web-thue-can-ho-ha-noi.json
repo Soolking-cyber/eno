@@ -4,7 +4,7 @@
   "description": "So sánh các trang thuê nhà ở Hà Nội cho người nước ngoài: tiếng Anh, chủ nhà hay môi giới, căn hộ dịch vụ hay có nội thất, thuê tháng hay 12 tháng, cọc và phí.",
   "h1": "Trang web thuê căn hộ có nội thất hoặc căn hộ dịch vụ ở Hà Nội cho người nước ngoài",
   "eyebrow": "Thuê nhà ở Hà Nội",
-  "intro": "Căn hộ có nội thất cho người nước ngoài ở Hà Nội được đăng trên trang của các công ty môi giới nói tiếng Anh như Hanoi Real Estate (tháng Mười Hai năm 2026, công ty cho biết phần lớn hợp đồng của họ kéo dài ít nhất 12 tháng), trên các cổng rao vặt, nhóm Facebook và eno.vn. eno.vn xuất bản hướng dẫn này và là một trong các trang được giới thiệu. eno.vn có 23 ngôn ngữ: tin nhắn và tin đăng từ ngày 2 tháng Mười Hai năm 2026 được dịch máy sang tất cả các ngôn ngữ đó; tin đăng cũ hơn có ở 11 ngôn ngữ.",
+  "intro": "Căn hộ có nội thất cho người nước ngoài ở Hà Nội được đăng trên trang của các công ty môi giới nói tiếng Anh như Hanoi Real Estate (tháng Một năm 2027, công ty cho biết phần lớn hợp đồng của họ kéo dài ít nhất 12 tháng), trên các cổng rao vặt, nhóm Facebook và eno.vn. eno.vn xuất bản hướng dẫn này và là một trong các trang được giới thiệu. eno.vn có 23 ngôn ngữ: tin nhắn và tin đăng từ ngày 2 tháng Mười Hai năm 2026 được dịch máy sang tất cả các ngôn ngữ đó; tin đăng cũ hơn có ở 11 ngôn ngữ.",
   "keyPoints": [
     "Các công ty môi giới có nhân viên nói tiếng Anh, như [Hanoi Real Estate](https://hanoirealestate.com.vn/) và [Alpha Housing](https://www.alphahousing.vn/), tập trung vào nhà có nội thất và căn hộ dịch vụ cho người nước ngoài. Hanoi Real Estate cho biết dịch vụ hỗ trợ tìm nhà của họ không tính phí người thuê (đọc ngày 9 tháng Mười Hai năm 2026).",
     "Các cổng rao vặt tiếng Việt như [Muaban.net](https://muaban.net/bat-dong-san/cho-thue-can-ho-chung-cu-ha-noi) đăng các căn hộ giá rẻ hơn, một số ghi \"chính chủ\" (do chủ nhà đăng). Ngày 9 tháng Mười Hai năm 2026, trang đầu tiên của mục căn hộ Hà Nội trên trang này có giá từ {{vnd:3800000}} đến {{vnd:15000000}} một tháng.",
@@ -23,7 +23,7 @@
         },
         {
           "type": "table",
-          "caption": "Các kênh đăng nhà cho thuê ở Hà Nội, theo trang của từng kênh, đọc ngày 9 tháng Mười Hai năm 2026",
+          "caption": "Các kênh đăng nhà cho thuê ở Hà Nội, theo trang của từng kênh, đọc ngày 9 tháng Mười Hai năm 2026 (số tin của Expat.com đọc ngày 1 tháng Một năm 2027)",
           "headers": [
             "Trang và loại hình",
             "Tiếng Anh",
@@ -71,7 +71,7 @@
               "[Expat.com](https://www.expat.com/en/housing/asia/vietnam/hanoi/): diễn đàn người nước ngoài có mục rao nhà",
               "Tiếng Anh",
               "Cả hai. Một số tin ghi \"trực tiếp từ chủ nhà\"",
-              "41 tin rao nhà ở Hà Nội ngày 9 tháng Mười Hai năm 2026, chủ yếu là căn hộ",
+              "58 tin rao nhà ở Hà Nội ngày 1 tháng Một năm 2027, chủ yếu là căn hộ",
               "Không nhắc đến phí"
             ],
             [
@@ -169,7 +169,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Giá chào thuê căn hộ ở Hà Nội vào tháng Mười Hai năm 2026 bắt đầu từ khoảng {{vnd:3800000}} một tháng cho căn hộ mini. Căn một và hai phòng ngủ có nội thất ở các khu đông người nước ngoài được rao khoảng {{vnd:15000000}}. Trang đầu tiên của mục cho thuê căn hộ Hà Nội trên Muaban.net ngày 9 tháng Mười Hai năm 2026 có giá từ {{vnd:3800000}} cho căn hộ mini 20 m² đến {{vnd:15000000}} cho căn 86 m² trên đường Tố Hữu."
+          "text": "Giá chào thuê căn hộ ở Hà Nội vào tháng Mười Hai năm 2026 bắt đầu từ khoảng {{vnd:3800000}} một tháng cho căn hộ mini. Căn một và hai phòng ngủ có nội thất ở các khu đông người nước ngoài được rao khoảng {{vnd:15000000}}. Trang đầu tiên của mục cho thuê căn hộ Hà Nội trên Muaban.net ngày 9 tháng Mười Hai năm 2026 có giá từ {{vnd:3800000}} cho căn hộ mini 20 m² đến {{vnd:15000000}} cho căn 86 m² trên đường Tố Hữu. Ngày 1 tháng Một năm 2027, trang đầu tiên của chính mục đó trên Muaban.net vẫn bắt đầu từ {{vnd:3800000}} cho căn hộ mini nói trên và lên đến {{vnd:26000000}} cho một căn 90 m² ở Tây Hồ."
         },
         {
           "type": "table",
@@ -411,7 +411,7 @@
   "related": [
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-18",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "1dd5731d1cddbb05b47b27a704ea76c168d4186d24cacd5512bbc2f09b12d3da",

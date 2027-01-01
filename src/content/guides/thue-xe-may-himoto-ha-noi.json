@@ -1,12 +1,12 @@
 {
   "slug": "thue-xe-may-himoto-ha-noi",
-  "title": "Thuê xe máy HIMOTO Hà Nội: giá thuê và tiền cọc (2026)",
+  "title": "Thuê xe máy HIMOTO Hà Nội: giá thuê và tiền cọc (2027)",
   "description": "HIMOTO cho thuê xe Honda và VinFast tại sáu cửa hàng ở Hà Nội. Xem giá theo ngày, theo tháng và đời xe, tiền cọc, phí trả muộn, bằng lái và cách đặt xe.",
   "h1": "Thuê xe máy HIMOTO ở Hà Nội: giá theo ngày và tháng, tiền cọc và bằng lái",
   "eyebrow": "Thuê xe máy",
-  "intro": "HIMOTO là công ty cho thuê xe máy ở Hà Nội với sáu cửa hàng, mở cửa từ 8:00 đến 21:00 hằng ngày, theo website của công ty vào tháng 12 năm 2026. Công ty cho thuê xe xăng Honda và xe máy điện VinFast theo ngày hoặc tháng. Giá ngày giảm dần theo từng mốc từ ngày 5 đến ngày 26, và mức thấp hơn áp dụng cho cả kỳ thuê. Bạn cần đặt cọc và có bằng lái phù hợp với xe; HIMOTO cho biết một mẫu xe điện, Evo 200 Lite, không cần bằng lái.",
+  "intro": "HIMOTO là công ty cho thuê xe máy ở Hà Nội với sáu cửa hàng, mở cửa từ 8:00 đến 21:00 hằng ngày, theo website của công ty vào tháng 1 năm 2027. Công ty cho thuê xe xăng Honda và xe máy điện VinFast theo ngày hoặc tháng. Giá ngày giảm dần theo từng mốc từ ngày 5 đến ngày 26, và mức thấp hơn áp dụng cho cả kỳ thuê. Bạn cần đặt cọc và có bằng lái phù hợp với xe; HIMOTO cho biết một mẫu xe điện, Evo 200 Lite, không cần bằng lái.",
   "keyPoints": [
-    "Giá ngày thấp nhất cho kỳ thuê 1–4 ngày là {{vnd:130000}}, áp dụng cho Honda Wave Alpha đời 2017–2022, theo [bảng giá của HIMOTO](https://himoto.com.vn/bang-gia-thue-xe-may/), tính đến tháng 12 năm 2026.",
+    "Giá ngày thấp nhất cho kỳ thuê 1–4 ngày là {{vnd:130000}}, áp dụng cho Honda Wave Alpha đời 2017–2022, theo [bảng giá của HIMOTO](https://himoto.com.vn/bang-gia-thue-xe-may/), tính đến tháng 1 năm 2027.",
     "Thuê 26–30 ngày, cũng chiếc Wave đó chỉ còn {{vnd:60000}} mỗi ngày, tức 30 ngày hết {{vnd:1800000}}, chưa tính phụ thu cuối tuần nếu có.",
     "Tiền cọc là {{vnd:1000000}} với Wave và {{vnd:2000000-3000000}} với Vision hoặc Air Blade. Sinh viên và khách du lịch có vé máy bay khứ hồi chỉ cọc một nửa.",
     "Điểm cần lưu ý: thuê Wave đời cũ năm ngày rẻ hơn bốn ngày, nhưng trả xe sớm có thể khiến bạn mất một phần tiền cọc.",
@@ -46,11 +46,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Xe máy xăng đăng trên eno.vn có giá từ {{vnd:130000}} đến {{vnd:230000}} một ngày khi thuê 1–4 ngày, và từ {{vnd:60000}} đến {{vnd:160000}} một ngày khi thuê 26–30 ngày. Đời xe ảnh hưởng đến giá không kém gì mẫu xe. Các mức giá này lấy từ tin đăng của HIMOTO trên eno.vn, xem ngày 25 tháng 12 năm 2026, và khớp với [bảng giá của HIMOTO](https://himoto.com.vn/bang-gia-thue-xe-may/) cùng ngày."
+          "text": "Xe máy xăng đăng trên eno.vn có giá từ {{vnd:130000}} đến {{vnd:230000}} một ngày khi thuê 1–4 ngày, và từ {{vnd:60000}} đến {{vnd:160000}} một ngày khi thuê 26–30 ngày. Đời xe ảnh hưởng đến giá không kém gì mẫu xe. Các mức giá này lấy từ tin đăng của HIMOTO trên eno.vn, xem ngày 1 tháng 1 năm 2027, và khớp với [bảng giá của HIMOTO](https://himoto.com.vn/bang-gia-thue-xe-may/) cùng ngày."
         },
         {
           "type": "table",
-          "caption": "Honda Wave Alpha: giá mỗi ngày theo thời gian thuê và đời xe (HIMOTO, xem ngày 25 tháng 12 năm 2026)",
+          "caption": "Honda Wave Alpha: giá mỗi ngày theo thời gian thuê và đời xe (HIMOTO, xem ngày 1 tháng 1 năm 2027)",
           "headers": [
             "Thời gian thuê",
             "2017–2022",
@@ -98,7 +98,7 @@
         },
         {
           "type": "table",
-          "caption": "Honda Vision và Air Blade: giá mỗi ngày theo thời gian thuê và đời xe (HIMOTO, xem ngày 25 tháng 12 năm 2026)",
+          "caption": "Honda Vision và Air Blade: giá mỗi ngày theo thời gian thuê và đời xe (HIMOTO, xem ngày 1 tháng 1 năm 2027)",
           "headers": [
             "Thời gian thuê",
             "2017–2019",
@@ -258,7 +258,7 @@
         },
         {
           "type": "table",
-          "caption": "Tiền cọc và phí trả muộn của HIMOTO (tin đăng và bảng giá của HIMOTO, xem ngày 25 tháng 12 năm 2026)",
+          "caption": "Tiền cọc và phí trả muộn của HIMOTO (tin đăng và bảng giá của HIMOTO, xem ngày 1 tháng 1 năm 2027)",
           "headers": [
             "Xe",
             "Tiền cọc",
@@ -369,7 +369,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Gọi điện hoặc nhắn tin tới số 0886 184 116 qua Zalo hoặc WhatsApp từ 8:00 đến 21:00, hoặc chat với HIMOTO từ [gian hàng trên eno.vn](/himoto). Bạn có thể nhận xe ở bất kỳ cửa hàng nào trong sáu cửa hàng và trả ở cửa hàng khác."
+          "text": "Gọi điện hoặc nhắn tin tới số 0886 184 116 qua Zalo hoặc WhatsApp từ 8:00 đến 21:00, hoặc chat với HIMOTO từ [gian hàng trên eno.vn](/himoto). Bạn có thể nhận xe ở bất kỳ cửa hàng nào trong sáu cửa hàng và trả ở cửa hàng khác. Từ ngày 1 tháng 1 năm 2027, xe máy chạy xăng chở khách hoặc giao hàng qua ứng dụng bị cấm vào vùng phát thải thấp của Hà Nội, gồm một phần phường Hoàn Kiếm và Cửa Nam. Tại khu lõi phố đi bộ và chợ đêm quanh hồ Hoàn Kiếm, xe máy vẫn bị cấm từ 19:00 đến 24:00 vào thứ Sáu, thứ Bảy và Chủ nhật ([VnExpress](https://vnexpress.net/ha-noi-cam-xe-om-cong-nghe-chay-xang-vao-vung-phat-thai-thap-5158880.html))."
         },
         {
           "type": "steps",
@@ -627,13 +627,18 @@
       "title": "Motorbike rental prices",
       "publisher": "Tigit Motorbikes",
       "url": "https://tigitmotorbikes.com/prices"
+    },
+    {
+      "title": "Hà Nội cấm xe ôm công nghệ chạy xăng vào vùng phát thải thấp",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/ha-noi-cam-xe-om-cong-nghe-chay-xang-vao-vung-phat-thai-thap-5158880.html"
     }
   ],
   "related": [
     "motorbike-licence-in-vietnam-for-foreigners",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "d6ca48f005678e46089156d6c7feabf5e34d96e4a68c4d55a85047aba04e3976",

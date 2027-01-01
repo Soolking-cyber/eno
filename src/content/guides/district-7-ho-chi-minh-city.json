@@ -104,7 +104,7 @@
         },
         {
           "type": "p",
-          "text": "VinWonders' District 7 guide, published in December 2025, gives the distance from Tan Son Nhat Airport as about 13 to 17 km, depending on the route. By car or motorbike, its suggested route crosses the Khanh Hoi Bridge and the Tan Thuan 2 Bridge, then follows Nguyen Van Linh to Huynh Tan Phat. By bus, it suggests route 109 and then a change to route 72, 34, 38 or 140. VinWonders notes that this information may change."
+          "text": "VinWonders' District 7 guide, published in December 2025, gives the distance from Tan Son Nhat Airport as about 13 to 17 km, depending on the route. By car or motorbike, its suggested route crosses the Khanh Hoi Bridge and the Tan Thuan 2 Bridge, then follows Nguyen Van Linh to Huynh Tan Phat. By bus, it suggests route 109 and then a change to route 72, 34, 38 or 140. VinWonders notes that this information may change. In 2027, from 1 January to 31 December, passengers pay no fare on bus routes that run entirely inside Ho Chi Minh City, according to [VietNamNet](https://vietnamnet.vn/en/ho-chi-minh-city-extends-free-bus-travel-for-all-passengers-through-2027-2583587.html). You still verify each ride when boarding, with a bank card, an e-wallet, contactless payment or the QR code on a Vietnamese ID card, [Bnews reported on 31 December 2026](https://bnews.vn/tp-hcm-mien-phi-xe-buyt-tu-ngay-1-1-2027-huong-dan-di-xe-mien-phi-dip-tet-duong-lich/469436.html)."
         },
         {
           "type": "h3",
@@ -205,7 +205,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "To find out whether a District 7 home is still free, message the landlord, agent or partner who listed it in eno.vn chat. On listings from GoPlus, an official eno.vn partner, GoPlus answers its own listings there. On a linked listing, the button opens the original posting on its source site, where you contact the advertiser."
+          "text": "To find out whether a District 7 home is still free, message the landlord, agent or partner who listed it in eno.vn chat. On listings from GoPlus, an official eno.vn partner, GoPlus answers its own listings there. GoPlus rents to Vietnamese tenants only. On a linked listing, the button opens the original posting on its source site, where you contact the advertiser."
         },
         {
           "type": "steps",
@@ -347,6 +347,16 @@
       "title": "Phú Mỹ Hưng urban area",
       "publisher": "Wikipedia",
       "url": "https://en.wikipedia.org/wiki/Ph%C3%BA_M%E1%BB%B9_H%C6%B0ng_urban_area"
+    },
+    {
+      "title": "Ho Chi Minh City extends free bus travel for all passengers through 2027",
+      "publisher": "VietNamNet",
+      "url": "https://vietnamnet.vn/en/ho-chi-minh-city-extends-free-bus-travel-for-all-passengers-through-2027-2583587.html"
+    },
+    {
+      "title": "TP.HCM miễn phí xe buýt từ ngày 1/1/2027",
+      "publisher": "Bnews (TTXVN)",
+      "url": "https://bnews.vn/tp-hcm-mien-phi-xe-buyt-tu-ngay-1-1-2027-huong-dan-di-xe-mien-phi-dip-tet-duong-lich/469436.html"
     }
   ],
   "related": [

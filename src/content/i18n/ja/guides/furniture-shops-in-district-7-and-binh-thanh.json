@@ -1,5 +1,5 @@
 {
- "source": "0ac6a9d686c9149f",
+ "source": "f767d8470ccddf36",
  "strings": {
   "Furniture shops in District 7 and Binh Thanh, HCMC (2026)": "ホーチミン市7区・Binh Thanh区の家具店ガイド（2026年）",
   "Showroom addresses, opening hours, sofa and bed prices and delivery terms for furniture shops in District 7 and Binh Thanh, checked in December 2026.": "7区とBinh Thanh区の家具店について、ショールームの住所、営業時間、ソファとベッドの価格、配送条件をまとめました。2026年12月確認。",
@@ -9,7 +9,7 @@
   "**District 7 has the big names.** JYSK is at 360-362 Nguyen Van Linh and opens 9:00 to 21:00, according to [JYSK's store list](https://jysk.vn/he-thong-cua-hang), as of December 2026.": "**7区には有名店がそろっています。** [JYSKの店舗一覧](https://jysk.vn/he-thong-cua-hang)によると、JYSKは360-362 Nguyen Van Linhにあり、営業時間は9:00から21:00です（2026年12月時点）。",
   "**Binh Thanh has the independents.** An Mộc is at 516A Pham Van Dong and Nhà Decor at 69/52 Nguyen Gia Tri, both with long daily hours.": "**Binh Thanh区には独立系の店があります。** An Mộcは516A Pham Van Dong、Nhà Decorは69/52 Nguyen Gia Triにあり、どちらも毎日長時間営業しています。",
   "**Free delivery depends on your address.** [An Mộc's delivery policy](https://anmoc.vn/pages/chinh-sach-giao-hang-va-van-chuyen) covers Binh Thanh on orders from {{vnd:5000000}}, but District 7 pays by size and quantity.": "**送料無料になるかは住所次第です。** [An Mộcの配送ポリシー](https://anmoc.vn/pages/chinh-sach-giao-hang-va-van-chuyen)では、Binh Thanh区は{{vnd:5000000}}以上の注文で無料ですが、7区はサイズと数量に応じて料金がかかります。",
-  "**Check the tax line.** [An Mộc's December 2026 prices](https://anmoc.vn/collections/phong-khach) exclude VAT.": "**税の表示を確認しましょう。** [An Mộcの2026年12月の価格](https://anmoc.vn/collections/phong-khach)はVAT別です。",
+  "**Check the tax line.** [An Mộc's December 2026 prices](https://anmoc.vn/collections/phong-khach) exclude VAT, which is 10% from 1 January 2027.": "**税の表示を確認しましょう。** [An Mộcの2026年12月の価格](https://anmoc.vn/collections/phong-khach)はVAT別です。VATは2027年1月1日から10%です。",
   "**Inspect on the doorstep.** [Nhà Decor](https://nhadecor.vn/chinh-sach/kiem-hang/) wants faults reported within 24 hours, and [Nhà Xinh](https://nhaxinh.com/doi-tra-hang/) takes return requests within 3 days.": "**受け取りの場で検品しましょう。** [Nhà Decor](https://nhadecor.vn/chinh-sach/kiem-hang/)は不具合を24時間以内に連絡するよう求めており、[Nhà Xinh](https://nhaxinh.com/doi-tra-hang/)の返品受付は3日以内です。",
   "Which furniture shops are in District 7?": "7区にはどんな家具店がある？",
   "JYSK, Nhà Xinh, Nhà Decor, Truong Thang and Hưng Phát Sài Gòn all list a District 7 showroom. JYSK is the simplest starting point for flat-pack basics, and Nhà Xinh for higher-priced designer pieces.": "JYSK、Nhà Xinh、Nhà Decor、Truong Thang、Hưng Phát Sài Gònが、いずれも7区のショールームを掲載しています。組み立て式のベーシックな家具ならJYSK、高価格帯のデザイナー家具ならNhà Xinhから見るのが手軽です。",
@@ -92,7 +92,7 @@
   "Large leather sofas pass {{vnd:200000000}}": "大型の革張りソファは{{vnd:200000000}}を超える",
   "MOHO, order online ([homepage](https://moho.com.vn/))": "MOHO、オンライン注文（[ホームページ](https://moho.com.vn/)）",
   "Its head office is outside both districts; sets that add other pieces are left out here": "本社はどちらの区にもない。ほかの家具が付くセット商品はここでは除外",
-  "Ask whether a sofa price is for real leather, and whether a bed price includes the mattress. If you need a VAT invoice, ask for the total with tax before comparing shops.": "ソファの価格が本革のものか、ベッドの価格にマットレスが含まれるかを聞きましょう。VATインボイスが必要なら、店を比べる前に税込みの総額を確認してください。",
+  "Ask whether a sofa price is for real leather, and whether a bed price includes the mattress. If you need a VAT invoice, ask for the total with tax before comparing shops. From 1 January 2027, VAT on furniture is 10% again after the temporary cut to 8% ended ([LuatVietnam](https://luatvietnam.vn/legal-updates/official-dispatch-21279-btc-cst-2-vat-cut-ends-on-january-1-2027-892-117902-article.html)), so a {{vnd:11000000}} sofa listed without tax comes to {{vnd:12100000}}.": "ソファの価格が本革のものか、ベッドの価格にマットレスが含まれるかを聞きましょう。VATインボイスが必要なら、店を比べる前に税込みの総額を確認してください。2027年1月1日から、8%への一時的な減税が終了し、家具のVATは再び10%になっています（[LuatVietnam](https://luatvietnam.vn/legal-updates/official-dispatch-21279-btc-cst-2-vat-cut-ends-on-january-1-2027-892-117902-article.html)）。そのため、税別で{{vnd:11000000}}と掲載されたソファは{{vnd:12100000}}になります。",
   "Who delivers to District 7 and Binh Thanh, and what does it cost?": "7区とBinh Thanh区に配送してくれる店と料金は？",
   "All the shops below deliver, but the charge depends on your district, the order value and access to your building.": "以下の店はすべて配送に対応していますが、料金は区、注文金額、建物への搬入のしやすさによって変わります。",
   "Published delivery terms, read on 26 December 2026": "公表されている配送条件（2026年12月26日閲覧）",

@@ -113,7 +113,7 @@
         },
         {
           "type": "table",
-          "caption": "Tình trạng trang 14-ce3xxx ở hai chuỗi bán lẻ, kiểm tra ngày 27/11/2026",
+          "caption": "Tình trạng trang 14-ce3xxx ở hai chuỗi bán lẻ, kiểm tra ngày 27/11/2026; dòng CellphoneS kiểm tra lại ngày 1/1/2027",
           "headers": [
             "Cửa hàng",
             "Mã máy",
@@ -128,13 +128,13 @@
             [
               "CellphoneS",
               "14-ce3013TU (8QN72PA)",
-              "\"Tạm hết hàng\", giá niêm yết {{vnd:11990000}}, giá gốc {{vnd:13490000}}"
+              "\"Tạm hết hàng\", không ghi giá vào ngày 1/1/2027"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Theo CellphoneS, tính đến tháng 11/2026, mức giá trên là giá máy mới 14-ce3013TU mà cửa hàng đang hết hàng. Hãy coi đó là mức trần: máy cũ đời 2019 phải rẻ hơn hẳn. Không nguồn nào bài này đọc công bố giá máy cũ, nên hãy so nhiều tin rao cùng mã sản phẩm."
+          "text": "Ngày 27/11/2026, CellphoneS niêm yết máy mới 14-ce3013TU giá {{vnd:11990000}}, giá gốc {{vnd:13490000}}, nhưng đến ngày 1/1/2027 [trang sản phẩm](https://cellphones.com.vn/laptop-hp-pavilion-14-ce3013tu.html) không còn ghi giá và vẫn hết hàng. Hãy coi mức giá cũ là mức trần: máy cũ đời 2019 phải rẻ hơn hẳn. Không nguồn nào bài này đọc công bố giá máy cũ, nên hãy so nhiều tin rao cùng mã sản phẩm."
         },
         {
           "type": "p",
@@ -347,7 +347,7 @@
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-27",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "af0342f57f14be663caba88e14b81ae831655ec383d5b4084a1a5ad6291168e2",

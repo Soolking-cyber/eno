@@ -1,12 +1,12 @@
 {
   "slug": "himoto-motorbike-rental-hanoi",
-  "title": "HIMOTO motorbike rental in Hanoi: prices and deposit (2026)",
+  "title": "HIMOTO motorbike rental in Hanoi: prices and deposit (2027)",
   "description": "HIMOTO rents Honda and VinFast bikes from six Hanoi shops. See day and month rates by model year, deposits, late fees, licence rules and how to book.",
   "h1": "HIMOTO motorbike rental in Hanoi: prices by the day and month, deposit and licences",
   "eyebrow": "Motorbike rental",
-  "intro": "HIMOTO is a Hanoi motorbike rental company with six shops, open 8:00 to 21:00 daily, that rents Honda petrol bikes and VinFast electric scooters by the day or month, according to its website in December 2026. The daily rate falls in steps from day 5 to day 26, and the lower rate covers the whole rental. You need a deposit and a licence that matches the bike; HIMOTO says one electric model, the Evo 200 Lite, needs no licence.",
+  "intro": "HIMOTO is a Hanoi motorbike rental company with six shops, open 8:00 to 21:00 daily, that rents Honda petrol bikes and VinFast electric scooters by the day or month, according to its website in January 2027. The daily rate falls in steps from day 5 to day 26, and the lower rate covers the whole rental. You need a deposit and a licence that matches the bike; HIMOTO says one electric model, the Evo 200 Lite, needs no licence.",
   "keyPoints": [
-    "The lowest day rate is {{vnd:130000}} for a 2017–2022 Honda Wave Alpha kept 1–4 days, according to [HIMOTO's price list](https://himoto.com.vn/bang-gia-thue-xe-may/), as of December 2026.",
+    "The lowest day rate is {{vnd:130000}} for a 2017–2022 Honda Wave Alpha kept 1–4 days, according to [HIMOTO's price list](https://himoto.com.vn/bang-gia-thue-xe-may/), as of January 2027.",
     "At 26–30 days the same Wave drops to {{vnd:60000}} a day, so 30 days comes to {{vnd:1800000}} before any weekend surcharge.",
     "Deposits are {{vnd:1000000}} for a Wave and {{vnd:2000000-3000000}} for a Vision or Air Blade. Students and travellers with a return flight ticket pay half.",
     "The catch: five days on an older Wave costs less than four, but returning a bike early can cost you part of the deposit.",
@@ -46,11 +46,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Petrol bikes listed on eno.vn run from {{vnd:130000}} to {{vnd:230000}} a day for 1–4 days, and from {{vnd:60000}} to {{vnd:160000}} a day for 26–30 days. The model year matters as much as the model. These prices come from HIMOTO's eno.vn listings, read on 25 December 2026, and match [HIMOTO's price list](https://himoto.com.vn/bang-gia-thue-xe-may/) on the same day."
+          "text": "Petrol bikes listed on eno.vn run from {{vnd:130000}} to {{vnd:230000}} a day for 1–4 days, and from {{vnd:60000}} to {{vnd:160000}} a day for 26–30 days. The model year matters as much as the model. These prices come from HIMOTO's eno.vn listings, read on 1 January 2027, and match [HIMOTO's price list](https://himoto.com.vn/bang-gia-thue-xe-may/) on the same day."
         },
         {
           "type": "table",
-          "caption": "Honda Wave Alpha: price per day by rental length and model year (HIMOTO, read 25 December 2026)",
+          "caption": "Honda Wave Alpha: price per day by rental length and model year (HIMOTO, read 1 January 2027)",
           "headers": [
             "Rental length",
             "2017–2022",
@@ -98,7 +98,7 @@
         },
         {
           "type": "table",
-          "caption": "Honda Vision and Air Blade: price per day by rental length and model year (HIMOTO, read 25 December 2026)",
+          "caption": "Honda Vision and Air Blade: price per day by rental length and model year (HIMOTO, read 1 January 2027)",
           "headers": [
             "Rental length",
             "2017–2019",
@@ -258,7 +258,7 @@
         },
         {
           "type": "table",
-          "caption": "HIMOTO deposits and late fees (HIMOTO's listings and price list, read 25 December 2026)",
+          "caption": "HIMOTO deposits and late fees (HIMOTO's listings and price list, read 1 January 2027)",
           "headers": [
             "Bike",
             "Deposit",
@@ -369,7 +369,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Call or message 0886 184 116 on Zalo or WhatsApp between 8:00 and 21:00, or message HIMOTO in chat from [its eno.vn shop](/himoto). You can collect from any of the six shops and return to any other."
+          "text": "Call or message 0886 184 116 on Zalo or WhatsApp between 8:00 and 21:00, or message HIMOTO in chat from [its eno.vn shop](/himoto). You can collect from any of the six shops and return to any other. From 1 January 2027, petrol motorbikes used for app rides or deliveries are barred from Hanoi's low-emission zone in parts of Hoàn Kiếm and Cửa Nam wards. In the walking-street and night-market core by Hoàn Kiếm Lake, motorbikes are still barred from 19:00 to 24:00 on Friday, Saturday and Sunday ([VnExpress](https://vnexpress.net/ha-noi-cam-xe-om-cong-nghe-chay-xang-vao-vung-phat-thai-thap-5158880.html))."
         },
         {
           "type": "steps",
@@ -627,13 +627,18 @@
       "title": "Motorbike rental prices",
       "publisher": "Tigit Motorbikes",
       "url": "https://tigitmotorbikes.com/prices"
+    },
+    {
+      "title": "Hà Nội cấm xe ôm công nghệ chạy xăng vào vùng phát thải thấp",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/ha-noi-cam-xe-om-cong-nghe-chay-xang-vao-vung-phat-thai-thap-5158880.html"
     }
   ],
   "related": [
     "motorbike-licence-in-vietnam-for-foreigners",
     "hanoi-vs-ho-chi-minh-city-for-teachers"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "d6ca48f005678e46089156d6c7feabf5e34d96e4a68c4d55a85047aba04e3976",

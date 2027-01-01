@@ -37,7 +37,7 @@
           "rows": [
             [
               "**eno.vn** ([danh bạ giáo viên](/c/teachers), [giáo viên dạy thay](/teachers/cover))",
-              "Chợ rao vặt dành cho người nước ngoài và người Việt ở Việt Nam, có hồ sơ giáo viên công khai và danh bạ dạy thay. Ngày 29 tháng 11 năm 2026, danh bạ có 195 hồ sơ giáo viên.",
+              "Chợ rao vặt dành cho người nước ngoài và người Việt ở Việt Nam, có hồ sơ giáo viên công khai và danh bạ dạy thay. Ngày 1 tháng 1 năm 2027, danh bạ có 208 hồ sơ giáo viên.",
               "Giáo viên muốn trường, trung tâm và các thành viên khác nhắn tin cho mình, và giáo viên muốn nhận dạy thay ở TP. Hồ Chí Minh",
               "23 ngôn ngữ giao diện. Tin nhắn được dịch máy sang cả 23 ngôn ngữ. Tin đăng từ 2 tháng 12 năm 2026 được dịch máy sang cả 23, tin cũ hơn sang 11"
             ],
@@ -153,7 +153,7 @@
         },
         {
           "type": "p",
-          "text": "Trên trang hồ sơ, trường thấy phần tóm tắt về bạn trước CV. Hồ sơ giáo viên trên eno.vn hiển thị môn dạy, độ tuổi học viên bạn từng dạy, kinh nghiệm, nơi bạn sống và nơi bạn có thể dạy, cùng bằng cấp mà bạn tự nhập thay vì tải lên. [Danh bạ giáo viên](/c/teachers) liệt kê mỗi hồ sơ kèm ảnh, mức giá hoặc “Giá theo yêu cầu”, một dòng ngắn như “TEFL · 5–10 năm”, và địa điểm hoặc “Chưa ở Việt Nam”. Một số hồ sơ có video giới thiệu."
+          "text": "Trên trang hồ sơ, trường thấy phần tóm tắt về bạn trước CV. Hồ sơ giáo viên trên eno.vn hiển thị môn dạy, độ tuổi học viên bạn từng dạy, kinh nghiệm, nơi bạn sống và nơi bạn có thể dạy, cùng bằng cấp mà bạn tự nhập thay vì tải lên. [Danh bạ giáo viên](/c/teachers) liệt kê mỗi hồ sơ kèm ảnh, mức giá hoặc “Giá theo yêu cầu”, một dòng ngắn như “TEFL · 5–10 năm”, và địa điểm hoặc “Chưa ở Việt Nam”. Một số hồ sơ có video giới thiệu. Hãy ghi rõ bằng cấp, chứng chỉ và kinh nghiệm trên hồ sơ của bạn. Theo cách chúng tôi đọc, từ ngày 15 tháng 1 năm 2027, [Nghị định 411/2026](https://luatvietnam.vn/giao-duc/dieu-kien-doi-voi-giao-vien-nuoc-ngoai-giang-day-tai-cac-lop-ngoai-ngu-tu-15-01-2027-la-gi-886-117185-article.html) yêu cầu người bản ngữ dạy tại lớp ngoại ngữ có bằng đại học và chứng chỉ giảng dạy. Người không phải bản ngữ cần bằng đại học đúng ngành kèm chứng chỉ nghiệp vụ sư phạm hoặc 2 năm dạy tại trường phổ thông, hoặc học vị tiến sĩ hay chức danh giáo sư, và thường cần trình độ B2 ở ngôn ngữ giảng dạy. Giáo viên đang làm việc được tiếp tục đến khi giấy phép lao động hoặc giấy xác nhận miễn giấy phép hiện có hết hạn, nhưng hợp đồng gia hạn từ ngày 15 tháng 1 năm 2027 phải đáp ứng tiêu chuẩn mới."
         },
         {
           "type": "h3",
@@ -355,6 +355,11 @@
       "title": "Indeed dành cho Nhà tuyển dụng",
       "publisher": "Indeed",
       "url": "https://vn.indeed.com/hire?hl=vi"
+    },
+    {
+      "title": "Điều kiện đối với giáo viên nước ngoài dạy tại lớp ngoại ngữ từ 15/01/2027",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/giao-duc/dieu-kien-doi-voi-giao-vien-nuoc-ngoai-giang-day-tai-cac-lop-ngoai-ngu-tu-15-01-2027-la-gi-886-117185-article.html"
     }
   ],
   "related": [

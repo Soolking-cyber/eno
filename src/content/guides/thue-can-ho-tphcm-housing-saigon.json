@@ -11,7 +11,7 @@
     "Đơn vị này định nhiều mức giá bằng đô la Mỹ. Tin đăng hiển thị giá bằng đồng theo tỷ giá {{vnd:25783}} mỗi đô la và ghi rằng số tiền bằng đồng chỉ là ước tính.",
     "Không tin đăng nào ghi tiền đặt cọc. Theo [hướng dẫn đặt cọc của eno.vn](/rental-deposit-vietnam), một tháng tiền thuê là mức phổ biến đối với hợp đồng thuê nhà ở tại Việt Nam.",
     "Liên hệ qua **chat của eno.vn** tại [shop Housing Saigon](/housingsaigon). Tin đăng ghi rằng không chia sẻ số điện thoại.",
-    "Nếu ngân sách hàng tháng dưới khoảng {{vnd:10000000}}, hãy xem [GoPlus](/goplus) hoặc [tất cả tin cho thuê trên eno.vn](/c/rentals). Giá thuê niêm yết của Housing Saigon vào ngày 8 tháng 12 năm 2026 đều cao hơn mức đó."
+    "Nếu ngân sách hàng tháng dưới khoảng {{vnd:10000000}}, hãy xem [GoPlus](/goplus) hoặc [tất cả tin cho thuê trên eno.vn](/c/rentals). GoPlus chỉ cho khách là người Việt Nam thuê. Giá thuê niêm yết của Housing Saigon vào ngày 8 tháng 12 năm 2026 đều cao hơn mức đó."
   ],
   "sections": [
     {
@@ -124,7 +124,7 @@
           "type": "callout",
           "tone": "note",
           "title": "Vì sao các con số bằng đồng trông chính xác một cách lạ thường",
-          "text": "Housing Saigon định nhiều mức giá bằng đô la Mỹ. Tin đăng trên eno.vn của họ quy đổi theo tỷ giá {{vnd:25783}} mỗi đô la, đó là lý do bạn thấy những con số như {{vnd:38674500}}. Tin đăng Sailing Tower cũng ghi giá thuê có thể thương lượng. Hãy thỏa thuận tiền thuê thành một số tiền cố định bằng đồng cho cả thời hạn, như [hướng dẫn thuê nhà của eno.vn](/renting-an-apartment-vietnam-foreigner) khuyên, để tiền thuê không thay đổi theo tỷ giá."
+          "text": "Housing Saigon định nhiều mức giá bằng đô la Mỹ. Tin đăng trên eno.vn của họ quy đổi theo tỷ giá {{vnd:25783}} mỗi đô la, đó là lý do bạn thấy những con số như {{vnd:38674500}}. Tin đăng Sailing Tower cũng ghi giá thuê có thể thương lượng. Từ ngày 1 tháng 12 năm 2026, giá ghi trong hợp đồng không được tính bằng ngoại tệ, trừ trường hợp pháp luật cho phép, [theo Công an tỉnh Lâm Đồng](https://congan.lamdong.gov.vn/nhung-quy-dinh-moi-ve-tai-chinh-tien-te-co-hieu-luc-tu-thang-122026-va-khuyen-cao-phong-ngua-vi-pham-phap-luat-N12436.aspx). Hãy thỏa thuận tiền thuê thành một số tiền cố định bằng đồng cho cả thời hạn, như [hướng dẫn thuê nhà của eno.vn](/renting-an-apartment-vietnam-foreigner) khuyên, để tiền thuê không thay đổi theo tỷ giá."
         }
       ]
     },
@@ -191,7 +191,7 @@
             },
             {
               "title": "Thanh toán và xác nhận việc khai báo với công an phường",
-              "text": "Chỉ thanh toán sau khi ký. Chủ nhà, hoặc quản lý tòa nhà thay mặt họ, phải khai báo bạn với công an phường trong vòng 12 giờ kể từ khi chuyển vào, theo [hướng dẫn thuê nhà của eno.vn](/renting-an-apartment-vietnam-foreigner). Hãy hỏi ai sẽ làm việc này."
+              "text": "Chỉ thanh toán sau khi ký. Chủ nhà, hoặc quản lý tòa nhà thay mặt họ, phải khai báo bạn với công an phường qua mạng ngay khi bạn chuyển vào; nếu dùng phiếu giấy thì phiếu phải đến công an trong 12 giờ, hoặc 24 giờ ở vùng sâu, vùng xa, theo [Công an tỉnh An Giang](https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa). Hãy hỏi ai sẽ làm việc này."
             },
             {
               "title": "Ghi lại biên bản bàn giao",
@@ -267,7 +267,7 @@
         },
         {
           "type": "p",
-          "text": "Ba nhóm người nên tìm nơi khác. Nhóm thứ nhất là người có ngân sách dưới khoảng {{vnd:10000000}} một tháng, vì giá thuê niêm yết của Housing Saigon vào ngày 8 tháng 12 năm 2026 bắt đầu từ {{vnd:12890000}}. Nhóm thứ hai là người muốn thuê một phòng thay vì cả căn hộ. Nhóm thứ ba là người ở dưới 6 tháng. Cả ba nhóm đều có thể bắt đầu với [GoPlus](/goplus) hoặc [tất cả tin cho thuê trên eno.vn](/c/rentals)."
+          "text": "Ba nhóm người nên tìm nơi khác. Nhóm thứ nhất là người có ngân sách dưới khoảng {{vnd:10000000}} một tháng, vì giá thuê niêm yết của Housing Saigon vào ngày 8 tháng 12 năm 2026 bắt đầu từ {{vnd:12890000}}. Nhóm thứ hai là người muốn thuê một phòng thay vì cả căn hộ. Nhóm thứ ba là người ở dưới 6 tháng. Cả ba nhóm đều có thể bắt đầu với [GoPlus](/goplus) hoặc [tất cả tin cho thuê trên eno.vn](/c/rentals). GoPlus chỉ cho khách là người Việt Nam thuê."
         }
       ]
     },
@@ -310,7 +310,7 @@
     },
     {
       "q": "Tôi chỉ có ngân sách nhỏ và cần chỗ ở TP. Hồ Chí Minh vào tháng sau. Nên dùng Housing Saigon hay lựa chọn khác?",
-      "a": "Ngân sách nhỏ nên tìm nơi khác. Ngày 8 tháng 12 năm 2026, tin đăng của Housing Saigon trên eno.vn chủ yếu là căn hộ 2 đến 4 phòng ngủ trong tòa nhà được quản lý, với thời hạn tối thiểu 6 hoặc 12 tháng. GoPlus, một đối tác chính thức khác của eno.vn, có các phòng studio và căn hộ nhỏ ở Gò Vấp, Bình Thạnh và Quận 12, còn mục cho thuê trên eno.vn cho thấy chủ nhà và môi giới ở nhiều quận."
+      "a": "Ngân sách nhỏ nên tìm nơi khác. Ngày 8 tháng 12 năm 2026, tin đăng của Housing Saigon trên eno.vn chủ yếu là căn hộ 2 đến 4 phòng ngủ trong tòa nhà được quản lý, với thời hạn tối thiểu 6 hoặc 12 tháng. GoPlus, một đối tác chính thức khác của eno.vn, có các phòng studio và căn hộ nhỏ ở Gò Vấp, Bình Thạnh và Quận 12, chỉ cho khách là người Việt Nam thuê, còn mục cho thuê trên eno.vn cho thấy chủ nhà và môi giới ở nhiều quận."
     },
     {
       "q": "Housing Saigon có thu tiền đặt cọc không?",
@@ -342,6 +342,16 @@
       "title": "Latest properties in Ho Chi Minh City – flats for rent",
       "publisher": "Expat.com",
       "url": "https://www.expat.com/en/housing/asia/vietnam/ho-chi-minh-city/flats-for-rent.html"
+    },
+    {
+      "title": "Quy định mới về tài chính, tiền tệ có hiệu lực từ tháng 12/2026",
+      "publisher": "Công an tỉnh Lâm Đồng",
+      "url": "https://congan.lamdong.gov.vn/nhung-quy-dinh-moi-ve-tai-chinh-tien-te-co-hieu-luc-tu-thang-122026-va-khuyen-cao-phong-ngua-vi-pham-phap-luat-N12436.aspx"
+    },
+    {
+      "title": "Khai báo tạm trú cho người nước ngoài tại Việt Nam (thực hiện tại Công an cấp xã)",
+      "publisher": "Công an tỉnh An Giang",
+      "url": "https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa"
     }
   ],
   "related": [

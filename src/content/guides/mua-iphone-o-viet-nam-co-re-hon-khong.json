@@ -8,9 +8,9 @@
   "keyPoints": [
     "Ngày 2/12/2026, The Mac Index xếp Việt Nam **thứ 34 trên 36 nước** về giá iPhone 17 256GB và thứ 34 trên 39 nước về giá iPhone 18 Pro 256GB. Trang này tính Việt Nam theo giá đầy đủ, còn Nhật, Thái Lan, Singapore đã trừ khoản hoàn thuế cho khách du lịch.",
     "Theo The Mac Index ngày 2/12/2026, giá Mỹ đã cộng khoảng 8% thuế bán hàng vẫn thấp hơn giá Việt Nam khoảng 13% với iPhone 18 Pro 256GB và khoảng 9% với iPhone 17 256GB.",
-    "Trên cửa hàng trực tuyến của Apple Việt Nam, iPhone 17 256GB giá {{vnd:28999000}} và iPhone 18 Pro 256GB giá {{vnd:38999000}}, đã gồm thuế (đọc ngày 2/12/2026).",
+    "Trên cửa hàng trực tuyến của Apple Việt Nam, iPhone 17 256GB giá {{vnd:29536000}} và iPhone 18 Pro 256GB giá {{vnd:39722000}}, đã gồm thuế (đọc ngày 1/1/2027).",
     "Theo GenK ngày 14/9/2026, lúc ra mắt iPhone 18 Pro Max 256GB ở Việt Nam đứng **thứ 6 trên 7 thị trường**: Mỹ, Nhật, Thái Lan, Hồng Kông và Malaysia rẻ hơn, chỉ Singapore đắt hơn một chút.",
-    "Ngày 2/12/2026, chuỗi bán lẻ chính hãng bán iPhone 17 và iPhone 18 Pro thấp hơn giá Apple nhiều nhất khoảng 5%. iPhone Air ở Thế Giới Di Động giá {{vnd:22990000}}, thấp hơn giá Apple khoảng một phần ba.",
+    "Ngày 1/1/2027, chuỗi bán lẻ chính hãng bán iPhone 17 và iPhone 18 Pro thấp hơn giá Apple nhiều nhất khoảng 7%. iPhone Air ở Thế Giới Di Động giá {{vnd:23590000}} trên trang sản phẩm tại TP.HCM (trang danh sách iPhone ghi {{vnd:22990000}}), thấp hơn giá Apple khoảng một phần ba, nhưng trang sản phẩm ghi tạm hết hàng tại đây trong ngày đó.",
     "Hàng **VN/A** được bảo hành tại các trung tâm Apple ủy quyền ở Việt Nam. Người mang hộ chiếu nước ngoài, kể cả Việt kiều, được hoàn **85% thuế VAT** khi mang máy ra khỏi Việt Nam, nếu hóa đơn từ một cửa hàng trong một ngày đạt tối thiểu {{vnd:2000000}} và lập không quá 60 ngày trước khi đi."
   ],
   "sections": [
@@ -166,11 +166,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Apple Việt Nam bán một mức giá chung cho cả nước, đã gồm thuế và miễn phí giao hàng. Các chuỗi bán lẻ chính hãng thường bán thấp hơn một chút, và có mẫu được giảm sâu. Bảng dưới là giá trên cửa hàng trực tuyến của Apple ngày 2/12/2026."
+          "text": "Apple Việt Nam bán một mức giá chung cho cả nước, đã gồm thuế và miễn phí giao hàng. Các chuỗi bán lẻ chính hãng thường bán thấp hơn một chút, và có mẫu được giảm sâu. Bảng dưới là giá trên cửa hàng trực tuyến của Apple ngày 1/1/2027. Giá này cao hơn khoảng 1,9% so với giá đọc hồi tháng 12/2026, và từ ngày 1/1/2027 thuế VAT [đã trở lại 10% thay vì 8%](https://luatvietnam.vn/thue-phi-le-phi/danh-sach-hang-hoa-dich-vu-tro-lai-vat-10-tu-01-01-2027-565-117883-article.html). Bảng xếp hạng The Mac Index ở trên tính theo giá tháng 12."
         },
         {
           "type": "table",
-          "caption": "Giá trên Apple Store trực tuyến Việt Nam, đã gồm thuế, đọc trên apple.com/vn ngày 2/12/2026",
+          "caption": "Giá trên Apple Store trực tuyến Việt Nam, đã gồm thuế, đọc trên apple.com/vn ngày 1/1/2027",
           "headers": [
             "Mẫu",
             "256GB",
@@ -181,31 +181,31 @@
           "rows": [
             [
               "iPhone 17",
-              "{{vnd:28999000}}",
-              "{{vnd:35499000}}",
+              "{{vnd:29536000}}",
+              "{{vnd:36156000}}",
               "không có",
               "không có"
             ],
             [
               "iPhone Air",
-              "{{vnd:34999000}}",
-              "{{vnd:41499000}}",
-              "{{vnd:54499000}}",
+              "{{vnd:35648000}}",
+              "{{vnd:42268000}}",
+              "{{vnd:55508000}}",
               "không có"
             ],
             [
               "iPhone 18 Pro",
-              "{{vnd:38999000}}",
-              "{{vnd:45499000}}",
-              "{{vnd:58499000}}",
-              "{{vnd:77999000}}"
+              "{{vnd:39722000}}",
+              "{{vnd:46342000}}",
+              "{{vnd:59582000}}",
+              "{{vnd:79442000}}"
             ],
             [
               "iPhone 18 Pro Max",
-              "{{vnd:41999000}}",
-              "{{vnd:48499000}}",
-              "{{vnd:61499000}}",
-              "{{vnd:80999000}}"
+              "{{vnd:42777000}}",
+              "{{vnd:49397000}}",
+              "{{vnd:62637000}}",
+              "{{vnd:82497000}}"
             ]
           ]
         },
@@ -215,11 +215,11 @@
         },
         {
           "type": "p",
-          "text": "Với iPhone 17 và iPhone 18 Pro, các chuỗi lớn chỉ bán thấp hơn giá Apple nhiều nhất khoảng 5%. iPhone Air là ngoại lệ, thấp hơn khoảng một phần ba. Bảng dưới là giá đọc trên trang của từng chuỗi ngày 2/12/2026."
+          "text": "Với iPhone 17 và iPhone 18 Pro, các chuỗi lớn chỉ bán thấp hơn giá Apple nhiều nhất khoảng 7%. iPhone Air là ngoại lệ, thấp hơn khoảng một phần ba. Bảng dưới là giá đọc trên trang của từng chuỗi ngày 1/1/2027."
         },
         {
           "type": "table",
-          "caption": "Giá bản 256GB tại các chuỗi bán lẻ so với giá Apple Việt Nam, đọc trên trang từng chuỗi ngày 2/12/2026",
+          "caption": "Giá bản 256GB tại các chuỗi bán lẻ so với giá Apple Việt Nam, đọc trên trang từng chuỗi ngày 1/1/2027",
           "headers": [
             "Mẫu",
             "Giá Apple",
@@ -229,27 +229,27 @@
           "rows": [
             [
               "iPhone 17",
-              "{{vnd:28999000}}",
-              "{{vnd:27590000}} ([Di Động Việt](https://didongviet.vn/iphone-17.html)); {{vnd:28490000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-17))",
-              "Khoảng 5% (Di Động Việt), khoảng 2% (FPT Shop)"
+              "{{vnd:29536000}}",
+              "{{vnd:27490000}} ([Di Động Việt](https://didongviet.vn/iphone-17.html)); {{vnd:28990000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-17))",
+              "Khoảng 7% (Di Động Việt), khoảng 2% (FPT Shop)"
             ],
             [
               "iPhone 18 Pro",
-              "{{vnd:38999000}}",
-              "{{vnd:38690000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-18-series))",
-              "Dưới 1%"
+              "{{vnd:39722000}}",
+              "{{vnd:37590000}} ([FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-18-series))",
+              "Khoảng 5%"
             ],
             [
               "iPhone Air",
-              "{{vnd:34999000}}",
-              "{{vnd:22990000}} ([Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-air), giá tại TP.HCM)",
+              "{{vnd:35648000}}",
+              "{{vnd:23590000}} ([Thế Giới Di Động](https://www.thegioididong.com/dtdd/iphone-air), trang sản phẩm)",
               "Khoảng một phần ba"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Giá ở chuỗi lên xuống theo từng đợt khuyến mãi. Thế Giới Di Động ghi giá iPhone Air trên là giá sau khi chọn ưu đãi giảm trực tiếp, và giá có thể khác giữa các tỉnh. Các chuỗi còn có khuyến mãi riêng theo cách thanh toán và chương trình thu cũ đổi mới. Hãy xem giá cuối cùng tại cửa hàng."
+          "text": "Giá ở chuỗi lên xuống theo từng đợt khuyến mãi. Thế Giới Di Động ghi bảng giá được cập nhật ngày 31/12/2026 và giá có thể thay đổi theo tồn kho, khuyến mãi. [Trang iPhone 18 Pro của FPT Shop](https://fptshop.com.vn/dien-thoai/iphone-18-pro) hiện các mức giá khác nhau ở những chỗ khác nhau, và có một ưu đãi chạy đến ngày 3/1. Hãy xem giá cuối cùng tại cửa hàng."
         }
       ]
     },
@@ -305,7 +305,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hãy so giá chuỗi bán lẻ chính hãng với apple.com/vn cho đúng mẫu bạn muốn. Ngày 2/12/2026, với iPhone 17 và iPhone 18 Pro, chuỗi chỉ rẻ hơn Apple nhiều nhất khoảng 5%, nên mua trên Apple trực tuyến cũng không thiệt bao nhiêu. Với mẫu đang được giảm sâu như iPhone Air, chuỗi rẻ hơn hẳn. Apple mở [cửa hàng trực tuyến cho Việt Nam](https://www.apple.com/vn/newsroom/2023/05/apple-launches-apple-store-online-in-vietnam/) ngày 18/5/2023. Cửa hàng có nhân viên tư vấn bằng tiếng Việt và có chương trình Apple Trade In (thu máy cũ, trừ vào giá máy mới)."
+          "text": "Hãy so giá chuỗi bán lẻ chính hãng với apple.com/vn cho đúng mẫu bạn muốn. Ngày 1/1/2027, với iPhone 17 và iPhone 18 Pro, chuỗi chỉ rẻ hơn Apple nhiều nhất khoảng 7%, nên mua trên Apple trực tuyến cũng không thiệt bao nhiêu. Với mẫu đang được giảm sâu như iPhone Air, chuỗi rẻ hơn hẳn. Apple mở [cửa hàng trực tuyến cho Việt Nam](https://www.apple.com/vn/newsroom/2023/05/apple-launches-apple-store-online-in-vietnam/) ngày 18/5/2023. Cửa hàng có nhân viên tư vấn bằng tiếng Việt và có chương trình Apple Trade In (thu máy cũ, trừ vào giá máy mới)."
         },
         {
           "type": "table",
@@ -430,7 +430,7 @@
     },
     {
       "q": "Mua iPhone ở đâu rẻ nhất Việt Nam?",
-      "a": "Giá iPhone ở các chuỗi bán lẻ chính hãng như Di Động Việt, FPT Shop và Thế Giới Di Động thường thấp hơn giá Apple Việt Nam một chút. Ngày 2/12/2026, với iPhone 17 và iPhone 18 Pro, mức thấp hơn nhiều nhất chỉ khoảng 5%. Riêng iPhone Air được giảm sâu, thấp hơn giá Apple khoảng một phần ba. Giá chuỗi thay đổi theo khuyến mãi, nên hãy so giá ngay trước khi mua."
+      "a": "Giá iPhone ở các chuỗi bán lẻ chính hãng như Di Động Việt, FPT Shop và Thế Giới Di Động thường thấp hơn giá Apple Việt Nam một chút. Ngày 1/1/2027, với iPhone 17 và iPhone 18 Pro, mức thấp hơn nhiều nhất chỉ khoảng 7%. Riêng iPhone Air được giảm sâu, thấp hơn giá Apple khoảng một phần ba. Giá chuỗi thay đổi theo khuyến mãi, nên hãy so giá ngay trước khi mua."
     },
     {
       "q": "Mua iPhone ở Nhật hay Thái Lan có rẻ hơn Việt Nam không?",
@@ -505,6 +505,11 @@
       "url": "https://vietnamlawmagazine.vn/electronic-vat-refund-process-for-foreign-visitors-standardised-80117.html"
     },
     {
+      "title": "Danh sách hàng hóa, dịch vụ trở lại VAT 10% từ 01/01/2027",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/thue-phi-le-phi/danh-sach-hang-hoa-dich-vu-tro-lai-vat-10-tu-01-01-2027-565-117883-article.html"
+    },
+    {
       "title": "iPhone 17 prices by country",
       "publisher": "The Mac Index",
       "url": "https://themacindex.com/vn/products/iphone-17"
@@ -535,18 +540,28 @@
       "url": "https://fptshop.com.vn/dien-thoai/iphone-18-series"
     },
     {
-      "title": "Điện thoại iPhone Air",
+      "title": "iPhone 18 Pro",
+      "publisher": "FPT Shop",
+      "url": "https://fptshop.com.vn/dien-thoai/iphone-18-pro"
+    },
+    {
+      "title": "Điện thoại iPhone",
       "publisher": "Thế Giới Di Động",
-      "url": "https://www.thegioididong.com/dtdd/iphone-air"
+      "url": "https://www.thegioididong.com/dtdd-apple-iphone"
     },
     {
       "title": "So sánh iPhone VN/A với iPhone LL/A: nên mua loại nào?",
       "publisher": "Điện Máy Xanh",
       "url": "https://www.dienmayxanh.com/kinh-nghiem-hay/so-sanh-iphone-vn-a-voi-iphone-ll-a-nen-mua-loai-1457009"
+    },
+    {
+      "title": "iPhone Air 256GB",
+      "publisher": "Thế Giới Di Động",
+      "url": "https://www.thegioididong.com/dtdd/iphone-air"
     }
   ],
   "related": [],
-  "lastChecked": "2026-12-02",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "e165fb1cc05bb78fd25551eb2647c4d5bb46dc50183e0dad64b86498f15e7833",

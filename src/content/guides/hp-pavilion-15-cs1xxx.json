@@ -215,7 +215,7 @@
         },
         {
           "type": "p",
-          "text": "This matters because many 15-cs1 units shipped with Windows 10 Home, and [Microsoft ended Windows 10 support on 14 October 2025](https://www.microsoft.com/en-us/windows/end-of-support). Ask whether the laptop is on Windows 11 already and whether Windows is activated (Settings > System > Activation). A seller who has wiped the drive and left no operating system is selling a different product. [Our guide to laptops sold without Windows](/guides/freedos-laptop) explains what that means for you."
+          "text": "This matters because many 15-cs1 units shipped with Windows 10 Home, and [Microsoft ended Windows 10 support on 14 October 2025](https://www.microsoft.com/en-us/windows/end-of-support). Ask whether the laptop is on Windows 11 already and whether Windows is activated (Settings > System > Activation). A seller who has wiped the drive and left no operating system is selling a different product. [Our guide to laptops sold without Windows](/guides/freedos-laptop) explains what that means for you. A unit still on Windows 10 can keep getting security updates until 12 October 2027 through Microsoft's consumer [Extended Security Updates](https://www.microsoft.com/en-us/windows/extended-security-updates) programme."
         }
       ]
     },
@@ -271,7 +271,7 @@
         },
         {
           "type": "p",
-          "text": "Two things move the price most: whether the unit has discrete NVIDIA graphics and whether it has an SSD. A shop sale usually includes a warranty that a private sale lacks. According to its product pages, as of November 2026, Điện Thoại Vui gives 6 months on the cs3011TU above. Laptop Cũ Bình Dương gives 3 months on hardware for its cs1xxx. One Chợ Tốt listing gives an i7-8650U, which is not a processor Notebookcheck lists for any 15-cs model, so ask that seller for the label. Binh Duong has been part of Ho Chi Minh City since 1 July 2025, although listings still use the old name."
+          "text": "Two things move the price most: whether the unit has discrete NVIDIA graphics and whether it has an SSD. A shop sale usually includes a warranty that a private sale lacks. According to its product pages, as of November 2026, Điện Thoại Vui gives 6 months on the cs3011TU above. Laptop Cũ Bình Dương gives 3 months on hardware for its cs1xxx. One Chợ Tốt listing gives an i7-8650U, which is not a processor Notebookcheck lists for any 15-cs model, so ask that seller for the label. Binh Duong has been part of Ho Chi Minh City since 1 July 2025, although listings still use the old name. On 1 January 2027 the [same Chợ Tốt page](https://www.chotot.com/mua-ban-laptop-hp-pavilion-15-cu-gia-tu-5-trieu-den-10-trieu-sf83IaNUYzLQUb) showed 15-cs listings from {{vnd:5000000}} to {{vnd:7900000}}, mostly 10th-generation cs3 units. The one 8th-generation laptop was a 15-cs2058TX (i7-8565U, 8GB, 250GB) at {{vnd:5500000}} in Ho Chi Minh City. The same day, [Điện Thoại Vui](https://dienthoaivui.com.vn/laptop-hp-pavilion-15-cs3011tu-8qn96pa-cu-dep) asked {{vnd:5690000-6690000}} for the cs3011TU, by cosmetic grade."
         }
       ]
     },
@@ -414,10 +414,15 @@
       "title": "HP Pavilion 15 (CS1xxx) i5-8265U/8GB/1TB/MX130/Win10",
       "publisher": "Laptop Cũ Bình Dương",
       "url": "https://laptopcubinhduong.vn/hp-pavilion-15-cs1xxx-i5-8265u/"
+    },
+    {
+      "title": "Windows 10 Consumer Extended Security Updates (ESU)",
+      "publisher": "Microsoft",
+      "url": "https://www.microsoft.com/en-us/windows/extended-security-updates"
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-29",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "f41c24374944b1445a1ccb5773afa71946c4544c29d22ab0f63a0141f586cfa4",

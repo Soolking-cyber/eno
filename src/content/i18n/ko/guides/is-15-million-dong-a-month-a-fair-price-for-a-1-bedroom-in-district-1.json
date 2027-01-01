@@ -1,5 +1,5 @@
 {
- "source": "772f4a3523b99476",
+ "source": "89160d7ae077101f",
  "strings": {
   "Fair rent for a one-bedroom in District 1, HCMC (2026)": "호찌민 1군 침실 1개 아파트 적정 월세 (2026)",
   "Renting in Saigon": "사이공 임대 가이드",
@@ -48,7 +48,7 @@
   "All of Nguyen Cu Trinh, Cau Kho and Co Giang, plus the rest of Cau Ong Lanh": "Nguyen Cu Trinh, Cau Kho, Co Giang 전체, Cau Ong Lanh 나머지",
   "What does the price include, and what comes on top?": "가격에 무엇이 포함되고, 추가로 드는 비용은 무엇일까?",
   "In most cases, the rent covers only the flat. According to [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/), electricity, water and internet are almost never included. Visreal also says the building's management fee is charged per square metre each month and is only sometimes included.": "대부분 월세는 집값만 포함합니다. [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/)에 따르면 전기, 수도, 인터넷은 거의 포함되지 않습니다. Visreal은 건물 관리비가 매월 제곱미터당으로 부과되며 포함되는 경우는 가끔뿐이라고도 말합니다.",
-  "**Tax:** according to [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/), a landlord who passes the rental tax on adds about 10% (5% personal income tax and 5% VAT). Ask whether the rent you were quoted includes tax.": "**세금:** [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/)에 따르면 임대 세금을 세입자에게 넘기는 집주인은 약 10%(개인소득세 5%, 부가가치세 5%)를 더합니다. 안내받은 월세에 세금이 포함되어 있는지 물어보세요.",
+  "**Tax:** according to [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/), a landlord who passes the rental tax on adds about 10% (5% personal income tax and 5% VAT). Ask whether the rent you were quoted includes tax. No rental tax is due in 2027 if the landlord's yearly rent from all properties is {{vnd:1000000000}} or less (see [rental income tax for landlords](/guides/landlord-rental-income-tax-vietnam-2026)).": "**세금:** [Visreal](https://visreal.vn/how-much-to-rent-1-bedroom-apartment-in-ho-chi-minh/)에 따르면 임대 세금을 세입자에게 넘기는 집주인은 약 10%(개인소득세 5%, 부가가치세 5%)를 더합니다. 안내받은 월세에 세금이 포함되어 있는지 물어보세요. 집주인이 모든 부동산에서 얻는 연간 임대료가 {{vnd:1000000000}} 이하이면 2027년에는 임대 세금이 부과되지 않습니다([집주인의 임대소득세](/guides/landlord-rental-income-tax-vietnam-2026) 참조).",
   "**Electricity:** the tariff is tiered, so a flat with air conditioning running all day costs much more each month. See [electricity tiers for renters](/guides/electricity-tiers-rented-home-vietnam).": "**전기:** 요금은 누진제라서 에어컨을 하루 종일 켜는 집은 매달 훨씬 더 많이 나옵니다. [세입자를 위한 전기 요금 구간](/guides/electricity-tiers-rented-home-vietnam)을 보세요.",
   "**Water:** see [water prices per m³ in Ho Chi Minh City](/guides/tap-water-tiers-ho-chi-minh-city).": "**수도:** [호찌민시 수도 요금(m³당)](/guides/tap-water-tiers-ho-chi-minh-city)을 보세요.",
   "**Deposit:** usually paid before you move in. See [rental deposits in Vietnam](/rental-deposit-vietnam) for how to get it back.": "**보증금:** 보통 입주 전에 냅니다. 돌려받는 방법은 [베트남의 임대 보증금](/rental-deposit-vietnam)을 보세요.",

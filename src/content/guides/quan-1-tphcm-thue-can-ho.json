@@ -85,7 +85,7 @@
         },
         {
           "type": "p",
-          "text": "Theo [Báo Việt Nam News](https://vietnamnews.vn/society/1687512/hcm-city-announces-fares-for-its-metro-line-1.html) tháng 11/2024, vé lượt trả tiền mặt có giá {{vnd:7000-20000}} tùy quãng đường, vé ngày {{vnd:40000}} và vé tháng {{vnd:300000}}. Giá vé có thể thay đổi nên bạn hãy xem lại ở nhà ga."
+          "text": "Theo [Báo Việt Nam News](https://vietnamnews.vn/society/1687512/hcm-city-announces-fares-for-its-metro-line-1.html) tháng 11/2024, vé lượt trả tiền mặt có giá {{vnd:7000-20000}} tùy quãng đường, vé ngày {{vnd:40000}} và vé tháng {{vnd:300000}}. Giá vé có thể thay đổi nên bạn hãy xem lại ở nhà ga. Xe buýt thì rẻ hơn trong năm 2027: từ ngày 1/1 đến 31/12, hành khách không phải trả tiền vé trên các tuyến có toàn bộ lộ trình trong TP.HCM, theo [Tiền Phong](https://tienphong.vn/tphcm-mien-phi-ve-xe-buyt-cho-nguoi-dan-trong-nam-2027-post1901548.tpo). Bạn vẫn phải xác thực mỗi lượt đi khi lên xe, bằng thẻ ngân hàng, ví điện tử, thanh toán không tiếp xúc hoặc mã QR trên thẻ căn cước, theo [Bnews ngày 31/12/2026](https://bnews.vn/tp-hcm-mien-phi-xe-buyt-tu-ngay-1-1-2027-huong-dan-di-xe-mien-phi-dip-tet-duong-lich/469436.html). Quy định này không miễn vé metro cho mọi người."
         },
         {
           "type": "h3",
@@ -232,7 +232,7 @@
             },
             {
               "title": "Nhắn tin hỏi căn còn trống không",
-              "text": "Muốn biết căn còn trống không, bạn hãy nhắn tin cho chủ nhà, môi giới hoặc đối tác qua chat trên eno.vn. Tin có nhãn Official partner đến từ GoPlus, một đối tác chính thức của eno.vn, và GoPlus tự trả lời tin nhắn về các tin của mình trong khung chat eno.vn. Với tin liên kết, nút trên tin sẽ mở tin gốc ở trang nguồn, nơi bạn hỏi trực tiếp người đăng."
+              "text": "Muốn biết căn còn trống không, bạn hãy nhắn tin cho chủ nhà, môi giới hoặc đối tác qua chat trên eno.vn. Tin có nhãn Official partner đến từ GoPlus, một đối tác chính thức của eno.vn, và GoPlus tự trả lời tin nhắn về các tin của mình trong khung chat eno.vn. GoPlus chỉ cho khách là người Việt Nam thuê. Với tin liên kết, nút trên tin sẽ mở tin gốc ở trang nguồn, nơi bạn hỏi trực tiếp người đăng."
             }
           ]
         },
@@ -418,6 +418,16 @@
       "title": "A Post-Merger Guide To Ho Chi Minh City: Understanding The City",
       "publisher": "Vietcetera",
       "url": "https://vietcetera.com/en/a-post-merger-guide-to-ho-chi-minh-city-understanding-the-city"
+    },
+    {
+      "title": "TPHCM miễn phí vé xe buýt cho người dân trong năm 2027",
+      "publisher": "Tiền Phong",
+      "url": "https://tienphong.vn/tphcm-mien-phi-ve-xe-buyt-cho-nguoi-dan-trong-nam-2027-post1901548.tpo"
+    },
+    {
+      "title": "TP.HCM miễn phí xe buýt từ ngày 1/1/2027",
+      "publisher": "Bnews (TTXVN)",
+      "url": "https://bnews.vn/tp-hcm-mien-phi-xe-buyt-tu-ngay-1-1-2027-huong-dan-di-xe-mien-phi-dip-tet-duong-lich/469436.html"
     }
   ],
   "related": [

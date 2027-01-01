@@ -11,7 +11,7 @@
     "The agency sets many of its prices in US dollars. Its listings show them in đồng at {{vnd:25783}} per dollar and say the đồng figure is approximate.",
     "No listing states the deposit. One month's rent is the norm on a residential lease in Vietnam, according to [eno.vn's deposit guide](/rental-deposit-vietnam).",
     "Contact goes through **eno.vn chat** on [the Housing Saigon shop](/housingsaigon). The listings say no phone number is shared.",
-    "For a monthly budget under about {{vnd:10000000}}, look at [GoPlus](/goplus) or [all rentals on eno.vn](/c/rentals). Housing Saigon's asking rents on 8 December 2026 all sat above that level."
+    "For a monthly budget under about {{vnd:10000000}}, look at [GoPlus](/goplus) or [all rentals on eno.vn](/c/rentals). GoPlus rents to Vietnamese tenants only. Housing Saigon's asking rents on 8 December 2026 all sat above that level."
   ],
   "sections": [
     {
@@ -124,7 +124,7 @@
           "type": "callout",
           "tone": "note",
           "title": "Why the đồng figures look oddly precise",
-          "text": "Housing Saigon sets many of its prices in US dollars. Its eno.vn listings convert them at {{vnd:25783}} per dollar, which is why you see figures like {{vnd:38674500}}. The Sailing Tower listing also says its rent is negotiable. Agree the rent as a fixed amount in đồng for the whole term, as [eno.vn's renting guide](/renting-an-apartment-vietnam-foreigner) recommends, so the rent does not move with the exchange rate."
+          "text": "Housing Saigon sets many of its prices in US dollars. Its eno.vn listings convert them at {{vnd:25783}} per dollar, which is why you see figures like {{vnd:38674500}}. The Sailing Tower listing also says its rent is negotiable. Since 1 December 2026, contract prices may not be written in foreign currency unless the law allows it, [according to Lam Dong police](https://congan.lamdong.gov.vn/nhung-quy-dinh-moi-ve-tai-chinh-tien-te-co-hieu-luc-tu-thang-122026-va-khuyen-cao-phong-ngua-vi-pham-phap-luat-N12436.aspx). Agree the rent as a fixed amount in đồng for the whole term, as [eno.vn's renting guide](/renting-an-apartment-vietnam-foreigner) recommends, so the rent does not move with the exchange rate."
         }
       ]
     },
@@ -191,7 +191,7 @@
             },
             {
               "title": "Pay and confirm the residence declaration",
-              "text": "Pay only after signing. The owner, or a building manager acting for them, must declare you to the ward police within 12 hours of move-in, according to [eno.vn's renting guide](/renting-an-apartment-vietnam-foreigner). Ask who will do it."
+              "text": "Pay only after signing. The owner, or a building manager acting for them, must declare you to the ward police online as soon as you move in; a paper form must reach them within 12 hours, or 24 in remote areas, according to [An Giang police](https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa). Ask who will do it."
             },
             {
               "title": "Record the handover",
@@ -267,7 +267,7 @@
         },
         {
           "type": "p",
-          "text": "Three groups are better served elsewhere. The first is anyone with a budget under about {{vnd:10000000}} a month, because Housing Saigon's asking rents on 8 December 2026 started at {{vnd:12890000}}. The second is anyone who wants a room rather than a whole apartment. The third is anyone staying under 6 months. All three can start with [GoPlus](/goplus) or [all rentals on eno.vn](/c/rentals)."
+          "text": "Three groups are better served elsewhere. The first is anyone with a budget under about {{vnd:10000000}} a month, because Housing Saigon's asking rents on 8 December 2026 started at {{vnd:12890000}}. The second is anyone who wants a room rather than a whole apartment. The third is anyone staying under 6 months. All three can start with [GoPlus](/goplus) or [all rentals on eno.vn](/c/rentals). GoPlus rents to Vietnamese tenants only."
         }
       ]
     },
@@ -310,7 +310,7 @@
     },
     {
       "q": "I only have a small budget and need a place in Ho Chi Minh City next month. Should I use Housing Saigon or something else?",
-      "a": "A small budget is better served elsewhere. On 8 December 2026, Housing Saigon's eno.vn listings were mostly 2- to 4-bedroom apartments in managed buildings, with minimum contracts of 6 or 12 months. GoPlus, another official eno.vn partner, lists studios and small flats in Go Vap, Binh Thanh and District 12, and the eno.vn rentals category shows landlords and agents across districts."
+      "a": "A small budget is better served elsewhere. On 8 December 2026, Housing Saigon's eno.vn listings were mostly 2- to 4-bedroom apartments in managed buildings, with minimum contracts of 6 or 12 months. GoPlus, another official eno.vn partner, lists studios and small flats in Go Vap, Binh Thanh and District 12, for Vietnamese tenants only, and the eno.vn rentals category shows landlords and agents across districts."
     },
     {
       "q": "Does Housing Saigon charge a deposit?",
@@ -342,6 +342,16 @@
       "title": "Latest properties in Ho Chi Minh City – flats for rent",
       "publisher": "Expat.com",
       "url": "https://www.expat.com/en/housing/asia/vietnam/ho-chi-minh-city/flats-for-rent.html"
+    },
+    {
+      "title": "New finance and currency rules in force from December 2026",
+      "publisher": "Lam Dong Provincial Police",
+      "url": "https://congan.lamdong.gov.vn/nhung-quy-dinh-moi-ve-tai-chinh-tien-te-co-hieu-luc-tu-thang-122026-va-khuyen-cao-phong-ngua-vi-pham-phap-luat-N12436.aspx"
+    },
+    {
+      "title": "Declaring temporary residence for foreigners at the commune-level police",
+      "publisher": "An Giang Provincial Police",
+      "url": "https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa"
     }
   ],
   "related": [

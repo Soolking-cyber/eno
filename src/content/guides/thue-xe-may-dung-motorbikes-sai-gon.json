@@ -1,12 +1,12 @@
 {
   "slug": "thue-xe-may-dung-motorbikes-sai-gon",
-  "title": "Dung Motorbikes TP. Hồ Chí Minh: các loại xe và giá (2026)",
+  "title": "Dung Motorbikes TP. Hồ Chí Minh: các loại xe và giá (2027)",
   "description": "Dung Motorbikes ở Quận 4: giá thuê ngày và tháng từng xe, trả xe một chiều tới tận Hà Nội, hạng bằng lái cho từng cỡ xe và những điều trang web chưa nêu.",
   "h1": "Dung Motorbikes, TP. Hồ Chí Minh: các loại xe, giá thuê theo ngày, theo tháng và thuê xe một chiều",
   "eyebrow": "Thuê xe máy",
-  "intro": "Dung Motorbikes là tiệm cho thuê, bán và sửa xe máy tại 01 Nguyễn Hữu Hào, Quận 4, TP. Hồ Chí Minh, có xe từ 50 đến 300 cc vào ngày 25 tháng 12 năm 2026. Tiệm cho thuê theo ngày hoặc tháng, nhận trả xe một chiều ở Nha Trang, Đà Nẵng, Hội An, Huế và Hà Nội. Bằng lái cấp mới cho xe trên 125 cc phải là hạng A, dù bài hướng dẫn cũ của tiệm ghi khác. Mức cọc, phí trả xe một chiều và giờ mở cửa không được công bố, nên hãy hỏi trước.",
+  "intro": "Dung Motorbikes là tiệm cho thuê, bán và sửa xe máy tại 01 Nguyễn Hữu Hào, Quận 4, TP. Hồ Chí Minh, có xe từ 50 đến 500 cc vào ngày 1 tháng 1 năm 2027. Tiệm cho thuê theo ngày hoặc tháng, nhận trả xe một chiều ở Nha Trang, Đà Nẵng, Hội An, Huế và Hà Nội. Bằng lái cấp mới cho xe trên 125 cc phải là hạng A, dù bài hướng dẫn cũ của tiệm ghi khác. Mức cọc, phí trả xe một chiều và giờ mở cửa không được công bố, nên hãy hỏi trước.",
   "keyPoints": [
-    "Ngày 25 tháng 12 năm 2026, [gian hàng Dung Motorbikes trên eno.vn](/dungmotorbikes) niêm yết giá thuê ngày từ {{vnd:160000}} cho Honda Wave 110 cc đến {{vnd:730000}} cho Honda CB300R.",
+    "Ngày 1 tháng 1 năm 2027, [gian hàng Dung Motorbikes trên eno.vn](/dungmotorbikes) niêm yết giá thuê ngày từ {{vnd:160000}} cho Honda Wave 110 cc đến {{vnd:1300000}} cho Honda CB500X.",
     "Giá tháng chỉ rẻ hơn trả theo ngày khi bạn thuê từ khoảng 20 đến 28 ngày trở lên, tùy xe.",
     "Các xe 150 và 155 cc cần bằng lái hạng A theo [luật có hiệu lực từ ngày 1 tháng 1 năm 2025](https://english.luatvietnam.vn/an-ninh-trat-tu/law-on-road-traffic-order-and-safety-2024-no-36-2024-qh15-360844-d1.html), trừ khi bạn có bằng A1 hoặc A2 của Việt Nam cấp trước ngày đó.",
     "Tiệm nhận cọc bằng hộ chiếu hoặc bằng tiền chuyển qua dịch vụ thanh toán trực tuyến, theo [trang chủ của tiệm](https://dungmotorbikes.com/) vào tháng 12 năm 2026. Hãy cọc tiền và giữ lại hộ chiếu, đồng thời hỏi xem tiệm có nhận cả tiền mặt không.",
@@ -37,11 +37,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Giá ngày từ {{vnd:160000}} đến {{vnd:730000}}, giá tháng từ {{vnd:3900000}} đến {{vnd:15590000}}. Đây là giá tại [gian hàng Dung Motorbikes trên eno.vn](/dungmotorbikes), đối tác chính thức của eno.vn, vào ngày 25 tháng 12 năm 2026."
+          "text": "Giá ngày từ {{vnd:160000}} đến {{vnd:1300000}}, giá tháng từ {{vnd:3890000}} đến {{vnd:15590000}}. Đây là giá tại [gian hàng Dung Motorbikes trên eno.vn](/dungmotorbikes), đối tác chính thức của eno.vn, vào ngày 1 tháng 1 năm 2027."
         },
         {
           "type": "table",
-          "caption": "Giá thuê xe Dung Motorbikes tại gian hàng trên eno.vn, 25 tháng 12 năm 2026, kèm hạng bằng lái cấp mới theo Luật 36/2024/QH15",
+          "caption": "Giá thuê xe Dung Motorbikes tại gian hàng trên eno.vn, 1 tháng 1 năm 2027, kèm hạng bằng lái cấp mới theo Luật 36/2024/QH15",
           "headers": [
             "Xe",
             "Hộp số",
@@ -76,6 +76,13 @@
               "Côn tay",
               "{{vnd:210000}}",
               "{{vnd:4680000}}",
+              "A1"
+            ],
+            [
+              "Detech Win 120",
+              "Côn tay",
+              "{{vnd:180000}}",
+              "{{vnd:3890000}}",
               "A1"
             ],
             [
@@ -121,6 +128,13 @@
               "A"
             ],
             [
+              "Yamaha FZ 150",
+              "Côn tay",
+              "{{vnd:260000}}",
+              "{{vnd:6490000}}",
+              "A"
+            ],
+            [
               "Honda XR 150",
               "Côn tay",
               "{{vnd:340000}}",
@@ -139,6 +153,13 @@
               "Côn tay",
               "{{vnd:730000}}",
               "{{vnd:15590000}}",
+              "A"
+            ],
+            [
+              "Honda CB500X",
+              "Côn tay",
+              "{{vnd:1300000}}",
+              "Không niêm yết",
               "A"
             ]
           ]
@@ -173,7 +194,7 @@
         },
         {
           "type": "p",
-          "text": "Trang web của tiệm còn giới thiệu Honda CB500X, mẫu xe không có trong bảng giá ở trên. [Trang xe côn tay](https://dungmotorbikes.com/motobike/manual/) ghi giá US$50 một ngày vào tháng 12 năm 2026. Trang này cũng có Yamaha FZ 150 và Detech Win 120. Hãy xác nhận xe còn sẵn trước khi lên kế hoạch."
+          "text": "Có. Gian hàng của tiệm trên eno.vn niêm yết Honda CB500X giá {{vnd:1300000}} một ngày, không có giá tháng, theo thông tin đọc ngày 1 tháng 1 năm 2027. Xe này cần bằng hạng A. [Trang xe côn tay](https://dungmotorbikes.com/motobike/manual/) của tiệm ghi giá US$50 một ngày. Hãy xác nhận xe còn sẵn trước khi lên kế hoạch."
         }
       ]
     },
@@ -529,7 +550,7 @@
     "getting-around-ho-chi-minh-city",
     "is-ho-chi-minh-city-safe"
   ],
-  "lastChecked": "2026-12-26",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "a4ef8056df5422a2bd0276fbec44e5991017aff179990f7babe3e7c24e0b1a41",

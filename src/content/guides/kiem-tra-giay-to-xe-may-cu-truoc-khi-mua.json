@@ -260,7 +260,7 @@
           "type": "ul",
           "items": [
             "**Thời gian:** công an có 2 ngày làm việc kể từ khi nhận đủ hồ sơ để cấp giấy đăng ký xe sau khi đổi chủ, theo [Thông tư 62/2026](https://luatvietnam.vn/cong-nghiep/thong-tu-62-2026-tt-bca-quy-dinh-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-435167-d1.html), ký ngày 18 tháng 5 năm 2026.",
-            "**Thuế:** mức thu là 1% từ lần nộp lệ phí trước bạ thứ hai của xe máy trở đi, theo [cổng thông tin chính sách của Chính phủ về Nghị định 175/2025](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm), có hiệu lực từ ngày 1 tháng 7 năm 2025. Hãy hỏi cơ quan thuế mức này được tính trên giá trị nào.",
+            "**Thuế:** mức thu là 1% từ lần nộp lệ phí trước bạ thứ hai của xe máy trở đi, theo [cổng thông tin chính sách của Chính phủ về Nghị định 175/2025](https://xaydungchinhsach.chinhphu.vn/nghi-dinh-175-2025-nd-cp-sua-doi-bo-sung-quy-dinh-ve-le-phi-truoc-ba-119250701125109117.htm), có hiệu lực từ ngày 1 tháng 7 năm 2025. Hãy hỏi cơ quan thuế mức này được tính trên giá trị nào. Từ ngày 15 tháng 8 năm 2026 đến hết ngày 28 tháng 2 năm 2027, công dân Việt Nam nộp hồ sơ trực tuyến được [giảm còn 0 đồng](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html), mỗi năm một lần và có mức trần, nếu đủ điều kiện trên VNeID.",
             "**Công chứng:** danh mục giấy tờ chuyển quyền sở hữu trong thông tư không nhắc đến công chứng. Hãy hỏi cơ quan đăng ký xe chấp nhận loại giấy nào trước khi ký."
           ]
         },
@@ -289,7 +289,7 @@
         {
           "type": "ul",
           "items": [
-            "**Kiểm tra máy móc và động cơ.** Hãy đưa theo thợ do bạn chọn, không phải thợ người bán giới thiệu.",
+            "**Kiểm tra máy móc và động cơ.** Hãy đưa theo thợ do bạn chọn, không phải thợ người bán giới thiệu. Tại TP. Hồ Chí Minh và Hà Nội, hãy hỏi cả năm sản xuất: [kiểm định khí thải xe máy bắt đầu từ ngày 1 tháng 7 năm 2027](https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html), và xe phải đạt Mức 2 từ ngày 1 tháng 1 năm 2028.",
             "**Lệ phí biển số và giấy đăng ký xe.** Hôm nay chúng tôi chưa xác nhận được mức hiện hành. Hãy hỏi cơ quan đăng ký xe.",
             "**Xe bạn đã mua đang có tranh chấp hoặc có thể là xe mất cắp.** Hãy trao đổi với công an hoặc luật sư.",
             "**Bán xe của bạn.** Xem [bán xe máy cũ tại TP. Hồ Chí Minh](/huong-dan/ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai)."
@@ -398,6 +398,16 @@
       "title": "Safety on eno.vn",
       "publisher": "eno.vn",
       "url": "https://eno.vn/safety"
+    },
+    {
+      "title": "Registration fee on used motorbikes cut to zero from 15 August 2026 (Vietnamese)",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html"
+    },
+    {
+      "title": "New rules for cars and motorbikes from 2027 (Vietnamese)",
+      "publisher": "VnExpress",
+      "url": "https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html"
     }
   ],
   "related": [
@@ -405,7 +415,7 @@
     "getting-around-ho-chi-minh-city",
     "leaving-vietnam-checklist-for-teachers"
   ],
-  "lastChecked": "2026-12-24",
+  "lastChecked": "2027-01-01",
   "images": {
     "hero": {
       "id": "0e665ebe6ef7d90384dc765ac0b24fc2dd1035b7fce24ea5c1feb419a95f0d14",
