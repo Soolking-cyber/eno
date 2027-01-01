@@ -216,8 +216,8 @@ const CONTENT: ArticleContent = {
           <P>
             When a foreigner moves into a Vietnamese property, the person responsible for declaring it to
             the ward police is the property owner, or a building manager acting for the owner — not the
-            tenant — within 12 hours of the tenant moving in (24 in remote areas). It is an ordinary landlord
-            obligation attached to letting a home, most of it now done online. Ask, before you sign, who will
+            tenant. Online, it is due as soon as the tenant arrives; on paper, within 12 hours (24 in remote
+            areas). It is an ordinary landlord obligation attached to letting a home, most of it now done online. Ask, before you sign, who will
             do it.
           </P>
           <P>
@@ -349,7 +349,7 @@ const CONTENT: ArticleContent = {
     },
     {
       q: 'Who has to declare my residence at the address?',
-      a: 'The property owner, or a building manager acting for the owner, not the tenant: they declare you to the ward police within 12 hours of moving in (24 in remote areas). It is a landlord obligation that comes with letting a home and is mostly handled online. Ask who will do it before you sign, and ask for a copy of the confirmation afterwards — the address on record is what utility accounts, deliveries, and bank and school paperwork depend on.',
+      a: 'The property owner, or a building manager acting for the owner, not the tenant: they declare you to the ward police, online as soon as you arrive or on paper within 12 hours (24 in remote areas). It is a landlord obligation that comes with letting a home and is mostly handled online. Ask who will do it before you sign, and ask for a copy of the confirmation afterwards — the address on record is what utility accounts, deliveries, and bank and school paperwork depend on.',
     },
     {
       q: 'What is usually excluded from the rent?',

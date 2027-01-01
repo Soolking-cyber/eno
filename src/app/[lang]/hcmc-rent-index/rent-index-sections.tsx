@@ -602,7 +602,7 @@ export function Methodology({ index, locale, snapshot }: { index: RentIndex | nu
           </li>
           <li>
             <Bilingual
-              en="eno.vn stopped importing from GoPlus on 16 December 2026, so its listings in later figures are as they stood that day or earlier, and some of those homes may already be rented."
+              en="eno.vn stopped importing from GoPlus on 16 December 2026, so GoPlus listings in later figures are as they stood that day or earlier, and some of those homes may already be rented."
               vi="Ngày 16/12/2026, eno.vn ngừng nhập tin từ GoPlus, nên tin của GoPlus trong các số liệu sau đó giữ nguyên như ngày 16/12 hoặc trước đó, và một số căn có thể đã được thuê."
             />
           </li>

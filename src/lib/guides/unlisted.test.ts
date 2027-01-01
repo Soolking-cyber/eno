@@ -12,7 +12,7 @@ const { libraryGuideMetadata } = await import('@/components/marketplace/library-
 const { matchGuides } = await import('@/lib/agent-search')
 
 describe('unlisted guides', () => {
-  const now = new Date('2026-12-20T00:00:00Z')
+  const now = new Date('2027-01-02T00:00:00Z')
 
   it('the GoPlus pair: live pages, out of every list', () => {
     expect([...UNLISTED_GUIDES].sort()).toEqual(['goplus-rentals-ho-chi-minh-city', 'goplus-thue-nha'])

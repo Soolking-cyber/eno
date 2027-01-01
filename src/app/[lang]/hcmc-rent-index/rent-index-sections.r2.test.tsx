@@ -250,7 +250,7 @@ describe('the method names the snapshot\'s sources', () => {
     // The import is off since 16 December 2026: the page may not say a 14-day rule still applies (2027-01-01).
     expect(items[nov + 2]).toBe(lang === 'vi'
       ? 'Ngày 16/12/2026, eno.vn ngừng nhập tin từ GoPlus, nên tin của GoPlus trong các số liệu sau đó giữ nguyên như ngày 16/12 hoặc trước đó, và một số căn có thể đã được thuê.'
-      : 'eno.vn stopped importing from GoPlus on 16 December 2026, so its listings in later figures are as they stood that day or earlier, and some of those homes may already be rented.')
+      : 'eno.vn stopped importing from GoPlus on 16 December 2026, so GoPlus listings in later figures are as they stood that day or earlier, and some of those homes may already be rented.')
     expect(items[nov]).not.toMatch(/counts only while|chỉ được tính khi/)
     // The method did not move: still the same rules version, printed from the constant.
     expect(items.join(' ')).toContain(`${lang === 'vi' ? 'Quy tắc phiên bản' : 'Rules version'} ${RENT_INDEX_RULES_VERSION}.`)
