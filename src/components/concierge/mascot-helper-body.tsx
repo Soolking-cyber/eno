@@ -1,6 +1,6 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/context/auth-context'
 import { useLanguage } from '@/context/language-context'
@@ -42,6 +42,8 @@ const COVERS = '[data-slot=dialog-content], [data-slot=sheet-content], [data-slo
 /** How far left of the screen's edge the bubble reaches. */
 const BUBBLE_REACH_PX = 340
 const PC = '(min-width: 64rem) and (pointer: fine)'
+const onPc = () => window.matchMedia(PC).matches
+const watchPc = (f: () => void) => { const m = window.matchMedia(PC); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }
 /** A clip is 13 s at most: one the phone paused or the network lost never leaves the bird talking. */
 const CLIP_MAX_MS = 20_000
 /** After its last word: a loudspeaker is a little behind, and the microphone must not hear the bird. */
@@ -113,6 +115,7 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
   const clearance = useConsentClearance()
   // Under the cookie card the bar holds still (globals.css `[data-consent-joined]`), and the bird stands over that card.
   const barGone = useTabBarGone() && !clearance
+  const pc = useSyncExternalStore(watchPc, onPc, () => false)
   const cookieCard = useConsentCard()
   const { bar, lift, covered } = useSurroundings(path)
   const filling = isFormPath(path)
@@ -240,7 +243,13 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
   const heard = () => { if (line && line !== 'cookies' && line !== 'later' && line !== 'search') noteMascotSaid(line) }
   /** The visitor's own ✕ on the bubble. The cookie line belongs to its card: only this, or an answer, ends it for the visit. */
   const dismiss = () => { if (line === 'cookies') noteMascotSaid(line); heard(); if (line === 'search') asks.end(); hide() }
-  const quiet = away || covered
+  /**
+   * ⛔ ON A PHONE IT LEAVES AND RETURNS WITH THE TAB BAR (owner, 2027-01-01: "make the mascot disappear when scrolled up with the
+   * bottom navbar on mobile"; on 2026-12-31 it stayed on screen and stood on the edge). Never in the middle of what the visitor
+   * asked it for: a question, its answer or its voice stays until it is over. A desktop has no bar: there it never leaves.
+   */
+  const tucked = barGone && !pc && !talking && !bubble?.asked
+  const quiet = away || covered || tucked
   const later = () => { heard(); hush(); setBubble({ line: 'later', asked: true, path }) }
   /** ⛔ Help that opens on another page never takes typed text with it: the person hears "later" and stays. */
   const mayLeave = () => {
@@ -339,23 +348,25 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
   )
   return (
     <div
-      ref={root} data-mascot-helper=""
+      ref={root} data-mascot-helper="" inert={tucked}
       className={cn(
         // `z-fab`: over the page and the tab bar, under every overlay and the cookie card. ⛔ The box takes no tap; its buttons do.
         'pointer-events-none fixed right-0 bottom-0 z-fab',
         // ⛔ ITS FEET STAND ON SOMETHING (owner, 2026-12-31: "looks like it walking on it"): the phone's tab bar, and the screen's edge
-        // while that bar has slid away. A desktop has no bar: there it keeps its gap from the edge (owner, the same day). The picture is empty for its last 1/18th, under the feet.
+        // while that bar has slid away and the visitor is talking to it. A desktop has no bar: there it keeps its gap from the edge (owner, the same day). The picture is empty for its last 1/18th, under the feet.
         barGone ? '[--mascot-floor:-3.5px]' : '[--mascot-floor:calc(3.5rem+var(--tabbar-inset,0px)-3.5px)]',
         'pc:[--mascot-floor:1rem]',
         // The rise is a `translate`: a bar or the cookie card arriving is never a layout shift.
-        'transition-[translate] duration-300 motion-reduce:transition-none',
+        'transition-[translate,visibility] duration-300 motion-reduce:transition-none',
+        // `visibility` flips at the end of the slide out and at the start of the way back.
+        tucked && 'invisible',
         // The talk window IS the mascot; the keyboard and the app's page sheet have no room for it.
         '[html[data-concierge]_&]:hidden [html.kb-open_&]:hidden [html.app-sheet_&]:hidden',
         covered && 'hidden',
       )}
       style={{
         // Above the floor, a pinned bar or the cookie card, whichever is highest, and never off the top of a short screen.
-        translate: `0 calc(-1 * min(max(var(--mascot-floor), ${bar ? `${bar - 3.5}px` : 'var(--mascot-floor)'}, ${clearance ? `var(--mascot-floor) + 1rem + ${clearance}px` : 'var(--mascot-floor)'}), 100dvh - 9rem))`,
+        translate: tucked ? '0 calc(100% + 2rem)' : `0 calc(-1 * min(max(var(--mascot-floor), ${bar ? `${bar - 3.5}px` : 'var(--mascot-floor)'}, ${clearance ? `var(--mascot-floor) + 1rem + ${clearance}px` : 'var(--mascot-floor)'}), 100dvh - 9rem))`,
       }}
     >
       {/* Always in the page, so a screen reader hears each line as it comes; polite, and focus never moves. */}

@@ -11,7 +11,8 @@ import { IS_SERVICES } from '@/lib/edition'
 // 2026-08-28: "only 1 popup") in its join presentation — see SignInPrompt in auth-context.tsx.
 //
 // THE SCHEDULE (all of it is here, nowhere else):
-//   · first ask after FIRST_AFTER_MS of VISIBLE browsing in this tab — a hidden tab does not count, and
+//   · only on articles since 2027-01-01 (ARTICLE_SELECTOR): time elsewhere is not counted and nothing opens there;
+//   · first ask after FIRST_AFTER_MS of VISIBLE reading in this tab — a hidden tab does not count, and
 //     the count survives client navigations and reloads (sessionStorage = this tab's session); since
 //     UX3 J7a (2026-10-05) time is only counted once the cookie consent has been answered (the controller
 //     reads consentAnswered(); nothing here changed);
@@ -38,15 +39,20 @@ import { IS_SERVICES } from '@/lib/edition'
 // kept, and read back by scripts/signup-prompt-report.ts through `summariseSignupPrompt`.
 
 /**
- * ⛔ THE TIMED ASK IS OFF (owner, 2026-12-14, hub decision 33: "go"). What it did: October 347 shown, 21 sign-ups; November
- * 364 and 11; 1–13 December 65 and 0, with 580 of 776 closed at the ×. Sign-in still asks where it is needed — chat, save, an
- * offer, posting — and those gates and their counts are untouched. The schedule below stays as built: `true` here brings it
- * back, and the test override (TEST_KEY) still runs it, which is how its tests and the e2e spec keep covering it.
+ * ON AGAIN, FOR ARTICLES ONLY (owner, 2027-01-01: "make sure people who read the articles after 15-20 seconds asked to login
+ * so login page will pop up but can be closed"). It had been off since 2026-12-14 (hub decision 33), when it asked on every page
+ * after a minute: October 347 shown, 21 sign-ups; November 364 and 11; 1–13 December 65 and 0, 580 of 776 closed at the ×.
+ * ⛔ COMPARE WITH THOSE NUMBERS BEFORE WIDENING IT (scripts/signup-prompt-report.ts). `false` here turns it off again.
  */
-export const TIMED_ASK_ON: boolean = false
+export const TIMED_ASK_ON: boolean = true
+/**
+ * The pages it runs on: SeoArticle's root (guides, phone guides, the teaching guides). On any other page no time is counted and
+ * nothing opens. The test override (TEST_KEY) runs it everywhere, for the e2e spec.
+ */
+export const ARTICLE_SELECTOR = '[data-article]'
 
-/** Visible browsing before the first ask. */
-export const FIRST_AFTER_MS = 60_000
+/** Visible reading, on article pages, before the first ask (owner, 2027-01-01: 15–20 seconds; it was a minute of any browsing). */
+export const FIRST_AFTER_MS = 18_000
 /**
  * Visible browsing after a close (×, Esc, backdrop) before asking again — moot within one tab session since
  * MAX_PER_TAB is 1, and still the cross-tab spacing (two tabs never ask within this of each other).

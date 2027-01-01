@@ -107,7 +107,9 @@
 //   · V12_SUPERSEDED_BY — LITERALS since the Quy chế's version 14 re-used REGULATIONS_AMENDMENT (2026-12-08): version 13's real
 //     dates, published and in force 03/12/2026 (immediate). They also date version 13's Article 17 entry and the META of the
 //     /regulations/v13 archive;
-//   · V13_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '14'.
+//   · V13_SUPERSEDED_BY — LITERALS since the Quy chế's version 15 re-used REGULATIONS_AMENDMENT (2027-01-01): version 14's real
+//     dates, published and in force 09/12/2026 (immediate). They also date version 14's Article 17 entry and the v14 archive;
+//   · V14_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '15'.
 //   ⚠️ SAME-DAY SUCCESSORS (versions 9, 10 and 11 on version 8's day): V7_SUPERSEDED_BY to V10_SUPERSEDED_BY print the same
 //   date, which is true. Only the order is held strictly (legal-archive.test.ts): a later version is never
 //   dated BEFORE an earlier one.
@@ -121,6 +123,8 @@
 // review a seller, and when — the buyer's "I bought this" and the "Chatted with this seller" review; IMMEDIATE):
 // src/app/[lang]/regulations/v13, the Quy chế in force from 03/12/2026 until version 14's deploy. Permanently, like the others.
 // It prints Article 17 in full on its one page (the live page has printed only its newest entry since 2026-12-04).
+// ⚠️ THE QUY CHẾ'S VERSION 14 IS ARCHIVED SINCE ITS VERSION 15 (2027-01-01, a Quy chế-only amendment of Article 14: twice the places
+// for Google's ads; IMMEDIATE): src/app/[lang]/regulations/v14, in force from 09/12/2026 until version 15's deploy. Permanently.
 
 import { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT, dateEn, dateVi } from './legal-amendment'
 
@@ -506,12 +510,13 @@ export const V13_PATHS = { regulations: archivedPath('regulations', V13) } as co
  * The amendment that replaced the Quy chế's version 13: version 14 (Articles 6 and 7 — who may review a seller, and when: the
  * buyer may ask the seller to confirm a purchase, rental, lesson or service, and where no transaction is recorded may rate how
  * the seller dealt with them in a conversation, a review that never counts toward the trust score; owner, 2026-12-08: "both go
- * now"). See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ * now").
+ * ⛔ LITERALS: REGULATIONS_AMENDMENT moved on to version 15 (see the ⛔ above); these never change again.
  */
 export const V13_SUPERSEDED_BY = {
   version: '14',
-  published: REGULATIONS_AMENDMENT.published,
-  inForce: REGULATIONS_AMENDMENT.inForce,
+  published: '2026-12-09',
+  inForce: '2026-12-09',
 } as const
 
 export const V13_SUPERSEDED = {
@@ -519,4 +524,27 @@ export const V13_SUPERSEDED = {
   publishedEn: dateEn(V13_SUPERSEDED_BY.published),
   inForceVi: dateVi(V13_SUPERSEDED_BY.inForce),
   inForceEn: dateEn(V13_SUPERSEDED_BY.inForce),
+} as const
+
+/** The Quy chế's version 14 — a literal for the same reason as V1 to V13. */
+export const V14 = '14'
+
+/** Where the Quy chế's version 14 is published. The Quy chế only: the Terms never had a version 14. */
+export const V14_PATHS = { regulations: archivedPath('regulations', V14) } as const
+
+/**
+ * The amendment that replaced the Quy chế's version 14: version 15 (Article 14 — twice the places for Google's ads; owner,
+ * 2027-01-01: "double the amount of ads everywhere"). See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ */
+export const V14_SUPERSEDED_BY = {
+  version: '15',
+  published: REGULATIONS_AMENDMENT.published,
+  inForce: REGULATIONS_AMENDMENT.inForce,
+} as const
+
+export const V14_SUPERSEDED = {
+  publishedVi: dateVi(V14_SUPERSEDED_BY.published),
+  publishedEn: dateEn(V14_SUPERSEDED_BY.published),
+  inForceVi: dateVi(V14_SUPERSEDED_BY.inForce),
+  inForceEn: dateEn(V14_SUPERSEDED_BY.inForce),
 } as const

@@ -103,16 +103,36 @@ describe('the entrance', () => {
     await pass(200)
     expect(bird()?.className.split(' ')).not.toContain('hidden')
   })
-  it('goes down with the tab bar and comes up with it, but not under the cookie card, which holds the bar', async () => {
+  it('⛔ leaves with the phone\'s tab bar and returns with it (owner, 2027-01-01), but not under the cookie card, which holds the bar', async () => {
     await arrive()
-    const low = () => bird()!.className.includes('[--mascot-floor:-3.5px]')
-    expect(low()).toBe(false)
+    const gone = () => bird()!.className.split(' ').includes('invisible') && bird()!.hasAttribute('inert') && bird()!.style.translate.includes('100%')
+    expect(gone()).toBe(false)
     act(() => setTabBarGone(true))
-    expect(low()).toBe(true)
+    expect(gone()).toBe(true)
+    // Nothing is said while it is away.
+    await pass(5_000)
+    expect(said()).toBe('')
     act(() => setConsentClearance(200))
-    expect(low()).toBe(false)
+    expect(gone()).toBe(false)
     act(() => { setConsentClearance(0); setTabBarGone(false) })
-    expect(low()).toBe(false)
+    expect(gone()).toBe(false)
+  })
+  it('⛔ stays while the visitor is in the middle of what they asked it, and leaves when that is over', async () => {
+    await firstLine()
+    fireEvent.click(button('Ask eno AI'))
+    act(() => setTabBarGone(true))
+    expect(bird()!.className.split(' ')).not.toContain('invisible')
+    expect(bird()!.className).toContain('[--mascot-floor:-3.5px]') // the bar is gone: its feet are on the screen's edge
+    fireEvent.click(button('Hide this message'))
+    expect(bird()!.className.split(' ')).toContain('invisible')
+    act(() => setTabBarGone(false))
+  })
+  it('never leaves on a desktop, which has no bar', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q.includes('reduced-motion') || q.includes('64rem'), addEventListener() {}, removeEventListener() {} }))
+    await arrive()
+    act(() => setTabBarGone(true))
+    expect(bird()!.className.split(' ')).not.toContain('invisible')
+    act(() => setTabBarGone(false))
   })
   it('stands on a bar pinned under it', async () => {
     const barEl = document.createElement('div')

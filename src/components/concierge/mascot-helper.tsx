@@ -20,7 +20,8 @@ const LOAD_BY_MS = 3_000
 
 /**
  * THE MASCOT, ALWAYS THERE (owner, 2026-12-31: "it loads by itself every time the user comes to the website and starts walking on
- * screen within 3-5 seconds … It does not disappear on scrolling, only when the user presses the x"). Mounted once beside
+ * screen within 3-5 seconds … It does not disappear on scrolling, only when the user presses the x"; on a phone it goes and comes with the tab bar since 2027-01-01, mascot-helper-body.tsx `tucked`).
+ * Mounted once beside
  * ConciergeHost in providers.tsx, so a client navigation never brings it in twice.
  * ⚡ This half ships with every page and is a timer: the bird, its bubble and its pictures (mascot-helper-body.tsx) load after the
  * page has settled. ⚠️ A plain import() into state, no Suspense boundary (providers.tsx says what one broke here).

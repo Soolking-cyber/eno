@@ -30,7 +30,12 @@ const MIN_HISTORY_ITEMS = 2
  *  (deep below the fold) it never competes with the gallery LCP image — and on
  *  surfaces where it sits near the top it still fires immediately.
  *  Card size/gaps match the other home rails + feed grid (cols-2 / -3 / -4). */
-export function RecentlyViewedRail({ excludeId, sectionClassName }: { excludeId?: string; sectionClassName?: string }) {
+export function RecentlyViewedRail({ excludeId, sectionClassName, after }: {
+  excludeId?: string
+  sectionClassName?: string
+  /** Drawn after the shelf, only when it has cards (the listing page's third ad place). */
+  after?: React.ReactNode
+}) {
   const router = useRouter()
   const { tr, lang } = useLanguage()
   const [listings, setListings] = useState<SerializedListingCard[]>([])
@@ -95,6 +100,7 @@ export function RecentlyViewedRail({ excludeId, sectionClassName }: { excludeId?
   if (!allowed || listings.length < MIN_HISTORY_ITEMS) return <div ref={ref} aria-hidden="true" className="absolute h-0 w-0" />
 
   return (
+    <>
     <Shelf icon={History} title={tr('Recently viewed', 'Đã xem gần đây')} plain={!excludeId} sectionClassName={sectionClassName} watch={listings.length}>
       {listings.map((l) => (
         <div key={l.id} data-sid={l.sellerId} className={RAIL_CARD_W}>
@@ -108,5 +114,7 @@ export function RecentlyViewedRail({ excludeId, sectionClassName }: { excludeId?
         </div>
       ))}
     </Shelf>
+    {after}
+    </>
   )
 }

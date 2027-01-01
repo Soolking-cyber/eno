@@ -105,7 +105,8 @@ beforeEach(() => {
   auth.loading = false
   auth.openSignIn.mockReset()
   track.mockReset()
-  goTo('/')
+  document.body.innerHTML = '<div data-article=""></div>'
+  goTo('/guides/x')
 })
 afterEach(() => {
   cleanup()
@@ -132,10 +133,23 @@ describe('SignupPrompt — never on the teacher sign-up form (owner, 2026-10-11)
   })
 })
 
-describe('SignupPrompt — when', () => {
-  it('opens THE sign-in popup in its join presentation after 60s of visible browsing — not before', async () => {
+// First in the file: once the component has run many times, the runtime no longer re-reads the mocked switch.
+describe('SignupPrompt — the switch', () => {
+  afterEach(() => { timed.on = true })
+
+  it('off: ten minutes of browsing open nothing and count nothing', async () => {
+    timed.on = false
     mount()
-    await advance(59_000)
+    await advance(600_000)
+    expect(auth.openSignIn).not.toHaveBeenCalled()
+    expect(await counts()).toEqual([])
+  })
+})
+
+describe('SignupPrompt — when', () => {
+  it('opens THE sign-in popup in its join presentation after 18s of visible reading — not before', async () => {
+    mount()
+    await advance(17_000)
     expect(opens()).toBe(0)
     await advance(2_000)
     expect(opens()).toBe(1)
@@ -145,11 +159,11 @@ describe('SignupPrompt — when', () => {
 
   it('⛔ time in a hidden tab does not count', async () => {
     mount()
-    await advance(30_000)
+    await advance(9_000)
     await setVisible('hidden')
     await advance(10 * 60_000)
     await setVisible('visible')
-    await advance(29_000)
+    await advance(8_000)
     expect(opens()).toBe(0)
     await advance(2_000)
     expect(opens()).toBe(1)
@@ -157,13 +171,13 @@ describe('SignupPrompt — when', () => {
 
   it('⛔ the count survives a reload in the same tab (sessionStorage), and a client navigation (one mount)', async () => {
     mount()
-    await advance(25_000)
-    goTo('/c/phones') // a client navigation: the same mounted controller keeps counting
-    await advance(15_000)
+    await advance(7_000)
+    goTo('/guides/y') // a client navigation: the same mounted controller keeps counting
+    await advance(5_000)
     cleanup() // a reload: the controller unmounts and mounts again in the same tab session
-    expect(JSON.parse(sessionStorage.getItem(TAB_KEY)!).ms).toBeGreaterThanOrEqual(40_000)
+    expect(JSON.parse(sessionStorage.getItem(TAB_KEY)!).ms).toBeGreaterThanOrEqual(11_000)
     mount()
-    await advance(19_000)
+    await advance(5_000)
     expect(opens()).toBe(0)
     await advance(2_000)
     expect(opens()).toBe(1)
@@ -405,7 +419,7 @@ describe('SignupPrompt — where, and never over anything else', () => {
     expect(opens()).toBe(0)
   })
 
-  it('⛔ UX3 J7a: the minute starts once the cookie consent is ANSWERED — never over the unanswered bar', async () => {
+  it('⛔ UX3 J7a: the clock starts once the cookie consent is ANSWERED — never over the unanswered bar', async () => {
     localStorage.removeItem(CONSENT_KEY)
     const bar = document.createElement('div')
     bar.setAttribute('role', 'dialog')
@@ -418,13 +432,13 @@ describe('SignupPrompt — where, and never over anything else', () => {
     // The visitor answers (either way): the bar goes, and the clock starts from here — not from page load.
     localStorage.setItem(CONSENT_KEY, 'essential')
     bar.remove()
-    await advance(58_000)
+    await advance(16_000)
     expect(opens()).toBe(0)
     await advance(3_000)
     expect(opens()).toBe(1)
   })
 
-  it('⛔ the bar\'s OWN visit (it took the session — 2026-10-22): never over the unanswered bar, then the full minute from the answer, never back to back', async () => {
+  it('⛔ the bar\'s OWN visit (it took the session — 2026-10-22): never over the unanswered bar, then the full time from the answer, never back to back', async () => {
     localStorage.removeItem(CONSENT_KEY)
     noteSessionAsk('consent') // the bar appeared on its own in this visit (cookie-consent.tsx records it)
     const bar = document.createElement('div')
@@ -437,7 +451,7 @@ describe('SignupPrompt — where, and never over anything else', () => {
     expect(opens()).toBe(0)
     localStorage.setItem(CONSENT_KEY, 'essential')
     bar.remove()
-    await advance(58_000)
+    await advance(16_000)
     expect(opens()).toBe(0)
     await advance(3_000)
     expect(opens()).toBe(1)
@@ -659,19 +673,32 @@ describe('SignupPrompt — the anonymous daily totals (owner: "how many pressed 
   })
 })
 
-describe('SignupPrompt — the timed ask is off (owner, 2026-12-14)', () => {
-  afterEach(() => { timed.on = true })
-
-  it('⛔ ships off', async () => {
-    const real = await vi.importActual<typeof import('@/lib/signup-prompt')>('@/lib/signup-prompt')
-    expect(real.TIMED_ASK_ON).toBe(false)
+describe('SignupPrompt — articles only (owner, 2027-01-01)', () => {
+  it('opens after 18 seconds on an article, not before', async () => {
+    mount()
+    await advance(16_500)
+    expect(opens()).toBe(0)
+    await advance(3_000)
+    expect(opens()).toBe(1)
   })
 
-  it('off: ten minutes of browsing open nothing and count nothing', async () => {
-    timed.on = false
+  it('⛔ never on another page, and time spent there does not count', async () => {
+    document.body.innerHTML = ''
     mount()
     await advance(600_000)
-    expect(auth.openSignIn).not.toHaveBeenCalled()
-    expect(await counts()).toEqual([])
+    expect(opens()).toBe(0)
+    document.body.insertAdjacentHTML('beforeend', '<div data-article=""></div>')
+    await advance(15_000)
+    expect(opens()).toBe(0)
+    await advance(5_000)
+    expect(opens()).toBe(1)
+  })
+
+  // Last: reading the real module ends the mock in this file.
+  it('ships on, between 15 and 20 seconds', async () => {
+    const real = await vi.importActual<typeof import('@/lib/signup-prompt')>('@/lib/signup-prompt')
+    expect(real.TIMED_ASK_ON).toBe(true)
+    expect(real.FIRST_AFTER_MS).toBeGreaterThanOrEqual(15_000)
+    expect(real.FIRST_AFTER_MS).toBeLessThanOrEqual(20_000)
   })
 })

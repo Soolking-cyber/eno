@@ -549,6 +549,8 @@ export function vehicleHubContent(data: VehicleHubData, lang: Lang, published: s
     // empty hub — with nothing live there is nothing to filter, and the page is noindex until stock returns.
     ...(data.total > 0 ? { ledeRow: <VehicleHubFilterRow kind={data.kind} facet={facet} types={types} lang={lang} /> } : {}),
     canonical: `/${slug}`,
+    listing: true,
+    adsMax: 4,
     // A landing page over live listings, not a written guide: no byline.
     byline: false,
     published,

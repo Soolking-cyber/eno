@@ -73,7 +73,7 @@ vi.mock('./trending-searches', () => ({ TrendingSearches: () => null }))
 vi.mock('./ai-concierge', () => ({ AISearchButton: () => null }))
 
 import { ListingsExplorer, __resetExplorerCommittedForTests } from './listings-explorer'
-import { NATIVE_CARD_SLOT, NATIVE_ROW_SLOT } from './adsense-slot'
+import { NATIVE_ROW_SLOT } from './adsense-slot'
 
 // ─── A fake /api/listings ────────────────────────────────────────────────────────────────────────
 const row = (id: string, category: string, extra: Record<string, unknown> = {}): SerializedListingCard =>
@@ -182,9 +182,9 @@ afterEach(() => {
   window.history.replaceState({}, '', '/')
 })
 
-describe('the grid (owner 2026-12-03: "double the frequency of adds": a native card after every six products)', () => {
-  const B = `${P(6)}C`
-  it('page one as before + the native row; then blocks of six products and a card', async () => {
+describe('the grid (owner 2027-01-01: "double the amount of ads everywhere": a banner row after every four products)', () => {
+  const B = `${P(4)}R`
+  it('page one as before + the native row; then blocks of four products and a row', async () => {
     mountAt('/?category=electronics')
     await waitFor(() => expect(cardIds()).toHaveLength(12))
     expect(gridWord()).toBe(`${P(12)}XR`)
@@ -192,16 +192,18 @@ describe('the grid (owner 2026-12-03: "double the frequency of adds": a native c
     expect([rowAd.getAttribute('data-kind'), rowAd.getAttribute('data-shape')]).toEqual(['native', 'row'])
     expect(rowAd.className).toContain('col-span-full')
 
-    await nextPage(24) // page 2: two blocks, nothing held
-    expect(gridWord()).toBe(`${P(12)}XR${B}${B}`)
+    await nextPage(24) // page 2: three blocks, nothing held
+    expect(gridWord()).toBe(`${P(12)}XR${B.repeat(3)}`)
     const card = screen.getAllByTestId('gad')[1]
-    expect([card.getAttribute('data-kind'), card.getAttribute('data-shape')]).toEqual(['native', 'card'])
-    expect(card.className.split(' ')).toEqual(expect.arrayContaining(['col-span-full', 'lg:col-span-2']))
-    // The card sits right after product 17, never next to the native row.
-    expect(card.previousElementSibling?.getAttribute('data-feed-card')).toBe('el-17')
+    expect([card.getAttribute('data-kind'), card.getAttribute('data-shape')]).toEqual(['native', 'row'])
+    expect(card.className).toContain('col-span-full')
+    // On three columns a later product fills the row before an ad.
+    expect(card.parentElement!.className).toContain('sm:max-lg:grid-flow-row-dense')
+    // It sits right after product 15, never next to page one's row.
+    expect(card.previousElementSibling?.getAttribute('data-feed-card')).toBe('el-15')
 
     await nextPage(36)
-    expect(gridWord()).toBe(`${P(12)}XR${B.repeat(4)}`)
+    expect(gridWord()).toBe(`${P(12)}XR${B.repeat(6)}`)
     expect(cardIds()).toEqual(SETS.electronics.slice(0, 36).map((l) => l.id)) // in order, none skipped
   })
 
@@ -214,7 +216,7 @@ describe('the grid (owner 2026-12-03: "double the frequency of adds": a native c
     expect(screen.getAllByTestId('gad')[1]).toBe(first)
   })
 
-  it('⛔ while the next page is on its way, its reserve is the blocks it will draw: each ONE card placeholder of the card\'s size', async () => {
+  it('⛔ while the next page is on its way, its reserve is the blocks it will draw: each ONE placeholder of the ad row\'s size', async () => {
     mountAt('/?category=electronics')
     await waitFor(() => expect(cardIds()).toHaveLength(12))
     await nextPage(24)
@@ -223,24 +225,24 @@ describe('the grid (owner 2026-12-03: "double the frequency of adds": a native c
     await waitFor(() => expect(document.querySelector('[data-feed-skeleton]')).not.toBeNull())
     // Never two product cells for a card (the rentals phone grid: two tall square cells).
     const reserved = gridWord()
-    expect(reserved).toBe(`${P(12)}XR${B}${B}${`${'S'.repeat(6)}A`.repeat(2)}`)
+    expect(reserved).toBe(`${P(12)}XR${B.repeat(3)}${`${'S'.repeat(4)}A`.repeat(3)}`)
     const placeholder = document.querySelector('[data-feed-skeleton-ad]')!
-    const realCard = screen.getAllByTestId('gad').find((el) => el.getAttribute('data-shape') === 'card')!
-    // The real card's grid classes (the slot adds NATIVE_CARD_SLOT itself — adsense-slot.test pins it), and its height classes.
-    expect(placeholder.className.split(' ')).toEqual(expect.arrayContaining([...realCard.className.split(' '), ...NATIVE_CARD_SLOT.split(' ')]))
-    expect(realCard.className).toBe('col-span-full lg:col-span-2')
+    const realCard = screen.getAllByTestId('gad')[1]
+    // The real row's grid classes (the slot adds NATIVE_ROW_SLOT itself — adsense-slot.test pins it), and its height classes.
+    expect(placeholder.className.split(' ')).toEqual(expect.arrayContaining([...realCard.className.split(' '), ...NATIVE_ROW_SLOT.split(' ')]))
+    expect(realCard.className).toBe('col-span-full my-2')
     await release()
     await waitFor(() => expect(cardIds()).toHaveLength(36))
     // Every placeholder became what it stood for, in its place.
-    expect(gridWord()).toBe(reserved.replace(/A/g, 'C').replace(/S/g, 'P'))
+    expect(gridWord()).toBe(reserved.replace(/A/g, 'R').replace(/S/g, 'P'))
   })
 
-  it('at the end of the feed every product is drawn (the last page is six: one block)', async () => {
+  it('at the end of the feed every product is drawn (the last page is six: one block and two)', async () => {
     mountAt('/?category=electronics')
     await waitFor(() => expect(cardIds()).toHaveLength(12))
     for (const n of [24, 36, 48, 60, 72, 84]) await nextPage(n)
     await nextPage(TOTAL)
-    expect(gridWord()).toBe(`${P(12)}XR${B.repeat(13)}`)
+    expect(gridWord()).toBe(`${P(12)}XR${B.repeat(19)}${P(2)}`)
     expect(cardIds()).toEqual(SETS.electronics.map((l) => l.id))
   })
 
@@ -254,8 +256,8 @@ describe('the grid (owner 2026-12-03: "double the frequency of adds": a native c
   })
 })
 
-describe('the list view: a native row after every six rows', () => {
-  it('after rows 6, 12, 18…', async () => {
+describe('the list view: a native row after every four rows', () => {
+  it('after rows 4, 8, 12…', async () => {
     mountAt('/?category=electronics&view=compact')
     await waitFor(() => expect(rowIds()).toHaveLength(12))
     io.scrollToSentinel()
@@ -264,7 +266,7 @@ describe('the list view: a native row after every six rows', () => {
     await waitFor(() => expect(rowIds()).toHaveLength(36))
     const list = screen.getAllByTestId('row')[0].closest('[data-feed-card]')!.parentElement!
     const word = [...list.children].map((el) => (el.hasAttribute('data-feed-card') ? 'r' : el.getAttribute('data-testid') === 'gad' ? 'R' : el.hasAttribute('data-feed-skeleton') ? 'S' : '?')).join('')
-    expect(word.replace(/S+$/, '')).toBe(`${'r'.repeat(6)}R`.repeat(6))
+    expect(word.replace(/S+$/, '')).toBe(`${'r'.repeat(4)}R`.repeat(9))
     for (const ad of screen.getAllByTestId('gad')) {
       expect([ad.getAttribute('data-kind'), ad.getAttribute('data-shape')]).toEqual(['native', 'row'])
       expect(ad.className).toContain('col-span-full')
@@ -279,7 +281,7 @@ describe('⛔ the list\'s reserve holds the native rows the next page brings (co
     return [...list.children].map((el) => (el.hasAttribute('data-feed-card') ? 'r' : el.getAttribute('data-testid') === 'gad' ? 'R'
       : el.hasAttribute('data-feed-skeleton') ? 's' : el.hasAttribute('data-feed-skeleton-ad') ? 'A' : '?')).join('')
   }
-  it('rows 24→36: the reserve is 12 rows with a native-row reserve after its sixth and twelfth, exactly where the ads land', async () => {
+  it('rows 24→36: the reserve is 12 rows with a native-row reserve after its fourth, eighth and twelfth, exactly where the ads land', async () => {
     mountAt('/?category=electronics&view=compact')
     await waitFor(() => expect(rowIds()).toHaveLength(12))
     io.scrollToSentinel()
@@ -289,7 +291,7 @@ describe('⛔ the list\'s reserve holds the native rows the next page brings (co
     io.scrollToSentinel()
     await waitFor(() => expect(document.querySelector('[data-feed-skeleton]')).not.toBeNull())
     const reserved = listWord()
-    expect(reserved).toBe(`${`${'r'.repeat(6)}R`.repeat(4)}${`${'s'.repeat(6)}A`.repeat(2)}`)
+    expect(reserved).toBe(`${`${'r'.repeat(4)}R`.repeat(6)}${`${'s'.repeat(4)}A`.repeat(3)}`)
     // The reserved ad row is the native row's own height.
     const reserve = document.querySelector('[data-feed-skeleton-ad]')!
     expect(reserve.className.split(' ')).toEqual(expect.arrayContaining(['col-span-full', ...NATIVE_ROW_SLOT.split(' ')]))

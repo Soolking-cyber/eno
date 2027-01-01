@@ -104,8 +104,8 @@ pub const OPERATOR_REGISTERED: bool = COMPANY.registered;
 
 pub const TOS_VERSION: &str = "5";
 pub const TOS_PREVIOUS_VERSION: &str = "4";
-pub const REGULATIONS_VERSION: &str = "14";
-pub const REGULATIONS_PREVIOUS_VERSION: &str = "13";
+pub const REGULATIONS_VERSION: &str = "15";
+pub const REGULATIONS_PREVIOUS_VERSION: &str = "14";
 
 /// Midnight in Vietnam of `LEGAL_AMENDMENT.inForce` (2026-11-29).
 pub const TOS_EFFECTIVE_AT_MS: f64 = 1_795_885_200_000.0;

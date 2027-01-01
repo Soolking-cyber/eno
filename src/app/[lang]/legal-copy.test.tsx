@@ -737,10 +737,10 @@ describe('/regulations', () => {
       'biểu phí phải được công bố ít nhất 20 ngày trước ngày áp dụng thay vì 5 ngày',
     ]) expect(log).toContain(edit)
     expect(log).not.toContain('từ 5 lên 20')
-    // One entry per version (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, then 14), each in Vietnamese then English, and each list counting 1..n with no
+    // One entry per version (2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, then 15), each in Vietnamese then English, and each list counting 1..n with no
     // gap — the two languages of an entry with the same n. (The /prohibited entry is not a version and has no list.)
     const lists = entries(log).map((p) => [...p.matchAll(/\((\d+)\) /g)].map((m) => Number(m[1])))
-    expect(lists).toHaveLength(26)
+    expect(lists).toHaveLength(28)
     for (const l of lists) expect(l).toEqual(Array.from({ length: l.length }, (_, i) => i + 1))
     expect(lists[0].length).toBe(lists[1].length)
     expect(lists[2]).toEqual([1, 2, 3, 4])
@@ -779,7 +779,7 @@ describe('/regulations', () => {
     // Newest last (append-only): after version 3's entry, before version 4's.
     expect(log.indexOf('(phiên bản 2)')).toBeLessThan(log.indexOf('Sửa đổi, bổ sung Danh mục hàng hoá'))
     expect(log.indexOf('Sửa đổi, bổ sung Danh mục hàng hoá')).toBeLessThan(log.indexOf('(phiên bản 3)'))
-    expect(REGULATIONS_VERSION).toBe('14')
+    expect(REGULATIONS_VERSION).toBe('15')
     const forum = text(section(await regs('services'), 'changelog'))
     expect(forum).not.toContain('Danh mục hàng hoá, dịch vụ cấm đăng — một phần không tách rời')
     expect(forum).not.toContain(PROHIBITED_AMENDED.inForceVi)
@@ -800,25 +800,25 @@ describe('/regulations', () => {
   // ⛔ Version 14 — Articles 6 and 7: who may review a seller, and when — is IN FORCE from its publication day (owner, 2026-12-08:
   // "both go now"; the timing is to be confirmed before the deploy). Its date is a placeholder the deployer sets
   // (REGULATIONS_AMENDMENT), so the tests read it rather than typing it.
-  it('META: version 14 in force from its publication day, version 13 archived, the standing sentences kept', async () => {
-    expect(REGULATIONS_VERSION).toBe('14')
-    expect(REGULATIONS_PREVIOUS_VERSION).toBe('13')
+  it('META: version 15 in force from its publication day, version 14 archived, the standing sentences kept', async () => {
+    expect(REGULATIONS_VERSION).toBe('15')
+    expect(REGULATIONS_PREVIOUS_VERSION).toBe('14')
     const html = text(await regs())
     const head = html.slice(0, html.indexOf('<nav>'))
-    expect(head).toContain(`Quy chế hoạt động, phiên bản 14, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại <a href="/regulations/v13"`)
-    expect(head).toContain(`Operating Regulations, version 14, in force from ${REGULATIONS_AMENDED.inForceEn} (see Article 17). The previous version is archived at <a href="/regulations/v13"`)
+    expect(head).toContain(`Quy chế hoạt động, phiên bản 15, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi} (xem Điều 17). Phiên bản trước được lưu tại <a href="/regulations/v14"`)
+    expect(head).toContain(`Operating Regulations, version 15, in force from ${REGULATIONS_AMENDED.inForceEn} (see Article 17). The previous version is archived at <a href="/regulations/v14"`)
     expect(head).toContain('Bản tiếng Việt là bản có giá trị pháp lý; bản tiếng Anh là bản dịch tham khảo. Mọi sửa đổi được công bố trên sàn ít nhất 5 ngày trước ngày có hiệu lực.')
     expect(head).toContain('The Vietnamese text is the authoritative one; the English is a translation provided for convenience. Any amendment is announced on the platform at least 5 days before it takes effect.')
     // Case-blind: the version line reads "…, phiên bản 11," / "…, version 11," since it names the document (2026-11-26).
-    expect(head).not.toMatch(/trước ngày đó|until then|công bố ngày|phiên bản ([2-9]|10|11|12|13),|version ([2-9]|10|11|12|13),/i)
-    expect(head.match(/href="\/regulations\/v13"/g)?.length).toBe(2) // META, both languages
-    expect(head).not.toContain('href="/regulations/v12"')
-    // The Terms count their own versions: they stay at version 5 (LEGAL_AMENDMENT, 29/11/2026) — version 14 is Quy chế-only.
+    expect(head).not.toMatch(/trước ngày đó|until then|công bố ngày|phiên bản ([2-9]|10|11|12|13|14),|version ([2-9]|10|11|12|13|14),/i)
+    expect(head.match(/href="\/regulations\/v14"/g)?.length).toBe(2) // META, both languages
+    expect(head).not.toContain('href="/regulations/v13"')
+    // The Terms count their own versions: they stay at version 5 (LEGAL_AMENDMENT, 29/11/2026) — version 15 is Quy chế-only.
     expect(TOS_VERSION).toBe('5')
     expect(REGULATIONS_AMENDMENT.published).not.toBe(LEGAL_AMENDMENT.published)
   })
 
-  it('Article 17: every version’s entry on its own date, newest last, version 13 archived', async () => {
+  it('Article 17: every version’s entry on its own date, newest last, version 14 archived', async () => {
     const log = text(section(await regs(), 'changelog'))
     expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 01/10/2026; nội dung trước sửa đổi (phiên bản 1) được lưu tại <a href="/regulations/v1"')
     expect(log).toContain('Amendments published on and in force from 1 October 2026; the previous text (version 1) is archived at <a href="/regulations/v1"')
@@ -852,8 +852,10 @@ describe('/regulations', () => {
     expect(log).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 03/12/2026; nội dung trước sửa đổi (phiên bản 12) được lưu tại <a href="/regulations/v12"')
     expect(log).toContain('Amendments published on and in force from 3 December 2026; the previous text (version 12) is archived at <a href="/regulations/v12"')
     // Version 14 — its own, later day.
-    expect(log).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 13) được lưu tại <a href="/regulations/v13"`)
-    expect(log).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 13) is archived at <a href="/regulations/v13"`)
+    expect(log).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 09/12/2026; nội dung trước sửa đổi (phiên bản 13) được lưu tại <a href="/regulations/v13"`)
+    expect(log).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 14) được lưu tại <a href="/regulations/v14"`)
+    expect(log).toContain(`Amendments published on and in force from 9 December 2026; the previous text (version 13) is archived at <a href="/regulations/v13"`)
+    expect(log).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 14) is archived at <a href="/regulations/v14"`)
     expect(log).not.toMatch(/trước ngày đó|until that date/)
     // Version 2's entry never names its abandoned 07/10 window.
     const [v2vi, v2en] = entries(log)
@@ -874,7 +876,7 @@ describe('/regulations', () => {
       expect(a7, edition).not.toMatch(/còn trống|Việc hỗ trợ này|still available|That help does not/)
       const log = section(html, 'changelog')
       // Version 6's entry is the one before version 7's, which is before versions 8's to 14's (newest last).
-      const [v6vi, v6en] = entries(log).slice(-18, -16)
+      const [v6vi, v6en] = entries(log).slice(-20, -18)
       expect(v6vi, edition).toContain('(1) sửa đổi đoạn về tin đăng liên kết tại Điều 7: bỏ quy định về việc hỗ trợ kiểm tra tình trạng còn trống của tin cho thuê — đơn vị vận hành không còn cung cấp việc hỗ trợ này (trước đây ghi là')
       expect(v6vi, edition).toContain('kiểm tra tình trạng còn trống của tối đa 5 tin mỗi lần, miễn phí, câu trả lời được gửi trong mục tin nhắn của người sử dụng')
       expect(v6en, edition).toContain('(1) amend the linked-listings paragraph of Article 7: remove the rule on help checking whether rentals are still available — the operator no longer offers that help (it previously said')
@@ -899,7 +901,7 @@ describe('/regulations', () => {
       expect(a2, edition).not.toMatch(/nhóm thương hiệu ENO|brand family/)
       const log = section(html, 'changelog')
       // Version 7's entry is the one before versions 8's to 14's (newest last).
-      const [v7vi, v7en] = entries(log).slice(-16, -14)
+      const [v7vi, v7en] = entries(log).slice(-18, -16)
       expect(v7vi, edition).toContain('(1) sửa đổi Điều 2: bỏ đoạn về website liên kết cùng thuộc nhóm thương hiệu ENO — website đó không còn là website công khai liên kết với sàn (trước đây ghi là')
       expect(v7vi, edition).toContain('mỗi website công bố thông tin đơn vị vận hành, điều khoản và thông báo pháp lý riêng, và chỉ chịu trách nhiệm đối với các dịch vụ được cung cấp trên tên miền của mình')
       expect(v7en, edition).toContain('(1) amend Article 2: remove the paragraph on a related website in the same ENO brand family — that website is no longer a public sister site of the platform (it previously said')
@@ -937,10 +939,10 @@ describe('/regulations', () => {
         // The feeds' places — a row after page one (version 11), then an ad card after each block of six and the list's row after
         // every six (version 13); none in the map or video views, the Services feed or a visa search.
         'Trên website cũng như trong ứng dụng, quảng cáo này chỉ xuất hiện tại các vị trí cố định, mỗi vị trí là một khoảng trống được trang dành sẵn trước khi quảng cáo được hiển thị',
-        'ở chế độ xem lưới, một hàng ngang sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ hai, một thẻ quảng cáo sau mỗi nhóm 6 tin đăng (chiếm trọn một hàng của lưới trên điện thoại và máy tính bảng, rộng bằng hai thẻ tin đăng trên màn hình rộng), để giữa hai quảng cáo luôn có ít nhất 6 tin đăng; ở chế độ xem danh sách, một hàng sau mỗi 6 tin đăng',
+        'ở chế độ xem lưới, một hàng ngang sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ hai, một hàng quảng cáo chiếm trọn chiều ngang sau mỗi nhóm 4 tin đăng (trên máy tính bảng hiển thị ba tin mỗi hàng, sau 3 hoặc 6 tin để các hàng luôn đầy đủ), để hai quảng cáo không bao giờ đứng liền nhau; ở chế độ xem danh sách, một hàng sau mỗi 4 tin đăng',
         'và không có quảng cáo ở chế độ xem bản đồ và chế độ xem video, trong danh mục Dịch vụ và các mục con của danh mục này, hay trong kết quả tìm kiếm dịch vụ thị thực, xuất nhập cảnh, giấy phép hoặc pháp lý',
         'Tại các vị trí trong danh sách tin đăng, Google có thể hiển thị quảng cáo trong bảng tin (quảng cáo gốc) mang giao diện của danh sách tin, hoặc quảng cáo hiển thị.',
-        'và trên các trang nội dung công khai — tối đa ba vị trí trong nội dung của bài hướng dẫn và bài viết, thêm một vị trí bên cạnh phần cuối bài đối với bài dài trên màn hình rộng; tối đa hai vị trí trên trang tin đăng (bên dưới tin đăng và sau mục “Tin tương tự”), trang giới thiệu theo chủ đề, trang giá theo mẫu sản phẩm và trang danh sách bài hướng dẫn; và một vị trí trên công cụ và trang tính toán, bài trợ giúp và trang trường học.',
+        'và trên các trang nội dung công khai — tối đa sáu vị trí trong nội dung của bài hướng dẫn và bài viết, thêm một vị trí bên cạnh phần cuối bài đối với bài dài trên màn hình rộng; tối đa bốn vị trí trên trang giới thiệu theo chủ đề và trang danh sách bài hướng dẫn; tối đa ba vị trí trên trang tin đăng (bên dưới tin đăng, sau mục “Tin tương tự” và sau mục “Đã xem gần đây”) và trang giá theo mẫu sản phẩm; tối đa hai vị trí trên công cụ và trang tính toán; và một vị trí trên bài trợ giúp và trang trường học.',
         'Quảng cáo này không xuất hiện trên các trang văn bản pháp lý, các trang tài khoản, trang quản lý, tin nhắn, đăng tin, đăng nhập và quản trị, cũng như tại gian hàng của người bán.',
         'Mỗi vị trí đều được gắn nhãn “Quảng cáo”, và Google còn tự gắn dấu hiệu quảng cáo của mình (như nhãn “Ad” hoặc biểu tượng AdChoices). Quảng cáo của Google không phải là tin đăng: dù được trình bày thế nào, quảng cáo này không được xếp hạng cùng tin đăng và không làm thay đổi thứ tự hiển thị của tin đăng.',
         // Version 9: everyone sees them; Advertising only personalises them.
@@ -969,8 +971,8 @@ describe('/regulations', () => {
         'Google display ads. Besides the advertising the operator sells itself, the platform’s website and mobile apps show paid third-party display advertising, served through Google’s Google AdSense service and separate from the ranking of listings.',
         'These ads appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in the platform’s mobile apps, through Google’s Mobile Ads SDK built into the app (Google’s WebView API for Ads); they never appear in earlier app versions, nor in pages an app opens in a separate sheet or in its in-app browser.',
         'On the website and in the apps alike, they appear only in fixed places, each a space the page sets aside before an ad is shown',
-        'in the grid view, one row across the feed after the first page of 12 cards, then, from the second page of listings, one ad card after each block of 6 listings (a whole row of the grid on phones and tablets, two listing cards wide on a wide screen), so that at least 6 listings always separate two ads; in the list view, one row after every 6 listings',
-        'and on public content pages — up to three places in the text of a guide or article, and one more beside the end of a long one on a wide screen; up to two on a listing page (below the listing and after the “More like this” row), a topic page, a model price page and the list of guides; and one on a calculator or tool, a help article and a school page.',
+        'in the grid view, one row across the feed after the first page of 12 cards, then, from the second page of listings, one full-width ad row after each block of 4 listings (on a tablet that shows three listings across, after 3 or 6, so that the rows stay complete), so that two ads are never next to each other; in the list view, one row after every 4 listings',
+        'and on public content pages — up to six places in the text of a guide or article, and one more beside the end of a long one on a wide screen; up to four on a topic page and the list of guides; up to three on a listing page (below the listing, after the “More like this” row and after the “Recently viewed” row) and a model price page; up to two on a calculator or tool; and one on a help article and a school page.',
         'and none in the map or video views, in the Services category or its aisles, or in the results of a search for visa, immigration, permit or legal services',
         'In the listing feeds Google may fill a place with an in-feed (native) ad that takes the look of the feed, or with a display ad.',
         'Every such place is labelled “Advertisement”, and Google adds its own ad marking (such as an “Ad” badge or the AdChoices icon). Google’s ads are not listings: however they look, they are never ranked among listings and never change the order in which listings are shown.',
@@ -997,6 +999,8 @@ describe('/regulations', () => {
       expect(r, edition).not.toMatch(/chỉ xuất hiện trên website|không xuất hiện trong ứng dụng di động|on the website only|never in the platform’s mobile apps/)
       // …and version 10's feed row "at the end of each page of 12 cards", "of a fixed size" (Article 17 quotes it as history).
       expect(r, edition).not.toMatch(/ở cuối mỗi trang gồm 12 thẻ|có kích thước cố định|at the end of each page of 12 cards|places of a fixed size/)
+      // …and version 14's card after each six listings and its counts (Article 17 quotes them as history).
+      expect(r, edition).not.toMatch(/mỗi nhóm 6 tin đăng|each block of 6 listings|tối đa ba vị trí trong nội dung|up to three places in the text/)
       // …and version 12's one card per ten listings and one place per page (Article 17 quotes both as history).
       expect(r, edition).not.toMatch(/10 tin đăng|một vị trí trên mỗi trang|10 listings|one place per page/)
       // Everything the paragraph said before stays: featured is not sold, commission is no ranking criterion.
@@ -1004,7 +1008,7 @@ describe('/regulations', () => {
       expect(r, edition).toContain('whether a listing can earn a commission is not a ranking criterion')
       const log = section(html, 'changelog')
       // Version 8's entry is the one before version 9's, on its own real day (a literal since version 9 re-used the record).
-      const [v8vi, v8en] = entries(log).slice(-14, -12)
+      const [v8vi, v8en] = entries(log).slice(-16, -14)
       expect(v8vi, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 30/11/2026; nội dung trước sửa đổi (phiên bản 7)')
       expect(v8vi, edition).toContain('(1) bổ sung tại Điều 14 quy định về quảng cáo hiển thị của Google: website của sàn hiển thị quảng cáo hiển thị trả phí của bên thứ ba qua dịch vụ Google AdSense, tách biệt với việc sắp xếp tin đăng')
       expect(v8vi, edition).toContain('mã quảng cáo của Google chỉ được tải cho người sử dụng đã bật mục “Quảng cáo” trong phần cài đặt cookie theo thông báo có nêu tên Google AdSense')
@@ -1017,7 +1021,7 @@ describe('/regulations', () => {
       expect(`${v8vi} ${v8en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal/i)
       // Version 9's entry, the one before version 10's: the one edit, what it said before, and the one-time re-ask after the list
       // — on its own real day (a literal since version 10 re-used the record).
-      const [v9vi, v9en] = entries(log).slice(-12, -10)
+      const [v9vi, v9en] = entries(log).slice(-14, -12)
       expect(v9vi, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 30/11/2026; nội dung trước sửa đổi (phiên bản 8)')
       expect(v9vi, edition).toContain('(1) sửa đổi đoạn về cách hiển thị quảng cáo của Google tại Điều 14: quảng cáo của Google được hiển thị cho mọi người truy cập website, tại cùng các vị trí cố định có gắn nhãn')
       expect(v9vi, edition).toContain('Google có thể cá nhân hóa quảng cáo bằng cookie của Google, còn mọi người sử dụng khác thấy quảng cáo không được cá nhân hóa')
@@ -1031,7 +1035,7 @@ describe('/regulations', () => {
       expect(`${v9vi} ${v9en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal/i)
       // Version 10's entry, the one before version 11's: two edits — the places (what it said before), and the apps' rule added —
       // and no re-ask; on its own real day (a literal since version 11 re-used the record).
-      const [v10vi, v10en] = entries(log).slice(-10, -8)
+      const [v10vi, v10en] = entries(log).slice(-12, -10)
       expect(v10vi, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 30/11/2026; nội dung trước sửa đổi (phiên bản 9) được lưu tại <a href="/regulations/v9"')
       expect(v10vi, edition).toContain('(1) sửa đổi đoạn về quảng cáo hiển thị của Google tại Điều 14: website và ứng dụng di động của sàn hiển thị quảng cáo của Google — trong ứng dụng, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, qua Google Mobile Ads SDK')
       expect(v10vi, edition).toContain('(trước đây ghi là quảng cáo này chỉ xuất hiện trên website, không xuất hiện trong ứng dụng di động của sàn)')
@@ -1044,7 +1048,7 @@ describe('/regulations', () => {
       expect(v10en, edition).toContain('on Android, the advertising ID; on iPhone, Apple’s identifier for vendors, shared only by the eno apps on the phone, never Apple’s advertising identifier, the IDFA')
       expect(`${v10vi} ${v10en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal|hiển thị lại thông báo cookie|cookie notice once more/i)
       // Version 11's entry: the one edit — the feeds' places — and what it said before.
-      const [v11vi, v11en] = entries(log).slice(-8, -6)
+      const [v11vi, v11en] = entries(log).slice(-10, -8)
       expect(v11vi, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 30/11/2026; nội dung trước sửa đổi (phiên bản 10) được lưu tại <a href="/regulations/v10"')
       expect(v11vi, edition).toContain('(1) sửa đổi đoạn về quảng cáo hiển thị của Google tại Điều 14, về vị trí quảng cáo trong danh sách tin đăng: ở chế độ xem lưới, một hàng ngang sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ ba, một thẻ quảng cáo rộng bằng hai thẻ tin đăng')
       expect(v11vi, edition).toContain('(trước đây ghi là trong danh sách tin đăng, quảng cáo chiếm một hàng riêng ở cuối mỗi trang gồm 12 thẻ, tại các vị trí có kích thước cố định)')
@@ -1054,7 +1058,7 @@ describe('/regulations', () => {
       expect(v11en, edition).toContain('(it previously said that in the listing grids the ads take one separate row at the end of each page of 12 cards, in places of a fixed size)')
       expect(`${v11vi} ${v11en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal/i)
       // Version 12's entry: the two edits (Articles 4 and 13) and what Article 13 said before.
-      const [v12vi, v12en] = entries(log).slice(-6, -4)
+      const [v12vi, v12en] = entries(log).slice(-8, -6)
       expect(v12vi, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 02/12/2026; nội dung trước sửa đổi (phiên bản 11) được lưu tại <a href="/regulations/v11"')
       expect(v12vi, edition).toContain('(1) bổ sung vào nghĩa vụ lưu trữ của đơn vị vận hành tại Điều 4')
       expect(v12vi, edition).toContain('(2) sửa đổi thời hạn lưu giữ tại Điều 13: thông tin của tin đăng đã gỡ khỏi sàn được lưu giữ 01 năm kể từ ngày gỡ, chỉ dưới dạng văn bản')
@@ -1064,7 +1068,7 @@ describe('/regulations', () => {
       expect(`${v12vi} ${v12en}`, edition).not.toMatch(/eno\.forum|itinerar|PayPal/i)
       // Version 13's entry: three edits — the feeds' places, the content pages' places, "Remove ads" — and what it said before; on its
       // own real day (a literal since version 14 re-used the record).
-      const [v13vi, v13en] = entries(log).slice(-4, -2)
+      const [v13vi, v13en] = entries(log).slice(-6, -4)
       expect(v13vi, edition).toContain('Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 03/12/2026; nội dung trước sửa đổi (phiên bản 12) được lưu tại <a href="/regulations/v12"')
       expect(v13vi, edition).toContain('(1) sửa đổi đoạn về quảng cáo hiển thị của Google tại Điều 14, về vị trí quảng cáo trong danh sách tin đăng: ở chế độ xem lưới, một hàng ngang sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ hai, một thẻ quảng cáo sau mỗi nhóm 6 tin đăng')
       expect(v13vi, edition).toContain('(trước đây ghi là từ trang tin đăng thứ ba, một thẻ quảng cáo rộng bằng hai thẻ tin đăng, rộng hết màn hình trên điện thoại, ở đầu mỗi nhóm 10 tin đăng')
@@ -1081,6 +1085,16 @@ describe('/regulations', () => {
     const vn = section(text(await regs('marketplace')), 'ranking')
     expect(vn).toContain(`báo cáo một quảng cáo của Google cho đơn vị vận hành qua email <a href="mailto:${COMPANY.email}"`)
     expect(text(await regs('marketplace'))).not.toMatch(/eno\.forum/i)
+  })
+
+  // ⛔ VERSION 15 (owner, 2027-01-01: "double the amount of ads everywhere"): its entry states every edit and what it said before.
+  it('Article 17’s version 15 entry states the new ad places and the old ones — on both editions', async () => {
+    for (const edition of ['marketplace', 'services'] as const) {
+      const [v15vi, v15en] = entries(section(text(await regs(edition)), 'changelog')).slice(-2)
+      expect(v15vi, edition).toContain(`có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 14) được lưu tại <a href="/regulations/v14"`)
+      for (const w of ['sau mỗi nhóm 4 tin đăng (trên máy tính bảng', 'rộng bằng hai thẻ tin đăng trên màn hình rộng', 'sau mục “Đã xem gần đây”']) expect(v15vi, edition).toContain(w)
+      for (const w of ['after each block of 4 listings (on a tablet', 'two listing cards wide on a wide screen', 'after the “Recently viewed” row', 'it previously said up to three in a guide or article']) expect(v15en, edition).toContain(w)
+    }
   })
 
   // ⛔ VERSION 14 (owner, 2026-12-08: "both go now"): who may review a seller, and when — B, the buyer asks "I bought this" and the
@@ -1117,14 +1131,14 @@ describe('/regulations', () => {
       expect(a7, edition).toContain('Bước 6 — Sau giao dịch: người bán đánh dấu tin đã bán, hoặc xác nhận trong cuộc trò chuyện việc mua hàng, thuê, học hoặc sử dụng dịch vụ đã diễn ra; người mua có thể đánh giá người bán theo Điều 6; mọi vướng mắc được xử lý theo Điều 12.')
       expect(a7, edition).toContain('Step 6 — Afterwards: the seller marks the listing sold, or confirms in the conversation that the purchase, rental, lesson or service took place; the buyer may review the seller as set out in Article 6; anything that goes wrong is handled under Article 12.')
       // Version 14's entry, newest: four edits, and what the amended sentences said before.
-      const [v14vi, v14en] = entries(section(html, 'changelog')).slice(-2)
-      expect(v14vi, edition).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}; nội dung trước sửa đổi (phiên bản 13) được lưu tại <a href="/regulations/v13"`)
+      const [v14vi, v14en] = entries(section(html, 'changelog')).slice(-4, -2)
+      expect(v14vi, edition).toContain(`Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày 09/12/2026; nội dung trước sửa đổi (phiên bản 13) được lưu tại <a href="/regulations/v13"`)
       expect(v14vi, edition).toContain('(1) sửa đổi quyền của người mua tại Điều 6: người mua được đánh giá người bán theo hai đoạn tiếp theo của Điều này (trước đây ghi là người mua được đánh giá người bán sau khi giao dịch hoàn tất)')
       expect(v14vi, edition).toContain('(2) bổ sung tại Điều 6 đoạn về đánh giá sau giao dịch')
       expect(v14vi, edition).toContain('(3) bổ sung tại Điều 6 đoạn về đánh giá cuộc trò chuyện')
       expect(v14vi, edition).toContain('(4) sửa đổi Bước 6 tại Điều 7')
       expect(v14vi, edition).toContain('(trước đây ghi là người bán đánh dấu tin đã bán và người mua có thể đánh giá người bán)')
-      expect(v14en, edition).toContain(`Amendments published on and in force from ${REGULATIONS_AMENDED.inForceEn}; the previous text (version 13) is archived at <a href="/regulations/v13"`)
+      expect(v14en, edition).toContain(`Amendments published on and in force from 9 December 2026; the previous text (version 13) is archived at <a href="/regulations/v13"`)
       expect(v14en, edition).toContain('(1) amend the buyers’ rights in Article 6: a buyer may review a seller as set out in the two paragraphs that follow (it previously said that a buyer may review a seller after a completed transaction)')
       expect(v14en, edition).toContain('a review after a purchase, including one the seller confirmed at the buyer’s request, reads “Verified buyer” and counts toward the seller’s trust score, and one after a confirmed rental, lesson or service does not')
       expect(v14en, edition).toContain('such a review reads “Chatted with this seller”, is shown with the seller’s reviews but counts neither in the seller’s shown rating and number of reviews nor toward the trust score, and remains that conversation’s only review')
@@ -1313,14 +1327,14 @@ describe('/regulations', () => {
     expect(section(forum, 'changelog')).toContain('sửa đổi đoạn về quảng cáo hiển thị của Google tại Điều 14, về vị trí quảng cáo trong danh sách tin đăng')
     expect(section(forum, 'changelog')).toContain(`(phiên bản 11) được lưu tại <a href="/regulations/v11"`)
     expect(section(forum, 'changelog')).toContain(`(phiên bản 12) được lưu tại <a href="/regulations/v12"`)
-    expect(section(forum, 'changelog')).toContain(`(phiên bản 13) được lưu tại <a href="/regulations/v13"`)
+    expect(section(forum, 'changelog')).toContain(`(phiên bản 14) được lưu tại <a href="/regulations/v14"`)
     expect(section(forum, 'changelog')).toContain('bổ sung tại Điều 6 đoạn về đánh giá cuộc trò chuyện')
     expect(section(forum, 'ranking')).toContain('Quảng cáo hiển thị của Google.')
     expect(section(forum, 'ranking')).toContain('Quảng cáo của Google được hiển thị cho mọi người truy cập website, bất kể cài đặt cookie.')
     expect(section(forum, 'ranking')).toContain('Trong ứng dụng di động của sàn, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, quảng cáo của Google luôn là quảng cáo không được cá nhân hóa')
-    expect(section(forum, 'ranking')).toContain('một thẻ quảng cáo sau mỗi nhóm 6 tin đăng (chiếm trọn một hàng của lưới trên điện thoại và máy tính bảng')
+    expect(section(forum, 'ranking')).toContain('một hàng quảng cáo chiếm trọn chiều ngang sau mỗi nhóm 4 tin đăng')
     const head = forum.slice(0, forum.indexOf('<nav>'))
-    expect(head).toContain(`Quy chế hoạt động, phiên bản 14, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}`)
+    expect(head).toContain(`Quy chế hoạt động, phiên bản 15, có hiệu lực từ ngày ${REGULATIONS_AMENDED.inForceVi}`)
   })
 
   it('META with a notice window (the default): says the previous version governs until the in-force date', async () => {
@@ -1438,10 +1452,10 @@ describe('/legal/ranking', () => {
   // Version 13 (03/12/2026: more places for Google's ads, and "Remove ads") changes "Ads and commission" and ties it again. Only
   // while version 13 is current: a later Quy chế amendment must not re-date this page — version 14 (09/12/2026, who may review a
   // seller) leaves it on version 13's 03/12/2026, a literal. (Versions 5 to 7 left it on version 4's 29/10/2026.)
-  it('is dated with the Quy chế’s version 13 — and stays there when a later version leaves the page alone', () => {
-    if ((REGULATIONS_VERSION as string) === '13') expect(RANKING_DISCLOSURE_UPDATED).toBe(REGULATIONS_AMENDMENT.published)
-    else expect(RANKING_DISCLOSURE_UPDATED, 'type this page’s own deploy day: the tie was for version 13 only').not.toBe(REGULATIONS_AMENDMENT.published)
-    expect(RANKING_DISCLOSURE_UPDATED > '2026-11-30').toBe(true)
+  // Version 15 (01/01/2027: twice the places for Google's ads) changes this page with the Quy chế, on the same day.
+  it('is dated with the Quy chế’s version 15 while that is the newest amendment', () => {
+    if ((REGULATIONS_VERSION as string) === '15') expect(RANKING_DISCLOSURE_UPDATED).toBe(REGULATIONS_AMENDMENT.published)
+    expect(RANKING_DISCLOSURE_UPDATED >= '2027-01-01').toBe(true)
   })
 
   // ⛔ GOOGLE ADSENSE (Quy chế v8, owner 2026-11-29; v9, owner 2026-11-30: "no need to ask just serve everyone"): the "Ads and
@@ -1457,8 +1471,8 @@ describe('/legal/ranking', () => {
     const commission = en.match(/<section id="commission">[\s\S]*?<\/section>/)?.[0] ?? ''
     for (const fact of [
       'Ads sold by the platform itself — an advertiser’s own ad card, or a listing its shop pays to promote — appear only in the places set out at /advertising-policy, and always carry an “Ad” label. Paying for one does not change any listing’s score.',
-      'Google ads (Google AdSense) appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in our apps, in the same fixed places. In the grid view of the home, category and search results: a row after the first page of 12 cards, then, from the second page, an ad card after each block of 6 listings (a whole row on phones and tablets, two listings wide on a wide screen).',
-      'In the list view there is a row after every 6 listings; the map and video views have none. Public pages have up to three spaces in a guide or article (and one beside a long one on a wide screen), up to two on listing, topic and model price pages and the list of guides, and one on tools, help articles and school pages.',
+      'Google ads (Google AdSense) appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in our apps, in the same fixed places. In the grid view of the home, category and search results: a row after the first page of 12 cards, then, from the second page, a full-width ad row after each block of 4 listings (3 or 6 on a tablet).',
+      'In the list view there is a row after every 4 listings; the map and video views have none. Public pages have up to six spaces in a guide or article (and one beside a long one on a wide screen), four on topic pages and the list of guides, three on listing and model price pages, two on tools, and one on help articles and school pages.',
       'Each ad is labelled “Advertisement” and carries Google’s own ad marking (such as an “Ad” badge or the AdChoices icon); in the feeds it may take the look of the feed. “Remove ads” beside an ad turns Google’s ads off in that browser or app only when Google confirms that this site is in your Google favorites.',
       'Google’s ads are not listings: they are never ranked among listings and never change the order of the listings around them. Unless “Remove ads” turned them off, they appear for every visitor of the website and of our apps from those versions; switching on Advertising in the cookie settings only lets Google personalise them on the website — in the apps they are always non-personalised.',
     ]) expect(commission).toContain(fact)
@@ -1471,9 +1485,9 @@ describe('/legal/ranking', () => {
     const commissionVi = vi.match(/<section id="commission">[\s\S]*?<\/section>/)?.[0] ?? ''
     for (const fact of [
       'Quảng cáo do chính sàn bán — thẻ quảng cáo của bên quảng cáo, hoặc tin đăng mà cửa hàng trả phí để quảng bá — chỉ xuất hiện tại các vị trí nêu tại /advertising-policy, và luôn có nhãn “Quảng cáo”.',
-      'Quảng cáo của Google (Google AdSense) xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng của chúng tôi, tại cùng các vị trí cố định. Ở chế độ xem lưới của kết quả ở trang chủ, trang danh mục và tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang thứ hai, một thẻ quảng cáo sau mỗi nhóm 6 tin đăng (chiếm trọn một hàng trên điện thoại và máy tính bảng, rộng bằng hai tin đăng trên màn hình rộng).',
-      'Ở chế độ xem danh sách, có một hàng sau mỗi 6 tin đăng; chế độ xem bản đồ và chế độ xem video không có quảng cáo.',
-      'tối đa hai vị trí trên trang tin đăng, trang chủ đề, trang giá theo mẫu sản phẩm và trang danh sách bài hướng dẫn, và một vị trí trên công cụ, bài trợ giúp và trang trường học.',
+      'Quảng cáo của Google (Google AdSense) xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng của chúng tôi, tại cùng các vị trí cố định. Ở chế độ xem lưới của kết quả ở trang chủ, trang danh mục và tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang thứ hai, một hàng quảng cáo chiếm trọn chiều ngang sau mỗi nhóm 4 tin đăng (3 hoặc 6 trên máy tính bảng).',
+      'Ở chế độ xem danh sách, có một hàng sau mỗi 4 tin đăng; chế độ xem bản đồ và chế độ xem video không có quảng cáo.',
+      'tối đa sáu vị trí trong bài hướng dẫn và bài viết (thêm một vị trí bên cạnh bài dài trên màn hình rộng), bốn vị trí trên trang chủ đề và trang danh sách bài hướng dẫn, ba vị trí trên trang tin đăng và trang giá theo mẫu sản phẩm, hai vị trí trên công cụ, và một vị trí trên bài trợ giúp và trang trường học.',
       'Nút “Tắt quảng cáo” bên cạnh quảng cáo chỉ tắt quảng cáo của Google trong trình duyệt hoặc ứng dụng đó khi Google xác nhận website này có trong mục yêu thích của bạn trên Google.',
       'Quảng cáo của Google không phải là tin đăng: chúng không bao giờ được xếp hạng cùng tin đăng và không làm thay đổi thứ tự của các tin đăng xung quanh. Trừ khi đã được tắt bằng nút “Tắt quảng cáo”, quảng cáo này hiển thị cho mọi người truy cập website và người dùng ứng dụng của chúng tôi từ các phiên bản đó; việc bật Quảng cáo trong phần cài đặt cookie chỉ cho phép Google cá nhân hóa quảng cáo trên website — trong ứng dụng, quảng cáo luôn không được cá nhân hóa.',
     ]) expect(commissionVi).toContain(fact)
@@ -1537,11 +1551,12 @@ describe('/legal/ranking', () => {
       ['từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng của chúng tôi', 'từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng di động của sàn'],
       ['trong ứng dụng, quảng cáo luôn không được cá nhân hóa', 'quảng cáo của Google luôn là quảng cáo không được cá nhân hóa'],
       ['một hàng sau trang đầu tiên gồm 12 thẻ', 'một hàng ngang sau trang đầu tiên gồm 12 thẻ'],
-      ['một thẻ quảng cáo sau mỗi nhóm 6 tin đăng (chiếm trọn một hàng trên điện thoại và máy tính bảng', 'một thẻ quảng cáo sau mỗi nhóm 6 tin đăng (chiếm trọn một hàng của lưới trên điện thoại và máy tính bảng'],
-      ['một hàng sau mỗi 6 tin đăng', 'một hàng sau mỗi 6 tin đăng'],
-      ['tối đa ba vị trí trong bài hướng dẫn và bài viết', 'tối đa ba vị trí trong nội dung của bài hướng dẫn và bài viết'],
-      ['trang giá theo mẫu sản phẩm và trang danh sách bài hướng dẫn', 'trang giá theo mẫu sản phẩm và trang danh sách bài hướng dẫn'],
-      ['một vị trí trên công cụ, bài trợ giúp và trang trường học', 'một vị trí trên công cụ và trang tính toán, bài trợ giúp và trang trường học'],
+      ['một hàng quảng cáo chiếm trọn chiều ngang sau mỗi nhóm 4 tin đăng', 'một hàng quảng cáo chiếm trọn chiều ngang sau mỗi nhóm 4 tin đăng'],
+      ['một hàng sau mỗi 4 tin đăng', 'một hàng sau mỗi 4 tin đăng'],
+      ['tối đa sáu vị trí trong bài hướng dẫn và bài viết', 'tối đa sáu vị trí trong nội dung của bài hướng dẫn và bài viết'],
+      ['bốn vị trí trên trang chủ đề và trang danh sách bài hướng dẫn', 'tối đa bốn vị trí trên trang giới thiệu theo chủ đề và trang danh sách bài hướng dẫn'],
+      ['ba vị trí trên trang tin đăng và trang giá theo mẫu sản phẩm', 'và trang giá theo mẫu sản phẩm; tối đa hai vị trí trên công cụ và trang tính toán'],
+      ['một vị trí trên bài trợ giúp và trang trường học', 'một vị trí trên bài trợ giúp và trang trường học'],
       ['chỉ tắt quảng cáo của Google trong trình duyệt hoặc ứng dụng đó khi Google xác nhận', 'quảng cáo của Google chỉ được tắt trong trình duyệt hoặc ứng dụng nơi người sử dụng đã nhấn nút này khi Google xác nhận'],
       ['chế độ xem bản đồ và chế độ xem video không có quảng cáo', 'không có quảng cáo ở chế độ xem bản đồ và chế độ xem video'],
       ['Mỗi vị trí đều có nhãn “Quảng cáo”', 'Mỗi vị trí đều được gắn nhãn “Quảng cáo”'],
@@ -1655,6 +1670,32 @@ describe('how long removed listings are kept (Quy chế version 12, Articles 4 a
   })
 })
 
+// ⛔ THE QUY CHẾ'S VERSION 14 — in force from 09/12/2026 until version 15 replaced it (Article 14: twice the places for Google's
+// ads). Archived verbatim (regulations/v14/page.tsx header), permanently, on both editions, with Article 17 printed whole.
+describe('version 14 of the Quy chế, archived (/regulations/v14)', () => {
+  const section = (html: string, id: string) => html.match(new RegExp(`<section id="${id}">[\\s\\S]*?</section>`))?.[0] ?? ''
+  it('says what it is, what replaced it and when, keeps version 14’s words, prints Article 17 whole, and is never indexed — on both editions', async () => {
+    for (const edition of ['marketplace', 'services'] as const) {
+      const mod = await page<{ default: () => React.ReactElement; metadata: { robots?: unknown; alternates?: { canonical?: string } } }>('./regulations/v14/page', 'en', edition)
+      const html = text(renderToStaticMarkup(mod.default()))
+      expect(html, edition).toContain(`Đây là phiên bản 14 của Quy chế. Phiên bản 15 thay thế phiên bản này kể từ ngày ${REGULATIONS_AMENDED.inForceVi}. Bản mới nhất được đăng tại <a href="/regulations"`)
+      expect(html, edition).toContain(`This is version 14 of these Regulations. Version 15 replaced it with effect from ${REGULATIONS_AMENDED.inForceEn}. The latest text is published at <a href="/regulations"`)
+      expect(mod.metadata.robots).toEqual({ index: false, follow: true })
+      expect(mod.metadata.alternates?.canonical).toBe('/regulations/v14')
+      const head = html.slice(0, html.indexOf('<nav>'))
+      expect(head, edition).toContain('Quy chế hoạt động, phiên bản 14, có hiệu lực từ ngày 09/12/2026 (xem Điều 17). Phiên bản trước được lưu tại <a href="/regulations/v13"')
+      expect(section(html, 'buyers'), edition).toContain('may review a seller as set out in the next two paragraphs;')
+      expect(section(html, 'ranking'), edition).toContain('một thẻ quảng cáo sau mỗi nhóm 6 tin đăng')
+      const log = section(html, 'changelog')
+      expect(log, edition).toContain('nội dung trước sửa đổi (phiên bản 1) được lưu tại <a href="/regulations/v1"')
+      expect(log, edition).toContain('từ ngày 09/12/2026; nội dung trước sửa đổi (phiên bản 13) được lưu tại <a href="/regulations/v13"')
+      expect(log, edition).not.toContain('/regulations/changes')
+      // ⛔ None of version 15's words.
+      expect(html, edition).not.toMatch(/mỗi nhóm 4 tin đăng|each block of 4 listings|\(phiên bản 14\)/)
+    }
+  })
+})
+
 // ⛔ THE QUY CHẾ'S VERSION 13 — in force from 03/12/2026 until version 14 replaced it (Articles 6 and 7: who may review a seller,
 // and when). Archived verbatim (regulations/v13/page.tsx header), permanently, on both editions, with Article 17 printed whole.
 describe('version 13 of the Quy chế, archived (/regulations/v13)', () => {
@@ -1666,8 +1707,8 @@ describe('version 13 of the Quy chế, archived (/regulations/v13)', () => {
   it('says what it is, what replaced it and when, keeps version 13’s words, prints Article 17 whole, and is never indexed — on both editions', async () => {
     for (const edition of ['marketplace', 'services'] as const) {
       const { html, metadata } = await v13(edition)
-      expect(html, edition).toContain(`Đây là phiên bản 13 của Quy chế. Phiên bản 14 thay thế phiên bản này kể từ ngày ${REGULATIONS_AMENDED.inForceVi}. Bản mới nhất được đăng tại <a href="/regulations"`)
-      expect(html, edition).toContain(`This is version 13 of these Regulations. Version 14 replaced it with effect from ${REGULATIONS_AMENDED.inForceEn}. The latest text is published at <a href="/regulations"`)
+      expect(html, edition).toContain(`Đây là phiên bản 13 của Quy chế. Phiên bản 14 thay thế phiên bản này kể từ ngày 09/12/2026. Bản mới nhất được đăng tại <a href="/regulations"`)
+      expect(html, edition).toContain(`This is version 13 of these Regulations. Version 14 replaced it with effect from 9 December 2026. The latest text is published at <a href="/regulations"`)
       expect(metadata.robots).toEqual({ index: false, follow: true })
       expect(metadata.alternates?.canonical).toBe('/regulations/v13')
       const head = html.slice(0, html.indexOf('<nav>'))

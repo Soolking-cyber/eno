@@ -265,14 +265,22 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * rules promise?": "a", immediately). Scoped to version 14 — do not copy the flag forward. The gate sees this one: it ships
  * on 2026-12-09 ICT with LEGAL_AMENDMENT_IMMEDIATE=2026-12-09, or it is re-dated (both dates here, and CHAT_REVIEW.IN_FORCE)
  * to the day it ships.
+ * Version 14 took effect on 09/12/2026; those dates are literals in legal-archive.ts (V13_SUPERSEDED_BY) since the re-use below.
+ * ⛔ SINCE 2027-01-01 THIS RECORD IS VERSION 15, a Quy chế-only amendment of Article 14, on BOTH editions (owner, 2027-01-01: "now
+ * double the amount of ads everywhere so we can promote add to google favorites button"): in the grid a full-width ad row after
+ * each block of four listings from page two, in the list a row after every four, and about twice the places on the content pages.
+ * CHANGES_V15 says so; version 14 is archived at /regulations/v14. The Terms and /privacy do not change; /legal/ranking and
+ * /advertising-policy move with it.
+ * ⛔ IMMEDIATE, like versions 8 to 14 — ⚠️ THE OWNER HAS NOT YET CONFIRMED THE TIMING: ask with the release. Scoped to version 15 — do
+ * not copy the flag forward. It ships on 2027-01-01 ICT with LEGAL_AMENDMENT_IMMEDIATE=2027-01-01, or both dates here and
+ * RANKING_DISCLOSURE_UPDATED are re-dated to the day it ships, with what repeats the day: rust compliance_legal_amendment.rs, the
+ * contract (scripts/contract/export.ts), the four Rust fixtures that print it, and the tests of this record and its gate.
  */
 export const REGULATIONS_AMENDMENT: LegalAmendment = {
-  published: '2026-12-09',
-  inForce: '2026-12-09',
-  // ⛔ VERSION 14 (owner, 2026-12-08: "both go now" — who may review a seller, and when) — in force on the deploy day, no notice
-  // window, no announcement: THE OWNER'S DECISION (2026-12-09, asked "immediately, or after the 5 days' notice our rules
-  // promise?" — answered "a", immediately). The deploy carries LEGAL_AMENDMENT_IMMEDIATE=2026-12-09. Scoped to THIS amendment
-  // — do not copy it forward.
+  published: '2027-01-01',
+  inForce: '2027-01-01',
+  // ⛔ VERSION 15 (owner, 2027-01-01: "double the amount of ads everywhere"): no notice window, no announcement. Scoped to THIS
+  // amendment — do not copy it forward.
   immediate: true,
 }
 

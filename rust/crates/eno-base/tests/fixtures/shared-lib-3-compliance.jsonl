@@ -38,7 +38,7 @@
 {"f":"problem","a":"2026-11-29","b":"2026-11-29","now":true,"out":null}
 {"f":"problem","a":"2025-02-29","b":"２026-01-01","now":true,"out":"legal-amendment: not an ISO date: ２026-01-01"}
 {"f":"problem","a":"2024-02-29","b":"2026-12-05","now":true,"out":"an immediate amendment is in force on its publication day: inForce 2026-12-05 must equal published 2024-02-29"}
-{"f":"amended","a":null,"b":null,"out":[{"publishedVi":"29/11/2026","publishedEn":"29 November 2026","inForceVi":"29/11/2026","inForceEn":"29 November 2026"},{"publishedVi":"09/12/2026","publishedEn":"9 December 2026","inForceVi":"09/12/2026","inForceEn":"9 December 2026"},{"publishedVi":"15/10/2026","publishedEn":"15 October 2026","inForceVi":"15/10/2026","inForceEn":"15 October 2026"}]}
+{"f":"amended","a":null,"b":null,"out":[{"publishedVi":"29/11/2026","publishedEn":"29 November 2026","inForceVi":"29/11/2026","inForceEn":"29 November 2026"},{"publishedVi":"01/01/2027","publishedEn":"1 January 2027","inForceVi":"01/01/2027","inForceEn":"1 January 2027"},{"publishedVi":"15/10/2026","publishedEn":"15 October 2026","inForceVi":"15/10/2026","inForceEn":"15 October 2026"}]}
 {"f":"key","a":"","b":null,"out":false}
 {"f":"key","a":"eidDecree","b":null,"out":true}
 {"f":"key","a":"toString","b":null,"out":false}

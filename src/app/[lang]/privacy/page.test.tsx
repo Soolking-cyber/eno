@@ -329,7 +329,8 @@ describe('/privacy — Google AdSense for every website visitor, personalised on
     // versions 8 to 11 (2026-11-30). On 2026-12-02 it was also the Quy chế's version 12's day ("How long we keep your data"), and
     // on 2026-12-03 it was version 13's ("Remove ads" on Google's word). Version 14 (2026-12-09, Articles 6 and 7 — who may review
     // a seller) does not change /privacy, so the policy keeps version 13's day and the Quy chế's record moves on alone.
-    expect(PRIVACY_TEXT_PUBLISHED > REGULATIONS_AMENDMENT.published).toBe(true)
+    // Version 15 (2027-01-01, twice the places for Google's ads) does not change it either: the policy keeps its own day.
+    expect(PRIVACY_TEXT_PUBLISHED).not.toBe(REGULATIONS_AMENDMENT.published)
     expect(PRIVACY_TEXT_PUBLISHED > LEGAL_AMENDMENT.published).toBe(true)
     expect(await policy('marketplace')).toContain('Last updated: 31 December 2026')
   })

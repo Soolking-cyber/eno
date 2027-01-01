@@ -7,6 +7,7 @@ import { useAuth } from '@/context/auth-context'
 import { trackSignupPrompt } from '@/lib/analytics'
 import {
   AGAIN_AFTER_MS,
+  ARTICLE_SELECTOR,
   DEVICE_KEY,
   FIRST_AFTER_MS,
   PROMPT_METHOD_EVENT,
@@ -92,6 +93,8 @@ const NATIVE_TABS_UA = /EnoNativeTabs/
  * schedule in src/lib/signup-prompt.ts says so and the screen is calm, opens THE sign-in popup in its
  * join presentation (`openSignIn({ prompt })` — owner, 2026-08-28: "only 1 popup").
  *
+ * Since 2027-01-01 it runs on ARTICLES only, after 18 seconds of reading (signup-prompt.ts ARTICLE_SELECTOR, FIRST_AFTER_MS).
+ *
  * Owner, 2026-10-01: "after 1 minute browsing ask user to sign up with google … we need to boost
  * signups", and chose a prompt that is dismissible and returns — never a wall. So:
  * · signed-out visitors only — and never once anyone has signed in on this device;
@@ -160,8 +163,8 @@ export function SignupPrompt() {
     if (loading || user) return
     const mem = memRef.current
     const override = parseTestOverride(readKey('local', TEST_KEY))
-    // Off since 2026-12-14 (signup-prompt.ts TIMED_ASK_ON): no clock runs at all. The effects above stay: they settle an ask
-    // an earlier visit answered (`signup_completed`) and keep the page views the install card reads.
+    // The switch (signup-prompt.ts TIMED_ASK_ON): off, no clock runs at all. The effects above stay: they settle an ask an
+    // earlier visit answered (`signup_completed`) and keep the page views the install card reads.
     if (!TIMED_ASK_ON && override === null) return
     let automated = true
     try { automated = navigator.webdriver === true || NATIVE_TABS_UA.test(navigator.userAgent || '') } catch { /* stays true */ }
@@ -204,9 +207,11 @@ export function SignupPrompt() {
       if (!consentOk) { try { consentOk = consentAnswered() } catch { consentOk = false } }
       return consentOk
     }
+    /** Articles only (owner, 2027-01-01). Asked of the page each time: the controller outlives every navigation. */
+    const onArticle = (): boolean => override !== null || document.querySelector(ARTICLE_SELECTOR) !== null
     const credit = (): number => {
       const now = Date.now()
-      saveTab(mem, creditTick(getTab(mem), now - last, wasVisible && consented()))
+      saveTab(mem, creditTick(getTab(mem), now - last, wasVisible && onArticle() && consented()))
       last = now
       wasVisible = document.visibilityState === 'visible'
       return now
@@ -219,6 +224,7 @@ export function SignupPrompt() {
     const eligible = (now: number) =>
       !stopped && !userRef.current
       && isDue(getTab(mem), getDevice(mem), now, againMs)
+      && onArticle()
       && !isExcludedPath(window.location.pathname)
       && !screenBusy() && !pageBusy(document)
       // UX3 J7f: never two asks in one page view — not while the app-install card is up, nor in a page

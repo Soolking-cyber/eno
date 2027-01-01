@@ -97,9 +97,9 @@ describe('version 5, in force from its publication day', () => {
   // and the Terms' version, record and runtime switch stay exactly where they were. So are version 12 (2026-12-02, retention),
   // version 13 (2026-12-03, Article 14 again — more places for Google's ads) and version 14 (2026-12-08, Articles 6 and 7 — who
   // may review a seller).
-  it('stays version 5 when the Quy chế moves to its version 14 on its own record', () => {
-    expect(REGULATIONS_VERSION).toBe('14')
-    expect(REGULATIONS_PREVIOUS_VERSION).toBe('13')
+  it('stays version 5 when the Quy chế moves to its version 15 on its own record', () => {
+    expect(REGULATIONS_VERSION).toBe('15')
+    expect(REGULATIONS_PREVIOUS_VERSION).toBe('14')
     expect(REGULATIONS_AMENDMENT.published).not.toBe(LEGAL_AMENDMENT.published)
     expect(TOS_VERSION).toBe('5')
     expect(tosVersionInForce(inVietnam('2026-11-30T18:00:00'))).toBe('5')

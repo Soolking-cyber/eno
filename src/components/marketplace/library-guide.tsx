@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Fragment } from 'react'
 import { markdownCopy } from '@/lib/markdown-copy'
 import { HOW_WE_MAKE_GUIDES } from '@/lib/article-authors'
 import { sharesTitleHead } from '@/lib/shared-title-heads'
@@ -111,8 +112,15 @@ function load(slug: string, lang: Lang, now: Date) {
 }
 
 /** Each language's list of its guides, in its own words, so no guide is reachable from the sitemap alone. A 404 until that language has one: an empty hub is a thin URL. */
-/** The guides list draws Google's ad after this many. */
+/** The guides list draws a Google ad after each this many… */
 const HUB_AD_AFTER = 10
+/** …and this many at most: with the article's own (articleAdSections) the page stays within four, which Article 14 states. */
+const HUB_ADS = 2
+/** The list cut where its ads go: blocks of ten, then the rest. */
+export function hubBlocks<T>(guides: readonly T[]): T[][] {
+  const cuts = Math.min(HUB_ADS, Math.max(0, Math.ceil(guides.length / HUB_AD_AFTER) - 1))
+  return Array.from({ length: cuts + 1 }, (_, i) => guides.slice(i * HUB_AD_AFTER, i < cuts ? (i + 1) * HUB_AD_AFTER : undefined))
+}
 
 const HUB = {
   en: {
@@ -258,22 +266,17 @@ export async function LibraryHub({ lang, seg }: { lang: Lang; seg?: string }) {
       title: w(hub.listTitle),
       body: (
         <>
-          <Rows bordered className="max-w-[60ch]">
-            {guides.slice(0, HUB_AD_AFTER).map((e) => (
-              <TitleRow key={e.slug} href={at(guidePath(e))} label={own(e, guideLabel(e))} blurb={own(e, guideBlurb(e))} />
-            ))}
-          </Rows>
-          {guides.length > HUB_AD_AFTER && (
-            <>
-              {/* An inline Google ad after the first ten guides (owner, 2026-12-03; src/lib/adsense.ts). */}
-              <AdSenseSlot kind="inline" className="my-8" />
+          {/* An inline Google ad after each ten guides, two at most (owner, 2026-12-03, 2027-01-01; src/lib/adsense.ts). */}
+          {hubBlocks(guides).map((block, i, all) => (
+            <Fragment key={block[0].slug}>
               <Rows bordered className="max-w-[60ch]">
-                {guides.slice(HUB_AD_AFTER).map((e) => (
+                {block.map((e) => (
                   <TitleRow key={e.slug} href={at(guidePath(e))} label={own(e, guideLabel(e))} blurb={own(e, guideBlurb(e))} />
                 ))}
               </Rows>
-            </>
-          )}
+              {i < all.length - 1 && <AdSenseSlot kind="inline" className="my-8" />}
+            </Fragment>
+          ))}
           {hubGuides(otherLang, now).length > 0 && <P><HereLink href={HUB[otherLang].path}>{hub.other}</HereLink></P>}
         </>
       ),
@@ -289,6 +292,8 @@ export async function LibraryHub({ lang, seg }: { lang: Lang; seg?: string }) {
     eyebrow: w(hub.crumb), h1: w(hub.title), intro: folder ? w(HUB_FOLDER.description) : hub.description, canonical: at(hub.path), lang: folder ?? lang, ...(folder ? { words, translationOf: hub.path } : {}), published: dates[0], updated: dates[dates.length - 1],
     // A list of guides, not a guide: no byline (each guide carries its own).
     byline: false,
+    listing: true,
+    adsMax: 4 - HUB_ADS,
     // The site's name, not "Home" (NAV-10; Seobility crawl 5: "Home" also names the furniture category's tile).
     breadcrumb: [{ label: SITE_NAME, href: at('/') }, { label: w(hub.crumb), href: at(hub.path) }],
     sections, faqs: [],

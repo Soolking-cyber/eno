@@ -431,8 +431,8 @@ export async function SeoLanding({ content, lede, after, inventory }: {
                 <h2 className="h-section h-phone-section text-foreground mb-2">{s.title}</h2>
                 <p className="text-base leading-relaxed text-body">{s.body}</p>
               </section>
-              {/* An inline Google ad after the second and the fifth section (owner, 2026-11-29, 2026-12-03; src/lib/adsense.ts). */}
-              {(i === 1 || (i === 4 && i < content.sections.length - 1)) && <AdSenseSlot kind="inline" />}
+              {/* An inline Google ad after the second, fourth, sixth and eighth section, and after the last of three (owner, 2026-11-29, 2027-01-01; src/lib/adsense.ts). */}
+              {((i % 2 === 1 && i < 8) || (i === 2 && content.sections.length === 3)) && <AdSenseSlot kind="inline" />}
             </Fragment>
           ))}
         </div>

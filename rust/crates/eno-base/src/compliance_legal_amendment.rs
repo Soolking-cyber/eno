@@ -47,7 +47,7 @@ const fn at_once(day: &'static str) -> LegalAmendment {
 /// The terms.
 pub const LEGAL_AMENDMENT: LegalAmendment = at_once("2026-11-29");
 /// The operating regulations.
-pub const REGULATIONS_AMENDMENT: LegalAmendment = at_once("2026-12-09");
+pub const REGULATIONS_AMENDMENT: LegalAmendment = at_once("2027-01-01");
 /// The list of prohibited goods.
 pub const PROHIBITED_AMENDMENT: LegalAmendment = at_once("2026-10-15");
 const MONTHS_EN: [&str; 12] = [

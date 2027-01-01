@@ -2,7 +2,7 @@ import { IS_MARKETPLACE, SITE_NAME } from '@/lib/edition'
 import { OPERATOR_REGISTERED, PRELAUNCH } from '@/lib/site-legal'
 import { LEGAL_BASIS } from '@/lib/compliance/legal-basis'
 import { PROHIBITED_AMENDED, PROHIBITED_AMENDMENT } from '@/lib/compliance/legal-amendment'
-import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, V9, V9_PATHS, V9_SUPERSEDED, V10, V10_PATHS, V10_SUPERSEDED, V11, V11_PATHS, V11_SUPERSEDED, V12, V12_PATHS, V12_SUPERSEDED, V13, V13_PATHS, V13_SUPERSEDED } from '@/lib/compliance/legal-archive'
+import { V1, V1_PATHS, V1_SUPERSEDED, V2, V2_PATHS, V2_SUPERSEDED, V3, V3_PATHS, V3_SUPERSEDED, V4, V4_PATHS, V4_SUPERSEDED, V5, V5_PATHS, V5_SUPERSEDED, V6, V6_PATHS, V6_SUPERSEDED, V7, V7_PATHS, V7_SUPERSEDED, V8, V8_PATHS, V8_SUPERSEDED, V9, V9_PATHS, V9_SUPERSEDED, V10, V10_PATHS, V10_SUPERSEDED, V11, V11_PATHS, V11_SUPERSEDED, V12, V12_PATHS, V12_SUPERSEDED, V13, V13_PATHS, V13_SUPERSEDED, V14, V14_PATHS, V14_SUPERSEDED } from '@/lib/compliance/legal-archive'
 
 /**
  * ARTICLE 17 OF THE QUY CHẾ — THE CHANGE LOG, AND THE PAGES THAT PRINT IT (owner, 2026-12-04: "fix regulations page … make it
@@ -358,6 +358,21 @@ const CHANGES_V14: Para[] = [
   },
 ]
 
+/**
+ * VERSION 15's entry (owner, 2027-01-01: "now double the amount of ads everywhere so we can promote add to google favorites
+ * button"). Same rule as the lists above. ⛔ BOTH EDITIONS: Article 14 is the same on both.
+ */
+const CHANGES_V15: Para[] = [
+  {
+    vi: 'sửa đổi đoạn về quảng cáo hiển thị của Google tại Điều 14, về vị trí quảng cáo trong danh sách tin đăng: ở chế độ xem lưới, từ trang tin đăng thứ hai, một hàng quảng cáo chiếm trọn chiều ngang sau mỗi nhóm 4 tin đăng (trên máy tính bảng hiển thị ba tin mỗi hàng, sau 3 hoặc 6 tin để các hàng luôn đầy đủ), để hai quảng cáo không bao giờ đứng liền nhau; ở chế độ xem danh sách, một hàng sau mỗi 4 tin đăng (trước đây ghi là một thẻ quảng cáo sau mỗi nhóm 6 tin đăng, chiếm trọn một hàng của lưới trên điện thoại và máy tính bảng, rộng bằng hai thẻ tin đăng trên màn hình rộng, để giữa hai quảng cáo luôn có ít nhất 6 tin đăng, và một hàng sau mỗi 6 tin đăng)',
+    en: 'amend the paragraph on Google display ads in Article 14, on the places in the listing feeds: in the grid view, from the second page of listings, one full-width ad row after each block of 4 listings (on a tablet that shows three listings across, after 3 or 6, so that the rows stay complete), so that two ads are never next to each other; in the list view, one row after every 4 listings (it previously said one ad card after each block of 6 listings, a whole row of the grid on phones and tablets and two listing cards wide on a wide screen, so that at least 6 listings always separate two ads, and one row after every 6 listings)',
+  },
+  {
+    vi: 'sửa đổi cùng đoạn đó, về vị trí quảng cáo trên các trang nội dung công khai: tối đa sáu vị trí trong nội dung của bài hướng dẫn và bài viết; tối đa bốn vị trí trên trang giới thiệu theo chủ đề và trang danh sách bài hướng dẫn; tối đa ba vị trí trên trang tin đăng, thêm vị trí sau mục “Đã xem gần đây”, và trang giá theo mẫu sản phẩm; tối đa hai vị trí trên công cụ và trang tính toán (trước đây ghi là tối đa ba vị trí trong bài hướng dẫn và bài viết, tối đa hai vị trí trên trang tin đăng, trang giới thiệu theo chủ đề, trang giá theo mẫu sản phẩm và trang danh sách bài hướng dẫn, và một vị trí trên công cụ và trang tính toán)',
+    en: 'amend the same paragraph, on the places on public content pages: up to six in the text of a guide or article; up to four on a topic page and the list of guides; up to three on a listing page, the new one after the “Recently viewed” row, and a model price page; up to two on a calculator or tool (it previously said up to three in a guide or article, up to two on a listing page, a topic page, a model price page and the list of guides, and one on a calculator or tool)',
+  },
+]
+
 const numbered = (changes: Para[], lang: 'vi' | 'en') => changes.map((c, i) => `(${i + 1}) ${c[lang]}`).join('; ')
 
 // ⚠️ APPEND-ONLY. One dated entry per amendment, newest last; never rewrite an old entry. Dates are
@@ -493,12 +508,20 @@ IS_MARKETPLACE
   en: `Amendments published on and in force from ${V12_SUPERSEDED.inForceEn}; the previous text (version ${V12}) is archived at ${V12_PATHS.regulations}. They: ${numbered(CHANGES_V13, 'en')}.`,
 },
 // VERSION 14's entry (owner, 2026-12-08: "both go now") — immediate, the owner's decision (2026-12-09: "a", legal-amendment.ts),
-// so one date. BOTH editions (CHANGES_V14). Dated through V13_SUPERSEDED: REGULATIONS_AMENDMENT's dates today, a literal once a
-// version 15 re-uses that record (legal-archive.test.ts).
+// so one date. BOTH editions (CHANGES_V14). Dated through V13_SUPERSEDED: a literal 09/12/2026 since version 15
+// re-used REGULATIONS_AMENDMENT.
 {
   version: '14',
   vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V13_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V13}) được lưu tại ${V13_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V14, 'vi')}.`,
   en: `Amendments published on and in force from ${V13_SUPERSEDED.inForceEn}; the previous text (version ${V13}) is archived at ${V13_PATHS.regulations}. They: ${numbered(CHANGES_V14, 'en')}.`,
+},
+// VERSION 15's entry (owner, 2027-01-01: "double the amount of ads everywhere") — immediate pending the owner's word on the timing
+// (legal-amendment.ts), so one date. BOTH editions (CHANGES_V15). Dated through V14_SUPERSEDED: REGULATIONS_AMENDMENT's dates
+// today, a literal once a version 16 re-uses that record (legal-archive.test.ts).
+{
+  version: '15',
+  vi: `Sửa đổi, bổ sung được công bố và có hiệu lực từ ngày ${V14_SUPERSEDED.inForceVi}; nội dung trước sửa đổi (phiên bản ${V14}) được lưu tại ${V14_PATHS.regulations}. Nội dung sửa đổi, bổ sung gồm: ${numbered(CHANGES_V15, 'vi')}.`,
+  en: `Amendments published on and in force from ${V14_SUPERSEDED.inForceEn}; the previous text (version ${V14}) is archived at ${V14_PATHS.regulations}. They: ${numbered(CHANGES_V15, 'en')}.`,
 },
 ]
 

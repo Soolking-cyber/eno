@@ -2625,7 +2625,8 @@ export default async function ListingPage({ params }: Props) {
 
         {/* The buyer's own recently-viewed trail (excludes this listing). mt-12 matches the
             two shelves above — the three are bare siblings in main, each owning its own top gap. */}
-        <RecentlyViewedRail excludeId={listing.id} sectionClassName="mt-12" />
+        {/* `after`: a third Google ad, only when the row has cards, so two ads never touch (owner, 2027-01-01). */}
+        <RecentlyViewedRail excludeId={listing.id} sectionClassName="mt-12" after={googleAds ? <AdSenseSlot kind="inline" className="mt-10" /> : undefined} />
         {/* ⛔ A LINKED JOB'S QUESTION LINES, LAST ON A PHONE (owner-approved 2026-11-14, cook r06 jobs; /c/jobs and /c/teachers do the
             same after their lists): the `order-12` items above are `max-md:hidden` on a job and this copy is `md:hidden`, so one is
             ever displayed. The school line reads once per render (school-link-for-job.tsx caches it); an empty copy is hidden. */}

@@ -71,10 +71,10 @@ describe('signup-prompt — the visible-time clock', () => {
 })
 
 describe('signup-prompt — when it is due', () => {
-  it('first after 60s of visible browsing, not a millisecond before', () => {
-    expect(FIRST_AFTER_MS).toBe(60_000)
-    expect(isDue(at(59_999), freshDevice(), T0)).toBe(false)
-    expect(isDue(at(60_000), freshDevice(), T0)).toBe(true)
+  it('first after 18s of visible reading, not a millisecond before', () => {
+    expect(FIRST_AFTER_MS).toBe(18_000)
+    expect(isDue(at(17_999), freshDevice(), T0)).toBe(false)
+    expect(isDue(at(18_000), freshDevice(), T0)).toBe(true)
   })
 
   it('after a close (×, Esc, backdrop) the schedule still moves 3 minutes on — but the tab asks no second time', () => {

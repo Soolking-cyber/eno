@@ -358,6 +358,8 @@ export const TOS_PREVIOUS_VERSION = '4'
  * this seller" that never counts toward the trust score (owner, 2026-12-08: "both go now"); a Quy chế-only amendment, the Terms
  * stay at version 5 (immediate — the owner's decision, 2026-12-09: "a"); version 13 is
  * archived at /regulations/v13.
+ * '15' since 2027-01-01: Article 14 gives Google's ads about twice the places (owner: "double the amount of ads everywhere"); a Quy
+ * chế-only amendment, the Terms stay at version 5; version 14 is archived at /regulations/v14.
  * Published and in force on REGULATIONS_AMENDMENT's dates (src/lib/compliance/legal-amendment.ts); the
  * previous version is archived at /regulations/v{@link REGULATIONS_PREVIOUS_VERSION}.
  *
@@ -371,10 +373,10 @@ export const TOS_PREVIOUS_VERSION = '4'
  * the DEPLOY day. If the Terms change in the same amendment, TOS_VERSION and LEGAL_AMENDMENT move too. Its Article 17 entry
  * goes last in src/app/[lang]/regulations/change-log.ts, which also says how the outgoing text's Article 17 is archived.
  */
-export const REGULATIONS_VERSION = '14'
+export const REGULATIONS_VERSION = '15'
 
 /** The Quy chế version {@link REGULATIONS_VERSION} replaced — archived, and linked from /regulations' META. */
-export const REGULATIONS_PREVIOUS_VERSION = '13'
+export const REGULATIONS_PREVIOUS_VERSION = '14'
 
 /**
  * The instant {@link TOS_VERSION} takes effect — MIDNIGHT IN VIETNAM on LEGAL_AMENDMENT.inForce,

@@ -98,6 +98,10 @@ export type ArticleContent = {
   intro: string
   /** Path only, e.g. `/moving-to-vietnam`. Used for `mainEntityOfPage`. */
   canonical: string
+  /** A page of links or listings in the article layout (the guides list, a vehicle hub): no sign-in reminder on it. */
+  listing?: boolean
+  /** Fewer ads between the sections than an article's six: a topic page and the guides list have four in all (Article 14). */
+  adsMax?: number
   /**
    * The Article JSON-LD `image`: paths on this deployment (like `canonical`), made absolute here. Google's Article
    * guidance asks for several shapes of one picture — the teach pages pass their share card in the three it names
@@ -258,9 +262,19 @@ function ArticleText({ lang, children }: { lang: ArticleLang | undefined; childr
   return lang ? <div lang={lang}>{children}</div> : <>{children}</>
 }
 
-/** Where an article's inline ads go: after its second, fifth and eighth section, never after its last unless it has only two. */
-export function articleAdSections(ids: readonly string[]): ReadonlySet<string> {
-  return new Set([1, 4, 7].filter((i) => i < ids.length - 1 || (i === 1 && ids.length === 2)).map((i) => ids[i]))
+/** The most inline ads an article carries (the Quy chế's Article 14: "up to six places in the text of a guide or article"). */
+const ARTICLE_ADS_MAX = 6
+
+/**
+ * Where an article's inline ads go (owner, 2027-01-01: twice as many; one after the second, fifth and eighth section before):
+ * spread evenly from its second section to its last but one, so a whole section always stands between two. Never after the last
+ * section unless it has only two.
+ */
+export function articleAdSections(ids: readonly string[], max = ARTICLE_ADS_MAX): ReadonlySet<string> {
+  if (ids.length === 2) return new Set([ids[1]])
+  const places = ids.slice(1, -1)
+  const want = Math.min(max, places.length, 2 * Math.ceil(places.length / 3))
+  return new Set(Array.from({ length: want }, (_, k) => places[want === 1 ? 0 : Math.round((k * (places.length - 1)) / (want - 1))]))
 }
 
 /** The prose column. Two of them only when `railAfter` puts the page-width rail between the sections. */
@@ -275,7 +289,7 @@ function ArticleSections({ sections, className, adAfter }: { sections: ArticleSe
             <h2 className="h-title h-phone-section mb-3 text-foreground">{s.title}</h2>
             {s.body}
           </section>
-          {/* An inline Google ad after the second, fifth and eighth section (articleAdSections) — never between a heading
+          {/* An inline Google ad after up to six sections (articleAdSections) — never between a heading
               and its text (owner, 2026-11-29: "inline ad not annoying one"; 2026-12-03: "look for more creative places"). */}
           {adAfter.has(s.id) && <AdSenseSlot kind="inline" />}
         </Fragment>
@@ -550,7 +564,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
 
   /** Four sections or more: the phone's "On this page" row and, from lg, the rail beside the article. */
   const hasToc = content.sections.length >= 4
-  const adAfter = articleAdSections(content.sections.map((s) => s.id))
+  const adAfter = articleAdSections(content.sections.map((s) => s.id), content.adsMax)
   /**
    * The phone's "On this page" row (lg:hidden: from lg the rail beside the sections does this job). Built once, rendered in one
    * of two places below: straight under the lede when the article has a lede row, else above the first section.
@@ -589,7 +603,8 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
   ) : null
 
   return (
-    <div className="flex min-h-page flex-col blob-bg">
+    // `data-article`: where the sign-in reminder may appear (src/lib/signup-prompt.ts ARTICLE_SELECTOR).
+    <div data-article={content.listing ? undefined : ''} className="flex min-h-page flex-col blob-bg">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(articleLd) }} />
       {content.faqs.length > 0 && (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: ldJson(faqLd) }} />
@@ -719,7 +734,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
                 </ul>
               </nav>
               </div>
-              {content.sections.length >= 6 && !content.railAfter && <AdSenseSlot kind="side" className="mt-12 hidden xl:flex" />}
+              {content.sections.length >= 6 && !content.railAfter && !content.listing && <AdSenseSlot kind="side" className="mt-12 hidden xl:flex" />}
               </div>
             )}
           </div>

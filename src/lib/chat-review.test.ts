@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { CHAT_REVIEW, mayReviewChat, starReviewsWhere, type ChatReviewContext } from './chat-review'
-import { REGULATIONS_AMENDMENT } from './compliance/legal-amendment'
-import { REGULATIONS_VERSION } from './site-legal'
+import { V13_SUPERSEDED_BY } from './compliance/legal-archive'
 
 // A — "Chatted with this seller" (owner 2026-12-08): the rule the thread GET's card and the review POST's write both ask.
 
@@ -58,13 +57,13 @@ describe('mayReviewChat', () => {
     expect(mayReviewChat({ ...base, sellerChatReviewed: true })).toEqual({ ok: false, reason: 'already_reviewed' })
   })
 
-  it('⛔ never before version 14 is in force (00:00 ICT that day); the literal follows the record while version 14 stands', () => {
+  it('⛔ never before version 14 is in force (00:00 ICT that day); the literal is version 14’s own day', () => {
     const start = new Date(`${CHAT_REVIEW.IN_FORCE}T00:00:00+07:00`)
     expect(mayReviewChat({ ...base, now: new Date(start.getTime() - 1), sellerFirstReplyAt: new Date(start.getTime() - 4 * DAY), buyer: { ...base.buyer, createdAt: new Date(start.getTime() - 30 * DAY) } }))
       .toEqual({ ok: false, reason: 'not_in_force' })
     expect(mayReviewChat({ ...base, now: start, sellerFirstReplyAt: new Date(start.getTime() - 4 * DAY), buyer: { ...base.buyer, createdAt: new Date(start.getTime() - 30 * DAY) } }))
       .toEqual({ ok: true })
-    if (REGULATIONS_VERSION === '14') expect(CHAT_REVIEW.IN_FORCE).toBe(REGULATIONS_AMENDMENT.inForce)
+    expect(CHAT_REVIEW.IN_FORCE).toBe(V13_SUPERSEDED_BY.inForce) // version 14's day, a literal since version 15
   })
 
   it('the conversation must have happened: the buyer wrote, the seller replied, and that reply is 3 days old', () => {

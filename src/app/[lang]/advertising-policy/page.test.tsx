@@ -79,9 +79,9 @@ describe('/advertising-policy — Google AdSense', () => {
     for (const fact of [
       'shows ads from Google AdSense on its website and, from iOS app version 1.4 and Android app version 1.0.6, in its apps, through Google\'s Mobile Ads SDK built into the app (Google\'s WebView API for Ads) — never in earlier app versions, nor in pages an app opens in a separate sheet or in its in-app browser. In both, they appear in the same places.',
       // The feeds' and the public pages' places (the Quy chế's version 13), the labels, the formats and the lazy load.
-      'In the grid view of the home feed, category and search results: one row after the first page of 12 cards, then, from the second page of listings, one ad card after each block of 6 listings (a whole row of the grid on phones and tablets, two listing cards wide on a wide screen), so at least 6 listings always separate two ads.',
-      'In the list view: one row after every 6 listings. The map and video views have none, and neither do the Services category, its aisles or searches for visa, immigration, permit or legal services.',
-      'Public pages have up to three spaces in the text of a guide or article, and one more beside the end of a long one on a wide screen; up to two on a listing page (below the listing and after the “More like this” row), a topic page, a model price page and the list of guides; and one on a calculator or tool, a help article and a school page.',
+      'In the grid view of the home feed, category and search results: one row after the first page of 12 cards, then, from the second page of listings, one full-width ad row after each block of 4 listings (on a tablet that shows three listings across, after 3 or 6, so that the rows stay complete), so two ads are never next to each other.',
+      'In the list view: one row after every 4 listings. The map and video views have none, and neither do the Services category, its aisles or searches for visa, immigration, permit or legal services.',
+      'Public pages have up to six spaces in the text of a guide or article, and one more beside the end of a long one on a wide screen; up to four on a topic page and the list of guides; up to three on a listing page (below the listing, after the “More like this” row and after the “Recently viewed” row) and a model price page; up to two on a calculator or tool; and one on a help article and a school page.',
       'Each is labelled "Advertisement" and carries Google\'s own ad marking (such as an "Ad" badge or the AdChoices icon).',
       'In the feeds Google may show an in-feed ad styled like the feed — a picture beside a short text — or a display ad, and an ad loads only when its place comes near the screen.',
       'None appear on the legal pages, on account, dashboard, messages, posting, sign-in or admin pages, or on a seller\'s storefront.',
@@ -103,9 +103,9 @@ describe('/advertising-policy — Google AdSense', () => {
     const vi = section(await render('vi'), 'google-ads')
     for (const fact of [
       'hiển thị quảng cáo của Google AdSense trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng, qua Google Mobile Ads SDK của Google được tích hợp trong ứng dụng (WebView API for Ads của Google)',
-      'Ở chế độ xem lưới của bảng tin trang chủ, trang danh mục và kết quả tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ hai, một thẻ quảng cáo sau mỗi nhóm 6 tin đăng (chiếm trọn một hàng của lưới trên điện thoại và máy tính bảng, rộng bằng hai thẻ tin đăng trên màn hình rộng), để giữa hai quảng cáo luôn có ít nhất 6 tin đăng.',
-      'Ở chế độ xem danh sách: một hàng sau mỗi 6 tin đăng.',
-      'tối đa hai vị trí trên trang tin đăng (bên dưới tin đăng và sau mục “Tin tương tự”), trang chủ đề, trang giá theo mẫu sản phẩm và trang danh sách bài hướng dẫn; và một vị trí trên công cụ và trang tính toán, bài trợ giúp và trang trường học.',
+      'Ở chế độ xem lưới của bảng tin trang chủ, trang danh mục và kết quả tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang tin đăng thứ hai, một hàng quảng cáo chiếm trọn chiều ngang sau mỗi nhóm 4 tin đăng (trên máy tính bảng hiển thị ba tin mỗi hàng, sau 3 hoặc 6 tin để các hàng luôn đầy đủ), để hai quảng cáo không bao giờ đứng liền nhau.',
+      'Ở chế độ xem danh sách: một hàng sau mỗi 4 tin đăng.',
+      'tối đa bốn vị trí trên trang chủ đề và trang danh sách bài hướng dẫn; tối đa ba vị trí trên trang tin đăng (bên dưới tin đăng, sau mục “Tin tương tự” và sau mục “Đã xem gần đây”) và trang giá theo mẫu sản phẩm; tối đa hai vị trí trên công cụ và trang tính toán; và một vị trí trên bài trợ giúp và trang trường học.',
       'quảng cáo chỉ được tải khi vị trí của quảng cáo đến gần màn hình',
       'Quảng cáo này không phải là tin đăng và không bao giờ làm thay đổi thứ tự của tin đăng.',
       'mỗi quảng cáo của Google đều có biểu tượng AdChoices của Google',

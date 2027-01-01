@@ -346,8 +346,8 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
           )}
         </p>
         {/* eno's own paid ads (src/lib/ads/serve.ts: one pick, first on page 1, "Ad"/"Quảng cáo"; never an input to
-            browseRankScore) and Google AdSense (src/lib/adsense.ts feedNativeLayout / listAdAfter since Quy chế v13 — the grid's
-            row after page one, then an ad card after each block of six from page two; the list's row after every six; none in
+            browseRankScore) and Google AdSense (src/lib/adsense.ts feedNativeLayout / listAdAfter since Quy chế v15 — the grid's
+            row after page one, then a row after each block of four from page two; the list's row after every four; none in
             the map or video views; adsense-slot.tsx — the boxes, the label, "Remove ads"; non-personalised without Advertising).
             Quy chế v13 Article 14 states the same — since v10 (owner, 2026-11-30: "ios and android apps next they should show
             ads too") also in the apps from iOS 1.4 and Android 1.0.6, through Google's Mobile Ads SDK (src/lib/adsense.ts
@@ -360,14 +360,14 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
         </p>
         <p>
           {tr(
-            'Google ads (Google AdSense) appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in our apps, in the same fixed places. In the grid view of the home, category and search results: a row after the first page of 12 cards, then, from the second page, an ad card after each block of 6 listings (a whole row on phones and tablets, two listings wide on a wide screen).',
-            'Quảng cáo của Google (Google AdSense) xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng của chúng tôi, tại cùng các vị trí cố định. Ở chế độ xem lưới của kết quả ở trang chủ, trang danh mục và tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang thứ hai, một thẻ quảng cáo sau mỗi nhóm 6 tin đăng (chiếm trọn một hàng trên điện thoại và máy tính bảng, rộng bằng hai tin đăng trên màn hình rộng).',
+            'Google ads (Google AdSense) appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in our apps, in the same fixed places. In the grid view of the home, category and search results: a row after the first page of 12 cards, then, from the second page, a full-width ad row after each block of 4 listings (3 or 6 on a tablet).',
+            'Quảng cáo của Google (Google AdSense) xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng của chúng tôi, tại cùng các vị trí cố định. Ở chế độ xem lưới của kết quả ở trang chủ, trang danh mục và tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang thứ hai, một hàng quảng cáo chiếm trọn chiều ngang sau mỗi nhóm 4 tin đăng (3 hoặc 6 trên máy tính bảng).',
           )}
         </p>
         <p>
           {tr(
-            'In the list view there is a row after every 6 listings; the map and video views have none. Public pages have up to three spaces in a guide or article (and one beside a long one on a wide screen), up to two on listing, topic and model price pages and the list of guides, and one on tools, help articles and school pages.',
-            'Ở chế độ xem danh sách, có một hàng sau mỗi 6 tin đăng; chế độ xem bản đồ và chế độ xem video không có quảng cáo. Các trang công khai có tối đa ba vị trí trong bài hướng dẫn và bài viết (thêm một vị trí bên cạnh bài dài trên màn hình rộng), tối đa hai vị trí trên trang tin đăng, trang chủ đề, trang giá theo mẫu sản phẩm và trang danh sách bài hướng dẫn, và một vị trí trên công cụ, bài trợ giúp và trang trường học.',
+            'In the list view there is a row after every 4 listings; the map and video views have none. Public pages have up to six spaces in a guide or article (and one beside a long one on a wide screen), four on topic pages and the list of guides, three on listing and model price pages, two on tools, and one on help articles and school pages.',
+            'Ở chế độ xem danh sách, có một hàng sau mỗi 4 tin đăng; chế độ xem bản đồ và chế độ xem video không có quảng cáo. Các trang công khai có tối đa sáu vị trí trong bài hướng dẫn và bài viết (thêm một vị trí bên cạnh bài dài trên màn hình rộng), bốn vị trí trên trang chủ đề và trang danh sách bài hướng dẫn, ba vị trí trên trang tin đăng và trang giá theo mẫu sản phẩm, hai vị trí trên công cụ, và một vị trí trên bài trợ giúp và trang trường học.',
           )}
         </p>
         <p>
