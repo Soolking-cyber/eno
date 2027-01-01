@@ -2,7 +2,7 @@
  "base": {"en":"/guides","vi":"/huong-dan"},
  "unlisted": ["goplus-rentals-ho-chi-minh-city","goplus-thue-nha"],
  "guides": [
-  {"slug":"international-driving-permit-vietnam","lang":"en","published":"2026-11-05","updated":"2027-01-01","released":"2026-11-05","reviewed":"2027-01-01","reviewedDigest":"f9198156e354a54b","pair":"bang-lai-xe-quoc-te-lai-xe-o-viet-nam"},
+  {"slug":"international-driving-permit-vietnam","lang":"en","published":"2026-11-05","updated":"2027-01-01","released":"2026-11-05","reviewed":"2027-01-01","reviewedDigest":"ce64eb961ab17d2e","pair":"bang-lai-xe-quoc-te-lai-xe-o-viet-nam"},
   {"slug":"thue-xe-dien-vinfast-tphcm","lang":"vi","published":"2026-11-05","updated":"2026-12-27","released":"2026-11-05","reviewed":"2026-12-27","reviewedDigest":"78621b3a2e24459d","pair":"vinfast-electric-scooter-and-car-rental-ho-chi-minh-city"},
   {"slug":"thue-xe-may-sai-gon-kinh-nghiem","lang":"vi","published":"2026-11-06","updated":"2027-01-01","released":"2026-11-06","reviewed":"2027-01-01","reviewedDigest":"8df10822185e4bcd","pair":"renting-a-motorbike-in-ho-chi-minh-city"},
   {"slug":"renting-a-motorbike-in-vietnam","lang":"en","published":"2026-11-09","updated":"2027-01-01","released":"2026-11-09","reviewed":"2026-12-31","reviewedDigest":"def4865a6c43ff90","pair":"kinh-nghiem-thue-xe-may-viet-nam"},
@@ -12,7 +12,7 @@
   {"slug":"cho-nguoi-nuoc-ngoai-thue-nha-tphcm","lang":"vi","published":"2026-11-12","updated":"2027-01-01","released":"2026-11-12","reviewed":"2027-01-01","reviewedDigest":"6a1c8dc446f59289","pair":"renting-to-foreigners-ho-chi-minh-city"},
   {"slug":"kinh-nghiem-thue-xe-may-viet-nam","lang":"vi","published":"2026-11-12","updated":"2027-01-01","released":"2026-11-12","reviewed":"2026-12-31","reviewedDigest":"8cd0cff764410c2f","pair":"renting-a-motorbike-in-vietnam"},
   {"slug":"vinfast-electric-scooter-and-car-rental-ho-chi-minh-city","lang":"en","published":"2026-11-12","updated":"2026-12-20","released":"2026-11-12","reviewed":"2026-12-20","reviewedDigest":"6f496abd58e152eb","pair":"thue-xe-dien-vinfast-tphcm"},
-  {"slug":"bang-lai-xe-quoc-te-lai-xe-o-viet-nam","lang":"vi","published":"2026-11-13","updated":"2027-01-01","released":"2026-11-13","reviewed":"2027-01-01","reviewedDigest":"c6d6600fc70b4fbb","pair":"international-driving-permit-vietnam"},
+  {"slug":"bang-lai-xe-quoc-te-lai-xe-o-viet-nam","lang":"vi","published":"2026-11-13","updated":"2027-01-01","released":"2026-11-13","reviewed":"2027-01-01","reviewedDigest":"198d0a6205a509d6","pair":"international-driving-permit-vietnam"},
   {"slug":"thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm","lang":"vi","published":"2026-11-17","updated":"2027-01-01","released":"2026-11-17","reviewed":"2026-12-31","reviewedDigest":"f6f6caa02f789c56","pair":"car-rental-with-driver-ho-chi-minh-city"},
   {"slug":"car-rental-with-driver-ho-chi-minh-city","lang":"en","published":"2026-11-17","updated":"2027-01-01","released":"2026-11-17","reviewed":"2026-12-31","reviewedDigest":"752ec707575e524c","pair":"thue-xe-o-to-tu-lai-hay-co-tai-xe-tphcm"},
   {"slug":"renting-a-motorbike-in-ho-chi-minh-city","lang":"en","published":"2026-11-18","updated":"2027-01-01","released":"2026-11-18","reviewed":"2027-01-01","reviewedDigest":"75da7fe2b0a78e35","pair":"thue-xe-may-sai-gon-kinh-nghiem"},
