@@ -312,7 +312,7 @@ probe_has = '"linkset":'
 [[group]]
 name = "well-known-cards"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/.well-known/agent-card.json", "/.well-known/agent.json", "/.well-known/ai-catalog.json"]
 probe = "/.well-known/agent-card.json"
@@ -322,7 +322,7 @@ probe_has = '"skills":'
 [[group]]
 name = "well-known-ucp"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/.well-known/ucp"]
 probe = "/.well-known/ucp"
@@ -332,7 +332,7 @@ probe_has = '"ucp":'
 [[group]]
 name = "webmcp-js"
 owner = "launch-l1"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/webmcp.js"]
 probe = "/webmcp.js"
