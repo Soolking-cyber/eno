@@ -176,14 +176,7 @@ export function OnboardClient() {
     <main id="main" tabIndex={-1} className="flex min-h-page flex-col items-center justify-center px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-4 flex justify-center">
-          {/* Brand ink, not the default line-strong gray: at hero size the neutral mascot read
-              as a skeleton/placeholder (R2 critic). text-brand-light is the token twin of the
-              desktop /signin panel's low-opacity blue mascot — a soft brand tint in light mode.
-              ⚠️ In dark, --brand-light is #2f5377 — a low-contrast slate that killed the charm
-              (R3 critic). dark:text-brand-dark rides the canon's lighter-in-dark inversion
-              (#74b3f2), the closest token to light mode's pastel; a real fix is a livelier dark
-              --brand-light value, filed with foundation, after which this override collapses. */}
-          <Mascot name="profile" className="h-44 w-44 text-brand-light dark:text-brand-dark" />
+          <Mascot name="profile" className="h-44 w-44" />
         </div>
         <div>
           <h1 className="text-center text-xl font-bold text-foreground">{t('Welcome to eno.vn', 'Chào mừng đến eno.vn')}</h1>

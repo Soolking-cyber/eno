@@ -350,7 +350,6 @@ export const UI_STRINGS_SERVICES: string[] = [
   "Sign in to start an e-Visa",
   "Sign in to start your e-Visa application.",
   "Size is not a problem — we resize your photo for you. JPG, PNG, HEIC, WebP, AVIF or TIFF.",
-  "Skip",
   "Skipped",
   "Smart",
   "Social hostels",

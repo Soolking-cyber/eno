@@ -74,13 +74,11 @@ describe('content stamps on immutable static assets', () => {
     expect(hits.filter(h => h.stamp !== expected).map(h => h.file)).toEqual([])
   })
 
-  it('/mascots/*.svg — MASCOTS_V matches the concatenated hash of all nine files', () => {
-    // ⚠️ MUST match the recipe written into mascot.tsx's comment EXACTLY:
-    //   cat public/mascots/*.svg | shasum -a 256 | cut -c1-8
-    // The shell glob expands in sorted order, so sort here too — a different order is a different
-    // hash and this test would then demand a stamp the documented command never produces.
-    const files = readdirSync('public/mascots').filter(f => f.endsWith('.svg')).sort()
-    expect(files.length).toBeGreaterThan(0)
+  it('/mascots/ — MASCOTS_V covers both formats of every static scene', () => {
+    // Same order as packages/eno-mascot/illustrations.mjs. Old SVG masks
+    // remain available for cached pages and aren't used by the new component.
+    const files = readdirSync('public/mascots').filter(f => /\.(avif|webp)$/.test(f)).sort()
+    expect(files).toHaveLength(18)
     const expected = stamp(Buffer.concat(files.map(f => readFileSync(`public/mascots/${f}`))))
 
     const src = readFileSync('src/components/marketplace/mascot.tsx', 'utf8')
@@ -88,7 +86,7 @@ describe('content stamps on immutable static assets', () => {
     expect(declared, 'MASCOTS_V literal not found in mascot.tsx').toBeTruthy()
     expect(
       declared,
-      `public/mascots/*.svg now hash to ${expected}; bump MASCOTS_V in src/components/marketplace/mascot.tsx`,
+      `The mascot images now hash to ${expected}; bump MASCOTS_V in src/components/marketplace/mascot.tsx`,
     ).toBe(expected)
   })
 

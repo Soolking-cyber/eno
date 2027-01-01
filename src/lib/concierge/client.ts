@@ -9,7 +9,7 @@ import { hasViTwin, hereVariant } from '@/lib/lang-pinned'
 import { publicPathname } from '@/lib/lang-variant'
 import { aiConsentAskFirst, aiConsentCanAsk, askAiConsentAnswer, readAiConsent } from '@/lib/ai-consent'
 import { isNativeAppClient, isNativeVoiceClient } from '@/lib/app-review-gates'
-import { callMascot, reviveMascot } from '@/lib/concierge/mascot-visit'
+import { callMascot, callMascotNow, reviveMascot } from '@/lib/concierge/mascot-visit'
 import { typedTextHere } from '@/lib/concierge/typed-text'
 
 /**
@@ -168,8 +168,8 @@ export function takePendingOpen(path: string): boolean {
  * asked for assistance the message one is fallback"): the header's ✨ and its phone row, the inbox's eno AI row, and the
  * text assistant's own "Talk instead". The VOICE GUIDE when this account may use it — in place, or on the explorer from the
  * messenger (above); eno AI's TEXT chat otherwise, the fallback (`voiceOnly`: a caller already in that chat stays there).
- * ⛔ SIGNED OUT, NEITHER (owner, 2026-12-31: the text chat "leads to sign in page again … just guide a person to sign in"): the bird
- * says its sign-in line (mascot-visit.ts callMascot). Also when it is still not known who is here: the bird waits for that.
+ * ⛔ SIGNED OUT, NEITHER (owner, 2026-12-31: the text chat "leads to sign in page again"): the bird opens its search, ready to type
+ * (owner, 2027-01-01; mascot-visit.ts callMascotNow). When it is still not known who is here the bird waits for that.
  * Waits briefly for the host's answer, so a tap before it never falls to the text by mistake (plan review, opus).
  * `variant`: the language the page is rendered in (the explorer twin it opens).
  * `mayLeave`: asked before the app moves to another page for it; false keeps the person where they are (the mascot's own tap). Any other
@@ -182,6 +182,8 @@ export async function askForHelp(nav: { push: (href: string) => void }, variant:
   // ⛔ On a page being filled in every way to ask is the bird's own tap there: "later", and nothing typed is lost (the desktop header's
   // button left /post and a listing's edit for the text chat).
   if (birdHere() && isFormPath(publicPathname(window.location.pathname))) { callMascot(); return }
+  // Known to be signed out: answered inside the tap, or a phone would not raise the keyboard for the mascot's field.
+  if (signedOut === true && birdHere()) { if (typedTextHere()) callMascot(); else callMascotNow(); return }
   helping = true
   reviveMascot() // closed by its ✕ earlier in this visit: asking for help brings the bird back
   try {

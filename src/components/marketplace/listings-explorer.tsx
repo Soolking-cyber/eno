@@ -10,7 +10,7 @@ import Image from 'next/image'
 // Only the glyphs this file actually renders — the vestigial hero-search set
 // (Search/MapPin/Phone/Sliders/Map/TrendingUp) died with the hero bar and was
 // still being imported (icon-gauntlet cleanup, 2026-08-06).
-import { Inbox, AlertTriangle, X, Clock, Bookmark } from '@/components/ui/icons'
+import { AlertTriangle, X, Clock, Bookmark } from '@/components/ui/icons'
 import { toast } from 'sonner'
 import type { SerializedListingCard, SerializedCategory, BuildingPin } from '@/lib/types'
 import { categoryHasMap, mapPinRows } from './map-pin-rows'
@@ -5076,9 +5076,8 @@ export function ListingsExplorer({
   }
 
   // Empty state that diagnoses WHY there are no results and offers one-tap relaxation.
-  // Rendered through the foundation EmptyState primitive (icon-language §6): the raw
-  // oversized muted Inbox becomes the coin treatment — glyph on a brand-50 disc at the
-  // display stroke — so zero results still looks like eno rather than a gray void.
+  // Both empty states use Én with the magnifier. Keep the filtered version in the
+  // original 64 px slot so the first action stays in reach on a short phone.
   //
   // ⚠️ TWO EMPTY STATES, ONE FUNCTION, AND THE BRANCH IS `chips.length` — NOT isLandingMode.
   // The merged landing branch had its own zero-results block, and it said something different
@@ -5176,7 +5175,7 @@ export function ListingsExplorer({
     return (
       <EmptyState
         tone="bare"
-        icon={Inbox}
+        media={<Mascot name="search" className="h-16 w-16" />}
         title={onlyTheWords
           ? <>{tr('No results for', 'Không có kết quả cho')} “{term}”</>
           : tr('No listings match these filters.', 'Không có tin nào khớp với bộ lọc này.')}

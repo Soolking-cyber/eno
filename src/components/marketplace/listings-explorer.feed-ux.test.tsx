@@ -1248,6 +1248,9 @@ describe('a zero-result search is answered for its likely spelling, and says so 
 
     act(() => { screen.getByRole('button', { name: 'Search instead for “iphnoe”' }).click() })
     await waitFor(() => expect(screen.getByText('No results for “iphnoe”')).toBeTruthy())
+    const illustration = document.querySelector('img[src^="/mascots/search.webp?v="]')
+    expect(illustration?.getAttribute('alt')).toBe('')
+    expect(illustration?.closest('[aria-hidden="true"]')?.classList.contains('h-16')).toBe(true)
     expect(listingsRequests().at(-1)!.searchParams.has('spell')).toBe(false)
     expect(status.isConnected).toBe(true)
     expect(status.textContent).toBe('')

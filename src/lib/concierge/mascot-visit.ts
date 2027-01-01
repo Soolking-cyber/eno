@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react'
+import { holdField } from '@/lib/concierge/held-field'
 import type { MascotLine } from '@/lib/concierge/mascot-lines'
 
 /**
@@ -46,6 +47,18 @@ export function callMascot(): void {
   called = true
   subs.forEach((f) => f())
 }
+/** The bird on this page, ready to answer at once (mascot-helper-body.tsx). */
+let here: (() => void) | null = null
+export function setMascotHere(answer: (() => void) | null): void { here = answer }
+/**
+ * ⛔ The same call, IN THE TAP ITSELF: a visitor's "Ask eno AI" opens a field to type in, and a phone raises its keyboard only for a
+ * focus made inside the tap. The bird answers now, or an unseen field holds the keyboard until its code has come (held-field.ts).
+ */
+export function callMascotNow(): void {
+  if (here && !read().closed) { here(); return }
+  holdField()
+  callMascot()
+}
 export function answerMascotCall(): void {
   called = false
   subs.forEach((f) => f())
@@ -71,4 +84,4 @@ export function setMascotRoom(px: number): void {
 export const useMascotRoom = (): number => useSyncExternalStore(subscribe, () => room, () => 0)
 
 /** For the tests: as a new page load finds it. */
-export function forgetMascotVisit(): void { visit = null; room = 0; called = false }
+export function forgetMascotVisit(): void { visit = null; room = 0; called = false; here = null }

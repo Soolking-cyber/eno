@@ -1,6 +1,7 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { flushSync } from 'react-dom'
 import { useRouter } from 'next/navigation'
 import { useAuth } from '@/context/auth-context'
 import { useLanguage } from '@/context/language-context'
@@ -10,7 +11,8 @@ import { Volume2, XBare } from '@/components/ui/icons'
 import { askForHelp, CONCIERGE_OPEN_EVENT, isFormPath } from '@/lib/concierge/client'
 import { GUIDE_STILL } from '@/lib/concierge/mascot-assets'
 import { dueLine, ENTER_AT_MS, ENTER_BY_MS, LINE_GAP_MS, LINE_STAYS_MS, type BubbleLine, type MascotLine } from '@/lib/concierge/mascot-lines'
-import { answerMascotCall, closeMascot, mascotSaid, noteMascotSaid, setMascotRoom, useMascotCalled } from '@/lib/concierge/mascot-visit'
+import { fieldHeld, holdField, releaseField } from '@/lib/concierge/held-field'
+import { answerMascotCall, closeMascot, mascotSaid, noteMascotSaid, setMascotHere, setMascotRoom, useMascotCalled } from '@/lib/concierge/mascot-visit'
 import { MASCOT_CLIPS } from '@/lib/concierge/mascot-voice'
 import { typedTextHere } from '@/lib/concierge/typed-text'
 import { useConsentCard, useConsentClearance } from '@/lib/consent-clearance'
@@ -20,7 +22,9 @@ import { prefersReducedMotion } from '@/lib/reduced-motion'
 import { cn } from '@/lib/utils'
 import { GuideMascot } from './mascot'
 import { loadMotion } from './mascot-motion'
-import { useMascotSearch } from './mascot-search'
+import { MascotPanel, useEscape } from './mascot-panel'
+import { BYE_MS, useMascotSearch } from './mascot-search'
+import { useClearSpot } from './use-clear-spot'
 
 /** The walk in and the wave after it (motion.blood `roam` over ≤ 96 px: at most 1.9 s and 1.44 s). */
 const ARRIVE_MS = 3_400
@@ -38,9 +42,16 @@ const BARS = '[data-fab-clear], [data-mascot-clear], .chat-footer, #contact[data
  * ⛔ Looked up here, not written as `[body:has(…)_&]:hidden` classes: design-lint bans a third file with those, they restyle the
  * whole document on every insertion.
  */
-const COVERS = '[data-slot=dialog-content], [data-slot=sheet-content], [data-slot=alert-dialog-content], .overlay-scrim:not([hidden],[data-closed]), [role=dialog][aria-modal=true]:not([data-open]), html.kb-open, html.app-sheet, html[data-concierge], html[data-phone-search]'
+const COVERS = '[data-slot=dialog-content], [data-slot=sheet-content], [data-slot=alert-dialog-content], .overlay-scrim:not([hidden],[data-closed]), [role=dialog][aria-modal=true]:not([data-open]), html.app-sheet, html[data-concierge]'
+/** …and somebody typing. ⛔ Not when it is the mascot's own panel they type in (or its held field): it would hide under its own keyboard. */
+const TYPING = 'html.kb-open, html[data-phone-search]'
+const typingElsewhere = () => document.querySelector(TYPING) !== null && !fieldHeld() && !document.activeElement?.closest('[data-mascot-panel]')
 /** How far left of the screen's edge the bubble reaches. */
 const BUBBLE_REACH_PX = 340
+/** The cookie line needs this much over its card. */
+const ROOM_FOR_A_LINE_PX = 360
+/** The header's "Ask eno AI", where it can be seen. */
+const askButton = () => Array.from(document.querySelectorAll<HTMLElement>('[data-ask-eno]')).find((el) => el.getClientRects().length > 0) ?? null
 const PC = '(min-width: 64rem) and (pointer: fine)'
 const onPc = () => window.matchMedia(PC).matches
 const watchPc = (f: () => void) => { const m = window.matchMedia(PC); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }
@@ -50,10 +61,12 @@ const CLIP_MAX_MS = 20_000
 const CLIP_TAIL_MS = 250
 /** A question without a clip gets this long to be read before it listens. */
 const UNSPOKEN_MS = 1_200
+/** By then the search that was open has closed, and the surroundings were looked at again. */
+const FRESH_MS = 400
 
 /** What the page puts in the bird's way: the height of a bar pinned under it, and whether a popup owns the screen. */
-function useSurroundings(path: string): { bar: number; lift: number; covered: boolean } {
-  const [at, setAt] = useState({ bar: 0, lift: 0, covered: false })
+function useSurroundings(path: string): { bar: number; lift: number; covered: boolean; /** The cookie card stands right on the phone's tab bar. */ joined: boolean } {
+  const [at, setAt] = useState({ bar: 0, lift: 0, covered: false, joined: false })
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined
     let raf = 0
@@ -78,8 +91,8 @@ function useSurroundings(path: string): { bar: number; lift: number; covered: bo
       }
       // back-to-top.tsx knows the bars itself, not the cards: how much higher than its bar or its floor a card puts the bird.
       const floor = window.matchMedia(PC).matches ? 8 : 56
-      const next = { bar: Math.round(Math.max(bar, card)), lift: Math.round(Math.max(0, card - Math.max(bar, floor))), covered: document.querySelector(COVERS) !== null }
-      setAt((p) => (p.bar === next.bar && p.lift === next.lift && p.covered === next.covered ? p : next))
+      const next = { bar: Math.round(Math.max(bar, card)), lift: Math.round(Math.max(0, card - Math.max(bar, floor))), covered: document.querySelector(COVERS) !== null || typingElsewhere(), joined: document.querySelector('[data-consent-joined]') !== null }
+      setAt((p) => (p.bar === next.bar && p.lift === next.lift && p.covered === next.covered && p.joined === next.joined ? p : next))
     }
     const frame = () => { raf ||= requestAnimationFrame(look) }
     const soon = () => { timer ??= setTimeout(look, 120) }
@@ -90,6 +103,7 @@ function useSurroundings(path: string): { bar: number; lift: number; covered: bo
     window.addEventListener('resize', frame, { passive: true })
     document.addEventListener('transitionend', onSlid)
     document.addEventListener('animationend', onSlid)
+    document.addEventListener('focusin', soon)
     const seen = new MutationObserver(soon)
     seen.observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'data-closed', 'aria-modal'] })
     seen.observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-concierge', 'data-phone-search'] })
@@ -100,6 +114,7 @@ function useSurroundings(path: string): { bar: number; lift: number; covered: bo
       window.removeEventListener('resize', frame)
       document.removeEventListener('transitionend', onSlid)
       document.removeEventListener('animationend', onSlid)
+      document.removeEventListener('focusin', soon)
       seen.disconnect()
     }
   }, [path])
@@ -117,10 +132,13 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
   const barGone = useTabBarGone() && !clearance
   const pc = useSyncExternalStore(watchPc, onPc, () => false)
   const cookieCard = useConsentCard()
-  const { bar, lift, covered } = useSurroundings(path)
+  const { bar, lift, covered, joined } = useSurroundings(path)
   const filling = isFormPath(path)
   const root = useRef<HTMLDivElement>(null)
+  const [box, setBox] = useState<HTMLElement | null>(null)
+  const place = useCallback((el: HTMLDivElement | null) => { root.current = el; setBox(el) }, [])
   const bird = useRef<HTMLButtonElement>(null)
+  const walk = useRef<HTMLDivElement>(null)
 
   // ── The entrance: once per page load (this component outlives client navigations) ──
   const [stage, setStage] = useState<'waiting' | 'walking' | 'home'>('waiting')
@@ -159,10 +177,6 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
   }, [stage])
 
   const here = stage !== 'waiting' && !away
-  useEffect(() => {
-    setMascotRoom(here ? REACH_PX + Math.max(clearance, lift) : 0)
-    return () => setMascotRoom(0)
-  }, [here, clearance, lift])
 
   const words: Record<Exclude<BubbleLine, 'search'>, string> = {
     welcome: tr("Hi! I'm eno's helper. I can help you find things and get around eno.", 'Chào bạn! Mình là trợ lý của eno. Mình giúp bạn tìm đồ và xem các trang trên eno.'),
@@ -207,6 +221,7 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
       const on = () => { if (!over && clip.current === mine) { over = true; next(i + 1) } }
       // A phone that will not play it: the words stand there to be read.
       const failed = () => { if (!over && clip.current === mine) { over = true; wait(UNSPOKEN_MS) } }
+      audio.muted = false
       audio.src = urls[i]
       audio.onended = on
       audio.onerror = failed
@@ -222,62 +237,100 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
     const t = setTimeout(hush, CLIP_MAX_MS)
     return () => clearTimeout(t)
   }, [talking, hush])
-  // The guide's own window speaks for itself.
+  /** Started, and silent: in the press that begins a spoken conversation. */
+  const wake = () => {
+    const audio = (player.current ??= new Audio())
+    const url = clipOf('look')
+    if (!url) return
+    audio.onended = audio.onerror = audio.onpause = null
+    audio.muted = true
+    audio.src = url
+    const quietly = () => { if (audio.muted) { audio.pause(); audio.muted = false } }
+    void audio.play().then(quietly, quietly)
+  }
+  // The guide's own window speaks for itself, and a page out of sight says nothing.
   useEffect(() => {
+    const hidden = () => { if (document.hidden) hush() }
     window.addEventListener(CONCIERGE_OPEN_EVENT, hush)
-    return () => { window.removeEventListener(CONCIERGE_OPEN_EVENT, hush); player.current?.pause() }
+    document.addEventListener('visibilitychange', hidden)
+    return () => { document.removeEventListener('visibilitychange', hidden); window.removeEventListener(CONCIERGE_OPEN_EVENT, hush); player.current?.pause() }
   }, [hush])
 
   // ── The bubble: one line at a time (mascot-lines.ts dueLine) ──
   /** `asked`: the visitor tapped for it, so nothing but time or the visitor takes it away. */
   const [bubble, setBubble] = useState<{ line: BubbleLine; asked: boolean; path?: string } | null>(null)
   const panel = useRef<HTMLDivElement>(null)
+  /** Its search, in a panel of its own (mascot-panel.tsx). */
+  const popup = useRef<HTMLDivElement>(null)
   const line = bubble?.line ?? null
+  /** Who opened the panel gets the focus back once it is gone. */
+  const opener = useRef<HTMLElement | null>(null)
+  const giveBack = useRef(false)
   const hide = useCallback(() => {
     // ⛔ The pressed button leaves with the bubble: a keyboard's place goes to the bird, never back to the top of the page.
     if (panel.current?.contains(document.activeElement)) bird.current?.focus({ preventScroll: true })
+    giveBack.current = !!popup.current?.contains(document.activeElement)
     hush()
     setBubble(null)
   }, [hush])
+  useEffect(() => {
+    if (line === 'search' || !giveBack.current) return
+    giveBack.current = false
+    const to = [opener.current, bird.current, document.getElementById('main')].find((el) => el?.isConnected && el.getClientRects().length > 0 && !el.closest('[inert]'))
+    to?.focus({ preventScroll: true })
+    // The bird's visibility is part of its transition: for a few frames it still counts as hidden, and takes no focus.
+    let frames = 20
+    const again = () => { if (document.activeElement !== document.body || frames-- < 0) return; to?.focus({ preventScroll: true }); requestAnimationFrame(again) }
+    if (to) again()
+  }, [line])
   /** ⛔ Said once it was heard out, dismissed or answered by a tap; never for being shown (the apps count the same way). */
   const heard = () => { if (line && line !== 'cookies' && line !== 'later' && line !== 'search') noteMascotSaid(line) }
   /** The visitor's own ✕ on the bubble. The cookie line belongs to its card: only this, or an answer, ends it for the visit. */
-  const dismiss = () => { if (line === 'cookies') noteMascotSaid(line); heard(); if (line === 'search') asks.end(); hide() }
+  const dismiss = () => { if (line === 'cookies') noteMascotSaid(line); heard(); if (line === 'search') asks.rest(); hide() }
   /**
    * ⛔ ON A PHONE IT LEAVES AND RETURNS WITH THE TAB BAR (owner, 2027-01-01: "make the mascot disappear when scrolled up with the
    * bottom navbar on mobile"; on 2026-12-31 it stayed on screen and stood on the edge). Never in the middle of what the visitor
    * asked it for: a question, its answer or its voice stays until it is over. A desktop has no bar: there it never leaves.
    */
   const tucked = barGone && !pc && !talking && !bubble?.asked
-  const quiet = away || covered || tucked
-  const later = () => { heard(); hush(); setBubble({ line: 'later', asked: true, path }) }
+  /** A control of the page under it has the spot (use-clear-spot.ts); never in the middle of an answer. */
+  const { rise, yields } = useClearSpot(walk, here && !away && !covered && !tucked && line !== 'search', !!bubble?.asked || talking, path)
+  const quiet = away || covered || tucked || yields
+  const later = () => { heard(); hush(); giveBack.current = !!popup.current?.contains(document.activeElement); setBubble({ line: 'later', asked: true, path }) }
   /** ⛔ Help that opens on another page never takes typed text with it: the person hears "later" and stays. */
   const mayLeave = () => {
     if (!typedTextHere()) return true
     later()
     return false
   }
-  /** "Search": the question, the answer by voice and the search itself, in this same bubble (mascot-search.tsx). */
-  const asks = useMascotSearch({ path, up: line === 'search' && !quiet, say, hush, show: () => setBubble({ line: 'search', asked: true }), mayLeave })
-  const { end: endSearch, stays: searchStays } = asks
+  /** The question, the field and the search itself, in a panel (mascot-search.tsx). */
+  const asks = useMascotSearch({ path, up: line === 'search' && !quiet, popup, say, hush, wake, show: () => setBubble((b) => (b?.line === 'search' ? b : { line: 'search', asked: true })), leave: () => { if (line === 'search') hide() }, mayLeave })
+  const { over: searchOver } = asks
+  // One function for good: the timers below hang on it, and a new one at every render would start them again.
+  const rests = useRef(asks.rest)
+  useEffect(() => { rests.current = asks.rest })
+  const restSearch = useCallback(() => rests.current(), [])
   const shown = line === 'search' ? asks.text : line && words[line]
   useEffect(() => {
     if (stage !== 'home' || quiet || line) return
     const t = setTimeout(() => {
       const due = dueLine({ cookieCard, signedIn, path, filling, said: mascotSaid() })
       if (!due) return
+      // A small screen with the cookie card on it has no room for a second thing about it.
+      if (due === 'cookies' && window.innerHeight - clearance < ROOM_FOR_A_LINE_PX) return
       setBubble({ line: due, asked: false })
     }, LINE_GAP_MS)
     return () => clearTimeout(t)
-  }, [stage, quiet, line, cookieCard, signedIn, path, filling])
+  }, [stage, quiet, line, cookieCard, signedIn, path, filling, clearance])
   // What it says stopped being true, or the cookie card needs the word.
   useEffect(() => {
     if (!bubble) return
     const { line } = bubble
-    if (away || (filling && (line === 'tap' || line === 'sign-in' || line === 'search')) || (line === 'later' && bubble.path !== path) || (line === 'cookies' ? !cookieCard : cookieCard && !bubble.asked) || ((line === 'sign-in' || line === 'search') && signedIn)) { if (line === 'search') endSearch(); hide() }
-  }, [bubble, endSearch, away, filling, path, cookieCard, signedIn, hide])
+    if (away || (filling && (line === 'tap' || line === 'sign-in' || line === 'search')) || (line === 'later' && bubble.path !== path) || (line === 'cookies' ? !cookieCard : cookieCard && !bubble.asked) || ((line === 'sign-in' || line === 'search') && signedIn)) { if (line === 'search') restSearch(); hide() }
+  }, [bubble, restSearch, away, filling, path, cookieCard, signedIn, hide])
   useEffect(() => {
-    const stays = !line || line === 'cookies' ? null : line === 'search' ? searchStays : LINE_STAYS_MS[line]
+    // ⛔ The panel the visitor opened is theirs to close.
+    const stays = !line || line === 'cookies' ? null : line === 'search' ? (searchOver ? BYE_MS : null) : LINE_STAYS_MS[line]
     if (!line || stays === null || quiet || talking) return
     let t: ReturnType<typeof setTimeout>
     const end = () => {
@@ -285,31 +338,39 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
       if (panel.current?.matches(':hover') || panel.current?.contains(document.activeElement)) t = setTimeout(end, 2_000)
       else {
         if (line !== 'later' && line !== 'search') noteMascotSaid(line)
-        if (line === 'search') endSearch()
-        setBubble(null)
+        if (line === 'search') { restSearch(); hide() } else setBubble(null)
       }
     }
     t = setTimeout(end, stays)
     return () => clearTimeout(t)
-  }, [bubble, line, quiet, talking, searchStays, endSearch]) // `bubble`: tapped again, its time starts again
+  }, [bubble, line, quiet, talking, searchOver, restSearch, hide]) // `bubble`: tapped again, its time starts again
 
-  /** The one action the bird has. Signed out it is the sign-in line: live talk needs an account. ⛔ The microphone waits for the window's own Start. */
+  /** The one action the bird has: a visitor types, a member talks (live talk needs an account). ⛔ The microphone waits for the window's own Start. */
   const tap = () => {
     // ⛔ Never out of a page being filled in: help there is a page away, and what is typed would be gone.
-    if (filling) { later(); return }
+    if (filling) { releaseField(); later(); return }
     // The sign-in code has not answered yet: kept, and acted on the moment it has.
     if (signedIn === null) { setEarlyTap(path); return }
     heard()
-    // A search under way ends with it: its answer would move the page from under the line, or the sign-in.
-    endSearch()
-    if (!signedIn) {
-      setBubble({ line: 'sign-in', asked: true })
-      say(['sign-in'])
-      return
-    }
+    if (!signedIn) { hush(); asks.start(); return }
+    releaseField()
     hide()
     void askForHelp(router, variantOfLanguage(lang), { mayLeave })
   }
+  /** ⛔ In the tap itself: the panel and its field are there before the tap is over, or a phone raises no keyboard (mascot-search.tsx `ready`). */
+  const tapNow = (by: HTMLElement | null) => {
+    opener.current = by
+    flushSync(() => setFresh(true))
+    if (signedIn === null && !filling) holdField()
+    flushSync(tap)
+  }
+  /** Just asked for, maybe from the phone's open search, which `covered` still sees: a hidden panel's field takes no focus. */
+  const [fresh, setFresh] = useState(false)
+  useEffect(() => {
+    if (!fresh) return
+    const t = setTimeout(() => setFresh(false), FRESH_MS)
+    return () => clearTimeout(t)
+  }, [fresh])
   /** The page a tap came on before it was known who is here. */
   const [earlyTap, setEarlyTap] = useState<string | null>(null)
   const act = useRef(tap)
@@ -317,7 +378,7 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
   useEffect(() => {
     if (earlyTap === null || (signedIn === null && earlyTap === path)) return
     // A turn later: the talk window's host has heard of the account by then, and is asked instead of remembered as closed.
-    const t = setTimeout(() => { setEarlyTap(null); if (earlyTap === path) act.current() }, 0)
+    const t = setTimeout(() => { setEarlyTap(null); if (earlyTap === path) act.current(); else releaseField() }, 0)
     return () => clearTimeout(t)
   }, [earlyTap, signedIn, path])
 
@@ -330,25 +391,45 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
     act.current()
   }, [called, away, stage])
 
+  // "Ask eno AI" anywhere on the page, signed out (client.ts askForHelp).
+  const now = useRef(tapNow)
+  useEffect(() => { now.current = tapNow })
+  useEffect(() => {
+    if (!here) return
+    setMascotHere(() => now.current(document.activeElement instanceof HTMLElement && document.activeElement !== document.body ? document.activeElement : askButton()))
+    return () => setMascotHere(null)
+  }, [here])
+
   /** Its own ✕. The focus it takes with it goes to the page's content, as the skip link's does. */
   const close = () => {
-    if (root.current?.contains(document.activeElement)) document.getElementById('main')?.focus({ preventScroll: true })
-    asks.end()
+    const inside = root.current?.contains(document.activeElement) || popup.current?.contains(document.activeElement)
+    asks.rest()
     hush()
+    if (inside) (askButton() ?? document.getElementById('main'))?.focus({ preventScroll: true })
     closeMascot()
   }
 
+  const open = line === 'search'
+  useEffect(() => {
+    setMascotRoom(here ? REACH_PX + rise + Math.max(clearance, lift) : 0)
+    return () => setMascotRoom(0)
+  }, [here, clearance, lift, rise])
+  useEscape(line && !open ? box : null, dismiss)
   if (!here) return null
-  const listen = line && clipOf(line) && (
+  const clipLine = open ? asks.line : line
+  const listen = clipLine && clipOf(clipLine) && (
     // No box of its own, so its mark stands under the text's left edge.
-    <Button size="none" variant="bare" className="min-h-8 gap-1 text-sm text-ink-3 hover:text-foreground" onClick={() => (talking ? hush() : say([line]))}>
+    <Button size="none" variant="bare" className="min-h-8 gap-1 text-sm text-ink-3 hover:text-foreground" onClick={() => (talking ? hush() : say([clipLine]))}>
       <Volume2 aria-hidden className="size-4" />
       {talking ? tr('Stop', 'Dừng') : tr('Listen', 'Nghe')}
     </Button>
   )
   return (
+    <>
+    {/* Always in the page, so a screen reader hears each line as it comes; polite, and focus never moves. Outside the bird's box, which hides. */}
+    <p role="status" data-mascot-status="" className="sr-only">{!covered && shown}</p>
     <div
-      ref={root} data-mascot-helper="" inert={tucked}
+      ref={place} data-mascot-helper="" inert={tucked || open}
       className={cn(
         // `z-fab`: over the page and the tab bar, under every overlay and the cookie card. ⛔ The box takes no tap; its buttons do.
         'pointer-events-none fixed right-0 bottom-0 z-fab',
@@ -363,39 +444,38 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
         // The talk window IS the mascot; the keyboard and the app's page sheet have no room for it.
         '[html[data-concierge]_&]:hidden [html.kb-open_&]:hidden [html.app-sheet_&]:hidden',
         covered && 'hidden',
+        // Its face is in the panel.
+        open && 'invisible',
       )}
       style={{
         // Above the floor, a pinned bar or the cookie card, whichever is highest, and never off the top of a short screen.
-        translate: tucked ? '0 calc(100% + 2rem)' : `0 calc(-1 * min(max(var(--mascot-floor), ${bar ? `${bar - 3.5}px` : 'var(--mascot-floor)'}, ${clearance ? `var(--mascot-floor) + 1rem + ${clearance}px` : 'var(--mascot-floor)'}), 100dvh - 9rem))`,
+        translate: tucked ? '0 calc(100% + 2rem)' : `0 calc(-1 * min(max(var(--mascot-floor), ${bar ? `${bar - 3.5}px` : 'var(--mascot-floor)'}, ${clearance ? `var(--mascot-floor) + 1rem + ${clearance}px` : 'var(--mascot-floor)'}) + ${rise}px, 100dvh - 9rem))`,
       }}
     >
-      {/* Always in the page, so a screen reader hears each line as it comes; polite, and focus never moves. */}
-      <p role="status" className="sr-only">{shown}</p>
       {/* ⛔ Absolute, and mounted new for each line: a bubble that grew in the row moved the bird's box, a layout shift of 0.17. */}
-      {line && (
+      {line && !open && (
         <div
           key={line} ref={panel} data-mascot-bubble={line}
           className={cn(
-            'pointer-events-auto absolute right-full bottom-2 mr-1.5 w-max',
-            // The conversation keeps one width, so it does not jump from step to step.
-            line === 'search' ? 'w-[min(17rem,calc(100vw-6.5rem))]' : 'max-w-[min(15rem,calc(100vw-6.5rem))]',
-            ' rounded-2xl border border-border bg-popover px-3 py-2 text-foreground shadow-overlay animate-in fade-in duration-150',
+            'absolute right-full bottom-2 mr-1.5 w-max transition-opacity duration-150',
+            yields ? 'opacity-0' : 'pointer-events-auto',
+            'max-w-[min(15rem,calc(100vw-6.5rem))]',
+            'rounded-2xl border border-border bg-popover px-3 py-2 text-foreground shadow-overlay animate-in fade-in duration-150',
             // Its tail, toward the bird: the corner of a small turned square, wearing the bubble's own edge.
             'after:absolute after:-right-[7px] after:bottom-4 after:size-3 after:rotate-45 after:border-t after:border-r after:border-border after:bg-popover',
           )}
-          onKeyDown={(e) => { if (e.key === 'Escape') dismiss() }}
         >
           {/* The float keeps the ✕'s corner free and no more: the lines under it use the whole width. */}
-          {(line === 'search' && asks.face) || <p aria-hidden className="text-sm leading-tight before:float-right before:h-5 before:w-6">{shown}</p>}
+          <p aria-hidden className="text-sm leading-tight before:float-right before:h-5 before:w-6">{shown}</p>
           <IconButton size="xs" aria-label={tr('Hide this message', 'Ẩn lời nhắn này')} className="absolute top-1 right-1 text-ink-4 hover:text-foreground" onClick={dismiss}>
             <XBare aria-hidden className="size-4" />
           </IconButton>
-          {line === 'search' ? asks.controls(hide, listen) : (line === 'sign-in' || clipOf(line)) && (
+          {(line === 'sign-in' || clipOf(line)) && (
             <div className={cn('flex flex-wrap items-center gap-x-2 gap-y-1', line === 'sign-in' ? 'mt-1.5 mb-0.5' : '-mb-1')}>
               {line === 'sign-in' && (
                 <>
                   <Button size="sm" onClick={() => { dismiss(); openSignIn() }}>{tr('Sign in or sign up', 'Đăng nhập hoặc đăng ký')}</Button>
-                  <Button size="sm" variant="secondary" onClick={() => { heard(); asks.start() }}>{tr('Search', 'Tìm kiếm')}</Button>
+                  <Button size="sm" variant="secondary" onClick={() => { heard(); opener.current = bird.current; flushSync(asks.start) }}>{tr('Search', 'Tìm kiếm')}</Button>
                 </>
               )}
               {listen}
@@ -406,12 +486,13 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
       {/* Reaches the screen's edge and is cut there, so the walk in from outside never widens the page. */}
       <div className="overflow-x-clip pr-[calc(0.5rem+max(env(safe-area-inset-right),var(--safe-area-inset-right,0px)))] pc:pr-6">
         <div
-          data-mascot-walk=""
-          className="relative size-16 [translate:var(--guide-x,0px)_0] pc:size-18"
+          ref={walk} data-mascot-walk=""
+          // A control of the page has the spot (use-clear-spot.ts): seen and pressed by a keyboard only.
+          className={cn('relative size-16 [translate:var(--guide-x,0px)_0] transition-opacity duration-150 pc:size-18', yields && 'opacity-0 [&_button]:pointer-events-none')}
           style={stage === 'walking' ? { '--guide-x': `${room}px` } as CSSProperties : undefined}
         >
           <Button
-            ref={bird} type="button" variant="bare" size="none" aria-label={tr('Ask eno AI', 'Hỏi eno AI')} data-mascot-tap="" onClick={tap}
+            ref={bird} type="button" variant="bare" size="none" aria-label={tr('Ask eno AI', 'Hỏi eno AI')} aria-haspopup={signedIn ? undefined : 'dialog'} data-mascot-tap="" onClick={() => tapNow(bird.current)}
             className="pointer-events-auto size-full touch-manipulation rounded-full transition-[scale] active:scale-[0.96]"
           >
             <GuideMascot
@@ -420,14 +501,25 @@ export function MascotHelperBody({ path, away, enterAt }: { path: string; away: 
             />
           </Button>
           {/* A plain ✕ on one 22 px disc, 44 px to press: it stands above the bird's head, so its hit area takes only the empty corner of the picture. */}
-          <IconButton
-            size="xs" variant="overlay" aria-label={tr('Close the helper', 'Đóng trợ lý')} onClick={close}
-            className="pointer-events-auto absolute -top-6 right-0 text-ink-4 hover:text-foreground"
-          >
-            <XBare aria-hidden className="size-4" />
-          </IconButton>
+          {!open && (
+            <IconButton
+              size="xs" variant="overlay" aria-label={tr('Hide helper', 'Ẩn trợ lý')} onClick={close}
+              className="pointer-events-auto absolute -top-6 right-0 text-ink-4 hover:text-foreground"
+            >
+              <XBare aria-hidden className="size-4" />
+            </IconButton>
+          )}
         </div>
       </div>
     </div>
+    {open && (
+      <MascotPanel
+        popup={popup} hidden={covered && !fresh} pc={pc} barGone={barGone} bar={bar} talking={talking}
+        // consent-clearance.ts says the card's height; only the joined one stands right on the floor.
+        card={clearance ? clearance + (joined ? 0 : 16) : 0}
+        onClose={dismiss} onHide={close} body={(compact) => asks.body(compact, !compact && listen)} composer={asks.composer} actions={asks.actions}
+      />
+    )}
+    </>
   )
 }

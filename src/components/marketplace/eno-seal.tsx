@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
  * other app:
  *
  *   - the FLAT TOP with 2.2-radius corners is the app icon's rounded square,
- *   - the sides fall into a shield KEEL (the mascots' silhouette family),
+ *   - the sides fall into a shield KEEL,
  *   - the CHECK inside it is what the mark MEANS: verified.
  *   - the CHIEF (the band under the flat top) carries the tier tint.
  *

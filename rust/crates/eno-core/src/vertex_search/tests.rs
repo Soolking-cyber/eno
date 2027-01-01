@@ -232,7 +232,8 @@ fn got(asked: &[Asked]) -> Vec<(String, String, String)> {
 
 #[test]
 fn the_preamble_is_the_contract_s() {
-    assert_eq!(text::utf16_len(&PREAMBLE), 794);
+    assert_eq!(text::utf16_len(&PREAMBLE), 797);
+    assert!(PREAMBLE.starts_with("You are eno, the friendly blue bird mascot of eno.vn,"));
 }
 
 #[tokio::test]

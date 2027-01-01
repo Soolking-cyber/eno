@@ -47,7 +47,6 @@ import {
 import { RECENT_SEARCHES_KEY } from '@/lib/reco-signals'
 import { SITE_NAME } from '@/lib/edition'
 import { HEADER_SEARCH_INPUT_ID } from '@/lib/header-search'
-import { giveTyped, typedSearchClosed, typedSearchOpen } from '@/lib/concierge/typed-search'
 import { STROKE_NAV } from '@/lib/icon-tokens'
 // ⚠️ The rail's REAL open state, not a guess at it — see the logo's className below.
 import { useAccountPanel } from './account-panel'
@@ -271,12 +270,6 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
   const [recentLocations, setRecentLocations] = useState<RecentLocation[]>([])
 
   const searchFormRef = useRef<HTMLFormElement>(null)
-  // The mascot waits for the sentence typed in the search it opened (typed-search.ts), as long as that search is open.
-  useEffect(() => {
-    if (!showSuggestions) return
-    typedSearchOpen()
-    return typedSearchClosed
-  }, [showSuggestions])
   // The panel hook's `release` (declared further down, where `panelOpen` is known), for the outside-press
   // handler registered above it. Synced in an effect beside the hook, never assigned during render.
   const releaseSearchRef = useRef<() => void>(() => {})
@@ -660,8 +653,6 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
   const submitSearch = (raw: string) => {
     committedRef.current = true
     const q = raw.trim()
-    // Typed in the search the mascot opened: it understands the sentence and moves the page itself (mascot-search.tsx).
-    if (giveTyped(q)) { cancelPhoneSearch(); return }
     if (onExplorer()) {
       window.dispatchEvent(new CustomEvent('eno:search', { detail: { query: q } }))
     } else {
@@ -700,7 +691,7 @@ export function Header({ postBar = false }: { postBar?: boolean } = {}) {
   }
   // The AI concierge — likewise the pill's ✨ (sm+) and the phone panel's first row: the VOICE guide's floating window for
   // the accounts its switch admits, on the explorer when asked from the messenger; the text assistant everywhere else and
-  // for every other account; signed out, the mascot's sign-in line (client.ts askForHelp — the one rule every "Ask eno AI"
+  // for every other account; signed out, the mascot's own search (client.ts askForHelp — the one rule every "Ask eno AI"
   // follows).
   const openAi = () => {
     // Signed out, on a page being filled in or over a half-written message, nothing navigates (the bird answers): the panel's entry is popped, and the field let go so the keyboard does not hide the bird.

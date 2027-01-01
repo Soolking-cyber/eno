@@ -7,6 +7,7 @@ import { useAuth } from '@/context/auth-context'
 import { useLanguage } from '@/context/language-context'
 import { isMascotHiddenPath } from '@/lib/concierge/client'
 import { ENTER_AT_MS } from '@/lib/concierge/mascot-lines'
+import { releaseField } from '@/lib/concierge/held-field'
 import { answerMascotCall, useMascotCalled, useMascotClosed } from '@/lib/concierge/mascot-visit'
 import { watchTypedText } from '@/lib/concierge/typed-text'
 import { IS_SERVICES } from '@/lib/edition'
@@ -47,6 +48,7 @@ export function MascotHelper() {
   useEffect(() => {
     if (!called || loading || !(away || lost || onUcpHost())) return
     answerMascotCall()
+    releaseField()
     if (!user) openSignIn()
     else toast(tr("I can help once you're done here.", 'Bạn làm xong ở đây rồi mình giúp nhé.'))
   }, [called, loading, away, lost, user, openSignIn, tr])

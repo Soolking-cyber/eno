@@ -23,16 +23,16 @@ vi.mock('@/lib/concierge/guest-ears', () => ({
 vi.stubEnv('NEXT_PUBLIC_ENO_EDITION', 'marketplace')
 const { MascotHelper } = await import('./mascot-helper')
 await import('./mascot-helper-body') // loaded once here, so the helper's own import() is only a turn of the event loop
-const { callMascot, forgetMascotVisit, mascotSaid, reviveMascot, useMascotRoom, MASCOT_VISIT_KEY } = await import('@/lib/concierge/mascot-visit')
+const { callMascot, callMascotNow, forgetMascotVisit, mascotSaid, noteSpokenTo, reviveMascot, useMascotRoom, MASCOT_VISIT_KEY } = await import('@/lib/concierge/mascot-visit')
 const { setConsentCard, setConsentClearance } = await import('@/lib/consent-clearance')
 const { setTabBarGone } = await import('@/lib/tab-bar-gone')
-const { giveTyped } = await import('@/lib/concierge/typed-search')
+const { heldText, holdField, releaseField } = await import('@/lib/concierge/held-field')
 const { SPOKEN_LINES } = await import('@/lib/concierge/mascot-spoken')
 const { MASCOT_CLIPS } = await import('@/lib/concierge/mascot-voice')
 
 const played: string[] = []
 const bird = () => document.querySelector<HTMLElement>('[data-mascot-helper]')
-const said = () => document.querySelector('[data-mascot-helper] [role=status]')?.textContent ?? ''
+const said = () => document.querySelector('[data-mascot-status]')?.textContent ?? ''
 const words = SPOKEN_LINES.en
 const pass = async (ms: number) => { await act(async () => { await vi.advanceTimersByTimeAsync(ms) }) }
 /** Open the page and let the bird come in (reduced motion: it simply appears) and start talking. */
@@ -40,6 +40,8 @@ const loaded = () => act(async () => { await import('./mascot-helper-body') }) /
 const arrive = async () => { const view = render(<MascotHelper />); await pass(3_050); await loaded(); await pass(250); return view }
 const firstLine = async () => { const view = await arrive(); await pass(1_000); return view }
 const button = (name: string) => screen.getByRole('button', { name })
+const ASK = 'What are you looking for?'
+const field = () => document.querySelector<HTMLInputElement>('[data-mascot-field]')
 
 beforeEach(() => {
   vi.useFakeTimers()
@@ -59,6 +61,7 @@ beforeEach(() => {
 })
 afterEach(() => {
   cleanup()
+  releaseField()
   act(() => { setConsentCard(null); setConsentClearance(0) })
   document.body.replaceChildren()
   vi.useRealTimers()
@@ -121,9 +124,9 @@ describe('the entrance', () => {
     await firstLine()
     fireEvent.click(button('Ask eno AI'))
     act(() => setTabBarGone(true))
-    expect(bird()!.className.split(' ')).not.toContain('invisible')
-    expect(bird()!.className).toContain('[--mascot-floor:-3.5px]') // the bar is gone: its feet are on the screen's edge
-    fireEvent.click(button('Hide this message'))
+    expect(field()).toBeTruthy()
+    expect(document.querySelector<HTMLElement>('[data-mascot-panel]')!.style.bottom).not.toContain('3.5rem') // the bar is gone: it stands on the screen's edge
+    fireEvent.click(button('Close'))
     expect(bird()!.className.split(' ')).toContain('invisible')
     act(() => setTabBarGone(false))
   })
@@ -197,6 +200,171 @@ describe('what else floats there', () => {
   })
 })
 
+describe('⛔ the page\'s own controls (use-clear-spot.ts; measured 2027-01-01: the Jobs row\'s "See all" opened the bird)', () => {
+  const H = () => window.innerHeight
+  /** jsdom lays nothing out: the bird 64 px in the corner, moved by its own translate, and one control at `top`. */
+  const stage = async (top: number, scrolled = 0) => {
+    const main = document.createElement('main')
+    main.innerHTML = '<a href="/x" id="card"></a><button id="see">See all</button>'
+    document.body.append(main)
+    const at = { top }
+    main.querySelector('#see')!.getBoundingClientRect = () => new DOMRect(window.innerWidth - 44, at.top, 32, 32)
+    main.querySelector('#card')!.getBoundingClientRect = () => new DOMRect(window.innerWidth - 180, H() - 400, 170, 380)
+    vi.spyOn(HTMLElement.prototype, 'offsetWidth', 'get').mockReturnValue(64)
+    vi.spyOn(HTMLElement.prototype, 'offsetHeight', 'get').mockReturnValue(64)
+    const rect = HTMLElement.prototype.getBoundingClientRect
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+      if (this.querySelector(':scope > [data-mascot-walk]')) { const rise = Number(/\+ (\d+)px, 100dvh/.exec(bird()!.style.translate)![1]); return new DOMRect(0, H() - Math.min(56 + rise, H() - 144) - 64, window.innerWidth, 64) }
+      return rect.call(this)
+    })
+    Object.defineProperty(window, 'scrollY', { configurable: true, value: scrolled })
+    sessionStorage.setItem(MASCOT_VISIT_KEY, JSON.stringify({ closed: false, said: ['welcome', 'sign-in'] })) // nothing left to say: a line holds it
+    forgetMascotVisit()
+    await arrive()
+    await pass(300)
+    const move = async (to: number, y: number) => { at.top = to; Object.defineProperty(window, 'scrollY', { configurable: true, value: y }); act(() => { window.dispatchEvent(new Event('scroll')) }); const during = faded(); await pass(300); return during }
+    const faded = () => document.querySelector('[data-mascot-walk]')!.className.includes('opacity-0 ')
+    const rise = () => Number(/\+ (\d+)px, 100dvh/.exec(bird()!.style.translate)![1])
+    return { move, faded, rise }
+  }
+  afterEach(() => { Object.defineProperty(window, 'scrollY', { configurable: true, value: 0 }) })
+  it('at the top of a page it picks a place clear of them, and keeps it; cards are no obstacle', async () => {
+    const t = await stage(H() - 110)
+    expect(t.faded()).toBe(false)
+    const rise = t.rise()
+    expect(rise).toBeGreaterThan(40) // its feet over the control's 44 px
+    expect(rise).toBeLessThanOrEqual(200)
+    await t.move(H() - 110 - 60, 60) // the same control, moved up by the page: under the bird's new place
+    expect(t.rise()).toBe(rise)
+    expect(t.faded()).toBe(true)
+  })
+  it('⛔ at the top with no clear place a keyboard still sees what it stands on', async () => {
+    const t = await stage(H() - 300)
+    for (let y = 40; y < H(); y += 60) { // the whole column
+      const b = document.createElement('button')
+      b.getBoundingClientRect = () => new DOMRect(window.innerWidth - 44, H() - y, 32, 32)
+      document.querySelector('main')!.append(b)
+    }
+    await t.move(0, 0)
+    expect(t.faded()).toBe(true)
+    act(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' })); button('Ask eno AI').focus() })
+    await pass(300)
+    expect(t.faded()).toBe(false)
+  })
+  it('⛔ a short screen, its place clamped: it settles, and never swings between two answers', async () => {
+    vi.stubGlobal('innerHeight', 360)
+    const t = await stage(H() - 110)
+    for (let y = 60; y < 250; y += 60) {
+      const b = document.createElement('button')
+      b.getBoundingClientRect = () => new DOMRect(window.innerWidth - 44, H() - y, 32, 32)
+      document.querySelector('main')!.append(b)
+    }
+    await t.move(H() - 110, 0)
+    const seen = new Set<string>()
+    for (let i = 0; i < 12; i++) { await pass(150); seen.add(`${t.rise()} ${t.faded()}`) }
+    expect(seen.size).toBe(1)
+    expect(t.rise()).toBeLessThanOrEqual(360 - 144 - 56)
+  })
+  it('nothing under it: it stands on its floor', async () => {
+    const t = await stage(100)
+    expect(t.rise()).toBe(0)
+    expect(t.faded()).toBe(false)
+  })
+  it('further down, a control that stops under it has the spot, either way the page moves; it is back as soon as the page does', async () => {
+    const t = await stage(100)
+    await t.move(H() - 100, 600)
+    expect(t.faded()).toBe(true)
+    expect(t.rise()).toBe(0) // it does not hop
+    expect(await t.move(H() - 400, 900)).toBe(false)
+    expect(t.faded()).toBe(false)
+    await t.move(H() - 100, 600)
+    expect(t.faded()).toBe(true)
+    act(() => { button('Ask eno AI').focus() }) // what a closed panel gives back to a finger
+    await pass(300)
+    expect(t.faded()).toBe(true)
+    act(() => { window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab' })); button('Hide helper').focus() })
+    await pass(300)
+    expect(t.faded()).toBe(false) // a keyboard sees what it stands on
+    act(() => { button('Ask eno AI').focus() })
+    fireEvent.click(button('Ask eno AI'))
+    fireEvent.click(button('Close'))
+    act(() => { button('Ask eno AI').focus() })
+    await pass(300)
+    expect(t.faded()).toBe(false)
+  })
+  it('its own line goes with it, unspent', async () => {
+    const t = await stage(100)
+    sessionStorage.clear(); forgetMascotVisit()
+    await pass(1_200)
+    expect(said()).toBe(words.welcome)
+    await t.move(H() - 100, 600)
+    expect(t.faded()).toBe(true)
+    expect(document.querySelector('[data-mascot-bubble]')!.className).toContain('opacity-0')
+    await pass(20_000)
+    expect(mascotSaid()).toEqual([])
+    await t.move(100, 900)
+    expect(t.faded()).toBe(false)
+    expect(said()).toBe(words.welcome)
+  })
+  it('⛔ opened from the header while it made way: seen, and its microphone works', async () => {
+    const t = await stage(100)
+    await t.move(H() - 100, 600)
+    expect(t.faded()).toBe(true)
+    noteSpokenTo()
+    act(() => callMascotNow())
+    fireEvent.click(button('Say it'))
+    act(() => at.hear.on!.listening())
+    await pass(500)
+    expect(said()).toBe("I'm listening…")
+    expect(at.hear.cancelled).toBe(0)
+  })
+  it('⛔ on a form, asked while it made way: its "later" is seen', async () => {
+    at.path = '/en/post'
+    const u = await stage(100)
+    await u.move(H() - 100, 600)
+    expect(u.faded()).toBe(true)
+    act(() => callMascot())
+    await pass(50)
+    expect(said()).toBe("I can help once you're done here.")
+    expect(document.querySelector('[data-mascot-bubble]')!.className).not.toContain('opacity-0')
+  })
+  it('⛔ while it speaks it stays, and its "Stop" with it', async () => {
+    const t = await stage(100)
+    sessionStorage.clear(); forgetMascotVisit()
+    await pass(1_200)
+    fireEvent.click(button('Listen'))
+    await t.move(H() - 100, 600)
+    expect(t.faded()).toBe(false)
+    fireEvent.click(button('Stop'))
+    await pass(300)
+    expect(t.faded()).toBe(true)
+  })
+  it('⛔ a card\'s heart is no reason to go', async () => {
+    const t = await stage(100)
+    const card = document.createElement('div')
+    card.dataset.sid = 'shop'
+    document.querySelector('main')!.append(card)
+    card.append(document.querySelector('#see')!)
+    await t.move(H() - 100, 600)
+    expect(t.faded()).toBe(false)
+  })
+  it('nor is a row as wide as the page, which is pressed beside it', async () => {
+    const t = await stage(100)
+    document.querySelector('#see')!.getBoundingClientRect = () => new DOMRect(20, H() - 100, window.innerWidth - 40, 40)
+    await t.move(0, 600)
+    expect(t.faded()).toBe(false)
+  })
+  it('never under a finger that is down', async () => {
+    const t = await stage(100)
+    act(() => { window.dispatchEvent(new Event('pointerdown')) })
+    await t.move(H() - 100, 600)
+    expect(t.faded()).toBe(false)
+    act(() => { window.dispatchEvent(new Event('pointerup')) })
+    await pass(300)
+    expect(t.faded()).toBe(true)
+  })
+})
+
 describe('⛔ a page being filled in', () => {
   const later = "I can help once you're done here."
   it.each(['/en/post', '/en/listings/abc/edit', '/en/teachers/join', '/en/teachers/edit', '/en/onboard', '/en/schools/some-school/review'])('%s: no offer, and a tap never leaves it', async (path) => {
@@ -242,29 +410,46 @@ describe('⛔ a page being filled in', () => {
 })
 
 describe('⛔ asked for by another button, signed out (client.ts askForHelp → callMascot)', () => {
-  it('before its entrance, or closed by its ✕: it comes at once with the sign-in line', async () => {
+  it('⛔ before its entrance, or hidden: a held field takes the focus in the tap, and the panel takes it over with what was typed', async () => {
     const view = render(<MascotHelper />)
     await pass(100)
-    act(() => callMascot())
+    act(() => callMascotNow())
+    const held = document.activeElement as HTMLInputElement
+    expect(held.tagName).toBe('INPUT')
+    held.value = 'sofa'
     await pass(0)
     await loaded()
     await pass(50)
-    expect(said()).toBe(words['sign-in'])
-    fireEvent.click(button('Close the helper'))
+    expect(said()).toBe(ASK)
+    expect(document.activeElement).toBe(field())
+    expect(field()!.value).toBe('sofa')
+    expect(held.isConnected).toBe(false)
+    fireEvent.click(button('Hide helper'))
     expect(bird()).toBeNull()
-    act(() => callMascot())
+    act(() => callMascotNow())
     await pass(0)
     await loaded()
     await pass(50)
-    expect(said()).toBe(words['sign-in'])
+    expect(document.activeElement).toBe(field())
     expect(at.openSignIn).not.toHaveBeenCalled()
+    expect(played).toEqual([])
     view.unmount()
   })
-  it('it stands there already: the line, in place of what it was saying', async () => {
-    await firstLine()
-    act(() => callMascot())
-    await pass(0)
-    expect(said()).toBe(words['sign-in'])
+  it('⛔ it stands there already: the field has the focus before the tap is over, and gives it back to the button', async () => {
+    const view = await firstLine()
+    const header = document.createElement('button')
+    header.getClientRects = () => [new DOMRect(0, 0, 40, 40)] as unknown as DOMRectList
+    document.body.append(header)
+    header.focus()
+    callMascotNow() // no act, no wait: what a phone asks for
+    expect(document.activeElement).toBe(field())
+    act(() => { field()!.blur(); callMascotNow() }) // open already
+    expect(document.activeElement).toBe(field())
+    act(() => { header.focus(); callMascotNow() })
+    view.rerender(<MascotHelper />) // React's own work after a tap, which nothing waits for here
+    await act(async () => { fireEvent.keyDown(field()!, { key: 'Escape' }) })
+    expect(field()).toBeNull()
+    expect(document.activeElement).toBe(header)
   })
   it('where it does not stand: the sign-in itself, once it is known that nobody is signed in', async () => {
     at.path = '/en/admin'
@@ -294,14 +479,13 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     ends = async () => { await act(async () => { player?.onended?.() }) }
     vi.stubGlobal('Audio', class { onended: (() => void) | null = null; src = ''; paused = false; ended = false; play = async () => { played.push(this.src); player = { onended: () => this.onended?.() }; if (!hold) queueMicrotask(() => this.onended?.()) }; pause = () => {} })
     asked.length = 0
+    noteSpokenTo() // who hears it has been read: its own test is below
     const view = await arrive()
     fireEvent.click(button('Ask eno AI'))
-    played.length = 0
-    fireEvent.click(button('Search'))
     await pass(0)
     return view
   }
-  const bubble = () => document.querySelector('[data-mascot-bubble=search]')
+  const bubble = () => document.querySelector<HTMLElement>('[data-mascot-panel]')
   const answers = (h: unknown) => act(async () => { at.hear.settle(h) })
   const speak = async (words: string) => { act(() => at.hear.on!.listening()); await answers({ words }); await pass(0) }
   const clip = (l: keyof NonNullable<(typeof MASCOT_CLIPS)['en']>) => MASCOT_CLIPS.en![l]
@@ -310,16 +494,236 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
   const home = { href: '/?category=rentals', said: [{ en: 'Rentals', vi: 'Cho thuê' }], total: 1200, talk, ask: area }
   const done = { ...home, total: 4, ask: null }
 
-  it('⛔ the text search stays shut and the microphone closed: the question, aloud, in the bubble', async () => {
+  const typed = async (text: string) => { fireEvent.change(field()!, { target: { value: text } }); fireEvent.submit(field()!.form!); await pass(0) }
+  it('⛔ ONE TAP: the question and the field, focused, in silence, with the microphone shut and the header\'s search untouched', async () => {
     await press()
-    expect(said()).toBe(words.search)
-    expect(played).toEqual([clip('search')])
-    await pass(5_000)
+    expect(said()).toBe(ASK)
+    expect(document.activeElement).toBe(field())
+    await pass(60_000)
+    expect(said()).toBe(ASK) // the visitor opened it: it does not leave by itself
+    expect(played).toEqual([])
     expect(at.hear.calls).toBe(0)
     expect(at.push).not.toHaveBeenCalled()
-    expect(bubble()?.textContent).toContain("Your voice goes to eno's own server while we talk. It is not recorded.")
-    for (const name of ['Say it', 'Products', 'Rentals', 'Services', 'Type instead']) expect(button(name)).toBeTruthy()
-    expect(mascotSaid()).toEqual(['sign-in'])
+    for (const name of ['Say it', 'Search', 'Products', 'Rentals', 'Services', 'Close', 'Hide helper']) expect(button(name)).toBeTruthy()
+    fireEvent.click(button('Listen'))
+    expect(played).toEqual([clip('search')])
+  })
+  it('⛔ typed and sent: searched in silence, and the next question stands over the results; nothing typed asks for the field', async () => {
+    reply = home
+    await press()
+    fireEvent.submit(field()!.form!)
+    expect(asked).toHaveLength(0)
+    await typed(' a place to rent ')
+    expect(asked).toEqual([{ url: '/api/search/understand', body: { talk: {}, text: 'a place to rent', lang: 'en' } }])
+    expect(said()).toBe('1,200 found: Rentals Which area?')
+    expect(field()!.value).toBe('')
+    fireEvent.click(button('Skip'))
+    await pass(0)
+    expect(asked.at(-1)!.body).toEqual({ talk, pick: 'any', lang: 'en' })
+    expect(played).toEqual([])
+    expect(at.hear.calls).toBe(0)
+    await pass(500)
+    fireEvent.click(button('Done'))
+    expect(bubble()).toBeNull()
+  })
+  it('⛔ the first microphone of the visit waits for the line about who hears it', async () => {
+    await press()
+    sessionStorage.clear(); forgetMascotVisit()
+    fireEvent.click(button('Say it'))
+    expect(at.hear.calls).toBe(0)
+    expect(said()).toBe("Your voice goes to eno's own server while we talk. It is not recorded.")
+    fireEvent.click(button('Say it')) // the second half of a double tap
+    expect(at.hear.calls).toBe(0)
+    fireEvent.click(button('Start speaking')) // it took the focus: Enter pressed twice
+    expect(at.hear.calls).toBe(0)
+    await pass(500)
+    fireEvent.click(button('Start speaking'))
+    expect(at.hear.calls).toBe(1)
+    expect(said()).toBe('One moment…')
+  })
+  it('⛔ what is typed survives a refused microphone, closing and a failed search; typing stops the listening', async () => {
+    await press()
+    fireEvent.change(field()!, { target: { value: 'studio Thảo' } })
+    fireEvent.click(button('Say it'))
+    await answers({ why: 'denied' })
+    expect(said()).toContain('You can type instead.')
+    expect(field()!.value).toBe('studio Thảo')
+    fireEvent.click(button('Close'))
+    fireEvent.click(button('Ask eno AI'))
+    expect(field()!.value).toBe('studio Thảo')
+    fireEvent.click(button('Say it'))
+    act(() => at.hear.on!.listening())
+    fireEvent.change(field()!, { target: { value: 'studio Thảo Điền' } })
+    expect(at.hear.cancelled).toBe(1)
+    expect(said()).toBe(ASK)
+    reply = { href: null, talk: {} }
+    fireEvent.submit(field()!.form!)
+    await pass(0)
+    expect(field()!.value).toBe('studio Thảo Điền')
+  })
+  it('what is typed while it searches stays; a new sentence after its last words keeps the panel', async () => {
+    await press()
+    let come: (r: unknown) => void = () => {}
+    vi.stubGlobal('fetch', () => new Promise((r) => { come = r }))
+    await typed('rent')
+    fireEvent.change(field()!, { target: { value: 'district 1' } })
+    await act(async () => { come(Response.json(home)) })
+    await pass(0)
+    expect(field()!.value).toBe('district 1')
+    vi.stubGlobal('fetch', async () => Response.json({ end: true }))
+    await typed("that's all")
+    expect(said()).toBe('Okay. Tap me any time.')
+    fireEvent.change(field()!, { target: { value: 'sofa' } })
+    await pass(10_000)
+    expect(field()!.value).toBe('sofa')
+    expect(said()).toBe(ASK)
+  })
+  it('⛔ asked for from the phone\'s open search: the panel is never hidden at that moment, or its field would take no focus', async () => {
+    await arrive()
+    document.documentElement.setAttribute('data-phone-search', '')
+    await pass(300)
+    act(() => callMascotNow())
+    expect(bubble()!.className.split(' ')).not.toContain('hidden')
+    document.documentElement.removeAttribute('data-phone-search')
+    await pass(600)
+    expect(bubble()!.className.split(' ')).not.toContain('hidden')
+    expect(document.activeElement).toBe(field())
+  })
+  it('text written on the page when an answer is sent: "later", and the focus is back with who opened it', async () => {
+    await press()
+    const other = document.createElement('textarea')
+    document.body.append(document.createElement('main'))
+    document.querySelector('main')!.append(other)
+    fireEvent.input(other, { target: { value: 'my review' } })
+    const tapped = document.querySelector<HTMLElement>('[data-mascot-tap]')!
+    tapped.getClientRects = () => [new DOMRect(0, 0, 64, 64)] as unknown as DOMRectList // jsdom lays nothing out
+    reply = home
+    act(() => field()!.focus())
+    await typed('rent')
+    await pass(50)
+    expect(said()).toBe("I can help once you're done here.")
+    expect(field()).toBeNull()
+    expect(document.activeElement).toBe(tapped)
+  })
+  it('⛔ another sentence while it searches takes the first one\'s place; Enter twice is one search', async () => {
+    await press()
+    const come: ((r: unknown) => void)[] = []
+    vi.stubGlobal('fetch', () => new Promise((r) => { come.push(r) }))
+    await typed('rent')
+    fireEvent.submit(field()!.form!)
+    expect(come).toHaveLength(1)
+    await typed('sofa')
+    expect(come).toHaveLength(2)
+    await act(async () => { come[0](Response.json(home)) })
+    expect(at.push).not.toHaveBeenCalled()
+    await act(async () => { come[1](Response.json(home)) })
+    await pass(0)
+    expect(field()!.value).toBe('')
+  })
+  it('⛔ the same words again while a button\'s answer is on its way are searched; typing while a spoken answer is looked up keeps it', async () => {
+    reply = home
+    await press()
+    await typed('sofa')
+    const come: ((r: unknown) => void)[] = []
+    vi.stubGlobal('fetch', () => new Promise((r) => { come.push(r) }))
+    fireEvent.click(button('District 1'))
+    await typed('sofa')
+    expect(come).toHaveLength(2)
+    await act(async () => { come[1](Response.json(home)) })
+    await pass(0)
+    fireEvent.click(button('Say it'))
+    act(() => at.hear.on!.listening())
+    await answers({ words: 'go vap' })
+    expect(come).toHaveLength(3)
+    fireEvent.change(field()!, { target: { value: 'x' } })
+    at.push.mockClear()
+    await act(async () => { come[2](Response.json(home)) })
+    await pass(0)
+    expect(said()).toBe('1,200 found: Rentals Which area?')
+    expect(field()!.value).toBe('x')
+    const n = at.hear.calls
+    await pass(30_000)
+    expect(at.hear.calls).toBe(n) // and no microphone after it
+  })
+  it('⛔ its first spoken conversation: when it listens on by itself it takes nobody out of the field', async () => {
+    reply = home
+    await press()
+    sessionStorage.clear(); forgetMascotVisit()
+    fireEvent.click(button('Say it'))
+    await pass(500)
+    fireEvent.click(button('Start speaking'))
+    act(() => at.hear.on!.listening())
+    await answers({ words: 'rent' })
+    act(() => { field()!.focus() })
+    await ends(); await ends(); await pass(2_000)
+    expect(at.hear.calls).toBe(2)
+    expect(document.activeElement).toBe(field())
+  })
+  it('⛔ its code is slow to come: what was typed blind is still there when it does', () => {
+    holdField()
+    const held = document.activeElement as HTMLInputElement
+    held.value = 'sofa'
+    act(() => { vi.advanceTimersByTime(7_000) })
+    expect(held.isConnected).toBe(false)
+    expect(heldText()).toBe('sofa')
+    releaseField()
+    expect(heldText()).toBe('')
+  })
+  it('⛔ a word half composed: its Enter searches nothing, its Escape closes nothing', async () => {
+    await press()
+    expect(fireEvent.keyDown(field()!, { key: 'Enter', isComposing: true })).toBe(false)
+    expect(fireEvent.keyDown(field()!, { key: 'Enter', keyCode: 229 })).toBe(false)
+    expect(fireEvent.keyDown(field()!, { key: 'Enter' })).toBe(true)
+    fireEvent.keyDown(field()!, { key: 'Escape', isComposing: true })
+    expect(field()).toBeTruthy()
+  })
+  it('⛔ closed, it goes on where it was on the same page; on another it starts anew. A late answer moves nothing', async () => {
+    reply = home
+    const view = await press()
+    await typed('rent')
+    fireEvent.click(button('Close'))
+    fireEvent.click(button('Ask eno AI'))
+    expect(said()).toBe('1,200 found: Rentals Which area?')
+    fireEvent.click(button('Done')) // the second half of a double tap on the bird, which stood right there
+    expect(said()).toBe('1,200 found: Rentals Which area?')
+    await pass(500)
+    let come: (r: unknown) => void = () => {}
+    vi.stubGlobal('fetch', () => new Promise((r) => { come = r }))
+    at.push.mockClear()
+    fireEvent.click(button('District 1'))
+    fireEvent.click(button('Close'))
+    await act(async () => { come(Response.json(home)) })
+    await pass(0)
+    expect(at.push).not.toHaveBeenCalled()
+    expect(bubble()).toBeNull()
+    at.path = '/en/about'
+    view.rerender(<MascotHelper />)
+    fireEvent.click(button('Ask eno AI'))
+    expect(said()).toBe(ASK)
+  })
+  it('⛔ its own keyboard does not hide it; somebody typing elsewhere does, and it comes back as it was', async () => {
+    await press()
+    await act(async () => { document.documentElement.classList.add('kb-open') })
+    await pass(200)
+    expect(bubble()!.className.split(' ')).not.toContain('hidden')
+    const other = document.createElement('input')
+    document.body.append(other)
+    await act(async () => { other.focus() })
+    await pass(200)
+    expect(bubble()!.className.split(' ')).toContain('hidden')
+    await act(async () => { document.documentElement.classList.remove('kb-open') })
+    await pass(200)
+    expect(bubble()!.className.split(' ')).not.toContain('hidden')
+  })
+  it('⛔ a small screen: two answers and "More", which shows the rest', async () => {
+    reply = { ...home, ask: { line: 'ask-kind', options: ['a', 'b', 'c', 'd', 'e'].map((x) => ({ pick: x, en: `Kind ${x}`, vi: x })) } }
+    vi.stubGlobal('innerHeight', 290)
+    await press()
+    await typed('rent')
+    expect(screen.queryByRole('button', { name: 'Kind c' })).toBeNull()
+    fireEvent.click(button('More'))
+    for (const x of ['a', 'b', 'c', 'd', 'e']) expect(button(`Kind ${x}`)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: 'More' })).toBeNull()
   })
   it('"Say it": the words as they are heard, the search by itself, what was found and the next question with its quick answers', async () => {
     reply = home
@@ -339,10 +743,9 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     expect(asked).toEqual([{ url: '/api/search/understand', body: { talk: {}, text: 'a place to rent', lang: 'en' } }])
     expect(at.push).toHaveBeenCalledWith('/?category=rentals')
     expect(said()).toBe('1,200 found: Rentals Which area?')
-    expect(played.slice(1)).toEqual([clip('found'), clip('ask-area')])
-    for (const name of ['District 1', 'Go Vap', "Doesn't matter", 'Type instead', "That's all"]) expect(button(name)).toBeTruthy()
+    expect(played.filter((u) => u !== clip('look'))).toEqual([clip('found'), clip('ask-area')])
+    for (const name of ['District 1', 'Go Vap', 'Skip', 'Done']) expect(button(name)).toBeTruthy()
     expect(document.activeElement).toBe(button('Stop')) // the same button all along
-    expect(bubble()?.textContent).not.toContain('It is not recorded.')
   })
   it('⛔ a spoken conversation listens again by itself, only once the bird is silent, and never after its last word', async () => {
     reply = home
@@ -388,17 +791,7 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     fireEvent.click(button('Say it'))
     await speak('a place to rent')
     if (how === 'a tap') fireEvent.click(button('Go Vap'))
-    else {
-      const field = document.createElement('input')
-      field.id = 'header-search-input'
-      field.getClientRects = () => [new DOMRect(0, 0, 10, 10)] as unknown as DOMRectList
-      document.body.append(field)
-      fireEvent.click(button('Type instead'))
-      expect(document.activeElement).toBe(field)
-      expect(document.querySelector('[data-mascot-bubble]')).toBeNull()
-      await act(async () => { expect(giveTyped('go vap')).toBe(true) })
-      expect(giveTyped('again')).toBe(false) // one sentence; the next search is the person's own
-    }
+    else await typed('go vap')
     await pass(5_000)
     expect(asked.at(-1)!.body).toEqual({ talk, lang: 'en', ...(how === 'a tap' ? { pick: 'district=go-vap' } : { text: 'go vap' }) }) // what was said before is kept
     expect(said()).toContain('Which area?')
@@ -433,13 +826,11 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     await ends(); await pass(3_000)
     expect(at.hear.calls).toBe(6)
     await begin()
-    fireEvent.click(button("That's all"))
-    expect(said()).toBe('Okay. Tap me any time.')
-    expect(played.at(-1)).toBe(clip('bye'))
+    await pass(500)
+    fireEvent.click(button('Done'))
+    expect(bubble()).toBeNull()
     await ends(); await pass(3_000)
     expect(at.hear.calls).toBe(7)
-    await pass(6_000)
-    expect(bubble()).toBeNull()
   })
   it('"that\'s all" said aloud ends it the same way', async () => {
     reply = { end: true }
@@ -447,9 +838,12 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     fireEvent.click(button('Say it'))
     await speak("that's all")
     expect(said()).toBe('Okay. Tap me any time.')
+    expect(played.at(-1)).toBe(clip('bye'))
     expect(at.push).not.toHaveBeenCalled()
+    await pass(7_000)
+    expect(bubble()).toBeNull()
   })
-  it('the ears are taken in the middle: the question and its quick answers stand without a word about it, tried again at the next', async () => {
+  it('the ears are taken in the middle: the question and its quick answers stand without a word about it, and a tap opens no microphone', async () => {
     reply = home
     await press()
     fireEvent.click(button('Say it'))
@@ -460,7 +854,7 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     expect(at.hear.calls).toBe(2)
     fireEvent.click(button('District 1'))
     await pass(1_000)
-    expect(at.hear.calls).toBe(3)
+    expect(at.hear.calls).toBe(2)
   })
   it('⛔ ears taken when "Say it" was pressed again: it says so, and a tap afterwards opens no microphone', async () => {
     reply = home
@@ -473,44 +867,13 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     fireEvent.click(button('District 1')); await pass(1_000)
     expect(at.hear.calls).toBe(n)
   })
-  it('⛔ ears taken in the middle: no second try after "Stop", a hidden page or a dialog, and never more than six answers from one press', async () => {
-    reply = home
-    const busy = async () => { fireEvent.click(button('Say it')); await speak('x'); await pass(300) }
-    const tapped = async () => { const n = at.hear.calls; fireEvent.click(button('District 1')); await pass(1_000); return at.hear.calls - n }
-    await press()
-    await busy()
-    act(() => at.hear.on!.listening())
-    await pass(500)
-    fireEvent.click(button('Stop'))
-    await answers({ why: 'busy' })
-    expect(await tapped()).toBe(0)
-    await busy(); await answers({ why: 'busy' })
-    Object.defineProperty(document, 'hidden', { configurable: true, value: true })
-    await act(async () => { document.dispatchEvent(new Event('visibilitychange')) })
-    Object.defineProperty(document, 'hidden', { configurable: true, value: false })
-    expect(await tapped()).toBe(0)
-    await busy(); await answers({ why: 'busy' })
-    const dialog = document.createElement('div')
-    dialog.dataset.slot = 'dialog-content'
-    await act(async () => { document.body.append(dialog) }); await pass(200)
-    await act(async () => { dialog.remove() }); await pass(200)
-    expect(await tapped()).toBe(0)
-    let heard = 0
-    fireEvent.click(button('Say it'))
-    for (let i = 0; i < 12; i++) {
-      const n = at.hear.calls
-      if (i === 4) { await answers({ why: 'busy' }); fireEvent.click(button('District 1')) } else { await speak('x'); heard++ }
-      await pass(1_000)
-      if (at.hear.calls === n) break
-    }
-    expect(heard).toBe(6)
-  })
   it('⛔ hidden while it searches: the answer is not spoken', async () => {
     await press()
     fireEvent.click(button('Say it'))
     let come: (r: unknown) => void = () => {}
     vi.stubGlobal('fetch', () => new Promise((r) => { come = r }))
     await answers({ words: 'x' })
+    await pass(0)
     const n = played.length
     Object.defineProperty(document, 'hidden', { configurable: true, value: true })
     await act(async () => { come(Response.json(home)) }); await pass(0)
@@ -554,7 +917,7 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     await speak('x')
     expect(said()).toBe('Nothing yet for Rentals. Shall I look wider?')
     expect(played.slice(1)).toEqual([clip('none'), clip('ask-wider')])
-    expect(screen.queryByRole('button', { name: "Doesn't matter" })).toBeNull()
+    expect(screen.queryByRole('button', { name: 'Skip' })).toBeNull()
     reply = done
     fireEvent.click(button('Any area'))
     await pass(0)
@@ -579,7 +942,7 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     fireEvent.click(button('Say it'))
     await answers(h)
     expect(said()).toBe(line)
-    for (const name of ['Say it', 'Type instead', 'Products']) expect(button(name)).toBeTruthy()
+    for (const name of ['Say it', 'Search', 'Products']) expect(button(name)).toBeTruthy()
     expect(at.push).not.toHaveBeenCalled()
   })
   it('no answer from the rules: first the words as they are, in a conversation the question stands; an address that is not the site\'s own', async () => {
@@ -593,7 +956,8 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     await pass(0)
     expect(at.push).toHaveBeenLastCalledWith('/?type=sell')
     expect(said()).toBe('Search results') // ⛔ not counted: no "found"
-    fireEvent.click(button("That's all")); fireEvent.click(button('Ask eno AI')); fireEvent.click(button('Search'))
+    await pass(500)
+    fireEvent.click(button('Done')); fireEvent.click(button('Ask eno AI'))
     fireEvent.click(button('Say it'))
     await speak('sofa')
     expect(at.push).toHaveBeenLastCalledWith('/?q=sofa')
@@ -632,19 +996,6 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     fireEvent.click(button('Stop'))
     expect(at.hear.stopped).toBe(1)
   })
-  it('the bird tapped while it searches: the late answer moves nothing', async () => {
-    reply = home
-    await press()
-    fireEvent.click(button('Say it'))
-    let come: (r: unknown) => void = () => {}
-    vi.stubGlobal('fetch', () => new Promise((r) => { come = r }))
-    await answers({ words: 'apartment' })
-    fireEvent.click(button('Ask eno AI'))
-    await act(async () => { come(Response.json(home)) })
-    await pass(0)
-    expect(at.push).not.toHaveBeenCalled()
-    expect(document.querySelector('[data-mascot-bubble=sign-in]')).toBeTruthy()
-  })
   it('⛔ another language: what the person said, and a price, are shown but never given to the translator', async () => {
     at.lang = 'ko'
     reply = { ...home, total: 9, said: [...home.said, { en: '“my secret”', vi: '“my secret”' }, { en: 'up to 10,000,000 đ', vi: 'đến 10.000.000 đ' }, { en: '4,000,000 đ to 6,000,000 đ', vi: 'từ 4.000.000 đ đến 6.000.000 đ' }, { en: '2 bedrooms', vi: '2 phòng ngủ' }],
@@ -660,9 +1011,9 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     const view = await press()
     const listening = () => { fireEvent.click(button('Say it')); act(() => at.hear.on!.listening()); at.hear.cancelled = 0 }
     listening()
-    fireEvent.click(button('Hide this message'))
+    fireEvent.click(button('Close'))
     expect(at.hear.cancelled).toBe(1)
-    fireEvent.click(button('Ask eno AI')); fireEvent.click(button('Search')); listening()
+    fireEvent.click(button('Ask eno AI')); listening()
     const dialog = document.createElement('div')
     dialog.dataset.slot = 'dialog-content'
     await act(async () => { document.body.append(dialog) })
@@ -674,15 +1025,16 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     at.path = '/en/about'
     view.rerender(<MascotHelper />)
     expect(at.hear.cancelled).toBe(1)
-    listening()
+    expect(bubble()).toBeNull()
+    fireEvent.click(button('Ask eno AI')); listening()
     at.user = { id: 'me' }
     view.rerender(<MascotHelper />)
     expect(at.hear.cancelled).toBe(1)
     expect(bubble()).toBeNull()
     at.user = null
     view.rerender(<MascotHelper />)
-    fireEvent.click(button('Ask eno AI')); fireEvent.click(button('Search')); listening()
-    fireEvent.click(button('Close the helper'))
+    fireEvent.click(button('Ask eno AI')); listening()
+    fireEvent.click(button('Hide helper'))
     expect(at.hear.cancelled).toBe(1)
   })
   it('⛔ its own way to the results does not end it; the person\'s own way to another page does', async () => {
@@ -703,7 +1055,7 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     await ends(); await pass(3_000)
     expect(at.hear.calls).toBe(2)
   })
-  it('it goes by itself, never while it listens; over a half-written message it says "later"', async () => {
+  it('it never leaves while it listens; over a half-written message it says "later"', async () => {
     await press()
     fireEvent.click(button('Say it'))
     act(() => at.hear.on!.listening())
@@ -712,15 +1064,12 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     fireEvent.click(button('Stop'))
     expect(at.hear.stopped).toBe(1)
     await answers({ why: 'unheard' })
-    ;(document.activeElement as HTMLElement).blur()
-    await pass(21_000)
-    expect(bubble()).toBeNull()
+    fireEvent.click(button('Close'))
     const main = document.createElement('main')
     main.innerHTML = '<textarea></textarea>'
     document.body.append(main)
     fireEvent.input(main.firstElementChild!, { target: { value: 'Is it free?' } })
     fireEvent.click(button('Ask eno AI'))
-    fireEvent.click(button('Search'))
     expect(said()).toBe("I can help once you're done here.")
   })
   it('every line on screen is its clip\'s words, English and Vietnamese; a language without clips asks in writing and then listens', async () => {
@@ -730,8 +1079,8 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
       reply = { ...home, ask: { line: 'ask-area', options: area.options } }
       vi.stubGlobal('fetch', async () => Response.json(reply))
       await arrive()
-      fireEvent.click(button(lang === 'vi' ? 'Hỏi eno AI' : 'Ask eno AI')); fireEvent.click(button(lang === 'vi' ? 'Tìm kiếm' : 'Search'))
-      expect(said()).toBe(SPOKEN_LINES[lang].search)
+      fireEvent.click(button(lang === 'vi' ? 'Hỏi eno AI' : 'Ask eno AI'))
+      expect(SPOKEN_LINES[lang].search.startsWith(said())).toBe(true) // the shelves it names aloud are the buttons under it
       for (const line of lines.slice(0, 10)) {
         reply = { ...home, ask: { line, options: area.options } }
         fireEvent.click(screen.queryByRole('button', { name: /^(Rentals|Thuê)$/ }) ?? button(lang === 'vi' ? 'Quận 1' : 'District 1'))
@@ -741,7 +1090,8 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
       reply = done
       fireEvent.click(button(lang === 'vi' ? 'Quận 1' : 'District 1')); await pass(0)
       expect(said()).toContain(SPOKEN_LINES[lang].look)
-      fireEvent.click(button(lang === 'vi' ? 'Vậy là đủ' : "That's all"))
+      reply = { end: true }
+      await typed(lang === 'vi' ? 'vậy là đủ' : "that's all")
       expect(said()).toBe(SPOKEN_LINES[lang].bye)
       cleanup()
     }
@@ -749,7 +1099,7 @@ describe('"Search" in its bubble: the bird asks, hears, searches and asks on (ma
     reply = home
     await press()
     expect(played).toEqual([])
-    expect(said()).toBe(words.search)
+    expect(said()).toBe(ASK)
     fireEvent.click(button('Say it'))
     await speak('x')
     await pass(1_000)
@@ -780,7 +1130,7 @@ describe('⛔ a line counts as said once it was heard out or dismissed, not when
   })
 })
 
-it('behind the phone\'s open search no line runs out; a second tap starts the line\'s time again', async () => {
+it('behind the phone\'s open search no line runs out', async () => {
   await firstLine()
   await act(async () => { document.documentElement.setAttribute('data-phone-search', '') })
   await pass(200)
@@ -789,14 +1139,6 @@ it('behind the phone\'s open search no line runs out; a second tap starts the li
   await act(async () => { document.documentElement.removeAttribute('data-phone-search') })
   await pass(200)
   expect(said()).toBe(words.welcome)
-  at.lang = 'km' // no clip that would hold the line
-  fireEvent.click(document.querySelector('[data-mascot-tap]')!)
-  await pass(13_000)
-  fireEvent.click(document.querySelector('[data-mascot-tap]')!)
-  await pass(10_000)
-  expect(said()).toBe(words['sign-in'])
-  await pass(5_000)
-  expect(said()).not.toBe(words['sign-in'])
 })
 
 describe('⛔ text typed on any other page', () => {
@@ -833,8 +1175,8 @@ describe('the keyboard\'s place', () => {
     button('Hide this message').focus()
     fireEvent.click(button('Hide this message'))
     expect(document.activeElement).toBe(button('Ask eno AI'))
-    button('Close the helper').focus()
-    fireEvent.click(button('Close the helper'))
+    button('Hide helper').focus()
+    fireEvent.click(button('Hide helper'))
     expect(document.activeElement).toBe(main)
   })
   it('a line that goes by itself moves nothing', async () => {
@@ -851,7 +1193,7 @@ describe('the keyboard\'s place', () => {
 describe('its ✕', () => {
   it('closes it for this visit, another page load included; a new visit has it back', async () => {
     const view = await arrive()
-    fireEvent.click(button('Close the helper'))
+    fireEvent.click(button('Hide helper'))
     expect(bird()).toBeNull()
     expect(JSON.parse(sessionStorage.getItem(MASCOT_VISIT_KEY)!)).toMatchObject({ closed: true })
     view.unmount()
@@ -867,7 +1209,7 @@ describe('its ✕', () => {
   })
   it('asking for help by another button brings it back at once', async () => {
     await arrive()
-    fireEvent.click(button('Close the helper'))
+    fireEvent.click(button('Hide helper'))
     act(() => reviveMascot())
     await loaded()
     await pass(50)
@@ -977,20 +1319,36 @@ describe('what it says', () => {
 })
 
 describe('a tap', () => {
-  it('signed out: the sign-in line, spoken; its button opens the site\'s own sign-in, the other the search; never the text assistant', async () => {
+  it('⛔ signed out: its search, in silence; signing in is offered by its own line, never asked for; never the text assistant', async () => {
     await arrive()
     fireEvent.click(button('Ask eno AI'))
+    expect(said()).toBe(ASK)
+    expect(at.openSignIn).not.toHaveBeenCalled()
+    fireEvent.click(button('Close'))
+    await pass(1_000)
+    fireEvent.click(button('Hide this message')) // welcome
+    await pass(1_000)
     expect(said()).toBe(words['sign-in'])
-    expect(played).toEqual([MASCOT_CLIPS.en!['sign-in']])
-    expect(at.help).not.toHaveBeenCalled()
     fireEvent.click(button('Sign in or sign up'))
     expect(at.openSignIn).toHaveBeenCalledTimes(1)
-    expect(said()).toBe('')
-    await pass(5_000)
-    expect(said()).toBe(words.welcome) // the sign-in line was used: it does not come back by itself
-    expect(screen.queryByRole('button', { name: 'Ask by text' })).toBeNull()
+    expect(played).toEqual([])
     expect(at.help).not.toHaveBeenCalled()
     expect(at.push).not.toHaveBeenCalled()
+  })
+  it('its line\'s "Search" opens the same field; Escape from the bird ends a line', async () => {
+    await firstLine()
+    button('Ask eno AI').focus()
+    fireEvent.keyDown(button('Ask eno AI'), { key: 'Escape' })
+    expect(said()).toBe('')
+    await pass(1_000)
+    fireEvent.click(button('Listen')) // it speaks: opening the field is silence
+    expect(button('Stop')).toBeTruthy()
+    fireEvent.click(button('Search'))
+    expect(document.activeElement).toBe(field())
+    expect(screen.queryByRole('button', { name: 'Stop' })).toBeNull()
+    fireEvent.click(button('Listen'))
+    fireEvent.change(field()!, { target: { value: 's' } })
+    expect(screen.queryByRole('button', { name: 'Stop' })).toBeNull()
   })
   it('before it is known who is here: kept, and acted on once it is; not on another page', async () => {
     at.loading = true

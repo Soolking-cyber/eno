@@ -35,7 +35,7 @@ afterEach(() => { cleanup(); vi.unstubAllGlobals(); vi.restoreAllMocks() })
 const panel = () => <LanguageProvider initialLang="en" initialViDict={{}}><DisputesPanel /></LanguageProvider>
 const mount = () => render(panel())
 const json = (body: unknown, status = 200) => () => Promise.resolve(new Response(JSON.stringify(body), { status }))
-const mascot = (c: HTMLElement) => [...c.querySelectorAll('span[aria-hidden]')].find((s) => /mascots\//.test(s.getAttribute('style') ?? ''))
+const mascot = (c: HTMLElement) => c.querySelector('span[aria-hidden="true"] img[src^="/mascots/"]')
 const FAULT = 'Couldn’t load your cases.'
 const NOW = new Date().toISOString()
 const CASE = {
@@ -48,7 +48,7 @@ describe('DisputesPanel', () => {
     answers.push(json({ cases: [] }))
     const { container } = mount()
     await waitFor(() => expect(screen.getByText('No disputes')).toBeTruthy())
-    expect(mascot(container)?.getAttribute('style')).toMatch(/mascots\/help\.svg/)
+    expect(mascot(container)?.getAttribute('src')).toMatch(/^\/mascots\/help\.webp\?v=/)
     expect(container.querySelector('[class*="min-h-[393px]"]')?.textContent).toMatch(/No disputes/)
   })
 
@@ -58,7 +58,7 @@ describe('DisputesPanel', () => {
     await waitFor(() => expect(screen.getByRole('alert').textContent).toBe(FAULT))
     expect(screen.getByRole('button', { name: 'Try again' })).toBeTruthy()
     expect(screen.queryByText('No disputes')).toBeNull()
-    expect(mascot(container)).toBeUndefined()
+    expect(mascot(container)).toBeNull()
   })
 
   it('a 5xx is the fault, even when its body carries a `cases` list', async () => {

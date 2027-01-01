@@ -16,7 +16,8 @@ import { isBrowseSurface } from '@/lib/browse-surface'
 import { scrollBehavior } from '@/lib/reduced-motion'
 import { useMascotRoom } from '@/lib/concierge/mascot-visit'
 import { useHideOnScroll } from '@/hooks/use-hide-on-scroll'
-import { MAX_OBSTACLE_HEIGHT, nextScrollDirection, planClearance, tapBox, TAP_FLOOR, YIELDED, type Box, type ClearancePlan, type Obstacle, type ScrollDir } from '@/lib/fab-clearance'
+import { nextScrollDirection, planClearance, TAP_FLOOR, YIELDED, type Box, type ClearancePlan, type ScrollDir } from '@/lib/fab-clearance'
+import { pageObstacles } from '@/lib/fab-obstacles'
 
 /** The chevron stays away until the reader is this far down — near the top there is nothing to go back to. */
 const CHEVRON_AFTER_Y = 700
@@ -25,25 +26,6 @@ const CHEVRON_AFTER_Y = 700
 const REST_MS = 120
 /** The most the cluster may rise above a bar, as a share of the viewport; past it, it stands down. */
 const MAX_LIFT_SHARE = 0.4
-/** The controls the cluster must never sit on. Scoped to <main> and the footer: the header, the tab bar
- *  and every overlay are chrome with their own stacking rules, and the cluster already stands down under
- *  a modal or a popup.
- *  ⚠️ `#app-footer` IS PAGE CONTENT, NOT CHROME — it sits outside <main>, so the mark rested on its links:
- *  measured at 1280x800 on /contact scrolled to the bottom, the support mark covered "Cookie settings".
- *  ⚠️ `[data-fab-avoid]` is an OPT-IN for a small NON-interactive value a reader has to see (the PDP's
- *  Details values sit flush right, exactly under the mark). Text is otherwise never an obstacle — a
- *  mark that yielded to every paragraph would be hidden on every feed. The yield itself is unchanged:
- *  fade + no pointer, still focusable (YIELDED in src/lib/fab-clearance.ts) — and only ever a yield: a
- *  wide value (the PDP's H1) is never a bar the cluster rises above (`yieldOnly`). */
-const OBSTACLES = 'main button, main a[href], main [role="button"], main input, main select, main textarea, main [data-fab-avoid], #app-footer a[href], #app-footer button'
-
-/** `checkVisibility` where the engine has it: an ANCESTOR's opacity-0 / visibility:hidden counts (see `solve`). */
-type CheckVisibility = (o?: Record<string, boolean>) => boolean
-const hiddenByAncestor = (el: HTMLElement) => {
-  const cv = (el as HTMLElement & { checkVisibility?: CheckVisibility }).checkVisibility
-  return !!cv && !cv.call(el, { opacityProperty: true, visibilityProperty: true, checkOpacity: true, checkVisibilityCSS: true })
-}
-
 type Plan = { rise: number; standDown: boolean; chevron: boolean; support: boolean }
 const AT_REST: Plan = { rise: 0, standDown: false, chevron: false, support: false }
 
@@ -224,27 +206,8 @@ export function BackToTop() {
         left: Math.min(...boxes.map((b) => b.left)),
         right: Math.max(...boxes.map((b) => b.right)),
       }
-      const vh = window.innerHeight
-      const obstacles: Obstacle[] = []
-      for (const el of Array.from(document.querySelectorAll<HTMLElement>(OBSTACLES))) {
-        const r = el.getBoundingClientRect()
-        // < 4px is an `sr-only` control (1x1, clipped) — nothing a finger can see or mean.
-        if (r.width < 4 || r.height < 4 || r.height > MAX_OBSTACLE_HEIGHT) continue
-        if (r.right < box.left - 22 || r.left > box.right + 22 || r.bottom < -22 || r.top > vh + 22) continue
-        // Only now, for the handful left in the column: a control that is hidden, inert, transparent or
-        // takes no pointer is not something the cluster can steal a tap from, and yielding to it would
-        // hide the mark for no visible reason.
-        if (el.closest('[inert]')) continue
-        // `checkVisibility` sees an ANCESTOR's opacity-0 / visibility:hidden, which the element's own
-        // computed style does not (opacity is not inherited): a button inside a fading wrapper is not
-        // there for a finger (codex, opus). The own-style read stays as the fallback and for pointer.
-        if (hiddenByAncestor(el)) continue
-        const cs = getComputedStyle(el)
-        if (cs.visibility === 'hidden' || cs.opacity === '0' || cs.pointerEvents === 'none') continue
-        // A `[data-fab-avoid]` value is yielded to, never risen above, however wide (fab-clearance.ts Obstacle).
-        obstacles.push({ ...tapBox(r), yieldOnly: el.hasAttribute('data-fab-avoid') })
-      }
-      const next: ClearancePlan = planClearance(boxes, obstacles, window.innerWidth, vh * MAX_LIFT_SHARE)
+      const obstacles = pageObstacles(box)
+      const next: ClearancePlan = planClearance(boxes, obstacles, window.innerWidth, window.innerHeight * MAX_LIFT_SHARE)
       const at = (el: HTMLElement | null) => (el ? shown.indexOf(el) : -1)
       const yielded = (el: HTMLElement | null) => at(el) >= 0 && next.yielded[at(el)]
       const want: Plan = { rise: Math.round(next.rise), standDown: next.standDown, chevron: yielded(chevron), support: yielded(support) }

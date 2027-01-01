@@ -19,7 +19,7 @@ export function GuideMark({ className }: { className?: string }) {
 
 /** The AI guide's button inside every search bar — left of the map from sm up, and on a phone the field's right end
  *  (owner, 2026-10-29: "on mobile visible inside search bar right side"). Pressing it asks for help (client.ts
- *  askForHelp): the voice guide for the accounts its switch admits, the "eno AI" chat for every other account, the mascot's sign-in line when signed out. `active` is
+ *  askForHelp): the voice guide for the accounts its switch admits, the "eno AI" chat for every other account, the mascot's search when signed out. `active` is
  *  driven by the route so the mark has a ring while you're on that chat. */
 export function AISearchButton({
   active, onClick, className, iconClassName = 'h-6 w-6',
@@ -34,6 +34,7 @@ export function AISearchButton({
       variant="bare"
       size="none"
       onClick={onClick}
+      data-ask-eno=""
       // NAVIGATION, not a toggle: `active` is derived from the route (header.tsx: pathname ===
       // '/messages/ai') and clicking only pushes to that chat — it never "un-presses". aria-pressed
       // would mis-announce this as a pressed toggle button, so mark the current view with aria-current

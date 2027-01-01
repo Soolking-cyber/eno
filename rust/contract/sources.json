@@ -3532,7 +3532,7 @@
    "src/lib/storefront-avatar.ts": "e36ba53aaaab1f6b",
    "src/lib/syndicate.ts": "0f9b93cd870fe420",
    "src/lib/translate.ts": "f3b9962fb727620b",
-   "src/lib/vertex-search.ts": "ca4b82651beb6e50",
+   "src/lib/vertex-search.ts": "b26a466b94e7b647",
    "src/lib/webhooks.ts": "7ab3e3202802e39f"
   }
  },
@@ -3590,7 +3590,7 @@
    "src/lib/storefront-avatar.ts": "e36ba53aaaab1f6b",
    "src/lib/syndicate.ts": "0f9b93cd870fe420",
    "src/lib/translate.ts": "f3b9962fb727620b",
-   "src/lib/vertex-search.ts": "ca4b82651beb6e50",
+   "src/lib/vertex-search.ts": "b26a466b94e7b647",
    "src/lib/webhooks.ts": "7ab3e3202802e39f"
   }
  },
@@ -3636,7 +3636,7 @@
    "src/lib/ssrf.ts": "160b06dcfcd29f4f",
    "src/lib/syndicate.ts": "0f9b93cd870fe420",
    "src/lib/translate.ts": "f3b9962fb727620b",
-   "src/lib/vertex-search.ts": "ca4b82651beb6e50",
+   "src/lib/vertex-search.ts": "b26a466b94e7b647",
    "src/lib/webhooks.ts": "7ab3e3202802e39f"
   }
  },
@@ -3685,7 +3685,7 @@
    "src/lib/ssrf.ts": "160b06dcfcd29f4f",
    "src/lib/syndicate.ts": "0f9b93cd870fe420",
    "src/lib/translate.ts": "f3b9962fb727620b",
-   "src/lib/vertex-search.ts": "ca4b82651beb6e50",
+   "src/lib/vertex-search.ts": "b26a466b94e7b647",
    "src/lib/webhooks.ts": "7ab3e3202802e39f"
   }
  },
@@ -3782,7 +3782,7 @@
    "src/lib/ssrf.ts": "160b06dcfcd29f4f",
    "src/lib/syndicate.ts": "0f9b93cd870fe420",
    "src/lib/translate.ts": "f3b9962fb727620b",
-   "src/lib/vertex-search.ts": "ca4b82651beb6e50",
+   "src/lib/vertex-search.ts": "b26a466b94e7b647",
    "src/lib/webhooks.ts": "7ab3e3202802e39f"
   }
  },
@@ -3826,7 +3826,7 @@
    "src/lib/ssrf.ts": "160b06dcfcd29f4f",
    "src/lib/syndicate.ts": "0f9b93cd870fe420",
    "src/lib/translate.ts": "f3b9962fb727620b",
-   "src/lib/vertex-search.ts": "ca4b82651beb6e50",
+   "src/lib/vertex-search.ts": "b26a466b94e7b647",
    "src/lib/webhooks.ts": "7ab3e3202802e39f"
   }
  },
@@ -5181,7 +5181,7 @@
    "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
    "src/lib/taxonomy.ts": "a24fc626243f53b0",
    "src/lib/translate.ts": "f3b9962fb727620b",
-   "src/lib/vertex-search.ts": "ca4b82651beb6e50"
+   "src/lib/vertex-search.ts": "b26a466b94e7b647"
   }
  },
  "/api/classroom/tutors": {

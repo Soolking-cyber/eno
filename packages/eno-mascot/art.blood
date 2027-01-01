@@ -1,0 +1,6 @@
+/// Native entry point for building just the nine static illustrations.
+namespace enoguide.art
+
+pub fn main() needs { std.sys.Fs } fails { std.sys.IoError } {
+    enoguide.draw()?
+}

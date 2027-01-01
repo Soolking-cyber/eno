@@ -57,7 +57,6 @@ vi.mock('./ai-concierge', () => ({
 import { Header } from './header'
 import { setHeaderPinned } from '@/hooks/use-header-pin'
 import { setConciergeAvailable } from '@/lib/concierge/client'
-import { expectTyped, giveTyped } from '@/lib/concierge/typed-search'
 
 function memoryStorage(): Storage {
   const map = new Map<string, string>()
@@ -142,32 +141,6 @@ describe('O-03: ✨ and Map on a phone', () => {
     await waitFor(() => expect(panel()).not.toBeNull())
     fireEvent.click(screen.getByRole('button', { name: 'Browse on the map' }))
     expect(h.push).toHaveBeenLastCalledWith(expect.stringContaining('view=map'))
-  })
-
-  it('⛔ the mascot\'s "Type instead": the sentence submitted in that search is the mascot\'s; a search opened by hand is the plain one', async () => {
-    const take = vi.fn()
-    render(<Header />)
-    act(() => { expectTyped(take); field().focus() })
-    await waitFor(() => expect(panel()).not.toBeNull())
-    fireEvent.change(field(), { target: { value: 'cheap room in district 7' } })
-    fireEvent.submit(field().form!)
-    expect(take).toHaveBeenCalledWith('cheap room in district 7')
-    expect(h.push).not.toHaveBeenCalled()
-    await waitFor(() => expect(panel()).toBeNull())
-    act(() => field().focus())
-    fireEvent.submit(field().form!)
-    expect(take).toHaveBeenCalledTimes(1)
-    expect(h.push).toHaveBeenCalledTimes(1)
-  })
-
-  it('…and it stops waiting when that search is closed', async () => {
-    const take = vi.fn()
-    render(<Header />)
-    act(() => { expectTyped(take); field().focus() })
-    await waitFor(() => expect(panel()).not.toBeNull())
-    fireEvent.click(screen.getByRole('button', { name: 'Back' }))
-    await new Promise((r) => setTimeout(r, 1_100))
-    expect(giveTyped('sofa')).toBe(false)
   })
 
   it('⛔ signed out, "Ask eno AI" closes the search and lets the field go (the keyboard would hide the bird), and goes nowhere', async () => {

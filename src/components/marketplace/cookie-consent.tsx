@@ -970,7 +970,7 @@ export function CookieConsent() {
                   layer on 2026-09-17 and kept it here. */}
               <CloseButton size="xs" onClick={whenArmed(close)} className="absolute end-2 top-2 text-muted-foreground hover:text-foreground" />
               <div className="flex items-start gap-3 pe-8">
-              <Mascot name="cookie" className="hidden h-20 w-20 shrink-0 self-center text-foreground sm:block" />
+              <Mascot name="cookie" className="hidden h-20 w-20 shrink-0 self-center sm:block" />
               <div className="min-w-0 flex-1">
               <DialogPrimitive.Title className="text-base font-bold leading-tight text-foreground">{tr('Your choices', 'Lựa chọn của bạn')}</DialogPrimitive.Title>
               <p className="mt-1 text-sm leading-snug text-muted-foreground">

@@ -34,7 +34,7 @@ export function Input({
   variant = 'filled',
   className,
   ...props
-}: { variant?: keyof typeof VARIANTS } & React.InputHTMLAttributes<HTMLInputElement>) {
+}: { variant?: keyof typeof VARIANTS } & React.ComponentProps<'input'>) {
   return (
     <input
       className={cn(

@@ -1,0 +1,91 @@
+/// Static marketplace scenes. Same solids, camera, eyes and satin finish as the
+/// concierge. Render a second plate of the near wings so a prop can sit between
+/// the body and the feathers. Neither plate ships to the browser.
+namespace enoguide
+
+// Keep this order in sync with the scenes in illustrations.mjs.
+priv fn portrait(index: u32) -> Pose {
+    if index == 0 { return pose(7) } // wave
+    if index == 1 { return Pose { happy: true, lean: -0.09, mouth: 0.24 } } // saved
+    if index == 2 { return Pose { lean: -0.19, turn: -0.10, pitch: 0.02, look: 0.30, mouth: 0.12 } } // help
+    if index == 3 { return Pose { lean: 0.095, turn: 0.16, look: 0.48, mouth: 0.34 } } // key
+    if index == 4 { return Pose { lean: 0.115, turn: 0.065, pitch: 0.02 } } // search
+    if index == 5 { return Pose { lean: -0.12, turn: -0.06, mouth: 0.28 } } // profile
+    if index == 6 { return Pose { lean: 0.115, turn: 0.13, mouth: 0.84, look: 0.65, pitch: 0.08 } } // chat
+    if index == 7 { return Pose { happy: true, lean: -0.085, mouth: 0.96, lift: 1.6 } } // success
+    Pose { lean: -0.135, pitch: -0.015, mouth: 0.57, look: 0.17 } // cookie
+}
+
+/// The near ends of the wings hug a keepsake, grip a lens, or present a key.
+priv fn holding(index: u32, side: f64) -> Part {
+    let x = 24.5f64
+    let y = 28.7f64
+    let length = 15.1f64
+    let angle = 1.01f64
+    if index == 5 { x = 26.2; y += side * 2.1 }
+    if index == 8 { x = 21.5; y = 27.5; angle = 1.08 }
+    if index == 4 { x = 34.4; y = 29.3; angle = 0.95; length = 12.6 }
+    if index == 2 { x = 35.3; y = 37.2; angle = -0.59; length = 13.3 }
+    if index == 3 { x = 30.8; y = 30.6; angle = 0.80; length = 13.3 }
+    let feather = part(.Wing, side * x, y, 32.1, 8.7, length, 8.8, side * angle, 0.15)
+    feather.bow = 2.35 * side
+    feather
+}
+
+priv fn plates(index: u32, p: Pose, front: bool) -> Vec<Part> {
+    let model = sculpture(p)
+    let layer: Vec<Part> = []
+    for i in 0..model.len() {
+        let piece = model[i]
+        if piece.surface != .Wing {
+            if !front { layer.push(piece) }
+            continue
+        }
+        let side = if piece.x < 0.0 { -1.0f64 } else { 1.0f64 }
+        let grips = index == 1 || index == 5 || index == 8 || (side > 0.0 && (index == 2 || index == 3 || index == 4))
+        if grips {
+            layer.push(holding(index, side))
+        } else if !front {
+            if index == 7 || (index == 6 && side > 0.0) {
+                let raised = part(.Wing, side * 39.7, 53.6, 14.2, 9.33, 18.3, 9.36, -side * 0.55, 0.15)
+                raised.bow = side * 2.4
+                layer.push(raised)
+            } else {
+                layer.push(piece)
+            }
+        }
+    }
+    layer
+}
+
+pub fn draw() needs { std.sys.Fs } fails { std.sys.IoError } {
+    let size = 1024u64
+    let image = std.bytes.Bytes.with_capacity(size * size * 18 * 4)
+    for index in 0..9u32 {
+        let p = portrait(index)
+        for front in [false, true] {
+            let objects = plates(index, p, front)
+            for row in 0..size {
+                // At 512 px every pose stands on y=417. Allow for negative
+                // bottom margins in empty states and keep all poses at one scale.
+                let y = (443.0 - (row.to_f64() + 0.5) / 2.0) / 3.84
+                for col in 0..size {
+                    let x = ((col.to_f64() + 0.5) / 2.0 - 256.0) / 3.84
+                    if front && (objects.len() == 0 || y < 13.0 || y > 50.0) {
+                        image.push_byte(0)
+                        image.push_byte(0)
+                        image.push_byte(0)
+                        image.push_byte(0)
+                        continue
+                    }
+                    let (c, alpha) = pixel(objects.view_of(), p, x, y)
+                    image.push_byte(channel(c.r))
+                    image.push_byte(channel(c.g))
+                    image.push_byte(channel(c.b))
+                    image.push_byte(channel(alpha * 255.0))
+                }
+            }
+        }
+    }
+    std.sys.Fs.write("target/illustrations.rgba", std.bytes.Bytes.into_vec(move image))?
+}

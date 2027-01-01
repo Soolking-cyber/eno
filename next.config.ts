@@ -1726,15 +1726,13 @@ const nextConfig: NextConfig = {
          * ⚠️ A YEAR IS ONLY SAFE WITH A CONTENT STAMP IN THE URL, which is why this rule keys off the
          * `v` query being PRESENT rather than off the path alone. The call sites now emit
          * `/banners/vietkite-mobile.avif?v=28a7d8f6` (src/lib/promo-slides.ts),
-         * `url(/mascots/wave.svg?v=…)` (src/components/marketplace/mascot.tsx) and
+         * `/mascots/wave.avif?v=…` and its WebP twin (src/components/marketplace/mascot.tsx) and
          * `/logo-mark.svg?v=d88a7892` (header/footer/signin/account-panel-body).
          *
          * ⚠️ THE STAMP RIDES IN THE QUERY, NEVER IN THE FILENAME — the same rule scripts/gen-icons.mjs
          * follows, for the same reason. eno.vn edge-caches its HTML (`s-maxage=21600`), so a hashed
-         * FILENAME 404s out of already-cached HTML for hours after a deploy; for a mascot, whose
-         * artwork is a CSS `mask-image`, a 404 paints nothing at all and the empty state loses its
-         * illustration silently. A query is not part of the path, so the file always answers, while a
-         * CHANGED query is a different browser cache key — both holes closed at once.
+         * FILENAME 404s out of already-cached HTML for hours after a deploy. Each illustration keeps
+         * a fixed path per format. The query gives the new release a separate browser cache key.
          *
          * ⛔ AND THIS IS A has/missing PAIR RATHER THAN A WIDENED PATH BECAUSE NOT EVERY FILE UNDER
          * THESE PATHS IS STAMPED YET. /logo.svg is painted by globals.css (`.skeleton-photo::before`),

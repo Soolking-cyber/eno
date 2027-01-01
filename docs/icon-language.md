@@ -56,7 +56,7 @@ the SILHOUETTE** — a flat 2.2-radius top falling into a keel, which no stock
 shield has — and **the CHECK is what the mark MEANS**:
 
 - the **flat top with 2.2-radius corners** is the eno app icon's rounded square,
-- the sides fall into a **shield keel** — the mascots' silhouette family,
+- the sides fall into a **shield keel**,
 - the **check** is the meaning: verified. It is drawn to the shield's OPTICAL
   centre (apex y≈8.6, vertex y≈14.2), because the keel drags visual weight down,
 - the **chief** (the closed band under the flat top) takes the §0 wash.
@@ -96,7 +96,10 @@ random chrome devalues every real one.
 | **any scale, inside a uniform SET** | a row/grid where every neighbour is the same ink at the same size and stroke: /guide's feature grid, /safety's TipGrids, the home page's WhyEno band | **`variant="line"`** |
 | **any scale, on a NON-NEUTRAL surface** | a tinted or coloured panel where the ink already carries the meaning: disputes' "under review" in warning ink, a selected brand pill | **`variant="line"`** — a brand-100 chief over amber or red puts the invitation blue on the one panel that is not an invitation. (`safety-strip` is the third option: hand-rolled so the chief takes the STRIP's own ink at low opacity.) |
 | badge 28–48 | the `TrustScore` seal (tier gradients keep their fills; the chief becomes the gloss, and the SCORE renders in the tier's text ink) | bespoke, in trust-score.tsx, from the same paths |
-| display | the shield mascots — already this silhouette family, same line language | currentColor mask |
+
+Én, the blue concierge bird, appears in full color in the marketplace's empty states,
+onboarding and completion screens. Use `<Mascot>` for static scenes. Keep the check
+seal for trust and verification. See [the illustration rig](../packages/eno-mascot/README.md).
 
 ⚠️ **THE SET ROW IS NOT AN EXCEPTION TO THE WASH — IT IS THE §0 LAW APPLIED.** A single
 filled glyph in a row of otherwise-line glyphs is the "some tinted, some hollow → reads as
