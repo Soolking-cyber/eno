@@ -19,10 +19,10 @@ import { cn } from '@/lib/utils'
  * ONE GOOGLE ADSENSE SLOT (src/lib/adsense.ts has the owner's decisions and the account set-up).
  *
  * TWO KINDS:
- *   · `inline` — the display unit of the public content pages: on a phone the FULL WIDTH of the page's column at a fixed
- *     280px (owner, 2026-12-18: AdSense's "make your ads full-width on mobile" tip, with the "Remove ads" pill kept prominent —
- *     its label line takes that same width, so the pill has room for its longer words), 336×280 from `sm`; and `side`, the
- *     same unit at 300×600 beside a long article on a wide screen.
+ *   · `inline` — the display unit of the public content pages: on a phone the FULL WIDTH of the page's column at a fixed 280px (owner,
+ *     2026-12-18: AdSense's "make your ads full-width on mobile" tip), 336×280 from `sm`, and ONE 728×90 BANNER on the text's own left
+ *     edge where the column holds it (INLINE_BOX). Its label line takes the column's width, so "Remove ads" has room for its whole
+ *     words; and `side`, the same unit at 300×600 beside a long article on a wide screen.
  *     ⛔ Full width by CSS at a FIXED height, never Google's `data-full-width-responsive` / `data-ad-format="auto"`: those let
  *     Google stretch the ad past the column and pick its height after load, so the page would move (CLS) under the reader.
  *   · `native` — the listing feeds' places (owner, 2026-11-30), in one of two shapes:
@@ -68,14 +68,18 @@ import { cn } from '@/lib/utils'
  * when Google answers `unfilled` or the script fails to load.
  */
 
-/** ⛔ The column's full width on a phone (AdSense's full-width-on-mobile tip), never the screen's — the box stays inside the
- *  page's own padding, so nothing scrolls sideways; 336px from `sm`. Height fixed at 280px everywhere (a reserved box: no CLS).
- *  ⛔ `--ad-w` LOCKS THE WIDTH THE AD WAS REQUESTED AT (AdUnit, at the push) until the next full load: Google sizes an ad once,
- *  so a phone rotated to landscape (past `sm`) or a window resized after that keeps the label line and the box at the ad's own
- *  width instead of shrinking under it (commit gate, 2026-12-18); `max-w-full` + the box's `overflow-hidden` cover a column
- *  that narrows below it. */
-const INLINE_W = 'w-[var(--ad-w,100%)] max-w-full sm:w-[var(--ad-w,336px)]'
-const INLINE_BOX = `${INLINE_W} h-[280px]`
+/** ⛔ THREE SIZES, BY THE COLUMN'S OWN WIDTH (`@container` on the slot, never the screen's), all reserved before Google is asked (no CLS):
+ *    · a phone: the column's full width (AdSense's full-width-on-mobile tip) at a fixed 280px;
+ *    · from `sm`: 336×280;
+ *    · a column of 728px or more: ONE 728×90 BANNER, its edge on the text's edge (owner, 2027-01-01, a desktop screenshot: "why ads are
+ *      not placed nicely"). The 336×280 box stood centred in a 768px column, off every edge of the text, and its label line had no room
+ *      for the whole "Remove ads: add eno.vn to Google favorites".
+ *  ⛔ `--ad-w` AND `--ad-h` LOCK THE SIZE THE AD WAS REQUESTED AT (AdUnit, at the push) until the next full load: Google sizes an ad
+ *  once, so a phone rotated to landscape (past `sm`) or a window resized after that keeps the box at the ad's own size instead of
+ *  shrinking under it (commit gate, 2026-12-18); `max-w-full` + the box's `overflow-hidden` cover a column that narrows below it. */
+const INLINE_BOX = 'w-[var(--ad-w,100%)] max-w-full h-[var(--ad-h,280px)] sm:w-[var(--ad-w,336px)] sm:@min-[728px]:w-[var(--ad-w,728px)] sm:@min-[728px]:h-[var(--ad-h,90px)]'
+/** Its label line: the column's width, at most the widest ad's, so the button has room for its whole words beside a 336px ad too. */
+const INLINE_LABEL_W = 'w-full max-w-[728px]'
 /** Beside a long article on a wide screen (seo-article.tsx): Google's half page. */
 const SIDE_BOX = 'w-[300px] h-[600px]'
 
@@ -110,7 +114,8 @@ const NATIVE_SLOT: Record<NativeShape, string> = {
   row: NATIVE_ROW_SLOT,
 }
 
-type State = 'pending' | 'ads' | 'house'
+/** `gone`: Google had no ad and folded the slot away: nothing is drawn. */
+type State = 'pending' | 'ads' | 'house' | 'gone'
 type Variant = 'inline' | 'side' | NativeShape
 /** A box of a fixed size, in CSS. */
 const FIXED_BOX: Partial<Record<Variant, string>> = { inline: INLINE_BOX, side: SIDE_BOX }
@@ -200,7 +205,7 @@ function whenIdle(go: () => void): void {
   else setTimeout(go, 1)
 }
 
-function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void }) {
+function AdUnit({ variant, onHouse, onGone }: { variant: Variant; onHouse: () => void; onGone: () => void }) {
   const ref = useRef<HTMLModElement | null>(null)
   const pushed = useRef(false)
   const inFeed = variant === 'card'
@@ -214,7 +219,19 @@ function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void })
     let alive = true
     const stops: Array<() => void> = []
     // Google marks the slot `data-ad-status="unfilled"` when it has no ad: eno's panel takes the box instead.
-    const obs = new MutationObserver(() => { if (ins.getAttribute('data-ad-status') === 'unfilled') onHouse() })
+    // ⛔ `unfill-optimized` (support.google.com/adsense/answer/10762946): no ad either, and Google has already folded the slot away, out of
+    // the reader's sight. The whole place goes then, never a label and a "Remove ads" button over nothing (owner's screenshot,
+    // 2027-01-01: two of them on one page).
+    const obs = new MutationObserver(() => {
+      const status = ins.getAttribute('data-ad-status')
+      if (status === 'unfilled') {
+        // eno's panel fits any size: it follows the column again, never the size the ad was asked at.
+        const aside = ins.closest<HTMLElement>('[data-adsense-slot]')
+        for (const v of ['--ad-w', '--ad-h']) aside?.style.removeProperty(v)
+        onHouse()
+      }
+      else if (status?.startsWith('unfill')) onGone()
+    })
     obs.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] })
     const push = () => {
       loadAdsense().then((ok) => {
@@ -224,11 +241,17 @@ function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void })
         pushed.current = true
         // The inline slot keeps the width this ad is requested at (INLINE_BOX `--ad-w`): label line and box, on this page.
         if (variant === 'inline') {
-          const w = Math.floor(ins.getBoundingClientRect().width)
+          const { width, height } = ins.getBoundingClientRect()
+          const w = Math.floor(width), h = Math.floor(height)
           const aside = ins.closest<HTMLElement>('[data-adsense-slot]')
-          if (w > 0 && aside) aside.style.setProperty('--ad-w', `${w}px`)
+          if (w > 0 && aside) {
+            aside.style.setProperty('--ad-w', `${w}px`)
+            if (h > 0) aside.style.setProperty('--ad-h', `${h}px`)
+          }
         }
-        try { (window.adsbygoogle = window.adsbygoogle || []).push({}) } catch { onHouse() }
+        // ⛔ `element`: THIS slot. A bare `push({})` fills the first waiting <ins> in the page's order, which may be another: one still a
+        // screen away, or a phone-only row hidden on this width (listings-explorer.tsx adRowSpan), whose ad nobody would see.
+        try { (window.adsbygoogle = window.adsbygoogle || []).push({ element: ins }) } catch { onHouse() }
         // "Remove ads" opens Google's one-tap confirmation inside the tap, so its code is ready by then: loaded once a real ad
         // was asked for (never for a robot or a lab tool, which get eno's panel), on the website only, when the page is idle.
         if (!isNativeContext()) whenIdle(preloadPreferredSource)
@@ -249,7 +272,7 @@ function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void })
       }))
     }))
     return () => { alive = false; obs.disconnect(); for (const s of stops) s() }
-  }, [variant, onHouse])
+  }, [variant, onHouse, onGone])
 
   if (inFeed) {
     return (
@@ -277,11 +300,14 @@ function AdUnit({ variant, onHouse }: { variant: Variant; onHouse: () => void })
   )
 }
 
+/** The inline box is a 90px banner where the column holds one (INLINE_BOX): the panel lies on its side there, as in a feed row. */
+const PANEL_IN_BANNER = 'sm:@min-[728px]:flex-row sm:@min-[728px]:justify-between sm:@min-[728px]:px-4 sm:@min-[728px]:py-2 sm:@min-[728px]:text-left'
+
 function HousePanel({ variant }: { variant: Variant }) {
   const { tr } = useLanguage()
   const row = variant === 'row'
   return (
-    <div className={cn('flex items-center justify-center gap-3 rounded-lg bg-tint', FIXED_BOX[variant] ?? 'size-full', row ? 'justify-between px-4 py-2 text-left' : 'flex-col p-4 text-center')}>
+    <div className={cn('flex items-center justify-center gap-3 rounded-lg bg-tint', FIXED_BOX[variant] ?? 'size-full', row ? 'justify-between px-4 py-2 text-left' : 'flex-col p-4 text-center', variant === 'inline' && PANEL_IN_BANNER)}>
       <div className="min-w-0">
         <p className="text-t-card font-semibold text-foreground">{tr('Advertise on eno.vn', 'Quảng cáo trên eno.vn')}</p>
         <p className="mt-1 text-t-meta text-muted-foreground">{tr('Reach expats and locals across Vietnam.', 'Tiếp cận người nước ngoài và người Việt trên khắp Việt Nam.')}</p>
@@ -303,9 +329,9 @@ function HousePanel({ variant }: { variant: Variant }) {
  *     at the ad (no arrow, no motion): Google bans drawing attention to ads.
  *   · ONE PILL, THE LONGEST PHRASE THE LINE HOLDS — THE SAME WORDS, SHORTER (owner, 2026-12-08: "make it shorter and fit in
  *     mobile as 1 button", then "'Remove ads via Google' is not the same do it Remove ads: add us to Google <3"):
- *     "Remove ads: add eno.vn to Google favorites" (a feed card or row from `sm`), else "Remove ads: add us to Google ♡" (a
- *     phone from 390px: 352px beside "Advertisement" in open-runde 13px bold), else the same without the heart (375px), else
- *     "Remove ads" (360px phones and the 300px inline slot). MEASURED (PHRASES), so it holds in every language and at every
+ *     "Remove ads: add eno.vn to Google favorites" (a feed row, and an article's ad from `sm`), else "Remove ads: add us to Google ♡" (a
+ *     phone), else the same in a smaller pill (a 360px phone; owner, 2027-01-01: "the heart version on mobile"), else without the
+ *     heart, else "Remove ads" (the 300px side slot). MEASURED (PHRASES), so it holds in every language and at every
  *     width. The accessible name starts with the pill's own words; the title is the whole phrase wherever the pill is shorter.
  *   · ⛔ THE TAP ITSELF REMOVES NOTHING: it opens Google's one-tap confirmation, and the ads go when Google says eno.vn is in the
  *     reader's favorites (src/lib/preferred-source.ts). Google shows its own toast, so we show none.
@@ -313,6 +339,8 @@ function HousePanel({ variant }: { variant: Variant }) {
  */
 const LABEL_GAP_PX = 8
 const PILL = 'h-8 gap-1.5 px-3 text-t-meta'
+const PILL_SMALL = 'h-8 gap-1 px-2 text-[12px] tracking-tight' // design-lint-allow: the whole phrase on a 360px phone (13px does not fit)
+const pill = (p: { small?: boolean }) => (p.small ? PILL_SMALL : PILL)
 
 function LabelRow({ label, state, variant }: { label: string; state: State; variant: Variant }) {
   const { tr } = useLanguage()
@@ -327,13 +355,15 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
   const PHRASES = [
     { key: 'full', text: full, name: full },
     { key: 'heart', text: heart, name: us },
-    { key: 'us', text: us, name: us },
+    // The heart's words in a smaller pill, for the narrowest phones (owner, 2027-01-01: "the heart version on mobile").
+    { key: 'heart-small', text: heart, name: us, small: true },
+    { key: 'us', text: us, name: us, small: true },
     { key: 'short', text: short, name: full },
-  ] as const
+  ] satisfies Array<{ key: string; text: string; name: string; small?: boolean }>
   const offer = state !== 'pending'
   const row = useRef<HTMLDivElement | null>(null)
   const name = useRef<HTMLParagraphElement | null>(null)
-  /** The three longer pills, measured off-screen (the last needs no measuring). */
+  /** The longer pills, measured off-screen (the last needs no measuring). */
   const wholes = useRef<Array<HTMLSpanElement | null>>([])
   const [pick, setPick] = useState(0)
   useLayoutEffect(() => {
@@ -364,7 +394,7 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
   }
   const shown = PHRASES[pick]
   return (
-    <div ref={row} className={cn('relative flex h-8 shrink-0 items-center justify-between gap-2', variant === 'inline' && INLINE_W, variant === 'side' && 'w-[300px]', variant === 'card' && 'sm:px-3')}>
+    <div ref={row} className={cn('relative flex h-8 shrink-0 items-center justify-between gap-2', variant === 'inline' && INLINE_LABEL_W, variant === 'side' && 'w-[300px]', variant === 'card' && 'sm:px-3')}>
       <p ref={name} data-adsense-state={state} className="shrink-0 text-t-meta leading-4 text-muted-foreground">{label}</p>
       {offer && (
         <>
@@ -376,7 +406,7 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
             title={pick === 0 ? undefined : full}
             data-remove-ads=""
             data-remove-ads-phrase={shown.key}
-            className={cn('relative min-w-0 shrink after:absolute after:inset-x-0 after:-top-2 after:bottom-0 after:content-[\'\']', PILL)}
+            className={cn('relative min-w-0 shrink after:absolute after:inset-x-0 after:-top-2 after:bottom-0 after:content-[\'\']', pill(shown))}
           >
             <GoogleGDisc />
             <span className="truncate">{shown.text}</span>
@@ -384,7 +414,7 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
           {/* The longer pills, measured off-screen in the button's own type (a zero box: it never widens the page). */}
           <span aria-hidden="true" className="pointer-events-none absolute size-0 overflow-hidden">
             {PHRASES.slice(0, -1).map((p, i) => (
-              <span key={p.key} ref={(el) => { wholes.current[i] = el }} className={cn('inline-flex items-center whitespace-nowrap font-bold', PILL)}>
+              <span key={p.key} ref={(el) => { wholes.current[i] = el }} className={cn('inline-flex items-center whitespace-nowrap font-bold', pill(p))}>
                 <span className="size-5 shrink-0" />{p.text}
               </span>
             ))}
@@ -396,10 +426,11 @@ function LabelRow({ label, state, variant }: { label: string; state: State; vari
 }
 
 /** The label and the box's content — only after mount: they need the reader's language (useLanguage) and the app check. */
-function SlotInner({ variant, onLabel }: { variant: Variant; onLabel: (label: string) => void }) {
+function SlotInner({ variant, onLabel, onGone }: { variant: Variant; onLabel: (label: string) => void; onGone: () => void }) {
   const { tr } = useLanguage()
   const [state, setState] = useState<State>('pending')
   const toHouse = useCallback(() => setState('house'), [])
+  const toGone = useCallback(() => { setState('gone'); onGone() }, [onGone])
   const label = tr('Advertisement', 'Quảng cáo')
   useEffect(() => { onLabel(label) }, [label, onLabel])
   // An app context that has not registered this web view with Google (an older build, a sheet) stays 'pending' — an empty,
@@ -424,7 +455,7 @@ function SlotInner({ variant, onLabel }: { variant: Variant; onLabel: (label: st
     decide()
     return subscribeNoAds(decide)
   }, [])
-  const content = state === 'ads' ? <AdUnit variant={variant} onHouse={toHouse} /> : state === 'house' ? <HousePanel variant={variant} /> : null
+  const content = state === 'ads' ? <AdUnit variant={variant} onHouse={toHouse} onGone={toGone} /> : state === 'house' ? <HousePanel variant={variant} /> : null
   return (
     <>
       <LabelRow label={label} state={state} variant={variant} />
@@ -458,16 +489,18 @@ export function AdSenseSlot(props: AdSenseSlotProps) {
   // edge-cached for every reader and language, and the box is the same size whatever fills it after mount.
   const [mounted, setMounted] = useState(false)
   const [label, setLabel] = useState<string | undefined>(undefined)
+  const [gone, setGone] = useState(false)
+  const onGone = useCallback(() => setGone(true), [])
   useEffect(() => setMounted(true), [])
-  if (!IS_MARKETPLACE) return null
-  const inner = mounted ? <SlotInner variant={variant} onLabel={setLabel} /> : <Reserve variant={variant} />
-  // `max-sm:w-full` (inline): its full-width box and label line resolve against the column even where a parent shrink-wraps it.
+  if (!IS_MARKETPLACE || gone) return null
+  const inner = mounted ? <SlotInner variant={variant} onLabel={setLabel} onGone={onGone} /> : <Reserve variant={variant} />
+  // `@container w-full` (inline): its box takes its size from the column (INLINE_BOX), and a size container needs a width of its own.
   // `native-noads-hidden`: hidden before paint in every app web view that has not registered with Google's WebView API
   // for Ads (globals.css: html.native without `native-ads`), and SlotInner never asks Google there. No `data-feed-card` /
   // `data-sid` / `.card-root`: this is never a listing to the feed's own code.
   if (variant === 'inline' || variant === 'side') {
     return (
-      <aside aria-label={label} data-adsense-slot={kind} className={cn('native-noads-hidden flex flex-col items-center', variant === 'inline' && 'max-sm:w-full', LABEL_TO_BOX, className)}>
+      <aside aria-label={label} data-adsense-slot={kind} className={cn('native-noads-hidden flex flex-col', variant === 'inline' ? '@container w-full items-start' : 'items-center', LABEL_TO_BOX, className)}>
         {inner}
       </aside>
     )

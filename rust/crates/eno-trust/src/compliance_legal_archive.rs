@@ -42,6 +42,7 @@ pub const V11: &str = "11";
 pub const V12: &str = "12";
 pub const V13: &str = "13";
 pub const V14: &str = "14";
+pub const V15: &str = "15";
 
 /// `V…_SUPERSEDED_BY`: the version that took the place of an older one.
 #[derive(Clone, Copy, Debug, PartialEq)]
@@ -88,7 +89,7 @@ const TERMS: [Superseded; 4] = [
     with(V4, V5, LEGAL_AMENDMENT),
 ];
 
-const REGULATIONS: [Superseded; 14] = [
+const REGULATIONS: [Superseded; 15] = [
     on(V1, V2, "2026-10-01"),
     on(V2, V3, "2026-10-05"),
     on(V3, V4, "2026-10-29"),
@@ -102,7 +103,8 @@ const REGULATIONS: [Superseded; 14] = [
     on(V11, V12, "2026-12-02"),
     on(V12, V13, "2026-12-03"),
     on(V13, V14, "2026-12-09"),
-    with(V14, "15", REGULATIONS_AMENDMENT),
+    on(V14, V15, "2027-01-01"),
+    with(V15, "16", REGULATIONS_AMENDMENT),
 ];
 
 /// The archived versions of a document, oldest first. The one in force is not among them.

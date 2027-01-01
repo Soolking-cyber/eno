@@ -86,7 +86,9 @@
 {"f":"archive","a":["terms","13"],"out":null}
 {"f":"archive","a":["regulations","13"],"out":["/regulations/v13",{"version":"14","published":"2026-12-09","inForce":"2026-12-09"},{"publishedVi":"09/12/2026","publishedEn":"9 December 2026","inForceVi":"09/12/2026","inForceEn":"9 December 2026"}]}
 {"f":"archive","a":["terms","14"],"out":null}
+{"f":"archive","a":["terms","15"],"out":null}
 {"f":"archive","a":["regulations","14"],"out":["/regulations/v14",{"version":"15","published":"2027-01-01","inForce":"2027-01-01"},{"publishedVi":"01/01/2027","publishedEn":"1 January 2027","inForceVi":"01/01/2027","inForceEn":"1 January 2027"}]}
+{"f":"archive","a":["regulations","15"],"out":["/regulations/v15",{"version":"16","published":"2027-01-01","inForce":"2027-01-01"},{"publishedVi":"01/01/2027","publishedEn":"1 January 2027","inForceVi":"01/01/2027","inForceEn":"1 January 2027"}]}
 {"f":"path","a":["terms",""],"out":"/terms/v"}
 {"f":"path","a":["regulations",""],"out":"/regulations/v"}
 {"f":"path","a":["terms","0"],"out":"/terms/v0"}

@@ -121,7 +121,7 @@ describe('legal-amendment-gate.sh', () => {
   // IMMEDIATE. So
   // the Terms' and /prohibited's records are routine, and the Quy chế's publishes on its own day ONLY with the owner's waiver
   // acked: LEGAL_AMENDMENT_IMMEDIATE=2027-01-01.
-  it('reads the dates and the flags the module exports, in the state version 15’s deploy meets', () => {
+  it('reads the dates and the flags the module exports, in the state version 16’s deploy meets', () => {
     expect(LEGAL_AMENDMENT.immediate).toBe(true)
     expect(REGULATIONS_AMENDMENT.immediate).toBe(true)
     const prod = setRecord(SOURCE, 'REGULATIONS_AMENDMENT', ['2026-12-09', '2026-12-09', true])
@@ -172,7 +172,7 @@ describe('legal-amendment-gate.sh', () => {
     // Fourteen real gate runs, each a throwaway git repository: seconds under a loaded machine, not the default 5.
   }, 30_000)
 
-  // ⛔ THE STATE VERSION 11'S DEPLOY MET (2026-11-30), kept on version 15's record: the box's deployed commit carries an earlier same-day version
+  // ⛔ THE STATE VERSION 11'S DEPLOY MET (2026-11-30), kept on version 16's record: the box's deployed commit carries an earlier same-day version
   // (version 8's f328801a1, then 9's and 10's) — REGULATIONS_AMENDMENT published and in force 30/11, immediate, and
   // PRIVACY_TEXT_PUBLISHED 30/11 — and version 11 (owner, 2026-11-30: "… no more than 1 ad per 10 products scrolled") re-uses
   // that record ON THE SAME DAY ONCE MORE, with the same flag, as versions 9 and 10 did. The gate compares dates and flags, not versions, so it

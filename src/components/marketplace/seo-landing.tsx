@@ -1,4 +1,5 @@
 import { Fragment } from 'react'
+import { adPlaces, readingLength } from '@/lib/ad-spacing'
 import { AdSenseSlot } from './adsense-slot'
 import { type ListingCondition } from '@/lib/listing-condition'
 // ⚠️ THE TAXONOMY UNION, NOT `string`. A typo silently empties the rail — there is no slug test
@@ -216,6 +217,10 @@ export async function SeoLanding({ content, lede, after, inventory }: {
    */
   inventory?: { known: boolean; count: number; node: ReactNode }
 }) {
+  // Where its Google ads go, by the text between them (src/lib/ad-spacing.ts): after a section, or after "Keep reading", whose rows
+  // are about as tall as 300 characters of text each. Four at most (the Quy chế's Article 14).
+  const related = content.related?.length ?? 0
+  const ads = new Set(adPlaces([...content.sections.map((s) => readingLength(s.body)), ...(related ? [related * 300] : [])], 4, related > 0 || content.sections.length === 2))
   // ⚠️ `inventoryKnown`, NOT `listings.length === 0` — loadSeoRail ALSO returns an empty array when the
   // database is unreachable at build time, and those two states must not share a UI. Treating a
   // transient build failure as "nobody has listed one" would put "Be the first to list one" on a
@@ -431,8 +436,8 @@ export async function SeoLanding({ content, lede, after, inventory }: {
                 <h2 className="h-section h-phone-section text-foreground mb-2">{s.title}</h2>
                 <p className="text-base leading-relaxed text-body">{s.body}</p>
               </section>
-              {/* An inline Google ad after the second, fourth, sixth and eighth section, and after the last of three (owner, 2026-11-29, 2027-01-01; src/lib/adsense.ts). */}
-              {((i % 2 === 1 && i < 8) || (i === 2 && content.sections.length === 3)) && <AdSenseSlot kind="inline" />}
+              {/* An inline Google ad by the text since the last one (`ads`), never by counting sections. */}
+              {ads.has(i) && <AdSenseSlot kind="inline" />}
             </Fragment>
           ))}
         </div>
@@ -465,6 +470,7 @@ export async function SeoLanding({ content, lede, after, inventory }: {
             </Rows>
           </section>
         )}
+        {ads.has(content.sections.length) && <AdSenseSlot kind="inline" className="web-only mt-10" />}
 
         {/* Trust strip */}
         {content.trustStrip !== false && (

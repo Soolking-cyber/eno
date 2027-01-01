@@ -154,8 +154,8 @@ describe('legal-amendment', () => {
   // ⛔ Owner, 2026-12-08 ("both go now"): the record is the Quy chế's version 14 (Articles 6 and 7 — who may review a seller),
   // immediate — the timing is to be confirmed with the owner before the deploy — on its own later day; version 13's dates are
   // literals since.
-  // Since 2027-01-01 it is version 15 (Article 14, twice the places for Google's ads); version 14's dates are literals.
-  describe('the Quy chế’s own amendment record (version 15, REGULATIONS_AMENDMENT)', () => {
+  // Since 2027-01-01 it is version 16 (Article 14: fewer of Google's ads in the feeds; version 15 was the same day); their dates are literals.
+  describe('the Quy chế’s own amendment record (version 16, REGULATIONS_AMENDMENT)', () => {
     it('is immediate: published and in force on one day, after every version before it', async () => {
       const { V1_SUPERSEDED_BY, V2_SUPERSEDED_BY, V3_SUPERSEDED_BY, V4_SUPERSEDED_BY, V5_SUPERSEDED_BY, V6_SUPERSEDED_BY, V7_SUPERSEDED_BY, V8_SUPERSEDED_BY, V9_SUPERSEDED_BY, V10_SUPERSEDED_BY, V11_SUPERSEDED_BY, V12_SUPERSEDED_BY, V13_SUPERSEDED_BY } = await import('./legal-archive')
       expect(REGULATIONS_AMENDMENT.immediate).toBe(true)

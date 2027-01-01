@@ -167,7 +167,7 @@ describe('batch 79: one hairline over each listing-page section, below md only',
     const shelves = PAGE.slice(PAGE.indexOf('<SameSellerShelf '), PAGE.indexOf('</main>'))
     // (the goods sheet's 32px over them below md, GOODS_SHELF_GAP — a gap, no line)
     expect(shelves).toContain('<RelatedListings')
-    expect(shelves).toContain('<RecentlyViewedRail excludeId={listing.id} sectionClassName="mt-12" after={googleAds ?')
+    expect(shelves).toContain('<RecentlyViewedRail excludeId={listing.id} sectionClassName="mt-12" />')
     expect(shelves).not.toContain('max-md:border-t')
     for (const f of ['same-seller-shelf.tsx', 'related-listings.tsx', 'recently-viewed-rail.tsx', 'shelf.tsx']) {
       expect(readFileSync(join(process.cwd(), 'src/components/marketplace', f), 'utf8')).not.toContain('max-md:border-t')

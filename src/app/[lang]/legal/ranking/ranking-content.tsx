@@ -360,14 +360,14 @@ export function RankingContent({ diversityWindow }: { diversityWindow: number })
         </p>
         <p>
           {tr(
-            'Google ads (Google AdSense) appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in our apps, in the same fixed places. In the grid view of the home, category and search results: a row after the first page of 12 cards, then, from the second page, a full-width ad row after each block of 4 listings (3 or 6 on a tablet).',
-            'Quảng cáo của Google (Google AdSense) xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng của chúng tôi, tại cùng các vị trí cố định. Ở chế độ xem lưới của kết quả ở trang chủ, trang danh mục và tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang thứ hai, một hàng quảng cáo chiếm trọn chiều ngang sau mỗi nhóm 4 tin đăng (3 hoặc 6 trên máy tính bảng).',
+            'Google ads (Google AdSense) appear on the website and, from iOS app version 1.4 and Android app version 1.0.6, in our apps, in the same fixed places. In the grid view of the home, category and search results: a row after the first page of 12 cards, then, from the second page, a full-width ad row after each block of 6 listings on a phone and of 12 on a wider screen.',
+            'Quảng cáo của Google (Google AdSense) xuất hiện trên website và, từ phiên bản 1.4 của ứng dụng iOS và phiên bản 1.0.6 của ứng dụng Android, trong ứng dụng của chúng tôi, tại cùng các vị trí cố định. Ở chế độ xem lưới của kết quả ở trang chủ, trang danh mục và tìm kiếm: một hàng sau trang đầu tiên gồm 12 thẻ, rồi từ trang thứ hai, một hàng quảng cáo chiếm trọn chiều ngang sau mỗi nhóm 6 tin đăng trên điện thoại và 12 tin đăng trên màn hình rộng hơn.',
           )}
         </p>
         <p>
           {tr(
-            'In the list view there is a row after every 4 listings; the map and video views have none. Public pages have up to six spaces in a guide or article (and one beside a long one on a wide screen), four on topic pages and the list of guides, three on listing and model price pages, two on tools, and one on help articles and school pages.',
-            'Ở chế độ xem danh sách, có một hàng sau mỗi 4 tin đăng; chế độ xem bản đồ và chế độ xem video không có quảng cáo. Các trang công khai có tối đa sáu vị trí trong bài hướng dẫn và bài viết (thêm một vị trí bên cạnh bài dài trên màn hình rộng), bốn vị trí trên trang chủ đề và trang danh sách bài hướng dẫn, ba vị trí trên trang tin đăng và trang giá theo mẫu sản phẩm, hai vị trí trên công cụ, và một vị trí trên bài trợ giúp và trang trường học.',
+            'In the list view there is a row after every 8 listings; the map and video views have none. Public pages have up to six spaces in a guide or article (and one beside a long one on a wide screen), four on topic pages and the list of guides, two on listing pages, model price pages and tools, and one on help articles and school pages.',
+            'Ở chế độ xem danh sách, có một hàng sau mỗi 8 tin đăng; chế độ xem bản đồ và chế độ xem video không có quảng cáo. Các trang công khai có tối đa sáu vị trí trong bài hướng dẫn và bài viết (thêm một vị trí bên cạnh bài dài trên màn hình rộng), bốn vị trí trên trang chủ đề và trang danh sách bài hướng dẫn, hai vị trí trên trang tin đăng, trang giá theo mẫu sản phẩm và công cụ, và một vị trí trên bài trợ giúp và trang trường học.',
           )}
         </p>
         <p>

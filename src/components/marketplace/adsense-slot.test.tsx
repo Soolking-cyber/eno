@@ -88,7 +88,7 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
   it('⛔ the inline slot keeps the width its ad was requested at (a phone rotated after the ad filled: commit gate 2026-12-18)', async () => {
     const AdSenseSlot = await freshSlot()
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
-      return { width: this.matches('ins.adsbygoogle') ? 366.6 : 0, height: 0 } as DOMRect
+      return { width: this.matches('ins.adsbygoogle') ? 366.6 : 0, height: this.matches('ins.adsbygoogle') ? 280 : 0 } as DOMRect
     })
     const { container } = render(<AdSenseSlot kind="inline" />)
     await act(async () => {})
@@ -98,6 +98,7 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
     expect(window.adsbygoogle).toHaveLength(1)
     // The label line and the box both read it (INLINE_W), so neither changes width under the ad until the next full load.
     expect(aside.style.getPropertyValue('--ad-w')).toBe('366px')
+    expect(aside.style.getPropertyValue('--ad-h')).toBe('280px')
   })
 
   it('with it: personalised — no NPA flag; one labelled <ins> per unit, test mode off eno.vn, the tag once', async () => {
@@ -111,11 +112,11 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
       expect(i.getAttribute('data-ad-client')).toBe('ca-pub-8024177228787683')
       expect(i.getAttribute('data-adtest')).toBe('on') // jsdom's host is localhost
     }
-    // The inline unit: the column's full width on a phone at a fixed 280px, 336px wide from `sm` — no format, and ⛔ never
+    // The inline unit: the column's full width on a phone at a fixed 280px, 336×280 from `sm`, one 728×90 banner where the column holds it — no format, and ⛔ never
     // Google's full-width-responsive switch (it would pick the height after load: CLS).
     expect(ins[0].hasAttribute('data-ad-format')).toBe(false)
     expect(ins[0].hasAttribute('data-full-width-responsive')).toBe(false)
-    expect(ins[0].className).toContain('w-[var(--ad-w,100%)] max-w-full sm:w-[var(--ad-w,336px)] h-[280px]')
+    expect(ins[0].className).toContain('w-[var(--ad-w,100%)] max-w-full h-[var(--ad-h,280px)] sm:w-[var(--ad-w,336px)] sm:@min-[728px]:w-[var(--ad-w,728px)] sm:@min-[728px]:h-[var(--ad-h,90px)]')
     // A feed row: the feed display unit as one fixed banner — the widest its 600×280 box holds is 468×60 — no format.
     expect(ins[1].hasAttribute('data-ad-format')).toBe(false)
     expect(ins[1].hasAttribute('data-ad-layout-key')).toBe(false)
@@ -187,6 +188,26 @@ describe('AdSenseSlot (owner 2026-11-30: "just serve everyone")', () => {
     expect(container.querySelectorAll('[data-adsense-state="house"]')).toHaveLength(2)
     expect(scripts()).toBe(0)
     delete (navigator as { webdriver?: boolean }).webdriver
+  })
+
+  it('⛔ each push names its own slot (a bare push fills the first waiting one, which may be a hidden phone-only row)', async () => {
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<><AdSenseSlot kind="inline" /><AdSenseSlot kind="native" shape="row" /></>)
+    await act(async () => {})
+    await loadTag()
+    const pushed = (window.adsbygoogle as unknown as Array<{ element: Element }>).map((p) => p.element)
+    expect(pushed).toHaveLength(2)
+    expect(new Set(pushed)).toEqual(new Set(container.querySelectorAll('ins.adsbygoogle')))
+  })
+
+  it('⛔ "unfill-optimized" (no ad, and Google folded the slot away): the whole place goes, never a label and a button over nothing (owner\'s screenshot, 2027-01-01)', async () => {
+    const AdSenseSlot = await freshSlot()
+    const { container } = render(<><AdSenseSlot kind="inline" /><AdSenseSlot kind="native" shape="row" /></>)
+    await act(async () => {})
+    await loadTag()
+    for (const ins of [...container.querySelectorAll('ins.adsbygoogle')]) await act(async () => { ins.setAttribute('data-ad-status', 'unfill-optimized') })
+    expect(container.querySelector('aside')).toBeNull()
+    expect(container.textContent).toBe('')
   })
 
   it('eno\'s panel only when Google has no ad (unfilled)', async () => {
@@ -357,8 +378,8 @@ describe('on the server', () => {
     const { renderToStaticMarkup } = await import('react-dom/server')
     const html = renderToStaticMarkup(<AdSenseSlot kind="inline" />)
     expect(html).not.toMatch(/Advertise|Advertisement|adsbygoogle/)
-    expect(html).toContain('w-[var(--ad-w,100%)] max-w-full sm:w-[var(--ad-w,336px)] h-[280px]')
-    expect(html).toContain('max-sm:w-full')
+    expect(html).toContain('w-[var(--ad-w,100%)] max-w-full h-[var(--ad-h,280px)] sm:w-[var(--ad-w,336px)] sm:@min-[728px]:w-[var(--ad-w,728px)] sm:@min-[728px]:h-[var(--ad-h,90px)]')
+    expect(html).toContain('@container w-full')
   })
   it('a native row or card: the same reserved size as after mount (no CLS)', async () => {
     const AdSenseSlot = await freshSlot()
@@ -488,8 +509,8 @@ describe('"Remove ads" beside every ad', () => {
       // jsdom has no layout, so nothing is measured and the whole phrase shows, as its name (the picks: the test below).
       expect(r.querySelector('button[data-remove-ads]')!.getAttribute('aria-label')).toBe(FULL)
     }
-    // The inline slot's line is the box's width, so the button ends where the ad does — the column's full width on a phone.
-    expect(rows[0].className).toContain('w-[var(--ad-w,100%)] max-w-full sm:w-[var(--ad-w,336px)]')
+    // The inline slot's line is the column's width, at most the widest ad's: room for the whole phrase beside a 336px ad too.
+    expect(rows[0].className).toContain('w-full max-w-[728px]')
     expect(rows[3].className).toContain('w-[300px]')
     // ⛔ ONE pill on the line, no caption line of its own (owner 2026-12-08: "fit in mobile as 1 button").
     expect(container.querySelector('[data-remove-ads-caption]')).toBeNull()
@@ -505,7 +526,7 @@ describe('"Remove ads" beside every ad', () => {
     })
     const WIDTH: Record<string, number> = { [FULL]: 330, [HEART]: 230, [US]: 215 }
     vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (this: Element) {
-      const width = this.hasAttribute('data-adsense-state') ? 90 : WIDTH[this.textContent ?? ''] ?? 0
+      const width = this.hasAttribute('data-adsense-state') ? 90 : this.className.includes('tracking-tight') ? 205 : WIDTH[this.textContent ?? ''] ?? 0
       return { width, height: 0, x: 0, y: 0, top: 0, left: 0, right: width, bottom: 0, toJSON: () => ({}) } as DOMRect
     })
     const AdSenseSlot = await freshSlot()
@@ -522,8 +543,8 @@ describe('"Remove ads" beside every ad', () => {
     expect(await pillAt(500)).toEqual({ text: FULL, phrase: 'full', title: null, aria: FULL })
     // A phone from 390px: the heart. 90 + 8 + 230 = 328. Its name: the same words without the symbol (Label in Name).
     expect(await pillAt(340)).toEqual({ text: HEART, phrase: 'heart', title: FULL, aria: US })
-    // 375px: without the heart. 90 + 8 + 215 = 313.
-    expect(await pillAt(320)).toEqual({ text: US, phrase: 'us', title: FULL, aria: US })
+    // A 360px phone: the same heart in a smaller pill (owner, 2027-01-01: "the heart version on mobile"). 90 + 8 + 205 = 303.
+    expect(await pillAt(310)).toEqual({ text: HEART, phrase: 'heart-small', title: FULL, aria: US })
     // The narrowest: "Remove ads" — still one pill, the whole phrase as its name and title.
     expect(await pillAt(300)).toEqual({ text: 'Remove ads', phrase: 'short', title: FULL, aria: FULL })
     // ⛔ Never another phrase (the owner: "'Remove ads via Google' is not the same").

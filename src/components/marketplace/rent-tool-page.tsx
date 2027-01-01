@@ -210,9 +210,9 @@ export function ToolPageShell({ lang, path, h1, intro, introValues, calculator, 
 
         {answers ? <ToolSection id="answers" title={answers.title}>{answers.body}</ToolSection> : null}
         <ToolSection id="how" title={howTitle}>{how}</ToolSection>
-        {/* …and a second after it (owner, 2027-01-01). */}
-        <AdSenseSlot kind="inline" className="mt-10 max-w-3xl" />
         {example ? <ToolSection id="example" title={TEXT.example}>{example}</ToolSection> : null}
+        {/* …and a second after the whole explanation, so a screen of text stands between the two (owner, 2027-01-01). */}
+        <AdSenseSlot kind="inline" className="mt-10 max-w-3xl" />
 
         <section className="mt-12" aria-labelledby="faq">
           <h2 id="faq" className="h-section text-foreground mb-4"><T c={TEXT.faq} /></h2>

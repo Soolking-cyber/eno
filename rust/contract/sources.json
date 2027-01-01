@@ -119,7 +119,7 @@
   "rust": "rust/crates/eno-pages/src/atom_feed.rs",
   "files": {
    "src/app/feed.xml/route.ts": "63ea9b41d61f6692",
-   "src/lib/adsense.ts": "5131082df93cf858",
+   "src/lib/adsense.ts": "f11a224732ae62b5",
    "src/lib/affiliate-commission.ts": "a2cb30f0e47c5b3a",
    "src/lib/analytics-exclude.ts": "9bbc124233b90db9",
    "src/lib/analytics.ts": "62cddabfe2984158",
@@ -192,7 +192,7 @@
   "rust": "rust/crates/eno-listings/src/schema_feed.rs",
   "files": {
    "src/app/schema-feed.jsonl/route.ts": "3d9f92b05af0a402",
-   "src/lib/adsense.ts": "5131082df93cf858",
+   "src/lib/adsense.ts": "f11a224732ae62b5",
    "src/lib/affiliate-commission.ts": "a2cb30f0e47c5b3a",
    "src/lib/analytics-exclude.ts": "9bbc124233b90db9",
    "src/lib/analytics.ts": "62cddabfe2984158",
@@ -264,7 +264,7 @@
   "rust": "rust/crates/eno-listings/src/native_surfaces.rs",
   "files": {
    "src/app/api/native/widget/route.ts": "904b7f2dd6c17982",
-   "src/lib/adsense.ts": "5131082df93cf858",
+   "src/lib/adsense.ts": "f11a224732ae62b5",
    "src/lib/affiliate-commission.ts": "a2cb30f0e47c5b3a",
    "src/lib/analytics-exclude.ts": "9bbc124233b90db9",
    "src/lib/analytics.ts": "62cddabfe2984158",
@@ -1038,7 +1038,7 @@
    "src/lib/api/oauth.ts": "a76c2dd662628c75",
    "src/lib/compliance/legal-amendment.ts": "fcf352f1ba598ea9",
    "src/lib/edition.ts": "a5a4253092b68304",
-   "src/lib/site-legal.ts": "353732be3c3e6ea3"
+   "src/lib/site-legal.ts": "52426b842c21b40d"
   }
  },
  "/.well-known/muse-challenge/bdbd554b70789a33184fa5931210498ed27535f6a3524a4c77fff7d4df019627": {"rust":"rust/crates/eno-agents/src/routes/well_known_muse_challenge.rs","files":{"src/app/api/well-known/muse-challenge/route.ts":"e657a8134a417ede"}},
@@ -1048,7 +1048,7 @@
    "src/app/api/well-known/agent-card/route.ts": "471918f2be86ea3c",
    "src/lib/api/oauth.ts": "a76c2dd662628c75",
    "src/lib/edition.ts": "a5a4253092b68304",
-   "src/lib/site-legal.ts": "353732be3c3e6ea3"
+   "src/lib/site-legal.ts": "52426b842c21b40d"
   }
  },
  "/.well-known/agent.json": {
@@ -1057,7 +1057,7 @@
    "src/app/api/well-known/agent-card/route.ts": "471918f2be86ea3c",
    "src/lib/api/oauth.ts": "a76c2dd662628c75",
    "src/lib/edition.ts": "a5a4253092b68304",
-   "src/lib/site-legal.ts": "353732be3c3e6ea3"
+   "src/lib/site-legal.ts": "52426b842c21b40d"
   }
  },
  "/.well-known/ai-catalog.json": {
@@ -1070,7 +1070,7 @@
    "src/lib/mcp-registry.ts": "b55197f8901de082",
    "src/lib/mcp/all-tools.ts": "1858550f1325a2f9",
    "src/lib/mcp/surfaces.ts": "d59700d0f6d7265a",
-   "src/lib/site-legal.ts": "353732be3c3e6ea3"
+   "src/lib/site-legal.ts": "52426b842c21b40d"
   }
  },
  "/.well-known/ucp": {
@@ -4941,7 +4941,7 @@
    "src/lib/phone.ts": "bdf7a27481add97c",
    "src/lib/publish-guard.ts": "8cf9742aed9ce267",
    "src/lib/seller-pdp-refresh.ts": "6a113a039b230744",
-   "src/lib/site-legal.ts": "353732be3c3e6ea3",
+   "src/lib/site-legal.ts": "52426b842c21b40d",
    "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf",
    "src/lib/trust.ts": "42b1ad32cfde1a01"
@@ -4986,7 +4986,7 @@
    "src/lib/outcome-store.ts": "bdd0556e35990274",
    "src/lib/ratelimit.ts": "74d19a9d29ac6347",
    "src/lib/sign-in-record.ts": "87f90ffbc7c62364",
-   "src/lib/site-legal.ts": "353732be3c3e6ea3",
+   "src/lib/site-legal.ts": "52426b842c21b40d",
    "src/lib/supabase/server-fetch.ts": "790b7f5250ef2823",
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
   }

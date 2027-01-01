@@ -68,9 +68,6 @@ export async function ModelPricePage({ slug, lang }: { slug: string; lang: Model
         {total > 0 && <AdSenseSlot kind="inline" className="mt-10" />}
         {/* The same brand's other price pages on this shelf, then the hub (A08, 2026-12-15): what a reader comparing models opens next. */}
         <ModelPriceLinks pages={near} lang={lang} />
-        {/* A third, only with those links above it, so two ads never touch (owner, 2027-01-01). ⛔ Not a fourth: a short price page
-            would be 28 % ads on a phone, and Chrome blocks every ad on a site over 30 %. */}
-        {total > 0 && near.length > 0 && <AdSenseSlot kind="inline" className="mt-10" />}
         {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, '\\u003c') }} />}
         {/* The other-language twin as a LINK (Seobility crawl 3: 25 /gia pages reached only through the sitemap — hreflang is not
             a link). Both addresses are pinned to their language (lang-pinned.ts), so each direction is right, unlike a family's

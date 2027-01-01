@@ -139,5 +139,5 @@ export const FEATURED_BOOST_PCT = Math.round(RANK.FEATURED_BOOST * 100)
 // this page WITHOUT a Quy chế amendment, so it gets its own literal — ⚠️ THE DEPLOY DAY: if it ships on another day, re-type it then.
 // (Before: 2026-12-10, "Teachers and job posts"; before that 2026-12-03, the Quy chế's version 13.)
 // 2026-12-22: the search paragraph on “looking for” and city names, the same rule.
-// 2027-01-01: the places of Google's ads (the Quy chế's version 15). ⚠️ The deploy day, as above.
+// 2027-01-01: the places of Google's ads (the Quy chế's versions 15 and 16, both that day). ⚠️ The deploy day, as above.
 export const RANKING_DISCLOSURE_UPDATED: string = '2027-01-01'

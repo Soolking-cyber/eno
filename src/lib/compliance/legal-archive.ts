@@ -109,7 +109,9 @@
 //     /regulations/v13 archive;
 //   · V13_SUPERSEDED_BY — LITERALS since the Quy chế's version 15 re-used REGULATIONS_AMENDMENT (2027-01-01): version 14's real
 //     dates, published and in force 09/12/2026 (immediate). They also date version 14's Article 17 entry and the v14 archive;
-//   · V14_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '15'.
+//   · V14_SUPERSEDED_BY — LITERALS since the Quy chế's version 16 re-used REGULATIONS_AMENDMENT (2027-01-01): version 15's real
+//     dates, published and in force 01/01/2027 (immediate). They also date version 15's Article 17 entry and the v15 archive;
+//   · V15_SUPERSEDED_BY borrows REGULATIONS_AMENDMENT while REGULATIONS_VERSION is '16'.
 //   ⚠️ SAME-DAY SUCCESSORS (versions 9, 10 and 11 on version 8's day): V7_SUPERSEDED_BY to V10_SUPERSEDED_BY print the same
 //   date, which is true. Only the order is held strictly (legal-archive.test.ts): a later version is never
 //   dated BEFORE an earlier one.
@@ -125,6 +127,8 @@
 // It prints Article 17 in full on its one page (the live page has printed only its newest entry since 2026-12-04).
 // ⚠️ THE QUY CHẾ'S VERSION 14 IS ARCHIVED SINCE ITS VERSION 15 (2027-01-01, a Quy chế-only amendment of Article 14: twice the places
 // for Google's ads; IMMEDIATE): src/app/[lang]/regulations/v14, in force from 09/12/2026 until version 15's deploy. Permanently.
+// ⚠️ THE QUY CHẾ'S VERSION 15 IS ARCHIVED SINCE ITS VERSION 16 (2027-01-01, the same day — Article 14: fewer of Google's ads in the
+// listing feeds; IMMEDIATE): src/app/[lang]/regulations/v15, in force from 01/01/2027, 17:07, until version 16's deploy. Permanently.
 
 import { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT, dateEn, dateVi } from './legal-amendment'
 
@@ -534,12 +538,13 @@ export const V14_PATHS = { regulations: archivedPath('regulations', V14) } as co
 
 /**
  * The amendment that replaced the Quy chế's version 14: version 15 (Article 14 — twice the places for Google's ads; owner,
- * 2027-01-01: "double the amount of ads everywhere"). See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ * 2027-01-01: "double the amount of ads everywhere").
+ * ⛔ LITERALS: REGULATIONS_AMENDMENT moved on to version 16 (see the ⛔ above); these never change again.
  */
 export const V14_SUPERSEDED_BY = {
   version: '15',
-  published: REGULATIONS_AMENDMENT.published,
-  inForce: REGULATIONS_AMENDMENT.inForce,
+  published: '2027-01-01',
+  inForce: '2027-01-01',
 } as const
 
 export const V14_SUPERSEDED = {
@@ -547,4 +552,27 @@ export const V14_SUPERSEDED = {
   publishedEn: dateEn(V14_SUPERSEDED_BY.published),
   inForceVi: dateVi(V14_SUPERSEDED_BY.inForce),
   inForceEn: dateEn(V14_SUPERSEDED_BY.inForce),
+} as const
+
+/** The Quy chế's version 15 — a literal for the same reason as V1 to V14. */
+export const V15 = '15'
+
+/** Where the Quy chế's version 15 is published. The Quy chế only: the Terms never had a version 15. */
+export const V15_PATHS = { regulations: archivedPath('regulations', V15) } as const
+
+/**
+ * The amendment that replaced the Quy chế's version 15: version 16 (Article 14 — fewer of Google's ads in the listing feeds; owner,
+ * 2027-01-01: "why ads are not placed nicely why 1 after another"). See the ⛔ above before touching REGULATIONS_AMENDMENT.
+ */
+export const V15_SUPERSEDED_BY = {
+  version: '16',
+  published: REGULATIONS_AMENDMENT.published,
+  inForce: REGULATIONS_AMENDMENT.inForce,
+} as const
+
+export const V15_SUPERSEDED = {
+  publishedVi: dateVi(V15_SUPERSEDED_BY.published),
+  publishedEn: dateEn(V15_SUPERSEDED_BY.published),
+  inForceVi: dateVi(V15_SUPERSEDED_BY.inForce),
+  inForceEn: dateEn(V15_SUPERSEDED_BY.inForce),
 } as const

@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Fragment } from 'react'
+import { adPlaces, readingLength } from '@/lib/ad-spacing'
 import { AdSenseSlot } from './adsense-slot'
 import { LazyDetails } from './lazy-details'
 import { ArrowRight, ArrowUpRight, ChevronDown, ChevronRight, Info } from '@/components/ui/icons'
@@ -265,16 +266,9 @@ function ArticleText({ lang, children }: { lang: ArticleLang | undefined; childr
 /** The most inline ads an article carries (the Quy chế's Article 14: "up to six places in the text of a guide or article"). */
 const ARTICLE_ADS_MAX = 6
 
-/**
- * Where an article's inline ads go (owner, 2027-01-01: twice as many; one after the second, fifth and eighth section before):
- * spread evenly from its second section to its last but one, so a whole section always stands between two. Never after the last
- * section unless it has only two.
- */
-export function articleAdSections(ids: readonly string[], max = ARTICLE_ADS_MAX): ReadonlySet<string> {
-  if (ids.length === 2) return new Set([ids[1]])
-  const places = ids.slice(1, -1)
-  const want = Math.min(max, places.length, 2 * Math.ceil(places.length / 3))
-  return new Set(Array.from({ length: want }, (_, k) => places[want === 1 ? 0 : Math.round((k * (places.length - 1)) / (want - 1))]))
+/** Where an article's inline ads go: by the text between them (src/lib/ad-spacing.ts), never by counting sections. */
+export function articleAdSections(sections: readonly { id: string; body: React.ReactNode }[], max = ARTICLE_ADS_MAX): ReadonlySet<string> {
+  return new Set(adPlaces(sections.map((s) => readingLength(s.body)), max).map((i) => sections[i].id))
 }
 
 /** The prose column. Two of them only when `railAfter` puts the page-width rail between the sections. */
@@ -564,7 +558,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
 
   /** Four sections or more: the phone's "On this page" row and, from lg, the rail beside the article. */
   const hasToc = content.sections.length >= 4
-  const adAfter = articleAdSections(content.sections.map((s) => s.id), content.adsMax)
+  const adAfter = articleAdSections(content.sections, content.adsMax)
   /**
    * The phone's "On this page" row (lg:hidden: from lg the rail beside the sections does this job). Built once, rendered in one
    * of two places below: straight under the lede when the article has a lede row, else above the first section.

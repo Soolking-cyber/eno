@@ -118,51 +118,52 @@ export function copyRecordNamesAds(raw: string | null | undefined, answerTs: num
   return m[2] >= ADSENSE_COPY_VERSION && m[2] <= currentCopyVersion
 }
 
-/** Products before each ad row in the grid (owner, 2027-01-01: "double the amount of ads everywhere"; it was six, and a card). */
-export const NATIVE_BLOCK_PRODUCTS = 4
+/** Products before each ad row in the grid on a phone: three rows, about one screen. A wider grid shows every second of these rows
+ *  (`adRowPhoneOnly`): one after twelve products, three rows of four. */
+export const NATIVE_BLOCK_PRODUCTS = 6
 
 export interface FeedNativeLayout {
   /** How many of the products to draw, from the first: the rest wait for the next page (E-ORPHAN). */
   drawn: number
-  /** The product indices an ad row is drawn right AFTER — block k's row follows product `start + 4k + 3`. */
+  /** The product indices an ad row is drawn right AFTER — block k's row follows product `start + 6k + 5`. */
   adsAfter: number[]
 }
 
 /**
- * ⛔ WHERE THE GRID DRAWS ITS AD ROWS, AND WHICH PRODUCTS WAIT (owner, 2026-11-30; twice as often since 2026-12-03, and again
- * since 2027-01-01; listings-explorer.tsx). A pure helper so the arithmetic is pinned by tests rather than re-derived in the
- * landmine file.
+ * ⛔ WHERE THE GRID DRAWS ITS AD ROWS, AND WHICH PRODUCTS WAIT (owner, 2026-11-30; 2027-01-01, a screenshot: "why ads are not placed
+ * nicely why 1 after another"; listings-explorer.tsx). A pure helper so the arithmetic is pinned by tests rather than re-derived
+ * in the landmine file.
  *
  * `count` is the products the grid has (after its own page-one rule), `hasMore` whether more pages will come, `start` the index
  * of page two's first product (the explorer's `shelfAfter + 1`: 12, or 11 when a creative ad takes a cell of page one).
  * Everything before `start` is drawn as the grid always drew it: page one, then the full-width rows after it (the teacher shelf,
- * the guest row, Google's native ROW). From `start` the grid is blocks of four products and then one full-width banner row.
- * ⛔ A BANNER ROW (148px on a phone), NOT THE 294px CARD IT WAS: Chrome stops showing ANY ad on a site whose phone pages are
- * over 30 % ads (Better Ads Standards). A card after every four products would be about 35 %; a banner row is about 21 %, less
- * than the card after every six was (about 26 %). Never fewer than four.
- *   · Four fills whole rows of a two- and a four-column grid; on three columns the explorer's dense flow lets the next products
- *     fill the row before the ad.
- *   · ⛔ WHILE `hasMore`, ONLY COMPLETE BLOCKS ARE DRAWN: the products past the last complete block wait for the next page. A page
- *     brings twelve — three blocks — so only page one's thirteenth row ever waits.
- *   · AT THE END OF THE FEED everything is drawn; a last, partial run of products gets no ad row, nor does a block whose ad would
- *     stand under a row no later product can fill on three columns (Article 14: "so that the rows stay complete").
+ * the guest row, Google's native ROW). From `start` the grid is blocks of six products and then one full-width banner row.
+ * ⛔ ABOUT ONE AD A SCREEN, AT EVERY WIDTH: six products are three rows of a phone's two columns; from `sm` only every second row
+ * shows (`adRowPhoneOnly`), so a tablet has four rows of three and a desktop three rows of four between two ads. For one day it was
+ * every four products: an ad after every single row of a desktop, 419px apart.
+ *   · Six fills whole rows of two and of three columns, twelve of four as well, and a page brings twelve: no hole above an ad.
+ *   · ⛔ A BANNER ROW (148px on a phone), not the 294px card it was: Chrome stops showing ANY ad on a site whose phone pages are
+ *     over 30 % ads (Better Ads Standards). This is about 13 %.
+ *   · ⛔ WHILE `hasMore`, ONLY COMPLETE BLOCKS ARE DRAWN: the products past the last complete block wait for the next page.
+ *   · AT THE END OF THE FEED everything is drawn; a last, partial run of products gets no ad row.
  */
 export function feedNativeLayout(count: number, hasMore: boolean, start: number): FeedNativeLayout {
   const n = Math.max(0, Math.floor(count))
   if (n <= start) return { drawn: n, adsAfter: [] }
-  let blocks = Math.floor((n - start) / NATIVE_BLOCK_PRODUCTS)
-  const placed = blocks * NATIVE_BLOCK_PRODUCTS
-  if (!hasMore && n - start - placed < (3 - (placed % 3)) % 3) blocks--
+  const blocks = Math.floor((n - start) / NATIVE_BLOCK_PRODUCTS)
   return {
-    drawn: hasMore ? start + placed : n,
+    drawn: hasMore ? start + blocks * NATIVE_BLOCK_PRODUCTS : n,
     adsAfter: Array.from({ length: blocks }, (_, k) => start + (k + 1) * NATIVE_BLOCK_PRODUCTS - 1),
   }
 }
 
-/** Rows of the list view before each native row (owner, 2027-01-01; it was six). */
-export const LIST_BLOCK_ROWS = 4
+/** Is block `k`'s ad row a phone's only? Hidden by CSS from `sm` (`sm:hidden`): a hidden slot has no size, so it never asks Google. */
+export const adRowPhoneOnly = (k: number): boolean => k % 2 === 0
 
-/** The list view: a native row after every LIST_BLOCK_ROWS rows (after rows 4, 8, 12… — even, so the two-column desktop list has no half row) — its number, or null. */
+/** Rows of the list view before each native row: about one screen (a row is ~100px). */
+export const LIST_BLOCK_ROWS = 8
+
+/** The list view: a native row after every LIST_BLOCK_ROWS rows (after rows 8, 16, 24… — even, so the two-column desktop list has no half row) — its number, or null. */
 export function listAdAfter(index: number): number | null {
   return (index + 1) % LIST_BLOCK_ROWS === 0 ? (index + 1) / LIST_BLOCK_ROWS - 1 : null
 }

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import {
   APP_ADS_UA_RE, appShowsAds, ADSENSE_COPY_VERSION, ADSENSE_LIVE_S, ADSENSE_NATIVE, ADSENSE_SLOTS, adsReaskDue, copyRecordNamesAds, adsenseTestMode,
-  feedNativeLayout, isAdLabTool, listAdAfter, type FeedNativeLayout, rowBannerSize } from './adsense'
+  adRowPhoneOnly, feedNativeLayout, isAdLabTool, listAdAfter, type FeedNativeLayout, rowBannerSize } from './adsense'
 import { CONSENT_COPY_VERSION } from './consent-value'
 import { CLARITY_COPY_VERSION } from './clarity'
 
@@ -22,128 +22,85 @@ describe('the personalisation gate (owner 2026-11-30: ads for everyone; personal
   })
 })
 
-// ─── The grid's in-feed blocks (owner 2027-01-01: "double the amount of ads everywhere") ───
+// ─── The grid's in-feed blocks (owner 2027-01-01: "why ads are not placed nicely why 1 after another") ───
 // The explorer's grid, as a sequence: [creative?] + products 0..shelfAfter, then a FULL-WIDTH row (Google's native row, the
-// teacher shelf, the guest row), then products shelfAfter+1.., with an ad ROW after each `adsAfter` product.
-// `start` = shelfAfter + 1.
-type Item = { kind: 'product'; i: number } | { kind: 'creative' } | { kind: 'row' } | { kind: 'card'; block: number }
-function gridSequence(layout: FeedNativeLayout, shelfAfter: number, creative: boolean): Item[] {
-  const seq: Item[] = creative ? [{ kind: 'creative' }] : []
+// teacher shelf, the guest row), then products shelfAfter+1.., with an ad ROW after each `adsAfter` product: on a phone every one, from
+// `sm` (three and four columns) every second (adRowPhoneOnly). `start` = shelfAfter + 1.
+type Item = 'product' | 'creative' | 'row' | 'ad'
+function gridSequence(layout: FeedNativeLayout, shelfAfter: number, creative: boolean, phone: boolean): Item[] {
+  const seq: Item[] = creative ? ['creative'] : []
   const after = new Map(layout.adsAfter.map((at, block) => [at, block]))
   for (let i = 0; i < layout.drawn; i++) {
-    seq.push({ kind: 'product', i })
-    if (i === shelfAfter) seq.push({ kind: 'row' })
-    if (after.has(i)) seq.push({ kind: 'card', block: after.get(i)! })
+    seq.push('product')
+    if (i === shelfAfter) seq.push('row')
+    if (after.has(i) && (phone || !adRowPhoneOnly(after.get(i)!))) seq.push('ad')
   }
   return seq
 }
-/** Lay the sequence out in `cols` columns as the browser does: every ad and row spans the grid; on three columns the flow is DENSE
- *  (listings-explorer.tsx `sm:max-lg:grid-flow-row-dense`), so a later product fills a hole an ad left. Returns each row's filled
- *  cells, and the items in the order they are seen (row by row, left to right). */
-function layOut(seq: Item[], cols: number) {
-  const dense = cols === 3
-  const grid: (Item | null)[][] = []
-  const row = (r: number) => (grid[r] ??= Array<Item | null>(cols).fill(null))
-  let r = 0, c = 0
+/** The filled cells of each row, laid out in `cols` columns as the browser does; every row item spans the grid. */
+function rowsOf(seq: Item[], cols: number): number[] {
+  const rows: number[] = []
+  let open = 0
+  const close = () => { if (open) rows.push(open); open = 0 }
   for (const it of seq) {
-    if (dense) { r = 0; c = 0 }
-    if (it.kind === 'row' || it.kind === 'card') {
-      if (!dense && c > 0) r++
-      while (row(r).some(Boolean)) r++
-      row(r).fill(it); r++; c = 0
-    } else {
-      while (row(r)[c]) { c++; if (c === cols) { c = 0; r++ } }
-      row(r)[c] = it; c++; if (c === cols) { c = 0; r++ }
-    }
+    if (it === 'row' || it === 'ad') { close(); rows.push(cols) } else if (++open === cols) close()
   }
-  const used = grid.filter((g) => g.some(Boolean))
-  const rows = used.map((g) => g.filter(Boolean).length)
-  return { rows, trailing: rows.length && rows[rows.length - 1] < cols ? rows[rows.length - 1] : 0, seen: [...new Set(used.flat())].filter(Boolean) as Item[] }
+  close()
+  return rows
 }
 
-describe('feedNativeLayout — the grid\'s in-feed blocks', () => {
+describe('feedNativeLayout — the grid\'s ad rows', () => {
   const S = 12 // shelfAfter 11 (no creative): page one 0..11, blocks from 12
-  it('page one is drawn as it was and carries no card', () => {
+  it('page one is drawn as it was and carries no ad row of its own', () => {
     for (const n of [0, 1, 11, 12]) {
       expect(feedNativeLayout(n, true, S)).toEqual({ drawn: n, adsAfter: [] })
       expect(feedNativeLayout(n, false, S)).toEqual({ drawn: n, adsAfter: [] })
     }
   })
-  it('⛔ E-ORPHAN: while more pages come, only complete blocks — and a page of twelve is exactly three', () => {
+  it('⛔ E-ORPHAN: while more pages come, only complete blocks — and a page of twelve is exactly two', () => {
     expect(feedNativeLayout(13, true, S)).toEqual({ drawn: 12, adsAfter: [] })
-    expect(feedNativeLayout(18, true, S)).toEqual({ drawn: 16, adsAfter: [15] })
-    expect(feedNativeLayout(24, true, S)).toEqual({ drawn: 24, adsAfter: [15, 19, 23] })
-    expect(feedNativeLayout(25, true, S)).toEqual({ drawn: 24, adsAfter: [15, 19, 23] }) // page 1 with a listing ad: 13 + 12
-    expect(feedNativeLayout(36, true, S)).toEqual({ drawn: 36, adsAfter: [15, 19, 23, 27, 31, 35] })
+    expect(feedNativeLayout(23, true, S)).toEqual({ drawn: 18, adsAfter: [17] })
+    expect(feedNativeLayout(24, true, S)).toEqual({ drawn: 24, adsAfter: [17, 23] })
+    expect(feedNativeLayout(25, true, S)).toEqual({ drawn: 24, adsAfter: [17, 23] }) // page 1 with a listing ad: 13 + 12
     for (const n of [24, 36, 48, 60, 72, 84, 96]) expect(feedNativeLayout(n, true, S).drawn).toBe(n)
   })
-  it('at the end of the feed everything is drawn; a last partial run gets no card', () => {
-    expect(feedNativeLayout(15, false, S)).toEqual({ drawn: 15, adsAfter: [] })
-    expect(feedNativeLayout(16, false, S)).toEqual({ drawn: 16, adsAfter: [] }) // on three columns two cells above it would stay empty
+  it('at the end of the feed everything is drawn; a last partial run gets no ad', () => {
     expect(feedNativeLayout(17, false, S)).toEqual({ drawn: 17, adsAfter: [] })
-    expect(feedNativeLayout(18, false, S)).toEqual({ drawn: 18, adsAfter: [15] })
-    expect(feedNativeLayout(20, false, S)).toEqual({ drawn: 20, adsAfter: [15] })
-    expect(feedNativeLayout(24, false, S)).toEqual({ drawn: 24, adsAfter: [15, 19, 23] })
-    expect(feedNativeLayout(19, false, S)).toEqual({ drawn: 19, adsAfter: [15] })
+    expect(feedNativeLayout(18, false, S)).toEqual({ drawn: 18, adsAfter: [17] })
+    expect(feedNativeLayout(23, false, S)).toEqual({ drawn: 23, adsAfter: [17] })
   })
   it('a creative ad on page one moves the start one product earlier (shelfAfter 10 → start 11)', () => {
-    expect(feedNativeLayout(23, true, 11)).toEqual({ drawn: 23, adsAfter: [14, 18, 22] })
+    expect(feedNativeLayout(23, true, 11)).toEqual({ drawn: 23, adsAfter: [16, 22] })
   })
   it('never negative or fractional', () => {
     expect(feedNativeLayout(-3, true, S)).toEqual({ drawn: 0, adsAfter: [] })
-    expect(feedNativeLayout(16.9, true, S).drawn).toBe(16)
+    expect(feedNativeLayout(18.9, true, S).drawn).toBe(18)
   })
 
-  // Every count from 0 to 200, both page-one shapes, more coming or not, at 1 (the rentals phone), 2, 3 and 4 columns.
-  const shapes = [{ shelfAfter: 11, creative: false }, { shelfAfter: 10, creative: true }]
-  for (const { shelfAfter, creative } of shapes) {
+  // Every count from 0 to 200, both page-one shapes, more coming or not.
+  const WIDTHS = [[1, true], [2, true], [3, false], [4, false]] as const
+  for (const { shelfAfter, creative } of [{ shelfAfter: 11, creative: false }, { shelfAfter: 10, creative: true }]) {
     const start = shelfAfter + 1
     describe(`page one ${creative ? 'with a creative cell (shelfAfter 10)' : 'of twelve products (shelfAfter 11)'}`, () => {
-      it('⛔ every row is full at 1, 2, 3 and 4 columns while more pages come', () => {
-        for (let n = start; n <= 200; n++) {
-          const l = feedNativeLayout(n, true, start)
-          // Three columns (a tablet) are full after each whole page; mid-page the next rows fill the short one (dense).
-          for (const cols of (l.drawn - start) % 12 === 0 ? [1, 2, 3, 4] : [1, 2, 4]) {
-            const { rows, trailing } = layOut(gridSequence(l, shelfAfter, creative), cols)
-            expect(rows.every((r) => r === cols), `n=${n} cols=${cols} rows=${rows}`).toBe(true)
-            expect(trailing, `n=${n} cols=${cols}`).toBe(0) // the next page's reserved cells append after a full row
+      it('⛔ no hole above an ad at any width, and after each whole page every row is full', () => {
+        for (const more of [true, false]) for (let n = start; n <= 200; n++) {
+          const l = feedNativeLayout(n, more, start)
+          for (const [cols, phone] of WIDTHS) {
+            const rows = rowsOf(gridSequence(l, shelfAfter, creative, phone), cols)
+            const whole = (l.drawn - start) % 12 === 0
+            expect((whole ? rows : rows.slice(0, -1)).every((r) => r === cols), `n=${n} cols=${cols} rows=${rows}`).toBe(true)
           }
         }
       })
-      it('at the end of the feed only the very last row may be short', () => {
-        for (let n = start; n <= 200; n++) {
-          const l = feedNativeLayout(n, false, start)
-          for (const cols of [2, 3, 4]) {
-            const { rows } = layOut(gridSequence(l, shelfAfter, creative), cols)
-            expect(rows.slice(0, -1).every((r) => r === cols), `n=${n} cols=${cols} rows=${rows}`).toBe(true)
+      it('⛔ six products between two ads on a phone, twelve on a wider screen: about one ad a screen', () => {
+        for (const more of [true, false]) for (let n = start; n <= 200; n++) for (const phone of [true, false]) {
+          let since: number | null = null
+          for (const it of gridSequence(feedNativeLayout(n, more, start), shelfAfter, creative, phone)) {
+            if (it === 'row' || it === 'ad') { if (since !== null) expect(since, `n=${n}`).toBe(phone ? 6 : 12); since = 0 } else if (since !== null) since++
           }
         }
       })
-      it('⛔ on three columns the products are still seen in their order, and two ads never touch', () => {
-        for (let n = start; n <= 200; n++) for (const more of [true, false]) {
-          const { seen } = layOut(gridSequence(feedNativeLayout(n, more, start), shelfAfter, creative), 3)
-          const order = seen.flatMap((it) => (it.kind === 'product' ? [it.i] : []))
-          expect(order, `n=${n}`).toEqual([...order].sort((a, b) => a - b))
-          let since = 3
-          for (const it of seen) {
-            if (it.kind === 'row' || it.kind === 'card') { expect(since, `n=${n}`).toBeGreaterThanOrEqual(1); since = 0 } else since++
-          }
-        }
-      })
-      it('⛔ at least four products between two of Google\'s ads (a phone page stays under 30 % ads)', () => {
-        for (const more of [true, false]) {
-          for (let n = 0; n <= 200; n++) {
-            let since: number | null = null
-            for (const it of gridSequence(feedNativeLayout(n, more, start), shelfAfter, creative)) {
-              if (it.kind === 'row' || it.kind === 'card') {
-                if (since !== null) expect(since, `n=${n}`).toBeGreaterThanOrEqual(4)
-                since = 0
-              } else if (it.kind === 'product' && since !== null) since++
-            }
-          }
-        }
-      })
-      it('the cards are numbered 0, 1, 2… and only ever appended (keys stay stable as pages arrive)', () => {
+      it('the ads are numbered 0, 1, 2… and only ever appended (keys stay stable as pages arrive)', () => {
         let prev: number[] = []
         for (let n = 0; n <= 200; n += 12) {
           const now = feedNativeLayout(n, true, start).adsAfter
@@ -155,10 +112,10 @@ describe('feedNativeLayout — the grid\'s in-feed blocks', () => {
   }
 })
 
-describe('the list view: a native row after every four rows (even: the desktop list has two columns)', () => {
-  it('after rows 4, 8, 12…', () => {
-    const at = Array.from({ length: 15 }, (_, i) => [i, listAdAfter(i)] as const).filter(([, n]) => n !== null)
-    expect(at).toEqual([[3, 0], [7, 1], [11, 2]])
+describe('the list view: a native row after every eight rows (even: the desktop list has two columns)', () => {
+  it('after rows 8, 16, 24…', () => {
+    const at = Array.from({ length: 30 }, (_, i) => [i, listAdAfter(i)] as const).filter(([, n]) => n !== null)
+    expect(at).toEqual([[7, 0], [15, 1], [23, 2]])
   })
 })
 

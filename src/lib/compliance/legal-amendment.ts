@@ -271,16 +271,22 @@ export const LEGAL_AMENDMENT: LegalAmendment = {
  * each block of four listings from page two, in the list a row after every four, and about twice the places on the content pages.
  * CHANGES_V15 says so; version 14 is archived at /regulations/v14. The Terms and /privacy do not change; /legal/ranking and
  * /advertising-policy move with it.
- * ⛔ IMMEDIATE, like versions 8 to 14 — THE OWNER'S DECISION (2027-01-01, asked whether version 15 takes effect the same day without the 5 days'
- * notice: "yes"). Scoped to version 15 — do
- * not copy the flag forward. It ships on 2027-01-01 ICT with LEGAL_AMENDMENT_IMMEDIATE=2027-01-01, or both dates here and
+ * It was IMMEDIATE by the owner's decision (2027-01-01, asked whether it takes effect the same day without the 5 days' notice: "yes");
+ * its dates, 01/01/2027, are literals in legal-archive.ts (V14_SUPERSEDED_BY) since the re-use below.
+ * ⛔ SINCE 2027-01-01, THE SAME DAY, THIS RECORD IS VERSION 16, a Quy chế-only amendment of Article 14, on BOTH editions (owner,
+ * 2027-01-01, a screenshot of two ads one paragraph apart: "why ads are not placed nicely why 1 after another … not too annoying but best
+ * practices as many as possible"): in the grid an ad row after six listings on a phone and after twelve on a wider screen, in the list
+ * after eight, and two at most on a listing and a price page. CHANGES_V16 says so; version 15 is archived at /regulations/v15. The Terms
+ * and /privacy do not change; /legal/ranking and /advertising-policy move with it.
+ * ⛔ IMMEDIATE, like versions 8 to 15 — ⚠️ THE OWNER HAS NOT YET CONFIRMED THE TIMING: ask with the release. Scoped to version 16 — do not
+ * copy the flag forward. It ships on 2027-01-01 ICT with LEGAL_AMENDMENT_IMMEDIATE=2027-01-01, or both dates here and
  * RANKING_DISCLOSURE_UPDATED are re-dated to the day it ships, with what repeats the day: rust compliance_legal_amendment.rs, the
  * contract (scripts/contract/export.ts), the four Rust fixtures that print it, and the tests of this record and its gate.
  */
 export const REGULATIONS_AMENDMENT: LegalAmendment = {
   published: '2027-01-01',
   inForce: '2027-01-01',
-  // ⛔ VERSION 15 (owner, 2027-01-01: "double the amount of ads everywhere"): no notice window, no announcement. Scoped to THIS
+  // ⛔ VERSION 16 (owner, 2027-01-01: "why ads are not placed nicely why 1 after another"): no notice window, no announcement. Scoped to THIS
   // amendment — do not copy it forward.
   immediate: true,
 }

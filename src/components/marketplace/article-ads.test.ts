@@ -4,35 +4,25 @@ import { articleAdSections } from './seo-article'
 import { hubBlocks } from './library-guide'
 
 const ids = (n: number) => Array.from({ length: n }, (_, i) => String(i))
-const at = (n: number) => [...articleAdSections(ids(n))].map(Number)
+/** `n` sections of `len` characters. */
+const sections = (n: number, len = 800) => ids(n).map((id) => ({ id, body: 'x'.repeat(len) }))
+const at = (n: number, len?: number) => [...articleAdSections(sections(n, len))].map(Number)
 
-describe('articleAdSections (owner 2027-01-01: "double the amount of ads everywhere")', () => {
-  it('a typical guide has twice the two it had', () => {
-    expect(at(6)).toEqual([1, 2, 3, 4])
+describe('articleAdSections (the rule itself: src/lib/ad-spacing.test.ts)', () => {
+  it('short sections: two of them stand between two ads; long ones: one', () => {
+    expect(at(8)).toEqual([1, 3, 5])
+    expect(at(8, 2000)).toEqual([1, 2, 3, 4, 5, 6])
   })
-  it('⛔ never more than the six the Quy chế states, never after the first or last section, never two together', () => {
-    for (let n = 3; n <= 30; n++) {
-      const a = at(n)
-      expect(a.length, `n=${n}`).toBeLessThanOrEqual(6)
-      expect(new Set(a).size).toBe(a.length)
-      expect(a[0], `n=${n}`).toBe(1)
-      expect(a[a.length - 1], `n=${n}`).toBeLessThan(n - 1)
-      // At least what it had before (after the second, fifth and eighth section).
-      expect(a.length, `n=${n}`).toBeGreaterThanOrEqual([1, 4, 7].filter((i) => i < n - 1).length)
-    }
+  it('⛔ never more than the six the Quy chế states', () => {
+    for (let n = 0; n <= 30; n++) expect(at(n, 3000).length, `n=${n}`).toBeLessThanOrEqual(6)
   })
   it('⛔ a page that states fewer keeps to it (a vehicle hub four, the guides list four with its own two)', () => {
-    for (let n = 3; n <= 30; n++) for (const max of [2, 4]) expect(articleAdSections(ids(n), max).size, `n=${n}`).toBeLessThanOrEqual(max)
+    for (let n = 3; n <= 30; n++) for (const max of [2, 4]) expect(articleAdSections(sections(n, 3000), max).size, `n=${n}`).toBeLessThanOrEqual(max)
     const src = (f: string) => readFileSync(`src/components/marketplace/${f}`, 'utf8')
-    expect(src('seo-article.tsx')).toContain('content.sections.map((s) => s.id), content.adsMax)')
+    expect(src('seo-article.tsx')).toContain('articleAdSections(content.sections, content.adsMax)')
     expect(src('seo-article.tsx')).toContain('!content.railAfter && !content.listing && <AdSenseSlot kind="side"') // the side ad is an article's only
     expect(src('vehicle-hub.tsx')).toContain('adsMax: 4,')
     expect(src('library-guide.tsx')).toContain('adsMax: 4 - HUB_ADS,')
-  })
-  it('short articles: none for one section, one for two', () => {
-    expect(at(0)).toEqual([])
-    expect(at(1)).toEqual([])
-    expect(at(2)).toEqual([1])
   })
 })
 

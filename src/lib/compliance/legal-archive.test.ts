@@ -2,7 +2,7 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
 import { LEGAL_AMENDMENT, REGULATIONS_AMENDMENT } from './legal-amendment'
-import { TERMS_V2_SUPERSEDED_BY, TERMS_V3_SUPERSEDED_BY, TERMS_V4_SUPERSEDED_BY, V1, V1_PATHS, V1_SUPERSEDED_BY, V2, V2_PATHS, V2_SUPERSEDED_BY, V3, V3_PATHS, V3_SUPERSEDED_BY, V4, V4_PATHS, V4_SUPERSEDED_BY, V5, V5_PATHS, V5_SUPERSEDED_BY, V6, V6_PATHS, V6_SUPERSEDED_BY, V7, V7_PATHS, V7_SUPERSEDED_BY, V8, V8_PATHS, V8_SUPERSEDED_BY, V9, V9_PATHS, V9_SUPERSEDED_BY, V10, V10_PATHS, V10_SUPERSEDED_BY, V11, V11_PATHS, V11_SUPERSEDED_BY, V12, V12_PATHS, V12_SUPERSEDED_BY, V13, V13_PATHS, V13_SUPERSEDED_BY, V14, V14_PATHS, V14_SUPERSEDED_BY, archivedPath } from './legal-archive'
+import { TERMS_V2_SUPERSEDED_BY, TERMS_V3_SUPERSEDED_BY, TERMS_V4_SUPERSEDED_BY, V1, V1_PATHS, V1_SUPERSEDED_BY, V2, V2_PATHS, V2_SUPERSEDED_BY, V3, V3_PATHS, V3_SUPERSEDED_BY, V4, V4_PATHS, V4_SUPERSEDED_BY, V5, V5_PATHS, V5_SUPERSEDED_BY, V6, V6_PATHS, V6_SUPERSEDED_BY, V7, V7_PATHS, V7_SUPERSEDED_BY, V8, V8_PATHS, V8_SUPERSEDED_BY, V9, V9_PATHS, V9_SUPERSEDED_BY, V10, V10_PATHS, V10_SUPERSEDED_BY, V11, V11_PATHS, V11_SUPERSEDED_BY, V12, V12_PATHS, V12_SUPERSEDED_BY, V13, V13_PATHS, V13_SUPERSEDED_BY, V14, V14_PATHS, V14_SUPERSEDED_BY, archivedPath, V15, V15_PATHS, V15_SUPERSEDED_BY } from './legal-archive'
 import { REGULATIONS_PREVIOUS_VERSION, REGULATIONS_VERSION, TOS_PREVIOUS_VERSION, TOS_VERSION } from '@/lib/site-legal'
 
 /**
@@ -135,10 +135,17 @@ describe('legal archive', () => {
   // Version 15 (2027-01-01 — Article 14: twice the places for Google's ads; Quy chế-only) replaced version 14.
   it('keeps the Quy chế’s version 14 published, permanently', () => {
     expect(V14).toBe('14')
-    expect(REGULATIONS_VERSION).toBe('15')
-    expect(REGULATIONS_PREVIOUS_VERSION).toBe(V14)
     expect(V14_PATHS).toEqual({ regulations: '/regulations/v14' })
     expect(existsSync(pageFile('regulations', V14))).toBe(true)
+  })
+
+  // Version 16 (2027-01-01, the same day — Article 14: fewer of Google's ads in the feeds; Quy chế-only) replaced version 15.
+  it('keeps the Quy chế’s version 15 published, permanently — even though version 16 replaced it the same day', () => {
+    expect(V15).toBe('15')
+    expect(REGULATIONS_VERSION).toBe('16')
+    expect(REGULATIONS_PREVIOUS_VERSION).toBe(V15)
+    expect(V15_PATHS).toEqual({ regulations: '/regulations/v15' })
+    expect(existsSync(pageFile('regulations', V15))).toBe(true)
   })
 
   // The Terms' version 3 (2026-10-07) replaced the Terms' version 2 — the text everyone accepted from 01/10/2026
@@ -371,6 +378,24 @@ describe('legal archive', () => {
     expect(REGULATIONS_AMENDMENT.published > V13_SUPERSEDED_BY.published).toBe(true)
   })
 
+  // ⛔ Since version 16 re-used the record (2027-01-01, the same day): version 15's real dates, typed once — read from the source,
+  // because they EQUAL the record's today.
+  it('types the Quy chế’s version 15’s real dates — published and in force 01/01/2027 — now that REGULATIONS_AMENDMENT moved on', () => {
+    expect(V14_SUPERSEDED_BY).toEqual({ version: '15', published: '2027-01-01', inForce: '2027-01-01' })
+    expect(block('V14_SUPERSEDED_BY')).not.toMatch(/REGULATIONS_AMENDMENT\.(published|inForce)/)
+    expect(REGULATIONS_AMENDMENT.published >= V14_SUPERSEDED_BY.published).toBe(true)
+  })
+
+  it('borrows REGULATIONS_AMENDMENT for the Quy chế’s version 16 ONLY while that record still describes it', () => {
+    expect(block('V15_SUPERSEDED_BY'), 'the anchor below must find the block').toContain("version: '16'")
+    if ((REGULATIONS_VERSION as string) === V15_SUPERSEDED_BY.version) {
+      expect(V15_SUPERSEDED_BY.published).toBe(REGULATIONS_AMENDMENT.published)
+      expect(V15_SUPERSEDED_BY.inForce).toBe(REGULATIONS_AMENDMENT.inForce)
+    } else {
+      expect(block('V15_SUPERSEDED_BY'), 'type version 16’s real dates into V15_SUPERSEDED_BY').not.toMatch(/REGULATIONS_AMENDMENT\.(published|inForce)/)
+    }
+  })
+
   it('borrows REGULATIONS_AMENDMENT for the Quy chế’s version 15 ONLY while that record still describes it', () => {
     expect(block('V14_SUPERSEDED_BY'), 'the anchor below must find the block').toContain("version: '15'")
     if ((REGULATIONS_VERSION as string) === V14_SUPERSEDED_BY.version) {
@@ -450,7 +475,7 @@ describe('legal archive', () => {
   // Every Quy chế version replaced its predecessor on the same day or a later one — never an earlier one (version 9 is the
   // first same-day successor: 30/11/2026, like version 8; version 10 the second).
   it('dates every Quy chế version on or after the one it replaced', () => {
-    const chain = [V1_SUPERSEDED_BY, V2_SUPERSEDED_BY, V3_SUPERSEDED_BY, V4_SUPERSEDED_BY, V5_SUPERSEDED_BY, V6_SUPERSEDED_BY, V7_SUPERSEDED_BY, V8_SUPERSEDED_BY, V9_SUPERSEDED_BY, V10_SUPERSEDED_BY, V11_SUPERSEDED_BY, V12_SUPERSEDED_BY, V13_SUPERSEDED_BY, V14_SUPERSEDED_BY]
+    const chain = [V1_SUPERSEDED_BY, V2_SUPERSEDED_BY, V3_SUPERSEDED_BY, V4_SUPERSEDED_BY, V5_SUPERSEDED_BY, V6_SUPERSEDED_BY, V7_SUPERSEDED_BY, V8_SUPERSEDED_BY, V9_SUPERSEDED_BY, V10_SUPERSEDED_BY, V11_SUPERSEDED_BY, V12_SUPERSEDED_BY, V13_SUPERSEDED_BY, V14_SUPERSEDED_BY, V15_SUPERSEDED_BY]
     for (let i = 1; i < chain.length; i++) {
       expect(chain[i].published >= chain[i - 1].published, `${chain[i].version} after ${chain[i - 1].version}`).toBe(true)
       expect(chain[i].inForce >= chain[i - 1].inForce, `${chain[i].version} after ${chain[i - 1].version}`).toBe(true)
@@ -470,6 +495,21 @@ describe('legal archive', () => {
     expect(src).toContain('Chatted with this seller')
     expect(src).toContain('one ad card after each block of 6 listings')
     expect(src).not.toContain('sau mỗi nhóm 4 tin đăng')
+  })
+
+  it('the Quy chế v15 archive freezes its people, dates and values, keeps the ad places it had, and prints Article 17 whole', () => {
+    const src = readFileSync(pageFile('regulations', V15), 'utf8')
+    expect(src).toContain("const COMPANY = IS_MARKETPLACE ? { ...LIVE_COMPANY, legalRep: 'Nguyễn Quốc Lập', contentManager: 'Nguyễn Quốc Lập' } : LIVE_COMPANY")
+    expect(src).toContain("const PROHIBITED_AMENDMENT: LegalAmendment = { published: '2026-10-15', inForce: '2026-10-15', immediate: true }")
+    expect(src).not.toMatch(/import\s*\{[^}]*\b(PROHIBITED_AMENDMENT|PROHIBITED_AMENDED|REGULATIONS_AMENDMENT|REGULATIONS_AMENDED|LEGAL_AMENDMENT)\b[^}]*\}\s*from/)
+    expect(src).not.toMatch(/\$\{REGULATIONS_|archivedPath\('/)
+    expect(src).toContain('const FEED_DIVERSITY_WINDOW = 60')
+    expect(src).not.toMatch(/from '@\/lib\/feed-diversity'|from '\.\/change-log'|from '\.\.\/change-log'|CHANGES_V16|V15_PATHS/)
+    expect(src).toContain('const CHANGES_V15: Para[] = [')
+    // Version 15's words: the ad places version 16 replaced.
+    expect(src).toContain('Chatted with this seller')
+    expect(src).toContain('one full-width ad row after each block of 4 listings')
+    expect(src).not.toContain('6 tin đăng trên điện thoại')
   })
 
   it('the Quy chế v13 archive freezes its people, dates and values, reads no live amendment record, keeps the review rule it had, and prints Article 17 whole', () => {
@@ -719,6 +759,7 @@ describe('legal archive', () => {
       'src/app/[lang]/regulations/v12/page.tsx', // archive — pinned above
       'src/app/[lang]/regulations/v13/page.tsx', // archive — pinned above
       'src/app/[lang]/regulations/v14/page.tsx', // archive — pinned above
+      'src/app/[lang]/regulations/v15/page.tsx', // archive — pinned above
       'src/app/[lang]/regulations/v2/page.tsx', // archive — pinned above
       'src/app/[lang]/regulations/v3/page.tsx', // archive — pinned above
       'src/app/[lang]/regulations/v4/page.tsx', // archive — pinned above
@@ -732,7 +773,7 @@ describe('legal archive', () => {
     ])
   })
   it('archives are noindex and canonical to themselves', () => {
-    for (const [doc, v] of [['terms', V1], ['terms', V2], ['terms', V3], ['terms', V4], ['regulations', V1], ['regulations', V2], ['regulations', V3], ['regulations', V4], ['regulations', V5], ['regulations', V6], ['regulations', V7], ['regulations', V8], ['regulations', V9], ['regulations', V10], ['regulations', V11], ['regulations', V12], ['regulations', V13], ['regulations', V14]] as const) {
+    for (const [doc, v] of [['terms', V1], ['terms', V2], ['terms', V3], ['terms', V4], ['regulations', V1], ['regulations', V2], ['regulations', V3], ['regulations', V4], ['regulations', V5], ['regulations', V6], ['regulations', V7], ['regulations', V8], ['regulations', V9], ['regulations', V10], ['regulations', V11], ['regulations', V12], ['regulations', V13], ['regulations', V14], ['regulations', V15]] as const) {
       const src = readFileSync(pageFile(doc, v), 'utf8')
       expect(src, `${doc}/v${v}`).toContain('robots: { index: false, follow: true }')
       expect(src, `${doc}/v${v}`).toContain(`canonical: '/${doc}/v${v}'`)
