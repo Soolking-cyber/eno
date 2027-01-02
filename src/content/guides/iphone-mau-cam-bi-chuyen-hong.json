@@ -1,7 +1,7 @@
 {
   "slug": "iphone-mau-cam-bi-chuyen-hong",
   "title": "iPhone màu cam bị chuyển hồng: vì sao và cách kiểm tra",
-  "description": "Vì sao khung iPhone 17 Pro màu Cosmic Orange có thể ngả hồng, thử nghiệm cho thấy gì, cách lau máy an toàn và cách kiểm tra màu trước khi mua máy cũ.",
+  "description": "Oxy già có thể làm iPhone 17 Pro màu cam ngả hồng. Thử nghiệm cho thấy gì, cách lau máy an toàn, và các vệt hồng quanh camera trên iPhone 18 Pro.",
   "h1": "Vì sao iPhone màu cam có thể chuyển sang hồng, và điều đó nói gì về tình trạng máy",
   "eyebrow": "Điện thoại và đồ điện tử",
   "intro": "iPhone màu cam có thể chuyển hồng khi lớp oxit nhuộm màu trên khung nhôm bị hư hại. Người dùng bắt đầu báo lỗi này từ tháng 10/2025 trên iPhone 17 Pro và 17 Pro Max màu Cosmic Orange. Chất tẩy rửa chứa oxy già bị nghi nhiều nhất, nhưng Apple chưa giải thích. Một thử nghiệm sau đó cho thấy thuốc tẩy gần như không làm đổi màu, nhưng oxy già đã làm khung ngả hồng rõ (CNET, tháng 3/2026). Lỗi này chỉ ảnh hưởng ngoại hình, và bạn nên kiểm tra nó trước khi mua máy cũ.",
@@ -32,6 +32,14 @@
         {
           "type": "p",
           "text": "Các báo cáo chỉ nói về iPhone 17 Pro và iPhone 17 Pro Max màu **Cosmic Orange**. Theo MacRumors (tháng 10/2025), những màu khác của iPhone 17 Pro có độ bão hòa thấp hơn và dường như không gặp lỗi này. Cũng theo bài đó, iPhone 15 Pro và 16 Pro dùng titan và kính, không nhuộm màu, nên ít bị ảnh hưởng hơn. Trang so sánh iPhone của Apple, đọc ngày 26/11/2026, vẫn ghi iPhone 17 Pro có khung nhôm nguyên khối và ba màu Cosmic Orange, Deep Blue và Silver."
+        },
+        {
+          "type": "h3",
+          "text": "iPhone 18 Pro có bị chuyển hồng không?"
+        },
+        {
+          "type": "p",
+          "text": "Một số chủ máy báo có vệt hồng, nhưng không phải trên máy màu cam. Apple bán iPhone 18 Pro với [bốn màu: đen, bạc, glacier và đỏ burgundy](https://www.apple.com/iphone-18-pro/specs/), không có màu cam. Theo [Cult of Mac](https://www.cultofmac.com/news/iphone-18-pro-discoloration), tháng 9/2026, chủ máy màu **burgundy và đen** đăng ảnh các vòng nhạt màu, hơi hồng quanh cụm camera sau. Có người nói vệt này có sẵn khi mở hộp. Máy màu bạc và glacier dường như không bị. Nguyên nhân chưa được xác nhận, và Cult of Mac chưa thấy bằng chứng lỗi này phổ biến."
         },
         {
           "type": "h3",
@@ -339,10 +347,20 @@
       "title": "Is Orange Already Out? Pink Is In, and I Found a Way to Get Both on My iPhone 17 Pro",
       "publisher": "CNET (via Yahoo Tech)",
       "url": "https://tech.yahoo.com/phones/articles/yes-orange-iphone-17-pro-180900252.html"
+    },
+    {
+      "title": "iPhone 18 Pro: thông số kỹ thuật",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/iphone-18-pro/specs/"
+    },
+    {
+      "title": "Some iPhone 18 Pro owners complain about discolored devices",
+      "publisher": "Cult of Mac",
+      "url": "https://www.cultofmac.com/news/iphone-18-pro-discoloration"
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2027-01-03",
   "images": {
     "hero": {
       "id": "6f82fc321006e2bf7bf6a149f186ae58306cd981c98bbc43bd467f141378663c",

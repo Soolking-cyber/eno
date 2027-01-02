@@ -76,12 +76,12 @@
   {"slug":"cpo-iphone-meaning","lang":"en","published":"2026-11-27","updated":"2026-12-04","released":"2026-11-27","reviewed":"2026-12-04","reviewedDigest":"d9bc917a4dff8891","pair":"iphone-cpo-la-gi"},
   {"slug":"iphone-cpo-la-gi","lang":"vi","published":"2026-11-27","updated":"2026-12-04","released":"2026-11-27","reviewed":"2026-12-04","reviewedDigest":"8364553b7fb7b022","pair":"cpo-iphone-meaning"},
   {"slug":"cac-thanh-pho-lon-viet-nam-nen-song-o-dau","lang":"vi","published":"2026-11-27","updated":"2027-01-01","released":"2026-11-27","reviewed":"2027-01-01","reviewedDigest":"2049fc43856c4f57","pair":"vietnam-cities-compared"},
-  {"slug":"vietnam-cities-compared","lang":"en","published":"2026-11-27","updated":"2027-01-01","released":"2026-11-27","reviewed":"2027-01-01","reviewedDigest":"dd7ec3113917e1d2","pair":"cac-thanh-pho-lon-viet-nam-nen-song-o-dau"},
+  {"slug":"vietnam-cities-compared","lang":"en","published":"2026-11-27","updated":"2027-01-01","released":"2026-11-27","reviewed":"2027-01-03","reviewedDigest":"8512b433c2ef4fa9","pair":"cac-thanh-pho-lon-viet-nam-nen-song-o-dau"},
   {"slug":"hp-pavilion-14-ce3xxx","lang":"en","published":"2026-11-27","updated":"2027-01-01","released":"2026-11-27","reviewed":"2027-01-01","reviewedDigest":"85f67bc2ee6cc46a","pair":"mua-laptop-hp-pavilion-14-ce3-cu-kiem-tra-cau-hinh-pin"},
   {"slug":"remote-tivi-sony","lang":"vi","published":"2026-11-27","reviewed":"2026-11-27","reviewedDigest":"267bc5c6fc87ac48","pair":"sony-tv-remote-replacement"},
   {"slug":"sony-tv-remote-replacement","lang":"en","published":"2026-11-27","reviewed":"2026-11-27","reviewedDigest":"c955a8e676153fbe","pair":"remote-tivi-sony"},
-  {"slug":"iphone-mau-cam-bi-chuyen-hong","lang":"vi","published":"2026-11-27","reviewed":"2026-11-27","reviewedDigest":"23c04d65403a915d","pair":"orange-iphone-turning-pink"},
-  {"slug":"orange-iphone-turning-pink","lang":"en","published":"2026-11-27","reviewed":"2026-11-27","reviewedDigest":"5a4f8fb26709e0ed","pair":"iphone-mau-cam-bi-chuyen-hong"},
+  {"slug":"iphone-mau-cam-bi-chuyen-hong","lang":"vi","published":"2026-11-27","updated":"2027-01-03","released":"2026-11-27","reviewed":"2027-01-03","reviewedDigest":"4a3cc5094eed4bbf","pair":"orange-iphone-turning-pink"},
+  {"slug":"orange-iphone-turning-pink","lang":"en","published":"2026-11-27","updated":"2027-01-03","released":"2026-11-27","reviewed":"2027-01-03","reviewedDigest":"492d986a09885c96","pair":"iphone-mau-cam-bi-chuyen-hong"},
   {"slug":"mua-laptop-hp-pavilion-14-ce3-cu-kiem-tra-cau-hinh-pin","lang":"vi","published":"2026-11-28","updated":"2027-01-01","released":"2026-11-28","reviewed":"2027-01-01","reviewedDigest":"bbc54f4a72305769","pair":"hp-pavilion-14-ce3xxx"},
   {"slug":"samsung-galaxy-s8-imei-on-box","lang":"en","published":"2026-11-28","updated":"2026-12-11","released":"2026-11-28","reviewed":"2026-12-11","reviewedDigest":"2868ded222c8e747","pair":"xem-imei-samsung-s8-tren-vo-hop"},
   {"slug":"son-doong-tours","lang":"en","published":"2026-11-28","updated":"2026-12-11","released":"2026-11-28","reviewed":"2026-12-11","reviewedDigest":"fff25d211082ee6f","pair":"tour-hang-son-doong-gia-dieu-kien-dat-cho"},
@@ -1292,7 +1292,7 @@
   },
   "iphone-mau-cam-bi-chuyen-hong": {
    "h1": "Vì sao iPhone màu cam có thể chuyển sang hồng, và điều đó nói gì về tình trạng máy",
-   "description": "Vì sao khung iPhone 17 Pro màu Cosmic Orange có thể ngả hồng, thử nghiệm cho thấy gì, cách lau máy an toàn và cách kiểm tra màu trước khi mua máy cũ."
+   "description": "Oxy già có thể làm iPhone 17 Pro màu cam ngả hồng. Thử nghiệm cho thấy gì, cách lau máy an toàn, và các vệt hồng quanh camera trên iPhone 18 Pro."
   },
   "iphone-price-in-vietnam-vs-abroad": {
    "h1": "Is an iPhone cheaper in Vietnam? Apple, reseller and VN/A prices, and the VAT refund",
@@ -1672,7 +1672,7 @@
   },
   "orange-iphone-turning-pink": {
    "h1": "Why an orange iPhone can turn pink, and what it means for a phone's condition",
-   "description": "Why some Cosmic Orange iPhone 17 Pro frames turn pink, what tests found, how to clean one safely and how to check the finish before you buy one used in Vietnam."
+   "description": "Hydrogen peroxide can turn a Cosmic Orange iPhone 17 Pro pink. What tests found, how to clean the phone safely, and the pink marks on the iPhone 18 Pro."
   },
   "pet-friendly-apartment-ho-chi-minh-city": {
    "h1": "Renting a pet-friendly apartment in Ho Chi Minh City on a mid-range budget",
@@ -2379,8 +2379,8 @@
    "description": "VietKite lists no kitesurfing lessons. What the Ho Chi Minh City company does sell, how to contact it, and what kite schools in Mui Ne and Phan Rang charge."
   },
   "vietnam-cities-compared": {
-   "h1": "Cities in Vietnam compared: size, climate, costs, work and housing",
-   "description": "How many cities Vietnam has (9 since September 2026), which two are largest, and how they compare on size, climate, rent, daily costs and jobs."
+   "h1": "How many cities are in Vietnam? The 9 cities compared",
+   "description": "Vietnam has 9 centrally governed cities. See the full list, the 6 key cities, the largest by population, and how they compare on weather, rent and jobs."
   },
   "vietnam-dialing-codes": {
    "h1": "Vietnam's country dialling code and area codes, with dialling examples",

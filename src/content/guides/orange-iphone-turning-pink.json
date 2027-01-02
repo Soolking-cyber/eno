@@ -1,10 +1,10 @@
 {
   "slug": "orange-iphone-turning-pink",
-  "title": "Orange iPhone turning pink: why it happens, what to check",
-  "description": "Why some Cosmic Orange iPhone 17 Pro frames turn pink, what tests found, how to clean one safely and how to check the finish before you buy one used in Vietnam.",
+  "title": "Does the orange iPhone turn pink? Yes, and here is why",
+  "description": "Hydrogen peroxide can turn a Cosmic Orange iPhone 17 Pro pink. What tests found, how to clean the phone safely, and the pink marks on the iPhone 18 Pro.",
   "h1": "Why an orange iPhone can turn pink, and what it means for a phone's condition",
   "eyebrow": "Phones and electronics",
-  "intro": "Some orange iPhones turn pink because the dyed oxide layer on the aluminium frame gets damaged. Owners began reporting this in October 2025 on the Cosmic Orange iPhone 17 Pro and 17 Pro Max, and peroxide-based cleaners get most of the blame. Apple has not explained the cases. A later test found that bleach did little but hydrogen peroxide turned the frame bright pink (CNET, March 2026). It is a cosmetic fault you should check for before you buy one used.",
+  "intro": "Yes, a Cosmic Orange iPhone 17 Pro can turn pink. In CNET's test, hydrogen peroxide turned the metal frame bright pink, while bleach did little (March 2026). Owners have reported it since October 2025, also on the 17 Pro Max, and at least one said they used no chemicals. Apple has not explained the cases. There is no orange iPhone 18 Pro, but some burgundy and black ones have pinkish marks around the cameras. Check for both before you buy one used.",
   "keyPoints": [
     "The reports involve the **Cosmic Orange iPhone 17 Pro and 17 Pro Max**. The change shows on the aluminium frame and camera plateau, not on the rear glass, according to MacRumors and 9to5Mac (October 2025).",
     "Apple's cleaning guide says **not to use products containing bleach or hydrogen peroxide** on an iPhone. Peroxide is the most cited cause, and prolonged UV exposure has also been suggested.",
@@ -32,6 +32,14 @@
         {
           "type": "p",
           "text": "The reports involve the iPhone 17 Pro and iPhone 17 Pro Max in **Cosmic Orange**. According to MacRumors (October 2025), the other, less saturated iPhone 17 Pro colours did not seem to have the same problem. The same report noted that the titanium and glass finishes of the iPhone 15 Pro and 16 Pro are not dyed, so they are less exposed to this. Apple's iPhone comparison page, as read on 26 November 2026, still lists the iPhone 17 Pro with an aluminium unibody."
+        },
+        {
+          "type": "h3",
+          "text": "Does the iPhone 18 Pro turn pink too?"
+        },
+        {
+          "type": "p",
+          "text": "Some owners report pinkish marks on it, but not on an orange phone. Apple sells the iPhone 18 Pro in [black, silver, glacier and burgundy](https://www.apple.com/iphone-18-pro/specs/), with no orange. In September 2026 owners of **burgundy and black** models posted photos of lighter, pinkish rings around the rear cameras, according to [Cult of Mac](https://www.cultofmac.com/news/iphone-18-pro-discoloration). Some said the marks were there out of the box. Silver and glacier phones did not seem affected, the cause is not confirmed, and Cult of Mac saw no evidence that the problem is widespread."
         },
         {
           "type": "h3",
@@ -330,10 +338,20 @@
       "title": "Is Orange Already Out? Pink Is In, and I Found a Way to Get Both on My iPhone 17 Pro",
       "publisher": "CNET (via Yahoo Tech)",
       "url": "https://tech.yahoo.com/phones/articles/yes-orange-iphone-17-pro-180900252.html"
+    },
+    {
+      "title": "iPhone 18 Pro: tech specs",
+      "publisher": "Apple",
+      "url": "https://www.apple.com/iphone-18-pro/specs/"
+    },
+    {
+      "title": "Some iPhone 18 Pro owners complain about discolored devices",
+      "publisher": "Cult of Mac",
+      "url": "https://www.cultofmac.com/news/iphone-18-pro-discoloration"
     }
   ],
   "related": [],
-  "lastChecked": "2026-11-26",
+  "lastChecked": "2027-01-03",
   "images": {
     "hero": {
       "id": "6f82fc321006e2bf7bf6a149f186ae58306cd981c98bbc43bd467f141378663c",

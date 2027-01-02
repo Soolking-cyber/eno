@@ -57,6 +57,9 @@ const BEING_WRITTEN = ['idea', 'writing', 'draft', 'failed']
  */
 /** @type {Set<string>} */
 export const SUPERSEDED = new Set([
+  '23c04d65403a915d', // iphone-mau-cam-bi-chuyen-hong (search titles, 2027-01-03)
+  '5a4f8fb26709e0ed', // orange-iphone-turning-pink (search titles, 2027-01-03)
+  'dd7ec3113917e1d2', // vietnam-cities-compared (search titles, 2027-01-03)
   '2b7c55744abf31f9', // 2005-hyundai-avante-for-sale (brought into 2027, 2027-01-01)
   '21138a155c0bf1a0', // 2008-toyota-camry-for-sale (brought into 2027, 2027-01-01)
   'e5d94da3eeebcb6a', // 2019-lexus-rx-350-for-sale (brought into 2027, 2027-01-01)
