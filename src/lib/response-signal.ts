@@ -412,9 +412,8 @@ function exactLabels(minutes: number, speed: ResponseSpeed): { label: Bilingual;
  * ARRIVED, and quoting it to a buyer who is deciding whether to write at all answers a question
  * they did not ask with a number that excludes them.
  *
- * seller-metrics.ts reached the same conclusion by a different route and SUPPRESSES the label
- * entirely below RESPONSE_DAY_FLOOR ("Show nothing, never a fake"). This module states the fact
- * instead, because suppression makes a measured 33% seller look identical to a brand-new shop —
+ * seller-metrics.ts says the same words below RESPONSE_DAY_FLOOR since 2027-01-02 (it showed nothing
+ * before). Both state the fact, because suppression makes a measured 33% seller look identical to a brand-new shop —
  * which is the one comparison a buyer most needs to be able to make, and the entire premise of
  * this feature is that a buyer who gets no reply leaves rather than trying again.
  *

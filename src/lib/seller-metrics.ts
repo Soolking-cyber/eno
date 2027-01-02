@@ -35,8 +35,8 @@ export const RESPONSE_MIN_CONVOS = 5
  *  within a day" without one. ⚠️ src/lib/response-signal.ts mirrors this number by READING this line
  *  (response-signal.test.ts) — keep it a plain `const NAME = <number>`. */
 const RESPONSE_FAST_RATE = 80
-/** Below this replied-within-24h rate NO label shows — "Responds within a day" would
- *  be a false claim about a seller who mostly doesn't. Show nothing, never a fake. */
+/** Below this replied-within-24h rate the label says what was measured: most buyers had no reply within a day (owner, 2027-01-02;
+ *  it used to show nothing, and two schools with 17 of a month's 19 job chats looked like any other). Never that no reply comes. */
 const RESPONSE_DAY_FLOOR = 50
 // HONESTY GATE — flipped true 2026-07-23: recomputeResponseRates() (response-rate.ts,
 // nightly via the daily-reminders cron, backfilled first) now measures the real
@@ -52,14 +52,14 @@ export const RESPONSE_METRIC_IS_REAL: boolean = true
 
 /**
  * `key` names the CLAIM, one per label: 'fast' (rate ≥ RESPONSE_FAST_RATE AND a sub-hour median),
- * 'usuallyDay' (rate ≥ RESPONSE_FAST_RATE without it), 'day' (rate ≥ RESPONSE_DAY_FLOOR). ⚠️ Every
+ * 'usuallyDay' (rate ≥ RESPONSE_FAST_RATE without it), 'day' (rate ≥ RESPONSE_DAY_FLOOR), 'seldom' (below it). ⚠️ Every
  * consumer today reads only its truthiness — seller-card.tsx, pdp-shop-link.tsx, trust-meta.tsx and
- * /api/sellers/[id] (which ships `{ en, vi }` and never the key) — so a new key changes no rendering;
+ * /api/sellers/[id] (which ships `{ en, vi }` and never the key) — so every label looks alike: plain grey words, never praise;
  * it exists so a consumer that ever maps keys to text or style cannot give two different claims one
  * look.
  */
 export type ResponseBucket = {
-  key: 'fast' | 'usuallyDay' | 'day' | null
+  key: 'fast' | 'usuallyDay' | 'day' | 'seldom' | null
   en: string
   vi: string
 }
@@ -86,7 +86,9 @@ export function responseBucket(seller: ResponseSellerInput, convoCount: number):
   // No current track record → suppress even if once measured (the 90d window slid).
   if (convoCount < RESPONSE_MIN_CONVOS) return SUPPRESS
 
-  const rate = seller.responseRate ?? 0
+  // No number is no measurement, never a bad one.
+  const rate = seller.responseRate
+  if (rate == null) return SUPPRESS
   const time = (seller.responseTime ?? '').toLowerCase()
   // "<1h" signalled by a high replied-within-24h rate AND a sub-hour median gap —
   // either alone can mislead (a seller who answers 1 of 10 threads instantly has a
@@ -108,7 +110,8 @@ export function responseBucket(seller: ResponseSellerInput, convoCount: number):
   if (rate >= RESPONSE_DAY_FLOOR) {
     return { key: 'day', en: 'Responds within a day', vi: 'Phản hồi trong ngày' }
   }
-  return SUPPRESS
+  // The words of src/lib/response-signal.ts, for the same seller.
+  return { key: 'seldom', en: 'Often no reply within a day', vi: 'Thường không phản hồi trong ngày' }
 }
 
 /** Client-safe metrics bundle for SellerCard / storefront / PDP seller block. */

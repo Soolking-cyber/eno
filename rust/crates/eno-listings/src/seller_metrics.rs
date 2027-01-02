@@ -104,7 +104,10 @@ pub fn response_bucket(
     if !RESPONSE_METRIC_IS_REAL || !has_receipt || convos < RESPONSE_MIN_CONVOS {
         return nothing;
     }
-    let rate = rate.unwrap_or(0);
+    // No number is no measurement, never a bad one.
+    let Some(rate) = rate else {
+        return nothing;
+    };
     let time = to_lower_case(time.unwrap_or_default());
     // "min" also holds "minute".
     let sub_hour = time.contains("hour") || time.contains("min");
@@ -119,7 +122,11 @@ pub fn response_bucket(
     } else if rate >= RESPONSE_DAY_FLOOR {
         label(Some("day"), "Responds within a day", "Phản hồi trong ngày")
     } else {
-        nothing
+        label(
+            Some("seldom"),
+            "Often no reply within a day",
+            "Thường không phản hồi trong ngày",
+        )
     }
 }
 
