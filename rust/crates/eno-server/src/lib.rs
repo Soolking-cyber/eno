@@ -13,6 +13,7 @@ mod own_reads;
 mod partner_reads;
 mod partner_writes;
 mod public_reads;
+mod sandbox;
 mod seller_identity;
 mod serve;
 mod sign_in;
@@ -47,6 +48,7 @@ pub use health::probe;
 pub use own_reads::{OwnReads, own_reads};
 pub use partner_reads::{PartnerReads, partner_reads};
 pub use partner_writes::{PartnerWrites, partner_writes};
+pub use sandbox::{Sandbox, sandbox};
 pub use seller_identity::{SellerIdentity, seller_identity};
 pub use serve::{DRAIN_LIMIT, Stopped, listen_addr, serve};
 pub use sign_in::{SignInHelpers, sign_in_helpers};
@@ -147,6 +149,7 @@ pub struct Pilot {
     sessions: Option<SignInSessions>,
     seller_identity: Option<SellerIdentity>,
     account: Option<AccountSteps>,
+    sandbox: Option<Sandbox>,
 }
 
 /// `PHOTON_URL` and `GOOGLE_MAPS_API_KEY` must be what the Next container has; it runs without either, and so does this.
@@ -178,13 +181,14 @@ pub fn pilot(var: impl Fn(&str) -> Option<String>) -> Result<Pilot, String> {
         sessions: sign_in_sessions::or_none(&var),
         seller_identity: seller_identity::or_none(&var),
         account: account_steps::or_none(&var),
+        sandbox: sandbox::or_none(&var),
     })
 }
 
 /// Pages and documents that are files of their own in Next: no database and no outside service.
 fn documents_of_next() -> Router {
     use eno_account::routes::native_promo_slides;
-    use eno_agents::routes::{md_auth, md_pricing, webmcp_js};
+    use eno_agents::routes::{md_auth, md_llms, md_pricing, md_static, webmcp_js};
     use eno_pages::routes::{ads_txt, app, app_ads_txt, openapi_json, robots_txt, schemamap_xml};
     use eno_partner::routes::{v1_openapi_json, v1_sandbox_openapi_json};
 
@@ -200,6 +204,8 @@ fn documents_of_next() -> Router {
         .merge(md_auth::routes())
         .merge(md_pricing::routes())
         .merge(webmcp_js::routes())
+        .merge(md_static::routes())
+        .merge(md_llms::section_routes())
         .merge(native_promo_slides::routes())
 }
 
@@ -223,6 +229,11 @@ pub fn app(rules: Guard, pilot: Pilot, db: Option<Db>) -> Result<Router, String>
         match pilot.partner.map(|partner| partner.routes(db)) {
             Some(Ok(partner)) => ported = ported.merge(partner),
             Some(Err(error)) => tracing::error!(%error, "the reads of partners are not mounted"),
+            None => {}
+        }
+        match pilot.sandbox.map(|sandbox| sandbox.routes(db)) {
+            Some(Ok(sandbox)) => ported = ported.merge(sandbox),
+            Some(Err(error)) => tracing::error!(%error, "the sandbox is not mounted"),
             None => {}
         }
         if let Some(uploads) = pilot.uploads {

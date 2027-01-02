@@ -172,7 +172,17 @@ const WITHOUT_BASIS: &str = r#"SELECT id, author, rating, text, "createdAt", "co
 const PLAIN: &str = r#"SELECT id, author, rating, text, "createdAt" FROM "Review" WHERE "sellerId" = $1
  ORDER BY "createdAt" DESC, id DESC LIMIT $2"#;
 
-async fn review_rows(db: &Db, seller_id: &str, scan: i64) -> Result<Vec<ReviewRow>, DbError> {
+/// As [`WITH_BASIS`], for the service's login, which reads no review itself (`scripts/rust-login-small-reads.sql`): instead of the chat and the account
+/// only that there is one.
+const SHOWN: &str = r#"SELECT id, author, rating, text, "createdAt", CASE WHEN verified THEN 'yes' END AS "conversationId", basis
+ FROM public.shown_reviews_of($1, $2) ORDER BY "createdAt" DESC, id DESC"#;
+
+async fn review_rows(
+    db: &Db,
+    widest: &'static str,
+    seller_id: &str,
+    scan: i64,
+) -> Result<Vec<ReviewRow>, DbError> {
     let read = |sql: &'static str| async move {
         sqlx::query_as::<_, ReviewRow>(sql)
             .bind(seller_id)
@@ -181,7 +191,7 @@ async fn review_rows(db: &Db, seller_id: &str, scan: i64) -> Result<Vec<ReviewRo
             .await
             .map_err(DbError::from)
     };
-    match read(WITH_BASIS).await {
+    match read(widest).await {
         Ok(rows) => Ok(rows),
         // After any other failure the columns without `basis` would call a confirmed rental a verified purchase: no badge at all.
         Err(error) if !is_missing_relation(&error) => read(PLAIN).await,
@@ -203,8 +213,7 @@ pub async fn top_seller_reviews(
     take: usize,
     known: Option<(i32, f64)>,
 ) -> Result<TopSellerReviews, DbError> {
-    let scan = REVIEW_SCAN.max(take.saturating_mul(REVIEW_SCAN_PER_SHOWN));
-    let scan = i64::try_from(scan).unwrap_or(i64::MAX);
+    let scan = scan_of(take);
     let totals = async {
         if known.is_some() {
             return Ok(None);
@@ -217,8 +226,47 @@ pub async fn top_seller_reviews(
         .await
         .map_err(DbError::from)
     };
-    let (totals, rows) = tokio::join!(totals, review_rows(db, seller_id, scan));
+    let (totals, rows) = tokio::join!(totals, review_rows(db, WITH_BASIS, seller_id, scan));
     let (totals, rows) = (totals?, rows?);
+    let stored = known.or(totals);
+    let total = stored.map_or_else(
+        || i64::try_from(rows.len()).unwrap_or(i64::MAX),
+        |(total, _)| i64::from(total),
+    );
+    let avg = stored.map_or(0.0, |(_, avg)| avg);
+    Ok(TopSellerReviews {
+        reviews: previews(gates, rows, take),
+        total,
+        avg,
+    })
+}
+
+/// [`top_seller_reviews`] for the service's login. `known`: the stored count and average, which the caller has.
+///
+/// # Errors
+/// [`DbError`].
+pub async fn shown_seller_reviews(
+    db: &Db,
+    gates: &Gates,
+    seller_id: &str,
+    take: usize,
+    known: (i32, f64),
+) -> Result<TopSellerReviews, DbError> {
+    let rows = review_rows(db, SHOWN, seller_id, scan_of(take)).await?;
+    Ok(TopSellerReviews {
+        reviews: previews(gates, rows, take),
+        total: i64::from(known.0),
+        avg: known.1,
+    })
+}
+
+fn scan_of(take: usize) -> i64 {
+    let scan = REVIEW_SCAN.max(take.saturating_mul(REVIEW_SCAN_PER_SHOWN));
+    i64::try_from(scan).unwrap_or(i64::MAX)
+}
+
+/// The `take` first, the verified ones before the others.
+fn previews(gates: &Gates, rows: Vec<ReviewRow>, take: usize) -> Vec<SellerReviewPreview> {
     let with_ids = gates.on(Gate::UgcSafety);
     let some_text = |v: &Option<String>| v.as_deref().is_some_and(|v| !v.is_empty());
     let mut reviews: Vec<SellerReviewPreview> = rows
@@ -242,18 +290,8 @@ pub async fn top_seller_reviews(
         .collect();
     // Stable: the rows came newest first.
     reviews.sort_by_key(|r| !r.verified);
-    let stored = known.or(totals);
-    let total = stored.map_or_else(
-        || i64::try_from(reviews.len()).unwrap_or(i64::MAX),
-        |(total, _)| i64::from(total),
-    );
-    let avg = stored.map_or(0.0, |(_, avg)| avg);
     reviews.truncate(take);
-    Ok(TopSellerReviews {
-        reviews,
-        total,
-        avg,
-    })
+    reviews
 }
 
 fn basis_word(basis: ReviewBasis) -> &'static str {

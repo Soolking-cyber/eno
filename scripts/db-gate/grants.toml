@@ -238,6 +238,11 @@ functions = [
   "new_goods_digest()",
   # secondhand-showcase (scripts/rust-login-timers-3.sql): hides what is too much on the shelf of eSIMs or rental cars, never below its size.
   "shelf_extra_hidden(text, text, timestamp without time zone)",
+  # A shop's page for the apps, and "Skip for now" (scripts/rust-login-small-reads.sql). Of the legal identity of a shop only whether it is verified, of
+  # a review only that it hangs on a chat or an account.
+  "shop_page_facts(text)",
+  "shown_reviews_of(text, bigint)",
+  "own_review_skip(uuid, uuid)",
 ]
 
 # Functions every role can call because PUBLIC may. `--check` stops at any that is not named here.

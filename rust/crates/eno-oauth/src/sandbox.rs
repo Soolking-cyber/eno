@@ -32,6 +32,9 @@ const JOB_DONE_AFTER_MS: i64 = 5_000;
 const JOB_TTL_MS: i64 = 3_600_000;
 /// How far a job may seem to come from the future: the clocks of two servers differ.
 const JOB_EARLY_MS: i64 = 5_000;
+/// The signing key itself, derived from the site's secret by `infra/vn-node/rs/eno-rs-keys.py`, for a server that holds no secret of the
+/// site: 64 hexadecimal digits.
+pub const SANDBOX_KEY: &str = "ENO_RS_SANDBOX_KEY";
 
 /// Signs test keys and jobs. Made once at start.
 #[derive(Clone)]
@@ -95,12 +98,28 @@ impl Signer {
         Hkdf::<Sha256>::new(Some(b"eno-sandbox-v1"), secret.as_bytes())
             .expand(b"partner-api-sandbox", &mut key)
             .ok()?;
-        Hmac::new_from_slice(&key).ok().map(Self)
+        Self::keyed(&key)
     }
 
-    /// From `SUPABASE_SECRET_KEY`, or `CRON_SECRET` when that is missing or empty. `None` without either: the sandbox is then unavailable.
+    fn keyed(key: &[u8]) -> Option<Self> {
+        Hmac::new_from_slice(key).ok().map(Self)
+    }
+
+    /// From [`SANDBOX_KEY`] where it is set, and then from nothing else. Otherwise from `SUPABASE_SECRET_KEY`, or `CRON_SECRET` when that
+    /// is missing or empty, as the TypeScript. `None` without any of them: the sandbox is then unavailable.
     #[must_use]
     pub fn from_config(config: &Config) -> Option<Self> {
+        if let Some(derived) = config.get(SANDBOX_KEY) {
+            let digits = derived.len() == 64 && derived.bytes().all(|b| b.is_ascii_hexdigit());
+            let half = |at: usize| u128::from_str_radix(derived.get(at..at + 32)?, 16).ok();
+            let key = [half(0), half(32)];
+            let [Some(high), Some(low)] = key else {
+                return None;
+            };
+            return digits
+                .then(|| [high.to_be_bytes(), low.to_be_bytes()].concat())
+                .and_then(|key| Self::keyed(&key));
+        }
         let mut secrets = ["SUPABASE_SECRET_KEY", "CRON_SECRET"].into_iter();
         secrets.find_map(|name| Self::new(config.get(name)?))
     }
@@ -482,6 +501,34 @@ pub(crate) mod tests {
         ])));
         assert!(signer(&[("SUPABASE_SECRET_KEY", ""), ("CRON_SECRET", "")]).is_none());
         assert!(signer(&[]).is_none());
+    }
+
+    /// The derived key that the server script writes is the one the TypeScript signs with: the SHA-256 is that of what `crypto.hkdfSync`
+    /// gave for [`SECRET`]. A server with it needs no secret of the site, and prefers it to one.
+    #[test]
+    fn a_derived_key_is_the_signer_of_the_secret() {
+        let mut key = [0; 32];
+        Hkdf::<Sha256>::new(Some(b"eno-sandbox-v1"), SECRET.as_bytes())
+            .expand(b"partner-api-sandbox", &mut key)
+            .unwrap();
+        let key = hex(&key);
+        assert_eq!(
+            sha256(&key),
+            "b7fba93a6b5db8a7b32ab930f8d9cd87072740111dde2d8df4522169017e408b"
+        );
+        let signer = |values: &[(&str, &str)]| {
+            let values = values.iter().map(|&(k, v)| (k.to_owned(), v.to_owned()));
+            Signer::from_config(&Config::new(values))
+        };
+        let minted = Signer::new(SECRET).unwrap().mint_key(T0).key;
+        let derived = signer(&[(SANDBOX_KEY, &key), ("SUPABASE_SECRET_KEY", "other")]);
+        assert!(verify_key(derived.as_ref(), &minted, T0).is_ok());
+        for wrong in ["short", &key[1..], &format!("+{}", &key[1..])] {
+            assert!(
+                signer(&[(SANDBOX_KEY, wrong), ("SUPABASE_SECRET_KEY", SECRET)]).is_none(),
+                "{wrong}"
+            );
+        }
     }
 
     /// The hashes are those of `JSON.stringify(SANDBOX_CATEGORIES)` and `JSON.stringify(SANDBOX_LISTINGS)`.

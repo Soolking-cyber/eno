@@ -44,10 +44,12 @@ use tokio::sync::watch;
 use tokio::time::Instant;
 use url::Url;
 
+use crate::converse::Counts;
 use crate::types::PageCard;
 pub use crate::types::PageState;
 
 mod live;
+mod view_counts;
 
 /// The read's whole budget.
 const PAGE_BUDGET_MS: u64 = 800;
@@ -121,6 +123,10 @@ pub trait PageSource: Send + Sync + 'static {
     ) -> BoxFuture<'_, Result<Option<(SerializedListingCard, RowExtra)>, String>>;
     /// The rows of these ids on this edition, teachers in.
     fn rows(&self, ids: Vec<String>) -> BoxFuture<'_, Result<HashMap<String, RowExtra>, String>>;
+    /// The facet counts of a feed request, and with `prices` its histogram. For [`PageReader::view_counts`].
+    fn counts(&self, _params: Query, _prices: bool) -> BoxFuture<'_, Result<Counts, String>> {
+        Box::pin(async { Err("this source counts nothing".to_owned()) })
+    }
 }
 
 /// None until the read has ended; then what it found, None for a failed one.
@@ -136,6 +142,7 @@ struct Entry {
 struct Inner {
     source: Arc<dyn PageSource>,
     cache: Mutex<IndexMap<String, Entry>>,
+    counts: Mutex<view_counts::Cache>,
     serial: AtomicU64,
 }
 
@@ -247,6 +254,7 @@ impl PageReader {
         Self(Arc::new(Inner {
             source,
             cache: Mutex::default(),
+            counts: Mutex::default(),
             serial: AtomicU64::new(0),
         }))
     }

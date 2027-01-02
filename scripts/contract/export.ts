@@ -361,6 +361,23 @@ async function agentsMd() {
   return { body: body.replace(list, () => '{TOOLS}').replaceAll(SITE_ORIGIN, '{SITE_ORIGIN}') }
 }
 
+/** The words of /md/privacy, /md/terms and /md/not-found, and the pages that have a .md twin (rust/crates/eno-agents). */
+async function mdPages() {
+  const { SITE_ORIGIN } = await import('../../src/app/md/markdown-response')
+  const open = (s: string) => s.replaceAll(SITE_ORIGIN, '{SITE_ORIGIN}')
+  const text = async (route: Promise<{ GET: () => Response | Promise<Response> }>) => (await (await route).GET()).text()
+  const terms = await text(import('../../src/app/md/terms/route'))
+  const line = terms.split('\n').find((l) => l.startsWith('Version in force: '))
+  if (!line) throw new Error('md-pages.json: /md/terms has no version line any more')
+  return {
+    note: 'The words of /md/privacy, /md/terms and /md/not-found, and the pages that have a .md twin (rust/crates/eno-agents).',
+    privacy: open(await text(import('../../src/app/md/privacy/route'))),
+    terms: open(terms.replace(line, () => '{VERSION_LINE}')),
+    notFound: open(await text(import('../../src/app/md/not-found/route'))),
+    twinRoots: ((nextConfig as unknown as { env: { ENO_TWIN_ROOTS: string } }).env.ENO_TWIN_ROOTS).split(',').filter(Boolean),
+  }
+}
+
 /** The fixed parts of /webmcp.js: the script around the read tools' lines, the two write tools' lines, the short descriptions and the answers. */
 async function webmcp() {
   const { buildWebmcpScript, SITE_TEXT_ONLY_TOOLS, WEBMCP_DESCRIPTIONS, WEBMCP_OUTPUTS } = await import('@/lib/webmcp-script')
@@ -369,6 +386,35 @@ async function webmcp() {
   const at = empty.indexOf(mark)
   const end = empty.indexOf('\n', empty.lastIndexOf(mark) + 1)
   return { head: empty.slice(0, at), writes: empty.slice(at + 1, end), tail: empty.slice(end), descriptions: WEBMCP_DESCRIPTIONS, outputs: WEBMCP_OUTPUTS, siteTextOnly: [...SITE_TEXT_ONLY_TOOLS] }
+}
+
+async function conciergeUnderstand() {
+  const u = await import('../../src/lib/concierge/understand')
+  const { WORDS } = await import('../../src/lib/concierge/converse-words')
+  return {
+    enNumber: Object.entries(u.EN_NUMBER), viNumber: Object.entries(u.VI_NUMBER), clues: u.CLUES, jobAisles: u.JOB_AISLES, notAClue: u.NOT_A_CLUE,
+    rent: u.RENT, buy: u.BUY, cheap: u.CHEAP, newest: u.NEWEST, dearest: u.DEAREST, free: u.FREE, asking: list(u.ASKING),
+    askingAtEnds: list(u.ASKING_AT_ENDS), alsoVietnamese: list(u.ALSO_VIETNAMESE), cityNames: u.CITY_NAMES, namedAisles: u.NAMED_AISLES,
+    rented: u.RENTED, meant: WORDS,
+  }
+}
+
+/** The shelves' names that a language folder's own files hold, for a shelf without a row in the table (ui-dict.server.ts). */
+async function conciergeNames() {
+  const { NAMED_AISLES } = await import('../../src/lib/concierge/understand')
+  const { folderCopy } = await import('../../src/lib/i18n/article-text')
+  const { LIVE_FOLDERS } = await import('../../src/lib/lang-pinned')
+  const { TAXONOMY } = await import('../../src/lib/taxonomy')
+  const shelves = NAMED_AISLES.map(([category, sub]) => { const c = TAXONOMY.find((x) => x.slug === category); return sub ? c?.subcategories.find((x) => x.slug === sub)?.name : c?.name })
+  const out: Record<string, Record<string, string>> = {}
+  for (const lang of LIVE_FOLDERS) { const copy = await folderCopy(lang); out[lang] = Object.fromEntries(shelves.flatMap((en) => (en && Object.hasOwn(copy, en) ? [[en, copy[en]]] : []))) }
+  return out
+}
+
+/** The tools /api/webmcp/used counts. */
+async function webmcpUsed() {
+  const { WEBMCP_TOOL_NAMES } = await import('../../src/lib/webmcp-script')
+  return [...WEBMCP_TOOL_NAMES]
 }
 
 async function electronicsSpecs() {
@@ -408,6 +454,9 @@ const files: Record<string, unknown> = {
   'geo.json': await geoData(),
   'geo-cases.json': await geoCases(),
   'concierge-lexicon.json': await conciergeLexicon(),
+  'concierge-understand.json': await conciergeUnderstand(),
+  'concierge-names.json': await conciergeNames(),
+  'webmcp-used.json': await webmcpUsed(),
   'copy-rules.json': await copyRules(),
   'classroom-persona.json': await classroomPersona(),
   'partner-stores.json': (await import('../../src/lib/partner-stores')).PARTNER_STORES,
@@ -419,6 +468,7 @@ const files: Record<string, unknown> = {
   'coffee-rows.json': Object.entries((await import('../../src/lib/coffee-sync')).COFFEE_ROWS),
   'a2a-card.json': await a2aCard(),
   'agents-md.json': await agentsMd(),
+  'md-pages.json': await mdPages(),
   'odp.json': await odpContract(),
   // tools/list of /api/ucp/mcp.
   'ucp-mcp-tools.json': (await import('../../src/lib/ucp/mcp')).ucpMcpDescriptors(),
@@ -462,10 +512,16 @@ const LISTED = new Set(['guides.json', 'teach-guides.json', 'marketplace-guides.
 /** What a partner's listing passes before it is stored: words, photos, models, translation, the search index. */
 const PARTNER_WRITES = ['ad-banned.json', 'brand-icons.json', 'compliance-texts.json', 'delete-hold-copy.json', 'electronics-specs.json', 'enforcement-notices.json', 'feed.json', 'i18n.json', 'job-listing.json', 'language-names.json', 'listing-photo.json', 'listings-districts.json', 'moderation-prompt.json', 'mt-job.json', 'mt-words.json', 'partner-shops.json', 'partner-stores.json', 'price-rules.json', 'publish-refusals.json', 'publish-words.json', 'retired-imports.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json', 'vertex-search.json', 'watermark.json']
 const READS: Record<string, string[]> = {
+  'categories': ['feed.json', 'small-lists.json', 'taxonomy.json'], 'businesses-top': ['i18n.json', 'small-lists.json', 'taxonomy.json'], 'sellers-id': ['i18n.json', 'small-lists.json', 'taxonomy.json'], 'availability-skip': [], 'webmcp-used': ['webmcp-used.json'],
+  'brand-logo-by-slug': ['brand-icons.json'],
+  'agent-search': ['district-words.json', 'feed.json', 'i18n.json', 'listings-districts.json', 'mcp-search.json', 'model-lineage.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'guides.json'],
+  'search-understand': ['concierge-names.json', 'concierge-understand.json', 'ui-strings.json', 'district-words.json', 'electronics-specs.json', 'feed.json', 'geo.json', 'geo-places.json', 'i18n.json', 'listings-districts.json', 'model-lineage.json', 'picker-provinces.json', 'rever-buildings.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json', 'teacher-places.json'],
+  'webmcp': ['chat-lines.json', 'content-lists.json', 'copy-rules.json', 'electronics-specs.json', 'feed.json', 'i18n.json', 'mcp-messaging-tools.json', 'mcp-shop-tools.json', 'partner-shops.json', 'publish-words.json', 'seats-and-shelves.json', 'severe-abuse-words.json', 'small-lists.json', 'taxonomy.json', 'vi-restore.json'],
   'canary': [], 'health': [], 'fx': [], 'translate': ['i18n.json'],
   'geo': GEO, 'geo-boundaries': GEO, 'geo-boundary': GEO, 'geo-ward-areas': GEO, 'geocode-search': GEO, 'geocode-suggest': GEO, 'reverse-geocode': GEO,
   'ads': ['documents.json'], 'schemamap': ['documents.json'], 'openapi': ['openapi.json', 'documents.json'], 'app-link': ['app-page.json'],
-  'auth-md': ['auth-md.json'], 'pricing-md': ['pricing-md.json'], 'promo-slides': ['promo-slides.json'], 'robots': ['robots-txt.json'],
+  'auth-md': ['auth-md.json'], 'pricing-md': ['pricing-md.json'], 'md-legal': ['md-pages.json'], 'md-twin': ['md-pages.json'],
+  'agents-md': ['agents-md.json'], 'index-md': ['llms-txt.json', 'geo.json', 'picker-provinces.json', 'guides.json', 'teach-guides.json', 'taxonomy.json', 'tools-content.json', 'tools-registry.json'], 'llms-full': ['llms-txt.json', 'geo.json', 'picker-provinces.json', 'guides.json', 'teach-guides.json', 'taxonomy.json', 'tools-content.json', 'tools-registry.json'], 'llms-sections': ['llms-txt.json', 'geo.json', 'picker-provinces.json', 'guides.json', 'teach-guides.json', 'taxonomy.json', 'tools-content.json', 'tools-registry.json'], 'md-home': ['llms-txt.json', 'geo.json', 'picker-provinces.json', 'guides.json', 'teach-guides.json', 'taxonomy.json', 'tools-content.json', 'tools-registry.json', 'listings-districts.json', 'feed.json', 'i18n.json', 'district-words.json', 'electronics-specs.json', 'geo-places.json', 'model-lineage.json', 'rever-buildings.json', 'search-synonyms.json', 'seats-and-shelves.json', 'small-lists.json', 'teacher-places.json'], 'promo-slides': ['promo-slides.json'], 'robots': ['robots-txt.json'],
   // Launch wave L1.
   'listing-documents': ['product-feed.json', 'taxonomy.json'],
   'native-widget': ['i18n.json'],
@@ -478,7 +534,7 @@ const READS: Record<string, string[]> = {
   'well-known-cards': ['a2a-card.json', 'mcp-ad-tools.json', 'mcp-docs-tools.json', 'mcp-messaging-tools.json', 'mcp-search.json', 'mcp-shop-tools.json'],
   'well-known-ucp': [], 'webmcp-js': ['mcp-search.json', 'webmcp.json'],
   // Public reads that follow the launch waves.
-  'v1-status': [], 'v1-root': [], 'auth-providers': [],
+  'v1-status': [], 'v1-root': [], 'v1-root-refusals': [], 'v1-sandbox': ['sandbox.json', 'geo.json', 'i18n.json', 'small-lists.json', 'taxonomy.json'], 'auth-providers': [],
   'category-rails': ['feed.json', 'i18n.json', 'seats-and-shelves.json', 'small-lists.json', 'taxonomy.json'],
   'home-cards': ['i18n.json', 'small-lists.json', 'taxonomy.json'],
   'recommendations': ['feed.json', 'i18n.json', 'small-lists.json', 'taxonomy.json'],
@@ -575,8 +631,8 @@ for (const [name, value] of Object.entries(files)) {
   }
   const text = `${layout(value)}\n`
   if (JSON.stringify(JSON.parse(text)) !== JSON.stringify(value)) throw new Error(`${name}: the layout changed the data`)
-  // Every mail shows the company's own address, and so does the interface: that one address, in those two files.
-  const checked = name === 'email-sender.json' ? text.replace('"email": "support@eno.vn"', '') : name === 'ui-strings.json' ? text.replace(/\bsupport@eno\.vn\b/g, '') : text
+  // Every mail shows the company's own address, and so do the interface and the Markdown of the legal pages: that one address, in those three files.
+  const checked = name === 'email-sender.json' ? text.replace('"email": "support@eno.vn"', '') : name === 'ui-strings.json' || name === 'md-pages.json' ? text.replace(/\bsupport@eno\.vn\b/g, '') : text
   refuseSecrets(name, checked)
   const path = `${dir}/${name}`
   if (!check) { writeFileSync(path, text); console.log(`wrote ${relative(ROOT, path)} (${text.length} bytes)`); continue }

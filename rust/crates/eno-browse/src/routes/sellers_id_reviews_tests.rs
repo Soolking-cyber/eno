@@ -8,6 +8,9 @@ use axum::{
     body::{Body, to_bytes},
     http::{Method, header},
 };
+use eno_base::business_verification::{
+    SellerIdentity, VerificationFacts, is_business_verified, seller_identity_hash,
+};
 use eno_bridge::Bridge;
 use eno_core::cx::Config;
 use eno_db::{DbConfig, RoleCheck};
@@ -343,6 +346,8 @@ async fn answers_and_rows_as_typescript() {
     );
     let auth = auth_server().await;
     let mut owner = PgConnection::connect(&url).await.unwrap();
+    let functions = include_str!("../../../../../scripts/rust-login-small-reads.sql");
+    run(&mut owner, functions.to_owned()).await;
     let mut failed = Vec::new();
     let mut cases = 0;
     for line in ROUTES.iter().flat_map(|part| part.lines()) {
@@ -432,4 +437,154 @@ async fn answers_and_rows_as_typescript() {
         failed.len(),
         failed[..failed.len().min(8)].join("\n")
     );
+}
+
+/// `shop_is_verified()` of `scripts/rust-login-small-reads.sql` says what `isBusinessVerified()` said in the recording of eno-base, with every time moved
+/// from the clock of the recording to this one.
+#[tokio::test]
+#[ignore = "needs a throwaway database"]
+async fn the_database_gives_the_badge_as_typescript() {
+    let url = std::env::var("AREA_SELLERS_1_DB").unwrap();
+    assert!(
+        url.contains("@127.0.0.1:5571/eno_gate_u_"),
+        "not the throwaway database"
+    );
+    let mut owner = PgConnection::connect(&url).await.unwrap();
+    let functions = include_str!("../../../../../scripts/rust-login-small-reads.sql");
+    run(&mut owner, functions.to_owned()).await;
+    let mut lines =
+        include_str!("../../../eno-base/tests/fixtures/shared-lib-7-badge.jsonl").lines();
+    let then: i64 = lines.next().unwrap().parse().unwrap();
+    // Rolled back at the end.
+    run(&mut owner, "BEGIN".to_owned()).await;
+    let (mut yes, mut no, mut near) = (0, 0, 0);
+    for line in lines {
+        let case: Value = js_compat::json::parse(line).unwrap();
+        let facts = &case[0];
+        let now = DbTime::now().millis();
+        let text = |name: &str| facts[name].as_str().map(str::to_owned);
+        let time = |name: &str| {
+            let at = js_compat::date::parse(facts[name].as_str()?).unwrap() as i64;
+            Some(at - then)
+        };
+        let (checked, until) = (time("taxCheckedAt"), time("verifiedUntil"));
+        // Too near an edge for two clocks.
+        if checked.is_some_and(|at| (at + 180 * 86_400_000).abs() < 60_000)
+            || until.is_some_and(|at| at.abs() < 60_000)
+        {
+            near += 1;
+            continue;
+        }
+        let moved = |at: Option<i64>| at.and_then(|at| DbTime::from_millis(now + at));
+        let id: String = sqlx::query_scalar(
+            r#"INSERT INTO "Seller"(id, name, "legalName", "legalAddress", "idNumber", "taxCode", "taxCheckedAt", "taxRegisteredName", "taxActive",
+                 "verifiedIdentityHash", "verifiedUntil") VALUES (gen_random_uuid()::text, $1, $2, $3, $4, $5, $6, $7, $8, $9, $10) RETURNING id"#,
+        )
+        .bind(text("name").unwrap())
+        .bind(text("legalName"))
+        .bind(text("legalAddress"))
+        .bind(text("idNumber"))
+        .bind(text("taxCode"))
+        .bind(moved(checked))
+        .bind(text("taxRegisteredName"))
+        .bind(facts["taxActive"].as_bool())
+        .bind(text("verifiedIdentityHash"))
+        .bind(moved(until))
+        .fetch_one(&mut owner)
+        .await
+        .unwrap();
+        let got: bool = sqlx::query_scalar("SELECT public.shop_is_verified($1)")
+            .bind(id)
+            .fetch_one(&mut owner)
+            .await
+            .unwrap();
+        let want = case[3].as_bool().unwrap();
+        assert_eq!(got, want, "{line}");
+        *(if want { &mut yes } else { &mut no }) += 1;
+    }
+    println!("{yes} with the badge, {no} without, {near} on an edge");
+    assert!(yes >= 8 && no > 80 && near < 40, "{yes} {no} {near}");
+
+    // Names of every kind against each other, as eno-base judges them.
+    let names = [
+        "Công ty TNHH Đông Á",
+        "CONG TY TNHH DONG A",
+        " công\u{a0}ty\u{3000}tnhh\tđông  á ",
+        "ĐÔNG Á",
+        "dong a",
+        "ΑΣ ΑΣΣ Εταιρεία",
+        "ας ασς εταιρεια",
+        "İSTANBUL Ticaret",
+        "istanbul ticaret",
+        "🏠🏠🏠🏠",
+        "🏠🏠🏠🏠 Nhà",
+        "🏠🏠🏠",
+        "🏠🏠🏠 x",
+        "1234567",
+        "1234567 8",
+        "12345678",
+        "12345678 9",
+        "e\u{301}te\u{301} Straße",
+        "\u{feff}",
+        "\u{301}",
+        "ﬁrma Ǆ Ⅷ Ａｂ",
+        "firma dž viii ab",
+    ];
+    let now = DbTime::now();
+    let day = |days: i64| DbTime::from_millis(now.millis() + days * 86_400_000);
+    let mut badges = 0;
+    run(
+        &mut owner,
+        r#"INSERT INTO "Seller"(id, name) VALUES ('s-names', 'x')"#.to_owned(),
+    )
+    .await;
+    for name in names {
+        for registered in names {
+            for legal in [None, Some(""), Some(registered)] {
+                let mut facts = VerificationFacts {
+                    identity: SellerIdentity {
+                        name: name.to_owned(),
+                        legal_name: legal.map(str::to_owned),
+                        legal_address: Some(registered.to_owned()),
+                        id_number: Some("079 ٣ 123".to_owned()),
+                        tax_code: Some("0300588569-001 x".to_owned()),
+                    },
+                    tax_checked_at: day(-1),
+                    tax_registered_name: Some(registered.to_owned()),
+                    tax_active: Some(true),
+                    verified_identity_hash: None,
+                    verified_until: day(1),
+                };
+                let hash = seller_identity_hash(&facts.identity);
+                facts.verified_identity_hash = Some(hash.clone());
+                let who = &facts.identity;
+                sqlx::query(
+                    r#"UPDATE "Seller" SET name = $1, "legalName" = $2, "legalAddress" = $3, "idNumber" = $4, "taxCode" = $5, "taxCheckedAt" = $6,
+                         "taxRegisteredName" = $7, "taxActive" = true, "verifiedIdentityHash" = $8, "verifiedUntil" = $9 WHERE id = 's-names'"#,
+                )
+                .bind(&who.name)
+                .bind(&who.legal_name)
+                .bind(&who.legal_address)
+                .bind(&who.id_number)
+                .bind(&who.tax_code)
+                .bind(facts.tax_checked_at)
+                .bind(&facts.tax_registered_name)
+                .bind(&hash)
+                .bind(facts.verified_until)
+                .execute(&mut owner)
+                .await
+                .unwrap();
+                let got: bool = sqlx::query_scalar("SELECT public.shop_is_verified('s-names')")
+                    .fetch_one(&mut owner)
+                    .await
+                    .unwrap();
+                let want = is_business_verified(&facts, now);
+                assert_eq!(got, want, "{name:?} {legal:?} {registered:?}");
+                badges += u32::from(want);
+            }
+        }
+    }
+    run(&mut owner, "ROLLBACK".to_owned()).await;
+    println!("{badges} badges of {}", names.len().pow(2) * 3);
+    assert!(badges > 300, "{badges}");
 }

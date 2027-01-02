@@ -14,10 +14,11 @@ use axum::{
     response::{IntoResponse, Response},
 };
 use eno_core::{cx::Cx, supabase_server_fetch::SupabaseHttp};
-use eno_db::{Db, DbError, DbTime, sqlx};
+use eno_db::{Db, DbError, sqlx};
 use eno_guard::{ApiError, ClientIp, Json, exports};
 use eno_session::admin::{Caller, put_set_cookies};
 use serde::Serialize;
+use uuid::Uuid;
 
 const PATH: &str = "/api/availability/skip";
 
@@ -48,7 +49,7 @@ async fn skip(cx: Cx, auth: &Auth, request: Request) -> Response {
     let caller = Caller::new(&cx, http, request.headers(), visitor);
     let mut answer = match caller.profile_id().await {
         Some(id) if !id.is_empty() => {
-            let skips = add_availability_skip(&cx.db, id, DbTime::now()).await;
+            let skips = add_availability_skip(&cx.db, id, caller.session().await).await;
             Json(SkipAnswer { ok: true, skips }).into_response()
         }
         _ => ApiError::auth_required().into_response(),
@@ -57,20 +58,18 @@ async fn skip(cx: Cx, auth: &Auth, request: Request) -> Response {
     answer
 }
 
-/// The new counter, or 0 when it could not be written, whatever the reason: no such row, no uuid, a full counter, no database.
+/// The new counter, or 0 when it could not be written, whatever the reason: no such row, no uuid, a full counter, no database, a session that
+/// has ended since its token was made. The login has no right on the counter (`scripts/rust-login-small-reads.sql`).
 /// The write goes on if the visitor leaves.
-async fn add_availability_skip(db: &Db, profile_id: &str, now: DbTime) -> i32 {
+async fn add_availability_skip(db: &Db, profile_id: &str, session: Option<Uuid>) -> i32 {
     let (own, id) = (db.clone(), profile_id.to_owned());
     let written: Result<Option<i32>, DbError> = db
         .run_to_end(async move {
-            let skips = sqlx::query_scalar(
-                r#"UPDATE "Profile" SET "availabilitySkips" = "availabilitySkips" + 1, "updatedAt" = $2
-                WHERE "id" = $1::text::uuid RETURNING "availabilitySkips""#,
-            )
-            .bind(id)
-            .bind(now)
-            .fetch_optional(own.one_write())
-            .await?;
+            let skips = sqlx::query_scalar("SELECT public.own_review_skip($1::text::uuid, $2)")
+                .bind(id)
+                .bind(session)
+                .fetch_one(own.one_write())
+                .await?;
             Ok(skips)
         })
         .await;

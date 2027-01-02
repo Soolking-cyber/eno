@@ -303,6 +303,15 @@ fn say_price(min: Option<f64>, max: Option<f64>, money: &dyn Fn(f64) -> String) 
     }
 }
 
+/// `readPrice`, for the mascot's rules: the text without its price, and the two ends. The year of the clock says which years a
+/// text can mean.
+#[must_use]
+pub fn read_price_of(s: &str) -> Option<(String, Option<f64>, Option<f64>)> {
+    let year = DbTime::now().as_utc().year();
+    let price = read_price(RULES.as_ref()?, s, &|text| parse_query(text, year))?;
+    Some((price.text, price.min, price.max))
+}
+
 /// The year of the clock says which years a text can mean.
 #[must_use]
 pub fn read_intent(q: &str) -> AgentIntent {

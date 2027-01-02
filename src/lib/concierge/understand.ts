@@ -74,11 +74,11 @@ const without = (text: string, { from, to }: Span, instead = '') => `${text.slic
 
 /* ─── numbers said aloud ──────────────────────────────────────────────────────────────────────── */
 
-const EN_NUMBER: Record<string, number> = {
+export const EN_NUMBER: Record<string, number> = {
   a: 1, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, thirteen: 13, fourteen: 14, fifteen: 15,
   sixteen: 16, seventeen: 17, eighteen: 18, nineteen: 19, twenty: 20, thirty: 30, forty: 40, fifty: 50, sixty: 60, seventy: 70, eighty: 80, ninety: 90,
 }
-const VI_NUMBER: Record<string, number> = { một: 1, mốt: 1, hai: 2, ba: 3, bốn: 4, tư: 4, năm: 5, lăm: 5, sáu: 6, bảy: 7, bẩy: 7, tám: 8, chín: 9 }
+export const VI_NUMBER: Record<string, number> = { một: 1, mốt: 1, hai: 2, ba: 3, bốn: 4, tư: 4, năm: 5, lăm: 5, sáu: 6, bảy: 7, bẩy: 7, tám: 8, chín: 9 }
 export function sayNumber(words: string): number | null {
   let total = 0
   const said = words.toLowerCase().normalize('NFC').split(/[\s-]+/).filter(Boolean)
@@ -161,7 +161,7 @@ type Aisle = readonly [category: string, subcategory?: string]
  */
 type Clue = { rank: 0 | 1 | 2 | 3; words: string; to: Aisle; buy?: Aisle; /** Bought, the words stay: the aisle is wider than they are. */ stays?: true; set?: Record<string, string> }
 /** Ranks: work, then services (what is to be done, over the thing it is done to), then homes and vehicles, then things. */
-const CLUES: readonly Clue[] = [
+export const CLUES: readonly Clue[] = [
   // Work somebody looks for.
   { rank: 0, to: ['jobs', 'teaching'], words: 'teaching job|english teaching job|teacher job|job teaching|jobs teaching|teaching position|việc dạy|việc làm giáo viên|tuyển giáo viên' },
   { rank: 0, to: ['jobs'], words: 'job|jobs|work as|looking for work|find work|vacancies|việc làm|tìm việc|kiếm việc|tuyển dụng|công việc|việc part time' },
@@ -236,7 +236,7 @@ const CLUES: readonly Clue[] = [
   { rank: 3, to: ['tickets-travel', 'tours'], words: 'tour|day trip+|tour du lịch' },
 ]
 /** What a job is, beside "job": its aisle. The words stay. */
-const JOB_AISLES: readonly [string, string][] = [
+export const JOB_AISLES: readonly [string, string][] = [
   ['teaching', 'teacher|teaching|tutor|giáo viên|gia sư'], ['hospitality', 'waiter|waitress|barista|chef|cook|restaurant|hotel|receptionist|phục vụ|pha chế|bếp|lễ tân'],
   ['it-design', 'developer|programmer|software|designer|engineer|lập trình|thiết kế'], ['marketing-media', 'marketing|content|truyền thông'],
   ['sales-cs', 'sales|customer service|bán hàng|chăm sóc khách hàng'], ['office-admin', 'office|admin|accountant|kế toán|hành chính|văn phòng'],
@@ -244,30 +244,30 @@ const JOB_AISLES: readonly [string, string][] = [
   ['remote-freelance', 'remote|freelance|work from home|từ xa|tại nhà'], ['internship', 'internship|intern|thực tập'],
 ]
 /** Phrases that hold an aisle's word and mean something else: unseen by the clues, kept as search words. */
-const NOT_A_CLUE = ['yoga studio', 'dance studio', 'recording studio', 'photo studio', 'music studio', 'tattoo studio', 'vacuum cleaner', 'air cleaner', 'window cleaner', 'house shoes', 'dog house', 'cat house', 'bird house', 'doll house',
+export const NOT_A_CLUE = ['yoga studio', 'dance studio', 'recording studio', 'photo studio', 'music studio', 'tattoo studio', 'vacuum cleaner', 'air cleaner', 'window cleaner', 'house shoes', 'dog house', 'cat house', 'bird house', 'doll house',
   'office supplies', 'yamaha piano', 'yamaha guitar', 'yamaha keyboard', 'yamaha organ', 'toy house', 'car toy', 'phòng khám', 'phòng gym', 'phòng tập', 'nhà xe', 'nhà sách', 'bàn là', 'bàn ủi', '청소기', '掃除機', '吸尘器',
   'living room', 'dining room', 'phòng khách', 'phòng ngủ', 'phòng tắm', 'nhà hàng', 'nhà bếp', 'nhà trẻ', 'nhà thuốc', 'nhà vệ sinh', 'văn phòng phẩm', 'thuê bao', 'parking', 'car park', 'car parking',
   'motorbike parking', 'chỗ đậu ô tô', 'chỗ đậu xe', 'chỗ để xe', 'pet friendly', 'dog friendly', 'home office', 'work from home', 'at home', 'tại nhà', 'coffee house']
 /** What follows describes the thing before it ("apartment with washing machine", "nhà có máy lạnh"). */
 const DESCRIBES = new RegExp(`(?:^|\\s)(?:with|near|close to|next to|for my|for a|có|kèm|gần)\\s`, 'iu')
 
-const RENT = ['for rent', 'to rent', 'for lease', 'rental', 'rent', 'renting', 'hire', 'cho thuê', 'cần thuê', 'muốn thuê', 'thuê']
-const BUY = ['for sale', 'to buy', 'buy', 'buying', 'purchase', 'cần mua', 'mua', 'cần bán', 'bán']
-const CHEAP = ['cheapest', 'cheap', 'cheaper', 'affordable', 'inexpensive', 'low cost', 'low price', 'giá rẻ nhất', 'giá rẻ', 'rẻ nhất', 'giá tốt', 'rẻ']
-const NEWEST = ['newest', 'latest', 'most recent', 'mới đăng', 'mới nhất']
-const DEAREST = ['most expensive', 'đắt nhất']
-const FREE = ['for free', 'free stuff', 'giveaway', 'give away', 'miễn phí', 'cho tặng', 'đồ cho tặng']
+export const RENT = ['for rent', 'to rent', 'for lease', 'rental', 'rent', 'renting', 'hire', 'cho thuê', 'cần thuê', 'muốn thuê', 'thuê']
+export const BUY = ['for sale', 'to buy', 'buy', 'buying', 'purchase', 'cần mua', 'mua', 'cần bán', 'bán']
+export const CHEAP = ['cheapest', 'cheap', 'cheaper', 'affordable', 'inexpensive', 'low cost', 'low price', 'giá rẻ nhất', 'giá rẻ', 'rẻ nhất', 'giá tốt', 'rẻ']
+export const NEWEST = ['newest', 'latest', 'most recent', 'mới đăng', 'mới nhất']
+export const DEAREST = ['most expensive', 'đắt nhất']
+export const FREE = ['for free', 'free stuff', 'giveaway', 'give away', 'miễn phí', 'cho tặng', 'đồ cho tặng']
 
 /** Words that ask rather than describe: no listing says them, and the search wants every word it is given. */
-const ASKING = new Set(('a an the some any i im ive but cant cannot dont id we you me my our us your please is are am was be there can could would should do does did have has got want wants wanted need needs needed like looking look find finding search searching get getting show see give help '
+export const ASKING = new Set(('a an the some any i im ive but cant cannot dont id we you me my our us your please is are am was be there can could would should do does did have has got want wants wanted need needs needed like looking look find finding search searching get getting show see give help '
   + 'to for of in at on by from and or with that this it its somewhere someone somebody something anything anyone thing things stuff around near nearby here good nice best hi hello hey eno ok okay um uh er so just really also who which where what how much price priced service services product products '
   + 'live stay place places move moving into per month monthly vietnam '
   + 'в на с для и за под до '
   + 'tôi mình muốn cần ạ nhé ơi với ở tại à ừ ờ ừm hm dùm giùm tìm kiếm hỏi giúp').split(' '))
 /** The same, only where they stand at an end: inside a phrase they belong to it ("giày cho bé", "sách tiếng anh"). */
-const ASKING_AT_ENDS = new Set('cho có một cái chiếc con người em anh chị bạn nào loại giá gần quanh khu vực là để của được không đi và ai đó gì những xem các đồ món hàng sản phẩm chỗ nơi tháng'.split(' '))
+export const ASKING_AT_ENDS = new Set('cho có một cái chiếc con người em anh chị bạn nào loại giá gần quanh khu vực là để của được không đi và ai đó gì những xem các đồ món hàng sản phẩm chỗ nơi tháng'.split(' '))
 /** English asking words that are also Vietnamese ones without their marks: a place's syllable ("Hội An", "Can Gio") or, beside marks, any word. */
-const ALSO_VIETNAMESE = new Set('an can do to the so me on or is by hi la'.split(' '))
+export const ALSO_VIETNAMESE = new Set('an can do to the so me on or is by hi la'.split(' '))
 const OF_A_PLACE = /\b(?:hoi|nghe|long|tan|binh|di|thuan) an\b|\ban (?:phu|khanh|giang|dong|hoi|thoi|binh|nhon|lac)\b|\bcan (?:tho|gio|giuoc|ho)\b/i
 export function searchWords(text: string): string {
   const vietnamese = plain(text) !== text || OF_A_PLACE.test(text)
@@ -285,7 +285,7 @@ export function searchWords(text: string): string {
 
 const HCMC = '79'
 /** Cities as people say them, beside VN_PROVINCES' own names. Nha Trang, Đà Lạt and Vũng Tàu stay words: the search knows them, and their province is wider. */
-const CITY_NAMES: readonly [string, string][] = [
+export const CITY_NAMES: readonly [string, string][] = [
   [HCMC, 'ho chi minh city'], [HCMC, 'thành phố hồ chí minh'], [HCMC, 'tp hồ chí minh'], [HCMC, 'tp. hồ chí minh'], [HCMC, 'tp.hcm'], [HCMC, 'tp hcm'], [HCMC, 'tphcm'], [HCMC, 'hcm city'], [HCMC, 'hcmc'], [HCMC, 'hcm'],
   [HCMC, 'saigon'], [HCMC, 'sài gòn'], [HCMC, 'sai gon'], ['01', 'hanoi'], ['01', 'ha noi'], ['48', 'danang'], ['48', 'da nang'], ['48', 'đà nẵng city'],
   ...VN_PROVINCES.map((p): [string, string] => [p.code, p.name.toLowerCase()]), [HCMC, 'ho chi minh'],
@@ -322,13 +322,13 @@ const SHORT_DISTRICT = /(^|\s)(in|at|near|around|ở|o|tại|gần)\s+[dq]\.?\s?
 /* ─── other languages: the names the site already has ─────────────────────────────────────────── */
 
 /** Aisles whose English names are clear outside their category ("Other", "Women", "Gear" are not). */
-const NAMED_AISLES: readonly Aisle[] = [
+export const NAMED_AISLES: readonly Aisle[] = [
   ['rentals', 'apartment-rental'], ['rentals', 'house-rental'], ['rentals', 'room-rental'], ['rentals', 'hotel-short-stay'], ['rentals', 'office-rental'], ['vehicles', 'motorbike'], ['vehicles', 'bicycle'], ['vehicles', 'car'],
   ['electronics', 'phones-tablets'], ['electronics', 'laptops-pcs'], ['electronics', 'tv-monitors'], ['electronics', 'cameras'], ['furniture-appliances', 'sofa-seating'], ['furniture-appliances', 'tables-desks'],
   ['furniture-appliances', 'beds-mattresses'], ['services', 'cleaning'], ['services', 'repair'], ['services', 'childcare'], ['services', 'photography'], ['services', 'coworking'],
   ['fashion-beauty', 'shoes'], ['fashion-beauty', 'bags'], ['baby-kids', 'toys'], ['jobs'], ['teachers'], ['rentals'], ['services'], ['vehicles'], ['electronics'],
 ]
-const RENTED: Record<string, string> = { motorbike: 'motorbike-rental', bicycle: 'bicycle-rental', car: 'car-rental' }
+export const RENTED: Record<string, string> = { motorbike: 'motorbike-rental', bicycle: 'bicycle-rental', car: 'car-rental' }
 const nameClues = new WeakMap<object, Clue[]>()
 function cluesOf(names: Readonly<Record<string, string>>): readonly Clue[] {
   let own = nameClues.get(names)

@@ -18,8 +18,17 @@ use crate::{
     rules::{Asked, ProxyMatcher, Rule, fill, header, pattern},
 };
 
-/// The routes outside `/api` that are rewritten to and that this service has: `/auth.md` and `/pricing.md`.
-const DOCUMENTS: [&str; 2] = ["/md/auth", "/md/pricing"];
+/// The routes outside `/api` that are rewritten to and that this service has: `/auth.md`, `/pricing.md`, `/agents.md`, `/index.md` and
+/// the llms.txt family. The Markdown spellings of `/`, `/privacy` and `/terms` are not here: their address is a page's too.
+const DOCUMENTS: [&str; 7] = [
+    "/md/agents",
+    "/md/auth",
+    "/md/index",
+    "/md/llms-full",
+    "/md/llms-guides",
+    "/md/llms-teach",
+    "/md/pricing",
+];
 /// The destination of the rewrite of `src/lib/indexnow-key.ts`, as `rust/contract/http.json` has it.
 const INDEXNOW_KEY_FILE: &str = "/api/indexnow-key?k=:key";
 

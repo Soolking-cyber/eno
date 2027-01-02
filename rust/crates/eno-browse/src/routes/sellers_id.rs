@@ -14,12 +14,8 @@ use axum::{
 };
 use eno_ai::translate::localize_listing_titles;
 use eno_base::{
-    app_review_gates::Gates,
-    business_verification::{VerificationFacts, is_business_verified},
-    edition::EditionConfig,
-    last_seen::last_seen_bucket,
-    service_deal::api_reviews_payload,
-    storefront_avatar::storefront_avatar_url,
+    app_review_gates::Gates, edition::EditionConfig, last_seen::last_seen_bucket,
+    service_deal::api_reviews_payload, storefront_avatar::storefront_avatar_url,
 };
 use eno_core::{
     cx::{Cx, Error},
@@ -29,8 +25,8 @@ use eno_core::{
 use eno_db::{DbTime, float15};
 use eno_guard::{Json, bare_500, error_text, exports};
 use eno_listings::{
-    seller_metrics::{MetricsSeller, seller_metrics, top_seller_reviews},
-    serialize::{LISTING_COLUMNS, LISTING_FROM, ListingRow, serialize_listing},
+    seller_metrics::{MetricsSeller, seller_metrics, shown_seller_reviews},
+    serialize::{LISTING_FROM, ListingRow, RAIL_COLUMNS, serialize_listing},
 };
 use js_compat::url::decode_component;
 use serde::Serialize;
@@ -43,12 +39,12 @@ const CACHE: &str = "public, s-maxage=60, stale-while-revalidate=120";
 const SHOWN_REVIEWS: usize = 3;
 const CONVERSATION_WINDOW_MS: i64 = 90 * 86_400_000;
 
-const SELLER_SQL: &str = r#"SELECT s.id, s.name, s."avatarUrl", s."avatarColor", s.bio, s.location, s."officialPartner",
+/// The login reads neither the legal identity of a shop nor its owner's row: `scripts/rust-login-small-reads.sql` gives the rest.
+const SELLER_SQL: &str = r#"SELECT s.id, s.name, s."avatarUrl", s."avatarColor", x.bio, x.location, s."officialPartner",
  s."reviewCount", s.rating, s."trustScore", s."trustTier", s."memberSince", s."responseRate", s."responseTime", s."responseMetricAt",
- s."ownerId", s."legalName", s."legalAddress", s."idNumber", s."taxCode", s."taxCheckedAt", s."taxRegisteredName", s."taxActive",
- s."verifiedIdentityHash", s."verifiedUntil", o."accountType" AS "ownerAccountType", o."lastSeenAt" AS "ownerLastSeenAt",
- o."avatarUrl" AS "ownerAvatarUrl", h.handle
- FROM "Seller" s LEFT JOIN "Profile" o ON o.id = s."ownerId" LEFT JOIN "Handle" h ON h."sellerId" = s.id WHERE s.id = $1"#;
+ s."ownerId", o."accountType" AS "ownerAccountType", x."ownerLastSeenDay", x."ownerAvatarUrl", x."businessVerified", h.handle
+ FROM "Seller" s CROSS JOIN LATERAL public.shop_page_facts(s.id) x LEFT JOIN "Profile" o ON o.id = s."ownerId"
+ LEFT JOIN "Handle" h ON h."sellerId" = s.id WHERE s.id = $1"#;
 
 struct Seller {
     id: String,
@@ -63,7 +59,7 @@ struct Seller {
     owner_account_type: Option<String>,
     owner_avatar_url: Option<String>,
     metrics: MetricsSeller,
-    facts: VerificationFacts,
+    business_verified: bool,
 }
 
 impl FromRow<'_, PgRow> for Seller {
@@ -89,9 +85,9 @@ impl FromRow<'_, PgRow> for Seller {
                 rating: float15(row.try_get("rating")?),
                 trust_score: row.try_get("trustScore")?,
                 trust_tier: row.try_get("trustTier")?,
-                last_seen_at: row.try_get("ownerLastSeenAt")?,
+                last_seen_at: row.try_get("ownerLastSeenDay")?,
             },
-            facts: VerificationFacts::from_row(row)?,
+            business_verified: row.try_get("businessVerified")?,
         })
     }
 }
@@ -215,10 +211,10 @@ async fn read(
             .get("NEXT_PUBLIC_APP_REVIEW_GATES")
             .unwrap_or_default(),
     );
-    let known = Some((seller.metrics.review_count, seller.metrics.rating));
+    let known = (seller.metrics.review_count, seller.metrics.rating);
     let since = DbTime::from_millis(DbTime::now().millis() - CONVERSATION_WINDOW_MS)
         .ok_or_else(|| other("a date out of range"))?;
-    let reviews = top_seller_reviews(&cx.db, &gates, &seller.id, SHOWN_REVIEWS, known);
+    let reviews = shown_seller_reviews(&cx.db, &gates, &seller.id, SHOWN_REVIEWS, known);
     let conversations = sqlx::query_scalar::<_, i64>(
         r#"SELECT count(*) FROM "Conversation" WHERE "sellerId" = $1 AND "createdAt" >= $2"#,
     )
@@ -255,7 +251,7 @@ async fn read(
             bio: seller.bio,
             location: seller.location,
             is_business,
-            business_verified: is_business && is_business_verified(&seller.facts, now),
+            business_verified: seller.business_verified,
             official_partner: seller.official_partner,
             handle: seller.handle,
             trust_score: metrics.trust_score,
@@ -279,14 +275,14 @@ async fn read(
     }))
 }
 
-/// The newest live listings of the shop that this edition shows.
+/// The newest live listings of the shop that this edition shows. As in TypeScript without the owner's picture: a card shows the shop's own or none.
 async fn listings_of(
     cx: &Cx,
     scope: &ListingScope,
     seller_id: &str,
 ) -> Result<Vec<ListingRow>, Error> {
     let mut q = QueryBuilder::<Postgres>::new(format!(
-        r#"SELECT {LISTING_COLUMNS} FROM {LISTING_FROM} WHERE l."sellerId" = "#
+        r#"SELECT {RAIL_COLUMNS} FROM {LISTING_FROM} WHERE l."sellerId" = "#
     ));
     q.push_bind(seller_id);
     q.push(" AND l.verified AND l.status = 'active'");
@@ -307,16 +303,8 @@ async fn listings_of(
         q.push_bind(category.clone());
     }
     q.push(r#" ORDER BY l."postedAt" DESC, l.id DESC LIMIT 24"#);
-    let mut rows: Vec<ListingRow> = q
-        .build_query_as()
-        .fetch_all(&cx.db)
-        .await
-        .map_err(eno_db::DbError::from)?;
-    // The nested select of TypeScript reads the owner's account type alone: a card shows the shop's own picture or none.
-    for owner in rows.iter_mut().filter_map(|row| row.owner.as_mut()) {
-        owner.avatar_url = None;
-    }
-    Ok(rows)
+    let rows = q.build_query_as().fetch_all(&cx.db).await;
+    Ok(rows.map_err(eno_db::DbError::from)?)
 }
 
 /// `req.cookies.get('lang')?.value` of Next: the last `lang` wins, one that does not decode is skipped.

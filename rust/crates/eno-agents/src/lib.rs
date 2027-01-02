@@ -3,7 +3,9 @@
 pub mod a2a_agent;
 pub mod agent_search;
 pub mod agent_search_intent;
+pub mod home_md_listings;
 pub mod llms_txt;
+pub mod markdown_twin;
 pub mod mcp_ad_tools;
 pub mod mcp_ads_server_card;
 pub mod mcp_all_tools;

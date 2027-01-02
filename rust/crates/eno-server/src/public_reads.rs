@@ -21,6 +21,7 @@ use eno_bridge::Bridge;
 use eno_browse::{
     listings_feed_answer::FeedAnswers, listings_feed_payload::FeedPayloads, routes::listings,
 };
+use eno_concierge::{page_state::PageReader, routes::search_understand};
 use eno_core::{
     cx::{Config, Cx},
     edition_scope::EditionScope,
@@ -30,8 +31,10 @@ use eno_fetch::Fetch;
 use eno_guard::{Turns, busy, come_again, in_turn};
 use eno_listings::{
     feed_query::Feeds,
+    live_brands::LiveBrands,
     routes::{brands, brands_slug_logo, brands_slug_models, buildings, listing_images},
     site_facts::SiteFactsCache,
+    spell_correct::VocabCache,
 };
 use eno_pages::{
     routes::{sitemap_xml, sitemaps_file, sitemaps_pages_xml, sitemaps_vi_xml},
@@ -40,6 +43,8 @@ use eno_pages::{
 use eno_photos::Photos;
 use eno_schools::routes::listings_map;
 use tokio::time::timeout;
+
+use eno_agents::routes::{md_home, md_twin};
 
 use crate::{
     counters::LIVE,
@@ -81,6 +86,8 @@ pub struct Settings {
     edition: Result<EditionConfig, String>,
     bridge: Result<Bridge, String>,
     photos: Option<Photos>,
+    /// Where Next listens, for the Markdown twin of a page.
+    next: Option<String>,
     /// Whether searches are counted here, as [`crate::counters`] are.
     counts: bool,
 }
@@ -99,6 +106,7 @@ impl Settings {
             config: Arc::new(config),
             edition: EditionConfig::from_env(&var),
             counts: var(LIVE).as_deref() == Some("true"),
+            next: var("ENO_NEXT_URL"),
             photos: match var("ENO_PHOTO_HELPER").map(PathBuf::from) {
                 Some(program) => program.is_file().then(|| Photos::at(program)),
                 None => Photos::installed(),
@@ -149,7 +157,7 @@ impl Settings {
             storage: None,
             config: self.config,
         };
-        let mut all = routes(facts).merge(status_reads());
+        let mut all = routes(facts.clone()).merge(status_reads());
         if desks {
             let places = db.with_share(LISTING_PLACES);
             all = all.merge(sitemaps(&cx, &places, &edition));
@@ -161,9 +169,20 @@ impl Settings {
             let scope = EditionScope::new(dear.db.clone(), &edition);
             let search = search(&dear, &edition);
             all = all.merge(eno_agents::routes::ask::routes(search.clone(), to_next));
+            all = all.merge(eno_agents::routes::agent_search::routes(search.clone()));
             let mcp = mcp(search, keys);
             let turns = Turns::new(EACH, WAIT);
-            let counted = listing_reads(self.counts).with_state(dear.clone());
+            // `/` as Markdown: with filters it is a read of the feed, counted for each address.
+            let feeds = Feeds::new(&dear, scope.clone());
+            let home = md_home::routes(FeedPayloads::without_ads(&dear, feeds), facts);
+            let counted = listing_reads(self.counts)
+                .merge(home)
+                .merge(mascot_search(&dear, &edition))
+                .with_state(dear.clone());
+            match &self.next {
+                Some(next) => all = all.merge(md_twin::routes(next, scope.clone())?),
+                None => tracing::warn!("no ENO_NEXT_URL: the Markdown twins are not mounted"),
+            }
             let reads = shelf_reads(dear.clone(), scope.clone())
                 .merge(feed(dear, scope))
                 .layer(from_fn_with_state(turns.clone(), or_next))
@@ -210,6 +229,17 @@ fn feed(cx: Cx, scope: EditionScope) -> Router<Cx> {
         .merge(buildings::routes(feeds))
         .merge(brands::routes(scope))
         .with_state(cx)
+}
+
+/// What a visitor without an account told the mascot. The count of the results page is the page's own, teachers in; the words go
+/// to no outside ranking.
+fn mascot_search(cx: &Cx, edition: &EditionConfig) -> Router<Cx> {
+    let scope = EditionScope::new(cx.db.clone(), edition);
+    let feeds = Feeds::new(cx, scope.clone());
+    let live = LiveBrands::new(cx.db.clone(), scope);
+    let payloads = FeedPayloads::without_ads(cx, feeds);
+    let pages = PageReader::guest(payloads, live, VocabCache::default());
+    search_understand::routes(pages)
 }
 
 /// What the searches of assistants may hold of [`LISTING_PLACES`]: one alone asks up to four questions at the same time.
@@ -272,8 +302,8 @@ fn bridge(var: impl Fn(&str) -> Option<String>) -> Result<Bridge, String> {
 
 fn routes(facts: SiteFactsCache) -> Router<Cx> {
     use eno_account::routes::native_widget;
-    use eno_agents::routes::llms_txt;
-    use eno_listings::routes::price_guidance;
+    use eno_agents::routes::{llms_txt, md_agents, md_llms};
+    use eno_listings::routes::{brand_logo_slug, categories, price_guidance};
     use eno_pages::routes::{
         feed_xml, feeds_chatgpt, feeds_chatgpt_jsonl_gz, feeds_facebook_catalog,
         feeds_facebook_rentals, feeds_google_shopping, indexnow_key_file, schema_feed_jsonl,
@@ -281,7 +311,9 @@ fn routes(facts: SiteFactsCache) -> Router<Cx> {
     };
 
     Router::new()
-        .merge(llms_txt::routes(facts))
+        .merge(llms_txt::routes(facts.clone()))
+        .merge(md_llms::routes(facts))
+        .merge(md_agents::routes())
         .merge(feed_xml::routes())
         .merge(schema_feed_jsonl::routes())
         .merge(teacher_cost_csv::routes())
@@ -291,6 +323,8 @@ fn routes(facts: SiteFactsCache) -> Router<Cx> {
         .merge(feeds_facebook_rentals::routes())
         .merge(feeds_google_shopping::routes())
         .merge(price_guidance::routes())
+        .merge(categories::routes())
+        .merge(brand_logo_slug::routes())
         .merge(native_widget::routes())
         .merge(indexnow_key_file::routes())
         .merge(well_known())
@@ -359,10 +393,13 @@ async fn in_time(request: Request, next: Next, may_pass_on: Option<Turns>) -> Re
 
 /// The map, the shelves of the home page and the models of a brand.
 fn shelf_reads(cx: Cx, scope: EditionScope) -> Router<Cx> {
-    use eno_listings::routes::category_rails;
+    use eno_browse::routes::sellers_id;
+    use eno_listings::routes::{businesses_top, category_rails};
 
     Router::new()
         .merge(category_rails::routes())
+        .merge(businesses_top::routes())
+        .merge(sellers_id::routes())
         .merge(brands_slug_models::routes(scope.clone()))
         .merge(listings_map::routes(Feeds::new(&cx, scope)))
         .with_state(cx)

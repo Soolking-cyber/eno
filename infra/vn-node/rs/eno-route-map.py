@@ -25,7 +25,9 @@ ROOTS = ("/api/", "/.well-known/", "/feeds/", "/sitemaps/")
 # And the single files outside them that a Rust route answers, each by its whole address: never a prefix.
 FILES = frozenset("/robots.txt /ads.txt /app-ads.txt /openapi.json /schemamap.xml /app /auth.md /md/auth /pricing.md /md/pricing "
                   "/feed.xml /schema-feed.jsonl /llms.txt /hcmc-teacher-cost-pay-index.csv /ask /webmcp.js "
-                  "/sitemap.xml /listing-images".split())
+                  "/sitemap.xml /listing-images "
+                  "/agents.md /md/agents /index.md /md/index /llms-full.txt /md/llms-full /guides/llms.txt /md/llms-guides "
+                  "/teach-in-vietnam/llms.txt /md/llms-teach /md/home /md/privacy /md/terms /md/not-found /md/twin".split())
 # The way back of a sign-in, by its whole address too. Such a GET spends a code that is good once, so its group says `once`.
 SIGN_IN = frozenset("/auth/callback /auth/confirm /auth/google/start /auth/google/callback "
                     "/auth/facebook/connect/start /auth/facebook/connect/callback".split())

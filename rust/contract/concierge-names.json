@@ -1,0 +1,23 @@
+{
+ "ru": {"Motorbike":"Мотоцикл"},
+ "ko": {"Motorbike":"오토바이"},
+ "fr": {"Motorbike":"Moto"},
+ "zh-Hans": {"Motorbike":"摩托车"},
+ "zh-Hant": {"Motorbike":"機車"},
+ "ja": {"Motorbike":"バイク"},
+ "km": {"Motorbike":"ម៉ូតូ"},
+ "ms": {"Motorbike":"Motosikal"},
+ "th": {"Motorbike":"รถจักรยานยนต์"},
+ "hi": {"Motorbike":"मोटरबाइक"},
+ "fil": {"Motorbike":"Motorsiklo"},
+ "id": {"Motorbike":"Sepeda motor"},
+ "lo": {"Motorbike":"ລົດຈັກ"},
+ "de": {"Motorbike":"Motorrad"},
+ "pl": {"Motorbike":"Motocykl"},
+ "ta": {"Motorbike":"மோட்டார் சைக்கிள்"},
+ "es": {"Motorbike":"Moto"},
+ "my": {"Motorbike":"ဆိုင်ကယ်"},
+ "tr": {"Motorbike":"Motosiklet"},
+ "ar": {"Motorbike":"دراجة نارية"},
+ "he": {"Motorbike":"אופנוע"}
+}

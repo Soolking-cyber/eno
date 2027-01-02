@@ -240,6 +240,10 @@ everybody with a credential on; with it, also what an API key reads of its shop 
 `mcp-chatgpt` and `mcp-ads` are the same server at two more addresses and need the same. `mcp-docs` answers the protocol and hands
 `search_docs` and `get_doc` on; `mcp-cards` and `mcp-clients` are documents that read nothing.
 
+The sandbox of the partner API (`v1-sandbox`) is in the container only with `ENO_RS_SANDBOX_KEY` beside `NEXT_PUBLIC_APP_URL`; without it `on`
+refuses. `eno-rs-keys.py` derives that key from a secret of the running Next container (⛔ never the secret itself); run it again when the secret
+changes, or one server refuses the test keys and jobs of the other. It needs no right beyond the limiter's.
+
 **What Rust hands on.** Some of these addresses are Rust's for some callers and Next's for others: an access token, for example, is checked
 with a key that Rust does not have. Rust then answers with nothing but `X-Accel-Redirect: @eno_rs_to_next`, before it has counted or read
 anything, and nginx sends the request to Next as it came. ⛔ The server's `eno-rs-location.conf` must have that location before the first `on`

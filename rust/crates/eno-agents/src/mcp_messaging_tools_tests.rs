@@ -2,6 +2,7 @@
 
 use std::{collections::HashMap, sync::Mutex};
 
+use eno_base::review_seat_accounts::is_review_seat_email;
 use eno_bridge::Bridge;
 use eno_core::cx::Config;
 use eno_db::{Db, DbConfig, RoleCheck};
@@ -43,8 +44,9 @@ struct Fake<'a> {
 }
 
 impl World for Fake<'_> {
-    async fn email(&self, profile: &str) -> Result<Option<Option<String>>, Error> {
-        Ok(self.case.emails.get(profile).cloned())
+    async fn seat(&self, profile: &str) -> Result<Option<bool>, Error> {
+        let email = self.case.emails.get(profile);
+        Ok(email.map(|email| is_review_seat_email(email.as_deref())))
     }
 
     async fn listing(&self, _: &str) -> Result<Option<Wanted>, Error> {
@@ -297,11 +299,7 @@ async fn the_tools_on_a_database_as_typescript_leaves_it() {
         storage: None,
         config: Arc::new(config),
     };
-    // The seed's people have a session each, with their own id.
-    let kept = Kept {
-        session_of: Some(|person| person),
-        ..Kept::default()
-    };
+    let kept = Kept::default();
     let flow = include_str!("../tests/fixtures/shared-lib_mcp-3-flow.json");
     let calls: Vec<(String, String, Map<String, Value>)> = serde_json::from_str(flow).unwrap();
     let (mut conversation, mut offer) = (Value::Null, Value::Null);
@@ -321,7 +319,8 @@ async fn the_tools_on_a_database_as_typescript_leaves_it() {
             profile_id: who.clone(),
         };
         let me = Uuid::try_parse(&who).unwrap();
-        let got = match call_with(&cx, &kept, &auth, me, &tool, &args).await {
+        // The seed's people have a session each, with their own id.
+        let got = match call_with(&cx, &kept, &auth, (me, Some(me)), &tool, &args).await {
             Ok(ok) => json!({ "ok": ok }),
             Err(ToolFailure::Tool(e)) => json!({ "err": [e.code, e.message] }),
             Err(other) => json!({ "internal": format!("{other:?}") }),

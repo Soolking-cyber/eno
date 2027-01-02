@@ -213,6 +213,7 @@ impl ThreadMessages {
             cx: cx.clone(),
             me,
             session: Some(session.clone()),
+            agents: None,
             user_agent,
             id: id.to_owned(),
             body: body.map_err(|fault| fault.or(code!("bad_request")))?,
@@ -231,6 +232,22 @@ impl ThreadMessages {
         id: &str,
         body: Value,
     ) -> Result<Sent, Refusal> {
+        self.send_by_agent_in(cx, agent, None, id, body).await
+    }
+
+    /// [`ThreadMessages::send_by_agent`] for an agent in the person's own browser: `session` is theirs, and the sign-in server has just said yes
+    /// to it. The service's login writes no message without one.
+    ///
+    /// # Errors
+    /// See [`Refusal`].
+    pub async fn send_by_agent_in(
+        self: &Arc<Self>,
+        cx: &Cx,
+        agent: AgentActor,
+        session: Option<Uuid>,
+        id: &str,
+        body: Value,
+    ) -> Result<Sent, Refusal> {
         let me = agent.profile_id;
         admit(cx, &Caller::Agent(agent)).await?;
         let attempt = Attempt {
@@ -238,6 +255,7 @@ impl ThreadMessages {
             cx: cx.clone(),
             me,
             session: None,
+            agents: session,
             user_agent: None,
             id: id.to_owned(),
             body,
@@ -370,6 +388,8 @@ struct Attempt {
     me: Uuid,
     /// None for an agent.
     session: Option<Arc<admin::Caller>>,
+    /// The person's session that an agent in their browser has.
+    agents: Option<Uuid>,
     user_agent: Option<String>,
     id: String,
     body: Value,
@@ -537,7 +557,7 @@ impl Attempt {
             reply_to_id: wish.reply_to.clone(),
             session: match &self.session {
                 Some(session) => session.session_id().await,
-                None => None,
+                None => self.agents,
             },
         };
         let sent = if to_teacher {

@@ -10,6 +10,7 @@ workspace = true
 
 [dependencies]
 axum = { version = "0.8.9", default-features = false }
+eno-agents = { path = "../eno-agents" }
 eno-ai = { path = "../eno-ai" }
 eno-base = { path = "../eno-base" }
 eno-bridge = { path = "../eno-bridge" }
@@ -25,7 +26,7 @@ eno-photos = { path = "../eno-photos" }
 eno-rules = { path = "../eno-rules" }
 eno-session = { path = "../eno-session" }
 eno-trust = { path = "../eno-trust" }
-futures-util = { version = "0.3", default-features = false }
+futures-util = { version = "0.3", default-features = false, features = ["alloc"] }
 indexmap = { version = "2", features = ["serde"] }
 js-compat = { path = "../js-compat" }
 getrandom = "0.4.4"

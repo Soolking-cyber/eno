@@ -15,6 +15,8 @@ use js_compat::url::Query;
 use sqlx::postgres::PgRow;
 use sqlx::{FromRow, Postgres, QueryBuilder, Row};
 
+use crate::converse::Counts;
+
 use super::{FeedView, PageReader, PageSource, RowExtra, TeacherExtra};
 
 const TEACHER_COLUMNS: &str = r#"tp."listingId" IS NOT NULL AS "tp.present", tp."hideFromSearch" AS "tp.hide", tp."coverOpen" AS "tp.open",
@@ -26,6 +28,8 @@ struct Live<E: Engine> {
     payloads: FeedPayloads<E>,
     live: LiveBrands,
     vocab: VocabCache,
+    /// A visitor without an account asked: the words go to no outside ranking.
+    guest: bool,
 }
 
 impl PageReader {
@@ -36,6 +40,22 @@ impl PageReader {
             payloads,
             live,
             vocab,
+            guest: false,
+        }))
+    }
+
+    /// The reader of the mascot's search (`guest: true`), with a cache of its own.
+    #[must_use]
+    pub fn guest<E: Engine>(
+        payloads: FeedPayloads<E>,
+        live: LiveBrands,
+        vocab: VocabCache,
+    ) -> Self {
+        Self::with_source(std::sync::Arc::new(Live {
+            payloads,
+            live,
+            vocab,
+            guest: true,
         }))
     }
 }
@@ -115,7 +135,10 @@ impl<E: Engine> PageSource for Live<E> {
     fn feed(&self, params: Query) -> BoxFuture<'_, Result<FeedView, String>> {
         Box::pin(async move {
             let memo = RequestMemo::new();
-            let options = PayloadOptions::default();
+            let options = PayloadOptions {
+                no_ai: self.guest,
+                ..PayloadOptions::default()
+            };
             let payload = self.payloads.build_feed_payload(&memo, &params, options);
             Ok(match payload.await.map_err(|e| e.to_string())?.body {
                 FeedBody::Feed(page) => {
@@ -140,6 +163,62 @@ impl<E: Engine> PageSource for Live<E> {
         })
     }
 
+    fn counts(&self, params: Query, prices: bool) -> BoxFuture<'_, Result<Counts, String>> {
+        Box::pin(async move {
+            let options = PayloadOptions {
+                no_ai: self.guest,
+                ..PayloadOptions::default()
+            };
+            let mut all = params.clone();
+            all.delete("facets");
+            let mut bins = params;
+            bins.set("histogram", "1");
+            let feed = async {
+                let memo = RequestMemo::new();
+                let payload = self.payloads.build_feed_payload(&memo, &all, options);
+                payload.await.map_err(|e| e.to_string())
+            };
+            let histogram = async {
+                if !prices {
+                    return Ok(None);
+                }
+                let memo = RequestMemo::new();
+                let payload = self.payloads.build_feed_payload(&memo, &bins, options);
+                payload.await.map(Some).map_err(|e| e.to_string())
+            };
+            let (feed, histogram) = tokio::join!(feed, histogram);
+            let prices = match histogram?.map(|h| h.body) {
+                Some(FeedBody::Histogram(prices)) => Some(prices),
+                _ => None,
+            };
+            let mut counts = Counts {
+                prices,
+                ..Counts::default()
+            };
+            if let FeedBody::Feed(page) = feed?.body {
+                let f = page.facets;
+                for (name, dimension) in [
+                    ("category", f.category),
+                    ("subcategory", f.subcategory),
+                    ("area", f.area),
+                    ("province", f.province),
+                    ("condition", f.condition),
+                ] {
+                    if let Some(dimension) = dimension {
+                        let values = dimension.values.into_iter().collect();
+                        counts.facets.insert(name.to_owned(), values);
+                    }
+                }
+                for (key, dimension) in f.attr.unwrap_or_default() {
+                    counts
+                        .attr
+                        .insert(key, dimension.values.into_iter().collect());
+                }
+            }
+            Ok(counts)
+        })
+    }
+
     fn correct(&self, q: String) -> BoxFuture<'_, Option<String>> {
         Box::pin(async move { correct_query(self.db(), &self.live, &self.vocab, &q).await })
     }
@@ -161,6 +240,10 @@ impl<E: Engine> PageSource for Live<E> {
 
     fn rows(&self, ids: Vec<String>) -> BoxFuture<'_, Result<HashMap<String, RowExtra>, String>> {
         Box::pin(async move {
+            // The mascot's search shows a count and no card, and the login of its routes may read no teacher's profile.
+            if self.guest {
+                return Ok(HashMap::new());
+            }
             let ids = ids.into_iter().map(Scalar::Text).collect();
             let r#where = ListingWhere::Is(Column::Id, Test::In(ids));
             let r#where = self.scoped(r#where).await?;

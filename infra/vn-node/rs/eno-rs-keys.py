@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Derives the key of a hand-off's pair (ENO_RS_HANDOFF_PAIR_KEY) from a secret of the site, and writes it into the settings file of Rust. Shows no key.
+"""Derives from secrets of the site the keys Rust needs, one purpose each, and writes them into the settings file of Rust. Shows no key.
+ENO_RS_HANDOFF_PAIR_KEY signs a hand-off's pair; ENO_RS_SANDBOX_KEY signs the test keys and jobs of the partner API's sandbox.
 
   eno-rs-keys.py --look      says whether the line would change; changes nothing
   eno-rs-keys.py             writes it
 
-Run as root on the server. The service never gets a secret of the site, only this key, good for one purpose. The same bytes as in TypeScript:
-src/lib/auth/handoff.ts (handoffPairKey). Run it again after the secret has changed: until then what one side signs the other refuses. The service
+Run as root on the server. The service never gets a secret of the site, only these keys. The same bytes as in TypeScript:
+src/lib/auth/handoff.ts (handoffPairKey), src/lib/api/sandbox.ts (signingKey). Run it again after the secret has changed: until then what one side signs the other refuses. The service
 takes the line with its next start (eno-rs-deploy.sh --again).
 """
 import fcntl
@@ -21,6 +22,7 @@ NEXT = os.environ.get("ENO_NEXT_CONTAINER", "eno-vn-app")
 # The line, the site's settings it comes from (the first that is not empty), salt and purpose.
 KEYS = (
     ("ENO_RS_HANDOFF_PAIR_KEY", ("IDENTITY_HASH_PEPPER", "SUPABASE_SECRET_KEY"), "eno-handoff-v1", "pair-code"),
+    ("ENO_RS_SANDBOX_KEY", ("SUPABASE_SECRET_KEY", "CRON_SECRET"), "eno-sandbox-v1", "partner-api-sandbox"),
 )
 
 

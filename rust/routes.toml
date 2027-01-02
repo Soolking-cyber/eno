@@ -1813,3 +1813,161 @@ probe = "/api/classroom/voices/probe/sample"
 probe_status = 401
 probe_has = '^\{"error":"auth_required"\}$'
 # --- end of the classroom ---
+
+# The sandbox of the partner API: sample listings, nothing stored. Mounted where ENO_RS_SANDBOX_KEY is set (eno-rs-keys.py);
+# it writes nothing but the limiter's rows. The document beside it is the group `openapi-sandbox`.
+[[group]]
+name = "v1-sandbox"
+owner = "group-3"
+on = false
+methods = ["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE"]
+paths = ["/api/v1/sandbox", "/api/v1/sandbox/keys", "/api/v1/sandbox/categories", "/api/v1/sandbox/listings", "/api/v1/sandbox/listings/{id}", "/api/v1/sandbox/exports", "/api/v1/sandbox/exports/{id}"]
+probe = "/api/v1/sandbox"
+probe_has = '"sandbox":true'
+
+# What the root of the API says to a method it does not have: the JSON 404 of an address nobody serves. Its GET is `v1-root`.
+[[group]]
+name = "v1-root-refusals"
+owner = "group-1"
+on = false
+methods = ["POST", "PUT", "PATCH", "DELETE"]
+paths = ["/api/v1"]
+
+# sellers-id and availability-skip: not before scripts/rust-login-small-reads.sql is on the server and `role.mjs --check` passes with its functions.
+# webmcp: not before the login may save a listing (the groups of listings-write), or two of its nine tools fail.
+
+[[group]]
+name = "categories"
+owner = "small-reads"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/categories"]
+probe = "/api/categories"
+probe_has = '"slug":"rentals"'
+
+[[group]]
+name = "businesses-top"
+owner = "small-reads"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/businesses/top"]
+probe = "/api/businesses/top"
+
+[[group]]
+name = "sellers-id"
+owner = "small-reads"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/sellers/{id}"]
+# trust-writes has the same address as `seller-page`: one of the two groups goes in. This one asks for functions, not for the columns of the legal identity.
+probe = "/api/sellers/cmt78nvif0000gpq48kvzmxjw"
+probe_has = '^\{"seller":\{"id":"cmt78nvif0000gpq48kvzmxjw",'
+
+[[group]]
+name = "brand-logo-by-slug"
+owner = "small-reads"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/api/brand-logo/{slug}"]
+probe = "/api/brand-logo/samsung"
+
+[[group]]
+name = "availability-skip"
+owner = "small-reads"
+on = false
+methods = ["POST"]
+paths = ["/api/availability/skip"]
+
+[[group]]
+name = "agent-search"
+owner = "small-reads"
+on = false
+methods = ["GET", "HEAD", "POST", "OPTIONS"]
+paths = ["/api/agent-search"]
+probe = "/api/agent-search?q=apartment"
+
+[[group]]
+name = "search-understand"
+owner = "small-reads"
+on = false
+methods = ["POST"]
+paths = ["/api/search/understand"]
+
+[[group]]
+name = "webmcp"
+owner = "small-reads"
+on = false
+methods = ["POST"]
+paths = ["/api/webmcp"]
+
+[[group]]
+name = "webmcp-used"
+owner = "small-reads"
+on = false
+methods = ["POST"]
+paths = ["/api/webmcp/used"]
+
+[[group]]
+name = "agents-md"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/agents.md", "/md/agents"]
+probe = "/agents.md"
+probe_has = 'canonical: "https://eno\.vn/agents\.md"'
+
+[[group]]
+name = "llms-sections"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/guides/llms.txt", "/md/llms-guides", "/teach-in-vietnam/llms.txt", "/md/llms-teach"]
+probe = "/guides/llms.txt"
+probe_has = '# eno\.vn guides'
+
+[[group]]
+name = "md-legal"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/md/privacy", "/md/terms", "/md/not-found"]
+probe = "/md/terms"
+probe_has = 'Version in force: '
+
+# From here the container needs ENO_RS_DATABASE_URL and the settings of the public reads.
+[[group]]
+name = "index-md"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/index.md", "/md/index"]
+probe = "/index.md"
+probe_has = 'canonical: "https://eno\.vn/"'
+
+[[group]]
+name = "llms-full"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/llms-full.txt", "/md/llms-full"]
+probe = "/llms-full.txt"
+probe_has = '## Guides'
+
+[[group]]
+name = "md-home"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/md/home"]
+probe = "/md/home?category=rentals"
+probe_has = '# eno\.vn listings for this view'
+
+# Also ENO_NEXT_URL: the twin is made from the page Next renders.
+[[group]]
+name = "md-twin"
+owner = "documents"
+on = false
+methods = ["GET", "HEAD"]
+paths = ["/md/twin"]
+probe = "/md/twin?p=about"
+probe_has = 'This is the markdown copy of'

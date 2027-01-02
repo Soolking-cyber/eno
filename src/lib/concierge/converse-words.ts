@@ -4,7 +4,7 @@
  * search word and "stop" in Korean kept the microphone coming back (review, 2026-12-31).
  */
 type Meant = 'end' | 'any' | 'yes' | 'no'
-const WORDS: Readonly<Record<Meant, string>> = {
+export const WORDS: Readonly<Record<Meant, string>> = {
   end: [
     "stop|arrête|arrêtez|c'est tout|c'est bon|ça suffit|non merci|merci|merci beaucoup|j'ai fini|terminé|au revoir",
     'стоп|хватит|достаточно|это всё|это все|всё|все|нет спасибо|спасибо|большое спасибо|закончили|пока',

@@ -121,6 +121,7 @@ fn everything() -> axum::Router {
         "NODE_ENV" => Some("production".to_owned()),
         "ENO_RS_PARTNER_KEYS" => Some("on".to_owned()),
         "ENO_RS_UCP_CHECKOUT" | "HIDDEN_DESK_OWNER_EMAILS" => checkout_env(name),
+        "ENO_RS_SANDBOX_KEY" => Some("0123456789abcdef".repeat(4)),
         "CF_TURN_KEY_ID" | "CF_TURN_KEY_API_TOKEN" => Some("nobody asks".to_owned()),
         "ENO_RS_SIGN_IN" => Some("on".to_owned()),
         "SUPABASE_INTERNAL_FETCH" => Some("true".to_owned()),
@@ -254,8 +255,9 @@ async fn every_group_of_routes_toml_is_here_with_its_probe() {
     let app = everything();
     for path in probes {
         let answer = ask(app.clone(), "GET", path).await;
-        // Apple's document is a 404 of its own without a team; that it is mounted is seen below.
-        if !path.ends_with("apple-app-site-association") {
+        // Apple's document is a 404 of its own without a team, and a page's Markdown twin without Next; that they are mounted is
+        // seen below.
+        if !path.ends_with("apple-app-site-association") && !path.starts_with("/md/twin?") {
             assert_ne!(answer.status(), StatusCode::NOT_FOUND, "{path}");
         }
     }
@@ -374,10 +376,16 @@ async fn the_counters_are_here_with_all_their_settings_or_not_at_all() {
     let half = pilot(with("ADMIN_EMAILS")).unwrap();
     let half = app(guard(), half, database(db).unwrap()).unwrap();
     let off = app(guard(), ours(), database(db).unwrap()).unwrap();
-    for (app, translate) in [(no_database, false), (half, true), (off, true)] {
+    // Two of them count nothing; what the mascot understands has to know which site it is.
+    let uncounted: [&[&str]; 3] = [
+        &[],
+        &["/api/translate", "/api/search/understand"],
+        &["/api/translate"],
+    ];
+    for (app, here) in [no_database, half, off].into_iter().zip(uncounted) {
         for path in WRITES {
             let there = ask(app.clone(), "PROBE", path).await.status() != StatusCode::NOT_FOUND;
-            assert_eq!(there, translate && path == "/api/translate", "{path}");
+            assert_eq!(there, here.contains(&path), "{path}");
         }
     }
 }
@@ -1078,6 +1086,13 @@ async fn a_route_that_lacks_what_it_needs_is_not_here() {
             "/md/pricing",
             "/api/native/promo-slides",
             "/webmcp.js",
+            "/md/privacy",
+            "/md/terms",
+            "/md/not-found",
+            "/guides/llms.txt",
+            "/md/llms-guides",
+            "/teach-in-vietnam/llms.txt",
+            "/md/llms-teach",
         ];
         let expected = if free.contains(&path) { 405 } else { 404 };
         assert_eq!(answer.status(), expected, "{path}");
@@ -1153,7 +1168,7 @@ fn the_fake_services_can_only_be_on_this_machine() {
     }
 }
 
-const WRITES: [&str; 22] = [
+const WRITES: [&str; 25] = [
     "/api/auth/email-link",
     "/api/auth/native-session",
     "/api/auth/password",
@@ -1167,6 +1182,7 @@ const WRITES: [&str; 22] = [
     "/api/listings/{id}/view",
     "/api/page-speed",
     "/api/page-visits",
+    "/api/search/understand",
     "/api/signup-prompt",
     "/api/site-stats",
     "/api/track/view",
@@ -1176,10 +1192,13 @@ const WRITES: [&str; 22] = [
     "/api/upload",
     "/api/upload/video/sign",
     "/api/upload/video/complete",
+    "/api/webmcp",
+    "/api/webmcp/used",
 ];
 
 /// What a signed-in person writes: the methods of the address, one that writes, and what a guest reads.
-const OWN_WRITES: [(&str, &str, &str, u16); 58] = [
+const OWN_WRITES: [(&str, &str, &str, u16); 59] = [
+    ("/api/availability/skip", "OPTIONS, POST", "POST", 401),
     (
         "/api/seller/identity/challenge",
         "OPTIONS, POST",
@@ -1461,6 +1480,15 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
             }
             continue;
         }
+        // One handler for every method: what a sample shop may do is in its own answers.
+        if path.starts_with("/api/v1/sandbox") && !path.ends_with("openapi.json") {
+            for asked in ["OPTIONS", "PROBE"] {
+                let answer = ask(app.clone(), asked, path).await;
+                let methods = "DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT";
+                assert_eq!(answer.headers()["allow"], methods, "{asked} {path}");
+            }
+            continue;
+        }
         // Each of its addresses has other methods beside the reading one.
         if let Some((_, methods)) = CLASSROOM
             .iter()
@@ -1476,9 +1504,14 @@ async fn a_ported_route_answers_methods_and_compression_as_next_does() {
             continue;
         }
         let options = ask(app.clone(), "OPTIONS", path).await;
+        // The Markdown of a 404 is what every method of it gets, OPTIONS too.
+        if path == "/md/not-found" {
+            assert_eq!(options.status(), StatusCode::NOT_FOUND);
+            continue;
+        }
         assert_eq!(options.status(), StatusCode::NO_CONTENT, "{path}");
         // Any website may ask, by POST too.
-        if path == "/ask" {
+        if path == "/ask" || path == "/api/agent-search" {
             let headers = options.headers();
             assert_eq!(
                 headers["access-control-allow-methods"],

@@ -824,6 +824,7 @@ dependencies = [
  "aho-corasick",
  "axum",
  "eno-ads",
+ "eno-agents",
  "eno-ai",
  "eno-base",
  "eno-bridge",

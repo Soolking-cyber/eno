@@ -5603,6 +5603,277 @@
    "src/lib/supabase/server.ts": "e6bb8e18d8f743bf"
   }
  },
+ "/api/v1/sandbox": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_sandbox_path.rs",
+  "files": {
+   "src/app/api/v1/sandbox/[[...path]]/route.ts": "847b8e612c2f0329",
+   "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/api/sandbox.ts": "2434ec3a0df80e52",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52"
+  }
+ },
+ "/api/v1/sandbox/keys": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_sandbox_path.rs",
+  "files": {
+   "src/app/api/v1/sandbox/[[...path]]/route.ts": "847b8e612c2f0329",
+   "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/api/sandbox.ts": "2434ec3a0df80e52",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52"
+  }
+ },
+ "/api/v1/sandbox/categories": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_sandbox_path.rs",
+  "files": {
+   "src/app/api/v1/sandbox/[[...path]]/route.ts": "847b8e612c2f0329",
+   "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/api/sandbox.ts": "2434ec3a0df80e52",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52"
+  }
+ },
+ "/api/v1/sandbox/listings": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_sandbox_path.rs",
+  "files": {
+   "src/app/api/v1/sandbox/[[...path]]/route.ts": "847b8e612c2f0329",
+   "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/api/sandbox.ts": "2434ec3a0df80e52",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52"
+  }
+ },
+ "/api/v1/sandbox/listings/{id}": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_sandbox_path.rs",
+  "files": {
+   "src/app/api/v1/sandbox/[[...path]]/route.ts": "847b8e612c2f0329",
+   "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/api/sandbox.ts": "2434ec3a0df80e52",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52"
+  }
+ },
+ "/api/v1/sandbox/exports": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_sandbox_path.rs",
+  "files": {
+   "src/app/api/v1/sandbox/[[...path]]/route.ts": "847b8e612c2f0329",
+   "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/api/sandbox.ts": "2434ec3a0df80e52",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52"
+  }
+ },
+ "/api/v1/sandbox/exports/{id}": {
+  "rust": "rust/crates/eno-partner/src/routes/v1_sandbox_path.rs",
+  "files": {
+   "src/app/api/v1/sandbox/[[...path]]/route.ts": "847b8e612c2f0329",
+   "src/lib/api/api-error.ts": "d9c9fe94c9369eff",
+   "src/lib/api/body.ts": "963ed424526f37ff",
+   "src/lib/api/discovery-links.ts": "6f7b434d5ff91953",
+   "src/lib/api/oauth.ts": "a76c2dd662628c75",
+   "src/lib/api/respond.ts": "4786a0b4fbe439d3",
+   "src/lib/api/sandbox.ts": "2434ec3a0df80e52",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52"
+  }
+ },
+ "/api/categories": {
+  "rust": "rust/crates/eno-listings/src/routes/categories.rs",
+  "files": {
+   "src/app/api/categories/route.ts": "c54c3aa5cc6db4d3",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/listing-condition.ts": "b55c7cfc37bcaa19",
+   "src/lib/taxonomy.ts": "a24fc626243f53b0"
+  }
+ },
+ "/api/businesses/top": {
+  "rust": "rust/crates/eno-listings/src/routes/businesses_top.rs",
+  "files": {"src/app/api/businesses/top/route.ts":"84d038a5f005d5c9","src/lib/api/handler.ts":"ad1e69812ab57b9a","src/lib/core/business-rail.ts":"509ed2bb834f67f6"}
+ },
+ "/api/sellers/{id}": {
+  "rust": "rust/crates/eno-browse/src/routes/sellers_id.rs",
+  "files": {
+   "src/app/api/sellers/[id]/route.ts": "2ced45713a62de60",
+   "src/lib/business-verification.ts": "47ddd771a2bbf18a",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/last-seen.ts": "a4d2210ce35daa19",
+   "src/lib/seller-metrics.ts": "70c90b73c1add155",
+   "src/lib/serialize.ts": "bfd2dcbeb46bf2fb",
+   "src/lib/service-deal.ts": "f61f5eab8a496920",
+   "src/lib/storefront-avatar.ts": "e36ba53aaaab1f6b",
+   "src/lib/storefront-gone.ts": "b6f62f083726cd62"
+  }
+ },
+ "/api/brand-logo/{slug}": {
+  "rust": "rust/crates/eno-listings/src/routes/brand_logo_slug.rs",
+  "files": {"src/app/api/brand-logo/[slug]/route.ts":"6bb563ad1a36880a","src/lib/brand-logo-url.ts":"6d4de4c47372d1bf"}
+ },
+ "/api/availability/skip": {
+  "rust": "rust/crates/eno-listings/src/routes/availability_skip.rs",
+  "files": {"src/app/api/availability/skip/route.ts":"a0f0b8489fcc45cf","src/lib/api/handler.ts":"ad1e69812ab57b9a"}
+ },
+ "/api/agent-search": {
+  "rust": "rust/crates/eno-agents/src/routes/agent_search.rs",
+  "files": {
+   "src/app/api/agent-search/route.ts": "9327ee4c1918e75e",
+   "src/app/api/mcp/search/tools.ts": "22b66b98b989e30b",
+   "src/lib/agent-search-intent.ts": "87d92c22be5511f6",
+   "src/lib/agent-search.ts": "e449406dfbfe0766",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52"
+  }
+ },
+ "/api/search/understand": {
+  "rust": "rust/crates/eno-concierge/src/routes/search_understand.rs",
+  "files": {
+   "src/app/api/search/understand/route.ts": "8285715ec964b37f",
+   "src/lib/api/handler.ts": "ad1e69812ab57b9a",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/concierge/converse.ts": "c35a6614b330d7ff",
+   "src/lib/concierge/page-state.ts": "ef8740fc05359612",
+   "src/lib/concierge/understand.ts": "6304a9fffb705b02",
+   "src/lib/ip-key.ts": "e18c15c5a467db25",
+   "src/lib/lang-pinned.ts": "134816e48b41265e"
+  }
+ },
+ "/api/webmcp": {
+  "rust": "rust/crates/eno-agents/src/routes/webmcp.rs",
+  "files": {"src/app/api/webmcp/route.ts":"b4b5900d8afa873b","src/lib/api/handler.ts":"ad1e69812ab57b9a","src/lib/webmcp-tools.ts":"ca2a484981e90f34"}
+ },
+ "/api/webmcp/used": {
+  "rust": "rust/crates/eno-metrics/src/routes/webmcp_used.rs",
+  "files": {
+   "src/app/api/webmcp/used/route.ts": "37f0c2bc824e86ef",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/consent-value.ts": "94984b792e9dd77b",
+   "src/lib/rum/store.ts": "3e5fab819e482469",
+   "src/lib/signup-prompt.ts#vnDay": "f7a4bfa29db481d3",
+   "src/lib/webmcp-script.ts": "087b40140693f770"
+  }
+ },
+ "/agents.md": {
+  "rust": "rust/crates/eno-agents/src/routes/md_agents.rs",
+  "files": {
+   "src/app/md/agents/route.ts": "7d7da555cac6f95f",
+   "src/app/md/markdown-response.ts": "e70390f1fa7db349",
+   "src/lib/agent-skills.ts": "2d75529515176f30",
+   "src/lib/mcp-registry.ts": "b55197f8901de082",
+   "src/lib/mcp/surfaces.ts": "d59700d0f6d7265a"
+  }
+ },
+ "/md/agents": {
+  "rust": "rust/crates/eno-agents/src/routes/md_agents.rs",
+  "files": {
+   "src/app/md/agents/route.ts": "7d7da555cac6f95f",
+   "src/app/md/markdown-response.ts": "e70390f1fa7db349",
+   "src/lib/agent-skills.ts": "2d75529515176f30",
+   "src/lib/mcp-registry.ts": "b55197f8901de082",
+   "src/lib/mcp/surfaces.ts": "d59700d0f6d7265a"
+  }
+ },
+ "/guides/llms.txt": {"rust":"rust/crates/eno-agents/src/routes/md_llms.rs","files":{"src/app/md/llms-guides/route.ts":"d41c9d10fcd411c7","src/lib/llms-txt.ts":"66ab8dc29f00d403"}},
+ "/md/llms-guides": {"rust":"rust/crates/eno-agents/src/routes/md_llms.rs","files":{"src/app/md/llms-guides/route.ts":"d41c9d10fcd411c7","src/lib/llms-txt.ts":"66ab8dc29f00d403"}},
+ "/teach-in-vietnam/llms.txt": {"rust":"rust/crates/eno-agents/src/routes/md_llms.rs","files":{"src/app/md/llms-teach/route.ts":"99ee6a625e6d757d","src/lib/llms-txt.ts":"66ab8dc29f00d403"}},
+ "/md/llms-teach": {"rust":"rust/crates/eno-agents/src/routes/md_llms.rs","files":{"src/app/md/llms-teach/route.ts":"99ee6a625e6d757d","src/lib/llms-txt.ts":"66ab8dc29f00d403"}},
+ "/md/privacy": {
+  "rust": "rust/crates/eno-agents/src/routes/md_static.rs",
+  "files": {"src/app/md/markdown-response.ts":"e70390f1fa7db349","src/app/md/privacy/route.ts":"5f46a3adfabf1c9c","src/lib/site-legal.ts":"52426b842c21b40d"}
+ },
+ "/md/terms": {
+  "rust": "rust/crates/eno-agents/src/routes/md_static.rs",
+  "files": {
+   "src/app/md/markdown-response.ts": "e70390f1fa7db349",
+   "src/app/md/terms/route.ts": "54454133c531ee04",
+   "src/lib/compliance/legal-amendment.ts": "fcf352f1ba598ea9",
+   "src/lib/compliance/legal-archive.ts": "58fcf74454e5d509",
+   "src/lib/site-legal.ts": "52426b842c21b40d"
+  }
+ },
+ "/md/not-found": {
+  "rust": "rust/crates/eno-agents/src/routes/md_static.rs",
+  "files": {"src/app/md/markdown-response.ts":"e70390f1fa7db349","src/app/md/not-found/route.ts":"506f9ac52f380652"}
+ },
+ "/index.md": {
+  "rust": "rust/crates/eno-agents/src/routes/md_llms.rs",
+  "files": {
+   "src/app/md/index/route.ts": "807ae99ef4c3f471",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/in-app-listing.ts": "1e38b3d49d9d8102",
+   "src/lib/llms-txt.ts": "66ab8dc29f00d403",
+   "src/lib/site-facts.ts": "edd6ae10fa726f67"
+  }
+ },
+ "/md/index": {
+  "rust": "rust/crates/eno-agents/src/routes/md_llms.rs",
+  "files": {
+   "src/app/md/index/route.ts": "807ae99ef4c3f471",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/in-app-listing.ts": "1e38b3d49d9d8102",
+   "src/lib/llms-txt.ts": "66ab8dc29f00d403",
+   "src/lib/site-facts.ts": "edd6ae10fa726f67"
+  }
+ },
+ "/llms-full.txt": {
+  "rust": "rust/crates/eno-agents/src/routes/md_llms.rs",
+  "files": {
+   "src/app/md/llms-full/route.ts": "e9d136bd7a81fe32",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/in-app-listing.ts": "1e38b3d49d9d8102",
+   "src/lib/llms-txt.ts": "66ab8dc29f00d403",
+   "src/lib/site-facts.ts": "edd6ae10fa726f67"
+  }
+ },
+ "/md/llms-full": {
+  "rust": "rust/crates/eno-agents/src/routes/md_llms.rs",
+  "files": {
+   "src/app/md/llms-full/route.ts": "e9d136bd7a81fe32",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/in-app-listing.ts": "1e38b3d49d9d8102",
+   "src/lib/llms-txt.ts": "66ab8dc29f00d403",
+   "src/lib/site-facts.ts": "edd6ae10fa726f67"
+  }
+ },
+ "/md/home": {
+  "rust": "rust/crates/eno-agents/src/routes/md_home.rs",
+  "files": {
+   "src/app/api/listings/feed-payload.ts": "84242d7b8fedc9fd",
+   "src/app/api/listings/feed-query.ts": "25dc76f80a716503",
+   "src/app/md/home/route.ts": "b19851478c933781",
+   "src/app/md/markdown-response.ts": "e70390f1fa7db349",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/explorer-url.ts": "1416d961b92d6170",
+   "src/lib/home-md-listings.ts": "b106424f3030cf57",
+   "src/lib/in-app-listing.ts": "1e38b3d49d9d8102"
+  }
+ },
+ "/md/twin": {
+  "rust": "rust/crates/eno-agents/src/routes/md_twin.rs",
+  "files": {
+   "src/app/md/markdown-response.ts": "e70390f1fa7db349",
+   "src/app/md/twin/route.ts": "df96c8c31d4811fc",
+   "src/lib/client-ip.ts": "e54ba15f6bb97b52",
+   "src/lib/edition-scope.ts": "99e7af32e51b7a84",
+   "src/lib/markdown-twin.ts": "e8d960e38d122948",
+   "src/lib/teachers/constants.ts": "5fe37c9e5b26df13"
+  }
+ },
  "/api/cron/new-apple": {
   "rust": "rust/crates/eno-imports/src/new_apple_night.rs",
   "files": {

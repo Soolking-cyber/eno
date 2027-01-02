@@ -11,3 +11,4 @@ pub mod site_stats;
 pub mod track_outcome;
 pub mod track_rental_journey;
 pub mod track_view;
+pub mod webmcp_used;

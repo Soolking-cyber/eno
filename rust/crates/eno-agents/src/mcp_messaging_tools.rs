@@ -13,7 +13,7 @@ use std::sync::{Arc, LazyLock, OnceLock};
 
 use axum::response::{IntoResponse, Response};
 use eno_base::{
-    edition::EditionConfig, log::log_info, review_seat_accounts::is_review_seat_email,
+    edition::EditionConfig, log::log_info, review_seat_accounts::STORE_REVIEW_SEAT_EMAILS,
     taxonomy::takes_offers, teachers_constants::TEACHER_LISTING_TYPE,
 };
 use eno_chat::routes::{
@@ -298,8 +298,8 @@ enum Call<'a> {
 
 /// Everything outside this file: the database, the limiter and the chat routes. The tests replay the TypeScript against a fake one.
 trait World: Sync {
-    /// None: no such profile.
-    async fn email(&self, profile: &str) -> Result<Option<Option<String>>, Error>;
+    /// Whether the account is a store-review test account. None: no such profile.
+    async fn seat(&self, profile: &str) -> Result<Option<bool>, Error>;
     async fn listing(&self, id: &str) -> Result<Option<Wanted>, Error>;
     /// The thread of `me` as the buyer about this listing.
     async fn thread_of_listing(&self, me: &str, listing: &str) -> Result<Option<String>, Error>;
@@ -499,8 +499,8 @@ async fn thread_budgets<W: World>(
 
 /// Whether the account is a store-review test account.
 async fn writer_checks<W: World>(w: &W, me: &str) -> Outcome<bool> {
-    match w.email(me).await? {
-        Some(email) => Ok(is_review_seat_email(email.as_deref())),
+    match w.seat(me).await? {
+        Some(seat) => Ok(seat),
         None => refused("auth_required", "This account no longer exists."),
     }
 }
@@ -515,8 +515,7 @@ async fn only_seats<W: World>(w: &W, counterparts: Vec<Option<String>>) -> Outco
     }
     let mut all = !ids.is_empty();
     for id in &ids {
-        let email = w.email(id).await?.flatten();
-        all &= is_review_seat_email(email.as_deref());
+        all &= w.seat(id).await? == Some(true);
     }
     if !all {
         return refused(
@@ -1110,8 +1109,6 @@ async fn run<W: World>(w: &W, asking: &Asking<'_>, args: &Map<String, Value>) ->
 struct Kept {
     conversations: Arc<Conversations>,
     threads: Threads,
-    /// With what an agent reads a thread. None: Next answers the chats of agents, and here a thread is refused.
-    session_of: Option<fn(Uuid) -> Uuid>,
     messages: Arc<ThreadMessages>,
     scope: OnceLock<Result<EditionScope, String>>,
 }
@@ -1121,6 +1118,8 @@ static KEPT: LazyLock<Kept> = LazyLock::new(Kept::default);
 struct Live<'a> {
     cx: &'a Cx,
     kept: &'a Kept,
+    /// With what an agent reads a thread. None: a thread is refused.
+    session: Option<Uuid>,
     agent: AgentActor,
 }
 
@@ -1154,16 +1153,20 @@ fn ok_body<T: serde::Serialize>(body: &T) -> (u16, Value) {
 }
 
 impl World for Live<'_> {
-    async fn email(&self, profile: &str) -> Result<Option<Option<String>>, Error> {
+    /// The address itself stays in the database: the service's login may not read it.
+    async fn seat(&self, profile: &str) -> Result<Option<bool>, Error> {
         let Ok(profile) = Uuid::try_parse(profile) else {
             return Err(Error::Other("the account is no uuid".to_owned()));
         };
-        let email = sqlx::query_scalar(r#"SELECT email FROM "Profile" WHERE id = $1"#)
-            .bind(profile)
-            .fetch_optional(&self.cx.db)
-            .await
-            .map_err(DbError::from)?;
-        Ok(email)
+        let seat = sqlx::query_scalar(
+            r#"SELECT public.has_one_of_the_addresses(id, $2) FROM "Profile" WHERE id = $1"#,
+        )
+        .bind(profile)
+        .bind(&STORE_REVIEW_SEAT_EMAILS[..])
+        .fetch_optional(&self.cx.db)
+        .await
+        .map_err(DbError::from)?;
+        Ok(seat)
     }
 
     async fn listing(&self, id: &str) -> Result<Option<Wanted>, Error> {
@@ -1269,7 +1272,7 @@ impl World for Live<'_> {
                 let me = agent.profile_id;
                 let reader = Reader {
                     me,
-                    session: self.kept.session_of.map(|of| of(me)),
+                    session: self.session,
                     // ⛔ An agent is never the support desk.
                     staff: false,
                 };
@@ -1287,7 +1290,8 @@ impl World for Live<'_> {
                 }
             }
             Call::Send(id, body) => {
-                let sent = self.kept.messages.send_by_agent(cx, agent, id, body);
+                let sent = &self.kept.messages;
+                let sent = sent.send_by_agent_in(cx, agent, self.session, id, body);
                 match sent.await {
                     Ok(sent) => ok_body(&sent),
                     Err(refusal) => said(refusal).await,
@@ -1320,7 +1324,8 @@ pub struct ApiAuth {
     pub profile_id: String,
 }
 
-/// The handler of one chat tool; `args` as [`parse_messaging_args`] gave them.
+/// The handler of one chat tool; `args` as [`parse_messaging_args`] gave them. Without a session of the person no thread opens: those
+/// calls stay with Next.
 ///
 /// # Errors
 /// [`ToolFailure::Tool`] is what the agent reads; [`ToolFailure::Internal`] is for the log.
@@ -1330,22 +1335,37 @@ pub async fn call_messaging_tool(
     name: &str,
     args: Map<String, Value>,
 ) -> Result<Value, ToolFailure> {
+    call_in_session(st, auth, None, name, args).await
+}
+
+/// [`call_messaging_tool`] for an agent in the person's own browser: `session` is theirs, and the auth server has just said yes to it.
+///
+/// # Errors
+/// As [`call_messaging_tool`].
+pub async fn call_in_session(
+    st: &Cx,
+    auth: &ApiAuth,
+    session: Option<Uuid>,
+    name: &str,
+    args: Map<String, Value>,
+) -> Result<Value, ToolFailure> {
     let profile_id = Uuid::try_parse(&auth.profile_id);
     let profile_id = profile_id.map_err(|_| failed("the account is no uuid"))?;
-    call_with(st, &KEPT, auth, profile_id, name, &args).await
+    call_with(st, &KEPT, auth, (profile_id, session), name, &args).await
 }
 
 async fn call_with(
     st: &Cx,
     kept: &Kept,
     auth: &ApiAuth,
-    profile_id: Uuid,
+    (profile_id, session): (Uuid, Option<Uuid>),
     name: &str,
     args: &Map<String, Value>,
 ) -> Result<Value, ToolFailure> {
     let live = Live {
         cx: st,
         kept,
+        session,
         agent: AgentActor {
             profile_id,
             key_id: auth.key_id.clone(),

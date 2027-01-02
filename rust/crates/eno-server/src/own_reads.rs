@@ -63,6 +63,8 @@ pub struct OwnReads {
     fetch: Fetch,
     bridge: Bridge,
     config: Arc<Config>,
+    /// `config` with the settings of models and translators: for what saves a listing.
+    saving: Arc<Config>,
     /// The private files of teachers. For their routes alone.
     files: Option<Storage>,
     /// What a call needs. For its routes alone.
@@ -95,6 +97,10 @@ pub fn own_reads(var: impl Fn(&str) -> Option<String>) -> Result<OwnReads, Strin
         values.push((RELAY_OF_NEXT.to_owned(), relay));
     }
     let relay = calls::relay_or_none(&var, &values);
+    let models = crate::SETTINGS
+        .iter()
+        .filter_map(|name| Some(((*name).to_owned(), var(name)?)));
+    let saving = Config::new(values.iter().cloned().chain(models).collect::<Vec<_>>());
     let config = Config::new(values);
     SupabaseHttp::new(&config)?.ok_or("the auth server is not set")?;
     Ok(OwnReads {
@@ -102,6 +108,7 @@ pub fn own_reads(var: impl Fn(&str) -> Option<String>) -> Result<OwnReads, Strin
         bridge,
         config: Arc::new(config),
         relay,
+        saving: Arc::new(saving),
         files: teachers::files_or_none(var),
     })
 }
@@ -131,8 +138,8 @@ impl OwnReads {
             report_appeal, reports_id_supplement,
         };
         use eno_listings::routes::{
-            handle, handle_check, own_takedown, saved_listings, saved_listings_price_alerts,
-            saved_searches, saved_searches_id,
+            availability_skip, handle, handle_check, own_takedown, saved_listings,
+            saved_listings_price_alerts, saved_searches, saved_searches_id,
         };
 
         // Anywhere else it answers 204 and records nothing, and a choice that nobody recorded cannot be made good.
@@ -170,6 +177,11 @@ impl OwnReads {
             Some(relay) => calls::routes(relay, &cx),
             None => Router::new(),
         };
+        // The browser agent's tools save listings as the MCP server does.
+        let webmcp = eno_agents::routes::webmcp::routes().with_state(Cx {
+            config: self.saving,
+            ..cx.clone()
+        });
         let teachers = teachers::routes(self.files.as_ref()).with_state(Cx {
             storage: self.files,
             ..cx.clone()
@@ -186,6 +198,7 @@ impl OwnReads {
             .merge(me::routes())
             .merge(account::routes())
             .merge(dashboard::routes())
+            .merge(availability_skip::routes())
             .merge(saved_listings::routes())
             .merge(saved_listings_price_alerts::routes())
             .merge(saved_searches::routes(to_next))
@@ -231,6 +244,7 @@ impl OwnReads {
             .with_state(cx)
             .merge(teachers)
             .merge(calls)
+            .merge(webmcp)
             .layer(map_response(kept_by_nobody))
     }
 }

@@ -23,7 +23,7 @@ use eno_metrics::{
     page_visits_store::PageVisits,
     routes::{
         csp_report, page_speed, page_visits, signup_prompt, site_stats, track_outcome,
-        track_rental_journey, track_view,
+        track_rental_journey, track_view, webmcp_used,
     },
 };
 use eno_session::admin::Caller;
@@ -133,6 +133,7 @@ impl Counters {
                 rum.clone(),
                 config,
             ))
+            .merge(webmcp_used::routes(rum.clone(), config))
             .merge(buy_id::routes(
                 who.clone(),
                 scope.clone(),

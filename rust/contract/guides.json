@@ -3,13 +3,13 @@
  "unlisted": ["goplus-rentals-ho-chi-minh-city","goplus-thue-nha"],
  "guides": [
   {"slug":"international-driving-permit-vietnam","lang":"en","published":"2026-11-05","updated":"2027-01-01","released":"2026-11-05","reviewed":"2027-01-01","reviewedDigest":"ce64eb961ab17d2e","pair":"bang-lai-xe-quoc-te-lai-xe-o-viet-nam"},
-  {"slug":"thue-xe-dien-vinfast-tphcm","lang":"vi","published":"2026-11-05","updated":"2026-12-27","released":"2026-11-05","reviewed":"2026-12-27","reviewedDigest":"78621b3a2e24459d","pair":"vinfast-electric-scooter-and-car-rental-ho-chi-minh-city"},
+  {"slug":"thue-xe-dien-vinfast-tphcm","lang":"vi","published":"2026-11-05","updated":"2026-12-27","released":"2026-11-05","reviewed":"2026-12-27","reviewedDigest":"618606fcfe5e5f29","pair":"vinfast-electric-scooter-and-car-rental-ho-chi-minh-city"},
   {"slug":"thue-xe-may-sai-gon-kinh-nghiem","lang":"vi","published":"2026-11-06","updated":"2027-01-01","released":"2026-11-06","reviewed":"2027-01-01","reviewedDigest":"8df10822185e4bcd","pair":"renting-a-motorbike-in-ho-chi-minh-city"},
   {"slug":"renting-a-motorbike-in-vietnam","lang":"en","published":"2026-11-09","updated":"2027-01-01","released":"2026-11-09","reviewed":"2026-12-31","reviewedDigest":"def4865a6c43ff90","pair":"kinh-nghiem-thue-xe-may-viet-nam"},
   {"slug":"hire-a-foreign-english-teacher-in-vietnam","lang":"en","published":"2026-11-11","updated":"2027-01-01","released":"2026-11-11","reviewed":"2027-01-01","reviewedDigest":"31636e8f60d4ed3a","pair":"tuyen-giao-vien-nuoc-ngoai-day-tieng-anh"},
-  {"slug":"renting-to-foreigners-ho-chi-minh-city","lang":"en","published":"2026-11-11","updated":"2027-01-01","released":"2026-11-11","reviewed":"2027-01-01","reviewedDigest":"ebe97ce43a2471e3","pair":"cho-nguoi-nuoc-ngoai-thue-nha-tphcm"},
+  {"slug":"renting-to-foreigners-ho-chi-minh-city","lang":"en","published":"2026-11-11","updated":"2027-01-02","released":"2026-11-11","reviewed":"2026-12-31","reviewedDigest":"8de8925ccffcd9df","pair":"cho-nguoi-nuoc-ngoai-thue-nha-tphcm"},
   {"slug":"tuyen-giao-vien-nuoc-ngoai-day-tieng-anh","lang":"vi","published":"2026-11-11","updated":"2027-01-01","released":"2026-11-11","reviewed":"2027-01-01","reviewedDigest":"cbed4413c13b6a15","pair":"hire-a-foreign-english-teacher-in-vietnam"},
-  {"slug":"cho-nguoi-nuoc-ngoai-thue-nha-tphcm","lang":"vi","published":"2026-11-12","updated":"2027-01-01","released":"2026-11-12","reviewed":"2027-01-01","reviewedDigest":"6a1c8dc446f59289","pair":"renting-to-foreigners-ho-chi-minh-city"},
+  {"slug":"cho-nguoi-nuoc-ngoai-thue-nha-tphcm","lang":"vi","published":"2026-11-12","updated":"2027-01-02","released":"2026-11-12","reviewed":"2027-01-02","reviewedDigest":"8a7e23340a8970e8","pair":"renting-to-foreigners-ho-chi-minh-city"},
   {"slug":"kinh-nghiem-thue-xe-may-viet-nam","lang":"vi","published":"2026-11-12","updated":"2027-01-01","released":"2026-11-12","reviewed":"2026-12-31","reviewedDigest":"8cd0cff764410c2f","pair":"renting-a-motorbike-in-vietnam"},
   {"slug":"vinfast-electric-scooter-and-car-rental-ho-chi-minh-city","lang":"en","published":"2026-11-12","updated":"2026-12-20","released":"2026-11-12","reviewed":"2026-12-20","reviewedDigest":"6f496abd58e152eb","pair":"thue-xe-dien-vinfast-tphcm"},
   {"slug":"bang-lai-xe-quoc-te-lai-xe-o-viet-nam","lang":"vi","published":"2026-11-13","updated":"2027-01-01","released":"2026-11-13","reviewed":"2027-01-01","reviewedDigest":"198d0a6205a509d6","pair":"international-driving-permit-vietnam"},
@@ -289,20 +289,20 @@
   {"slug":"teaching-teachers-jobs","lang":"en","published":"2026-12-16","updated":"2027-01-01","released":"2026-12-16","reviewed":"2027-01-01","reviewedDigest":"f5dcc69a328bdbdd","pair":"viec-lam-giao-vien-tieng-anh-tai-viet-nam-2026"},
   {"slug":"viec-lam-giao-vien-tieng-anh-tai-viet-nam-2026","lang":"vi","published":"2026-12-16","updated":"2027-01-01","released":"2026-12-16","reviewed":"2027-01-01","reviewedDigest":"05a48f4fbdf4fe8d","pair":"teaching-teachers-jobs"},
   {"slug":"selling-up-before-leaving-vietnam","lang":"en","published":"2026-12-17","updated":"2027-01-01","released":"2026-12-17","reviewed":"2027-01-01","reviewedDigest":"70961b54d182795f","pair":"thanh-ly-do-truoc-khi-roi-viet-nam-ban-noi-that-xe-may"},
-  {"slug":"short-term-apartment-rental-ho-chi-minh-city","lang":"en","published":"2026-12-17","updated":"2027-01-01","released":"2026-12-17","reviewed":"2027-01-01","reviewedDigest":"c0bdfd8bf0160b94","pair":"thue-can-ho-ngan-han-sai-gon-1-3-thang"},
+  {"slug":"short-term-apartment-rental-ho-chi-minh-city","lang":"en","published":"2026-12-17","updated":"2027-01-02","released":"2026-12-17","reviewed":"2027-01-02","reviewedDigest":"996c53d4e686c0e4","pair":"thue-can-ho-ngan-han-sai-gon-1-3-thang"},
   {"slug":"is-15-million-dong-a-month-a-fair-price-for-a-1-bedroom-in-district-1","lang":"en","published":"2026-12-17","reviewed":"2027-01-01","reviewedDigest":"e6dd721303fb7dc2","pair":"gia-thue-can-ho-1-phong-ngu-quan-1-tphcm"},
   {"slug":"aeo-get-products-found-by-ai-vietnam","lang":"en","published":"2026-12-17","reviewed":"2026-12-16","reviewedDigest":"ed71c789bc54042e","pair":"aeo-la-gi"},
   {"slug":"aeo-la-gi","lang":"vi","published":"2026-12-17","reviewed":"2026-12-16","reviewedDigest":"ca68b771918520e1","pair":"aeo-get-products-found-by-ai-vietnam"},
   {"slug":"thanh-ly-do-truoc-khi-roi-viet-nam-ban-noi-that-xe-may","lang":"vi","published":"2026-12-17","updated":"2027-01-01","released":"2026-12-17","reviewed":"2027-01-01","reviewedDigest":"e523e30ccc2facff","pair":"selling-up-before-leaving-vietnam"},
-  {"slug":"thue-can-ho-ngan-han-sai-gon-1-3-thang","lang":"vi","published":"2026-12-17","updated":"2027-01-01","released":"2026-12-17","reviewed":"2027-01-01","reviewedDigest":"112ddfdbe910c4f8","pair":"short-term-apartment-rental-ho-chi-minh-city"},
+  {"slug":"thue-can-ho-ngan-han-sai-gon-1-3-thang","lang":"vi","published":"2026-12-17","updated":"2027-01-02","released":"2026-12-17","reviewed":"2027-01-02","reviewedDigest":"26cbc9901b1b3596","pair":"short-term-apartment-rental-ho-chi-minh-city"},
   {"slug":"gia-thue-can-ho-1-phong-ngu-quan-1-tphcm","lang":"vi","published":"2026-12-17","reviewed":"2027-01-01","reviewedDigest":"602f02452f0115ef","pair":"is-15-million-dong-a-month-a-fair-price-for-a-1-bedroom-in-district-1"},
   {"slug":"hiring-a-housekeeper-in-ho-chi-minh-city","lang":"en","published":"2026-12-18","updated":"2027-01-01","released":"2026-12-18","reviewed":"2026-12-31","reviewedDigest":"a363feb57675300a","pair":"giup-viec-nha"},
   {"slug":"moving-house-in-hanoi","lang":"en","published":"2026-12-18","updated":"2027-01-01","released":"2026-12-18","reviewed":"2027-01-01","reviewedDigest":"6aed9271edca99a7","pair":"chuyen-nha-tron-goi-ha-noi"},
   {"slug":"chuyen-nha-tron-goi-ha-noi","lang":"vi","published":"2026-12-18","updated":"2027-01-01","released":"2026-12-18","reviewed":"2027-01-01","reviewedDigest":"0a17231e92450f98","pair":"moving-house-in-hanoi"},
   {"slug":"giup-viec-nha","lang":"vi","published":"2026-12-18","updated":"2027-01-01","released":"2026-12-18","reviewed":"2026-12-31","reviewedDigest":"d807c6f7ad9c306d","pair":"hiring-a-housekeeper-in-ho-chi-minh-city"},
-  {"slug":"sell-used-motorbike-ho-chi-minh-city","lang":"en","published":"2026-12-19","updated":"2027-01-01","released":"2026-12-19","reviewed":"2027-01-01","reviewedDigest":"ad64b6729a91e61d","pair":"ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai"},
+  {"slug":"sell-used-motorbike-ho-chi-minh-city","lang":"en","published":"2026-12-19","updated":"2027-01-02","released":"2026-12-19","reviewed":"2027-01-02","reviewedDigest":"009d917dc0e28628","pair":"ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai"},
   {"slug":"furnished-apartments-for-rent-ho-chi-minh-city","lang":"en","published":"2026-12-19","updated":"2027-01-01","released":"2026-12-19","reviewed":"2027-01-01","reviewedDigest":"22a2ddd60d17dffa","pair":"thue-can-ho-full-noi-that-tphcm-gia-theo-dien-tich"},
-  {"slug":"ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai","lang":"vi","published":"2026-12-19","updated":"2027-01-01","released":"2026-12-19","reviewed":"2027-01-01","reviewedDigest":"9e2db68408c4949b","pair":"sell-used-motorbike-ho-chi-minh-city"},
+  {"slug":"ban-xe-may-cu-sai-gon-nguoi-nuoc-ngoai","lang":"vi","published":"2026-12-19","updated":"2027-01-02","released":"2026-12-19","reviewed":"2027-01-02","reviewedDigest":"d4c87f119dae1b94","pair":"sell-used-motorbike-ho-chi-minh-city"},
   {"slug":"thue-can-ho-full-noi-that-tphcm-gia-theo-dien-tich","lang":"vi","published":"2026-12-19","updated":"2027-01-01","released":"2026-12-19","reviewed":"2027-01-01","reviewedDigest":"4b4c86235957046c","pair":"furnished-apartments-for-rent-ho-chi-minh-city"},
   {"slug":"used-cars-for-sale-vietnam","lang":"en","published":"2026-12-20","updated":"2027-01-01","released":"2026-12-20","reviewed":"2027-01-01","reviewedDigest":"a82fbac6ece17783","pair":"mua-ban-o-to-cu-gia-kiem-tra-sang-ten"},
   {"slug":"mua-ban-o-to-cu-gia-kiem-tra-sang-ten","lang":"vi","published":"2026-12-20","updated":"2027-01-01","released":"2026-12-20","reviewed":"2027-01-01","reviewedDigest":"c8b0e77e3383c11e","pair":"used-cars-for-sale-vietnam"},
@@ -740,7 +740,7 @@
   },
   "cho-nguoi-nuoc-ngoai-thue-nha-tphcm": {
    "h1": "Cho người nước ngoài thuê nhà ở TP.HCM: hợp đồng, tiền cọc, thuế và cách định giá",
-   "description": "Hợp đồng không bắt buộc công chứng, ngưỡng thuế cho thuê nhà mới từ 2026, tiền cọc, câu khách nước ngoài hay hỏi và giá thuê theo eno.vn Rent Index ngày 10/11/2026."
+   "description": "Hợp đồng, tiền cọc, khai báo tạm trú, trần tiền điện, ngưỡng thuế cho thuê nhà 2026, hạn 31/1/2027 và giá chào thuê theo quận ngày 30/12/2026."
   },
   "cho-thue-can-ho-nguoi-nuoc-ngoai-tphcm": {
    "h1": "Cho người nước ngoài thuê căn hộ ở TP.HCM: giá thuê, hợp đồng, tiền cọc và đăng tin",
@@ -1784,7 +1784,7 @@
   },
   "renting-to-foreigners-ho-chi-minh-city": {
    "h1": "Renting your home to foreigners in Ho Chi Minh City: lease, deposit, tax and pricing",
-   "description": "Lease rules, deposits in đồng, the 2026 rental tax threshold, what foreign tenants ask, and asking rents from the eno.vn Rent Index of 10 November 2026."
+   "description": "Lease rules, deposits, the 2026 rental tax threshold and 31 January 2027 deadline, what foreign tenants ask, and asking rents by district at 30 December 2026."
   },
   "review-trung-tam-tieng-anh-tphcm": {
    "h1": "Review trung tâm tiếng Anh ở TP.HCM: chọn trung tâm nào và kiểm tra gì trước khi đóng học phí",
@@ -1892,7 +1892,7 @@
   },
   "short-term-apartment-rental-ho-chi-minh-city": {
    "h1": "Short-term apartment rental in Ho Chi Minh City for one to three months, without a big deposit",
-   "description": "Where to rent a flat in Ho Chi Minh City for one to three months: deposits, notice and what the price includes, plus how to check a quoted rent against the median."
+   "description": "Where to rent a flat in Ho Chi Minh City for one to three months: deposits, notice and what the price includes, plus how to check whether a quoted rent is fair."
   },
   "smartphone-under-100": {
    "h1": "Smartphone under $100: what you can buy in Vietnam, new or used",
@@ -2032,7 +2032,7 @@
   },
   "thue-can-ho-ngan-han-sai-gon-1-3-thang": {
    "h1": "Thuê căn hộ ngắn hạn ở TP. Hồ Chí Minh 1–3 tháng mà không phải đặt cọc nhiều",
-   "description": "Thuê căn hộ ở TP. Hồ Chí Minh từ một đến ba tháng: tiền cọc, thời gian báo trước, giá đã gồm những gì và cách đối chiếu giá chào thuê với mức trung vị."
+   "description": "Thuê căn hộ ở TP. Hồ Chí Minh từ một đến ba tháng ở đâu: tiền cọc, thời hạn báo trước, giá gồm những gì và cách kiểm tra giá được báo có hợp lý không."
   },
   "thue-can-ho-nuoi-thu-cung-tphcm": {
    "h1": "Thuê căn hộ cho nuôi thú cưng ở TP. Hồ Chí Minh với ngân sách tầm trung",

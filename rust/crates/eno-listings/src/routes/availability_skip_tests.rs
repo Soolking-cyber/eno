@@ -108,6 +108,12 @@ fn token(sub: Option<&Value>) -> String {
     let mut claims = json!({ "exp": 4_102_444_800_u64 });
     if let Some(sub) = sub {
         claims["sub"] = sub.clone();
+        // Each person's session has the person's id, spelled as the auth server does.
+        let digits = |sub: &str| sub.replace(|c: char| !c.is_ascii_hexdigit(), "");
+        let session = sub
+            .as_str()
+            .and_then(|sub| Uuid::try_parse(&digits(sub)).ok());
+        claims["session_id"] = session.map_or_else(|| sub.clone(), |id| json!(id.to_string()));
     }
     format!("{}.{}.c2ln", part(json!({ "alg": "HS256" })), part(claims))
 }
@@ -232,9 +238,12 @@ async fn answers_and_rows_as_typescript() {
             .await
             .unwrap();
     };
-    run(r#"DELETE FROM "Profile""#.into()).await;
+    run(include_str!("../../../../../scripts/rust-login-small-reads.sql").into()).await;
+    run(r#"DELETE FROM auth.sessions; DELETE FROM "Profile""#.into()).await;
     run(format!(
-        r#"INSERT INTO "Profile" ("id", "unsubscribeToken", "updatedAt") VALUES ('{P}', 't1', '2020-01-01'), ('{Q}', 't2', '2020-01-01')"#
+        r#"INSERT INTO "Profile" ("id", "unsubscribeToken", "updatedAt") VALUES ('{P}', 't1', '2020-01-01'), ('{Q}', 't2', '2020-01-01');
+           INSERT INTO auth.users (id) VALUES ('{P}'), ('{Q}') ON CONFLICT DO NOTHING;
+           INSERT INTO auth.sessions (id, user_id) VALUES ('{P}', '{P}'), ('{Q}', '{Q}')"#
     ))
     .await;
     let mut look = PgConnection::connect(&url).await.unwrap();
@@ -247,7 +256,9 @@ async fn answers_and_rows_as_typescript() {
         .unwrap()
     };
     let auth = auth_server().await;
-    let (routes, _db) = routes_on(&url, Some(&auth), "http://127.0.0.1:1");
+    // `ENO_SMALL_READS_LOGIN`: the same database with the rights of the service's login (`w/small-reads/oracle/role.sh`).
+    let login = std::env::var("ENO_SMALL_READS_LOGIN").unwrap_or_else(|_| url.clone());
+    let (routes, _db) = routes_on(&login, Some(&auth), "http://127.0.0.1:1");
 
     let cases = cases();
     assert_eq!(cases.len(), 45);
@@ -282,5 +293,11 @@ async fn answers_and_rows_as_typescript() {
         answers,
         [r#"{"ok":true,"skips":1}"#, r#"{"ok":true,"skips":2}"#]
     );
+    assert_eq!(rows().await[0].0, 2);
+
+    // A session the auth server has ended counts nothing.
+    run(format!("DELETE FROM auth.sessions WHERE user_id = '{P}'")).await;
+    let answer = post_as(&routes, P).await;
+    assert_eq!(answer, (200, r#"{"ok":true,"skips":0}"#.to_owned()));
     assert_eq!(rows().await[0].0, 2);
 }
