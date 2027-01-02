@@ -10,6 +10,7 @@ import { formatOutput, runTool } from '@/lib/tools/run'
 import type { CalculatorSpec, ToolInput } from '@/lib/tools/spec'
 import { moneyLocale } from '@/lib/vnd'
 import { SellFromPrice } from '@/components/marketplace/sell-from-price'
+import { answerFirst } from './answer-first'
 
 /**
  * A generated tool's calculator (src/lib/tools/spec.ts), live in the reader's browser: the spec's inputs as fields, its outputs
@@ -131,7 +132,7 @@ export function GeneratedToolCalculator({ spec }: { spec: CalculatorSpec }) {
   const reads = spec.inputs.map((i) => ({ input: i, ...readInput(i) }))
   const values = reads.every((x) => x.read.ok) ? Object.fromEntries(reads.map((x) => [x.input.id, x.read.ok ? x.read.value : 0])) : null
   const run = values ? runTool(spec, values) : null
-  const [first, ...rest] = spec.outputs
+  const [first, ...rest] = answerFirst(spec)
   const shown = (v: number | null | undefined, format: CalculatorSpec['outputs'][number]['format']) =>
     v === null || v === undefined ? tr('Cannot compute with these figures', 'Không tính được với các số này') : formatOutput(v, format, lang)
 
@@ -166,7 +167,7 @@ export function GeneratedToolCalculator({ spec }: { spec: CalculatorSpec }) {
                 {rest.map((o) => (
                   <div key={o.id} className="flex justify-between gap-4">
                     <dt className="text-body">{c(o.label)}</dt>
-                    <dd className="text-foreground">{shown(run.outputs[o.id], o.format)}</dd>
+                    <dd className={`text-end text-foreground ${typeof run.outputs[o.id] === 'number' ? 'shrink-0' : ''}`}>{shown(run.outputs[o.id], o.format)}</dd>
                   </div>
                 ))}
               </dl>

@@ -19,7 +19,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "District 1 is the old commercial and administrative centre of Ho Chi Minh City. It has the cathedral, the central post office, City Hall, Ben Thanh Market and the Nguyen Hue pedestrian street, all within walking distance of each other. If you rent there, you trade space and quiet for being close to almost everything, and you pay for it."
+          "text": "District 1 is the old commercial and administrative centre of Ho Chi Minh City. It has the cathedral, the central post office, City Hall, Ben Thanh Market and the Nguyen Hue pedestrian street, all within walking distance of each other. If you rent there, you trade space and quiet for being close to almost everything, and you pay for it. It is small: about 7.7 km², with about 246,000 people before the 2025 change, according to [Thanh Niên](https://thanhnien.vn/tphcm-sap-nhap-phuong-quan-1-de-xuat-con-4-phuong-co-ten-sai-gon-185250414211226226.htm)."
         },
         {
           "type": "p",
@@ -359,6 +359,10 @@
       "a": "District 1 is the historic centre of Ho Chi Minh City. It is home to Notre Dame Cathedral, the Saigon Central Post Office, Reunification Palace, Nguyen Hue Street and Ben Thanh Market. Since 1 July 2025 it has officially been four wards: Sai Gon, Ben Thanh, Tan Dinh and Cau Ong Lanh. Locals, landlords and rental listings still call the area District 1."
     },
     {
+      "q": "How big is District 1 in Ho Chi Minh City?",
+      "a": "District 1 covers about 7.7 km², and about 246,000 people lived there before its ten wards became four in July 2025, according to Thanh Niên newspaper in April 2025."
+    },
+    {
       "q": "What does HCM mean in Vietnam?",
       "a": "HCM is the usual short form of Ho Chi Minh City, Vietnam's largest city, also often called Saigon. Addresses and listings write it as HCM, HCMC or TP.HCM. Since 1 July 2025, Ho Chi Minh City has also included the former provinces of Binh Duong and Ba Ria-Vung Tau, and it is divided into wards and communes rather than districts."
     },
@@ -433,6 +437,11 @@
       "title": "TP.HCM miễn phí xe buýt từ ngày 1/1/2027",
       "publisher": "Bnews (TTXVN)",
       "url": "https://bnews.vn/tp-hcm-mien-phi-xe-buyt-tu-ngay-1-1-2027-huong-dan-di-xe-mien-phi-dip-tet-duong-lich/469436.html"
+    },
+    {
+      "title": "TP.HCM sáp nhập phường: Quận 1 đề xuất còn 4 phường, có tên Sài Gòn",
+      "publisher": "Thanh Niên",
+      "url": "https://thanhnien.vn/tphcm-sap-nhap-phuong-quan-1-de-xuat-con-4-phuong-co-ten-sai-gon-185250414211226226.htm"
     }
   ],
   "related": [

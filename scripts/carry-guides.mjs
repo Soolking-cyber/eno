@@ -57,6 +57,8 @@ const BEING_WRITTEN = ['idea', 'writing', 'draft', 'failed']
  */
 /** @type {Set<string>} */
 export const SUPERSEDED = new Set([
+  'c92108bd139298fe', // district-1-ho-chi-minh-city (search texts, 2027-01-03)
+  '3522b0f7b1e97805', // nen-mua-laptop-14-inch-hay-15-6-inch (search texts, 2027-01-03)
   '23c04d65403a915d', // iphone-mau-cam-bi-chuyen-hong (search titles, 2027-01-03)
   '5a4f8fb26709e0ed', // orange-iphone-turning-pink (search titles, 2027-01-03)
   'dd7ec3113917e1d2', // vietnam-cities-compared (search titles, 2027-01-03)

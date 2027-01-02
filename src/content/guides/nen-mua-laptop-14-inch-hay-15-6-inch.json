@@ -1,10 +1,10 @@
 {
   "slug": "nen-mua-laptop-14-inch-hay-15-6-inch",
-  "title": "Nên mua laptop 14 inch hay 15.6 inch? So sánh chi tiết",
+  "title": "Laptop 14 inch và 15.6 inch: kích thước cm, nên mua loại nào?",
   "description": "Laptop 14 inch và 15.6 inch khác nhau bao nhiêu về kích thước, cân nặng, diện tích màn hình, bàn phím số và cổng kết nối, kèm số liệu của hãng và cách xem máy cũ.",
   "h1": "Laptop 14 inch hay 15.6 inch: chọn cỡ nào hợp với cách bạn làm việc và di chuyển",
   "eyebrow": "Mua đồ điện tử",
-  "intro": "Nên chọn laptop 14 inch nếu ngày nào bạn cũng mang máy theo, và 15.6 inch nếu máy chủ yếu nằm trên bàn. Theo Dell, tính đến tháng 11/2026, cặp Dell 14 và Dell 15 chênh nhau 44,5 mm chiều ngang và tối đa khoảng 0,3 kg. Màn hình lớn hơn chủ yếu rộng ra theo chiều ngang, nên phần diện tích tăng thêm nhỏ hơn con số inch gợi ý.",
+  "intro": "Laptop 15.6 inch thường dài khoảng 36 cm, rộng 23,5 cm và nặng 1,6 đến 1,9 kg. Laptop 14 inch dài khoảng 31,5 cm, rộng 22 cm và nặng 1,4 đến 1,65 kg, theo trang thông số của Dell, Lenovo và ASUS đọc tháng 12/2026. Chọn 14 inch nếu ngày nào bạn cũng mang máy theo, và 15.6 inch nếu máy chủ yếu nằm trên bàn.",
   "keyPoints": [
     "Kích thước màn hình là **đường chéo của phần hiển thị**, không tính viền. Vì vậy hai máy cùng cỡ màn hình vẫn có thể to nhỏ khác nhau, theo hướng dẫn của HP, tính đến tháng 11/2026.",
     "Theo trang sản phẩm của Dell tại Mỹ, tính đến tháng 11/2026, Dell 14 (DC14250) có kích thước 314,00 × 226,15 mm, còn Dell 15 (DC15250) là 358,50 × 235,56 mm. Máy 15 chiếm thêm khoảng 19% diện tích trên bàn hoặc trong balo.",
@@ -13,6 +13,68 @@
     "Thân máy to hơn không có nghĩa là pin lớn hơn hay nhiều cổng hơn. Cặp Dell 14 và Dell 15 đều ghi pin 54 Wh, và Dell 14 có nhiều cổng USB tốc độ cao hơn."
   ],
   "sections": [
+    {
+      "id": "kich-thuoc-laptop-14-inch-va-15-6-inch",
+      "title": "Laptop 14 inch và 15.6 inch dài rộng bao nhiêu cm?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Laptop 15.6 inch thường **dài khoảng 36 cm, rộng 23 đến 23,5 cm, dày 1,7 đến 1,9 cm**. Laptop 14 inch thường **dài 31,5 đến 32,5 cm, rộng 21,5 đến 22,5 cm, dày 1,6 đến 2,0 cm**. Các khoảng này lấy từ sáu mẫu máy trong bảng, do chính hãng công bố."
+        },
+        {
+          "type": "table",
+          "caption": "Kích thước laptop 14 inch và 15.6 inch đang bán, theo trang thông số của hãng (đọc ngày 6/12/2026; cân nặng và độ dày thay đổi theo cấu hình)",
+          "headers": [
+            "Mẫu máy",
+            "Màn hình",
+            "Dài × rộng × dày",
+            "Cân nặng"
+          ],
+          "rows": [
+            [
+              "**Dell 15 (DC15250)**, vỏ nhựa",
+              "15.6 inch",
+              "35,85 × 23,56 × 1,70–1,90 cm",
+              "tối đa 1,90 kg"
+            ],
+            [
+              "**Lenovo IdeaPad Slim 3 15IRU8**",
+              "15.6 inch",
+              "35,93 × 23,50 × 1,79 cm",
+              "từ 1,62 kg"
+            ],
+            [
+              "**ASUS Vivobook 15 (X1504)**",
+              "15.6 inch",
+              "35,97 × 23,25 × 1,79 cm",
+              "1,70 kg"
+            ],
+            [
+              "**Dell 14 (DC14250)**",
+              "14 inch",
+              "31,40 × 22,62 × 1,59–1,89 cm",
+              "1,56–1,65 kg"
+            ],
+            [
+              "**Lenovo IdeaPad Slim 3 14IRU8**",
+              "14 inch",
+              "32,43 × 21,38 × 1,79 cm",
+              "từ 1,37 kg"
+            ],
+            [
+              "**ASUS Vivobook 14 (X1407Q)**",
+              "14 inch",
+              "31,52 × 22,34 × 1,79–1,99 cm",
+              "1,49 kg"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Ba mẫu 15.6 inch gần như dài bằng nhau. Các mẫu 14 inch chênh nhau khoảng 1 cm vì viền và tỷ lệ màn hình khác nhau. Muốn xem riêng cỡ nhỏ, đọc bài [kích thước laptop 14 inch](/huong-dan/kich-thuoc-laptop-14-inch-bao-nhieu-cm)."
+        }
+      ]
+    },
     {
       "id": "chon-theo-cach-mang-may",
       "title": "Chọn theo cách bạn mang máy, không phải theo vẻ ngoài",
@@ -395,6 +457,26 @@
       "title": "Laptop Screen Sizes Explained: 13\" to 17\"",
       "publisher": "HP",
       "url": "https://www.hp.com/us-en/tech-takes/laptops/buyers-guide/laptop-screen-sizes.html"
+    },
+    {
+      "title": "IdeaPad Slim 3 15IRU8 Spec",
+      "publisher": "Lenovo PSREF",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_15IRU8/IdeaPad_Slim_3_15IRU8_Spec.html"
+    },
+    {
+      "title": "IdeaPad Slim 3 14IRU8 Spec",
+      "publisher": "Lenovo PSREF",
+      "url": "https://psref.lenovo.com/syspool/Sys/PDF/IdeaPad/IdeaPad_Slim_3_14IRU8/IdeaPad_Slim_3_14IRU8_Spec.html"
+    },
+    {
+      "title": "ASUS Vivobook 15 (X1504) tech specs",
+      "publisher": "ASUS",
+      "url": "https://www.asus.com/uk/laptops/for-home/vivobook/asus-vivobook-15-x1504/techspec/"
+    },
+    {
+      "title": "ASUS Vivobook 14 (X1407Q) tech specs",
+      "publisher": "ASUS",
+      "url": "https://www.asus.com/uk/laptops/for-home/vivobook/asus-vivobook-14-x1407q/techspec/"
     }
   ],
   "related": [],

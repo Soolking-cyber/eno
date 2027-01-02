@@ -13,6 +13,7 @@ import { formatMoneyFull } from '@/lib/vnd'
 export type SearchTitle = { title: string; description?: string; says: readonly string[] }
 
 const vi = (n: number) => formatMoneyFull(n, '₫', 'vi')
+const en = (n: number) => formatMoneyFull(n, '₫', 'en')
 
 /**
  * A title without the year in brackets that closes it, once that year is over in Vietnam: "Rents by district (December 2026)" is
@@ -67,7 +68,11 @@ export const GUIDE_SEARCH: Readonly<Record<string, SearchTitle>> = {
   // (DataForSEO, 2026-12-29): English worldwide, Vietnamese in Vietnam; close wordings share one figure. Title only. Guides whose title already wins clicks are left alone.
   // ── English
   'temple-of-literature-hanoi': { title: 'Temple of Literature Hanoi: tickets, opening hours and tips', says: ['Temple of Literature in Hanoi', 'ticket prices, opening hours', 'the quietest times'] }, // "temple of literature hanoi" 135,000
-  'vinwonders-ticket-prices-vietnam': { title: 'VinWonders ticket prices: Phu Quoc, Nha Trang, Nam Hoi An', says: ['VinWonders ticket prices for each park in Vietnam', 'Phu Quoc and Nha Trang cost the most', 'Nam Hoi An'] }, // "vinwonders nha trang" 40,500, "vinwonders phu quoc" 33,100
+  'vinwonders-ticket-prices-vietnam': {
+    title: 'VinWonders ticket price: Phu Quoc, Nha Trang and every park',
+    description: `Adult tickets: Phu Quoc and Nha Trang ${en(1_150_000)}, Nam Hoi An ${en(650_000)}, Vu Yen ${en(550_000)}, Cua Hoi ${en(200_000)}. Child, senior prices, hours, combos.`,
+    says: ['VinWonders ticket prices for each park in Vietnam', 'from {{vnd:200000}} at Cua Hoi to {{vnd:1150000}} at Phu Quoc and Nha Trang', '{{vnd:650000}}', '{{vnd:550000}}', 'opening hours', 'combos'],
+  }, // "vinwonders phu quoc ticket price": 9 views at 11th (2026-11-15 to 2027-01-02), and its wordings; the line under the title named no price.
   'vietnam-dialing-codes': { title: 'Vietnam country code +84 and area codes by province', says: ['+84 country code', 'area codes for all 34 provinces'] }, // "vietnam country code" 27,100
   'vietnam-public-holidays-2027': { title: 'Vietnam holidays 2027: Tet dates and public holidays', says: ['Tết falls on Saturday 6 February', 'public holidays in Vietnam in 2027'] }, // "tet 2027" 18,100, "vietnam holidays 2027" 1,900
   'scooter-models-vietnam-engine-fuel-seat-height': { title: 'Scooters in Vietnam: models, engine, fuel use, seat height', says: ['engine size, fuel use or range, seat height'] }, // "scooters in vietnam" 1,900

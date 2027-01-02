@@ -1,7 +1,9 @@
 // @vitest-environment jsdom
 import { renderToString } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
+import airCon from '@/content/tools/air-conditioner-running-cost-calculator.json'
 import electricity from '@/content/tools/electricity-bill-calculator.json'
+import room from '@/content/tools/rental-electricity-bill-calculator.json'
 import { LanguageProvider } from '@/context/language-context'
 import { VI_OVERRIDES } from '@/generated/vi-overrides'
 import type { CalculatorSpec } from '@/lib/tools/spec'
@@ -16,9 +18,9 @@ const byHand = (kwh: number, vat: number) => {
   return Math.round(sum * (1 + vat / 100))
 }
 
-const table = (lang: 'en' | 'vi') => {
+const table = (lang: 'en' | 'vi', spec: CalculatorSpec = SPEC) => {
   const el = document.createElement('div')
-  el.innerHTML = renderToString(<LanguageProvider initialLang={lang} initialViDict={VI_OVERRIDES}>{readyAnswers(SPEC, lang)!.body}</LanguageProvider>)
+  el.innerHTML = renderToString(<LanguageProvider initialLang={lang} initialViDict={VI_OVERRIDES}>{readyAnswers(spec, lang)!.body}</LanguageProvider>)
   return [...el.querySelectorAll('tr')].map((r) => [...r.children].map((c) => (c.textContent ?? '').replace(/\s+/g, ' ').trim()))
 }
 
@@ -42,5 +44,33 @@ describe('the electricity calculator’s ready answers', () => {
 
   it('no other tool gets the table', () => {
     expect(readyAnswers({ ...SPEC, slug: 'fuel-cost-per-month-calculator' }, 'en')).toBeUndefined()
+  })
+})
+
+const digits = (s: string) => Number(s.replace(/\D/g, ''))
+/** A room's bill by hand, a kWh at a time: each declared person brings a quarter of every tier's limit. */
+const roomByHand = (kwh: number, people: number) => {
+  const rate = Object.fromEntries(((room as unknown as CalculatorSpec).rates ?? []).map((r) => [r.id, r.value]))
+  let sum = 0
+  for (let k = 1; k <= kwh; k++) sum += rate[`price${1 + [1, 2, 3, 4].filter((n) => k > (rate[`limit${n}`] * people) / 4).length}`]
+  return Math.round(sum * 1.1)
+}
+
+describe('the room’s and the air conditioner’s ready answers', () => {
+  it('the room’s bill is the tiers shrunk to the people declared, with VAT', () => {
+    const [head, ...rows] = table('vi', room as unknown as CalculatorSpec)
+    expect(head).toEqual(['Số điện đã dùng (kWh)', '1 người', '2 người', '4 người hoặc gia đình'])
+    for (const [amount, ...bills] of rows) [1, 2, 4].forEach((people, i) => expect(digits(bills[i]), `${amount}, ${people}`).toBe(roomByHand(digits(amount), people)))
+  })
+
+  it('the air conditioner’s cost is kW × hours × 30 × load × price, by size and hours', () => {
+    const spec = airCon as unknown as CalculatorSpec
+    const [head, ...rows] = table('en', spec)
+    expect(head.slice(1)).toEqual(['4 hours', '8 hours', '12 hours'])
+    expect(readyAnswers(spec, 'en')!.title.en).toContain('at 70% power')
+    const { pricePerKwh } = spec.example.inputs
+    const loadPercent = 70
+    const kw = [1, 1.26, 1.92, 2.06]
+    rows.forEach((r, i) => [4, 8, 12].forEach((h, j) => expect(digits(r[j + 1])).toBe(Math.round(Number((kw[i] * h * 30 * (loadPercent / 100) * pricePerKwh).toFixed(4))))))
   })
 })

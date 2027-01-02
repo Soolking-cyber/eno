@@ -1,338 +1,356 @@
 {
-  "faqs": [
-    {
-      "a": {
-        "en": "Start from what you paid, take off value for the share of its useful life already used, then adjust for its condition and add anything you include with it. Post a little above that figure so buyers can bargain down to it.",
-        "vi": "Bắt đầu từ giá đã mua, trừ đi phần giá trị tương ứng với thời gian đã dùng so với tuổi thọ, điều chỉnh theo tình trạng rồi cộng đồ kèm theo. Đăng giá cao hơn con số đó một chút để người mua mặc cả xuống vừa đúng mức ấy."
-      },
-      "q": {
-        "en": "How do I price a used item for a moving-out sale?",
-        "vi": "Định giá đồ cũ khi thanh lý chuyển nhà thế nào?"
-      }
-    },
-    {
-      "a": {
-        "en": "Enter how far you are prepared to be bargained down, as a percentage of your lowest price. The asking price is then set so that a buyer who knocks off that much still pays your lowest price.",
-        "vi": "Nhập mức bạn sẵn sàng để người mua trả xuống, tính theo phần trăm của giá thấp nhất. Giá rao bán sẽ được đặt sao cho khi người mua bớt đúng mức đó, bạn vẫn nhận đủ giá thấp nhất."
-      },
-      "q": {
-        "en": "What haggling margin should I enter?",
-        "vi": "Nên nhập biên độ mặc cả bao nhiêu?"
-      }
-    },
-    {
-      "a": {
-        "en": "It is how much of its age-based value the item keeps. Enter 100 if it is in the state you would expect for its age, and less for scratches, dents, weak batteries or missing parts.",
-        "vi": "Đó là phần giá trị theo tuổi mà món đồ còn giữ được. Nhập 100 nếu món đồ còn tốt đúng với tuổi, thấp hơn nếu bị trầy, móp, pin yếu hay thiếu bộ phận."
-      },
-      "q": {
-        "en": "What does the condition percentage mean?",
-        "vi": "Phần trăm tình trạng nghĩa là gì?"
-      }
-    },
-    {
-      "a": {
-        "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
-        "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
-      },
-      "q": {
-        "en": "Is anything I type stored?",
-        "vi": "Những gì tôi nhập có được lưu không?"
-      }
-    }
-  ],
-  "slug": "used-item-asking-price-calculator",
-  "intro": {
-    "en": "The lowest price is the purchase price times the share of useful life left times the condition, plus the extras, and the asking price adds your haggling margin on top. Enter what you paid, how long you have owned it, how long such an item lasts, its condition and any extras you include, and see what to post and where to stop bargaining.",
-    "vi": "Giá thấp nhất bằng giá mua nhân phần tuổi thọ còn lại nhân tình trạng, cộng giá trị đồ kèm theo, còn giá rao bán cộng thêm biên độ mặc cả của bạn. Nhập giá đã mua, thời gian đã dùng, tuổi thọ dự kiến, tình trạng và đồ tặng kèm, rồi xem nên đăng giá bao nhiêu và nên dừng mặc cả ở đâu."
+ "faqs": [
+  {
+   "q": {
+    "en": "How do I price a used item for a moving-out sale?",
+    "vi": "Định giá đồ cũ khi thanh lý chuyển nhà thế nào?"
+   },
+   "a": {
+    "en": "Start from the price to post above, then look at similar items on sale. If you must leave by a fixed date, go down towards your lowest price early rather than in the last week.",
+    "vi": "Bắt đầu từ giá nên đăng ở trên, rồi xem các món tương tự đang bán. Nếu phải chuyển đi vào ngày cố định, hãy hạ dần về giá thấp nhất từ sớm thay vì để đến tuần cuối."
+   }
   },
-  "notes": [
-    {
-      "text": {
-        "en": "The years owned reach the expected useful life, so the item itself counts as worth nothing by age: only the extras make up the price.",
-        "vi": "Số năm đã dùng đã bằng tuổi thọ dự kiến, nên món đồ được tính là hết giá trị theo tuổi: giá bán chỉ còn từ đồ kèm theo."
-      },
-      "when": "yearsOwned >= usefulLife"
-    },
-    {
-      "text": {
-        "en": "With no haggling margin, the asking price is the same as the lowest price.",
-        "vi": "Khi không có biên độ mặc cả, giá rao bán bằng đúng giá thấp nhất."
-      },
-      "when": "haggle == 0"
-    },
-    {
-      "text": {
-        "en": "The extras are worth more than the item itself in this calculation.",
-        "vi": "Trong phép tính này, đồ kèm theo có giá trị cao hơn chính món đồ."
-      },
-      "when": "extras > itemValue"
-    },
-    {
-      "text": {
-        "en": "The item has been owned for less than a year, so no yearly figure is worked out and the value lost per year shows 0. The total value lost is the figure to read.",
-        "vi": "Món đồ được dùng chưa đến một năm nên không tính giá trị mất đi mỗi năm, ô đó hiện 0. Hãy xem tổng giá trị đã mất."
-      },
-      "when": "yearsOwned < 1"
-    }
-  ],
-  "tests": [
-    {
-      "expect": {
-        "itemValue": 6000000,
-        "totalLoss": 4000000,
-        "askingPrice": 6930000,
-        "lossPerYear": 2000000,
-        "lowestPrice": 6300000
-      },
-      "inputs": {
-        "extras": 300000,
-        "haggle": 10,
-        "condition": 80,
-        "usefulLife": 8,
-        "yearsOwned": 2,
-        "originalPrice": 10000000
-      }
-    },
-    {
-      "expect": {
-        "itemValue": 5000000,
-        "totalLoss": 0,
-        "askingPrice": 5000000,
-        "lossPerYear": 0,
-        "lowestPrice": 5000000
-      },
-      "inputs": {
-        "extras": 0,
-        "haggle": 0,
-        "condition": 100,
-        "usefulLife": 5,
-        "yearsOwned": 0,
-        "originalPrice": 5000000
-      }
-    },
-    {
-      "expect": {
-        "itemValue": 0,
-        "totalLoss": 20000000,
-        "askingPrice": 600000,
-        "lossPerYear": 2000000,
-        "lowestPrice": 500000
-      },
-      "inputs": {
-        "extras": 500000,
-        "haggle": 20,
-        "condition": 90,
-        "usefulLife": 8,
-        "yearsOwned": 10,
-        "originalPrice": 20000000
-      }
-    },
-    {
-      "expect": {
-        "itemValue": 4194750,
-        "totalLoss": 3795250,
-        "askingPrice": 4997000,
-        "lossPerYear": 2530166.67,
-        "lowestPrice": 4345000
-      },
-      "inputs": {
-        "extras": 150000,
-        "haggle": 15,
-        "condition": 70,
-        "usefulLife": 6,
-        "yearsOwned": 1.5,
-        "originalPrice": 7990000
-      }
-    },
-    {
-      "expect": {
-        "itemValue": 7900000,
-        "totalLoss": 2100000,
-        "askingPrice": 9020000,
-        "lossPerYear": 0,
-        "lowestPrice": 8200000
-      },
-      "inputs": {
-        "extras": 300000,
-        "haggle": 10,
-        "condition": 80,
-        "usefulLife": 8,
-        "yearsOwned": 0.1,
-        "originalPrice": 10000000
-      }
-    }
-  ],
-  "title": {
-    "en": "Used item asking price calculator",
-    "vi": "Tính giá rao bán đồ cũ"
+  {
+   "q": {
+    "en": "How much room to bargain should I leave?",
+    "vi": "Nên chừa bao nhiêu để mặc cả?"
+   },
+   "a": {
+    "en": "The tool starts at 10%. Leave less if you want a quick sale at a fixed price, and more if you expect buyers to bargain hard.",
+    "vi": "Công cụ để sẵn 10%. Chừa ít hơn nếu bạn muốn bán nhanh với giá cố định, và nhiều hơn nếu nghĩ người mua sẽ trả giá mạnh."
+   }
   },
-  "inputs": [
-    {
-      "id": "originalPrice",
-      "max": 100000000000,
-      "min": 0,
-      "help": {
-        "en": "What you paid for the item when it was new.",
-        "vi": "Số tiền bạn đã trả khi mua món đồ."
-      },
-      "kind": "money",
-      "label": {
-        "en": "Original purchase price",
-        "vi": "Giá mua ban đầu"
-      },
-      "default": 10000000
-    },
-    {
-      "id": "yearsOwned",
-      "max": 50,
-      "min": 0,
-      "help": {
-        "en": "How long you have had it, in years. Use 1.5 for a year and a half.",
-        "vi": "Bạn đã dùng món đồ bao lâu, tính bằng năm. Gõ 1.5 cho một năm rưỡi."
-      },
-      "kind": "number",
-      "label": {
-        "en": "Years owned",
-        "vi": "Số năm đã dùng"
-      },
-      "default": 2
-    },
-    {
-      "id": "usefulLife",
-      "max": 50,
-      "min": 1,
-      "help": {
-        "en": "How many years such an item lasts in total, by your own estimate.",
-        "vi": "Theo bạn ước tính, loại đồ này dùng được tổng cộng bao nhiêu năm."
-      },
-      "kind": "number",
-      "label": {
-        "en": "Expected useful life in years",
-        "vi": "Tuổi thọ dự kiến (năm)"
-      },
-      "default": 8
-    },
-    {
-      "id": "condition",
-      "max": 100,
-      "min": 0,
-      "help": {
-        "en": "100 for as good as its age allows, lower for scratches, faults or wear.",
-        "vi": "100 nếu còn tốt đúng với tuổi, thấp hơn nếu trầy xước, lỗi hay hao mòn."
-      },
-      "kind": "percent",
-      "label": {
-        "en": "Condition",
-        "vi": "Tình trạng"
-      },
-      "default": 80
-    },
-    {
-      "id": "extras",
-      "max": 10000000000,
-      "min": 0,
-      "help": {
-        "en": "What the box, accessories, spare parts or warranty you hand over are worth.",
-        "vi": "Giá trị hộp, phụ kiện, linh kiện dự phòng hay bảo hành bạn giao kèm."
-      },
-      "kind": "money",
-      "label": {
-        "en": "Value of extras included",
-        "vi": "Giá trị đồ kèm theo"
-      },
-      "default": 300000
-    },
-    {
-      "id": "haggle",
-      "max": 100,
-      "min": 0,
-      "help": {
-        "en": "How much above your lowest price you want to post, to leave room for bargaining.",
-        "vi": "Bạn muốn đăng cao hơn giá thấp nhất bao nhiêu phần trăm để chừa chỗ mặc cả."
-      },
-      "kind": "percent",
-      "label": {
-        "en": "Haggling margin",
-        "vi": "Biên độ mặc cả"
-      },
-      "default": 10
-    }
-  ],
-  "example": {
-    "inputs": {
-      "extras": 300000,
-      "haggle": 10,
-      "condition": 80,
-      "usefulLife": 8,
-      "yearsOwned": 2,
-      "originalPrice": 10000000
-    }
+  {
+   "q": {
+    "en": "Which condition should I pick?",
+    "vi": "Nên chọn tình trạng nào?"
+   },
+   "a": {
+    "en": "Like new has no marks. Good has light marks and everything works. Visible wear has clear scratches, dents or a weak battery. Needs repair has a part that does not work. Say the same in your ad.",
+    "vi": "Như mới là không có vết nào. Tốt là trầy nhẹ và mọi thứ hoạt động. Trầy xước là có vết rõ, móp hoặc pin yếu. Cần sửa là có bộ phận không hoạt động. Hãy ghi đúng như vậy trong tin đăng."
+   }
   },
-  "outputs": [
-    {
-      "id": "itemValue",
-      "label": {
-        "en": "Item value today",
-        "vi": "Giá trị món đồ hiện tại"
-      },
-      "format": "money",
-      "formula": "if(usefulLife > 0, round(originalPrice * max(0, 1 - yearsOwned / usefulLife) * condition / 100), 0)"
-    },
-    {
-      "id": "lowestPrice",
-      "label": {
-        "en": "Lowest acceptable price",
-        "vi": "Giá thấp nhất nên nhận"
-      },
-      "format": "money",
-      "formula": "round(itemValue + extras, -3)"
-    },
-    {
-      "id": "askingPrice",
-      "label": {
-        "en": "Suggested asking price",
-        "vi": "Giá rao bán đề xuất"
-      },
-      "format": "money",
-      "formula": "round(lowestPrice * (1 + haggle / 100), -3)"
-    },
-    {
-      "id": "totalLoss",
-      "label": {
-        "en": "Total value lost",
-        "vi": "Tổng giá trị đã mất"
-      },
-      "format": "money",
-      "formula": "originalPrice - itemValue"
-    },
-    {
-      "id": "lossPerYear",
-      "label": {
-        "en": "Value lost per year",
-        "vi": "Giá trị mất đi mỗi năm"
-      },
-      "format": "money",
-      "formula": "if(yearsOwned >= 1, min(originalPrice, totalLoss / yearsOwned), 0)"
-    }
-  ],
-  "related": [
-    "/selling-up-before-you-leave-vietnam",
-    "/c/furniture-appliances",
-    "/c/electronics",
-    "/vietnamese-price-converter"
-  ],
-  "version": 1,
-  "howItWorks": {
-    "en": "First the item loses value evenly over its expected useful life. After 2 years of an 8 year life, three quarters of the purchase price is left. Once the years owned reach the useful life, nothing is left from age alone.\n\nThat figure is then multiplied by the condition percentage, so an item in 80% condition keeps 80% of its value for its age. This is the item value today.\n\nThe value of the extras you include, such as the box, a charger, a case or cushions, is added to give the lowest price, rounded to the nearest 1,000 đồng. The asking price is the lowest price raised by your haggling margin, so a buyer who bargains you down by that margin still pays your lowest price.\n\nThe total value lost is the purchase price minus the item value today, the condition cut included. The value lost per year divides that total by the years owned. It is only worked out from 1 year owned onwards and never shown above the purchase price; for less than a year it shows 0, and the total value lost is the figure to read.",
-    "vi": "Trước tiên, món đồ mất giá đều theo tuổi thọ dự kiến. Sau 2 năm của tuổi thọ 8 năm, món đồ còn ba phần tư giá mua. Khi số năm đã dùng bằng hoặc vượt tuổi thọ, món đồ không còn giá trị theo tuổi.\n\nCon số đó được nhân với phần trăm tình trạng, nên món đồ còn 80% chỉ giữ 80% giá trị theo tuổi. Đây là giá trị món đồ hiện tại.\n\nGiá trị đồ kèm theo như hộp, sạc, ốp lưng hay gối tựa được cộng vào để ra giá thấp nhất, làm tròn đến 1.000 đồng. Giá rao bán là giá thấp nhất cộng thêm biên độ mặc cả, để khi người mua trả xuống đúng biên độ đó, bạn vẫn nhận được giá thấp nhất.\n\nTổng giá trị đã mất bằng giá mua trừ giá trị hiện tại, đã tính cả phần giảm do tình trạng. Giá trị mất đi mỗi năm lấy tổng đó chia cho số năm đã dùng. Con số này chỉ được tính khi đã dùng từ 1 năm trở lên và không bao giờ vượt quá giá mua; nếu dùng chưa đến một năm, ô này hiện 0 và bạn nên xem tổng giá trị đã mất."
-  },
-  "description": {
-    "en": "Work out what to post as the asking price for a second-hand item, the lowest price to accept, and how much value it has lost in total and per year.",
-    "vi": "Tính giá nên đăng khi rao bán món đồ đã qua sử dụng, mức giá thấp nhất nên chấp nhận và giá trị món đồ đã mất đi, tổng cộng và mỗi năm."
-  },
-  "limitations": {
-    "en": "Real items do not lose value evenly: many lose most in the first year.\nIt does not look at what similar items are listed for right now.\nThe condition percentage is your own judgement, and buyers may see it differently.\nIt ignores inflation and price changes for new items since you bought it.",
-    "vi": "Đồ thật không mất giá đều: nhiều món mất giá mạnh nhất ngay năm đầu.\nCông cụ không xét giá rao của các món tương tự trên thị trường lúc này.\nPhần trăm tình trạng là đánh giá của riêng bạn, người mua có thể thấy khác.\nCông cụ bỏ qua lạm phát và biến động giá hàng mới từ lúc bạn mua."
+  {
+   "a": {
+    "en": "No. The calculator runs in your browser, and nothing you type is stored or sent anywhere.",
+    "vi": "Không. Công cụ chạy trên trình duyệt của bạn, và những gì bạn nhập không được lưu hay gửi đi đâu."
+   },
+   "q": {
+    "en": "Is anything I type stored?",
+    "vi": "Những gì tôi nhập có được lưu không?"
+   }
   }
+ ],
+ "slug": "used-item-asking-price-calculator",
+ "intro": {
+  "en": "Enter what you paid, what it is, its age and its condition. You get a price to post and the lowest price to accept.",
+  "vi": "Nhập giá mua, loại đồ, số năm đã dùng và tình trạng. Bạn sẽ có giá nên đăng và giá thấp nhất nên nhận."
+ },
+ "notes": [
+  {
+   "when": "yearsOwned >= usefulLife",
+   "text": {
+    "en": "It is past the years it is normally used. Show buyers a short video of it working.",
+    "vi": "Món đồ đã qua số năm sử dụng thông thường. Hãy quay một video ngắn cho người mua thấy đồ còn chạy tốt."
+   }
+  }
+ ],
+ "tests": [
+  {
+   "inputs": {
+    "originalPrice": 10000000,
+    "usefulLife": 10,
+    "yearsOwned": 2,
+    "condition": 85,
+    "haggle": 10
+   },
+   "expect": {
+    "lowestPrice": 6071000,
+    "askingPrice": 6678000,
+    "totalLoss": 3929000
+   }
+  },
+  {
+   "inputs": {
+    "originalPrice": 20000000,
+    "usefulLife": 4,
+    "yearsOwned": 1,
+    "condition": 100,
+    "haggle": 0
+   },
+   "expect": {
+    "lowestPrice": 13333000,
+    "askingPrice": 13333000,
+    "totalLoss": 6667000
+   }
+  },
+  {
+   "inputs": {
+    "originalPrice": 7990000,
+    "usefulLife": 6,
+    "yearsOwned": 1.5,
+    "condition": 65,
+    "haggle": 15
+   },
+   "expect": {
+    "lowestPrice": 3462000,
+    "askingPrice": 3981000,
+    "totalLoss": 4528000
+   }
+  },
+  {
+   "inputs": {
+    "originalPrice": 5000000,
+    "usefulLife": 8,
+    "yearsOwned": 10,
+    "condition": 85,
+    "haggle": 10
+   },
+   "expect": {
+    "lowestPrice": 1214000,
+    "askingPrice": 1335000,
+    "totalLoss": 3786000
+   }
+  },
+  {
+   "inputs": {
+    "originalPrice": 12000000,
+    "usefulLife": 8,
+    "yearsOwned": 0,
+    "condition": 35,
+    "haggle": 20
+   },
+   "expect": {
+    "lowestPrice": 4200000,
+    "askingPrice": 5040000,
+    "totalLoss": 7800000
+   }
+  },
+  {
+   "inputs": {
+    "originalPrice": 10000000,
+    "usefulLife": 10,
+    "yearsOwned": 0.4,
+    "condition": 100,
+    "haggle": 10
+   },
+   "expect": {
+    "lowestPrice": 9259000,
+    "askingPrice": 10000000,
+    "totalLoss": 741000
+   }
+  },
+  {
+   "inputs": {
+    "originalPrice": 12999900,
+    "usefulLife": 10,
+    "yearsOwned": 0,
+    "condition": 100,
+    "haggle": 10
+   },
+   "expect": {
+    "lowestPrice": 12999900,
+    "askingPrice": 12999900,
+    "totalLoss": 0
+   }
+  }
+ ],
+ "title": {
+  "en": "Used item price calculator: what to ask for it",
+  "vi": "Tính giá bán đồ cũ: nên đăng bao nhiêu tiền?"
+ },
+ "inputs": [
+  {
+   "id": "originalPrice",
+   "kind": "money",
+   "label": {
+    "en": "Price you paid",
+    "vi": "Giá lúc mua"
+   },
+   "help": {
+    "en": "What you paid for the item.",
+    "vi": "Số tiền bạn đã trả khi mua món đồ."
+   },
+   "default": 10000000,
+   "min": 1000,
+   "max": 100000000000
+  },
+  {
+   "id": "yearsOwned",
+   "kind": "number",
+   "label": {
+    "en": "Years used",
+    "vi": "Số năm đã dùng"
+   },
+   "help": {
+    "en": "Use 0.5 for half a year, 1.5 for a year and a half.",
+    "vi": "Gõ 0,5 cho nửa năm, 1,5 cho một năm rưỡi."
+   },
+   "default": 2,
+   "min": 0,
+   "max": 50
+  },
+  {
+   "id": "usefulLife",
+   "kind": "choice",
+   "label": {
+    "en": "What it is",
+    "vi": "Loại đồ"
+   },
+   "help": {
+    "en": "Sets how fast the price falls. The tool counts 4 years of use for a phone, 6 for a laptop or tablet, 8 for furniture and 10 for a fridge, washing machine or other appliance.",
+    "vi": "Quyết định giá giảm nhanh hay chậm. Công cụ tính điện thoại dùng 4 năm, laptop hoặc máy tính bảng 6 năm, nội thất 8 năm, tủ lạnh, máy giặt và đồ gia dụng khác 10 năm."
+   },
+   "default": 10,
+   "min": 4,
+   "max": 10,
+   "choices": [
+    {
+     "value": 4,
+     "label": {
+      "en": "Phone",
+      "vi": "Điện thoại"
+     }
+    },
+    {
+     "value": 6,
+     "label": {
+      "en": "Laptop or tablet",
+      "vi": "Laptop, máy tính bảng"
+     }
+    },
+    {
+     "value": 8,
+     "label": {
+      "en": "Furniture",
+      "vi": "Nội thất"
+     }
+    },
+    {
+     "value": 10,
+     "label": {
+      "en": "Home appliance",
+      "vi": "Đồ gia dụng"
+     }
+    }
+   ]
+  },
+  {
+   "id": "condition",
+   "kind": "choice",
+   "label": {
+    "en": "Condition",
+    "vi": "Tình trạng"
+   },
+   "help": {
+    "en": "How much of its value for its age it keeps: like new 100%, good 85%, visible wear 65%, needs repair 35%.",
+    "vi": "Phần giá trị theo tuổi còn giữ được: như mới 100%, tốt 85%, trầy xước 65%, cần sửa 35%."
+   },
+   "default": 85,
+   "min": 35,
+   "max": 100,
+   "choices": [
+    {
+     "value": 100,
+     "label": {
+      "en": "Like new",
+      "vi": "Như mới"
+     }
+    },
+    {
+     "value": 85,
+     "label": {
+      "en": "Good",
+      "vi": "Tốt"
+     }
+    },
+    {
+     "value": 65,
+     "label": {
+      "en": "Visible wear",
+      "vi": "Trầy xước"
+     }
+    },
+    {
+     "value": 35,
+     "label": {
+      "en": "Needs repair",
+      "vi": "Cần sửa"
+     }
+    }
+   ]
+  },
+  {
+   "id": "haggle",
+   "kind": "percent",
+   "label": {
+    "en": "Room to bargain",
+    "vi": "Chừa để mặc cả"
+   },
+   "help": {
+    "en": "How much above your lowest price to post, so a buyer can bargain.",
+    "vi": "Đăng cao hơn giá thấp nhất bao nhiêu phần trăm để người mua mặc cả."
+   },
+   "default": 10,
+   "min": 0,
+   "max": 100
+  }
+ ],
+ "example": {
+  "inputs": {
+   "originalPrice": 10000000,
+   "yearsOwned": 2,
+   "usefulLife": 10,
+   "condition": 85,
+   "haggle": 10
+  }
+ },
+ "outputs": [
+  {
+   "id": "lowestPrice",
+   "format": "money",
+   "label": {
+    "en": "Lowest price to accept",
+    "vi": "Giá thấp nhất nên nhận"
+   },
+   "formula": "min(originalPrice, round(originalPrice * usefulLife / (usefulLife + 2 * yearsOwned) * condition / 100, -3))"
+  },
+  {
+   "id": "askingPrice",
+   "format": "money",
+   "label": {
+    "en": "Price to post",
+    "vi": "Giá nên đăng"
+   },
+   "formula": "min(originalPrice, round(lowestPrice * (1 + haggle / 100), -3))"
+  },
+  {
+   "id": "totalLoss",
+   "format": "money",
+   "label": {
+    "en": "Value lost since you bought it",
+    "vi": "Giá trị đã mất từ lúc mua"
+   },
+   "formula": "originalPrice - lowestPrice"
+  }
+ ],
+ "related": [
+  "/selling-up-before-you-leave-vietnam",
+  "/c/furniture-appliances",
+  "/c/electronics",
+  "/vietnamese-price-converter"
+ ],
+ "version": 1,
+ "howItWorks": {
+  "en": "The price falls fast at first, then slowly. Halfway through the years such an item is normally used, half of what you paid is left. At the end of those years, a third is left. For a washing machine, counted for 10 years, that is half after 5 years and a third after 10.\n\nWhat is left is multiplied by the condition: good keeps 85%, visible wear 65%. Rounded to the nearest 1,000 đồng, that is the lowest price to accept.\n\nThe price to post adds your room to bargain on top, so a buyer who talks you down by about that much still pays your lowest price. It never goes above what you paid.",
+  "vi": "Giá giảm nhanh lúc đầu rồi chậm dần. Đến giữa số năm loại đồ đó thường được dùng, giá còn một nửa. Hết số năm đó, giá còn một phần ba. Với máy giặt tính 10 năm, giá còn một nửa sau 5 năm và một phần ba sau 10 năm.\n\nPhần còn lại nhân với tình trạng: tốt giữ 85%, trầy xước giữ 65%. Làm tròn đến 1.000 đồng, đó là giá thấp nhất nên nhận.\n\nGiá nên đăng cộng thêm phần chừa để mặc cả, nên người mua trả xuống khoảng chừng đó thì bạn vẫn nhận đủ giá thấp nhất. Giá này không bao giờ cao hơn giá bạn đã mua."
+ },
+ "description": {
+  "en": "Enter what you paid, what it is, its age and its condition. See a price to post for your second-hand item and the lowest price to accept.",
+  "vi": "Nhập giá mua, loại đồ, số năm đã dùng và tình trạng để biết nên đăng bán đồ cũ giá bao nhiêu và giá thấp nhất nên nhận."
+ },
+ "limitations": {
+  "en": "The years of use, the way the price falls and the condition percentages are simple estimates, not market prices.\nDemand, brand and season can move the real price a long way: compare with similar items on sale.\nA box, charger or warranty that is still valid can add to the price.",
+  "vi": "Số năm dùng, cách giá giảm và phần trăm tình trạng là ước tính đơn giản, không phải giá thị trường.\nNhu cầu, thương hiệu và mùa có thể làm giá thực tế khác nhiều: hãy so với các món tương tự đang bán.\nHộp, sạc hoặc bảo hành còn hạn có thể làm giá cao hơn."
+ }
 }

@@ -16,6 +16,7 @@ import type { Field, FieldError } from '@/lib/rent-tools/calc'
  * reader sees how it was read.
  * ⛔ A FIELD'S ERROR IS SHOWN ONLY ONCE THE READER HAS LEFT IT, AND HIDDEN AGAIN WHILE THEY EDIT IT (gate round 2): shown
  * on every keystroke, "8" then "85" each announced "add a unit" (the error is role="alert") before the "tr" was typed.
+ * A tap selects what is in the field: it starts filled, and typing over it must not need the old figure deleted first (owner 2027-01-03).
  * `useFieldPhase` keeps that state; a fresh page is never a wall of red, and nothing is announced mid-typing.
  */
 export function useFieldPhase() {
@@ -60,6 +61,14 @@ export function useWaitingLine() {
     return fillBilingual(tr('Check “{field}” to see the result.', 'Hãy kiểm tra ô “{field}” để xem kết quả.'), en, { field: first.label })
   }
 }
+
+/**
+ * Entering a field selects its figure, except on the way back from another tab or app: the browser fires blur and focus then too, and the
+ * next key would wipe a half-typed figure. On that blur the field is still the page's active element, which is how the two are told apart.
+ */
+const away = new WeakSet<HTMLInputElement>()
+const markAway = (el: HTMLInputElement) => { if (document.activeElement === el) away.add(el) }
+const selectOnEntry = (el: HTMLInputElement) => { if (!away.delete(el)) el.select() }
 
 type Props = {
   id: string
@@ -114,8 +123,9 @@ export function MoneyField({ id, label, value, onChange, read, shown, onEnter, o
           spellCheck={false}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          onFocus={onEnter}
-          onBlur={() => {
+          onFocus={(e) => { selectOnEntry(e.target); onEnter() }}
+          onBlur={(e) => {
+            markAway(e.target)
             // Regroup what was read, so "15tr" visibly becomes 15,000,000 (15.000.000 in Vietnamese). ⛔ Under 1.000 the "đ"
             // stays: a bare "500" has no unit and is refused, so "500đ" must not become "500" on the way out of the field.
             if (read.ok && read.value > 0) onChange(regroup(read.value, moneyLocale(lang)))
@@ -143,8 +153,8 @@ export function MonthsField({ id, label, value, onChange, read, shown, onEnter, 
         autoComplete="off"
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        onFocus={onEnter}
-        onBlur={onLeave}
+        onFocus={(e) => { selectOnEntry(e.target); onEnter() }}
+        onBlur={(e) => { markAway(e.target); onLeave() }}
         aria-invalid={error ? true : undefined}
         aria-describedby={error ? `${id}-err` : hint ? `${id}-hint` : undefined}
         className="text-base"
@@ -171,8 +181,9 @@ export function NumberField({ id, label, value, onChange, read, shown, onEnter, 
           autoComplete="off"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          onFocus={onEnter}
-          onBlur={() => {
+          onFocus={(e) => { selectOnEntry(e.target); onEnter() }}
+          onBlur={(e) => {
+            markAway(e.target)
             if (read.ok && rewrite) onChange(rewrite(read.value))
             onLeave()
           }}
@@ -196,8 +207,9 @@ export function ChoiceField({ id, label, value, onChange, choices, hint }: { id:
       <Label id={`${id}-label`} className="text-sm font-bold leading-5 text-foreground">{label}</Label>
       <RadioGroup value={value} onValueChange={onChange} aria-labelledby={`${id}-label`} aria-describedby={hint ? `${id}-hint` : undefined} className="flex flex-wrap gap-2">
         {choices.map((c) => (
-          // The picked one is the selected grey under ink, as on the onboarding cards (owner, 2026-11-17: "Grey everywhere").
-          <Radio key={c.value} value={c.value} className={c.value === value ? 'rounded-full bg-line-strong px-3.5 py-2 text-base text-foreground' : 'rounded-full px-3.5 py-2 text-base text-body hover:bg-muted'}>
+          // The picked one is the selected grey under ink, as on the onboarding cards (owner, 2026-11-17: "Grey everywhere"); the rest carry the
+          // site's resting chip tint, so they read as choices and not as plain words.
+          <Radio key={c.value} value={c.value} className={c.value === value ? 'rounded-full bg-line-strong px-3.5 py-2 text-base text-foreground' : 'rounded-full bg-tint px-3.5 py-2 text-base text-body hover:bg-muted'}>
             {c.label}
           </Radio>
         ))}
