@@ -79,7 +79,7 @@ export function readyAnswers(spec: CalculatorSpec, locale: 'en' | 'vi'): { title
       <div className="overflow-x-auto">
       <table className="w-full text-sm sm:text-base">
         <thead>
-          <tr className="border-b border-border align-bottom text-xs text-body sm:text-sm">
+          <tr className="border-b border-border align-bottom text-t-meta text-body sm:text-sm">
             <th scope="col" className="py-2.5 pe-2 text-start sm:pe-3 font-semibold"><T c={heading} /></th>
             {t.col.values.map((c) => <th key={c} scope="col" className="py-2.5 ps-2 text-end sm:ps-3 font-semibold">{name(col, c, t.col.text)}</th>)}
           </tr>
