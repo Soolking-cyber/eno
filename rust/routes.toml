@@ -1839,7 +1839,7 @@ paths = ["/api/v1"]
 [[group]]
 name = "categories"
 owner = "small-reads"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/categories"]
 probe = "/api/categories"
@@ -1848,7 +1848,7 @@ probe_has = '"slug":"rentals"'
 [[group]]
 name = "businesses-top"
 owner = "small-reads"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/businesses/top"]
 probe = "/api/businesses/top"
@@ -1866,7 +1866,7 @@ probe_has = '^\{"seller":\{"id":"cmt78nvif0000gpq48kvzmxjw",'
 [[group]]
 name = "brand-logo-by-slug"
 owner = "small-reads"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/brand-logo/{slug}"]
 probe = "/api/brand-logo/samsung"
@@ -1889,7 +1889,7 @@ probe = "/api/agent-search?q=apartment"
 [[group]]
 name = "search-understand"
 owner = "small-reads"
-on = false
+on = true
 methods = ["POST"]
 paths = ["/api/search/understand"]
 
@@ -1910,7 +1910,7 @@ paths = ["/api/webmcp/used"]
 [[group]]
 name = "agents-md"
 owner = "documents"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/agents.md", "/md/agents"]
 probe = "/agents.md"
@@ -1928,7 +1928,7 @@ probe_has = '# eno\.vn guides'
 [[group]]
 name = "md-legal"
 owner = "documents"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/md/privacy", "/md/terms", "/md/not-found"]
 probe = "/md/terms"
