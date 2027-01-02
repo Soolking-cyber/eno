@@ -115,7 +115,7 @@ probe_has = '"available":true'
 [[group]]
 name = "geocode-search"
 owner = "pilot"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/geocode/search"]
 probe = "/api/geocode/search?q=Nguyen%20Hue"
@@ -529,7 +529,7 @@ probe_has = '"iconPath":"'
 [[group]]
 name = "brand-logo"
 owner = "group-2b"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/brands/{slug}/logo"]
 probe = "/api/brands/samsung/logo"
@@ -1183,7 +1183,7 @@ probe_has = '"message":"GET not supported; use POST\."'
 [[group]]
 name = "mcp-chatgpt"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST", "OPTIONS"]
 paths = ["/api/mcp/chatgpt"]
 probe = "/api/mcp/chatgpt"
@@ -1193,7 +1193,7 @@ probe_has = '^www-authenticate: Bearer .*/api/mcp/chatgpt"'
 [[group]]
 name = "mcp-ads"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST", "OPTIONS"]
 paths = ["/api/mcp/ads"]
 probe = "/api/mcp/ads"
@@ -1204,7 +1204,7 @@ probe_has = '^www-authenticate: Bearer .*/api/mcp/ads"'
 [[group]]
 name = "mcp-docs"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD", "POST", "OPTIONS"]
 paths = ["/api/mcp/docs"]
 probe = "/api/mcp/docs"
@@ -1214,7 +1214,7 @@ probe_has = '"message":"GET not supported; use POST\."'
 [[group]]
 name = "mcp-cards"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD", "OPTIONS"]
 paths = ["/api/mcp/ads/server-card", "/api/mcp/docs/server-card", "/api/mcp/search/server-card"]
 probe = "/api/mcp/search/server-card"
@@ -1224,7 +1224,7 @@ probe_has = '"name":"vn\.eno/search"'
 [[group]]
 name = "mcp-clients"
 owner = "group-3"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/mcp/clients/grok", "/api/mcp/clients/grok-build"]
 probe = "/api/mcp/clients/grok"
@@ -1565,7 +1565,7 @@ paths = ["/api/business-intake"]
 [[group]]
 name = "account-read"
 owner = "account"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/api/account"]
 probe = "/api/account"
@@ -1676,7 +1676,7 @@ paths = ["/api/seller/identity/submit"]
 [[group]]
 name = "ai-rephrase"
 owner = "ai"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/ai/rephrase"]
 
@@ -1684,7 +1684,7 @@ paths = ["/api/ai/rephrase"]
 [[group]]
 name = "ai-visual-search"
 owner = "ai"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/ai/visual-search"]
 
@@ -1692,7 +1692,7 @@ paths = ["/api/ai/visual-search"]
 [[group]]
 name = "ai-classify"
 owner = "ai"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/ai/classify"]
 
