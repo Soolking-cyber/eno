@@ -470,7 +470,7 @@ probe_has = "<loc>https://eno[.]vn/"
 [[group]]
 name = "listing-images"
 owner = "group-2"
-on = false
+on = true
 methods = ["GET", "HEAD"]
 paths = ["/listing-images"]
 probe = "/listing-images"
@@ -1700,7 +1700,7 @@ paths = ["/api/ai/classify"]
 [[group]]
 name = "ai-concierge"
 owner = "ai"
-on = false
+on = true
 methods = ["POST", "OPTIONS"]
 paths = ["/api/ai/concierge"]
 
