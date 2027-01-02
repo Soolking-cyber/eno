@@ -11,8 +11,9 @@ import { vndPerUsd } from '@/context/currency-context'
  * tiers must keep working untouched for everyone who does not name a number.
  */
 
+// A month from now: a trip in the past is refused, so a fixed day would fail once it has gone by.
 const base = {
-  origin: 'London', startDate: '2027-01-01', days: 5, travelers: 2,
+  origin: 'London', startDate: new Date(Date.now() + 30 * 86_400_000).toISOString().slice(0, 10), days: 5, travelers: 2,
   cityIds: ['hanoi'], cityDays: [], budgetId: 'comfort', pace: 'balanced',
   interests: ['food'], accommodation: 'hotel',
   flight: { include: false, cabin: 'economy', maxStops: 'any', checkedBags: false },
