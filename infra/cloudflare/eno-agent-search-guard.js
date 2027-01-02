@@ -4,14 +4,20 @@
  * connection or any alternative free we have for ais to continue" + "no alert make it automatic switch").
  *
  * Every 15 minutes (a cron schedule every 15 minutes, set on the Worker through the API at deploy; no wrangler config), from 1 Dec 2026 (AI Search billing starts then; November usage is not billed):
- *  - QUERIES: month-to-date semantic OR full-text queries ≥ QUERY_SWITCH (90 % of the 1,000 included each; semantic and full-text are separate allowances) → turn ON the
+ *  - QUERIES: the last 31 days' semantic OR full-text queries ≥ QUERY_SWITCH (90 % of the 1,000 included each; semantic and full-text are separate allowances) → turn ON the
  *    single redirect that sends GET/POST https://eno.vn/.well-known/search to eno.vn's own free search
  *    (/api/agent-search, Markdown, with the free MCP / NLWeb pointers in its footer). Measured 2026-11-27: a redirect rule
- *    runs BEFORE Cloudflare's /.well-known/search handler. Below the line (a new month) → the rule is turned OFF again.
- *  - INGESTION: month-to-date ingestion tokens ≥ INGEST_SWITCH (95 % of 5M) → the AI Search instance is `paused`
- *    (no more crawling or embedding) AND the redirect goes on, so agents get the live site rather than a frozen index.
- *    A new month → unpaused, redirect off (unless queries are over).
- * The month is the calendar month in UTC. Counts come from the account's GraphQL analytics (aiSearch*AdaptiveGroups),
+ *    runs BEFORE Cloudflare's /.well-known/search handler. Below the line → the rule is turned OFF again.
+ *  - INGESTION: the last 31 days' ingestion tokens ≥ INGEST_SWITCH → the AI Search instance is `paused`: no more crawling or embedding,
+ *    and a paused index stays searchable (Cloudflare's docs, "Syncing"). So it reads SCOPE once in 31 days and answers from it. Guides can
+ *    be a month old; a listing cannot, which is why SCOPE has none. ≥ FREE_LINE (5M less 5 %) → the redirect goes on too.
+ * ⛔ THE LAST 31 DAYS, NEVER THE CALENDAR MONTH (2027-01-02): Cloudflare bills this account from the 15th to the 15th, so a count that
+ *    started again on the 1st let one bill take two allowances (29 Dec 9.6M + 1 Jan 6.9M tokens = $11). No bill is longer than 31 days.
+ * ⛔ ONE CRAWL MUST FIT IN WHAT IS LEFT: a crawl reads 9.6M tokens in 17 minutes, faster than this cron can stop it. So it is unpaused only
+ *    when the instance reads SCOPE (the English guides and help pages, about 8,000 tokens a guide, estimated high 2027-01-02) AND its whole
+ *    index, queue included, is ≤ MAX_PAGES: 400 pages + a month of new guides (≤ 93) is about 4M, and INGEST_SWITCH + 4M < 5M.
+ *    The index of 2027-01-02 still holds 12,000 whole-site pages, so it stays paused, and agents stay on the free search, until it is rebuilt small.
+ * Counts come from the account's GraphQL analytics (aiSearch*AdaptiveGroups),
  * the same meters billing uses.
  *
  * Needs the secret CF_GUARD_TOKEN, an API token the OWNER creates (Claude never creates or enters tokens) with:
@@ -26,7 +32,12 @@ const ZONE = '55e558b62f68a44f8177d7d98cb5369e'
 const INSTANCE = 'search-for-agents-55e558b62f68a44f8177d7d98cb5369e'
 const BILLING_START = Date.parse('2026-12-01T00:00:00Z')
 export const QUERY_SWITCH = 900
-export const INGEST_SWITCH = 4_750_000
+export const INGEST_SWITCH = 500_000
+export const FREE_LINE = 4_750_000
+export const MAX_PAGES = 400
+/** The instance's `source_params.include_items`: globs over the whole address, so a language folder (/de/guides/…) is not in them. */
+export const SCOPE = ['https://eno.vn/guides/*', 'https://eno.vn/help/**']
+const DAY = 86_400_000
 const MARK = 'agent-search-guard: free quota used → eno.vn free search'
 const RULE = {
   description: MARK,
@@ -48,15 +59,14 @@ const api = async (env, method, path, body) => {
 }
 
 export async function usage(env, now) {
-  const start = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString()
   const query = `query($a: String!, $s: Time!, $e: Time!) { viewer { accounts(filter: { accountTag: $a }) {
     sem: aiSearchSemanticQueriesAdaptiveGroups(limit: 50, filter: { datetime_geq: $s, datetime_lt: $e }) { count }
     ft: aiSearchFulltextQueriesAdaptiveGroups(limit: 50, filter: { datetime_geq: $s, datetime_lt: $e }) { count }
     ing: aiSearchIngestionTokensAdaptiveGroups(limit: 50, filter: { datetime_geq: $s, datetime_lt: $e }) { sum { tokens } }
   } } }`
-  // Two half-month windows, summed: an adaptive dataset may cap one query's range below a month (commit gate, opus).
-  const mid = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 16)).toISOString()
-  const windows = now.toISOString() > mid ? [[start, mid], [mid, now.toISOString()]] : [[start, now.toISOString()]]
+  // Two windows, summed: an adaptive dataset may cap one query's range below 31 days (commit gate, opus).
+  const at = (days) => new Date(now.getTime() - days * DAY).toISOString()
+  const windows = [[at(31), at(16)], [at(16), at(0)]]
   const total = { semantic: 0, fulltext: 0, tokens: 0 }
   for (const [s, e] of windows) {
     const j = await api(env, 'POST', '/graphql', { query, variables: { a: ACCOUNT, s, e } })
@@ -75,11 +85,9 @@ export async function usage(env, now) {
 export function decide(u, now) {
   if (now.getTime() < BILLING_START) return { redirect: false, paused: false, why: 'before billing starts (1 Dec 2026)' }
   return {
-    // A paused index goes stale (a listing taken down after the pause would still be found), so a pause also sends agents
-    // to eno.vn's live search (commit gate, opus).
-    redirect: u.semantic >= QUERY_SWITCH || u.fulltext >= QUERY_SWITCH || u.tokens >= INGEST_SWITCH,
+    redirect: u.semantic >= QUERY_SWITCH || u.fulltext >= QUERY_SWITCH || u.tokens >= FREE_LINE,
     paused: u.tokens >= INGEST_SWITCH,
-    why: 'month-to-date usage',
+    why: 'usage of the last 31 days',
   }
 }
 
@@ -93,12 +101,30 @@ async function setRedirect(env, on) {
   return on ? 'turned on' : 'turned off'
 }
 
-async function setPaused(env, paused) {
-  const cur = (await api(env, 'GET', `/accounts/${ACCOUNT}/ai-search/instances/${INSTANCE}`)).result
-  if (Boolean(cur.paused) === paused) return paused ? 'paused' : 'running'
+/** → { state, usable }: usable = agents may be sent to this index (only SCOPE in it, small, nothing waiting to be read). */
+async function setPaused(env, paused, tokens) {
+  const path = `/accounts/${ACCOUNT}/ai-search/instances/${INSTANCE}`
+  const cur = (await api(env, 'GET', path)).result
   // Measured 2026-11-27: a PUT with only `paused` changes that field and nothing else.
-  await api(env, 'PUT', `/accounts/${ACCOUNT}/ai-search/instances/${INSTANCE}`, { paused })
-  return paused ? 'now paused' : 'now running'
+  const put = (to) => api(env, 'PUT', path, { paused: to })
+  let usable = false, why = 'include_items is not SCOPE'
+  try {
+    if (JSON.stringify([...(cur.source_params?.include_items ?? [])].sort()) === JSON.stringify([...SCOPE].sort())) {
+      const n = (await api(env, 'GET', `${path}/stats`)).result
+      const pages = ['queued', 'running', 'completed', 'error', 'outdated'].reduce((t, k) => t + Number(n[k] ?? NaN), 0)
+      why = pages <= MAX_PAGES ? '' : `index holds ${pages} pages`
+      usable = !why && n.completed > 0 && n.queued + n.running === 0
+    }
+  } catch (e) { why = `unreadable: ${String(e?.message ?? e).slice(0, 120)}` }
+  let want = paused || Boolean(why)
+  // A crawl that fits is let finish: a pause in the middle would leave half an index for a month.
+  if (want && !why && !cur.paused && tokens < FREE_LINE) {
+    // Unreadable jobs → pause: a failed read must never leave it running.
+    const job = await api(env, 'GET', `${path}/jobs`).then((j) => j.result?.[0], () => null)
+    if (job && !job.ended_at) want = false
+  }
+  if (Boolean(cur.paused) !== want) await put(want)
+  return { state: `${want ? 'paused' : 'running'}${why ? `: ${why}` : ''}`, usable }
 }
 
 const attempt = async (f) => { try { return await f() } catch (e) { return `error: ${String(e?.message ?? e).slice(0, 200)}` } }
@@ -113,9 +139,9 @@ export async function run(env, now = new Date()) {
     const billed = now.getTime() >= BILLING_START
     d = { redirect: billed, paused: billed, why: `usage unreadable (${String(e?.message ?? e).slice(0, 120)})${billed ? ': failing closed' : ''}` }
   }
-  const redirect = await attempt(() => setRedirect(env, d.redirect))
-  const paused = await attempt(() => setPaused(env, d.paused))
-  console.log(JSON.stringify({ guard: 'ok', at: now.toISOString(), usage: u, want: d, redirect, paused }))
+  const index = await attempt(() => setPaused(env, d.paused, u?.tokens ?? Infinity))
+  const redirect = await attempt(() => setRedirect(env, d.redirect || index.usable !== true))
+  console.log(JSON.stringify({ guard: 'ok', at: now.toISOString(), usage: u, want: d, redirect, index }))
 }
 
 const worker = {
