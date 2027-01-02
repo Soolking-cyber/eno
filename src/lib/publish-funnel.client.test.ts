@@ -48,16 +48,17 @@ describe('the client outcomes are readable in the admin view', () => {
     for (const code of CLIENT_PUBLISH_OUTCOMES) expect(PUBLISH_OUTCOME_COPY[code]).toBeTruthy()
   })
 
-  it('they count as refusals, not as published', () => {
+  it('they count as refusals, not as published — but a tap before the form was full is a step (2027-01-02)', () => {
     const r = summarisePublishFunnel([
       { outcome: 'published', total: 2 },
       { outcome: 'client_missing_fields', total: 6 },
       { outcome: 'client_signin_required', total: 2 },
     ])
     expect(r.published).toBe(2)
-    expect(r.refused).toBe(8)
-    expect(r.attempts).toBe(10)
-    expect(r.successRate).toBe(20)
-    expect(r.reasons[0].outcome).toBe('client_missing_fields')
+    expect(r.refused).toBe(2)
+    expect(r.attempts).toBe(4)
+    expect(r.successRate).toBe(50)
+    expect(r.stepTaps).toBe(6)
+    expect(r.reasons.map((x) => x.outcome)).toEqual(['client_signin_required'])
   })
 })

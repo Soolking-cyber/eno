@@ -1644,6 +1644,20 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
     const target = pendingSteps[0]?.target ?? missing[0]?.key
     if (target) scrollToField(target)
   }
+  /**
+   * A step the button or a "Still needed" chip names, done rather than pointed at: "Add photos" OPENS THE PHOTO PICKER (2027-01-02,
+   * /admin/insights: 49 of 80 "missing fields" taps lacked the photo). On a phone's start screen the photo box is already in view, so the
+   * jump moved nothing: the biggest button on the page looked dead. Called inside the tap, which a file picker needs. The store apps offer
+   * a camera tile beside the library, a choice this must not make for the seller, so there it stays a jump. Returns true when the picker was asked for.
+   */
+  const goToStep = (target: string): boolean => {
+    scrollToField(target)
+    if (target !== 'photo' || edit || nativeCamera) return false
+    const input = document.querySelector<HTMLInputElement>('#pw-photo input[type="file"][accept^="image/"]')
+    if (!input || input.disabled) return false
+    input.click()
+    return true
+  }
 
   // ── Resume after sign-in: the seller pressed Publish as a guest and is now back, signed in, with
   // the account's details loaded. Ready → a one-tap "Publish now" banner (never an auto-submit, C26).
@@ -1788,6 +1802,9 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
       const contactStillLoading = !meLoaded && missing.length === 1 && missing[0].key === 'contact'
       // The breakdown leaves `contact` out while /api/me is still loading, for the same reason: not the seller's gap.
       if (!contactStillLoading) countAttempt('client_missing_fields', missing.filter((m) => meLoaded || m.key !== 'contact').map((m) => m.key))
+      // The button says "Add photos" and a tap adds them: no Publish was asked for, so nothing turns red. Still counted above, as a
+      // step tap (publish-funnel-report.ts stepTaps), so the page shows whether sellers get past the photo.
+      if (nextStep && pendingSteps[0]?.key === 'photo' && goToStep('photo')) return
       setAttempted(true); scrollToMissing(); return
     }
     // Catch fixable issues client-side so they're noted BEFORE submitting (the server
@@ -3085,7 +3102,7 @@ export function PostWizard({ categories, embedded = false, wholeForm = false, on
                       type="button"
                       variant="bare"
                       size="none"
-                      onClick={() => scrollToField(s.target)}
+                      onClick={() => { goToStep(s.target) }}
                       // min-h-9 py-2, NOT tap-44: this row is an overflow-x scroller, which clips a
                       // pseudo-element hit area to its own box — the chip has to BE the target.
                       className="press min-h-9 shrink-0 whitespace-nowrap rounded-full bg-warning/10 px-2.5 py-2 text-2xs font-semibold text-warning cursor-pointer"

@@ -38,7 +38,7 @@ export async function FunnelReport() {
         <div className="mt-6">
           <EmptyState tone="admin" title="Could not read the publish funnel" subtitle="The query failed — the server log has the error ([admin/funnel]). The counts themselves are unaffected." />
         </div>
-      ) : report.attempts === 0 ? (
+      ) : report.attempts + report.stepTaps === 0 ? (
         <div className="mt-6">
           <EmptyState tone="admin" title="Nothing recorded yet" subtitle="The counter starts at the next publish attempt. If this stays empty while listings are going live, publish_log() is not reaching the database — check scripts/rate-limit-pg.mjs." />
         </div>
@@ -68,17 +68,21 @@ export async function FunnelReport() {
                       <span className="shrink-0 text-sm font-bold text-foreground">{r.total} <span className="text-2xs font-semibold text-body">({r.share}%)</span></span>
                     </div>
                     <p className="mt-0.5 font-mono text-2xs text-body">{r.outcome}</p>
-                    {/* Which fields those taps lacked (recorded since 30 Nov 2026; one tap can lack several). */}
-                    {r.outcome === 'client_missing_fields' && report.missingFields.length > 0 && (
-                      <ul className="mt-2 space-y-0.5">
-                        {report.missingFields.map((f) => (
-                          <li key={f.field} className="flex items-baseline justify-between gap-3 text-2xs text-body">
-                            <span>{MISSING_FIELD_COPY[f.field] ?? f.field}</span>
-                            <span className="shrink-0 font-semibold text-foreground">{f.total} <span className="font-normal text-body">({f.share}% of these taps)</span></span>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {/* Not refusals: the button named the next step and the tap went there. Kept because it says where sellers still are. */}
+          {report.stepTaps > 0 && (
+            <>
+              <h3 className="mt-6 text-sm font-bold text-foreground">Taps before the form was full: {report.stepTaps}</h3>
+              <p className="mt-0.5 text-2xs text-body">The button names the next step then, so these are not refusals. What was still empty:</p>
+              <ul className="mt-2 space-y-0.5">
+                {report.missingFields.map((f) => (
+                  <li key={f.field} className="flex items-baseline justify-between gap-3 text-2xs text-body">
+                    <span>{MISSING_FIELD_COPY[f.field] ?? f.field}</span>
+                    <span className="shrink-0 font-semibold text-foreground">{f.total} <span className="font-normal text-body">({f.share}% of these taps)</span></span>
                   </li>
                 ))}
               </ul>

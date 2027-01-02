@@ -21,6 +21,12 @@ export type PublishFunnelReport = {
    * carry no breakdown, so over a window that starts before then the counts sum to less than the taps.
    */
   missingFields: { field: string; total: number; share: number }[]
+  /**
+   * Taps while fields were still empty (`client_missing_fields`), OUT of attempts and refusals (2027-01-02). The button does not say
+   * Publish then: since 2026-11-05 it names the next step ("Set a price") and the tap goes there. Counted as refusals they were the
+   * biggest line on the page and read as a broken Publish: 80 of 309 taps in December.
+   */
+  stepTaps: number
 }
 
 /**
@@ -41,8 +47,8 @@ export function summarisePublishFunnel(rows: readonly PublishFunnelRow[]): Publi
   const breakdown = clean.filter((r) => r.outcome.startsWith(MISSING_FIELD_PREFIX))
   const taps = clean.filter((r) => !r.outcome.startsWith(MISSING_FIELD_PREFIX))
   const published = taps.find((r) => r.outcome === 'published')?.total ?? 0
-  const refusals = taps.filter((r) => r.outcome !== 'published')
-  const missingTaps = refusals.find((r) => r.outcome === 'client_missing_fields')?.total ?? 0
+  const refusals = taps.filter((r) => r.outcome !== 'published' && r.outcome !== 'client_missing_fields')
+  const missingTaps = taps.find((r) => r.outcome === 'client_missing_fields')?.total ?? 0
   const refused = refusals.reduce((sum, r) => sum + r.total, 0)
   const attempts = published + refused
 
@@ -59,6 +65,7 @@ export function summarisePublishFunnel(rows: readonly PublishFunnelRow[]): Publi
       .map((r) => ({ field: r.outcome.slice(MISSING_FIELD_PREFIX.length), total: r.total }))
       .sort((a, b) => b.total - a.total || a.field.localeCompare(b.field))
       .map((r) => ({ ...r, share: missingTaps === 0 ? 0 : Math.round((r.total / missingTaps) * 100) })),
+    stepTaps: missingTaps,
   }
 }
 
@@ -131,7 +138,7 @@ export const PUBLISH_OUTCOME_COPY: Record<string, string> = {
   // returns in post-wizard.tsx's submit(), and they are almost certainly the BIGGEST branch of
   // this funnel, because a form bounces people long before a request does. Labelled "Tapped
   // Publish…" so an operator can tell at a glance which side of the network a refusal happened on.
-  client_missing_fields: 'Tapped Publish with required fields still empty',
+  client_missing_fields: 'Tapped the button while fields were still empty',
   client_contact_in_name: 'Tapped Publish — contact info in their seller name',
   client_contact_in_text: 'Tapped Publish — contact info in the title or description',
   client_banned_words: 'Tapped Publish — banned word in the listing',
