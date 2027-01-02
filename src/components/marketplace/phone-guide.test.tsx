@@ -102,6 +102,11 @@ describe('phoneGuideArticle — the words', () => {
     expect(phoneGuideArticle('buying-a-used-iphone-vietnam')).not.toHaveProperty('promo')
   })
 
+  it('the VAT refund pair, whose first phone stood 11 screens down, opens with the phones (2027-01-02)', () => {
+    for (const slug of ['vat-refund-phone-vietnam', 'hoan-thue-vat-mua-dien-thoai'])
+      expect((phoneGuideArticle(slug).promo as React.ReactElement<{ promo: { topic?: string } }>).props.promo.topic, slug).toBe('phones')
+  })
+
   it('key points, when a guide has them, open the lede row before the page\'s own', () => {
     const c = phoneGuideArticle('with-key-points', { ledeRow: <p id="page-row" /> })
     const d = doc(html(c.ledeRow))

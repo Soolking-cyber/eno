@@ -38,7 +38,7 @@ vi.mock('./seo-listing-rail', () => ({
 }))
 // HereLink localises its href through the language context; a plain anchor here, as in hub-page.test.tsx.
 // The guide's promo lane reads the database (an async server component), like the rail above.
-vi.mock('@/components/marketplace/guide-promo', () => ({ GuidePromoShelf: () => null }))
+vi.mock('@/components/marketplace/guide-promo', () => ({ GuidePromoShelf: () => null, GuideMoreShelf: () => null }))
 vi.mock('./here-link', () => ({ HereLink: ({ href, children }: { href: string; children: ReactNode }) => <a href={href}>{children}</a> }))
 // The real pages' clock and data reads (hub-page.test.tsx replaces the same ones).
 vi.mock('@/lib/teach-guides/request-clock', () => ({ requestNow: () => h.now }))
@@ -202,5 +202,24 @@ describe('the real teach pages hand SeoArticle what it marks', () => {
     for (const t of [content.h1, content.intro, 'Key points', content.sections[0].title, 'Sources', 'Your next step on eno.vn', content.faqs[0].q])
       expect(langOf(doc, t), t).toBe('en')
     expect(langOf(doc, h.vi.price)).toBeNull()
+  })
+})
+
+describe('the second row of listings (midRow, 2027-01-02)', () => {
+  const ROW = 'More from eno.vn'
+  const order = (doc: Document, ...texts: string[]) => texts.map((t) => doc.querySelector('main')!.textContent!.indexOf(t))
+  it('stands after the first section, once', async () => {
+    const doc = await render({ ...GUIDE, midRow: <div>{ROW}</div> })
+    const [one, row, two] = order(doc, 'Body of one', ROW, 'Body of two')
+    expect(one).toBeGreaterThan(-1)
+    expect(row).toBeGreaterThan(one)
+    expect(two).toBeGreaterThan(row)
+    expect(doc.querySelector('main')!.textContent!.split(ROW)).toHaveLength(2)
+  })
+  it('stands at the end of an article of two sections', async () => {
+    const doc = await render({ ...GUIDE, sections: GUIDE.sections.slice(0, 2), midRow: <div>{ROW}</div> })
+    const [two, row, next] = order(doc, 'Body of two', ROW, NEXT_STEP)
+    expect(row).toBeGreaterThan(two)
+    expect(next).toBeGreaterThan(row)
   })
 })

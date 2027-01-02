@@ -26,6 +26,7 @@ import { rentIndexMeta } from './meta'
 import { rentReferenceEnabled } from '@/lib/rent-reference'
 import { loadPublicReference } from './load-rent-reference'
 import { RentReferenceSection } from './rent-reference-section'
+import { GuidePromoShelf } from '@/components/marketplace/guide-promo'
 import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
 
 /**
@@ -225,6 +226,8 @@ export default async function HcmcRentIndexPage({ params }: { params: Promise<{ 
         {index && (
           <>
             <Headline index={index} locale={locale} />
+            {/* Homes for rent in Ho Chi Minh City, in the site's own order (2027-01-02): one of the five most read pages, and it showed no listing at all. */}
+            <GuidePromoShelf promo={{ topic: 'homes' }} className="mt-12" />
             <DistrictTable index={index} lang={lang} locale={locale} />
             <BedroomTable index={index} lang={lang} locale={locale} />
           </>

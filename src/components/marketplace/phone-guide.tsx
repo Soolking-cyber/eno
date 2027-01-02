@@ -174,6 +174,9 @@ function body(g: PhoneGuideDoc, titles: { keyPoints: string; sources: string }, 
   return { lede: keyPoints || hero ? <>{keyPoints}{hero}</> : null, sections }
 }
 
+/** The guides with no price list near their top: the VAT refund pair, whose first phone stood 11 screens down (2027-01-02). They open with the phones. */
+const NO_PRICE_LIST = new Set(['vat-refund-phone-vietnam', 'hoan-thue-vat-mua-dien-thoai'])
+
 /**
  * The partner whose service the guide is about, under the intro as on a library guide (owner 2026-12-18: "phone warranty repair should
  * mention haga repair services"): a repair guide shows HAGA Smartech's shop. A partner's shop only — a guide about buying a phone already
@@ -182,6 +185,11 @@ function body(g: PhoneGuideDoc, titles: { keyPoints: string; sources: string }, 
 function partnerShelf(slug: string): Pick<ArticleContent, 'promo'> {
   const promo = guidePromo(slug)
   return promo?.shop ? { promo: <GuidePromoShelf promo={promo} slug={slug} /> } : {}
+}
+/** The phones at the top of the English or Vietnamese page of the VAT pair; a language-folder copy takes no block of the page's own. */
+function phonesShelf(slug: string): Pick<ArticleContent, 'promo'> {
+  const promo = NO_PRICE_LIST.has(slug) ? guidePromo(slug) : null
+  return promo?.topic ? { promo: <GuidePromoShelf promo={promo} slug={slug} /> } : {}
 }
 
 /** The SeoArticle content of one guide: its words from the JSON, the rest from the registry and the page's options. */
@@ -207,6 +215,7 @@ export function phoneGuideArticle(slug: string, opts: PhoneGuideOptions = {}): A
     ...(opts.afterSections ? { afterSections: opts.afterSections } : {}),
     ...(opts.jsonLd?.length ? { jsonLd: opts.jsonLd } : {}),
     ...partnerShelf(slug),
+    ...phonesShelf(slug),
     sections,
     faqs: g.faqs,
     related: phoneGuidesIn(e.lang, slug).map((r) => ({ href: `/${r.slug}`, label: r.label, blurb: r.blurb })),

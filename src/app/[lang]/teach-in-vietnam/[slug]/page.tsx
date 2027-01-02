@@ -16,7 +16,7 @@ import { requestNow } from '@/lib/teach-guides/request-clock'
 import { TEACH_ROBOTS } from '@/lib/teach-guides/robots'
 import { teachCardImage, teachCardPaths } from '@/lib/teach-guides/share-cards'
 import { HOME_RENTAL_SUBCATS } from '@/lib/rental-homes'
-import { GuidePromoShelf } from '@/components/marketplace/guide-promo'
+import { GuideMoreShelf, GuidePromoShelf } from '@/components/marketplace/guide-promo'
 import { articleStrings, swapStrings, type ArticleStrings } from '@/lib/i18n/article-text'
 import { folderPath, hasFolderTwin, hreflangOf, indexedFolderTwins, liveFolderOf, type FolderLang } from '@/lib/lang-pinned'
 import { folderIndexing } from '@/lib/lang-alternates'
@@ -110,13 +110,15 @@ export default async function TeachGuidePage({ params }: Props) {
       }))
     : related.map(({ href, label, blurb }) => ({ href, label, blurb }))
 
+  // What this guide's reader can do on eno.vn (owner 2026-12-09): a guide about living here, the homes to rent; every other teach guide
+  // is for a teacher, so the teaching jobs and a free teacher profile.
+  const promo = entry.rail === 'homes' ? { topic: 'homes' as const } : { topic: 'teaching-jobs' as const, action: 'join' as const }
   const content: ArticleContent = {
     eyebrow: guide.eyebrow,
     h1: guide.h1,
     intro: guide.intro,
-    // Under the intro (owner 2026-12-09), what this guide's reader can do on eno.vn: a guide about living here, the homes to
-    // rent; every other teach guide is for a teacher, so the teaching jobs and a free teacher profile.
-    promo: <GuidePromoShelf promo={entry.rail === 'homes' ? { topic: 'homes' } : { topic: 'teaching-jobs', action: 'join' }} />,
+    promo: <GuidePromoShelf promo={promo} />,
+    midRow: <GuideMoreShelf promo={promo} slug="" />,
     canonical: at(teachPath(slug)),
     // The Article JSON-LD `image`: the guide's card in Google's three shapes, 16x9, 4x3 and 1x1.
     image: teachCardPaths(slug),

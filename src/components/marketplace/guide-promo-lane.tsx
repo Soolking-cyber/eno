@@ -80,7 +80,7 @@ export function GuidePromoLane({
   prices?: { name?: string; en: string; vi: string }
   /** The rentals pages by district and bedrooms the guide's reader goes on to (guide-promo.tsx sizeLinks). */
   sizes?: { href: string; bedrooms: 1 | 2; place: { en: string; vi: string } }[]
-  /** The second row, at the end of the guide (guide-promo.tsx GuideMoreShelf): its own short heading, so the page never says one twice. */
+  /** The second row, after the guide's first section (guide-promo.tsx GuideMoreShelf): its own short heading, so the page never says one twice. */
   more?: boolean
   className?: string
 }) {

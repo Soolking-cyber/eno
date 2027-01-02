@@ -242,6 +242,12 @@ export type ArticleContent = {
    * The node brings its own top margin.
    */
   promo?: React.ReactNode
+  /**
+   * A second row of listings, after the FIRST section (2027-01-02): half of a guide's phone readers are gone within 45 seconds, and the row
+   * stood under the whole article, some 15 screens down. ⛔ After the first and no other: an inline ad stands after the second section at the
+   * earliest (ad-spacing.ts adPlaces), so a row of listings and an ad never touch. An article of one or two sections carries it at its end.
+   */
+  midRow?: React.ReactNode
 }
 
 /**
@@ -272,10 +278,10 @@ export function articleAdSections(sections: readonly { id: string; body: React.R
 }
 
 /** The prose column. Two of them only when `railAfter` puts the page-width rail between the sections. */
-function ArticleSections({ sections, className, adAfter }: { sections: ArticleSection[]; className: string; adAfter: ReadonlySet<string> }) {
+function ArticleSections({ sections, className, adAfter, midRow }: { sections: ArticleSection[]; className: string; adAfter: ReadonlySet<string>; /** ArticleContent.midRow, after the first section. */ midRow?: React.ReactNode }) {
   return (
     <div className={`max-w-3xl space-y-10 ${className}`}>
-      {sections.map((s) => (
+      {sections.map((s, i) => (
         <Fragment key={s.id}>
           {/* `scroll-mt` so the sticky header does not sit on top of the heading after a jump.
               h-title (20→24px) over 16px prose, not the 18px dense-UI step (C-TYPO). */}
@@ -286,6 +292,7 @@ function ArticleSections({ sections, className, adAfter }: { sections: ArticleSe
           {/* An inline Google ad after up to six sections (articleAdSections) — never between a heading
               and its text (owner, 2026-11-29: "inline ad not annoying one"; 2026-12-03: "look for more creative places"). */}
           {adAfter.has(s.id) && <AdSenseSlot kind="inline" />}
+          {i === 0 && midRow}
         </Fragment>
       ))}
     </div>
@@ -477,6 +484,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
   const railAt = rail && content.railAfter ? content.sections.findIndex((s) => s.id === content.railAfter) : -1
   const leadSections = railAt >= 0 ? content.sections.slice(0, railAt + 1) : content.sections
   const restSections = railAt >= 0 ? content.sections.slice(railAt + 1) : []
+  const midInside = content.sections.length > 2
   // ArticleText: a declared language the URL does not pin (pinnedVariant answers null for a negotiating path).
   const pinned = pinnedVariant(content.canonical)
   const textLang = content.lang && (pinned ? languageOfSegment(pinned) : null) !== content.lang ? content.lang : undefined
@@ -695,7 +703,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
               )}
 
               {content.ledeRow ? null : phoneToc}
-              <ArticleSections sections={leadSections} className="mt-10" adAfter={adAfter} />
+              <ArticleSections sections={leadSections} className="mt-10" adAfter={adAfter} midRow={midInside ? content.midRow : undefined} />
             </div>
             {hasToc && (
               // Level with the first block beside it: a lede row, the CTA and the disclosure open 24px down, the first section 40px.
@@ -746,6 +754,7 @@ export async function SeoArticle({ content }: { content: ArticleContent }) {
         <ArticleText lang={textLang}>
           {restSections.length > 0 && <ArticleSections sections={restSections} className="mt-14" adAfter={adAfter} />}
 
+          {!midInside && content.midRow && <div className="mt-14 empty:hidden">{content.midRow}</div>}
           {content.afterSections}
 
           {content.cta?.repeatAtEnd && <ArticleCta cta={content.cta} className="mt-10" />}

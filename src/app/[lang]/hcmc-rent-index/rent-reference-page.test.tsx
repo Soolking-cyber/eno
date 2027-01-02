@@ -17,6 +17,8 @@ vi.mock('./load-rent-reference', () => ({ loadPublicReference: async () => { h.r
 vi.mock('@/components/marketplace/header', () => ({ Header: () => null }))
 vi.mock('@/components/marketplace/footer', () => ({ Footer: () => null }))
 vi.mock('@/lib/teach-guides/site-links', () => ({ teachGuideLinks: () => [] }))
+// The row of homes reads the listings; its own tests are guide-promo.test.tsx.
+vi.mock('@/components/marketplace/guide-promo', () => ({ GuidePromoShelf: () => null }))
 
 const empty: Stats = { n: 0, median: null, p25: null, p75: null, nArea: 0, medianPerM2: null }
 const index: RentIndex = {

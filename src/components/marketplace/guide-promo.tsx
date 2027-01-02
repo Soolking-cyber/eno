@@ -277,11 +277,11 @@ export async function guideLiveLine(slug: string, lang: 'en' | 'vi'): Promise<st
   return live ? liveSentence(live, lang) : null
 }
 
-/** Below this the row at the end is left out. */
+/** Below this the second row is left out. */
 const MORE_FLOOR = 4
 
 /**
- * THE ROW AT THE END OF THE GUIDE (2026-12-20): the topic's next listings, never one the row under the intro already shows. 86% of the visits that
+ * THE SECOND ROW OF THE GUIDE (2026-12-20; after the first section since 2027-01-02, it stood at the end): the topic's next listings, never one the row under the intro already shows. 86% of the visits that
  * land on a guide leave after it, and nothing under the text led to a listing; the row under the intro took search readers who open a listing from
  * 2% to 9% on the same 69 guides. A topic only: a shop's own listings are all in its first row. No action and no price line, which are up there.
  */

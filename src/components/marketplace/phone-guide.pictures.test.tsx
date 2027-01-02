@@ -26,6 +26,7 @@ vi.mock('@/components/marketplace/header', () => ({ Header: () => null }))
 vi.mock('@/components/marketplace/footer', () => ({ Footer: () => null }))
 vi.mock('@/components/marketplace/seo-listing-rail', () => ({ SeoListingRail: () => null }))
 vi.mock('@/components/marketplace/adsense-slot', () => ({ AdSenseSlot: () => null }))
+vi.mock('./guide-promo', () => ({ GuidePromoShelf: () => null }))
 vi.mock('@/context/language-context', async (orig) => ({ ...(await orig<Record<string, unknown>>()), useLanguage: () => ({ lang: h.lang }) }))
 vi.mock('@/lib/phone-guides/content', async (orig) => {
   const real = await orig<typeof import('@/lib/phone-guides/content')>()

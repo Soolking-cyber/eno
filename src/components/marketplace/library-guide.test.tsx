@@ -43,15 +43,15 @@ vi.mock('@/lib/guides/content', () => ({ guideContent: (slug: string) => guide(s
 const liveLine = vi.hoisted(() => vi.fn(async (_slug: string, _lang: string): Promise<string | null> => null))
 vi.mock('./guide-promo', async (orig) => ({ ...(await orig<object>()), guideLiveLine: liveLine }))
 /** What the page's two shelves were told about the live sentence's count read (guide-promo.tsx `liveLine`): "first,last". */
-const liveLineOf = (content: { promo?: React.ReactElement<{ children?: React.ReactNode }>; afterSections?: React.ReactNode }) => {
+const liveLineOf = (content: { promo?: React.ReactElement<{ children?: React.ReactNode }>; midRow?: React.ReactNode }) => {
   const first = ([] as React.ReactNode[]).concat(content.promo?.props.children)[0] as React.ReactElement<{ liveLine?: boolean }> | null | undefined
-  const last = content.afterSections as React.ReactElement<{ liveLine?: boolean }> | undefined
+  const last = content.midRow as React.ReactElement<{ liveLine?: boolean }> | undefined
   return `${first?.props.liveLine},${last?.props.liveLine}`
 }
 vi.mock('./seo-article', async (orig) => {
   const real = await orig<typeof import('./seo-article')>()
-  return { ...real, Ul: ({ children }: { children: React.ReactNode }) => <ul>{children}</ul>, P: ({ children }: { children: React.ReactNode }) => <p>{children}</p>, HereLink: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>, SeoArticle: ({ content }: { content: { h1: string; lang: string; canonical: string; alternate?: { href: string }; ledeRow: React.ReactNode; afterSections?: React.ReactNode; sections: { title: string; body: React.ReactNode }[]; faqs: unknown[]; related?: { href: string }[]; approved?: { on: string; how: string }; citations?: { name: string; url: string }[]; promo?: React.ReactElement<{ children?: React.ReactNode }> } }) => (
-    <main data-live-line={liveLineOf(content)} data-lang={content.lang} data-canonical={content.canonical} data-alternate={content.alternate?.href} data-related={content.related?.map((r) => r.href).join(' ')} data-approved={content.approved ? `${content.approved.on} ${content.approved.how}` : undefined} data-citations={content.citations?.map((c) => `${c.name}|${c.url}`).join(' ')}><h1>{content.h1}</h1>{content.ledeRow}{content.sections.map((s) => <section key={s.title}><h2>{s.title}</h2>{s.body}</section>)}{content.afterSections ? <i data-after-sections="" /> : null}</main>
+  return { ...real, Ul: ({ children }: { children: React.ReactNode }) => <ul>{children}</ul>, P: ({ children }: { children: React.ReactNode }) => <p>{children}</p>, HereLink: ({ href, children }: { href: string; children: React.ReactNode }) => <a href={href}>{children}</a>, SeoArticle: ({ content }: { content: { h1: string; lang: string; canonical: string; alternate?: { href: string }; ledeRow: React.ReactNode; midRow?: React.ReactNode; sections: { title: string; body: React.ReactNode }[]; faqs: unknown[]; related?: { href: string }[]; approved?: { on: string; how: string }; citations?: { name: string; url: string }[]; promo?: React.ReactElement<{ children?: React.ReactNode }> } }) => (
+    <main data-live-line={liveLineOf(content)} data-lang={content.lang} data-canonical={content.canonical} data-alternate={content.alternate?.href} data-related={content.related?.map((r) => r.href).join(' ')} data-approved={content.approved ? `${content.approved.on} ${content.approved.how}` : undefined} data-citations={content.citations?.map((c) => `${c.name}|${c.url}`).join(' ')}><h1>{content.h1}</h1>{content.ledeRow}{content.sections.map((s) => <section key={s.title}><h2>{s.title}</h2>{s.body}</section>)}{content.midRow ? <i data-mid-row="" /> : null}</main>
   ) }
 })
 vi.mock('@/lib/guides/registry', async (orig) => {
@@ -120,12 +120,12 @@ describe('a page in the general guide library', () => {
     for (const p of ['/guides/linking', '/guides/not-yet', '/guides/unreviewed', '/huong-dan/thue-xe']) expect(related, p).not.toContain(p)
   })
 
-  it('a guide about a kind of listing ends on a second row of them; one about nothing eno.vn lists does not', async () => {
+  it('a guide about a kind of listing has a second row of them; one about nothing eno.vn lists does not', async () => {
     const { guidePromo } = await import('@/lib/guides/promo')
     expect(guidePromo('rent-a-bike')?.topic).toBeTruthy()
-    expect(renderToStaticMarkup(await LibraryGuide({ slug: 'rent-a-bike', lang: 'en' }))).toContain('data-after-sections')
+    expect(renderToStaticMarkup(await LibraryGuide({ slug: 'rent-a-bike', lang: 'en' }))).toContain('data-mid-row')
     expect(guidePromo('linking')).toBeNull()
-    expect(renderToStaticMarkup(await LibraryGuide({ slug: 'linking', lang: 'en' }))).not.toContain('data-after-sections')
+    expect(renderToStaticMarkup(await LibraryGuide({ slug: 'linking', lang: 'en' }))).not.toContain('data-mid-row')
   })
 
   it('each language has its own list of its own guides, and they point at each other', async () => {

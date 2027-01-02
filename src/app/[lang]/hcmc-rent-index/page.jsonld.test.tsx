@@ -20,6 +20,8 @@ vi.mock('./load-rent-index', () => ({ loadRentIndex: async () => { h.loads++; re
 vi.mock('@/components/marketplace/header', () => ({ Header: () => null }))
 vi.mock('@/components/marketplace/footer', () => ({ Footer: () => null }))
 vi.mock('@/lib/teach-guides/site-links', () => ({ teachGuideLinks: () => [] }))
+// The row of homes reads the listings; its own tests are guide-promo.test.tsx.
+vi.mock('@/components/marketplace/guide-promo', () => ({ GuidePromoShelf: () => null }))
 
 const empty: Stats = { n: 0, median: null, p25: null, p75: null, nArea: 0, medianPerM2: null }
 /** The shape of the live snapshot of 2026-10-20 10:59 UTC: apartments only, GoPlus plus one member's post. */

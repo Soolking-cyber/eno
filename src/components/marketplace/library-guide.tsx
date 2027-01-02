@@ -388,7 +388,7 @@ export async function LibraryGuide({ slug, lang, seg }: { slug: string; lang: La
     ),
     sections: teachGuideSections(guide, liveHref, shown, { outline: true, figures: true, words }),
     // `liveLine`: as the metadata asks (takesLiveLine), so the page and its description share one read.
-    ...(promo?.topic ? { afterSections: <GuideMoreShelf promo={promo} slug={slug} className="mt-14" liveLine={takesLiveLine(slug, folder)} /> } : {}),
+    ...(promo?.topic ? { midRow: <GuideMoreShelf promo={promo} slug={slug} liveLine={takesLiveLine(slug, folder)} /> } : {}),
     readingMinutes: readingMinutes(guide, lang),
     // The approval on record (registry `reviewed`, digest-checked in src/lib/guides/content.ts), linked to "How we make guides".
     // Never older than the page's own "Updated" date: an approval from before the last change would not be an approval of this text.
