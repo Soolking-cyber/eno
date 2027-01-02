@@ -2,12 +2,13 @@ import { describe, expect, it } from 'vitest'
 import data from '@/generated/topic-hubs.json'
 import { GUIDE_CONTENT } from './content.generated'
 import { bannedWordIn, GUIDE_EXCEPTIONS } from './edition'
-import { guidePath, liveGuides, UNLISTED_GUIDES } from './registry'
+import { guidePath, GUIDES, liveGuides, UNLISTED_GUIDES } from './registry'
 import { guideRelated, relatedCard } from './related'
 import { keepReading } from '@/components/marketplace/seo-article-related'
 import { topicLinks, withTopicCards, type TopicHubs } from '@/lib/topic-hubs'
 
-const now = new Date('2027-01-01T12:00:00Z') // after the 1 Jan 2027 guide update: a re-approved guide's `reviewed` is its approval day
+// Noon after the newest date any guide carries, so a guide approved today is live here too (a fixed 1 January 2027 stopped every later one) and the result never depends on the clock.
+const now = new Date(Date.parse([...GUIDES].flatMap((g) => [g.published, g.updated, g.released, g.reviewed]).filter((d): d is string => !!d).sort().at(-1)! + 'T12:00:00Z'))
 const authored = (slug: string) => (GUIDE_CONTENT as unknown as Record<string, { related: string[] }>)[slug].related
 const cardsOf = (slug: string, lang: 'en' | 'vi') => guideRelated(slug, lang, authored(slug), now)
 /** What the page draws: the shell's own pick (seo-article.tsx). */

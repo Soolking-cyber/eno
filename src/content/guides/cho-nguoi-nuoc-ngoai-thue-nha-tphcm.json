@@ -1,16 +1,16 @@
 {
   "slug": "cho-nguoi-nuoc-ngoai-thue-nha-tphcm",
   "title": "Cho người nước ngoài thuê nhà ở TP.HCM: chủ nhà cần biết",
-  "description": "Hợp đồng không bắt buộc công chứng, ngưỡng thuế cho thuê nhà mới từ 2026, tiền cọc, câu khách nước ngoài hay hỏi và giá thuê theo eno.vn Rent Index ngày 10/11/2026.",
+  "description": "Hợp đồng, tiền cọc, khai báo tạm trú, trần tiền điện, ngưỡng thuế cho thuê nhà 2026, hạn 31/1/2027 và giá chào thuê theo quận ngày 30/12/2026.",
   "h1": "Cho người nước ngoài thuê nhà ở TP.HCM: hợp đồng, tiền cọc, thuế và cách định giá",
   "eyebrow": "Cho thuê nhà",
-  "intro": "Chủ nhà ở TP.HCM có thể cho người nước ngoài thuê bằng hợp đồng lập thành văn bản, không bắt buộc công chứng. Từ năm 2026, chủ nhà chỉ phải nộp thuế khi doanh thu cho thuê vượt ngưỡng của Nghị định 141/2026/NĐ-CP. Ngoài hợp đồng và thuế, chủ nhà còn phải khai báo với công an khi khách nước ngoài vào ở, thống nhất tiền cọc bằng đồng Việt Nam và đặt giá thuê sát mặt bằng khu vực.",
+  "intro": "Chủ nhà ở TP.HCM có thể cho người nước ngoài thuê bằng hợp đồng lập thành văn bản, không bắt buộc công chứng, nhưng phải khai báo tạm trú với công an ngay khi khách đến. Tiền thuê và tiền cọc ghi bằng đồng Việt Nam. Thuế chỉ phát sinh khi doanh thu cho thuê trong năm vượt ngưỡng, nhưng chủ nhà nào cũng phải thông báo doanh thu năm 2026 chậm nhất ngày 31/1/2027. Giá thuê nên sát mặt bằng nhà tương tự trong khu vực.",
   "keyPoints": [
     "Hợp đồng thuê nhà phải **lập thành văn bản** (Điều 163 Luật Nhà ở 2023) nhưng **không bắt buộc công chứng** (Điều 164). Nếu hai bên không thỏa thuận khác, hợp đồng có hiệu lực từ ngày ký.",
     "Theo Báo Điện tử Chính phủ (12/6/2026), từ 1/1/2026 cá nhân có doanh thu cho thuê từ {{vnd:1000000000}} một năm trở xuống không phải nộp thuế GTGT và thuế TNCN, nhưng vẫn phải thông báo doanh thu với cơ quan thuế.",
-    "Tiền thuê và tiền cọc nên ghi bằng đồng Việt Nam. Ngoại tệ chỉ được dùng trong những trường hợp pháp luật ngoại hối cho phép.",
-    "Theo eno.vn Rent Index ngày 10/11/2026, giá chào thuê trung vị của căn hộ 1 phòng ngủ trên toàn TP.HCM là {{vnd:7300000}} một tháng.",
-    "Đăng tin cho thuê trên eno.vn là miễn phí. Khi có khách nước ngoài vào ở, chủ nhà phải khai báo với công an, xem [hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner).",
+    "Ghi và quảng cáo giá thuê, tiền cọc bằng **đồng Việt Nam**. Cá nhân niêm yết giá bằng ngoại tệ có thể bị phạt {{vnd:30000000-50000000}} theo [Nghị định 340/2025/NĐ-CP](https://luatvietnam.vn/vi-pham-hanh-chinh/nghi-dinh-340-2025-nd-cp-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-tien-te-va-ngan-hang-422654-d1.html).",
+    "Theo [eno.vn Rent Index](/hcmc-rent-index) ngày 30/12/2026, giá chào thuê trung vị của căn hộ 1 phòng ngủ trên toàn TP.HCM là {{vnd:9500000}} một tháng; một nửa số tin nằm trong khoảng {{vnd:6500000}} đến {{vnd:16700000}}.",
+    "Không được thu tiền điện để kiếm lời. Từ 25/5/2026, chủ nhà thu cao hơn giá bán lẻ của Nhà nước bị phạt {{vnd:20000000-30000000}}, theo [VnEconomy](https://vneconomy.vn/chu-nha-tro-se-bi-xu-phat-tu-20-30-trieu-neu-thu-tien-dien-vuot-gia-quy-dinh.htm) (tháng 5/2026).",
     "Nếu doanh thu cho thuê năm 2026 của bạn từ {{vnd:1000000000}} trở xuống, hãy gửi thông báo doanh thu (mẫu 01/BĐS) cho cơ quan thuế chậm nhất ngày **31/1/2027**, theo [Báo Pháp luật Việt Nam](https://doanhnhan.baophapluat.vn/cho-thue-bat-dong-san-doanh-thu-tu-1-ty-dong-tro-xuong-khong-phai-nop-thue-han-thong-bao-truoc-ngay-31-1-2027.html) (tháng 12/2026). Ngày đó là Chủ nhật nên nộp ngày 1/2/2027 vẫn đúng hạn."
   ],
   "sections": [
@@ -62,7 +62,11 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Mức cọc và điều kiện hoàn cọc do hai bên thỏa thuận, rồi ghi vào hợp đồng. Bộ luật Dân sự 2015 (Điều 328) coi đặt cọc là một biện pháp bảo đảm thực hiện nghĩa vụ. Tài sản đặt cọc có thể là tiền, kim khí quý, đá quý hoặc vật có giá trị khác, theo [Tạp chí Luật sư Việt Nam](https://lsvn.vn/co-duoc-phep-dat-coc-bang-vang-ngoai-te-hay-sec-khong-1705289712-a139985.html)."
+          "text": "Mức cọc thường là một tháng tiền thuê; hai tháng hay gặp hơn với căn hộ dịch vụ, căn có nội thất đắt tiền và hợp đồng trên một năm, theo [hướng dẫn về tiền cọc thuê nhà](/rental-deposit-vietnam) của eno.vn (tháng 9/2026). Mức cọc và điều kiện hoàn cọc do hai bên thỏa thuận rồi ghi vào hợp đồng."
+        },
+        {
+          "type": "p",
+          "text": "Bộ luật Dân sự 2015 (Điều 328) coi đặt cọc là một biện pháp bảo đảm thực hiện nghĩa vụ, theo [Tạp chí Luật sư Việt Nam](https://lsvn.vn/co-duoc-phep-dat-coc-bang-vang-ngoai-te-hay-sec-khong-1705289712-a139985.html). Nếu khách đổi ý, bạn giữ tiền cọc. Nếu bạn đổi ý, bạn trả lại tiền cọc và thêm một khoản bằng số tiền đó, trừ khi hai bên có thỏa thuận khác."
         },
         {
           "type": "p",
@@ -72,7 +76,50 @@
           "type": "callout",
           "tone": "warning",
           "title": "Đừng ghi giá thuê hay tiền cọc bằng đô la",
-          "text": "Theo Tạp chí Luật sư Việt Nam, Điều 22 Pháp lệnh Ngoại hối (sửa đổi 2013) và Điều 4 Thông tư 32/2013/TT-NHNN chỉ cho phép dùng ngoại tệ trong giao dịch tại Việt Nam ở một số trường hợp cụ thể. Khách đề nghị trả bằng đô la thì bạn vẫn nên ghi giá bằng đồng, ví dụ {{vnd:8000000}} một tháng, và nhận chuyển khoản bằng đồng."
+          "text": "Từ ngày 1/12/2026, quy định cấm niêm yết giá bằng ngoại tệ nằm ở Điều 31a Luật Ngân hàng Nhà nước, do Luật 23/2026/QH16 bổ sung, theo [Công đoàn Việt Nam](https://congdoanvietnam.vn/tu-van-phap-luat/quy-dinh-moi-ve-viec-su-dung-ngoai-te-trong-giao-dich-tai-viet-nam-48012.tld) (tháng 11/2026). Hợp đồng, báo giá và quảng cáo đều thuộc diện này, trừ khi luật hoặc Ngân hàng Nhà nước cho phép. Mức phạt với cá nhân là {{vnd:30000000-50000000}} theo Điều 27 [Nghị định 340/2025/NĐ-CP](https://luatvietnam.vn/vi-pham-hanh-chinh/nghi-dinh-340-2025-nd-cp-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-tien-te-va-ngan-hang-422654-d1.html). Hãy ghi giá bằng đồng, ví dụ {{vnd:8000000}} một tháng, và nhận chuyển khoản bằng đồng."
+        }
+      ]
+    },
+    {
+      "id": "khai-bao-tam-tru-cho-khach-nuoc-ngoai",
+      "title": "Khai báo tạm trú cho khách nước ngoài thế nào?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Bạn khai báo tạm trú trực tuyến ngay khi khách đến, hoặc nộp bản giấy trong vòng 12 giờ. Đây là **việc của chủ nhà, không phải của khách**, nhưng bạn có thể ủy quyền cho người khác, ví dụ người quản lý tòa nhà. Không mất phí, theo [Công an tỉnh An Giang](https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa), đọc tháng 12/2026."
+        },
+        {
+          "type": "p",
+          "text": "Quy định hiện hành là Thông tư 87/2026/TT-BCA, có hiệu lực từ 24/7/2026, theo [Cổng Pháp luật quốc gia](https://phapluat.gov.vn/tin-tuc/quy-dinh-moi-ve-khai-bao-tam-tru-cua-nguoi-nuoc-ngoai-tai-viet-nam)."
+        },
+        {
+          "type": "steps",
+          "items": [
+            {
+              "title": "Tạo tài khoản trước ngày khách vào ở",
+              "text": "Hệ thống trực tuyến cần tài khoản có thông tin căn nhà và người khai báo. Hãy tạo trong lúc hai bên đang chốt hợp đồng."
+            },
+            {
+              "title": "Lấy thông tin của khách",
+              "text": "Bạn cần họ tên, giới tính, ngày sinh, quốc tịch, số hộ chiếu và thời gian dự kiến ở. Hãy xin hộ chiếu và các giấy tờ công an yêu cầu."
+            },
+            {
+              "title": "Khai báo khi khách đến",
+              "text": "Nộp trực tuyến ngay khi khách đến. Nếu nộp giấy, gửi trước mẫu NA17 cho công an phường, xã rồi nộp bản giấy trong vòng 12 giờ kể từ khi khách đến, hoặc 24 giờ ở vùng sâu, vùng xa."
+            },
+            {
+              "title": "Giữ xác nhận",
+              "text": "Đưa khách một bản. Nhiều khách sẽ hỏi xin."
+            }
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Không khai báo cho 1 đến 3 người nước ngoài bị phạt {{vnd:3000000-5000000}}, từ 4 đến 8 người là {{vnd:10000000-15000000}}, theo Nghị định 282/2025/NĐ-CP có hiệu lực từ 15/12/2025, theo [Công an tỉnh Khánh Hòa](https://congan.khanhhoa.gov.vn/vi/mot-so-diem-moi-cua-nghi-dinh-so-2822025ndcp-quy-dinh-ve-xu-phat-vi-pham-hanh-chinh-lien-quan-den)."
+        },
+        {
+          "type": "p",
+          "text": "Những điều khách được dặn trước nằm trong [hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner). Ở chung cư, hãy hỏi thêm ban quản lý tòa nhà xem họ yêu cầu những gì."
         }
       ]
     },
@@ -110,7 +157,7 @@
             ],
             [
               "Chủ nhà có khai báo với công an cho tôi không?",
-              "Có. Chủ nhà làm việc này và cần bản chụp giấy tờ của khách"
+              "Có. Chủ nhà hoặc người được ủy quyền làm việc này và cần bản chụp hộ chiếu của khách"
             ],
             [
               "Nội thất có những gì?",
@@ -123,8 +170,20 @@
           ]
         },
         {
+          "type": "h3",
+          "text": "Được thu tiền điện của khách thuê bao nhiêu?"
+        },
+        {
           "type": "p",
-          "text": "Khai báo với công an khi khách nước ngoài vào ở là **nghĩa vụ của chủ nhà**, không phải của khách. Cách làm và những giấy tờ cần chuẩn bị được nói trong [hướng dẫn thuê nhà cho người nước ngoài](/renting-an-apartment-vietnam-foreigner). Ở chung cư, nên hỏi thêm ban quản lý tòa nhà xem họ yêu cầu những gì."
+          "text": "Tổng tiền điện thu của khách không được cao hơn hóa đơn điện hằng tháng của căn nhà, nếu khách không tự ký hợp đồng mua điện. Mức trần này nằm trong Thông tư 60/2025/TT-BCT, theo [trang Xây dựng chính sách của Chính phủ](https://xaydungchinhsach.chinhphu.vn/quy-dinh-gia-ban-le-dien-sinh-hoat-119251209090437888.htm)."
+        },
+        {
+          "type": "p",
+          "text": "Giá điện sinh hoạt chuyển sang năm bậc từ 1/11/2026, từ {{vnd:1901}} đến {{vnd:3844}} một kWh chưa gồm thuế GTGT, theo [LuatVietnam](https://luatvietnam.vn/tin-van-ban-moi/quyet-dinh-2892-qd-bct-gia-dien-sinh-hoat-ap-dung-5-bac-tu-ngay-01-11-2026-186-115107-article.html). Hợp đồng cũ thu một giá cố định mỗi kWh có thể đã vượt trần."
+        },
+        {
+          "type": "p",
+          "text": "Tiền điện thang máy, đèn hành lang và camera không được cộng vào giá điện. Hãy thu riêng thành phí dịch vụ hoặc phí quản lý, như Sở Công Thương TP.HCM trả lời [Znews](https://znews.vn/so-cong-thuong-tphcm-noi-gi-ve-gia-dien-nha-tro-5000-dongkwh-post1651510.html) tháng 5/2026."
         },
         {
           "type": "p",
@@ -193,73 +252,125 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Cách nhanh nhất là đối chiếu với giá chào thuê trung vị của cùng loại nhà ở cùng khu. Theo [eno.vn Rent Index](/hcmc-rent-index) ngày 10/11/2026, giá chào thuê trung vị trên toàn TP.HCM là {{vnd:4300000}} một tháng cho studio, {{vnd:7300000}} cho căn 1 phòng ngủ và {{vnd:8800000}} cho căn 2 phòng ngủ."
+          "text": "Cách nhanh nhất là đối chiếu với giá chào thuê trung vị của cùng loại nhà ở cùng khu. Theo [eno.vn Rent Index](/hcmc-rent-index) ngày 30/12/2026, giá chào thuê trung vị trên toàn TP.HCM là {{vnd:4500000}} một tháng cho studio, {{vnd:9500000}} cho căn 1 phòng ngủ, {{vnd:21900000}} cho căn 2 phòng ngủ và {{vnd:53000000}} cho căn từ 3 phòng ngủ."
         },
         {
           "type": "p",
-          "text": "eno.vn Rent Index do eno.vn tính, dựa trên giá chào thuê theo tháng của các tin cho thuê đăng trên eno.vn, chia theo quận và loại nhà. Index cập nhật hằng ngày. Đây là **giá chào**, không phải giá đã ký sau khi thương lượng. Ở snapshot ngày 10/11/2026, nguồn tin gồm tin của GoPlus (đối tác chính thức của eno.vn) và tin do thành viên eno.vn đăng. Index chỉ công bố trung vị khi có ít nhất 10 tin."
+          "text": "eno.vn Rent Index do eno.vn tính từ giá chào thuê theo tháng của các tin cho thuê trên eno.vn, chia theo quận và loại nhà, và tính lại hằng ngày. Đây là **giá chào, không phải giá đã ký**; giá sau thương lượng thường thấp hơn. Index chỉ công bố trung vị khi có ít nhất 10 tin."
         },
         {
           "type": "table",
-          "caption": "Giá chào thuê căn hộ trung vị một tháng theo eno.vn Rent Index, snapshot ngày 10/11/2026 (— là dưới 10 tin, không công bố)",
+          "caption": "Giá chào thuê căn hộ trung vị một tháng theo eno.vn Rent Index, số liệu ngày 30/12/2026 (— là dưới 10 tin, không công bố)",
           "headers": [
             "Khu vực",
             "Studio",
             "1 phòng ngủ",
-            "2 phòng ngủ"
+            "2 phòng ngủ",
+            "Từ 3 phòng ngủ"
           ],
           "rows": [
             [
-              "Bình Thạnh",
+              "Quận 1",
               "{{vnd:5500000}}",
-              "{{vnd:8000000}}",
-              "{{vnd:9400000}}"
+              "{{vnd:23000000}}",
+              "{{vnd:35600000}}",
+              "{{vnd:64500000}}"
             ],
             [
-              "Tân Bình",
-              "{{vnd:5500000}}",
-              "{{vnd:7200000}}",
-              "{{vnd:10500000}}"
+              "Quận 2 (Thảo Điền)",
+              "—",
+              "{{vnd:24900000}}",
+              "{{vnd:30000000}}",
+              "{{vnd:56700000}}"
             ],
             [
-              "Gò Vấp",
-              "{{vnd:4800000}}",
-              "{{vnd:6600000}}",
-              "{{vnd:8200000}}"
+              "TP. Thủ Đức (gồm Quận 2, Quận 9 cũ)",
+              "{{vnd:4300000}}",
+              "{{vnd:23700000}}",
+              "{{vnd:28000000}}",
+              "{{vnd:55000000}}"
+            ],
+            [
+              "Quận 4",
+              "{{vnd:6500000}}",
+              "{{vnd:13800000}}",
+              "{{vnd:22800000}}",
+              "—"
             ],
             [
               "Quận 7 (Phú Mỹ Hưng)",
-              "{{vnd:4700000}}",
-              "{{vnd:15000000}}",
-              "—"
-            ],
-            [
-              "Tân Phú",
-              "{{vnd:3500000}}",
-              "{{vnd:7000000}}",
-              "—"
-            ],
-            [
-              "Quận 12",
-              "{{vnd:4100000}}",
-              "{{vnd:5800000}}",
-              "—"
-            ],
-            [
-              "Quận 1",
-              "{{vnd:7000000}}",
+              "{{vnd:5700000}}",
               "—",
+              "{{vnd:16800000}}",
+              "{{vnd:27500000}}"
+            ],
+            [
+              "Bình Thạnh",
+              "{{vnd:5400000}}",
+              "{{vnd:9700000}}",
+              "{{vnd:10400000}}",
+              "{{vnd:58000000}}"
+            ],
+            [
+              "Quận 3",
+              "{{vnd:5500000}}",
+              "{{vnd:9000000}}",
+              "—",
+              "—"
+            ],
+            [
+              "Quận 5",
+              "{{vnd:6400000}}",
+              "{{vnd:8700000}}",
+              "—",
+              "—"
+            ],
+            [
+              "Quận 10",
+              "{{vnd:6100000}}",
+              "{{vnd:8700000}}",
+              "{{vnd:18600000}}",
               "—"
             ],
             [
               "Phú Nhuận",
-              "{{vnd:5500000}}",
-              "—",
+              "{{vnd:5800000}}",
+              "{{vnd:7500000}}",
+              "{{vnd:9800000}}",
               "—"
             ],
             [
-              "TP. Thủ Đức (gồm Quận 2, Quận 9 cũ)",
-              "{{vnd:4000000}}",
+              "Tân Bình",
+              "{{vnd:5000000}}",
+              "{{vnd:6800000}}",
+              "{{vnd:8700000}}",
+              "—"
+            ],
+            [
+              "Nhà Bè",
+              "{{vnd:4700000}}",
+              "{{vnd:6200000}}",
+              "{{vnd:15900000}}",
+              "—"
+            ],
+            [
+              "Gò Vấp",
+              "{{vnd:4200000}}",
+              "{{vnd:5800000}}",
+              "{{vnd:7000000}}",
+              "—"
+            ],
+            [
+              "Tân Phú",
+              "{{vnd:4500000}}",
+              "—",
+              "{{vnd:8200000}}",
+              "—"
+            ],
+            [
+              "Quận 12",
+              "{{vnd:3800000}}",
+              "—",
               "—",
               "—"
             ]
@@ -267,7 +378,19 @@
         },
         {
           "type": "p",
-          "text": "Rent Index dùng tên quận cũ vì tin đăng vẫn ghi như vậy. Ở snapshot ngày 10/11/2026, nhiều quận chưa đủ 10 tin căn 1-2 phòng ngủ, và nhà nguyên căn, phòng trọ chưa có trung vị. Với những ô trống, bạn nên tham khảo thêm tin cùng loại trong [mục nhà cho thuê](/c/rentals). Khu vực khách nước ngoài hay chọn được nói trong [bài chọn nơi ở tại TP.HCM](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
+          "text": "Ngày 30/12/2026, trong các khu có đủ số tin, Quận 2 có giá trung vị căn 1 phòng ngủ cao nhất và Gò Vấp thấp nhất. Nhà nguyên căn có giá trung vị toàn thành phố {{vnd:62200000}} một tháng, tính từ 68 tin; phòng trọ chưa đủ tin. Index dùng tên quận cũ vì tin đăng vẫn ghi như vậy."
+        },
+        {
+          "type": "h3",
+          "text": "Giá thuê có tăng mạnh từ tháng 11/2026 không?"
+        },
+        {
+          "type": "p",
+          "text": "Số liệu này không cho biết điều đó. Giá trung vị căn 1 phòng ngủ là {{vnd:7300000}} ngày 10/11/2026 và {{vnd:9500000}} ngày 30/12/2026, nhưng ở giữa hai ngày đó Index đã đổi nguồn tin và cách tính, nên hai con số không so trực tiếp được. Đừng dựa vào khoảng chênh này để tăng giá với khách đang thuê."
+        },
+        {
+          "type": "p",
+          "text": "Một nguồn chiếm 80% số tin ngày 30/12/2026, phần lớn là studio và căn 1 phòng ngủ. Hãy coi giá trung vị là điểm bắt đầu, rồi so với những căn cùng diện tích, tòa nhà và nội thất trong [mục nhà cho thuê](/c/rentals). Khu vực khách nước ngoài hay chọn được nói trong [bài chọn nơi ở tại TP.HCM](/teach-in-vietnam/where-to-live-in-ho-chi-minh-city-as-a-teacher)."
         },
         {
           "type": "callout",
@@ -327,15 +450,15 @@
     },
     {
       "q": "Chủ nhà có phải khai báo khi cho người nước ngoài thuê nhà không?",
-      "a": "Có. Khi người nước ngoài thuê nhà và ở tại nhà mình, chủ nhà phải khai báo với công an. Đây là nghĩa vụ của chủ nhà, không phải của người thuê, nên khi ký hợp đồng chủ nhà nên xin bản chụp giấy tờ của khách. Hướng dẫn thuê nhà cho người nước ngoài trên eno.vn trình bày cách làm. Nếu nhà là căn hộ chung cư, chủ nhà nên hỏi thêm ban quản lý tòa nhà về yêu cầu riêng."
+      "a": "Có. Chủ nhà, hoặc người được chủ nhà ủy quyền, khai báo tạm trú trực tuyến ngay khi khách đến, hoặc nộp bản giấy trong vòng 12 giờ. Đây không phải việc của người thuê, nên khi ký hợp đồng chủ nhà nên xin bản chụp hộ chiếu của khách. Các bước và mức phạt có trong mục khai báo tạm trú phía trên. Ở chung cư, nên hỏi thêm ban quản lý tòa nhà."
     },
     {
       "q": "Người nước ngoài trả tiền thuê nhà bằng đô la được không?",
-      "a": "Thường là không nên. Theo Tạp chí Luật sư Việt Nam, Điều 22 Pháp lệnh Ngoại hối (sửa đổi 2013) và Điều 4 Thông tư 32/2013/TT-NHNN chỉ cho dùng ngoại tệ trong giao dịch tại Việt Nam ở một số trường hợp cụ thể. Chủ nhà cho người nước ngoài thuê nên ghi giá thuê và tiền cọc bằng đồng Việt Nam trong hợp đồng, và nhận chuyển khoản bằng đồng."
+      "a": "Không nên. Từ ngày 1/12/2026, Điều 31a Luật Ngân hàng Nhà nước cấm niêm yết giá bằng ngoại tệ trong hợp đồng, báo giá và quảng cáo, trừ trường hợp được phép, theo Công đoàn Việt Nam. Cá nhân vi phạm có thể bị phạt theo Nghị định 340/2025/NĐ-CP. Hãy ghi giá thuê và tiền cọc bằng đồng Việt Nam và nhận chuyển khoản bằng đồng."
     },
     {
       "q": "Cho người nước ngoài thuê căn hộ 1 phòng ngủ ở TP.HCM giá bao nhiêu?",
-      "a": "Theo eno.vn Rent Index ngày 10/11/2026, căn hộ 1 phòng ngủ ở Quận 7 (Phú Mỹ Hưng) có giá chào trung vị cao nhất trong các khu có đủ số tin. Gò Vấp và Quận 12 thấp hơn nhiều. Con số cụ thể theo từng quận có trong bảng ở mục định giá phía trên. Rent Index tính giá chào trên eno.vn, không phải giá đã ký, nên giá cuối cùng còn tùy nội thất và thương lượng."
+      "a": "Theo eno.vn Rent Index ngày 30/12/2026, trong các khu có đủ số tin, căn hộ 1 phòng ngủ ở Quận 2 (Thảo Điền) có giá chào trung vị cao nhất và Gò Vấp thấp nhất. Con số theo từng quận có trong bảng ở mục định giá phía trên. Đây là giá chào trên eno.vn, không phải giá đã ký, nên giá cuối cùng còn tùy nội thất và thương lượng."
     },
     {
       "q": "Đăng tin cho người nước ngoài thuê nhà ở đâu miễn phí?",
@@ -392,6 +515,51 @@
       "title": "Người cho thuê nhà doanh thu trên 1 tỷ lưu ý: Cục Thuế hướng dẫn chi tiết cách tính thuế",
       "publisher": "CafeBiz",
       "url": "https://cafebiz.vn/nguoi-cho-thue-nha-doanh-thu-tren-1-ty-luu-y-cuc-thue-huong-dan-chi-tiet-cach-tinh-thue-sau-176260528170815723.chn"
+    },
+    {
+      "title": "Quy định mới về khai báo tạm trú của người nước ngoài tại Việt Nam",
+      "publisher": "Cổng Pháp luật quốc gia",
+      "url": "https://phapluat.gov.vn/tin-tuc/quy-dinh-moi-ve-khai-bao-tam-tru-cua-nguoi-nuoc-ngoai-tai-viet-nam"
+    },
+    {
+      "title": "Khai báo tạm trú cho người nước ngoài tại Việt Nam thực hiện tại Công an cấp xã",
+      "publisher": "Công an tỉnh An Giang",
+      "url": "https://congan.angiang.gov.vn/thu-tuc-hanh-chinh/khai-bao-tam-tru-cho-nguoi-nuoc-ngoai-tai-viet-nam-thuc-hien-tai-cong-an-cap-xa"
+    },
+    {
+      "title": "Một số điểm mới của Nghị định số 282/2025/NĐ-CP",
+      "publisher": "Công an tỉnh Khánh Hòa",
+      "url": "https://congan.khanhhoa.gov.vn/vi/mot-so-diem-moi-cua-nghi-dinh-so-2822025ndcp-quy-dinh-ve-xu-phat-vi-pham-hanh-chinh-lien-quan-den"
+    },
+    {
+      "title": "Quy định mới về việc sử dụng ngoại tệ trong giao dịch tại Việt Nam",
+      "publisher": "Công đoàn Việt Nam",
+      "url": "https://congdoanvietnam.vn/tu-van-phap-luat/quy-dinh-moi-ve-viec-su-dung-ngoai-te-trong-giao-dich-tai-viet-nam-48012.tld"
+    },
+    {
+      "title": "Nghị định 340/2025/NĐ-CP xử phạt vi phạm hành chính trong lĩnh vực tiền tệ và ngân hàng",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/vi-pham-hanh-chinh/nghi-dinh-340-2025-nd-cp-xu-phat-vi-pham-hanh-chinh-trong-linh-vuc-tien-te-va-ngan-hang-422654-d1.html"
+    },
+    {
+      "title": "Quy định giá bán lẻ điện sinh hoạt",
+      "publisher": "Xây dựng chính sách, pháp luật - Cổng TTĐT Chính phủ",
+      "url": "https://xaydungchinhsach.chinhphu.vn/quy-dinh-gia-ban-le-dien-sinh-hoat-119251209090437888.htm"
+    },
+    {
+      "title": "Quyết định 2892/QĐ-BCT: giá điện sinh hoạt áp dụng 5 bậc từ ngày 01/11/2026",
+      "publisher": "LuatVietnam",
+      "url": "https://luatvietnam.vn/tin-van-ban-moi/quyet-dinh-2892-qd-bct-gia-dien-sinh-hoat-ap-dung-5-bac-tu-ngay-01-11-2026-186-115107-article.html"
+    },
+    {
+      "title": "Chủ nhà trọ sẽ bị xử phạt từ 20-30 triệu nếu thu tiền điện vượt giá quy định",
+      "publisher": "VnEconomy",
+      "url": "https://vneconomy.vn/chu-nha-tro-se-bi-xu-phat-tu-20-30-trieu-neu-thu-tien-dien-vuot-gia-quy-dinh.htm"
+    },
+    {
+      "title": "Sở Công Thương TP.HCM nói gì về giá điện nhà trọ 5.000 đồng/kWh?",
+      "publisher": "Znews",
+      "url": "https://znews.vn/so-cong-thuong-tphcm-noi-gi-ve-gia-dien-nha-tro-5000-dongkwh-post1651510.html"
     }
   ],
   "related": [
@@ -399,7 +567,7 @@
     "cost-of-living-in-ho-chi-minh-city-for-teachers",
     "your-first-weeks-in-ho-chi-minh-city"
   ],
-  "lastChecked": "2027-01-01",
+  "lastChecked": "2027-01-02",
   "images": {
     "hero": {
       "id": "012b976a7705010074e056b74420e4f2cc85fa2f08f7260939509a9bd710417f",
