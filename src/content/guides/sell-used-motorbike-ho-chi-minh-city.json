@@ -70,6 +70,52 @@
       ]
     },
     {
+      "id": "sell-to-a-dealer-or-rental-shop",
+      "title": "Should I sell to a dealer or rental shop instead?",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sell to a dealer, or back to a rental or backpacker-area shop, when speed matters more than price: you leave soon, or you do not want viewings and test rides. If you have a few weeks and the card is in your name, try a private buyer first and keep the shop's offer as a fallback. This guide gives no buyback price, because the amount depends on the shop and the bike."
+        },
+        {
+          "type": "h3",
+          "text": "What should I ask the shop first?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Is the offer fixed, or can it change once you see the bike? Ask for it in writing, with the plate number.",
+            "Do you buy a bike whose card is in my name, in another person's name or in a company's name?",
+            "Will you sign a dated sale paper as the buyer, with the shop's name and the price on it?",
+            "Do you pay in full at handover, or only after the registration is cancelled?",
+            "If I bought the bike from you with a buyback promise, which conditions, deadline and branch does it cover?"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Which papers do I hand over, and which do I keep?"
+        },
+        {
+          "type": "p",
+          "text": "If the card is in your name, give the shop a signed sale paper and, if it asks, copies of your passport and the card. Keep the original card and the plate. Article 6(5) of [Circular 79/2024/TT-BCA on the national law portal](https://phapluat.gov.vn/legal-documents/174894) says not to give them to the organisation or person taking over the bike, so it covers a shop too. Once the police issue the revocation certificate, give the shop the copy it needs to register the bike. Keep your own copy, the sale paper and proof of payment."
+        },
+        {
+          "type": "p",
+          "text": "If the card names the shop itself, the duty to cancel the registration falls on the shop, not on you. Return the card with the bike, and get a signed, dated receipt showing the plate number and the amount paid. If the card names a third person, that person still has to sign and file."
+        },
+        {
+          "type": "callout",
+          "tone": "warning",
+          "title": "Do not leave the bike in your name",
+          "text": "Selling to a shop does not take your name off the registration. Until it is cancelled you stay responsible as the owner (Article 6(7)), even if the shop has resold the bike. If you give the shop your card and plate so that it can file as the buyer, Article 6(5) says the penalty procedure comes before the file is processed. File it yourself before you leave."
+        },
+        {
+          "type": "p",
+          "text": "A shop may ask you to sign an authorisation letter instead. Article 10(4) lets an authorised person file if the letter is notarised or certified, but it does not say how that works when the authorised person is also the buyer. Ask the police registration office before you sign one. If you only rented the bike, it is not yours to sell: return it under your rental agreement."
+        }
+      ]
+    },
+    {
       "id": "what-papers-does-a-buyer-ask-for",
       "title": "What papers does a buyer ask for?",
       "blocks": [
@@ -112,11 +158,11 @@
             },
             {
               "title": "Seller files for revocation",
-              "text": "The revocation file includes the declaration form, the owner's papers, two rubbings of the engine and frame numbers, a copy of the sale paper, and the card and plate (Article 16(1))."
+              "text": "The revocation file includes the declaration form, the owner's papers, two rubbings of the engine and frame numbers, a copy of the sale paper, and the card and plate (Article 16(1)). Since [Circular 62/2026/TT-BCA](https://hethongphapluat.com/thong-tu-62-2026-tt-bca-quy-dinh-ve-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-thuoc-pham-vi-quan-ly-cua-bo-cong-an.html) of May 2026, the rubbings are not needed for an electronic revocation if the office already holds those numbers in its digital records."
             },
             {
               "title": "Buyer pays the registration fee",
-              "text": "For a used motorbike, the registration fee (lệ phí trước bạ) is 1% of a taxable value that falls with age, according to [LuatVietnam](https://luatvietnam.vn/hanh-chinh/thu-tuc-sang-ten-xe-may-570-19682-article.html) (article of December 2024). The buyer pays it, not you. From 15 August 2026 to 28 February 2027, a Vietnamese citizen buying a used motorbike can have it cut to zero by filing online, once a year and up to a cap. One condition is that your ownership details as seller are linked in the VNeID app, [LuatVietnam says](https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html)."
+              "text": "For a used motorbike, the registration fee (lệ phí trước bạ) is 1% of a taxable value that falls with age, according to [LuatVietnam](https://luatvietnam.vn/hanh-chinh/thu-tuc-sang-ten-xe-may-570-19682-article.html) (article of December 2024). The buyer pays it, not you."
             },
             {
               "title": "Buyer registers the bike",
@@ -208,7 +254,7 @@
         },
         {
           "type": "p",
-          "text": "Lower your price if the card is not in your name, if the plate is from another province, or if there are known faults. Buyers will check exactly these things, as the [guide to buying a used motorbike](/guides/buy-used-motorbike-vietnam) explains. In Ho Chi Minh City, buyers also have the year of manufacture to weigh: emission inspection starts on 1 July 2027 and motorbikes must meet Level 2 from 1 January 2028, [VnExpress reports](https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html)."
+          "text": "Lower your price if the card is not in your name, if the plate is from another province, or if there are known faults. Buyers will check exactly these things, as the [guide to buying a used motorbike](/guides/buy-used-motorbike-vietnam) explains."
         }
       ]
     },
@@ -223,7 +269,7 @@
         {
           "type": "ul",
           "items": [
-            "**Test rides:** ride along on the back, or photograph the buyer's ID and let them keep the card. Do not hold the buyer's ID card as security: the Law on Identification 2023 (Law 26/2023/QH15, Article 7) forbids unlawfully holding another person's ID card and taking one as a pledge. Pledging an ID card is fined {{vnd:8000000-10000000}} under Article 11(4) of Decree 282/2025, according to [Tạp chí Luật sư Việt Nam](https://lsvn.vn/tang-muc-phat-voi-cac-vi-pham-lien-quan-den-can-cuoc-a165531.html) (November 2025).",
+            "**Test rides:** ride along on the back, or photograph the buyer's ID and let them keep the card. Do not hold the buyer's ID card as security: the Law on Identification 2023 (Law 26/2023/QH15, Article 7) forbids pledging an ID card or taking one as a pledge, according to [PLO](https://tuoitre.vn/plo/cam-co-the-can-cuoc-co-the-bi-phat-tu-4-den-6-trieu-dong-post800234.html) (July 2024). The fine is {{vnd:8000000-10000000}} under Article 11(4) of Decree 282/2025, in force since 15 December 2025, according to [LSVN](https://lsvn.vn/tang-muc-phat-voi-cac-vi-pham-lien-quan-den-can-cuoc-a165531.html) (November 2025).",
             "**Bank transfer:** open your banking app and check that the money has arrived. A screenshot is not proof.",
             "**Cash:** count it in front of the buyer, and do it at a bank or a café rather than on the street.",
             "**Sale paper:** write down both names and ID or passport numbers, the plate, frame and engine numbers, the price, the date and the time. Each of you keeps a copy.",
@@ -272,17 +318,23 @@
     {
       "q": "My bike's blue card is in a Vietnamese person's name, not mine. Can I still sell it in Ho Chi Minh City?",
       "a": "A bike whose blue card names someone else can still be sold in Ho Chi Minh City, but a buyer who wants to register it needs that named owner to sign and cancel the registration. Without the owner, the buyer must use the slower police route under Article 32 of Circular 79/2024, which takes at least 30 days. Expect a lower price and fewer buyers."
-    },
-    {
-      "q": "Who pays the registration fee when selling a used motorbike in Vietnam?",
-      "a": "When a used motorbike is sold in Vietnam, the buyer pays the registration fee (lệ phí trước bạ) on registering it. LuatVietnam put the fee for a used motorbike at 1% of a taxable value that falls with the bike's age. The seller's job is to file the revocation of the old registration within 30 days of the sale paper. From 15 August 2026 to 28 February 2027, a Vietnamese citizen buyer can have the fee cut to zero if the VNeID conditions are met, including on the seller's ownership details."
     }
   ],
   "sources": [
     {
+      "title": "Thông tư số 79/2024/TT-BCA quy định về cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng",
+      "publisher": "Cổng Pháp luật quốc gia (national law portal)",
+      "url": "https://phapluat.gov.vn/legal-documents/174894"
+    },
+    {
       "title": "Thông tư 79/2024/TT-BCA cấp, thu hồi chứng nhận đăng ký xe, biển số xe cơ giới, xe máy chuyên dùng",
       "publisher": "Hoatieu (text of the Ministry of Public Security circular)",
       "url": "https://hoatieu.vn/phap-luat/thong-tu-79-2024-tt-bca-227361"
+    },
+    {
+      "title": "Thông tư 62/2026/TT-BCA quy định về phân cấp, cắt giảm, đơn giản hóa thủ tục hành chính thuộc phạm vi quản lý của Bộ Công an",
+      "publisher": "Hệ thống pháp luật (text of the Ministry of Public Security circular)",
+      "url": "https://hethongphapluat.com/thong-tu-62-2026-tt-bca-quy-dinh-ve-phan-cap-cat-giam-don-gian-hoa-thu-tuc-hanh-chinh-thuoc-pham-vi-quan-ly-cua-bo-cong-an.html"
     },
     {
       "title": "Mua bán xe máy cũ TP Hồ Chí Minh",
@@ -326,18 +378,13 @@
     },
     {
       "title": "Tăng mức phạt với các vi phạm liên quan đến căn cước",
-      "publisher": "Tạp chí Luật sư Việt Nam",
+      "publisher": "LSVN (Vietnam Lawyers' Federation)",
       "url": "https://lsvn.vn/tang-muc-phat-voi-cac-vi-pham-lien-quan-den-can-cuoc-a165531.html"
     },
     {
-      "title": "Từ 15/8/2026, người dân đăng ký xe mô tô từ lần 2 được miễn 100% lệ phí trước bạ",
-      "publisher": "LuatVietnam",
-      "url": "https://luatvietnam.vn/tin-van-ban-moi/tu-15-8-2026-nguoi-dan-dang-ky-xe-mo-to-tu-lan-2-duoc-mien-100-le-phi-truoc-ba-186-110394-article.html"
-    },
-    {
-      "title": "Các quy định mới về ôtô, xe máy hiệu lực từ 2027",
-      "publisher": "VnExpress",
-      "url": "https://vnexpress.net/cac-quy-dinh-moi-ve-oto-xe-may-hieu-luc-tu-2027-5159686.html"
+      "title": "Cầm cố thẻ căn cước có thể bị phạt từ 4 đến 6 triệu đồng",
+      "publisher": "PLO (Pháp Luật TP.HCM)",
+      "url": "https://tuoitre.vn/plo/cam-co-the-can-cuoc-co-the-bi-phat-tu-4-den-6-trieu-dong-post800234.html"
     }
   ],
   "related": [
@@ -346,7 +393,7 @@
     "getting-around-ho-chi-minh-city",
     "banking-and-sending-money-home-from-vietnam"
   ],
-  "lastChecked": "2027-01-01",
+  "lastChecked": "2027-01-02",
   "images": {
     "hero": {
       "id": "8591c91ca362a12ba1c2e45380882c64c8b2fbe1b05473afef7d800591922436",
@@ -360,7 +407,7 @@
         "id": "a756e7ef5c8bbb41f6b47d36ffc403829218b750bff9c2064340911f29c3a3a4",
         "w": 1448,
         "h": 1086,
-        "after": "what-papers-does-a-buyer-ask-for",
+        "after": "sell-to-a-dealer-or-rental-shop",
         "alt": "Hands indicate a blank card and sheet beside a pen, with a symbolic owner portrait and motorbike silhouette.",
         "caption": "The person named on the registration card matters when preparing the sale paper."
       }
