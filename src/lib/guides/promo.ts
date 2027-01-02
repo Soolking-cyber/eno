@@ -54,6 +54,8 @@ export type GuidePromo = {
   action?: 'join' | 'post' | 'post-job' | 'post-home'
   /** Rentals pages by district and bedrooms (rental-size-pages.ts slugs) linked under the lane, each while it has enough homes. */
   sizes?: readonly string[]
+  /** One card of each seller before the second of any: a narrow pick can be one seller's whole catalogue (the HCMC Rent Index, 2027-01-02). */
+  mixSellers?: boolean
 }
 
 type Rule = { test: RegExp; promo: GuidePromo }

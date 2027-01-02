@@ -21,7 +21,7 @@ vi.mock('@/components/marketplace/header', () => ({ Header: () => null }))
 vi.mock('@/components/marketplace/footer', () => ({ Footer: () => null }))
 vi.mock('@/lib/teach-guides/site-links', () => ({ teachGuideLinks: () => [] }))
 // The row of homes reads the listings; its own tests are guide-promo.test.tsx.
-vi.mock('@/components/marketplace/guide-promo', () => ({ GuidePromoShelf: () => null }))
+vi.mock('@/components/marketplace/guide-promo', () => ({ GuidePromoShelf: ({ promo }: { promo: object }) => <div id="homes" data-promo={JSON.stringify(promo)} /> }))
 
 const empty: Stats = { n: 0, median: null, p25: null, p75: null, nArea: 0, medianPerM2: null }
 /** The shape of the live snapshot of 2026-10-20 10:59 UTC: apartments only, GoPlus plus one member's post. */
@@ -167,5 +167,16 @@ describe('/hcmc-rent-index words, as rendered', () => {
     } finally {
       vi.stubEnv('NEXT_PUBLIC_ENO_EDITION', 'marketplace')
     }
+  })
+})
+
+describe('the row of homes on /hcmc-rent-index', () => {
+  const picks = async () => (JSON.parse((await render('en')).el.querySelector('#homes')!.getAttribute('data-promo')!) as { picks: object[] }).picks
+  it('asks first for apartments inside the middle half the page prints', async () => {
+    expect(await picks()).toEqual([{ sub: 'apartment-rental', priceMin: 3_800_000, priceMax: 5_600_000 }, {}])
+  })
+  it('asks for any home while the city figure is held back', async () => {
+    h.lookup = { known: true, index: { ...index, cityWide: { ...index.cityWide, apartment: { ...index.cityWide.apartment, median: null, p25: null, p75: null } } } }
+    expect(await picks()).toEqual([{}])
   })
 })

@@ -172,14 +172,14 @@ const laneWhere = (where: object, teachers: boolean) =>
   // `subcategorySlug` may be null (a row filed on its category alone): a bare `notIn` would drop those rows too in SQL.
   scopedListingWhere({ AND: [{ ...LIVE, ...where }, { OR: [{ subcategorySlug: null }, { subcategorySlug: { notIn: NO_VISA } }] }] }, teachers ? { teachers: true } : undefined)
 
-const readCards = cache(async (key: string, where: object, teachers: boolean, kind: 'title' | 'sub' | 'none', count: number = TAKE) => {
+const readCards = cache(async (key: string, where: object, teachers: boolean, kind: 'title' | 'sub' | 'seller' | 'none', count: number = TAKE) => {
   const rows = await db.listing.findMany({
     where: await laneWhere(where, teachers),
     select: LISTING_CARD_SELECT,
     orderBy: [{ rankScore: 'desc' }, { id: 'desc' }],
     take: kind === 'none' ? count : READ,
   })
-  const picked = kind === 'none' ? rows : varied(rows, (l) => (kind === 'sub' ? l.subcategorySlug ?? '' : titleKind(l.title))).slice(0, count)
+  const picked = kind === 'none' ? rows : varied(rows, (l) => (kind === 'sub' ? l.subcategorySlug ?? '' : kind === 'seller' ? l.sellerId : titleKind(l.title))).slice(0, count)
   return localizeListingTitles(picked.map(serializeListingCard))
 })
 
@@ -240,7 +240,7 @@ const loadPromoBy = cache(async (key: string, slug: string, withLive: boolean): 
     if (!promo.topic) return null
     const t = TOPICS[promo.topic]
     // Goods by aisle, phones by handset; homes, jobs and teachers keep their ranking (no two are the same thing).
-    const kind = t.bySub ? 'sub' : t.not ? 'title' : 'none'
+    const kind = promo.mixSellers ? 'seller' : t.bySub ? 'sub' : t.not ? 'title' : 'none'
     let cards: Awaited<ReturnType<typeof readCards>> = []
     for (const pick of promo.picks ?? [{}]) {
       const narrowed = Object.keys(pick).length > 0

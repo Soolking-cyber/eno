@@ -27,6 +27,7 @@ import { rentReferenceEnabled } from '@/lib/rent-reference'
 import { loadPublicReference } from './load-rent-reference'
 import { RentReferenceSection } from './rent-reference-section'
 import { GuidePromoShelf } from '@/components/marketplace/guide-promo'
+import type { GuidePick } from '@/lib/guides/promo'
 import { ViTwinLink } from '@/components/marketplace/vi-twin-link'
 
 /**
@@ -139,6 +140,12 @@ function jsonLd(index: RentIndex | null, lang: string): Record<string, unknown>[
   return nodes
 }
 
+/** The row's picks: apartments priced inside the index's own middle half, then any home, should those be too few (or the figure held back). */
+function typicalHomes(index: RentIndex): GuidePick[] {
+  const { p25, p75 } = index.cityWide.apartment
+  return p25 && p75 ? [{ sub: 'apartment-rental', priceMin: p25, priceMax: p75 }, {}] : [{}]
+}
+
 export default async function HcmcRentIndexPage({ params }: { params: Promise<{ lang: string }> }) {
   if (IS_SERVICES) notFound()
   const { lang } = await params
@@ -226,8 +233,9 @@ export default async function HcmcRentIndexPage({ params }: { params: Promise<{ 
         {index && (
           <>
             <Headline index={index} locale={locale} />
-            {/* Homes for rent in Ho Chi Minh City, in the site's own order (2027-01-02): one of the five most read pages, and it showed no listing at all. */}
-            <GuidePromoShelf promo={{ topic: 'homes' }} className="mt-12" />
+            {/* One of the five most read pages, and it showed no listing at all (2027-01-02). Apartments inside the middle half printed above
+                first: in the site's own order the row opened on flats at 19-30 million under a 5.5 million median. */}
+            <GuidePromoShelf promo={{ topic: 'homes', picks: typicalHomes(index), mixSellers: true }} className="mt-12" />
             <DistrictTable index={index} lang={lang} locale={locale} />
             <BedroomTable index={index} lang={lang} locale={locale} />
           </>
