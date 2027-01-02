@@ -790,6 +790,7 @@ version = "0.0.0"
 dependencies = [
  "aho-corasick",
  "axum",
+ "eno-agents",
  "eno-ai",
  "eno-base",
  "eno-bridge",

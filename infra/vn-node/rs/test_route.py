@@ -1885,7 +1885,7 @@ class Routes(unittest.TestCase):
                 self.assertIn(why, self.tool("list", routes=sign_in.replace(old, new)).stderr)
         # A single file outside those roots is taken by its whole address only.
         self.assertEqual(self.tool("list", routes=good.replace('"/api/demo",', '"/api/demo", "/robots.txt",')).returncode, 0)
-        for other in ('"/robots.txt.bak",', '"/app/x",', '"/md/home",'):
+        for other in ('"/robots.txt.bak",', '"/app/x",', '"/md/homes",'):
             with self.subTest(other):
                 self.assertEqual(self.tool("list", routes=good.replace('"/api/demo",', '"/api/demo", ' + other)).returncode, 1)
         # Next's own routes beside a pattern.

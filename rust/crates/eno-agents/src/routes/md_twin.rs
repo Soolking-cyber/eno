@@ -101,8 +101,7 @@ async fn listing_shop(db: &Db, scope: &EditionScope, id: &str) -> Option<String>
         Column::Id,
         Test::Equals(Scalar::Text(id.to_owned())),
     ));
-    let mut sql =
-        sqlx::QueryBuilder::new(r#"SELECT l."sellerId" FROM "Listing" l WHERE "#.to_owned());
+    let mut sql = sqlx::QueryBuilder::new(r#"SELECT l."sellerId" FROM "Listing" l WHERE "#);
     filter.push_sql(&mut sql, "l");
     sql.push(r#" AND l.verified AND l.status IN ('active', 'sold') LIMIT 1"#);
     sql.build_query_scalar::<String>()

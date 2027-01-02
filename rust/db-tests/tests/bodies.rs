@@ -88,6 +88,7 @@ async fn no_route_reads_a_body_without_end() {
         ("ENO_RS_ERASURE_FILES_KEY", "files"),
         ("ENO_RS_CLASSROOM", "on"),
         ("ENO_RS_PARTNER_WRITES", "on"),
+        ("ENO_RS_SANDBOX_KEY", &key),
         ("ENO_RS_SELLER_IDENTITY", "on"),
         ("ENO_RS_IDENTITY_FILES_KEY", "files"),
         ("IDENTITY_HASH_PEPPER", "nobody asks"),
@@ -119,9 +120,9 @@ async fn no_route_reads_a_body_without_end() {
             let request = request.body(Body::from_stream(pieces)).expect("request");
             let answer = app.clone().oneshot(request).await.expect("answer");
             let status = answer.status();
-            // A guest is asked to sign in before anything is looked up.
+            // A guest is asked to sign in before anything is looked up. The root of the partner API has a 404 of its own for every write.
             assert!(
-                status != 404 || by != By::Nobody,
+                status != 404 || by != By::Nobody || path == "/api/v1",
                 "{method} {path} is not there"
             );
             let most = match (&*method, &*path) {
